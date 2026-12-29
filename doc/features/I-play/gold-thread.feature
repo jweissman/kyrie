@@ -100,10 +100,10 @@ Feature: Aims and the gold thread
     In: World › Gold to the deep
     Test: leads every life creation offers on s0 into the vault under the church, or down to the stair, by gold within twelve acts
 
-  Scenario: leads the jar of day from the shrine to the fallen stones by gold, at every place on the way
+  Scenario: leads the jar of day from the shrine to the stair under the fallen stones by gold, at every place on the way
     Spec: test/features/world/gold-past-the-errand.pin.test.ts
     In: World › Gold past the errand
-    Test: leads the jar of day from the shrine to the fallen stones by gold, at every place on the way
+    Test: leads the jar of day from the shrine to the stair under the fallen stones by gold, at every place on the way
 
   Scenario: leads one alone from the shrine to the stair and to the help there by gold, and she goes along
     Spec: test/features/world/gold-to-help.pin.test.ts

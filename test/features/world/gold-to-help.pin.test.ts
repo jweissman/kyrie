@@ -21,7 +21,8 @@ import { Fold } from '../../../src/presentation/fold';
 // was nowhere. The help is now the aim's next step, in gold: the way to her, the talk with her, the asking inside it,
 // as every client reads it (the glance's continuance, the question's marks), until she goes along. Who waits there is
 // the country's own draw (Elswith, since what is above ground is drawn with the country in its key: OR-11177), and is
-// read here from what the page says to ask.
+// read here from what the page says to ask. The way there is down through the crypt under the church, in the village
+// (DR-510, 28 December), the one fight that holds it taken as the player's own (GoldFollower.fight).
 describe('World › Gold to the help', () => {
   it('leads one alone from the shrine to the stair and to the help there by gold, and she goes along', async () => {
     const host = new EngineHost(() => undefined);
@@ -48,28 +49,33 @@ describe('World › Gold to the help', () => {
         // The help is the step the glance names, as the terminal and the runner read it (Runner.going).
         if (!f.question?.talk) { expect(glance.continuance?.kind).toBe('gilded'); }
       }
-      const pick = gold ?? follow ?? leave;
+      const pick = gold ?? follow ?? leave ?? GoldFollower.fight(f);
       if (!pick?.command) { break; }
-      f = await host.handle(MenuModel.request(pick.command)) as Frame;
+      f = await Walked.fought(host, pick.command);
     }
     expect(walked.filter(w => w.endsWith('nothing gold'))).toEqual([]);
-    // Her talk, led for the asking whether she would come down, asks it as it opens: one press (OR-2324).
     // One is named the whole way, the one who then goes along.
     expect(f.screen.party.map(m => m.name)).toEqual(['Wenna', ...asked]);
-    expect(helped).toEqual(expect.arrayContaining(['Down to the stair under the fallen stones', `Talk to ${[...asked][0]}`]));
+    expect(helped).toEqual(expect.arrayContaining(['Down to the crypt', 'To the stair under the fallen stones',
+      `Talk to ${[...asked][0]}`]));
   }, 120000);
-  // OR-7363: the lost sister's warrior on pufopude, down the cisterns' overflow and round to their doorway, where the
-  // gate-hall's band is beyond one alone and nothing more of the cisterns is open to her: the need had been said for
-  // eleven acts with nothing gold, Alma waiting at the stair behind. The hands the need asks for are the help, in gold.
+  // OR-7363: the lost sister's warrior on pufopude, down to the cisterns' doorway, where the gate-hall's band is beyond
+  // one alone and nothing more of the cisterns is open to her: the need had been said for eleven acts with nothing
+  // gold, Alma waiting at the stair behind. The hands the need asks for are the help, in gold. (In by the vault under
+  // the church since 28 December, where her sister's pin lies: DR-510; down the overflow from the wood's top until
+  // then.)
   it('leads one alone back to the help by gold where nothing more of the deep is open to her', async () => {
     const host = new EngineHost(() => undefined);
     // The town's gold thread; contested openings are proved by the-contested-opening pin.
     let f = await host.handle({ kind: 'begin', campaign: 'world', seed: 'pufopude', origin: 'lost', opening: 'none',
       party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }] }) as Frame;
-    for (const c of ['follow:origin__gone', 'travel:region__s1_wood_top', 'search(region__s1_wood_top)',
-      'take_item(origin__pin,region__member_party_1)', 'follow:region__s1_ud_bring',
-      'go(region__s1_wood_slip,region__s1_ud_gatehouse_vent)', 'go(region__s1_ud_gatehouse_vent_rungs,region__s1_ud)',
-      'go(region__s1_ud_in,region__s1_ud_gatehouse_mouth)']) {
+    // Nobody nearer than the stair, and nothing in the way of the vault, which is not this pin's.
+    GeneratedWorld.unhired(host.played!); GeneratedWorld.unheld(host.played!);
+    // An hour waited out in the vault, and her torch with it: she goes on in the dark.
+    for (const c of ['follow:origin__gone', 'travel:region__s1_crypt', 'light_item(region__party_1__torch)',
+      'go(region__s1_crypt_arch,region__s1_crypt_bones)', 'go(region__s1_crypt_slab,region__s1_crypt_vault)',
+      'search(region__s1_crypt_vault)', 'take_item(origin__pin,region__member_party_1)', 'wait_hour',
+      'go(region__s1_crypt_breach,region__s1_ud)', 'go(region__s1_ud_in,region__s1_ud_gatehouse_mouth)']) {
       f = await host.handle(MenuModel.request(c)) as Frame;
     }
     expect(f.screen.place.name).toBe('the doorway');
@@ -82,14 +88,11 @@ describe('World › Gold to the help', () => {
     // Heard in the dark on the way down, and nothing more: nobody has said her name (Strangers).
     const asked = /ask whoever you heard, at the stair under the fallen stones/;
     expect(f.leaf.glance?.need?.some(n => asked.test(n))).toBe(true);
-    // A room only stood in unlit, a light to hand, is still to be seen, so the light is first (OR-13286); lit, and in
-    // at the doorway once more, she is led back to whoever it was.
-    for (const c of ['go(region__s1_ud_in,region__s1_ud)', 'light_item(region__party_1__torch)',
-      'go(region__s1_ud_in,region__s1_ud_gatehouse_mouth)', 'go(region__s1_ud_in,region__s1_ud)']) {
-      f = await host.handle(MenuModel.request(c)) as Frame;
-      if (c.startsWith('light')) { expect(gold()).toEqual(['Into the doorway']); }
-    }
-    expect(gold()).toEqual([expect.stringMatching(/^Talk to /)]);
+    // Back at the stair she is led to whoever it was, in the dark as by a light, and by a light knows who they are.
+    f = await host.handle(MenuModel.request('go(region__s1_ud_in,region__s1_ud)')) as Frame;
+    expect(gold()).toEqual(['Talk to someone']);
+    f = await host.handle(MenuModel.request('light_item(region__party_1__candle)')) as Frame;
+    expect(gold()).toEqual([expect.stringMatching(/^Talk to (?!someone$)/)]);
   }, 120000);
 });
 
@@ -136,11 +139,11 @@ describe('World › Gold past the snare', () => {
 
 // World › One thread of gold to the help (the owner's play of 6 December; OR-7700, OR-7701). A lone thief come over
 // the hills to talirawe's town, following the tally's "Put down the spider in the pump-room": the fight is beyond one
-// alone, so the help (Thamior at the inn) is the step, and the way back to the inn was gold; but the way on into the
-// woods was gold too, folded on the menu's next page, and the owner went round between them and got lost at the
-// woods' edge. While an aim is followed, the gilded ways all go one way: here, to the help first, then by the woods to
-// the stair. And the eleven modules taken up between frames on the way (take-up:) are placements, never aims: the
-// aim followed and the aims held are the same after them.
+// alone, so the help (Thamior at the inn; since 28 December one of the village's own, on its green: DR-510) is the
+// step, and the way back to them was gold; but the way on into the woods was gold too, folded on the menu's next page,
+// and the owner went round between them and got lost at the woods' edge. While an aim is followed, the gilded ways all
+// go one way: here, to the help first, then by the woods to the stair. And the modules taken up between frames on
+// the way (take-up:) are placements, never aims: the aim followed and the aims held are the same after them.
 describe('World › One thread of gold to the help', () => {
   it('gilds one way at a time toward the job taken, by the help, to the stair', async () => {
     const host = new EngineHost(() => undefined);
@@ -148,21 +151,22 @@ describe('World › One thread of gold to the help', () => {
     let f = await host.handle({ kind: 'begin', campaign: 'world', seed: 'talirawe', origin: 'wanderer', opening: 'none',
       party: [{ name: 'Orm', raceId: 'human', classId: 'thief' }] }) as Frame;
     const s = host.played!, c = s.campaign;
-    // The help is Thamior at the inn: nobody is looking for work at the woods' edge, on the way (OR-12618).
-    GeneratedWorld.unhired(s);
     const go = async (x: string) => { f = await host.handle(MenuModel.request(x)) as Frame; };
-    for (const x of ['follow:origin__work', 'travel:region__s1_taproom', 'talk_to(region__s1_innkeeper)',
-      'region__s1_wood_why_stones', 'focus:place', 'follow:region__s1_wood_go', 'travel:region__s1_wood_stones',
-      'go(region__s1_wood_down,region__s1_ud)', 'travel:region__s1_taproom']) { await go(x); }
+    for (const x of ['follow:origin__work', 'travel:region__s1_green',
+      'go(region__s1_wood_path,region__s1_wood_edge)']) { await go(x); }
     // The job taken as the board's keeper gives it (its own pin is the tally's); then followed, as the owner did.
     c.commitWorld(c.world.apply([{ kind: 'assert', call: ModuleWriter.call('region__s1_taken', 'region__s1_job4') }]));
     await go('follow:region__s1_job4_aim');
-    await go('go(region__s1_inn_door,region__s1_green)');
     const aims = () => [Undertakings.followed(c)?.id, Undertakings.held(c).map(o => o.id)];
-    const before = aims();
-    expect(await s.takeUp()).toBe(true);
-    expect([s.transcript.steps.at(-1)!.command.startsWith('take-up:'), aims()]).toEqual([true, before]);
-    await go('go(region__s1_wood_path,region__s1_wood_edge)');
+    // Wherever something is due on the way, it is taken up between frames, as the page's host takes it.
+    let taken = 0;
+    const takeUp = async () => {
+      const before = aims();
+      if (!await s.takeUp()) { return; }
+      taken++;
+      expect([s.transcript.steps.at(-1)!.command.startsWith('take-up:'), aims()]).toEqual([true, before]);
+    };
+    await takeUp();
     // The ways gilded, every page of the menu at once (the glance's witnesses of the aim's gold).
     const ways = () => [...Attest.index(f.leaf.glance!)].filter(([id, w]) => /^(exit|travel):/.test(id)
       && w.aspects.includes('undertaking')).map(([id]) => id);
@@ -177,13 +181,14 @@ describe('World › One thread of gold to the help', () => {
       if (!pick?.command) { break; }
       walked.push(`${f.screen.place.name}: ${pick.label}`);
       await go(pick.command);
+      await takeUp();
     }
-    expect(walked[0]).toBe('the edge of the old woods: To Arannis\'s house');
-    // Re-pinned 24 December (OR-11102): the woods had been walked before, so the way back to the stones is one walk
-    // from the inn, where each path of it had been led a step at a time (the edge of the old woods: To the old ride).
-    expect(walked).toEqual(expect.arrayContaining([
-      expect.stringMatching(/: Ask Thamior to join the company$/), 'Arannis\'s house: To the fallen stones under the beeches',
-      expect.stringMatching(/: Down to the stair under the fallen stones$/)]));
+    expect(taken).toBeGreaterThan(0);
+    expect(walked[0]).toBe('the edge of the old woods: Back to Grovewatch green');
+    expect(walked).toEqual(expect.arrayContaining(['Grovewatch green: Talk to Pernel Pike',
+      'Grovewatch green: Into the old woods above Grovewatch', 'the edge of the old woods: To the old ride',
+      'the fallen stones under the beeches: Down to the stair under the fallen stones']));
+    expect(f.screen.party.map(m => m.name)).toEqual(['Orm', 'Pernel Pike']);
     expect(f.screen.place.id).toBe('region__s1_ud_adit_mouth');
     // OR-7767: on by gold alone to where the job is (the pump-room's spider once; since 28 December, the challenges
     // measured again on the SRD's bodies (OR-10654), the bear at the winze's foot). In the adit, the goblins there met
@@ -244,9 +249,10 @@ describe('World › The banner said true, back at the shrine', () => {
   it('claims no seasoning nor want of a healer the world does not bear out, back at the shrine', async () => {
     // Twenty-five rows end in the workings below, whichever level or room of them: which one was pinned, and moved five
     // times with what the page led to first, while what is claimed at the shrine stayed as it was. The way back in is
-    // led from there, to the sister herself (OR-12835), by the air shaft Wenna went in by.
-    expect(await ImpatientWalk.shrine()).toEqual({ at: expect.stringMatching(/^region__s1_ud_/),
-      back: ['travel:region__s1_wood_top', []],
+    // led from there, to the sister herself (OR-12835), by the crypt under the church, which opens on the workings
+    // (DR-510, 28 December; by the air shaft Wenna went in by, until then).
+    expect(await ImpatientWalk.shrine()).toEqual({ at: expect.stringMatching(/^region__s1_(ud_|crypt)/),
+      back: ['exit:region__s1_crypt', []],
       down: [{ kind: 'gilded', witness: 'region__s1_priest#talk', need: true, said: ImpatientWalk.tended }, []] });
   }, 120000);
 });
