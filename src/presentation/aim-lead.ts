@@ -12,7 +12,7 @@ import { AimWords } from './aim-words';
 import { CompanySenses } from './company-senses';
 import { Passages } from './passages';
 import { PlayerRevision } from './player-revision';
-import { AimPlaced } from './aim-placed'; import { AimSought } from './aim-sought';
+import { AimPlaced } from './aim-placed'; import { AimTold } from './aim-told'; import { AimSought } from './aim-sought';
 import { AimWaits } from './aim-waits'; import { Guarded } from './guarded';
 import { RegionIds } from '../region-ids'; import { SiteOutsides } from './site-outsides'; import { Shut } from './shut'; import { Stranded } from './stranded';
 import { SiteRest } from './site-rest'; import { LeadBears, type Toward } from './lead-bears';
@@ -130,14 +130,16 @@ export class AimLeading {
       return unshut ?? within ?? this.sought(campaign, stand, def) ?? AimMeans.lead(campaign, def, named)
         ?? { aim, source: 'toward', next: [...named] };
     }
+    const told = among ? undefined : { stand, joins: this.joins(campaign) };
     return unshut ?? within ?? (among ? undefined : this.passed(campaign, stand, def, named))
-      ?? this.level(campaign, stand, named, aim) ?? this.ahead(campaign, stand, named, aim)
+      ?? this.level(campaign, stand, named, aim) ?? (told && AimTold.sooner({ campaign }, told, named, aim))
+      ?? this.ahead(campaign, stand, named, aim)
       ?? this.unreached(campaign, stand, def) ?? SupplySought.lead({ campaign }, stand, def)
       // No room is explored for what only a day will bring (AimWaits.dated), nor past whoever its author says it is
       // toward, come to at last (Garret in the ninth vault's light, whom the gold had gone back out from: OR-11775).
       ?? (AimWaits.dated(campaign, def)
         || AimSought.found(stand, target, CompanyRecall.toward(campaign, target)) ? undefined
-        : (among ? undefined : this.toldOf(campaign, stand, named, aim)) ?? this.deeper(campaign, stand, named, aim))
+        : (told && AimTold.of({ campaign }, told, named, aim)) ?? this.deeper(campaign, stand, named, aim))
       ?? AimMeans.lead(campaign, def, named)
       ?? { aim, source: 'here', next: [stand.here] };
   }
@@ -192,34 +194,7 @@ export class AimLeading {
     const byId = EntityIndex.of(campaign.module.entities).byId, been = new Set(onward),
       site = SiteOutsides.siteOf(byId, here);
     const way = site && been.size ? KnownWays.way(campaign, here, id => been.has(id)) : undefined;
-    return way && this.stays(campaign, site!, way.legs) ? { aim, source: 'toward', next: [...been] } : undefined;
-  }
-  // In a site, not at what it names nor with a way known to it, a place of the site that is gone to it from, told of
-  // and not yet been to: before any other room not yet seen. For the lamp under the fallen stones, the stones on the
-  // dead man's map, the gold had led from the woods' edge up to an old fold, the nearer of two ways unseen, and from
-  // there back down (OR-12606). Never out of the site: it had led out of Ironkeep, the debt still to be paid from it,
-  // to a village up the road, and a debtor past the hobs' hold.
-  private static toldOf(campaign: CampaignView, stand: Stand, named: ReadonlySet<string>, aim: string):
-    AimLead | undefined {
-    const byId = EntityIndex.of(campaign.module.entities).byId, site = SiteOutsides.siteOf(byId, stand.here);
-    const joins = this.joins(campaign), recall = CompanyRecall.of(campaign);
-    const from = new Set(!site ? [] : [...named].flatMap(id => joins.get(id) ?? [])
-      .filter(id => !recall.been(id) && SiteOutsides.siteOf(byId, id) === site));
-    const legs = from.size ? KnownWays.way(campaign, stand.here, id => from.has(id))?.legs : undefined;
-    return legs && this.stays(campaign, site!, legs) ? { aim, source: 'toward', next: [legs.at(-1)!.to] } : undefined;
-  }
-  // Whether a way stays in a site until it comes where it goes, or leaves it going down out of the open air: the stair
-  // under the fallen stones is declared within the town, not the woods, yet the way down to it is no way back out (the
-  // first level led on, as a monk, 1 December: at the stones the gold had lit nothing). Down from the open air into
-  // the ground, never by a storey only some rooms declare: the stair's depth of four against the barrow's forecourt,
-  // which declares none, had read the way back out of the barrow as down, and the gold went round (OR-2430).
-  private static stays(campaign: CampaignView, site: string, legs: { from: string; to: string }[]): boolean {
-    const byId = EntityIndex.of(campaign.module.entities).byId,
-      out = legs.find(l => SiteOutsides.siteOf(byId, l.to) !== site);
-    return !!legs.length && (!out || (!this.under(byId, out.from) && this.under(byId, out.to)));
-  }
-  private static under(byId: Map<string, Entity>, id: string): boolean {
-    return byId.get(id)?.space?.shelter === 'underground';
+    return way && AimTold.stays({ campaign }, site!, way.legs) ? { aim, source: 'toward', next: [...been] } : undefined;
   }
   // Inside a site gone into from a place the aim names (Ironkeep's gate-passage, from the room before its gate): on
   // the aim's ground still, never led back out to the mouth (the gold had gone in and straight out again).

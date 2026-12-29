@@ -368,6 +368,18 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
       earned, and what is owed at home (OR-13283)
     When: M22-beta, World
 
+  @OR-13405 @P2 @defect
+  Scenario: An aim said as a row names its place with the word that belongs before it
+    Wanted: The brothers' letter given, the first row on the green was "Resolve to find what is written the stair under
+      the fallen stones of who made the place": the place had been put for "there" with nothing before it | the village's
+      specs, 28 December
+    Spec: test/small/aim-row-act.test.ts
+    In: the row that takes an aim up
+    Test: reads an act only from a verb that bids, never from a name or a statement
+    Status: closed (28 December, village-7): the place is searched, or gone to, or else a thing is done at the place
+      (AimSaid.placed); the brothers' aim asks for what is written there to be read, and its row names the place so
+    When: M22-beta, Game
+
   @OR-13340 @P1 @requirement
   Scenario: A pack that will hold no more is a reason to turn back
     Spec: test/small/full-pack.test.ts
@@ -462,6 +474,30 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
       somebody before, and 71 of 1,212 after; pages turned within a talk went from 34 to 39, rumours heard from 26 to
       29, and the aims held at the end stayed 68. The press that is left is OR-13178
     When: M22-beta, World
+
+  @OR-13406 @P1 @requirement
+  Scenario: A keeper of the village is asked first for what an adventure needs, and has no more than two pages to say
+    Wanted: "Few topics for now except those that are focused on the adventuring loop very narrowly (recruitment, finding
+      points of interest, selling what you've found)" (the owner, 28 December). Finnan's talk is five pages: what work
+      there is, trade, the old woods, news, what the old folk say, the shrine's bell, the door-bar, a lesson for five
+      coin, and only on the fifth who would come along | the first act walked, 28 December (test/atlas-epistemology)
+    How: acceptance: over the site's four countries no keeper of the village has more than two pages at a first meeting;
+      who would come along, where there is to go and what is bought stand on the first; the rest is had once the company
+      has been below, or folds under one row
+    Status: open (28 Dec)
+    When: M22-beta, Game
+
+  @OR-13410 @P2 @defect
+  Scenario: Near by, an aim leads on to the place it is gone down from, and not back out by a longer way known
+    Wanted: On the old ride, the fallen stones half an hour up the slope, the gold turned back to the church, whose crypt
+      comes to the stair under the stones an hour and more round | the first act walked, 28 December
+      (test/atlas-epistemology)
+    Spec: test/small/gold-known-way-on.test.ts
+    In: an aim at a place nobody has found the way down to
+    Test: leads on to it from near by, and not back out by a longer way that is known
+    Status: closed (28 December, village-7): a place of the site told of, which the aim's place is gone down from, comes
+      before a way known that is the longer (AimTold.sooner); from further off the known way still leads
+    When: M22-beta, Game
 
   @OR-13178 @P2 @requirement
   Scenario: A talk with more in it is left without a press that only leaves it

@@ -94,9 +94,19 @@ export class AimSaid {
     const sentences = aim.split(/(?<=[.!?])\s+/).map(x => x.trim()).filter(Boolean);
     if (sentences[0] && this.doing(sentences[0])) { return this.short(aim); }
     return sentences.slice(1).filter(x => this.doing(x))
-      .map(x => this.short(there ? x.replace(/\bthere\b/, there) : x))
+      .map(x => this.short(there ? this.placed(x, there) : x))
       .find(x => !/\b(?:there|it|them)\b/i.test(x));
   }
+  // A sentence with its "there" said as the place: gone to, or searched, and else what is done at it. The brothers'
+  // letter given, the first row on the green had been "Resolve to find what is written the stair under the fallen
+  // stones of who made the place" (OR-13405).
+  private static placed(sentence: string, there: string): string {
+    return sentence.replace(/(\S+) there\b/, (_, before: string) =>
+      `${before} ${AimSaid.towards[before.toLowerCase()] ?? 'at '}${there}`);
+  }
+  private static readonly towards: Readonly<Record<string, string>> =
+    { search: '', from: '', in: '', go: 'to ', come: 'to ', get: 'to ', return: 'to ', back: 'to ', out: 'to ', up: 'to ',
+      down: 'to ' };
   // The aim as it is told in the line that says what is followed now (AimMet): its first clause, and where that says
   // how things stand, what the aim says to do with it. "Your aim now: The Lull opens one day in seven." had been the
   // whole of it, a thing known (OR-11695). What it bids next may lean on its first sentence where that is told whole

@@ -69,5 +69,11 @@ describe('the row that takes an aim up', () => {
       .toBe('Search Ironkeep');
     // A later sentence that leans on the one before is no act alone.
     expect(AimSaid.act('The brothers want the old writing. Find what is written there of it.')).toBeUndefined();
+    // The place with its own word before it: "Resolve to find what is written the stair under the fallen stones"
+    // (OR-13405).
+    const at = 'the long barn', says = (does: string) => AimSaid.act(`He is gone. ${does}.`, at);
+    expect(['Read what is written there', 'Search there', 'Go there', 'Wait there until noon'].map(says)).toEqual([
+      'Read what is written at the long barn', 'Search the long barn', 'Go to the long barn',
+      'Wait at the long barn until noon']);
   });
 });

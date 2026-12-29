@@ -133,7 +133,7 @@ describe('the marsh\'s first town, over a pool of seeds', () => {
     for (const { seed, text, t } of drawn) {
       const own = text.split('\n').filter(l => new RegExp(`\\b${t}_(wood|ud\\b|green|shop|taproom|shrine|innkeeper|merchant|priest|tr_)`).test(l));
       const said = own.flatMap(l => l.match(/"[^"]*"/g) ?? [])
-        .filter(x => /\bwoods\b|beech|holly|charcoal|burners'|headland|strand|conger|salt-boil/i.test(x));
+        .filter(x => /\bwoods\b|beech|\bholly\b|charcoal|burners'|headland|strand|conger|salt-boil/i.test(x));
       expect([seed, said]).toEqual([seed, []]);
     }
   });
