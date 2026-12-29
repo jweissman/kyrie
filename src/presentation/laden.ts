@@ -82,9 +82,9 @@ export class Laden {
       ...(screen.around ?? []).filter(d => d.minutes <= this.errand).map(d => d.id)];
   }
   // The sales worth the walk (AimAdvances.worthy, a dealer giving half of what a thing is worth), each at its place in
-  // the order, or where the buyer is (worth); of a thing that an aim held asks after, none, nor of one that an act of
-  // some story asks for by name, but to whoever has named a price for it: a cleric had been led to buy the merchant's
-  // measure back for him at twelve coin, and to sell it before it was given.
+  // the order, or where the buyer is (worth); of a thing that an aim held asks after, none, nor of one of a story's
+  // own making that some act of it asks for, but to whoever has named a price for it: a cleric had been led to buy the
+  // merchant's measure back for him at twelve coin, and to sell it before it was given.
   private static sales(town: Town, order: string[]): { item: string; coin: number; at: number }[] {
     return this.worth(town.campaign).map(s => ({ item: s.item, coin: s.coin, at: this.reached(town, order, s.at) }))
       .filter(s => s.at >= 0);
@@ -97,9 +97,9 @@ export class Laden {
       ModuleWriter.conditionCalls(o.when, c => { c.args.forEach(x => asked.add(x)); return c; });
       Processes.of(campaign, o).waitsOn.supply.kinds.forEach(k => asked.add(k));
     }
-    const storied = Sellers.storied(campaign);
+    const storied = Sellers.storied(campaign), own = new Set(campaign.catalog.local);
     return worth.filter(s => !asked.has(s.item) && !asked.has(s.kind)
-      && (s.named || !(storied.has(s.item) || storied.has(s.kind))))
+      && (s.named || !(storied.has(s.item) || (storied.has(s.kind) && own.has(s.kind)))))
       .flatMap(s => { const at = this.keeps(campaign, s); return at ? [{ ...s, at }] : []; });
   }
   // A shop among those places; or, known of in this town and none of them, the way to it by the only way out on the
