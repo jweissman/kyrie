@@ -3,7 +3,7 @@
 // {t}_hesper, {t}_anselm, {t}_boy ...). {station} where the country has the Empire's posting-house. The culprit of the theft
 // and the cause of the animals' trouble are drawn per country (groups "thief" and "animals"), each writing its own clues, so
 // the same situation has a different answer in a different seed; a wrong answer has a cost.
-:: box "The offering-box by the lamp is shut, its lock whole, and light in the hand: the little bronze things that were left in it have gone, and the coppers have not."
+:: box "The offering-box by the lamp is light in the hand, its lock whole: the bronze things left in it have gone, the coppers have not."
 --- base
   Relation {t}_hesper_gone(group). Relation {t}_hesper_found(group). Relation {t}_theft_solved(group). Relation {t}_theft_wrong(group).
   Relation {t}_animals_known(group). Relation {t}_pilgrim_asked(group).
@@ -98,7 +98,7 @@
 --- animals vixen 1
   Observe {t}_animals_seen at {t}_green when not {t}_animals_known(party) "The geese are kept in a bunch at the well, hissing at the lane to the Hall, and three hens have gone from the inn's yard since Tuesday.".
   Thing {t}_tracks "the marks under the garden wall" at {t}_manor_garden {
-    State unread "Under the garden wall, in the soft earth by the fountain, there are small tracks, like a dog's, narrower, going in a line to the wall and under it.".
+    State unread "In the soft earth by the fountain are small tracks, like a dog's, narrower, going in a line to the wall and under it.".
     State read "A fox's, with young: a vixen, with kits. The line goes under the wall by a gap that leads toward the Hall cellar.".
     Change read "Follow the marks under the garden wall" from unread to read.
   }
