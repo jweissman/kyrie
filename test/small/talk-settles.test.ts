@@ -51,9 +51,9 @@ describe('a talk', () => {
   });
 });
 // OR-11373: "maybe literally on the gutter line/margin we could have a tiny station ID/quick persona card". Since
-// DR-527 it stands where a place's name does on its own page, never on the line between likeness and words.
+// DR-548 it heads the black what is said stands on, apart from what scrolls.
 describe('whoever is spoken with', () => {
-  it('is named on a card of their own, by their name and what they are', () => {
+  it('is named on a line of their own, by their name and what they are', () => {
     const app = { menu: { talk: { subject: { portrait: { large: 'x.webp' } } } } } as unknown as ReaderApp;
     const card = renderToStaticMarkup(createElement(TalkStage.Speaker, { app, name: 'Baldrus',
       role: 'Keeper of the store at Mossrest' }));
@@ -61,15 +61,20 @@ describe('whoever is spoken with', () => {
       + '<p class="r">Keeper of the store at Mossrest</p></div></header>');
   });
 });
-// DR-527 (the owner, 28 December: "I don't think we should emphasize that borderline; ideally conversation reads as
-// 'just' the scene page with the individual interlocutor sitting presented against the normal scene background"): the
-// stylesheet's own word for it, the pages themselves photographed and measured in test/talk-composed-browser.
-describe('a talk drawn in the place', () => {
+// DR-548 (the owner, 29 December: "going back to the black rhs design … flush with the bottom and right"), and of
+// DR-527 what stands (28 December: "I don't think we should emphasize that borderline"): the stylesheet's own word for
+// it, the pages themselves photographed and measured in test/talk-composed-browser.
+describe('a talk drawn beside the place', () => {
   const css = readFileSync(join(import.meta.dir, '../../web/reader/talk.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
   const rules = (of: RegExp) => [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].filter(r => of.test(r[1]!)).map(r => r[2]!);
-  it('has the place over the whole page, and no column of the likeness beside what is said', () => {
-    expect(rules(/^\s*\.sitter\s*$/)[0]).toMatch(/position: absolute; inset: 0/);
-    expect(css).not.toMatch(/grid-template-columns: minmax\(300px/);
+  it('has the place going down into the black the words stand on, with no line between them', () => {
+    const place = rules(/^\s*\.sitter \.scene-surface\s*$/)[0];
+    expect(place).toMatch(/--let-go: linear-gradient\(to left, transparent.*mask-image: var\(--let-go\)/);
+    expect(rules(/^\s*\.talk\s*$/)[0]).toMatch(/background: var\(--ground\)/);
+  });
+  it('lets go a side the painter cut, wherever it is in the open', () => {
+    expect(rules(/^\s*\.sitter\.in-place > img\[data-cut~="left"\]\s*$/)[0]).toMatch(/--fade-left: 10%/);
+    expect(rules(/\[data-side="left"\]\[data-cut~="right"\]\s*$/)[0]).toMatch(/--fade-right: 10%/);
   });
   it('draws no card or rule on the line between the likeness and what is said', () => {
     const named = rules(/(^|[\s,])\.speaker\s*$|\.speaker\s*,/);

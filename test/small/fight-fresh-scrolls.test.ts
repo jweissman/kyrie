@@ -108,7 +108,7 @@ describe('the newest lines in the turn\'s own room, never under the telling\'s h
     // The one cover of every column that scrolls (foundations.css).
     for (const [mark, edge] of [['more\\]::after', 'bottom'], ['above\\]::before', 'top']] as const) {
       const cut = edge === 'top' ? '--cut-head' : '--cut-foot';
-      expect(cover).toMatch(new RegExp(`:is\\([^)]*\\.telling > \\.beat\\b[^{]*\\[data-${mark} \\{\\s*${edge}: [^}]*height: var\\(${cut}, 14px\\);`));
+      expect(cover).toMatch(new RegExp(`:is\\([^)]*\\.telling > \\.beat\\b[^{]*\\[data-${mark} \\{\\s*${edge}: [^}]*height: (?:calc\\()?var\\(${cut}, 14px\\)`));
     }
     expect(css).not.toMatch(/\.telling > \.beat\[[^{]*\{[^}]*mask-image/);
   });

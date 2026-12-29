@@ -5,6 +5,7 @@
   python3 scripts/sitters-cut.py --all      cut every one afresh
   python3 scripts/sitters-cut.py --check    say where a copy is missing, or lets its sitter's own dark through
   python3 scripts/sitters-cut.py smith      only the sitters named
+  python3 scripts/sitters-cut.py --measure  write where the paint of every copy is (data/paintings/paint.json)
 
 The field is the black joined to the picture's top and sides, and black cloth is not quite black: at the picture's own
 size a field's brightest channel is 0 or 1, a black silk cloak's mostly 5 to 12. So the field is what stands at or under
@@ -35,6 +36,10 @@ smooth line and fades inward, over a few pixels where there is paint and slowly 
 curl's shade or a hat's; hair and lace that catch the light beyond it are kept by their own light; and a little of the
 painter's own dark stays about the sitter and thins into the place (DARK), as the light falls off in the picture. The
 copy is as large as the sitting, under web/reader/paintings/cut, by the sitter's id (data/paintings/sources.json).
+
+A page sets a sitter by the paint and never by the picture's frame (DR-548), so where it is is measured from each copy
+once: its left, crown, right and foot, how wide the picture is for its height, and how much of the left and of the right
+side of the picture is cut straight through paint, all in thousandths. Cutting writes it again.
 
 A development aid and the images lane's check (test/sitters-cut-images): the game reads the copies. Needs Pillow, numpy.
 """
@@ -200,11 +205,43 @@ IDS = ids()
 with open(os.path.join(ROOT, 'data/paintings/seen.json')) as f: SEEN = json.load(f)['paintings']
 def copy(name): return os.path.join(OUT, IDS.get(name, f'sitting-{name}') + '.webp')
 
+def crown(on, face):
+    """The top of the head, up from the middle of the face, and never a pike's or a halberd's that stands over it."""
+    tall, wide = on.shape; y = int(face * tall); head = on[int(y - tall * .04):int(y + tall * .04)].mean(0)
+    clear = np.flatnonzero(head < .05); most = np.convolve(head, np.ones(wide // 8), 'same').argmax()
+    head[:max(clear[clear < most], default=0)] = 0; head[min(clear[clear > most], default=wide):] = 0
+    mid, reach = int((head * np.arange(wide)).sum() / head.sum()), wide // 40
+    bare = np.flatnonzero(on[:y, max(0, mid - reach):mid + reach].mean(1) <= .5)
+    return bare[-1] + 1 if len(bare) else 0
+
+def painted(im, face):
+    """Where a cut-out's paint is, in thousandths: left, crown, right and foot, the picture's width for its height, and
+    how much of its left and its right side is cut straight through paint."""
+    on = np.array(im.convert('RGBA'))[..., 3] > 140; tall, wide = on.shape
+    down, across = (np.flatnonzero(on.mean(x) > .006) for x in (1, 0))
+    cuts = [on[:, side].all(1).mean() for side in (slice(2, 8), slice(-8, -2))]
+    return [round(1000 * v) for v in (across[0] / wide, crown(on, face) / tall, (across[-1] + 1) / wide, (down[-1] + 1) / tall,
+        wide / tall, *cuts)]
+
+def measured():
+    rows = {i: painted(Image.open(copy(n)), SEEN[i]['face'] / 100) for n in names() for i in [IDS.get(n, f'sitting-{n}')]}
+    return '{\n "about": ' + json.dumps(PAINT_SAID) + ',\n "paint": {\n' + ',\n'.join(
+        f'  "{i}": {json.dumps(rows[i])}' for i in sorted(rows)) + '\n }\n}\n'
+
+PAINT = os.path.join(ROOT, 'data/paintings/paint.json')
+PAINT_SAID = ('Where the paint is in the cut-out of each sitter of the talk page, measured by scripts/sitters-cut.py '
+    '--measure and never by hand: the left, the crown of the head, the right and the foot of the figure, how wide the picture is for '
+    'its height, and how much of the picture\'s left side and of its right is cut straight through paint, in '
+    'thousandths. A page sets a figure by these (DR-548: Likeness.paint).')
+
 def main(args):
     if args[:1] == ['--nearer']:
         for n in args[1:]:
             nearer(n, Image.open(os.path.join(SITTINGS, n + '.png')).convert('RGB')).save(
                 os.path.join(ROOT, 'assets/portraits', IDS.get(n, f'sitting-{n}') + '.jpeg'), quality=92)
+        return 0
+    if args == ['--measure']:
+        with open(PAINT, 'w') as f: f.write(measured())
         return 0
     asked = [a for a in args if not a.startswith('--')] or names(); bad = 0
     if '--check' in args:
@@ -218,6 +255,8 @@ def main(args):
             # mask of the same sitters steps by over half: 137 and more in 255, where these are under 75).
             most = max(step(im, x).max() for x in (0, 1))
             if most > STEP: print(f'{n}: an edge of {most:.0f} in 255'); bad += 1
+        with open(PAINT) as f:
+            if f.read() != measured(): print('The paint is not where it was measured: --measure'); bad += 1
         if not bad and len(asked) == len(names()): print('Every sitter cut')
         return 1 if bad else 0
     os.makedirs(OUT, exist_ok=True)
@@ -225,6 +264,6 @@ def main(args):
         if os.path.exists(copy(n)) and '--all' not in args and n not in args: continue
         im, share = cut(n); im.save(copy(n), 'WEBP', quality=86, alpha_quality=100, method=6)
         print(f'{n}: {share:.0%} field, {os.path.getsize(copy(n)) // 1024} KB')
-    return 0
+    return main(['--measure'])
 
 if __name__ == '__main__': sys.exit(main(sys.argv[1:]))

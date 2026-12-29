@@ -637,6 +637,8 @@ unchanged: would a player willingly make a fifth expedition?
 - **A light cast lasts its ten minutes,** where it had gone out as it was cast (OR-13495).
 - **A far place taken up as you near it changes nothing where you stand:** two footpads come to the end of your road had
   spoken an hour early.
+- **Whoever you talk with fills the height of the page,** standing on its foot before the place you met them in, and
+  what is said stands beside them on plain black (OR-13523, DR-548).
 
 ## Next to land
 

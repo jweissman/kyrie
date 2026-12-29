@@ -7,7 +7,7 @@ import type { Surface } from 'kyr-lang';
 import type { Counter } from './trade-model';
 import type { Danger } from './danger-sense';
 import type { CharacterSheet, Development, Recruit } from './character-sheet';
-import type { Face } from '../ports/presentation-resources';
+import type { Face, Portrait } from '../ports/presentation-resources';
 import type { CardPicture } from '../ports/card-picture';
 import type { LikenessFrame } from './likeness-frame';
 import type { Stands } from '../rules/pools';
@@ -220,8 +220,7 @@ export interface TargetRow {
   // A painting of someone who could be them: the small copy, the large one for conversation, where the face sits (a
   // percentage of the height, for cropping, and across, of the width), and who painted it, as far as the painting
   // itself says.
-  portrait?: { src: string; large: string; cut?: string; focus: number; across?: number; credit?: string;
-    card?: CardPicture };
+  portrait?: Portrait;
   // One person of a people the paintings show, and none of them theirs (a child, where every child's is given: DR-487,
   // OR-12900): a talk with them is held over the place's own painting, with nobody in it.
   faceless?: true;
@@ -294,8 +293,7 @@ export interface MemberRow {
   // What the last thing done, a development spent on them, made of it (Developments.made).
   made?: string;
   // The painting chosen to be them, where one was (the protagonist's, at creation).
-  portrait?: { src: string; large: string; cut?: string; focus: number; across?: number; credit?: string;
-    card?: CardPicture };
+  portrait?: Portrait;
   // A portrait of someone of their calling, people and presentation, where one fits (see CompanyPortraits).
   face?: Face;
   // Either, as a round frame holds it by its face (see LikenessFrames): what every client draws a member's face by.

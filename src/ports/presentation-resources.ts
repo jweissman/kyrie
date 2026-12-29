@@ -12,8 +12,15 @@ export interface Face { id: string; src: string; medium: string; figure?: string
 // focus: where the face sits down, across: where it sits across, each a percentage of the painting's height or width.
 // card: where the thing is a card of the arcana, its face as every page draws a card (CardPictures, OR-8188).
 // cut: a sitter's figure alone, its field let through, for the place to be seen behind them.
-export interface Portrait { src: string; large: string; cut?: string; focus: number; across?: number; credit?: string;
-  card?: CardPicture }
+// paint: where the paint is in that cut-out, by which a page sets the figure and never by its picture's frame (DR-548).
+export interface Portrait { src: string; large: string; cut?: string; paint?: Paint; focus: number; across?: number;
+  credit?: string; card?: CardPicture }
+// The figure's edges and the crown of the head, each a fraction of the picture's width or height, and how wide the
+// picture is for its height.
+// cut: the sides of the picture the paint is cut straight by. side: the side the figure stands to, so that a cut lies
+// where the page itself ends: the left for one cut most on the left, else the right.
+export interface Paint { left: number; crown: number; right: number; foot: number; wide: number;
+  cut?: 'left' | 'right' | 'both'; side: 'left' | 'right' }
 // kinds: what each emblem of the set is drawn for, where it stands for several things by their kind.
 export interface EmblemSet { about?: string; kinds?: Record<string, string[]>; paths: Record<string, string>;
   text?: Record<string, string> }

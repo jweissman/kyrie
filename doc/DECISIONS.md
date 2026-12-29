@@ -3961,8 +3961,10 @@ OR-13487, OR-12474.
 
 - **At a desk's size the right side is black again,** from the page's head to its foot: what is said and what may be said stand on it, with no card's edge about them. The place is seen on the left, behind whoever is spoken with.
 - **A figure is set by the figure, never by the picture's frame.** Where the paint begins and ends is measured once from the cut-out. The figure stands on the page's foot and against the black, as tall as the page can hold with the head whole.
-- **A side the painter cut straight is hidden:** it lies along the page's foot or against the black, where a cut reads as the page's own edge. One cut on the other side is looked at by itself.
-- **It is chosen by looking:** two or three compositions of the same dozen sitters, the seated and the cut among them, side by side at 1280, 1600 and 1920. The upright page keeps its band, held to the same measure.
+- **A side the painter cut straight is hidden:** it lies along the page's foot, against the black, or, for whoever is cut on the left, against the page's own left edge, where a cut reads as the page's own. Nobody is turned about: a lute would change hands, and most who are cut on the left look right, to the words. Of the few cut on both sides the open one is let go softly into the place. (Trade-off: some seventy of the 237 are flush with the left and not with the black.)
+- **The place goes down into the black** over its last third, so that no line is drawn between them.
+- **Their name heads the black, what they are under it,** on a line apart from what scrolls, as it does upright; no card stands over the place (in place of DR-527's corner). (Trade-off: the words begin some seventy pixels lower.)
+- **It is chosen by looking:** three compositions of the same dozen sitters, the seated and the cut among them, side by side at 1280, 1600 and 1920. Not taken: every figure against the black, those cut on the left turned about; and the figure on black at the page's far right, the words left of it and the place left out, the other reading of the owner's words (the sheets: OR-13523). The upright page keeps its band, held to the same measure.
 
 Source: asks/2026-12-29-the-likeness-in-a-talk.md. Supersedes in part: DR-527 (the place over the whole page, and no column). Adds to: DR-018, DR-379. Capability: I-play/talk-focus.feature. Rows: OR-13523.
 

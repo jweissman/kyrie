@@ -86,8 +86,9 @@ class Newest {
         const own = getComputedStyle(col);
         for (const [on, band, side, pad] of [['data-more', '::after', 'bottom', own.paddingBottom],
           ['data-above', '::before', 'top', own.paddingTop]] as const) {
-          const at = getComputedStyle(col, band)[side];
-          if (col.hasAttribute(on) && parseFloat(at) !== -parseFloat(pad)) { half.push(`${band} ${side} ${at}, not -${pad}`); }
+          // At the edge, or the pixel past it that a column begun at a part of a pixel wants (OR-13523).
+          const at = getComputedStyle(col, band)[side], past = -parseFloat(at) - parseFloat(pad);
+          if (col.hasAttribute(on) && (past < 0 || past > 1)) { half.push(`${band} ${side} ${at}, not -${pad}`); }
         }
         const px = (side: string, on: string) => col.hasAttribute(on)
           ? parseFloat(col.style.getPropertyValue(side)) || 0 : 0;

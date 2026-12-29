@@ -30,6 +30,7 @@ import { TalkScroll } from './talk-scroll';
 import { Scrolled } from './scrolled';
 import type { Depth } from '../../../src/frame/row-depth';
 import { PageFrame } from '../page-frame';
+import { Standing } from '../standing';
 import type { Promoted } from '../../../src/presentation/glance-types';
 
 // Speaking with someone. Their painting, large, with their name on it; beside it the conversation: what they were
@@ -150,11 +151,11 @@ export class TalkStage {
   static aspects(leaves: readonly Leaf[] | undefined): string {
     return [...new Set((leaves ?? []).flatMap(l => l.witnesses.flatMap(w => w.aspects)))].join(' ');
   }
-  // The page is the place's own (DR-527; the owner, 28 December: "ideally conversation reads as 'just' the scene page
-  // with the individual interlocutor sitting presented against the normal scene background"): its painting over the
-  // whole page, as the resting page has it, and whoever is spoken with set in it, left of what is said. One of the talk
-  // page's own sitters, cut out of the black they were painted on, stands in it (OR-8557); a painting of someone who
-  // could be them is hung in it, its edges let go into the place, with who painted it as far as the painting says.
+  // The place is seen behind whoever is spoken with (DR-527), left of the plain black what is said stands on (DR-548;
+  // the owner, 29 December: "going back to the black rhs design"). One of the talk page's own sitters, cut out of the
+  // black they were painted on, stands in it (OR-8557) on the page's foot and as tall as the page, by the figure's own
+  // edges (Standing); a painting of someone who could be them is hung in it, its edges let go into the place, with who
+  // painted it as far as the painting says.
   // A painting that cannot be had (images refused, or the page offline) leaves the plate, as one that does not fit: the
   // Bushweald play without images found a black slab, a broken picture and its painter's credit.
   // Nothing is set over the likeness (OR-1088, OR-1092, the owner, 26 November: the page had borrowed its composition
@@ -174,7 +175,7 @@ export class TalkStage {
       <div className={`sitter${portrait ? '' : ' unpainted'}${cut ? ' in-place' : portrait ? ' hung' : ''}`}>
         <SceneSurface.Painted screen={screen} />
         {portrait && <img src={src} alt="" decoding="async" onError={() => fail([...failed, src!])}
-          style={{ objectPosition: `50% ${cut ? portrait.focus - 8 : portrait.focus}%` }} />}
+          {...cut && portrait.paint ? Standing.by(portrait.paint) : { style: { objectPosition: `50% ${portrait.focus}%` } }} />}
         {/* Credited where the painter is known; nothing said where not ("Painter unrecorded" read as a defect). */}
         {portrait?.credit && <p className="credit">{portrait.credit}</p>}
         {!portrait && <figure className="plate" aria-hidden="true">
@@ -182,11 +183,11 @@ export class TalkStage {
       </div>
     );
   }
-  // Who is spoken with heads the page where a place's name heads its own (DR-527, in place of OR-11373's card on the
-  // line between likeness and words, which the owner would not have drawn: 28 December): on the same ground, at the
-  // same corner, their name and what they are. It is out of the reading, whose first words are the first thing in it
-  // (the owner, 25 December); where and when are the place's, a turn away, and the aside's. With no painting on a
-  // narrow screen, their emblem is small beside the name, the plate's.
+  // Who is spoken with heads the black what is said stands on, wide or upright: their name and what they are on one
+  // line, with no card or rule about it and nothing of it over the place or the likeness (DR-548). It stays while what
+  // is said goes by under it, out of the reading, whose first words are the first thing in it (the owner, 25
+  // December); where and when are the place's, a turn away, and the aside's. With no painting on a narrow screen,
+  // their emblem is small beside the name, the plate's.
   static Speaker({ app, name, role }: { app: ReaderApp; name: string; role?: string }) {
     return (
       <header className="speaker">
