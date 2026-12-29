@@ -57,6 +57,17 @@ describe('a level earned and not yet taken', () => {
     expect(t.gold.map(a => a.label)).toEqual(['To the barrow\'s mouth']);
     expect(t.glance.need ?? []).toEqual([]);
   }, 30000);
+  // The dead take a level and leave what was earned for it: he had it already, and no night gives it back (LevelDrain).
+  // S0's warrior was led to the church's pallet thirty nights running, her friend drained in the barrow and "Ready for
+  // level 2" at every waking (28 December).
+  it('is none of a level that he holds, and the dead have taken from him', async () => {
+    const t = Grown.earned(await Grown.at('delve', town, 'Hob'), 1);
+    await t.play('To the inn');
+    await t.perform(t.gold[0]!.command!);
+    const holds = LevelEarned.drained(t.campaign, 1), { level, toward } = t.look(true).screen.party[1]!;
+    expect([holds, level, toward?.level, toward?.ready]).toEqual([2, 1, 3, false]);
+    expect(t.glance.acts.map(a => a.label)).not.toContainEqual(expect.stringMatching(/bed|pallet/));
+  }, 30000);
   // From the woods to the shrine for the night, and at the shrine back to the woods, twice over: the stair the aim goes
   // to is the town's own, and the one way to it goes out of the town (gold-rounds, s0's thief; OR-13096).
   it('leads to a bed in the town before a place of the town that is come to only from outside it', async () => {

@@ -393,8 +393,8 @@ export class ScreenModel {
         ...(background ? { background } : {}), level: m.level, hp: m.hp, maxHp: m.maxHp, mana: m.mana,
         maxMana: m.maxMana, ...(m.maxSlots ? { slots: m.slots, maxSlots: m.maxSlots } : {}),
         ...(m.prepared ? { spells: this.prepared(m.prepared, m.ready ?? []) } : {}),
-        experience: m.experience, gold: m.gold, next: Advancement.next(m.classId, m.level),
-        ...this.progress(m.level, m.experience, Advancement.next(m.classId, m.level)),
+        experience: m.experience, gold: m.gold, next: Advancement.next(m.classId, m.holds ?? m.level),
+        ...this.progress(m.holds ?? m.level, m.experience, Advancement.next(m.classId, m.holds ?? m.level)),
         conditions: m.conditions.filter(c => !this.boon(c)).map(c => this.condition(c)), ...Standing.of(m),
         // A flame put out is carried, not a boon held (the body plan's light cell says it: WornSlots.lit).
         boons: m.conditions.filter(c => this.boon(c) && (unlit && m.hp > 0 || !WornSlots.flames[c]))
@@ -418,7 +418,8 @@ export class ScreenModel {
     return as ? grouped.targets.get(as) ?? [] : [];
   }
 
-  // How far a companion is from the next level, and what it brings: in a sentence, and as what it is (AR-05).
+  // How far a companion is from the next level, and what it brings: in a sentence, and as what it is (AR-05). Of the
+  // level they hold: one the dead have drained had been "Ready for level 2" for good, which no night gives back.
   private static progress(level: number, have: number, next: string[]): Pick<MemberRow, 'progress' | 'toward'> {
     const need = Advancement.threshold(level + 1), ready = need <= have;
     const to = `level ${level + 1}${next.length ? `, which brings ${next.join(', ')}` : ''}`;
