@@ -72,18 +72,18 @@ SCENE mossop-after with mossop when alight()
 MOSSOP. I know it is. I heard it go up the Hearth. A flue tells you what is in it, if you have been fifty-one years listening.
 *He feels under the pillow for a purse, which is what the doctor from Gaunt left of it.*
 MOSSOP. It was to buy me breath. You had the better use for yours.
-(mossopTold) (+20 gold)
+(mossopTold) (20 gold more)
 > [id mossop_struck] [once only] [when litStruck(party) and not mossopTold(party)] Tell Mossop the ember went out, and what was struck
 *He is quiet for as long as it takes to whistle down a pipe and be answered.*
 MOSSOP. In the winter of 'fourteen I sneezed in the pot. I was nineteen. I struck it again with a boot-nail, and told the Warden's mother it was a good coal, and she said that it was. I have told nobody that but you, and the pipe.
 *He gives you the purse from under his pillow. It is what the doctor from Gaunt left of it.*
-(mossopTold) (+20 gold)
+(mossopTold) (20 gold more)
 > [id mossop_pan] [once only] [when litBrazier(party) and not mossopTold(party)] Tell Mossop what the town was lit from
 MOSSOP. Jonty's pan. Then it has been on their feet since the frost.
 *He laughs until his chest stops him.*
 MOSSOP. A fire is only what somebody has kept. I could have told them that. Nobody asks a sweep.
 *He gives you the purse from under his pillow. It is what the doctor from Gaunt left of it.*
-(mossopTold) (+20 gold)
+(mossopTold) (20 gold more)
 > [id mossop_night] [once only] [when litAnyhow(party) and not mossopTold(party)] Say what you did, and what you did not
 *He hears it with his eyes on the pipe.*
 MOSSOP. You came. There was a square full of people in coats, and you were the one that knocked. I shall not say it was enough. I lay in this bed.
@@ -171,15 +171,15 @@ CRESSY. You hold a roof from the right wall, slantwise, three poles at least, an
 > [id cressy_pay] [once] [when knows(party, props_known) and pimUp(party)] [unless cressyHushed] Take his forty crowns to say nothing
 CRESSY. It is not a bribe. It is a gratuity. For discretion.
 *He counts it into your palm, and he cannot look at it.*
-(+40 gold) (cressyPaid)
+(40 gold more) (cressyPaid)
 > [id cressy_hush] [once] [when pimUp(party)] [unless cressyPaid] Tell him you will keep it from the Warden
 CRESSY. I do not deserve it. I will have it, I suppose.
 *He begins to cry, quietly, like a man who has been told he is not to be hanged.*
 (cressyHushed)
-> [id cressy_say] [once] [when pimUp(party)] [unless cressyPaid] [unless cressyShamed] Tell him he will say it in the Hall, to the Warden's face
+> [id cressy_say] [once] [when pimUp(party) and not cressyPaid(party)] [unless cressyShamed] Tell him he will say it in the Hall, to the Warden's face
 *He is silent a good while.*
 CRESSY. I think that is correct. I think I knew it was.
-(check persuasion fair) (cressyShamed)
+(check persuasion fair) (5 minutes) (cressyShamed)
 OTHERWISE:
 CRESSY. I could not. I could not. I could go to the sea and sell eels, and nobody would know I had ever been anything.
 ---

@@ -156,6 +156,7 @@ export class ModuleNamespace {
     // largest copy of an install (compile-once-plan.md step 3).
     return CheckedActions.derived({ ...action, id: shared ? action.id : `${this.bindings.id}__${action.id}`,
       identity: this.identity(action, shared), name: this.text(action.name, bound),
+      ...(action.description ? { description: this.text(action.description, bound) } : {}),
       ...(action.report ? { report: this.text(action.report, bound) } : {}),
       ...(action.otherwise ? { otherwise: this.text(action.otherwise, bound) } : {}),
       ...(action.told ? { told: action.told.map(t => ({ ...t, text: this.text(t.text, bound),

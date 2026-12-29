@@ -7,6 +7,7 @@ import { Doable } from '../../../src/presentation/doable';
 import { PlayerView } from '../../../src/presentation/player-view';
 import { ScreenModel } from '../../../src/ui/screen-model';
 import { NewsFold } from '../../../src/ui/news-fold';
+import { AsMeant } from '../../support/as-meant';
 import { GoldenWalk } from '../../support/golden-walk';
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. Interface › The first day's load (FH-25): the
@@ -26,7 +27,7 @@ describe('Interface › The first day\'s load', () => {
     const day = () => c.world.number(ModuleWriter.call('day', 'clock'));
     let aims = 0, turns = 0, notes = 0;
     for (const line of GoldenWalk.lines()) {
-      const s = await r.ask(line);
+      const s = await AsMeant.ask(r, line);
       if ('error' in s) { throw new Error(`${line}: ${s.error}`); }
       if (day() > 1) { break; }
       turns++;
