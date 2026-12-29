@@ -14,7 +14,7 @@ import { FightSave } from './support/fight-save';
 // foe's plate, set whose turn and the hand's own line ("Shoot with the dart: whom?", "More abilities") in one cell of
 // the grid, one over the other, and drawn the reticle's row mark and chance over a card's words; on a phone the hand
 // stood under a foe cut at the field's fold. At a desk's 1280 by 800 and a phone's 390 by 844, in the painted page, as
-// the fight is first drawn, with a kind opened and while aiming: no box of the menu (a row, the hand's line, Back)
+// the fight is first drawn, with a kind opened and while aiming: no box of the menu (a row, the hand's line)
 // meets a foe's card, the telling or whose turn, each as much of it as is in view (what a box that scrolls hides is not
 // drawn); every foe with a painting draws it, whole, inside its card.
 const sizes = [[1280, 800], [390, 844]] as const;
@@ -106,7 +106,8 @@ describe('a fight\'s rows clear of its cards, its foes in their likenesses', () 
       // What folds the rest of the hand: its own moves stand in it with no kind to open first (OR-11154).
       await row(/^(Abilities|Spells|More)/).click(); await page.waitForTimeout(400);
       states.kind = await seen(page);
-      await row(/^Back/).click(); await page.waitForTimeout(400);
+      // Left by the × in the page's corner, as a talk is: no row of the hand (OR-13469).
+      await page.locator('[data-control="page-away"]').click(); await page.waitForTimeout(400);
       await page.locator('.fight .hand-menu .choice-row').first().click(); await page.waitForTimeout(600);
       expect(await page.locator('.fight .fighter.target').count()).toBeGreaterThan(0);
       states.aiming = await seen(page);
@@ -234,7 +235,7 @@ describe('a fight\'s cards at a laptop\'s, a desk\'s and a phone\'s sizes (OR-73
       if (await row(/^(Abilities|Spells)/).count()) {
         await row(/^(Abilities|Spells)/).click(); await page.waitForTimeout(400);
         await look('a kind opened');
-        await row(/^Back/).click(); await page.waitForTimeout(400);
+        await page.locator('[data-control="page-away"]').click(); await page.waitForTimeout(400);
       }
       // Aiming, where the blow asks whom (against one it is struck at once).
       await page.locator('.fight .hand-menu .choice-row').first().click(); await page.waitForTimeout(600);
