@@ -6,6 +6,7 @@ import { Words } from '../../../src/presentation/words';
 import { Grave } from '../../../src/presentation/grave';
 import type { ZxRow } from './zx-rows';
 import type { Frame } from '../../../src/creation/protocol';
+import { Notebook } from '../../../src/frame/notebook';
 import { SheetTold } from '../../../src/frame/sheet-told';
 import { SheetFacts } from '../../../src/frame/sheet-facts';
 import { StoryTold, type StoryKind, type StoryPart } from '../../../src/frame/story-told';
@@ -192,7 +193,9 @@ export class ZxSides {
   // What a page of a sheet says: the engine's words of it.
   private static read(app: ReaderApp, m: MemberRow | undefined): ZxLine[] {
     if (app.state.view === 'story') { return ZxSides.log(app); }
-    return [...(app.menu.page?.says ?? []).map(text => ({ text: ZxPages.plain(text), kind: 'line' as const })),
+    const { says = [], asked = [] } = app.menu.page ?? {};
+    const lines = (kind: string, said: string[]) => said.map(text => ({ text: ZxPages.plain(text), kind }));
+    return [...lines('line', says), ...lines('goal', asked.length ? [Notebook.titles.asked] : []), ...lines('line', asked),
       ...m && app.menu.page?.inventory && !app.menu.page.inventory.item ? ZxSides.load(m) : [], ...m ? ZxSides.known(m, app.menu.page?.of) : []];
   }
   // What an act done from it came to, as the engine tells it there (SheetTold), last and never out of sight.
