@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { GoldBreach } from '../support/gold-breach';
 import { HomeTown } from '../support/home-town';
+import { LevelEarned } from '../support/level-earned';
 import { Tiny } from '../support/tiny';
 
 // What the company needs of a town is had before its aim takes it out of there again (TownFirst, OR-13283): what it is
@@ -57,6 +58,22 @@ describe('a town come home to', () => {
     const owed = await HomeTown.come(1, 'Initially Assert wontBuy(osk, gem).', 'Initially Assert wontBuy(osk, ring).', HomeTown.owed);
     await owed.play('^To the gate');
     expect(four(owed)[0]).toBe('Claim from Osk the bounty on the rats');
+  });
+  // S0's cleric, home with three hurt and a level to take: three tended, a press for each, and then to the bed. And
+  // talirawe's warrior, who bought a draught as her aim asked, was led to sell it back at the next press (28 December).
+  it('has the hurt mended by the night that is due, and a draught kept for when it is wanted', async () => {
+    const tonic = ['Initially Assert wontBuy(osk, gem).', 'Initially Assert wontBuy(osk, ring).',
+      `Kind day_tonic "a day tonic" is consumable worth 20 using "Heal (2d4) health to ally." described "Something warm.".
+      Item tonic "a day tonic" is day_tonic at green. Initially Set pays(osk, day_tonic) to 12.`];
+    const home = async (earned: boolean) => {
+      const t = await HomeTown.come(0.4, ...tonic);
+      if (earned) { LevelEarned.by(t.campaign); }
+      return t.play('day tonic: Take', '^To the gate', '^To the green');
+    };
+    const spared = await home(false), t = await home(true), hurt = t.screen.party[1]!.id;
+    expect(spared.glance.turn).toMatchObject({ who: hurt, choice: `mend:${hurt}` });
+    expect([t.glance.turn?.who, four(t)[0]]).toEqual([hurt, '*To the long house, for a bed']);
+    expect([...four(spared), ...four(t)].filter(l => l.includes('to sell'))).toEqual([]);
   });
   // Pufopude's warrior, sixteen finds on him: to the bed, back to sell them and to the bed again, twice (28 December).
   it('has the sale before the bed, though whoever buys has a question for the company', async () => {
