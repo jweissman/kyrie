@@ -53,7 +53,8 @@ export interface ExchangeLine extends Typed {
   // Of a word said as its talk opened: told before the company's word (their greeting; Spoken.greeted). And a question
   // the one spoken with puts, its answers offered under it (RuleWords.askers). And the words of what stops the company
   // where it stands, to be answered first (a warning's: RuleWords.taught).
-  before?: true; asks?: true; halts?: true;
+  // passed: said on a leg of the journey before the one it ended with (Spoken.passed).
+  before?: true; asks?: true; halts?: true; passed?: true;
 }
 // notes: in the narration's words, for the terminal; noted: the same by kind, for the page (AR-05).
 // aims: the aims it took up, by id with their words (the notes say them too, in the narration's words).
@@ -482,7 +483,7 @@ export class Narrator {
     // Averne's answer: OR-12916), but for a warning, which the answer is given in the face of.
     const answer = action?.schema === 'recruit' && !events.some(e => e.halts) ? voiced : [], rolled = Spoken.rolled(event.speaker, fight, feedback);
     const lines: ExchangeLine[] = [...before,
-      ...first ? opened : [], ...(feedback.way ?? []).map(({ kept, ...l }) => ({ ...l, kind: kept ? 'change' as const : 'event' as const })),
+      ...first ? opened : [], ...Spoken.passed(feedback.way),
       ...waiting ? seen.filter(l => l.text !== feedback.result) : [], ...feat, ...changing ? events : [],
       ...rolled, ...done, ...first ? [] : opened, ...spoken.map(text => ({ text, kind: 'speech' as const, by: speaker! })),
       ...answer, ...changing || fight ? [] : events, ...answer.length ? [] : voiced, ...put, ...asks,

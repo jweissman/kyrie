@@ -39,7 +39,7 @@ export class LitPlace {
     // of a hand (OR-12450). A trap's sign is not, where the same light has made it out for what it is (MadeOut).
     const { harms, made } = at.traps;
     const over = GlanceLines.signs(others.map(s => ({ id: s.def.id, text: s.line.text })), at.defs, made);
-    const whole = others.filter(s => !over.has(s.def.id) && (this.bears(at, s) || at.warns(s.def)
+    const whole = others.filter(s => !over.has(s.def.id) && (AskedAbout.bears(at, s.def) || at.warns(s.def)
       || s.def.aspect === 'sound' || (!!s.def.about && harms.get(s.def.about))));
     // So is anything that came of it besides (a hall beheld), and the place then by its first sentence.
     const news = lines.filter(l => !l.update && l.kind !== 'telling' && !seen.some(s => s.line === l));
@@ -84,10 +84,5 @@ export class LitPlace {
   private static made(line: ExchangeLine): string { return (line.source ?? '').split('@')[0]!.replace('observation:', ''); }
   private static scene(def: Observation, here: string): boolean {
     return def.place === here && !def.about && (def.anchor ?? 'at') === 'at' && (def.aspect ?? 'fixture') === 'fixture';
-  }
-  private static bears(at: Lighting, { line, def }: Seen): boolean {
-    const part = { text: line.text, ...def.teaches ? { teaches: def.teaches } : {},
-      ...def.aspect ? { aspect: def.aspect } : {} };
-    return AskedAbout.marked(at, [{ parts: [part] }]).some(p => p.parts.some(x => SceneBudget.bears(x)));
   }
 }

@@ -104,7 +104,7 @@ export class SceneBudget {
   // brother's greeting and the dog's).
   static readonly heldable: ReadonlySet<string> = new Set(['telling', 'event', 'speech']);
   static typed(paragraphs: { parts: Part[] }[],
-    presence: string[], gone: string[], arrival: { text: string; kind: string }[] = []): Budgeted {
+    presence: string[], gone: string[], arrival: { text: string; kind: string; passed?: true }[] = []): Budgeted {
     const lines: BudgetLine[] = [...paragraphs.flatMap((p, group) => p.parts.map((part, j): BudgetLine => ({
       text: part.text, group, kind: part.over ? 'over' : SceneBudget.bears(part) ? 'bearing'
         : group === 0 && j === 0 ? 'lead' : 'standing' }))),
@@ -128,7 +128,7 @@ export class SceneBudget {
   // the words of what stops it there, to be answered first (a warning's: the king's rising in his barrow had been held
   // behind the two sentences of what his level was for).
   static arriving(event: Pick<CampaignEvent, 'consequences'>, lines: readonly ExchangeLine[], noted?: readonly Note[]):
-    { text: string; kind: string; update?: true }[] {
+    { text: string; kind: string; update?: true; passed?: true }[] {
     const kept = (event.consequences ?? []).some(o => o.kind === 'joined' || o.kind === 'parted');
     const all = this.first(lines, noted), offers = this.offers(noted) ? all.find(l => this.rank(l) === 1) : undefined;
     return all.filter(l => l.kind !== 'roll' && l.kind !== 'fight')
@@ -155,14 +155,15 @@ export class SceneBudget {
     const held = new Set(unsaid), told = arrival.filter(l => !l.update && !held.has(l.text)).map(l => l.text);
     return [...told, ...gone].reduce((n, t) => n + SceneBudget.count(t), 0);
   }
-  // Which lines of what came of coming here the glance tells: the first, any that is not the telling of it (a change,
-  // a revelation, a turn of a fight), and the rest while room is left.
-  private static arrived(lines: { text: string; kind: string }[], room: number): { unsaid: string[] } {
-    let used = 0;
+  // Which lines of what came of coming here the glance tells: the first of the place's own (what was learned on the way
+  // stands before it, OR-13500), any that is not the telling of it (a change, a revelation, a turn of a fight), and the
+  // rest while room is left.
+  private static arrived(lines: { text: string; kind: string; passed?: true }[], room: number): { unsaid: string[] } {
+    let used = 0; const first = lines.findIndex(l => !l.passed);
     const unsaid: string[] = [];
     lines.forEach((l, i) => {
       const n = SceneBudget.count(l.text);
-      if (i > 0 && SceneBudget.heldable.has(l.kind) && used + n > room) { unsaid.push(l.text); return; }
+      if (i !== first && SceneBudget.heldable.has(l.kind) && used + n > room) { unsaid.push(l.text); return; }
       used += n;
     });
     return { unsaid };

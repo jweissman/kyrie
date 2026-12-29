@@ -35,11 +35,8 @@ import { Oracle, type OracleAct } from '../../src/presentation/oracle';
 import { EngineAside } from './engine-aside';
 import { AwaitedStagings } from '../../src/campaign/awaited-stagings'; import { Likenesses } from '../../src/presentation/likenesses';
 import { Glance } from '../../src/presentation/glance'; import { DangerAhead } from './danger-ahead'; import { DangerSense } from '../../src/presentation/danger-sense';
-import { FlightMarks } from './flight-marks'; import { BoundJourney } from './bound-journey'; import { LegTold, type LegPassed } from './leg-told'; import { Earned } from 'kyr-lang'; import { Atmospheres } from '../../src/presentation/atmosphere'; import { Scenery } from '../../src/ui/scenery'; import { Serials } from './serials';
+import { FlightMarks } from './flight-marks'; import { BoundJourney } from './bound-journey'; import { LegTold, type LegPassed, type Trail } from './leg-told'; import { Earned } from 'kyr-lang'; import { Atmospheres } from '../../src/presentation/atmosphere'; import { Scenery } from '../../src/ui/scenery'; import { Serials } from './serials';
 
-// A journey as it goes: each leg as it was told, and the frame the last one left, if it left one. passed: where the
-// last leg was told by its receipt, the host as it was before it (see passed), for the frame built where it ends.
-interface Trail { legs: NonNullable<Frame['travel']>['legs']; last?: Frame; passed?: { country?: string; recap: boolean } }
 // What the page said was done (EngineAside.said); for a journey's leg, the act of the way taken and where the leg goes.
 interface Context { said: string; move: boolean; named: boolean; way?: string; to?: string }
 
@@ -306,7 +303,7 @@ export class EngineHost {
   private bound?: string; private boundFor?: string; private travelling = false; private trail?: Trail;
   private async travel(destination: string): Promise<Frame> {
     const session = this.session; if (!session) { throw new Error('No game is under way'); }
-    const trail: Trail = this.trail = { legs: [] };
+    const trail: Trail = this.trail = { legs: [], taught: [] };
     this.bound = destination;
     this.boundFor = Undertakings.aimedAt(session.campaign, destination);
     // Kept once it ends, not after every leg (each a whole game written out: AX-05, a journey of four legs had kept
@@ -340,13 +337,15 @@ export class EngineHost {
     const trail = this.trail!;
     const view = await this.act(command, { said, move: true, named: false, ...this.wholeLegs ? {} : { way: id, to } });
     const passed = this.wholeLegs ? undefined : LegTold.of(this.session!.campaign, this.told!, view);
-    if (passed) { this.passed(trail, passed); } else { this.framed(trail, this.settled()); }
-    return this.session!.campaign.history.at(-1)!;
+    if (passed) { this.passed(trail, passed); } else { this.framed(trail); }
+    const { campaign } = this.session!, event = campaign.history.at(-1)!;
+    trail.taught.push(Travel.taught(campaign, event, to)); return event;
   }
-  private framed(trail: Trail, last: Frame, at = trail.legs.length) {
-    trail.last = last; trail.passed = undefined;
-    trail.legs[at] = { place: last.screen.place.name, id: last.screen.place.id, at: last.screen.clock,
-      journey: last.leaf.journey ?? [], lines: (last.leaf.exchange?.lines ?? []).map(l => l.text) };
+  // What the legs before it taught is told with it (its own feedback's way), and is not its own to keep.
+  private framed(trail: Trail, at = trail.legs.length) {
+    this.told = LegTold.after(trail, at, this.told!);
+    const last = trail.last = this.settled(); trail.passed = undefined;
+    trail.legs[at] = LegTold.framed(trail, at, last);
   }
   // A leg told by its receipt leaves the host as its frame would have (see leaf): the country it came into, the told
   // marked, a recap let go; and the journey held let go where its aim is no longer followed (see journeying). What it
@@ -362,7 +361,7 @@ export class EngineHost {
   private ended(trail: Trail) {
     const passed = trail.passed; if (!passed) { return; }
     this.country = passed.country; this.resumed = passed.recap;
-    this.framed(trail, this.settled(), trail.legs.length - 1);
+    this.framed(trail, trail.legs.length - 1);
   }
   // Coming to a march-stone draws the country beyond it, the first time: some seconds, once, said while it lasts. It
   // is drawn as part of the command (see PlaySession.extend), so a replay of the game draws it too.

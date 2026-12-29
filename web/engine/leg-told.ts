@@ -7,12 +7,20 @@ import { Patience } from '../../src/presentation/patience';
 import { PlayerFrame } from '../../src/presentation/player-frame';
 import { Narrator, type Told } from '../../src/presentation/narrator';
 import { Typography } from '../../src/presentation/typography';
+import type { Frame } from '../../src/creation/protocol';
+import type { Travel } from '../../src/session/travel';
 
 // A leg of a journey as the page tells a leg passed (Frame.travel's legs: where it came, when, how the way went, and
 // what came of it there), and the country it came into, which the next page's heading reads.
 export interface LegPassed {
   place: string; id: string; at: string; journey: string[]; lines: string[]; country?: string;
 }
+
+// A journey as it goes: each leg as it was told, and the frame the last one left, if it left one. passed: where the
+// last leg was told by its receipt, the host as it was before it (see passed), for the frame built where it ends.
+// taught: what each leg taught (Travel.taught), told on the page the journey ends on.
+export interface Trail { legs: NonNullable<Frame['travel']>['legs']; taught: ReturnType<typeof Travel.taught>[]; last?: Frame;
+  passed?: { country?: string; recap: boolean } }
 
 // A journey's leg told from its receipt, not from a frame built for it (AX-05; platform-separation.md, the trust
 // thread's second step): the page tells a leg passed by where it came, when, and what came of it, and the place's
@@ -29,6 +37,17 @@ export class LegTold {
     const journey = (told.event.voiced ?? []).filter(v => v.kind.startsWith('journey')).map(v => Typography.curl(v.text));
     return { place: place.name, id: place.id, at: FictionalTime.at(view.elapsed, view.minutes), journey,
       lines: Narrator.passed(campaign, { place, observed: view.observations }, told), ...country ? { country } : {} };
+  }
+  // What came of a leg told by its frame, with what the legs before it taught (OR-13500): said where the journey ends,
+  // whatever the room, though the words were said a leg back; and the leg as it is kept, without them.
+  static after(trail: Trail, at: number, told: Told): Told {
+    const way = trail.taught.slice(0, at).flat();
+    return way.length ? { ...told, feedback: { ...told.feedback, way } } : told;
+  }
+  static framed(trail: Trail, at: number, { screen, leaf }: Frame): Trail['legs'][number] {
+    const before = new Set(trail.taught.slice(0, at).flat().map(w => Typography.curl(w.text)));
+    return { place: screen.place.name, id: screen.place.id, at: screen.clock, journey: leaf.journey ?? [],
+      lines: (leaf.exchange?.lines ?? []).map(l => l.text).filter(t => !before.has(Typography.curl(t))) };
   }
   // Whether what is told of the leg reads the place's screen: a warning here, or anyone here who could be fought.
   // The fights' rows alone (PlayerFrame.only), as Travel reads them: not the whole frame, which a leg told by its
