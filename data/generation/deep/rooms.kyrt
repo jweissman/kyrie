@@ -346,7 +346,7 @@
   // my half seal into the mud" had been said with no seal given, and nobody to ask who Thess was (OR-12252).
   // And whoever asked after her may choose to go and find her (seeks, DR-541).
   Entity mint_sought: fact "{boss} keeps {house}, under the hill.".
-  Topic mint_boss with {patron} "{who}" when mint_aided() and mint_claim(mint_8_guard, {patron}) once {
+  Topic mint_boss with {patron} "{ask}" when mint_aided() and mint_claim(mint_8_guard, {patron}) once {
     Says "{told}".
     On discuss { Assert knows(actor, mint_sought). }
   }

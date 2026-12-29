@@ -8,8 +8,8 @@ import type { Said } from './runner';
 // What the runner says on a turn of the company and its aims, beside the offer (Runner.said): the aims held, how the
 // one followed goes on, who goes with the one who plays, and the story's end.
 export class RunnerSaid {
-  // And what the company asked after, beside them (AskedKept): each with who told it, and followed by its id as an aim
-  // is. An aim of what it was only told unasked is on neither page.
+  // And what the company asked after, beside them (Undertakings): each with who told it, and followed by its id as an
+  // aim is. An aim of what it was only told unasked is on neither page.
   static aims(screen: Screen): Pick<Said, 'aims' | 'askedAfter'> {
     const aims = screen.aims?.filter(a => !a.unasked) ?? [];
     return { ...aims.length ? { aims: aims.map(a => ({ id: a.id, text: Typography.plain(a.text),

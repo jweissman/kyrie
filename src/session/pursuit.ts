@@ -17,7 +17,7 @@ import { AimSuccession } from './aim-succession';
 export class Pursuit {
   // The player's choice in the notes; none, and nothing is followed.
   static follow(campaign: Campaign, id?: string) {
-    // One of what the company asked after is an aim from now (AskedKept).
+    // One of what the company asked after is an aim from now (Undertakings).
     const chosen = id ? Processes.choose(campaign, id) : undefined;
     if (chosen) { campaign.commitWorld(chosen); }
     const current = campaign.tickState.current;

@@ -17,7 +17,7 @@ import { ScenarioWord } from './scenario-word';
 // the green (RegionGates.course), so that a company may go and see; it comes to the adventure itself there, as by the
 // town's own lead (Frontier.province). It gives no aim: six in a day would be six errands, where the town leads to one
 // at a time. But one the company asked for is kept, under "What you asked after" and below what it means to do, and is
-// an aim once the player chooses it (DR-541; AskedKept): the champion's dog in the dale, asked for and looked for in
+// an aim once the player chooses it (DR-541; Undertakings): the champion's dog in the dale, asked for and looked for in
 // the notes, was nowhere to be found. Which come first, and to whom, is the world's own.
 interface Telling { country: Country; id: string; who: string; way: string; gate: string; course: string[];
   host: string }
