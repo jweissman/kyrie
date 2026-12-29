@@ -34,8 +34,9 @@ import { MarkAsked, type Asked } from './mark-asked';
 export interface Why { aspect: Aspect; means: string; said: string; source: Source; signal: Signal }
 export type More = 'press' | 'beside';
 // - asked: what a marked row answers when the player asks why it is marked (MarkAsked), whole.
-export interface Depth { intent: string; title: string; says?: string; stake?: string; why?: Why[]; more?: More;
-  asked?: Asked[] }
+// - odds: which of what it stakes is how its try looks, the last a row with no room for all of it leaves out (few).
+export interface Depth { intent: string; title: string; says?: string; stake?: string; odds?: string; why?: Why[];
+  more?: More; asked?: Asked[] }
 // What a row stakes, as its act says it.
 export type Staked = Pick<Choice, 'costs' | 'final' | 'spends' | 'follows' | 'looks' | 'disabled'> & { fight?: string };
 // What of a depth a second look is said from.
@@ -63,7 +64,8 @@ export class RowDepth {
     // What stands on the row itself is not said again beneath it.
     const says = this.beyond(intent, title.split(' · ').filter(s => !stakes.includes(s)).join(' · '));
     const more = !!says || why.length > 0, stake = stakes.join(' · '), asked = MarkAsked.of(leaves);
-    return { intent, title, ...says ? { says } : {}, ...stake ? { stake } : {}, ...why.length ? { why } : {},
+    return { intent, title, ...says ? { says } : {}, ...stake ? { stake } : {},
+      ...staked.looks && stakes.includes(staked.looks) ? { odds: staked.looks } : {}, ...why.length ? { why } : {},
       ...asked.length ? { asked } : {}, ...more ? { more: Presses.held(press) ? 'press' as const : 'beside' as const } : {} };
   }
   // A danger's why without how its fight would go, where the row says that ("Danger: easily won: It is no match for
@@ -82,6 +84,14 @@ export class RowDepth {
   // hours.
   static staked(stake: string | undefined, drawn: string): string {
     return (stake?.split(' · ') ?? []).filter(s => !drawn.includes(s)).join(' · ');
+  }
+  // What a row says of it with no room for the whole, the longest first: a check's odds with the coin and hours before
+  // them, the odds alone, and those in one word; of what is no check, the first. The hours had been kept and the odds
+  // let go ("Work out the missing wheel's teeth", of "2h · unlikely"), and in a talk all of it (OR-12463).
+  static few({ stake, odds }: Pick<Depth, 'stake' | 'odds'>, drawn: string): string[] {
+    const said = this.staked(stake, drawn).split(' · ').filter(Boolean), at = said.indexOf(odds ?? '');
+    return at < 0 ? said.slice(0, 1)
+      : [...new Set([said.slice(0, at + 1).join(' · '), odds!, odds!.replace(/^an (even) chance$/, '$1')])];
   }
   // A row's own note less what stands on the row itself (its price, its hours).
   static unstaked(note: string | undefined, stake: string | undefined): string | undefined {

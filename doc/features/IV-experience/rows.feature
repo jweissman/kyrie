@@ -2132,3 +2132,29 @@ Feature: Rows, lenses and the frame
     Status: closed (29 Dec, first-fight-1229): "easily won" stands at the right of "Attack the dead cat", as a price does
       (RowStakes, Depth.stake), and the line under the rows no longer says it over again
     When: M22-beta, Game
+
+  @OR-12463 @P2 @defect
+  Scenario: A row with no room for all it stakes keeps how its try looks
+    Wanted: At 390 the odds of a check gave way to its words: a row said "2h", or nothing, where at a desk it said "2h · one try
+      · unlikely", and in a talk and on a lens's page no phone's row said them | the cold plays of 28 and 29 December, looked
+      at again on a phone, 29 December
+    Spec: test/small/row-depths.test.ts
+    In: the engine's question
+    Test: keeps a check's odds on a row with no room for all it stakes, in one word at the least (OR-12463)
+    Status: closed (29 Dec, beside-fight-1229): the few words of a row are given in order, the longest first, and it says the
+      first there is room for (RowDepth.few, RowAside): "2h · unlikely", then "unlikely"; for "an even chance", "even". A
+      talk's row and a lens's have their few words as a place's do. A row stays one line, so the longest of them on a phone
+      say no odds until they are lit
+    When: M22-beta, Game
+
+  @OR-12466 @P2 @defect
+  Scenario: A counter's rows keep their price and their odds on a phone
+    Wanted: At 390 a candle, a lantern and a flask of oil stood on the trader's counter with no price, since what each is for
+      had no room beside it; and "Haggle with Myriil · Pernel tries it · an even chance" was cut at the edge of its row | the
+      counter photographed for OR-12463 and OR-12464, 29 December
+    Spec: test/small/row-depths.test.ts
+    In: the engine's question
+    Test: keeps a ware's price on its row whatever more is said of it, and the odds of a haggle over it (OR-12466)
+    Status: closed (29 Dec, beside-fight-1229): a ware's few words are its price and how many are left, then its price
+      (TalkStage.traded); and a counter's other rows have the depths the engine gives them, as the talk's own rows do
+    When: M22-beta, Game
