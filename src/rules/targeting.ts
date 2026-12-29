@@ -174,7 +174,8 @@ export class Targeting {
     if (effect.kind === 'apply' && WeaponMagic.binds(effect)
       && !WeaponMagic.eligible(fighter.equipment?.weapon, effect.status, fighter.statuses)) { return false; }
     // Reserve limited places in mass cures and inflictions for creatures they can help or hurt.
-    if (effect.kind === 'heal' && fighter.hp >= fighter.maxHp && (effect.targetTrait === 'undead'
+    if (effect.kind === 'heal' && fighter.hp >= fighter.maxHp && (effect.targetTrait === 'construct'
+      || effect.targetTrait === 'undead'
       || (effect.targetTrait === 'living' && effect.target === 'allies'))) { return false; }
     if (effect.targetWithoutRace && effect.targetWithoutRace === fighter.raceId) { return false; }
     return (!effect.targetTrait || this.bears(fighter, effect.targetTrait))

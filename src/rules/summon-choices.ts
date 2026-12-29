@@ -11,12 +11,14 @@ const tiers = ['', '', '_ii', '_iii', '_iv', '_v', '_vi', '_vii', '_viii', '_ix'
 // Keep the local draw as the plain command. A named choice always calls one kind, even for a group.
 export class SummonChoices {
   private static readonly family = /^summon_monster(?:_i{2,3}|_iv|_vi{0,3}|_ix)?(?:_divine)?$/;
-  static has(id: string) { return this.family.test(id); }
+  private static readonly undead = /^summon_undead_(?:i{1,3}|iv|v)$/;
+  static has(id: string) { return this.family.test(id) || this.undead.test(id); }
   static base(id: string) {
     const at = id.indexOf('__call_');
     if (at > 0 && this.has(id.slice(0, at))) { return id.slice(0, at); }
   }
   private static list(base: string, tier: number) {
+    if (this.undead.test(base)) { return 'summon_undead' + (tier === 1 ? '_i' : tiers[tier]); }
     return 'summon_monster' + tiers[tier] + (base.endsWith('_divine') ? '_divine' : '');
   }
   private static key(id: string, tier: number, creature: string) {
@@ -49,7 +51,9 @@ export class SummonChoices {
     if (source?.kind !== 'summon') { return; }
     const creature = source.roster?.find(k => this.key(original, tier, k) === id);
     if (!creature || !Bestiary.isSpecies(creature)) { return; }
-    const gap = base.spell.level - tier, count = !gap ? '1' : gap === 1 ? '1d3' : '1d4+1';
+    const gap = base.spell.level - tier;
+    const counts = this.undead.test(original) ? ['1', '2', '4'] : ['1', '1d3', '1d4+1'];
+    const count = counts[Math.min(2, gap)]!;
     const effect: Call = { kind: 'summon', target: 'self', creature, level: source.level,
       duration: own.duration, amount: Amounts.of(count) };
     const name = Bestiary.creature(creature).name;

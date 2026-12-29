@@ -4339,6 +4339,12 @@ matches separately. Adds to DR-592. Source: asks/2026-12-29-wizard-eighty.md.
 Use shared rules to close gaps in targeting, saving throws and duration. Read the field action
 and delayed checks alongside combat effects. Adds to DR-593. Source: asks/2026-12-29-spell-fields.md.
 
+### DR-595 · Check the supplied wizard list against the spellbook · 2026-12-29 · active
+
+Keep supplemental availability separate from Core fidelity. Count the spells the wizard can
+learn at the listed level and school, with alternate names counted once. Adds to DR-566.
+Source: asks/2026-12-29-wizard-supplements.md.
+
 ### DR-592 · A virtue is what it inclines its bearer to, what it does as a fight begins, and an act of its own; two borne together are written as one is · 2026-12-29 · active
 
 "Demonstrate that these influence actual combat decisions, not just passive numerical bonuses." The lead's calls, which can be taken back:

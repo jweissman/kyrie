@@ -39,6 +39,7 @@
     "sleep", "sweet_whisper", "symbol_of_insanity", "touch_of_serenity"
   ],
   "creation": [
+    "blast_of_sand", "blast_of_flame",
     "heroes_feast",
     "acid_fog", "fog_cloud", "incendiary_cloud",
     "acid_arrow", "acid_splash", "armor", "blade_barrier", "cloudkill",
@@ -199,6 +200,7 @@
     "tempest"
   ],
   "summoning": [
+    "summon_undead_i", "summon_undead_ii", "summon_undead_iii", "summon_undead_iv", "summon_undead_v",
     "storm_of_vengeance",
     "trap_the_soul",
     "hornet_swarm", "second_watch", "summon_elemental", "summon_elemental_arcane", "summon_greater_elemental",

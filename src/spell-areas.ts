@@ -86,7 +86,8 @@ export class SpellAreas {
   // Fire consumes the strands in the struck rank. Release only those held by that casting.
   // Remove the area first so its own fire cannot light it twice.
   ignite(target: Fighter, context: EffectContext) {
-    if (!context.expressions || !this.active.some(a => a.ability.spell?.ignition)) { return; }
+    if (context.spellProfile?.creaturesOnly || !context.expressions
+      || !this.active.some(a => a.ability.spell?.ignition)) { return; }
     const zone = Positions.zone(target, context.fighters), plane = Targeting.ethereal(target);
     const burning = this.active.filter(a => a.zone === zone && a.ethereal === plane && a.ability.spell?.ignition);
     this.active = this.active.filter(a => !burning.includes(a));

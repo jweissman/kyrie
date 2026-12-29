@@ -165,7 +165,7 @@ export interface Ability {
     field?: NonNullable<ArenaAbility['spell']>['field'];
     disbelief?: true; concentrate?: true; shadow?: 20 | 60 | 80; centered?: true; bargain?: true;
     school?: string; domain?: string; domainOnly?: true; subschool?: string;
-    willingAllies?: true; resistance?: boolean;
+    creaturesOnly?: true; willingAllies?: true; resistance?: boolean;
     repeatTarget?: true; contestLevel?: true;
     sustain?: number | Amount; ignition?: Amount; onEntry?: true; lingers?: true; zoneDuration?: number | Amount;
     like?: string; secret?: true; petition?: true; convey?: true; rite?: string };
