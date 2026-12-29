@@ -247,8 +247,8 @@ describe('World › The leave carries the aim on', () => {
 // OR-10191): what the banner claims there, of the deep and of a healer, the world bears out.
 describe('World › The banner said true, back at the shrine', () => {
   it('claims no seasoning nor want of a healer the world does not bear out, back at the shrine', async () => {
-    // Twenty-five rows led first bring her home by herself, with all she can carry, to who buys it: the banner says so
-    // at the shrine too, and that her errand will wait (OR-13340). Sold, the way back in is led from there, to the
+    // The rows led first bring her home by herself, with all she can carry, to who buys it: the banner says so at the
+    // shrine too, and that her errand will wait (OR-13340). Sold, the way back in is led from there, to the
     // sister herself (OR-12835), by the crypt under the church, which opens on the workings (DR-510, 28 December; by
     // the air shaft Wenna went in by, until then). The priest is led to for the dressing itself, at one press
     // (OR-12946; for a talk that held it, until then).

@@ -41,15 +41,16 @@ export class ImpatientWalk {
       j.roll(roll); await j.play(step); j.roll();
     }
   }
-  // Back at the shrine with all she can carry, twenty-five rows led first on from the mill (the workings, the light and
-  // what lay in the rooms on the way, and home with it: OR-13070, OR-13340): where the banner sends her with it (sale)
-  // and, sold, the way back in; then Wenna down, Tam at four, her binding tried and failed: what the banner said each
-  // time, or where it led with nothing said, and its breaches.
+  // Back at the shrine with all she can carry, led first on from the mill until she is where it is sold, in twenty-five
+  // rows at most (the workings, the light and what lay in the rooms on the way, and home with it: OR-13070, OR-13340;
+  // twenty of them, and sixteen since a bed and a pile are one press each, OR-12946): where the banner sends her with
+  // it (sale) and, sold, the way back in; then Wenna down, Tam at four, her binding tried and failed: what the banner
+  // said each time, or where it led with nothing said, and its breaches.
   static async shrine(): Promise<{ at: string | undefined; sale: string | undefined;
     back: [string | undefined, string[]]; down: [Glance['continuance'], string[]] }> {
     const j = await this.tam(), c = j.campaign;
     await this.out(j);
-    await this.gold(j, 25);
+    for (let n = 0; n < 25 && !c.offered().some(o => o.schema === 'sell_finds'); n++) { await this.gold(j, 1); }
     const at = j.at('party');
     j.put('party', 'region__s1_shrine');
     const sale = this.glance(j).continuance?.said;
