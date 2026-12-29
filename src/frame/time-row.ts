@@ -38,7 +38,10 @@ export class TimeRow {
     return Attending.all(menu.scene.you).filter(c => !!c.command && ChoiceKind.time.has(c.does ?? ''))
       .map(c => (c.alone ? { ...c, label: c.alone } : c));
   }
-  private static asked(rows: readonly Choice[]): Choice[] {
+  // Whether a row lets time pass, or asks for how long.
+  static is(c: Choice): boolean { return c.id === this.id || ChoiceKind.time.has(c.does ?? ''); }
+  // Those it asks for, of these, in their order.
+  static asked(rows: readonly Choice[]): Choice[] {
     return this.order.flatMap(does => rows.filter(c => !c.disabled && c.does === does)).slice(0, this.most);
   }
 }
