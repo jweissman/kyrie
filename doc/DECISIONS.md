@@ -3994,19 +3994,6 @@ Source: asks/2026-12-29-one-act-known-by-all.md. Adds to: DR-544. Capability: I-
 OR-13500, OR-13501, OR-13503.
 
 
-### DR-542 · Lessons lead to a summit and can cross schools · 2026-12-28 · active
-
-Give every school and domain a course. Oneiromancy culminates in Greater Wish. Follow subjects
-across schools, starting with Blink and teleportation. Keep a borrowed spell's own classification.
-The first implementation uses the ninth-level ceiling and keeps the SRD's Wish separate.
-Source: asks/2026-12-28-spell-lessons.md. Amends: DR-325, DR-460. See [spell closeout](architecture/mission-22/beta/srd-path.md).
-
-### DR-543 · Use Polymorph to test the shared rules · 2026-12-28 · active
-
-Explore changes of self and of another. The first combat slice keeps identity, wounds and gear,
-and borrows a breed's physical scores. A willing transformation and a hostile change use separate
-spells. The wider transformation work stays in gamma.
-Source: asks/2026-12-28-polymorph.md. Row: OR-9878.
 
 ### DR-550 · Who somebody is opens what they may say, at either end of a word; and a role is something to live up to · 2026-12-29 · active
 
@@ -4156,24 +4143,6 @@ is read, each call to be taken back if it plays badly:
 Source: asks/2026-12-29-names-for-beasts.md. Adds to: DR-009. Capability: III-simulation/temperament.feature. Rows:
 OR-13584.
 
-### DR-588 · r5 is closed by an evaluation, and the next lead starts from one page · 2026-12-29 · active
-
-The owner: "it might be time to close r4 and spin up r5 with a fresh context … Try to get things as stable as you can",
-and of the close, "it would be nice to see if any perf numbers moved in particular but try to evaluate other things;
-`scripts/support health` really hasn't been very revelatory for me lately". (The revision is r5 by our count.)
-
-- **No new stream is begun for the close.** What is built is landed or named; main is made as steady as it can be.
-- **One evaluation, one hand-over.** The retro says what moved and what did not, in numbers; one page says where to
-  start, and the hand-overs before it say at their head that it takes their place.
-- **Health opens with what moved** over the last twelve nights, better and worse, and only then says how the gates stand
-  (`scripts/support health`; every night beside the others, `scripts/support trend`).
-- **A speed is claimed only of the same act in the same world,** in two builds timed by turns. The nightly's walk changes
-  as the world does, and had hidden an act grown slower.
-- **Beta itself is not closed by this.** Its readings are [CLOSE.md](architecture/mission-22/beta/CLOSE.md)'s.
-
-Source: asks/2026-12-29-close-the-revision.md. Adds to: DR-286, DR-580. Capability: VI-platform/incremental.feature. Rows:
-OR-13586, OR-13587, OR-13588, OR-13589.
-
 ### DR-589 · High, purged of the gross · 2026-12-29 · active
 
 "This is deep fantasy in the vein of the legendarium: 'high, purged of the gross' ... there can be melancholic elements,
@@ -4225,62 +4194,94 @@ back:
 
 Source: asks/2026-12-29-the-first-hex.md. Settles: DR-039, DR-166, DR-258. Capability: II-world/country.feature. Rows: OR-13615, OR-13616.
 
-### DR-544 · Close shared SRD gaps across spellbooks · 2026-12-28 · active
+### DR-588 · r5 is closed by an evaluation, and the next lead starts from one page · 2026-12-29 · active
+
+The owner: "it might be time to close r4 and spin up r5 with a fresh context … Try to get things as stable as you can",
+and of the close, "it would be nice to see if any perf numbers moved in particular but try to evaluate other things;
+`scripts/support health` really hasn't been very revelatory for me lately". (The revision is r5 by our count.)
+
+- **No new stream is begun for the close.** What is built is landed or named; main is made as steady as it can be.
+- **One evaluation, one hand-over.** The retro says what moved and what did not, in numbers; one page says where to
+  start, and the hand-overs before it say at their head that it takes their place.
+- **Health opens with what moved** over the last twelve nights, better and worse, and only then says how the gates stand
+  (`scripts/support health`; every night beside the others, `scripts/support trend`).
+- **A speed is claimed only of the same act in the same world,** in two builds timed by turns. The nightly's walk changes
+  as the world does, and had hidden an act grown slower.
+- **Beta itself is not closed by this.** Its readings are [CLOSE.md](architecture/mission-22/beta/CLOSE.md)'s.
+
+Source: asks/2026-12-29-close-the-revision.md. Adds to: DR-286, DR-580. Capability: VI-platform/incremental.feature. Rows:
+OR-13586, OR-13587, OR-13588, OR-13589.
+
+### DR-546 · Lessons lead to a summit and can cross schools · 2026-12-28 · active
+
+Give every school and domain a course. Oneiromancy culminates in Greater Wish. Follow subjects
+across schools, starting with Blink and teleportation. Keep a borrowed spell's own classification.
+The first implementation uses the ninth-level ceiling and keeps the SRD's Wish separate.
+Source: asks/2026-12-28-spell-lessons.md. Amends: DR-325, DR-460. See [spell closeout](architecture/mission-22/beta/srd-path.md).
+
+### DR-547 · Use Polymorph to test the shared rules · 2026-12-28 · active
+
+Explore changes of self and of another. The first combat slice keeps identity, wounds and gear,
+and borrows a breed's physical scores. A willing transformation and a hostile change use separate
+spells. The wider transformation work stays in gamma.
+Source: asks/2026-12-28-polymorph.md. Row: OR-9878.
+
+### DR-548 · Close shared SRD gaps across spellbooks · 2026-12-28 · active
 
 Take on a sustained tranche of SRD alignment. Measure distinct titles and prove the shared
 rules in play. Begin with recipients, resistance and duration across both spellbooks.
 Source: asks/2026-12-28-srd-tranche.md. Row: OR-13227.
 
-### DR-545 · Assess multiclassing while continuing SRD closeout · 2026-12-28 · active
+### DR-549 · Assess multiclassing while continuing SRD closeout · 2026-12-28 · active
 
 Keep the SRD work moving. Record the multiclass dependencies in the closeout review.
 The question leaves the single-class rule in place for now.
 Source: asks/2026-12-28-multiclassing.md.
 
-### DR-546 · Explore the uses of a borrowed body on the road · 2026-12-28 · active
+### DR-550 · Explore the uses of a borrowed body on the road · 2026-12-28 · active
 
 Try transformation at an obstacle as well as in a fight. Explore Metamorphosis as a course ending in Shapechange.
 Source: asks/2026-12-28-metamorphosis.md.
 
-### DR-547 · Use the printed character sheet to check the rules · 2026-12-28 · active
+### DR-551 · Use the printed character sheet to check the rules · 2026-12-28 · active
 
 Keep the printed sheet faithful to play. Investigate omissions and disagreements in the engine as well as on paper.
 Source: asks/2026-12-28-character-pdf.md.
 
-### DR-548 · Continue the shared SRD work · 2026-12-28 · active
+### DR-552 · Continue the shared SRD work · 2026-12-28 · active
 
-Keep closing gaps across the rules and their uses in play. Adds to DR-544.
+Keep closing gaps across the rules and their uses in play. Adds to DR-548.
 Source: asks/2026-12-28-srd-forward.md.
 
-### DR-549 · Find shared rules behind gaps in SRD adoption · 2026-12-28 · active
+### DR-553 · Find shared rules behind gaps in SRD adoption · 2026-12-28 · active
 
-Count overlapping needs across source records and prove a shared rule in play. Adds to DR-548.
+Count overlapping needs across source records and prove a shared rule in play. Adds to DR-552.
 Source: asks/2026-12-28-srd-adoption.md.
 
-### DR-550 · Extend SRD migration through to play · 2026-12-28 · active
+### DR-554 · Extend SRD migration through to play · 2026-12-28 · active
 
 Carry the rules through fixed opponents, measured encounters and the engine's checks of their use.
-Adds to DR-549. Source: asks/2026-12-28-srd-migration.md.
+Adds to DR-553. Source: asks/2026-12-28-srd-migration.md.
 
-### DR-551 · Review every SRD spell for closer alignment · 2026-12-28 · active
+### DR-555 · Review every SRD spell for closer alignment · 2026-12-28 · active
 
 Compare the whole inventory, including conversions and other versions of each title. Prove common
 rules on the spells that use them. Source: asks/2026-12-28-srd-spell-review.md.
 
-### DR-552 · Continue spell alignment on current main · 2026-12-29 · active
+### DR-556 · Continue spell alignment on current main · 2026-12-29 · active
 
-Rebase the ongoing work on main and repeat the comparisons. Adds to DR-551.
+Rebase the ongoing work on main and repeat the comparisons. Adds to DR-555.
 Source: asks/2026-12-29-srd-main.md.
 
-### DR-553 · Pursue shared SRD capabilities in order · 2026-12-29 · active
+### DR-557 · Pursue shared SRD capabilities in order · 2026-12-29 · active
 
 Test the lifetime of a spell separately from the conditions it causes. Use the same audience
-rules for healing and harm. Continue with saves, object custody and movement. Adds to DR-552.
+rules for healing and harm. Continue with saves, object custody and movement. Adds to DR-556.
 Source: asks/2026-12-29-srd-capabilities.md.
 
-### DR-554 · Continue the SRD migration through shared rules · 2026-12-29 · active
+### DR-558 · Continue the SRD migration through shared rules · 2026-12-29 · active
 
-Continue DR-553 independently. Check each calling’s saves against the same spell in combat,
+Continue DR-557 independently. Check each calling’s saves against the same spell in combat,
 in tactical forecasts and on the sheet. Count each spell version on its own evidence.
 Source: asks/2026-12-29-srd-continuation.md.
 

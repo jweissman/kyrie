@@ -74,24 +74,24 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 
 - **A spell a companion accepts can be resisted by a foe.** Wards, restorations and changes of size share one save
   per unwilling creature. Mass Endurance counts a resisting creature against its limit. The four alignment auras
-  protect the caster’s rank (DR-544).
+  protect the caster’s rank (DR-548).
 
-- **Saving throws by calling** (DR-554). Warriors resist poison better than mages of the same
+- **Saving throws by calling** (DR-558). Warriors resist poison better than mages of the same
   Constitution. Mages have the edge against charms. A save against Cause Fear or Fear leaves
   the subject shaken for one round. A fourth spell can still be resisted.
-- **Clearing the mark** (DR-553). Dispel Magic can clear a rank or lift spells from one creature.
+- **Clearing the mark** (DR-557). Dispel Magic can clear a rank or lift spells from one creature.
   A spent Symbol cannot catch another entrant. Cure and Heal also harm undead foes, and a mass cure
   shares one limit between the living and the dead.
-- **Save difficulty** (DR-552). For eighteen spells, gaining caster levels no longer raises
+- **Save difficulty** (DR-556). For eighteen spells, gaining caster levels no longer raises
   the difficulty of a save. A higher casting score or an explicit bonus still helps.
-- **Spells on a chosen bearer** (DR-551). A creature can resist a ward. A circle depends on its bearer,
+- **Spells on a chosen bearer** (DR-555). A creature can resist a ward. A circle depends on its bearer,
   Mass Invisibility reaches both ranks and a priest steadies more companions with Remove Fear as they grow.
   The spell manifest now tracks conversions and outstanding versions in each book.
-- **Guards and the risen** (DR-550). Gnolls carry axes into the cisterns and singing halls.
+- **Guards and the risen** (DR-554). Gnolls carry axes into the cisterns and singing halls.
   An ogre's club and a kobold's spear can change hands. The dead turn different blows.
   A club cracks bone and a blade cuts through a zombie's hide.
 
-- **A fight without light** (DR-549). Darkness hinders both sides, including creatures called into the fight.
+- **A fight without light** (DR-553). Darkness hinders both sides, including creatures called into the fight.
   Seven ancestries and the ghoul fight in the dark. An ooze can also find an invisible foe on the same plane.
 
 - **The loop, for whoever looks about:** coming home on one page, the town's page with what you have begun first, and a
