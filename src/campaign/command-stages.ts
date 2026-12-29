@@ -13,6 +13,7 @@ import { CommandLineage } from './command-lineage';
 import { CommandResolutions } from './command-resolution';
 import { CommandResult } from './command-result';
 import { Engagement } from './engagement';
+import { FollowedAim } from './followed-aim';
 import { HostTransitions } from './host-transitions';
 import { Interruption, type BrokenBy } from './interruption';
 import { Journey, type Leg } from './journey';
@@ -54,7 +55,8 @@ export class CommandStages {
   }
   private static due(campaign: Campaign, given: Operator, battle?: Battle): Due {
     if (battle && !battle.state.outcome) { throw new Error('Encounter must finish before campaign resolution'); }
-    const combat = battle?.events ?? [];
+    const combat = battle?.events ?? [], meant = FollowedAim.noted(campaign);
+    if (meant !== campaign.world) { campaign.commitWorld(meant); }
     // Its guarded changes read once, as its consequence begins, before any of them is made (Guards.settled).
     campaign.settle(given, battle, combat);
     // How far its check went either way, for its guarded changes and words to read (Checks.margin).

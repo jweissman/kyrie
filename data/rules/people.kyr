@@ -45,6 +45,10 @@ Module world_people "Company and intention" {
   // What the one who plays has come to do, in the words that finish "You mean to…": an origin's own, until it is done
   // (OR-11560: asked, every life had said it was bound under the stones).
   Relation undertakes(group, entity).
+  // The aim they follow, as the engine has it when each act begins (src/campaign/followed-aim.ts). They are bent on their
+  // own reason while they have one, and else on that aim (OR-13477).
+  Relation intends(group, entity) exclusive.
+  Query bentOn(g: group, w: entity) means undertakes(g, w) or (intends(g, w) and not undertakes(g, ?own)).
   // Whether somebody has a word to say of what the company has come to do, which the reason's own module holds
   // (data/origins/reference.kyrt's asks); and whether the company has told them of it, asking them or asked by them
   // (OR-13470).

@@ -17,6 +17,7 @@ export { DeclarationSites, type DeclaredSite, type SiteSpan, type Sites, type Sy
 export { DeclaredReads } from './declared-reads';
 export { Diagnostics, type SourceFile } from './diagnostics';
 export { SecondPerson } from './second-person';
+export { AimWords } from './aim-words';
 export { Discovery, type DiscoveryBinding, type DiscoveryDefinition } from './discovery';
 export { Earned, type Earning, type Lens, type Surface } from './earned';
 export { EndingOrder } from './ending-order';

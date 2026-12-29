@@ -213,3 +213,22 @@ describe('what a company has come for, where whoever keeps the church has a word
     expect(S.labels(before).some(l => /troubles you/.test(l))).toBe(false);
   });
 });
+describe('what a company tells whoever keeps the church it means to do (OR-13477)', () => {
+  // "You tell Dayereth you have settled nothing yet", over the aim it followed, in gold (returner-v3-3, P96).
+  it('is the aim it follows, where it has no reason of its own; and nothing is settled only where it follows none', async () => {
+    const told = async (follow: string | undefined, more = '') => {
+      const t = await S.start(S.nature('teacher', 'idealist'), l => `${l}\n${more}
+        Objective wall when true toward oak_green "Go through the broken wall of the vault, into the dark.".
+        Objective lamp when true toward oak_green "The lamp on the green is out.".`);
+      t.follow(follow);
+      await S.asked(t);
+      await t.play('^Tell Samwise what troubles you');
+      return S.told(t);
+    };
+    expect(await told('wall')).toContain('You tell Samwise you mean to go through the broken wall of the vault.');
+    expect(await told('lamp')).toContain('You tell Samwise you mean to see to this: the lamp on the green is out.');
+    expect(await told(undefined)).toContain('you have settled nothing yet');
+    expect(await told('wall', 'Entity why: fact "find your sister". Initially Assert undertakes(party, why).'))
+      .toContain('You tell Samwise you mean to find your sister.');
+  });
+});
