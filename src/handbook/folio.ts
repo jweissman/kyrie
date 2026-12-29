@@ -109,16 +109,9 @@ body { display: grid; grid-template-rows: auto minmax(0, 1fr); grid-template-col
   // negative): each painting converted once to one bit, its ground let go and its subject the plate ink
   // (scripts/ink-plates.py), so that it is laid on the paper as it is, unframed, with no blend, filter or fade (the
   // owner, 2 December: "should never be faded out/feathered on top"; 29 November: images "settled and 'bound off' with
-  // as few borders as we can"). Only the emblems are still inked by a filter (emblem-ink: every pixel the sepia, its
-  // alpha the drawing), drawn as they are for the game's other pages.
-  static readonly keys = `<svg class="keys" width="0" height="0" aria-hidden="true" focusable="false">${Folio.inked()}</svg>`;
-  private static inked(): string {
-    const [r, g, b] = [1, 3, 5].map(i => (parseInt(Folio.ink.sepia.slice(i, i + 2), 16) / 255).toFixed(3));
-    return `<filter id="emblem-ink" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 ${r} `
-      + `0 0 0 0 ${g} 0 0 0 0 ${b} 0 0 0 1 0"/></filter>`;
-  }
+  // as few borders as we can"). The emblems are drawn as they are for the game's other pages, and the build
+  // writes them small and in this ink for the books (EncyclopediaMarks).
   static readonly plates = `
-.keys { position: absolute; width: 0; height: 0; overflow: hidden; }
 .entry .painting { float: right; width: min(44%, 168px); height: auto; margin: 4px 0 12px 16px; padding: 0; border: 0;
   background: none; image-rendering: auto; }
 /* The plate a chapter opens with (OR-10941): a scene to its edges, so bound by one fine rule set off it, as a plate is
