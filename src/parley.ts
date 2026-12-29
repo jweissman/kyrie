@@ -1,3 +1,5 @@
+import type { EffectContext } from './effect-context';
+import { ShakingOff } from './rules/shaking-off';
 import type { Battle } from './battle';
 import { Content } from './content';
 import { Effects } from './effects';
@@ -21,6 +23,24 @@ type ArenaAbility = Battle['repertoire'][number];
 // is routed (Aftermath), as a band beaten in a bout is, so that its temper begs, gives ground and comes back another
 // day (inhabitants.kyr); refused, the turn is spent.
 export class Parley {
+  // Combat.round: a foe that has turned to flight leaves before anyone rolls, and what it summoned goes with it; and
+  // a band that breaks, broken (see Morale).
+  static rout(context: EffectContext, departed: Fighter[], at: Parameters<typeof Parley.shaken>[2]) {
+    const broken = at.terms.breaks ? Morale.broken(context.fighters, departed)
+      : this.shaken(context.fighters, departed, at);
+    for (const f of new Set([...context.fighters.filter(x => x.hp > 0 && x.team !== 'fighters' && Effects.modifiers(x).flee),
+      ...broken])) {
+      this.depart(f, context, departed);
+      context.events.push({ type: 'flee', turn: context.turn, actor: f.id, success: true });
+    }
+    return !!broken.length;
+  }
+  static depart(f: Fighter, context: EffectContext, departed: Fighter[]) {
+    for (const g of [f, ...context.fighters.filter(s => s.summoner === f.id)]) {
+      if (!ShakingOff.depart(g, context)) { continue; }
+      if (!g.summoner) { departed.push(g); }
+    }
+  }
   static readonly id = 'demand';
   // The act, a fight's own as waiting is: it uses nothing, and is resolved by Battle, not by AbilityUse.
   static readonly ability: ArenaAbility = { id: Parley.id, name: 'Call on them to yield', effects: [],

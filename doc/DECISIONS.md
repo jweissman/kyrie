@@ -4374,6 +4374,15 @@ the bolt it drew stays open.
 
 Source: asks/2026-12-29-metamorphosis.md. Capability: III-simulation/spell-anatomy.feature. Rows: OR-9878.
 
+### DR-603 · Celerity can answer a heavy blow · 2026-12-29 · active
+
+Before a gathered blow falls, its target can spend Celerity to take one combat action.
+Keep the attack and initiative in place. Passing preserves the original roll. After the
+borrowed action, daze the caster through their next turn and check the attack again.
+A broken blow or a target beyond reach costs the attacker the blow.
+
+Source: asks/2026-12-29-celerity.md. Adds to DR-601. Capability: I-play/fights.feature.
+
 ## Done
 
 Met and closed; kept as one line each for the record.

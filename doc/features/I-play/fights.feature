@@ -1814,3 +1814,33 @@ Feature: Fights that cost
     Spec: test/small/heavy-blow.test.ts
     In: before a heavy blow lands
     Test: rehearses a last instant guard against the declared target on a detached state
+
+  Scenario: The threatened wizard can choose to act before the blow
+    Spec: test/celerity.test.ts
+    In: Celerity
+    Test: offers two answers in the hand and replays both choices through the controller
+
+  Scenario: Passing preserves the original attack
+    Spec: test/celerity.test.ts
+    In: Celerity
+    Test: passes for free without shifting either clock or the striker’s dice
+
+  Scenario: Defending costs the caster the next turn
+    Spec: test/celerity.test.ts
+    In: Celerity
+    Test: pays once, guards before the blow and loses exactly the next turn
+
+  Scenario: A spell without power stays out of the hand
+    Spec: test/celerity.test.ts
+    In: Celerity
+    Test: never offers a reaction without a slot or under a casting ban
+
+  Scenario: A blow cannot follow the wizard to another plane
+    Spec: test/celerity.test.ts
+    In: Celerity
+    Test: loses the original blow when the caster leaves the material plane
+
+  Scenario: A borrowed spell can break the blow
+    Spec: test/celerity.test.ts
+    In: Celerity
+    Test: spends a second spell separately and cancels a broken blow

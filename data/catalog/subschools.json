@@ -247,7 +247,7 @@
   ],
   "time": [
     "temporal_stasis",
-    "haste", "quicksilver_soles", "slow", "the_stolen_minute", "time_stop"
+    "haste", "quicksilver_soles", "slow", "the_stolen_minute", "celerity", "time_stop"
   ],
   "transformation": [
     "repair_minor_damage", "repair_light_damage", "repair_moderate_damage", "repair_serious_damage", "repair_critical_damage", "gaseous_form",

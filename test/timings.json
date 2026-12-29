@@ -162,6 +162,7 @@
     "test/caught-below.test.ts": 9455,
     "test/causal-integration.test.ts": 4260,
     "test/cause-fear.test.ts": 797,
+    "test/celerity.test.ts": 875,
     "test/chain-lightning.test.ts": 1398,
     "test/change-withheld.test.ts": 1379,
     "test/changed-once.test.ts": 10715,

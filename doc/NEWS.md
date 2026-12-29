@@ -63,6 +63,9 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
   per unwilling creature. Mass Endurance counts a resisting creature against its limit. The four alignment auras
   protect the caster’s rank (DR-552).
 
+- **Celerity** (DR-603). A wizard can act just before a heavy blow strikes.
+  Raise a guard, break the attack or slip into the Ethereal Plane. The spell
+  costs a slot and the next turn.
 - **Metamorphosis** (DR-602). A mouse can slip under the rent office door in Quittance
   and draw the bolt. A reef shark breathes underwater. Wolf, spider and constrictor bites
   can trip, poison and hold. Shapechange offers all seven animals alongside the dragon.
