@@ -438,13 +438,17 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
 
   @OR-13261 @P1 @requirement
   Scenario: A room of a site is two pages at most, and what could be put in a box of it is one row
-    Wanted: Of the presses of a reader's first round that only turn a page, 118 of 143 in talirawe and 21 of 71 in
-      pufopude are turned under the ground. A room come off best in opens on three to seven pages of its own, the vault
-      under the church on four with its prize on the second, and one with a pack in it on nine, five of them a row for
-      each thing carried that could be put in the pack (OR-11202 set them last; OR-7538 holds them under the box's look,
-      where it has one). Acceptance: no room of the crypt and its deepworks is over two pages of its own to whoever has
-      won it, a prize seen there stands on the first, and a box is one row that asks which thing to put in it
-    Status: open (28 Dec): measured on village-3 ae6ae21fb7 by the reading walker
+    Spec: test/site-rooms.test.ts
+    In: the pages of a site's rooms, nobody left there to fight
+    Test: are two at most to a room, a prize there on the first, a box one row, and nothing lost
+    Status: closed (28 Dec, rooms-1231): of the presses of a reader's first round that only turned a page, 118 of 143 in
+      talirawe and 21 of 71 in pufopude were turned under the ground, and 45 rooms of 91 there were three to six pages of
+      their own. A box is one row, which asks what is taken out of it and by one row more what is left in it
+      (test/small/find-in-a-box). A room that would be three pages gathers its rows, the least first: the acts of a thing
+      behind its one look; the ways behind More ways…; as little as does it of what else there is to do behind More to do
+      here…, what has no mark first; and the last two together (test/small/place-rows-gathered). A prize there has a place
+      on the first page that no way on takes. Read in every room of talirawe's crypt and deepworks and of pufopude's
+      galleries. Beside somebody who means harm the pages are as they were
     When: M22-beta, World
 
   @OR-13285 @P2 @requirement

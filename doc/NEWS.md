@@ -512,6 +512,9 @@ unchanged: would a player willingly make a fifth expedition?
 - **The founder's silver bushel is a hand short, and nobody in the village knows it.** Where the tithe's silver lies under
   the church, the priest will tell you what the founder gave with it; the trader will show you what it holds; and she
   will not believe you, until a farm woman comes in with a sack. Or say it is good silver, and leave it (OR-13257).
+- **A room under the ground is two pages at most.** Near half of them had been three to six. A chest or a pack is one row,
+  which asks what you take out of it or leave in it; a prize you can see is on the first page; and where there is more to
+  do than two pages hold, "More to do here…" names the rest (OR-13261).
 
 ## Next to land
 
