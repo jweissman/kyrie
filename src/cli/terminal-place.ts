@@ -1,5 +1,6 @@
 import { PlaceQuestion, type PlaceAsked } from '../frame/place-question';
 import { OnwardRows } from '../frame/onward-rows';
+import { ThingsRow } from '../frame/things-row';
 import { TimeRow } from '../frame/time-row';
 import type { PlaySession } from '../session/play-session';
 import type { Question } from '../frame/talk-question';
@@ -34,9 +35,9 @@ export class TerminalPlace {
       // lens's apart), then the other pages'.
       const few = new Set([...at.shown, ...owed].map(c => c.id));
       // A row the turn shows already by its id (a thing's look, asked by focus:ask: OR-8669) is that row, not another;
-      // nor is a row that asks how long (TimeRow) or which way (OnwardRows) one beside the waits and the ways
-      // themselves, which are listed with the rest.
-      const here = PlaceQuestion.paged(place).filter(r => ![TimeRow.id, OnwardRows.id].includes(r.id))
+      // nor is a row that asks how long (TimeRow), which way (OnwardRows) or what else to do (ThingsRow) one beside the
+      // waits, the ways and the acts themselves, which are listed with the rest.
+      const here = PlaceQuestion.paged(place).filter(r => ![TimeRow.id, OnwardRows.id, ThingsRow.id].includes(r.id))
         .flatMap(r => few.has(r.command) || few.has(r.id) ? []
           : [byId.get(r.command) ?? { id: r.command, name: r.label, time: 0 } as Listed]);
       const rest = [...here, ...TerminalPlace.others(place, byId, [...at.shown, ...owed, ...here])];
