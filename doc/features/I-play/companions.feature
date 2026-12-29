@@ -530,6 +530,18 @@ Feature: Companions and hirelings
     Status: open (29 Dec)
     When: M22-beta, Game
 
+  @OR-12475 @P3 @defect
+  Scenario: What was asked after stands over the aims already met
+    Wanted: On the page of what the company means to do, "What you asked after" stood under every "Met:" line, two pages
+      down in the Spectrum and out of sight on the painted page for a life with several aims behind it | the pages
+      photographed for returner-b-1229, 29 December
+    Spec: test/small/both-dresses.test.ts
+    In: what the engine tells, in both dresses
+    Test: tells what the company asked after on both sheets, under a heading of its own, before the aims met
+    Status: closed (29 Dec, asked-first-1229): the engine gives the aims met or past doing apart from the page's words
+      (SheetPage.ended), and each page draws them last, under what was asked after
+    When: M22-beta, Game
+
   @HP-04 @P2 @requirement
   Scenario: One companion is written the whole way
     Wanted: Companion mechanics before companionship: Edda answered two misses with the same "Damn it". The repeat fixed (15 Nov): the terminal and the runner told each turn's events as a fight of their own, so the barks began afresh and the never-twice-in-a-fight rule was lost. A turn is now the whole fight told, from where the last turn ended (CombatTelling.since). test/small/fight-barked-once: six fights told turn by turn equal the fight told whole, no line twice; fails against the sliced telling. Open: author one companion longitudinally (an observation, a practice, a want, a disagreement that changes conduct, a response on return), and silence where no authored line fits

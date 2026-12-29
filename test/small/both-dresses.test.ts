@@ -215,14 +215,16 @@ describe('what the engine tells, in both dresses', () => {
     expect(Dresses.untold(DressVerdicts.priced.both, words, trade)).toEqual([]);
     for (const page of [trade.painted, trade.spectrum]) { expect(page).not.toContain('zweapon'); }
   });
-  it('tells what the company asked after on both sheets, under a heading of its own', () => {
+  // And over the aims already met, which had stood between it and what is still to do (OR-12475).
+  it('tells what the company asked after on both sheets, under a heading of its own, before the aims met', () => {
     const { screen } = Dresses.frame({});
     const frame = Dresses.frame({ screen: { ...screen, objectives: [], deadlines: [], knowledge: [], done: [],
-      surfaces: [], askedAfter: [{ id: 'dog', text: 'Go to the zdale.', told: 'Znan told you: Zdog.' }] } });
+      surfaces: [], askedAfter: [{ id: 'dog', text: 'Go to the zdale.', told: 'Znan told you: Zdog.' }],
+      ended: [{ id: 'cat', how: 'met', text: 'Zcat.' }] } });
     const app = Dresses.app({ frame }, SheetMenu.character(frame.screen, [], { member: 'averil', page: SheetMenu.aims },
       Notebook.of(frame.screen))!);
     for (const page of [createElement(SheetRows.View, { app }), createElement(ZxSides.Book, { app })]) {
-      expect(Dresses.drawn(page)).toMatch(/What you asked after[^]*Znan told you: Zdog\./i);
+      expect(Dresses.drawn(page)).toMatch(/What you asked after[^]*Znan told you: Zdog\.[^]*Met: Zcat\./i);
     }
   });
   it('tells an act\'s figures and a development\'s changes on both sheets', () => {

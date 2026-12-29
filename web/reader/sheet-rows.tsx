@@ -41,7 +41,7 @@ export class SheetRows {
       {page.id !== '' && <h2 className="asked">{Typography.curl(page.ask)}</h2>}
       {page.says.map(s => <p key={s}>{Typography.curl(s)}</p>)}
       {page.asked && <h3>{Notebook.titles.asked}</h3>}
-      {page.asked?.map(s => <p key={s}>{Typography.curl(s)}</p>)}
+      {[...page.asked ?? [], ...page.ended ?? []].map(s => <p key={s}>{Typography.curl(s)}</p>)}
     </div>;
   }
   private static Row({ app, choice: c }: { app: ReaderApp; choice: Choice }) {

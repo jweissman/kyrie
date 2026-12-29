@@ -19,12 +19,12 @@ export class CompanyGoals {
           {matters.length ? <ul className="aims">{matters.map((n, i) => <li key={n.id}
             className={`aim-card${i === 0 ? ' followed' : ''}`}>{Typography.curl(n.facts[0]?.text ?? n.title)}</li>)}</ul>
             : <p className="none">{screen.done.length || screen.ended?.length ? 'Nothing more is asked of you.' : 'Nothing is asked of you yet.'}</p>}
-          {screen.ended && <ul className="aims ended">{screen.ended.map(e =>
-            <li key={e.id} className="aim-card">{`${e.how === 'met' ? 'Met' : 'Past doing'}: `}{Typography.curl(e.text)}</li>)}</ul>}
         </section>
         {asked.length > 0 && <section className="notes-aims"><h3>{Notebook.titles.asked}</h3>
           <ul className="aims">{asked.map(n => <li key={n.id} className="aim-card">{Typography.curl(n.facts[0]!.text)}</li>)}</ul>
         </section>}
+        {screen.ended && <section className="notes-aims"><ul className="aims ended">{screen.ended.map(e =>
+          <li key={e.id} className="aim-card">{`${e.how === 'met' ? 'Met' : 'Past doing'}: `}{Typography.curl(e.text)}</li>)}</ul></section>}
         {deeds.length > 0 && <section className="deeds" data-region="deeds"><h3>Deeds</h3>
           <ul>{deeds.map(d => <li key={d.id}><b>{d.title}</b> {Typography.curl(d.text)}</li>)}</ul></section>}
       </section>

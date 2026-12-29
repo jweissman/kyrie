@@ -193,9 +193,9 @@ export class ZxSides {
   // What a page of a sheet says: the engine's words of it.
   private static read(app: ReaderApp, m: MemberRow | undefined): ZxLine[] {
     if (app.state.view === 'story') { return ZxSides.log(app); }
-    const { says = [], asked = [] } = app.menu.page ?? {};
+    const { says = [], asked = [], ended = [] } = app.menu.page ?? {};
     const lines = (kind: string, said: string[]) => said.map(text => ({ text: ZxPages.plain(text), kind }));
-    return [...lines('line', says), ...lines('goal', asked.length ? [Notebook.titles.asked] : []), ...lines('line', asked),
+    return [...lines('line', says), ...lines('goal', asked.length ? [Notebook.titles.asked] : []), ...lines('line', [...asked, ...ended]),
       ...m && app.menu.page?.inventory && !app.menu.page.inventory.item ? ZxSides.load(m) : [], ...m ? ZxSides.known(m, app.menu.page?.of) : []];
   }
   // What an act done from it came to, as the engine tells it there (SheetTold), last and never out of sight.
