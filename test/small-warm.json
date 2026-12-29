@@ -944,7 +944,7 @@
     "test/small/offered-equals-cold.test.ts": 436,
     "test/small/offers-apart.test.ts": 54,
     "test/small/old-road-asked.test.ts": 3,
-    "test/small/old-ties.test.ts": 1022,
+    "test/small/old-ties.test.ts": 1179,
     "test/small/on-account.test.ts": 1109,
     "test/small/onclick-ratchet.test.ts": 6,
     "test/small/one-act-one-press.test.ts": 1038,
@@ -1220,6 +1220,7 @@
     "test/small/runner.test.ts": 458,
     "test/small/said-before-pressed.test.ts": 223,
     "test/small/said-by.test.ts": 40,
+    "test/small/said-held.test.ts": 19,
     "test/small/save-schemas-once.test.ts": 2158,
     "test/small/scene-belief.test.ts": 141,
     "test/small/scene-diagnostics.test.ts": 914,
@@ -1556,7 +1557,6 @@
     "test/small/writers.test.ts": 101,
     "test/small/yard.test.ts": 719,
     "test/small/zx-depth-said.test.ts": 9,
-    "test/small/zx-light.test.ts": 105,
-    "test/small/said-held.test.ts": 19
+    "test/small/zx-light.test.ts": 105
   }
 }
