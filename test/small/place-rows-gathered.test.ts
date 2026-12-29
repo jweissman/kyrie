@@ -90,12 +90,19 @@ describe('the ways of a place of more rows than two pages hold', () => {
   });
   // On the village's green the gate and the smithy had been behind More ways…, and the road out on the page after it,
   // under "Ways and time ›": two rows for the ways, one above the other (28 December, OR-13415).
+  // Six past the first page are the green of every village of the site: they had kept two on the page after.
   it('are every one of them behind that row or before it, and none on the page after', async () => {
-    for (const [ways, things] of [[5, 2], [6, 1], [7, 0], [7, 1]] as const) {
-      const [first, ...after] = new Pages(await start(green(ways, things))).rows;
+    const past = [];
+    for (const [ways, things] of [[5, 2], [6, 1], [7, 0], [7, 1], [8, 0], [8, 1]] as const) {
+      const pages = new Pages(await start(green(ways, things))), [first, ...after] = pages.rows;
       expect(first).toContain('More ways…');
       expect(after.flat().filter(l => l.startsWith('To '))).toEqual([]);
+      const asked = [0, 1, 2].flatMap(page => pages.asked({ page, asking: WaysRow.id }).rows.map(r => r.label));
+      const behind = new Set(asked.filter(l => l.startsWith('To ')));
+      expect(behind.size + first!.filter(l => l.startsWith('To ')).length).toBe(ways);
+      past.push(behind.size);
     }
+    expect(Math.max(...past)).toBeGreaterThanOrEqual(6);
   });
   // (Under a riddle chalked on a shed door, the third answer to it had been a page off.)
   it('give the four to the moves of what the company is engaged in, every one of them', async () => {
