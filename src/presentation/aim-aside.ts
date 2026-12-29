@@ -340,11 +340,12 @@ export class AimAside {
   // in the keep's gate-passage, the wolves of the bailey heard, nothing at all had been led (OR-10761).
   static spent(campaign: CampaignView, stand: Stand, lead: AimLead): string | undefined {
     const site = this.gone(campaign, stand, lead);
-    if (!site) { return undefined; }
     // Never said as "nothing more is open", which is untrue beside a way open from here into a room of it not yet been
     // to (OR-10211; impatient-presser-v3-2, P33/P45).
-    return SiteRest.past(CompanySenses.label(campaign, site),
-      { ...this.wanted(campaign), over: !SiteRest.felling({ campaign }, stand.here, site) });
+    return site && this.past(campaign, site, !SiteRest.felling({ campaign }, stand.here, site));
+  }
+  static past(campaign: CampaignView, site: string, over: boolean): string {
+    return SiteRest.past(CompanySenses.label(campaign, site), { ...this.wanted(campaign), over });
   }
   private static gone(campaign: CampaignView, stand: Stand, lead: AimLead): string | undefined {
     const site = this.into(campaign, stand, lead);

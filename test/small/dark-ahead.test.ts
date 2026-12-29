@@ -76,7 +76,7 @@ describe('the way into the dark, with nothing to see by', () => {
     await t.perform('go(t__arch,t__under)');
     Dark.out(t);
     t.follow('job');
-    expect(t.gold.map(a => a.label)).toEqual([expect.stringMatching(/cellar/)]);
+    expect(t.gold.map(a => a.label)).toEqual(['Out to the landing']);
   });
   // Two steps off by the town's ways, the chandler's is still the way to a light: a monk in the laboratory, out of
   // light in the corn-store with coin in hand, had been led nowhere (Gate 1).

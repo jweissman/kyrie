@@ -52,6 +52,7 @@ describe('under a town, gone through', () => {
       walked.push(way!.label);
       await t.perform(way!.command!);
     }
-    expect([t.where(), walked]).toEqual(['t__green', ['To the adit', 'Up to the green']]);
+    // One walk since the ground known under a town is gone over whole (OR-13449): it was two presses, by the adit.
+    expect([t.where(), walked]).toEqual(['t__green', ['Out to the green']]);
   });
 });

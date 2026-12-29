@@ -22,10 +22,11 @@ export class DailyNeeds {
     return { ...c, want: 'light', ...c.kind === 'talk' ? {} : { label: `${c.label}, for ${this.words.light}` } };
   }
   // The way out toward a bed, led because the company is told to rest first, says so: "rest first" had stood over "Back
-  // to the overflow", and nothing on the page was a rest or said where one was (OR-12833).
-  static toward(c: Candidate): Candidate {
+  // to the overflow", and nothing on the page was a rest or said where one was (OR-12833). short: a walk that ends
+  // before the bed, as one step does.
+  static toward(c: Candidate, short = !!c.exit): Candidate {
     if (c.want || !(c.exit || c.kind === 'travel')) { return c; }
-    return { ...c, want: 'bed', label: `${c.label}, ${c.exit ? 'toward' : 'for'} ${this.words.bed}` };
+    return { ...c, want: 'bed', label: `${c.label}, ${short ? 'toward' : 'for'} ${this.words.bed}` };
   }
   // What the way to a place is worth for them, and the words of it.
   static whys(place: string, needs: Pick<Needs, 'bed' | 'food' | 'sale'>): Why[] {

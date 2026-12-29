@@ -10,7 +10,7 @@ import { SiteScale } from './site-scale';
 import { SiteOutsides } from './site-outsides';
 import { RegionIds } from '../region-ids';
 import { Overland } from './overland';
-import { SiteWalks } from './site-walks';
+import { SiteWalks, type SiteWalk } from './site-walks';
 import { Guarded } from './guarded';
 import { WaysRound } from './ways-round';
 import { NearWays } from './near-ways';
@@ -358,7 +358,10 @@ export class Itineraries {
     // And the ways down the company has made sure, from above ground in the town (Descents).
     const down = Descents.of(campaign, this.plan.bind(this), this.country(campaign))
       .map(d => ({ ...this.named(d, names), name: d.name, descent: true as const }));
-    return { ...lists, around: [...around.map(d => Passages.leaving(leaving, this.named(d, names))), ...down],
+    // A walk under the town that the aim's journey or a way made sure goes already is that alone.
+    const had = new Set([...lists.destinations ?? [], ...down].map(d => d.id));
+    return { ...lists, around: [...around.filter(d => !d.round || !d.site || !had.has(d.id))
+      .map(d => Passages.leaving(leaving, this.named(d, names))), ...down],
       ...aim ? { overland: true as const } : {} };
   }
   // The journey of the aim followed alone (to a place it names, or a town or site one lies within): planned where its
@@ -475,14 +478,9 @@ export class Itineraries {
     await j.perform(via.command, via.label);
     return j.find(step);
   }
-  private static indoors(campaign: CampaignView, byId: Map<string, Entity>, here: string): Itinerary[] {
-    const graph = KnownWays.graph(campaign, false, false, true);
-    const walks = new SiteWalks({ byId, been: VisitedPlaces.of(campaign, campaign.playerActor!),
-      tree: KnownWays.tree(campaign, here, { clear: true, back: true }), on: graph,
-      falls: Guarded.fallOn.bind(Guarded, campaign), held: Guarded.beyond.bind(Guarded, campaign) });
-    return walks.of(here, WayOut.of(campaign, here)).map(w => ({ id: w.id, to: w.id,
-      name: this.label(campaign, w.id), legs: w.way.legs, minutes: w.way.minutes, site: true as const,
-      ...w.out ? { out: w.out } : {} }));
+  private static walked(campaign: CampaignView, walks: SiteWalk[]): Itinerary[] {
+    return walks.map(({ id, way: { legs, minutes }, out, round }) => ({ id, to: id, name: this.label(campaign, id),
+      legs, minutes, site: true as const, ...out ? { out } : {}, ...round ? { round } : {} }));
   }
   // The other places of the town the company is in that are further than a step: each a walk by the town's own ways
   // (from a shop to the inn, by the square), so that going about a town is not going back to its square every time
@@ -496,7 +494,7 @@ export class Itineraries {
     // Within a site, its own walks: back to its rooms still open, and the way out of it whole (SiteWalks).
     if (!here) { return []; }
     if (!town || byId.get(here)?.space?.shelter === 'underground') {
-      return this.indoors(campaign, byId, here);
+      return this.walked(campaign, SiteWalks.at(campaign, here).of(here, WayOut.of(campaign, here)));
     }
     const rooms = TownRooms.of(campaign.module, town.id);
     const routes = EntityIndex.of(campaign.module.entities).typed('place').filter(e => rooms.has(e.id) && e.id !== here
@@ -504,7 +502,9 @@ export class Itineraries {
       // By the town's own ways, the open country not searched for them: a walk about a town had searched every way of
       // the country across its open land (roams, the town's rooms having been), most of an ordinary turn's routes.
       .flatMap(r => this.route(campaign, r.id, { clear: true }) ?? []);
-    return TownRooms.walks(campaign.module, { town: town.id, here }, routes, id => this.country(campaign).been(id));
+    const walks = TownRooms.walks(campaign.module, { town: town.id, here }, routes,
+      id => this.country(campaign).been(id));
+    return [...walks, ...this.walked(campaign, SiteWalks.at(campaign, here).under(here))];
   }
   // Of a site standing in the town (the Hall), only the way into it: its inner rooms are gone to from within it (the
   // old tree on the hill had been listed among the town's walks). But a place out of doors the company has been to

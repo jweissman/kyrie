@@ -1,5 +1,6 @@
 import { EntityIndex } from 'kyr-lang';
 import type { WayInfo } from '../process';
+import { AimStride } from './aim-stride';
 import { CompanyLodging } from './company-lodging';
 import { CompanyRecall } from './company-recall';
 import { CompanySenses } from './company-senses';
@@ -18,7 +19,7 @@ import { VisitedPlaces } from './visited-places';
 import { WayPast } from './way-past';
 
 // The way to what mends the company: its row, or what stands in it (past).
-export interface Way { bed?: Candidate; past?: string }
+export interface Way { bed?: Candidate; past?: string; short?: true }
 type Snare = Pick<WayInfo, 'snare'>;
 type Campaign = GlancePage['campaign'];
 type Goal = 'care' | 'bed' | 'town';
@@ -49,7 +50,17 @@ export class Homeward {
         : next ? [next.id, ...healer || town(next.id) ? [] : this.legs(campaign, next.id, town, { able: true })] : []);
     const round = past && (!healer || risky) ? this.round(campaign, screen, cands)
       : !healer && this.snared(campaign, town) ? this.round(campaign, screen, cands, this.snares) : undefined;
-    return round ? { bed: round } : past ? { past } : bed ? { bed } : {};
+    return round ? { bed: round } : past ? { past }
+      : bed ? this.strode(campaign, screen, cands, { bed, town }) : {};
+  }
+  // As far along that way as one walk here goes, as the aim's gold does (AimStride); short: which ends before it.
+  private static strode(campaign: Campaign, screen: Screen, cands: Candidate[],
+    { bed, town }: { bed: Candidate; town: (id: string) => boolean }): Way {
+    const on = this.legs(campaign, Knowing.here(campaign), town, { able: true });
+    const been = VisitedPlaces.of(campaign, campaign.playerActor ?? 'party');
+    const ways = { been: been.has.bind(been), falls: Guarded.fallOn.bind(Guarded, campaign) };
+    const walk = bed.exit ? AimStride.of(screen, ways, { step: bed, cands, grave: this.risks, on }) : undefined;
+    return walk ? { bed: walk, ...town(AimStride.to(screen, walk) ?? '') ? {} : { short: true } } : { bed };
   }
   // What mends the hurt, the nearest first: here, a bed, what tends them (a spell of somebody's, a thing carried), a
   // healer, or a rest that rests; else the way to a bed or a healer; or, with none known, somebody here is asked after
@@ -67,9 +78,9 @@ export class Homeward {
     const abed = hurt.dying ? undefined : this.due(campaign, screen, open);
     if (abed) { return DailyNeeds.toward(abed); }
     const tend = calm ? open.find(c => c.kind === 'tend' && c.choice === `mend:${hurt.who}`) : undefined;
-    const { bed } = tend ? {} : this.way(campaign, screen, open), goes = bed?.exit ?? bed?.kind === 'travel';
+    const { bed, short } = tend ? {} : this.way(campaign, screen, open), goes = bed?.exit ?? bed?.kind === 'travel';
     return tend ?? (bed && !goes ? bed : (hurt.dying ? undefined : CompanyLodging.resting(open, screen))
-      ?? (bed ? DailyNeeds.toward(bed) : this.asking(open)));
+      ?? (bed ? DailyNeeds.toward(bed, short) : this.asking(open)));
   }
   // The way to a bed of the town it stands in, where a night in one is due besides, weary or with a level to take: it
   // mends every one of them. Four come home at five of nine and five of twelve with a level had been led to tend three
@@ -216,7 +227,8 @@ export class Homeward {
     return first ? ways.find(c => c.exit === `exit:${first}` && !c.barred && !this.risky(c)) : undefined;
   }
   // At a risk that is no fight: a fight met on the way is the band's to say.
+  private static readonly risks: readonly string[] = ['grave', 'trap', 'one-way'];
   private static risky(c: Candidate): boolean {
-    return c.marks.some(m => ['grave', 'trap', 'one-way'].includes(m.kind));
+    return c.marks.some(m => this.risks.includes(m.kind));
   }
 }

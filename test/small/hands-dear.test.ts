@@ -71,7 +71,7 @@ describe('a fight beyond one alone, and nobody to be had for it', () => {
       await t.perform(`go(t__${step})`); read.push(page(t)); ways.push(t.glance.following);
     }
     expect(read).toEqual([[['To the mill'], about], [[], dear], [[], dear], [['Enter Holm'], home],
-      [['To the adit mouth'], home], [['Enter Holm'], home]]);
+      [['Out to the green'], home], [['Enter Holm'], home]]);
     // The way on in is on the page still, and is none of the aim's own ways beside the way home.
     expect(t.screen.exits.map(e => e.destination.name)).toContain('the adit');
     expect(ways).toEqual(read.map(() => undefined));

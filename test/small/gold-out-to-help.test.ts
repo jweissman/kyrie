@@ -72,8 +72,8 @@ describe('the way out to whoever would go along', () => {
     for (const step of ['go(t__lane,t__ford)', 'go(t__track,t__mouth)', 'go(t__way_in,t__adit)',
       'light_item(t__party_1__torch)', 'go(t__drift,t__stope)', 'go(t__drift,t__adit)', 'wait']) { await t.perform(step); }
     expect(t.glance.continuance?.said).toContain('ask Hob, at the green, to go with you');
-    expect(t.glance.acts.map(a => a.label)).toEqual(['Up to the adit mouth']);
-    expect(t.gold.map(a => a.label)).toEqual(['Up to the adit mouth']);
+    expect(t.glance.acts.map(a => a.label)).toEqual(['Out to the ford']);
+    expect(t.gold.map(a => a.label)).toEqual(['Out to the ford']);
   }, 60000);
   // One alone goes in with whoever stands at the way in and would go along, asked before and not after (OR-11319): four
   // led lives of sixteen had gone down past them, met what was there, come straight back up and asked.

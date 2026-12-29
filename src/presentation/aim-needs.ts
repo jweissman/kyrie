@@ -86,7 +86,8 @@ export class AimNeeds {
   // stair drawn plain, and its successor was nowhere; OR-7350).
   static help(c: AimCase): Answer | undefined {
     const help = c.stand.help;
-    if (!help || this.ready(c, help)) { return undefined; }
+    if (!help) { return HandsSought.more(c); }
+    if (this.ready(c, help)) { return undefined; }
     const said = Outmatched.need(c.campaign, help), step = this.helper(c);
     if (step) { return AimAnswer.first(step, AimAnswer.plain(c.acts, step.choice), said); }
     // With no help here, never the aim's ways on toward the fight beyond the company, even plain: what leads for its

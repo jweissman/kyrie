@@ -69,7 +69,8 @@ describe('a cave whose store is dark', () => {
   }, 30000);
   it('once seen, leads home for word of it, from within and from outside, and never back in', async () => {
     const t = await Cave.entered(false, []);
-    for (const place of ['t__store', 't__hall', 't__mouth', 't__slope']) {
+    // Out in one walk, by the hall and the mouth (OR-13449), and home.
+    for (const place of ['t__store', 't__slope']) {
       expect(t.where()).toBe(place);
       expect(t.glance.continuance).toMatchObject({ kind: 'gilded', said: `${seen} Look for word of it at Mere.` });
       expect(t.gold).toHaveLength(1);

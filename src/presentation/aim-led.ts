@@ -80,7 +80,7 @@ export class AimLed {
   }
   // As far along as a walk here goes, over ground walked before (AimStride).
   private static walk(c: AimCase, step: Candidate): Candidate | undefined {
-    return AimStride.of(c.screen, c.stand.ways, { step, cands: c.eligible, grave: AimAnswer.grave });
+    return AimStride.of(c.screen, c.stand.ways, { step, cands: c.eligible, grave: AimAnswer.grave, on: c.along });
   }
   // At a risk where nothing safe acts on it, or where the act is done to nobody (OR-11083). Never into a fight the
   // page keeps from leading into (AimKept), or only with nothing else worth doing first.

@@ -63,25 +63,26 @@ describe('that the company should turn back', () => {
     const t = await Below.come();
     expect([t.glance.turn, t.glance.need?.join()]).toEqual([undefined, expect.stringContaining('the troll is there')]);
     const { turn } = Below.to(t, 0, 3).glance, me = t.screen.party[0]!;
-    expect(turn).toEqual({ why: 'hurt', who: me.id, said: Outing.hurt, choice: 'exit:t__stair' });
+    expect(turn).toEqual({ why: 'hurt', who: me.id, said: Outing.hurt, choice: 'travel:t__yard' });
     expect(t.gold.map(a => [a.choice, a.label]))
-      .toEqual([[turn!.choice!, 'Out to the stair under the stones, toward a bed']]);
+      .toEqual([[turn!.choice!, 'Out to the yard, toward a bed']]);
     expect(t.glance.need).toContain(turn!.said);
     expect(t.glance.why!.turn).toEqual(turn!);
-    expect(FourWhys.lines(t.glance.why!)[0]).toBe(`< turn back [hurt: ${me.id}] exit:t__stair`);
+    expect(FourWhys.lines(t.glance.why!)[0]).toBe(`< turn back [hurt: ${me.id}] travel:t__yard`);
     expect((await Sent.glance(t.session)).turn).toEqual(turn!);
     // Pressed, each is what was offered, its receipt says so, and the page after it has the same reason and the next.
+    // The walk out is one press, a receipt for each leg of it.
     const rows: string[] = [];
     while (t.glance.turn?.who === me.id) {
-      const lit = t.gold[0]!, act = lit.for ?? lit.command!, { action } = PlayerFrame.of(t.campaign).row(act)!;
+      const lit = t.gold[0]!, act = lit.for ?? lit.command!, offered = PlayerFrame.of(t.campaign).row(act)?.action;
       expect([t.gold.length, lit.choice]).toEqual([1, t.glance.turn.choice!]);
       rows.push(lit.label);
       await t.perform(act);
-      expect(t.session.receipts.at(-1)).toMatchObject({ id: act, outcome: 'success', act: action.identity });
+      expect(t.session.receipts.at(-1)).toMatchObject(offered ? { id: act, outcome: 'success', act: offered.identity }
+        : { id: 'go(t__steps,t__yard)', outcome: 'success' });
       expect(Below.followed(t)?.id).toBe('t__come');
     }
-    expect(rows).toEqual(['Out to the stair under the stones, toward a bed', 'Up to the yard, toward a bed',
-      'To the inn, for a bed', 'Take a pallet by the fire · 1 coin']);
+    expect(rows).toEqual(['Out to the yard, toward a bed', 'To the inn, for a bed', 'Take a pallet by the fire · 1 coin']);
     // Mended, the aim is there still, and what stands in its way is said as it was.
     expect([t.glance.turn, t.screen.party[0]!.hp]).toEqual([undefined, me.maxHp]);
     expect(Below.followed(t)?.text).toBe('Come to the vault.');
@@ -103,7 +104,7 @@ describe('that the company should turn back', () => {
     c.commit(c.world.apply([{ kind: 'retract', call: ModuleWriter.call('at', 't__keeper', 't__inn') },
       { kind: 'assert', call: ModuleWriter.call('at', 't__keeper', 't__shed') }]));
     expect(t.look().glance.turn).toEqual(turn!);
-    expect(turn!.choice).toBe('exit:t__stair');
+    expect(turn!.choice).toBe('travel:t__yard');
   }, 60000);
   // Its two halves are read where they are made and nowhere else: whose hurt is one, and the search for what mends it.
   // (The glance's own share of hit points is how a friend looks, and the fight's are its foes'.)

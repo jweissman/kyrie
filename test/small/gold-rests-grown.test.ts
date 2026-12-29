@@ -154,7 +154,7 @@ describe('a level earned and not yet taken', () => {
     await t.play('To the barrow\'s mouth', 'To the nave', 'To the crossing', 'To the nave');
     expect(led()).toEqual(['t__nave', ['To the crossing']]);
     Grown.earned(t);
-    expect(led()).toEqual(['t__nave', ['To the barrow\'s mouth, toward a bed']]);
+    expect(led()).toEqual(['t__nave', ['Out to the yard, toward a bed']]);
     expect(t.glance.need?.join(' ')).toEndWith('a night under a roof first, for you are ready for level 2.');
     await t.play('To the barrow\'s mouth');
     expect(led()).toEqual(['t__mouth', ['Enter Holm, toward a bed']]);

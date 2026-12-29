@@ -55,8 +55,7 @@ describe('the way to a bed, a snare on the quick way', () => {
   }, 30000);
   it('is the quick way, with none', async () => {
     const t = await Halls.carrying(false);
-    expect(t.gold.map(a => a.label)).toEqual(['To the hall of the bones']);
-    await t.play('To the hall of the bones');
-    expect(t.gold.map(a => a.label)).toEqual(['To the foot of the stair']);
+    expect(t.gold.map(a => a.label)).toEqual(['Out to the green']);
+    expect(t.screen.around?.find(d => d.id === 't__green')?.stops).toEqual(['t__hall', 't__foot', 't__green']);
   }, 30000);
 });

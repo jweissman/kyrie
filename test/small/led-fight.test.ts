@@ -86,7 +86,7 @@ describe('the fights the page leads into', () => {
   it('are never one the company may well lose, and the page says what keeps the aim, and where to look', async () => {
     const { t } = await at(adit('bear. Numbers 3'));
     expect(t.glance.acts.filter(a => a.label === 'To the low hall')).toEqual([]);
-    expect([gold(t), t.glance.continuance?.said]).toEqual([['Up to the adit mouth'],
+    expect([gold(t), t.glance.continuance?.said]).toEqual([['Out to the green'],
       'What is left of the workings lies past more than the company can take as it stands: more hands, or more seasoning, '
         + 'first. Look for either at Holm.']);
   }, 60000);

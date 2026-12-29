@@ -1545,3 +1545,29 @@ Feature: Aims and the gold thread
       the company knows a way to the door, met or not; anybody else it has seen to be gone was last seen somewhere, and that
       is said
     When: M22-beta, Game
+
+  @OR-13448 @P2 @defect
+  Scenario: Hands wanted for a place come out of are asked one after another in the town, before the company sets out again
+    Wanted: Kite's thief went home from Palelake's pillared hall for Sarra Godsell on the market-place, back to the
+      hounds, and home again for Caradoc, who had been in the taproom the first time: 43 of her hundred moves went back
+      the way she came | the met reading of sixteen led lives, 29 December
+    Spec: test/hands-asked-together.test.ts
+    In: more hands wanted for a place come out of
+    Test: are asked one after another in the town, before the company sets out again
+    Status: closed (29 Dec, turned-back-1): while what is left of a place lies past a fight that one of the company
+      could fall in, whoever would come for the coin it has and is in the same town is led to, one person at a time
+      (HandsSought.more). One who asks more than the purse is never led to
+    When: M22-beta, Game
+
+  @OR-13449 @P2 @defect
+  Scenario: Ground the company knows under a town is gone over in one walk, home and down again
+    Wanted: Of 477 moves that sixteen led lives made back over their own ground, 345 were rooms gone straight through, a
+      press each: the church's crypt, the bone-house, the vault and the stair, down and up again every time | the met
+      reading of 29 December
+    Spec: test/known-ground.test.ts
+    In: ground the company knows
+    Test: is gone over in one walk home from the bottom of a ruin under the church, and in one down again
+    Status: closed (29 Dec, turned-back-1): the rooms been to under a town, and a site's with nothing left in them, are
+      walks for the gold alone (SiteWalks.under), and the gold goes by a way made sure too (AimStride). They are no more
+      rows of a page
+    When: M22-beta, Game

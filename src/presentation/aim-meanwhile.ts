@@ -170,7 +170,7 @@ export class AimMeanwhile {
     return other && { ...told, ...this.taking(other, told, said) };
   }
   // Someone here, or the way to someone known of; asked: whom to ask is said already.
-  private static hands(aim: AimCase, told: Aimed, { said, hands }: Ended): Said | undefined {
+  static hands(aim: AimCase, told: Aimed, { said, hands }: Ended): Said | undefined {
     const hand = this.hand(aim);
     if (hand) { return AimGrown.led(told.acts, hand.step, `${said} ${hand.name} might come along.`); }
     const known = this.known(aim), over = known && hands !== 'asked' ? `${said} ${known.said}` : said;
@@ -192,7 +192,7 @@ export class AimMeanwhile {
     // Said of a site with nothing more of it open, it stands alone: the two together were each the other's denial.
     const more = `There is more of ${byId.get(site)!.name} to be seen first.`;
     const said = stands === aim.stand.spent ? more : `${stands} ${more}`;
-    const led = AimGrown.led(told.acts, step, said);
+    const led = AimGrown.led(AimStride.besides(aim.screen, step, told.acts), step, said);
     return !AimAnswer.risky(step) ? led : { acts: AimAnswer.ungilded(led.acts),
       continuance: { kind: 'led', witness: step.choice, need: true, said } };
   }
@@ -242,10 +242,10 @@ export class AimMeanwhile {
   }
   // The way there gold; or said, and not led, where it is straight back out by the way the gold has just brought the
   // company in (gold-rounds, s7's commoner: into the barrow's forecourt, and back out to the one waiting at the stair).
-  static sent({ campaign, here }: AimCase, told: Aimed, step: Candidate, said: string): Said {
+  static sent({ campaign, screen, here }: AimCase, told: Aimed, step: Candidate, said: string): Said {
     return LedAgain.of(campaign).back(campaign, here, step.command)
       ? { acts: told.acts, continuance: { kind: 'frontier', said, ...told.continuance?.need ? { need: true } : {} } }
-      : AimGrown.led(told.acts, step, said);
+      : AimGrown.led(AimStride.besides(screen, step, told.acts), step, said);
   }
   // Out of the town, the way home, for more hands, or for paid work (HandsSought).
   static homeward(aim: AimCase, told: Said, what: string): Said | undefined {

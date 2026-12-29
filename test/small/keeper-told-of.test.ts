@@ -70,7 +70,7 @@ ${DeepSounds.beside({ id: 'singers', room: 'last', temperament: 'territorial', h
     expect([JSON.stringify(t.screen).includes('One low note comes out of the last hall'), said.includes('Unsung')])
       .toEqual([true, false]);
     // Something else worth doing is gold, and the page says why.
-    expect(gold(t)).toEqual(['To the porch']);
+    expect(gold(t)).toEqual(['Out to the green']);
     expect(said).toBe('What is left of the choir lies past more than the company can take as it stands: '
       + 'more hands, or more seasoning, first. Look for either at Hythe.');
   });
