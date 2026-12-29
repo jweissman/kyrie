@@ -116,17 +116,6 @@
 .fight .moves .opened-list .act { min-height: 48px; min-width: 8rem; }
 .fight .moves section > .opened-list { grid-column: 1 / -1; }
 
-/* The foot of a fight: a few things to do, all one size (the owner, 9 November: uneven buttons, eighteen of them), and
-   under it, opened, the one kind chosen. Aiming, the bar gives way to a line saying whom to choose, on the field. */
-/* Turning a kind's page, Back and Not now are quiet words beside the moves, not boxes (OR-05): no act, navigation. */
-.fight .moves .move.quiet { cursor: pointer; min-height: 40px; padding: 8px 2px; background: transparent; color: var(--dim);
-  border: 0; font: var(--type-aside); }
-.fight .moves .move.quiet:hover, .fight .moves .move.quiet:focus-visible { color: var(--ivory); outline: none; }
-/* Drawn by the one row (OR-94), and still a quiet word: no ground, no edge, no mark. */
-:root .fight .moves .move.quiet.choice-row.choice-row { min-height: 40px; padding: 8px 2px; background: transparent; border: 0;
-  box-shadow: none; color: var(--dim); font: var(--type-aside); width: auto; }
-:root .fight .moves .move.quiet.choice-row.choice-row > .row-mark { display: none; }
-:root .fight .moves .move.quiet.choice-row.choice-row:is(:hover, :focus-visible) { color: var(--ivory); outline: none; }
 /* ---- Mission 21, step 5: the fight's own composition. ---- */
 /* How it stands, told in the beat at the start (see FightStage.View), in its danger's colour only where it is grave. */
 .fight .beat .reckoning { font: italic 400 19px/1.5 var(--told); color: var(--ivory); }
@@ -134,16 +123,13 @@
 /* ---- The fight's one composition (CN-06, the owner, 14 November: stable geometry, the menu never a row by accident,
    target focus that moves nothing, nothing put into a button once drawn, no bars over the painting). The hand: the
    menu a column at the left, which sets the hand's height and never changes it; beside it a details region of that
-   height, which holds whom to choose, or what the move under the hand does. A kind opened puts its moves in the menu's
-   place, four at a time, with Back (ruling 2: never a list beside it); aiming and changing target change only what
-   the details region holds. ---- */
+   height, which says what the move under the hand does. A kind opened puts its moves in the menu's place, four at a
+   time, as whom to aim at is (ruling 2: never a list beside it), left by the page's × (OR-13469). ---- */
 .fight .hand { display: grid; grid-template-columns: minmax(13rem, 19rem) minmax(0, 1fr); column-gap: var(--s5); }
 .fight .hand-menu { display: grid; grid-auto-rows: min-content; align-content: start; gap: 6px; }
 .fight .hand-detail { contain: size; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: grid;
   grid-template-rows: minmax(0, 1fr) auto; }
 .fight .hand-note { margin: 6px 0 0; min-height: 1.4em; font: var(--type-aside); color: var(--dim); }
-.fight .hand-detail .aiming { display: grid; align-content: start; justify-items: start; gap: var(--s3); }
-.fight .hand-say { margin: 0; font: var(--type-choice); color: var(--ivory); }
 /* Whom, in the menu's place (OR-1563): the hand's height kept, one row's room for each of the hand's rows (its tracks,
    set by FightMoves.Whom), the targets in the first of them, so that nothing beside the hand moves while it is asked;
    on a phone too, where taking only their own room had dropped them 104 px with two foes to four rows (28 December). */
@@ -185,14 +171,9 @@
 
 .fight .turn .now { color: var(--ivory); }
 @media (max-width: 600px) {
-  /* On a phone the hand is the column's width, as every menu is; what an act opens (whom to choose) under it. */
+  /* On a phone the hand is the column's width, as every menu is, and its rows alone. */
   .fight .hand { grid-template-columns: minmax(0, 1fr); row-gap: var(--s2); }
-  .fight .hand-detail { contain: none; }
-  .fight .hand-detail:not(:has(.aiming, .whom)) { display: none; }
-  /* More… and Not now stand under the last of whom to strike, in the room of the hand's rows left empty (data-empty):
-     against six they had been under the window's foot, two rows' room between. Drawn there, so that nothing moves. */
-  .fight .hand-detail[data-empty="1"] { transform: translateY(calc(-1 * var(--choice-h) - 6px)); }
-  .fight .hand-detail[data-empty="2"] { transform: translateY(calc(-2 * var(--choice-h) - 12px)); }
+  .fight .hand-detail { display: none; }
   :root .fight .hand-menu .choice-row.choice-row { padding: 0 14px 0 22px; font: var(--type-choice); }
 }
 /* On a narrow or upright screen the field is no box of its own: the company, the foes and the telling stand in the
@@ -209,17 +190,12 @@
   .fight > .slot > .status { grid-column: 1; grid-row: 1; }
   .fight > .slot > .law { grid-column: 1; grid-row: 2; }
   .fight > .slot > .sides { display: contents; }
-  /* The hand in the column: what the move under the hand does (whom, a kind's Back) over its rows, a line's room
-     always kept for it, so that the rows never move. */
+  /* The hand in the column: what the move under the hand does over its rows, a line's room always kept for it, so that
+     the rows never move. */
   .fight .hand, .fight.fight .hand { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto; row-gap: 4px; }
   .fight .hand > .hand-menu { grid-column: 1; grid-row: 2; }
-  .fight .hand > .hand-detail { grid-column: 1; grid-row: 1; contain: none; height: 44px; overflow: hidden;
-    grid-template-rows: none; }
-  .fight .hand-detail .aiming, .fight .hand-detail .aiming.kind-ways { display: flex; align-items: center;
-    justify-content: space-between; gap: 12px; }
-  .fight .hand-detail:has(.aiming) .hand-note { display: none; }
+  .fight .hand > .hand-detail { grid-column: 1; grid-row: 1; contain: none; height: 44px; grid-template-rows: none; }
   .fight .hand-note { text-align: left; margin: 0; padding-top: 4px; }
-  .fight .hand > .hand-detail:not(:has(.aiming)) { overflow-y: auto; }
   .fight .turn .now, .fight .turn .grind { flex: 1 1 100%; }
 }
 /* ---- The fight in the app's own value (the owner, 2 December: "Why are we parchment if there are no portraits?"; the
@@ -507,7 +483,6 @@
   /* Ended, no row waits on a height: how it ended and what came of it whole, as far as the page has room over the ways on. */
   :root .fight.layout-field.ended.ended > .slot > .turn { flex: 0 1 auto; }
   :root .fight.layout-field.ended.ended > .slot > .moves { flex: none; }
-  .fight .hand-detail, .fight .hand-detail:not(:has(.aiming, .whom)) { display: grid; min-height: 40px; }
   /* The hand ends at the page's safe foot while there is room; in a crowded fight (three against two, six against
      four) the most of that foot is its rows', which had stood half out of view over it (OR-11132): the foot is the
      last of what the hand scrolls, and so the first to go under. */
@@ -570,8 +545,9 @@
     width: calc(var(--menu-rows) + var(--menu-edge)); padding: 0 var(--menu-edge) 0 0; }
 }
 /* Engaged, the page goes to the left and the fight comes in from the right, once: the rows from the column they stood in
-   to the page's left. Still for whoever wants no motion. */
-.fight.across { --across: 100%; animation: fight-across 440ms var(--ease) both; }
+   to the page's left. Let go of once it is come: held (both), it had kept what is fixed to the window inside it. Still
+   for whoever wants no motion. */
+.fight.across { --across: 100%; animation: fight-across 440ms var(--ease) backwards; }
 @keyframes fight-across { from { transform: translateX(var(--across)); } to { transform: none; } }
 @media (min-width: 900px) and (orientation: landscape) { .fight.across { --across: calc(var(--menu-x) - var(--safe-l)); } }
 @media (prefers-reduced-motion: reduce) { .fight.across { animation: none; } }

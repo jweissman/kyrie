@@ -2,12 +2,13 @@ import { describe, expect, it } from 'bun:test';
 import { Battle } from '../../src/arena';
 import { Content } from '../../src/content';
 import { CombatModel } from '../../src/ui/combat-model';
-import { ChoiceList } from '../../src/presentation/choice-list';
+import { ChoiceList, type Choice } from '../../src/presentation/choice-list';
 import type { Fighter } from '../../src/model';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { FightMoves } from '../../web/reader/stage/fight-moves';
 import { FightHand } from '../../src/frame/fight-hand';
+import { HandWalk } from '../../src/frame/hand-walk';
 import type { ReaderApp } from '../../web/reader/reader-app';
 
 // What cannot be done now is in the hand, saying why (the completion plan, §2.4: a technique on cooldown had simply
@@ -42,22 +43,27 @@ describe('a fight\'s unavailable acts', () => {
     // The kind opened in the hand's place, four at a time (ruling 2): drawn here with the cooling cleave on its page.
     const cleave = sections.flatMap(x => x.choices).find(x => x.id === 'unusable:cleave')!;
     const abilities = sections.find(x => x.id === 'abilities')!;
-    const page = FightHand.of([{ ...abilities, choices: [abilities.choices[0]!, cleave] }]).levels.abilities![0]!;
-    expect(renderToStaticMarkup(createElement(FightMoves.View, { app, aim: () => undefined, panel: 'abilities',
-      open: () => undefined }))).toContain('data-action="panel-back"');
-    const html = renderToStaticMarkup(createElement(FightMoves.Kind, { level: page, take: () => undefined,
-      go: () => undefined, more: () => undefined, note: () => ({}), room: 4, said: null }));
+    // The kind's page is left by the × in the page's corner, and no row of it (OR-13469).
+    const drawn = (choices: Choice[]) => renderToStaticMarkup(createElement(FightMoves.View, { path: [{ node: 'abilities', page: 0 }],
+      go: () => undefined, app: { ...app, menu: { sections: [{ ...abilities, choices }] } } as unknown as ReaderApp }));
+    const html = drawn([abilities.choices[0]!, cleave]);
+    expect([html.includes('data-control="page-away" data-action="hand:back"'), html.includes('data-choice="hand:back"')])
+      .toEqual([true, false]);
+    // Where nothing on it can be pressed, a row too.
+    expect(drawn([cleave])).toContain('data-action="panel" data-choice="hand:back"');
     expect(html).toMatch(/data-choice="unusable:cleave" data-disabled="true"[^>]*>[\s\S]*?again in \d turns?</);
-    const aimed: unknown[] = [];
-    FightMoves.take(app, cleave, a => { aimed.push(a); }, () => undefined);
-    expect(aimed).toEqual([]);
+    const gone: unknown[] = [];
+    FightMoves.take(app, cleave, { path: HandWalk.first, go: p => { gone.push(p); } });
+    expect(gone).toEqual([]);
   });
   // What a move does, said beneath the hand, goes with the turn it was read in: Ensnare's had stood over Wenna's turn
   // and Aled's, who have no such thing (careful-reader-v3-8, #61-#62; OR-10884).
   it('say what a move does only while its turn lasts', () => {
     const move = ChoiceList.combat(fight(0)).flatMap(x => x.choices).find(c => c.note)!;
-    expect(FightHand.noted({ move, turn: '1:Sibyl' }, '1:Sibyl')).toBe(move);
-    expect(FightHand.noted({ move, turn: '1:Sibyl' }, '1:Wenna Hale')).toBeUndefined();
-    expect(FightHand.noted({ move, turn: '1:Sibyl' }, '2:Sibyl')).toBeUndefined();
+    const noted = (turn: string, shown = [move]) => FightHand.noted({ move, turn: '1:Sibyl' }, turn, shown);
+    expect(noted('1:Sibyl')).toBe(move);
+    expect([noted('1:Wenna Hale'), noted('2:Sibyl')]).toEqual([undefined, undefined]);
+    // Nor over another page of the hand, which has no such row.
+    expect(noted('1:Sibyl', [])).toBeUndefined();
   });
 });

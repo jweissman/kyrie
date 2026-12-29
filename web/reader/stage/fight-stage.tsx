@@ -1,5 +1,5 @@
 import { Pressable } from '../pressable';
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import type { CombatScreen } from '../../../src/presentation/screen-types';
 import type { ReaderApp } from '../reader-app';
 import { Typography } from '../../../src/presentation/typography';
@@ -7,7 +7,8 @@ import { Words } from '../../../src/presentation/words';
 import { FightLog } from '../fight-log';
 import { Scrolled } from './scrolled';
 import { PageFrame } from '../page-frame';
-import { FightMoves, type Aiming } from './fight-moves';
+import { FightMoves } from './fight-moves';
+import { HandWalk, type HandPath } from '../../../src/frame/hand-walk';
 import { FightPlay } from './fight-play';
 import { FightAtThreshold } from './fight-at-threshold';
 import { FightCard } from './fight-card';
@@ -30,31 +31,19 @@ export class FightStage {
   // from the right where it was engaged. One that plays itself has no threshold, and tells how it opened in its log.
   static View({ app }: { app: ReaderApp }) {
     const [engaged, engage] = useState(false), opens = FightMoves.hand(app).opens, fight = app.state.frame?.combat;
-    return opens && !engaged ? <FightAtThreshold.View app={app} opens={opens} engage={() => { engage(true); }} />
+    return opens && !engaged ? <FightAtThreshold.View app={app} engage={() => { engage(true); }} />
       : <FightStage.Fought app={app} across={engaged || !!fight?.time && !fight.watched} />;
   }
   // The acts and the sides each say when more of them lies below (see Scrolled).
   static Fought({ app, across }: { app: ReaderApp; across: boolean }) {
     const [log, show] = useState(false), moves = useRef(null), sides = useRef(null),
       told = useRef(null), field = useRef(null);
-    const [aiming, aim] = useState<Aiming | undefined>(), [panel, open] = useState<string | undefined>();
     const s = app.state, frame = s.frame!, asked = frame.combat!, mark = s.fight;
     // The round as it is played, blow by blow; then as it stands (FightPlay).
     const play = FightPlay.use(asked, mark), combat = play?.seen ?? asked, beat = play?.beat;
-    // Aiming and an open kind are let go whenever the fight moves on, and with Escape.
-    useEffect(() => { aim(undefined); open(undefined); }, [asked.round, asked.actorName, asked.exchanges.length]);
-    // A level at a time, as Not now and Back are (OR-1561): out of aiming to the kind it was aimed from, then the hand.
-    // Taken before the page's own keys (capture) and kept from them while there is something to put away: Escape had
-    // put the aiming away and opened the game's own page of then over the fight as well (OR-4480's app.back, 2 December).
-    useEffect(() => {
-      const key = (e: KeyboardEvent) => {
-        if (e.key !== 'Escape' || !(aiming || panel)) { return; }
-        e.stopImmediatePropagation();
-        if (aiming) { aim(undefined); } else { open(undefined); }
-      };
-      window.addEventListener('keydown', key, true);
-      return () => window.removeEventListener('keydown', key, true);
-    }, [aiming, panel]);
+    // Where the hand is walked, let go whenever the fight moves on; whom it is aimed at, lit on their cards.
+    const [path, go] = FightStage.useWalk(`${asked.round}:${asked.actorName}:${asked.exchanges.length}`);
+    const aiming = FightMoves.aiming(app, path);
     const first = mark?.first ?? true;
     // Ended, the fight says how, once, above (the owner, 11 November late: "The fight is won" over "The fight is
     // over").
@@ -135,9 +124,14 @@ export class FightStage {
           {FightTold.parts({ ...frame, combat }).filter(p => p.kind === 'grind' || p.kind === 'halted').map(p =>
             <p key={p.kind} className="grind" data-region={p.kind}>{Typography.curl(FightTold.line(p))}</p>)}</div></>}
         menu={<div className="moves" ref={moves}>
-          <FightMoves.View app={app} aiming={aiming} aim={aim} panel={panel} open={open} />
+          <FightMoves.View app={app} path={path} go={go} />
         </div>} />
     );
+  }
+  // The hand's first rows until a page of it is turned to; and again once the turn it was turned to in has passed.
+  private static useWalk(turn: string): [HandPath, (path: HandPath) => void] {
+    const [at, set] = useState<{ turn: string; path: HandPath }>({ turn, path: HandWalk.first });
+    return [at.turn === turn ? at.path : HandWalk.first, path => set({ turn, path })];
   }
   // Who acts this round, in turn, the next first (the engine's order: initiative is drawn again each round, so it is
   // said as this round's, never the fight's). Its line is kept when there is none to say (one left, the fight over),

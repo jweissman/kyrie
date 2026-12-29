@@ -78,7 +78,7 @@ export class SheetFight {
     await cam.step('orders', 'The company waits for a formation order', async () => {
       await menu.locator(row).focus();
     });
-    const back = d.page.locator('.fight [data-action="panel-back"]');
+    const back = d.page.locator('[data-control="page-away"]');
     if (await back.count()) { await back.click(); } else { await menu.locator(row).click(); }
     await d.settle();
     await d.page.waitForSelector('.fight .hand-menu');

@@ -1,6 +1,7 @@
 import type { Choice } from '../presentation/choice-list';
 import { PlaceQuestion } from './place-question';
 import type { Question } from './talk-question';
+import type { HandPage } from './fight-hand';
 
 // What the page shown is gone back from by, where no row of it is: a talk left, its trade put away (TalkAsked.dismiss),
 // a page of a place turned back, or what is asked in place of the four put away (PlaceAsked.back). It is the engine's,
@@ -19,4 +20,8 @@ export class WayOut {
     const place = q?.place?.back;
     return q?.talk ? q.talk.dismiss : place?.id === PlaceQuestion.back ? place : undefined;
   }
+  // The same of a page of a fight's hand turned to: a kind of move, what More… holds, whom a move is aimed at. Which
+  // page of it is open is the client's (HandWalk), so it is asked of the page. The hand's first rows have none, nor its
+  // threshold: the way out of a fight is a row (OR-13469).
+  static hand(page: HandPage | undefined): Choice | undefined { return page?.back; }
 }

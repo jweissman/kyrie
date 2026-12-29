@@ -1636,3 +1636,39 @@ Feature: Fights that cost
     Status: closed (29 Dec, doubles-1229): "Fight on until something changes", its note "everyone by their own tactics, you
       too"; "Press on to the end" is for a fight as good as won, and goes to it
     When: M22-beta, Game
+
+  @OR-13468 @P2 @defect
+  Scenario: A foe risen from the dead is not pictured as a live beast
+    Wanted: The first fight's foe, the church's cat some months buried, was painted as a tabby washed and fed: a foe is a kind
+      and what varies it, and its picture had been the kind's alone | the cat's fight photographed at 1280 and 390, 29
+      December (DR-539)
+    Spec: test/small/painted-as-it-is.test.ts
+    In: the risen dead of a kind
+    Test: are shown so on their cards in a fight
+    Status: closed (29 Dec, fight-hand-1229): what varies a creature is read with its kind (CreaturePortraits), and a beast
+      in its dead flesh or its bones is the skull there is, until a dead beast is painted (OR-12277)
+    When: M22-beta, Game
+
+  @OR-12277 @P3 @requirement
+  Scenario: A dead cat is painted, and a dead beast beside it
+    Wanted: A plate of a cat some months dead and up again: the thin hide sunk on the ribs and gone from the jaw, one eye, the
+      head low and the back up, on the bestiary's pale ground, turned three-quarters to the left as the others are; and one of
+      a four-footed beast's bones standing, for the rest of the risen. The first fight of a life begun in the village is with
+      the cat. None of the 151 pictures kept nor of the creatures' plates is of a dead beast: the nearest are the skull and
+      the skeleton of a man | OR-13468, 29 December; the owner paints, and none is generated in their place
+    How: The plate named in the creatures' paintings for the cat's zombie, and the beast's bones for the others.
+    Status: open (29 Dec)
+    When: M22-beta, Game
+
+  @OR-12278 @P1 @defect
+  Scenario: A move of one's own named among a fight's first rows asks whom it is aimed at
+    Wanted: "Spark", the third row of a mage's first turn against five centipedes, did nothing when it was pressed on the
+      painted page, since there was more than one to choose from: it was drawn as an act of the scene, whose choices unfold
+      under it, and a fight has no such place | the hand photographed with a mage at 1280, 29 December; so since the moves
+      came to the first rows by name (OR-11154, 24 December)
+    Spec: test/small/whom-in-place.test.ts
+    In: whom to strike
+    Test: is asked of a move named among the hand's first rows as of the blow
+    Status: closed (29 Dec, fight-hand-1229): every row of the hand is drawn and taken one way (FightMoves.Row), whichever
+      page of it the row is on
+    When: M22-beta, Game

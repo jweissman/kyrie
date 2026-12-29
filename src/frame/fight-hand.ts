@@ -1,24 +1,28 @@
 import type { Choice, Section } from '../presentation/choice-list';
 import { ChoiceIds } from '../presentation/choice-ids';
-import { Paging } from './paging';
+import { QuestionPages } from './question-pages';
 
 // A fight's hand as the engine asks it (OR-8098, doc/design/menu-items.md rule 9: "every level of one (the hand, a kind
-// of move, whom) is at most four, its Back and More… counted, and is the engine's question, not the page's state"),
+// of move, whom) is at most four, its More… counted, and is the engine's question, not the page's state"),
 // worked out once from the fight's sections (ChoiceList.combat) for every client. It had been the page's own
 // (FightMoves): the hand's first rows the blow, the words, every kind of move and the fight's pace, seven at most, and
 // a kind's four moves with More… and Back beside them, six; Other a kind of the page's own making.
 // levels: each level of the hand by its node ('hand' the first; 'more' what its More… holds; a kind of move by its
 // section's id, 'other' the other ways of striking and defend, wait or withdraw), each a list of pages; a page's rows
-// in the order drawn, at most four, Back and More… among them; to: of a row that turns (a kind, More…, Back), the node
-// it turns to (Back the level it came from; More… the same node, its next page).
-export interface HandPage { title: string; rows: Choice[]; to: Record<string, string> }
+// in the order drawn, at most four, More… among them; to: of a row that turns to another level (a kind, the first
+// rows' More…), its node: any other More… turns to the next page of its own level (HandWalk).
+// back: what the page is gone back from by, to the page before it (WayOut.hand); none for the hand's first rows and
+// the threshold, for it is never a way out of the fight: Flee is a row. A row too only where the page has nothing else
+// to press (DR-540).
+export interface HandPage { title: string; rows: Choice[]; to: Record<string, string>; back?: Choice }
 // opens: the level it is asked at first, where that is not the hand's first rows: the fight's threshold (OR-10899).
 export interface Hand { levels: Record<string, HandPage[]>; opens?: string }
 export class FightHand {
   static readonly room = 4;
   static readonly top = 'hand';
   static readonly rest = 'more';
-  static readonly back = 'hand:back';
+  static readonly back: Choice = { id: 'hand:back', label: 'Back', tone: 'ability' };
+  static readonly unaim: Choice = { id: 'hand:unaim', label: 'Not now', tone: 'ability' };
   static readonly more = 'hand:more';
   static readonly threshold = 'threshold';
   static readonly engage = 'hand:engage';
@@ -87,37 +91,38 @@ export class FightHand {
       ...later, ...this.choices(sections, 'words'), ...on.length ? [] : turn];
     if (all.length <= this.room) {
       levels[this.top] = [{ title: '', rows: all, to: turns }];
-      this.kept(levels, kinds, this.top, all);
+      this.kept(levels, kinds, all);
       return { levels };
     }
-    // More than four: the first three, and More… the fourth, holding the rest (its own pages, Back counted).
+    // More than four: the first three, and More… the fourth, holding the rest, in pages of its own.
     // The way out of whoever stands a blow from falling is the first of the rest, one press past the moves of their own
     // that would do most (OR-13019).
     const first = all.slice(0, this.room - 1), after = all.slice(this.room - 1);
     const rest = [...hurt.filter(c => after.includes(c)), ...after.filter(c => !hurt.includes(c))];
     levels[this.top] = [{ title: '', rows: [...first, { id: this.more, label: 'More…', tone: 'ability' }],
       to: { ...this.within(turns, first), [this.more]: this.rest } }];
-    levels[this.rest] = this.paged('More', rest, this.within(turns, rest), this.top);
-    this.kept(levels, kinds, this.top, first);
-    this.kept(levels, kinds, this.rest, rest);
+    levels[this.rest] = this.paged('More', rest, turns);
+    this.kept(levels, kinds, all);
     return { levels };
   }
-  // The levels of the kinds among some rows, each with its Back to the level they are on.
+  // The levels of the kinds among the hand's rows.
   private static kept(levels: Record<string, HandPage[]>, kinds: { id: string; title: string; moves: Choice[] }[],
-    back: string, rows: Choice[]) {
+    rows: Choice[]) {
     for (const k of kinds) {
-      if (rows.some(r => r.id === this.kindId(k.id))) { levels[k.id] = this.paged(k.title, k.moves, {}, back); }
+      if (rows.some(r => r.id === this.kindId(k.id))) { levels[k.id] = this.paged(k.title, k.moves); }
     }
   }
-  // A level's pages: its rows, at most four with Back counted, More… the third where they do not fit.
-  private static paged(title: string, rows: Choice[], turns: Record<string, string>, back: string): HandPage[] {
-    const first = Paging.of(rows, this.room - 1, 0);
-    return Array.from({ length: first.pages }, (_, n) => {
-      const p = Paging.of(rows, this.room - 1, n), more = p.pages > 1;
-      return { title, rows: [...p.shown, ...more ? [{ id: this.more, label: title === 'More' ? 'More…' : `More ${title.toLowerCase()}…`,
-        tone: 'ability' as const, note: `${p.at + 1} of ${p.pages}` }] : [],
-      { id: this.back, label: 'Back', tone: 'ability' as const }],
-      to: { ...this.within(turns, p.shown), [this.back]: back } };
+  // A level's pages: four rows on each, More… the fourth of a page that another follows. What it is gone back from by
+  // is no row of it, but on a page with nothing on it to press, which keeps a row's room for it (DR-540).
+  private static paged(title: string, rows: Choice[], turns: Record<string, string> = {}, first = this.back):
+    HandPage[] {
+    const cut = QuestionPages.counted(rows, '').map(p => p.rows), last = cut.at(-1) ?? [], act = this.room - 1;
+    if (last.length > act && last.every(c => c.disabled)) { cut.splice(-1, 1, last.slice(0, act), last.slice(act)); }
+    return cut.map((shown, n) => {
+      const more = n < cut.length - 1, back = n ? this.back : first;
+      return { title, back, to: this.within(turns, shown), rows: [...shown, ...more ? [{ id: this.more,
+        label: ['More', ''].includes(title) ? 'More…' : `More ${title.toLowerCase()}…`, tone: 'ability' as const,
+        note: `${n + 1} of ${cut.length}` }] : shown.every(c => c.disabled) ? [back] : []] };
     });
   }
   private static within(turns: Record<string, string>, rows: Choice[]): Record<string, string> {
@@ -142,12 +147,16 @@ export class FightHand {
     return pages.length ? pages[((page % pages.length) + pages.length) % pages.length] : undefined;
   }
   // The move whose help is said under the hand: the one last gone to, while the turn it was gone to in lasts (Ensnare's
-  // had stood over Wenna's turn and Aled's, who have no such thing: careful-reader-v3-8, #61-#62; OR-10884).
-  static noted(gone: { move: Choice; turn: string } | undefined, turn: string): Choice | undefined {
-    return gone?.turn === turn ? gone.move : undefined;
+  // had stood over Wenna's turn and Aled's, who have no such thing: careful-reader-v3-8, #61-#62; OR-10884), and while
+  // it is one of the rows shown.
+  static noted(gone: { move: Choice; turn: string } | undefined, turn: string, shown: readonly Choice[]):
+    Choice | undefined {
+    return gone?.turn === turn && shown.some(c => c.id === gone.move.id) ? gone.move : undefined;
   }
-  // Whom a move is aimed at, a page of them: at most three and Not now, More… the third where they do not fit.
-  static whom<T>(targets: T[], page: number): { shown: T[]; at: number; pages: number } {
-    return Paging.of(targets, this.room - 1, page);
+  // Whom a move can be aimed at, each the move done at them; none of one done at once.
+  static whom(move: Choice): Choice[] {
+    return (move.children ?? []).flatMap(c => ChoiceIds.folded(c) ? c.children ?? [] : [c]).filter(t => t.command);
   }
+  // The same asked, a page at a time, in place of the page the move was chosen on: put aside by Not now, no row of it.
+  static aimed(move: Choice): HandPage[] { return this.paged('', this.whom(move), {}, this.unaim); }
 }

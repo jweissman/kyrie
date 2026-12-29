@@ -5,7 +5,7 @@ import { Paging } from '../src/frame/paging';
 // rows before it any answer owed, then what can be said and Trade, a page at a time, the rest paged and never unfolded
 // (M22's baseline had found three topics, Trade and the leave at once, and keys numbered 6, 7 and 9 for rows in view).
 // Each row's key is its place on the page. Paged, the row that turns the page is one of the rows (the owner, 17
-// November: never more than four in view), so a page holds one fewer; drawn apart (a fight's, beside its hand), not.
+// November: never more than four in view), so a page holds one fewer.
 describe('a conversation\'s rows', () => {
   const topics = ['a', 'b', 'c', 'd', 'e', 'f', 'g'];
   it('shows what fits whole, and pages the rest one fewer than the room at a time, round to the first', () => {
@@ -13,7 +13,6 @@ describe('a conversation\'s rows', () => {
     expect([0, 1, 2, 3, 4].map(p => Paging.of(topics, 3, p).shown))
       .toEqual([['a', 'b'], ['c', 'd'], ['e', 'f'], ['g'], ['a', 'b']]);
     expect(Paging.of(topics, 3, 1)).toMatchObject({ at: 1, pages: 4 });
-    expect(Paging.of(topics, 4, 0, true).shown).toEqual(['a', 'b', 'c', 'd']);
   });
   it('leaves room for the answers owed, and none when they fill it', () => {
     expect(Paging.of(topics, 3 - 1, 0).shown).toEqual(['a']);

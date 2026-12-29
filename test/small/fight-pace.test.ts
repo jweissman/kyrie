@@ -44,10 +44,10 @@ describe('the fight\'s pace', () => {
       section('abilities', ['a1']), section('spells', ['s1']), section('other', ['defend']), section('pace', pace)];
     const before = FightHand.of(sections(['fight:auto'])).levels, after = FightHand.of(sections(['fight:auto', 'fight:through'])).levels;
     expect(before[FightHand.top]![0]!.rows.map(r => r.id)).toEqual(['strike', 'a1', 's1', FightHand.more]);
-    expect(before[FightHand.rest]![0]!.rows.map(r => r.id)).toEqual(['flee', FightHand.kindId('other'), 'fight:auto', FightHand.back]);
+    expect(before[FightHand.rest]![0]!.rows.map(r => r.id)).toEqual(['flee', FightHand.kindId('other'), 'fight:auto']);
     expect(after[FightHand.top]![0]!.rows.map(r => r.id)).toEqual(['strike', 'a1', 'fight:through', FightHand.more]);
-    expect(after[FightHand.rest]![0]!.rows.map(r => r.id)).toEqual([FightHand.kindId('spells'), 'flee', FightHand.kindId('other'), FightHand.back]);
-    expect(after.other![0]!.rows.map(r => r.id)).toEqual(['defend', 'fight:auto', FightHand.back]);
+    expect(after[FightHand.rest]![0]!.rows.map(r => r.id)).toEqual([FightHand.kindId('spells'), 'flee', FightHand.kindId('other')]);
+    expect(after.other![0]!.rows.map(r => r.id)).toEqual(['defend', 'fight:auto']);
   });
   // The rest's own further page had been "More more…" (a blind player, 27 December: OR-12612).
   it('says More… for the rest of the rest', () => {
@@ -57,7 +57,7 @@ describe('the fight\'s pace', () => {
       section('spells', ['s1', 's2', 's3', 's4']), section('other', ['defend']), section('orders', ['o1']), section('pace', ['fight:auto'])]).levels;
     const pages = levels[FightHand.rest]!;
     expect(pages.length).toBeGreaterThan(1);
-    expect(pages.flatMap(p => p.rows.map(r => r.label)).filter(l => /more/i.test(l))).toEqual(pages.map(() => 'More…'));
+    expect(pages.flatMap(p => p.rows.map(r => r.label)).filter(l => /more/i.test(l))).toEqual(pages.slice(1).map(() => 'More…'));
   });
   it('is nothing when it is not the company\'s turn', () => {
     expect(pace(fight(10, 10, false))).toBeUndefined();
