@@ -1087,7 +1087,7 @@ Feature: Testing instruments
       was kept) ask at every place, some 4,100 since every province is installed, where they were written for 300: ask a
       province's places on one seed of the three. (2) the-town-leads-on walks 23 of the provinces gold-path-census walks
       again whole. (3) screen-oracle (241 s, 27 when kept): four fifths of it is one reading asked afresh for every name.
-      (4) adventures-entered (1,006 s) and first-hour.pin (892 s) are many lives each. (5) standing-modules-found draws
+      (4) first-hour.pin (892 s) is many lives; adventures-entered (1,006 s) was, and is three files, each life with a limit of its own (29 Dec). (5) standing-modules-found draws
       seven countries, first-deep-held ten, generated-ir eight, each twice. Tried and let go: drawing a tiny world's page
       only when it is read saves three in a hundred of the small specs. Mended: a check's member is looked up by id,
       where every entity of the world had been gone through for each row worded (6 in a hundred of screen-oracle).
