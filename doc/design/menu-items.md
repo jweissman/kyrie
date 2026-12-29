@@ -106,8 +106,9 @@ world: a lens mark, the diamond, a likeness, a book, a row's second look, a key.
   worth more than it is. An open way not yet taken is always on the first page or named by its More ways…. Where nothing
   makes it two the fewest pages stand; what can be done about a danger is on pages of its own beside them.
 - **A box is one row** (28 December; OR-13261): its look, which asks what is taken out of it, what else is done to it, and
-  by one row, Leave something here…, what is put in it. Only a find in it that has a mark, or that the place leads with,
-  has a row of its own beside it (BoxRow).
+  by one row, Leave something here…, what is put in it. It is asked once for all of them: where one thing was taken up
+  or put down and more could be, the page asks on, till the last or Back (SessionFocus.asks); so does More to do here….
+  Only a find in it that has a mark, or that the place leads with, has a row of its own beside it (BoxRow).
 - **A prize in a room of a site** (28 December; OR-13261) has a place on the first page, a way giving it up where
   there is another to leave by; it gives its own only where an open way would else have none (FourSeats.prized). In a
   town the pages are as they were.
