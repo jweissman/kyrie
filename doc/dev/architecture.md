@@ -518,7 +518,8 @@ read (`KeptShape`, `src/kept/kept-shape.ts`; `KeptRecord`, `src/session/kept-rec
   conversation under way (so a game reopened mid-talk opens on the same talk), and the said-record.
 - The **transcript**: `{ scenario, seed, party, drawn?, steps }`. Each `TranscriptStep` is the command as sent, the
   player's fight choices, and a **digest** (`src/session/digest.ts`): a checksum of the world's facts and measures,
-  the hour, and each creature's health, level and experience.
+  the hour, and each creature's health, level and experience (`src/bodies-key.ts`, which reads again only the
+  creatures written since it was last asked).
 
 **In the browser** (`web/engine/kept-game.ts`, `web/reader/reader-store.ts`, `world-vault.ts`): the world a game is
 played in changes rarely, so it is kept once under a content key, in IndexedDB where available. The state, which

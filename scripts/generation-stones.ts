@@ -5,7 +5,7 @@ import { join } from 'node:path';
 
 // Orsino's gemstone tables, from the catalog's stones (data/catalog/items/gems.json): the stones by rank, and the
 // cuts, sizes and clarities a stone found may have. Written as a file of the generation setting, so that the Deem CLI
-// (`deem browse`, `deem lint`) reads the same tables the engine does; test/small/generation-setting holds it current.
+// (`deem browse`, `deem lint`) reads the same tables the engine does; test/generation-setting holds it current.
 //   bun scripts/generation-stones.ts [--write]
 interface Gems { items: Record<string, { rank: string }>; cuts: object; sizes: object; qualities: object }
 export class GenerationStones {

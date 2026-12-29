@@ -25,6 +25,7 @@ import { RowDepths } from './row-depths';
 import { SecondLook } from './second-look';
 import { SceneSurface } from './scene-surface';
 import { Scenery } from '../../../src/ui/scenery';
+import { TalkAway } from './talk-away';
 import { TalkScroll } from './talk-scroll';
 import { Scrolled } from './scrolled';
 import type { Depth } from '../../../src/frame/row-depth';
@@ -60,24 +61,25 @@ export class TalkStage {
     const o = q.owed ? 1 : 0, opened = new Set(q.opened), a = o + q.answers.length, trade = row(TalkQuestion.trade);
     const more = row(q.trading ? TradeQuestion.more : TalkQuestion.more);
     const back = row(TalkQuestion.back);
-    const backMark = back && Fold.mark(drawn(back), gilded), leaveMark = Fold.mark(drawn(talk.leave), gilded);
+    const backMark = back && Fold.mark(drawn(back), gilded);
+    const leave = row(talk.leave.id), leaveMark = Fold.mark(drawn(talk.leave), gilded);
     // The page turned (a talk's Something else…, a trade's other side), marked by the fold of what it turns to.
     const turned = more && <li className="more-talk"><ChoiceRow.Button data={{ action: 'more-talk' }}
       onClick={() => app.choose(more)} {...ChoiceRow.mark(Fold.mark(drawn(more), gilded))}
       label={more.label} aside={more.note} /></li>;
-    // The way on from the talk, at the place, where the page has a row to spare (TalkOnward).
+    // The way on from the talk, at the place, where the page has a row to spare (TalkOnward): a row as the others are.
     const on = q.trading ? undefined : q.onward, onMark = on && Fold.mark(drawn(on), gilded), before = a + q.shown.length;
-    // Four acts in view (the owner's ruling 2): the turn to the place's own rows always, or their leave where they wait
-    // on an answer, and in the rows before it any answer owed, then what can be said and Trade, a page at a time, and
-    // the way on; each row's key is its place, 1 to 4.
-    // No × beside the menu: the turn to the place is a row of it, and Escape (the owner, 16 November night: every
-    // control of a page in its one menu or its rail).
+    // Four acts in view (the owner's ruling 2): any answer owed, then what can be said and Trade, a page at a time, and
+    // the way on; each row's key is its place, 1 to 4. The turn to the place's own rows is the × in the corner, on
+    // every page (TalkAway; the owner, 17 December, DR-332), and Escape: a row only where there is nothing else to say
+    // or do.
     return (
       <PageFrame.View kind="talk" className="talk" body="dialogue" apart
         background={<TalkStage.Sitter app={app} />}
         header={<TalkStage.Speaker app={app} name={name} role={role} />}
         narrative={<TalkStage.Lines lines={q.lines} pending={s.pending?.said} ready={Moments.ready(frame.screen)} app={app} />}
         menu={<div className="answer">
+            <TalkAway.View app={app} q={q} />
             <div className="choosing">
               {q.trading ? <TalkStage.Trading app={app} q={q} draw={draw} /> : <>
                 {who.recruit && <TalkStage.Recruit recruit={who.recruit} coin={frame.screen.purse.coin} />}
@@ -97,8 +99,8 @@ export class TalkStage {
                     row={trade} leaves={drawn(trade)} gilded={gilded} />} />
               </>}
             </div>
-            {/* The way out, always in view at the foot (round 5: under the fade at a long counter, half there): Back
-                from trading, which is the way out while trading; else the turn to the place, or taking your leave. */}
+            {/* Always in view at the foot (round 5: under the fade at a long counter, half there): the way on, the page
+                turned, Back from trading, or taking your leave where that is a row. */}
             <ol className="leave replies">
               {/* Each marked by the engine's question as the Spectrum's are (TalkQuestion.marks: Back by what is to be said
                   beside the trade, the leave by the aim's step beyond the talk, OR-7363), never neutral by the page. */}
@@ -106,14 +108,14 @@ export class TalkStage {
                   rule 3: Back is the fourth); in a talk the leave, then the page turned below the acts, which run 1 to 4
                   without a gap (M22's review: 1, 2, 3, the pager, 4). Each marked by the fold of what it turns to
                   (AT-07 §5 step 3): the other side of the trade, and the topics not in view. */}
-              {on && <li className={onMark?.tone ? 'marked' : undefined}><ChoiceRow.Act choice={on} draw={draw}
+              {on && <li className={`way-on${onMark?.tone ? ' marked' : ''}`}><ChoiceRow.Act choice={on} draw={draw}
                 number={before + 1} {...ChoiceRow.mark(onMark)} label={on.label} /></li>}
               {q.trading && turned}
               {q.trading && back ? <li className={backMark?.tone ? 'marked' : undefined}><ChoiceRow.Button
                 data={{ action: 'trade-back' }} onClick={() => app.choose(back)} {...ChoiceRow.mark(backMark)} label="Back" />
               </li>
-                : <li className={leaveMark?.tone ? 'marked' : undefined}><ChoiceRow.Act choice={talk.leave} draw={draw}
-                  number={before + (on ? 2 : 1)} {...ChoiceRow.mark(leaveMark)} label={talk.leave.label} /></li>}
+                : leave && <li className={leaveMark?.tone ? 'marked' : undefined}><ChoiceRow.Act choice={leave} draw={draw}
+                  number={before + (on ? 2 : 1)} {...ChoiceRow.mark(leaveMark)} label={leave.label} /></li>}
               {!q.trading && turned}
               {/* What a considered row says, in its reserved line at the foot (OR-2557). */}
               <SecondLook.Line app={app} />

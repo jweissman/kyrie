@@ -233,6 +233,9 @@ A new or moved spec lands with a real kept time in the same commit. In practice:
 - The `untimed-specs` ratchet (outside `test/small`) is held by `test/small/untimed-held`. Never
   raise it by hand.
 - An untimed file runs on every push whatever it costs.
+- A small spec's time is kept apart, as it is in a process already warm (test/small-warm.json). `bun
+  scripts/small-lane.ts --time` reads those with none, beside thirty that have one, and lets go of those gone;
+  `test/small/small-lane` fails while there is one of either, and holds the sum of them (`small.whole`).
 
 ## 4. Ratchets, gates and contracts
 

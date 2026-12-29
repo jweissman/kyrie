@@ -1,6 +1,6 @@
-import { CompanyCommand } from '../../src/campaign/company-command';
+import { CompanyCommand } from '../src/campaign/company-command';
 import { describe, expect, it } from 'bun:test';
-import { StandingTown as S } from '../support/standing-town';
+import { StandingTown as S } from './support/standing-town';
 
 // The path to companionship with the first town's people (OR-2520; data/generation/town/bond.kyrt on
 // data/rules/bonds.kyr), act by act in a fragment on the smallest horizon it reads (StandingTown): each act raises the

@@ -1094,7 +1094,13 @@ Feature: Testing instruments
       The kept times are taken again from the later run, but for the small specs and the canary: a runner's first file
       pays for the engine's own start, some eight seconds, so that a small spec reads three times itself there. Three
       walks of the canary have grown by half and more: thread-census (51 s to 110), honest-start (79 to 108) and
-      story-names (64 to 94), which puts it over its 720 seconds (773)
+      story-names (64 to 94), which puts it over its 720 seconds (773).
+      The small ones (29 Dec, small-ledger-1231): the fifty-nine with no kept time have theirs, each new one comes with
+      its own (bun scripts/small-lane.ts --time) and none may be without. Made cheaper, in the ledger's seconds: six that
+      begin a creation 13.4 to 2.7 (its catalog computed once a process), speech-prose 3.2 to 2.0, threads 1.5 to 0.1
+      (its grid is menu-tree's). Twenty-two that walk a story, draw a country or read an instrument are in test/. Of the
+      canary, story-names 61 to 29 and honest-start 81 to 60 on the lead's machine: each country and life begun once.
+      Tried and let go: a tiny world's start shared between specs (1 in a hundred)
 
   @OR-13209 @P3 @defect
   Scenario: A led player who opens a look takes the row it was opened for

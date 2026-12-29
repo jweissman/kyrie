@@ -34,6 +34,8 @@ describe('what waits until the engine is asked nothing', () => {
   }, 2000);
   it('is not fetched until a world is to be drawn', async () => {
     const read: string[] = [], store = { content: 'c', read: (k: string) => { read.push(k); return Promise.resolve(undefined); } };
+    // As in a page just opened: another spec of this process may have drawn a world, and the pack is fetched once.
+    delete (ParsePack as unknown as { text?: unknown }).text;
     ParsePack.given(store, Promise.resolve('parses'));
     await Bun.sleep(0);
     expect(read).toEqual([]);

@@ -16,7 +16,7 @@ import { Presses } from '../../../src/presentation/press';
 import type { ZxLine, ZxParts } from './zx-screen';
 import { ZxRows, type Depths, type ZxRow } from './zx-rows';
 import { PlaceQuestion } from '../../../src/frame/place-question';
-import type { Question } from '../../../src/frame/talk-question';
+import { TalkQuestion, type Question, type TalkAsked } from '../../../src/frame/talk-question';
 import { RailMarks } from '../../../src/frame/rail-marks';
 import { MarkAsked } from '../../../src/frame/mark-asked';
 import { ZxPages } from './zx-pages';
@@ -183,8 +183,13 @@ export class ZxPlay {
     return { kind: 'talk', id: `talk:${subject.id}:${frame.screen.elapsed}:${t.page.at}:${t.trading}:${t.lines.length}`,
       ...ZxPlay.head(app, frame), ...ZxPlay.toast(frame), ...ZxPlay.asked(frame), title: ZxPages.plain(subject.name),
       ...face ? { picture: ZxPainting.sitter(ZxPainting.sitting(subject.id, face.large, s.seed), face) } : ZxPlay.picture(frame),
-      lines, rows, paged: true, lit: ZxRows.first(rows), back: app.back,
+      lines, rows, paged: true, lit: ZxRows.first(rows), back: app.back, ...ZxPlay.away(app, t),
       ...s.pending ? { busy: ZxPlay.busy(s.pending.said) } : {} };
+  }
+  // The way out of the talk, where no row is it (TalkAsked.dismiss, DR-332): a cross in the console line.
+  private static away(app: ReaderApp, t: TalkAsked): Pick<ZxParts, 'rail'> {
+    const away = TalkQuestion.apart(t);
+    return away ? { rail: [{ id: away.id, label: ZxPages.plain(away.label), glyph: 'away', go: () => app.choose(away) }] } : {};
   }
   static readonly heard = 6;
   // The exchange's last lines, those since the company last spoke its answer.

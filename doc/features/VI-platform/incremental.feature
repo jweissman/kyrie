@@ -1773,7 +1773,17 @@ Feature: Incremental computation
       running kept as a set; each command, an undoing, a replay and a resuming held to the whole reading; the reads
       counted, and the first frame and an act pressed at once timed old and new in pairs | the review of 28 December,
       step 5 (DR-505); design-lazy-activation.md
-    Status: open (28 Dec)
+    Status: closed (29 Dec, hour-1231): the digest keeps its words for each creature and the clock whether a condition
+      of it runs, each by the creature's version (EachCreature), and a commit asks whose each thing is of what was kept
+      as records were written (ItemOwners), no longer of every creature. An hour waited reads none it does not move,
+      where it read 909 of s0's 910 and 780 of a1's 781, each world installed whole, and ends in the same digest. The
+      digests of an hour take 0.16 ms on s0 and 0.13 on a1, where they took 1.2 and 1.0. Over a round (s0's cleric,
+      106 presses, out, down, home, a sale and down again) the three take 114 to 154 ms, where they took 390 to 483; the
+      round is some 50 s here, so no wait is shorter by what a player could notice: neither the hour's page, the first
+      frame, an act pressed at once nor the worst press moved
+    Spec: test/small/each-creature.test.ts
+    In: what an hour waited reads of the creatures there are
+    Test: is nobody it does not move, and the torch burns down as it did
     When: M22-beta, Instruments
 
   @OR-13416 @P3 @requirement

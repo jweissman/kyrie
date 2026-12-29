@@ -32,7 +32,7 @@ describe('the prose rules on dialogue', () => {
     expect(SpeechProse.lists("I will not pray for you, nor heal you, nor sit up with your dead")[0]?.rule)
       .toBe('list');
     expect(SpeechProse.clutter('He went slowly, carefully up')[0]?.match).toBe('slowly, carefully');
-    expect(SpeechProse.overused(lines.map(l => l.text)).map(w => w.word)).toContain('night');
+    expect([...overused]).toContain('night');
   });
   it('counts a line put in breaking each rule', () => {
     const as = counted();

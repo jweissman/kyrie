@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
-import type { Tiny } from '../support/tiny';
-import { MillAlone } from '../support/mill-alone';
-import { Wounded } from '../support/wounded';
+import type { Tiny } from './support/tiny';
+import { MillAlone } from './support/mill-alone';
+import { Wounded } from './support/wounded';
 
 // The water ties the mill's rooms together (DR-390, OR-11019): each room it touches says what it is doing now, an act
 // that moves it says first what will change, and no way it shuts, and no cage, is shut for good. Every state is walked

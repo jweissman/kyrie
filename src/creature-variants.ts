@@ -115,10 +115,10 @@ export class CreatureVariants {
   }
   // What a base is always made of or descended from (its record's requires: an elemental's element, a golem's
   // material, a dragon's lineage): the variations of that axis that fit it, each a kind of it.
-  static structurals(catalog: ItemCatalog, kind: string): string[] {
+  static structurals(catalog: ItemCatalog, kind: string): readonly string[] {
     return this.structuralsFor(catalog.creature(kind));
   }
-  static structuralsFor(s: Species): string[] {
+  static structuralsFor(s: Species): readonly string[] {
     return CreatureStructural.for(s, this.variations);
   }
   // A kind with the variations given it that are stat blocks of their own (Hit Dice, defenses, a routine: see the

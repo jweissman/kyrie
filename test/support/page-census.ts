@@ -66,7 +66,10 @@ export class PageCensus {
         const attrs = /^<button\b([^>]*)>/.exec(m[0])![1]!, cls = /class="([^"]*)"/.exec(attrs)?.[1] ?? '';
         // Nor a fight's log, the fight's own book (FightStage.LogMark: it reads what happened and does nothing in the
         // world), which the specification counts no menu action item ("a book").
-        if (/\b(act-glyph|rail-mark)\b/.test(cls) || /data-action="(likeness|fight-log)/.test(attrs)) { continue; }
+        // Nor the × a talk is left by, the window's own mark in its corner, beside the game's (TalkAway, DR-332:
+        // "without needing a menu item").
+        if (/\b(act-glyph|rail-mark|talk-away)\b/.test(cls)
+          || /data-action="(likeness|fight-log)/.test(attrs)) { continue; }
         const id = /data-act="([^"]*)"/.exec(attrs)?.[1] ?? /data-choice="([^"]*)"/.exec(attrs)?.[1]
           ?? `(${/data-action="([^"]*)"/.exec(attrs)?.[1] ?? cls})`;
         const label = PageCensus.plain(PageCensus.unescape(m[0].replace(/<[^>]+>/g, ' ')));

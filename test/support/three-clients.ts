@@ -159,7 +159,9 @@ export class ThreeClients {
     const others = place ? PlaceQuestion.others(place).filter(r => !had.has(r.command))
       .map(r => [r.command, aspects(r.id).map(String).sort()]) : [];
     const first = four.filter(r => !own.has(r.command!)).map(r => [r.command!, aspects(r.id).map(String).sort()]);
-    return Object.fromEntries([...kinds, ...drawn, ...first, ...others]);
+    // What a talk is left by where no row is it: each client's own mark, the page's in its corner (TalkQuestion.apart).
+    const away = talk && TalkQuestion.apart(talk);
+    return Object.fromEntries([...kinds, ...drawn, ...first, ...others, ...away ? [[away.command, []]] : []]);
   }
   private terminalRows(at: ReturnType<ThreeClients['terminalAsked']>): Record<string, string[]> {
     const offered = Terminal.foreground(this.terminal, at.glance, at.screen, { question: at.question });
@@ -167,8 +169,10 @@ export class ThreeClients {
     const keys = at.question.place ? TerminalMenus.scene({ first: [], all: [], ...at.screen.surfaces
       ? { surfaces: at.screen.surfaces } : {} }).keys ?? {} : {};
     const map = Object.values(keys).some(k => k.command === 'map') ? [['view:map', []] as const] : [];
+    // And what a talk is left by, the terminal's own back (TerminalTalk).
+    const away = offered.talk && offered.back ? [[offered.back.command, []] as const] : [];
     return Object.fromEntries([...[...offered.first, ...offered.rest ?? []]
-      .map(l => [l.id, TerminalMarks.aspects(l)] as const), ...map]) as Record<string, string[]>;
+      .map(l => [l.id, TerminalMarks.aspects(l)] as const), ...map, ...away]) as Record<string, string[]>;
   }
   private runnerRows(): Record<string, string[]> {
     const o = this.said?.offer;

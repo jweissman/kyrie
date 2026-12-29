@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test';
-import { Tiny } from '../support/tiny';
-import { HonestPlayer } from '../support/honest-player';
-import { PlayerFrame } from '../../src/presentation/player-frame';
-import { Processes } from '../../src/process';
+import { Tiny } from './support/tiny';
+import { HonestPlayer } from './support/honest-player';
+import { PlayerFrame } from '../src/presentation/player-frame';
+import { Processes } from '../src/process';
 
 // Where a small story may end one way or another (OR-11112), each on somebody by some water in a tiny world, played to
 // where it forks: the page leads to every way it may end, and marks none as the one to take.

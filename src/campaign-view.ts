@@ -38,7 +38,7 @@ export interface CampaignView {
   // The actors as they stand, after anyone has joined the company; the creatures, each by its id and its version; the
   // aim the company follows; and the placements that may wait.
   readonly live: readonly CampaignActor[];
-  readonly creatureStore: Pick<CreatureStore, 'version' | 'versionOf' | 'has' | 'peek' | 'live'>;
+  readonly creatureStore: Pick<CreatureStore, 'version' | 'versionOf' | 'ids' | 'has' | 'peek' | 'live'>;
   readonly following: Readonly<NonNullable<CampaignState['following']>> | undefined;
   readonly waits: CampaignState['waits'];
   // A reading kept while nothing it read of the world is written (KeptReading.memo).

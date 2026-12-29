@@ -67,7 +67,7 @@ export class Itineraries {
   static seen(campaign: CampaignView, destination: string): boolean {
     if (LandModel.tract.test(destination)) { return true; }
     const been = VisitedPlaces.of(campaign, campaign.playerActor!);
-    if (been.has(destination) || been.has(`${destination}_green`)) { return true; }
+    if (been.has(destination) || VisitedPlaces.town(campaign, destination)) { return true; }
     // Or told the way to it, over the open country as it is told (the innkeeper "tells you how each is come to"): the
     // debt's next old place, Marsh Howe, known by its way, had no journey to it, and the gold was lost (R10-17).
     const country = this.country(campaign);

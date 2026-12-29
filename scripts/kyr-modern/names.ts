@@ -12,7 +12,6 @@ export class KyrNames {
     'test/**/*.{ts,json,jsonl,txt,kyr,kyrt}', 'scripts/**/*.{ts,json}', 'web/**/*.{ts,tsx}', 'packages/**/*.{ts,kyr}',
     'doc/architecture/**/*.{json,txt}', 'deem.run.json'];
   private static outsideText?: string;
-  private static outsideTokens?: Set<string>;
   static corpus(root = '.'): Corpus[] {
     return [...new Glob(this.kyr).scanSync(root)].sort().map(file => {
       const text = readFileSync(`${root}/${file}`, 'utf8');
@@ -28,18 +27,17 @@ export class KyrNames {
     }
     return this.outsideText;
   }
-  // Every whole name written outside, and each namespaced one's own part (adventure__name is name).
-  static tokens(root = '.'): Set<string> {
-    if (!this.outsideTokens) {
-      const set = new Set<string>();
-      for (const [t] of this.outsideAll(root).matchAll(/[A-Za-z0-9_]+/g)) {
-        set.add(t);
-        for (let i = t.indexOf('__'); i >= 0; i = t.indexOf('__', i + 1)) { set.add(t.slice(i + 2)); }
-      }
-      this.outsideTokens = set;
+  // Whether a name is written outside, whole or as a namespaced one's own part (adventure__name is name). Looked for
+  // where it is asked: every name of fifty megabytes had been gathered for the forty the census asks after (OR-13306).
+  static whole(name: string, root = '.'): boolean {
+    const text = this.outsideAll(root);
+    for (let i = text.indexOf(name); i >= 0; i = text.indexOf(name, i + 1)) {
+      if (!this.within(text, i + name.length) && (!this.within(text, i - 1) || text.startsWith('__', i - 2))) { return true; }
     }
-    return this.outsideTokens;
+    return false;
   }
+  // Whether the character there is one of a name's.
+  private static within(text: string, at: number): boolean { return KyrScan.ident.test(text.charAt(at)); }
   // How often each whole name is written in the corpus's masked Kyr (a namespaced one counted by its own part too),
   // and how often declared (Relation name, Measure name).
   // A scene script's words, where a flag a rule latches is retracted or read by a page of the same module (overexall:
@@ -70,7 +68,7 @@ export class KyrNames {
   // Whether a name (as the source writes it, a template's placeholders and all) is written outside the corpus: by its
   // longest literal piece where it has placeholders, which is how a generator or a spec would write it.
   static named(source: string, root = '.'): boolean {
-    if (!/\{\w+\}/.test(source)) { return this.tokens(root).has(source); }
+    if (!/\{\w+\}/.test(source)) { return this.whole(source, root); }
     // A piece too short to tell by is taken as named.
     const pieces = source.split(/\{\w+\}/).filter(p => p.replace(/^_+|_+$/g, '').length >= 4);
     if (!pieces.length) { return true; }

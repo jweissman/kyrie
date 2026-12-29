@@ -101,6 +101,12 @@ export class ReferenceSettlement {
     const s = region.settlements[0];
     return s && this.is(region, s) ? s : undefined;
   }
+  // The room a settlement is left and come home by: the village's gate, where its trader is, so that no road, nor the
+  // open country, nor a way into the wild is a row of its green (the lead, 28 December, DR-510, OR-13419); of any
+  // other settlement, its heart.
+  static gate(region: Region, s: { id: string }): string {
+    return this.of(region)?.id === s.id ? `${s.id}_shop` : `${s.id}_green`;
+  }
   // Trader 1's goods: provisions, light, the gear for going under ground, and plain arms and armour, enough to be
   // ready for the woods and the dark.
   static readonly provisions: [string, number, number][] = [['rations', 2, 8], ['torch', 1, 8], ['candle', 1, 6],

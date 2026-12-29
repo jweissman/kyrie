@@ -106,6 +106,8 @@ export class ZxHour {
     }
     return false;
   }
+  // Out of a talk: by the cross in the console line, or its row where there is nothing else to say.
+  async leaves(): Promise<boolean> { return await this.walk.away() || this.take(ZxHour.leave); }
   // A row by its words, turning the pages of the list (More…) until it is found or the list comes round to a page
   // already read (OR-8748: eight turns had never come round Levan's counter, thirteen pages, from the third, where a
   // ware is bought, to the first, where the company's things are sold: sold false at every size).
@@ -188,7 +190,7 @@ export class ZxHour {
     await this.page.waitForFunction('window.kyrieMono.inspect().mode === "explore"', null, { timeout: 180000 });
     await this.page.waitForSelector('.zx:not([aria-busy]) .zx-row', { timeout: 60000 });
     await this.look('the town');
-    if (await this.take(/^Talk to/)) { await this.look('a talk'); await this.take(ZxHour.leave); }
+    if (await this.take(/^Talk to/)) { await this.look('a talk'); await this.leaves(); }
     await this.look('the scene again');
     // The store, from wherever the first scene is: straight to it where a way says so, else by the town's open place.
     if (!await this.find(/store$/)) {
@@ -212,7 +214,7 @@ export class ZxHour {
     const sold = await this.find(sell) || (await this.find(/^Sell…$/) && await this.find(sell));
     await this.look('a thing sold');
     await this.find(/^Back$/);
-    await this.take(ZxHour.leave);
+    await this.leaves();
     // Yourself, a mark of the console's line, by the diamond.
     await Rail.click(this.page, '.zx [data-action="person"]', this.touch);
     await this.look('yourself');
@@ -247,7 +249,7 @@ export class ZxHour {
     const asked = await this.find(/what work there is/);
     await this.look('the board\'s first job');
     if (await this.find(/^Ask .* about (the )?(Company|Lantern|Ropewardens|Chalk|Stair)/)) { await this.look('the Company'); }
-    await this.take(ZxHour.leave);
+    await this.leaves();
     return asked;
   }
   // The stair, then down to the first fight, fought through by its first blow at its first foe.

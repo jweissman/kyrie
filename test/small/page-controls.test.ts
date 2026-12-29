@@ -45,6 +45,9 @@ const allowed: Record<string, [string, Why][]> = {
   'web/reader/toast.tsx': [['dismiss', 'notice']],
   'web/reader/oracle-mark.tsx': [['oracle', 'developer'], ['oracle-copy', 'developer']],
   'web/reader/game-mark.tsx': [['game-mark', 'way out']],
+  // What a talk is left by (TalkAsked.dismiss, the engine's; the owner, 17 December: "it makes sense for there to be an
+  // 'x' in the upper-right corner during conversation"; DR-332), where a row of its four had been.
+  'web/reader/stage/talk-away.tsx': [['talk-away', 'way out']],
   // The title's rail (OpeningPages.rail, OR-4850): Options and the encyclopedia, the engine's rows with their own acts,
   // drawn as the owner asked, marks at the corner and never rows.
   'web/reader/title-page.tsx': [['skip', 'before play'], ['title-mark', 'before play']],
@@ -178,9 +181,10 @@ describe('the page\'s own controls', () => {
   // 48 with the book's and your character's marks off the rail, rows of the party's aside (DR-382).
   // 46 with the character sheet read and not pressed (OR-8545, 28 December): a thing carried chosen in the grid and a
   // rule read in place are rows of the frame's menu (SheetMenu).
-  it('count no more than they did: 70 in 28 files on 18 November, 53 on the 19th, 35 on the 25th, 46 now', async () => {
+  // 47 with the × a talk is left by (OR-9744, DR-332), the engine's dismiss, in place of a row on every page of it.
+  it('count no more than they did: 70 in 28 files on 18 November, 53 on the 19th, 35 on the 25th, 47 now', async () => {
     const drawn = await Source.scan(Source.controls);
-    expect(Object.values(drawn).flat().length).toBe(46);
+    expect(Object.values(drawn).flat().length).toBe(47);
   });
   it('make rows of the one row of no kind not named', async () => {
     const drawn = await Source.scan(src => Source.tags(src, '<ChoiceRow.Button').map(t => Source.row(t)));

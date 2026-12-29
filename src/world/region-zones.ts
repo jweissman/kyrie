@@ -2,6 +2,7 @@ import { Draw } from './land/draw';
 import { Terrain, type Land } from './land/terrain';
 import type { Wilds } from './land/atlas';
 import type { Wild } from './land/zones';
+import { ReferenceSettlement } from './reference-settlement';
 import { RegionGeography } from './region-geography';
 import { RegionRoads } from './region-roads';
 import type { Region } from './region-writer';
@@ -230,11 +231,12 @@ export class RegionZones {
     const ends = new Set(roads.flatMap(r => [r.route.cells[0], r.route.cells.at(-1)]));
     const near = region.settlements.filter(s => this.gap(zone, land, s.cell!) <= 1
       || (this.gap(zone, land, s.cell!) <= 2 && !ends.has(s.cell!)))
-      .map(s => ({ from: `${s.id}_green`, cell: s.cell!, through: false, by: s.name }));
+      .map(s => ({ from: ReferenceSettlement.gate(region, s), cell: s.cell!, through: false, by: s.name }));
     const nearest = [...region.settlements]
       .sort((a, b) => this.gap(zone, land, a.cell!) - this.gap(zone, land, b.cell!))[0]!;
     const starts: Start[] = [...roads.map(({ route: _, ...r }) => r), ...near];
-    return starts.length ? starts : [{ from: `${nearest.id}_green`, cell: nearest.cell!, through: false, by: nearest.name }];
+    return starts.length ? starts : [{ from: ReferenceSettlement.gate(region, nearest), cell: nearest.cell!,
+      through: false, by: nearest.name }];
   }
   // A way in from each start, to the landmark nearest it; and, when none of them comes to the country's edge, one
   // from the settlement the edge is known by, so that "the foot of Barzelrehes by Muzgkom" is reached from Muzgkom.
@@ -257,7 +259,8 @@ export class RegionZones {
     const ways = this.starts(zone, region).map(s => ({ s, to: this.nearest(land, marks, s.cell) }));
     if (!ways.some(w => w.to === edge)) {
       const by = this.from(region, zone);
-      ways.push({ s: { from: `${by.id}_green`, cell: by.cell!, through: false, by: by.name }, to: edge });
+      const from = ReferenceSettlement.gate(region, by);
+      ways.push({ s: { from, cell: by.cell!, through: false, by: by.name }, to: edge });
     }
     return ways;
   }

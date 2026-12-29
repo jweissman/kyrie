@@ -9,7 +9,7 @@ import type { Settlement } from '../src/world/region-writer';
 // refuse and take initiative"): the one who buys what the wild gives, once the company is bound for the stones, says
 // who went there before it and asks who goes with it; someone at the fire who hears that it knows no one puts in a
 // word; come back up, it is asked after her; and what was done with the bell is read by what they say next (what was
-// said of it before is test/small/missing-bell's). In a fragment (StandingTown), the company already bound there.
+// said of it before is test/missing-bell's). In a fragment (StandingTown), the company already bound there.
 const keeper = S.nature('provider');
 const bound = async (more = '') => {
   const t = await S.start(keeper, l => `${l}\nInitially Assert oak_wood_bound(party).\n${more}`);

@@ -23,9 +23,9 @@ export class GameMark {
   static View({ app, within = false }: { app: ReaderApp; within?: boolean }) {
     const open = AsideStands.open(app), row = GameMark.row(app);
     if (!GameMark.shown(app) || open !== within) { return null; }
-    return <Pressable.Own className="game-mark" data-control="game-mark" data-action={row.id}
-      aria-label={row.said} aria-expanded={open} {...PressGuard.once(PageActs.take(app, row))}>
-      <GameMark.Lines /></Pressable.Own>;
+    return <Pressable.View form="corner" data-control="game-mark" data-action={row.id}
+      aria-label={row.said ?? row.label} aria-expanded={open} {...PressGuard.once(PageActs.take(app, row))}>
+      <GameMark.Lines /></Pressable.View>;
   }
   // Three short lines, the mark a reader of any game knows for its menu.
   static Lines() {

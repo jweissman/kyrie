@@ -10,14 +10,14 @@ import { join } from 'node:path';
 // written in those four places and nowhere else on the page. 46 were written out in 29 files on the morning of
 // 28 December.
 // The atom has two doors. View draws the forms whose look is its own, a rail's mark and a quiet word. Own draws a
-// pressed thing whose look is still its component's (a card, a tile, a likeness, the game's mark); those are counted
+// pressed thing whose look is still its component's (a card, a tile, a likeness); those are counted
 // here and the count only falls, as a look becomes a form (OR-13373).
 const root = join(import.meta.dir, '../..');
 const files = [...new Glob('web/reader/**/*.tsx').scanSync(root)].sort();
 const source = (f: string) => readFileSync(join(root, f), 'utf8');
 const count = (of: RegExp) => files.reduce((n, f) => n + (source(f).match(of) ?? []).length, 0);
 const written = files.flatMap(file => [...source(file).matchAll(/<button\b/g)].map(() => file));
-const OWN_LOOKS = 33;
+const OWN_LOOKS = 32;
 describe('the buttons of the page', () => {
   it('writes the one row once, and draws it everywhere', () => {
     expect(written.filter(f => f === 'web/reader/stage/choice-row.tsx').length).toBe(1);

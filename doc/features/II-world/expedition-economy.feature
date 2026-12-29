@@ -439,6 +439,18 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
       pufopude, and the rules by test/small/place-rows-gathered
     When: M22-beta, World
 
+  @OR-13431 @P1 @defect
+  Scenario: The row a page leads with keeps its place when its ways are gathered
+    Wanted: Home at the village's gate with the silver sold, a cleric's page led to "Set out to tell Samwise", and had it
+      behind More ways…, on no row of its own: the one way among the four gives its place to the row that gathers the
+      ways, whatever it is | the loop walked for OR-13419 (s0's cleric, press 23)
+    Spec: test/small/place-rows-gathered.test.ts
+    In: the ways of a place of more rows than two pages hold
+    Test: are never the row the page leads with, which keeps its place
+    Status: closed (29 December, gate-way-1228): what the page leads with first is one of those that give their place to
+      nothing (FourSeats.gathered)
+    When: M22-beta, Game
+
   @OR-13260 @P2 @requirement
   Scenario: The big town's pages are two at most as the village's are
     Wanted: Every place of the town the village's road leads to opens on two pages at most, no fold within a fold, what
@@ -571,7 +583,7 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
     Wanted: A door in the church's floor goes down to a crypt of a few rooms: a fight near the stair that two can win, a
       prize placed further in, heavy silver past it, and a broken wall through to the deep under the woods. Acceptance:
       in twenty drawn countries the crypt is reached from the church in one press, and the deep from the crypt
-    Spec: test/small/village-crypt.test.ts
+    Spec: test/village-crypt.test.ts
     In: the crypt under the village's church
     Test: is told of on the green, unasked, and is what the lit row leads to before the errand a life came on
     Status: closed (28 Dec, crypt-2): the priest calls to whoever comes on the green, and the aim he gives is taken up
@@ -585,7 +597,7 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
   Scenario: The bone-house shows that its beast was beaten, and is another room again once the priest has heard
     Wanted: Gone down into a second time, the bone-house read as it did before the badger there was killed, and nobody in
       the village said a word of it: the wanderer's second trip was the first over again (the repetition census)
-    Spec: test/small/village-crypt.test.ts
+    Spec: test/village-crypt.test.ts
     In: the crypt under the village's church
     Test: is another room once its beast is beaten, and another once the priest has heard and put it straight
     Status: closed (28 December, village-6): each of the eight beasts leaves the bone-house showing that it was beaten;
@@ -616,6 +628,19 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
     Test: sells the trader at the gate whatever lies under the church, all that is no use at once and the rest a thing at a time
     Status: closed (28 Dec, village-trade-2): the trader buys every prize the crypt may be drawn with and all its silver;
       the silver goes in one press, with the count and the coin on the row, and a wonder that could be worn is sold alone
+    When: M22-beta, World
+
+  @OR-13419 @P2 @requirement
+  Scenario: The village is left and come home to by its gate
+    Wanted: The roads, the old roads to the marches, the open country and the paths into the wild had all left from the
+      village's green, eleven ways in one question, so that the road out was four presses off. They leave from the gate,
+      past the trader who buys what is carried home; the green keeps the ways of the village itself. The country's town
+      and every other settlement keep their roads as they are
+    Spec: test/small/village.test.ts
+    In: the village a life begins in
+    Test: is left by its gate, past the trader: no way of its green goes out of the village
+    Status: closed (28 December, gate-way-1228): the settlement says which of its rooms it is left by
+      (ReferenceSettlement.gate), and every road, march, tract and way into the wild asks it
     When: M22-beta, World
 
   @OR-13293 @P1 @requirement

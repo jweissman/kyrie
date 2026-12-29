@@ -42,6 +42,10 @@ export class RegionMarvels {
   static readonly wonders: Wonder[] = Object.entries((world as unknown as { wonders: Record<string, Piece> }).wonders)
     .filter(([key, w]) => w.effect && (met.wonders as Record<string, Met>)[key])
     .map(([key, w]) => [key, { ...w, ...(met.wonders as Record<string, Met>)[key]! }]);
+  // Every trap there is and the harm it does, read of its effect's words once: read again of all hundred at each trap
+  // a deep site set, twice over, they had been a quarter of its drawing (OR-13306).
+  private static readonly harmful = Object.entries((world as unknown as { traps: Record<string, Trap> }).traps)
+    .filter(([, t]) => t.effect).map(([key, t]) => ({ key, trap: t, harm: RegionMarvels.harm(t.effect!) }));
   // No trap in a work does more harm than a fall down a short stair would: three dice of six at the most. Deeper in
   // a deep site, worse ones are set (see within).
   static readonly traps = RegionMarvels.within(10.5);
@@ -49,10 +53,9 @@ export class RegionMarvels {
   static counted(name: string): string {
     return /[^s]s$/.test(name) ? name : `${/^[aeiou]/i.test(name) ? 'an' : 'a'} ${name}`;
   }
-  // The traps that do no more harm than so much on an average roll.
-  static within(cap: number): [string, Trap][] {
-    return Object.entries((world as unknown as { traps: Record<string, Trap> }).traps)
-      .filter(([, t]) => t.effect && RegionMarvels.harm(t.effect) <= cap);
+  // The traps that do no more harm than so much on an average roll, and more than so little where it is said.
+  static within(cap: number, over = -1): [string, Trap][] {
+    return this.harmful.filter(t => t.harm <= cap && t.harm > over).map(t => [t.key, t.trap]);
   }
   // The inner way of each plan a trap is set on, and past which a wonder may be.
   static readonly inner: Record<string, string> = { barrow: 'far', cistern: 'down', galleries: 'iron',

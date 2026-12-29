@@ -41,7 +41,7 @@ Feature: Journeys over known ways
     Test: tells the frontier from the retreat underground, and sees an aim through
 
   Scenario: never draws a way back as worth a look for another aim, and says which aim
-    Spec: test/small/held-ways.test.ts
+    Spec: test/held-ways.test.ts
     In: the laboratory walked curious
     Test: never draws a way back as worth a look for another aim, and says which aim
 

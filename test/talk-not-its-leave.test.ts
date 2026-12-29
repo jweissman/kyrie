@@ -53,7 +53,7 @@ describe('a talk is never only its leave', () => {
     const t = await Tiny.start(yard, { pages: true, horizon: ['inhabitants'] });
     expect(Page.rows(t)).toContain('Talk to Wat');
     await Page.press(t, /^Talk to Wat/);
-    expect(Page.talk(t)).toEqual(['Ask about the mill', 'Rake through the ash-pit', 'Leave it there…']);
+    expect(Page.talk(t)).toEqual(['Ask about the mill', 'Rake through the ash-pit']);
     await Page.press(t, /^Ask Wat about the mill/);
     // The last thing asked, the talk is over (OR-13285), and the place has no row for him.
     expect(Page.talk(t)).toEqual([]);

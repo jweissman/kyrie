@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'bun:test';
-import { Laboratory } from '../../scripts/laboratory';
-import { PlayTool } from '../../src/cli/play-tool';
-import { Runner, type Offered, type Said } from '../../src/cli/runner';
-import { RunnerWalk } from '../../src/cli/runner-walk';
-import { ScreenModel } from '../../src/ui/screen-model';
-import { Narrator } from '../../src/presentation/narrator';
+import { Laboratory } from '../scripts/laboratory';
+import { PlayTool } from '../src/cli/play-tool';
+import { Runner, type Offered, type Said } from '../src/cli/runner';
+import { RunnerWalk } from '../src/cli/runner-walk';
+import { ScreenModel } from '../src/ui/screen-model';
+import { Narrator } from '../src/presentation/narrator';
 
 // Continuity of intention (the experience pins' family 3), and the retreat told from the frontier (EX-02): another
 // aim heard of marks no way back. In the laboratory the way back up to the corn-store cellar, a retreat, had been drawn

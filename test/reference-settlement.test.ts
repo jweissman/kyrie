@@ -1,14 +1,14 @@
 import { describe, expect, it } from 'bun:test';
-import { Village } from '../../src/world/village';
-import { WorldAssembler } from '../../src/world/world-assembler';
-import { RegionWriter } from '../../src/world/region-writer';
-import { ReferenceSettlement } from '../../src/world/reference-settlement';
-import { RegionUndertown } from '../../src/world/region-undertown';
-import { DeepSites } from '../../src/world/deep/deep-sites';
-import { WoodsCounsel } from '../../src/world/deep/woods-counsel';
-import { Canon } from '../../src/canon/canon';
-import { CanonVocabulary } from '../../src/canon/canon-vocabulary';
-import { QuantityLadder } from '../../scripts/quantity/ladder';
+import { Village } from '../src/world/village';
+import { WorldAssembler } from '../src/world/world-assembler';
+import { RegionWriter } from '../src/world/region-writer';
+import { ReferenceSettlement } from '../src/world/reference-settlement';
+import { RegionUndertown } from '../src/world/region-undertown';
+import { DeepSites } from '../src/world/deep/deep-sites';
+import { WoodsCounsel } from '../src/world/deep/woods-counsel';
+import { Canon } from '../src/canon/canon';
+import { CanonVocabulary } from '../src/canon/canon-vocabulary';
+import { QuantityLadder } from '../scripts/quantity/ladder';
 
 // The reference game's settlement (the owner, 25 November: doc/design/direction-2026-11-25-reference-game.md §2;
 // register OR-611), since 28 December a farming village (DR-510): the first settlement of a country of a terrain it is

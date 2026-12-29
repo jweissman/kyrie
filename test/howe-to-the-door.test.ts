@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
-import { ScreenModel } from '../../src/ui/screen-model';
-import { HoweAlone } from '../support/howe-alone';
-import { Placed } from '../support/placed';
+import { ScreenModel } from '../src/ui/screen-model';
+import { HoweAlone } from './support/howe-alone';
+import { Placed } from './support/placed';
 
 // Between the ridge and the king's door (OR-12040). The aim that brings a company up to the howe is done at the
 // salvagers' camp, and the next is held only once it has stood before the door: a warrior of s8, led by the page

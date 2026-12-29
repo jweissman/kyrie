@@ -61,7 +61,7 @@ export class Village {
       .map(x => `${s.id}_${x}`);
   }
   // The crypt's sections as this country draws them. The salt was chosen so that the four countries the site hands out
-  // (LoopCensus.site) have no foe, prize or silver in common (test/small/village-crypt), as FirstDeep's are.
+  // (LoopCensus.site) have no foe, prize or silver in common (test/village-crypt), as FirstDeep's are.
   static readonly salt = 'crypt:1467';
   static crypted(region: Region): KyrSection[] {
     const groups = ['crypt', 'foe', 'prize', 'silver'], own = this.template.sections.filter(x => groups.includes(x.group));

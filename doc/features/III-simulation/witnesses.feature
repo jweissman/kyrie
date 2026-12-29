@@ -5,7 +5,7 @@
 Feature: Witnesses who remember faces, names and what happened, imperfectly
 
   Scenario: A witness who heard the bell go, and is honestly wrong about who had it, owns to it when shown better
-    Spec: test/small/missing-bell.test.ts
+    Spec: test/missing-bell.test.ts
     In: the missing bell
     Test: told to the witness, has them own to it before the room, and make it good a day later
 

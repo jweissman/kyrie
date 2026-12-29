@@ -15,6 +15,9 @@
 .game-mark::before { content: ''; position: absolute; inset: 4px; border-radius: 50%;
   background: rgba(10, 11, 14, .8); }
 .aside .game-mark::before { content: none; }
+/* The way out of a talk stands beside it (TalkAway), or in the corner itself while the aside holds the game's mark. */
+.talk-away { right: calc(max(6px, env(safe-area-inset-right)) + 44px); }
+:root[data-aside="beside"] .talk-away { right: 6px; }
 
 /* Beside it the scene is a narrower window: what is fixed to the window is fixed to the scene (contain), and what is
    measured of the window's width is measured of what is left. */

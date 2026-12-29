@@ -2,15 +2,15 @@ import { describe, expect, it } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ModuleWriter } from 'kyr-lang';
-import { KyrTemplates } from '../../src/world/kyr-template';
-import { Tiny } from '../support/tiny';
+import { KyrTemplates } from '../src/world/kyr-template';
+import { Tiny } from './support/tiny';
 
 // The first town's encounters drawn from a repertoire (OR-8754; data/generation/town/uneasy.kyrt): beside the owner's
 // three of 6 December, one more of each kind (a room of the house, a trouble in the wild beside the town, a door off
 // the green), each found by what is seen or heard in the town and a question put to the right person, each ending in
 // a change the world keeps. Played here on a town of three rooms and the edge of its wild, the template's own lines
 // filled as the reference settlement fills them, not a world.
-const root = join(import.meta.dir, '../..');
+const root = join(import.meta.dir, '..');
 const template = KyrTemplates.parse(readFileSync(join(root, 'data/generation/town/uneasy.kyrt'), 'utf8'));
 const town = `
 Place town "Ashby" is settlement.

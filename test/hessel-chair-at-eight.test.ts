@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import { Hessel } from '../support/hessel';
+import { Hessel } from './support/hessel';
 
 // Mrs Cherrett's chair runs once she is up, from eight, and she is in the Abbey Yard to be asked after it (OR-1347):
 // a company come up from Lim Bridge at seven on the second morning had seen the chair run (daytime() is seven to nine

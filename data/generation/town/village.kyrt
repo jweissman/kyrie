@@ -19,7 +19,7 @@
 // broken wall into the deep under the woods ({w}). Each country draws one foe, one prize and one lot of silver from the
 // tables below (Village.crypt), so that no two of the countries the site hands out are alike under their church. A foe is
 // one that somebody of any of the four basic callings can beat alone with some care, and two can beat without much: held
-// by the fights' own odds in test/small/village-crypt, which a new one has to pass. ">> heard" is what the priest says of
+// by the fights' own odds in test/village-crypt, which a new one has to pass. ">> heard" is what the priest says of
 // it ({heard}), so that whoever goes down has been told what sort of thing to ready for. Each also leaves the bone-house
 // changed once it is beaten, until whoever keeps the church has put it straight.
 --- crypt

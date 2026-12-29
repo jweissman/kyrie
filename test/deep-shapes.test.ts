@@ -1,20 +1,20 @@
 import { describe, expect, it } from 'bun:test';
 import { DeclaredLines } from 'kyr-lang';
-import { PlaceShapes } from '../../scripts/place-shapes';
-import { GraphSolver } from '../../src/topology/graph-solver';
-import type { PlaceGraph } from '../../src/topology/place-graph';
-import { ShapeReading } from '../../src/topology/shape-reading';
-import { Throughways } from '../../src/topology/throughways';
-import { DeepBelow } from '../../src/world/deep/deep-below';
-import { DeepForks } from '../../src/world/deep/deep-forks';
-import { DeepLayouts, type DeepLayout, type DeepLevel } from '../../src/world/deep/deep-layout';
-import { DeepPacing } from '../../src/world/deep/deep-pacing';
-import { DeepPurposes } from '../../src/world/deep/deep-purposes';
-import { DeepSites } from '../../src/world/deep/deep-sites';
-import { Provinces } from '../../src/world/provinces';
-import { ReferenceSettlement } from '../../src/world/reference-settlement';
-import { RegionUndertown } from '../../src/world/region-undertown';
-import { WorldAssembler } from '../../src/world/world-assembler';
+import { PlaceShapes } from '../scripts/place-shapes';
+import { GraphSolver } from '../src/topology/graph-solver';
+import type { PlaceGraph } from '../src/topology/place-graph';
+import { ShapeReading } from '../src/topology/shape-reading';
+import { Throughways } from '../src/topology/throughways';
+import { DeepBelow } from '../src/world/deep/deep-below';
+import { DeepForks } from '../src/world/deep/deep-forks';
+import { DeepLayouts, type DeepLayout, type DeepLevel } from '../src/world/deep/deep-layout';
+import { DeepPacing } from '../src/world/deep/deep-pacing';
+import { DeepPurposes } from '../src/world/deep/deep-purposes';
+import { DeepSites } from '../src/world/deep/deep-sites';
+import { Provinces } from '../src/world/provinces';
+import { ReferenceSettlement } from '../src/world/reference-settlement';
+import { RegionUndertown } from '../src/world/region-undertown';
+import { WorldAssembler } from '../src/world/world-assembler';
 
 // The floors below the makers' works, each drawn as a shape by Deem and given positions after (OR-10951, the first
 // landing of OR-10896; the owner, 28 December: "less wandering/circularity in general -- more structure"). Each had

@@ -61,14 +61,14 @@ export class TradeUse {
       food, ...led.map(l => l && l !== food?.command ? open.find(c => c.command === l) : undefined)])]
       .filter((c): c is Choice => !!c);
   }
-  // Their care, and that of it the talk was opened for (sought): what the row they were turned to by named, till it is
-  // had. The bed a level earned had led to was led for no more once they were spoken to, and stood on none of the
+  // Their care, and that of it the talk was opened for (sought): what the row they were turned to by named (by), till
+  // it is had. The bed a level earned had led to was led for no more once they were spoken to, and stood on none of the
   // talk's six pages (OR-13384).
-  static called(screen: Pick<Screen, 'party' | 'expedition'>, services: readonly Choice[], { led, named, asked, wanted }:
-    { led?: string | undefined; named?: string | undefined; asked: readonly string[]; wanted: readonly Choice[] }):
+  static called(screen: Pick<Screen, 'party' | 'expedition'>, services: Choice[], { led, by, asked, wanted }:
+    { led?: string | undefined; by?: string | undefined; asked: readonly string[]; wanted: readonly Choice[] }):
     { care: Choice[]; sought: Choice[] } {
-    const came = services.find(c => c.command === named && !asked.includes(c.id));
-    const care = this.care(screen, services, { led: [led, came?.command], wanted });
+    const all = Attending.all(services), came = all.find(c => c.command === by && !asked.includes(c.id));
+    const care = this.care(screen, all, { led: [led, came?.command], wanted });
     return { care, sought: came ? care : [] };
   }
   // Whether a ware of this kind is one the company is without and needs.

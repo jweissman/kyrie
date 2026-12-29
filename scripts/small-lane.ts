@@ -10,8 +10,10 @@
 //   … --list                           which, and in which process, running none
 //   … --junit=<dir>                    each process's times written there
 //   bun scripts/small-lane.ts --keep=<dir>     those times taken into the ledger
+//   bun scripts/small-lane.ts --time [spec …]  each spec with no time yet, and each named, timed here (OR-13306)
 import { Glob } from 'bun';
-import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { basename, join } from 'node:path';
 import { TestFor } from './test-for';
 import { TimingsFromCi } from './timings-from-ci';
@@ -94,20 +96,42 @@ export class SmallLane {
     await Bun.write(Bun.stdout, `${err}${out}`);
     return code;
   }
-  private static keep(from: string): number {
-    const reports = readdirSync(from, { recursive: true }).map(String).filter(f => f.endsWith('.xml'))
+  private static reports(from: string): string[] {
+    return readdirSync(from, { recursive: true }).map(String).filter(f => f.endsWith('.xml'))
       .map(f => readFileSync(join(from, f), 'utf8'));
-    const specs = this.specs(), files = this.kept(TestFor.warm(), reports, specs);
+  }
+  private static keep(files: Readonly<Record<string, number>>): number {
     const about = 'The time each small spec takes in a process already warm, in milliseconds '
       + '(scripts/small-lane.ts --keep): the order test:small spends its budget in.';
-    writeFileSync(TestFor.ledger, `${JSON.stringify({ about, files }, null, 1)}\n`);
-    console.log(`${TestFor.ledger}: ${Object.keys(files).length} of ${specs.length} specs`);
+    writeFileSync(TestFor.ledger, `${JSON.stringify({ about, files }, null, 2)}\n`);
+    console.log(`${TestFor.ledger}: ${Object.keys(files).length} of ${this.specs().length} specs`);
     return 0;
+  }
+  // The specs a new one is timed beside: this many of those with a time, spread over them all, so that the process is
+  // warm and their times say this machine's pace.
+  static readonly beside = 30;
+  static among(specs: readonly string[], warm: Readonly<Record<string, number>>): string[] {
+    const timed = specs.filter(s => (warm[s] ?? 0) >= 100), every = Math.ceil(timed.length / this.beside);
+    return timed.filter((_, i) => i % every === 0);
+  }
+  // Those with no time, and those named (made cheaper, their old time no longer theirs), run after them; only theirs
+  // are kept, the rest as they were, and none of a spec gone.
+  private static async time(named: ReadonlySet<string>): Promise<number> {
+    const warm = Object.fromEntries(Object.entries(TestFor.warm()).filter(([s]) => !named.has(s)));
+    const specs = this.specs(), fresh = specs.filter(s => warm[s] === undefined);
+    if (!fresh.length) { return this.keep(this.kept(warm, [], specs)); }
+    const dir = mkdtempSync(join(tmpdir(), 'kyrie-small-'));
+    try {
+      const code = await this.one([...this.among(specs, warm), ...fresh], 1, dir);
+      const now = Object.entries(this.kept(warm, this.reports(dir), specs));
+      return code || this.keep(Object.fromEntries(now.map(([s, ms]) => [s, warm[s] ?? ms])));
+    } finally { rmSync(dir, { recursive: true, force: true }); }
   }
   static async main(args: string[]): Promise<number> {
     const [from, junit, part] = ['keep', 'junit', 'part']
       .map(name => args.find(a => a.startsWith(`--${name}=`))?.slice(name.length + 3));
-    if (from) { return this.keep(from); }
+    if (from) { return this.keep(this.kept(TestFor.warm(), this.reports(from), this.specs())); }
+    if (args.includes('--time')) { return this.time(new Set(args.filter(a => a.endsWith('.test.ts')))); }
     const specs = this.specs(), warm = TestFor.warm(), list = args.includes('--list');
     const [k, of] = (part ?? '1/1').split('/').map(Number) as [number, number];
     const lane = args.includes('--all') ? { run: specs, left: [] }

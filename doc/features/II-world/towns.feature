@@ -172,22 +172,22 @@ Feature: Towns and their frames
     Test: keeps the waxwork in the shop and lets the company reheat set wax after a failed scrape
 
   Scenario: The first town's unusual sites drawn from a repertoire, one of each kind by the world's seed (OR-8754)
-    Spec: test/small/town-encounters-drawn.test.ts
+    Spec: test/town-encounters-drawn.test.ts
     In: the first town's encounters, drawn
     Test: writes one of each kind for a town, by its world, from a repertoire of more than one each
 
   Scenario: A drawn room of the house: the lodger's trunk, asked after, forced and left open
-    Spec: test/small/town-encounters-drawn.test.ts
+    Spec: test/town-encounters-drawn.test.ts
     In: the first town's encounters, drawn
     Test: the lodger's trunk: the boots at the stair, asked after, the room upstairs, the trunk forced and left open
 
   Scenario: A drawn trouble in the wild: the stray goat, found at the old fold and coaxed home
-    Spec: test/small/town-encounters-drawn.test.ts
+    Spec: test/town-encounters-drawn.test.ts
     In: the first town's encounters, drawn
     Test: the stray goat: asked after on the green, found at the fold, coaxed home, and paid for in cheese
 
   Scenario: A drawn door off the green: the stopped clock, finished and hung over the shrine's door
-    Spec: test/small/town-encounters-drawn.test.ts
+    Spec: test/town-encounters-drawn.test.ts
     In: the first town's encounters, drawn
     Test: the stopped clock: heard across the green, its wheel worked out, and hung over the shrine's door
 

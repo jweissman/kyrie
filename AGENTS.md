@@ -97,7 +97,8 @@ One line each; the rest are in [doc/DECISIONS.md](doc/DECISIONS.md), by area, ea
 ## Testing
 
 - **Timing every spec:** a new or moved timing-bearing spec lands with its kept time in `test/timings.json` in the same
-  commit (a package's in its own `test/timings.json`); untimed specs are measured, never covered by raising the
+  commit (a package's in its own `test/timings.json`; a small one's in `test/small-warm.json`, by `bun
+  scripts/small-lane.ts --time`); untimed specs are measured, never covered by raising the
   `untimed-specs` ceiling.
 - **The experience gate:** `bun run quality` (scripts/quality/) holds by ratchet (ratchets.json, CI and local
   apart) the slice's P0/P1 defects, a turn's heap, the continuity census, main's CI minutes and the golden walk's

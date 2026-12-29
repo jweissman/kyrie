@@ -91,8 +91,7 @@ export class Presser extends HonestPlayer {
   private within(talk: NonNullable<Question['talk']>, command: string): string | undefined {
     const op = this.op(command), trade = /^(buy|sell)/.test(command) || TalkFocus.services.has(op?.schema ?? '');
     if (!Focusing.theirs(op, talk.talk.subject.id)) {
-      return talk.trading ? 'focus:trade:off'
-        : talk.rows.find(r => r.command?.startsWith('take_leave('))?.command ?? 'focus:place';
+      return talk.trading ? 'focus:trade:off' : talk.dismiss.command;
     }
     if (talk.trading !== trade) { return trade ? talk.opens : 'focus:trade:off'; }
     return talk.page.at + 1 < talk.page.of ? `focus:page:${talk.page.at + 1}` : undefined;

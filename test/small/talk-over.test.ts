@@ -73,12 +73,15 @@ describe('the rows of a talk', () => {
   it('turn to the place on every page, and lead on from her where one has a row to spare', async () => {
     const away = TalkQuestion.away.label, two = await Talk.with(road), three = await Talk.with(`${road} ${third}`);
     const on = Talk.question(two).talk!.onward!;
-    expect(Talk.rows(two)).toEqual(['Ask about the well', 'Ask about the road', on.label, away]);
-    expect(Talk.rows(three)).toEqual(['Ask about the well', 'Ask about the road', 'Ask about the mill', away]);
+    expect(Talk.rows(two)).toEqual(['Ask about the well', 'Ask about the road', on.label]);
+    expect(Talk.rows(three)).toEqual(['Ask about the well', 'Ask about the road', 'Ask about the mill', on.label]);
     const five = await Talk.with(`${road} ${third} ${more('fair')} ${more('ford')}`);
-    expect([0, 1, 2].map(p => Talk.rows(five, p).slice(-2)))
-      .toEqual([1, 2, 3].map(n => [away, `Something else… (${n} of 3)`]));
-    expect([0, 1, 2].map(p => Talk.rows(five, p).length)).toEqual([4, 4, 4]);
+    expect([0, 1].map(p => Talk.rows(five, p).at(-1))).toEqual([1, 2].map(n => `Something else… (${n} of 2)`));
+    expect(Talk.rows(five)).toHaveLength(4);
+    // What it is left by is offered on every page, and is a row of none of them (DR-332).
+    const pages = [Talk.question(two), Talk.question(five), Talk.question(five, 1)].map(q => q.talk!);
+    expect(pages.map(q => [TalkQuestion.apart(q)?.label, q.rows.some(r => r.label === away)]))
+      .toEqual([[away, false], [away, false], [away, false]]);
     // The turn does nothing: she is addressed still, and the way on is the row the place's page lights.
     const done = two.campaign.history.length;
     await two.session.command({ key: 'focus:place' });
@@ -94,9 +97,10 @@ describe('the rows of a talk', () => {
     const at = { glance: leaf.glance!, screen, menu: MenuTree.opened(question!.resting! as MenuNode, []) };
     expect(FourWords.taken(at, led as Promoted)).toMatchObject({ id: led.choice, command: 'focus:talk:t__mabel' });
   });
-  it('are the leave where she waits on an answer', async () => {
-    const t = await Talk.with(`${road} Initially Assert asks(mabel, party).`);
-    expect(Talk.rows(t)).toContain('Take your leave');
+  it('are never the leave where there is anything to say, though she waits on an answer', async () => {
+    const t = await Talk.with(`${road} Initially Assert asks(mabel, party).`), asked = Talk.question(t).talk!;
+    expect([asked.rows.length > 0, asked.dismiss.label, TalkQuestion.apart(asked)])
+      .toEqual([true, 'Take your leave', asked.dismiss]);
     await t.perform('t__well');
     expect(Talk.open(t)).toBe(true);
     await t.perform('take_leave(t__mabel)');

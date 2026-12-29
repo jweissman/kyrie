@@ -60,17 +60,17 @@ Feature: Openings
     Test: is begun only when asked: the country keeps its own start
 
   Scenario: begins sixty lives on s0 in many first scenes and first acts, none of them every other life's
-    Spec: test/small/opening-drawn.test.ts
+    Spec: test/opening-drawn.test.ts
     In: the opening, drawn
     Test: begins sixty lives on s0 in many first scenes and first acts, none of them every other life's
 
   Scenario: begins the same life the same way, and a life scripted without a sign meets what its country meets
-    Spec: test/small/opening-drawn.test.ts
+    Spec: test/opening-drawn.test.ts
     In: the opening, drawn
     Test: begins the same life the same way, and a life scripted without a sign meets what its country meets
 
   Scenario: makes every answer of every meeting a choice that later play reads
-    Spec: test/small/opening-drawn.test.ts
+    Spec: test/opening-drawn.test.ts
     In: the opening, drawn
     Test: makes every answer of every meeting a choice that later play reads
 
@@ -78,7 +78,7 @@ Feature: Openings
   Scenario: More meetings on the way in, from the kits and situations
     Wanted: More meetings on the way in, drawn from the kits and situations (data/kits, data/situations) rather than
       written for the road: three meetings (the wagoner, the poacher's boy, the pedlar) and five reasons for coming
-      give nine first scenes in twenty lives on s0 (test/small/opening-drawn's ratchet). A debt's and the brothers'
+      give nine first scenes in twenty lives on s0 (test/opening-drawn's ratchet). A debt's and the brothers'
       lives begin under a roof, with no meeting, and walking on from a meeting changes nothing later play reads.
     Status: open
     How: decompose a kit's opening beat (the toll-road's toll, the tinker's cart, the bounty's notice) into a meeting
@@ -422,7 +422,7 @@ Feature: Openings
     Test: is heard first, and lain hidden from, and what he owes is overheard
 
   Scenario: Each room the water touches tells its state, and the act that moves the water tells the change before it is pressed (OR-11019)
-    Spec: test/small/mill-water.test.ts
+    Spec: test/mill-water.test.ts
     In: the water in the mill
     Test: runs dry at the sluice, which says what will, and each room it leaves says so
 

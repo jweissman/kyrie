@@ -1,26 +1,26 @@
 import { describe, expect, it } from 'bun:test';
-import { Awkward } from '../support/awkward';
-import { Keyed } from '../support/keyed';
-import { Indicator } from '../../src/presentation/indicator';
-import { Emphasis } from '../../src/presentation/emphasis';
-import { Signs } from '../../src/presentation/signs';
-import { TerminalDoable } from '../../src/cli/terminal-doable';
-import { TerminalCreation } from '../../src/cli/terminal-creation';
-import { TerminalMenus, type Journeyed } from '../../src/cli/terminal-menus';
-import { TerminalPicker } from '../../src/cli/terminal-picker';
-import { TerminalPickerView } from '../../src/cli/terminal-picker-view';
-import { TerminalWidth } from '../../src/cli/terminal-width';
-import { TerminalSlots } from '../../src/cli/terminal-slots';
-import { CheckpointStore } from '../../src/session/checkpoint-store';
+import { Awkward } from './support/awkward';
+import { Keyed } from './support/keyed';
+import { Indicator } from '../src/presentation/indicator';
+import { Emphasis } from '../src/presentation/emphasis';
+import { Signs } from '../src/presentation/signs';
+import { TerminalDoable } from '../src/cli/terminal-doable';
+import { TerminalCreation } from '../src/cli/terminal-creation';
+import { TerminalMenus, type Journeyed } from '../src/cli/terminal-menus';
+import { TerminalPicker } from '../src/cli/terminal-picker';
+import { TerminalPickerView } from '../src/cli/terminal-picker-view';
+import { TerminalWidth } from '../src/cli/terminal-width';
+import { TerminalSlots } from '../src/cli/terminal-slots';
+import { CheckpointStore } from '../src/session/checkpoint-store';
 import { rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { TerminalWalk } from '../../src/cli/terminal-walk';
-import { WalkStyle } from '../../src/cli/walk-style';
-import { noColor } from '../support/no-color';
-import { Creation } from '../../web/engine/creation';
-import { CreationFlow } from '../../src/creation/creation-flow';
-import type { Setting } from '../../src/creation/protocol';
+import { TerminalWalk } from '../src/cli/terminal-walk';
+import { WalkStyle } from '../src/cli/walk-style';
+import { noColor } from './support/no-color';
+import { Creation } from '../web/engine/creation';
+import { CreationFlow } from '../src/creation/creation-flow';
+import type { Setting } from '../src/creation/protocol';
 
 // The terminal's awkward cases, in one tiny world (the owner, 14 November: TP-05), played in its human mode by keys
 // on the real picker (Keyed), drawn as the terminal draws it, without a terminal: many legal acts and four led with,

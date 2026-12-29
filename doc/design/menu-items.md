@@ -22,9 +22,11 @@ world: a lens mark, the diamond, a likeness, a book, a row's second look, a key.
 1. **One source.** Every menu action item on a page is a row of the engine's question for that page, drawn in its
    order. A client draws exactly those rows in one menu, and nothing else: no controls beside them, no rows unfolded
    under a row, no row in the told column. Every client the same: the painted page, the Spectrum, the terminal.
-2. **Four.** A page shows at most four menu action items, everything counted: Back, More…, Leave, owed speech, Trade.
-3. **Back is the fourth.** Where there is somewhere to go back to (a page turned, a focus or a kind opened, a talk or a
-   trade entered, aiming, a step of creation, the way into an enclosed site), the rows are at most three acts and Back,
+2. **Four.** A page shows at most four menu action items, everything counted: Back, More…, owed speech, Trade. The leave
+   of a talk is no item (DR-332): each client draws it apart, the page an × in the corner and Escape, the Spectrum a
+   cross in its console line, the terminal its back. It is a row only where there is nothing else to say or do.
+3. **Back is the fourth.** Where there is somewhere to go back to (a page turned, a focus or a kind opened, a trade
+   entered, aiming, a step of creation, the way into an enclosed site), the rows are at most three acts and Back,
    fourth. Where there is none, there is no Back. Back is never on the rail.
 4. **The four are the top-weighted.** In the default view the rows are the engine's offer: the urgent first, then the
    aim's next step, then the rest by weight. The default view has no More…: everything else is reached through a lens.

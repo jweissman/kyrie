@@ -521,6 +521,12 @@ unchanged: would a player willingly make a fifth expedition?
   days ahead, through a thousand rules, for money that no hour brings (OR-13420).
 - **The gold does not point back down a road past robbers,** and what it names on the page keeps its row there
   (OR-13421, OR-13422).
+- **The village is left by its gate, and come home to by it.** The roads, the old roads out to the marches, the open
+  country and the paths into the wild leave from beside the trader; the green keeps the ways of the village alone, which
+  fit one question (OR-13419).
+- **A talk is left by the × in the corner,** and by Escape: on the Spectrum a cross in the line at the foot, in the
+  terminal its back. "Leave it there…" had been one of every page's four rows; a talk now has four things to say, and
+  what the aim does next stands among them (OR-9744, DR-332).
 
 ## Next to land
 

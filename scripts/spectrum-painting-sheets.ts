@@ -91,7 +91,7 @@ class PaintingSheets {
       await PaintingSheets.sky(page, PaintingSheets.at({ light: 'dusk' }));
       await PaintingSheets.modes(run, 'the keeper at dusk');
       await PaintingSheets.sky(page, null);
-      await hour.take(/^Take your leave|^Leave/);
+      await hour.leaves();
     }
     await hour.walk.toTheStair();
     // A light lit, so that the painting under the ground is drawn at all (pitch dark draws none).

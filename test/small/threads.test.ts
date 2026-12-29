@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import { Atlas, type Kind, type Where } from '../support/atlas';
+import { Atlas } from '../support/atlas';
 import { Glanced } from '../support/glanced';
 import { Threads } from '../../src/frame/threads';
 import { Fold } from '../../src/presentation/fold';
@@ -8,21 +8,12 @@ import type { Choice } from '../../src/presentation/choice-list';
 import type { Frame } from '../../src/creation/protocol';
 
 // The Atlas's threads over one frame (Threads; the owner, 30 November: "the indicator threads should never lie or be
-// broken"), on a fragment: over the atlas's hamlet, each kind of opportunity at each place, with and without its aim,
-// no thread is broken; a thread broken by hand is said by its kind; and the three causes the walks found, held at
-// their cause (thread-1130): every view reads one fold, an act that cannot be done bears no colour, and a talk's few
-// put what bears a colour before what bears none. The walks hold the same at every turn (test/thread-census).
+// broken"): a thread broken by hand is said by its kind; and the three causes the walks found, held at their cause
+// (thread-1130): every view reads one fold, an act that cannot be done bears no colour, and a talk's few put what bears
+// a colour before what bears none. That none is broken over the atlas's hamlet, each kind of opportunity at each place,
+// with and without its aim, is test/small/menu-tree's, of the frames it draws; and at every turn of the walks,
+// test/thread-census's.
 describe('the Atlas threads', () => {
-  for (const kind of ['companion', 'danger', 'payoff', 'knowledge', 'sign'] as Kind[]) {
-    for (const at of ['green', 'lane'] as Where[]) {
-      it(`hold with ${kind} at the ${at}, with and without its aim`, async () => {
-        for (const aim of [false, true]) {
-          const t = await Atlas.start(kind, at, { aim });
-          expect(Threads.of(Glanced.of(t.session).frame())).toEqual([]);
-        }
-      });
-    }
-  }
   it('are said broken where a talk\'s row is drawn plain over a reply that teaches, and where two views differ',
     async () => {
       const t = await Atlas.start('knowledge', 'green'), frame = Glanced.of(t.session).frame(), q = frame.question!;

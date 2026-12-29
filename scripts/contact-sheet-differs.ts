@@ -89,6 +89,9 @@ export class SheetDiffers {
       for (let n = 0; n < 4 && !await page.locator(trade).count(); n++) { await d.click(more); await d.settle(); }
       return d.click(trade);
     }
+    // Left by the cross in the corner, where no row of the talk is its leave.
+    const cross = page.locator('[data-control="talk-away"]');
+    if (id === 'left' && await cross.count()) { return cross.first().click(); }
     if (id === 'shut') { return d.click('.trading .choice-row >> nth=0'); }
     await d.pick(c => row.test(c.id) || row.test(c.label), id);
     if (await page.locator('.opens-compass[aria-expanded="true"]').count()) { await d.click('.opens-compass'); }

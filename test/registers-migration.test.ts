@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { FeatureMigration } from '../../scripts/features/migrate';
-import { MigrationManifest } from '../../scripts/features/manifest';
-import { RegisterKinds } from '../../scripts/register-kinds';
-import { RegisterTickets } from '../../scripts/register-tickets';
+import { FeatureMigration } from '../scripts/features/migrate';
+import { MigrationManifest } from '../scripts/features/manifest';
+import { RegisterKinds } from '../scripts/register-kinds';
+import { RegisterTickets } from '../scripts/register-tickets';
 
 // The register moved into the two registers (the owner, 29 November: "declare bankruptcy on our current story
 // list"; doc/architecture/registers.md). No row is lost: every id the migration moved is a row of the buglist or the

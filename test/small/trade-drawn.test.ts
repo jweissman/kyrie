@@ -47,7 +47,7 @@ describe('the counters here, drawn by a talk', () => {
       expect(QuestionAsked.drawn(t.session, talked).screen).toBe(talked.screen);
     })).toBe(0);
   });
-  it('leads with the way out of the talk when a trader has only old answers and nothing useful to trade', async () => {
+  it('leads with the way on from the talk when a trader has only old answers and nothing useful to trade', async () => {
     const site = probe.replace('Goal false.', 'Topic yard_news with dace "Ask Dace about the yard" when true { '
       + 'Says "The yard is quiet." again "Still quiet.". } Goal false.');
     const t = await Tiny.start(site, { horizon: ['services'] });
@@ -61,7 +61,7 @@ describe('the counters here, drawn by a talk', () => {
     await Played.perform(t.session, `talk_to(${dace})`);
     const done = asked(t).question.talk!;
     expect(done.trades).toBe(true);
-    expect(done.rows.slice(0, 2).map(r => r.command)).toEqual([done.onward?.command, done.talk.leave.command]);
+    expect(done.rows.slice(0, 2).map(r => r.command)).toEqual([done.onward!.command, 'focus:page:1']);
     const commands = [];
     for (let n = 1; n < done.page.of; n++) {
       await Played.perform(t.session, `focus:page:${n}`);

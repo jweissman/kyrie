@@ -50,9 +50,13 @@ declare const KYRIE_CATALOG: string | undefined;
 // generated region drawn for it, and what a draft company would bring.
 export class Creation {
   static readonly generated = 'world';
-  // What there is to choose from: as the build computed it, else computed (see KYRIE_CATALOG).
+  // What there is to choose from: as the build computed it (see KYRIE_CATALOG), else computed at its first asking and
+  // read anew at each, as the build's is. It is a third of a second to compute, and the terminal and the specs that
+  // make a life had it computed at every asking, some eighty times in the small lane (OR-13306).
+  private static words?: string;
   static catalog(): Catalog {
-    return typeof KYRIE_CATALOG === 'string' ? JSON.parse(KYRIE_CATALOG) as Catalog : this.computed();
+    return JSON.parse(typeof KYRIE_CATALOG === 'string' ? KYRIE_CATALOG
+      : this.words ??= JSON.stringify(this.computed())) as Catalog;
   }
   static computed(): Catalog {
     const companies = (partyExamples as { companies: Catalog['presets'] }).companies;

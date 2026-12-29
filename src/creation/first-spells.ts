@@ -90,7 +90,7 @@ export class FirstSpells {
   // A spell as creation shows it: what it does in a line and in whole, read from its effects (an inherited description
   // had said 1d3 where Magic Missile rolls 1d4), what its conditions do, and its emblem.
   static spell(id: string, owned = false): FirstSpell {
-    const a = Content.abilities.find(x => x.id === id), c = Abilities.of(id);
+    const a = Content.ability(id), c = Abilities.of(id);
     if (!a || !c) { throw new Error(`No spell ${id}`); }
     return { id, name: c.name, line: SpellLines.of(a), does: SpellLines.of(a, true), rules: SpellLines.rules(a),
       level: a.spell?.level ?? 0, kind: SpellKinds.emblem(a), serves: FirstHand.serves(id),
@@ -105,8 +105,8 @@ export class FirstSpells {
       || Expressions.seed(`${a}:${key}`) - Expressions.seed(`${b}:${key}`));
   }
   private static score(id: string, has: Set<string>): number {
-    const kind = this.kind(id), slight = Content.abilities.find(x => x.id === id)?.effects[0]?.kind === 'remove';
+    const kind = this.kind(id), slight = Content.ability(id)?.effects[0]?.kind === 'remove';
     return (has.has(kind) ? 100 : 0) + this.wanted.indexOf(kind) + (slight ? 0.5 : 0);
   }
-  private static kind(id: string): string { return SpellKinds.of(Content.abilities.find(x => x.id === id)!); }
+  private static kind(id: string): string { return SpellKinds.of(Content.ability(id)!); }
 }

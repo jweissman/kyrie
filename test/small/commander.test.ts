@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { ScreenModel } from '../../src/ui/screen-model';
+import { MenuTree } from '../../src/frame/menu-tree';
+import type { Frame } from '../../src/creation/protocol';
 
 // Each probe on the kernel and the packages it reads (OR-407).
 const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: [], ...options });
@@ -46,5 +48,14 @@ describe('a commander', () => {
     expect(members(t)).toBe(joined);
     await t.play('To the yard');
     expect(members(t)).toBe(joined);
+  });
+  it('has the order among the company\'s own rows, and on no page of the place\'s', async () => {
+    const t = await start(country);
+    await t.play('Ask (Hob|him) to join the company', 'To the lane');
+    const frame = MenuTree.framed({ screen: t.screen, leaf: t.leaf } as unknown as Frame);
+    const page = (n: number) => MenuTree.question(frame, { kind: 'place', page: n }).place!, { of, own } = page(0).page;
+    const at = Array.from({ length: of }, (_, n) => n).filter(n => page(n).rows.some(r => r.does === 'hold_here'));
+    expect(at.length).toBe(1);
+    expect(at[0]).toBeGreaterThanOrEqual(own!);
   });
 });

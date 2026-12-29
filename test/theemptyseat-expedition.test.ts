@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'bun:test';
 import { readFileSync } from 'node:fs';
-import { Tiny } from '../support/tiny';
+import { Tiny } from './support/tiny';
 import { Consequence, ModuleWriter } from 'kyr-lang';
-import { PlaySession } from '../../src/session/play-session';
-import { Journey } from '../../src/session/journey';
-import { Content } from '../../src/content';
+import { PlaySession } from '../src/session/play-session';
+import { Journey } from '../src/session/journey';
+import { Content } from '../src/content';
 import type { DeemValue } from 'deem';
-import tables from '../../data/goings-on/theemptyseat/tables.json';
-import templates from '../../data/goings-on/theemptyseat/templates.json';
+import tables from '../data/goings-on/theemptyseat/tables.json';
+import templates from '../data/goings-on/theemptyseat/templates.json';
 
 const source = readFileSync('data/goings-on/theemptyseat/expedition.kyr', 'utf8');
 const body = source.slice(source.indexOf('{') + 1, source.lastIndexOf('}'));

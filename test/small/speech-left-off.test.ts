@@ -40,8 +40,8 @@ describe('the rest of an answer, once something else is asked', () => {
     expect(rows()[0]).toBe('Ask Rudd to go on');
     expect(await says('Ask Rudd to go on')).toBe('‘He never took a holly branch.’');
     // What was left of the woods stands after what has not been asked, before the questions that say themselves again.
-    expect(rows()).toEqual(['Ask about the rain', 'Ask Rudd to go on about the old woods', 'Leave it there…',
-      'Something else… (1 of 2)']);
+    expect(rows()).toEqual(['Ask about the rain', 'Ask Rudd to go on about the old woods', 'Ask about the old woods',
+      'Ask about Hob']);
     expect(await says('Ask Rudd to go on about the old woods')).toBe('‘Nobody cuts the holly.’');
     expect(rows().filter(l => l.includes('go on'))).toEqual([]);
   });

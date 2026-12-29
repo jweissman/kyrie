@@ -326,7 +326,7 @@ export class DeepPacing {
   // A level's traps are of as many mechanisms as it can have: not two pressure plates where one room's ways meet.
   private static trap(way: DeepLink, depth: number, draw: Draw, laid: Set<string>): DeepContent['trap'] {
     const floor = depth ? this.caps[depth - 1]! : 0, cap = this.caps[Math.min(depth, this.caps.length - 1)]!;
-    const fitting = RegionMarvels.within(cap).filter(([, t]) => RegionMarvels.harm(t.effect!) > floor * 0.6);
+    const fitting = RegionMarvels.within(cap, floor * 0.6);
     const fresh = fitting.filter(([, t]) => !laid.has(t.mechanism));
     const [key, trap] = draw.pick(fresh.length ? fresh : fitting.length ? fitting : RegionMarvels.traps);
     laid.add(trap.mechanism);

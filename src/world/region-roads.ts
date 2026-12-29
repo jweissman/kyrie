@@ -5,6 +5,7 @@ import type { Cover } from './land/land-cover';
 import { Roads } from './land/roads';
 import { KyrTemplates } from './kyr-template';
 import { RegionEcology } from './region-ecology';
+import { ReferenceSettlement } from './reference-settlement';
 import { RegionGeography, type Road } from './region-geography';
 import { RegionKey } from './region-key';
 import type { Region } from './region-writer';
@@ -27,7 +28,8 @@ export class RegionRoads {
     const seen = this.unnamed(road, region, n);
     const lines = [...this.section('places', { land, country: q(n.land), seenland: seen.land,
       way, called: q(n.way), seenway: seen.way }), ...seen.lines,
-    ...this.section('ways', { from: from.id, to: to.id, way, out: q(n.out), outtime: out, onward: q(n.on), kind: n.kind,
+    ...this.section('ways', { from: from.id, to: to.id, way, leaves: ReferenceSettlement.gate(region, from),
+      comes: ReferenceSettlement.gate(region, to), out: q(n.out), outtime: out, onward: q(n.on), kind: n.kind,
       ontime: on, scene: q(`${n.scene} ${RegionEcology.sign(this.habitat(road, region), way)}`.trim()) })];
     if (form) { lines.push(...this.section('form', { land, form: form.form })); }
     if (form?.form === 'river' && road.route.crossings[0]?.kind === 'ford') { lines.push(...this.ford(road)); }

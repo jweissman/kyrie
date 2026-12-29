@@ -1,4 +1,5 @@
 import { Draw } from './land/draw';
+import { ReferenceSettlement } from './reference-settlement';
 import { RegionGeography, type Road } from './region-geography';
 import { RegionRoads } from './region-roads';
 import { Roads } from './land/roads';
@@ -56,7 +57,7 @@ export class RegionTracts {
   static built(region: Region): Standing[] {
     const atlas = RegionGeography.atlas(region), out: Standing[] = [];
     for (const s of region.settlements.filter(t => t.cell !== undefined)) {
-      out.push({ id: s.id, room: `${s.id}_green`, cell: s.cell!, afar: s.name });
+      out.push({ id: s.id, room: ReferenceSettlement.gate(region, s), cell: s.cell!, afar: s.name });
     }
     for (const w of region.sites.filter(x => x.cell !== undefined)) {
       const look = RegionSites.look(w, region), high = /tower|ruin|wall|keep|spire|hall|gate|arch/i.test(look);

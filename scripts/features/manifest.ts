@@ -2,7 +2,7 @@ import { FeatureFiles } from './file';
 import type { Moved } from './migrate';
 
 // The migration's manifest (doc/architecture/registers-migration.json): every id it moved, where to (bugs, a feature
-// file's path, or bankrupt, its reason in its status), and each run's counts, so that test/small/registers-migration
+// file's path, or bankrupt, its reason in its status), and each run's counts, so that test/registers-migration
 // holds that no row is lost and that the buglist took every live defect the record held. A re-run adds its own run.
 // base: the revision the record was read at, for a reader with its history to check the moves against.
 export interface Run { date: string; base: string; defects: number; wanted: number; bankrupt: number }

@@ -639,3 +639,13 @@ Feature: Paintings and portraits
       of each for a hero's birth. Short of a standing, and so wanted of the owner's next plates: a thief who is a woman
       of high birth, a monk of high birth of either sex, and men whose first calling is the commoner's
     When: M22-beta, Game
+
+  @OR-13430 @P2 @defect
+  Scenario: The gate of a village is painted as a village's gate
+    Wanted: The gate a life's first village is left by is told as a gap in a paling with a trader's cart beside it, and
+      painted as the broken arch of a ruined keep: any place called a gate draws from the forts' paintings. Acceptance:
+      over the site's four countries the gate shows a painting of a town's or a village's gate, or of its country |
+      the pictures taken for OR-13419
+    How: data/paintings/scenery.json, whose fort kind holds the word "gate"; the gate-yard kind beside it is nearer
+    Status: open (29 Dec)
+    When: M22-beta, Game

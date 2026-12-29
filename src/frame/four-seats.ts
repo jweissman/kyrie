@@ -134,7 +134,8 @@ export class FourSeats {
   }
   // The ways of a place that would else be three pages, behind one row of the first (WaysRow). None while a speaker's
   // rest is asked for among the four, nor where a counted row turns to pages of its own; nor over the moves of what the
-  // company is engaged in (the third answer to a chalked riddle had been a page off, OR-6160).
+  // company is engaged in (the third answer to a chalked riddle had been a page off, OR-6160). Never the row the page
+  // leads with: at a village's gate the set-out for an aim, the one way among the four, was behind it (OR-13431).
   static gathered(at: Seats, page: RestingPage): Seats {
     const { screen } = page.frame, turned = at.four.some(c => c.command?.startsWith('focus:page:'));
     if (page.reserved || at.danger.length || at.ways.length || turned || (screen.engaged && !screen.warned)) {
@@ -142,7 +143,7 @@ export class FourSeats {
     }
     const rest = PlaceRest.past(page, at), laid = WaysRow.laid({ four: at.four, room: page.room, rest,
       ways: [...at.four, ...rest].filter(c => PlaceRest.kind(c) === 'ways' && !!c.command && !c.children?.length),
-      stays: at.four.filter(c => page.stays(c)) });
+      stays: at.four.filter(c => page.stays(c) || c === page.led[0]?.[0]) });
     if (!laid) { return at; }
     const { off, gathered } = laid, four = at.four.filter(c => !off.includes(c));
     const first = at.four.findIndex(c => off.includes(c));

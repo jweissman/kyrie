@@ -202,22 +202,22 @@ Feature: Situations of participants, circumstances, interests, tensions and ways
 
   @OR-11112
   Scenario: Where a story may end one way or another, every end stands as a row and none is gold (OR-11112)
-    Spec: test/small/story-ends.test.ts
+    Spec: test/story-ends.test.ts
     In: a story that may end one way or another
     Test: has every end led to, and none in gold nor what a talk is led to for: false-tokens
 
   Scenario: An aim that comes to a choice of ends says that how it ends is the player's to choose (OR-11112)
-    Spec: test/small/story-ends.test.ts
+    Spec: test/story-ends.test.ts
     In: a story that may end one way or another
     Test: says so where its aim is followed and nothing here is its one step
 
   Scenario: Come back to for the aim it left, a story's ends are led before any way on (OR-11112)
-    Spec: test/small/story-ends.test.ts
+    Spec: test/story-ends.test.ts
     In: a story that may end one way or another
     Test: leads its ends before any way on, come back to for the aim it left
 
   Scenario: Two who keep to the page and take different rows of it bring one story to different ends (OR-11112)
-    Spec: test/small/story-ends.test.ts
+    Spec: test/story-ends.test.ts
     In: a story that may end one way or another
     Test: comes to different ends for two who keep to the page and take a different row of those it leads with: peat-man
 

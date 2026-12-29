@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test';
-import { StandingTown as S } from '../support/standing-town';
-import type { Tiny } from '../support/tiny';
-import { NodeBundleSource } from '../../src/campaign/node-bundle-source';
-import { OverlayBundleSource } from '../../src/campaign/overlay-bundle-source';
-import { StagedSituations } from '../../src/campaign/staged-situations';
+import { StandingTown as S } from './support/standing-town';
+import type { Tiny } from './support/tiny';
+import { NodeBundleSource } from '../src/campaign/node-bundle-source';
+import { OverlayBundleSource } from '../src/campaign/overlay-bundle-source';
+import { StagedSituations } from '../src/campaign/staged-situations';
 import { ModuleWriter } from 'kyr-lang';
 
 // The missing bell (DR-416; data/situations/missing-bell, a brick staged by data/generation/town/bond.kyrt): what is
