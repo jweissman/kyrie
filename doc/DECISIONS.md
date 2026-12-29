@@ -3791,6 +3791,29 @@ one". The lead's calls, each of which can be taken back:
 
 Source: asks/2026-12-28-dancing-and-prestige.md. Capability: I-play/callings.feature. Rows: OR-13401 to OR-13403.
 
+### DR-539 · The first fight of a life has its own page, however easily it is won, and so has one with whoever bars the aim's way · 2026-12-29 · active
+
+The lead's call, on the second blind play of the village, and one that can be taken back. The cat of the bone-house, "the
+best-introduced creature I have met in a while", fell to one press and one sentence, because a fight reckoned easily won
+is fought through and told in a line (DR-386). So a new player's first fight was never seen.
+
+- **The first fight of a life is fought on its own page,** whatever it was reckoned: it is where a player learns what a
+  fight is.
+- **So is one with whoever stands in the way of the aim followed,** alone, and called as nobody else is or drawn by a
+  painting of their own: a foe, not a pack of rats again. Every other fight easily won is told in a line as before.
+- **An attack says on its row how the fight would go,** lit or not, in the few words the page has for it: "easily won",
+  "should be won", "a hard fight", "could be lost", "beyond you". So does "Stand your ground", which begins the same one.
+- **Such a fight is short.** A slight foe falls in a round or two. Of fifteen lives of the village, the first fight came
+  at the fifth press to whoever was led, and took two to four presses inside it.
+- **One rule for every client** (DR-005): the page, the terminal and the runner read it. The runner had asked every turn
+  of a fight the player began, even one easily won, and no longer does past the first.
+
+Trade-off: a life pays two to four presses more, once, and one more for each named foe who bars its aim. What it was to
+come to by a budgeted press (DR-510) it still does: the fight is begun as early as it was.
+
+Source: careful-reader-v3-16, P75 to P81. Adds to: DR-386, DR-510. Capability: I-play/fights.feature,
+IV-experience/rows.feature. Rows: OR-13460, OR-13461.
+
 ## Done
 
 Met and closed; kept as one line each for the record.
