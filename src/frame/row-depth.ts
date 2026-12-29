@@ -5,6 +5,7 @@ import { DailyNeeds } from '../presentation/daily-needs';
 import { Presses, type Press } from '../presentation/press';
 import { ChoiceList, type Choice } from '../presentation/choice-list';
 import { ChoicePrice } from '../presentation/choice-price';
+import { QuestionTitle } from '../presentation/question-title';
 import { MarkAsked, type Asked } from './mark-asked';
 
 // A row's three depths (the owner, 28 November, OR-2223: "favor just printing out the high-level intent for actions if
@@ -49,7 +50,7 @@ export class RowDepth {
   // (frame.css: about 481 px), its words the row's less its padding and edge (menu.css: about 443 px), at the phone's
   // measure of about 7.9 px a character, 55 characters; and no less at any width over a phone's (601 px: 80% of it,
   // the safe zone's, the same 443 px). A title wider than that is drawn by its intent wherever it is drawn.
-  static readonly desk = 55;
+  static readonly desk = QuestionTitle.desk;
   // The words a row is drawn by, on one line (OR-8558: never two, never cut by a client): its intent on a phone
   // (narrow), its title where there is room for it, else its intent.
   static line(depth: Pick<Depth, 'intent' | 'title'>, narrow: boolean): string {

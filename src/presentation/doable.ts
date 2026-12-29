@@ -9,7 +9,7 @@ import { Fold } from './fold';
 import { DoableJourneys } from './doable-journeys';
 import { Engaged } from './engaged';
 import { Leaving } from './leaving';
-import { QuestionTitle } from './question-title';
+import { QuestionTitle } from './question-title'; import { Services } from '../record';
 import { ThingTitle } from './thing-title'; import type { CastSaid } from './spell-words';
 
 // One resolution from the engine's offer to rows that can be done (mission-22/doable-design.md, TB-12): what each
@@ -22,7 +22,8 @@ import { ThingTitle } from './thing-title'; import type { CastSaid } from './spe
 // which is that thing (its words the thing's own; a client that knows the act's full words says those). says: what
 // opening it reads out, whole, before its rows (a riddle on a door, its rows the answers: Choice.focus, CL-34).
 // called: what a row led for an act within it is called where that act's own words would not do (see called).
-// needed: called by what the company needs (DailyNeeds): still a talk, so whoever does the act by it says the act.
+// needed: called by what the company needs (DailyNeeds), or by what it would do with them (QuestionTitle.toward): still
+// a talk, so whoever does the act by it says the act.
 export interface Row {
   id: string; label: string; does?: string; opens?: Row[]; for?: string; lens?: Lens; led?: true; only?: true;
   // Where doing it takes the company (Act.to), by its action's movement: what a map reads, never the command.
@@ -385,7 +386,7 @@ export class Doable {
       // One led for what the company needs says the need, a talk still a talk (DailyNeeds, OR-11311).
       ...act?.want && at.led !== false ? { called: act.label, needed: true as const }
         : act?.takes && at.led !== false ? { called: act.label }
-        : asked ? { called: this.titled(c?.alone || (c?.label ?? label), asked, !!act?.unmet) } : {},
+        : asked && inner ? this.titled(c?.alone || (c?.label ?? label), asked, !!act?.unmet, inner) : {},
       ...c?.disabled ? { shut: c.disabled } : {}, ...note ? { note } : {},
       // Its cast is said however the offer names the row: by the act's own command too, beside the act by hand.
       ...under?.cast ? { cast: under.cast, ...under.note ? { note: under.note } : {} } : {},
@@ -421,8 +422,12 @@ export class Doable {
     return this.made({ ...base, opens, ...c?.focus ? { says: c.focus } : {} }, legal);
   }
   // A talk led for a question is called by the question, in a title short enough to be read whole (QuestionTitle).
-  private static titled(talk: string, asked: string, unmet: boolean): string {
-    return QuestionTitle.of(unmet ? this.called(talk, asked) : asked, talk, asked);
+  // One led for what is done with them and not said is still a talk, and says what for (OR-13385).
+  private static titled(talk: string, asked: string, unmet: boolean, act: Pick<Choice, 'does' | 'deed' | 'spoken'>):
+    Pick<Row, 'called' | 'needed'> {
+    return Services.done.has(act.does ?? '') || (act.deed && !act.spoken)
+      ? { called: QuestionTitle.toward(talk, asked), needed: true }
+      : { called: QuestionTitle.of(unmet ? this.called(talk, asked) : asked, talk, asked) };
   }
   // A talk led for a question to someone not yet met is talking to them, the question after it: "Ask the factor about
   // the king-barrow", led on the landing before anyone had said who the factor was, had asked a stranger by a title

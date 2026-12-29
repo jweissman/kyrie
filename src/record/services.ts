@@ -6,6 +6,12 @@ export class Services {
     'sell_finds', 'buy_goods', 'haggle', 'haggle_wares', 'train_member', 'learn_skill', 'learn_spell', 'learn_reward',
     // What a role lets the company do for a keeper, and a keeper for the company (roles.kyr).
     'play_to_room', 'work_trade', 'take_put_by', 'have_hurts_seen', 'ask_worth', 'learn_from']);
+  // What is done with somebody and not said to them (no Speaker in the rules: test/small/four-asks-what-it-says): a
+  // talk opened never does it, so that a row led for one says that it is a talk, and what for (QuestionTitle.toward).
+  static readonly done: ReadonlySet<string> = new Set(['take_lodging', 'take_lodging_guest', 'take_lodging_on_word',
+    'take_lodging_owed', 'settle_bed', 'work_keep', 'sing_supper', 'sell', 'sell_valuable', 'sell_ware', 'sell_finds',
+    'appraise', 'appraise_beyond', 'buy_goods', 'buy_item', 'haggle_wares', 'play_to_room', 'work_trade', 'train_member',
+    'learn_skill', 'learn_spell', 'learn_reward', 'give', 'give_valuable', 'give_back', 'part_ways', 'hold_here']);
   // The words by the way (bonds.kyr's words that warm: DR-522). Said in a talk while it goes on, they are never what
   // it goes on for: with only one of them left to say, the talk is over (TalkOver), and no page is made for it.
   static readonly asides: ReadonlySet<string> = new Set(['praise', 'jest', 'hearten']);

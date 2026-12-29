@@ -3,6 +3,8 @@ import { Tiny } from '../support/tiny';
 import { MenuTree } from '../../src/frame/menu-tree';
 import { FourAsks } from '../../src/presentation/four-asks';
 import { Doable } from '../../src/presentation/doable';
+import { QuestionTitle } from '../../src/presentation/question-title';
+import { Services } from '../../src/record';
 import { Runner } from '../../src/cli/runner';
 import type { Frame } from '../../src/creation/protocol';
 
@@ -49,5 +51,46 @@ describe('one of the four, pressed', () => {
     for (const o of said.offer.primary.filter(x => /#talk$/.test(x.id))) {
       expect([o.label, o.does?.startsWith('talk_to(')]).toEqual([o.label, /^Talk to [\w ]+$/.test(o.label)]);
     }
+  });
+  // OR-13385, the impatient presser's v3-11: "Ask Godwin Sallow to come with you", under the ground, and "Sell a silver
+  // sanctus-bell", at the gate, had each opened a page whose first row was the same words, lit.
+  it('is done at its press wherever the page puts it, a site\'s own page among them', async () => {
+    const t = await Tiny.start(house, { horizon: ['probing', 'inhabitants'] });
+    await t.perform('wait');
+    const q = MenuTree.question(MenuTree.framed({ screen: t.screen, leaf: t.leaf } as unknown as Frame), { kind: 'place', page: 0 })!.place!;
+    const asked = (place: Omit<typeof q, 'page'>) => q.rows.filter(r => r.opens === 'talk')
+      .map(r => FourAsks.after({ glance: t.glance, screen: t.screen, place }, r.command!));
+    // The page of a site stands none of its rows where the offer had them (promoted), and titles them as the four.
+    expect(asked({ ...q, promoted: 0 })).toEqual(asked(q));
+    expect(asked(q).some(w => w)).toBe(true);
+  });
+  it('says that it is a talk, and what for, where what it is led for is done and not said', async () => {
+    const t = await Tiny.start(`Place gate "the gate" is room.
+      Company party "You" of 1 at gate.
+      Kind crown_kind "a silver sanctus-bell" is gear worth 30 weighing 1 described "A small bell, for a hand.".
+      Item crown "a silver sanctus-bell" is crown_kind at gate.
+      Person trader "Ziven" at gate { Role "a trader". Ancestry human. Peaceable. Buys crown_kind for 20 coin. }
+      Goal false.`, { horizon: ['services', 'belongings', 'inhabitants'] });
+    await t.play('^Take$');
+    // Led for the sale, as an aim held that waits on it leads there.
+    const acts = t.glance.acts.map(a => a.subject === 't__trader' ? { ...a, for: a.inside![0]!.command } : a), glance = { ...t.glance, acts };
+    const q = MenuTree.question(MenuTree.framed({ screen: t.screen, leaf: { ...t.leaf, glance } } as unknown as Frame), { kind: 'place', page: 0 })!.place!;
+    const row = q.rows.find(r => r.command === 'talk_to(t__trader)')!;
+    expect(q.depths![row.id]).toMatchObject({ title: 'Talk to Ziven, to sell a silver sanctus-bell', intent: 'Talk to Ziven',
+      says: 'To sell a silver sanctus-bell' });
+    expect(FourAsks.after({ glance, screen: t.screen, place: q }, row.command!)).toBeUndefined();
+    // Whoever does the sale by the row says the sale (Row.needed: the runner).
+    expect(Doable.one(glance, t.screen, row.id, row.command)).toMatchObject({ for: 'sell(t__crown,t__trader)', needed: true });
+    expect(QuestionTitle.toward('Talk to Ziven', 'Sell a silver sanctus-bell to Ziven')).toBe('Talk to Ziven, to sell a silver sanctus-bell');
+    expect(QuestionTitle.toward('Talk to Ziven', 'Sell the seven silver sanctus-bells from under the vault')).toBe('Talk to Ziven');
+  });
+  it('has none of them said by the rules, nor any other service of theirs left silent', async () => {
+    const { actions } = (await Tiny.start(house)).session.campaign.module;
+    const silent = (a: (typeof actions)[number]) => !a.speaker && !a.addressee && !a.topic;
+    const done = actions.filter(a => Services.done.has(a.id));
+    expect(done.length).toBeGreaterThan(10);
+    expect(done.filter(a => !silent(a)).map(a => a.id)).toEqual([]);
+    const left = actions.filter(a => Services.names.has(a.id) && silent(a) && !Services.done.has(a.id));
+    expect(left.map(a => a.id)).toEqual([]);
   });
 });
