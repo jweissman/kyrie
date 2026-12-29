@@ -24,6 +24,13 @@ export class GeneratedWorld {
     c.commitWorld(c.world.apply([...hired('at'), ...hired('willing')]));
     c.refreshProjection();
   }
+  // Whatever holds the way to the vault under a first village's church set aside (Village.crypt), where a spec's
+  // subject is past it.
+  static unheld(s: PlaySession): void {
+    const c = s.campaign, at = c.world.related('at').filter(r => /^region__s\d+_crypt_foe$/.test(r.args[0]!));
+    c.commitWorld(c.world.apply(at.map(r => ({ kind: 'retract' as const, call: ModuleWriter.call('at', ...r.args) }))));
+    c.refreshProjection();
+  }
   // Walks the company to a place by the shortest way the world joins them, taking each way as the company can (a
   // place of the first region by its own name; of another, by its id: x0y1__edge_east).
   // What is met on the way is not what these specs are about: a fight on the road is fled, and a way the world does
