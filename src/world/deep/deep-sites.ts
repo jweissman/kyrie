@@ -353,7 +353,7 @@ export class DeepSites {
     const q = this.q, w = values.w!, k = values.keeper!, home = purpose.hook.home, kind = purpose.objective.kind;
     if (!home || !purpose.objective.goal) { return []; }
     const gone = `{${k}} hears it all out, and asks where it is now, and is told. 'Well. Tonight you eat and sleep on`
-      + ` the house all the same. I will be telling this in the taproom for a year.'`;
+      + ` the house all the same. I will be telling this for a year.'`;
     return this.kyr('home', { w, keeper: k, kind, tell: q(`Tell {${k}} what you brought up out of ${values.name}`),
       home: q(home.replaceAll('{keeper}', `{${k}}`).replaceAll('{name}', values.name!)), gone: q(gone) });
   }
