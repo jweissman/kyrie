@@ -341,3 +341,10 @@ PIM. I will not say it is different, if nobody asks.
 OTHERWISE:
 PIM. No. I do not lie. I told the Warden once that I did not, and she looked at me.
 ---
+SCENE pim-after with pim when lit()
+> [id seat_reflection] [once] [when pimUp(party)] Ask Pim what the ember teaches a king
+PIM. You don't put the pot down. Not to sleep, and not because somebody important has come in.
+*She looks at her boots.*
+PIM. And you say so before the coal runs out. I should have banged on the pipe sooner.
+(learn seat_witness)
+---

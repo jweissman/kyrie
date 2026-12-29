@@ -111,6 +111,13 @@ WYSTAN. If the aim is to look as if I could slay a dragon, I believe we have it.
 WYSTAN. I shall go ahead to the field and stand about. It is a thing I do well.
 (Assert at(wystan, field).) (wystanArmed)
 ---
+SCENE wystan-after with wystan when decided()
+> [id seat_reflection] [once] [if you know t_wystan] Ask Wystan what forty-one Slayings teach a king
+WYSTAN. She could have had me any year of the forty-one. She fell over instead, and the children went home brave.
+*He bows, to show how it was done, and is some time getting up.*
+WYSTAN. Tell them that at Dun Rì. The biggest on the field should know how to fall.
+(learn seat_witness)
+---
 // ── Marjory Hartle, of the Warm Rows ─────────────────────────────────────────────────────────────────────────────
 PERSON marjory: Marjory Hartle, at rows
 Role "the keeper of the Warm Rows". Ancestry human. Calling commoner. Level 2. Peaceable. Manner acerbic. Pronouns she. Likeness "farmer".

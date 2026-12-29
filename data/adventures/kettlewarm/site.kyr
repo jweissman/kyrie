@@ -65,6 +65,7 @@ Module kettlewarm "The Wake at Kettlewarm" {
   Discovery dill_hint "Dill says Brazier is not dead, only quiet, and that she is cross.".
   Discovery t_hettie "She turned in her sleep, every night, so that the warm side lay toward the school.".
   Discovery t_wystan "Every midsummer she told him to hit her harder, so she would know he meant it.".
+  Discovery seat_witness "Wystan Ullage will tell Dun Rì that the biggest on the field should know how to fall, so that the others go home brave.".
   Discovery t_marjory "On Candlemas morning she breathes once over the seed-beds, long, and counts seven.".
   Discovery t_dill "She hums. She hums the song the washerwomen sing, wrong, on purpose, so that someone will correct her.".
   Discovery t_quail "At eleven Odalys Quail stood on the Minster steps at Gaunt and watched a dragon go over, and the bells rang for her without a rope.".
@@ -96,10 +97,8 @@ Module kettlewarm "The Wake at Kettlewarm" {
   Rule wystan_home when decided() and not leaves(party) and at(wystan, field) { Assert at(wystan, bakery). }
   // Quail sends the crew home, or they go the morning after there is nothing here to cut; and a dragon is a week's work.
   Rule crew_sent when quailOut(party) and not crewGone(party) { Assert crewGone(party). Assert at(gaul, offstage). }
-  Rule crew_leaves when ended(party) and day(clock) > endedOn(party) and not carved() and not at(quail, offstage) {
-    Assert crewGone(party). Assert at(gaul, offstage). Assert at(quail, offstage).
-  }
-  Rule crew_done when ended(party) and carved() and day(clock) > endedOn(party) + 7 and not at(quail, offstage) {
+  Rule crew_leaves when ended(party) and not at(quail, offstage)
+    and (day(clock) > endedOn(party) + 7 or (day(clock) > endedOn(party) and not carved())) {
     Assert crewGone(party). Assert at(gaul, offstage). Assert at(quail, offstage).
   }
   // A dragon cools in nine days, and a dale with no fire of its own goes down the road.

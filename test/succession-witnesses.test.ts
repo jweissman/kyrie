@@ -21,7 +21,7 @@ const witnesses = Countries.provinces.map(country => {
   // companion Kyr and the topic in the script (2 Dec: no fences in a script).
   const source = sources.join('\n');
   const held = / {2}Initially Assert established\(seat_witness\)\.\n/.source;
-  const fact = source.match(new RegExp(` {2}Entity seat_witness:[^\\n]*\\n(?:${held})?`))?.[0];
+  const fact = source.match(new RegExp(` {2}(?:Entity seat_witness:|Discovery seat_witness )[^\\n]*\\n(?:${held})?`))?.[0];
   const topic = source.match(/ {2}Topic seat_reflection [\s\S]*?\n {2}}/)?.[0];
   const fragment = fact && topic ? `${fact}${topic}` : undefined;
   if (!fragment) { throw new Error(`No local succession witness in ${country.name}`); }

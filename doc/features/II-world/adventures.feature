@@ -2123,6 +2123,19 @@ Feature: Adventures and their endings
       dark, and Mossop's lantern has oil
     When: M22-beta, World
 
+  @OR-13611 @P2 @defect
+  Scenario: Smoor and Kettlewarm each send a witness to the Empty Seat
+    Wanted: Smoor and Kettlewarm stood in the world with no witness for the Empty Seat, where every other province has
+      one, and the spec that holds it failed as it loaded, which the night called only "the job itself" | the whole
+      suite, 29 December
+    Spec: test/succession-witnesses.test.ts
+    In: the returning succession witnesses
+    Test: gives every area an evidence-gated local voice, a durable twist and a role in the siege
+    Status: closed (29 Dec, witnesses-1229): Pim Skerry of Smoor and Wystan Ullage of Kettlewarm are each a witness for
+      the Empty Seat once their own tale is done, as every other province has one; and a spec that failed as it loaded
+      is named by the night with what it threw (test/small/last-night.test.ts), no longer "the job itself"
+    When: M22-beta, World
+
   @OR-13554 @P3 @requirement
   Scenario: The Common Fire's thin parts: nothing in a hearth is of the seed's drawing, and Pim is carried up in one act
     Wanted: the author wished for a find in each house's flue, another in each world (a ring, a nest, a boot), and built

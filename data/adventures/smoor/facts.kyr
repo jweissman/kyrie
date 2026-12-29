@@ -54,6 +54,7 @@ Module smoor "The Common Fire" {
   Discovery deadline_known "The Hearthwarden will send the Hall down the Long Drop with picks at seven if the girl is not up.".
   Discovery pim_hurt "Pim says she is not hurt, and her knock for it was slow.".
   Discovery fire_wanted "The Hearthwarden will not light Smoor from nothing. She will light it from any thing that is a fire already, and somewhere in this town something is warm.".
+  Discovery seat_witness "Pim Skerry will tell Dun Rì that whoever keeps the fire does not put it down, and asks for coal before it runs out.".
   Discovery pim_burning "Pim has been burning her own clothes to keep the ember alive.".
 
   Milestone m_pipe "spoke to Pim down the call-pipe" worth 30 when knows(party, pim_alive).
