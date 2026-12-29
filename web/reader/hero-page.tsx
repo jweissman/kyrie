@@ -3,8 +3,10 @@ import type { ReaderApp } from './reader-app';
 import type { Choice } from '../../src/presentation/choice-list';
 import type { HeroBar, HeroFact, HeroPart, HeroShown } from '../../src/presentation/hero-shown';
 import { HeroPage as Asked } from '../../src/frame/hero-page';
+import { Hurt } from '../../src/presentation/hurt';
 import { Typography } from '../../src/presentation/typography';
 import { PageFrame, type PageParts } from './page-frame';
+import { HealthMeter } from './health-meter';
 import { Standing } from './standing';
 import { Together } from './together';
 import { Act } from './stage/act';
@@ -33,15 +35,15 @@ export class HeroPage {
   // The others of the company, smaller and cut out, along the page's foot beside whoever is shown; each is pressed to
   // turn to them (OR-13514).
   static Others({ app, rail }: { app: ReaderApp; rail: readonly Choice[] }) {
-    const party = app.state.frame!.screen.party, draw = Act.draw(app);
+    const draw = Act.draw(app), of = new Map(app.state.frame!.screen.party.map(p => [p.id, p]));
     return <nav className="members roster hero-others" aria-label="The others of the company">
       <Together.View company={rail.map(c => {
-        const p = party.find(x => x.id === c.id);
-        return { id: c.id, name: c.label, face: p?.face, src: p?.likeness?.src };
+        const p = of.get(c.id);
+        return { id: c.id, name: c.label, face: p?.face, src: p?.likeness?.src, ...p ? { hp: p.hp, maxHp: p.maxHp } : {} };
       })} pick={id => {
-        const c = rail.find(x => x.id === id)!;
+        const c = rail.find(x => x.id === id)!, p = of.get(id);
         return <Act.View choice={c} draw={draw} variant="glyph" className="member"
-          said={[c.label, c.note].filter(Boolean).join(', ')}><span aria-hidden="true" /></Act.View>;
+          said={[c.label, c.note, p && Hurt.word(p)].filter(Boolean).join(', ')}><span aria-hidden="true" /></Act.View>;
       }} /></nav>;
   }
   // The page's likeness, head and telling, for whichever page shows them. over: what stands above the name.
@@ -91,7 +93,7 @@ export class HeroPage {
   }
   static Fact({ fact: f }: { fact: HeroFact }) {
     return <div data-fact={f.id}><dt>{f.label}</dt>
-      <dd>{Typography.curl(f.value)}{f.note && <span className="hero-note">{Typography.curl(f.note)}</span>}</dd>
+      <dd>{Typography.curl(f.value)}{f.note && <span className="hero-note">{Typography.curl(f.note)}</span>}<HealthMeter.View left={f.left} /></dd>
       <dd className="hero-is">{Typography.curl(f.is)}</dd></div>;
   }
 }

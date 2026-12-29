@@ -24,7 +24,8 @@ export interface HeroBar {
   said: string;
 }
 // A figure of a fight: what it is called, its value, a word beside it, and under it what it means (OR-13511).
-export interface HeroFact extends HeroPart { label: string; note?: string; is: string }
+// left: of the hit points, how much of a hundred is left to one who is hurt (Hurt.left), which a page draws as a meter.
+export interface HeroFact extends HeroPart { label: string; note?: string; is: string; left?: number }
 // One thing that made them, in a few words of a line.
 export interface HeroPart { id: string; value: string }
 export interface HeroShown {
@@ -116,8 +117,8 @@ export class Heroes {
   static readonly armoured = 'lower is harder to hit';
   private static figures(who: HeroWho, sheet: CharacterSheet): HeroFact[] {
     const b = sheet.battle, { hits: label, armour, hand: held } = this.labels;
-    const hits: HeroFact = { id: 'hits', label, value: `${who.maxHp}`,
-      note: Hurt.word(who) ?? 'unhurt', is: 'a blow takes some' };
+    const left = Hurt.left(who), hits: HeroFact = { id: 'hits', label, value: `${who.maxHp}`,
+      note: Hurt.word(who) ?? 'unhurt', is: 'a blow takes some', ...left === undefined ? {} : { left } };
     if (!b) { return [hits]; }
     const hand = b.best.find(x => x.kind === 'weapon'), name = hand && Words.upper(hand.name.toLowerCase());
     return [hits, { id: 'armour', label: armour, value: `${b.armour}`, note: b.worn ?? 'no armour',
