@@ -54,12 +54,14 @@
   Entity {t}_mother: fact "{{dealer}}'s mother kept the shrine of {town}. She went to the fallen stones alone, and never came back.".
   Entity {t}_bell_lost: fact "The shrine's bell went the night the keeper before {{t}_priest} did.".
   Relation {t}_shrine_roofed(). Relation {t}_shrine_lamp_lit(). Relation {t}_shrine_bell_hung().
+  // Another hung in its place meanwhile, cracked (the founder's: village.kyrt, silver bells).
+  Relation {t}_shrine_tocks().
   Relation {t}_lack_told(group). Relation {t}_gave(group). Measure {t}_roof_due(group).
   Observe {t}_drip at {t}_shrine as fixture when not {t}_shrine_roofed() "The thatch lets rain in, and a bucket stands under the drip." teaches {t}_shrine_lacks.
   Observe {t}_dry at {t}_shrine as fixture when {t}_shrine_roofed() "The shrine has new thatch, and a dry floor.".
   Observe {t}_dark_lamp at {t}_shrine as fixture when not {t}_shrine_lamp_lit() "The shrine's lamp is dark.".
   Observe {t}_lit_lamp at {t}_shrine as fixture when {t}_shrine_lamp_lit() "The shrine's lamp is lit.".
-  Observe {t}_empty_frame at {t}_shrine as fixture when not {t}_shrine_bell_hung() "By the door stands a bell-frame with no bell.".
+  Observe {t}_empty_frame at {t}_shrine as fixture when not {t}_shrine_bell_hung() and not {t}_shrine_tocks() "By the door stands a bell-frame with no bell.".
   Observe {t}_bell_frame at {t}_shrine as fixture when {t}_shrine_bell_hung() "The old bell hangs in its frame by the door again.".
   // Asked, once it is seen, of its news alone: the wants are in the Book from the thatch on (a list given again, under
   // the mark of something new: careful-reader-v3-16, P112), and its bell's going is not.
