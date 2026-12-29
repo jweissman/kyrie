@@ -22,6 +22,7 @@ import { PresentationResources } from '../../src/ports/presentation-resources';
 import { HexBoundary } from '../../src/hex-boundary';
 import { JoinOrder } from '../../src/campaign/join-order';
 import { WorldKeying } from './world-keying';
+import { Scenarios } from '../scenarios';
 
 // What the world held back that the company has come within reach of, taken up between frames (OR-6680), while the
 // player reads: once the game is kept after a frame, and the player has been reading for a moment (grace: a hand
@@ -29,6 +30,9 @@ import { WorldKeying } from './world-keying';
 // take-up:<ids>) is taken, charged to the last command's receipt as the country beyond prepared is, and the game kept
 // again (again). A command pressed meanwhile gives it up at its next module, the world put back (yieldTo), and takes up
 // what it comes near itself, as before.
+// None of it is begun before the authored texts are in (AuthoredTexts.held), nor asks for them: a press made meanwhile
+// would wait for their fetch. A press that needs them asks itself; once they are in, all of it is begun as after a
+// frame (engine-worker.ts, OR-13481).
 export class EngineTakeUp {
   private taking?: Promise<boolean>; private yielding = false;
   // The command pressed meanwhile, where the page said it; and whether what waited through the first frame was given
@@ -51,7 +55,7 @@ export class EngineTakeUp {
       // After anything being taken up now. Dropped for it, nothing had armed this again, and the stories come near were
       // left for the next press to make (OR-12321).
       void this.settled().then(() => this.ready(session, asked))
-        .then(ready => ready && !this.taking && this.run(session))
+        .then(ready => ready && Scenarios.texts.held && !this.taking && this.run(session))
         .then(took => took ? this.again() : this.checked(session, asked));
     }, EngineTakeUp.grace);
   }
@@ -192,7 +196,7 @@ export class EngineTakeUp {
   // A world with no frontier of its own (a campaign named: a1) takes up what it held through the first frame at once
   // after it all the same, never 400 ms on (at), where the first press had come first and paid for it (OR-8825).
   prepare(frontier: Frontier | undefined, session: PlaySession | undefined, toward: (string | undefined)[]): void {
-    if (!session || this.preparing) { return; }
+    if (!session || this.preparing || !Scenarios.texts.held) { return; }
     if (!frontier) { if (session.holding()) { void this.soon(session); } return; }
     // What the world held through the first frame taken up first (soon): the country beyond is drawn from the world
     // as it will stand (its names, its paintings, what it holds back), not as it stood at the start.
@@ -282,7 +286,7 @@ export class EngineTakeUp {
   // What the world held through the first frame, taken up now where nothing holds it off (EngineHost.saving); and
   // whatever is being taken up already, waited for.
   first(session: PlaySession | undefined): Promise<unknown> {
-    return !this.still && session?.holding() ? this.soon(session) : this.settled();
+    return !this.still && Scenarios.texts.held && session?.holding() ? this.soon(session) : this.settled();
   }
   // Settled: whatever is being taken up, taken up.
   settled(): Promise<unknown> { return this.taking ?? Promise.resolve(); }

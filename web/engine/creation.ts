@@ -258,9 +258,9 @@ export class Creation {
     return [skills.length ? `knows ${skills.join(' and ')}` : '', gear.length ? `carries ${gear.join(', ')}` : '']
       .filter(Boolean).join('; ');
   }
-  setting(campaign: string): Setting {
-    const file = Scenarios.files[campaign];
-    if (!file) { throw new Error(`There is no campaign called ${campaign}.`); }
+  async setting(campaign: string): Promise<Setting> {
+    const file = await Scenarios.source().read(campaign)
+      .catch(() => { throw new Error(`There is no campaign called ${campaign}.`); });
     const manifest = JSON.parse(file) as Partial<CampaignManifest>;
     const title = manifest.name ?? 'Kyr';
     return { title, pitch: manifest.pitch ?? { heading: title, text: 'Choose three companions.' },

@@ -1,5 +1,6 @@
 import bundled from './bundles.generated.json';
-import { MemoryBundleSource } from '../src/campaign/memory-bundle-source';
+import { AuthoredTexts } from './engine/authored-texts';
+import type { BundleSource } from '../src/campaign/bundle-source';
 import type { WorldChoice } from '../src/creation/first-choice';
 
 export interface ScenarioEntry {
@@ -9,9 +10,7 @@ export interface ScenarioEntry {
   // Mono").
   world?: { name: string; line: string; picture: string; client?: 'spec' | 'mono' };
 }
-// Build-time snapshot of the authored files; keys are the same repo-relative paths the CLI reads.
 export class Scenarios {
-  static readonly files: Record<string, string> = bundled;
   // The worlds of their own New Game offers (FirstChoice's Where), by their campaigns.
   static get worlds(): (WorldChoice & { picture: string })[] {
     return Scenarios.list.flatMap(s => s.world ? [{ id: s.manifest, ...s.world }] : []);
@@ -101,6 +100,10 @@ export class Scenarios {
   // One for the page's whole life, as the terminal's is (NodeBundleSource.shared): what is kept of what was read from
   // it (a country's drawing, its parses) is kept for it, and a new one for each ask had kept nothing between creation's
   // look at a country and the start into it.
-  private static shared?: MemoryBundleSource;
-  static source(): MemoryBundleSource { return Scenarios.shared ??= new MemoryBundleSource(Scenarios.files); }
+  // The authored files as the site's build found them, by the same repo-relative paths the CLI reads: in the process as
+  // it begins, but in the site's own engine, which is built without them (ScriptText.apart) and fetches them, or is
+  // given them by a page opened from its file.
+  static texts = new AuthoredTexts((bundled as Record<string, string> | undefined)
+    ?? (globalThis as unknown as Record<string, Record<string, string> | undefined>)[AuthoredTexts.named]);
+  static source(): BundleSource { return Scenarios.texts; }
 }

@@ -4,7 +4,9 @@
 // (EngineAhead; scripts/site-snapshots.ts made them). test/engine-ahead compares the two, each in a process of its own.
 // --made: a life made at creation instead (the rolled life renamed, so no start was kept for it): with --dir, it comes
 // into the seed's country kept beside its start (EngineStarts.countryStore, OR-7850), not one drawn again.
-//   bun test/support/ahead-walk.ts <seed> [--dir <dir>] [--acts 6] [--made]
+// --apart: the authored files' texts not in as the engine begins, as the site's engine has them (AuthoredTexts,
+// OR-13481), and fetched when first asked for; asked: how many acts were answered before they were, none where never.
+//   bun test/support/ahead-walk.ts <seed> [--dir <dir>] [--acts 6] [--made] [--apart]
 import { Costs } from '../../src/costs';
 import { StartSnapshotFiles } from '../../src/cli/start-snapshot-files';
 import { EngineAhead } from '../../web/engine/engine-ahead';
@@ -16,9 +18,21 @@ import type { Setting } from '../../src/creation/protocol';
 import { Walked } from './walked';
 import type { Frame } from '../../src/creation/protocol';
 import { PlayerView } from '../../src/presentation/player-view';
+import { readFile } from 'node:fs/promises';
+import { AuthoredTexts } from '../../web/engine/authored-texts';
+import { Scenarios } from '../../web/scenarios';
 
 export class AheadWalk {
-  static async walked(seed: string, dir?: string, acts = 6): Promise<{ took: boolean; ms: number; frames: string[] }> {
+  private static answered = 0;
+  private static asked?: number;
+  static apart(): void {
+    Scenarios.texts = new AuthoredTexts(undefined, async () => {
+      this.asked = this.answered;
+      return AuthoredTexts.script(await readFile('web/bundles.generated.json', 'utf8'));
+    });
+  }
+  static async walked(seed: string, dir?: string, acts = 6):
+    Promise<{ took: boolean; ms: number; frames: string[]; asked?: number }> {
     if (dir) { EngineAhead.store = StartSnapshotFiles.plain(dir, StartSnapshotFiles.hash(process.cwd())); }
     const host = new EngineHost(() => undefined), mark = Costs.mark(), t0 = performance.now();
     await host.handle({ kind: 'ahead', seed });
@@ -35,8 +49,9 @@ export class AheadWalk {
       if (!row) { break; }
       frame = await Walked.fought(host, row.choice.id);
       frames.push(`${row.choice.id} -> ${this.said(frame)}`);
+      this.answered++;
     }
-    return { took, ms, frames };
+    return { took, ms, frames, ...this.asked === undefined ? {} : { asked: this.asked } };
   }
   // A life made at creation for the seed: its country drawn, or taken up as kept beside the seed's start (--dir).
   static async made(seed: string, dir?: string): Promise<{ drawn: boolean; kept: boolean; ms: number; frame: string }> {
@@ -64,6 +79,7 @@ export class AheadWalk {
 if (import.meta.main) {
   const args = process.argv.slice(2), dir = args.indexOf('--dir'), acts = args.indexOf('--acts');
   const at = dir >= 0 ? args[dir + 1] : undefined;
+  if (args.includes('--apart')) { AheadWalk.apart(); }
   console.log(JSON.stringify(args.includes('--made') ? await AheadWalk.made(args[0]!, at)
     : await AheadWalk.walked(args[0]!, at, acts >= 0 ? Number(args[acts + 1]) : 6)));
 }

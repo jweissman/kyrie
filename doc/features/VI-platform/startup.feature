@@ -1056,25 +1056,44 @@ Feature: Start-up and loading
     Sources: OR-13480
     When: M22-beta, Instruments
 
-  Scenario: The engine's script holds the authored files as strings, in ASCII alone
+  Scenario: The engine's script and the authored files' beside it are written in ASCII alone
     Spec: test/small/engine-prebuilt.test.ts
     In: the engine as the site builds it
-    Test: writes the authored files into the engine's script as strings, and every letter past ASCII by its number
+    Test: writes every letter past ASCII by its number, in the engine's script and in the authored files' beside it
     Sources: OR-13480
     When: M22-beta, Instruments
 
   @OR-13481 @P2 @requirement
   Scenario: The authored files' texts are no part of what a new life waits to have read
-    Wanted: The engine's script is 35 MB, and 20 of them are the texts of 2,382 authored files, which nothing asks for
-      between Play and the first press answered on a world made ahead (none read, counted on pufopude): they are
-      fetched, held and read past all the same, a tenth of a second of the script's 0.30 here, and most of what a
-      phone fetches before it can play | press-1229, 29 December
-    Status: open (29 Dec)
-    How: not begun. The texts a script of their own beside the engine's, under the same content hash, read in once the
-      engine has been asked nothing for a while (EngineLull) or a world is to be drawn; a page opened from its file
-      reads both in as it reads the engine now (EngineClient.read). Acceptance: a new life's first press answered with
-      that script never asked for, and a world drawn, a life made at creation and a page opened from its file the same
-      as now
+    Spec: test/small/texts-apart.test.ts
+    In: the authored files' texts, apart from the engine's script
+    Test: are no part of what the engine is built of
+    Status: closed (29 Dec, texts-apart-1229): the texts of the 2,382 authored files are a script of their own beside
+      the engine's (AuthoredTexts), named by the stamp of the engine built with them, so that no other build's are
+      ever read. They are fetched once the engine has been asked nothing for a while and is answering nothing
+      (EngineLull), or at once where a world is to be drawn or a text is asked for; a page opened from its file reads
+      both in. The engine's script is 13.95 MB from 35.17, and 3.06 from 8.33 compressed; what a page fetches before
+      the first press on a world made ahead is answered is 7.4 MB from 12.7. Old and new by turns in Chromium, three
+      runs of each, medians, the machine at other work: the worker's first answer 399 ms from 579 at 1280, and 1,706
+      from 2,549 at 390 with the renderer at a quarter of its speed. Play to that press answered, at 390 and that
+      speed: 6.9 s from 12.3 over ten megabits a second; from this machine's own disk 6.4 from 8.2, one of the new
+      three 12.4. At 1280 from its disk no difference is to be seen (1,655 and 1,580 ms, within the spread of the
+      runs). None of the 63 first presses tried on three worlds of the pool asks for the texts. A world drawn waits
+      for them and is the same, and so is a life made at creation (test/engine-ahead, whose walks begin without them)
+    When: M22-beta, Instruments
+
+  Scenario: No reading of an authored file fails because the texts are not in
+    Spec: test/small/texts-apart.test.ts
+    In: the authored files' texts, apart from the engine's script
+    Test: are fetched again where a fetch failed or brought something else, and no reading fails by it
+    Sources: OR-13481
+    When: M22-beta, Instruments
+
+  Scenario: A press does not wait on texts asked for by what is taken up while the player reads
+    Spec: test/small/texts-apart.test.ts
+    In: the authored files' texts, apart from the engine's script
+    Test: are not asked for by what is taken up while the player reads, which is left until they are in
+    Sources: OR-13481
     When: M22-beta, Instruments
 
   Scenario: A start's facts are written once and read back once
