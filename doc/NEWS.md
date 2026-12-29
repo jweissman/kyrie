@@ -546,6 +546,12 @@ unchanged: would a player willingly make a fifth expedition?
   take, a company had been led home and straight down to it again. It waits now until somebody comes along or you are the
   stronger for it, and home leads to other work (OR-13409). With an empty pack you are led to buy food before you go
   below again (OR-13407), and a friend the dead have drained is no longer put to bed for a level (OR-13408).
+- **Coming home is six or seven presses, where it was thirteen,** from the town come home to until the way down again, at
+  the middle of sixteen lives that follow the lit row. Each need of a company come home is one row with its price and its
+  hours, done at one press: the pay due to it, the sale of its finds, the healer, the bed, food for two trips. They stand
+  before the aim's way out of the town. A job on offer is not led as if it were pay, nor a thing that a story asks for as
+  if it were for sale, and a night spent hurt says that the wounds were bound. Whoever speaks to everybody first takes
+  thirty-seven presses, and that is still the number to bring down (OR-13283, OR-12946, OR-12947).
 
 ## Next to land
 
