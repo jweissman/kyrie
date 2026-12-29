@@ -22,6 +22,21 @@ describe('a journey held', () => {
     await t.perform('go(t__lane,t__street)');
     expect(led().filter(l => l.includes('the corn-store'))).toEqual(['To the corn-store']);
   });
+  // Nor beside the way there where nothing leads by it: "Go on to Aiden's house", lit, over "To Aiden's house" (the
+  // impatient presser's cold play of the live village, 28 December: v3-11, P146; OR-13391).
+  it('is gone on to by the way itself where its end is a step off, first, though nothing else leads there', async () => {
+    const t = await (await Tiny.start(street, { horizon: [] })).perform('go(t__lane,t__street)');
+    const bound = { id: 't__store', name: 'the corn-store', minutes: 2 }, way = 'exit:t__store';
+    const { offer } = t.glance, acts = t.glance.acts.filter(a => a.choice !== way);
+    const other = [...offer!.primary.filter(o => o.choice !== way), ...offer!.primary.filter(o => o.choice === way)];
+    const held = Glance.held({ ...t.glance, acts, offer: { ...offer!, primary: other } }, { bound }, t.screen);
+    for (const rows of [held.acts, [...held.offer!.primary, ...held.offer!.rest]]) {
+      expect(rows.filter(r => r.label.includes('the corn-store')).map(r => [r.choice, r.command, r.label]))
+        .toEqual([[way, 'go(t__step,t__store)', 'To the corn-store']]);
+    }
+    expect([held.acts[0]!.why, held.offer!.primary[0]!.to]).toEqual(['bound', 't__store']);
+    expect(held.ways).not.toContain(way);
+  });
   // "Go on to the fishing-hut" beside "To the fishing-hut", by the landing and the ride (two readers, 28 December).
   it('is not gone on with beside a way led to its end from further off', async () => {
     const t = (await Tiny.start(street, { horizon: [] })).follow('rats');

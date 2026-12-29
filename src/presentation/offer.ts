@@ -282,12 +282,22 @@ export class Offers {
   // The journey set out on, at the head of the four (see Glance.held), or after what comes before the going on (asked):
   // what it put out of the four goes to the rest.
   static headed(offer: Offer, bound: Promoted, asked?: string): Offer {
-    const head: Offered = { ...this.promoted(bound, undefined), type: 'journey' };
+    const way = this.all(offer).find(o => o.choice === bound.choice);
+    const head: Offered = { ...way, ...this.promoted(bound, undefined), type: way?.type ?? 'journey' };
     const four = offer.primary.filter(o => o.choice !== bound.choice), first = four.filter(o => o.choice === asked);
     const all = [...first, head, ...four.filter(o => o.choice !== asked)];
     return { primary: all.slice(0, this.four),
       rest: [...all.slice(this.four), ...offer.rest.filter(o => o.choice !== bound.choice)] };
   }
+  // The journey held as the way out of here that it goes by, where its end is next door (next: the ways there) and the
+  // place offers that way: its command, its words and what it risks, for the journey's reason.
+  static nextDoor(offer: Offer | undefined, bound: Promoted, next: readonly string[]): Promoted {
+    const way = offer && this.all(offer).find(o => next.includes(o.choice));
+    if (!way) { return bound; }
+    const { choice, command, label, marks } = way, own = bound.marks.filter(m => !marks.some(w => w.kind === m.kind));
+    return { ...bound, choice, exit: choice, label, ...command ? { command } : {}, marks: [...marks, ...own] };
+  }
+  private static all(offer: Offer): Offered[] { return [...offer.primary, ...offer.rest]; }
   // A surface's own choices, ranked by it best first: the first four, and the rest as they came.
   static ranked<T>(ranked: T[], offered: (t: T) => Offered): Offer {
     return { primary: ranked.slice(0, this.four).map(t => offered(t)),

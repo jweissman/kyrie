@@ -118,7 +118,9 @@ export class Glance {
     const next = at?.exits.filter(e => e.destination.id === host.bound?.id).map(e => e.id) ?? [];
     const { bound: held } = HeldActs.of(host), led = !!held && glance.acts.some(a => a.choice !== held.choice
       && (next.includes(a.exit ?? '') || a.to === host.bound!.id || a.command === held.command));
-    const bound = at && (Engaged.holds(at) || led) ? undefined : held;
+    // And where its end is a step off and led to by nothing else, it is gone on to by that way itself, one row and not
+    // two: "Go on to Aiden's house" had stood over "To Aiden's house" (impatient-presser-v3-11, P146; OR-13391).
+    const bound = at && (Engaged.holds(at) || led) ? undefined : held && Offers.nextDoor(glance.offer, held, next);
     const asked = this.asked(glance), on = bound && asked ? AimBesides.plain(bound) : bound;
     const acts = on ? this.first(glance.acts, on, asked) : glance.acts;
     const offer = on && glance.offer ? Offers.headed(glance.offer, on, asked) : undefined;
