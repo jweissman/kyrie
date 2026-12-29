@@ -42,13 +42,16 @@ const town = `
   }
   Company party "You" of 1 at square.
   Goal false.`;
-// More dogs than two pages hold, then what there is to do and the waits: a later page turns to more than one kind.
+// More people to talk to than two pages hold, who are never gathered (Gathering), then what there is to do and the
+// waits: a later page turns to more than one kind.
 const cellar = `
   Place cellar "the cellar" is room indoors.
   ${['stair', 'arch'].map(w => `Place past_${w} "the ${w} room" is room indoors.
   Passage ${w} "the ${w}" is path between cellar and past_${w}.`).join('\n')}
   ${['Ash', 'Bess', 'Cob', 'Dash', 'Elf', 'Fly', 'Gyp', 'Hob'].map(n => `Person ${n.toLowerCase()} "${n}" at cellar {
-    Role "a hound". Species dog. Peaceable. }`).join('\n')}
+    Role "a cellarman". Ancestry human. Calling warrior. Peaceable. Pronouns he. }
+  Topic of_${n.toLowerCase()} with ${n.toLowerCase()} "Ask ${n} about the casks" when true once {
+    Says "'Full,' says ${n}.". }`).join('\n')}
   ${['chest', 'crate', 'barrel'].map(x => `Thing ${x} "a ${x}" at cellar {
     State shut "A shut ${x}.". State open "An open ${x}.". Change pry "Pry the ${x} open" from shut to open. }`).join('\n')}
   Company party "You" of 1 at cellar.

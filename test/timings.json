@@ -3139,7 +3139,7 @@
     "test/found-by-known-name.test.ts": 2030,
     "test/small/village.test.ts": 6290,
     "test/small/place-rows-gathered.test.ts": 1700,
-    "test/village-pages.test.ts": 35000,
+    "test/village-pages.test.ts": 80000,
     "test/small/village-hours.test.ts": 4200,
     "test/village-folk.test.ts": 15000,
     "test/small/village-trade.test.ts": 4400,
@@ -3152,7 +3152,6 @@
     "test/mill-colours.test.ts": 8344,
     "test/small/who-hears.test.ts": 2800,
     "test/first-town-found.test.ts": 6890,
-    "test/founders-bushel.test.ts": 5340,
-    "test/site-rooms.test.ts": 45000
+    "test/founders-bushel.test.ts": 5340
   }
 }

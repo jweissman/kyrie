@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { MenuTree } from '../../src/frame/menu-tree';
 import type { PlaceAsked } from '../../src/frame/place-question';
 import { TimeRow } from '../../src/frame/time-row';
-import { ThingsRow } from '../../src/frame/things-row';
+import { GatheredRow } from '../../src/frame/gathered-row';
 import { WaysRow } from '../../src/frame/ways-row';
 import { Tiny } from '../support/tiny';
 
@@ -34,6 +34,12 @@ const green = (ways: number, things: number) => `
   ${chests('green', things)}
   Company party "You" of 1 at green.
   Goal false.`;
+// People to talk to, who would come along where they are willing.
+const friends = ['Cyril', 'Dara', 'Emer'];
+const folk = (at: string, names: readonly string[], willing: boolean) => names.map(x => ({ x, id: x.toLowerCase() })).map(({ x, id }) => `
+  Person ${id} "${x}" at ${at} { Role "a sword for hire". Ancestry human. Calling warrior. Peaceable. Pronouns she. }
+  Topic of_${id} with ${id} "Ask ${x} about the road" when true once { Says "'It is long,' says ${x}.". }
+  ${willing ? `Initially Assert willing(${id}, party). Initially Set hire(${id}) to 0.` : ''}`).join('');
 
 describe('the ways to let time pass', () => {
   it('are one row of the place, which asks for how long, and are none of its rows themselves', async () => {
@@ -124,13 +130,13 @@ describe('what there is to do at a place of more rows than two pages hold', () =
   const acts = (pages: Pages) => pages.asked({}).others!.concat(pages.all[0]!.rows
     .map(r => ({ id: r.id, label: r.label, command: r.command! }))).map(r => r.label);
   const asked = (pages: Pages, asking: string) => [0, 1, 2, 3].flatMap(page => pages.asked({ page, asking }).rows);
-  const behind = (pages: Pages) => asked(pages, ThingsRow.id)
+  const behind = (pages: Pages) => asked(pages, GatheredRow.things)
     .filter((r, i, all) => !r.command!.startsWith('focus:') && all.findIndex(x => x.id === r.id) === i).map(r => r.label);
   it('is behind one row that names it, as little as does, each act there at a press and on no page beside', async () => {
     const pages = new Pages(await start(placed(2, 6))), rows = pages.all.flatMap(p => p.rows);
     expect(pages.all.map(p => p.rows.length + p.controls.length <= 4)).toEqual([true, true]);
-    const more = rows.find(r => r.id === ThingsRow.id)!, things = behind(pages);
-    expect(pages.asked({ asking: ThingsRow.id }).says).toBe('What do you do here?');
+    const more = rows.find(r => r.id === GatheredRow.things)!, things = behind(pages);
+    expect(pages.asked({ asking: GatheredRow.things }).says).toBe('What do you do here?');
     expect(more.note!.toLowerCase().split(', ')).toEqual(things.map(l => l.toLowerCase()));
     expect(pages.rows.at(-1)!.slice(-2)).toEqual(['Wait…', 'Back']);
     expect(rows.map(r => r.label).filter(l => things.includes(l))).toEqual([]);
@@ -153,12 +159,55 @@ describe('what there is to do at a place of more rows than two pages hold', () =
     const pages = new Pages(await start(placed(7, 5, desk('green', 4))));
     const ids = pages.all.flatMap(p => p.rows).map(r => r.id);
     expect(pages.all.length).toBe(2);
-    expect([WaysRow.id, ThingsRow.id].map(id => ids.filter(x => x === id).length)).toEqual([1, 1]);
-    const all = [WaysRow.id, ThingsRow.id].flatMap(id => asked(pages, id));
+    expect([WaysRow.id, GatheredRow.things].map(id => ids.filter(x => x === id).length)).toEqual([1, 1]);
+    const all = [WaysRow.id, GatheredRow.things].flatMap(id => asked(pages, id));
     expect(all.filter(r => r.command!.startsWith('focus:ask:')).map(r => r.label)).toEqual([]);
     const looks = ids.filter(id => id.endsWith('#look')).flatMap(id => asked(pages, id));
     const seen = new Set([...pages.rows.flat(), ...all.map(r => r.label), ...looks.map(r => r.label)]);
     expect(lanes.slice(0, 7).map(l => `To ${l}`).filter(l => !seen.has(l))).toEqual([]);
     expect(acts(pages).filter(l => /^(Pry|To )|desk$/.test(l) && !seen.has(l))).toEqual([]);
+  });
+  // Three to talk to and three things to open had Wait… alone on a third page.
+  it('has letting time pass behind it too, only where nothing less makes it two', async () => {
+    const less = new Pages(await start(placed(2, 6)));
+    const more = new Pages(await start(placed(1, 3, folk('green', friends, false))));
+    expect([less, more].map(p => [p.all.length, behind(p).includes('Wait an hour')])).toEqual([[2, false], [2, true]]);
+    expect(more.rows.flat()).not.toContain('Wait…');
+  });
+});
+// An offering at a village's altar had been a row for each of the company to ask a favour for (OR-13261).
+describe('an act done for one of several, at a place of more rows than two pages hold', () => {
+  const toast = `Relation toasted(group).
+    Action drink_to(actor: group, friend: group, site: place) "Drink to the health of {friend}" {
+      Requires able(actor) and at(actor, site) and at(friend, site) and distinct(actor, friend) and not toasted(friend). Time 1 minute.
+      On success { Assert toasted(friend). } Result "You drink.". }`;
+  it('is one row by the words they share, which asks for whom; and a row each where there is room', async () => {
+    const at = (ways: number, things: number) => start(green(ways, things)
+      .replace('Company party', `${folk('green', friends, false)} ${toast}\n  Company party`)).then(t => new Pages(t));
+    const pages = await at(2, 1), id = GatheredRow.alike('t__drink_to');
+    const drinks = pages.all.flatMap(p => p.rows).filter(r => r.label.startsWith('Drink'));
+    expect([pages.all.length, drinks.map(r => [r.id, r.label, r.note])])
+      .toEqual([2, [[id, 'Drink to the health of…', friends.join(', ')]]]);
+    expect(pages.asked({ asking: id }).rows.map(r => r.label).sort())
+      .toEqual(['Back', ...friends.map(n => `Drink to the health of ${n}`)]);
+  });
+});
+// Whoever went with the company had been a row each of every place it came to (OR-13261).
+describe('whoever goes with the company, at a place of more rows than two pages hold', () => {
+  const joined = async (n: number, things: number) => {
+    const t = await start(green(2, things).replace('Company party', `${folk('green', friends.slice(0, n), true)}\n  Company party`));
+    for (let i = 0; i < n; i++) { await t.perform(t.campaign.offered().find(a => a.schema === 'recruit')!.id); }
+    return new Pages(t);
+  };
+  it('are one row, which asks which of them to talk to; and rows of their own where there is room', async () => {
+    const pages = await joined(3, 3), talks = friends.map(n => `Talk to ${n}`);
+    expect(pages.all.length).toBe(2);
+    expect(pages.rows.flat().filter(l => l === 'Talk among yourselves…' || talks.includes(l)))
+      .toEqual(['Talk among yourselves…']);
+    const asked = pages.asked({ asking: GatheredRow.company });
+    expect([asked.says, asked.rows.map(r => r.label).sort()])
+      .toEqual(['Who do you talk to?', ['Back', ...talks].sort()]);
+    const few = await joined(1, 0);
+    expect(few.rows.flat().filter(l => l.startsWith('Talk '))).toEqual(['Talk to Cyril']);
   });
 });
