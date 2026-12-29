@@ -5,7 +5,6 @@ import { Narration, type Tidied } from './narration'; import { FightFates } from
 import { Conditions } from '../ports/conditions';
 import { Undertakings } from './undertakings';
 import { Sentences } from './sentences';
-import { FoesCalled } from './foes-called';
 import type { CampaignView } from '../campaign-view'; import { ToldWitness, type CampaignEvent } from '../record';
 import { PlayerView, type PlayerSnapshot } from './player-view';
 import { CombatPresenter } from './combat-presenter';
@@ -357,7 +356,7 @@ export class ActionFeedbackView {
   // What lasting conditions ran out in an event, in the words they are told by (a leg of a journey: see Travel).
   static lapses(campaign: CampaignView, event: CampaignEvent): string[] {
     if (!event.combat.length) { return []; }
-    const names = Fought.told(campaign, [event], FoesCalled.of(campaign));
+    const names = Fought.told(campaign, [event], Fought.called(campaign));
     return this.lapsed(event, names).lapsed ?? [];
   }
   // What ran out in it, and what a journey's legs before it brought, where it is a journey's last (see Travel.way).
@@ -423,7 +422,7 @@ export class ActionFeedbackView {
   // A fight told after it names a band's members by the band (see BandNames), not by their numbers in it: drawn only
   // where something of a fight is told (every creature the world holds had been drawn as a fighter for each act).
   private static named(campaign: CampaignView, event: CampaignEvent): Parameters<typeof CombatPresenter.format>[1] {
-    return Fought.told(campaign, [event], event.combat.length > 0 ? FoesCalled.of(campaign) : undefined);
+    return Fought.told(campaign, [event], event.combat.length > 0 ? Fought.called(campaign) : undefined);
   }
   // after: what is perceived now, as the one who asks has it read (a journey's leg, PlayerView.glimpse).
   static read(campaign: CampaignView, event: CampaignEvent, before: PlayerSnapshot,
