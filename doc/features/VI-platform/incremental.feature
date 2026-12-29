@@ -1977,13 +1977,21 @@ Feature: Incremental computation
   @OR-13486 @P1 @defect
   Scenario: Each of a new life's first ways settles in under 300 ms
     Wanted: test/input-answered-browser holds each of the first three ways of a new life under 300 ms, and is red on CI
-      now and then. Twelve lives on six runners a reading, steadied, on the mean: main at caff0e6444 (On demand
-      52550055178) 356, 325 and 303 ms, the worst 460, one life of twelve under it; with the first three scenarios below
-      (52550024541) 314, 279 and 302; with the first five and the texts apart (OR-13481; 52558596167) 266, 256 and 247,
-      eleven of twelve; with all six, read twice (52565512727, 52567449672), 253, 239 and 235, twenty-three of
-      twenty-four, the one other's first way 335. Of that 335 the engine took 225. Left is the page's own part, from
-      50 to 110 ms of any way by the life: what it draws in that time is not yet read | the coordinator, 29 December
-    Status: open (29 Dec)
+      now and then: at caff0e6444 (On demand 52550055178) twelve lives on six runners took 356, 325 and 303 ms on the
+      mean, steadied, the worst 460, and one life of the twelve was under it | the coordinator, 29 December
+    Status: closed (29 Dec, firstway4-1229): read twice in a row with the scenarios below, twelve lives each
+      (52579907708, 52581185487): 256, 242 and 244 ms, then 240, 229 and 229, the worst way 291 and 290, none over. The
+      readings between: 314, 279 and 302 with the first three below (52550024541); 266, 256 and 247 with the first
+      five and the texts apart (OR-13481; 52558596167), eleven of twelve; 253, 239 and 235 with the next
+      (52565512727, 52567449672), twenty-three of twenty-four; and eleven of twelve again (52573090760), the one 307.
+      Of a way at 390, by its parts at their medians: 155 to 181 ms the engine's, 21 to 36 the page's drawing, 4 to 7
+      from drawn to idle, and 26 to 51 before the press reaches the page, where the harness finds the row and waits for
+      it to hold still: that last had been taken for the page's. The two last scenarios style a third to a half less to
+      draw a way, and move the clock by less than two readings of the same build differ
+    Spec: test/input-answered-browser.test.ts
+    In: every input answered at once
+    Test: at 1280x800: an act, a talk and its reply at once, and a journey at one press, once
+    Test: at 390x844: an act, a talk and its reply at once, and a journey at one press, once
     When: M22-beta, Instruments
 
   Scenario: A place of many rows is not laid the same way twice as its pages are made two
@@ -2024,3 +2032,16 @@ Feature: Incremental computation
     Test: is the way the page leads with, and tried once
     Test: fights no one, though a fight falls in it
     Sources: OR-13486; firstway3-1229, 29 Dec
+
+  Scenario: The row just taken lets go of the focus before the page it led to is drawn
+    Spec: test/small/walked-then-scene.test.ts
+    In: a journey set out on
+    Test: has the row it was taken by let go of the focus before the page it came to is set
+    Sources: OR-13486; firstway4-1229, 29 Dec
+
+  Scenario: The height of the place's bar is told to those who stand by it, and never to the page
+    Spec: test/small/head-fit-once.test.ts
+    In: the head of a page
+    Test: has the height of its bar told to those who stand by it, and never to the page
+    Sources: OR-13486; firstway4-1229, 29 Dec. The first three ways at 390 styled 334, 414 and 483 elements to be drawn,
+      and with this and the row's focus let go, 219, 206 and 226
