@@ -30,6 +30,12 @@ describe('whether the loop closes, read every night', () => {
     expect(table).toContain('| company | 10 | 600 | 4 of 4 | 600 | 1 of 1 |');
     expect(table).toContain('| down | 20 | 9.5 | 0 of 4 | 90 | 0 of 1 |');
   });
+  it('names beside what a life still wants whatever would have paid it and is counted as no debt', () => {
+    const offered = Walked.one({ needs: { met: ['sale'], unmet: ['owed'], offers: ['howe__hirer_sign'] } });
+    const now = LoopCensus.read([offered]);
+    expect(now.unmet).toBe(50);
+    expect(LoopCensus.table([offered], now, now)).toContain('| owed, (on offer: howe__hirer_sign) |');
+  });
   it('fails a night on which whoever looks about comes later to a milestone of the opening (DR-529)', () => {
     const now = LoopCensus.read(Walked.lives);
     expect(LoopCensus.short(now, { ...now, 'to down': 60 })).toEqual(['to down: 90, kept 60']);

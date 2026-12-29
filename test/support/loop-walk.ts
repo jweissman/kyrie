@@ -9,8 +9,9 @@ export interface Round {
   // The presses made when each stage of the loop, and each milestone of the opening (Milestones), was first come to;
   // and what every press was for.
   stages: Partial<Record<Stage | Milestone, number>>; presses: number; uses: Record<Use, number>;
-  // What it wanted of the town it came home to: had there, and still wanted as it went down again.
-  needs?: { met: Need[]; unmet: Need[] };
+  // What it wanted of the town it came home to: had there, and still wanted as it went down again; and what would have
+  // paid it there and was no debt.
+  needs?: { met: Need[]; unmet: Need[]; offers?: string[] };
   // Why it ended short of going down again: the company fell, or the page led nowhere, or round.
   ended?: string;
 }
@@ -53,15 +54,22 @@ export class LoopWalk {
       if (at === 'site') { this.come(this.stages.served === undefined ? 'down' : 'again'); }
       if (at === 'town' && this.stages.down !== undefined) {
         this.come('home');
-        // Of the one homecoming: the opening may be read on past it, home a second time.
-        const needs = this.needs ??= new TownNeeds();
-        if (this.stages.again === undefined) { needs.read(this.player.glanced, this.s.campaign); }
+        this.needs ??= new TownNeeds(); this.wants();
       }
       this.reach();
     }
     return { stages: this.stages, presses: this.player.presses, uses: this.player.uses,
       ...this.needs ? { needs: this.needs.said } : {}, ...ended ? { ended } : {} };
   }
+  // What it wants of the town as it stands, of the one homecoming: the opening may be read on past it, home a second
+  // time.
+  private wants(): void {
+    if (this.stages.again !== undefined || this.where() !== 'town') { return; }
+    this.needs?.read(this.player.glanced, this.s.campaign);
+  }
+  // An act of looking about, and the town read after it, in the room it was done in: two pays asked for in a taproom
+  // had been counted as owed there still, the room read as it was come into and not again before it was left.
+  private async act(command: string): Promise<void> { await this.player.glanced.perform(command); this.wants(); }
   private reach(): void { this.milestones.reached().forEach(m => this.come(m)); }
   // Whether the opening is still being read, the loop once closed: a milestone not come to, in its first presses.
   private opening(): boolean {
@@ -100,7 +108,7 @@ export class LoopWalk {
         .find(p => p && !this.met.has(p));
       if (!who) { return; }
       this.met.add(who);
-      if (await p.shown(`talk_to(${who})`)) { await p.glanced.perform(`talk_to(${who})`); await this.ask(); }
+      if (await p.shown(`talk_to(${who})`)) { await this.act(`talk_to(${who})`); await this.ask(); }
     }
   }
   // In the town, each door that opens on where they stand gone in by once, looked about in, and come out of again.
@@ -110,11 +118,11 @@ export class LoopWalk {
     for (const { destination: { id, indoors } } of exits) {
       const go = indoors && !this.seen.has(id) ? this.way(id) : undefined;
       if (!go || p.glanced.screen.place.id !== place.id || !await p.shown(go)) { continue; }
-      await p.glanced.perform(go);
+      await this.act(go);
       await this.look();
       const out = this.way(place.id);
       if (!out) { return; }
-      await p.glanced.perform(out);
+      await this.act(out);
     }
   }
   // The page's own row for the way to a place, on whichever of its pages.
@@ -128,7 +136,7 @@ export class LoopWalk {
       const next = talk?.rows.find(r => r.command && !Focusing.own(r.command) && !talk.asked.includes(r.command)
         && !/^(take_leave|buy|sell)/.test(r.command) && !r.disabled && (talk.marks[r.id]?.length || !i));
       if (!next?.command) { return; }
-      await this.player.glanced.perform(next.command);
+      await this.act(next.command);
     }
   }
 }
