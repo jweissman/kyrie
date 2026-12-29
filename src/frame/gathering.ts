@@ -94,15 +94,15 @@ export class Gathering {
     return { ...at, ...left, things, ...free ? { four: [...at.four, row] } : { kept: [...left.kept, row] } };
   }
   // What may go behind that row, the first to go first: from the end of the page, what is done at a press and has no
-  // mark; a search, which every room has; a thing folded; a box, whose look asks further; then what the page has just
-  // told of, and what has a mark. Never what stays where it is, nor anybody.
+  // mark; a search, which every room has; a thing folded; what the page has just told of; a box, whose look asks
+  // further; then what has a mark. Never what stays where it is, nor anybody.
   private last(at: Seats, rest: readonly Choice[], folds: Folded[]): Choice[] {
     const { page } = this, may = rest.filter(c => PlaceRest.kind(c) === 'things' && !page.stays(c)).toReversed();
     const marks: Record<string, Leaf[]> = PlaceMarks.of(page.menu, may);
     const told = new Set(JustTold.of({ told: page.frame.told ?? [], subjects: page.menu.scene.subjects, four: at.four,
       rest, marks }).map(t => t.row));
     return may.map(c => ({ c, rank: (marks[c.id] ?? []).some(l => l.witnesses.some(w => w.aspects.length > 0)) ? 5
-      : told.has(c) ? 4 : folds.some(f => f.look === c) ? 2 : ThingAsked.asks(c) ? 3 : c.does === 'search' ? 1 : 0 }))
+      : folds.some(f => f.look === c) ? 2 : ThingAsked.asks(c) ? 4 : told.has(c) ? 3 : c.does === 'search' ? 1 : 0 }))
       .sort((a, b) => a.rank - b.rank).map(x => x.c);
   }
   // What a client lists by commands for the rows that ask: the acts of each thing whose look has a row.
