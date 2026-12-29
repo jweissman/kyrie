@@ -658,3 +658,15 @@ Feature: Belongings with a history
     Spec: test/features/character/the-major-arcana.pin.test.ts
     In: Character › The Major Arcana
     Test: the Fool: keeps a perilous place, and one the company was told of
+
+  @OR-13536 @P1 @requirement
+  Scenario: Every piece of gear says in the encyclopedia what it is for, and what limits it
+    Wanted: "take a pass through the gear as well -- they should each have some use in the game, and some rules or
+      limitations that govern them (which should be spelled out and readable in the encyclopedia)". For each of the
+      catalog's kinds of gear: its use, as a player would act on it; what it needs, how long it lasts, what it is spent
+      by and where it does not serve; both read from the rules that do it, never written beside them, so that the
+      entry cannot say more than the game does. A kind with no use is given one or shelved with its reason (OR-9862)
+      | the owner, 29 December (asks/2026-12-29-who-you-are-opens-words.md)
+    How: an audit first, a table of every kind by use, rule, limit and what its entry says today
+    Status: open (29 Dec)
+    When: M22-gamma, Game

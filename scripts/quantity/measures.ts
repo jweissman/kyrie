@@ -178,16 +178,17 @@ export class QuantityMeasures {
         + 'beside it every generated placement; may only rise', read: 'bestiary' },
     // The adventures' prose and dialogue, as `kyrie stats` counts them (the owner, 14 December: "50k+ lines of prose?
     // What is happening here, that's so much? … we should target _maybe_ 10k, I think it's a ratchet for now").
-    { id: 'texts', label: '10. Prose and dialogue texts of the adventures', kind: 'down',
+    { id: 'texts', label: '10. Prose and dialogue texts of the adventures', kind: 'report',
       why: 'the corpus had grown to 21,159 texts and 1.17 million words, most of it met by no walk; held to fall, '
         + 'toward ten thousand (targets.json), by cutting and by stories decomposed into reusable situations',
       read: 'texts' },
+    // Both reported and held to nothing since 29 December (DR-551).
     // The corpus in words, the one count (scripts/corpus-words.ts, OR-9584): what a player reads in data's Kyr,
     // templates and scene scripts alike, the scripts lowered by the compiler. Re-pinned once, 22 December, from
     // 1,165,193 (the adventures' compiled prose and dialogue, which counted neither choices' labels, the situations,
     // the generation nor the scene scripts' Person pages) to the one count; the owner's budget is half a million (21
     // December, OR-9211), superseding the million of 14 December.
-    { id: 'words', label: '10. Words of the corpus a player reads (the one count)', kind: 'down',
+    { id: 'words', label: '10. Words of the corpus a player reads (the one count)', kind: 'report',
       why: 'half a million words is the corpus\'s budget (the owner, 21 December): the start and the heap pay for every '
         + 'word installed, and most of the corpus is met by no walk; re-pinned once when the scene scripts were counted',
       read: 'words' },

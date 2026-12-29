@@ -107,3 +107,14 @@ Feature: Checks put in conversation
     Status: open (28 Dec)
     When: M23, Instruments
 
+  @OR-13533 @P1 @requirement
+  Scenario: Each of the twenty-six words of a hero opens something to say in the village, at either end
+    Wanted: "design so that _all_ the eco attributes matter/are important/unlock conversational options or different
+      paths at the very least". Of 3,531 topics none asks for one. Wanted: in the first village, at each question worth
+      it, four answers opened by four words, two high and two low, each with an answer or a way of its own; every one of
+      the twenty-six used at both ends; what each might open is in doc/design/2026-12-29-who-you-are.md | the owner, 29
+      December (asks/2026-12-29-who-you-are-opens-words.md); DR-550
+    How: after OR-7330 and OR-13532. Held by a count over many drawn heroes: which word opened what, how many heroes
+      met one by their fiftieth press, and which words nobody could use
+    Status: open (29 Dec)
+    When: M22-gamma, World

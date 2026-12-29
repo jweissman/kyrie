@@ -24,7 +24,6 @@ import { SoundHeld } from './sound/sound-held';
 import { BookLinks } from './book-links';
 import { BookRepetition } from './book-repetition';
 import { MemoCensus } from './memo-census';
-import { CorpusWords } from './corpus-words';
 import { LabelLint } from './label-lint';
 import { AnswerCensus } from './answer-census';
 import { SheetCensus } from './sheet-census';
@@ -73,7 +72,6 @@ if (import.meta.main) {
       ...Ratchets.falling('book-links', BookLinks.read().counts),
       ...Ratchets.falling('book-repetition', BookRepetition.read().repeated),
       ...Ratchets.falling('memo-census', MemoCensus.count()),
-      'corpus.read': { direction: 'min' as const, value: (await CorpusWords.count()).words },
       ...Ratchets.falling('empty-words', { indeterminate: empty.indeterminate.length, similes: empty.similes.length,
         stock: empty.stock.length }),
       ...Ratchets.falling('sheet-census', { ...sheet }),

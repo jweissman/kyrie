@@ -9,13 +9,11 @@ forget the interface and become interested in what happens next? For the current
 [STATUS.md](../STATUS.md). For how a change is tested, gated and landed, see [workflow.md](workflow.md). For how the
 engine is built, see [architecture.md](architecture.md).
 
-**Read this first: the corpus has a word budget.** Everything a player can read (Kyr strings, scene speech, labels,
-told lines) is counted by `bun scripts/corpus-words.ts [--areas]`. The budget is 500,000 words, and the corpus holds
-about three times that. `test/corpus-words.test.ts` fails any change that adds words while the corpus is over
-budget. So **new words need room made first**: prune or decompose a story that is not working into reusable situations
-and kits (never delete it), write the fall back with `bun scripts/corpus-words.ts --write`, then add. The cheapest room
-is a line written out once for each of several places: a relation says which they are, and one line tells it of any
-(`Observe camp_view at ?p as feature when walkCamp(?p) "…"`, data/situations/walk/towns.kyr).
+**Read this first: a sentence is held, the whole is not.** The count of all the words (`bun scripts/corpus-words.ts
+[--areas]`) is reported and holds nothing for now (DR-551). What holds is how a line reads: its length, its sound, empty
+words, a phrase said again (the ratchets of test/small). The cheapest good line is still one written once for each of
+several places: a relation says which they are, and one line tells it of any (`Observe camp_view at ?p as feature when
+walkCamp(?p) "…"`, data/situations/walk/towns.kyr).
 
 **And this second: content counts when a life meets it** (DR-395). What is placed and never met is not yet in the game.
 [§10](#10-testing-content-cheaply) names the readings of led lives that show it.

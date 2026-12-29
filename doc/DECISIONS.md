@@ -887,10 +887,10 @@ Source: asks/2026-12-16-dialogue-and-review2.md. Capability: none (buglist: pros
 Gamma is "a creative invasion of the platform": small worlds that press much of the platform (a condemned gladiator, an astronomical academy, a magician's laboratory, a sheep-mystery investigation …), "future creative commissions, not reasons to postpone the Beta close". The cosmology and history go into "a coherent, revisable worldbuilding record", settled canon apart from possibilities. (Gamma)
 Source: asks/2026-12-16-archaeology.md. Capability: II-world/cosmology.feature.
 
-### DR-318 · A corpus budget of 500,000 words; the first hour's words are no ceiling · 2026-12-16 · active
+### DR-318 · A corpus budget of 500,000 words; the first hour's words are no ceiling · 2026-12-16 · held
 
 "I'm not sure the ratchet should prevent us from adding _first hour_ words -- if anything we should probably prune and decompose adventures that aren't working … I do think a global budget of half a million words is reasonable for now". Sentence quality stays held. (How a table's prose is counted is BIBLE §9.7, open)
-Source: asks/2026-12-16-word-budget.md. Supersedes: DR-017. Capability: V-language/authored-patterns.feature. Rows: OR-9211.
+Source: asks/2026-12-16-word-budget.md. Suspended by: DR-551. Supersedes: DR-017. Capability: V-language/authored-patterns.feature. Rows: OR-9211.
 
 ### DR-322 · A character begins embedded in a world · 2026-12-17 · held
 
@@ -3985,6 +3985,23 @@ Trade-off: a line beside the row in the one case where a commitment changes, and
 
 Source: asks/2026-12-29-one-act-known-by-all.md. Adds to: DR-544. Capability: I-play/notes.feature. Rows: OR-12477,
 OR-13500, OR-13501, OR-13503.
+
+### DR-550 · Who somebody is opens what they may say, at either end of a word; and a role is something to live up to · 2026-12-29 · active
+
+"Skills should be a source of conversation options; but equally so should heroic attributes … eg you should be able to say 'Why yes, my dear, I do give a damn [high verve]' or alternatively 'Hmmm, why is that you think? [low cunning]'"; and "quest lines and perks for 'living up' to your role (ie 'champion') and temperament (ie 'idealist')". The review is doc/design/2026-12-29-who-you-are.md. The lead's calls, each of which can be taken back:
+
+- **All twenty-six matter, at both ends.** High is 5 or 6, low 1 or 2, a quarter of all heroes each; the middle opens nothing. For the six words that stand for an ability score, the score is the word (OR-13532).
+- **A word is a licence, a skill a trial.** A line a word opens is never rolled for. It has its word at its end, in brackets, quietly and in no colour; at most one of a page's four rows is one; one not held is not shown (DR-523).
+- **It leads somewhere of its own,** or it is not written. A companion's is said by them.
+- **How true a hero has been to their role is one measure,** raised by the deeds that role esteems already (bonds.kyr), and never lowered. It brings a word from somebody who saw, then a perk, then an errand that presses on what the role is. A temperament is one question put three times in a life, and marked neither right nor wrong. (Trade-off: sixteen errands and four longer lines are much to write; one of each is made well first.)
+- **The making of a character tells it,** and asks for one lean, by a memory and not by sliders.
+
+Source: asks/2026-12-29-who-you-are-opens-words.md. Adds to: DR-394, DR-523. Capability: I-play/talk-checks.feature, III-simulation/temperament.feature. Rows: OR-7330, OR-13532, OR-13533, OR-13534, OR-13535, OR-13538.
+
+### DR-551 · The count of all the words is suspended; a sentence's length and sound are held as before · 2026-12-29 · active
+
+"You can suspend the global word count for now I think. We need to prep to enter Gamma. We should still retain a sentence word count limit and all phonaesthetic/mellifluousness ratchets ofc". The corpus's words (corpus.read) and the world gate's words and texts are counted and reported, and hold nothing. Every ratchet of a sentence stays as it was: its length, its sound, empty words, repetition, labels, the first hour's. What is written must still be met by a life (DR-395).
+Source: asks/2026-12-29-who-you-are-opens-words.md. Supersedes, while it stands: DR-318. Capability: V-language/authored-patterns.feature. Rows: OR-10360, OR-9211.
 
 ## Done
 

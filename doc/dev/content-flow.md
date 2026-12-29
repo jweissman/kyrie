@@ -79,8 +79,7 @@ Five pieces for each entry (DR-022; the rules line's brief of 14 November):
 - **May rise:** `item-pipeline.*`, `spell-pipeline.*`, `creature-pipeline.*`, and the night's `met.*` counts of foes,
   things, sites and spells. Every landing writes the gains (`bun scripts/ratchets.ts update`).
 - **Must not rise,** though content pushes them up: `book-repetition.*`, `book-links.*`, `book-sources.untraced`,
-  `empty-words.*`, `corpus.read`, `quantity.words`, `sheet-census.hidden`. Write terse entries, and make room for new
-  words in `.kyr`, `.kyrt`, `.scene` and `.persona` files.
+  `empty-words.*`, `sheet-census.hidden`. Write terse entries. The count of all the words is suspended (DR-551).
 
 ## 6. Traps
 

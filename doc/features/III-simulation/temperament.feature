@@ -203,3 +203,40 @@ Feature: Temperament in how a person acts and speaks, never in what an act means
     Test: are said by no word that their manner belies
     Status: closed (28 Dec, untils-1229): PersonWords.said reads the manner; the drawn grades stand as they were
     When: M22-beta, Game
+
+  @OR-13532 @P2 @defect
+  Scenario: A hero's brawn, agility, verve, acuity, gravity and presence are what their ability scores say
+    Wanted: Six of a hero's words stand for an ability score: the page and the perks read the score
+      (QualityWords.faculty, TraitPerks.value), and the world holds the draw, made apart from it (PersonaFacts), so that
+      a warrior of strength 17 can be held as brawn 1; a word of praise is made easier by the draw and not by the
+      presence the page tells of | the review of 29 December (doc/design/2026-12-29-who-you-are.md)
+    How: PersonaFacts sets the six from the scores, as it sets wealth and sway from the company's
+    Status: open (29 Dec)
+    When: M22-beta, Game
+
+  @OR-13534 @P2 @requirement
+  Scenario: A hero is known for living up to their role, and an errand comes to them for it
+    Wanted: "create quest lines and perks for 'living up' to your role (ie 'champion')". One measure of how true a hero
+      has been, raised by the deeds their own role esteems (bonds.kyr), never lowered: at the first, somebody who saw says
+      the role aloud; at three, a perk of the role's among the next level's; at five, an errand that presses on what the
+      role is; after it, its people know the hero for one | the owner, 29 December; DR-550
+    How: the champion's first, whole; then the others, a role at a time
+    Status: open (29 Dec)
+    When: M22-gamma, Game
+
+  @OR-13535 @P3 @direction
+  Scenario: A temperament is one question, put to a hero three times in a life
+    Wanted: "and temperament (ie 'idealist')". Four longer lines, one a temperament, crossing its roles: an idealist is
+      asked if the cause is worth the person, a guardian who is let in, an artisan if they would spoil it to finish it, a
+      rational if they would rather be right; harder each time, answered by what is done, marked neither right nor
+      wrong, and kept by the world | the owner, 29 December; DR-550
+    Status: open (29 Dec)
+    When: M22-gamma, World
+
+  @OR-13538 @P2 @requirement
+  Scenario: The making of a character says who they are at heart, and asks for one lean
+    Wanted: The words, the temperament and the role are drawn while a character is made, and no step says so. Told in a
+      line where the figure is seen whole; and one of three memories chosen, each raising a word to 5 and lowering
+      another to 2 | the owner, 29 December ("how those work and flow into player formation"); DR-550
+    Status: open (29 Dec)
+    When: M22-gamma, Game
