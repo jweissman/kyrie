@@ -246,3 +246,13 @@ Feature: Spells and rites with targets, needs, costs, durations and consequences
     Spec: test/srd-spell-structure.test.ts
     In: spell save difficulty
     Test: uses the spell tier and casting score at every caster level, including explicit bonuses
+
+  Scenario: Removing a mark and treating its victim are separate acts
+    Spec: test/spell-areas.test.ts
+    In: area dispelling
+    Test: leaves a trigger after targeted removal and checks the mark separately on an area cast
+
+  Scenario: One casting can heal a friend and burn the dead
+    Spec: test/divine-corrections.test.ts
+    In: positive energy
+    Test: shares one allowance across both sides before resistance and ignores constructs

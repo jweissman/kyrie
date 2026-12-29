@@ -16,6 +16,8 @@ const bodies: Readonly<Record<string, [string, number, string]>> = {
   spider: ['Spider', 2, 'climbing'], wolf: ['Wolf', 2, 'woodcraft'], eagle: ['Eagle', 1, 'flight and wayfinding'],
 };
 const variants: Readonly<Record<string, string[]>> = {
+  dispel_magic: ['area'], dispel_magic_divine: ['area'],
+  greater_dispel_magic: ['area'], greater_dispel_magic_divine: ['area'],
   polymorph: Object.keys(bodies),
   shadow_evocation: evocations,
   greater_shadow_evocation: [...evocations, 'fireball', 'chain_lightning', 'delayed_blast_fireball'],
@@ -61,7 +63,7 @@ export class SpellModes {
   }
   static copied(id: string) {
     const form = forms[id];
-    return form && !bodies[form.option] && !calls[form.option] ? form.option : undefined;
+    return form && form.option !== 'area' && !bodies[form.option] && !calls[form.option] ? form.option : undefined;
   }
   static base(id: string) { return forms[id]?.id; }
   static price(id = '') {
@@ -97,6 +99,13 @@ export class SpellModes {
     if (!mode || !Object.hasOwn(forms, id)) { return; }
     const base = AbilityIndex.find(all, mode.id);
     if (!base?.spell) { return; }
+    if (mode.option === 'area') {
+      const effect = base.effects[0];
+      if (effect?.kind !== 'remove' || !effect.dispel) { return; }
+      return { ...base, id, name: base.name + ' · Area', area: 'burst',
+        description: 'Check each magical area in a rank and up to one spell on each other creature there, strongest first.',
+        effects: [{ ...effect, target: 'enemies' }] };
+    }
     const body = bodies[mode.option];
     if (body) {
       const [name, min, gift] = body;

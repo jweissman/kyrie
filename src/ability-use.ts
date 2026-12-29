@@ -95,8 +95,11 @@ export class AbilityUse {
       ? `${context.spellCastId ?? context.turn}:${actor?.id ?? context.source?.id ?? 'source'}:${ability.id}:${context.events.length}`
       : undefined;
     context.resisting = ability.spell?.resistance ? new Map(Object.entries(checks ?? {})) : undefined;
-    if (actor && ability.spell?.zoneDuration && (!check || check.success)) {
-      context.areas?.place(ability, actor, context);
+    if (actor && context.resisting && Targeting.wounds(ability.effects)) {
+      for (const f of Targeting.candidates('ally', actor, context.fighters)) { context.resisting.set(f.id, true); }
+    }
+    if (actor && context.aim && (!check || check.success)) {
+      context.areas?.cast(ability, actor, context);
     }
     context.events.push({ type: 'action', turn: context.turn,
       command: { actor: actor?.id ?? Effects.sourceId(context), ability: ability.id, target: chosenId },

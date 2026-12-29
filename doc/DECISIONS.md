@@ -4272,6 +4272,12 @@ rules on the spells that use them. Source: asks/2026-12-28-srd-spell-review.md.
 Rebase the ongoing work on main and repeat the comparisons. Adds to DR-551.
 Source: asks/2026-12-29-srd-main.md.
 
+### DR-553 · Pursue shared SRD capabilities in order · 2026-12-29 · active
+
+Test the lifetime of a spell separately from the conditions it causes. Use the same audience
+rules for healing and harm. Continue with saves, object custody and movement. Adds to DR-552.
+Source: asks/2026-12-29-srd-capabilities.md.
+
 ## Done
 
 Met and closed; kept as one line each for the record.

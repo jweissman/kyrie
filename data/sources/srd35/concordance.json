@@ -1587,45 +1587,32 @@
    "target": "Kyr takes living foes and undead allies in encounter order within the caster level cap. There is no thirty-foot spacing check."
   },
   "cure": {
-   "save": "harmless: Kyr's cure mends the living alone, whom the SRD's save does not touch; the save is an undead's against its harm, omitted (srd-proving-cases.md, case 16)",
-   "dc": "harmless: none is made by the living (srd-proving-cases.md, case 16)"
+   "attack": "The healing touch is automatic. A hostile touch against undead rolls to hit."
   },
   "cure_moderate": {
-   "save": "harmless: Kyr's cure mends the living alone, whom the SRD's save does not touch; the save is an undead's against its harm, omitted (srd-proving-cases.md, case 16)",
-   "dc": "harmless: none is made by the living (srd-proving-cases.md, case 16)"
+   "attack": "The healing touch is automatic. A hostile touch against undead rolls to hit."
   },
   "cure_serious": {
-   "save": "harmless: Kyr's cure mends the living alone, whom the SRD's save does not touch; the save is an undead's against its harm, omitted (srd-proving-cases.md, case 16)",
-   "dc": "harmless: none is made by the living (srd-proving-cases.md, case 16)"
+   "attack": "The healing touch is automatic. A hostile touch against undead rolls to hit."
   },
   "cure_critical": {
-   "save": "harmless: Kyr's cure mends the living alone, whom the SRD's save does not touch; the save is an undead's against its harm, omitted (srd-proving-cases.md, case 16)",
-   "dc": "harmless: none is made by the living (srd-proving-cases.md, case 16)"
+   "attack": "The healing touch is automatic. A hostile touch against undead rolls to hit."
   },
   "cure_light_mass": {
-   "target": "the SRD's one creature per caster level within close range; Kyr heals every ally in the encounter without a range or count limit",
-   "save": "harmless: Kyr heals willing allies; undead-specific harm and its save are omitted",
-   "dc": "harmless: none is made by willing allies"
+   "target": "One shared caster-level limit in encounter order across ranks."
   },
   "cure_moderate_mass": {
-   "target": "the SRD's one creature per caster level; Kyr heals every ally in the encounter without a range or count limit",
-   "save": "Willing allies accept the cure. Damage to undead is omitted.",
-   "dc": "Willing allies make no save."
+   "target": "One shared caster-level limit in encounter order across ranks."
   },
   "cure_serious_mass": {
-   "target": "the SRD's one creature per caster level; Kyr heals every ally in the encounter without a range or count limit",
-   "save": "Willing allies accept the cure. Damage to undead is omitted.",
-   "dc": "Willing allies make no save."
+   "target": "One shared caster-level limit in encounter order across ranks."
   },
   "cure_critical_mass": {
-   "target": "the SRD's one creature per caster level; Kyr heals every ally in the encounter without a range or count limit",
-   "save": "Willing allies accept the cure. Damage to undead is omitted.",
-   "dc": "Willing allies make no save."
+   "target": "One shared caster-level limit in encounter order across ranks."
   },
   "mass_heal": {
-   "target": "the SRD's one or more creatures within close range; Kyr heals every ally in the encounter",
-   "save": "harmless: Kyr applies the cure to willing company members; undead-specific harm is omitted",
-   "dc": "harmless: none is made by willing allies"
+   "target": "All eligible creatures across ranks.",
+   "save": "The living accept healing. Undead save against the harmful branch as for Harm."
   },
   "bless": {
    "target": "the whole company, the caster among them: Kyr's field has no distances (srd-proving-cases.md, case 17)"
@@ -1721,8 +1708,8 @@
    "dc": "the SRD's and half the casting level, a Westernesse save adding the saver's whole level (srd-proving-cases.md, case 7)"
   },
   "heal": {
-   "save": "Harmless cure on a willing ally. Offensive use against undead is omitted.",
-   "dc": "A willing ally makes no save."
+   "attack": "The healing touch is automatic. A hostile touch against undead rolls to hit.",
+   "save": "The living accept healing. Undead save against the harmful branch as for Harm."
   }
  },
  "lists": {

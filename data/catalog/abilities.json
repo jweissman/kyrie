@@ -612,12 +612,12 @@
     "mages_disjunction": {
       "name": "Mage's Disjunction",
       "kind": "spell",
-      "description": "End all dispellable conditions in a burst, including your allies’ spells. Mundane conditions remain.",
+      "description": "End magical areas in one rank and dispellable conditions there, including your allies’ spells.",
       "effects": [{"kind": "remove", "target": "enemies", "pattern": ".*", "status": "", "dispel": "all"}],
       "cost": 1,
       "spell": {"tradition": "arcane", "level": 9, "school": "abjuration"},
       "area": "burst",
-      "source": {"kyr": true, "srd35": "spell:mages-disjunction", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "The burst spares the caster. Magic items, artifacts, independent areas and summoned bodies remain intact."}
+      "source": {"kyr": true, "srd35": "spell:mages-disjunction", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "The burst spares the caster. Magic items, artifacts and summoned bodies remain intact. Ending a mark prevents new triggers."}
     },
     "fire_shield": {
       "name": "Fire Shield",
@@ -905,7 +905,7 @@
       "effects": [{"kind": "remove", "target": "creature", "status": "", "pattern": ".*", "dispel": "greater"}],
       "cost": 1,
       "spell": {"tradition": "arcane", "level": 6, "school": "abjuration"},
-      "source": {"kyr": true, "fidelity": "adapted", "srd35": "spell:dispel-magic-greater", "conversion": "srd35-westernesse-v1", "notes": "The targeted check has the higher cap. Area dispelling, counterspells and removal of curses remain separate."}
+      "source": {"kyr": true, "fidelity": "adapted", "srd35": "spell:dispel-magic-greater", "conversion": "srd35-westernesse-v1", "notes": "The targeted check has the higher cap. The area option checks each magical area and up to one spell per creature. Counterspells and curses remain separate."}
     },
     "bears_endurance": {
       "name": "Bear’s Endurance",
@@ -2647,14 +2647,15 @@
     "heal": {
       "name": "Heal Ally",
       "kind": "spell",
-      "description": "Restore ten hit points per caster level, up to 150, and clear afflictions from one ally.",
+      "description": "Restore ten hit points per caster level, up to 150, and clear afflictions from one ally. Touch an undead foe to harm it instead. Will halves harm.",
       "effects": [
-        {"kind": "heal", "amount": {"kind": "deem", "expression": "min(150, 10 * #castingLevel)"}, "target": "ally"},
-        {"kind": "remove", "status": "", "pattern": "blinded|color_blinded|confused|dazed|dazzled|deafened|disease|diseased|exhausted|fatigue|fatigued|feebleminded|broken_mind|fevered|insane|nauseated|numbed|venom_weak|venom_sick|poison|sickened|stun|stunned", "target": "ally"}
+        {"kind": "heal", "amount": {"kind": "deem", "expression": "min(150, 10 * #castingLevel)"}, "target": "ally", "targetTrait": "living"},
+        {"kind": "remove", "status": "", "pattern": "blinded|color_blinded|confused|dazed|dazzled|deafened|disease|diseased|exhausted|fatigue|fatigued|feebleminded|broken_mind|fevered|insane|nauseated|numbed|venom_weak|venom_sick|poison|sickened|stun|stunned", "target": "ally", "targetTrait": "living"},
+        {"kind": "damage", "target": "enemy", "targetTrait": "undead", "amount": {"kind": "deem", "expression": "min(150, 10 * #castingLevel)"}, "damageType": "radiant", "triggers": false, "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "16 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}, "success": "half", "leaveOne": true}, "touch": "melee"}
       ],
       "cost": 1,
-      "spell": {"tradition": "divine", "level": 6, "domain": "life", "school": "conjuration"},
-      "source": {"orsino": "divineSpell:heal", "fidelity": "adapted", "srd35": "spell:heal", "conversion": "srd35-westernesse-v1", "notes": "Uses the Clr slot and the SRD school. See the concordance for differences in resolution."}
+      "spell": {"resistance": true, "tradition": "divine", "level": 6, "domain": "life", "school": "conjuration"},
+      "source": {"orsino": "divineSpell:heal", "fidelity": "adapted", "srd35": "spell:heal", "conversion": "srd35-westernesse-v1", "notes": "Living allies accept the spell. Undead enemies resist and save against radiant damage. A melee touch is required only against undead. On a successful save the last hit point is preserved."}
     },
     "shadow_form": {
       "name": "Shadow Form",
@@ -3529,16 +3530,19 @@
     "cure_minor": {
       "name": "Cure Minor Wounds",
       "kind": "spell",
-      "description": "Bind a scratch or a bruise: one point.",
-      "effect": "Heal 1 health to ally.",
+      "description": "Bind a scratch or a bruise: one point. Touch an undead foe to harm it instead. Will halves harm.",
+      "effects": [
+        {"kind": "heal", "amount": {"kind": "literal", "value": 1}, "target": "ally", "targetTrait": "living"},
+        {"kind": "damage", "target": "enemy", "targetTrait": "undead", "amount": {"kind": "literal", "value": 1}, "damageType": "radiant", "triggers": false, "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "10 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}, "success": "half"}, "touch": "melee"}
+      ],
       "cost": 1,
-      "spell": { "tradition": "divine", "level": 0, "domain": "life", "school": "conjuration" },
+      "spell": {"resistance": true, "tradition": "divine", "level": 0, "domain": "life", "school": "conjuration" },
       "source": {
         "orsino": "divineSpell:cure_minor",
         "srd35": "spell:cure-minor-wounds",
         "conversion": "srd35-westernesse-v1",
         "fidelity": "adapted",
-        "notes": "The SRD's Cure Minor Wounds (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28), case 51): a cantrip, one point on one ally, its school the SRD's conjuration beside its domain. Out of a fight it mends each member once between rests, as every healing cantrip (Tended). Omitted: the harm a cure does the undead (the SRD's touch and its Will save for half). Before, Orsino's 1d4."
+        "notes": "Living allies accept the spell. Undead enemies resist and save against radiant damage. A melee touch is required only against undead. Each recipient can be tended once between rests."
       }
     },
     "dispel_magic": {
@@ -3553,7 +3557,7 @@
         "srd35": "spell:dispel-magic",
         "conversion": "srd35-westernesse-v1",
         "fidelity": "adapted",
-        "notes": "The SRD's targeted Dispel Magic: one living creature; check each spell casting with 1d20 + caster level (maximum +10) against 11 + that spell's caster level, ending all conditions from that casting together. In the field, only company members can be targeted. Omitted: area dispel, counterspell and magic-item suppression."
+        "notes": "The SRD's targeted Dispel Magic: one living creature; check each spell casting with 1d20 + caster level (maximum +10) against 11 + that spell's caster level, ending all conditions from that casting together. In the field, only company members can be targeted. The area option checks each magical area and up to one spell per creature. Counterspells and item suppression are omitted."
       }
     },
     "bulls_strength": {
@@ -4165,46 +4169,55 @@
     "cure": {
       "name": "Cure Light Wounds",
       "kind": "spell",
-      "description": "Bind light wounds: 1d8, and a point for every level you have, to five.",
-      "effect": "Heal (1d8 + cappedLevel(5)) health to ally.",
+      "description": "Bind light wounds: 1d8, and a point for every level you have, to five. Touch an undead foe to harm it instead. Will halves harm.",
+      "effects": [
+        {"kind": "heal", "amount": {"kind": "deem", "expression": "1d8 + cappedLevel(5)"}, "target": "ally", "targetTrait": "living"},
+        {"kind": "damage", "target": "enemy", "targetTrait": "undead", "amount": {"kind": "deem", "expression": "1d8 + cappedLevel(5)"}, "damageType": "radiant", "triggers": false, "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "11 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}, "success": "half"}, "touch": "melee"}
+      ],
       "cost": 1,
-      "spell": { "tradition": "divine", "level": 1, "domain": "life", "school": "conjuration" },
+      "spell": {"resistance": true, "tradition": "divine", "level": 1, "domain": "life", "school": "conjuration" },
       "source": {
         "orsino": "divineSpell:cure",
         "srd35": "spell:cure-light-wounds",
         "conversion": "srd35-westernesse-v1",
         "fidelity": "adapted",
-        "notes": "The SRD's Cure Light Wounds (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28), case 16): 1d8 and a point a casting level, to 5 (by #castingLevel), on one ally; its school the SRD's conjuration, beside its domain. Omitted: the harm a cure does the undead (the SRD's touch and its Will save for half), and spell resistance. Before, Orsino's 1d8, the same at every level."
+        "notes": "Living allies accept the spell. Undead enemies resist and save against radiant damage. A melee touch is required only against undead."
       }
     },
     "cure_moderate": {
       "name": "Cure Moderate Wounds",
       "kind": "spell",
-      "description": "Bind moderate wounds: 2d8, and a point for every level you have, to ten.",
-      "effect": "Heal (2d8 + cappedLevel(10)) health to ally.",
+      "description": "Bind moderate wounds: 2d8, and a point for every level you have, to ten. Touch an undead foe to harm it instead. Will halves harm.",
+      "effects": [
+        {"kind": "heal", "amount": {"kind": "deem", "expression": "2d8 + cappedLevel(10)"}, "target": "ally", "targetTrait": "living"},
+        {"kind": "damage", "target": "enemy", "targetTrait": "undead", "amount": {"kind": "deem", "expression": "2d8 + cappedLevel(10)"}, "damageType": "radiant", "triggers": false, "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "12 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}, "success": "half"}, "touch": "melee"}
+      ],
       "cost": 1,
-      "spell": { "tradition": "divine", "level": 2, "domain": "life", "school": "conjuration" },
+      "spell": {"resistance": true, "tradition": "divine", "level": 2, "domain": "life", "school": "conjuration" },
       "source": {
         "orsino": "divineSpell:cure_moderate",
         "srd35": "spell:cure-moderate-wounds",
         "conversion": "srd35-westernesse-v1",
         "fidelity": "adapted",
-        "notes": "The SRD's Cure Moderate Wounds (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28), case 16): second level, 2d8 and a point a casting level, to 10 (by #castingLevel), on one ally; its school the SRD's conjuration, beside its domain. Omitted: the harm a cure does the undead (the SRD's touch and its Will save for half), and spell resistance. Before, Orsino's third level and 2d8, the same at every level."
+        "notes": "Living allies accept the spell. Undead enemies resist and save against radiant damage. A melee touch is required only against undead."
       }
     },
     "cure_serious": {
       "name": "Cure Serious Wounds",
       "kind": "spell",
-      "description": "Bind serious wounds: 3d8, and a point for every level you have, to fifteen.",
-      "effect": "Heal (3d8 + cappedLevel(15)) health to ally.",
+      "description": "Bind serious wounds: 3d8, and a point for every level you have, to fifteen. Touch an undead foe to harm it instead. Will halves harm.",
+      "effects": [
+        {"kind": "heal", "amount": {"kind": "deem", "expression": "3d8 + cappedLevel(15)"}, "target": "ally", "targetTrait": "living"},
+        {"kind": "damage", "target": "enemy", "targetTrait": "undead", "amount": {"kind": "deem", "expression": "3d8 + cappedLevel(15)"}, "damageType": "radiant", "triggers": false, "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "13 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}, "success": "half"}, "touch": "melee"}
+      ],
       "cost": 1,
-      "spell": { "tradition": "divine", "level": 3, "domain": "life", "school": "conjuration" },
+      "spell": {"resistance": true, "tradition": "divine", "level": 3, "domain": "life", "school": "conjuration" },
       "source": {
         "orsino": "divineSpell:cure_serious",
         "srd35": "spell:cure-serious-wounds",
         "conversion": "srd35-westernesse-v1",
         "fidelity": "adapted",
-        "notes": "The SRD's Cure Serious Wounds (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28), case 16): third level, 3d8 and a point a casting level, to 15 (by #castingLevel), on one ally; its school the SRD's conjuration, beside its domain. Omitted: the harm a cure does the undead (the SRD's touch and its Will save for half), and spell resistance. Before, Orsino's fourth level and 3d8, the same at every level."
+        "notes": "Living allies accept the spell. Undead enemies resist and save against radiant damage. A melee touch is required only against undead."
       }
     },
     "inflict_minor_wounds": {
@@ -4327,57 +4340,72 @@
     "cure_critical": {
       "name": "Cure Critical Wounds",
       "kind": "spell",
-      "description": "Bind critical wounds: 4d8, and a point for every level you have, to twenty.",
-      "effect": "Heal (4d8 + cappedLevel(20)) health to ally.",
+      "description": "Bind critical wounds: 4d8, and a point for every level you have, to twenty. Touch an undead foe to harm it instead. Will halves harm.",
+      "effects": [
+        {"kind": "heal", "amount": {"kind": "deem", "expression": "4d8 + cappedLevel(20)"}, "target": "ally", "targetTrait": "living"},
+        {"kind": "damage", "target": "enemy", "targetTrait": "undead", "amount": {"kind": "deem", "expression": "4d8 + cappedLevel(20)"}, "damageType": "radiant", "triggers": false, "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "14 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}, "success": "half"}, "touch": "melee"}
+      ],
       "cost": 1,
-      "spell": { "tradition": "divine", "level": 4, "domain": "life", "school": "conjuration" },
+      "spell": {"resistance": true, "tradition": "divine", "level": 4, "domain": "life", "school": "conjuration" },
       "source": {
         "orsino": "divineSpell:cure_critical",
         "srd35": "spell:cure-critical-wounds",
         "conversion": "srd35-westernesse-v1",
         "fidelity": "adapted",
-        "notes": "The SRD's Cure Critical Wounds (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28), case 16): fourth level, 4d8 and a point a casting level, to 20 (by #castingLevel), on one ally; its school the SRD's conjuration, beside its domain. Omitted: the harm a cure does the undead (the SRD's touch and its Will save for half), and spell resistance. Before, Orsino's sixth level and 4d8, the same at every level."
+        "notes": "Living allies accept the spell. Undead enemies resist and save against radiant damage. A melee touch is required only against undead."
       }
     },
     "cure_light_mass": {
       "name": "Cure Light Wounds, Mass",
       "kind": "spell",
-      "description": "Bind light wounds throughout the company: 1d8 and a point for every caster level, to twenty-five, on each ally.",
-      "effects": [{ "kind": "heal", "amount": { "kind": "deem", "expression": "1d8 + min(25, #castingLevel)" }, "target": "allies" }],
+      "description": "Mend living allies and harm undead foes for 1d8 plus one per level (up to +25). One creature per level in encounter order. Will halves harm.",
+      "effects": [
+        {"kind": "heal", "amount": {"kind": "deem", "expression": "1d8 + min(25, #castingLevel)"}, "target": "allies", "targetTrait": "living"},
+        {"kind": "damage", "target": "enemies", "targetTrait": "undead", "amount": {"kind": "deem", "expression": "1d8 + min(25, #castingLevel)"}, "damageType": "radiant", "triggers": false, "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "15 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}, "success": "half"}}
+      ],
       "cost": 1,
-      "spell": { "tradition": "divine", "level": 5, "domain": "life", "school": "conjuration" },
+      "spell": {"resistance": true, "tradition": "divine", "level": 5, "domain": "life", "school": "conjuration" },
       "source": { "kyr": true, "srd35": "spell:cure-light-wounds-mass", "conversion": "srd35-westernesse-v1", "fidelity": "adapted",
-        "notes": "The SRD's mass cure: 1d8 plus caster level to +25 for each target. Kyr rolls separately for every ally in the encounter, without the SRD's range or one-creature-per-level cap. Harmless saves, spell resistance waiver, and undead-specific harm are omitted; non-Cleric lists use Kyr's divine tradition." }
+        "notes": "Living allies accept the spell. Undead enemies resist and save against radiant damage. One shared count across ranks." }
     },
     "cure_moderate_mass": {
       "name": "Cure Moderate Wounds, Mass",
       "kind": "spell",
-      "description": "Bind moderate wounds throughout the company: 2d8 and a point for every caster level, to thirty, on each ally.",
-      "effects": [{ "kind": "heal", "amount": { "kind": "deem", "expression": "2d8 + min(30, #castingLevel)" }, "target": "allies" }],
+      "description": "Mend living allies and harm undead foes for 2d8 plus one per level (up to +30). One creature per level in encounter order. Will halves harm.",
+      "effects": [
+        {"kind": "heal", "amount": {"kind": "deem", "expression": "2d8 + min(30, #castingLevel)"}, "target": "allies", "targetTrait": "living"},
+        {"kind": "damage", "target": "enemies", "targetTrait": "undead", "amount": {"kind": "deem", "expression": "2d8 + min(30, #castingLevel)"}, "damageType": "radiant", "triggers": false, "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "16 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}, "success": "half"}}
+      ],
       "cost": 1,
-      "spell": { "tradition": "divine", "level": 6, "domain": "life", "school": "conjuration" },
+      "spell": {"resistance": true, "tradition": "divine", "level": 6, "domain": "life", "school": "conjuration" },
       "source": { "kyr": true, "srd35": "spell:cure-moderate-wounds-mass", "conversion": "srd35-westernesse-v1", "fidelity": "adapted",
-        "notes": "The SRD's mass cure: 2d8 plus caster level to +30 for each target. The extracted row omits its target and duration headers; Kyr treats it as the mass-cure family, rolling separately for every ally in the encounter without range or a target cap. Harmless saves, spell resistance waiver, and undead-specific harm are omitted; non-Cleric lists use Kyr's divine tradition." }
+        "notes": "Living allies accept the spell. Undead enemies resist and save against radiant damage. One shared count across ranks." }
     },
     "cure_serious_mass": {
       "name": "Cure Serious Wounds, Mass",
       "kind": "spell",
-      "description": "Bind serious wounds throughout the company: 3d8 and a point for every caster level, to thirty-five, on each ally.",
-      "effects": [{ "kind": "heal", "amount": { "kind": "deem", "expression": "3d8 + min(35, #castingLevel)" }, "target": "allies" }],
+      "description": "Mend living allies and harm undead foes for 3d8 plus one per level (up to +35). One creature per level in encounter order. Will halves harm.",
+      "effects": [
+        {"kind": "heal", "amount": {"kind": "deem", "expression": "3d8 + min(35, #castingLevel)"}, "target": "allies", "targetTrait": "living"},
+        {"kind": "damage", "target": "enemies", "targetTrait": "undead", "amount": {"kind": "deem", "expression": "3d8 + min(35, #castingLevel)"}, "damageType": "radiant", "triggers": false, "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "17 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}, "success": "half"}}
+      ],
       "cost": 1,
-      "spell": { "tradition": "divine", "level": 7, "domain": "life", "school": "conjuration" },
+      "spell": {"resistance": true, "tradition": "divine", "level": 7, "domain": "life", "school": "conjuration" },
       "source": { "kyr": true, "srd35": "spell:cure-serious-wounds-mass", "conversion": "srd35-westernesse-v1", "fidelity": "adapted",
-        "notes": "The SRD's mass cure: 3d8 plus caster level to +35 for each target. The extracted row omits its target and duration headers; Kyr treats it as the mass-cure family, rolling separately for every ally in the encounter without range or a target cap. Harmless saves, spell resistance waiver, and undead-specific harm are omitted; non-Cleric lists use Kyr's divine tradition." }
+        "notes": "Living allies accept the spell. Undead enemies resist and save against radiant damage. One shared count across ranks." }
     },
     "cure_critical_mass": {
       "name": "Cure Critical Wounds, Mass",
       "kind": "spell",
-      "description": "Bind critical wounds throughout the company: 4d8 and a point for every caster level, to forty, on each ally.",
-      "effects": [{ "kind": "heal", "amount": { "kind": "deem", "expression": "4d8 + min(40, #castingLevel)" }, "target": "allies" }],
+      "description": "Mend living allies and harm undead foes for 4d8 plus one per level (up to +40). One creature per level in encounter order. Will halves harm.",
+      "effects": [
+        {"kind": "heal", "amount": {"kind": "deem", "expression": "4d8 + min(40, #castingLevel)"}, "target": "allies", "targetTrait": "living"},
+        {"kind": "damage", "target": "enemies", "targetTrait": "undead", "amount": {"kind": "deem", "expression": "4d8 + min(40, #castingLevel)"}, "damageType": "radiant", "triggers": false, "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "18 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}, "success": "half"}}
+      ],
       "cost": 1,
-      "spell": { "tradition": "divine", "level": 8, "domain": "life", "school": "conjuration" },
+      "spell": {"resistance": true, "tradition": "divine", "level": 8, "domain": "life", "school": "conjuration" },
       "source": { "kyr": true, "srd35": "spell:cure-critical-wounds-mass", "conversion": "srd35-westernesse-v1", "fidelity": "adapted",
-        "notes": "The SRD's mass cure: 4d8 plus caster level to +40 for each target. The extracted row omits its target and duration headers; Kyr treats it as the mass-cure family, rolling separately for every ally in the encounter without range or a target cap. Harmless saves, spell resistance waiver, and undead-specific harm are omitted; non-Cleric lists use Kyr's divine tradition." }
+        "notes": "Living allies accept the spell. Undead enemies resist and save against radiant damage. One shared count across ranks." }
     },
     "divine_favor": {
       "name": "Divine Favor",
@@ -5967,14 +5995,15 @@
     "mass_heal": {
       "name": "Mass Heal",
       "kind": "spell",
-      "description": "Restore each ally by ten points per caster level, to 250, and clear the afflictions a Heal can end.",
+      "description": "Heal living allies and cleanse their ailments. Harm undead foes for the same amount. Ten points per level, up to 250. Will halves harm.",
       "effects": [
-        {"kind": "heal", "amount": {"kind": "deem", "expression": "min(250, 10 * #castingLevel)"}, "target": "allies"},
-        {"kind": "remove", "status": "", "pattern": "blinded|color_blinded|confused|dazed|dazzled|deafened|disease|diseased|exhausted|fatigue|fatigued|feebleminded|broken_mind|fevered|insane|nauseated|numbed|venom_weak|venom_sick|poison|sickened|stun|stunned", "target": "allies"}
+        {"kind": "heal", "amount": {"kind": "deem", "expression": "min(250, 10 * #castingLevel)"}, "target": "allies", "targetTrait": "living"},
+        {"kind": "remove", "status": "", "pattern": "blinded|color_blinded|confused|dazed|dazzled|deafened|disease|diseased|exhausted|fatigue|fatigued|feebleminded|broken_mind|fevered|insane|nauseated|numbed|venom_weak|venom_sick|poison|sickened|stun|stunned", "target": "allies", "targetTrait": "living"},
+        {"kind": "damage", "target": "enemies", "targetTrait": "undead", "amount": {"kind": "deem", "expression": "min(250, 10 * #castingLevel)"}, "damageType": "radiant", "triggers": false, "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "19 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}, "success": "half", "leaveOne": true}}
       ],
       "cost": 1,
-      "spell": {"tradition": "divine", "level": 9, "school": "conjuration", "domain": "life"},
-      "source": {"orsino": "divineSpell:mass_heal", "srd35": "spell:heal-mass", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "The SRD's ninth-level Heal, Mass: ten hit points per caster level to 250, and Heal's removals for each target. Kyr rolls the heal independently for every ally in the encounter, without the SRD's close range or target-count limit. Only represented afflictions are removed; ability damage is limited to represented illnesses and venoms; undead harm and the willing target's spell-resistance waiver are omitted. The extracted spell row has no heal field, so the source text's 10-per-level formula is retained here."}
+      "spell": {"resistance": true, "tradition": "divine", "level": 9, "school": "conjuration", "domain": "life"},
+      "source": {"orsino": "divineSpell:mass_heal", "srd35": "spell:heal-mass", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Living allies accept the spell. Undead enemies resist and save against radiant damage. No spacing check. On a successful save the last hit point is preserved."}
     },
     "meteor_swarm": {
       "name": "Meteor Swarm",
