@@ -42,8 +42,8 @@ export class FightBegun {
   // are: "Two pixies" of the place's page are Pimpernel and Rushlight in every line after it (DR-587).
   private static introduced(campaign: CampaignView, foe: (id: string) => boolean): string[] {
     const members = (campaign.live ?? []).filter(a => foe(a.id)).flatMap(a => a.members);
-    const names = campaign.readout?.creatures.filter(c => members.includes(c.id) && !/^(the|an?) /i.test(c.name ?? '')
-      && ProperNames.borne(campaign.catalog, c.raceId)).map(c => c.name!) ?? [];
+    const names = campaign.readout?.creatures.filter(c => members.includes(c.id)
+      && ProperNames.own(campaign.catalog, c)).map(c => c.name!) ?? [];
     return names.length > 1 ? [`They call to each other: ${Words.listed(names)}.`]
       : names.length ? [`It gives you its name: ${names[0]!}.`] : [];
   }

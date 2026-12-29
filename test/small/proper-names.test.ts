@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { Runner } from '../../src/cli/runner';
+import type { Person } from 'kyr-lang';
+import { Cast } from '../../src/campaign/cast';
 import { BandNames } from '../../src/narrative/band-names';
 import { Bestiary } from '../../src/ports/bestiary';
 import { Content } from '../../src/content';
@@ -46,6 +48,14 @@ describe('whoever would have a name', () => {
     const [one, two] = campaign.readout.inhabitants.t__band!.map(id => BandNames.of(campaign).get(id)!);
     expect(page.scene.lines).toContain(`They call to each other: ${one} and ${two}.`);
     expect(page.scene.lines.join(' ')).not.toMatch(/pixie \d/i);
+  });
+  it('has it alone too, where a place drew one called by no more than its kind, and never over what an author wrote', () => {
+    const person = (name: string) => ({ id: 'den', name, role: name, actions: [] }) as unknown as Person;
+    const called = (name: string, drawn: Record<string, unknown>) =>
+      Cast.group(ItemCatalog.canon, person(name), drawn).map(m => m.context.name);
+    expect(called('the drake', { raceId: 'drake' })).toEqual([ProperNames.ofBand(ItemCatalog.canon, 'drake', 'den', 0)]);
+    expect(called('the drake of the high tarn', { raceId: 'drake' })).toEqual(['the drake of the high tarn']);
+    expect(called('the bear', { raceId: 'bear' })).toEqual(['the bear']);
   });
   it('is no wild beast: a pack is told by its kind, and numbered', async () => {
     expect(await Den.of('wolf', 2, 'two wolves')).toEqual({ own: ['Wolf 1', 'Wolf 2'], told: ['the wolf', 'the wolf'] });

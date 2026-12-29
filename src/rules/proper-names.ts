@@ -23,6 +23,16 @@ export class ProperNames {
     const { variantOf, type } = catalog.creature(id);
     return [id, variantOf, type].find(k => k !== undefined && Object.hasOwn(this.groups(), k));
   }
+  // Whether a creature is called by a name of its own: one from its kind's list, and not by what its band is called.
+  static own(catalog: ItemCatalog, { name, raceId }: { name?: string; raceId?: string }): boolean {
+    return !!name && !!raceId && this.borne(catalog, raceId)
+      && !!this.groups()[this.group(catalog, raceId) ?? 'beast']?.includes(name);
+  }
+  // Whether a name says no more of one than its kind: "the drake", "a drake".
+  static unnamed(catalog: ItemCatalog, id: string, name: string | undefined): boolean {
+    const kind = catalog.creature(id).name.toLowerCase();
+    return ['the', 'a', 'an'].some(article => name?.toLowerCase() === `${article} ${kind}`);
+  }
   // The names of a band, no two alike while there are names: from a place in the list that is the band's own.
   static ofBand(catalog: ItemCatalog, id: string, band: string, i: number): string {
     const names = this.groups()[this.group(catalog, id) ?? 'beast']!;
