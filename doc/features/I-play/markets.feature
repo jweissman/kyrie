@@ -142,7 +142,7 @@ Feature: Markets and prices
 
   @OR-12210 @P2
   Scenario: A find worth coin, brought home, is led to whoever buys it, though no debt asks for the coin
-    Spec: test/small/home-with-a-find.test.ts
+    Spec: test/home-with-a-find.test.ts
     In: a company home with a find worth coin
     Test: is led to its buyer before it leaves the town, by what the thing is and what it brings, and in green
     Status: closed (26 Dec, savings-1226: kite's warrior had carried an aquamarine worth 125 past its buyer four times,
@@ -157,7 +157,7 @@ Feature: Markets and prices
     Wanted: "To Aiden's house" became "To sell the cantor's token" in the Spectrum and on a phone, where the row is too
       narrow for both, and a reader told to take the bell to Aiden hunted four presses for the house, the gold on the row
       | careful-reader-v3-13, P116 to P121, 27 December
-    Spec: test/small/home-with-a-find.test.ts
+    Spec: test/home-with-a-find.test.ts
     In: a company home with a find worth coin
     Test: keeps the place's name where the row is too narrow for both, and says the sale beside it
     Status: closed (27 Dec, cold13-1227): the row is "To Aiden's house", and lit it says "To sell the cantor's token"; where
