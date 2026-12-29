@@ -43,6 +43,11 @@ describe('a light in its last minutes', () => {
     expect(golds(t)).toHaveLength(1);
     expect(golds(t)[0]).toMatch(/^Light a /);
     expect(t.glance.need?.join(' ')).toBe('The torch is in its last minutes: light the next before you go on.');
+    // In no last minutes while another burns beside it: a candle lit by a warrior beside his friend's torch, she was
+    // asked to light one too.
+    const { expedition } = t.screen, beside = { owner: 't__party_2', kind: 'candle' as const, left: 120 };
+    expect([[], [beside]].map(more => Kindling.failing({ expedition: { ...expedition,
+      alight: [...expedition.alight ?? [], ...more] } }))).toEqual([true, false]);
     await t.perform(t.gold[0]!.command!);
     expect(golds(t)).toEqual(['To the hall']);
   });
@@ -64,13 +69,6 @@ describe('a light in its last minutes', () => {
     expect(said).toHaveLength(2);
     expect(said.join(' ')).not.toContain('burns low');
     expect(t.screen.dark).toBeFalsy();
-  });
-  // A candle lit by a warrior beside his friend's torch, she was asked to light one too.
-  it('is in no last minutes while another burns beside it', async () => {
-    const { expedition } = (await spend(await inside(), 10)).screen, { alight = [] } = expedition;
-    expect(Kindling.failing({ expedition })).toBe(true);
-    const beside = { owner: 't__party_2', kind: 'candle' as const, left: 120 };
-    expect(Kindling.failing({ expedition: { ...expedition, alight: [...alight, beside] } })).toBe(false);
   });
   it('is left to go out where the gold goes out into the day', async () => {
     const t = await inside(cellar.replace('Company party', `Relation told(group).
