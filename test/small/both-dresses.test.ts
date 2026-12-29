@@ -4,6 +4,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import type { Entry, Frame } from '../../src/creation/protocol';
 import type { SheetPage } from '../../src/frame/sheet-menu';
 import { SheetMenu } from '../../src/frame/sheet-menu';
+import { Notebook } from '../../src/frame/notebook';
 import { CharacterSheet as SheetRowsOf } from '../../src/frame/character-sheet';
 import type { CombatScreen, CombatantRow, MemberRow, Screen } from '../../src/presentation/screen-types';
 import type { Choice } from '../../src/presentation/choice-list';
@@ -213,6 +214,16 @@ describe('what the engine tells, in both dresses', () => {
       dear: { painted: /choice-row shut[^>]*data-choice="plate"/, spectrum: /dear/ } };
     expect(Dresses.untold(DressVerdicts.priced.both, words, trade)).toEqual([]);
     for (const page of [trade.painted, trade.spectrum]) { expect(page).not.toContain('zweapon'); }
+  });
+  it('tells what the company asked after on both sheets, under a heading of its own', () => {
+    const { screen } = Dresses.frame({});
+    const frame = Dresses.frame({ screen: { ...screen, objectives: [], deadlines: [], knowledge: [], done: [],
+      surfaces: [], askedAfter: [{ id: 'dog', text: 'Go to the zdale.', told: 'Znan told you: Zdog.' }] } });
+    const app = Dresses.app({ frame }, SheetMenu.character(frame.screen, [], { member: 'averil', page: SheetMenu.aims },
+      Notebook.of(frame.screen))!);
+    for (const page of [createElement(SheetRows.View, { app }), createElement(ZxSides.Book, { app })]) {
+      expect(Dresses.drawn(page)).toMatch(/What you asked after[^]*Znan told you: Zdog\./i);
+    }
   });
   it('tells an act\'s figures and a development\'s changes on both sheets', () => {
     const act: Words = { name: 'zburn', kind: 'spell', level: 'first level', yet: 'zsand', dice: 'zdice', average: '2.5', cost: 'zcost',
