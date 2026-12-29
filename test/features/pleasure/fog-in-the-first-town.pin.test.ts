@@ -314,6 +314,8 @@ describe('Pleasure › A lead to the waterside', () => {
     // He puts his own question at the same press (OR-13434), and is answered first.
     s = await RunnerFind.act(r, s, /^(Ask Finnan|Finnan:) who would come along/);
     s = await RunnerFind.act(r, s, /^Say you are going up to the old stones/);
+    // And then who goes along (OR-7330), which is answered before anything else is asked of him.
+    s = await RunnerFind.act(r, s, /^Say you know no one here/);
     s = await RunnerFind.act(r, s, /^Ask Finnan where the girl with the eels comes from/);
     expect(text(s)).toMatch(/^'Brookfast,' says Finnan\. '\w+ keeps the boats there/);
     expect(knows('region__s1_ws_heard')).toBe(true);

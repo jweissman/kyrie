@@ -3,6 +3,7 @@ import { PlayTool } from '../../../src/cli/play-tool';
 import { Runner, type Said } from '../../../src/cli/runner';
 import { RunnerFight } from '../../../src/cli/runner-fight';
 import { ModuleWriter } from 'kyr-lang';
+import { AsMeant } from '../../support/as-meant';
 import { Glanced } from '../../support/glanced';
 import { GoldRounds } from '../../support/gold-rounds';
 
@@ -34,7 +35,7 @@ const take = async (r: Runner, s: Said, words: RegExp): Promise<Said> => {
 };
 const fight = async (r: Runner, s: Said): Promise<Said> => {
   const begun = await take(r, s, /^Attack an old boar badger/);
-  return 'error' in begun ? begun : await r.ask(JSON.stringify({ act: RunnerFight.through })) as Said;
+  return 'error' in begun ? begun : await AsMeant.ask(r, JSON.stringify({ act: RunnerFight.through })) as Said;
 };
 describe('a new life begun under the fall in the old adit', () => {
   it('learns light, food, help and risk by doing, by the offered rows alone, and comes out to the drove story', async () => {
@@ -67,10 +68,13 @@ describe('a new life begun under the fall in the old adit', () => {
     // Danger: the badger stands between you and the prop until it is beaten, fought by the two of you.
     await step(/^To the old drift/);
     expect(rows(s).some(x => /fallen prop/.test(x.label))).toBe(false);
-    // The wonder met is told in its own words on arriving, in the terminal as on the page (OR-463).
-    expect(s.scene.lines.join(' ')).toMatch(/Your light sinks into it as into still water/);
+    // The wonder waits while a danger stands before it, and is told in its own words once that is past, in the terminal
+    // as on the page (OR-463).
+    const wonder = /Your light sinks into it as into still water/;
+    expect(s.scene.lines.join(' ')).not.toMatch(wonder);
     acts++;
-    s = await fight(r, s);
+    s = await take(r, s, /^Attack an old boar badger/);
+    expect(s.scene.lines.join(' ')).toMatch(wonder);
     expect(holds('yielded', 'adit__badger', 'party')).toBe(true);
     expect(s.scene.lines.join(' ')).toMatch(/Dai Probert/);
     // Why the company is held (OR-8801), heard as the drift clears: the man on the prop's far end, unnamed yet.
@@ -156,7 +160,7 @@ describe('a new life begun under the fall in the old adit', () => {
       for (const words of down) {
         s = await take(r, s, words);
       }
-      s = await r.ask(JSON.stringify({ act: RunnerFight.through })) as Said;
+      s = await AsMeant.ask(r, JSON.stringify({ act: RunnerFight.through })) as Said;
       journey.roll('pass');
       try { s = await take(r, s, /^Shout that the reeve's men come/); } finally { journey.roll(); }
       for (const words of [/^Heave the fallen prop up alone/, /^Up to the old drift's mouth/]) {

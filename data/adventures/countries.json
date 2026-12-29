@@ -3539,8 +3539,8 @@
    "name": "the Smoor country",
    "topic": "Smoor, where every fire is put out for a day",
    "terrain": "hills",
-   "rumour": "'West, under the crag, there is Smoor,' says {keeper}. 'One day in the year they put out every fire in the town. A sweep carries the last ember down under the hill, and brings it up at the six o'clock bell, and the whole place is lit from it. It has been the one fire since before there was a town.' {keeper} looks at the hearth. 'The Master Sweep is in bed with his chest this year. They have sent the girl. She is eleven.'",
-   "heard": "West lies Smoor, built against a crag that breathes. On Sweeping Day every fire in it is put out, and one ember is carried down the Flue to be kept warm until the bell at six, when the town is lit from it again. The Master Sweep is ill this year, and has sent his apprentice, who is eleven. Whoever comes there is let in between six and eleven of a morning.",
+   "rumour": "'West, under the crag, there is Smoor,' says {keeper}. 'One day in the year they put out every fire in the town. A sweep carries the last ember down under the hill, and brings it up at the six o'clock bell, and the whole place is lit from it. It has been the one fire since before there was a town.' {keeper} looks at the hearth. 'The Master Sweep is in bed with his chest this year. They have sent the girl, Pim Skerry, who is eleven. The succession is open at Dun Rì, and the Ash has written to ask what would become of the town if it went out.'",
+   "heard": "West lies Smoor, built against a crag that breathes. On Sweeping Day every fire in it is put out, and one ember is carried down the Flue to be kept warm until the bell at six, when the town is lit from it again. The Master Sweep is ill this year, and has sent his apprentice, who is eleven. Whoever comes there is let in between six and eleven of a morning. The Rì's succession is open, and the Ash has written to Smoor, to ask what would become of the town if the fire went out.",
    "skyline": "a town built against a cliff, and a great grey crack in the cliff that breathes out smoke",
    "far": "every fire in the town is put out for a day, and a girl of eleven has gone under the hill with the ember",
    "after": {
@@ -3618,8 +3618,8 @@
    "name": "the Kettlewarm dale",
    "topic": "Kettlewarm, where they are keeping a wake for a dragon",
    "terrain": "hills",
-   "rumour": "'North, over the fell, there is Kettlewarm,' says {keeper}. 'It never snows there. They have a dragon lies across the top of the dale, and she warms it. The Brazier, they call her. The old baker kills her every midsummer, for the children.' {keeper} turns a cup over. 'She has died. They are sitting up with her, a household at a time. And there is a lady come from Gaunt, with a price.'",
-   "heard": "North over the fell lies Kettlewarm, a dale kept green by the dragon who lies across the head of it. She has died, and the village is keeping her wake in shifts. A buyer from the Apothecaries' Hall of Gaunt sits it with them. When the wake is over her crew will begin to cut.",
+   "rumour": "'North, over the fell, there is Kettlewarm,' says {keeper}. 'It never snows there. They have a dragon lies across the top of the dale, and she warms it. The Brazier, they call her. The old baker, Wystan Ullage, kills her every midsummer, for the children.' {keeper} turns a cup over. 'She has died. They are sitting up with her, a household at a time. And there is a lady come from Gaunt, with a price. The succession is open at Dun Rì, and the Ash has written that a dead dragon has no heir.'",
+   "heard": "North over the fell lies Kettlewarm, a dale kept green by the dragon who lies across the head of it. She has died, and the village is keeping her wake in shifts. A buyer from the Apothecaries' Hall of Gaunt sits it with them. When the wake is over her crew will begin to cut. The Rì's succession is open, and the Ash has written to Kettlewarm that a dead dragon has no heir.",
    "skyline": "one green dale among white fells, with steam on it, and a hill the colour of old copper lying across its head",
    "far": "a village is keeping a wake for the dragon that warmed it, and a buyer sits among the mourners",
    "after": {
@@ -3638,7 +3638,7 @@
        "e_slept"
       ],
       "talk": "The drovers in from Kettlewarm say she is dead right enough, and that it is an hour's wait to be let sit with her.",
-      "told": "You tell {keeper} that the Brazier is dead. 'Firmly?' says {keeper}. You say that that was the word. {keeper} looks at you for a time, and then sends a loaf with the next cart north, and says that it should not be too hot."
+      "told": "You tell {keeper} how the wake ended. 'Firmly?' says {keeper}. You say that that was the word. {keeper} looks at you for a time, and then sends a loaf with the next cart north, and says that it should not be too hot."
      },
      "own": {
       "endings": [

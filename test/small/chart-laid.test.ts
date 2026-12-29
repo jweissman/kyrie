@@ -86,7 +86,8 @@ describe('the map\'s chart, sent apart from its frame', () => {
   it('comes after it, all that the map drew when it was in the frame', async () => {
     const { c, go, sent, host } = await hosted();
     const frame = await go(out);
-    await Bun.sleep(60);
+    // However long it takes on a loaded runner, by the spec's own time.
+    while (!sent.length) { await Bun.sleep(1); }
     expect(sent).toHaveLength(1);
     const laid = ChartLaid.on(frame, sent[0]!)!, was = whole(c, frame);
     expect(laid.screen).toEqual(was.screen);

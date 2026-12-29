@@ -4,6 +4,7 @@ import { Runner, type Said } from '../src/cli/runner';
 import { RunnerOffer } from '../src/cli/runner-offer';
 import { Doable } from '../src/presentation/doable';
 import { ScreenModel } from '../src/ui/screen-model';
+import { AsMeant } from './support/as-meant';
 import { GoldenWalk } from './support/golden-walk';
 
 // One act, one row (OR-462, OR-464; AGENTS.md: a row offered twice is an urgent defect), for every client: the
@@ -21,7 +22,7 @@ describe('one act, one row', () => {
     const { journey } = await PlayTool.start(PlayTool.parse(GoldenWalk.args()));
     const r = new Runner(journey.session), twice: string[] = [];
     for (const line of GoldenWalk.lines().slice(0, GoldenWalk.opened() + 1)) {
-      const s = await r.ask(line);
+      const s = await AsMeant.ask(r, line);
       if ('error' in s) { throw new Error(`${line}: ${s.error}`); }
       if ((s as Said).moment === 'fight') { continue; }
       const rows = Doable.of(r.leaf!.glance!, ScreenModel.build(journey.session.campaign))
