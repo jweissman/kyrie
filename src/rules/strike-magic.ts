@@ -6,7 +6,7 @@ import type { Fighter } from '../model';
 import type { EffectContext } from '../effect-context';
 import { Conditions } from '../ports/conditions';
 import { RuleConstants } from '../ports/rule-constants';
-import { Fighting, type Combatant } from './fighting';
+import { Fighting, type Combatant, type WeaponProfile } from './fighting';
 import { Effecting } from './effecting';
 import { WeaponMagic } from './weapon-magic';
 import { FighterBody } from './fighter-body';
@@ -25,6 +25,7 @@ export class StrikeMagic {
   static combatant(fighter: Fighter): Combatant {
     const engine = Effecting.given, scores = engine.scores(fighter), fixedToHit = FixedStatBlock.toHit(fighter, scores);
     const weapon = WeaponMagic.profile(fighter, fighter.equipment?.weapon ?? RuleConstants.combat.fist);
+    const modifiers = engine.modifiers(fighter);
     const strength = weapon.secondary ? Fighting.statMod(scores.strength) : 0;
     let shieldedFromMe: string[] | undefined;
     for (const s of fighter.statuses) {
@@ -34,10 +35,18 @@ export class StrikeMagic {
       strength: scores.strength, dexterity: scores.dexterity,
       armorAc: fighter.equipment?.armorAc ?? 0, hide: fighter.equipment?.hide ?? 0,
       weapon: weapon.secondary ? { ...weapon, damageBonus: Math.min(strength, Math.floor(strength / 2)) } : weapon,
-      modifiers: engine.modifiers(fighter), ...fixedToHit !== undefined ? { fixedToHit } : {} };
+      modifiers: weapon.keen ? { ...modifiers,
+        criticalRangeIncrease: Math.max(1, modifiers.criticalRangeIncrease ?? 0) } : modifiers,
+      ...fixedToHit !== undefined ? { fixedToHit } : {} };
   }
   // Only a landed melee blow answers the shield. Heat is damage, so two shields cannot set each other off.
-  static answer(holder: Fighter, attacker: Fighter, context: EffectContext) {
+  static answer(holder: Fighter, attacker: Fighter, context: EffectContext, power?: WeaponProfile['disruption']) {
+    if (power && holder.hp && Targeting.bears(holder, 'undead') && ActorValues.hitDice(holder) <= power.level) {
+      const cast = { ...context, actor: attacker, spell: true, castingLevel: power.level };
+      if (!Effecting.given.save(holder, 'will', power.difficulty, cast)) {
+        Effecting.given.apply({ kind: 'kill', target: 'enemy' }, holder, 0, cast);
+      }
+    }
     if (!context.expressions || holder === attacker || !attacker.hp) { return; }
     for (const s of holder.statuses) {
       const ward = Conditions.of(s.id), strike = ward?.strike, aura = ward?.aura;

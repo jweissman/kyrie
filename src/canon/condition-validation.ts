@@ -40,7 +40,8 @@ export class ConditionValidation {
         && Amounts.valid(Amounts.text(c.strike.amount))) ? '' : 'invalid strike',
       !c.interposes || c.stacking === 'source-refresh' ? ''
         : 'a force hand needs a separate source per caster',
-      !c.weaponEnhancement || (c.lifetime === 'persistent' && c.stacking === 'source-refresh') ? ''
+      c.weaponEnhancement === undefined || ([true, 'keen', 'disrupt', 'good', 'evil', 'lawful', 'chaotic']
+        .includes(c.weaponEnhancement) && c.lifetime === 'persistent' && c.stacking === 'source-refresh') ? ''
         : 'a weapon enhancement must be persistent and refresh by source',
       !c.trigger || Canon.rules.damageTypes.includes(c.trigger) ? '' : `unknown trigger ${c.trigger}`,
       !c.turnedBy || (c.trigger && armours.includes(c.turnedBy)) ? ''

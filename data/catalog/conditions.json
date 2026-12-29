@@ -299,6 +299,72 @@
       "lifetime": "encounter", "modifiers": {}, "pursuit": {"attack": 11, "grapple": 16, "damage": {"kind": "deem", "expression": "2d6 + 12"}}, "stacking": "source-refresh",
       "source": {"kyr": true}, "begins": "Great fingers reach for {target}.", "ends": "The fingers dissolve."
     },
+    "keen_blade": {
+      "name": "Keen Edge",
+      "description": "A slashing or piercing weapon threatens a critical hit on 19 or 20 for ten minutes per level. Improved Critical gives the same benefit.",
+      "lifetime": "persistent",
+      "stacking": "source-refresh",
+      "weaponEnhancement": "keen",
+      "modifiers": {},
+      "source": {"kyr": true},
+      "begins": "A rune shines on {target}’s weapon.",
+      "ends": "A rune fades from a weapon carried by {target}."
+    },
+    "aligned_good": {
+      "name": "Align Weapon · Good",
+      "description": "Give a weapon the power of good to overcome damage reduction for one minute per level. Choose one alignment per weapon.",
+      "lifetime": "persistent",
+      "stacking": "source-refresh",
+      "weaponEnhancement": "good",
+      "modifiers": {},
+      "source": {"kyr": true},
+      "begins": "A rune shines on {target}’s weapon.",
+      "ends": "A rune fades from a weapon carried by {target}."
+    },
+    "aligned_evil": {
+      "name": "Align Weapon · Evil",
+      "description": "Give a weapon the power of evil to overcome damage reduction for one minute per level. Choose one alignment per weapon.",
+      "lifetime": "persistent",
+      "stacking": "source-refresh",
+      "weaponEnhancement": "evil",
+      "modifiers": {},
+      "source": {"kyr": true},
+      "begins": "A rune shines on {target}’s weapon.",
+      "ends": "A rune fades from a weapon carried by {target}."
+    },
+    "aligned_lawful": {
+      "name": "Align Weapon · Lawful",
+      "description": "Give a weapon the power of lawful to overcome damage reduction for one minute per level. Choose one alignment per weapon.",
+      "lifetime": "persistent",
+      "stacking": "source-refresh",
+      "weaponEnhancement": "lawful",
+      "modifiers": {},
+      "source": {"kyr": true},
+      "begins": "A rune shines on {target}’s weapon.",
+      "ends": "A rune fades from a weapon carried by {target}."
+    },
+    "aligned_chaotic": {
+      "name": "Align Weapon · Chaotic",
+      "description": "Give a weapon the power of chaotic to overcome damage reduction for one minute per level. Choose one alignment per weapon.",
+      "lifetime": "persistent",
+      "stacking": "source-refresh",
+      "weaponEnhancement": "chaotic",
+      "modifiers": {},
+      "source": {"kyr": true},
+      "begins": "A rune shines on {target}’s weapon.",
+      "ends": "A rune fades from a weapon carried by {target}."
+    },
+    "disrupting_blade": {
+      "name": "Disrupting Weapon",
+      "description": "For one round per level, each melee hit destroys undead with no more Hit Dice than your caster level unless they pass a Will save.",
+      "lifetime": "persistent",
+      "stacking": "source-refresh",
+      "weaponEnhancement": "disrupt",
+      "modifiers": {},
+      "source": {"kyr": true},
+      "begins": "A rune shines on {target}’s weapon.",
+      "ends": "A rune fades from a weapon carried by {target}."
+    },
     "enchanted_weapon": {
       "name": "Magic Weapon",
       "description": "The weapon carries a +1 enhancement to hit and damage.",

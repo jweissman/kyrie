@@ -3,6 +3,7 @@ import type { Effect } from 'kyr-lang';
 import { Defenses, type Defense, type Mitigated } from './defenses';
 
 export interface WeaponProfile {
+  keen?: true; disruption?: { level: number; difficulty: number };
   instance?: string; enhancement?: number;
   id: string; name: string; damage: string; type: string; missile?: boolean; intercept?: boolean; natural?: boolean;
   // Light, medium or heavy: what a perk for a kind of weapon (a knight's heavy hand) reads; and what kind of weapon it

@@ -64,7 +64,8 @@ export interface Condition {
     stun?: { status: string; level: number }; threat?: number };
 
   strike?: { when: 'melee-hit'; damageType: string; amount: Amount };
-  privateTime?: true; turnSpells?: true; weaponEnhancement?: true; spellResistance?: true;
+  privateTime?: true; turnSpells?: true; weaponEnhancement?: true | 'keen' | 'disrupt'
+    | 'good' | 'evil' | 'lawful' | 'chaotic'; spellResistance?: true;
   singleAction?: true; seesImages?: true; counters?: string;
   // What each point of the amount it was laid with adds (see ConditionAmount: Ray of Enfeeblement's Strength −1).
   perAmount?: Modifiers;
