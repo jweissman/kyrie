@@ -25,12 +25,17 @@ export class ProcessAsks {
     return { here: asks.some(c => c.place && world.one('at', company!) === c.place), ...by ? { by, left:
       10 * (world.number(ModuleWriter.call('favourBy', by)) - world.number(ModuleWriter.call('watch', 'clock'))) } : {} };
   }
-  // The stories, each by its installation, whose core is of one who goes with the company.
-  private static asked(at: ProcessSource): ReadonlySet<string> {
+  // Who has asked something of the company so far, of those who go with it, answered or not: known from their story as
+  // it comes in, on the leg it is asked on, where the rules write that it was asked (askedFavour) only at the next.
+  static askers(at: ProcessSource): readonly string[] { return [...this.asked(at).values()]; }
+  // The stories, each by its installation, whose core is of one who goes with the company, and who that is.
+  private static asked(at: ProcessSource): ReadonlyMap<string, string> {
     return ProcessMemo.once(at, 'asks', () => {
-      const { world, playerActor: company } = at;
-      return new Set(!company || !world.relates('travelsWith') ? [] : this.cores(at.module).filter(c => c.of.some(who =>
-        world.test(ModuleWriter.call('travelsWith', who, company)))).map(c => c.story));
+      const { world, module, playerActor: company } = at;
+      return new Map(!company || !world.relates('travelsWith') ? [] : this.cores(module).flatMap(c => {
+        const by = c.of.find(who => world.test(ModuleWriter.call('travelsWith', who, company)));
+        return by ? [[c.story, by] as const] : [];
+      }));
     });
   }
   private static cores(module: Module): readonly { story: string; place?: string; of: readonly string[] }[] {
