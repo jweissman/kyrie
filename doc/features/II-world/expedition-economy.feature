@@ -398,8 +398,10 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
       found and what it would fetch, sold together in one press, who waits to hear of it, and two or three things to set
       out on next, one of them not the ruin they left. Acceptance: hurt, laden and tired to whole, paid and on the road
       again within 8 presses, on the page's four countries
-    Status: open (28 Dec): about thirty commands in the two blind plays that did it; a sale is a press for each thing, and
-      the store's goods stand on nine pages of four
+    Status: open (28 Dec): from about thirty commands in the two blind plays that did it, to nine at the middle of
+      forty-six homecomings of sixteen led lives, twenty-two of them within eight. The first of a life takes six at the middle; the
+      longest, twenty-three, is a company of four with a level each to take, a letter to read, a bounty and food to buy.
+      Left: two rations are two presses, and a level's pick is a press for each of the company (loop-needs-1231)
     When: M22-beta, World
 
   @OR-13188 @P1 @requirement
