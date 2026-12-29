@@ -1,21 +1,25 @@
 import { EntityIndex } from 'kyr-lang';
+import { PlaceShelter } from '../place-shelter';
 import { AimLeading } from './aim-lead';
 import { AimSought } from './aim-sought';
 import { CompanyLodging } from './company-lodging';
 import type { GlancePage } from './glance-page';
 import type { Promoted } from './glance-types';
+import { Knowing } from './knowing';
 import { Laden } from './laden';
 import { LedUnchosen } from './led-unchosen';
 import { Promotion, type Candidate } from './promotion';
 import { Served } from './served';
+import { VisitedPlaces } from './visited-places';
 
 type Town = Pick<GlancePage, 'campaign' | 'screen'>;
 
 // What the company needs of a town is had before its aim takes it out of there again (OR-13283): what it is owed here,
-// then the sale of what it found, then a bed, where one of it is under three quarters of their hit points, or weary,
-// or has a level to take. Each is a row of the page before the aim's gold, whoever here pays, buys or lets a bed, or
-// the way to them; and the gold is the next. Three lives out of six had gone out again with a bounty unclaimed, a
-// friend at five of eight and a bed kept for them for nothing, and a town used a press at a time took thirty presses.
+// then the sale of what it found, then food for the way below, where its pack has none (stores), then a bed, where one
+// of it is under three quarters of their hit points, or weary, or has a level to take. Each is a row of the page
+// before the aim's gold, whoever here pays, buys, sells or lets a bed, or the way to them; and the gold is the next.
+// Three lives out of six had gone out again with a bounty unclaimed, a friend at five of eight and a bed kept for them
+// for nothing, and a town used a press at a time took thirty presses.
 // Only what this town can meet now: a bed the company can pay for, a buyer with the coin (Laden, CompanyLodging). Not
 // while something presses, and is led before the aim itself: a danger, a warning, an answer owed, somebody down or to
 // be taken home, an aim that the day would take. (A trader's own question, led after the bed, had kept his sale from
@@ -32,12 +36,35 @@ export class TownFirst {
     const { to, out } = CompanyLodging.setting(campaign, screen.place.id, next);
     return !to || out || !!AimSought.site(EntityIndex.of(campaign.module.entities).byId, to);
   }
+  // Food for the way below, where it is sold: to be bought here, or gone for, a step away. A company eats within the
+  // hour of each going down (needs.kyr's hungryWork), and was led to food only once it was hungry: it bought one
+  // ration, ate it over the counter and went down again with none, and of fifteen goings down in five days s0's warrior
+  // came up from seven with no room seen that he had not seen before (28 December). Gone for with none in the pack,
+  // and bought for two trips while whoever sells it is by. Never before the first going down, which waits on no shop.
+  private static readonly trips = 2;
+  static stores(town: Town): { food?: string; bare?: true } {
+    const { campaign, screen } = town, { expedition, purse, place } = screen;
+    if (expedition.hungry || purse.uncounted || purse.rations >= this.trips || !this.stands(town)) { return {}; }
+    const sold = Knowing.provisions(campaign), here = sold.has(place.id);
+    const food = here || purse.rations ? undefined : CompanyLodging.near(screen).find(d => sold.has(d.id))?.id;
+    return !(here || food) || !this.below(town) ? {} : { bare: true, ...food ? { food } : {} };
+  }
+  // Whether its aim goes under the ground, and it has been there: it knows by then what going down is.
+  private static below({ campaign, screen }: Town): boolean {
+    if (!Knowing.eats(campaign)) { return false; }
+    const lead = AimLeading.at(campaign, screen);
+    const way = lead ? [...AimLeading.along(campaign, lead, screen.place.id), ...lead.next] : [];
+    return [way, [...VisitedPlaces.of(campaign, campaign.playerActor ?? 'party')]].every(at => at.some(id => this.under(campaign, id)));
+  }
+  private static under(campaign: Town['campaign'], place: string): boolean {
+    return PlaceShelter.of(campaign, place) === 'underground';
+  }
   static led(acts: Promoted[], page: GlancePage): Promoted[] {
     const at = acts.findIndex(a => a.continues), gold = acts[at], bed = !!gold?.whys?.includes('night');
     const before = gold ? acts.slice(0, at + 1) : acts;
     if (!this.stands(page) || page.s.down || before.some(a => Laden.first.has(a.why)) || Laden.stopped(page)
       || Laden.presses(page) || (gold && !bed && !(this.goes(gold) && this.leaving(page)))) { return acts; }
-    const rows = this.rows(page, bed).filter(a => !LedUnchosen.stood(page.campaign, page.here, a));
+    const rows = this.rows(page, gold, bed).filter(a => !LedUnchosen.stood(page.campaign, page.here, a));
     const had = new Set(rows.flatMap(a => [a.choice, a.command]));
     // The aim's gold among the four still, whatever else gives way.
     const rest = acts.filter(a => !had.has(a.choice) && !had.has(a.command)), room = Promotion.all - rows.length;
@@ -47,15 +74,20 @@ export class TownFirst {
   private static goes(a: Promoted): boolean { return !!(a.exit ?? a.command?.startsWith('travel:')); }
   // bed: the aim's gold is the bed already. A way gone by before there was anything to go that way for (LedUnchosen) is
   // led now for what is needed there: for how long is this rule's own to say (stood).
-  private static rows(page: GlancePage, bed: boolean): Promoted[] {
+  // One way is one row: food is had where the sale is, or the light the aim's gold goes for, once the company is there.
+  private static rows(page: GlancePage, gold: Promoted | undefined, bed: boolean): Promoted[] {
     const { needs } = page.reading, open = page.rows.led.filter(c => !c.barred && !c.held && !c.spent);
     const owed = open.find(c => c.leaves?.owed), sale = needs.sale && Laden.row(open, needs.sale, page.here);
     const tired = !bed && (needs.weary || needs.hurt.size > 0 || page.screen.party.some(CompanyLodging.grown));
+    // What feeds a company with none in its pack is had with the coin of the sale, and by whoever buys, most often.
+    const food = needs.bare ? open.find(c => c.leaves?.hungry) ?? open.find(c => c.whys.includes('hungry')) : undefined;
     const abed = tired ? open.find(c => c.leaves?.night) ?? open.find(c => c.whys.includes('night')) : undefined;
     return [...owed ? [this.for(owed, 'owed')] : [], ...sale ? [Promotion.ledFor(sale, 'spoils', ['spoils', ...sale.whys])] : [],
-      ...abed ? [this.for(abed, 'night')] : []].map(a => Served.of(a, page));
+      ...food && food.choice !== gold?.choice ? [this.for(food, 'hungry')] : [],
+      ...abed ? [this.for(abed, 'night')] : []].map(a => Served.of(a, page))
+      .filter((a, i, all) => all.findIndex(b => b.choice === a.choice) === i);
   }
-  private static for(c: Candidate, why: 'owed' | 'night'): Promoted {
+  private static for(c: Candidate, why: 'owed' | 'hungry' | 'night'): Promoted {
     const act = c.leaves?.[why];
     return Promotion.ledFor(act ? { ...c, for: act } : c, why);
   }

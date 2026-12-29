@@ -232,6 +232,10 @@ export class Knowing {
       && !(w.relates('refusesService') && w.test(call('refusesService', who!, company))))
       .flatMap(r => w.one('at', r.args[0]!) ?? []));
   }
+  // Whether the company is one that eats (needs.kyr's eats).
+  static eats(campaign: CampaignView): boolean {
+    return this.so(campaign.world, 'eats', campaign.playerActor ?? 'party');
+  }
   // What the company carries, its own, on nobody and in nobody's hand, that someone awake to deal would buy with the
   // coin they have, by the rules' own terms (belongings.kyr's sell and sell_valuable: Deals.schemas): for the price
   // they have named for such a thing (named), else, of a treasure, a dealer in valuables' half of its worth.
