@@ -1008,3 +1008,8 @@ Feature: The Spectrum: the player descaled, a rendering option
       not shut instead of one that is (ZxRows.lights), on every page of the Spectrum; and where a whole counter is refused,
       each of its rows says "Refused" and the reason stands once, over them (TradeQuestion.unsaid)
     When: M22-beta, Game
+
+  Scenario: says on a lamp's row, lit or not, that the company has no oil for it
+    Spec: test/features/interface/spectrum-trade.pin.test.ts
+    In: Interface › Trade in the Spectrum
+    Test: says on a lamp's row, lit or not, that the company has no oil for it
