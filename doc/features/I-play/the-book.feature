@@ -438,5 +438,27 @@ Feature: The Book that grows to hold skills, abilities, perks, knowledge, a comp
       its marks, written out at every entry, and 66 its contents; a trial sends 7.2 MB, with a map of 6.1 MB beside
       it. Accepted where no page is over 500 KB, a trial sends under 2 MB, and every page has been looked at, 1280
       and 390 wide
+    Note: Measured in a browser on this machine, 29 December, nothing mended yet. The site was served from the machine
+      itself, which had other work, so a difference under a fifth says nothing; each time is the middle of five to seven
+      readings, and a phone is 390 wide with its processor held to a quarter of its speed. Compressed bytes, then elements:
+      spells 1,138 KB (155 sent), 18,732; lives 571 (59), 11,259; creatures 508 (72), 9,734; arms 488 (67), 9,820; the
+      planes, the least of them, 66 (17), 245. First drawn in 170 to 240 ms at 1280 and in 150 to 190 at 390, on a phone in
+      150 to 350: that is not where the weight is felt. Ready to be used: spells 286 ms (a phone 1,200), arms 299 (1,112),
+      lives 279 (761), creatures 264 (834), the planes 93 (443). The filter's first letter: spells 74 ms for 734 rows (459),
+      arms 45 for 443 (288), lives 34 for 277 (163), creatures 27 for 209 (114); "fire" 2 to 9 (10 to 47); cleared, 23 to 45
+      (88 to 225). The three heaviest causes, each by the page measured again without it, turn about:
+      (1) An entry read alone is read out of its whole chapter, at every press of a link: for one spell, 1,138 KB and 18,732
+      elements to show 86. Sent by itself it is ready in 65 ms where it was 162, and on a phone in 228 where it was 674.
+      (2) The marks' pictures. Each is 256 px square and some 30 KB, drawn at 22 px beside a name, and those near the head are
+      sent with the page: 41 of the arms' 43 pictures, 1.15 of their 1.23 MB. Without its pictures the page of arms is ready
+      in 176 ms where it was 295, and on a phone in 657 where it was 1,126, first drawn in 151 where it was 356; spells, with
+      five marks, in 893 where it was 1,124.
+      (3) The paper's grain, two patterns of noise (Folio, and books.css in the game) worked out again under every part of the
+      page drawn: painting the spells as they come takes 306 ms with it and 83 without at 1280, 216 and 38 at 390; arms 220
+      and 54, 167 and 36; and fifteen screens of the spells scrolled 793 and 280, 386 and 196.
+      Next after them, the entries nobody has come to: with none sent, spells are ready on a phone in 792 ms and arms in 745;
+      and the filter's first letter, which makes a row for every entry that has it. Without the words of the cards that open
+      beside a link, or the drawn marks, little changed. Scrolled, no frame took over 32 ms and the middle one took 17, so
+      the page has no need to have its rows made by script as they come into view
     Status: open (28 Dec)
     When: M22-beta, Game
