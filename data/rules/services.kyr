@@ -18,9 +18,9 @@ Module world_services "Lodging, goods and camping" {
       Retract hungry(actor). Increase nextMeal(actor) by 144.
       Set lastSlept(actor) to watch(clock) + untilMorning(clock). Retract weary(actor). }
     // Told by whose wounds it mends: a company that comes home comes to the same bed again and again.
-    Result "Your wounds are washed and bound before you eat. You sleep long under a roof."
+    Result "Your wounds are washed and bound, and you sleep long."
       when memberOf(?m, actor) and not companion(?m) and (sorelyHurt(?m) or fallen(?m)).
-    Result "The company's wounds are washed and bound before anyone eats. You sleep long under a roof."
+    Result "The company's wounds are washed and bound, and you sleep long."
       when memberOf(?m, actor) and not slain(?m) and (sorelyHurt(?m) or fallen(?m)).
     Result "You eat a hot supper and sleep long under a roof.".
   }
