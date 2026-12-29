@@ -655,6 +655,7 @@ unchanged: would a player willingly make a fifth expedition?
   on their card, on their sheet; where nothing can be drawn a word says it, hurt, badly hurt or near death (OR-13517).
 - **Only a great enemy fills the page.** A dragon has its whole height, and so has a bear that meets you alone; a beetle
   by itself is a card, as each of three is (OR-13519, DR-547).
+- **The company stands close together,** shoulder to shoulder, in a fight, in a rehearsal and over a sheet (OR-13515).
 
 ## Next to land
 
