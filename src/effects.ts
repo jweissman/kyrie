@@ -1,3 +1,4 @@
+import { FormAttacks } from './form-attacks';
 import { StrikeMagic } from './rules/strike-magic'; import { RuleConstants } from './ports/rule-constants';
 import { Flight } from './rules/flight'; import { Conditions } from './ports/conditions'; import { Traits } from './ports/traits';
 import { CombatChecks } from './rules/combat-checks';
@@ -251,6 +252,7 @@ export class Effects {
   static expire(target: Fighter, ticking: (s: Fighter['statuses'][number]) => boolean, context: EffectContext) {
     const ended = target.statuses.filter(s => s.remaining <= 0 && ticking(s)); if (!ended.length) { return; }
     target.statuses = target.statuses.filter(s => !ended.includes(s));
+    if (target.stowed && Conditions.breed(ended)) { FormAttacks.refresh(target); }
     for (const s of ended) {
       if (!target.statuses.some(x => x.id === s.id) && ended.find(x => x.id === s.id) === s) {
         context.events.push({ type: 'expire', turn: context.turn, actor: s.source ?? s.id, target: target.id, detail: s.id });
@@ -316,14 +318,7 @@ export class Effects {
       // each try that fails (three in four the second time, sure the third), and gets away for certain in the moment
       // before a fight that came at it closes: flight failed again and again (PT-24), and a fragile company was killed
       // by what it had no turn to back away from (PT-10).
-      case 'flee': {
-        const odds = Flight.roll(context.tries ?? 0);
-        const dice = !effect.certain && !context.sure && odds ? context.expressions : undefined;
-        const away = !dice || dice.number(odds!.die) <= odds!.atMost;
-        context.retreat = away;
-        context.events.push({ type: 'flee', turn: context.turn, actor: Effects.sourceId(context), success: away });
-        break;
-      }
+      case 'flee': Flight.attempt(context, Effects.sourceId(context), effect.certain); break;
       case 'damage': Effects.damage(target, KindDefenses.blow(effect, rolled), context); break;
       case 'drain': {
         const dealt = Effects.damage(target, KindDefenses.blow(effect, rolled, 'necrotic'), context);
@@ -360,6 +355,7 @@ export class Effects {
           effect.dispel === 'all' ? 'all' : effect.dispel === 'greater' ? 20 : 10)
           : target.statuses.filter(s => Effects.removes(effect, s.id));
         LevelDrain.without(target, removed);
+        if (target.stowed && Conditions.breed(removed)) { FormAttacks.refresh(target); }
         for (const s of removed) { Effects.detail(context, target, { type: 'remove', detail: s.id }); }
         break;
       }
@@ -435,6 +431,7 @@ export class Effects {
       ...effect.contest?.skill === 'grapple' && { grapple: true as const },
       ...Dispel.metadata(effect, context), ...effect.escape ? { escape: effect.escape } : {},
       ...pools, ...images ? { images } : {}, ...ConditionAmount.held(amount, prior) });
+    if (status.form?.breed) { FormAttacks.refresh(target); }
     const laid = Pools.drawn(pools);
     Effects.detail(context, target, { type: 'status', detail: effect.status, amount: rounds,
       ...effect.clock ? { clock: effect.clock } : {}, ...laid ? { laid } : {} });

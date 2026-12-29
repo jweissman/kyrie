@@ -154,7 +154,7 @@ export class CharacterSheets {
   static told(catalog: ItemCatalog, c: Creature, held: Record<string, number>,
     who: { pronouns?: string | undefined; name?: string; apart?: ReadonlySet<string> }): PersonaShown {
     const trade = CharacterFacts.given.backgrounds()[c.backgroundId ?? ''], { worn } = this.sheet(catalog, c);
-    const [armour, hand] = ['body', 'weapon'].map(s => worn.find(w => w.slot === s)?.item?.name.toLowerCase());
+    const [armour, hand] = ['body', 'weapon'].map(s => worn.find(w => w.slot === s && !w.item?.stowed)?.item?.name.toLowerCase());
     // A human of no calling is as most people are: nothing to tell.
     const kind = this.kind(catalog, c).replace(/ ?commoner$/, '');
     return PersonaStory.of(who.name ?? c.name, who.pronouns, held, { ...kind !== 'human' ? { kind } : {},

@@ -45,6 +45,9 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 
 ## Next to land
 
+- **Claw, claw, bite.** Polymorph borrows the beast's natural attacks. The weapon it displaces keeps its
+  enchantment for the unspent duration. The character record shows the new blow and the stowed weapon.
+
 - **A character on paper.** The printable sheet gives base and current scores together, the source of a skill,
   effects and time left, open equipment slots, training and spells. A spider’s body now counts on the road
   when checking a skill or lifting a load.

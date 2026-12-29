@@ -54,9 +54,9 @@ The first printed spider had Dexterity 17, a check bonus of +1 from the original
 to gear. The field check and carrying capacity now read the same physical body as combat. The character sheet
 credits Spider Form for climbing. Keep comparing the record with an action a player can take.
 
-1. **Equipment and attacks.** The spider still has its dagger. Suspend the grip and the weapon's bonuses
-   together. Print the natural attack and the gear kept but unusable. Check the attack preview against a roll
-   and restore the same dagger on expiry.
+1. **Equipment and attacks.** The spider now bites and the sheet shows its dagger stowed. Next suppress
+   incompatible armour and worn item effects at the source so a hidden blade's passive gifts and hooks
+   cannot affect a bite. Compare burden, armour class and a triggered effect before and after dispelling.
 2. **Durations and sources.** The record can say a form has 134 rounds left or two watches remaining.
    Field time rounds up when the first watch passes. Preserve the unspent fraction when moving between
    clocks. Show each change of score with its source, bonus type and suppressed alternatives.
@@ -72,10 +72,12 @@ credits Spider Form for climbing. Keep comparing the record with an action a pla
    uses Fortitude. A successful save preserves the current form. Explicit consent remains open.
 2. **Borrow a body.** Polymorph reads physical scores from the bestiary. A black bear takes
    3 Hit Dice, a wolf or spider 2 and an eagle 1. The spell costs one slot for the chosen form.
-   Next use the bear's claws and bite with the subject's training. Check the forecast, available
-   actions and resolved attacks together. Keep the subject's mind, allegiance and wounds.
-3. **Keep custody.** Suspend unusable equipment benefits while retaining each item's identity,
-   charges and enchantment clock. Prove that the same weapon returns after an intervening dispel.
+   The bear and eagle strike three times in a melee action. The wolf and spider bite once.
+   The subject keeps its attack progression. Secondary bites have −5 to hit and half the positive
+   Strength bonus. Forecast and execution use the same sequence. Poison and trip remain open.
+3. **Keep custody.** The weapon stays with the subject. Its enhancement stays on that instance,
+   keeps running during the change and returns for the remaining duration. Extend this to armour,
+   shields and the use of items that require hands.
 4. **Resolve the new body's actions.** A bear should be able to maintain or escape a hold.
    A mouse should have a way to flee. Check limbs, speech and movement before offering an action.
    Today hostile sheep and mouse forms lose their actions. Dragon and bear bonuses cannot stack.

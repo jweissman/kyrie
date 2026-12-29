@@ -25,6 +25,8 @@ describe('the common play service', () => {
     } finally { lease.release(); }
     const raw = PlaySheets.read(t.campaign), html = PlaySheets.html(raw, 37);
     expect(raw.character).toMatchObject({ experience: 1234, level: 13 });
+    expect(raw.sheet.does[0]).toMatchObject({ kind: 'blow', dice: '1d6 piercing' });
+    expect(html).toContain('stowed during transformation');
     expect(raw.conditions).toContainEqual(expect.objectContaining({ name: 'Spider Form', left: '2 watches left' }));
     for (const bit of ['Revision 37', '1234 XP', 'Developments · 1', '2 watches left', 'Spider (2 HD, climbing)',
       'Greater Teleport', 'Free slots', 'Initiative', 'Base', 'Check', 'Fight', 'break-inside:avoid', '@page']) {

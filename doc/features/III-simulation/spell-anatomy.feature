@@ -109,6 +109,16 @@ Feature: Spells and rites with targets, needs, costs, durations and consequences
     In: a borrowed body on the road
     Test: descends a shaft with one casting at the obstacle and keeps the route open after expiry
 
+  Scenario: The bear rolls three attacks for one action
+    Spec: test/arcane-corrections.test.ts
+    In: the body under a spell
+    Test: uses the bear routine for one action and keeps the caster’s attack progression
+
+  Scenario: An enchanted blade waits for its owner to return to human shape
+    Spec: test/field-magic.test.ts
+    In: magic on a particular weapon
+    Test: keeps the same enchanted blade through eagle form, a reload and expiry
+
   @OR-9878 @P2 @requirement
   Scenario: A creature in another form
     Wanted: Polymorph (arcane 5), Heteraeos (divine 6, which casts Polymorph Other) and Shapechange (arcane 9) replace a
@@ -116,8 +126,9 @@ Feature: Spells and rites with targets, needs, costs, durations and consequences
       recalculateHp); Kyr's conditions only add to them. Wanted: a form as a condition that stands in for the body's
       statistics while it lasts, the three brought over by it | spells-1224 (spells-orsino.md)
     Note: Fourth-level Polymorph now lends a bear, wolf, spider or eagle body in a fight or on the road.
-      A failed hostile save replaces the form. Dragon flight ends with the form. Natural attacks, gear use,
-      form-specific health rules and changing bodies during Shapechange remain open.
+      Each form borrows natural attacks. A failed hostile save replaces the form. Dragon flight ends with
+      the form. Armour, gear passives, special attacks, health rules and changing shape during Shapechange
+      remain open.
     Status: open (24 Dec)
     When: M22-gamma, Game
 

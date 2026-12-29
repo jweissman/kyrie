@@ -61,9 +61,13 @@ export class DoesRows {
   static of(catalog: ItemCatalog, c: Creature, f = CombatProjection.fighter(catalog, c, 'fighters'),
     b = BattleLines.of(catalog, c, f)): { does: DoesRow[]; known: KnownSpell[]; spellcasting?: SpellSlots } {
     const values = Effects.context(f), weapon = Effects.combatant(f).weapon;
+    const routine = f.stowed && f.equipment.routine;
+    const sequence = routine && routine.length > 1
+      ? 'Strike in order with ' + routine.map(w => w.name + ' (' + w.damage + ')').join(', ') + '. The first blow hits'
+      : 'Hits';
     const blow: DoesRow = { id: weapon.missile ? 'ranged' : 'melee', name: weapon.name, kind: 'blow', dice: b.blow,
       average: b.average, hits: b.hits, first: b.first, from: 'weapon',
-      text: `Hits on ${b.hits} or more against one unarmoured; ${b.first >= 0 ? `+${b.first}` : `−${-b.first}`} to act first.` };
+      text: `${sequence} on ${b.hits} or more against one unarmoured; ${b.first >= 0 ? `+${b.first}` : `−${-b.first}`} to act first.` };
     const most = Fighting.maxSpellLevel(f.level);
     const held = f.abilities.map(id => AbilityIndex.find(Repertoire.given.abilities(), id))
       .filter((a): a is ArenaAbility => !!a && !f.stock?.[a.id]);
