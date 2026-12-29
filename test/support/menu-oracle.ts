@@ -13,7 +13,8 @@ import { RowFold } from '../../src/frame/row-fold';
 // The frame's menu held to what the page had built for itself (OR-1071, the menu and lens tree's first increment):
 // the resting scene's menu as the frame holds it, drawn with any fold the player opens (MenuTree.opened), is the menu
 // MenuModel worked out with that fold open; and the marks the frame carries are those the page had folded from its
-// own lookups of that menu (place-mark, the rail's way back from the map and the map's gold, each act led with).
+// own lookups of that menu (place-mark, the rail's way back from the map and the map's gold), and each act led
+// with by its row, the scene's where that menu holds none (OR-13491).
 export class MenuOracle {
   // The menu as the page had built it, with these folds open.
   static built(frame: Frame, open: string[]): Menu {
@@ -42,7 +43,7 @@ export class MenuOracle {
       if (!this.same(tree.marks[k as keyof typeof marks], leaves)) { out.push(`${at}: the ${k} mark differs`); }
     }
     for (const a of [...g?.acts ?? [], ...g?.offer?.primary ?? []]) {
-      if (!this.same(tree.marks.led[a.choice], fold.of(chosen(a.choice), a.choice))) {
+      if (!this.same(tree.marks.led[a.choice], fold.of(fold.drawn(a.choice), a.choice))) {
         out.push(`${at}: the mark of ${a.choice} differs`);
       }
     }
