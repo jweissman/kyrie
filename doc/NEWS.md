@@ -513,6 +513,14 @@ unchanged: would a player willingly make a fifth expedition?
 - **The founder's silver bushel is a hand short, and nobody in the village knows it.** Where the tithe's silver lies under
   the church, the priest will tell you what the founder gave with it; the trader will show you what it holds; and she
   will not believe you, until a farm woman comes in with a sack. Or say it is good silver, and leave it (OR-13257).
+- **A company stands behind the name on the title.** Three to six of the painted sitters, another company at each visit,
+  each looking toward the rest. The name and the ways in stay where they were, and are there first (OR-13383, DR-537).
+- **A hero's face goes with who they are.** Each sitter is marked for the callings and the standing they could have, and a
+  new hero is drawn from those that fit (OR-13382).
+- **The first page of a life in debt comes at once,** where it had stood twelve seconds: the engine had looked fourteen
+  days ahead, through a thousand rules, for money that no hour brings (OR-13420).
+- **The gold does not point back down a road past robbers,** and what it names on the page keeps its row there
+  (OR-13421, OR-13422).
 
 ## Next to land
 
