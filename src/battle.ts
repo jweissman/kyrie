@@ -2,8 +2,7 @@ import { Nonlethal } from './rules/nonlethal'; import { Targeting } from './rule
 import { Guarding } from './guarding'; import { SpellAreas } from './spell-areas';
 import { ApparentTime } from './apparent-time'; import { Summoning } from './summoning';
 import { FightEnd } from './fight-end'; import { FightLease } from './fight-lease'; import { Flight } from './rules/flight';
-import { FightOptions, type Standing } from './fight-options';
-import { AttackRoutine } from './attack-routine'; import { AbilityUse } from './ability-use';
+import { FightOptions, type Standing } from './fight-options'; import { AttackRoutine } from './attack-routine'; import { AbilityUse } from './ability-use';
 import type { CreatureStore, CreatureLease } from './creature-store'; import type { Creature } from './creature';
 import { CombatProjection } from './combat-projection'; import { KindDefenses } from './kind-defenses';
 import { Content } from './content'; import { Muster, type Mustered } from './muster'; import { Expressions } from './rules/expressions';
@@ -20,12 +19,11 @@ import type { BattleState, CombatEvent, Command, CompanyOrder, EncounterParticip
 // initiative bonus) and every untimed condition ticks down; on its turn a creature's cooldowns tick, a creature with
 // noActions loses the turn, and after acting its conditions' turn-end effects happen.
 export class Battle {
-  private readonly areas = new SpellAreas();
   private fighters: Fighter[]; private readonly catalogContext: ItemCatalog;
   // Foes that fled the fight: gone from it, but still themselves when it is over.
   private departed: Fighter[] = [];
   private abilities: ArenaAbility[]; private expressions: Expressions; private kit: BattleAbilities;
-  private readonly options: FightOptions;
+  private readonly options: FightOptions; private readonly areas = new SpellAreas();
   private active?: { clock: ReadyClock; tactics: CompanyTactics };
   private content: Content; private order: string[] = []; private draws: BattleDraws;
   private cursor = 0; private turn = 1;
@@ -40,7 +38,7 @@ export class Battle {
   // A fight played out only to be reckoned (DangerSense's trials) keeps nothing of itself until it ends: the battle
   // never reads back what it keeps, and keeping every step had been a sixth of a forecast's time (OR-114).
   private readonly moment?: Moment; readonly rehearsed: boolean; private readonly muster?: Scenario['muster'];
-  private rounds = 0; private held = 0; private readonly made: boolean;
+  private rounds = 0; private held = 0; private refused = 0; private readonly made: boolean;
   // What the fight is for when it is not lives (see Morale), who stood as it began, and whether the band broke.
   // The terms it is fought on (a bout, a band that breaks), read by its reckoning (DangerSense.joining).
   readonly terms: NonNullable<Scenario['terms']>;
@@ -48,7 +46,6 @@ export class Battle {
   // And what was said in the fights before this one, so that it is not said again in it (see Barks).
   private broke = false; private readonly tested = new Set<string>(); private barked: string[] = [];
   // How often the company has called on the other side to yield, and been refused (see Parley).
-  private refused = 0;
   constructor(scenario: Scenario, seed: string, private maxTurns = 500, private lease?: CreatureLease) {
     if (!Number.isSafeInteger(maxTurns) || maxTurns < 1) { throw new Error('Invalid turn limit'); }
     if (scenario.activeTime && !scenario.rehearsed) { throw new Error('Active time requires a rehearsal'); }
@@ -229,8 +226,11 @@ export class Battle {
   }
   // Whether one means a heavy blow this round, to gather or to land.
   private heavy(id: string): boolean { return !!this.kit.get(this.intents.get(id)?.ability ?? '')?.windup; }
-  private winding(actor: Fighter, command: Command): boolean {
-    return !!actor.windup && actor.windup.ability === command.ability && actor.windup.target === command.target;
+  // A player response can be considered here, before done keys the dice or consumes a turn.
+  get pendingBlow(): Command | undefined {
+    if (this.outcome || !this.actor().windup || this.playerControls(this.acting)) { return undefined; }
+    const command = this.chosen();
+    return HeavyBlow.lands(this.actor(), command) ? command : undefined;
   }
   private commandsFor(actor: Fighter): readonly Command[] {
     return this.kit.commands(actor.id, this.as(actor), () => this.options.commands(actor, this.standing()));
@@ -264,7 +264,8 @@ export class Battle {
     const ability = this.kit.take(command.ability)!; this.expressions.keyed(`${this.rounds}:${this.draws.of(actor.id)}`);
     const start = this.history.length;
     // A creature on the other side winds up a big blow before it lands: this turn it gathers itself.
-    if (ability.windup && actor.team !== 'fighters' && !this.winding(actor, command)) {
+    const landing = !!ability.windup && HeavyBlow.lands(actor, command);
+    if (ability.windup && actor.team !== 'fighters' && !landing) {
       delete actor.channel; actor.windup = { ...command }; this.active?.clock.gathered(actor, this.fighters);
       this.history.push({ type: 'windup', turn: this.turn, actor: actor.id, target: command.target,
         detail: Telegraph.gesture(actor, ability) });
@@ -272,7 +273,6 @@ export class Battle {
       if (!this.outcome) { this.advance(); }
       return this.settled(start);
     }
-    const landing = !!ability.windup && !!actor.windup;
     delete actor.windup;
     if (ability.id === Parley.id) { delete actor.channel; this.demand(actor, command); return this.settled(start); }
     const context = this.context(actor);
@@ -294,8 +294,7 @@ export class Battle {
     if (!this.outcome && !Nonlethal.out(actor) && (ApparentTime.continues(ability, actor, context)
       || (actor.hp > 0 && --this.actions > 0 && !actor.statuses.some(s => Effects.skips(s.id))
         && this.commandsFor(actor).length))) {
-      this.impulsive(actor);
-      return this.settled(start);
+      this.impulsive(actor); return this.settled(start);
     }
     if (!this.outcome) { this.endTurn(actor); }
     if (!this.outcome) { this.advance(); }
@@ -356,8 +355,10 @@ export class Battle {
   private static readonly hook = AbilityUse.hooks.bind(AbilityUse);
   private static readonly lapse = AbilityUse.lapse.bind(AbilityUse);
   // Combat.turn's onTurnEnd hooks: the turn-end effects of the conditions the actor holds, and of what it is.
-  private endTurn(actor: Fighter) {
-    Effects.turnEnd(actor, this.context());
+  private endTurn(actor: Fighter, skipped = false) {
+    if (!skipped) { Effects.turnEnd(actor, this.context()); }
+    // A daze owed on the next turn must run down even when it costs the whole turn.
+    if (actor.statuses.some(s => s.clock === 'owner-turn')) { Effects.advance(actor, 'owner-turn', this.context()); }
     this.finishIfEliminated();
   }
   // Combat.round: initiative for every living creature, then every untimed condition ticks down and expires at zero.
@@ -447,7 +448,8 @@ export class Battle {
       // A creature that loses its turn loses the blow it was winding up.
       if (actor.windup) { HeavyBlow.lose(actor, this.kit, this.context()); }
       delete actor.channel; const lost = ShakingOff.tick(actor, this.context(actor));
-      this.history.push({ type: 'skip', turn: this.turn, actor: actor.id, ...lost }); this.nextActor();
+      this.history.push({ type: 'skip', turn: this.turn, actor: actor.id, ...lost });
+      this.endTurn(actor, true); if (!this.outcome) { this.nextActor(); }
     }
   }
   private finishIfEliminated() {

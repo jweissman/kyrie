@@ -76,6 +76,8 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
   per unwilling creature. Mass Endurance counts a resisting creature against its limit. The four alignment auras
   protect the caster’s rank (DR-552).
 
+- **Turn clocks** (DR-601). A condition measured in its holder's turns now runs down
+  even on a turn lost to daze. A rehearsal checks a last-instant guard before a heavy blow.
 - **Elemental wards** (DR-598). Choose the energy to resist or absorb in either spellbook.
   The innkeeper stocks six protective scrolls. A fire elemental's slam can set a foe alight.
   The Negative Plane drains living creatures alone and the Positive restores two HP per turn.
@@ -119,7 +121,7 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
   or recall a spell cast in the last day. A party can cross a cliff, pass through cracks as mist,
   share a breath underwater and speak to a band in its own language. Arcane Mark leaves an
   invisible signature. Detect Magic makes it glow and Read Magic reveals the writer.
-- **A borrowed blade** (DR-590). Keen Edge widens its critical range. Align Weapon helps
+- **A borrowed blade** (DR-600). Keen Edge widens its critical range. Align Weapon helps
   a blade pass a creature’s defenses. A balor still needs cold iron as well as good.
   Disrupting Weapon keeps the priest’s power when another hand takes up the blade.
 - **Wizard spell coverage** (DR-563). The wizard checklist counts Mnemonic Enhancer

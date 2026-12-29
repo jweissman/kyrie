@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { Battle } from '../../src/arena';
+import { AbilityUse } from '../../src/ability-use';
+import { Expressions } from '../../src/rules/expressions';
 import { Content } from '../../src/content';
 import { HeavyBlow } from '../../src/heavy-blow';
 import type { CombatEvent, Command } from '../../src/model';
@@ -40,6 +42,80 @@ const landings = (events: readonly CombatEvent[]) => events.flatMap((e, i) => {
   return [{ at: i, by: e.command.actor, came: events.slice(i, end < 0 ? undefined : end) }];
 });
 const harm = (came: readonly CombatEvent[]) => came.reduce((n, e) => n + (e.type === 'damage' && e.target === 'w' ? e.amount : 0), 0);
+
+describe('before a heavy blow lands', () => {
+  it('can pause at a declared blow and pass without changing either clock or the draws', () => {
+    for (const activeTime of [false, true]) {
+      const make = () => new Battle({ id: 'pause', activeTime, rehearsed: activeTime, combatants: [
+        new Content('w').character('warrior', 'w', 'fighters', 'human'),
+        new Content('f0').creature('zombie', 'f0', 'goblins', 1)
+      ], abilities: Content.abilities }, 'heavy-0');
+      const direct = make(), paused = make();
+      let seen = 0;
+      for (let i = 0; i < 50 && !direct.state.outcome; i++) {
+        const ours = direct.playerControls(direct.acting);
+        const command = ours ? waits(direct) : direct.chosen();
+        const pending = paused.pendingBlow;
+        if (pending) {
+          seen++;
+          expect(pending).toEqual(command);
+          const actor = paused.state.combatants.find(f => f.id === pending.actor)!;
+          expect(HeavyBlow.lands(actor, { ...pending, target: actor.id })).toBeFalse();
+          pending.target = 'changed';
+          expect(paused.pendingBlow).toEqual(command);
+        }
+        const expected = direct.step(command);
+        expect(paused.step(paused.pendingBlow ?? (ours ? waits(paused) : paused.chosen()))).toEqual(expected);
+        expect(paused.state).toEqual(direct.state);
+      }
+      expect(seen).toBeGreaterThan(0);
+    }
+  });
+
+  it('charges exactly one lost turn for an owner-turn daze under either clock', () => {
+    for (const activeTime of [false, true]) {
+      const hero = new Content('owed').character('warrior', 'w', 'fighters', 'human');
+      hero.hp = hero.maxHp = 100;
+      hero.statuses.push({ id: 'dazed', clock: 'owner-turn', remaining: 1 });
+      hero.statuses.push({ id: 'dark_sighted', clock: 'owner-turn', remaining: 2 });
+      const b = new Battle({ id: 'owed', activeTime, rehearsed: activeTime,
+        combatants: [hero, new Content('f0').creature('zombie', 'f0', 'goblins', 1)],
+        abilities: Content.abilities }, 'heavy-0');
+      for (let i = 0; i < 20 && b.acting !== 'w' && !b.state.outcome; i++) { b.act(); }
+      expect(b.acting).toBe('w');
+      expect(b.events.filter(e => e.type === 'skip' && e.actor === 'w')).toMatchObject([{ held: 'dazed' }]);
+      const held = () => b.state.combatants.find(f => f.id === 'w')!.statuses;
+      expect(held().find(s => s.id === 'dazed')).toBeUndefined();
+      expect(held().find(s => s.id === 'dark_sighted')?.remaining).toBe(1);
+      b.step(waits(b));
+      expect(held().find(s => s.id === 'dark_sighted')).toBeUndefined();
+    }
+  });
+
+  it('rehearses a last instant guard against the declared target on a detached state', () => {
+    const b = fight('zombie', 1, '0');
+    for (let i = 0; i < 40 && !b.state.outcome && !b.pendingBlow; i++) {
+      b.step(b.playerControls(b.acting) ? waits(b) : b.chosen());
+    }
+    const pending = b.pendingBlow!;
+    expect(pending).toBeDefined();
+    const before = b.state, fighters = b.state.combatants;
+    const guard = fighters.find(f => f.id === pending.target)!;
+    const striker = fighters.find(f => f.id === pending.actor)!;
+    const expressions = new Expressions('guard'), events: CombatEvent[] = [];
+    const context = { fighters, turn: before.turn, expressions, events, content: new Content('guard'),
+      abilities: Content.abilities.map(a => a.id), retreat: false, location: null };
+    AbilityUse.perform(Content.ability('defend')!, guard.id, expressions, { ...context, actor: guard });
+    const start = events.length;
+    const landing = { ...context, actor: striker, gathered: true };
+    AbilityUse.perform(Content.ability(pending.ability)!, guard.id, expressions, landing);
+    HeavyBlow.overreached(striker, start, landing);
+    expect(HeavyBlow.braced(guard)).toBeTrue();
+    expect(striker.statuses.some(s => s.id === 'overreached')).toBeTrue();
+    expect(b.state).toEqual(before);
+  });
+
+});
 
 describe('a heavy blow', () => {
   it('is gathered by one of a band at a time, and leaves you one turn to answer it', () => {

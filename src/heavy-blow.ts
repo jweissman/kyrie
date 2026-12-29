@@ -35,6 +35,12 @@ export class HeavyBlow {
   static need(foe: Pick<Fighter, 'hp' | 'maxHp' | 'windup'>): number {
     return Math.min(foe.hp, Math.max(1, Math.ceil(foe.maxHp / HeavyBlow.share) - (foe.windup?.taken ?? 0)));
   }
+  // A new target means a new windup, even when the attack has the same name.
+  static lands(actor: Fighter, command: Command): boolean {
+    const held = actor.windup;
+    return !!held && actor.id === command.actor && held.actor === command.actor
+      && held.ability === command.ability && held.target === command.target;
+  }
   static braced(f: Fighter): boolean { return f.statuses.some(s => Effects.status(s.id).braces); }
   // Those of the other side with a blow gathered.
   static gathering(fighters: readonly Fighter[], against: Team): Fighter[] {
@@ -111,7 +117,7 @@ export class HeavyBlow {
   // What a foe could do, less the heavy blows it has not gathered.
   static without(legal: readonly Command[], actor: Fighter | undefined, kit: Kit): readonly Command[] {
     const rest = !actor || actor.team === 'fighters' ? legal
-      : legal.filter(c => !kit.get(c.ability)?.windup || actor.windup?.ability === c.ability);
+      : legal.filter(c => !kit.get(c.ability)?.windup || this.lands(actor, c));
     return rest.length ? rest : legal;
   }
   // The harm an act of the actor's would do one foe, as its dice fall.
