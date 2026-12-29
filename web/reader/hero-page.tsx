@@ -1,10 +1,12 @@
 import { useState, type CSSProperties } from 'react';
 import type { ReaderApp } from './reader-app';
+import type { Choice } from '../../src/presentation/choice-list';
 import type { HeroBar, HeroFact, HeroPart, HeroShown } from '../../src/presentation/hero-shown';
 import { HeroPage as Asked } from '../../src/frame/hero-page';
 import { Typography } from '../../src/presentation/typography';
 import { PageFrame, type PageParts } from './page-frame';
 import { Standing } from './standing';
+import { Together } from './together';
 import { Act } from './stage/act';
 import { ChoiceRow } from './stage/choice-row';
 
@@ -25,7 +27,22 @@ export class HeroPage {
     return <PageFrame.View {...HeroPage.parts(asked.hero)} kind="hero" className="hero-page" body="hero-col"
       attrs={{ 'data-member': asked.member }}
       menu={<ol className="led hero-menu" aria-label="What can be done from here">{asked.rows.map(r => <li key={r.id}>
-        <ChoiceRow.Act choice={r} draw={draw} plain="neutral" label={r.label} aside={r.note} /></li>)}</ol>} />;
+        <ChoiceRow.Act choice={r} draw={draw} plain="neutral" label={r.label} aside={r.note} /></li>)}</ol>}
+      rail={asked.rail.length > 0 && <HeroPage.Others app={app} rail={asked.rail} />} />;
+  }
+  // The others of the company, smaller and cut out, along the page's foot beside whoever is shown; each is pressed to
+  // turn to them (OR-13514).
+  static Others({ app, rail }: { app: ReaderApp; rail: readonly Choice[] }) {
+    const party = app.state.frame!.screen.party, draw = Act.draw(app);
+    return <nav className="members roster hero-others" aria-label="The others of the company">
+      <Together.View company={rail.map(c => {
+        const p = party.find(x => x.id === c.id);
+        return { id: c.id, name: c.label, face: p?.face, src: p?.likeness?.src };
+      })} pick={id => {
+        const c = rail.find(x => x.id === id)!;
+        return <Act.View choice={c} draw={draw} variant="glyph" className="member"
+          said={[c.label, c.note].filter(Boolean).join(', ')}><span aria-hidden="true" /></Act.View>;
+      }} /></nav>;
   }
   // The page's likeness, head and telling, for whichever page shows them. over: what stands above the name.
   static parts(hero: HeroShown): Pick<PageParts, 'background' | 'header' | 'narrative'> {

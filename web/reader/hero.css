@@ -65,6 +65,15 @@
 :is(.hero-note, .hero-page .hero-is) { font: 400 13.5px/1.4 var(--do); color: var(--dim); }
 .hero-page .hero-menu { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: var(--row-gap); }
 
+/* The others of the company, smaller, along the foot of the page beside whoever is shown, flush with it as they are; the
+   column keeps that much of its foot for them. Nothing is laid behind them but the page's own ground. */
+.hero-page:has(.hero-others) { --others: clamp(92px, 16vh, 148px); }
+.hero-others { position: relative; z-index: 3; grid-column: -2; grid-row: 1; align-self: end; min-width: 0;
+  padding: 0 var(--safe-r) 0 clamp(24px, 4vw, 56px); }
+.hero-page .hero-others .together { --stand: var(--others); --side-cols: repeat(var(--many), minmax(0, max(calc(var(--stand) * .62), 64px)));
+  background: none; justify-content: start; }
+.hero-page:has(.hero-others) .hero-col { padding-bottom: calc(var(--others) + 12px); }
+
 /* Setting out (ComposedGo): the making's stages over the name, its two acts under what was made, and its edge (Back)
    in the column, never over the painting. Stronger than the making's own places for them (creation.css, read later). */
 .hero-page .stages-rail { position: static; padding: 0 0 clamp(4px, 5vh - 28px, 12px); }
@@ -84,7 +93,7 @@
   .composed.hero-page .hero-like, .hero-can, .composed.hero-page:has(.hero-known) .hero-said { display: none; }
   .hero-page:has(.composed-how) { --edge-h: 0px; --how-h: 44px; --how: 0 0 0 48px; }
   .hero-page:has(.composed-how) .hero-col { justify-content: flex-end; }
-  .hero-page:has(.composed-how) .hero-col { padding-top: 20px; }
+  .hero-page:has(.composed-how, .hero-others) .hero-col { padding-top: 20px; }
   .hero-page .hero-figures { margin-top: 6px; }
 }
 
@@ -98,6 +107,14 @@
   .hero-page .hero-col { grid-column: 1; grid-row: 2; height: auto; max-height: calc(var(--frame-h) * .84); max-width: none;
     justify-content: flex-start; padding: 8px var(--safe-r) var(--safe-b) var(--safe-l); }
   .hero-page:not(:has(> .slot > .sitter)) .hero-col { grid-row: 1; max-height: none; padding-top: var(--safe-t); }
+  /* The others stand in the band, at its foot, on the side whoever is shown leaves to them. */
+  .hero-page:has(.hero-others) { --others: clamp(80px, 11vh, 124px); }
+  .hero-page:has(.hero-others) .hero-col { padding-bottom: var(--safe-b); }
+  .hero-others { grid-column: 1; justify-self: end; padding: 0 var(--safe-r) 0 0; }
+  .hero-page .hero-others .together { --side-cols: repeat(var(--many), minmax(0, max(calc(var(--stand) * .5), 46px))); }
+  .hero-page:has(.hero-others) .sitter.in-place > img:not([data-cut]) {
+    left: calc(27% - (var(--left) + var(--right)) / 2 * var(--high) * var(--wide)); }
+  .hero-page:has(.sitter > img[data-side="right"][data-cut]) .hero-others { justify-self: start; padding: 0 0 0 var(--safe-l); }
   .hero-like { margin-top: 6px; font-size: 16.5px; line-height: 1.4; }
   .hero-head { gap: 0 14px; }
   .hero-bars { --wide: 26px; --tall: 36px; }

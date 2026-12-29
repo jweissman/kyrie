@@ -447,7 +447,13 @@ Feature: Paintings and portraits
     Wanted: Whoever else is of the company is drawn on the page of one, smaller and cut out, and a press on them
       turns the page to them; no row says "Turn to" anybody, and every client has the same by its own means | the
       owner, 29 December (asks/2026-12-29-playtest.md, DR-546)
-    Status: open (29 Dec)
+    Spec: test/small/hero-page.test.ts
+    In: the hero page
+    Test: has the others of the company in its rail, each pressed to turn to them, and no row to turn by
+    Status: closed (29 Dec, hero-pages-1229): the others are the page's rail, the engine's (HeroAsked.rail). On a desk
+      they stand along the foot of the page beside whoever is shown; on an upright page, in the band, on the side whoever
+      is shown leaves to them. The Spectrum opens the sheet, whose rail is the whole company, and the terminal prints
+      every one of them at once. Looked at in photographs at 1280, 820 and 390, with companies of three and of five
     When: M22-beta, Game
 
   @OR-13515 @P2 @requirement
