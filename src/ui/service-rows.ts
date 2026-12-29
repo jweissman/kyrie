@@ -10,7 +10,7 @@ export class ServiceRows {
         yours: ['Buy from {merchant} — {price} coin', ''] },
       alone: 'Buy {find} from {merchant} · {price} coin' },
     buy_goods: { slot: 'target', param: 'seller', path: ['Buy', 'A {goods} — {goodsfee} coin'],
-      alone: 'Buy a {goods} from {seller} · {goodsfee} coin' },
+      alone: 'Buy one {goods} from {seller} · {goodsfee} coin' },
     take_lodging: { slot: 'target', param: 'host', path: ['Take {service} — {fee} coin'],
       alone: 'Take {service} · {fee} coin' },
     take_healing: { slot: 'target', param: 'healer', path: ['Ask for {service} — {fee} coin'] },
