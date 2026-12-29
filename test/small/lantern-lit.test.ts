@@ -4,6 +4,9 @@ import { describe, expect, it, spyOn } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { CompanyLight } from '../../src/presentation/company-light';
 import { Lights } from '../../src/process';
+import { QuestionAsked } from '../../src/frame/question-asked';
+import { ChoicePrice } from '../../src/presentation/choice-price';
+import { Played } from '../support/played';
 
 // Each probe on the kernel and the packages it reads (OR-407).
 const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: ['belongings', 'services'], ...options });
@@ -28,12 +31,21 @@ class Lantern {
     t.journey.coin(20);
     return t.look();
   }
+  // What stands beside it on the counter, before it is bought.
+  static async beside(t: Tiny): Promise<string | undefined> {
+    for (const press of ['focus:talk:t__mabel', 'focus:trade:on']) { await Played.perform(t.session, press); }
+    const { question } = QuestionAsked.drawn(t.session, { screen: t.look().screen, leaf: t.leaf });
+    await Played.perform(t.session, 'focus:place');
+    return ChoicePrice.beside(question.talk!.rows.find(r => /lantern/.test(r.label))!);
+  }
   static note(t: Tiny): string | undefined { return t.screen.items.find(i => i.kind === 'lantern')?.kept; }
 }
 
 describe('a lantern bought', () => {
   it('without oil, says so at the sale, in the pack and in the provisions', async () => {
     const t = await Lantern.bought();
+    // Seven coin had bought one, and then that nobody had oil for it was told (impatient-presser-v3-11, P30).
+    expect(await Lantern.beside(t)).toBe('a light; it burns lamp oil · you have no oil');
     await t.play('Buy › A lantern');
     expect(t.journey.latest).toContain('It burns oil, and none of you carries any.');
     expect(Lantern.note(t)).toBe('for light · burns lamp oil, none to spare');
@@ -43,7 +55,9 @@ describe('a lantern bought', () => {
   });
   it('with a flask of oil, is told plainly, and is filled and lit in the dark', async () => {
     const t = await Lantern.bought();
-    await t.play('Buy › A flask of lamp oil', 'Buy › A lantern');
+    await t.play('Buy › A flask of lamp oil');
+    expect(await Lantern.beside(t)).toBe('a light; it burns lamp oil');
+    await t.play('Buy › A lantern');
     expect(t.journey.latest).not.toContain('none of you carries any');
     expect(Lantern.note(t)).toBeUndefined();
     await t.perform('go(t__stair,t__cellar)');

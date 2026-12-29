@@ -64,13 +64,11 @@ describe('an order chest in a deep site', () => {
   // As the casket's words are: in the dark no mark of it is pressed or made out, nor its catch felt for, nor the lid
   // levered (impatient-presser-v3-11, P77, 29 December).
   it('offers none of its acts in the dark', async () => {
-    const acts = (t: Tiny) => t.campaign.offered().filter(o => o.id.startsWith(`t__${id}_`)).length;
-    const dark = world.replace('Company', 'Initially Assert unlit(crypt).\n  Company');
-    for (const classId of ['mage', 'warrior', 'thief']) {
-      const at = (kyr: string) => Tiny.start(kyr, { horizon: ['belongings', 'probing'],
-        party: [{ name: 'Wynn', raceId: 'human', classId }] });
-      expect([acts(await at(world)) > 3, acts(await at(dark))], classId).toEqual([true, 0]);
-    }
+    const party = ['mage', 'warrior', 'thief'].map(classId => ({ name: classId, raceId: 'human', classId }));
+    const acts = async (kyr: string) => (await Tiny.start(kyr.replace('of 1', 'of 3'), { horizon: ['belongings', 'probing'],
+      party: party as never })).campaign.offered().flatMap(o => o.id.match(`^t__${id}_(read|force|pick|m\\d)`)?.[1] ?? []);
+    expect([...new Set(await acts(world))].sort()).toEqual(['force', 'm0', 'm1', 'm2', 'pick', 'read']);
+    expect(await acts(world.replace('Company', 'Initially Assert unlit(crypt).\n  Company'))).toEqual([]);
   });
   it('is read by lore, or forced in an hour at the cost of what it holds', async () => {
     const mage = await start('mage');

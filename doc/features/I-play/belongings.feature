@@ -635,7 +635,7 @@ Feature: Belongings with a history
   Scenario: A load that would slow the company is said on its row before it is taken up
     Spec: test/small/said-before-pressed.test.ts
     In: what follows from an act
-    Test: is on the row of a pile that would slow the company, and on none of one it can carry
+    Test: is on the row of a pile that would slow the company, and on none of what it can carry
     Sources: impatient-presser-v3-11, P20, 28 December
 
   @OR-13429 @P2 @defect

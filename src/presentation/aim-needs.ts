@@ -62,10 +62,12 @@ export class AimNeeds {
   }
   private static sited(c: AimCase): boolean { return !!this.site(c); }
   // In the dark within a site, or with the aim's next step under the ground, the light to hand (AimKindle): never where
-  // the aim goes on out of it, back up a shaft's rungs into the daylight (OR-10862), which wants no light.
+  // the aim goes on out of it, back up a shaft's rungs into the daylight (OR-10862), which wants no light; nor under a
+  // town where the aim wants hands and somebody is here to ask, who is talked to in the dark as by a light
+  // (test/features/world/gold-to-help).
   static kindle(c: AimCase): Answer | undefined {
     const to = this.site(c), here = this.site(c, c.here), inside = !!here && (to === undefined || to === here);
-    return inside || AimKindle.below(c) ? AimKindle.first(c) : undefined;
+    return inside || (AimKindle.below(c) && !(c.stand.help && this.helper(c))) ? AimKindle.first(c) : undefined;
   }
   // A level earned, the night that takes it before the company sets out (AimGrown); never one that would take it past
   // the hour its aim waits for.
