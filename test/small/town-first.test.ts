@@ -43,6 +43,17 @@ describe('a town come home to', () => {
     const poor = await HomeTown.come(0.7, ...whole, 'Initially Set quantity(party, gold) to 0.');
     expect(four(poor)[0]).toBe('*To the old mill');
   });
+  // Kite's cleric was signed on as a digger for four coin, before her own road (28 December).
+  it('has what it is owed for a thing done before the aim, and never a job on offer', async () => {
+    const t = await HomeTown.come(1, 'Initially Assert wontBuy(osk, gem).', 'Initially Assert wontBuy(osk, ring).',
+      'Relation signed(group).', `Topic sign with osk "Sign on with Osk as a digger" when day(clock) >= 1 and not signed(actor) once {
+        Says "'Four in hand,' says Osk.". On discuss { Assert signed(actor). Increase quantity(actor, gold) by 4. } }`);
+    await t.play('^To the gate');
+    expect([t.screen.paying, four(t)[0]]).toEqual([['t__sign'], '*To the green']);
+    const owed = await HomeTown.come(1, 'Initially Assert wontBuy(osk, gem).', 'Initially Assert wontBuy(osk, ring).', HomeTown.owed);
+    await owed.play('^To the gate');
+    expect(four(owed)[0]).toBe('Claim from Osk the bounty on the rats');
+  });
   // Pufopude's warrior, sixteen finds on him: to the bed, back to sell them and to the bed again, twice (28 December).
   it('has the sale before the bed, though whoever buys has a question for the company', async () => {
     const t = await HomeTown.come(0.4, `Place mound "the barrow's mouth" is room outdoors.
@@ -57,7 +68,7 @@ describe('a town come home to', () => {
   });
   // Fowigono's mage, in the church her life began in, went down again with four finds unsold (28 December).
   it('has the shop by its way out of doors, from a house that the company has never gone there from', async () => {
-    const t = await Tiny.start(`Place ley "Ley" is settlement. Place church "the church" is room within ley indoors.
+    const t = await Tiny.start(`Place ley "Ley" is settlement. Place church "the church" is room within ley.
       Place green "the green" is room within ley outdoors. Place gate "the gate" is room within ley outdoors.
       Place crypt "the crypt" is room within ley underground.
       Passage door "the church door" is door between church and green.
