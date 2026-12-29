@@ -85,6 +85,50 @@ describe('an aim at a place nobody has found the way down to', () => {
     expect(await gold(crypt, '>t__edge', '>t__ride')).toEqual(['To the fallen stones']);
   });
 });
+// Sent to a track that leaves a clearing in the woods, with a field and the ride both unseen from their edge, the gold
+// had gone out to the green and back to the edge, over and over (s7's fifth homecoming), or first out to the field,
+// that nobody had named (OR-13418). The Corrow has a second gate, gone to through the town. Under a roof the rooms on
+// the way are come upon, and never told.
+const track = (kept = 'outdoors') => `
+  Place town "Brookland" is settlement.
+  Place green "the green" is room within town outdoors.
+  Place gate "the gate of the Corrow" is room outdoors.
+  Place wood "the old woods" is site within town.
+  Place edge "the edge of the woods" is room within wood ${kept}.
+  Place field "the flattened barley" is room within wood ${kept}.
+  Place ride "the old ride" is room within wood ${kept}.
+  Place clearing "the burners' clearing" is room within wood ${kept}.
+  Place west "the west track" is room within wood ${kept}.
+  Passage path "the path up" is path between green and edge taking 20 minutes.
+  Passage road "the coast road" is road between green and gate taking 300 minutes.
+  Passage barley "the gap in the barley" is path between edge and field taking 10 minutes.
+  Passage into "the way under the trees" is path between edge and ride taking 30 minutes.
+  Passage burnway "the burners' track" is path between ride and clearing taking 20 minutes.
+  Entity told: fact "A track goes west from the burners' clearing.".
+  Passage out "the west track" is path between clearing and west taking 30 minutes hidden until told.
+  Initially Assert established(told). Initially Assert knows(party, told).
+  Company party "You" of 1 at green.
+  Objective corrow when not (been(party, west) or been(party, gate)) toward west "Take the west track from {clearing}.".
+  Goal false.`;
+describe('an aim at a place in the woods that the company was told the way to', () => {
+  it('leads there by that way, a stretch at a time, past a nearer field and never back out of the woods', async () => {
+    const t = await Tiny.start(track(), { party, horizon: ['inhabitants'] });
+    await t.play('>t__edge');
+    t.follow('corrow');
+    const led: string[] = [];
+    for (let n = 0; n < 3; n++) {
+      led.push(t.gold.map(a => a.label).join());
+      await t.perform(t.glance.acts.find(a => a.continues)!.command!);
+    }
+    expect(led).toEqual(['To the old ride', 'To the burners\' clearing', 'To the west track']);
+    expect(t.where()).toBe('t__west');
+  });
+  it('tells no way through rooms not yet seen under a roof', async () => {
+    const t = await Tiny.start(track('indoors'), { party, horizon: ['inhabitants'] });
+    await t.play('>t__edge');
+    expect(t.follow('corrow').glance.lead).toEqual({ aim: 't__corrow', source: 'beyond', next: ['t__west'] });
+  });
+});
 // But never out of the site to it: in Ironkeep, whose road the debt's aim is told by, the gold had led back out to a
 // village up that road, only heard of, with the keep's rooms unseen (CI on 27 December, four led walks; OR-12606).
 const keep = `
