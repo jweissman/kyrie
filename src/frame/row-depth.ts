@@ -122,8 +122,14 @@ export class RowDepth {
     const [title, intent] = thing ? [this.upper(thing[2]!), this.upper(act?.[2] ?? drawn)] : [full, drawn];
     if (intent === title || !title.startsWith(intent)) { return undefined; }
     const rest = title.slice(intent.length).replace(/^[\s,;:·—–-]+/, '').trim();
-    return rest && !this.repeats(intent, rest) ? this.upper(rest) : undefined;
+    if (!rest || this.repeats(intent, rest)) { return undefined; }
+    // What says which thing is meant is said with the thing: "Of Arawn after the work in Grovewatch" had stood alone
+    // under "Ask at the church" (returner-v3-3, P22).
+    const whose = /^(?:of|that) /.test(rest) && this.last.exec(intent)?.[0];
+    return this.upper(whose ? `${whose} ${rest}` : rest);
   }
+  // The thing a row's words end on.
+  private static readonly last = /\b(?:the|an?|[\w-]+['’]s) (?:[\w-]+ ){0,2}[\w-]+$/i;
   // Each colour the row bears, in the one precedence (Emphasis), with the first ground that entitles it. Never that
   // somebody may have something for you: "To gain: the woodcutter may have something for you" told nothing the green
   // beside it did not (25 December). What is owed or would be bought is known, and is said.
@@ -338,7 +344,7 @@ export class RowDepth {
   // The title less its last phrase of place or purpose that leaves it whole, the latest first.
   private static readonly phrase = new RegExp(` (?:${['to', 'down', 'for', 'at', 'in', 'on', 'from', 'over', 'behind',
     'under', 'past', 'above', 'below', 'by', 'round', 'through', 'along', 'across', 'toward', 'towards', 'into',
-    'before', 'beside', 'with', 'beyond', 'near', 'of', 'that(?= (?:lies|stands|hangs|leads|waits|runs) )']
+    'before', 'after', 'beside', 'with', 'beyond', 'near', 'of', 'that(?= (?:lies|stands|hangs|leads|waits|runs) )']
     .join('|')})(?= )`, 'g');
   // A head left on a particle after the thing it is done to ("Hold the boy's kite up") only where no other head is.
   private static shed(t: string): string | undefined { return this.shedding(t, false) ?? this.shedding(t, true); }

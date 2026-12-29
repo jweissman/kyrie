@@ -1278,3 +1278,24 @@ Feature: Narration
     Status: closed (29 Dec, first-fight-1229): what changes hands in a sale of all that was found is answered by the world's
       rules in the same command (WatchLoop.hand)
     When: M22-beta, Game
+
+  @OR-13439 @P2 @defect
+  Scenario: What a row's page says under it is a whole phrase, and a village's page shows and tells what the place is
+    Wanted: "To Grovewatch green · Of Arawn after the work in Grovewatch that others will not do"; a road that "runs under
+      the tree roots" painted under an open sky; "This one has a roof" of a church whose thatch lets the rain in; and a
+      farmer's son with the face of a white-bearded soldier | the returner's cold play, 29 December (v3-3, P22, P51, P79)
+    Spec: test/small/row-depths.test.ts
+    In: a row's intent
+    Test: says under its intent what its title says beyond it, never its words again
+    Status: closed (29 Dec, first-rooms-1229): a row's words are cut before "after" as before any word of place, and what
+      is left over that says which thing is meant is told with the thing. The other three are held by the scenario after
+      this one and two of paintings.feature: the keeper says the church has walls, the toll road is seen from within, as a
+      way under roots, and whoever may come along and is called a son, a daughter, a student or an apprentice is drawn as
+      somebody young. The healer's house and the church's inside, which the same play saw as a town's passage and a
+      hillside, are OR-13432's; "In 9 minutes the owl …", OR-13464's
+    When: M22-beta, Game
+
+  Scenario: A shrine's keeper says nothing of its roof to a stranger, which the shrine's own page tells
+    Spec: test/small/greeted-by-sight.test.ts
+    In: what a shrine's keeper says to a stranger
+    Test: says nothing of its roof

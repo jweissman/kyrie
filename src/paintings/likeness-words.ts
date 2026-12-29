@@ -91,6 +91,11 @@ export class LikenessWords {
       this.own(name), ...met];
     return words.map(w => this.ages.find(([said]) => said.test(w))?.[1]).find(Boolean);
   }
+  // Whether they are called somebody's child, or one still learning their work: young, for anyone who may come along
+  // (CompanySitters). A farmer's son splitting kindling had the face of a white-haired soldier (returner-v3-3).
+  static junior(at: Said): boolean {
+    return /\b(?:son|daughter|student|pupil|novice|apprentice)\b/i.test(this.own(at.role ?? ''));
+  }
   static parent(at: Said): boolean {
     return [at.role, at.name].some(t => this.parents.test(this.own(t ?? '')));
   }

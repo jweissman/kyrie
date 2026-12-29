@@ -588,6 +588,10 @@ unchanged: would a player willingly make a fifth expedition?
 - **What lies under the old woods was made by one people.** Halls sung out of the rock by the Stone-Singers had marks at
   the door that told how the Water-Wardens dressed their limestone (OR-13438).
 
+- **The page says and shows what the place is.** The old toll road under the trees is painted beneath their roots; a
+  farmer's son has a young man's face; the priestess says nothing of a roof that leaks; and no row's note begins in the
+  middle of a phrase (OR-13439).
+
 ## Next to land
 
 - **The loop, for whoever looks about:** coming home on one page, the town's page with what you have begun first, and a
