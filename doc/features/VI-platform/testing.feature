@@ -1062,7 +1062,16 @@ Feature: Testing instruments
     Wanted: "Cheapening or retiring tests that are too painful to keep in their current form." Read from the kept times:
       the dearest twenty files first, each made to pay only for what it tests, or put lower, or let go with the reason.
       Acceptance: the whole suite's kept time is a third less, and no spec but a world walk takes over a minute | the owner, 28 December (asks/2026-12-28-the-push-in-a-minute.md, DR-521)
-    Status: open (28 Dec)
+    Status: open (28 Dec, interface-1231). Read from two whole runs of CI's (52390422329 and 52406678511): 202 files take
+      over a minute, 482 of the suite's 857 minutes, and most of them have grown since their time was kept. Where to
+      begin: (1) the hard scans no-throw-s0, -s4 and -s7 (603, 798 and 458 s) and observations-court (283 s, 15 when it
+      was kept) ask at every place, some 4,100 since every province is installed, where they were written for 300: ask a
+      province's places on one seed of the three. (2) the-town-leads-on walks 23 of the provinces gold-path-census walks
+      again whole. (3) screen-oracle (241 s, 27 when kept): four fifths of it is one reading asked afresh for every name.
+      (4) adventures-entered (1,006 s) and first-hour.pin (892 s) are many lives each. (5) standing-modules-found draws
+      seven countries, first-deep-held ten, generated-ir eight, each twice. Tried and let go: drawing a tiny world's page
+      only when it is read saves three in a hundred of the small specs. Mended: a check's member is looked up by id,
+      where every entity of the world had been gone through for each row worded (6 in a hundred of screen-oracle)
 
   @OR-13209 @P3 @defect
   Scenario: A led player who opens a look takes the row it was opened for

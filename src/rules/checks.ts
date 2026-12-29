@@ -7,7 +7,7 @@ import type { Attribute, Creature } from '../creature';
 import type { CombatEvent } from '../model';
 import { Traits } from '../ports/traits';
 import { Conditions } from '../ports/conditions';
-import { ModuleWriter, type Call, type World } from 'kyr-lang';
+import { EntityIndex, ModuleWriter, type Call, type World } from 'kyr-lang';
 
 export type Check = Extract<CombatEvent, { type: 'check' }>;
 // What a difficulty of the world's own is read from (see Checks.measured).
@@ -204,7 +204,8 @@ export class Checks {
   // How a check is made, as the world keeps it: by one member alone where it names one (their creature), on what it
   // rests, and with what edge.
   static framed(world: World, check: Call): { one?: string; rests?: Attribute; edge: number } {
-    const one = world.module.entities.find(e => e.id === check.args[0] && e.type === 'member')?.creatureId;
+    const by = EntityIndex.of(world.module.entities).byId.get(check.args[0]!);
+    const one = by?.type === 'member' ? by.creatureId : undefined;
     const rests = this.rests(world, check.args[1]!);
     return { ...one ? { one } : {}, ...rests ? { rests } : {}, edge: this.edged(world, check.args[2]!) };
   }
