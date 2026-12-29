@@ -1,6 +1,7 @@
 import type { CampaignView, Foresight, LedAhead } from '../campaign-view';
 import { DangerSense } from './danger-sense';
 import { JourneyLaid } from './journey-laid';
+import { Knowing } from './knowing';
 import { LedUnchosen } from './led-unchosen';
 import { Outmatched } from './outmatched';
 import { PlayerView } from './player-view';
@@ -34,7 +35,7 @@ export class ReckonedAhead {
     yield;
     for (const left of after(campaign, { led, lasting: this.lasting })) {
       yield;
-      if (left) { yield* this.asked(campaign, left); }
+      if (left) { yield* this.asked(campaign, left); yield* this.about(campaign, left); }
     }
   }
   private static lasting(this: void, spell: string): boolean { return !!Tending.ward(spell); }
@@ -64,6 +65,14 @@ export class ReckonedAhead {
   // What the pages have lately asked of fights, of a company that would stand otherwise.
   private static *asked(campaign: CampaignView, after: CampaignView): Generator<void> {
     for (const at of DangerSense.askedLately(campaign)) { yield* this.weighed(after, at); }
+  }
+  // And of the bands a step on from another place it would come to, whether the page there may lead in among them: it
+  // asks that first of all, of bands no page before it need have asked of (OR-13454).
+  private static *about(campaign: CampaignView, after: CampaignView): Generator<void> {
+    if (Knowing.here(after) === Knowing.here(campaign)) { return; }
+    for (const group of DangerSense.near(after)) {
+      yield* this.weighed(after, { of: 'doubted', group }); yield* this.weighed(after, { of: 'asks', group });
+    }
   }
   private static *weighed(campaign: CampaignView, at: string | Weighs): Generator<void> {
     yield;

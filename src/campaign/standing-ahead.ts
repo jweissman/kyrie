@@ -77,11 +77,12 @@ export class StandingAhead {
   private static readonly spirited = 0.6;
   // What a fight is weighed by of the company there: who they are and how they stand, and where: the ground, its laws,
   // weary or not, and in the dark or not (ForecastKey). Not what light they go by, nor how long what they are under has
-  // to run.
+  // to run. And where they stand: another place has other bands about it (ReckonedAhead.about).
   private static mark(at: CampaignView): string {
     const { world, playerActor: you, readout: { partyIds } } = at;
-    return JSON.stringify([this.those(at, partyIds).map(({ id, base, state: s }) => [id, base, s.hp, s.mana, s.daily,
-      s.ready, s.learnedAbilities, s.conditions.map(c => c.id).filter(c => !Flames.idle(c)),
+    return JSON.stringify([you && world.one('at', you), this.those(at, partyIds).map(({ id, base, state: s }) => [id,
+      base, s.hp, s.mana, s.daily, s.ready, s.learnedAbilities,
+      s.conditions.map(c => c.id).filter(c => !Flames.idle(c)),
       s.inventory?.filter(i => i.equipped)]), Environment.encounter(world, you, [...partyIds])]);
   }
   private static those({ readout }: CampaignView, ids: readonly string[]): Creature[] {

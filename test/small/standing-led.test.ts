@@ -1,5 +1,11 @@
-import { describe, it } from 'bun:test';
+import { describe, expect, it } from 'bun:test';
+import { StandingAhead } from '../../src/campaign/standing-ahead';
+import { DangerSense } from '../../src/presentation/danger-sense';
+import { Guarded } from '../../src/presentation/guarded';
+import { LedUnchosen } from '../../src/presentation/led-unchosen';
+import { ReckonedAhead } from '../../src/presentation/reckoned-ahead';
 import { Stood } from '../support/stood';
+import { Tiny } from '../support/tiny';
 
 // The time an act takes left the company another on the page after it, though the act did nothing to them, and every
 // band was weighed again there: two hours waited in which a ward and a candle went out, 552 fights and 774, and a road
@@ -15,4 +21,27 @@ describe('the bands about a company, once the time of an act has left it otherwi
   // A cure guessed at by other dice than its own was 792 fights played for nobody.
   it('are weighed by fights played before a cure, by what it will mend', () =>
     Stood.same(/^field_spell\(.*cure/, { calling: 'cleric', hp: 2, led: true }), 20_000);
+  // The band a step past where a road ends is asked of first there, and no page before it need have asked: at the foot
+  // of a howe, whether to lead on up to its watchers had taken 192 fights (OR-13454).
+  it('are weighed before the place the page leads to is come to, where they are about that place alone', async () => {
+    const t = await Tiny.start(`${['green', 'lane', 'field', 'mound', 'lookout'].map(id =>
+      `Place ${id} "the ${id}" is room outdoors.`).join('\n')}
+      Passage gate "the gate" is path between green and lane. Passage stile "the stile" is path between lane and field.
+      Passage track "the track" is path between field and mound. Passage steep "the steep" is path between mound and lookout.
+      Person pack "the pack" at lookout { Role "a pack". Species wolf. Numbers 1. Temperament savage. Lair lookout. }
+      Company party "You" of 2 at mound. Goal false.`,
+    { party: ['Wynn', 'Thea'].map(name => ({ name, raceId: 'human', classId: 'warrior' })), seed: 'b',
+      horizon: ['inhabitants'] });
+    for (const way of ['track,field', 'stile,lane', 'gate,green']) { await t.perform(`go(t__${way.replace(',', ',t__')})`); }
+    const { campaign } = t;
+    LedUnchosen.led(campaign, 't__green', [{ choice: 'to:t__mound' }], []);
+    DangerSense.forget();
+    // The player reads for as long as there is anything to reckon.
+    Array.from(ReckonedAhead.steps(campaign, (at, of) => StandingAhead.of(at, of)));
+    const read = DangerSense.played, asked = () => { Guarded.hostile(campaign, 't__lookout'); return DangerSense.played - read; };
+    expect(asked()).toBe(0);
+    // Nothing kept, it is asked of them there by fights.
+    DangerSense.forget();
+    expect(asked()).toBeGreaterThan(0);
+  }, 20_000);
 });
