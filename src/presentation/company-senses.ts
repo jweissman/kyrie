@@ -150,6 +150,11 @@ export class CompanySenses {
       && (['offers', 'sells'].some(r => w.relates(r) && w.related(r, who).length > 0)
         || w.relates('soldBy') && w.relatedTo('soldBy', who).length > 0);
   }
+  // The house of trade somebody keeps, by their sign over it: none for whoever only stands somewhere.
+  static house(campaign: CampaignView, who: string): string | undefined {
+    const at = this.kept(campaign.module, who);
+    return at && this.sign(campaign, who, at) ? at : undefined;
+  }
   // Whether someone is the company's own family (kin: the drover's son's mother), known before the life's first day.
   static family(campaign: CampaignView, who: string): boolean {
     const w = campaign.world;

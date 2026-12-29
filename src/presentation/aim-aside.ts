@@ -413,10 +413,13 @@ export class AimAside {
   }
   // Toward somebody the company knows no place of: that is what the aim waits on, by name. Told of the bounty on Thane
   // Mórrach, a company read for ten pages that nothing where it stood bore on it (OR-12844).
+  // Never that nobody has told it of one it has met: where it last saw them, and that they are gone (OR-13417).
   static unplaced(campaign: CampaignView, who: string): string | undefined {
     if (!Object.hasOwn(campaign.readout.inhabitants, who)) { return undefined; }
-    const name = CompanySenses.label(campaign, who);
-    return `Nobody has told you where ${name} ${Counted.several(name) ? 'are' : 'is'}.`;
+    const name = CompanySenses.label(campaign, who), last = CompanyRecall.of(campaign).lastAt(who);
+    const [were, are] = Counted.several(name) ? ['were', 'are'] : ['was', 'is'];
+    return last ? `${this.upper(name)} ${were} last seen at ${CompanySenses.label(campaign, last)}, and ${are} not there now.`
+      : `Nobody has told you where ${name} ${are}.`;
   }
   private static been(campaign: CampaignView, place: string): boolean {
     const byId = EntityIndex.of(campaign.module.entities).byId;
@@ -499,8 +502,10 @@ export class AimAside {
   private static onward(campaign: CampaignView, to: string): string {
     // Of someone, to where the company knows them to be: at the ore pass, two rooms from the miner it had found, the
     // page had said that it knew no way to them (OR-11797).
-    const plan = Itineraries.plan(campaign, CompanyRecall.where(campaign, to) ?? to);
-    const name = CompanySenses.label(campaign, to);
+    // Of one it knows no place of, that, and never that it knows no way there (OR-13417).
+    const at = CompanyRecall.where(campaign, to), lost = at ? undefined : this.unplaced(campaign, to);
+    if (lost) { return lost; }
+    const plan = Itineraries.plan(campaign, at ?? to), name = CompanySenses.label(campaign, to);
     if (!plan?.legs.length) { return `You know of ${name}, and of no way there from here.`; }
     const first = CompanySenses.label(campaign, plan.legs[0]!.to), on = plan.legs.length > 1;
     const far = `${this.time(plan.minutes)} from here${on ? `, by ${first}` : ''}`;

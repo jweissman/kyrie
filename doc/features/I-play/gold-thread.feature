@@ -1521,4 +1521,15 @@ Feature: Aims and the gold thread
     Test: are every one of them behind that row or before it, and none on the page after
     Status: closed (28 Dec, ways-row-1228): More ways… has every way that its page does not lead with, where the three
       pages it asks on hold them, as they do a village's green's six; else as few as bring the place to two pages
+
+  @OR-13417 @P2 @defect
+  Scenario: Whoever keeps a house in a town is known to be found at it
+    Wanted: Deep in the barrow, with word of a sister to ask of Finnan, the page said "Nobody has told you where Finnan
+      is", in a village whose green has the row "To Finnan's house" | s0's commoner led, step 153, 28 December
+    Spec: test/a-keeper-out.test.ts
+    In: somebody an aim is toward, not where the company has seen them
+    Test: is looked for at the house they keep, by its sign, never met
+    Status: closed (28 Dec, few-topics-1228): whoever lets a bed or sells wares under a roof is looked for there once
+      the company knows a way to the door, met or not; anybody else it has seen to be gone was last seen somewhere, and that
+      is said
     When: M22-beta, Game

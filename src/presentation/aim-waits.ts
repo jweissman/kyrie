@@ -104,10 +104,17 @@ export class AimWaits {
   private static offered(campaign: CampaignView, step: ProcessStep, at: string): boolean {
     return Acts.at(campaign, at, new Set([step.act])).length > 0;
   }
-  // Whoever an act done here for the aim wants here, and who is not: seen to be gone, never where they are.
+  // Whoever an act done here for the aim wants here, or whom it is toward and who keeps this house
+  // (CompanyRecall.home), and who is not: seen to be gone, never where they are.
   static away(campaign: CampaignView, def: Objective, here: string): string | undefined {
-    return this.places(campaign, def).filter(x => x.at === here).flatMap(x => x.wants)
-      .find(id => EntityIndex.of(campaign.module.entities).byId.has(id) && CompanyRecall.where(campaign, id) !== here);
+    const wanted = this.places(campaign, def).filter(x => x.at === here).flatMap(x => x.wants)
+      .filter(id => EntityIndex.of(campaign.module.entities).byId.has(id));
+    return wanted.find(id => CompanyRecall.where(campaign, id) !== here || this.out(campaign, id, here))
+      ?? (def.toward ?? []).find(id => this.out(campaign, id, here));
+  }
+  // Whether somebody keeps the house the company is in, and it has seen that they are not in it.
+  private static out(campaign: CampaignView, id: string, here: string): boolean {
+    return !!CompanyRecall.of(campaign).lastAt(id) && CompanyRecall.where(campaign, id) === here;
   }
   // Whether every act that would bring what it waits on about is somebody's whom the company does not know.
   static unmet(campaign: CampaignView, def: Objective): boolean {
