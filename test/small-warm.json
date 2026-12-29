@@ -504,6 +504,7 @@
     "test/small/fight-over-no-intent.test.ts": 0,
     "test/small/fight-over-stays-over.test.ts": 115,
     "test/small/fight-pace.test.ts": 5,
+    "test/small/fight-page-alone.test.ts": 469,
     "test/small/fight-portraits.test.ts": 141,
     "test/small/fight-reckoned-after.test.ts": 1046,
     "test/small/fight-record-kept.test.ts": 1,

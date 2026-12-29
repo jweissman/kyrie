@@ -18,11 +18,10 @@ import { ScreenEconomy } from './screen-economy';
 import type { Typed } from './line-moments'; import { ToldConsequences } from './told-consequences'; import { AimMet } from './aim-met';
 import { Spoken } from './spoken'; import { Hand } from './hand'; import { Acting } from '../narrative/acting'; import { PlayerView } from './player-view'; import { CampaignReading } from './campaign-reading'; import { SpeechOwed } from './speech-owed'; import type { Owed } from './speech-turns';
 import { Prologue, type Opening, type Told as Opened } from './prologue';
-import { Strangers } from './strangers'; import { Succession } from './succession'; import { Readings } from './readings'; import { WentBy } from './went-by'; import { RowsNamed } from './rows-named';
-import { Compass } from './compass'; import { Noted, type Note } from './noted';
-import { Likenesses } from './likenesses'; import { LensSubjects } from './lens-subjects';
-import { ToldOnce } from './told-once'; import { FightFates } from './fight-fates'; import { Toasts, type Toast } from './toasts'; import { CompanyRecall } from './company-recall';
-import { Glance } from './glance'; import { LedPages } from './led-pages'; import { PlayerRevision } from './player-revision'; import { Grounds } from './grounds'; import { CompanySenses } from './company-senses'; import { Instruments } from './instruments'; import { Introduced } from './introduced'; import { LitPlace } from './lit-place';
+import { Strangers } from './strangers'; import { Readings } from './readings'; import { WentBy } from './went-by';
+import { Noted, type Note } from './noted';
+import { FightFates } from './fight-fates'; import type { Toast } from './toasts'; import { CompanyRecall } from './company-recall';
+import { Glance } from './glance'; import { LedPages } from './led-pages'; import { PlayerRevision } from './player-revision'; import { Grounds } from './grounds'; import { CompanySenses } from './company-senses'; import { LitPlace } from './lit-place';
 import { SceneBudget } from './scene-budget'; import { Voice } from '../narrative/voice';
 import { GlanceLines } from './glance-lines';
 import { AskedAbout } from './asked-about'; import { HeardAlike } from './heard-alike';
@@ -114,19 +113,16 @@ export class Narrator {
   // page's host heads a copy). An opening is told once, as it is asked.
   static leaf(...a: Parameters<typeof Narrator.leafed>): Leaf {
     const [campaign, screen, told, opening] = a;
-    return opening ? this.told(...a) : PlayerRevision.of(campaign).keyed('leaf', [Grounds.of(campaign), screen, told],
-      () => this.told(...a));
+    return opening ? this.told(...a) : PlayerRevision.of(campaign).keyed('leaf',
+      [Grounds.of(campaign), screen, told, campaign.fighting], () => this.told(...a));
   }
   // The page the player is shown, by the client that draws it: its leaf, and what it leads with remembered against the
-  // next command. Whatever else asks a leaf only reads it (a card, the map, the page read ahead; LedPages). So does a
-  // fight's page, drawn while the act that began it is still under way: it leads with none of the place's rows, and had
-  // stood in place of the page the act was chosen from. A thing knocked down in a choir, and a fight come of it,
-  // "Nothing at the choir bears on your aim now" was said from the next room on, with more of the halls to see
-  // (OR-13441).
-  static shown(...a: Parameters<typeof Narrator.leafed>): Leaf {
-    const leaf = this.leaf(...a);
-    return a[0].fighting ? leaf : LedPages.shown(leaf);
-  }
+  // next command. Whatever else asks a leaf only reads it (a card, the map, the page read ahead; LedPages). A fight's
+  // page, drawn while the act that began it is still under way, leads with none of the place's rows (Glance.led), so
+  // nothing is remembered of it, and the page the act was chosen from stands: a thing knocked down in a choir, and a
+  // fight come of it, "Nothing at the choir bears on your aim now" had been said from the next room on, with more of
+  // the halls to see (OR-13441).
+  static shown(...a: Parameters<typeof Narrator.leafed>): Leaf { return LedPages.shown(this.leaf(...a)); }
   private static told(...a: Parameters<typeof Narrator.leafed>): Leaf {
     return Costs.time('leaf', () => a[0].within(() => Narrator.leafed(...a)));
   }
@@ -195,16 +191,11 @@ export class Narrator {
       ...told?.moved ? { moved: true } : {}, ...journey.length ? { journey } : {},
       ...seen.roll && presence.includes(seen.roll) ? { roll: seen.roll } : {},
     });
-    // And, as an aim followed is seen through, what pulls next (see Succession, PL-06).
+    // And what its place leads to (Glance.led).
     const spent = told?.moved ? SceneBudget.came(arrival, gone, glanced.unsaid) : undefined;
-    const glance = Costs.time('glance', () => Glance.of(campaign, screen, told, { kept,
-      known, changed: fresh, gone, ...spent === undefined ? {} : { spent }, opened: !!opening,
-      ...opening ? { apart: this.apart(screen, opening) } : {} }));
-    const whole = { ...ToldOnce.changed(Introduced.warned(RowsNamed.with(glance, screen), leaf, screen), leaf),
-      ...Succession.next(campaign, screen, told), ...Compass.of(campaign, screen, glance) };
-    return LedPages.with({ ...Introduced.said(leaf, whole, screen), ...Toasts.on(campaign, told?.event, leaf),
-      instruments: Instruments.of(campaign, screen),
-      glance: Likenesses.with(LensSubjects.with(campaign, screen, whole), screen) }, LedPages.of(glance));
+    return Glance.led(campaign, screen, told, { leaf, telling: { kept, known, changed: fresh, gone,
+      ...spent === undefined ? {} : { spent }, opened: !!opening,
+      ...opening ? { apart: this.apart(screen, opening) } : {} } });
   }
   // What came of a command and what the place come to says, as the leaf's telling begins: read by the leaf, and by a
   // journey's leg passed, told by what came of it alone (see passed).
