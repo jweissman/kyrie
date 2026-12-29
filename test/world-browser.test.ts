@@ -86,7 +86,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a generated world in the browser', 
     await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
     await SetOut.now(page);
     await page.waitForSelector('[data-mode="explore"]', { timeout: 60000 });
-    await driver.pick(c => /^exit:.*market/.test(c.id), 'the market-place');
+    await driver.pick(c => /^To the market-place/.test(c.label), 'the market-place');
     await Rail.open(page, 'go');
     const names: boolean[] = [];
     await LensPages.every(page, async () => {

@@ -190,13 +190,11 @@ export class ZxHour {
     await this.page.waitForFunction('window.kyrieMono.inspect().mode === "explore"', null, { timeout: 180000 });
     await this.page.waitForSelector('.zx:not([aria-busy]) .zx-row', { timeout: 60000 });
     await this.look('the town');
-    if (await this.take(/^Talk to/)) { await this.look('a talk'); await this.leaves(); }
+    // The reference life begins in a village (DR-510): somebody on its green asked to come along, and its trader at the
+    // gate, a way the green's own rows name.
+    if (await this.take(/^(Talk to|Ask) [A-Z]/)) { await this.look('a talk'); await this.leaves(); }
     await this.look('the scene again');
-    // The store, from wherever the first scene is: straight to it where a way says so, else by the town's open place.
-    if (!await this.find(/store$/)) {
-      await this.find(/^To the (landing|market|green|square|quay)/);
-      await this.find(/store$/);
-    }
+    await this.find(/^To the gate/);
     await this.look('the store');
     // Its keeper, before whoever else is in it for hire.
     await this.find(/^Talk to Levan/);

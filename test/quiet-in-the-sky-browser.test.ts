@@ -40,7 +40,8 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('The Quiet in the Sky in the browser
     await act(d, 'To Larum street', 'Into the Hark');
     expect(await text(page)).toMatch(/BALLAD OF HALVARD ELD/);
     if (shots) { await page.screenshot({ path: `${shots}/browser-2-hark.png` }); }
-    await act(d, 'Talk to Bet Garside', 'Ask why she cannot sleep');
+    // Her row on the page says what she is asked (why she cannot sleep), and asks it at the one press.
+    await act(d, 'Talk to Bet Garside');
     if (shots) { await page.screenshot({ path: `${shots}/browser-3-bet.png` }); }
     // Nobody takes a leave: the talk turns to the house's own rows and out (OR-13285).
     await d.back();

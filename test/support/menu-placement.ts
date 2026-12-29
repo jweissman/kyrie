@@ -30,8 +30,9 @@ export class MenuPlacement {
       const W = innerWidth, H = innerHeight;
       const menus = Array.from(document.querySelectorAll('[data-menu]')).filter(m =>
         !m.parentElement?.closest('[data-menu]') && !m.closest('[aria-hidden="true"]'));
+      // The × a page is left by stands in the page's corner, no row of its column (DR-540).
       const rows = menus.flatMap(m => Array.from(m.querySelectorAll('.choice-row, [data-act], button')))
-        .map(e => e.getBoundingClientRect()).filter(r => r.width > 2 && r.height > 2 && r.bottom > 0 && r.top < H
+        .filter(e => !e.matches('[data-control="page-away"]')).map(e => e.getBoundingClientRect()).filter(r => r.width > 2 && r.height > 2 && r.bottom > 0 && r.top < H
           && r.right > 0 && r.left < W);
       if (!rows.length) { return undefined; }
       const x = Math.min(...rows.map(r => r.left)), y = Math.min(...rows.map(r => r.top));

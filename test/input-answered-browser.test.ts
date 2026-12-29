@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import type { Browser, Page } from 'playwright-core';
 import { SiteBuild } from '../src/cli/site-build';
+import { LensPages } from './support/lens-pages';
 import { MonoBrowser } from './support/mono-browser';
 import { Rail } from './support/rail';
 import { RunnerSpeed } from './support/runner-speed';
@@ -91,18 +92,31 @@ class Answered {
     for (let turn = 0; turn < 8; turn++) {
       await this.mapped(page);
       if (await page.locator(this.ways.of).count()) { return true; }
-      const more = page.locator('[data-act="place:more"]:visible');
+      // The ways the four have no room for are under a row of their own (More ways…: WaysRow), before the page after.
+      const ways = page.locator('[data-act="place:kind:ways"]:visible');
+      const more = await ways.count() ? ways : page.locator('[data-act="place:more"]:visible');
       if (!await more.count() && await page.locator('.rail-mark.opens-go').count()) {
         await Rail.open(page, 'go').catch(() => undefined);
-        await Answered.idle(page);
-        await this.mapped(page);
-        return !!await page.locator(this.ways.of).count();
+        return this.lensed(page);
       }
       if (!await more.count()) { return false; }
       await more.first().click();
       await Answered.idle(page);
     }
     return !!await page.locator(this.ways.of).count();
+  }
+  // Through the places lens's own pages, a town's own ways first among them and its houses a page on (the Lucky Phoenix
+  // of a landing whose four lead with the aim's way, its people and its notice).
+  private static async lensed(page: Page): Promise<boolean> {
+    for (let turn = 0; turn < 8; turn++) {
+      await Answered.idle(page);
+      await this.mapped(page);
+      if (await page.locator(this.ways.of).count()) { return true; }
+      const more = page.locator(LensPages.pager);
+      if (!await more.count()) { return false; }
+      await more.first().click();
+    }
+    return false;
   }
   // Each way drawn that is a journey over the country, marked so on the page: one the place's own choices do not hold
   // by a step (go), which are the map's.
