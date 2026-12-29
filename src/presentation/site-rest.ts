@@ -305,6 +305,17 @@ export class SiteRest {
     const why = over && this.standing(at, here, over) || fight && `${fight}.`;
     return this.across(at, here, to) ?? `${why ? `${why} ` : ''}Not yet seen: ${name(to)}.`;
   }
+  // Why the gold goes on to a room not yet seen (to) with another beside this one gone by: the fight there. In a choir
+  // whose stone hummed the louder toward the tuning-room, the gold had gone to the school, and to the cantors' rooms,
+  // and no page there said why it was not the way (OR-13442; impatient-presser-v3-11, P65 and P78).
+  static passed(at: Read, here: string, to: string): string | undefined {
+    const { campaign } = at, { byId } = EntityIndex.of(campaign.module.entities);
+    const site = SiteOutsides.siteOf(byId, here), been = VisitedPlaces.of(campaign, campaign.playerActor ?? 'party');
+    const over = site && KnownWays.stand(campaign, here).ways.map(w => w.to).find(id => id !== to && !been.has(id)
+      && SiteOutsides.siteOf(byId, id) === site && Guarded.fallOn(campaign, id) && Guarded.dreading(campaign, id));
+    const name = CompanySenses.label.bind(CompanySenses, campaign);
+    return over ? `${this.standing(at, here, over) ?? `${this.fight(name(over))}.`} Not yet seen: ${name(to)}.` : undefined;
+  }
   // Of a fight gone round, who is known to be beyond the company, here or in the room gone round, and what is wanted
   // first. The walking dust before her at the foot of the stair, a hasty warrior had been told only that "In the choir
   // is a fight you could fall in", and that it was more hands she wanted some eighteen presses on (OR-13094).

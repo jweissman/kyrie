@@ -170,8 +170,10 @@ export class AimLed {
     const way = into[0] ?? SnareRound.safe({ eligible: c.eligible, cands: c.cands },
       { to, grave: AimAnswer.grave, next, ...unlit ? { unlit } : {} }) ?? this.past(c, next) ?? this.onward(c, next);
     if (way) {
-      const past = SiteRest.across({ campaign: c.campaign }, c.here, c.to(way) ?? '');
-      return this.back(c, way) ?? AimAnswer.gold(AimAnswer.plain(c.acts), way, past ?? said, this.walk(c, way));
+      const { campaign, here } = c, to = c.to(way) ?? '', past = SiteRest.across({ campaign }, here, to);
+      const by = past ? undefined : SiteRest.passed({ campaign }, here, to);
+      const on = AimAnswer.gold(AimAnswer.plain(c.acts), way, past ?? by ?? said, this.walk(c, way));
+      return this.back(c, way) ?? (by ? AimAnswer.needed(on) : on);
     }
     if (unlit && !!next && unlit.has(next)) { return this.unlit(c); }
     // Its row is drawn, plain, with what it risks: at the gate-hall "Down to the pipe gallery by the great pipe: your

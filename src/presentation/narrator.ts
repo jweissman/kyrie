@@ -118,8 +118,15 @@ export class Narrator {
       () => this.told(...a));
   }
   // The page the player is shown, by the client that draws it: its leaf, and what it leads with remembered against the
-  // next command. Whatever else asks a leaf only reads it (a card, the map, the page read ahead; LedPages).
-  static shown(...a: Parameters<typeof Narrator.leafed>): Leaf { return LedPages.shown(this.leaf(...a)); }
+  // next command. Whatever else asks a leaf only reads it (a card, the map, the page read ahead; LedPages). So does a
+  // fight's page, drawn while the act that began it is still under way: it leads with none of the place's rows, and had
+  // stood in place of the page the act was chosen from. A thing knocked down in a choir, and a fight come of it,
+  // "Nothing at the choir bears on your aim now" was said from the next room on, with more of the halls to see
+  // (OR-13441).
+  static shown(...a: Parameters<typeof Narrator.leafed>): Leaf {
+    const leaf = this.leaf(...a);
+    return a[0].fighting ? leaf : LedPages.shown(leaf);
+  }
   private static told(...a: Parameters<typeof Narrator.leafed>): Leaf {
     return Costs.time('leaf', () => a[0].within(() => Narrator.leafed(...a)));
   }

@@ -179,7 +179,8 @@ describe('the rest of a site', () => {
     const left = 'What is left of the old woods lies past more than you can take as you stand: more hands, or more '
       + 'seasoning, first.';
     expect(read).toEqual([[['region__ride'], ['To the old ride'],
-      'Nothing here is known to hold what your aim waits on: the old woods are still to be explored.'],
+      // With the hollow beside her, why the way is not by it (OR-13442).
+      'In the wolf hollow is a fight you could fall in. Not yet seen: the old ride.'],
     [['region__ride'], [], left], [['region__hollow'], [], left]]);
   });
 });
