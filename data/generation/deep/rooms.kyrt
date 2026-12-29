@@ -350,7 +350,7 @@
     Says "{told}".
     On discuss { Assert knows(actor, mint_sought). }
   }
-  Objective mint_seek when seeks(party, mint_sought) and mint_claim(mint_8_guard, {patron}) until been(party, mint_8) toward mint_8 "Go down to {boss}, in {house}.".
+  Objective mint_seek when seeks(party, mint_sought) and mint_claim(mint_8_guard, {patron}) until been(party, mint_8) toward mint_8 "Find {boss}, in {house}.".
   Kind mint_pledge_kind "{pledge}" like signal_whistle described "{lent}".
   Item mint_pledge "{pledge}" is mint_pledge_kind nowhere.
   Passage mint_private "{link}" is stair between mint_1 and mint_{node} taking 10 minutes opening when mint_aided() "{person} can open it.".
