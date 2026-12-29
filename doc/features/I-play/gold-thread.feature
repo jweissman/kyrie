@@ -1455,3 +1455,9 @@ Feature: Aims and the gold thread
     Test: give the four to the moves of what the company is engaged in, every one of them
     Status: closed (28 December, village-4): the moves of cards or a riddle hold the first page while the company is engaged, and the ways are not gathered into it.
     When: A company sits down to cards at a place of many ways.
+
+  Scenario: is whoever it is toward, where the company was told they are, and no wood beside the way that could teach as much
+    Spec: test/small/aim-lead.test.ts
+    In: the aim followed and its next step
+    Test: is whoever it is toward, where the company was told they are, and no wood beside the way that could teach as
+      much
