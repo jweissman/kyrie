@@ -32,6 +32,16 @@ const venomousBreeds = [
   'snake/large_viper', 'snake/huge_viper',
 ];
 const kept = JSON.parse(readFileSync('data/sources/srd35/encounters.json', 'utf8')) as Encounters;
+it('distinguishes held patterns from independent recovery rolls in the manifest', () => {
+  const records = SrdManifest.entries();
+  for (const id of ['hypnotic-pattern', 'rainbow-pattern']) {
+    const pattern = records.find(r => r.id === id)!;
+    expect(pattern.grade).toBe('E3');
+    expect(pattern.missing).not.toContain('duration.concentration');
+  }
+  expect(records.find(r => r.id === 'scintillating-pattern')!.missing).toContain('duration.concentration');
+});
+
 describe('the SRD fidelity census', () => {
   it('counts travellers together and reads a limit on object size as one target', () => {
     for (const [id, key] of [['word_of_recall', 'word-of-recall'], ['greater_teleport', 'teleport-greater']] as const) {

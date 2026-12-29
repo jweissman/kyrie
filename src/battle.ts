@@ -368,12 +368,7 @@ export class Battle {
     this.cursor = 0;
     this.history.push({ type: 'initiative', turn: this.turn, order: rolls }); this.expressions.keyed(`${this.rounds}:round`);
     if (this.areas.any) { this.areas.renew(living); }
-    const at = this.context();
-    for (const f of living) {
-      // One who guards themselves guards until their own next turn (Guarding).
-      for (const s of f.statuses.filter(c => !c.clock && !c.waits && !Effects.status(c.id).braces)) { s.remaining--; }
-      Effects.expire(f, s => !s.clock, at);
-    }
+    ShakingOff.round(living, this.context());
     if (this.areas.any) {
       this.areas.advance(this.context(), this.rounds, this.draws, AbilityUse.effectOn);
       this.finishIfEliminated(); if (this.outcome) { return; }

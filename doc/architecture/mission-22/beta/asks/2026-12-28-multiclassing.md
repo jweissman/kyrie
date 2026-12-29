@@ -1,0 +1,1 @@
+Just a tiny question, and don't let it derail your broader effort (please do keep pushing!) but I wonder how large the blockers are to support multiclassing? It seems "big" in that we'd need to adapt a lot of engine code and potentially UI support etc. Please keep pushing on SRD closeout critical path derisking if you like though

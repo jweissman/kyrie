@@ -66,7 +66,7 @@ export interface Fighter {
   // Successful saves in Orsino's limited categories. Fortitude, Reflex and Will never spend these.
   saved?: Record<string, number>;
   // Successive turns share resistance rolls. A channel can also exclude previous targets.
-  channel?: { spell: string; level: number; targets: string[]; remaining: number;
+  channel?: { spell: string; level: number; targets: string[]; remaining: number; holding?: string;
     resistance?: Record<string, boolean> };
   cooldowns: Record<string, number>;
   // A big blow this creature is winding up, to land on its next turn unless it is interrupted; and the harm it has

@@ -4260,6 +4260,12 @@ Take on a sustained tranche of SRD alignment. Measure distinct titles and prove 
 rules in play. Begin with recipients, resistance and duration across both spellbooks.
 Source: asks/2026-12-28-srd-tranche.md. Row: OR-13227.
 
+### DR-525 · Assess multiclassing while continuing SRD closeout · 2026-12-28 · active
+
+Keep the SRD work moving. Record the multiclass dependencies in the closeout review.
+The question leaves the single-class rule in place for now.
+Source: asks/2026-12-28-multiclassing.md.
+
 ### DR-610 · The title's company is drawn by a kind, hue among them, and a company is composed by its figures wherever it stands · 2026-12-29 · active
 
 The owner: "why not have a character spread organized by atlas colors, or just in hue order?", "the transparency looks a

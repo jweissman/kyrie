@@ -335,3 +335,51 @@ describe('spells across a rank', () => {
     expect(area.any).toBe(false);
   });
 });
+
+describe('concentration after a burst', () => {
+  it('holds the original audience for an action each round and counts down only after release', () => {
+    for (const [id, tail] of [['hypnotic_pattern', 2], ['rainbow_pattern', 8]] as const) {
+      const mage = { ...adept([id], 8), intelligence: 60 }, victim = foe();
+      const tier = lookup(id).spell!.level - 1;
+      mage.slots = mage.slots!.map((_, i) => Number(i === tier));
+      mage.ready = mage.slots.map(n => n ? [id] : []);
+      mage.prepared = structuredClone(mage.ready);
+      const b = new Battle({ id, combatants: [mage, victim], abilities: Content.abilities }, 'hall', 100);
+      const act = (ability: string) => b.step(b.legalCommands().find(c => c.ability === ability)!);
+      const held = () => holds(b.state.combatants.find(f => f.id === victim.id)!, 'fascinated');
+      const slots = () => b.state.combatants.find(f => f.id === mage.id)!.slots;
+      expect(b.legalCommands().some(c => c.ability === 'maintain_concentration')).toBeFalse();
+      expect(act(id).filter(e => e.type === 'save')).toHaveLength(1);
+      const cast = held()!.dispelGroup, paid = [...slots()!];
+      expect(cast).toBeDefined();
+      expect(paid[tier]).toBe(0);
+      expect(b.legalCommands().some(c => c.ability === id)).toBeFalse();
+      for (let round = 0; round < 3; round++) {
+        expect(CombatModel.build(b, undefined, undefined, { quick: true }).abilities.map(a => a.name)).toContain('Maintain Concentration');
+        expect(act('maintain_concentration').filter(e => e.type === 'save' || e.type === 'resist')).toEqual([]);
+        expect(held()).toMatchObject({ dispelGroup: cast, remaining: tail });
+        expect(slots()).toEqual(paid);
+      }
+      for (let left = tail - 1; left >= 0; left--) {
+        act('wait');
+        expect(held()?.remaining ?? 0).toBe(left);
+        expect(b.legalCommands().some(c => c.ability === 'maintain_concentration')).toBeFalse();
+      }
+      expect(held()).toBeUndefined();
+    }
+  });
+
+  it('loses concentration to injury and never borrows another caster’s fascination', () => {
+    const id = 'hypnotic_pattern', mage = adept([id]), victim = foe();
+    const { cast, context } = trial(mage, [victim]);
+    cast(id, victim.id);
+    expect(mage.channel?.holding).toBe(holds(victim, 'fascinated')!.dispelGroup);
+    const other = { ...adept([id]), id: 'second' };
+    trial(other, [victim]).cast(id, victim.id);
+    expect(other.channel).toBeUndefined();
+    Effects.damage(mage, { type: 'true', amount: 100, triggers: false }, context);
+    expect(context.events).toContainEqual(expect.objectContaining({ type: 'check', success: false }));
+    expect(mage.channel).toBeUndefined();
+    expect(holds(victim, 'fascinated')?.remaining).toBe(2);
+  });
+});

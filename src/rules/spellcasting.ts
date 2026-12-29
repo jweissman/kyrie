@@ -17,7 +17,7 @@ import { DailyUses, type Daily, type InnateSpells } from './daily-uses';
 interface Caster { experience?: number;
   slots?: number[]; mana: number; prepared?: string[][]; ready?: string[][]; innate?: string[];
   innateSpells?: InnateSpells;
-  level?: number; daily?: Daily; channel?: { spell: string; remaining: number } }
+  level?: number; daily?: Daily; channel?: { spell: string; remaining: number; holding?: string } }
 interface Spell { id?: string; cost?: number; spell?: { level: number }; uses?: number }
 
 // Spellcasting by slots, as the SRD has it. A caster has slots for each spell level, from its class table and level.
@@ -102,7 +102,8 @@ export class Spellcasting {
   }
   // A spell draws on ready slots or the innate pool. A daily limit can further restrict either.
   static casts(caster: Caster, ability: Spell): number {
-    if (caster.channel && caster.channel.spell === ability.id) { return caster.channel.remaining; }
+    const { channel } = caster;
+    if (channel && !channel.holding && channel.spell === ability.id) { return channel.remaining; }
     const slots = (caster.ready ?? []).slice(Math.max(0, Metamagic.slot(ability) - 1));
     const ready = DailyUses.innate(caster, ability) ? Infinity : slots.reduce((n, r) => n + r.length, 0);
     return Math.max(0, Math.min(SpellModes.available(caster, ability.id), DailyUses.left(caster, ability) ?? Infinity,
@@ -111,12 +112,19 @@ export class Spellcasting {
   // Whether it can be used now: what it costs is there, and what it can do only so often a day is not used up (an
   // innate spell draws on its kind's spells a day: see DailyUses).
   static affordable(caster: Caster, ability: Spell): boolean {
-    if (caster.channel && caster.channel.spell === ability.id) { return true; }
+    if (caster.channel && !caster.channel.holding && caster.channel.spell === ability.id) { return true; }
     if (!SpellModes.available(caster, ability.id)) { return false; }
     if (!DailyUses.ready(caster, ability)) { return false; }
     if (ability.spell && caster.innate?.includes(ability.id ?? '')) { return true; }
     if (ability.spell) { return !this.needsSlot(ability) || this.slotFor(caster, ability) !== undefined; }
     return (ability.cost ?? 0) <= caster.mana;
+  }
+  static readonly maintain = 'maintain_concentration';
+  static readonly maintenance: ArenaAbility = { id: Spellcasting.maintain, name: 'Maintain Concentration',
+    effects: [], description: 'Keep the spell on its original subjects without spending another slot. Taking another action releases it.' };
+  static holding(actor: Fighter, fighters: readonly Fighter[]): boolean {
+    const cast = actor.channel?.holding;
+    return !!cast && fighters.some(f => f.hp > 0 && f.statuses.some(s => s.dispelGroup === cast));
   }
   static readonly weapon = ['melee', 'ranged'];
   // A sustained sequence reuses its audience. Other channels exclude each earlier target.
@@ -133,7 +141,12 @@ export class Spellcasting {
   }
   // Spend the action and its resources once, even if concentration subsequently fails.
   static commit(actor: Fighter, ability: ArenaAbility, target: string) {
-    const prior = actor.channel?.spell === ability.id ? actor.channel : undefined;
+    if (ability.id === this.maintain) {
+      if (!actor.channel?.holding) { throw new Error('No spell to maintain'); }
+      actor.cooldowns[ability.id] = 1;
+      return;
+    }
+    const prior = actor.channel?.spell === ability.id && !actor.channel.holding ? actor.channel : undefined;
     if (prior?.targets.includes(target)) { throw new Error('Already targeted in this casting'); }
     if (!prior) { Spellcasting.spend(actor, ability); }
     delete actor.channel;

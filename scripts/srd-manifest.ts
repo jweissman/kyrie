@@ -113,7 +113,9 @@ export class SrdManifest {
     }
     return Object.entries(this.spells).map(([id, s]) => {
       const family = this.family(s), needs = this.needs(s, family);
-      const missing = needs.filter(n => !this.present.has(n)), row = rows.get(id), ours = row?.id;
+      const row = rows.get(id), ours = row?.id;
+      const held = row?.duration.verdict === 'exact' && row.duration.ours.startsWith('concentration + ');
+      const missing = needs.filter(n => !this.present.has(n) && !(held && n === 'duration.concentration'));
       const passes = row?.grades.resolution === 'pass';
       const grade: Grade = !row ? 'E0' : passes && row.grades.identity === 'proved' ? 'E3' : passes ? 'E2' : 'E1';
       return { id, name: s.name, school: s.school, family, needs, missing, grade,

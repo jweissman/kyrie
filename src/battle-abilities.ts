@@ -1,5 +1,7 @@
 import type { ArenaAbility } from 'kyr-lang';
 import type { Command } from './model';
+import { Spellcasting } from './rules/spellcasting';
+import { Parley } from './parley';
 import { AbilityIndex } from './rules/ability-index';
 
 // What one creature could do as the fight stood (key), and those it knew by id, with the abilities they are.
@@ -9,6 +11,16 @@ interface Could { key?: string; commands: readonly Command[]; known: readonly st
 // catalog for every creature's every turn, listed its ids for every act, and worked out the one acting's commands for
 // its choice, again to check the choice, and every intent's again after every act (yard-1201).
 export class BattleAbilities {
+  // These actions belong to a fight. No class learns them and each has its own eligibility rule.
+  private static readonly expanded = new WeakMap<ArenaAbility[], ArenaAbility[]>();
+  static standard(base: ArenaAbility[]): ArenaAbility[] {
+    const known = this.expanded.get(base);
+    if (known) { return known; }
+    const extra = [Parley.ability, Spellcasting.maintenance].filter(a => !base.some(b => b.id === a.id));
+    const all = extra.length ? [...base, ...extra] : base;
+    this.expanded.set(base, all);
+    return all;
+  }
   private readonly byId: ReadonlyMap<string, { a: ArenaAbility; at: number }>;
   readonly ids: string[];
   private readonly lists: Map<string, readonly ArenaAbility[]>;

@@ -249,22 +249,22 @@
     "hypnotic_pattern": {
       "name": "Hypnotic Pattern",
       "kind": "spell",
-      "description": "Fascinate up to 2d4 Hit Dice plus one per level up to ten in a burst for two rounds, weakest first. Will negates. Damage breaks the spell on one creature.",
+      "description": "Fascinate up to 2d4 Hit Dice plus one per level up to ten in a burst, weakest first. Hold their attention while you concentrate and for two rounds afterward. Will negates. Damage breaks the spell on one creature.",
       "effects": [{"kind": "apply", "target": "enemies", "status": "fascinated", "duration": 2, "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "12 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}, "targetTrait": "living", "targetWithoutStatus": "blinded", "rolledHitDice": {"kind": "deem", "expression": "2d4 + cappedLevel(10)"}}],
       "cost": 1,
-      "spell": {"tradition": "arcane", "level": 2, "school": "illusion", "subschool": "pattern", "resistance": true},
+      "spell": {"tradition": "arcane", "level": 2, "school": "illusion", "subschool": "pattern", "concentrate": true, "resistance": true},
       "area": "burst",
-      "source": {"kyr": true, "srd35": "spell:hypnotic-pattern", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Uses the duration after concentration ends. Stays in one rank. Damage breaks fascination, other threats do not. Living creatures with sight stand in for susceptible minds."}
+      "source": {"kyr": true, "srd35": "spell:hypnotic-pattern", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Stays in one rank. Damage breaks fascination, other threats do not. Living creatures with sight stand in for susceptible minds."}
     },
     "rainbow_pattern": {
       "name": "Rainbow Pattern",
       "kind": "spell",
-      "description": "Fascinate up to 24 Hit Dice in a burst for one round per level, weakest first. Will negates. Damage breaks the spell on one creature.",
+      "description": "Fascinate up to 24 Hit Dice in a burst, weakest first. Hold their attention while you concentrate and for one round per level afterward. Will negates. Damage breaks the spell on one creature.",
       "effects": [{"kind": "apply", "target": "enemies", "status": "fascinated", "duration": {"kind": "deem", "expression": "#castingLevel"}, "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "14 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}, "targetTrait": "living", "targetWithoutStatus": "blinded", "hitDice": 24}],
       "cost": 1,
-      "spell": {"tradition": "arcane", "level": 4, "school": "illusion", "subschool": "pattern", "resistance": true},
+      "spell": {"tradition": "arcane", "level": 4, "school": "illusion", "subschool": "pattern", "concentrate": true, "resistance": true},
       "area": "burst",
-      "source": {"kyr": true, "srd35": "spell:rainbow-pattern", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Uses the duration after concentration ends. Stays in one rank. Damage breaks fascination, other threats do not. Living creatures with sight stand in for susceptible minds."}
+      "source": {"kyr": true, "srd35": "spell:rainbow-pattern", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Stays in one rank. Damage breaks fascination, other threats do not. Living creatures with sight stand in for susceptible minds."}
     },
     "solid_fog": {
       "name": "Solid Fog",

@@ -524,6 +524,11 @@ Feature: Spellcasting
     In: high arcane spells
     Test: bursts four times at the chosen foe and allows a save only against a missed shot or collateral fire
 
+  Scenario: Concentration keeps a pattern on its original subjects for one slot
+    Spec: test/arcane-migration.test.ts
+    In: concentration after a burst
+    Test: holds the original audience for an action each round and counts down only after release
+
   Scenario: A shared pool of Hit Dice governs every stage of Scintillating Pattern
     Spec: test/high-magic.test.ts
     In: high magic of the two spellbooks

@@ -158,15 +158,23 @@ export class AbilityUse {
       return !!took;
     });
     context.spellSaves = prior;
-    if (!context.free && actor?.channel?.spell === ability.id && context.resisting) {
-      actor.channel.resistance = Object.fromEntries(context.resisting);
-    }
+    this.channel(ability, context);
     if (applied) { PerkTriggers.after(ability, actor, alive, context); }
     Object.assign(context, { spell, spellCastId, spellProfile });
     if (!actor || !ApparentTime.held(actor)) { Reactions.cast(ability, actor, context); }
     context.drawn = outer; context.aim = aimed; context.applies = laid; context.resisting = resisting;
-    return { outcome: applied ? failed ? 'partial' as const : 'success' as const : 'failure' as const,
+    return { outcome: applied || ability.id === Spellcasting.maintain ? failed ? 'partial' as const : 'success' as const : 'failure' as const,
       actor: actor?.id, source: context.source?.id ?? actor!.id, targets: [...touched], mana: ability.cost ?? 0 };
+  }
+  private static channel(ability: ArenaAbility, context: EffectContext) {
+    const { actor } = context;
+    if (!context.free && actor && ability.spell?.concentrate && context.spellCastId
+      && context.fighters.some(f => f.statuses.some(s => s.dispelGroup === context.spellCastId))) {
+      actor.channel = { spell: ability.id, level: ability.spell.level, targets: [], remaining: 0,
+        holding: context.spellCastId };
+    } else if (!context.free && actor?.channel?.spell === ability.id && context.resisting) {
+      actor.channel.resistance = Object.fromEntries(context.resisting);
+    }
   }
   private static resolve({ landed, first, whole, targetId, expressions, context, actor, split }: {
     landed: Effect[]; first: Fighter[] | undefined; whole: boolean; targetId: string; expressions: Expressions;

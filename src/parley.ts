@@ -90,12 +90,4 @@ export class Parley {
     return CombatChecks.made(actor, 'intimidation', { turn: at.turn, die: at.die, stat: this.stat(actor),
       difficulty: this.difficulty(fighters, at.refused) });
   }
-  // A fight's abilities with words added, once for each list (so that the catalog's is found sound once).
-  private static readonly words = new WeakMap<ArenaAbility[], ArenaAbility[]>();
-  static worded(base: ArenaAbility[]): ArenaAbility[] {
-    if (base.some(a => a.id === Parley.id)) { return base; }
-    const kept = Parley.words.get(base) ?? [...base, Parley.ability];
-    Parley.words.set(base, kept);
-    return kept;
-  }
 }
