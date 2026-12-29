@@ -1177,7 +1177,7 @@
     "test/small/round-beats.test.ts": 2,
     "test/small/routed-ambush.test.ts": 117,
     "test/small/row-contract.test.ts": 197,
-    "test/small/row-depths.test.ts": 682,
+    "test/small/row-depths.test.ts": 724,
     "test/small/row-line.test.ts": 32,
     "test/small/row-lit.test.ts": 26,
     "test/small/row-made.test.ts": 93,
