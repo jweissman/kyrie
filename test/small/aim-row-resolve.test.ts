@@ -111,6 +111,23 @@ describe('the row that takes up an aim worded as a question', () => {
     await t.perform(t.glance.acts[0]!.command!);
     expect([t.where(), t.screen.aims?.find(a => a.followed)?.id]).toEqual(['t__landing', 't__head']);
   });
+  // Out by the gate with nothing followed, no row had led in again but the aim's own, and the company that wanted its
+  // bed tapped a march out on the stones instead (returner-v3-3, P79 to P87; OR-12251).
+  it('is never the way home, which has a row of its own on the first page of the country about the town', async () => {
+    const t = await Tiny.start(`Place town "Grovewatch" is settlement. Place gate "the gate" is room within town outdoors.
+      Place green "the green" is room within town outdoors. Passage lane "the lane" is path between gate and green.
+      Place moor "the moor" is room outdoors. Passage road "the road" is path between gate and moor.
+      Place tarn "the tarn" is room outdoors. Passage track "the track" is path between moor and tarn.
+      Company party "You" of 1 at green. Goal false.
+      Objective head when true toward green "Go down the well on the green.".`, { horizon: ['probing', 'inhabitants'] });
+    const rows = () => t.glance.offer!.primary.map(o => o.label);
+    await t.perform('go(t__lane,t__gate)');
+    expect(rows()[0]).toBe('Set out down the well on the green');
+    await t.perform('go(t__road,t__moor)');
+    expect(rows()).toEqual(['Resolve to go down the well on the green', 'To the tarn', 'To the gate']);
+    await t.perform('go(t__track,t__tarn)');
+    expect(rows()).toEqual(['Set out down the well on the green', 'Back to Grovewatch']);
+  });
 });
 
 // An aim to ask someone here, said by its title ("Ask Owain"), folds into the talk that asks it ("Ask Owain about the
