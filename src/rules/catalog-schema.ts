@@ -413,6 +413,9 @@ export interface ItemKind {
   // Where it lies among the loot a room may hold (see LootTables): its own tier, where its worth would put it wrong;
   // or none, where it is no ruin's to hold (a pack mule).
   tier?: string; drops?: boolean;
+  // Why a thing has no use of its own in play and is kept for none (a gown is for being seen in): its entry says so
+  // (src/handbook/gear-uses.ts). Never beside a use.
+  idle?: string;
   // A charm (the arcana: the owner, 29 November; doc/design/arcana-2026-11-29.md (archived: docs-prune-2026-12-28)):
   // what it gives carried, in the pack,
   // beside what it gives worn in the charm slot (modifiers, the larger); what it would add to a weapon it is grafted
