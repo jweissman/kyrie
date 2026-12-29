@@ -145,9 +145,10 @@
 // are seen there (woodcraft). Written once for the four towns (OR-10824): it had been written out four times.
 --- dealer
   // sent: whoever has come to them for work, or for what pays a debt, asks that first, and who would come along after it
-  // (DR-510: led to the healer to ask about the woods, a life had been told of five for hire, and could not ask).
+  // (DR-510: led to the healer to ask about the woods, a life had been told of five for hire, and could not ask), and
+  // without having seen the woods first (a debt's had been led off the green to their edge, and straight back).
   Relation {t}_wood_sent(group, group).
-  Topic {t}_wood_asked with {dealer} "Ask {{dealer}} about {wild}" when (toldMatter({dealer}, actor) or {t}_wood_sent(actor, {dealer})) and (knows(actor, {t}_wood_seen) or been(actor, {t}_wood_edge)) once {
+  Topic {t}_wood_asked with {dealer} "Ask {{dealer}} about {wild}" when {t}_wood_sent(actor, {dealer}) or (toldMatter({dealer}, actor) and (knows(actor, {t}_wood_seen) or been(actor, {t}_wood_edge))) once {
     Says "'{advice},' says {{dealer}}. '{warned}'".
     On discuss { Assert knows(actor, {t}_wood_stones_known). }
   }
