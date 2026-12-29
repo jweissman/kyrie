@@ -1,11 +1,14 @@
 import type { WayInfo } from '../process';
+import { CompanyLodging } from './company-lodging';
 import { CompanySenses } from './company-senses';
+import { DailyNeeds } from './daily-needs';
 import type { GlancePage } from './glance-page';
 import type { Promoted, Why } from './glance-types';
 import { Guarded } from './guarded';
 import { HomeTown } from './home-town';
 import { Knowing } from './knowing';
 import { KnownWays } from './known-ways';
+import { Marks } from './marks';
 import { Promotion, type Candidate } from './promotion';
 import type { Screen } from './screen-types';
 import { WayPast } from './way-past';
@@ -26,8 +29,9 @@ export class Homeward {
   // Nor by a way at a risk (a trap risked, a way with no coming back), which the gold never carries (impatient-
   // presser-v3-3, P73: Wenna down and Tam at four, it had been gold on "Risk the humming thing … it could kill").
   static way(campaign: Campaign, screen: Screen, cands: Candidate[], cures = true): Way {
-    const healer = this.step(campaign, screen, cands, cures), bed = healer ?? this.toward(campaign, cands);
-    const town = HomeTown.rooms(campaign), risky = !!bed && this.risky(bed);
+    const near = this.nearest(campaign, cures), town = near ?? HomeTown.rooms(campaign);
+    const healer = this.step(campaign, screen, cands, { cures, near });
+    const bed = healer ?? this.toward(campaign, cands, town), risky = !!bed && this.risky(bed);
     const to = bed && screen.exits.find(e => e.id === bed.exit)?.destination;
     const past = risky ? `${to?.name ?? bed.label.split(' — ')[0]}, at a risk`
       // With no way that stands open known, the way the company knows, shut while such a band holds a room of it (the
@@ -38,40 +42,66 @@ export class Homeward {
       : !healer && this.snared(campaign, town) ? this.round(campaign, screen, cands, this.snares) : undefined;
     return round ? { bed: round } : past ? { past } : bed ? { bed } : {};
   }
+  // What mends the hurt, the nearest first: here, a bed, what tends them (a spell of somebody's, a thing carried), a
+  // healer, or a rest that rests; else the way to a bed or a healer; or, with none known, somebody here is asked after
+  // one. None but the bed or the healer here beside a
+  // danger, which will not wait for it, and no rest while somebody lies unbound, whom it might kill. Pufopude's
+  // warrior, at five of twelve in the gate-hall, was led out of the workings and to the shrine's pallet, eight
+  // pages, with "Let Tolman tend you: cast Cure Light Wounds" the third of her rows at each (OR-12445).
+  static mend(campaign: Campaign, screen: Screen, cands: Candidate[], hurt: { who: string; dying: boolean }):
+    Candidate | undefined {
+    const open = cands.filter(c => !c.barred && !c.held), calm = !screen.people.some(p => Marks.threat(p));
+    // Whoever lets a bed may offer more than that, so it is the bed that leads through the talk with them (OR-10347);
+    // one's own is the same.
+    const host = open.find(c => c.leaves?.night || c.does === 'sleep_own_room');
+    if (host) { return CompanyLodging.letting(host); }
+    const tend = calm ? open.find(c => c.kind === 'tend' && c.choice === `mend:${hurt.who}`) : undefined;
+    const { bed } = tend ? {} : this.way(campaign, screen, open), goes = bed?.exit ?? bed?.kind === 'travel';
+    return tend ?? (bed && !goes ? bed : (hurt.dying ? undefined : CompanyLodging.resting(open, screen))
+      ?? (bed ? DailyNeeds.toward(bed) : this.asking(open)));
+  }
+  // The rooms with a bed, or those with a healer, whichever the company knows to be the fewer rooms off, and the bed
+  // of two as near.
+  private static nearest(campaign: Campaign, cures: boolean): ((id: string) => boolean) | undefined {
+    const here = Knowing.here(campaign);
+    const [near] = [CompanyLodging.beds(campaign), cures ? CompanyLodging.healers(campaign) : []]
+      .map(rooms => new Set(rooms.filter(id => id !== here))).filter(rooms => rooms.size > 0)
+      .map(rooms => rooms.has.bind(rooms))
+      .map(to => ({ to, legs: this.legs(campaign, here, to, { able: true }).length }))
+      .filter(x => x.legs > 0).toSorted((a, b) => a.legs - b.legs);
+    return near?.to;
+  }
   // A healer's dressing (services.kyr's take_healing, asked within the talk with them, as for one hurt), or a host's
   // bed, through whose night the fallen are tended as well (DR-366), or one worked for, by a company with no coin (s0's
   // Wenna, down at the shrine, had no bed known to her there); else a way or journey to where a healer is; else the
   // journey into the first town, the scene's own where it lays one (Itineraries.aimed lays it while one is down),
   // though no reason of the aim's makes it a candidate (Affordances.journeys: only to where the aim names).
-  private static step(campaign: Campaign, screen: Screen, cands: Candidate[], cures: boolean):
-    Candidate | undefined {
+  private static step(campaign: Campaign, screen: Screen, cands: Candidate[],
+    { cures, near }: { cures: boolean; near: ((id: string) => boolean) | undefined }): Candidate | undefined {
     const open = cands.filter(c => !c.barred), home = HomeTown.of(campaign);
-    const healers = cures ? CompanySenses.healers(campaign) : new Set<string>();
     const ways = new Map(screen.exits.map(e => [e.id, e.destination.id]));
     const laid = home ? (screen.destinations ?? []).find(d => d.id === home) : undefined;
     return (cures ? this.had(open, /^take_healing\(/) : undefined)
       ?? this.had(open, /^take_lodging(_guest|_on_word|_owed)?\(/) ?? this.had(open, /^work_keep\(/)
-      ?? open.find(c => healers.has(ways.get(c.exit ?? '') ?? this.journey(c) ?? ''))
-      ?? this.told(campaign, open, ways, healers)
+      ?? open.find(c => near?.(ways.get(c.exit ?? '') ?? this.journey(c) ?? ''))
+      ?? (cures ? this.told(campaign, open, ways) : undefined)
       ?? open.find(c => c.kind === 'travel' && !!home && this.journey(c) === home)
       ?? (laid ? { choice: `travel:${laid.id}`, command: `travel:${laid.id}`, kind: 'travel', order: 0,
         label: `Set out for ${laid.name}`, minutes: laid.minutes, marks: [], whys: [] } : undefined);
   }
-  // The way toward a healer the company was told of when it asked after one (services.kyr's toldWhere; DR-528): its
-  // first step from here by the ways it knows, else toward the place one way on from the nearest it has been in
-  // (KnownWays.told), as an aim is led to a place only told of.
-  private static told(campaign: Campaign, open: Candidate[], ways: Map<string, string>, healers: Set<string>):
-    Candidate | undefined {
-    const told = [...Knowing.toldPlaces(campaign)].filter(p => healers.has(p)), here = Knowing.here(campaign);
-    if (!here || !told.length || told.includes(here)) { return undefined; }
-    const first = KnownWays.first(campaign, here, id => told.includes(id), { able: true })
-      ?? told.flatMap(p => KnownWays.told(campaign, p)?.to ?? [])
-        .flatMap(next => KnownWays.first(campaign, here, id => id === next, { able: true }) ?? [])[0];
+  // The way toward a healer it knows of by no way it knows, as one told of when it asked after one (services.kyr's
+  // toldWhere; DR-528): toward the place one way on from the nearest it has been in (KnownWays.told), as an aim is led
+  // to a place only told of.
+  private static told(campaign: Campaign, open: Candidate[], ways: Map<string, string>): Candidate | undefined {
+    const here = Knowing.here(campaign), on = CompanyLodging.healers(campaign).filter(p => p !== here)
+      .flatMap(p => KnownWays.told(campaign, p)?.to ?? []);
+    const [first] = on.flatMap(to => this.legs(campaign, here, id => id === to, { able: true })[0] ?? []);
     return first ? open.find(c => (ways.get(c.exit ?? '') ?? this.journey(c)) === first) : undefined;
   }
   // Somebody here to ask where one is, in talk with them: nobody tends the company where it stands, and it knows of
   // nobody who would.
-  static asking(open: Candidate[]): Candidate | undefined { return this.had(open, /^ask_after\(/); }
+  static asking(open: Candidate[]): Candidate | undefined { return this.had(open, this.asks); }
+  static readonly asks = /^ask_after\(/;
   private static journey(c: Candidate): string | undefined { return /^travel:(.+)$/.exec(c.choice)?.[1]; }
   // A candidate that is, or within its talk leads to, such an act (what it is led for, or any reason it is led: a
   // talk with the priestess led for her pallet holds her dressing too), as the step for it. One reading of the care
@@ -89,12 +119,13 @@ export class Homeward {
   // been the charnel passage next door. In the town already, no way of it is the way to it (OR-2430: the green and the
   // store had each led to the other). By a row that can be taken: at a portal half buried in scree, "Dig the portal
   // out", with no shovel to dig, was all the page led with, and the open way past it was not led by (OR-11720).
-  static toward(campaign: Campaign, cands: readonly Candidate[]): Candidate | undefined {
-    const first = this.first(campaign);
+  static toward(campaign: Campaign, cands: readonly Candidate[], town = HomeTown.rooms(campaign)):
+    Candidate | undefined {
+    const first = this.first(campaign, town);
     return first ? cands.find(c => c.exit === `exit:${first}` && !c.barred) : undefined;
   }
-  private static first(campaign: Campaign): string | undefined {
-    const here = Knowing.here(campaign), town = HomeTown.rooms(campaign);
+  private static first(campaign: Campaign, town = HomeTown.rooms(campaign)): string | undefined {
+    const here = Knowing.here(campaign);
     return here && !town(here) ? WayPast.first(campaign, here, town) : undefined;
   }
   // The same, led; or what was led, where there is none. Where the aim has no step here (AimContinuity's), and where

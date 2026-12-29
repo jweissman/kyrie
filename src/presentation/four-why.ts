@@ -1,6 +1,6 @@
 import { Promotion, type Candidate, type Situation } from './promotion';
 import { Obligations, type Weighed } from './obligations';
-import type { FourWhy, RowWhy, Why } from './glance-types';
+import type { FourWhy, RowWhy, Turn, Why } from './glance-types';
 import type { Recourse } from '../process';
 
 // Why the four are the four (the architecture review the owner adopted, 3 December): for every row of the scene, led or
@@ -11,7 +11,7 @@ import type { Recourse } from '../process';
 
 export class FourWhys {
   static of(cands: Candidate[], s: Situation, four: { choice: string; label: string; whys?: Why[] }[],
-    recourses: readonly Recourse[] = []): FourWhy {
+    records: Pick<FourWhy, 'recourses' | 'turn'> = {}): FourWhy {
     const { weighed, passed } = Promotion.weigh(cands, s), down = !!s.down;
     // The four as obligations weigh them, a row no candidate is (a thread followed) by its own reasons.
     const held = four.map(o => weighed.get(o.choice) ?? this.stub(o, cands));
@@ -22,14 +22,18 @@ export class FourWhys {
     const ranked = [...weighed.values()].sort((a, b) => a.rank - b.rank);
     const lost = Obligations.unmet(Obligations.duties(ranked, down), held, { all: Promotion.all, down });
     const conflict = Obligations.conflicts(lost, held, { down, ranked });
-    return { rows, ...conflict.length ? { conflict } : {}, ...recourses.length ? { recourses } : {} };
+    return { rows, ...conflict.length ? { conflict } : {}, ...records };
   }
   // The explanation in lines, as the runner prints it.
   static lines(why: FourWhy): string[] {
     const rows = [...why.rows.filter(r => r.led), ...why.rows.filter(r => !r.led)];
-    return [...(why.recourses ?? []).map(r => this.stands(r)), ...rows.map(r => this.line(r)),
+    return [...why.turn ? [this.turns(why.turn)] : [], ...(why.recourses ?? []).map(r => this.stands(r)),
+      ...rows.map(r => this.line(r)),
       ...(why.conflict ?? []).map(c => `! ${c.label} [${c.duty}] owed a place and not led: ${c.said ? `${c.said}; ` : ''}`
         + `the four held ${c.held.map(h => `${h.choice} (${h.duty})`).join(', ')}`)];
+  }
+  private static turns({ why, who, choice }: Turn): string {
+    return `< turn back [${why}${who ? `: ${who}` : ''}] ${choice ?? 'by nothing on offer'}`;
   }
   // What stands in the way of the aim followed, and by which act on offer it is got past: the record's own words, for
   // an author.

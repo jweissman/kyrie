@@ -11,8 +11,8 @@ const way = (choice: string, whys: Why[], order: number): Candidate =>
   ({ choice, label: choice, kind: 'way', whys, order, marks: [], subject: choice });
 const home = way('home', ['named'], 0), barrow = way('barrow', ['named'], 1);
 const cottage = way('cottage', ['unvisited'], 2), road = way('road', [], 3);
-const led = (leadable: Candidate[]) => GlanceSituation.fallback([leadable], { hurt: new Set(), settled: true, leadable,
-  s: calm }, () => []).map(a => [a.choice, a.why]);
+const led = (leadable: Candidate[]) => GlanceSituation.fallback([leadable], { leadable, s: calm }, () => [])
+  .map(a => [a.choice, a.why]);
 
 describe('the aim followed waits', () => {
   it('and what the place has besides its ways leads, where they had held both places', () => {

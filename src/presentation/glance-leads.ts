@@ -53,8 +53,8 @@ export class GlanceLeads {
     return page.through(this.passes, { acts: Promotion.pick(page.rows.leadable, page.s) });
   }
   // The aim followed goes on from here by its own order (AimOrder), over what the place would lead with.
-  static aimed({ acts }: Leads, { campaign, screen, rows, s, aside, out }: GlancePage): Leads {
-    return AimContinuity.of(campaign, screen, { acts, cands: rows.led.filter(c => !c.held), s,
+  static aimed({ acts }: Leads, { campaign, screen, rows, s, aside, out, turning: turn }: GlancePage): Leads {
+    return AimContinuity.of(campaign, screen, { acts, cands: rows.led.filter(c => !c.held), s, turn,
       ...aside ? { aside: aside.said } : {}, ...out ? { out } : {} });
   }
   // What one who goes with the company has asked, where the step would run past its hour (AimAsked).
@@ -68,20 +68,20 @@ export class GlanceLeads {
     return { ...leads, acts: EmptyBelow.led(leads.acts, rows.led, !!reading.needs.emptied) };
   }
   // Nothing led at all (GlanceSituation.fallback): the way toward the town, a rest, or what the place has.
-  static otherwise(leads: Leads, { campaign, reading, rows, s, out }: GlancePage): Leads {
+  static otherwise(leads: Leads, { campaign, rows, s, out, turning: turn }: GlancePage): Leads {
     if (leads.acts.length) { return leads; }
     return { ...leads, acts: GlanceSituation.fallback([rows.near, rows.led],
-      { ...reading.needs, leadable: rows.leadable, s },
+      { leadable: rows.leadable, s, turn },
       cands => Homeward.led(campaign, { acts: leads.acts, cands, ...out ? { out } : {} })) };
   }
   // The one way there passes a band the company dreads: said, and what betters the going first (WayPast).
-  static past(leads: Leads, { campaign, screen, rows, s }: GlancePage): Leads {
+  static past(leads: Leads, { campaign, screen, rows, s, turning: turn }: GlancePage): Leads {
     // A level's night under a roof, or something not said where: neither is had with the way out held (OR-13190).
     const { continuance: stands } = leads;
     const moot = stands?.kind === 'frontier' && (stands.said === AimAside.unfound
       || (!!CompanyLodging.earned(campaign) && AimPenned.beyond(campaign, stands.said) !== stands.said));
     const { acts, continuance, said } = WayPast.led(campaign, screen, { ...s, cands: rows.cands, acts: leads.acts,
-      continuance: stands, moot });
+      continuance: stands, moot, turn });
     return { acts, ...leads.stop ? { stop: leads.stop } : {}, ...continuance ? { continuance } : {},
       ...said ? { past: said } : {} };
   }

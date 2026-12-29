@@ -984,7 +984,7 @@ Feature: Aims and the gold thread
   Scenario: What is left of a site past a fight that could fell the one who plays, the hurt rest first and come back whole
     Spec: test/small/gold-rests-hurt.test.ts
     In: the gold hurt, what is left of a site past a fight that could fell the one who plays
-    Test: leads to a rest first under three quarters, out of the site and not back in, and says why
+    Test: leads to a rest first under half, out of the site and not back in, and says why; not for less, below
 
   Scenario: One hurt so, where a bed is let, is led to it by day, and not out to the site again
     Spec: test/small/gold-rests-hurt.test.ts
