@@ -295,9 +295,13 @@ export class Undertakings {
   }
   // The one of these aims that is known of by what another's own story taught (…teaches story: the sister's pin says
   // what she went down for, and bringing that up is the country's aim, held from then).
+  // Or by the answer to what that other was to ask: told by a keeper of the woods, whose stones are the country's own
+  // aim, a life with a debt to pay out of them had been led by nothing from the moment that it was told.
   static opened(campaign: CampaignView, by: string, arisen: readonly Objective[]): Objective | undefined {
     const story = this.story(by), of = Processes.taught(campaign, arisen, id => this.story(id) === story);
-    return of.length === 1 ? of[0] : undefined;
+    const asked = of.length ? undefined : (campaign.module.objectives ?? []).find(o => o.id === by);
+    const [one, ...more] = asked ? Processes.answered(campaign, asked, arisen, campaign.playerActor ?? '') : of;
+    return more.length ? undefined : one;
   }
   // How long until a day an aim waits for, in days.
   static until(campaign: CampaignView, watch: number): string {
