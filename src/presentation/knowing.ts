@@ -241,7 +241,7 @@ export class Knowing {
     if (!campaign || this.so(campaign.world, this.less, who)) { return []; }
     const able = new Set(campaign.schemaList.filter(a => !a.resolve && this.lowers(a)).map(a => a.id));
     return said.filter(c => {
-      const act = c.command && able.has(c.does ?? '') ? campaign.operator(c.command) : undefined;
+      const act = c.command && able.has(c.does ?? '') ? campaign.operator(PlayerView.resolve(campaign, c.command)) : undefined;
       return !!act && this.lowers(Guards.settled(campaign.world, act), who);
     });
   }

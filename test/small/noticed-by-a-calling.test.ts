@@ -105,7 +105,7 @@ describe('what a calling notices', () => {
       };
       const { t, asked } = await shop('ranger');
       expect(asked().rows.slice(0, 3).map(r => r.label))
-        .toEqual(['Tell Wat the hides have gone bad', 'Ask about the road', 'Trade']);
+        .toEqual(['Tell Wat the hides by the door have gone bad', 'Ask about the road', 'Trade']);
       await t.perform(Noticed.act(t, 'show_wrong(')!.id);
       expect(Knowing.cheaper(t.session.campaign, 't__k_shop', asked().rows)).toEqual([]);
       expect((await shop('warrior')).asked().rows[0]!.label).toBe('Ask about the road');

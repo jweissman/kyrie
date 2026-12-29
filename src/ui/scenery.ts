@@ -18,6 +18,8 @@ export class Scenery {
   // Only the owner's commissioned paintings, never an old master (Commissioned: the owner, 25 November).
   static get views(): Record<string, string[]> { return this.read().views; }
   static get within(): Record<string, string[]> { return this.read().within; }
+  // The land about, by its kind's own name.
+  private static terrain(screen: Screen): string { return RegionIds.bare(screen.region?.terrain ?? ''); }
   // A country by its terrain alone, as it is seen before it is entered (the page that asks who comes to it).
   static country(terrain: string | undefined, key: string): string | undefined {
     const views = Commissioned.first(this.views[terrain ?? ''], this.views.wild);
@@ -30,7 +32,7 @@ export class Scenery {
   // these, so that the painting behind the choice sharpens into the way in.
   static get approaches(): Record<string, string[]> { return this.read().approaches; }
   static approach(screen: Screen, country?: string): string | undefined {
-    const terrain = screen.region?.terrain?.replace(/^.*__/, '') ?? '';
+    const terrain = this.terrain(screen);
     const season = /; (\w+)$/.exec(screen.date?.long ?? '')?.[1];
     // Where the approaches of its land are only old masters, the land's own country (Commissioned); and where none of
     // a list fits the sky it opens under, the next (a marsh's one dusk bog in rain by day had opened on nothing, with
@@ -111,7 +113,7 @@ export class Scenery {
   // The dark over a place: a town's night, its windows lit; a village's; else its terrain's own, a wood's under the
   // moon; else the wild's moon over dark country.
   private static nights(screen: Screen): string[] {
-    const where = this.where(screen), terrain = screen.region?.terrain?.replace(/^.*__/, '') ?? '';
+    const where = this.where(screen), terrain = this.terrain(screen);
     const own = where !== 'settlement' ? `night:${terrain}` : this.village(screen) ? 'night:settlement:village' : '';
     return Commissioned.first(this.views[own], this.views[`night:${where}`], this.views.night);
   }
@@ -126,7 +128,7 @@ export class Scenery {
   private static land(screen: Screen, where: 'site' | 'settlement' | 'wild', season?: string,
     fair?: boolean): string | undefined {
     const area = screen.region?.areas.find(a => a.here);
-    const form = area?.form?.replace(/^land_/, ''), terrain = screen.region?.terrain?.replace(/^.*__/, '');
+    const form = area?.form?.replace(/^land_/, ''), terrain = this.terrain(screen);
     // A site whose own paintings were only old masters is painted by its land (Commissioned).
     const keys = where === 'site' ? ['site', terrain, 'wild'].filter((k): k is string => !!k)
       : [form && `${where}:${form}`, terrain && where === 'settlement' && `settlement:${terrain}`,

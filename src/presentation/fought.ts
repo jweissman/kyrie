@@ -40,7 +40,7 @@ export class Fought {
     return new Map([...BandNames.of(campaign)].map(([id, name]) => [id, this.there(campaign, name)]));
   }
   static there(campaign: CampaignView, name: string): string {
-    const here = / of /.test(name) && /^(the|a|an) /i.test(name) && Knowing.here(campaign);
+    const here = Words.article(name) === name && Knowing.here(campaign);
     return here ? name.replace(` of ${Words.definite(CompanySenses.label(campaign, here))}`, '') : name;
   }
   // Whom one thing told of a fight says was made for it.

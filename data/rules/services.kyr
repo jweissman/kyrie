@@ -131,7 +131,7 @@ Module world_services "Lodging, goods and camping" {
       and memberOf(lost, actor) and fallen(lost) and quantity(actor, gold) >= fee(service).
     Time untilMorning(clock). Resolve raise(lost).
     On success { Decrease quantity(actor, gold) by fee(service). Increase quantity(healer, gold) by fee(service). }
-    Result "{healer} keeps the vigil, and at the end of it {lost} draws a breath.".
+    Result "{healer} keeps the vigil, and {lost} draws a breath.".
   }
   // One the dead have drained of levels (a wraith's touch, a vampire's) has them back by a priest's restoration at the
   // shrine: an hour's prayer, for a price; nothing else gives them back.
@@ -346,6 +346,6 @@ Module world_services "Lodging, goods and camping" {
     Requires able(actor) and at(actor, site) and not indoors(site) and not settled(site) and not hungry(actor).
     Time untilMorning(clock). Resolve rough(actor). Interrupted when threatened(actor). Meanwhile asleep(actor).
     On success { Set lastSlept(actor) to watch(clock). Retract weary(actor). }
-    Result "You find what shelter there is, and sleep with one ear open.".
+    Result "You find what shelter you can, and sleep lightly.".
   }
 }

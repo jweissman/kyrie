@@ -153,8 +153,9 @@ describe('a need, answered on the page', () => {
     await t.play('^Ask Samwise about the road');
     const said = MenuTree.question(frame(t), { kind: 'talk', page: 0, with: t.screen.people.find(p => /priest/.test(p.id))!.id,
       trading: false }).talk!.rows.map(r => r.label);
-    expect(said).toEqual(['Tell', 'Say you would rather not say', 'Work for Samwise for your keep',
-      'Something else… (1 of 4)']);
+    // Beside their two answers what the company needs of him, and one thing to ask: no turn to the rest while he waits
+    // (OR-13406: it had been gone through a row at a time, four pages of it).
+    expect(said).toEqual(['Tell', 'Say you would rather not say', 'Work for Samwise for your keep', 'Ask about the bell']);
   });
   it('is the act itself on the page and in the runner, called so, with its price', async () => {
     const t = await start(weary);

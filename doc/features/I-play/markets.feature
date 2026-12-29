@@ -267,7 +267,7 @@ Feature: Markets and prices
       reader's cold play, 29 December (v3-16, P98)
     Spec: test/small/trade-question.test.ts
     In: trade's question
-    Test: lists a long counter as one item, buying first, the turn to selling and Back its own rows, Back last
+    Test: lists a long counter as one item, buying first, the turn to selling its own row, and Back none
     Status: closed (29 Dec, homecoming-1229)
     When: M22-beta, Game
 

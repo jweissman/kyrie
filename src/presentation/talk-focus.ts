@@ -80,7 +80,10 @@ export class TalkFocus {
     // conversation's second place beside topics that could be taken (the owner's play, 17 November).
     const spent = said.filter(c => at.asked.includes(c.id) || !!c.again || !!c.disabled);
     const unsaid = said.filter(c => !spent.includes(c)), words = TalkFocus.byTheWay(unsaid);
-    const own = unsaid.filter(c => TalkFocus.own(c) && !TalkFocus.aside(c) && c.command !== at.led);
+    // What lowers their prices (Knowing.cheaper) is said before Trade, the company's own words or not.
+    const lowers = new Set(at.cheaper?.map(c => c.id));
+    const own = unsaid.filter(c => TalkFocus.own(c) && !TalkFocus.aside(c) && c.command !== at.led
+      && !lowers.has(c.id));
     const fresh = unsaid.filter(c => !TalkFocus.aside(c) && !own.includes(c)), heard = new Set(at.heard ?? []);
     // What they wait to be answered, first of all (OR-12933). What pays the company next: someone marked as having
     // something for it says what (see Owed). Then its journey told, which they have asked for, or asked to be told of
@@ -89,10 +92,8 @@ export class TalkFocus {
       ...fresh.filter(c => TalkFocus.tells(c)),
       ...at.led ? fresh.filter(c => c.command === at.led || c.id === at.led
         || !!c.children?.some(k => k.command === at.led)) : [],
-      // What they kept to themselves till the company had been below, then who would come along (TalkWeight, OR-13406);
-      // then what lowers their prices (Knowing.cheaper).
-      ...(at.leading ?? []).flatMap(id => fresh.filter(c => c.command === id)),
-      ...fresh.filter(c => !!at.cheaper?.some(x => x.id === c.id)),
+      // What they kept to themselves till the company had been below, then who would come along (TalkWeight, OR-13406).
+      ...(at.leading ?? []).flatMap(id => fresh.filter(c => c.command === id)), ...fresh.filter(c => lowers.has(c.id)),
     // What the glance found in them, that their likeness is drawn for (see Promoted.inside): never under the fold.
     ...fresh.filter(c => !!at.marked?.some(m => c.command === m || !!c.children?.some(k => k.command === m))),
     ...fresh.filter(c => TalkFocus.weighty(c, at.weighty))].filter((c, i, all) => all.indexOf(c) === i);

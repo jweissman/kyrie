@@ -79,8 +79,10 @@ export class TalkPages {
   // pages, with a rotten door-bar and a jest between the questions (OR-13406).
   static readonly own: Choice = { id: 'talk:own', label: 'Something of your own…', tone: 'person',
     command: 'focus:ask:talk:own' };
-  private static folded(order: (Choice | 'trade')[], room: number, asked: string[]): Ordered {
-    const own = order.filter((c): c is Choice => TalkFocus.own(c) && !this.spent(asked, c));
+  // But what lowers a trader's prices, which stands before Trade (Knowing.cheaper).
+  private static folded(order: (Choice | 'trade')[], room: number, asked: string[], cheaper: Choice[]): Ordered {
+    const own = order.filter((c): c is Choice => TalkFocus.own(c) && !this.spent(asked, c)
+      && !cheaper.some(x => x.id === (c as Choice).id));
     if (own.length < 2 || order.length <= room) { return { order, own: [] }; }
     return { order: order.flatMap(c => c === own.at(-1) ? [this.own] : own.includes(c as Choice) ? [] : [c]), own };
   }
@@ -90,7 +92,7 @@ export class TalkPages {
     const { salient, more, past } = said, { asked, room } = how;
     const asks = how.leads && how.bears ? [...this.fronted(salient, said, how.bearing), ...more]
       : [...salient, ...how.leads ? ['trade' as const] : [], ...more];
-    return this.folded(TalkFocus.unforced(this.after(past, asked, asks), room, asked), room, asked);
+    return this.folded(TalkFocus.unforced(this.after(past, asked, asks), room, asked), room, asked, said.cheaper);
   }
   // The rows left beside the answers they wait on (room), the rest waiting with them: the care they were turned to for
   // (sought); what a colour promised; else what the company needs of them; else what the talk leads with
