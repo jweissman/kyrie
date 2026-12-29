@@ -85,15 +85,15 @@ describe('the wrong under the village', () => {
   });
   // What the company did below, seen in the well and said by the healer who drank worst of it.
   it('comes home to the well as the two gates were left', async () => {
-    const t = await TinyWrong.start(), { well, home: said } = DeepPurposes.of('water')!.wrong!;
-    const says = (page: string, key: keyof typeof well) => page.includes(well[key].replaceAll('{town}', 'Ley'))
+    const t = await TinyWrong.start(), { signs, home: said } = DeepPurposes.of('water')!.wrong!;
+    const says = (page: string, key: keyof typeof signs) => page.includes(signs[key].replaceAll('{town}', 'Ley'))
       && page.includes(said[key].split(' says')[0]!);
     Wronged.gate(t, 'shut');
     expect(says(await Wronged.home(t), 'right')).toBe(true);
     Wronged.seal(t, 'broken');
     expect(says(await Wronged.home(t), 'ill')).toBe(true);
     Wronged.seal(t, 'standing');
-    expect(await Wronged.home(t)).toContain(well.right);
+    expect(await Wronged.home(t)).toContain(signs.right);
     Wronged.gate(t, 'open');
     expect(says(await Wronged.home(t), 'amiss')).toBe(true);
     await TinyWrong.put(Wronged.gate(t, 'shut'), 'deep_heart').perform('attack(t__deep_keeper)');
@@ -105,7 +105,7 @@ describe('the wrong under the village', () => {
     expect(t.campaign.offered().map(o => o.name)).toContain('Turn the springs down the race again, and dry the well at Ley');
   });
   it('is written for a deep place whose own file has one, and no other', () => {
-    expect(DeepPurposes.order.filter(a => DeepPurposes.of(a)!.wrong)).toEqual(['water']);
+    expect(DeepPurposes.order.filter(a => DeepPurposes.of(a)!.wrong)).toEqual(['bone', 'water']);
     expect(DeepWrong.dress(DeepPurposes.of('stone')!, 'Ley')).toBe(DeepPurposes.of('stone')!);
   });
 });

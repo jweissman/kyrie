@@ -384,6 +384,75 @@
     "shrine": "‘The makers kept daylight in a jar,’ she says. ‘Against what sleeps below.’",
     "owed": "a barrow: what lies with its dead would pay it"
   },
+  "wrong": {
+    "over": {
+      "roles": {
+        "chamber": {
+          "scenes": [
+            "The passage opens into a dim cross-shaped chamber, and out of its back slab comes a stone hand, palm up. The roof is stepped in to a single capstone. There are basins of grey ash in the arms. Your voice comes back from the roof."
+          ]
+        }
+      },
+      "mechanisms": {
+        "seal": {
+          "answers": "Blow the king's horn at the seal-stone, and have the door broken from inside",
+          "loosed": {
+            "held": true
+          }
+        }
+      }
+    },
+    "works": {
+      "role": "chamber",
+      "thing": "hand",
+      "amiss": "empty",
+      "made": {
+        "name": "the stone hand",
+        "empty": "The stone hand is empty. There is a clean curve in the ash that covers it.",
+        "laid": "The stone fingers fit the horn that lies in them.",
+        "lay": "Lay the king's horn back in the stone hand",
+        "lift": "Take the king's horn out of the stone hand, and turn every headstone at {town}"
+      }
+    },
+    "thing": {
+      "role": "kings_door",
+      "name": "the king's horn",
+      "text": "A horn as long as your arm, off a beast nobody living has hunted, with a ring of gold at the lip.",
+      "seen": "A great horn lies where it was dropped, against the seal-stone."
+    },
+    "warned": "There is charcoal on the seal-stone, in plain letters. 'Ebbe blew the horn here, and was answered. Leave him shut in.'",
+    "told": "'It was we who carried off the old king's horn,' says {lost}. 'Ebbe blew it at his door. He was answered, and his hair went white. There was a jar in the embalmers' room, warm to touch. We ought to have carried that.'",
+    "held": "The jar of noonlight is hot through the pack. Behind the seal-stone, feet go back from the door.",
+    "signs": {
+      "amiss": "Every headstone by the church at {town} has turned round to face {wild}.",
+      "right": "The headstones at {town} stand square to the church again. One with no name on it still faces {wild}.",
+      "ill": "The headstones at {town} have all gone over on their faces.",
+      "healed": "The headstones at {town} stand square to the church, and grass has grown in round them."
+    },
+    "since": "'By yourself?' says {?h}. 'Those headstones turned in a night. We all heard it.'",
+    "asked": "{priest} listens at the trapdoor to the quiet. 'Thank you. A party went through that wall, and that night the headstones turned. {healer} has the sick waking with their faces to {wild}. The old king called his dead to him with a horn. Find it, and carry it back to the stone hand it came out of.'",
+    "mended": "The headstones at {town} face the church again.",
+    "home": {
+      "still": "'Still turned,' says {healer} from {their} door. 'I am up at midnight to turn my sick over again.'",
+      "amiss": "'They have turned again,' says {healer} from {their} door. 'So have my sick.'",
+      "right": "'They all woke on their backs this morning,' says {healer} from {their} door. 'I had forgotten what they look like.'",
+      "ill": "'There were footsteps about the house until dawn,' says {healer} from {their} door. 'They stopped at every bed.'",
+      "healed": "'The sick slept until noon,' says {healer} from {their} door. 'So did I.'"
+    },
+    "changed": {
+      "touched": "{healer} carries a lamp over to {?m}. 'Your hair has gone white,' {healer} says. 'All down the one side.'",
+      "spared": "{healer} carries a lamp over to {?m}. 'Not one white hair,' {healer} says. 'Did you take the sun down with you?'"
+    },
+    "aims": {
+      "tell": "Tell {priest} that the crypt is quiet.",
+      "cause": "Go where the headstones of {town} are looking, into {site}.",
+      "thing": "Find the king's horn, that has woken the dead of {town}.",
+      "mend": "Carry the king's horn back to the hand it was taken out of.",
+      "home": "See how the headstones stand at {town}.",
+      "under": "Go in to whoever answered, behind the king's door.",
+      "beyond": "Find the bottom of {site}."
+    }
+  },
   "coast": {"plan": {"wooded": "the barrow in the headland"}, "wooded": "The stair ends at a cold stone door, older than the headland's turf above it, with {oldup} cut in the lintel. The sill is worn hollow in the middle. The posts still show the chisel.", "roles": {"mouth": {"wooded": ["Standing stones make a cold court under the headland. The door is low, under a lintel of one stone. Beyond the rock the sea booms."]}, "vent": {"wooded": ["Over the door a shaft of slabs goes up through the rock. It smells of salt. It is wide enough to squeeze through. It was built to let the sun down the passage one morning a year."]}}, "land": {"wooded": {"blight": "Nothing lives on the ledge. Salt has crusted white on the rock over the door, and nothing grows in it.", "healed": "A bat hangs over the door now, and the salt on the lintel has weathered away."}}, "woods": {"mound": "On the headland the turf rises to a long mound. Great grey stones lie fallen along the top, raised by {old}.", "topscene": "On the back of the mound a slot of stones opens in the turf, a body's width, going down. Grey sea-light falls into it, and stops.", "topsign": "Out along the cliff the long back of a mound shows, and on it a dark slot in the turf.", "topknown": "On the back of the mound on the headland, a slot of stones goes down into the barrow: its light-box."}},
   "marsh": {"plan": {"wooded": "the barrow on the island"}, "wooded": "The stair ends at a cold stone door, older than the peat over it, with {oldup} cut in the lintel. The sill is worn hollow in the middle. The posts still show the chisel.", "roles": {"mouth": {"wooded": ["Standing stones make a cold court under the island. The door is low, under a lintel of one stone. Water stands on the floor of it, an inch deep."]}, "vent": {"wooded": ["Over the door a shaft of slabs goes up through the clay. It smells of reed. It is wide enough to squeeze through. It was built to let the sun down the passage one morning a year."]}}, "land": {"wooded": {"blight": "Nothing lives on the ledge. A grey scum lies on the water by the door, and no reed grows in it.", "healed": "A frog sits on the sill of the door now, and the water by it is clear."}}, "woods": {"mound": "On the island the turf rises to a long mound. Great grey stones lie fallen along the top, raised by {old}.", "topscene": "On the back of the mound a slot of stones opens in the turf, a body's width, going down. Grey fen-light falls into it, and stops.", "topsign": "Out on the island the long back of a mound shows, and on it a dark slot in the turf.", "topknown": "On the back of the mound on the island, a slot of stones goes down into the barrow: its light-box."}},
   "mountain": {"plan": {"wooded": "the barrow under the fell"}, "wooded": "The stair ends at a cold stone door, older than the turf over it, with {oldup} cut in the lintel. The sill is worn hollow in the middle. The posts still show the chisel.", "roles": {"mouth": {"wooded": ["Standing stones make a cold court under the fell. The door is low, under a lintel of one stone. Water drips from the roof of it, slow and cold."]}, "vent": {"wooded": ["Over the door a shaft of slabs goes up through the rock. It smells of snow. It is wide enough to squeeze through. It was built to let the sun down the passage one morning a year."]}}, "land": {"wooded": {"blight": "Nothing lives on the ledge. Frost lies white on the rock over the door in every season, and nothing grows in it.", "healed": "A wren nests in a crack of the lintel now, and the frost has gone from the rock."}}, "woods": {"mound": "On the shoulder of the fell the turf rises to a long mound. Great grey stones lie fallen along the top, raised by {old}.", "topscene": "On the back of the mound a slot of stones opens in the turf, a body's width, going down. Grey hill-light falls into it, and stops.", "topsign": "Up on the shoulder a long mound shows against the sky. A dark slot opens in its turf.", "topknown": "A slot of stones goes down into the barrow from the back of its mound, high on the fell: its light-box."}}
