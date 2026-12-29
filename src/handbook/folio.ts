@@ -46,12 +46,16 @@ export class Folio {
   // The vellum's mottle (OR-8507: organic, not a flat tone): its skin's slow unevenness, a low fractal noise at a few
   // hundredths of the ink, tiled seamlessly (four whole cycles of its lowest octave to the tile's 800 pixels, or its
   // edges show as seams); a tone that wanders, never a light pooled or an edge shaded (OR-5145).
-  static readonly mottle = 'url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'800\' '
-    + 'height=\'800\'%3E%3Cfilter id=\'m\'%3E%3CfeTurbulence type=\'fractalNoise\' baseFrequency=\'.005\' '
-    + 'numOctaves=\'4\' seed=\'7\' stitchTiles=\'stitch\'/%3E%3CfeColorMatrix values=\'0 0 0 0 .42 0 0 0 0 .3 0 0 0 0 .14 '
-    + '0 0 0 -.3 .18\'/%3E%3C/filter%3E%3Crect width=\'100%25\' height=\'100%25\' filter=\'url(%23m)\'/%3E%3C/svg%3E")';
+  // A picture, drawn once by the browser's own noise (scripts/book-vellum.ts) and 10 KB: worked out at every painting,
+  // it was most of a chapter's (OR-12419).
+  static readonly mottle = 'url(../paintings/ink/vellum.webp) 0 0 / 800px 800px';
   static readonly paper = `${Folio.grain}, ${Folio.mottle}, `
     + `repeating-linear-gradient(0deg, rgba(92, 66, 32, .03) 0 1px, rgba(0, 0, 0, 0) 1px 3px), ${Folio.ink.paper}`;
+  // It is laid on one layer of its own behind the page, held still, and never on what scrolls or is drawn anew: under
+  // the page's words it had been painted again with every part of them that came (OR-12419: fifteen screens of the
+  // spells scrolled, 793 ms of painting). So nothing between it and the words has a ground: the page's is the root's.
+  static readonly laid = `html { background: ${Folio.ink.paper}; }
+body::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: ${Folio.paper}; }`;
   // The table's inks, the game's own on its dark ground (web/reader/foundations.css: --ivory, --dim, --accent, --edge,
   // held equal by test/small/encyclopedia-register): what a book built beside the game writes on the table about its
   // paper (its head) is written in them, as the Book's head is.
@@ -79,10 +83,11 @@ export class Folio {
 :root { --safe-t: max(clamp(12px, 4vh, 40px), env(safe-area-inset-top)); --folio-x: clamp(18px, 6vw, 96px);
   --safe-r: max(var(--folio-x), env(safe-area-inset-right)); --safe-l: max(var(--folio-x), env(safe-area-inset-left));
   --ease: cubic-bezier(.2, .7, .2, 1); }
-html, body { margin: 0; height: 100%; background: ${Folio.ink.paper}; }
+html, body { margin: 0; height: 100%; }
 /* The paper under the whole page (the owner, 29 November: "it needs to take up the whole page"), its head on it. */
+${Folio.laid}
 body { display: grid; grid-template-rows: auto minmax(0, 1fr); grid-template-columns: minmax(0, 1fr); height: 100dvh;
-  overflow: hidden; color: ${Folio.ink.ink}; background: ${Folio.paper}; color-scheme: light; }
+  overflow: hidden; color: ${Folio.ink.ink}; color-scheme: light; }
 .head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin: 0;
   padding: var(--safe-t) var(--safe-r) 12px var(--safe-l); font: 400 13px/1.35 var(--do); }
 .within .head { padding-top: 12px; flex-wrap: nowrap; }
@@ -127,9 +132,9 @@ body { display: grid; grid-template-rows: auto minmax(0, 1fr); grid-template-col
   // A book built beside the game, the handbooks: on the paper across the whole page, as the encyclopedia is (the owner,
   // 29 November: "it needs to take up the whole page"), its words within a measure in the middle of it.
   static readonly css = `
-html, body { background: ${Folio.ink.paper}; }
+${Folio.laid}
 body { min-height: 100vh; margin: 0; padding: clamp(10px, 3vw, 40px) clamp(10px, 3vw, 40px) clamp(16px, 4vw, 56px);
-  box-sizing: border-box; background: ${Folio.paper}; background-attachment: fixed; color-scheme: light; }
+  box-sizing: border-box; color-scheme: light; }
 .folio { max-width: 1240px; margin: 0 auto; color: ${Folio.ink.ink}; }
 `;
 }

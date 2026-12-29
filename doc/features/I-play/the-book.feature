@@ -163,6 +163,11 @@ Feature: The Book that grows to hold skills, abilities, perks, knowledge, a comp
     In: the encyclopedia organised by them (OR-7171)
     Test: sends each mark at the size it is drawn, in the paper's ink already, a name's as a ground its class gives
 
+  Scenario: lays the paper on one layer behind the page, its slow mottle a picture, alike in every book
+    Spec: test/small/books-material.test.ts
+    In: the books' material
+    Test: lays the paper on one layer behind the page, its slow mottle a picture, alike in every book
+
   Scenario: sets an entry among those it stands among, and a weapon beside its like
     Spec: test/small/encyclopedia-reading.test.ts
     In: the book apart's links
@@ -492,5 +497,11 @@ Feature: The Book that grows to hold skills, abilities, perks, knowledge, a comp
       shut at the page's end, are shut as they are met. The page of arms is ready on a phone in 636 ms where it was 928 (five
       times each way), at 1280 in 236 where it was 312, and sends 325 KB where it sent 1,462; spells on a phone in 747 where
       it was 874. In the frame the book's cards still draw the game's own pictures
+      (3) The paper is laid once, on a layer of its own that nothing scrolls, and its slow mottle is a picture of 10 KB drawn
+      by the same noise (scripts/book-vellum.ts); the look is the old one to three levels in 255. Painting the spells as they
+      come takes 120 ms at 1280 where it took 268, and 62 at 390 where it took 303; arms 137 and 268, 111 and 210. Fifteen
+      screens of the spells scrolled, 112 and 779, 154 and 536; of arms, 123 and 506, 175 and 477. The machine was busy: nine
+      more readings of the spells at 1280 gave 158 where the old gave 333, the best of them 109 and 236. The game's own pages
+      of the book, 125 and 498 at 1280, 39 and 342 at 390. With a flat paper the spells took 105: the rest is the words
     Status: open (28 Dec)
     When: M22-beta, Game
