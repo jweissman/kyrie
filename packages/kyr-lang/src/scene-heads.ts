@@ -92,8 +92,8 @@ export class SceneHeads {
       else if (m?.[1] === 'if' || m?.[1] === 'unless') {
         this.guard({ text: m[2]!, word: m[1], line }, out, file);
       }
-      // A line that is the hero's to say for who they are (`[high verve]`, `[low cunning]`: care.kyr's high and low).
-      else if (m?.[1] === 'high' || m?.[1] === 'low') { out.when.push(`${m[1]}(party, persona_${m[2]!.trim()})`); }
+      // The hero's own line, for who they are (`[high verve]`, `[low cunning]`: care.kyr's isHigh and isLow).
+      else if (m?.[1] === 'high' || m?.[1] === 'low') { out.when.push(`${m[1] === 'high' ? 'isHigh' : 'isLow'}(party, persona_${m[2]!.trim()})`); }
       else if (m?.[1] === 'as') { out.aspect = m[2]!.trim(); } else if (m?.[1] === 'by') { out.sense = m[2]!.trim(); }
       else if (m?.[1] === 'id' && /^\w+$/.test(m[2]!.trim())) { out.id = m[2]!.trim(); }
       else if (m?.[1] === 'teaches') { out.teaches = SceneNames.ident(m[2]!); }

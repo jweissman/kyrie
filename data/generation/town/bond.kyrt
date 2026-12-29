@@ -196,19 +196,19 @@
   // Four answers a hero has for who they are (DR-550), of which one stands: each comes to something of its own. Who
   // minds aloud is believed, and sent; who sees what was not said is given what was brewed for her; who asks the plain
   // question is told what the town did; and who says they are afraid is told where she fell.
-  Topic {t}_who_verve with {dealer} "Say you mind very much what became of her" answering {t}_who when high(actor, persona_verve) {
+  Topic {t}_who_verve with {dealer} "Say that you do give a damn" answering {t}_who when isHigh(actor, persona_verve) {
     Says "'You do, too,' says {{dealer}}. 'The others said they would look. Look at the foot of the stair, and bring me word.'".
     On discuss { Assert knows(actor, {t}_bell_lost). Assert {t}_bell_sent(actor). Increase standingWith({dealer}, actor) by 1. }
   }
-  Topic {t}_who_empathy with {dealer} "Say that nobody could have kept her" answering {t}_who when high(actor, persona_empathy) {
-    Says "'I heard the door,' says {{dealer}}. 'I lay there and heard it.' A small bottle is taken down from the shelf. 'I made this up for her hip. Have it.'".
+  Topic {t}_who_empathy with {dealer} "Say that nobody could have kept her" answering {t}_who when isHigh(actor, persona_empathy) {
+    Says "'I heard the door,' says {{dealer}}. 'I lay there and heard it. I made this bottle up for her hip: have it.'".
     On discuss { Give minor_healing_potion to actor. }
   }
-  Topic {t}_who_cunning with {dealer} "Ask why nobody went after her" answering {t}_who when low(actor, persona_cunning) {
+  Topic {t}_who_cunning with {dealer} "Ask why nobody went after her" answering {t}_who when isLow(actor, persona_cunning) {
     Says "'You're the first to ask it,' says {{dealer}}. 'We were afraid. {{t}_priest} stood at the edge with a lamp until it was light, and that was all we did. Say I told you.'".
     On discuss { Increase standingWith({t}_priest, actor) by 1. Increase standingWith({dealer}, actor) by 1. }
   }
-  Topic {t}_who_valor with {dealer} "Say you are afraid to go down" answering {t}_who when low(actor, persona_valor) {
+  Topic {t}_who_valor with {dealer} "Say you are afraid to go down" answering {t}_who when isLow(actor, persona_valor) {
     Says "'Good,' says {{dealer}}. 'She was not. Go down with a hand on the wall, and try the bottom step before you stand on it.'".
     On discuss { Assert knows(actor, {t}_bell_lost). Assert {t}_bell_sent(actor). }
   }

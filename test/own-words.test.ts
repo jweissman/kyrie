@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { StandingTown as S } from './support/standing-town';
 import { Tiny } from './support/tiny';
-import { SceneHeads } from '../packages/kyr-lang/src/scene-heads';
 import { Persona } from '../src/ports/persona';
 import type { Act } from '../src/presentation/screen-types';
 import type { Creature } from '../src/creature';
@@ -47,7 +46,7 @@ class Healer {
 describe('a line opened by who the hero is', () => {
   it('is there for a hero at that end of the word, tagged with it, and for nobody in the middle', async () => {
     expect(Healer.own(await Healer.asked({}))).toEqual([]);
-    expect(Healer.own(await Healer.asked({}, 17))).toEqual(['Say you mind very much what became of her [high verve]']);
+    expect(Healer.own(await Healer.asked({}, 17))).toEqual(['Say that you do give a damn [high verve]']);
     expect(Healer.own(await Healer.asked({ empathy: 6 }))).toEqual(['Say that nobody could have kept her [high empathy]']);
     expect(Healer.own(await Healer.asked({ empathy: 1, cunning: 2 }))).toEqual(['Ask why nobody went after her [low cunning]']);
   });
@@ -68,10 +67,5 @@ describe('a line opened by who the hero is', () => {
     await plain.play('^Ask why nobody');
     expect(S.standing(plain)).toBe(stood + 1);
     expect(S.told(plain)).toContain('We were afraid.');
-  });
-  it('is written in a script as its tag is read', () => {
-    const head = { when: [], after: [] } as unknown as Parameters<typeof SceneHeads.guards>[1];
-    expect(SceneHeads.guards(['high verve', 'once'], head, 'a.scene', 1).when).toEqual(['high(party, persona_verve)']);
-    expect(SceneHeads.guards(['low cunning'], head, 'a.scene', 1).when).toEqual(['low(party, persona_cunning)']);
   });
 });

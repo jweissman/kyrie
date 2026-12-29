@@ -19,7 +19,6 @@ Module smoor_after "The Common Fire, the days after" {
     Expect told "a plume stands out of it".
     Expect no choice "To the square".
     Play "Sit by the rope", "^To the square".
-    Expect told "unties the rope".
-    Expect sweepDay(party) == 2 and not emberFading().
+    Expect satAtRope(party) and sweepDay(party) == 2 and not emberFading().
   }
 }

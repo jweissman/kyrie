@@ -40,6 +40,7 @@
     "packages/kyr-lang/test/public-exports.test.ts": 930,
     "packages/kyr-lang/test/query-cycles.test.ts": 12,
     "packages/kyr-lang/test/rule-writes-bound.test.ts": 28,
+    "packages/kyr-lang/test/scene-heads.test.ts": 1,
     "packages/kyr-lang/test/scene-names.test.ts": 2,
     "packages/kyr-lang/test/shared-facts.test.ts": 618,
     "packages/kyr-lang/test/staging-roles.test.ts": 21,
@@ -594,6 +595,7 @@
     "test/small/gardens-by-climate.test.ts": 29,
     "test/small/gather-unnamed.test.ts": 116,
     "test/small/gear-carries.test.ts": 691,
+    "test/small/gear-entries.test.ts": 38,
     "test/small/gear-ids.test.ts": 1388,
     "test/small/gear-serves.test.ts": 780,
     "test/small/gear-thrown.test.ts": 1142,
@@ -1240,6 +1242,7 @@
     "test/small/script-binding.test.ts": 777,
     "test/small/script-kyr.test.ts": 51,
     "test/small/search-told.test.ts": 303,
+    "test/small/searched-in-hand.test.ts": 2,
     "test/small/searched-when-taken.test.ts": 121,
     "test/small/second-assault.test.ts": 848,
     "test/small/second-outing-words.test.ts": 2,
@@ -1552,7 +1555,6 @@
     "test/small/writers.test.ts": 101,
     "test/small/yard.test.ts": 719,
     "test/small/zx-depth-said.test.ts": 9,
-    "test/small/zx-light.test.ts": 105,
-    "test/small/gear-entries.test.ts": 38
+    "test/small/zx-light.test.ts": 105
   }
 }

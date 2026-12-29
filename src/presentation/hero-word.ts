@@ -17,7 +17,7 @@ export class HeroWord {
   }
   private static asked({ name, args }: Call): OwnWord | undefined {
     const word = /^persona_(\w+)$/.exec(args[1] ?? '')?.[1];
-    return word && (name === 'high' || name === 'low') ? { end: name, word } : undefined;
+    return word && (name === 'isHigh' || name === 'isLow') ? { end: name === 'isHigh' ? 'high' : 'low', word } : undefined;
   }
   static said(action: Operator): string | undefined {
     const own = this.of(action.requires);

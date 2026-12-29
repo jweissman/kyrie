@@ -430,7 +430,7 @@
       "healed": "The headstones at {town} stand square to the church, and grass has grown in round them."
     },
     "since": "'By yourself?' says {?h}. 'Those headstones turned in a night. We all heard it.'",
-    "asked": "'A party after the old king's horn went in by that wall,' says {priest}. 'Carry it back to its stone hand, and the headstones will turn round again.'",
+    "asked": "'It was a party after the old king's horn that went in by that wall,' says {priest}. 'Carry it back to its stone hand, and the headstones will turn round again.'",
     "mended": "The headstones at {town} face the church again.",
     "home": {
       "still": "'Still turned,' says {healer} from {their} door. 'I am up at midnight to turn my sick over again.'",

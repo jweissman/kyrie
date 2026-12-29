@@ -61,7 +61,7 @@ describe('the one who buys what the wild gives', () => {
     expect([line?.kind, line?.by] as unknown[]).toEqual(line ? ['speech', 'Finnan'] : [undefined, undefined]);
     // And the one that is this warrior's own to say (test/own-words).
     expect(answers(t)).toEqual(['Say you know no one here', 'Say you go better alone',
-      'Say you mind very much what became of her']);
+      'Say that you do give a damn']);
     await t.play('^Say you go better alone');
     expect(S.told(t)).toMatch(/'So she said,' says Finnan\. 'Come and tell me when you're back\.'/);
     expect(S.told(t)).not.toContain('Thea');
