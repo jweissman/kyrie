@@ -101,10 +101,23 @@ export class QuantityStaging {
     await d.walk(s, at);
     const ask = d.ids(s).find(id => id.startsWith(`${this.veteran}_ask`));
     if (ask) { await d.act(s, ask); }
+    if (this.affordsHire(s)) { await this.room(s, d); }
     const recruit = d.ids(s).find(id => id.startsWith('recruit(') && id.includes(this.veteran));
     const before = this.gold(s);
     if (recruit) { await d.act(s, recruit); }
     if (this.gold(s) < before) { this.invested.set(s, (this.invested.get(s) ?? 0) + before - this.gold(s)); }
+  }
+  // A company of four has no room for her, and the page says what would make it: "Someone must stay behind first". So
+  // whoever of those taken on has the fewest hit points at their best is asked to wait where she stands. Seven lives of
+  // the seventeen from s0 to s20 had stood before her with her price in hand, three cheap hands beside them, and gone
+  // down without her (OR-12262, 29 December).
+  private static async room(s: PlaySession, d: Stager): Promise<void> {
+    const w = s.campaign.world;
+    if (!w.test({ kind: 'call', name: 'companyFull', args: ['party'] })) { return; }
+    const hands = [...s.campaign.fighters].sort((a, b) => a.maxHp - b.maxHp)
+      .map(f => w.one('joinedAs', f.id.replace(/^region__/, 'region__member_')));
+    const ids = d.ids(s), stay = hands.map(h => `hold_here(${h})`).find(id => ids.includes(id));
+    if (stay) { await d.act(s, stay); }
   }
   private static gold(s: PlaySession): number {
     return s.campaign.world.number({ kind: 'call', name: 'quantity', args: ['party', 'gold'] });
@@ -120,11 +133,13 @@ export class QuantityStaging {
   private static rations(s: PlaySession): number {
     return s.campaign.world.number({ kind: 'call', name: 'quantity', args: ['party', 'rations'] });
   }
-  // How many of a kind the company carries; whether the purse holds its price where it is sold in the town.
+  // How many of a kind the company carries, in whosever pack it is; whether the purse holds its price where it is sold
+  // in the town. Read off the packs of the life's own members alone, a hand taken on had carried nothing: each torch
+  // put in theirs was one still wanted, and the next was bought, until the shelf's eight were gone (OR-12264).
   private static count(s: PlaySession, kind: string): number {
     const w = s.campaign.world;
-    return w.related('ownedItem').filter(r => (/region__member_party|region__party/.test(r.args[1]!) || r.args[1] === 'party')
-      && w.one('itemKind', r.args[0]!) === kind).length;
+    const ours = new Set(['party', ...w.related('memberOf').filter(r => r.args[1] === 'party').map(r => r.args[0]!)]);
+    return w.related('ownedItem').filter(r => ours.has(r.args[1]!) && w.one('itemKind', r.args[0]!) === kind).length;
   }
   private static affords(s: PlaySession, kind: string): boolean {
     const w = s.campaign.world, gold = w.number({ kind: 'call', name: 'quantity', args: ['party', 'gold'] });
