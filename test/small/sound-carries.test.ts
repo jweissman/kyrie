@@ -8,8 +8,8 @@ import type { Operator } from 'kyr-lang';
 // Sound is heard beyond its place (OR-8348's own acceptance: "a sonic spell cast in the cellar heard in the yard";
 // OR-9692: "Sound propagates and may alert other creatures"; data/rules/elements.kyr's sound_carries). Whoever of the
 // next rooms comes to a noise (inhabitants.kyr's drawable) comes to a sonic spell, by a way they can go, whatever let
-// the sound loose: a spell cast at a thing, or one used in a fight. Fire is not heard, a room further off does not
-// hear, and the sound is gone once heard.
+// the sound loose: a spell cast at a thing, or one used in a fight. It goes two rooms off (OR-13580), and each who
+// hears it comes one room nearer. Fire is not heard, and the sound is gone once heard.
 const world = `
   Place cellar "the cellar" is room underground.
   Place yard "the yard" is room.
@@ -45,11 +45,11 @@ const start = async (spell: string, evoker = false) => {
 const cast = (t: Tiny, spell: string) => t.perform(`loose_at(t__member_party_1,${spell},t__glass)`);
 const loud = (t: Tiny) => t.world.test({ kind: 'call', name: 'exposedTo', args: ['t__cellar', 'sonic'] });
 describe('sound is heard beyond its place', () => {
-  it('brings the yard\'s dogs down to a sonic spell cast in the cellar, and no one from a room further off', async () => {
+  it('brings the yard\'s dogs down to a sonic spell cast in the cellar, and the loft\'s owls one room nearer', async () => {
     const t = await start('thunderclap');
     expect([t.where('dogs'), t.where('owls')]).toEqual(['t__yard', 't__loft']);
     await cast(t, 'thunderclap');
-    expect([t.where('dogs'), t.where('owls')]).toEqual(['t__cellar', 't__loft']);
+    expect([t.where('dogs'), t.where('owls')]).toEqual(['t__cellar', 't__yard']);
     // And whoever stands beside them comes with them (OR-12305).
     expect(t.where('pups')).toBe('t__cellar');
     expect(JSON.stringify(t.leaf)).toContain('The sound carries.');
@@ -60,7 +60,7 @@ describe('sound is heard beyond its place', () => {
     const t = await start('glass_chime', true);
     await cast(t, 'glass_chime');
     expect([t.where('dogs'), t.where('owls'), t.world.one('state', 't__glass')])
-      .toEqual(['t__cellar', 't__loft', 't__broken']);
+      .toEqual(['t__cellar', 't__yard', 't__broken']);
   });
   it('brings them to Shatter, which harms no one: its try is thunder\'s, let loose where it is cast', async () => {
     const t = await start('shatter');

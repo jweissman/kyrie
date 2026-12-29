@@ -22,6 +22,8 @@ export class Spreading {
     'travelTime', 'watch', 'barred'];
   // How far what someone gives off goes where its element does not say: to the next place, by an open way.
   static readonly near = 2;
+  // The longest way it goes by, in watches of ten minutes: half an hour's.
+  private static readonly longest = 3;
   // How many places readings have looked out from: what a spec counts, so that what costs nothing is seen to.
   static looked = 0;
   private static call(name: string, ...args: string[]): Call { return { kind: 'call', name, args }; }
@@ -74,7 +76,7 @@ export class Spreading {
         if (far === most) { continue; }
         this.looked++;
         for (const [way, next] of this.beside(world, place)) {
-          if (seen.has(next) || this.value(world, 'travelTime', way) > 1) { continue; }
+          if (seen.has(next) || this.value(world, 'travelTime', way) > Spreading.longest) { continue; }
           const cost = far + (shut && world.test(this.call('barred', way)) ? 2 : 1);
           (reached[cost] ??= []).push(next);
         }

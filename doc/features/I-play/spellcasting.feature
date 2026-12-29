@@ -1127,7 +1127,7 @@ Feature: Spellcasting
   Scenario: A sonic spell cast in the cellar is heard in the yard, and whoever there comes to a noise comes down
     Spec: test/small/sound-carries.test.ts
     In: sound is heard beyond its place
-    Test: brings the yard's dogs down to a sonic spell cast in the cellar, and no one from a room further off
+    Test: brings the yard's dogs down to a sonic spell cast in the cellar, and the loft's owls one room nearer
 
   Scenario: A sonic spell used in a fight is heard alike, and breaks what is brittle beside it
     Spec: test/small/sound-carries.test.ts

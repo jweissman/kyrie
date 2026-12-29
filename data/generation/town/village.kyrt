@@ -111,9 +111,13 @@
   Initially Assert smokes({t}_crypt_hassocks).
   Rule {t}_hassocks_lit when state({t}_crypt_hassocks, dry) and gives({t}_crypt_hassocks, smoke) { Assert state({t}_crypt_hassocks, lit). }
   Rule {t}_hassocks_out when state({t}_crypt_hassocks, lit) and not gives({t}_crypt_hassocks, smoke) { Assert state({t}_crypt_hassocks, ash). }
-  Relation {t}_smoked(place).
-  Rule {t}_smoke_up when gives({t}_crypt_hassocks, smoke) and strongAt({t}_crypt_hassocks, smoke, {t}_shrine) >= 2 once { Assert {t}_smoked({t}_shrine). }
-  Rule {t}_smoke_blamed when {t}_smoked({t}_shrine) and at(party, {t}_shrine) and alert({t}_priest) and at({t}_priest, {t}_shrine) and not hostile({t}_priest, party) says "{{t}_priest} is coughing. 'That trapdoor shuts, you know.'" { Retract {t}_smoked({t}_shrine). Decrease standingWith({t}_priest, party) by 1. }
+  // Smoke let up into the church puts its keeper out on the green until it clears, and nothing is had of them there.
+  Query {t}_smoky() means gives({t}_crypt_hassocks, smoke) and strongAt({t}_crypt_hassocks, smoke, {t}_shrine) >= 2.
+  Relation {t}_smokedOut(group).
+  Rule {t}_smoke_up heard at {t}_shrine when {t}_smoky() and at({t}_priest, {t}_shrine) and able({t}_priest) and not following({t}_priest, party) says "{{t}_priest} goes out, coughing. 'That trapdoor shuts, you know.'" {
+    Assert at({t}_priest, {t}_green). Assert {t}_smokedOut({t}_priest). If knowsYou({t}_priest, party), Decrease standingWith({t}_priest, party) by 1. }
+  Rule {t}_smoke_cleared heard at {t}_green when {t}_smokedOut({t}_priest) and not {t}_smoky() and able({t}_priest) says "{{t}_priest} goes back into the church." {
+    Assert at({t}_priest, {t}_shrine). Retract {t}_smokedOut({t}_priest). }
   // The beast is heard from the crypt before it is met (data/rules/inhabitants.kyr's comesBeside), and quits the place if it
   // is warned off or smoked out.
   Entity {t}_crypt_sound: element "{sound}". Initially Assert gives({t}_crypt_foe, {t}_crypt_sound).

@@ -17,12 +17,59 @@ Feature: Fire, smoke, water, light and sound reaching what is near them
 
   @OR-13580 @P1 @requirement
   Scenario: What is let loose in a place goes along its ways, and a shut door is felt
-    Wanted: One construct for all that spreads (sound, smoke, light, scent, water, an alarm): let loose at a place, it
-      goes to the next by each way, weaker by each and less through what is shut, and dies away. An author says what it
-      is and what it does where it comes; the engine carries it. Sound goes one room today by a rule of its own
-      (elements.kyr), and nothing else goes at all | the owner, 29 December (asks/2026-12-29-what-beta-was-for.md; DR-580)
-    How: sound and one other first, in the first dungeon; sound's own rule taken out; only the places reached are worked
-      out, and a turn is no slower. Acceptance: a door shut or open changes who comes, and the page says what is heard
-      from the next room before it is chosen
-    Status: open (29 Dec)
+    Spec: test/small/what-spreads.test.ts
+    In: a door shut
+    Test: keeps back whoever would come to a great noise, who comes by it open
+    Status: closed (29 Dec): one measure the engine works out as it is asked (strongAt, DR-581), weaker by each way and
+      twice so by a shut one, and nothing kept where it has come. Sound's own one-room rule is out, and the line written
+      for each band at each door of its room; smoke is the second. Water, light and an alarm are OR-13590
+
+  Scenario: What is in the next room is heard from this one, in the dark too, and by which way
+    Spec: test/small/what-spreads.test.ts
+    In: what is in the next room
+    Test: is heard from this one before it is met, light or no light, and by which way
+
+  Scenario: A door shut keeps in what is heard
+    Spec: test/small/what-spreads.test.ts
+    In: a door shut
+    Test: keeps in what is heard, and is felt at once
+
+  Scenario: The crypt's beast is smoked out, and not killed
+    Spec: test/small/what-spreads.test.ts
+    In: smoke
+    Test: drives out of the bone-house what breathes there, for good, and whoever keeps the church hears the quiet
+
+  Scenario: The church's trapdoor left open lets the smoke up into it, and puts its keeper out
+    Spec: test/small/what-spreads.test.ts
+    In: a door shut
+    Test: keeps smoke out of the church, whose keeper is put out on the green by it until it clears
+
+  Scenario: What has no way out but by the company comes out of the smoke to be met
+    Spec: test/small/what-spreads.test.ts
+    In: smoke
+    Test: brings what has no other way out to whoever waits for it, and a shut door keeps it in
+
+  Scenario: A turn in which nothing is loose does no work for what spreads
+    Spec: test/small/what-spreads.test.ts
+    In: a still turn
+    Test: looks out from nowhere where nothing is loose, and from few places where something is
+
+  @OR-13590 @P2 @requirement
+  Scenario: Light, an alarm and water by the one construct for what spreads
+    Wanted: A lamp seen from the next room by its glow, an alarm cried that goes from post to post, and a taking of
+      somebody's own heard next door (roles.kyr's carriesTo, its own rule of one room) all go by strongAt; and water,
+      which fills a place and stays there, is asked what it wants, being a store and not a strength (DR-581)
+    How: carriesTo first, since it is the same rule over again; then an alarm; light last, since every page reads
+      whether it is dark (benighted), and its reading would have to stay as cheap
+    Status: open (29 Dec): split from OR-13580
+    When: M22-beta, Instruments
+
+  @OR-13591 @P3 @requirement
+  Scenario: Thick smoke is felt by the company in it, and nobody is led back down into it
+    Wanted: The smoke that drives a badger out of a crypt only stings a company's eyes: staying in it costs nothing, and
+      the lit row still leads down into it (it offers to lift the trapdoor just shut). Staying should cost something
+      said beforehand, and the aim wait until it clears
+    How: a reckoning of a place's smoke beside its dark in what the lit row keeps from; a small harm for each ten
+      minutes in it
+    Status: open (29 Dec): seen in building OR-13580
     When: M22-beta, Instruments

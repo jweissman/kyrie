@@ -21,7 +21,7 @@ const row = `Module m "Five rooms" {
   Query barred(w: passage) means closed(w).
   Initially Assert connects(ab, a, b). Initially Assert connects(ab, b, a). Initially Assert connects(bc, b, c).
   Initially Assert connects(bc, c, b). Initially Assert connects(cd, c, d). Initially Assert connects(cd, d, c).
-  Initially Assert connects(de, d, e). Initially Assert connects(road, a, town). Initially Set travelTime(road) to 3.
+  Initially Assert connects(de, d, e). Initially Assert connects(road, a, town). Initially Set travelTime(road) to 4.
   Initially Set goesFar(boom) to 4. Initially Set goesFar(smoke) to 3. Initially Assert at(hob, a).
   Goal false.
 }`;
@@ -68,7 +68,7 @@ describe('what is let loose', () => {
     expect(Row.strong(Row.world('gives(beam, smoke)', 'on(beam, cd)'), 'beam, smoke')).toEqual([1, 2, 3, 3, 2]);
   });
   // The fifth room is under a drop from the fourth: nobody goes up it, and what is under it is heard at its head.
-  it('goes by no way that takes longer than ten minutes, and up a drop as well as down it', () => {
+  it('goes by no way that takes longer than half an hour, and up a drop as well as down it', () => {
     const w = Row.world('exposedTo(a, boom)', 'exposedTo(e, boom)');
     expect([Row.strong(w, 'a, boom', ['town']), Row.strong(w, 'e, boom')]).toEqual([[0], [0, 1, 2, 3, 4]]);
   });

@@ -62,7 +62,7 @@ Module world_elements "Fire, frost and other elements let loose in a place" {
   Observe smoke_here at ?p by smell when smokeIn(?p) "The smoke in here stings your eyes.".
   Query smokeBeside(w: passage, q: place) means gives(?t, smoke) and company(?c) and at(?c, ?p) and not smokeIn(?p)
     and connects(w, ?p, q) and strongAt(?t, smoke, ?p) >= 1 and strongAt(?t, smoke, q) > strongAt(?t, smoke, ?p).
-  Observe smoke_beside beside ?w by smell when smokeBeside(?w, ?q) "Smoke is coming out of {?q}.".
+  Observe smoke_beside beside ?w by smell when smokeBeside(?w, ?q) "A thread of smoke comes out of {?q}.".
   // Whoever breathes does not stay in thick smoke. One that would quit its place if it were warned off (quitsWarned)
   // leaves it for good, by a way that is not shut to where there is less, and never by the company; with no such way,
   // it comes out at a company next door, which waits for it, ready, as for one drawn out. What does not breathe stays

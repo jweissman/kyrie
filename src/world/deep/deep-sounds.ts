@@ -6,8 +6,8 @@ import { DeepMechanisms } from './deep-mechanisms';
 
 // Who can be heard from the next room before they are met, while they are there and able: a band that falls on
 // whoever comes in, or keeps its ground, or one of the deep's worst. Each gives off the sound of its temperament and
-// kind (gives), and the rules tell it in every room it reaches (data/rules/inhabitants.kyr's comesBeside; OR-13580). What
-// lies in wait makes no sound, and only someone who reads sign sees that it is there.
+// kind (gives), and the rules tell it in every next room it reaches (data/rules/inhabitants.kyr's comesBeside;
+// OR-13580). What lies in wait makes no sound, and only someone who reads sign sees that it is there.
 export class DeepSounds {
   static readonly q = JSON.stringify;
   // Of what falls on whoever comes in, what kind of thing it is can be told from the sound of it (the follow-up review
