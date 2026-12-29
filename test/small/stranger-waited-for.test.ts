@@ -42,7 +42,8 @@ describe('an aim that waits on somebody not met yet', () => {
     const t = await promised();
     await t.play('To the green');
     expect(t.glance.continuance?.said).toBe('Your aim waits for somebody you have not met yet.');
-    expect([t.gold, t.glance.acts.map(a => a.label)]).toEqual([[], ['Take up this aim', 'To the foundry']]);
+    expect([t.gold, t.glance.acts.map(a => a.label)]).toEqual([[],
+      ['Take up this aim, putting off your aim to keep your promise to Maudlin Greave', 'To the foundry']]);
   });
   it('is led to them once they are met', async () => {
     const t = await promised();

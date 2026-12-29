@@ -1,8 +1,6 @@
-import { LineIndex } from 'kyr-lang';
-import type { CampaignView } from '../campaign-view';
 import type { CampaignEvent } from '../record';
 import { RuleWords } from '../narrative/rule-words';
-import { FictionalTime } from '../time/fictional-time';
+import { FictionalTime } from '../time';
 import { CompanySenses } from './company-senses';
 import { AskedAbout } from './asked-about';
 
@@ -15,13 +13,13 @@ export interface Lesson { text: string; source: string }
 // So what is learned on a leg is told where the journey ends, whatever the room: the words said there that teach, and
 // what is seen there that a place come to tells whatever the room (AskedAbout.bears). Only what the leg newly taught.
 export class TaughtInPassing {
-  static of(campaign: CampaignView, event: Pick<CampaignEvent, 'perceptions' | 'unsaid'>): Lesson[] {
+  static of(campaign: Parameters<typeof CompanySenses.rule>[0], event: Pick<CampaignEvent, 'perceptions' | 'unsaid'>): Lesson[] {
     const seen = event.perceptions ?? [], learned = new Set(seen.filter(p => p.kind === 'discovery').map(p => p.id));
     if (!learned.size) { return []; }
-    const rules = LineIndex.of(campaign.module.rules), noting = RuleWords.noting(campaign.module);
+    const noting = RuleWords.noting(campaign.module);
     const defs = CompanySenses.observations(campaign), held = new Set(event.unsaid ?? []), out: Lesson[] = [];
     for (const p of seen.filter(x => x.kind !== 'discovery' && !held.has(x.id))) {
-      const id = p.id.split('@')[0]!, rule = p.kind === 'event' ? rules.get(id) : undefined;
+      const id = p.id.split('@')[0]!, rule = p.kind === 'event' ? CompanySenses.rule(campaign, id) : undefined;
       const def = rule ? undefined : defs.get(id);
       const said = rule && !noting.has(id) ? rule : def?.teaches && AskedAbout.bears(campaign, def) ? def : undefined;
       const fact = said?.teaches;

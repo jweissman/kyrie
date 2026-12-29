@@ -14,7 +14,7 @@ export class AskedAbout {
   static marked<P extends { parts: Part[] }>(
     of: { module: { actions: readonly Operator[]; objectives?: readonly Objective[] } }, paragraphs: P[]): P[] {
     if (!paragraphs.some(p => p.parts.some(x => x.teaches))) { return paragraphs; }
-    const facts = this.ready(of.module), aims = this.aims(of.module.objectives);
+    const facts = this.ready(of.module), aims = this.aims(of.module);
     return paragraphs.map(p => ({ ...p, parts: p.parts.map(x => x.teaches
       && (facts.has(x.teaches) || aims.has(x.teaches)) ? { ...x, asked: true as const } : x) }));
   }
@@ -29,13 +29,8 @@ export class AskedAbout {
   static ready(module: { actions: readonly Operator[] }): ReadonlySet<string> {
     return ActIndex.of(module.actions).asked(topic => this.facts(topic));
   }
-  // What the aims of the world come of being known, read once for its list of them.
-  private static readonly risen = new WeakMap<object, { length: number; facts: ReadonlySet<string> }>();
-  private static aims(objectives: readonly Objective[] = []): ReadonlySet<string> {
-    const had = this.risen.get(objectives); if (had?.length === objectives.length) { return had.facts; }
-    const facts = new Set(objectives.flatMap(o => this.known(o.when)));
-    this.risen.set(objectives, { length: objectives.length, facts });
-    return facts;
+  private static aims({ actions, objectives = [] }: Parameters<typeof AskedAbout.marked>[0]['module']): ReadonlySet<string> {
+    return ActIndex.of(actions).aimed(objectives, o => this.known(o.when));
   }
   private static known(p: Predicate): string[] {
     if (p.kind === 'and' || p.kind === 'or') { return [...this.known(p.left), ...this.known(p.right)]; }
