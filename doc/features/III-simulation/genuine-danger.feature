@@ -20,7 +20,10 @@ Feature: Danger that stays real: not every challenge scaled to the company
     Spec: test/small/night-rovers.test.ts
     In: the road's band
     Test: stands on ${seed}'s own roads, each it goes over and no other, and never on a new life's first
-    Note: also test/small/road-footpads.test.ts › warn a traveller alone at her first level, and let her turn back unhurt
+    Note: also test/small/road-footpads.test.ts › warn a traveller alone at her first level, and let her turn back unhurt,
+      and › and where the road is in a hex of its own, the way she came is a row of the page, its last
     Status: open (29 Dec, roads-fight-1229): on the roads one day in four, as at the marches, by day (RegionRovers.road).
-      The golden walk meets them on its second day, on the bridge over the Whitewater, and fights as its page leads
+      The golden walk meets them on its second day, on the bridge over the Whitewater, and fights as its page leads.
+      Told to turn about on a road, one alone had no row to do it by, each way out being the map's, which is put away
+      before a threat: the way they came is one now, in all open country (Engaged.flight)
     When: M22-beta, World

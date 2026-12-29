@@ -620,7 +620,7 @@ unchanged: would a player willingly make a fifth expedition?
 
 - **The country's footpads are on its roads.** They had kept to the fields beside them, and a company could walk a day
   of road and meet nobody. They stand in the way now, one day in four, by daylight, and say so before they strike: turn
-  about and they let you go (OR-12097).
+  about and they let you go. Warned off in open country by anyone, the way you came is a row of the page (OR-12097).
 
 ## Next to land
 

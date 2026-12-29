@@ -1,6 +1,7 @@
 import type { Choice } from '../presentation/choice-list';
 import type { Frame } from '../creation/protocol';
 import { Attending } from '../presentation/attending';
+import { Engaged } from '../presentation/engaged';
 import { Typography } from '../presentation/typography';
 import type { MenuNode } from './menu-tree';
 
@@ -18,9 +19,9 @@ export class WayBack {
     if (!exit || (frame.screen.engaged && !frame.screen.warned)) { return undefined; }
     // Nor one that takes an aim up as it is gone by, whose row says so in a place of its own (HeldWay).
     if (frame.leaf.glance?.acts.some(a => a.takes && a.choice === exit.id)) { return undefined; }
-    const way = this.going(menu, exit.id);
-    return way && { id: this.id, label: `Back to ${Typography.plain(exit.destination.name)}`, tone: 'way',
-      command: way.command! };
+    const command = this.going(menu, exit.id)?.command ?? Engaged.flight(frame.screen, exit.id)?.command;
+    return command ? { id: this.id, label: `Back to ${Typography.plain(exit.destination.name)}`, tone: 'way', command }
+      : undefined;
   }
   // A way's row that goes by it: its own, or the going among its acts, under the way's own words.
   static going(menu: MenuNode, id: string): Choice | undefined {
