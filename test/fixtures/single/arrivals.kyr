@@ -22,6 +22,12 @@ Module arrivals "A track of places, each with one thing to meet on coming to it"
   Passage p10 "the track to the well" is path between runs and well.
   Place gate "a toll-gate" is room.
   Passage p11 "the track to the gate" is path between well and gate.
+  // Off the start, a thing worth taking, and words of whoever goes with the company (said by, as a rule has them).
+  Place lodge "a fowler's lodge" is room.
+  Passage p13 "the track to the lodge" is path between start and lodge.
+  Item cup "an old crown on a nail" is ancient_crown at lodge.
+  Relation shown(group).
+  Rule dai_lodge when at(party, lodge) and not shown(party) says "'That was my uncle's,' says Dai." said by dai { Assert shown(party). }
   Company party "You" of 1 at start.
   Person dai "Dai" at start { Role "a drover's boy". Peaceable. Pronouns he. }
   Initially Assert travelsWith(dai, party).

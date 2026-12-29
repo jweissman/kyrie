@@ -12,6 +12,10 @@ import { Played } from '../support/played';
 // along legs that ask nothing builds no page at all.
 // Each case: the passage, where it comes, the reasons the leg holds, and whether the journey stops there.
 const cases: [string, string, string[], boolean][] = [
+  // Words said by somebody going with the company, though something there is worth stopping for: "'Take me to Aiden's,'
+  // says Godwin Sallow", led home, had stopped the journey to Aiden's a step from the door (OR-13389).
+  ['p13', 'lodge', ['aside'], false],
+  ['p13', 'start', [], false],
   ['p1', 'quiet', ['said'], false],
   ['p2', 'meadow', ['aside'], false],
   ['p3', 'copse', ['said'], false],

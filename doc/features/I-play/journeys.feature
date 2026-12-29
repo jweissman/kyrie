@@ -155,3 +155,15 @@ Feature: Journeys over known ways
     Wanted: A journey's receipt is held to the whole frame (test/journey-receipt) on no leg with a fight: since a journey stops for a threat that blocks the way (ArrivalAttention), kite's twenty-five journeys meet no company set upon on a leg, and the receipt's telling of a fight met on the way is checked nowhere else. Wanted: a fixture road where an unseen band sets upon the company mid-journey, the receipt and the whole frame compared there | test/journey-receipt.test.ts
     Status: open (25 Nov)
     When: M22-beta, Instruments
+
+  @OR-13389 @P2 @defect
+  Scenario: Words of somebody going with the company stop no journey
+    Wanted: Godwin Sallow, led home, says "Take me to Aiden's" on the green, and the journey to Aiden's house goes on
+      to its door. It had stopped there, a step short, for what he said | the impatient presser's cold play of the
+      live village, 28 December (v3-11, P146)
+    Spec: test/small/arrival-attention.test.ts
+    In: where a leg comes
+    Test: asks the player for what the page would, read from the rows and never from a page
+    Status: closed (29 Dec, played-pages-1229): whoever says each part of a rule's words is read, and not only the one
+      an Event is near (Travel.speakers); a question put to the player stops the journey still
+    When: M22-beta, Game

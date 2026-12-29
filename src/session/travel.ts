@@ -1,6 +1,6 @@
 import type { Campaign } from '../campaign/campaign';
 import type { CampaignEvent } from '../record';
-import { ModuleWriter, ObservationText, EntityIndex, type WorldRule } from 'kyr-lang';
+import { ModuleWriter, ObservationText, EntityIndex, PutQuestions, type EventLine, type WorldRule } from 'kyr-lang';
 import { FictionalTime } from '../time';
 import { PlayerFrame } from '../presentation/player-frame';
 import type { Leg } from '../presentation/itinerary';
@@ -238,16 +238,23 @@ export class Travel {
     const seen = SeenPerceptions.of(campaign);
     return (event.perceptions ?? []).some(p => p.kind !== 'discovery' && (seen.get(p.id) ?? 0) < 2);
   }
-  // Whether something said is said by one who goes with the company (an Event near them), or is a trouble somebody
+  // Whether something said is said by those who go with the company (speakers), or is a trouble somebody
   // brings up as the company goes by (bonds.kyr's bringingUp, OR-11113): told on the leg and kept in the Notes, to be
   // taken up at the journey's end. Finnan's journey to the waterside had stopped on the green to be called to.
-  private static aside(campaign: Campaign, id: string): boolean {
+  private static aside(campaign: Campaign, said: { id: string; lines?: readonly EventLine[] }): boolean {
     // Words said by whoever the rule's condition found (?who) are kept by the rule and them: "mill_said@tulan".
-    const rule = (campaign.module.rules ?? []).find(r => r.id === id.split('@')[0]);
+    const rule = (campaign.module.rules ?? []).find(r => r.id === said.id.split('@')[0]);
     if (rule && this.bringsUp(rule)) { return true; }
-    const by = rule?.anchor === 'near' ? rule.place : undefined;
-    const world = campaign.world, company = campaign.playerActor!;
-    return !!by && ['travelsWith', 'following'].some(n => world.relates(n) && world.test(ModuleWriter.call(n, by, company)));
+    const by = this.speakers(rule, said.lines), world = campaign.world, company = campaign.playerActor!;
+    return by.length > 0 && by.every(who => !!who && ['travelsWith', 'following']
+      .some(n => world.relates(n) && world.test(ModuleWriter.call(n, who, company))));
+  }
+  // Whose words they are: the one the rule is an Event near, else whoever says each part (said by), a part told and
+  // said by no one its own. "'Take me to Aiden's,' says Godwin Sallow", led home by the company, had stopped it on the
+  // green a step from Aiden's door (OR-13389). Of one that puts a question to the player, nobody: it is answered.
+  private static speakers(rule: WorldRule | undefined, lines: readonly EventLine[] = []): (string | undefined)[] {
+    return rule?.anchor === 'near' ? [rule.place]
+      : rule?.effects.some(e => e.call.name === PutQuestions.relation) ? [] : lines.map(l => l.by);
   }
   private static bringsUp(rule: WorldRule): boolean {
     let reads = false;
@@ -318,11 +325,11 @@ export class Travel {
   // Not what the world says that was held back as told lately (see RuleWords).
   private static heard(campaign: Campaign, event: CampaignEvent, here: string | undefined):
     { why?: string; by?: string; reasons: AttentionReason[] } {
-    const all = RuleWords.said(event), first = all.find(p => !this.aside(campaign, p.id)), said = first?.text;
+    const all = RuleWords.said(event), first = all.find(p => !this.aside(campaign, p)), said = first?.text;
     const at = campaign.world.relates('staged') && campaign.world.related('staged').some(r => r.args[0] === here);
     const staged = at && this.fresh(campaign, event);
     const reasons: AttentionReason[] = [...said ? ['said' as const] : [],
-      ...all.some(p => this.aside(campaign, p.id)) ? ['aside' as const] : [],
+      ...all.some(p => this.aside(campaign, p)) ? ['aside' as const] : [],
       ...staged ? ['staged' as const] : at ? ['seen' as const] : []];
     const why = said ? this.gist(said) || 'Something is said to you here'
       : staged ? 'Something is going on here' : undefined;
