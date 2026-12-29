@@ -43,11 +43,13 @@ describe('Morrow at the grate', () => {
     expect(t.session.focus).toMatchObject({ kind: 'talk', with: captain });
     expect(rows(t)).toContain('captain_take');
   });
-  // By the ordinary choice of a sitter for what is said of someone (DR-379), and never by name.
+  // By the ordinary choice of a sitter for what is said of someone (DR-379), and never by name: which soldier may move
+  // as others sit.
   it('is drawn as a soldier, and Aled Hale as an old man', async () => {
     const t = await MillAlone.lit();
     const drawn = (who: string) => PresentationResources.sittings().of(t.campaign, `oubliette__${who}`)!;
-    expect(drawn('captain')).toBe('sitting-soldier');
+    expect(Likeness.sitter(drawn('captain'))).toMatchObject({ sex: 'man' });
+    expect(Likeness.sittings[drawn('captain')]!.callings.split(' ')).toContain('soldier');
     expect(drawn('miller')).toMatch(/^sitting-/);
     expect(Likeness.sitter(drawn('miller'))).toMatchObject({ sex: 'man', age: 'old' });
   });
