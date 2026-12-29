@@ -41,11 +41,15 @@ const begun = async (n: number, mages: readonly string[] = []) => {
   });
 };
 
+// Sixty lives, and beside them eight mages, each of a name of her own: a reason is drawn by who the life is, and the
+// mages of one world, who alone are sent by the brothers, have three names between them. Begun once for the file.
+const mages = ['Ada', 'Bryn', 'Cass', 'Dell', 'Esme', 'Fay', 'Greta', 'Ines'];
+let sixty: ReturnType<typeof begun> | undefined;
+const first = () => sixty ??= begun(60, mages);
+
 describe('the opening, drawn', () => {
   it('begins sixty lives on s0 in many first scenes and first acts, none of them every other life\'s', async () => {
-    // Beside them eight mages, each of a name of her own: a reason is drawn by who the life is, and the mages of one
-    // world, who alone are sent by the brothers, have three names between them.
-    const all = await begun(60, ['Ada', 'Bryn', 'Cass', 'Dell', 'Esme', 'Fay', 'Greta', 'Ines']), lives = all.slice(0, 60);
+    const all = await first(), lives = all.slice(0, 60);
     const scenes = new Set(lives.map(l => l.scene)), acts = new Set(lives.map(l => l.act));
     expect(scenes.size).toBeGreaterThanOrEqual(ratchet.scenes);
     expect(acts.size).toBeGreaterThanOrEqual(ratchet.acts);
@@ -64,7 +68,7 @@ describe('the opening, drawn', () => {
       .every(o => o === 'wanderer')).toBe(true);
   }, 10000);
   it('begins the same life the same way, and a life scripted without a sign meets what its country meets', async () => {
-    const [a, b] = [await begun(20), await begun(20)];
+    const a = (await first()).slice(0, 20), b = await begun(20);
     expect(a.map(l => l.scene)).toEqual(b.map(l => l.scene));
     const region = WorldAssembler.region('s0', [0, 0]);
     expect(Origins.meeting(region, 'wanderer', { name: 'Aud', raceId: 'human', classId: 'warrior' }))

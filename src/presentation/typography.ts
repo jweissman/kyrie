@@ -54,6 +54,7 @@ export class Typography {
   // A mark after a dash closes a speech broken off where one is open, and opens one only where none is (OR-7226:
   // "'Forty years she's—' She stops." had been set "‘Forty years she’s—‘ She stops.", and the rest paired wrong).
   private static dashed(text: string): string {
+    if (!/[“”‘’]/.test(text)) { return text; }
     const open = { '“': false, '‘': false }, out = [...text];
     for (let i = 0; i < out.length; i++) {
       const c = out[i]!, kind = c === '“' || c === '”' ? '“' : c === '‘' || c === '’' ? '‘' : undefined;
