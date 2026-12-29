@@ -642,6 +642,8 @@ unchanged: would a player willingly make a fifth expedition?
   page's own dark, at setting out and on your character's page (OR-13511).
 - **A few odd words put right:** whoever is for hire goes off home, not to the fields at midnight; a guard bars the
   way and says so, where you had been "watched impatiently".
+- **A life come on a wager begins with its way lit:** one new life in four had opened on "To Ridgeland green", with no
+  word of its aim; its first row is "Set out for the founder's vault" now (OR-13528).
 
 ## Next to land
 
