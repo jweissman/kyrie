@@ -445,9 +445,9 @@ Feature: Narration
       alone and invents nothing, and a second reader says which of eight beats stand in the tale; from a life begun to
       its reading in under ten minutes, so that a change to a story can be read the same hour | the owner, 29 December
       (asks/2026-12-29-the-tale-told-after.md, DR-545)
-    How: scripts/teleplay.ts plays and writes the life; a teller's brief and a reader's stand beside the blind plays'
-      (cold/briefs), and the readings are kept as theirs are
-    Status: open (29 Dec): the first two lives are written out
+    How: scripts/teleplay.ts plays and writes the life; the teller's brief and the reader's stand beside the blind plays'
+      (cold/briefs/teller.md, tale-reader.md), and how it is run and kept is cold/tales/README.md
+    Status: open (29 Dec): the briefs are written; no life has yet been told and read by two who do not know the game
     When: M22-beta, Game
 
   @OR-13493 @P2 @requirement
