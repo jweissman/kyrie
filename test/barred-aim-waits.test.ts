@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
-import { DeepSounds } from '../../src/world/deep/deep-sounds';
-import { LevelEarned } from '../support/level-earned';
-import { Tiny } from '../support/tiny';
+import { DeepSounds } from '../src/world/deep/deep-sounds';
+import { LevelEarned } from './support/level-earned';
+import { Tiny } from './support/tiny';
 
 const many = 'bear. Numbers 3', held = 'The way on, to the king\'s hall, is held by more than';
 // An aim whose way on is held by more than the company can take waits until something has changed that bears on it,

@@ -431,7 +431,7 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
     Wanted: of the thirty commands the two blind players spent at home between one trip and the next, a bed cost four
       presses (the talk, Trade, its row, the way out) and each thing sold three (OR-13283). A row that says "Talk to" is
       a talk still, and pays nothing (OR-9890) | loop-home-1229, 28 December
-    Spec: test/small/served.test.ts
+    Spec: test/served.test.ts
     In: what the town does for a company, at one press
     Test: is a bed at its price and until when, slept in as it is pressed
     Status: closed (28 Dec, loop-needs-1229): by role, whoever here lets a bed, tends a wound or buys; a thing that could
@@ -445,7 +445,7 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
       bed and the buyer known (pufopude's warrior with twelve finds of 206 coin; fowigono's with a friend at 6 of 8).
       What is owed, then the sale, then the bed; only where this town can meet it now; and the aim's gold next after
       them | loop-home-1229, 28 December
-    Spec: test/small/town-first.test.ts
+    Spec: test/town-first.test.ts
     In: a town come home to
     Test: is left whole, paid and rested in seven presses, hurt, laden and owed as the company came
     Status: closed (28 Dec, loop-needs-1229): not while something presses (a danger, an answer owed, one of them down, an
@@ -456,7 +456,7 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
   Scenario: A company with nothing in its pack buys food for two trips before its aim takes it below again
     Wanted: S0's led lives went down on the second day with bare packs, came up hungry from the barrow's halls, and spent
       the trip on it: food is one more of what a town meets before the aim's step out of it (OR-12947) | food-6, 28 December
-    Spec: test/small/town-first.test.ts
+    Spec: test/town-first.test.ts
     In: has food for the way below
     Test: for two goings down, and none before the first
     Status: closed (28 Dec, barred-waits): from whoever sells it here, a ration a press, as far as the coin goes; the
@@ -513,7 +513,7 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
       in every room of talirawe's crypt and deepworks alone and of pufopude's galleries for a company of three. A room
       with somebody in it who means harm has the pages of what can be done about them besides. What the page puts first is
       what it leads with, a pile's one act too: whoever followed the lead had taken the founder's vault by five presses
-      where Gather up what lies here stood first (test/small/pile-led)
+      where Gather up what lies here stood first (test/small/finds-first)
     When: M22-beta, World
 
   @OR-13285 @P2 @requirement
