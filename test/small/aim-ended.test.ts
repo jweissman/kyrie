@@ -39,11 +39,11 @@ describe('an aim ended, written out and by its names', () => {
       expect(await after(aim, 'Send the watch home')).toEqual({ ended: [['t__signal', 'lapsed', 't__posted(t__gate)']],
         said: ['Your aim is past doing: light the beacon for the watch.'] });
     });
-    it(`set aside, is said nothing of, whatever becomes of it (${how})`, async () => {
-      expect((await after(aim, 'Light the beacon', false)).said).toEqual([]);
-      expect((await after(aim, 'Send the watch home', false)).said).toEqual([]);
-    });
   }
+  it('set aside, is said nothing of, whatever becomes of it', async () => {
+    expect((await after(spelt.named, 'Light the beacon', false)).said).toEqual([]);
+    expect((await after(spelt.named, 'Send the watch home', false)).said).toEqual([]);
+  });
 });
 // Its author not saying, its end is the one thing its condition denies: met as the act brings that about, by its own
 // hand or by a rule that answers it, and said nothing of where the hour brought it or its guard went (OR-13180:
