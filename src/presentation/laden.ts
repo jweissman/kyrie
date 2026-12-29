@@ -1,6 +1,5 @@
 import { EntityIndex, ModuleWriter } from 'kyr-lang';
-import { Processes } from '../process';
-import { PlaceShelter } from '../place-shelter';
+import { Processes, Sellers } from '../process';
 import { Conditions } from '../ports/conditions';
 import { VoiceContext } from '../narrative/voice-context';
 import { AimAdvances } from './aim-advances';
@@ -16,7 +15,9 @@ import type { Promoted, Why } from './glance-types';
 import { HomeTown } from './home-town';
 import { Homeward } from './homeward';
 import { Knowing } from './knowing';
+import { KnownWays } from './known-ways';
 import type { Turning } from './outing';
+import { Overland } from './overland';
 import { Promotion, type Candidate } from './promotion';
 import { Undertakings } from './undertakings';
 import { Words } from './words';
@@ -81,7 +82,9 @@ export class Laden {
       ...(screen.around ?? []).filter(d => d.minutes <= this.errand).map(d => d.id)];
   }
   // The sales worth the walk (AimAdvances.worthy, a dealer giving half of what a thing is worth), each at its place in
-  // the order, or where the buyer is (worth); of a thing that an aim held asks after, none.
+  // the order, or where the buyer is (worth); of a thing that an aim held asks after, none, nor of one that an act of
+  // some story asks for by name, but to whoever has named a price for it: a cleric had been led to buy the merchant's
+  // measure back for him at twelve coin, and to sell it before it was given.
   private static sales(town: Town, order: string[]): { item: string; coin: number; at: number }[] {
     return this.worth(town.campaign).map(s => ({ item: s.item, coin: s.coin, at: this.reached(town, order, s.at) }))
       .filter(s => s.at >= 0);
@@ -94,19 +97,24 @@ export class Laden {
       ModuleWriter.conditionCalls(o.when, c => { c.args.forEach(x => asked.add(x)); return c; });
       Processes.of(campaign, o).waitsOn.supply.kinds.forEach(k => asked.add(k));
     }
-    return worth.filter(s => !asked.has(s.item) && !asked.has(s.kind))
+    const storied = Sellers.storied(campaign);
+    return worth.filter(s => !asked.has(s.item) && !asked.has(s.kind)
+      && (s.named || !(storied.has(s.item) || storied.has(s.kind))))
       .flatMap(s => { const at = this.keeps(campaign, s); return at ? [{ ...s, at }] : []; });
   }
-  // A shop among those places; or, known of in this town and none of them, the way out of doors from the house that the
-  // company is in, which is the way to it: a life begun in a village's church, back in it from the crypt with silver
-  // and never yet out on the green, had gone down again to the aim's gold with all of it unsold.
+  // A shop among those places; or, known of in this town and none of them, the way to it by the only way out on the
+  // ground, a door or a short lane: a life begun in a village's church, back in it from the crypt with silver and never
+  // yet out on the green, had gone down again to the aim's gold with all of it unsold.
   private static reached({ campaign, screen }: Town, order: string[], shop: string): number {
     if (order.includes(shop)) { return order.indexOf(shop); }
     const { byId } = EntityIndex.of(campaign.module.entities), here = screen.place.id;
     const [at, theirs] = [here, shop].map(id => CompanyRecall.town(byId, id));
-    if (at !== theirs || PlaceShelter.of(campaign, here) === 'outdoors') { return -1; }
-    const [out, ...more] = screen.exits.filter(e => e.local && PlaceShelter.of(campaign, e.destination.id) === 'outdoors');
-    return out && !more.length ? order.indexOf(out.destination.id) : -1;
+    if (at !== theirs) { return -1; }
+    const ways = KnownWays.every(campaign).filter(w => w.from === here && Overland.minutes(campaign, w) <= this.errand);
+    const near = new Set(ways.map(w => w.to));
+    const [out, ...more] = screen.exits.map(e => ({ ...e.destination, local: e.local }))
+      .filter(d => d.local && !d.underground && near.has(d.id));
+    return out && !more.length ? order.indexOf(out.id) : -1;
   }
   // Where the company knows the buyer to be: a dealer in valuables by their shop's sign, in a town it has been in; one
   // who has named a price for a thing, only where it has seen them.
