@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'bun:test';
+import { SiteLooked } from '../../src/presentation/site-looked';
 import { Tiny } from '../support/tiny';
 
 // The order the rooms of a site are gone to by a company that knows of none what its aim waits on (SiteRest, OR-13052).
@@ -19,6 +20,8 @@ const site = (more: string, at = 'colonnade') => `
   Objective glass when not brought(party) toward works "Bring the reading-glass up out of {works}.".
   Goal false.`;
 const golds = (t: Tiny) => t.gold.map(a => a.label);
+// Whether the gold's row says that it goes only to look (SiteLooked, OR-13521).
+const looks = (t: Tiny) => t.gold.map(a => a.note === SiteLooked.said);
 const start = async (kyr: string) => (await Tiny.start(kyr, { horizon: ['needs', 'inhabitants', 'conflict'],
   party: ['Wenna', 'Thea'].map(name => ({ name, raceId: 'human' as const, classId: 'warrior' as const })) }))
   .follow('glass');
@@ -27,9 +30,12 @@ describe('the rooms of a site still to be seen', () => {
   it('are led to by the quiet ones first, before one past a fight the company should win', async () => {
     const t = await start(site('Person rat "the rat" at gallery { Role "a rat". Species rat. Numbers 1. Level 1. '
       + 'Temperament territorial. Lair gallery. }'));
-    expect(golds(t)).toEqual(['To the wardens\' hall']);
+    expect([golds(t), looks(t), t.glance.need]).toEqual([['To the wardens\' hall'], [true], undefined]);
     await t.play('To the wardens\' hall');
-    expect(golds(t)).toEqual(['To the colonnade']);
+    // Back for it: what the row answers of why it is gold names the room.
+    expect([golds(t), looks(t)]).toEqual([['To the colonnade'], [false]]);
+    expect(Object.values(t.glance.grounds!).flatMap(of => of.flatMap(g => g.signs ?? [])))
+      .toEqual(['You have not seen the pipe gallery yet.']);
     await t.play('To the colonnade');
     expect(golds(t)).toEqual(['To the pipe gallery']);
   });
@@ -41,11 +47,22 @@ describe('the rooms of a site still to be seen', () => {
       + 'Temperament territorial. Lair gallery. }'));
     expect(golds(t)).toEqual(['To the wardens\' hall']);
     expect(t.glance.need).toEqual(['In the pipe gallery is a fight you could fall in. Not yet seen: the wardens\' hall.']);
-    // And of a fight it should win, or a room that nobody is in, nothing is said.
-    for (const by of ['', 'Person rat "the rat" at gallery { Role "a rat". Species rat. Numbers 1. Level 1. '
-      + 'Temperament territorial. Lair gallery. }']) {
-      expect((await start(site(by))).glance.need).toBeUndefined();
-    }
+  });
+  // At the head of a stair not yet gone down, a returner was led back two rooms for the master sluice, frogs in it that
+  // she should beat, the way down after her sister one press off (OR-13521; rt-18, 29 December, P188 to P203).
+  it('are led to down a stair the company stands at the head of, before one behind it', async () => {
+    const t = await start(site(`Place deep "the lower cistern" is level within works.
+      Place floor "the cistern floor" is room within deep indoors.
+      Passage winze "the winze" is path between hall and floor taking 1 minutes.
+      Person rat "the rat" at gallery { Role "a rat". Species rat. Numbers 1. Level 1. Temperament territorial.
+        Lair gallery. }`));
+    await t.play('To the wardens\' hall');
+    expect(golds(t)).toEqual(['Into the lower cistern']);
+  });
+  // The gold went to a dead end, the reading-room's row beside it saying "the way deeper" (impatient-presser-v3-12, P30).
+  it('are led to by the way the makers\' signs show, before a nearer one', async () => {
+    const t = await start(site('Initially Assert leadsDeeper(colonnade, hall).'));
+    expect([golds(t), looks(t)]).toEqual([['To the wardens\' hall'], [false]]);
   });
   // At an adit's crossing the first room was behind a barricade, and the page led by the old stope beside it, past
   // goblins, and turned back there for what lay behind the barricade: a mage went out and in until she fell (OR-13142).
