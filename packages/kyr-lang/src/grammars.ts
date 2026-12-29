@@ -13,14 +13,17 @@ export class Grammars {
   // ohm makes a grammar from its recipe; its typings do not declare it.
   private static readonly make = (recipe: unknown): ohm.Grammar =>
     QuickMatch.of((ohm as unknown as { makeRecipe(recipe: unknown): ohm.Grammar }).makeRecipe(recipe));
-  static readonly kyr: ohm.Grammar = Grammars.make(kyr);
+  // Each made as it is first asked to read, not as the package loads: a world made ahead is taken up and played on with
+  // no text of any read (OR-13480).
+  private static readonly made: Partial<Record<'kyr' | 'effect' | 'quick', ohm.Grammar>> = {};
+  static get kyr(): ohm.Grammar { return this.made.kyr ??= this.make(kyr); }
   // Effect Kyr: an ability's or an item's use's sentences (AbilityParser).
-  static readonly effect: ohm.Grammar = Grammars.make(effect);
+  static get effect(): ohm.Grammar { return this.made.effect ??= this.make(effect); }
   // The base every level reads with, the one KyrEffect's recipe holds beneath it.
-  static readonly core: ohm.Grammar = Grammars.effect.superGrammar;
+  static get core(): ohm.Grammar { return this.effect.superGrammar; }
   // Kyr read faster, matching exactly where Kyr does (see KyrQuick.ohm): what the parser reads with; a text it does
   // not match is told why by Kyr as written.
-  static readonly quick: ohm.Grammar = Grammars.make(quick);
+  static get quick(): ohm.Grammar { return this.made.quick ??= this.make(quick); }
   // Why a text KyrQuick does not match is not Kyr, as Kyr as written says it.
   static why(text: string, rule?: string): string {
     const written = Grammars.kyr.match(text, rule);

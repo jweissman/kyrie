@@ -15,6 +15,13 @@ describe('the grammars loaded from their recipes', () => {
       expect([file, readFileSync(join(GrammarRecipes.dir, file), 'utf8').trim() === recipe]).toEqual([file, true]);
     }
   });
+  // OR-13480: a page's engine takes up a world made ahead and plays on in it with no Kyr read.
+  it('are made as they are first asked to read, none as the package loads', () => {
+    const asked = `import { Grammars, ModuleParser } from 'kyr-lang'; const made = () => Object.keys(Grammars.made);
+      const loaded = made(); ModuleParser.parse('Module m "M" { }'); console.log(JSON.stringify([loaded, made()]));`;
+    const r = Bun.spawnSync(['bun', '-e', asked], { cwd: import.meta.dir });
+    expect(JSON.parse(r.stdout.toString())).toEqual([[], ['quick']]);
+  });
   it('read Kyr as the sources did', () => {
     const m = ModuleParser.parse('Module m "M" { Place yard "the yard" is room outdoors. Goal false. }');
     expect(m.entities.map(e => e.id)).toContain('yard');

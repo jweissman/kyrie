@@ -13,7 +13,7 @@ import { ModuleGrammar } from './module-grammar';
 // How Kyr is read: a module's text, whole or by its declarations, within a vocabulary or not; and a condition alone.
 // What each rule of the grammar is made into is ModuleGrammar's.
 export class ModuleParser {
-  static readonly grammar = Grammars.quick;
+  static get grammar(): ohm.Grammar { return Grammars.quick; }
   static get semantics(): ohm.Semantics { return ModuleGrammar.semantics; }
   // A text parsed before comes back as it was, and declares its own kinds again, as its parse did: a start meanwhile
   // may have put other kinds in their place, and the files read after it place things of these kinds. Kept by the
