@@ -1,0 +1,24 @@
+// What Smoor keeps, in a world that goes on past Sweeping Day.
+Module smoor_after "The Common Fire, the days after" {
+  Spec lit "The town has its fire, nobody goes down a chimney, and Mossop is told whose it was" seed smoor in "after.campaign.json" from arrive, gear, same {
+    Expect reached(e_pot).
+    Expect no choice "To the Stack".
+    Play ">cottage", "Tell Mossop it is the same ember".
+    Expect mossopTold(party).
+    Play "=day 2 09:00", ">square", ">cottage", "Talk to Pim Skerry".
+    Expect told "new laces in both boots".
+  }
+  Spec unlit_by_them "Whoever sat in the square all day finds it lit without them, and is told so by Mossop" seed smoor in "after.campaign.json" from arrive {
+    Play "==day 2 09:00".
+    Expect reached(e_late) and litAnyhow(party) and at(pim, cottage).
+    Play ">cottage", "Say what you did, and what you did not".
+    Expect told "you were the one that knocked".
+  }
+  Spec eve "Come of an evening, the company finds a rope across the street, and is let in at six" seed smoor in "after.campaign.json" {
+    Play "=17:00".
+    Expect told "a plume stands out of it".
+    Expect no choice "To the square".
+    Play "Sit by the rope", "^To the square".
+    Expect satAtRope(party) and sweepDay(party) == 2 and not emberFading().
+  }
+}

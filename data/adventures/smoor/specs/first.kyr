@@ -22,6 +22,20 @@ Module smoor_first "The Common Fire, the ways through" {
     Play "To the square", "To the Hearthwarden's hall", "Put the ember-pot in the Hearthwarden's hands".
     Expect litStruck(party) and count(reached(?ending)) == 1.
   }
+  Spec struck_told "Pim will not hush it, and the Warden lights from a new coal and says so" seed smoor from arrive, gear {
+    Play "=until emberFading()", "Strike a new coal in the pot with the charcoal and tinderbox".
+    Roll fail.
+    Play "Tell her a fire kept by honest hands is the fire", "Take Pim and the pot up by the Long Drop".
+    Play "To the square", "To the Hearthwarden's hall", "Put the ember-pot in the Hearthwarden's hands".
+    Expect not pimHushed(party) and reached(e_struck_told) and count(reached(?ending)) == 1.
+  }
+  Spec cold_pot "handed a cold pot, the Warden asks for a fire, and the page leads to where one is kept" seed smoor from arrive, gear {
+    Play "=until emberFading()", "Take Pim and the pot up by the Long Drop".
+    Play "To the square", "To the Hearthwarden's hall", "Open the ember-pot before the Hearthwarden".
+    Expect pimTold(party) and knows(party, fire_wanted).
+    Play "Talk to Ysolde Venables".
+    Expect told "A thing that is a fire".
+  }
   Spec almshouse_coal "with the ember out, the old men's brazier lights Smoor" seed smoor from arrive, gear {
     Play "=until emberFading()", "Tell her to come up", "Take Pim and the pot up by the Long Drop".
     Expect pimUp(party) and state(ember, cold).

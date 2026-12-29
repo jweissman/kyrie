@@ -197,7 +197,7 @@ describe('The provinces placed after the first country filled (OR-5910)', () => 
       expect(late.map(p => p.country))
         .toEqual(['glassfall', 'haywad', 'candlewing', 'whaleface', 'skirl', 'borrowedbell', 'leftoff', 'longline',
           'gaddow', 'drumble', 'crowle', 'bounds', 'strawking', 'soulby', 'bearsrind',
-          'lastnote', 'lotforty']);
+          'lastnote', 'lotforty', 'smoor', 'kettlewarm']);
       for (const p of late) {
         expect(Terrain.distance(atlas.land, town.cell!, p.gate.cell)).toBeGreaterThanOrEqual(Provinces.apart);
         expect(roads.has(p.gate.cell)).toBe(false);

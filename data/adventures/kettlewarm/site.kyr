@@ -8,21 +8,40 @@ Module kettlewarm "The Wake at Kettlewarm" {
   Place rows "the Warm Rows" is room within kettlewarm.
   Place ribs "the Ribs" is room within kettlewarm.
   Place field "the flensers' field" is room within kettlewarm outdoors.
+  Place offstage "elsewhere in the dale" is room within kettlewarm.
   Passage descent "the road down into the dale" is road between road and square taking 10 minutes.
   Passage bread_lane "Bread Lane" is path between square and bakery taking 2 minutes.
   Passage glass_walk "the walk along the glass" is path between square and rows taking 10 minutes.
   Passage rib_stair "the steps up under her ribs" is path between square and ribs taking 15 minutes.
   Passage field_track "the track to the field" is path between square and field taking 10 minutes.
 
-  Observe road_scene at road when true "The fell road comes over a shoulder of snow. Below it the dale is green, and steam stands on it. Across the head of the dale lies a hill of copper scale, with lanterns along it.".
-  Observe square_scene at square when true "Lanterns hang from every eave in the square. People carry loaves up the steps under the ribs, and come down empty-handed.".
-  Observe rows_scene at rows when true "The glass of the Warm Rows is fogged to the roof. The floor is warm through your boots.".
+  Observe road_scene at road when not lost() "The fell road comes over a shoulder of snow. Below it the dale is green, and steam stands on it. Across the head of the dale lies a hill of copper scale, with lanterns along it.".
+  Observe square_scene at square when not decided() "Lanterns hang from every eave in the square. People carry loaves up the steps under the ribs, and come down empty-handed.".
+  Observe rows_scene at rows when not lost() and not kilned() "The glass of the Warm Rows is fogged to the roof. The floor is warm through your boots.".
   Observe field_scene at field when not crewComes() "A wagon-track ends in an empty field, trodden flat for a camp. A tent stands at the edge of it, with a campstool by the flap.".
   Observe field_crew at field when crewComes() "Six men have made camp among barrels of salt. The wagon-boards are laid out with long knives on them.".
-  Observe bakery_scene at bakery when true "The oven is lit. Loaves stand in rows on every rack, each with a thumb-mark in the crust.".
+  Observe bakery_scene at bakery when not emptied(party) and at(wystan, bakery) "The oven is lit. Loaves stand in rows on every rack, each with a thumb-mark in the crust.".
+  // The dale as it is left: she is there still, or she is not; and it has a fire of its own, or it goes down the road.
+  Observe road_hollow at road when flown() "The fell road comes over a shoulder of snow, and the dale below it is as white as the fells. Across the head of it lies a long hollow, where there was a hill.".
+  Observe road_bones at road when carved() "The fell road comes over a shoulder of snow, and the dale below it is as white as the fells. Across the head of it stand the ribs, with nothing on them.".
+  Observe square_kept at square when kept() "Lanterns hang from every eave in the square. People carry loaves up the steps under the ribs, and are gone an hour, and come down talking.".
+  Observe square_smoke at square when lost() and pact(party) "There is smoke over every house in the square. People carry charcoal from door to door, and stop to look at their own chimneys.".
+  Observe square_carts at square when lost() and not pact(party) and not emptied(party) "Carts stand in the square with their tailboards down. People carry out beds.".
+  Observe square_empty at square when emptied(party) "Nobody lives in the square. The snow has come up to the sills. An upturned bucket stands at the foot of the rib stair, with a tin cup on it.".
+  Observe rows_kiln at rows when kilned() "The glass of the Warm Rows is fogged to the roof, and smells of charcoal. A kiln ticks at the far end.".
+  Observe rows_cold at rows when lost() and not pact(party) "The glass of the Warm Rows is quite clear. Behind it the beds are black.".
+  Observe bakery_dill at bakery when not emptied(party) and at(dill, bakery) "The oven is lit. Loaves stand in rows on every rack. One stands by itself on the sill, with a thumb-mark in the crust.".
+  Observe bakery_out at bakery when emptied(party) "The oven is out. There is a clean place on the wall behind it, the length of a sword.".
+  Observe ribs_hollow at ribs when flown() "The steps go up to a hollow as long as the dale. The stone in it is cold. The loaves are where they were laid, and nobody has liked to move them.".
   // The wake: three days, the cut at the third dusk. Nothing here runs on a deadline but the cut.
-  Query dusk3() means day(clock) >= 3 and hour(clock) >= 18.
-  Query crewComes() means day(clock) >= 3 or (day(clock) == 2 and hour(clock) >= 18).
+  // Its days are the company's: the first is the day it comes into the dale, whatever day of the world's that is.
+  Relation came(group). Measure crewDay(group). Measure cutDay(group).
+  Rule came_down when within(party, country) and not came(party) {
+    Assert came(party). Set crewDay(party) to day(clock) + 1. Set cutDay(party) to day(clock) + 2.
+  }
+  Query dusk3() means came(party) and day(clock) >= cutDay(party) and hour(clock) >= 18.
+  Query crewDue() means came(party) and (day(clock) > crewDay(party) or (day(clock) == crewDay(party) and hour(clock) >= 18)).
+  Query crewComes() means crewDue() and not crewGone(party).
   Query deepNight() means crewComes() and (hour(clock) >= 22 or hour(clock) < 5).
 
   // What the company has heard said to her, and who has been brought round.
@@ -30,6 +49,8 @@ Module kettlewarm "The Wake at Kettlewarm" {
   Relation saidHettie(group). Relation saidWystan(group). Relation saidMarjory(group). Relation saidDill(group). Relation saidQuail(group).
   Relation reeveKnows(group). Relation wystanTold(group). Relation wystanArmed(group). Relation pact(group). Relation quailOut(group).
   Relation gaulBluffed(group). Relation knivesGone(group). Relation knivesWatched(group).
+  Relation crewGone(group). Relation cutSeen(group). Relation ended(group). Relation emptied(group).
+  Measure endedOn(group).
   Relation cutBegun(group). Relation leaves(group). Relation stays(group). Relation leftToHer(group).
   Query cutStopped() means quailOut(party) or gaulBluffed(party) or knivesGone(party).
   Query decided() means cutBegun(party) or leaves(party) or stays(party) or leftToHer(party).
@@ -48,20 +69,43 @@ Module kettlewarm "The Wake at Kettlewarm" {
   Discovery t_dill "She hums. She hums the song the washerwomen sing, wrong, on purpose, so that someone will correct her.".
   Discovery t_quail "At eleven Odalys Quail stood on the Minster steps at Gaunt and watched a dragon go over, and the bells rang for her without a rope.".
 
+  Discovery eye_open "The Brazier's eye has come open the width of a finger. There is a gold line in it, and it moves.".
+
   Initially Assert state(body, lying).
 
   // As she hears true things she shows it.
   Rule stirs_first when heardTruths() >= 2 and state(body, lying) { Assert state(body, stirring). }
 
   // The crew comes on the third morning, and the cut begins at the third dusk unless something has stopped it.
-  Rule cut_starts when dusk3() and not cutStopped() and not decided() { Assert cutBegun(party). Assert state(body, cut). }
+  Rule cut_starts when dusk3() and not cutStopped() and not decided() {
+    Assert cutBegun(party). Assert state(body, cut).
+    If within(party, country) { Assert cutSeen(party). }
+  }
 
-  Objective a_reeve when not knows(party, contract) toward hettie "The Reeve of Kettlewarm sits the wake in Brazier Square. Ask her what the buyer from Gaunt is here for.".
-  Objective a_sit when knows(party, contract) and not knows(party, heartbeat) and not knows(party, rota) toward ribs "Sit with the Brazier at the Ribs. Her people take it in turns.".
-  Objective a_longsit when knows(party, rota) and not knows(party, heartbeat) toward ribs "Nobody has sat with her longer than twenty minutes. Sit an hour at the Ribs.".
-  Objective a_truths when knows(party, heartbeat) and heardTruths() < 3 and not decided() toward square "She can hear. Ask the people of Kettlewarm what is true of her, and tell it to her at the Ribs.".
-  Objective a_cut when knows(party, contract) and not cutStopped() and not decided() toward field "The cut begins at the third dusk. Stop it, with the buyer, her foreman, or her knives.".
-  Objective a_dusk when cutStopped() and not decided() until decided() toward ribs "The wake ends at the third dusk. Be at the Ribs when she makes up her mind.".
+  // What the dale keeps of it. Kept, she lies where she lay; flown or slain, the warmth went with her.
+  Query kept() means stays(party) or (leftToHer(party) and heardTruths() >= 4).
+  Query flown() means leaves(party) or (leftToHer(party) and heardTruths() < 4).
+  Query carved() means cutBegun(party).
+  Query lost() means flown() or carved().
+  // A kiln of the Rows' own, sworn to by every house.
+  Query kilned() means pact(party) and decided().
+  Rule ended_on when decided() and not ended(party) { Assert ended(party). Set endedOn(party) to day(clock). }
+  Rule she_sleeps when kept() and not state(body, kept) { Assert state(body, kept). }
+  Rule she_goes when flown() and at(body, ribs) { Assert at(body, offstage). }
+  Rule wystan_rides when leaves(party) and not at(wystan, offstage) { Assert at(wystan, offstage). Assert at(dill, bakery). }
+  Rule wystan_home when decided() and not leaves(party) and at(wystan, field) { Assert at(wystan, bakery). }
+  // Quail sends the crew home, or they go the morning after there is nothing here to cut; and a dragon is a week's work.
+  Rule crew_sent when quailOut(party) and not crewGone(party) { Assert crewGone(party). Assert at(gaul, offstage). }
+  Rule crew_leaves when ended(party) and day(clock) > endedOn(party) and not carved() and not at(quail, offstage) {
+    Assert crewGone(party). Assert at(gaul, offstage). Assert at(quail, offstage).
+  }
+  Rule crew_done when ended(party) and carved() and day(clock) > endedOn(party) + 7 and not at(quail, offstage) {
+    Assert crewGone(party). Assert at(gaul, offstage). Assert at(quail, offstage).
+  }
+  // A dragon cools in nine days, and a dale with no fire of its own goes down the road.
+  Rule dale_goes when ended(party) and lost() and not pact(party) and day(clock) > endedOn(party) + 9 and not emptied(party) {
+    Assert emptied(party). Assert at(hettie, offstage). Assert at(marjory, offstage). Assert at(dill, offstage). Assert at(wystan, offstage).
+  }
 
   Milestone m_heard "sat an hour with a dragon and heard her heart" worth 60 when knows(party, heartbeat).
   Milestone m_truths "said three true things over a dragon" worth 60 when heardTruths() >= 3.

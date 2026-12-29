@@ -4,34 +4,43 @@ title: The Common Fire
 description: Smoor, under Smoor Crag, on Sweeping Day: every fire in the town is out, and a girl has not come up the Flue with the ember.
 ---
 SITUATION road-scene at road
-[id road_scene] *The road comes up a long dry valley to a town built against a cliff. A great grey crack runs up the crag behind it, from the roofs to the sky. Nothing comes out of the crack. Nothing comes out of any chimney in Smoor.*
-[id road_breath] [as ambience] *On a cold morning the crag usually breathes a plume that can be seen for nine miles. Today the sky above it is clear.*
+[id road_scene] [when gateOpen() and not alight()] *The road comes up a long dry valley to a town built against a cliff. A great grey crack runs up the crag behind it, from the roofs to the sky. Nothing comes out of the crack. Nothing comes out of any chimney in Smoor.*
+[id road_eve] [when not gateOpen()] *The road comes up a long dry valley to a town built against a cliff. A great grey crack runs up the crag behind it, from the roofs to the sky, and a plume stands out of it that can be seen for nine miles.*
+[id road_lit] [when alight()] *The road comes up a long dry valley to a town built against a cliff. Every chimney in Smoor has gone up the crag behind it, and the crag is breathing.*
+[id road_breath] [when gateOpen() and not alight()] [as ambience] *On a cold morning the crag usually breathes a plume that can be seen for nine miles. Today the sky above it is clear.*
 ---
 SITUATION square-scene at square
-[id square_scene] *The square is full of people in coats, standing about in their own breath. Cold porridge goes round in a bucket. A board by the Hall door has been chalked in a large hand: SWEEPING. FIRES OUT. THE BELL AT SIX.*
+[id square_lit] [when alight()] *The square smells of bread and coal-smoke. The board by the Hall door has been wiped, and somebody has chalked a cat on it.*
+[id square_scene] [when not alight()] *The square is full of people in coats, standing about in their own breath. Cold porridge goes round in a bucket. A board by the Hall door has been chalked in a large hand: SWEEPING. FIRES OUT. THE BELL AT SIX.*
 [id square_crag] [as sign] *The Flue goes up the crag behind the Hall like a crack in a plate. Every house in the town has a pipe into it.*
-[id square_children] [as ambience] *Children are making clouds on purpose and arguing about whose is the biggest.*
-[id square_wait] [if you know pim_down] [as sign] *Nobody in the square looks worried. They think it is only cold.*
+[id square_children] [when not alight()] [as ambience] *Children are making clouds on purpose and arguing about whose is the biggest.*
+[id square_wait] [when knows(party, pim_down) and not pimUp(party) and not alight()] [as sign] *Nobody in the square looks worried. They think it is only cold.*
 ---
 SITUATION hall-scene at hall
-[id hall_scene] *The Hearthwarden's hall is a stone barn with a hearth at the end big enough to stand in. The hearth is swept bare. In front of it is a stool with an empty iron cradle on it.*
-[id hall_glass] [as sign] *A sand-glass the size of a loaf stands on the mantel. Someone has turned it, and it has been turned since.*
+[id hall_lit] [when alight()] *The Hearthwarden's hall is a stone barn with a hearth at the end big enough to stand in, and a fire in it that nobody could stand near.*
+[id hall_pan] [when litBrazier(party)] [as feature] *A shallow iron pan on three legs stands under the stool.*
+[id hall_scene] [when not alight()] *The Hearthwarden's hall is a stone barn with a hearth at the end big enough to stand in. The hearth is swept bare. In front of it is a stool with an empty iron cradle on it.*
+[id hall_glass] [when not alight()] [as sign] *A sand-glass the size of a loaf stands on the mantel. Someone has turned it, and it has been turned since.*
 ---
 SITUATION cottage-scene at cottage
-[id cottage_scene] *A narrow kitchen, scrubbed and cold. A box-bed stands against the wall with a quilt in it, and a brush the length of a man's arm on the quilt.*
+[id cottage_lit] [when alight()] *A narrow kitchen, scrubbed, with a fire in it the size of a hat. A box-bed stands against the wall with a quilt in it, and a stool has been drawn up to the pillow.*
+[id cottage_scene] [when not alight()] *A narrow kitchen, scrubbed and cold. A box-bed stands against the wall with a quilt in it, and a brush the length of a man's arm on the quilt.*
 [id cottage_pipe] [as sign] *A brass pipe the width of a wrist comes out of the wall beside the pillow, with a whistle in its mouth. It has been rubbed bright by one hand for fifty years. It goes down into the crag.*
 ---
 SITUATION inn-scene at inn
-[id inn_scene] *The taproom of the Damper has a cold hearth and a barrel of cold small beer. The landlord has pinned a notice to the cask: NO FIRE, NO FUSS.*
-[id inn_cressy] [as sign] *A man by the cold hearth has black on his boots to the ankle, and black in the creases of his hands that no basin has taken out.*
+[id inn_lit] [when alight()] *The taproom of the Damper has a fire, and everybody who can get near it is telling the rest that they have had enough.*
+[id inn_scene] [when not alight()] *The taproom of the Damper has a cold hearth and a barrel of cold small beer. The landlord has pinned a notice to the cask: NO FIRE, NO FUSS.*
+[id inn_cressy] [when at(cressy, inn) and not alight()] [as sign] *A man by the cold hearth has black on his boots to the ankle, and black in the creases of his hands that no basin has taken out.*
 ---
 SITUATION bake-scene at bakehouse
-[id bake_scene] *The bakehouse is full of tins of risen dough under cloths, and a cold oven with its door open. The only warm thing in the room is the baker.*
-[id bake_dough] [as ambience] *The dough has been proving since four, and the cloths are lifting like sails.*
+[id bake_lit] [when alight()] *The bakehouse is too hot to stand in, and there are eleven people standing in it.*
+[id bake_scene] [when not alight()] *The bakehouse is full of tins of risen dough under cloths, and a cold oven with its door open. The only warm thing in the room is the baker.*
+[id bake_dough] [when not alight()] [as ambience] *The dough has been proving since four, and the cloths are lifting like sails.*
 ---
 SITUATION alms-scene at almshouse
-[id alms_scene] *Thirty old people sit round a long table in their coats and hats and a quilt each, playing cards. The room is warmer than the square, and nobody remarks on it.*
-[id alms_smell] [as sign] *Under the smell of wool and liniment there is a smell of charcoal.*
+[id alms_lit] [when alight()] *A long table has been pushed back from a range with a fire in it. Old people sit along it in their coats, out of habit, playing cards.*
+[id alms_scene] [when not alight()] *Thirty old people sit round a long table in their coats and hats and a quilt each, playing cards. The room is warmer than the square, and nobody remarks on it.*
+[id alms_smell] [when not alight() and not holding(party, sm_brazier)] [as sign] *Under the smell of wool and liniment there is a smell of charcoal.*
 ---
 SITUATION stack-scene at stack
 [id stack_scene] *The Stack is a shaft of black stone, wide enough for a cart, going up into the dark and down into it. Cold air moves through it. Round clay mouths open in the walls where each house in Smoor puts its smoke, and a faint grey light comes down from one of them.*

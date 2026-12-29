@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { SceneNames, SceneScript } from 'kyr-lang';
 import { AdventureLed } from './support/adventure-led';
+import { Placed } from './support/placed';
 
 // What a company led by the page alone is given to do in an adventure, from its road in to whoever answers for how it
 // came out: the aims it follows, in order, with no page but the first without one; the ending they come to; and the
@@ -123,6 +124,16 @@ const led: Led[] = [
     until: ['g_meet'], did: ['w_job', 'call_vent', 'd_key', 'wn_down', 'post_set', 'post_letgo', 'w_free'], reached: ['e_kept'],
     first: ['lot_ask', 'lot_ten', 'lot_book', 'lot_ring', 'lot_tools', 'lot_cat', 'lot_vent', 'lot_gurda', 'lot_key', 'lot_mother'],
     last: ['lot_give', 'lot_post', 'lot_letgo', 'lot_free', 'lot_meet'] },
+  // Sweeping Day from the company's first hour in the square, and the ember up the Hearth with the bell to come.
+  { adventure: 'smoor', from: 'the road under the crag', to: 'the Master Sweep, who asks how it went', until: ['mossop_same'],
+    did: ['jonty_charcoal', 'feed_ember', 'bring_pim', 'give_pot_alive'], reached: ['e_pot'],
+    first: ['ember_in', 'ember_ask', 'ember_pipe', 'ember_fed', 'ember_fuel', 'ember_way', 'ember_roof', 'ember_poles', 'ember_prop',
+      'ember_spade', 'ember_dig', 'ember_seam', 'ember_feed', 'ember_up', 'ember_hall'], last: ['ember_after'] },
+  // The three days of the wake: the buyer sat beside her, the kiln sworn to, and four true things said to her.
+  { adventure: 'kettlewarm', from: 'the fell road', to: 'the Reeve, in a dale with a fire of its own',
+    until: ['h_after_flown'], did: ['sit_hour', 'h_hearth', 'say_hettie', 'say_wystan', 'say_marjory', 'say_dill'],
+    reached: ['e_rose'], first: ['wake_ask', 'wake_sit', 'wake_hour', 'wake_buyer', 'wake_remember', 'wake_beans',
+      'wake_kiln', 'wake_sworn', 'wake_knight', 'wake_child', 'wake_say'], last: ['wake_dusk', 'wake_answer', 'wake_after'] },
   { adventure: 'tailrace', from: 'the loch road', to: 'Agnel Thord, who asked to be told', until: ['agnel_told'],
     reached: ['lit_water'], first: ['calf_see', 'calf_ask', 'calf_hay', 'calf_cocks', 'calf_mallet'], last: ['calf_told'],
     offers: ['Take two flasks of Agnel\'s lamp-oil'] },
@@ -224,4 +235,20 @@ describe('The Lull: a company its dark has caught', () => {
     // The page before a light is lit, and the page that offers the aim.
     expect(led.aimless).toBeLessThanOrEqual(2);
   }, 300000);
+});
+// The cut waits for nobody: a company that hears of the wake and goes elsewhere comes back to a dale with snow in it.
+describe('Kettlewarm, with nobody there to stop it', () => {
+  it('is cut at the third dusk, says so to whoever comes back, and is empty nine days after', async () => {
+    const { journey } = await AdventureLed.start('kettlewarm');
+    await journey.play('^To Brazier Square');
+    Placed.at(journey, 'host__green', false);
+    await journey.play('==day 5 09:00');
+    expect(journey.check('reached(e_cut)')).toBe(false);
+    Placed.at(journey, 'pkettlewarm__road', false);
+    await journey.play('^To Brazier Square');
+    expect(journey.check('reached(e_away)')).toBe(true);
+    await journey.play('==day 14 09:00', '=+1');
+    expect(journey.check('emptied(party)')).toBe(true);
+    expect(journey.at('hettie')).not.toBe('pkettlewarm__square');
+  }, 120000);
 });

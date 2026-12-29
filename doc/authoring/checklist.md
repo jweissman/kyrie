@@ -9,7 +9,7 @@ begin from another trade, place or trouble.
 
 | # | Command | Answers |
 |---|---|---|
-| 1 | `bin/kyrie names <Surname> <Place> … --in <id>` | Is each name free? One world holds every adventure, so a surname or a place's name is one adventure's own. Ask before you write it, or draw free ones with `bin/kyrie suggest names`. |
+| 1 | `bin/kyrie names <Surname> <Place> <relation> … --in <id>` | Is each name free? One world holds every adventure, so a surname or a place's name is one adventure's own, and a relation, a measure or a query of the shared rules' name is refused. Ask before you write it, or draw free ones with `bin/kyrie suggest names`. |
 | 2 | `bin/kyrie lint data/campaigns/<id>.campaign.json` | Does it load, and lint clean? An error fails it, and so does a warning; advice does not. |
 | 3 | `bin/kyrie play data/campaigns/<id>.campaign.json --choices` | Does it play as you meant, by your own hand? |
 | 4 | `bin/kyrie inspect --why fact <campaign> "<fact>"` | Why is something so, or not so? Use it when a step does not do what you expected. |
@@ -55,6 +55,21 @@ Some things to know about these checks:
 - **Sign or ambience.** A sign is told whenever it holds. Ambience is the place's passing life: told the first time
   each line of it is seen, and within the place's three sentences, the rest held for a look. A line to be read every
   time it holds (a stage of what is afoot) is a sign (GR-26; the guide's place lines).
+
+**What authors have asked for, and how it is written.** Each of these was once filed as lacking:
+
+- **How a check comes out in a spec.** `Roll pass.` or `Roll fail.` before the step, and `Roll free.` after it: no hunt
+  for a seed. Play both.
+- **An ending that says more where more is so.** `Ending x "…" when … "…" also when barnPaid(party) "He builds it
+  again.".`; on a script's `ENDING` page, a line begun `[when barnPaid(party)]`. No rule for each fate.
+- **Somebody there who cannot be talked to:** a sleeper, a beast, a voice. No PERSON page: name them in the script's front
+  matter, `cast: brazier (the Brazier, she)`, and they speak in its scenes by that name and are offered to nobody. What is
+  seen of them is a THING's.
+- **Somebody who walks with the company for a while.** `(Assert following(hesper, actor).)`, and `(Retract
+  following(hesper, actor).)` where they stop. `JOINS:` on their own page is for one who may stay: it is
+  their words, asked with "Ask … to join the company", and wants no package beside `world`.
+- **A deadline in a world that is already some days old.** Never `day(clock) >= 3`: mark the day the company came, and
+  count from it (Lot Forty-One's `came_early`).
 
 **What none of these prove**: that a player finds it, understands it, or wants to go on. Only someone playing it can
 say that (page 8 of the trail, [08-testing.md](../../packages/kyr-lang/doc/user-guide/introduction/testing.md)).

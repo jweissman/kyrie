@@ -36,6 +36,8 @@ export class Grammars {
   private static readonly slips: readonly { before: RegExp; from: RegExp; say: string }[] = [
     { before: /^\s*Rule\b.*\bsays\s+"/, from: /^once\b/, say: 'a Rule is told once by `once` before what it says: '
       + 'Rule <id> when <condition> once says "…" { … }' },
+    { before: /^\s*Rule\s+\w+\s+$/, from: /^(?:once|says)\b/, say: 'a Rule says when it holds before it is told, once or '
+      + 'each time: Rule <id> when <condition> once says "…" { … }' },
     { before: /^\s*Observe\b.*\bwhen\b/, from: /^(?:as|by|noticed|against)\b/, say: 'what a line is, and how it '
       + 'is perceived, stand before its condition: Observe <id> at <place> as sign when <condition> "…".' },
     { before: /\bSpend\s+$/, from: /^\d+\s+gold\b/, say: 'gold is a measure of whoever has it: Decrease '

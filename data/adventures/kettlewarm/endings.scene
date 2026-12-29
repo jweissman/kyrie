@@ -1,6 +1,7 @@
 ---
 id: kettlewarm
 title: The Wake at Kettlewarm
+cast: brazier (the Brazier, she)
 ---
 ENDING e_rose: The Forty-Second Slaying when leaves(party)
 *'Go?' says the Brazier. She turns the word over, as one turns a coin that turns out to be foreign. 'No one has said that to me in nine hundred years. They tell me to stay or they tell me to die, and you have been very kind.'*
@@ -25,11 +26,19 @@ ENDING e_leftToHer: Her Own Mind when leftToHer(party)
 [when heardTruths() >= 4] *She sets her head down in the dale, among the houses, and the warmth goes on as it was. She says nothing more about it, and neither does anyone else. It is understood in Kettlewarm from that night that she is dead, and a good neighbour, and that she heard what they said.*
 [when heardTruths() < 4] *She goes up out of the dale by herself in the dark, without any pageant, and the village is left holding its lanterns in the cold. Nobody has said what she needed to hear, and you are not sure whose fault that was, and neither is she.*
 ---
-ENDING e_cut: The Third Stroke when cutBegun(party)
+ENDING e_cut: The Third Stroke when cutSeen(party)
 *The crew goes up the Ribs at dusk by the light of a hundred lanterns, with Gaul at the head and the knives in their rolls, and the whole dale stands at the foot of the stair and watches, because it is the custom.*
 *They set the first strip of hide on the first barrel, and it comes away as clean as a boot from a boot-tree. At the second the whole of her moves, and nobody on the stair thinks it is the wind.*
 *At the third stroke the heart stops in the middle of a beat. For one moment the Ribs go warm all over, the breath of a very large animal letting go of something. Then the warmth goes out of the stone.*
 BRAZIER (very quietly, to nobody). Oh.
 *The Reeve sells her to the Hall by candlelight, and the money buys the dale a road out of it. Quail sits at the end of the stair with her gloves in her lap. Dill counts for an hour, and then another, and does not make a mark.*
 [when knows(party, heartbeat)] *You knew, and it was not enough, and there will be days you will tell yourself it was.*
+---
+ENDING e_away: Told Standing Up when cutBegun(party) and not cutSeen(party) and within(party, country)
+*The road comes over the shoulder of snow, and the snow goes on down the other side of it, as far as the square.*
+*They cut her at the third dusk, while you were elsewhere. Hettie Thurrow tells you so standing up, with her hat in her hands.*
+HETTIE. She was alive at the third stroke. I heard her. She said oh.
+*She puts the hat back on.*
+HETTIE. I have had four hundred people tell me it was the wind.
+[when knows(party, heartbeat)] *You had heard her heart, and had gone back up the road.*
 ---

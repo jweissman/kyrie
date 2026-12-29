@@ -6,6 +6,7 @@ import { ModuleBundle } from '../src/campaign/module-bundle';
 import { RulePackages, type RulePackageDeclaration } from '../src/campaign/rule-packages';
 import { OverlayBundleSource } from '../src/campaign/overlay-bundle-source';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
+import { StandardRules } from '../src/campaign/standard-rules';
 import { ModuleParser } from 'kyr-lang';
 
 // The shared rules as packages (BX-02): each file of data/rules declares, in data/rules/packages.json, the packages it
@@ -93,6 +94,11 @@ describe('the shared rules, as packages', () => {
     const t = await Declared.start('inhabitants');
     expect(t.campaign.module.relations.some(r => r.name === 'captured')).toBe(true);
     expect(t.campaign.module.relations.some(r => r.name === 'soldBy')).toBe(false);
+  });
+  it('installs once a package named beside the standard set, which holds it already', async () => {
+    const paths = async (rules: string[]) => (await StandardRules.paths({ version: 1, source: 'x.kyr', rules }, 'x/module.json',
+      NodeBundleSource.shared)).rules;
+    expect(await paths(['world', 'people'])).toEqual(await paths(['world']));
   });
   it("brings the catalog's abilities only with the package that declares them (care's lessons)", async () => {
     const abilities = async (name: string) => (await Declared.start(name)).campaign.module.entities

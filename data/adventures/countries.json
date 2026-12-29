@@ -3513,6 +3513,156 @@
     "about": "the sale at Larkhall",
     "says": "'Pelle, down the south lanes,' says {who}. 'Mother Peverin's house, who took in children nobody could keep. It is forty lots of teacups, and a cellar nobody may look into.'"
    }
+  },
+  {
+   "id": "smoor",
+   "province": true,
+   "late": true,
+   "bundle": "smoor/placed.json",
+   "entry": "road",
+   "marker": "mossop",
+   "eponym": true,
+   "side": "west",
+   "beside": [
+    "hills",
+    "mountain",
+    "forest",
+    "marsh",
+    "frost",
+    "desert"
+   ],
+   "covers": [
+    "heath",
+    "fell",
+    "meadow"
+   ],
+   "name": "the Smoor country",
+   "topic": "Smoor, where every fire is put out for a day",
+   "terrain": "hills",
+   "rumour": "'West, under the crag, there is Smoor,' says {keeper}. 'One day in the year they put out every fire in the town. A sweep carries the last ember down under the hill, and brings it up at the six o'clock bell, and the whole place is lit from it. It has been the one fire since before there was a town.' {keeper} looks at the hearth. 'The Master Sweep is in bed with his chest this year. They have sent the girl. She is eleven.'",
+   "heard": "West lies Smoor, built against a crag that breathes. On Sweeping Day every fire in it is put out, and one ember is carried down the Flue to be kept warm until the bell at six, when the town is lit from it again. The Master Sweep is ill this year, and has sent his apprentice, who is eleven. Whoever comes there is let in between six and eleven of a morning.",
+   "skyline": "a town built against a cliff, and a great grey crack in the cliff that breathes out smoke",
+   "far": "every fire in the town is put out for a day, and a girl of eleven has gone under the hill with the ember",
+   "after": {
+    "talk": "The carters in from Smoor say the town is lit. They say everybody there will tell you what from, and that no two of them agree.",
+    "told": "You tell {keeper} about Smoor. 'And it's lit?' says {keeper}. You say that it is. {keeper} puts a log on, and stands and looks at it for longer than a log wants.",
+    "by": {
+     "same": {
+      "endings": [
+       "e_pot"
+      ],
+      "talk": "The carters in from Smoor say the ember came up at the bell in a girl's two hands, and it was the same one. They were told so four times between the gate and the inn.",
+      "told": "You tell {keeper} about Pim Skerry. 'Her stockings last,' says {keeper}. You say that she was not going to be taken up without stockings. 'No,' says {keeper}. 'Well, you wouldn't.'"
+     },
+     "struck": {
+      "endings": [
+       "e_struck_told"
+      ],
+      "talk": "The carters in from Smoor say it is a new fire there this year, and that the Warden stood up and said so. The street sang, they say, and not well.",
+      "told": "You tell {keeper} about the coal. 'And the Warden said it, out loud?' {keeper} asks. You say in the same breath as the lighting. {keeper} thinks about that. 'My mother told me this fire was her mother's,' says {keeper}. 'I have never asked.'"
+     },
+     "hushed": {
+      "endings": [
+       "e_struck_hush"
+      ],
+      "talk": "The carters in from Smoor say the ember came up as it always has. There is nothing to tell, they say.",
+      "told": "You tell {keeper} that Smoor is lit. 'The old ember?' {keeper} asks. You say that it is a good coal. {keeper} looks at you, and wipes a cup, and does not ask again."
+     },
+     "pan": {
+      "endings": [
+       "e_brazier",
+       "e_defied"
+      ],
+      "talk": "The carters in from Smoor say the town was lit from a pan of charcoal that thirty old people had been keeping under a card table. It had been there for years, they say, and everybody knew.",
+      "told": "You tell {keeper} about the Almshouse. 'Under the table?' says {keeper}. You say with a cloth over it. 'And nobody smelled it?' You say that nobody had said so. {keeper} laughs, and looks under the nearest table, and stops laughing."
+     },
+     "cold": {
+      "endings": [
+       "e_cold",
+       "e_late"
+      ],
+      "talk": "The carters in from Smoor say it was a bad Sweeping Day, and the town was lit in the middle of the night, in the wrong order. They do not stop there long.",
+      "told": "You tell {keeper} about Smoor. {keeper} hears all of it, and does not say anything about the bell. 'Have you eaten?' says {keeper}."
+     }
+    }
+   },
+   "lead": {
+    "seen": "A sweep's boy on {heart} is selling ash poles off a barrow, and looks west every time he makes change. SMOOR, says the barrow. FIRES OUT.",
+    "ask": "merchant",
+    "about": "the fires at Smoor",
+    "says": "'Under the crag, west of here,' says {who}. 'They let every fire go out, and light the town again off one ember. The Master Sweep is sick, and it is a child that has the carrying of it.'"
+   }
+  },
+  {
+   "id": "kettlewarm",
+   "province": true,
+   "late": true,
+   "bundle": "kettlewarm/placed.json",
+   "entry": "road",
+   "marker": "marjory",
+   "eponym": true,
+   "side": "north",
+   "beside": [
+    "hills",
+    "mountain",
+    "forest",
+    "marsh",
+    "frost",
+    "desert"
+   ],
+   "covers": [
+    "fell",
+    "heath",
+    "meadow"
+   ],
+   "name": "the Kettlewarm dale",
+   "topic": "Kettlewarm, where they are keeping a wake for a dragon",
+   "terrain": "hills",
+   "rumour": "'North, over the fell, there is Kettlewarm,' says {keeper}. 'It never snows there. They have a dragon lies across the top of the dale, and she warms it. The Brazier, they call her. The old baker kills her every midsummer, for the children.' {keeper} turns a cup over. 'She has died. They are sitting up with her, a household at a time. And there is a lady come from Gaunt, with a price.'",
+   "heard": "North over the fell lies Kettlewarm, a dale kept green by the dragon who lies across the head of it. She has died, and the village is keeping her wake in shifts. A buyer from the Apothecaries' Hall of Gaunt sits it with them. When the wake is over her crew will begin to cut.",
+   "skyline": "one green dale among white fells, with steam on it, and a hill the colour of old copper lying across its head",
+   "far": "a village is keeping a wake for the dragon that warmed it, and a buyer sits among the mourners",
+   "after": {
+    "talk": "The drovers in from Kettlewarm say the wake is over, and that they were asked in and given bread.",
+    "told": "You tell {keeper} about the Brazier. 'And was she fond of them?' {keeper} asks. You say that she had wondered the same. {keeper} thinks about it, and goes to see to the fire.",
+    "by": {
+     "rose": {
+      "endings": [
+       "e_rose"
+      ],
+      "talk": "The drovers in from Kettlewarm say a dragon went over, with an old man on her neck in one greave, shouting. They have all had to say it twice.",
+      "told": "You tell {keeper} about the forty-second Slaying. 'He went with her?' says {keeper}. You say that nobody saw him get up. 'And the bakery?' You say that it is in good hands, and that they are eight years old."
+     },
+     "stays": {
+      "endings": [
+       "e_slept"
+      ],
+      "talk": "The drovers in from Kettlewarm say she is dead right enough, and that it is an hour's wait to be let sit with her.",
+      "told": "You tell {keeper} that the Brazier is dead. 'Firmly?' says {keeper}. You say that that was the word. {keeper} looks at you for a time, and then sends a loaf with the next cart north, and says that it should not be too hot."
+     },
+     "own": {
+      "endings": [
+       "e_leftToHer"
+      ],
+      "talk": "The drovers in from Kettlewarm say nobody there would tell her what to do. She made up her own mind, they say.",
+      "told": "You tell {keeper} that you said nothing. 'Nothing at all?' says {keeper}. You say that it had seemed to be her turn. {keeper} nods, and says nothing, to see what it is like."
+     },
+     "cut": {
+      "endings": [
+       "e_cut",
+       "e_away"
+      ],
+      "talk": "The drovers in from Kettlewarm say it is snowing there. There is salt all down the road, they say, and it is not for the ice.",
+      "told": "You tell {keeper} about the third stroke. {keeper} does not ask you anything. After some time {keeper} gets up and moves the kettle off the fire, because of the noise that it is making."
+     }
+    }
+   },
+   "lead": {
+    "seen": "Somebody on {heart} has hung a lantern on the north side of the post, and written under it: FOR THE BRAZIER. A HOUSEHOLD A SHIFT. BRING BREAD.",
+    "ask": "innkeeper",
+    "about": "the lantern for the Brazier",
+    "says": "'She was a dragon, over the fell at Kettlewarm,' says {who}. 'She kept them warm. They are sitting up with her, and there is a buyer from Gaunt sitting up with them.'"
+   }
   }
  ]
 }

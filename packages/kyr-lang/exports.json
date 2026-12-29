@@ -1,5 +1,5 @@
 {
- "version": "0.26.5",
+ "version": "0.26.6",
  "world": {
   "ActFinds": "class { static bound, static found, static of, static said, static unclear, static written }",
   "AimWords": "class { static doing, static meant, static title, static verbs }",

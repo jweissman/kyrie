@@ -48,6 +48,12 @@ describe('the names of the adventures one world holds', () => {
     try { expect([AdventureNames.main(['Coyle']), AdventureNames.main(['Zzyzwick'])]).toEqual([1, 0]); } finally { console.log = log; }
     expect(said).toEqual(['Coyle: taken by Bram Coyle (let-one-remember)', 'Zzyzwick: free']);
   });
+  it('never says free, and no more, of a word the shared rules have (OR-13551)', () => {
+    const said: string[] = [], log = console.log;
+    console.log = (line: string) => { said.push(line); };
+    try { expect(AdventureNames.main(['settled'])).toBe(1); } finally { console.log = log; }
+    expect(said.join('\n')).toMatch(/^settled: free as a person's or a place's\nsettled: the shared rules' Relation/);
+  });
   // Most people are given on a scene script's page or in a file of their own (OR-11753).
   it('says so of one given on a page, or in a person\'s own file', () => {
     const said: string[] = [], log = console.log;

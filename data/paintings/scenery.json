@@ -262,7 +262,22 @@
     "lotforty__garden": "scene-valley-fields",
     "lotforty__parlour": "scene-rustic-room",
     "lotforty__kitchen": ["scene-kitchen", "scene-kitchen-evening"],
-    "lotforty__cellar": "scene-undercroft"
+    "lotforty__cellar": "scene-undercroft",
+    "smoor__road": ["scene-valley-road", "scene-road-night"],
+    "smoor__square": "scene-village-square",
+    "smoor__hall": "scene-great-hall",
+    "smoor__cottage": "scene-rustic-room",
+    "smoor__inn": "scene-inn-town",
+    "smoor__bakehouse": ["scene-kitchen", "scene-kitchen-evening"],
+    "smoor__almshouse": "scene-rustic-home",
+    "smoor__gullet": "scene-underground-passage",
+    "smoor__seam": "scene-cave",
+    "kettlewarm__road": "scene-pass",
+    "kettlewarm__square": "scene-village-square",
+    "kettlewarm__bakery": ["scene-kitchen", "scene-kitchen-evening"],
+    "kettlewarm__rows": "scene-orangery",
+    "kettlewarm__ribs": "scene-cave-throne",
+    "kettlewarm__field": "scene-valley-fields"
   },
   "kinds": [
     {"kind": "throne", "words": ["throne", "throne-room"], "room": ["scene-cave-throne"]},

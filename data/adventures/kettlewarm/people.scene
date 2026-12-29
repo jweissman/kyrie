@@ -7,14 +7,19 @@ PERSON hettie: Hettie Thurrow, at square
 Role "the Reeve of Kettlewarm". Ancestry human. Calling commoner. Level 3. Peaceable. Manner stoic. Pronouns she. Likeness "official".
 *A woman in a wool coat sits on an upturned bucket at the foot of the rib stair with a tin cup of tea. It is the Reeve's shift, and she is keeping it exactly.*
 HETTIE. You came down the fell road in this. Sit. Not there, that's the mourners' side.
-Greets again "'Still here,' says Hettie. 'So is she.' She does not say which of them she means." when not knows(party, heartbeat).
-Greets again "Hettie looks at you a long time. 'You've been up there longer than a shift,' she says." when knows(party, heartbeat) and not reeveKnows(party).
-Greets again "Hettie has her hand flat on the stone of the square, as if it might say something." when reeveKnows(party) and not pact(party).
-Greets again "'Good morning,' says Hettie, and means it to be said up the stair as well." when pact(party).
+Greets "A woman in a wool coat sits on an upturned bucket at the foot of the rib stair, with a list on her knee. 'Hettie Thurrow,' she says. 'I'm Reeve here. You'll have come about the dragon.'" when decided().
+Greets again "'Still here,' says Hettie. 'So is she.' She does not say which of them she means." when not knows(party, heartbeat) and not decided().
+Greets again "Hettie looks at you a long time. 'You've been up there longer than a shift,' she says." when knows(party, heartbeat) and not reeveKnows(party) and not decided().
+Greets again "Hettie has her hand flat on the stone of the square, as if it might say something." when reeveKnows(party) and not pact(party) and not decided().
+Greets again "'Good morning,' says Hettie, and means it to be said up the stair as well." when pact(party) and not decided().
+Greets again "'It's an hour now,' says Hettie. 'The shift. I can't get them to come down.'" when kept().
+Greets again "'Four hundred and eleven names,' says Hettie, and puts her hand on the Moot book. 'Not one of them late with the charcoal.'" when lost() and pact(party).
+Greets again "Hettie has a list, and a cart to every line of it. She does not look up the stair." when flown() and not pact(party).
+Greets again "Hettie has the Hall's box between her boots. 'It came to the right sum,' she says." when carved() and not pact(party).
 AGAIN:
 *Hettie turns the cup in her hands. The tea is cold. She drinks it anyway.*
 ---
-SCENE hettie-talk with hettie
+SCENE hettie-talk with hettie when not decided()
 > [id h_why] [once] Ask why a buyer from Gaunt is sitting the wake
 HETTIE. Because I sent for her. Don't look like that. I sent for her the second night, when I had worked it out.
 *She puts down the cup.*
@@ -50,18 +55,37 @@ HETTIE. Tamsin! Fetch the Moot book! We are going to be taxed!
 *By nightfall the dale has sworn it, house by house, at the Reeve's table. They put their names in the margin and the Rows' glass is already steaming at the other end, with a different fire.*
 (Assert pact(party).)
 ---
+SCENE hettie-after with hettie when decided()
+> [id h_after_kept] [once] [when kept()] Ask Hettie who keeps the wake now
+HETTIE. Anybody. There's a list, and I've had to put a line through Tamsin, who had taken three. I go up on Thursdays. I tell her the accounts.
+*She gives you two of the loaves that were going up.*
+HETTIE. She'll not eat them. She likes to know they got here.
+(+2 rations)
+> [id h_after_flown] [once] [when flown()] Ask Hettie what she makes of an empty dale
+HETTIE. It's a good deal bigger. I'd never seen the far side of it. I was born against her, and I didn't know there was a far side.
+*She turns the cup over, and a little cold tea runs out on the stone.*
+HETTIE. She turned over every night so the school was warm. I keep thinking who's going to turn over now. And then I think, well. Hettie. You are.
+> [id h_after_carved] [once] [when carved()] Ask Hettie about the three thousand crowns
+HETTIE. It's all there. I counted it for them, house by house, and nobody would hold out a hand. I put it on the sills.
+*She takes a small purse out of her coat.*
+HETTIE. This was over. I'll not have it in the house. You were civil to me, take it on down the road.
+(+15 gold)
+---
 // ── Sir Wystan Ullage, who has slain her forty-one times ──────────────────────────────────────────────────────
 PERSON wystan: Wystan Ullage, at bakery
 Role "a baker, once a knight". Ancestry human. Calling warrior. Level 5. Peaceable. Manner proud. Pronouns he. Likeness "knight".
 *A very old man with flour to the elbows stands at the long table with a ball of dough in each hand. A sword hangs on the wall behind the oven, between a bread-peel and a calendar.*
 WYSTAN. I am not serving. If you want bread, there is bread on the rack, and you will take the one I did not burn.
-Greets again "'It's you,' says Wystan. 'Mind the oven door. I have been told I am slow in my grief.'" when not knows(party, heartbeat).
-Greets again "Wystan puts the dough down and stands very straight, as if somebody had come in with a list." when knows(party, heartbeat) and not wystanTold(party).
-Greets again "'Dill's let me have the shop,' says Wystan, over a tray. 'She's eight. She is better at it.'" when wystanTold(party) and not wystanArmed(party).
+Greets again "'It's you,' says Wystan. 'Mind the oven door. I have been told I am slow in my grief.'" when not knows(party, heartbeat) and not decided().
+Greets again "Wystan puts the dough down and stands very straight, as if somebody had come in with a list." when knows(party, heartbeat) and not wystanTold(party) and not decided().
+Greets again "'Dill's let me have the shop,' says Wystan, over a tray. 'She's eight. She is better at it.'" when wystanTold(party) and not wystanArmed(party) and not decided().
+Greets again "'I go up at four, when the bread is in,' says Wystan. 'She knows my step. It is the one heavy greave.'" when kept().
+Greets again "'I would have gone up with her,' says Wystan. 'I had the armour on. Nobody asked.'" when flown() and wystanArmed(party).
+Greets again "Wystan is baking. There is nobody to lay it at the foot of, and he is baking it." when lost() and not (flown() and wystanArmed(party)).
 AGAIN:
 *Wystan beats the dough flat, folds it and beats it flat.*
 ---
-SCENE wystan-talk with wystan
+SCENE wystan-talk with wystan when not decided()
 > [id w_slay] [once] Ask Wystan about the Slaying
 WYSTAN. Forty-one midsummers. The pipes, the tourney-field, my armour, which was my father's, which I let out every third year. She comes down off the hill, and I ride at her, and she falls. The children scream. The Rì's assessors have never once come up that road in forty-one years, and I think the Slaying has something to do with that.
 *He holds up a hand, and the knuckles are white with flour.*
@@ -92,11 +116,14 @@ PERSON marjory: Marjory Hartle, at rows
 Role "the keeper of the Warm Rows". Ancestry human. Calling commoner. Level 2. Peaceable. Manner acerbic. Pronouns she. Likeness "farmer".
 *A broad woman in a straw hat stands in a bed of beans with a trowel in one hand and a ruler in the other. The glass is fogged to the roof. Every tenth pane has a hand-print wiped in it.*
 MARJORY. Don't lean on the frames. They're warm and you'll want to.
-Greets again "Marjory has stopped measuring. The ruler hangs from her belt like a sword." when knows(party, cooling).
+Greets "A broad woman in a straw hat is wrapping beans in wet sacking, roots and all. 'They'll travel,' she says. 'So will I.'" when lost() and not pact(party).
+Greets again "Marjory has stopped measuring. The ruler hangs from her belt like a sword." when knows(party, cooling) and not decided().
+Greets again "'Charcoal,' says Marjory, and shows you her hands. 'It's dull. It's warm.'" when kilned().
+Greets again "Marjory has the beans up, roots and all, in wet sacking. 'They'll travel,' she says." when lost() and not pact(party).
 AGAIN:
 *Marjory measures a bean. She writes nothing down, because the number is the same.*
 ---
-SCENE marjory-talk with marjory
+SCENE marjory-talk with marjory when not decided()
 > [id m_rows] [once] Ask how the Rows are doing
 MARJORY. A third of the dale's greens, all its winter beans, half the apples and every seed. Warm from the flues off her flank, which the old Reeve laid in my grandmother's time.
 *She taps the vent in the floor with the ruler.*
@@ -117,14 +144,18 @@ MARJORY. It costs. Everyone would need to put in, and everyone would need to lea
 ---
 // ── Dill Hartle, who is counting ────────────────────────────────────────────────────────────────────────────────
 PERSON dill: Dill Hartle, at ribs
-Role "a girl of eight, on a stool". Ancestry human. Peaceable. Manner stoic. Pronouns she. Likeness "child".
+Role "a girl of eight, on a stool" when at(dill, ribs). Role "a girl of eight" when not at(dill, ribs). Ancestry human. Peaceable. Manner stoic. Pronouns she. Likeness "child".
 *A small girl sits on a stool at the foot of the ribs with a slate on her knees and a piece of chalk, and does not look up.*
 DILL. It's not your shift.
-Greets again "'You've been here a long time,' says Dill, with some approval. 'Longer than anybody.'" when knows(party, heartbeat).
+Greets "A small girl stands on a flour sack at the long table. 'That one's not for sale,' she says. The loaf on the sill has a thumb-print in it." when at(dill, bakery).
+Greets again "'You've been here a long time,' says Dill, with some approval. 'Longer than anybody.'" when knows(party, heartbeat) and not decided().
+Greets again "'She got it wrong again,' says Dill, and turns the slate so that you can see where." when kept().
+Greets again "'That one's not for sale,' says Dill. The loaf on the sill has a thumb-print in it." when at(dill, bakery).
+Greets again "Dill is on her stool. There is nothing there to count. 'I know,' she says." when lost() and at(dill, ribs).
 AGAIN:
 *Dill makes a mark on the slate, a very small one, and covers it with her hand.*
 ---
-SCENE dill-talk with dill
+SCENE dill-talk with dill when not decided()
 > [id d_count] [once] Ask what she is counting
 DILL. Nothing.
 *She turns the slate face down.*
@@ -145,18 +176,26 @@ DILL. She's only being quiet. She's cross.
 > [id d_how] [once] [if you know dill_hint] Ask Dill how she knows
 DILL. I'm not to say. I'm allowed to count.
 *She turns the slate round. It is full of very small strokes, in fives, in rows, and each row has a time written at the end of it. Every one of them is an hour apart.*
+> [id d_eye] [once] [if you know eye_open] Tell Dill that you saw an eye
+DILL. She's not supposed to.
+*She looks up at the lid, which is shut, and then for some time at you.*
+DILL. She only does it if somebody's said something.
 ---
 // ── Odalys Quail, buyer, sitting her shift ──────────────────────────────────────────────────────────────────────
 PERSON quail: Odalys Quail, at field
 Role "buyer for the Apothecaries' Hall of Gaunt". Ancestry human. Calling commoner. Level 3. Peaceable. Manner compassionate. Pronouns she. Likeness "merchant".
 *A grey-haired woman in a black coat and black gloves sits on a campstool beside a tent, mending a glove by lantern. She has a wake-loaf on her knee, half eaten, with her thumb-print in it.*
 QUAIL. Good morning. If it is about the price, the Reeve has been very reasonable, and so have I.
-Greets again "'The crew will be on the road by now,' says Quail, without looking up. 'I would rather you had not asked me that.'" when knows(party, heartbeat) and not quailOut(party) and not crewComes().
-Greets again "Quail has put the glove away. The black coat is buttoned to the throat." when quailOut(party).
+Greets "A grey-haired woman in a black coat and black gloves is folding a tent. 'I am not buying,' she says." when decided() and not carved().
+Greets "A grey-haired woman in a black coat sits on a campstool, with her gloves in her lap. 'It had a pulse,' she says." when carved().
+Greets again "'The crew will be on the road by now,' says Quail, without looking up. 'I would rather you had not asked me that.'" when knows(party, heartbeat) and not quailOut(party) and not crewDue() and not decided().
+Greets again "Quail has put the glove away. The black coat is buttoned to the throat." when quailOut(party) and not decided().
+Greets again "Quail's gloves are in her lap. 'It had a pulse,' she says." when carved().
+Greets again "Quail is folding the tent. She stops to look at the sky over the dale, and folds a little more." when decided() and not carved().
 AGAIN:
 *Quail threads the needle, and draws it through, and draws it through again.*
 ---
-SCENE quail-talk with quail
+SCENE quail-talk with quail when not decided()
 > [id q_what] [once] Ask what a buyer does at a wake
 QUAIL. I sit. It is a courtesy, and a necessity. You cannot buy a thing you have not been sat with. I take my shift at the Ribs, with whichever household has it. I take my loaf. I am careful not to be asked my opinion.
 *She turns the glove.*
@@ -176,7 +215,7 @@ QUAIL. I was eleven. My father was a Minster verger at Gaunt, and I was on the s
 QUAIL. I decided I would spend my life near whatever it was. It has taken me a good many years to see that I have only ever been near what is left.
 (learn t_quail)
 ---
-SCENE quail-sits with quail when knows(party, heartbeat) and not quailOut(party)
+SCENE quail-sits with quail when knows(party, heartbeat) and not quailOut(party) and not decided()
 * Ask Quail to come and sit an hour at the Ribs, and say why [id q_bring_kind; once; 1 hour; when knows(party, t_quail)]
     *You do not say a word of it. You say: you were eleven. Quail puts down the glove and gets up, and does not ask how you knew. She walks the length of the stair without her stick.*
     *It is a little less than an hour. Dill, on her stool, looks at Quail and then does not look at her. Quail sits with her gloved hands on her knees, and her face does not change, and then it does.*
@@ -192,13 +231,17 @@ Role "foreman of the Hall's flensing crew". Ancestry human. Calling warrior. Lev
 Arrives at field when crewComes().
 *A wide man in a leather apron sits on the tail of a wagon, oiling a knife as long as his forearm. Behind him five others are unpacking barrels of salt, in the manner of men who have done it before and been paid.*
 GAUL. You're not the Reeve. That's a pity. I'd have liked to meet a Reeve with a dragon.
-Greets again "'It's a very big job,' says Gaul, to nobody, comfortably." when not gaulBluffed(party) and not knivesGone(party).
-Greets again "Gaul is turning a wagon-board over and over, looking for a knife." when knivesGone(party).
-Greets again "Gaul has taken his hat off. He does not seem to know where to put it." when gaulBluffed(party).
+Greets "A wide man in a leather apron sits on the tail of a wagon, with an oiled roll under his arm. 'Sleep well?' he says, quite pleasantly." when knivesWatched(party) and not gaulBluffed(party) and not decided().
+Greets "A wide man in a leather apron looks at you over a barrel. He has salt to the elbows. 'I'd not go up,' he says." when carved().
+Greets again "'It's a very big job,' says Gaul, to nobody, comfortably." when not gaulBluffed(party) and not knivesGone(party) and not knivesWatched(party) and not decided().
+Greets again "Gaul has the oiled roll under his arm. 'Sleep well?' he says, quite pleasantly." when knivesWatched(party) and not gaulBluffed(party) and not decided().
+Greets again "Gaul has salt to the elbows. He has stopped saying that it is a big job." when carved().
+Greets again "Gaul is turning a wagon-board over and over, looking for a knife." when knivesGone(party) and not decided().
+Greets again "Gaul has taken his hat off. He does not seem to know where to put it." when gaulBluffed(party) and not decided().
 AGAIN:
 *Gaul runs a thumb along the knife and nods at it, satisfied, and wipes the thumb.*
 ---
-SCENE gaul-talk with gaul
+SCENE gaul-talk with gaul when not decided()
 > [id g_crew] [once] Ask Gaul about the work
 GAUL. Six knives, three saws. Hide first, in strips, salted. Then the scale, then the gall, then the bone. The Hall wants the gall most. It does a thing to the eyes, they say, but I'd not like to say what.
 *He looks at the ridge of her, in the lantern-light, with something like honest awe.*
@@ -207,12 +250,12 @@ GAUL. I did a sea-serpent once. Took four days and a month to get the smell out 
 GAUL. Sure? She's got the cold in her, hasn't she? She's laid out like a cathedral. The Hall had a dragon-reader down in the spring and he said they go quiet on the fifth day. This is the fifth. It's all in the book.
 *He shrugs the shoulders of a man who has never read a book, and does not think the worse of himself.*
 ---
-SCENE gaul-bluff with gaul when wystanArmed(party) and not gaulBluffed(party)
+SCENE gaul-bluff with gaul when wystanArmed(party) and not gaulBluffed(party) and not decided()
 * Tell Gaul the Slaying has begun, and the knight has not yet struck his third blow [id bluff_gaul; once; deception against Gaul's trade-lore 12; 10 minutes; when at(wystan, field) and not knivesGone(party)]
     success: *'The third blow,' says Gaul. He looks at Wystan, who has turned his visor down with a clang and is standing in the lantern-light with a lance made of a bread-peel. 'Every Slayer has a third blow,' you say, 'and until he strikes it she is a beast under a spell, and anyone who cuts is cutting her alive. It is in all the old law.' Gaul is silent for a time. 'I knew a man who cut a sleeping drake,' he says. 'He had no hands afterwards.' He sets the knife down on the wagon-board, and so do the others, one after another, and it makes a tidy noise.* GAUL. The Slayer's the one to say when. Well. We'll wait till he's said. (Assert gaulBluffed(party).)
     failure: *Gaul laughs until he coughs. Wystan stands in the lantern-light with the peel, and the visor falls shut on its own with a clang. 'That's the best I've seen,' says Gaul. 'Do it again.'*
 ---
-SCENE gaul-knives with gaul when crewComes() and not knivesGone(party) and not gaulBluffed(party)
+SCENE gaul-knives with gaul when crewComes() and not knivesGone(party) and not gaulBluffed(party) and not decided()
 * Take the flensing knives off the wagon in the dark [id take_knives; once; stealth against the crew's watch 13; 30 minutes; when crewComes() and deepNight() and not knivesGone(party)]
     success: *They sleep as they have worked, thoroughly. The knives are in an oiled roll under the wagon-seat, and you take them out one at a time and carry them down to the dyke, and lay them in the cold water, in a row.*  (Assert knivesGone(party).)
     failure: *A knife-handle rings on a wheel-iron. 'Who's that,' says Gaul, from the dark, quite pleasantly. You are not found. But he sleeps with his hand on the roll from then on.* (Assert knivesWatched(party).)

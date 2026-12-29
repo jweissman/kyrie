@@ -658,6 +658,12 @@ unchanged: would a player willingly make a fifth expedition?
 - **Only a great enemy fills the page.** A dragon has its whole height, and so has a bear that meets you alone; a beetle
   by itself is a card, as each of three is (OR-13519, DR-547).
 - **The company stands close together,** shoulder to shoulder, in a fight, in a rehearsal and over a sheet (OR-13515).
+- **Two new adventures stand in the world.** In **Smoor**, to the west, every fire is put out for a day, and the child who
+  carries the town's one ember down the Flue has not come up. In **Kettlewarm**, to the north, a village sits up with the
+  dragon that kept it warm, and a buyer from Gaunt sits up with them. Each begins on the day you come, is told of at home
+  by how it went, and stays as you left it: a dale with no fire of its own is empty nine days after (OR-13552, OR-13553).
+- **Authors are told more where they are stopped:** a spec that fails by a throw of the die says how to settle it, and the
+  checklist has what authors asked for that the language can already do (OR-13550, OR-13551).
 
 ## Next to land
 

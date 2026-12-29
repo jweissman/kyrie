@@ -79,7 +79,9 @@ export class AdventureNames {
       const also = firsts.length ? `; as a first name, given by ${firsts.join(', ')} (advisory)` : '';
       // A name the canon gives a relation, measure or query, said too (AU-35).
       const canon = CanonicalNames.said(w);
-      return `${w}: ${by.length ? `taken by ${by.join(', ')}` : all.length ? 'yours' : 'free'}${also}${canon ? `\n${canon}` : ''}`;
+      // "settled: free", over the line that says it is not, was read no further (Kettlewarm's friction).
+      const free = all.length ? 'yours' : canon ? 'free as a person\'s or a place\'s' : 'free';
+      return `${w}: ${by.length ? `taken by ${by.join(', ')}` : free}${also}${canon ? `\n${canon}` : ''}`;
     });
     console.log([...lines, ...own ? this.alike(own).map(a => `nearly alike: ${a}`) : []].join('\n'));
     return lines.some(l => l.includes(': taken by ') || l.includes("not for an adventure's own")) ? 1 : 0;
