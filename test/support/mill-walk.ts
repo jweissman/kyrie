@@ -165,7 +165,9 @@ export class MillWalk {
     if (weak === 'us') { Wounded.company(c, () => 1); }
     if (weak === 'them') { MillWalk.foes.forEach(f => Wounded.at(c, MillWalk.id(f))); }
     let event = await Played.leg(s, act);
-    for (let n = 0; n < 12 && MillWalk.hours.test(act) && MillWalk.key(c) === from.key; n++) {
+    // Passed again only while it is still offered: an hour that brings somebody up to them is waited out no further.
+    const waits = () => MillWalk.hours.test(act) && MillWalk.key(c) === from.key && c.offered().some(o => o.id === act);
+    for (let n = 0; n < 12 && waits(); n++) {
       event = await Played.leg(s, act);
     }
     if (asked) { this.checked.add(does); }

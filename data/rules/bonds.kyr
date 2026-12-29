@@ -61,8 +61,10 @@ Module world_bonds "Standing with people, and what each of them values" {
   Initially Assert takesTo(nature_idealist, dc_hearten).
   Initially Assert saidWith(dc_praise, persona_presence). Initially Assert saidWith(dc_jest, persona_wit).
   Initially Assert saidWith(dc_hearten, persona_warmth).
-  Measure wordHeard(group) private.
-  Query takesWord(p: group, c: group) means addressed(p, c) and wordHeard(p) < day(clock) and standingWith(p, c) < 3
+  Measure wordHeard(group) private. Relation wordWeighed(group) private.
+  // Offered once it is weighed for them (word_ready): somebody who speaks to the company as a watch ends, by a rule after
+  // these, is weighed in the next, and a word to them pressed at once had had no difficulty at all.
+  Query takesWord(p: group, c: group) means addressed(p, c) and wordWeighed(p) and wordHeard(p) < day(clock) and standingWith(p, c) < 3
     and peaceable(p) and not hostile(p, c) and not threatened(c).
   Rule word_weighed when addressed(?p, ?c) and company(?c) and heardBy(?d, ?f) and toBeat(?d) != 16 - grade(?p, ?f)
     + 3 * min(grade(?p, ?f), 1) - 2 * count(natureOf(?p, ?n) and takesTo(?n, ?d)) {
@@ -72,6 +74,8 @@ Module world_bonds "Standing with people, and what each of them values" {
     and edge(?d) != min(count(memberOf(?m, ?c) and awake(?m) and persona(?m, ?w) >= 4), 1) {
     Set edge(?d) to min(count(memberOf(?m, ?c) and awake(?m) and persona(?m, ?w) >= 4), 1).
   }
+  Rule word_ready when addressed(?p, ?c) and company(?c) and not wordWeighed(?p) { Assert wordWeighed(?p). }
+  Rule word_put_by when wordWeighed(?p) and company(?c) and not addressed(?p, ?c) { Retract wordWeighed(?p). }
   Action praise(actor: group, person: group, site: place) "Praise {person}'s work" {
     Speaker person. Time 1 minute.
     Requires able(actor) and company(actor) and at(actor, site) and at(person, site) and takesWord(person, actor).

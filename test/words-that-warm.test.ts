@@ -77,6 +77,26 @@ describe('words that warm', () => {
     await t.play('Take your leave', 'Talk to Odo');
     expect(Yard.toBeat(t)).toEqual([16, 16, 15]);
   });
+  // The gaoler at the grate of the mill speaks first, by a rule of his own after the words are weighed: heartened at
+  // once, there had been no saying how hard it was, and the act threw (the night of 29 December).
+  it('wait until they are weighed for whoever speaks to the company first', async () => {
+    const t = await Yard.start(`
+      Relation whistled(place).
+      Action whistle(actor: group, site: place) "Whistle" {
+        Time 1 minute. Requires able(actor) and company(actor) and at(actor, site).
+        On success { Assert whistled(site). } Result "You whistle.".
+      }
+      Rule odo_asks when whistled(yard) and not addressed(odo, party) says "'What do you want?' says Odo." {
+        Assert addressed(odo, party).
+      }
+      Topic odo_want with odo "Say you are passing through" when true once { Says "'Then pass,' says Odo.". }
+      Topic odo_road with odo "Ask Odo about the road" when true once { Says "'It goes on,' says Odo.". }`);
+    await t.play('Whistle');
+    expect(t.world.related('addressed').map(r => r.args[0])).toEqual(['t__odo']);
+    expect(Yard.said(t).filter(() => Yard.toBeat(t).includes(0))).toEqual([]);
+    await t.play('Say you are passing through');
+    expect([Yard.said(t).length, Yard.toBeat(t)]).toEqual([3, [16, 16, 15]]);
+  });
   it('are one standing when they land, told as the hearer takes it, and one a day to each', async () => {
     const t = await Yard.start();
     await t.play('Talk to Nan');
