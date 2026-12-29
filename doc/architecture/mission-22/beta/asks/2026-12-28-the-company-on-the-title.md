@@ -10,6 +10,12 @@ Verbatim, the owner's, in the evening, with some seventy new sittings just paint
 > wasn't really appropriate for a hero and it would be nice to prevent that at least -- ideally we'd start picking
 > appropriate portraits for each of the classes)
 
+And an hour later, on seeing the five laid side by side:
+
+> It looks like "Courage" is _way_ too tall -- that may need to be re-commissioned. Percival, Prospero, Rhetorician and
+> Telemachus are potential right-facing replacements (I'm sure there are many others; we should maybe just classify the
+> sittings by facing direction and randomly pick a circuit for now)
+
 ## The reading
 
 Three pieces, in this order (DR-537):
@@ -24,3 +30,11 @@ Three pieces, in this order (DR-537):
 Laid side by side uncut the same evening, the five named do what the owner describes: Andromache looks down and to the
 left, the General and the Green Knight at whoever is looking, Courage up and to the right, Atalanta to the right.
 Courage's ground is not true black, and Courage stands taller in the picture than the others do.
+
+So the third piece is a draw and not a list: every sitter's gaze is written down (left, at the viewer, right), and a
+circuit is drawn from them, those who look left at the left, those who look right at the right.
+
+Tried the same evening, uncut, with each of the four in Courage's place. Percival, Prospero and the Rhetorician stand
+with the rest as they are. Courage's head is as large as theirs and only higher in the frame: set down by about a sixth
+of the picture, Courage stands level with them and need not be painted again. Telemachus is the one at another distance,
+a whole figure at less than half the others' size on a ground a little lit, and is the one to paint again.

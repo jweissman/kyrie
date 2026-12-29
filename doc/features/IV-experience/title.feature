@@ -647,9 +647,10 @@ Feature: The title and Play
   @OR-13383 @P3 @requirement
   Scenario: A company stands across the title, their gazes going round whoever looks
     Wanted: "Try the party/character spread (ie as in combat, the aside, backstage etc) on the homepage ... left-to-right
-      with their gazes going in a circle around the viewer". Acceptance: the owner's five (Andromache, the General, the
-      Green Knight, Courage, Atalanta) and three or four other sequences in the lookbook at 1280, 820 and 390, looked at;
-      one put on the title only if the name and New Game are still what is seen first (DR-484) and the first frame is no
+      with their gazes going in a circle around the viewer". Acceptance: each sitter's gaze is
+      written down; a circuit is drawn at each visit, those who look left at the left and those who look right at the
+      right, and holds while the page is up; a dozen draws in the lookbook at 1280, 820 and 390, looked at; it is put on
+      the title only if the name and New Game are still what is seen first (DR-484) and the first frame is no
       later | the owner, 28 December (asks/2026-12-28-the-company-on-the-title.md, DR-537)
     How: the company's own drawing, as a fight and the fire have it; each sitter's gaze (left, at the viewer, right)
       written beside what they show

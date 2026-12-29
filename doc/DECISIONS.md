@@ -3620,10 +3620,16 @@ each of which can be taken back:
   and of the standing they were born to where one is left. Whoever is hired or met is chosen as before (DR-487).
 - **Every calling has heroes of its own,** a man and a woman at the least and more where the sittings allow. A calling
   short of one is said, as a plate the owner may paint next, and never filled by somebody unfit.
-- **The spread is tried in the lookbook first.** The owner's five and three or four other sequences, chosen by where each
-  sitter looks, at a desk, a tablet and a phone. The title is the game's name and the ways in (DR-484): the company
-  may stand under or behind them only if the name and New Game are still what is seen first, and it is drawn by what
-  draws the company in a fight and at the fire, never by a second drawing.
+- **A circuit is drawn, and none is written out** (the owner, the same evening: "classify the sittings by facing
+  direction and randomly pick a circuit for now"). Each sitter's gaze is written down once; a draw takes one or two who
+  look left, one or two who look at the viewer and one or two who look right, in that order, and stays as it is while
+  the page is up.
+- **Heads stand level.** Where a sitter's head is, and how large, is measured once from the cut-out, and whoever stands
+  higher in the frame is set lower: Courage by about a sixth. One painted at another distance (Telemachus, a whole
+  figure at less than half the size) is in no company until painted again.
+- **It is tried in the lookbook first,** several draws of it, at a desk, a tablet and a phone. The title is the game's
+  name and the ways in (DR-484): the company may stand under or behind them only if the name and New Game are still what
+  is seen first, and it is drawn by what draws the company in a fight and at the fire, never by a second drawing.
 
 Trade-off: a company across the title is more to paint before the first press, where the first frame is already slow
 (4.5 s against 1). It is to be measured, and may not hold the name or New Game back.
