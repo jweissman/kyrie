@@ -5,6 +5,8 @@ import { ReferenceSettlement } from '../../src/world/reference-settlement';
 import { RegionGeography } from '../../src/world/region-geography';
 import { RegionUndertown } from '../../src/world/region-undertown';
 import { RegionWriter } from '../../src/world/region-writer';
+import { DeepWrong } from '../../src/world/deep/deep-wrong';
+import { ModuleSource } from '../../src/world/kyr-values';
 import { Terrain } from '../../src/world/land/terrain';
 import { NodeBundleSource } from '../../src/campaign/node-bundle-source';
 import { CanonVocabulary } from '../../src/canon/canon-vocabulary';
@@ -41,6 +43,13 @@ describe('the reference game\'s start', () => {
     // What it knows of the stones leads to the shrine-keeper, then down.
     expect(text).toContain(`Objective ${t}_wood_go `);
     expect(text).toContain(`Objective ${t}_wood_below `);
+    // The wrong of what lies under it is its own (OR-13509). The king's door under the country's other towns had named
+    // a horn that nobody had written there, and a life whose home was one of them (kin, on s0) could not be begun. That
+    // every origin's first scene is asked and answered is test/first-scene-aims, a minute of the night's.
+    const wronged = /_ud_wanted_kind\b|_ud_held\(\)|_wronged\(\)/;
+    const others = region.settlements.filter(s => s !== town
+      && wronged.test(ModuleSource.text(RegionUndertown.lines(region, s, 1)).join('\n')));
+    expect([wronged.test(text), others.map(s => s.name)]).toEqual([!!DeepWrong.of(region), []]);
     // And the tally-board at the herb-wife's: its first job and its Company, all of it down in the deep, the
     // deep named in the keeper's words (doc/design/direction-2026-11-29-anchors.md (archived: docs-prune-2026-12-28)).
     expect(text).toMatch(new RegExp(`Topic ${t}_job1_ask with ${t}_innkeeper "Ask \\{${t}_innkeeper\\} what work there is"`));
