@@ -509,6 +509,9 @@ unchanged: would a player willingly make a fifth expedition?
 - **The village speaks of itself as it is.** Its healer had promised to tell your tale in a taproom, its trader had a
   glass case by the door, and a wager had been made before a full inn: there is none of these in it, and each now says
   what is there (OR-13295).
+- **A room under the ground is two pages at most.** Near half of them had been three to six. A chest or a pack is one row,
+  which asks what you take out of it or leave in it; a prize you can see is on the first page; and where there is more to
+  do than two pages hold, "More to do here…" names the rest (OR-13261).
 
 ## Next to land
 

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
+import { AskedRows } from '../support/asked-rows';
 import { MenuTree } from '../../src/frame/menu-tree';
 import { PlaceQuestion } from '../../src/frame/place-question';
 import type { Frame } from '../../src/creation/protocol';
@@ -28,10 +29,10 @@ const at = async () => {
   const t = await Tiny.start(winze, { party: [{ name: 'Hild', raceId: 'human', classId: 'warrior' }], pages: true,
     horizon: ['belongings', 'probing'] });
   await t.play('To the winze head');
-  const page = (n: number) => MenuTree.question(MenuTree.framed({ screen: t.screen, leaf: t.leaf } as unknown as Frame),
-    { kind: 'place', page: n }).place!;
+  const framed = MenuTree.framed({ screen: t.screen, leaf: t.leaf } as unknown as Frame);
+  const page = (n: number) => MenuTree.question(framed, { kind: 'place', page: n }).place!;
   const first = page(0);
-  return { t, first, rest: Array.from({ length: (first.page.own ?? first.page.of) - 1 }, (_, i) => page(i + 1)) };
+  return { framed, first, rest: Array.from({ length: (first.page.own ?? first.page.of) - 1 }, (_, i) => page(i + 1)) };
 };
 describe('a wonder in a box here', () => {
   it('has its row on the first page, in the colour of a find', async () => {
@@ -40,10 +41,11 @@ describe('a wonder in a box here', () => {
     expect((first.marks[row!.id] ?? []).flatMap(l => l.witnesses.flatMap(w => w.aspects))).toContain('payoff');
   });
   it('is never behind a row for putting things in, and the pages after are turned to by all they hold', async () => {
-    const { first, rest } = await at(), rows = rest.flatMap(p => p.rows.slice(0, -1));
+    const { framed, first, rest } = await at(), rows = rest.flatMap(p => p.rows.slice(0, -1));
     // What could be put in the pack is behind the pack's one row (BoxRow, OR-13261).
     expect(rows.filter(r => r.does === 'put_in')).toEqual([]);
-    expect(rows.filter(r => r.command === 'focus:ask:t__pack#look')).toHaveLength(1);
+    expect(AskedRows.all(framed, rows).filter(r => r.id === 't__pack#look').map(r => r.command))
+      .toEqual(['focus:ask:t__pack#look']);
     const kinds = [...new Set(rest.flatMap(p => (p.groups ?? []).map(g => g.label.split(' ')[0]!.toLowerCase())))];
     expect(kinds.length).toBeGreaterThan(1);
     const turn = PlaceQuestion.drawn(first).find(r => r.id === PlaceQuestion.more)!.label;
