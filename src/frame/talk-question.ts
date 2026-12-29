@@ -142,6 +142,11 @@ export class TalkQuestion {
     if (!answers) { return { ...talk, leave: this.away }; }
     return talk.leave.command ? talk : { ...talk, leave: { ...talk.leave, command: this.away.command! } };
   }
+  // What the place led with about them as they were turned to, or as it leads now.
+  private static turnedBy(g: Frame['leaf']['glance'], who: string, conversation?: Conversation): string[] {
+    return conversation?.turned.length ? conversation.turned
+      : (g?.acts ?? []).filter(a => a.subject === who).flatMap(a => (a.inside ?? []).map(x => x.command));
+  }
   private static asked(frame: Pick<Frame, 'screen' | 'leaf'>,
     focus: Extract<Focus, { kind: 'talk' }>,
     context: { talk: Talk; answers: boolean; conversation?: Conversation; campaign?: CampaignView;
@@ -152,9 +157,7 @@ export class TalkQuestion {
     // In the order they stood on the page before (TalkFocus.stood).
     const heard = conversation?.heard?.flatMap(put => this.ids(all, [put]));
     const led = g?.acts.find(a => a.subject === who)?.for;
-    // What the place led with about them as they were turned to, or as it leads now.
-    const marked = conversation?.turned.length ? conversation.turned
-      : (g?.acts ?? []).filter(a => a.subject === who).flatMap(a => (a.inside ?? []).map(x => x.command));
+    const marked = this.turnedBy(g, who, conversation);
     // What bears a colour of the Atlas, by its one fold (Threads, the owner, 30 November: "the heuristic should promote
     // those actions"): among the few before what bears none.
     const replies = this.replies(g, talk, screen.paying ?? [], asked);

@@ -297,7 +297,7 @@ Feature: Acts offered in a scene
     Spec: test/small/broken-is-said-so.test.ts
     In: a thing broken or cleared
     Test: is said to be so by the page of the act, and what is clear for it
-    Status: closed (29 December, blind-gold-1): "The wall of hymn-boards lies in splinters, and the room is open from wall to wall." It stood across half the room, with space to go round it, and barred no way.
+    Status: closed (29 December, blind-gold-1): "The wall of hymn-boards lies in splinters, and the room is clear." It stood across half the room, with space to go round it, and barred no way.
     When: M22-beta, Game
 
   @OR-13155 @P1 @defect

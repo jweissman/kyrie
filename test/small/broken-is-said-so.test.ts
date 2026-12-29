@@ -31,7 +31,7 @@ describe('a thing broken or cleared', () => {
     const t = await Tiny.start(['Place hall "the hall" is room.', 'Company party "You" of 1 at hall.', ...device, 'Goal false.'].join('\n'),
       { horizon: ['passages', 'probing'] });
     await t.play('Pull the wall of hymn-boards down');
-    expect(t.journey.latest).toContain('The wall of hymn-boards lies in splinters, and the room is open from wall to wall.');
+    expect(t.journey.latest).toContain('The wall of hymn-boards lies in splinters, and the room is clear.');
   }, 20_000);
   it('is told of by what has become of it, wherever a country has one', () => {
     const all = changes();
