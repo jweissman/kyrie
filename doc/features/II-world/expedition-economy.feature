@@ -363,9 +363,10 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
       by which row, held by a small spec, and there are fewer lines than before. In order: the one search, and no more
       unless it comes out smaller; then the reasons; then what is owed at home (OR-13283)
     Status: open (28 Dec): decided in 9 places and searched for in 5, about 650 lines that would go. Landed: the one
-      search (Homeward), and one reading of two reasons, hurt and a full pack (Outing, a record a page:
-      OR-13331), with AimHurt and the four other measures of a hurt deleted. Left: down, weary, hungry, a level
-      earned, and what is owed at home (OR-13283)
+      search (Homeward), and one reading of two reasons, hurt and a full pack (Outing, a record a page: OR-13331), with
+      AimHurt and the four other measures of a hurt deleted. At home the measure is three quarters for each of the
+      company, and with no healer known the page leads to somebody who may say where one is (test/asked-after). Left:
+      down, weary, hungry, a level earned, and what is owed at home (OR-13283)
     When: M22-beta, World
 
   @OR-13405 @P2 @defect

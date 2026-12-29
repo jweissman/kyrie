@@ -70,7 +70,7 @@ export class GlancePage {
   // The records of both, as the reasons and every client are given them.
   get records(): Pick<Glance, 'recourses' | 'turn'> {
     return { ...this.recourses.length ? { recourses: this.recourses } : {},
-      ...this.turning ? { turn: Outing.drawn(this.turning) } : {} };
+      ...this.turning ? { turn: Outing.drawn(this.turning, this) } : {} };
   }
   get hand(): Recourse['hand'] { return Outmatched.recourse(this.campaign, this.here)?.hand; }
   // Help at hand for it, as the world has it (OR-8741), never by whether a row leads to it.
