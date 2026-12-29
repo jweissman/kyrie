@@ -61,8 +61,7 @@ export class WorldStage {
     // Mission 21's compositions (see Look): one panel holding the place's name, its telling, its menu and its tools
     // (veil, plate); lenses that never open a page (attend).
     const resting = !overworld && !!frame.leaf.glance, panel = resting && Look.is('veil', 'plate');
-    const bar = useRef<HTMLElement>(null), page = useRef<HTMLElement>(null);
-    Scrolled.useTall(bar, '--bar-h');
+    const page = useRef<HTMLElement>(null);
     HeadYield.use(page, frame);
     return (
       <article ref={page} className={`world-page scale-${overworld ? 'board' : 'scene'} kind-${PlaceStage.kind(screen)}`
@@ -72,7 +71,7 @@ export class WorldStage {
         id="page">
         {/* The sky sense under the place's head, in its flow (nothing floats over text): the painting's side on a wide
             screen, the head's own line on a phone. */}
-        {!panel && <header ref={bar} className="world-bar" {...PageFrame.slot('header')}><div className="title-block"><Told.Heading frame={frame} app={app} />
+        {!panel && <header className="world-bar" {...PageFrame.slot('header')}><div className="title-block"><Told.Heading frame={frame} app={app} />
           {resting && <SkySense.View instruments={frame.leaf.instruments} />}</div></header>}
         <div className="world-body">
           <section className="surface" aria-label="Where you are" {...PageFrame.slot('background')}>

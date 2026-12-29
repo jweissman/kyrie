@@ -46,7 +46,9 @@ export class HeadYield {
     if (told && told.scrollTop !== at) { told.scrollTop = at; }
     return HeadYield.stands(el, bar);
   }
-  private static bar(el: HTMLElement): string { return el.style.getPropertyValue('--bar-h'); }
+  private static bar(el: HTMLElement): string {
+    return HeadYield.by(el)[0]?.style.getPropertyValue('--bar-now') ?? '';
+  }
   // What a fit reads of the page, as it stands: the bar's height a fit begins from, and each part's box. A fit that
   // would begin where the last one ended, over the same boxes, would only end there again.
   private static stands(el: HTMLElement, bar = HeadYield.bar(el)): string {
@@ -99,24 +101,25 @@ export class HeadYield {
     const room = HeadYield.room(focus) - card.getBoundingClientRect().top;
     Scrolled.write(card, '--head-h', Math.max(0, Math.floor(room)));
   }
-  // Who stands by the bar: who is here, under it, and the panel. While a fit tries its steps the bar's height is told
-  // to them alone (--bar-now); at its end the page is told it (--bar-h), for whoever comes to stand there after.
+  // Who stands by the bar: who is here, under it, and the panel. The bar's height is told to them alone (--bar-now), as
+  // each step is tried and as the fit ends; whoever comes to stand there after is fitted before it is seen (HeadWatch).
+  // The page had been told it too, and all of the page was styled again for that, twice over as a new place's page was
+  // drawn (OR-13486).
   private static by(el: HTMLElement): NodeListOf<HTMLElement> {
     return el.querySelectorAll('.world-body > .focus, .surface :is(.portraits, .lens-strip)');
   }
   private static settled(el: HTMLElement) {
-    let now = '';
-    for (const part of HeadYield.by(el)) {
-      now ||= part.style.getPropertyValue('--bar-now');
-      part.style.removeProperty('--bar-now');
-    }
-    if (now) { Scrolled.write(el, '--bar-h', parseFloat(now)); }
+    const bar = el.querySelector<HTMLElement>('.world-bar');
+    if (bar) { HeadYield.told(el, bar); }
+  }
+  private static told(el: HTMLElement, bar: HTMLElement) {
+    const tall = Math.ceil(bar.getBoundingClientRect().height);
+    for (const part of HeadYield.by(el)) { Scrolled.write(part, '--bar-now', tall); }
   }
   // Whether the head's foot, or who is here under it, stands clear of the telling, the head's bar measured as it now
-  // is (as Scrolled.useTall writes it once the frame is drawn).
+  // is.
   private static fits(el: HTMLElement, card: HTMLElement, focus: HTMLElement): boolean {
-    const bar = Math.ceil(card.parentElement!.getBoundingClientRect().height);
-    for (const part of HeadYield.by(el)) { Scrolled.write(part, '--bar-now', bar); }
+    HeadYield.told(el, card.parentElement!);
     return HeadYield.foot(el, card) <= HeadYield.room(focus);
   }
   private static foot(el: HTMLElement, card: HTMLElement): number {
