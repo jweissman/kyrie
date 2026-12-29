@@ -949,6 +949,22 @@
    "text": "3p55bog8lcx5a",
    "made": "n889zqm4bb6f"
   },
+  "data/adventures/kettlewarm/company.kyr": {
+   "text": "1xhslhk37g9ux",
+   "made": "2fq9t16er6uqu"
+  },
+  "data/adventures/kettlewarm/placed.kyr": {
+   "text": "3txpm7doxef44",
+   "made": "1v8mc1nhhjdk2"
+  },
+  "data/adventures/kettlewarm/site.kyr": {
+   "text": "hy8vqijeebw9",
+   "made": "3ow1wcs1juhf0"
+  },
+  "data/adventures/kettlewarm/specs/first.kyr": {
+   "text": "2lacm12545jjg",
+   "made": "3fut8nkhdkws2"
+  },
   "data/adventures/lastnote/company.kyr": {
    "text": "3m5zaqm3cmtma",
    "made": "1r4avn465rblo"
@@ -2644,6 +2660,30 @@
   "data/adventures/skirl/specs/span.kyr": {
    "text": "3ds2n7d38v0du",
    "made": "1ho7reoilpt5h"
+  },
+  "data/adventures/smoor/company.kyr": {
+   "text": "2uq3xeg1vw3ys",
+   "made": "2uoh70uvcbmjj"
+  },
+  "data/adventures/smoor/endings.kyr": {
+   "text": "3pwg9dl3q9z5r",
+   "made": "2fxb0lpydchn9"
+  },
+  "data/adventures/smoor/facts.kyr": {
+   "text": "zfwhuqcklqsq",
+   "made": "26o7h787xx2xu"
+  },
+  "data/adventures/smoor/placed.kyr": {
+   "text": "3mvu5z45f3h6z",
+   "made": "o4vctc4xmi7f"
+  },
+  "data/adventures/smoor/site.kyr": {
+   "text": "1xs5ebdoac68t",
+   "made": "1n2sj7eh1yzvd"
+  },
+  "data/adventures/smoor/specs/first.kyr": {
+   "text": "1h7n5uyirmged",
+   "made": "3sw3jjjqrv138"
   },
   "data/adventures/soulby/company.kyr": {
    "text": "2gnqnjquw8nga",

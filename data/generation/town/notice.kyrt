@@ -224,7 +224,7 @@
   // A tally-hand who went down and did not come up: their tally-stick found where they fell, brought back to the board.
   Kind {j}_stick_kind "{lostname}'s tally-stick" is gear worth 0 weighing 1 described "A hazel stick notched along one edge, {lostname}'s name cut in the other.".
   Discovery {j}_found "In the dust lies a notched hazel stick: {lostname}'s tally." {
-    Found by searching {room} "Your hand closes on a stick.".
+    Found by searching {room} "A hazel stick lies in the dust here, notched along one edge.".
   }
   Item {j}_stick "{lostname}'s tally-stick" is {j}_stick_kind at {room} hidden until {j}_found.
   // Held by the company (carries: this very stick, so that the aim reads it hidden in the dust, to be searched for).

@@ -22,6 +22,9 @@ export class ActorValues {
     const modifier = Math.floor((score - 10) / 2);
     return modifier < 0 ? 0 : modifier < 2 ? 1 : modifier < 4 ? 2 : 3;
   }
+  // The value of a persona's word that a score is, on its scale of 1 to 6: a step for each of its modifier, so that its
+  // four words fall where step's do.
+  static graded(score: number): number { return Math.min(6, Math.max(1, Math.floor((score - 10) / 2) + 2)); }
   static hitDice(actor: Fighter): number { return CharacterFacts.given.hitDice(actor); }
   static scores(fighter: Fighter, m: Partial<Record<Attribute, number>> = {}): Record<Attribute, number> {
     const out = {} as Record<Attribute, number>;

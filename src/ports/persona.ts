@@ -15,6 +15,10 @@ export interface PersonaScale { words: Record<string, string[]>; well: Record<st
   tiers: Record<string, number>; quarters: Record<Quarter, string[]>; telling: Record<string, string[]>;
   seen: Record<string, string[]>; told: Record<string, string[]> }
 export class Persona {
+  // The word that grades each ability score's own faculty: one thing of a person, said once, from the score the rules
+  // read (QualityWords; OR-7999) and held by the world from it too (PersonaFacts; OR-13532).
+  static readonly faculty = { strength: 'brawn', dexterity: 'agility', constitution: 'verve', intelligence: 'acuity',
+    wisdom: 'gravity', charisma: 'presence' } as const;
   static readonly quarters: readonly Quarter[] = ['physical', 'social', 'mental', 'spiritual'];
   private static scale?: PersonaScale;
   // The scale, given by the runtime that holds the generation setting (Content), read from its tables and template.

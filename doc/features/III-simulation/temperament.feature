@@ -211,7 +211,11 @@ Feature: Temperament in how a person acts and speaks, never in what an act means
       a warrior of strength 17 can be held as brawn 1; a word of praise is made easier by the draw and not by the
       presence the page tells of | the review of 29 December (doc/design/2026-12-29-who-you-are.md)
     How: PersonaFacts sets the six from the scores, as it sets wealth and sway from the company's
-    Status: open (29 Dec)
+    Spec: test/small/persona-kept.test.ts
+    In: a person's persona
+    Test: is held by the world as their ability scores say, in the six words that stand for one
+    Status: closed (29 Dec, land-1229-m90): the six words are graded from the ability scores wherever the world holds
+      them, so brawn, agility, verve, acuity, gravity and presence are what the page says
     When: M22-beta, Game
 
   @OR-13534 @P2 @requirement

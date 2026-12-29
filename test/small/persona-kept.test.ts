@@ -7,6 +7,7 @@ import { ScreenModel } from '../../src/ui/screen-model';
 import { Persona } from '../../src/ports/persona';
 import { QualityWords } from '../../src/presentation/quality-words';
 import { PersonaFacts } from '../../src/campaign/persona-facts';
+import { ActorValues } from '../../src/rules/actor-values';
 import { Content } from '../../src/content';
 import { ItemCatalog } from '../../src/item-catalog';
 import type { CreatureStore } from '../../src/creature-store';
@@ -87,6 +88,19 @@ describe('a person\'s persona', () => {
       Persona.word(a, t.world.number({ kind: 'call', name: 'persona', args: [ref, `persona_${a}`] })));
     expect(shown[0]!.words.flatMap(q => q.words).sort()).toEqual(held.sort());
     expect(shown.map(p => `${p!.told} ${p!.like}`).join(' ')).not.toMatch(/\d|\{|\[|undefined/);
+  });
+  // A warrior told as mighty had been held as brawn 1 (OR-13532): six words are one with the ability score they grade.
+  it('is held by the world as their ability scores say, in the six words that stand for one', async () => {
+    const t = await Tiny.start(place(3), { horizon: [], party: [['Ada', 'warrior'], ['Bel', 'mage'], ['Cor', 'cleric']]
+      .map(([name, classId]) => ({ name, raceId: 'human', classId })) });
+    expect([3, 9, 10, 12, 14, 16, 18, 24].map(n => ActorValues.graded(n))).toEqual([1, 1, 2, 3, 4, 5, 6, 6]);
+    t.screen.party.forEach((m, i) => {
+      const ref = t.campaign.module.entities.find(e => e.creatureId === m.id)!.id;
+      for (const [quality, word] of Object.entries(Persona.faculty)) {
+        const held = t.world.number({ kind: 'call', name: 'persona', args: [ref, `persona_${word}`] });
+        expect([word, held]).toEqual([word, ActorValues.graded(members(t.session)[i]!.base[quality as 'strength'])]);
+      }
+    });
   });
   it('is the same on replay, and kept and opened again', async () => {
     const t = await Tiny.start(place(1), { horizon: [] }), replay = await Tiny.start(place(1), { horizon: [] });
