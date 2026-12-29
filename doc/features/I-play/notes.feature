@@ -112,10 +112,24 @@ Feature: Notes, journal and recap
   @OR-12477 @P2 @requirement
   Scenario: What the company means to do is said the same by its journal, by whoever it talks to and by the next row
     Wanted: "You tell Dayereth you have settled nothing yet" stood over the aim it followed, in gold (OR-13477, mended: the
-      aim followed is kept in the world as each act begins). The rest of the way is unproved: a lead heard, asked about,
-      chosen, set aside and taken up again, and at each of the five the journal, the person spoken to and the row
-      offered next agree on what the company means to do; and what somebody says enrols it in nothing until it chooses
-      | a review the owner passed on, 29 December (asks/2026-12-29-one-act-known-by-all.md, DR-544)
-    How: a small world, one walk of five acts, after the led question carries its own act (OR-8079)
-    Status: open (29 Dec)
+      aim followed is kept in the world as each act begins). A lead heard, asked about, chosen, set aside and taken up
+      again, and at each of the five the journal, the person spoken to and the row offered next agree on what the company
+      means to do; and what somebody says enrols it in nothing until it chooses | a review the owner passed on, 29
+      December (asks/2026-12-29-one-act-known-by-all.md, DR-544)
+    Spec: test/small/one-aim-one-word.test.ts
+    In: what the company means to do
+    Test: is one thing to its journal, to whoever it tells and to the row led, at each step of an aim
+    Status: closed (29 Dec, one-aim-1229): the five steps are walked, and the three agree at each
+    When: M22-beta, Game
+
+  @OR-13503 @P1 @defect
+  Scenario: A row that takes up another aim says which it puts off
+    Wanted: "Resolve to pick the wild thyme", then "Resolve to look at the notice-board", each lit and first, took the place
+      of the search for a sister, and neither the row nor what answered it named her
+      | impatient-presser-v3-12, P147 and P153, 29 December
+    Spec: test/small/set-aside-waits.test.ts
+    In: an aim set aside, the other met
+    Test: is named on each row that takes up another, and what is pressed says that it is kept
+    Status: closed (29 Dec, one-aim-1229): the row says ", putting off your aim to …" beside what it takes up, of the aim
+      followed or of the one set aside that waits, and the page after it says that one is kept (DR-549)
     When: M22-beta, Game
