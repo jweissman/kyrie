@@ -163,7 +163,8 @@ describe('a row of the four titled by a question', () => {
     expect(await said('Talk to Nell')).toMatch(/Nell.* ‘What brings you up here\?’$/);
   });
   // A question of two answers left a row for one thing more and the turn to the rest as a fifth (OR-10825): four at
-  // most (DR-267), the answers and the turn, and what else can be said is on the pages after, without them.
+  // most (DR-267), the answers and the turn, and what else can be said is on the pages after, without them. Its first
+  // page says the first of them already, and the turn counts what is left (OR-13406).
   it('keeps to four rows under a question of two answers, the rest a page on', async () => {
     const more = ['bread', 'road', 'dog'].map(x => `Topic nell_${x} with nell "Ask Nell about the ${x}" when true once {
       Says "'Ask me tomorrow,' says Nell.". }`).join('\n');
@@ -171,7 +172,7 @@ describe('a row of the four titled by a question', () => {
     await t.perform(t.campaign.offered().find(a => a.name.startsWith('Talk to Nell'))!.id);
     const talk = () => asked(t).question.talk!, labels = () => talk().rows.map(r => r.label);
     expect(labels()).toEqual(['Say you have come for herbs', 'Say you would rather not say', 'Ask about the weather',
-      'Something else… (1 of 4)']);
+      'Something else… (1 of 3)']);
     const seen = new Set<string>(labels());
     for (let i = 1; i < 5; i++) {
       await t.session.command({ key: talk().rows.at(-1)!.command! });
@@ -198,7 +199,8 @@ describe('a row of the four titled by a question', () => {
     expect((await said('Talk to Nell')).join(' ')).toMatch(/Nell/);
   });
   // What bears a colour is on the page her own row's colour promised (test/thread-census: Finnan's two answers had put
-  // his blue question a page on).
+  // his blue question a page on). The row left beside it is the next there is to say, and the rest waits with them, as
+  // it had beside three answers (OR-13406: what was left was turned through a row at a time, six pages of it).
   it('keeps what bears a colour beside two answers, and the rest until she is answered', async () => {
     const more = `Entity well: fact "The well is dry.".
       Topic nell_bread with nell "Ask Nell about the bread" when true once { Says "'Ask me tomorrow,' says Nell.". }
@@ -208,7 +210,7 @@ describe('a row of the four titled by a question', () => {
     await t.perform(t.campaign.offered().find(a => a.name.startsWith('Talk to Nell'))!.id);
     const labels = () => asked(t).question.talk!.rows.map(r => r.label);
     expect(labels()).toEqual(['Say you have come for herbs', 'Say you would rather not say', 'Ask about the well',
-      'Something else… (1 of 3)']);
+      'Ask about the weather']);
     await t.perform(t.campaign.offered().find(a => a.name.startsWith('Say you would rather'))!.id);
     expect(labels()).toEqual(['Ask about the weather', 'Ask about the well', 'Ask about the bread']);
   });

@@ -163,7 +163,6 @@ export class EngineWordWide {
     ['src/presentation/carriers.ts', /__/, 'kind-by-name'],
     ['src/narrative/journeys.ts', /__/, 'kind-by-name'],
     ['src/narrative/owed.ts', /__/, 'kind-by-name'],
-    ['src/ui/scenery.ts', /__/, 'kind-by-name'],
     ['src/ui/screen-model.ts', /__/, 'kind-by-name'],
     ['src/rules/advancement.ts', /__/, 'kind-by-name'],
     ['src/campaign/creature-facts.ts', /__/, 'namespace'],
