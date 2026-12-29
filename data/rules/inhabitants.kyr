@@ -668,7 +668,7 @@ Module inhabitants "How creatures that live somewhere answer those who come into
   // What lives in the water never comes out of it (an eel, a pike), whatever noise is made at its door (OR-11660).
   Relation keepsWater(group).
   Relation comesOut(temperament). Initially Assert comesOut(temper_savage). Initially Assert comesOut(temper_territorial).
-  Action rouse(actor: group, lurker: group, whence: place, way: passage, site: place) "Rouse the band in {whence}" {
+  Action rouse(actor: group, lurker: group, whence: place, way: passage, site: place) "Draw out what is in {whence}" {
     Requires able(actor) and company(actor) and at(actor, site) and companyHolds(actor, born_fieldmarshal)
       and temperament(lurker, ?t) and comesOut(?t) and able(lurker) and not routed(lurker) and not tolerates(lurker, actor)
       and not keepsWater(lurker)
