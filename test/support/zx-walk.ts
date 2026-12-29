@@ -87,12 +87,15 @@ export class ZxWalk {
   }
   // By the word, never a part of one: at Alistair's store, on a country drawn new, the walk had read itself arrived.
   static stair(place: string): boolean { return /\bstair/i.test(place); }
-  // The row the walk to the stair takes here (toTheStair), the place's tried rows kept in tried.
+  // The row the walk to the stair takes here (toTheStair), the place's tried rows kept in tried. What holds the way is
+  // fought where the page puts that first: the village's way down goes by the beast in the bone-house (DR-510), and the
+  // walk had gone up and down its steps to the end.
   static pick<R extends Pick<ZxWalkRow, 'text' | 'gold'>>(rows: R[], place: string, template: string | null,
     tried: Set<string>): R {
     const fresh = (r: R) => !tried.has(`${place}|${r.text}`);
     const pick = ZxWalk.ways.map(w => rows.find(r => w.test(r.text) && fresh(r))).find(Boolean)
       ?? rows.find(r => r.gold && fresh(r))
+      ?? rows.slice(0, 1).find(r => /^Attack\b/.test(r.text))
       ?? rows.find(r => template === 'talk' && /leave/i.test(r.text))
       ?? rows.find(r => ZxWalk.way(r.text) && /market|road into|green|square/i.test(r.text) && fresh(r))
       ?? rows.find(r => ZxWalk.way(r.text) && fresh(r))

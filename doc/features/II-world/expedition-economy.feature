@@ -542,6 +542,19 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
       foe holds the slab before the vault
     When: M22-beta, World
 
+  @OR-13400 @P2 @defect
+  Scenario: The bone-house shows that its beast was beaten, and is another room again once the priest has heard
+    Wanted: Gone down into a second time, the bone-house read as it did before the badger there was killed, and nobody in
+      the village said a word of it: the wanderer's second trip was the first over again (the repetition census)
+    Spec: test/small/village-crypt.test.ts
+    In: the crypt under the village's church
+    Test: is another room once its beast is beaten, and another once the priest has heard and put it straight
+    Status: closed (28 December, village-6): each of the eight beasts leaves the bone-house showing that it was beaten;
+      whoever keeps the church hears it is dead when the company comes up, gives thanks, and puts the skulls back, so
+      that a second trip reads as another. The repetition census no longer counts a look into the first room below, with
+      no fight and nothing gained, as a trip
+    When: M22-beta, World
+
   @OR-13291 @P1 @requirement
   Scenario: Each basic calling is for hire in the village as three people, who keep hours
     Wanted: Warriors, clerics, thieves and mages, three of each with their own reasons, three or four of them about at any

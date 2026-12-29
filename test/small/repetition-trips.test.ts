@@ -32,9 +32,17 @@ describe('a trip below', () => {
 describe('a trip', () => {
   it('is from the town and back: come up into the woods and down again, the company is on the same one', () => {
     const wood = (home: boolean) => RepetitionCensus.trips([...first.slice(0, 3), { ...turn(3, 'clearing', { below: false }), home },
-      turn(4, 'mouth', { shown: ['seen:mouth_scene'] }), { ...turn(5, 'green', { below: false }), home: true }]);
+      turn(4, 'mouth', { shown: ['seen:mouth_scene'] }), turn(5, 'passage'), { ...turn(6, 'green', { below: false }), home: true }]);
     expect([wood(false), wood(true)].map(t => t.map(x => x.rooms))).toEqual([[['mouth', 'passage', 'chamber']],
-      [['mouth', 'passage', 'chamber'], ['mouth']]]);
+      [['mouth', 'passage', 'chamber'], ['mouth', 'passage']]]);
+  });
+  it('is more than a look in at the first room and out again, unless something was fought there or gained', () => {
+    const look = (o: { fight?: boolean; items?: number }) => RepetitionCensus.trips([...first,
+      { ...turn(4, 'mouth', { shown: ['seen:mouth_scene', 'band:bats'], fight: !!o.fight }), items: o.items ?? 0 },
+      turn(5, 'green', { below: false })]).map(x => x.rooms);
+    const whole = ['mouth', 'passage', 'chamber'];
+    expect([look({}), look({ fight: true }), look({ items: 1 })])
+      .toEqual([[whole], [whole, ['mouth']], [whole, ['mouth']]]);
   });
 });
 describe('a trip the walk ends in', () => {
