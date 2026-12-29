@@ -459,8 +459,34 @@ Feature: Narration
       its sluice and the Wardens' warning are simulated already, and nobody above ground is told to care. The valley's
       water seen to be wrong in the first minutes, asked for by somebody once the crypt is quiet, named by the aim, its
       price said at the last gate, and known at the well; then the other kinds of deep place, each by lines of its own
-      file
-    Status: open (29 Dec)
+      file. The waterworks is done (OR-13507). A wrong for each of the others, seen on the green as plainly as a dry
+      well: the barrow, every headstone in the churchyard has turned in a night to face the mound, whose king was robbed;
+      the Delvers' mine, a crack goes across the green and is wider each morning, over a gallery that something is still
+      digging; the Stone-Singers' halls, the church bell is rung and makes no sound, and no dog barks; the mint, every
+      coin in the village has gone smooth on both sides, and the trader weighs them. Each errand is to go
+      by the greatest sight of its place, as the key's goes by the ledge over the hall
+    Status: open (29 Dec): the waterworks' tales are told again (cold/tales/2026-12-29-dry-well.md)
+    When: M22-beta, Game
+
+  @OR-13507 @P2 @requirement
+  Scenario: The cisterns under a village have dried its well, and what is done below is known at home
+    Wanted: The first tale's five steps for the waterworks: the wrong seen above ground, asked for by one person once the
+      crypt is quiet, named by the aim, its price said before it is paid, and home changed by it | the owner, 29 December
+      (asks/2026-12-29-the-tale-told-after.md, DR-545)
+    Spec: test/village-wronged.test.ts
+    In: the wrong under the village
+    Test: is seen on the green, and somebody there says since when
+    Test: is asked for once, by whoever keeps the church, when the crypt is quiet, and no sooner
+    Test: is the aim of whoever is asked: the thing, the works, and the well
+    Test: is met from below by whoever goes straight on through the vault, and leads to the same thing
+    Test: is turned back by the key and nothing else, which also opens the way up
+    Test: is warned of at the last gate in plain letters, before the plate can be pulled, and once
+    Test: comes home to the well as the two gates were left
+    Test: says at the sluice what turning it down the race again would cost
+    Status: closed (29 Dec, deep-wrong-1229): under a village the master sluice stands locked open, by a party that went
+      down at harvest and did not come up. The well is what the sluice and the last gate make it: dry, full, full of
+      something that looks up, or good water. The words are the `wrong` of the waterworks' own file, and the events
+      data/generation/deep/wrong.kyrt's (DeepWrong), which another deep place's file can fill
     When: M22-beta, Game
 
   @OR-13494 @P3 @requirement

@@ -71,6 +71,7 @@ export interface DeepGroup {
 }
 import type { Alteration } from './deep-history';
 import type { Parley } from './deep-parley';
+import type { Wrong } from './deep-wrong';
 
 export interface Valuable { id: string; name: string; worth: number; weight: number; text: string }
 // The words a purpose gives its working parts (DeepMechanisms): a way between levels that its gear must be freed to
@@ -90,7 +91,9 @@ export interface MechanismWords {
     shut: string; chain: string; slack: string; engaged: string; engage: string; drained: string; running: string;
     idle: string; dry: string; heard: string;
     // The water running out of the site at its mouth and outside, and once it is turned down the race instead.
-    flowing?: string; diverted?: string };
+    flowing?: string; diverted?: string;
+    // Open before the company came, and swung back only by the thing its wrong wants (DeepWrong).
+    begun?: 'open' };
   // The delver's ways down, one for each level below the first (DeepShortcuts).
   shortcuts?: DeepShortcut[];
   // Something in a room that fire takes (OR-1100): what it is, as it lies and once burnt, and what is seen as it
@@ -207,6 +210,8 @@ export interface DeepPurpose {
   // life's reason says of it: its prize (short, the word, where it lies), the shrine-keeper's reading of the brothers'
   // copies, and what pays a debt.
   woods?: DeepWoods;
+  // The wrong it does to a village over it, and how that is mended (DeepWrong).
+  wrong?: Wrong;
 }
 export interface DeepWoods { mound: string; top: string; mouth: string; topscene: string; topsign: string;
   topknown: string; slip: string; story: string; short: string; word: string; sought: string; shrine: string;

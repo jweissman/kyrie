@@ -1,0 +1,54 @@
+# wrong: what a deep place under a village does to the village, asked for by one person and mended by the company.
+// A Kyr template (see src/world/kyr-template.ts), written by src/world/deep/deep-wrong.ts for a deep place whose own file
+// has a `wrong` (data/generation/deep/waterworks.json is the first; OR-13493, DR-545). Every word is that file's. {t} is the
+// village and {w} the deep place; {works} the thing down there that does it, and {amiss} the state it does it in; {seal} the
+// makers' seal over what keeps the bottom; {spring} the room of the works, {place} the room the thing wanted lies in, {heart}
+// the keeper's room and {last} the furthest one down.
+// It is a fact and no tale: the village is wronged while the works stand as they were left, and is so again whenever the
+// company puts them back so. What keeps the bottom is loose while the seal is broken and it is not dead.
+--- wrong
+  Query {t}_wronged() means state({works}, {amiss}).
+  Query {w}_loose() means state({seal}, broken) and not dead({w}_keeper).
+  // Seen on the green, as the company left things below.
+  Observe {t}_well_right at {t}_green as fixture when not dark() and not {t}_wronged() and state({seal}, standing) and not dead({w}_keeper) {!wellright} teaches {w}_mended.
+  Observe {t}_well_ill at {t}_green as fixture when not dark() and not {t}_wronged() and {w}_loose() {!wellill} teaches {w}_mended.
+  Observe {t}_well_healed at {t}_green as fixture when not dark() and not {t}_wronged() and dead({w}_keeper) {!wellhealed} teaches {w}_mended.
+  // Asked for once, by whoever keeps the church, in the thanks for its crypt; and never before.
+  Relation {t}_asked().
+  Rule {t}_crypt_asks when at(party, {t}_shrine) and dead({t}_crypt_foe) and alert({t}_priest) and at({t}_priest, {t}_shrine) and not hostile({t}_priest, party) and not knows(party, {t}_crypt_quiet) and {t}_wronged() says {!asked} teaches {t}_crypt_quiet { Assert {t}_asked(). Assert toldBy(party, {t}_priest, {t}_crypt_quiet). }
+  // The thing wanted, which is not for sale.
+  Kind {w}_wanted_kind {!thing} is gear worth 0 weighing 1 described {!thingtext}.
+  Item {w}_wanted {!thing} is {w}_wanted_kind at {place}.
+  Initially Assert keepsake({w}_wanted).
+  Observe {w}_wanted_seen at {place} as fixture when at({w}_wanted, {place}) {!thingseen}.
+  // What is behind the seal, said in plain letters to whoever comes to it, before it is broken.
+  Rule {w}_warned when at(party, {sealed}) and state({seal}, standing) and not benighted(party) once says {!warned} { }
+  // The aims, one after another: back to the church with the crypt quiet; or, for a company gone straight on through the
+  // vault's wall, to the works; then the thing, the works, and home; and after that, what is still wrong at the bottom.
+  Objective {t}_crypt_tell after {t}_crypt_sell when {t}_wronged() and been(party, {t}_crypt_vault) and dead({t}_crypt_foe) and not {t}_crypt_silver() and able({t}_priest) and not hostile({t}_priest, party) and not been(party, {w}) and not knows(party, {t}_crypt_quiet) until knows(party, {t}_crypt_quiet) toward {t}_priest by {t}_shrine {!aimtell}.
+  Objective {w}_cause when {t}_wronged() and been(party, {w}) and not {t}_asked() and not been(party, {spring}) until been(party, {spring}) toward {spring} {!aimcause}.
+  Query {w}_unmended() means {t}_wronged() and not knows(party, {w}_mended) and ({t}_asked() or been(party, {spring})).
+  Objective {w}_thing after {w}_cause when {w}_unmended() and not carries(party, {w}_wanted) until carries(party, {w}_wanted) toward {place} {!aimthing}.
+  Objective {w}_mend after {w}_thing when {t}_wronged() and carries(party, {w}_wanted) and (not knows(party, {w}_mended) or been(party, {heart})) until not {t}_wronged() toward {spring} {!aimmend}.
+  Objective {w}_homeward after {w}_mend when not {t}_wronged() and not knows(party, {w}_mended) until knows(party, {w}_mended) toward {t}_green {!aimhome}.
+  Objective {w}_under after {w}_homeward when knows(party, {w}_mended) and not been(party, {heart}) and not dead({w}_keeper) until been(party, {heart}) toward {heart} {!aimunder}.
+  Objective {w}_beyond after {w}_under when been(party, {heart}) and not been(party, {last}) until been(party, {last}) toward {last} {!aimbeyond}.
+  // Home: seen on the green, and said once of each way it was left by whoever was the worse for it, from {their} own door.
+  Entity {w}_mended: fact {!mended}.
+  Query {w}_answered() means at(party, {t}_green) and alert({t}_innkeeper) and at({t}_innkeeper, {t}_taproom) and not hostile({t}_innkeeper, party).
+  Rule {w}_come_home when at(party, {t}_green) and not {t}_wronged() and knows(party, {w}_mended) once { Increase standingWith({t}_priest, party) by 1. Increase standingWith({t}_innkeeper, party) by 1. }
+  Rule {w}_said_right when {w}_answered() and not {t}_wronged() and state({seal}, standing) and not dead({w}_keeper) once says {!homeright} teaches {w}_mended { }
+  Rule {w}_said_ill when {w}_answered() and not {t}_wronged() and {w}_loose() once says {!homeill} teaches {w}_mended { }
+  Rule {w}_said_healed when {w}_answered() and not {t}_wronged() and dead({w}_keeper) once says {!homehealed} teaches {w}_mended { }
+  Rule {w}_said_amiss when {w}_answered() and {t}_wronged() and knows(party, {w}_mended) once says {!homeamiss} { Decrease standingWith({t}_innkeeper, party) by 1. }
+--- back
+  // The thing wanted opens the way home with it, whatever way the company came down to it: a great pipe had let a company
+  // down that had nothing to climb by, and it could not come up again.
+  Passage {w}_back {!back} is door between {upper} and {lower} taking 3 minutes needing {w}_wanted_kind.
+--- seen
+  // The first thing seen of the village, before the green's own scene.
+  Observe {t}_well_amiss at {t}_green as fixture when not dark() and {t}_wronged() {!wellamiss}.
+--- calls
+  // Said on the green by whoever is for hire there to one who comes alone, in place of the village's own call
+  // (village.kyrt), and written beside it (VillageFolk).
+  Rule {t}_calls_wronged near ?h when {t}_stands(?h, {t}_green) and at(?h, {t}_green) and at(party, {t}_green) and willing(?h, party) and not severalOf(party) and {t}_wronged() once says {!since} { }

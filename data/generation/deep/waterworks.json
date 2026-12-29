@@ -293,7 +293,7 @@
   },
   "after": {
     "warlords": [
-      { "role": "mouth", "scene": "The warlords who came after the Water-Wardens made a stronghold of the doorway: a wall of rough stone built up across half of it, with a slit to shoot from, and the stream let out through a grating." },
+      { "role": "mouth", "scene": "The warlords who came after the Water-Wardens made a stronghold of the doorway: a wall of rough stone built up across half of it, with a slit to shoot from, and a grating at the foot of it for the stream." },
       { "role": "gate_hall", "document": { "name": "the words cut over the great pipe", "shut": "Over the mouth of the great pipe the warlords have cut words in the kingdom's letters, not the old script.", "label": "Read the words over the great pipe", "text": "THE SPRINGS OF THIS VALLEY ARE THE LORD OF {kingdomup}'S. WHOSO TURNS A GATE WITHOUT HIS LEAVE HANGS." } }
     ],
     "abbots": [
@@ -318,7 +318,7 @@
         "hidden": { "found": "At the end of the rope at the landing, drawn up out of the dark, a strongbox an heir's man sank in the war of the heirs.", "valuable": { "id": "heirs_strongbox", "name": "an heir's strongbox", "worth": 60, "weight": 3, "text": "An iron box with a broken seal, full of the coin of a kingdom that no longer exists." } } }
     ],
     "raiders": [
-      { "role": "mouth", "scene": "Raiders from over the sea came for the Wardens' silver one summer and found the doorway: there is a raiders' mark hacked in the lintel, and the stream runs over a broken oar." }
+      { "role": "mouth", "scene": "Raiders from over the sea came for the Wardens' silver one summer and found the doorway: there is a raiders' mark hacked in the lintel, and a broken oar lies in the channel." }
     ]
   },
   "rest": ["wardens_hall"],
@@ -359,7 +359,6 @@
     "chestopen": "The stone box stands open.",
     "frieze": "the water-carving",
     "friezeseen": "The course of the water through the year is cut into the wall. Its rising is marked with {first}. The full is marked with {second}. Its fall is marked with {third}.",
-    "known": "The water-carving in the galleries gives the year's water in order: {first}, then {second}, then {third}.",
     "press": "Turn the disc of {part}",
     "held": "The disc turns and stays turned.",
     "wrong": "The disc turns, and all three spin back with a grinding the colonnade carries a long way.",
@@ -375,7 +374,7 @@
   },
   "woods": {
     "story": "What lies in the still water",
-    "mound": "Under the beeches a stream comes out of the hillside among great mossy stones, fallen long ago. They were put up by {old}, who lived here before the town.",
+    "mound": "Under the beeches a stream-bed comes out of the hillside among great mossy stones, fallen long ago. They were put up by {old}, who lived here before the town.",
     "top": "the overflow culvert",
     "mouth": "the mouth of the culvert",
     "topscene": "Water comes out of a square culvert in the bank and runs away under the alders. Inside, it is dark, and the water is shallow over cut stone.",
@@ -388,7 +387,74 @@
     "shrine": "‘The makers kept an oath on a tablet,’ she says. ‘Against what reads back from the water below.’",
     "owed": "the old cisterns: what the Wardens left below would pay it"
   },
-  "coast": {"plan": {"wooded": "the drowned cisterns in the headland"}, "wooded": "The stair ends at a square doorway in the rock, older than the headland above it, with {oldup} cut in the lintel.", "woods": {"mound": "On the headland a spring comes out of the turf and runs off among great grey stones, put up by {old}, who lived here before the town, and fallen since.", "topscene": "Water comes out of a square culvert in the cliff and falls away to the rocks. Inside, it is dark, and the water is shallow over cut stone.", "topsign": "A square culvert lets water out of the cliff-face, down to the rocks. It is cut stone, and older than the town.", "topknown": "Under the cliff a square culvert lets the old cisterns' overflow out. A body could go in by it."}},
-  "marsh": {"plan": {"wooded": "the drowned cisterns under the fen"}, "wooded": "The stair ends at a square doorway in the rock, older than the island above it, with {oldup} cut in the lintel.", "woods": {"mound": "On the island a spring comes up out of the turf. It runs off among great grey stones, put up by {old}, who lived here before the town, and fallen since.", "topscene": "Water comes out of a square culvert in the island's bank and spreads into the reeds. Inside, it is dark, and the water is shallow over cut stone.", "topsign": "A square culvert lets water out of the island's bank, into the reeds. It is cut stone, and older than the town.", "topknown": "In the island's bank a square culvert lets the old cisterns' overflow out. A body could go in by it."}},
-  "mountain": {"plan": {"wooded": "the old cisterns under the fell"}, "wooded": "The stair ends at a square doorway in the rock, older than the fell above it, with {oldup} cut in the lintel.", "woods": {"mound": "On the shoulder of the fell a spring comes up out of the turf. It runs off among great grey stones, put up by {old}, who lived here before the town, and fallen since.", "topscene": "Water comes out of a square culvert in the fellside and runs away down the scree. Inside, it is dark, and the water is shallow over cut stone.", "topsign": "A square culvert lets water out of the fellside, onto the scree. It is cut stone, and older than the village.", "topknown": "In the fellside a square culvert lets the old cisterns' overflow out. A body could go in by it."}}
+  "wrong": {
+    "over": {
+      "roles": {
+        "deep_gate": {
+          "scenes": [
+            "The gallery ends at a gate of two limestone posts and a lintel cut with the Wardens' mark."
+          ]
+        }
+      },
+      "camp": {
+        "journal": [
+          "A notebook, swollen with damp. 'We have turned the springs down the old race. That will empty the deep cistern. {town} can do without its well for a day. The wheel by the stair is green with verdigris. A bar would start it, Ebbe says, or there is the great pipe, feet first.'",
+          "A notebook, the last pages written small. 'Once we had pinned the rods to the great wheel, the deep cistern began to go down. Its gate is sealed, and none of us liked the words round it. Ebbe has found a well with rungs that goes round behind. I have left the master key on the sill, for going home.'",
+          "A notebook, the last page hardly legible. 'There is an archive past the drowned hall, and steps down the wall to a shore. Brann went down the steps. The water did not move when he went in. I am going up to pull the pin out of the rods, and let the cistern fill again.'",
+          "A notebook with one line in it, written by someone lying down: 'it is reading me'."
+        ]
+      },
+      "mechanisms": {
+        "drowned": {
+          "begun": "open",
+          "flowing": "Cold clear water runs out from under the sill and away to {town}.",
+          "diverted": "The channel under the sill is dry. Somewhere inside, a great deal of water is going down.",
+          "gateShut": "The master sluice-gate stands across the race, and the springs run out by the old channel to {town}.",
+          "gateOpen": "The master sluice-gate is locked across the old channel. The springs go roaring past it down the race, into the dark. Its keyhole is as wide as a hand.",
+          "open": "Turn the springs down the race again, and dry the well at {town}",
+          "shut": "Turn the master key, and send the springs home to {town}"
+        }
+      }
+    },
+    "works": {
+      "role": "race_head",
+      "thing": "gate",
+      "amiss": "open"
+    },
+    "thing": {
+      "role": "deep_gate",
+      "name": "the Wardens' master key",
+      "text": "A bronze key as long as your forearm, with a breaking wave for its handle.",
+      "seen": "A bronze key as long as a forearm lies on the sill."
+    },
+    "back": "the small door in the bronze gate",
+    "warned": "Somebody has written across the bronze plate in chalk, in plain letters. 'Brann went in to it. Now it looks up out of every bucket. Leave this shut. Edda.'",
+    "well": {
+      "amiss": "The well at {town} is dry. The bucket lies in cracked mud at the bottom.",
+      "right": "The well is full. A pebble dropped in it makes no ripple.",
+      "ill": "The well is full. Something looks up out of it before you look down.",
+      "healed": "The well is full. A pebble dropped in it sends its ripples out to the stones."
+    },
+    "since": "'By yourself?' says {?h}. 'The well has been dry since harvest.'",
+    "asked": "{priest} listens at the trapdoor to the quiet. 'Thank you. Three went on through that wall at harvest. They locked our springs away from the well. {healer} is boiling ditch-water for the sick. Find the Wardens' master key down there, and turn the springs home.'",
+    "mended": "The springs run home to the well at {town}.",
+    "home": {
+      "amiss": "'The well has stopped again,' says {healer} from {their} door. 'I am back to the ditch.'",
+      "right": "'I have poured away the ditch-water,' says {healer} from {their} door. 'But that well does not ripple. I have thrown half the lane into it.'",
+      "ill": "'I went to draw for the sick,' says {healer} from {their} door. 'It was looking at me before I had the bucket down.'",
+      "healed": "'Every one of my sick is up and walking,' says {healer} from {their} door. 'That is good water.'"
+    },
+    "aims": {
+      "tell": "Tell {priest} that the crypt is quiet.",
+      "cause": "Find where the springs in {site} are going.",
+      "thing": "Find the Wardens' master key, to give {town} its water back.",
+      "mend": "Turn the springs home to {town}, at the master sluice.",
+      "home": "See whether there is water in the well at {town}.",
+      "under": "Find the still water under the well at {town}.",
+      "beyond": "Find the bottom of {site}."
+    }
+  },
+  "coast": {"plan": {"wooded": "the drowned cisterns in the headland"}, "wooded": "The stair ends at a square doorway in the rock, older than the headland above it, with {oldup} cut in the lintel.", "woods": {"mound": "On the headland a stream-bed comes out of the turf among great grey stones, put up by {old}, who lived here before the town, and fallen since.", "topscene": "Water comes out of a square culvert in the cliff and falls away to the rocks. Inside, it is dark, and the water is shallow over cut stone.", "topsign": "A square culvert lets water out of the cliff-face, down to the rocks. It is cut stone, and older than the town.", "topknown": "Under the cliff a square culvert lets the old cisterns' overflow out. A body could go in by it."}},
+  "marsh": {"plan": {"wooded": "the drowned cisterns under the fen"}, "wooded": "The stair ends at a square doorway in the rock, older than the island above it, with {oldup} cut in the lintel.", "woods": {"mound": "On the island a stream-bed comes out of the turf among great grey stones, put up by {old}, who lived here before the town, and fallen since.", "topscene": "Water comes out of a square culvert in the island's bank and spreads into the reeds. Inside, it is dark, and the water is shallow over cut stone.", "topsign": "A square culvert lets water out of the island's bank, into the reeds. It is cut stone, and older than the town.", "topknown": "In the island's bank a square culvert lets the old cisterns' overflow out. A body could go in by it."}},
+  "mountain": {"plan": {"wooded": "the old cisterns under the fell"}, "wooded": "The stair ends at a square doorway in the rock, older than the fell above it, with {oldup} cut in the lintel.", "woods": {"mound": "On the shoulder of the fell a stream-bed comes out of the turf among great grey stones, put up by {old}, who lived here before the town, and fallen since.", "topscene": "Water comes out of a square culvert in the fellside and runs away down the scree. Inside, it is dark, and the water is shallow over cut stone.", "topsign": "A square culvert lets water out of the fellside, onto the scree. It is cut stone, and older than the village.", "topknown": "In the fellside a square culvert lets the old cisterns' overflow out. A body could go in by it."}}
 }

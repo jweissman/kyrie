@@ -15,11 +15,12 @@
 // below, or, talked out of it, a quiet life at the Company's house in {town} ({house}). {t} is the town's id.
 :: now "Ask {name} what {he} means to do now"
 :: along "Ask {name} whether {he} would come down with you"
---- left
+--- onward unless wronged
   // Whoever stands on the stair has somewhere to go, by whatever road they came to it (OR-11099: the aim to go to the
   // stones ended here, and a life went down with none): the far side of the first level, then the bottom.
   Objective {w}_down when been(party, {w}) and not been(party, {first}) toward {first} "Find the way through the first level of {site}.".
   Objective {w}_bottom when been(party, {first}) and not been(party, {last}) toward {last} "Find the bottom of {site}.".
+--- left
   // An earlier party's cache on the ledge, under a slab: a lantern with oil in it, food, a rope.
   Discovery {w}_ledge_cache "Under a loose slab at the back of the ledge, an earlier party's cache." {
     Found by searching {w} "A slab rocks under your hand. Under it lies a bundle in oilcloth, left by a party that meant to come back.".

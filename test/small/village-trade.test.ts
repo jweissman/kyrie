@@ -24,7 +24,7 @@ class Drawn {
     return this.text.split('\n').filter(l => l.includes(`Person ${id} `) || l.includes(`purse(${id})`)).join('\n');
   }
   static sections(...groups: string[]): string {
-    const values = { t: this.t, town: 'Hythe', heart: 'the green', w: 'below', site: 'the deep', old: 'nobody', big: 'Saltby' };
+    const values = { t: this.t, town: 'Hythe', heart: 'the green', w: 'below', site: 'the deep', old: 'nobody', big: 'Saltby', unwronged: '' };
     return Village.template.sections.filter(x => groups.includes(x.group))
       .flatMap(x => KyrTemplates.fill(x.lines, values)).join('\n');
   }

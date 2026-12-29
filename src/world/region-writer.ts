@@ -19,6 +19,7 @@ import { RegionShut } from './region-shut';
 import { RegionUndertown } from './region-undertown';
 import { ReferenceSettlement } from './reference-settlement';
 import { Village } from './village';
+import { DeepWrong } from './deep/deep-wrong';
 import { FirstAims } from './first-aims';
 import { RegionOutskirts } from './region-outskirts';
 import { RegionPractitioners } from './region-practitioners';
@@ -458,7 +459,7 @@ export class RegionWriter {
         `${s.id}_country_told`,
         // The deep place under the reference game's woods, for a life's reason to lead to (ReferenceOrigins).
         // And each place of the village and its crypt, for whoever is told of somebody there (TownHires.other).
-        ...ReferenceSettlement.is(region, s) ? [...Village.exported(s), `${s.id}_ud`, `${s.id}_ud_named`,
+        ...ReferenceSettlement.is(region, s) ? [...Village.exported(s), ...DeepWrong.exported(region, s), `${s.id}_ud`, `${s.id}_ud_named`,
           `${s.id}_wood_stones`, `${s.id}_wood_stones_known`, `${s.id}_wood_door`, `${s.id}_ud_story`, `${s.id}_ud_bane`,
           // Whether a life has come to ask of the wild (woods.kyrt's `sent`), said by its reason.
           `${s.id}_wood_sent`,

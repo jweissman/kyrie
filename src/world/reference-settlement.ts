@@ -24,6 +24,7 @@ import { ColdHouses } from './cold-houses';
 import { TownStanding } from './town-standing';
 import { Surveyors } from './surveyors';
 import { Village } from './village';
+import { DeepWrong } from './deep/deep-wrong';
 import { Held } from './held';
 import { SettlementArchetypes, type SettlementArchetype } from './settlement-archetypes';
 import uneasy from '../../data/generation/town/uneasy.kyrt' with { type: 'text' };
@@ -170,6 +171,7 @@ export class ReferenceSettlement {
       ...Village.lines(region, s),
       // Someone at the fire who would come along: the country's own traveller, at Trader 2's.
       ...RegionRecruits.traveller(s, i, region, `${t}_taproom`),
+      ...DeepWrong.seen(region, s),
       SettlementWriter.observe(`${t}_day`, `${t}_green`, { aspect: 'fixture', when: 'not dark()',
         text: [SettlementScenes.green(region, i, cult.name), this.archetype(region).words.green].filter(Boolean).join(' '), teaches: `${t}_why` }),
       SettlementWriter.observe(`${t}_night`, `${t}_green`, { aspect: 'fixture', when: 'dark()',

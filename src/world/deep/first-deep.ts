@@ -27,6 +27,8 @@ export class FirstDeep {
   static art(region: Region, taken?: string): string {
     return new Draw(`${this.key(region)}:${this.salts.art}`).pick(this.arts.filter(a => a !== taken));
   }
+  // The same, the country's own deep work read from its sites.
+  static of(region: Region): string { return this.art(region, region.sites.find(x => x.work?.deep)?.work?.art); }
   // The way up through the woods to its mouth (or out over the headland, for the coast's town: SettlementArchetypes).
   static approach(region: Region): string {
     const kind = SettlementArchetypes.of(region.terrain) ?? SettlementArchetypes.woods;

@@ -32,6 +32,7 @@ import { WoodsCounsel } from './deep/woods-counsel';
 import { RegionWeather } from './region-weather';
 import { TownTally } from './town-tally';
 import { FirstDeep } from './deep/first-deep';
+import { DeepWrong } from './deep/deep-wrong';
 import { SettlementArchetypes } from './settlement-archetypes';
 
 // What lies under the town the company begins in: an adventure a step from its door, with no journey to make first
@@ -192,7 +193,7 @@ export class RegionUndertown {
   // the world's seed (FirstDeep, OR-7353).
   static art(region: Region): string {
     const taken = region.sites.find(x => x.work?.deep)?.work?.art;
-    return ReferenceSettlement.of(region) ? FirstDeep.art(region, taken)
+    return ReferenceSettlement.of(region) ? FirstDeep.of(region)
       : ['bone', ...DeepPurposes.order].find(a => a !== taken)!;
   }
   // What the town is built over, as told beside it: the purpose in its archetype's words where the town is the
@@ -200,8 +201,9 @@ export class RegionUndertown {
   static purpose(region: Region): DeepPurpose | undefined {
     const purpose = DeepPurposes.of(this.art(region));
     // And under a country it was not written for, its first level holds the country's own (DeepCountries).
-    return purpose && ReferenceSettlement.of(region) ? DeepCountries.dress(SettlementArchetypes.dress(purpose,
-      ReferenceSettlement.archetype(region)), region.terrain) : purpose;
+    const village = ReferenceSettlement.of(region);
+    return purpose && village ? DeepWrong.dress(DeepCountries.dress(SettlementArchetypes.dress(purpose,
+      ReferenceSettlement.archetype(region)), region.terrain), village.name) : purpose;
   }
   // The makers of what the town is built over (or the woods beside it are), as the country's history has them.
   static makers(region: Region): NonNullable<Region['history']>['makers'][number] {
@@ -287,7 +289,8 @@ export class RegionUndertown {
       ...region.calendar ? { sky: RegionWeather.kinds(region, region.calendar) } : {} })
       : this.vaulted(s, { w, site: site.name }),
       // And the first way down to it, under the church of the village beside them (OR-13290).
-      ...wooded ? Village.crypt(region, s, { w, site: site.name }) : [],
+      ...wooded ? [...Village.crypt(region, s, { w, site: site.name }), ...DeepWrong.lines(s, { w, site: site.name,
+        purpose, layout: plan.layout, last: depths.last! })] : [],
       // The measures every deep site declares are the country's already when it has one of its own.
       ...deep, ...(wooded ? this.unwritten(region) : [])
         .flatMap(f => ModuleSource.discovery({ generator: 'region-undertown', construct: 'history' }, f)),
@@ -298,7 +301,7 @@ export class RegionUndertown {
       ...wooded ? WoodsCounsel.lines({ t, w, priest: `${t}_priest` }, plan, x => DeepSites.defenses(x))
         : [],
       ...this.below(region, s, { w, site: site.name, deep: { ...beside,
-        ...depths,
+        ...depths, ...wooded && purpose.wrong ? { wronged: 'yes' } : {},
         house: wooded ? `${t}_taproom` : SettlementWriter.standing(region, s, 'innkeeper') } }),
       ...this.tally(region, s, { site, plan, wooded })];
   }

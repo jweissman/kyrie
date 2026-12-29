@@ -78,13 +78,23 @@
   // Where the springs run out of the site while they are not turned down the race, and do not once they are.
   Observe {gate}_flowing_{at} at {at} when not state({gate}, open) "{flowing}".
   Observe {gate}_diverted_{at} at {at} when state({gate}, open) "{diverted}".
---- pumping
-  Thing {gate} "{gatething}" at {spring} {
-    State shut "{gateshut}".
-    State open "{gateopen}".
-    Change open "{open}" from shut to open.
-    Change shut "{shut}" from open to shut.
+--- sluice
+  Thing {gate} {!gatething} at {spring} {
+    State shut {!gateshut}.
+    State open {!gateopen}.
+    Change open {!open} from shut to open.
+    Change shut {!shut} from open to shut.
   }
+--- sluicewrong
+  // The same where it stood open before the company came, locked so by the last to touch it: swung back by the key that
+  // locked it ({key}), and open again by anybody (the wrong of what lies under a village: wrong.kyrt).
+  Thing {gate} {!gatething} at {spring} {
+    State open {!gateopen}.
+    State shut {!gateshut}.
+    Change open {!open} from shut to open.
+    Change shut {!shut} from open to shut needing {key}.
+  }
+--- pumping
   Thing {chain} "{chainthing}" at {pump} {
     State slack "{slack}".
     State engaged "{engaged}".

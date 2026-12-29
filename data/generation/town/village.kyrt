@@ -103,12 +103,12 @@
   // Whoever keeps the church hears that the beast is dead, and puts the bone-house straight behind the company: what it
   // did is seen by somebody, and the room it comes back through is another than it left.
   Entity {t}_crypt_quiet: fact "The bone-house under the church of {town} is quiet again.".
-  Rule {t}_crypt_thanked when at(party, {t}_shrine) and dead({t}_crypt_foe) and alert({t}_priest) and at({t}_priest, {t}_shrine) and not hostile({t}_priest, party) and not knows(party, {t}_crypt_quiet) says "{{t}_priest} listens at the trapdoor to the quiet. 'Thank you. I can put my dead back in their rows.'" teaches {t}_crypt_quiet { Assert toldBy(party, {t}_priest, {t}_crypt_quiet). }
+  Rule {t}_crypt_thanked when at(party, {t}_shrine) and dead({t}_crypt_foe) and alert({t}_priest) and at({t}_priest, {t}_shrine) and not hostile({t}_priest, party) and not knows(party, {t}_crypt_quiet){!unwronged} says "{{t}_priest} listens at the trapdoor to the quiet. 'Thank you. I can put my dead back in their rows.'" teaches {t}_crypt_quiet { Assert toldBy(party, {t}_priest, {t}_crypt_quiet). }
   Objective {t}_crypt_go when knows(party, {t}_crypt_told) and not been(party, {t}_crypt_vault) toward {t}_crypt_vault by {t}_crypt "Clear the crypt under the church of {town}.".
   Query {t}_crypt_silver() means carries(party, {t}_crypt_a) or carries(party, {t}_crypt_b) or carries(party, {t}_crypt_c) or carries(party, {t}_crypt_d).
   Query {t}_crypt_sold() means realized({t}_crypt_a) or realized({t}_crypt_b) or realized({t}_crypt_c) or realized({t}_crypt_d).
   Objective {t}_crypt_sell when been(party, {t}_crypt_vault) and {t}_crypt_silver() until {t}_crypt_sold() toward {t}_merchant by {t}_shop "Take the founder's things up to {{t}_merchant} at the gate, who buys such things.".
-  Objective {t}_crypt_on after {t}_crypt_sell when knows(party, {t}_crypt_through) and ({t}_crypt_sold() or not {t}_crypt_silver()) and not been(party, {w}) until been(party, {w}) toward {w} "Go through the broken wall of the founder's vault into {site}.".
+  Objective {t}_crypt_on after {t}_crypt_sell when knows(party, {t}_crypt_through) and ({t}_crypt_sold() or not {t}_crypt_silver()) and not been(party, {w}){!unwronged} until been(party, {w}) toward {w} "Go through the broken wall of the founder's vault into {site}.".
 // What the beast had of the church's, where it had any (its section's "lost"): seen once it is dead, there to be taken up,
 // and given back to whoever keeps the church. The page had told of a candle in the owl's nest, and a company in want of
 // a light had no way to take it (OR-12257).
@@ -426,6 +426,6 @@
 --- calls
   // Whoever is for hire on the green, which every way into the village crosses, speaks to one who comes by alone, once in
   // a life: a journey stops there, so that nobody goes by those who would come with them and down into the ground alone.
-  Rule {t}_calls near ?h when {t}_stands(?h, {t}_green) and at(?h, {t}_green) and at(party, {t}_green) and willing(?h, party) and not severalOf(party) once says "'By yourself?' says {?h}, and looks behind you." { }
+  Rule {t}_calls near ?h when {t}_stands(?h, {t}_green) and at(?h, {t}_green) and at(party, {t}_green) and willing(?h, party) and not severalOf(party){!unwronged} once says "'By yourself?' says {?h}, and looks behind you." { }
 --- full
   Rule {t}_who_full when companyFull(party) once { Assert toldMatter({t}_merchant, party). Assert toldMatter({t}_innkeeper, party). Assert toldMatter({t}_priest, party). }
