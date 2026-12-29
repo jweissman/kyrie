@@ -2,12 +2,12 @@ import { Tiny } from './tiny';
 import type { Frame } from '../../src/creation/protocol';
 import { MenuTree } from '../../src/frame/menu-tree';
 
-// The same find among the four and after More. Give the fragment the things lens
-// alone so the engine offers page turns, as it does without the folded lenses.
+// The same find among the four and after More, as many acts as two pages hold (Gathering). Give the fragment the
+// things lens alone so the engine offers page turns, as it does without the folded lenses.
 const hall = `
   Place hall "the hall" is room.
   Company party "You" of 1 at hall.
-  ${['elm', 'ash', 'beech', 'oak', 'pine', 'box'].map(n => `
+  ${['elm', 'ash', 'pine'].map(n => `
   Thing ${n} "the ${n} chest" at hall {
     State shut "The ${n} lid is shut.". State up "The lid stands open.".
     Change open_${n} "Lift the ${n} lid" from shut to up.

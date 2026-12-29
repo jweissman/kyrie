@@ -498,6 +498,9 @@ unchanged: would a player willingly make a fifth expedition?
   the 37th. The night fails if any of them comes later (DR-529).
 - **Two walks of the night that proved what others prove are gone,** some fourteen minutes of a runner, and specs can be
   run by name in one job of their own (OR-13306).
+- **A room under the ground is two pages at most.** Near half of them had been three to six. A chest or a pack is one row,
+  which asks what you take out of it or leave in it; a prize you can see is on the first page; and where there is more to
+  do than two pages hold, "More to do here…" names the rest (OR-13261).
 
 ## Next to land
 
