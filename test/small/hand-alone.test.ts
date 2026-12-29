@@ -21,7 +21,13 @@ class HandAlone {
   static files(kind: string): string[] {
     return [...new Glob(`**/*.${kind}`).scanSync('web/reader')].sort();
   }
-  static read(file: string): string { return readFileSync(`web/reader/${file}`, 'utf8'); }
+  // Each file read once, for the four kinds.
+  private static readonly kept = new Map<string, string>();
+  static read(file: string): string {
+    const text = this.kept.get(file) ?? readFileSync(`web/reader/${file}`, 'utf8');
+    this.kept.set(file, text);
+    return text;
+  }
   static *rules(css: string): Generator<{ selector: string; body: string }> {
     for (const m of css.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
       yield { selector: m[1]!.trim().replace(/\s+/g, ' '), body: m[2]! };
@@ -91,12 +97,12 @@ const named: Record<Kind, Record<string, string>> = {
 };
 
 describe('nothing shows only under a hand, or comes and goes by itself', () => {
-  const kinds = Object.keys(named) as Kind[];
+  const kinds = Object.keys(named) as Kind[], found = kinds.map(k => ({ k, all: HandAlone.found[k]() }));
   it('shows, hides and moves nothing under a hand alone, and has nothing blink or go, but what is named here with why', () => {
-    expect(kinds.flatMap(k => HandAlone.found[k]().filter(x => !(x in named[k])).map(x => `${k}: ${x}`))).toEqual([]);
+    expect(found.flatMap(({ k, all }) => all.filter(x => !(x in named[k])).map(x => `${k}: ${x}`))).toEqual([]);
   });
   it('keeps no name that no longer stands', () => {
-    expect(kinds.flatMap(k => Object.keys(named[k]).filter(x => !HandAlone.found[k]().includes(x)))).toEqual([]);
+    expect(found.flatMap(({ k, all }) => Object.keys(named[k]).filter(x => !all.includes(x)))).toEqual([]);
   });
   it('names no more of them than it did', () => {
     // Only ever lowered (29 December: 3 rules, 15 parts, 6 that go and 6 that tick, of 14, 19, 10 and 6).

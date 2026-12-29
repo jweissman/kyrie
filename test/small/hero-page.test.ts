@@ -11,13 +11,14 @@ import { CombatPresenter } from '../../src/presentation/combat-presenter';
 import { Fought } from '../../src/presentation/fought';
 import { PlaySession } from '../../src/session/play-session';
 import { Rehearsing } from '../support/rehearsing';
-import { Glanced } from '../support/glanced';
 import { Tiny } from '../support/tiny';
 import { KyrTemplates } from '../../src/world/kyr-template';
 import { RegionUndertown } from '../../src/world/region-undertown';
 import { HeroPage } from '../../src/frame/hero-page';
+import { MenuTree } from '../../src/frame/menu-tree';
 import { QuestionMenu } from '../../src/frame/question-menu';
-import { Heroes } from '../../src/presentation/hero-shown';
+import type { Frame } from '../../src/creation/protocol';
+import { Heroes, type HeroShown } from '../../src/presentation/hero-shown';
 import { CharacterSheets } from '../../src/presentation/character-sheet';
 import { HeroPage as Page } from '../../web/reader/hero-page';
 import { Typography } from '../../src/presentation/typography';
@@ -31,7 +32,8 @@ const yard = `
 let t: Tiny;
 beforeAll(async () => {
   t = await Tiny.start(yard, { horizon: [], party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior', level: 1,
-    backgroundId: 'soldier' }, { name: 'Odo', raceId: 'human', classId: 'mage', level: 2, backgroundId: 'scribe' }] });
+    backgroundId: 'soldier', role: 'provider' }, { name: 'Odo', raceId: 'human', classId: 'mage', level: 2,
+    backgroundId: 'scribe', role: 'persuader' }] });
 });
 describe('the hero page', () => {
   it('leads to the sheet they are changed on, to a rehearsal, and back, and to nothing else', () => {
@@ -53,7 +55,7 @@ describe('the hero page', () => {
     const named = (first: string) => HeroPage.of({ party: [first, 'Wenna Underhill'].map(name => ({ ...wenna!, id: name, name })) })!;
     expect(['Odo', 'Wenna Hale'].map(x => named(x).rail[0]!.label)).toEqual(['Wenna', 'Wenna Underhill']);
     // Among the menu's choices, for the keys; and a client with no such page opens the sheet, the company its rail.
-    const frame = Glanced.of(t.session).frame();
+    const frame = MenuTree.framed({ screen: t.screen, leaf: t.leaf } as unknown as Frame);
     expect(QuestionMenu.drawn(frame, 'hero', [], { member: odo!.id }).choices.map(c => c.id)).toEqual([...asked.rows, ...asked.rail].map(c => c.id));
     expect(QuestionMenu.drawn(frame, HeroPage.sheet('hero'), [], {}).page!.rail.map(c => c.id)).toEqual([wenna!.id, odo!.id]);
   });
@@ -163,11 +165,8 @@ describe('the hero page', () => {
     // A bar has its words for whoever hears the page, and a figure its own under it.
     expect([...hero.bars.map(b => b.said), ...hero.figures.map(f => f.is)].filter(x => !x.trim())).toEqual([]);
   });
-  it('says what they are at heart among what made them, and what that lets them do and where', async () => {
-    const shown = async (role: string) => HeroPage.of((await Tiny.start(yard.replace('of 2', 'of 1'), { horizon: [],
-      party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior', backgroundId: 'soldier',
-        role }] })).screen)!.hero;
-    const provider = await shown('provider'), persuader = await shown('persuader');
+  it('says what they are at heart among what made them, and what that lets them do and where', () => {
+    const [provider, persuader] = t.screen.party.map(m => HeroPage.of(t.screen, m.id)!.hero) as [HeroShown, HeroShown];
     expect([provider.made.at(-1), provider.can]).toEqual([{ id: 'heart', value: 'a provider at heart' },
       'You can find the company a day\'s food outside a town, once a day.']);
     // One whose role lets them do nothing yet (OR-11025) is still told by it.
