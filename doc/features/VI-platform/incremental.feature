@@ -2052,27 +2052,53 @@ Feature: Incremental computation
     Test: tells the changes that make one world another, in the order the whole lists give them
     Test: tells them of one thing moved without going through where every other is
     Sources: OR-13570; turn-time-1229, 29 Dec
+    Note: the gain of OR-13570 to OR-13575 together is not proven. On CI, one run each side on runners of one speed and
+      with other landings between, the still turn's median read 81 then 72 ms and its p95 177 then 187; but a nightly
+      without them had read 73, and five rounds in turn on a busy machine showed none. By the profile they are about a
+      twentieth of a still turn, under what the readings wander by. What is held is the work: this spec holds that a
+      command's receipt goes through no whole list where one thing moved
 
   Scenario: An act tells what others were seen to do from what it added to the log
     Spec: test/small/npc-told.test.ts
     In: what others are seen to do
     Test: is told in the words of the act: the raiding party closes to attack, not "Fall on You"
     Sources: OR-13571; turn-time-1229, 29 Dec
+    Note: held: the whole log is told over at no act's telling (the gain unproven: OR-13570's note)
 
   Scenario: What an aim promises, and who names a thing, are read once of all the acts there are
     Spec: test/small/asked-of-less.test.ts
     In: what an act and its page ask
     Test: reads what an aim promises, and who names a thing, once of all the acts there are
     Sources: OR-13572, OR-13573; turn-time-1229, 29 Dec
+    Note: held: the acts are read once for each, however often asked (the gain unproven: OR-13570's note)
 
   Scenario: No aim is tried for a question that changes nothing
     Spec: test/small/asked-of-less.test.ts
     In: what an act and its page ask
     Test: tries no aim for a question that changes nothing, and for another only as far as the aim it gives
     Sources: OR-13574; turn-time-1229, 29 Dec
+    Note: held: how many aims are tried (the gain unproven: OR-13570's note)
 
   Scenario: Creatures not written to since a copy was taken are not gone through to say so
     Spec: test/small/asked-of-less.test.ts
     In: what an act and its page ask
     Test: goes through no creature written to when none was since the copy was taken
     Sources: OR-13575; turn-time-1229, 29 Dec
+    Note: held: no version is looked up (the gain unproven: OR-13570's note)
+
+  @OR-13576 @P3 @requirement
+  Scenario: The act a page leads with is done ahead, and kept for the press
+    Wanted: While the player reads, each row that the page leads with (four at most) carried out, its page read, and all
+      of it undone; and where one of them is pressed with the campaign as it was, what was done is taken up and not
+      done again. Dropped at any change of the campaign; no fight, and no journey | split from OR-7850's turn, 29
+      December (turn-time-1229)
+    Status: open (29 Dec), put off by the lead: the still turn, 72 ms on CI against a target of 30, is under what a hand
+      notices at a desk; the background's work doubles on a phone's battery; and a second path through a command is a
+      lasting risk
+    Evidence: on the golden walk, on a busy machine, the page after an act takes 127 ms the first time and 7 once the act
+      is undone and put back; with only the log's last entry another, 78, so that the whole command must be foreseen,
+      its telling too. Of 54 still turns some 33 take a row that the page already leads with, so that the median could
+      come under 30 and the p95 could not: reckoned, not built. An act tried ahead and thrown away saves nothing
+    How: PlaySession.mark and retract take a command back whole; what is wanting is to put it back. The quality walk
+      does the same between its turns as the page would, or the gate does not see it
+    When: M22-gamma, Instruments
