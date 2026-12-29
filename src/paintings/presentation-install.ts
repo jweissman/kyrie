@@ -1,5 +1,6 @@
 import scenery from '../../data/paintings/scenery.json';
 import { PresentationResources, type SceneryTable } from '../ports/presentation-resources';
+import { Circuit } from './circuit';
 import { CompanyPortraits } from './company-portraits';
 import { CreaturePortraits } from './creature-portraits';
 import { ItemPlates } from './item-plates';
@@ -14,7 +15,8 @@ export class PresentationInstall {
     PresentationResources.provide({
       likeness: { ids: PresentationInstall.ids, src: PresentationInstall.src, portrait: PresentationInstall.portrait },
       companyPortraits: { said: PresentationInstall.said, member: PresentationInstall.member,
-        stranger: PresentationInstall.stranger, faces: PresentationInstall.faces },
+        stranger: PresentationInstall.stranger, faces: PresentationInstall.faces,
+        circuit: PresentationInstall.circuit },
       creaturePortraits: { face: PresentationInstall.face, of: PresentationInstall.creature },
       sittings: { painted: PresentationInstall.painted, of: PresentationInstall.sitting,
         band: PresentationInstall.band, ready: PresentationInstall.cast,
@@ -31,6 +33,7 @@ export class PresentationInstall {
   static member(...args: Parameters<typeof CompanyPortraits.member>) { return CompanyPortraits.member(...args); }
   static stranger(...args: Parameters<typeof CompanyPortraits.stranger>) { return CompanyPortraits.stranger(...args); }
   static faces(...args: Parameters<typeof CompanyPortraits.faces>) { return CompanyPortraits.faces(...args); }
+  static circuit(key: string) { return Circuit.drawn(key).map(id => CompanyPortraits.sat(id)); }
   static face(...args: Parameters<typeof CreaturePortraits.face>) { return CreaturePortraits.face(...args); }
   static creature(...args: Parameters<typeof CreaturePortraits.of>) { return CreaturePortraits.of(...args); }
   static painted(...args: Parameters<typeof Sittings.painted>) { return Sittings.painted(...args); }

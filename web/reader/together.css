@@ -70,3 +70,22 @@
 :root .roster .together > .fighter > .act.member:is(::before, ::after) { display: none; }
 .roster .fighter:has(> .act:is(:hover, .sel)) .n b { text-decoration: underline; text-underline-offset: 3px; }
 :root .roster .together > .fighter > .act.member:focus-visible { box-shadow: inset 0 0 0 2px var(--ivory); }
+/* ---- The company across the title (TitleCompany; DR-537, OR-13383): behind the game's name, their faces over it and
+   their feet let go into the page's own dark, no ground laid under them. --head: where the name begins, as frame.css
+   sets it over two ways in. They stand on it, and take their height from it, from the room between it and the first
+   way in, and from the page's width: the name and the ways in never give way to them, their feet are gone before New
+   Game begins, and there is dark above every head. ---- */
+.title-company { --half: calc((var(--title-name) * 1.1 + var(--title-gap) + var(--title-way) * 2) / 2);
+  --head: calc(50vh - var(--half)); position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.title-company.coming { animation: fade-in 1200ms var(--ease) both; }
+.title-company .together { --row: calc(var(--stand) * 1.06);
+  --stand: min(calc(var(--head) * 1.36), calc((var(--title-name) * 1.1 + var(--title-gap)) / .34), 300vw / var(--many), 86vw);
+  --side-cols: repeat(var(--many), minmax(0, calc(var(--stand) * .8))); position: absolute; left: 0; right: 0;
+  top: calc(var(--head) - var(--stand) * .72); padding-inline: calc(var(--stand) * .1); background: none;
+  mask-image: linear-gradient(180deg, transparent, #000 5%, #000 53%, transparent 98%); }
+.title-company .together::after { display: none; }
+/* Each picture whole from its top, where the tallest hat is and a pike runs out of it (the edge let go by the mask). */
+.title-company .together .fighter .face img { top: 0; }
+/* The middle stands foremost: whoever looks away from it is never covered on the side they look to. */
+.title-company .fighter:nth-child(n+2):nth-last-child(n+2) > .face { z-index: 1; }
+.title-company .fighter:nth-child(n+3):nth-last-child(n+3) > .face { z-index: 2; }

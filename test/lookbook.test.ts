@@ -6,6 +6,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { LookbookSite } from '../src/cli/lookbook-site';
 import { FrameCensus } from '../src/cli/frame-census';
+import { CompanyPage } from '../web/lookbook/company-page';
 import { Specimens } from '../web/lookbook/specimens';
 import { Elements } from '../web/lookbook/elements';
 import { EmbersInstrument } from '../web/lookbook/embers-instrument';
@@ -162,6 +163,18 @@ describe('the lookbook', () => {
       [...new Bun.Glob('**/*.{ts,tsx,css}').scanSync(join(root, dir))].map(f => join(dir, f)));
     expect(game.length).toBeGreaterThan(100);
     expect(game.filter(f => /data-sides|dataset\.sides/.test(read(f)))).toEqual([]);
+  });
+  // The company across the title (OR-13383, DR-537), the game's own page, the owner's five among a dozen draws.
+  it('shows a dozen draws of the title\'s company, each named by who looks where', () => {
+    const page = LookbookSite.company(), title = Specimens.find('title')!;
+    expect(CompanyPage.draws.length).toBe(12);
+    for (const { id, company } of CompanyPage.draws) {
+      const at = Specimens.accompanied(title, id);
+      expect(page.split(`src="${at}"`).length - 1).toBe(CompanyPage.sizes.length);
+      expect(Specimens.read(at.split('#')[1]!)).toMatchObject({ id: 'title', dress: 'mono', company: id });
+      expect(CompanyPage.faces(id)!.map(f => f.id)).toEqual([...company]);
+    }
+    expect(page).toContain('andromache (left), general (viewer), green knight (viewer), courage (right), atalanta (right)');
   });
   it('counts what does not go through the one frame, and the count only falls', () => {
     const found = FrameCensus.divergences(), kept = FrameCensus.kept();

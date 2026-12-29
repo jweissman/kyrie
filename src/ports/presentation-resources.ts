@@ -38,6 +38,9 @@ export interface CompanyPortraitResources {
     said: { pronoun?: string }): string[];
   // The face of one who is of no company and nobody the world holds (one who came at a foe's call).
   stranger(member: { id: string; raceId: string; classId?: string }, taken: ReadonlySet<string>): Face | undefined;
+  // A company to stand together with nobody named, from left to right, the same for the same key (Circuit); none where
+  // nobody has sat for one.
+  circuit(key: string): Face[];
 }
 export interface CreaturePortraitResources {
   face(catalog: ItemCatalog, raceId: string): Face | undefined;
@@ -123,6 +126,7 @@ export class PresentationResources {
   private static noMember(): Face | undefined { return undefined; }
   private static noFaces(): string[] { return []; }
   private static noFace(): Face | undefined { return undefined; }
+  private static noCompany(): Face[] { return []; }
   private static noCreature(): Portrait | undefined { return undefined; }
   private static unpainted(): boolean { return false; }
   // No one is painted.
@@ -163,7 +167,8 @@ export class PresentationResources {
       emblems: { sets: {} },
       paintingFit: { rules: [], paintings: {} },
       likeness: { ids: this.ids, src: this.noSrc, portrait: this.noPortrait },
-      companyPortraits: { said: this.noSaid, member: this.noMember, stranger: this.noMember, faces: this.noFaces },
+      companyPortraits: { said: this.noSaid, member: this.noMember, stranger: this.noMember, faces: this.noFaces,
+        circuit: this.noCompany },
       creaturePortraits: { face: this.noFace, of: this.noCreature },
       sittings: { painted: this.unpainted, of: this.noSitting, band: this.noBand, ready: this.unready,
         written: this.noneHung, given: this.unhung },

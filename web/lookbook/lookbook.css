@@ -208,6 +208,9 @@ html[data-embers] .title-page[data-mode="title"] .motes { mask-image: none; }
     justify-self: end; margin-left: 0; margin-right: var(--menu-edge); }
   :root[data-sides="exchanged"] .fight .turn > .worn-said { left: 0; right: var(--menu-edge); }
 }
+/* ---- The company across the title (company.html): a dozen draws, each at a desk, a tablet and a phone. ---- */
+.lookbook.company .lb-company { display: grid; grid-template-columns: 1280fr 820fr 390fr; gap: 16px; align-items: start; margin: 0 0 28px; }
+.lookbook.company .lb-screen { margin: 0; }
 /* The foundations' short scales (Scales): a row to a scale, a chip to a step, each drawn from the page's own token. */
 .lb-scales { display: grid; gap: var(--s4); }
 .lb-scale > h4 { margin: 0 0 var(--s2); font: var(--type-label); letter-spacing: var(--track-label); text-transform: uppercase; color: var(--dim); }

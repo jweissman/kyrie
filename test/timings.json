@@ -3152,6 +3152,8 @@
     "test/mill-colours.test.ts": 8344,
     "test/small/who-hears.test.ts": 2800,
     "test/first-town-found.test.ts": 6890,
-    "test/founders-bushel.test.ts": 5340
+    "test/founders-bushel.test.ts": 5340,
+    "test/small/circuit.test.ts": 750,
+    "test/small/title-company.test.ts": 800
   }
 }

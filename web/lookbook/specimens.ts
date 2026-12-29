@@ -27,13 +27,16 @@ export class Specimens {
   static exchanged(s: Specimen): string { return `${Specimens.href(s, 'mono')}/-/-/exchanged`; }
   // The same on the painted page with its embers given a motion of the lookbook's (the embers' trial, DR-532).
   static moved(s: Specimen, motion: WayId): string { return `${Specimens.href(s, 'mono')}/-/-/-/${motion}`; }
+  // The title with a company of the lookbook's behind its name in place of the visit's (CompanyPage, OR-13383).
+  static accompanied(s: Specimen, company: string): string { return `${Specimens.href(s, 'mono')}/-/-/-/-/${company}`; }
   static read(hash: string): { id: string; dress: Dress; variant?: string; outline: boolean; hand?: string;
-    exchanged?: true; motion?: WayId } {
-    const [id = '', dress = 'mono', variant = '-', outline, hand = '-', sides, moved] = hash.replace(/^#/, '').split('/');
+    exchanged?: true; motion?: WayId; company?: string } {
+    const [id = '', dress = 'mono', variant = '-', outline, hand = '-', sides, moved, company] = hash.replace(/^#/, '')
+      .split('/');
     const motion = EmberWay.ids.find(m => m === moved);
     return { id, dress: dress === 'spec' ? 'spec' : 'mono', ...variant !== '-' ? { variant } : {},
       outline: outline === 'outline', ...hand !== '-' ? { hand } : {}, ...sides === 'exchanged' ? { exchanged: true } : {},
-      ...motion ? { motion } : {} };
+      ...motion ? { motion } : {}, ...company ? { company } : {} };
   }
   // Each page a specimen is drawn in: its variants, or itself.
   static pages(s: Specimen): (string | undefined)[] { return s.variants?.map(v => v.id) ?? [undefined]; }
