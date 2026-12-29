@@ -128,7 +128,8 @@ export class CharacterSheets {
   // Where the member stands is unlit or not (at.unlit): a flame borne is lit there, or put out and carried.
   static of(campaign: CampaignView, c: Creature, at: { ref?: string; unlit?: boolean }) {
     const catalog = campaign.catalog;
-    const kept = this.sheet(catalog, c), sheet = { ...kept, worn: WornSlots.lit(kept.worn, c, !!at.unlit) };
+    const kept = this.sheet(catalog, c);
+    const sheet = { ...kept, worn: WornSlots.lit(kept.worn, c, !!at.unlit, campaign.minutes) };
     const persona = at.ref ? this.persona(campaign, at.ref, c) : undefined;
     return { sheet: persona ? { ...sheet, persona } : sheet };
   }

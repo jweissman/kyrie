@@ -262,7 +262,7 @@ export class ScreenModel {
     const lit = view.party.flatMap(m => m.conditions.filter(c => this.burning[c]).map(c => {
       const kept = c !== 'lit' && !unlit ? ', ready for the dark' : CarriedFlame.fallen(m, c) ? ', fallen and out' : '';
       return `${m === view.party[0] ? 'your' : `${m.name}'s`} ${this.burning[c]}${kept}`
-        + (m.lasting?.[c] ? `${kept ? ' with' : ','} ${FictionalTime.spoken(m.lasting[c])} left` : '');
+        + (m.lasting?.[c] ? `${kept ? ' with' : ','} ${FictionalTime.about(CarriedFlame.left(view, m, c, unlit)!)} left` : '');
     })).concat(unlit ? items.flatMap(i => i.shines ?? []) : []);
     if (!lit.length && !unlit) { return {}; }
     const spare = ([[this.count(items, 'torch'), 'torch', 'torches'], [this.count(items, 'candle'), 'candle', 'candles'],

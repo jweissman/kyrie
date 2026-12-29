@@ -16,11 +16,20 @@ export class CarriedFlame {
   }
   static of(view: PlayerSnapshot, unlit: boolean): Pick<Screen['expedition'], 'flame'> {
     const order = Object.keys(this.kinds), burning = unlit ? view.party.flatMap(m => m.conditions
-      .filter(c => this.kinds[c] && !this.fallen(m, c)).map(c => ({ c, who: m.name, left: m.lasting?.[c] }))) : [];
+      .filter(c => this.kinds[c] && !this.fallen(m, c))
+      .map(c => ({ c, who: m.name, left: this.left(view, m, c, true) }))) : [];
     const best = burning.toSorted((a, b) => order.indexOf(a.c) - order.indexOf(b.c)
       || (b.left ?? Number.MAX_SAFE_INTEGER) - (a.left ?? Number.MAX_SAFE_INTEGER))[0];
     return best ? { flame: { kind: this.kinds[best.c]!, who: best.who,
-      ...best.left === undefined ? {} : { left: best.left * FictionalTime.minutesPerTick } } } : {};
+      ...best.left === undefined ? {} : { left: best.left } } } : {};
+  }
+  // The minutes a light has left. It burns by the watch, and the watch it goes out in is partly gone already: a torch
+  // said to have ten minutes left at nineteen minutes past went out at twenty past, as the prize it was lit for was
+  // taken up (OR-12255). One that is not burning (by day) has the whole of what it kept.
+  static left(view: Pick<PlayerSnapshot, 'minutes'>, m: { lasting?: Record<string, number> }, status: string, burns: boolean):
+    number | undefined {
+    const watches = m.lasting?.[status];
+    return watches === undefined ? undefined : watches * FictionalTime.minutesPerTick - (burns ? view.minutes ?? 0 : 0);
   }
   // A flame whose bearer is down: out until they are up (Presence.sensed says whose). A light conjured hangs on.
   static fallen(m: { hp: number }, status: string): boolean {
@@ -33,7 +42,7 @@ export class CarriedFlame {
     const all = view.party.flatMap(m => m.conditions.filter(c => this.kinds[c] && this.kinds[c] !== 'conjured')
       .map(c => ({ owner: m.id, kind: this.kinds[c]!, ...!unlit ? { out: true as const }
         : this.fallen(m, c) ? { out: 'fallen' as const } : {},
-        ...m.lasting?.[c] === undefined ? {} : { left: m.lasting[c] * FictionalTime.minutesPerTick } })));
+        ...m.lasting?.[c] === undefined ? {} : { left: this.left(view, m, c, unlit)! } })));
     return all.length ? { alight: all } : {};
   }
 }

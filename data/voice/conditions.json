@@ -779,13 +779,16 @@
    "ends": "What was drained out of {target} comes back."
   },
   "torchlit": {
-   "out": "{target}'s torch is put out."
+   "out": "{target}'s torch is put out.",
+   "wanes": "{target}'s torch burns low, with a few minutes left in it."
   },
   "candlelit": {
-   "out": "{target}'s candle is put out."
+   "out": "{target}'s candle is put out.",
+   "wanes": "{target}'s candle burns low, with a few minutes left in it."
   },
   "lamplit": {
-   "out": "{target}'s lantern is put out."
+   "out": "{target}'s lantern is put out.",
+   "wanes": "{target}'s lantern burns low, with a few minutes of oil in it."
   }
  }
 }

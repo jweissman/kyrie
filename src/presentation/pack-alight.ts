@@ -63,6 +63,6 @@ export class PackAlight {
     return a.out === 'fallen' ? `A fallen ${a.kind}` : a.out ? `A ${a.kind} kept for the dark` : `A lit ${a.kind}`;
   }
   private static left(a: Alight): string | undefined {
-    return a.left === undefined ? undefined : `${FictionalTime.spoken(a.left / FictionalTime.minutesPerTick)} left`;
+    return a.left === undefined ? undefined : `${FictionalTime.about(a.left)} left`;
   }
 }
