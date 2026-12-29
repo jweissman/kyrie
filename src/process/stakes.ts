@@ -15,21 +15,22 @@ export class Stakes {
     return [...this.wanted(at, band) ? ['wanted' as const] : [], ...standing > 1 ? ['others' as const] : [],
       ...this.way(at, band) ? ['way' as const] : []];
   }
+  private static own({ world: w }: At, band: string, name: string) { return DeclaredReads.optional(w, name, band); }
   // It holds a way, or the room it lives in has something lying in it that could be carried off; or has something on it
   // that it would let fall.
-  private static wanted({ world: w }: At, band: string): boolean {
-    const own = (name: string) => DeclaredReads.optional(w, name, band);
-    if (['guards', 'barsFrom', 'fills', 'deepCarried', 'carries'].some(name => own(name).length)) { return true; }
-    return own('lair').some(l => w.relatedTo('at', l.args[1]!)
-      .some(r => DeclaredReads.optional(w, 'itemKind', r.args[0]!).length));
+  private static wanted(at: At, band: string): boolean {
+    if (['guards', 'barsFrom', 'fills', 'deepCarried', 'carries'].some(name => this.own(at, band, name).length)) {
+      return true;
+    }
+    return this.own(at, band, 'lair').some(l => at.world.relatedTo('at', l.args[1]!)
+      .some(r => this.own(at, r.args[0]!, 'itemKind').length));
   }
   // Something else could be done about it than a blow: it could be spoken with, or fed, or met by what one of the
   // company's callings has for its kind (inhabitants.kyr's arts); it shrinks from something; or its author wrote an
   // act of its own for it.
   private static way(at: At, band: string): boolean {
-    const { world: w, playerActor: us = 'party' } = at, has = (name: string) => DeclaredReads.optional(w, name, band);
-    const sort = has('bandSort').map(r => r.args[1]!);
-    return !!has('talks').length || !!has('fears').length || Keepers.answered(at, band)
+    const { world: w, playerActor: us = 'party' } = at, sort = this.own(at, band, 'bandSort').map(r => r.args[1]!);
+    return !!this.own(at, band, 'talks').length || !!this.own(at, band, 'fears').length || Keepers.answered(at, band)
       || (sort.includes('sort_beast') && w.number(ModuleWriter.call('quantity', us, 'rations')) >= 1)
       || (!!sort.length && w.test(ModuleWriter.call('hasArt', us, '?art', band)));
   }

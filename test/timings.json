@@ -3167,6 +3167,7 @@
     "test/village-sees.test.ts": 6424,
     "test/expedition-below.test.ts": 2500,
     "test/village-wronged.test.ts": 7500,
-    "test/barrow-wronged.test.ts": 8500
+    "test/barrow-wronged.test.ts": 8500,
+    "test/worth-fighting.test.ts": 2700
   }
 }
