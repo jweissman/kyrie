@@ -14,7 +14,7 @@ Feature: Notes, journal and recap
     Test: holds the Notes to what still holds, the aims few, and far news to one question a person
 
   Scenario: What the company asked after stands under a heading of its own, and is an aim once it is chosen (DR-541)
-    Spec: test/small/asked-after.test.ts
+    Spec: test/small/asked-kept.test.ts
     In: what the company asked after
     Test: is kept below its aims, the last first, four to a page, till it is chosen or been to; nothing told unasked
 
