@@ -5,7 +5,9 @@ import { Checks, type Odds } from '../rules/checks';
 import { Harm } from '../rules/harm';
 import type { CampaignView } from '../campaign-view';
 import type { Creature } from '../creature';
+import { Carriers } from './carriers';
 import { ChoicePrice } from './choice-price';
+import { ItemUses } from './item-uses';
 import { OutOf } from './out-of';
 import { ActIndex } from './act-index';
 import { Patience } from './patience';
@@ -90,6 +92,16 @@ export class ChoiceWording {
     return minutes >= this.long ? minutes : undefined;
   }
   private static readonly long = 30;
+  // What follows from the act that nothing on its row says, told only once it was done: a load that slows the company
+  // ("Gather up what lies here", and then "you will go at half your pace"), and a lamp sold with nothing to burn in it
+  // ("It burns oil, and none of you carries any", the coin paid: impatient-presser-v3-11, P20 and P30, 29 December).
+  // A stake as its coin is, said before the press.
+  static follows(campaign: CampaignView, action: Operator): string | undefined {
+    const bought = action.resolve?.name === 'purchase' ? action.resolve.args[1]! : undefined;
+    const fuel = bought && ItemUses.fuel(campaign.catalog, bought), dry = fuel && !Carriers.kinds(campaign).has(fuel);
+    return [...Knowing.slows(campaign, action) ? ['heavy', 'half your pace'] : [], ...dry ? ['you have no oil'] : []]
+      .join(' · ') || undefined;
+  }
   // What the act takes from the company's coin when it comes off (Decrease quantity(actor, gold) by …).
   private static fee(world: World, action: Operator, player?: string): number {
     const actor = action.bindings?.actor ?? player ?? 'party';

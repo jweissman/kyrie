@@ -27,8 +27,8 @@ export class RowStakes {
   private static own(c: Choice): Staked | undefined {
     const way = c.moves || ChoiceList.journey(c.command);
     const spends = c.spends ?? (way && c.minutes && c.minutes >= 60 ? c.minutes : 0);
-    return c.costs || c.final || c.looks || spends ? { ...c.costs ? { costs: c.costs } : {},
+    return c.costs || c.final || c.looks || c.follows || spends ? { ...c.costs ? { costs: c.costs } : {},
       ...c.final ? { final: c.final } : {}, ...spends ? { spends } : {},
-      ...c.looks ? { looks: c.looks } : {} } : undefined;
+      ...c.follows ? { follows: c.follows } : {}, ...c.looks ? { looks: c.looks } : {} } : undefined;
   }
 }

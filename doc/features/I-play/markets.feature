@@ -19,6 +19,12 @@ Feature: Markets and prices
     In: trade's question
     Test: orders the wares and the services, then the sales and what cannot be paid for, each price its row's own
 
+  Scenario: A lamp's row says that the company has no oil for it before it is bought
+    Spec: test/small/said-before-pressed.test.ts
+    In: what follows from an act
+    Test: is beside a lamp on a counter where the company has no oil, and not where it has
+    Sources: impatient-presser-v3-11, P30, 28 December
+
   Scenario: The trade's page kept through a thing bought
     Spec: test/small/trade-question.test.ts
     In: trade's question

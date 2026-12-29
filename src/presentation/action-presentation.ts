@@ -17,6 +17,9 @@ export interface PublicChoice {
   final?: true;
   // How many minutes a press spends, half an hour or more (ChoiceWording.spends).
   spends?: number;
+  // What follows from it that its words leave out: a load that slows the company, a lamp with no oil
+  // (ChoiceWording.follows).
+  follows?: string;
   // How its try looks to whoever would make it, as its words say it (ChoiceWording.odds).
   looks?: string;
   // Who of the company would make its try, where it is not the one who plays (ChoiceWording.hand).

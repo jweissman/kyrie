@@ -632,6 +632,22 @@ Feature: Belongings with a history
     Status: closed (28 Dec, goldstops-1229): loose coin in a deep is taken by the pile's one act, how much told by it
     When: M22-beta, Game
 
+  Scenario: A load that would slow the company is said on its row before it is taken up
+    Spec: test/small/said-before-pressed.test.ts
+    In: what follows from an act
+    Test: is on the row of a pile that would slow the company, and on none of one it can carry
+    Sources: impatient-presser-v3-11, P20, 28 December
+
+  @OR-13429 @P2 @defect
+  Scenario: What is gathered up at one press is shared among those with room for it
+    Wanted: "Gather up what lies here" gave a crypt's silver and bells, five things, to the one who plays, who went at
+      half their pace after it, with Giles beside them and room in his pack. A find taken by itself goes to whoever has
+      room for it (Carriers); a pile goes whole to whoever leads (take_pile, gather_pile). The row says so now before it
+      is pressed. How much a company brings up from its first crypt turns on this, so it is weighed with that |
+      impatient-presser-v3-11, P20, 28 December
+    Status: open (29 Dec)
+    When: M22-beta, Game
+
   Scenario: the Fool: keeps a perilous place, and one the company was told of
     Spec: test/features/character/the-major-arcana.pin.test.ts
     In: Character › The Major Arcana

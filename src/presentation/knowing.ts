@@ -1,6 +1,7 @@
 import { PresenterNode } from './presenter-graph';
 import { HexBoundary } from '../hex-boundary';
 import type { ItemCatalog } from '../item-catalog';
+import { Burden } from '../rules/burden';
 import { ItemKnown } from './item-known';
 import { Beliefs } from '../narrative/beliefs';
 import { Valuable } from '../narrative/valuable';
@@ -270,6 +271,23 @@ export class Knowing {
         .map(r => r.args[0]!).filter(i => without.has(i)).reduce((n, i) => n - this.much(w, 'mass', this.kindIn(w, i)!),
           this.much(w, 'carried', m)) <= this.much(w, 'capacity', m));
   }
+  // Whether an act would leave whoever takes something up by it carrying more than they can, in a company that goes at
+  // its own pace till then: what the rules tell once it is so (laden_felt), known before the press (ChoiceWording's
+  // follows). A pack or a mule taken up carries for itself, one of a kind counted (Burden.capacity).
+  static slows(campaign: CampaignView, { resolve }: Pick<Operator, 'resolve'>): boolean {
+    const w = campaign.world, by = resolve?.args[this.takers[resolve.name] ?? -1];
+    if (!by || !w.measures('capacity') || this.laden(campaign)) { return false; }
+    const items = resolve!.name === 'gather_pile' ? w.relatedTo('at', resolve!.args[2]!).map(r => r.args[0]!)
+      .filter(i => this.loose(campaign, i)) : [resolve!.args[0]!];
+    const kinds = items.flatMap(i => this.kindIn(w, i) ?? []), has = new Set(w.relatedTo('ownedItem', by)
+      .map(r => this.kindIn(w, r.args[0]!)));
+    const most = [...new Set(kinds)].filter(k => !has.has(k))
+      .reduce((n, k) => n + Burden.carries(campaign.catalog, k), this.much(w, 'capacity', by));
+    return kinds.reduce((n, k) => n + this.much(w, 'mass', k), this.much(w, 'carried', by)) > most;
+  }
+  // Where each act that hands somebody a thing names them (runtime-capabilities).
+  private static readonly takers: Record<string, number> = { acquire: 2, purchase: 2, transfer_item: 2,
+    gather_pile: 1 };
   // Whether somebody goes along to be taken home (Processes.homes).
   static escorts(campaign: CampaignView): boolean {
     return Processes.homes(campaign.world, campaign.playerActor ?? 'party').length > 0;
