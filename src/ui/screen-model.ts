@@ -322,7 +322,8 @@ export class ScreenModel {
       // A creature is shown by its kind's painting, where its kind has one, and so is a band of a people met as
       // monsters, by the portrait its people's record names (see CreaturePortraits).
       const portrait = likened && at.campaign ? Portraits.of(at.campaign, p.id)
-        : member && !dark ? PresentationResources.creaturePortraits().of(catalog, member.raceId) : undefined;
+        : member && !dark ? PresentationResources.creaturePortraits().of(catalog, member.raceId, member.variations)
+          : undefined;
       // A beast by the beast's emblem, keeping the peace or not (hounds denned in a room are beasts too).
       const beast = !playable && !!member && catalog.isSpecies(member.raceId)
         && catalog.creature(member.raceId).kind === 'animal';

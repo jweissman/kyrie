@@ -45,8 +45,9 @@ export interface CompanyPortraitResources {
   circuit(key: string): Face[];
 }
 export interface CreaturePortraitResources {
-  face(catalog: ItemCatalog, raceId: string): Face | undefined;
-  of(catalog: ItemCatalog, raceId: string): Portrait | undefined;
+  // varied: the variations of the one shown, besides their kind's own.
+  face(catalog: ItemCatalog, raceId: string, varied?: readonly string[]): Face | undefined;
+  of(catalog: ItemCatalog, raceId: string, varied?: readonly string[]): Portrait | undefined;
 }
 // What the paintings read of a world to know who its people are: named here, so that the port, which the rules and the
 // fights stand over, reaches no campaign (OR-8703). A CampaignView has it all.

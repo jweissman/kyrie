@@ -151,7 +151,7 @@ export class CombatModel {
   private static face({ catalog, doubles }: Battle, f: Fighter, faces?: ReadonlyMap<string, Face>): Face | undefined {
     const own = faces?.get(f.id), whose = faces?.get(doubles?.get(f.id) ?? '');
     return own ?? (whose ? { ...whose, mirrored: true }
-      : PresentationResources.creaturePortraits().face(catalog, f.raceId) ?? this.stranger(f, faces));
+      : PresentationResources.creaturePortraits().face(catalog, f.raceId, f.variations) ?? this.stranger(f, faces));
   }
   // The face of one of a people who came at a foe's call (Summoning.calls), whom the world holds nowhere: of their
   // people and calling, as the company's own are, and nobody's here already; none where nobody here has one.
