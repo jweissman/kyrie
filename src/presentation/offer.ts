@@ -113,9 +113,9 @@ export class Offers {
     const graves = out ? live.filter(c => c.marks.some(m => m.kind === 'grave') && !held.has(c.command ?? '')) : [];
     const leaves = new Set(graves.length ? acts.filter(a => out!.has(byChoice.get(a.choice)?.exit ?? '')).map(a => a.choice)
       : []);
-    const piled = PileLead.of(acts.map(a => this.promoted(a, byChoice.get(a.choice))).map(o => leaves.has(o.choice)
-      ? this.ungilded(o) : o), live, campaign, c => this.candidate(c)), promoted = piled.promoted;
-    for (const h of piled.held) { held.add(h); }
+    const promoted = acts.map(a => this.promoted(a, byChoice.get(a.choice)))
+      .map(o => leaves.has(o.choice) ? this.ungilded(o) : o);
+    for (const h of PileLead.held(acts, live, campaign)) { held.add(h); }
     const led = this.distinct([...promoted.filter(o => !leaves.has(o.choice)), ...graves.map(c => this.candidate(c)),
       ...promoted.filter(o => leaves.has(o.choice))]
       .filter((o, i, all) => all.findIndex(x => x.choice === o.choice) === i), live);

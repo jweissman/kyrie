@@ -3156,6 +3156,7 @@
     "test/small/each-creature.test.ts": 2300,
     "test/a-keeper-out.test.ts": 3225,
     "test/small/served.test.ts": 2730,
-    "test/small/town-first.test.ts": 3700
+    "test/small/town-first.test.ts": 3700,
+    "test/small/pile-led.test.ts": 1400
   }
 }
