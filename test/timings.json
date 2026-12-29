@@ -3138,7 +3138,7 @@
     "test/found-by-known-name.test.ts": 2030,
     "test/small/village.test.ts": 6290,
     "test/small/place-rows-gathered.test.ts": 1700,
-    "test/village-pages.test.ts": 35000,
+    "test/village-pages.test.ts": 80000,
     "test/small/village-hours.test.ts": 4200,
     "test/village-folk.test.ts": 15000,
     "test/small/village-trade.test.ts": 4400,
@@ -3154,7 +3154,6 @@
     "test/founders-bushel.test.ts": 5340,
     "test/somebody-behind.test.ts": 4600,
     "test/small/each-creature.test.ts": 2300,
-    "test/a-keeper-out.test.ts": 3225,
-    "test/site-rooms.test.ts": 45000
+    "test/a-keeper-out.test.ts": 3225
   }
 }

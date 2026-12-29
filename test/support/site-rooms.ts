@@ -7,6 +7,7 @@ import { Attending } from '../../src/presentation/attending';
 import type { Choice } from '../../src/presentation/choice-list';
 import { SiteOutsides } from '../../src/presentation/site-outsides';
 import { AskedRows } from './asked-rows';
+import { Village } from '../../src/world/village';
 import { FirstHour } from './first-hour';
 import { Presser } from './presser';
 import { WaysShown } from './ways-shown';
@@ -15,27 +16,38 @@ import { WaysShown } from './ways-shown';
 // what they ask and turn to.
 interface Room { at: string; frame: Frame; leaves: PlaceAsked[]; reached: Choice[] }
 
+type Life = Awaited<ReturnType<typeof FirstHour.made>>['s'];
 // The rooms of the site a life of the village goes down into (OR-13261), its company set down in each by daylight's
 // order of them, a light lit; and what their pages have that they should not, each said by where it stands.
 export class SiteRooms {
-  private constructor(readonly rooms: readonly Room[]) {}
-  static async of(seed: string, calling: string): Promise<SiteRooms> {
+  private constructor(readonly rooms: readonly Room[], readonly company: number) {}
+  // hired: how many are taken on first, for nothing, at the places of the village where they stand.
+  static async of(seed: string, calling: string, hired = 0): Promise<SiteRooms> {
     const { s } = await FirstHour.made(calling, undefined, seed), g = new Presser(s).glanced, rooms: Room[] = [];
-    const { module } = s.campaign, party = s.campaign.playerActor!, { byId } = EntityIndex.of(module.entities);
+    const { module } = s.campaign, { byId } = EntityIndex.of(module.entities);
+    for (const place of hired ? Village.places : []) {
+      this.stand(s, g, `region__s1_${place}`);
+      const act = s.campaign.partyIds.length <= hired && s.campaign.offered().find(o => o.schema === 'recruit');
+      if (act) { await g.perform(act.id); }
+    }
     const under = module.entities.filter(e => e.space?.kind === 'room' && /_ud_/.test(e.id)
       && SiteOutsides.siteOf(byId, e.id) && !/_(beyond|hoard)$/.test(e.id)).map(e => e.id);
     for (const room of under) {
-      const { world } = s.campaign, foes = Keepers.bands(s.campaign, room);
-      const left = [[party, world.one('at', party)!], ...foes.map(f => [f, room])] as const;
-      const moved: Change[] = [...left.map(([who, at]) => ({ kind: 'retract' as const,
-        call: ModuleWriter.call('at', who, at) })), { kind: 'assert', call: ModuleWriter.call('at', party, room) }];
-      s.campaign.commitWorld(world.apply(moved));
-      g.look();
+      this.stand(s, g, room);
       const light = rooms.length ? undefined : s.campaign.offered().find(o => o.schema === 'light_item');
       if (light) { await g.perform(light.id); }
       rooms.push(this.room(g));
     }
-    return new SiteRooms(rooms);
+    return new SiteRooms(rooms, s.campaign.partyIds.length);
+  }
+  // The company set down there, whoever it would have to fight gone.
+  private static stand(s: Life, g: Presser['glanced'], place: string): void {
+    const { world } = s.campaign, party = s.campaign.playerActor!, foes = Keepers.bands(s.campaign, place);
+    const left = [[party, world.one('at', party)!], ...foes.map(f => [f, place])] as const;
+    const moved: Change[] = [...left.map(([who, at]) => ({ kind: 'retract' as const,
+      call: ModuleWriter.call('at', who, at) })), { kind: 'assert', call: ModuleWriter.call('at', party, place) }];
+    s.campaign.commitWorld(world.apply(moved));
+    g.look();
   }
   private static room({ screen, leaf }: Presser['glanced']): Room {
     const frame = MenuTree.framed({ entries: [], screen, leaf } as unknown as Frame);
@@ -64,11 +76,12 @@ export class SiteRooms {
       return prized(first!).length ? [] : rest.flatMap(prized).map(c => c.label);
     });
   }
-  // A way on that the first page neither has nor names, or an act done to a thing here that no page comes to.
+  // A way on that the first page neither has nor names, or an act done to a thing here that no page comes to. What is
+  // said to one of the company is their talk's, whose row stands for it.
   lost(): string[] {
     return this.wrong(({ frame, reached }) => {
       const has = new Set(reached.flatMap(c => [c.id, c.command ?? ''])), spent = new Set(frame.leaf.glance?.spent ?? []);
-      const { subjects } = frame.question!.resting!.scene;
+      const subjects = frame.question!.resting!.scene.subjects.filter(x => !has.has(`${x.id}#talk`));
       return [...WaysShown.lost(frame), ...Attending.all(subjects.flatMap(x => x.choices))
         .filter(c => !!c.command && !c.children?.length && !c.disabled && !spent.has(c.id) && !spent.has(c.command))
         .filter(c => !has.has(c.command!)).map(c => c.label)];
