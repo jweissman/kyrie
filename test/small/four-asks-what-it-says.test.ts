@@ -85,7 +85,8 @@ describe('one of the four, pressed', () => {
     expect(QuestionTitle.toward('Talk to Ziven', 'Sell the seven silver sanctus-bells from under the vault')).toBe('Talk to Ziven');
   });
   it('has none of them said by the rules, nor any other service of theirs left silent', async () => {
-    const { actions } = (await Tiny.start(house)).session.campaign.module;
+    const { actions } = (await Tiny.start(house, { horizon: ['services', 'belongings', 'people', 'roles'] }))
+      .session.campaign.module;
     const silent = (a: (typeof actions)[number]) => !a.speaker && !a.addressee && !a.topic;
     const done = actions.filter(a => Services.done.has(a.id));
     expect(done.length).toBeGreaterThan(10);

@@ -2,6 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { LevelEarned } from '../support/level-earned';
 import { MenuTree } from '../../src/frame/menu-tree';
+import { QuestionAsked } from '../../src/frame/question-asked';
 import { RowDepth } from '../../src/frame/row-depth';
 import { TradeUse } from '../../src/frame/trade-use';
 import { Runner } from '../../src/cli/runner';
@@ -11,7 +12,6 @@ import type { Choice } from '../../src/presentation/choice-list';
 import { Conditions } from '../../src/ports/conditions';
 import type { Why } from '../../src/presentation/glance-types';
 import type { Frame } from '../../src/creation/protocol';
-import { EngineHost } from '../../web/engine/engine-host';
 
 // A company hungry or worn is met by a row of the page wherever the need can be met, which says the need in its label
 // (OR-11311, DR-415: the owner on 25 December, "it's still not obvious how to eat or rest"). It had been told it was
@@ -55,12 +55,9 @@ const rows = (t: Tiny): string[] => {
 const had = (t: Tiny, who: RegExp) => MenuTree.question(frame(t), { kind: 'talk', page: 0,
   with: t.screen.people.find(p => who.test(p.id))!.id, trading: false }).talk!.rows[0]!;
 const needs = /food|a bed|camp/;
-// The page's frame after one of its rows is pressed, by the page's own engine.
-const pressed = async (t: Tiny, command: string): Promise<Frame> => {
-  const host = new EngineHost(() => undefined);
-  host.adopt(t.session);
-  return await host.handle({ kind: 'perform', command }) as Frame;
-};
+// The question the page asks of the session, as its host asks it; and what it asks once one of its rows is pressed.
+const asks = (t: Tiny) => QuestionAsked.settle(t.session, { screen: t.screen, leaf: t.leaf } as Frame);
+const pressed = async (t: Tiny, command: string) => { asks(t); await t.perform(command); return asks(t); };
 
 describe('what is had of someone who can heal', () => {
   // OR-11493: a page lists the conditions by their names, and the dead had been looked for by the id.
@@ -178,7 +175,7 @@ describe('a need, answered on the page', () => {
     await t.play('^To the shrine');
     expect(t.screen.expedition).toMatchObject({ daylight: 'day', weary: false, hungry: false });
     expect(rows(t)).toContain('Talk to Samwise about a bed');
-    const talk = (await pressed(t, 'talk_to(t__n_priest)')).question!.talk!;
+    const talk = (await pressed(t, 'talk_to(t__n_priest)')).talk!;
     expect(talk.lines.filter(l => l.kind === 'you')).toEqual([]);
     expect(talk.rows[0]!.label).toBe('Take a pallet');
     // Nor is it the glance that keeps it there: she is led for no more in it, among so much else, once she is met.
