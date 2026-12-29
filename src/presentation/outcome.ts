@@ -101,9 +101,14 @@ export class Outcome {
     const success = world.due([...action.success ?? [], ...this.lowered(world, action)]);
     return this.teaching(world, success, at.actor, at.company).filter(f => !!at.byId.get(f)?.name);
   }
+  // What an act makes so itself: whatever its success asserts of the world, and not of what is known or by whom. To
+  // know one of these is the record of what was done (PL-03), which the continuity census reads here too.
+  static made(success: readonly Change[]): ReadonlySet<string> {
+    return new Set(success.filter(c => c.kind === 'assert' && !this.learnt.has(c.call.name)).flatMap(c => c.call.args));
+  }
   private static teaching(world: World, success: readonly Change[], actor: string, company: Foreseeing):
     readonly string[] {
-    const made = new Set(success.filter(c => c.kind === 'assert' && !this.learnt.has(c.call.name)).flatMap(c => c.call.args));
+    const made = this.made(success);
     const told = success.flatMap(c => c.kind === 'assert' && c.call.name === 'knows' && c.call.args[0] === actor
       && !made.has(c.call.args[1] ?? '') && !this.known(world, actor, c.call.args[1] ?? '') ? [c.call.args[1]!] : []);
     const { teachers, keys } = this.woken(world.module, success, actor);
