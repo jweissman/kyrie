@@ -93,10 +93,11 @@ export class ChoiceFight {
   private static hear(r: Reckoned, signed = false): string {
     const by = r.apt ? ChoiceFight.apt : ChoiceFight.doubtful(r) ? ChoiceFight.doubt : ChoiceFight.heard[r.danger];
     const said = (signed ? by.replace('By the sound of it', 'By the look of it') : by)
-      + (r.long ? ChoiceFight.long : '');
+      + (r.long && !DangerSense.grave.has(r.danger) ? ChoiceFight.long : '');
     return r.cause ? ForecastCause.told(said, r.cause) : said;
   }
-  // One the page it opens will say is long says so first, naming nobody (OR-13502).
+  // One the page it opens will say is long says so first, naming nobody (OR-13502); not one
+  // they would lose, of which that is enough.
   static readonly long = ' It would be long: your weapons would barely bite.';
   // A hard fight the company would win less than three times in four: never said to be likely won, heard as met
   // (OR-10431; DangerSense's judge, by the odds its words claim).
