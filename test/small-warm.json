@@ -1561,7 +1561,6 @@
     "test/small/gear-below.test.ts": 911,
     "test/small/gear-camp.test.ts": 123,
     "packages/kyr-lang/test/spreading.test.ts": 72,
-    "test/small/what-spreads.test.ts": 584,
     "test/small/asked-of-less.test.ts": 39
   }
 }

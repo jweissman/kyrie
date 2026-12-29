@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test';
 import { ModuleWriter, Spreading } from 'kyr-lang';
-import { SceneTold } from '../../src/frame/scene-told';
-import { Tiny } from '../support/tiny';
-import { TinyCrypt } from '../support/tiny-crypt';
+import { SceneTold } from '../src/frame/scene-told';
+import { Tiny } from './support/tiny';
+import { TinyCrypt } from './support/tiny-crypt';
 
 // What is given off in a place goes along its ways (OR-13580, DR-581): what is in the next room is heard from the one a
 // player stands in, in the dark too, and a door shut keeps it in.

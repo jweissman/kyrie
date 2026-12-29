@@ -17,7 +17,7 @@ Feature: Fire, smoke, water, light and sound reaching what is near them
 
   @OR-13580 @P1 @requirement
   Scenario: What is given off in a place goes along its ways, and is told in the next room by which way it comes
-    Spec: test/small/what-spreads.test.ts
+    Spec: test/what-spreads.test.ts
     In: what is in the next room
     Test: is heard from this one before it is met, light or no light, and by which way
     Status: closed (29 Dec): one measure the engine works out as it is asked (strongAt, DR-581), weaker by each way and
@@ -26,17 +26,17 @@ Feature: Fire, smoke, water, light and sound reaching what is near them
       asked for is split off: thunder is OR-13590, smoke OR-13591 and OR-13592, light and an alarm OR-13593
 
   Scenario: A door shut keeps in what is heard
-    Spec: test/small/what-spreads.test.ts
+    Spec: test/what-spreads.test.ts
     In: a door shut
     Test: keeps in what is heard, and an open one lets it out
 
   Scenario: What has gone from the next room is heard there no more
-    Spec: test/small/what-spreads.test.ts
+    Spec: test/what-spreads.test.ts
     In: what is in the next room
     Test: is heard no more once it is gone from there
 
   Scenario: A turn in which nothing is loose does no work for what spreads
-    Spec: test/small/what-spreads.test.ts
+    Spec: test/what-spreads.test.ts
     In: a still turn
     Test: looks out from nowhere where nothing is loose, and from few places where something is
 
