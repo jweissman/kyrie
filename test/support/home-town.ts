@@ -30,11 +30,28 @@ export class HomeTown {
   static readonly owed = 'Initially Assert rats(party).';
   // Come home with both finds, the second of the company with this share of their hit points.
   static async come(share: number, ...more: string[]): Promise<Tiny> {
-    const t = await Tiny.start(this.world(...more), {
-      horizon: ['care', 'needs', 'services', 'belongings', 'inhabitants', 'people'],
-      party: ['Wenna', 'Thea'].map(name => ({ name, raceId: 'human', classId: 'warrior' })) });
+    const t = await this.start(this.world(...more));
     await t.play('aquamarine: Take', 'garnet: Take', '^To the green|^To Ley|^Enter Ley');
     return this.hurt(t, share).follow('far');
+  }
+  private static start(world: string): Promise<Tiny> {
+    return Tiny.start(world, { horizon: ['care', 'needs', 'services', 'belongings', 'inhabitants', 'people'],
+      party: ['Wenna', 'Thea'].map(name => ({ name, raceId: 'human', classId: 'warrior' })) });
+  }
+  // On the green at this hour, whole and fed, with nothing to sell and so much coin; about to go to the mill, to a wood
+  // on the town's own ground (glade), or down under it (vault).
+  static async at(hour: string, { gold = 10, to = 'mill' }: { gold?: number; to?: 'mill' | 'glade' | 'vault' } = {}):
+    Promise<Tiny> {
+    const world = this.world('Initially Set quantity(party, rations) to 3.',
+      'Place wood "the wood" is site within ley outdoors. Place glade "the glade" is room within wood outdoors.',
+      'Passage ride "the ride" is path between green and glade taking 15 minutes.',
+      'Place vault "the vault" is room within ley underground.',
+      'Passage steps "the steps" is stair between green and vault taking 1 minutes.');
+    const t = (await this.start(world.replace('of 2 at den', 'of 2 at green').replace('gold) to 10', `gold) to ${gold}`)
+      .replace('been(party, mill) toward mill "Go to {mill}."', `been(party, ${to}) toward ${to} "Go to {${to}}."`)))
+      .follow('far');
+    await t.play(`=${hour}`);
+    return t;
   }
   static hurt(t: Tiny, share: number, who = 1): Tiny {
     const store = (t.campaign as unknown as { creatures: CreatureStore }).creatures;

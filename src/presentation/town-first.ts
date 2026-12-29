@@ -1,4 +1,4 @@
-import { EntityIndex } from 'kyr-lang';
+import { EntityIndex, Spatial } from 'kyr-lang';
 import { Owed } from '../narrative/owed';
 import { PlaceShelter } from '../place-shelter';
 import { AimLeading } from './aim-lead';
@@ -7,6 +7,7 @@ import { CompanyLodging } from './company-lodging';
 import type { GlancePage } from './glance-page';
 import type { Promoted } from './glance-types';
 import { Knowing } from './knowing';
+import { KnownWays } from './known-ways';
 import { Laden } from './laden';
 import { LedUnchosen } from './led-unchosen';
 import { Promotion, type Candidate } from './promotion';
@@ -28,14 +29,26 @@ type Town = Pick<GlancePage, 'campaign' | 'screen'>;
 // Nor for ever: a row left standing here as long as any may be comes after the gold.
 export class TownFirst {
   // Whether the company stands in a town, out of the ruins and the woods that are its ground.
-  private static stands({ screen }: Town): boolean {
-    return screen.path.some(p => p.kind === 'settlement') && !screen.path.some(p => p.kind === 'site');
+  private static stands({ screen }: Town): boolean { return this.streets(screen.path.map(space => ({ space }))); }
+  private static streets(path: readonly { space?: { kind: string } | undefined }[]): boolean {
+    return path.some(p => p.space?.kind === 'settlement') && !path.some(p => p.space?.kind === 'site');
   }
   // Whether its next step goes out of the town or down under it, or it has none.
   private static leaving(town: Town): boolean {
     const { campaign, screen } = town, next = AimLeading.at(campaign, screen)?.next ?? [];
     const { to, out } = CompanyLodging.setting(campaign, screen.place.id, next);
     return !to || out || !!AimSought.site(EntityIndex.of(campaign.module.entities).byId, to);
+  }
+  // Whether that step is made under the open sky, out of the town: at night a bed the company can pay for comes before
+  // it, over the hills and to the woods that are the town's own ground alike. A thief with 204 coin was led out to the
+  // woods at midnight past a bed the same page offered (29 December, OR-13428). What lies under the town is as dark by
+  // day.
+  private static abroad({ campaign, screen: { place: { id: here } }, screen }: Town): boolean {
+    const { to } = CompanyLodging.setting(campaign, here, AimLeading.at(campaign, screen)?.next ?? []);
+    const legs = to ? KnownWays.way(campaign, here, id => id === to)?.legs.map(l => l.to) : [];
+    const { byId } = EntityIndex.of(campaign.module.entities);
+    return legs ? legs.some(id => PlaceShelter.of(campaign, id) === 'outdoors'
+      && !this.streets(Spatial.ancestry(byId, id))) : !this.under(campaign, to!);
   }
   // Food for the way below, where it is sold: to be bought here, or gone for, a step away. A company eats within the
   // hour of each going down (needs.kyr's hungryWork), and was led to food only once it was hungry: it bought one
@@ -84,7 +97,8 @@ export class TownFirst {
     const { needs } = page.reading, open = page.rows.led.filter(c => !c.barred && !c.held && !c.spent);
     const sale = needs.sale && Laden.row(open, needs.sale, page.here);
     const owed = open.find(c => this.due(page, c.leaves?.owed));
-    const tired = !bed && (needs.weary || needs.hurt.size > 0 || page.screen.party.some(CompanyLodging.grown));
+    const tired = !bed && (needs.weary || needs.hurt.size > 0 || page.screen.party.some(CompanyLodging.grown)
+      || (needs.night && !!gold && CompanyLodging.payable(page.campaign) && this.abroad(page)));
     // What feeds a company with none in its pack is had with the coin of the sale, and by whoever buys, most often.
     const food = needs.bare ? open.find(c => c.leaves?.hungry) ?? open.find(c => c.whys.includes('hungry')) : undefined;
     const abed = tired ? open.find(c => c.leaves?.night) ?? open.find(c => c.whys.includes('night')) : undefined;

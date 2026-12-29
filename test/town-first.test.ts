@@ -105,6 +105,20 @@ describe('a town come home to', () => {
     await t.follow('deep').play('aquamarine: Take');
     expect(four(t)).toEqual(['To the green, to sell the aquamarine', '*Down to the crypt']);
   });
+  // Of the led lives' fifty-seven goings out of a town, two were from a page that offered a bed for the night as well,
+  // one of them to the woods at midnight with 204 coin (29 December, OR-13428).
+  it('is not left by the road at night, while it has a bed the company can pay for', async () => {
+    expect(four(await HomeTown.at('17:00'))[0]).toBe('*To the old mill');
+    const late = await HomeTown.at('22:00');
+    expect(await walked(late)).toEqual(['To the long house, for a bed', 'Take a bed by the fire · 1 coin', 'To the green',
+      'To the old mill']);
+    expect(late.screen.expedition.daylight).toBe('day');
+    expect(late.screen.expedition.daylight).toBe('day');
+    expect(four(await HomeTown.at('22:00', { gold: 0 }))[0]).toBe('*To the old mill');
+    // Nor for the woods on its own ground; and what lies under it is no darker by night.
+    expect(four(await HomeTown.at('22:00', { to: 'glade' }))[0]).toBe('To the long house, for a bed');
+    expect(four(await HomeTown.at('22:00', { to: 'vault' }))[0]).toBe('*Down to the vault');
+  });
   // S0's warrior came up from seven of fifteen goings down with no new room seen, hungry within the hour each time
   // (28 December).
   describe('has food for the way below', () => {
