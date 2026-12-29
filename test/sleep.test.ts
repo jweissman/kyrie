@@ -17,7 +17,7 @@ import type { ArenaAbility } from 'kyr-lang';
 // Sleep, the SRD's (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28), case 14): first
 // level, a burst falling on friend
 // and foe, four Hit Dice of them, fewest first, none of five or more (HitDicePool), a Will save to negate at the SRD's
-// difficulty and half the casting level; the undead are proof against it and take nothing from the four; a blow that
+// difficulty; the undead are proof against it and take nothing from the four; a blow that
 // wounds a sleeper wakes them. This spec is its play-identity test.
 const c = new Content('sleep');
 const sleep = Content.abilities.find(a => a.id === 'sleep')!;
@@ -187,12 +187,12 @@ describe('Sleep, by the SRD\'s numbers', () => {
     expect(battle.state.combatants.find(fighter => fighter.id === 'apprentice')!.slots![2]).toBe(slots - 1);
     expect(Lasting.at(deep.duration, 5)).toBe(50);
   });
-  it('is a first-level burst, saved against at the SRD\'s difficulty and half the casting level', () => {
+  it('is a first-level burst, saved against at the SRD\'s difficulty', () => {
     expect([sleep.spell!.level, Positions.area(sleep), effect.hitDice]).toEqual([1, 'burst', 4]);
     expect(Creation.spellbook('arcane', 1, 'enchantment')).toContain('sleep');
     const dc = (castingLevel: number, castingScore: number) => Amounts.mean(effect.save!.difficulty.kind === 'deem'
       ? effect.save!.difficulty.expression : '', { castingLevel, castingScore, bonusSpellDC: 0 });
-    expect([dc(1, 16), dc(5, 16), dc(10, 10)]).toEqual([14, 16, 16]);
+    expect([dc(1, 16), dc(5, 16), dc(10, 10)]).toEqual([14, 14, 11]);
     expect([1, 5, 10, 20].map(level => Lasting.at(effect.duration, level))).toEqual([10, 50, 100, 200]);
   });
   it('falls on four Hit Dice of those in the place, the fewest first, the company\'s own among them', () => {

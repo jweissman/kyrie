@@ -4267,6 +4267,11 @@ Adds to DR-549. Source: asks/2026-12-28-srd-migration.md.
 Compare the whole inventory, including conversions and other versions of each title. Prove common
 rules on the spells that use them. Source: asks/2026-12-28-srd-spell-review.md.
 
+### DR-552 · Continue spell alignment on current main · 2026-12-29 · active
+
+Rebase the ongoing work on main and repeat the comparisons. Adds to DR-551.
+Source: asks/2026-12-29-srd-main.md.
+
 ### DR-592 · A virtue is what it inclines its bearer to, what it does as a fight begins, and an act of its own; two borne together are written as one is · 2026-12-29 · active
 
 "Demonstrate that these influence actual combat decisions, not just passive numerical bonuses." The lead's calls, which can be taken back:

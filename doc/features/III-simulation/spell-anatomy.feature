@@ -7,7 +7,7 @@ Feature: Spells and rites with targets, needs, costs, durations and consequences
   Scenario: Sleep as the SRD has it: a burst, a save, a difficulty
     Spec: test/sleep.test.ts
     In: Sleep, by the SRD's numbers
-    Test: is a first-level burst, saved against at the SRD's difficulty and half the casting level
+    Test: is a first-level burst, saved against at the SRD's difficulty
 
   @OR-9692 @P2 @direction
   Scenario: A compositional spell catalogue: medium, form and operation apart, the dimensions as coverage instruments
@@ -241,3 +241,8 @@ Feature: Spells and rites with targets, needs, costs, durations and consequences
     Spec: test/spell-groups.test.ts
     In: accepting or resisting a spell
     Test: adds one subject per four full levels to both parts of Remove Fear
+
+  Scenario: Learning a stronger spell and growing in level affect saves differently
+    Spec: test/srd-spell-structure.test.ts
+    In: spell save difficulty
+    Test: uses the spell tier and casting score at every caster level, including explicit bonuses

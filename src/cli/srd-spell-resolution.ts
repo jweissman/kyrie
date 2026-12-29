@@ -23,14 +23,22 @@ export class SpellResolution {
     const said = a.resist?.difficulty ?? effect?.save?.difficulty;
     const text = typeof said === 'string' ? said : said && typeof said === 'object' ? this.text(said) : '';
     const ours = text ? this.value(text, level) : '';
-    return { ours, theirs: /^(Fortitude|Reflex|Will|None or Reflex half)/i.test(s.save) ? String(10 + level + 3) : '' };
+    const theirs = /^(Fortitude|Reflex|Will|None or Reflex half)/i.test(s.save) ? String(10 + level + 3) : '';
+    // A first-level caster hides an erroneous half-level bonus. Recheck a match at level twenty.
+    if (text && ours === theirs) {
+      const high = this.value(text, level, 20);
+      if (high !== ours) { return { ours: ours + '/' + high, theirs: theirs + '/' + theirs }; }
+    }
+    return { ours, theirs };
   }
   private static text(amount: object): string {
     const a = amount as { kind: string; expression?: string; value?: number };
     return a.kind === 'literal' ? String(a.value) : a.expression ?? '';
   }
-  private static value(text: string, level: number): string {
-    try { return String(Amounts.mean(text, this.caster(level))); } catch { return text; }
+  private static value(text: string, level: number, at?: number): string {
+    const caster = this.caster(level);
+    if (at) { Object.assign(caster, { level: at, castingLevel: at, hitDice: at }); }
+    try { return String(Amounts.mean(text, caster)); } catch { return text; }
   }
   // How it is aimed: Westernesse's spells roll to hit by an attack effect (a weapon's blow) or by a touch (Touch,
   // srd-proving-cases.md case 35); the SRD's by a touch or a ray, melee or ranged.

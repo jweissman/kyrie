@@ -32,7 +32,7 @@ describe('Cause Fear, by the SRD\'s numbers', () => {
     if (!removal || removal.kind !== 'remove') { throw new Error('Remove Fear must remove fear'); }
     expect(Effects.removes(removal, 'srd_shaken')).toBe(true);
     const seen = new Set<boolean>();
-    for (const seed of ['doom-a', 'doom-b', 'doom-c', 'doom-d', 'doom-e', 'doom-f']) {
+    for (const seed of ['doom-a', 'doom-b', 'doom-c', 'doom-d', 'doom-e', 'doom-f', 'doom-g', 'doom-h', 'doom-i', 'doom-j']) {
       const caster = { ...cleric(), level: 5, wisdom: 22, abilities: ['doom'], prepared: [['doom']], ready: [['doom']] };
       const human = at(c.character('warrior', 'living', 'goblins'), 8);
       human.wisdom = 1;
@@ -52,6 +52,7 @@ describe('Cause Fear, by the SRD\'s numbers', () => {
       const saved = events.find(event => event.type === 'save' && event.target === 'living');
       expect(saved?.type).toBe('save');
       if (saved?.type !== 'save') { throw new Error('Doom must allow a save'); }
+      expect(saved.difficulty).toBe(17);
       seen.add(saved.success);
       const after = b.state.combatants.find(fighter => fighter.id === 'living')!;
       expect(after.statuses.some(status => status.id === 'srd_shaken')).toBe(!saved.success);

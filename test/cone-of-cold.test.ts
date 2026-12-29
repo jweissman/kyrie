@@ -10,7 +10,7 @@ import type { CombatEvent, Fighter } from '../src/model';
 // Cone of Cold, the SRD's (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28), case 7):
 // fifth level, 1d6 cold a casting
 // level to fifteen, a cone that catches whoever stands from the caster out to where it is aimed, friend or foe, and a
-// Reflex save for half against the SRD's difficulty and half the casting level. This spec is its play-identity test.
+// Reflex save for half against the SRD's difficulty. This spec is its play-identity test.
 const c = new Content('cone-of-cold');
 const cone = Content.abilities.find(a => a.id === 'cone_of_cold')!;
 const effect = cone.effects[0]!;
@@ -42,14 +42,14 @@ describe('Cone of Cold', () => {
   it('throws 1d6 a casting level, to fifteen', () => {
     expect([1, 5, 10, 14, 15, 16, 20].map(mean)).toEqual([3.5, 17.5, 35, 49, 52.5, 52.5, 52.5]);
   });
-  it('is saved against at the SRD\'s difficulty and half the casting level, and a plane\'s law moves it', () => {
-    expect([dc(9, 16), dc(1, 10), dc(20, 18), dc(9, 16, -1)]).toEqual([22, 15, 29, 21]);
+  it('is saved against at the SRD\'s difficulty, and a plane\'s law moves it', () => {
+    expect([dc(9, 16), dc(1, 10), dc(20, 18), dc(9, 16, -1)]).toEqual([18, 15, 19, 17]);
   });
   it('catches the company\'s own warrior in the press with the foes there, each saving, the slot spent once', () => {
     const { events, slots } = cast('press');
     expect(colds(events).map(e => e.target).sort()).toEqual(['g1', 'g2', 'warrior']);
     expect(saves(events).map(e => e.type === 'save' && [e.target, e.kind, e.difficulty])).toEqual([
-      ['warrior', 'reflex', 22], ['g1', 'reflex', 22], ['g2', 'reflex', 22]]);
+      ['warrior', 'reflex', 18], ['g1', 'reflex', 18], ['g2', 'reflex', 18]]);
     expect(slots).toEqual([0, 0, 0, 0, 0]);
   });
   it('halves for whoever saves and not for whoever fails, alike on a replay', () => {

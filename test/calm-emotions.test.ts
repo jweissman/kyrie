@@ -26,12 +26,12 @@ const battle = (seed: string) => {
 const saves = (events: CombatEvent[]) => events.flatMap(e => e.type === 'save' && !e.against ? [e] : []);
 const calmed = (b: Battle) => b.state.combatants.filter(f => f.statuses.some(s => s.id === 'calmed')).map(f => f.id);
 describe('Calm Emotions, by the SRD\'s numbers', () => {
-  it('is a second-level enchantment of Nature, a burst saved against with Will at case 7\'s difficulty', () => {
+  it('is a second-level enchantment of Nature, a burst saved against with Will at the spell’s difficulty', () => {
     const e = calm.effects[0]!;
     expect([calm.spell!.level, calm.spell!.school, calm.spell!.domain, Positions.area(calm), e.save?.kind])
       .toEqual([2, 'enchantment', 'nature', 'burst', 'will']);
     const rolls = saves(battle('a').step({ actor: 'cleric', ability: 'calm_emotions', target: 'g1' }));
-    expect(rolls.every(r => r.type === 'save' && r.difficulty === 16)).toBe(true);
+    expect(rolls.every(r => r.type === 'save' && r.difficulty === 15)).toBe(true);
     expect(rolls.map(r => r.target)).toEqual(expect.arrayContaining(['warrior', 'g1', 'g2']));
   });
   it('calms whoever fails and not whoever saves, a calmed one does nothing, and a blow breaks it', () => {
