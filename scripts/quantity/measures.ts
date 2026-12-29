@@ -241,7 +241,9 @@ export class QuantityMeasures {
         + 'carried on, 99 for none. The band is not met: over eleven lives it read 12 where three had read 3, so it '
         + 'is held by what it reads and may only fall, until OR-10550 is met', read: 'rung2' },
     { id: 'bought', label: '3. One expedition\'s best take against a rung\'s whole shelf (%, the most)', kind: 'band',
-      ceiling: 100, why: 'no rung bought out by one expedition (OR-1124)', read: 'bought' },
+      ceiling: 100, why: 'no rung bought out by one expedition (OR-1124); the median of each life\'s own best take, as '
+        + 'the fifth\'s is (OR-1622), so that it names what a life did: read off the median purse until 29 December, '
+        + 'it had stepped from one life\'s purse to another\'s', read: 'bought' },
     // The dungeon's treasure by level, against the ladder (OR-1129): each level's take pays the rung of its depth.
     { id: 'take1', label: '3. Coin and what a dealer pays for the first level of the reference dungeon', kind: 'band',
       floor: 26, ceiling: 250, why: 'the first level pays the first rung (26 to 250), so that the next rung is a '
