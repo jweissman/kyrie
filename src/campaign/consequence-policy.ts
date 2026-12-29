@@ -98,7 +98,7 @@ const silent = ['canTrain', 'relieves', 'untilTurn', 'dice', 'watch', 'untilDark
   'bringingUp', 'broughtUpNext',
   // Since when somebody has gone along, that they have asked their favour, and when the next may be (bonds.kyr,
   // OR-11135): the favour's own words are its telling.
-  'alongSince', 'askedFavour', 'favourBy', 'favourNext',
+  'alongSince', 'askedFavour', 'insists', 'favourBy', 'favourNext',
   // Marks taken off once what they waited on is done (OR-9563): a pile gathered to its last (belongings.kyr), a rest's
   // meal reckoned (care.kyr's rested), and a band's waiting or forewarning ended with the band or the company's going
   // (inhabitants.kyr's awaits, core.kyr's forewarned), each told by what ended it.

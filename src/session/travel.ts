@@ -32,9 +32,10 @@ export interface Brought { text: string; own?: true; at?: string; kept?: true;
   consequences?: CampaignEvent['consequences'] }
 // How the company stands before a leg and after it: its hurts, and whether it is weary, hungry or out at night.
 // unlit: under the ground with no light to see by (benighted), where what lies in wait is not seen. asked: who of
-// those who go with it has asked something of it (Processes.askers).
+// those who go with it has asked something of it (Processes.askers); again: who has asked it again, and will not wait
+// much longer (Processes.insisting).
 export interface Condition { hp: number; weary: boolean; hungry: boolean; dark: boolean; unlit: boolean;
-  asked: readonly string[] }
+  asked: readonly string[]; again: readonly string[] }
 // What a journey does to the campaign: one ordinary command at a time, as the page would do it.
 export interface Traveller {
   // id: the act the way's row is of, as the row it was chosen from has it, so that it is not looked for again; to:
@@ -192,7 +193,7 @@ export class Travel {
       weary: world.relates('weary') && world.test(ModuleWriter.call('weary', actor)),
       hungry: world.relates('hungry') && world.test(ModuleWriter.call('hungry', actor)),
       dark: this.dark(campaign), unlit: this.unlit(campaign),
-      asked: Processes.askers(campaign) };
+      asked: Processes.askers(campaign), again: Processes.insisting(campaign) };
   }
   // Whether the company is under the ground with nothing to see by: a journey down a way made sure (Descents) had
   // walked on from the daylit forecourt into the dark of the passage-grave, past what a light would have shown.
@@ -297,8 +298,8 @@ export class Travel {
     if (now.hp < before.hp) { return this.stops('hurt', 'Someone was hurt on the way'); }
     // Somebody of the company asking something of it on the leg: Giles had asked for an hour in the bone-house, on the
     // way out, and the journey went on to the church without a word of it (OR-13341).
-    const asker = now.asked.find(who => !before.asked.includes(who));
-    if (asker) { return this.stops('answer', `${this.named(campaign, asker) ?? 'Somebody with you'} asks something of you`); }
+    const asking = this.asking(campaign, now, before);
+    if (asking) { return this.stops('answer', asking); }
     const heard = this.heard(campaign, event, here), asks = heard.why ? ArrivalAttention.asks(campaign) : [];
     const groups = this.groups(campaign), hostile = groups.some(g => this.hostile(campaign, g));
     const reasons: AttentionReason[] = [...heard.reasons, ...asks,
@@ -310,6 +311,11 @@ export class Travel {
     const passed = heard.why ? { passed: heard.why } : {}, after = this.after(now, before, !!leg.inward);
     return after ? { requiresDecision: true, reasons: [...reasons, after.reason], stop: after.stop, ...passed }
       : { requiresDecision: false, reasons, ...passed };
+  }
+  private static asking(campaign: Campaign, now: Condition, before: Condition): string | undefined {
+    const again = now.again.find(w => !before.again.includes(w));
+    const who = again ?? now.asked.find(w => !before.asked.includes(w));
+    return who && `${this.named(campaign, who) ?? 'Somebody with you'} ${again ? 'asks you again' : 'asks something of you'}`;
   }
   private static stops(reason: AttentionReason, stop: string): Attention {
     return { requiresDecision: true, reasons: [reason], stop };

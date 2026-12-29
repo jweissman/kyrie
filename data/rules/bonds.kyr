@@ -149,6 +149,11 @@ Module world_bonds "Standing with people, and what each of them values" {
   Query hasStopped(c: group) means lingered(c) >= 1.
   Query pastAnswering(who: group) means joinedAs(?m, who) and not awake(?m).
   Query favourDue(who: group) means askedFavour(who) and watch(clock) >= favourBy(who) and not pastAnswering(who).
+  // An hour before it is over, not answered, whoever would be lost by it asks again, and says what they will do (`{asker}
+  // asks you again`, scene.mercy): it breaks a rest, and a journey stops for it (OR-13343).
+  Relation insists(group, group).
+  Query favourPresses(who: group, c: group) means askedFavour(who) and favourBy(who) <= watch(clock) + 6
+    and travelsWith(who, c) and not insists(who, c) and not pastAnswering(who).
   // Done for them with less than three hours of it left: what comes of it waits those three (scene.mercy). Read here, for
   // a story staged later counts the hours of its own conditions from its first morning (ClockShift).
   Query answeredLate(who: group) means askedFavour(who) and favourBy(who) < watch(clock) + 18.

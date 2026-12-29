@@ -3,8 +3,9 @@ import { ProcessEnds } from './process-ends';
 import { ProcessMemo } from './process-memo';
 import type { ProcessSource } from './process-view';
 
-// by: who has asked it, where the hour is theirs.
-export interface Asking { here: boolean; left?: number; by?: string }
+// by: who has asked it, where the hour is theirs; again: that they have asked it again (insists, bonds.kyr's), and will
+// not wait much longer.
+export interface Asking { here: boolean; left?: number; by?: string; again?: true }
 // A story by its installation, where it is staged, and whom its core is of.
 interface Core { story: string; place?: string; of: readonly string[] }
 
@@ -25,7 +26,8 @@ export class ProcessAsks {
     const by = !world.relates('askedFavour') ? undefined : asks.flatMap(c => c.of).find(who =>
       world.test(ModuleWriter.call('askedFavour', who)));
     return { here: asks.some(c => c.place && world.one('at', company!) === c.place), ...by ? { by, left:
-      10 * (world.number(ModuleWriter.call('favourBy', by)) - world.number(ModuleWriter.call('watch', 'clock'))) } : {} };
+      10 * (world.number(ModuleWriter.call('favourBy', by)) - world.number(ModuleWriter.call('watch', 'clock'))) } : {},
+    ...by && world.test(ModuleWriter.call('insists', by, company!)) ? { again: true as const } : {} };
   }
   // Who has asked something of the company so far, of those who go with it, answered or not: known from their story as
   // it comes in, on the leg it is asked on, where the rules write that it was asked (askedFavour) only at the next.
@@ -38,6 +40,10 @@ export class ProcessAsks {
     const core = this.cores(module).find(c => asked.get(c.story) === who
       && offered.some(a => a.identity?.installation === c.story && this.answers(at, a)));
     return core && { story: core.story, ...core.place && core.place !== world.one('at', company!) ? { away: core.place } : {} };
+  }
+  // Who has asked it again (insists), and will not wait much longer.
+  static insisting({ world }: ProcessSource): readonly string[] {
+    return world.relates('insists') ? world.related('insists').map(r => r.args[0]!) : [];
   }
   // The stories, each by its installation, whose core is of one who goes with the company, and who that is.
   private static asked(at: ProcessSource): ReadonlyMap<string, string> {

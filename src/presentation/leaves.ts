@@ -81,6 +81,12 @@ export class Leaves {
     const ends = choices.filter(c => r.ends?.has(c.command ?? '')).map(c => r.asks?.get(c.command!));
     return ends.some(a => a?.here) ? ['favour', 'ends'] : ends.some(a => !a) ? ['ends'] : [];
   }
+  // The talk of one who has asked the company again for what they wait on, away from where they asked it, till they are
+  // answered: it had lain behind the page's turn while Giles made up his mind to go (OR-13343).
+  static pressed(s: SceneSubject, open: Choice[], r: Reading): Choice[] {
+    const again = open.map(c => r.asks?.get(c.command!)).some(at => at?.again && !at.here);
+    return again ? s.choices.filter(c => c.opens === 'talk') : [];
+  }
   // The first act on somebody with nothing to say, and each other that is an end (the heifer's fine paid, or begged off
   // her keeper).
   static ends(s: SceneSubject, at: { gentle: Choice; whys: Why[]; r: Reading },

@@ -7,13 +7,13 @@ export type Happening = { id: string; text: string; kind: 'event';
 // Render each voice against the same binding and world as the event. A replay keeps
 // the words that were heard even if a name or a measure later changes.
 export class Happenings {
-  // What a rule writes that a company asleep where it is said has to wake for: a question put to it, or what is done to
-  // it (whoever warns it, stops it, falls on it, takes it or yields to it; a harm; the company gone from where it lay),
-  // and its end.
+  // What a rule writes that a company asleep where it is said has to wake for: a question put to it, or asked again by
+  // one of it who will not wait much longer (insists, bonds.kyr's); or what is done to it (whoever warns it, stops
+  // it, falls on it, takes it or yields to it; a harm; the company gone from where it lay), and its end.
   // By what is written, never by the words (see Interruption.check): "‘Two days,’ says Thamior", which writes no more
   // than that he said it, had broken a night's rest, its six hours to begin again (OR-12523).
-  private static readonly done: ReadonlySet<string> = new Set([PutQuestions.relation, 'warned', 'halts', 'assails',
-    'captured', 'strikes', 'yielded']);
+  private static readonly done: ReadonlySet<string> = new Set([PutQuestions.relation, 'insists', 'warned', 'halts',
+    'assails', 'captured', 'strikes', 'yielded']);
   private static readonly waking = new WeakSet<Happening>();
   static wakes(told: Happening): boolean { return this.waking.has(told); }
   static rouses(effects: readonly Change[], player: string | undefined): boolean {
