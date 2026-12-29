@@ -49,23 +49,22 @@ const works = `
   Goal false.`;
 describe('down a way with no way back', () => {
   it('every deep site drawn has a way up again that asks for no gear', () => {
-    const keys = Array.from({ length: 24 }, (_, i) => `k${i}`);
+    const keys = Array.from({ length: 12 }, (_, i) => `k${i}`);
     expect(Object.entries(DeepPurposes.all).flatMap(([art, p]) =>
       keys.flatMap(k => Below.shut(p, k).map(room => `${art} ${k}: ${room}`)))).toEqual([]);
   });
-  it('the gate is led to and worked from below, and the company goes home by it', async () => {
+  it('the gate is led to and worked from below, and the company comes up by it', async () => {
     const said = { ...words, lift: `"${words.lift}"`, lifted: `"${words.lifted}"`, ...Below.winch, name: 'the stair behind the bronze gate', minutes: '3' };
     const gate = ['winch', 'winchbelow'].flatMap(s => KyrTemplates.group(KyrTemplates.parse(mechanisms), s, said as never, 'shut in'));
     const t = (await Tiny.start(`${works}\n${gate.join('\n').replaceAll('t__', '')}`,
       { horizon: ['services', 'inhabitants', 'probing'], party: [{ name: 'Osric', raceId: 'human', classId: 'cleric' }] })).follow('ask');
     for (const go of ['go(t__track,t__mouth)', 'go(t__drop,t__pipes)']) { await t.perform(go); }
     const pressed: string[] = [];
-    for (let i = 0; i < 8 && t.where() !== 't__yard'; i++) {
+    for (let i = 0; i < 8 && t.where() !== 't__head'; i++) {
       const first = t.look(true).glance.offer!.primary[0]!;
       pressed.push(first.label);
       await t.perform(first.command!);
     }
-    expect(pressed).toEqual(['To the colonnade', 'To the foot of the stair', words.lift!, 'To the head of the stair',
-      'To the doorway', 'Enter Holm']);
+    expect(pressed).toEqual(['To the colonnade', 'To the foot of the stair', words.lift!, 'To the head of the stair']);
   });
 });

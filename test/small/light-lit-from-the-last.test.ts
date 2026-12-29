@@ -67,21 +67,11 @@ describe('a light in its last minutes', () => {
     expect([had(), said.length, said.join(' ').includes('burns low')]).toEqual([true, 2, false]);
     expect(golds(t.follow('bottom'))).toEqual(['To the hall']);
   });
-  // A first-level Light is ten minutes long. It had been in its last minutes as soon as it was cast, and a company with
-  // no other was led to cast it again over each of its four, twice each, and again a room on (OR-13333).
-  it('is no reason to cast a light no longer than the one that burns', async () => {
-    const t = (await Tiny.start(cellar, { party: [{ name: 'Ivo', raceId: 'human', classId: 'mage' }],
-      horizon: ['belongings', 'services', 'inhabitants', 'care'] })).follow('bottom');
-    await t.perform('put_item(t__party_1__candle)');
-    await t.perform('go(t__steps,t__stair)');
-    await t.perform('field_spell(t__member_party_1,conjure_light,t__member_party_1)');
-    expect(t.screen.expedition.flame).toMatchObject({ kind: 'conjured', left: 15 });
-    expect(Kindling.failing(t.screen)).toBe(false);
-    expect(golds(t)).toEqual(['To the hall']);
-  });
   // Cast as a ten minutes of the clock ran out, it went out in the same breath, four times in one walk, and was cast
   // again each time (OR-13495). It lasts its own ten, and what is left of those it is cast in.
-  it('goes out in no breath it is cast in, however late in the ten minutes that is', async () => {
+  // Nor is so short a light in its last minutes as soon as it is cast: a company with no other was led to cast it again
+  // over each of its four, twice each, and again a room on (OR-13333).
+  it('goes out in no breath it is cast in, and is no reason to cast another no longer', async () => {
     const t = (await Tiny.start(cellar, { party: [{ name: 'Ivo', raceId: 'human', classId: 'mage' }],
       horizon: ['belongings', 'services', 'inhabitants', 'care'] })).follow('bottom');
     await t.perform('put_item(t__party_1__candle)');
@@ -93,6 +83,10 @@ describe('a light in its last minutes', () => {
       await t.perform(cast);
       lines.push(...told(t));
       left.push(t.screen.expedition.flame?.left);
+      if (i) { continue; }
+      expect(t.screen.expedition.flame?.kind).toBe('conjured');
+      expect(Kindling.failing(t.screen)).toBe(false);
+      expect(golds(t)).toEqual(['To the hall']);
     }
     expect(lines.join(' ')).not.toContain('fades');
     expect(left).toEqual([15, 13, 11, 9]);
