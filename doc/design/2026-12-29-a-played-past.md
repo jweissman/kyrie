@@ -78,6 +78,17 @@ The old acquaintance (src/world/old-ties.ts), one act for each life:
 ## What it gives up
 
 The first slice asserts its act; it does not play it. It proves the record and its three readers, on which the season
-stands (OR-13581), and then what a companion says of themselves (OR-13601). A season drawn by a table is also coarser than the engine's
-own turns: nobody walks anywhere in it, and an act has a day and no hour. I would take that back only if a turn became a
+stands (OR-13581), and then what a companion says of themselves (OR-13601). A season drawn by a table is also coarser
+than the engine's own turns: nobody walks anywhere in it, and an act has a day and no hour. I would take that back only if a turn became a
 hundred times cheaper.
+
+## Where to go on from
+
+The first slice is built (OR-13600). For the season, in this order:
+
+1. The table of the kinds of act, with three rows only: lent, paid back, quarrelled.
+2. Its player, beside src/world/old-ties.ts, called as the first town is drawn. Its acts are written into the town's own
+   module: a module of a life can assert of the town's people, and not set a measure of theirs.
+3. One line of the village's talk that says a kept act, in place of one written by hand. `bun scripts/census/said-held.ts
+   --list` names those that nothing holds.
+4. The same three rows written as rules, so that a debt can be paid in play.

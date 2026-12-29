@@ -42,7 +42,13 @@ Feature: People pursuing ordinary and extraordinary aims while the company is el
     Wanted: The first village's companions tell more of themselves that nothing holds than anybody (38 sentences of
       data/generation/town/companions.json): a corporal, a whistle, a first grave kept. Each is an act the record keeps,
       something they have, a trait of theirs, or is said as told | the owner, 29 December (asks/2026-12-29-what-beta-was-for.md; DR-580)
-    How: OR-13600's kept act, asserted of the companion where they are written, and read by what they say
-    Status: open (29 Dec)
+    How: OR-13600's kept act, asserted of the companion where they are written, and read by what they say. Learnt of the
+      38: about four are the census's own mistakes (it does not read a table's `{t}_…(party)` as a condition, nor "I am
+      going to" as no claim); most are ornament ("I had thought that was a failing") and are better said of now than
+      held; one is a life worth keeping, Wystan Hale's corporal, the father of Aldous Fenn, whose rag is on the old
+      tree, so that both can tell of it. And a companion says "have it" of a keepsake that then lies on a stone to be
+      taken: it should be given
+    Status: open (29 Dec): a try at all of it is on the branch companions-1229, where the count comes to 6 of the 38,
+      and 76 of the village's 118; its two plays pass, and neither the lint nor CI has been run on it
     When: M22-beta, Game
 
