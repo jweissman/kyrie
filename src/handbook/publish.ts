@@ -9,6 +9,7 @@ import { Encyclopedia, type Land, type Tongue } from './encyclopedia';
 import { EncyclopediaHtml } from './encyclopedia-html';
 import { EncyclopediaBooks } from './encyclopedia-books';
 import { EncyclopediaData } from './encyclopedia-data';
+import { EncyclopediaMarks } from './encyclopedia-marks';
 import { EncyclopediaWords } from './encyclopedia-words';
 import { EncyclopediaOrigins } from './encyclopedia-origins';
 
@@ -48,6 +49,7 @@ export class HandbookPublisher {
     const files = [...Object.entries(EncyclopediaHtml.entryFiles()),
       ...html.reading.ids.map(id => [EncyclopediaWords.leaf(id), html.entryPage(id)] as const)];
     await Promise.all(files.map(([name, text]) => writeFile(join(out, name), text)));
+    await EncyclopediaMarks.write(handbooks.root, out);
     // The same content for the book in the frame, every entry a page of its own (OR-8504): a script setting it, so that
     // a page opened from its file (the contact sheets', a reader's own copy) reads it as a page served does.
     await writeFile(join(out, 'book.js'), `self.kyrieBook=${JSON.stringify(new EncyclopediaData(html.book,

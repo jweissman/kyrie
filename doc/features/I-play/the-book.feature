@@ -158,6 +158,11 @@ Feature: The Book that grows to hold skills, abilities, perks, knowledge, a comp
     In: the book apart's links
     Test: gives a pressed link the entry alone, never its chapter
 
+  Scenario: sends each mark at the size it is drawn, in the paper's ink already, a name's as a ground its class gives
+    Spec: test/small/encyclopedia-emblems.test.ts
+    In: the encyclopedia organised by them (OR-7171)
+    Test: sends each mark at the size it is drawn, in the paper's ink already, a name's as a ground its class gives
+
   Scenario: sets an entry among those it stands among, and a weapon beside its like
     Spec: test/small/encyclopedia-reading.test.ts
     In: the book apart's links
@@ -481,5 +486,11 @@ Feature: The Book that grows to hold skills, abilities, perks, knowledge, a comp
       sends 12 KB where it sent 155, sets out 88 elements where it read 18,732, and is ready in 32 ms where it was 142, on a
       phone in 115 where it was 544. A thing in the pack, asked of the front door, is read on a phone in 283 ms where it was
       807, and a name linked in a scene goes past the front door to its entry. The site is 3,144 files and 13 MB the larger
+      (2) The build writes each mark at 64 pixels beside a name (2 KB) and 128 at a head (7), in the paper's ink, so that no
+      filter lies over any, and a name's is a ground its class gives: an element of its own had asked for its picture anew
+      at each of 589 names, which was more of the wait than the pictures' bytes. A phone's contents, laid out open and then
+      shut at the page's end, are shut as they are met. The page of arms is ready on a phone in 636 ms where it was 928 (five
+      times each way), at 1280 in 236 where it was 312, and sends 325 KB where it sent 1,462; spells on a phone in 747 where
+      it was 874. In the frame the book's cards still draw the game's own pictures
     Status: open (28 Dec)
     When: M22-beta, Game

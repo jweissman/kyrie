@@ -9,6 +9,7 @@ import { CallingPage } from './calling-page';
 import { EncyclopediaContents } from './encyclopedia-contents';
 import { EncyclopediaBooks, type Book } from './encyclopedia-books';
 import { EncyclopediaShelf } from './encyclopedia-shelf';
+import type { MarkSize } from './encyclopedia-marks';
 import { EncyclopediaPlates } from './encyclopedia-plates';
 import { EncyclopediaEmblems } from './encyclopedia-emblems';
 import { EncyclopediaSpells } from './encyclopedia-spells';
@@ -77,8 +78,7 @@ export class EncyclopediaHtml implements EntryInks, ReadingInks {
   entryPage(id: string): string {
     const { title, chapter, body } = this.reading.page(id);
     return this.leaf(`${title} · ${chapter.title} · ${EncyclopediaHtml.title}`, body, { current: chapter.id,
-      styles: `<link rel="stylesheet" href="entry.css"><style>${EncyclopediaContents.inked}</style>`,
-      script: '<script src="entry.js"></script>' });
+      styles: '<link rel="stylesheet" href="entry.css">', script: '<script src="entry.js"></script>' });
   }
   static entryFiles(): Record<'entry.css' | 'entry.js', string> {
     return { 'entry.css': EncyclopediaHtml.styles,
@@ -97,7 +97,7 @@ export class EncyclopediaHtml implements EntryInks, ReadingInks {
     return '<!doctype html>\n<html lang="en"><head><meta charset="utf-8">'
       + `<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="${Folio.ink.table}">`
       + `<title>${EncyclopediaHtml.esc(title)}</title>${set.styles}<script>${EncyclopediaHtml.within}${set.early ?? ''}</script></head>`
-      + `<body>${Folio.keys}<header class="head"><a class="back-to" href="../index.html"><span class="back-sign" aria-hidden="true">${
+      + `<body><header class="head"><a class="back-to" href="../index.html"><span class="back-sign" aria-hidden="true">${
         Signs.whither.Out}</span>The game</a>${this.tabs(set.current)}</header>`
       + `<div class="leaf"><div class="folio">${body}</div></div>${this.peeks.json(body)}${set.script}</body></html>\n`;
   }
@@ -152,7 +152,7 @@ export class EncyclopediaHtml implements EntryInks, ReadingInks {
         this.gathering.chapter(c.id)}</div></header>`
       + `<aside class="toc"><input type="search" id="find" placeholder="Search ${
         EncyclopediaHtml.esc(c.title.toLowerCase())}" aria-label="Search chapter">`
-      + `<details id="chapter-contents" open><summary>Contents</summary><nav aria-label="Contents">${
+      + `<details id="chapter-contents" open>${EncyclopediaContents.shut}<summary>Contents</summary><nav aria-label="Contents">${
         this.contents.toc(c)}</nav></details><ul id="chapter-results"></ul><p id="nothing" role="status" hidden>No entries match.</p></aside><div class="chapter-text">${
         c.sections.map(s => this.section(s, 2)).join('')}`
       + '</div></main>';
@@ -168,7 +168,7 @@ export class EncyclopediaHtml implements EntryInks, ReadingInks {
   private section(s: Section, depth: number): string {
     const h = `h${Math.min(depth, 4)}`;
     const entries = s.entries ?? [];
-    return `<section id="${EncyclopediaWords.section(s)}" class="sec"><${h}>${EncyclopediaContents.mark(s.category)}${
+    return `<section id="${EncyclopediaWords.section(s)}" class="sec"><${h}>${EncyclopediaContents.mark(s.category, 'head')}${
       EncyclopediaHtml.esc(s.title)}</${h}>`
       + EncyclopediaWords.html(s.intro ?? [], this.where, 'intro')
       + (s.table ? this.table(s.table, s.title) : '') + (entries.length ? `<div class="entries${entries.some(e => e.levels) ? ' pages' : ''}">${
@@ -189,9 +189,9 @@ export class EncyclopediaHtml implements EntryInks, ReadingInks {
     return `<thead><tr>${t.head.map(h => `<th scope="col">${EncyclopediaHtml.esc(h)}</th>`).join('')}</tr></thead>`;
   }
   // A row's cells: its name by its emblem, the way to its own page where it is linked there, then the rest.
-  cells(t: Table, row: number, linked: boolean): string[] {
+  cells(t: Table, row: number, linked: boolean, size?: MarkSize): string[] {
     const r = t.rows[row]!, id = t.ids?.[row], name = EncyclopediaHtml.esc(r[0] ?? '');
-    return [`${EncyclopediaContents.mark(t.categories?.[row])}${id && linked ? `<a href="${EncyclopediaWords.leaf(id)}">${name}</a>` : name}`,
+    return [EncyclopediaContents.mark(t.categories?.[row], size) + (id && linked ? `<a href="${EncyclopediaWords.leaf(id)}">${name}</a>` : name),
       ...r.slice(1).map(c => EncyclopediaWords.inline(c, this.where, 'table in the encyclopedia'))];
   }
   // A people's, a calling's, a way's or a kind of life's emblem beside its name, drawn as creation and play draw it
@@ -365,8 +365,6 @@ ${EncyclopediaManual.css}
   // The search: on a chapter page, entries and rows hide as you type; on the title page, every entry by its name.
   static readonly script = `${EncyclopediaHtml.rail}
 (() => {
-  const contents = document.getElementById('chapter-contents');
-  if (contents && matchMedia('(max-width: 1024px)').matches) { contents.open = false; }
   const find = document.getElementById('find');
   const asked = new URLSearchParams(location.search);
   if (EncyclopediaReading.taken(asked)) { return; }

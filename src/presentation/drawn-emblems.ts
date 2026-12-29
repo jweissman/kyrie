@@ -30,10 +30,4 @@ export class DrawnEmblems {
     return this.sheets().filter(s => s.kind === 'plate').flatMap(s => s.cells.map(cell => ({ id: cell,
       src: `paintings/${s.path}/${cell}.webp`, word: s.words?.[cell] ?? cell })));
   }
-  // The emblem as markup, for a page drawn as text (the Encyclopedia): an image of ink on nothing, at the text's size,
-  // said by its category's word (an emblem is a mark, never a control).
-  static html(id: string | undefined, root = '../', className = 'mark'): string {
-    const e = this.of(id);
-    return e ? `<img class="${className}" src="${root}${e.src}" alt="" title="${e.word}" data-emblem="${e.id}">` : '';
-  }
 }

@@ -1,13 +1,14 @@
 import type { Chapter } from './encyclopedia';
 import type { Entry, Section, Table } from './model';
 import type { EntryParts } from './encyclopedia-entry';
+import type { MarkSize } from './encyclopedia-marks';
 import { EncyclopediaWords } from './encyclopedia-words';
 import { HandbookHtml } from './render-html';
 
 // What an entry read alone is set with, the page's own (EncyclopediaHtml), so that it is worded and marked as in its
 // listing: an article's parts, or whole where it is a page deep; and a table's row, its name's cell and the rest.
 export interface ReadingInks { parts(e: Entry): EntryParts; article(e: Entry): string;
-  cells(t: Table, row: number, linked: boolean): string[]; heads(t: Table): string }
+  cells(t: Table, row: number, linked: boolean, size?: MarkSize): string[]; heads(t: Table): string }
 // Where an entry stands in its chapter: its section, the sections about it, and those it stands among, by name.
 interface Placed { chapter: Chapter; section: Section; about: readonly string[]; entry?: Entry; row?: number;
   peers: readonly Peer[] }
@@ -72,7 +73,7 @@ export class EncyclopediaReading {
   }
   // A table's row as an article, its columns its figures.
   private row(t: Table, row: number): string {
-    const [name, ...values] = this.inks.cells(t, row, false);
+    const [name, ...values] = this.inks.cells(t, row, false, 'head');
     const lines = values.map((v, i) => v.replace(/<[^>]*>/g, '').trim()
       ? `<div><dt>${HandbookHtml.esc(t.head[i + 1] ?? '')}</dt> <dd>${v}</dd></div>` : '').join('');
     return `<article class="entry">${EncyclopediaReading.set({ name: name!, over: '', plate: '', after: '',
