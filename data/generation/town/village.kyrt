@@ -64,6 +64,8 @@
   // Whoever is among the bones holds the slab, and nobody goes by them to the vault while they stand; one come up from the
   // deep, on its other side, is let by (data/generation/deep/rooms.kyrt, holder).
   Initially Assert barsFrom({t}_crypt_foe, {t}_crypt_bones). Initially Assert fills({t}_crypt_foe, {t}_crypt_slab).
+  // A beast, whether or not it still breathes: it can be fed, or met by whatever way a calling has with such a thing.
+  Initially Assert bandSort({t}_crypt_foe, sort_beast).
   Initially Assert unlit({t}_crypt). Initially Assert unlit({t}_crypt_bones). Initially Assert unlit({t}_crypt_vault).
   Observe {t}_crypt_trap at {t}_shrine as fixture when true "A trapdoor stands open in the floor, and steps go down." teaches {t}_crypt_way.
   Observe {t}_crypt_scene at {t}_crypt as fixture when true "Low vaults on thick pillars. The names of {town}'s dead are cut in the floor, the oldest worn to nothing.".
@@ -115,10 +117,15 @@
   Rule {t}_crypt_hailed when at(party, {t}_green) and {t}_crypt_untold() and {t}_hailed(?hail) once says "{{t}_priest}, who keeps the church, calls you over to its door. '{?hail} {{t}_crypt_asking}'" teaches {t}_crypt_told { Assert toldBy(party, {t}_priest, {t}_crypt_told). }
   Rule {t}_crypt_called when at(party, {t}_green) and {t}_crypt_untold() and not {t}_hailed(?hail) says "{{t}_priest} calls you over. '{{t}_crypt_asking}'" teaches {t}_crypt_told { Assert toldBy(party, {t}_priest, {t}_crypt_told). }
   Rule {t}_crypt_asked when at(party, {t}_shrine) and {t}_crypt_untold() says "{{t}_priest} points you to the trapdoor. '{{t}_crypt_asking}'" teaches {t}_crypt_told { Assert toldBy(party, {t}_priest, {t}_crypt_told). }
+  // The beast killed, or sent off by a calling's own way with it (quit). One only fed is there still: whoever keeps the
+  // church says so, once, to a company come up from the vault past it.
+  Query {t}_crypt_empty() means dead({t}_crypt_foe) or quit({t}_crypt_foe).
+  Observe {t}_crypt_bones_gone at {t}_crypt_bones as fixture when quit({t}_crypt_foe) and not knows(party, {t}_crypt_quiet) "There is a bed scraped out among the bones, and nothing in it.".
+  Rule {t}_crypt_heard_still when at(party, {t}_shrine) and been(party, {t}_crypt_vault) and tolerates({t}_crypt_foe, party) and not {t}_crypt_empty() and alert({t}_priest) and at({t}_priest, {t}_shrine) and not hostile({t}_priest, party) once says "{{t}_priest} listens at the trapdoor. 'You have your silver, and I still have my lodger.'" { }
   // Whoever keeps the church hears that the beast is dead, and puts the bone-house straight behind the company: what it
   // did is seen by somebody, and the room it comes back through is another than it left.
   Entity {t}_crypt_quiet: fact "The bone-house under the church of {town} is quiet again.".
-  Rule {t}_crypt_thanked when at(party, {t}_shrine) and dead({t}_crypt_foe) and alert({t}_priest) and at({t}_priest, {t}_shrine) and not hostile({t}_priest, party) and not knows(party, {t}_crypt_quiet){!unwronged} says "{{t}_priest} listens at the trapdoor to the quiet. 'Thank you. I can put my dead back in their rows.'" teaches {t}_crypt_quiet { Assert toldBy(party, {t}_priest, {t}_crypt_quiet). }
+  Rule {t}_crypt_thanked when at(party, {t}_shrine) and {t}_crypt_empty() and alert({t}_priest) and at({t}_priest, {t}_shrine) and not hostile({t}_priest, party) and not knows(party, {t}_crypt_quiet){!unwronged} says "{{t}_priest} listens at the trapdoor to the quiet. 'Thank you. I can put my dead back in their rows.'" teaches {t}_crypt_quiet { Assert toldBy(party, {t}_priest, {t}_crypt_quiet). }
   Objective {t}_crypt_go when knows(party, {t}_crypt_told) and not been(party, {t}_crypt_vault) toward {t}_crypt_vault by {t}_crypt "Clear the crypt under the church of {town}.".
   Query {t}_crypt_silver() means carries(party, {t}_crypt_a) or carries(party, {t}_crypt_b) or carries(party, {t}_crypt_c) or carries(party, {t}_crypt_d).
   Query {t}_crypt_sold() means realized({t}_crypt_a) or realized({t}_crypt_b) or realized({t}_crypt_c) or realized({t}_crypt_d).
@@ -128,7 +135,7 @@
 // and given back to whoever keeps the church. The page had told of a candle in the owl's nest, and a company in want of
 // a light had no way to take it (OR-12257).
 --- lost
-  Rule {t}_crypt_left when dead({t}_crypt_foe) once { Assert at({t}_crypt_lost, {t}_crypt_bones). }
+  Rule {t}_crypt_left when {t}_crypt_empty() once { Assert at({t}_crypt_lost, {t}_crypt_bones). }
   Topic {t}_crypt_returned with {t}_priest "Give {{t}_priest} back {lost}" when carries(actor, {t}_crypt_lost) once {
     Says "'I had given that up,' says {{t}_priest}.".
     On discuss { Spend {t}_crypt_lost from actor. Increase standingWith({t}_priest, actor) by 1. }
@@ -145,6 +152,7 @@
 --- foe cat
 >> heard We buried the church cat at harvest. Something is down in my crypt, and it mews.
 >> lost the cat's bell
+  Initially Assert bandSort({t}_crypt_foe, sort_dead).
   Person {t}_crypt_foe "the dead cat of the bone-house" at {t}_crypt_bones {
     Role "the church cat, some months buried, still at its rounds". Species cat. Variant zombie. Numbers 1. Level 1. Temperament territorial. Lair {t}_crypt_bones. Guards {t}_crypt_slab.
     State {t}_crypt_held blocking "The cat sits on the founder's slab.".

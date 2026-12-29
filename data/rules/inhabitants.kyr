@@ -489,8 +489,9 @@ Module inhabitants "How creatures that live somewhere answer those who come into
     and not (memberOf(?m, c) and awake(?m) and levelOf(?m) + 3 >= levelOf(?f)).
   Query hasArt(c: group, a: bandart, g: group) means bandSort(g, ?s) and artOf(?k, a, ?s) and memberOf(?m, c)
     and awake(?m) and hasCalling(?m, ?k) and not farBeyond(g, c).
-  // What the calling notices from next door as it comes in, by a way that can be seen through, and nobody else does
-  // (OR-11385): once a day, of one band, and its way with that band is the easier for it (artRead).
+  // What the calling notices from next door as it comes in, by a way that can be seen through and with a light to see
+  // by, and nobody else does (OR-11385): once a day, of one band, and its way with that band is the easier for it
+  // (artRead).
   Relation artTell(bandart, bandsort, fact). Relation artRead(group, group). Measure artLooks(group).
   Entity art_office_seen: fact "Nobody tied the hands of the dead in {?p}, or shut their eyes. They were never finished.".
     Initially Assert artTell(art_office, sort_dead, art_office_seen).
@@ -511,7 +512,8 @@ Module inhabitants "How creatures that live somewhere answer those who come into
   Query bandNextDoor() means company(?c) and at(?c, ?q) and connects(?w, ?q, ?p) and at(?g, ?p) and bandSort(?g, ?s).
   Rule art_noticed when bandNextDoor() and comesIn(?c) and watch(clock) >= artLooks(?c) and at(?c, ?q)
     and connects(?w, ?q, ?p) and at(?g, ?p) and bandSort(?g, ?s) and able(?g) and visibleTo(?w, ?c) and artTell(?a, ?s, ?f)
-    and hasArt(?c, ?a, ?g) and not tolerates(?g, ?c) and not spokenTo(?g, ?c) and not artRead(?g, ?c) says "{?f}" {
+    and hasArt(?c, ?a, ?g) and not tolerates(?g, ?c) and not spokenTo(?g, ?c) and not artRead(?g, ?c)
+    and not benighted(?c) says "{?f}" {
     Assert artRead(?g, ?c). Set artLooks(?c) to watch(clock) + 144.
   }
   // A fair thing to try, easier with what was noticed, and harder with one that outranks everybody in the company.
@@ -543,11 +545,11 @@ Module inhabitants "How creatures that live somewhere answer those who come into
       If not artBold(ownart), Set patience(hearers) to watch(clock) + 1.
     }
     Result "You say it to the last word. Where {hearers} stood there is dust, and it settles." when not distinct(ownart, art_office).
-    Result "Shield arm first, a step at a time, you walk {hearers} out by the far way." when not distinct(ownart, art_drive).
-    Result "The stone goes clattering off down the dark, and {hearers} after it." when not distinct(ownart, art_stone).
+    Result "Shield arm first, a step at a time, you walk {hearers} off." when not distinct(ownart, art_drive).
+    Result "The stone goes clattering off, and {hearers} after it." when not distinct(ownart, art_stone).
     Result "Two fingers, the left cuff. {hearers} had not looked for one of the trade down here, and the way is yours." when not distinct(ownart, art_sign).
     Result "It hangs there, burning. By the time it goes out there is nobody left to read it." when not distinct(ownart, art_wonder).
-    Result "You sit until your breath is the slowest thing in the room. After that you are let be." when not distinct(ownart, art_sit).
+    Result "You sit until your breath is the slowest thing there. After that you are let be." when not distinct(ownart, art_sit).
     Result "You give your scent, your open hands, and time. {hearers} will know you again." when not distinct(ownart, art_gentle).
     Otherwise "You say it to the last word, and nobody here is listening." when not distinct(ownart, art_office).
     Otherwise "You go in shield arm first. It is like leaning on a wall that bites." when not distinct(ownart, art_drive).
@@ -556,6 +558,19 @@ Module inhabitants "How creatures that live somewhere answer those who come into
     Otherwise "It goes out like a match in the rain." when not distinct(ownart, art_wonder).
     Otherwise "You sit, and your knee clicks like a lock." when not distinct(ownart, art_sit).
     Otherwise "You give your scent, and it is the wrong one today." when not distinct(ownart, art_gentle).
+  }
+  // Any beast would sooner have a dinner than a fight (asperity.md: "by a crust of bread and a sack"): whoever has the
+  // food throws it past them, and is let be. No die is thrown: the price is the way by, and it is a rest the company
+  // will not have. It lives, and whoever wanted it gone still does (OR-13520).
+  Action throw_food(actor: group, hearers: group, site: place) "Throw {hearers} a day's food" before hearers {
+    Time 2 minutes.
+    Description "It goes after the food, and you are let be. It costs you a ration.".
+    Requires bandSort(hearers, sort_beast) and able(hearers) and not tolerates(hearers, actor)
+      and not assails(hearers, actor) and not routed(hearers) and warned(hearers, actor)
+      and not farBeyond(hearers, actor) and quantity(actor, rations) >= 1.
+    On success { Decrease quantity(actor, rations) by 1.
+      Assert tolerates(hearers, actor). Retract warned(hearers, actor). }
+    Result "You throw it well past {hearers}, and nothing there is looking at you any more.".
   }
   // The dead that fall on whoever comes in hear it from the next room, by a way that can be seen through, one lot of
   // them to a room (as drawnFirst); and come to whoever has said it badly.
