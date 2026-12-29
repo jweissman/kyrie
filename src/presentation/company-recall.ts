@@ -366,9 +366,13 @@ export class CompanyRecall {
     return here && at.get(here)!.includes(id) ? here
       : CompanyRecall.of(campaign).sawAt(id) ?? Knowing.toldAt(campaign, id) ?? this.home(campaign, id);
   }
-  // Where what an aim is toward is to be come to: as its author says, else where the company knows it to be.
-  static toward(campaign: CampaignView, t?: { actionAt?: string; subject?: string }): string | undefined {
-    return t?.actionAt ?? (t?.subject ? this.where(campaign, t.subject) : undefined);
+  // Where what an aim is toward is to be come to: as its author says, else where the company knows it to be; or, never
+  // seen nor told of, at the one place that the aim's own words say (said: "ask Finnan at Finnan's house about them",
+  // of a debt whose life had not met him: it had been led off the green into the woods, and straight back).
+  static toward(campaign: CampaignView, t?: { actionAt?: string; subject?: string }, said: readonly string[] = []):
+    string | undefined {
+    const at = t?.actionAt ?? (t?.subject ? this.where(campaign, t.subject) : undefined);
+    return at ?? (t?.subject && said.length === 1 ? said[0] : undefined);
   }
   // The same, of somebody to be asked along: never where they were only said to be, once the company has stood there
   // and they were not (DR-510: the hands of a village keep hours, and one told of on a life's first page, on the green,
