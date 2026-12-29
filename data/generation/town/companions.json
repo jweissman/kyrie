@@ -6,7 +6,7 @@
    "name": "Wystan Hale",
    "capability": "woodcraft",
    "rankup": "Wystan Hale walks a little way ahead for a while, and when he drops back he does not say why, only: 'I have decided you are people I should be ashamed to lie to. I did not expect that.'",
-   "howtext": "'Like being let off a chain,' says Wystan Hale, 'and finding I had forgotten the use of my legs.' He thinks. 'You ask me what I think, which my sergeant never did. I find I am thinking it.'",
+   "howtext": "'Like being let off a chain,' says Wystan Hale, 'and my legs do not know what to do yet.' He thinks. 'You ask me what I think. I find I am thinking it.'",
    "questions": [
     {
      "when": "knows(party, {t}_roadwood_grant)",
@@ -44,7 +44,7 @@
       },
       {
        "label": "'Say nothing. Stand beside him until he speaks.'",
-       "says": "Wystan Hale lets out a long breath. 'My corporal did that,' he says. 'It always worked. It was like being forgiven by weather.'",
+       "says": "Wystan Hale lets out a long breath. 'Corporal Fenn would have done that,' he says. 'It is like being forgiven by weather.'",
        "trait": "mercy",
        "regard": 2
       },
@@ -57,12 +57,12 @@
      ]
     },
     {
-     "when": "at(party, {t}_stones_tree)",
-     "ask": "Wystan Hale touches a rag on the old tree. 'My corporal's mother tied one here the day he left for the castellan's company. She told him if he came back he was to take it down himself. He did not come back. Aldous's father was my corporal, I think I said. I do not know what to do about the rag.'",
+     "when": "at(party, {t}_stones_tree) and remembers({t}_manor_keeper, {t}_corporal_rag)",
+     "ask": "Wystan Hale touches a rag on the old tree. 'My corporal's mother tied one here the day he left for the castellan's company. He was to take it down himself when he came back. He did not come back. He was Aldous Fenn's father. I do not know what to do about the rag.'",
      "answers": [
       {
        "label": "'Tie another beside it. Leave the first. Let it be a company.'",
-       "says": "'A company,' says Wystan Hale. 'Yes. That is more than he ever had.'",
+       "says": "'A company,' says Wystan Hale. 'Yes. He would like that.'",
        "trait": "mercy",
        "regard": 2
       },
@@ -82,14 +82,14 @@
     }
    ],
    "appraise": {
-    "candour": "'You say what you think and you pay for it,' says Wystan Hale. 'I knew men like that. They were not easy to serve under, and I would have followed any of them into a ditch.'",
+    "candour": "'You say what you think and you pay for it,' says Wystan Hale. 'That is not easy to serve under. I would follow it into a ditch.'",
     "mercy": "'You think first of what it does to the one who has least,' says Wystan Hale. 'It will get you killed one day. I should like to be there to see it does not.'",
-    "thrift": "'You count,' says Wystan Hale. 'Always the cost, always the use. I used to think that was cold. I stood at a chain for seven years because someone counted a different sum from mine. I begin to see its use.'"
+    "thrift": "'You count,' says Wystan Hale. 'Always the cost, always the use. It sounds cold. I begin to see its use.'"
    },
    "paragon": {
     "place": "{t}_stones_tree",
     "label": "Tie a rag on the old tree beside the corporal's, with Wystan Hale",
-    "says": "Wystan Hale takes a strip of grey cloth from his coat, which he has evidently carried for a long time, and ties it beside an older one gone white with weather. He stands a while with his hand on the knot. 'There,' he says. 'Corporal Fenn. I have stood at the wrong chain. I would like you to have known that I knew.' He turns to you. 'I have a whistle of his that he gave me when I was nineteen. It was for calling the line in a wood. It will call the line for you. I have never given it to anyone.'",
+    "says": "Wystan Hale takes a strip of grey cloth from his coat and ties it beside an older one gone white with weather. He stands a while with his hand on the knot. 'There,' he says. 'Corporal Fenn. It was the wrong chain, and I know it.' He turns to you, and puts a whistle in your hand. 'This was his, for calling the line in a wood. It will call the line for you.'",
     "giftname": "the corporal's whistle",
     "giftdesc": "A boxwood whistle on a thong, worn pale where a thumb goes, that calls a scattered line together in a wood. It knows the trees as a corporal knew them, which is by their sound.",
     "effect": "",
@@ -101,7 +101,7 @@
    "name": "Isaure Venn",
    "capability": "lore",
    "rankup": "Isaure Venn stops, in the middle of a sentence about an inscription, and says without looking up: 'I have started to read your face the way I read stone. Please do not take it as an insult. It is the highest thing I know how to do.'",
-   "howtext": "'Like being a footnote,' says Isaure Venn, 'in a book that is finally being *written*. I have copied things for years that nobody has done anything with. You *do* things. It is rather alarming and I do not wish it to stop.'",
+   "howtext": "'Like being a footnote,' says Isaure Venn, 'in a book that is finally being *written*. You *do* things. It is rather alarming and I do not wish it to stop.'",
    "questions": [
     {
      "when": "at(party, {t}_stones_hall)",
@@ -121,7 +121,7 @@
       },
       {
        "label": "'Depends who is paying for the truth.'",
-       "says": "Isaure Venn laughs, not unkindly. 'You are the first person who has said that aloud. Everyone else thought it.'",
+       "says": "Isaure Venn laughs, not unkindly. 'Most people only think that,' she says.",
        "trait": "thrift",
        "regard": 0
       }
@@ -139,13 +139,13 @@
       },
       {
        "label": "'I should have found some way to soften it first.'",
-       "says": "'Soften,' says Isaure Venn, with care. 'It is a verb scholars use for ink. I had not thought of using it for people.'",
+       "says": "'Soften,' says Isaure Venn, with care. 'It is a verb scholars use for ink. It may do for people.'",
        "trait": "mercy",
        "regard": 2
       },
       {
        "label": "'No. I should have kept it, and taken a fee for not showing it.'",
-       "says": "Isaure Venn's pen stops. 'I see,' she says. 'I think that is very likely what most people with papers do. I have been very naive about that, and I thank you for the lesson.'",
+       "says": "Isaure Venn's pen stops. 'I see,' she says. 'I think that is very likely what most people with papers do. It is as well to be told.'",
        "trait": "thrift",
        "regard": 0
       }
@@ -178,7 +178,7 @@
    ],
    "appraise": {
     "candour": "'You want the thing as it is,' says Isaure Venn. 'It makes you a hard travelling companion for someone who likes a theory. I hope you never change.'",
-    "mercy": "'You keep wondering who it will hurt,' says Isaure Venn. 'I had thought that was a failing in a person who wants the truth. I am revising the opinion.'",
+    "mercy": "'You keep wondering who it will hurt,' says Isaure Venn. 'It looks like a failing, in a person who wants the truth. I am revising the opinion.'",
     "thrift": "'You ask what everything is *for*,' says Isaure Venn. 'It irritates me and it is perfectly right: the Empire asked the same, and look what it left us.'"
    },
    "paragon": {
@@ -204,13 +204,13 @@
      "answers": [
       {
        "label": "'Yes. The dead are watching even when they are not.'",
-       "says": "'Even when they are not,' says Brother Anselm Tarr. 'There is a text on that. It is not very good. You have said it better.'",
+       "says": "'Even when they are not,' says Brother Anselm Tarr. 'There is a text on that. It is not very good. Yours is better.'",
        "trait": "candour",
        "regard": 2
       },
       {
        "label": "'I should have wanted to, and I do not know that I should have.'",
-       "says": "He looks at you for a long time. 'Thank you,' he says. 'That is the first honest thing anyone has said to me about faith.'",
+       "says": "He looks at you for a long time. 'Honest,' he says. 'Thank you.'",
        "trait": "mercy",
        "regard": 2
       },
@@ -258,7 +258,7 @@
       },
       {
        "label": "'I should think more of you. It is brave.'",
-       "says": "He laughs, once, painfully. 'Brave. I have never been called brave. I have been called difficult.'",
+       "says": "He laughs, once, painfully. 'Brave. The word at the shrine is *difficult*.'",
        "trait": "mercy",
        "regard": 2
       },
@@ -273,17 +273,17 @@
    ],
    "appraise": {
     "candour": "'You speak plainly even where plain speech is a risk,' says Brother Anselm Tarr. 'It is not a virtue the house teaches. I should like to know where you learned it.'",
-    "mercy": "'You are gentle,' says Brother Anselm Tarr, 'at some cost, I think. I have seen that in saints. I have also seen it in people who were afraid. I cannot tell which you are. I do not think it matters.'",
-    "thrift": "'You count the cost,' says Brother Anselm Tarr. 'The house calls that worldliness. The house has not walked three days to find out whether a coin is idolatry. I am not sure the house is right.'"
+    "mercy": "'You are gentle,' says Brother Anselm Tarr, 'at some cost, I think. Saints are like that. So are people who are afraid. I cannot tell which you are, and I do not think it matters.'",
+    "thrift": "'You count the cost,' says Brother Anselm Tarr. 'The house calls that worldliness. I am not sure the house is right.'"
    },
    "paragon": {
     "place": "{t}_stones_under",
     "label": "Keep a vigil in the undercroft with Brother Anselm Tarr",
-    "says": "Brother Anselm Tarr kneels at the foot of the niches and does not pray, quite; he sits with his hands open in his lap and lets the dark do what it will. You sit beside him a long time. Somewhere in the stone the chime stirs and does not ring. 'There,' he says at length, very softly. 'That is the thing I could not find in the books. It does not ask. The dead do not ask for anything. They are only *kept*.' He wipes his face, unashamed. 'The faith says the dead are in the god's keeping. I think it is simpler than that, and I think the god would not mind. Whoever keeps them, keeps them. I have decided to be a person who keeps things.' He takes a small grey lamp from his cloak. 'It was my first. It burns whether or not anyone is looking. Have it.'",
+    "says": "Brother Anselm Tarr kneels at the foot of the niches and does not pray, quite; he sits with his hands open in his lap and lets the dark do what it will. You sit beside him a long time. Somewhere in the stone the chime stirs and does not ring. 'There,' he says at length, very softly. 'That is the thing I could not find in the books. It does not ask. The dead do not ask for anything. They are only *kept*.' He wipes his face, unashamed. 'The faith says the dead are in the god's keeping. I think it is simpler than that, and I think the god would not mind. Whoever keeps them, keeps them. I am going to be a person who keeps things.' He takes a small grey lamp from his cloak, and puts it in your hand. 'It burns whether or not anyone is looking. Have it.'",
     "giftname": "the acolyte's grey lamp",
-    "giftdesc": "A small grey tin lamp, trimmed with care, that burns steadily with a light that lets you see what a person means as well as what they say. Brother Anselm Tarr carried it for ten years and never once let it go out.",
+    "giftdesc": "A small grey tin lamp, trimmed with care, that burns steadily with a light that lets you see what a person means as well as what they say. It was Brother Anselm Tarr's.",
     "effect": "",
-    "after": "A grey lamp burns, trimmed and steady, on the ledge of the lowest niche: the only light in the undercroft that has not been brought in by someone."
+    "after": "Before the lowest niche the dust is worn smooth, where two people knelt a long while."
    }
   }
  ]

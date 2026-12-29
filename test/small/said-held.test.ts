@@ -22,9 +22,9 @@ describe('what is said and not held', () => {
       topic('true', 'Assert knows(actor, t_fact).'), topic('able(t_smith) and at(t_smith, t_smithy)')])
       .toEqual(['held', 'held', 'noted', 'bare']);
   });
-  // Only how an old acquaintance knew them and what they want, until those are played (OR-13581).
+  // Only what an old acquaintance wants, until the village's days are played (OR-13581).
   it('finds nothing of the village\'s own held by nothing but its old acquaintances', () => {
     const bare = SaidHeld.bare(SaidHeld.judged(SaidHeld.village));
-    expect(bare.filter(j => !/(?:backgrounds|old-ties)\.json$/.test(j.file)).map(j => j.text)).toEqual([]);
+    expect(bare.filter(j => !/old-ties\.json$/.test(j.file)).map(j => j.text)).toEqual([]);
   });
 });

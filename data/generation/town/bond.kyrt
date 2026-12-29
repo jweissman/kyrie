@@ -27,11 +27,9 @@
   }
 --- paragon
   Kind {c}_gift_kind "{giftname}" like ashwood_charm granting {capability} worth 6 weighing 1 described "{giftdesc}".
-  Entity {c}_gift_fact: fact "{giftname}, set down on the stone for whoever will carry it.".
-  Item {c}_gift "{giftname}" is {c}_gift_kind at {place} hidden until {c}_gift_fact.
   Topic {c}_paragon_topic with {c} "{label}" when travelsWith({c}, party) and {c}_rank2(party) and at(party, {place}) and not {c}_paragon(party) once {
     Says "{says}".
-    On discuss { Assert {c}_paragon(party). Assert knows(actor, {c}_gift_fact). {!effect} }
+    On discuss { Assert {c}_paragon(party). Give {c}_gift_kind to actor. {!effect} }
   }
   Observe {c}_paragon_after at {place} when {c}_paragon(party) "{after}".
 // ---- The first town's standing (OR-2520): a path to companionship with its people, written by

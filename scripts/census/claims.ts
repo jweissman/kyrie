@@ -39,7 +39,8 @@ export class Claims {
   private static readonly question = /\?[’'"”)]*$/;
   private static readonly writing = /\b[A-Z]{3,}(?:[ ,.’'-]+[A-Z]{2,}){2,}/;
   private static readonly written = /\b(?:inscription|reads,|[Oo]n the wall:|(?:has|is) written|letter says|tablet)/;
-  private static readonly unreal = /\b(?:would|could|will|hope|might|should|if|unless|may|let us|let me|must|shall)\b/i;
+  private static readonly unreal = new RegExp(String.raw`\b(?:would|could|will|hope|might|should|going to|if|unless|`
+    + String.raw`may|let us|let me|must|shall)\b`, 'i');
   private static readonly gone = this.any(['makers', 'builders', 'Barrow-Kin', 'Delvers', 'Wardens', 'Stone-Singers',
     'Singers', '[Oo]ld (?:ones|folk|people|kings?)', 'Empire', 'cantors?', 'founder', 'first king', 'brothers who',
     'long ago', 'plague', 'quarrymen', '[Rr]aiders', 'hundred years',

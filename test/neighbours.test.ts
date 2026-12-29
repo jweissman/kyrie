@@ -111,8 +111,6 @@ describe('the first town’s neighbours', () => {
     expect(j.offers('Read the scored-out word on the dais')).toBe(true);
     await j.play('Read the scored-out word on the dais');
     expect(Placed.holds(j, 'knows', 'party', r('s1_rubbed_word'))).toBe(true);
-    await j.play('primer: Take');
-    expect(Placed.carried(j, r('s1_iv_gift'))).toBe(true);
     expect(Placed.holds(j, 'capable', 'party', 'lore')).toBe(true);
   }, 240000);
 });

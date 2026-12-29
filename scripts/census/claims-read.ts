@@ -73,7 +73,7 @@ export class ClaimsRead {
     return at.out;
   }
   private static readonly notes = /^(?:about|note|notes|why|label|_.*)$/;
-  private static readonly kyr = /^\w+\([^)]*\)|^(?:not|Assert|Set) /;
+  private static readonly kyr = /^[\w{}]+\([^)]*\)|^(?:not|Assert|Set) /;
   private static walk(v: unknown, key: string, own: string, at: Table) {
     if (typeof v === 'string') { this.row(v, key, own, at); return; }
     if (Array.isArray(v)) { v.forEach(x => { this.walk(x, key, own, at); }); return; }

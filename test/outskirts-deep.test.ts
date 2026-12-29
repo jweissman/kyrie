@@ -53,6 +53,16 @@ describe('the Hall, below stairs and in its papers', () => {
     expect(j.offers('Ask Wystan Hale to join the company')).toBe(true);
     await j.play('Ask Wystan Hale to join the company');
     expect(j.campaign.world.related('travelsWith').some(x => x.args[0] === r('s1_manor_keeper'))).toBe(true);
+    // What he says of his corporal is an act the record keeps, and the reeve, whose father that was, has it too (OR-13601).
+    const rag = 'Ask Aldous Fenn about the rag on the old tree', green = r('s1_green');
+    expect(['s1_manor_keeper', 's1_reeve'].map(who => Placed.holds(j, 'witnessed', r(who), r('s1_corporal_rag'))))
+      .toEqual([true, true]);
+    expect(j.offers(rag)).toBe(false);
+    Placed.at(j, r('s1_stones_tree'));
+    await j.play('==+1');
+    expect(Placed.holds(j, 'region__s1_manor_keeper_q3_asked', 'party')).toBe(true);
+    Placed.at(j, green);
+    await j.play('==+1', rag);
   }, 240000);
 
   // Said to any stranger who asks, and an aim once the company has been where the chain hangs (OR-11930).
