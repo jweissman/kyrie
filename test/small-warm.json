@@ -855,7 +855,7 @@
     "test/small/light-fallen.test.ts": 268,
     "test/small/light-left.test.ts": 132,
     "test/small/light-lint.test.ts": 28,
-    "test/small/light-lit-from-the-last.test.ts": 547,
+    "test/small/light-lit-from-the-last.test.ts": 933,
     "test/small/light-two-shops.test.ts": 1466,
     "test/small/likeness-pip.test.ts": 1,
     "test/small/likenesses.test.ts": 40,
@@ -1543,6 +1543,7 @@
     "test/small/writers.test.ts": 101,
     "test/small/yard.test.ts": 719,
     "test/small/zx-depth-said.test.ts": 9,
-    "test/small/zx-light.test.ts": 105
+    "test/small/zx-light.test.ts": 105,
+    "test/small/shut-in-below.test.ts": 352
   }
 }
