@@ -208,6 +208,11 @@ Feature: Spells and rites with targets, needs, costs, durations and consequences
     In: Metamorphosis
     Test: borrows a wolf trip, a constrictor hold and spider venom only on landed bites
 
+  Scenario: A melded staff lends no spell
+    Spec: test/metamorphosis.test.ts
+    In: One casting in many bodies
+    Test: lists a staff’s power only while its bearer can use it
+
   Scenario: Shapechange includes the earlier forms
     Spec: test/metamorphosis.test.ts
     In: Metamorphosis

@@ -22,15 +22,19 @@ export class EffectSummary {
     if (save.lesser) { return `shortens it to ${save.lesser === 1 ? 'a round' : `${save.lesser} rounds`}`; }
     return 'avoids it';
   }
+  // The condition alone omits the borrowed action or the choice of bodies.
+  private static special(id: string) {
+    return SpellModes.change(id) || SpellModes.summit(id) || id === 'celerity';
+  }
   static detailed(ability: ArenaAbility) {
-    if (SpellModes.change(ability.id)) { return true; }
+    if (this.special(ability.id)) { return true; }
     return Targeting.wounds(ability.effects) || !!Volley.burst(ability.effects, ability.area)
       || ability.effects.some(e => e.kind === 'dismiss' || e.rolledHitDice || e.targetHp);
   }
   // The short effect template cannot express a group limit, alternate harm, a conditional escape or what seeing
   // through a shadow leaves of it.
   static complex(ability: ArenaAbility): boolean {
-    if (SpellModes.change(ability.id)) { return true; }
+    if (this.special(ability.id)) { return true; }
     return !!Volley.burst(ability.effects, ability.area) || !!(ability.world && ability.spell)
       || (ability.effects[0]?.kind === 'enervate' && Targeting.wounds(ability.effects))
       || !!ability.spell?.sustain || !!ability.spell?.zoneDuration || !!ability.spell?.shadow

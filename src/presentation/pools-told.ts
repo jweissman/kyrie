@@ -15,6 +15,11 @@ export class PoolsTold {
     [/^min\((\d+), (\d+) \* #castingLevel\)$/, '$2 a caster level (to $1)']];
   // A cap on the casting level, in words: one a level to so many, or one every so many.
   static capped(formula: string): string {
+    const dice = formula.match(/^roll\(max\(1, floor\(cappedLevel\((\d+)\) \/ (\d+)\)\), (\d+)\)$/);
+    if (dice) {
+      const [, cap, step, sides] = dice, most = Math.max(1, Math.floor(Number(cap) / Number(step)));
+      return `1d${sides} per ${step} caster levels, at least 1d${sides}, to ${most}d${sides}`;
+    }
     const odd = formula.match(/^roll\(floor\(\(cappedLevel\((\d+)\) \+ 1\) \/ 2\), (\d+)\)$/);
     if (odd) {
       return `1d${odd[2]} at first level, another every two levels, to ${Math.ceil(Number(odd[1]) / 2)}d${odd[2]}`;

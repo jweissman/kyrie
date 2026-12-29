@@ -1909,6 +1909,11 @@ Feature: Fights that cost
     In: Celerity
     Test: pays once, guards before the blow and loses exactly the next turn
 
+  Scenario: A borrowed shape never extends the daze
+    Spec: test/celerity.test.ts
+    In: Celerity
+    Test: borrows a body but loses just one turn even with Faerie Charm
+
   Scenario: A spell without power stays out of the hand
     Spec: test/celerity.test.ts
     In: Celerity

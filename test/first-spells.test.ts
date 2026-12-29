@@ -87,6 +87,8 @@ describe('the spells shown at creation', () => {
     }
   });
   it('shows every spell without leaking a dice expression into the preview', () => {
+    const blast = Content.abilities.find(a => a.id === 'whelming_blast')!;
+    expect(SpellLines.of(blast)).toContain('1d6 per 2 caster levels, at least 1d6, to 5d6');
     for (const a of Content.abilities.filter(a => a.spell)) {
       expect(SpellLines.of(a), a.id).not.toMatch(/floor\(|roll\(|cappedLevel|bonusSpellDC|#|undefined|^$/i);
     }

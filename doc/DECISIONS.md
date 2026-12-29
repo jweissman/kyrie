@@ -4294,7 +4294,7 @@ Source: asks/2026-12-29-wizard-inventory.md.
 Continue DR-562. Carry an enchantment on the weapon through a change of hands and check the
 result against a creature’s defenses. Source: asks/2026-12-29-srd-weapon-spells.md.
 
-### DR-591 · Close the wizard list · 2026-12-29 · active
+### DR-605 · Close the wizard list · 2026-12-29 · active
 
 Pursue every wizard title at its printed level. Check the effect in play and report the remaining
 differences separately. Adds to DR-563. Source: asks/2026-12-29-wizard-closure.md.
@@ -4302,7 +4302,7 @@ differences separately. Adds to DR-563. Source: asks/2026-12-29-wizard-closure.m
 ### DR-566 · Start on the extended spell list · 2026-12-29 · active
 
 Bring over supplement spells the existing engine can play. Keep their sources and limits visible
-and count the Revised SRD separately. Adds to DR-591. Source: asks/2026-12-29-extended-spells.md.
+and count the Revised SRD separately. Adds to DR-605. Source: asks/2026-12-29-extended-spells.md.
 
 ### DR-567 · Fill the advancement paths of every playable calling · 2026-12-29 · active
 
@@ -4390,6 +4390,14 @@ original expiry and dispel group. An animal melds the wearer’s gear until the 
 A winged scout can chart a neighbouring place for the company without marking a visit.
 
 Source: asks/2026-12-29-more-bodies.md. Adds to DR-602. Capability: III-simulation/spell-anatomy.feature. Rows: OR-9878.
+
+### DR-606 · Review the SRD work in play · 2026-12-29 · active
+
+Check spell previews, borrowed actions and borrowed bodies together. Celerity costs the
+next turn even when a trait lengthens spells. A melded staff lends no act on the sheet
+or in the fight.
+
+Source: asks/2026-12-29-srd-roundout.md. Adds to DR-603 and DR-604. Capability: I-play/fights.feature.
 
 ### DR-592 · A virtue is what it inclines its bearer to, what it does as a fight begins, and an act of its own; two borne together are written as one is · 2026-12-29 · active
 

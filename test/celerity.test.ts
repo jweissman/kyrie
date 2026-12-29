@@ -8,8 +8,12 @@ import { Content } from '../src/content';
 import { adept } from './support/spell-trial';
 
 const pick = (b: Battle, id: string) => b.legalCommands().find(c => c.ability === id)!;
-const meet = (activeTime = false, knows: boolean | 'empty' | 'blocked' = true) => {
+const meet = (activeTime = false, knows: boolean | 'empty' | 'blocked' | 'faerie' = true) => {
   const hero = adept(['defend', 'magic_missile', 'time_stop', 'ethereal_jaunt', ...knows ? ['celerity'] : []]);
+  if (knows === 'faerie') {
+    hero.traits = [...hero.traits ?? [], 'enchanting'];
+    hero.abilities.push('shapechange');
+  }
   if (knows === 'empty') { hero.ready = hero.ready!.map(() => []); hero.slots!.fill(0); }
   if (knows === 'blocked') { hero.statuses.push({ id: 'broken_mind', remaining: 100 }); }
   const foe = new Content('f0').creature('zombie', 'f0', 'goblins', 1);
@@ -71,6 +75,16 @@ describe('Celerity', () => {
       expect(b.events.filter(e => e.type === 'skip' && e.actor === 'mage')).toMatchObject([{ held: 'dazed' }]);
       expect(b.view.combatants[0]!.statuses.some(s => s.id === 'dazed')).toBeFalse();
     }
+  });
+  it('borrows a body but loses just one turn even with Faerie Charm', () => {
+    const b = meet(false, 'faerie');
+    b.step(pick(b, 'celerity'));
+    b.step(pick(b, 'shapechange__mouse'));
+    for (let i = 0; i < 20 && !b.view.outcome && b.acting !== 'mage'; i++) { b.act(); }
+    expect(b.events.filter(e => e.type === 'skip' && e.actor === 'mage')).toMatchObject([{ held: 'dazed' }]);
+    b.step(pick(b, 'shapechange__become_eagle'));
+    expect(b.view.combatants[0]!.slots![8]).toBe(1);
+    expect(b.acting).toBe('mage');
   });
   it('never offers a reaction without a slot or under a casting ban', () => {
     for (const why of ['blocked', 'empty'] as const) {
