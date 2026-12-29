@@ -5,10 +5,12 @@ import { FirstHour } from '../../support/first-hour';
 // November, "really dialing things back … make sure the game is interesting and plays on this basis"; register
 // OR-2090). On the reference seed, a life made by the engine's own creation as each of the core's callings (no
 // ancestry asked, the perk asked last since 28 December, OR-153; the reason for coming the world's own) and followed by
-// the page's leads alone: it stands at the stair under the fallen stones within the dozen moves every reason holds to
-// (World › Every life finds the deep), and is still standing through the town, the old woods and the barrow's first
-// rooms. In its fights the monk strikes in flurries and kicks round; the mage is offered Light in the dark. What each
-// alone can do with the barrow's locks, traps and dark is pinned in a fragment beside this one (the thief's, the
+// the page's leads alone: it stands in the founder's vault under the village's church, whose broken wall opens on the
+// deep, within a dozen moves, and by the end of its hour at the stair under the fallen stones, come to by that wall
+// (DR-510, 28 December: until then the stair itself was the dozen moves', by the old woods), and is still standing
+// through the village, the crypt and the barrow's first rooms. In its fights the monk strikes in flurries and kicks
+// round; the mage is offered Light in the dark. What each alone can
+// do with the barrow's locks, traps and dark is pinned in a fragment beside this one (the thief's, the
 // monk's, the mage's and the warrior's first hours, the warrior's sweeping and cleaving in the last). The mage is
 // walked on through the robbers' captain in a side recess (34 moves). The thief and the monk, for whom the captain's
 // parley failed is a fight that could end them, are walked forty moves with any words to a band the page leads with
@@ -40,8 +42,9 @@ const begun = (h: Awaited<ReturnType<typeof made>>) => { found(h); expect(h.stan
 const found = (h: Awaited<ReturnType<typeof made>>) => {
   expect([h.asked.includes('you'), h.asked.at(-1)]).toEqual([false, 'perk']);
   expect(h.callings).toEqual(['warrior', 'mage', 'thief', 'cleric', 'ranger', 'monk']);
+  expect(h.deep, h.log.join('\n')).not.toBeNull();
+  expect(h.deep!).toBeLessThanOrEqual(12);
   expect(h.stair, h.log.join('\n')).not.toBeNull();
-  expect(h.stair!).toBeLessThanOrEqual(12);
   // The barrow is named as it is seen, never "the old dead" as a place one goes into (OR-2760).
   expect([...h.offered].filter(l => /\bthe old dead\b/.test(l))).toEqual([]);
 };
