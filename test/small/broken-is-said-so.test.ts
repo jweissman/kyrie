@@ -24,12 +24,14 @@ const changes = (): Change[] => {
     })));
 };
 describe('a thing broken or cleared', () => {
+  // The room is what is clear, and no way: "the way across is clear" had been read as a new way, which no page offered
+  // (OR-13443; impatient-presser-v3-11, P68).
   it('is said to be so by the page of the act, and what is clear for it', async () => {
     const device = DeepRooms.placed({ kind: 'barricade', label: 'a wall of hymn-boards', seen: 'Hymn-boards are piled here.' }, 'hall', 1);
     const t = await Tiny.start(['Place hall "the hall" is room.', 'Company party "You" of 1 at hall.', ...device, 'Goal false.'].join('\n'),
       { horizon: ['passages', 'probing'] });
     await t.play('Pull the wall of hymn-boards down');
-    expect(t.journey.latest).toContain('The wall of hymn-boards lies in splinters, and the way across is clear.');
+    expect(t.journey.latest).toContain('The wall of hymn-boards lies in splinters, and the room is open from wall to wall.');
   }, 20_000);
   it('is told of by what has become of it, wherever a country has one', () => {
     const all = changes();

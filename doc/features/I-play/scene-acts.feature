@@ -291,6 +291,15 @@ Feature: Acts offered in a scene
       is held to say what became of it. The barricade's was the one of 50 that did not
     When: M22-beta, Game
 
+  @OR-13443 @P2 @defect
+  Scenario: A barricade pulled down opens the room it stood in, and promises no way
+    Wanted: "The wall of hymn-boards lies in splinters, and the way across is clear": across to where no page said, and no new way was offered | impatient-presser-v3-11, P68, 28 December
+    Spec: test/small/broken-is-said-so.test.ts
+    In: a thing broken or cleared
+    Test: is said to be so by the page of the act, and what is clear for it
+    Status: closed (29 December, blind-gold-1): "The wall of hymn-boards lies in splinters, and the room is open from wall to wall." It stood across half the room, with space to go round it, and barred no way.
+    When: M22-beta, Game
+
   @OR-13155 @P1 @defect
   Scenario: Of several foes alike, one that fled and one that fell are told apart, and what the fight cost is said
     Wanted: "The centipede gets away. The fight is won: the centipede has fallen.", of two; and nothing of the blow the
