@@ -129,6 +129,8 @@ export interface Act {
 export interface PlaceRef {
   id: string; name: string; kind: string; underground?: boolean; open?: boolean; indoors?: boolean; depth?: number;
   dungeon?: number;
+  // A settlement no bigger than a village (townSize): it has a green and a few houses, and none of a town's lanes.
+  village?: boolean;
 }
 export interface ExitRow {
   id: string; kind: 'exit'; name: string; destination: PlaceRef; transition: Transition; passage: Passage;

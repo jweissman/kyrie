@@ -652,3 +652,23 @@ Feature: Paintings and portraits
     Status: closed (29 Dec, ways-row-1228): a kind of its own, told by the gate being its village's shop besides, painted
       by the land: a field gate on a lane, a hamlet's track, a shore, a fen's landing; by night the lane under the moon
     When: M22-beta, Game
+
+  @OR-13432 @P2 @defect
+  Scenario: A village's places are painted as their pages tell of them, in any sky
+    Wanted: In the rain a life's first village is painted as a town's wet back lane, its green, its smithy and its church
+      alike; and its church, "A long stone under a low roof … the thatch lets rain in", is a sunlit marble temple on a fair
+      day. Acceptance: over the site's four countries, none of the village's six places (green, gate, church, healer's
+      house, smithy, woods' edge) shows a painting its page denies, in four weathers and two hours; the church is seen
+      from within | the pictures taken for OR-13419; careful reader v3-16, P60
+    Spec: test/scenery-kinds.test.ts
+    In: the painting of a village
+    Test: is of its places as their pages tell of them, in any sky, and never of a town's
+    Status: closed (29 Dec, painted-1229): the page's path says which settlement is a village (townSize), and a village is
+      painted by a village's own and never by a town's lanes: in rain and fog the thatched village in that sky, though it
+      is painted in spring. Where nothing of a place or its land is painted in the sky now, its own weather-free painting
+      is kept. The church is a stone under a roof of shingles, seen from within; the healer's a room with a hearth, herbs
+      and a curtained bed, where it had been a town inn's taproom; the wood and the fell have their own nights; the head of
+      a fell's lane and the end of a fen's causeway are no town's street and no stone bridge. Not to be had of the
+      paintings there are, and so wanted of the owner's next plates: a village's green in rain, in fog and under snow by
+      day, and a thatched church from within
+    When: M22-beta, Game

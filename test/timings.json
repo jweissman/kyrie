@@ -1196,7 +1196,7 @@
     "test/scene-values-corpus-2.test.ts": 17539,
     "test/scene-values-corpus-3.test.ts": 13621,
     "test/scene-values-corpus-4.test.ts": 9807,
-    "test/scenery-kinds.test.ts": 683,
+    "test/scenery-kinds.test.ts": 1300,
     "test/scenes-browser.test.ts": 696,
     "test/screen-names-local.test.ts": 4306,
     "test/screen-oracle.test.ts": 240676,

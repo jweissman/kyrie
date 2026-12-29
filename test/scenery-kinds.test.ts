@@ -2,6 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import scenery from '../data/paintings/scenery.json';
 import { Scenery } from '../src/ui/scenery';
 import type { PlaceRef, Screen } from '../src/presentation/screen-types';
+import { Tiny } from './support/tiny';
 
 // A scene's painting is of the kind of place it is (the owner and two fresh playtests, 7 November): a taproom had
 // been a vaulted cathedral library, a spider nest the same library, a tower a log cabin, the rat-runs a tropical palm
@@ -186,5 +187,71 @@ describe('the painting of a place', () => {
     expect(Scene.seen(Scene.room('fellowship__hall_a', 'the hall'), [])).toBe('scene-great-house');
     expect(Scenery.places.infinite_library_threshold).toBeUndefined();
     expect(Scene.seen(Scene.room('infinite_library_threshold', 'the threshold of the Library'), [])).toMatch(/^scene-/);
+  });
+});
+// OR-13432 (29 December, DR-510): in the rain a life's first village had been a town's back lane, its green, its
+// smithy and its church alike, and on a fair day its church, "a long stone under a low roof", a marble temple in the
+// sun. Its places as their pages tell of them, at every hour, season and weather, lit or in the dark; a town keeps
+// its lanes.
+describe('the painting of a village', () => {
+  it('is of its places as their pages tell of them, in any sky, and never of a town\'s', () => {
+    const site: PlaceRef = { id: 'region__s1_wood', name: 'the old woods above Grovewatch', kind: 'site' };
+    const drawn = (id: string, name: string, o: Partial<PlaceRef> & { terrain?: string; daylight?: string[] } = {}) => {
+      const { terrain = 'forest', daylight = ['day', 'evening', 'night'], ...more } = o;
+      const place = Scene.room(`region__s1_${id}`, name, more), out: [string, boolean][] = [];
+      const town: PlaceRef = { id: 'region__s1', name: 'Grovewatch', kind: 'settlement', village: true };
+      const at = Scene.of(place, id === 'wood_edge' ? [town, site] : [town]);
+      for (const season of ['spring', 'summer', 'autumn', 'winter']) {
+        for (const weather of ['fair', 'cloudy', 'rainy', 'stormy', 'foggy', ...season === 'winter' ? ['snowy'] : []]) {
+          for (const hour of daylight) {
+            for (const dark of hour === 'day' ? [false] : [false, true]) {
+              const screen = { ...at, weather, dark, region: { ...at.region, terrain }, expedition: { daylight: hour },
+                date: { short: '', long: `the 1st; ${season}` } } as unknown as Screen;
+              out.push([Scenery.seen(screen) ?? 'none', Scenery.indoor(screen)]);
+            }
+          }
+        }
+      }
+      return { shown: [...new Set(out.map(([p]) => p))].sort(), within: new Set(out.map(([, x]) => x)) };
+    };
+    const about = /^scene-(town-green|village-|hamlet$|valley-hamlet|country-lane-winter)/;
+    for (const terrain of ['forest', 'mountain']) {
+      const green = drawn('green', 'Grovewatch green', { terrain }).shown;
+      const smithy = drawn('smithy', 'the smithy', { terrain, open: true }).shown;
+      expect([...green, ...smithy].filter(p => !about.test(p))).toEqual([]);
+      // Seen from within, whatever the sky: a stone under shingles; a hearth, herbs and a bed behind a curtain.
+      expect(drawn('shrine', 'the church of Arawn', { terrain }))
+        .toEqual({ shown: ['scene-woodland-shrine'], within: new Set([true]) });
+      expect(drawn('taproom', 'Arannis\'s house', { terrain, daylight: ['day'] }))
+        .toEqual({ shown: ['scene-rustic-home'], within: new Set([true]) });
+      expect(drawn('taproom', 'Arannis\'s house', { terrain, daylight: ['evening', 'night'] }).shown)
+        .toEqual(['scene-hearth']);
+    }
+    const edge = { open: true };
+    expect(drawn('wood_edge', 'the edge of the old woods', edge).shown
+      .filter(p => !/^scene-(woodland-|forest|enchanted-glade|large-oak)/.test(p))).toEqual([]);
+    expect(drawn('wood_edge', 'the head of the lane', { ...edge, terrain: 'mountain' }).shown
+      .filter(p => !/^scene-(pass$|valley-(autumn|night|winter)$)/.test(p))).toEqual([]);
+    expect(drawn('wood_edge', 'the end of the causeway', { ...edge, terrain: 'marsh' }).shown)
+      .toEqual(['scene-bog', 'scene-reed-landing']);
+    // By day in the rain at midsummer, the village in the rain; and a town's lane there, for a town.
+    const rain = (place: PlaceRef, town: PlaceRef) => Scenery.seen({ ...Scene.of(place, [town]), weather: 'rainy',
+      expedition: { daylight: 'day' } } as unknown as Screen);
+    expect(rain(Scene.room('region__s1_green', 'Grovewatch green'), { ...Scene.town, id: 'region__s1', village: true }))
+      .toBe('scene-village-overview-rain');
+    expect(rain(Scene.room('region__s2_yard', 'Millholm'), Scene.town)).toBe('scene-town-alley-rain');
+  });
+  it('knows a village by its size, as the world has it', async () => {
+    const t = await Tiny.start(`
+      Place green "The green" is room within thorp. Place square "The square" is room within burg.
+      Place thorp "Thorp" is settlement. Place burg "Burg" is settlement.
+      Initially Assert townSize(thorp, size_village). Initially Assert townSize(burg, size_town).
+      Passage road "the road" is road between green and square taking 1 hours.
+      Company party "You" of 1 at green.
+      Goal false.`, { horizon: ['inhabitants'] });
+    const village = () => t.look().screen.path.filter(p => p.village).map(p => p.name);
+    expect(village()).toEqual(['Thorp']);
+    await t.play('>square');
+    expect(village()).toEqual([]);
   });
 });

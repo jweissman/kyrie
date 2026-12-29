@@ -556,6 +556,9 @@ unchanged: would a player willingly make a fifth expedition?
 - **A keeper of the village is asked first for what an adventure needs:** who would come along, where there is to go, and
   Trade, on one page as they are met, where the healer's talk had run to five. What else they know waits till you have
   been below, and is on the first page when you are back (OR-13406).
+- **The village is painted as its pages tell of it, in any sky.** In the rain it had been a town's back lane, green, smithy
+  and church alike. It is a thatched village in the rain now, its church a stone under a low roof seen from within, the
+  healer's house a room with a hearth and a curtained bed (OR-13432).
 
 ## Next to land
 
