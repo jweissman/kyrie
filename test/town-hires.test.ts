@@ -42,7 +42,7 @@ class Town {
       // (Somebody of the village's who keeps hours is out of sight till theirs come.)
       const about = at!.startsWith(`${this.t}_`) || at === 'elsewhere' && id!.startsWith(`${this.t}_hire_`);
       return calling && about && !at!.startsWith(`${this.t}_ud`) && asks.length
-        && Math.max(...asks) <= most && text.includes(`Assert willing(${id}, `)
+        && asks.every(n => n <= most) && text.includes(`Assert willing(${id}, `)
         ? [{ id: id!, at: at!, people: people!, calling }] : [];
     });
   }

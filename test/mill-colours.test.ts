@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test';
-import { EngineHost } from '../../web/engine/engine-host';
-import { Fold } from '../../src/presentation/fold';
-import { Emphasis } from '../../src/presentation/emphasis';
-import type { Tiny } from '../support/tiny';
-import { MillAlone } from '../support/mill-alone';
+import { EngineHost } from '../web/engine/engine-host';
+import { Fold } from '../src/presentation/fold';
+import { Emphasis } from '../src/presentation/emphasis';
+import type { Tiny } from './support/tiny';
+import { MillAlone } from './support/mill-alone';
 
 // Every Atlas colour is first met in the mill, one at a time, on a row that means it (DR-390, OR-8429): gold on the
 // dark's one way to a light, blue on a word worth asking, red on black water, then on the roped steps from either end

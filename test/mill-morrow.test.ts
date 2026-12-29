@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test';
-import { Likeness } from '../../src/paintings/likeness';
-import { PresentationResources } from '../../src/ports/presentation-resources';
-import type { Tiny } from '../support/tiny';
-import { MillAlone } from '../support/mill-alone';
+import { Likeness } from '../src/paintings/likeness';
+import { PresentationResources } from '../src/ports/presentation-resources';
+import type { Tiny } from './support/tiny';
+import { MillAlone } from './support/mill-alone';
 
 // Captain Morrow, someone to talk to and not a gate (the owner, 28 December; DR-390): a light under his floor brings
 // him to the grate by act 3, where he asks who holds it, and makes his offer; what is said to him is kept.

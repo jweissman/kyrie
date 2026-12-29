@@ -15,7 +15,7 @@ import { Wounded } from './wounded';
 // one whose page has nothing to do but wait, where it is not a cage, leads with nothing.
 // Folded, since none of them can shut a way: the gate-bolt, which joins the yard to the bank and is read by nothing
 // else (they are joined already, by the stones, the loft and the hoist); the silver dug up, which only opens one more
-// way out (paid to Morrow: test/small/mill-endings); and the wounds of a fight, mended after it as the pit's straw
+// way out (paid to Morrow: test/mill-endings); and the wounds of a fight, mended after it as the pit's straw
 // mends them, for a ration and six hours (test/opening-players, OR-8805). And a room walked into from a state that
 // differs from one already met by the room alone is not walked into again.
 export interface MillState { key: string; path: string[]; acts: number }
