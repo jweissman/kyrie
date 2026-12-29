@@ -1,4 +1,4 @@
-import { EntityIndex, ObservationText } from 'kyr-lang';
+import { EntityIndex } from 'kyr-lang';
 import type { WayInfo } from '../process';
 import { CompanyLodging } from './company-lodging';
 import { CompanyRecall } from './company-recall';
@@ -157,7 +157,7 @@ export class Homeward {
     const legs = this.legs(campaign, here, rooms, { able: true }), to = legs.at(-1);
     const town = to && CompanyRecall.town(EntityIndex.of(campaign.module.entities).byId, to);
     return town && !Passages.leaves(campaign.module, here, legs)
-      ? { to, town: ObservationText.label(campaign.world, town) } : undefined;
+      ? { to, town: CompanySenses.label(campaign, town) } : undefined;
   }
   private static been(campaign: Campaign, town: (id: string) => boolean): boolean {
     return [...VisitedPlaces.of(campaign, campaign.playerActor ?? 'party')].some(town);
