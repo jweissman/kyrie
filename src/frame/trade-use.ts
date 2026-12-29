@@ -6,7 +6,7 @@ import { ChoiceWords } from '../presentation/choice-words';
 import { Deals } from '../presentation/deals';
 import { Knowing } from '../presentation/knowing';
 import { TalkFocus } from '../presentation/talk-focus';
-import type { Ware } from './wares';
+import { type Ware, Wares } from './wares';
 import type { Screen } from '../presentation/screen-types';
 
 // Whether trading with someone is worth leading with (the owner's play, 30 November: "Trade is promoted when nothing
@@ -38,7 +38,7 @@ export class TradeUse {
     const had = { kinds, lights, rations };
     const wanted = this.needs.flatMap(need => {
       const ware = wares.filter(w => this.lacks(need, w.kind, had) && !!this.leaf(w.buy))
-        .sort((a, b) => a.price - b.price)[0];
+        .sort((a, b) => Number(b.lot ?? 0) - Number(a.lot ?? 0) || a.price - b.price)[0];
       return ware ? [this.bought(ware, this.leaf(ware.buy)!)] : [];
     });
     return { useful, wanted };
@@ -53,7 +53,7 @@ export class TradeUse {
   static care(screen: Pick<Screen, 'party' | 'expedition'>, services: readonly Choice[],
     { led = [], wanted }: { led?: readonly (string | undefined)[]; wanted: readonly Choice[] }): Choice[] {
     const open = services.filter(c => !!c.command && !c.disabled), { daylight, weary, hungry } = screen.expedition;
-    const food = hungry ? wanted.find(c => c.binds?.goods === 'rations') : undefined;
+    const food = hungry ? wanted.find(c => c.does === 'buy_lot' || c.binds?.goods === Wares.food) : undefined;
     const hurt = screen.party.some(m => m.hp < m.maxHp / 2 && !Conditions.dead(m.conditions));
     const bed = daylight === 'night' || weary || (hungry && !food);
     return [...new Set([hurt ? open.find(c => c.does === 'take_healing') : undefined,
@@ -77,7 +77,7 @@ export class TradeUse {
   private static lacks(need: (typeof TradeUse.needs)[number], kind: string,
     had: { kinds: Set<string>; lights: Set<string>; rations: number }): boolean {
     if (need === 'light') { return had.lights.has(kind) && ![...had.kinds].some(h => had.lights.has(h)); }
-    return kind === 'rations' && had.rations < 1 && !had.kinds.has('rations');
+    return kind === Wares.food && had.rations < 1 && !had.kinds.has(Wares.food);
   }
   // Said as the act it is, out of the counter's list, where each ware's row is its name alone ("A ration").
   static bought({ list }: Pick<Ware, 'list'>, c: Choice): Choice {

@@ -420,6 +420,7 @@ export class ChoiceGrouping {
       key === 'price' ? String(data.context.prices.get(data.b.find ?? '') ?? 0) :
       key === 'fee' ? String(data.context.fees?.get(data.b.service ?? '') ?? 0) :
       key === 'goodsfee' ? String(data.context.fees?.get(`${data.b.seller}:${data.b.goods}`) ?? 0) :
+      key === 'lotfee' ? String(this.lot(data)) :
       key === 'sellfee' ? String(data.context.fees?.get(`pays:${data.b.buyer}:${data.b.form}`) ?? 0) :
       key === 'worthfee' ? String(data.context.fees?.get(`worth:${data.b.form}`) ?? 0) :
       key === 'finds' || key === 'findsfee' ? String(data.context.fees?.get(`${key}:${data.b.buyer}`) ?? 0) :
@@ -428,6 +429,10 @@ export class ChoiceGrouping {
       key === 'versus' ? PurchaseCompare.said(this.compared(data)) :
       key === 'instead' ? PurchaseCompare.instead(data.context, data.b.tool ?? '') :
         data.context.names.get(data.b[key] ?? key) ?? data.b[key] ?? key);
+  }
+  // So many of a good by the one, at what each of them costs: a lot is called by its number.
+  private static lot({ b, context: { fees, names } }: Filling): number {
+    return (fees?.get(`${b.seller}:rations`) ?? 0) * Number(names.get(b.lot ?? '') ?? 0);
   }
   // What a thing for sale is beside what its buyer has on (PurchaseCompare.of), as a field of its own (Act.versus).
   private static versus(schema: string, data: Filling): { versus?: string } {

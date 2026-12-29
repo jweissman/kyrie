@@ -6,11 +6,14 @@ import { Attending } from '../presentation/attending';
 // what could be said, and buying a list opened inside the replies (the owner's interim report; play 7). A thing with
 // no choice to buy it is still shown, as what is on the counter.
 // list: the words of the list its buying stands in ("Buy"), where it is one of several there, named by itself alone
-// ("A ration").
+// ("A ration"). lot: as many of it at once as the company lacks, before one of it (OR-13425).
 export interface Ware {
   name: string; price: number; stock: number; kind: string; good?: true; use?: string; buy?: Choice; list?: string;
+  lot?: true;
 }
 export class Wares {
+  static readonly food = 'rations';
+  private static readonly lot = 'buy_lot';
   // Each thing on the counter with the choice that buys it, matched by what it is (the kind the choice is done with),
   // never by its words (the architecture review's P0); a choice that buys for each of the company in turn is one.
   static of(counter: Counter | undefined, replies: Choice[]): { wares: Ware[]; rest: Choice[] } {
@@ -20,13 +23,18 @@ export class Wares {
       && Attending.all(c.children).filter(k => !k.children?.length).every(Attending.ware));
     const candidates = [...containers.flatMap(c => c.children!), ...replies.filter(c => !containers.includes(c))];
     const lists = new Map(containers.flatMap(c => c.children!.map(k => [k, c.label] as const)));
-    const wares = counter.sells.map(g => {
-      const buy = candidates.find(c => Wares.bought(c, kinds) === g.kind);
-      const list = buy && lists.get(buy);
-      return { ...g, ...buy ? { buy } : {}, ...list ? { list } : {} };
-    });
+    const lots = candidates.filter(c => c.does === Wares.lot);
+    const wares = counter.sells.flatMap(g => [...g.kind === Wares.food ? lots.map(c => Wares.several(g, c, lists)) : [],
+      Wares.had(g, candidates.find(c => Wares.bought(c, kinds) === g.kind), lists)]);
     const used = new Set(wares.flatMap(w => w.buy ? [w.buy.id] : []));
     return { wares, rest: replies.filter(c => !containers.includes(c) && !used.has(c.id)) };
+  }
+  private static had(g: Counter['sells'][number], buy: Choice | undefined, lists: ReadonlyMap<Choice, string>): Ware {
+    const list = buy && lists.get(buy);
+    return { ...g, ...buy ? { buy } : {}, ...list ? { list } : {} };
+  }
+  private static several(g: Counter['sells'][number], c: Choice, lists: ReadonlyMap<Choice, string>): Ware {
+    return { ...this.had(g, c, lists), price: c.priced?.coin ?? g.price, lot: true };
   }
   // The kind a choice buys: its own, or that of each of its buys (one for each of the company).
   private static bought(c: Choice, kinds: Set<string>): string | undefined {

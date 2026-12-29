@@ -405,6 +405,18 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
       Left: two rations are two presses, and a level's pick is a press for each of the company (loop-needs-1231)
     When: M22-beta, World
 
+  @OR-13425 @P1 @requirement
+  Scenario: As much food as a company lacks is bought at one press
+    Wanted: food for two goings below, and the meal a hungry company goes without, were two and three presses of a
+      homecoming, one ration each. One act buys as many as are lacked, as far as the coin and the sacks allow, its row
+      saying how many and their price together, on the page, at the counter and in the talk; one is sold by itself still
+      | OR-13283's homecomings read press by press, 29 December
+    Spec: test/town-first.test.ts
+    In: a town come home to
+    Test: with the meal it goes without, at one press, one gone hungry
+    Status: closed (29 Dec, homecoming-1229): services.kyr's buy_lot; only of rations, the one good a company runs out of
+    When: M22-beta, World
+
   @OR-13188 @P1 @requirement
   Scenario: All that was found is sold to whoever here buys, in one press that says how many things and the coin
     Wanted: nine finds of 91 coin were nine presses of a warrior's homecoming (talirawe, led by the page), and a warrior
