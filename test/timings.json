@@ -3133,6 +3133,7 @@
     "test/small/place-rows-gathered.test.ts": 1700,
     "test/village-pages.test.ts": 35000,
     "test/small/village-hours.test.ts": 4200,
+    "test/small/ways-in-above.test.ts": 3000,
     "test/village-folk.test.ts": 15000,
     "test/small/village-trade.test.ts": 4400,
     "test/small/village-crypt.test.ts": 8000,
