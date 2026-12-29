@@ -4330,24 +4330,24 @@
    "made": "16w43fj4f8plc"
   },
   "data/rules/bonds.kyr": {
-   "text": "5rqzvzd9bmjf",
-   "made": "2jb2td972rkf4"
+   "text": "2qhjfq1limddi",
+   "made": "1fus97wcsyval"
   },
   "data/rules/canon.kyr": {
    "text": "4ffk4v96w24n",
    "made": "2iixhu3aqaapb"
   },
   "data/rules/care.kyr": {
-   "text": "2yykldn3z55dw",
-   "made": "3ff8umorv94ms"
+   "text": "n8o0xe6r8ivi",
+   "made": "3pz8h0za5qn7o"
   },
   "data/rules/conflict.kyr": {
    "text": "9m5gqj9sprrk",
    "made": "8v668ssw7mpa"
   },
   "data/rules/core.kyr": {
-   "text": "232apynfbjwqs",
-   "made": "242smmqtrirok"
+   "text": "1ngh5veycxcmw",
+   "made": "1hflft1lsdiaa"
   },
   "data/rules/devotion.kyr": {
    "text": "38ei0h3do6fjr",
@@ -4390,8 +4390,8 @@
    "made": "11eq0icckfgu7"
   },
   "data/rules/inhabitants.kyr": {
-   "text": "1pbpx39uykahw",
-   "made": "k77xjgfdmk4v"
+   "text": "q8krlzkdo5np",
+   "made": "1gs6yqfs5qj3x"
   },
   "data/rules/making.kyr": {
    "text": "mll9uzrzo0jh",
@@ -4406,12 +4406,12 @@
    "made": "1oz9mb30d75if"
   },
   "data/rules/needs.kyr": {
-   "text": "3cdhggw0116pq",
-   "made": "1363qk5bon3d0"
+   "text": "qs5s8zabhscb",
+   "made": "3a1sbf7d53vua"
   },
   "data/rules/passages.kyr": {
-   "text": "2tb7l9wljxlgv",
-   "made": "3jkv97rgc7wbn"
+   "text": "fwhjyzqe0x6n",
+   "made": "z7ogqdfjtvap"
   },
   "data/rules/people.kyr": {
    "text": "16dmoetbtfyql",
@@ -4422,12 +4422,12 @@
    "made": "1ioow1c799qt5"
   },
   "data/rules/roles.kyr": {
-   "text": "2ip77wxtunogs",
-   "made": "34nft7pd928d5"
+   "text": "1mjidjsc1dh79",
+   "made": "3me0xpeweqnru"
   },
   "data/rules/services.kyr": {
-   "text": "3n4btf3qo8m67",
-   "made": "1uycepntanget"
+   "text": "1a94tvx9pzlcn",
+   "made": "1blei0w8o2zty"
   },
   "data/rules/station.kyr": {
    "text": "q3zt35ex5bin",
@@ -5220,6 +5220,14 @@
   "data/catalog/vocabulary.json#/procedures/rough_rest/effect": {
    "text": "117o4gjof6eto",
    "made": "28d3t1h30j1t4"
+  },
+  "data/catalog/vocabulary.json#/procedures/bedded_rest/effect": {
+   "text": "185t7tjgp5nyu",
+   "made": "22suapdscoedc"
+  },
+  "data/catalog/vocabulary.json#/procedures/whetted_blades/effect": {
+   "text": "lh7dd8qw7u2k",
+   "made": "36stlbogs92vg"
   },
   "data/catalog/vocabulary.json#/procedures/hour_of_care/effect": {
    "text": "1u06etr2otlpf",

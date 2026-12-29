@@ -132,7 +132,7 @@ export class CompanyLodging {
     return this.lot(command, at)
       || (at.schema.get(command ?? '') === 'buy_goods' && !!at.args.get(command!)?.includes('rations'));
   }
-  private static readonly eaten: ReadonlySet<string> = new Set(['eat_item', 'find_food', 'take_put_by',
+  private static readonly eaten: ReadonlySet<string> = new Set(['eat_item', 'find_food', 'cast_line', 'take_put_by',
     'heroes_feast_meal', 'wish_meal', 'miracle_meal', 'limited_wish_meal']);
   // Who of the company has a level to take, the one who plays before the rest; none for the fallen, who take none.
   static earned(campaign: CampaignView): Earned | undefined {

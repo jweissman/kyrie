@@ -595,7 +595,7 @@
     "test/small/gardens-by-climate.test.ts": 29,
     "test/small/gather-unnamed.test.ts": 116,
     "test/small/gear-carries.test.ts": 691,
-    "test/small/gear-entries.test.ts": 38,
+    "test/small/gear-entries.test.ts": 489,
     "test/small/gear-ids.test.ts": 1388,
     "test/small/gear-serves.test.ts": 780,
     "test/small/gear-thrown.test.ts": 1142,
@@ -1557,6 +1557,8 @@
     "test/small/writers.test.ts": 101,
     "test/small/yard.test.ts": 719,
     "test/small/zx-depth-said.test.ts": 9,
-    "test/small/zx-light.test.ts": 105
+    "test/small/zx-light.test.ts": 105,
+    "test/small/gear-below.test.ts": 911,
+    "test/small/gear-camp.test.ts": 123
   }
 }

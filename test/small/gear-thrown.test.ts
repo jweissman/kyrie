@@ -44,7 +44,7 @@ describe('gear used against a foe', () => {
       { actor: 'hero', ability: 'item-fishing_net', target: 'foe' }]));
     expect(CombatModel.build(battle).abilities.find(a => a.id === 'item-caltrops')).toMatchObject({ carried: 1 });
     expect(['caltrops', 'fishing_net'].map(k => ItemKnown.use(ItemCatalog.canon, k)))
-      .toEqual(['used against a foe', 'used against a foe']);
+      .toEqual(['used against a foe', 'to fish with; used against a foe']);
   });
   it('caltrops slow a foe that does not keep its feet, and the bag is spent either way', () => {
     const uses = Thrown.used('caltrops', 'bag');

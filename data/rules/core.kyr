@@ -37,6 +37,13 @@ Module world_core "Bodies, places, time and the shared catalog" {
   Entity structural_sense: capability "the sense of load and strain".
   Entity climbing: capability "Climbing". Entity light: capability "Light". Entity flame: capability "Flame".
   Entity cooking: capability "Cooking".
+  // The work of the plain things a company carries (the catalog's `serves`; OR-13536), each asked for by the rule that
+  // it helps: a camp slept in bedding, or under a tent, or by a fire (services.kyr).
+  Entity camp_bedding: capability "Bedding". Entity camp_shelter: capability "Shelter". Entity camp_fuel: capability "Warmth".
+  // Water below ground, and a door made fast there (data/generation/deep/sites.kyrt); a noise to draw something out
+  // (inhabitants.kyr); a net, or a hook with a line to it (roles.kyr).
+  Entity drinking_water: capability "Water". Entity door_fastening: capability "A barred door". Entity loud_call: capability "A loud call".
+  Entity fish_catching: capability "Fishing". Entity fish_hooking: capability "A hook". Entity fish_lining: capability "A line".
   Entity sunlight: capability "Sunlight". Entity perception: capability "Keen eyes".
   // What a keeper of the deep fears that only its makers' own bane brings: the Stone-Singers' bell, the Wardens' oath.
   Entity knell: capability "The singers' knell". Entity oath: capability "The Wardens' oath".

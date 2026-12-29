@@ -84,9 +84,4 @@ export class GearAsks {
         does: label.replace(/ with the \w+$/, '').replace(/\{\w+\}/g, 'a thing') }] : [];
     });
   }
-  // How much longer a meal lasts for a pot carried, in hours, as the day's meal says (needs.kyr).
-  get cooked(): number {
-    const watches = /servesAs\(\?k, cooking\).*Increase nextMeal\(\?g\) by (\d+)/.exec(this.rules.get('needs.kyr') ?? '')?.[1];
-    return Number(watches ?? 0) / 6;
-  }
 }
