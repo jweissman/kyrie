@@ -8,7 +8,9 @@
 // not the peaceable, dead; or the company been in its den); {thanks} the shepherds' purse.
 // `told` and `next` are what its end is answered by (src/world/region-homecoming.ts). A work's aim is over in its far
 // room ({far}), and nobody had answered it: twenty-seven pages with nothing held came after one tower (OR-11793).
-// {hearer} is who of the nearest town ({town}) told of it, or its innkeeper. They answer what was done there (OR-12078),
+// {hearer} is who of a settlement told of it, or the innkeeper of the nearest ({town}). `other` is who hears of it where
+// they cannot (OR-13307): the traveller who sent the company there ({sender}); and, they dead or come along with the
+// company ({w}_hears), whoever keeps the house a life sets out from ({home}). They answer what was done there (OR-12078),
 // where something lives in it that its kind of country would send again: {dweller} never met, or left where it was
 // ({seen}: the company been in its room), and then the shepherds' purse is theirs to earn or leave ({w}_hunt); or dead,
 // and one thing more is asked, to be taken or refused, where beasts will move in ({lair}: see `work`): smoke it out, and
@@ -44,24 +46,25 @@
     On discuss { Assert cleared({w}). Increase quantity(actor, gold) by {thanks}. }
   }
 --- told
+  Query {w}_hears() means {hears}.
   Relation {w}_answered().
   Relation {w}_onward().
-  Objective {w}_word when knows(party, {w}_named) and been(party, {far}) and not {w}_answered() toward {hearer} by {hearerat} "Take word of {{w}} to {{hearer}}.".
+  Objective {w}_word when knows(party, {w}_named) and been(party, {far}) and not {w}_answered() and {w}_hears() toward {hearer} by {hearerat} "Take word of {{w}} to {{hearer}}.".
   Initially Assert peril({w}_site).
   // Been to its far end, it is answered by the words written for that ({w}_home and its fellows), never told twice.
   Rule {w}_through when been(party, {far}) and not heardDeed({hearer}, {w}_site) { Assert outingNamed(party, {w}_site). Assert heardOuting({hearer}, {w}_site). Assert heardDeed({hearer}, {w}_site). }
 --- told unless dweller
-  Topic {w}_home with {hearer} "Tell {{hearer}} you have been through {{w}}" when been(actor, {far}) and not {w}_answered() once {
+  Topic {w}_home with {hearer} "Tell {{hearer}} you have been through {{w}}" when been(actor, {far}) and not travelsWith({hearer}, actor) and not {w}_answered() once {
     Says "'To the far end of it?' {{hearer}} has it from you room by room.".
     On discuss { Assert {w}_answered(). {!known} }
   }
 --- told if dweller
   Relation {w}_hunted(). Relation {w}_dealt(). Relation {w}_asked(). Relation {w}_refused(). Relation {w}_paid().
-  Topic {w}_home with {hearer} "Tell {{hearer}} you have been through {{w}}" when been(actor, {far}) and not {w}_answered() and able({dweller}) and not been(actor, {seen}) once {
+  Topic {w}_home with {hearer} "Tell {{hearer}} you have been through {{w}}" when been(actor, {far}) and not travelsWith({hearer}, actor) and not {w}_answered() and able({dweller}) and not been(actor, {seen}) once {
     Says "'And never met {{dweller}}?' {{hearer}} whistles. 'The shepherds would pay {thanks} coin to see that done.'".
     On discuss { Assert {w}_answered(). {!known} }
   }
-  Topic {w}_left with {hearer} "Tell {{hearer}} you left {{dweller}} be" when been(actor, {far}) and not {w}_answered() and able({dweller}) and been(actor, {seen}) once {
+  Topic {w}_left with {hearer} "Tell {{hearer}} you left {{dweller}} be" when been(actor, {far}) and not travelsWith({hearer}, actor) and not {w}_answered() and able({dweller}) and been(actor, {seen}) once {
     Says "'Still there, then.' {{hearer}} lets out a breath. 'The shepherds would pay {thanks} coin to see it done.'".
     On discuss { Assert {w}_answered(). {!known} }
   }
@@ -69,8 +72,8 @@
     Says "'Go carefully,' says {{hearer}}.".
     On discuss { Assert {w}_hunted(). }
   }
-  Objective {w}_hunting when {w}_hunted() until not able({dweller}) toward {dweller} by {seen} "Deal with {{dweller}} at {{w}}: {thanks} coin.".
-  Objective {w}_hunt_over when {w}_hunted() and not able({dweller}) until {w}_dealt() toward {hearer} by {hearerat} "Tell {{hearer}} you have dealt with {{dweller}}.".
+  Objective {w}_hunting when {w}_hunted() and able({hearer}) until not able({dweller}) toward {dweller} by {seen} "Deal with {{dweller}} at {{w}}: {thanks} coin.".
+  Objective {w}_hunt_over when {w}_hunted() and able({hearer}) and not able({dweller}) until {w}_dealt() toward {hearer} by {hearerat} "Tell {{hearer}} you have dealt with {{dweller}}.".
   Topic {w}_dead with {hearer} "Tell {{hearer}} you have dealt with {{dweller}}" when been(actor, {far}) and not able({dweller}) and not {w}_dealt() once {
     Says "'Then something else will move in,' says {{hearer}}. 'Smoke out {{lair}} and nothing will. There's 10 coin in it.'".
     On discuss { Assert {w}_answered(). Assert {w}_dealt(). {!known} If {w}_hunted() { Increase quantity(actor, gold) by {thanks}. } }
@@ -83,7 +86,7 @@
     Says "'As you like,' says {{hearer}}.".
     On discuss { Assert {w}_refused(). }
   }
-  Objective {w}_smoking {!fetched}when {w}_asked() until {w}_smoked() toward {lair} "Smoke out {{lair}} for {{hearer}}: 10 coin.".
+  Objective {w}_smoking {!fetched}when {w}_asked() and able({hearer}) until {w}_smoked() toward {lair} "Smoke out {{lair}} for {{hearer}}: 10 coin.".
   Action {w}_smoke "Smoke out {{lair}}" at {lair} {
     Requires {w}_asked() and not {w}_smoked() and not (at({comers}, {lair}) and able({comers})).
     Time 20 minutes.
@@ -91,7 +94,7 @@
     Result "You burn damp straw until the whole place stinks of it.".
   }
   Observe {w}_smoke_kept at {lair} when {w}_smoked() "It stinks of old smoke here. Nothing has slept in it since.".
-  Objective {w}_smelt after {w}_word when {w}_asked() and {w}_smoked() until {w}_paid() toward {hearer} by {hearerat} "Tell {{hearer}} {{lair}} is smoked out.".
+  Objective {w}_smelt after {w}_word when {w}_asked() and {w}_smoked() and able({hearer}) until {w}_paid() toward {hearer} by {hearerat} "Tell {{hearer}} {{lair}} is smoked out.".
   Topic {w}_told_smoked with {hearer} "Tell {{hearer}} {{lair}} is smoked out" when {w}_asked() and {w}_smoked() and not {w}_paid() once {
     Says "'We smelt it from here.' {{hearer}} counts out 10 coin.".
     On discuss { Assert {w}_paid(). Increase quantity(actor, gold) by 10. }
@@ -104,7 +107,21 @@
     On discuss { Set pays({hearer}, {rich}) to {price}. Increase quantity({hearer}, gold) by {price}. Assert {w}_offered(). }
   }
   Rule {w}_wanted heard near {hearer} when {w}_answered() and not carries(party, {treasure}) and not realized({treasure}) and pays({hearer}, {rich}) < {price} says "'There should be {richname} in there,' says {{hearer}}. 'Bring it, and I'll give you {price} coin.'" { Set pays({hearer}, {rich}) to {price}. Increase quantity({hearer}, gold) by {price}. Assert {w}_offered(). }
-  Objective {w}_fetch {!smoked}when {w}_offered() and not realized({treasure}) until carries(party, {treasure}) toward {kept} by {lies} "Fetch {richname} out of {{w}}: {price} coin.".
-  Objective {w}_fetched when {w}_offered() and carries(party, {treasure}) until realized({treasure}) toward {hearer} by {hearerat} "Sell {{hearer}} {richname}: {price} coin.".
+  Objective {w}_fetch {!smoked}when {w}_offered() and able({hearer}) and not realized({treasure}) until carries(party, {treasure}) toward {kept} by {lies} "Fetch {richname} out of {{w}}: {price} coin.".
+  Objective {w}_fetched when {w}_offered() and able({hearer}) and carries(party, {treasure}) until realized({treasure}) toward {hearer} by {hearerat} "Sell {{hearer}} {richname}: {price} coin.".
+--- other
+  Rule {w}_through_{as} when been(party, {far}) and {open} and not heardDeed({hearer}, {w}_site) { Assert outingNamed(party, {w}_site). Assert heardOuting({hearer}, {w}_site). Assert heardDeed({hearer}, {w}_site). }
+  Objective {w}_word_{as} when knows(party, {w}_named) and been(party, {far}) and not {w}_answered() and {open} toward {hearer} by {hearerat} "Take word of {{w}} to {{hearer}}.".
+--- other if sender
+  Query {w}_sent_by() means toldBy(party, {hearer}, {w}_named) and not toldBy(party, {main}, {w}_named) and able({hearer}) and not travelsWith({hearer}, party).
+  Topic {w}_home_{as} with {hearer} "Tell {{hearer}} you have been through {{w}}" when been(actor, {far}) and not {w}_answered() and {open} once {
+    Says "'So it was true, what I told you.' {{hearer}} wants all of it, to the far end.".
+    On discuss { Assert {w}_answered(). {!known} }
+  }
+--- other if home
+  Topic {w}_home_{as} with {hearer} "Tell {{hearer}} you have been through {{w}}" when been(actor, {far}) and not {w}_answered() and {open} once {
+    Says "'To the far end of it, and home again.' {{hearer}} sits down to hear the rest.".
+    On discuss { Assert {w}_answered(). {!known} }
+  }
 --- next
   Rule {w}_next{n} heard near {hearer} when {w}_answered() and not {w}_onward() and {!open} says "'Nobody has ever come back to me about {{next}}, in {nextwhere}.'" { Assert {w}_onward(). }
