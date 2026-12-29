@@ -39,7 +39,8 @@ export interface SpatialScene {
 export interface SceneMetadata { kind?: string; zone?: string }
 export type ChoiceRows = ReadonlyArray<Readonly<ReturnType<typeof ActionPresentation.choices>[number]>>;
 export interface PartyMember {
-  id: string; name: string; raceId: string; classId?: string; level: number; hp: number; maxHp: number;
+  // holds: the level they hold, where the dead have taken from it, and level is the one they stand at (LevelDrain).
+  id: string; name: string; raceId: string; classId?: string; level: number; holds?: number; hp: number; maxHp: number;
   mana: number; maxMana: number; slots?: number[]; maxSlots?: number[]; gold: number; experience: number;
   prepared?: string[][]; ready?: string[][];
   conditions: string[];
@@ -369,10 +370,15 @@ export class PlayerView {
   // Your own errand before what the country holds (the page's aim had wandered to whatever was heard of last: the lone
   // tower, then the cisterns, while the brothers' errand was under way: play 7).
   private static own(o: Objective): number { return InstalledBy.of(o) === InstalledBy.origin ? 0 : 1; }
+  private static holds(level: number, c?: Creature): { holds?: number } {
+    return c && c.base.level > level ? { holds: c.base.level } : {};
+  }
   // The company as the page shows it: each member's standing, spells, conditions, abilities and qualities.
   private static members(campaign: CampaignView, creatures: readonly Creature[]): PlayerSnapshot['party'] {
+    const by = new Map(creatures.map(c => [c.id, c]));
     return campaign.fighters.map(f => ({ id: f.id, name: f.name, raceId: f.raceId, classId: f.classId, level: f.level,
-      backgroundId: creatures.find(c => c.id === f.id)?.backgroundId,
+      ...this.holds(f.level, by.get(f.id)),
+      backgroundId: by.get(f.id)?.backgroundId,
       hp: f.hp, maxHp: f.maxHp, mana: f.mana, maxMana: f.maxMana, gold: f.gold, experience: f.experience,
       ...(f.maxSlots ? { slots: [...f.slots ?? []], maxSlots: [...f.maxSlots] } : {}),
       ...(f.prepared ? { prepared: structuredClone(f.prepared), ready: structuredClone(f.ready ?? []) } : {}),
