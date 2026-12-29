@@ -621,8 +621,15 @@ wrong at its line.
   grew), and whose talk it is (`inn_talk`, `shop_talk`, `shrine_talk`). A day later that person in each of the two towns
   nearest has heard of it (`heardOf(who, rim_off)`, which any rule, topic or greeting may read) and can be asked what is
   said of the place. One with words of their own for it has a Topic of yours: add `Assert ownWords(near, rim_off).`
+- In a scene, that is the mark of how it ended, and needs no other: the glossary says `the fine is paid: noised(fine_paid,
+  home, inn_talk)`, the act `(the fine is paid)` makes it so, and every page reads it. Who has been told is `[if you have
+  yet to tell near of heifer out]`, never a flag (data/situations/pound-heifer).
+- What somebody believes, and is wrong in, is a claim they hold (`claims:`), and what tells against it a fact that
+  `refutes` it: `(you tell keeper of short)` shakes them a degree, a second fact has them let it go, and `(the farmer
+  carries word to {keeper})` has one person take what they hear to another (data/situations/founders-bushel).
 - An element's own Kyr is a few plain shapes (a Person has no hours, a place no things). What changes, or goes by the
-  clock, belongs in the situation it stages, which is ordinary Kyr (data/situations/pound-heifer).
+  clock, belongs in the situation it stages, which is a scene or ordinary Kyr (data/situations/pound-heifer,
+  data/situations/peat-man).
 - Its specs: the story in a Tiny world (test/picayunes), its line in `Wild.plays` (test/wild-meetings), and
   test/lake-elements, which holds every chain to the same.
 - It moves nothing drawn before it, but a country that has it is another world: a kept trace there is re-pinned (§10).

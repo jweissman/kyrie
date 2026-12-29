@@ -30,7 +30,38 @@ Feature: Identity, cause, knowledge, change, authority and intent shared across 
       Archaeology (21 Dec, C01): a claim kept as a record: who asserted it, when, to whom, on what grounds, with what
       confidence and how it bears on other claims; testimony never collapsed at once into established fact | the
       owner's archaeology, 21 December (asks/2026-12-16-archaeology.md, C01).
-    Status: open (10 Dec)
+    Status: open (10 Dec; 28 Dec, testimony-1229: two situations go by the shared forms, OR-13257 and OR-13258; the
+      adventures' own private marks are still to go over, each as it is next worked on)
+
+  @OR-13257 @P2 @requirement
+  Scenario: A story told by one person is doubted by another, and borne out later by somebody who had heard neither
+    Wanted: One consequential thing told of the village, wrong and in good faith; what tells against it found by going
+      somewhere; the teller doubts that first; and a scene of a later day, about something else, answers it. Who has
+      heard what, and what they believe after it, is belief.kyr's, with no mark of the story's own | the review of
+      28 December (asks/2026-12-28-first-expedition-and-the-second.md), under OR-8158
+    How: data/situations/founders-bushel, staged by the village (village.kyrt, silver tithe). Its keeper's word is a claim
+      she holds; the trader's bushel and a farm's seed-chest each refute it; a farm woman told of the one carries both to
+      her (passesTo, by a phrase of its own: "carries word to")
+    Spec: test/small/founders-bushel.test.ts
+    In: the founder's bushel
+    Test: told short to its keeper, is doubted, and borne out next day by one who had heard nothing of it
+    Status: closed (28 Dec, testimony-1229): no relation, flag or rule for who has been told; what she believes goes from
+      sure to shaken to let go by the facts she hears. Kept from her, the farms go on paying short
+    When: M22-beta, World
+
+  @OR-13258 @P2 @requirement
+  Scenario: How a story ended is kept as what is said of it, and by no mark of its own beside that
+    Wanted: The heifer in the pound kept six private relations and six rules: a mark for each way it may end, a rule to have
+      each said at the inns, a mark that somebody had been told, and one that the pinder had refused. On the shared
+      forms, the same story with every word and every end it had | OR-8158, as the second of its two situations
+    How: data/situations/pound-heifer as a scene. What is noised abroad of the pound is how it ended (noised); who has been
+      told is toldBy; that he will not forgive it is a thing the company knows
+    Spec: test/picayunes.test.ts
+    In: a picayune
+    Test: is told of to somebody of the town as it ended, and not before
+    Status: closed (28 Dec, testimony-1229): five of its six relations and its three rules for the telling are gone, with
+      its 67 lines of Kyr; the mark left is that it was walked away from. No spec of it changed
+    When: M22-beta, World
 
 
   @OR-8159 @P2 @requirement
