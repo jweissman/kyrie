@@ -4072,6 +4072,22 @@ Trade-off: no aim leads there, so a player who never looks in on the smith never
 
 Source: asks/2026-12-29-playtest.md. Adds to: DR-546, DR-547. Capability: I-play/fights.feature. Rows: OR-13516.
 
+### DR-581 · What spreads is one measure the engine works out, and no fact is written where it has come · 2026-12-29 · active
+
+- **An author says three things:** how far an element goes in ways (`goesFar`), who or what gives it off (`gives`), and what
+  it does where it comes, by an ordinary rule or line. The engine says how strong it is at a place (`strongAt`): one
+  weaker for each way, two for a shut one, none past a way of over ten minutes.
+- **Nothing is kept where it has come,** so a door shut or a beast gone is so in the next reading, a save holds only who
+  gives it off, and a world where nothing is loose does no work for it.
+- **No grammar was added.** Sound and smoke come first; what fills a place and stays there (water) is a store and not a
+  strength, and is not this.
+
+Trade-off: whatever reads it asks who gives it off first, so a rule cannot ask of a place "is anything here" without
+naming an element or a giver. The lead's builder's call, and can be taken back.
+
+Source: doc/design/2026-12-29-what-spreads.md. Adds to: DR-580. Capability: III-simulation/elements-spread.feature.
+Rows: OR-13580.
+
 ### DR-587 · Whoever would have a name has one: the kinds that think, and a beast that is somebody's · 2026-12-29
 
 The owner: "many intelligent monster races (all fey, dragons, celestials, demons etc) at least _some_ beasts (familiars,

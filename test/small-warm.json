@@ -43,6 +43,7 @@
     "packages/kyr-lang/test/scene-heads.test.ts": 1,
     "packages/kyr-lang/test/scene-names.test.ts": 2,
     "packages/kyr-lang/test/shared-facts.test.ts": 618,
+    "packages/kyr-lang/test/spreading.test.ts": 72,
     "packages/kyr-lang/test/staging-roles.test.ts": 21,
     "packages/kyr-lang/test/templated-predicates.test.ts": 59,
     "packages/kyr-lang/test/transition-perceived.test.ts": 8,

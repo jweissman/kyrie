@@ -1,6 +1,7 @@
 import type { Change, Predicate, Value, WorldDefinition } from './world-definition';
 import { ComputedRelations } from './computed-relations';
 import { QueryIndex } from './query-index';
+import { Spreading } from './spreading';
 
 type Part = Predicate | Value | Change;
 
@@ -13,6 +14,12 @@ export class Reads {
     for (const part of parts) { if (part) { this.visit(part, module, names); } }
     return [...names].sort();
   }
+  private static spread(module: WorldDefinition, names: Set<string>) {
+    const declared = new Set([...module.relations, ...module.measures, ...module.queries].map(x => x.name));
+    for (const name of Spreading.reads) {
+      if (declared.has(name)) { this.visit({ kind: 'call', name, args: [] }, module, names); }
+    }
+  }
   // (What a part reads keyed by the one thing it asks of: KeyedReads.)
   private static visit(part: Part, module: WorldDefinition, names: Set<string>) {
     switch (part.kind) {
@@ -23,6 +30,8 @@ export class Reads {
         if (part.name === 'dice') { names.add('watch'); }
         // A thing's fortune at a place is drawn from the day's die and the day (see World.fortune).
         if (part.name === 'fortune') { names.add('dayDice'); names.add('day'); }
+        // How strong what is let loose is at a place is who gives it off, where, and the ways between (Spreading).
+        if (part.name === Spreading.measure) { this.spread(module, names); }
         // Whether something is within an area is where it is (see ComputedRelations): a rule asking it is asked again
         // when the company moves (the Lull's friction F3, LUL-03: never, before).
         if (part.name === 'within') { names.add('at'); }
