@@ -13,15 +13,11 @@ export class Exposure {
     if (!cold && !waylaid.size) { return {}; }
     return {
       ...cold ? { exposed: new Map(world.related('unsheltered').map(r => [r.args[0]!, ObservationText.label(world, r.args[1]!)])) } : {},
-      ...cold && this.covered(world) ? { covered: true } : {},
+      // A tent, or firewood to burn, keeps the cold off a camp (services.kyr's hasCover): it is not warned of
+      // (OR-13536).
+      ...cold && world.test(ModuleWriter.call('hasCover', 'party')) ? { covered: true } : {},
       ...waylaid.size ? { waylaid } : {},
-      ...world.relates('dark') && world.test(ModuleWriter.call('dark')) ? { night: true } : {} };
-  }
-  // Whether the company has what keeps the cold off a camp, a tent or firewood to burn (services.kyr's underCanvas,
-  // byFire), so that its camp is not warned of (OR-13536).
-  private static covered(world: World): boolean {
-    return world.relates('servesAs') && ['camp_shelter', 'camp_fuel']
-      .some(work => world.test(ModuleWriter.call('carriesFor', 'party', work)));
+      ...world.test(ModuleWriter.call('dark')) ? { night: true } : {} };
   }
   // What a camp at a site, or a way onto a place, risks: the cold, and a band lying in wait there after dark.
   static risked(at: Exposed, camp: boolean, site: string, onto: string): string | undefined {
