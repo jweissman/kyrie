@@ -1848,5 +1848,55 @@ Feature: Incremental computation
       (WaysLed) 180, a row's own forecast 138. Wanted: a verdict is kept by what it turns on, the company as it would
       fight and that room's foes, asked only of rooms the page draws or leads by, and played no further than it is
       plain; the verdicts a page draws stay as they are | bakoru:thief led, 29 December
+    Status: closed (29 Dec, reckon-1229): what turns on several fights (a site to go into, a way to go by, a room to
+      be come to) is asked of them all at once, each played a little way before any is played further, and answered by
+      the plainest (OpenQuestion); why an aim waits is worked out only where it is told (AimReason); and a condition
+      that no fight asks anything of, letters read or a lock opened, is no part of who fights (Flames.idle). Four led
+      lives of 260 acts, no time taken to read a page: 3,780 fights on their pages before and 2,946 now, the same in
+      every row and word of all 260. Nearly all that is spared is bakoru's thief's, beside a howe near the line of her
+      company's odds: 1,866 and 1,080. Kite's cleric's were 1,854 and are 1,806; the other two lives have few. Hers
+      timed three times by turns with the old, on a busy machine: Whitewatch, 6.8, 4.1 and 3.4 s, now 0.3 s each; the
+      flame changed, 7.3, 3.7 and 2.5 s, now 0.9, 0.6 and 0.7; the hand hired, 2.0, 1.8 and 1.3 s, now 0.3, 0.3 and
+      0.4; the wheel wound, 2.9, 2.3 and 1.5 s, now 0.8, 0.5 and 1.0; the forecourt, 5.9, 5.4 and 3.5 s, now 2.8, 1.7
+      and 2.3. Acts with a page of over a second: 8, 8 and 7 of 109, now 5, 4 and 4. Two verdicts move, neither on
+      those pages. A site is warned of ("no business of yours") where each of its first three bands is beyond the
+      company by two dozen of its fights, no longer where one is only so by the last of 192; each room is still barred
+      by its own. And a fight is told the same with such a condition as without: one who had read old letters had been
+      told that, now lettered, a fight was no match for them. What still waits is OR-13455
+    Spec: test/small/least-weighed.test.ts
+    In: a question of several fights
+    Test: is answered by the plainest of them, wherever it stands
+    When: M22-beta, Instruments
+
+  @OR-13454 @P2 @defect
+  Scenario: The bands about the place a page leads to are weighed while the page is read
+    Wanted: While a player reads, the host plays ahead what the next page may ask, for the company as the page's
+      leading act would leave it: the bands about where it stands, and those pages have lately asked of. The first
+      thing a page at the end of a road asks is whether to lead in among whoever is a step on, and those may be
+      neither: Moss Mound, come to by bakoru's thief after four seconds of reading, played 198 fights and took 1.7 s.
+      Wanted: the bands a step on from the place led to are weighed ahead too | OR-13453's lives, read at leisure, 29
+      December
+    Status: closed (29 Dec, reckon-1229): ReckonedAhead.about. With four seconds to read each page, the four lives of
+      OR-13453 play 690 fights on their pages, where they had 1,162 on main and 882 with OR-13453 alone; Moss Mound's
+      are 6. No more are played ahead for it, 28,741 for 29,243, for most were to be played on some page; and no page
+      changed
+    Spec: test/small/standing-led.test.ts
+    In: the bands about a company, once the time of an act has left it otherwise
+    Test: are weighed before the place the page leads to is come to, where they are about that place alone
+    When: M22-beta, Instruments
+
+  @OR-13455 @P2 @defect
+  Scenario: A page that asks of a fight near a line of its odds is drawn without a wait
+    Wanted: Where a fight's odds lie near the line a verdict turns on, up to 192 of it are played to tell. After
+      OR-13453, for a player who reads no page: kite's cleric waits on 192 at the pillared hall, 180 in the bailey,
+      162 in the gate-passage and 150 in the toll-hall, 0.7 to 2 s each on a busy machine; bakoru's thief on 198 at
+      Moss Mound and 114 at the water-stair, 1.5 to 2.9 s. Two pages play more than they did: the marks read at the
+      water-stair 84 for 60, and Moss Mound 198 for 180. Who asks now, over the four lives: the way out past a band
+      (WayPast) 858, a row's own forecast 528, the rest of a site (SiteRest) 630, a way further in (WaysLed) 192. For
+      one who reads four seconds, those left are a fight's: the page after it, of a company that came out otherwise
+      than was foreseen (138, 84 and 66), and the water-stair's 114. Not yet weighed: how many verdicts move if one
+      near the line is settled by 96; what a fight costs, 5 to 27 ms, by who is in it; and leaving the ground out of a
+      fight's key where nobody in it reads it. Wanted: no page of a led life plays more than 60, and the verdicts that
+      move are listed | OR-13453, 29 December
     Status: open (29 Dec)
     When: M22-beta, Instruments

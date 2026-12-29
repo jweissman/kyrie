@@ -563,6 +563,11 @@ unchanged: would a player willingly make a fifth expedition?
   and church alike. It is a thatched village in the rain now, its church a stone under a low roof seen from within, the
   healer's house a room with a hearth and a curtained bed (OR-13432).
 
+- **Fewer pages wait for the dice.** Coming to Whitewatch, one life waited three to seven seconds while the game played
+  out whether the places about it could be won; now a third of one. A flame changed, a wheel wound and a hand hired had
+  taken up to seven, and take one or less. Some pages still wait, where a fight could go either way (OR-13453 to
+  OR-13455).
+
 ## Next to land
 
 - **The loop, for whoever looks about:** coming home on one page, the town's page with what you have begun first, and a
