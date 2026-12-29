@@ -30,11 +30,13 @@ export interface Opening { beats: string[] }
 // The conversation under way while the focus is talk: with whom, since when (the elapsed turn it opened at) and at
 // what turn the last thing was done in it; its lines, the text the player saw (narration is durable); the commands put
 // in it; heard, the commands that could be said before the last thing said (what is new since stands out); turned, the
-// acts the place led with about them as they were turned to (those inside their talk, by command). untold: the step
+// acts the place led with about them as they were turned to (those inside their talk, by command); led, the one the
+// company was led to them for by a need (Promoted.want: "Talk to Clovis about a bed"). untold: the step
 // whose telling the next frame adds to the lines (opening: the turning itself, which they answer; exchange: whether an
 // act of the world was done, whose exchange is told).
 export interface Conversation {
   with: string; since: number; at: number; lines: TalkLine[]; asked: string[]; heard?: string[]; turned: string[];
+  led?: string;
   // came: it is they who came to the company, in the course of an act that was none of theirs (Focusing.comer).
   untold?: { opening: boolean; exchange: boolean; said?: string; turn?: number; came?: true };
 }
@@ -122,10 +124,11 @@ export class Focusing {
     return campaign.changed(event).changes.flatMap(c => c.sign === '+' && c.name === 'addressed' && c.args[1] === player
       ? [c.args[0]!] : []).find(who => !this.theirs(op, who) && this.there(campaign, who));
   }
-  private static turnedTo(person: string, elapsed: number, turned: string[]):
+  private static turnedTo(person: string, elapsed: number, { turned, led }: Pick<Conversation, 'turned' | 'led'>):
     { focus: Focus; conversation: Conversation } {
     return { focus: { kind: 'talk', with: person, page: 0, trading: false }, conversation: { with: person,
-      since: elapsed, at: elapsed, lines: [], asked: [], turned, untold: { opening: true, exchange: true } } };
+      since: elapsed, at: elapsed, lines: [], asked: [], turned, ...led ? { led } : {},
+      untold: { opening: true, exchange: true } } };
   }
   // The focus after an act of the world, by its kind (Choice.does: the act's schema, never its words): talking to
   // someone opens a conversation with them, or goes on with the one under way with them; taking leave, going anywhere,
@@ -135,7 +138,7 @@ export class Focusing {
   // (SessionFocus.asks): a wrong word pressed on the speaking door leaves the company at the door.
   static after(at: { focus: Focus; conversation?: Conversation; op?: Operator; command: string; event: CampaignEvent;
     moved: boolean; fought: boolean; campaign: CampaignView; asked?: string; before: number; turned: string[];
-    heard?: string[]; asking?: string }):
+    led?: string; heard?: string[]; asking?: string }):
     { focus: Focus; conversation?: Conversation } {
     const { focus, conversation: was, op, event, campaign } = at, schema = op?.schema;
     // Whoever is met on the road answered: the opening's page of what came of it (OR-2412), unless it is all over.
@@ -145,7 +148,7 @@ export class Focusing {
     if (at.moved || at.fought || !campaign.running || schema === 'take_leave') { return { focus: this.place }; }
     const comer = this.comer(op, event, campaign);
     if (comer) {
-      const { focus: to, conversation } = this.turnedTo(comer, event.elapsed, []);
+      const { focus: to, conversation } = this.turnedTo(comer, event.elapsed, { turned: [] });
       return { focus: to, conversation: { ...conversation, untold: { opening: true, exchange: true, came: true } } };
     }
     if (schema === 'talk_to') {
@@ -153,7 +156,7 @@ export class Focusing {
       // Greeted by one with nothing more to say, the company stands at the place still: their word is told there, and
       // no talk is opened over its leave alone (the owner, 28 December; DR-526).
       if (!person || !this.sayable(campaign, person)) { return { focus: this.place }; }
-      const to = this.turnedTo(person, event.elapsed, at.turned);
+      const to = this.turnedTo(person, event.elapsed, at);
       return focus.kind === 'talk' && focus.with === person && was
         ? { ...to, conversation: { ...was, at: event.elapsed, untold: { opening: false, exchange: true } } } : to;
     }
@@ -171,7 +174,7 @@ export class Focusing {
   // The focus after a command of its own: turned to someone (no time), back to the place, a page of the talk, the
   // wares open or shut. A talk with someone not here, or a page or the wares outside a talk, is refused.
   static turned(at: { focus: Focus; conversation?: Conversation; command: FocusCommand; campaign: CampaignView;
-    turned: string[] }): { focus: Focus; conversation?: Conversation } {
+    turned: string[]; led?: string }): { focus: Focus; conversation?: Conversation } {
     const { command: c, campaign } = at, focus = this.unarmed(at.focus);
     if (c.kind === 'place') { return { focus: focus.kind === 'opening' ? this.opened(focus) : this.place }; }
     // The opening's next page (OR-2412); with no opening told (a replay), nothing.
@@ -192,7 +195,8 @@ export class Focusing {
       }
       const now = campaign.elapsed;
       return { focus: { kind: 'talk', with: c.with, page: 0, trading: false }, conversation: { with: c.with, since: now,
-        at: now, lines: [], asked: [], turned: at.turned, untold: { opening: true, exchange: false } } };
+        at: now, lines: [], asked: [], turned: at.turned, ...at.led ? { led: at.led } : {},
+        untold: { opening: true, exchange: false } } };
     }
     // At the place, an opener with a focus asked in place of the four (OR-1301): the riddle's words its rows.
     if (focus.kind === 'place' && c.kind === 'ask') {

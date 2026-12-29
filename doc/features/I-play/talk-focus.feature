@@ -106,6 +106,18 @@ Feature: Conversation held to its focus
     Sources: OR-2324 (P1; the blind phone cold round of 7 December, every led talk two presses, seven times in 146):
       "Ask Owain how many head came down" had opened Owain's talk, which offered the same question again, gold
 
+  @OR-13384 @P1 @defect
+  Scenario: A row that names what somebody is needed for opens on it
+    Wanted: "Talk to Clovis about a bed" opens on the bed. It had asked her at its press what the shrine was short of,
+      and by day, the bed wanted for a level earned, none of her talk's six pages had a bed on it | the impatient
+      presser's cold play of the live village, 28 December (v3-11, P107)
+    Spec: test/small/needs-answered.test.ts
+    In: a need, answered on the page
+    Test: is what the talk opens on, by day and for a level earned as at night, and asks nothing else of them
+    Status: closed (29 Dec, played-pages-1229): a row called by a need is led for what meets it alone (Doable.row), and
+      the conversation keeps what it was opened for till that is had (Conversation.led, TradeUse.called)
+    When: M22-beta, Game
+
   Scenario: is counted where an act says it outside their talk, and the rules' own outside it each say why
     Spec: test/small/speech-in-talk.test.ts
     In: what is said to someone
