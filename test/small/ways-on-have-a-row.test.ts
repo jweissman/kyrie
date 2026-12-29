@@ -42,7 +42,7 @@ describe('the ways on from a room of a site', () => {
     // Turned to, the ways are its first rows, and Back is its last.
     const more = page.rows.find(r => r.id === OnwardRows.id);
     if (more) {
-      const turned = Page.of(t, 1);
+      const turned = WaysShown.on(t, more)[0]!;
       expect([turned.rows.length <= PlaceQuestion.room, turned.rows.at(-1)?.label]).toEqual([true, 'Back']);
     }
   });
@@ -52,12 +52,8 @@ describe('the ways on from a room of a site', () => {
     const t = await Page.in(n), glance = { ...t.glance, lenses: { place: { promoted: [], rest: [] },
       things: { promoted: [], rest: [] } } } as unknown as typeof t.glance;
     const lensed = { screen: t.screen, leaf: { ...t.leaf, glance } }, first = WaysShown.page(lensed)!;
-    const pages = [first], seen = first.rows.map(r => r.command ?? '');
-    expect(first.rows.map(r => r.id)).toContain(OnwardRows.id);
-    for (let p = first; p.rows.some(r => /^focus:page:/.test(r.command ?? '') && /…$/.test(r.label));) {
-      p = WaysShown.page(lensed, Number(p.rows.find(r => /…$/.test(r.label))!.command!.replace('focus:page:', '')))!;
-      pages.push(p); seen.push(...p.rows.map(r => r.command ?? ''));
-    }
+    const more = first.rows.find(r => r.id === OnwardRows.id)!, pages = [first, ...WaysShown.on(lensed, more)];
+    const seen = pages.flatMap(p => p.rows).map(r => r.command ?? '');
     expect(pages.map(p => p.rows.length + p.controls.length).filter(n => n > PlaceQuestion.room)).toEqual([]);
     expect(t.glance.onward!.filter(w => !seen.some(c => c.includes(w.replace(/^exit:/, ''))))).toEqual([]);
   });
