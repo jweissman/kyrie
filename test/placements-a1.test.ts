@@ -141,7 +141,9 @@ describe('the first page of a life in a1', () => {
       await host.handle({ kind: 'idle' });
       pressed.push([first, done(s)]);
     }
-    expect(pressed).toEqual([[['wait_hour'], ['wait_hour', 'take-up']], [['take-up', way], ['take-up', way]]]);
+    // (A way that is the aim's own step takes the aim up as it is gone by, OR-13284.)
+    const gone = ['take-up', 'follow:origin__work', way];
+    expect(pressed).toEqual([[['wait_hour'], ['wait_hour', 'take-up']], [gone, gone]]);
   }, 120000);
   // Turning to someone and taking leave of them change nothing of the world (Focusing): the two Escapes that leave a
   // talk for the page's own rows had waited behind them (test/way-out-browser).

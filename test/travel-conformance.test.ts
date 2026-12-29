@@ -65,6 +65,9 @@ describe('travel as an engine question', () => {
     // Come down into the town first, by the same command: on the road down into it, the wanderer's map holds the town
     // alone, and no journey past it, since the map draws what the company knows (OR-810).
     const down = PlayerView.choices(terminal.campaign).find(r => /,region__s1_green\)$/.test(r.choice.id))!.choice.id;
+    // The terminal's own first page drawn too, as the page's was: the way on it that is an aim's step takes the aim up
+    // as it is gone by, and only for whoever has been shown it (HeldWay, OR-13284).
+    Narrator.leaf(terminal.campaign, ScreenModel.build(terminal.campaign));
     const frame = await paged(host, await host.handle({ kind: 'perform', command: down }) as Frame);
     const here = await leafAfter(terminal, down);
     expect(frame.leaf.travel?.rows.length).toBeGreaterThan(0);

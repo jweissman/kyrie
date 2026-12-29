@@ -155,7 +155,9 @@ export interface Promoted {
 // each lens is read off the same glance, from the same candidates the resting scene's four come from.
 export type Lens = 'things' | 'people' | 'places' | 'time';
 // One act in a lens's rest: what the page draws it as and does it by, and why it is not now (disabled).
-export interface LensAct { choice: string; label: string; command?: string; subject?: string; disabled?: string }
+// takes, note: a way that takes an aim up as it is gone by (HeldWay), and the way itself, said beside the aim's words.
+export interface LensAct { choice: string; label: string; command?: string; subject?: string; disabled?: string;
+  takes?: boolean; note?: string }
 // A lens's promoted acts (at most four, ranked as the resting scene's are; gold only on the glance's own next step) and
 // the rest of its acts, in the scene's order.
 // leaves: of each opener among them (a talk, a look, with no command of its own), the acts within it.

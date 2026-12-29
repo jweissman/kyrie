@@ -1461,3 +1461,12 @@ Feature: Aims and the gold thread
     In: the aim followed and its next step
     Test: is whoever it is toward, where the company was told they are, and no wood beside the way that could teach as
       much
+
+  @OR-13420 @P1 @defect
+  Scenario: The first page of a life in debt comes at once
+    Wanted: The first page of a life in debt comes as soon as any other's: what its aim waits for is not looked for in the company's purse, fourteen days ahead.
+    Spec: test/small/aim-waits-by-story-days.test.ts
+    In: an aim that waits for a day its story counts
+    Test: is never looked for in the company's purse, whatever pays it by the hour
+    Status: closed (28 December, suite-mends-1228): the first page of a life in debt comes in 0.2 s, where it stood twelve; what its aim waits for is looked for in nothing the company's purse holds, however many days ahead, and is asked last, where a night's level is to be taken.
+    When: the page of an aim is led

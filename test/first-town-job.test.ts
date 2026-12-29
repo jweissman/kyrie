@@ -20,7 +20,7 @@ describe('the first town\'s first job', () => {
     expect(j.screen().objectives.join(' ')).toMatch(/Clear the rats out of the corn-store cellar, under the old corn-store/);
     for (const step of ['To the landing at Riverview', 'To the old corn-store', 'a torch: Light']) { await j.step(step); }
     expect(await j.step('Down to the corn-store cellar')).toMatch(/A low brick cellar under the corn-store/);
-    expect(await j.step('To the rat-runs')).toMatch(/worn a path in the dirt/);
+    expect(await j.step('To the rat-runs')).toMatch(/path is worn in the dirt/);
     await j.step('Attack');
     expect(j.campaign.world.test(ModuleWriter.call('able', 'region__s1_u_rats'))).toBe(false);
     // Their run goes down to the nest, where the old buck rat keeps it: the job's second fight (Mission 19).

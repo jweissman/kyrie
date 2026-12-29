@@ -17,7 +17,9 @@ import kept from '../ratchets.json';
 // the page had said that it should be won).
 // A life whose steps ran out while it cleared the deep of its own town is neither: s4's mage had been called stopped at
 // the drowned stair's foot, its two levels fought through, the pump worked and the sluice waited out in 240 steps
-// (28 December). Two of a seed's four at most: the others say whether the town leads on.
+// (28 December). Three of a seed's four at most, the one left saying whether the town leads on: a life begins in the
+// village now, whose own deep under the church is the first thing it does (DR-510), and s0's warrior, mage and heir were
+// each still at it when their steps ran out, its thief in the Lull by move 64. It had been two.
 // Read before the town led from the homecoming (28 December, enter-1228): of the nine heroes one was in an adventure by
 // its hundredth move, and four never were, in lives of 43 to 247 moves.
 describe('the corpus entered by led lives on the reference seeds', () => {
@@ -37,7 +39,7 @@ describe('the corpus entered by led lives on the reference seeds', () => {
       }
       expect(left).toEqual([]);
       expect(lost.length, lost.join('; ')).toBeLessThanOrEqual(1);
-      expect(busy.length, busy.join('; ')).toBeLessThanOrEqual(2);
+      expect(busy.length, busy.join('; ')).toBeLessThanOrEqual(3);
       expect(entered.size).toBeGreaterThanOrEqual(ledger[`adventure-census.${seed}.entered`]!.value);
     }, 600000);
   }

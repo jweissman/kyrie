@@ -75,7 +75,9 @@ export class StandingWords {
       ...(m.rules ?? []).flatMap(r => [r.say, ...(r.lines ?? []).map(l => l.text)].filter(t => !!t).slice(0, 1).map(
         () => ({ id: r.id, own: r.id, when: r.when, kind: 'said' as const, ...r.by ? { speaker: r.by } : {},
           text: r.say ?? r.lines!.map(l => l.text).join(' ') }))),
-      ...(m.objectives ?? []).map(o => ({ id: o.id, text: o.text, when: o.when, kind: 'aim' as const }))];
+      // An aim stands no longer than until what ends it.
+      ...(m.objectives ?? []).map(o => ({ id: o.id, text: o.text, kind: 'aim' as const, when: o.until
+        ? { kind: 'and' as const, left: o.when, right: { kind: 'not' as const, value: o.until } } : o.when }))];
   }
   findings(): Finding[] {
     return [...this.stale(), ...this.roles(), ...this.deathsUntold(), ...this.countdowns(), ...this.nowhere()];

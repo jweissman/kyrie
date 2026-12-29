@@ -331,7 +331,8 @@ export class GlanceStage {
     const words = RowDepths.words(app.state.frame?.question?.lenses?.[lens]?.depths?.[a.choice], () => a.label);
     const [going, how] = Words.going(words);
     const spends = lens === 'time' && c?.note && !going.toLowerCase().includes(c.note.toLowerCase()) ? c.note : '';
-    const risks = [how ?? '', spends, c?.cast?.said, ...(c?.marks ?? []).map(m => Words.upper(m.said))].filter(Boolean).join(' · ');
+    // A way that takes an aim up is said by the aim, and which way it is beside it, as among the four (HeldWay).
+    const risks = [how ?? '', a.takes ? a.note : '', spends, c?.cast?.said, ...(c?.marks ?? []).map(m => Words.upper(m.said))].filter(Boolean).join(' · ');
     if (c && draw.index.has(c.id)) {
       // What it opens (the words that can be said at a door) opened beneath it, as under the four.
       return <><ChoiceRow.Act choice={c} draw={draw} label={Typography.curl(going)} {...mark}

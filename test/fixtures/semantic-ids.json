@@ -50,6 +50,7 @@
  "data/adventures/the-grand-tour/module.json occasion:lanterns: waiting, guests, toast, dancing, loosing, supper, between, over",
  "data/adventures/the-grand-tour/module.json promise:keep_secret: unmade, standing, kept, broken",
  "data/adventures/the-lull/module.json promise:stay_promise: unmade, standing, kept, broken",
+ "data/goings-on/circus/module.json riddle:hon_table: unasked, put, wrong, solved",
  "data/goings-on/circus/module.json promise:lads_promise: unmade, standing, kept, broken",
  "data/goings-on/circus/module.json promise:first_look: unmade, standing, kept, broken",
  "data/goings-on/theemptyseat/module.json promise:shelter_promise: unmade, standing, kept, broken",
