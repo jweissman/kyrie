@@ -1,10 +1,11 @@
 import type { GlancePage } from './glance-page';
 import type { Promoted, Why } from './glance-types';
+import { Guarded } from './guarded';
 import { Laden } from './laden';
 import { LedUnchosen } from './led-unchosen';
 import { Promotion, type Candidate } from './promotion';
 
-type Stood = Pick<GlancePage, 'campaign' | 'here' | 's'>;
+type Stood = Pick<GlancePage, 'campaign' | 'here' | 's' | 'screen'>;
 
 // What lies here for the taking is had before the company goes on from here (OR-13070): where the page would lead first
 // by a way out of the place, a find or loose coin that is nobody's, had by one act at no risk, stands before it, and
@@ -12,12 +13,14 @@ type Stood = Pick<GlancePage, 'campaign' | 'here' | 's'>;
 // king's treasury, past his torc, a golden idol, a ring of protection and a mantle of charisma, each the second row,
 // and came up as poor and as badly armed as she went down.
 // Never while something presses: a danger here or its warning, the dark, an answer owed, somebody of the company down;
-// nor once it carries more than it can (Laden.full).
+// nor once it carries more than it can (Laden.full). And warned off by a band beyond the company, it is led to none at
+// all, for each takes a minute of what the band will wait (AimStandoff).
 // One left lying is the player's choice: led once and gone on from, it stands second from then on.
 export class FindsFirst {
   private static readonly presses: ReadonlySet<Why> = new Set(['helpless', 'dark', 'answer', 'danger', 'warned',
     'retreat']);
-  static led(acts: Promoted[], cands: readonly Candidate[], { campaign, here, s }: Stood): Promoted[] {
+  static led(acts: Promoted[], cands: readonly Candidate[], { campaign, here, s, screen }: Stood): Promoted[] {
+    if (screen.warned && Guarded.hostile(campaign, here)) { return acts.filter(a => a.why !== 'spoils'); }
     const [first] = acts;
     if (!first || !this.leaves(first) || s.down || s.dark || acts.some(a => this.presses.has(a.why))
       || Laden.full(campaign)) { return acts; }

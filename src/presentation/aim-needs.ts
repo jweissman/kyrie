@@ -14,6 +14,7 @@ import { AimShutNow } from './aim-shut-now';
 import { AimStandoff } from './aim-standoff';
 import { AimStride } from './aim-stride';
 import { AimWaits } from './aim-waits';
+import { Guarded } from './guarded';
 import { Homeward } from './homeward';
 import { Laden } from './laden';
 import { CompanyLodging } from './company-lodging';
@@ -33,6 +34,8 @@ export class AimNeeds {
   static threat(c: AimCase): Answer | undefined {
     const at = AimStandoff.of(c.screen, { acts: c.acts, cands: c.open, grave: AimAnswer.grave,
       acting: c.bearing, past: c.round.bind(c),
+      // A way that will clear of itself is waited for somewhere else, as is said with it (threatened).
+      ...c.lead.clears ? {} : { beyond: Guarded.hostile.bind(Guarded, c.campaign, c.here) },
       held: c.stand.stand.ways.some(w => !!w.guarded && w.to === c.lead.next[0]) });
     return this.interim(c, at && !at.step ? { said: AimShutNow.threatened(c, at.said) } : at);
   }

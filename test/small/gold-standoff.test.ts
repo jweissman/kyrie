@@ -34,6 +34,16 @@ describe('the gold while a threat stands the company off', () => {
     const back = cand('exit:back', 'way', { whys: ['retreat'], exit: 'exit:back' });
     expect(of([on, attack, back, stand])?.step).toBeUndefined();
   });
+  // Porthalen's warrior alone in the sealed vault, its keeper reckoned deadly and waiting some minutes: the page led to
+  // its finds beside the way out, none of them gold, and the keeper fell on her as she took the second (28 December).
+  it('is on the way back from one beyond the company, while it lets the company go, and on no way at a risk', () => {
+    const back = cand('exit:back', 'way', { whys: ['retreat'], exit: 'exit:back' });
+    const beyond = (c: Candidate) => AimStandoff.of(screen, { acts: [gilt(on)], cands: [on, attack, c, stand],
+      acting: [on], grave: AimContinuity.grave, beyond: () => true });
+    expect(beyond(back))
+      .toEqual({ step: back, said: 'A boar warns you off, and is beyond you as you are: go back while you can.' });
+    expect(beyond({ ...back, marks: attack.marks })?.step).toBeUndefined();
+  });
   // Nor is it said to let nobody by where a way out of the place is open past it (OR-10867; impatient-presser-v3-4, P94
   // and P95: "will not let you by", and the next press, on a row beside it, walked past them).
   it('never says that a threat lets nobody by beside a way out that it does not hold', () => {

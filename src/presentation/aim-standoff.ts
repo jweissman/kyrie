@@ -17,10 +17,10 @@ export type Standoff = { step?: Candidate; said: string };
 export class AimStandoff {
   // acting: the offered acts that act on the aim's step (AimActing.of); grave: the marks never led in gold;
   // past: the act that makes the way on past the threat safe, where there is one (SnareRound); held: whether the way to
-  // the aim's step is one the threat stands across.
+  // the aim's step is one the threat stands across; beyond: whether whoever warns it off is beyond the company.
   static of(screen: Screen,
     at: { acts: Promoted[]; cands: Candidate[]; acting: Candidate[]; grave: readonly string[];
-      past?: () => Candidate | undefined; held?: boolean }): Standoff | undefined {
+      past?: () => Candidate | undefined; held?: boolean; beyond?: () => boolean }): Standoff | undefined {
     const threat = Engaged.threat(screen);
     if (!threat || !screen.warned) { return undefined; }
     const gold = at.acts.find(a => a.continues), own = gold && at.cands.find(c => c.choice === gold.choice);
@@ -33,6 +33,15 @@ export class AimStandoff {
     // Met safely, it does not stand in the aim's way, and is not said to (impatient-presser-v3-3, P143: "The sacred
     // beetles stands in your aim's way", said of them and of the hound while the way on went by them, gold).
     if (safe) { return { step: safe, said: `${who} ${many ? 'warn' : 'warns'} you off.` }; }
+    // Beyond the company, it is left while it lets the company go: nothing here is worth its wait running out, and past
+    // that way the aim waits for more hands (Guarded.beyond), and does not turn round to it again. Porthalen's warrior,
+    // alone before the keeper of the vault, was led to its rings and its moonstone, and it fell on her at the second.
+    const back = at.cands.find(c => c.kind === 'way' && c.whys.includes('retreat') && this.answers(c)
+      && !c.marks.some(m => at.grave.includes(m.kind)));
+    if (back && at.beyond?.()) {
+      return { step: back, said: `${who} ${many ? 'warn' : 'warns'} you off, and ${many ? 'are' : 'is'} beyond you as `
+        + 'you are: go back while you can.' };
+    }
     // Nor is one said to let nobody by where a way out of the place is open past it, which it does not hold
     // (impatient-presser-v3-4, P94: the swift beetles "will not let you by", and the next press walked past them).
     // One that stands across the aim's own way is said to, whatever way is open back out (OR-12515).
@@ -44,8 +53,8 @@ export class AimStandoff {
   private static answers(c: Candidate): boolean {
     return !c.barred && !c.held && !['step', 'travel'].includes(c.kind);
   }
-  // A way within the hex round toward the aim, which the threat allows. Never the way back, plain where it is led: in
-  // gold it would turn round at the threat and come back to it, turn after turn.
+  // A way within the hex round toward the aim, which the threat allows. Never the way back from one that is not beyond
+  // the company, plain where it is led: in gold it would turn round at the threat and come back to it, turn after turn.
   private static round(c: Candidate): boolean {
     return c.kind === 'way' && c.whys.includes('toward') && !c.whys.includes('retreat');
   }

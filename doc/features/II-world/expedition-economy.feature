@@ -683,3 +683,28 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
       four said a taproom or a shop's glass case to a village that has neither, and the debt told of a keeper who buys
       what comes out of the deep, who is the trader at the gate now. The six other origins begin in no village
     When: M22-beta, World
+
+  @OR-13412 @P1 @defect
+  Scenario: Hurt under a town, a company is not led back over three rooms with the next one before it
+    Wanted: The one advice to turn back put a walk home before any step into a place not yet seen. Porthalen's warrior was
+      led from the old drain up to the corn-store's straw and down again, with nothing known against the undercroft
+      next to her and a rest to be had in it, and the first quarter ended without her company
+    Spec: test/small/gold-rests-hurt.test.ts
+    In: the gold at low health, the way on into somewhere not yet been
+    Test: leads on under a town, no longer way home put before the next place of it; and to a bed next door
+    Status: closed (28 Dec, hurt-reds): outside a site, and with an aim that goes into none, what mends the company where
+      it stands or a bed next door comes before such a step, and no longer way; in a site, or for an aim that goes on
+      into one, the way home does as before
+    When: M22-beta, Game
+
+  @OR-13414 @P1 @defect
+  Scenario: Warned off by what is beyond it, a company is led back while it is let go
+    Wanted: Alone in the sealed vault, warned by a keeper reckoned deadly, Porthalen's warrior was led to its two finds
+      first and to no way out in gold, and the keeper fell on her as she took the second. A warned company has ten
+      minutes at the most
+    Spec: test/small/gold-standoff.test.ts
+    In: the gold while a threat stands the company off
+    Test: is on the way back from one beyond the company, while it lets the company go, and on no way at a risk
+    Status: closed (28 Dec, hurt-reds): the way back is the gold step, said why, and what lies there is led to by no row
+      while the warning lasts; it is on the page still, for whoever would chance it
+    When: M22-beta, Game
