@@ -49,6 +49,16 @@ Feature: Temperament in how a person acts and speaks, never in what an act means
       ways. The other people's lines are OR-13533's
     When: M22-beta, Instruments
 
+  @OR-13584 @P2 @requirement
+  Scenario: Whoever would have a name has one
+    Wanted: "Pseudodragon 1": the kinds that think (fey, dragons, celestials, fiends, whoever speaks) and the beasts that
+      are somebody's (familiars, summoned, tamed or kept) have proper names, said with their kind where first met and
+      alone after; two of a kind are told apart by name | the owner, 29 December (DR-587)
+    How: names by kind from Orsino's companionName and in the sound of each people's tongue; drawn by who they are where
+      the cast is made (Cast.numbered) and where one is summoned; an author's own name stands
+    Status: open (29 Dec)
+    When: M22-beta, Game
+
   @OR-7331 @P2 @requirement
   Scenario: The SRD's six derived from the persona core
     Wanted: The big six a projection of the persona core, not numbers of their own: each of three terms, each term 1

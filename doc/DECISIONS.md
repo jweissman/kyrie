@@ -4072,6 +4072,25 @@ Trade-off: no aim leads there, so a player who never looks in on the smith never
 
 Source: asks/2026-12-29-playtest.md. Adds to: DR-546, DR-547. Capability: I-play/fights.feature. Rows: OR-13516.
 
+### DR-587 · Whoever would have a name has one: the kinds that think, and a beast that is somebody's · 2026-12-29
+
+The owner: "many intelligent monster races (all fey, dragons, celestials, demons etc) at least _some_ beasts (familiars,
+but also just summoned and domesticated ones in particular) should have proper names (not just "Pseudodragon 1")". How it
+is read, each call to be taken back if it plays badly:
+
+- **Who has one.** Every fey, dragon, celestial and fiend, and any other creature that speaks. Of beasts, the one that is
+  somebody's: a familiar, one summoned, one tamed or kept. A wild wolf and a rat of a crypt have none.
+- **It is theirs for good,** drawn by who they are, as anyone's name is: the same at every reading and replay, and no two
+  in one country alike.
+- **The page says the name and the kind** where they first stand ("Bracken, a badger"), and the name alone after that. Two
+  of a kind in one fight are told apart by their names and not by a number.
+- **An author's name stands.** A creature its story names, or calls by a title of its own, is called so.
+- **The names.** Orsino's `companionName` for beasts, by kind, without those that are well-known characters of others'
+  books and films (this repository is public); for those who think, names in the sound of their own tongue.
+
+Source: asks/2026-12-29-names-for-beasts.md. Adds to: DR-009. Capability: III-simulation/temperament.feature. Rows:
+OR-13584.
+
 ## Done
 
 Met and closed; kept as one line each for the record.
