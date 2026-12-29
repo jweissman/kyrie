@@ -1,6 +1,8 @@
 import type { CampaignView } from '../campaign-view';
 import type { Call, Operator, Predicate } from 'kyr-lang';
 import type { Screen } from './screen-types';
+import { AimLeading } from './aim-lead';
+import { SiteRest } from './site-rest';
 import { Strangers } from './strangers';
 import { Knowing } from './knowing';
 import { Undertakings } from './undertakings';
@@ -68,11 +70,16 @@ export class GroundRules {
     return { source, signal, said, courtesy: true };
   }
   // The aim followed, the company's own choosing (else its own errand, as the opening's charge leads it, or an aim it
-  // holds, one about where it stands first): its next step here, or a way toward it.
+  // holds, one about where it stands first): its next step here, or a way toward it; and of one that goes only to look
+  // through a site, the room not yet seen (SiteRest.unseen, OR-13521).
   private static aim(at: GroundsAt, c: Claim): Made | undefined {
     const aims = at.screen.aims ?? [], own = aims.find(a => a.followed) ?? aims.find(a => a.own);
     const aim = own ?? aims.find(a => Undertakings.about(at.campaign, a, at.screen.place.id)) ?? aims[0];
+    const to = c.continues && c.exit ? at.screen.exits.find(e => e.id === c.exit)?.destination.id : undefined;
+    const unseen = to && AimLeading.at(at.campaign, at.screen)?.source === 'deeper'
+      ? SiteRest.unseen(at, at.screen.place.id, to) : undefined;
     return aim && { source: 'memory', signal: c.continues ? 'immediate' : 'latent', said: aim.text,
+      ...unseen ? { signs: [unseen] } : {},
       ...own ? {} : { held: true } };
   }
   private static readonly marked: Partial<Record<Mark['kind'], [Source, Signal]>> = {

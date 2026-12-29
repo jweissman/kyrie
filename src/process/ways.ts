@@ -55,6 +55,11 @@ export class Ways {
     return w.relates('leadsDeeper') && w.related('leadsDeeper', here).some(r => r.args[1] === there)
       && !this.unseen(w, actor, here);
   }
+  // The places that the signs seen show as the way deeper, of the signs of these places.
+  static shownDeeper(w: World, places: ReadonlySet<string>): string[] {
+    return w.relates('leadsDeeper') ? w.related('leadsDeeper').flatMap(({ args: [at, to] }) =>
+      places.has(at!) ? [to!] : []) : [];
+  }
   // Whether it is too dark for the company to see a sign where it stands.
   private static unseen(w: World, actor: string, here: string): boolean {
     return QueryIndex.of(w.module, 'benighted') ? w.test(ModuleWriter.call('benighted', actor))
