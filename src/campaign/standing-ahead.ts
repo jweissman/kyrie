@@ -100,7 +100,7 @@ export class StandingAhead {
     if (!this.does.has(name) || !args.every(id => this.ours(campaign, id))) { return campaign; }
     const store = new CreatureStore(campaign.catalog, this.those(campaign, partyIds));
     FieldResolver.resolve(act, { module: campaign.module, creatures: store, world: campaign.world,
-      actors: [...campaign.live], seed: campaign.fieldSeed(act) });
+      actors: [...campaign.live], seed: campaign.fieldSeed(act), minutes: campaign.minutes });
     return this.standing(campaign, store.live);
   }
   // Whether what an act names is nobody but the company: any other's creatures are not here to be changed.

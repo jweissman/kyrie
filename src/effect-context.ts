@@ -23,6 +23,9 @@ export interface EffectContext {
   hooking?: boolean;
   // Whether what is being done is a spell, whose harm its caster's bonusSpellDamage adds to.
   spell?: boolean;
+  // Whether half of the watch or more is gone by the time it is cast: what it lays on the world's clock is counted from
+  // the next. A cleric's Light of ten minutes, cast as a watch ended, went out in the same breath (OR-13495).
+  late?: boolean;
   spellProfile?: ArenaAbility['spell'];
   spellCastId?: string;
   // A single-target saving throw can redirect the whole spell before its first effect.

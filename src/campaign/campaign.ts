@@ -407,7 +407,7 @@ export class Campaign implements WatchHost {
   // What it brings, added to the command's events.
   private field(action: Operator, combat: CombatEvent[]): CombatEvent[] {
     const made = FieldResolver.resolve(action, { module: this.module, creatures: this.creatures, world: this.world,
-      actors: this.live, seed: this.fieldSeed(action), forced: this.forced });
+      actors: this.live, seed: this.fieldSeed(action), forced: this.forced, minutes: this.minutes });
     for (const e of made) { combat.push(e); } return made;
   }
   get tickState() { return { definition: { ...this.definition!, actors: this.live }, creatures: this.creatures,
