@@ -11,6 +11,7 @@ import { CompanySenses } from './company-senses';
 import { Guarded } from './guarded';
 import { KnownWays } from './known-ways';
 import { Knowing } from './knowing';
+import { OpenQuestion } from './open-question';
 import { PlayerRevision } from './player-revision';
 import { RegionIds } from '../region-ids';
 import { Shut } from './shut';
@@ -191,8 +192,8 @@ export class SiteRest {
   // Whether nothing on a way could end the one who goes it, nor leaves no coming back.
   private static free(campaign: Read['campaign'], here: string, way: string[]): boolean {
     const all = [here, ...way];
-    return !Stranded.shuns(campaign, all) && !Stranded.on(campaign, all)
-      && !way.some(id => Guarded.dreading(campaign, id));
+    const held = OpenQuestion.some([Stranded.among(campaign, all), ...way.map(id => Guarded.asking(campaign, id))]);
+    return !Stranded.fells(campaign, all) && !held.answer() && !Stranded.on(campaign, all);
   }
   // The ways to the nearest eight rooms of it the company knows of and has not done with, the nearest first.
   private static *rooms({ campaign }: Read, here: string, site: string): Generator<Leg[]> {

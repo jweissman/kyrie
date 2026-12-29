@@ -5,7 +5,7 @@ import { CompanyRecall } from './company-recall';
 import { Passages } from './passages';
 import { PlayerRevision } from './player-revision';
 import { SiteOutsides } from './site-outsides';
-import { DangerSense } from './danger-sense';
+import { DangerSense } from './danger-sense'; import { OpenQuestion } from './open-question';
 import { Knowing } from './knowing';
 import type { ExitRow } from './screen-types'; import type { PlayerSnapshot } from './player-view';
 import { Keepers, Provocation, Ways } from '../process';
@@ -69,18 +69,28 @@ export class Guarded {
   // back in had led toward the south recess, whose robbers' captain held it at the cross-chamber, and from there the
   // way out led back to the forecourt (OR-2430).
   static dreaded(campaign: CampaignView, place: string): boolean {
-    return Keepers.bands(campaign, place).some(g => DangerSense.shuns(campaign, g));
+    return this.dread(campaign, place).answer();
+  }
+  // The same as a question asked beside those of other rooms: a way's, of all it goes through.
+  static dread(campaign: CampaignView, place: string): OpenQuestion {
+    return this.shunned(campaign, Keepers.bands(campaign, place));
   }
   // As dreaded, of those there who would fall on the company: not a band that lets it be (tolerates it: the hobs
   // parleyed with at the hold's mouth, whose cavern is the way on to the bell and the captives).
   static hostile(campaign: CampaignView, place: string): boolean {
-    return Keepers.bands(campaign, place).some(g => !Knowing.tolerates(campaign, g)
-      && DangerSense.shuns(campaign, g));
+    return this.shunned(campaign, this.falling(campaign, place)).answer();
+  }
+  private static shunned(campaign: CampaignView, bands: readonly string[]): OpenQuestion {
+    return OpenQuestion.some(bands.map(g => DangerSense.open(campaign, 'shuns', g)));
+  }
+  // Those there that would fall on the company: not a band that lets it be.
+  private static falling(campaign: CampaignView, place: string): string[] {
+    return Keepers.bands(campaign, place).filter(g => !Knowing.tolerates(campaign, g));
   }
   // As hostile, of a band there that gives no warning first (Keepers.unwarning).
   static besets(campaign: CampaignView, place: string): boolean {
-    return Keepers.unwarning(campaign, place)
-      .some(g => !Knowing.tolerates(campaign, g) && DangerSense.shuns(campaign, g));
+    return this.shunned(campaign, Keepers.unwarning(campaign, place).filter(g => !Knowing.tolerates(campaign, g)))
+      .answer();
   }
   // The lairs a way from here leads into, whose sign shows at its mouth (lurks), and whose keeper the company reckons
   // could end it: never led into, as a room is not whose dwellers could be drawn out of it (Marks.dreaded). What lies
@@ -99,20 +109,28 @@ export class Guarded {
   // warning at their twenty-third move, whose going in wakes an army that marches on the town. The way stands on the
   // page for whoever would go, and the aim's own is still led.
   static readonly first = 3;
+  // Each plainly so, by the first two dozen of its fights: a site is no business of theirs where they would lose there
+  // again and again, not where one band of it lies near the line. Played out to the last, the riders and the household
+  // of a howe had cost 192 fights a page, wherever the company was (OR-13453); what a room holds still bars that room.
+  private static readonly plain = 24;
   // from: the place it is come to from, where the company stands or further on its way there (Stranded.shuns).
-  static warded(campaign: CampaignView, door: string, from = Knowing.here(campaign) ?? ''): boolean {
+  static warded(campaign: CampaignView, door: string, from?: string): boolean {
+    return this.ward(campaign, door, from).answer();
+  }
+  // Those bands are counted before any is weighed: a site of fewer is no such site, however its fights would go.
+  static ward(campaign: CampaignView, door: string, from = Knowing.here(campaign) ?? ''): OpenQuestion {
     const { byId } = EntityIndex.of(campaign.module.entities);
     if (!SiteOutsides.siteOf(byId, door) || !this.roofed(byId.get(door))
-      || this.roofed(byId.get(from))) { return false; }
+      || this.roofed(byId.get(from))) { return OpenQuestion.no; }
     return PlayerRevision.of(campaign).reading(`warded|${door}`, () => {
-      let met = 0;
+      let met: string[] = [];
       for (const room of SiteOutsides.rooms({ world: Guarded.world(campaign), byId }, door)) {
-        const bands = Keepers.bands(campaign, room).filter(g => !Knowing.tolerates(campaign, g));
-        if (!bands.every(g => DangerSense.beyond(campaign, g))) { return false; }
-        met += bands.length;
-        if (met >= Guarded.first) { return true; }
+        met = met.concat(this.falling(campaign, room));
+        if (met.length >= Guarded.first) {
+          return OpenQuestion.every(met.map(g => DangerSense.open(campaign, 'beyond', g))).within(Guarded.plain);
+        }
       }
-      return false;
+      return OpenQuestion.no;
     });
   }
   // The ways from here, each such way in told by it (ExitRow.warded), for the row to say so and to ask before it is
@@ -133,8 +151,11 @@ export class Guarded {
   // Whether a fight beyond the company (DangerSense.beyond, not one it could only be hurt in) holds a place it has not
   // been to, that no act it knows of answers (far).
   static over(campaign: CampaignView, place: string): boolean {
-    return Keepers.bands(campaign, place).some(g => !Knowing.tolerates(campaign, g)
-      && DangerSense.beyond(campaign, g) && !Keepers.answered(campaign, g));
+    return this.hold(campaign, place).answer();
+  }
+  private static hold(campaign: CampaignView, place: string): OpenQuestion {
+    return OpenQuestion.some(this.falling(campaign, place).filter(g => !Keepers.answered(campaign, g))
+      .map(g => DangerSense.open(campaign, 'beyond', g)));
   }
   // A danger far off (OR-10761; the owner's playtest of 28 December: an aim followed over the map by the gold, and the
   // wyvern at its end killed the party at once). A place across the hex that the aim ends in, not yet been to, held by
@@ -146,7 +167,8 @@ export class Guarded {
       const { byId } = EntityIndex.of(campaign.module.entities), recall = CompanyRecall.of(campaign);
       const held = [...new Set(places)].filter(p => !!byId.get(p)?.space && !recall.been(p)
         && Passages.leaves(campaign.module, here, [p]))
-        .find(p => !SiteOutsides.open({ world: Guarded.world(campaign), byId }, p, x => !Guarded.over(campaign, x)));
+        .find(p => !SiteOutsides.open({ world: Guarded.world(campaign), byId }, p,
+          x => this.hold(campaign, x).not).answer());
       const site = held && (SiteOutsides.siteOf(byId, held) ?? held);
       const now = CompanySaid.moreNow(CompanySaid.alone(campaign.readout.partyIds));
       return site && `By all they say of ${CompanySenses.label(campaign, site)}, what keeps it is ${now}: `
@@ -166,9 +188,16 @@ export class Guarded {
   // which is how the row of the way in is reckoned: the dead at the stair's foot, a fair fight begun by the company and
   // a hard one begun by them, had held the way on, marked a danger, under "still to be explored" (OR-12837).
   static dreading(campaign: CampaignView, place: string): string | undefined {
-    return Keepers.bands(campaign, place).find(g => !Knowing.tolerates(campaign, g)
-      && (DangerSense.asks(campaign, g) || (Provocation.comes(Guarded.world(campaign), g, campaign.playerActor)
-        && DangerSense.asks(campaign, g, true))));
+    return this.falling(campaign, place).find(g => this.asks(campaign, g).answer());
+  }
+  // Whether there is any, as a question asked beside those of other rooms.
+  static asking(campaign: CampaignView, place: string): OpenQuestion {
+    return OpenQuestion.some(this.falling(campaign, place).map(g => this.asks(campaign, g)));
+  }
+  private static asks(campaign: CampaignView, g: string): OpenQuestion {
+    const struck = DangerSense.open(campaign, 'asks', g);
+    return Provocation.comes(Guarded.world(campaign), g, campaign.playerActor)
+      ? OpenQuestion.some([struck, DangerSense.open(campaign, 'coming', g)]) : struck;
   }
   // Any of these: a place the page leads into for no aim while the company is as it is. Never for a band that lets it
   // be (as hostile): the goblins s4's monk had sat down with under the air shaft had shut the whole of the old workings

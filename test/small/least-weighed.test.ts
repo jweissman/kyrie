@@ -1,10 +1,19 @@
-import { beforeEach, describe, expect, it } from 'bun:test';
-import type { Operator } from 'kyr-lang';
+import { afterEach, beforeEach, describe, expect, it, mock, spyOn } from 'bun:test';
+import { EntityIndex, type Operator } from 'kyr-lang';
 import { Tiny } from '../support/tiny';
+import type { CampaignView } from '../../src/campaign-view';
+import type { Creature } from '../../src/creature';
+import type { Trial } from '../../src/presentation/rehearsed';
+import { Keepers, type WayInfo } from '../../src/process';
 import { ChoiceFight } from '../../src/ui/choice-fight';
 import { DangerSense } from '../../src/presentation/danger-sense';
 import { Guarded } from '../../src/presentation/guarded';
+import { KnownWays } from '../../src/presentation/known-ways';
+import { OpenQuestion } from '../../src/presentation/open-question';
+import { PlayerRevision } from '../../src/presentation/player-revision';
+import { SiteOutsides } from '../../src/presentation/site-outsides';
 import { SiteRest } from '../../src/presentation/site-rest';
+import { Stranded } from '../../src/presentation/stranded';
 import { WayPast } from '../../src/presentation/way-past';
 
 // A page plays out the fights that something on it turns on, and no others (OR-13133). Every band on the way to eight
@@ -74,5 +83,56 @@ describe('the fights a page has no need of', () => {
     // Where either way of it asks, struck at or falling on the company, it is said, as the worse of the two.
     expect(ChoiceFight.of(act, { failing }, reckon, (_, coming) => !coming)).toMatchObject({ failed: true, band: 'man' });
     expect(asked).toEqual(['man true', 'man false']);
+  });
+});
+
+// Asked of several bands at once, a page is answered by whichever is plain the soonest (OpenQuestion, OR-13453). In the
+// order they are come to, one near a line of its odds had been played out to the last, 192 fights, before the next was
+// looked at, whom six settle; and theirs was the answer. How each fight goes is given here, by who is fought: rats lost
+// to by nobody, bears by all, and wolves won three times in five, on the very line of a fight beyond the company.
+const pit = async (...of: ('rat' | 'bear' | 'wolf')[]) => {
+  const rooms = ['stair', 'hall', 'nook'], t = await Tiny.start(`Place green "the green" is room outdoors.
+    Place pit "the pit" is site. ${rooms.map(id => `Place ${id} "the ${id}" is room within pit underground.`).join(' ')}
+    Passage steps "the steps" is stair between green and stair. Passage arch "the arch" is path between stair and hall.
+    Passage crack "the crack" is path between hall and nook.
+    ${of.map((kind, i) => `Person pack${i} "the pack" at ${rooms[i]} { Role "a pack". Species ${kind}. Numbers 1. }`).join(' ')}
+    Relation found(group). Objective ring when not found(party) toward hall "Find the ring.".
+    Initially Assert been(party, hall). Company party "You" of 2 at green. Goal false.`,
+  { party, seed: 'least', horizon: ['inhabitants'] });
+  const { campaign } = t.follow('ring');
+  DangerSense.forget();
+  return campaign;
+};
+const fought = (_: unknown, [foe]: Creature[], { seed }: { seed: string }): Trial => {
+  const won = foe!.raceId === 'rat' || (foe!.raceId === 'wolf' && Number(seed.split(':').at(-1)) % 5 % 2 === 0);
+  return { won, lead: !won, fell: [], hurt: 0, harmed: false, blows: 1, blunted: 0, hurtBy: [] };
+};
+describe('a question of several fights', () => {
+  beforeEach(() => {
+    // Asked afresh, with nothing kept of what the page drawn as it began had asked.
+    PlayerRevision.keeping = false;
+    spyOn(DangerSense as unknown as { fought: typeof fought }, 'fought').mockImplementation(fought);
+  });
+  afterEach(() => { PlayerRevision.keeping = true; mock.restore(); DangerSense.forget(); });
+  const warded = (campaign: CampaignView) => played(() => Guarded.warded(campaign, 't__stair', 't__green'));
+  it('is answered by the plainest of them, wherever it stands', async () => {
+    expect(warded(await pit('wolf', 'rat', 'bear'))).toEqual({ said: false, fights: 18 });
+    const past = await pit('wolf', 'bear'), way = ['t__green', 't__stair', 't__hall'];
+    expect(played(() => Stranded.shuns(past, way))).toEqual({ said: true, fights: 18 });
+    DangerSense.forget();
+    const leg = (from: string, to: string) => [from, [{ from, to, status: 'open' }]] as unknown as [string, WayInfo[]];
+    spyOn(KnownWays, 'graph').mockReturnValue(new Map([leg('t__green', 't__stair'), leg('t__stair', 't__hall')]));
+    expect(played(() => WayPast.clear(past, 't__green', id => id === 't__hall', { lesser: true })))
+      .toEqual({ said: undefined, fights: 18 });
+    // A room come to only past two, the nearer of them on the line and the other plainly beyond the company.
+    const shut = await pit('bear', 'wolf'), at = { world: shut.world, byId: EntityIndex.of(shut.module.entities).byId };
+    const clear = (room: string) => OpenQuestion.some(Keepers.bands(shut, room)
+      .map(band => DangerSense.open(shut, 'beyond', band))).not;
+    expect(played(() => SiteOutsides.open(at, 't__nook', clear).answer())).toEqual({ said: false, fights: 18 });
+  });
+  it('that no few of them could answer yes plays none, and one on the line is not played to the last', async () => {
+    expect(warded(await pit('bear', 'bear'))).toEqual({ said: false, fights: 0 });
+    expect(warded(await pit('bear', 'bear', 'bear'))).toEqual({ said: true, fights: 18 });
+    expect(warded(await pit('wolf', 'wolf', 'wolf'))).toEqual({ said: false, fights: 72 });
   });
 });

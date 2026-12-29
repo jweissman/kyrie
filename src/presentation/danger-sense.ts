@@ -15,7 +15,7 @@ import { ReckonedWords } from './reckoned-words'; import { LedFight } from './le
 import { Rehearsed, type Trial } from './rehearsed';
 import { ForecastKeys, type ForecastKey } from './forecast-key';
 import { ForecastScopes, type Scope, type WrittenForecast } from './forecast-scope';
-import { ForecastCause } from './forecast-cause';
+import { ForecastCause } from './forecast-cause'; import { OpenQuestion } from './open-question';
 import { Engagement } from '../campaign/engagement'; import { Muster } from '../muster';
 import type { Encounter } from '../campaign/encounters';
 import type { CampaignView } from '../campaign-view'; import type { Creature } from '../creature';
@@ -58,6 +58,8 @@ export interface Sides { ours: Creature[]; foes: Creature[]; key: ForecastKey; i
 // doubt: the least odds the fights bear out, where they sit across a line still at the most (ReckonSample.doubt).
 // A trial's seed, and whether the company plays it by plain blows (PlainBlows) or the game's tactics.
 interface Played { seed: string; plain?: boolean }
+// What is asked of a fight that is answered yes or no (Weighs).
+type Verdict = Exclude<Weighs['of'], 'there' | 'falling'>;
 interface Fight { odds: number; doubt?: number | undefined; fallen: number; hurt: number; frail?: string; held?: string;
   blunted: number; hurtBy: string[]; worst: number; harmed: boolean; sure: boolean; mortal: boolean; mended: number;
   apt?: boolean; never?: boolean | undefined }
@@ -115,27 +117,47 @@ export class DangerSense {
   // first few fights put past doubt what the later ones undo: none of 504 fights of four worlds (OR-13132).
   // coming: as it falls on whoever comes in to it, held to an assault's bar, as the row of a way in is (assault).
   static asks(campaign: CampaignView, group: string, coming = false): boolean {
-    const met = this.setup(campaign, group, coming ? 'coming' : 'asks');
-    const set = met && coming ? this.joins(campaign, group, met) ?? met : met;
-    return !!set && this.settles(set, 'asked', played => ReckonSample.asks(played, this.lost(set), this.bar(set)));
+    return this.open(campaign, coming ? 'coming' : 'asks', group).answer();
   }
   // Whether the one who plays would fall in one such fight in ten or more, as there would say (mortal), by as few of
   // the same fights as settle that alone (ReckonSample.fells).
   static fells(campaign: CampaignView, group: string): boolean {
-    const set = this.setup(campaign, group, 'fells');
-    return !!set && this.settles(set, 'fells', played => ReckonSample.fells(played, this.lost(set), this.bar(set)));
+    return this.open(campaign, 'fells', group).answer();
   }
-  // A verdict on a fight, kept by its key: its fights played six at a time, in their order, until they settle it.
-  private static settles(set: Sides, of: 'asked' | 'doubted' | 'fells',
-    says: (played: readonly Trial[]) => boolean | undefined): boolean {
-    const { id, canon } = set, kept = this.scope[of], played: Trial[] = [];
+  // A verdict on a fight as a question asked of it so many of its fights at a time, beside those of others.
+  // Who would fight, and where, is read as it is first asked, once.
+  static open(campaign: CampaignView, of: Verdict | 'shuns', group: string): OpenQuestion {
+    let set: Sides | undefined, read = false;
+    const asked = of === 'shuns' ? this.shunned(campaign) : of;
+    return new OpenQuestion(upto => {
+      if (!read) {
+        const met = this.setup(campaign, group, asked);
+        set = met && asked === 'coming' ? this.joins(campaign, group, met) ?? met : met; read = true;
+      }
+      return !!set && this.settles(set, asked, upto);
+    });
+  }
+  // It, kept by its fight's key: its fights played six at a time, in their order, until they settle it, or so many are.
+  private static settles(set: Sides, of: Verdict, upto: number): boolean | undefined {
+    const { id, canon } = set, kept = this.scope[of === 'coming' ? 'asks' : of], played: Trial[] = [];
     let said = kept.get(id, canon);
-    while (said === undefined) {
+    while (said === undefined && played.length < upto) {
       for (let n = 0; n < this.trials; n++) { played.push(this.trial(set, played.length)); }
-      said = says(played);
+      said = this.says(set, of, played);
       if (said !== undefined) { kept.set(id, canon, said); }
     }
     return said;
+  }
+  private static says(set: Sides, of: Verdict, played: readonly Trial[]): boolean | undefined {
+    const line = this.lost(set);
+    switch (of) {
+      case 'asks': case 'coming': return ReckonSample.asks(played, line, this.bar(set));
+      case 'fells': return ReckonSample.fells(played, line, this.bar(set));
+      case 'doubted': return LedFight.never(played);
+      // As reckon would say, whose own fights these are: played to reckon's most, the reckoning is made from them.
+      case 'beyond': return ReckonSample.side(played, line)
+        ?? (played.length < ReckonSample.most ? undefined : DangerSense.grave.has(this.forecast(set).danger));
+    }
   }
   private static coming(campaign: CampaignView, group: string): boolean { return this.asks(campaign, group, true); }
   private static bar({ place }: Sides): number { return place.moment ? ReckonSample.assault : ReckonSample.mortality; }
@@ -147,39 +169,17 @@ export class DangerSense {
   // in its order and to its count, stopped once the rest could not change which side of the line the odds fall on;
   // reckon itself where its count is open. Never read of a reckoning made before it: near the line the two can part,
   // and a verdict that turned on which was asked first led the company by it (OR-9403).
+  // Settled sooner than the whole reckoning, often: a new life's start reads a keeper beyond it in a few fights, not
+  // the hundred it may take to say how hard it is.
   static beyond(campaign: CampaignView, group: string): boolean {
-    for (;;) {
-      const said = this.advance(campaign, group);
-      if (said !== undefined) { return said; }
-    }
+    return this.open(campaign, 'beyond', group).answer();
   }
   // One fight more toward that verdict, kept by its key, so that it can be reckoned a fight at a time while the player
-  // reads (the host's idle: OR-145 (b)) and the act that needs it reads it kept: the verdict once settled; 'reckon'
-  // where only the whole reckoning can say (every fight of the first six won); else none yet. The same fights in the
-  // same order whenever they are played, so a verdict made ahead is the one made at the act.
+  // reads (the host's idle: OR-145 (b)) and the act that needs it reads it kept: the verdict once settled, else none
+  // yet. The same fights in the same order whenever they are played, so a verdict made ahead is the one of the act.
   static advance(campaign: CampaignView, group: string): boolean | undefined {
-    const set = this.setup(campaign, group, 'beyond');
-    if (!set) { return false; }
-    const { id, canon } = set, line = this.lost(set), scope = this.scope;
-    const made = scope.verdicts.get(id, canon);
-    if (made !== undefined) { return made; }
-    // The next of the fights reckon would play, in its order, until they settle which side of the grave line the odds
-    // fall (as reckon's own do: ReckonSample.side), or reach reckon's most, where the reckoning itself is made from
-    // them (kept: none is played twice). Settled sooner than the whole reckoning, often: a new life's start reads a
-    // keeper beyond it in a few fights, not the hundred it may take to say how hard it is.
-    const played = scope.under.get(id, canon) ?? [];
-    played.push(this.trial(set, played.length));
-    const side = played.length % this.trials ? undefined : ReckonSample.side(played, line);
-    if (side !== undefined) {
-      scope.under.delete(id);
-      return scope.verdicts.set(id, canon, side);
-    }
-    if (played.length < ReckonSample.most) {
-      scope.under.set(id, canon, played);
-      return undefined;
-    }
-    scope.under.delete(id);
-    return scope.verdicts.set(id, canon, DangerSense.grave.has(this.forecast(set).danger));
+    const open = this.open(campaign, 'beyond', group);
+    return open.at(0) ?? FightBudget.within(new FightBudget(1, Infinity), () => open.at(ReckonSample.most));
   }
   // Whether the page keeps from leading into a fight with a group (Guarded; the rule is LedFight's), by as few of the
   // fights as settle that: for someone alone, one they could fall in at all (asks). With a friend beside them a hard
@@ -189,12 +189,13 @@ export class DangerSense {
   // moves; led on to every hard fight, "it could go against you" among them, s7's thief and her friend had fallen in
   // the third of three one after another.
   static shuns(campaign: CampaignView, group: string): boolean {
-    const alone = this.standing(campaign, campaign.readout.partyIds).length < 2;
-    return alone ? this.asks(campaign, group) : this.doubted(campaign, group);
+    return this.open(campaign, 'shuns', group).answer();
+  }
+  private static shunned(campaign: CampaignView): Verdict {
+    return this.standing(campaign, campaign.readout.partyIds).length < 2 ? 'asks' : 'doubted';
   }
   private static doubted(campaign: CampaignView, group: string): boolean {
-    const set = this.setup(campaign, group, 'doubted');
-    return !!set && this.settles(set, 'doubted', played => LedFight.never(played));
+    return this.open(campaign, 'doubted', group).answer();
   }
   static readonly grave: ReadonlySet<Danger> = new Set(['grave', 'deadly']);
   // Who would fight, the key their fights are seeded by, and where; none where either side has no one standing.

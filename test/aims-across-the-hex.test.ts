@@ -5,6 +5,7 @@ import { Runner, type Said } from '../src/cli/runner';
 import { Undertakings } from '../src/presentation/undertakings';
 import { Guarded } from '../src/presentation/guarded';
 import { Keepers } from '../src/process';
+import { OpenQuestion } from '../src/presentation/open-question';
 import { SiteOutsides } from '../src/presentation/site-outsides';
 import { AdventureCensus } from '../scripts/adventure-census';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
@@ -93,7 +94,8 @@ describe('an aim across the hex', () => {
       expect([o.id, said.going?.act ?? 'follow:']).toEqual([o.id, expect.stringMatching(/^(follow:|exit:region__s1_green$)/)]);
     }
     const at = { world: c.world, byId: EntityIndex.of(c.module.entities).byId };
-    const one = kept.find(o => SiteOutsides.open(at, o.end!, room => room === o.end || !Guarded.over(c, room)))!;
+    const one = kept.find(o => SiteOutsides.open(at, o.end!, room => new OpenQuestion(() =>
+      room === o.end || !Guarded.over(c, room))).answer())!;
     c.commitWorld(c.world.apply(Keepers.bands(c, one.end!).map(g => ({ kind: 'retract' as const,
       call: ModuleWriter.call('at', g, one.end!) }))));
     c.refreshProjection();
