@@ -460,3 +460,47 @@ describe('supplement spells', () => {
     expect(holds(high, 'blinded')).toBeUndefined();
   });
 });
+
+describe('wizard field spells and enchantments', () => {
+  it('gives a disguise a watch clock and covers only the allotted companions', () => {
+    const mage = adept(['disguise_self', 'seeming'], 9);
+    const party = Array.from({ length: 5 }, (_, i) => ({ ...ally(), id: 'friend' + i }));
+    const { cast } = trial(mage, party);
+    cast('disguise_self');
+    expect(holds(mage, 'veiled_face')).toMatchObject({ clock: 'world-time', remaining: 9 });
+    party[4]!.statuses.push({ id: 'resistant_to_spells', remaining: 10, amount: 90 });
+    cast('seeming', party[4]!.id);
+    expect(holds(party[4]!, 'veiled_face')?.remaining).toBe(72);
+    expect([mage, ...party].filter(f => holds(f, 'veiled_face')?.remaining === 72)).toHaveLength(4);
+  });
+  it('hypnotises the weakest living foes within one roll of Hit Dice', () => {
+    const weak = foe(), high = { ...foe('giant'), level: 10 }, bone = dead('bone');
+    trial(adept(['hypnotism']), [bone, high, weak]).cast('hypnotism', weak.id);
+    expect(holds(weak, 'fascinated')?.remaining).toBeGreaterThanOrEqual(2);
+    expect(holds(weak, 'fascinated')?.remaining).toBeLessThanOrEqual(8);
+    expect(holds(high, 'fascinated')).toBeUndefined();
+    expect(holds(bone, 'fascinated')).toBeUndefined();
+  });
+  it('calls one horse for the correct service at each tier', () => {
+    for (const [id, rounds] of [['mount', 6000], ['phantom_steed', 3000]] as const) {
+      const mage = adept([id], 5), { cast, context } = trial(mage, [foe()]);
+      cast(id);
+      expect(context.fighters.filter(f => f.summoner === mage.id)).toMatchObject([
+        { raceId: 'horse/light_horse', summonedRounds: rounds }]);
+    }
+  });
+});
+
+it('blights only a plant body and allows a Fortitude save for half', () => {
+  const tree = foe('tree'), human = foe();
+  tree.equipment.body = { ...tree.equipment.body, type: 'plant' };
+  const mage = { ...adept(['blight']), strength: 90 };
+  const { context, cast } = trial(mage, [tree, human]);
+  expect(() => cast('blight', human.id)).toThrow('No eligible ability target');
+  cast('blight', tree.id);
+  expect(context.events.some(e => e.type === 'attack' && e.target === tree.id)).toBeTrue();
+  expect(context.events.find(e => e.type === 'save')).toMatchObject({ target: 'tree', difficulty: 21 });
+  expect(tree.hp).toBeLessThan(300);
+  expect(tree.hp).toBeGreaterThanOrEqual(210);
+  expect(human.hp).toBe(300);
+});

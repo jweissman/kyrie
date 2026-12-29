@@ -69,7 +69,7 @@ export type Save = { stat?: string; kind?: string; difficulty: Amount; success?:
 // (`tried(it, opening)`), which each reader binds in its own context: what the forecast and the world read of it.
 export type Effect = EffectBody & { during?: [number, number]; when?: string; save?: Save; onResist?: 'half' | 'negate'; targetTrait?: string;
   targetArmor?: string; targetWithoutTrait?: string; targetWithoutRace?: string; lowering?: Change;
-  count?: Amount; hitDice?: number; rolledHitDice?: Amount;
+  count?: Amount; splitVolley?: true; hitDice?: number; rolledHitDice?: Amount;
   // Choose the first creature and fill the remaining places in its zone. An area supplies its own group.
   group?: { creaturesPerLevel: number } | { levelsPerCreature: number; plusCaster?: true; plusPrimary?: true }
     | { limit: number }
@@ -87,7 +87,8 @@ export interface ArenaAbility {
   spell?: { tradition: 'arcane' | 'divine'; level: number; descriptors?: string[]; instantaneous?: true;
     concentrate?: true; shadow?: 20 | 60 | 80; centered?: true; bargain?: true;
     school?: string; domain?: string; subschool?: string; sustain?: number | Amount;
-    willingAllies?: true; resistance?: boolean; onEntry?: true; lingers?: true; zoneDuration?: number | Amount };
+    willingAllies?: true; resistance?: boolean; ignition?: Amount;
+    onEntry?: true; lingers?: true; zoneDuration?: number | Amount };
   level?: number;
   resist?: { kind: string; difficulty: Amount };
   // orEnemy: conditions of the one aimed at, any of which serves as well as the user's own status does.

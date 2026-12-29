@@ -1,4 +1,5 @@
 {
+  "air": ["wind_wall"],
   "acid": [
     "orb_of_acid_lesser", "orb_of_acid",
     "acid_arrow", "acid_fog", "acid_splash"
@@ -8,6 +9,7 @@
     "cloak_of_chaos", "magic_circle_law", "protection_from_law", "protection_from_law_arcane", "word_of_chaos"
   ],
   "cold": [
+    "sleet_storm",
     "orb_of_cold_lesser", "orb_of_cold", "frostfell",
     "cone_of_cold", "freezing_sphere", "ice_storm", "polar_ray", "ray_of_frost"
   ],
@@ -62,6 +64,7 @@
     "light_divine", "sunburst"
   ],
   "mind-affecting": [
+    "hypnotism",
     "antipathy", "sympathy",
     "binding", "symbol_of_sleep", "mind_fog", "suggestion", "mass_suggestion",
     "aid", "bless", "calm_emotions", "charm", "charm_monster",

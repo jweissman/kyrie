@@ -504,6 +504,7 @@
           "minor_figment",
           "false_double",
           "major_figment",
+          "in_sleet", "wind_shelter", "veiled_face", "slipped",
           "fogged",
           "misted",
           "unremarked"

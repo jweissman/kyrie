@@ -1,6 +1,7 @@
 {
   "about": "Spells with clocks that do not measure an extendable duration. An instantaneous spell can leave a timed condition. Some permanent and concentration effects use a clock in combat.",
   "instantaneous": [
+    "erase", "blight",
     "orb_of_acid_lesser", "orb_of_acid", "orb_of_cold_lesser", "orb_of_cold",
     "orb_of_electricity_lesser", "orb_of_electricity", "orb_of_fire_lesser", "orb_of_fire",
     "orb_of_sound_lesser", "orb_of_sound", "orb_of_force", "prismatic_deluge",

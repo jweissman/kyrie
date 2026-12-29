@@ -1,5 +1,8 @@
 // Kept independently of the concordance so losing a version's play proof fails the census.
 export const provedEnhancementsAndRestoration = [
+  'erase', 'arcane_eye', 'clairaudience_clairvoyance', 'false_vision', 'detect_scrying', 'blight',
+  'hypnotism', 'disguise_self', 'seeming', 'sleet_storm', 'wind_wall',
+  'web', 'grease', 'mount', 'phantom_steed',
   'bulls_strength', 'cats_grace', 'cats_grace_mass', 'eagles_splendor',
   'foxs_cunning', 'foxs_cunning_mass', 'owls_wisdom', 'cure_light_mass',
   'cure_moderate_mass', 'cure_serious_mass', 'cure_critical_mass', 'dispel_magic',

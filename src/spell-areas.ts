@@ -5,6 +5,7 @@ import type { EffectContext } from './effect-context';
 import { Effects } from './effects';
 import { SpellTurning } from './spell-wards';
 import { Dispel } from './rules/dispel';
+import { Amounts } from './rules/amounts';
 import { Lasting } from './rules/lasting';
 import { Positions, type Zone } from './rules/positions';
 import { SpellTargets } from './rules/spell-targets';
@@ -27,6 +28,10 @@ export class SpellAreas {
 
   static validate(a: ArenaAbility) {
     const d = a.spell?.zoneDuration;
+    if (a.spell?.ignition && (!a.spell.onEntry || a.effects.length !== 1
+      || a.effects[0]?.kind !== 'apply' || !Amounts.valid(Amounts.text(a.spell.ignition)))) {
+      throw new Error('Ignition needs one entry condition and a damage roll');
+    }
     if (a.spell?.onEntry) {
       if (!d || Lasting.problem(d) || a.area !== 'burst' || a.spell.sustain || a.resist || !a.effects.length
         || a.effects.some(e => e.target !== 'enemies' || !e.save || !['kill', 'apply', 'damage'].includes(e.kind)
@@ -71,6 +76,29 @@ export class SpellAreas {
     });
     this.active = this.active.filter(a => !ended.includes(a));
     for (const a of ended) { this.uncover(a, context); }
+  }
+  // Fire consumes the strands in the struck rank. Release only those held by that casting.
+  // Remove the area first so its own fire cannot light it twice.
+  ignite(target: Fighter, context: EffectContext) {
+    if (!context.expressions || !this.active.some(a => a.ability.spell?.ignition)) { return; }
+    const zone = Positions.zone(target, context.fighters), plane = Targeting.ethereal(target);
+    const burning = this.active.filter(a => a.zone === zone && a.ethereal === plane && a.ability.spell?.ignition);
+    this.active = this.active.filter(a => !burning.includes(a));
+    for (const area of burning) {
+      this.release(area, context);
+    }
+  }
+  private release(area: ActiveArea, context: EffectContext) {
+    for (const f of context.fighters) {
+      const held = f.statuses.find(s => s.dispelGroup === area.identity);
+      if (!held) { continue; }
+      held.remaining = 0;
+      Effects.expire(f, s => s === held, context);
+      const amount = context.expressions!.numberAt('burn:' + area.identity + ':' + f.id,
+        Amounts.text(area.ability.spell!.ignition!), area.values);
+      Effects.damage(f, { amount, type: 'fire', triggers: false },
+        { ...context, actor: area.entry!.origin, storedSpell: true, areas: undefined });
+    }
   }
   // Cover vanishes with its last source. Exposures with recovery rolls run on their own clocks.
   private uncover(a: ActiveArea, context: EffectContext) {

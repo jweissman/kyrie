@@ -4314,6 +4314,11 @@ and the book on the same tables. Source: asks/2026-12-29-class-paths.md. Adds to
 Work across the catalogs where one rule opens several paths through play. Keep conversion
 and evidence visible in the census. Source: asks/2026-12-29-broad-alignment.md.
 
+### DR-569 · Revisit the wizard spellbook · 2026-12-29 · active
+
+Track every wizard title through availability, measured resolution and proof in play.
+Source: asks/2026-12-29-wizard-closeout.md.
+
 ### DR-592 · A virtue is what it inclines its bearer to, what it does as a fight begins, and an act of its own; two borne together are written as one is · 2026-12-29 · active
 
 "Demonstrate that these influence actual combat decisions, not just passive numerical bonuses." The lead's calls, which can be taken back:

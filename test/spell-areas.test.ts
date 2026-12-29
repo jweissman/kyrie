@@ -290,3 +290,39 @@ describe('area dispelling', () => {
     expect(areas.any).toBeFalse();
   });
 });
+
+describe('wizard terrain', () => {
+  it('lays each hazard in one rank and leaves the other clear', () => {
+    for (const [id, status, per] of [['grease', 'slipped', 1], ['web', 'entangled', 100],
+      ['wind_wall', 'wind_shelter', 1], ['sleet_storm', 'in_sleet', 1]] as const) {
+      const b = fight(id, [foe(), bow()]);
+      expect(b.state.areas![0]).toMatchObject({ spell: id, remaining: 17 * per });
+      const covered = () => b.state.combatants.filter(f => f.statuses.some(s => s.id === status)).map(f => f.id);
+      expect(covered(), id).toEqual(['foe']);
+      advance(b);
+      if (id !== 'grease') { expect(covered(), id).toEqual(['foe']); }
+      b.close();
+    }
+  });
+});
+
+it('burns a web once and keeps unrelated entanglements in the other rank', () => {
+  const mage = adept(['web']), victim = foe(), archer = bow();
+  const { cast, context } = trial(mage, [victim, archer]);
+  const areas = context.areas = new SpellAreas();
+  archer.statuses.push({ id: 'entangled', remaining: 4 });
+  cast('web', victim.id);
+  expect(victim.statuses.some(s => s.id === 'entangled')).toBeTrue();
+  const strike = (type: string) => Effects.damage(victim, { amount: 1, type }, context);
+  strike('cold');
+  expect(areas.any).toBeTrue();
+  strike('fire');
+  expect(areas.any).toBeFalse();
+  expect(victim.statuses.some(s => s.id === 'entangled')).toBeFalse();
+  expect(archer.statuses.some(s => s.id === 'entangled')).toBeTrue();
+  expect(298 - victim.hp).toBeGreaterThanOrEqual(2);
+  expect(298 - victim.hp).toBeLessThanOrEqual(8);
+  const before = victim.hp;
+  strike('fire');
+  expect(victim.hp).toBe(before - 1);
+});

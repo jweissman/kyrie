@@ -395,3 +395,51 @@ describe('travel by a prepared spell', () => {
     }
   });
 });
+
+describe('scouting and magical writing', () => {
+  it('erases a revealed and recognised rune without forgetting its writer', async () => {
+    const t = await road(false, 2, 13, true);
+    await prepare(t, 'arcane_mark');
+    await prepareFor(t, 't__party_2', 'detect_magic', 'read_magic', 'erase');
+    await press(t, 'sign_site(');
+    await press(t, 'survey_magic(');
+    expect(offered(t, 'erase_rune(')).toBeUndefined();
+    await press(t, 'read_inscription(');
+    await press(t, 'erase_rune(');
+    const world = restoredWorld(t);
+    expect(world.related('inscribed')).toHaveLength(0);
+    expect(world.related('readSignature')).toHaveLength(1);
+    expect(storeOf(t).get('t__party_2').state.ready![0]).toEqual([]);
+  });
+  it('scouts without a visit and moves only a mobile eye, alerting a watcher on its return', async () => {
+    for (const id of ['arcane_eye', 'clairaudience_clairvoyance']) {
+      const t = await road(false, 2, 13, true);
+      await prepareFor(t, 't__party_2', 'detect_scrying');
+      await prepare(t, id);
+      await press(t, 'detect_sensors(');
+      await press(t, 'look_beyond(');
+      expect(t.where()).toBe('t__green');
+      expect(t.world.test(ModuleWriter.call('charted', 'party', 't__cave'))).toBeTrue();
+      expect(t.world.test(ModuleWriter.call('been', 'party', 't__cave'))).toBeFalse();
+      expect(restoredWorld(t).related('sensor')).toHaveLength(1);
+      expect(t.world.related('noticedSensor')).toHaveLength(0);
+      if (id === 'arcane_eye') {
+        await press(t, 'guide_eye(');
+        expect(t.world.related('noticedSensor')).toHaveLength(1);
+      } else { expect(offered(t, 'guide_eye(')).toBeUndefined(); }
+      await t.perform('wait');
+      expect(t.world.related('sensor')).toHaveLength(0);
+      expect(t.world.related('noticedSensor')).toHaveLength(0);
+    }
+  });
+  it('hides the people in a false vision without hiding a remote friend', async () => {
+    const t = await road(false, 1, 17);
+    await prepare(t, 'false_vision', 'scrying');
+    await press(t, 'mask_site(');
+    expect(watchesLeft(t, 'false_vision')).toBe(102);
+    await press(t, 'scry_briefly(');
+    expect(t.world.test(ModuleWriter.call('seesThrough', 'party', 't__nell'))).toBeTrue();
+    t.campaign.commitWorld(t.world.apply([{ kind: 'assert', call: ModuleWriter.call('at', 't__nell', 't__green') }]));
+    expect(t.world.test(ModuleWriter.call('seesThrough', 'party', 't__nell'))).toBeFalse();
+  });
+});

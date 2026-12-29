@@ -80,7 +80,8 @@ export class Metamagic {
   }
   private static make(a: ArenaAbility, feat: Feat): ArenaAbility | undefined {
     if (!a.spell || a.world || a.uses !== undefined
-      || (SpellModes.has(a.id) && a.id !== 'polymorph' && !SummonChoices.has(a.id))
+      || (SpellModes.has(a.id) && a.id !== 'polymorph' && !SummonChoices.has(a.id)
+        && !a.effects.some(e => e.count && e.target === 'enemy'))
       || a.spell.sustain || a.spell.zoneDuration
       || this.form(a.id) || a.spell.level + feats[feat].extra > 9) { return; }
     // A stun or burn left behind by an instant of harm is no duration for Extend.

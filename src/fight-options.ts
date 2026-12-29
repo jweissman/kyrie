@@ -1,3 +1,4 @@
+import { Volley } from './rules/volley';
 import { Metamagic } from './rules/metamagic';
 import { ApparentTime } from './apparent-time';
 import type { ArenaAbility } from 'kyr-lang';
@@ -99,6 +100,8 @@ export class FightOptions {
   // stands in, by the first foe there (see Positions).
   private static held(ability: ArenaAbility, actor: Fighter, fighters: Fighter[],
     aimed: readonly Fighter[] = Positions.aims(actor, fighters, ability)): readonly Fighter[] {
+    const shot = ability.effects[0];
+    if (shot?.splitVolley && !Volley.canSplit(shot, actor, fighters)) { return []; }
     if (ability.effects.some(e => e.kind === 'apply' && e.target === 'ally' && Effects.status(e.status).confined)
       && !fighters.some(f => f !== actor && f.team === actor.team && f.hp > 0 && !Targeting.confined(f))) { return []; }
     if (ApparentTime.held(actor)) { return aimed.filter(t => ApparentTime.allows(ability, actor, t)); }

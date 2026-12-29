@@ -349,3 +349,31 @@ describe('partial saves', () => {
     expect(SpellFidelity.row('entangle', 'entangle').save.verdict).toBe('differs');
   });
 });
+
+describe('permanent magic', () => {
+  it('keeps a permanent effect through both clocks until removed', () => {
+    for (const id of ['baleful_polymorph', 'temporal_stasis', 'trap_the_soul', 'permanent_image', 'soul_bind']) {
+      const mage = { ...adept([id]), strength: 90 }, victim = foe();
+      if (id === 'soul_bind') { victim.hp = 0; }
+      const target = id === 'permanent_image' ? mage : victim;
+      const { cast, context } = trial(mage, [victim]);
+      cast(id, target.id);
+      const held = target.statuses.find(s => s.clock === 'until-removed');
+      expect(held, id).toBeDefined();
+      Effects.advance(target, 'owner-turn', context);
+      Effects.advance(target, 'world-time', context);
+      expect(target.statuses).toContain(held!);
+      Dispel.counter(held!.id, target, context);
+      expect(target.statuses).not.toContain(held!);
+    }
+  });
+});
+
+it('lets an unwilling subject resist a glamer before rolling Will', () => {
+  const target = foe();
+  target.statuses.push({ id: 'resistant_to_spells', remaining: 3, amount: 90 });
+  const { cast, context } = trial(adept(['seeming']), [target]);
+  cast('seeming', target.id);
+  expect(target.statuses.some(s => s.id === 'veiled_face')).toBeFalse();
+  expect(context.events.some(e => e.type === 'save' && e.target === target.id)).toBeFalse();
+});
