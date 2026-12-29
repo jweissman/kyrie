@@ -594,6 +594,7 @@
     "test/small/gardens-by-climate.test.ts": 29,
     "test/small/gather-unnamed.test.ts": 116,
     "test/small/gear-carries.test.ts": 691,
+    "test/small/gear-entries.test.ts": 1613,
     "test/small/gear-ids.test.ts": 1388,
     "test/small/gear-serves.test.ts": 780,
     "test/small/gear-thrown.test.ts": 1142,

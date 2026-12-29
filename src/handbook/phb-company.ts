@@ -3,7 +3,7 @@ import { Canon } from '../canon/canon';
 import { PerkText } from '../presentation/perk-text';
 import { MechanicsText } from '../presentation/mechanics-text';
 import { Formations } from '../rules/formations';
-import { Checks } from '../rules/checks';
+import { GearUses } from './gear-uses';
 import { HandbookStatus, type Entry, type Section } from './model';
 import { HandbookText } from './text';
 import { PeopleFacts } from './phb-peoples';
@@ -207,12 +207,14 @@ export class CompanyChapters {
         rows: armor.map(([, i]) => [i.name, String(i.armor!.ac), i.armor!.weight, i.armor!.type,
           HandbookStatus.label(HandbookStatus.of(i))]),
         ids: armor.map(([id]) => `item:${id}`), statuses: armor.map(([, i]) => HandbookStatus.of(i)) } },
-      { id: 'gear', title: 'Gear, tools, consumables and treasure', entries: other.map(([id, i]) => CompanyChapters.item(id, i)) },
+      { id: 'gear', title: 'Gear, tools, consumables and treasure', entries: other.map(([id, i]) => CompanyChapters.item(id, i, catalog)) },
       CompanyChapters.stones(stones)] };
   }
   // A thing carried as its entry: what it is worth and where it is worn, what it does, its plate and its words; a
-  // weapon's harm and an armour's class where it is one (a wonder: OR-2514).
-  static item(id: string, i: ItemKind): Entry {
+  // weapon's harm and an armour's class where it is one (a wonder: OR-2514). Its uses, each with what limits it, are
+  // read from the rules that do them (GearUses: OR-13536).
+  static item(id: string, i: ItemKind, items: CanonItemReader): Entry {
+    const uses = GearUses.of(id, i, items), worn = uses.some(u => u.by === 'worn');
     return { id: `item:${id}`, title: i.name, status: HandbookStatus.of(i), kind: i.category,
       refs: [...i.grants?.ability ? [`ability:${i.grants.ability}`] : [], ...this.usedAbilities(i)],
       facts: [...i.weapon ? [['Harm', `${i.weapon.damage} ${i.weapon.type}`] as [string, string]] : [],
@@ -220,11 +222,9 @@ export class CompanyChapters {
         ...i.material ? [['Made of', i.material.replaceAll('_', ' ')] as [string, string]] : [],
         ...i.value ? [['Worth', `${i.value}`] as [string, string]] : [], ...i.slot ? [['Worn', i.slot] as [string, string]] : []],
       rules: [...i.grants?.skill ? [`Brings ${Canon.skills[i.grants.skill]?.name ?? i.grants.skill} to whoever carries it equipped.`] : [],
-        ...i.tool ? [`A tool of ${CompanyChapters.named(i.tool)}: one trained in it does better at its checks (+${Checks.toolBonus}); it lends one who is not nothing.`] : [],
-        ...i.aids ? [`Used for ${CompanyChapters.named(i.aids)}: whoever carries it can do what needs it, and does a little better at its checks (+${Checks.toolBonus}), trained or not.`] : [],
-        ...i.serves ? [`Serves for ${i.serves.map(s => s.replaceAll('_', ' ')).join(' and ')}, where a way or a change asks for it.`] : [],
         ...i.grants?.ability ? [`Lets its bearer use ${HandbookText.ability(i.grants.ability)}.`] : [],
-        ...i.use ? [`Used: ${HandbookText.use(i.use)}.`] : [], ...[...MechanicsText.modifiers(i.modifiers ?? {}),
+        ...GearUses.lines(uses), ...i.idle && !uses.length ? [i.idle] : [],
+        ...[...worn ? [] : MechanicsText.modifiers(i.modifiers ?? {}),
           // A condition its harm may set off is named, its save told by the condition's own entry (OR-9872).
           ...MechanicsText.hooks(i.hooks, 'its bearer', undefined, { link: MechanicsText.conditionName.bind(MechanicsText) })]
           .map(m => `${m.charAt(0).toUpperCase()}${m.slice(1)}.`)],
@@ -236,9 +236,6 @@ export class CompanyChapters {
       return parseAbility('use', 'Use', item.use, EffectShadows.verb()).effects
         .flatMap(effect => effect.kind === 'cast' ? [`ability:${effect.ability}`] : []);
     } catch { return []; }
-  }
-  private static named(skills: string[]): string {
-    return skills.map(k => Canon.skills[k]?.name.toLowerCase() ?? k).join(' and ');
   }
   // The stones, each by its plate: what one of its rank is worth, which a stone found is by its cut, size and clarity.
   private static stones(stones: readonly (readonly [string, ItemKind])[]): Section {
