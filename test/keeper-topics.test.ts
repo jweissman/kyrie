@@ -34,6 +34,11 @@ class Asked {
     else { await this.t.perform(command!); }
     return this.rows();
   }
+  // The page left by its × (WayOut).
+  async away(): Promise<string[]> {
+    await this.t.session.command({ key: this.talk.dismiss.command! });
+    return this.rows();
+  }
   // Every row of the talk, page by page.
   async all(): Promise<string[]> {
     const out = this.rows();
@@ -61,7 +66,7 @@ const village = (): string => {
     .map(l => l.replaceAll('{t}', 'oak'));
   const town = StandingTown.kyr(StandingTown.nature('inspector')).split('\n')
     .filter(l => !/^Topic oak_\w+_matter |^Goal/.test(l));
-  return [...town, ...['hours', 'who', 'told'].flatMap(written), ...held, `
+  return [...town, ...['hours', 'who', 'keepers', 'told'].flatMap(written), ...held, `
     Place elsewhere "somewhere else" is room.
     Person oak_smith "Aylmer" at oak_green { Role "a smith". Ancestry human. Peaceable. Pronouns he. }
     Person hob "Hob" at oak_green { Role "a hedger". Ancestry human. Peaceable. Pronouns he. }
@@ -138,9 +143,10 @@ describe('what a keeper of the village is asked', () => {
     await t.to('finnan');
     expect([await t.press('Something else'), t.pages]).toEqual([
       ['Ask about the rain', 'Something of your own…', 'Something else… (2 of 2)'], 2]);
-    expect(await t.press('Something of your own')).toEqual(['Tell Finnan the lock has been picked at', 'Open the cellar wall',
-      'Back']);
-    expect((await t.press('Back'))[1]).toBe('Something of your own…');
+    expect(await t.press('Something of your own')).toEqual(['Open the cellar wall',
+      'Tell Finnan the lock has been picked at']);
+    // Back is no row of theirs: the page is left as any other is (DR-540).
+    expect((await t.away())[1]).toBe('Something of your own…');
     // One of them alone is said as it is.
     const one = await Asked.start(house(false), ['roles', 'station'], 'thief');
     await one.to('finnan');

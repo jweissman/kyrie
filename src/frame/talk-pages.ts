@@ -112,10 +112,10 @@ export class TalkPages {
   // else as many as there is room for. lead: asking them to go on stands over the first.
   // Beside an answer owed with nothing that leads, the rows it leaves but one are the first of what else there is to
   // say, and the last is the turn to the rest.
-  // own: the company's own words, where the row they are under is pressed: three of them and Back, and the rest once
-  // one of those is said.
+  // own: the company's own words, where the row they are under is pressed: four of them, and the rest once one of
+  // those is said.
   static of<T>(at: { page: number; room: number; lead: number }, asks: Asks<T>, own?: T[]): Shown<T> {
-    if (own?.length) { return { shown: own.slice(0, 3), at: at.page, pages: 1, own: true }; }
+    if (own?.length) { return { shown: own.slice(0, 4), at: at.page, pages: 1, own: true }; }
     if (asks.spent) { return this.rested(asks.later, at.room, at.page, this.beside(asks, at.room)); }
     if (asks.promised) {
       return asks.promised.length ? { shown: asks.promised, at: 0, pages: 1 }

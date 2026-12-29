@@ -96,7 +96,7 @@ export interface TalkAsked {
   // What the talk is left by, offered on every page of it for each client to draw its own way (DR-332, OR-9744: the
   // page an × in the corner, and Escape; the terminal its back): a row of the four only where there is nothing else to
   // say or do. Of somebody who waits on an answer it is their leave, their question left as it is. Trading, it goes
-  // back to what can be said (TradeQuestion.back).
+  // back to what can be said (TradeQuestion.back), as is the page of the company's own words.
   dismiss: Choice;
   // Every row of the question as drawn, each with its command: Trade (opens), the next page
   // (focus:page:<n>) and the leave where it is one (focus:place, or take_leave); trading, a page of the trade
@@ -212,16 +212,16 @@ export class TalkQuestion {
     const paged = room ? TalkPages.of({ page: focus.page, room, lead }, { said, later, spent,
       trade: wares.length ? ['trade'] : [], promised }, focus.own ? mine : []) : { shown: [], at: 0, pages: 1 };
     const trade = { sales, services, wares, short: counter?.short ?? [] };
-    const out = { talk, dismiss: focus.trading ? TradeQuestion.back : talk.leave, lines: conversation?.lines ?? [],
-      trading: focus.trading, asked, opened: [...focused.opened], ...on && !paged.at && !paged.own ? { owed: on } : {},
-      ...mine.length ? { own: mine } : {}, answers: waits && paged.at ? [] : owed, shown: paged.shown, trades, ...trade,
-      page: { at: paged.at, of: paged.pages }, ...this.dealt(who, trade, { counter, campaign, drawn }) };
+    const out = { talk, dismiss: focus.trading ? TradeQuestion.back : paged.own ? this.said(paged.at) : talk.leave,
+      lines: conversation?.lines ?? [], trading: focus.trading, asked, opened: [...focused.opened],
+      ...on && !paged.at && !paged.own ? { owed: on } : {}, ...mine.length ? { own: mine } : {}, trades, ...trade,
+      answers: waits && paged.at ? [] : owed, shown: paged.shown, page: { at: paged.at, of: paged.pages },
+      ...this.dealt(who, trade, { counter, campaign, drawn }) };
     const beyond = focus.trading ? [...focused.answers, ...salient, ...focused.more] : [];
     const traded = focus.trading ? TradeQuestion.rows(out, { page: focus.page, who: counter?.name ?? talk.subject.name,
       purse: screen.purse.coin, drawn, asks: !!focus.asks, aimed: this.golden(replies, beyond) }) : undefined;
-    const { beside, ...named } = traded ? { beside: undefined, rows: this.named(traded.rows, campaign) }
-      : paged.own ? { rows: this.named([...paged.shown as Choice[], this.said(paged.at)], campaign) }
-        : this.leading(this.talking(out), { ...context, out, steps, all: [...salient, ...focused.more] });
+    const { beside, ...named } = traded || paged.own ? this.alone((traded?.rows ?? paged.shown) as Choice[], campaign)
+      : this.leading(this.talking(out), { ...context, out, steps, all: [...salient, ...focused.more] });
     const hidden = traded?.hidden ?? later.filter(x => !paged.shown.includes(x)).flatMap(x => x === 'trade' ? counted : [x]);
     return { ...out, ...named, ...traded ? { page: traded.page } : {}, ...traded?.list ? { list: traded.list } : {},
       marks: this.marks(named.rows, replies, { services: counted, hidden, sides: traded?.sides ?? {},
@@ -243,7 +243,11 @@ export class TalkQuestion {
     const rows = this.named([...asks, ...beside ? [beside.row] : [], ...leaves ? [talk.leave] : [], ...next], campaign);
     return { rows, ...beside ? { onward: rows.find(r => r.id === beside.row.id)!, beside } : {} };
   }
-  // Back from the company's own words, to the page they were turned to from.
+  // The rows of a page of the trade, or of the company's own words, with no way on from the talk beside them.
+  private static alone(rows: Choice[], campaign?: CampaignView): { rows: Choice[]; beside?: undefined } {
+    return { rows: this.named(rows, campaign) };
+  }
+  // Back from the company's own words, to the page they were turned to from: what that page is left by (DR-540).
   private static said(page: number): Choice {
     return { id: 'talk:own:back', label: 'Back', tone: 'person', command: `focus:page:${page}` };
   }
