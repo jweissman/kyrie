@@ -51,7 +51,7 @@
 --- debt
   Relation sent(group, group). Initially Assert sent(party, keeper).
   Entity door: fact "The way down".
-  Entity house: fact "{keeper} buys what comes out of {wild}, at {inn}". Entity indoor: passage "The way in".
+  Entity house: fact "{keeper} hears what is seen in {wild}, at {inn}". Entity indoor: passage "The way in".
   Initially Assert established(house). Initially Assert knows(party, house).
   Initially Assert leadsTo(house, inn). Initially Assert leadsVia(house, indoor).
   Objective owing_work when owed(loan) > 0 and not called(party) and (spoke(party) or not at(party, shop)) and quantity(party, gold) < owed(loan) and not worthSelling(party) and not knows(party, told) toward keeper "You owe {creditor} {owed(loan)} coin by market day. What pays that comes out of {wild}: ask {keeper} at {inn} about them.".
