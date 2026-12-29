@@ -33,6 +33,7 @@ Module care "Rest, mending and lessons" {
   Query isLow(g: group, w: personaword) means memberOf(?m, g) and not companion(?m) and persona(?m, w) >= 1
     and persona(?m, w) <= 2.
   Relation fieldUsable(ability).
+  Relation personalSpell(ability).
   // One who falls lies senseless (fallen) until a rest, when they come round or die where they fell (slain).
   Relation fallen(member). Relation levelDrained(member). Relation needsCare(member). Relation sorelyHurt(member). Relation canCast(member, ability). Relation treatable(member, ability).
   // Whoever a rule or an act makes whole (Restore x): every hit point, no condition, risen if fallen or dead; the
@@ -48,7 +49,7 @@ Module care "Rest, mending and lessons" {
     Description "Heal, cleanse, ward or raise at the usual cost.".
     Requires able(actor) and at(actor, site) and memberOf(caster, actor) and memberOf(recipient, actor)
       and fieldUsable(technique) and awake(caster) and (awake(recipient) or slain(recipient)) and canCast(caster, technique)
-      and treatable(recipient, technique).
+      and treatable(recipient, technique) and (not personalSpell(technique) or not distinct(caster, recipient)).
     Resolve invoke(technique, caster, recipient).
     Result "{caster} uses {technique} on {recipient}.".
   }

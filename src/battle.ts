@@ -339,13 +339,16 @@ export class Battle {
   // The moment before a fight that came at the company closes, its first round: seen, or sprung on it.
   get opening(): Moment | undefined { return this.rounds === 1 ? this.moment : undefined; }
   // The company's chance of getting away if it runs now: sure in the moment, an even chance, then surer each time.
-  flight(): number { return this.opening ? 1 : Flight.odds(this.held); }
+  flight(): number { return this.opening ? 1 : Flight.odds(this.tries(this.fighters.find(f => f.id === this.acting))); }
+  private tries(actor?: Fighter) {
+    return this.held + Number(!!actor?.statuses.some(s => s.id === 'quick_stride'));
+  }
   private context(actor?: Fighter): EffectContext {
     const context: EffectContext = { fighters: this.fighters, turn: this.turn, events: this.history,
       content: this.content, areas: this.areas, abilities: this.kit.ids, retreat: false, location: null,
       expressions: this.expressions, hook: Battle.hook, lapse: Battle.lapse };
     if (actor) { context.actor = actor; }
-    if (actor?.team === 'fighters') { context.sure = !!this.opening; context.tries = this.held; }
+    if (actor?.team === 'fighters') { context.sure = !!this.opening; context.tries = this.tries(actor); }
     if (this.terms.yields) { context.bout = true; }
     return context;
   }

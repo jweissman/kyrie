@@ -5,6 +5,7 @@ import type { Fighter } from '../model';
 import { ActorValues } from './actor-values';
 import { CastingLevel } from './casting-level';
 import { Effecting } from './effecting';
+import { Lasting } from './lasting';
 import { Positions } from './positions';
 import { Targeting } from './targeting';
 
@@ -20,9 +21,19 @@ export class SpellTargets {
       || e.chain || e.count || e.hitDice !== undefined || !['ally', 'creature', 'enemy', 'enemies'].includes(e.target)
       || ('all' in g ? g.all !== true : !Number.isSafeInteger(scaled) || scaled < 1)
       || ('levelsPerCreature' in g && g.plusCaster && (g.plusPrimary || e.target !== 'ally'))
+      || ('divideDuration' in g && (g.divideDuration !== true || e.kind !== 'apply'))
       || ('hitPoints' in g && e.target !== 'enemies') || ('hitDicePerLevel' in g && e.target !== 'enemy')) {
       throw new Error('Invalid spell group');
     }
+  }
+  // Apportion one spell clock before resistance. Any watches left over go to the chosen creature first.
+  static share(effect: Effect, targets: Fighter[], target: Fighter, context: EffectContext): Effect {
+    if (effect.kind !== 'apply' || !effect.group || !('divideDuration' in effect.group)
+      || targets.length < 2 || !context.actor) { return effect; }
+    const level = context.castingLevel ?? CastingLevel.of(context.actor, ActorValues.hitDice(context.actor));
+    const total = Lasting.at(effect.duration, level);
+    const each = Math.floor(total / targets.length), left = total % targets.length;
+    return { ...effect, duration: each + Number(targets.indexOf(target) < left) };
   }
   static pick(effect: Effect, actor: Fighter, aim: string,
     { fighters, area, level }: { fighters: Fighter[]; area?: Area | undefined; level?: number | undefined }) {

@@ -7,6 +7,7 @@ import type { ItemCatalog } from '../item-catalog';
 import { Conditions } from '../ports/conditions';
 import { EffectShadows } from '../ports/effects';
 import { Checks, type Odds } from '../rules/checks';
+import { Targeting } from '../rules/targeting';
 import { SpellModes } from '../rules/spell-modes';
 import { Spellcasting } from '../rules/spellcasting';
 import { CreatureFacts } from './creature-facts';
@@ -164,14 +165,17 @@ export class SpellAnswers {
   // Whether an ability could answer a skill anywhere, by its effects alone: used outside a fight, sure to take (none of
   // it turns on a save or a condition), it lays a condition that brings one, or tries a verb.
   private static answers(ability: ArenaAbility): boolean {
-    if (ability.effects.some(e => e.when ?? e.save)) { return false; }
     if (this.heals(ability)) { return !!ability.spell; }
+    if (ability.effects.some(e => e.when ?? e.save)) { return false; }
     return this.tries(ability) ? FieldUse.looses(ability.id) : FieldUse.safe(ability.id)
       && ability.effects.some(e => e.kind === 'apply' && !!Conditions.of(e.status)?.grants?.length);
   }
   private static tries(ability: ArenaAbility): boolean { return ability.effects.some(e => !!Exposure.tried(e)); }
   private static heals(ability: ArenaAbility): boolean {
-    return ability.effects.length > 0 && ability.effects.every(e => e.kind === 'heal' && e.target === 'ally');
+    // The save on a cure belongs to the attack on undead. A living patient receives the healing branch.
+    return Targeting.positive(ability.effects) && ability.effects[0]?.target === 'ally'
+      || ability.effects.length > 0 && ability.effects.every(e =>
+        e.kind === 'heal' && e.target === 'ally' && !e.save && !e.when);
   }
   // Whoever is here that a healing would do something for (suits(brother, treating)).
   private static hurt({ world, actor, here }: { world: World; actor: string; here: string },

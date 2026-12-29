@@ -53,9 +53,12 @@ export class Targeting {
     if (itself) { return true; }
     const its = Effecting.given.modifiers(f);
     if (friend && this.confined(f)) { return true; }
-    return !its.untargetable && !((target === 'enemy' || target === 'creature' && !friend)
-      && its.invisible && !own.seeInvisible
-      && !(own.blindsight && this.ethereal(actor) === this.ethereal(f)));
+    if (its.untargetable) { return false; }
+    if (!its.invisible || !(target === 'enemy' || target === 'creature' && !friend)) { return true; }
+    if (f.statuses.some(s => s.id === 'superior_invisible')) {
+      return actor.statuses.some(s => s.id === 'truesight');
+    }
+    return !!own.seeInvisible || !!own.blindsight && this.ethereal(actor) === this.ethereal(f);
   }
   private static readonly hostile: ReadonlySet<Target> = new Set(['enemy', 'enemies', 'random enemy', 'random enemies']);
   // Positive energy mends living allies and harms undead foes. Heal also cleanses its living recipients.
@@ -84,7 +87,7 @@ export class Targeting {
   // dead, a weapon spell on one with a weapon in hand).
   private static kinds(effects: Effects): boolean {
     return effects.every(e => e.kind === 'dismiss' || e.targetTrait || e.targetWithoutTrait
-      || e.targetWithoutRace || WeaponMagic.binds(e));
+      || e.targetWithoutRace || e.targetArmor || WeaponMagic.binds(e));
   }
   // Whom an ability can be aimed at: each its aimed effects could all fall on, of the kind they need when the whole
   // ability needs one; none if any of its effects reaches no one, when the ability is not offered at all. undefined
@@ -162,6 +165,7 @@ export class Targeting {
     return dice >= (range.min ?? 0) && dice <= (range.max ?? Infinity);
   }
   private static matches(effect: Effect, fighter: Fighter): boolean {
+    if (effect.targetArmor && fighter.equipment?.armor?.type !== effect.targetArmor) { return false; }
     if (this.confined(fighter) && effect.kind !== 'remove') { return false; }
     if (effect.kind === 'dismiss' && (!fighter.summoner || fighter.summonedRounds === undefined)) { return false; }
     if (effect.kind === 'apply' && WeaponMagic.binds(effect)
@@ -180,6 +184,7 @@ export class Targeting {
     return this.matches(effect, fighter) && this.withinHitDice(effect, fighter, actor, level)
       && (!effect.targetWithoutStatus || !fighter.statuses.some(status =>
         Conditions.resolve(status.id) === Conditions.resolve(effect.targetWithoutStatus!)
+        || (effect.targetWithoutStatus === 'flight' && ['levitating', 'mist_body'].includes(status.id))
         || Conditions.of(status.id)?.supersedes === effect.targetWithoutStatus));
   }
   static validate(effect: Effect) {

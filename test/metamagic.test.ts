@@ -54,7 +54,7 @@ describe('metamagic at the moment of casting', () => {
     expect(full.context.events.find(e => e.type === 'damage')).toMatchObject({ amount: 60 });
     const ordinary = choose(fight(trained(['fireball'])), 'fireball');
     for (const events of [cast, ordinary]) {
-      expect(events.find(e => e.type === 'save')).toMatchObject({ kind: 'reflex', difficulty: 25, modifier: -5 });
+      expect(events.find(e => e.type === 'save')).toMatchObject({ kind: 'reflex', difficulty: 10 + 3 + 6, modifier: -5 });
     }
     const caster = b.state.combatants.find(f => f.id === 'mage')!;
     expect(caster.slots).toEqual([2, 2, 2, 2, 2, 1, 2, 2, 2]);

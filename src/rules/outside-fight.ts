@@ -59,6 +59,9 @@ export class OutsideFight {
       if (e.kind === 'revive') { return e.target === 'dead ally' && !e.traits?.length; }
       if (e.save) { return false; }
       if (e.kind === 'remove' && e.dispel && e.target === 'creature') { return true; }
+      if (e.target === 'self' && e.kind === 'apply') {
+        return ['extra_preparation', 'recalled_spell', 'quick_stride'].includes(e.status);
+      }
       if (e.target !== 'ally' && !(e.target === 'creature' && ability.spell?.willingAllies)) { return false; }
       return e.kind === 'heal' || e.kind === 'remove'
         || e.kind === 'apply' && Repertoire.given.statuses()[e.status]?.lifetime === 'persistent';

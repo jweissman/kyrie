@@ -1,5 +1,6 @@
 import type { Effect } from 'kyr-lang';
 import { ActorValues } from './actor-values';
+import { Touch } from './touch';
 import { Targeting } from './targeting';
 import type { Condition } from './catalog-schema';
 import type { Fighter } from '../model';
@@ -17,6 +18,12 @@ type Pursuit = NonNullable<Condition['pursuit']>;
 type Attempt = { caster: Fighter; foe: Fighter; bonus: number; context: EffectContext };
 // Wards that depend on the two people in a blow. A hand follows the chosen enemy. Only its caster has cover.
 export class StrikeMagic {
+  static source(effect: Effect, target: Fighter, context: EffectContext, ability?: string): EffectContext {
+    if (effect.kind !== 'apply' || Conditions.of(effect.status)?.stacking !== 'source-refresh') { return context; }
+    if (WeaponMagic.binds(effect)) { return WeaponMagic.bound(context, target, effect.status); }
+    if (!context.actor || context.source) { return context; }
+    return { ...context, source: { id: `${context.actor.id}:${ability ?? 'hook'}`, kind: 'ability' } };
+  }
   static saveBonus(target: Fighter, context: Pick<EffectContext, 'spell'>): number {
     if (!context.spell) { return 0; }
     return target.statuses.reduce((best, s) => Math.max(best, Conditions.of(s.id)?.spellSave ?? 0), 0);
@@ -78,9 +85,23 @@ export class StrikeMagic {
       const cast = { ...context, actor: caster, castingLevel: s.casterLevel, spell: true,
         source: { kind: 'ability' as const, id: s.id } };
       const attempt = { caster, foe, bonus, context: cast };
+      if (force.disintegrate && force.damage) {
+        this.sphere(attempt, force.damage);
+        continue;
+      }
       const hit = this.contact(attempt, force, rule.name);
       if (hit) { this.lands(attempt, force, hit === 'critical'); }
     }
+  }
+  private static sphere({ caster, foe, bonus, context }: Attempt, amount: NonNullable<Pursuit['damage']>) {
+    const engine = Effecting.given, dice = context.expressions!;
+    const effect: Effect = { kind: 'damage', target: 'enemy', damageType: 'untyped', amount,
+      touch: 'ranged', triggers: false };
+    if (!Touch.lands(effect, caster, foe, context)) { return; }
+    const dc = 19 + bonus - (context.castingLevel ?? caster.level) + (engine.modifiers(caster).bonusSpellDC ?? 0);
+    const harm = engine.save(foe, 'fortitude', dc, context) ? dice.number('5d6')
+      : dice.harm(amount, engine.context(caster, context.castingLevel));
+    engine.apply(effect, foe, harm, context);
   }
   private static contact(at: Attempt, force: Pursuit, name: string) {
     const { caster, foe, bonus, context } = at, dice = context.expressions!;

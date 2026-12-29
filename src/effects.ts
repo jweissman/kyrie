@@ -3,7 +3,8 @@ import { StrikeMagic } from './rules/strike-magic'; import { RuleConstants } fro
 import { Flight } from './rules/flight'; import { Conditions } from './ports/conditions'; import { Traits } from './ports/traits';
 import { CombatChecks } from './rules/combat-checks';
 import { SavingThrows } from './rules/saving-throws';
-import { ActorValues } from './rules/actor-values'; import { Spellcasting } from './rules/spellcasting';
+import { ActorValues } from './rules/actor-values'; import { SpellMemory } from './rules/spell-memory';
+import { Spellcasting } from './rules/spellcasting';
 import { DailyUses } from './rules/daily-uses';
 import { Lesson, type Effect } from 'kyr-lang';
 import { LevelDrain } from './rules/level-drain'; import { Flames } from './rules/flames';
@@ -430,6 +431,7 @@ export class Effects {
       ...context.source ? { source: context.source.id } : {}, ...context.actor ? { by: context.actor.id } : {},
       ...effect.contest?.skill === 'grapple' && { grapple: true as const },
       ...Dispel.metadata(effect, context), ...effect.escape ? { escape: effect.escape } : {},
+      ...SpellMemory.held(target, effect.status),
       ...pools, ...images ? { images } : {}, ...ConditionAmount.held(amount, prior) });
     if (status.form?.breed) { FormAttacks.refresh(target); }
     const laid = Pools.drawn(pools);

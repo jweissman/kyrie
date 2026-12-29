@@ -37,6 +37,13 @@ export class FirstHand {
     const effects = Content.ability(id)?.effects ?? [];
     return (OutsideFight.safe(id) && !effects.some(WeaponMagic.binds)) || effects.some(e => e.kind === 'try');
   }
+  // Prefer a school spell opening an obstacle to a bonus on a check the company can already try.
+  private static field(id: string, school: string[]): number {
+    if (!this.kept(id)) { return 0; }
+    if (!school.includes(id)) { return 1; }
+    return Content.ability(id)?.effects.some(e => e.kind === 'apply' && Content.statuses[e.status]?.grants?.length)
+      ? 3 : 2;
+  }
   // Whether it lends nothing but skills its caster has already (Comprehend Languages, to a mage, who knows the old
   // letters: the third of every abjurer's hand, and never once of use in it; OR-11120).
   private static idle(id: string, skills: readonly string[]): boolean {
@@ -54,7 +61,7 @@ export class FirstHand {
     // loses if a spell of the school is available. Keep the original order for ties.
     const read = new Map([...from.open, ...known].map(id => [id, {
       uses: FirstHand.idle(id, from.skills ?? []) ? 0 : FirstHand.bits(id), blow: FirstHand.blow(id),
-      own: from.school.includes(id) ? 1 : 0, safe: FirstHand.kept(id) ? from.school.includes(id) ? 2 : 1 : 0,
+      own: from.school.includes(id) ? 1 : 0, safe: FirstHand.field(id, from.school),
       drawn: Expressions.seed(`${id}:${key}`) % 1000 }]));
     const has = known.reduce((n, id) => n | read.get(id)!.uses, 0);
     let best: string[] = [], most = -Infinity;

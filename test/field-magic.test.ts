@@ -15,6 +15,10 @@ import { Effects } from '../src/effects';
 import { ItemCatalog } from '../src/item-catalog';
 import { KindDefenses } from '../src/kind-defenses';
 import { owner, storeOf, prepare, press, road } from './support/field-magic';
+import { Parley } from '../src/parley';
+import { Checks } from '../src/rules/checks';
+import { PartyCapabilities } from '../src/rules/party-capabilities';
+import { Spellcasting } from '../src/rules/spellcasting';
 import { Fighting } from '../src/rules/fighting';
 import { Tiny } from './support/tiny';
 import { body, offered, play, start } from './support/mint';
@@ -396,5 +400,106 @@ describe('magic on a particular weapon', () => {
       id: 'mage_armored', remaining: 6, casterLevel: 1 }));
     expect(s.get('mage').state.inventory![0]!.charges).toBe(1);
     expect(CreatureFacts.relief(ItemCatalog.canon, 'wand_of_blur')).toBeUndefined();
+  });
+});
+
+describe('wizard preparation and travel', () => {
+  it('spends three extra spell levels across two casts and keeps the preparation personal', async () => {
+    const t = await road();
+    await prepare(t, 'mnemonic_enhancer', 'spider_climb', 'jump');
+    const cast = 'field_spell(t__member_party_1,';
+    expect(offered(t, cast + 'mnemonic_enhancer,t__member_party_2)')).toBeUndefined();
+    await press(t, cast + 'mnemonic_enhancer,t__member_party_1)');
+    const state = () => storeOf(t).get(owner).state;
+    expect(state().ready![3]).toEqual([]);
+    const before = structuredClone(state().ready);
+    await press(t, cast + 'spider_climb,t__member_party_2)');
+    expect(state().conditions.find(s => s.id === 'extra_preparation')?.amount).toBe(1);
+    await press(t, cast + 'jump,t__member_party_2)');
+    expect(state().ready).toEqual(before);
+    expect(state().conditions.some(s => s.id === 'extra_preparation')).toBeFalse();
+  });
+  it('recalls a real cast through a reload and excludes spells learned or cast later', () => {
+    const mage = adept(['mages_lucubration', 'spider_climb', 'jump', 'darkvision']);
+    const recall = lookup('mages_lucubration');
+    expect(Spellcasting.affordable(mage, recall)).toBeFalse();
+    const { cast } = trial(mage, []);
+    cast('spider_climb');
+    cast('mages_lucubration');
+    cast('jump');
+    const c = CombatProjection.creature(mage);
+    const store = new CreatureStore(ItemCatalog.canon, [JSON.parse(JSON.stringify(c))]);
+    const back = CombatProjection.fighter(store.catalog, store.get('mage'), 'fighters');
+    expect(back.ready![5]).toHaveLength(1);
+    expect(back.ready![0]).toHaveLength(1);
+    expect(back.statuses.find(s => s.id === 'recalled_spell')?.recalled).toEqual(['spider_climb']);
+    trial(back, []).cast('spider_climb');
+    expect(back.ready![1]).toHaveLength(1);
+    expect(back.statuses.some(s => s.id === 'recalled_spell')).toBeFalse();
+    trial(back, []).cast('spider_climb');
+    expect(back.ready![1]).toHaveLength(0);
+  });
+  it('forgets a cast and unused preparation after a day', () => {
+    const mage = adept(['mages_lucubration', 'mnemonic_enhancer']);
+    trial(mage, []).cast('mnemonic_enhancer');
+    const store = new CreatureStore(ItemCatalog.canon, [CombatProjection.creature(mage)]);
+    for (let i = 1; i <= 143; i++) { FieldUse.advance(store, i, []); }
+    expect(Spellcasting.affordable(store.get('mage').state, lookup('mages_lucubration'))).toBeTrue();
+    FieldUse.advance(store, 144, []);
+    expect(store.get('mage').state.conditions).toEqual([]);
+    expect(Spellcasting.affordable(store.get('mage').state, lookup('mages_lucubration'))).toBeFalse();
+  });
+  it('climbs without a roll and crosses cracks as mist until the spell wears off', () => {
+    for (const id of ['spider_climb', 'levitate', 'gaseous_form']) {
+      const s = armed(id, 5);
+      enchant(s, id);
+      const hero = s.get('hero');
+      expect(Checks.automatic(hero, 'climbing')).toBeTrue();
+      expect(PartyCapabilities.brings(s.catalog, 'through_cracks', hero)).toBe(id === 'gaseous_form');
+      expect(Spellcasting.affordable(hero.state, lookup('melee'))).toBe(id !== 'gaseous_form');
+      if (id === 'gaseous_form') {
+        const target = CombatProjection.fighter(s.catalog, hero, 'fighters');
+        const hit = { amount: 12, bonus: 0, type: 'slashing' };
+        expect(KindDefenses.through(target, hit, false).reduction).toBe(10);
+        expect(KindDefenses.through(target, { ...hit, tags: ['magic'] }, false).reduction).toBe(0);
+      }
+      for (let i = 0; i < 5; i++) { FieldUse.advance(s, i, []); }
+      expect(Checks.automatic(s.get('hero'), 'climbing')).toBeFalse();
+    }
+  });
+  it('scales Jump at fifth and ninth level', () => {
+    for (const level of [1, 4, 5, 8, 9, 17]) {
+      const s = armed('jump', level);
+      const modifier = () => Checks.bonus(s.catalog, s.get('hero'), 'jumping').modifier;
+      const before = modifier();
+      enchant(s, 'jump');
+      expect(modifier() - before).toBe(level < 5 ? 10 : level < 9 ? 20 : 30);
+    }
+  });
+  it('lets either spellbook grant two hours of underwater breathing per level', () => {
+    for (const id of ['water_breathing', 'water_breathing_divine']) {
+      const s = armed(id, 5);
+      enchant(s, id);
+      expect(PartyCapabilities.brings(s.catalog, 'breathe_underwater', s.get('hero'))).toBeTrue();
+      expect(s.get('hero').state.conditions[0]?.remaining).toBe(30);
+      expect(s.get('mage').state.conditions[0]?.remaining).toBe(30);
+    }
+  });
+  it('opens parley across a language barrier with either version of Tongues', () => {
+    for (const id of ['tongues', 'tongues_divine']) {
+      const s = armed(id);
+      const kobold = content.character('warrior', 'enemy', 'goblins', 'kobold');
+      const heard = () => Parley.heard(s.catalog,
+        [CombatProjection.fighter(s.catalog, s.get('hero'), 'fighters'), kobold], 1, false);
+      expect(heard()).toBeFalse();
+      enchant(s, id);
+      expect(heard()).toBeTrue();
+    }
+  });
+  it('improves the caster’s first escape attempt by one step', () => {
+    const mage = adept(['expeditious_retreat']);
+    trial(mage, []).cast('expeditious_retreat');
+    const b = new Battle({ id: 'run', combatants: [mage, foe()], abilities: Content.abilities }, 'run');
+    expect(b.flight()).toBe(0.75);
   });
 });

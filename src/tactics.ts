@@ -104,7 +104,7 @@ export class Tactics {
           if (effect.group && caught) { score += 15 * (caught.length - friends) - 85 * friends; }
           break;
         case 'enervate': score += target.team !== actor.team ? 15 : 0; break;
-        case 'heal': score += Math.min(target.maxHp - target.hp, known.mean(effect.amount), 10) * 3; break;
+        case 'heal': score += Tactics.healing(target, known.mean(effect.amount)); break;
         case 'dismiss': score += 30 * (caught?.length ?? 1); break;
         case 'revive': score += 40; break;
         case 'remove': score += target.statuses.some(s => s.id === effect.status) ? 20 : 0; break;
@@ -129,6 +129,11 @@ export class Tactics {
     }
     return score + Tactics.surer(ability, known, target) + HeavyBlow.answers(state, command, ability, known)
       - (ability.cost ?? 0);
+  }
+  // Keep the urgency of the first ten points. Break ties by the actual wound the spell can close.
+  private static healing(target: Fighter, amount: number) {
+    const healed = Math.min(target.maxHp - target.hp, amount);
+    return Math.min(healed, 10) * 3 + healed / target.maxHp;
   }
   private static caught(ability: ArenaAbility, actor: Fighter, target: string, fighters: Fighter[]) {
     const area = Positions.area(ability), group = ability.effects.find(e => e.group);
@@ -166,6 +171,7 @@ export class Tactics {
   private static fells(ability: ArenaAbility, e: ArenaAbility['effects'][number], known: Reckoned, hp: number): number {
     const mean = 'amount' in e && e.amount ? known.mean(e.amount) : 0;
     const of = Math.min(1, mean / hp), half = Math.min(1, mean / 2 / hp), saved = !!ability.resist;
+    if (e.save) { return e.save.success === 'half' ? (of + half) / 2 : of / 2; }
     return e.onResist === 'half' && saved ? (of + half) / 2 : e.onResist === 'negate' && saved ? of / 2 : of;
   }
   // An act's place among the actor's own, as it holds them; then its weapon. Running is the last of what it might do,

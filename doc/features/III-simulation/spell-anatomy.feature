@@ -134,6 +134,21 @@ Feature: Spells and rites with targets, needs, costs, durations and consequences
     In: the effects of magic on a particular weapon
     Test: retains the priest’s disruption save and Hit Dice limit after a handoff and reload
 
+  Scenario: A wizard recalls an actual casting after a reload
+    Spec: test/field-magic.test.ts
+    In: wizard preparation and travel
+    Test: recalls a real cast through a reload and excludes spells learned or cast later
+
+  Scenario: The reader remembers the writer after the rune disappears
+    Spec: test/high-field-magic.test.ts
+    In: magical signatures
+    Test: reveals a permanent rune and remembers its writer after dismissal and a reload
+
+  Scenario: Metal armour catches an electric orb
+    Spec: test/arcane-migration.test.ts
+    In: supplement spells
+    Test: ties the electric orb rider to a hit, metal armour and a failed save
+
   @OR-9878 @P2 @requirement
   Scenario: A creature in another form
     Wanted: Polymorph (arcane 5), Heteraeos (divine 6, which casts Polymorph Other) and Shapechange (arcane 9) replace a

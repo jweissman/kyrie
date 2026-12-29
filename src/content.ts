@@ -6,6 +6,7 @@ import { Callings } from './ports/callings';
 import { Costs } from './costs';
 import { buildSetting, Generator, Template } from 'deem';
 import type { DeemValue } from 'deem';
+import { Identities } from './rules/identities';
 import { AbilityIndex } from './rules/ability-index';
 import { Expressions } from './rules/expressions';
 import { Effects } from './effects';
@@ -103,7 +104,8 @@ export class Content {
   // hundred for every command they weighed).
   static ability(id: string): ArenaAbility | undefined {
     if (id === Spellcasting.maintain) { return Spellcasting.maintenance; }
-    return AbilityIndex.find(Content.abilities, id) ?? Metamagic.find(Content.abilities, id);
+    return AbilityIndex.find(Content.abilities, Identities.given.resolve('abilities', id))
+      ?? Metamagic.find(Content.abilities, id);
   }
   // The generation setting the installation gives (its tables and templates), built again only when its tables differ
   // from the last built's.

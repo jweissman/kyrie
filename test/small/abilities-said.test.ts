@@ -34,7 +34,10 @@ describe('every catalog ability as an effect sentence', () => {
     // 1002 with the SRD's Darkvision and the Wand of Wonder's draw (DR-512 to DR-520).
     // Greater Wish is a separate Kyr spell.
     // Keen Edge, Align Weapon and Disrupting Weapon add three spells.
-    expect(census.total).toBe(1006);
+    // Nine more wizard spells and two cleric versions.
+    // Three cantrips and two orisons for magical inscriptions.
+    // Eleven orbs and five ninth-level supplement spells.
+    expect(census.total).toBe(1038);
     expect(census.equal).toBeGreaterThanOrEqual(329);
   });
   it('never prints a sentence that fails to parse or comes back different', () => {

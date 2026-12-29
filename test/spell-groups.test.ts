@@ -116,7 +116,8 @@ describe('accepting or resisting a spell', () => {
     const gifts = Content.abilities.filter(a => a.spell?.willingAllies);
     expect(gifts.length).toBeGreaterThanOrEqual(60);
     for (const { id, spell, effects } of gifts) {
-      const source = SpellFidelity.spells[SpellFidelity.map[id]!]!;
+      const source = id === 'superior_invisibility' ? { save: 'Will negates', sr: 'Yes' }
+        : SpellFidelity.spells[SpellFidelity.map[id]!]!;
       const caster = spell!.tradition === 'divine' ? priest(id) : adept([id]);
       const subject = effects[0]?.targetTrait === 'animal'
         ? { ...content.creature('wolf', 'subject', 'goblins', 1), constitution: 80 } : foe('subject', 80, 80);
@@ -130,7 +131,7 @@ describe('accepting or resisting a spell', () => {
     }
   });
   it('hides a willing bearer across both books and allows an unwilling one to resist', () => {
-    for (const id of ['invisibility', 'invisibility_divine', 'invisibility_greater']) {
+    for (const id of ['invisibility', 'invisibility_divine', 'invisibility_greater', 'superior_invisibility']) {
       const caster = id.endsWith('divine') ? priest(id) : adept([id]);
       const ally = { ...foe('ally'), team: caster.team }, other = foe('other');
       ally.statuses.push(ward());

@@ -33,7 +33,7 @@ it('counts both wizard-only titles in the appropriate book and task totals', () 
   const book = SrdManifest.wizard();
   for (const [id, level] of [['mnemonic-enhancer', 4], ['mages-lucubration', 6]] as const) {
     const row = book[level]!;
-    expect([...row.mapped, ...row.gaps]).toContain(id);
+    expect(row.mapped).toContain(id);
     expect(SpellFidelity.listed(SrdManifest.spells[id]!, 'divine')).toBeUndefined();
   }
   expect(book.reduce((sum, row) => sum + row.total, 0)).toBe(377);
@@ -44,8 +44,8 @@ it('tracks every mapped version that still needs a correction, conversion or pro
   const rows = SpellFidelity.rows();
   expect(entries).toHaveLength(605);
   const strictTitles = entries.filter(e => e.grade === 'E3' && !e.differences?.length && !e.converted?.length);
-  expect(strictTitles.length).toBeGreaterThanOrEqual(195);
-  expect(strictTitles.filter(e => !e.pendingVariants?.length).length).toBeGreaterThanOrEqual(172);
+  expect(strictTitles.length).toBeGreaterThanOrEqual(209);
+  expect(strictTitles.filter(e => !e.pendingVariants?.length).length).toBeGreaterThanOrEqual(186);
   for (const e of entries.filter(e => e.mapped)) {
     const versions = rows.filter(r => r.srd === e.id);
     const strict = versions.filter(r => r.grades.identity === 'proved'
@@ -139,8 +139,7 @@ describe('the SRD fidelity census', () => {
     expect(records.find(r => r.id === 'mages-disjunction')?.missing).toContain('effect.dispel.item');
     expect(records.find(r => r.id === 'true-resurrection'))
       .toMatchObject({ grade: 'E3', mapped: 'true_resurrection', missing: [] });
-    expect(records.find(r => r.id === 'heal-mass'))
-      .toMatchObject({ grade: 'E3', mapped: 'mass_heal', missing: [] });
+    expect(records.find(r => r.id === 'heal-mass')).toMatchObject({ grade: 'E3', mapped: 'mass_heal', missing: [] });
     expect(new Content('spell:fireball').generate('srd_spell_record', { id: 'fireball' }))
       .toMatchObject({ id: 'fireball', family: 'damage', mapped: 'fireball', grade: 'E3' });
     expect(new Content('spell:local-fireball').generate('local_spell_record', { id: 'fireball' }))
@@ -159,7 +158,14 @@ describe('the SRD fidelity census', () => {
     const entries = SrdManifest.entries(), work = SrdManifest.work(entries);
     const byLevel = SrdManifest.wizard();
     expect(byLevel.map(r => r.total)).toEqual([19, 42, 50, 45, 41, 43, 43, 35, 35, 24]);
-    expect(byLevel.flatMap(r => r.mapped).length).toBeGreaterThanOrEqual(256);
+    expect(byLevel.flatMap(r => r.mapped).length).toBeGreaterThanOrEqual(269);
+    expect(byLevel.flatMap(r => r.strict).length).toBeGreaterThanOrEqual(168);
+    for (const row of byLevel) {
+      expect([...row.strict, ...row.review].sort()).toEqual([...row.mapped].sort());
+    }
+    expect(byLevel[0]!.review).toContain('arcane-mark');
+    expect(byLevel[4]!.strict).toContain('mnemonic-enhancer');
+    expect(byLevel[6]!.strict).toContain('mages-lucubration');
 
     expect(byLevel[3]!.mapped).toContain('vampiric-touch');
     expect(SpellFidelity.row('scare', 'scare').target).toMatchObject({ ours: 'several', theirs: 'several' });
@@ -179,6 +185,9 @@ describe('the SRD fidelity census', () => {
     expect(SrdManifest.work(entries.map(e => e === next ? { ...e, grade: 'E1' } : e))
       .flatMap(r => r.spells)).not.toContain(next.id);
   });
+});
+
+describe('SRD fidelity reports', () => {
   it('grades all four mapped mass cures through existing effects', () => {
     expect(SrdManifest.main([])).toBe(0);
     const records = JSON.parse(readFileSync('doc/architecture/mission-21/rules/srd-manifest.json', 'utf8')) as {

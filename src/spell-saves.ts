@@ -27,6 +27,11 @@ export class SpellSaves {
 
   static partial(effect: Effect, target: Fighter, { context, expressions }: {
     context: EffectContext; expressions: Expressions }, values: Record<string, number>) {
+    if (effect.kind === 'apply' && effect.save?.harm) {
+      const { amount, damageType } = effect.save.harm;
+      Effects.damage(target, { amount: expressions.harm(amount, values), type: damageType, triggers: false }, context);
+      return true;
+    }
     if (effect.kind === 'apply' && (effect.save?.lesser || effect.save?.lesserStatus)) {
       Effects.apply(SaveOutcome.reduced(effect, target), target, 0, context);
       return true;

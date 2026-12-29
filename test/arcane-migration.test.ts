@@ -4,6 +4,8 @@ import { CombatModel } from '../src/ui/combat-model';
 import { SpellAreas } from '../src/spell-areas';
 import { BattleDraws } from '../src/battle-draws';
 import { AbilityUse } from '../src/ability-use';
+import { Expressions } from '../src/rules/expressions';
+import { Targeting } from '../src/rules/targeting';
 import { StrikeMagic } from '../src/rules/strike-magic';
 import { describe, expect, it } from 'bun:test';
 import { Effects } from '../src/effects';
@@ -220,7 +222,7 @@ describe('arcane conditions', () => {
     cast('overland_flight');
     cast('see_invisibility');
     expect(holds(mage, 'flight')).toMatchObject({ clock: 'world-time', remaining: 60 });
-    expect(holds(mage, 'truesight')).toMatchObject({ clock: 'world-time', remaining: 10 });
+    expect(holds(mage, 'lesser_sight')).toMatchObject({ clock: 'world-time', remaining: 10 });
   });
   it('strips concealment on a successful save and blinds a second foe', () => {
     const mage = adept(['glitterdust']), first = foe('first', 100), other = foe();
@@ -381,5 +383,77 @@ describe('concentration after a burst', () => {
     expect(context.events).toContainEqual(expect.objectContaining({ type: 'check', success: false }));
     expect(mage.channel).toBeUndefined();
     expect(holds(victim, 'fascinated')?.remaining).toBe(2);
+  });
+});
+
+describe('supplement spells', () => {
+  function roll(id: string, face: number, metal = false) {
+    const mage = adept([id]), target = foe(), dice = new Expressions('orb');
+    target.equipment = { ...target.equipment, armor: { type: metal ? 'metal' : 'leather' } };
+    const { context } = trial(mage, [target]);
+    dice.number = () => face;
+    AbilityUse.perform(lookup(id), target.id, dice, context);
+    return { target, context, dice };
+  }
+  it('ties the electric orb rider to a hit, metal armour and a failed save', () => {
+    const id = 'orb_of_electricity', miss = roll(id, 1, true), hit = roll(id, 10, true);
+    expect(miss.target.hp).toBe(300);
+    expect(holds(miss.target, 'entangled')).toBeUndefined();
+    expect(hit.target.hp).toBeLessThan(300);
+    expect(holds(hit.target, 'entangled')?.remaining).toBe(1);
+    const saved = roll(id, 20, true), bare = roll(id, 10);
+    for (const { target } of [saved, bare]) {
+      expect(target.hp).toBeLessThan(300);
+      expect(holds(target, 'entangled')).toBeUndefined();
+    }
+  });
+  it('casts all eleven orbs with a single ranged touch apiece', () => {
+    const ids = Content.abilities.map(a => a.id).filter(id => id.startsWith('orb_of_'));
+    expect(ids).toHaveLength(11);
+    expect(lookup('electric_orb_lesser')).toBe(lookup('orb_of_electricity_lesser'));
+    expect(lookup('electric_orb')).toBe(lookup('orb_of_electricity'));
+    for (const id of ids) {
+      const { target, context } = roll(id, 10);
+      expect(target.hp).toBeLessThan(300);
+      expect(context.events.filter(e => e.type === 'attack' && e.touch === 'ranged')).toHaveLength(1);
+    }
+  });
+  it('lets True Seeing pierce Superior Invisibility while See Invisibility fails', () => {
+    const mage = adept(['superior_invisibility']), eye = { ...adept(['see_invisibility', 'true_sight']), id: 'eye', team: 'goblins' as const };
+    trial(mage, [eye]).cast('superior_invisibility');
+    const { cast } = trial(eye, [mage]);
+    cast('see_invisibility', eye.id);
+    expect(Targeting.candidates('enemy', eye, [eye, mage])).toHaveLength(0);
+    cast('true_sight', eye.id);
+    expect(Targeting.candidates('enemy', eye, [eye, mage])).toEqual([mage]);
+  });
+  it('freezes on a failed save and deals cold damage on success', () => {
+    const failed = roll('frostfell', 1), saved = roll('frostfell', 20);
+    expect(holds(failed.target, 'frozen_solid')).toBeDefined();
+    expect(failed.target.hp).toBe(300);
+    expect(holds(saved.target, 'frozen_solid')).toBeUndefined();
+    expect(saved.target.hp).toBeLessThan(300);
+  });
+  it('rolls a fresh touch for the sphere on each pursuit', () => {
+    const { context, target, dice } = roll('sphere_of_ultimate_destruction', 1);
+    context.expressions = dice;
+    StrikeMagic.pursue(target, context);
+    expect(target.hp).toBe(300);
+    dice.number = () => 10;
+    StrikeMagic.pursue(target, context);
+    expect(target.hp).toBeLessThan(300);
+    expect(context.events.filter(e => e.type === 'attack')).toHaveLength(2);
+  });
+  it('calls the first wave of the army', () => {
+    const mage = adept(['abyssal_army']), { cast, context } = trial(mage, [foe()]);
+    cast('abyssal_army');
+    expect(context.fighters.filter(f => f.summoner === mage.id)).toHaveLength(context.fighters.length - 2);
+    expect(context.fighters.length).toBeGreaterThanOrEqual(4);
+  });
+  it('blinds only low Hit Dice foes caught in the deluge', () => {
+    const low = foe(), high = { ...foe('high'), level: 9 };
+    trial(adept(['prismatic_deluge']), [low, high]).cast('prismatic_deluge', low.id);
+    expect(holds(low, 'blinded')).toBeDefined();
+    expect(holds(high, 'blinded')).toBeUndefined();
   });
 });
