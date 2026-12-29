@@ -9,6 +9,9 @@ import { PlaceShelter } from '../place-shelter';
 import { SkyOver } from '../campaign/sky-over';
 import type { Voiced } from './telling';
 
+// One thing told of a journey: its kind (data/voice/journey.json), and what its words are chosen by.
+type Kind = [string, Record<string, string>];
+
 // A way across country, told as it goes (data/voice/journey.json): setting out, by the hour and the sky; the land the
 // road runs through, by what its cells are; the light going on the way; and coming in sight of where it ends. Only a
 // way that takes half an hour or more is a journey; a sentence or two of it, never a wait.
@@ -43,17 +46,15 @@ export class Journeys {
       return this.going(campaign, event, from, start) ? [] : this.voiced({ moment: `${campaign.readout.seed}:${event.elapsed}`,
         used, values }, [['journey-depart', {}]]);
     }
-    const kinds: [string, Record<string, string>][] = [
+    const kinds: Kind[] = [
       // By water or by land: a ferry is no road, pale with dust (OR-7225).
       ...this.going(campaign, event, from, start) ? [] : [['journey-depart', { time: FictionalTime.part(start),
         sky: this.sky(campaign, from, start), by: this.kind(campaign, way) === 'ferry' ? 'water' : 'land',
-        ...FictionalTime.early(start) ? { light: 'early' } : {} }] as
-        [string, Record<string, string>]],
-      ...(march || chart) && !again ? [['journey-land', march?.land ?? this.ground(campaign, chart!, { way, from, to })] as
-        [string, Record<string, string>]] : [],
+        ...FictionalTime.early(start) ? { light: 'early' } : {} }] as Kind],
+      ...(march || chart) && !again ? [['journey-land', march?.land ?? this.ground(campaign, chart!, { way, from, to })] as Kind] : [],
       ...!FictionalTime.dark(start, campaign.readout.night) && FictionalTime.dark(event.elapsed, campaign.readout.night)
-        ? [['journey-dark', {}] as [string, Record<string, string>]] : [],
-      ...again ? [] : this.arrival(campaign, to, ticks)];
+        ? [['journey-dark', {}] as Kind] : [],
+      ...again ? [] : this.arrival(campaign, from, to, ticks)];
     // The land is not told again as it was told a leg or two back (the river crossed twice over in one journey).
     const recent = new Set(campaign.history.filter(e => e.elapsed < event.elapsed).slice(-4)
       .flatMap(e => (e.voiced ?? []).map(v => v.id)));
@@ -105,7 +106,7 @@ export class Journeys {
     return line && (kind === 'journey-depart' || !used.has(line.id)) ? line : undefined;
   }
   private static voiced(at: { moment: string; used: Set<string>; values: Record<string, string>; recent?: Set<string> },
-    kinds: [string, Record<string, string>][]): Voiced[] {
+    kinds: Kind[]): Voiced[] {
     const { moment, used, values, recent } = at;
     return kinds.flatMap(([kind, context]) => {
       const line = this.line(kind, context, `${moment}:${kind}`, used);
@@ -139,12 +140,13 @@ export class Journeys {
     const kind = campaign.world.one('passageKind', way)?.replace(/^.*way_/, '');
     return !kind || ['road', 'bridge', 'ford', 'causeway', 'ferry'].includes(kind) ? 'road' : 'path';
   }
-  // Coming in sight of a settlement, by its size; or, after a long day on the road, saying so.
-  private static arrival(campaign: CampaignView, to: string, ticks: number): [string, Record<string, string>][] {
+  // Coming in sight of a settlement from outside it, at its heart or its gate, by its size; or, after a long day on
+  // the road, saying so.
+  private static arrival(campaign: CampaignView, from: string, to: string, ticks: number): Kind[] {
     const town = this.settlement(campaign, to);
     const size = town && campaign.world.module.relations.some(r => r.name === 'townSize')
       ? campaign.world.one('townSize', town)?.replace(/^size_/, '') : undefined;
-    if (size && /_green$/.test(to)) { return [['journey-arrive', { size }]]; }
+    if (size && town !== this.settlement(campaign, from)) { return [['journey-arrive', { size }]]; }
     return ticks >= 18 ? [['journey-long', {}]] : [];
   }
   // The settlement a place is in, if it is in one.

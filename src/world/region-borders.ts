@@ -59,8 +59,8 @@ export class RegionBorders {
     // goes (a generated neighbour's had been "the eastern edge of Acornweald", and a lead to Thrume, by Highfells,
     // "Set out for the southern edge of Acornweald": the navigation review); the country's edge where none is known.
     const edge = beyond ? `the march-stone of ${beyond.name}` : `the ${b.side}ern edge of ${region.name}`;
-    return [...this.edge(b, { id, from: from.id, country: q(`the ${b.side}ern marches of ${region.name}`),
-      called: q(edge), road: q(`the old road ${b.side}`), seen: q(`${mark}${there}`) }),
+    return [...this.edge(b, { id, from: ReferenceSettlement.gate(region, from),
+      country: q(`the ${b.side}ern marches of ${region.name}`), called: q(edge), road: q(`the old road ${b.side}`), seen: q(`${mark}${there}`) }),
       ...this.rumour({ room: this.room(b), way: `the road ${b.side}`, seat: b.seat }, beyond, region)];
   }
   // Where the road comes down to a great sea (see WorldShape): the shore, named for the sea and seen from it, and no
@@ -68,8 +68,8 @@ export class RegionBorders {
   private static shore(b: Border, region: Region, sea: string): string[] {
     const q = JSON.stringify, id = this.room(b), at = borders.shore;
     const from = this.from(region, b.seat, b.road), seen = new Draw(`${RegionKey.of(region)}:shore:${b.side}`).pick(at.seen);
-    return this.edge(b, { id, from: from.id, country: q(`the ${b.side}ern shore of ${region.name}`),
-      called: q(this.said(at.room, region, sea)), road: q(at.road.replaceAll('{side}', b.side)),
+    return this.edge(b, { id, from: ReferenceSettlement.gate(region, from),
+      country: q(`the ${b.side}ern shore of ${region.name}`), called: q(this.said(at.room, region, sea)), road: q(at.road.replaceAll('{side}', b.side)),
       seen: q(this.said(seen, region, sea)) });
   }
   // The march or the shore itself (data/generation/scenes/borders.kyrt), its road out taking the road's time.

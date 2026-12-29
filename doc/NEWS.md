@@ -521,6 +521,9 @@ unchanged: would a player willingly make a fifth expedition?
   days ahead, through a thousand rules, for money that no hour brings (OR-13420).
 - **The gold does not point back down a road past robbers,** and what it names on the page keeps its row there
   (OR-13421, OR-13422).
+- **The village is left by its gate, and come home to by it.** The roads, the old roads out to the marches, the open
+  country and the paths into the wild leave from beside the trader; the green keeps the ways of the village alone, which
+  fit one question (OR-13419).
 
 ## Next to land
 

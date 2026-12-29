@@ -618,6 +618,19 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
       the silver goes in one press, with the count and the coin on the row, and a wonder that could be worn is sold alone
     When: M22-beta, World
 
+  @OR-13419 @P2 @requirement
+  Scenario: The village is left and come home to by its gate
+    Wanted: The roads, the old roads to the marches, the open country and the paths into the wild had all left from the
+      village's green, eleven ways in one question, so that the road out was four presses off. They leave from the gate,
+      past the trader who buys what is carried home; the green keeps the ways of the village itself. The country's town
+      and every other settlement keep their roads as they are
+    Spec: test/small/village.test.ts
+    In: the village a life begins in
+    Test: is left by its gate, past the trader: no way of its green goes out of the village
+    Status: closed (28 December, gate-way-1228): the settlement says which of its rooms it is left by
+      (ReferenceSettlement.gate), and every road, march, tract and way into the wild asks it
+    When: M22-beta, World
+
   @OR-13293 @P1 @requirement
   Scenario: The country's town is the village's nearest neighbour by road
     Wanted: What made the first town full stands in the next settlement: its encounters, card table, mapmaker, wonders for

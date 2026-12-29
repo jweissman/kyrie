@@ -152,11 +152,6 @@ describe('World › One thread of gold to the help', () => {
       party: [{ name: 'Orm', raceId: 'human', classId: 'thief' }] }) as Frame;
     const s = host.played!, c = s.campaign;
     const go = async (x: string) => { f = await host.handle(MenuModel.request(x)) as Frame; };
-    for (const x of ['follow:origin__work', 'travel:region__s1_green',
-      'go(region__s1_wood_path,region__s1_wood_edge)']) { await go(x); }
-    // The job taken as the board's keeper gives it (its own pin is the tally's); then followed, as the owner did.
-    c.commitWorld(c.world.apply([{ kind: 'assert', call: ModuleWriter.call('region__s1_taken', 'region__s1_job4') }]));
-    await go('follow:region__s1_job4_aim');
     const aims = () => [Undertakings.followed(c)?.id, Undertakings.held(c).map(o => o.id)];
     // Wherever something is due on the way, it is taken up between frames, as the page's host takes it.
     let taken = 0;
@@ -166,6 +161,14 @@ describe('World › One thread of gold to the help', () => {
       taken++;
       expect([s.transcript.steps.at(-1)!.command.startsWith('take-up:'), aims()]).toEqual([true, before]);
     };
+    // By the gate, where the roads leave from and what lies along them is taken up (29 December: DR-510, OR-13419).
+    for (const x of ['follow:origin__work', 'travel:region__s1_green', 'go(region__s1_shop_door,region__s1_shop)',
+      'go(region__s1_shop_door,region__s1_green)', 'go(region__s1_wood_path,region__s1_wood_edge)']) {
+      await go(x); await takeUp();
+    }
+    // The job taken as the board's keeper gives it (its own pin is the tally's); then followed, as the owner did.
+    c.commitWorld(c.world.apply([{ kind: 'assert', call: ModuleWriter.call('region__s1_taken', 'region__s1_job4') }]));
+    await go('follow:region__s1_job4_aim');
     await takeUp();
     // The ways gilded, every page of the menu at once (the glance's witnesses of the aim's gold).
     const ways = () => [...Attest.index(f.leaf.glance!)].filter(([id, w]) => /^(exit|travel):/.test(id)

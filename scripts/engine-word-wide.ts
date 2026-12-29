@@ -95,7 +95,7 @@ export class EngineWordWide {
     ['src/rules/band-noun.ts', /count\.test|last\.(?:replace|slice)/, 'agreement'],
     ['src/narrative/days.ts', /day-/, 'catalog-words'],
     ['src/narrative/journeys.ts', /go\\\(/, 'act-by-spelling'],
-    ['src/narrative/journeys.ts', /__march|sky\$|_green\$/, 'kind-by-name'],
+    ['src/narrative/journeys.ts', /__march|sky\$/, 'kind-by-name'],
     ['src/narrative/obituary.ts', /\^Day/, 'own-words-back'],
     ['src/narrative/rule-words.ts', /_put/, 'kind-by-name'],
     ['src/narrative/telling.ts', /mother\|father/, 'kind-by-name'],

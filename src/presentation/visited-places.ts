@@ -31,6 +31,11 @@ export class VisitedPlaces {
     }
     return this.areas(byId, place).some(id => entered.areas.has(id));
   }
+  // Whether a place is a town the company has stood anywhere in: come to by its gate, it is known before its heart has
+  // been walked to (OR-13419).
+  static town(campaign: CampaignView, id: string): boolean {
+    return EntityIndex.of(campaign.module.entities).byId.get(id)?.space?.kind === 'settlement' && this.within(campaign, id);
+  }
   // Directions become leads on the next move. A command's places are recorded after
   // it is committed, so consume only completed visits, never the command just added.
   static account(campaign: CampaignView, actor: string): {

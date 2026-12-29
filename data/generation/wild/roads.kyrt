@@ -7,7 +7,7 @@
 // The road itself, written for every road of a generated country: `places` its stretch of country {land} (named
 // {!country}) and its way {way} ({!called}), each {!seenland} and {!seenway} seen by its axis and ground
 // until its milestone is read, where its name names a town; `named` that milestone, the fact {fact} ({!runs}) that
-// leads to both towns {from} and {to}, over once both are visited; `ways` the passage out to it from {from} ({!out},
+// leads to both towns {from} and {to}, over once both are visited; `ways` the passage out to it from {leaves} ({!out},
 // taking {!outtime}) and on from it to {to} ({!onward}, a {kind}, taking {!ontime}), and its look ({!scene}); `form`
 // the lie of its land ({form}).
 --- places
@@ -20,8 +20,8 @@
   // Over once the company has been to both towns: the map names the road then, and the Notes need not (FH-25).
   Rule {fact}_over when been(party, {from}_green) and been(party, {to}_green) and not stale({fact}) { Assert stale({fact}). }
 --- ways
-  Passage road_{from}_{to} {!out} is road between {from}_green and {way} taking {!outtime}.
-  Passage road_{from}_{to}_on {!onward} is {kind} between {way} and {to}_green taking {!ontime}.
+  Passage road_{from}_{to} {!out} is road between {leaves} and {way} taking {!outtime}.
+  Passage road_{from}_{to}_on {!onward} is {kind} between {way} and {comes} taking {!ontime}.
   Observe {way}_scene at {way} when true {!scene}.
 --- form
   Initially Assert landform({land}, land_{form}).

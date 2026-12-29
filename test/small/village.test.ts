@@ -71,6 +71,20 @@ describe('the village a life begins in', () => {
       }
     }
   });
+  // The green had had roads, the open country and ways into the wild among its rows: eleven ways in one question, four
+  // presses to the road out (28 December, DR-510, OR-13419).
+  it('is left by its gate, past the trader: no way of its green goes out of the village', () => {
+    for (const seed of seeds) {
+      const { region, s, t, all } = written(seed), ways = all('^\\s*Passage (\\S+) .* between (\\w+) and (\\w+)\\b');
+      const from = (place: string) => ways.filter(w => w.slice(1).includes(place))
+        .map(([, a, b]) => a === place ? b! : a!).filter(far => !far.startsWith(`${t}_`));
+      expect([seed, from(`${t}_green`)]).toEqual([seed, []]);
+      expect([seed, from(ReferenceSettlement.gate(region, s)).length > 2]).toEqual([seed, true]);
+      // The country's town keeps its roads at its heart.
+      const town = Village.town(region)!, roads = ways.filter(([way]) => way!.startsWith('road_'));
+      expect([seed, roads.some(w => w.slice(1).includes(`${town.id}_green`))]).toEqual([seed, true]);
+    }
+  });
   it('has the way down under its church, which goes on into the deep', () => {
     for (const seed of seeds) {
       const { t, text } = written(seed);

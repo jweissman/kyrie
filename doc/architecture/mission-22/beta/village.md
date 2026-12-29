@@ -24,7 +24,7 @@ reader's. The lit row meeting it says only that the gold knows the way.
 | Place | Who | What for |
 |---|---|---|
 | The green, with its well | Whoever is about at that hour | The heart; every other place is one press from it |
-| The gate | The trader | Buys whatever was found, in one press; sells food, light, rope and plain arms |
+| The gate | The trader | The way out and the way home: the roads and the open country leave from it. Buys whatever was found, in one press; sells food, light, rope and plain arms |
 | The church | The priest | A pallet by the stove, a dressing, a blessing; the crypt's door is in its floor |
 | The healer's house | The healer | Remedies, and what has been heard |
 | The smithy | The smith | Arms and armour, and a mend |
