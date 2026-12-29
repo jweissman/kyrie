@@ -20,6 +20,14 @@ const asked = async (gold: number, more = '', horizon: string[] = []) => {
   await t.play('Talk to Fendrel');
   return t.perform('t__come');
 };
+// A company of four, as one is that has been joined (Membership.sized), asking whoever else would come.
+const crowded = async (gold: number) => {
+  const t = await Tiny.start(`${shop(gold).replace('of 1', 'of 4')}
+  Initially Assert companyFull(party).`, { horizon: ['conflict'],
+    party: ['Isot', 'Giles', 'Marian', 'Hamond'].map(name => ({ name, raceId: 'human', classId: 'warrior' })) });
+  await t.play('Talk to Fendrel');
+  return t.perform('t__come');
+};
 const told = (t: Tiny) => t.leaf.exchange!.lines.map(l => l.text).slice(1);
 const join = 'Ask Fendrel to join the company';
 
@@ -32,6 +40,14 @@ it('is told what they will come for where the purse is short of it, and is asked
 it('is told nothing of it where the coin is there, the asking standing in their talk', async () => {
   const t = await asked(30);
   expect([told(t), t.journey.offers(join)]).toEqual([[], true]);
+});
+// Orabel, at the way down, would come for 6 coin to a company that had 59 and was four already: her talk was over at
+// that, and no row or word said why she was not to be paid (careful-reader-v3-16, P121, 29 December).
+it('is told that one of a full company must stay behind first, and of the coin where that is short too', async () => {
+  const full = await crowded(59);
+  const said = 'Fendrel will come for 20 coin once one of your companions stays behind';
+  expect([told(full), full.journey.offers(join)]).toEqual([[`${said}.`], false]);
+  expect(told(await crowded(5))).toEqual([`${said}, and you have 5.`]);
 });
 // A dealer keeps coin in the house, and has it again by morning (belongings.kyr's purse). Come along, they keep none
 // apart from the company's: Cillian of Valestead hired out of his shop, the first night slept after had stopped the
