@@ -1143,6 +1143,17 @@ Feature: Aims and the gold thread
       way out of the place, never beside a danger, in the dark or with somebody down
     When: M22-beta, Game
 
+  @OR-13417 @P1 @defect
+  Scenario: A find led first puts another row off the page than the one the page's own line names
+    Wanted: At a haulage shaft's foot talirawe's warrior read "Your aim's way on is to the haulage way, at a risk", and a
+      lump of star-iron, put before the four, had taken that row off the page
+    Spec: test/small/finds-first.test.ts
+    In: what lies here for the taking
+    Test: puts another off the four than the row the page's own line names
+    Status: closed (28 Dec, gold-reds-1228): the find takes the place of the last row that the line does not name
+      (FindsFirst)
+    When: M22-beta, Game
+
   @OR-13071 @P1 @defect
   Scenario: What takes its time is done on the way back from a band that would fell the company, not beside it
     Wanted: s0's mage, Thea down at the stair's foot, was led in gold to bind her wounds beside the forgotten wraiths,

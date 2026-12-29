@@ -121,7 +121,7 @@ export class GlanceLeads {
     return { ...leads, acts: Laden.led(leads.acts, page.rows.led, page.reading.needs.sale, page) };
   }
   static finds(leads: Leads, page: GlancePage): Leads {
-    return { ...leads, acts: FindsFirst.led(leads.acts, page.rows.led, page) };
+    return { ...leads, acts: FindsFirst.led(leads.acts, page.rows.led, page, leads.continuance) };
   }
   static worded(leads: Leads, page: GlancePage): Leads {
     return { ...leads, acts: LedWords.with(page, leads.acts) };
