@@ -14,6 +14,8 @@ import { TalkWay } from '../../support/talk-way';
 // by one more where a provider esteems the deed; her steps are said as they come, and on the character's page (the
 // book's bonds). At six she can be asked along, says who keeps the fire, and joins by the inn's recruit, for nothing.
 // Trader 1 (Levan, an inventor) beside her: asked well how the store keeps, she takes a coin off every ware.
+// Re-homed 29 December (DR-510, OR-13406): a village's keepers keep the shrine's wants and the store's to themselves
+// until the company has been below, so it is met first, goes below, and is told of them when it comes back.
 const P = (x: string) => `region__s1_${x}`;
 describe('Character › A bond with the keeper', () => {
   it('walks the shrine-keeper of s0 from first meeting to companion, and Levan to a coin off', async () => {
@@ -49,16 +51,24 @@ describe('Character › A bond with the keeper', () => {
       .toEqual([true, true]);
     await to('green'); await to('shrine');
     // Met: a stranger, and nothing of the shrine's wants is offered yet, nor any companionship.
-    await act('^Talk to Samwise|^Samwise: ');
+    // Turned to, and not asked of the crypt: told what the company came for, a keeper does not ask it (OR-13470).
+    await say(`talk:${P('priest')}`);
     expect(labels().some(l => /missing bell|come with you|join the company/.test(l))).toBe(false);
     expect(s.bonds).toBeUndefined();
     await act('who would come along');
+    expect(labels().some(l => /missing bell/.test(l))).toBe(false);
+    // Below and back (the first level come into, the walk left out).
+    c.commitWorld(w().apply([{ kind: 'assert', call: ModuleWriter.call('been', 'party', P('ud_barrow_mouth')) }]));
+    await to('green'); await to('shrine');
     await act('the shrine.s missing bell');
     expect(told()).toMatch(/The bell went the night the last keeper did\. Ask Finnan who had it/);
     expect(standing('priest')).toBe(1);
     expect(s.bonds).toEqual([expect.stringMatching(/^Samwise, \w+, a provider at heart: acquainted$/)]);
     // She asks unasked, by her nature (a guardian's: have you eaten?).
     expect(told()).toMatch(/‘Have you eaten\?’ says Samwise/);
+    // Answered first: what is given her waits on her answer, the page's other two rows the questions not yet asked.
+    await act('^Tell Samwise how far you have come');
+    expect(standing('priest')).toBe(1);
     // A gift into the shrine's own purse: the coin goes from the company to hers, every piece of it.
     const coin = s.purse!.coin, hers = gold('priest');
     await act('^Give Samwise 5 coin for the shrine');
@@ -67,8 +77,6 @@ describe('Character › A bond with the keeper', () => {
     expect(standing('priest')).toBe(3);
     expect(told()).toMatch(/‘You need not knock, another time,’ says Samwise\./);
     expect(s.bonds).toEqual([expect.stringMatching(/^Samwise, \w+, a provider at heart: warm$/)]);
-    await act('^Tell Samwise how far you have come');
-    expect(standing('priest')).toBe(3);
     // Oil for the lamp, bought of Levan; Levan asked how the store keeps.
     await to('green'); await to('shop');
     await act('who would come along');

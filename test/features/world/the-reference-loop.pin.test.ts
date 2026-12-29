@@ -124,11 +124,13 @@ describe('World › The reference loop', () => {
     expect(coin()).toBe(purse - 3);
     // Trader 2: the woods asked about, and someone at the fire taken on.
     await to('green'); await to('taproom');
-    // The aim folded into his talk asks him at once (OR-8069); else his talk opened, the woods asked about.
+    // Asked what the company has come for, he asks at the same press what brings it up to the woods (OR-13434), and
+    // tells the way by what it answers. (Re-homed 29 December, DR-510: a village's healer had been asked of the woods
+    // first.)
     await talk(dealer);
-    const woods = s.scene.lines.join(' ');
-    if (!(await maybe('about the old woods'))) { expect(woods).toMatch(/Go up by the field path and stay on the ride/); }
-    else { expect(s.scene.lines.join(' ')).toMatch(/Go up by the field path and stay on the ride/); }
+    expect(s.scene.lines.join(' ')).toMatch(/What brings you up to the old woods\?/);
+    await act('^Say you are going up to the old stones');
+    expect(s.scene.lines.join(' ')).toMatch(/Then stay on the ride/);
     await act('^(Talk to .*come along|.*: whether .* would come along)'); await act('to join the company');
     expect(c.readout.partyIds.length).toBe(2);
     // The woods: woundwort on the ride, the stones in sight from it and the deer-path up to them, and the way down

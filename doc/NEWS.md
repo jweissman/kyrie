@@ -571,6 +571,11 @@ unchanged: would a player willingly make a fifth expedition?
 - **A won fight always comes to its page.** In the mill at the ford, a fight with Kell could be won and the page after
   it never come: the game asked by every way there is whether the end of an aim was your own doing (OR-13459).
 
+- **Whoever has something to ask you asks it, whatever you said to them first.** Asked about the crypt, Finnan told of two
+  carried in from there and never asked what brought you to the woods, nor about the herb you had brought him. He answers
+  now, and then asks; and where the gold led you to him for a question, it is on his page beside your answers (OR-13434,
+  OR-13435).
+
 ## Next to land
 
 - **The loop, for whoever looks about:** coming home on one page, the town's page with what you have begun first, and a

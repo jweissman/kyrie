@@ -105,6 +105,8 @@ describe('an aim across the hex', () => {
 // What a first town has heard of them (OR-8125; the owner, 9 December: "it seems like there's almost none"): asked for
 // news, its people tell of an adventure whose head stands in the world, as hearsay (AdventureHearsay), and a place so
 // heard of is on the map as heard of, its way known from the town; gone to, the adventure is taken up whole.
+// Re-homed 29 December (DR-510, OR-13406): a village's keepers have no news to give until the company has been below,
+// so it goes below first (its first level come into, the rest of the walk left out), and asks at the shrine.
 describe('an adventure heard of in the first town', () => {
   it('is told for the asking, stands on the map as heard of, gives no aim, and is come to by its track', async () => {
     const { journey } = await begun, s = journey.session, c = s.campaign, r = new Runner(s), town = 'region__s1';
@@ -113,16 +115,19 @@ describe('an adventure heard of in the first town', () => {
       if ('error' in said) { throw new Error(said.error); }
       return said;
     };
-    // Walked in by the green, whose ways it so knows: set down in Finnan's house, it had known of no door out of it.
-    for (const to of [`${town}_green`, `${town}_taproom`]) {
+    const asked = () => c.offered().filter(o => o.schema === 'ask' && o.bindings!.statement!.startsWith('hearsay__'));
+    expect(asked()).toEqual([]);
+    c.commitWorld(c.world.apply([{ kind: 'assert', call: ModuleWriter.call('been', c.playerActor!, `${town}_ud_barrow_mouth`) }]));
+    // Walked in by the green, whose ways it so knows: set down in the shrine, it had known of no door out of it.
+    for (const to of [`${town}_green`, `${town}_shrine`]) {
       const by = c.world.related('connects').find(j => j.args[1] === c.world.one('at', c.playerActor!) && j.args[2] === to)!;
       await act(`go(${by.args[0]},${to})`);
     }
     const known = () => new Set(c.world.related('knows', c.playerActor!).map(k => k.args[1]!));
     const was = known(), aims = Undertakings.held(c).map(o => o.id);
     await r.ask('{"look":true}'); await act('wait');
-    let said = await act(`talk:${town}_innkeeper`), page = 0;
-    const news = () => said.offer.primary.find(o => o.label === 'Ask Finnan for news');
+    let said = await act(`talk:${town}_priest`), page = 0;
+    const news = () => said.offer.primary.find(o => o.label === 'Ask Samwise for news');
     while (!news() && page < 4) { said = await act(`focus:page:${++page}`); }
     said = await act(news()!.id);
     const told = [...known()].filter(k => !was.has(k) && k.startsWith('hearsay__'));
@@ -149,12 +154,12 @@ describe('an adventure heard of in the first town', () => {
       .toBeGreaterThan(0);
   }, 60000);
   // Never as news of where the company has been (OR-10720): stood at either way in of one nobody has told it of yet
-  // (its gate on the land, here), that one is asked of nobody.
+  // (its gate on the land, here), that one is asked of nobody. (Levan's, at the store: Samwise has told his.)
   it('is told by nobody once the company has stood at a way in to it', async () => {
     const { journey } = await begun, s = journey.session, c = s.campaign, town = 'region__s1', me = c.playerActor!;
     const at = c.world.one('at', me)!, been = (to: string) => ModuleWriter.call('been', me, to);
     c.commitWorld(c.world.apply([{ kind: 'retract', call: ModuleWriter.call('at', me, at) },
-      { kind: 'assert', call: ModuleWriter.call('at', me, `${town}_taproom`) }]));
+      { kind: 'assert', call: ModuleWriter.call('at', me, `${town}_shop`) }]));
     c.refreshProjection();
     const asked = () => c.offered().filter(o => o.schema === 'ask').map(o => o.bindings!.statement!)
       .filter(f => f.startsWith('hearsay__'));

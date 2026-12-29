@@ -255,11 +255,13 @@ export class Affordances {
     // November: the innkeeper led fifteen times over, each time for another of the lands beyond). Family on the
     // company's own errand as kin, while there is anything new to say to them.
     // Among everything done about them, not only what is said (sitting up with the child stands beside the talk).
-    // While they wait on an answer to what they asked, nothing else is said to them: an answer that moves the aim on is
-    // its step, never a question the talk will not put until it is answered (the woodwright asking what brings the
-    // company up to the woods, the wanderer's gold had been on "Ask about the old woods", and every reply blue:
-    // talked to and left forty times; OR-2036's walk of every origin).
-    const answering = leaves.some(x => x.answer);
+    // While they wait on an answer to what they asked, an answer that moves the aim on is its step, and what else would
+    // is only where their talk has a row to spare for it beside the answers (TalkQuestion.answered): never a question
+    // the talk will not put until it is answered (the woodwright asking what brings the company up to the woods, the
+    // wanderer's gold had been on "Ask about the old woods", and every reply blue: talked to and left forty times;
+    // OR-2036's walk of every origin). With two answers it had led to Finnan to be asked about the crypt and, he asking
+    // first, was nowhere in his talk, though the row stood there (the second expedition, MarkTruth; 29 December).
+    const answering = leaves.filter(x => x.answer).length >= TalkFocus.rows;
     // Never a deed no one speaks, which their talk has no row for: it is led for itself (subject). "Hang the lamp in
     // the ring", gold, had opened the fisher's talk with only the leave in it, as long as it was followed (OR-12970).
     const moving = Attending.all(Attending.within(s)).filter(c => c.command && !c.disabled && r.advances?.has(c.command)

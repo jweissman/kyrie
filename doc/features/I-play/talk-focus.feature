@@ -489,3 +489,27 @@ Feature: Conversation held to its focus
     Status: closed (28 Dec, narratology-1228): services.kyr's after_kept and the acts plead_need, coin_down and
       press_for; the three are rows of the talk, the two words with their odds and "one try"
 
+  @OR-13434 @P1 @defect
+  Scenario: Whoever has a question for the company puts it, whichever word was said to them
+    Wanted: Finnan, asked about the crypt by the word of a life's origin, told of two carried in from there, and asked
+      nothing: not what brought the company up to the woods, nor, his herb brought back to him, whether it knew what it
+      had. A word begins speaking with whoever has a question only where the question's own module has it, and an
+      origin's is another | main's whole suite, 29 December (run 52499257491: the herb-wife's pin, the reference loop's)
+    Spec: test/small/who-comes-asks.test.ts
+    In: whoever comes with a question
+    Test: asks it as well when another installation has the word that is said to them
+    Status: closed (29 Dec, keepers-pins-1229): Comers.greeted, as the act is done. What the company asked is answered
+      first, and theirs told after it, at the one press (OR-10820)
+    When: M22-beta, Game
+
+  @OR-13435 @P1 @defect
+  Scenario: What the aim leads to somebody for is on their page beside the answers they wait on
+    Wanted: Finnan's row was gold for what the aim would have him asked, and turned to, he asked first: with three
+      answers to give him the page had one row more, who would come along had it, and the gold of his talk was
+      nowhere | main's whole suite, 29 December (run 52499257491: the second expedition's three pages, the town's lead)
+    Spec: test/small/question-asked-at-a-press.test.ts
+    In: a row of the four titled by a question
+    Test: keeps the aim's question on the page beside the answers to theirs
+    Status: closed (29 Dec, keepers-pins-1229): the aim's question is not let go while the page has a row to spare
+      (Affordances), and has that row before any other colour (TalkPages.promised)
+    When: M22-beta, Game

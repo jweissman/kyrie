@@ -184,6 +184,27 @@ describe('a row of the four titled by a question', () => {
     // And her question is hers: never a row of the company's, to be asked again.
     expect([...seen].filter(l => l.startsWith('Nell asks'))).toEqual([]);
   });
+  // The aim's gold led to her, and her talk had it nowhere: three answers of the company's to what she asks left the
+  // page one row more, which another question took (the second expedition, 29 December: Finnan, gold, and no act of his
+  // the gold's). It is on her page beside the answers, before any other colour.
+  it('keeps the aim\'s question on the page beside the answers to theirs', async () => {
+    const t = await Tiny.start(porch.replace('  Goal false.', `
+      Entity well: fact "The well is dry.". Entity road: fact "The road is out.". Relation gone(group).
+      ${['road', 'well'].map(x => `Topic nell_${x} with nell "Ask Nell about the ${x}" when not knows(actor, ${x}) once {
+        Says "'Out,' says Nell.". On discuss { Assert knows(actor, ${x}). } }`).join('')}
+      Topic nell_stones with nell "Say you are going up to the stones" answering nell_asks when true {
+        Says "'Then keep to the ride,' says Nell.". }
+      Objective water when not (knows(party, well) and knows(party, road)) "Find out about the well and the road.".
+      Goal gone(party).`), { horizon: [] });
+    await t.perform('follow:t__water');
+    const place = asked(t).question.place!, row = place.rows[0]!;
+    expect(place.depths?.[row.id]?.title).toBe('Ask Nell about the road');
+    await t.perform(row.command!);
+    const { rows, marks } = asked(t).question.talk!;
+    const gold = rows.slice(0, 4).filter(r => marks[r.id]?.some(l => l.witnesses.some(w => w.aspects.includes('undertaking'))));
+    expect(gold.map(r => r.label)).toEqual(['Ask about the well']);
+    expect([rows.slice(0, 4).filter(r => r.answer).length, t.glance.continuance?.kind]).toEqual([3, 'step']);
+  });
   // One who speaks as the company comes up has opened the talk (OR-10832): the innkeeper of Riverview said "Work?" and
   // told of the notice, and then "Yes?", without hurry. Come back to later, she greets it as anyone does.
   it('has no greeting of the tables after what she says first', async () => {

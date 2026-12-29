@@ -1,4 +1,4 @@
-import { ModuleWriter, PutQuestions, type World, KyrObservations } from 'kyr-lang';
+import { ModuleWriter, PutQuestions, type Operator, type World, KyrObservations } from 'kyr-lang';
 import { CampaignTick, type Happening, type TickHost } from './campaign-tick';
 
 // Whoever has a question for the company (PutQuestions) and is where it stands, and where that is.
@@ -34,6 +34,16 @@ export class Comers {
       break;
     }
     return now;
+  }
+  // Whatever is said to one with a question for the company begins speaking with them, whichever installation it is
+  // said in: the language's lowering greets them in the words of their question's own module alone
+  // (PutQuestions.speaking). Asked about the crypt by the word of a life's origin, Finnan had never asked what
+  // brought the company to the woods, nor of the herb it came back with (29 December; the whole suite's herb-wife;
+  // OR-13434).
+  static greeted(world: World, action: Operator, host: Pick<TickHost, 'module' | 'playerActor'>): World {
+    const who = action.speaker, player = host.playerActor;
+    return who && player && !this.holds(world, 'addressed', who, player)
+      && PutQuestions.by(host.module.rules ?? []).has(who) ? world.apply(PutQuestions.greeting(who, player)) : world;
   }
   // Whether they can and would speak to it: both awake, each aware of the other, and no quarrel between them.
   private static would(world: World, who: string, player: string): boolean {

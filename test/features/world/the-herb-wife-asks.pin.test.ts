@@ -61,8 +61,9 @@ describe('World › The herb-wife asks, and the shrine tests', () => {
     await to('green'); await to('taproom');
     // Greeted, the herb-wife asks; nothing was pressed to be asked.
     expect(rows(s).some(x => /asks what brings you/.test(x.label))).toBe(false);
-    // Asked who would come along, as every keeper of the village can be, and then of the woods.
-    await act(`^(Ask ${dealer} who|${dealer}: who) would come along`); await act(talk(dealer));
+    // Asked first of what the company has come for, or who would come along, as every keeper of the village can be: he
+    // answers, and puts his own at the same press, whoever's word it was (OR-13434; 29 December, DR-510).
+    await act(talk(dealer));
     expect(said()).toMatch(/What brings you up to the old woods\?/);
     // Asked from the place by her talk's row, then turned to (talk:, no time): her talk's question is offered.
     if (!TalkWay.talking(s)) { await say(`talk:${P('innkeeper')}`); }

@@ -168,7 +168,7 @@ export class TalkQuestion {
     // Where the aim's next step lies at the place, and nothing said here has it, the first page keeps a row for it.
     const steps = !context.answers && !!this.elsewhere(g, talk, replies)[0], lead = Number(!!on) + Number(steps);
     // Four rows, everything counted (doc/design/menu-items.md rule 2).
-    const { owed, first, room } = this.answered(focused.answers, 4 - lead);
+    const { owed, first, room } = this.answered(focused.answers, TalkFocus.rows - lead);
     const { sales, rest: services } = TalkFocus.parted(focused.services);
     // Trade leads only where there is something worth trading, or where what is had of them bears a colour (a
     // valuable they would buy: thread-1130); else what the company lacks and needs stands in its place, and the counter
