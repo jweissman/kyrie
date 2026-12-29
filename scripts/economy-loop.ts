@@ -49,8 +49,8 @@ export class EconomyLoop {
         => Promise<Trip>; standing: (s: PlaySession) => boolean };
       await QuantityExpeditions.run(0, { grammar: true }, seed);
       const s = this.session!, seen = new Map<string, Set<string>>();
-      if (rations !== undefined) { this.ration(s, rations); }
       for (let n = 1; n <= most && s.campaign.running && run.standing(s); n++) {
+        if (rations !== undefined) { this.ration(s, rations); }
         const trip = await run.trip(s, n, seen);
         trips.push(trip);
         const ledger = this.ledger.splice(0);
@@ -64,7 +64,8 @@ export class EconomyLoop {
   private static readonly commands = new WeakMap<PlaySession, PlaySession['command']>();
   private static ledger: Ledger[] = [];
   private static session?: PlaySession;
-  // A harness's reach into the life begun (as test/lantern's): the rations it sets out with.
+  // A harness's reach into the life begun (as test/lantern's): the rations it has as it sets about each expedition,
+  // before it buys any for it.
   private static ration(s: PlaySession, n: number) {
     const c = s.campaign as unknown as { world: World; commit(w: World): void };
     c.commit(c.world.apply([{ kind: 'set', call: ModuleWriter.call('quantity', 'party', 'rations'),

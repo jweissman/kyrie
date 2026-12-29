@@ -7,9 +7,10 @@ import { QuantityStaging } from '../scripts/quantity/staging';
 // expedition and its second, played twice by the quantity gate's careful player: once spending what the first brought
 // home on rations for the second, once not. The first expeditions are the same; the second differs by what was spent:
 // the provisioned company eats below and is never hungry there, the other goes hungry in the dark and fights weary.
-// Since 28 December (DR-510) the first goes down through the crypt under the village's church into the barrow, and the
-// hour is late enough by its last rooms that both come home hungry: what the second is held to is its hunger below,
-// once the store has been gone by. About two minutes: CI's suite and the night's.
+// Since 28 December (DR-510) the first goes down through the crypt under the village's church into the barrow, by the
+// page's gold, which leads it by the store for food once it has sold what lay in the crypt (OR-13283): it eats below
+// and is never hungry there. So what is left of that food is taken from both as the second is set about, and the second
+// is held to what was bought for it. About two minutes: CI's suite and the night's.
 // The ways gone hungry between the rooms below.
 const below = (ledger: Ledger[]): number => ledger.filter(l => l.hungry && /^go\(region__s1_ud_/.test(l.act)).length;
 const expeditions = async () => {
@@ -25,9 +26,9 @@ describe('an expedition changed by what the last earned and spent', () => {
     const [a, b] = [fed.returns, lean.returns];
     expect(a.length).toBe(2);
     expect(b.length).toBe(2);
-    // The first expedition the same: none eaten in it nor bought before it, the same coin home, the same hunger.
+    // The first expedition the same: the same coin home, and no hunger, of a ration bought with its first sale.
     expect([a[0]!.eaten, a[0]!.coin, a[0]!.hungry]).toEqual([b[0]!.eaten, b[0]!.coin, b[0]!.hungry]);
-    expect([a[0]!.rooms > 0, a[0]!.coin > 0, a[0]!.eaten === 0]).toEqual([true, true, true]);
+    expect([a[0]!.rooms > 0, a[0]!.coin > 0, a[0]!.eaten > 0, fed.hungry[0]]).toEqual([true, true, true, 0]);
     // The second: rations bought with the first's coin, eaten below, never hungry there; or none bought beforehand,
     // and hungry until one is had. What each eats in the whole of a trip may be the same: one ration each on 27
     // December, the one before the hunger and the other after seventeen acts of it.
