@@ -488,8 +488,22 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
     In: the ways of a place of more rows than two pages hold
     Test: are never the row the page leads with, which keeps its place
     Status: closed (29 December, gate-way-1228): what the page leads with first is one of those that give their place to
-      nothing (FourSeats.gathered)
+      nothing (Gathering.stays)
     When: M22-beta, Game
+
+  @OR-13445 @P1 @defect
+  Scenario: What a page leads with first is on its first page as itself, whatever the rest is gathered behind
+    Wanted: A thief home at the Merry Lantern was led first to the chandler who would buy the jeweled box, and had that
+      row behind More ways…; the notice they were led to read was behind More to do here…; six pages of fifty-three had
+      so hidden their first row, and one or two of most lives | the loop walked on the branch loop-join-1 (bakoru's
+      thief, kite's cleric, nuvabefu's thief, pufopude's mage)
+    Spec: test/small/place-rows-gathered.test.ts
+    In: what a page leads with first
+    Test: is on the first page of the place as itself, whatever its other rows are gathered behind
+    Status: closed (29 December, loop-join-1): the first of what the engine leads with gives its place to no row that
+      gathers others, neither the ways nor what there is to do here nor acts alike (Gathering.stays); OR-13431 had held
+      it for the ways alone
+    When: M22-beta, World
 
   @OR-13260 @P2 @requirement
   Scenario: The big town's pages are two at most as the village's are
