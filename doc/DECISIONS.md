@@ -3731,6 +3731,33 @@ Trade-off: a company across the title is more to paint before the first press, w
 Source: asks/2026-12-28-the-company-on-the-title.md. Adds to: DR-379, DR-487. Tries against: DR-484. Capability:
 IV-experience/paintings.feature, IV-experience/title.feature. Rows: OR-13381, OR-13382, OR-13383.
 
+### DR-538 · Prestige classes are many, early, taken level by level, and two make a third; the first is a dancer · 2026-12-28 · active
+
+The owner: "it would be neat to make a combat approach/martial tradition for Dancing ... I guess a prestige class for the
+Bard", and of prestige classes "there should be lots of them, you should be able to branch into them early. More important
+they should 'recombine' ie if you get 5 levels of two prestige classes there should be a decent chance they unlock a new
+one". The lead's calls, each of which can be taken back:
+
+- **A level is taken in a class.** From the third level a life may put the level it gains into a prestige class it has
+  found somebody to teach it. Each of a class's levels gives something, so that one taken is not the whole of it.
+- **They are found in the big town,** and out in the world, from people who practise them. The village teaches the plain
+  callings (DR-510): this is a reason to take the road.
+- **Two make a third by what they do.** Each class is read by what its gifts do (steps, song, shadow, beasts, salvage and
+  the like: DR-009, never declared). A third class stands on two such kinds and not on two names. With ten kinds there
+  are forty-five pairs; fifteen classes written over them would answer about four in five pairs of classes, where each
+  has two kinds. By names, twenty classes would want a hundred and ninety pairs looked at.
+- **What a crossing needs is seen before it is chosen,** as a class not yet open with the two kinds it wants, so that a
+  life can aim at one.
+- **How many levels of each is tried at three and at five.** A life that branches at its third level has five of each at
+  its twelfth, and three of each at its eighth. The owner's number is five; few lives have come so far.
+- **The dancer fights by figures.** Each act in a fight is a step. A step unlike the last goes on with the figure, the
+  same step twice breaks it, and three together finish it, to an effect of the three. The choice is what to do next
+  given what was just done, which no other calling is asked.
+- **After the loop.** Nothing here is beta's (DR-508). The dancer alone is tried first, as a Friday's slice, once the
+  village has landed.
+
+Source: asks/2026-12-28-dancing-and-prestige.md. Capability: I-play/callings.feature. Rows: OR-13401 to OR-13403.
+
 ## Done
 
 Met and closed; kept as one line each for the record.
