@@ -63,7 +63,7 @@ export interface Row {
   chart?: string;
 }
 type Offered = Pick<Glance, 'acts' | 'lenses' | 'offer' | 'likenesses' | 'sensed' | 'following' | 'lead'>
-  & Partial<Pick<Glance, 'compass'>>;
+  & Partial<Pick<Glance, 'compass' | 'back'>>;
 interface Read { tree: Map<string, Choice>; parents?: Map<string, string>; acts: Map<string, Promoted>; glance: Offered;
   // The scene's choices by the command each does: a row offered by its command finds there its words under its holder.
   commands?: Map<string, Choice>;
@@ -178,8 +178,10 @@ export class Doable {
     // Engaged, only what answers the threat (OR-163: Engaged).
     // What leaves (taking leave, going out) last, within whatever holds it (Leaving: the owner's playtest, 25 Nov).
     const ways = Leaving.ways(screen), keptLead = Leaving.keptLead(glance);
-    const rows = this.leaving(Engaged.rows(DoableJourneys.mapped([...offered, ...journeys], screen, out), screen),
-      ways, keptLead);
+    const engaged = Engaged.rows(DoableJourneys.mapped([...offered, ...journeys], screen, out), screen);
+    const back = Engaged.flight(screen, glance.back);
+    const rows = this.leaving(!back ? engaged : [...engaged, { ...this.row(back.id, back.label,
+      { ...at, command: back.command }), leaves: true as const }], ways, keptLead);
     const read = { rows, at, lensOf };
     const by = this.kept.get(glance) ?? new WeakMap<Screen, Kept>();
     by.set(screen, read);

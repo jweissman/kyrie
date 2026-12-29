@@ -4,16 +4,18 @@ import type { Row } from './doable';
 import type { CampaignView } from '../campaign-view';
 import type { Danger } from './danger-sense';
 import { CompanySenses } from './company-senses';
+import { Typography } from './typography';
 
 // An engagement, as the engine's state (OR-163; the owner, 17 November and 20 November late: with a live threat the
 // company may only respond to it, not carry on as before). The threat is whoever is warning the company off where it
 // stands, until they come on (Screen.warned: Patience, data/rules/inhabitants.kyr's warned). While it stands the
 // frame offers only the responses to it: what is done to the threat itself (an attack, a spell, a price paid, a
 // word), an act on the place (on a thing here, a way's hazard, a light: what fears flame is driven off by it), flight
-// (a way out of the place, within its hex), and standing one's ground (the short wait, which lets the threat come
-// on). No other wait, no search, no camp, no aim taken up, no talk with anyone else, no journey beyond the hex, and no
-// world map: the company resolves what is in front of it. Read into the Screen itself (ScreenModel), so that the scene,
-// the glance, Doable and every client built on them offer the same few and none can offer more.
+// (a way out of the place, within its hex, or in open country back by the way it came), and standing one's ground (the
+// short wait, which lets the threat come on). No other wait, no search, no camp, no aim taken up, no talk with anyone
+// else, no other journey beyond the hex, and no world map: the company resolves what is in front of it. Read into the
+// Screen itself (ScreenModel), so that the scene, the glance, Doable and every client built on them offer the same few
+// and none can offer more.
 // The same narrowing holds for an engagement that is not a threat (OR-173: a hand of cards, a riddle, a performance;
 // Screen.engaged, see Engagement): only its own moves, what is done on the place, and the ways out, which are its
 // withdrawal; but no wait (nothing is coming on) and no light taken up. A threat comes first: one warning the company
@@ -74,6 +76,16 @@ export class Engaged {
     // Whose fight it is goes with it: another's coming here is another's forecast, not this one's changed (OR-11681).
     const { danger, text, mortal, cause, band } = gravest;
     return { reckoned: { danger, text, band, ...mortal ? { mortal: true } : {}, ...cause ? { cause } : {} } };
+  }
+  // The way back of a company warned off in open country, by the way it came (back: Glance.back), as a journey of one
+  // leg. Every way out of there goes into another hex and so is the map's, which is put away: told by two footpads on a
+  // road to turn about, one alone had been given no row to do it by (OR-12097).
+  static flight(screen: Pick<Screen, 'warned' | 'exits'>, back?: string):
+    { id: string; label: string; command: string } | undefined {
+    const exit = back && this.threat(screen)
+      ? screen.exits.find(e => e.id === back && e.crosses && !e.blocked) : undefined;
+    return exit && { id: exit.id, label: `Back to ${Typography.plain(exit.destination.name)}`,
+      command: `travel:${exit.destination.id}` };
   }
   // Doable's rows as the frame is engaged: only those doing what the frame holds (the glance's offer is read from the
   // campaign, not the frame, and had kept its waits and its search), the short wait worded as standing; never a
