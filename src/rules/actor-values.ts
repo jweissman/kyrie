@@ -28,15 +28,11 @@ export class ActorValues {
   static graded(score: number): number { return Math.min(6, Math.max(1, Math.floor((score - 10) / 2) + 2)); }
   static hitDice(actor: Fighter): number { return CharacterFacts.given.hitDice(actor); }
   static body(base: Record<Attribute, number>, conditions: readonly { id: string }[]) {
-    for (const s of conditions) {
-      const breed = Conditions.of(s.id)?.form?.breed;
-      if (breed) {
-        const { strength, dexterity, constitution } = Bestiary.variations[breed]!.scores!;
-        return { strength, dexterity, constitution, intelligence: base.intelligence, wisdom: base.wisdom,
-          charisma: base.charisma };
-      }
-    }
-    return base;
+    const breed = Conditions.breed(conditions);
+    if (!breed) { return base; }
+    const { strength, dexterity, constitution } = Bestiary.variations[breed]!.scores!;
+    return { strength, dexterity, constitution, intelligence: base.intelligence, wisdom: base.wisdom,
+      charisma: base.charisma };
   }
   static scores(fighter: Fighter, m: Partial<Record<Attribute, number>> = {}): Record<Attribute, number> {
     const out = {} as Record<Attribute, number>, body = this.body(fighter, fighter.statuses);

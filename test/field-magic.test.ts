@@ -171,6 +171,25 @@ it('keeps Darkvision through a reload and removes it after six watches per level
 });
 
 describe('magic on a particular weapon', () => {
+  it('keeps the same enchanted blade through eagle form, a reload and expiry', () => {
+    const s = armed('greater_magic_weapon'), lease = s.acquire(['mage']);
+    try {
+      lease.creatures[0]!.state.learnedAbilities.push('polymorph');
+      lease.commit(lease.creatures);
+    } finally { lease.release(); }
+    enchant(s, 'greater_magic_weapon');
+    const before = wield(s).weapon;
+    enchant(s, 'polymorph__eagle');
+    const restored = new CreatureStore(s.catalog, JSON.parse(JSON.stringify(s.snapshot)));
+    const hero = restored.get('hero'), f = CombatProjection.fighter(restored.catalog, hero, 'fighters');
+    expect(f.equipment.routine?.map(w => w.id)).toEqual(['talons', 'talons', 'bite']);
+    expect(wield(restored).weapon.enhancement).toBeUndefined();
+    expect(CreatureFacts.helps(lookup('magic_weapon'), hero, s.catalog)).toBe(false);
+    FieldUse.advance(restored, 1, []);
+    FieldUse.advance(restored, 2, []);
+    expect(wield(restored).weapon).toEqual(before);
+    expect(restored.get('hero').state.conditions.find(c => c.source === 'a')?.remaining).toBe(100);
+  });
   it('offers an armed companion in the field and spends the slot on the blade', async () => {
     const t = await road();
     await prepare(t, 'greater_magic_weapon');

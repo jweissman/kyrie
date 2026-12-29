@@ -1,3 +1,4 @@
+import { FormAttacks } from './form-attacks';
 import { CreatureVariants } from './creature-variants';
 import type { ItemCatalog } from './item-catalog';
 import { PartyCapabilities } from './rules/party-capabilities';
@@ -86,6 +87,7 @@ export class CombatProjection {
     const fighter = CombatProjection.made(catalog, creature, team),
       drained = LevelDrain.levels(creature.state.conditions);
     if (drained) { LevelDrain.lower(fighter, drained); }
+    if (fighter.statuses.length) { FormAttacks.refresh(fighter, catalog); }
     return fighter;
   }
   private static made(catalog: ItemCatalog, creature: Creature, team: Team): Fighter {

@@ -21,6 +21,7 @@ export class WeaponMagic {
     return { ...context, source: { id, kind: 'item' } };
   }
   static useful(c: Creature, catalog: ItemCatalog, id: string): boolean {
+    if (Conditions.breed(c.state.conditions)) { return false; }
     const held = c.state.inventory?.find(i => i.equipped && catalog.get(i.definition).weapon);
     if (!held) { return false; }
     const weapon = { ...catalog.weapon(held.definition, undefined, held.material), instance: held.id };

@@ -19,6 +19,12 @@ export class Conditions {
   static of(id: string): Condition | undefined { return this.installed().condition(id); }
   static exact(id: string): Condition | undefined { return this.installed().exact(id); }
   static resolve(id: string): string { return this.installed().resolve?.(id) ?? id; }
+  static breed(held: readonly { id: string }[]) {
+    for (const s of held) {
+      const breed = this.of(s.id)?.form?.breed;
+      if (breed) { return breed; }
+    }
+  }
   static skips(id: string): boolean {
     const condition = this.of(id);
     if (!condition || condition.unsupported) { throw new Error(`Unknown status ${id}`); }

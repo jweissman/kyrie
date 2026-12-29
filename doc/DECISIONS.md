@@ -4192,6 +4192,18 @@ mythological background."
 Source: asks/2026-12-29-no-dead-cat.md. Adds to: DR-017, DR-227, DR-525. Capability: I-play/fights.feature. Rows:
 OR-13612, OR-13613, OR-13614.
 
+### DR-591 · A talk's rows are with the person it is with · 2026-12-29 · active
+
+"It feels like I can select an option and suddenly I'm talking to someone else." The lead's call, which can be taken back:
+
+- **No row of a talk opens a talk with somebody else,** nor does an act of theirs, whether the aim leads to them or not.
+  They are met on the place's own page, one press of the × away, where the aim's gold is on them.
+- **The way on from a talk stays** where it is a thing to do or a way to go (OR-13285): it is plainly not said to anybody.
+- **No heading stands over the rows of a talk.** What is said above them tells whether a question was put.
+
+Source: asks/2026-12-29-your-answer.md. Adds to: DR-332, DR-008. Capability: I-play/talk-focus.feature. Rows: OR-13617,
+OR-13618, OR-13620.
+
 ### DR-590 · Every adventure in the first hex; the capital outside it, and nothing before the map needs it · 2026-12-29 · active
 
 "Are all the adventures in the first hex? I feel like we've been waffling about this ... some quest lines need the
@@ -4234,17 +4246,10 @@ Source: asks/2026-12-28-metamorphosis.md.
 Keep the printed sheet faithful to play. Investigate omissions and disagreements in the engine as well as on paper.
 Source: asks/2026-12-28-character-pdf.md.
 
-### DR-591 · A talk's rows are with the person it is with · 2026-12-29 · active
+### DR-544 · Continue the shared SRD work · 2026-12-28 · active
 
-"It feels like I can select an option and suddenly I'm talking to someone else." The lead's call, which can be taken back:
-
-- **No row of a talk opens a talk with somebody else,** nor does an act of theirs, whether the aim leads to them or not.
-  They are met on the place's own page, one press of the × away, where the aim's gold is on them.
-- **The way on from a talk stays** where it is a thing to do or a way to go (OR-13285): it is plainly not said to anybody.
-- **No heading stands over the rows of a talk.** What is said above them tells whether a question was put.
-
-Source: asks/2026-12-29-your-answer.md. Adds to: DR-332, DR-008. Capability: I-play/talk-focus.feature. Rows: OR-13617,
-OR-13618, OR-13620.
+Keep closing gaps across the rules and their uses in play. Adds to DR-540.
+Source: asks/2026-12-28-srd-forward.md.
 
 ### DR-592 · A virtue is what it inclines its bearer to, what it does as a fight begins, and an act of its own; two borne together are written as one is · 2026-12-29 · active
 

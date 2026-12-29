@@ -2476,7 +2476,7 @@
       "effects": [{"kind": "apply", "status": "polymorphed", "target": "ally", "targetHitDice": {"min": 3}, "duration": {"kind": "deem", "expression": "10 * #castingLevel"}, "targetTrait": "living"}],
       "cost": 1,
       "spell": {"tradition": "arcane", "level": 4, "school": "transmutation"},
-      "source": {"orsino": "arcaneSpell:polymorph", "fidelity": "adapted", "srd35": "spell:polymorph", "conversion": "srd35-westernesse-v1", "notes": "Uses the SRD willing target and duration. Bear, spider, wolf and eagle forms supply physical scores and require the corresponding Hit Dice. Hide and field skills are adaptations. Natural attacks are pending. Hit points and equipment stay with the subject. Heteraeos retains the hostile transformation."}
+      "source": {"orsino": "arcaneSpell:polymorph", "fidelity": "adapted", "srd35": "spell:polymorph", "conversion": "srd35-westernesse-v1", "notes": "Uses the SRD willing target and duration. Bear, spider, wolf and eagle forms supply physical scores and require the corresponding Hit Dice. Hide and field skills are adaptations. The subject keeps its training and hit points. Natural attacks replace the wielded weapon. Armour and worn passives remain. Heteraeos retains the hostile transformation."}
     },
     "prismatic_spray": {
       "name": "Prismatic Spray",

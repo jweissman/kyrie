@@ -40,6 +40,7 @@ export interface Fighter {
   charges?: Record<string, number>;
   // The wielded (or natural) weapon, worn armour's ac, and equipped items' modifiers and hooks.
   equipment: Equipment;
+  stowed?: Equipment;
   // Training and equipment at muster. A condition grants its skills only while held.
   skills?: string[];
   statuses: ConditionInstance[];

@@ -40,7 +40,7 @@ export class PlaySheets {
     const here = campaign.playerActor && world.one('at', campaign.playerActor);
     const unlit = !!here && world.relates('unlit') && world.test(ModuleWriter.call('unlit', here));
     const { sheet } = CharacterSheets.of(campaign, c, { ref, unlit });
-    const slots = new Map(sheet.worn.flatMap(w => w.item ? [[w.item.id, w.cell.replaceAll('_', ' ')] as const] : []));
+    const slots = new Map(sheet.worn.flatMap(w => w.item ? [[w.item.id, w] as const] : []));
     const next = Advancement.threshold(c.base.level + 1);
     const identity = [Content.race(catalog, c.raceId)?.name ?? c.raceId,
       c.classId && (Callings.of(c.classId)?.name ?? c.classId), sheet.specialty?.name,
@@ -60,7 +60,8 @@ export class PlaySheets {
         ...Number.isFinite(next) ? { next } : {} },
       inventory: (c.state.inventory ?? []).map(i => {
         const item = catalog.get(i.definition), charges = i.charges ?? item.charges;
-        return { name: item.name, equipped: !!i.equipped, slot: slots.get(i.id),
+        const cell = slots.get(i.id), slot = cell?.cell.replaceAll('_', ' ');
+        return { name: item.name, equipped: !!i.equipped, slot, ...cell?.item?.stowed ? { stowed: true } : {},
           ...charges !== undefined ? { charges } : {}, ...i.material ? { material: i.material } : {} };
       }), traits, advances, conditions: this.conditions(c), sheet };
   }
@@ -119,7 +120,7 @@ export class PlaySheets {
     const { sheet: s, inventory } = data;
     const empty = s.worn.filter(w => !w.item && !w.flame).map(w => w.cell.replaceAll('_', ' '));
     return this.rows('Equipment', [esc(s.burden.said), ...inventory.map(i => this.entry(i.name, undefined,
-      [i.slot ?? (i.equipped ? 'equipped' : 'packed'), i.material,
+      [i.stowed ? 'stowed during transformation' : i.slot ?? (i.equipped ? 'equipped' : 'packed'), i.material,
         i.charges === undefined ? undefined : `${i.charges} charges`])),
     ...s.worn.flatMap(w => w.flame ? [esc(w.flame.said)] : []),
     ...empty.length ? [this.entry('Free slots', empty.join(', '))] : []], true);

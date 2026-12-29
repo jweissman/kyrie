@@ -1,3 +1,4 @@
+import { Conditions } from '../ports/conditions';
 import { ItemCatalog } from '../item-catalog';
 import type { Creature } from '../creature';
 import { Burden } from '../rules/burden';
@@ -11,7 +12,7 @@ export interface WornSlot {
   // The catalog's slot, and the cell it is drawn in: a slot that holds two (the rings) is two cells, ring and ring-2.
   slot: string; cell: string;
   // What is worn in it, where anything is: the thing itself, by its id in the pack, its name and its kind.
-  item?: { id: string; name: string; kind: string };
+  item?: { id: string; name: string; kind: string; stowed?: true };
   // The light cell's flame, where one is borne (a torch lit is spent from the pack, a lantern's oil burns in it): what
   // burns, whether it is lit (somewhere unlit) or put out and carried (in daylight, where a flame is not wanted and
   // does not burn down: FieldUse), what is left of it, and all of that said in words (OR-8008: "Torchlit · 30 min
@@ -27,14 +28,15 @@ export class WornSlots {
   // Every slot of the body plan, each with the thing worn in it: a slot that holds two takes them in the order worn.
   static of(catalog: ItemCatalog, c: Creature): WornSlot[] {
     const worn = (c.state.inventory ?? []).filter(i => i.equipped), taken = new Set<string>();
-    const seen = new Map<string, number>();
+    const seen = new Map<string, number>(), changed = Conditions.breed(c.state.conditions);
     return ItemCatalog.bodyPlan.map(slot => {
       const n = (seen.get(slot) ?? 0) + 1;
       const i = worn.find(x => !taken.has(x.id) && catalog.find(x.definition)?.slot === slot);
       seen.set(slot, n);
       if (i) { taken.add(i.id); }
       return { slot, cell: n > 1 ? `${slot}-${n}` : slot,
-        ...i ? { item: { id: i.id, name: catalog.get(i.definition).name, kind: i.definition } } : {} };
+        ...i ? { item: { id: i.id, name: catalog.get(i.definition).name, kind: i.definition,
+          ...changed && catalog.get(i.definition).weapon ? { stowed: true as const } : {} } } : {} };
     });
   }
   // The light cell with the flame they bear, where they bear one: lit where the place is unlit, else put out and

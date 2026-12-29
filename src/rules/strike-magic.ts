@@ -24,6 +24,8 @@ export class StrikeMagic {
 
   static combatant(fighter: Fighter): Combatant {
     const engine = Effecting.given, scores = engine.scores(fighter), fixedToHit = FixedStatBlock.toHit(fighter, scores);
+    const weapon = WeaponMagic.profile(fighter, fighter.equipment?.weapon ?? RuleConstants.combat.fist);
+    const strength = weapon.secondary ? Fighting.statMod(scores.strength) : 0;
     let shieldedFromMe: string[] | undefined;
     for (const s of fighter.statuses) {
       if (s.by && Conditions.of(s.id)?.interposes) { (shieldedFromMe ??= []).push(s.by); }
@@ -31,7 +33,7 @@ export class StrikeMagic {
     return { id: fighter.id, shieldedFromMe, level: fighter.level,
       strength: scores.strength, dexterity: scores.dexterity,
       armorAc: fighter.equipment?.armorAc ?? 0, hide: fighter.equipment?.hide ?? 0,
-      weapon: WeaponMagic.profile(fighter, fighter.equipment?.weapon ?? RuleConstants.combat.fist),
+      weapon: weapon.secondary ? { ...weapon, damageBonus: Math.min(strength, Math.floor(strength / 2)) } : weapon,
       modifiers: engine.modifiers(fighter), ...fixedToHit !== undefined ? { fixedToHit } : {} };
   }
   // Only a landed melee blow answers the shield. Heat is damage, so two shields cannot set each other off.
