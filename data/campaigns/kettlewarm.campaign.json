@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "name": "The Wake at Kettlewarm",
+  "pitch": {
+    "heading": "The Wake at Kettlewarm",
+    "text": "A dragon has died across the head of Kettlewarm's dale, and the village keeps her wake in twenty-minute shifts. The Hall of Gaunt's buyer sits among the mourners; her crew cuts at the third dusk. She is not dead, and she has been listening."
+  },
+  "modules": [
+    {
+      "id": "kettlewarm",
+      "bundle": "../adventures/kettlewarm/module.json"
+    }
+  ],
+  "party": [
+    {
+      "name": "Tester",
+      "raceId": "elf",
+      "classId": "ranger",
+      "backgroundId": "hunter"
+    }
+  ]
+}

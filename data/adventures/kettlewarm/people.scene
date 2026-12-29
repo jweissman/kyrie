@@ -1,0 +1,219 @@
+---
+id: kettlewarm
+title: The Wake at Kettlewarm
+---
+// ── Hettie Thurrow, who did the sum ─────────────────────────────────────────────────────────────────────────────
+PERSON hettie: Hettie Thurrow, at square
+Role "the Reeve of Kettlewarm". Ancestry human. Calling commoner. Level 3. Peaceable. Manner stoic. Pronouns she. Likeness "official".
+*A woman in a wool coat sits on an upturned bucket at the foot of the rib stair with a tin cup of tea. It is the Reeve's shift, and she is keeping it exactly.*
+HETTIE. You came down the fell road in this. Sit. Not there, that's the mourners' side.
+Greets again "'Still here,' says Hettie. 'So is she.' She does not say which of them she means." when not knows(party, heartbeat).
+Greets again "Hettie looks at you a long time. 'You've been up there longer than a shift,' she says." when knows(party, heartbeat) and not reeveKnows(party).
+Greets again "Hettie has her hand flat on the stone of the square, as if it might say something." when reeveKnows(party) and not pact(party).
+Greets again "'Good morning,' says Hettie, and means it to be said up the stair as well." when pact(party).
+AGAIN:
+*Hettie turns the cup in her hands. The tea is cold. She drinks it anyway.*
+---
+SCENE hettie-talk with hettie
+> [id h_why] [once] Ask why a buyer from Gaunt is sitting the wake
+HETTIE. Because I sent for her. Don't look like that. I sent for her the second night, when I had worked it out.
+*She puts down the cup.*
+HETTIE. The Apothecaries' Hall of Gaunt pays three thousand crowns for a dragon. They have a crew. Quail is the buyer, and she has the manners to sit the wake first. The crew come on the third morning and cut at dusk, when the wake is done.
+HETTIE. Nobody has said it to my face yet. I'd take it as a kindness if you did, once.
+(learn contract)
+> [id h_sum] [once] [if you know contract] Ask her to say the sum
+HETTIE. A dragon of her size is warm for nine days. Then the Rows go. Then the cellars. Then the dale is a dale, and it is the second week of November.
+*She holds up four fingers, and then one, and then another one.*
+HETTIE. Four hundred and eleven people. One winter. Three thousand crowns is a cart and a roof for each of them in Gaunt, with a bit over. I did it twice. I did it with the Hall's numbers, and with mine. I'd like very much to have done it wrong.
+(learn cooling)
+> [id h_rota] [once] Ask why everyone keeps to twenty minutes at the Ribs
+HETTIE. It's the custom. A household a shift, so no house goes cold at its own hearth while it sits. It's a wake in a warm country. We take turns being the ones left out.
+*She shrugs, an old woman's shrug, mostly in the elbows.*
+HETTIE. And it's long enough. Nobody I know has wanted longer.
+(learn rota)
+> [id h_remember] [once] Ask Hettie what she remembers of the Brazier
+HETTIE. I was born in the Ribs, did you know that? My mother's time came on us at the Moot and there wasn't a bed in the dale warm enough. She sent for the old knight to carry her. Wystan. He carried her up the steps and put her down against the scales, and the scales were hot as a griddle. And I was born.
+*She does not look up the stair.*
+HETTIE. Every night of my childhood she turned over in her sleep. All the way over, a house-length of her, so the warm side lay toward the school. Folks called it the weather. It was nothing of the kind. She was making sure.
+(learn t_hettie)
+> [id h_tell] [once] [if you know heartbeat] Tell Hettie that you have sat an hour at the Ribs, and what you heard
+*She hears you out. Then she stands, quite stiffly, and says 'Show me,' and takes her coat.*
+*You sit on the cold stone under the ribs, the two of you, with the great warm wall of her beside you. It is not quite an hour. It is long enough.*
+*Hettie does not say anything when it comes. She puts her hand over her mouth, and keeps it there until the hour is done.*
+(an hour) (reeveKnows)
+> [id h_hearth] [once] [if reeveKnows] [if you know flue_plan] Tell Hettie what Marjory Hartle says the Rows could do
+HETTIE. A kiln. Their own. Charcoal for a winter, a flue the length of the glass.
+*She says it like a sum she has been trying not to see.*
+HETTIE. And every house in the dale to put in a share, so that nobody is warmed by her except because she wants it. I cannot sell that to four hundred people. I cannot.
+*A long moment. Then she stands, climbs onto the bucket, and bellows across the square at somebody's window.*
+HETTIE. Tamsin! Fetch the Moot book! We are going to be taxed!
+*By nightfall the dale has sworn it, house by house, at the Reeve's table. They put their names in the margin and the Rows' glass is already steaming at the other end, with a different fire.*
+(Assert pact(party).)
+---
+// ── Sir Wystan Ullage, who has slain her forty-one times ──────────────────────────────────────────────────────
+PERSON wystan: Wystan Ullage, at bakery
+Role "a baker, once a knight". Ancestry human. Calling warrior. Level 5. Peaceable. Manner proud. Pronouns he. Likeness "knight".
+*A very old man with flour to the elbows stands at the long table with a ball of dough in each hand. A sword hangs on the wall behind the oven, between a bread-peel and a calendar.*
+WYSTAN. I am not serving. If you want bread, there is bread on the rack, and you will take the one I did not burn.
+Greets again "'It's you,' says Wystan. 'Mind the oven door. I have been told I am slow in my grief.'" when not knows(party, heartbeat).
+Greets again "Wystan puts the dough down and stands very straight, as if somebody had come in with a list." when knows(party, heartbeat) and not wystanTold(party).
+Greets again "'Dill's let me have the shop,' says Wystan, over a tray. 'She's eight. She is better at it.'" when wystanTold(party) and not wystanArmed(party).
+AGAIN:
+*Wystan beats the dough flat, folds it and beats it flat.*
+---
+SCENE wystan-talk with wystan
+> [id w_slay] [once] Ask Wystan about the Slaying
+WYSTAN. Forty-one midsummers. The pipes, the tourney-field, my armour, which was my father's, which I let out every third year. She comes down off the hill, and I ride at her, and she falls. The children scream. The Rì's assessors have never once come up that road in forty-one years, and I think the Slaying has something to do with that.
+*He holds up a hand, and the knuckles are white with flour.*
+WYSTAN. She was a very good beast. Some folk take a pageant as a lie. It is a courtesy, with a horse in it.
+> [id w_bread] [once] Ask what the bread is for
+WYSTAN. The mourners. We lay a loaf at her foot each shift. I have baked, I should say, four hundred of them.
+*He looks at the rack.*
+WYSTAN. She never ate bread. She said she liked the smell of a thing that has been in the fire and come to no harm.
+> [id w_tell] [once] [if you know heartbeat] Tell Wystan you sat an hour at the Ribs
+*He puts the dough down, very gently, as one lays a sleeping thing in a cradle.*
+WYSTAN. Then you have heard her. It is a thing I have kept to myself for five nights, and I would like, if you do not mind, to sit on the flour sack.
+*He does.*
+WYSTAN. She told me. The night before. She said, I am going to be dead for a while, Wystan, and you are not to let them be silly. And then she shut her eye. I said what in the name of all, and she said, they are going to say it all anyway. I should like to hear it.
+*He wipes his face with the back of his wrist, and leaves a stripe.*
+WYSTAN. I could not stop Hettie from sending to Gaunt. I was bound. I have baked four hundred loaves, madam. I have been in a sort of cold fury. And she lay there and let me.
+WYSTAN. Forty-one years I have slain that creature in front of children, and she never once let me miss. Every midsummer, before, she says low, so the pipes cover it, hit me harder, Wystan. I need to know you mean it. And I always have. And she always took it. You see how the matter stands.
+(learn slaying_staged) (learn t_wystan) (wystanTold)
+> [id w_armour] [once] [if wystanTold] Ask Wystan to put on his father's armour
+WYSTAN. It does not close.
+*He takes it down anyway. It takes both of you, and some language, and when it is on, one greave is on the wrong leg and the visor has seized open. He is very tall in it.*
+WYSTAN. If the aim is to look as if I could slay a dragon, I believe we have it. If the aim is to do so, I should like a younger knee.
+*He clanks to the door and stops there.*
+WYSTAN. I shall go ahead to the field and stand about. It is a thing I do well.
+(Assert at(wystan, field).) (wystanArmed)
+---
+// ── Marjory Hartle, of the Warm Rows ─────────────────────────────────────────────────────────────────────────────
+PERSON marjory: Marjory Hartle, at rows
+Role "the keeper of the Warm Rows". Ancestry human. Calling commoner. Level 2. Peaceable. Manner acerbic. Pronouns she. Likeness "farmer".
+*A broad woman in a straw hat stands in a bed of beans with a trowel in one hand and a ruler in the other. The glass is fogged to the roof. Every tenth pane has a hand-print wiped in it.*
+MARJORY. Don't lean on the frames. They're warm and you'll want to.
+Greets again "Marjory has stopped measuring. The ruler hangs from her belt like a sword." when knows(party, cooling).
+AGAIN:
+*Marjory measures a bean. She writes nothing down, because the number is the same.*
+---
+SCENE marjory-talk with marjory
+> [id m_rows] [once] Ask how the Rows are doing
+MARJORY. A third of the dale's greens, all its winter beans, half the apples and every seed. Warm from the flues off her flank, which the old Reeve laid in my grandmother's time.
+*She taps the vent in the floor with the ruler.*
+MARJORY. It has fallen two fingers since the wake began. I measure it each dawn. You'll not tell Hettie.
+*She sees your face.*
+MARJORY. She knows. That's why she did it.
+(learn cooling)
+> [id m_candlemas] [once] Ask about the beans
+MARJORY. Candlemas is when the seed goes in. At sunrise, the Brazier comes down to the beds. Her head, you understand, the size of a cart. And she breathes out. Once, long. And I count seven. By seven the soil is the right warmth, and I've not once been wrong by a day.
+*She says it without feeling, like a recipe. Then she looks at the bean.*
+MARJORY. It does not say in any book. I don't expect it to be in anybody's.
+(learn t_marjory)
+> [id m_kiln] [once] [if you know cooling] Ask whether the Rows could be kept warm without her
+MARJORY. A kiln. A flue as long as the glass, a winter of charcoal, and some of the wall to be taken down. I've drawn it. I drew it the second night, and put it in the stove.
+*She pats the pocket of her apron, and takes out a paper that is a good deal creased for a thing put in a stove.*
+MARJORY. It costs. Everyone would need to put in, and everyone would need to learn what warm costs. People do not like being sent that bill by a beast who won't speak.
+(learn flue_plan)
+---
+// ── Dill Hartle, who is counting ────────────────────────────────────────────────────────────────────────────────
+PERSON dill: Dill Hartle, at ribs
+Role "a girl of eight, on a stool". Ancestry human. Peaceable. Manner stoic. Pronouns she. Likeness "child".
+*A small girl sits on a stool at the foot of the ribs with a slate on her knees and a piece of chalk, and does not look up.*
+DILL. It's not your shift.
+Greets again "'You've been here a long time,' says Dill, with some approval. 'Longer than anybody.'" when knows(party, heartbeat).
+AGAIN:
+*Dill makes a mark on the slate, a very small one, and covers it with her hand.*
+---
+SCENE dill-talk with dill
+> [id d_count] [once] Ask what she is counting
+DILL. Nothing.
+*She turns the slate face down.*
+DILL. It's mine.
+> [id d_hum] [once] Ask whether Dill talks to the Brazier
+DILL. I don't talk. I'm not allowed. Gran says you tell her true things and you don't make a speech of it.
+*She considers you.*
+DILL. She hums. Did you know? It's the washing-song, the one about the soap. She gets the tune wrong every time. On purpose. So someone will tell her.
+*She lifts her chin.*
+DILL. I tell her.
+(learn t_dill)
+> [id d_dead] [once] Ask Dill whether the Brazier is really dead
+DILL. Course not.
+*She says it with the weariness of a person who has had it explained to others.*
+DILL. She's only being quiet. She's cross.
+*She claps her own hand over her mouth, but it is late.*
+(learn dill_hint)
+> [id d_how] [once] [if you know dill_hint] Ask Dill how she knows
+DILL. I'm not to say. I'm allowed to count.
+*She turns the slate round. It is full of very small strokes, in fives, in rows, and each row has a time written at the end of it. Every one of them is an hour apart.*
+---
+// ── Odalys Quail, buyer, sitting her shift ──────────────────────────────────────────────────────────────────────
+PERSON quail: Odalys Quail, at field
+Role "buyer for the Apothecaries' Hall of Gaunt". Ancestry human. Calling commoner. Level 3. Peaceable. Manner compassionate. Pronouns she. Likeness "merchant".
+*A grey-haired woman in a black coat and black gloves sits on a campstool beside a tent, mending a glove by lantern. She has a wake-loaf on her knee, half eaten, with her thumb-print in it.*
+QUAIL. Good morning. If it is about the price, the Reeve has been very reasonable, and so have I.
+Greets again "'The crew will be on the road by now,' says Quail, without looking up. 'I would rather you had not asked me that.'" when knows(party, heartbeat) and not quailOut(party) and not crewComes().
+Greets again "Quail has put the glove away. The black coat is buttoned to the throat." when quailOut(party).
+AGAIN:
+*Quail threads the needle, and draws it through, and draws it through again.*
+---
+SCENE quail-talk with quail
+> [id q_what] [once] Ask what a buyer does at a wake
+QUAIL. I sit. It is a courtesy, and a necessity. You cannot buy a thing you have not been sat with. I take my shift at the Ribs, with whichever household has it. I take my loaf. I am careful not to be asked my opinion.
+*She turns the glove.*
+QUAIL. Nobody asks. They think me a ghoul, and perhaps I am. But I have never taken anything from a place that had not been given its due hours.
+> [id q_when] [once] Ask when the cut begins
+QUAIL. The crew come tomorrow night, and camp here, in the field. Gaul is the foreman. Six knives, three saws, forty barrels of salt. The wake closes at the third dusk. Nothing is cut before then. Nothing is ever cut at night, and nothing is cut before the mourners have been told, in the hearing of the Reeve, that it is time.
+(learn contract)
+> [id q_rule] [once] Ask whether she has done it before
+QUAIL. Fourteen beasts. A wyvern, nine wyrms, a drake in the Seven Gardens, two sea-serpents and a unicorn, which I do not discuss.
+*She does not smile.*
+QUAIL. I have never cut one with a pulse. It is the only rule I have ever made and the only one I mean to keep. I do not expect to be tested on it. Beasts do not, as a rule, lie down for a thing like this and go on.
+(learn quail_rule)
+> [id q_why] [once] [if you know quail_rule] Ask why she took up the trade
+*She is quiet. The needle stops.*
+QUAIL. I was eleven. My father was a Minster verger at Gaunt, and I was on the steps, and the bells rang. All of them, without a rope, one after another, and a shadow came over the roofs. It was gold on the underside. I was told afterwards that it was only the weather.
+*She looks toward the Ribs, which you can see from here, lit on the underside by a hundred lanterns.*
+QUAIL. I decided I would spend my life near whatever it was. It has taken me a good many years to see that I have only ever been near what is left.
+(learn t_quail)
+---
+SCENE quail-sits with quail when knows(party, heartbeat) and not quailOut(party)
+* Ask Quail to come and sit an hour at the Ribs, and say why [id q_bring_kind; once; 1 hour; when knows(party, t_quail)]
+    *You do not say a word of it. You say: you were eleven. Quail puts down the glove and gets up, and does not ask how you knew. She walks the length of the stair without her stick.*
+    *It is a little less than an hour. Dill, on her stool, looks at Quail and then does not look at her. Quail sits with her gloved hands on her knees, and her face does not change, and then it does.*
+    QUAIL (afterward, on the steps). I will tell Gaul to go home. I will tell the Hall that I was unable to read the carcass. It will be the first lie I have told in my profession, and it is the right size.
+    (Assert quailOut(party).) (Assert saidQuail(party).)
+* Ask Quail to come and sit an hour at the Ribs [id q_bring_hard; once; persuasion against her caution 13; 1 hour; when not knows(party, t_quail)]
+    success: *Quail looks at you for some time, and then at the Ribs. 'An hour,' she says. 'On the Reeve's time.' She sits with the gloves on her knees. When it comes she does not move, and when it is done she does not speak until the stair is behind her.* QUAIL. I will tell Gaul to go home. I have never been so ashamed of a pound of salt.* (Assert quailOut(party).)
+    failure: *'A pulse in a beast I have bought, madam, is a very unwelcome thing to be told at the end of a deposit,' says Quail. 'No. If it is true I shall know it, in my own time, by my own rule.'*
+---
+// ── Tolly Gaul, the foreman, and his knives ─────────────────────────────────────────────────────────────────────
+PERSON gaul: Tolly Gaul, nowhere
+Role "foreman of the Hall's flensing crew". Ancestry human. Calling warrior. Level 3. Peaceable. Manner jovial. Pronouns he. Likeness "miner". Carries dagger.
+Arrives at field when crewComes().
+*A wide man in a leather apron sits on the tail of a wagon, oiling a knife as long as his forearm. Behind him five others are unpacking barrels of salt, in the manner of men who have done it before and been paid.*
+GAUL. You're not the Reeve. That's a pity. I'd have liked to meet a Reeve with a dragon.
+Greets again "'It's a very big job,' says Gaul, to nobody, comfortably." when not gaulBluffed(party) and not knivesGone(party).
+Greets again "Gaul is turning a wagon-board over and over, looking for a knife." when knivesGone(party).
+Greets again "Gaul has taken his hat off. He does not seem to know where to put it." when gaulBluffed(party).
+AGAIN:
+*Gaul runs a thumb along the knife and nods at it, satisfied, and wipes the thumb.*
+---
+SCENE gaul-talk with gaul
+> [id g_crew] [once] Ask Gaul about the work
+GAUL. Six knives, three saws. Hide first, in strips, salted. Then the scale, then the gall, then the bone. The Hall wants the gall most. It does a thing to the eyes, they say, but I'd not like to say what.
+*He looks at the ridge of her, in the lantern-light, with something like honest awe.*
+GAUL. I did a sea-serpent once. Took four days and a month to get the smell out of my coat. This'll be a week and a lifetime.
+> [id g_dead] [once] Ask whether Gaul is sure she is dead
+GAUL. Sure? She's got the cold in her, hasn't she? She's laid out like a cathedral. The Hall had a dragon-reader down in the spring and he said they go quiet on the fifth day. This is the fifth. It's all in the book.
+*He shrugs the shoulders of a man who has never read a book, and does not think the worse of himself.*
+---
+SCENE gaul-bluff with gaul when wystanArmed(party) and not gaulBluffed(party)
+* Tell Gaul the Slaying has begun, and the knight has not yet struck his third blow [id bluff_gaul; once; deception against Gaul's trade-lore 12; 10 minutes; when at(wystan, field) and not knivesGone(party)]
+    success: *'The third blow,' says Gaul. He looks at Wystan, who has turned his visor down with a clang and is standing in the lantern-light with a lance made of a bread-peel. 'Every Slayer has a third blow,' you say, 'and until he strikes it she is a beast under a spell, and anyone who cuts is cutting her alive. It is in all the old law.' Gaul is silent for a time. 'I knew a man who cut a sleeping drake,' he says. 'He had no hands afterwards.' He sets the knife down on the wagon-board, and so do the others, one after another, and it makes a tidy noise.* GAUL. The Slayer's the one to say when. Well. We'll wait till he's said. (Assert gaulBluffed(party).)
+    failure: *Gaul laughs until he coughs. Wystan stands in the lantern-light with the peel, and the visor falls shut on its own with a clang. 'That's the best I've seen,' says Gaul. 'Do it again.'*
+---
+SCENE gaul-knives with gaul when crewComes() and not knivesGone(party) and not gaulBluffed(party)
+* Take the flensing knives off the wagon in the dark [id take_knives; once; stealth against the crew's watch 13; 30 minutes; when crewComes() and deepNight() and not knivesGone(party)]
+    success: *They sleep as they have worked, thoroughly. The knives are in an oiled roll under the wagon-seat, and you take them out one at a time and carry them down to the dyke, and lay them in the cold water, in a row.*  (Assert knivesGone(party).)
+    failure: *A knife-handle rings on a wheel-iron. 'Who's that,' says Gaul, from the dark, quite pleasantly. You are not found. But he sleeps with his hand on the roll from then on.* (Assert knivesWatched(party).)
+---
