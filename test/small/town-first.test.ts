@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'bun:test';
+import { GoldBreach } from '../support/gold-breach';
 import { HomeTown } from '../support/home-town';
 import { Tiny } from '../support/tiny';
 
@@ -12,6 +13,9 @@ const walked = async (t: Tiny, to = 't__mill'): Promise<string[]> => {
   const out: string[] = [];
   while (t.where() !== to && out.length < 12) {
     const [first] = t.glance.acts;
+    // The aim's step among them as it was, though the town's need is that step (GoldBreach): a company home with all it
+    // could carry had the way to the sale led in the gold's place, and no gold on the page (28 December).
+    expect(GoldBreach.of(t.campaign, t.glance, t.screen)).toBeUndefined();
     out.push(first!.label);
     await t.perform(first!.command!);
   }
