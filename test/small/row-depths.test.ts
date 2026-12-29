@@ -179,6 +179,14 @@ describe('a row\'s second look (OR-2270)', () => {
     expect(RowDepth.of('Talk to Eamon', knowing).more).toBe('beside');
   });
   // "To gain: the woodcutter may have something for you" told nothing (25 December).
+  // "Theobald Reeve: to join the company · 5 coin · would join you, 5 coin" (the green, 29 December; OR-12099).
+  it('says a price once, and on a row that asks someone along, not that they would come', () => {
+    const asks = 'Ask Theobald to join the company';
+    expect(RowDepth.unstaked('would join you, 5 coin', '5 coin', asks)).toBeUndefined();
+    expect(RowDepth.unstaked('would join you, 5 coin', undefined, 'Talk to Theobald')).toBe('would join you, 5 coin');
+    expect(RowDepth.unstaked('the way in: a rope, 5 coin', '5 coin', 'Talk to Levan')).toBe('the way in: a rope');
+    expect(RowDepth.unstaked('5 coin · a bed, 15 coin', '5 coin', 'Talk to Finnan')).toBe('a bed, 15 coin');
+  });
   it('says what is to be gained only where it is known', () => {
     const gains = (...grounds: object[]) => [{ witnesses: [{ aspects: ['payoff'], grounds }] }] as unknown as Leaf[];
     const may = { aspect: 'payoff', said: 'Wat may have something for you', source: 'inference', signal: 'uncertain',

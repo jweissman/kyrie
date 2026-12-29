@@ -472,6 +472,18 @@ Feature: Companions and hirelings
       (RowDepth.bidden), and a row titled by a word stakes what the word costs (RowStakes)
     When: M22-beta, Game
 
+  @OR-12099 @P3 @defect
+  Scenario: A row says its price once
+    Wanted: the row that asks Theobald Reeve along, on a new life's first green, read "Theobald Reeve: to join the
+      company · 5 coin · would join you, 5 coin": its price twice, and that he would come on the row that asks him |
+      the green photographed at 1280, 29 December
+    Spec: test/small/row-depths.test.ts
+    In: a row's second look (OR-2270)
+    Test: says a price once, and on a row that asks someone along, not that they would come
+    Status: closed (29 Dec, price-once-1229): a row's note is given less the price that stands on the row, at the end of
+      a phrase as alone, and a row asking someone along no longer says they would join (RowDepth.unstaked)
+    When: M22-beta, Game
+
   @HP-04 @P2 @requirement
   Scenario: One companion is written the whole way
     Wanted: Companion mechanics before companionship: Edda answered two misses with the same "Damn it". The repeat fixed (15 Nov): the terminal and the runner told each turn's events as a fight of their own, so the barks began afresh and the never-twice-in-a-fight rule was lost. A turn is now the whole fight told, from where the last turn ended (CombatTelling.since). test/small/fight-barked-once: six fights told turn by turn equal the fight told whole, no line twice; fails against the sliced telling. Open: author one companion longitudinally (an observation, a practice, a want, a disagreement that changes conduct, a response on return), and silence where no authored line fits

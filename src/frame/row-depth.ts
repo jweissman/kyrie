@@ -83,10 +83,14 @@ export class RowDepth {
   static staked(stake: string | undefined, drawn: string): string {
     return (stake?.split(' · ') ?? []).filter(s => !drawn.includes(s)).join(' · ');
   }
-  // A row's own note less what stands on the row itself (its price, its hours).
-  static unstaked(note: string | undefined, stake: string | undefined): string | undefined {
-    const on = stake?.split(' · ') ?? [];
-    return note?.split(' · ').filter(s => !on.includes(s)).join(' · ') || undefined;
+  // A row's own note less what stands on the row itself: its price, its hours, alone or at the end of what it says
+  // ("5 coin · would join you, 5 coin" beside Theobald's asking); and, on a row that asks them to, that they would.
+  static unstaked(note: string | undefined, stake: string | undefined, intent = ''): string | undefined {
+    const on = stake?.split(' · ') ?? [], asks = / join the company$/.test(intent);
+    return note?.split(' · ').filter(s => !on.includes(s)).map(s => {
+      const own = on.find(o => s.endsWith(`, ${o}`));
+      return own ? s.slice(0, -own.length - 2) : s;
+    }).filter(s => !(asks && s === 'would join you')).join(' · ') || undefined;
   }
   static wide(intent: string): boolean { return intent.length > this.width; }
   // What a second look at a row says beyond the words drawn, and never those words again: what its title says beyond

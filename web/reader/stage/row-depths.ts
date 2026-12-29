@@ -20,7 +20,7 @@ export class RowDepths {
   // said beside them before whatever else is; and the first of it alone (brief), where the row has no room for more.
   static beside(depth: Depth | undefined, drawn: string, note?: string): string | undefined {
     const stake = RowDepth.staked(depth?.stake, drawn);
-    return [stake, RowDepth.unstaked(note, stake)].filter(Boolean).join(' · ') || undefined;
+    return [stake, RowDepth.unstaked(note, stake, depth?.intent)].filter(Boolean).join(' · ') || undefined;
   }
   static brief(depth: Depth | undefined, drawn: string): { brief?: string } {
     const [first] = RowDepth.staked(depth?.stake, drawn).split(' · ');
