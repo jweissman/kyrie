@@ -74,7 +74,8 @@ export class HeroPage {
   static Told({ hero }: { hero: HeroShown }) {
     return <div className="hero-told">
       {hero.made.length > 0 && <p className="hero-made">{HeroPage.list(hero.made)}</p>}
-      {hero.known && <p className="hero-made hero-known">{hero.known.head}: {HeroPage.list(hero.known.spells)}
+      {hero.known && <p className="hero-made hero-known">{hero.known.head}: {hero.known.spells.map((p, i) =>
+        <span key={p.id} data-spell={p.id}>{i > 0 && ', '}{Typography.curl(p.value)}</span>)}
         {hero.known.more && ` and ${hero.known.more}`}</p>}
       {hero.told && <p className="hero-like">{Typography.curl(hero.told)}</p>}
       {hero.can && <p className="hero-said hero-can">{Typography.curl(hero.can)}</p>}
