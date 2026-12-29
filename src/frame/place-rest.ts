@@ -35,9 +35,18 @@ export class PlaceRest {
     const own = [this.yourself, ...this.top(menu), ...this.lensed(frame, menu), ...this.used(frame, menu)]
       .filter(c => !ItemUses.unlit(c.command, frame.screen));
     const at = { led, spent, own }, stowed = BoxRow.stowed(frame, menu);
+    const light = own.find(c => c.kindles);
     return own.filter(c => !this.had(c, at) && !stowed.has(c.id) && !far.has(c.command ?? c.id)
       && !this.idle(frame, menu, c, led))
-      .flatMap(c => ThingAsked.rows(frame, menu, c)).filter(c => !this.had(c, at));
+      .flatMap(c => ThingAsked.rows(frame, menu, c)).filter(c => !this.had(c, at))
+      .map(c => (c.kindles && c.id !== light!.id ? this.dimmer(c) : c));
+  }
+  // A second light for the dark the company stands in is its own, off the place's pages: the place has the one that
+  // Kindling has first, the brightest (OR-13261: a candle to light had been a row beside the torch in every room).
+  private static dimmer(c: Choice): Choice {
+    const own = { ...c };
+    delete own.kindles;
+    return own;
   }
   // The question's pages: the four, those its counted rows turn to, the rest by kind; then the company's own, which are
   // the person lens's (OR-8198), on pages after the rest and never turned to by next. The waits and rests are neither
