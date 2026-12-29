@@ -486,7 +486,7 @@ Feature: Narration
     Status: closed (29 Dec, deep-wrong-1229): under a village the master sluice stands locked open, by a party that went
       down at harvest and did not come up. The well is what the sluice and the last gate make it: dry, full, full of
       something that looks up, or good water. The words are the `wrong` of the waterworks' own file, and the events
-      data/generation/deep/wrong.kyrt's (DeepWrong), which another deep place's file can fill
+      data/generation/deep/mechanisms.kyrt's (DeepWrong), which another deep place's file can fill
     When: M22-beta, Game
 
   @OR-13494 @P3 @requirement
