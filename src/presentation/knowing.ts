@@ -347,10 +347,6 @@ export class Knowing {
     return DeclaredReads.optional(campaign.world, 'tellsWhere')
       .map(({ args: [fact, who, place] }) => ({ fact: fact!, who: who!, place: place! }));
   }
-  // Every place it was told somebody is to be found in.
-  static toldPlaces(campaign: CampaignView): Set<string> {
-    return new Set(this.tellings.of(campaign.world, campaign.playerActor ?? 'party').values());
-  }
   private static readonly tellings = new PresenterNode<string, Map<string, string>>('told where',
     { read: Knowing.tellsWhere });
   // Or by somebody it asked (services.kyr's toldWhere: "Ask Hob Ware after a healer"; DR-528): where it was told, never

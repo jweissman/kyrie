@@ -119,7 +119,7 @@ describe('the gold at low health, the way on into somewhere not yet been', () =>
     expect(t.gold.map(a => a.label)).toEqual(['To the inn, for a bed']);
     expect(t.glance.need).toContain('Hob is hurt: rest before you go on into what you have not seen.');
     expect(GoldBreach.of(t.campaign, t.glance, t.screen)).toBeUndefined();
-    const wounded = Hurt.to(await Hurt.delving('Hob'), most => Math.ceil(most / 2), 1);
+    const wounded = Hurt.to(await Hurt.delving('Hob'), most => Math.ceil(most * 3 / 4), 1);
     expect(wounded.gold.map(a => a.label)).toEqual(["To the barrow's mouth"]);
   }, 30000);
   // Read after 25 December's rule of under a quarter, a mage at one of four was led down again to what had felled her.

@@ -1,6 +1,6 @@
 import type { Choice } from '../presentation/choice-list';
-import { Typography } from '../presentation/typography';
 import { Attending } from '../presentation/attending';
+import { Served } from '../presentation/served';
 import type { Seats } from './four-seats';
 import { GatheredRow } from './gathered-row';
 import { JustTold, type Told } from './just-told';
@@ -18,6 +18,7 @@ interface Folded { row: Choice; of: Choice[] }
 
 // A place at rest is two pages at most (DR-510, OR-13284, OR-13261). Where its rows would be more, the places that the
 // four leave empty are filled first, and then what they are gathered behind is tried in order, the least first:
+// - what somebody here is led to for, put off the four, behind their talk, where that is a row as well;
 // - whoever goes with the company, a row each wherever it came to, behind Talk among yourselves…;
 // - the acts of a thing, which stand each on the page where there is room (OR-11130), behind its one look, and acts
 //   alike behind one row of them;
@@ -31,10 +32,11 @@ export class Gathering {
   static of(page: RestingPage, seats: Seats): Seats {
     const at = new Gathering(page, seats).own, { screen } = page.frame;
     if (page.reserved || (screen.engaged && !screen.warned) || this.pages(page, at) <= 2) { return at; }
-    const g = new Gathering(page, at);
+    const g = new Gathering(page, new Gathering(page, at).talked(at));
     let least = at;
     for (const from of [g.company(g.filled), g.company(g.filled, at.four)]) {
-      for (const to of g.tried(from)) {
+      for (const by of g.tried(from)) {
+        const to = by && g.talked(by);
         if (to && this.pages(page, to) < this.pages(page, least)) { least = to; }
         if (this.pages(page, least) <= 2) { return least; }
       }
@@ -68,6 +70,18 @@ export class Gathering {
     return this.alike(this.at.kept.filter(c => PlaceRest.kind(c) === 'yours'), 3)
       .reduce<Seats>((at, f) => this.behind(at, f), this.at);
   }
+  // A bed taken of the priestess at one press (Served) had stood beside "Talk to Hadrian", where it is said too, and
+  // the row for letting time pass had gone behind More to do here… for want of its place (pufopude's shrine by night).
+  // Read of each try, for it may have come off the four there. Of the rest past the four, only such a service goes: any
+  // other act of theirs is a row for whoever reads the page, alone or with its like (alike).
+  private talked(at: Seats): Seats {
+    const { page } = this, rows = new Set([...at.four, ...at.bumped, ...at.kept].map(c => c.id));
+    const said = new Set(page.menu.scene.subjects.filter(x => rows.has(`${x.id}#talk`))
+      .flatMap(x => Attending.all(x.choices)).filter(c => c.opens !== 'talk').map(c => c.command));
+    const there = new Set([...at.bumped, ...at.kept.filter(c => Served.cares(c))]
+      .filter(c => !!c.command && said.has(c.command) && !page.stays(c)));
+    return { ...at, bumped: at.bumped.filter(c => !there.has(c)), kept: at.kept.filter(c => !there.has(c)) };
+  }
   // Whoever the page has just told of, then the first of the rest, where the four leave a place.
   private get filled(): Seats {
     const { page, at } = this, free = page.room - at.four.length;
@@ -83,13 +97,13 @@ export class Gathering {
     return { ...at, bumped: at.bumped.filter(c => !rows.includes(c)), kept: at.kept.filter(c => !rows.includes(c)),
       ...to(rows) };
   }
-  // Each of the company to talk to, and what is said to one of them, whom its words name; of the rest, and of the four
+  // Each of the company to talk to, and what is said to one of them, an act of theirs; of the rest, and of the four
   // where those are given, but what stays there.
   private company(at: Seats, four: readonly Choice[] = []): Seats {
     const { page } = this, us = page.menu.scene.subjects.filter(x => x.kind === 'companion');
     const of = [...four.filter(c => !page.stays(c) && !at.held.includes(c)), ...at.bumped,
       ...at.kept.filter(c => !PlaceRest.apart(c))].filter(c => !page.golden(c) && us.some(x => c.id === `${x.id}#talk`
-        || ['person', 'company'].includes(c.tone) && Typography.plain(c.label).includes(x.name)));
+        || !!c.command && Attending.all(x.choices).some(o => o.command === c.command)));
     return of.length < 2 ? at : this.behind(at, { row: GatheredRow.row(GatheredRow.company, of), of });
   }
   // The rows given their one row's place, the first of theirs.
