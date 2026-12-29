@@ -1,120 +1,131 @@
 # Paintings needed
 
-The one current list of what the game still lacks in pictures: scenes, portraits and plates.
+The one current list of what the game still lacks in pictures, the most wanted first. Measured 29 December 2026.
 
-**Remade 29 November** for the slice as it now stands.
-- The slice is the reference experience under unity of place: the first town, the old woods and the deep below.
-  Other worlds' blanks are no longer the list's measure.
-- The list of 23 November (Iscoed's and a1's skies, the old worlds' named people) is in
-  doc/history/paintings/paintings-needed-2026-11-23.md (archived: docs-archive-2026-12-28).
+- Scenes are counted in the reference world (s0) by `bun scripts/scene-census.ts s0`: each place asked for its picture by
+  fair day, rain by day, fair evening, fair night and rain by night.
+- People are counted by `bun scripts/likeness-census.ts --list s0`: whoever is painted against what is said of them.
+- The list as it stood in November is in this file's history.
 
-Re-measure with `bun scripts/scene-census.ts s0`, which asks each place's painting under five skies.
+## Most wanted
 
-## Scenes: the reference world (s0), 29 November
+In the order a new player meets the want.
 
-742 places. **8 are blank in some sky; none is shown against its sky.** The reference world is nearly whole.
+1. **The village green by day, in rain, in fog and in snow.** Every new life opens on it.
+2. **A thatched church or chapel from within,** by day and by candlelight. The first village's shrine is one.
+3. **The first country's rooms with no fitting picture:** a wright's yard (all but fair day), a wizard's shop and a
+   general store (rain by night), boat-sheds (rain by day), a roof and a guard-floor (by day), a scriptorium and a
+   carriage-arch (evening and night).
+4. **Five young people,** below. A child nobody painted is drawn as somebody grown.
+5. **Heroes for the empty stations,** below: a high-born woman thief and a high-born monk before the others.
+6. **Telemachus again,** for the title: a whole figure, at less than half the others' size, on a ground a little lit.
+7. **A plesiosaur** in black water, its neck clear of it, a lamp's light on its hide. It leads the sunk halls of the
+   first deep, and is the one animal of 82 with no plate.
+8. **The scenes that fill the most places at once:** a shop in rain by night (34 places), then a mill (19), a study (18)
+   and an infirmary (8), each by evening, by night and in rain, and a larder in rain by night (14).
+
+## Scenes
+
+3,993 places. **168 have no fitting picture under some sky, and one is shown against its sky** (the gate of Streamhold,
+in rain). Nine of the 168 are in the first country. "Bind" names a picture already painted that might serve; "paint" is a
+want.
 
 <!-- scene-asks -->
-| Kind | Place (s0) | Blank under |
-|---|---|---|
-| shop | Levan's store | rain by night |
-| abbey | the brothers' house at Alderminster | fair evening, fair night, rain by night |
-| guard | the guard-floor | fair day, rain by day |
-| study | the scriptorium | fair evening, fair night, rain by night |
-| roof | the roof | fair day, rain by day |
-| ruin | the carriage-arch | fair evening, fair night |
-| fullery | the old fulling-mill | fair evening, fair night, rain by night |
-| gloriet | the Preserve-house | rain by day, fair evening, fair night, rain by night |
+Measured 2026-12-29 over scenes.
+
+| Kind | Places blank | Under which sky (places) | Painted already? | For example |
+|---|---|---|---|---|
+| shop | 34 | rain by night (34) | paint | the Wizard of the Wicks' shop; a room beyond the glinting door; Quoin's print shop |
+| mill | 19 | fair evening (19), fair night (19), rain by night (19) | paint | Teller's mill; the old mill; Brannock's mill floor |
+| study | 18 | fair evening (18), fair night (18), rain by night (18) | **bind:** `scene-manor-study`, `scene-starship-study` | the scriptorium; the steward's study; the reeve's study |
+| larder | 14 | rain by night (14) | paint | Bet Rook's general store; the cold larder; the Orlay larder |
+| infirmary | 8 | fair evening (8), fair night (8), rain by night (8) | paint | the Wendhead hospice; the hospice hall; the hospice cellars |
+| ruin | 6 | fair day (1), rain by day (1), fair evening (6), fair night (6), rain by night (1) | **bind:** `scene-ruins-citadel`, `scene-ruins-keep-tower-rain`, `scene-coast-arch`, `scene-coast-ruins`, `scene-desert-arch`, `scene-desert-ruins-arch`, `scene-desert-ruins`, `scene-moon-ruins`, `scene-tundra-arch`, `scene-tundra-ruins`, `scene-ruins-arcology`, `scene-ruins-bridge`, `scene-ruins-cenotaph`, `scene-ruins-elevator-base`, `scene-ruins-garden`, `scene-ruins-gates`, `scene-ruins-installation-bridge`, `scene-ruins-installation`, `scene-ruins-starship` | the carriage-arch; the Ruined Ring; the porch of the Annery Housebook |
+| woodwork | 4 | rain by day (4), fair evening (4), fair night (4), rain by night (4) | paint | the wright's yard; Piran Trewin's workshop |
+| roof | 4 | fair day (4), rain by day (4) | paint | the roof; a garret under the leads; the tower roof |
+| salt | 4 | fair evening (4), fair night (4), rain by night (4) | paint | the head of the salt stair; the Salt-Wives' hall; the boiling-house |
+| landing | 4 | fair day (4), rain by day (4), fair evening (4), fair night (4), rain by night (4) | paint | the cloud landing; the first-floor landing; the lodger's landing |
+| road | 4 | rain by day (4), fair evening (4), fair night (4), rain by night (4) | **bind:** `scene-coast-road-night`, `scene-coast-road-rain`, `scene-coast-road`; `scene-road-night` (held back for OR-182) | the low road; the upper Way; the lower Way |
+| (none) | 4 | fair day (4), rain by day (4), fair evening (4), fair night (4), rain by night (4) | paint | the Weaver's Gap; the wine-bins; the tide-engine |
+| solarium | 4 | rain by day (4), fair evening (4), fair night (4), rain by night (4) | paint | Prue Quickly's glass-house; the Gillyflower House; the glasshouse |
+| gloriet | 3 | rain by day (3), fair evening (3), fair night (3), rain by night (3) | paint | the Preserve-house; the Hartmark pavilion |
+| crossing | 3 | rain by day (3), fair evening (3), fair night (3), rain by night (3) | **bind:** `scene-cave-bridge`, `scene-coast-bridge`, `scene-starship-bridge`, `scene-tundra-bridge` | the crossing of the veins; the rope-walk house on the bridge; under the bridge |
+| fields | 3 | rain by day (3), fair evening (3), fair night (3), rain by night (3) | **bind:** `scene-coast-fields` | the dreamed field; the Grey Orchard; fields, then forest, then rock |
+| green | 3 | rain by day (3), fair evening (3), fair night (3), rain by night (3) | paint | the common sleeping-hall; a house with a green door and a horseshoe; the green room of the Wet Stage |
+| cloth | 3 | fair evening (3), fair night (3), rain by night (3) | paint | the draper's back room; Haskett's cloth-loft; Coyle's slop-shop |
+| abbey | 3 | fair evening (3), fair night (3), rain by night (3) | paint | the cloister of the Bare Brothers; the Brothers' cells; the Brothers' refectory |
+| sea | 2 | rain by day (2) | paint | the dormitory deck; the far side of the upright sea |
+| city | 2 | rain by day (2), fair evening (2), fair night (2), rain by night (2) | **bind:** `scene-desert-city`, `scene-moon-city` | a city of slender towers; the Glass City |
+| cartography | 2 | fair evening (2), fair night (2), rain by night (2) | paint | the Hexagon of the Mapmaker; the chart-house |
+| garden | 2 | rain by day (2), fair evening (2), fair night (2), rain by night (2) | **bind:** `scene-cave-garden`, `scene-coast-garden-night`, `scene-coast-garden`, `scene-moon-garden`, `scene-starship-garden` | the bear-garden; the kennels behind the bear-garden |
+| cafe | 2 | rain by day (2), fair evening (2), fair night (2), rain by night (2) | paint | the Tally Coffee-house |
+| waterside | 2 | fair day (2), rain by day (2), fair evening (2), fair night (2), rain by night (2) | **bind:** `scene-coast-beach`, `scene-willow-strand` | the drying-loft over the mask-shop; the Two Weirs |
+| toll-house | 2 | rain by day (2), fair evening (2), fair night (2), rain by night (2) | paint | the toll-house; the toll-house counter |
+| boat-sheds | 1 | rain by day (1) | paint | the boat-sheds |
+| guard | 1 | fair day (1), rain by day (1) | paint | the guard-floor |
+| clockmaker | 1 | rain by day (1), fair evening (1), fair night (1), rain by night (1) | paint | the room of clocks |
+| fullery | 1 | fair evening (1), fair night (1), rain by night (1) | paint | the old fulling-mill |
+| home | 1 | fair day (1), rain by day (1) | **bind:** `scene-jungle-house`, `scene-tundra-house`, `scene-valley-house` | the ice-house |
+| market | 1 | rain by day (1), fair evening (1), fair night (1), rain by night (1) | **bind:** `scene-tundra-market` | the Button Market |
+| winze | 1 | fair day (1), rain by day (1), fair evening (1), fair night (1), rain by night (1) | paint | the windlass and toll-board |
+| farmstead | 1 | rain by day (1), fair evening (1), fair night (1), rain by night (1) | paint | the Pennards' farmhouse |
+| stones | 1 | fair evening (1), fair night (1) | paint | the loft over the stones |
 <!-- /scene-asks -->
 
-**New places the work in hand will ask for.** Paint ahead of them, or let the census find them once they land:
-- **The tally-board and the Company's loft** (the anchors): a board chalked with jobs under a town's eaves, and a plain
-  loft of cots above a hall.
-- **A commoner's work** (standing): the store's back room with sacks, and a wood-yard with a chopping block.
-- **An aristocrat's house** (standing): a hall with a cold hearth and a steward's table, and the house ruined.
-- **The deep's levels** (the endless deep): each level's character, from cut stone to older, stranger works.
+Two wants are older than the count: a valley in rain, in summer and in autumn (OR-471), and the towns, cave houses and
+frost views of OR-675.
 
-## Portraits: by profession, and each profession a background
+## People
 
-Portraits show callings and lives, not named people (the owner, 26 November): a painting for nearly everyone met,
-chosen by profession. A portrait is commissioned for a profession the corpus lacks, never for a named person.
+Companions and heroes are drawn from the sitters alone (DR-487). There are 237: 137 women and 100 men; 100 young, 93
+grown, 42 old and two children. A sitter is a calling and a bearing, never a named person.
 
-So each portrait below is a **profession**: a background a life can begin in, as well as a person met. Every
-background follows the one path the owner set for every background, ancestry and calling alike (29 November):
-1. **A starting perk.**
-2. **A quest chain** of its own, leading to two or three more perks.
-3. **An endless source** of quests, resources or value: plying the trade.
-4. **A legendary ability,** gettable nowhere else, for one who follows the path to its end.
+**Heroes with nobody, or one alone, to choose from:**
 
-The paths below are first sketches for the designer (doc/design/direction-2026-11-29-paths.md, to come). Each is built
-by proof slices, one path whole before many.
+| Calling | Nobody painted | One alone |
+|---|---|---|
+| Thief | a high-born woman | |
+| Monk | a high-born man, a high-born woman | |
+| Commoner | a man of middling or high station | a high-born woman |
+| Warrior | | a labouring woman |
+| Ranger | | a high-born woman |
+| Mage | | a labouring man |
+| Mystic | | a high-born man |
+| Cleric | | a high-born man |
 
-| Profession (portrait) | Who is met as one | Starting perk | The path (its quests → perks) | Endless source | Legendary |
-|---|---|---|---|---|---|
-| **Drover's boy, then drover** | Owain (Bran's boy); the drover's lad from over the fells; Bran ap Ifor, lead-drover | *Knows the roads*: a journey's leg a little shorter | Bring a lost drove home; drive the fair herd; hold the drove road against reivers → *Herd-voice*, *Weather-eye* | Drives between markets, paid by the head | *The Long Drove*: lead any beasts anywhere, and they follow |
-| **Boat-wright** | Gwil Pryce, of the landing | *Sound timber*: mend a boat or a door in half the time | Raise a wreck; build the ferry; the keel of the old makers → *Shipwright's eye*, *Caulker* | Repairs and hulls to order | *The Unsinking Keel*: a vessel of their making cannot founder |
-| **Factor** (a company's or an exchange's) | the Guldríce agent; Aster of the Founders' Exchange | *Ledger*: prices known in any market met | Settle a debt; corner a staple; audit a crooked house → *Credit*, *Seal of the house* | Buying and selling between towns | *A Word in the Exchange*: once a season, any price named stands |
-| **Scholar of old scripts** | Isaure Venn | *Rubbings*: copy any inscription seen | Read the stair's writing; find the lost grammar; the library below → *Old tongue*, *Palimpsest* | Commissions to read and to copy | *The Makers' Grammar*: read, and say, what the makers wrote |
-| **Eel-catcher** (a fen life) | Carlin | *Fen-footed*: no slowing in marsh or shallows | The great eel of the mere; the drowned weir; the fen's secret → *Glaive-hand*, *Still water* | Eels and fen-fish to the market | *The Mere's Bargain*: ask the drowned one question a year |
-| **Hired hand** (a bravo) | the factor's hands | *Hard knocks*: the first blow each fight taken lighter | Collect for a house; guard a cargo; break a ring → *Enforcer*, *Known face* | Guarding and collecting, paid by the job | *No Quarter*: a foe who sees them falter yields first |
-| **Hiring-man** (a labour broker) | Leofric, the Spade-Company's | *Hands to hire*: a labourer found in any town | Raise a crew; dig the cut; break a strike or keep one → *Gang-boss*, *The Company's spade* | Placing labour, a cut of the wage | *The Great Work*: raise a work in a season that would take a year |
-| **Scullion, then cook** | Wimble, the kitchen boy | *Scraps*: rations stretch a day further | Feed the hall; the feast; the four notes' tune → *Good table*, *Comfort food* | Kitchen work in any inn or house | *The Remembering Supper*: a meal that restores what grief took |
-| **Herb-wife** | Gek | *Simples*: a wound bound heals a step better | The fever; the poisoned well; the root under the hill → *Remedy*, *Witch's salt* | Herbs gathered and sold, cures paid for | *The Green Hand*: any wound that is not death, mended |
-| **Collier** | Wat | *Lamp-wise*: light lasts longer underground | The flooded seam; the firedamp; the old workings → *Pick-sense*, *Pit-prop* | Coal and ore from the pits | *The Deep Seam*: always find the way out of under-ground |
-| **Customs clerk** | Silas Mardle | *Tally*: knows what anyone carries at a glance | The false manifest; the smugglers' chain; the reeve's books → *Seal*, *Writ* | Fees, seizures and the reeve's errands | *The Last Audit*: once, undo a debt or a crime on paper and in the world |
-| **Almsman** (an old soldier) | Osmund Pyle | *Old wound*: knows a fight's danger before it starts | His last campaign; the comrade's grave; the standard → *Drill*, *Veteran's patience* | Tales and teaching to the young, paid in kind | *The Last Stand*: hold one place against any number, one night |
-| **Sheltered child** (a life kept indoors) | Dannel Hobb | *Notices*: sees what others overlook in a room | The door they watch; the white streak's cause; going out → *Second sight*, *Unseen* | (a youth, not a trade: their gift is the source) | *What the Door Hid*: the thing they were kept from, mastered |
-| **Tally-keeper** (the anchors' new keeper) | Finnan, keeper of the tally-board | *Chalk*: always knows the board's best job | The Company's lost hands; the warden's tally; the deep's last count → *Delver's due*, *Warden's leave* | The board's jobs, without end | *The Final Tally*: name the deep's deepest, and it is so |
-| **Shrine-keeper** | the reference town's priest (Clovis and her like) | *Blessing*: one bad roll a day turned | The god's errand; the profaned altar; the pilgrimage → *Rite*, *Sanctuary* | Rites, alms and the god's work | *The Golden Path*: the optimum, always seen (the owner's Knight of faith) |
+**Children** (OR-12900). A child is painted as a child, or by nobody. Wanted, the most served first:
 
-**Children** (OR-12900, 27 December). A child is painted as a child, or by nobody, and there are three boys and two
-girls to paint them all: a small boy of six or so, a pipe-boy of twelve, a rich boy of fourteen, a girl of about seven
-and one of about twelve. Wanted, the most served first:
-1. **A poor country boy of about ten,** in patched homespun: the boy with the hare, Dannel Hobb, the lamp-boys, the boys
-   of the greens.
-2. **A second girl of ten to twelve,** in work clothes: Otty, Elspie, the hungry girl and Nell are up to three to a
-   country, and there is one girl of their years.
-3. **A second small boy, of six to eight,** without the winged hat: Wat, Tobit, Tibby Breck.
+1. **A poor country boy of about ten,** in patched homespun.
+2. **A second girl of ten to twelve,** in work clothes.
+3. **A second small boy, of six to eight,** without the winged hat.
+4. **A country boy of fourteen,** a drover's or a carter's, and **a well-born girl of fourteen.** Both are met, and both
+   are drawn as grown.
 
-**Creation's portrait grid** (data/paintings/pcs.json): the owner's nine class sheets (classes i–ix) give 81 figures,
-69 of them for play, cut on encyclopedia-1129 (not yet on main). Re-measure the grid's empty cells once that lands.
+**Townspeople painted against their words.** Of 161 painted in this world's towns, 9 are: by their years, by their
+station or by their tools. Of all 489 people of the world, 34 are, most of them by their years.
 
-## Plates and emblems
+**Other peoples** are thin: elf men of three callings have one picture each (OR-2700), several peoples have one sitter
+for everybody (OR-2701), and gnomes, goblins and others have none (OR-2703).
 
-- **Creatures:** 54 species have their plate. The groups that reached no plate (the cellar's rats, the crypt's bats) are
-  a binding (below). Painted kinds a variant does not yet reach are the bestiary's to bind (bestiary-1129).
-  **Wanted, 24 December:** a plesiosaur in black water, its neck clear of it and a lamp's light on its hide (it leads the
-  sunk halls of the first deep, and has no picture).
-- **Wonders:** the owner's sheet of nine singular wonders (assets/emblems/wonders.png): one per world, each its
-  illustration (the emblems builder's).
-- **Item kinds:** the owner's emblems for 18 item kinds, 9 weapons and 9 mundane kinds (assets/emblems/), each the
-  mark of its kind, and of its legendary items.
-- **Plants:** 54 yields have no plate yet (amaranth to thyme).
+## Plates
 
-## Held back
+Every monster (55), plant (81) and valuable (80) has its picture, and every animal but the plesiosaur. Wanted:
 
-The road and country-lane paintings of 23 November are imported but not yet placed on the road or path kinds (OR-182);
-they are placed once the phone's held journey is understood.
-
-## Not paintings: bindings
-
-Blank or wrong because of how a place or person is bound, not for want of a painting:
-- **A group of a painted kind** reaches no plate.
-- **City scenes for small towns** are placed nowhere, because no kind tells a city from a town (test/scenery-kinds).
-- **Rooms and weather** (the owner's ruling, 25 November): a room's painting follows the weather where its outside is
-  seen, and holds in any weather where it is not. Ask for a weather variant only where the outside shows.
+- **Gear:** an alms bowl, a mathematical rubbing, a bag of holding, a rope of climbing, a round shield, a bone flute.
+- **Food and draughts:** bread and cheese, rashers, betony, a potion of polymorph, a potion of flying.
+- **The cloak again,** its hood whole: the one there is cut flat across the top (OR-8561).
 
 ## How to paint and bind
 
-- **Paint** wide, with no figure in the foreground who could be taken for someone met.
-- **Portraits:** a calling or a life, its tools in hand, never a named person.
-- **Name** it as given, and drop it in `assets/bg/` (scenes) or `assets/portraits/` (portraits).
-- **Light:** one light per painting. A room wanted after dark shows no window light.
-- **Import:** see doc/architecture/mission-22/handoff-beta.md (archived: docs-archive-2026-12-28) (Paintings). Then re-run the census.
+- **Scenes** wide, with no figure in the foreground who could be taken for someone met. One light to a painting. A room
+  wanted after dark shows no daylight at its window; a weather is wanted only where the outside shows.
+- **Sitters** with a calling's tools in hand, head and hat clear of the frame's edge, the ground dark and plain to every
+  edge.
+- **Leave** a scene in `assets/bg/`, a sitter in `assets/sittings/`, under the name it should have.
+- **Bring it in** as [authoring](../dev/authoring.md) says, then run the census again and write the tables here:
+  `bun scripts/scene-asks.ts <census.json> --write` and `bin/kyrie suggest paintings --write`.
 
-## The owner's folders by terrain and subject
-
-What the corpus holds, by terrain, written by `bin/kyrie suggest-paintings`:
+## What the corpus holds, by terrain
 
 <!-- by-terrain -->
 | Terrain | Paintings | shelter | overview | town | city | wild | wonder | Wanted first |
