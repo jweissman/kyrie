@@ -486,7 +486,9 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
       ways behind More ways…; as little as does it of what else there is to do behind More to do here…, what has no mark
       first; and the last two together (test/small/place-rows-gathered). A prize there has a place on the first page. Read
       in every room of talirawe's crypt and deepworks alone and of pufopude's galleries for a company of three. A room
-      with somebody in it who means harm has the pages of what can be done about them besides
+      with somebody in it who means harm has the pages of what can be done about them besides. What the page puts first is
+      what it leads with, a pile's one act too: whoever followed the lead had taken the founder's vault by five presses
+      where Gather up what lies here stood first (test/small/pile-led)
     When: M22-beta, World
 
   @OR-13285 @P2 @requirement
