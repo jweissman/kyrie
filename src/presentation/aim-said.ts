@@ -52,9 +52,15 @@ export class AimSaid {
   // stand: more hands, or more seasoning, first."), what is wanted alone.
   static waiting(why: string): string {
     const [first = why] = this.sentences(why), at = first.indexOf(': ');
-    return at < 0 || first.startsWith(this.waits) ? first : `${this.waits}${first.slice(at + 2)}`;
+    return at < 0 || first.startsWith(this.waits) || first.startsWith(this.aside) ? first : `${this.waits}${first.slice(at + 2)}`;
+  }
+  // One set aside, and followed by nothing while it waits (SetAsideWaits): which it is, and then for what.
+  static waitsAside(aim: string, why = ''): string {
+    const rest = why.startsWith(this.waits) ? Words.upper(why.slice(this.waits.length)) : why;
+    return `${this.aside}${this.title(aim)}.${rest ? ` ${rest}` : ''}`;
   }
   private static readonly waits = 'Your aim waits: ';
+  private static readonly aside = 'An aim you set aside waits: ';
   // An aim by its first clause, as a title: what the aim is, before what it says of it. A comma or a point within a
   // number ends no clause ("Follow your aim to keep 9", of 9,000 coin: OR-12953).
   static title(aim: string): string { return AimWords.title(aim); }

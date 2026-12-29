@@ -228,6 +228,7 @@ export class Campaign implements WatchHost {
   // name: a reading kept by the world's reads that asks one is kept by it too (in its key, or KeptParts' from).
   get elapsed(): number { return this.current.elapsed; } get minutes() { return this.current.minutes; }
   get following() { return this.current.following; } get waits() { return this.current.waits; }
+  get setAside(): readonly string[] { return this.current.resume?.aside ?? []; }
   get partyIds(): readonly string[] { return this.current.partyIds; } get creatureStore() { return this.creatures; }
   get readWorld() { return KeptReading.memo.bind(KeptReading, this.world); }
   // The record (and, while a command is under way, the parts of it done, held by its result: CommandRecord.history),

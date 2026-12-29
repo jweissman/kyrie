@@ -51,6 +51,7 @@ export class Supposed implements CampaignView {
   get running() { return this.of.running; } get readout() { return this.of.readout; }
   get live() { return this.of.live; } get creatureStore() { return this.of.creatureStore; }
   get following() { return this.of.following; } get waits() { return this.of.waits; }
+  get setAside() { return this.of.setAside; }
   get history() { return this.of.history; } get fighting() { return this.of.fighting; }
   get schemaList() { return this.of.schemaList; } get operators() { return this.of.operators; }
 }

@@ -41,6 +41,8 @@ export interface CampaignView {
   readonly creatureStore: Pick<CreatureStore, 'version' | 'versionOf' | 'ids' | 'has' | 'peek' | 'live'>;
   readonly following: Readonly<NonNullable<CampaignState['following']>> | undefined;
   readonly waits: CampaignState['waits'];
+  // The aims set aside for one ended since, none followed until one of them has a step (Pursuit.resume), latest last.
+  readonly setAside: readonly string[];
   // A reading kept while nothing it read of the world is written (KeptReading.memo).
   readonly readWorld: (key: object, read: () => unknown, options?: { keep?: boolean; scope?: object }) => unknown;
   // What has been done: its record, and whether a command is open on it or a fight of one waits on the player.
