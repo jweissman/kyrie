@@ -45,7 +45,7 @@
   top: calc(var(--safe-y, var(--safe-t)) - 12px); display: flex; align-items: center; gap: 12px; box-sizing: border-box;
   max-width: calc(var(--likeness-w) - var(--safe-x, var(--safe-l)) - 16px); padding: 12px 16px; background: var(--ground); }
 .speaker .said-of { min-width: 0; }
-.speaker .n { margin: 0; font: var(--t-title); letter-spacing: 0; color: var(--ivory); text-wrap: balance; }
+.speaker .n { margin: 0; font: var(--type-title); letter-spacing: 0; color: var(--ivory); text-wrap: balance; }
 .speaker .r { margin: 6px 0 0; font: 400 13.5px/1.4 var(--do); color: var(--dim); text-wrap: pretty; }
 .speaker .seal { display: none; flex: none; width: 40px; height: 40px; padding: 8px; box-sizing: border-box;
   border: 1px solid var(--edge-strong); border-radius: 50%; fill: none; stroke: var(--accent-line); stroke-width: 1.4;
