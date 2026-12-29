@@ -9,6 +9,7 @@ import { Engaged } from './engaged';
 import { GlanceLines } from './glance-lines';
 import { GlancePage, type Telling } from './glance-page';
 import type { Glance as View, Promoted } from './glance-types';
+import { SetAsideWaits } from './set-aside-waits';
 import { GoldSaid } from './gold-said';
 import { Grounds } from './grounds';
 import { HeldActs, type Host } from './held-acts';
@@ -105,8 +106,10 @@ export class Glance {
       ...stood.length ? { stood } : {}, ...still ? { still } : {}, ...after ? { after } : {} };
   }
   // What it says of the company and of the way on: how each stands, what bars it, and why the gold stops.
+  // With none followed, why the one set aside is not gone back to (SetAsideWaits); not over a hand of cards.
   private static wants({ campaign, screen, reading, helped, leads: { acts, continuance, past } }: GlancePage): Wants {
-    const gold = GoldSaid.drawn(continuance, helped, acts, past);
+    const aside = screen.engaged ? undefined : SetAsideWaits.said(campaign, screen);
+    const gold = [...GoldSaid.drawn(continuance, helped, acts, past), ...aside ? [aside] : []];
     return { state: this.state(screen, gold), bars: Threshold.barred(screen, reading.named, campaign), gold };
   }
   // The aim this place is about, if one is; said on coming somewhere new, at the opening and on resuming, and when the

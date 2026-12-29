@@ -1,0 +1,47 @@
+import { describe, expect, it } from 'bun:test';
+import { SceneTold } from '../../src/frame/scene-told';
+import { AimSaid } from '../../src/presentation/aim-said';
+import { Undertakings } from '../../src/presentation/undertakings';
+import { Tiny } from '../support/tiny';
+
+// An aim met while the one set aside for it still waits: the page says which waits, and for what, where nothing is
+// followed (OR-13501). The delver brought home, no row was gold for eight pages and none said why
+// (impatient-presser-v3-12, P138 to P151).
+const barrow = `
+  Place yard "the yard" is room outdoors.
+  Place barrow "the barrow" is site.
+  Place mouth "the barrow's mouth" is room within barrow outdoors.
+  Place cell "the cell" is room within barrow indoors.
+  Place den "the den" is room within barrow indoors.
+  Passage track "the track" is path between yard and mouth.
+  Passage stair "the stair" is path between mouth and cell.
+  Passage crack "the crack" is path between cell and den.
+  Person dead "the restless dead" at den { Role "bones, and awake". Species wolf. Numbers 6. Level 5. Lair den. }
+  Relation delved(group). Relation told(group).
+  Rule telling when at(party, yard) and been(party, cell) and not told(party) { Assert told(party). }
+  Objective delve when not delved(party) toward barrow "Bring the ring up out of {barrow}.".
+  Objective tell when not told(party) toward yard "Take word of the dead home to {yard}.".
+  Company party "You" of 1 at yard.
+  Goal false.`;
+describe('an aim set aside, the other met', () => {
+  it('is said to wait, and for what, on each page until something is followed', async () => {
+    const t = (await Tiny.start(barrow, { horizon: ['needs', 'inhabitants', 'conflict'] })).follow('delve');
+    for (const go of ['track,t__mouth', 'stair,t__cell']) { await t.perform(`go(t__${go})`); }
+    t.follow('tell');
+    const lines = () => SceneTold.wanted(t.glance).filter(l => l.startsWith('An aim you set aside'));
+    expect(lines()).toEqual([]);
+    for (const go of ['stair,t__mouth', 'track,t__yard']) { await t.perform(`go(t__${go})`); }
+    expect(Undertakings.followed(t.campaign)).toBeUndefined();
+    expect(lines()).toHaveLength(1);
+    expect(lines()[0]).toMatch(/^An aim you set aside waits: Bring the ring up out of the barrow\. /);
+    expect(lines()[0]).toMatch(/more hands, or more seasoning, first\.$/);
+    // Told whole once; then which it is, for as long as nothing is followed.
+    await t.perform('wait');
+    expect(lines()).toEqual(['An aim you set aside waits: Bring the ring up out of the barrow.']);
+    t.follow('delve');
+    expect(lines()).toEqual([]);
+  });
+  it('is named alone where nothing says for what', () => {
+    expect(AimSaid.waitsAside('Find Sarra. She went down.')).toBe('An aim you set aside waits: Find Sarra.');
+  });
+});
