@@ -69,11 +69,6 @@ export class AimCase {
   care(cures = true): Way {
     return this.once(`care ${cures}`, () => Homeward.way(this.campaign, this.screen, this.open, cures));
   }
-  // The first, as a row led for it, which says so where it goes toward a bed.
-  get tended(): Candidate | undefined {
-    const { bed } = this.care();
-    return bed && bed.choice === this.care(false).bed?.choice ? DailyNeeds.toward(bed) : bed;
-  }
   get abed(): Candidate | undefined {
     const { bed } = this.care(false);
     return bed && DailyNeeds.toward(bed);

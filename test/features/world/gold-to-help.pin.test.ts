@@ -247,11 +247,12 @@ describe('World › The leave carries the aim on', () => {
 // OR-10191): what the banner claims there, of the deep and of a healer, the world bears out.
 describe('World › The banner said true, back at the shrine', () => {
   it('claims no seasoning nor want of a healer the world does not bear out, back at the shrine', async () => {
-    // Twenty-five rows end in the workings below, whichever level or room of them: which one was pinned, and moved five
-    // times with what the page led to first, while what is claimed at the shrine stayed as it was. The way back in is
-    // led from there, to the sister herself (OR-12835), by the crypt under the church, which opens on the workings
-    // (DR-510, 28 December; by the air shaft Wenna went in by, until then).
-    expect(await ImpatientWalk.shrine()).toEqual({ at: expect.stringMatching(/^region__s1_(ud_|crypt)/),
+    // Twenty-five rows led first bring her home by herself, with all she can carry, to who buys it: the banner says so
+    // at the shrine too, and that her errand will wait (OR-13340). Sold, the way back in is led from there, to the
+    // sister herself (OR-12835), by the crypt under the church, which opens on the workings (DR-510, 28 December; by
+    // the air shaft Wenna went in by, until then).
+    expect(await ImpatientWalk.shrine()).toEqual({ at: 'region__s1_shop',
+      sale: 'You can carry no more: Myriil at the gate of Grovewatch buys such things, and your errand will wait.',
       back: ['exit:region__s1_crypt', []],
       down: [{ kind: 'gilded', witness: 'region__s1_priest#talk', need: true, said: ImpatientWalk.tended }, []] });
   }, 120000);

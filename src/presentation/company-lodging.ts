@@ -22,7 +22,7 @@ export interface Earned { who: string; you: boolean; level: number }
 export class CompanyLodging {
   // Where a bed is to be had from here, in a settlement at night, weary or hurt, when no one here offers one: whoever
   // offers lodging, where they are, through a door or across the town (RL1, T176: OR-7534).
-  // Or by day, hurt (AimAside.hurt), with a level earned to be taken by it (grown, OR-11141), or with nothing else on,
+  // Or by day, hurt (Outing.needing), with a level earned to be taken by it (grown, OR-11141), or with nothing else on,
   // a site emptied until first light (EmptyBelow, OR-10570): needed.
   // The company's own room first, whoever lets a bed where it stands (OR-8543: a loft bought, and at night the
   // innkeeper's pallet led to).
@@ -56,14 +56,31 @@ export class CompanyLodging {
   }
   // Where whoever gives the company a bed is.
   private static owed(campaign: CampaignView): Set<string | undefined> {
+    return this.stand(campaign, this.giving(campaign));
+  }
+  private static giving(campaign: CampaignView): string[] {
     const w = campaign.world, company = campaign.playerActor ?? 'party';
-    return new Set(!w.relates('onTheHouse') ? [] : w.related('onTheHouse')
-      .filter(r => r.args[1] === company && w.test(ModuleWriter.call('able', r.args[0]!)))
-      .map(r => w.one('at', r.args[0]!)).filter(Boolean));
+    return !w.relates('onTheHouse') ? [] : w.related('onTheHouse')
+      .filter(r => r.args[1] === company && w.test(ModuleWriter.call('able', r.args[0]!))).map(r => r.args[0]!);
+  }
+  // Every room the company knows of with a bed it can have, its own, one given it or one it has the fee of; and with a
+  // healer whose fee it has (services.kyr's offers). As it knows them (CompanyRecall.shop): where it saw whoever it is,
+  // or by their sign, never where they have gone since with nobody to tell it.
+  static beds(campaign: CampaignView): string[] {
+    return [...this.own(campaign), ...this.known(campaign, [...this.giving(campaign), ...this.hosts(campaign)])];
+  }
+  static healers(campaign: CampaignView): string[] {
+    return this.known(campaign, this.hosts(campaign, true, 'healing'));
+  }
+  private static known(campaign: CampaignView, who: string[]): string[] {
+    return who.flatMap(id => CompanyRecall.shop(campaign, id) ?? []);
   }
   private static rooms(campaign: CampaignView, paid: boolean): Set<string | undefined> {
+    return this.stand(campaign, this.hosts(campaign, paid));
+  }
+  private static stand(campaign: CampaignView, who: string[]): Set<string | undefined> {
     const w = campaign.world;
-    return new Set(this.hosts(campaign, paid).map(id => w.one('at', id)).filter(Boolean));
+    return new Set(who.map(id => w.one('at', id)).filter(Boolean));
   }
   // A step from here: through a door, or across the town.
   static near(screen: Screen): { id: string }[] {
@@ -119,13 +136,13 @@ export class CompanyLodging {
   static payable(campaign: CampaignView): boolean {
     return !!this.own(campaign).size || !!this.owed(campaign).size || !!this.hosts(campaign).length;
   }
-  // Who lets a bed whose fee the company has; or, not paid, has not. Not one who will have none of the company, unless
-  // they can be brought round (cold).
-  private static hosts(campaign: CampaignView, paid = true): string[] {
+  // Who lets a bed, or heals, whose fee the company has; or, not paid, has not. Not one who will have none of it,
+  // unless they can be brought round (cold).
+  private static hosts(campaign: CampaignView, paid = true, kind = 'lodging'): string[] {
     const w = campaign.world;
     if (!w.relates('offers') || !w.relates('serviceOf')) { return []; }
     const purse = w.number(ModuleWriter.call('quantity', campaign.playerActor ?? 'party', 'gold'));
-    return w.related('offers').filter(r => w.test(ModuleWriter.call('serviceOf', r.args[1]!, 'lodging'))
+    return w.related('offers').filter(r => w.test(ModuleWriter.call('serviceOf', r.args[1]!, kind))
       && w.number(ModuleWriter.call('fee', r.args[1]!)) <= purse === paid
       && (!this.is(campaign, 'refusesService', r.args[0]!) || this.is(campaign, 'soured', r.args[0]!)))
       .map(r => r.args[0]!);
@@ -206,13 +223,5 @@ export class CompanyLodging {
   // asked nothing of who stood there, and never got up (OR-13287). The one rule, for whoever leads a company to rest.
   static resting(cands: readonly Candidate[], { people }: Partial<Pick<Screen, 'people'>>): Candidate | undefined {
     return people?.some(p => Marks.threat(p)) ? undefined : cands.find(c => this.mends(c));
-  }
-  static rest<P>(cands: Candidate[], needs: { hurt: Set<string>; settled: boolean; threat?: boolean },
-    promote: { gild(c: Candidate): P; wayOut(c: Candidate): P }): P[] {
-    if (!needs.hurt.size || !needs.settled) { return []; }
-    const rest = needs.threat ? undefined : cands.find(c => !c.barred && this.mends(c));
-    if (rest) { return [promote.gild(rest)]; }
-    const way = cands.find(c => !c.barred && !!c.exit && c.kind === 'way');
-    return way ? [promote.wayOut(way)] : [];
   }
 }

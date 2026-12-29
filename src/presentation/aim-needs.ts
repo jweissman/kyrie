@@ -6,7 +6,6 @@ import { AimCare } from './aim-care';
 import type { AimCase } from './aim-case';
 import { AimFriend } from './aim-friend';
 import { AimGrown } from './aim-grown';
-import { AimHurt } from './aim-hurt';
 import { AimInstead } from './aim-instead';
 import { AimKindle } from './aim-kindle';
 import { AimMeanwhile } from './aim-meanwhile';
@@ -22,6 +21,7 @@ import { CompanySenses } from './company-senses';
 import type { Promoted } from './glance-types';
 import { HandsSought } from './hands-sought';
 import { LightSought } from './light-sought';
+import { Outing } from './outing';
 import { Outmatched } from './outmatched';
 import { Promotion, type Candidate } from './promotion';
 import { SiteOutsides } from './site-outsides';
@@ -49,11 +49,9 @@ export class AimNeeds {
   static weary(c: AimCase): Answer | undefined { return AimWaits.rested(c.campaign, c.screen, c.at); }
   // Hungry in a town, what feeds it there before the aim's way on (OR-12486).
   static hungry(c: AimCase): Answer | undefined { return AimWaits.fed(c.campaign, c.screen, c.at); }
-  // Hurt, a rest or a bed before what is not yet seen (AimHurt); chosen: read again once the lead has chosen its step.
-  static hurt(c: AimCase, acts = c.acts, chosen?: true): Answer | undefined {
-    return AimHurt.rested(c.campaign.playerActor, c.screen,
-      { acts, cands: c.cands, world: c.stand, sited: this.sited.bind(this, c), ...chosen ? { chosen } : {} },
-      () => c.tended);
+  // Hurt, what mends them before what the lead has chosen (Outing).
+  static hurt(c: AimCase, acts: Promoted[]): Answer | undefined {
+    return Outing.first(c.at.turn, c.screen, { acts, cands: c.cands, sited: this.sited.bind(this, c) });
   }
   // The site of the place the aim followed goes on to; none known, undefined; one in no site, null.
   private static site(c: AimCase, to = AimAside.whither(c.campaign)): string | null | undefined {
@@ -152,8 +150,11 @@ export class AimNeeds {
     const told = AimWaits.led(c.campaign, c.at);
     return told?.continuance.kind === 'frontier' && AimWaits.hence(c.campaign) ? AimMeanwhile.until(c, told) : told;
   }
-  // More carried than can be, the way home to whoever would buy it (Laden.back).
-  static full(c: AimCase): Answer | undefined { return Laden.back(c); }
+  // More carried than can be, the way home to whoever would buy it (Laden.home), before anything of the aim's.
+  static full(c: AimCase): Answer | undefined {
+    const { turn } = c.at;
+    return turn?.why === 'full' && turn.act ? AimAnswer.before(c.acts, turn.act, turn.said) : undefined;
+  }
   // Short of coin, the way to whoever would buy what the company carries (Laden).
   static laden(c: AimCase): Answer | undefined { return Laden.step(c); }
 }

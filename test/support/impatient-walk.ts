@@ -41,22 +41,28 @@ export class ImpatientWalk {
       j.roll(roll); await j.play(step); j.roll();
     }
   }
-  // Back at the shrine from the foot of the winze, come to by the twenty-fifth row led first (five of them the night at
-  // the shrine and the level taken there, OR-11141; five the switch at the crossing and the adit it opens, OR-12830;
-  // five the light and what lay in three rooms on the way, OR-13070); then Wenna down, Tam at four, her binding tried
-  // and failed: what the banner said each time, or where it led with nothing said, and its breaches.
-  static async shrine(): Promise<{ at: string | undefined; back: [string | undefined, string[]];
-    down: [Glance['continuance'], string[]] }> {
+  // Back at the shrine with all she can carry, twenty-five rows led first on from the mill (the workings, the light and
+  // what lay in the rooms on the way, and home with it: OR-13070, OR-13340): where the banner sends her with it (sale)
+  // and, sold, the way back in; then Wenna down, Tam at four, her binding tried and failed: what the banner said each
+  // time, or where it led with nothing said, and its breaches.
+  static async shrine(): Promise<{ at: string | undefined; sale: string | undefined;
+    back: [string | undefined, string[]]; down: [Glance['continuance'], string[]] }> {
     const j = await this.tam(), c = j.campaign;
     await this.out(j);
     await this.gold(j, 25);
     const at = j.at('party');
+    j.put('party', 'region__s1_shrine');
+    const sale = this.glance(j).continuance?.said;
+    for (let n = 0; n < 6 && this.glance(j).turn?.why === 'full'; n++) {
+      const sold = c.offered().find(o => o.schema === 'sell_finds');
+      await (sold ? j.perform(sold.id, sold.id) : this.gold(j, 1));
+    }
     j.put('party', 'region__s1_shrine');
     const led = this.glance(j).continuance, to = led && 'witness' in led ? led.witness : undefined;
     const back: [string | undefined, string[]] = [led?.said ?? to,
       BannerClaims.breaches(c, this.glance(j))];
     Wounded.company(c, m => /Wenna/.test(m.name) ? 0 : 4);
     j.roll('fail'); await j.play("Bind Wenna Hale's wounds"); j.roll();
-    return { at, back, down: [this.glance(j).continuance, BannerClaims.breaches(c, this.glance(j))] };
+    return { at, sale, back, down: [this.glance(j).continuance, BannerClaims.breaches(c, this.glance(j))] };
   }
 }

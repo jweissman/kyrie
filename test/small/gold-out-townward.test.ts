@@ -2,7 +2,6 @@ import { PresenterNode } from '../../src/presentation/presenter-graph';
 import { HomeTown } from '../../src/presentation/home-town';
 import { describe, expect, it, spyOn } from 'bun:test';
 import { Homeward } from '../../src/presentation/homeward';
-import { CompanyLodging } from '../../src/presentation/company-lodging';
 import { Tiny } from '../support/tiny';
 
 // The way out of a site walked through goes toward the town, and never against the way on to the unseen (OR-8094; the
@@ -69,14 +68,13 @@ describe('the way out of a site walked through', () => {
     } finally { PresenterNode.oracle = oracle; }
   });
   it('gives way at the fallen stones to the way on toward the working unseen below the stair', async () => {
-    const home = spyOn(Homeward, 'led'), bed = spyOn(CompanyLodging, 'rest');
+    const home = spyOn(Homeward, 'led');
     try {
-      const t = await walked(true, () => { home.mockClear(); bed.mockClear(); });
+      const t = await walked(true, () => { home.mockClear(); });
       expect(led(t)[0]).toMatch(/^leads Down to the stair/);
       expect(led(t).some(x => x.startsWith('out '))).toBe(false);
       expect(home).not.toHaveBeenCalled();
-      expect(bed).not.toHaveBeenCalled();
-    } finally { home.mockRestore(); bed.mockRestore(); }
+    } finally { home.mockRestore(); }
   });
   it('goes toward the town from the root cellar, not down the seam to the stair', async () => {
     const t = await walked(false);
