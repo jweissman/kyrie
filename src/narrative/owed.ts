@@ -1,5 +1,5 @@
 import type { CampaignView } from '../campaign-view';
-import type { Change, Module, Operator, Predicate, World } from 'kyr-lang';
+import type { Change, Module, Objective, Operator, Predicate, World } from 'kyr-lang';
 import { Valuable } from './valuable';
 import type { ItemCatalog } from '../item-catalog';
 
@@ -80,6 +80,24 @@ export class Owed {
   static due(module: Module, topic: string): boolean {
     return this.done(module.actions.find(a => a.id === topic)?.requires);
   }
+  // What the company knows that it is owed: of the aims it holds, each that ends as somebody is told that a thing is
+  // done, and pays for it; who pays, and how much coin.
+  static debts(module: Module, held: readonly Objective[]): { who: string; coin: number }[] {
+    return held.flatMap(o => {
+      const wants = new Set([...this.denied(o.when), ...o.until?.kind === 'call' ? [this.key(o.until)] : []]);
+      const pays = module.actions.find(a => !!a.speaker && wants.size > 0 && this.spoken(module).has(a.id)
+        && a.success.some(c => c.kind === 'assert' && wants.has(this.key(c.call))) && this.done(a.requires));
+      const coin = (pays?.success ?? []).reduce((n, c) => n + (c.kind === 'increase' && c.value.kind === 'number'
+        && c.call.name === 'quantity' && c.call.args[0] === 'actor' && c.call.args[1] === 'gold' ? c.value.value : 0), 0);
+      return coin > 0 ? [{ who: pays!.speaker!, coin }] : [];
+    });
+  }
+  // What an aim waits to have so, where its author names no other end: the calls its condition denies.
+  private static denied(p: Predicate): string[] {
+    return p.kind === 'and' ? [...this.denied(p.left), ...this.denied(p.right)]
+      : p.kind === 'not' && p.value.kind === 'call' ? [this.key(p.value)] : [];
+  }
+  private static key({ name, args }: { name: string; args: readonly string[] }): string { return [name, ...args].join('\u0000'); }
   private static done(p: Predicate | undefined): boolean {
     switch (p?.kind) {
       case 'and': return this.done(p.left) || this.done(p.right);

@@ -96,7 +96,8 @@ export class TownFirst {
   private static rows(page: GlancePage, gold: Promoted | undefined, bed: boolean): Promoted[] {
     const { needs } = page.reading, open = page.rows.led.filter(c => !c.barred && !c.held && !c.spent);
     const sale = needs.sale && Laden.row(open, needs.sale, page.here);
-    const owed = open.find(c => this.due(page, c.leaves?.owed));
+    const owed = open.find(c => this.due(page, c.leaves?.owed))
+      ?? open.find(c => ['way', 'travel'].includes(c.kind) && c.whys.includes('owed'));
     const tired = !bed && (needs.weary || needs.hurt.size > 0 || page.screen.party.some(CompanyLodging.grown)
       || (needs.night && !!gold && CompanyLodging.payable(page.campaign) && this.abroad(page)));
     // What feeds a company with none in its pack is had with the coin of the sale, and by whoever buys, most often.

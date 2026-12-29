@@ -78,7 +78,7 @@ export class Laden {
   // town, whose ground they are, its buyer an hour and a half off had stood before the aim's own step on eight pages
   // running, for a twist of betony (OR-12908).
   private static readonly errand = 30;
-  private static about(screen: Town['screen']): string[] {
+  static about(screen: Town['screen']): string[] {
     return [...screen.exits.filter(e => e.local).map(e => e.destination.id),
       ...(screen.around ?? []).filter(d => d.minutes <= this.errand).map(d => d.id)];
   }
