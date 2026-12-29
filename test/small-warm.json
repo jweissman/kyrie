@@ -1559,6 +1559,7 @@
     "test/small/zx-depth-said.test.ts": 9,
     "test/small/zx-light.test.ts": 105,
     "test/small/gear-below.test.ts": 911,
-    "test/small/gear-camp.test.ts": 123
+    "test/small/gear-camp.test.ts": 123,
+    "packages/kyr-lang/test/spreading.test.ts": 72
   }
 }
