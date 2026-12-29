@@ -38,13 +38,47 @@ Module world_elements "Fire, frost and other elements let loose in a place" {
   // it, and its author answers the try (`Event … when tried(pane, shattering)`), never the spell.
   Entity shattering: verb "rung".
   Initially Assert elementVerb(sonic, shattering).
-  // Sound is heard beyond its place (OR-8348: the build that cannot sneak). A great sound rings and is gone: loud
-  // where it was let loose (exposedTo(place, sonic), the engine's, whatever made it), it brings whoever of the next
-  // rooms comes to a noise (inhabitants.kyr's: those a noise at the way in draws out, their party with them) by a way
-  // both can go, and then it is over, to be heard afresh the next time.
-  Rule sound_carries heard at ?p when exposedTo(?p, sonic) and connects(?w, ?q, ?p) and connects(?w, ?p, ?q)
-    and at(?g, ?q) and comesToNoise(?g) and able(?g) and not routed(?g) and passable(?w, ?g) says "The sound carries." {
-    Assert at(?g, ?p). }
+  // A great sound is heard beyond its place (OR-8348: the build that cannot sneak; OR-13580). It rings and is gone: let
+  // loose where it was made (exposedTo(place, sonic), the engine's, whatever made it), it goes along the ways, and
+  // whoever hears it and comes to a noise (inhabitants.kyr's: those a noise at the way in draws out, their party with
+  // them) comes one room nearer, by a way they can go; and then it is over, to be heard afresh the next time. Through a
+  // shut door it is heard still, and whoever hears it cannot come.
+  Rule sound_carries heard at ?p when exposedTo(?p, sonic) and comesToNoise(?g) and at(?g, ?q) and able(?g)
+    and not routed(?g) and strongAt(?p, sonic, ?q) >= 1 and connects(?w, ?q, ?r) and connects(?w, ?r, ?q)
+    and passable(?w, ?g) and strongAt(?p, sonic, ?r) > strongAt(?p, sonic, ?q) says "The sound carries." {
+    Assert at(?g, ?r). }
   Rule sound_dies when exposedTo(?p, sonic) { Retract exposedTo(?p, sonic). }
+  // Smoke (OR-13580). What smokes when it is put to the flame does so for an hour. It fills the place it is in, the next
+  // ones after ten minutes, and is a thread in the ones past those; through a shut door only a thread goes.
+  Entity smoke: element "smoke". Initially Set goesFar(smoke) to 3.
+  Relation smokes(entity).
+  Rule smoke_begins when smokes(?t) and tried(?t, burning) {
+    Retract smokes(?t). Assert gives(?t, smoke). Set givesFrom(?t, smoke) to watch(clock) + 1.
+    Set givesUntil(?t, smoke) to watch(clock) + 7. }
+  Rule smoke_ends when gives(?t, smoke) and watch(clock) >= givesUntil(?t, smoke) { Retract gives(?t, smoke). }
+  Query smokeIn(p: place) means gives(?t, smoke) and strongAt(?t, smoke, p) >= 2.
+  Query lessSmoke(q: place, r: place) means gives(?t, smoke) and strongAt(?t, smoke, r) < strongAt(?t, smoke, q).
+  // Told by the smell, which the dark takes nothing from: that it is thick here, or else by which way it comes.
+  Observe smoke_here at ?p by smell when smokeIn(?p) "The smoke in here stings your eyes.".
+  Query smokeBeside(w: passage, q: place) means gives(?t, smoke) and company(?c) and at(?c, ?p) and not smokeIn(?p)
+    and connects(w, ?p, q) and strongAt(?t, smoke, ?p) >= 1 and strongAt(?t, smoke, q) > strongAt(?t, smoke, ?p).
+  Observe smoke_beside beside ?w by smell when smokeBeside(?w, ?q) "Smoke is coming out of {?q}.".
+  // Whoever breathes does not stay in thick smoke. One that would quit its place if it were warned off (quitsWarned)
+  // leaves it for good, by a way that is not shut to where there is less, and never by the company; with no such way,
+  // it comes out at a company next door, which waits for it, ready, as for one drawn out. What does not breathe stays
+  // (breathless: inhabitants.kyr).
+  Query wayOut(q: place) means connects(?w, q, ?r) and not barred(?w) and lessSmoke(q, ?r)
+    and not (company(?c) and at(?c, ?r)).
+  Query choking(g: group, q: place) means at(g, q) and smokeIn(q) and able(g) and not breathless(g) and not company(g)
+    and not (company(?c) and at(?c, q)) and not routed(g).
+  Rule smoked_off heard at ?p when gives(?t, smoke) and quitsWarned(?g) and choking(?g, ?q) and wayOut(?q)
+    and company(?c) and at(?c, ?p) and connects(?w, ?p, ?q) says "Something in {?q} gets up and goes." {
+    Assert warnedOff(?g, ?c). Assert shedAt(?g, ?q). Retract at(?g, ?q). Assert quit(?g). }
+  Rule smoked_off_unheard when gives(?t, smoke) and quitsWarned(?g) and choking(?g, ?q) and wayOut(?q) and company(?c) {
+    Assert warnedOff(?g, ?c). Assert shedAt(?g, ?q). Retract at(?g, ?q). Assert quit(?g). }
+  Rule smoked_out heard at ?p when gives(?t, smoke) and choking(?g, ?q) and (quitsWarned(?g) or drawable(?g))
+    and not keepsWater(?g) and not wayOut(?q) and company(?c) and at(?c, ?p) and connects(?w, ?q, ?p)
+    and passable(?w, ?g) and not tolerates(?g, ?c) says "{?g} comes out of the smoke at you." {
+    Assert at(?g, ?p). Assert awaits(?c, ?g). }
   Goal false.
 }

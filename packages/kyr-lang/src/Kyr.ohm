@@ -88,7 +88,7 @@ Kyr <: KyrEffect {
     | "." -- plain
   Anchor = "at" term -- at
          | "near" term -- near
-         | "beside" ident WayEnd? -- beside
+         | "beside" term WayEnd? -- beside
          | "within" term -- within
   Objective = "Objective" ident ObjectiveAfter? "when" Predicate ObjectiveUntil? ObjectiveToward? string "."
   // The aim it is the next step of (OR-12937): that one ended, a player who followed it follows this one.

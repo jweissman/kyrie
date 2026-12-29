@@ -64,7 +64,7 @@
     "elements": {
       "care": "ability, canCast: a spell that looses an element",
       "probing": "burning: fire's try",
-      "inhabitants": "drawable: who comes to a great sound"
+      "inhabitants": "drawable, quitsWarned, awaits: who comes to a great sound, and who leaves a place for the smoke in it"
     },
     "devotion": {},
     "venturing": {

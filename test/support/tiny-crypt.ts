@@ -35,7 +35,7 @@ export class TinyCrypt {
   Initially Assert holdsTongue(v_priest).
   ${KyrTemplates.fill(sections.flatMap(x => x.lines), values).join('\n  ')}
   ${more}
-  Company party "You" of ${callings.length} at road.`, { horizon: ['bonds', 'inhabitants', 'belongings', 'conflict', 'probing', ...beyond], seed: 'crypt', ...base ? { base } : {},
+  Company party "You" of ${callings.length} at road.`, { horizon: ['bonds', 'inhabitants', 'belongings', 'conflict', 'probing', 'elements', ...beyond], seed: 'crypt', ...base ? { base } : {},
       party: callings.map((classId, i) => ({ name: ['Wren', 'Ash', 'Bryn', 'Cole'][i]!, raceId: 'human', classId })) });
   }
   static readonly foe = 't__v_crypt_foe';

@@ -271,11 +271,16 @@
     Result "At the second recitation the lid settles. Frost melts.".
   }
 --- barricade
+  // Pulled down, or put to the flame: it burns with more smoke than fire, and the smoke goes where it can (elements.kyr).
   Thing {id} {!label} at {room} {
     State standing {!seen}.
     State down "{called} lies in splinters, and the room is clear.".
+    State burnt "{called} is black ends and ash, and the room is clear.".
     Change pull "Pull {the} down" from standing to down.
+    Tries burning.
   }
+  Initially Assert smokes({id}).
+  Rule {id}_burns heard at {room} when state({id}, standing) and tried({id}, burning) says "{called} goes up, more smoke than flame." { Assert state({id}, burnt). }
 --- ward
   Thing {id} {!label} at {room} {
     State standing {!seen}.

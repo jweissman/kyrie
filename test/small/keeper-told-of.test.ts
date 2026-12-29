@@ -26,10 +26,10 @@ describe('the keeper of a deep place', () => {
       const heart = lines.flatMap(l => /^ {2}Person w_keeper ".*?" at (\w+)/.exec(l)?.[1] ?? [])[0]!;
       const ways = lines.flatMap(l => /^ *Passage \w+ ".*?" is \w+ between (\w+) and (\w+)/.exec(l)?.slice(1) ?? [])
         .flatMap((id, i, all) => id === heart ? [all[i % 2 ? i - 1 : i + 1]!] : []);
-      const told = lines.filter(l => l.startsWith('  Observe w_keeper_heard_')
-        && l.includes(` as sound when able(w_keeper) and at(w_keeper, ${heart}) `)).map(l => / at (\w+) as sound/.exec(l)![1]);
       expect(ways.length).toBeGreaterThan(0);
-      expect(new Set(told)).toEqual(new Set(ways));
+      // In its own words, by the rules' one way of telling what comes from a next room (gives; OR-13580).
+      expect(lines.filter(l => /^ {2}Observe w_keeper_heard beside \?w as sound /.test(l))).toHaveLength(1);
+      expect(lines.join('\n')).toContain('Initially Assert gives(w_keeper, w_keeper_sound).');
       expect(lines.filter(l => l.includes('drawable(w_keeper)'))).toEqual([]);
     });
   }

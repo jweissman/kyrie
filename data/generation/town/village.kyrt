@@ -90,8 +90,35 @@
   // A beast, whether or not it still breathes: it can be fed, or met by whatever way a calling has with such a thing.
   Initially Assert bandSort({t}_crypt_foe, sort_beast).
   Initially Assert unlit({t}_crypt). Initially Assert unlit({t}_crypt_bones). Initially Assert unlit({t}_crypt_vault).
-  Observe {t}_crypt_trap at {t}_shrine as fixture when true "A trapdoor stands open in the floor, and steps go down." teaches {t}_crypt_way.
-  Observe {t}_crypt_scene at {t}_crypt as fixture when true "Low vaults on thick pillars. The names of {town}'s dead are cut in the floor, the oldest worn to nothing.".
+  // The trapdoor is shut and lifted from the church, and whoever is below can always put a shoulder to it. Shut, it holds
+  // back whatever is loose below (barred, which strongAt counts two): offered to whoever has been down.
+  Observe {t}_crypt_trap at {t}_shrine as fixture when state({t}_crypt_lid, raised) "A trapdoor stands open in the floor, and steps go down." teaches {t}_crypt_way.
+  Thing {t}_crypt_lid "the trapdoor" on {t}_crypt_stair from {t}_shrine {
+    State raised "".
+    State shut blocking "The trapdoor in the floor is shut.".
+    Change shut "Shut the trapdoor" from raised to shut when been(party, {t}_crypt).
+    Change lift "Lift the trapdoor" from shut to raised.
+  }
+  Initially Assert barsFrom({t}_crypt_lid, {t}_shrine).
+  Observe {t}_crypt_scene at {t}_crypt as fixture when true "Low vaults on thick pillars. The names of {town}'s dead are cut in the floor.".
+  // What can be burnt down here smokes the beast out, and the church with it if the trapdoor is left open (elements.kyr).
+  Thing {t}_crypt_hassocks "the old hassocks" at {t}_crypt {
+    State dry "Old straw hassocks are heaped in a corner.".
+    State lit "The hassocks smoulder.".
+    State ash "The hassocks are ash.".
+    Tries burning.
+  }
+  Initially Assert smokes({t}_crypt_hassocks).
+  Rule {t}_hassocks_lit when state({t}_crypt_hassocks, dry) and gives({t}_crypt_hassocks, smoke) { Assert state({t}_crypt_hassocks, lit). }
+  Rule {t}_hassocks_out when state({t}_crypt_hassocks, lit) and not gives({t}_crypt_hassocks, smoke) { Assert state({t}_crypt_hassocks, ash). }
+  Relation {t}_smoked(place).
+  Rule {t}_smoke_up when gives({t}_crypt_hassocks, smoke) and strongAt({t}_crypt_hassocks, smoke, {t}_shrine) >= 2 once { Assert {t}_smoked({t}_shrine). }
+  Rule {t}_smoke_blamed when {t}_smoked({t}_shrine) and at(party, {t}_shrine) and alert({t}_priest) and at({t}_priest, {t}_shrine) and not hostile({t}_priest, party) says "{{t}_priest} is coughing. 'That trapdoor shuts, you know.'" { Retract {t}_smoked({t}_shrine). Decrease standingWith({t}_priest, party) by 1. }
+  // The beast is heard from the crypt before it is met (data/rules/inhabitants.kyr's comesBeside), and quits the place if it
+  // is warned off or smoked out.
+  Entity {t}_crypt_sound: element "{sound}". Initially Assert gives({t}_crypt_foe, {t}_crypt_sound).
+  Observe {t}_crypt_foe_heard beside ?w as sound when comesBeside(?w, ?q, {t}_crypt_sound) "From {?q} comes {sound}.".
+  Initially Assert quitsWarned({t}_crypt_foe).
   Observe {t}_crypt_bones_scene at {t}_crypt_bones as fixture when not knows(party, {t}_crypt_quiet) "Skulls rise to the roof on either side. Some have been pulled down and lie about the floor.".
   Observe {t}_crypt_bones_straight at {t}_crypt_bones as fixture when knows(party, {t}_crypt_quiet) "Skulls rise to the roof on either side. Every skull is back in its row.".
   Observe {t}_crypt_vault_scene at {t}_crypt_vault as fixture when true "A stone man lies on a stone bed with his hands crossed. The wall at his head has been broken in from the other side.".
@@ -165,6 +192,7 @@
   }
 --- foe rat
 >> heard Something gnaws down in my crypt all night, and by day it has stopped hiding.
+>> sound a low, steady gnawing
   Person {t}_crypt_foe "the great rat of the bone-house" at {t}_crypt_bones {
     Role "a rat the size of a dog, fat and bold". Species rat. Variant great. Numbers 1. Level 1. Temperament territorial. Lair {t}_crypt_bones. Guards {t}_crypt_slab.
     State {t}_crypt_held blocking "The rat lies across the founder's slab.".
@@ -174,8 +202,9 @@
   Observe {t}_crypt_bones_after at {t}_crypt_bones as fixture when dead({t}_crypt_foe) and not knows(party, {t}_crypt_quiet) "Nothing gnaws in here now. The rat had made its nest of hymn pages.".
 --- foe cat
 >> heard We buried the church cat at harvest. Something is down in my crypt, and it mews.
+>> sound a mew with no breath in it
 >> lost the cat's bell
-  Initially Assert bandSort({t}_crypt_foe, sort_dead).
+  Initially Assert bandSort({t}_crypt_foe, sort_dead). Initially Assert breathless({t}_crypt_foe).
   Person {t}_crypt_foe "the dead cat of the bone-house" at {t}_crypt_bones {
     Role "the church cat, some months buried, still at its rounds". Species cat. Variant zombie. Numbers 1. Level 1. Temperament territorial. Lair {t}_crypt_bones. Guards {t}_crypt_slab.
     State {t}_crypt_held blocking "The cat sits on the founder's slab.".
@@ -188,6 +217,7 @@
   Item {t}_crypt_lost "the church cat's bell" is {t}_crypt_lost_kind nowhere.
 --- foe spider
 >> heard There is a web across my crypt steps, and I cannot find the choirboy's hat.
+>> sound a dry scratching
 >> lost the choirboy's hat
   Person {t}_crypt_foe "the spider of the bone-house" at {t}_crypt_bones {
     Role "a pit spider as big as a cat, with a web strung from skull to skull". Species spider. Variant pit. Variant young. Variant stiff. Numbers 1. Level 1. Temperament territorial. Lair {t}_crypt_bones. Guards {t}_crypt_slab.
@@ -201,6 +231,7 @@
   Item {t}_crypt_lost "a choirboy's hat" is {t}_crypt_lost_kind nowhere.
 --- foe centipede
 >> heard There are feet under my floor at prayers. A great many, and all in step.
+>> sound the tick of a great many feet
   Person {t}_crypt_foe "the centipede of the bone-house" at {t}_crypt_bones {
     Role "a centipede as long as an arm, wound in and out of the skulls". Species centipede. Numbers 1. Level 1. Temperament territorial. Lair {t}_crypt_bones. Guards {t}_crypt_slab.
     State {t}_crypt_held blocking "The centipede lies in coils on the founder's slab.".
@@ -210,6 +241,7 @@
   Observe {t}_crypt_bones_after at {t}_crypt_bones as fixture when dead({t}_crypt_foe) and not knows(party, {t}_crypt_quiet) "The skulls have stopped rattling.".
 --- foe badger
 >> heard Something in my crypt snores through the sermon.
+>> sound a slow snoring
   Person {t}_crypt_foe "the badger of the bone-house" at {t}_crypt_bones {
     Role "an old badger, bedded down in a heap of ribs". Species badger. Numbers 1. Level 1. Temperament territorial. Lair {t}_crypt_bones. Guards {t}_crypt_slab.
     State {t}_crypt_held blocking "The badger's bed is against the founder's slab.".
@@ -219,6 +251,7 @@
   Observe {t}_crypt_bones_after at {t}_crypt_bones as fixture when dead({t}_crypt_foe) and not knows(party, {t}_crypt_quiet) "The badger's bed of ribs is kicked all over the floor.".
 --- foe adder
 >> heard I found a cast skin on the crypt steps, as long as my leg. Whoever left it is still down there.
+>> sound a long, dry slither
   Person {t}_crypt_foe "the adder of the bone-house" at {t}_crypt_bones {
     Role "an old adder, coiled in a skull too small for it". Species snake. Numbers 1. Level 1. Temperament territorial. Lair {t}_crypt_bones. Guards {t}_crypt_slab.
     State {t}_crypt_held blocking "The adder lies along the founder's slab.".
@@ -228,6 +261,7 @@
   Observe {t}_crypt_bones_after at {t}_crypt_bones as fixture when dead({t}_crypt_foe) and not knows(party, {t}_crypt_quiet) "The skull the adder had for a house is empty.".
 --- foe beetle
 >> heard A red light goes round my crypt after dark, and nobody is carrying it.
+>> sound a steady clicking
   Person {t}_crypt_foe "the lamp-beetle of the bone-house" at {t}_crypt_bones {
     Role "a beetle with two red lamps in its head". Species beetle. Numbers 1. Level 1. Temperament territorial. Lair {t}_crypt_bones. Guards {t}_crypt_slab.
     State {t}_crypt_held blocking "The beetle stands on the founder's slab.".
@@ -237,6 +271,7 @@
   Observe {t}_crypt_bones_after at {t}_crypt_bones as fixture when dead({t}_crypt_foe) and not knows(party, {t}_crypt_quiet) "The beetle's lamps have gone out.".
 --- foe owl
 >> heard Something flew up my crypt steps at me without a sound, and took the candle.
+>> sound the click of a beak
 >> lost the candle
   Person {t}_crypt_foe "the owl of the bone-house" at {t}_crypt_bones {
     Role "an owl the size of a child, with a nest among the skulls". Species owl. Numbers 1. Level 1. Temperament territorial. Lair {t}_crypt_bones. Guards {t}_crypt_slab.
