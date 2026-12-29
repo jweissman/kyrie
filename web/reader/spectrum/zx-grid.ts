@@ -29,8 +29,10 @@ export class ZxGrids {
     return { k, cell, cols, rows, phone: cols < 30, sx, sy };
   }
   // The phone box is paper through the bleed. A menu can use the inset and one character
-  // beyond it on either side while keeping every letter on the grid (OR-10330).
-  static outset(grid: ZxGrid): number { return grid.phone ? 2 : 0; }
+  // beyond it on either side while keeping every letter on the grid (OR-10330). A fight's rows, which bear no mark, use
+  // a desk region's inset too (field): "Shoot with the shortbow: the dead cat" was a letter longer than its line
+  // (OR-13467).
+  static outset(grid: ZxGrid, field = false): number { return grid.phone ? 2 : field ? 1 : 0; }
   static rowWidth(grid: ZxGrid): number {
     return this.place(grid, true, 4).width * 2 - 4 + 2 * this.outset(grid);
   }

@@ -92,18 +92,20 @@ describe('what a press costs, risks or asks, in the Spectrum', () => {
   // Six men's patience, a light about to go, a way with no coming back: each a sign on the painted page's row, which
   // the Spectrum draws no signs for and had said nowhere (OR-11905).
   // At 390 "an even chance · one try" had left "Say you are only passing through" four letters a line, and "passing"
-  // broken over two (OR-12275).
-  it('stands under a row\'s words on a phone where it is of several parts, and beside them where it is one', () => {
+  // broken over two (OR-12275); and "easily won" had broken "Attack the grave-robbers" (OR-13467).
+  it('stands beside a row\'s words where their line holds both, and under them where it does not', () => {
     const drawn = (stake: string) => {
       const intent = 'Say you are only passing through', c = { ...Said.wolves, id: 't', label: intent, note: '' } as Choice;
       const app = { state: { frame: { question: { focus: { kind: 'talk' } } } },
         props: { query: new URLSearchParams() } } as unknown as ReaderApp;
       return Said.html({ rows: [ZxPlay.row(app, c, { depths: { t: { intent, title: intent, why: [], stake } } })] });
     };
-    expect(drawn('an even chance · one try')).toContain('<span class="zx-price parts">an even chance · one try</span>');
-    expect(drawn('1h 20m')).toContain('<span class="zx-price">1h 20m</span>');
-    expect(Said.css).toContain('.zx.phone .zx-row:has(.zx-price.parts) { grid-template-columns: 1ch minmax(0, 1fr); }');
-    expect(Said.css).toContain('.zx.phone .zx-price.parts { grid-column: 2; white-space: normal;');
+    expect(drawn('an even chance · one try')).toContain('<span class="zx-price stake">an even chance · one try</span>');
+    expect(drawn('easily won')).toContain('<span class="zx-price stake">easily won</span>');
+    // The words whole before what is said beside them, which goes to a line of its own; a ware's price does not.
+    expect(Said.css).toContain('.zx-row:has(.zx-price.stake) { display: flex; flex-wrap: wrap; padding-left: 2ch; }');
+    expect(Said.css).toContain('.zx-row:has(.zx-price.stake) > .zx-words { flex: 1 1 auto; max-width: 100%; }');
+    expect(['+30', '100', '1h'].map(p => ZxRows.stakes(p))).toEqual([false, false, true]);
   });
   // "Go down the stair between two of the fallen stones…": its two lines had run into each other (OR-12892).
   it('stands under a name with room between its lines, one of a line where it always stood', () => {

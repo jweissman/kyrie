@@ -16,8 +16,9 @@ import { useEffect, useState, type CSSProperties } from 'react';
 // left bar"), its words (the row's intent where the engine gives one, OR-2223, else its label), under them what more is
 // said of it (an aside: why it is shut, how many are left), and at the right what it costs where it is bought or sold.
 // No digit is drawn; the keys 1 to 9 still take a row of the page shown, unseen. Nothing in a row ever runs sideways
-// out of its cells: its words and aside wrap in the column, its price keeps its own (the owner, 29 November: a long
-// subtitle had flexed a trade's row off the page) or, of several parts on a phone, stands under them (OR-12275). Taken
+// out of its cells: its words and aside wrap in the column, a ware's price keeps its own (the owner, 29 November: a long
+// subtitle had flexed a trade's row off the page), and what an act stakes stands under its words where their line has no
+// room for both (OR-13467). Taken
 // as the engine says: at a press, or where it says hold, read at a press and taken by a hold or by Enter pressed again
 // (Press). Nothing here decides what it does.
 export interface ZxRow {
@@ -59,6 +60,9 @@ export class ZxRows {
     const say = costs.join(' · '), more = rest.join(' · ');
     return { label: d.intent, ...say ? { say } : {}, ...more ? { more } : {}, ...d.stake ? { price: d.stake } : {} };
   }
+  // Whether what stands at a row's right is words (what an act stakes: "easily won", "1h · one try"), which give way to the
+  // row's own, or a ware's price, a number in its column.
+  static stakes(price: string): boolean { return Number.isNaN(Number(price)); }
   // What is said of a row lit: what its press costs or risks, then the rest.
   static said(row: Pick<ZxRow, 'say' | 'more'>): string { return [row.say, row.more].filter(Boolean).join(' · '); }
   // What a held row says once it is read, by the hand or the keys alike: that a second press takes it (OR-11208).
@@ -118,7 +122,7 @@ export class ZxRows {
         inverse={lit} down={!!row.shut} />}
       <span className="zx-words">{row.chosen ? '* ' : ''}{row.label}
         {(row.aside ?? row.shut) && <span className="zx-aside">{row.aside ?? row.shut}</span>}</span>
-      {row.price ? <span className={`zx-price${row.dear ? ' dear' : ''}${row.price.includes(' · ') ? ' parts' : ''}`}>{row.price}</span>
+      {row.price ? <span className={`zx-price${row.dear ? ' dear' : ''}${ZxRows.stakes(row.price) ? ' stake' : ''}`}>{row.price}</span>
         : ZxRows.held(row) && !row.shut ? <span className="zx-hold">{ZxRows.hold}</span> : null}
     </>;
     const cls = `zx-row${lit ? ' lit' : ''}${armed ? ' armed' : ''}${row.shut ? ' shut' : ''}${row.spent ? ' spent' : ''}`
