@@ -997,7 +997,7 @@
     "test/small/pack-alight.test.ts": 238,
     "test/small/pack-scripts.test.ts": 20,
     "test/small/page-acts.test.ts": 5,
-    "test/small/page-ahead.test.ts": 1404,
+    "test/small/page-ahead.test.ts": 1193,
     "test/small/page-commanded.test.ts": 105,
     "test/small/page-controls.test.ts": 47,
     "test/small/page-look-1204.test.ts": 10,
@@ -1547,6 +1547,7 @@
     "test/small/one-aim-one-word.test.ts": 123,
     "test/small/set-aside-waits.test.ts": 218,
     "test/small/taught-is-told.test.ts": 239,
-    "test/small/shut-in-below.test.ts": 250
+    "test/small/shut-in-below.test.ts": 250,
+    "test/small/step-tried.test.ts": 154
   }
 }

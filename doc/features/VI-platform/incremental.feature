@@ -1976,13 +1976,13 @@ Feature: Incremental computation
 
   @OR-13486 @P1 @defect
   Scenario: Each of a new life's first ways settles in under 300 ms
-    Wanted: test/input-answered-browser holds each of the first three ways of a new life under 300 ms, and was red on
-      CI. Twelve lives on six runners each, steadied, on the mean: main at caff0e6444 (On demand 52550055178) 356, 325
-      and 303 ms, the worst 460; with the first three scenarios below (52550024541) 314, 279 and 302, the worst 468;
-      with all five and the texts apart (OR-13481; 52558596167) 266, 256 and 247, the worst 300, and eleven lives of
-      twelve pass. The twelfth's first way was at 300. Left is room for the first way: some first presses' act is 45 ms
-      longer than the others', and in two of thirty-six traced a major garbage collection fell inside the press, 27
-      and 28 ms of it; that it is the cause of the rest is not shown | the coordinator, 29 December
+    Wanted: test/input-answered-browser holds each of the first three ways of a new life under 300 ms, and is red on CI
+      now and then. Twelve lives on six runners a reading, steadied, on the mean: main at caff0e6444 (On demand
+      52550055178) 356, 325 and 303 ms, the worst 460, one life of twelve under it; with the first three scenarios below
+      (52550024541) 314, 279 and 302; with the first five and the texts apart (OR-13481; 52558596167) 266, 256 and 247,
+      eleven of twelve; with all six, read twice (52565512727, 52567449672), 253, 239 and 235, twenty-three of
+      twenty-four, the one other's first way 335. Of that 335 the engine took 225. Left is the page's own part, from
+      50 to 110 ms of any way by the life: what it draws in that time is not yet read | the coordinator, 29 December
     Status: open (29 Dec)
     When: M22-beta, Instruments
 
@@ -2016,3 +2016,11 @@ Feature: Incremental computation
     In: the page of a way on, read ahead of the step that comes to it
     Test: is asked what is on offer there a few schemas at a time, and none of them again for the whole
     Sources: OR-13486; firstway2-1229, 29 Dec
+
+  Scenario: The first step of a life is tried while the player reads, and taken back whole
+    Spec: test/small/step-tried.test.ts
+    In: a step tried while the player reads
+    Test: leaves the game as it was
+    Test: is the way the page leads with, and tried once
+    Test: fights no one, though a fight falls in it
+    Sources: OR-13486; firstway3-1229, 29 Dec
