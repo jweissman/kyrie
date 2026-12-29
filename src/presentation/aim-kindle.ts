@@ -2,7 +2,6 @@ import type { CampaignView } from '../campaign-view';
 import { AimAnswer, type Answer } from './aim-answer';
 import { AimBesides } from './aim-besides';
 import type { AimCase } from './aim-case';
-import { SiteOutsides } from './site-outsides';
 import type { Screen } from './screen-types';
 import { Promotion, type Candidate } from './promotion';
 import type { Promoted } from './glance-types';
@@ -28,14 +27,25 @@ export class AimKindle {
     return { acts: Promotion.continued([Promotion.gild(light), ...rest].slice(0, Promotion.all)),
       continuance: { kind: 'gilded', witness: light.choice, said: AimKindle.said } };
   }
-  // With an aim followed, a room of a site stood in unlit is lit before the page says what is left of the site, leads
-  // on or sends the company home for hands: nothing of it is seen till then. With a candle to hand a monk was led into
-  // three dark rooms of a cave and out of each, the bell she had come for in the first, and told at the end that she
-  // had been everywhere in it (OR-13286). Never where lighting it would begin a fight.
-  static first({ campaign, screen, here, acts, open }: AimCase): Answer | undefined {
+  // With an aim followed, a place stood in unlit is lit before the page says what is left of the site, leads on or
+  // sends the company home for hands (AimNeeds.kindle says where): nothing of it is seen till then. With a candle to
+  // hand a monk was led into three dark rooms of a cave and out of each, the bell she had come for in the first, and
+  // told at the end that she had been everywhere in it (OR-13286). Never where lighting it would begin a fight. Gold
+  // already by the glance's own reading, it keeps its reason (test/small/dark-first).
+  static first({ screen, acts, open }: AimCase): Answer | undefined {
     const light = screen.dark ? open.find(c => c.kind === 'light' && !c.barred && !AimAnswer.risky(c)) : undefined;
-    return light && SiteOutsides.siteOf(EntityIndex.of(campaign.module.entities).byId, here)
-      ? AimAnswer.interim(acts, light) : undefined;
+    const lit = light && acts.find(a => a.choice === light.choice && a.continues);
+    return lit ? AimAnswer.first(lit, AimAnswer.plain(acts, lit.choice)) : light && AimAnswer.interim(acts, light);
+  }
+  // Whether the aim's next step is into a place under the ground, or is made in one: a town's crypt on the way to the
+  // deep under it is a room of the town and no site, and come into it a second time in pitch dark, the gold had gone on
+  // to the bone-house past a lantern with no mark (careful-reader-v3-16, P113; OR-13286). A site alone is not asked
+  // for: the head of a shaft is a wood's, in the daylight. Nor where the company is turned for home (Outing), out by
+  // the rooms it came in by.
+  static below({ campaign, lead, at }: AimCase): boolean {
+    if (at.turn) { return false; }
+    const { byId } = EntityIndex.of(campaign.module.entities);
+    return lead.next.some(id => byId.get(id)?.space?.shelter === 'underground');
   }
   // Whether the dark stands within a place a held aim names (its site, its room), never the country it is all in:
   // only there does the aim's way go on into it. An opening's confinement (the hole, the ravine's scree, the
