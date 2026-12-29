@@ -47,6 +47,16 @@ export class AimStride {
     const by = this.begins(screen, walk.choice);
     return acts.filter(a => !by.has(a.exit ?? ''));
   }
+  // The place each walk or journey among some rows goes to first, by its command: a step to any other is none of it
+  // (LedAgain).
+  static first(screen: Screen | undefined, rows: readonly { command?: string }[]): Map<string, string> {
+    const by = new Map<string, string>([...screen?.around ?? [], ...screen?.destinations ?? [], ...screen?.roads ?? []]
+      .flatMap(d => d.stops?.[0] ? [[`travel:${d.id}`, d.stops[0]] as const] : []));
+    return new Map(rows.flatMap(({ command }) => {
+      const to = by.get(command ?? '');
+      return command && to ? [[command, to] as const] : [];
+    }));
+  }
   private static begins(screen: Screen, walk?: string): ReadonlySet<string> {
     const first = screen.around?.find(d => walk === `travel:${d.id}`)?.stops?.[0];
     return new Set(screen.exits.filter(e => first && e.destination.id === first && e.id !== walk).map(e => e.id));

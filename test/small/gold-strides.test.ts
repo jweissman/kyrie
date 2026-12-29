@@ -12,28 +12,27 @@ const town = `
   Place inn "the inn" is room within town indoors.
   Place green "the green" is room within town outdoors.
   Place lane "the lane" is room within town outdoors.
-  Place edge "the edge of the woods" is room within town outdoors.
   Place stones "the fallen stones" is room within town outdoors.
-  Place works "the old workings" is site.
-  Place stair "the stair" is room within works underground.
-  Place adit "the adit" is room within works underground.
+  Place stair "the stair" is room underground.
+  Place adit "the adit" is room underground.
+  Place store "the store" is room within town indoors.
+  Passage hatch "the store door" is doorway between inn and store.
   Passage door "the inn door" is doorway between inn and green.
   Passage west "the way west" is path between green and lane.
-  Passage gate "the lane's end" is path between lane and edge.
-  Passage ride "the old ride" is path between edge and stones.
+  Passage ride "the old ride" is path between lane and stones.
   Passage steps "the broken steps" is stair between stones and stair.
   Passage arch "the arch" is path between stair and adit.
   Place kennel "the kennel" is room indoors.
   Person dogs "the dog" at kennel { Role "a dog, loose". Species rat. Numbers 1. Temperament territorial. Lair lane. }
   Objective down when not been(party, adit) toward adit "Go down to {adit}, in the old workings.".
-  Company party "You" of 1 at inn.
+  Company party "You" of 1 at store.
   Goal been(party, adit).`;
-const there = ['door,t__green', 'west,t__lane', 'gate,t__edge', 'ride,t__stones', 'steps,t__stair'];
-const back = ['steps,t__stones', 'ride,t__edge', 'gate,t__lane', 'west,t__green', 'door,t__inn'];
+const there = ['door,t__green', 'west,t__lane', 'ride,t__stones', 'steps,t__stair'];
+const back = ['steps,t__stones', 'ride,t__lane', 'west,t__green', 'door,t__inn'];
 const led = async (steps: string[]) => {
   const t = await Tiny.start(town, { horizon: ['inhabitants', 'probing', 'belongings'] });
   // On no aim: each let go as the way takes it up (HeldWay), for one turned back from leads there no more.
-  for (const s of steps) { await t.perform(`go(t__${s})`); t.follow(); }
+  for (const s of ['hatch,t__inn', ...steps]) { await t.perform(`go(t__${s})`); t.follow(); }
   return t.follow('down');
 };
 describe('the gold over walked ground', () => {
@@ -45,11 +44,16 @@ describe('the gold over walked ground', () => {
       .not.toContain('exit:t__green');
     // Nor its first step beside it, which would be the same way led twice.
     expect(t.glance.acts.map(a => a.exit)).not.toContain('exit:t__green');
+    // Nor is a step aside from it any of it: gone into the store instead, the company is led by the same walk. Any step
+    // taken where a walk was led had been taken for the walk's first, and the way back to it held as the way just come
+    // by, so that each shop off a village's green said the aim's way was not known, and nothing was gold (OR-13484).
+    await t.perform('go(t__hatch,t__store)');
+    expect(t.gold.map(a => a.label)).toEqual(['To the fallen stones']);
     await t.perform(t.gold[0]!.command!);
     expect([t.where(), t.gold.map(a => a.exit)]).toEqual(['t__stones', ['exit:t__stair']]);
   });
   it('goes no further than the company has been', async () => {
-    const t = await led([...there.slice(0, 2), ...back.slice(3)]);
+    const t = await led([...there.slice(0, 2), ...back.slice(2)]);
     expect(t.gold.map(a => a.command)).not.toContain('travel:t__stones');
   });
   it('goes a step at a time where a band has come on to the way since, that the company knows nothing of', async () => {
