@@ -70,6 +70,11 @@ export class Processes {
     const facts = new Set((campaign.module.rules ?? []).flatMap(r => r.teaches && by(r.id) ? [r.teaches] : []));
     return aims.filter(o => this.rests(o, fact => facts.has(fact)));
   }
+  // Those of these aims held for knowing one of the facts another names, now that it is known: what that one was to
+  // ask, answered (the debt's to ask a keeper about the woods, and theirs to go up to the stones the keeper told of).
+  static answered(campaign: ProcessSource, asked: Objective, aims: readonly Objective[], who: string): Objective[] {
+    return this.heard(campaign, aims, who).filter(o => this.rests(o, fact => this.rests(asked, f => f === fact)));
+  }
   // Those of these aims held for knowing a thing, as the company does: heard of, and nothing taken on.
   static heard(campaign: ProcessSource, aims: readonly Objective[], who: string): Objective[] {
     return aims.filter(o => this.rests(o, fact => campaign.world.test(ModuleWriter.call('knows', who, fact))));
