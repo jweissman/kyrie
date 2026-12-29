@@ -1,0 +1,21 @@
+---
+id: cindlow
+title: The Green at Cindlow
+---
+## Glossary
+the load is rained on: rainLate() and state(kiln, cold)
+the note is read: knows(party, note_known)
+the gloves are held: holding(party, cin_gloves)
+---
+## Aims
+cind_yard: The kiln is loaded and nobody will light it. See who is waiting in the sherd yard.; when not been(party, yard); until been(party, yard); toward yard
+cind_odile: Odile Pannick died in the night. Speak with her apprentice in the workshop.; after cind_yard; when not knows(party, wishes_clash); until knows(party, wishes_clash); toward imsy by workshop
+cind_hands: Her hands are bare. Ask Imsy about her gloves.; after cind_odile; when knows(party, wishes_clash) and not knows(party, hands_bare); until knows(party, hands_bare); toward imsy by workshop
+cind_lintel: Look at the lintel over the firemouth, and ask Marta Quing what hangs there.; after cind_hands; when knows(party, hands_bare) and not knows(party, gloves_meaning); until knows(party, gloves_meaning); toward quing by firemouth
+cind_shed: The gloves are in Undley's shed. Get them.; after cind_lintel; when knows(party, gloves_meaning) and not the gloves are held and not glovesBurned(party) and not imsyReady(party); until the gloves are held; toward shed
+cind_show: Show Imsy the gloves, so that she will light the kiln.; after cind_shed; when the gloves are held and not imsyReady(party); until imsyReady(party); toward imsy by workshop
+cind_light: Light the kiln with Imsy before six tomorrow morning.; when imsyReady(party) and state(kiln, cold); until not state(kiln, cold); toward firemouth
+cind_burn: Burn the gloves in the firebox before the kiln climbs.; after cind_light; when the gloves are held and (state(kiln, smoking) or state(kiln, rising)); until glovesBurned(party); toward firemouth
+cind_stoke: Keep the fire fed: no more than nine hours without wood.; after cind_light; when kilnBurning() and not heldWhite(party); until heldWhite(party) or kilnSagged(party); toward firemouth
+cind_seal: Brick up the firemouth.; after cind_stoke; when heldWhite(party) and state(kiln, white); until not state(kiln, white); toward firemouth
+cind_draw: Wait out the cooling, then open the wicket.; after cind_seal; when state(kiln, sealed) or state(kiln, cooled); until drawn(party); toward firemouth

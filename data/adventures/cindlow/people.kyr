@@ -1,0 +1,49 @@
+Module cindlow "The Green at Cindlow" {
+  Action carry_belly "Say you will carry her to the Belly" once at workshop with imsy {
+    Requires imsyTrusts(party) and state(odile, laid) and not imsyReady(party).
+    Time 1 hour.
+    On success { Retract state(odile, laid). Assert state(odile, borne). Assert at(odile, firemouth). Assert bodyFired(party). Assert imsyReady(party). Assert fendlerAppalled(party). Assert following(imsy, actor). }
+    Result "Imsy lifts the feet. You lift the head. Brother Fendler stands in the yard as you pass with his hands open at his sides, and does not stop you, and does not look away. Four potters take the quilt's corners without being asked.".
+  }
+  Action persuade_bury "Tell Imsy the kiln can be lit without Odile in it" once at workshop with imsy {
+    Requires imsyTrusts(party) and not imsyReady(party) and not bodyFired(party).
+    Time 30 minutes.
+    Resolve check(actor, persuasion, dc_hard).
+    On success { Assert imsyReady(party). Assert following(imsy, actor). }
+    Result "'She'd have laughed,' Imsy says at last. 'She'd have said I was making a funeral of a firing.' She wipes her face with the back of her wrist. 'Light it. Bury her. But I light it.'".
+    Otherwise "Imsy hears you out and says no. 'She wrote it down,' she says. 'She wrote nothing down in forty years, and she wrote that.'".
+  }
+  Action show_gloves "Show Imsy the gloves" once at workshop with imsy {
+    Requires holding(actor, cin_gloves) and not imsyReady(party).
+    Time 5 minutes.
+    On success { Assert imsyReady(party). Assert following(imsy, actor). }
+    Result "Imsy takes one in each hand and does not say anything for some time. 'The Belly,' she says. 'The belly of the glove. The thumb.' She laughs once, wetly. 'She meant the glove, and I read her a body.' She puts them back in your hands. 'You hold them. I'll light it.'".
+  }
+  Action bury_odile "Bury Odile beside Tomas, with Brother Fendler" once with fendler {
+    Requires imsyReady(party) and state(odile, laid) and not bodyFired(party).
+    Time 3 hours.
+    On success { Retract state(odile, laid). Assert state(odile, buried). Assert bodyBuried(party). Assert fendlerRite(party). }
+    Result "Fendler reads the words over her in the thin rain, quickly and then not quickly. Four potters lower her, and put their hands to the clay in turn, and one of them says something to Tomas about the weather. Fendler's voice cracks on the name.".
+  }
+
+  Action appeal_undley "Tell Bram you know he took them, and that she would want them burned" once at yard with undley {
+    Requires knows(party, undley_has) and knows(party, gloves_meaning) and not glovesTaken(party).
+    Time 30 minutes.
+    Resolve check(actor, persuasion, dc_fair).
+    On success { Give cin_gloves to actor. Assert glovesTaken(party). Assert undleyYields(party). }
+    Result "Bram takes his cap off and turns it round. 'Sixty years of telling her she was wrong about glaze,' he says. 'She never was.' He goes into the shed and comes out with the gloves held in front of him like a loaf. 'Say I found her,' he says. 'I did find her.'".
+    Otherwise "'I took nothing,' says Bram, loudly, to the yard. His ears have gone red. 'And if I had, I'd have my reasons.'".
+  }
+  Action lift_gloves "Take the gloves from the hook in the shed" once at shed {
+    Requires knows(party, undley_has) and not glovesTaken(party).
+    Time 20 minutes.
+    Resolve check(actor, stealth, dc_fair).
+    On success { Give cin_gloves to actor. Assert glovesTaken(party). Assert undleyRobbed(party). }
+    Result "They hang from a hook over his bench with his own apron, like a pair of hands that have stepped out. You take them down. Through the window you can see Bram in the yard, telling somebody something with both arms.".
+    Otherwise "A pot falls off a rack. By the time you have set it right Bram is in the doorway, not saying anything. He says nothing at some length, and then goes back to the yard.".
+  }
+
+  Rule fendler_comes when state(kiln, rising) and not bodyFired(party) and not fendlerRite(party) and at(fendler, chapel) {
+    Assert at(fendler, firemouth).
+  }
+}

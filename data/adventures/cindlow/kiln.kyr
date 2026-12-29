@@ -1,0 +1,101 @@
+Module cindlow "The Green at Cindlow" {
+  Thing kiln "the Long Dragon" at firemouth {
+    State cold "The firemouth is swept and the wicket in the arch is bricked and daubed. The load behind it has stood eight days, dry as bread. Nothing is burning.".
+    State smoking "A dull red shows at the spy-hole. Pale smoke leaks from every port along the kiln's back. The load is still driving off its water.".
+    State rising "The spy-hole shows orange, and the whole brick back of the kiln is too warm to lean on. The stack roars.".
+    State white "Yellow-white at the spy-hole, too bright to look at long. The firemouth is a wall of heat, and the stack hums.".
+    State sealed "The wicket is bricked and the fire is dying behind it. The kiln ticks as it cools.".
+    State cooled "The brick is warm, not hot. The wicket can be opened.".
+    State opened "The wicket stands open, and the load is drawn out onto the yard in rows.".
+  }
+
+  Thing arch "the arch of the crown" at crown {
+    State sound "The crown's arch is a long vault of clay-daubed brick, with the stopped ports in a row along it.".
+    State cracked "A crack runs across the crown's arch between two ports, thin as a hair and spitting a thread of white flame.".
+    State daubed "A fresh daub of wet clay is smeared across the crown's arch. It has gone grey and hard.".
+  }
+
+  Observe tick_below at firemouth as sign when state(arch, cracked) "From the crown comes a dry ticking, like a clock with a loose part." teaches crack_known.
+
+  Action light_kiln "Light the firebox with Imsy" at firemouth with imsy {
+    Requires state(kiln, cold) and imsyReady(party).
+    Time 1 hour.
+    On success { Retract state(kiln, cold). Assert state(kiln, smoking). Set fedAt(party) to day(clock) * 24 + hour(clock). }
+    Result "Imsy strikes the flint herself, and holds the first shaving to the pine until it takes. She does not say anything. She puts the shaving in, and the second, and shuts her hand round the edge of the arch like somebody steadying a horse.".
+  }
+
+  Action stoke_smoking "Stoke the smoking fire, a log at a time" at firemouth before kiln {
+    Requires state(kiln, smoking).
+    Time 4 hours.
+    On success { Retract state(kiln, smoking). Assert state(kiln, rising). Set fedAt(party) to day(clock) * 24 + hour(clock). }
+    Result "Four hours of small logs, fed through the firemouth as the spy-hole allows. The red goes orange. Quing nods once, at the colour and not at you.".
+  }
+
+  Action burn_gloves "Burn Odile's gloves in the firebox" at firemouth with imsy {
+    Requires holding(actor, cin_gloves) and (state(kiln, smoking) or state(kiln, rising)) and not glovesBurned(party).
+    Time 10 minutes.
+    On success { Spend cin_gloves from actor. Assert glovesBurned(party). }
+    Result "Imsy takes the gloves from you and turns them over to see which is which. She lays the left across the coals, palm up. The leather darkens, and the copper wire on the thumb goes bright. She puts the right in her apron pocket, for the nail. When the left is white she rakes the ash into the jar with the spoon, and keeps back one spoon for the Throat.".
+  }
+
+  Action stoke_climbing "Stoke the climb through the side-ports" at firemouth before kiln {
+    Requires state(kiln, rising).
+    Time 5 hours.
+    On success { Retract state(kiln, rising). Assert state(kiln, white). Set fedAt(party) to day(clock) * 24 + hour(clock). }
+    Result "Five hours at the side-ports with a long iron and a wet rag over your mouth. Each port takes a stick, and a count of ten, and is stopped again. At the end of it the spy-hole is yellow-white, and Imsy is asleep on her feet against the wall.".
+  }
+
+  Action hold_white "Hold the white heat until the cone falls" at firemouth before kiln {
+    Requires state(kiln, white) and not heldWhite(party).
+    Time 4 hours.
+    On success { Assert heldWhite(party). Set fedAt(party) to day(clock) * 24 + hour(clock). }
+    Result "Quing reads the spy-hole and says wait, and wait, and now. Through the little window the cone has bent over like a tired candle. The load is fired.".
+  }
+
+  Action seal_kiln "Damp the fire and brick up the firemouth" at firemouth before kiln {
+    Requires state(kiln, white) and heldWhite(party).
+    Time 1 hour.
+    On success { Retract state(kiln, white). Assert state(kiln, sealed). }
+    Result "The last wood goes in and the damper stone goes down, and Imsy and Quing set the bricks of the firemouth one on the other while you daub. When the last brick is in, the stack stops humming, and it is very quiet in the yard.".
+  }
+
+  Action wait_cooling "Wait out the cooling, a day and a night" at firemouth before kiln {
+    Requires state(kiln, sealed).
+    Time 24 hours.
+    On success { Retract state(kiln, sealed). Assert state(kiln, cooled). }
+    Result "Nobody is let near the wicket. The village comes up the steps in turns to put a hand flat on the brick, and goes away without saying what it felt.".
+  }
+
+  Action draw_pots "Open the wicket and draw the first pots" at firemouth with imsy {
+    Requires state(kiln, cooled) and not drawn(party).
+    Time 2 hours.
+    On success { Retract state(kiln, cooled). Assert state(kiln, opened). Assert drawn(party). If greenWon() { Give cin_bowl to actor. } }
+    Result "Imsy takes down the first brick. The load stands behind it in the dark, pale and whole, and a smell comes out of it that is clay, and iron, and old pine, and under that something clean.".
+  }
+
+  Rule arch_cracks when state(kiln, white) and state(arch, sound) {
+    Retract state(arch, sound). Assert state(arch, cracked).
+  }
+
+  Action daub_arch "Daub the crack with wet clay" at crown before arch {
+    Requires state(arch, cracked) and kilnBurning().
+    Time 1 hour.
+    Resolve check(actor, mending, dc_fair).
+    On success { Retract state(arch, cracked). Assert state(arch, daubed). }
+    Result "You wet the clay in your hands and work it into the crack in strips, from the cold end towards the hot. The thread of flame shortens and goes out.".
+    Otherwise "The clay slumps off the brick before it can set. You scrape it back and start again, and the crack is longer.".
+  }
+
+  Rule crown_lost when state(kiln, sealed) and state(arch, cracked) and not crownLost(party) {
+    Assert crownLost(party).
+  }
+
+  Rule kiln_slumps within country when kilnBurning() and not kilnSagged(party) and day(clock) * 24 + hour(clock) - fedAt(party) > 9
+    says "Nobody has fed the Long Dragon for hours. By the time you reach the firemouth the red at the spy-hole has gone to brown, and a stink of wet clay comes out through the ports. The Crown has slumped, and the Throat is the colour of ash." {
+    Assert kilnSagged(party).
+  }
+
+  Rule bodyborne_fired within country when state(kiln, smoking) and state(odile, borne) says "The first logs go in round her, lengthwise, as Quing lays them. Imsy does not look away, and neither does Quing. Nobody in the yard speaks. The smoke that comes out of the crown is a different colour from the morning's." {
+    Retract state(odile, borne). Assert state(odile, fired).
+  }
+}

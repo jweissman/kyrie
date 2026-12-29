@@ -1,0 +1,46 @@
+Module cindlow "The Green at Cindlow" {
+  // The Long Dragon must be lit before six on the morning of day 2, or the dried load takes the damp and goes back to mud.
+  // Whose pots sit in the Throat, where the Green falls, is drawn when the world is made.
+  Measure throatOf(). Initially Set throatOf() to (1d4).
+  Query throatUndley() means throatOf() == 1.
+  Query throatQuing() means throatOf() == 2.
+  Query throatFendler() means throatOf() == 3.
+  Query throatImsy() means throatOf() == 4.
+
+  Query rainLate() means day(clock) > 2 or (day(clock) == 2 and hour(clock) >= 6).
+  Query kilnBurning() means state(kiln, smoking) or state(kiln, rising) or state(kiln, white).
+  Query greenWon() means (glovesBurned(party) or bodyFired(party)) and not kilnSagged(party).
+
+  Relation imsyTrusts(group). Relation imsyReady(group). Relation bodyFired(group). Relation bodyBuried(group).
+  Relation glovesBurned(group). Relation glovesTaken(group). Relation heldWhite(group).
+  Relation kilnSagged(group). Relation crownLost(group). Relation drawn(group).
+  Relation undleyYields(group). Relation undleyCaught(group). Relation undleyRobbed(group).
+  Relation fendlerAppalled(group). Relation fendlerRite(group).
+  Relation morningAfter(group).
+  Measure fedAt(group).
+
+  Kind cin_gloves "Odile's gloves" is gear worth 0 weighing 1 described "A pair of leather gloves worn to the shape of two hands, black to the wrist with forty years of clay and soot. The left thumb has been mended with copper wire.".
+  Kind cin_bowl "a bowl of the Green" is gear worth 40 weighing 1 described "A tea-bowl the size of two cupped hands, glazed inside and out in a green that is neither of the leaf nor of the sea. It rings when you flick it.".
+
+  Discovery note_known "Odile Pannick left a note on the wedging bench: Put me in the Belly. Imsy knows the rest.".
+  Discovery wishes_clash "Odile told Brother Fendler she wanted to lie beside her husband Tomas in the chapel yard. She told Imsy Tholl she wanted the Belly of the kiln. Each of them heard it plainly.".
+  Discovery hands_bare "Odile Pannick's hands lie bare on the quilt. She wore her leather gloves to eat, to sleep and to work, and nobody remembers her without them.".
+  Discovery lintel_known "Eleven pairs of old leather gloves are nailed over the firemouth, one pair to a nail. The twelfth nail is empty.".
+  Discovery custom_known "When a keeper dies her left glove is burned in the firebox at the next firing, and its ash is kept in the jar by the arch: a spoon of it goes in with each year's Throat. That ash is the Green. The right glove goes on the lintel. Ambry's ash ran out last year.".
+  Discovery undley_found "Bram Undley was the first at the firemouth this morning. He found her sitting in her chair with her hands in her lap.".
+  Discovery gloves_meaning "The Green is the keepers' gloves, burned. Odile's left glove is what she meant by the Belly. She is not to be burned. Her glove is, and the ash is what the next years of Green are made of. It has to be in the firebox before the kiln rises.".
+  Discovery undley_has "Bram Undley took Odile's gloves from her hands before he told anyone she was dead. They are in his shed.".
+  Discovery colour_known "A kiln is read through the spy-hole: dull red is smoking, orange is climbing, yellow-white is the top. Marta Quing says to look for the colour, not the clock.".
+  Discovery crack_known "The crown's arch has cracked at white heat. It wants wet clay, and a steady hand.".
+  Discovery rain_known "The load is dried, not fired. If the kiln is not lit by six tomorrow morning, the damp comes down off the hill and the load goes back to mud.".
+
+  Inference gloves_meaning from lintel_known, hands_bare and note_known "Put the note, the bare hands and the twelfth nail together" says "She wrote the Belly because that is what the keepers call the firebox. Eleven pairs of gloves hang over it. Her hands are bare and the twelfth nail is empty. She did not ask to be burned. She asked for her gloves.".
+  Inference undley_has from hands_bare and undley_found "Put the bare hands and Bram Undley's early morning together" says "Somebody took the gloves off her before the chapel women came. Bram Undley was alone with her for an hour.".
+
+  Milestone m_note "read the note on the bench" worth 30 when knows(party, note_known).
+  Milestone m_nail "understood the twelfth nail" worth 80 when knows(party, gloves_meaning).
+  Milestone m_gloves "got the gloves out of Undley's shed" worth 80 when glovesTaken(party).
+  Milestone m_lit "lit the Long Dragon" worth 120 when imsyReady(party) and not state(kiln, cold).
+  Milestone m_white "brought the kiln to white heat" worth 100 when heldWhite(party).
+  Milestone m_green "drew the Green" worth 250 when drawn(party) and greenWon().
+}

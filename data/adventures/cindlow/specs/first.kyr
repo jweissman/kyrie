@@ -1,0 +1,77 @@
+// The Green at Cindlow, played by the labels a player sees.
+Module cindlow_first "The Green at Cindlow, the ways through" {
+  Spec arrives "the road comes into the sherd yard" seed cindlow {
+    Play arrive.
+    Expect at(party, yard).
+  }
+  Spec nail_understood "the note, the bare hands and the twelfth nail say what the Belly is" seed cindlow from arrive {
+    Play learn.
+    Expect knows(party, gloves_meaning) and knows(party, hands_bare) and knows(party, undley_found).
+    Expect no choice "Light the firebox with Imsy".
+  }
+  Spec green_by_gloves "Bram gives up the gloves, Imsy lights, the left glove burns, Odile is buried, the Throat comes out green" seed cindlow from arrive, learn {
+    Roll pass.
+    Play gloves.
+    Expect holding(party, cin_gloves) and undleyYields(party).
+    Play shown.
+    Expect imsyReady(party).
+    Play fire.
+    Expect state(kiln, sealed) and glovesBurned(party) and not kilnSagged(party).
+    Play "Bury Odile beside Tomas, with Brother Fendler", ">firemouth", "Wait out the cooling, a day and a night", "Open the wicket and draw the first pots".
+    Expect reached(e_green_gloves) and count(reached(?ending)) == 1.
+  }
+  Spec green_by_theft "A stealthy hand takes the gloves from the shed" seed cindlow from arrive, learn {
+    Roll pass.
+    Play ">yard", "Talk to Bram Undley", "Ask where her gloves are", ">shed", "Take the gloves from the hook in the shed".
+    Expect holding(party, cin_gloves) and undleyRobbed(party).
+  }
+  Spec the_belly "Carried to the Belly, she goes in with the first logs, and Fendler is appalled" seed cindlow from arrive {
+    Play ">workshop", "Talk to Imsy Tholl", "Ask what Odile was like", "Say you will carry her to the Belly".
+    Expect bodyFired(party) and imsyReady(party).
+    Play ">firemouth", "Light the firebox with Imsy".
+    Expect state(odile, fired).
+    Play "Stoke the smoking fire, a log at a time", "Stoke the climb through the side-ports", "Hold the white heat until the cone falls", "Damp the fire and brick up the firemouth", "Wait out the cooling, a day and a night", "Open the wicket and draw the first pots".
+    Expect reached(e_green_body) and count(reached(?ending)) == 1.
+  }
+  Spec plain "Without the gloves the firing is plain" seed cindlow from arrive {
+    Roll pass.
+    Play ">workshop", "Talk to Imsy Tholl", "Ask what Odile was like", "Tell Imsy the kiln can be lit without Odile in it", ">firemouth", "Light the firebox with Imsy", "Stoke the smoking fire, a log at a time", "Stoke the climb through the side-ports", "Hold the white heat until the cone falls", "Damp the fire and brick up the firemouth", "Wait out the cooling, a day and a night", "Open the wicket and draw the first pots".
+    Expect reached(e_plain) and count(reached(?ending)) == 1.
+  }
+  Spec neglect "Left unfed, the kiln slumps" seed cindlow from arrive {
+    Roll pass.
+    Play ">workshop", "Talk to Imsy Tholl", "Ask what Odile was like", "Tell Imsy the kiln can be lit without Odile in it", ">firemouth", "Light the firebox with Imsy", "Wait until dark".
+    Expect kilnSagged(party).
+  }
+  Spec rain "Nobody lights it, and the load goes back to mud" seed cindlow from arrive {
+    Play "=day 2 07:00".
+    Expect reached(e_rain).
+  }
+  Spec bowl "A green firing puts a bowl in the company's hands" seed cindlow from arrive, learn {
+    Roll pass.
+    Play gloves, shown, fire.
+    Play "Wait out the cooling, a day and a night", "Open the wicket and draw the first pots".
+    Expect holding(party, cin_bowl).
+  }
+  Spec crack_shows "At white heat the crown cracks, and the firemouth hears it" seed cindlow from arrive, learn {
+    Roll pass.
+    Play gloves, shown.
+    Play ">firemouth", "Light the firebox with Imsy", "Stoke the smoking fire, a log at a time", "Stoke the climb through the side-ports".
+    Expect state(arch, cracked) and knows(party, crack_known).
+  }
+  Spec crack_daubed "A daubed crown holds, and the shelf survives" seed cindlow from arrive, learn {
+    Roll pass.
+    Play gloves, shown, ">firemouth", "Light the firebox with Imsy", "Stoke the smoking fire, a log at a time", "Stoke the climb through the side-ports", ">crown", "Daub the crack with wet clay", ">firemouth", "Hold the white heat until the cone falls", "Damp the fire and brick up the firemouth".
+    Expect state(arch, daubed) and not crownLost(party).
+  }
+  Spec crack_ignored "A crack left alone costs the crown shelf" seed cindlow from arrive {
+    Roll pass.
+    Play ">workshop", "Talk to Imsy Tholl", "Ask what Odile was like", "Tell Imsy the kiln can be lit without Odile in it", ">firemouth", "Light the firebox with Imsy", "Stoke the smoking fire, a log at a time", "Stoke the climb through the side-ports", "Hold the white heat until the cone falls", "Damp the fire and brick up the firemouth".
+    Expect crownLost(party).
+  }
+  Spec night_words "On the second night Fendler comes to the firemouth and says the words over the fire" seed cindlow from arrive {
+    Roll pass.
+    Play ">workshop", "Talk to Imsy Tholl", "Ask what Odile was like", "Tell Imsy the kiln can be lit without Odile in it", ">firemouth", "Light the firebox with Imsy", "Stoke the smoking fire, a log at a time", "Talk to Brother Fendler", "Ask him to say the words over the kiln".
+    Expect fendlerRite(party).
+  }
+}

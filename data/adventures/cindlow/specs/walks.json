@@ -1,0 +1,37 @@
+{
+  "arrive": [
+    "^To the sherd yard"
+  ],
+  "learn": [
+    ">workshop",
+    "Talk to Imsy Tholl",
+    "Ask what Odile was like",
+    "Ask about the note on the bench",
+    "Ask what Brother Fendler said",
+    "Ask if she wore her gloves when she died",
+    "Ask who found her",
+    ">firemouth",
+    "Talk to Marta Quing",
+    "Ask about the gloves over the firemouth"
+  ],
+  "gloves": [
+    ">yard",
+    "Talk to Bram Undley",
+    "Ask where her gloves are",
+    "Tell Bram you know he took them, and that she would want them burned"
+  ],
+  "shown": [
+    ">workshop",
+    "Talk to Imsy Tholl",
+    "Show Imsy the gloves"
+  ],
+  "fire": [
+    ">firemouth",
+    "Light the firebox with Imsy",
+    "Burn Odile's gloves in the firebox",
+    "Stoke the smoking fire, a log at a time",
+    "Stoke the climb through the side-ports",
+    "Hold the white heat until the cone falls",
+    "Damp the fire and brick up the firemouth"
+  ]
+}

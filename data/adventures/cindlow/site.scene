@@ -1,0 +1,33 @@
+---
+id: cindlow
+title: The Green at Cindlow
+description: Cindlow fires its kiln once a year, every house's pots in one burn. The woman who kept the fire for forty years died last night, with the load bricked in and the rain coming.
+---
+SITUATION road-scene at road
+[id road_scene] *The road climbs between banks of broken pots, each bank another colour. No chimney in Cindlow is smoking. Behind the roofs a long mound of brick climbs the hill, with a bricked door at the bottom of it and a stack at the top.*
+[id road_banks] [as ambience] *The pots in the banks are all wasters. Somebody has stood a row of them on the wall, glaze outward, as people put out milk.*
+---
+SITUATION yard-scene at yard
+[id yard_scene] *Potters stand about the yard in their aprons with nothing to carry. The paving is broken pots set on edge, glaze up. A board on the chapel wall says in chalk: LIGHT BY DAWN OR THE LOAD GOES BACK TO MUD. Under it, in another hand: ODILE PANNICK DIED IN THE NIGHT.*
+[id yard_rain] [when not rainLate()] [as sign] *A low wall of cloud is sitting on the hill to the west. The old potters keep looking at it.*
+---
+SITUATION workshop-scene at workshop
+[id shop_scene] *A long low room with two wheels and a shelf of cups. A label under the shelf is in a square hand: WASTERS I AM PROUD OF. Odile Pannick lies on a trestle under a quilt. A half-thrown cup stands on the nearer wheel, with the clay dried to a skin.*
+[id shop_hands] [when state(odile, laid)] [as sign] [teaches hands_bare] *Her hands lie outside the quilt. They are bare, and pale to the wrists, and the line of a glove runs round each of them like a cuff.*
+[id shop_note] [teaches note_known] [as feature] *A note is pinned to the wedging bench with a thumbtack. It says: Put me in the Belly. Imsy knows the rest.*
+---
+SITUATION chapel-scene at chapel
+[id chapel_scene] *The chapel of Saint Ewer is a barn with a window. It is colder than the yard. A kettle stands on the altar step, on a spirit lamp that is not lit, and through the open back door a few dozen graves lie in a wet field.*
+[id chapel_tomas] [as feature] *One grave is kept clear of moss, and has a bowl set upside down on it, glaze up: TOMAS PANNICK, POTTER.*
+---
+SITUATION shed-scene at shed
+[id shed_scene] *Undley's shed is racks to the roof, and every pot on them is brown. A wheel, a bench, a stove gone out. Over the bench, a hook with an apron on it and a second thing on it that is not an apron.*
+[id shed_hook] [when not glovesTaken(party)] [as sign] [teaches undley_has] *On the hook, beside the apron, a pair of leather gloves hangs black to the wrist. The left thumb has been mended with copper wire.*
+---
+SITUATION firemouth-scene at firemouth
+[id mouth_scene] *The firemouth is a black brick arch at the foot of the kiln, with a stack of split pine along the wall and a spy-hole in a pivoting brick. Over the arch a row of old leather gloves is nailed up. A bricked wicket leads into the load.*
+[id mouth_lintel] [as feature] [teaches lintel_known] *Eleven gloves hang on the lintel, all right hands, as stiff as bark. At the end of the row there is a twelfth nail with nothing on it. The brick around it is clean. A stone jar by the arch stands open with a spoon in it, and it is empty to the bottom.*
+[id mouth_pine] [when state(kiln, cold)] [as sign] *Everything is stacked and ready. Nothing has been lit.*
+---
+SITUATION crown-scene at crown
+[id crown_scene] *The kiln's back, a long climbing roof of brick with rows of clay-stopped ports. From the crown the whole of Cindlow is a few roofs and a smoke that is not there. The stack stands at the top, and the dale runs west under cloud.*

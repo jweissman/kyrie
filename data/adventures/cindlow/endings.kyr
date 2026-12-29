@@ -1,0 +1,40 @@
+Module cindlow "The Green at Cindlow" {
+  Ending e_green_gloves "The Twelfth Nail" when drawn(party) and glovesBurned(party) and not bodyFired(party) and not kilnSagged(party)
+    "Odile Pannick was buried beside Tomas on the third day, in the chapel yard, bare-handed, and the whole of Cindlow stood in the rain that came a day late. At the kiln the Throat's bowls came out green, and green is not the word for it. Imsy Tholl nailed the right glove on the twelfth nail, and filled the jar to the shoulder, and put a spoon in it. She has driven a thirteenth nail beside it. Nobody has told her what it is for."
+    also when fendlerRite(party) "Brother Fendler said the words twice: once in the chapel yard, and once at the firemouth, in the heat. He told Imsy that he had been wrong about the kiln, and then, to be fair, that he had not been wrong about the yard."
+    also when crownLost(party) "The crown shelf came out cracked, and a third of what sat under it is on the sherd bank. Quing says it is the price of the arch, and Imsy says it is the price of looking away."
+    also when undleyYields(party) "Bram Undley carried the first tray down to the yard himself, and put it into Imsy's hands."
+    also when undleyRobbed(party) "Bram Undley never said a word about the gloves. In spring a bowl was left on his doorstep with a note: still no."
+    also when throatUndley() "The Throat was Bram Undley's, and he stood a long time with a bowl in each hand. He has not once been heard to say that it was not as good as hers."
+    also when throatQuing() "The Throat was Marta Quing's: six plain pots for ash and salt. She looked at them without a word and put them in the wood-store, where they are still."
+    also when throatFendler() "The Throat held Brother Fendler's one teapot, a squat brown thing Odile gave him to hold his tea. It came out green. He has stopped apologising for the cold in the chapel, and has not stopped making tea."
+    also when throatImsy() "The Throat held Imsy's own first pots, lopsided, nine of them. They came out green and lopsided. She kept all nine.".
+
+  Ending e_green_body "The Belly" when drawn(party) and bodyFired(party) and not kilnSagged(party)
+    "Odile Pannick went into the Long Dragon as she asked, and the Throat's bowls came out a green that nobody in Cindlow had seen. Duer's barge took them to Pellam at four times the price. Brother Fendler has not set foot in the sherd yard since. The chapel keeps its own graves, and the potters keep theirs in the heat. Imsy says that it is what Odile wanted. It is what she wrote."
+    also when fendlerAppalled(party) "Brother Fendler stood at the chapel door through the drawing. When the first bowl came out he went in and shut it."
+    also when glovesBurned(party) "The gloves burned too, on the first day, and the green is darker for them. Quing says that it is more than she asked for and less than she deserved."
+    also when throatUndley() "The Throat was Bram Undley's. He did not speak at the drawing, or at the burying of the ashes, but he took off his cap for both."
+    also when throatFendler() "The Throat held Brother Fendler's teapot. Imsy took it to the chapel door herself. He has not asked what it cost."
+    also when throatQuing() "The Throat was Marta Quing's pots, for ash and salt. She gave them to Imsy for the next load."
+    also when throatImsy() "The Throat held Imsy's own pots, lopsided, nine of them. She said they were the best she had made, and nobody argued.".
+
+  Ending e_plain "A Good Plain Firing" when drawn(party) and not glovesBurned(party) and not bodyFired(party) and not kilnSagged(party)
+    "The load came out sound, every pot, brown and honest, and Duer paid the ordinary price for it and was courteous about it. Odile was buried beside Tomas. The twelfth nail is still empty, and so is the jar. Imsy knows what they are for, and so, now, does Quing, and nobody in the yard says it. In a year there will be no ash left, and the Green will have gone with her."
+    also when fendlerRite(party) "Brother Fendler came up the steps with his candle on the second night and said the words over the fire. It was a plain firing, and he was the only one who said it was not a small thing."
+    also when crownLost(party) "The crown shelf came out cracked, and a third of what sat under it is on the sherd bank.".
+
+  Ending e_slump "The Slump" when drawn(party) and kilnSagged(party)
+    "The wicket came open on a load that had sat down on itself: pots fused to their shelves, bowls the shape of the bowls beneath them. Duer took six that rang. Imsy stood at the firemouth with a bar in her hand until Quing took it from her. Odile's wishes were kept as far as anybody had time to keep them. The kiln, though, is only brick, and will be lit again next year.".
+
+  Ending e_rain "Back to Mud" when rainLate() and state(kiln, cold) and within(party, country)
+    "The rain came at six, as the board had said it would, and by noon the load behind the bricked wicket had begun to lean. Cindlow buried Odile in the afternoon and argued afterward about who had been right. Nobody was. The potters stood in the yard in their aprons and looked at a kiln that had been loaded for eight days and fired for none.".
+
+  Rule morning when drawn(party) and not morningAfter(party) {
+    Assert morningAfter(party).
+    Assert at(imsy, firemouth).
+    If not bodyFired(party) { Retract state(odile, laid). Assert state(odile, buried). }
+    If greenWon() { Increase quantity(party, gold) by 40. }
+    If bodyFired(party) { Assert at(fendler, chapel). }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "name": "The Green at Cindlow",
+  "pitch": {
+    "heading": "The Green at Cindlow",
+    "text": "Cindlow fires its kiln once a year, every house's pots in one burn. The woman who kept the fire for forty years died last night. She left a note, a rival, a priest, and two wishes that do not agree, and the rain comes at six."
+  },
+  "modules": [
+    {
+      "id": "cindlow",
+      "bundle": "../adventures/cindlow/module.json"
+    }
+  ],
+  "party": [
+    {
+      "name": "Tester",
+      "raceId": "elf",
+      "classId": "ranger",
+      "backgroundId": "hunter"
+    }
+  ]
+}

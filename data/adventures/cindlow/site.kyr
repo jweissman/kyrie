@@ -1,0 +1,20 @@
+Module cindlow "The Green at Cindlow" {
+  Description "Cindlow fires its kiln once a year, every house's pots in one burn, and the woman who kept the fire for forty years died last night with the load bricked in.".
+  Place country "the Cindlow country" is region within imbar.
+  Place cindlow "Cindlow" is settlement within country.
+  Place long_dragon "the Long Dragon" is site within country.
+  Place road "the road into Cindlow" is room within cindlow outdoors.
+  Place yard "the sherd yard" is room within cindlow outdoors.
+  Place workshop "Odile Pannick's workshop" is room within cindlow indoors.
+  Place chapel "the chapel of Saint Ewer" is room within cindlow indoors.
+  Place shed "Undley's shed" is room within cindlow indoors.
+  Place firemouth "the firemouth" is room within long_dragon outdoors.
+  Place crown "the crown of the kiln" is room within long_dragon outdoors.
+  Place offstage "elsewhere in Cindlow" is room within cindlow.
+  Passage gate "the road through the sherd banks" is road between road and yard taking 10 minutes.
+  Passage workshop_door "Odile's door" is door between yard and workshop taking 2 minutes.
+  Passage chapel_door "the chapel door" is door between yard and chapel taking 2 minutes.
+  Passage shed_door "Undley's door" is door between yard and shed taking 2 minutes.
+  Passage kiln_steps "the brick steps to the firemouth" is stair between yard and firemouth taking 5 minutes.
+  Passage kiln_climb "the path along the kiln's back" is path between firemouth and crown taking 15 minutes.
+}

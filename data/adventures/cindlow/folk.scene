@@ -1,0 +1,180 @@
+---
+id: cindlow
+title: The Green at Cindlow
+---
+THING odile: Odile Pannick, at workshop
+LAID. *Odile Pannick lies under a quilt with her boots on. She was a small woman, and looks smaller.*
+BORNE. *Odile Pannick lies on a hurdle at the firemouth, under the quilt, with the pine stacked beside her.*
+FIRED. *The firebox is red, and there is nothing in the yard to look at.*
+BURIED. *A new grave in the chapel yard, beside Tomas's, with a waster set upside down on it.*
+---
+PERSON imsy: Imsy Tholl, at workshop
+Role "Odile Pannick's apprentice". Ancestry human. Pronouns she. Manner stoic. Peaceable.
+*A girl of fourteen sits on the floor by the trestle with her back to the leg of it. Her apron is on inside out. She has not slept, and does not seem to have noticed.*
+IMSY. If you're from the chapel, he's already been. If you're a buyer, there isn't a load.
+AGAIN:
+IMSY (without looking up). Well?
+Greets "Imsy has her back against the trestle. 'It has to be lit by dawn,' she says. 'I can light it. I can't do it by myself.'" when imsyReady(party) and state(kiln, cold).
+Greets again "Imsy is awake in the way of a person propped up. 'The colour,' she says. 'Ask me the colour.'" when kilnBurning().
+Greets again "Imsy has a bowl of the Throat in her lap and has not drunk from it." when drawn(party).
+FAREWELL:
+IMSY. Don't touch the cup on the wheel.
+---
+SCENE imsy-talk with imsy when not imsyReady(party)
+> [id imsy_odile] [once] Ask what Odile was like
+IMSY. She told you the truth about your pot and made you drink tea after. Forty years of it. Bram Undley has had his pots told the truth about every week of his life.
+*She almost smiles.*
+IMSY. She taught me to wedge by shouting at the clay. She said it was easier to shout at the clay than at me.
+(imsyTrusts)
+> [id imsy_load] [once] Ask why it can't wait
+IMSY. The load is dry. Eight days dry. If it isn't fired by tomorrow's six the rain comes off the hill and puts the wet back in. Then it's just pots again, and a hundred and forty people's winter.
+(learn rain_known)
+> [id imsy_note] [once] Ask about the note on the bench
+IMSY. She wrote it. She wrote it the night before. She never wrote anything down, and she wrote that.
+IMSY. Put me in the Belly. The Belly's the firebox. It's what the keepers call it.
+*She looks at the trestle, and then at the wall.*
+IMSY. She hated chapels. She hated the cold. She's to go in the fire, and Brother Fendler can say it's a heathen thing, and I'll light it.
+(learn note_known)
+> [id imsy_fendler] [once] [when knows(party, note_known)] Ask what Brother Fendler said
+IMSY. That she told him in March she wanted Tomas. He says she was clear.
+IMSY. She told me Belly. I was in the room. She was clear.
+IMSY. One of them is wrong, and I don't see it can be me.
+(learn wishes_clash)
+> [id imsy_gloves] [once] [when knows(party, wishes_clash)] Ask if she wore her gloves when she died
+IMSY. She wore them all the time. She wore them to eat.
+*She stops.*
+IMSY. They're not on her.
+*She looks at the hands, and then at you.*
+IMSY. They're not on her. I didn't take them.
+(learn hands_bare)
+> [id imsy_found] [once] [when knows(party, hands_bare)] Ask who found her
+IMSY. Bram. He came up at first light. He said she was sitting up in the chair at the firemouth with her hands in her lap, and he fetched the chapel women, and he sat in the yard till they came.
+(learn undley_found)
+> [id imsy_light] [once] [when knows(party, gloves_meaning)] Tell her what the twelfth nail is for
+IMSY. The Belly.
+*She says it twice, once to you and once to herself.*
+IMSY. Then the gloves are in Bram's shed. Because he took them. Because he's a man who would take them.
+IMSY. Get them.
+(learn undley_has)
+---
+SCENE imsy-vigil with imsy when imsyReady(party)
+> [id imsy_colour] [once] Ask her to teach you the colour
+IMSY. Dull red, it's smoking. Orange, it's climbing. Yellow-white, it's the top. If the colour doesn't match the clock, believe the colour.
+*She holds up two fingers an inch apart.*
+IMSY. And if you hear the crown tick, go up. It always cracks. She always went up.
+(learn colour_known) (learn crack_known)
+> [id imsy_tomas] [once] Ask about Tomas
+IMSY. He fell into the kiln wall when it was being built. Not into. Off it. Broke his neck. She fired the first load three weeks after the burying and made a green bowl and put it on his grave.
+IMSY. That is the bowl. He's under the bowl.
+---
+// ── Bram Undley ──────────────────────────────────────────────────────────────────────────────────────────────────
+PERSON undley: Bram Undley, at yard
+Role "a potter, and Odile's rival". Ancestry human. Pronouns he. Manner jovial. Peaceable.
+*A broad man in a leather cap stands in the middle of the yard telling four potters what Odile would have said. His voice is hoarse and he has not stopped.*
+BRAM. Here is a stranger. A stranger will tell me I'm wrong. Everybody else is being very kind.
+AGAIN:
+BRAM. Go on. Tell me something I don't want to hear.
+Greets "Bram Undley has stopped talking. His cap is in his hands. 'It'll be a good load,' he says, to nobody." when drawn(party).
+FAREWELL:
+BRAM. Don't let them bury her in the cold. That's all I say. I say nothing else.
+---
+SCENE undley-talk with undley when not drawn(party)
+> [id bram_rival] [once] Ask about the rivalry
+BRAM. Forty years. I told her the Green was a trick of the draught, and she told me my brown was a trick of the mud. Every firing she put one bowl on my doorstep. One. With a note: still no.
+BRAM. I have forty bowls. I've never drunk out of one. You can't drink out of a thing like that. It's an argument.
+> [id bram_green] [once] Ask what the Green is
+BRAM. Nobody knows. That's what the buyers pay for. Lucan Duer pays four times for a bowl that she turned out to the same weight as a bowl of mine. It's the Throat. Where the Green falls, on whatever stands there.
+BRAM. I've stood in the Throat three times in my life. Not once did she leave it to me.
+> [id bram_found] [once] Ask about the morning
+BRAM. I found her. At first light. At the firemouth, in the chair, with her hands on her knees as if she was waiting for a bus.
+*He stops. He starts again somewhere else.*
+BRAM. Sat there like that. I said, Odile, it's the day. And she said nothing. Cheek.
+(learn undley_found)
+> [id bram_hands] [once] [when knows(party, hands_bare) and knows(party, undley_found)] Ask where her gloves are
+*The yard hears it before he does. Bram laughs, a beat too loud.*
+BRAM. Gloves! Who'd want a pair of old gloves?
+*His eyes go to the shed.*
+(learn undley_has)
+---
+// ── Brother Fendler ──────────────────────────────────────────────────────────────────────────────────────────────
+PERSON fendler: Brother Fendler, at chapel
+Role "the keeper of the chapel of Saint Ewer". Ancestry human. Pronouns he. Manner compassionate. Peaceable.
+*A narrow man in a patched grey habit is sweeping the chapel floor, which is wet. He has been sweeping for some time, and the broom has no more to do.*
+FENDLER. Oh. I'm sorry. I'm sorry, you've caught me at it. Come in, it's colder in than out, I'm afraid. I'll put the kettle on.
+AGAIN:
+FENDLER. Do sit. Well, there's the step.
+Greets "At the firemouth Brother Fendler stands a little way back from the wall of heat, holding a candle in a jar. 'I couldn't sleep,' he says. 'I thought I might be of use. I don't know what use.'" when at(fendler, firemouth).
+FAREWELL:
+FENDLER. God keep you. I mean, I hope so. I mean, I'm sure.
+---
+SCENE fendler-talk with fendler when not drawn(party) and not at(fendler, firemouth)
+> [id fendler_wish] [once] Ask what Odile told him she wanted
+FENDLER. Beside Tomas. In March, at the foot of this step, with a cup of my tea in her hand. 'Beside Tomas,' she said, 'and don't let them put me in the cold, Eadwin, put me where there's something under it.'
+FENDLER. She called me Eadwin. It's not my name. I never corrected her.
+(learn wishes_clash)
+> [id fendler_chapel] [once] Ask why he fears the kiln
+FENDLER. A man is not a pot, you see. I know that sounds a very obvious thing. I've been three winters in Cindlow and every one of them has been a pot. I have been given a hundred and four pots. I don't know what to do with any of them.
+> [id fendler_cup] [once] Ask about the teapot
+FENDLER. She gave it me. A squat brown thing with a chip. She said it was a waster, and she was proud of it, and it would hold my tea and my opinion.
+FENDLER. I have not had an opinion since.
+> [id fendler_rain] [once] Ask whether the burial can wait for the firing
+FENDLER. Of course it can. Of course. If the kiln needs her more than we do. I only ask that she's in the ground by the third day.
+*He looks relieved to have been asked a question with an answer.*
+---
+SCENE fendler-night with fendler when at(fendler, firemouth)
+> [id fendler_night] [once] Ask what he came to say
+FENDLER. I was going to say the words over the fire. If it's not unseemly. I thought, if she's in the heat and not the field, then the heat is the field.
+FENDLER. It's not at all correct. I should like to.
+(learn colour_known)
+> [id fendler_words] [once only] [unless fendlerRite(party)] Ask him to say the words over the kiln
+*He steps up to the arch and says them to the fire, in the old words, in a lower voice than you have heard him use. Quing takes her hat off. Imsy does not look round.*
+(fendlerRite)
+---
+// ── Marta Quing ──────────────────────────────────────────────────────────────────────────────────────────────────
+PERSON quing: Marta Quing, at firemouth
+Role "the kiln's wood-wife". Ancestry dwarf. Pronouns she. Manner acerbic. Peaceable.
+*A short broad woman with a leather hat pulled over one ear is splitting pine on the stack. She does not stop splitting when you come up the steps.*
+QUING. Hm.
+AGAIN:
+QUING. Well?
+FAREWELL:
+QUING. Mind the fire.
+---
+SCENE quing-talk with quing
+> [id quing_lintel] [once] Ask about the gloves over the firemouth
+QUING. Keepers'. Eleven. The right hands. When a keeper dies the left goes in the Belly at the next firing, and the right goes up.
+QUING. The ash goes in the jar. A spoon a year, in the Throat. That's the Green. Don't tell Duer. He'd put it on the bill.
+*She nods at the jar. It is empty.*
+QUING. Ambry's ran out last year. Odile knew. She mended that left thumb with copper every spring. Said it was for the sewing.
+(learn custom_known) (learn gloves_meaning)
+> [id quing_burn] [once] Ask what Quing thinks of burning Odile herself
+QUING. I burn wood. I don't have views.
+*She puts the axe down.*
+QUING. A body in the Belly is hours of heat I can't count. The kiln's for pots. She knew that.
+> [id quing_fire] [once] [when imsyReady(party)] Ask how to keep the fire
+QUING. Four hours of small stuff. Then five at the ports. Then four to hold it. Then brick it up. Don't go off and leave it more than nine hours or the Crown goes. I've seen a Crown go.
+(learn colour_known)
+> [id quing_who] [once] Ask who found her
+QUING. Bram Undley. He was there before the cock. He came to the wood-store for the key. I thought it was for the load, and it was for the chair.
+(learn undley_found)
+---
+// ── Lucan Duer ───────────────────────────────────────────────────────────────────────────────────────────────────
+PERSON duer: Lucan Duer, at yard
+Role "a factor from Pellam, come for the load". Ancestry halfling. Pronouns he. Manner proud. Peaceable.
+*A small neat man in a travelling coat stands apart from the potters with a handkerchief to his nose. There is a barge-pole propped against the wall behind him, and a ledger he has not opened.*
+DUER. I have come eleven days for this load. I am told that the person who loaded it has died. I wish to say that I am sorry, and that I would like to know whether there will be a firing.
+AGAIN:
+DUER. Yes?
+FAREWELL:
+DUER. The barge is at the landing till the fourth day. I do not wait beyond.
+---
+SCENE duer-talk with duer
+> [id duer_green] [once] Ask what the Green is worth
+DUER. In Pellam a bowl of the Green is four times a bowl of anything. I have never sold two to one house. They keep it on a shelf and do not use it. A woman in the Lisk wards drank from hers on her wedding night, and the whole street heard of it.
+> [id duer_first] [once] Ask how he came to the Green
+DUER. My mother had one. A tea-bowl. Chipped, in the end. She said it made the tea taste of what she was about to say.
+DUER. I have never told that to anyone. I do not know why I have told it to you.
+> [id duer_tell] [once] Ask whether he knows what is in it
+DUER. I have never asked her. I am a factor. A factor who asks has a recipe, and a recipe has no price.
+*He folds the handkerchief.*
+DUER. If it is a recipe, I would prefer not to know.
