@@ -10,6 +10,7 @@ import type { PlaceAsked } from './place-question';
 import type { Question, TalkAsked } from './talk-question';
 import { RowDepth, type Depth } from './row-depth';
 import { RowStakes } from './row-stakes';
+import { RowsApart } from './rows-apart';
 
 // The three depths of every row a question asks (OR-2223, RowDepth), by the row's id: worked out here once a question
 // for every client, the page drawing a row's intent where it has no room for its title, the terminal printing it,
@@ -36,7 +37,7 @@ export class RowDepths {
       depths[r.id] = depth;
       if (led && led !== r.id) { depths[led] = depth; }
     });
-    return { ...place, rows, depths };
+    return { ...place, rows, depths: RowsApart.told(depths, rows) };
   }
   // Each row's depths a question holds, by the row's id and by the command it does (a client that lists acts by their
   // commands finds them so: the terminal); a lens's acts' after the place's and a talk's (OR-8558), never over them.
@@ -63,6 +64,7 @@ export class RowDepths {
     return { ...talk, rows, depths: this.each(rows, talk.marks) };
   }
   private static each(rows: Choice[], marks: Record<string, Leaf[]>): Record<string, Depth> {
-    return Object.fromEntries(rows.map(r => [r.id, RowDepth.of(r.label, marks[r.id], undefined, r)]));
+    return RowsApart.told(Object.fromEntries(rows.map(r => [r.id, RowDepth.of(r.label, marks[r.id], undefined, r)])),
+      rows);
   }
 }

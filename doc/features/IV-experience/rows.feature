@@ -2087,3 +2087,15 @@ Feature: Rows, lenses and the frame
       (test/design-constraints.test.ts: the widths at five)
     How: a sheet moved whole into its layer at a time, its lifts dropped in the same commit; the widths after
     When: M22-gamma, Instruments
+
+  @OR-13392 @P2 @defect
+  Scenario: Two rows of one page whose words differ never read alike
+    Wanted: "Leave an offering for Hilary" and "Leave an offering for Averne". Both had read "Leave an offering", at one
+      price, and for whom each was said only of the row lit | the impatient presser's cold play of the live village,
+      28 December (v3-11, P116)
+    Spec: test/small/row-depths.test.ts
+    In: a row's intent
+    Test: says what it is for that another of its page is not, where the two would read alike (OR-13392)
+    Status: closed (29 Dec, played-pages-1229): a page's rows cut to the same words are told apart by what one title says
+      and the others do not (RowsApart), on a place's pages, a talk's and a lens's
+    When: M22-beta, Game

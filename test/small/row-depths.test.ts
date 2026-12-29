@@ -2,6 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { RowDepth } from '../../src/frame/row-depth';
 import { RowDepths } from '../../src/frame/row-depths';
+import { RowsApart } from '../../src/frame/rows-apart';
 import { MenuTree } from '../../src/frame/menu-tree';
 import { QuestionMenu } from '../../src/frame/question-menu';
 import { TerminalDepths } from '../../src/cli/terminal-depths';
@@ -61,6 +62,27 @@ describe('a row\'s intent', () => {
       ['Take the fiddle down from over the settle', 'Take the fiddle']];
     for (const [title, intent] of cases) { expect([title, RowDepth.intent(title)]).toEqual([title, intent]); }
     for (const [, intent] of cases) { expect(RowDepth.wide(intent)).toBe(false); }
+  });
+  // "Leave an offering — 4 coin", twice, on a church's page (the impatient presser's cold play of the live village, 28
+  // December: v3-11, P116): whom each asks the god's favour for was said only of the row lit.
+  it('says what it is for that another of its page is not, where the two would read alike (OR-13392)', () => {
+    const told = (...titles: string[]) => {
+      const depths = Object.fromEntries(titles.map(t => [t, RowDepth.of(t)]));
+      const apart = RowsApart.told(depths, titles.map(id => ({ id })));
+      return titles.map(t => apart[t]!.intent);
+    };
+    const gift = (who: string) => `Leave an offering, and ask the god's favour for ${who}`;
+    expect(told(gift('you'), gift('Hilary Ellery'), 'Wait or rest')).toEqual(['Leave an offering for you',
+      'Leave an offering for Hilary', 'Wait or rest']);
+    // The one asked for whoever asks it says no more, as its own words do not.
+    expect(told("The altar of Nodens: leave an offering, and ask the god's favour · 4 coin", `${gift('Hilary Ellery')} · 4 coin`,
+      `${gift('Averne Fennick')} · 4 coin`)).toEqual(['Leave an offering', 'Leave an offering for Hilary', 'Leave an offering for Averne']);
+    // Alone it stands as it was; and two of one first name are not told apart by it.
+    expect(told(gift('Hilary Ellery'))).toEqual(['Leave an offering']);
+    expect(told(gift('Hild Ellery'), gift('Hild Brook'))).toEqual(['Leave an offering for Hild Ellery', 'Leave an offering for Hild Brook']);
+    // Nothing is made up where no word leads to what differs.
+    const plain = ['Take the fiddle down from over the settle', 'Take the fiddle carefully from over the settle'];
+    expect(told(...plain)).toEqual(plain.map(t => RowDepth.intent(t)));
   });
   it('keeps whom a thing is told to where the row is as long without them (OR-12865)', () => {
     const told = 'Tell Posy what the hill is waiting for, and that it is hers to decide';

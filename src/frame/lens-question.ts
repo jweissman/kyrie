@@ -8,6 +8,7 @@ import { ThingAsked } from './thing-asked';
 import type { Menu } from './menu-model';
 import { RowDepth, type Depth } from './row-depth';
 import { RowStakes } from './row-stakes';
+import { RowsApart } from './rows-apart';
 
 // A lens over the place at rest as the engine's question (OR-8098, doc/design/menu-items.md rule 6: "A lens filters
 // … Its page is still at most four … Where a lens holds more than four, its fourth is a counted More…"): every page a
@@ -72,7 +73,7 @@ export class LensQuestion {
         depths[r.id] = RowDepth.of(r.label, [], undefined, stakes.of(r));
       }
     }
-    return { levels, depths };
+    return { levels, depths: Object.values(levels).reduce((d, l) => RowsApart.told(d, l.rows), depths) };
   }
   // Each page of the lens focused so far, and of each thing on it gathered by focus, in turn.
   private static walk(at: { lens: Lens; drawn: Drawn; named: (s: string) => string;

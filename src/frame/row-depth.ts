@@ -246,6 +246,8 @@ export class RowDepth {
     const name = names.find(n => n.length + 2 + said.length <= this.width);
     return name && `${name}: ${said.charAt(0).toLowerCase()}${said.slice(1)}`;
   }
+  // The act of a title that names its thing first ("The altar of Nodens: leave an offering"), else the title.
+  static act(t: string): string { const m = this.titled.exec(t); return m ? this.upper(m[2]!) : t; }
   private static readonly titled = new RegExp('^((?:The|A|An|Some) [^:]+): '
     + '(?!(?:what|whether|where|why|how|who|if|when|the|a|an|his|her|their|its|your|some)\\b)(.+)$');
   // A thing's names, the longest first: to its first phrase of place ("The fiddle" of "… over the settle"), without its
@@ -313,7 +315,7 @@ export class RowDepth {
     return m ? `${m[1]} ${this.given(`${m[2]}${m[3]}`)}${m[4] ?? ''}` : undefined;
   }
   // The one of somebody's names that says who they are: never what they are called by ("Brother Thurstan": Thurstan).
-  private static given(name: string): string {
+  static given(name: string): string {
     const names = name.split(' ');
     return names.length > 1 && this.styles.has(names[0]!) ? names[1]! : names[0]!;
   }
