@@ -27,7 +27,8 @@ export class GoldFollower {
   // Whether the company stands in the deep: in the founder's vault under a village's church, whose wall opens on it
   // (Village.crypt, DR-510: every reason but the debt goes in by it), past whatever holds the way there; on the stair
   // under the fallen stones, its mouth (RegionWoods); or in a room of it.
-  static deep(f: Frame): boolean { return /_(ud(_|$)|crypt_vault$)/.test(f.screen.place.id); }
+  static deep(f: Frame): boolean { return this.down(f.screen.place.id); }
+  static down(place: string): boolean { return /_(ud(_|$)|crypt_vault$)/.test(place); }
   // One host to a country, a life after another on it, as New Game begins one: the country drawn once for them all, a
   // life's beginning at half the time (OR-11338).
   private static kept?: { seed: string; host: EngineHost };

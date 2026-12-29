@@ -137,10 +137,10 @@ Feature: Dungeons and sites
     In: World › The way down
     Test: is there for every level below the first of every kind of deep site, whatever its draw
 
-  Scenario: leads a new life from the town to the stones and down into resistance, and nowhere else
+  Scenario: leads a new life from the green to the crypt under the church and down into resistance, and nowhere else
     Spec: test/features/world/the-start-is-the-dungeon.pin.test.ts
     In: World › The start is the dungeon
-    Test: leads a new life from the town to the stones and down into resistance, and nowhere else
+    Test: leads a new life from the green to the crypt under the church and down into resistance, and nowhere else
 
   Scenario: shows the stones from the ride, and the way down between them, to one who has asked nobody
     Spec: test/features/world/the-stones-in-sight.pin.test.ts
