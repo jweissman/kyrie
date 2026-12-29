@@ -45,7 +45,7 @@ export class SpareFinds {
   // Each thing and kind that an act asks for by name (a chain to be hung again in its shrine, a spoon somebody would
   // know): whatever a story still has a use for, whether or not an aim says so. Kept for the module last asked of, and
   // no hold on it: going through a country's two thousand acts is five milliseconds, and a buyer's page asks each time.
-  private static storied(module: Module): ReadonlySet<string> {
+  static storied(module: Module): ReadonlySet<string> {
     const kept = this.kept.get('last');
     if (kept?.of.deref() === module) { return kept.things; }
     const { byId } = EntityIndex.of(module.entities), named = new Set<string>();

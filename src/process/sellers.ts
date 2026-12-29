@@ -23,6 +23,8 @@ export class Sellers {
   static finds(campaign: CampaignView, buyer: string): Find[] {
     return SpareFinds.of(campaign, campaign.playerActor ?? 'party', buyer);
   }
+  // The things and kinds that an act of some story asks for by name (SpareFinds).
+  static storied(campaign: CampaignView): ReadonlySet<string> { return SpareFinds.storied(campaign.module); }
   // Of those it knows to keep shop somewhere (known). dear: the cheapest of those that are too dear for it, at the
   // price it knows.
   static of({ world: w, playerActor = 'party' }: Pick<CampaignView, 'world' | 'playerActor'>, wares: readonly Ware[],
