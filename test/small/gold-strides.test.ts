@@ -32,7 +32,8 @@ const there = ['door,t__green', 'west,t__lane', 'gate,t__edge', 'ride,t__stones'
 const back = ['steps,t__stones', 'ride,t__edge', 'gate,t__lane', 'west,t__green', 'door,t__inn'];
 const led = async (steps: string[]) => {
   const t = await Tiny.start(town, { horizon: ['inhabitants', 'probing', 'belongings'] });
-  for (const s of steps) { await t.perform(`go(t__${s})`); }
+  // On no aim: each let go as the way takes it up (HeldWay), for one turned back from leads there no more.
+  for (const s of steps) { await t.perform(`go(t__${s})`); t.follow(); }
   return t.follow('down');
 };
 describe('the gold over walked ground', () => {
