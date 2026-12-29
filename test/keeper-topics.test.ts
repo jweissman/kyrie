@@ -122,7 +122,7 @@ describe('what a keeper of the village is asked', () => {
     const t = await Asked.start(village(), StandingTown.horizon, 'warrior');
     await t.to('priest'); await t.press('Ask who would come along');
     await t.to('merchant', 'oak_green', 'oak_shop'); await t.press('Ask who would come along');
-    const waited = 'Ask what the shrine is short of';
+    const waited = 'Ask about the shrine\'s missing bell';
     expect((await t.to('priest', 'oak_green', 'oak_ud', 'oak_green', 'oak_shrine'))[0]).toBe(waited);
     expect(t.hues(waited)).toEqual(['knowledge']);
     // The trader has a question of her own then: what waited is the one row beside its answers.

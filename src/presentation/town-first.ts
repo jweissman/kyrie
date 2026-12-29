@@ -113,6 +113,9 @@ export class TownFirst {
   }
   private static for(c: Candidate, why: 'owed' | 'hungry' | 'night'): Promoted {
     const act = c.leaves?.[why];
-    return Promotion.ledFor(act ? { ...c, for: act } : c, why);
+    // Whatever else that act is led for, its colours with it: a letter owed that carries the aim on too was green alone
+    // in the four, and green and blue in the talk it is given in (DR-008; the thread census, s0's order).
+    const whys = act ? c.whys.filter(w => w !== why && c.leaves![w] === act) : [];
+    return Promotion.ledFor(act ? { ...c, for: act } : c, why, [why, ...whys]);
   }
 }

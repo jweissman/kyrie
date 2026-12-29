@@ -72,8 +72,9 @@ export class Served {
     const note = [c.priced && !ChoicePrice.says(label, c.priced.coin) ? coin : '',
       ...(c.note ?? '').split(' · ').filter(n => n !== coin),
       ...TalkFocus.lodging.has(c.does ?? '') && hungry ? ['supper with it'] : []].filter(Boolean).join(' · ');
-    const needs = this.care.has(c.does ?? '') ? this.needs : [];
-    const whys = [a.why, ...(a.whys ?? []).filter(w => w !== a.why && needs.includes(w))];
+    // What is owed is led for all that the act is (TownFirst.for), as the talk it is in draws it.
+    const needs = this.care.has(c.does ?? '') ? this.needs : [], owed = a.why === 'owed';
+    const whys = [a.why, ...(a.whys ?? []).filter(w => w !== a.why && (owed || needs.includes(w)))];
     const aspects = new Set([...a.continues ? ['undertaking' as const] : [], ...Aspects.of({ whys, marks })]);
     return { choice: c.id, command: c.command!, subject: a.subject!, label, why: a.why, whys, tier: a.tier, marks,
       facets: a.facets, aspects: [...aspects], ...note ? { note } : {}, ...a.continues ? { continues: true } : {} };
