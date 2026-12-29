@@ -35,6 +35,13 @@ export class PressGuard {
   static unfocused(this: void, e: { detail: number; target: EventTarget }) {
     if (e.detail) { (e.target as Element).closest<HTMLElement>('button, a[href]')?.blur(); }
   }
+  // The row just taken lets go of the focus before the page it led to is drawn, where that page has no such row. Taken
+  // away with the focus on it, the browser had the half-made page styled whole to move the focus off it, a fifth of
+  // what drawing a way's page came to (OR-13486).
+  static left(taken: string, rows: readonly { id: string }[],
+    on = globalThis.document?.activeElement as HTMLElement | null | undefined) {
+    if (on?.dataset?.act === taken && !rows.some(r => r.id === taken)) { on.blur(); }
+  }
   static attach(screen: () => unknown) {
     window.addEventListener('pointerdown', () => {
       PressGuard.began = PressGuard.early() ? PressGuard.stale : screen();

@@ -16,8 +16,8 @@ const frame = (id: string, here: number, legs?: { id: string }[]) => ({
       within: {}, edges: [],
       land: { width: 8, height: 1, cover: 'gggggggg', here, known: [0, 1, 2, 3], marks: [], roads: [] } } },
 }) as unknown as Frame;
-const journeyed = async (outdoors: boolean): Promise<Set[]> => {
-  const app = Object.create(ReaderApp.prototype) as ReaderApp & { state: AppState }, set: Set[] = [];
+const journeyed = async (outdoors: boolean, set: Set[] = []): Promise<Set[]> => {
+  const app = Object.create(ReaderApp.prototype) as ReaderApp & { state: AppState };
   app.state = { view: 'here', open: [], outdoors, frame: frame('heath', 0) } as unknown as AppState;
   Object.assign(app, { charts: new ChartHeld(app) });
   Object.assign(app, {
@@ -44,5 +44,14 @@ describe('a journey set out on', () => {
     const set = await journeyed(true);
     expect(set.find(s => s.walking)?.walking?.way).toEqual([0, 1, 2, 3]);
     expect([set.at(-1)?.outdoors, set.at(-1)?.walking]).toEqual([true, undefined]);
+  });
+  // Still focused as it was taken away, the row had the browser style the half-made page whole (OR-13486).
+  it('has the row it was taken by let go of the focus before the page it came to is set', async () => {
+    const was = globalThis.document, framed: boolean[] = [], set: Set[] = [];
+    const activeElement = { dataset: { act: 'travel:town' }, blur: () => { framed.push(set.some(s => s.frame)); } };
+    Object.assign(globalThis, { document: { activeElement } });
+    try { await journeyed(true, set); } finally { Object.assign(globalThis, { document: was }); }
+    expect(framed).toEqual([false]);
+    expect(set.at(-1)?.frame?.screen.place.id).toBe('town');
   });
 });

@@ -480,6 +480,7 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
           : going && fromScene ? false : ReaderApp.outdoors(frame, next));
       const told = outdoors ? await this.charts.had(next) : next;
       performance.mark('page:frame');
+      if (next.screen.place.id !== frame.screen.place.id) { PressGuard.left(choice.id, next.question?.place?.rows ?? []); }
       this.setState({ frame: told, pending: undefined, cursor: 0,
         open: keeps ? this.state.open : this.kept(next), hovered: keeps ? this.state.hovered : undefined,
         // Set out from the map, the journey is told where it arrives; anything else done from the map or the company
