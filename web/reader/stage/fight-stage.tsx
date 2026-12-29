@@ -263,8 +263,8 @@ export class FightStage {
     // a phone, and its onset had been told only there (OR-8772: The Long Man's thing in the floor at 390 by 844).
     const began = FightTold.beginning(combat) ? app.state.frame!.opening.filter(Boolean) : [];
     // Within the turn's fixed region, from the company's own act, what answers it going on under a fade at its foot
-    // (OR-10872); before it has acted, and once the fight is over, at its newest, what came before under a fade at its
-    // head (fight.css).
+    // (OR-10872); before it has acted, at its newest, what came before under a fade at its head (fight.css); and once the
+    // fight is over, at its newest too, but never past the blow that ended it (data-read-from: OR-12465).
     const at = FightStage.useRead(`${combat.exchanges.length}:${combat.outcome ?? ''}`,
       !playing && !combat.outcome && !FightTold.beginning(combat));
     if (!latest.length && !combat.outcome && !reckoning && !began.length) { return null; }
@@ -272,7 +272,8 @@ export class FightStage {
       {/* Its first sentence, as the head had said it: the rest is the log's, at its head (the whole fight). */}
       {reckoning && <p className={`reckoning ${reckoning.danger}`}>{Typography.curl(reckoning.text.split(/(?<=\.) /)[0]!)}</p>}
       {began.map((l, i) => <p key={`b${i}`} className="began">{Typography.curl(l)}</p>)}
-      {latest.map((l, i) => <p key={`f${i}`} className={`told ${l.kind}`}>{Typography.curl(l.text)}</p>)}
+      {latest.map((l, i) => <p key={`f${i}`} className={`told ${l.kind}`}
+        data-read-from={!!combat.outcome && i === latest.length - 1 || undefined}>{Typography.curl(l.text)}</p>)}
       {combat.outcome && (combat.after ?? []).map(l => <p key={l} className="after">{Typography.curl(l)}</p>)}
       {combat.outcome && <FightStage.Aftermath app={app} />}
     </div>;

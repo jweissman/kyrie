@@ -5,6 +5,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { Tiny } from '../support/tiny';
 import { EngineHost } from '../../web/engine/engine-host';
 import { FightStage } from '../../web/reader/stage/fight-stage';
+import { Scrolled } from '../../web/reader/stage/scrolled';
 import type { Frame } from '../../src/creation/protocol';
 import type { PlaySession } from '../../src/session/play-session';
 import type { Battle } from '../../src/battle';
@@ -69,6 +70,24 @@ describe('the newest lines in the turn\'s own room, never under the telling\'s h
     const fresh = (reading: boolean) => renderToStaticMarkup(createElement(FightStage.Fresh, { app, reading }));
     expect([(fresh(false).match(/told latest/g) ?? []).length, (fresh(true).match(/told latest/g) ?? []).length])
       .toEqual([3, 0]);
+  });
+  // A fight that is over, on a phone, is read from the blow that ended it (a rehearsal's report had opened at its last
+  // line, how it was won and who fell scrolled away over it).
+  it('is read, once the fight is over, from the blow that ended it, however much came of it (OR-12465)', () => {
+    const over = long(), combat = { ...over.combat!, outcome: 'fighters', after: ['Earned 1 dream XP.'] };
+    const app = { state: { frame: { ...over, combat } }, menu: { choices: [], sections: [] } } as unknown as ReaderApp;
+    const told = [...renderToStaticMarkup(createElement(FightStage.Fresh, { app })).matchAll(/<p class="told[^>]*>/g)];
+    expect(told.map(m => m[0].includes('data-read-from'))).toEqual([false, false, true]);
+    // A column 100 tall, its words tall in all, the last blow told from a line of them.
+    const was = globalThis.getComputedStyle, foot = (tall: number, from?: number) => Scrolled.foot({ clientHeight: 100,
+      scrollHeight: tall, scrollTop: 0, getBoundingClientRect: () => ({ top: 0 }),
+      querySelector: () => from === undefined ? null : { getBoundingClientRect: () => ({ top: from }) },
+    } as unknown as HTMLElement);
+    Object.assign(globalThis, { getComputedStyle: () => ({ getPropertyValue: () => '0' }) });
+    try { expect([foot(300), foot(300, 60), foot(140, 60), foot(140, 0)]).toEqual([200, 58, 40, 0]); }
+    finally { Object.assign(globalThis, { getComputedStyle: was }); }
+    // Three ways on under it or more, the fallen give it their room on a phone.
+    expect(css).toContain('.fight.layout-field.ended:has(.hand-menu > :nth-child(3)) .side.foes { --of: .12;');
   });
   it('keeps the heading\'s height, and scrolls Fresh within the turn\'s fixed region, no line of it cut', () => {
     // The heading never shrinks (the telling as tall as its heading, whatever the page lacks room for).
