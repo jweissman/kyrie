@@ -264,10 +264,11 @@ export class Doable {
     return !r.led && !!r.does && (gear || unlit) && !!at.packed?.has(r.does) ? { ...r, pack: true } : r;
   }
   // A row's words: the offer's, but one question standing for those it folds is said by the scene's words for it
-  // ("Ask Kynes for news"), never by the one it asks now (CL-67).
+  // ("Ask Kynes for news"), never by the one it asks now (CL-67); and a thing for sale with whoever sells it, as their
+  // talk says it ("Buy a ten-foot pole from Sabine · 1 coin": the runner had left her out, 29 December, OR-13283).
   private static worded(o: { label: string; command?: string }, commands: Map<string, Choice>): string {
-    const fold = o.command ? commands.get(o.command) : undefined;
-    return fold?.folds ? fold.alone ?? fold.label : o.label;
+    const c = o.command ? commands.get(o.command) : undefined;
+    return c?.folds ? c.alone ?? c.label : (c && Attending.ware(c) && c.alone) || o.label;
   }
   // The same act for another of the company, where the scene offers it for the one it is (gather, take, buy "for
   // Carlin" beside "for Wenna"): the scene and the page offer the one, what is had then given in the pack, and the

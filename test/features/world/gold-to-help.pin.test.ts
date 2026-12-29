@@ -238,8 +238,11 @@ describe('World › The leave carries the aim on', () => {
     });
     expect(talks.map(t => t.who)).toContain('Hadrian');
     expect(talks.filter(t => !t.gold.length)).toEqual([]);
-    // (The aim's next step itself, a row of his page: DR-332, OR-13285.)
-    expect(talks.find(t => t.who === 'Hadrian')!.gold).toEqual(['travel:region__s1_ud']);
+    // (The aim's next step itself, a row of his page: DR-332, OR-13285.) Beside him in the church stands the one who
+    // copies its names, likeliest to know of the writing the aim is for: she is asked after it first, and her page has
+    // the way down (OR-13470, 29 December; his own had it, until then: DR-510).
+    expect(talks.find(t => t.who === 'Hadrian')!.gold).toEqual(['talk_to(region__s1_hire_mage)']);
+    expect(talks.at(-1)!.gold).toEqual(['travel:region__s1_ud']);
   }, 60000);
 });
 
