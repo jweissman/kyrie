@@ -3,7 +3,7 @@ import type { Module } from './module'; import { Arithmetic } from './arithmetic
 import { Asking } from './asking'; import { QueryModes } from './query-modes'; import { Counts } from './counts';
 import { Displaced } from './displaced'; import { FactLineage } from './fact-lineage'; import { Stamps } from './stamps'; import { WorldReads } from './world-reads'; import { DeclaredReads } from './declared-reads';
 import { WorldDiff } from './world-diff'; import type { WorldDelta } from './world-delta'; import { ForkedMap } from './forked-map';
-import { SharedFacts } from './shared-facts'; import { Introduced } from './introduced'; import { WorldMade } from './world-made'; import { EntityIndex } from './entity-index'; import { WorldPlacing, type Placing, type WorldNamed } from './world-placing';
+import { SharedFacts } from './shared-facts'; import { Introduced } from './introduced'; import { WorldMade } from './world-made'; import { EntityIndex } from './entity-index'; import { WorldPlacing, type Placing, type WorldNamed } from './world-placing'; import { Spreading } from './spreading';
 
 // Name lookups for a module's signatures. Modules are assembled before execution; a changed signature list
 // (by identity or length) rebuilds the index.
@@ -179,7 +179,7 @@ export class World<D extends WorldDefinition = Module> {
     const call = this.bind(value, bindings), changed = counts?.now(World.key(call));
     if (changed !== undefined) { return changed; }
     if (call.name === 'dice' && call.args[0] !== 'clock') { return this.die(call.args[0]!); }
-    if (call.name === 'fortune') { return this.fortune(call.args); }
+    if (call.name === 'fortune') { return this.fortune(call.args); } if (call.name === Spreading.measure) { return Spreading.at(this, call.args); }
     return this.measure(call)?.value ?? this.module.reckoned?.(call) ?? 0;
   }
   // Each thing's own die for the watch, 1 to 100 (dice(?room)): drawn from the watch's die and the thing's name, so
