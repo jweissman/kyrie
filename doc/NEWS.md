@@ -511,8 +511,8 @@ unchanged: would a player willingly make a fifth expedition?
   what is there (OR-13295).
 - **A room under the ground is two pages at most.** Near half of them had been three to six. A chest or a pack is one row,
   which asks what you take out of it or leave in it; a prize you can see is on the first page; and where there is more to
-  do than two pages hold, "Talk among yourselves…" is one row for your company and "More to do here…" names the rest
-  (OR-13261).
+  do than two pages hold, "Talk among yourselves…" is one row for your company and "More to do here…" names the rest.
+  Where several finds lie together, "Gather up what lies here" is what the page leads with (OR-13261).
 
 ## Next to land
 

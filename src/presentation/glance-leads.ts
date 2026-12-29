@@ -19,6 +19,7 @@ import { Homeward } from './homeward';
 import { Laden } from './laden';
 import { LedUnchosen } from './led-unchosen';
 import { LedWords } from './led-words';
+import { PileLead } from './pile-lead';
 import { PlayerFrame } from './player-frame';
 import { Promotion } from './promotion';
 import { Readied } from './readied';
@@ -45,8 +46,8 @@ export class GlanceLeads {
     'undertaken', 'weighed', 'folded', 'pulled',
     // And what the company carries that someone in the town would buy, before it goes from there.
     'laden',
-    // Before it goes on from a place, what lies there for the taking.
-    'finds',
+    // Before it goes on from a place, what lies there for the taking; two things of it or more, by the one act.
+    'finds', 'piled',
     // How they are said, and which of them on this page, in this order.
     'worded', 'mapped', 'spared', 'readied');
   static of(page: GlancePage): Leads {
@@ -122,6 +123,9 @@ export class GlanceLeads {
   }
   static finds(leads: Leads, page: GlancePage): Leads {
     return { ...leads, acts: FindsFirst.led(leads.acts, page.rows.led, page) };
+  }
+  static piled(leads: Leads, { rows, campaign }: GlancePage): Leads {
+    return { ...leads, acts: PileLead.led(leads.acts, rows.led, campaign) };
   }
   static worded(leads: Leads, page: GlancePage): Leads {
     return { ...leads, acts: LedWords.with(page, leads.acts) };

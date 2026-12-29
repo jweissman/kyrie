@@ -1938,6 +1938,7 @@
     "test/small/phrase-values.test.ts": 420,
     "test/small/awaited-stagings.test.ts": 1600,
     "test/picayunes.test.ts": 5200,
+    "test/small/pile-led.test.ts": 1400,
     "test/small/pin-deep-mine.test.ts": 1082,
     "test/small/pin-familiar-scouting.test.ts": 662,
     "test/small/pin-fiery-blade.test.ts": 2132,
