@@ -78,6 +78,9 @@ describe('all that was found, sold at once', () => {
       .not.toContain('star-iron');
     expect(await left('Topic gems with mabel "Show Mabel the gem" when holding(actor, aquamarine) once { Says "Fine.". }'))
       .not.toContain('aquamarine');
+    // But not what is asked of whoever has bought one (28 December: five lumps of star-iron were five presses).
+    expect(await left(`Topic rest with osk "Ask Osk where the rest went" when keeps(osk, ?o) and itemKind(?o, ore) once {
+      Says "Down.". }`)).toContain('two lumps of star-iron');
   });
   it('leaves out what somebody of the town has named a better price for', async () => {
     expect(all(await home('Initially Set pays(mabel, ore) to 9.'))!.about).not.toContain('star-iron');
