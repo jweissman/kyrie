@@ -174,7 +174,7 @@ export class AimAside {
   static otherwise(campaign: CampaignView, from: string): string | undefined {
     const stand = AimLeading.stand(campaign, { place: { id: from } }), lead = AimLeading.of(campaign, stand);
     return !lead?.next[0] ? undefined : this.against(campaign, stand, lead)
-      ?? (this.held(campaign, lead) ? this.deeper(campaign, stand, lead) : undefined);
+      ?? (this.held(campaign, lead, from) ? this.deeper(campaign, stand, lead) : undefined);
   }
   // The same, of what is at that place or past it alone: neither the want of a map, nor what is told of a place across
   // the hex, which is as true of any other place, and by which the aim goes on after all once nothing nearer leads
@@ -219,13 +219,18 @@ export class AimAside {
   // Nothing here known to hold what the aim waits on, said by the site here or a way on goes into; or, the way on held
   // by dwellers the company reckons could end it, that (OR-10378: at the back-stone, the bone hounds at the stair's
   // foot, the barrow had been "still to be explored").
-  // held: the way on of a site that goes in among such dwellers.
-  static held(campaign: CampaignView, lead: AimLead): string | undefined {
-    const on = lead.source === 'deeper' ? lead.next[0] : undefined;
+  // held: the way on of a site that goes in among such dwellers, to a room of it not yet seen; or, from a room of it
+  // (here), to one the aim names. The sister's aim names the king's hall, with more of her barrow still to be seen, and
+  // was let go on to it again for a friend who made no odds and for a night slept: s0's warrior went down to its door
+  // to be told the same three times over, other work in hand all the while (28 December, DR-510).
+  static held(campaign: CampaignView, lead: AimLead, here?: string): string | undefined {
+    const { byId } = EntityIndex.of(campaign.module.entities), named = lead.source === 'toward' && !!here;
+    const next = named ? AimLeading.along(campaign, lead, here)[0] : undefined;
+    const on = lead.source === 'deeper' ? lead.next[0] : next && SiteOutsides.siteOf(byId, next) ? next : undefined;
     return on && Guarded.hostile(campaign, on) ? on : undefined;
   }
   private static deeper(campaign: CampaignView, stand: Stand, lead: AimLead): string {
-    const byId = EntityIndex.of(campaign.module.entities).byId, on = this.held(campaign, lead);
+    const byId = EntityIndex.of(campaign.module.entities).byId, on = this.held(campaign, lead, stand.here);
     if (on) {
       const over = Guarded.over(campaign, on);
       return SiteRest.held(CompanySenses.label(campaign, on), { ...this.wanted(campaign), over });
