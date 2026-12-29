@@ -44,6 +44,31 @@ describe('the hours at a combat place', () => {
   });
 });
 
+// The nights a1's and thorn's gold-followers slept in the town for the fights below it had been hours off the first
+// dungeon, and those fights the dungeon's (OR-12097).
+describe('a night slept in the town', () => {
+  const bed = [{ action: 'take_lodging(party,keeper,bed,taproom)' }], walk = [{ action: 'go(party,door,green)' }];
+  const nights = (...turns: Partial<Parameters<typeof QuantityPlaces.night>[1]>[]) => {
+    const below = { minutes: 0, fights: 0, nights: 0 };
+    for (const t of turns) {
+      QuantityPlaces.night(below, { town: true, abroad: false, fought: false, minutes: 480, events: walk, ...t });
+    }
+    return below.nights;
+  };
+  const fought = { fought: true, town: false }, slept = { events: bed };
+  it('is the first dungeon\'s where the company fought there and has not slept since, by whatever bed', () => {
+    expect(nights(fought, {}, slept)).toBe(480);
+    expect(nights(fought, { events: [{ action: 'rest(party,store)' }], minutes: 360 }, fought, slept)).toBe(840);
+    expect(nights(fought, { events: [{ action: 'sleep_own_room(party,room,taproom)' }] })).toBe(480);
+  });
+  it('is a day\'s own else: with no fight below, a second night after one, or once a road is taken', () => {
+    expect(nights(slept)).toBe(0);
+    expect(nights(fought, slept, slept)).toBe(480);
+    expect(nights(fought, { abroad: true }, slept)).toBe(0);
+    expect(nights(fought, { town: false, events: [{ action: 'camp(party,cellar)' }] }, slept)).toBe(0);
+  });
+});
+
 // A town's buyer who has set the price of a find aside is paid by nobody but the company's own find (OR-12233).
 describe('what a day\'s job pays', () => {
   it('is what comes into the company\'s own purse, never what fills a buyer\'s', async () => {

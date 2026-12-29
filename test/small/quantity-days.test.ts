@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { QuantityDays, type Lived } from '../../scripts/quantity/days';
+import { QuantityPlaces } from '../../scripts/quantity/places';
 import { QuantityMeasures, type Readings } from '../../scripts/quantity/measures';
 import { Quantity } from '../../scripts/quantity/quantity';
 import { Reckon } from '../../scripts/quantity/reckon';
@@ -53,7 +54,9 @@ describe('a life\'s days, read by the world gate', () => {
     expect(daily.note).toContain('on the core loop, five expeditions: life s0 6 in 24 h (6 a day)');
     const m = QuantityMeasures.all.find(x => x.id === 'daily')!;
     expect(Quantity.holds(m, daily, Quantity.baseline())).toBe(true);
-    expect(Quantity.holds(m, { ...daily, value: 4.5 }, Quantity.baseline())).toBe(false);
+    // The band keeps its floor alone: more fights than one or two a day are what the owner asks for (DR-397).
+    expect(Quantity.holds(m, { ...daily, value: 4.5 }, Quantity.baseline())).toBe(true);
+    expect(Quantity.holds(m, { ...daily, value: 0.97 }, Quantity.baseline())).toBe(false);
     expect(Reckon.daily({ gold: [], countries: [] }).value).toBeNull();
   });
   it('reads combats a game day off the first dungeon, where the gold leads a new life: its time and fights below said', () => {
@@ -66,6 +69,15 @@ describe('a life\'s days, read by the world gate', () => {
     expect(daily.note).toContain('thorn 2 in 38 h (1.26 a day)');
     const m = QuantityMeasures.all.find(x => x.id === 'daily')!;
     expect(Quantity.holds(m, daily, Quantity.baseline())).toBe(true);
+  });
+  // a1's gold-follower of 29 December: 6 fights below the town and three nights in the inn's bed after them, which had
+  // read as 23 hours off the dungeon with no fight in them (OR-12097).
+  it('leaves out, with the first dungeon\'s fights, the nights slept in the town for them', () => {
+    const r: Readings = { gold: [{ ...walk('a1', 6, 32), grounds: { ...QuantityPlaces.empty(),
+      below: { minutes: 3 * 60, fights: 6, nights: 23 * 60 } } }, walk('thorn', 1, 18)], countries: [] };
+    const daily = Reckon.daily(r);
+    expect(daily.value).toBe(1);
+    expect(daily.note).toContain('a1 0 in 6 h (0 a day), below 6 in 3 h and 23 h asleep for them');
   });
   it('reads a swarm\'s rounds as each fight\'s median over its draws, not the one throw the delve fought (OR-7114)', () => {
     const delve = (seed: string, swarms: number[], beasts: number[]) => ({ name: `delver ${seed}`, seed, site: '',

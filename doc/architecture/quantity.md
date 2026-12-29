@@ -278,13 +278,18 @@ reads all three on each press of the census walks (the golden walk and the gold-
 the gold-followers are led down into the first dungeon, the core loop's, in their first hours, and the combats a day
 are read off it):
 
-- **Combats a game day** (`daily`, band 1 to 2). The walks' fights over their game time, pooled: a fight is too rare
+- **Combats a game day** (`daily`, at least 1: the owner's one or two were overruled by ten times the fights, and the
+  band keeps its floor alone, DR-397). The walks' fights over their game time, pooled: a fight is too rare
   an event to read a rate from one walk's few hours. Each walk's own rate is said beside it, and so is each
   five-expedition life's (the core loop), whose trips now keep their fights and game minutes. First reading, local:
   2.18, out (OR-6124); the core loop 4.4 a day on s0 and s4. Read off the first dungeon since 21 December (OR-7128):
   the page's gold leads every new life to its mouth (OR-1501), so the gold-followers are led along the core loop in
   their first hours, and a1's and thorn's every fight was below the town (2.48 with them; 0.73 off it, the roads'
-  36 hours on thorn meeting none). Each walk's time and fights below are said beside it.
+  36 hours on thorn meeting none). Off the nights slept in the town for those fights too, since 29 December (OR-12097):
+  one to each time a company fought below, and none once it has taken a road. Led to a bed in the town between one
+  descent and the next, a1 and thorn had 45 hours asleep read as hours off the dungeon with no fight in them, and the
+  reading fell from 1.51 on the 28th to 0.97 with five fights in both. Each walk's time and fights below, and those
+  nights, are said beside it.
 - **Atlas colours** (`exposure`, a report). The rows of each press by colour, and the colour of the row taken: the act
   done is matched to the row that does it (its name, the row's arguments among the act's, a journey by any of its
   legs). The measure is the median walk's colours both offered and taken, of five; each colour's offers and takes

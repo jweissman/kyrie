@@ -88,8 +88,7 @@
    "ceiling": 0
   },
   "daily": {
-   "floor": 1,
-   "ceiling": 2
+   "floor": 1
   },
   "earned": {
    "floor": 90
