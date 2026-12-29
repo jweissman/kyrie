@@ -1057,7 +1057,7 @@ Feature: Testing instruments
       under the nightly's name, and what a person asks for is On demand's
     When: M22-beta, Instruments
 
-  @OR-13309 @P2 @requirement
+  @OR-13332 @P2 @requirement
   Scenario: A red night says, for each lane, its first failure and the cheapest spec that shows it
     Wanted: The health page names each red lane of last night's run with the first test that failed in it, what it said,
       whether it failed the night before, and the cheapest spec that fails for the same reason, or that there is none |

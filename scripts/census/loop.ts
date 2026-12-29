@@ -18,7 +18,7 @@ export class LoopCensus {
   static readonly others = ['s0', 's4', 'kite', 'bakoru'];
   static readonly rising = ['closed', 'read closed'];
   // The opening's budget (DR-510, the owner's counts): the presses the middle life is to come to each milestone in.
-  // Each is held as the loop's own readings are, of whoever looks about (DR-522): a night on which the first fight came
+  // Each is held as the loop's own readings are, of whoever looks about (DR-529): a night on which the first fight came
   // later had been green, the milestones drawn in its table and compared with nothing.
   static readonly budget = { company: 10, down: 20, fight: 30, prize: 50, full: 70 } as const;
   static readonly falling = ['presses', 'homecoming', 'read presses', 'turning', 'nowhere', 'unmet',

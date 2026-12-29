@@ -48,7 +48,8 @@ export class Kindling {
     return screen.party.flatMap(m => m.acts.filter(a => a.light).flatMap((a): Choice[] => {
       const can = [a, ...a.children ?? []].find(x => x.command && !x.disabled);
       return can ? [{ id: `light:${m.id}:${a.key}`, label: RowPerson.does(screen, m, `cast ${a.label}`), tone: 'spell',
-        command: can.command!, ...a.about ? { about: a.about } : {}, ...SpellSchools.field(can.targets) }] : [];
+        command: can.command!, ...can.does ? { does: can.does } : {}, ...can.binds ? { binds: can.binds } : {},
+        ...a.about ? { about: a.about } : {}, ...SpellSchools.field(can.targets) }] : [];
     }));
   }
 }
