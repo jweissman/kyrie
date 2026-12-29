@@ -130,7 +130,7 @@ export class SheetCharacter {
       });
       if (company.members.length > 1) {
         await cam.step('hero-next', `Shown, ${company.caption}: the next of them`, async () => {
-          await page.locator('.hero-menu button').filter({ hasText: /Turn to / }).click(); await d.settle();
+          await page.locator('.hero-others .act').first().click(); await d.settle();
           await SheetCharacter.still(page);
         });
       }

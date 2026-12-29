@@ -25,7 +25,8 @@ export class QuestionMenu {
     const q = frame.question, opened = new Set(open), sheet = fight ? undefined : this.sheet(frame, view, at);
     if (sheet) { return this.paged(sheet); }
     if (view === 'hero' && !fight) {
-      return { sections: [], choices: HeroPage.of(frame.screen, at.member)?.rows ?? [] };
+      const shown = HeroPage.of(frame.screen, at.member);
+      return { sections: [], choices: shown ? [...shown.rows, ...shown.rail] : [] };
     }
     if (!fight && view !== 'pack') {
       return (q?.talk && TalkQuestion.menu(frame)) ?? (q?.resting ? MenuTree.opened(q.resting, opened) : this.none);

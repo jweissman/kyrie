@@ -6,10 +6,12 @@ import { Heroes, type HeroShown } from '../presentation/hero-shown';
 
 // The display page of one of the company, opened by Your character (DR-377; the owner, 28 December: "a nice
 // presentation or 'display' version of the character", the backstage kept for "reconfiguration"): who they are, and
-// what can be turned to from it: the sheet where their gear and their skills are changed, the next of the company
-// where there is one, and back to the place. The rows are the engine's, for every client that draws the page; one
-// that draws no page of it opens the sheet for it (HeroPage.sheet).
-export interface HeroAsked { member: string; hero: HeroShown; rows: Choice[] }
+// what can be turned to from it: the sheet where their gear and their skills are changed, a rehearsal, and back to the
+// place. The rows are the engine's, for every client that draws the page; one that draws no page of it opens the sheet
+// for it (HeroPage.sheet), whose own rail is the company's (SheetPage.rail).
+// rail: the others of the company, in its order, each turned to where they are drawn and never by a row (OR-13514; the
+// owner, 29 December: "smaller (and respond to being clicked on …)").
+export interface HeroAsked { member: string; hero: HeroShown; rows: Choice[]; rail: Choice[] }
 export class HeroPage {
   static readonly view = 'hero';
   static readonly change = 'hero:change';
@@ -19,14 +21,16 @@ export class HeroPage {
   static readonly rehearse = 'Rehearse a fight';
   static of(screen: Pick<Screen, 'party'>, member?: string): HeroAsked | undefined {
     const at = Math.max(0, screen.party.findIndex(m => m.id === member)), m = screen.party[at];
-    const hero = m && Heroes.member(m), next = screen.party[(at + 1) % screen.party.length];
+    const hero = m && Heroes.member(m);
     if (!hero) { return undefined; }
-    return { member: m.id, hero, rows: [this.changing(m),
-      ...next && next.id !== m.id ? [{ id: `hero:${next.id}`, label: `Turn to ${next.name}`, note: next.line,
-        tone: 'company' as const, command: `view:hero:${next.id}` }] : [],
+    return { member: m.id, hero, rail: this.others(screen, m), rows: [this.changing(m),
       ...screen.party.some(p => p.hp > 0) ? [{ id: 'hero:company',
         label: this.rehearse, tone: 'company' as const, command: `view:company:${m.id}#${SheetApart.page(SheetApart.rehearsal)}` }] : [],
       { id: this.back, label: 'Back', tone: 'company', command: 'view:here' }] };
+  }
+  private static others(screen: Pick<Screen, 'party'>, shown: MemberRow): Choice[] {
+    return screen.party.filter(p => p.id !== shown.id).map(p => ({ id: p.id, label: p.name, note: p.line, tone: 'company',
+      command: `view:hero:${p.id}` }));
   }
   // Where a level's development waits to be spent, said beside the row that opens the page it is spent on.
   private static changing(m: MemberRow): Choice {

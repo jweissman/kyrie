@@ -11,10 +11,12 @@ import { CombatPresenter } from '../../src/presentation/combat-presenter';
 import { Fought } from '../../src/presentation/fought';
 import { PlaySession } from '../../src/session/play-session';
 import { Rehearsing } from '../support/rehearsing';
+import { Glanced } from '../support/glanced';
 import { Tiny } from '../support/tiny';
 import { KyrTemplates } from '../../src/world/kyr-template';
 import { RegionUndertown } from '../../src/world/region-undertown';
 import { HeroPage } from '../../src/frame/hero-page';
+import { QuestionMenu } from '../../src/frame/question-menu';
 import { Heroes } from '../../src/presentation/hero-shown';
 import { CharacterSheets } from '../../src/presentation/character-sheet';
 import { HeroPage as Page } from '../../web/reader/hero-page';
@@ -32,16 +34,27 @@ beforeAll(async () => {
     backgroundId: 'soldier' }, { name: 'Odo', raceId: 'human', classId: 'mage', level: 2, backgroundId: 'scribe' }] });
 });
 describe('the hero page', () => {
-  it('leads to the sheet they are changed on, to the next of the company, and back, and to nothing else', () => {
+  it('leads to the sheet they are changed on, to a rehearsal, and back, and to nothing else', () => {
     const [wenna, odo] = t.screen.party, asked = HeroPage.of(t.screen, odo!.id)!;
     expect(HeroPage.of(t.screen)!.member).toBe(wenna!.id);
     expect(asked.hero.name).toBe('Odo');
     expect(asked.rows.map(r => [r.label, r.command])).toEqual([['Change gear and skills', `view:company:${odo!.id}`],
-      ['Turn to Wenna', `view:hero:${wenna!.id}`], ['Rehearse a fight', `view:company:${odo!.id}#asked:rehearsal`], ['Back', 'view:here']]);
-    // Alone, there is no one to turn to; a development waiting is said beside the row that spends it.
+      ['Rehearse a fight', `view:company:${odo!.id}#asked:rehearsal`], ['Back', 'view:here']]);
+    // Alone, there is no one else to draw; a development waiting is said beside the row that spends it.
     const alone = HeroPage.of({ party: [{ ...wenna!, development: { left: 1 } as never }] })!;
     expect(alone.rows.map(r => [r.label, r.note])).toEqual([['Change gear and skills', 'a development to spend'],
       ['Rehearse a fight', undefined], ['Back', undefined]]);
+    expect(alone.rail).toEqual([]);
+  });
+  it('has the others of the company in its rail, each pressed to turn to them, and no row to turn by', () => {
+    const [wenna, odo] = t.screen.party, asked = HeroPage.of(t.screen, odo!.id)!;
+    expect(asked.rail.map(r => [r.label, r.note, r.command])).toEqual([['Wenna', wenna!.line, `view:hero:${wenna!.id}`]]);
+    expect(asked.rows.filter(r => /^Turn to/.test(r.label))).toEqual([]);
+    // Among the menu's choices after its rows, so that the keys come to them as a press does; and a client with no page
+    // of the hero opens the sheet, whose rail is the whole company.
+    const frame = Glanced.of(t.session).frame(), menu = QuestionMenu.drawn(frame, 'hero', [], { member: odo!.id });
+    expect(menu.choices.map(c => c.id)).toEqual([...asked.rows, ...asked.rail].map(c => c.id));
+    expect(QuestionMenu.drawn(frame, HeroPage.sheet('hero'), [], {}).page!.rail.map(c => c.id)).toEqual([wenna!.id, odo!.id]);
   });
   it('learns a reported opponent in a dream and keeps only its first lesson', async () => {
     const lesson = yard + 'Person low_innkeeper "the innkeeper" at yard { Role "the innkeeper". Peaceable. }'
