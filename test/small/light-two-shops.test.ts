@@ -38,6 +38,7 @@ class Shops {
       party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior', outfit: 'own' }] });
     for (const way of ['track,t__mouth', 'timber,t__adit', 'timber,t__mouth', 'track,t__green']) {
       await t.perform(`go(t__${way})`);
+      t.follow();
     }
     t.follow('lift');
     return t;
