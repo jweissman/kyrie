@@ -67,7 +67,7 @@
   Observe {t}_crypt_trap at {t}_shrine as fixture when true "A trapdoor stands open in the floor, and steps go down." teaches {t}_crypt_way.
   Observe {t}_crypt_scene at {t}_crypt as fixture when true "Low vaults on thick pillars. The names of {town}'s dead are cut in the floor, the oldest worn to nothing.".
   Observe {t}_crypt_bones_scene at {t}_crypt_bones as fixture when not knows(party, {t}_crypt_quiet) "Skulls rise to the roof on either side. Some have been pulled down and lie about the floor.".
-  Observe {t}_crypt_bones_straight at {t}_crypt_bones as fixture when knows(party, {t}_crypt_quiet) "Skulls rise to the roof on either side, all back in their rows.".
+  Observe {t}_crypt_bones_straight at {t}_crypt_bones as fixture when knows(party, {t}_crypt_quiet) "Skulls rise to the roof on either side. Every skull is back in its row.".
   Observe {t}_crypt_vault_scene at {t}_crypt_vault as fixture when true "A stone man lies on a stone bed with his hands crossed. The wall at his head has been broken in from the other side.".
   // In the dark each is told by what is felt there, as the deep's rooms are (sites.kyrt's dark): that it is pitch dark had
   // been told in the same words in all three, ten times in one life (OR-13487). Whoever first comes down is told that it is

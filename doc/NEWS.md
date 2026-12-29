@@ -597,6 +597,17 @@ unchanged: would a player willingly make a fifth expedition?
 - **The Spectrum lights a row you can take,** and says once that somebody will not serve you (OR-12464).
 - **Gauntlets of ogre power stand at the village's gate for 400 coin,** beside the ring: one good trip does not buy both
   (OR-13488).
+- **A torch no longer dies on the page of the prize.** What a light has left is told by the minute, a flame says when it
+  burns low, and the gold is then to light the next before you take up the silver (OR-12255).
+- **The healer who owes you coin is marked.** The way to her door says "to claim 11 coin" in a payoff's colour
+  (OR-12256).
+- **What the beast of the crypt stole can be taken back:** the priest's candle, a choirboy's hat, the church cat's bell,
+  and whoever keeps the church is glad of it (OR-12257).
+- **In the dark, the crypt is told by touch:** cold pillars, rows of bone, a face of stone (OR-13487).
+- **"Something else…" is what the turn of a page is called everywhere** (OR-12258), and a trap says which way it is on
+  (OR-12469).
+- **"Company, strike" says how far it goes** before you press it (OR-12259), and what the badger is doing is told once
+  (OR-12472).
 
 ## Next to land
 
