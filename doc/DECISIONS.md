@@ -3973,15 +3973,15 @@ Source: asks/2026-12-29-the-likeness-in-a-talk.md. Supersedes in part: DR-527 (t
 A blind player in her twelfth life lost her aim three ways in fifteen presses: it was taught by a line she was never
 shown, it stopped with no word, and a lit first row replaced it with an errand (impatient-presser-v3-12).
 
-- **What the company learns is told where it is learned.** A line that teaches, or that an aim comes of, is on the page
-  whatever else that page has to say, and one said on the way is told where the journey ends. The page's room is made by
-  leaving out what teaches nothing.
+- **What the company learns by somebody's words is told,** whatever else the page has to say, and what was said on the
+  way is told where the journey ends. So is a line of a place that a question or an aim rests on. A line of a place that
+  teaches what neither rests on may still be left for a look about.
 - **An aim that waits is said to wait,** and for what, whether it is followed or was set aside with nothing followed since.
 - **"Resolve to …" may stand first, in gold, only where the aim followed has nothing to do from here,** or none is
   followed. It is not taken off the first place there: a page with no gold had left lives with no lead at all (OR-8125).
   It says which aim it puts off, and the page after says that one is kept.
 
-Trade-off: a longer row in the one case where a commitment changes, and one more line on a page where an aim waits.
+Trade-off: a line beside the row in the one case where a commitment changes, and one more line on a page where an aim waits.
 
 Source: asks/2026-12-29-one-act-known-by-all.md. Adds to: DR-544. Capability: I-play/notes.feature. Rows: OR-12477,
 OR-13500, OR-13501, OR-13503.
