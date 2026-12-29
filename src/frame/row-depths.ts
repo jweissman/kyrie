@@ -1,7 +1,9 @@
 import type { Frame } from '../creation/protocol';
 import type { Choice } from '../presentation/choice-list';
 import type { Leaf } from '../presentation/fold';
+import { FourAsks } from '../presentation/four-asks';
 import { Hand } from '../presentation/hand';
+import { QuestionTitle } from '../presentation/question-title';
 import { Acting } from '../narrative/acting';
 import { FourWords } from './four-words';
 import type { Menu } from './menu-model';
@@ -30,7 +32,9 @@ export class RowDepths {
       const led = (i < place.promoted ? primary[i] : primary.find(p => p.choice === r.id))?.choice;
       const title = led && titles.get(led);
       const words = title ? Hand.led(r, title, by) : r.alone ?? r.label;
-      const depth = RowDepth.of(words, place.marks[r.id], r.press, stakes.of(r));
+      const act = title && QuestionTitle.asks(title, r.label) ? g?.acts.find(a => a.choice === led) : undefined;
+      const depth = RowDepth.of(words, place.marks[r.id], r.press,
+        stakes.of(r, act && FourAsks.word(menu.scene, act, r)));
       depths[r.id] = depth;
       if (led && led !== r.id) { depths[led] = depth; }
     });
