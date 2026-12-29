@@ -1,5 +1,11 @@
 // Kept independently of the concordance so losing a version's play proof fails the census.
 export const provedEnhancementsAndRestoration = [
+  'ghost_sound', 'ventriloquism', 'animate_rope', 'chill_touch',
+  'flaming_sphere', 'gust_of_wind', 'black_tentacles', 'wall_of_fire',
+  'telekinesis', 'veil', 'hold_portal', 'arcane_lock',
+  'wall_of_ice', 'wall_of_force', 'wall_of_stone', 'wall_of_iron',
+  'passwall', 'stone_shape', 'phase_door', 'locate_creature',
+  'stone_shape_divine', 'wall_of_stone_divine', 'phase_door_travel',
   'fire_shield_divine', 'prismatic_sphere_divine', 'wind_wall_air',
   'gaseous_form_divine', 'clairaudience_clairvoyance_divine', 'protection_from_spells_divine',
   'mages_disjunction_divine', 'disguise_self_divine', 'false_vision_divine',

@@ -35,6 +35,8 @@ export class FirstHand {
   private static kept(id: string): boolean {
     // A weapon spell can be cast before a battle, but its benefit is confined to the fight.
     const effects = Content.ability(id)?.effects ?? [];
+    // A field ritual needs its own opportunity, such as a door to seal.
+    if (!effects.length) { return false; }
     return (OutsideFight.safe(id) && !effects.some(WeaponMagic.binds)) || effects.some(e => e.kind === 'try');
   }
   // Prefer a school spell opening an obstacle to a bonus on a check the company can already try.

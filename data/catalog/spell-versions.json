@@ -1,4 +1,7 @@
 {
+  "stone_shape_divine": {"list": "Clr", "domain": "nature", "level": 3, "from": "stone_shape"},
+  "wall_of_stone_divine": {"list": "Clr", "domain": "nature", "level": 5, "from": "wall_of_stone"},
+  "phase_door_travel": {"list": "Travel", "domain": "travel", "level": 8, "from": "phase_door"},
   "glyph_of_warding_divine": {"from": "glyph_of_warding", "level": 3, "list": "Clr", "domain": "magic"},
   "wind_wall_divine": {"from": "wind_wall", "level": 3, "list": "Clr", "domain": "storm"},
   "dismissal_divine": {"from": "dismissal", "level": 4, "list": "Clr", "domain": "law"},

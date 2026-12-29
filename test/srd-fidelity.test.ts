@@ -44,8 +44,8 @@ it('tracks every mapped version that still needs a correction, conversion or pro
   const entries = SrdManifest.entries(), rows = SpellFidelity.rows();
   expect(entries).toHaveLength(605);
   const strictTitles = entries.filter(e => e.grade === 'E3' && !e.differences?.length && !e.converted?.length);
-  expect(strictTitles.length).toBeGreaterThanOrEqual(247);
-  expect(strictTitles.filter(e => !e.pendingVariants?.length).length).toBeGreaterThanOrEqual(218);
+  expect(strictTitles.length).toBeGreaterThanOrEqual(248);
+  expect(strictTitles.filter(e => !e.pendingVariants?.length).length).toBeGreaterThanOrEqual(219);
   for (const e of entries.filter(e => e.mapped)) {
     const versions = rows.filter(r => r.srd === e.id);
     const strict = versions.filter(r => r.grades.identity === 'proved'
@@ -149,7 +149,7 @@ describe('the SRD fidelity census', () => {
     expect(prayers.flatMap(r => r.strict).length).toBeGreaterThanOrEqual(99);
     expect(prayers[3]!.mapped).toEqual(expect.arrayContaining(['contagion', 'glyph-of-warding']));
     expect(prayers[5]!.mapped).toContain('plane-shift');
-    expect(prayers.flatMap(r => r.mapped).length).toBeGreaterThanOrEqual(159);
+    expect(prayers.flatMap(r => r.mapped).length).toBeGreaterThanOrEqual(161);
     expect(prayers[9]).toMatchObject({ mapped: expect.arrayContaining(['miracle']), gaps: [] });
     expect(prayers.flatMap(r => r.elsewhere)).toEqual([]);
     expect(SrdManifest.wizard()[9]!.mapped).not.toContain('miracle');
@@ -158,8 +158,8 @@ describe('the SRD fidelity census', () => {
     const entries = SrdManifest.entries(), work = SrdManifest.work(entries);
     const byLevel = SrdManifest.wizard();
     expect(byLevel.map(r => r.total)).toEqual([19, 42, 50, 45, 41, 43, 43, 35, 35, 24]);
-    expect(byLevel.flatMap(r => r.mapped).length).toBeGreaterThanOrEqual(285);
-    expect(byLevel.flatMap(r => r.strict).length).toBeGreaterThanOrEqual(197);
+    expect(byLevel.flatMap(r => r.mapped).length).toBeGreaterThanOrEqual(305);
+    expect(byLevel.flatMap(r => r.strict).length).toBeGreaterThanOrEqual(198);
     for (const row of byLevel) {
       expect([...row.strict, ...row.review].sort()).toEqual([...row.mapped].sort());
     }

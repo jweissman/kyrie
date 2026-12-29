@@ -4,7 +4,7 @@ Module world_passages "Passages, obstacles and the condition of things" {
   Kind scenery.
   Relation passageKind(passage, waykind). Measure travelTime(passage).
   // The ways that are road (a road, a bridge, a ford on one), and the way a company last went by.
-  Relation roadway(passage). Relation tookWay(group, passage) exclusive.
+  Relation roadway(passage). Relation doorway(passage). Relation tookWay(group, passage) exclusive.
   // A way walked in less than a watch: how many minutes (see ActionTime.minutes).
   Measure travelMinutes(passage).
   // A way that opens only while something holds (Passage … opening when …), while it does not.
@@ -105,7 +105,9 @@ Module world_passages "Passages, obstacles and the condition of things" {
   Query informedFor(a: group, c: change) means not changeKnows(c, ?f) or (changeKnows(c, ?f) and knows(a, ?f)).
   Query visibleTo(w: passage, a: group) means not revealedBy(w, ?f) or (revealedBy(w, ?f) and knows(a, ?f))
     or (revealedBy(w, ?g) and following(a, ?l) and knows(?l, ?g)).
-  Query barred(w: passage) means (on(?o, w) and state(?o, ?s) and blocksWhen(?o, ?s)) or unopened(w).
+  Relation sealedWay(passage). Relation sealKey(group, passage). Relation throughWay(passage).
+  Query blockedWay(w: passage) means on(?o, w) and state(?o, ?s) and blocksWhen(?o, ?s).
+  Query barred(w: passage) means ((sealedWay(w) or blockedWay(w)) and not throughWay(w)) or unopened(w).
   // Who holds the key to what bars a way, and those who serve them, go through it as if it were open; and so does a
   // company at the other end of a way barred from one end only (`Thing toll … on ladder from foot`: down is free, and
   // only the way up pays; Behind the Wainscot's F5).
@@ -118,7 +120,8 @@ Module world_passages "Passages, obstacles and the condition of things" {
   Relation fills(group, passage).
   Query opens(a: group, o: entity) means keyholder(a, o) or (serves(a, ?m) and keyholder(?m, o))
     or (barsFrom(o, ?e) and not at(a, ?e)).
-  Query barredFor(w: passage, a: group) means on(?o, w) and state(?o, ?s) and blocksWhen(?o, ?s) and not opens(a, ?o).
+  Query barredFor(w: passage, a: group) means not throughWay(w) and ((sealedWay(w) and not sealKey(a, w))
+    or (on(?o, w) and state(?o, ?s) and blocksWhen(?o, ?s) and not opens(a, ?o))).
   Query watched(w: passage) means guards(?g, w) and able(?g) and state(?g, ?t) and blocksWhen(?g, ?t)
     and at(?g, ?p) and connects(w, ?p, ?q).
   Query obstructed(w: passage) means barred(w) or watched(w).
@@ -151,7 +154,8 @@ Module world_passages "Passages, obstacles and the condition of things" {
     or (at(a, ?q) and on(t, ?w) and connects(?w, ?q, ?r))
     or (at(a, ?q) and guards(t, ?w) and connects(?w, ?q, ?r) and at(t, ?r) and not barsFrom(t, ?r))
     or (at(a, ?h) and inside(t, ?c) and at(?c, ?h) and not shut(?c)) or carries(a, t)).
-  Query passable(w: passage, a: group) means visibleTo(w, a) and not barredFor(w, a) and not watchedAgainst(w, a)
+  Query passable(w: passage, a: group) means safeRoute(w, a) and not barredFor(w, a).
+  Query safeRoute(w: passage, a: group) means visibleTo(w, a) and not watchedAgainst(w, a)
     and not hazardous(w) and not unopened(w)
     and equippedFor(a, w).
   // A company in the watch it comes into a place, by a way it took. What is said of a company's coming in is said then,

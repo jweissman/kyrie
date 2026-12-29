@@ -76,6 +76,9 @@ export class Targeting {
     if (this.positive(effects)) { return true; }
     const [harm, cure] = effects;
     if (effects.length !== 2 || harm?.targetTrait !== 'living' || cure?.targetTrait !== 'undead') { return false; }
+    if (harm.kind === 'damage' && harm.damageType === 'necrotic' && cure.kind === 'apply') {
+      return harm.target === 'enemy' && cure.target === 'enemy' && harm.touch === 'melee' && cure.touch === 'melee';
+    }
     if (harm.kind === 'enervate' && cure.kind === 'apply') {
       return harm.target === 'enemy' && cure.target === 'ally';
     }
