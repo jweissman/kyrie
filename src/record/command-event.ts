@@ -9,6 +9,8 @@ export interface CampaignEvent {
   // Opponents met in person, as they stood when the fight began.
   foeGroup?: string;
   foes?: RememberedFighter[];
+  // Fought by copies of the company (a straw man, a glass's doubles): nobody bears its wounds after it.
+  rehearsed?: true;
   resolution?: CommandResolution;
   action: string; elapsed: number; changes: string[];
   // What came into the world by it, by its installation (OR-10483): who and what each holds is the module's to say.

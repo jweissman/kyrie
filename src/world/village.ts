@@ -37,7 +37,7 @@ export class Village {
   static lines(region: Region, s: Settlement): string[] {
     const values = { t: s.id, town: s.name, heart: Foundings.of(region, region.settlements.indexOf(s)).heart };
     return [...KyrTemplates.group(this.template, 'smithy', values, 'village'), ...this.smith(region, s),
-      ...['plot', 'seen'].flatMap(g => KyrTemplates.group(this.template, g, values, 'village')),
+      ...['yard', 'plot', 'seen'].flatMap(g => KyrTemplates.group(this.template, g, values, 'village')),
       ...KyrTemplates.group(this.template, 'dear', { ...values, big: this.town(region)?.name ?? 'the town' }, 'village')];
   }
   // The smith: arms and armour, up to plate, and whatever arms are brought back.

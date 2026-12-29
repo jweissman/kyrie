@@ -31,7 +31,7 @@ export interface Begun { creatures: CreatureStore; world: World; current: { elap
 // it is done; whether it comes off, so far as can be known before its time has passed; the leg it travels; and whether
 // it waits for its end to take effect: an activity that can be interrupted when it has run its course, a journey when
 // the company arrives, anything else at once.
-interface Due { foes?: CampaignEvent['foes']; action: Operator; combat: CombatEvent[]; before: World; comes: boolean; leg?: Leg | undefined;
+interface Due { foes?: CampaignEvent['foes']; rehearsed?: true; action: Operator; combat: CombatEvent[]; before: World; comes: boolean; leg?: Leg | undefined;
   waits: boolean }
 type Told = ReturnType<typeof ToldNames.act>;
 type Passed = ReturnType<typeof WatchLoop.pass>;
@@ -65,9 +65,10 @@ export class CommandStages {
     const action = Guards.settled(campaign.world, given), before = campaign.world;
     const comes = (!battle || Engagement.held(battle)) && Checks.passed(combat) && this.survived(campaign, action);
     const leg = comes ? Journey.of(before, action, campaign.playerActor, ActionTime.of(action, before)) : undefined;
-    const foes = action.resolve?.name === 'combat' && battle ? battle.view.combatants.filter(f => f.team === 'goblins')
+    const foes = ['combat', 'exercise'].includes(action.resolve?.name ?? '') && battle ? battle.view.combatants.filter(f => f.team === 'goblins')
       .map(f => ({ raceId: f.raceId, name: f.name, level: f.level, ...f.classId ? { classId: f.classId } : {} })) : [];
     return { action, combat, before, comes, leg, ...foes.length ? { foes } : {},
+      ...battle?.rehearsed ? { rehearsed: true as const } : {},
       waits: Interruption.breaks(action) || !!leg };
   }
   // What takes effect at once, and the setting out; then its words, told where the senses it is perceived by reach the
@@ -125,7 +126,8 @@ export class CommandStages {
     campaign.concluded(action);
     const done: CampaignEvent = { action: action.id, ...action.identity ? { act: action.identity } : {},
       elapsed: campaign.elapsed, result: success ? 'success' : 'failure', ...EventDelta.said(delta),
-      combat: combat.filter(e => e.visibility !== 'private'), ...due.foes ? { foes: due.foes, foeGroup: action.resolve!.args[0]! } : {},
+      combat: combat.filter(e => e.visibility !== 'private'), ...due.rehearsed ? { rehearsed: due.rehearsed } : {},
+      ...due.foes ? { foes: due.foes, foeGroup: action.resolve!.args[0]! } : {},
       ...ToldNames.response(outcome.response, told.places, outcome.interrupted, due.waits),
       ...campaign.persistent ? { npc: passed.npc } : {}, ...HostTransitions.spoken(action),
       ...parting.over.length ? { parted: parting.over } : {} };

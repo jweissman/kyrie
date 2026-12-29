@@ -42,7 +42,7 @@ export class Foregone {
   // (Battle.opening), which the page reckons before it is drawn in any case (CombatModel): no frame waits on it that
   // did not (OR-1351).
   static met(battle: Battle): Danger | undefined {
-    if (!battle.opening) { return undefined; }
+    if (!battle.opening || battle.rehearsed) { return undefined; }
     const ours = new Set(battle.state.combatants.filter(f => f.team === 'fighters').map(f => f.id));
     return battle.events.some(e => e.type === 'action' && ours.has(e.command.actor)) ? undefined
       : DangerSense.of(battle).danger;

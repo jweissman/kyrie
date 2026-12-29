@@ -1,5 +1,6 @@
 import { Battle } from '../battle';
 import { Content } from '../content';
+import type { Operator } from 'kyr-lang';
 import type { DreamOpponent } from '../model';
 import { Muster } from '../muster';
 import { CreatureStore } from '../creature-store';
@@ -22,6 +23,20 @@ export class CompanyMirror {
     battle.you = campaign.partyIds[0]; battle.offerTime = true; battle.rights = CompanyCommand.of(campaign);
     battle.doubles = doubles;
     return battle;
+  }
+  // What the world resolves by a rehearsal's terms: the company's own doubles in a glass, and a band met for exercise
+  // (OR-13516: a straw man in a yard), who need stand nowhere.
+  static readonly bouts: ReadonlySet<string> = new Set(['reflection', 'exercise']);
+  static bout(campaign: Campaign, { name, args }: NonNullable<Operator['resolve']>, seed: string): Battle {
+    return this.rehearsed(campaign, name === 'exercise' ? this.stood(campaign, args[0]!) : undefined, seed);
+  }
+  private static stood(campaign: Campaign, band: string): DreamOpponent {
+    const name = campaign.module.entities.find(e => e.id === band)?.name ?? band;
+    const cast = (campaign.readout.inhabitants[band] ?? []).map(id => {
+      const { raceId, classId, base } = campaign.creatureStore.peek(id);
+      return { raceId, level: base.level, name, ...classId ? { classId } : {} };
+    });
+    return { id: `band:${band}`, name, said: name, source: 'Faced', cast };
   }
   // The books' heroes, who are nobody's company: the four of them the player's to command, by rehearsal's terms; or
   // watched, both sides on the clock from the first and none of them anyone's (DR-507).
