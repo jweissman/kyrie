@@ -1478,3 +1478,8 @@ Feature: Spellcasting
     Status: closed (29 Dec, talk-ends-2-1229): the old letters read plainly for a little while, and no condition names
       an hour as it begins, the spell or the thing used deciding how long
     When: M22-beta, Game
+
+  Scenario: Six protective scrolls carry their own power
+    Spec: test/srd-scroll-protection-from-evil.test.ts
+    In: the SRD scroll of Protection from Evil
+    Test: reads six protective scrolls at their own level and spends each once

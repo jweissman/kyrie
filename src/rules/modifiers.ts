@@ -3,7 +3,8 @@ import type { Attribute } from './catalog-schema';
 
 // Something a condition does at the end of its holder's turn: Orsino's onTurnEnd damage or heal.
 // triggers: false, its harm sets off no condition by its kind (see Effect's).
-export interface Periodic { kind: 'damage' | 'heal'; amount: string; damageType?: string; triggers?: false }
+export interface Periodic { kind: 'damage' | 'heal'; amount: string; damageType?: string; triggers?: false;
+  targetTrait?: string; watchAmount?: string }
 
 // Orsino's StatusModifications, restricted to the keys Kyr executes. Keys keep Orsino's names and signs: `ac` is added
 // to armour class, which is better when lower (Orsino's dodge is ac -2); every other number is better when higher.
@@ -189,7 +190,9 @@ export class ModifierSet {
     }
     ModifierSet.pools(m, where, vocabulary.damageTypes);
     for (const p of m.onTurnEnd ?? []) {
-      if (!['damage', 'heal'].includes(p.kind) || typeof p.amount !== 'string' || !p.amount.trim()
+      if ((p.watchAmount !== undefined && (typeof p.watchAmount !== 'string' || !p.watchAmount.trim()))
+        || (p.targetTrait !== undefined && (typeof p.targetTrait !== 'string' || !p.targetTrait.trim()))
+        || !['damage', 'heal'].includes(p.kind) || typeof p.amount !== 'string' || !p.amount.trim()
         || (p.kind === 'damage' && (!p.damageType || !vocabulary.damageTypes.includes(p.damageType)))) {
         throw new Error(`${where}: invalid turn-end effect`);
       }

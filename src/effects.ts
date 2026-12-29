@@ -1,5 +1,4 @@
-import { Nonlethal } from './rules/nonlethal';
-import { Positions } from './rules/positions'; import { FormAttacks } from './form-attacks';
+import { Nonlethal } from './rules/nonlethal'; import { Positions } from './rules/positions'; import { FormAttacks } from './form-attacks';
 import { StrikeMagic } from './rules/strike-magic'; import { RuleConstants } from './ports/rule-constants';
 import { Flight } from './rules/flight'; import { Conditions } from './ports/conditions'; import { Traits } from './ports/traits';
 import { CombatChecks } from './rules/combat-checks';
@@ -284,8 +283,9 @@ export class Effects {
   static periodicOf(target: Fighter, ticks: NonNullable<Modifiers['onTurnEnd']>, source: string, context: EffectContext) {
     for (const p of ticks) {
       if (target.hp === 0) { return; }
-      const amount = /^\d+$/.test(p.amount) ? Number(p.amount)
-        : context.expressions!.number(p.amount, () => Effects.context(target));
+      if (p.targetTrait && !Targeting.bears(target, p.targetTrait)) { continue; }
+      const roll = context.field ? p.watchAmount ?? p.amount : p.amount;
+      const amount = /^\d+$/.test(roll) ? +roll : context.expressions!.number(roll, () => Effects.context(target));
       const tick = { ...context, actor: undefined, source: { id: source, kind: 'ability' as const } };
       if (p.kind === 'damage') { Effects.damage(target, { amount, type: p.damageType!, triggers: p.triggers }, tick); }
       else { Effects.hp(target, amount, tick, { healing: true }); }

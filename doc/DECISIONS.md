@@ -4352,6 +4352,13 @@ Keep spells requiring a voluntary interruption open until the player can answer 
 Adds to DR-595.
 Source: asks/2026-12-29-wizard-investments.md.
 
+### DR-598 · Follow one energy through creatures, gear, spells and the planes · 2026-12-29 · active
+
+Both spellbooks choose the energy of a ward at casting. Electric and lightning share
+defenses. Apply the minor energy plane rules in combat and retain the travel rate per watch.
+Give each fire elemental a size-dependent ignition save and prove the six forms separately.
+Source: asks/2026-12-29-srd-content.md.
+
 ### DR-592 · A virtue is what it inclines its bearer to, what it does as a fight begins, and an act of its own; two borne together are written as one is · 2026-12-29 · active
 
 "Demonstrate that these influence actual combat decisions, not just passive numerical bonuses." The lead's calls, which can be taken back:

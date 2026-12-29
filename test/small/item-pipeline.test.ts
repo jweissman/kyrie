@@ -21,7 +21,9 @@ describe('the things of the catalog, defined to integrated', () => {
     expect(staff.tiers).toEqual(['legendary']);
     expect(staff.stages).toContain('useful');
     expect(staff.stages).not.toContain('integrated');
-    for (const id of ['scroll_of_dispel_magic', 'wand_of_lightning', 'ring_of_fire_resistance']) {
+    for (const id of ['scroll_of_dispel_magic', 'wand_of_lightning', 'ring_of_fire_resistance',
+      'scroll_of_resist_energy', 'scroll_of_protection_from_energy', 'scroll_of_water_breathing',
+      'scroll_of_darkvision', 'scroll_of_death_ward', 'scroll_of_freedom_of_movement']) {
       expect(readings.find(r => r.id === id)!.named).toContain('generation/town/chest.json');
       expect(of(id)).toContain('useful');
     }

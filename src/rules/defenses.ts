@@ -39,15 +39,23 @@ interface Blow {
 export class Defenses {
   static readonly kinds = ['immunity', 'resistance', 'reduction', 'regeneration', 'fastHealing', 'spellResistance'];
   static readonly modes = ['flat', 'fraction'];
+  // The two catalogs name the same energy differently. Keep the attack's name for events.
+  private static alternate(type: string) {
+    return type === 'electric' ? 'lightning' : type === 'lightning' ? 'electric' : type;
+  }
+  static key(map: Record<string, number> | undefined, type: string) {
+    return map?.[type] === undefined ? this.alternate(type) : type;
+  }
   // Whether a selector names this kind of harm.
   static selects(to: DamageSelector[] | undefined, type: string, physical: string[]): boolean {
-    return (to ?? ['physical']).some(s => s === 'all' || s === type || (s === 'physical' && physical.includes(type)));
+    return (to ?? ['physical']).some(s => s === 'all' || s === type || s === this.alternate(type)
+      || (s === 'physical' && physical.includes(type)));
   }
   // The fraction of a kind of harm a creature's summed modifiers turn: resistAll and the kind's own (or, for a blow,
   // the physical share where the kind has none of its own); positive turns it, negative is a weakness.
   static fraction(modifiers: Modifiers, type: string, physical: string[]): number {
     const r = modifiers.resistances ?? {};
-    return (r.all ?? 0) + (r[type] ?? (physical.includes(type) ? r.physical ?? 0 : 0));
+    return (r.all ?? 0) + (r[this.key(r, type)] ?? (physical.includes(type) ? r.physical ?? 0 : 0));
   }
   // The fractions of a list of defenses as Orsino's resistance map, to be summed with every other source's.
   static fractions(defenses: readonly Defense[] = []): Record<string, number> {

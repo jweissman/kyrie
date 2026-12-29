@@ -444,3 +444,8 @@ Feature: Creatures with lore
     Spec: test/deep-leaves.test.ts
     In: what a band of the deep leaves where it was
     Test: leaves a recoverable battleaxe for each yielding gnoll guard
+
+  Scenario: Fire elementals ignite foes according to size
+    Spec: test/srd-slices.test.ts
+    In: the SRD golems and elementals
+    Test: checks the size of a fire elemental for each slam that can set a foe alight

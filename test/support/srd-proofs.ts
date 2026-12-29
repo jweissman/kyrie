@@ -51,4 +51,6 @@ export const provedVersions = [
   'enlarge', 'aid', 'false_life',
 ];
 
+export const fireElementals = ['small', 'medium', 'large', 'huge', 'greater', 'elder']
+  .map(size => 'elemental/' + size + '_fire_elemental');
 export const summonedBreeds = ['eagle/roc', 'pegasus/hippogriff', 'monkey/dire_ape', 'monkey/girallon'];

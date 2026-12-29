@@ -598,27 +598,33 @@
   },
   "elemental/small_fire_elemental": {
    "srd": "fire-elemental-small",
-   "notes": "Terrain, movement and mastery rules omitted. Unmodelled specials: Burn. Contact fire on its slams only. No lingering ignition or retaliation."
+   "carries": {"burn": "rider:burning"},
+   "notes": "Slam fire and ignition on a failed Reflex save. Local Burning deals 1d3 fire per turn. Retaliation, extinguishing by movement and terrain rules remain open."
   },
   "elemental/medium_fire_elemental": {
    "srd": "fire-elemental-medium",
-   "notes": "Terrain, movement and mastery rules omitted. Unmodelled specials: Burn. Contact fire on its slams only. No lingering ignition or retaliation."
+   "carries": {"burn": "rider:burning"},
+   "notes": "Slam fire and ignition on a failed Reflex save. Local Burning deals 1d3 fire per turn. Retaliation, extinguishing by movement and terrain rules remain open."
   },
   "elemental/large_fire_elemental": {
    "srd": "fire-elemental-large",
-   "notes": "Terrain, movement and mastery rules omitted. Unmodelled specials: Burn. Contact fire on its slams only. No lingering ignition or retaliation."
+   "carries": {"burn": "rider:burning"},
+   "notes": "Slam fire and ignition on a failed Reflex save. Local Burning deals 1d3 fire per turn. Retaliation, extinguishing by movement and terrain rules remain open."
   },
   "elemental/huge_fire_elemental": {
    "srd": "fire-elemental-huge",
-   "notes": "Terrain, movement and mastery rules omitted. Unmodelled specials: Burn. Contact fire on its slams only. No lingering ignition or retaliation."
+   "carries": {"burn": "rider:burning"},
+   "notes": "Slam fire and ignition on a failed Reflex save. Local Burning deals 1d3 fire per turn. Retaliation, extinguishing by movement and terrain rules remain open."
   },
   "elemental/greater_fire_elemental": {
    "srd": "fire-elemental-greater",
-   "notes": "Terrain, movement and mastery rules omitted. Unmodelled specials: Burn. Contact fire on its slams only. No lingering ignition or retaliation."
+   "carries": {"burn": "rider:burning"},
+   "notes": "Slam fire and ignition on a failed Reflex save. Local Burning deals 1d3 fire per turn. Retaliation, extinguishing by movement and terrain rules remain open."
   },
   "elemental/elder_fire_elemental": {
    "srd": "fire-elemental-elder",
-   "notes": "Terrain, movement and mastery rules omitted. Unmodelled specials: Burn. Contact fire on its slams only. No lingering ignition or retaliation."
+   "carries": {"burn": "rider:burning"},
+   "notes": "Slam fire and ignition on a failed Reflex save. Local Burning deals 1d3 fire per turn. Retaliation, extinguishing by movement and terrain rules remain open."
   },
   "elemental/small_water_elemental": {
    "srd": "water-elemental-small",
@@ -1265,6 +1271,12 @@
   "cure_critical_mass": "test/effects.test.ts",
   "dispel_magic": "test/effects.test.ts",
   "divine_power": "test/small/divine-power.test.ts",
+  "elemental/small_fire_elemental": "test/srd-slices.test.ts",
+  "elemental/medium_fire_elemental": "test/srd-slices.test.ts",
+  "elemental/large_fire_elemental": "test/srd-slices.test.ts",
+  "elemental/huge_fire_elemental": "test/srd-slices.test.ts",
+  "elemental/greater_fire_elemental": "test/srd-slices.test.ts",
+  "elemental/elder_fire_elemental": "test/srd-slices.test.ts",
   "chimera/five_headed_hydra": "test/srd-defenses.test.ts",
   "chimera/six_headed_hydra": "test/srd-defenses.test.ts",
   "chimera/seven_headed_hydra": "test/srd-defenses.test.ts",

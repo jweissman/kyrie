@@ -5,6 +5,8 @@ import { Content, type CreatureGenerationContext } from '../../src/content';
 import { PlayerView } from '../../src/presentation/player-view';
 import type { CombatEvent } from '../../src/model';
 import type { CreatureStore } from '../../src/creature-store';
+import { Effects } from '../../src/effects';
+import { Expressions } from '../../src/rules/expressions';
 import { Items } from '../../src/campaign/items';
 import { FieldUse } from '../../src/campaign/field-use';
 
@@ -79,6 +81,30 @@ describe('the planes\' laws and Plane Shift', () => {
     const laws = outer.map(p => t.world.one('law', `outer_${p}`));
     expect(laws.every(l => !!l && Canon.conditions[l]?.law)).toBe(true);
     expect(laws.slice(-3).map(l => Canon.conditions[l!]!.modifiers.bonusSpellDC)).toEqual([-1, 1, 1]);
+  });
+
+  it('drains living bodies alone and gives two points back in positive combat', () => {
+    const content = new Content('dominance');
+    const hero = content.character('warrior', 'hero', 'fighters');
+    const dead = content.creature('ghoul/barrow', 'dead', 'goblins');
+    const made = content.creature('golem/bound_clay_golem', 'made', 'goblins');
+    const ctx = { fighters: [hero, dead, made], turn: 1, events: [] as CombatEvent[], content,
+      abilities: [], retreat: false, location: null, expressions: new Expressions('dominance') };
+    for (const f of ctx.fighters) {
+      f.hp = f.maxHp = 60;
+      f.statuses.push({ id: 'plane_negative', clock: 'until-removed', remaining: 1 });
+      Effects.turnEnd(f, ctx);
+      Effects.periodic(f, 'plane_negative', 'plane_negative', { ...ctx, field: true });
+    }
+    expect([dead.hp, made.hp]).toEqual([60, 60]);
+    expect(60 - hero.hp).toBeWithin(2, 7);
+    hero.hp = 40;
+    hero.statuses.push({ id: 'death_ward', remaining: 5 });
+    Effects.turnEnd(hero, ctx);
+    expect(hero.hp).toBe(40);
+    hero.statuses = [{ id: 'plane_positive', clock: 'until-removed', remaining: 1 }];
+    Effects.turnEnd(hero, ctx);
+    expect(hero.hp).toBe(42);
   });
 
   it('burns the company a little each watch it stands in the Fire, and not in Imbar', async () => {

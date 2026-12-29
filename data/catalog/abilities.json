@@ -4984,9 +4984,9 @@
       "source": {"orsino": "divineSpell:mass_curse", "srd35": "spell:bane", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "The SRD's Bane (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28), case 39): first level (Orsino's third), its school enchantment beside Death, every foe, a Will save to negate (the fear save, made with Wisdom, which a ward against fear helps) at the SRD's difficulty, baned: −1 to hit and −1 on saves against fear. Converted: every foe, where the SRD's is those within fifty feet (Kyr's field has no distances). A minute, ten rounds, a casting level (exact since case 46: Lasting). Omitted: the SRD's dispelling of Bless. Before, Orsino's Mass Curse, cursed (−1 to every score) for three rounds against 15 + the caster's level. Spell resistance answers it (SpellResistance, srd-proving-cases.md case 43)."}
     },
     "resist_fire": {
-      "name": "Resist Fire",
+      "name": "Resist Energy",
       "kind": "spell",
-      "description": "Protect a creature for ten minutes per caster level. Each burn deals 10 less damage, rising to 20 at level 7 and 30 at level 11.",
+      "description": "Choose one energy for ten minutes per caster level. Resist 10 fire damage per hit, rising to 20 at level 7 and 30 at level 11.",
       "effects": [
         {
           "kind": "apply",
@@ -5004,7 +5004,7 @@
         "srd35": "spell:resist-energy",
         "conversion": "srd35-westernesse-v1",
         "fidelity": "adapted",
-        "notes": "Resist Energy against fire. The condition keeps the caster's tier. Only the fire option is available. An unwilling creature can resist."
+        "notes": "The condition keeps the caster's tier. Fire is the default of five energy choices. An unwilling creature can resist."
       }
     },
     "protection_from_evil": {
@@ -6578,14 +6578,14 @@
       "source": {"orsino": "divineSpell:prayer", "srd35": "spell:prayer", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Uses the Clr slot and the SRD school. See the concordance for differences in resolution."}
     },
     "protection_from_fire": {
-      "name": "Protection from Fire",
+      "name": "Protection from Energy",
       "kind": "spell",
       "description": "Shield one creature from 12 points of fire damage per level, up to 120, for ten minutes per level.",
       "effects": [{"kind": "apply", "status": "protected_from_fire", "duration": {"kind": "deem", "expression": "100 * #castingLevel"}, "target": "creature", "onResist": "negate"}],
       "cost": 1,
       "resist": {"kind": "fortitude", "difficulty": "13 + floor((#castingScore - 10) / 2) + #bonusSpellDC"},
       "spell": {"willingAllies": true, "resistance": true, "tradition": "divine", "level": 3, "school": "abjuration", "domain": "ocean"},
-      "source": {"orsino": "divineSpell:protection_from_fire", "srd35": "spell:protection-from-energy", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Protection from Energy with fire fixed at preparation. The other four energy choices are omitted."}
+      "source": {"orsino": "divineSpell:protection_from_fire", "srd35": "spell:protection-from-energy", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Choose one of five energies at casting. Fire is the default."}
     },
     "resurrect": {"name": "Resurrection", "kind": "spell", "description": "Return a fallen companion to life at full health.", "effects": [{"kind": "revive", "amount": {"kind": "literal", "value": 1}, "target": "dead ally", "percent": 100}], "cost": 1, "spell": {"tradition": "divine", "level": 7, "school": "conjuration", "domain": "life"}, "source": {"orsino": "divineSpell:resurrect", "srd35": "spell:resurrection", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "The SRD's Resurrection by its structure (doc/architecture/mission-22/beta/spells-orsino.md (archived: docs-prune-2026-12-28), the pass of 24 December; OR-9874): its school conjuration beside Life. What it does is Orsino's still; doc/architecture/mission-21/rules/srd-fidelity.md says how far from the SRD's. A cleric's prayers are drawn by domain, so its school moves no draw."}},
     "spike_growth": {

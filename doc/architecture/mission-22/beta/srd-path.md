@@ -9,13 +9,36 @@ combination of saves, targeting and duration. Treat coverage of the Revised 3.5 
 
 | Unit | Current evidence | Limit |
 | --- | --- | --- |
-| Creatures | 170 of 445 paired. 136 pass both structure and resolution. 44 of those have a focused identity proof. | 275 unpaired. A hydra’s bite and fast healing pass while severing and regrowing heads remain open. |
+| Creatures | 170 of 445 paired. 136 pass both structure and resolution. 50 of those have a focused identity proof. | 275 unpaired. A hydra’s bite and fast healing pass while severing and regrowing heads remain open. |
 | Opponents | The kept opening and den samples contain 29 paired source records. Three pass resolution on a sampled form. One of those has an identity proof. | Every member passes structure and resolution in 3 of 88 opening groups. The den sample has 17 passes in 541 groups. These are earlier samples. |
-| Summons | 101 source records have a form in a direct spell pool or named choice. 83 pass resolution on a callable form, including 22 with a proof. | Pools overlap sightings. Habitat governs the local draw. Named choices bypass the draw. The flooded hall warden is a separate seeded route. |
+| Summons | 107 source records have a form in a direct spell pool or named choice. 87 pass resolution on a callable form, including 32 with a proof. | Pools overlap sightings. Habitat governs the local draw. Named choices bypass the draw. The flooded hall warden is a separate seeded route. |
 | Spells | 394 of 605 mapped. 292 pass resolution with a focused test, including 291 that also match list level and school. | Augury and Raise Dead pass resolution without an identity grade. Barkskin, Entangle and Hold Animal use local lists. Charm turns the target against its side. Fear uses combat penalties. A proof documents the implemented behavior. |
 | Spellbooks | 305 of 377 wizard titles and 161 of 231 cleric titles are available at source level. | A shared title can count for both books. |
-| Items | 45 rows cite 33 distinct source references across the item files. | No complete source inventory. A citation alone proves neither acquisition nor use. |
+| Items | 51 rows cite 39 distinct source references across the item files. | No complete source inventory. A citation alone proves neither acquisition nor use. |
 | Feats and conditions | 35 of 110 feats have mappings. Of 38 conditions, two are faithful and ten adapted. | Feats lack a resolution grade. Twelve conditions diverge and fourteen are absent. |
+
+### One energy across the catalog (DR-598)
+
+* The six [fire elementals](https://www.d20srd.org/srd/monsters/elemental.htm)
+  now check Reflex after a landed slam. The size sets the difficulty from 11 to 26.
+  A failed save gives 1d4 rounds of local Burning (1d3 fire each turn). The proof
+  checks contact fire, ignition, immunity and cold vulnerability. Retaliation against
+  natural attacks and spending a move to extinguish the flames remain open.
+* [Resist Energy](https://www.d20srd.org/srd/spells/resistEnergy.htm) and Protection from Energy
+  offer five choices in each book. The old fire ids remain the preparation keys.
+  Matching spell resistance to damage waits for the absorption pool to empty.
+  [Lightning rings](https://www.d20srd.org/srd/magicItems/rings.htm) cover electric attacks too.
+* The six [scrolls](https://www.d20srd.org/srd/magicItems/scrolls.htm) use their own caster
+  levels. The two energy scrolls fix fire at creation. Water Breathing divides its ten hours
+  among living companions. Darkvision, Death Ward and Freedom of Movement use the same
+  rules as their spells. Any reader can activate these adaptations.
+* The [minor planar traits](https://www.d20srd.org/srd/planes.htm) apply at turn end.
+  Positive restores two HP. Negative deals 1d6 necrotic damage to living creatures.
+  Death Ward stops it. Travel retains one point per watch. Major dominance, overload
+  and draining levels on the Negative Plane remain open.
+* A personal [spell save](https://www.d20srd.org/srd/magicOverview/spellDescriptions.htm)
+  uses spell level and the relevant ability. The tests for Fireball now distinguish
+  the ifrit's penetration check from its save DC and keep the scroll at DC 14.
 
 ### Shared senses and adoption
 
@@ -406,18 +429,15 @@ Run `bun scripts/census/srd-content.ts` for the room and item samples and
 usefulness checks. Three or more files name 234 integrated things, 11 integrated spells and
 52 integrated creature kinds. A mention in several files remains a proxy for integration.
 
-* Of 4,493 resident groups in 160 seeded dungeon plans, 4,372 name a species. The planned
-  species and variation string matches a mapping in 2,507 groups. Only 263 match a form that
-  passes resolution, including 185 with an identity proof. Companions count separately. This
-  excludes later waves, keepers added outside rooms and changes during play. Check bat (211),
-  bear (172), spider (154) and xill (137) first. All four mapped forms fail resolution. Compare
-  the delivered attacks and defences at room rank and check escape routes before replacing them.
-  Another 241 groups use hollow_stalker. Leave local designs outside the SRD target unless a
-  source correspondence can be demonstrated.
-* All 45 cited items can be drawn in loot. All 45 meet the local usefulness check,
-  28 lack a named placement in the data and four meet the integration threshold. The reference
-  town now stocks five cited kinds on fixed shelves including Dispel Magic and Lightning Bolt.
-  Its chest is a data table read by the same census as other placements.
+* The DR-598 census found 4,434 resident groups in 160 plans. Of these, 4,314
+  name a species, 2,664 match a mapped form, 968 pass resolution and 706 also have
+  a focused proof. These are planned groups, separate from the kept encounter sample
+  above. The most frequent mapped gaps include bat (177), xill (137) and bear (105).
+  Compare warnings, defences and ways around the fight before changing placements.
+  Leave the 157 hollow_stalker groups outside the SRD target pending a source match.
+* All 51 cited items have a loot tier and pass the local usefulness check. Of these,
+  27 lack a named placement and four meet the integration threshold. The town's innkeeper
+  now sells the six protective scrolls alongside the earlier stock.
 * The Ring of Spell Turning follows the owner's targeted save rule. Its additional die and
   natural twenty are separate from the Revised 3.5 ward's finite reserve. The Ring of Reprisal
   keeps Orsino's percentage and damage rules. The Wand of Wonder uses Orsino's nine spells
