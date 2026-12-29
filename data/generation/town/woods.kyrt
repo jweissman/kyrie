@@ -162,7 +162,7 @@
   // Both of the dealer's questions are for a company not yet below: left open they stood before the draught, and the
   // gold talk opened on "Say you are going up to the old stones" to one come back from under them.
   Topic {t}_wood_why with {dealer} "{{dealer}} asks what brings you {whither}" when addressed({dealer}, actor) and not been(actor, {w}) once {
-    Says "{{dealer}} looks at your {eyed}. 'What brings you {whither}?'".
+    Says "'What brings you {whither}?'".
     On discuss { Assert {t}_wood_met(actor). }
   }
   Topic {t}_wood_why_herbs with {dealer} "Say you have come for herbs" answering {t}_wood_why when not been(actor, {w}) {
@@ -255,7 +255,6 @@
 --- folk
 >> warned: Keep out of the holly: there's a boar.
 >> whither: up to the old woods
->> eyed: boots
 >> up: up
 >> herb: Woundwort
 >> bunch: woundwort
@@ -537,7 +536,6 @@
 --- coastfolk
 >> warned: Stay off the ledges by the pool: a conger took a man's arm there last spring.
 >> whither: out to the headland
->> eyed: hands
 >> up: out
 >> herb: Scurvy-grass
 >> bunch: scurvy-grass
@@ -761,7 +759,6 @@
 --- marshfolk
 >> warned: Mind the reed-runs to the mere: a pike took a dog there last summer.
 >> whither: out to the fen
->> eyed: boots
 >> up: out
 >> herb: Bog-myrtle
 >> bunch: bog-myrtle
@@ -861,7 +858,7 @@
   Initially Assert unlit({w}).
   Relation {w}_beheld(group).
   Rule {w}_awe heard at {w} when at(party, {w}) and not {w}_beheld(party) and not benighted(party) says {!awe} { Assert {w}_beheld(party). }
-  Observe {w}_dark at {w} as sound when benighted(party) "Your boot stops at the lip of a ledge. Far below, water drips into still water, slow as a clock.".
+  Observe {w}_dark at {w} as sound when benighted(party) "Your boot stops at the lip of a ledge. Far below, water drips into still water.".
 // The town's traveller, met at the fire (OR-7452): what the pike did to a friend of theirs, told on the way; the pike
 // put down with them along and its jaw laid on the friend's marker at the staithe, which gives them a perk; a turn by
 // whether the company has been below the stones; and an exit the world keeps.
@@ -987,7 +984,6 @@
 --- mountainfolk
 >> warned: Mind the trod under the crag: a bear took a ewe there last summer.
 >> whither: up the fell
->> eyed: boots
 >> up: up
 >> herb: Wild thyme
 >> bunch: wild thyme
@@ -1087,7 +1083,7 @@
   Initially Assert unlit({w}).
   Relation {w}_beheld(group).
   Rule {w}_awe heard at {w} when at(party, {w}) and not {w}_beheld(party) and not benighted(party) says {!awe} { Assert {w}_beheld(party). }
-  Observe {w}_dark at {w} as sound when benighted(party) "Your boot stops at the lip of a ledge. Far below, water drips into still water, slow as a clock.".
+  Observe {w}_dark at {w} as sound when benighted(party) "Your boot stops at the lip of a ledge. Far below, water drips into still water.".
 // The town's traveller, met at the fire (OR-7452): what the bear did to a friend of theirs, told on the way; the bear
 // put down with them along and its claw laid on the friend's cairn at the quarry, which gives them a perk; a turn by
 // whether the company has been below the stones; and an exit the world keeps.

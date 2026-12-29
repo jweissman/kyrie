@@ -90,7 +90,7 @@ Module lab "The undercroft at Lowmouth" {
   }
   Initially Assert answers(low_u_pit, rummaging).
   Discovery low_u_pit_spoil "A carter's luck-stone lay under the spoil at the foot of the west face. It is a flint the size of a fist, worn through with a hole for the string." {
-    Found by searching low_u_pit "You turn the spoil over, a stone at a time. Under the last of the broken face, a flint with a hole worn through it comes up into your hand. It is somebody's luck, dropped and never found.".
+    Found by searching low_u_pit "You turn the spoil over, a stone at a time. Under the last of the broken face, a flint with a hole worn through it comes into your hand, somebody's luck.".
   }
   Relation low_u_pit_worked(group).
   Action low_u_pit_work "Work along the faces of the pit, ledge by ledge" at low_u_pit {
@@ -98,7 +98,7 @@ Module lab "The undercroft at Lowmouth" {
     Requires not benighted(actor) and not low_u_pit_worked(actor).
     Time 6.
     On success { Assert low_u_pit_worked(actor). Assert knows(actor, low_u_pit_ledge). Increase quantity(actor, gold) by 2. }
-    Result "Halfway up the west face, a ledge runs along under the ivy. It was the quarrymen's, with a niche cut in its back for their dinners. In it, a purse rotted to a rag, and two coins green with age.".
+    Result "Halfway up the west face, a ledge runs under the ivy, with a niche cut in it for the quarrymen's dinners. In it, a purse rotted to a rag, and two coins green with age.".
   }
   Place low_u_cellar "the corn-store cellar" is room within low underground 1 down.
   Passage low_u_trap "the trapdoor" is stair between low_u_store and low_u_cellar.
@@ -200,7 +200,7 @@ Module lab "The undercroft at Lowmouth" {
   Objective low_u_rats_job_way when low_u_done(low_u_rats_job) and not low_u_paid(low_u_rats_job) until knows(party, low_u_rats_source) or low_u_nest_cleared(low_u_rats_job) toward low_u_warren by low_u_cellar "The rats in {low_u_cellar} are dead. Find where they got in: there will be more where they came from.".
   Objective low_u_rats_job_run when low_u_done(low_u_rats_job) and knows(party, low_u_rats_source) and not low_u_paid(low_u_rats_job) until low_u_nest_cleared(low_u_rats_job) toward low_u_nest, low_u_buck by low_u_warren "Clear the nest down the rats' run from {low_u_warren} under {low_u_store}. Deal with the old buck rat that keeps it, or they will be back.".
   Topic low_u_rats_job_paid with low_merchant "Tell {low_merchant} the rats under the corn-store are dead, nest and all" when low_u_done(low_u_rats_job) and low_u_nest_cleared(low_u_rats_job) and not low_u_halved(low_u_rats_job) and not low_u_paid(low_u_rats_job) once {
-    Says "{low_merchant} hears about the nest and the old buck rat, and counts out ten coin, with a lantern and two flasks of oil set on the counter. 'That drain goes under half the town,' says {low_merchant}. 'If you're going back down it, go with a light that won't blow out.'".
+    Says "{low_merchant} hears about the nest and the old buck rat, and counts out ten coin, with a lantern and two flasks of oil set on the counter. 'That drain goes under half the town,' says {low_merchant}. 'If you're going back, go with a light that won't blow out.'".
     On discuss { Increase quantity(actor, gold) by 10. Give lantern to actor. Give 2 lamp_oil to actor. Assert low_u_paid(low_u_rats_job). Retract knows(actor, low_u_rats_job). Assert grateful(low_merchant, actor). Set low_u_thanked_at(low_merchant) to watch(clock). }
   }
   Topic low_u_rats_job_rest with low_merchant "Tell {low_merchant} the rats' nest in the drain is cleared" when low_u_done(low_u_rats_job) and low_u_nest_cleared(low_u_rats_job) and low_u_halved(low_u_rats_job) and not low_u_paid(low_u_rats_job) once {
@@ -366,9 +366,9 @@ Module lab "The undercroft at Lowmouth" {
   Entity low_u_burial_chapter: fact "The priest remembers stories of a Ninth Lamp chapter. The stories say it carried burial books and forgotten names. No chapter-house or member is known here.".
   Place low_u_brood "the brood-chamber" is room within low underground 1 down.
   Observe low_u_adit_scene at low_u_adit as fixture when true "The old quarry's adit runs straight into the hill, its walls bitten by picks. Grey threads of web cross it at the height of a face.".
-  Observe low_u_gallery_scene at low_u_gallery as fixture when true "A gallery cut square out of the rock, wider than it is high, where the stone was taken out in blocks. The roof is thick with web, and the web is thick with husks.".
+  Observe low_u_gallery_scene at low_u_gallery as fixture when true "A gallery wider than it is high, where the stone was taken out in blocks. The roof is thick with web, and the web is thick with husks.".
   Passage low_u_brood_way "a crack at the back of the gallery, hung with web" is crawl between low_u_gallery and low_u_brood taking 2 minutes.
-  Observe low_u_pit_scene at low_u_pit as fixture when true "A bowl of grey stone cut out of the hill long ago, ivy over its faces. At the bottom a square adit goes back into the rock behind a barred gate. A board on the gate says KEEP OUT in three hands.".
+  Observe low_u_pit_scene at low_u_pit as fixture when true "A bowl of grey stone cut out of the hill long ago, ivy over its faces. At the bottom an adit goes in behind a barred gate. A board on the gate says KEEP OUT in three hands.".
   Observe low_u_husks at low_u_adit when able(low_u_spiders) "Things hang in the web across the cutting ahead, wrapped grey and sucked dry. A fox, a dog, something the size of a calf. Whatever strung it takes prey that big.".
   Person low_u_spiders "the spider in the old workings" at low_u_gallery {
     Role "a cave spider the size of a dog, that has strung the old workings with web". Species spider/great/cave. Numbers 1. Level 1. Temperament territorial. Lair low_u_gallery.
@@ -418,7 +418,7 @@ Module lab "The undercroft at Lowmouth" {
     Requires holding(actor, oil_firebomb) and able(low_u_spiders).
     Time 1 minutes.
     On success { Spend oil_firebomb from actor. Slay low_u_spiders. }
-    Result "The flask bursts against the web. The fire runs up it into the dark of the cutting, faster than you would have thought. Something screams in a voice like wet wood in a grate. When it has burned out, nothing moves in there.".
+    Result "The flask bursts against the web, and the fire runs up it into the dark of the cutting. Something screams in a voice like wet wood in a grate. When it has burned out, nothing moves there.".
   }
   Rule low_u_spiders_cleared when not able(low_u_spiders) and not low_u_done(low_u_spiders_job) { Assert low_u_done(low_u_spiders_job). }
   Relation low_u_hobb_out() private.

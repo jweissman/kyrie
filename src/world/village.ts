@@ -36,7 +36,7 @@ export class Village {
   static lines(region: Region, s: Settlement): string[] {
     const values = { t: s.id, town: s.name, heart: Foundings.of(region, region.settlements.indexOf(s)).heart };
     return [...KyrTemplates.group(this.template, 'smithy', values, 'village'), ...this.smith(region, s),
-      ...KyrTemplates.group(this.template, 'plot', values, 'village'),
+      ...['plot', 'seen'].flatMap(g => KyrTemplates.group(this.template, g, values, 'village')),
       ...KyrTemplates.group(this.template, 'dear', { ...values, big: this.town(region)?.name ?? 'the town' }, 'village')];
   }
   // The smith: arms and armour, up to plate, and whatever arms are brought back.
@@ -50,11 +50,13 @@ export class Village {
     { who: id, coin: 100, generator: 'village', deals: RegionShops.dealing(id, 'arms'), treasure: false });
   }
   // What lies under its church, and opens into the deep under its woods ({w}): one foe, one prize and one lot of
-  // silver, each drawn from its table (crypted), and the foe's own sign in the priest's words ({heard}).
+  // silver, each drawn from its table (crypted), and the foe's own sign in the priest's words ({heard}); and how the
+  // healer looks at whoever has not been there, before she asks what brings them (`look`).
   static crypt(region: Region, s: Settlement, at: { w: string; site: string }): string[] {
     const drawn = this.crypted(region), heard = KyrTemplates.said(drawn, 'heard')[0]!;
     const values = { t: s.id, town: s.name, ...at, heard };
-    return drawn.flatMap(x => KyrTemplates.declared(x.lines, values, 'village crypt'));
+    return [...drawn.flatMap(x => KyrTemplates.declared(x.lines, values, 'village crypt')),
+      ...KyrTemplates.group(this.template, 'look', values, 'village look')];
   }
   // Who waits on the ledge past its broken wall (data/generation/town/below.kyrt).
   static ledge(s: Settlement): string { return `${s.id}_ud_waiting`; }

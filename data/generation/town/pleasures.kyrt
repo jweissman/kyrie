@@ -273,15 +273,15 @@
     Requires {s}_ws_lent(actor) and not dark().
     Time 1 hours.
     On success { Assert {s}_ws_rowed(actor). }
-    Result "You pull out past the end of the jetty into water as smooth as oil. The sun goes down behind {town}, and its roofs turn black against the sky. Out here the air is cool and clean. You rest on the oars and drift home in the dusk." when hour(clock) >= 17.
+    Result "You pull out past the jetty into water as smooth as oil. The sun goes down behind {town}, and its roofs turn black. Out here the air is cool. You rest on the oars and drift home in the dusk." when hour(clock) >= 17.
     Result "Mist lies on the water. You pull out into it, and {town} is gone behind you. There is only the creak of the oars and a bird you cannot see. Then the sun burns through, and the town is there again, nearer than you thought." when hour(clock) < 10.
-    Result "You pull out past the end of the jetty. The little boat is lighter than she looks, and the third plank weeps. You bail with your hat. Further out the water is green and clear, and weed waves on the bottom. You row back slowly.".
+    Result "You pull out past the jetty. The little boat is lighter than she looks, and the third plank weeps. You bail with your hat. Further out the water is green and clear, over waving weed. You row back slowly.".
   }
   Action {s}_ws_line "Row out with a line over the side" at {s}_waterside {
     Requires {s}_ws_rowed(actor) and not {s}_ws_fished(actor) and not dark().
     Time 1 hours.
     On success { Assert {s}_ws_fished(actor). }
-    Result "You row out to where the water darkens and let down a line with a feather on the hook. For a long time nothing comes. Then the line jumps in your fingers. You bring up a fish as long as your hand, green and silver. You row it home and lay it on the jetty for {{r}}.".
+    Result "You row out to where the water darkens and let down a line with a feather on the hook. For a long time nothing comes. Then the line jumps, and you bring up a fish as long as your hand, green and silver. You lay it on the jetty for {{r}}.".
   }
   Observe {s}_ws_boat_kept at {s}_waterside when {s}_ws_rowed(party) "The little boat lies keel-down by the jetty with her oars inside. {{r}} leaves her there for you now.".
   Observe {s}_ws_fish_kept at {s}_waterside when {s}_ws_fished(party) and at({r}, {s}_waterside) "Your fish hangs split on {{r}}'s drying-rack. 'That one's yours,' says {{r}}, and nods at it.".
@@ -338,7 +338,7 @@
     Requires not {s}_ws_sketched(actor) and not dark().
     Time 1 hours.
     On success { Assert {s}_ws_sketched(actor). Give {s}_ws_sketch_kind to actor. }
-    Result "You take a board from the scrap pile by the sheds, and a stick of charcoal from the tar-fire. From the end of the jetty you draw what you see. The boats come out wrong twice. The jetty comes out right the first time. A gull lands on the post beside you to watch.".
+    Result "From the end of the jetty, with a board from the scrap pile and charcoal from the tar-fire, you draw what you see. The boats come out wrong twice. The jetty comes out right the first time. A gull lands beside you to watch.".
   }
   Observe {s}_ws_sketch_known at {s}_waterside when holding(party, {s}_ws_sketch_kind) and at({r}, {s}_waterside) "{{r}} looks at your drawing and puts a finger on the little boat in it. 'That one's mine. You drew her keel true.'".
   Observe {s}_ws_sketch_noticed at {inn} when holding(party, {s}_ws_sketch_kind) and at({s}_innkeeper, {inn}) and not {s}_ws_hung(party) "{{s}_innkeeper} sees the board under your arm. 'Is that our waterside? Give it here.'".

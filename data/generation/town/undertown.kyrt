@@ -96,7 +96,7 @@
   }
   Initially Assert answers({t}_u_pit, rummaging).
   Discovery {t}_u_pit_spoil "A carter's luck-stone lay under the spoil at the foot of the west face. It is a flint the size of a fist, worn through with a hole for the string." {
-    Found by searching {t}_u_pit "You turn the spoil over, a stone at a time. Under the last of the broken face, a flint with a hole worn through it comes up into your hand. It is somebody's luck, dropped and never found.".
+    Found by searching {t}_u_pit "You turn the spoil over, a stone at a time. Under the last of the broken face, a flint with a hole worn through it comes into your hand, somebody's luck.".
   }
   Relation {t}_u_pit_worked(group).
   Action {t}_u_pit_work "Work along the faces of the pit, ledge by ledge" at {t}_u_pit {
@@ -104,7 +104,7 @@
     Requires not benighted(actor) and not {t}_u_pit_worked(actor).
     Time 6.
     On success { Assert {t}_u_pit_worked(actor). Assert knows(actor, {t}_u_pit_ledge). Increase quantity(actor, gold) by 2. }
-    Result "Halfway up the west face, a ledge runs along under the ivy. It was the quarrymen's, with a niche cut in its back for their dinners. In it, a purse rotted to a rag, and two coins green with age.".
+    Result "Halfway up the west face, a ledge runs under the ivy, with a niche cut in it for the quarrymen's dinners. In it, a purse rotted to a rag, and two coins green with age.".
   }
   Place {t}_u_cellar "the corn-store cellar" is room within {t} underground 1 down.
   Passage {t}_u_trap "the trapdoor" is stair between {t}_u_store and {t}_u_cellar.
@@ -203,7 +203,7 @@
     Requires dark() and (knows(actor, {t}_u_apprentice_swept) or knows(actor, {t}_u_apprentice_bolt) or knows(actor, {t}_u_apprentice_landing)) and not {t}_u_apprentice_caught({t}_u_apprentice_job) and not {t}_u_done({t}_u_apprentice_job).
     Time 12.
     On success { Assert {t}_u_apprentice_caught({t}_u_apprentice_job). Assert knows(actor, {t}_u_apprentice_seen). Retract at({t}_u_apprentice, {merchantat}). Assert at({t}_u_apprentice, {t}_u_cellar). Retract unlit({t}_u_cellar). }
-    Result "Late, a light comes through the hole in the far wall. Two men with empty sacks come after it. Behind them, holding the lantern up, is the apprentice of {{t}_merchant}. You step out. The men are back through the hole and away down the drain before the lantern stops swinging. The lad stands where he is, with the light, and does not run.".
+    Result "Late, a light comes through the hole in the far wall, and two men with empty sacks after it. Behind them, holding the lantern up, is the apprentice of {{t}_merchant}. You step out. The men are away down the drain before the lantern stops swinging. The lad stands where he is, and does not run.".
   }
   // Then a word, and what the house comes to by it: the lad marched up, or talked round and kept.
   Action {t}_u_apprentice_marched "Take the apprentice up to {{t}_merchant} by the collar" at {t}_u_cellar {
@@ -217,7 +217,7 @@
     Time 1.
     Resolve check(actor, persuasion, dc_fair).
     On success { Assert {t}_u_apprentice_kept({t}_u_apprentice_job). Assert {t}_u_done({t}_u_apprentice_job). Assert knows(actor, {t}_u_apprentice_buyer). Retract at({t}_u_apprentice, {t}_u_cellar). Assert at({t}_u_apprentice, {merchantat}). Assert unlit({t}_u_cellar). }
-    Result "He sits down on the stair. It was a man off a boat with a ring painted on its bow, he says. A shilling a sack, and his mother's rent. He will brick up the hole himself before morning. He goes up the stair ahead of you, and does not look back.".
+    Result "He sits down on the stair. It was a man off a boat with a ring painted on its bow. A shilling a sack, and his mother's rent. He will brick up the hole himself before morning. He goes up ahead of you, and does not look back.".
     Otherwise "'You'll tell him anyway,' he says, and will not look at you.".
   }
   // Left two days and a night unwatched, the lad runs, and takes the seed-corn with him: said wherever the company is.
@@ -309,7 +309,7 @@
     Requires at({t}_u_runaway, {t}_u_warren) and quantity(actor, rations) >= 1 and not {t}_u_runaway_trusts({t}_u_runaway_job).
     Time 3.
     On success { Decrease quantity(actor, rations) by 1. Assert {t}_u_runaway_trusts({t}_u_runaway_job). }
-    Result "You sit down on the earth with the bread on your open hand, and wait. Then she comes, a step at a time, and takes it. She eats it where she stands. When it is gone she sits down, out of reach, and looks at you.".
+    Result "You sit down on the earth with the bread on your open hand, and wait. Then she comes, a step at a time, takes it, and eats where she stands. After it she sits down, out of reach, and looks at you.".
   }
   Action {t}_u_runaway_coaxed "Tell the girl you are not from the mill, and mean her no harm" at {t}_u_warren {
     Requires at({t}_u_runaway, {t}_u_warren) and not {t}_u_runaway_trusts({t}_u_runaway_job).
@@ -469,7 +469,7 @@
   Objective {t}_u_rats_job_way when {t}_u_done({t}_u_rats_job) and not {t}_u_paid({t}_u_rats_job) until knows(party, {t}_u_rats_source) or {t}_u_nest_cleared({t}_u_rats_job) toward {t}_u_warren by {t}_u_cellar "The rats in {{t}_u_cellar} are dead. Find where they got in: there will be more where they came from.".
   Objective {t}_u_rats_job_run when {t}_u_done({t}_u_rats_job) and knows(party, {t}_u_rats_source) and not {t}_u_paid({t}_u_rats_job) until {t}_u_nest_cleared({t}_u_rats_job) toward {t}_u_nest, {t}_u_buck by {t}_u_warren "Clear the nest down the rats' run from {{t}_u_warren} under {{t}_u_store}. Deal with the old buck rat that keeps it, or they will be back.".
   Topic {t}_u_rats_job_paid with {t}_merchant "Tell {{t}_merchant} the rats under the corn-store are dead, nest and all" when {t}_u_done({t}_u_rats_job) and {t}_u_nest_cleared({t}_u_rats_job) and not {t}_u_halved({t}_u_rats_job) and not {t}_u_paid({t}_u_rats_job) once {
-    Says "{{t}_merchant} hears about the nest and the old buck rat, and counts out ten coin, with a lantern and two flasks of oil set on the counter. 'That drain goes under half the town,' says {{t}_merchant}. 'If you're going back down it, go with a light that won't blow out.'".
+    Says "{{t}_merchant} hears about the nest and the old buck rat, and counts out ten coin, with a lantern and two flasks of oil set on the counter. 'That drain goes under half the town,' says {{t}_merchant}. 'If you're going back, go with a light that won't blow out.'".
     On discuss { Increase quantity(actor, gold) by 10. Give lantern to actor. Give 2 lamp_oil to actor. Assert {t}_u_paid({t}_u_rats_job). Retract knows(actor, {t}_u_rats_job). Assert grateful({t}_merchant, actor). Set {t}_u_thanked_at({t}_merchant) to watch(clock). }
   }
   Topic {t}_u_rats_job_rest with {t}_merchant "Tell {{t}_merchant} the rats' nest in the drain is cleared" when {t}_u_done({t}_u_rats_job) and {t}_u_nest_cleared({t}_u_rats_job) and {t}_u_halved({t}_u_rats_job) and not {t}_u_paid({t}_u_rats_job) once {
@@ -772,12 +772,12 @@
 --- pit spiders
   Place {t}_u_brood "the brood-chamber" is room within {t} underground 1 down.
   Observe {t}_u_adit_scene at {t}_u_adit as fixture when true "The old quarry's adit runs straight into the hill, its walls bitten by picks. Grey threads of web cross it at the height of a face.".
-  Observe {t}_u_gallery_scene at {t}_u_gallery as fixture when true "A gallery cut square out of the rock, wider than it is high, where the stone was taken out in blocks. The roof is thick with web, and the web is thick with husks.".
+  Observe {t}_u_gallery_scene at {t}_u_gallery as fixture when true "A gallery wider than it is high, where the stone was taken out in blocks. The roof is thick with web, and the web is thick with husks.".
   Passage {t}_u_brood_way "a crack at the back of the gallery, hung with web" is crawl between {t}_u_gallery and {t}_u_brood taking 2 minutes.
   // The spiders: the quarry's gate is the inn's, given with the job; the Hobb boy who went in after his ferret saw the
   // mother at the back and dropped his father's knife; the spiders dead and their egg-sacs burned, the inn pays in what
   // a company going on needs, and the knife given back is the Hobbs' to repay.
-  Observe {t}_u_pit_scene at {t}_u_pit as fixture when true "A bowl of grey stone cut out of the hill long ago, ivy over its faces. At the bottom a square adit goes back into the rock behind a barred gate. A board on the gate says KEEP OUT in three hands.".
+  Observe {t}_u_pit_scene at {t}_u_pit as fixture when true "A bowl of grey stone cut out of the hill long ago, ivy over its faces. At the bottom an adit goes in behind a barred gate. A board on the gate says KEEP OUT in three hands.".
   // Told at the door (PL-07: two great cave spiders killed a first-level warrior in two fights of three, placements.md):
   // what they leave in the web across the adit, seen by anyone with a light, before the gallery.
   Observe {t}_u_husks at {t}_u_adit when able({t}_u_spiders) "Things hang in the web across the cutting ahead, wrapped grey and sucked dry. A fox, a dog, something the size of a calf. Whatever strung it takes prey that big.".
@@ -842,7 +842,7 @@
     Requires holding(actor, oil_firebomb) and able({t}_u_spiders).
     Time 1 minutes.
     On success { Spend oil_firebomb from actor. Slay {t}_u_spiders. }
-    Result "The flask bursts against the web. The fire runs up it into the dark of the cutting, faster than you would have thought. Something screams in a voice like wet wood in a grate. When it has burned out, nothing moves in there.".
+    Result "The flask bursts against the web, and the fire runs up it into the dark of the cutting. Something screams in a voice like wet wood in a grate. When it has burned out, nothing moves there.".
   }
   Rule {t}_u_spiders_cleared when not able({t}_u_spiders) and not {t}_u_done({t}_u_spiders_job) { Assert {t}_u_done({t}_u_spiders_job). }
   // The town answers it: with the spiders gone the Hobb boy is let out again, and goes back to the quarry with a ferret.
@@ -890,8 +890,8 @@
   // The pit's second cause: a she-bear has denned for the winter in the back of the old workings with her cub, and
   // the wolves that follow her for her leavings hold the gallery. She can be fought; smoked out with oil and wet
   // bracken at the crack; or, by one who knows wild things, talked past, and left to take her cub over the hill.
-  Observe {t}_u_pit_scene at {t}_u_pit as fixture when true "A bowl of grey stone cut out of the hill long ago, ivy over its faces. At the bottom a square adit goes back into the rock behind a barred gate. Claw-marks score the gate's bars at the height of a man's chest.".
-  Observe {t}_u_gallery_scene at {t}_u_gallery as fixture when true "A gallery cut square out of the rock, wider than it is high, where the stone was taken out in blocks. The floor is trodden to dust, and there are bones in the corners.".
+  Observe {t}_u_pit_scene at {t}_u_pit as fixture when true "A bowl of grey stone cut out of the hill long ago, ivy over its faces. At the bottom an adit goes in behind a barred gate. Claw-marks score the gate's bars at the height of a man's chest.".
+  Observe {t}_u_gallery_scene at {t}_u_gallery as fixture when true "A gallery wider than it is high, where the stone was taken out in blocks. The floor is trodden to dust, and there are bones in the corners.".
   Passage {t}_u_brood_way "a crack at the back of the gallery, smelling of animal" is crawl between {t}_u_gallery and {t}_u_brood taking 2 minutes.
   Observe {t}_u_den_scene at {t}_u_brood as fixture when true "A low cave at the back of the workings, bedded deep with bracken dragged in from the hill. It is warm, and it stinks.".
   Person {t}_u_dogs "{wolves} in the old workings" at {t}_u_gallery {
@@ -918,7 +918,7 @@
     Requires holding(actor, lamp_oil) and able({t}_u_bear) and not {t}_u_bear_gone().
     Time 1.
     On success { Spend lamp_oil from actor. Assert {t}_u_bear_gone(). Retract at({t}_u_bear, {t}_u_brood). }
-    Result "The bracken catches and smokes thick and yellow. The draught takes the smoke in through the crack. Then there is a cough like a man's. She comes out past you at a run with the cub at her heels, away up the adit into the light.".
+    Result "The bracken smokes thick and yellow, and the draught takes it in through the crack. There is a cough like a man's. She comes out past you at a run with the cub at her heels, away up the adit into the light.".
   }
   Action {t}_u_bear_let_by "Stand aside from the crack, slowly, and let the she-bear take her cub out" at {t}_u_brood {
     Requires able({t}_u_bear) and not {t}_u_bear_gone() and knows(actor, {t}_u_bear_cub) and capable(actor, woodcraft).
@@ -926,7 +926,7 @@
     Resolve check(actor, woodcraft, dc_fair).
     On success { Assert {t}_u_bear_gone(). Retract at({t}_u_bear, {t}_u_brood). }
     On failure { Assert assails({t}_u_bear, actor). }
-    Result "You go back against the wall, eyes down, and leave the way to the crack clear. She watches you a long time. Then she drops to all fours. She goes past close enough to touch, the cub pressed to her flank, and out.".
+    Result "You go back against the wall, eyes down, and leave the way to the crack clear. She watches you a long time. Then she goes past on all fours, close enough to touch, the cub pressed to her flank, and out.".
     Otherwise "You move too quickly. She comes down off her hind legs at you.".
   }
   Rule {t}_u_bear_done when (not able({t}_u_bear) or {t}_u_bear_gone()) and not {t}_u_done({t}_u_bear_job) { Assert {t}_u_done({t}_u_bear_job). }
