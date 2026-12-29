@@ -1,0 +1,99 @@
+---
+id: pound-heifer
+title: The heifer in the pound
+order: situation
+stakes: possession
+rules: core, belief
+bound:
+  home: the pound, a place
+  keeper: the keeper
+  near: somebody in the town, or nobody
+cast: girl (the girl on the wall)
+flags: unsettled
+facts:
+  fine told: {keeper} holds a farm's heifer until the fine is paid: four coins.
+  no mercy: {keeper} will not forgive the heifer's fine.
+  heifer out: The girl has her heifer out of the pound.
+  fine paid: A stranger paid a farm girl's fine, and she has told everyone.
+  fine forgiven: {keeper} let a beast out for nothing. Nobody believes it.
+  beast taken: Somebody had a beast out of the pound by night. The fine is six coins now.
+---
+// A picayune (the owner, 28 December; OR-10482), written with the pinfold: a farm's one heifer is in it, and the farm
+// cannot pay. The fine is paid; or the pinder is talked round; or the gate is lifted off its pins while the pinder
+// sleeps, and there is a chain on it afterwards and the fine is dearer. How it ended is what is said of it at the inns,
+// and is kept so and by no mark of its own (OR-8158).
+## Glossary
+you have heard of the fine: knows(you, fine_told)
+you know {keeper} will not forgive it: knows(you, no_mercy)
+the fine is paid: noised(fine_paid, home, inn_talk)
+the fine is forgiven: noised(fine_forgiven, home, inn_talk)
+the gate is lifted: noised(beast_taken, home, inn_talk)
+she is out: noised(fine_paid, home, inn_talk) or noised(fine_forgiven, home, inn_talk) or noised(beast_taken, home, inn_talk)
+{keeper} is asleep: asleep(keeper)
+{keeper} is awake: not asleep(keeper)
+it is night: hour(clock) >= 21 or hour(clock) < 5
+it is day: hour(clock) >= 5 and hour(clock) < 21
+you have gone: knows(you, fine_told) and not at(you, home)
+it is left open: unsettled(keeper)
+---
+## Stakes
+THE POUNDED: The heifer in the pound (at home)
+    fine: the fine on her; of keeper; resolved when you have heard of the fine
+    core heifer: the heifer in the pound; of keeper; after fine; resolved when she is out
+    turn: the gate is open; when she is out
+    done when she is out or it is left open
+    left: The girl still waits by the pound for her heifer.; toward home
+---
+## Cast
+THE GIRL: the girl on the wall, a farm girl sitting on the wall with a halter in her lap (at home)
+    a human; she; peaceable; stoic
+---
+SCENE THE POUND at home
+[as feature] [unless she is out] *A red heifer stands inside, bawling over the wall.*
+[as feature] [when she is out and not the gate is lifted] *The gate is tied back, and there is nothing inside.*
+[as feature] [when the gate is lifted] *There is nothing inside. The gate has a new chain on it.*
+[as sign] [when {keeper} is asleep] *{keeper} is asleep against the wall.*
+* Pay the heifer's fine [speaker keeper; when you have heard of the fine and not she is out and {keeper} is awake]
+    *{keeper} writes it in the book and opens the gate. The girl has the halter on before the ink is dry.*
+    (pay {keeper} 4 gold) (the fine is paid)
+* Ask {keeper} to forgive the fine [speaker keeper; persuasion against the pinder's book 13; when you have heard of the fine and not she is out and not you know {keeper} will not forgive it and {keeper} is awake]
+    success: *'I never saw her,' says {keeper}, and opens the gate, and looks at the sky until the girl has led her out.* (the fine is forgiven)
+    failure: *'Then what is the wall for?' says {keeper}.* (you know {keeper} will not forgive it)
+// Begged for and refused, she is had out by night or not at all: and the night is waited for here, so that there is a
+// next step by day.
+* Sit up with the girl until {keeper} sleeps [when you know {keeper} will not forgive it and {keeper} is awake and not she is out]
+    *The girl counts the bats out loud. She has got to thirty when {keeper}'s chin goes down.*
+    (wait until nine at night) ({keeper} is asleep)
+* Lift the gate off its pins [when you have heard of the fine and {keeper} is asleep and not she is out; 10 minutes]
+    *The gate comes up off its pins without a sound. The girl leads the heifer out past {keeper}'s feet.*
+    (the gate is lifted)
+---
+SCENE ON THE WALL with girl
+> [once] [unless you have heard of the fine] Ask the girl about the heifer
+GIRL (says the girl). She got into somebody's oats. It is four coins to let her out. She is the only one we have, and we have no coins.
+(you have heard of the fine)
+---
+SCENE AT THE GATE with keeper
+> [once] [when the gate is lifted] Ask {keeper} about the chain
+KEEPER. Somebody had one out in the night. It is six coins now, whoever's beast it is.
+---
+SCENE IN TOWN with near
+> [when she is out] [if you have yet to tell near of heifer out] Tell {near} the heifer is out
+NEAR. Paid for, or forgiven? No, do not tell me. I have to pass that way.
+(you tell near of heifer out)
+---
+// The keeper sleeps by night, in the world and not only in the telling: nobody asleep is talked to, or paid.
+EVENT sleeps when it is night and not she is out and {keeper} is awake
+({keeper} is asleep)
+---
+EVENT wakes when {keeper} is asleep and it is day
+({keeper} is awake)
+---
+EVENT roused when {keeper} is asleep and she is out
+({keeper} is awake)
+---
+EVENT goes at home when she is out
+(the girl leaves) (you part from the girl)
+---
+EVENT gone when you have gone and not she is out
+(it is left open)
