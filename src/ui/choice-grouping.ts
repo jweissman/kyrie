@@ -5,6 +5,7 @@ import { PurchaseCompare } from './purchase-compare'; import { PronounWords } fr
 import { ActionTime } from '../time'; import { Services } from '../record';
 import { Provocation } from '../process';
 import { ChoiceFight } from './choice-fight'; import { FindsRow } from './finds-row';
+import { ServiceRows } from './service-rows';
 import type { ExitActs } from '../presentation/passages';
 import type { Act } from '../presentation/screen-types';
 import { Exposure } from './exposure';
@@ -35,11 +36,6 @@ export class ChoiceGrouping {
     lead: { slot: 'target', param: 'companion', path: ['Ask {them} to come with you'] },
     // What joining costs, where it costs anything (the terminal line: Cyril's 6 coin was said only in her reply).
     recruit: { slot: 'target', param: 'recruit', path: ['Ask {recruit} to join the company{hirefee}'] },
-    buy_goods: { slot: 'target', param: 'seller', path: ['Buy', 'A {goods} — {goodsfee} coin'] },
-    take_lodging: { slot: 'target', param: 'host', path: ['Take {service} — {fee} coin'],
-      alone: 'Take {service} · {fee} coin' },
-    take_healing: { slot: 'target', param: 'healer', path: ['Ask for {service} — {fee} coin'] },
-    take_raising: { slot: 'target', param: 'healer', path: ['Ask them to raise {lost} from the dead — {fee} coin'] },
     camp: { slot: 'camp', path: ['Make camp for the night'] },
     part_ways: { slot: 'target', param: 'companion', path: ['Let {them} make {their} own way'] },
     send_off: { slot: 'target', param: 'companion', path: ['Tell {them} not to wait for you'] },
@@ -83,7 +79,7 @@ export class ChoiceGrouping {
     talk_to: { slot: 'target', param: 'person', path: ['Talk to {person}'] },
     take_leave: { slot: 'target', param: 'person', path: ['Take your leave'] },
     endorse: { slot: 'target', param: 'recipient', path: ['Pledge support'] },
-    release: { slot: 'camp', path: ['{choice}'] }, search: { slot: 'camp', path: ['Search here'] },
+    release: { slot: 'camp', path: ['{choice}'] },
     examine: { slot: 'target', param: 'witness', path: ['Read {witness}'] },
     destroy_source: { slot: 'target', param: 'witness', path: ['Destroy'], risk: true },
     take_item: { slot: 'target', param: 'find', path: ['Take', 'for {recipient}'] },
@@ -99,7 +95,8 @@ export class ChoiceGrouping {
     give_back: { slot: 'target', param: 'owner', path: ['Give {gift} back'] },
     take_out: { slot: 'target', param: 'find', path: ['Take {find} from {box}', 'for {recipient}'] },
     put_in: { slot: 'target', param: 'box', path: ['Put in', '{cargo}'] },
-    ...ChoiceTries.rules, ...ArcanaRows.rules, ...FindsRow.sales,
+    search: { slot: 'camp', path: ['Search here'] },
+    ...ChoiceTries.rules, ...ArcanaRows.rules, ...FindsRow.sales, ...ServiceRows.rules,
     open_door: { slot: 'target', param: 'door', path: ['Open'] },
     close_door: { slot: 'target', param: 'door', path: ['Close'] },
     unlock_door: { slot: 'target', param: 'door', path: ['Unlock with {key}'] },
