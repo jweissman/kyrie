@@ -1566,12 +1566,23 @@ Feature: Incremental computation
       of them 492 for 1,020. What is left cannot be known on the page before: the last exchange of a fight, where it hurts
       one of the company (492); somebody met on the road the moment a wait brings them (288); who comes in by night (222
       and 180: OR-13224); the first rooms of a level come to (156, 126); and a way gone and a candle lit in one press (96).
-      In each the most of it is one band whose fight sits near a line and plays all its 192. So what is wanted is a fight
-      that costs less (2 to 2.5 ms on this machine, no part of it standing out), or a page that may be read before the odds
-      of what is not beside the company are in. A page asked for at once, with nothing read ahead, is no quicker for any of
-      this (4,788 fights for 4,794 on the monk's): OR-10430 | OR-13131's remainder, 28 December
+      In each the most of it is one band whose fight sits near a line and plays all its 192. Asked at once, with nothing
+      read ahead, the same three lives' 194 pages play 11,064 fights for 13,548 since a page weighs only what one of its
+      rows turns on (the scenario below), and every page is the same; the worst plays 588 for 636. Of what is left there a
+      third is the words of rows that say how a fight heard ahead would go, and a third what holds the company from the
+      rest of a site, where every room of it is held. A pause long enough for the stories come near to be taken up
+      (EngineTakeUp.run) is not counted in the 1,626: with it the lives take other turns, and their pages play 5,334
+      fights, the worst 636; why what was weighed before is asked again there is the next to find. So what is wanted is a
+      fight that costs less (2 to 2.5 ms on this machine, no part of it standing out), or a page that may be read before
+      the odds of what is not beside the company are in | OR-13131's remainder, 28 December
     Status: open (28 Dec)
     When: M22-beta, Game
+
+  Scenario: A page plays out the fights that one of its rows turns on, and no others
+    Spec: test/small/least-weighed.test.ts
+    In: the fights a page has no need of
+    Test: are not played for the rooms nearer than the quiet one that the rest of a site is gone to by
+    Sources: OR-13133; fightpage-1230, 28 Dec
 
   @OR-13220 @P1 @defect
   Scenario: A story put in between two pages lets no forecast go but those it changes

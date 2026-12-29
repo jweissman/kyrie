@@ -1793,6 +1793,7 @@
     "test/small/lazy-neighbours.test.ts": 1610,
     "test/small/leads-past-keeper.test.ts": 860,
     "test/small/leave-last.test.ts": 1542,
+    "test/small/least-weighed.test.ts": 5000,
     "test/small/led-question-askable.test.ts": 449,
     "test/small/led-unchosen.test.ts": 1100,
     "test/small/led-unmet.test.ts": 701,

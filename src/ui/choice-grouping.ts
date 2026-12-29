@@ -193,10 +193,10 @@ export class ChoiceGrouping {
     // A way in reckoned for what is heard there (Provocation.arrival) is said so and stays a way: a risk, it would be
     // led never, and the aim led back to it from outside (OR-2761); a ward is led before it (Wards).
     // And one known to be there (WayPast).
-    const going = (action.schema ?? action.id) === 'go', past = going && b.destination ? context.past?.(b.destination) : undefined;
+    const going = (action.schema ?? action.id) === 'go';
     const read = Provocation.read(action, context), toss = !!read.failing && ChoiceFight.toss(context.odds?.(action));
-    const reckoned = context.reckon && (ChoiceFight.of(action, read, context.reckon)
-      ?? (past && ChoiceFight.past(past, context.reckon)));
+    const reckoned = context.reckon && (ChoiceFight.of(action, read, context.reckon, context.asks)
+      ?? ChoiceFight.known(going ? b.destination : undefined, context));
     const risk = !going && !!reckoned && ChoiceFight.risky(reckoned, context.odds?.(action));
     Object.assign(leaf, reckoned && { reckoned }, risk && { risk }, toss && { toss });
     const on = Object.entries(b).filter(([k]) => k !== 'actor' && k !== 'site').map(([, v]) => v);

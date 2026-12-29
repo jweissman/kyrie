@@ -88,10 +88,10 @@ export class ScreenModel {
       ...finds.words(ScreenModel.tell), news: knowing.news(frame.rows), bearer,
       offTrail: knowing.offTrail.bind(knowing), ...Exposure.of(world),
       ...view.party.length === 1 ? { solo: true } : {}, ...CampaignReading.player(campaign),
-      world, reckon: DangerSense.reckon.bind(DangerSense, campaign), worn: Carriers.worn(campaign),
-      holder: Carriers.holder.bind(Carriers, campaign), past: WayPast.met.bind(WayPast, campaign),
-      odds: ChoiceWording.of.bind(ChoiceWording, campaign), waits: Processes.awaits.bind(Processes, campaign),
-      ...bare ? { rows: true as const } : { ground, ...foresight },
+      world, reckon: DangerSense.reckon.bind(DangerSense, campaign), asks: DangerSense.asks.bind(DangerSense, campaign),
+      worn: Carriers.worn(campaign), holder: Carriers.holder.bind(Carriers, campaign),
+      past: WayPast.met.bind(WayPast, campaign), odds: ChoiceWording.of.bind(ChoiceWording, campaign),
+      waits: Processes.awaits.bind(Processes, campaign), ...bare ? { rows: true as const } : { ground, ...foresight },
       catalog, ...(view.actor ? { carrier: Carriers.carrier.bind(null, catalog, world, view.actor) } : {}) });
     const here = view.location?.id ?? '', passages = new Passages(entities, world, view.actor);
     const visited = new Set(view.map.places.filter(p => p.visited).map(p => p.id));

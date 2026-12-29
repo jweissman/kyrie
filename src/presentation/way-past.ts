@@ -1,6 +1,6 @@
 import { EntityIndex, Spatial, type Entity } from 'kyr-lang';
 import type { CampaignView } from '../campaign-view';
-import { ContestedOpening, Keepers, Processes } from '../process';
+import { ContestedOpening, Keepers, Processes, type WayInfo } from '../process';
 import type { Continuance } from './aim-answer';
 import { CompanyBed } from './company-bed';
 import { CompanyLight } from './company-light';
@@ -24,6 +24,11 @@ import { CompanySenses } from './company-senses';
 // whether they were last seen there, and the place after theirs (on).
 export interface Past { whither: string; first: string; place: string; band: string; seen: boolean; on?: string }
 type Led = { acts: Promoted[]; continuance?: Continuance | undefined };
+// What a way round is asked by: see WayPast.clear. And one search for it: ends, whether a place is where it goes to.
+interface Clear { avoid?: ReadonlySet<string>; risky?: boolean; lesser?: boolean;
+  shuns?: (leg: { from: string; to: string; oneWay: boolean }) => boolean }
+interface Search { graph: ReadonlyMap<string, readonly WayInfo[]>; here: string; to: (id: string) => boolean;
+  ends: Map<string, boolean>; off: ReadonlySet<string | WayInfo> }
 
 // The way home from inside a site or under the ground, or to a light in the dark, where it passes a band the company
 // reckons could end the one who plays (Guarded.dreading). Where a clear way goes round them, that is the way (first).
@@ -70,19 +75,31 @@ export class WayPast {
   }
   // The places on that way, the first first, by no leg the one who asks shuns. lesser: past such bands too, but none
   // beyond the company (Guarded.dreaded).
-  static clear(campaign: CampaignView, here: string, to: (id: string) => boolean, { avoid, risky, lesser, shuns }:
-    { avoid?: ReadonlySet<string>; risky?: boolean; lesser?: boolean;
-      shuns?: (leg: { from: string; to: string; oneWay: boolean }) => boolean } = {}):
+  // Asked of the way it would go by alone, and of the next where that will not do: a band nearer than where it goes to,
+  // on no way there, is none of its business. Every room come to on the way out of a site had been asked who holds it,
+  // 432 fights over sixty presses (OR-13133).
+  static clear(campaign: CampaignView, here: string, to: (id: string) => boolean, over: Clear = {}):
     string[] | undefined {
-    const graph = KnownWays.graph(campaign), by = new Map<string, string[]>([[here, []]]);
+    const off = new Set<string | WayInfo>(), graph = KnownWays.graph(campaign), ends = new Map<string, boolean>();
+    for (;;) {
+      const way = this.nearest({ graph, here, to, ends, off }, over);
+      const held = way?.find(w => over.lesser ? Guarded.dreaded(campaign, w.to) : Guarded.dreading(campaign, w.to));
+      const bad = held?.to ?? way?.find(w => over.shuns?.(w));
+      if (!bad) { return way?.map(w => w.to); }
+      off.add(bad);
+    }
+  }
+  // The way there by the fewest legs, by none of those that will not do (off): places, and single legs.
+  private static nearest({ graph, here, to, ends, off }: Search, { avoid, risky }: Clear): WayInfo[] | undefined {
+    const by = new Map<string, WayInfo[]>([[here, []]]);
     for (const open = [here]; open.length;) {
       const at = open.shift()!, on = by.get(at)!;
-      if (at !== here && to(at)) { return on; }
+      if (!ends.has(at)) { ends.set(at, at !== here && to(at)); }
+      if (ends.get(at)) { return on; }
       for (const w of graph.get(at) ?? []) {
-        if ((risky ? w.status === 'needs' : w.status !== 'open') || by.has(w.to) || (at === here && avoid?.has(w.to))
-          || (lesser ? Guarded.dreaded(campaign, w.to) : Guarded.dreading(campaign, w.to))
-          || shuns?.({ ...w, from: at })) { continue; }
-        by.set(w.to, [...on, w.to]);
+        if ((risky ? w.status === 'needs' : w.status !== 'open') || by.has(w.to) || off.has(w.to) || off.has(w)
+          || (at === here && avoid?.has(w.to))) { continue; }
+        by.set(w.to, [...on, w]);
         open.push(w.to);
       }
     }
