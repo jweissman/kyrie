@@ -4,6 +4,16 @@
 # (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
 Feature: Spells and rites with targets, needs, costs, durations and consequences
 
+  Scenario: Fire resistance spares the divine part of Flame Strike
+    Spec: test/divine-corrections.test.ts
+    In: the broader cleric book
+    Test: keeps the divine share of one Flame Strike through fire resistance
+
+  Scenario: A borrowed domain prayer spends its own slot
+    Spec: test/spell-lists.test.ts
+    In: prayers from shared lists
+    Test: spends the printed domain slot for each borrowed battle spell
+
   Scenario: Each calling defends against spells at its own rate
     Spec: test/arcane-corrections.test.ts
     In: class saves against spells

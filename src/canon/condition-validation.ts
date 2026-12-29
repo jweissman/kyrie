@@ -21,6 +21,7 @@ export class ConditionValidation {
       !c.namedLimit || (Array.isArray(c.stopsSpell) && c.stopsSpell.every(id =>
         Canon.abilities[id]?.spell?.resistance)) ? '' : 'named immunities require resistible spells',
       !c.confined || c.modifiers.noActions && c.modifiers.untargetable ? '' : 'invalid confinement',
+      !c.prevents || c.prevents.every(id => Canon.conditions[id]) ? '' : 'unknown prevented condition',
       c.blocksDescriptor === undefined || Object.values(Canon.abilities).some(a =>
         a.spell?.descriptors?.includes(c.blocksDescriptor!)) ? '' : 'unknown spell descriptor',
       !c.form?.breed || Canon.variations[c.form.breed]?.scores ? '' : 'form needs a breed with scores',

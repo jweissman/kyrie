@@ -12,8 +12,8 @@ combination of saves, targeting and duration. Treat coverage of the Revised 3.5 
 | Creatures | 170 of 445 paired. 136 pass both structure and resolution. 44 of those have a focused identity proof. | 275 unpaired. A hydra’s bite and fast healing pass while severing and regrowing heads remain open. |
 | Opponents | The kept opening and den samples contain 29 paired source records. Three pass resolution on a sampled form. One of those has an identity proof. | Every member passes structure and resolution in 3 of 88 opening groups. The den sample has 17 passes in 541 groups. These are earlier samples. |
 | Summons | 101 source records have a form in a direct spell pool or named choice. 83 pass resolution on a callable form, including 22 with a proof. | Pools overlap sightings. Habitat governs the local draw. Named choices bypass the draw. The flooded hall warden is a separate seeded route. |
-| Spells | 361 of 605 mapped. 261 pass resolution with a focused test, including 260 that also match list level and school. | Augury and Raise Dead pass resolution without an identity grade. Barkskin, Entangle and Hold Animal use local lists. Charm turns the target against its side. Fear uses combat penalties. A proof documents the implemented behavior. |
-| Spellbooks | 284 of 377 wizard titles and 135 of 231 cleric titles are available at source level. | A shared title can count for both books. |
+| Spells | 374 of 605 mapped. 271 pass resolution with a focused test, including 270 that also match list level and school. | Augury and Raise Dead pass resolution without an identity grade. Barkskin, Entangle and Hold Animal use local lists. Charm turns the target against its side. Fear uses combat penalties. A proof documents the implemented behavior. |
+| Spellbooks | 285 of 377 wizard titles and 159 of 231 cleric titles are available at source level. | A shared title can count for both books. |
 | Items | 45 rows cite 33 distinct source references across the item files. | No complete source inventory. A citation alone proves neither acquisition nor use. |
 | Feats and conditions | 35 of 110 feats have mappings. Of 38 conditions, two are faithful and ten adapted. | Feats lack a resolution grade. Twelve conditions diverge and fourteen are absent. |
 
@@ -107,10 +107,10 @@ The five ninth-level entries use the levels in the supplied list. Each has a pla
   named demons. Summons leave at the end of battle.
 
 
-Of 377 wizard titles, 196 have a strict match on the wizard list. A further 88 are available
-with a measured difference, conversion or proof still open. The other 93 are absent at the
+Of 377 wizard titles, 197 have a strict match on the wizard list. A further 88 are available
+with a measured difference, conversion or proof still open. The other 92 are absent at the
 source level. Even at ninth level, with all 24 present, 14 pass the stricter check.
-For clerics, 87 of the 135 available titles meet that check.
+For clerics, 99 of the 159 available titles meet that check.
 
 Run `bun scripts/srd-manifest.ts` for both tables. One title counts once even when several books
 teach it. A passing comparison can include a documented conversion. Check the behavior itself
@@ -119,15 +119,31 @@ damage and fatigue. A sleeping recipient at a distance and the next day's lost r
 
 The manifest lists converted fields and every mapped version still needing a correction, conversion
 review or proof. Its strict count requires a matching school, list level, resolution without conversions
-and a named identity test on the same version. Of 605 titles, 237 meet that bar on a version,
-213 on every mapped version. Of the 260 proved structural and resolution passes, 23 still use
+and a named identity test on the same version. Of 605 titles, 247 meet that bar on a version,
+218 on every mapped version. Of the 270 proved structural and resolution passes, 23 still use
 a conversion. These counts leave material costs and rules outside the ten fields unassessed.
+
+### The two books and their studies (DR-570)
+
+Both books teach every title on their source list already playable in another tradition.
+All eleven ninth-level cleric spells are available. Five pass the strict check.
+The fourteen corresponding domains have 84 of 126 printed lessons available at the
+published rank. Keep the local lead lesson and offer a shared spell among the three.
+Wind Wall costs a second-level slot in Air and a third-level slot on the ordinary cleric
+list. The class comparison still flags the difference. Domain studies guide selection.
+Kyr does not reserve a separate daily domain slot or enforce exclusive domain access.
+
+Flame Strike keeps the divine half through fire resistance. Guidance helps attacks,
+Greater Command orders a fall and Remove Paralysis frees one creature. Poison deals its
+first injury only. Break Enchantment clears selected conditions without a caster check.
+Augury reads immediate dangers along adjacent routes. Its uncertainty and the longer
+consequences of the proposed act remain open.
 
 ### Wizard work remaining (DR-569)
 
 Of the 88 wizard titles under review, 64 have a targeting difference or conversion and 48 a
 duration difference or conversion. The sets overlap. Measure the subjects and clocks of field
-actions from their rules. An empty combat effect list cannot establish either. Among 93 missing
+actions from their rules. An empty combat effect list cannot establish either. Among 92 missing
 titles, the manifest assigns 13 first to objects, eight to shelters, seven to messages and seven
 to triggers. Follow a portable object from acquisition through enchantment and transfer first.
 
@@ -198,8 +214,8 @@ to triggers. Follow a portable object from acquisition through enchantment and t
 * **Test both outcomes of a save.** Shout, Greater Shout and Sunburst retain damage on
   a successful save. Antipathy leaves discomfort on a successful save against flight.
   Entangle still needs reduced movement on success and repeated checks.
-* **Repair the common cases first.** Of 98 mapped failures, 5 differ only on save and
-  difficulty, 16 only on target, 4 only on duration and 25 only on target and duration.
+* **Repair the common cases first.** Of 101 mapped failures, 5 differ only on save and
+  difficulty, 18 only on target, 5 only on duration and 25 only on target and duration.
   Eight of those twenty-five are Symbols. Each battle mark has a trigger and its own clock.
   Area dispelling checks the mark separately from spells on each occupant. Disjunction ends
   the mark outright. A lasting injury can survive either. The next proof is a world inscription
@@ -211,9 +227,9 @@ to triggers. Follow a portable object from acquisition through enchantment and t
   a fascinated creature frees only that creature. Rainbow Pattern still stays in one rank.
   For Scintillating Pattern, time the display independently of each victim’s rolled recovery.
   Freezing unconsciousness, stunning or confusion would extend the wrong effect.
-* **Review the 78 unmapped titles with no flagged dependency.** Read the source text for each.
-  Start with transmutation (26), evocation (17) and enchantment (12). Reject a close name when
-  the effect is wrong. For the rest of the 244, use the manifest's primary tasks. Object custody
+* **Review the 69 unmapped titles with no flagged dependency.** Read the source text for each.
+  Start with transmutation (24), evocation (15) and enchantment (11). Reject a close name when
+  the effect is wrong. For the rest of the 231, use the manifest's primary tasks. Object custody
   and equipment come first, followed by area delivery and summons.
 * **Prove one subschool end to end.** Blink is the Gatekeeper's course. Of eleven source
   teleportations, four pass with proofs. Check Dimension Door's destination, Plane Shift's
@@ -308,8 +324,8 @@ usefulness checks. Three or more files name 234 integrated things, 11 integrated
    recovery after a loss. Keep the old body where the replacement would make a required fight unfair.
    Refresh the encounter sample in CI and compare the exact forms and whole groups. Keep player
    observation of the warning and choice separate from automated success.
-2. **Repair mapped spells before adding more tests alone.** OR-13227. Of 98 titles failing
-   resolution, 94 differ on save, difficulty, target or duration. Of 39 differing on a save
+2. **Repair mapped spells before adding more tests alone.** OR-13227. Of 101 titles failing
+   resolution, 96 differ on save, difficulty, target or duration. Of 39 differing on a save
    or its difficulty, 3 are marked harmless in the source.
 
    Team stands in for willingness. Allies accept the spell and lower resistance for that cast.

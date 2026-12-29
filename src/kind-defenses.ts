@@ -19,7 +19,8 @@ export interface KindTold {
 // A blow as Effects.damage takes it: its amount and kind, what a critical added, and what its weapon carries.
 // triggers: false, its kind sets off none of the conditions it triggers (the SRD's harm: see Effect's).
 export interface Hit {
-  amount: number; type: string; critical?: number; tags?: string[]; triggers?: false; least?: true; leaveOne?: true }
+  amount: number; type: string; critical?: number; tags?: string[]; divineHalf?: true;
+  triggers?: false; least?: true; leaveOne?: true }
 
 // A fighter's kind's typed defenses as a fight meets them (the SRD adaptation briefing, §3): what a blow carries to
 // them, and its kind's regeneration at the end of its turn. Its kind's fractions are summed into its modifiers with
@@ -57,7 +58,8 @@ export class KindDefenses {
   // A harm's blow: its amount and kind, and whether its kind sets off what it triggers (see Effect's triggers).
   static blow(e: Extract<Effect, { kind: 'damage' | 'drain' }> & { leaveOne?: true },
     amount: number, otherwise = 'physical'): Hit {
-    return { amount, type: e.damageType ?? otherwise, triggers: e.triggers, leaveOne: e.leaveOne };
+    return { amount, type: e.damageType ?? otherwise,
+      ...e.kind === 'damage' && e.divineHalf ? { divineHalf: true as const } : {}, triggers: e.triggers, leaveOne: e.leaveOne };
   }
   // A heavy blow met by a guard is turned (HeavyBlow).
   static braced(target: Fighter, amount: number, context: EffectContext): number {
@@ -119,6 +121,15 @@ export class KindDefenses {
   // The same reckoned alone, nothing written on whoever it is aimed at (HarmAhead asks it of a blow not yet struck).
   static through(target: Fighter, hit: Hit & { bonus: number }, spell: boolean,
     evaluate?: (amount: string) => number): Mitigated {
+    // One roll and one save precede the split. Only the fire share meets fire defences.
+    if (hit.divineHalf) {
+      const total = Math.max(0, hit.amount + hit.bonus), divine = Math.floor(total / 2);
+      const base = { amount: divine, type: 'untyped', bonus: 0 };
+      const holy = this.through(target, base, spell, evaluate);
+      const fire = this.through(target, { ...base, amount: total - divine, type: hit.type }, spell, evaluate);
+      return { ...fire, bonus: hit.bonus, amount: holy.amount + fire.amount, reduction: holy.reduction + fire.reduction,
+        ...holy.guarded ? { guarded: [...fire.guarded ?? [], ...holy.guarded] } : {} };
+    }
     // Met as the kind every defense names it by (electric as lightning: KindDefenses.met), struck or only reckoned.
     const type = KindDefenses.met(hit.type);
     return Fighting.mitigate(hit.amount, type, { bonus: hit.bonus, defender: Effects.modifiers(target),

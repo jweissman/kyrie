@@ -159,7 +159,8 @@ export class SpellFidelity {
     const partial = a.effects?.find(e => e.kind === 'kill' && e.survive);
     const e = this.harm(a) ?? (partial?.kind === 'kill' && partial.survive
       ? { kind: 'damage' as const, damageType: 'untyped', amount: partial.survive, target: partial.target } : undefined);
-    const theirs = s.damage ?? s.heal;
+    // Slay Living adds one per caster level to the damage left by a save (SRD, spells S).
+    const theirs = s.name === 'Slay Living' && s.damage ? { ...s.damage, plus: 'level' } : s.damage ?? s.heal;
     const ours = e && 'amount' in e ? this.levels.map(l => this.mean(e, l)).join('/') : '';
     return this.same(ours, theirs ? this.levels.map(l => this.srdMean(theirs, l)).join('/') : '');
   }

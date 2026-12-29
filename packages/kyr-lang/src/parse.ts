@@ -15,7 +15,7 @@ type EffectBody =
   // with: struck with one of its body's own weapons instead (a lizardfolk's bite), at toHit more or less.
   | { kind: 'attack'; target: Target; spillover?: true; with?: string; toHit?: number; unguarded?: true }
   | { kind: 'damage'; amount: Amount; damageType: string; target: Target; survive?: Amount;
-    against?: { kinds: string[]; amount: Amount } }
+    divineHalf?: true; against?: { kinds: string[]; amount: Amount } }
   | { kind: 'heal'; amount: Amount; target: Target }
   // Orsino's resurrect: a fallen ally back with a share of its health (percent) or the amount, and any traits it
   // comes back with (animate dead's undead).

@@ -192,10 +192,12 @@ Module world_canon "What every world holds before any adventure is in it, and wh
   // A sensor charts a place without bringing the company there. Only the eye can go on.
   Relation sensor(member, ability, place).
   Measure sensorUntil(member, ability) private.
-  Query remoteSight(a: ability) means not distinct(a, arcane_eye) or not distinct(a, clairaudience_clairvoyance).
+  Query distantSensor(a: ability) means not distinct(a, clairaudience_clairvoyance)
+    or not distinct(a, clairaudience_clairvoyance_divine).
+  Query remoteSight(a: ability) means not distinct(a, arcane_eye) or distantSensor(a).
   Query sensorPath(g: group, s: place, d: place, a: ability) means connects(?w, s, d)
     and visibleTo(?w, g) and not closed(d) and samePlane(s, d)
-    and (not distinct(a, clairaudience_clairvoyance) or not barredFor(?w, g)).
+    and (distantSensor(a) or not barredFor(?w, g)).
   // Check the route only after finding a caster and a connected destination.
   Query blocksSensor(g: group, s: place, d: place, a: ability) means not sensorPath(g, s, d, a).
   Action look_beyond(actor: group, caster: member, technique: ability, site: place, destination: place) "View {destination} with {technique} ({caster})" {
@@ -225,6 +227,7 @@ Module world_canon "What every world holds before any adventure is in it, and wh
   }
   Relation glimpsedBy(member, group, place) private.
   Query maskedSite(s: place) means placedSpell(s, ?caster, false_vision) or placedSpell(s, ?caster, screen)
+    or placedSpell(s, ?caster, false_vision_divine) or placedSpell(s, ?caster, screen_divine)
     or placedSpell(s, ?caster, mages_private_sanctum).
   Rule sensor_sighting heard at ?here when sensor(?m, ?a, ?s) and memberOf(?m, ?c) and at(?c, ?here)
     and at(?g, ?s) and distinct(?c, ?g) and not maskedSite(?s) and not glimpsedBy(?m, ?g, ?s)
@@ -234,14 +237,15 @@ Module world_canon "What every world holds before any adventure is in it, and wh
   Rule sensor_lost when glimpsedBy(?m, ?g, ?s) and (not sensor(?m, ?a, ?s) or not at(?g, ?s) or maskedSite(?s)) {
     Retract glimpsedBy(?m, ?g, ?s).
   }
-  Action mask_site(actor: group, caster: member, site: place) "Hide everyone at {site} with False Vision ({caster})" {
+  Query falseImage(a: ability) means not distinct(a, false_vision) or not distinct(a, false_vision_divine).
+  Action mask_site(actor: group, caster: member, site: place, technique: ability) "Hide everyone at {site} with False Vision ({caster})" {
     Time 1 minute.
     Requires able(actor) and memberOf(caster, actor) and at(actor, site) and awake(caster)
-      and canCast(caster, false_vision) and not maskedSite(site).
-    Resolve petition(false_vision, caster).
+      and falseImage(technique) and canCast(caster, technique) and not maskedSite(site).
+    Resolve petition(technique, caster).
     On success {
-      Assert placedSpell(site, caster, false_vision).
-      Set spellUntil(site, caster, false_vision) to watch(clock) + levelOf(caster) * 6.
+      Assert placedSpell(site, caster, technique).
+      Set spellUntil(site, caster, technique) to watch(clock) + levelOf(caster) * 6.
     }
     Result "A watcher now sees an empty place.".
   }
@@ -271,6 +275,35 @@ Module world_canon "What every world holds before any adventure is in it, and wh
   Rule watcher_ends when watchingSensors(?m) and watch(clock) >= watchSensorsUntil(?m) {
     Retract watchingSensors(?m). Set watchSensorsUntil(?m) to 0.
   }
+  Relation askedOmen(group, passage, place) private.
+  Relation illOmen(group, passage, place).
+  Relation quietOmen(group, passage, place).
+  Measure omenUntil(group, passage, place) private.
+  Query perilAhead(c: group, w: passage, d: place) means barredFor(w, c) or closed(d)
+    or (at(?g, d) and hostile(?g, c) and able(?g)).
+  Action seek_omen(actor: group, caster: member, site: place, way: passage, destination: place) "Read an omen for {way} ({caster})" {
+    Time 1 minute.
+    Requires able(actor) and at(actor, site) and memberOf(caster, actor) and awake(caster)
+      and canCast(caster, augury_divine) and connects(way, site, destination) and visibleTo(way, actor)
+      and not askedOmen(actor, way, destination).
+    Resolve petition(augury_divine, caster).
+    On success {
+      Assert askedOmen(actor, way, destination). Set omenUntil(actor, way, destination) to watch(clock) + 3.
+    }
+    Result "{caster} casts the bones.".
+  }
+  Rule bones_warn heard at ?s when askedOmen(?c, ?w, ?d) and at(?c, ?s) and perilAhead(?c, ?w, ?d)
+    and not illOmen(?c, ?w, ?d) and not quietOmen(?c, ?w, ?d) says "Woe on {?w}. The bones lie crossed." {
+    Assert illOmen(?c, ?w, ?d).
+  }
+  Rule bones_quiet heard at ?s when askedOmen(?c, ?w, ?d) and at(?c, ?s) and not perilAhead(?c, ?w, ?d)
+    and not illOmen(?c, ?w, ?d) and not quietOmen(?c, ?w, ?d) says "The bones show no danger on {?w}." {
+    Assert quietOmen(?c, ?w, ?d).
+  }
+  Rule omen_fades when askedOmen(?c, ?w, ?d) and watch(clock) >= omenUntil(?c, ?w, ?d) {
+    Retract askedOmen(?c, ?w, ?d). Retract illOmen(?c, ?w, ?d). Retract quietOmen(?c, ?w, ?d).
+    Set omenUntil(?c, ?w, ?d) to 0.
+  }
   Query eyeSpell(a: ability) means not distinct(a, prying_eyes) or not distinct(a, greater_prying_eyes).
   Query eyeRoute(c: group, s: place, w: passage, d: place, a: ability) means connects(w, s, d)
     and not barredFor(w, c) and not closed(d) and not chart(c, d)
@@ -291,7 +324,8 @@ Module world_canon "What every world holds before any adventure is in it, and wh
     and eyeRoute(?c, ?s, ?w, ?d, ?a) says "A returning eye shows you {?d}." {
     Assert charted(?c, ?d).
   }
-  Query privacySpell(a: ability) means not distinct(a, screen) or not distinct(a, mages_private_sanctum).
+  Query privacySpell(a: ability) means not distinct(a, screen) or not distinct(a, screen_divine)
+    or not distinct(a, mages_private_sanctum).
   Query screened(g: group) means at(g, ?p) and maskedSite(?p).
   Action hide_from_scrying(actor: group, caster: member, technique: ability, site: place) "Shield {site} with {technique} ({caster})" {
     Time 10 minutes.
@@ -305,13 +339,14 @@ Module world_canon "What every world holds before any adventure is in it, and wh
     }
     Result "The air over {site} shimmers like glass.".
   }
-  Action scry_briefly(actor: group, caster: member, person: group) "Scry on {person} ({caster})" {
+  Query briefSight(a: ability) means not distinct(a, scrying) or not distinct(a, scrying_divine).
+  Action scry_briefly(actor: group, caster: member, person: group, technique: ability) "Scry on {person} ({caster})" {
     Time 1 hour.
     Description "Watch a willing friend for one watch after the ritual.".
-    Requires able(actor) and memberOf(caster, actor) and awake(caster) and canCast(caster, scrying)
+    Requires able(actor) and memberOf(caster, actor) and awake(caster) and canCast(caster, technique) and briefSight(technique)
       and consentsToView(person, actor) and distinct(actor, person) and not screened(person)
       and at(person, ?p) and not together(actor, person) and not scrying(actor, person).
-    Resolve petition(scrying, caster).
+    Resolve petition(technique, caster).
     On success {
       Assert scrying(actor, person). Set scryUntil(actor, person) to watch(clock) + 7.
     }
@@ -387,14 +422,15 @@ Module world_canon "What every world holds before any adventure is in it, and wh
     Result "The last of the company steps through. The gate shuts behind you.".
   }
   Relation silverCord(group, place) exclusive.
-  Action project_astral(actor: group, caster: member, site: place, arrival: place) "Project to {arrival} on a silver cord ({caster})" {
+  Query projects(a: ability) means not distinct(a, astral_projection) or not distinct(a, astral_projection_divine).
+  Action project_astral(actor: group, caster: member, site: place, arrival: place, technique: ability) "Project to {arrival} on a silver cord ({caster})" {
     Time 30 minutes.
     Description "Visit another plane with one companion per two levels. Return along the cord without a second spell.".
-    Requires able(actor) and memberOf(caster, actor) and awake(caster) and canCast(caster, astral_projection)
+    Requires able(actor) and memberOf(caster, actor) and awake(caster) and canCast(caster, technique) and projects(technique)
       and gateArrival(actor, site, arrival) and not silverCord(actor, ?origin)
       and levelOf(caster) + 2 >= count(memberOf(?passenger, actor)) * 2
       and not lockedAgainstTravel(site) and not lockedAgainstTravel(arrival).
-    Resolve invoke(astral_projection, caster, arrival).
+    Resolve invoke(technique, caster, arrival).
     On success { Assert silverCord(actor, site). }
     Result "A silver cord stretches back to {site}.".
   }
@@ -406,13 +442,14 @@ Module world_canon "What every world holds before any adventure is in it, and wh
     Result "The cord draws you back to {arrival} and vanishes.".
   }
   Relation returnToken(member, place) exclusive.
-  Action bind_refuge(actor: group, caster: member, site: place) "Bind a Refuge token to {site} ({caster})" {
+  Query bindsRefuge(a: ability) means not distinct(a, refuge_token) or not distinct(a, refuge_token_divine).
+  Action bind_refuge(actor: group, caster: member, site: place, technique: ability) "Bind a Refuge token to {site} ({caster})" {
     Time 1 minute.
     Description "Store one return journey for the company, replacing any earlier token.".
     Requires able(actor) and at(actor, site) and memberOf(caster, actor) and awake(caster)
-      and canCast(caster, refuge_token) and settled(site) and not closed(site) and not lockedAgainstTravel(site)
+      and canCast(caster, technique) and bindsRefuge(technique) and settled(site) and not closed(site) and not lockedAgainstTravel(site)
       and not returnToken(caster, site).
-    Resolve petition(refuge_token, caster).
+    Resolve petition(technique, caster).
     On success { Assert returnToken(caster, site). }
     Result "{caster} binds a token to {site}.".
   }
@@ -457,6 +494,15 @@ Module world_canon "What every world holds before any adventure is in it, and wh
       and canCast(caster, teleport) and canCarryCompany(actor, caster, site) and knownArrival(actor, site, arrival)
       and been(actor, arrival) and not lockedAgainstTravel(site) and not lockedAgainstTravel(arrival).
     Resolve invoke(teleport, caster, arrival).
+    Result "You reach {arrival}.".
+  }
+  Action teleport_travel(actor: group, caster: member, arrival: place, site: place) "Pray for Teleport to {arrival} ({caster})" {
+    Time 1 minute.
+    Description "Return to a visited square. One companion per three levels.".
+    Requires able(actor) and memberOf(caster, actor) and awake(caster)
+      and canCast(caster, teleport_travel) and canCarryCompany(actor, caster, site) and knownArrival(actor, site, arrival)
+      and been(actor, arrival) and not lockedAgainstTravel(site) and not lockedAgainstTravel(arrival).
+    Resolve invoke(teleport_travel, caster, arrival).
     Result "You reach {arrival}.".
   }
   Action shadow_walk(actor: group, caster: member, arrival: place, site: place) "Walk the shadows to {arrival} ({caster})" {
