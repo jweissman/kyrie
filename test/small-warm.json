@@ -461,7 +461,7 @@
     "test/small/exchange-act.test.ts": 64,
     "test/small/expedition-answers.test.ts": 146,
     "test/small/expedition-care.test.ts": 308,
-    "test/small/expedition-hands.test.ts": 518,
+    "test/small/expedition-hands.test.ts": 443,
     "test/small/experience.test.ts": 40,
     "test/small/fact-unwritten.test.ts": 11,
     "test/small/failed-led-round.test.ts": 241,

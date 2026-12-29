@@ -3165,6 +3165,6 @@
     "test/keeper-topics.test.ts": 4700,
     "test/deep-makers.test.ts": 1704,
     "test/village-sees.test.ts": 6424,
-    "test/expedition-below.test.ts": 2100
+    "test/expedition-below.test.ts": 2500
   }
 }

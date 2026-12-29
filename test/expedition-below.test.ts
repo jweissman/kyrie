@@ -1,10 +1,11 @@
 import { describe, expect, it } from 'bun:test';
 import { QuantityCaution } from '../scripts/quantity/caution';
 import { QuantityCrypt, type Clearer } from '../scripts/quantity/crypt';
+import { QuantityStaging, type Stager } from '../scripts/quantity/staging';
 import { Tiny } from './support/tiny';
 
 // What the careful player of the five expeditions (scripts/quantity) does under the ground, as a player who reads the
-// page would: where it goes first, and what it sees by.
+// page would: what it buys to go down with, where it goes first, and what it sees by.
 const party = [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }];
 const church = `Module region "The church" {
   Place s1_shrine "the church" is room. Company party "You" of 1 at s1_shrine.
@@ -21,7 +22,28 @@ const adit = `Module region "The adit" {
     Says "'Here.'". On discuss { Give lantern to actor. Give lamp_oil to actor. }
   }
 }`;
+const shop = `Module region "The house" {
+  Place s1_taproom "the taproom" is room. Company party "You" of 1 at s1_taproom. Measure s1_deepest(group).
+  Person s1_traveller "Laban" at s1_taproom { Role "a traveller". Peaceable. }
+  Person s1_merchant "Bram" at s1_taproom { Role "a trader". Peaceable. Sells bandages for 1 coin from 8. }
+  Initially Set hire(s1_traveller) to 6. Initially Assert willing(s1_traveller, party).
+}`;
 describe('the careful player under the ground', () => {
+  // It bought the shelf bare of bandages, as of torches, where a hand taken on was the one to carry them.
+  it('has bandages bought for two hurts, in whosever pack they are put, and no more (OR-12264)', async () => {
+    const t = await Tiny.start(shop, { horizon: ['services', 'people'], party });
+    t.journey.coin(106);
+    await t.perform('recruit(region__s1_traveller)');
+    // As where whoever leads is laden: whatever is bought is put in the traveller's pack.
+    const theirs = 'region__member_s1_traveller_person';
+    const player: Stager = { walk: () => Promise.resolve(),
+      act: async (_, id) => { await t.perform(id!); return true; },
+      ids: () => t.journey.choices().map(c => c.command.replace(/^(buy_item\([^,]+),.*/, `$1,${theirs})`)) };
+    await QuantityStaging.buy(t.session, player);
+    const w = t.campaign.world;
+    expect(w.related('ownedItem').filter(x => w.one('itemKind', x.args[0]!) === 'bandages').map(x => x.args[1]))
+      .toEqual([theirs, theirs]);
+  });
   it('goes first into the crypt that the company was told of and has never seen, for what lies there (OR-12263)', async () => {
     const t = await Tiny.start(church, { horizon: ['services', 'people'], party });
     const ids = () => t.journey.choices().map(c => c.command), here = () => t.campaign.world.one('at', 'party')!;

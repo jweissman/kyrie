@@ -4,8 +4,8 @@ import { QuantityStaging, type Stager } from '../../scripts/quantity/staging';
 import { Tiny } from '../support/tiny';
 
 // What the careful player of the five expeditions (scripts/quantity) makes ready for a second trip, as a player who
-// reads the page would: whom it takes on, and what it buys. Its house and its shop are one room here. Where it goes
-// first, and what it sees by there, are test/expedition-below.
+// reads the page would: whom it takes on. Its house is one room here. What it buys, where it goes first and what it
+// sees by there are test/expedition-below.
 const wenna = { name: 'Wenna', raceId: 'human', classId: 'warrior' };
 const village = `Module region "The house" {
   Place s1_taproom "the taproom" is room. Place s1_green "the green" is room outdoors. Company party "You" of 1 at s1_taproom.
@@ -15,7 +15,6 @@ const village = `Module region "The house" {
   Person s1_away "Lambert" at s1_green { Role "a traveller". Peaceable. }
   Person s1_guard "Juliana" at s1_taproom { Role "a guard". Ancestry human. Calling warrior. Level 3. Peaceable. }
   Person s1_boy "Rolf" at s1_taproom { Role "a boy". Ancestry human. Calling mage. Level 1. Peaceable. }
-  Person s1_merchant "Bram" at s1_taproom { Role "a trader". Peaceable. Sells bandages for 1 coin from 8. }
   Initially Set hire(s1_veteran) to 300. Initially Set hire(s1_traveller) to 6. Initially Set hire(s1_away) to 1.
   Initially Assert willing(s1_veteran, party). Initially Assert willing(s1_away, party).
   Initially Assert willing(s1_guard, party). Initially Assert willing(s1_boy, party).
@@ -96,18 +95,8 @@ describe('a hand for hire, taken by the careful player', () => {
     // The Company's old hand is not one of them, whatever the purse: she is saved for (enlist, in staging.ts).
     expect(await r.after(400, [1, 'nothing on'])).toEqual({ gold: 394, with: ['traveller'] });
   });
-  // Two things more that a player who reads the page would not do, and the careful one did (29 December): it bought the
-  // shelf bare of torches or bandages where a hand taken on was the one to carry them; and it stood before the old hand
-  // with her price in its purse and three cheap hands beside it, and went down without her.
-  it('has bandages bought for two hurts, in whosever pack they are put, and no more (OR-12264)', async () => {
-    // As where whoever leads is laden: whatever is bought is put in the traveller's pack.
-    const theirs = 'region__member_s1_traveller_person';
-    const ids = () => r.player.ids(r.t.session).map(id => id.replace(/^(buy_item\([^,]+),.*/, `$1,${theirs})`));
-    r.t.journey.coin(100);
-    await QuantityStaging.buy(r.t.session, { ...r.player, ids });
-    expect(r.world.related('ownedItem').filter(x => r.world.one('itemKind', x.args[0]!) === 'bandages').map(x => x.args[1]))
-      .toEqual([theirs, theirs]);
-  });
+  // One thing more that a player who reads the page would not do, and the careful one did (29 December): it stood
+  // before the old hand with her price in its purse and three cheap hands beside it, and went down without her.
   it('is asked to stay, the least able of them, for the old hand to come once there is her price (OR-12262)', async () => {
     for (const hand of ['guard', 'boy']) { await r.t.perform(`recruit(region__s1_${hand})`); }
     const enlisted = async (purse: number) => {
