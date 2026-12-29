@@ -49,6 +49,10 @@ export class Keepers {
     return who && w.relates('sentBack')
       ? this.bands(campaign, place).filter(g => w.test(ModuleWriter.call('sentBack', who, g))) : [];
   }
+  // Whether any band has, anywhere: none has, most often.
+  static turned({ world: w }: Pick<CampaignView, 'world'>): boolean {
+    return w.relates('sentBack') && w.related('sentBack').length > 0;
+  }
   private static peaceable(w: At['world'], who: Call['args']): boolean {
     return w.relates('peaceable') && w.test(ModuleWriter.call('peaceable', ...who));
   }
