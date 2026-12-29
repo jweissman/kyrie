@@ -1410,3 +1410,30 @@ Feature: Aims and the gold thread
       deep's own time, or cast again without a press while the caster has it ready
     Status: open (28 Dec): seen on s0's thief and in test/small/light-lit-from-the-last
     When: M22-beta, Game
+
+  @OR-13338 @P2 @defect
+  Scenario: A spell of light is one row, whoever of the company it may be cast on
+    Wanted: A caster's light is offered once in the dark, where a page had held a row for each of the company.
+    Spec: test/small/light-lit-from-the-last.test.ts
+    In: a light in its last minutes
+    Test: is one row by a spell, whoever of the company it may be cast on
+    Status: closed (28 December, village-4): a light spell is offered once in the dark by each caster, on the first of the company it may be cast on.
+    When: A company of two or more stands in the dark with a caster.
+
+  @OR-13339 @P2 @defect
+  Scenario: A wait until dark is one press in a village whose folk come and go
+    Wanted: Waiting until dark is one press on the green, where each neighbour come in from the fields had broken it off: three presses for one evening.
+    Spec: test/small/village-hours.test.ts
+    In: the hours those for hire keep
+    Test: are told of as a wait goes on, and break off none but one kept watch in
+    Status: closed (28 December, village-4): a wait until dark on the green goes on as neighbours come in from the fields and go, each told of; only watching is broken off.
+    When: A company waits out of doors where people keep their hours.
+
+  @OR-13380 @P2 @defect
+  Scenario: The ways on never take the place of a move in a game being played
+    Wanted: With a hand of cards or a riddle before the company, each of its moves is on the first page, where More ways… had put the fourth move on the next.
+    Spec: test/small/place-rows-gathered.test.ts
+    In: the ways of a place of more rows than two pages hold
+    Test: give the four to the moves of what the company is engaged in, every one of them
+    Status: closed (28 December, village-4): the moves of cards or a riddle hold the first page while the company is engaged, and the ways are not gathered into it.
+    When: A company sits down to cards at a place of many ways.

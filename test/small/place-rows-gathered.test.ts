@@ -88,6 +88,22 @@ describe('the ways of a place of more rows than two pages hold', () => {
     const shown = pages.rows.flat().filter(l => l.startsWith('To '));
     expect([...shown, ...behind].sort()).toEqual(lanes.slice(0, 7).map(l => `To ${l}`).sort());
   });
+  // (Under a riddle chalked on a shed door, the third answer to it had been a page off.)
+  it('give the four to the moves of what the company is engaged in, every one of them', async () => {
+    const hand = `Thing cards "a hand of cards" at green { State dealt "Four cards, face down.". }
+      Action sit(actor: group) "Sit down to the cards" {
+        Requires able(actor) and at(actor, green) and not engaged_in(actor, cards). Time 1 minute.
+        On success { Assert engaged_in(actor, cards). } Result "Four cards are dealt you.". }
+      ${['Lead the knave', 'Lead the ten', 'Pass', 'Lay your cards down'].map((label, i) => `
+      Action cards_${i}(actor: group, site: place) "${label}" {
+        Requires able(actor) and at(actor, site) and engaged_in(actor, cards). Time 1 minute.
+        On success { Retract engaged_in(actor, cards). } Result "It is done.". }`).join('')}
+      Company party`;
+    const t = await Tiny.start(green(4, 0).replace('Company party', hand), { horizon: ['probing', 'inhabitants'] });
+    await t.play('Sit down to the cards');
+    expect(new Pages(t).all[0]!.rows.map(r => /cards_\d/.exec(r.command!)?.[0]).toSorted())
+      .toEqual([0, 1, 2, 3].map(i => `cards_${i}`));
+  });
   it('stay rows of their own where two pages hold them, and where gathering them would not make it two', async () => {
     for (const [ways, things] of [[4, 0], [2, 6]] as const) {
       const pages = new Pages(await start(green(ways, things)));

@@ -1234,3 +1234,12 @@ Feature: Narration
     Test: says how many in words
     Status: closed (28 December, village-4): the count keeps a name of several as it is: four bandages, two pairs of boots.
     When: Four bandages are carried in one pack.
+
+  @OR-13337 @P2 @defect
+  Scenario: A talk that waits on an answer keeps to four rows
+    Wanted: A question asked with more still to be said, and other things to ask besides, is four rows at most: a healer who wanted the name of a plant had made five.
+    Spec: test/small/talk-answers-turned.test.ts
+    In: a question with more answers than a page has rows
+    Test: is the whole page where its answers and the rest of what was said fill it, till one is given
+    Status: closed (28 December, village-4): the page holds asking them to go on, the answers and the leave, and what else can be asked comes once the answer is given.
+    When: A speaker asks a question before they have said all they had to.
