@@ -1,3 +1,4 @@
+import { Strangers } from './strangers';
 import { Words } from './words';
 
 // What a question led with is called on its row: a short title, whole within the row at a phone's width, its full
@@ -46,9 +47,14 @@ export class QuestionTitle {
   private static parts(who: string): string[] { return who.split(' ').filter(w => /^[A-Z]/.test(w)); }
   // Whom a talk is to, as its row names them.
   private static whom(talk: string): string | undefined { return /^Talk to (.+)$/.exec(talk)?.[1]; }
+  // Whoever is only heard in the dark is asked by no name: "Someone: Orabel about your sister" had told it (OR-13472).
+  private static readonly name = /\b([Aa]sk) (?:[A-Z][\w'’-]* )+/;
   // full: the words the row would have; talk: the talk it is led within ("Talk to Eogan"); question: what is asked
   // ("Ask Eogan what is out in the country round", or "Ask what…" as it stands under the talk).
   static of(full: string, talk: string | undefined, question: string): string {
+    if (Strangers.nameless(talk && this.whom(talk)) && this.name.test(question)) {
+      return this.of(full.replace(this.name, '$1 '), talk, question.replace(this.name, '$1 '));
+    }
     const nobody = this.unnamed(full, question);
     // Anything else said to somebody, too long for a row after their talk, is said within it, as a question that will
     // not go into the room is: "Talk to Absalom Gosse — tell Gosse you will take service with his company for the

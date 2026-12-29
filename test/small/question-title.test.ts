@@ -38,6 +38,11 @@ describe('a question led with', () => {
         'Marina: whether she would come along'],
       ['Ask whether she would come along', 'Talk to Alison Holt', 'Ask whether she would come along',
         'Talk to Alison Holt'],
+      // Heard in the dark and not known: by no name (OR-13472: "Someone: Orabel about your sister").
+      ['Talk to someone — ask Orabel Vane about your sister', 'Talk to someone', 'Ask Orabel Vane about your sister',
+        'Talk to someone — ask about your sister'],
+      ['Talk to someone — ask Orabel whether she would come along', 'Talk to someone',
+        'Ask Orabel whether she would come along', 'Someone: whether she would come along'],
       // Short enough already: as it was. Anything else said to somebody that is too long is within the talk with them.
       ['Ask Wat about Father', 'Talk to Wat', 'Ask Wat about Father', 'Ask Wat about Father'],
       ['Talk to the factor — sell the crown', 'Talk to the factor', 'Sell the crown',
