@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test';
-import { Tiny } from '../support/tiny';
-import { HonestPlayer } from '../support/honest-player';
-import { RunnerFidelity } from '../../src/cli/runner-fidelity';
-import type { CreatureStore } from '../../src/creature-store';
-import { RowDepth } from '../../src/frame/row-depth';
+import { Tiny } from './support/tiny';
+import { HonestPlayer } from './support/honest-player';
+import { RunnerFidelity } from '../src/cli/runner-fidelity';
+import type { CreatureStore } from '../src/creature-store';
+import { RowDepth } from '../src/frame/row-depth';
 
 // A company home with a find worth coin is led to whoever in the town would buy it (OR-12210): a row beside the others,
 // said by what the thing is and what it would bring, in a deal's green, and gold only where the aim followed is short
