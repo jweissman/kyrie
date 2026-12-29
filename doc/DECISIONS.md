@@ -4254,6 +4254,12 @@ taken back:
 Source: asks/2026-12-29-conservation-of-detail.md. Adds to: DR-282, DR-580. Capability: II-world/adventures.feature.
 Rows: OR-13621, OR-13622, OR-13623.
 
+### DR-524 · Close shared SRD gaps across spellbooks · 2026-12-28 · active
+
+Take on a sustained tranche of SRD alignment. Measure distinct titles and prove the shared
+rules in play. Begin with recipients, resistance and duration across both spellbooks.
+Source: asks/2026-12-28-srd-tranche.md. Row: OR-13227.
+
 ### DR-610 · The title's company is drawn by a kind, hue among them, and a company is composed by its figures wherever it stands · 2026-12-29 · active
 
 The owner: "why not have a character spread organized by atlas colors, or just in hue order?", "the transparency looks a

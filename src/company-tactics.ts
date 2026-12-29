@@ -13,7 +13,8 @@ export class CompanyTactics {
     return { tactics, clock: new ReadyClock(f => tactics.role(f)) };
   }
   private static mends(a: ArenaAbility): boolean {
-    return a.effects.some(e => e.kind === 'heal' && (e.target === 'ally' || e.target === 'allies'));
+    return a.effects.some(e => e.kind === 'heal' && (e.target === 'ally' || e.target === 'allies'
+      || e.target === 'creature' && a.spell?.willingAllies));
   }
   role(f: Fighter): CombatRole {
     const known = this.kit.listed(`${f.id}:role`, f.abilities.filter(id => !f.stock?.[id]));

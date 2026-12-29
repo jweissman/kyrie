@@ -7,7 +7,7 @@ import { Creation } from '../src/rules/creation';
 import type { Fighter } from '../src/model';
 
 // Protection from Evil, the SRD's (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28),
-// case 32): the caster or one ally
+// case 32): one creature, with a Will save for foes,
 // warded for a minute a level (ten rounds a casting level, case 46): two harder to hit by a deflection added to worn
 // armour, +2 to every save, proof
 // against charm; where Orsino's was three rounds of proof against charm and fear, half of necrotic harm and +2 to
@@ -49,7 +49,7 @@ describe('Protection from Evil, by the SRD\'s numbers', () => {
         b.step(b.legalCommands().find(command => command.ability === 'wait') ?? b.chosen());
       }
       expect(b.legalCommands().filter(command => command.ability === id).map(command => command.target).sort())
-        .toEqual(['ally', 'caster']);
+        .toEqual(['ally', 'caster', 'foe']);
       const before = ac(b, 'ally'), saves = Effects.saveModifier(one(b, 'ally'), 'will');
       b.step({ actor: 'caster', ability: id, target: 'ally' });
       expect(ac(b, 'ally')).toBe(before - 2);
@@ -59,13 +59,13 @@ describe('Protection from Evil, by the SRD\'s numbers', () => {
       expect(one(b, 'caster').slots).toEqual([0]);
     }
   });
-  it('is offered on the caster or a companion, never a foe, and is a first-level abjuration of Law', () => {
+  it('is offered on any creature, and is a first-level abjuration of Law', () => {
     const b = battle(), ward = Content.abilities.find(a => a.id === 'protection_from_evil')!;
     expect(b.legalCommands().filter(x => x.ability === 'protection_from_evil').map(x => x.target).sort())
-      .toEqual(['cleric', 'warrior']);
+      .toEqual(['cleric', 'g1', 'warrior']);
     expect([ward.spell, ward.effects.map(e => [e.kind, e.target])]).toEqual([
       { subschool: 'warding', tradition: 'divine', level: 1, domain: 'law', school: 'abjuration',
-        descriptors: ['good'] }, [['apply', 'ally']]]);
+        willingAllies: true, descriptors: ['good'] }, [['apply', 'creature']]]);
   });
   it('wards the companion a minute a level (thirty rounds at the third): two harder to hit, +2 to every save, proof against charm, not fear', () => {
     const b = battle(), before = ac(b, 'warrior');

@@ -12,7 +12,7 @@ export class PerkTriggers {
   static after(ability: ArenaAbility, actor: Fighter | undefined, alive: readonly Fighter[], context: EffectContext) {
     if (!actor) { return; }
     const at = { ...actor.environment ? { environment: actor.environment } : {} };
-    if (ability.resist) {
+    if (ability.resist && !ability.spell?.willingAllies) {
       const enemies = context.fighters.filter(f => f.team !== actor.team);
       for (const extra of Perks.triggers(actor.traits, 'onOffensiveCasting', at)) {
         for (const target of enemies.filter(f => alive.includes(f) && f.hp > 0)) {

@@ -21,7 +21,7 @@ const provedEnhancementsAndRestoration = [
   'bulls_strength', 'cats_grace', 'cats_grace_mass', 'eagles_splendor',
   'foxs_cunning', 'foxs_cunning_mass', 'owls_wisdom', 'cure_light_mass',
   'cure_moderate_mass', 'cure_serious_mass', 'cure_critical_mass', 'dispel_magic',
-  'divine_power', 'resurrect',
+  'divine_power', 'resurrect', 'restoration', 'major_restoration', 'minor_restoration', 'stoneskin_arcane', 'true_sight',
 ];
 const venomousBreeds = [
   'centipede/tiny_centipede', 'centipede/small_centipede', 'centipede/large_centipede',
@@ -101,7 +101,7 @@ describe('the SRD fidelity census', () => {
     expect(records.find(r => r.id === 'barkskin')).toMatchObject({ grade: 'E3', differences: ['level'] });
     expect(records.find(r => r.id === 'bears-endurance')).toMatchObject({ grade: 'E3', differences: [] });
     expect(records.find(r => r.id === 'bears-endurance-mass')).toMatchObject({
-      grade: 'E1', differences: expect.arrayContaining(['save', 'dc']) });
+      grade: 'E3', differences: [] });
     expect(records.find(r => r.id === 'dispel-magic'))
       .toMatchObject({ grade: 'E3', mapped: 'dispel_magic', missing: [] });
     expect(records.find(r => r.id === 'protection-from-evil'))
@@ -431,7 +431,7 @@ describe('SRD durations and resolution grades', () => {
       'energy_drain_spell', 'energy_drain_divine', 'destruction', 'greater_dispel_magic',
       'freezing_sphere', 'nightmare_arcane', 'bears_endurance', 'bears_endurance_arcane', 'bears_endurance_mass_arcane', 'iron_body',
       'irresistible_dance', 'freedom', 'waves_of_fatigue', 'waves_of_exhaustion',
-      'regenerate',
+      'regenerate', 'death_ward', 'heroism', 'greater_heroism', 'protection_from_fire', 'resistance',
       'earthquake', 'earthquake_divine', 'sunburst_arcane', 'fire_shield', 'interposing_hand', 'crushing_hand',
       'shatter', 'conjure_light', 'create_darkness_arcane',
       'blink', 'bulls_strength_arcane', 'circle_of_death',

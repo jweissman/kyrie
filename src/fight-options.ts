@@ -90,6 +90,7 @@ export class FightOptions {
   // The effects that say whom an ability can be aimed at. In a burst the first harm may reach more creatures than what
   // rides on it: it is aimed at a place, and who stands there is asked below (HitDicePool.aims).
   private static aiming(ability: ArenaAbility): ArenaAbility['effects'] {
+    if (ability.spell?.centered) { return []; }
     return Positions.area(ability) && ability.effects.every(e => Positions.spread(e)) ? [] : ability.effects;
   }
   // Where an ability can be aimed, of those its effects reach (Targeting.aimed). An area is aimed at a place a foe

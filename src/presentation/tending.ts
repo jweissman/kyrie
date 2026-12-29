@@ -98,7 +98,8 @@ export class Tending {
   // lasts beyond a fight (as FieldUse.safe has it) and makes its bearer harder to hit.
   static ward(id: string): string | undefined {
     const ability = Content.abilities.find(a => a.id === id);
-    return ability?.effects.length && ability.effects.every(e => e.kind === 'apply' && e.target === 'ally' && !e.save
+    return ability?.effects.length && ability.effects.every(e => e.kind === 'apply' && !e.save
+      && (e.target === 'ally' || e.target === 'creature' && ability.spell?.willingAllies)
       && this.turns(e.status)) ? ability.name : undefined;
   }
   // The conditions a lasting ward lays.

@@ -84,8 +84,9 @@ export class SpellLines {
       return ['A Will save dispels the vision. Only a failed save calls for Fortitude.'];
     }
     const save = spell.effects.find(e => e.save)?.save ?? spell.resist;
+    const willing = spell.spell?.willingAllies ? ' Allies accept the spell freely.' : '';
     return [...laid.map(id => MechanicsText.condition(id, this.actor)).filter((c): c is string => !!c),
-      ...save ? [`${this.upper(MechanicsText.save(save, this.actor))}.`] : []];
+      ...save ? [`${this.upper(MechanicsText.save(save, this.actor))}.${willing}`] : []];
   }
   // "1d4 fire to one foe", "1d2 necrotic, psychic and cold to one foe", "drains 1d6 life from one foe"; and what more
   // falls on some ("3d4 more if undead").

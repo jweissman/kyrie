@@ -1478,6 +1478,16 @@
   "ice_storm": "test/spell-studies.test.ts",
   "maze": "test/spell-studies.test.ts",
   "slow": "test/spell-groups.test.ts",
+  "death_ward": "test/spell-groups.test.ts",
+  "heroism": "test/spell-groups.test.ts",
+  "greater_heroism": "test/spell-groups.test.ts",
+  "protection_from_fire": "test/spell-groups.test.ts",
+  "resistance": "test/spell-groups.test.ts",
+  "restoration": "test/spell-groups.test.ts",
+  "major_restoration": "test/spell-groups.test.ts",
+  "minor_restoration": "test/spell-groups.test.ts",
+  "stoneskin_arcane": "test/spell-groups.test.ts",
+  "true_sight": "test/spell-groups.test.ts",
   "control_undead": "test/spell-groups.test.ts",
   "mass_charm": "test/spell-groups.test.ts",
   "confusion": "test/arcane-corrections.test.ts",
@@ -1637,46 +1647,6 @@
   "bless": {
    "target": "the whole company, the caster among them: Kyr's field has no distances (srd-proving-cases.md, case 17)"
   },
-  "bulls_strength": {
-   "save": "harmless: the SRD's Will save is made only by one unwilling to accept the spell; Kyr offers it to an ally",
-   "dc": "harmless: none is made by a willing ally"
-  },
-  "bulls_strength_mass": {
-   "save": "harmless: the SRD's Will save is made only by one unwilling to accept the spell; Kyr offers it to allies",
-   "dc": "harmless: none is made by willing allies"
-  },
-  "cats_grace": {
-   "save": "harmless: the SRD's Will save is made only by one unwilling to accept the spell; Kyr offers it to an ally",
-   "dc": "harmless: none is made by a willing ally"
-  },
-  "cats_grace_mass": {
-   "save": "harmless: the SRD's Will save is made only by one unwilling to accept the spell; Kyr offers it to allies",
-   "dc": "harmless: none is made by willing allies"
-  },
-  "eagles_splendor": {
-   "save": "harmless: the SRD's Will save is made only by one unwilling to accept the spell; Kyr offers it to an ally",
-   "dc": "harmless: none is made by a willing ally"
-  },
-  "eagles_splendor_mass": {
-   "save": "harmless: the SRD's Will save is made only by one unwilling to accept the spell; Kyr offers it to allies",
-   "dc": "harmless: none is made by willing allies"
-  },
-  "foxs_cunning": {
-   "save": "harmless: the SRD's Will save is made only by one unwilling to accept the spell; Kyr offers it to an ally",
-   "dc": "harmless: none is made by a willing ally"
-  },
-  "foxs_cunning_mass": {
-   "save": "harmless: the SRD's Will save is made only by one unwilling to accept the spell; Kyr offers it to allies",
-   "dc": "harmless: none is made by willing allies"
-  },
-  "owls_wisdom": {
-   "save": "harmless: the SRD's Will save is made only by one unwilling to accept the spell; Kyr offers it to an ally",
-   "dc": "harmless: none is made by a willing ally"
-  },
-  "owls_wisdom_mass": {
-   "save": "harmless: the SRD's Will save is made only by one unwilling to accept the spell; Kyr offers it to allies",
-   "dc": "harmless: none is made by willing allies"
-  },
   "cure_disease": {
    "save": "harmless: made by none who takes it willingly, and Kyr's caster lays it only on themselves or a companion (srd-proving-cases.md, case 42)",
    "dc": "harmless: none is made (srd-proving-cases.md, case 42)"
@@ -1709,10 +1679,6 @@
   "command": {
    "dc": "the SRD's and half the casting level, a Westernesse save adding the saver's whole level (srd-proving-cases.md, case 7)"
   },
-  "protection_from_evil": {
-   "save": "harmless: made by none who takes it willingly, and Kyr's caster lays it only on themselves or a companion (srd-proving-cases.md, case 32)",
-   "dc": "harmless: none is made (srd-proving-cases.md, case 32)"
-  },
   "entangle": {
    "dc": "the SRD's and half the casting level, a Westernesse save adding the saver's whole level (srd-proving-cases.md, case 7)"
   },
@@ -1741,11 +1707,6 @@
   "silent_image": {
    "dc": "none is made: what it shows is that nobody is there, and nobody comes up to it",
    "duration": "ten minutes on the world's clock, its shortest measure, where the SRD's lasts while its caster minds it"
-  },
-  "enlarge_person": {
-   "save": "harmless: made by none who takes it willingly, and Kyr's caster lays it only on themselves or a companion",
-   "dc": "harmless: none is made",
-   "resist": "harmless: nobody resists what they take willingly"
   },
   "detect_secret_doors": {
    "target": "the thing it is cast for, where the SRD's is whatever stands in a cone",

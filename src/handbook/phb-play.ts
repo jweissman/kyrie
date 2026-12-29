@@ -86,7 +86,8 @@ export class PlayChapters {
     const saves = new Set(effects.flatMap(effect => effect.save
       ? [this.saveLine(effect.save.stat ?? effect.save.kind, effect.save.difficulty)] : []));
     if (!saves.size && runtime?.resist) {
-      saves.add(this.saveLine(runtime.resist.kind, runtime.resist.difficulty));
+      const line = this.saveLine(runtime.resist.kind, runtime.resist.difficulty);
+      saves.add(runtime.spell?.willingAllies ? line + ' (foes)' : line);
     }
     const touches = [...new Set(effects.flatMap(effect => effect.touch
       ? [effect.touch === 'melee' ? 'Melee' : 'Ranged'] : []))];
@@ -95,7 +96,8 @@ export class PlayChapters {
       ? [this.lasting(effect.status, effect.duration, effect.clock)] : []))];
     const facts: [string, string][] = [
       ['Saving throw', saves.size ? [...saves].join('; ') : 'None'],
-      ['Spell resistance', (runtime?.spell?.resistance ?? a.spell!.resistance) ? 'Yes' : 'No'],
+      ['Spell resistance', (runtime?.spell?.resistance ?? a.spell!.resistance)
+        ? runtime?.spell?.willingAllies ? 'Foes only' : 'Yes' : 'No'],
       ...touches.length ? [['Touch attack', touches.join(' or ')] as [string, string]] : [],
       ...runtime?.area ? [['Area', HandbookText.capital(runtime.area)] as [string, string]] : [],
       ...durations.length ? [['Duration', durations.join('; ')] as [string, string]] : [],
