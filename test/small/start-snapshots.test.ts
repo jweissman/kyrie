@@ -10,6 +10,7 @@ import { Journey } from '../../src/session/journey';
 import { PlaySession, type SessionCheckpoint } from '../../src/session/play-session';
 import type { WrittenFacts } from '../../src/campaign/kept-facts';
 import { FallAwaited } from '../../src/campaign/fall-awaited';
+import { SharedStrings } from '../../src/campaign/shared-strings';
 import { EngineTakeUp } from '../../web/engine/engine-take-up';
 import { Digest } from '../../src/session/digest';
 import { PresentationResources } from '../../src/ports/presentation-resources';
@@ -153,6 +154,7 @@ describe('a start made ahead', () => {
   }, 30000);
   it('reads nothing of its module whole before its first press, and that while the player reads', async () => {
     const previous = EngineAhead.store, store = new Memory(), whole = spyOn(FallAwaited, 'whole');
+    const strings = spyOn(SharedStrings, 'of');
     const request = { campaign: Creation.generated, seed: 'ford', party };
     const key = (await StartSnapshots.keep(EngineAhead.ask(EngineStarts.key(request)), await begun(), store))!;
     await store.write('index', JSON.stringify({ content: store.content, seeds: { ford: { starts: [key] } } }));
@@ -160,9 +162,11 @@ describe('a start made ahead', () => {
     try {
       const session = await new EngineStarts(new Creation(), () => undefined).take(request);
       expect(whole).not.toHaveBeenCalled();
+      // Nor gone through for the names it holds twice, which its facts, written apart, hold once (OR-13480).
+      expect(strings).not.toHaveBeenCalled();
       Array.from(EngineTakeUp.reading(session));
       expect(whole).toHaveBeenCalledTimes(1);
-    } finally { EngineAhead.store = previous; whole.mockRestore(); }
+    } finally { EngineAhead.store = previous; whole.mockRestore(); strings.mockRestore(); }
   }, 30000);
   it('is no start for other content, another ask, or a snapshot that will not read', async () => {
     const store = new Memory(), made = await begun();

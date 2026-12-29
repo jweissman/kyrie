@@ -56,7 +56,7 @@ export class Campaign implements WatchHost {
     options: { restored?: Restored; dated?: Dated } = {}) {
     const { restored, dated } = options; this.vocabulary = vocabulary;
     const apart = restored?.facts, saved = restored && (!restored.owned ? structuredClone(restored.save)
-      : KeptFacts.read(SharedStrings.of(restored.save, apart?.words), apart));
+      : apart ? KeptFacts.read(restored.save, apart) : SharedStrings.of(restored.save));
     if (saved) {
       // Its own kinds first: the company carries things of them, in a page that may have played nothing yet.
       this.vocabulary.install(saved.module.catalog); this.definition = SavedSchemas.read(saved);

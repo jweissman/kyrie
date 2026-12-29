@@ -45,8 +45,7 @@ export class KeptFacts {
   }
   // The save whole again, its facts put back where they were taken from (in place: it was read for this alone); as it
   // is, where none were.
-  static read(save: CampaignSave, written?: WrittenFacts): CampaignSave {
-    if (!written) { return save; }
+  static read(save: CampaignSave, written: WrittenFacts): CampaignSave {
     const { words, facts, held } = written, calls: Call[] = [];
     for (let i = 0; i < facts.length;) {
       const name = words[facts[i++]!]!, args: string[] = [];
