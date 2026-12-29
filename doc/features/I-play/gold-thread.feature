@@ -1388,8 +1388,8 @@ Feature: Aims and the gold thread
   Scenario: An aim held only while nothing threatens lapses at a barrow's door, and the game goes on
     Wanted: The village's aim to tell the priest of her bushel, held while the company is in no peril, stopped the game as
       they went in at a barrow: "within compares what is bound". What the aim stood on was asked a piece at a time, and
-      a piece that only compares what the rest has found is no question by itself | test/small/founders-bushel, 28 December
-    Spec: test/small/founders-bushel.test.ts
+      a piece that only compares what the rest has found is no question by itself | test/founders-bushel, 28 December
+    Spec: test/founders-bushel.test.ts
     In: the founder's bushel
     Test: is an aim of the village's, and leads nobody out of a place where something means them harm
     Status: closed (28 Dec, testimony-1229): AimsConcluded asks no such piece by itself (compares). And s0's warrior is no
