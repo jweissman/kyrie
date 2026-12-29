@@ -94,6 +94,16 @@ describe('the reference game\'s settlement', () => {
     // last, so that a purse grown by a trip finds something new (nothing had stood between 150 and 250).
     const climb = [...new Set(wares.map(w => w[1]))].filter(fee => fee >= 30 && fee <= 300).sort((x, y) => x - y);
     expect(climb.filter((fee, k) => k > 0 && fee > climb[k - 1]! * 1.34)).toEqual([]);
+    // The village's own shelves have a ware on every rung too, at the catalog's worth, the dearest at its gate (the
+    // purse's reading and the world gate's, 29 December: its dearest had been the plate; DR-510, OR-12260).
+    const village = [...ReferenceSettlement.provisions, ...ReferenceSettlement.arms, ...ReferenceSettlement.dearer,
+      ...ReferenceSettlement.remedies, ...ReferenceSettlement.dear].map(([, fee]) => fee);
+    const held = QuantityLadder.rungs.filter(r => village.some(fee => fee >= r.floor && fee <= r.ceiling));
+    expect(held).toHaveLength(QuantityLadder.rungs.length);
+    for (const [what, fee] of ReferenceSettlement.dear) {
+      expect(person(`${t}_merchant`)).toContain(`Sells ${what} for ${fee} coin from 1.`);
+      expect(Canon.items[what]?.value).toBe(fee);
+    }
     expect(text).toContain(`Initially Assert buysValuables(${t}_merchant).`);
     expect(person(`${t}_innkeeper`)).toMatch(/Buys herbs for \d+ coin/);
     // The gate buys back a wonder, at half its worth, as far as the purse goes (OR-1621, OR-13292).
