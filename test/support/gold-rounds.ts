@@ -221,7 +221,7 @@ export class GoldRounds {
   // night come on beside Blackhill, had been led into its porch, and stood there: OR-12411).
   private static async kept(h: HonestPlayer, to: string): Promise<'set' | 'out' | undefined> {
     const { glance, screen } = h.glanced;
-    const other = glance.acts.length > 0 && glance.acts.every(a => a.choice.startsWith('follow:'));
+    const other = glance.acts.length > 0 && glance.acts.every(a => a.why === 'held');
     if (!other) { return undefined; }
     if (screen.destinations?.some(d => d.id === to)) { await h.journey(`travel:${to}`); return 'set'; }
     const back = WaysShown.page(h.glanced)?.back?.command;

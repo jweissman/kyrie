@@ -188,7 +188,7 @@ export class SheetOpenings {
       case 'edge': await d.go('region__s1_green'); return d.go('region__s1_wood_edge');
       case 'cliff': return d.go('region__s1_wood_ride');
       case 'light': return d.pick(c => /^light:.*torch/.test(c.id), 'a torch');
-      case 'aim': return d.pick(c => c.id.startsWith('follow:'), 'the aim to take up');
+      case 'aim': return d.pick(c => c.id.startsWith('follow:') || c.label.startsWith('Set out to '), 'the aim to take up');
       case 'drummer': return this.join('drummer#talk');
       case 'salvager': return this.join('salvager#talk');
       case 'search': return d.choose('Search');
@@ -221,7 +221,7 @@ export class SheetOpenings {
     return this.d.settle();
   }
   light(): Promise<void> { return this.d.pick(c => /^light:.*torch/.test(c.id), 'a torch'); }
-  aim(): Promise<void> { return this.d.pick(c => c.id.startsWith('follow:'), 'the aim to take up'); }
+  aim(): Promise<void> { return this.d.pick(c => c.id.startsWith('follow:') || c.label.startsWith('Set out to '), 'the aim to take up'); }
   // The companion's row pressed: a row titled for asking them along asks it at its press (OR-8017); else in the talk.
   async join(talk: string): Promise<void> {
     await this.d.pick(c => c.id.endsWith(talk), 'the companion');

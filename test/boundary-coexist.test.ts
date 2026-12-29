@@ -9,6 +9,7 @@ import { Journey } from '../src/session/journey';
 import type { PlaySession } from '../src/session/play-session';
 import './support/hosts-let-go';
 import { PlayerView } from '../src/presentation/player-view';
+import { GoldFollower } from './support/gold-follower';
 import { HeldWalk } from './support/held-walk';
 import { HonestPlayer } from './support/honest-player';
 import { Undertaken } from './support/undertaken';
@@ -112,7 +113,7 @@ class Led {
     const q = f.question?.place ?? f.question?.talk;
     const gold = q?.rows.find(r => (q.marks[r.id] ?? []).some(l => l.witnesses
       .some(w => w.aspects.includes('undertaking'))));
-    return (q?.rows.find(r => r.command?.startsWith('follow:')) ?? gold
+    return (GoldFollower.taking(f) ?? gold
       ?? q?.rows.find(r => r.command?.startsWith('take_leave')))?.command;
   }
   // The pages of a place's question: the rows of each, and those of Yourself's by their words.

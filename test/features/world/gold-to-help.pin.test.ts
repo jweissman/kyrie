@@ -36,7 +36,7 @@ describe('World › Gold to the help', () => {
     for (let acts = 0; acts < 40 && f.screen.party.length < 2; acts++) {
       const rows = GoldFollower.rows(f), gilt = rows.filter(x => x.tone === 'gold');
       const gold = gilt.find(x => x.row.command)?.row ?? gilt.flatMap(x => x.row.children ?? []).find(c => c.command);
-      const follow = rows.find(x => x.row.command?.startsWith('follow:'))?.row;
+      const follow = GoldFollower.taking(f);
       const leave = f.question?.talk ? rows.find(x => /^take_leave\(/.test(x.row.command ?? ''))?.row : undefined;
       const glance = f.leaf.glance;
       // Once the jar is the aim followed, the gold is never gone, in a talk or out of one.
