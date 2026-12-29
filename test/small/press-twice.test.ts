@@ -70,6 +70,20 @@ describe('a second press of a choice held', () => {
     expect(said).toEqual(['arm elf', 'Elf (press it again, or hold it, to take it)', 'arm ', 'take elf']);
   });
 });
+describe('the row just taken', () => {
+  // Taken away with the focus on it, a row had the browser style the half-made page whole, to move the focus off it
+  // (OR-13486).
+  it('lets go of the focus before the page it led to is drawn, but where that page has the row still', () => {
+    const left = (act: string | undefined, rows: string[]) => {
+      let blurred = 0;
+      const on = { dataset: act ? { act } : {}, blur: () => { blurred++; } } as unknown as HTMLElement;
+      PressGuard.left('exit:green', rows.map(id => ({ id })), on);
+      return blurred;
+    };
+    expect([left('exit:green', ['exit:taproom']), left('exit:green', ['exit:taproom', 'exit:green']),
+      left('talk:sibyl', []), left(undefined, [])]).toEqual([1, 0, 0, 0]);
+  });
+});
 describe('the key that asks why', () => {
   // It had answered "Nothing stands out here." under a row lit in gold, and again under a red one (careful-reader-
   // v3-11, P47, P111): of a marked row it says why that row is marked, else what the diamond holds, else nothing, and
