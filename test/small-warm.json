@@ -1551,6 +1551,7 @@
     "test/small/writers.test.ts": 101,
     "test/small/yard.test.ts": 719,
     "test/small/zx-depth-said.test.ts": 9,
-    "test/small/zx-light.test.ts": 105
+    "test/small/zx-light.test.ts": 105,
+    "test/small/worth-fighting.test.ts": 632
   }
 }
