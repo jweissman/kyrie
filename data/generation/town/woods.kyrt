@@ -53,7 +53,7 @@
   Item {t}_wood_lamp "a burner's old lamp" is lantern at {t}_wood_burners hidden until {t}_wood_hut.
   // The oil the finding says is in it is there to burn (OR-685).
   Item {t}_wood_oil "the burner's lamp-oil, in a stoppered flask" is lamp_oil at {t}_wood_burners hidden until {t}_wood_hut.
-  Discovery {t}_wood_hut "A lamp lies under the turf bench in the burners' hut. Scratched on the bench above it is a door, shut." {
+  Discovery {t}_wood_hut "A lamp lies under the turf bench in the burners' hut. Scratched above it is a door, shut." {
     Found by searching {t}_wood_burners "Under the turf bench in the hut is a lamp with oil in it. Scratched above it are a row of stones and a shut door.".
   }
   Discovery {t}_wood_wort "Woundwort grows along the ride where the sun gets in." {
@@ -485,8 +485,8 @@
   // The salt-boilers' hut: what they left, found by searching, or told by the net-maker once trusted.
   Item {t}_wood_lamp "a salt-boiler's old lamp" is lantern at {t}_wood_burners hidden until {t}_wood_hut.
   Item {t}_wood_oil "the salt-boiler's lamp-oil, in a stoppered flask" is lamp_oil at {t}_wood_burners hidden until {t}_wood_hut.
-  Discovery {t}_wood_hut "A lamp lies under the turf bench in the salt-boilers' hut. Above it, an eye is scratched into the bench, closed." {
-    Found by searching {t}_wood_burners "A lamp with oil in it lies under the hut's turf bench. Scratched above it are a row of stones and a closed eye.".
+  Discovery {t}_wood_hut "A lamp lies under the turf bench in the salt-boilers' hut. Above it, an eye is scratched, closed." {
+    Found by searching {t}_wood_burners "An oil lamp lies under the hut's bench. Scratched above it are a row of stones and a closed eye.".
   }
   Discovery {t}_wood_wort "Scurvy-grass grows along the cliff path where the gulls nest." {
     Found by searching {t}_wood_ride "Scurvy-grass grows thick on a ledge under the path, among the gulls' old nests.".
@@ -709,8 +709,8 @@
   // The reed-cutters' hut: what they left, found by searching, or told by the reed-cutter once trusted.
   Item {t}_wood_lamp "a reed-cutter's old lamp" is lantern at {t}_wood_burners hidden until {t}_wood_hut.
   Item {t}_wood_oil "the reed-cutter's lamp-oil, in a stoppered flask" is lamp_oil at {t}_wood_burners hidden until {t}_wood_hut.
-  Discovery {t}_wood_hut "A lamp lies under the bench in the reed-cutters' hut. Above it, an eye is scratched into the bench, closed." {
-    Found by searching {t}_wood_burners "A lamp with oil in it lies under the hut's bench. Scratched above it are a row of stones and a closed eye.".
+  Discovery {t}_wood_hut "A lamp lies under the bench in the reed-cutters' hut. Above it, an eye is scratched, closed." {
+    Found by searching {t}_wood_burners "An oil lamp lies under the hut's bench. Scratched above it are a row of stones and a closed eye.".
   }
   Discovery {t}_wood_wort "Bog-myrtle grows along the causeway where the stones are sunk." {
     Found by searching {t}_wood_ride "Bog-myrtle grows thick where the causeway's stones have sunk, sweet when you crush it.".
@@ -742,7 +742,7 @@
   Rule {t}_wood_boar_back when not able({t}_wood_boar) and {t}_wood_boarless({t}_wood) == 0 and at({t}_wood_young, elsewhere) and not at(party, {t}_wood_wallow) { Retract at({t}_wood_young, elsewhere). Assert at({t}_wood_young, {t}_wood_wallow). }
   Observe {t}_wood_young_sign at {t}_wood_ride as sign when at({t}_wood_young, {t}_wood_wallow) and able({t}_wood_young) "Fresh feathers float in the run off the causeway. Another pike has the mere.".
   Topic {t}_wood_young_news with {dealer} "Ask {{dealer}} what is out in the fen now" when at({t}_wood_young, {t}_wood_wallow) and able({t}_wood_young) once {
-    Says "'There's a young pike come up into the mere where the big one lived,' says {{dealer}}. 'And the bog-myrtle is back on the causeway.'".
+    Says "'There's a young pike in the mere where the big one lived,' says {{dealer}}. 'And the bog-myrtle is back on the causeway.'".
   }
   Observe {t}_wood_ride_rain at {t}_wood_ride as sign when {!wet} and not knows(party, {t}_wood_tracks) "The rain beats the reeds flat along the causeway. Where they lie down, a run shows going off through them to open water." teaches {t}_wood_tracks.
   Item {t}_wood_windfall_ring "a ring of green bronze from the torn bank" is grave_rings at elsewhere.
@@ -935,8 +935,8 @@
   // The quarrymen's hut: what they left, found by searching, or told by the shepherd once trusted.
   Item {t}_wood_lamp "a quarryman's old lamp" is lantern at {t}_wood_burners hidden until {t}_wood_hut.
   Item {t}_wood_oil "the quarryman's lamp-oil, in a stoppered flask" is lamp_oil at {t}_wood_burners hidden until {t}_wood_hut.
-  Discovery {t}_wood_hut "A lamp lies under the bench in the quarrymen's hut. Above it, a spiral is scratched into the bench." {
-    Found by searching {t}_wood_burners "A lamp with oil in it lies under the hut's bench. Scratched above it are a row of stones and a spiral.".
+  Discovery {t}_wood_hut "A lamp lies under the bench in the quarrymen's hut. Above it, a spiral is scratched." {
+    Found by searching {t}_wood_burners "An oil lamp lies under the hut's bench. Scratched above it are a row of stones and a spiral.".
   }
   Discovery {t}_wood_wort "Wild thyme grows along the drove-way where the walls have fallen." {
     Found by searching {t}_wood_ride "Wild thyme grows thick where the wall has come down, sharp when you crush it.".
@@ -968,7 +968,7 @@
   Rule {t}_wood_boar_back when not able({t}_wood_boar) and {t}_wood_boarless({t}_wood) == 0 and at({t}_wood_young, elsewhere) and not at(party, {t}_wood_wallow) { Retract at({t}_wood_young, elsewhere). Assert at({t}_wood_young, {t}_wood_wallow). }
   Observe {t}_wood_young_sign at {t}_wood_ride as sign when at({t}_wood_young, {t}_wood_wallow) and able({t}_wood_young) "Fresh fleece hangs torn on the wall by the trod. Another bear has the cave.".
   Topic {t}_wood_young_news with {dealer} "Ask {{dealer}} what is up on the fell now" when at({t}_wood_young, {t}_wood_wallow) and able({t}_wood_young) once {
-    Says "'There's a young bear come up into the cave where the big one lived,' says {{dealer}}. 'And the thyme is back on the drove-way.'".
+    Says "'There's a young bear in the cave where the big one lived,' says {{dealer}}. 'And the thyme is back on the drove-way.'".
   }
   Observe {t}_wood_ride_rain at {t}_wood_ride as sign when {!wet} and not knows(party, {t}_wood_tracks) "The rain runs off the scree in sheets. Where it runs, a trod shows going off under the crag, trodden bare." teaches {t}_wood_tracks.
   Item {t}_wood_windfall_ring "a ring of green bronze from the fallen scree" is grave_rings at elsewhere.
