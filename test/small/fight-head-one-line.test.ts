@@ -110,9 +110,11 @@ describe('the fight page\'s head, one line (OR-8024)', () => {
     // The telling has what the hand leaves it, and draws no more than its lines fill: no panel stands empty.
     expect(block).toContain('grid-template-rows: auto auto auto auto minmax(0, 1fr) auto calc(var(--hand-h) + var(--safe-b));');
     expect(block).toMatch(/\.telling > \.beat \{ grid-row: 5; align-self: start;/);
-    // Each foe's share of the height, by how many there are: three at a quarter each, never under a sixth or so.
-    const tall = [...block.matchAll(/--tall: ([\d.]+);/g)].map(m => Number(m[1]));
-    expect([tall[2], Math.min(...tall)]).toEqual([.25, .18]);
+    // Each foe's share of the height, by how many there are: one or two a little over a quarter, three at a quarter
+    // each, never under a sixth or so; and a great one has the whole of it (OR-13519).
+    const tall = [...block.matchAll(/fight(?::has\(\.foes[^{]*)? \{[^}]*--tall: ([\d.]+);/g)].map(m => Number(m[1]));
+    expect(tall).toEqual([.28, .25, .2, .18]);
+    expect(block).toContain('--great: calc(min(var(--hall), var(--frame-h) * .84)');
   });
   it('says who acts this round under the head, in the field too', () => {
     const combat = frame.combat!;

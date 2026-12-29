@@ -156,7 +156,7 @@ export class ZxSides {
       value: out ?? unseen ?? [Hurt.word(f), ZxSides.before(f)].filter(Boolean).join(' '), marks: [...f.barrier && !down ? [`guard ${f.barrier}`] : [], ...ZxSides.worn(f)],
       ...line && !down ? { line: ZxPages.plain(line) } : {}, ...meant?.at && !down ? { at: ZxPages.plain(meant.at) } : {},
       ...meant?.harm && !down ? { harm: ZxPages.plain(meant.harm) } : {}, ...next && !down ? { next } : {},
-      ...down ? { down } : {}, ...f.acting ? { acting: true } : {},
+      ...down ? { down } : {}, ...f.acting ? { acting: true } : {}, ...f.great ? { great: f.great } : {},
       ...sprite ? { sprite } : {}, ...f.face?.mirrored ? { mirrored: true, ...f.face.figure ? { figure: f.face.figure } : {} } : {},
       ...sprite && !ZxSides.plate.test(sprite) ? { face: f.face!.at ?? [.5, .3] } : {},
       ...ready ? { ready: Math.min(8, Math.floor(8 * ready.points / ready.full)) } : {}, ...struck ? { struck } : {} };

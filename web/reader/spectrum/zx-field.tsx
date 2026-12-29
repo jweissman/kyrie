@@ -27,7 +27,8 @@ export interface ZxFoe {
   // What it is, where it is known and its name has not said it (CombatantRow.line), and whom it goes for and what that
   // costs them where it lands (FightTold.meant; OR-11901), each a line of its own; next: its blow is the next to fall.
   line?: string; at?: string; harm?: string; next?: boolean;
-  down?: boolean; acting?: boolean;
+  // great: the engine's hint (CombatantRow.great), a foe drawn as large as its region allows, where it is alone there.
+  down?: boolean; acting?: boolean; great?: true;
   // Its kind's painting (the engine's: CreaturePortraits, the foe's face), drawn as its sprite (ZxSprite; OR-3052);
   // face: a person's portrait, and where their face sits on it, which has no parchment to be told from.
   // figure: one of the owner's sitters, alone; mirrored: turned about (a double of one of the company's).
@@ -44,7 +45,7 @@ export class ZxField {
   // aimed: the fighter the lit row is aimed at, as the engine's row says it; children: the actions' own.
   static View({ grid, field, aimed, children }: { grid: ZxGrid; field: ZxFieldParts; aimed?: string; children: ReactNode }) {
     const ours = field.company ?? [], at = ZxGrids.field(grid, ours.length);
-    const stand = ZxStand.of(field.foes.length, at.foes, field.foes);
+    const stand = ZxStand.foes(field.foes, at.foes);
     const foes = useRef<HTMLUListElement>(null);
     Scrolled.useCue(foes, field.foes.map(f => [f.id, f.at, f.harm, ...f.marks].join(' ')).join());
     const size = { '--abreast': String(stand.abreast), '--figure-w': String(stand.width),

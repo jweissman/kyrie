@@ -1718,7 +1718,12 @@ Feature: Fights that cost
     Wanted: A lone beetle is drawn as tall as a dragon would be, because it is alone. A foe that could end the
       company, or that the country tells of, has the full height; any other stands as a card, one or many | the
       owner, 29 December (asks/2026-12-29-playtest.md, DR-547)
-    Status: open (29 Dec)
+    Spec: test/small/great-foe.test.ts
+    In: a great foe
+    Test: is one that could end the company, or that any country tells of: never a beetle, however alone
+    Status: closed (29 Dec, health-meter-1229): the engine says which are great (GreatFoe, CombatantRow.great), by a
+      beast's measured challenge against the company's levels, a large people's counted double, and any beast of
+      challenge twelve on; it has what height the others leave it, and one other alone is a card as each of three is
     When: M22-beta, Game
 
   @OR-13520 @P2 @requirement

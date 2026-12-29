@@ -16,7 +16,7 @@ import { AbilityUse } from '../ability-use';
 import { HarmAhead } from '../harm-ahead';
 import { Reckoned } from '../reckoned'; import { Summoning } from '../summoning';
 import { Volley } from '../rules/volley';
-import { HitDicePool } from '../rules/hit-dice-pool';
+import { HitDicePool } from '../rules/hit-dice-pool'; import { GreatFoe } from '../rules/great-foe';
 import { Touch } from '../rules/touch';
 import { Targeting } from '../rules/targeting';
 import { Images } from '../rules/images';
@@ -61,8 +61,8 @@ export class CombatModel {
     const state = this.called(battle.state, called), actor = state.combatants.find(f => f.id === state.actor);
     const ours = !!actor && battle.playerControls(actor.id);
     const choices = ours && !state.outcome ? CombatChoices.actions(battle.legalCommands(), battle.repertoire) : [];
-    const told = CombatModel.told(battle, state), yielded = CombatModel.yielded(battle);
-    const rows = state.combatants.map(f => [f.team, this.row(battle.catalog, f, state, { told,
+    const told = this.told(battle, state), yielded = this.yielded(battle), great = GreatFoe.among(battle);
+    const rows = state.combatants.map(f => [f.team, this.row(battle.catalog, f, state, { told, great: great.has(f.id),
       face: this.face(battle, f, faces), yielded: yielded.has(f.id), double: battle.doubles?.has(f.id) })] as const);
     const side = Map.groupBy(rows, ([team]) => team === 'fighters'), foes = (side.get(false) ?? []).map(([, row]) => row);
     const known = actor && new Reckoned(actor);
@@ -282,8 +282,8 @@ export class CombatModel {
     return new Set(battle.record.flatMap(e => e.type === 'revive' && e.detail === 'yields' ? [e.target] : []));
   }
   private static row(catalog: ItemCatalog, f: BattleState['combatants'][number], state: BattleState,
-    { face, told, yielded, double }: { face?: Face | undefined; told: ReadonlyMap<string, string>; yielded?: boolean;
-      double?: boolean | undefined }): CombatantRow {
+    { face, told, yielded, double, great }: { face?: Face | undefined; told: ReadonlyMap<string, string>;
+      yielded?: boolean; double?: boolean | undefined; great?: boolean }): CombatantRow {
     const apart = told.get(f.id), meter = state.clock?.fighters.find(m => m.id === f.id);
     return { id: f.id, name: f.name, ...apart && apart !== f.name ? { told: apart } : {},
       ...meter ? { readiness: { points: meter.points, full: state.clock!.full, role: meter.role } } : {},
@@ -292,8 +292,8 @@ export class CombatModel {
       // Nothing of the fallen: what they were under is over.
       statuses: f.hp > 0 ? ConditionMarks.of(f.statuses, Effects.context(f)) : [],
       ...this.stands(f), acting: f.id === state.actor,
-      down: f.hp === 0, ...yielded ? { yielded: true as const } : {}, ...face ? { face } : {},
-      ...f.team === 'fighters' ? {} : this.reading(f, state, told) };
+      down: f.hp === 0, ...yielded ? { yielded: true as const } : {}, ...great ? { great } : {},
+      ...face ? { face } : {}, ...f.team === 'fighters' ? {} : this.reading(f, state, told) };
   }
   // What they are, in a line: their people and their calling ("human warrior"), and of the company's their level, which
   // is not known of a foe; nothing where their name has said it ("the banshee", "Pernel's double").

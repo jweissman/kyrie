@@ -40,6 +40,11 @@ export class ZxStand {
     }
     return lines;
   }
+  // A great one alone has the region (DR-547); any other alone is as large as one of two would be, in its middle.
+  static foes(foes: readonly (Called & { great?: true })[], region: ZxRect): ZxStanding {
+    if (foes.length !== 1 || foes[0]!.great) { return ZxStand.of(foes.length, region, foes); }
+    return { ...ZxStand.of(2, region, [foes[0]!, foes[0]!]), abreast: 1, ranks: 1 };
+  }
   static of(foes: number, region: ZxRect, called: readonly Called[] = []): ZxStanding {
     const ways = [1, 2, 3].filter(n => n <= Math.max(1, foes))
       .flatMap(n => [true, false].map(under => ZxStand.way({ foes, abreast: n, under, called }, region)));
