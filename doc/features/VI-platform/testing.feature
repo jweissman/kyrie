@@ -1073,7 +1073,14 @@ Feature: Testing instruments
       whether it failed the night before, and the cheapest spec that fails for the same reason, or that there is none |
       the review of 28 December (asks/2026-12-28-first-expedition-and-the-second.md)
     How: scripts/health/last-night.ts reads the run; the junit reports are kept as artifacts of each lane
-    Status: open (28 Dec): read by hand every morning
+    Spec: test/small/last-night.test.ts
+    In: what a red night says of itself (OR-13332)
+    Test: is each red job's first failure, what it said, whether it is new, and the cheapest spec that shows it
+    Status: closed (29 Dec, night-says-1229): the night's run says it on its own page once it has ended red (the job "what
+      was red" of lanes.yml), and `bun scripts/health/reds.ts <run>` says it here of any run: each red lane, the first
+      test that failed in it and what it said, whether that failed the night before, and the cheapest spec that fails for
+      the same reason, or that there is none. Tried on the run of 29 December (52529070973): four red jobs, each named
+      with its own cause. The health page itself does not repeat it
     When: M22-beta, Instruments
 
   @OR-13306 @P2 @requirement

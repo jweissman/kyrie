@@ -862,3 +862,25 @@ jobs:
           verdict=${bad:-green}
           echo "verdict=${verdict//$'\n'/, }" >> "$GITHUB_OUTPUT"
           test -z "$bad" || { echo "red at: $bad"; exit 1; }
+  # What each red job failed at first, whether that is new, and the cheapest spec that shows it (scripts/health/reds.ts,
+  # OR-13332): on the run's own page, so that a red night is read there and not a log at a time.
+  reds:
+    name: what was red
+    if: ${{ always() && needs.funnel.result == 'failure' }}
+    needs: [funnel]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions: { contents: read, actions: read }
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: kyrie
+          sparse-checkout: |
+            /scripts/
+            /test/timings.json
+            /test/small-warm.json
+          sparse-checkout-cone-mode: false
+      - uses: oven-sh/setup-bun@v2
+        with: { bun-version: 1.4.3 }
+      - run: bun scripts/health/reds.ts "$GITHUB_RUN_ID"
+        env: { GH_TOKEN: "${{ github.token }}" }

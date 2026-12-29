@@ -166,7 +166,8 @@ then checks the deployed page's health.
 
 It runs at 08:00 UTC on main, every lane of [lanes.yml](../../.github/workflows/lanes.yml), and takes no dispatch: the
 nightly is last night's run and no other. A night that fell to its runners is run again with
-`gh run rerun <run> --failed`.
+`gh run rerun <run> --failed`. A red one says on its own page what each red lane failed at first, whether that is new, and
+the cheapest spec that shows it; `bun scripts/health/reds.ts <run>` says it here ([reds.ts](../../scripts/health/reds.ts)).
 
 | Stage | Jobs |
 |---|---|
