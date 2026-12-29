@@ -79,6 +79,9 @@ export interface Valuable { id: string; name: string; worth: number; weight: num
 export interface MechanismWords {
   winch?: { kind: string; thing: string; seized: string; turning: string; free: string; shut: string; climb: string;
     lift?: string; lifted?: string };
+  // The foot of a way between levels that wants a climber or a rope, and the way up it that anybody can make.
+  holds?: { thing: string; smooth: string; told: string; cut: string; make: string; made: string; way: string;
+    shut: string };
   // What opening and shutting it needs, if not main force (brawn or a crowbar): a door that opens to a note, lore.
   seal?: { kind: string; thing: string; noun: string; opened: string; standing: string; broken: string; break: string;
     rebuild: string; words: string; unread: string; read: string; readLabel: string; told: string; needs?: string;

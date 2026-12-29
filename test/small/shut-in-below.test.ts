@@ -13,11 +13,13 @@ import { Tiny } from '../support/tiny';
 class Below {
   // The rooms a company with no gear and no trade can come down to and not come back up from: the works as they are
   // found, no seal broken, the drowned ways under water and the winch's gate worked from below alone; or all of them
-  // worked before it. It goes by no climb that asks for a rope, either way.
-  static shut(purpose: DeepPurpose, { levels, links }: DeepLayout, worked: boolean): string[] {
+  // worked before it. It goes by no climb that asks for a rope, either way; or, climber or rope lost below (lost), it
+  // has gone down by them, and comes up only where anybody can make a way (OR-13530).
+  static shut(purpose: DeepPurpose, { levels, links }: DeepLayout, worked: boolean, lost: boolean): string[] {
     const wet = new Set(worked ? [] : levels.filter(l => l.flooded).flatMap(l => l.rooms.map(r => r.id)));
-    const ways = links.filter(l => !l.needs && (worked || l.mechanism !== 'seal') && (l.between || !wet.has(l.a))).flatMap(l => {
-      const geared = !worked && l.mechanism === 'winch', up = !l.oneWay && (!geared || !!purpose.mechanisms?.winch?.lift);
+    const ways = links.filter(l => (lost || !l.needs) && (worked || l.mechanism !== 'seal') && (l.between || !wet.has(l.a))).flatMap(l => {
+      const geared = !worked && l.mechanism === 'winch', { winch, holds } = purpose.mechanisms ?? {};
+      const up = !l.oneWay && (!geared || !!winch?.lift) && (!l.needs || !!holds);
       return [...geared ? [] : [[l.a, l.b]], ...up ? [[l.b, l.a]] : []];
     });
     const from = (edges: string[][]) => {
@@ -30,7 +32,8 @@ class Below {
   }
   static readonly winch = { id: 't__stair', a: 't__head', b: 't__foot', gear: 't__wheel' };
 }
-const words = DeepPurposes.all.water!.mechanisms!.winch!;
+const { winch, holds } = DeepPurposes.all.water!.mechanisms! as Required<DeepPurpose['mechanisms'] & object>;
+const words = winch as Required<typeof winch>;
 const works = `
   Place town "Holm" is settlement.
   Place yard "the yard" is room within town outdoors.
@@ -40,11 +43,13 @@ const works = `
   Place foot "the foot of the stair" is room within works indoors.
   Place pillars "the colonnade" is room within works indoors.
   Place pipes "the pipe gallery" is room within works indoors.
+  Place shore "the shore" is room within works indoors.
   Passage track "the track" is path between yard and mouth.
   Passage hall "the hall" is path between mouth and head.
-  Passage drop "the great pipe" is shaft between mouth and pipes one way.
+  Passage drop "the great pipe" is shaft between mouth and shore one way.
   Passage conduit "the conduit" is path between foot and pillars.
   Passage walk "the walkway" is path between pillars and pipes.
+  Passage wall "the steps in the wall" is climb between pipes and shore taking 6 minutes needing climbing or rope.
   Company party "You" of 1 at mouth.
   Person carter "Cedric" at yard { Peaceable. Role "the carter". }
   Relation told(group). Relation securedBy(entity, place). Relation secureWhen(entity, condition).
@@ -56,21 +61,26 @@ describe('down a way with no way back', () => {
     expect(Object.entries(DeepPurposes.all).flatMap(([art, p]) =>
       keys.flatMap(k => {
         const purpose = DeepBelow.extend(p, k), layout = DeepLayouts.make(purpose, 'site', k);
-        return [false, true].flatMap(worked => Below.shut(purpose, layout, worked).map(room => `${art} ${k}: ${room}`));
+        return [false, true].flatMap(worked => [false, true].flatMap(lost =>
+          Below.shut(purpose, layout, worked, lost).map(room => `${art} ${k}: ${room}`)));
       }))).toEqual([]);
   });
-  it('the gate is led to and worked from below, and the company comes up by it', async () => {
-    const said = { ...words, lift: `"${words.lift}"`, lifted: `"${words.lifted}"`, ...Below.winch, name: 'the stair behind the bronze gate', minutes: '3' };
-    const gate = ['winch', 'winchbelow'].flatMap(s => KyrTemplates.group(KyrTemplates.parse(mechanisms), s, said as never, 'shut in'));
-    const t = (await Tiny.start(`${works}\n${gate.join('\n').replaceAll('t__', '')}`,
+  it('a way up the wall is made and the gate is worked, each from below by anybody, and both are led to', async () => {
+    const q = JSON.stringify, params = { ...words, lift: q(words.lift), lifted: q(words.lifted), ...Below.winch,
+      name: 'the stair behind the bronze gate', minutes: '3' };
+    const wall = { ...holds, id: 't__wall', a: 't__pipes', b: 't__shore', make: q(holds.make), made: q(holds.made) };
+    const made = [...['winch', 'winchbelow'].map(s => [s, params] as const), ['holds', wall] as const]
+      .flatMap(([s, given]) => KyrTemplates.group(KyrTemplates.parse(mechanisms), s, given as never, 'shut in'));
+    const t = (await Tiny.start(`${works}\n${made.join('\n').replaceAll('t__', '')}`,
       { horizon: ['services', 'inhabitants', 'probing'], party: [{ name: 'Osric', raceId: 'human', classId: 'cleric' }] })).follow('ask');
-    await t.perform('go(t__drop,t__pipes)');
+    await t.perform('go(t__drop,t__shore)');
     const pressed: string[] = [];
     for (let i = 0; i < 8 && t.where() !== 't__head'; i++) {
-      const first = t.look(true).glance.offer!.primary[0]!;
-      pressed.push(first.label);
-      await t.perform(first.command!);
+      const { command } = t.look(true).glance.offer!.primary[0]!;
+      pressed.push(command!);
+      await t.perform(command!);
     }
-    expect(pressed).toEqual(['To the colonnade', 'To the foot of the stair', words.lift!, 'To the head of the stair']);
+    expect(pressed).toEqual(['t__wall_cut(party,t__shore)', 'go(t__wall_holds,t__pipes)', 'go(t__walk,t__pillars)',
+      'go(t__conduit,t__foot)', 't__stair_lift(party,t__foot)', 'go(t__stair,t__head)']);
   });
 });
