@@ -85,7 +85,8 @@
 --- cache
   // A walled-up chamber off a room of the second level, where someone after the makers put by what they meant to come
   // back for (the sites commission, item 1): its cue is in the room's look ({cue}), told only in the light and only to
-  // whoever is there, and nothing of it is offered until the cue has been seen. Found by searching the room, by reading
+  // whoever is there, and nothing of it is offered until the cue has been seen, nor in the dark after (its words had
+  // been to be made out by a company told it could see nothing: impatient-presser-v3-11, P77). Found by searching the room, by reading
   // the mark cut in the newer stone (lore, a while, and it may not come), or by levering the stones out (strength or a
   // crowbar, an hour, and it is heard). {id} is the cache's id, {room} the room, {level} its level;
   // the words are the purpose's own (data/generation/deep/<art>.json, cache).
@@ -99,7 +100,7 @@
     State uncut "{markseen}".
   }
   Action {id}_read "{readlabel}" at {room} {
-    Requires knows(actor, {id}_noticed) and not knows(actor, {id}_found) and capable(actor, lore) and not {id}_tried().
+    Requires knows(actor, {id}_noticed) and not knows(actor, {id}_found) and capable(actor, lore) and not {id}_tried() and not benighted(actor).
     Time 2.
     Resolve check(actor, lore, dc_fair).
     On success { Assert knows(actor, {id}_found). Assert {id}_tried(). }
@@ -108,7 +109,7 @@
     Otherwise "{loreno}".
   }
   Action {id}_force "{forcelabel}" at {room} {
-    Requires knows(actor, {id}_noticed) and not knows(actor, {id}_found) and (capable(actor, brawn) or holding(actor, crowbar)).
+    Requires knows(actor, {id}_noticed) and not knows(actor, {id}_found) and (capable(actor, brawn) or holding(actor, crowbar)) and not benighted(actor).
     Time 6.
     On success { Assert knows(actor, {id}_found). }
     Result "{force}".
@@ -145,7 +146,7 @@
   }
   Observe {id}_frieze_read at {friezeroom} when not knows(party, {id}_order) "{friezeseen}" teaches {id}_order.
   Action {id}_read "{readlabel}" at {room} {
-    Requires state({id}, sealed) and capable(actor, lore) and not knows(actor, {id}_order) and not {id}_tried().
+    Requires state({id}, sealed) and capable(actor, lore) and not knows(actor, {id}_order) and not {id}_tried() and not benighted(actor).
     Time 3.
     Resolve check(actor, lore, dc_fair).
     On success { Assert knows(actor, {id}_order). Assert {id}_tried(). }
@@ -154,7 +155,7 @@
     Otherwise "{loreno}".
   }
   Action {id}_force "{forcelabel}" at {room} {
-    Requires state({id}, sealed) and (capable(actor, brawn) or holding(actor, crowbar)).
+    Requires state({id}, sealed) and (capable(actor, brawn) or holding(actor, crowbar)) and not benighted(actor).
     Time 6.
     // What it breaks is said on its row before it is done (impatient-presser-v3-3, P150: the noon-jar the wall's clue
     // names, broken by a prising no row warned of; test/small/destroyed-grave).
@@ -166,7 +167,7 @@
   // up in the first hour): one try, a while, and it may not come; missed, every mark springs back, and is heard.
   Relation {id}_picked().
   Action {id}_pick "{picklabel}" at {room} {
-    Requires state({id}, sealed) and (capable(actor, lockwork) or capable(actor, catches)) and not {id}_picked().
+    Requires state({id}, sealed) and (capable(actor, lockwork) or capable(actor, catches)) and not {id}_picked() and not benighted(actor).
     Time 2.
     Resolve check(actor, lockwork, dc_fair).
     On success { Retract state({id}, sealed). Assert state({id}, open). Assert {id}_picked(). }
@@ -183,7 +184,7 @@
   // that all it costs is the order (RL1, T86: a wrong press had given no measure of its harm; OR-7533).
   Relation {id}_pressed{n}().
   Action {id}_m{n} "{press}" at {room} {
-    Requires state({id}, sealed) and not {id}_pressed{n}().
+    Requires state({id}, sealed) and not {id}_pressed{n}() and not benighted(actor).
     Time 1.
     On success { Assert {id}_pressed{n}(). }
   }
