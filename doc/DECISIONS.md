@@ -4304,6 +4304,11 @@ differences separately. Adds to DR-563. Source: asks/2026-12-29-wizard-closure.m
 Bring over supplement spells the existing engine can play. Keep their sources and limits visible
 and count the Revised SRD separately. Adds to DR-565. Source: asks/2026-12-29-extended-spells.md.
 
+### DR-567 · Fill the advancement paths of every playable calling · 2026-12-29 · active
+
+Give every playable calling features through level twenty. Keep training, the next level
+and the book on the same tables. Source: asks/2026-12-29-class-paths.md. Adds to DR-553.
+
 ### DR-592 · A virtue is what it inclines its bearer to, what it does as a fight begins, and an act of its own; two borne together are written as one is · 2026-12-29 · active
 
 "Demonstrate that these influence actual combat decisions, not just passive numerical bonuses." The lead's calls, which can be taken back:

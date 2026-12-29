@@ -20,7 +20,7 @@ export class Progression {
       const features = level > 1 ? Creation.features(classId, level - 1, level) : { abilities: [], traits: [] };
       const gains = [...features.abilities.map(a => Canon.abilities[a]!.name),
         ...features.traits.map(t => Canon.traits[t]!.name), ...slots.length > previous.length ? [`level ${slots.length} spells`] : []];
-      if (level % 5 === 0 && level < 20) {
+      if (Advancement.featLevel(level)) {
         const feat = this.feat(classId, level, held);
         if (feat) { held = [...held, feat]; gains.push(`a feat (${Canon.traits[feat]!.name}, or another)`); }
       }
@@ -30,10 +30,7 @@ export class Progression {
   }
   // The first feat a companion could take at a level, given those already taken: enough to know one is offered.
   static feat(classId: string, level: number, held: string[]): string | undefined {
-    return Object.entries(Canon.traits).find(([id, t]) => t.category === 'feat' && !t.unsupported
-      && t.requires?.class === classId && (t.requires?.level ?? 1) <= level && !held.includes(id)
-      && !(t.excludes ?? []).some(x => held.includes(x))
-      && !held.some(h => Canon.traits[h]?.excludes?.includes(id)))?.[0];
+    return Advancement.options(classId, level, held)[0];
   }
   static section(classId: string): Section {
     const c = Canon.classes[classId]!, rows = this.levels(classId);

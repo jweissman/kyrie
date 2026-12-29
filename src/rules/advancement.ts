@@ -78,6 +78,8 @@ export class Advancement {
       const gained = Math.max(1, roll + Fighting.statMod(creature.base.constitution))
         + Perks.triggers(creature.traits, 'onLevelUp').reduce((sum, t) => sum + t.maxHp, 0);
       creature.base.maxHp += gained; creature.state.hp += gained;
+      // A bard prepares the song learned at this level in the slot just earned.
+      events.push(...this.features(creature, level));
       const slots = Spellcasting.table(creature.classId, level, creature.base);
       if (slots.length) {
         // A level is taken at rest, with every slot ready; new slots are prepared with what the caster knows.
@@ -90,7 +92,6 @@ export class Advancement {
       // And every power point, as many more as the level gives (a psion's: see Spellcasting.points).
       const points = Spellcasting.points(creature.classId, level, creature.base);
       if (points) { creature.base.maxMana = creature.state.mana = points; }
-      events.push(...this.features(creature, level));
       // A level's development, spent on a point of any quality or a skill the calling teaches; and for a specialist
       // caster a new spell.
       const advances = creature.state.advances ??= { qualities: 0, spells: 0 };
@@ -99,20 +100,24 @@ export class Advancement {
       // A perk at every level gained (the owner, 1 December: "at least one perk per level"; OR-6093).
       advances.perks = (advances.perks ?? 0) + 1;
       // Orsino's feat at every fifth level short of twentieth, when the class has one left to offer.
-      if (level % 5 === 0 && level < 20 && this.offered(creature).length) {
+      if (this.featLevel(level) && this.offered(creature).length) {
         advances.feats = (advances.feats ?? 0) + 1;
       }
       events.push({ type: 'gain', turn: 0, actor: creature.id, target: creature.id, detail: `level ${level}`, amount: gained });
     }
     return events;
   }
+  static featLevel(level: number): boolean { return level > 0 && level % 5 === 0 && level < 20; }
   // What the next level brings in kind, besides the hit die and the quality point: the calling's techniques and
   // traits, and a new level of spells.
   static next(classId: string | undefined, level: number): string[] {
     if (level >= this.table.thresholds.length + 1) { return []; }
     const features = Creation.features(classId, level, level + 1);
     const [now, then] = [level, level + 1].map(l => Spellcasting.table(classId, l, {}).length);
+    const points = Spellcasting.points(classId, level + 1, {}) - Spellcasting.points(classId, level, {});
+    const feat = classId && this.featLevel(level + 1) && this.options(classId, level + 1).length;
     return [...features.abilities.map(a => Abilities.of(a)?.name ?? a),
+      ...points > 0 ? [`+${points} power points`] : [], ...feat ? ['a feat'] : [],
       ...features.traits.map(t => Traits.of(t)?.name ?? t), ...then! > now! ? [`spells of level ${then}`] : []];
   }
   // The calling's features for a level just reached: techniques learned, calling traits taken.
@@ -155,9 +160,11 @@ export class Advancement {
     return creature.state.advances?.feats && creature.state.hp > 0 ? this.offered(creature) : [];
   }
   static offered(creature: Creature): string[] {
-    const held = creature.traits ?? [];
+    return creature.classId ? this.options(creature.classId, creature.base.level, creature.traits) : [];
+  }
+  static options(classId: string, level: number, held: readonly string[] = []): string[] {
     return Object.entries(Traits.table()).filter(([id, t]) => t.category === 'feat' && !t.unsupported && !this.inert(t)
-      && t.requires?.class === creature.classId && (t.requires?.level ?? 1) <= creature.base.level && !held.includes(id)
+      && t.requires?.class === classId && (t.requires?.level ?? 1) <= level && !held.includes(id)
       && !(t.excludes ?? []).some(x => held.includes(x)) && !held.some(h => Traits.of(h)?.excludes?.includes(id)))
       .map(([id]) => id);
   }

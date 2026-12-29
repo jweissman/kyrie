@@ -42,62 +42,23 @@
         "chainmail"
       ],
       "features": [
-        {
-          "level": 2,
-          "abilities": [
-            "taunt"
-          ]
-        },
-        {
-          "level": 3,
-          "abilities": [
-            "set_spear",
-            "dig_in"
-          ]
-        },
-        {
-          "level": 4,
-          "abilities": [
-            "sweep"
-          ]
-        },
-        {
-          "level": 5,
-          "abilities": [
-            "vigor_up"
-          ]
-        },
-        {
-          "level": 6,
-          "abilities": [
-            "prepare_charge",
-            "charge"
-          ]
-        },
-        {
-          "level": 7,
-          "abilities": [
-            "rapid_strike"
-          ]
-        },
-        {
-          "level": 9,
-          "traits": [
-            "weapon_master"
-          ]
-        },
-        {
-          "level": 13,
-          "traits": [
-            "veteran"
-          ]
-        },
-        {
-          "level": 17,
-          "traits": [
-            "unbroken"
-          ]
-        }
+        {"level": 2, "abilities": ["taunt"]},
+        {"level": 3, "abilities": ["set_spear", "dig_in"]},
+        {"level": 4, "abilities": ["sweep"]},
+        {"level": 5, "abilities": ["vigor_up"]},
+        {"level": 6, "abilities": ["prepare_charge", "charge"]},
+        {"level": 7, "abilities": ["rapid_strike"]},
+        {"level": 8, "abilities": ["stand_between"]},
+        {"level": 9, "traits": ["weapon_master"]},
+        {"level": 11, "abilities": ["take_high_ground"]},
+        {"level": 12, "traits": ["hold_the_line"]},
+        {"level": 13, "traits": ["veteran"]},
+        {"level": 14, "abilities": ["riposte"]},
+        {"level": 16, "traits": ["heavy_blows"]},
+        {"level": 17, "traits": ["unbroken"]},
+        {"level": 18, "traits": ["battlefield_mastery"]},
+        {"level": 19, "traits": ["fleet"]},
+        {"level": 20, "traits": ["master_at_arms"]}
       ],
       "startingGear": [
         "torch",
@@ -164,6 +125,18 @@
         "wisdom": 1
       },
       "gold": 50,
+      "features": [
+        {"level": 2, "traits": ["arcane_study"]},
+        {"level": 4, "traits": ["dead_letters"]},
+        {"level": 6, "traits": ["countercharm"]},
+        {"level": 8, "traits": ["pierce_wards"]},
+        {"level": 12, "traits": ["held_mind"]},
+        {"level": 14, "traits": ["quick_formula"]},
+        {"level": 16, "traits": ["exact_word"]},
+        {"level": 18, "traits": ["wizard_resolve"]},
+        {"level": 19, "traits": ["unravel_wards"]},
+        {"level": 20, "traits": ["archmage"]}
+      ],
       "abilities": [
         "defend",
         "conjure_light"
@@ -444,57 +417,24 @@
         "studded"
       ],
       "features": [
-        {
-          "level": 2,
-          "traits": [
-            "first_blood"
-          ],
-          "abilities": [
-            "backstab"
-          ]
-        },
-        {
-          "level": 3,
-          "abilities": [
-            "hide"
-          ]
-        },
-        {
-          "level": 4,
-          "abilities": [
-            "smoke_screen"
-          ]
-        },
-        {
-          "level": 5,
-          "abilities": [
-            "poison_weapon"
-          ]
-        },
-        {
-          "level": 7,
-          "traits": [
-            "slippery"
-          ]
-        },
-        {
-          "level": 10,
-          "abilities": [
-            "rapid_strike"
-          ]
-        },
-        {
-          "level": 13,
-          "traits": [
-            "killing_eye"
-          ]
-        },
-        {
-          "level": 17,
-          "traits": [
-            "veteran"
-          ]
-        }
+        {"level": 2, "traits": ["first_blood"], "abilities": ["backstab"]},
+        {"level": 3, "abilities": ["hide"]},
+        {"level": 4, "abilities": ["smoke_screen"]},
+        {"level": 5, "abilities": ["poison_weapon"]},
+        {"level": 6, "traits": ["safecracker"]},
+        {"level": 7, "traits": ["slippery"]},
+        {"level": 8, "abilities": ["feint"]},
+        {"level": 9, "traits": ["fleet"]},
+        {"level": 10, "abilities": ["rapid_strike"]},
+        {"level": 11, "traits": ["roof_runner"]},
+        {"level": 12, "abilities": ["riposte"]},
+        {"level": 13, "traits": ["killing_eye"]},
+        {"level": 14, "traits": ["silent_entry"]},
+        {"level": 16, "abilities": ["snipe"]},
+        {"level": 17, "traits": ["veteran"]},
+        {"level": 18, "traits": ["weapon_master"]},
+        {"level": 19, "traits": ["narrow_escape"]},
+        {"level": 20, "traits": ["master_thief"]}
       ],
       "startingGear": [
         "thieves_tools"
@@ -565,6 +505,18 @@
         "charisma": 1
       },
       "gold": 15,
+      "features": [
+        {"level": 2, "traits": ["pastoral_care"]},
+        {"level": 4, "abilities": ["chant"]},
+        {"level": 6, "traits": ["sacred_courage"]},
+        {"level": 8, "traits": ["healing_hands"]},
+        {"level": 12, "abilities": ["hymn_of_valor"]},
+        {"level": 14, "traits": ["deathless_faith"]},
+        {"level": 16, "traits": ["diamond_body"]},
+        {"level": 18, "traits": ["unbroken"]},
+        {"level": 19, "traits": ["answered_prayer"]},
+        {"level": 20, "traits": ["hierophant"]}
+      ],
       "abilities": [
         "defend",
         "cure_minor",
@@ -861,42 +813,24 @@
         "studded"
       ],
       "features": [
-        {
-          "level": 2,
-          "abilities": [
-            "charm"
-          ]
-        },
-        {
-          "level": 3,
-          "abilities": [
-            "taunt"
-          ]
-        },
-        {
-          "level": 5,
-          "abilities": [
-            "riposte"
-          ]
-        },
-        {
-          "level": 7,
-          "traits": [
-            "slippery"
-          ]
-        },
-        {
-          "level": 9,
-          "abilities": [
-            "major_inspire"
-          ]
-        },
-        {
-          "level": 12,
-          "traits": [
-            "held_mind"
-          ]
-        }
+        {"level": 2, "abilities": ["charm"]},
+        {"level": 3, "abilities": ["taunt", "invisibility"]},
+        {"level": 4, "traits": ["balladeer"]},
+        {"level": 5, "abilities": ["riposte"]},
+        {"level": 6, "abilities": ["haste"]},
+        {"level": 7, "traits": ["slippery"]},
+        {"level": 8, "abilities": ["mirror_image"]},
+        {"level": 9, "abilities": ["major_inspire", "confusion"]},
+        {"level": 11, "traits": ["stagecraft"]},
+        {"level": 12, "traits": ["held_mind"], "abilities": ["persistent_image"]},
+        {"level": 13, "abilities": ["hymn_of_valor"]},
+        {"level": 14, "traits": ["refrain"]},
+        {"level": 15, "abilities": ["mass_suggestion"]},
+        {"level": 16, "traits": ["fleet"]},
+        {"level": 17, "abilities": ["greater_heroism"]},
+        {"level": 18, "traits": ["diamond_body"], "abilities": ["mass_invisibility"]},
+        {"level": 19, "abilities": ["mislead"]},
+        {"level": 20, "traits": ["voice_of_legend"]}
       ],
       "startingGear": [
         "musical_instrument"
@@ -1135,48 +1069,23 @@
         "scale"
       ],
       "features": [
-        {
-          "level": 2,
-          "abilities": [
-            "set_spear"
-          ]
-        },
-        {
-          "level": 3,
-          "abilities": [
-            "hide"
-          ]
-        },
-        {
-          "level": 4,
-          "abilities": [
-            "summon_animal"
-          ]
-        },
-        {
-          "level": 7,
-          "abilities": [
-            "arrow_volley"
-          ]
-        },
-        {
-          "level": 10,
-          "traits": [
-            "weapon_master"
-          ]
-        },
-        {
-          "level": 13,
-          "abilities": [
-            "rapid_fire"
-          ]
-        },
-        {
-          "level": 17,
-          "traits": [
-            "veteran"
-          ]
-        }
+        {"level": 2, "abilities": ["set_spear"]},
+        {"level": 3, "abilities": ["hide"]},
+        {"level": 4, "abilities": ["summon_animal"]},
+        {"level": 6, "abilities": ["overwatch"]},
+        {"level": 7, "abilities": ["arrow_volley"]},
+        {"level": 8, "traits": ["trailblazer"]},
+        {"level": 9, "abilities": ["take_high_ground"]},
+        {"level": 10, "traits": ["weapon_master"]},
+        {"level": 11, "abilities": ["snipe"]},
+        {"level": 12, "traits": ["stalker"]},
+        {"level": 13, "abilities": ["rapid_fire"]},
+        {"level": 14, "traits": ["fleet"]},
+        {"level": 16, "traits": ["slippery"]},
+        {"level": 17, "traits": ["veteran"]},
+        {"level": 18, "traits": ["killing_eye"]},
+        {"level": 19, "traits": ["weathered"]},
+        {"level": 20, "traits": ["peerless_hunter"]}
       ],
       "startingGear": [
         "shortbow",
@@ -1273,48 +1182,24 @@
         "cloth"
       ],
       "features": [
-        {
-          "level": 2,
-          "abilities": [
-            "dodge"
-          ]
-        },
-        {
-          "level": 3,
-          "traits": [
-            "fleet"
-          ]
-        },
-        {
-          "level": 5,
-          "abilities": [
-            "second_wind"
-          ]
-        },
-        {
-          "level": 7,
-          "abilities": [
-            "rapid_strike"
-          ]
-        },
-        {
-          "level": 10,
-          "traits": [
-            "diamond_body"
-          ]
-        },
-        {
-          "level": 13,
-          "traits": [
-            "veteran"
-          ]
-        },
-        {
-          "level": 17,
-          "traits": [
-            "unbroken"
-          ]
-        }
+        {"level": 2, "abilities": ["dodge"]},
+        {"level": 3, "traits": ["fleet"]},
+        {"level": 4, "traits": ["sure_footing"]},
+        {"level": 5, "abilities": ["second_wind"]},
+        {"level": 6, "traits": ["slippery"]},
+        {"level": 7, "abilities": ["rapid_strike"]},
+        {"level": 8, "abilities": ["riposte"]},
+        {"level": 9, "traits": ["held_mind"]},
+        {"level": 10, "traits": ["diamond_body"]},
+        {"level": 11, "traits": ["weapon_master"]},
+        {"level": 12, "abilities": ["take_high_ground"]},
+        {"level": 13, "traits": ["veteran"]},
+        {"level": 14, "abilities": ["reversal"]},
+        {"level": 16, "traits": ["iron_palm"]},
+        {"level": 17, "traits": ["unbroken"]},
+        {"level": 18, "abilities": ["whirlwind"]},
+        {"level": 19, "traits": ["empty_mind"]},
+        {"level": 20, "traits": ["perfect_self"]}
       ],
       "startingGear": [
         "robe",
@@ -1411,36 +1296,23 @@
         "chalk"
       ],
       "features": [
-        {
-          "level": 2,
-          "traits": [
-            "held_mind"
-          ]
-        },
-        {
-          "level": 5,
-          "traits": [
-            "fleet"
-          ]
-        },
-        {
-          "level": 9,
-          "traits": [
-            "diamond_body"
-          ]
-        },
-        {
-          "level": 13,
-          "traits": [
-            "slippery"
-          ]
-        },
-        {
-          "level": 17,
-          "traits": [
-            "veteran"
-          ]
-        }
+        {"level": 2, "traits": ["held_mind"]},
+        {"level": 3, "abilities": ["thought_spike"]},
+        {"level": 4, "traits": ["inner_eye"]},
+        {"level": 5, "traits": ["fleet"]},
+        {"level": 6, "abilities": ["mind_wave"]},
+        {"level": 7, "traits": ["star_reader"]},
+        {"level": 8, "abilities": ["thought_lock"]},
+        {"level": 9, "traits": ["diamond_body"]},
+        {"level": 11, "abilities": ["psychic_lance"]},
+        {"level": 12, "abilities": ["psychic_renewal"], "traits": ["inner_citadel"]},
+        {"level": 13, "traits": ["slippery"]},
+        {"level": 14, "abilities": ["psychic_storm"]},
+        {"level": 16, "abilities": ["mind_prison"]},
+        {"level": 17, "traits": ["veteran"]},
+        {"level": 18, "abilities": ["mind_rupture"]},
+        {"level": 19, "traits": ["foreknowledge"]},
+        {"level": 20, "traits": ["perfect_perception"]}
       ],
       "proficiencies": {
         "weapons": {
@@ -1477,18 +1349,14 @@
       },
       "powers": {
         "attribute": "intelligence",
-        "points": [
-          2,
-          6,
-          11
-        ]
+        "points": [2, 6, 11, 17, 25, 35, 46, 58, 72, 88, 106, 126, 147, 170, 195, 221, 250, 280, 311, 343]
       },
       "source": {
         "kyr": true,
         "srd35": "class:psion",
         "conversion": "srd35-westernesse-v1",
         "fidelity": "adapted",
-        "notes": "The 3.5 SRD's Psion (OR-2440), a proof slice of its first three levels in the game's 5e-shaped rules. A d6 hit die for the psion's d4, as the wizard's in 5e; Intelligence its key; power points 2, 6 and 11 at the first three levels with the Intelligence modifier added (the SRD's bonus points, simplified), all back on a long rest (camp_recovery), two on a night in the open, as a rough rest gives one slot; three powers known at first level, Mind Thrust and Inertial Armor and its discipline's own (the seer's Defensive Precognition, the telepath's Empathy), each spending its points as stated. The psion's weapons (club, dagger, crossbows, quarterstaff, shortspear) as the light of those kinds; no armour, and none hinders a power. Its saves are the game's by ability, as every calling's (none is proficient in a save), its Intelligence and Wisdom placed high, and at the second level a held mind (held_mind: better saves against magic and madness), the 5e psion's saves of the mind; Mind Thrust's DC is the SRD's 10 + the power's level + the Intelligence modifier. Past the third level it is not yet the SRD's: a level above keeps the third's points, and the calling traits it takes at the fifth, ninth, thirteenth and seventeenth (fleet, diamond_body, slippery, veteran: a mind a moment ahead, schooled against harm) stand for the psion's higher powers until they are built (OR-2445). Omitted: the other four disciplines, the psicrystal, powers known past the first level, and the world's people drawn to it (drawn: false)."
+        "notes": "Uses the Revised SRD psion base power points through level twenty, plus the positive Intelligence modifier. Kyr uses a d6 hit die, two disciplines, fixed power costs, class traits and a smaller selection of powers. A long rest restores the pool."
       },
       "practice": "A thrust of the will, and a few points of it a day, with a ward of its own. Reads what others feel, or sees a blow before it falls."
     },
@@ -1509,42 +1377,23 @@
         "defend"
       ],
       "features": [
-        {
-          "level": 3,
-          "traits": [
-            "fleet"
-          ]
-        },
-        {
-          "level": 6,
-          "traits": [
-            "held_mind"
-          ]
-        },
-        {
-          "level": 9,
-          "traits": [
-            "slippery"
-          ]
-        },
-        {
-          "level": 12,
-          "traits": [
-            "veteran"
-          ]
-        },
-        {
-          "level": 15,
-          "traits": [
-            "unbroken"
-          ]
-        },
-        {
-          "level": 18,
-          "traits": [
-            "weapon_master"
-          ]
-        }
+        {"level": 2, "traits": ["odd_jobs"]},
+        {"level": 3, "traits": ["fleet"]},
+        {"level": 4, "abilities": ["second_wind"]},
+        {"level": 6, "traits": ["held_mind"]},
+        {"level": 7, "traits": ["forager"]},
+        {"level": 8, "abilities": ["dig_in"]},
+        {"level": 9, "traits": ["slippery"]},
+        {"level": 11, "traits": ["earthworks"]},
+        {"level": 12, "traits": ["veteran"]},
+        {"level": 13, "abilities": ["stand_between"]},
+        {"level": 14, "traits": ["farm_strength"]},
+        {"level": 15, "traits": ["unbroken"]},
+        {"level": 16, "abilities": ["long_breath"]},
+        {"level": 17, "traits": ["winter_hardy"]},
+        {"level": 18, "traits": ["weapon_master"]},
+        {"level": 19, "abilities": ["guard"]},
+        {"level": 20, "traits": ["pillar_of_the_village"]}
       ],
       "playable": true,
       "adventuring": false,
@@ -1618,42 +1467,23 @@
         "defend"
       ],
       "features": [
-        {
-          "level": 3,
-          "abilities": [
-            "feint"
-          ]
-        },
-        {
-          "level": 6,
-          "abilities": [
-            "guard"
-          ]
-        },
-        {
-          "level": 9,
-          "traits": [
-            "held_mind"
-          ]
-        },
-        {
-          "level": 12,
-          "traits": [
-            "veteran"
-          ]
-        },
-        {
-          "level": 15,
-          "traits": [
-            "weapon_master"
-          ]
-        },
-        {
-          "level": 18,
-          "traits": [
-            "unbroken"
-          ]
-        }
+        {"level": 2, "traits": ["etiquette"]},
+        {"level": 3, "abilities": ["feint"]},
+        {"level": 4, "abilities": ["inspire"]},
+        {"level": 6, "abilities": ["guard"]},
+        {"level": 7, "traits": ["court_education"]},
+        {"level": 8, "abilities": ["riposte"]},
+        {"level": 9, "traits": ["held_mind"]},
+        {"level": 11, "traits": ["court_intrigue"]},
+        {"level": 12, "traits": ["veteran"]},
+        {"level": 13, "abilities": ["major_inspire"]},
+        {"level": 14, "abilities": ["overwatch"]},
+        {"level": 15, "traits": ["weapon_master"]},
+        {"level": 16, "traits": ["commanding_voice"]},
+        {"level": 17, "abilities": ["hymn_of_valor"]},
+        {"level": 18, "traits": ["unbroken"]},
+        {"level": 19, "traits": ["fleet"]},
+        {"level": 20, "traits": ["sovereign"]}
       ],
       "playable": true,
       "adventuring": false,

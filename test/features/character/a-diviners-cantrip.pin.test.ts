@@ -25,7 +25,8 @@ describe('Character › A diviner\'s cantrip', () => {
     expect(statuses.focus!.modifiers).toMatchObject({ toHit: 2, bonusSpellDC: 2, saves: { magic: 3 } });
   });
   it('a diviner begins knowing Minor Foretelling', () => {
-    expect(SpellSelection.plan(Traits.of('diviner')!).cantrips).toEqual(['count_the_teeth', 'minor_foretelling']);
+    expect(SpellSelection.plan(Traits.of('diviner')!).cantrips)
+      .toEqual(['count_the_teeth', 'detect_magic', 'minor_foretelling', 'read_magic']);
   });
   it('a mage is not offered Focused Casting, which would do nothing', () => {
     const c = new Content('focused').createCreature(ItemCatalog.canon, 'm', { raceId: 'human', classId: 'mage' });

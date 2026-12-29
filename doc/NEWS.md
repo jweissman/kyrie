@@ -76,6 +76,10 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
   per unwilling creature. Mass Endurance counts a resisting creature against its limit. The four alignment auras
   protect the caster’s rank (DR-552).
 
+- **All ten callings through level twenty** (DR-567). Each level gained teaches a technique,
+  gives a calling trait, opens a spell tier or offers a feat. Every calling can choose feats
+  at five, ten and fifteen. Each has its own final gift. Bards prepare a new spell as its
+  tier opens. Mystics learn stronger powers and reach 343 base points at twenty.
 - **Magic beyond the SRD** (DR-566). Wizards can hurl eleven kinds of orb. Electricity can
   entangle a foe in metal armour. Superior Invisibility hides a friend even from See Invisibility.
   A sphere pursues a foe, a deluge rains colours on a rank, Frostfell freezes the living and

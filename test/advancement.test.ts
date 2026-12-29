@@ -57,7 +57,7 @@ describe('advancement', () => {
     const dori = make(), hp = dori.base.maxHp;
     dori.state.experience = 3000;
     const events = Advancement.train(dori, 'seed');
-    expect(events.map(e => e.type === 'gain' && e.detail)).toEqual(['level 2', 'level 3']);
+    expect(events.map(e => 'detail' in e && e.detail)).toEqual(['Pastoral care', 'level 2', 'level 3']);
     expect(dori.base.level).toBe(3);
     expect(dori.base.maxHp).toBeGreaterThan(hp + 1);
     // A level is taken at rest: every slot is ready, and the new second-level slot holds a second-level prayer.
@@ -212,10 +212,11 @@ describe('a skill taken up with a level', () => {
     const roll = () => CombatChecks.made(CombatProjection.fighter(catalog, mage, 'fighters'), 'concentration',
       { die: 10, turn: 1, difficulty: 15 });
     expect(roll().trained).toBe(0);
+    expect(roll().racial).toBe(2); // Arcane study applies even before training.
     Advancement.school(catalog, mage, 'concentration');
     expect(roll().trained).toBe(2);
     mage.traits = [...mage.traits ?? [], 'skill_focus_concentration'];
-    expect(roll().racial).toBe(3);
+    expect(roll().racial).toBe(5);
     expect(roll().rolled).toBe(10 + Checks.total(catalog, mage, 'concentration'));
     const fighter = CombatProjection.fighter(catalog, mage, 'fighters');
     expect(fighter.skills).toContain('lore');

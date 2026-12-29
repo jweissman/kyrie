@@ -22,7 +22,7 @@ import making from '../../../data/origins/making.json';
 // sociological commentary for the professions"; OR-2513). Every calling offered has its page, the same in creation's
 // book (read from its figure) and in the encyclopedia's Callings chapter: its statbox from the catalog as the engine
 // plays it (its six, its hit die, the quality it leans on, its saves, armour, weapons and what it carries),
-// its levels from the first to the fifth (the mystic's three, as far as it is built), its definition, its place among
+// its levels from the first to the twentieth, its definition, its place among
 // folk under four heads, and its ways where it has them. What every calling has alike is not said on each.
 const names = { human: { she: ['Wenna'], he: ['Odo'], they: ['Wren'] } };
 const core: Setting = { title: 'Marshfen', generated: true, pitch: { heading: '', text: '' }, names,
@@ -43,10 +43,10 @@ describe('Character › Each calling\'s page, a page deep', () => {
       expect([card.id, entry.statbox!.map(([k]) => k).filter(k => lines.includes(k))]).toEqual([card.id, lines]);
       expect(entry.statbox!.find(([k]) => k === 'Hit die')![1]).toBe(`d${c.hitDie}`);
       expect(entry.scores!.map(([k]) => k)).toEqual(['Str', 'Dex', 'Con', 'Int', 'Wis', 'Cha']);
-      // To the twentieth level (OR-9720), or as far as it is built (the mystic's three, OR-2440), each by the
+      // To the twentieth level (OR-9720), each by the
       // experience the rules' table reaches it at, and what is taken at it: a perk at every level after the first, a
       // feat at the fifths where the calling has one left.
-      const top = card.id === 'mystic' ? 3 : 20;
+      const top = 20;
       const levels = Array.from({ length: top }, (_, i) => i + 1);
       expect([card.id, entry.levels!.map(l => l.level)]).toEqual([card.id, levels]);
       expect([card.id, entry.levels!.map(l => l.experience)])
@@ -54,7 +54,7 @@ describe('Character › Each calling\'s page, a page deep', () => {
       expect([card.id, entry.levels!.slice(1).every(l => l.takes?.[0] === 'a perk')]).toEqual([card.id, true]);
       expect(entry.levels![0]!.gains[0]).toMatch(/^Begins knowing /);
       const feats = entry.levels!.flatMap(l => (l.takes ?? []).filter(t => t.startsWith('a feat')).map(() => l.level));
-      expect([card.id, feats.every(l => l % 5 === 0 && l < 20)]).toEqual([card.id, true]);
+      expect(feats, card.id).toEqual([5, 10, 15]);
       // Its definition, then its place among folk, one account, never under heads; each paragraph short.
       expect(entry.text![0]).toEqual({ text: c.defined! });
       expect([card.id, entry.text!.slice(1)]).toEqual([card.id, account(card.id).map(text => ({ text }))]);
