@@ -41,6 +41,25 @@ describe('an aim set aside, the other met', () => {
     t.follow('delve');
     expect(lines()).toEqual([]);
   });
+  // "Resolve to pick the wild thyme", lit and first, took the place of the search for a sister with no word of her
+  // (OR-12477; impatient-presser-v3-12, P147 and P153). A row that would is only offered while the aim followed waits.
+  it('is named on each row that takes up another, and what is pressed says that it is kept', async () => {
+    const more = barrow.replace('  Company party', `  Objective bread when not told(party) toward mill "Fetch bread from {mill}.".
+  Place mill "the mill" is room outdoors. Passage lane "the lane" is path between mouth and mill.
+  Company party`);
+    const t = await Tiny.start(more, { horizon: ['needs', 'inhabitants', 'conflict'] });
+    const row = () => t.glance.acts.find(a => a.command?.startsWith('follow:'))?.label;
+    await t.perform('go(t__track,t__mouth)');
+    expect(row() ?? '').not.toContain('putting off');
+    t.follow('delve');
+    // It has its own step, the way down: no other is offered.
+    expect(row()).toBeUndefined();
+    await t.perform('go(t__stair,t__cell)');
+    expect(row()).toEndWith(', putting off your aim to bring the ring up out of the barrow');
+    await t.perform(t.glance.acts.find(a => a.command?.startsWith('follow:'))!.command!);
+    expect(t.leaf.exchange!.lines.map(l => l.text).join(' '))
+      .toContain('The one before it, to bring the ring up out of the barrow, is kept among your aims.');
+  });
   it('is named alone where nothing says for what', () => {
     expect(AimSaid.waitsAside('Find Sarra. She went down.')).toBe('An aim you set aside waits: Find Sarra.');
   });

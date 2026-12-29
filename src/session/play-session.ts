@@ -412,7 +412,9 @@ export class PlaySession {
   private follow(aim: string): CampaignEvent {
     // `follow:` alone lets the aim go (none is followed again); else the aim must be one held now, or one of what was
     // asked after (a stale one is refused: Pursuit.follow).
-    const was = Undertakings.held(this.campaign).find(o => o.id !== aim && o.id === this.campaign.following?.id);
+    // One set aside before, that still waits, is kept so too, and said to be (SetAsideWaits).
+    const { following, setAside } = this.campaign, last = following?.id ?? setAside.at(-1);
+    const was = Undertakings.held(this.campaign).find(o => o.id !== aim && o.id === last);
     Pursuit.follow(this.campaign, aim || undefined);
     const held = aim ? Undertakings.held(this.campaign).find(o => o.id === aim) : undefined;
     this.steps.push({ command: `follow:${aim}`, digest: Digest.of(this.campaign) });
