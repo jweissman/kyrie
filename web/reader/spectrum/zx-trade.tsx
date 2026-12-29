@@ -30,7 +30,8 @@ export class ZxTrade {
     // among the page's four, as rule 10 asks (OR-9020), its entries turned within it.
     const fixed = t.list ? rows.length - t.list.rows.length : 0;
     return { kind: 'trade', paged: !t.list, ...fixed ? { fixed, keeps: `trade:${who.id}:${t.page.at}` } : {},
-      id: `trade:${who.id}:${frame.screen.elapsed}:${t.lines.length}:${t.page.at}`,
+      // Its first page, where to buy or to sell is asked, a screen apart from the side come to: each lights its own row.
+      id: `trade:${who.id}:${frame.screen.elapsed}:${t.lines.length}:${t.page.at}:${t.list?.id ?? ''}`,
       diamond: ZxPlay.diamond(app, frame), head: ['TRADE', ZxPages.plain(Words.upper(frame.screen.place.name))],
       status: purse.uncounted ? 'PURSE NOT COUNTED' : `${purse.coin} ${(purse.currency ?? 'coin').toUpperCase()}`, title: ZxPages.plain(who.name),
       ...ZxPlay.toast(frame), ...ZxPlay.asked(frame),
