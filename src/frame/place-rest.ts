@@ -81,6 +81,10 @@ export class PlaceRest {
     return [...this.flat(page.frame, page.menu, rest, { bumped: late, told: [] }).rows,
       ...TimeRow.of(seats.kept.filter(c => this.kind(c) === 'time'))];
   }
+  // How many they are, asked of each way the place could be laid (Gathering): in no order, which is dear to work out.
+  static count(page: RestingPage, seats: Pick<Seats, 'bumped' | 'kept'>): number {
+    return this.behind(page, seats).rest.length + TimeRow.of(seats.kept.filter(c => this.kind(c) === 'time')).length;
+  }
   // What never stands on the pages past the four (OR-8098, the lead's call of 10 December: "sanely ordered and
   // hierarchized"): what is spent here (Glance.spent: done with nothing new, the owner's ruling of 1 December: never in
   // the four; past them, off the pages until it is renewed), and the rules' tries at a way (pushing, listening at a
