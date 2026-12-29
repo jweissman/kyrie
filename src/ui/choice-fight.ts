@@ -92,9 +92,12 @@ export class ChoiceFight {
   // As heard, or by its sign where it lies in wait and makes no sound, with why it changed (ForecastCause).
   private static hear(r: Reckoned, signed = false): string {
     const by = r.apt ? ChoiceFight.apt : ChoiceFight.doubtful(r) ? ChoiceFight.doubt : ChoiceFight.heard[r.danger];
-    const said = signed ? by.replace('By the sound of it', 'By the look of it') : by;
+    const said = (signed ? by.replace('By the sound of it', 'By the look of it') : by)
+      + (r.long ? ChoiceFight.long : '');
     return r.cause ? ForecastCause.told(said, r.cause) : said;
   }
+  // One the page it opens will say is long says so first, naming nobody (OR-13502).
+  static readonly long = ' It would be long: your weapons would barely bite.';
   // A hard fight the company would win less than three times in four: never said to be likely won, heard as met
   // (OR-10431; DangerSense's judge, by the odds its words claim).
   private static doubtful(r: Reckoned): boolean { return r.danger === 'hard' && (r.odds?.[0] ?? 1) < DangerSense.likely; }

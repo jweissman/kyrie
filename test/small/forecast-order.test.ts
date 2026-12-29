@@ -7,6 +7,7 @@ import { ForecastScopes } from '../../src/presentation/forecast-scope';
 import type { Memo } from '../../src/presentation/forecast-cause';
 import { PlayerView } from '../../src/presentation/player-view';
 import type { Trial } from '../../src/presentation/rehearsed';
+import { ChoiceFight } from '../../src/ui/choice-fight';
 import { Wounded } from '../support/wounded';
 
 // A forecast moves nothing in the game it forecasts (OR-9403): what is reckoned of a band, and what a player away from
@@ -57,6 +58,21 @@ describe('a forecast asked for beside the game', () => {
     const said = () => DangerSense.of(battle).mortal, ahead = () => DangerSense.assault(c, band)?.mortal;
     expect(either(said, ahead)).toEqual([true, true]);
     expect(either(ahead, said)).toEqual([true, true]);
+    battle.close();
+  });
+  // The pipe-gallery's dead were "easily won … no match for you" on the way in, and the page it opened said "though not
+  // unhurt" and that it would be long (impatient-presser-v3-12, P103; OR-13502): the page read what the company would
+  // come to by striking first, and the row left out that it was long.
+  it('says of a band that falls on the company what the way in to it said, though striking first was reckoned too', async () => {
+    const { c, band, joined } = await met();
+    given((_, inIt) => ({ ...trial(true), hurt: inIt ? 0 : 0.5, blunted: 1 }));
+    const row = ChoiceFight.of({ id: 'go' } as never, { arrival: band }, DangerSense.reckon.bind(DangerSense, c));
+    expect([DangerSense.reckon(c, band)?.danger, row?.danger]).toEqual(['fair', 'slight']);
+    expect(row?.text).toBe('By the sound of it, what is in there is no match for you. '
+      + 'It would be long: your weapons would barely bite.');
+    const battle = joined(), page = DangerSense.of(battle);
+    expect([page.danger, page.text]).toEqual(['slight', 'They are no match for you. It will be long: your weapons barely bite them.']);
+    expect(DangerSense.known(battle)).toEqual({ reckoning: page, fresh: true });
     battle.close();
   });
   it('leaves what a player away from the page does in the fight as it was', async () => {
