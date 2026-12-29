@@ -111,17 +111,25 @@ const track = (kept = 'outdoors') => `
   Objective corrow when not (been(party, west) or been(party, gate)) toward west "Take the west track from {clearing}.".
   Goal false.`;
 describe('an aim at a place in the woods that the company was told the way to', () => {
-  it('leads there by that way, a stretch at a time, past a nearer field and never back out of the woods', async () => {
-    const t = await Tiny.start(track(), { party, horizon: ['inhabitants'] });
-    await t.play('>t__edge');
+  // The gold's presses from where a company has walked to, each with where it comes to.
+  const presses = async (...way: string[]) => {
+    const t = await Tiny.start(track(), { party, horizon: ['inhabitants'] }), led: string[] = [];
+    await t.play(...way);
     t.follow('corrow');
-    const led: string[] = [];
-    for (let n = 0; n < 3; n++) {
-      led.push(t.gold.map(a => a.label).join());
+    while (led.length < 6 && t.where() !== 't__west') {
+      const label = t.gold.map(a => a.label).join();
       await t.perform(t.glance.acts.find(a => a.continues)!.command!);
+      led.push(`${label}: ${t.where()!.slice(3)}`);
     }
-    expect(led).toEqual(['To the old ride', 'To the burners\' clearing', 'To the west track']);
-    expect(t.where()).toBe('t__west');
+    return led;
+  };
+  const told = ['To the old ride: ride', "To the burners' clearing: clearing", 'To the west track: west'];
+  it('leads there by that way, a stretch at a time, past a nearer field and never back out of the woods', async () => {
+    expect(await presses()).toEqual(['Into the old woods: edge', ...told]);
+  });
+  // Ground walked is gone over whole (OR-13449), and what was only told of is gone a stretch at a time from its end.
+  it('goes whole over as much of that way as it has walked, and on from there as it was told', async () => {
+    expect(await presses('>t__edge', '>t__ride', '>t__clearing', '>t__ride', '>t__edge', '>t__green')).toEqual(told.slice(1));
   });
   it('tells no way through rooms not yet seen under a roof', async () => {
     const t = await Tiny.start(track('indoors'), { party, horizon: ['inhabitants'] });
