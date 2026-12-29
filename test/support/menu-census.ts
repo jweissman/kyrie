@@ -82,8 +82,9 @@ export class MenuCensus {
   static unreached(frame: Frame): string[] {
     const first = frame.question?.place;
     if (!first) { return []; }
-    const rows = AskedRows.whole(frame, Array.from({ length: first.page.of }, (_, n) =>
-      MenuTree.question(frame, { kind: 'place', page: n }).place?.rows ?? []).flat());
+    const own = Array.from({ length: first.page.of }, (_, n) =>
+      MenuTree.question(frame, { kind: 'place', page: n }).place?.rows ?? []).flat();
+    const rows = [...AskedRows.whole(frame, own), ...AskedRows.marked(frame, own)];
     // The way back is its way's own row (WayBack), and stands for the tries at that way as the way does
     // (PlaceRest.gone).
     const back = frame.leaf.glance?.back;

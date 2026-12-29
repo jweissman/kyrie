@@ -62,7 +62,7 @@ describe('ground the company knows', () => {
     const pages = Array.from({ length: page(0).page.of }, (_, n) => page(n).rows.map(r => r.label));
     expect((t.screen.around ?? []).filter(d => d.round).map(d => d.name))
       .toEqual(['the mouth', 'the stair', 'the crypt']);
-    expect(pages[0]).toEqual(['To the green', 'To the sump', 'Search here', 'Back to the adit']);
+    expect(pages[0]).toEqual(['Out to the green', 'To the sump', 'Search here', 'Back to the adit']);
     expect(pages.flat().filter(r => /mouth|stair|crypt/.test(r))).toEqual([]);
     expect(await walked(t, 'home', 't__inn')).toEqual([['Out to the green', 't__green'], ['To the inn', 't__inn']]);
     // Down to the door of the ruin, and then as far within it as it has been: a town's walks go into no site.

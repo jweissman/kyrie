@@ -61,6 +61,16 @@ describe('the ways to let time pass', () => {
     const dark = new Pages(await start(four.replaceAll('is room outdoors', 'is room underground')));
     expect(dark.rows.at(-1)).toContain('Wait…');
   });
+  // Where a foe stands there is one way only to wait, which the time mark has nothing to ask of (a mage by the nest
+  // under s4, 29 December: Stand your ground was on no page and behind no mark).
+  it('are a row still where there is but one, a foe standing by', async () => {
+    const t = await Tiny.start(`${green(3, 0).replace('of 1 at green', 'of 1 at lane0')}
+      Person wolf "the grey shape" at green { Role "a grey shape". Species wolf. Level 2. Temperament territorial.
+        Lair green. }`, { horizon: ['inhabitants', 'canon'], party: [{ name: 'Sable', raceId: 'human', classId: 'mage' }] });
+    await t.play('To the green');
+    const { rows } = new Pages(t);
+    expect([rows.map(p => p.length), rows.at(-1)]).toEqual([[4, 1], ['Stand your ground']]);
+  });
   // The night sky is one of them, once a night, and no row of its own.
   it('are an hour, the night sky and until first light after dark', async () => {
     const t = await start(green(2, 0)), asked = () => new Pages(t).asked({ asking: TimeRow.id }).rows.map(r => r.label);

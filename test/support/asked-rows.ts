@@ -2,6 +2,7 @@ import type { Frame } from '../../src/creation/protocol';
 import { MenuTree } from '../../src/frame/menu-tree';
 import { GatheredRow } from '../../src/frame/gathered-row';
 import { TimeRow } from '../../src/frame/time-row';
+import { Surfaces } from '../../src/presentation/surfaces';
 import type { Choice } from '../../src/presentation/choice-list';
 
 // The place's own rows that ask for one of several in place of the four (OR-13284): how long to wait (TimeRow), and
@@ -21,6 +22,12 @@ export class AskedRows {
     return Array.from({ length: (page(0)?.page.of ?? 1) - 1 }, (_, n) => (page(n)?.rows ?? [])
       .filter(r => !!r.command && !/^focus:(place|page)/.test(r.command)).map(r => ({ row: r, presses: n + 1 })))
       .flat();
+  }
+  // The ways to let time pass that the time mark asks among, where no page of the place has the row for it
+  // (PlaceRest.pages: a wait alone is no page): none where neither has it.
+  static marked(frame: Frame, rows: readonly Choice[]): Choice[] {
+    if (rows.some(r => TimeRow.is(r)) || !Surfaces.lens(frame.leaf.glance?.rail, 'wait')) { return []; }
+    return this.behind(frame, { id: TimeRow.id, command: `focus:ask:${TimeRow.id}` }).map(b => b.row);
   }
   // A page's rows, each such row given as those it asks among.
   static whole(frame: Frame, rows: readonly Choice[]): Choice[] {

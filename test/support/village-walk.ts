@@ -49,12 +49,14 @@ export class VillageWalk {
     return this.wrong(s => [...s.leaves.length > 2 ? [`${s.leaves.length} pages`] : [],
       ...s.leaves.filter(p => p.rows.length + p.controls.length > 4).map(p => `more than four rows on page ${p.page.at}`)]);
   }
-  // A way to let time pass that is a row of the place; or a place without the one row for it, or one that asks nothing.
+  // A way to let time pass that is a row of the place; or a place without the one row for it, on its pages or behind
+  // the time mark (OR-12096), or one that asks nothing.
   waits(): string[] {
     return this.wrong(s => {
       const rows = VillageWalk.rows(s), own = rows.filter(r => ChoiceKind.time.has(r.does ?? '')).map(r => r.label);
       const asks = rows.filter(r => r.id === TimeRow.id);
-      return [...own, ...asks.length === 1 ? [] : [`${asks.length} rows for time`],
+      const marked = AskedRows.marked(s.frame, rows).length > 1;
+      return [...own, ...asks.length === 1 || marked ? [] : [`${asks.length} rows for time`],
         ...asks.every(r => AskedRows.behind(s.frame, r).length > 1) ? [] : ['no waits asked for']];
     });
   }

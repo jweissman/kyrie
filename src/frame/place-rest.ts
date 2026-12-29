@@ -70,7 +70,9 @@ export class PlaceRest {
       : this.turned(frame, menu, { four, told, rest: others.filter(c => !near.includes(c)),
         bumped: late.filter(c => !near.includes(c)) });
     const done = QuestionPages.onward(base, acts, 'Things here'), left = waited ? [] : waits;
-    const apart = QuestionPages.full(done) && Surfaces.lens(frame.leaf.glance?.rail, 'wait') ? left : [];
+    // Only where it asks for how long: a lone way to wait asks nothing, and stays a row (Stand your ground, by a foe).
+    const asks = left.some(c => c.id === TimeRow.id) && Surfaces.lens(frame.leaf.glance?.rail, 'wait');
+    const apart = asks && QuestionPages.full(done) ? left : [];
     const rested = apart.length ? done : QuestionPages.onward(done, left, 'Time');
     const { pages, counted } = DangerRows.paged(frame, rested, runs, came);
     return { pages: [...pages, ...QuestionPages.counted(mine!.rows, 'Yourself')], chain: pages.length, counted, apart };
