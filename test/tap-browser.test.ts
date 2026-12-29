@@ -26,7 +26,8 @@ class Tapping {
     const search = '.scene-rail .rail-mark.by-glyph[data-act]';
     if (await page.locator(search).count()) { return search; }
     if (!await page.locator('.glance .lens-time').count()) { await d.click('.rail-mark.opens-wait'); }
-    return '.glance .lens-time [data-act]';
+    // Of its rows the acts, no way among them: what the scene leads with stands over a lens (LensKept).
+    return '.glance .lens-time [data-act]:not([data-act^="exit:"]):not([data-act^="travel:"])';
   }
 }
 

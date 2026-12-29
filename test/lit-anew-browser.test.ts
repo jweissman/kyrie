@@ -47,10 +47,15 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the light on a page that stands whi
         expect([n, on]).toEqual([n, now.lit]);
         seen.push(now.lit);
       }
-      // An act done where the company stands, where one is offered that has not been; else what is lit.
-      const ways = /^(?:go|travel|focus|place|lens|attack|ascend|descend)/;
-      const act = rows.find(r => !r.lit && !done.has(r.id) && !ways.test(r.id));
-      if (act) { done.add(act.id); await page.keyboard.press(act.n); } else { await page.keyboard.press('Enter'); }
+      // A talk is left at its first page: a keeper's has twenty things to ask, and it is the place's page that is read.
+      if (now.mode === 'talk') { await page.keyboard.press('Escape'); await page.waitForTimeout(80); continue; }
+      // An act done where the company stands, where one is offered that has not been; else what is lit, or, that done
+      // before, whatever has not been.
+      const ways = /^(?:go|exit|travel|focus|place|lens|attack|ascend|descend)|#talk$/;
+      const act = rows.find(r => !r.lit && !done.has(r.id) && !ways.test(r.id))
+        ?? (now.lit && done.has(now.lit) ? rows.find(r => !r.lit && !done.has(r.id)) : undefined);
+      done.add(act?.id ?? now.lit ?? '');
+      await page.keyboard.press(act?.n ?? 'Enter');
       await page.waitForTimeout(80);
     }
     expect(seen.length).toBeGreaterThan(8);

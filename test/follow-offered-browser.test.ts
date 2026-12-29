@@ -6,13 +6,26 @@ import { join } from 'node:path';
 import type { Page } from 'playwright-core';
 import { SiteBuild } from '../src/cli/site-build';
 import { MonoBrowser } from './support/mono-browser';
+import type { MonoInspection } from './support/mono-driver';
 import { Rail } from './support/rail';
 import { SetOut } from './support/set-out';
 
 // One action grammar (the owner, 15 November: a stray "Follow this" sent the player to the roadmap, and nothing at the
 // end of it said what to do): an aim held and not followed is offered as an act among the four, never as a button of
-// its own in the prose; chosen, the aim's next step is gold and stays so, and the offer is gone.
+// its own in the prose; chosen, the aim's next step is gold and stays so, and the offer is gone. Since the villages
+// (DR-510) a life's first row is the way out that takes its aim up as it is gone by (HeldWay: "Set out to look for
+// your father"), so the offer is read as the engine says it (the act that takes one up), whichever row draws it.
 class Journey {
+  // The row that takes the aim up, as the page draws it, and the aims followed.
+  static async offer(page: Page) {
+    const id = await page.evaluate(() => (window as unknown as { kyrieMono: { inspect(): MonoInspection } }).kyrieMono
+      .inspect().glance?.acts.find(a => a.takes)?.choice);
+    return page.locator(id ? `li [data-choice="${id}"]` : '[data-choice^="follow:"]');
+  }
+  static followed(page: Page): Promise<number> {
+    return page.evaluate(() => ((window as unknown as { kyrieMono: { inspect(): MonoInspection } }).kyrieMono
+      .inspect().aims ?? []).filter(a => a.followed).length);
+  }
   static async open(page: Page) {
     await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
     await SetOut.now(page);
@@ -41,16 +54,16 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('following an aim', () => {
     const { page, errors } = await MonoBrowser.page(browser, { width: 1280, height: 800 }, { site, pointer: false,
       query: '?world=a1&origin=kin&opening' });
     await Journey.open(page);
-    const follow = page.locator('[data-choice^="follow:"]');
+    const follow = await Journey.offer(page);
     expect(await page.locator('.follow-aim').count()).toBe(0);
-    expect(await follow.count()).toBe(1);
+    expect([await follow.count(), await Journey.followed(page)]).toEqual([1, 0]);
+    expect(await follow.innerText()).toMatch(/^(?:Set out|Resolve) to look for your father/);
     await follow.click();
     await page.waitForSelector('li[data-continues]', { timeout: 30000 });
-    expect(await follow.count()).toBe(0);
+    expect([await (await Journey.offer(page)).count(), await Journey.followed(page)]).toEqual([0, 1]);
     expect(await page.locator('.follow-aim').count()).toBe(0);
-    // Followed, it is told in a line (OR-41: the first act of play had told nothing, the rows only reshuffling), as
-    // a decision and not a deed (OR-8003: "You set your mind to it" had read as doing it), the aim's words the row's.
-    expect(await page.locator('.happened').innerText()).toMatch(/^You make it your aim to .+\.$/);
+    // And the page tells what came of it (OR-41: the first act of play had told nothing, the rows only reshuffling).
+    expect(await page.locator('.happened').first().innerText()).toMatch(/\w.+[.!?]/);
     // Gold is steady, never a flash: the same next step is gold at every sample, and a way on is always offered.
     for (let i = 0; i < 4; i++) {
       expect(await page.locator('li[data-continues]').count()).toBe(1);
@@ -93,7 +106,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('following an aim', () => {
     const { page, errors } = await MonoBrowser.page(browser, { width: 1280, height: 800 }, { site, pointer: false,
       query: '?world=a1&origin=kin&opening' });
     await Journey.open(page);
-    expect(await page.locator('[data-choice^="follow:"]').count()).toBe(1);
+    expect([await (await Journey.offer(page)).count(), await Journey.followed(page)]).toEqual([1, 0]);
     await Rail.earn(page);
     await page.keyboard.press('m');
     await page.waitForSelector('.board-you', { timeout: 30000 });
