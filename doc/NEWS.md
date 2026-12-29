@@ -544,8 +544,6 @@ unchanged: would a player willingly make a fifth expedition?
   take, a company had been led home and straight down to it again. It waits now until somebody comes along or you are the
   stronger for it, and home leads to other work (OR-13409). With an empty pack you are led to buy food before you go
   below again (OR-13407), and a friend the dead have drained is no longer put to bed for a level (OR-13408).
-  do than two pages hold, "Talk among yourselves…" is one row for your company and "More to do here…" names the rest.
-  Where several finds lie together, "Gather up what lies here" is what the page leads with (OR-13261).
 
 ## Next to land
 
