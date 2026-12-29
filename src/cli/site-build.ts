@@ -16,6 +16,8 @@ import { EngineClient } from '../../web/reader/engine-client';
 import { OpeningPages } from '../creation/opening-pages';
 import { Identity } from '../presentation/identity';
 import { WorldDoor } from './world-door';
+import { Deem } from 'deem';
+import { BuiltAtlas } from '../../web/built-atlas';
 import { Scenarios } from '../../web/scenarios';
 import { CanonRuntime } from '../canon/canon-runtime';
 import { CanonVocabulary } from '../canon/canon-vocabulary';
@@ -36,9 +38,19 @@ export class SiteBuild {
     const shim = resolve(SiteBuild.root, 'web/node-crypto.ts');
     build.onResolve({ filter: /^(node:)?crypto$/ }, () => ({ path: shim }));
   }
+  // DEEM's grammar as ohm's recipe of it, made here once: DEEM makes it of its source as it is loaded, a quarter of
+  // what the engine's worker does before its first answer, and as long again of the page's own start (OR-13480).
+  static deemRecipe(this: void, build: PluginBuilder) {
+    build.onLoad({ filter: /[\\/]deem[\\/]src[\\/]deem\.ts$/ }, async ({ path }) => {
+      const text = await readFile(path, 'utf8'), [before, after, ...more] = text.split('ohm.grammar(source)');
+      if (after === undefined || more.length) { throw new Error('DEEM makes its grammar otherwise than the build knows'); }
+      const recipe = (Deem.grammar as unknown as { toRecipe(): string }).toRecipe();
+      return { contents: `${before}ohm.makeRecipe(${recipe})${after}`, loader: 'ts' };
+    });
+  }
   // What every script for the browser is built with.
   static readonly browser = [{ name: 'single-ohm', setup: SiteBuild.singleOhm },
-    { name: 'web-crypto', setup: SiteBuild.webCrypto }];
+    { name: 'web-crypto', setup: SiteBuild.webCrypto }, { name: 'deem-recipe', setup: SiteBuild.deemRecipe }];
   // The engine runs in a worker, from a script of its own beside the page's (see EngineClient and worker()).
   // A build for browser tests also carries the test fixtures, so a test can play one, and an author's preview carries
   // the campaign's own directory; the bundle on disk carries data/ alone.
@@ -58,6 +70,7 @@ export class SiteBuild {
         // The engine's and the data's content hash, which the worlds made ahead are kept by (EngineAhead, OR-2711).
         KYRIE_CONTENT: JSON.stringify(StartSnapshotFiles.hash(this.root)),
         KYRIE_ABILITIES: JSON.stringify(JSON.stringify(CanonRuntime.arena())),
+        KYRIE_ATLAS: JSON.stringify(BuiltAtlas.written()),
         // What there is to choose from, computed here rather than in the worker as it starts (Creation.catalog); not
         // for a build with fixtures, whose campaigns are its own.
         KYRIE_CATALOG: dirs.length ? 'undefined' : JSON.stringify(await SiteBuild.catalog()) } });
@@ -86,6 +99,7 @@ export class SiteBuild {
       // The same content hash as its engine's, which the first frames kept beside the site are taken by (KeptStart).
       define: { 'process.env.NODE_ENV': '"production"', KYRIE_COMMIT: JSON.stringify(SiteBuild.commit()),
         KYRIE_CONTENT: JSON.stringify(StartSnapshotFiles.hash(this.root)),
+        KYRIE_ATLAS: JSON.stringify(BuiltAtlas.written()),
         KYRIE_DEV: JSON.stringify(!minify) } });
     if (!result.success) { throw new AggregateError(result.logs, 'Reader build failed'); }
     const board = await Bun.build({ entrypoints: [join(this.root, 'web/reader/board/board-main.ts')], target: 'browser',

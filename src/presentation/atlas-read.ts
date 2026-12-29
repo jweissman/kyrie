@@ -21,6 +21,8 @@ export interface Atlas {
 }
 export class AtlasRead {
   private static readonly read = new Map<string, Atlas>();
+  // A setting's text read already, as this script's build read it (BuiltAtlas): a page and its engine read none.
+  static given(text: string, atlas: Atlas): void { this.read.set(text, atlas); }
   static of(text: string): Atlas {
     let atlas = this.read.get(text);
     if (!atlas) { this.read.set(text, atlas = text ? this.made(MercyOntologies.read(text)) : this.none); }

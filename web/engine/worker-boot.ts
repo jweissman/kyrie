@@ -2,6 +2,7 @@ import { Kyrie } from '../../src/Kyrie';
 import { HeadDrafts } from '../../src/campaign/head-drafts';
 import { Composition } from '../../src/world/compose/composition';
 import { ScreenReadings } from '../../src/world/screen-readings';
+import { BuiltAtlas } from '../built-atlas';
 import { WorkerAbilities } from './worker-abilities';
 import { WorkerHeads } from './worker-heads';
 
@@ -12,3 +13,4 @@ import { WorkerHeads } from './worker-heads';
 HeadDrafts.built = new WorkerHeads();
 WorkerAbilities.given();
 Kyrie.boot({ realiser: Composition.realiser, readings: ScreenReadings.given, store: false });
+BuiltAtlas.given();

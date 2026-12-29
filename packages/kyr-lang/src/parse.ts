@@ -112,27 +112,29 @@ type AstNode = ohm.Node & { ast(): Ast };
 
 export class AbilityParser {
   private static readonly attributes = ['strength', 'dexterity', 'constitution', 'wisdom', 'intelligence', 'charisma'];
-  private static readonly grammar = Grammars.effect;
-  private static readonly semantics = AbilityParser.grammar.createSemantics().addOperation<Ast>('ast', {
-    Program: AbilityParser.Program,
-    Statement: AbilityParser.Statement,
-    Conditional: AbilityParser.Conditional,
-    Defend: AbilityParser.Defend,
-    Apply: AbilityParser.Apply,
-    Remove_one: AbilityParser.Remove,
-    Remove_any: AbilityParser.RemoveAny,
-    Dispel: AbilityParser.Dispel,
-    Drain: AbilityParser.Drain,
-    DrainLevel: AbilityParser.DrainLevel,
-    Revive: AbilityParser.Revive,
-    Flee: AbilityParser.Flee,
-    Summon: AbilityParser.Summon,
-    Travel: AbilityParser.Travel,
-    Cast: AbilityParser.Cast,
-    VerbCall: AbilityParser.VerbCall,
-    expression: AbilityParser.expression,
-    integer: AbilityParser.integer,
-  });
+  private static made?: ohm.Semantics;
+  private static get semantics(): ohm.Semantics {
+    return AbilityParser.made ??= Grammars.effect.createSemantics().addOperation<Ast>('ast', {
+      Program: AbilityParser.Program,
+      Statement: AbilityParser.Statement,
+      Conditional: AbilityParser.Conditional,
+      Defend: AbilityParser.Defend,
+      Apply: AbilityParser.Apply,
+      Remove_one: AbilityParser.Remove,
+      Remove_any: AbilityParser.RemoveAny,
+      Dispel: AbilityParser.Dispel,
+      Drain: AbilityParser.Drain,
+      DrainLevel: AbilityParser.DrainLevel,
+      Revive: AbilityParser.Revive,
+      Flee: AbilityParser.Flee,
+      Summon: AbilityParser.Summon,
+      Travel: AbilityParser.Travel,
+      Cast: AbilityParser.Cast,
+      VerbCall: AbilityParser.VerbCall,
+      expression: AbilityParser.expression,
+      integer: AbilityParser.integer,
+    });
+  }
 
   static Program(statements: ohm.Node): AbilityForm[] {
     const effects: AbilityForm[] = [];
@@ -245,7 +247,7 @@ export class AbilityParser {
     for (const form of AbilityParser.forms(id, text)) { AbilityParser.check(id, form); }
   }
   private static forms(id: string, text: string): AbilityForm[] {
-    const match = AbilityParser.grammar.match(text, 'Program');
+    const match = Grammars.effect.match(text, 'Program');
     if (match.failed()) { throw new Error(`Invalid ability ${id}: ${match.message}`); }
     return AbilityParser.semantics(match).ast() as AbilityForm[];
   }
