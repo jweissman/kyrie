@@ -64,7 +64,7 @@ describe('a way beyond the hex, the map had', () => {
   Person ogres "the ogres" at mouth { Role "ogres". Species ogre. Numbers 6. Temperament territorial. }
   Company`), { chart, horizon: ['belongings', 'care', 'conflict', 'inhabitants'], earned: true });
     await Played.leg(t.session, 'follow:t__mound');
-    expect(AimAside.kept(t.campaign, 't__green')).toMatch(/^By all they say of Lacrimerecs/);
+    expect(AimAside.kept(t.campaign, 't__green')?.said).toMatch(/^By all they say of Lacrimerecs/);
     expect(AimAside.keeps(t.campaign, 't__green')).toBe(false);
   });
 });

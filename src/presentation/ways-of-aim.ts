@@ -102,7 +102,7 @@ export class WaysOfAim {
   private static anew(campaign: Campaign, stop: Stop, place: string): Stop {
     const said = !stop.held || stop.hands === 'asked' ? undefined
       : PlayerRevision.of(campaign).reading(`stop said|${campaign.following?.id ?? ''}|${place}`,
-        () => AimAside.kept(campaign, place));
+        () => AimAside.kept(campaign, place)?.said);
     return said ? { ...stop, said } : stop;
   }
   // Where someone the aim's step is with, stood beside before it was followed, waits for something else first
