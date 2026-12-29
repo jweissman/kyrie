@@ -71,7 +71,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the gold on the deployed page, from
     browser = await MonoBrowser.launch();
   }, 300000);
   afterAll(async () => { await browser?.close(); await rm(site, { recursive: true, force: true }); });
-  it('never goes round between two places, nor stops without a word', async () => {
+  it.each([1, 2, 3])('never goes round between two places, nor stops without a word %d', async () => {
     const { page, errors, driver: d } = await MonoBrowser.page(browser, { width: 1280, height: 800 },
       { site, pointer: false, query: '' });
     page.setDefaultTimeout(8000);
@@ -101,6 +101,9 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the gold on the deployed page, from
       if (!seen.has(mark)) { seen.set(mark, seen.size); }
       places.push(s.place?.id ?? s.mode); marks.push(seen.get(mark)!);
       if (!gold) {
+        console.log('ZZ', JSON.stringify({ n, mode: s.mode, asking: s.asking, place: s.place?.id, aims: s.aims, glance: s.glance }).slice(0, 2500));
+        console.log('ZZ page', (await page.locator('.intentions').first().innerHTML().catch(e => String(e))).slice(0, 3000));
+        console.log('ZZ again', JSON.stringify((await d.inspect()).glance).slice(0, 1500));
         // Nothing gold: true only where the page says what stands (a frontier), never silent.
         if (!s.glance?.frontier) { stopped = await GoldOnThePage.stop(d, s, n); }
         break;
