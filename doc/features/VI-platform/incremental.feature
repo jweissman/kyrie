@@ -1973,3 +1973,33 @@ Feature: Incremental computation
       line once it is known. Wanted: no page of a led life waits on more than 60 | OR-13455, 29 December
     Status: open (29 Dec)
     When: M22-beta, Instruments
+
+  @OR-13486 @P1 @defect
+  Scenario: Each of a new life's first ways settles in under 300 ms
+    Wanted: test/input-answered-browser holds each of the first three ways of a new life under 300 ms, and is red on
+      CI. Main at caff0e6444, twelve lives on six runners (On demand 52550055178): 356, 325 and 303 ms steadied on the
+      mean, the worst 460. The first reading (52520257956), 279, 300 and 282, was a quick draw. With the three
+      scenarios below, twelve lives (52550024541): 314, 279 and 302, the worst 468, and two runners of six under it at
+      both widths. Left are the act of some first presses, 45 ms more than the others', whose cause is not known, and
+      a way pressed within 400 ms of the last, which nothing reads ahead | the coordinator, 29 December
+    Status: open (29 Dec)
+    When: M22-beta, Instruments
+
+  Scenario: A place of many rows is not laid the same way twice as its pages are made two
+    Spec: test/small/place-rows-gathered.test.ts
+    In: a place that nothing makes two pages
+    Test: is not laid the same way twice, and the mark of each of its rows is read once for all the ways
+    Sources: OR-13486; firstway-1229, 29 Dec
+
+  Scenario: The ways known from a place not yet walked to are searched ahead of the step there
+    Spec: test/small/page-ahead.test.ts
+    In: the page of a way on, read ahead of the step that comes to it
+    Test: has the ways known there already, and searched: the step searches none again
+    Sources: OR-13486; firstway-1229, 29 Dec
+
+  Scenario: The map's chart is planned a few places at a time, a press heard between them
+    Spec: test/small/chart-laid.test.ts
+    In: the map's chart, sent apart from its frame
+    Test: is planned a few places at a time, a press heard between them, and once each
+    Test: is kept while nothing it read is written, and nothing is then planned for it
+    Sources: OR-13486; firstway-1229, 29 Dec
