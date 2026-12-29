@@ -35,11 +35,11 @@
 // A gate whose level is also come down to by a way with no way back is worked from below too, by anybody, for hours: a
 // company with no rope and no climber, down the great pipe, had been shut in for good (OR-13496).
 --- winchbelow
-  Action {id}_lift "{lift}" at {b} {
+  Action {id}_lift {!lift} at {b} {
     Requires state({gear}, seized).
     Time 180 minutes.
     On success { Assert state({gear}, turning). }
-    Result "{lifted}".
+    Result {!lifted}.
   }
 --- seal
   Passage {id} "{name}" is {!kind} between {a} and {b} taking {!minutes} minutes.

@@ -54,7 +54,7 @@ describe('down a way with no way back', () => {
       keys.flatMap(k => Below.shut(p, k).map(room => `${art} ${k}: ${room}`)))).toEqual([]);
   });
   it('the gate is led to and worked from below, and the company goes home by it', async () => {
-    const said = { ...words, ...Below.winch, name: 'the stair behind the bronze gate', minutes: '3' };
+    const said = { ...words, lift: `"${words.lift}"`, lifted: `"${words.lifted}"`, ...Below.winch, name: 'the stair behind the bronze gate', minutes: '3' };
     const gate = ['winch', 'winchbelow'].flatMap(s => KyrTemplates.group(KyrTemplates.parse(mechanisms), s, said as never, 'shut in'));
     const t = (await Tiny.start(`${works}\n${gate.join('\n').replaceAll('t__', '')}`,
       { horizon: ['services', 'inhabitants', 'probing'], party: [{ name: 'Osric', raceId: 'human', classId: 'cleric' }] })).follow('ask');

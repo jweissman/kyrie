@@ -52,7 +52,8 @@ export class DeepMechanisms {
     const gear = `${l.id}_wheel`, { lift, lifted } = w;
     return [...this.kyr('winch', { ...this.way(l), gear, kind: w.kind, thing: w.thing, seized: w.seized,
       turning: w.turning, free: w.free, shut: w.shut, climb: w.climb }),
-    ...lift && lifted ? this.kyr('winchbelow', { id: l.id, b: l.b, gear, lift, lifted }) : []];
+    ...lift && lifted ? this.kyr('winchbelow', { id: l.id, b: l.b, gear,
+      lift: this.q(lift), lifted: this.q(lifted) }) : []];
   }
   private static seal(l: DeepLink, words: Words, w: NonNullable<MechanismWords['seal']>): string[] {
     const cut = `${l.id}_cut`;
