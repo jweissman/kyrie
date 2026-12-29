@@ -34,6 +34,26 @@ const at = async () => {
   const first = page(0);
   return { framed, first, rest: Array.from({ length: (first.page.own ?? first.page.of) - 1 }, (_, i) => page(i + 1)) };
 };
+// A pack of four finds had been asked for once for each of them (OR-13261).
+describe('a box of several finds', () => {
+  const pack = `Place loft "the loft" is room indoors. Company party "You" of 1 at loft.
+    Thing pack "a rotted pack" at loft { State full "The straps have rotted through.". }
+    Initially Assert receptacle(pack).
+    ${['rope', 'torch', 'dagger'].map(x => `Item ${x}1 "a ${x}" is ${x} nowhere. Initially Assert inside(${x}1, pack).`)
+    .join('\n')} Goal false.`;
+  it('is asked once: each taken leaves the rest asked for, and the last goes back to the place', async () => {
+    const t = await Tiny.start(pack, { horizon: ['belongings', 'probing'],
+      party: [{ name: 'Hild', raceId: 'human', classId: 'warrior' }] });
+    const asked = () => MenuTree.question(MenuTree.framed({ screen: t.screen, leaf: t.leaf } as unknown as Frame),
+      t.session.focus).place!;
+    const finds = () => [...asked().rows, ...asked().others ?? []].filter(r => r.command?.startsWith('take_out('));
+    await t.perform('focus:ask:t__pack#look');
+    const left = [finds().length];
+    while (finds().length) { await t.perform(finds()[0]!.command!); left.push(finds().length); }
+    expect(left).toEqual([3, 2, 1, 0]);
+    expect(t.session.focus).toEqual({ kind: 'place' });
+  });
+});
 describe('a wonder in a box here', () => {
   it('has its row on the first page, in the colour of a find', async () => {
     const { first } = await at(), row = first.rows.find(r => /gloves of dexterity/.test(r.label));
