@@ -13,8 +13,10 @@ import { HonestPlayer } from './honest-player';
 // - spent: a use of what comes back only with a rest (a warrior's Second Wind), or a thing used up in it;
 // - won: a thing taken up after it where it was fought, which the fight freed or left (a broken vessel's silver);
 // - routed: the band put to flight, not destroyed;
-// - town: the band on the tally-board's bounty, or a job of the board done.
-export type Trace = 'hurt' | 'spent' | 'won' | 'routed' | 'town';
+// - town: the band on the tally-board's bounty, or a job of the board done;
+// - way: a way that the foe held, and let nobody go by, gone on by after it (whatever is among the bones under a
+//   village's church and the slab before the founder's vault: DR-510, 28 December).
+export type Trace = 'hurt' | 'spent' | 'won' | 'routed' | 'town' | 'way';
 export interface Fight { at: number; foe: string; command: string; traces: Trace[]; told: string[];
   // Each of the company's members' Second Winds in it, by who.
   winds: Record<string, number> }
@@ -28,6 +30,7 @@ export class FirstFights {
   static async walk(seed: string, player: Walked['player'], most = 2): Promise<Walked> {
     const s = player === 'gold' ? await this.gold(seed, most) : await this.careful(seed, most);
     const history = s.campaign.history, fights = this.fights(history).slice(0, most);
+    for (const f of fights) { if (this.opened(s, f)) { f.traces.push('way'); } }
     const talked = history.filter(e => e.action.startsWith('talk_round(') && e.result !== 'failure').length;
     return { seed, player, fights, talked, history };
   }
@@ -80,6 +83,11 @@ export class FirstFights {
     const room = /,(region__[^,)]+)\)$/.exec(history[at]!.action)?.[1];
     return !!room && history.slice(at + 1, at + 7).some(e => /^(take_item|take_pile|take_out)\(/.test(e.action)
       && e.action.includes(room));
+  }
+  // Whether a way that the foe filled was gone by after it was fought.
+  private static opened(s: PlaySession, f: Fight): boolean {
+    const held = s.campaign.world.related('fills', f.foe).map(r => r.args[1]!);
+    return s.campaign.history.slice(f.at + 1).some(e => held.some(way => e.action.includes(way)));
   }
   // Second Winds between rests, the most any member used: one, as the SRD has it.
   static winded(history: readonly CampaignEvent[]): number {

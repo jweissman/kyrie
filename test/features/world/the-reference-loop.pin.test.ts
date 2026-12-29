@@ -53,10 +53,9 @@ describe('World › The reference loop', () => {
     const { journey } = await PlayTool.start(PlayTool.parse(['--world', 's0', '--as', 'human/warrior/Wenna',
       '--opening', 'none']));
     const r = new Runner(journey.session), c = journey.session.campaign;
-    let s = r.said('look');
+    let s = r.said('look'), moves = 0;
     const P = (x: string) => `region__s1_${x}`, at = () => c.world.one('at', 'party');
     const coin = () => s.purse?.coin ?? NaN;
-    let moves = 0;
     const say = async (id: string) => {
       moves++;
       const said = await r.ask(JSON.stringify({ act: id }));
@@ -103,11 +102,13 @@ describe('World › The reference loop', () => {
         if (room.endsWith('passage')) { await maybe(RunnerFind.snare); await maybe('pole'); await lit(); }
       }
     };
-    const dealer = c.module.entities.find(e => e.id === P('innkeeper'))!.name.split(', ')[0]!;
+    const [dealer, keeper, smith] = ['innkeeper', 'merchant', 'smith'].map(x =>
+      c.module.entities.find(e => e.id === P(x))!.name.split(', ')[0]!) as [string, string, string];
     // The store's wares are bought within its keeper's talk (OR-801: a trader's wares are the trader's), opened by
     // whatever she is first asked; the way out of the store leaves the talk.
-    const keeper = c.module.entities.find(e => e.id === P('merchant'))!.name.split(', ')[0]!;
     const store = async () => { await to('shop'); await act(`^(Talk to|Ask) ${keeper}`); };
+    // Arms are the smith's in the village (DR-510, 28 December), and the store's no more.
+    const forge = async () => { await to('green'); await to('smithy'); await act(`^(Talk to|Ask) ${smith}`); };
     // Someone's talk is opened by its row, the bare talk or the question it is led with, titled short (OR-802). Or,
     // where a life's aim leads to them (come over the hills, the work is asked after: OR-1075), the talk led with that
     // question ("Ask Finnan"), which it asks. Or the aim to take up that names them, said as taking it up ("Resolve to
@@ -167,9 +168,9 @@ describe('World › The reference loop', () => {
     await to('green'); await to('shrine'); await talk(priest); await act('what lies past the passage-grave');
     // (Whatever else is laid there is counselled too: the wrapped dead's fire, where the world has drawn any.)
     expect(s.scene.lines.join(' ')).toContain('a club');
-    await to('green'); await store(); await act('^Buy a club'); await act('^Buy an oil firebomb');
+    await forge(); await act('^Buy a club'); await to('green'); await store();
     // And food to go down with (each descent eats a ration: OR-5442), the hooded lantern found at the stair sold.
-    await act('^Sell a hooded lantern'); await act('^Buy one ration');
+    await act('^Buy an oil firebomb'); await act('^Sell a hooded lantern'); await act('^Buy one ration');
     // And a coil of rope, for the way down (the club and the bomb spent the purse: a spare pole sold for it, the
     // company carrying two and the rune wanting one). Thea's battleaxe is asked about first, and kept: she fights the
     // newcomers with it (OR-2660).
