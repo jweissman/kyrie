@@ -20,6 +20,16 @@ export class Happenings {
     return effects.some(({ kind, call }) => kind === 'assert' && (call.name === 'reached'
       || (call.name === 'at' && call.args[0] === player) || (this.done.has(call.name) && call.args[1] === player)));
   }
+  // What is told in passing and breaks off no wait but a watchful one: somebody about their own day, by a rule that
+  // comes round again and writes only where another than the company stands. A village's folk come in from the fields
+  // and go off to them all day, and each had broken off "Wait until dark", pressed three times for one evening
+  // (OR-13339). What comes but once writes that it has been, and what is said is heard: either breaks it off still.
+  private static readonly passing = new WeakSet<Happening>();
+  static passes(told: Happening): boolean { return this.passing.has(told); }
+  private static routine(told: Happening, effects: readonly Change[], player: string | undefined): boolean {
+    return effects.length > 0 && !told.lines?.some(l => l.by)
+      && effects.every(({ kind, call }) => kind === 'assert' && call.name === 'at' && call.args[0] !== player);
+  }
   static heard(id: string, say: string, rule: WorldRule,
     at: { prior: World; next: World; effects: Change[]; player: string | undefined;
       binding: Record<string, string>; you?: string }): Happening {
@@ -50,6 +60,7 @@ export class Happenings {
       ...warningSpent ? { warningSpent } : {},
       ...directions.length ? { directions } : {}, ...assailants.length ? { assailants } : {} };
     if (this.rouses(at.effects, at.player)) { this.waking.add(told); }
+    if (!rule.by && this.routine(told, at.effects, at.player)) { this.passing.add(told); }
     return told;
   }
   // What someone says is theirs whole; what is told of the one who plays says "you" (SecondPerson).

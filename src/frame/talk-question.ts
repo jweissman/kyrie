@@ -195,8 +195,10 @@ export class TalkQuestion {
     // Zachariah about food" had opened on his question alone, the work for its keep behind Something else…).
     const waits = owed.length > 0 && room === 1 && later.length > 1;
     const promised = waits ? [...said.filter(c => hues(c).length), ...care].slice(0, 1) : undefined;
-    const paged = TalkPages.of({ page: focus.page, room, lead }, { said, later, spent,
-      trade: wares.length ? ['trade'] : [], promised });
+    // Where the answers they wait on leave no row, there is nothing else to say until one is given (OR-13337: a healer
+    // asking for a plant's name, with more to say besides, had made five of the page).
+    const paged = room ? TalkPages.of({ page: focus.page, room, lead }, { said, later, spent,
+      trade: wares.length ? ['trade'] : [], promised }) : { shown: [], at: 0, pages: 1 };
     const trade = { sales, services, wares, short: counter?.short ?? [] };
     const out = { talk, lines: conversation?.lines ?? [], trading: focus.trading,
       ...on && !paged.at ? { owed: on } : {}, asked, opened: [...focused.opened],
