@@ -1,0 +1,27 @@
+---
+id: smoor
+title: The Common Fire
+---
+## Glossary
+the girl is below: knows(party, pim_down)
+the pipe has answered: knows(party, pim_alive)
+the way is known: knows(party, branches_known)
+the roof is understood: knows(party, props_known)
+the fuel is wanted: knows(party, fuel_known) and not holding(party, sm_charcoal) and not emberFed(party)
+the poles are wanted: knows(party, props_known) and not holding(party, sm_poles) and state(fall, choked)
+the fall is open: state(fall, open)
+the Hob is reached: been(party, seam)
+Pim is up: pimUp(party)
+the town is lit: litPot(party) or litStruck(party) or litBrazier(party)
+---
+## Aims
+ember_ask: Every fire in Smoor is out, and the bell is at six. Ask the Master Sweep how the day goes.; when not the girl is below; until the girl is below; toward mossop
+ember_pipe: The Master Sweep's apprentice has been below since four. Have him whistle down the pipe.; when the girl is below and not the pipe has answered; until the pipe has answered; toward mossop
+ember_way: Pim is alive in the Hob, and the Craw has come down. Ask Mossop how to get below.; when the pipe has answered and not the way is known; until the way is known; toward mossop
+ember_roof: A fall wants holding before it is dug. Somebody dug here before it came down: find out who.; when the pipe has answered and not the roof is understood; until the roof is understood; toward cressy
+ember_fuel: The ember has fuel until two. Find something that burns slow.; when the fuel is wanted; until not the fuel is wanted; toward almshouse
+ember_poles: Three poles, slanting from the right wall, will hold the fall.; when the poles are wanted; until not the poles are wanted; toward bakehouse
+ember_dig: Take rope, poles and a spade to the Craw and open the fall.; when the roof is understood and the way is known and not the fall is open; until the fall is open; toward gullet
+ember_seam: The fall is open. Crawl through to the Hob.; when the fall is open and not the Hob is reached; until the Hob is reached; toward seam
+ember_up: Bring Pim and the pot up the Long Drop.; when the Hob is reached and not Pim is up; until Pim is up; toward pim
+ember_hall: Carry the pot to the Hearthwarden.; when Pim is up and not the town is lit; until the town is lit; toward ysolde

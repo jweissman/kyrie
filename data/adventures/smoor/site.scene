@@ -1,0 +1,45 @@
+---
+id: smoor
+title: The Common Fire
+description: Smoor, under Smoor Crag, on Sweeping Day: every fire in the town is out, and a girl has not come up the Flue with the ember.
+---
+SITUATION road-scene at road
+[id road_scene] *The road comes up a long dry valley to a town built against a cliff. A great grey crack runs up the crag behind it, from the roofs to the sky. Nothing comes out of the crack. Nothing comes out of any chimney in Smoor.*
+[id road_breath] [as ambience] *On a cold morning the crag usually breathes a plume that can be seen for nine miles. Today the sky above it is clear.*
+---
+SITUATION square-scene at square
+[id square_scene] *The square is full of people in coats, standing about in their own breath. Cold porridge goes round in a bucket. A board by the Hall door has been chalked in a large hand: SWEEPING. FIRES OUT. THE BELL AT SIX.*
+[id square_crag] [as sign] *The Flue goes up the crag behind the Hall like a crack in a plate. Every house in the town has a pipe into it.*
+[id square_children] [as ambience] *Children are making clouds on purpose and arguing about whose is the biggest.*
+[id square_wait] [if you know pim_down] [as sign] *Nobody in the square looks worried. They think it is only cold.*
+---
+SITUATION hall-scene at hall
+[id hall_scene] *The Hearthwarden's hall is a stone barn with a hearth at the end big enough to stand in. The hearth is swept bare. In front of it is a stool with an empty iron cradle on it.*
+[id hall_glass] [as sign] *A sand-glass the size of a loaf stands on the mantel. Someone has turned it, and it has been turned since.*
+---
+SITUATION cottage-scene at cottage
+[id cottage_scene] *A narrow kitchen, scrubbed and cold. A box-bed stands against the wall with a quilt in it, and a brush the length of a man's arm on the quilt.*
+[id cottage_pipe] [as sign] *A brass pipe the width of a wrist comes out of the wall beside the pillow, with a whistle in its mouth. It has been rubbed bright by one hand for fifty years. It goes down into the crag.*
+---
+SITUATION inn-scene at inn
+[id inn_scene] *The taproom of the Damper has a cold hearth and a barrel of cold small beer. The landlord has pinned a notice to the cask: NO FIRE, NO FUSS.*
+[id inn_cressy] [as sign] *A man by the cold hearth has black on his boots to the ankle, and black in the creases of his hands that no basin has taken out.*
+---
+SITUATION bake-scene at bakehouse
+[id bake_scene] *The bakehouse is full of tins of risen dough under cloths, and a cold oven with its door open. The only warm thing in the room is the baker.*
+[id bake_dough] [as ambience] *The dough has been proving since four, and the cloths are lifting like sails.*
+---
+SITUATION alms-scene at almshouse
+[id alms_scene] *Thirty old people sit round a long table in their coats and hats and a quilt each, playing cards. The room is warmer than the square, and nobody remarks on it.*
+[id alms_smell] [as sign] *Under the smell of wool and liniment there is a smell of charcoal.*
+---
+SITUATION stack-scene at stack
+[id stack_scene] *The Stack is a shaft of black stone, wide enough for a cart, going up into the dark and down into it. Cold air moves through it. Round clay mouths open in the walls where each house in Smoor puts its smoke, and a faint grey light comes down from one of them.*
+[id stack_voices] [as ambience] *From the mouths come the sounds of the town above: a spoon on a bowl, someone laughing, someone saying it is not worth the wait.*
+---
+SITUATION gullet-scene at gullet
+[id throat_scene] *The Craw is a narrow place at the foot of the Long Drop where the Flue turns to run under the crag. The walls are black and soft, and your hand leaves a print.*
+[id throat_deep] [if you know soot_known] [as sign] *Spade-marks run along the left wall, clean and recent, where the soot has been cut away in slabs.*
+---
+SITUATION seam-scene at seam
+[id seam_scene] *The Hob is a low round chamber where the crag is warm to the hand, from some fire very deep that has been burning since before there was a town. The walls shine. The air smells of hot iron.*
