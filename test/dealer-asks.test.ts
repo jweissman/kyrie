@@ -92,10 +92,9 @@ describe('the one who buys what the wild gives', () => {
       .toBe("Search the stair under the fallen stones for Finnan's mother.");
     const gold = () => t.glance.acts.filter(a => a.continues).map(a => a.choice);
     await t.play('?^Take your leave');
-    expect(gold()).toEqual(['exit:t__oak_green']);
-    await t.play('To the green');
-    expect(gold()).toEqual(['exit:t__oak_ud']);
-    await t.play('>t__oak_ud');
+    // Known ground is walked whole (OR-13449): from her door to the stair at one press, the green on the way.
+    expect(gold()).toEqual(['travel:t__oak_ud']);
+    await t.perform('travel:t__oak_ud');
     expect(gold()).toEqual(['company/0:Search here']);
     await t.play('Search here');
     await t.play('Take');
