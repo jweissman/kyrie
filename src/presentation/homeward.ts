@@ -60,7 +60,7 @@ export class Homeward {
   // The way toward a healer the company was told of when it asked after one (services.kyr's toldWhere; DR-528): its
   // first step from here by the ways it knows, else toward the place one way on from the nearest it has been in
   // (KnownWays.told), as an aim is led to a place only told of.
-  private static told(campaign: CampaignView, open: Candidate[], ways: Map<string, string>, healers: Set<string>):
+  private static told(campaign: Campaign, open: Candidate[], ways: Map<string, string>, healers: Set<string>):
     Candidate | undefined {
     const told = [...Knowing.toldPlaces(campaign)].filter(p => healers.has(p)), here = Knowing.here(campaign);
     if (!here || !told.length || told.includes(here)) { return undefined; }
