@@ -43,6 +43,10 @@ export class Gathering {
     }
     return least;
   }
+  // What no other row is put in place of: what stays among the four, and what the page leads with first, which is on its
+  // first page as itself. At a village's gate the set-out for an aim, the one way among the four, was behind More ways…
+  // (OR-13431); so was the buyer of what the company had come home with (OR-13445).
+  private stays(c: Choice): boolean { return this.page.stays(c) || c === this.page.led[0]?.[0]; }
   // Each try, worked out only as it is come to.
   private *tried(us: Seats): Generator<Seats | undefined> {
     yield this.filled;
@@ -79,7 +83,7 @@ export class Gathering {
     const said = new Set(page.menu.scene.subjects.filter(x => rows.has(`${x.id}#talk`))
       .flatMap(x => Attending.all(x.choices)).filter(c => c.opens !== 'talk').map(c => c.command));
     const there = new Set([...at.bumped, ...at.kept.filter(c => Served.cares(c))]
-      .filter(c => !!c.command && said.has(c.command) && !page.stays(c)));
+      .filter(c => !!c.command && said.has(c.command) && !this.stays(c)));
     return { ...at, bumped: at.bumped.filter(c => !there.has(c)), kept: at.kept.filter(c => !there.has(c)) };
   }
   // Whoever the page has just told of, then the first of the rest, where the four leave a place.
@@ -101,7 +105,7 @@ export class Gathering {
   // where those are given, but what stays there.
   private company(at: Seats, four: readonly Choice[] = []): Seats {
     const { page } = this, us = page.menu.scene.subjects.filter(x => x.kind === 'companion');
-    const of = [...four.filter(c => !page.stays(c) && !at.held.includes(c)), ...at.bumped,
+    const of = [...four.filter(c => !this.stays(c) && !at.held.includes(c)), ...at.bumped,
       ...at.kept.filter(c => !PlaceRest.apart(c))].filter(c => !page.golden(c) && us.some(x => c.id === `${x.id}#talk`
         || !!c.command && Attending.all(x.choices).some(o => o.command === c.command)));
     return of.length < 2 ? at : this.behind(at, { row: GatheredRow.row(GatheredRow.company, of), of });
@@ -122,7 +126,7 @@ export class Gathering {
     const looks = menu.scene.subjects.flatMap(x => x.choices).filter(c => ThingAsked.look.test(c.id));
     const things = looks.flatMap(c => {
       const rows = ThingAsked.acts(frame, menu, c), of = rows.flatMap(r => by.get(r.command!) ?? []);
-      return of.length < 2 || of.length < rows.length || of.some(a => this.page.stays(a)) ? []
+      return of.length < 2 || of.length < rows.length || of.some(a => this.stays(a)) ? []
         : [{ row: ThingAsked.looked(c), of }];
     });
     const not = new Set([...things.flatMap(f => f.of), ...held]);
@@ -131,7 +135,7 @@ export class Gathering {
   }
   // Rows of one act of the company's, so many of them at least, that begin with the same words.
   private alike(rows: readonly Choice[], fewest: number): Folded[] {
-    const by = Map.groupBy(rows.filter(c => /^\w+\(/.test(c.command ?? '') && !this.page.stays(c)),
+    const by = Map.groupBy(rows.filter(c => /^\w+\(/.test(c.command ?? '') && !this.stays(c)),
       c => c.command!.split('(')[0]!);
     return [...by].flatMap(([act, of]) => (of.length < fewest || of.every(c => c.tone === 'thing')
       || !GatheredRow.shared(of) ? [] : [{ row: GatheredRow.row(GatheredRow.alike(act), of), of }]));
@@ -146,7 +150,7 @@ export class Gathering {
   private ways(at: Seats | undefined, all = false): Seats | undefined {
     if (!at) { return undefined; }
     const { page } = this, rest = PlaceRest.past(page, at), ways = this.goes(rest);
-    const stays = at.four.filter(c => page.stays(c) || at.held.includes(c));
+    const stays = at.four.filter(c => this.stays(c) || at.held.includes(c));
     const laid = at.ways.length ? { off: [], gathered: [...at.ways,
       ...ways.slice(0, all ? ways.length : Math.max(0, rest.length - QuestionPages.acts))] }
       : WaysRow.laid({ four: at.four, room: page.room, rest, ways: [...this.goes(at.four), ...ways], stays,
@@ -167,7 +171,7 @@ export class Gathering {
   // so the first page has a place for one of the rest.
   private given(at: Seats): Seats | undefined {
     const { page } = this, ways = this.goes(at.four);
-    const off = ways.filter(c => !page.stays(c) && !at.held.includes(c)).slice(-2);
+    const off = ways.filter(c => !this.stays(c) && !at.held.includes(c)).slice(-2);
     return at.ways.length || off.length < 2 || ways.length + (page.came ? 1 : 0) < 3 ? undefined
       : { ...at, four: at.four.filter(c => !off.includes(c)), bumped: [...off, ...at.bumped],
         promoted: Math.min(at.promoted, at.four.indexOf(off[0]!)) };
@@ -199,7 +203,7 @@ export class Gathering {
   }
   // The four without the last thing done there that may give its place, for that row to have it.
   private spared(at: Seats | undefined): Seats | undefined {
-    const { page } = this, off = at?.four.findLast(c => PlaceRest.kind(c) === 'things' && !page.stays(c)
+    const { page } = this, off = at?.four.findLast(c => PlaceRest.kind(c) === 'things' && !this.stays(c)
       && !at.held.includes(c));
     return !at || !off || at.four.length < page.room ? undefined : { ...at, four: at.four.filter(c => c !== off),
       bumped: [off, ...at.bumped], promoted: Math.min(at.promoted, at.four.indexOf(off)) };
@@ -209,7 +213,7 @@ export class Gathering {
   // the page has just told of; a box, whose look asks further; then what has a mark; and last, letting time pass.
   // Never what stays where it is, nor anybody.
   private last(rest: readonly Choice[], folds: Folded[]): Choice[] {
-    const { page } = this, may = rest.filter(c => !page.stays(c)
+    const { page } = this, may = rest.filter(c => !this.stays(c)
       && (PlaceRest.kind(c) === 'things' || TimeRow.is(c) || !!page.out && c.command === page.out
         && !this.onward([c]).length)).toReversed();
     const told = new Set(this.told.map(t => t.row));
