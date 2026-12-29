@@ -8884,7 +8884,7 @@
     "Sor/Wiz": 7
    },
    "range": "Close (25 ft. + 5 ft./2 levels)",
-   "targets": "One summoned creature",
+   "targets": "One or more summoned creatures",
    "duration": "1 round/level (D)",
    "save": "None",
    "sr": "No",
@@ -8902,7 +8902,7 @@
     "Sor/Wiz": 8
    },
    "range": "Close (25 ft. + 5 ft./2 levels)",
-   "targets": "One summoned creature",
+   "targets": "One or more summoned creatures",
    "duration": "1 round/level (D)",
    "save": "None",
    "sr": "No",
@@ -8924,7 +8924,7 @@
     "Sor/Wiz": 9
    },
    "range": "Close (25 ft. + 5 ft./2 levels)",
-   "targets": "One summoned creature",
+   "targets": "One or more summoned creatures",
    "duration": "1 round/level (D)",
    "save": "None",
    "sr": "No",

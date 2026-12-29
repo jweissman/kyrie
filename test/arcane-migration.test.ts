@@ -447,6 +447,9 @@ describe('supplement spells', () => {
   it('calls the first wave of the army', () => {
     const mage = adept(['abyssal_army']), { cast, context } = trial(mage, [foe()]);
     cast('abyssal_army');
+    for (const ally of context.fighters.filter(f => f.summoner === mage.id)) {
+      expect(ally).toMatchObject({ raceId: 'fiend/dretch', level: 2 });
+    }
     expect(context.fighters.filter(f => f.summoner === mage.id)).toHaveLength(context.fighters.length - 2);
     expect(context.fighters.length).toBeGreaterThanOrEqual(4);
   });

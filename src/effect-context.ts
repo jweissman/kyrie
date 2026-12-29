@@ -12,6 +12,8 @@ export interface EffectContext {
   castingLevel?: number;
   // A stored spell has its own power. The bearer still chooses the target and receives credit.
   storedSpell?: boolean;
+  // A fresh tally for a single natural routine. Two claws must hit the same victim.
+  rend?: { actor: Fighter; hits: Map<string, number> };
   fighters: Fighter[]; turn: number; events: CombatEvent[];
   content: Content; abilities: string[]; retreat: boolean; location: string | null;
   // The seeded stream dice bonuses (bonusDamage "1d4") and temporary hit points are rolled from.

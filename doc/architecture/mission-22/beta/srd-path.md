@@ -9,10 +9,10 @@ combination of saves, targeting and duration. Treat coverage of the Revised 3.5 
 
 | Unit | Current evidence | Limit |
 | --- | --- | --- |
-| Creatures | 162 of 445 paired. 128 pass both structure and resolution. 40 of those have a focused identity proof. | 283 unpaired. A hydra’s bite and fast healing pass while severing and regrowing heads remain open. |
+| Creatures | 170 of 445 paired. 136 pass both structure and resolution. 44 of those have a focused identity proof. | 275 unpaired. A hydra’s bite and fast healing pass while severing and regrowing heads remain open. |
 | Opponents | The kept opening and den samples contain 29 paired source records. Three pass resolution on a sampled form. One of those has an identity proof. | Every member passes structure and resolution in 3 of 88 opening groups. The den sample has 17 passes in 541 groups. These are earlier samples. |
-| Summons | 40 source records have a form in a direct spell pool. 15 pass resolution on a callable form, including 12 with a proof. | Pools overlap sightings. Habitat and the draw decide the actual ally. The flooded hall warden is a separate seeded route. |
-| Spells | 346 of 605 mapped. 243 pass resolution with a focused test, including 242 that also match list level and school. | Augury and Raise Dead pass resolution without an identity grade. Barkskin, Entangle and Hold Animal use local lists. Charm turns the target against its side. Fear uses combat penalties. A proof documents the implemented behavior. |
+| Summons | 100 source records have a form in a direct spell pool or named choice. 82 pass resolution on a callable form, including 22 with a proof. | Pools overlap sightings. Habitat governs the local draw. Named choices bypass the draw. The flooded hall warden is a separate seeded route. |
+| Spells | 346 of 605 mapped. 246 pass resolution with a focused test, including 245 that also match list level and school. | Augury and Raise Dead pass resolution without an identity grade. Barkskin, Entangle and Hold Animal use local lists. Charm turns the target against its side. Fear uses combat penalties. A proof documents the implemented behavior. |
 | Spellbooks | 269 of 377 wizard titles and 135 of 231 cleric titles are available at source level. | A shared title can count for both books. |
 | Items | 45 rows cite 33 distinct source references across the item files. | No complete source inventory. A citation alone proves neither acquisition nor use. |
 | Feats and conditions | 35 of 110 feats have mappings. Of 38 conditions, two are faithful and ten adapted. | Feats lack a resolution grade. Twelve conditions diverge and fourteen are absent. |
@@ -24,15 +24,15 @@ whose block lists darkvision twice. The attack columns overlap and cover only un
 
 | Quality | Paired | Unpaired | No special attack listed | Improved grab | Spell-like abilities | Poison |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Darkvision 60 ft. | 92 | 189 | 27 | 33 | 40 | 29 |
-| Low-light vision | 78 | 102 | 14 | 14 | 12 | 5 |
-| Scent | 57 | 72 | 12 | 9 | 5 | 2 |
+| Darkvision 60 ft. | 95 | 186 | 26 | 33 | 40 | 29 |
+| Low-light vision | 86 | 94 | 12 | 14 | 12 | 5 |
+| Scent | 64 | 65 | 11 | 9 | 5 | 2 |
 | Tremorsense | 7 | 20 | 4 | 10 | 1 | 11 |
 | Blindsight | 6 | 8 | 1 | 5 | 0 | 0 |
 | Alternate form | 0 | 26 | 7 | 2 | 4 | 2 |
 
 A single source can have several playable forms. Of the original 101 forms paired to 60-foot darkvision,
-24 fought without light. All 111 now do, including ten new forms. All eight forms paired to blindsight can
+24 fought without light. The first pass brought that to 111. All eight forms paired to blindsight can
 target invisible foes on their own plane and ignore visual concealment. The audit builds rank-one
 fighters. The fight tests cover the difference between those senses, summons and both sides of a fight.
 The spell tests cover gaining and losing sight. These checks leave the grades above unchanged.
@@ -103,14 +103,14 @@ The five ninth-level entries use the levels in the supplied list. Each has a pla
 - [Frostfell](https://www.mordaedil.com/dnd/?sp=1313) freezes living foes for the encounter
   or deals cold damage on a save. Terrain, weather, possessions and thawing remain open.
 - [Abyssal Army](https://new.dndtools.org/spells/abyssal-army-2146) calls the opening wave
-  using local fiends and the encounter limit. Later waves need timed reinforcements and the
+  using dretches and the encounter limit. Later waves need timed reinforcements and the
   named demons. Summons leave at the end of battle.
 
 
-Of 377 wizard titles, 168 have a strict match on the wizard list. A further 101 are available
+Of 377 wizard titles, 180 have a strict match on the wizard list. A further 89 are available
 with a measured difference, conversion or proof still open. The other 108 are absent at the
-source level. Even at ninth level, with all 24 present, only 12 pass the stricter check.
-For clerics, 78 of the 135 available titles meet that check.
+source level. Even at ninth level, with all 24 present, 13 pass the stricter check.
+For clerics, 87 of the 135 available titles meet that check.
 
 Run `bun scripts/srd-manifest.ts` for both tables. One title counts once even when several books
 teach it. A passing comparison can include a documented conversion. Check the behavior itself
@@ -119,8 +119,8 @@ damage and fatigue. A sleeping recipient at a distance and the next day's lost r
 
 The manifest lists converted fields and every mapped version still needing a correction, conversion
 review or proof. Its strict count requires a matching school, list level, resolution without conversions
-and a named identity test on the same version. Of 605 titles, 209 meet that bar on a version,
-186 on every mapped version. Of the 242 proved structural and resolution passes, 33 still use
+and a named identity test on the same version. Of 605 titles, 221 meet that bar on a version,
+197 on every mapped version. Of the 245 proved structural and resolution passes, 24 still use
 a conversion. These counts leave material costs and rules outside the ten fields unassessed.
 
 * **Prepare and recall.** Mnemonic Enhancer prepares three temporary levels for a day.
@@ -163,9 +163,17 @@ a conversion. These counts leave material costs and rules outside the ten fields
   between both sides. Mass Heal can cleanse every living ally and harm every undead foe.
   Encounter order and allegiance decide recipients. Choice and spacing remain open. Keep the
   two branches visible in the audit because the source headers describe a harmless touch.
-  Check the nine Summon Monster entries for legal
-  placements, creature choices and recovery on dismissal.
-* **Repair the common cases first.** Of 101 mapped failures, 5 differ only on save and
+* **Name an ally.** Both books share 94 entries across the nine Summon Monster lists.
+  Choose one ally at the spell’s tier, 1d3 of one kind a tier below or 1d4+1 of one kind
+  from a still lower tier. The lower list supplies the encounter level. The higher spell
+  pays the slot and sets the duration. The plain command keeps the local draw. The encounter
+  limit still applies. Check aquatic forms, templates, arrival time, placement and dismissal
+  next. The new beasts have their attack routines. Two claw hits can rend the same victim
+  once per routine. Pounce, rake and stampede remain open.
+* **Test both outcomes of a save.** Shout, Greater Shout and Sunburst retain damage on
+  a successful save. Antipathy leaves discomfort on a successful save against flight.
+  Entangle still needs reduced movement on success and repeated checks.
+* **Repair the common cases first.** Of 98 mapped failures, 5 differ only on save and
   difficulty, 18 only on target, 8 only on duration and 21 only on target and duration.
   Eight of those twenty-one are Symbols. Each battle mark has a trigger and its own clock.
   Area dispelling checks the mark separately from spells on each occupant. Disjunction ends
@@ -275,8 +283,8 @@ usefulness checks. Three or more files name 234 integrated things, 11 integrated
    recovery after a loss. Keep the old body where the replacement would make a required fight unfair.
    Refresh the encounter sample in CI and compare the exact forms and whole groups. Keep player
    observation of the warning and choice separate from automated success.
-2. **Repair mapped spells before adding more tests alone.** OR-13227. Of 101 titles failing
-   resolution, 98 differ on save, difficulty, target or duration. Of 42 differing on a save
+2. **Repair mapped spells before adding more tests alone.** OR-13227. Of 98 titles failing
+   resolution, 94 differ on save, difficulty, target or duration. Of 38 differing on a save
    or its difficulty, 3 are marked harmless in the source.
 
    Team stands in for willingness. Allies accept the spell and lower resistance for that cast.

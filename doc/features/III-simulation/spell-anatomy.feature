@@ -286,3 +286,13 @@ Feature: Spells and rites with targets, needs, costs, durations and consequences
     Spec: test/divine-corrections.test.ts
     In: positive energy
     Test: shares one allowance across both sides before resistance and ignores constructs
+
+  Scenario: The higher spell pays for a group of one lower kind
+    Spec: test/summoning.test.ts
+    In: choosing a summoned kind
+    Test: calls one chosen kind in a group and spends one higher slot
+
+  Scenario: A successful save can leave a lesser affliction
+    Spec: test/spell-lists.test.ts
+    In: partial saves
+    Test: leaves discomfort in place of flight on resisting Antipathy

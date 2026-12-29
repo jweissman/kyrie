@@ -179,6 +179,10 @@ export class SrdPages {
         duration: SrdPages.said(ps, 'Duration'), save: SrdPages.said(ps, 'Saving Throw'),
         sr: SrdPages.said(ps, 'Spell Resistance'), attack: 'none' };
       Object.assign(spell, this.harm(body, spell.descriptors), { attack: SrdPages.aimed(body, spell) });
+      // A list of weaker creatures in the spell body overrides a single arrival inherited from the first spell.
+      if (!spell.targets && /1d[34](?:\+1)? creatures of the same kind/i.test(body)) {
+        spell.targets = 'One or more summoned creatures';
+      }
       const cap = body.match(/maximum number of hit points restored to each creature is (\d+)/i);
       if (cap) { spell.healingLimit = cap[1]!; }
       const like = body.match(/(?:functions|works) like ([a-z’' ]+?)(?:,| except|\.)/i)?.[1];

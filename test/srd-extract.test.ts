@@ -82,6 +82,13 @@ describe('SRD feat extraction', () => {
 });
 
 describe('SRD spell extraction', () => {
+  it('keeps the group option where a higher summoning inherits a single target', () => {
+    const rows = SrdPages.inherit(SrdPages.spells('test', '<h2 id="first">Summon Monster I</h2>'
+      + '<p>Conjuration</p><p>Level: Clr 1</p><p>Effect: One summoned creature</p>'
+      + '<h2 id="higher">Summon Monster IX</h2><p>Conjuration</p><p>Level: Clr 9</p>'
+      + '<p>This spell functions like summon monster I, except it can summon 1d3 creatures of the same kind.</p>'));
+    expect(rows.map(([, s]) => s.targets)).toEqual(['One summoned creature', 'One or more summoned creatures']);
+  });
   it('reads fixed points per caster level, including a different cap on the mass version', () => {
     const rows = SrdPages.spells('test', '<h2 id="heal">Heal</h2><p>Conjuration</p><p>Level: Clr 6</p>'
       + '<p>It cures 10 hit points of damage per level of the caster, to a maximum of 150 points.</p>'

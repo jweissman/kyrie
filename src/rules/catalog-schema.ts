@@ -229,7 +229,7 @@ export interface Statistics {
   attacks?: string[];
   // Fixed ascending attack and signed damage bonuses, one for each natural attack in order.
   // Two bites in the same routine may use different dice.
-  strikes?: { attackBonus: number; damageBonus: number; damage?: string }[];
+  strikes?: { attackBonus: number; damageBonus: number; damage?: string; rend?: string }[];
   // Orsino's template growth for a creature made above first level: every fixed attribute rises by round(level / 8),
   // and a monster's hit points are base + Constitution modifier + perLevel × level (an animal's stay fixed).
   growth?: { hitPoints?: { base: number; perLevel: number } };

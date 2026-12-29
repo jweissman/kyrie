@@ -139,7 +139,7 @@ describe('shared item and environmental effects', () => {
       { name: 'Keeper', raceId: 'dwarf', classId: 'cleric', traits: ['vitalist'], backgroundId: 'medic', level: 3 });
     // Ancestries differ by Orsino's racial traits, given at birth, and by their attribute modifiers.
     expect(human.traits).toEqual(['humanoid', 'adaptable', 'versatile']);
-    expect(dwarf.traits).toEqual(['humanoid', 'darkvision', 'sturdy', 'tough', 'vitalist']);
+    expect(dwarf.traits).toEqual(['humanoid', 'darkvision', 'sturdy', 'tough', 'pastoral_care', 'vitalist']);
     expect(PartyCapabilities.has(ItemCatalog.canon, 'woodcraft', [human])).toBe(true);
     expect(PartyCapabilities.has(ItemCatalog.canon, 'mending', [human])).toBe(false);
     expect(PartyCapabilities.has(ItemCatalog.canon, 'mending', [dwarf])).toBe(true);

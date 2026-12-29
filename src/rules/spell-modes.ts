@@ -1,5 +1,6 @@
 import type { ArenaAbility } from 'kyr-lang';
 import { AbilityIndex } from './ability-index';
+import { SummonChoices } from './summon-choices';
 import { Amounts } from './amounts';
 import { RuleConstants } from '../ports/rule-constants';
 
@@ -61,10 +62,14 @@ export class SpellModes {
     const base = this.base(id);
     return base === 'polymorph' || base === 'align_weapon' ? base : id;
   }
-  static has(id: string) { return Object.hasOwn(variants, id); }
+  static has(id: string) { return Object.hasOwn(variants, id) || SummonChoices.has(id); }
   static choices(known: string[]): string[] {
     const out: string[] = [];
     for (const id of known) {
+      if (SummonChoices.has(id)) {
+        for (const choice of SummonChoices.choices(id)) { out.push(choice); }
+        continue;
+      }
       const modes = this.has(id) ? variants[id] : undefined;
       if (modes) { for (const mode of modes) { out.push(id + '__' + mode); } }
     }
@@ -75,7 +80,7 @@ export class SpellModes {
     return form && form.id !== 'align_weapon' && form.option !== 'area'
       && !bodies[form.option] && !calls[form.option] ? form.option : undefined;
   }
-  static base(id: string) { return forms[id]?.id; }
+  static base(id: string) { return forms[id]?.id ?? SummonChoices.base(id); }
   static price(id = '') {
     if (!id || !(this.has(id) || Object.hasOwn(forms, id))) { return 0; }
     const base = this.base(id) ?? id;
@@ -105,6 +110,8 @@ export class SpellModes {
       effects: copy.effects.map(e => e.save ? { ...e, save: { ...e.save, difficulty } } : e) };
   }
   static find(all: readonly ArenaAbility[], id: string): ArenaAbility | undefined {
+    const original = SummonChoices.base(id);
+    if (original) { return SummonChoices.find(all, id, original); }
     const mode = forms[id];
     if (!mode || !Object.hasOwn(forms, id)) { return; }
     const base = AbilityIndex.find(all, mode.id);

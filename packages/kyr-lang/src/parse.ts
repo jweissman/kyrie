@@ -44,7 +44,7 @@ type EffectBody =
   | { kind: 'learn'; ability: string; target: Target }
   // Orsino's summon: amount creatures (one when unstated) of the named species, or drawn from those `from` names, or
   // from the summoner's ancestry's companions; made at a level (first when unstated). The summoner owns them.
-  | { kind: 'summon'; creature: string; target: Target; from?: string[]; byAncestry?: Record<string, string[]>;
+  | { kind: 'summon'; creature: string; target: Target; from?: string[]; roster?: string[]; byAncestry?: Record<string, string[]>;
     amount?: Amount; level?: number; duration?: number | Amount }
   | { kind: 'travel'; location: string; target: 'self' }
   // A verb of the kernel's (data/rules/probing.kyr: burning, opening, lighting…) tried on what it is aimed at, or on

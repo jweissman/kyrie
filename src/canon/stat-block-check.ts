@@ -41,7 +41,7 @@ export class StatBlockCheck {
   // Hit Dice and with no attributes of its own to add to them.
   static refused(st: { saves?: object; attackBonus?: number; hitDice?: string; listedHp?: number; scores?: object;
     attributes?: object | string; attacks?: string[];
-    strikes?: { attackBonus: number; damageBonus: number; damage?: string }[] }): string[] {
+    strikes?: { attackBonus: number; damageBonus: number; damage?: string; rend?: string }[] }): string[] {
     const out: string[] = [], saves = Object.entries(st.saves ?? {}), scores = Object.entries(st.scores ?? {});
     if (st.listedHp !== undefined && (!st.hitDice || !Number.isSafeInteger(st.listedHp) || st.listedHp < 1)) {
       out.push('listed hit points require Hit Dice and a positive whole number');
@@ -56,7 +56,8 @@ export class StatBlockCheck {
       || !Array.isArray(st.strikes) || st.strikes.length !== st.attacks.length
       || st.strikes.some(s => !s || !Number.isSafeInteger(s.attackBonus) || !Number.isSafeInteger(s.damageBonus)
         || (s.damage !== undefined && !/^[1-9]\d*d[1-9]\d*$/.test(s.damage))
-        || Object.keys(s).some(k => k !== 'attackBonus' && k !== 'damageBonus' && k !== 'damage')))) {
+        || (s.rend !== undefined && !/^[1-9]\d*d[1-9]\d*(?:[+-]\d+)?$/.test(s.rend))
+        || Object.keys(s).some(k => !['attackBonus', 'damageBonus', 'damage', 'rend'].includes(k))))) {
       out.push('strikes want Hit Dice and one pair of whole bonuses for each natural attack');
     }
     if (st.scores && (scores.length !== 6 || st.attributes || !st.hitDice

@@ -27,3 +27,5 @@ export const provedVersions = [
   'true_seeing_divine', 'protection_from_energy_arcane', 'dispel_magic_divine', 'greater_dispel_magic_divine',
   'enlarge', 'aid', 'false_life',
 ];
+
+export const summonedBreeds = ['eagle/roc', 'pegasus/hippogriff', 'monkey/dire_ape', 'monkey/girallon'];

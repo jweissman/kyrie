@@ -1,0 +1,60 @@
+import type { ArenaAbility, Effect } from 'kyr-lang';
+import { Abilities } from '../ports/abilities';
+import { Bestiary } from '../ports/bestiary';
+import { AbilityIndex } from './ability-index';
+import { Amounts } from './amounts';
+
+type Call = Extract<Effect, { kind: 'summon' }>;
+const tiers = ['', '', '_ii', '_iii', '_iv', '_v', '_vi', '_vii', '_viii', '_ix'];
+
+// A lower list lends the kind and its encounter level. The original spell owns the slot and duration.
+// Keep the local draw as the plain command. A named choice always calls one kind, even for a group.
+export class SummonChoices {
+  private static readonly family = /^summon_monster(?:_i{2,3}|_iv|_vi{0,3}|_ix)?(?:_divine)?$/;
+  static has(id: string) { return this.family.test(id); }
+  static base(id: string) {
+    const at = id.indexOf('__call_');
+    if (at > 0 && this.has(id.slice(0, at))) { return id.slice(0, at); }
+  }
+  private static list(base: string, tier: number) {
+    return 'summon_monster' + tiers[tier] + (base.endsWith('_divine') ? '_divine' : '');
+  }
+  private static key(id: string, tier: number, creature: string) {
+    return id + '__call_' + tier + '_' + creature.replaceAll('/', '__');
+  }
+  static hasGroup(id: string, level: number) {
+    for (let tier = level - 1; tier > 0; tier--) {
+      const call = Abilities.of(this.list(id, tier))?.effects?.[0];
+      if (call?.kind === 'summon' && call.roster?.length) { return true; }
+    }
+    return false;
+  }
+  static choices(id: string) {
+    const level = Abilities.of(id)?.spell?.level ?? 0, out: string[] = [];
+    for (let tier = level; tier > 0; tier--) {
+      const call = Abilities.of(this.list(id, tier))?.effects?.[0];
+      if (call?.kind !== 'summon') { continue; }
+      for (const kind of call.roster ?? []) { out.push(this.key(id, tier, kind)); }
+    }
+    return out;
+  }
+  static find(all: readonly ArenaAbility[], id: string, original: string): ArenaAbility | undefined {
+    const base = AbilityIndex.find(all, original), own = base?.effects[0];
+    const tier = Number(id.slice(original.length + '__call_'.length).split('_')[0]);
+    if (!base?.spell || own?.kind !== 'summon' || !own.roster?.length
+      || !Number.isInteger(tier) || tier < 1 || tier > base.spell.level) {
+      return;
+    }
+    const source = AbilityIndex.find(all, this.list(original, tier))?.effects[0];
+    if (source?.kind !== 'summon') { return; }
+    const creature = source.roster?.find(k => this.key(original, tier, k) === id);
+    if (!creature || !Bestiary.isSpecies(creature)) { return; }
+    const gap = base.spell.level - tier, count = !gap ? '1' : gap === 1 ? '1d3' : '1d4+1';
+    const effect: Call = { kind: 'summon', target: 'self', creature, level: source.level,
+      duration: own.duration, amount: Amounts.of(count) };
+    const name = Bestiary.creature(creature).name;
+    return { ...base, id, name: base.name + ' · ' + name + (gap ? ' × ' + count : ''),
+      description: 'Call ' + name + ' × ' + count + ' for one round per caster level, within your summoning limit.',
+      effects: [effect] };
+  }
+}

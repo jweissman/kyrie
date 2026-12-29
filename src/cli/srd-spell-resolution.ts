@@ -1,3 +1,4 @@
+import { SummonChoices } from '../rules/summon-choices';
 import { Amounts } from '../rules/amounts';
 import { CanonRuntime } from '../canon/canon-runtime';
 import type { Ability } from '../rules/catalog-schema';
@@ -51,6 +52,11 @@ export class SpellResolution {
   // (its own or the rules' for it) or its target, the SRD's by its target or area line.
   static target(id: string, a: Ability, s: Srd): Measure {
     const area = CanonRuntime.area(id, a), first = a.effects?.find(e => e.kind !== 'cast'), t = first?.target ?? '';
+    // Measure the number of arrivals, not the caster who pays. A group needs an actual lower-list command.
+    if (first?.kind === 'summon' && first.roster?.length && SummonChoices.has(id)) {
+      const many = SummonChoices.hasGroup(id, a.spell?.level ?? 0);
+      return { ours: many ? 'several' : 'one', theirs: this.shape(s) };
+    }
     // A world journey targets the caster to pay the slot, then carries the company (FieldUse.shift).
     if (first?.kind === 'travel') { return { ours: 'several', theirs: this.shape(s) }; }
     const ours = area ?? (first?.chain ? 'chain' : t === 'self' ? 'self' : t === 'random enemies' || first?.group ? 'several'

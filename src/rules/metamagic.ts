@@ -1,3 +1,4 @@
+import { SummonChoices } from './summon-choices';
 import { SpellModes } from './spell-modes';
 import type { Amount, ArenaAbility, Effect } from 'kyr-lang';
 import type { Creature } from '../creature';
@@ -78,7 +79,8 @@ export class Metamagic {
     });
   }
   private static make(a: ArenaAbility, feat: Feat): ArenaAbility | undefined {
-    if (!a.spell || (SpellModes.has(a.id) && a.id !== 'polymorph') || a.world || a.uses !== undefined
+    if (!a.spell || a.world || a.uses !== undefined
+      || (SpellModes.has(a.id) && a.id !== 'polymorph' && !SummonChoices.has(a.id))
       || a.spell.sustain || a.spell.zoneDuration
       || this.form(a.id) || a.spell.level + feats[feat].extra > 9) { return; }
     // A stun or burn left behind by an instant of harm is no duration for Extend.

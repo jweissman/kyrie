@@ -416,6 +416,14 @@
    },
    "notes": "Improved grab on a hit, opposed by level and Strength, holding for one turn. Omitted attacks: pounce, rake 1d3+1."
   },
+  "pegasus/hippogriff": {"srd": "hippogriff", "notes": "Fixed scores, saves and full attack routine. Uses local formation and movement. Scent and low-light vision omitted."},
+  "pegasus/griffon": {"srd": "griffon", "notes": "Fixed scores, saves and full attack routine. Uses local formation and movement. Scent and low-light vision omitted. Omitted: Pounce, rake 1d6+2."},
+  "eagle/roc": {"srd": "roc", "notes": "Fixed scores, saves and full attack routine. Uses local formation and movement. Scent and low-light vision omitted."},
+  "monkey/dire_ape": {"srd": "dire-ape", "notes": "Fixed scores, saves and full attack routine. Uses local formation and movement. Scent and low-light vision omitted. Two or more claw hits against one foe rend once per routine."},
+  "monkey/girallon": {"srd": "girallon", "notes": "Fixed scores, saves and full attack routine. Uses local formation and movement. Scent and low-light vision omitted. Two or more claw hits against one foe rend once per routine."},
+  "tyrant/deinonychus": {"srd": "deinonychus", "notes": "Fixed scores, saves and full attack routine. Uses local formation and movement. Scent and low-light vision omitted. Omitted: Pounce."},
+  "tyrant/megaraptor": {"srd": "megaraptor", "notes": "Fixed scores, saves and full attack routine. Uses local formation and movement. Scent and low-light vision omitted. Omitted: Pounce."},
+  "rhino/bison": {"srd": "bison", "notes": "Fixed scores, saves and full attack routine. Uses local formation and movement. Scent and low-light vision omitted. Omitted: Stampede."},
   "monkey/ape": {"srd": "ape"},
   "monkey/baboon": {"srd": "baboon"},
   "lizard/monitor": {"srd": "lizard-monitor"},
@@ -1189,6 +1197,14 @@
   "chimera/ten_headed_hydra": "test/srd-defenses.test.ts",
   "chimera/eleven_headed_hydra": "test/srd-defenses.test.ts",
   "chimera/twelve_headed_hydra": "test/srd-defenses.test.ts",
+  "pegasus/hippogriff": "test/summoning.test.ts",
+  "pegasus/griffon": "test/summoning.test.ts",
+  "eagle/roc": "test/summoning.test.ts",
+  "monkey/dire_ape": "test/summoning.test.ts",
+  "monkey/girallon": "test/summoning.test.ts",
+  "tyrant/deinonychus": "test/summoning.test.ts",
+  "tyrant/megaraptor": "test/summoning.test.ts",
+  "rhino/bison": "test/summoning.test.ts",
   "monkey/ape": "test/summoning.test.ts",
   "monkey/baboon": "test/summoning.test.ts",
   "lizard/monitor": "test/summoning.test.ts",
@@ -1691,60 +1707,6 @@
   "detect_secret_doors": {
    "target": "the thing it is cast for, where the SRD's is whatever stands in a cone",
    "duration": "at once, for the ten minutes and less the SRD's is minded"
-  },
-  "summon_monster": {
-   "target": "One ally appears at the caster. Kyr uses its local bestiary and has no placement grid."
-  },
-  "summon_monster_divine": {
-   "target": "One ally appears at the caster. Kyr uses its local bestiary and has no placement grid."
-  },
-  "summon_monster_ii": {
-   "target": "One ally appears at the caster. Kyr uses its local bestiary and has no placement grid."
-  },
-  "summon_monster_ii_divine": {
-   "target": "One ally appears at the caster. Kyr uses its local bestiary and has no placement grid."
-  },
-  "summon_monster_iii": {
-   "target": "One ally appears at the caster. Kyr uses its local bestiary and has no placement grid."
-  },
-  "summon_monster_iii_divine": {
-   "target": "One ally appears at the caster. Kyr uses its local bestiary and has no placement grid."
-  },
-  "summon_monster_iv": {
-   "target": "One ally appears at the caster. Kyr uses its local bestiary and has no placement grid."
-  },
-  "summon_monster_iv_divine": {
-   "target": "One ally appears at the caster. Kyr uses its local bestiary and has no placement grid."
-  },
-  "summon_monster_v": {
-   "target": "One ally appears at the caster. Kyr uses its local bestiary and has no placement grid."
-  },
-  "summon_monster_v_divine": {
-   "target": "One ally appears at the caster. Kyr uses its local bestiary and has no placement grid."
-  },
-  "summon_monster_vi": {
-   "target": "One ally appears at the caster. Kyr uses its local bestiary and has no placement grid."
-  },
-  "summon_monster_vi_divine": {
-   "target": "One ally appears at the caster. Kyr uses its local bestiary and has no placement grid."
-  },
-  "summon_monster_vii": {
-   "target": "One ally appears at the caster. Kyr uses its local bestiary and has no placement grid."
-  },
-  "summon_monster_vii_divine": {
-   "target": "One ally appears at the caster. Kyr uses its local bestiary and has no placement grid."
-  },
-  "summon_monster_viii": {
-   "target": "One ally appears at the caster. Kyr uses its local bestiary and has no placement grid."
-  },
-  "summon_monster_viii_divine": {
-   "target": "One ally appears at the caster. Kyr uses its local bestiary and has no placement grid."
-  },
-  "summon_monster_ix": {
-   "target": "One ally appears at the caster. Kyr uses its local bestiary and has no placement grid."
-  },
-  "summon_monster_ix_divine": {
-   "target": "One ally appears at the caster. Kyr uses its local bestiary and has no placement grid."
   },
   "implosion": {
    "target": "One new corporeal enemy each round. A save still spends the attempt."
