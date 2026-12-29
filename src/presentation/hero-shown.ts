@@ -1,7 +1,7 @@
 import type { Attribute } from '../creature';
 import type { MemberRow } from './screen-types';
 import { CharacterSheets, type CharacterSheet, type QualityRow } from './character-sheet';
-import type { Face, Portrait } from '../ports/presentation-resources';
+import { PresentationResources, type Face, type Paint, type Portrait } from '../ports/presentation-resources';
 import { MechanicsText } from './mechanics-text';
 import { Words } from './words';
 import { Counted } from '../counted';
@@ -28,8 +28,9 @@ export interface HeroFact extends HeroPart { label: string; note?: string }
 export interface HeroPart { id: string; value: string; said?: string }
 export interface HeroShown {
   name: string; line: string;
-  // The painting, and where their face is in it (a percentage across and down).
-  likeness?: { src: string; across: number; down: number; credit?: string };
+  // The painting, and where their face is in it (a percentage across and down); of one of the owner's sitters, the
+  // figure cut out, and where the paint is in it.
+  likeness?: { src: string; across: number; down: number; paint?: Paint; credit?: string };
   // What they are like, in a sentence (PersonaShown.like).
   told?: string;
   bars: HeroBar[]; figures: HeroFact[]; made: HeroPart[];
@@ -65,8 +66,12 @@ export class Heroes {
       figures: Object.entries(this.labels).map(([id, label]) => ({ id, label, value: none, note: none })) };
   }
   static member(m: MemberRow): HeroShown | undefined { return m.sheet && this.of(m, m.sheet); }
-  private static likeness({ portrait: p, face: f }: Pick<HeroWho, 'portrait' | 'face'>): HeroShown['likeness'] {
-    if (p) { return { src: p.large, across: p.across ?? 50, down: p.focus, ...p.credit ? { credit: p.credit } : {} }; }
+  private static likeness({ portrait, face: f }: Pick<HeroWho, 'portrait' | 'face'>): HeroShown['likeness'] {
+    const p = portrait ?? (f?.figure ? PresentationResources.likeness().portrait(f.id) : undefined);
+    if (p) {
+      return { ...p.cut && p.paint ? { src: p.cut, paint: p.paint } : { src: p.large }, across: p.across ?? 50,
+        down: p.focus, ...p.credit ? { credit: p.credit } : {} };
+    }
     const [across, down] = f?.at ?? [0.5, 0.4];
     return f && { src: f.medium, across: Math.round(across * 100), down: Math.round(down * 100) };
   }

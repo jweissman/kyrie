@@ -772,7 +772,8 @@ Feature: Character creation
       ground, there and on the character's page (one composition, HeroPage); the line of hints is gone, and each
       figure says what it is in its own words. At 1280 and at 390, nothing on the page is told by hovering alone |
       the owner, 29 December (asks/2026-12-29-playtest.md, DR-546)
-    Status: open (29 Dec)
+    Status: open (29 Dec; the likeness stands cut out at the page's full height, on both pages, by the measure a talk
+      sets it by, talk-figure-1229: the line of hints and what each figure says of itself are left)
     When: M22-beta, Game
 
   @OR-13513 @P2 @requirement

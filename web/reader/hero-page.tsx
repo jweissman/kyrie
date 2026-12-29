@@ -5,6 +5,7 @@ import { HeroPage as Asked } from '../../src/frame/hero-page';
 import { Typography } from '../../src/presentation/typography';
 import { HeroLooked } from './hero-looked';
 import { PageFrame, type PageParts } from './page-frame';
+import { Standing } from './standing';
 import { Act } from './stage/act';
 import { ChoiceRow } from './stage/choice-row';
 
@@ -32,12 +33,14 @@ export class HeroPage {
     return { background: <HeroPage.Sitter hero={hero} />, header: <HeroPage.Head hero={hero} />,
       narrative: <HeroPage.Told hero={hero} /> };
   }
-  // The sitter's column as a conversation has it (talk.css), the painting held by the face. None fits them: no column.
+  // The sitter's column as a conversation has it (talk.css): one of the owner's sitters by the figure alone, as tall as
+  // the page, on the page's own ground (OR-13511); any other painting held by the face. None fits them: no column.
   static Sitter({ hero: { likeness: l } }: { hero: HeroShown }) {
     const [failed, fail] = useState<string>();
     if (!l || failed === l.src) { return null; }
-    return <div className="sitter"><img src={l.src} alt="" decoding="async" onError={() => fail(l.src)}
-      style={{ objectPosition: `${l.across}% ${l.down}%` }} />
+    return <div className={`sitter${l.paint ? ' in-place' : ''}`}><img src={l.src} alt="" decoding="async"
+      onError={() => fail(l.src)}
+      {...l.paint ? Standing.by(l.paint) : { style: { objectPosition: `${l.across}% ${l.down}%` } }} />
       {l.credit && <p className="credit">{l.credit}</p>}</div>;
   }
   static Head({ hero }: { hero: HeroShown }) {

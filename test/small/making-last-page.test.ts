@@ -6,7 +6,7 @@ import { EngineCreation } from '../../web/engine/engine-creation';
 import { ComposedGo } from '../../web/reader/creation/composed-go';
 import type { ReaderApp } from '../../web/reader/reader-app';
 import type { Setting } from '../../src/creation/protocol';
-import { CompanyPortraits } from '../../src/paintings/company-portraits';
+import { Likeness } from '../../src/paintings/likeness';
 
 // The making's last page, as the painted page draws it, holds the whole life: its scores, its hit points, its armour
 // and its weapon. Of a life that comes home to a family it had held the name alone (OR-12907): the engine told it by
@@ -46,6 +46,6 @@ describe('the making\'s last page', () => {
   });
   it('sets a life that comes home out with the face it showed', () => {
     const { e, state } = LastPage.made('s2:drover'), member = e.starting().party[0]!;
-    expect(CompanyPortraits.sat(member.likeness!).medium).toBe(state.hero!.likeness!.src);
+    expect(Likeness.portrait(member.likeness!).cut).toBe(state.hero!.likeness!.src);
   });
 });
