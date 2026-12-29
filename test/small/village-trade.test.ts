@@ -1,10 +1,13 @@
-import { describe, expect, it } from 'bun:test';
+import { beforeAll, describe, expect, it } from 'bun:test';
 import { CanonVocabulary } from '../../src/canon/canon-vocabulary';
+import { QuestionAsked } from '../../src/frame/question-asked';
 import { ChoiceKind } from '../../src/presentation/choice-kind';
+import { ChoicePrice } from '../../src/presentation/choice-price';
 import { KyrTemplates } from '../../src/world/kyr-template';
 import { RegionWriter } from '../../src/world/region-writer';
 import { Village } from '../../src/world/village';
 import { WorldAssembler } from '../../src/world/world-assembler';
+import { Played } from '../support/played';
 import { Tiny } from '../support/tiny';
 
 // What the village's trade is for (DR-510): whatever comes up from under its church is sold at its gate, and the coin
@@ -21,7 +24,7 @@ class Drawn {
     return this.text.split('\n').filter(l => l.includes(`Person ${id} `) || l.includes(`purse(${id})`)).join('\n');
   }
   static sections(...groups: string[]): string {
-    const values = { t: this.t, town: 'Hythe', heart: 'the green', w: 'below', site: 'the deep', old: 'nobody' };
+    const values = { t: this.t, town: 'Hythe', heart: 'the green', w: 'below', site: 'the deep', old: 'nobody', big: 'Saltby' };
     return Village.template.sections.filter(x => groups.includes(x.group))
       .flatMap(x => KyrTemplates.fill(x.lines, values)).join('\n');
   }
@@ -41,15 +44,39 @@ const told = (w: Tiny) => w.journey.taken.at(-1)?.told ?? '';
 const led = (w: Tiny) => w.leaf.glance!.acts.filter(a => a.why === 'home').map(a => a.label);
 
 describe('the trade of the village a life begins in', () => {
-  it('sells the trader at the gate whatever lies under the church, all that is no use at once and the rest a thing at a time', async () => {
-    // Every prize the crypt may be drawn with, and every lot of silver.
-    const w = await Tiny.start(`Place ${t} "Hythe" is settlement. Place ${t}_shop "the gate" is room within ${t} outdoors.
+  // The gate, and under it every prize the crypt may be drawn with and every lot of silver, all taken up.
+  let gate: Tiny;
+  beforeAll(async () => {
+    gate = await Tiny.start(`Place ${t} "Hythe" is settlement. Place ${t}_shop "the gate" is room within ${t} outdoors.
       Place ${t}_crypt_vault "the founder's vault" is room within ${t} indoors.
       Passage steps "the steps" is steps between ${t}_shop and ${t}_crypt_vault.
-      ${Drawn.person('merchant')}\n${Drawn.everything('prize', 'silver')}
+      ${Drawn.person('merchant')}\n${Drawn.sections('dear')}\n${Drawn.everything('prize', 'silver')}
       Company party "You" of 1 at ${t}_crypt_vault. Goal false.`,
     { party: [{ name: 'Wenna', classId: 'warrior', raceId: 'human' } as never], horizon: ['services', 'inhabitants', 'people'] });
-    await w.play('^Gather up', '^To the gate|^Up to the gate');
+    await gate.play('^Gather up', '^To the gate|^Up to the gate');
+  });
+  // A first trip's coin had bought the dearest thing in the village, and a second's nothing more (the purse's reading,
+  // 29 December: nineteen lives in a hundred; DR-510).
+  it('has four things at its gate worth saving for, told of once there is coin to think of them, each saying what it does', async () => {
+    const w = gate, shown = "sees you look at the wand, the boots, the ring and the belt. 'From Saltby, and not for looking at.'";
+    const again = async (purse: number) => {
+      w.journey.coin(purse);
+      await w.play("^(To|Down to) the founder's vault", '^To the gate|^Up to the gate');
+      return told(w).includes(shown);
+    };
+    expect([await again(99), await again(200), await again(200)]).toEqual([false, true, false]);
+    for (const press of [`focus:talk:t__${t}_merchant`, 'focus:trade:on']) { await Played.perform(w.session, press); }
+    const rows = QuestionAsked.drawn(w.session, { screen: w.look().screen, leaf: w.leaf }).question.talk!.rows;
+    await Played.perform(w.session, 'focus:place');
+    const dear = rows.filter(r => (r.priced?.coin ?? 0) >= 100);
+    expect(dear.map(r => [r.label, r.priced!.coin, ChoicePrice.beside(r)])).toEqual([
+      ['A wand of bless', 150, 'casts Bless, up to 5 times'], ['Boots of swiftness', 200, 'worn: Dexterity +2'],
+      ['A ring of protection', 300, 'worn: 2 harder to hit'], ['A belt of giant strength', 2500, 'worn: Strength +6']]);
+  });
+  it('sells the trader at the gate whatever lies under the church, all that is no use at once and the rest a thing at a time', async () => {
+    const w = gate;
+    w.journey.coin(0);
+    w.look();
     const found = w.world.related('recovered').map(r => r.args[0]!);
     expect(found).toHaveLength(32);
     const names = found.map(f => w.campaign.module.entities.find(e => e.id === f)!.name!);

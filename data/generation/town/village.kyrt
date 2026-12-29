@@ -19,6 +19,10 @@
   Initially Assert keepsHome({t}_smith, {t}_plot). Initially Assert homeStands({t}_plot, {t}). Initially Assert homeFronts({t}_plot, {t}_green). Initially Set plotPrice({t}_plot) to 30.
   Observe {t}_plot_board at {t}_smithy as fixture when not homeSold({t}_plot) "A board by the door says there is ground for sale by {heart}, thirty coin.".
   Observe {t}_plot_bought at {t}_green as fixture when ownsHome(party, {t}_plot) and not homeHas({t}_plot, hearth_room) "Your ground is staked out with string, and has no house on it yet.".
+// What the trader has that is worth saving for (ReferenceSettlement.dear), pointed out once, when a company first stands
+// there with the coin to think of it: {big} is the country's town, where such things are sold.
+--- dear
+  Rule {t}_wares_shown when at(party, {t}_shop) and at({t}_merchant, {t}_shop) and able({t}_merchant) and quantity(party, gold) >= 100 once says "{{t}_merchant} sees you look at the wand, the boots, the ring and the belt. 'From {big}, and not for looking at.'" { }
 // ---- Under the church: a few rooms, a fight near the stair, a prize past it, silver too heavy to carry all of, and a
 // broken wall into the deep under the woods ({w}). Each country draws one foe, one prize and one lot of silver from the
 // tables below (Village.crypt), so that no two of the countries the site hands out are alike under their church. A foe is
@@ -167,7 +171,7 @@
 --- silver altar
   Kind {t}_crypt_a_kind "a silver altar-cross" is treasure worth 60 weighing 12 described "A silver cross as long as an arm, on a foot of solid metal.".
   Kind {t}_crypt_b_kind "a silver alms-dish" is treasure worth 36 weighing 9 described "A dish wide as a shield, with a hunt beaten into the rim.".
-  Kind {t}_crypt_c_kind "a pair of silver lamp-stands" is treasure worth 28 weighing 10 described "Each is a coiled snake, and heavy enough to stand in a wind.".
+  Kind {t}_crypt_c_kind "a pair of silver lamp-stands" is treasure worth 28 weighing 10 described "Each is a coiled snake, heavy enough to stand in wind.".
   Kind {t}_crypt_d_kind "a lead coffin-plate" is treasure worth 8 weighing 14 described "A sheet of lead with a name and a year. Somebody would pay for the lead.".
   Item {t}_crypt_a "a silver altar-cross" is {t}_crypt_a_kind at {t}_crypt_vault.
   Item {t}_crypt_b "a silver alms-dish" is {t}_crypt_b_kind at {t}_crypt_vault.
@@ -175,15 +179,15 @@
   Item {t}_crypt_d "a lead coffin-plate" is {t}_crypt_d_kind at {t}_crypt_vault.
 --- silver bells
   Kind {t}_crypt_a_kind "a silver sanctus-bell" is treasure worth 58 weighing 13 described "A silver bell as big as a bucket. It is cracked up the side, and says only 'tock'.".
-  Kind {t}_crypt_b_kind "a rack of hand-bells" is treasure worth 38 weighing 10 described "Seven hand-bells of silver on an oak bar, from a thumb's height to a fist's. The fourth is missing.".
+  Kind {t}_crypt_b_kind "a rack of hand-bells" is treasure worth 38 weighing 10 described "Hand-bells of silver on an oak bar, seven of them once. The fourth is gone.".
   Kind {t}_crypt_c_kind "a bell-wheel's bronze rim" is treasure worth 22 weighing 12 described "Half of a hoop, worn bright in the groove where the rope ran.".
-  Kind {t}_crypt_d_kind "an iron bell-clapper" is treasure worth 7 weighing 13 described "A clapper as long as a leg. It is good iron, and it is nothing else.".
+  Kind {t}_crypt_d_kind "an iron bell-clapper" is treasure worth 7 weighing 13 described "A clapper as long as a leg, good iron and nothing else.".
   Item {t}_crypt_a "a silver sanctus-bell" is {t}_crypt_a_kind at {t}_crypt_vault.
   Item {t}_crypt_b "a rack of hand-bells" is {t}_crypt_b_kind at {t}_crypt_vault.
   Item {t}_crypt_c "a bell-wheel's bronze rim" is {t}_crypt_c_kind at {t}_crypt_vault.
   Item {t}_crypt_d "an iron bell-clapper" is {t}_crypt_d_kind at {t}_crypt_vault.
 --- silver table
-  Kind {t}_crypt_a_kind "a silver wine-jar" is treasure worth 56 weighing 13 described "A two-handled jar, covered in vines. There is a dry red crust in the bottom of it.".
+  Kind {t}_crypt_a_kind "a silver wine-jar" is treasure worth 56 weighing 13 described "A two-handled jar, covered in vines, with a dry red crust in the bottom.".
   Kind {t}_crypt_b_kind "a salt-cellar like a ship" is treasure worth 44 weighing 8 described "A silver ship on wheels, to be pushed down a long table. The salt went in the hold.".
   Kind {t}_crypt_c_kind "a pair of silver candlesticks" is treasure worth 27 weighing 10 described "Two candlesticks as tall as a child, each with three feet like a lion's.".
   Kind {t}_crypt_d_kind "a stack of pewter plates" is treasure worth 9 weighing 14 described "Two dozen pewter plates, with knife-marks on all but one.".
@@ -192,7 +196,7 @@
   Item {t}_crypt_c "a pair of silver candlesticks" is {t}_crypt_c_kind at {t}_crypt_vault.
   Item {t}_crypt_d "a stack of pewter plates" is {t}_crypt_d_kind at {t}_crypt_vault.
 --- silver arms
-  Kind {t}_crypt_a_kind "a silver-faced shield" is treasure worth 62 weighing 14 described "A tall shield with a face of beaten silver. It was made to be carried behind a coffin, and would stop nothing.".
+  Kind {t}_crypt_a_kind "a silver-faced shield" is treasure worth 62 weighing 14 described "A tall shield faced with beaten silver, made to be carried behind a coffin.".
   Kind {t}_crypt_b_kind "a gilt helm-crest" is treasure worth 40 weighing 8 described "A gilded boar with its bristles up, made to stand on a helm. One tusk is gone.".
   Kind {t}_crypt_c_kind "a set of silver harness" is treasure worth 25 weighing 10 described "The bit, bosses and bells of a horse, in what is left of its blanket.".
   Kind {t}_crypt_d_kind "a sword rusted into its sheath" is treasure worth 8 weighing 12 described "A long sword that will never be drawn. There is some silver wire on the grip.".

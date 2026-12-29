@@ -779,6 +779,17 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
       mended in sight ends it; a healer gone unseen changes nothing until somebody looks
     When: M22-beta, Game
 
+  @OR-12260 @P2 @requirement
+  Scenario: The village has something worth saving for past a first trip's coin
+    Wanted: The village's dearest ware was the smith's plate at 100 coin, and the middling first purse is 128, so that a
+      second return could buy a ware the first could not in 19 lives of a hundred, against a floor of 75 (nightly,
+      29 December). Acceptance: the purse's reading at its floor or over it (scripts/quantity/earnings.ts, fresh)
+    Spec: test/small/village-trade.test.ts
+    In: the trade of the village a life begins in
+    Test: has four things at its gate worth saving for, told of once there is coin to think of them, each saying what it does
+    Sources: DR-510
+    When: M22-beta, World
+
   @OR-13294 @P2 @requirement
   Scenario: A plot of land can be bought in the village, and a house put up on it
     Wanted: The plot is offered in the village by somebody whose it is, with its price; a house is put up on it by the rules

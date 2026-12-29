@@ -129,6 +129,13 @@ export class ReferenceSettlement {
   // Trader 2's: what the country gives (the settlement's own trade's stock) and the woods' remedies.
   static readonly remedies: [string, number, number][] = [['herbs', 1, 4], ['yarrow_poultice', 2, 2],
     ['antidote', 3, 2], ['minor_healing_potion', 18, 1]];
+  // What the trader has that is worth saving for (DR-510, OR-12260): the village's plate is had from a first trip's
+  // coin, and nothing in it had cost more, so that a second trip's bought nothing the first's could not. A wand that
+  // blesses a whole company for a fight, in anybody's hand; boots for whoever is quick; a ring for whoever stands in
+  // front, which opens the ladder's second rung; and a belt for the long haul, which nobody in the village has ever had
+  // the coin for. Each at the catalog's worth; the rest of such things are the town's (chest).
+  static readonly dear: [string, number, number][] = [['wand_of_bless', 150, 1], ['boots_of_swiftness', 200, 1],
+    ['ring_of_protection', 300, 1], ['belt_of_giant_strength', 2500, 1]];
   // The three working places off the heart, and where each of its three stands (SettlementWriter.standing reads these).
   static rooms(): { taproom: boolean; shrine: boolean; shop: boolean } {
     return { taproom: true, shrine: true, shop: true };
@@ -237,7 +244,7 @@ export class ReferenceSettlement {
     return SettlementWriter.purse(ModuleSource.person(this.made, { id: `${t}_merchant`, name: s.merchant, at: `${t}_shop`,
       parts: [['Role', `the trader at the gate of ${s.name}, who ${this.archetype(region).words.merchant}`],
         SettlementWriter.of(s, 'merchant', region), ['Peaceable'], ...SettlementWriter.pronoun(s, 'merchant', f),
-        ...this.sells(this.provisions), ['Buys', 'grave_rings', 8],
+        ...this.sells([...this.provisions, ...this.dear]), ['Buys', 'grave_rings', 8],
         ['Buys', 'chapel_plate', 12]] }), { who: `${t}_merchant`, coin: 600, generator: 'reference-settlement',
       deals: [...RegionShops.dealing(`${t}_merchant`, 'general'), ...RegionShops.dealing(`${t}_merchant`, 'arms'),
         ...RegionShops.dealing(`${t}_merchant`, 'rare')] });
