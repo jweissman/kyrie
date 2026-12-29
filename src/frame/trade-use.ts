@@ -58,9 +58,11 @@ export class TradeUse {
     const bed = daylight === 'night' || weary || (hungry && !food);
     return [...new Set([hurt ? open.find(c => c.does === 'take_healing') : undefined,
       bed ? open.find(c => TalkFocus.lodging.has(c.does ?? '')) ?? open.find(c => c.does === 'work_keep') : undefined,
-      food, ...led.map(l => l && l !== food?.command ? open.find(c => c.command === l) : undefined)])]
+      food, ...led.map(l => l && l !== food?.command ? open.find(c => c.command === l && !this.sale(c)) : undefined)])]
       .filter((c): c is Choice => !!c);
   }
+  // A sale led to is Trade's own row, whose colour it bears: beside Trade it had stood in the talk twice.
+  private static sale(c: Choice): boolean { return Deals.schemas.includes(c.does ?? ''); }
   // Their care, and that of it the talk was opened for (sought): what the row they were turned to by named, till it is
   // had. The bed a level earned had led to was led for no more once they were spoken to, and stood on none of the
   // talk's six pages (OR-13384).

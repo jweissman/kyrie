@@ -156,7 +156,8 @@ export class TalkQuestion {
     const all = Attending.all(TalkFocus.simple(rest)), asked = this.ids(all, conversation?.asked ?? []);
     // In the order they stood on the page before (TalkFocus.stood).
     const heard = conversation?.heard?.flatMap(put => this.ids(all, [put]));
-    const led = g?.acts.find(a => a.subject === who)?.for;
+    // What the page leads to them for: within their talk, or the act itself, a row of the page (Served).
+    const act = g?.acts.find(a => a.subject === who), led = act?.for ?? act?.command;
     const marked = this.turnedBy(g, who, conversation);
     // What bears a colour of the Atlas, by its one fold (Threads, the owner, 30 November: "the heuristic should promote
     // those actions"): among the few before what bears none.
