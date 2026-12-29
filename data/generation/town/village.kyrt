@@ -11,6 +11,29 @@
   Place {t}_smithy "the smithy" is room within {t} outdoors.
   Passage {t}_smithy_door "the path to the smithy" is path between {t}_smithy and {t}_green.
   Observe {t}_smithy_scene at {t}_smithy as fixture when true "A forge and an anvil stand under a lean-to roof. Ploughshares wait in a row to be mended. Behind them are a few blades and an oiled coat of rings.".
+// Behind the smithy, a straw man to learn on, before anything that bites (OR-13516, DR-546): a bout with it is fought by
+// a rehearsal's terms, so that its flour sack hurts nobody; its arm goes back before it comes round, as a great foe's
+// does (HeavyBlow); the smith says what was seen of whoever fought it; and once beaten it can be fought again from the
+// company's own page, wherever they are (tellsOfFoe), so that there is always a fight to rehearse.
+--- yard
+  Person {t}_straw "the straw man" nowhere { Species golem/straw. Numbers 1. Level 1. Temperament obedient. }
+  Entity {t}_straw_known: fact "A great blow is drawn back before it lands: guard against it, or hit hard enough to spoil it. The straw man behind the smithy of {town} taught you that.".
+  Initially Assert tellsOfFoe({t}_straw_known, {t}_straw).
+  Observe {t}_yard at {t}_smithy as fixture when not knows(party, {t}_straw_known) "In the yard behind the forge are two butts, and a straw man on a post with a flour sack for a fist.".
+  Query {t}_yard_open() means at({t}_smith, {t}_smithy) and able({t}_smith) and not hostile({t}_smith, party) and not benighted(party).
+  Query {t}_yard_as(k: callingkind) means memberOf(?m, party) and not companion(?m) and hasCalling(?m, k).
+  Action {t}_exercise "Fight the straw man in the yard" at {t}_smithy {
+    Requires {t}_yard_open() and not knows(actor, {t}_straw_known).
+    Description "It is straw, and nobody is hurt by it. {{t}_smith} will say what you did.".
+    Resolve exercise({t}_straw).
+    On success { Assert knows(actor, {t}_straw_known). }
+    Result "{{t}_smith} picks straw off the anvil. 'You hit it as if it owed you money.'" when {t}_yard_as(calling_warrior).
+    Result "{{t}_smith} looks at the back of the straw man, where all the holes are. 'I never saw you go round.'" when {t}_yard_as(calling_thief).
+    Result "{{t}_smith} goes to look for the straw man's head. 'I have had him eleven years.'" when {t}_yard_as(calling_mage).
+    Result "{{t}_smith} ties its head back on. 'You said sorry to it,' {{t}_smith} says. 'I heard you.'" when {t}_yard_as(calling_cleric).
+    Otherwise "{{t}_smith} helps you up, and sets the straw man straight. 'It does that to everybody once.'".
+  }
+  Milestone {t}_exercised "learnt a thing from the straw man" worth 20 when knows(party, {t}_straw_known).
 // What one sort of company sees in its six places and no other does (OR-13433): each a line of its own, by the skill a
 // calling or a birth brings (noticed by), or by its station, true of the place on whatever ground it stands. No calling
 // has two in one place, and none is a row or a word more on a keeper's page. A town had told lives apart by its keepers'

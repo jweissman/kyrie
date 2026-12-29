@@ -1694,7 +1694,14 @@ Feature: Fights that cost
       (asks/2026-12-29-playtest.md, DR-546)
     How: beside Exercise (III-simulation/training-trade) and the rehearsal as it is; the yard within the village's
       ten places, its rows no more than its page has now
-    Status: open (29 Dec)
+    Spec: test/village-yard.test.ts
+    In: the yard behind the smithy
+    Test: gives a first bout that hurts nobody, and teaches a thing and earns a little, once
+    Status: closed (29 Dec, yard-1229): behind the smithy, a path off the green, are two butts and a straw man on a post.
+      "Fight the straw man in the yard" is a fight by a rehearsal's terms, on a page of its own turns, against something
+      that draws back its arm before a great blow. The smith says what was seen of each calling, the rule of a great blow
+      is kept in the notes, it earns some twenty experience once, and the straw man is in the company's rehearsals from
+      then on (DR-565). It is one row on the smith's page, and none once it is done
     When: M22-beta, Game
 
   @OR-13517 @P2 @defect
