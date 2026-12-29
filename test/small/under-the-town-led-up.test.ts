@@ -59,4 +59,19 @@ describe('under a town, gone through', () => {
     // One walk since the ground known under a town is gone over whole (OR-13449): it was two presses, by the adit.
     expect([t.where(), walked]).toEqual(['t__green', ['Out to the green']]);
   });
+  // Of the wanderer's four in the crypt, half were the last room and the one before it, nothing to do in either, and the
+  // way out was past the four (the repetition census, 29 December; OR-13487).
+  it('keeps the four for what is new and the way out: a room gone through is one of the rest', async () => {
+    const t = await Tiny.start(town, { horizon: ['conflict', 'probing', 'services'], party: [{ name: 'Thora', raceId: 'dwarf', classId: 'warrior' }] });
+    await t.perform('light_item(t__party_1__torch)');
+    const four = () => t.glance.offer!.primary.slice(1).map(o => o.label), rest = () => t.glance.offer!.rest.map(o => o.label);
+    await t.perform('go(t__mouth,t__adit)');
+    await t.perform('go(t__cut,t__hall)');
+    expect(four()).toEqual(['To the crypt', 'Out to the green']);
+    expect(rest()).toContain('To the adit');
+    await t.perform('go(t__arch,t__crypt)');
+    await t.perform('go(t__arch,t__hall)');
+    expect(four()).toEqual(['Out to the green']);
+    expect(rest()).toEqual(expect.arrayContaining(['To the adit', 'To the crypt']));
+  });
 });

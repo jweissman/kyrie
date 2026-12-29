@@ -156,7 +156,8 @@ export class Offers {
         // act a cap passed over had given way to "Wait a while" (the atlas study, §2.4 and §5.3: AT-01). Only where
         // waiting is all there is to do, or nothing here has a reason at all (a bare loft), is a wait the four's. The
         // leading way is the glance's own (Glance.ways: the way on, or back in, PL-26).
-        const reasonless = !c.whys.length && !waitsOnly && !(bare && type === 'wait') && !ways.includes(c.choice);
+        const reasonless = !c.whys.length && !waitsOnly && !(bare && type === 'wait')
+          && (!ways.includes(c.choice) || this.gone(c, screen));
         if (shown.has(c.choice) || (distinct && types.has(type)) || upkeep || again || idle || reasonless
           || apart.has(c.choice) || c.passed || c.spent || (beside.has(c.choice) && !c.whys.includes('leads'))
           || (!!taking && HeldActs.leadsBy(c, taking.pull, taking.about) && !c.whys.includes('leads'))
@@ -185,6 +186,14 @@ export class Offers {
     const ctx = { twice: this.twice([...primary, ...rest]), byChoice, at,
       ...screen && campaign ? { land: { screen, campaign } } : {} };
     return { primary: primary.map(o => this.told(o, ctx)), rest: rest.map(o => this.told(o, ctx)) };
+  }
+  // A room gone through already, with nothing to go back to it for, where the way out from here is one walk (SiteWalks):
+  // no filler of the four, whose room the way out has. In the dark under a church a wanderer had been offered the vault
+  // from the bone-house and the bone-house from the vault, twelve presses running, and little else (OR-13487). It stays
+  // among the rest.
+  private static gone(c: Candidate, screen?: Screen): boolean {
+    const out = screen?.around?.find(d => d.out);
+    return !!out && !!c.visited && c.command !== `travel:${out.id}`;
   }
   // The moves of an occasion the company is engaged in, not a threat (Affordances.moves: each its own row, led as the
   // answer), in the scene's order.
