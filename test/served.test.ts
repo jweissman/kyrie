@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test';
-import type { Frame } from '../../src/creation/protocol';
-import { MenuTree } from '../../src/frame/menu-tree';
-import { HomeTown } from '../support/home-town';
-import type { Tiny } from '../support/tiny';
+import type { Frame } from '../src/creation/protocol';
+import { MenuTree } from '../src/frame/menu-tree';
+import { HomeTown } from './support/home-town';
+import type { Tiny } from './support/tiny';
 
 // A row led for a bed, a healing or a sale is the act itself, with its price and its hours, done at one press (Served,
 // OR-13283): of two blind players' thirty commands at home between one trip and the next, most had opened a talk, its

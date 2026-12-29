@@ -878,7 +878,7 @@ Feature: Aims and the gold thread
     Wanted: Told at the king's door that the hall was more than they could take, s0's warrior was led home and down to it
       again three times over, for a friend who made no odds and for a night slept, with the way to the Lull told him at
       his eleventh move. A door no more open than it was is led to no more, until something has changed that bears on it.
-    Spec: test/small/barred-aim-waits.test.ts
+    Spec: test/barred-aim-waits.test.ts
     In: an aim whose way on is more than the company can take
     Test: waits, whatever else is done, and other work leads
     Status: closed (28 Dec, barred-waits): asked of the company as it is, so that somebody who makes the odds opens it
