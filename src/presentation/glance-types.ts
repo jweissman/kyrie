@@ -259,6 +259,9 @@ export interface Glance {
   // (the runtime's records, Recourses, OR-8751): what the gold, the need, what stands beside the aim and the reasons
   // above are each made from, given as they are to every client.
   recourses?: readonly Recourse[];
+  // Why the company should turn back, whose hurt it is, as the page says it, and the row that is next for it (Outing,
+  // OR-13282): one record, as recourses are.
+  turn?: Turn;
   // How the scene's rail of lenses is drawn at rest (OR-1084, the owner, 26 November: "fade the lenses rail in the
   // resting scene, or at least let it be folded into a single icon"): folded to one emblem, the diamond, always
   // there (OR-1880), which unfolds to the lenses had when the engine says so or when taken up, by a pointer or the
@@ -324,5 +327,7 @@ export interface Conflict { duty: Duty; choice: string; label: string; held: { c
 // Why one row of the scene is led or not (see FourWhys): its duty, its best reason, in words, the led rows above it.
 export interface RowWhy { choice: string; label: string; led: boolean; duty: Duty; why?: Why; said: string;
   over?: string[] }
-// recourses: what stands in the way of the aim, which rows are led to get past (Glance.recourses).
-export interface FourWhy { rows: RowWhy[]; conflict?: Conflict[]; recourses?: readonly Recourse[] }
+// recourses: what stands in the way of the aim, which rows are led to get past (Glance.recourses); turn: Glance.turn.
+export interface FourWhy { rows: RowWhy[]; conflict?: Conflict[]; recourses?: readonly Recourse[]; turn?: Turn }
+// Why the company should turn back: whose hurt it is, or that it can carry no more; and the row's choice, if any.
+export interface Turn { why: 'hurt' | 'full'; who?: string; said: string; choice?: string }

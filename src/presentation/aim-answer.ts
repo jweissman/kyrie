@@ -1,6 +1,7 @@
 import { AimBesides } from './aim-besides';
 import type { Promoted } from './glance-types';
 import type { Stop } from './led-again';
+import type { Turning } from './outing';
 import { Promotion, type Candidate, type Situation } from './promotion';
 
 // How the aim followed goes on from here (the owner's trust contracts, 18 November, B: "Gold must not vanish silently
@@ -22,9 +23,10 @@ export type Ended = Pick<Stop, 'said' | 'hands' | 'through'>;
 
 // What was led with, what could be, and, where the aim's fight would end the one who goes alone, who to take along.
 // out: the ways out of what the aim is about (Threshold.leaving), each a retreat; ended: what stands where its way
-// comes to a stop (AimStops); risked: what holds its end across the hex already said (AimBarred.far).
+// comes to a stop (AimStops); risked: what holds its end across the hex already said (AimBarred.far); turn: why the
+// company should turn back, and by which row (Outing).
 export type Led = { acts: Promoted[]; cands: Candidate[]; s: Situation; aside?: string; out?: Set<string>;
-  risked?: true; ended?: Ended };
+  risked?: true; ended?: Ended; turn?: Turning | undefined };
 // stop: where the aim goes no further from here, that it does not, and why (AimStops).
 export type Said = { acts: Promoted[]; continuance: Continuance; stop?: Stop };
 export type Aimed = { acts: Promoted[]; continuance?: Continuance; stop?: Stop };
