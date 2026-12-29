@@ -115,12 +115,12 @@
 --- other if sender
   Query {w}_sent_by() means toldBy(party, {hearer}, {w}_named) and not toldBy(party, {main}, {w}_named) and able({hearer}) and not travelsWith({hearer}, party).
   Topic {w}_home_{as} with {hearer} "Tell {{hearer}} you have been through {{w}}" when been(actor, {far}) and not {w}_answered() and {open} once {
-    Says "'So it was true, what I told you.' {{hearer}} wants all of it, to the far end.".
+    Says "'So it was true, what I told you.' {{hearer}} wants to hear the whole of it.".
     On discuss { Assert {w}_answered(). {!known} }
   }
 --- other if home
   Topic {w}_home_{as} with {hearer} "Tell {{hearer}} you have been through {{w}}" when been(actor, {far}) and not {w}_answered() and {open} once {
-    Says "'To the far end of it, and home again.' {{hearer}} sits down to hear the rest.".
+    Says "'All the way in, and home again.' {{hearer}} settles down to hear the rest.".
     On discuss { Assert {w}_answered(). {!known} }
   }
 --- next

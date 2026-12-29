@@ -306,7 +306,7 @@ describe('Pleasure › A lead to the waterside', () => {
     expect(all(s).some(o => /girl with the eels/.test(o.label))).toBe(false);
     s = await RunnerFind.act(r, s, /^To Streamhold green/);
     for (let i = 0; i < 10 && !knows('region__s1_ws_seen'); i++) { s = await RunnerFind.act(r, s, /^Wait an hour/); }
-    expect(text(s)).toContain('A girl crosses the green with a basket of eels, her skirts wet from rowing.');
+    expect(text(s)).toContain('A girl crosses the green with a basket of eels, her skirts soaked from rowing.');
     // Found, not handed out: not among the four on coming back to the house.
     s = await RunnerFind.act(r, s, /^To Finnan's house/);
     expect(s.offer.primary.some(o => /girl with the eels/.test(o.label))).toBe(false);
