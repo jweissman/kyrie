@@ -177,17 +177,17 @@ describe('a need, answered on the page', () => {
     await t.look(true).follow('ground');
     await t.play('^To the shrine');
     expect(t.screen.expedition).toMatchObject({ daylight: 'day', weary: false, hungry: false });
-    expect(rows(t)).toContain('Talk to Samwise about a bed');
+    // The bed is a row of the page, at one press (OR-12946), and their talk asks nothing as it opens.
+    expect(rows(t)).toContain('Take a pallet · 1 coin');
     const talk = (await pressed(t, 'talk_to(t__n_priest)')).talk!;
     expect(talk.lines.filter(l => l.kind === 'you')).toEqual([]);
-    expect(talk.rows[0]!.label).toBe('Take a pallet');
+    // Turned to by a row that names the bed, the talk opens on it.
     // Nor is it the glance that keeps it there: she is led for no more in it, among so much else, once she is met.
     const after = frame(t.look(true)), { glance } = after.leaf, { conversation, focus } = t.session;
     const other = { ...after, leaf: { ...after.leaf, glance: { ...glance!, acts: glance!.acts.filter(a => a.subject !== 't__n_priest') } } };
     const labels = (c: typeof conversation) => MenuTree.question(other, focus, c).talk!.rows.map(r => r.label);
-    expect(labels(conversation)[0]).toBe('Take a pallet');
-    const { led, ...none } = conversation!;
-    expect([led, labels(none).includes('Take a pallet')]).toEqual(['take_lodging(t__n_priest_lodging,t__n_priest)', false]);
+    const led = 'take_lodging(t__n_priest_lodging,t__n_priest)', turned = [{ ...conversation!, led }, conversation].map(labels);
+    expect([turned[0]![0], turned[1]!.includes('Take a pallet')]).toEqual(['Take a pallet', false]);
   });
   it('is a camp in the open, and for a hungry company the way back to the town', async () => {
     const worn = await start(weary);
