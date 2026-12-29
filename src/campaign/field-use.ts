@@ -23,6 +23,7 @@ import { RandomStreams } from '../rules/random-streams';
 import { QuietWatches } from './quiet-watches';
 import { Exposure } from './exposure';
 import type { CreatureStore } from '../creature-store';
+import { EachCreature } from '../each-creature';
 import { DeclaredChoices } from './declared-choices';
 import type { CombatEvent, Fighter } from '../model';
 import type { Attribute, Creature } from '../creature';
@@ -203,18 +204,21 @@ export class FieldUse {
     return this.ticks(s) && (burning || !this.burns(s.id))
       && (s.clock ? s.remaining : Math.ceil(s.remaining / 100)) <= watches;
   }
-  // Those under a condition on the world's clock, read once for each revision of the store (every watch had gone
-  // through every creature of the country for them).
-  private static readonly clocked = new WeakMap<CreatureStore, { version: number; creatures: readonly Creature[] }>();
+  // Those under a condition on the world's clock, each asked again only once it has been written (OR-12938: whose
+  // condition runs on had been asked of everyone after any change to anyone).
+  static readonly clocked = new EachCreature(c => c.state.conditions.some(s => FieldUse.ticks(s)) ? c.id : undefined);
   private static ticks(s: Creature['state']['conditions'][number]): boolean {
     return s.clock === 'world-time' || (!s.clock && !!s.dispelGroup && Effects.lasting(s));
   }
+  // Read once for each revision of the store, as it was: a watch asks it many times over (the same list, the same
+  // creatures).
+  private static running?: { of: readonly unknown[]; creatures: readonly Creature[] };
   private static timed(store: CreatureStore): readonly Creature[] {
-    const was = this.clocked.get(store);
-    if (was?.version === store.version) { return was.creatures; }
-    const creatures = store.live.filter(c => c.state.conditions.some(s => this.ticks(s)));
-    this.clocked.set(store, { version: store.version, creatures });
-    return creatures;
+    const of = this.clocked.of(store);
+    if (this.running?.of !== of) {
+      this.running = { of, creatures: of.flatMap(id => id === undefined ? [] : [store.peek(id)]) };
+    }
+    return this.running.creatures;
   }
   // A flame of the company's own, put out where it is not wanted (not in the dark), or fallen with whoever bore it
   // (Conditions.unheld): it does not burn down. A dead light had: "It is pitch dark", its bearer down with half an hour

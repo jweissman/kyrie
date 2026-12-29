@@ -33,6 +33,7 @@ export class LooseItems {
   get snapshot(): LooseItem[] { return structuredClone([...this.records.values()]); }
   get size(): number { return this.records.size; }
   has(id: string): boolean { return this.records.has(id); }
+  get ids(): Iterable<string> { return this.records.keys(); }
   get(id: string): LooseItem | undefined {
     const kept = this.records.get(id);
     return kept && structuredClone(kept);
