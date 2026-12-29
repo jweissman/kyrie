@@ -140,6 +140,19 @@ describe('a question of several fights', () => {
     expect(warded(await pit('wolf', 'wolf', 'wolf'))).toEqual({ said: true, fights: 72 });
     expect(warded(await pit('wolf', 'goblin', 'wolf'))).toEqual({ said: false, fights: 60 });
   });
+  // On the line, and nothing turns on it: the way out goes by them, or there is none.
+  it('that no way goes round is not asked, and is once another way is open', async () => {
+    const campaign = await pit('wolf', 'wolf'), rooms = ['t__nook', 't__hall', 't__stair', 't__green'];
+    const leg = (from: string, ...to: string[]) => [from, to.map(id => ({ from, to: id, status: 'open' }))] as const;
+    const ways = (...also: (readonly [string, readonly object[]])[]) => spyOn(KnownWays, 'graph')
+      .mockReturnValue(new Map([...rooms.slice(0, -1).map((r, i) => leg(r, rooms[i + 1]!)), ...also]) as never);
+    spyOn(KnownWays, 'way').mockReturnValue({ legs: rooms.slice(1).map(to => ({ to })) } as never);
+    const out = () => played(() => WayPast.first(campaign, 't__nook', id => id === 't__green'));
+    ways();
+    expect(out()).toEqual({ said: 't__hall', fights: 0 });
+    ways(leg('t__nook', 't__hall', 't__shaft'), leg('t__shaft', 't__green'));
+    expect(out()).toEqual({ said: 't__shaft', fights: 36 });
+  });
   // Whether an aim waits is one thing, and in what words another: a page passes over each aim held by the first alone.
   it('that only the words of an aim turn on is played where they are told', async () => {
     const campaign = await pit('rat', 'wolf'), by = played(() => AimAside.keeper(campaign, { place: { id: 't__green' } })!);
