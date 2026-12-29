@@ -43,7 +43,7 @@ describe('a talk opened', () => {
     const framed = MenuTree.framed({ screen: t.screen, leaf: t.leaf } as unknown as Frame);
     const q = MenuTree.question(framed, { kind: 'place', page: 0 })!.place!;
     const talk = q.rows.find(r => r.command === 'talk_to(t__boy)')!;
-    expect(FourAsks.after({ glance: t.glance, screen: t.screen, place: q }, talk.command!)).toBeUndefined();
+    expect(FourAsks.after(q.rows, talk.command!)).toBeUndefined();
     expect(q.depths?.[talk.id]?.title ?? talk.label).toBe('Talk to the boy');
     // Nor by the runner's row, which had done the word it is led for.
     const row = new Runner(t.session).said().offer.primary.find(o => o.id === talk.id);
@@ -60,7 +60,7 @@ describe('a talk opened', () => {
     const talk = q.rows.find(r => r.command === 'talk_to(t__keeper)')!;
     expect(talk).toBeDefined();
     // Opening her talk says no word that costs coin, by any row that opens it.
-    expect(FourAsks.after({ glance: t.glance, screen: t.screen, place: q }, talk.command!)).toBeUndefined();
+    expect(FourAsks.after(q.rows, talk.command!)).toBeUndefined();
     const title = q.depths?.[talk.id]?.title ?? talk.label;
     expect(title).not.toMatch(/^Pay/);
     await t.perform('talk_to(t__keeper)');

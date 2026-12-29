@@ -14,6 +14,9 @@ import { RowPerson } from './row-person'; import { BlowAsked } from './blow-aske
 
 type Move = CombatScreen['abilities'][number];
 export type Tone = 'way' | 'person' | 'creature' | 'thing' | 'company' | 'item' | 'member' | 'ability' | 'spell';
+// A question bound as the row that asks it is offered: its own act as it is grounded (Choice.act), the command that
+// does it, and whom it is asked of. Done as this act by whatever name the row goes by and wherever it stands (OR-8079).
+export interface Asked { act: string; command: string; of: string }
 // One thing the player can choose. A choice either performs its command when chosen or opens a short list of
 // further choices (who carries the torch, which goods to buy). A disabled choice says why it cannot be done.
 export interface Choice {
@@ -24,6 +27,8 @@ export interface Choice {
   id: string; label: string; tone: Tone;
   // act: the grounded act its row carries (row.action.id), which a client sends with the command (OR-8750).
   command?: string; act?: string; children?: Choice[];
+  // asks: of a talk's row titled by a question within it, what its press puts to them once the talk is open (FourAsks).
+  asks?: Asked;
   // cast: the spell cast for it, by whom and what it spends (Act.cast), which its note says too.
   note?: string; cast?: CastSaid; about?: string; risk?: boolean; minutes?: number; disabled?: string; gutters?: string;
   roused?: string;

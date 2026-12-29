@@ -97,8 +97,8 @@ export class DressVerdicts {
   static readonly choice = new ToldFields<Choice>().all({
     both: ['label', 'children', 'note', 'disabled', 'grave', 'press', 'marks', 'spent', 'priced', 'focus', 'odds', 'harm',
       'stake', 'minutes', 'versus'],
-    'engine: whose words, colour or place another field already is': ['rank', 'drawnAs', 'id', 'tone', 'command', 'act', 'cast',
-      'risk', 'gutters', 'roused', 'alone', 'apart', 'instead', 'folds', 'news', 'opens', 'does', 'targets', 'binds', 'to',
+    'engine: whose words, colour or place another field already is': ['rank', 'drawnAs', 'id', 'tone', 'command', 'act', 'asks',
+      'cast',      'risk', 'gutters', 'roused', 'alone', 'apart', 'instead', 'folds', 'news', 'opens', 'does', 'targets', 'binds', 'to',
       'offTrail', 'moves', 'teaches', 'sways', 'local', 'answer', 'own', 'deed', 'spoken', 'again', 'lesson', 'kindles',
       'costs', 'decides', 'final', 'spends', 'follows', 'looks', 'stakeBrief', 'awaited', 'toss'],
     'spectrum only: a sheet\'s row says under it what the painted page sets out beside it': ['about'],

@@ -25,6 +25,9 @@ export type Timings = Record<Spent, number>;
 // what a receipt is keyed by, whatever the command's words or the name its installation stores the act by.
 export interface Receipt {
   id: string; revision: number; outcome: 'success' | 'failure' | 'undone'; timings: Timings; act?: ActionIdentity;
+  // The question the row pressed was offered with, and whom it was asked of, where this act is that question put once
+  // the talk was open (FourAsks).
+  asked?: { act: string; of: string };
   // The lifecycle's diagnostic: an act committed that did nothing, wrote nothing and said nothing (InertAct, OR-10200).
   inert?: true;
   // Speech or narration with no other effect, or just clock bookkeeping (OR-10216).

@@ -22,10 +22,11 @@ export class QuestionTitle {
   private static unnamed(full: string, question: string): boolean {
     return full === question && this.matters.has(question.split(' ')[1] ?? '');
   }
-  // Whether a talk led for a question is titled by it: not where the question would not go into the room, and the row
-  // says only whom it talks to (OR-12958).
-  static asks(title: string, talk: string): boolean {
-    return title !== talk && title !== Words.upper(this.whom(talk) ?? talk);
+  // Whether a talk led for a question is titled by it (asks): not where the question would not go into the room, and
+  // the title is only whom it talks to (OR-12958).
+  static put(full: string, talk: string, question: string): { title: string; asks: boolean } {
+    const title = this.of(full, talk, question);
+    return { title, asks: title !== talk && title !== Words.upper(this.whom(talk) ?? talk) };
   }
   // A talk led for what is done in it and not said ("Sell a silver sanctus-bell", Services.done): its press opens the
   // talk, so it says that it is one, and what for, as a way to a buyer does (Laden). Called by the act alone, it had

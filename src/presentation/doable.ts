@@ -28,7 +28,8 @@ export interface Row {
   id: string; label: string; does?: string; opens?: Row[]; for?: string; lens?: Lens; led?: true; only?: true;
   // Where doing it takes the company (Act.to), by its action's movement: what a map reads, never the command.
   to?: string; step?: true;
-  says?: string; called?: string; needed?: true; witnesses: Witness[];
+  // asks: that it is called by a question of theirs, which its press puts to them (FourAsks).
+  says?: string; called?: string; asks?: true; needed?: true; witnesses: Witness[];
   // Its words drawn under what holds it, where those are shorter than its own (a topic under its person's talk, "Ask
   // about her work" for "Ask Sabine about her work"; an act under its thing in the pack, "Light" for "Light a torch"):
   // the engine's, so that a client drawing it there says the engine's words, not its own (MT-18).
@@ -429,10 +430,11 @@ export class Doable {
   // A talk led for a question is called by the question, in a title short enough to be read whole (QuestionTitle).
   // One led for what is done with them and not said is still a talk, and says what for (OR-13385).
   private static titled(talk: string, asked: string, unmet: boolean, act: Pick<Choice, 'does' | 'deed' | 'spoken'>):
-    Pick<Row, 'called' | 'needed'> {
+    Pick<Row, 'called' | 'asks' | 'needed'> {
+    const put = QuestionTitle.put(unmet ? this.called(talk, asked) : asked, talk, asked);
     return Services.done.has(act.does ?? '') || (act.deed && !act.spoken)
       ? { called: QuestionTitle.toward(talk, asked), needed: true }
-      : { called: QuestionTitle.of(unmet ? this.called(talk, asked) : asked, talk, asked) };
+      : { called: put.title, ...put.asks ? { asks: true as const } : {} };
   }
   // A talk led for a question to someone not yet met is talking to them, the question after it: "Ask the factor about
   // the king-barrow", led on the landing before anyone had said who the factor was, had asked a stranger by a title
