@@ -3157,6 +3157,7 @@
     "test/a-keeper-out.test.ts": 3225,
     "test/small/served.test.ts": 2730,
     "test/small/town-first.test.ts": 3700,
-    "test/small/pile-led.test.ts": 1400
+    "test/small/pile-led.test.ts": 1400,
+    "test/small/barred-aim-waits.test.ts": 4214
   }
 }

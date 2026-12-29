@@ -123,6 +123,13 @@ export class AimLed {
     return who ? AimAnswer.gold(c.acts, owed, `${who.charAt(0).toUpperCase()}${who.slice(1)} waits for your answer first.`)
       : undefined;
   }
+  // Its step is in past dwellers who could end the company, and no row here is led by in to them (a band that could be
+  // drawn out: Marks.dreaded): that, and never how many minutes off the place is, by which the aim's way led back here
+  // from the next room as if nothing kept it.
+  static held(c: AimCase): Answer | undefined {
+    return c.lead.source === 'toward' && AimAside.held(c.campaign, c.lead, c.here)
+      ? AimInstead.grown(c, AimInstead.said(c, c.stand.deeper)) : undefined;
+  }
   // Nothing here acts on the aim's step: what stands, said. An act of its own here that is worth no other try as things
   // stand is never said to be nothing that would further it (OR-13212: at the Dowager's iron, its row for a third try
   // under the look).
