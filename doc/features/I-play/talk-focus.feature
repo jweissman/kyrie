@@ -355,6 +355,17 @@ Feature: Conversation held to its focus
       led to Malvane and to nothing after)
     When: M22-beta, Game
 
+  @OR-13440 @P2 @defect
+  Scenario: A row titled by a question asks it wherever the first page puts it
+    Wanted: With the ways gathered behind More ways…, the drover's lad of iscoed's green came after a row of the page's
+      own: his row said "Piers Tolley: where his drove went", and pressed only opened the talk, the question unasked
+    Spec: test/small/four-asks-what-it-says.test.ts
+    In: one of the four, pressed
+    Test: asks the question its label says, and only that
+    Status: closed (29 Dec, loop-join-1): one of the four put after a row of the page's own asks as it did (FourAsks), as
+      it kept its title (RowDepths); on a page turned to, its row is the talk alone
+    When: M22-beta, Game
+
   @OR-13310 @P1 @defect
   Scenario: A talk is never only its leave
     Wanted: "No diving into conversations that have only 'take your leave' (a longstanding bug)": a carter asked his one
