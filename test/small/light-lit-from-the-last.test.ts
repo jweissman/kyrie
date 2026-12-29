@@ -68,4 +68,15 @@ describe('a light in its last minutes', () => {
     expect(Kindling.failing(t.screen)).toBe(true);
     expect(golds(t)).toEqual(['To the hall']);
   });
+  // It goes about with whoever has it: a place's page had held a row for each of the company (OR-13338).
+  it('is one row by a spell, whoever of the company it may be cast on', async () => {
+    const party = [['Wat', 'warrior'], ['Ivo', 'mage']].map(([name, classId]) => ({ name: name!, raceId: 'human',
+      classId: classId! }));
+    const t = await Tiny.start(cellar.replace('of 1 at yard', 'of 2 at yard'), { party,
+      horizon: ['belongings', 'services', 'inhabitants', 'care'] });
+    await t.perform('go(t__steps,t__stair)');
+    expect(t.screen.party[1]!.acts.filter(a => a.light)).toHaveLength(2);
+    expect(Kindling.choices(t.screen).filter(c => c.does === 'field_spell').map(c => c.label))
+      .toEqual(['Ivo: cast Light on you']);
+  });
 });

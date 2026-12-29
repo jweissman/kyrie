@@ -2,6 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { PlayTool } from '../src/cli/play-tool';
 import { Runner, type Said } from '../src/cli/runner';
+import { RunnerOffer } from '../src/cli/runner-offer';
 import { ScreenModel } from '../src/ui/screen-model';
 import { ModuleWriter, type World } from 'kyr-lang';
 import { BeforeRooms } from './support/before-rooms';
@@ -113,14 +114,17 @@ describe('Gatesend, after the fifth cold play', () => {
     const look = said(await run.r.ask('{"look":true}'));
     expect(look.scene.lines.filter(l => /notice.*by the well/.test(l))).toHaveLength(1);
     expect(text(look)).toContain('nailed to the clerk’s own trestle, under the shire-reeve’s mark');
-    // The first turn leads with the company's own errand, the weir, to take up (OR-247), and the way to it; and with
-    // the sea-gate that will drown it, which Nest has just said (OR-261: the charge is the origin's and the gate's,
-    // attention to her words repaid); the well's notice, alone, is the fourth (the surveyor's map to buy had been, till
-    // it was withdrawn: OR-11254).
+    // The first turn leads with the company's own errand, the weir, to take up (OR-247), the way to it once it is
+    // taken up (OR-13284: an aim and the way to it are one row); and with the sea-gate that will drown it, which Nest
+    // has just said (OR-261: the charge is the origin's and the gate's, attention to her words repaid); the well's
+    // notice, alone, is the fourth (the surveyor's map to buy had been, till it was withdrawn: OR-11254).
     const four = run.s.offer.primary.map(o => o.label);
     // Said as taking it up, not as the deed (OR-8003: "Lift the trap at Tegwen's eel-weir" had only taken up the aim).
     expect(four[0]).toBe('Resolve to lift the trap at Tegwen\'s eel-weir');
-    expect(four).toEqual(expect.arrayContaining(['To Tegwen\'s eel-weir', 'Ask Nest what is wrong with the sea-gate']));
+    expect(four).toContain('Ask Nest what is wrong with the sea-gate');
+    expect(four).not.toContain('To Tegwen\'s eel-weir');
+    const up = await play('elf/mage/Ilse/scholar', []), taken = await up.ask(RunnerOffer.act(up.s.offer.primary[0]!));
+    expect(taken.offer.primary.map(o => o.label)).toContain('To Tegwen\'s eel-weir');
     expect(notices(run.s).map(o => o.label)).toEqual(['Read the notice on the well-post']);
     let s = run.s;
     for (const line of lines(5, 12)) { const x = await AsMeant.ask(run.r, line); if (!('error' in x)) { s = x; } }

@@ -59,7 +59,8 @@ describe('a fight asked of on the way down', () => {
       }
     }
     expect(said.filter(s => s.asked !== s.whole)).toEqual([]);
-    expect(bands.size).toBeGreaterThan(3);
+    // (Three from a village: the foe under its church, and two of the barrow's below it.)
+    expect(bands.size).toBeGreaterThan(2);
     expect(new Set(said.map(s => s.asked)).size).toBe(2);
     expect(fallen.filter(([falls, whole]) => falls !== whole)).toEqual([]);
     expect(new Set(fallen.map(([falls]) => falls)).size).toBe(2);
