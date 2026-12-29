@@ -93,7 +93,8 @@ world: a lens mark, the diamond, a likeness, a book, a row's second look, a key.
   be sat out, and until dark not behind a rest; the night sky is one of the ways, once a night.
 - **A place is two pages where that can be** (28 December; OR-13284, DR-510): of a place with more rows than two pages
   hold, the ways the first page does not lead with are behind one row of that page, More ways…, which names them and
-  asks which, in place of the four (WaysRow). So a row of the place is one press from its first page, and no fold is
+  asks which, in place of the four (WaysRow). Every one of them where three pages of asking hold them, so that no way is
+  left to a second row beside it (OR-13415). So a row of the place is one press from its first page, and no fold is
   within another. Where it would not make it two, the pages stay as they were.
 - **A village's house gives its way out** (28 December; OR-13284, DR-510): where every house is a step from one green, a
   walk by way of the green is no row of a house, but where the aim or a need goes by it. The green has them all. A town

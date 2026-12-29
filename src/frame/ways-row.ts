@@ -17,8 +17,11 @@ interface Standing { four: readonly Choice[]; room: number; rest: readonly Choic
 // behind More ways…, the road out had been under "Ways and time ›", the row below it (OR-13415).
 export class WaysRow {
   static readonly id = OnwardRows.id;
-  // Asked for on two pages at most: two and More…, then three.
+  // Asked for on two pages where that will do: two and More…, then three.
   static readonly most = 2 * QuestionPages.acts - 1;
+  // And on three where a third takes the last of them off the page after: a village's green has six past its first page
+  // (its smithy, church, gate and woods, and the two ways out of it).
+  static readonly all = 3 * QuestionPages.acts - 2;
   private static readonly fewest = 2;
   // off: the row of the four that gives its place to this one, where none is free; gathered: the ways behind it.
   static laid({ four, room, rest, ways, stays }: Standing): { off: Choice[]; gathered: Choice[] } | undefined {
@@ -28,7 +31,7 @@ export class WaysRow {
     const wants = Math.max(this.fewest, rest.length + (off ? 1 : 0) - QuestionPages.acts);
     const past = [...off ? [off] : [], ...rest].filter(c => ways.includes(c));
     return (four.length >= room && !off) || wants > this.most || past.length < wants ? undefined
-      : { off: off ? [off] : [], gathered: past.length <= this.most ? past : past.slice(0, wants) };
+      : { off: off ? [off] : [], gathered: past.length <= this.all ? past : past.slice(0, wants) };
   }
   static row(gathered: readonly Choice[]): Choice {
     return { id: this.id, label: 'More ways…', tone: 'way', command: `focus:ask:${this.id}`, note: OnwardRows.named(gathered) };

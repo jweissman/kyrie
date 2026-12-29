@@ -1489,6 +1489,6 @@ Feature: Aims and the gold thread
     Spec: test/small/place-rows-gathered.test.ts
     In: the ways of a place of more rows than two pages hold
     Test: are every one of them behind that row or before it, and none on the page after
-    Status: closed (28 Dec, ways-row-1228): More ways… has every way that its page does not lead with, where the two
-      pages it asks on hold them; else as few as bring the place to two pages, as before
+    Status: closed (28 Dec, ways-row-1228): More ways… has every way that its page does not lead with, where the three
+      pages it asks on hold them, as they do a village's green's six; else as few as bring the place to two pages
     When: M22-beta, Game
