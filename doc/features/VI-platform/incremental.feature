@@ -2102,3 +2102,32 @@ Feature: Incremental computation
     How: PlaySession.mark and retract take a command back whole; what is wanting is to put it back. The quality walk
       does the same between its turns as the page would, or the gate does not see it
     When: M22-gamma, Instruments
+
+  @OR-13586 @P1 @defect
+  Scenario: A line to notice of the shared rules is the world's, once
+    Wanted: What is heard from the next room was written in the shared rules, and each module that reads them brought its own copy of every line. A drawn world had 273 such lines for nine, each asked every turn. An hour's waiting at Porthalen took 125 ms, where it had taken 60 at the revision's start. Wanted: each line of the shared rules declared once in the world, as a rule of theirs is | the revision's first commit timed beside its last, 29 December
+    Status: closed (29 Dec, land-1229-m91): each such line is named by the shared rules (ModuleNamespace.observation) and declared once as modules are joined (ModuleInstallations.noticed); the same waiting takes 82 ms. It never reached main
+    Spec: test/calling-copies.test.ts
+    In: a calling in a campaign of several modules
+    Test: hears what the shared rules give to hear by one line of each, however many modules read them
+    When: M22-beta, Instruments
+
+  @OR-13587 @P2 @requirement
+  Scenario: The gold's next step costs a still turn little
+    Wanted: Of a wait in which nothing changes, 66 ms on this machine where the same took 42 at the revision's start, some 20 are the gold's: the aim's chain, the way held and what goes before (Glance.led, HeldLead.first, HeldWay.folded, AimLead.step). They were built in this revision and are worked out again each turn | two profiles of one act in one place, sixty times, 29 December
+    How: what they read kept as the page's other readings are (WorldMemo), so that a turn that writes nothing they read asks nothing again
+    Status: open (29 Dec)
+    When: M22-gamma, Instruments
+
+  @OR-13589 @P2 @requirement
+  Scenario: The night times the same act in the same place, whatever the walk has become
+    Wanted: The gate times the turns of a golden walk, and the walk changes as the world does: it said a turn was a tenth quicker over a stretch in which one act in one place grew a third to a half slower. Wanted: one act in one place of one kept world, timed beside the walk, so that a night is read against another | the close of the revision, 29 December
+    Status: open (29 Dec)
+    When: M22-gamma, Instruments
+
+  @OR-13588 @P3 @requirement
+  Scenario: The world gate's five outings go where a life of the village goes
+    Wanted: Five outings, the veteran's staging and the fights off the dungeon are read at the town's old way down (region__s1_ud), where the village's lives go first to the crypt under its church (region__s1_crypt), so that several of the gate's numbers are of a dungeon met second | the close of the revision, 29 December
+    How: expeditions.ts and staging.ts read the mouths as leads.ts now does (QuantityLeads.mouths)
+    Status: open (29 Dec)
+    When: M22-gamma, Instruments

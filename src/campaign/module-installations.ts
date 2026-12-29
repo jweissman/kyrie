@@ -201,7 +201,7 @@ export class ModuleInstallations {
         incoming.queries.filter(q => !imports.has(q.name))),
       pursuits: [...(base?.pursuits ?? []), ...(incoming.pursuits ?? [])],
       rules: keyed.rules.union(base?.rules ?? [], incoming.rules ?? []),
-      observations: ModuleExtension.superseding(base?.observations ?? [], incoming.observations ?? []),
+      observations: this.noticed(base?.observations ?? [], incoming.observations ?? []),
       objectives: [...(base?.objectives ?? []), ...(incoming.objectives ?? [])],
       ...base?.semantic || incoming.semantic ? { semantic: [...base?.semantic ?? [], ...incoming.semantic ?? []] } : {},
       initial: [...(base?.initial ?? []), ...incoming.initial], actions: schemas,
@@ -209,6 +209,10 @@ export class ModuleInstallations {
       ...ModuleKinds.merge(base?.catalog, incoming.catalog),
       ...base?.seen || incoming.seen ? { seen: { ...base?.seen, ...incoming.seen } } : {},
       goal: { kind: 'boolean', value: false }, budget: ModuleWriter.number(0) };
+  }
+  // The lines to notice of both: one of the shared rules', which every module is read beside, once.
+  private static noticed(base: NonNullable<Module['observations']>, incoming: NonNullable<Module['observations']>) {
+    return ModuleExtension.superseding(base, incoming.filter(o => o.id.includes('__') || !base.some(b => b.id === o.id)));
   }
   // The world's queries, those a head had brought (what a passage of its country opens by) said by the whole that takes
   // its place: the head's read the world's own days, and the whole's its own, counted from when it is come to
