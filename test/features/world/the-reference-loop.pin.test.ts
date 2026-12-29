@@ -170,7 +170,7 @@ describe('World › The reference loop', () => {
     expect(s.scene.lines.join(' ')).toContain('a club');
     await forge(); await act('^Buy a club'); await to('green'); await store();
     // And food to go down with (each descent eats a ration: OR-5442), the hooded lantern found at the stair sold.
-    await act('^Buy an oil firebomb'); await act('^Sell a hooded lantern'); await act('^Buy one ration');
+    await act('^Buy an oil firebomb'); await act('^Sell a hooded lantern'); await act('^Buy (one|a) ration');
     // And a coil of rope, for the way down (the club and the bomb spent the purse: a spare pole sold for it, the
     // company carrying two and the rune wanting one). Thea's battleaxe is asked about first, and kept: she fights the
     // newcomers with it (OR-2660).
@@ -223,7 +223,7 @@ describe('World › The reference loop', () => {
     // rune long sprung, and Thea's scale mail is hers to fight in.
     await to('green'); await store(); await maybe('^Sell a ten-foot pole'); await act('^Buy .*rope');
     // And a ration to go down with, the club sold for it: a company gone down hungry is stopped on the way home.
-    await act('^Sell a club'); await act('^Buy one ration');
+    await act('^Sell a club'); await act('^Buy (one|a) ration');
     await maybe('^Buy a torch'); await maybe('^Buy an oil firebomb');
     await to('green'); await to('wood_edge'); await to('wood_ride'); await to('wood_burners'); await to('wood_stones');
     // The third trip begins at the depth reached: from the fallen stones, down to the halls in one act (Descents: the
