@@ -304,6 +304,8 @@ export class Knowing {
     const w = campaign.world;
     return w.relates('wearable') && w.related('wearable').some(r => r.args[0] === form);
   }
+  // Whether a kind of thing is used up by whoever has a use for it: a draught, a candle, a day's food.
+  static consumed(campaign: CampaignView, kind: string): boolean { return this.so(campaign.world, 'consumable', kind); }
   // Whether a thing lying here is spoils to the company: a find (Valuable.find) or loose coin, and no one else's.
   static spoils(campaign: CampaignView, item: string): boolean {
     const w = campaign.world;
