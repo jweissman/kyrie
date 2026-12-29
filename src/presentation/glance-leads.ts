@@ -19,6 +19,7 @@ import { Homeward } from './homeward';
 import { Laden } from './laden';
 import { LedUnchosen } from './led-unchosen';
 import { LedWords } from './led-words';
+import { PileLead } from './pile-lead';
 import { PlayerFrame } from './player-frame';
 import { Promotion } from './promotion';
 import { Readied } from './readied';
@@ -50,8 +51,8 @@ export class GlanceLeads {
     // A bed, a healing or a sale among them is the act itself (Served); and what the town is needed for comes before
     // the aim's step out of it (TownFirst).
     'served', 'town',
-    // Before it goes on from a place, what lies there for the taking.
-    'finds',
+    // Before it goes on from a place, what lies there for the taking; two things of it or more, by the one act.
+    'finds', 'piled',
     // How they are said, and which of them on this page, in this order.
     'worded', 'mapped', 'spared', 'readied');
   static of(page: GlancePage): Leads {
@@ -133,6 +134,9 @@ export class GlanceLeads {
   }
   static town(leads: Leads, page: GlancePage): Leads {
     return { ...leads, acts: TownFirst.led(leads.acts, page) };
+  }
+  static piled(leads: Leads, { rows, campaign }: GlancePage): Leads {
+    return { ...leads, acts: PileLead.led(leads.acts, rows.led, campaign) };
   }
   static worded(leads: Leads, page: GlancePage): Leads {
     return { ...leads, acts: LedWords.with(page, leads.acts) };
