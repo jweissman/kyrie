@@ -34,7 +34,9 @@ describe('World › Gold to the counter', () => {
     const t = await Tiny.start(fever, { horizon: ['belongings', 'services'] });
     t.follow('fever');
     await t.play('To the herb-shop');
-    expect(t.gold.map(a => a.label)).toContain('Talk to Falkor');
+    // The page bids the buying itself (28 December, OR-13283), where it had led to the herbalist; his talk, opened all
+    // the same, says no less.
+    expect(t.gold.map(a => a.label)).toEqual(['Buy healing herbs from Falkor · 1 coin']);
     await t.perform('talk_to(t__herbalist)');
     expect(asked(t)).toContain('Trade (gold)');
     await t.perform('focus:trade:on');
