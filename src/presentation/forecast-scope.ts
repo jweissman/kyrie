@@ -16,9 +16,8 @@ import { Weighed } from './weighed';
 // Its rules made anew as a story is installed in play let its forecasts go but not what was last said of each band
 // (causes), the game's own: a band deadly before and slight after had been told with no word why (OR-10551).
 export interface Scope { owner?: string; game?: string; reckoned: ForecastKept<Reckoning>;
-  verdicts: ForecastKept<boolean>; asked: ForecastKept<boolean>; doubted: ForecastKept<boolean>;
-  fells: ForecastKept<boolean>;
-  under: ForecastKept<Trial[]>; tried: ForecastKept<Trial>; foreseen: Map<string, Reckoning>;
+  beyond: ForecastKept<boolean>; asks: ForecastKept<boolean>; doubted: ForecastKept<boolean>;
+  fells: ForecastKept<boolean>; tried: ForecastKept<Trial>; foreseen: Map<string, Reckoning>;
   braced: ForecastKept<Sides>; causes: Map<string, Memo>; weighed: Weighed;
   last?: { seen: string; ours: Creature[]; foes: Creature[]; place: Place; catalog: ItemCatalog; store: CreatureStore;
     muster: Muster; sides: Pick<EncounterParticipant, 'creatureId' | 'team'>[] } }
@@ -67,9 +66,8 @@ export class ForecastScopes {
   forget(): void { this.games.clear(); this.said.clear(); this.now = ForecastScopes.fresh(); }
   private static fresh(owner?: string): Scope {
     return { ...owner ? { owner } : {}, reckoned: new ForecastKept(200),
-      verdicts: new ForecastKept(200), asked: new ForecastKept(200), doubted: new ForecastKept(200),
-      fells: new ForecastKept(200),
-      under: new ForecastKept(200), tried: new ForecastKept(10000), foreseen: new Map(),
+      beyond: new ForecastKept(200), asks: new ForecastKept(200), doubted: new ForecastKept(200),
+      fells: new ForecastKept(200), tried: new ForecastKept(10000), foreseen: new Map(),
       braced: new ForecastKept(200), causes: new Map(),
       weighed: new Weighed() };
   }

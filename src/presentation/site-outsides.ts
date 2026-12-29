@@ -1,6 +1,7 @@
 import type { Call, Entity, World } from 'kyr-lang';
 import { HexBoundary } from '../hex-boundary';
 import { RegionIds } from '../region-ids';
+import { OpenQuestion } from './open-question';
 
 // A site's outsides: each place outside any site that a way joins to one of its rooms (the barrow's mound beside the
 // wood), with the site it leads into. Read once for the ways of a world as they stand (the same list from one world
@@ -61,19 +62,24 @@ export class SiteOutsides {
   }
   // Whether a room of a site can be come to from outside it through none but rooms that will do (clear), itself among
   // them, by the ways as they are built, whatever the company knows of them (Guarded.far). One no way comes to
-  // at all is shut by nobody.
-  static open(at: { world: World; byId: Map<string, Entity> }, room: string,
-    clear: (room: string) => boolean): boolean {
-    if (!clear(room)) { return false; }
-    const { doors, inner } = this.joining(at.world, at.byId), seen = new Set([room]);
-    let kept = false;
-    for (const x of seen) {
-      if (doors.has(x)) { return true; }
-      for (const next of (inner.get(x) ?? []).filter(id => !seen.has(id))) {
-        if (clear(next)) { seen.add(next); } else { kept = true; }
+  // at all is shut by nobody. Asked as far as each room is plain (OpenQuestion): it is so once a door is come to by
+  // rooms that plainly will do, and not once none is, even by those that yet may.
+  static open(at: { world: World; byId: Map<string, Entity> }, room: string, clear: (room: string) => OpenQuestion):
+    OpenQuestion {
+    const rooms = new Map<string, OpenQuestion>(), { doors, inner } = this.joining(at.world, at.byId);
+    return new OpenQuestion(upto => {
+      const seen = new Map<string, boolean>(), next = [{ id: room, by: true }];
+      let kept = false;
+      for (const { id, by } of next) {
+        if (seen.has(id)) { continue; }
+        const will = (rooms.get(id) ?? rooms.set(id, clear(id)).get(id)!).at(upto), plain = by && !!will;
+        seen.set(id, plain);
+        if (will === false) { kept = true; continue; }
+        if (doors.has(id)) { return plain || undefined; }
+        for (const to of inner.get(id) ?? []) { next.push({ id: to, by: plain }); }
       }
-    }
-    return !kept;
+      return kept ? false : [...seen.values()].every(plain => plain) || undefined;
+    });
   }
   // The rooms of a site in the order they are come to from one of them, itself first, by the ways as they are built.
   static *rooms(at: { world: World; byId: Map<string, Entity> }, from: string): Iterable<string> {

@@ -10,6 +10,7 @@ import { HomeTown } from './home-town';
 import { Knowing } from './knowing';
 import { KnownWays } from './known-ways';
 import { LedAgain } from './led-again';
+import { OpenQuestion } from './open-question';
 import { Outing, type Turning } from './outing';
 import { PlayerRevision } from './player-revision';
 import { Promotion, type Candidate } from './promotion';
@@ -52,7 +53,7 @@ export class WayPast {
   // feet first down the pass, among the mud elementals heard at its foot, and none of the four got up (OR-13053).
   private static lesser(campaign: CampaignView, here: string, to: (id: string) => boolean): string[] {
     const near = KnownWays.way(campaign, here, to, { able: true })?.legs.map(l => l.to) ?? [];
-    return near.some(id => Guarded.dreaded(campaign, id)) && this.enclosed(campaign, here)
+    return this.enclosed(campaign, here) && OpenQuestion.some(near.map(id => Guarded.dread(campaign, id))).answer()
       ? this.clear(campaign, here, to, { lesser: true }) ?? near : near;
   }
   // Somewhere to see again that the way home from does not come back by here: thorn's warrior, her lights gone, was led
@@ -83,7 +84,8 @@ export class WayPast {
     const off = new Set<string | WayInfo>(), graph = KnownWays.graph(campaign), ends = new Map<string, boolean>();
     for (;;) {
       const way = this.nearest({ graph, here, to, ends, off }, over);
-      const held = way?.find(w => over.lesser ? Guarded.dreaded(campaign, w.to) : Guarded.dreading(campaign, w.to));
+      const held = OpenQuestion.which(way ?? [], w => over.lesser ? Guarded.dread(campaign, w.to)
+        : Guarded.asking(campaign, w.to));
       const bad = held?.to ?? way?.find(w => over.shuns?.(w));
       if (!bad) { return way?.map(w => w.to); }
       off.add(bad);

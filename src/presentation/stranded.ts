@@ -4,6 +4,7 @@ import type { Promoted, Why } from './glance-types';
 import type { ExitRow, Screen } from './screen-types';
 import { JourneyLaid } from './journey-laid';
 import { KnownWays } from './known-ways';
+import { OpenQuestion } from './open-question';
 import { Guarded } from './guarded';
 import { Marks } from './marks';
 import { Keepers, Provocation, WayBars, type WayInfo } from '../process';
@@ -97,8 +98,12 @@ export class Stranded {
   // Whether it goes in among dwellers the company reckons could end it (Guarded.dreaded), or into a site whose first
   // fights are each beyond it (Guarded.warded: OR-12562), or over such a snare.
   static shuns(campaign: CampaignView, places: readonly string[]): boolean {
-    return places.slice(1).some((p, i) => Guarded.dreaded(campaign, p) || Guarded.warded(campaign, p, places[i]))
-      || this.fells(campaign, places);
+    return this.fells(campaign, places) || this.among(campaign, places).answer();
+  }
+  // Whether it goes in among such dwellers or into such a site, as a question of all of them at once.
+  static among(campaign: CampaignView, places: readonly string[]): OpenQuestion {
+    return OpenQuestion.some(places.slice(1)
+      .flatMap((p, i) => [Guarded.dread(campaign, p), Guarded.ward(campaign, p, places[i])]));
   }
   // A room next to a place whose fight its row would ask of again (Guarded.dreading), or that lies over such a snare or
   // down such a drop.
