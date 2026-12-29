@@ -167,7 +167,6 @@ export class EngineWordWide {
     ['src/ui/screen-model.ts', /__/, 'kind-by-name'],
     ['src/rules/advancement.ts', /__/, 'kind-by-name'],
     ['src/campaign/creature-facts.ts', /__/, 'namespace'],
-    ['src/campaign/declared-choices.ts', /__/, 'namespace'],
     ['src/campaign/field-resolver.ts', /__/, 'namespace'],
     ['src/campaign/items.ts', /__/, 'namespace'],
     ['src/campaign/progression.ts', /__/, 'namespace'],

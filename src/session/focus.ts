@@ -20,11 +20,13 @@ import type { Told as Opened } from '../presentation/prologue';
 // opened (at the place): what a new game's opening told, gone on from into the first place (its beats), which the place
 // does not tell again (SceneTold, OR-2413); kept across its pages, let go by anything done. The first goal is never the
 // opening's (OR-5140), so the place says it.
+// own (in a talk): the company's own words asked, under the one row they stand under (TalkPages.folded); set by
+// focus:ask:talk:own, let go by anything done or turned to.
 // asks (trading): whether to buy or to sell is asked first (DR-268, TradeQuestion.asked); its page is then the side.
 // asking (at the place): an opener with a focus asked in place of the four (OR-1301: the speaking door's riddle, its
 // words the rows), by its row's id; set by focus:ask:<id>, let go by anything done or focus:place.
 export type Focus = { kind: 'place'; page?: number; owed?: Owed; armed?: string; opened?: Opening; asking?: string }
-  | { kind: 'talk'; with: string; page: number; trading: boolean; asks?: true; owed?: Owed; armed?: string }
+  | { kind: 'talk'; with: string; page: number; trading: boolean; asks?: true; own?: true; owed?: Owed; armed?: string }
   | { kind: 'opening'; told: Opened; page: number; answered?: boolean; owed?: Owed; armed?: string };
 export interface Opening { beats: string[] }
 // The conversation under way while the focus is talk: with whom, since when (the elapsed turn it opened at) and at
@@ -56,12 +58,13 @@ export class Focusing {
   static own(command: string): boolean { return command.startsWith('follow:') || this.is(command); }
   // A grave act chosen once (OR-2802): the command that arms it, taking no time.
   static arm(command: string): string { return `${this.prefix}arm:${command}`; }
-  // The focus with nothing armed in it.
+  // The focus with nothing armed in it, nor a talk's own words asked.
   static unarmed<F extends Focus>(focus: F): F {
-    if (focus.armed === undefined) { return focus; }
-    const out = { ...focus };
+    if (focus.armed === undefined && !(focus.kind === 'talk' && focus.own)) { return focus; }
+    const out: Focus = { ...focus };
     delete out.armed;
-    return out;
+    if (out.kind === 'talk') { delete out.own; }
+    return out as F;
   }
   // A talk whose question of buying or selling is answered, or let go.
   private static answered(focus: Extract<Focus, { kind: 'talk' }>): Extract<Focus, { kind: 'talk' }> {
@@ -184,7 +187,7 @@ export class Focusing {
     }
     // A grave act chosen once: armed where the company is attending, nothing else changed.
     if (c.kind === 'arm') {
-      return { focus: { ...focus, armed: c.command }, ...at.conversation ? { conversation: at.conversation } : {} };
+      return { focus: { ...at.focus, armed: c.command }, ...at.conversation ? { conversation: at.conversation } : {} };
     }
     if (c.kind === 'talk') {
       if (!this.there(campaign, c.with)) { throw new Error(`No one by ${c.with} is here to talk to`); }
@@ -207,6 +210,10 @@ export class Focusing {
     if (focus.kind === 'place' && c.kind === 'page') {
       return { focus: { kind: 'place', ...c.page ? { page: c.page } : {}, ...focus.owed ? { owed: focus.owed } : {},
         ...focus.opened ? { opened: focus.opened } : {}, ...focus.asking ? { asking: focus.asking } : {} } };
+    }
+    if (focus.kind === 'talk' && c.kind === 'ask' && c.id === 'talk:own') {
+      return { focus: { ...this.answered(focus), trading: false, own: true },
+        ...at.conversation ? { conversation: at.conversation } : {} };
     }
     if (c.kind === 'ask') { throw new Error('A focus is asked only at the place'); }
     if (focus.kind !== 'talk' || c.kind === 'on') { throw new Error('Trade is turned to only in a talk'); }

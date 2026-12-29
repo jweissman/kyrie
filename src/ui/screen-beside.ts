@@ -44,7 +44,7 @@ export class ScreenBeside {
     return TownPlan.of(screen, at.entities, at.world, { visited: at.visited, recall: CompanyRecall.of(at.campaign) });
   }
   static readonly keys: readonly (keyof Screen)[] = ['purse', 'knowledge', 'formations', 'done', 'deeds', 'bonds',
-    'objectives', 'aims', 'leads', 'paying', 'weighty', 'sought', 'region', 'destinations', 'roads', 'around',
+    'objectives', 'aims', 'leads', 'paying', 'weighty', 'sought', 'leading', 'region', 'destinations', 'roads', 'around',
     'overland', 'quarters', 'plan', 'chart', 'mapped'];
   // A screen of its rows alone, each part beside them a field that throws when read, a copy of it (spread) included.
   static unbuilt(screen: Screen): Screen {

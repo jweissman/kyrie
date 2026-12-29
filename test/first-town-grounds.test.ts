@@ -28,8 +28,16 @@ describe('a fresh life\'s first town', () => {
     // What else the healer knows is asked once they are asked who would come along (DR-510), and says its grounds.
     GeneratedWorld.put(journey.session, 's1_taproom');
     await Played.leg(journey.session, 'region__s1_innkeeper_matter');
-    const then = FirstQuestions.census(journey.session).flatMap(a => a.grounds);
-    expect(then.filter(([label]) => /old folk say/.test(label))).toEqual([
+    const sayings = () => FirstQuestions.census(journey.session).flatMap(a => a.grounds)
+      .filter(([label]) => /old folk say/.test(label));
+    expect(sayings()).toEqual([]);
+    // And what the old folk say, once the company has been below (29 December, OR-13406, DR-510).
+    const below = journey.campaign.world.related('region__deepLevelOf').map(r => r.args[0]!.replace('region__', ''))
+      .find(id => id.startsWith('s1_'))!;
+    GeneratedWorld.put(journey.session, below);
+    await Played.leg(journey.session, 'wait(party)');
+    GeneratedWorld.put(journey.session, 's1_taproom');
+    expect(sayings()).toEqual([
       ['Ask what the old folk say of the old halls under the beeches', "you had it from the brothers' letter"]]);
   }, 30000);
   // Over the reference seed (s0, the owner's) and every life creation offers there (OR-1082, the owner: "you shouldn't

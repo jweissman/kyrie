@@ -3,6 +3,7 @@ import type { Frame } from '../../src/creation/protocol';
 import { CommandCoordinator } from '../../src/session/command-coordinator';
 import { Focusing } from '../../src/session/focus';
 import { ScreenViews } from '../../src/presentation/screen-views';
+import { TalkPages } from '../../src/frame/talk-pages';
 import { TalkFocus } from '../../src/presentation/talk-focus';
 import { MenuTree } from '../../src/frame/menu-tree';
 import type { Question } from '../../src/frame/talk-question';
@@ -95,6 +96,9 @@ export class Presser extends HonestPlayer {
       return talk.trading ? 'focus:trade:off' : talk.dismiss.command;
     }
     if (talk.trading !== trade) { return trade ? talk.opens : 'focus:trade:off'; }
+    // A word of the company's own, under one row of the talk (TalkPages.folded): that row, on whichever page it stands.
+    const under = talk.own?.some(c => c.command === command) && talk.rows.find(r => r.id === TalkPages.own.id);
+    if (under) { return under.command; }
     return talk.page.at + 1 < talk.page.of ? `focus:page:${talk.page.at + 1}` : undefined;
   }
   // At the place: the page that holds the row turned to a press at a time, by the pages' own turns: on through its run,

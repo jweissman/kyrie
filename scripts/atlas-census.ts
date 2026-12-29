@@ -41,16 +41,16 @@ export class AtlasCensus {
   // the healer's house and the soldier there, the trader at the gate, and up the old ride to the fallen stones and down
   // to the stair under them. Each a row's words as the one menu draws them, matched from its start.
   // A talk the four lead for a word says it as it opens, at one press (Samwise's letter), no step of its own (OR-2324);
-  // told the company is bound for the stones, Finnan asks who goes with it, and is answered (OR-10824); the church's
-  // empty frame seen, he can be asked about its bell, and the witness's word, told as told, is held to its grounds with
-  // the rest (DR-416); and a talk is turned from with nothing done, no leave taken (OR-13285, OR-9744).
+  // told the company is bound for the stones, Finnan asks who goes with it, and is answered (OR-10824); and a talk is
+  // turned from with nothing done, no leave taken (OR-13285, OR-9744).
   // Re-premised 28 December (village-3, DR-510): the life begins in the village. Finnan is asked who would come along,
   // for how things are is asked in the country's town, where the map by the door and the wizard's store are too; and a
-  // way past the first page's is asked for (More ways…), the page that asks read with the others.
+  // way past the first page's is asked for (More ways…), the page that asks read with the others. And on the 29th
+  // (OR-13406, DR-510): what the old folk say, and the shrine's bell, are asked once the company has been below, past
+  // this walk's end; test/missing-bell holds the witness's word, told as told, to its grounds.
   static readonly steps: readonly string[] = ['Talk to Samwise', 'Leave it there', 'To Streamhold green',
     'Resolve to read what is written', "To Finnan's house", 'Talk to Finnan', 'Say you are going up to the old stones',
-    'Say you know no one here', 'Ask about the old woods', 'Ask what the old folk say', "Ask about the shrine's bell",
-    'Ask who would come along', 'Leave it there', 'Talk to Thea', 'Ask Thea to join', 'Leave it there',
+    'Say you know no one here', 'Ask about the old woods', 'Ask who would come along', 'Leave it there', 'Talk to Thea', 'Ask Thea to join', 'Leave it there',
     'To Streamhold green', 'To the gate of Streamhold', 'Talk to Levan', 'Leave it there', 'To Streamhold green',
     'Into the old woods above Streamhold', 'To the old ride', 'To the fallen stones under the beeches',
     'Down to the stair under the fallen stones'];
@@ -94,7 +94,8 @@ export class AtlasCensus {
     at: { step: string; n: number; out: Walked }): Promise<Frame> {
     let frame = from;
     for (let pages = 0; pages < 5 && !this.row(frame, at.step); pages += 1) {
-      const more = this.row(frame, 'Something else…') ?? this.row(frame, 'More ways…') ?? this.row(frame, 'More…');
+      const more = this.row(frame, 'Something else…') ?? this.row(frame, 'More ways…')
+        ?? this.rows(frame).rows.find(r => r.id === PlaceQuestion.more);
       if (!more) { return frame; }
       frame = await this.press(host, more);
       this.read(frame, at.n, more.label, at.out);
@@ -112,8 +113,11 @@ export class AtlasCensus {
   private static read(f: Frame, step: number, did: string, out: Walked): void {
     const g = f.leaf.glance, at = f.screen.place.name, { rows, marks } = this.rows(f);
     out.played.push({ step, did, at });
-    out.gold.push({ step, at, talk: !!f.question?.talk || !!f.question?.place?.says,
-      rows: rows.filter(r => Fold.mark(marks[r.id] ?? [], true)?.tone === 'gold').map(r => r.label) });
+    // The gold of a place is on the first of its pages; one turned to past it is read for its claims alone.
+    if (!f.question?.place?.page.at) {
+      out.gold.push({ step, at, talk: !!f.question?.talk || !!f.question?.place?.says,
+        rows: rows.filter(r => Fold.mark(marks[r.id] ?? [], true)?.tone === 'gold').map(r => r.label) });
+    }
     for (const r of rows) {
       const mark = Fold.mark(marks[r.id] ?? [], true);
       for (const w of mark?.witnesses ?? []) {

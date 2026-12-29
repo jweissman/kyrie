@@ -6,7 +6,6 @@ import type { Counter } from '../presentation/trade-model';
 import type { Frame } from '../creation/protocol';
 import { Fold, type Leaf } from '../presentation/fold';
 import { Attest } from '../presentation/attest';
-import { Emphasis } from '../presentation/emphasis';
 import type { Focus, Conversation } from '../session/focus';
 import { Wares, type Ware } from './wares';
 import { TradeQuestion, type Drawn, type Listed, type Trading } from './trade-question';
@@ -86,6 +85,8 @@ export interface TalkAsked {
   // Why they will not deal with the company, where they will not (RefusalReading.why): said over the counter in place
   // of what they buy. Each of its rows is shut, and one with its price and how many are left had no room to say why.
   refused?: string;
+  // The company's own words, under one row of its rows (TalkPages.folded), where they are.
+  own?: Choice[];
   // The command that takes trade up (TradeQuestion.opens): on the side that bears a mark, else the question of which.
   opens: string;
   // The way on from the talk, among the rows where the page has one to spare, or the aim's next step lies there: the
@@ -161,10 +162,9 @@ export class TalkQuestion {
     // What bears a colour of the Atlas, by its one fold (Threads, the owner, 30 November: "the heuristic should promote
     // those actions"): among the few before what bears none.
     const replies = this.replies(g, talk, screen.paying ?? [], asked);
-    const coloured = Object.keys(replies).filter(id => Emphasis.ranked(replies[id]!.flatMap(l => l.witnesses
-      .flatMap(w => w.aspects)), true).length);
+    const coloured = Object.keys(replies).filter(id => TalkPages.hues(replies[id]).length);
     const focused = TalkFocus.of(rest, { ...led ? { led } : {}, marked, ...heard ? { heard } : {}, asked,
-      weighty: screen.weighty ?? [], paying: screen.paying ?? [], coloured });
+      weighty: screen.weighty ?? [], paying: screen.paying ?? [], coloured, leading: screen.leading ?? [] });
     const trades = wares.length > 0 || focused.services.length > 0 || (counter?.buys.length ?? 0) > 0;
     // Asking them to go on stands over the first page, and takes a row of its four; the pages after have that row back.
     const { on, past } = SpeechOwed.rows(focus.owed, who);
@@ -192,9 +192,9 @@ export class TalkQuestion {
     const salient = [...new Set([...sought, ...TalkFocus.told([...first, ...care, ...own, ...wanted, ...news])])];
     // Their care first of all: the bed kept for a company at night had stood on the second page, behind a blue question
     // and a green Trade (OR-12602).
-    const order = TalkFocus.unforced(TalkPages.after(past, asked, leads && bears
-      ? [...TalkPages.fronted(salient, care, bearing), ...focused.more]
-      : [...salient, ...leads ? ['trade' as const] : [], ...focused.more]), room - Number(trades && !leads), asked);
+    const { order, own: mine } = TalkPages.ordered({ salient, more: focused.more, past, care },
+      { asked, room: room - Number(trades && !leads), leads, bears, bearing });
+    if (mine.length) { replies[TalkPages.own.id] = mine.flatMap(c => replies[c.id] ?? []); }
     // Everything asked and nothing new to say (OR-5445): the page leads with the leave, and what can be asked again is
     // a page on (Ask again…). A gold-follower on Iscoed had asked Carlin each thing again twice over, the leave beside
     // it unchosen for ten turns.
@@ -206,23 +206,25 @@ export class TalkQuestion {
     const said = TalkPages.stood(order, tail, { room, hues, shop: wares.length > 0, sold: use.wanted,
       kept: TalkPages.kept.bind(TalkPages, care, screen.paying), weighty: screen.weighty });
     // Beside an answer owed, what a colour promised, or else what the company needs of them (OR-11311: "Talk to
-    // Zachariah about food" had opened on his question alone, the work for its keep behind Something else…).
-    const waits = owed.length > 0 && room === 1 && later.length > 1;
-    const promised = waits ? [...sought, ...said.filter(c => hues(c).length), ...care].slice(0, 1) : undefined;
+    // Zachariah about food" had opened on his question alone, the work for its keep behind Something else…). With two
+    // answers to choose of, what was left had been turned through a row at a time, six pages of it (OR-13406).
+    const waits = later.length > room && room > 0 && owed.length > Number(room > 1), { leading } = screen;
+    const promised = waits ? TalkPages.promised(said, [sought, care], { hues, leading, room }) : undefined;
     // Where the answers they wait on leave no row, there is nothing else to say until one is given (OR-13337: a healer
     // asking for a plant's name, with more to say besides, had made five of the page).
     const paged = room ? TalkPages.of({ page: focus.page, room, lead }, { said, later, spent,
-      trade: wares.length ? ['trade'] : [], promised }) : { shown: [], at: 0, pages: 1 };
+      trade: wares.length ? ['trade'] : [], promised }, focus.own ? mine : []) : { shown: [], at: 0, pages: 1 };
     const trade = { sales, services, wares, short: counter?.short ?? [] };
-    const out = { talk, dismiss: focus.trading ? TradeQuestion.back : talk.leave,
-      lines: conversation?.lines ?? [], trading: focus.trading, asked, opened: [...focused.opened],
-      ...on && !paged.at ? { owed: on } : {}, answers: waits && paged.at ? [] : owed, shown: paged.shown, trades,
-      ...trade, page: { at: paged.at, of: paged.pages }, ...this.dealt(who, trade, { counter, campaign, drawn }) };
+    const out = { talk, dismiss: focus.trading ? TradeQuestion.back : talk.leave, lines: conversation?.lines ?? [],
+      trading: focus.trading, asked, opened: [...focused.opened], ...on && !paged.at && !paged.own ? { owed: on } : {},
+      ...mine.length ? { own: mine } : {}, answers: waits && paged.at ? [] : owed, shown: paged.shown, trades, ...trade,
+      page: { at: paged.at, of: paged.pages }, ...this.dealt(who, trade, { counter, campaign, drawn }) };
     const beyond = focus.trading ? [...focused.answers, ...salient, ...focused.more] : [];
     const traded = focus.trading ? TradeQuestion.rows(out, { page: focus.page, who: counter?.name ?? talk.subject.name,
       purse: screen.purse.coin, drawn, asks: !!focus.asks, aimed: this.golden(replies, beyond) }) : undefined;
     const { beside, ...named } = traded ? { beside: undefined, rows: this.named(traded.rows, campaign) }
-      : this.leading(this.talking(out), { ...context, out, steps, all: [...salient, ...focused.more] });
+      : paged.own ? { rows: this.named([...paged.shown as Choice[], this.said(paged.at)], campaign) }
+        : this.leading(this.talking(out), { ...context, out, steps, all: [...salient, ...focused.more] });
     const hidden = traded?.hidden ?? later.filter(x => !paged.shown.includes(x)).flatMap(x => x === 'trade' ? counted : [x]);
     return { ...out, ...named, ...traded ? { page: traded.page } : {}, ...traded?.list ? { list: traded.list } : {},
       marks: this.marks(named.rows, replies, { services: counted, hidden, sides: traded?.sides ?? {},
@@ -243,6 +245,10 @@ export class TalkQuestion {
     const leaves = (!asks.length && !beside) || (steps && !at && !led && !full);
     const rows = this.named([...asks, ...beside ? [beside.row] : [], ...leaves ? [talk.leave] : [], ...next], campaign);
     return { rows, ...beside ? { onward: rows.find(r => r.id === beside.row.id)!, beside } : {} };
+  }
+  // Back from the company's own words, to the page they were turned to from.
+  private static said(page: number): Choice {
+    return { id: 'talk:own:back', label: 'Back', tone: 'person', command: `focus:page:${page}` };
   }
   // Whether all that is left of a talk is asked already, an unlikely word by the way aside. A word by the way alone
   // (nothing to ask again) is no such page: it stands beside the leave, and makes no fold.

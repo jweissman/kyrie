@@ -90,7 +90,7 @@ export class DressVerdicts {
   });
   static readonly talk = new ToldFields<TalkAsked>().all({
     both: ['talk', 'dismiss', 'lines', 'rows', 'buys', 'refused', 'marks', 'depths', 'list'],
-    'engine: the rows are made of them': ['trading', 'owed', 'asked', 'opened', 'answers', 'shown', 'page', 'trades', 'sales',
+    'engine: the rows are made of them': ['trading', 'owed', 'own', 'asked', 'opened', 'answers', 'shown', 'page', 'trades', 'sales',
       'services', 'wares', 'short', 'opens', 'onward'],
   });
   static readonly choice = new ToldFields<Choice>().all({
@@ -118,7 +118,7 @@ export class DressVerdicts {
       'dark', 'destinations', 'roads', 'mapped', 'chart', 'region', 'hex', 'trade'],
     'engine: what the rows, the notes and the telling are made of': ['title', 'elapsed', 'running', 'prose', 'observed',
       'exits', 'people', 'things', 'items', 'camp', 'knowledge', 'done', 'surfaces', 'deadlines', 'capabilities', 'fresh',
-      'map', 'objectives', 'leads', 'paying', 'weighty', 'sought', 'aimed', 'unplaced', 'overland', 'around', 'quarters'],
+      'map', 'objectives', 'leads', 'paying', 'weighty', 'sought', 'leading', 'aimed', 'unplaced', 'overland', 'around', 'quarters'],
     'neither: laid for a client that draws it, and none does now': ['formations', 'services', 'plan'],
     'painted only: the deeds the company goals list on the first page of a life; the notes hold them in both': ['deeds'],
   });

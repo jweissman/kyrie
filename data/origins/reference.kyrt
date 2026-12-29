@@ -168,10 +168,11 @@
   Entity {who}: group "Somebody who knows".
   Initially Assert leadsTo({who}_word, {place}).
 // Whoever carries the news of the country (word.kyrt) keeps it until the company comes again: told of the sister, the
-// priestess had gone on in the same breath to a village that makes a King of whoever comes in off the road.
+// priestess had gone on in the same breath to a village that makes a King of whoever comes in off the road. Till the
+// company has been below they keep it still, as a village's keepers do (holdsTongue: OR-13406).
 --- asks if teller
   Rule {who}_first when knows(party, {who}_word) once { Assert holdsNews({who}). }
-  Rule {who}_then when knows(party, {who}_word) and holdsNews({who}) and not together({who}, party) once { Retract holdsNews({who}). }
+  Rule {who}_then when knows(party, {who}_word) and holdsNews({who}) and not holdsTongue({who}) and not together({who}, party) once { Retract holdsNews({who}). }
 // And whoever keeps the church, whose own question ("what troubles you") is answered by it (bond.kyrt): asked or told,
 // they say it once.
 --- asks if church

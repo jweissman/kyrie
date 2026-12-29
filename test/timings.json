@@ -3158,6 +3158,7 @@
     "test/served.test.ts": 2730,
     "test/town-first.test.ts": 3700,
     "test/barred-aim-waits.test.ts": 5525,
-    "test/home-with-a-find.test.ts": 9000
+    "test/home-with-a-find.test.ts": 9000,
+    "test/keeper-topics.test.ts": 4700
   }
 }

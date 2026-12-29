@@ -249,7 +249,7 @@
   // Its three bring up nothing of the country round (bringsUp: the elements' stories) until the company has been below: a
   // first town is thin (the owner, 26 November, loosened for what is told once the company is back, 1 December).
   Initially Assert holdsTongue({t}_innkeeper). Initially Assert holdsTongue({t}_merchant). Initially Assert holdsTongue({t}_priest).
-  Rule {t}_speaks when {t}_deepest(party) >= 1 and holdsTongue(?g) { Retract holdsTongue(?g). }
+  Rule {t}_speaks when {t}_deepest(party) >= 1 and holdsTongue(?g) { Retract holdsTongue(?g). If distinct(?g, {t}_innkeeper), Retract holdsNews(?g). }
   // The keeper of the house has word of who is not up to give first (hail): the country's news waits until that is said
   // and the house left, since the two at once were more than a page. Said, and not only {lostname} met below: a company
   // that had met him came home to the news and the word of him together (OR-12583). Brought up, no word is owed.

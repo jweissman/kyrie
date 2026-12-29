@@ -79,6 +79,12 @@ world: a lens mark, the diamond, a likeness, a book, a row's second look, a key.
   would light with the talk closed, in the place's own words, never a danger nor a mere wait. At most four, all counted.
   (Tried and not kept: the way on in the leave's place, and the turn to the place past the last page only. On 17 blind
   plays replayed it took more presses to leave than the leave had: 72 and 81 pages turned, where the leave had been 112.)
+- **Something of your own… in a talk** (29 December; OR-13406, a builder's call that can be taken back): what the
+  company has of its own to say or do there (a thing one of its callings notices, an old friend's errand, a word by the
+  way) stands after all there is to ask. Two or more of them, in a talk with no room for them all, stand under this one
+  row, which turns to three of them and Back.
+- **Beside a question of theirs** (the same): its answers, and what is most wanted in the rows left, the rest waiting
+  until it is answered. Two answers had left two rows, and the talk was turned through one at a time, six pages of it.
 - **The way out before Something else…** (the lead, 21 December; OR-9020): the turn to the talk's next page stands after
   the way out of it. Moving the leave fourth raised the repetition census's wanderer (told 23 to 30): a walker that
   presses the last row asks the talk round again.

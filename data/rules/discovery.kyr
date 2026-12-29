@@ -17,6 +17,10 @@ Module discovery_rules "Reliable discovery and trusted reports" {
   Relation testimony(group, source).
   // A teller can share a rumour without the company already knowing what to ask about.
   Relation hearsay(source).
+  // Who keeps the news of the country to themselves for now (word.kyrt), with something else to say to the company
+  // first. A village's keeper is not asked for it either, till then (keepsVillage: OR-13406). And who brings up nothing
+  // of the country round for now (bonds.kyr's bringsUp).
+  Relation holdsNews(group). Relation keepsVillage(group). Relation holdsTongue(group).
   Relation witnessed(group, fact).
   // Known by reading it (a tally, a tablet): the writing's own account, as good as whoever wrote it.
   // And what it is written in (a notice on a post, a letter), which says so for whoever has read it: "read in the notice".
@@ -104,7 +108,7 @@ Module discovery_rules "Reliable discovery and trusted reports" {
     Description "They tell you what they know of it.".
     Requires able(actor) and able(informant) and distinct(actor, informant)
       and at(actor, site) and at(informant, site) and not unseen(informant, actor) and testimony(informant, topic)
-      and reveals(topic, statement) and noticeable(topic)
+      and reveals(topic, statement) and noticeable(topic) and not (hearsay(topic) and keepsVillage(informant) and holdsNews(informant))
       and knows(informant, statement) and established(statement) and not stale(statement)
       and not knows(actor, statement).
     On success {

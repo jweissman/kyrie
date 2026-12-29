@@ -67,6 +67,9 @@ Module world_people "Company and intention" {
   // A company of the one who plays and three companions has no room for another (the owner's ruling, 5 December):
   // kept by the engine as its members come and go (see Membership.sized).
   Relation companyFull(group).
+  // The company has asked who would come along, and whoever would is told of (village.kyrt). A question that asks it is
+  // known by this, whoever it is put to (TalkWeight.hands).
+  Relation seeksHands(group).
   // Who someone who has joined now is among the company's members: they answer on the way only while that member is
   // awake (not fallen, not asleep, not laid to rest).
   Relation joinedAs(member, group).
@@ -151,8 +154,6 @@ Module world_people "Company and intention" {
   // with a pole" when not acquainted(hob, party)) is themselves from the first word and their greeting, whichever way
   // the company came to them (Quittance's ll 17, QTC-A24: one topic taught his name, and a Greets could not).
   Relation acquainted(group, group).
-  // Who keeps the news of the country to themselves for now (word.kyrt), with something else to say to the company first.
-  Relation holdsNews(group).
   Action talk_to(actor: group, person: group, site: place) "Talk to {person}" before person {
     Description "Go over and speak to them.".
     Requires talks(person) and able(person)

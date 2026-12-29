@@ -333,7 +333,6 @@
 // a company with no room for anybody, which cannot ask it, is told the rest as if it had.
 --- hours
   Relation {t}_stands(group, place). Measure {t}_from(group). Measure {t}_until(group). Relation {t}_tells(group, fact).
-  Relation {t}_asked(group).
   Query {t}_inHours(h: group) means (hour(clock) >= {t}_from(h) and hour(clock) < {t}_until(h)) or hour(clock) + 24 < {t}_until(h).
   Query {t}_about() means {t}_stands(?h, ?p) and at(?h, ?p).
   Rule {t}_comes near ?h when {t}_stands(?h, ?p) and at(?h, elsewhere) and {t}_inHours(?h) and able(?h) says "{?h} comes in from the fields." { Assert at(?h, ?p). }
@@ -344,26 +343,32 @@
 --- who merchant
   Topic {t}_merchant_matter with {t}_merchant "Ask {{t}_merchant} who would come along" when {t}_about() and not companyFull(actor) {
     Says "'Whoever wants work comes to me before anybody,' says {{t}_merchant}.".
-    On discuss { Assert {t}_asked(actor). Assert toldMatter({t}_merchant, actor). }
+    On discuss { Assert seeksHands(actor). Assert toldMatter({t}_merchant, actor). }
   }
 --- who innkeeper
   Topic {t}_innkeeper_matter with {t}_innkeeper "Ask {{t}_innkeeper} who would come along" when {t}_about() and not companyFull(actor) {
     Says "'I have mended most of them,' says {{t}_innkeeper}.".
-    On discuss { Assert {t}_asked(actor). Assert toldMatter({t}_innkeeper, actor). }
+    On discuss { Assert seeksHands(actor). Assert toldMatter({t}_innkeeper, actor). }
   }
 --- who priest
   Topic {t}_priest_matter with {t}_priest "Ask {{t}_priest} who would come along" when {t}_about() and not companyFull(actor) {
     Says "'I would sooner you did not go alone,' says {{t}_priest}.".
-    On discuss { Assert {t}_asked(actor). Assert toldMatter({t}_priest, actor). }
+    On discuss { Assert seeksHands(actor). Assert toldMatter({t}_priest, actor). }
   }
 --- who smith
   Topic {t}_smith_matter with {t}_smith "Ask {{t}_smith} who would come along" when {t}_about() and not companyFull(actor) {
     Says "'They have all been in to look at the swords,' says {{t}_smith}.".
-    On discuss { Assert {t}_asked(actor). }
+    On discuss { Assert seeksHands(actor). }
   }
 --- told
-  Rule {t}_who_told when {t}_asked(party) and {t}_tells(?h, ?w) and {t}_stands(?h, ?p) and at(?h, ?p) says "{?w}" again "{?w}" { }
-  Rule {t}_who_done when {t}_asked(party) { Retract {t}_asked(party). }
+  // A village's three keepers are asked first for what an adventure needs. While they hold their tongue (notice.kyrt's
+  // returnbase), they are asked nothing that has nothing to do with going down: the country's news, how the store keeps, what
+  // the shrine is short of and where its bell went, and what the old folk say (OR-13406: a healer's first talk had run to
+  // five pages). A town's keepers are asked whatever they know, from the first (keepsVillage).
+  Initially Assert keepsVillage({t}_innkeeper). Initially Assert keepsVillage({t}_merchant). Initially Assert keepsVillage({t}_priest).
+  Initially Assert holdsNews({t}_merchant). Initially Assert holdsNews({t}_priest).
+  Rule {t}_who_told when seeksHands(party) and {t}_tells(?h, ?w) and {t}_stands(?h, ?p) and at(?h, ?p) says "{?w}" again "{?w}" { }
+  Rule {t}_who_done when seeksHands(party) { Retract seeksHands(party). }
 --- calls
   // Whoever is for hire on the green, which every way into the village crosses, speaks to one who comes by alone, once in
   // a life: a journey stops there, so that nobody goes by those who would come with them and down into the ground alone.
