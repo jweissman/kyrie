@@ -150,11 +150,20 @@ export class SessionFocus {
   }
   // What is asked in place of the four, where the act answered it at a stake and changed nothing's state: a wrong word
   // pressed on the speaking door, which asks still. (Sent back to the four, the player was told the whole place again
-  // on the way to each word after the first.)
-  private asks(campaign: CampaignView, act: { command: string; event: CampaignEvent }): string | undefined {
-    const focus = this.now.focus, rows = this.seen?.question.place?.rows ?? [];
-    return focus.kind === 'place' && focus.asking && rows.some(r => r.command === act.command && r.grave)
-      && !campaign.changed(act.event).changes.some(c => c.name === 'state') ? focus.asking : undefined;
+  // on the way to each word after the first.) And where one thing was taken up or put down of several asked about, the
+  // others: a pack of four finds had been asked for four times over (OR-13261).
+  private asks(campaign: CampaignView, act: { command: string; event: CampaignEvent; ahead: Ahead }):
+    string | undefined {
+    const { focus } = this.now, rows = this.seen?.question.place?.rows ?? [];
+    if (focus.kind !== 'place' || !focus.asking) { return undefined; }
+    return SessionFocus.several(campaign, act.ahead.op) || (rows.some(r => r.command === act.command && r.grave)
+      && !campaign.changed(act.event).changes.some(c => c.name === 'state')) ? focus.asking : undefined;
+  }
+  // Whether more is there to be taken up or put down as it was: from the same box, or in it.
+  private static several(campaign: CampaignView, op?: Operator): boolean {
+    const does = op?.schema, box = op?.bindings?.box;
+    return !!does && ['take_item', 'take_out', 'put_in'].includes(does)
+      && campaign.offered().some(o => o.schema === does && o.bindings?.box === box);
   }
   // The lines a frame told the step untold with, added to the conversation.
   told(lines: TalkLine[]): void {
