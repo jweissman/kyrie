@@ -1557,7 +1557,7 @@ Feature: Fights that cost
       since a fight easily won is told in a line | careful-reader-v3-16, P80, 29 December (DR-539)
     Spec: test/small/foregone-fight.test.ts
     In: a foregone fight
-    Test: has its own page all the same where it is the first of a life, in few presses
+    Test: has its own page all the same where it is the first of a life
     Status: closed (29 Dec, first-fight-1229): the first fight of a life has its page whatever its reckoning, and so has one
       with a lone foe of a name or a painting of their own who stands in the way of the aim followed (FightShown), as the
       page, the terminal and the runner alike have it; in fifteen lives of the village it took two to four presses
@@ -1571,7 +1571,7 @@ Feature: Fights that cost
       390, 29 December (DR-539)
     Spec: test/small/foregone-fight.test.ts
     In: a foregone fight
-    Test: calls a foe named by the place it is met in without it there, and says once that nobody was hurt
+    Test: has its own page where whoever holds the way of the aim followed is called as nobody else is
     Status: closed (29 Dec, first-fight-1229): one named by the place the company stands in is called without it, in its fight
       and in what is told of it there (BandNames.there), and by the whole name elsewhere; "Coming up: you twice, the dead cat,
       Giles Hale"; no cost where nobody was hurt; the Spectrum's line of conditions leaves out a light carried
@@ -1582,7 +1582,7 @@ Feature: Fights that cost
     Wanted: "Giles Hale's rites of the dead: cats are the worse for radiant." | the same photographs, 29 December
     Spec: test/small/foregone-fight.test.ts
     In: a foregone fight
-    Test: calls a foe named by the place it is met in without it there, and says once that nobody was hurt
+    Test: has its own page where whoever holds the way of the aim followed is called as nobody else is
     Status: closed (29 Dec, first-fight-1229): "rotting cats are the worse for radiant harm", by the word the variation is told
       by (FoeLore, KindTold.varied)
     When: M22-beta, Game
