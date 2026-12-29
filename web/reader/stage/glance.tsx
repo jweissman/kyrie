@@ -572,11 +572,12 @@ export class GlanceStage {
         // Beneath it only what it adds: never what kind of thing it is (its indicator says that), but whom it is done
         // with where its words do not say (the owner, 11 November: "Offer the heel of a loaf": to whom?).
         const own = (aimed && !gilded ? undefined : said) ?? GlanceStage.whom(app, a, label);
-        const note = RowDepths.beside(depth, label, own);
+        // How its fight would go stands on it once, in its mark (OR-13461).
+        const drawn = [label, ...a.marks.map(m => m.brief ?? '')].join(' '), note = RowDepths.beside(depth, drawn, own);
         // One indicator at the left carries what it is: one colour, by the precedence every client reads (see Pip);
         // the rest of it stays neutral (the owner, 11 November: colour concentrated, sparing, consistent).
         const seen = SecondLook.parts(open, app.state.frame, a.choice, { depth, drawn: label, gilded });
-        const parts = { ...GlanceStage.marked(app, a.choice, gilded), ...RowDepths.brief(depth, label), look: seen.look,
+        const parts = { ...GlanceStage.marked(app, a.choice, gilded), ...RowDepths.brief(depth, drawn), look: seen.look,
           more: seen.more };
         const tone = parts.indicator?.tone;
         return <li key={a.choice} data-promoted={i + 1} data-why={a.why} data-aspects={a.aspects?.join(' ') || undefined}

@@ -2110,3 +2110,14 @@ Feature: Rows, lenses and the frame
     Status: closed (29 Dec, played-pages-1229): a page's rows cut to the same words are told apart by what one title says
       and the others do not (RowsApart), on a place's pages, a talk's and a lens's
     When: M22-beta, Game
+
+  @OR-13461 @P2 @defect
+  Scenario: An attack says on its row how the fight would go
+    Wanted: The Spectrum had said it only of the row lit, and whoever looked for it before the first fight of a life found
+      it on no row | careful-reader-v3-16, P78, P79, 29 December (DR-539)
+    Spec: test/small/row-depths.test.ts
+    In: the engine's question
+    Test: says on an attack's row how the fight would go, once, whether or not the row is lit (OR-13461)
+    Status: closed (29 Dec, first-fight-1229): "easily won" stands at the right of "Attack the dead cat", as a price does
+      (RowStakes, Depth.stake), and the line under the rows no longer says it over again
+    When: M22-beta, Game

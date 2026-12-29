@@ -245,6 +245,15 @@ describe('the engine\'s question', () => {
       expect(place.depths?.[a.choice]?.title).toBe(GlanceStage.label(app, a, c));
     }
   });
+  // The careful reader looked for it before the first fight of her life, and found it on no row (v3-16, P78, P79).
+  it('says on an attack\'s row how the fight would go, once, whether or not the row is lit (OR-13461)', async () => {
+    const t = await Tiny.start(`Place cellar "the cellar" is room. Company party "You" of 1 at cellar.
+      Person foe "a rat" at cellar { Role "what is in the cellar". Species rat. }`, { horizon: ['inhabitants', 'canon'],
+    party: [{ name: 'Wat', raceId: 'human', classId: 'warrior', level: 10 }] });
+    const depth = RowDepths.of(MenuTree.question(framed(t), { kind: 'place' })).get('attack(t__foe)')!;
+    expect(depth.stake).toBe('easily won');
+    expect(RowDepth.look(depth, depth.intent)).toEqual(['Danger: It is no match for you.']);
+  });
   it('gives a coloured row its why, in the grounds\' words, and a talk\'s rows their intents', async () => {
     const t = await (await start()).play('Talk to Eamon'), frame = framed(t);
     const talk = MenuTree.question(frame, { kind: 'talk', with: 't__eamon', page: 0, trading: false }).talk!;

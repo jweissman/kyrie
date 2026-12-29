@@ -7,7 +7,8 @@ import type { Staked } from './row-depth';
 // a row made anew for the place's four or for a lens, from the glance's words and command, had said nothing (OR-11567:
 // "Sit down across from Morwen" under Ways, people, things and time). Found by the command both do. A way of an hour or
 // more stakes its hours as a try does (OR-12068: a walk of an hour and a half was found out by walking it, said only of
-// the row lit).
+// the row lit). And a fight it begins, how that would go, in the reckoning's few words (Mark.brief, OR-13461): a player
+// who looked for it before the first fight of a life had found none on the row (careful-reader-v3-16, P78).
 export class RowStakes {
   private readonly by = new Map<string, Staked>();
   constructor(menu: Menu) {
@@ -27,8 +28,9 @@ export class RowStakes {
   private static own(c: Choice): Staked | undefined {
     const way = c.moves || ChoiceList.journey(c.command);
     const spends = c.spends ?? (way && c.minutes && c.minutes >= 60 ? c.minutes : 0);
-    return c.costs || c.final || c.looks || spends ? { ...c.costs ? { costs: c.costs } : {},
-      ...c.final ? { final: c.final } : {}, ...spends ? { spends } : {},
-      ...c.looks ? { looks: c.looks } : {} } : undefined;
+    const fight = way ? undefined : c.marks?.find(m => m.kind === 'fight')?.brief;
+    return c.costs || c.final || c.looks || spends || fight ? { ...c.costs ? { costs: c.costs } : {},
+      ...c.final ? { final: c.final } : {}, ...spends ? { spends } : {}, ...c.looks ? { looks: c.looks } : {},
+      ...fight ? { fight } : {} } : undefined;
   }
 }
