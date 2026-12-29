@@ -161,7 +161,7 @@
   // (by one who knows locks), the sacks the innkeeper sees on the landing at dawn. The crux is a night's watch and
   // then a word: the lad marched up to the merchant, or talked round and kept. Left too long, he runs.
   // The options of the store are drawn in the order they are written, the plainest last: the rats keep the most weight.
-  Observe {t}_u_store_scene at {t}_u_store as fixture when true "Sacks are stacked to the rafters at the front, and there are fewer at the back than there should be. A trapdoor is in the floor. The boards round it are swept clean, though nothing else here is.".
+  Observe {t}_u_store_scene at {t}_u_store as fixture when true "Sacks are stacked to the rafters at the front, and there are fewer at the back than there should be. A trapdoor is in the floor. The boards round it alone are swept clean.".
   Place {t}_u_warren "the crawl behind the cellar wall" is room within {t} underground 1 down.
   Passage {t}_u_runs "a hole in the cellar wall" is crawl between {t}_u_cellar and {t}_u_warren taking 2 minutes.
   Place {t}_u_nest "the shelf over the drain" is room within {t} underground 2 down.
@@ -613,7 +613,7 @@
   // The book he leaves on the bones, as each ending says, is there to be taken (M19-143: it was told, and Search found
   // nothing): left when he goes, or dropped when he falls.
   // A book, read: taken, it had had no Read row (cold play 6, CL-56).
-  Kind raiser_book "a book of the dead" is document teaching {t}_u_dead_read worth 6 weighing 1 described "A small fat book in a scraped calf binding, copied out by several hands over a long time. It holds rites for the dead. In the margins, in a newer hand, is how they might be called back up. Someone has drawn the chalk ring on the last page and got it wrong.".
+  Kind raiser_book "a book of the dead" is document teaching {t}_u_dead_read worth 6 weighing 1 described "A small fat book in a scraped calf binding, copied out by several hands over a long time. It holds rites for the dead. In the margins, in a newer hand, is how they might be called back up. The chalk ring on the last page is drawn wrong.".
   Entity {t}_u_book_left: fact "The raiser's book of the dead lies on the bones in the ossuary.".
   Item {t}_u_raiser_book "a book of the dead" is raiser_book at {t}_u_ossuary hidden until {t}_u_book_left.
   Rule {t}_u_book_dropped when ({t}_u_done({t}_u_raiser) or not able({t}_u_raiser)) and at(party, {t}_u_ossuary) and not knows(party, {t}_u_book_left) says "The man with the black candle has left his book on the bones." teaches {t}_u_book_left { }
@@ -1241,7 +1241,7 @@
 
 --- glass
   Discovery {t}_u_glass_spares "The glass keeps the wounds its doubles give.".
-  Discovery {t}_u_glass_lesson "The company beat its doubles in the standing glass, and can fight them again in a rehearsal.".
+  Discovery {t}_u_glass_lesson "The company beat its doubles in the standing glass, and can rehearse against them.".
   Thing {t}_u_company_glass "the standing glass" at {glassat} is scenery {
     Wonder magical rare for spiritual "In the standing glass your hand rises before you lift it.".
     Tries looking.

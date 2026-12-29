@@ -308,7 +308,7 @@ Module lab "The undercroft at Lowmouth" {
     Result "You skirt the bone-heaps beyond his candlelight. He turns as you pinch the wick. The dead fall. He runs, out of Lowmouth before morning. His book lies on the bones.".
     Otherwise "A skull rolls off the course under your hand and goes down the heap, knocking. He turns with the candle held high, and the dead turn with him.".
   }
-  Kind raiser_book "a book of the dead" is document teaching low_u_dead_read worth 6 weighing 1 described "A small fat book in a scraped calf binding, copied out by several hands over a long time. It holds rites for the dead. In the margins, in a newer hand, is how they might be called back up. Someone has drawn the chalk ring on the last page and got it wrong.".
+  Kind raiser_book "a book of the dead" is document teaching low_u_dead_read worth 6 weighing 1 described "A small fat book in a scraped calf binding, copied out by several hands over a long time. It holds rites for the dead. In the margins, in a newer hand, is how they might be called back up. The chalk ring on the last page is drawn wrong.".
   Entity low_u_book_left: fact "The raiser's book of the dead lies on the bones in the ossuary.".
   Item low_u_raiser_book "a book of the dead" is raiser_book at low_u_ossuary hidden until low_u_book_left.
   Rule low_u_book_dropped when (low_u_done(low_u_raiser) or not able(low_u_raiser)) and at(party, low_u_ossuary) and not knows(party, low_u_book_left) says "The man with the black candle has left his book on the bones." teaches low_u_book_left { }
@@ -617,7 +617,7 @@ Module lab "The undercroft at Lowmouth" {
   Rule low_u_dragon_story heard at low_taproom when together(low_innkeeper, party) and toldMatter(low_innkeeper, party) and not knows(party, low_u_dragon_word)
     says "{low_innkeeper} holds up a sheep bell, its brass run like wax. 'Red dragon. Our drover saw the sheep run at its shadow. The fire came after.'" said by low_innkeeper teaches low_u_dragon_word { }
   Discovery low_u_glass_spares "The glass keeps the wounds its doubles give.".
-  Discovery low_u_glass_lesson "The company beat its doubles in the standing glass, and can fight them again in a rehearsal.".
+  Discovery low_u_glass_lesson "The company beat its doubles in the standing glass, and can rehearse against them.".
   Thing low_u_company_glass "the standing glass" at low_u_undercroft is scenery {
     Wonder magical rare for spiritual "In the standing glass your hand rises before you lift it.".
     Tries looking.
