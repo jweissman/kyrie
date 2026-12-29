@@ -10,7 +10,7 @@
 //   … --list                           which, and in which process, running none
 //   … --junit=<dir>                    each process's times written there
 //   bun scripts/small-lane.ts --keep=<dir>     those times taken into the ledger
-//   bun scripts/small-lane.ts --time           each spec with no time yet timed here, and its time kept (OR-13306)
+//   bun scripts/small-lane.ts --time [spec …]  each spec with no time yet, and each named, timed here (OR-13306)
 import { Glob } from 'bun';
 import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -114,10 +114,12 @@ export class SmallLane {
     const timed = specs.filter(s => (warm[s] ?? 0) >= 100), every = Math.ceil(timed.length / this.beside);
     return timed.filter((_, i) => i % every === 0);
   }
-  // Those with no time, run after them; only theirs are kept, the rest as they were.
-  private static async time(): Promise<number> {
-    const warm = TestFor.warm(), specs = this.specs(), fresh = specs.filter(s => warm[s] === undefined);
-    if (!fresh.length) { console.log('Every small spec has its time.'); return 0; }
+  // Those with no time, and those named (made cheaper, their old time no longer theirs), run after them; only theirs
+  // are kept, the rest as they were, and none of a spec gone.
+  private static async time(named: ReadonlySet<string>): Promise<number> {
+    const warm = Object.fromEntries(Object.entries(TestFor.warm()).filter(([s]) => !named.has(s)));
+    const specs = this.specs(), fresh = specs.filter(s => warm[s] === undefined);
+    if (!fresh.length) { return this.keep(this.kept(warm, [], specs)); }
     const dir = mkdtempSync(join(tmpdir(), 'kyrie-small-'));
     try {
       const code = await this.one([...this.among(specs, warm), ...fresh], 1, dir);
@@ -129,7 +131,7 @@ export class SmallLane {
     const [from, junit, part] = ['keep', 'junit', 'part']
       .map(name => args.find(a => a.startsWith(`--${name}=`))?.slice(name.length + 3));
     if (from) { return this.keep(this.kept(TestFor.warm(), this.reports(from), this.specs())); }
-    if (args.includes('--time')) { return this.time(); }
+    if (args.includes('--time')) { return this.time(new Set(args.filter(a => a.endsWith('.test.ts')))); }
     const specs = this.specs(), warm = TestFor.warm(), list = args.includes('--list');
     const [k, of] = (part ?? '1/1').split('/').map(Number) as [number, number];
     const lane = args.includes('--all') ? { run: specs, left: [] }

@@ -1,5 +1,4 @@
 import { describe, expect, it } from 'bun:test';
-import { existsSync } from 'node:fs';
 import { SmallLane } from '../../scripts/small-lane';
 import { TestFor } from '../../scripts/test-for';
 import kept from '../../ratchets.json';
@@ -42,12 +41,15 @@ describe('the small suite within a budget', () => {
   });
 });
 describe('the ledger the budget is spent by', () => {
-  // Kept again from CI's reports when this fails: gh run download <run> -p 'junit-small-*' -D <dir>, then
-  // bun scripts/small-lane.ts --keep=<dir>. A spec with no time runs each time, so that many would undo the budget.
-  it('has a time for all but the latest of the small specs', () => {
-    const now = TestFor.warm(), all = SmallLane.specs();
-    expect(all.filter(spec => now[spec] === undefined).length).toBeLessThan(60);
-    expect(Object.keys(now).filter(spec => !existsSync(spec)).length).toBeLessThan(60);
+  // A small spec comes with its time, as any other does (59 had come without, 49 s of them, and the ledger had no room
+  // left for them: OR-13306). A spec with no time runs each time, so that many would undo the budget; one gone would
+  // hold the whole of them higher than it is. All of them again, from CI's reports: gh run download <run>
+  // -p 'junit-small-*' -D <dir>, then bun scripts/small-lane.ts --keep=<dir>.
+  it('has a time for every small spec, and for none gone', () => {
+    const now = TestFor.warm(), all = new Set(SmallLane.specs());
+    const untimed = [...all].filter(spec => now[spec] === undefined), gone = Object.keys(now).filter(s => !all.has(s));
+    expect({ timedBy: 'bun scripts/small-lane.ts --time', untimed, gone })
+      .toEqual({ timedBy: 'bun scripts/small-lane.ts --time', untimed: [], gone: [] });
   });
   it('holds the whole of them to its ratchet, which only falls', () => {
     expect(SmallLane.whole()).toBeLessThanOrEqual(kept['small.whole'].value);
