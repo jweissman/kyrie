@@ -1,4 +1,5 @@
-import { describe, expect, it } from 'bun:test';
+import { describe, expect, it, spyOn } from 'bun:test';
+import { Glanced } from '../support/glanced';
 import { Tiny } from '../support/tiny';
 import { Narrator } from '../../src/presentation/narrator';
 import { EntityCard } from '../../src/ui/entity-card';
@@ -56,30 +57,45 @@ describe('a reading of the page', () => {
   });
   // A fight's page is drawn while the act that began it is under way, and leads with nothing of the place: the page the
   // act was chosen from is the one remembered, or the aim is said to have stopped where the fight was (OR-13441).
+  const road = (foe: string) => Tiny.start(`
+    Place hall "the hall" is room indoors. Place yard "the yard" is room outdoors.
+    Passage gate "the gate" is door between hall and yard.
+    Company party "You" of 1 at hall.
+    Person foe "the ${foe}" at yard { Species ${foe}. Level 1. Temperament ambush. Lair yard. }
+    Place tower "the tower" is room indoors. Passage stair "the stair" is door between yard and tower.
+    Objective climb when not been(party, tower) toward tower "Climb the tower.".
+    Goal been(party, tower).`, { horizon: ['inhabitants'], party: [{ name: 'Ama', raceId: 'human', classId: 'warrior' }] });
+  const kept = (t: Tiny) => {
+    const { r } = LedAgain.of(t.campaign) as unknown as
+      { r: { stops: Map<string, unknown>; done: Map<string, Map<string, unknown>> } };
+    return [[...r.stops], [...r.done].map(([at, by]) => [at, [...by]])];
+  };
   it('is the page an act was chosen from, never one of the fight that came of it', async () => {
     const fought = async (draws: boolean) => {
-      const t = await Tiny.start(`
-        Place hall "the hall" is room indoors. Place yard "the yard" is room outdoors.
-        Passage gate "the gate" is door between hall and yard.
-        Company party "You" of 1 at hall.
-        Person rat "the rat" at yard { Species rat. Level 1. Temperament ambush. Lair yard. }
-        Place tower "the tower" is room indoors. Passage stair "the stair" is door between yard and tower.
-        Objective climb when not been(party, tower) toward tower "Climb the tower.".
-        Goal been(party, tower).`,
-      { horizon: ['inhabitants'], party: [{ name: 'Ama', raceId: 'human', classId: 'warrior' }] });
-      t.follow('climb');
+      const t = (await road('rat')).follow('climb'), led = t.glance.acts.map(a => a.choice);
       let pages = 0;
-      const led = JSON.stringify(t.glance.acts.map(a => a.choice));
       await t.session.command({ key: 'go(t__gate,t__yard)', quiet: true, unsealed: true }, battle => {
         if (draws) { Narrator.shown(t.campaign, ScreenModel.build(t.campaign)); pages++; }
         return Promise.resolve(battle.chosen());
       });
-      const { r } = LedAgain.of(t.campaign) as unknown as
-        { r: { stops: Map<string, unknown>; done: Map<string, Map<string, unknown>> } };
-      return { pages, kept: [led, [...r.stops], [...r.done].map(([at, by]) => [at, [...by]])] };
+      return { pages, kept: [led, ...kept(t)] };
     };
     const alone = await fought(false), drawn = await fought(true);
     expect(drawn.pages).toBeGreaterThan(0);
     expect(drawn.kept).toEqual(alone.kept);
+  });
+  // No led life had drawn one, so no measure could tell what a fight's page did to the page after it: only a blind
+  // player's game did (OR-13444). One a fight, as it first waits for them; none of a fight as good as won.
+  it('has a fight\'s page among those that a led life draws, as the browser draws it', async () => {
+    const drawn: [number, number][] = [], shown = spyOn(Narrator, 'shown');
+    for (const foe of ['rat', 'wolf']) {
+      const t = (await road(foe)).follow('climb'), g = Glanced.of(t.session);
+      shown.mockClear();
+      await g.perform('go(t__gate,t__yard)');
+      // Beside the page where the company comes to stand; and no stop of the aim's is remembered of it.
+      drawn.push([shown.mock.calls.length - 1, (kept(t)[0] as unknown[]).length]);
+    }
+    shown.mockRestore();
+    expect(drawn).toEqual([[0, 0], [1, 0]]);
   });
 });

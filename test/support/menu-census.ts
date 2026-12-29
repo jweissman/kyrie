@@ -198,11 +198,12 @@ export class MenuCensus {
         // And on the first page a counted row turns to the ways it names (OnwardRows), to what can be done about a
         // danger here, or in the pitch dark, where no lens is drawn to hold it, to the rest; a page so turned to turns
         // on by one as well (DangerRows). What there is to do here is asked for from whichever page has room for its
-        // row (GatheredRow), as how long to wait is.
+        // row (GatheredRow), as how long to wait is; and so are the ways, where every row of the first page keeps its
+        // place (Gathering.after).
         const turn = q.rows.at(-2), turns = turn?.id === PlaceQuestion.more ? turn : undefined;
         const turning = q.rows.filter((r, i) => !(r.id === q.back?.id && i === q.rows.length - 1)
           && !(!n && ([DangerRows.id, OnwardRows.id].includes(r.id) || dark && r.id === PlaceQuestion.more))
-          && r.id !== GatheredRow.things
+          && !(GatheredRow.is(r.id) && r.command === `focus:ask:${r.id}`)
           && !(n && r === turns && (own || led))
           && (/^(Back|Something else|More)\b/.test(r.label) || /^focus:page:/.test(r.command ?? '')
             // An act of the world that begins with the word is no way off the page (Leave an offering, at a shrine;
