@@ -56,7 +56,7 @@ export class AimSaid {
   }
   // One set aside, and followed by nothing while it waits (SetAsideWaits): which it is, and then for what.
   static waitsAside(aim: string, why = ''): string {
-    const rest = why.startsWith(this.waits) ? Words.upper(why.slice(this.waits.length)) : why;
+    const rest = why.replace(/^Your aim waits(: \S)?/, (_, what?: string) => what ? what.slice(2).toUpperCase() : 'It waits');
     return `${this.aside}${this.title(aim)}.${rest ? ` ${rest}` : ''}`;
   }
   private static readonly waits = 'Your aim waits: ';
