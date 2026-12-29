@@ -77,7 +77,7 @@ describe('a dear thing taken on account', () => {
     const t = await taken(), h = new HonestPlayer(t.session), been: string[] = [];
     expect([purse(t), owes(t)]).toEqual([12, true]);
     for (let i = 0; i < 12 && owes(t); i++) { expect(await h.step()).toBe(true); been.push(t.where()!.slice(3)); }
-    expect(been.filter((at, i) => at !== been[i - 1])).toEqual(['green', 'mouth', 'grave', 'mouth', 'green', 'shop']);
+    expect(been.filter((at, i) => at !== been[i - 1])).toEqual(['green', 'mouth', 'grave', 'green', 'shop']);
     // The idol fetched two hundred, and fifty of it is paid.
     expect([purse(t), owes(t)]).toEqual([162, false]);
   }, 60000);

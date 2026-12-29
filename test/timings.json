@@ -749,6 +749,8 @@
     "test/kings-players-acts.test.ts": 177526,
     "test/kings-players.test.ts": 161882,
     "test/kite-lull-kinds.test.ts": 34429,
+    "test/hands-asked-together.test.ts": 2616,
+    "test/known-ground.test.ts": 2077,
     "test/known-as-labels.test.ts": 3862,
     "test/known-as.test.ts": 1658,
     "test/kx-lodestar.test.ts": 11136,

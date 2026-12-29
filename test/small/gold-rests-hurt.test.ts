@@ -166,7 +166,7 @@ describe('the gold hurt, what is left of a site past a fight that could fell the
       led.push(t.gold[0]!.label);
       await t.perform(t.gold[0]!.command!);
     }
-    expect(led).toEqual(['To the mouth of the workings, toward a bed', "Out to the barrow's mouth, toward a bed",
+    expect(led).toEqual(["Out to the barrow's mouth, toward a bed",
       'Make camp and sleep']);
     expect(t.gold.map(a => a.label)).toEqual(['Into the old workings']);
   }, 30000);
@@ -287,7 +287,7 @@ describe('a company badly hurt, its aim held off', () => {
     expect(led()).toEqual(['To the stope']);
     Hurt.to(t, most => Math.floor(most / 2) - 1);
     // Gold, for it is the aim's next step now, and told why (OR-13331); the ways further in are among the place's.
-    expect(led()).toEqual(['Out to the stair under the stones, toward a bed']);
+    expect(led()).toEqual(['Out to the yard, toward a bed']);
     expect([t.gold.length, t.glance.need]).toEqual([1, expect.arrayContaining([Outing.hurt])]);
   }, 30000);
 });
@@ -311,7 +311,7 @@ describe('the gold led out of a site for a hurt', () => {
   const low = (most: number) => Math.floor(most / 2) - 1;
   it('leads out of its first room, and says why', async () => {
     const t = Hurt.to(await walked(), low);
-    expect(t.gold.map(a => a.label)).toEqual(['Out to the stair under the stones, toward a bed']);
+    expect(t.gold.map(a => a.label)).toEqual(['Out to the yard, toward a bed']);
     expect(t.glance.need).toContain(Outing.hurt);
   }, 30000);
   it('goes on to the bed from the page outside, saying why, and in again once mended', async () => {

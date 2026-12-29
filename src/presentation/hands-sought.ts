@@ -1,5 +1,6 @@
-import { EntityIndex } from 'kyr-lang';
+import { type Entity, EntityIndex } from 'kyr-lang';
 import { AimAnswer, type Answer, type Said } from './aim-answer';
+import { AimAside } from './aim-aside';
 import type { AimCase } from './aim-case';
 import { AimGrown } from './aim-grown';
 import { AimInstead } from './aim-instead';
@@ -13,6 +14,8 @@ import { HomeTown } from './home-town';
 import { KnownWays } from './known-ways';
 import { Outmatched } from './outmatched';
 import type { PlayerRevision } from './player-revision';
+import { SiteOutsides } from './site-outsides';
+import { SiteRest } from './site-rest';
 import { WayPast } from './way-past';
 
 type Read = Pick<PlayerRevision, 'campaign'>;
@@ -35,6 +38,25 @@ export class HandsSought {
     const told = AimInstead.said(c, dear.said), other = AimMeanwhile.barred(c, told);
     return other !== told ? other : this.about(c, told) ?? AimMeanwhile.homeward(c, told, 'paid work') ?? told;
   }
+  // Outside the site its aim goes on into, gone into already and left past a fight it could fall in or more than it can
+  // take: whoever would come for the coin it has, and is here or in the same town, is asked before it sets out again,
+  // one after another until that is so no longer. One had been taken on, and the next asked only at the same foe:
+  // kite's thief went home from the pillared hall for Sarra Godsell on the market-place, back to its hounds, and home
+  // again for Caradoc, who had been in the taproom the first time (OR-13448).
+  static more(c: AimCase): Answer | undefined {
+    const { campaign, here } = c, { byId } = EntityIndex.of(campaign.module.entities);
+    const hand = Outmatched.hand(campaign), within = SiteOutsides.siteOf(byId, here);
+    if (!hand || !this.athand(byId, here, hand.at)) { return undefined; }
+    for (const site of AimAside.sites(campaign, c.lead.next)) {
+      const left = site !== within ? SiteRest.wanting({ campaign }, here, site) : undefined;
+      if (left) { return AimMeanwhile.hands(c, c.at, { said: AimAside.past(campaign, site, left.over) }); }
+    }
+    return undefined;
+  }
+  private static athand(byId: Map<string, Entity>, here: string, at: string): boolean {
+    const town = CompanyRecall.town(byId, here);
+    return at === here || (!!town && town === CompanyRecall.town(byId, at));
+  }
   // Each step comes to a place not yet seen, and the last of them ends it. Gold wherever the company stood, it led a1's
   // ranger thirty pages round his town past everyone in it, and he earned nothing; with what each place has before it,
   // he had his coin in seventeen.
@@ -48,7 +70,7 @@ export class HandsSought {
     if (!step) { return { ...told, acts: AimMeanwhile.passing(c, told.acts) }; }
     const walk = AimStride.of(screen, c.stand.ways, { step, cands: open, grave: AimAnswer.grave, on }) ?? step;
     const town = CompanyRecall.town(EntityIndex.of(campaign.module.entities).byId, here) ?? here;
-    return { ...told, ...AimGrown.led(told.acts, walk,
+    return { ...told, ...AimGrown.led(AimStride.besides(screen, walk, told.acts), walk,
       `${told.continuance!.said} Look about ${CompanySenses.label(campaign, town)} for paid work.`) };
   }
   // What the page says of it while the aim waits on it from here; nothing where somebody can be had, or nobody known

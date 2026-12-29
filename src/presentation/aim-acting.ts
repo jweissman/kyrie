@@ -25,6 +25,23 @@ export class AimActing {
     const leg = plan && !Passages.leaves(campaign.module, here, [plan.to]) ? plan.legs[0] : undefined;
     return leg?.from === here ? leg.to : undefined;
   }
+  // Where whoever or whatever the step names is, no place itself: whoever sells what opens the aim's way (the means),
+  // where the company knows they keep shop, never seen there yet (OR-8980: Streamvillage's chandler, for Cloudtower's
+  // broken stair, the journey there laid and nothing gold). And someone never met whom the aim's own words place, there
+  // (CompanySenses.toldFrom; OR-10897: the bell taken off its nail, the money held by Finnan, woodwright at Streamhold,
+  // and no way out toward Streamhold gold).
+  private static whereabouts(campaign: CampaignView, screen: Screen, lead: AimLead): string[] {
+    const { byId } = EntityIndex.of(campaign.module.entities), def = Undertakings.followed(campaign);
+    return lead.next.flatMap(id => byId.get(id)?.space ? [] : CompanyRecall.whereabouts(campaign, screen, id)
+      ?? (lead.source === 'means' ? CompanyRecall.shop(campaign, id) : def
+        && CompanySenses.toldFrom(campaign, def, id, screen.place.id)) ?? []);
+  }
+  // The places on the way there from here, where the step names no place.
+  static along(campaign: CampaignView, screen: Screen, lead: AimLead): readonly string[] {
+    const to = new Set(this.whereabouts(campaign, screen, lead));
+    const way = to.size ? Guarded.way(campaign, screen.place.id, to.has.bind(to), { able: true }) : undefined;
+    return way?.legs.map(l => l.to) ?? [];
+  }
   static of(campaign: CampaignView, screen: Screen, lead: AimLead, cands: Candidate[]): Candidate[] {
     if (!lead.next.length) { return []; }
     const byId = EntityIndex.of(campaign.module.entities).byId;
@@ -35,14 +52,7 @@ export class AimActing {
     const about = lead.source === 'here' && def ? Processes.of(campaign, def).words.participants : [];
     // Where what it waits on lies here to be found, the search of here acts on it (the drain's letters).
     const search = AimLeading.lies(campaign, AimLeading.stand(campaign, screen));
-    // Whoever sells what opens the aim's way (the means), where the company knows they keep shop, never seen there yet
-    // (OR-8980: Streamvillage's chandler, for Cloudtower's broken stair, the journey there laid and nothing gold).
-    // And someone never met whom the aim's own words place, there (CompanySenses.toldFrom; OR-10897: the bell taken off
-    // its nail, the money held by Finnan, woodwright at Streamhold, and no way out toward Streamhold gold).
-    const step = new Set([...lead.next, ...about,
-      ...lead.next.flatMap(id => byId.get(id)?.space ? [] : CompanyRecall.whereabouts(campaign, screen, id)
-        ?? (lead.source === 'means' ? CompanyRecall.shop(campaign, id) : def
-          && CompanySenses.toldFrom(campaign, def, id, screen.place.id)) ?? [])]);
+    const step = new Set([...lead.next, ...about, ...this.whereabouts(campaign, screen, lead)]);
     // Where the step is what bars the way, an act whose site is the bar acts on it too (the speaking door's words); one
     // whose site is the room the bar stands in does not (beads put in a casket there and taken out, over and over, for
     // a cage's wheel: OR-11102).

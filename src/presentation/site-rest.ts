@@ -145,10 +145,20 @@ export class SiteRest {
   // a room been to where the company is elsewhere, so that it is the same from the shrine in the town, which no known
   // way joins to it (the first hour's monk had been led to the priest there, and straight back in, unhealed).
   static risked(at: Read, here: string, site: string): boolean {
-    const { campaign } = at, byId = EntityIndex.of(campaign.module.entities).byId;
-    const from = SiteOutsides.siteOf(byId, here) === site ? here
-      : [...VisitedPlaces.of(campaign, campaign.playerActor ?? 'party')].find(id => SiteOutsides.siteOf(byId, id) === site);
+    const from = this.inside(at, here, site);
     return !!from && !!this.left(at, from, site)?.risk;
+  }
+  // The same, or past more than the company can take (over): what it wants more hands for, wherever it stands; none of
+  // a site it has not gone into.
+  static wanting(at: Read, here: string, site: string): { over: boolean } | undefined {
+    const from = this.inside(at, here, site), rest = from && this.left(at, from, site);
+    return rest && (rest.risk || (!rest.way && rest.shunned > 0))
+      ? { over: !rest.risk && !this.felling(at, from, site) } : undefined;
+  }
+  private static inside({ campaign }: Read, here: string, site: string): string | undefined {
+    const { byId } = EntityIndex.of(campaign.module.entities);
+    return SiteOutsides.siteOf(byId, here) === site ? here
+      : [...VisitedPlaces.of(campaign, campaign.playerActor ?? 'party')].find(id => SiteOutsides.siteOf(byId, id) === site);
   }
   // Whether another room of the site comes before one beside this (into): from the foot of a stair the gold had gone by
   // twenty minutes of pipe into a lair, and back past the foot for a hall that had been two rooms off (OR-13052;

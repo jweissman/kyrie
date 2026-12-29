@@ -52,7 +52,7 @@ describe('the gold, gone in past what the aim waits on', () => {
     for (const room of rooms) {
       const t = await inside(room);
       expect(t.glance.need ?? []).toEqual([]);
-      expect(t.glance.continuance?.kind).toBe('step');
+      expect(['step', 'gilded']).toContain(t.glance.continuance!.kind);
     }
   });
 });

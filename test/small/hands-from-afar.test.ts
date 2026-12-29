@@ -51,7 +51,7 @@ const stood = async (...ways: string[]) => {
 };
 describe('more hands wanted before a fight that whoever plays may well fall in', () => {
   it('are led to from where they are wanted', async () => {
-    expect(await stood()).toEqual({ gold: ['Up to the adit mouth'], said: wants });
+    expect(await stood()).toEqual({ gold: ['Out to the old bank'], said: wants });
   });
   it('are led to past what lies on the way to be had', async () => {
     expect(await stood('go(t__way_in,t__mouth)')).toEqual({ gold: ['To the old bank'], said: wants });

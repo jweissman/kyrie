@@ -15,13 +15,16 @@ export class AimStride {
   // The walk that goes furthest along the way to the lead's step, past where this row goes; none where the row is the
   // furthest there is.
   // on: the places it goes by, where the way is not the aim's (to a light, in the dark with none).
-  static of(screen: Screen, ways: AimWays, at: { step: Pick<Candidate, 'exit' | 'choice'>;
-    cands: readonly Candidate[]; grave: readonly string[]; on?: readonly string[] }): Candidate | undefined {
+  // A way down made sure is such a walk too (Descents): past the crypt a company had come home by, the gold had gone
+  // down again a room at a time, "Down to the head of the stair" on the page beside it (OR-13449).
+  static of(screen: Screen, ways: Pick<AimWays, 'been' | 'falls'> & Partial<Pick<AimWays, 'from'>>,
+    at: { step: Pick<Candidate, 'exit' | 'choice'>; cands: readonly Candidate[]; grave: readonly string[];
+      on?: readonly string[] }): Candidate | undefined {
     const around = screen.around ?? [], to = this.to(screen, at.step);
     if (!to || !around.length || !ways.been(to)) { return undefined; }
-    const on = at.on ?? ways.from(screen.place.id), from = on.indexOf(to);
+    const on = at.on ?? ways.from?.(screen.place.id) ?? [], from = on.indexOf(to);
     if (from < 0) { return undefined; }
-    const walks = new Map(around.filter(d => !d.descent && !d.crosses && d.stops?.every(id => ways.been(id)
+    const walks = new Map(around.filter(d => !d.crosses && d.stops?.every(id => ways.been(id)
       && !ways.falls(id))).map(d => [d.id, `travel:${d.id}`]));
     for (const place of on.slice(from + 1).reverse()) {
       const walk = at.cands.find(c => c.choice === walks.get(place) && !c.held && !c.barred
@@ -34,10 +37,19 @@ export class AimStride {
   // it (at Arannis's house the green had been gilded with the walk through it to the fallen stones; one thread,
   // OR-7700).
   static past(screen: Screen, led: Continuance | undefined, ways: readonly string[]): string[] {
-    const walk = led && 'witness' in led ? led.witness : undefined;
-    const first = screen.around?.find(d => walk === `travel:${d.id}`)?.stops?.[0];
-    const by = new Set(screen.exits.filter(e => first && e.destination.id === first && e.id !== walk).map(e => e.id));
+    const by = this.begins(screen, led && 'witness' in led ? led.witness : undefined);
     return [...new Set(ways)].filter(id => !by.has(id));
+  }
+  // Nor is it led plain beside it, whatever else had led it: at the foot of an adit "Up to the adit mouth" had stood
+  // under the walk out by it (OR-13449).
+  static besides<T extends Pick<Candidate, 'exit'>>(screen: Screen, walk: Pick<Candidate, 'choice'>,
+    acts: readonly T[]): T[] {
+    const by = this.begins(screen, walk.choice);
+    return acts.filter(a => !by.has(a.exit ?? ''));
+  }
+  private static begins(screen: Screen, walk?: string): ReadonlySet<string> {
+    const first = screen.around?.find(d => walk === `travel:${d.id}`)?.stops?.[0];
+    return new Set(screen.exits.filter(e => first && e.destination.id === first && e.id !== walk).map(e => e.id));
   }
   // Where a row comes to: a way out's place, a walk's about the town, or the last place of a journey, which is named by
   // the whole it goes to (to Wrayford Bridge, its end under the gatehouse: the aim stopped there, and every street of

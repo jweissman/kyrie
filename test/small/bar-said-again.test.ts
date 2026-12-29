@@ -84,12 +84,11 @@ describe('a bar on the aim\'s way', () => {
     // With what turns it in hand, the water stands there still, and is no bar any more: down to the wheel again.
     const gold: string[] = [];
     await t.perform('take_item(t__bar,t__member_party_1)');
-    for (const step of ['Into Palelake', 'To the pillared hall', 'To the wheel-room', 'Wind the sluice-wheel round']) {
+    for (let n = 0; n < 3; n++) {
       gold.push(...t.gold.map(a => a.label));
-      await t.play(step);
+      await t.perform(t.gold[0]!.for ?? t.gold[0]!.command!);
     }
-    expect(gold).toEqual([expect.stringMatching(/Palelake|stair/), 'To the pillared hall', 'To the wheel-room',
-      expect.stringMatching(/sluice-wheel/)]);
+    expect(gold).toEqual(['Into Palelake', 'To the wheel-room', expect.stringMatching(/sluice-wheel/)]);
     expect(t.gold.map(a => a.label)).toEqual(['To the pillared hall']);
     await t.play('To the pillared hall');
     expect(t.gold.map(a => a.label)).toEqual(['To the spring-head']);
