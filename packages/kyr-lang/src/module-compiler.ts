@@ -293,8 +293,9 @@ export class ModuleCompiler {
   private subject(id: string, anchor: string | undefined, variable: string, when: Predicate) {
     const seen = { bound: new Set<string>(), compared: new Set<string>() };
     BoundVariables.variables(when, seen, true);
-    // At or within a place the condition finds, too (Wapshott's Circus friction 2: `near` a place told nothing).
-    if (!['near', 'at', 'within'].includes(anchor ?? 'at') || !seen.bound.has(variable)) {
+    // At or within a place the condition finds, too (Wapshott's Circus friction 2: `near` a place told nothing), and
+    // beside each way it finds.
+    if (!['near', 'at', 'within', 'beside'].includes(anchor ?? 'at') || !seen.bound.has(variable)) {
       throw new Error(`${id} is ${anchor ?? 'at'} ${variable}, which its condition must bind (Observe ${id} near ${variable} when …)`);
     }
   }

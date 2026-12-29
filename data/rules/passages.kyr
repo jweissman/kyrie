@@ -22,7 +22,7 @@ Module world_passages "Passages, obstacles and the condition of things" {
   // said), and who or what gives it off (`gives(badger, snoring)`); or it is loose in a place and gone at once
   // (exposedTo). How strong it is at a place is worked out as it is asked, and never written: strongAt(badger, snoring,
   // crypt), or strongAt(cellar, sonic, yard) of what is loose in a place: weaker by one for each way, by two where the
-  // way is barred, none past a way of over ten minutes, and nothing where it does not come. What it does where it comes
+  // way is barred, none past a way of over half an hour, and nothing where it does not come. What it does where it comes
   // is an ordinary rule's or line's, which begins by asking who gives it off, and so sleeps where nobody does.
   Relation gives(entity, element). Measure goesFar(element). Measure strongAt(entity, element, place).
   // From which watch it goes beyond where it is given off, one way a watch (none said, it is everywhere it goes at
