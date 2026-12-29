@@ -1,6 +1,6 @@
 Module lotforty "Lot Forty-One" {
   Description "The sale of a dead woman's house, and what is holding it up.".
-  Place country "Pelle" is region within imbar.
+  Place country "the Pelle country" is region within imbar.
   Place pelle "Pelle" is settlement within country.
   Place road "the lane to Larkhall" is room within pelle outdoors.
   Place yard "the yard at Larkhall" is room within pelle outdoors.

@@ -1,5 +1,5 @@
 Module dorothea "The Dorothea" {
-  Place portness "Port Ness" is region.
+  Place portness "the Ness" is region.
   Place ness_town "Port Ness" is settlement within portness.
   Place ness_flats "the Ness flats" is wilderness within portness.
   Place ness_light_site "the Ness Light" is site within portness.
