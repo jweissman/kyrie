@@ -127,13 +127,16 @@ const led: Led[] = [
   // Sweeping Day from the company's first hour in the square, and the ember up the Hearth with the bell to come.
   { adventure: 'smoor', from: 'the road under the crag', to: 'the Master Sweep, who asks how it went', until: ['mossop_same'],
     did: ['jonty_charcoal', 'feed_ember', 'bring_pim', 'give_pot_alive'], reached: ['e_pot'],
-    first: ['ember_in', 'ember_ask', 'ember_pipe', 'ember_fed', 'ember_fuel', 'ember_way', 'ember_roof', 'ember_poles', 'ember_prop',
+    first: ['ember_ask', 'ember_pipe', 'ember_fed', 'ember_fuel', 'ember_way', 'ember_roof', 'ember_poles', 'ember_prop',
       'ember_spade', 'ember_dig', 'ember_seam', 'ember_feed', 'ember_up', 'ember_hall'], last: ['ember_after'] },
   // The three days of the wake: the buyer sat beside her, the kiln sworn to, and four true things said to her.
+  // The Reeve is told what was heard before she is asked what she remembers (29 December: each step says whose room to
+  // go to, so this one is led to and no longer passed over).
   { adventure: 'kettlewarm', from: 'the fell road', to: 'the Reeve, in a dale with a fire of its own',
     until: ['h_after_flown'], did: ['sit_hour', 'h_hearth', 'say_hettie', 'say_wystan', 'say_marjory', 'say_dill'],
-    reached: ['e_rose'], first: ['wake_ask', 'wake_sit', 'wake_hour', 'wake_buyer', 'wake_remember', 'wake_beans',
-      'wake_kiln', 'wake_sworn', 'wake_knight', 'wake_child', 'wake_say'], last: ['wake_dusk', 'wake_answer', 'wake_after'] },
+    reached: ['e_rose'], first: ['wake_ask', 'wake_sit', 'wake_hour', 'wake_buyer', 'wake_reeve',
+      'wake_remember', 'wake_beans', 'wake_kiln', 'wake_sworn', 'wake_knight', 'wake_child', 'wake_say'],
+    last: ['wake_dusk', 'wake_answer', 'wake_after'] },
   { adventure: 'tailrace', from: 'the loch road', to: 'Agnel Thord, who asked to be told', until: ['agnel_told'],
     reached: ['lit_water'], first: ['calf_see', 'calf_ask', 'calf_hay', 'calf_cocks', 'calf_mallet'], last: ['calf_told'],
     offers: ['Take two flasks of Agnel\'s lamp-oil'] },
