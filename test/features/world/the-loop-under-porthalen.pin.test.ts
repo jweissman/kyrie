@@ -105,13 +105,14 @@ class Walk {
       if (way) { this.s = way.said; }
       const row = way?.o;
       if (step !== 'through' && !row) { throw new Error(`No ${step} after ${this.log.slice(-4).join(' / ')}: ${this.said()}`); }
+      const before = this.r.session.campaign.following;
       let said = await AsMeant.ask(this.r, JSON.stringify({ act: row?.id ?? RunnerFight.through }));
       // Pressed on, the fight is handed back at each new danger (PressOn, OR-830), and pressed on again past it.
       for (let i = 0; i < 40 && step === 'through' && !('error' in said) && said.moment === 'fight'; i++) {
         said = await AsMeant.ask(this.r, JSON.stringify({ act: RunnerFight.through }));
       }
       expect([step, 'error' in said ? said.error : '']).toEqual([step, '']);
-      this.s = said as Said;
+      this.s = await TalkWay.gone(this.r, said as Said, row, before);
       // At every turn: something to do, unless the company is dead.
       expect([step, !!this.s.end || rows(this.s).length > 0]).toEqual([step, true]);
       const screen = ScreenModel.build(this.session.campaign);

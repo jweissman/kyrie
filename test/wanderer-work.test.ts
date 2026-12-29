@@ -49,7 +49,7 @@ describe('the wanderer come to the inn', () => {
     expect((s.aims ?? []).filter(a => /_u_\w+_job/.test(a.id))).toEqual([]);
     // And whom to ask is the aim now, by what it is about and where they are; taken up, the gold goes there.
     expect(s.aims?.map(a => a.text)).toEqual([expect.stringMatching(/^Ask \S+ about .+, at .+: it is on the notice/)]);
-    s = await r.ask(JSON.stringify({ act: `follow:${s.aims![0]!.id}` })) as Said;
+    s = await r.ask(JSON.stringify({ follow: s.aims![0]!.id })) as Said;
     expect(Narrator.leaf(c, ScreenModel.build(c)).glance!.acts.filter(a => a.continues).length).toBe(1);
     expect(notes()).toMatch(/A notice on the post by the well.* Ask [^.']+ at /);
   }, 120000);

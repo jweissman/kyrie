@@ -64,7 +64,8 @@ describe('an aim taken up while somebody is talking', () => {
       expect(rows()).toContain('follow:t__go_keep');
     });
   it('is offered at once where it is about here', async () => {
-    const { rows } = await told('Objective see when told(party) and not gone(party) toward store "Look into the corn-store.".');
-    expect(rows()[0]).toBe('follow:t__see');
+    const { t } = await told('Objective see when told(party) and not gone(party) toward store "Look into the corn-store.".');
+    // By the way that is its step (HeldWay).
+    expect(t.glance.acts[0]).toMatchObject({ aim: 't__see', choice: 'exit:t__green', takes: true });
   });
 });
