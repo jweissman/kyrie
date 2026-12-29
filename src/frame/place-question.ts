@@ -6,6 +6,7 @@ import { Sentences } from '../presentation/sentences';
 import { Typography } from '../presentation/typography';
 import type { MenuNode } from './menu-tree';
 import type { Depth } from './row-depth';
+import { BoxRow } from './box-row';
 import { FourSeats } from './four-seats';
 import { PlaceMarks } from './place-marks';
 import { PlaceRest } from './place-rest';
@@ -96,7 +97,8 @@ export class PlaceQuestion {
   // What asks by this id: which way (WaysRow), for how long (TimeRow), or what to do to a thing (ThingAsked).
   private static opener(frame: Asked, menu: MenuNode, id: string): Choice | undefined {
     return id === WaysRow.id ? WaysRow.opener(FourSeats.of(new RestingPage(frame, menu)).gathered)
-      : id === TimeRow.id ? TimeRow.opener(menu, new Set(frame.leaf.glance?.spent ?? [])) : ThingAsked.opener(menu, id);
+      : id === TimeRow.id ? TimeRow.opener(menu, new Set(frame.leaf.glance?.spent ?? []))
+        : BoxRow.opener(frame, menu, id) ?? ThingAsked.opener(menu, id);
   }
   // owed: what the one who last spoke has yet to say, asked for by the row after the four (SpeechOwed).
   // An opener's focus asked in place of the four (OR-1301): the speaking door's riddle said (says), its words and tries
@@ -120,7 +122,7 @@ export class PlaceQuestion {
     // where a page follows, and Back to the four (focus:place) or the page before, fourth. The turn is a row of the
     // page, never a control beside it.
     const asked = this.pager(menu, { pages: this.leaves(rows).map(r => ({ rows: r, label: '' })), page, promoted: 0,
-      out: 'focus:place' });
+      out: BoxRow.within(id) ? `focus:ask:${BoxRow.within(id)!}` : 'focus:place' });
     const turn = asked.controls.find(c => c.id === this.more), acts = asked.rows.filter(r => r !== asked.back);
     const counted = turn ? { ...asked, controls: asked.controls.filter(c => c !== turn),
       rows: [...acts, { ...turn, label: this.further }, ...asked.back ? [asked.back] : []] } : asked;

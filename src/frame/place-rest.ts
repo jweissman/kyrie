@@ -7,6 +7,7 @@ import type { Leaf } from '../presentation/fold';
 import type { LensAct, Lensed } from '../presentation/glance-types';
 import { ItemUses } from '../presentation/item-uses';
 import { Spent } from '../presentation/spent';
+import { BoxRow } from './box-row';
 import { DangerRows } from './danger-rows';
 import type { Seats } from './four-seats';
 import type { MenuNode } from './menu-tree';
@@ -33,8 +34,9 @@ export class PlaceRest {
     const led = new Set([...page.led.map(r => r[0]!), ...four].flatMap(c => [c.id, c.command ?? '']));
     const own = [this.yourself, ...this.top(menu), ...this.lensed(frame, menu), ...this.used(frame, menu)]
       .filter(c => !ItemUses.unlit(c.command, frame.screen));
-    const at = { led, spent, own };
-    return own.filter(c => !this.had(c, at) && !far.has(c.command ?? c.id) && !this.idle(frame, menu, c, led))
+    const at = { led, spent, own }, stowed = BoxRow.stowed(frame, menu);
+    return own.filter(c => !this.had(c, at) && !stowed.has(c.id) && !far.has(c.command ?? c.id)
+      && !this.idle(frame, menu, c, led))
       .flatMap(c => ThingAsked.rows(frame, menu, c)).filter(c => !this.had(c, at));
   }
   // The question's pages: the four, those its counted rows turn to, the rest by kind; then the company's own, which are
