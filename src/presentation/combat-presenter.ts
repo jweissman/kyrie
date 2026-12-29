@@ -19,11 +19,12 @@ export class CombatPresenter {
   // ("Hild gains inspired for 3h": the cold playtest, CO-10).
   // out: of a light, put out before it burnt down.
   // held: what is said where a save held it off ("{target}'s armour is cut, but holds."), where the voice has it.
-  static told(id: string, when: 'begins' | 'ends' | 'held' | 'out'): string | undefined {
+  // wanes: of a light, in its last minutes (LightWaning).
+  static told(id: string, when: 'begins' | 'ends' | 'held' | 'out' | 'wanes'): string | undefined {
     const resolved = Conditions.resolve(id);
     const voice = PresentationResources.voice<{ conditions: Record<string, Record<string, string>> }>('conditions')
       ?.conditions ?? {};
-    const own = when === 'held' || when === 'out' ? undefined : Conditions.exact(resolved)?.[when];
+    const own = when === 'held' || when === 'out' || when === 'wanes' ? undefined : Conditions.exact(resolved)?.[when];
     return own ?? voice[resolved]?.[when] ?? voice[id]?.[when];
   }
   // Someone in a line, by name, or the mark that is said "you" (SecondPerson) where they are the one who plays.

@@ -526,6 +526,6 @@ export class AimAside {
   }
   // To the nearest ten minutes, as a walk is reckoned by those who take it.
   private static time(minutes: number): string {
-    return minutes < 10 ? 'a few minutes' : FictionalTime.spoken(Math.round(minutes / FictionalTime.minutesPerTick));
+    return FictionalTime.about(minutes);
   }
 }

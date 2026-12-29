@@ -8,7 +8,7 @@ import { Sentences } from './sentences';
 import type { CampaignView } from '../campaign-view'; import { ToldWitness, type CampaignEvent } from '../record';
 import { PlayerView, type PlayerSnapshot } from './player-view';
 import { CombatPresenter } from './combat-presenter';
-import { Fought } from './fought';
+import { Fought } from './fought'; import { LightWaning } from './light-waning'; import { Presence } from './presence';
 import { Outmatched } from './outmatched';
 import { Stories } from './stories';
 import { FictionalTime } from '../time';
@@ -368,9 +368,11 @@ export class ActionFeedbackView {
       .filter(p => paying.has(p.id.split('@')[0]!)).map(p => p.id);
     return paid.length ? { paid } : {};
   }
-  private static ran(event: CampaignEvent, names: Parameters<typeof CombatPresenter.format>[1]): Pick<ActionFeedback,
-    'lapsed' | 'way'> {
-    return { ...this.lapsed(event, names), ...event.way?.length ? { way: [...event.way] } : {} };
+  // waning: a light in its last minutes, told as one run out is.
+  private static ran(event: CampaignEvent, names: Parameters<typeof CombatPresenter.format>[1], waning: string[]):
+    Pick<ActionFeedback, 'lapsed' | 'way'> {
+    const lapsed = [...this.lapsed(event, names).lapsed ?? [], ...waning];
+    return { ...lapsed.length ? { lapsed } : {}, ...event.way?.length ? { way: [...event.way] } : {} };
   }
   // What lasting conditions ran out (a light, a ward): by the event, and the condition's lifetime; and what the company
   // lost once its fight was over (ToldWitness.after), which the fight's own page, closed at its end, does not tell.
@@ -429,11 +431,11 @@ export class ActionFeedbackView {
   // after: what is perceived now, as the one who asks has it read (a journey's leg, PlayerView.glimpse).
   static read(campaign: CampaignView, event: CampaignEvent, before: PlayerSnapshot,
     after = PlayerView.observe(campaign)): ActionFeedback {
-    const action = campaign.operator(event.action);
+    const action = campaign.operator(event.action), split = event.prelude?.fought;
     // A command of the session that is no act of the world (an aim chosen to follow): said as it was.
     if (!action) { return this.session(event, after, before); }
-    const names = this.named(campaign, event);
-    const combat = this.fights(event, before, names), split = event.prelude?.fought;
+    const names = this.named(campaign, event), combat = this.fights(event, before, names);
+    const waning = LightWaning.told(before, after, !!after.location && Presence.unlit(campaign, after.location.id));
     const learned = after.knowledge.filter(k => !before.knowledge.some(b => b.id === k.id));
     // What taught the company something is what it saw, though once it knows, the place no longer shows it so.
     const taught = ActionFeedbackView.taught(campaign, event)
@@ -473,9 +475,9 @@ export class ActionFeedbackView {
     return { resources, attempt: this.attempt(campaign, event, before),
       result: FictionalTime.prose(warned ? `${result} ${warned}`.trim() : result), ...fallback && !warned ? { fallback } : {},
       time: this.time(before, { elapsed: event.elapsed, minutes: after.minutes }),
-      immediate: [...combat, ...PlayerView.chronicle(campaign).filter(e => e.kind === 'npc'
+      immediate: [...combat, ...waning.map(text => ({ text })), ...PlayerView.chronicle(campaign).filter(e => e.kind === 'npc'
         && e.at > before.elapsed && e.at <= event.elapsed).map(e => ({ text: `You witness: ${e.text}`, witnessed: e.text }))],
-      ...this.ran(event, names), discoveries: learned.map(k => shown.get(k.id) ?? k.text),
+      ...this.ran(event, names, waning), discoveries: learned.map(k => shown.get(k.id) ?? k.text),
       ...facts !== undefined ? { fromFacts: { ids: unsaid.map(k => k.id), warning: warned } } : {},
       learned: learned.map(k => k.id), ...this.leads(campaign, learned, new Set(before.knowledge.map(k => k.id))),
       ...!response && battleResult ? { ended: true, ...FightFates.downed(event.combat, before, after),

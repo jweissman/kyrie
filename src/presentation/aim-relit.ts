@@ -43,7 +43,7 @@ export class AimRelit {
     const to = way?.destination.id ?? this.to(gold);
     if (to) { return Presence.unlit(campaign, to); }
     const time = PlayerFrame.of(campaign).row(gold.command ?? '')?.choice.time ?? 0;
-    return time * FictionalTime.minutesPerTick > screen.expedition.flame!.left!;
+    return time * FictionalTime.minutesPerTick >= screen.expedition.flame!.left!;
   }
   private static to(gold: Promoted): string | undefined { return /^(?:exit|travel):(.+)$/.exec(gold.choice)?.[1]; }
 }

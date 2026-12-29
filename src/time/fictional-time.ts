@@ -89,6 +89,10 @@ export class FictionalTime {
     const hours = h === 1 ? 'an hour' : `${h} hours`;
     return !h ? `${m} minutes` : m ? `${hours} and ${m} minutes` : hours;
   }
+  // So many minutes as anyone would judge them: to the nearest ten, and under ten "a few minutes".
+  static about(minutes: number): string {
+    return minutes < this.minutesPerTick ? 'a few minutes' : this.spoken(Math.round(minutes / this.minutesPerTick));
+  }
   // Time of day for prose: "11:20 a.m.", or "11:20 a.m. on day 2" after the first day.
   static clock(tick: number): string {
     const [day, time] = this.at(tick).split(', ');
