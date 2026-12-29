@@ -1,5 +1,5 @@
 {
- "version": "0.26.6",
+ "version": "0.26.7",
  "world": {
   "ActFinds": "class { static bound, static found, static of, static said, static unclear, static written }",
   "AimWords": "class { static doing, static meant, static title, static verbs }",
@@ -44,6 +44,7 @@
   "RiddleNames": "class { static of }",
   "Signature": "interface { exclusive, most?, name, private?, roles?, types }",
   "SlotReads": "type Map<Map<string, unknown>, [ Map<string, unknown>, KeptRuns ]>",
+  "Spreading": "class { static at, static looked, static measure, static near, static reads }",
   "Stamps": "class { agree, displaced, fork, of, stamp, static few, static key, static mark, static of, static second, write, written }",
   "Unclear": "interface { answers, variable }",
   "Value": "type NumberValue | Call | Arithmetic | Count",

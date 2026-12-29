@@ -69,6 +69,7 @@ export { SemanticInputs, type SemanticInput } from './semantic-input';
 export { Stagings, type StagingSpec } from './stagings';
 export { Situations, type IncidentSpec, type SituationSpec } from './situations';
 export { Spatial } from './spatial';
+export { Spreading } from './spreading';
 export { StatementParser } from './statement-parser';
 export { Superseded } from './superseded';
 export { WayLaws, type LawSpec } from './way-laws';

@@ -10,14 +10,14 @@ the engine works out and nobody writes.
 
 | Said by | What | Example |
 |---|---|---|
-| the author | how far an element goes, in ways | `Entity smoke: element "smoke". Initially Set goes(smoke) to 3.` |
+| the author | how far an element goes, in ways | `Entity smoke: element "smoke". Initially Set goesFar(smoke) to 3.` |
 | the author | who or what gives it off | `Initially Assert gives(badger, snoring).` |
 | an act, a spell | that it is let loose in a place, and gone at once | `exposedTo(crypt, sonic)`, as today |
 | the engine | how strong it is at a place | `strongAt(badger, snoring, crypt)`: 0 where it does not come |
 
-`strongAt` is what `fortune` and `within` are already: read, never kept. It starts at `goes` where the giver stands and
+`strongAt` is what `fortune` and `within` are already: read, never kept. It starts at `goesFar` where the giver stands and
 is one weaker for each way it goes by, two for a way that is shut (`barred`), and nothing past a way that takes more
-than ten minutes. What it *does* where it comes is an ordinary rule or line that reads it.
+than ten minutes. It goes up a drop as well as down it: what is under a hole is heard at its edge. What it *does* where it comes is an ordinary rule or line that reads it.
 
 - **Local.** Only the givers a rule or a line asks of are worked out, outward from where they are, and no further than
   the element goes: three ways at the most. Nothing is worked out for a world in which nothing is loose, since a rule

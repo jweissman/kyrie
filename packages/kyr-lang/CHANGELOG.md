@@ -3,6 +3,7 @@
 One line for each version of the package's public surface (exports.json, held by test/public-exports), newest first. A
 minor version took something away or changed it; a patch only added.
 
+- 0.26.7: `strongAt(giver, element, place)` is a measure worked out as it is read (`Spreading`): how strong what somebody gives off (`gives`), or what is loose in a place (`exposedTo`), is at another place, weaker by each way and twice so by a shut one.
 - 0.26.6: a script's cast may say the pronoun of somebody who has no page of their own (`cast: brazier (the Brazier, she)`), who had been "they" in every line; a Rule told before it says when it holds, and a measure asked of somebody where it is nobody's, are each refused with how it is written; a script's line may be opened by the hero's own word (`[high verve]`, `[low cunning]`).
 - 0.26.5: `LineIndex` looks up a list of a module's lines (its rules, observations or acts) by id, by the fact they teach, by their place and by the outcome an act comes to, the list read once; a question put to the player is read of a module's rules once (`PutQuestions.by`, which may be given none).
 - 0.26.4: `AimWords` says an aim in its own words, wherever an aim is named: its first clause (`title`), whether a sentence bids something done (`doing`), and what whoever follows it means to do (`meant`).
