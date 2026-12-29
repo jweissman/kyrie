@@ -1812,20 +1812,39 @@ Feature: Incremental computation
     When: M22-gamma, Instruments
 
   @OR-13446 @P2 @defect
-  Scenario: The first page of a fight waits for no fight but its own
-    Wanted: As a fight begins, its first page works out what the place it is in leads to, none of which it draws: whether
-      the rooms an aim waits in can be won (HeldLead, AimAside, Guarded, DangerSense), each played out by the dice. Three
-      such pages of bakoru's thief waited 2.9, 1.3 and 4.5 s on this machine (the howe's forecourt, the water-stair, the
-      sluice-niche), 97 in 100 of the last spent in those fights; read again they take none. Wanted: a page
-      drawn while a fight waits for its turn (Campaign.fighting) has no leads of the place worked out for it | the led
-      lives' fight pages timed for OR-13444, 29 December
+  Scenario: The glance of a page drawn in a fight plays no other fight out
+    Wanted: As a fight begins, the glance of its first page works out what the place it is in leads to, none of which that
+      page draws: whether the rooms an aim waits in can be won (HeldLead, AimAside, Guarded, DangerSense), each played
+      out by the dice. Three such pages of bakoru's thief waited 2.9, 1.3 and 4.5 s on this machine (the howe's
+      forecourt, the water-stair, the sluice-niche). Wanted: while a fight waits for its turn (Campaign.fighting), the
+      glance works no lead of the place out | the led lives' fight pages timed, 29 December
     Status: closed (29 Dec, fightfirst-1229): a page drawn while a fight waits for its turn has the telling, the
       toasts and the instruments alone (Glance.led): no glance, no aim pulled next, no way out. Nothing that draws a fight
-      read them. In a delving of three rooms and two aims the page of a fight begun had played 144 fights out before it
-      was sent, and plays none; the spec, of two rooms and one aim, counts twelve without the mend. Once the fight is
-      over its page is the place's again, its leads worked out for the company as the fight left it, as before. Bakoru's
-      three pages are not timed again
+      read them. The spec, of two rooms and one aim, counts twelve fights played without the mend and none with it.
+      Proven of the glance alone: a first page may still play fights out elsewhere, and the page after a fight works its
+      place's leads out as before, so a wait the glance had spent is met there where nothing had been kept of it. What is
+      left, with bakoru's pages timed old against new, is OR-13453
     Spec: test/small/fight-page-alone.test.ts
     In: a fight's page
     Test: plays out no fight of another room, and leads on from its place once it is over
+    When: M22-beta, Instruments
+
+  @OR-13453 @P2 @defect
+  Scenario: A page plays few fights out to say whether the rooms about it can be won
+    Wanted: Whether a room can be won is reckoned by playing its fight out with the dice (DangerSense), and a page may
+      wait for hundreds of them. Bakoru's thief led for 120 presses, before OR-13446 and with it, once each, side by side on
+      a busy machine; the fight's first page, then the page after it, with the fights each played out:
+      the forecourt, first 6.3 s of 204 and now 5.8 s of 192, after 0.5 s of none and now 0.6 s of 12;
+      the water-stair, first 4.0 s of 138 and now 0.1 s of none, after 0.4 s of none and now 3.7 s of 114;
+      the sluice-niche, first 12.3 s of 330 and now 0.1 s of none, after 0.4 s of none, both;
+      the wheel-room, first 0.4 s of 30 and now 0.1 s of none, after 0.6 s and 0.5 s of 84, both.
+      Of 110 acts with no fight taken turn by turn, 12 had a page of over a second: into the halls at Whitewatch
+      6.9 s of 210; a flame changed at the water-stair 5.1 s of 156; a hand hired at the ford 3.4 s of 198; the wheel
+      wound 3.3 s of 78; the lintel read 3.2 s of 108; a wait 2.7 s of 180. The whole life played 1,770 on the pages
+      after its acts, 192 on fights' first pages. Who asked for those 1,770: what is left of a site (SiteRest) 816, the way in
+      to a site's rooms (SiteOutsides) 288, what an aim waits behind (AimAside) about 280, the ways a wait leads by
+      (WaysLed) 180, a row's own forecast 138. Wanted: a verdict is kept by what it turns on, the company as it would
+      fight and that room's foes, asked only of rooms the page draws or leads by, and played no further than it is
+      plain; the verdicts a page draws stay as they are | bakoru:thief led, 29 December
+    Status: open (29 Dec)
     When: M22-beta, Instruments

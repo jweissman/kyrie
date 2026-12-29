@@ -535,8 +535,9 @@ unchanged: would a player willingly make a fifth expedition?
 - **One of the company who means to go says so first,** an hour before, and a journey stops for what they ask; the town
   speaks of them afterwards as having been with you (OR-13341 to OR-13345).
 - **Every way out of a place stands behind one row,** More ways…, but those the page leads with (OR-13415).
-- **A fight's first page waits for that fight alone.** It had waited, up to four and a half seconds in one life, while the
-  game worked out whether the rooms an aim waits in could be won, which that page does not show (OR-13446).
+- **Some fights begin at once that had kept you waiting:** the first page of the fight at the sluice-niche took twelve
+  seconds in one life and now takes a tenth of one, for it no longer works out what the place leads to, which it does
+  not show. Some pages still wait: another fight's first page, and the page after some (OR-13446, OR-13453).
 - **A trade is gone back from by the ×,** as a talk is left; Back is a row only where nothing else can be pressed (OR-13456).
 
 ## Next to land
