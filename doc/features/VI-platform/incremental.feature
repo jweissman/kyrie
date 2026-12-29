@@ -1776,6 +1776,22 @@ Feature: Incremental computation
     Status: open (28 Dec)
     When: M22-beta, Instruments
 
+  @OR-13416 @P3 @requirement
+  Scenario: The followed aim's leading is kept from one turn to the next where nothing it turns on has changed
+    Wanted: The way an aim leads next is kept for one state of the world alone, so the aim followed is led afresh after
+      every act. Of 218 leadings in 60 presses of talirawe's warrior, 126 came out as they last did from that place, and
+      123 of 165 in 60 of the s0 cleric's; kept by the reads they note, 3 and 12 would have held, none of them wrong,
+      for a leading notes 'everything' wherever it reads the company's readout. What it turns on besides the
+      world's rows, and why nothing notes it: the log (campaign.history, by the places visited and what the company
+      recalls), which no reading records; what is on offer (campaign.offered, in the givers passed and an aim's means),
+      which records nothing; and the company's strength and who is about (campaign.readout, in the giver's bands, the
+      sense of danger, the stranded and the carriers), recorded only as everything there is. Wanted: each of the three
+      read by its parts and noted, and then the leading kept by its reads; every leading kept held to the one worked
+      out afresh, over whole lives, and the leadings and the trial fights of a round counted before and after | the
+      leadings counted for OR-12624, 28 December
+    Status: open (28 Dec)
+    When: M22-beta, Instruments
+
   @OR-12941 @P3 @requirement
   Scenario: Two installations with one name between them are joined without reading either again
     Wanted: Where an installation declares a name its host has, ModuleBundle writes its source over with the name set apart
