@@ -201,15 +201,18 @@ export class GlanceLines {
   }
   // The place's lead line: in the dark, the dark, unless something here is heard or felt, which is told alone (the
   // undercroft's first frame had said "It is pitch dark. Without a light…" over the one sentence heard there, three
-  // sentences where the dark is one: OR-2310); else its own lasting line before its passing life, the first written.
+  // sentences where the dark is one: OR-2310), a sound with the life here (lively) and what is felt as the place itself
+  // (a barrow's dark rooms had been come into, in the terminal, with no word of them: OR-13487); else its own lasting
+  // line before its passing life, the first written.
   // Come back to, a line never seen here before (the night's, an authored "again") is told whole, and is no change; one
   // seen before is recalled by its first sentence.
   private static sight(screen: Screen, own: Line[], at: { defs: Map<string, Observation>; recall: CompanyRecall;
     back: boolean; opened?: boolean }): Glance['sight'] {
-    const sensed = own.some(l => this.sensed(at.defs, l.id));
-    const dark = screen.dark && !sensed ? screen.observed.find(o => o.id === PlayerView.darkness.id) : undefined;
-    if (screen.dark && !dark) { return undefined; }
-    const line = dark ?? own.find(l => (this.def(at.defs, l.id)?.aspect ?? 'fixture') === 'fixture')
+    const sensed = own.filter(l => this.sensed(at.defs, l.id));
+    const dark = screen.dark && !sensed.length ? screen.observed.find(o => o.id === PlayerView.darkness.id) : undefined;
+    const felt = screen.dark ? sensed.find(l => this.def(at.defs, l.id)?.aspect === 'felt') : undefined;
+    if (screen.dark && !dark && !felt) { return undefined; }
+    const line = dark ?? felt ?? own.find(l => (this.def(at.defs, l.id)?.aspect ?? 'fixture') === 'fixture')
       ?? own.find(l => this.def(at.defs, l.id)?.aspect === 'ambience') ?? (at.opened ? undefined
         : this.only(screen, own, at.defs));
     if (!line) { return undefined; }

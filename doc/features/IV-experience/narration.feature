@@ -1299,3 +1299,18 @@ Feature: Narration
     Spec: test/small/greeted-by-sight.test.ts
     In: what a shrine's keeper says to a stranger
     Test: says nothing of its roof
+
+  @OR-13487 @P1 @defect
+  Scenario: The crypt under a village's church is told in the dark by what is felt in each of its rooms
+    Wanted: The repetition census tells a line again 24 times in a hundred turns, where 23 are kept: "It is pitch dark.
+      Without a light you can see nothing." is ten of them in one life, for the crypt, its bone-house and its vault
+      alike, where a barrow's rooms each have a word for their dark. And that word was told in no terminal as the room
+      was come into: the glance, which it draws, led with nothing there | the repetition census, On demand 52529793912
+    Spec: test/village-crypt.test.ts
+    In: the crypt under the village's church
+    Test: is told as dark once, with no light, and after that each of its rooms by what is felt there
+    Status: closed (29 Dec, crypt-felt-1): a felt line for each room (village.kyrt), led with in the dark
+      (GlanceLines.sight), and the bone-house put straight has a second sentence that stands alone. Lines
+      told again in the census's 452 turns: 109, then 105 (23 in a hundred), the dark rooms now told among them;
+      test/repetition-census holds the count
+    When: M22-beta, Game

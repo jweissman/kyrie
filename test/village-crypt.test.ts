@@ -2,6 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { Glance } from '../src/presentation/glance';
 import { HeldActs } from '../src/presentation/held-acts';
 import { KnownWays } from '../src/presentation/known-ways';
+import { Presence } from '../src/presentation/presence';
 import { Village } from '../src/world/village';
 import { WorldAssembler } from '../src/world/world-assembler';
 import { LoopCensus } from '../scripts/census/loop';
@@ -111,6 +112,19 @@ describe('the crypt under the village\'s church', () => {
     expect(t.journey.holds('knows', 'party', 't__v_crypt_quiet')).toBe(true);
     await t.perform(down); await t.perform(bones);
     expect(seen()).toEqual(['t__v_crypt_bones_straight']);
+  });
+  // Every room of it had been told in the same words with no light, ten times in one life of s0's wanderer (OR-13487).
+  it('is told as dark once, with no light, and after that each of its rooms by what is felt there', async () => {
+    const t = await TinyCrypt.start({ foe: 'rat' }, ['warrior'], TinyCrypt.errand);
+    await t.play('To the green'); await t.perform('go(t__v_shrine_door,t__v_shrine)');
+    const come = async (way: string, room: string) => {
+      await t.perform(`go(t__v_crypt_${way},t__v_crypt${room})`);
+      expect(t.leaf.situation).toEqual([t.glance.sight!.text]);
+      return t.leaf.situation;
+    };
+    const told = [...await come('stair', ''), ...await come('arch', '_bones'), ...await come('arch', '')];
+    expect(told).toEqual([Presence.darkness.text, 'Your hand meets bone, row on row, as high as you can reach.',
+      'Cold pillars come under your hand, one and then another.']);
   });
   it('is not gone down into alone past somebody at hand who would come', async () => {
     const t = await TinyCrypt.start({ foe: 'rat' }, ['mage'], `${TinyCrypt.errand} ${TinyCrypt.hob}`);
