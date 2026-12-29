@@ -1,6 +1,9 @@
+import { Images } from '../src/rules/images';
+import { Expressions } from '../src/rules/expressions';
 import { SpellModes } from '../src/rules/spell-modes';
 import { describe, expect, it } from 'bun:test';
 import { Battle, type Fighter } from '../src/arena';
+import { Canon } from '../src/canon/canon';
 import { Content } from '../src/content';
 import { Effects } from '../src/effects';
 import { ItemCatalog } from '../src/item-catalog';
@@ -383,5 +386,75 @@ describe('magic of sound, force and flame', () => {
     expect(victim.statuses.map(s => s.id)).toEqual(['distracted', 'entangled']);
     expect(mage.statuses.map(s => s.id)).toEqual(['thrown_voice', 'veiled_face']);
     expect(friend.statuses.map(s => s.id)).toEqual(['veiled_face']);
+  });
+});
+
+describe('concentration and disbelief', () => {
+  it('holds the wall in place without paying again and starts its tail on release', () => {
+    const b = fight('wall_of_fire', [foe()]);
+    const left = () => b.state.areas?.[0]?.remaining;
+    advance(b);
+    expect(left()).toBe(17);
+    b.step(b.legalCommands().find(c => c.ability === 'maintain_concentration')!);
+    advance(b);
+    expect(left()).toBe(17);
+    expect(b.state.combatants.find(f => f.id === 'mage')!.slots![3]).toBe(1);
+    advance(b);
+    expect(left()).toBe(16);
+    expect(hits(b)).toHaveLength(4);
+  });
+  it('remembers each witness separately and resets disbelief on a fresh casting', () => {
+    for (const id of ['minor_image', 'image', 'persistent_image', 'permanent_image', 'project_image']) {
+      const mage = adept([id]), first = foe('first', 90), second = foe('second', 90);
+      const { cast, context } = trial(mage, [first, second]);
+      const strike = (actor: Fighter) => Images.intercepted(actor, mage,
+        { ...context, actor, expressions: new Expressions('witness') }, true);
+      cast(id);
+      const dc = 16 + lookup(id).spell!.level;
+      mage.intelligence = 12;
+      expect(strike(first)).toBeFalse();
+      expect(Images.share(first, mage)).toBe(1);
+      expect(Images.share(second, mage)).toBeLessThan(1);
+      strike(first);
+      strike(second);
+      cast(id);
+      expect(Images.share(first, mage)).toBeLessThan(1);
+      strike(first);
+      const saves = context.events.flatMap(e => e.type === 'save' ? [[e.target, e.difficulty]] : []);
+      expect(saves, id).toEqual([['first', dc], ['second', dc], ['first', dc - 5]]);
+    }
+  });
+});
+
+describe('auditing field spells and delayed saves', () => {
+  it('rejects a changed delivery or lifetime even with a valid identity proof', () => {
+    const eye = structuredClone(Canon.abilities.arcane_eye!);
+    const audit = () => SpellFidelity.row('arcane_eye', 'arcane-eye', eye);
+    expect(audit().target).toMatchObject({ ours: 'one', verdict: 'exact' });
+    expect(audit().duration).toMatchObject({ ours: '10/50/100/200 rounds', verdict: 'exact' });
+    eye.spell!.field!.delivery = 'auraVision';
+    eye.spell!.field!.duration = { roundsPerLevel: 100 };
+    expect(audit().target.verdict).toBe('differs');
+    expect(audit().duration.verdict).toBe('differs');
+    expect(SpellFidelity.row('dimensional_lock', 'dimensional-lock').target)
+      .toMatchObject({ ours: 'site', theirs: 'burst', verdict: 'differs' });
+    const door = structuredClone(Canon.abilities.phase_door!);
+    door.spell!.field!.duration = { levelsPerUse: 3 };
+    expect(SpellFidelity.row('phase_door', 'phase-door', door).duration.verdict).toBe('differs');
+  });
+  it('requires the actual figment, save and concentration for Major Image', () => {
+    const illusion = structuredClone(Canon.abilities.image!);
+    const audit = () => SpellFidelity.row('image', 'major-image', illusion);
+    expect(audit().grades.resolution).toBe('pass');
+    delete illusion.spell!.concentrate;
+    expect(audit().duration.verdict).toBe('differs');
+    const effect = illusion.effects![0]!;
+    if (effect.kind !== 'apply') { throw new Error('Missing figment'); }
+    effect.status = 'prone';
+    expect(audit().save.verdict).toBe('differs');
+    expect(audit().dc.verdict).toBe('differs');
+    effect.status = 'major_figment';
+    delete illusion.spell!.disbelief;
+    expect(audit().save.verdict).toBe('differs');
   });
 });

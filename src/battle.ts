@@ -61,7 +61,7 @@ export class Battle {
     this.abilities = this.muster?.abilities ?? Muster.armed(scenario.abilities, this.fighters);
     this.kit = new BattleAbilities(this.abilities);
     if (scenario.activeTime) { this.active = CompanyTactics.timed(this.kit); }
-    this.options = new FightOptions(this.kit);
+    this.options = new FightOptions(this.kit, this.areas);
     try { if (!this.muster) { BattleRoll.validate(this.fighters, this.abilities); } }
     catch (error) { this.lease?.release(); throw error; }
     this.lease ??= FightLease.arena(this.fighters);

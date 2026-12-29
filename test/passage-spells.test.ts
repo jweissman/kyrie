@@ -26,6 +26,10 @@ it('holds a door, releases it and lets the company pass its own arcane lock', as
   await prepare(t, 'hold_portal');
   await press(t, 'seal_way(');
   expect(offered(t, 'go(')).toBeUndefined();
+  const deadline = t.world.number(ModuleWriter.call('barrierUntil', 't__door'));
+  expect(deadline - 10 * t.world.number(ModuleWriter.call('watch', 'clock'))).toBe(18);
+  await t.perform('wait');
+  expect(offered(t, 'go(')).toBeUndefined();
   await press(t, 'dismiss_barrier(');
   await prepare(t, 'arcane_lock');
   await press(t, 'seal_way(t__member_party_1,arcane_lock,');
@@ -80,6 +84,16 @@ it('spends a phase door crossing in the wizard and Travel books', async () => {
     await press(t, 'open_phase(');
     expect(offered(t, 'go(')).toBeUndefined();
     await press(t, 'use_phase(');
-    expect(t.world.number(ModuleWriter.call('phasePower', 'party', 't__door'))).toBe(15);
+    const power = ModuleWriter.call('phasePower', 'party', 't__door');
+    expect(t.world.number(power)).toBe(7);
+    if (!divine) {
+      const saved = Campaign.restore(JSON.parse(JSON.stringify(t.campaign.save()))).world;
+      expect(saved.number(power)).toBe(7);
+      t.campaign.commitWorld(saved.apply([{ kind: 'set', call: power, value: ModuleWriter.number(1) }]));
+      await press(t, 'use_phase(');
+      expect(offered(t, 'use_phase(')).toBeUndefined();
+      expect(t.world.related('phasedWay')).toHaveLength(0);
+      expect(t.leaf.exchange?.lines.map(l => l.text).join(' ')).toContain('The phase door closes behind you.');
+    }
   }
 });

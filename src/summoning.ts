@@ -1,5 +1,6 @@
 import { ShakingOff } from './rules/shaking-off';
 import { SpellResistance } from './rules/spell-resistance';
+import { SavingThrows } from './rules/saving-throws';
 import { Fighting } from './rules/fighting';
 import { Lasting } from './rules/lasting';
 import { Effecting } from './rules/effecting';
@@ -63,7 +64,7 @@ export class Summoning {
   }
   private static difficulty(owner: Fighter, context: EffectContext) {
     const values = Effecting.given.context(owner, context.castingLevel);
-    return 10 + context.spellProfile!.level + Fighting.statMod(values.castingScore!) + (values.bonusSpellDC ?? 0);
+    return SavingThrows.difficulty(context.spellProfile!.level, values);
   }
   // One service, fighting alongside the caller. Refusal spends the spell without adding a combatant.
   private static agrees(owner: Fighter, called: Fighter, context: EffectContext) {

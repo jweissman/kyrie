@@ -1,3 +1,5 @@
+import { SavingThrows } from '../rules/saving-throws';
+import { FieldSpells } from '../rules/field-spells';
 import srd from '../../data/sources/srd35/spells.json';
 import concordance from '../../data/sources/srd35/concordance.json';
 import { Conditions } from '../ports/conditions';
@@ -57,9 +59,11 @@ export class SpellFidelity {
     // Both subjects are explicit in the body of the spell, beyond the Effect header.
     const aim = s.name === 'Flare' ? { ...s, targets: 'One creature' }
       : s.name === 'Freezing Sphere' ? { ...s, targets: '10-foot-radius burst' } : s;
-    const difficulty = r.dc(ability, s, level ?? ability.spell!.level);
+    // Grease's surface and Animate Rope's entanglement require Reflex in the body of the spell.
+    const resolution = ['Grease', 'Animate Rope'].includes(s.name) ? { ...s, save: 'Reflex negates' } : s;
+    const difficulty = r.dc(ability, resolution, level ?? ability.spell!.level);
     const fields = { level: this.level(ability, s), school: this.same(ability.spell!.school ?? '', s.school),
-      dice: this.dice(ability, s), type: this.type(ability, s), save: this.save(ability, s),
+      dice: this.dice(ability, s), type: this.type(ability, s), save: this.save(ability, resolution),
       dc: level === undefined && (difficulty.ours || difficulty.theirs)
         ? { verdict: 'differs' as const, ours: difficulty.ours, theirs: this.missingList(ability.spell!.tradition) }
         : this.measured(difficulty), attack: this.measured(r.attack(ability, s)),
@@ -202,11 +206,17 @@ export class SpellFidelity {
         && death.save?.kind === 'fortitude';
       return this.same(sequence ? 'Will then Fortitude partial' : '', 'Will then Fortitude partial');
     }
+    const delayed = SavingThrows.delayed(a);
+    if (/^Will disbelief/i.test(s.save)) {
+      const disbelief = delayed === 'disbelief' || a.spell?.shadow && a.resist?.kind === 'will';
+      return this.same(disbelief ? 'will disbelief' : a.effects?.find(e => e.save)?.save?.kind ?? '', 'will disbelief');
+    }
     const m = s.save.match(/^(Fortitude|Reflex|Will) (half|negates|partial)/i);
     const outcome = m && m[2]!.toLowerCase();
     const theirs = m ? `${Canon.rules.saveKinds[m[1]!.toLowerCase()]} ${outcome}` : '';
     const effect = a.effects?.find(e => 'save' in e && e.save) as { save?: { kind: string; success?: string } } | undefined;
-    const kind = a.resist?.kind ?? effect?.save?.kind, half = a.effects?.some(e => 'onResist' in e && e.onResist === 'half')
+    const kind = delayed === 'negates' ? 'will' : a.resist?.kind ?? effect?.save?.kind;
+    const half = a.effects?.some(e => 'onResist' in e && e.onResist === 'half')
       || effect?.save?.success === 'half';
     const saved = this.partial(a) ? 'partial' : half ? 'half' : 'negates';
     const field = this.same(kind ? `${Canon.rules.saveKinds[kind]} ${saved}` : '', theirs);
@@ -240,8 +250,19 @@ export class SpellFidelity {
   // How long what it lays lasts, at the same four casting levels as harm. The former census called every duration
   // of twenty rounds or more `long`, falsely making a minute, ten minutes and an hour the same spell duration.
   private static lasts(a: Ability): string {
+    const field = a.world && a.spell?.field;
+    if (field) {
+      if (typeof field.duration === 'string') { return field.duration; }
+      if (FieldSpells.uses(field, 1) !== undefined) {
+        return this.levels.map(level => FieldSpells.uses(field, level)).join('/') + ' uses';
+      }
+      return this.duration(this.levels.map(level => 10 * FieldSpells.minutes(field, level)));
+    }
     const zone = a.spell?.zoneDuration;
-    if (zone) { return this.duration(this.levels.map(level => Lasting.at(zone, level))); }
+    if (zone) {
+      const rounds = this.duration(this.levels.map(level => Lasting.at(zone, level)));
+      return a.spell?.concentrate ? 'concentration + ' + rounds : rounds;
+    }
     const sustain = a.spell?.sustain;
     if (typeof sustain === 'object') { return this.duration(this.levels.map(level => Lasting.at(sustain, level))); }
     if (sustain) { return `concentration (up to ${sustain} rounds)`; }
@@ -270,12 +291,16 @@ export class SpellFidelity {
   }
   private static theirs(s: SrdSpell): string {
     const d = s.duration.toLowerCase().replace(/^until expended or /, '');
-    const tail = /^concentration\s*\+\s*(\d+) rounds?(\/\s*level)?(?: \(d\))?$/.exec(d);
+    const tail = /^concentration\s*\+\s*(\d+) (rounds?|hours?)(\/\s*level)?(?: \(d\))?$/.exec(d);
     if (tail) {
-      return 'concentration + ' + this.duration(this.levels.map(level => Number(tail[1]) * (tail[2] ? level : 1)));
+      const rounds = Number(tail[1]) * (tail[2]!.startsWith('hour') ? 600 : 1);
+      return 'concentration + ' + this.duration(this.levels.map(level => rounds * (tail[3] ? level : 1)));
     }
     // The duration table defers to the body of Maze (SRD 3.5, spells-m-o, Maze).
     if (s.name === 'Maze' && d === 'see text') { return 'up to 100 rounds, intelligence DC 20 each turn'; }
+    if (d === 'one usage per two levels') {
+      return this.levels.map(level => Math.floor(level / 2)).join('/') + ' uses';
+    }
     const rolled = /^(\d+d\d+(?:\+\d+)?) rounds/.exec(d);
     if (rolled) { return rolled[1] + ' rounds'; }
     if (d.startsWith('instantaneous')) { return 'instant'; }

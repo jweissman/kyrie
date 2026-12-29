@@ -1,3 +1,4 @@
+import type { EffectContext } from '../effect-context';
 import type { Fighter } from '../model';
 import type { ArenaAbility } from 'kyr-lang';
 import { Lasting } from './lasting';
@@ -132,6 +133,17 @@ export class Spellcasting {
   static readonly maintain = 'maintain_concentration';
   static readonly maintenance: ArenaAbility = { id: Spellcasting.maintain, name: 'Maintain Concentration',
     effects: [], description: 'Keep the spell on its original subjects without spending another slot. Taking another action releases it.' };
+  static channel(ability: ArenaAbility, context: EffectContext) {
+    const { actor } = context;
+    if (!context.free && actor && ability.spell?.concentrate && context.spellCastId
+      && (context.areas?.contains(context.spellCastId)
+        || context.fighters.some(f => f.statuses.some(s => s.dispelGroup === context.spellCastId)))) {
+      actor.channel = { spell: ability.id, level: ability.spell.level, targets: [], remaining: 0,
+        holding: context.spellCastId };
+    } else if (!context.free && actor?.channel?.spell === ability.id && context.resisting) {
+      actor.channel.resistance = Object.fromEntries(context.resisting);
+    }
+  }
   static holding(actor: Fighter, fighters: readonly Fighter[]): boolean {
     const cast = actor.channel?.holding;
     return !!cast && fighters.some(f => f.hp > 0 && f.statuses.some(s => s.dispelGroup === cast));

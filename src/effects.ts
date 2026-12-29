@@ -430,7 +430,7 @@ export class Effects {
       ...effect.contest?.skill === 'grapple' && { grapple: true as const },
       ...Dispel.metadata(effect, context), ...effect.escape ? { escape: effect.escape } : {},
       ...SpellMemory.held(target, effect.status),
-      ...pools, ...images ? { images } : {}, ...ConditionAmount.held(amount, prior) });
+      ...pools, ...images ? Images.capture(images, context) : {}, ...ConditionAmount.held(amount, prior) });
     if (status.form?.breed) { FormAttacks.refresh(target); }
     const laid = Pools.drawn(pools);
     Effects.detail(context, target, { type: 'status', detail: effect.status, amount: rounds,

@@ -105,7 +105,7 @@ Module world_passages "Passages, obstacles and the condition of things" {
   Query informedFor(a: group, c: change) means not changeKnows(c, ?f) or (changeKnows(c, ?f) and knows(a, ?f)).
   Query visibleTo(w: passage, a: group) means not revealedBy(w, ?f) or (revealedBy(w, ?f) and knows(a, ?f))
     or (revealedBy(w, ?g) and following(a, ?l) and knows(?l, ?g)).
-  Relation sealedWay(passage). Relation sealKey(group, passage). Relation throughWay(passage).
+  Relation sealedWay(passage). Relation sealKey(group, passage) private. Relation throughWay(passage).
   Query blockedWay(w: passage) means on(?o, w) and state(?o, ?s) and blocksWhen(?o, ?s).
   Query barred(w: passage) means ((sealedWay(w) or blockedWay(w)) and not throughWay(w)) or unopened(w).
   // Who holds the key to what bars a way, and those who serve them, go through it as if it were open; and so does a

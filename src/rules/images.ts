@@ -1,3 +1,4 @@
+import { SavingThrows } from './saving-throws';
 import { Conditions } from '../ports/conditions';
 import { Effecting } from './effecting';
 import type { EffectContext } from '../effect-context';
@@ -16,6 +17,14 @@ export class Images {
     return dice && context.expressions ? Math.max(0, context.expressions.number(dice,
       () => Effecting.given.context(context.actor ?? holder, context.castingLevel))) : 0;
   }
+  // Keep the difficulty at casting. Each attacker tests the figment on first interaction.
+  static capture(images: number, context: EffectContext) {
+    const spell = context.spellProfile;
+    if (!spell?.disbelief || !context.actor) { return { images }; }
+    const values = Effecting.given.context(context.actor, context.castingLevel);
+    const difficulty = SavingThrows.difficulty(spell.level, values);
+    return { images, disbelief: { difficulty, seen: [] as string[], pierced: [] as string[] } };
+  }
   // The share of attacks that reach the holder through its images (a forecast's): one in as many as there are, and it.
   static share(actor: Fighter, target: Fighter): number {
     return 1 / (1 + (Images.held(actor, target)?.images ?? 0));
@@ -24,7 +33,16 @@ export class Images {
   // the image struck as though it wore nothing; a hit on it puts it out.
   static intercepted(actor: Fighter, target: Fighter, context: EffectContext, ranged: boolean): boolean {
     const held = Images.held(actor, target), expressions = context.expressions;
-    if (!held?.images || !expressions || expressions.number(`1d${held.images + 1}`) === 1) { return false; }
+    if (!held?.images || !expressions) { return false; }
+    const check = held.disbelief;
+    if (check && !check.seen.includes(actor.id)) {
+      const caster = context.fighters.find(f => f.id === held.by) ?? target;
+      const saved = SavingThrows.direct(actor, 'will', check.difficulty,
+        { ...context, actor: caster, spell: true, advantage: undefined });
+      check.seen.push(actor.id);
+      if (saved) { check.pierced.push(actor.id); return false; }
+    }
+    if (expressions.number(`1d${held.images + 1}`) === 1) { return false; }
     const roll = Fighting.touch(Effecting.given.combatant(actor), Effecting.given.combatant(target),
       sides => expressions.number(`1d${sides}`), ranged);
     if (roll.success) { held.images--; }
@@ -38,7 +56,7 @@ export class Images {
     return true;
   }
   private static held(actor: Fighter, target: Fighter) {
-    const images = target.statuses.find(s => (s.images ?? 0) > 0);
+    const images = target.statuses.find(s => (s.images ?? 0) > 0 && !s.disbelief?.pierced.includes(actor.id));
     return images && !actor.statuses.some(s => Conditions.of(s.id)?.seesImages) ? images : undefined;
   }
 }

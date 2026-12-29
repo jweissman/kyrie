@@ -24,6 +24,7 @@ interface ActiveArea {
 // Later rounds take their occupants afresh, even after the original target or caster has fallen.
 export class SpellAreas {
   private active: ActiveArea[] = [];
+  contains(identity: string): boolean { return this.active.some(a => a.identity === identity); }
   get any(): boolean { return this.active.length > 0; }
 
   static validate(a: ArenaAbility) {
@@ -158,7 +159,8 @@ export class SpellAreas {
   }
   // Grant the coming round just before the ordinary decrement. Spent wards expire before the next pulse.
   renew(living: Fighter[]) {
-    this.active = this.active.filter(area => --area.remaining > 0);
+    this.active = this.active.filter(area =>
+      living.some(f => f.channel?.holding === area.identity) || --area.remaining > 0);
     // Overlapping clouds hold one recovery clock. Grant at most one extra round to each condition.
     const renewed = new Set<Fighter['statuses'][number]>();
     for (const { ability, zone, caster, entry, ethereal } of this.active) {
