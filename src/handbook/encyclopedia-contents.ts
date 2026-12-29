@@ -4,6 +4,7 @@ import { EncyclopediaParts, type Part } from './encyclopedia-parts';
 import { EncyclopediaBooks, type Book } from './encyclopedia-books';
 import { HandbookHtml } from './render-html';
 import { EncyclopediaWords } from './encyclopedia-words';
+import { EncyclopediaMarks, type MarkSize } from './encyclopedia-marks';
 import { DrawnEmblems } from '../presentation/drawn-emblems';
 import { Emblems } from '../presentation/emblems';
 
@@ -26,9 +27,9 @@ export class EncyclopediaContents {
   // Where the group a category heads is (the beasts' order, the rings), for a kind line's cross-reference.
   group(category: string | undefined): string | undefined { return category ? this.at.get(category) : undefined; }
   // A drawn emblem, else a line glyph by its id (OR-8505: every entry its emblem from the one language).
-  static mark(category: string | undefined, size = 'mark'): string {
-    return DrawnEmblems.of(category) ? DrawnEmblems.html(category, '../', size)
-      : category && Emblems.has(category) ? Emblems.svg(category, `emblem ${size}`) : '';
+  static mark(category: string | undefined, size: MarkSize = 'name', className = 'mark'): string {
+    return DrawnEmblems.of(category) ? EncyclopediaMarks.html(category, size, className)
+      : category && Emblems.has(category) ? Emblems.svg(category, `emblem ${className}`) : '';
   }
   private static esc(s: string): string { return HandbookHtml.esc(s); }
   private static head(c: Chapter, s: Section): string {
@@ -58,7 +59,7 @@ export class EncyclopediaContents {
         + `<span class="n">${count(c)}</span></a>${heads.length ? `<ol class="heads">${heads.map(s =>
           EncyclopediaContents.headed(c, s)).join('')}</ol>` : ''}</li>`;
     }).join('');
-    return `<section class="part" id="${EncyclopediaBooks.anchor(b, p)}"><h3>${EncyclopediaContents.mark(p.emblem, 'mark part-mark')}`
+    return `<section class="part" id="${EncyclopediaBooks.anchor(b, p)}"><h3>${EncyclopediaContents.mark(p.emblem, 'head', 'mark part-mark')}`
       + `${EncyclopediaContents.esc(p.title)}</h3><ol class="chapters">${items}</ol></section>`;
   }
   // A chapter's own contents, as its page stands (OR-8552: "TOCs very impoverished and don't reflect the structure of
@@ -89,19 +90,22 @@ export class EncyclopediaContents {
     const p = EncyclopediaParts.part(c.id), b = EncyclopediaBooks.book(c.id);
     return p && b ? `<p class="over part-of"><a href="${b.id}.html">${this.esc(b.title)}</a>`
       + `<span class="sep" aria-hidden="true"> · </span><a href="${b.id}.html#${EncyclopediaBooks.anchor(b, p)}">${
-        this.mark(p.emblem, 'mark')}${this.esc(p.title)}</a></p>` : '';
+        this.mark(p.emblem)}${this.esc(p.title)}</a></p>` : '';
   }
+  // On a narrow page a chapter's contents are shut as they are met, before they are laid out: shut at the page's end,
+  // they had been drawn whole first, and drawn again without them (OR-12419).
+  static readonly shut = '<script>if (matchMedia("(max-width: 1024px)").matches) '
+    + '{ document.currentScript.parentElement.open = false; }</script>';
   static readonly css = `
-/* The emblems: ink on nothing at the text's size (OR-7171), multiplied into the paper so that they are its ink. */
-img.mark, .card-emblem { filter: url(#emblem-ink); }
-img.mark { display: inline-block; width: 1.45em; height: 1.45em; margin: 0 .35em 0 0; vertical-align: -.38em; }
+/* The emblems: ink on nothing at the text's size (OR-7171), in the paper's ink as the build writes them. */
+${EncyclopediaMarks.css}:is(img, i).mark { display: inline-block; width: 1.45em; height: 1.45em; margin: 0 .35em 0 0; vertical-align: -.38em; }
 .part-of a { color: var(--dim); }
-.part-of img.mark { width: 26px; height: 26px; }
-h2 img.mark, h3 img.mark { width: 1.6em; height: 1.6em; vertical-align: -.45em; }
-.entry .kind img.mark { width: 22px; height: 22px; vertical-align: -7px; margin-right: 6px; }
+.part-of :is(img, i).mark { width: 26px; height: 26px; }
+h2 :is(img, i).mark, h3 :is(img, i).mark { width: 1.6em; height: 1.6em; vertical-align: -.45em; }
+.entry .kind :is(img, i).mark { width: 22px; height: 22px; vertical-align: -7px; margin-right: 6px; }
 .entry .kind a { color: inherit; } .entry .kind a:hover { text-decoration: underline 1px var(--hair); }
-td img.mark { width: 22px; height: 22px; vertical-align: -6px; }
-.toc img.mark { width: 20px; height: 20px; vertical-align: -5px; margin-right: 6px; }
+td :is(img, i).mark { width: 22px; height: 22px; vertical-align: -6px; }
+.toc :is(img, i).mark { width: 20px; height: 20px; vertical-align: -5px; margin-right: 6px; }
 .contents { margin: 34px 0 0; } .contents > .over { margin: 0 0 6px; padding: 0; border: 0; }
 .book { margin: 0 0 40px; } .book > h2 { margin: 0; font: 400 30px/1.2 var(--told); }
 .book > .lede { margin: 4px 0 12px; font: 400 15px/1.5 var(--do); color: var(--dim); }
@@ -111,7 +115,7 @@ td img.mark { width: 22px; height: 22px; vertical-align: -6px; }
 .part { padding: 16px 0 14px; border-bottom: 1px solid var(--hair); }
 .part h3 { display: flex; align-items: center; gap: 12px; margin: 0 0 14px; font: 600 15px/1.2 var(--do);
   letter-spacing: .16em; text-transform: uppercase; }
-.part img.part-mark { width: 64px; height: 64px; margin: 0; vertical-align: middle; }
+.part .part-mark { width: 64px; height: 64px; margin: 0; vertical-align: middle; }
 .chapters { list-style: none; padding: 0; margin: 0; } .chapters > li { margin: 0 0 10px; }
 .chapters .chapter { display: flex; align-items: baseline; gap: 10px; font: 400 21px/1.25 var(--told); }
 .chapters .chapter:hover { text-decoration: underline 1px var(--ink); text-underline-offset: 3px; }
@@ -124,6 +128,6 @@ td img.mark { width: 22px; height: 22px; vertical-align: -6px; }
 .toc .members { padding-left: 12px; } .toc .member a { color: var(--dim); }
 .heads a { color: var(--dim); overflow-wrap: anywhere; }
 .heads .sep { vertical-align: middle; } .heads a:hover { color: var(--ink); }
-.heads img.mark { width: 22px; height: 22px; vertical-align: -6px; }
+.heads :is(img, i).mark { width: 22px; height: 22px; vertical-align: -6px; }
 `;
 }

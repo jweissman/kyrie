@@ -44,19 +44,20 @@ export class ScreenEconomy {
     return lines.flatMap(l => Sentences.split(l)).reduce((n, s) => n + this.clauses(s), 0);
   }
   // A ring that sounds, never "a ring of green bronze", the thing worn (OR-9440: the census had heard the oak's ring
-  // taken from its roots, and sold).
+  // taken from its roots, and sold). Whoever is told to be here is seen; a snore, a breath and a whistle are heard; and
+  // a load is felt by how the company goes under it (OR-13524: all four had been read as reaching nobody).
   private static readonly lexicon: Record<Sense, RegExp> = {
     sight: new RegExp(String.raw`\b(see|sees|seen|saw|look|looks|looking|watch|watches|watching|light|lit|torch|`
       + String.raw`candle|lamp|glint|gleam|gleams|shine|shines|shining|glow|glows|bright|dim|shadow|shadows|`
       + String.raw`grey|gray|green|black|white|red|blue|gold|golden|pale|brown|painted|read|reads|written|`
-      + String.raw`letters|marks|catches your light|in sight|visible|shows|show)\b`, 'i'),
+      + String.raw`letters|mark|marks|chalked|blood|catches your light|in sight|visible|shows|show|(?:is|are) here)\b`, 'i'),
     sound: new RegExp(String.raw`\b(hear|hears|heard|sound|sounds|hum|hums|humming|drip|drips|dripping|slap|`
       + String.raw`scrape|scrapes|ring(?! of\b)|rings(?! of\b)|echo|echoes|whisper|whispers|call|calls|called|cry|cries|shout|shouts|`
       + String.raw`sing|sings|song|silence|silent|quiet|noise|creak|creaks|clatter|bell|says|said|ask|asks|hiss|`
-      + String.raw`hisses|growl|growls|bark|barks|barking|without a sound|hums to herself)\b`, 'i'),
+      + String.raw`hisses|growl|growls|bark|barks|barking|snoring|breathing|whistle|whistles|without a sound|hums to herself)\b`, 'i'),
     smell: /\b(smell|smells|smelt|reek|reeks|stink|stinks|scent|odour|odor|whiff|smoke-sweet|musty)\b/i,
     touch: new RegExp(String.raw`\b(feel|feels|felt|cold|warm|wet|damp|draught|draft|wind|underfoot|rough|smooth|`
-      + String.raw`touch|touches|hand|cheek|under your|brushes|chill|heat|grip|weight|heavy)\b`, 'i'),
+      + String.raw`touch|touches|hand|cheek|under your|brushes|chill|heat|grip|weight|heavy|drags at you|go easier)\b`, 'i'),
     taste: /\b(taste|tastes|tasted|tongue|bitter|sweet|salt on your lips)\b/i,
   };
   // Each sentence of a line, with the senses read in it. What is said is heard to the end of the speech, not its first

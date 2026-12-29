@@ -131,7 +131,7 @@ Module lull "The Lull" {
     Says "Davy considers, wet to the waist, with a rope over his shoulder. 'No,' he says. 'Nobody's trying to stop us.' He looks up at the top of the bank. 'Yet.' He grins. 'I'd still rather this. Don't tell Aldith.'".
   }
   Topic linnet_working with linnet "Ask Linnet Gale to play while they work" when working() and at(linnet, mill_bridge) and not wardensBroke(club) once {
-    Says "Linnet puts down the stone she is carrying, very carefully, as if it might ravel, and gets her fiddle off a bush where she hung it, and stands on the pier and plays: a working tune, which nobody in the Lull has ever heard, with a beat you could lift a timber to; and they do. By the third time round the bank is clapping on the beat. 'There,' she says to you, out of the side of her mouth. 'A tune about something.'".
+    Says "Linnet puts down the stone she is carrying, carefully, as if it might ravel, and gets her fiddle off a bush where she hung it, and stands on the pier and plays: a working tune, which nobody in the Lull has ever heard, with a beat you could lift a timber to; and they do. By the third time round the bank is clapping on the beat. 'There,' she says to you, out of the side of her mouth. 'A tune about something.'".
     On discuss { Assert linnetTune(linnet). }
   }
   Topic hester_working with hester "Ask Hester Lindsell how they are doing" when working() and at(hester, mill_bridge) once {

@@ -48,4 +48,25 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the title\'s book', () => {
     }
     expect(opened).toEqual(['reveal', 'ready'].map(beat => `${beat}: encyclopedia/index.html`));
   }, 240000);
+  // A trial is the fight's own page in the book's own frame (OR-12920): watched, held, and gone back from to the entry
+  // it was opened at, what the browser keeps of the game untouched.
+  it('plays a trial in its frame, holds it, and comes back to the entry', async () => {
+    const { page, errors } = await MonoBrowser.page(browser, { width: 1280, height: 800 }, { site, query: '?ident' });
+    const kept = () => page.evaluate(() => JSON.stringify(Object.entries(localStorage)
+      .filter(([key]) => !key.startsWith('kyrie.flight')).sort()));
+    await Book.pressed(page, 'ready', false);
+    const before = await kept(), frame = page.frames().find(f => f !== page.mainFrame())!;
+    await frame.goto(`file://${join(site, 'encyclopedia', 'species-owlbear.html')}`);
+    await frame.click('.trial a >> nth=0');
+    // In the game's own dress, which is the Spectrum's where none is chosen.
+    const row = (move: string) => `[data-row="trial:${move}"]`;
+    await frame.click(row('hold'), { timeout: 60000 });
+    await frame.waitForSelector(row('go'), { timeout: 5000 });
+    const rows = await frame.locator('[data-control="zx-row"]').evaluateAll(all => all.map(r => (r as HTMLElement).dataset.row));
+    expect([rows, errors, await kept()]).toEqual([['go', 'next', 'again', 'book'].map(m => `trial:${m}`), [], before]);
+    await frame.click(row('book'));
+    await frame.waitForSelector('#species-owlbear', { timeout: 10000 });
+    expect(frame.url()).toEndWith('/species-owlbear.html');
+    await page.close();
+  }, 120000);
 });

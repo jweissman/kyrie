@@ -249,23 +249,23 @@ Module circus "Wapshott's Peregrine Circus" {
     Result "Two fern-runners, in a net, outraged. Sir Gervase takes them into his coat like a man given a baby. They look at him with the whole of their faces. He weeps a little.".
     Otherwise "The runners go through the net as through a thought.".
   }
-  Topic wap_decides_leave with wapshott "Ask the Colonel what he means to do now" when voyaged(wapshotts) and berthS(wapshotts) and at(party, landing) and (huntDone(wapshotts) or day(clock) >= landDay(wapshotts) + 3) and not colonelDecided() and not colonelWouldStay() and colonelHumbled() and not colonelCovered(wapshotts) once {
+  Topic wap_decides_leave with wapshott "Ask the Colonel what comes next" when voyaged(wapshotts) and berthS(wapshotts) and at(party, landing) and (huntDone(wapshotts) or day(clock) >= landDay(wapshotts) + 3) and not colonelDecided() and not colonelWouldStay() and colonelHumbled() and not colonelCovered(wapshotts) once {
     Says "The Colonel turns his hat over, and over. He looks along the quay. 'Nothing,' he says. 'A fern-runner would take the lock off the wagon and give it to a goose.' He puts the hat on. 'Nothing,' he says again, as if trying the weight of it. 'I shall tell Ada it was a large field.'".
     On discuss { Assert takeLeave(wapshotts). }
   }
-  Topic wap_decides_egg with wapshott "Ask the Colonel what he means to do now" when voyaged(wapshotts) and berthS(wapshotts) and at(party, landing) and (huntDone(wapshotts) or day(clock) >= landDay(wapshotts) + 3) and not colonelDecided() and not colonelWouldStay() and colonelProud() and holding(actor, dragons_egg) once {
+  Topic wap_decides_egg with wapshott "Ask the Colonel what comes next" when voyaged(wapshotts) and berthS(wapshotts) and at(party, landing) and (huntDone(wapshotts) or day(clock) >= landDay(wapshotts) + 3) and not colonelDecided() and not colonelWouldStay() and colonelProud() and holding(actor, dragons_egg) once {
     Says "The Colonel takes the egg out of your hands before you have offered it. 'One,' he says. 'For the oven, with a damp cloth, and Honoria to turn it.' He does not look round.".
     On discuss { Assert takeEgg(wapshotts). }
   }
-  Topic wap_decides_specimens with wapshott "Ask the Colonel what he means to do now" when voyaged(wapshotts) and berthS(wapshotts) and at(party, landing) and (huntDone(wapshotts) or day(clock) >= landDay(wapshotts) + 3) and not colonelDecided() and not colonelWouldStay() and colonelProud() and not holding(actor, dragons_egg) and fenwickWants(wapshotts) and specimensCaught(wapshotts) once {
+  Topic wap_decides_specimens with wapshott "Ask the Colonel what comes next" when voyaged(wapshotts) and berthS(wapshotts) and at(party, landing) and (huntDone(wapshotts) or day(clock) >= landDay(wapshotts) + 3) and not colonelDecided() and not colonelWouldStay() and colonelProud() and not holding(actor, dragons_egg) and fenwickWants(wapshotts) and specimensCaught(wapshotts) once {
     Says "'The Society's pair,' says the Colonel. 'Sir Gervase has been patient.' He signs the paper on the cask-head in the capitals Sir Gervase asked for.".
     On discuss { Assert takeSpecimens(wapshotts). }
   }
-  Topic wap_decides_nothing with wapshott "Ask the Colonel what he means to do now" when voyaged(wapshotts) and berthS(wapshotts) and at(party, landing) and (huntDone(wapshotts) or day(clock) >= landDay(wapshotts) + 3) and not colonelDecided() and not colonelWouldStay() and colonelProud() and not holding(actor, dragons_egg) and not (fenwickWants(wapshotts) and specimensCaught(wapshotts)) once {
+  Topic wap_decides_nothing with wapshott "Ask the Colonel what comes next" when voyaged(wapshotts) and berthS(wapshotts) and at(party, landing) and (huntDone(wapshotts) or day(clock) >= landDay(wapshotts) + 3) and not colonelDecided() and not colonelWouldStay() and colonelProud() and not holding(actor, dragons_egg) and not (fenwickWants(wapshotts) and specimensCaught(wapshotts)) once {
     Says "'What is there?' says the Colonel. 'Mud. Mud and a great deal of nothing a man could carry.' He looks at the jungle, which says nothing back. 'Home,' he says, and means it, and does not like it.".
     On discuss { Assert takeLeave(wapshotts). }
   }
-  Topic wap_stay_yes with wapshott "Ask the Colonel what he means to do now" when voyaged(wapshotts) and berthS(wapshotts) and at(party, landing) and (huntDone(wapshotts) or day(clock) >= landDay(wapshotts) + 3) and not colonelDecided() and colonelWouldStay() once {
+  Topic wap_stay_yes with wapshott "Ask the Colonel what comes next" when voyaged(wapshotts) and berthS(wapshotts) and at(party, landing) and (huntDone(wapshotts) or day(clock) >= landDay(wapshotts) + 3) and not colonelDecided() and colonelWouldStay() once {
     Says "'Home,' says the Colonel, 'is a field in Ashby Lowe with a bill on the gate.' He turns his hat over twice. 'I put it to myself that a man might stay a season. To keep the doors.' 'I have named one thing in my life,' he says, 'and let it go. I find I should like to see what comes of it.' He gives you the trumpet. 'Tell Ada I have gone to look at the lake.'".
     On discuss { Assert colonelStays(wapshotts). Retract following(wapshott, party). Assert at(wapshott, landing). }
   }

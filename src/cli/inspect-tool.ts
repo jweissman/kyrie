@@ -31,7 +31,7 @@ export class InspectTool {
     for (const step of [...lead, ...await PlayTool.steps(o.file), ...steps]) {
       try { await j.step(step); } catch (e) { print(`! ${(e as Error).message}`); return 1; }
     }
-    print(`-- watch ${j.watch()}, at ${j.at(j.campaign.playerActor ?? 'party') ?? 'nowhere'}`);
+    print(PlayTool.stands(j));
     const lines = this.report(j.campaign, pattern);
     for (const line of lines.length ? lines : [`Nothing in the rules is called /${pattern}/.`]) { print(line); }
     return lines.length ? 0 : 1;

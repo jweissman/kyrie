@@ -9,9 +9,11 @@ import type { Frame } from '../../src/creation/protocol';
 import type { Promoted } from '../../src/presentation/glance-types';
 import { PlaceQuestion } from '../../src/frame/place-question';
 import { ThingAsked } from '../../src/frame/thing-asked';
+import { AskedRows } from '../support/asked-rows';
 import { PageCensus } from '../support/page-census';
 import { WorldStage } from '../../web/reader/stage/world-stage';
 import { ZxPlay } from '../../web/reader/spectrum/zx-play';
+import { WayOut } from '../../src/frame/way-out';
 import { ReaderApp } from '../../web/reader/reader-app';
 import type { Focus } from '../../src/session/focus';
 import type { Choice } from '../../src/presentation/choice-list';
@@ -19,6 +21,7 @@ import type { Choice } from '../../src/presentation/choice-list';
 // A thing's acts are rows of the one scene (the owner's play, 16 December, OR-8669: "Still seeing violations of 'one
 // resting scene' requirement with focus taking me out (looking at cards in this case)"; and 24 December, OR-11130:
 // "Again it should all just be options on the one screen"): no row of the scene asks what is to be done to a thing.
+// The place's own rows that ask how long to wait, or which way, are no thing's (AskedRows; OR-13284).
 // What still asks is its likeness, pressed: the engine's focus (focus:ask, the session's own, no time), its acts the
 // rows of the place's question with Back fourth and what it is said above them, drawn in the resting scene.
 const table = `
@@ -38,7 +41,7 @@ describe('a thing of several acts, looked at', () => {
     for (let at = 0; at < 6; at++) {
       const frame = Chests.frame(t), q = frame.question.place!;
       expect(PageCensus.html(frame)).toContain('data-mode="explore"');
-      expect(q.rows.filter(r => ThingAsked.asks(r)).map(r => r.label)).toEqual([]);
+      expect(q.rows.filter(r => ThingAsked.asks(r) && !AskedRows.is(r)).map(r => r.label)).toEqual([]);
       pages.push(q.rows.map(r => r.label));
       if (at + 1 >= q.page.own!) { break; }
       await Chests.press(t, PlaceQuestion.more);
@@ -57,7 +60,7 @@ describe('a thing of several acts, looked at', () => {
     const rows = frame.question!.place!.rows;
     expect(rows.slice(0, 2).map(r => [r.label, r.command])).toEqual([['Turn a card', 'change_thing(t__cards_turn)'],
       ['Gather the cards', 'change_thing(t__cards_gather)']]);
-    expect(rows.filter(r => ThingAsked.asks(r))).toEqual([]);
+    expect(rows.filter(r => ThingAsked.asks(r) && !AskedRows.is(r))).toEqual([]);
     expect(PageCensus.page(frame).phantoms).toEqual([]);
     await t.perform(rows[0]!.command!);
     expect(t.session.focus).toEqual({ kind: 'place' });
@@ -85,7 +88,8 @@ describe('a thing of several acts, looked at', () => {
     expect([into.label, into.command]).toEqual(['Look at Fly', `focus:ask:${fly.id}#look`]);
     await t.perform(into.command!);
     const asked = framed(t.look()).question!.place!;
-    expect(asked.rows.map(r => r.command)).toEqual([...fly.choices.flatMap(c => c.command ?? []), 'focus:place']);
+    expect(asked.rows.map(r => r.command)).toEqual(fly.choices.flatMap(c => c.command ?? []));
+    expect(WayOut.of({ place: asked })?.command).toBe('focus:place');
   });
   // The Spectrum had drawn a page of its own for a thing, which said the thing's words and never what came of an act
   // done to it ("Gather up the coins" told only after Back: OR-2961).
@@ -94,7 +98,8 @@ describe('a thing of several acts, looked at', () => {
     await t.perform('focus:ask:t__cards#look');
     const parts = ZxPlay.scene(PageCensus.app(framed(t.look())));
     expect(parts.lines!.filter(l => l.kind === 'says').map(l => l.text)).toEqual(['The cards lie dealt.']);
-    expect(parts.rows!.map(r => r.label)).toEqual(['Turn a card', 'Gather the cards', 'Back']);
+    expect(parts.rows!.map(r => r.label)).toEqual(['Turn a card', 'Gather the cards']);
+    expect(parts.rail!.map(r => [r.label, r.glyph])).toContainEqual(['Back', 'away']);
     await t.perform(framed(t).question!.place!.rows[0]!.command!);
     const after = ZxPlay.scene(PageCensus.app(framed(t.look())));
     expect(after.lines!.map(l => l.text).join(' ')).toContain('One more card is turned.');

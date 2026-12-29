@@ -98,7 +98,7 @@
 .zx-box:has(.zx-toast) > .zx-inner { flex: none; }
 .zx-line.zx-k-goal, .zx-line.zx-k-speech, .zx-line.zx-k-revelation, .zx-line.zx-k-asked { color: var(--zx-bright); }
 .zx-line.zx-k-line, .zx-line.zx-k-how, .zx-line.zx-k-you, .zx-line.zx-k-presence, .zx-line.zx-k-buys,
-.zx-line.zx-k-short { color: var(--zx-dim); }
+.zx-line:is(.zx-k-short, .zx-k-noted) { color: var(--zx-dim); }
 .zx-line.zx-k-error::before { content: '! '; }
 /* Beside a line the company knows for sure (OR-4915): the Atlas's fourth mark, knowledge's blue deep (the machine's
    own bright blue, its cyan being knowledge's), a still half-cell before the words, never their ink. */
@@ -155,8 +155,8 @@
 /* A low card has fewer lines: whom it goes for and not what that costs, which the log says of them together, or what it
    is under. */
 .zx-foes.brief :is(.zx-foe-harm, .zx-foe-next, .zx-foe-line, .zx-foe-marks ~ .zx-foe-at) { display: none; }
-/* Several of one kind have one plate: every second one faces the other way. */
-.zx-foe:nth-child(even) .zx-sprite { transform: scaleX(-1); }
+/* Several of one kind have one plate: every second one faces the other way. So does a double, as a glass shows it. */
+:is(.zx-foe:nth-child(even), .zx-foe.mirrored) .zx-sprite { transform: scaleX(-1); }
 .zx-hit { position: absolute; left: 0; right: 0; bottom: 0; text-align: center; color: var(--zx-bright);
   background: var(--zx-paper); }
 .zx-hit[data-step="3"], .zx-hit[data-step="4"] { color: var(--zx-ink); }
@@ -164,7 +164,7 @@
 .zx-foe.acting .zx-gauge-name { color: var(--zx-bright); }
 .zx-foe.down :is(.zx-gauge-name, .zx-gauge-value) { color: var(--zx-dim); }
 .zx-foe.lit .zx-foe-words > * { background-color: var(--zx-ink); color: var(--zx-paper); }
-.zx-foe.lit .zx-foe-bar i { background: var(--zx-paper); }
+:is(.zx-foe, .zx-ours).lit .zx-foe-bar i { background: var(--zx-paper); }
 /* The log by whole lines (its height rounded down to them, so that scrolled to its foot no line is cut), each told
    thing hanging from its first line. */
 .zx-log { flex: none; height: round(down, calc(var(--zx-h) - var(--zx-cell)), calc(var(--zx-font) * 1.5)); }
@@ -180,7 +180,8 @@
   height: calc(var(--figure-h) * var(--zx-cell)); }
 .zx-ours-sprite .zx-sprite { height: 100%; width: auto; }
 .zx-ours .zx-gauge-name { overflow: hidden; white-space: nowrap; }
-.zx-ours .zx-gauge-value { text-align: center; }
+.zx-ours .zx-gauge-value { display: flex; align-items: center; justify-content: center; gap: 1ch; height: 1.25em; padding-inline: 1ch; }
+.zx-ours .zx-foe-bar { flex: 1; margin: 0.25em 0 0; }
 .zx-ours.acting > .zx-gauge-name { color: var(--zx-bright); }
 .zx-ours.down > :is(.zx-gauge-name, .zx-gauge-value) { color: var(--zx-dim); }
 .zx-ours.lit > :is(.zx-gauge-name, .zx-gauge-value) { background: var(--zx-ink); color: var(--zx-paper); }
@@ -212,16 +213,17 @@
 .zx-aside { display: block; color: var(--zx-dim); overflow-wrap: anywhere; }
 .zx-price { white-space: nowrap; color: var(--zx-bright); text-align: right; }
 .zx-price.dear { color: var(--zx-dim); }
-/* Of several parts ("one try · an even chance"), on a phone, under the row's words: kept beside them, it had left them
-   four letters a line, and broken the longer (OR-12275). */
-.zx.phone .zx-row:has(.zx-price.parts) { grid-template-columns: 1ch minmax(0, 1fr); }
-/* And at a desk, beside the words only while they keep fourteen cells: "1h · one try · an even chance" in a page's narrow
-   box had left them one letter a line, and the keys and the next row's hours cut (OR-12539). */
-.zx:not(.phone) .zx-row:has(.zx-price.parts) { display: flex; flex-wrap: wrap; }
-.zx:not(.phone) .zx-row:has(.zx-price.parts) > .zx-bar { flex: none; }
-.zx:not(.phone) .zx-row:has(.zx-price.parts) > .zx-words { flex: 1 1 14ch; }
-.zx:not(.phone) .zx-price.parts { flex: 0 1 auto; margin-left: auto; white-space: normal; }
-.zx.phone .zx-price.parts { grid-column: 2; white-space: normal; text-align: left; }
+/* What it stakes ("easily won", "one try · an even chance") stands at the end of its words' line where the line holds
+   both, else under them: it gives way, and the words never do (OR-13467; it had left them one letter a line at a desk
+   and four on a phone, OR-12539, OR-12275). A ware's price, a number, keeps its place at the right. */
+.zx-row:has(.zx-price.stake) { display: flex; flex-wrap: wrap; padding-left: 2ch; }
+.zx-row:has(.zx-price.stake) > .zx-bar { flex: none; margin-left: -2ch; }
+.zx-row:has(.zx-price.stake) > .zx-words { flex: 1 1 auto; max-width: 100%; }
+.zx-row:has(.zx-price.stake) .zx-aside { width: 0; min-width: 100%; }
+.zx-price.stake { flex: 0 1 auto; white-space: normal; text-align: left; }
+/* A fight's rows bear no mark (their acts are no opportunities of the Atlas's): at a desk their words begin where the
+   turn's do, the bar's cell in the region's inset (ZxGrids.outset) and the lit row a band across its paper. */
+.zx:not(.phone) .zx-actions-region .zx-row { column-gap: 0; padding-right: 1ch; }
 .zx-row.shut { cursor: default; color: var(--zx-dim); }
 /* Done here with nothing new to give (Spent, OR-6700): the dim ink, still taken. */
 .zx-row.spent:not(.lit) { color: var(--zx-dim); }

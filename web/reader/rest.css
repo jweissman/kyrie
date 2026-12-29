@@ -89,9 +89,12 @@
 .world-page .surface .portraits .portrait .face img.whole { object-fit: contain; background: #e9cf9c; padding: 6%; box-sizing: border-box; }
 .world-page .surface .portraits .animal .portrait .face { width: min(44px, calc(100% - 14px)); }
 .world-page .surface .portraits .portrait .pn { max-width: 100%; }
-/* A name said whole, on two lines where it must, never cut to "Wenn…" (the oubliette's cellar at 390). */
+/* A name said whole, on two lines where it must, never cut to "Wenn…" (the oubliette's cellar at 390), and never in the
+   middle of a word: "Theobal", "d Reeve" (a new life's first hand at 390, 29 December; OR-12470). */
 .world-page .surface .portraits .portrait .pn { white-space: normal; overflow: visible; text-overflow: clip;
-  overflow-wrap: anywhere; }
+  overflow-wrap: break-word; }
+.world-page .surface .portraits:not(.crowd) > li { min-width: min-content; }
+.world-page .surface .portraits:not(.crowd) .portrait { min-width: 50px; }
 /* The fallen, drawn fallen: the likeness greyed and sunk, and said under the name (see WorldStage.Portrait). */
 .world-page .surface .portraits .portrait.fallen .face { filter: grayscale(1) brightness(.45); transform: rotate(-8deg); }
 .world-page .surface .portraits .portrait.fallen .pn { color: var(--dim); text-decoration: line-through; }
@@ -154,9 +157,9 @@
 .wf-mark.sensed { display: inline-flex; align-items: center; gap: 5px; color: var(--dim); font: italic 400 12.5px/1.2 var(--told); }
 
 .wf-mark.sensed .wf-glyph { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.6; }
-.wf-row:hover, .wf-row:focus-visible { background: rgba(236, 230, 217, .05); }
+.wf-row:hover, .wf-row:focus-visible { background: var(--ivory-4); }
 /* The way under the pointer or the keys, said beside the list: lit, not gilded. Gold is the aim followed's way's alone. */
-.wf-row.chosen { background: rgba(236, 230, 217, .09); }
+.wf-row.chosen { background: var(--edge); }
 /* What the place leads with that goes by a way, at its edge in its tone (see Wayfinder.tone): the row's edge is the one
    indicator's place, so the way chosen is lit by its ground alone, not an ivory edge that read as silver. */
 .wf-row.toned { border-left-color: var(--wf-tone); }
@@ -184,8 +187,8 @@
 .ah-list ul { list-style: none; margin: 0; padding: 0; }
 .ah-row { all: unset; box-sizing: border-box; width: 100%; padding: 7px 10px; cursor: pointer; border-left: 2px solid transparent;
   font: 400 16px/1.35 var(--told); color: var(--ivory); }
-.ah-row:hover, .ah-row:focus-visible { background: rgba(236, 230, 217, .05); }
-.ah-row.chosen { border-left-color: var(--accent); background: rgba(236, 230, 217, .07); }
+.ah-row:hover, .ah-row:focus-visible { background: var(--ivory-4); }
+.ah-row.chosen { border-left-color: var(--accent); background: var(--edge); }
 .ah-pane { min-height: 0; overflow-y: auto; padding: 8px 0 0; max-width: 40rem; }
 .ah-pane h3 { margin: 0 0 6px; font: 400 clamp(22px, 2.2vw, 28px)/1.2 var(--told); color: var(--ivory); }
 .ah-pane .ah-note { margin: 0 0 8px; font: 500 12.5px/1.5 var(--do); letter-spacing: .06em; color: var(--dim); }
@@ -231,7 +234,7 @@
   top: clamp(84px, 12vh, 120px); right: clamp(14px, 2.4vw, 36px); bottom: auto; width: var(--panel-w);
   max-height: calc(var(--vh) - clamp(84px, 12vh, 120px) - clamp(14px, 3vh, 36px));
   border: 1px solid var(--edge-strong); background: rgba(14, 15, 19, .80); backdrop-filter: blur(6px);
-  box-shadow: 0 18px 50px rgba(0, 0, 0, .55); }
+  box-shadow: 0 18px 50px var(--black-55); }
 /* Who is here stands on the painting left of the panel, a danger at its right end (hostile right), not under it. */
 .shell.scene-full .world-page.scale-scene .surface .portraits {
   right: calc(var(--panel-w) + var(--safe-x, 28px) + 24px); }
@@ -253,27 +256,26 @@
    page): the place stays behind, near and dimmed, their likeness as large as before, and what is said in a panel over
    the place; one with no likeness shows the place through their emblem. */
 .shell.scene-full .ambient { inset: 0; transform: none; filter: blur(1px) saturate(.85) brightness(.78); }
-/* An authored campaign's company page keeps its land far and dark (creation's own has none: the curtain, OR-1800). */
+/* An authored campaign's company page keeps its land far and dark (creation's own has none: the night sky, OR-13303). */
 .shell.scene-full.phase-company .ambient { filter: var(--plate-creating); }
 .shell.scene-full .ambient::after { background: linear-gradient(180deg, var(--hour), transparent 55%),
   radial-gradient(ellipse 90% 80% at 40% 45%, transparent 30%, rgba(10, 11, 14, .5) 100%); }
 .shell.scene-full .talk .dialogue { max-width: none; background: linear-gradient(90deg, rgba(11, 12, 16, .84),
   rgba(11, 12, 16, .92) 40%); backdrop-filter: blur(5px); }
 .shell.scene-full .talk .dialogue > * { max-width: 46rem; }
-.shell.scene-full .sitter.unpainted { border-right-color: var(--edge-strong); }
 /* The map and the book over the painting: two quiet marks, not a bar of boxed buttons (amendment 6, A). */
 .shell.scene-full .corner-keys { gap: 2px; top: 10px; right: 12px; }
 .shell.scene-full .corner-keys .corner { background: none; border-color: transparent; backdrop-filter: none;
-  min-height: 38px; padding: 0 10px; font-size: 10.5px; color: rgba(236, 230, 217, .86);
-  text-shadow: 0 1px 10px rgba(0, 0, 0, .9); }
-.shell.scene-full .corner-keys .corner svg { filter: drop-shadow(0 1px 4px rgba(0, 0, 0, .8)); }
+  min-height: 38px; padding: 0 10px; font-size: 10.5px; color: var(--ivory-90);
+  text-shadow: var(--halo-soft); }
+.shell.scene-full .corner-keys .corner svg { filter: drop-shadow(0 1px 4px var(--black-75)); }
 .shell.scene-full .corner-keys .corner:hover, .shell.scene-full .corner-keys .corner:focus-visible {
   border-color: transparent; color: var(--ivory); background: rgba(10, 11, 14, .45); }
 .shell.scene-full .corner-keys .corner.icon.led { border-color: transparent; box-shadow: inset 0 -2px 0 var(--gold); }
 /* The dossier (the book: yourself, notes, pack, story) is opened over the place, a leaf held up in it, the place still
    there at its sides; put away, the place is as it was (amendment 6, A). */
 .shell.scene-full .book-frame { width: min(1120px, var(--vw)); margin: 0 auto; background: rgba(12, 13, 17, .9);
-  backdrop-filter: blur(8px); border-inline: 1px solid var(--edge-strong); box-shadow: 0 0 80px rgba(0, 0, 0, .6);
+  backdrop-filter: blur(8px); border-inline: 1px solid var(--edge-strong); box-shadow: 0 0 80px var(--black-55);
   /* Its tabs and pages inside the safe zone, as every page's are (the contact sheet, 12 November: Back stood 14px from
      the top): the leaf's own inset at the sides, the zone's at the top and foot. */
   --book-in: calc((var(--vw) - min(1120px, var(--vw))) / 2); box-sizing: border-box; padding-bottom: var(--safe-b); }
@@ -315,9 +317,9 @@
 .shell.scene-full .world-page.scale-scene .surface .portraits { left: var(--safe-x); bottom: var(--safe-y); }
 /* The sky sense is read at rest, never a control: its little constellation and name a quiet line under the place's
    head, in its flow, on the painting's side of a wide screen; it never floats over text (AGENTS.md). */
-.sky-sense { display: flex; align-items: center; gap: 7px; margin-top: 8px; color: rgba(236, 230, 217, .82);
-  font: 500 14px/1 var(--do); text-shadow: 0 1px 8px rgba(0, 0, 0, .9); pointer-events: none; }
-.sky-sense-emblem { width: 32px; height: 32px; flex: none; fill: none; stroke: rgba(236, 230, 217, .88);
+.sky-sense { display: flex; align-items: center; gap: 7px; margin-top: 8px; color: var(--ivory-90);
+  font: 500 14px/1 var(--do); text-shadow: var(--halo-soft); pointer-events: none; }
+.sky-sense-emblem { width: 32px; height: 32px; flex: none; fill: none; stroke: var(--ivory-90);
   stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
 /* On a phone the head has no painting beside it: the sense one small line under it, as tall as the head's own lines,
    and the telling's panel stands under the head as measured (below, at the card's rule). */
@@ -330,12 +332,12 @@
 /* Low in the sky at the left, where neither the head, the telling, the menu nor the rail stands. */
 .sky-open .sky-moon { position: absolute; bottom: 24%; left: clamp(24px, 18%, 280px); width: clamp(30px, 4.2vw, 52px);
   height: auto; aspect-ratio: 1; }
-.sky-moon .moon-dark { fill: rgba(236, 230, 217, .06); }
-.sky-moon .moon-lit { fill: rgba(236, 230, 217, .94); }
+.sky-moon .moon-dark { fill: var(--ivory-4); }
+.sky-moon .moon-lit { fill: var(--ivory); }
 .sky-sense.open > span { max-width: 36ch; line-height: 1.3; }
 @media (max-width: 600px) { .sky-open .sky-moon { bottom: 6%; left: 12%; } }
 .scene-rail { position: absolute; z-index: 6; right: var(--safe-x, 28px); bottom: calc(var(--safe-y, 24px) + 2px); display: flex;
-  align-items: center; gap: 2px; padding: 4px 6px; border: 1px solid var(--edge); border-radius: 999px;
+  align-items: center; gap: 2px; padding: 4px 6px; border: 1px solid var(--edge); border-radius: var(--radius-pill);
   background: rgba(12, 13, 17, .62); backdrop-filter: blur(6px); }
 /* Over the map, its name and its own controls inside the safe zone, and its panel clear above the rail. */
 .shell.scene-full .world-page.scale-board > .world-bar { padding-top: var(--safe-y); padding-left: var(--safe-x);
@@ -366,32 +368,32 @@
 /* A mark on (a lens shown, the diamond unfolded, the map open): its lit ground, the one highlight (the owner, 12 December,
    OR-8296: "we don't need two different highlighting strategies"; the short line under it is gone). Which lens is on
    is said by the mark itself, plainly (the owner, 17 November, FM-05). */
-.rail-mark.pressed, .rail-mark[aria-expanded="true"] { color: var(--ivory); background: rgba(236, 230, 217, .18);
-  box-shadow: inset 0 0 0 1.5px rgba(236, 230, 217, .55); }
+.rail-mark.pressed, .rail-mark[aria-expanded="true"] { color: var(--ivory); background: var(--ivory-16);
+  box-shadow: inset 0 0 0 1.5px var(--ivory-55); }
 .scene-rail .rail-gap { width: 1px; height: 22px; margin: 0 6px; background: var(--edge-strong); }
 /* The lenses folded at rest (Folded, OR-1084): the diamond in their place on the rail, and the lenses in a strip of
    the rail's own beside it, where they stood, never over the menu's column. Folded, the strip is not there to be
    pressed or reached by the keys (visibility: the diamond alone is live); taken up (a press, F, Enter on it) or with a
    lens of it open, it is; no slide, a short fade in place. */
 .scene-rail[data-fold="folded"] .lenses-fold { position: absolute; right: calc(100% + 6px); bottom: -1px; display: flex;
-  gap: 2px; padding: 4px 6px; border: 1px solid var(--edge); border-radius: 999px;
+  gap: 2px; padding: 4px 6px; border: 1px solid var(--edge); border-radius: var(--radius-pill);
   background: rgba(12, 13, 17, .62); backdrop-filter: blur(6px); opacity: 0; visibility: hidden;
   transition: opacity var(--quick), visibility 0s linear var(--quick); }
 .scene-rail[data-fold="folded"].unfolded .lenses-fold { opacity: 1; visibility: visible; transition: opacity var(--quick); }
 /* Its glitter: the cut filled, still, with the Atlas colour of what the folded lenses hold, or neutral; the facets
    drawn over it in the rail's ink. The one designed element coloured so (AGENTS.md, the colour grammar). */
-.rail-mark.lenses-mark .glint { position: absolute; inset: 9px; background: var(--glint, rgba(236, 230, 217, .16));
+.rail-mark.lenses-mark .glint { position: absolute; inset: 9px; background: var(--glint, var(--ivory-16));
   clip-path: polygon(33.3% 18.75%, 66.7% 18.75%, 83.3% 39.6%, 50% 83.3%, 16.7% 39.6%); opacity: .9; }
 .rail-mark.lenses-mark .facets { position: relative; stroke-width: 1.2; }
 /* Unused, the diamond fades (the owner, 28 December, DR-382: "the diamond would be the only thing left and it can fade
    when not in use"): with its ground where it is the rail's one mark, and by itself beside a way's; one holding
-   something fades less. Whole again under the hand, the keys or unfolded; F and a finger find it where it stands. */
+   something fades less. Whole again reached by the keys or unfolded, and never by a hand going over it (OR-13518). */
 .scene-rail { transition: opacity var(--quick); }
-.scene-rail:has(> .lenses-mark):not(.unfolded, :hover, :focus-within, :has(> .rail-mark:not(.lenses-mark))) { opacity: .55; }
-.scene-rail:has(> .glinting):not(.unfolded, :hover, :focus-within, :has(> .rail-mark:not(.lenses-mark))) { opacity: .85; }
-.scene-rail:not(.unfolded, :hover, :focus-within) > .lenses-mark.dim { opacity: .35; }
+.scene-rail:has(> .lenses-mark):not(.unfolded, :focus-within, :has(> .rail-mark:not(.lenses-mark))) { opacity: .55; }
+.scene-rail:has(> .glinting):not(.unfolded, :focus-within, :has(> .rail-mark:not(.lenses-mark))) { opacity: .85; }
+.scene-rail:not(.unfolded, :focus-within) > .lenses-mark.dim { opacity: .35; }
 .rail-mark { all: unset; box-sizing: border-box; position: relative; display: inline-grid; place-items: center; width: 40px;
-  height: 40px; border-radius: 50%; cursor: pointer; color: rgba(236, 230, 217, .94);
+  height: 40px; border-radius: 50%; cursor: pointer; color: var(--ivory);
   transition: color var(--quick), background var(--quick), opacity var(--quick); }
 /* Thick enough to read at a glance over a painting (the external critique of 3 December, OR-7503: thin and faint). */
 .rail-mark .rail-glyph { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2;
@@ -402,13 +404,13 @@
 /* No ground behind a mark that is not on (OR-8296: a hover's or the keys' ground had been left behind a mark after a
    press, a square behind it): its ink brightens, and the keys' focus is a ring at its edge. */
 .rail-mark:is(.lit, .glinting, :has(> .pip, > .pip-icon, > .unread)):hover { color: var(--ivory); }
-.rail-mark:focus-visible { color: var(--ivory); outline: 1.5px solid rgba(236, 230, 217, .55); outline-offset: -1.5px; }
+.rail-mark:focus-visible { color: var(--ivory); outline: var(--focus); outline-offset: -2px; }
 /* What a mark marks, named on the page under it while a hand or the keys are on it (OR-8537: "at the least a hover names
    the kind of thing it marks"), never by the browser's own hover text (OR-79). Only where the rail stands at the foot
    of the page, with nothing told under it to float over; at the top of a phone, whose finger does not hover, it is the
    mark's name to a reader. */
 @media (min-width: 900px) and (orientation: landscape) {
-  .rail-mark[data-names]::after { content: attr(data-names); position: absolute; right: 0; top: calc(100% + 9px); padding: 1px 8px; border-radius: 8px; background: rgba(12, 13, 17, .86); color: var(--ivory);
+  .rail-mark[data-names]::after { content: attr(data-names); position: absolute; right: 0; top: calc(100% + 9px); padding: 1px 8px; border-radius: var(--radius-control); background: rgba(12, 13, 17, .86); color: var(--ivory);
     font: 500 var(--fs-caption)/1.45 var(--do); white-space: nowrap; pointer-events: none; opacity: 0; }
   .rail-mark[data-names]:hover::after, .rail-mark[data-names]:focus-visible::after { opacity: 1; }
 }
@@ -427,9 +429,9 @@
      or to the screen's edge (the owner, 11 November). */
   .shell.scene-full .world-page.scale-scene .world-body > .focus { top: auto; left: 0; right: 0; bottom: 0;
     /* Below the place's name and line, never over them (the contact sheet, 12 November: the panel had cut the line),
-       nor over a head grown taller (a name on two lines, the sky's sign under it: --bar-h, Scrolled.useTall), whose
+       nor over a head grown taller (a name on two lines, the sky's sign under it: --bar-now, HeadYield), whose
        foot of 44px the panel's own 32px of head room may share. */
-    max-height: min(calc(var(--vh) - var(--safe-t) - 96px), calc(var(--vh) - var(--bar-now, var(--bar-h, 0px)) + 40px));
+    max-height: min(calc(var(--vh) - var(--safe-t) - 96px), calc(var(--vh) - var(--bar-now, 0px) + 40px));
     /* A scrim, not a box (the owner, 16 November): the painting stays present and darkens toward its foot, edge to edge,
        while what is told and chosen stays inside the safe margins and clear above the rail (11 November). */
     box-sizing: border-box; padding: 32px var(--safe-x) calc(var(--safe-b) + 64px); border: 0; box-shadow: none;
@@ -460,11 +462,11 @@
   .scene-rail[data-fold="folded"] .rail-mark { width: 31px; height: 31px; }
   .scene-rail[data-fold="folded"] .lenses-fold { padding: 4px 3px; right: calc(100% + 4px); }
   .scene-rail[data-fold="folded"] .rail-mark.lenses-mark .glint { inset: 6.5px; }
-  /* Under the place's name, its hour and the purse as they stand (--bar-h, the bar measured: Scrolled.useTall), less
+  /* Under the place's name, its hour and the purse as they stand (--bar-now, the bar measured: HeadYield), less
      the bar's own foot; never over them where they run to three lines (the purse's line had come 1 px under the faces
      at 390: test/talk-reached-browser). */
   .shell.scene-full .world-page.scale-scene .surface :is(.portraits, .lens-strip) {
-    top: max(calc(var(--safe-t) + 96px), calc(var(--bar-now, var(--bar-h, 0px)) - 30px));
+    top: max(calc(var(--safe-t) + 96px), calc(var(--bar-now, 0px) - 30px));
     bottom: auto; left: var(--safe-x); right: var(--safe-x); }  /* A crowd in two rows at most, small faces and their names said to a reader (OR-503: four rows of named faces had
      stood over the telling and the rows under it). */
   .shell.scene-full .world-page.scale-scene .surface .portraits.crowd > li { flex: 0 0 34px; min-width: 34px; }
@@ -502,7 +504,7 @@
    word. Frames, outlines and surfaces round it stay neutral (the owner, 11 November). */
 .pip { display: inline-block; flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--pip);
   box-shadow: 0 0 0 2px rgba(10, 11, 14, .85); pointer-events: auto; }
-.pip.faint { width: 7px; height: 7px; opacity: var(--cond-afar); box-shadow: 0 0 0 1px rgba(236, 230, 217, .55), 0 0 0 3px rgba(10, 11, 14, .7); }
+.pip.faint { width: 7px; height: 7px; opacity: var(--cond-afar); box-shadow: 0 0 0 1px var(--ivory-55), 0 0 0 3px rgba(10, 11, 14, .7); }
 .portrait { position: relative; }
 .portraits .portrait > .pip { position: absolute; z-index: 2; top: 1px; left: calc(50% + 15px); }
 .rail-mark > .pip { position: absolute; top: 6px; right: 6px; }
@@ -514,7 +516,7 @@
 /* A likeness with nothing to open: a quiet button, which says why beneath it when touched (see WorldStage.Still). */
 .portraits button.portrait.still { all: unset; box-sizing: border-box; position: relative; display: grid; justify-items: center;
   gap: 4px; cursor: default; }
-.portraits button.portrait.still:focus-visible { outline: 1px solid var(--edge-strong); outline-offset: 3px; }
+.portraits button.portrait.still:focus-visible { outline: var(--focus); outline-offset: var(--focus-gap); }
 .portrait .still-why { position: absolute; top: calc(100% + 4px); left: 50%; transform: translateX(-50%); width: max-content;
   max-width: 14rem; padding: 4px 8px; font: italic 400 12.5px/1.35 var(--told); color: var(--ivory); text-align: center;
   background: rgba(12, 13, 17, .88); border: 1px solid var(--edge); z-index: 3; }
@@ -540,7 +542,7 @@
     background: linear-gradient(0deg, rgba(8, 9, 12, .92) 0%, rgba(8, 9, 12, .82) 48%, rgba(8, 9, 12, .5) 64%,
       rgba(8, 9, 12, 0) 80%); }
   .world-page.scale-scene .focus .told-col p,
-  .world-page.scale-scene .focus .glance p { text-shadow: 0 1px 3px rgba(0, 0, 0, .85); }
+  .world-page.scale-scene .focus .glance p { text-shadow: var(--halo); }
 }
 /* On a wide screen held level, the telling on the painting itself; on a phone the panel stays. */
 @media (min-width: 900px) and (orientation: landscape) {
@@ -553,7 +555,7 @@
     background: linear-gradient(270deg, rgba(8, 9, 12, .9) 0%, rgba(8, 9, 12, .82) 36%, rgba(8, 9, 12, .5) 50%,
       rgba(8, 9, 12, 0) 64%); }
   .world-page.scale-scene .focus .told-col p,
-  .world-page.scale-scene .focus .glance p { text-shadow: 0 1px 3px rgba(0, 0, 0, .85); }
+  .world-page.scale-scene .focus .glance p { text-shadow: var(--halo); }
 }
 .world-page.scale-scene .glance .led { gap: 4px; }
 .world-page.scale-scene .glance .openers { border-top: 0; }
@@ -577,19 +579,19 @@
   list-style: none; display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-end;
   right: calc(var(--panel-w) + var(--safe-x, 28px) + 24px); }
 .lens-tile { all: unset; box-sizing: border-box; position: relative; display: grid; justify-items: center; gap: 4px;
-  width: 78px; padding: 6px 4px 4px; border-radius: 8px; cursor: pointer; color: var(--ivory);
+  width: 78px; padding: 6px 4px 4px; border-radius: var(--radius-control); cursor: pointer; color: var(--ivory);
   background: rgba(10, 11, 14, .55); backdrop-filter: blur(3px); }
-.lens-tile:hover, .lens-tile:focus-visible { background: rgba(236, 230, 217, .12); }
-.lens-tile.chosen { background: rgba(236, 230, 217, .18); }
+.lens-tile:hover, .lens-tile:focus-visible { background: var(--edge); }
+.lens-tile.chosen { background: var(--ivory-16); }
 .lens-tile.dim { opacity: var(--cond-idle); }
 /* A tile with nothing to picture is its name and its pip, a chip: a row of empty circles had said nothing (the
    contact sheet, 12 November: Go's dots, Look's six eyes). */
 .lens-tile.bare { width: auto; max-width: 14rem; display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px;
-  border-radius: 999px; }
+  border-radius: var(--radius-pill); }
 .lens-tile.bare .lens-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .lens-tile.bare .lens-glyph { font-size: 13px; color: var(--dim); }
 .lens-face { width: 52px; height: 52px; border-radius: 50%; overflow: hidden; display: grid; place-items: center;
-  border: 1px solid rgba(236, 230, 217, .35); background: rgba(14, 15, 19, .7); }
+  border: 1px solid var(--ivory-35); background: rgba(14, 15, 19, .7); }
 .lens-face img { width: 100%; height: 100%; object-fit: cover; }
 .lens-face .lens-glyph { font: 400 22px/1 var(--do); color: var(--ivory); }
 .lens-face .emblem { width: 28px; height: 28px; fill: none; stroke: var(--ivory); stroke-width: 1.4; }
@@ -599,7 +601,7 @@
 .lens-tile.bare > .pip-icon { position: static; }
 .lens-tile.bare > .pip { position: static; }
 .lens-name { font: 500 11.5px/1.2 var(--do); text-align: center; max-width: 100%; overflow: hidden;
-  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; text-shadow: 0 1px 2px rgba(0, 0, 0, .8); }
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; text-shadow: var(--halo); }
 
 /* A thing that can change the world, drawn among the touches (a posted notice beyond the four, something of yours
    here, a thing found to look at): a row like the acts led with, its words in sentence case and its line at the left,
@@ -608,11 +610,9 @@
 .world-page.scale-scene .glance .openers { display: flex; flex-direction: column; align-items: stretch; gap: 4px; }
 .world-page.scale-scene .glance .openers > :not(.as-act) { align-self: flex-start; }
 
-/* A crowd (more than a row holds): only those with something for the company (their pip), and the company, are named
-   under their likenesses; anyone else's name comes up under them at a touch or the keys, in the same place (Mission 21's
-   scenes: fifteen names cut short, "Aldous F…", "Thessal…", had made the picture's foot a list). */
-.world-page .surface .portraits.crowd li:not(.toned, .stake, .companion, .danger) .portrait .pn { visibility: hidden; }
-.world-page .surface .portraits.crowd li:is(:hover, :focus-within) .portrait .pn { visibility: visible; }
+/* A crowd (more than a row holds): everyone is named under their likeness, whole, on two lines where it is long. Names had
+   come up only under a hand (OR-13518), since cut short they had made the picture's foot a list ("Aldous F…"). */
+.world-page .surface .portraits.crowd .portrait .pn { white-space: normal; }
 
 /* ---- The painting whole, the words on solid ground (the Spectrum's lesson for the painted page, OR-2556: "the
    painting fills the screen; the words sit on solid ground"). The place's painting fills the stage edge to edge at
@@ -728,12 +728,12 @@
 /* ---- The place's head gives way, never the rows nor the newest telling (OR-8718, the lead's call of 19 December; see
    HeadYield, which measures and chooses). Where the panel stands under the head, it is never less tall than what it
    must hold (--need: the newest paragraph whole and the rows under it), up to the zone's top; and where the head as it
-   is would stand in that room, it is set smaller (compact), then to its name, where, when and how deep, and the purse
-   (least; the hour stays in the heading once said, OR-9898), then lifted into the band over the safe zone, which nothing touched is in (lifted); as wide as what stands
-   beside it leaves (--head-w), and at the very last cut at its foot (--head-h). The painting stays whole behind. Read
+   is would stand in that room, it is set smaller and lifted into the band over the safe zone, which nothing touched is
+   in (lifted), and stays so on that screen; then without the aim (least; the hour stays in the heading once said,
+   OR-9898); as wide as what stands beside it leaves (--head-w), and at the very last cut at its foot (--head-h). The painting stays whole behind. Read
    from the page as HeadYield measures it (data-over: the head over the panel, as on a phone or an upright tablet),
    not from a size. Each measure is the part's it is written on, and nothing within it is styled again for it; the bar's
-   height is the page's (--bar-h), but while a fit is tried, theirs who stand by it (--bar-now; OR-12923). ---- */
+   height is theirs who stand by it (--bar-now; OR-12923), never the page's (OR-13486). ---- */
 @property --need { syntax: '*'; inherits: false; }
 @property --told-high { syntax: '*'; inherits: false; }
 @property --head-w { syntax: '*'; inherits: false; }
@@ -741,27 +741,25 @@
 @property --bar-now { syntax: '*'; inherits: false; }
 @property --faces-top { syntax: '*'; inherits: false; }
 :root .shell.scene-full .world-page.scale-scene[data-over] .world-body > .focus.focus {
-  max-height: max(min(calc(var(--vh) - var(--safe-t) - 96px), calc(var(--vh) - var(--bar-now, var(--bar-h, 0px)) + 40px)),
+  max-height: max(min(calc(var(--vh) - var(--safe-t) - 96px), calc(var(--vh) - var(--bar-now, 0px) + 40px)),
     min(var(--need, 0px), calc(var(--vh) - var(--safe-t)))); }
 /* With who is here under the head, the panel under them (scale.css), as tall as it must be all the same. */
 :root .shell.scene-full .world-page.scale-scene:is(.talking, :has(.surface .portraits))[data-over]
   .world-body > .focus.focus {
-  max-height: max(calc(var(--vh) - var(--bar-now, var(--bar-h, 200px)) - 48px), min(var(--need, 0px), calc(var(--vh) - var(--safe-t)))); }
+  max-height: max(calc(var(--vh) - var(--bar-now, 200px) - 48px), min(var(--need, 0px), calc(var(--vh) - var(--safe-t)))); }
 /* Set smaller, the head keeps who is here under it and under the rail's foot, the panel under them. */
 .shell.scene-full .world-page.scale-scene[data-head] :is(.world-body > .focus, .surface :is(.portraits, .lens-strip)) {
-  --faces-top: max(calc(var(--rail-foot, 0px) + 8px), calc(var(--bar-now, var(--bar-h, 0px)) - 8px)); }
+  --faces-top: max(calc(var(--rail-foot, 0px) + 8px), calc(var(--bar-now, 0px) - 8px)); }
 :root .shell.scene-full .world-page.scale-scene[data-head] .surface :is(.portraits, .lens-strip) { top: var(--faces-top); }
 :root .shell.scene-full .world-page.scale-scene:is(.talking, :has(.surface .portraits))[data-head]
   .world-body > .focus.focus {
   max-height: max(calc(var(--vh) - var(--faces-top) - 78px), min(var(--need, 0px), calc(var(--vh) - var(--safe-t)))); }
 .shell.scene-full .world-page.scale-scene[data-head] > .world-bar { padding-bottom: 28px; }
-.shell.scene-full .world-page.scale-scene[data-head="lifted"] > .world-bar {
+.shell.scene-full .world-page.scale-scene[data-head] > .world-bar {
   padding-top: max(calc(env(safe-area-inset-top) + 8px), 16px); }
 :root .shell.scene-full .world-page.scale-scene[data-head] > .world-bar .title-block {
   max-width: var(--head-w, calc(100% - var(--rail-room, 132px))); max-height: var(--head-h, none); overflow: hidden;
-  margin: calc(var(--rail-under, 0px) - 8px) -12px -8px; padding: 8px 12px; }
-:root .shell.scene-full .world-page.scale-scene[data-head="lifted"] > .world-bar .title-block { margin-top: -8px; }
-.shell.scene-full .world-page.scale-scene[data-head] > .world-bar .chapter { margin: 0 0 2px; font-size: 10px; }
+  margin: -8px -12px; padding: 8px 12px; }
 :root .shell.scene-full .world-page.scale-scene[data-head] > .world-bar h1.place { margin: 0 0 3px; font-size: 16px;
   line-height: 1.2; }
 .shell.scene-full .world-page.scale-scene[data-head] > .world-bar .when { gap: 0 8px; font-size: 10.5px; line-height: 1.4;
@@ -771,6 +769,5 @@
 /* The purse and the aim run on one line there, parted as the purse's own counts are, at their own line's height. */
 .shell.scene-full .world-page.scale-scene[data-head] > .world-bar .title-block { font-size: 10.5px; line-height: 1.4; }
 .shell.scene-full .world-page.scale-scene[data-head] > .world-bar .stage-purse + .stage-aim::before { content: ' · '; }
-.shell.scene-full .world-page.scale-scene[data-head] > .world-bar .sky-sense { margin-top: 2px; }
-.shell.scene-full .world-page.scale-scene:is([data-head="least"], [data-head="lifted"]) > .world-bar
-  :is(.chapter, .stage-aim, .sky-sense) { display: none; }
+.shell.scene-full .world-page.scale-scene[data-head] > .world-bar :is(.chapter, .sky-sense),
+.shell.scene-full .world-page.scale-scene[data-head="least"] > .world-bar .stage-aim { display: none; }

@@ -6,6 +6,7 @@ import { Typography } from '../presentation/typography';
 import type { Offered } from './runner';
 import { Doable, type Row } from '../presentation/doable';
 import type { Question } from '../frame/talk-question';
+import { WayOut } from '../frame/way-out';
 import type { Choice } from '../presentation/choice-list';
 
 // What can be said to each of the people here, as the engine holds it (MT-18, mt18-grouping.md): a row within a
@@ -73,6 +74,12 @@ export class RunnerTalks {
       return [{ ...base, ...r.folds ? { label: Typography.plain(r.alone ?? r.label) } : {}, does: r.command, aspects,
         marks: this.marked(base.marks, r), ...r.note && !known ? { note: r.note } : {} }];
     });
+  }
+  // What the talk is left by, where no row of it is (TalkAsked.dismiss, DR-332): beside its rows, in the rest.
+  static away({ talk }: Question): Offered[] {
+    const away = talk && WayOut.of({ talk });
+    return away?.command ? [{ id: away.command, label: away.label, type: 'talk', marks: [], does: away.command,
+      aspects: [] }] : [];
   }
   // A row's marks as the question asks it: what it asks before it is done (Grave) is said on it, as the page asks it,
   // where the scene's offer of the same act had none (a companion's battleaxe sold at the counter, unasked: OR-2890).

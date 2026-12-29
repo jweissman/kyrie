@@ -10,7 +10,7 @@ title: The Book of Faces
 // asked what he saw. He is needed at the Drawing, because the Serene calls the Urn. He is moved neither by proof nor by
 // argument but by seeing someone sit bare in front of him and be all right.
 SITUATION cooperage-scene at cooperage_floor
-[id cooperage_scene] [when publicHours()] *A long low shed of staves and shavings, smelling of oak and boiled water and, very faintly, of something that is nearly fear. Hoops are stacked to the roof on one side and, on the other, barrels in the middle of becoming barrels. At a bench under the one window a broad man in a white-and-gold mask sits adzing a stave, and does not stop when you come in.*
+[id cooperage_scene] [when publicHours()] *A long low shed of staves and shavings, smelling of oak and boiled water and, faintly, of something that is nearly fear. Hoops are stacked to the roof on one side and, on the other, barrels in the middle of becoming barrels. At a bench under the one window a broad man in a white-and-gold mask sits adzing a stave, and does not stop when you come in.*
 [id cooperage_night] [when privateHours()] *The cooperage at night is oak-dark and rain-loud. A single lamp burns on the bench. The man in the white-and-gold mask has not taken it off.*
 ---
 PERSON hobb: the Serene, at cooperage_floor
@@ -44,7 +44,7 @@ SITUATION read-hobb with hobb
 *He has not turned his head for the whole of the time you have been in the room: not to look at the door, not at the lamp, not at you. A man who will not turn his head is a man who knows precisely what he would see.*
 (check insight fair) (time 5) (learn hobb_afraid)
 OTHERWISE:
-*He is a broad man in a mask and he is very quiet. You do not know what the quiet is made of.*
+*He is a broad man in a mask and he is quiet. You do not know what the quiet is made of.*
 // Three ways in, and one needs no tongue at all: help him at the bench.
 > [id help_cooper] [if hobbOpen] [unless hobbHelped] Take the other end of the stave and help him bend the hoop
 *A cask is one of the few things in the world that does not mind a stranger. You hold the hoop and he drives it, and neither of you speaks, and after the third barrel he says, to the stave, in the low voice:*

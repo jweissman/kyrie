@@ -95,15 +95,15 @@ Feature: Aims and the gold thread
     In: an aim across the hex
     Test: is not held before the map is had, and is led by the map once it is; none held ever lies dead
 
-  Scenario: leads every life creation offers on s0 to the stair under the stones by gold within twelve acts
+  Scenario: leads every life creation offers on s0 into the vault under the church, or down to the stair, by gold within twelve acts
     Spec: test/features/world/gold-to-the-deep.pin.test.ts
     In: World › Gold to the deep
-    Test: leads every life creation offers on s0 to the stair under the stones by gold within twelve acts
+    Test: leads every life creation offers on s0 into the vault under the church, or down to the stair, by gold within twelve acts
 
-  Scenario: leads the jar of day from the shrine to the fallen stones by gold, at every place on the way
+  Scenario: leads the jar of day from the shrine to the stair under the fallen stones by gold, at every place on the way
     Spec: test/features/world/gold-past-the-errand.pin.test.ts
     In: World › Gold past the errand
-    Test: leads the jar of day from the shrine to the fallen stones by gold, at every place on the way
+    Test: leads the jar of day from the shrine to the stair under the fallen stones by gold, at every place on the way
 
   Scenario: leads one alone from the shrine to the stair and to the help there by gold, and she goes along
     Spec: test/features/world/gold-to-help.pin.test.ts
@@ -511,10 +511,10 @@ Feature: Aims and the gold thread
     Status: closed (8 Dec, befe9c796; closed 17 Dec in the lead's review of the sprint's backlog): the followed aim kept in
       view on the resting scene beside the purse, its title and its parts done counted (AimSaid.resting)
 
-  Scenario: lights what it carries in the dark at the stair, and goes on into the barrow, never back to the stones
+  Scenario: lights what it carries in the dark under the church, and goes on into the barrow, never back up
     Spec: test/features/world/gold-to-the-deep.pin.test.ts
     In: World › Gold to the deep
-    Test: lights what it carries in the dark at the stair, and goes on into the barrow, never back to the stones
+    Test: lights what it carries in the dark under the church, and goes on into the barrow, never back up
 
   Scenario: leads the Spectrum's walk to the stair under the fallen stones, and to a fight below it
     Spec: test/features/world/gold-to-the-deep.pin.test.ts
@@ -620,6 +620,19 @@ Feature: Aims and the gold thread
     In: the aim followed and its next step
     Test: is never a room that would only bring about what is done already
 
+  @OR-13179 @P1 @defect
+  Scenario: At the door of a wood or a ruin, the gold goes to whoever the aim is toward
+    Wanted: An aim to ask somebody for something, who is known to be in a house beside the green, leads to that house from
+      the green. In the village it had led into the woods, since old stones may be seen there and to know of them ends
+      the aim, and at the wood's edge back to the house. Acceptance: outside a site, what the site could teach is no step
+      while whoever the aim is toward is known to be elsewhere
+    Spec: test/small/aim-lead.test.ts
+    In: the aim followed and its next step
+    Test: is whoever it is toward, where the company was told they are, and no wood beside the way that could teach as much
+    Status: closed (28 Dec, village-hired): two of the site's eight reading lives had gone up to the woods and back on the
+      way to the healer they had resolved to ask. Their work has been the church's since, so the fragment holds it
+    When: M22-beta, Game
+
   @OR-11001 @P1 @defect
   Scenario: The one way home past a band the company could not beat is led still, and says who is there
     Wanted: A hurt company deep in a site, whose only way home, or to a light, passes a band it reckons could end the
@@ -644,7 +657,7 @@ Feature: Aims and the gold thread
     In: the way to a bed, a snare on the quick way
     Test: goes the other way from two rooms off, as it does from beside it
     Status: closed (27 Dec, cold13-asks-1227): where the way home goes, further on, over a snare the company knows, the
-      way round it is taken from every room (AimCare.bed)
+      way round it is taken from every room (Homeward.way)
     When: M22-beta, Game
 
   @OR-11109 @P2
@@ -770,6 +783,18 @@ Feature: Aims and the gold thread
     Test: leads to someone it was only told would come, before other work, and says who and where
     Sources: OR-11544
 
+  Scenario: Somebody told of who is not where they were said to be is looked for there once, and the page leads there no more
+    Spec: test/small/told-and-gone.test.ts
+    In: somebody told of who is not where they were said to be
+    Test: is looked for there once, and not again
+    Sources: OR-12948; DR-510
+
+  Scenario: A journey stopped short is gone on with after what the aim asks first where the company stands, which alone is gold
+    Spec: test/village-crypt.test.ts
+    In: the crypt under the village's church
+    Test: is gone on to, a journey stopped short of it, after what the aim asks first: somebody at hand, a light lit
+    Sources: OR-12949; DR-510
+
   Scenario: The way to the hands an aim waits on is led from each room on the way out to them
     Spec: test/small/gold-stops.test.ts
     In: an aim that has come to a stop
@@ -847,6 +872,18 @@ Feature: Aims and the gold thread
     In: an aim set aside because it waited
     Test: is taken up again first once someone has come along, by the player's own press, and the page says why
     Sources: OR-11543
+
+  @OR-13409 @P1 @requirement
+  Scenario: An aim whose way on is held by more than the company can take waits, and other work leads
+    Wanted: Told at the king's door that the hall was more than they could take, s0's warrior was led home and down to it
+      again three times over, for a friend who made no odds and for a night slept, with the way to the Lull told him at
+      his eleventh move. A door no more open than it was is led to no more, until something has changed that bears on it.
+    Spec: test/barred-aim-waits.test.ts
+    In: an aim whose way on is more than the company can take
+    Test: waits, whatever else is done, and other work leads
+    Status: closed (28 Dec, barred-waits): asked of the company as it is, so that somebody who makes the odds opens it
+      again. At home, other work comes before the rooms still unseen; none followed, before that aim, the life's own or no
+    When: M22-beta, Game
 
   Scenario: An aim that could be tried again, passed over for a job, is not led to before the job is done (OR-11789)
     Spec: test/aim-again.test.ts
@@ -959,7 +996,7 @@ Feature: Aims and the gold thread
   Scenario: What is left of a site past a fight that could fell the one who plays, the hurt rest first and come back whole
     Spec: test/small/gold-rests-hurt.test.ts
     In: the gold hurt, what is left of a site past a fight that could fell the one who plays
-    Test: leads to a rest first under three quarters, out of the site and not back in, and says why
+    Test: leads to a rest first under half, out of the site and not back in, and says why; not for less, below
 
   Scenario: One hurt so, where a bed is let, is led to it by day, and not out to the site again
     Spec: test/small/gold-rests-hurt.test.ts
@@ -1118,6 +1155,17 @@ Feature: Aims and the gold thread
       way out of the place, never beside a danger, in the dark or with somebody down
     When: M22-beta, Game
 
+  @OR-13421 @P1 @defect
+  Scenario: A find led first puts another row off the page than the one the page's own line names
+    Wanted: At a haulage shaft's foot talirawe's warrior read "Your aim's way on is to the haulage way, at a risk", and a
+      lump of star-iron, put before the four, had taken that row off the page
+    Spec: test/small/finds-first.test.ts
+    In: what lies here for the taking
+    Test: puts another off the four than the row the page's own line names
+    Status: closed (28 Dec, gold-reds-1228): the find takes the place of the last row that the line does not name
+      (FindsFirst)
+    When: M22-beta, Game
+
   @OR-13071 @P1 @defect
   Scenario: What takes its time is done on the way back from a band that would fell the company, not beside it
     Wanted: s0's mage, Thea down at the stair's foot, was led in gold to bind her wounds beside the forgotten wraiths,
@@ -1169,9 +1217,10 @@ Feature: Aims and the gold thread
       kite's warrior, 28 December
     Spec: test/small/gold-follows-the-job.test.ts
     In: a job taken up
-    Test: leads on, once done, to the one other part of the same job taken on meanwhile, and not to one of two
-    Status: closed (28 Dec, goldstops2-1229): of the parts of a job, those that arose as another ended had been followed,
-      and none held already (Pursuit.meanwhile); where an aim was set aside for it, that is gone back to, as before
+    Test: leads on, once done, to its next step taken on meanwhile, as its author says, and to nothing where none is said
+    Status: closed (28 Dec, goldstops2-1229; why-aims-1229): of the parts of a job, those that arose as another ended had
+      been followed, and none held already. The herbalist's rats are written as the next step of his takings, and his
+      takings of his rats (Objective … after; data/generation/works/renewal.kyrt), where a name had told it (OR-12937)
     When: M22-beta, Game
 
   @OR-13141 @P2 @defect
@@ -1324,6 +1373,18 @@ Feature: Aims and the gold thread
       shut and nothing there opens it, and a gate that only its hour opens is still gone to and waited for
     When: M22-beta, Game
 
+  @OR-13212 @P2 @defect
+  Scenario: An act of the aim's that has failed twice is led again once it is worth another try
+    Wanted: An act that has failed twice is never led again, and the page then says that nothing can be done here, over
+      the act | aims-1229, 28 December (tried on Skelder Moor before OR-13206)
+    Spec: test/small/spent-try.test.ts
+    In: an act of the aim's that has failed twice
+    Test: gives way to other work meanwhile, and is come back to when it is worth another try, the page saying so
+    Status: closed (28 Dec, stories-1231): an act that has failed twice is led again once a night is slept or a day has
+      turned, the company is larger, or its chance is better; until then the page says that it failed and what would
+      make it worth another, and leads to other work, never that nothing can be done here (TriedAgain)
+    When: M22-beta, Game
+
   @OR-13192 @P2 @defect
   Scenario: An aim that waits names nobody it could be moved on by as one to ask along who is no help to it
     Wanted: At Glenwatch's edge the page said that an aim to get past a door under the hill waits, while asking a goat,
@@ -1331,4 +1392,218 @@ Feature: Aims and the gold thread
       the branch as it stood that morning, and not since
     Status: open (28 Dec): acceptance: the held lane's kite warrior, followed past the doors, reads no act on Bramble as
       the aim's (ProcessView.advancedBy)
+
+  @OR-13180 @P1 @defect
+  Scenario: A deed done is said to be done
+    Wanted: s2's warrior hung the fisherman's lamp at the 63rd move and was told only that the aim was over; of the aims
+      of sixteen led lives, eighty moves each, nineteen of eighty-eight ended with neither met nor lapsed said |
+      scripts/census/ends.ts, 28 December
+    Spec: test/small/aim-ended.test.ts
+    In: an aim that denies one thing, and says no more
+    Test: is met by what a rule does in answer to the act, and not by what a rule does at its hour
+    Status: closed (28 Dec, untils-1229): nineteen to none, seventy-nine met and nine lapsed. AimsConcluded reads the one
+      thing denied (KyrObjectives.denied), brought about by the act and not by the hour (ActBrought); aims that deny none or
+      several name their end, but for six of the world's and seventeen of the adventures', which
+      test/small/aims-ended-told counts
+    When: M22-beta, Game
+
+  @OR-13259 @P1 @defect
+  Scenario: An aim held only while nothing threatens lapses at a barrow's door, and the game goes on
+    Wanted: The village's aim to tell the priest of her bushel, held while the company is in no peril, stopped the game as
+      they went in at a barrow: "within compares what is bound". What the aim stood on was asked a piece at a time, and
+      a piece that only compares what the rest has found is no question by itself | test/founders-bushel, 28 December
+    Spec: test/founders-bushel.test.ts
+    In: the founder's bushel
+    Test: is an aim of the village's, and leads nobody out of a place where something means them harm
+    Status: closed (28 Dec, testimony-1229): AimsConcluded asks no such piece by itself (compares). And s0's warrior is no
+      longer led up out of the barrow half seen to talk of a corn-measure
+    When: M22-beta, Game
+
+  @OR-13333 @P1 @defect
+  Scenario: A light is not led to where it would burn no longer than the one that burns
+    Wanted: s0's thief, no torch left in the pack, was led at the back-stone to have the cleric cast Light over each of
+      the four, twice each, and again at the stair's foot: a Light of the first level lasts ten minutes, and is in its last minutes
+      as soon as it is cast | the village's walks, 28 December
+    Spec: test/small/light-lit-from-the-last.test.ts
+    In: a light in its last minutes
+    Test: goes out in no breath it is cast in, and is no reason to cast another no longer
+    Status: closed (28 Dec, village-3): a light is led to before the one that burns goes out only where it would burn
+      longer than that has left (AimRelit.longer, by the caster's level: Lights.burns). s0's thief is led to Light cast once
+      at the back-stone, and on down
+    When: M22-beta, Game
+
+  @OR-13334 @P1 @defect
+  Scenario: The way to a place above the ground is never led by a stair under it
+    Wanted: with the aim at the old ride in the woods, s0's gold set out from the healer's house for the stair under the
+      fallen stones, went back by the vault and the crypt to the church, and set out for the stair again, round and round |
+      the repetition census on the village, 28 December
+    Spec: test/small/ways-in-above.test.ts
+    In: the ways into a site, for an aim at one of its places
+    Test: to a place above the ground are those above it
+    Status: closed (28 Dec, village-3): the places outside a site that it is entered from had held the stair that comes
+      up in it. To a place above the ground, none of them is under it (AimPlaces.fronts)
+    When: M22-beta, Game
+
+  @OR-13335 @P2 @requirement
+  Scenario: A Light of the first level lasts more than a room or two
+    Wanted: Ten minutes a level is one watch of the world's time, and an act in the deep takes one: a company that sees by
+      a first-level caster's Light has it cast again at every other room, a press each time. The spell's length in the
+      deep's own time, or cast again without a press while the caster has it ready
+    Status: open (28 Dec): seen on s0's thief and in test/small/light-lit-from-the-last
+    When: M22-beta, Game
+
+  @OR-13387 @P2 @defect
+  Scenario: An aim taken up says that the one before it is kept
+    Wanted: "You make it your aim to ask Aiden. The one before it, to bring the tuning-stone up out of the old halls
+      under the beeches, is kept among your aims." The first aim had gone with no word of it, and was thought lost for
+      sixty presses | the impatient presser's cold play of the live village, 28 December (v3-11, P83)
+    Spec: test/small/aim-row-resolve.test.ts
+    In: the row that takes up an aim worded as a question
+    Test: says that the aim followed until then is kept, by its own words, and says it of none let go or never taken
+    Status: closed (29 Dec, played-pages-1229): told with the taking up, where the aim before it is held still
+      (HeldActs.made)
+    When: M22-beta, Game
+
+  @OR-13338 @P2 @defect
+  Scenario: A spell of light is one row, whoever of the company it may be cast on
+    Wanted: A caster's light is offered once in the dark, where a page had held a row for each of the company.
+    Spec: test/small/light-lit-from-the-last.test.ts
+    In: a light in its last minutes
+    Test: is one row by a spell, whoever of the company it may be cast on
+    Status: closed (28 December, village-4): a light spell is offered once in the dark by each caster, on the first of the company it may be cast on.
+    When: A company of two or more stands in the dark with a caster.
+
+  @OR-13339 @P2 @defect
+  Scenario: A wait until dark is one press in a village whose folk come and go
+    Wanted: Waiting until dark is one press on the green, where each neighbour come in from the fields had broken it off: three presses for one evening.
+    Spec: test/small/village-hours.test.ts
+    In: the hours those for hire keep
+    Test: are told of as a wait goes on, and break off none but one kept watch in
+    Status: closed (28 December, village-4): a wait until dark on the green goes on as neighbours come in from the fields and go, each told of; only watching is broken off.
+    When: A company waits out of doors where people keep their hours.
+
+  @OR-13380 @P2 @defect
+  Scenario: The ways on never take the place of a move in a game being played
+    Wanted: With a hand of cards or a riddle before the company, each of its moves is on the first page, where More ways… had put the fourth move on the next.
+    Spec: test/small/place-rows-gathered.test.ts
+    In: the ways of a place of more rows than two pages hold
+    Test: give the four to the moves of what the company is engaged in, every one of them
+    Status: closed (28 December, village-4): the moves of cards or a riddle hold the first page while the company is engaged, and the ways are not gathered into it.
+    When: A company sits down to cards at a place of many ways.
+
+  Scenario: is whoever it is toward, where the company was told they are, and no wood beside the way that could teach as much
+    Spec: test/small/aim-lead.test.ts
+    In: the aim followed and its next step
+    Test: is whoever it is toward, where the company was told they are, and no wood beside the way that could teach as
+      much
+
+  @OR-13420 @P1 @defect
+  Scenario: The first page of a life in debt comes at once
+    Wanted: The first page of a life in debt comes as soon as any other's: what its aim waits for is not looked for in the company's purse, fourteen days ahead.
+    Spec: test/small/aim-waits-by-story-days.test.ts
+    In: an aim that waits for a day its story counts
+    Test: is never looked for in the company's purse, whatever pays it by the hour
+    Status: closed (28 December, suite-mends-1228): the first page of a life in debt comes in 0.2 s, where it stood twelve; what its aim waits for is looked for in nothing the company's purse holds, however many days ahead, and is asked last, where a night's level is to be taken.
+    When: the page of an aim is led
+
+  @OR-13441 @P1 @defect
+  Scenario: A fight's page is no page the place led by: the aim is never said to have stopped where a fight was
+    Wanted: A thing knocked over in the choir of the old halls, and a fight come of it, "Nothing at the choir bears on your aim now: what it waits on is still to be found" was said in the next room, nothing gold, with rooms of the halls still to see | impatient-presser-v3-11, P79, 28 December
+    Spec: test/small/page-read-only.test.ts
+    In: a reading of the page
+    Test: is the page an act was chosen from, never one of the fight that came of it
+    Status: closed (29 December, blind-gold-1): each page drawn in a fight, the act that began it still under way, had been remembered in place of the page the act was chosen from, and that the aim goes no further there with it. Only a page of the place is remembered (Narrator.shown). No led life could show it: they draw no page in a fight.
+    When: A fight comes of an act, and the game is played on the page.
+
+  @OR-13442 @P1 @defect
+  Scenario: Where a room beside this one is gone by for the fight in it, the page says so
+    Wanted: The humming in the stone was "louder toward the tuning-room, the way to the singing door", and the gold went to the singing-school, back, and to the cantors' rooms, with no word in the choir of why the tuning-room was not the way | impatient-presser-v3-11, P65 to P78, 28 December
+    Spec: test/small/quiet-room-first.test.ts
+    In: the rooms of a site still to be seen
+    Test: are led to with the reason said, where one beside this holds a fight the company could fall in
+    Status: closed (29 December, blind-gold-1): "In the tuning-room is a fight you could fall in. Not yet seen: the singing-school." It had been said only where the gold turned back (SiteRest.turned); it is said where the gold goes on by such a room too (SiteRest.passed).
+    When: The gold goes on into one room of a site beside another that is feared.
+
+  @OR-13415 @P2 @defect
+  Scenario: The ways out of a place stand behind one row, never two
+    Wanted: On the village's green at phone size, "More ways…" stood over "Ways and time ›": the gate and the smithy were
+      behind the first, and the road out was on the page the second turns to | the village looked at, 28 December
+    Spec: test/small/place-rows-gathered.test.ts
+    In: the ways of a place of more rows than two pages hold
+    Test: are every one of them behind that row or before it, and none on the page after
+    Status: closed (28 Dec, ways-row-1228): More ways… has every way that its page does not lead with, where the three
+      pages it asks on hold them, as they do a village's green's six; else as few as bring the place to two pages
+
+  @OR-13417 @P2 @defect
+  Scenario: Whoever keeps a house in a town is known to be found at it
+    Wanted: Deep in the barrow, with word of a sister to ask of Finnan, the page said "Nobody has told you where Finnan
+      is", in a village whose green has the row "To Finnan's house" | s0's commoner led, step 153, 28 December
+    Spec: test/a-keeper-out.test.ts
+    In: somebody an aim is toward, not where the company has seen them
+    Test: is looked for at the house they keep, by its sign, never met
+    Status: closed (28 Dec, few-topics-1228): whoever lets a bed or sells wares under a roof is looked for there once
+      the company knows a way to the door, met or not; anybody else it has seen to be gone was last seen somewhere, and that
+      is said
+    When: M22-beta, Game
+
+  @OR-13448 @P2 @defect
+  Scenario: Hands wanted for a place come out of are asked one after another in the town, before the company sets out again
+    Wanted: Kite's thief went home from Palelake's pillared hall for Sarra Godsell on the market-place, back to the
+      hounds, and home again for Caradoc, who had been in the taproom the first time: 43 of her hundred moves went back
+      the way she came | the met reading of sixteen led lives, 29 December
+    Spec: test/hands-asked-together.test.ts
+    In: more hands wanted for a place come out of
+    Test: are asked one after another in the town, before the company sets out again
+    Status: closed (29 Dec, turned-back-1): while what is left of a place lies past a fight that one of the company
+      could fall in, whoever would come for the coin it has and is in the same town is led to, one person at a time
+      (HandsSought.more). One who asks more than the purse is never led to
+    When: M22-beta, Game
+
+  @OR-13449 @P2 @defect
+  Scenario: Ground the company knows under a town is gone over in one walk, home and down again
+    Wanted: Of 477 moves that sixteen led lives made back over their own ground, 345 were rooms gone straight through, a
+      press each: the church's crypt, the bone-house, the vault and the stair, down and up again every time | the met
+      reading of 29 December
+    Spec: test/known-ground.test.ts
+    In: ground the company knows
+    Test: is gone over in one walk home from the bottom of a ruin under the church, and in one down again
+    Status: closed (29 Dec, turned-back-1): the rooms been to under a town, and a site's with nothing left in them, are
+      walks for the gold alone (SiteWalks.under), and the gold goes by a way made sure too (AimStride). They are no more
+      rows of a page
+    When: M22-beta, Game
+
+  @OR-13482 @P1 @defect
+  Scenario: The journey set out on is gold where it is the step that the aim asks
+    Wanted: On her way down to ask Orabel along, stopped in the dark of the crypt and her candle lit, Wenna had a page
+      with nothing gold on it: the walk to the stair was the aim's step, and the journey held, which is the same walk,
+      stood plain in its place | the named specs of 29 December, on pufopude
+    Spec: test/small/one-way-one-row.test.ts
+    In: a journey held
+    Test: is gold where it is itself the step that the aim asks, and says why
+    Status: closed (29 Dec, whole-walk-1): a journey held is plain beside the aim's step here, and gold where it is that
+      step (Glance.held)
+    When: M22-beta, Game
+
+  @OR-13483 @P2 @defect
+  Scenario: The way out from under a town is said in the same words on every page
+    Wanted: In the cellar under a corn-store the page said "To the camp" of the walk that its compass and the terminal
+      call "Out to the camp" | the interior walk in the browser, 29 December
+    Spec: test/small/under-the-town-led-up.test.ts
+    In: under a town, gone through
+    Test: leads up by the way open, marked, never into the crypt to listen at a barred stair
+    Status: closed (29 Dec, whole-walk-1): the page's rows of walks take their word from the engine's
+      (WalkRows.towards)
+    When: M22-beta, Game
+
+  @OR-13489 @P1 @defect
+  Scenario: The gold back toward a site she has only been told the way to goes whole over ground she has walked
+    Wanted: Finnan paid with his bell, the aim is a crown in the barrow, whose stair she has not yet seen: from his house
+      the gold went to the green, then the church, then the crypt, a press each, all of it walked that morning. Four
+      led lives took nine presses from home to down again where others took four | the loop's gate, On demand
+      52525200340
+    Spec: test/small/gold-strides.test.ts
+    In: the gold over walked ground
+    Test: goes whole toward a site by the ground it knows, the way into the site only told
+    Status: closed (29 Dec, walk-home-1): the way toward such a site is read whole (AimLeading.mouths,
+      AimActing.along), where only its first step had been
     When: M22-beta, Game

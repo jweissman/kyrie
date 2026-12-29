@@ -29,7 +29,7 @@ export class EconomyLoop {
     if (/^sell_/.test(act)) { return 'sale'; }
     if (/_paid\b|_reward|bounty|claim/.test(act)) { return 'reward'; }
     if (/^(take_item|take_pile|take_out|search)/.test(act) && coin > 0) { return 'found'; }
-    if (/^(buy_item|buy_goods|haggle)/.test(act)) { return 'gear'; }
+    if (/^(buy_item|buy_goods|buy_lot|haggle)/.test(act)) { return 'gear'; }
     if (/^(take_lodging|work_keep|bed|rest)/.test(act)) { return 'lodging'; }
     if (/^(recruit|hire|pay_)/.test(act) || /(join|fee)/.test(act)) { return 'hand'; }
     return rations < 0 && coin === 0 ? 'eaten' : 'other';
@@ -49,8 +49,8 @@ export class EconomyLoop {
         => Promise<Trip>; standing: (s: PlaySession) => boolean };
       await QuantityExpeditions.run(0, { grammar: true }, seed);
       const s = this.session!, seen = new Map<string, Set<string>>();
-      if (rations !== undefined) { this.ration(s, rations); }
       for (let n = 1; n <= most && s.campaign.running && run.standing(s); n++) {
+        if (rations !== undefined) { this.ration(s, rations); }
         const trip = await run.trip(s, n, seen);
         trips.push(trip);
         const ledger = this.ledger.splice(0);
@@ -64,7 +64,8 @@ export class EconomyLoop {
   private static readonly commands = new WeakMap<PlaySession, PlaySession['command']>();
   private static ledger: Ledger[] = [];
   private static session?: PlaySession;
-  // A harness's reach into the life begun (as test/lantern's): the rations it sets out with.
+  // A harness's reach into the life begun (as test/lantern's): the rations it has as it sets about each expedition,
+  // before it buys any for it.
   private static ration(s: PlaySession, n: number) {
     const c = s.campaign as unknown as { world: World; commit(w: World): void };
     c.commit(c.world.apply([{ kind: 'set', call: ModuleWriter.call('quantity', 'party', 'rations'),

@@ -3,10 +3,10 @@ import { Tiny } from '../support/tiny';
 import { GoldBreach } from '../support/gold-breach';
 import { DeepSounds } from '../../src/world/deep/deep-sounds';
 import { SiteRest } from '../../src/presentation/site-rest';
-import { AimHurt } from '../../src/presentation/aim-hurt';
+import { Homeward } from '../../src/presentation/homeward';
+import { Outing } from '../../src/presentation/outing';
 import type { Campaign } from '../../src/campaign/campaign';
 import type { CreatureStore } from '../../src/creature-store';
-import type { Promoted } from '../../src/presentation/glance-types';
 import type { Screen } from '../../src/presentation/screen-types';
 
 // The gold into somewhere not yet been at low health (OR-10194; the impatient presser's first cold run, P138: at five
@@ -63,13 +63,12 @@ describe('the gold at low health, the way on into somewhere not yet been', () =>
   it('leads to a bed first under half, says why, and keeps its contract', async () => {
     const t = Hurt.to(await Hurt.delving(), most => Math.floor(most / 2) - 1);
     expect(t.gold.map(a => a.label)).toEqual(['To the inn, for a bed']);
-    expect(t.glance.need).toContain(AimHurt.said);
+    expect(t.glance.need).toContain(Outing.hurt);
     expect(GoldBreach.of(t.campaign, t.glance, t.screen)).toBeUndefined();
     await t.play('To the inn');
     // Reaching the inn must keep the lead on the bed. The yard is already visited.
     expect(GoldBreach.of(t.campaign, t.glance, t.screen)).toBeUndefined();
-    expect(t.gold[0]?.choice).toBe('t__keeper#talk');
-    const bed = t.gold[0]?.for;
+    const bed = t.gold[0]?.command;
     expect(bed).toMatch(/^take_lodging\(/);
     await t.perform(bed!);
     expect(t.screen.party[0]!.hp).toBe(t.screen.party[0]!.maxHp);
@@ -95,6 +94,24 @@ describe('the gold at low health, the way on into somewhere not yet been', () =>
     expect(t.screen.party[0]!.hp).toBeGreaterThan(2);
     expect(t.gold.map(a => a.label)).not.toContain('Tend yourself: use a day tonic');
   }, 30000);
+  // Porthalen's warrior, hurt in the old drain with nothing known against the undercroft past it, was led three rooms
+  // up to the corn-store's straw and down again, and the hour it took had the vault's keeper fall on her (OR-13412).
+  it('leads on under a town, no longer way home put before the next place of it; and to a bed next door', async () => {
+    const under = town.replace('Passage track "the track to the barrow" is path between yard and mound.', `
+      Place cellar "the cellar" is room within town underground 1 down.
+      Place drain "the old drain" is room within town underground 1 down.
+      Passage hatch "the hatch" is stair between yard and cellar.
+      Passage run "the run" is path between cellar and drain.
+      Passage grate "the grate" is path between drain and mound.`)
+      .replace('"the barrow\'s mouth" is room outdoors', '"the undercroft" is room within town underground 1 down');
+    const t = (await Tiny.start(under, { horizon: ['services', 'needs'],
+      party: [{ name: 'Tam', raceId: 'human', classId: 'warrior' }] })).follow('delve');
+    for (const way of ['inn_door,t__inn', 'inn_door,t__yard', 'hatch,t__cellar', 'run,t__drain']) {
+      await t.perform(`go(t__${way})`);
+    }
+    Hurt.to(t, most => Math.floor(most / 2) - 1);
+    expect([t.glance.turn?.why, t.gold.map(a => a.label)]).toEqual(['hurt', ['To the undercroft']]);
+  }, 30000);
   // An heir led straight from the healer back to the barrow, Hob at one of twelve beside her, fell with him in the hall
   // of the bones (OR-11106). A friend only wounded is no stop: one blow from falling, they are.
   it('leads to a bed first for a friend one blow from falling, and names them; not for one with a wound', async () => {
@@ -102,15 +119,15 @@ describe('the gold at low health, the way on into somewhere not yet been', () =>
     expect(t.gold.map(a => a.label)).toEqual(['To the inn, for a bed']);
     expect(t.glance.need).toContain('Hob is hurt: rest before you go on into what you have not seen.');
     expect(GoldBreach.of(t.campaign, t.glance, t.screen)).toBeUndefined();
-    const wounded = Hurt.to(await Hurt.delving('Hob'), most => Math.ceil(most / 2), 1);
+    const wounded = Hurt.to(await Hurt.delving('Hob'), most => Math.ceil(most * 3 / 4), 1);
     expect(wounded.gold.map(a => a.label)).toEqual(["To the barrow's mouth"]);
   }, 30000);
   // Read after 25 December's rule of under a quarter, a mage at one of four was led down again to what had felled her.
   it('counts a friend at a quarter, or at their last hit point, as one blow from falling', () => {
-    const led = (hp: number, maxHp: number) => AimHurt.homeward('you', { party: [{ id: 'you', name: 'Ilse', hp: 9, maxHp: 9 },
-      { id: 'mage', name: 'Bex', hp, maxHp }] as unknown as Screen['party'] }, [{ choice: 'on', exit: 'on', why: 'unvisited' }] as unknown as Promoted[],
-    () => ({ choice: 'bed', label: 'To bed', exit: 'home', kind: 'way', whys: [], marks: [], order: 0 }))[0]!.choice;
-    expect([led(1, 4), led(1, 3), led(3, 12), led(2, 4), led(1, 1)]).toEqual(['bed', 'bed', 'bed', 'on', 'on']);
+    const low = (hp: number, maxHp: number) => !!Outing.who('you', { place: {}, path: [], party: [
+      { id: 'you', name: 'Ilse', hp: 9, maxHp: 9, conditions: [] },
+      { id: 'mage', name: 'Bex', hp, maxHp, conditions: [] }] } as unknown as Screen);
+    expect([low(1, 4), low(1, 3), low(3, 12), low(2, 4), low(1, 1)]).toEqual([true, true, true, false, false]);
   });
 });
 
@@ -138,16 +155,18 @@ describe('the gold hurt, what is left of a site past a fight that could fell the
     for (const to of ['track,t__mound', 'adit,t__mouth', 'drift,t__hall']) { await t.perform(`go(t__${to})`); }
     return Hurt.to(t, hp);
   };
-  it('leads to a rest first under three quarters, out of the site and not back in, and says why', async () => {
-    const t = await walked(most => Math.ceil(most * 3 / 4) - 1), led: string[] = [];
+  // Below, a hurt begins at half (OR-13282): less than that is no reason to turn back, and the way at a risk is said.
+  it('leads to a rest first under half, out of the site and not back in, and says why; not for less, below', async () => {
+    expect((await walked(most => Math.ceil(most * 3 / 4) - 1)).glance.need).not.toContain(Outing.hurt);
+    const t = await walked(most => Math.ceil(most / 2) - 1), led: string[] = [];
     const whole = () => t.screen.party[0]!.hp === t.screen.party[0]!.maxHp;
     for (let n = 0; n < 6 && !whole(); n++) {
-      expect(t.glance.need).toContain(AimHurt.braced);
+      expect(t.glance.need).toContain(Outing.hurt);
       expect(GoldBreach.of(t.campaign, t.glance, t.screen)).toBeUndefined();
       led.push(t.gold[0]!.label);
       await t.perform(t.gold[0]!.command!);
     }
-    expect(led).toEqual(['To the mouth of the workings, toward a bed', "Out to the barrow's mouth, toward a bed",
+    expect(led).toEqual(["Out to the barrow's mouth, toward a bed",
       'Make camp and sleep']);
     expect(t.gold.map(a => a.label)).toEqual(['Into the old workings']);
   }, 30000);
@@ -155,12 +174,11 @@ describe('the gold hurt, what is left of a site past a fight that could fell the
   it('leads to the bed where she stands, and once whole on again', async () => {
     const t = await walked(most => Math.ceil(most * 3 / 4) - 1);
     for (const to of ['drift,t__mouth', 'adit,t__mound', 'track,t__yard', 'inn_door,t__inn']) { await t.perform(`go(t__${to})`); }
-    expect(t.glance.need).toContain(AimHurt.braced);
-    expect(t.gold[0]?.choice).toBe('t__keeper#talk');
-    expect(t.gold[0]?.for).toMatch(/^take_lodging\(/);
+    expect(t.glance.need).toContain(Outing.hurt);
+    expect(t.gold[0]?.command).toMatch(/^take_lodging\(/);
     expect(GoldBreach.of(t.campaign, t.glance, t.screen)).toBeUndefined();
-    await t.perform(t.gold[0]!.for!);
-    expect(t.glance.need ?? []).not.toContain(AimHurt.braced);
+    await t.perform(t.gold[0]!.command!);
+    expect(t.glance.need ?? []).not.toContain(Outing.hurt);
   }, 30000);
   // Out in the town, nothing known to bear on another aim: the workings, set aside for their fight, were taken up again
   // over a room not yet seen, and led back to the same fight (OR-12375: two hours' road, fowigono's warrior).
@@ -219,7 +237,7 @@ describe('a company badly hurt, with no aim followed', () => {
   it('is led from the stair up toward the bed, not in again, and plain', async () => {
     const t = Hurt.to(await walked(...about), low);
     await t.perform('go(t__adit,t__stair)');
-    expect(led(t)[0]).toBe('Up to the yard');
+    expect(led(t)[0]).toBe('Up to the yard, toward a bed');
     expect(t.gold).toEqual([]);
   }, 30000);
   // Whole, it had been led in again, the first of two ways both gone by; it is the way toward the town since OR-11106
@@ -227,11 +245,11 @@ describe('a company badly hurt, with no aim followed', () => {
   it('is led toward the town too, whole, and told of no hurt', async () => {
     const t = await walked(...about, 'go(t__adit,t__stair)');
     expect(led(t)[0]).toBe('Up to the yard');
-    expect(t.glance.need ?? []).not.toContain(AimHurt.said);
+    expect(t.glance.need ?? []).not.toContain(Outing.hurt);
   }, 30000);
   it('is led at the bed to whoever gives it, before the shops not yet seen', async () => {
     const t = Hurt.to(await walked('go(t__inn_door,t__inn)'), low);
-    expect(led(t)[0]).toBe('Talk to Branwen about a bed');
+    expect(led(t)[0]).toBe('Take a pallet by the fire · 1 coin');
   }, 30000);
   // The dead are not hurt, and no bed mends them (OR-11696): a thief of s22, whole, her friend dead beside her, was led
   // to the same bed nine times running, by day and by night, and nothing came of any.
@@ -239,10 +257,10 @@ describe('a company badly hurt, with no aim followed', () => {
     const t = await Tiny.start(workings.replace('of 1 at yard', 'of 2 at yard'), { horizon: ['services', 'needs', 'discovery'],
       party: ['Tam', 'Hob'].map(name => ({ name, raceId: 'human' as const, classId: 'warrior' as const })) });
     await t.perform('go(t__inn_door,t__inn)');
-    expect(led(Hurt.to(t, () => 1, 1))[0]).toBe('Talk to Branwen about a bed');
+    expect(led(Hurt.to(t, () => 1, 1))[0]).toBe('Take a pallet by the fire · 1 coin');
     Hurt.slay(t, 1);
     expect(t.screen.party[1]!.conditions).toContain('Dead');
-    expect(led(t)).not.toContain('Talk to Branwen about a bed');
+    expect(led(t)).not.toContain('Take a pallet by the fire · 1 coin');
   }, 30000);
 });
 
@@ -268,7 +286,9 @@ describe('a company badly hurt, its aim held off', () => {
     expect(t.glance.need?.join()).toContain('the troll is there, and beyond the company as it is');
     expect(led()).toEqual(['To the stope']);
     Hurt.to(t, most => Math.floor(most / 2) - 1);
-    expect(led()).toEqual(['Out to the stair under the stones, toward a bed', 'To the stope']);
+    // Gold, for it is the aim's next step now, and told why (OR-13331); the ways further in are among the place's.
+    expect(led()).toEqual(['Out to the yard, toward a bed']);
+    expect([t.gold.length, t.glance.need]).toEqual([1, expect.arrayContaining([Outing.hurt])]);
   }, 30000);
 });
 
@@ -291,20 +311,20 @@ describe('the gold led out of a site for a hurt', () => {
   const low = (most: number) => Math.floor(most / 2) - 1;
   it('leads out of its first room, and says why', async () => {
     const t = Hurt.to(await walked(), low);
-    expect(t.gold.map(a => a.label)).toEqual(['Out to the stair under the stones, toward a bed']);
-    expect(t.glance.need).toContain(AimHurt.said);
+    expect(t.gold.map(a => a.label)).toEqual(['Out to the yard, toward a bed']);
+    expect(t.glance.need).toContain(Outing.hurt);
   }, 30000);
   it('goes on to the bed from the page outside, saying why, and in again once mended', async () => {
     const t = await walked('adit,t__stair'), led: string[] = [];
     expect(t.gold.map(a => a.label)).toEqual(['Into the old workings']);
     Hurt.to(t, low);
     for (let n = 0; n < 6 && t.screen.party[0]!.hp < t.screen.party[0]!.maxHp; n++) {
-      expect(t.glance.need).toContain(AimHurt.said);
+      expect(t.glance.need).toContain(Outing.hurt);
       expect(GoldBreach.of(t.campaign, t.glance, t.screen)).toBeUndefined();
       led.push(t.gold[0]!.label);
       await t.perform(t.gold[0]!.for ?? t.gold[0]!.command!);
     }
-    expect(led).toEqual(['Up to the yard, toward a bed', 'To the inn, for a bed', 'Talk to Branwen about a bed']);
+    expect(led).toEqual(['Up to the yard, toward a bed', 'To the inn, for a bed', 'Take a pallet by the fire · 1 coin']);
     await t.play('To the yard');
     expect(t.gold.map(a => a.label)).toEqual(['Set out for the old workings']);
   }, 30000);
@@ -313,15 +333,36 @@ describe('the gold led out of a site for a hurt', () => {
 // Come home hurt to one's own bed, it is the step there: the same warrior was led out of his loft again, twice over, by
 // the way he had come up.
 describe('the hurt in their own room', () => {
-  const way = { choice: 'exit:inn', label: 'To the inn', why: 'advance', marks: [], continues: true };
   const cands = [{ choice: 'exit:inn', kind: 'way', whys: ['advance'], exit: 'inn' },
     { choice: 'company/0:Sleep in your own room', command: 'sleep_own_room(party,loft,loft)', kind: 'other',
       does: 'sleep_own_room', whys: ['night', 'home'], label: 'Sleep in your own room', marks: [] }];
-  const led = (hp: number) => AimHurt.rested('party', { party: [{ ref: 'party', hp, maxHp: 14, name: 'Tam' }], path: [],
-    exits: [{ id: 'inn', visited: true }] } as never, { acts: [way], cands, world: { braces: false } } as never,
-  () => undefined)?.acts[0]?.choice;
+  const led = Homeward.mend(undefined as never, { people: [] } as never, cands as never, { who: 'party', dying: false });
   it('are led to sleep there before they are led out by the way they came', () => {
-    expect(led(6)).toBe('company/0:Sleep in your own room');
-    expect(led(14)).toBeUndefined();
+    expect(led?.choice).toBe('company/0:Sleep in your own room');
   });
+});
+
+// Told of a man at Brookwatch who might come along, a debtor of kahitude, whole, was led for him into Silverford's inn,
+// the nearer bed (OR-13411). What the way home is wanted for is asked with it.
+describe('the way home, a bed on the road nearer than the town', () => {
+  const road = `
+    Place holm "Holm" is settlement.
+    Place yard "the yard" is room within holm outdoors.
+    Place ford "the ford" is room outdoors.
+    Place wayside "the wayside inn" is room indoors.
+    Passage lane "the lane" is path between yard and ford.
+    Passage door "the door" is door between ford and wayside.
+    Person keeper "Branwen" at wayside { Profession innkeeper. Peaceable. Offers lodging "a pallet by the fire" for 1 coin. }
+    Company party "You" of 1 at yard. Initially Set quantity(party, gold) to 5.
+    Goal false.`;
+  it('goes to the bed for a bed, and to the town for the town', async () => {
+    const t = await Tiny.start(road, { horizon: ['services', 'needs'],
+      party: [{ name: 'Tam', raceId: 'human', classId: 'warrior' }] });
+    for (const way of ['lane,t__ford', 'door,t__wayside', 'door,t__ford']) { await t.perform(`go(t__${way})`); }
+    const to = new Map(t.screen.exits.map(e => [e.id, e.destination.id]));
+    const ways = t.screen.exits.map(e => ({ choice: e.id, kind: 'way', exit: e.id, whys: [], label: e.id, marks: [] }));
+    const goes = (want: 'bed' | 'town') =>
+      to.get(Homeward.way(t.campaign, t.screen, ways as never, want).bed?.exit ?? '');
+    expect([goes('bed'), goes('town')]).toEqual(['t__wayside', 't__yard']);
+  }, 30000);
 });

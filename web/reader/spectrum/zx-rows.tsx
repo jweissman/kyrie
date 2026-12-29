@@ -16,8 +16,9 @@ import { useEffect, useState, type CSSProperties } from 'react';
 // left bar"), its words (the row's intent where the engine gives one, OR-2223, else its label), under them what more is
 // said of it (an aside: why it is shut, how many are left), and at the right what it costs where it is bought or sold.
 // No digit is drawn; the keys 1 to 9 still take a row of the page shown, unseen. Nothing in a row ever runs sideways
-// out of its cells: its words and aside wrap in the column, its price keeps its own (the owner, 29 November: a long
-// subtitle had flexed a trade's row off the page) or, of several parts on a phone, stands under them (OR-12275). Taken
+// out of its cells: its words and aside wrap in the column, a ware's price keeps its own (the owner, 29 November: a long
+// subtitle had flexed a trade's row off the page), and what an act stakes stands under its words where their line has no
+// room for both (OR-13467). Taken
 // as the engine says: at a press, or where it says hold, read at a press and taken by a hold or by Enter pressed again
 // (Press). Nothing here decides what it does.
 export interface ZxRow {
@@ -55,10 +56,13 @@ export class ZxRows {
   static words(id: string, label: string, depths: Depths, note?: string): Pick<ZxRow, 'label' | 'say' | 'more' | 'price'> {
     const d = depths?.[id];
     if (!d) { return { label, ...note ? { say: note } : {} }; }
-    const own = RowDepth.unstaked(note, d.stake), { costs, rest } = RowDepth.weighed(d, d.intent, own ? { note: own } : {});
+    const own = RowDepth.unstaked(note, d.stake, d.intent), { costs, rest } = RowDepth.weighed(d, d.intent, own ? { note: own } : {});
     const say = costs.join(' · '), more = rest.join(' · ');
     return { label: d.intent, ...say ? { say } : {}, ...more ? { more } : {}, ...d.stake ? { price: d.stake } : {} };
   }
+  // Whether what stands at a row's right is words (what an act stakes: "easily won", "1h · one try"), which give way to the
+  // row's own, or a ware's price, a number in its column.
+  static stakes(price: string): boolean { return Number.isNaN(Number(price)); }
   // What is said of a row lit: what its press costs or risks, then the rest.
   static said(row: Pick<ZxRow, 'say' | 'more'>): string { return [row.say, row.more].filter(Boolean).join(' · '); }
   // What a held row says once it is read, by the hand or the keys alike: that a second press takes it (OR-11208).
@@ -69,8 +73,17 @@ export class ZxRows {
   static tone(mark: Attested | undefined): string | undefined { return mark?.tone ?? undefined; }
   static held(row: ZxRow): boolean { return Presses.held(row.press); }
   // The row the light is on as a screen comes: the first with something still to give, a question already answered or a
-  // row that cannot be taken passed over (Enter pressed again had asked the same question again), else the first.
-  static first(rows: readonly Pick<ZxRow, 'spent' | 'shut'>[]): number { return Math.max(0, rows.findIndex(r => !r.spent && !r.shut)); }
+  // row that cannot be taken passed over (Enter pressed again had asked the same question again), else the first that
+  // can be taken, else the first.
+  static first(rows: readonly Pick<ZxRow, 'spent' | 'shut'>[]): number {
+    const fresh = rows.findIndex(r => !r.spent && !r.shut);
+    return Math.max(0, fresh < 0 ? rows.findIndex(r => !r.shut) : fresh);
+  }
+  // The row a page of a screen lights: the one it asks for, and never one that cannot be taken while another can (a
+  // counter's page of wares dearer than the purse; the elders' one row, refused, over the way back: OR-12464).
+  static lights(rows: readonly Pick<ZxRow, 'spent' | 'shut'>[], asked: number): number {
+    return rows[asked]?.shut ? ZxRows.first(rows) : asked;
+  }
   // The Atlas's indicator may be a gradient, even a flowing one (the owner, 1 December: "this is allowed to be a
   // gradient, even a flowing one, on every platform"; the dress's third exception, spectrum.css): a bar of several
   // opportunities is a gradient of their colours, top to bottom and round again, that flows down it once in `flows`
@@ -118,7 +131,7 @@ export class ZxRows {
         inverse={lit} down={!!row.shut} />}
       <span className="zx-words">{row.chosen ? '* ' : ''}{row.label}
         {(row.aside ?? row.shut) && <span className="zx-aside">{row.aside ?? row.shut}</span>}</span>
-      {row.price ? <span className={`zx-price${row.dear ? ' dear' : ''}${row.price.includes(' · ') ? ' parts' : ''}`}>{row.price}</span>
+      {row.price ? <span className={`zx-price${row.dear ? ' dear' : ''}${ZxRows.stakes(row.price) ? ' stake' : ''}`}>{row.price}</span>
         : ZxRows.held(row) && !row.shut ? <span className="zx-hold">{ZxRows.hold}</span> : null}
     </>;
     const cls = `zx-row${lit ? ' lit' : ''}${armed ? ' armed' : ''}${row.shut ? ' shut' : ''}${row.spent ? ' spent' : ''}`

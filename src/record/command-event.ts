@@ -9,6 +9,8 @@ export interface CampaignEvent {
   // Opponents met in person, as they stood when the fight began.
   foeGroup?: string;
   foes?: RememberedFighter[];
+  // Fought by copies of the company (a straw man, a glass's doubles): nobody bears its wounds after it.
+  rehearsed?: true;
   resolution?: CommandResolution;
   action: string; elapsed: number; changes: string[];
   // What came into the world by it, by its installation (OR-10483): who and what each holds is the module's to say.
@@ -31,6 +33,8 @@ export interface CampaignEvent {
   // Who said the words after it: its transition's (Transitions.speaker), kept with what was told so that every
   // client reads it from the record (OR-2501's durable telling), never from the act looked up again.
   speaker?: string;
+  // Whose talk with the company was over with it, by no leave taken of them (TalkOver, OR-13285).
+  parted?: string[];
   // An activity broken off before it had run its course (a wait, a rest, a search), by what came: the response says
   // what broke it off.
   cut?: true;
@@ -55,8 +59,9 @@ export interface CampaignEvent {
   // The places its telling named (ToldNames, ToldPlaces, OR-10202): the leads it gave, kept as told.
   places?: string[];
   // Of a journey's last leg as the journey returns it, never kept: what its legs before brought (see Travel.way);
-  // kept: what a leg did to the company, never held for a look.
-  way?: { text: string; kept?: true; consequences?: ActConsequence[] }[];
+  // kept: what a leg did to the company, never held for a look. taught: words that taught the company something it did
+  // not know, by what they were made from (TaughtInPassing), told whatever the room.
+  way?: { text: string; kept?: true; taught?: string; consequences?: ActConsequence[] }[];
   // Of a word said as its talk opened, at one press (FourAsks), as the session returns it, never kept: what the talk's
   // opening told, a greeting, or the question the one spoken with put (OR-10820; see Spoken.greeted).
   greeted?: Pick<CampaignEvent, 'voiced' | 'perceptions' | 'unsaid'>;

@@ -5,9 +5,11 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import type { Browser, Page } from 'playwright-core';
 import { SiteBuild } from '../src/cli/site-build';
+import { LensPages } from './support/lens-pages';
 import { MonoBrowser } from './support/mono-browser';
 import { Rail } from './support/rail';
 import { RunnerSpeed } from './support/runner-speed';
+import { SetOut } from './support/set-out';
 
 // Every input answered at once (OR-91; the owner, 18 November: "we really should never have a user input that we don't
 // respond to immediately somehow"), and nothing held (OR-185, 23 November: "No long presses"; a journey had been held
@@ -90,18 +92,31 @@ class Answered {
     for (let turn = 0; turn < 8; turn++) {
       await this.mapped(page);
       if (await page.locator(this.ways.of).count()) { return true; }
-      const more = page.locator('[data-act="place:more"]:visible');
+      // The ways the four have no room for are under a row of their own (More ways…: WaysRow), before the page after.
+      const ways = page.locator('[data-act="place:kind:ways"]:visible');
+      const more = await ways.count() ? ways : page.locator('[data-act="place:more"]:visible');
       if (!await more.count() && await page.locator('.rail-mark.opens-go').count()) {
         await Rail.open(page, 'go').catch(() => undefined);
-        await Answered.idle(page);
-        await this.mapped(page);
-        return !!await page.locator(this.ways.of).count();
+        return this.lensed(page);
       }
       if (!await more.count()) { return false; }
       await more.first().click();
       await Answered.idle(page);
     }
     return !!await page.locator(this.ways.of).count();
+  }
+  // Through the places lens's own pages, a town's own ways first among them and its houses a page on (the Lucky Phoenix
+  // of a landing whose four lead with the aim's way, its people and its notice).
+  private static async lensed(page: Page): Promise<boolean> {
+    for (let turn = 0; turn < 8; turn++) {
+      await Answered.idle(page);
+      await this.mapped(page);
+      if (await page.locator(this.ways.of).count()) { return true; }
+      const more = page.locator(LensPages.pager);
+      if (!await more.count()) { return false; }
+      await more.first().click();
+    }
+    return false;
   }
   // Each way drawn that is a journey over the country, marked so on the page: one the place's own choices do not hold
   // by a step (go), which are the map's.
@@ -296,7 +311,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('every input answered at once', () =
     page.on('pageerror', e => errors.push(String(e)));
     await page.goto(opened(file));
     await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
-    await page.click('[data-action="start"]');
+    await SetOut.now(page);
     await page.waitForSelector('[data-mode="explore"]', { timeout: 120000 });
     await Answered.idle(page);
     return { context, page, errors };
@@ -309,8 +324,8 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('every input answered at once', () =
     // A talk opened, and a reply in it (not its leave-taking).
     const talk = await Answered.gesture(page, () => Answered.press(page, '[data-act$="#talk"]', touch));
     const reply = await Answered.gesture(page, () => Answered.press(page,
-      '[data-mode="talk"] [data-act]:not([data-act$="#leave"]):not([data-act$="#talk"])', touch));
-    await page.locator('[data-act$="#leave"]').first().click().catch(() => undefined);
+      '[data-mode="talk"] [data-act]:not([data-act$="#leave"]):not([data-act="talk:leave"]):not([data-act$="#talk"])', touch));
+    await page.locator(':is([data-act$="#leave"], [data-act="talk:leave"], [data-control="page-away"])').first().click().catch(() => undefined);
     await Answered.idle(page);
     // A journey set out on from the map (none in a1's first town, whose four lead over the country to the map, OR-159):
     // the map opened, a place further off viewed, and its Travel to pressed once.
@@ -360,7 +375,9 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('every input answered at once', () =
     return played.get(key)!;
   }
   const sizes = [[1280, 800, false], [390, 844, true]] as const;
-  it.each(sizes)('at %ix%i (touch: %p): an act, a talk and its reply at once, and a journey at one press, once',
+  // Its sizes written out, for the row it proves names each case (OR-13486; scripts/features/coverage).
+  it.each([[1280, 800, false], [390, 844, true]] as const)(
+    'at %ix%i: an act, a talk and its reply at once, and a journey at one press, once',
     async (width, height, touch) => {
       const { act, talk, reply, journey, errors, felt } = await measured(width, height, touch);
       // Each row drawn taken within the budget of its press; and over the ways taken after, at their p95.

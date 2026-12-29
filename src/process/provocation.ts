@@ -1,4 +1,4 @@
-import { DeclaredReads, type Operator, type World } from 'kyr-lang';
+import { LineIndex, DeclaredReads, type Operator, type World } from 'kyr-lang';
 import { Conjuncts } from '../campaign/conjuncts';
 import { Demands } from './demands';
 import { Ways } from './ways';
@@ -82,7 +82,8 @@ export class Provocation {
   // (DeepSounds' heard, or an author's own; OR-9547: never known by the observation's name).
   // Or told of anywhere, where no place is given.
   private static heard(world: World, band: string, here?: string): boolean {
-    return (world.module.observations ?? []).some(o => (!here || o.place === here) && (o.aspect === 'sound' || o.aspect === 'sign')
+    const told = world.module.observations;
+    return (here ? LineIndex.of(told).placed(here) : told ?? []).some(o => (o.aspect === 'sound' || o.aspect === 'sign')
       && Conjuncts.asks(o.when, 'at', band) && world.test(o.when));
   }
   private static holds(world: World, name: string, ...args: string[]): boolean {

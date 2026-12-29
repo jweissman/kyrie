@@ -45,8 +45,8 @@ describe('the town\'s leads', () => {
       // Seen, an aim to ask about it, by the place its asker keeps: who that is, a company may not have met, and it had
       // then known "of no way there" (OR-12372).
       const at = { innkeeper: 'taproom', merchant: 'shop', priest: 'shrine' }[l.ask];
-      expect(text).toContain(`Objective ${id}_asking when knows(party, ${id}_seen) and not ${id}_led(party) and not `
-        + `(been(party, ${room}) or been(party, ${way})) toward ${t}_${l.ask} by ${t}_${at} "Ask at {${t}_${at}} about ${l.about}.".`);
+      expect(text).toContain(`Objective ${id}_asking when knows(party, ${id}_seen) and not `
+        + `(been(party, ${room}) or been(party, ${way})) until ${id}_led(party) toward ${t}_${l.ask} by ${t}_${at} "Ask at {${t}_${at}} about ${l.about}.".`);
       expect([`region__${id}_asking`, `region__${id}_aim`, `region__${t}_job1_aim`].map(a => RegionIds.leadTo(a)))
         .toEqual([Provinces.install(p.country), Provinces.install(p.country), undefined]);
       // Asked of one person of the town's three, on the grounds seen.
@@ -149,7 +149,9 @@ describe('what the town has heard of the country round', () => {
         .toEqual([id, !!before, !!before]);
       last.set(by!, id!);
     }
-    expect(text).not.toMatch(/Objective |Topic /);
+    // No aim, but one the player chooses of what was asked after (DR-541).
+    expect(all(/Objective (\w+)_told_go when seeks\(party, \1_told\) until /g).sort()).toEqual(ids);
+    expect(text.replaceAll(/Objective \w+_told_go when seeks/g, '')).not.toMatch(/Objective |Topic /);
   });
   it('is a module whose every file is there, its declarations written as values or as their Kyr', async () => {
     const { region } = await WorldDrawings.of('s0', NodeBundleSource.shared);

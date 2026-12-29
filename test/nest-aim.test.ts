@@ -49,13 +49,14 @@ describe('the rats\' nest', () => {
   };
   // At the third level the old buck rat cannot end him, and is led at (the second, until toughness was no armour:
   // OR-11016).
-  it('leads at the buck rat for the aim, and then back up toward the one owed word of it', async () => {
+  it('leads at the buck rat for the aim, and then out of the nest at one press', async () => {
     const s = await nest(3);
     const before = glance(s), gold = before.acts.find(a => a.continues);
     expect(gold?.command).toBe('attack(region__s1_u_buck)');
     expect(before.acts.filter(a => a.why === 'toward')).toEqual([]);
     await Played.perform(s, 'attack(region__s1_u_buck)');
-    expect(glance(s).acts.find(a => a.continues)?.exit).toBe('exit:region__s1_u_warren');
+    // The way up is all known ground, and is walked whole, out to the street (OR-13449).
+    expect(glance(s).acts.find(a => a.continues)?.command).toBe('travel:region__s1_q_market_way');
   }, 120000);
   // At the first it fells him one fight in seven (60 of 402, read for its share: ReckonSample, OR-6803): a fight that
   // could end the one who plays, said so and never led into (OR-2091), the attack there to choose. On the old

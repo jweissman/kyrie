@@ -1,0 +1,14 @@
+{
+  "watches": 1090,
+  "comes": {
+    "day": 9,
+    "hour": 17,
+    "reached": "e_roof"
+  },
+  "left": {
+    "away": 360,
+    "about": "Gurda|Tuck|Whistler|Nutting|Spick",
+    "told": "roof comes off like the lid of a pie",
+    "reached": "e_roof"
+  }
+}

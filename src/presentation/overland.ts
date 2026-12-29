@@ -28,7 +28,7 @@ export class Overland {
   // The company's country, read once for each state of the world and of where the company has been (and what it read
   // noted wherever it is asked again: see WorldMemo).
   static of(campaign: CampaignView): Reckoned | undefined {
-    const at = `${campaign.playerActor!}:${campaign.history.length}`;
+    const at = `${campaign.playerActor!}:${VisitedPlaces.upTo(campaign)}`;
     return this.read.of(campaign.world, at, () => this.reckon(campaign));
   }
   private static reckon(campaign: CampaignView): Reckoned | undefined {

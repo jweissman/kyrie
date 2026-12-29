@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import { ModuleWriter } from 'kyr-lang';
+import { type Predicate, ModuleWriter } from 'kyr-lang';
 import { ClockAhead } from '../../src/process/clock-ahead';
 import { Tiny } from '../support/tiny';
 
@@ -61,9 +61,20 @@ describe('an aim that waits for a day its story counts', () => {
     expect(rules.map(r => r.id).sort()).toEqual(['t__comes', 't__dawn', 't__day', 't__stays']);
     expect(t.glance.need).toContain('Your aim waits for its day, in 2 days.');
   }, 30000);
+  // A debt to be paid, on the first page of a life in debt, was looked for in the purse by a thousand rules for a
+  // fortnight of hours: twelve seconds, since any rule that ever pays the company was run (OR-13420). An hour fills no
+  // purse here, whatever a rule may pay by the clock.
+  it('is never looked for in the company\'s purse, whatever pays it by the hour', async () => {
+    const t = await start(`Rule alms when hour(clock) == 8 and at(party, cross) { Increase quantity(party, gold) by 1. }`);
+    const at = { module: t.campaign.world.module, playerActor: 'party' };
+    const purse: Predicate = { kind: 'compare', operator: '>=', left: ModuleWriter.call('quantity', 'party', 'gold'),
+      right: ModuleWriter.number(50) };
+    expect(at.module.rules!.map(r => r.id)).toContain('t__alms');
+    expect(ClockAhead.turning(at, [purse])).toEqual({ rules: [], clocked: false });
+  }, 30000);
   // The spring tide is no day to wait for where a gate is to be mended before it.
   it('is not said to wait where something to be done would end it too', async () => {
-    const t = await start(`Entity plank: thing "a plank".
+    const t = await start(`Kind timber "a plank" is gear. Item plank "the plank" is timber at lane.
       Action mend(actor: group, site: place) "Mend the gate" {
         Requires able(actor) and at(actor, site) and carries(actor, plank).
         On success { Assert mended(city). } }`, 'and not mended(city)');

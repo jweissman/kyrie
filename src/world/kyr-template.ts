@@ -10,15 +10,22 @@ import { ModuleSource } from './kyr-values';
 // generator chooses and fills; what is written is the author's (the owner, 2 November: world content authorable, not
 // emitted from engine code).
 // A section may be written only for places whose values have a name ("--- road station 1 if station") or lack it.
+// What more than one of its declarations says is written once, above the sections: ":: along "Ask {{id}} whether she
+// would come along"", and "{!along}" wherever it is said, as a value put in as it is (which any other "{!…}" is).
 export interface KyrSection { group: string; option: string; weight: number; lines: string[]; said: string[];
   when?: string; unless?: string }
 export interface KyrTemplate { id: string; about: string; sections: KyrSection[] }
 
 export class KyrTemplates {
+  // The text with what is written once above its sections put in wherever it is said, line for line.
+  static whole(text: string): string {
+    const once = new Map([...text.matchAll(/^:: ([a-z]+) (".*")$/gm)].map(m => [`{!${m[1]!}}`, m[2]!]));
+    return once.size ? text.replace(/^:: .*$/gm, '//').replace(/\{![a-z]+\}/g, x => once.get(x) ?? x) : text;
+  }
   static parse(text: string): KyrTemplate {
     let id = '', about = '', section: KyrSection | undefined;
     const sections: KyrSection[] = [];
-    for (const line of text.split('\n')) {
+    for (const line of this.whole(text).split('\n')) {
       const head = /^#\s*([\w-]+):\s*(.*)$/.exec(line);
       const start = /^---\s+(\w+)(?:\s+(\w+))?(?:\s+(\d+))?(?:\s+(if|unless)\s+(\w+))?\s*$/.exec(line);
       if (head && !section) { id = head[1]!; about = head[2]!; }

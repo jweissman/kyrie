@@ -163,7 +163,12 @@ Feature: Generated stories that play authored patterns with local people, places
       increase, so no situation, person or adventure can be added without pruning first: the prune (OR-9211) done to
       its budget, or the budget ruled anew by the owner, before gamma's expansion begins | the authoring guide's
       walk-through, 28 December (doc/dev/authoring.md; gamma's evidence)
-    Status: open (28 Dec)
+    Spec: test/corpus-words.test.ts
+    In: the one count reads what a player reads
+    Test: counts them by their work
+    Status: closed (29 Dec, land-1229-m90): ruled anew by the owner: "You can suspend the global word count for now I
+      think. We need to prep to enter Gamma" (DR-551). The corpus's words and the world gate's words and texts are
+      reported and hold no increase; a sentence's length and sound are held as before
     When: M22-beta, r5
 
   @OR-10361 @P2 @defect
@@ -313,7 +318,7 @@ Feature: Generated stories that play authored patterns with local people, places
   @OR-9211 @P2 @direction
   Scenario: The corpus stands within half a million words
     Wanted: The corpus over its budget: about 1,055,000 words against half a million. The owner, 21 December: "a global budget of half a million words is reasonable for now though. We should be able to improve the corpus we have", and the first hour's words no longer a ceiling a change must not pass ("if anything we should probably prune and decompose adventures that aren't working to give us more headroom") | the owner, 21 December (asks/2026-12-16-word-budget.md)
-    Status: open (21 Dec): direction; scripts/corpus-words.ts counts the words of data's Kyr (1,055,200 on 21 Dec; book-of-faces 157,605, the circus 72,853, gosses-company 65,136), held by corpus.words, a ratchet that only falls, until within 500,000 (test/corpus-words); the first hour's words reported beside the experience gate, never held (scripts/quality/bands.ts). Headroom by pruning and decomposing the stories that are not working into situations and kits; 21 Dec night, the owner (asks/2026-12-16-expressivity-authorability.md): each work's disposition decided and kept with its provenance (kept whole, parameterized, decomposed or shelved), its reusable characters, places, situations, incidents, mechanisms, institutions, objects, fragments and patterns recovered, what is essential to it declared by its author, and a preserved adventure verified coherent after decomposition; the corpus reduced before any large-scale story production; the scene scripts' readable words (about 436,000, uncounted by corpus-words) to be counted in; 22 Dec (corpus-1222): counted in, the one count (OR-9584) 1,605,967 (Kyr and templates 1,030,968, scene scripts and personas 575,000 lowered by the compiler, specs out), held by corpus.read; a ledger a scenario (OR-9585, corpus-ledger.md); 23 Dec, the owner (asks/2026-12-17-design-threads.md): "Prune, decompose and curate the large existing literary corpus before commissioning additional adventures at scale", and the literary corpus: each adventure's dependencies catalogued (terrain, resources, institutions, professions, places, participants, physical affordances), told apart as necessities, structural constraints, preferences, variable particulars, emergent conditions and independently persistent contributions; reusable institutions, scenes, roles, mysteries, encounters, wonders and situation structures salvaged to the wider world where their fiction permits; strong dramatic identities preserved, fixed authored material never randomized indiscriminately (the situations OR-9689, the integration census OR-9690)
+    Status: deferred (29 Dec, while DR-551 stands) · open (21 Dec): direction; scripts/corpus-words.ts counts the words of data's Kyr (1,055,200 on 21 Dec; book-of-faces 157,605, the circus 72,853, gosses-company 65,136), held by corpus.words, a ratchet that only falls, until within 500,000 (test/corpus-words); the first hour's words reported beside the experience gate, never held (scripts/quality/bands.ts). Headroom by pruning and decomposing the stories that are not working into situations and kits; 21 Dec night, the owner (asks/2026-12-16-expressivity-authorability.md): each work's disposition decided and kept with its provenance (kept whole, parameterized, decomposed or shelved), its reusable characters, places, situations, incidents, mechanisms, institutions, objects, fragments and patterns recovered, what is essential to it declared by its author, and a preserved adventure verified coherent after decomposition; the corpus reduced before any large-scale story production; the scene scripts' readable words (about 436,000, uncounted by corpus-words) to be counted in; 22 Dec (corpus-1222): counted in, the one count (OR-9584) 1,605,967 (Kyr and templates 1,030,968, scene scripts and personas 575,000 lowered by the compiler, specs out), held by corpus.read; a ledger a scenario (OR-9585, corpus-ledger.md); 23 Dec, the owner (asks/2026-12-17-design-threads.md): "Prune, decompose and curate the large existing literary corpus before commissioning additional adventures at scale", and the literary corpus: each adventure's dependencies catalogued (terrain, resources, institutions, professions, places, participants, physical affordances), told apart as necessities, structural constraints, preferences, variable particulars, emergent conditions and independently persistent contributions; reusable institutions, scenes, roles, mysteries, encounters, wonders and situation structures salvaged to the wider world where their fiction permits; strong dramatic identities preserved, fixed authored material never randomized indiscriminately (the situations OR-9689, the integration census OR-9690)
     When: M22-beta, World
 
   @OR-12937 @P2 @requirement
@@ -326,5 +331,30 @@ Feature: Generated stories that play authored patterns with local people, places
       stages renamed, and another aim arising on the same turn, its rounds and its readings of engine source counted.
       If two stages still need their names alike, the story says which follows which in Kyr | the review of 28 December,
       step 3 (DR-505)
+    Spec: test/small/why-aim.test.ts
+    In: an aim that ended, asked why
+    Test: says what to write for it to go on, and written so, either way, it does
+    Status: closed (28 Dec, why-aims-1229): no name chooses the next aim. `inspect --why process` of an Objective says
+      what ended it, which aims could have followed, which did, by which way, where each is written, and where none did,
+      why, and what to write for one to. The favour written again took two rounds on its aims, where it had taken nine,
+      with no engine source opened (authoring/2026-12-26-tethys-favour.md). The walks of the adventures, situations and
+      towns that could lean on the rule held 365 endings unlike one another. The name chose in 197, and in 189 of them
+      another way goes on into the same aim. In eight, of five pairs, the name was the only tie, and there the story now
+      says so (`Objective x after y`; kyr-lang 0.26.2): in Bounds, child_hear and child_carry, stone_elder and stone_put;
+      in Longline, tell_knots and tell_merrin; in the Straw King, up_knots and up_custom, wall_ask and wall_loaf. So do
+      five whose next was held already when the first ended (in Bounds, stone_hester and stone_elder, told_wat and
+      told_rector, child_cross and child_last; in Sallowfield, ob_news and ob_works; in the Straw King, drum_head and
+      drum_mill), and the two jobs of whoever told of a ruin, its treasure and its vermin
+      (OR-13140; renewal.kyrt).
+      One fault went with the rule: the installation had counted as a word, so that any two aims of one word were alike
+    How: What a walk is held to by is still a name (OR-12945)
+    When: M22-beta, Instruments
+
+  @OR-12945 @P3 @requirement
+  Scenario: The held walk knows an undertaking's aims by what follows what, not by their names
+    Wanted: scripts/census/held.ts and test/support/undertaken.ts count the aims of one undertaking, and the question that
+      gives it, by ids alike but for the last word (Undertaken.part), so an author who names them otherwise is measured
+      as having left it | taken out of play in OR-12937, 28 December
+    How: the aim an act gave (Undertakings.taken), and what each goes on into (AimSuccession), in place of the ids
     Status: open (28 Dec)
     When: M22-beta, Instruments

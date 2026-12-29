@@ -14,7 +14,6 @@ import standings from '../../data/standing/standings.json';
 import { ToldContract, type ToldKind } from './told-contract';
 import { TurnContract } from './turn-contract';
 import { PlaceShelter } from '../../src/place-shelter';
-import { PlaySession } from '../../src/session/play-session';
 import { Journey } from '../../src/session/journey';
 import { ScreenModel } from '../../src/ui/screen-model';
 import { PlayerView } from '../../src/presentation/player-view';
@@ -110,7 +109,7 @@ export class GoldRounds {
     const contract = new ToldContract(), told: Rounds['told'] = [];
     let was: ReturnType<typeof GoldBreach.led> | undefined, risked = false, tired = false;
     // Each question its fights ask held to what is told of their turns too (OR-10871, OR-10872).
-    h.glanced.fights = TurnContract.held(c, PlaySession.auto, said => {
+    h.glanced.watching = how => TurnContract.held(c, how, said => {
       if (told.at(-1)?.said !== said) { told.push({ move: places.length - 1, kind: 'untold', said }); }
     });
     const lost = new Set<string>(), turned: string[] = [];
@@ -175,7 +174,8 @@ export class GoldRounds {
   // harness's reach), its aim followed by the page's leads for up to sixty moves, until a journey is set out on (see
   // test/gold-rounds-b). Or, till 'in', for up to a hundred and sixty, until the company stands within the work (its
   // _floor, whatever its way in wants, OR-8980); within: the move it came there, or -1; far: whether what keeps it was
-  // said before (OR-10761).
+  // said before (OR-10761), on a page that led nothing or beside what it led with in the meantime, as either is drawn
+  // (AimAnswer.needed): in the village there is always something else to lead with (DR-510, 28 December).
   static async across(life: Life, till: 'set' | 'in' = 'set'): Promise<{ work: string; mapped: boolean; set: boolean;
     within: number; far: boolean; breaches: string[]; log: string[] }> {
     const { host } = await this.begun(life), s = host.played!, c = s.campaign;
@@ -201,20 +201,21 @@ export class GoldRounds {
     h = new HonestPlayer(s, /^follow:/);
     await h.glanced.perform(`follow:${work}`);
     const breaches: string[] = [], frontiers: (string | undefined)[] = [], marks: number[] = [];
-    let set = false, within = -1;
+    let set = false, within = -1, far = false;
     const inside = work.replace(/_sought$/, '_floor'), most = till === 'in' ? 160 : 60;
     for (let n = 0; n < most && c.running && !(till === 'in' ? within >= 0 : set); n++) {
       const g = h.glanced.glance, k = g.continuance;
       const broke = this.breach(c, g, h.glanced.screen);
       if (broke) { breaches.push(`move ${n}: ${broke}`); }
       frontiers.push(k?.kind === 'frontier' ? k.said : undefined); marks.push(LedAgain.of(c).mark);
+      far ||= (k?.kind === 'frontier' || !!k?.need) && /^By all they say of/.test(k.said ?? '');
       // Set out by the map, where the page leads by another aim alone, it has set out.
       const stepped = await h.step(), kept = stepped ? undefined : await this.kept(h, work.replace(/_sought$/, ''));
       if (!stepped && !kept) { break; }
       set = kept === 'set' || h.log.some((l, i) => i > 0 && /journey:/.test(l) && /Set out/.test(h.log[i - 1] ?? ''));
       if (within < 0 && c.world.one('at', 'party') === inside) { within = n; }
     }
-    return { work, mapped, set, within, far: frontiers.some(f => /^By all they say of/.test(f ?? '')), breaches: [...breaches, ...this.stalls(frontiers, marks)],
+    return { work, mapped, set, within, far, breaches: [...breaches, ...this.stalls(frontiers, marks)],
       log: h.log.slice(-12) };
   }
   // Where the page leads by nothing but another aim to take up, one who keeps to theirs sets out for it by the map; or,
@@ -222,7 +223,7 @@ export class GoldRounds {
   // night come on beside Blackhill, had been led into its porch, and stood there: OR-12411).
   private static async kept(h: HonestPlayer, to: string): Promise<'set' | 'out' | undefined> {
     const { glance, screen } = h.glanced;
-    const other = glance.acts.length > 0 && glance.acts.every(a => a.choice.startsWith('follow:'));
+    const other = glance.acts.length > 0 && glance.acts.every(a => a.why === 'held');
     if (!other) { return undefined; }
     if (screen.destinations?.some(d => d.id === to)) { await h.journey(`travel:${to}`); return 'set'; }
     const back = WaysShown.page(h.glanced)?.back?.command;

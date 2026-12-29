@@ -9,6 +9,12 @@ Feature: Belongings with a history
     Spec: test/met-night.test.ts
     In: what led lives meet, read every night
     Test: fails a night on which lives meet fewer kinds or walk more, by more than a tenth, and names which
+    Status: closed (29 Dec, turned-back-1): the night of 29 December was red for its sites alone, 2 where 4.5 was kept,
+      and said so on its error stream only. A reading short is said under the table now, in the log and on the summary
+      (Shortfall). Its sites were counted by the first word of a place's id: a town was one with the crypt and the deep
+      under it, and each room of a story's own a site. By the map the middle life stood in 4 towns and sites on 25, 26
+      and 27 December, where the old count said 14.5, 16 and 17, and in 3 on 28 and 29, where it said 7.5 and 2: the
+      wood lay on the way down of twelve lives, and of six since the way is by the village's own church (DR-510)
 
   Scenario: Oil prepared in daylight lasts until the company needs its lantern
     Spec: test/small/given-named.test.ts
@@ -632,7 +638,42 @@ Feature: Belongings with a history
     Status: closed (28 Dec, goldstops-1229): loose coin in a deep is taken by the pile's one act, how much told by it
     When: M22-beta, Game
 
+  Scenario: A load that would slow the company is said on its row before it is taken up
+    Spec: test/small/said-before-pressed.test.ts
+    In: what follows from an act
+    Test: is on the row of a pile that would slow the company, and on none of what it can carry
+    Sources: impatient-presser-v3-11, P20, 28 December
+
+  @OR-13429 @P2 @defect
+  Scenario: What is gathered up at one press is shared among those with room for it
+    Wanted: "Gather up what lies here" gave a crypt's silver and bells, five things, to the one who plays, who went at
+      half their pace after it, with Giles beside them and room in his pack. A find taken by itself goes to whoever has
+      room for it (Carriers); a pile goes whole to whoever leads (take_pile, gather_pile). The row says so now before it
+      is pressed. How much a company brings up from its first crypt turns on this, so it is weighed with that |
+      impatient-presser-v3-11, P20, 28 December
+    Status: open (29 Dec)
+    When: M22-beta, Game
+
   Scenario: the Fool: keeps a perilous place, and one the company was told of
     Spec: test/features/character/the-major-arcana.pin.test.ts
     In: Character › The Major Arcana
     Test: the Fool: keeps a perilous place, and one the company was told of
+
+  Scenario: A piece of gear's entry says its use and what limits it, read from the rules that do it
+    Spec: test/small/gear-entries.test.ts
+    In: what the encyclopedia says a piece of gear is for
+    Test: names a use and its limits for every kind, but those on a list that only gets shorter
+    Sources: OR-13536 (the owner, 29 December: "spelled out and readable in the encyclopedia")
+
+  @OR-13536 @P1 @requirement
+  Scenario: Every piece of gear says in the encyclopedia what it is for, and what limits it
+    Wanted: "take a pass through the gear as well -- they should each have some use in the game, and some rules or
+      limitations that govern them (which should be spelled out and readable in the encyclopedia)". For each of the
+      catalog's kinds of gear: its use, as a player would act on it; what it needs, how long it lasts, what it is spent
+      by and where it does not serve; both read from the rules that do it, never written beside them, so that the
+      entry cannot say more than the game does. A kind with no use is given one or shelved with its reason (OR-9862)
+      | the owner, 29 December (asks/2026-12-29-who-you-are-opens-words.md)
+    How: an audit first, a table of every kind by use, rule, limit and what its entry says today
+    Status: open (29 Dec); the audit is doc/design/2026-12-29-gear-audit.md, written by scripts/census/gear-audit.ts;
+      every kind with a use says it and its limits; the kinds with none are the spec's list, which only gets shorter
+    When: M22-gamma, Game

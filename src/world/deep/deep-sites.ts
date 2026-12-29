@@ -55,7 +55,7 @@ export class DeepSites {
   // The same, left between its ways, its rooms and what befell them (Turns: RegionWorks.written).
   static *written(region: Region, site: Site,
     at: { purpose: DeepPurpose; values: Record<string, string>; rivals?: boolean; buried?: string; wooded?: boolean;
-      plan?: DeepPlan }): Generator<string[], void> {
+      plan?: DeepPlan; tally?: { town: string; fee: (level: number) => number } }): Generator<string[], void> {
     const plan = at.plan ?? this.plan(region, site, at), { purpose, layout, key, content } = plan, values = at.values;
     const handled = this.handled(layout, content), order = DeepOrder.lines(layout, content, { purpose, key });
     const dealt = DeepRooms.dealt(content, { key, purpose });
@@ -88,6 +88,7 @@ export class DeepSites {
       ...this.keeper(purpose, layout), ...this.kept(purpose, layout),
       ...at.wooded ? DeepBelow.lines(purpose, layout, key) : [],
       ...DeepForks.lines(layout, content), ...DeepTold.lines(plan),
+      ...at.tally ? this.priced(plan, at.tally) : [],
       // The first dungeon's two levels of serious resistance, each boss keeping a cache (OR-8900).
       ...at.wooded || at.buried ? DeepGuarded.lines(layout, content, { purpose, key }) : [],
       ...this.bane(purpose, layout), ...this.raised(purpose, layout, values),
@@ -95,6 +96,10 @@ export class DeepSites {
       ...DeepArgument.lines(layout, values, purpose),
       ...at.rivals === false ? [] : DeepRivals.lines(region, site, { layout, purpose, values }),
       ...this.land(purpose, layout, !!at.wooded)];
+  }
+  // What each of its bands is worth put down, to a town that keeps a tally of it, by the depth of its level (OR-11180).
+  private static priced(plan: DeepPlan, { town, fee }: { town: string; fee: (level: number) => number }): string[] {
+    return plan.bands.flatMap(b => this.kyr('worth', { town, id: b.id, coin: String(fee(b.level)) }));
   }
   // How it is entered, as it is laid out (the same draw as lines): its first level's mouth, and the room the mouth
   // opens on, where a way from outside comes in (the undercroft's old way: StockOpenings, OR-2320).
@@ -287,6 +292,10 @@ export class DeepSites {
       ask: q(`Ask {${values.keeper}} what the old folk say of ${values.name}`),
       says: q(`{${values.keeper}} lowers {their ${values.keeper}} voice. 'My grandmother used to say it.`
         + ` ${purpose.bane.fact}'`) }) : [];
+    // "Dayereth knows what is under the stones", a life was told; it had been down by the crypt, and she had nothing to
+    // say of it (returner-v3-3, P112 and P179; OR-12253).
+    const stones = saying.length && values.heard ? this.kyr('stones', { w, priest: values.priest!,
+      says: q(`'You know the way down,' says {${values.priest}}. '${purpose.bane!.fact}'`) }) : [];
     // Under the reference game's woods, told of only to a company that knows the way down (values.heard): what is
     // under the stones is the shrine-keeper's to tell first (the woods' riddle), and told before it, the gold had led
     // to a place whose way nobody had found.
@@ -296,7 +305,7 @@ export class DeepSites {
     const about = values.heard ? values.name! : purpose.hook.topic;
     return [...this.kyr('rumour', { w, keeper: values.keeper!, ask: q(`Ask {${values.keeper}} about ${about}`), heard,
       says: q(`${first} {${values.keeper}} wipes the counter. '${this.lies(values.where!)} Go in daylight, and take`
-        + ` more light than you think.'`) }), ...saying,
+        + ` more light than you think.'`) }), ...saying, ...stones,
       // What he names, the map names too (he says Lapisrecs; the mound had stayed "a great long mound with a door of
       // stone", and a cold player went to another: Mission 20's third round, D 104), though not the way there.
       ...second && trade ? this.kyr('trade', { w, merchant: values.merchant!,
@@ -348,7 +357,7 @@ export class DeepSites {
     const q = this.q, w = values.w!, k = values.keeper!, home = purpose.hook.home, kind = purpose.objective.kind;
     if (!home || !purpose.objective.goal) { return []; }
     const gone = `{${k}} hears it all out, and asks where it is now, and is told. 'Well. Tonight you eat and sleep on`
-      + ` the house all the same. I will be telling this in the taproom for a year.'`;
+      + ` the house all the same. I will be telling this for a year.'`;
     return this.kyr('home', { w, keeper: k, kind, tell: q(`Tell {${k}} what you brought up out of ${values.name}`),
       home: q(home.replaceAll('{keeper}', `{${k}}`).replaceAll('{name}', values.name!)), gone: q(gone) });
   }

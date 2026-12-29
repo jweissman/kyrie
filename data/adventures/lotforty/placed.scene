@@ -1,0 +1,21 @@
+---
+id: lotforty
+title: Lot Forty-One
+---
+EVENT word_old when (reached(e_kept) or reached(e_gurdas) or reached(e_vacant) or reached(e_roof) or reached(e_standing)) and not stale(word)
+(Assert stale(word).)
+---
+EVENT word_kept_old when reached(e_kept) and not stale(word_kept)
+(Assert stale(word_kept).)
+---
+EVENT word_bought_old when reached(e_gurdas) and not stale(word_bought)
+(Assert stale(word_bought).)
+---
+EVENT word_hole_old when reached(e_vacant) and not stale(word_hole)
+(Assert stale(word_hole).)
+---
+EVENT word_roof_old when reached(e_roof) and not stale(word_roof)
+(Assert stale(word_roof).)
+---
+EVENT word_stands_old when reached(e_standing) and not stale(word_stands)
+(Assert stale(word_stands).)

@@ -2,6 +2,7 @@ import type { Said } from '../runner';
 import type { ServiceReceipt } from './session-repository';
 import type { PolicyName } from '../../autoplay/player';
 
+interface Turn { id: string; type?: string }
 // Where pursue hands back to the player (DR-469): what a receipt holds that the player should meet in the moment,
 // rather than read about in a summary. Moving alone never stops it.
 export class PlayPursuit {
@@ -25,10 +26,11 @@ export class PlayPursuit {
     const kinds = (receipt.consequences ?? []).map(c => (c as { kind?: string }).kind ?? '');
     return kinds.map(k => this.kinds[k]).find(Boolean);
   }
-  // A talk begun: its receipt is bare, but the page now offers topics and a leave-taking.
+  // A talk begun: its receipt is bare, but the page now offers topics, and a leave-taking or the talk's own turns.
   private static talking(receipt: Partial<ServiceReceipt>, observation: Partial<Said>): boolean {
-    const offer = (observation as { offer?: { primary?: { id: string }[]; rest?: { id: string }[] } }).offer;
+    const offer = (observation as { offer?: { primary?: Turn[]; rest?: Turn[] } }).offer;
     return /^(talk_to|greet|address)/.test((receipt.act as { declaration?: string } | undefined)?.declaration ?? '')
-      || [...offer?.primary ?? [], ...offer?.rest ?? []].some(r => r.id.startsWith('take_leave('));
+      || [...offer?.primary ?? [], ...offer?.rest ?? []].some(r => r.id.startsWith('take_leave(')
+        || r.type === 'talk' && /^focus:(?:place$|page:)/.test(r.id));
   }
 }

@@ -7,6 +7,7 @@
 // noting the company has gone, and what the green shows after). Left half done, it goes back to how it was first seen
 // (its _let rule): come back to, a step's own line had been told as if it were done again (OR-12905). {s} is the settlement's id, {town} its name. The
 // first town's own pump, fiddle and cards (neighbours.kyrt) are kept as they are; these are their kin elsewhere.
+:: chalked "You chalk ‘{word}’ under the riddle in your best capitals, and hang the chalk back on its string."
 --- pump
   // Repairing things (#217), working on machines (#38): the pump on the green, mended with a woman who knows how.
   Thing {s}_pl_pump "the stiff pump" at {s}_green {
@@ -272,15 +273,15 @@
     Requires {s}_ws_lent(actor) and not dark().
     Time 1 hours.
     On success { Assert {s}_ws_rowed(actor). }
-    Result "You pull out past the end of the jetty into water as smooth as oil. The sun goes down behind {town}, and its roofs turn black against the sky. Out here the air is cool and clean. You rest on the oars and drift home in the dusk." when hour(clock) >= 17.
+    Result "You pull out past the jetty into water as smooth as oil. The sun goes down behind {town}, and its roofs turn black. Out here the air is cool. You rest on the oars and drift home in the dusk." when hour(clock) >= 17.
     Result "Mist lies on the water. You pull out into it, and {town} is gone behind you. There is only the creak of the oars and a bird you cannot see. Then the sun burns through, and the town is there again, nearer than you thought." when hour(clock) < 10.
-    Result "You pull out past the end of the jetty. The little boat is lighter than she looks, and the third plank weeps. You bail with your hat. Further out the water is green and clear, and weed waves on the bottom. You row back slowly.".
+    Result "You pull out past the jetty. The little boat is lighter than she looks, and the third plank weeps. You bail with your hat. Further out the water is green and clear, over waving weed. You row back slowly.".
   }
   Action {s}_ws_line "Row out with a line over the side" at {s}_waterside {
     Requires {s}_ws_rowed(actor) and not {s}_ws_fished(actor) and not dark().
     Time 1 hours.
     On success { Assert {s}_ws_fished(actor). }
-    Result "You row out to where the water darkens and let down a line with a feather on the hook. For a long time nothing comes. Then the line jumps in your fingers. You bring up a fish as long as your hand, green and silver. You row it home and lay it on the jetty for {{r}}.".
+    Result "You row out to where the water darkens and let down a line with a feather on the hook. For a long time nothing comes. Then the line jumps, and you bring up a fish as long as your hand, green and silver. You lay it on the jetty for {{r}}.".
   }
   Observe {s}_ws_boat_kept at {s}_waterside when {s}_ws_rowed(party) "The little boat lies keel-down by the jetty with her oars inside. {{r}} leaves her there for you now.".
   Observe {s}_ws_fish_kept at {s}_waterside when {s}_ws_fished(party) and at({r}, {s}_waterside) "Your fish hangs split on {{r}}'s drying-rack. 'That one's yours,' says {{r}}, and nods at it.".
@@ -316,7 +317,7 @@
     Requires able(actor) and at(actor, site) and engaged_in(actor, {s}_ws_chalk).
     Time 1.
     On success { Assert state({s}_ws_chalk, answered). Assert {s}_ws_chalk_right(actor). Set {s}_ws_chalk_at(actor) to watch(clock). Retract engaged_in(actor, {s}_ws_chalk). }
-    Result "You chalk ‘{word}’ under the riddle in your best capitals, and hang the chalk back on its string.".
+    Result {!chalked}.
   }
 --- ws_chalkwrong
   // A word chalked, a wrong one.
@@ -324,7 +325,7 @@
     Requires able(actor) and at(actor, site) and engaged_in(actor, {s}_ws_chalk).
     Time 1.
     On success { Assert state({s}_ws_chalk, answered). Set {s}_ws_chalk_at(actor) to watch(clock). Retract engaged_in(actor, {s}_ws_chalk). }
-    Result "You chalk ‘{word}’ under the riddle in your best capitals, and hang the chalk back on its string.".
+    Result {!chalked}.
   }
 --- ws_sketch
   // Doing artwork (#13), making art (#74), giving gifts (#111): the waterside drawn from the end of the jetty, in
@@ -337,7 +338,7 @@
     Requires not {s}_ws_sketched(actor) and not dark().
     Time 1 hours.
     On success { Assert {s}_ws_sketched(actor). Give {s}_ws_sketch_kind to actor. }
-    Result "You take a board from the scrap pile by the sheds, and a stick of charcoal from the tar-fire. From the end of the jetty you draw what you see. The boats come out wrong twice. The jetty comes out right the first time. A gull lands on the post beside you to watch.".
+    Result "From the end of the jetty, with a board from the scrap pile and charcoal from the tar-fire, you draw what you see. The boats come out wrong twice. The jetty comes out right the first time. A gull lands beside you to watch.".
   }
   Observe {s}_ws_sketch_known at {s}_waterside when holding(party, {s}_ws_sketch_kind) and at({r}, {s}_waterside) "{{r}} looks at your drawing and puts a finger on the little boat in it. 'That one's mine. You drew her keel true.'".
   Observe {s}_ws_sketch_noticed at {inn} when holding(party, {s}_ws_sketch_kind) and at({s}_innkeeper, {inn}) and not {s}_ws_hung(party) "{{s}_innkeeper} sees the board under your arm. 'Is that our waterside? Give it here.'".
@@ -349,15 +350,16 @@
 --- ws_lead
   // A lead to the waterside nearest the reference game's first town (Fun Friday, 24 December; fun-friday-review.md:
   // the waterside's three were a map journey off and nothing in the first town spoke of them). Found, not handed out:
-  // of an afternoon a girl rows in to the first town's landing and away along the shore, and one who has seen her may
-  // ask Trader 2 where she comes from. The answer names the place and why to go, and leads there (leadsTo) as a thing
+  // of an afternoon a girl brings eels to the village a life begins in (DR-510), by whatever water, and who has seen her
+  // may ask Trader 2 where she comes from. The answer names the place and why to go, and leads there (leadsTo) as a thing
   // known, never as gold. Besides {s}, {town} and {r} (the waterside's): {t} the first town, {home} its name, {dealer}
   // Trader 2.
-  Entity {t}_ws_seen: fact "Of an afternoon a girl rows in to {home} with a basket of eels.".
-  Observe {t}_ws_rowing at {t}_green as feature when not dark() and hour(clock) >= 14 and not knows(party, {t}_ws_seen) "A girl rows in to the quay with a basket of eels." teaches {t}_ws_seen.
+  Entity {t}_ws_seen: fact "Of an afternoon a girl brings a basket of eels to {home}.".
+  Observe {t}_ws_rowing at {t}_green as feature when not dark() and hour(clock) >= 14 and not knows(party, {t}_ws_seen) "A girl crosses the green with a basket of eels, her skirts soaked from rowing." teaches {t}_ws_seen.
   Entity {t}_ws_heard: fact "At {town}, {{r}} lends a boat to anyone who will bail it, and the children chalk riddles on the shed doors.".
   Initially Assert leadsTo({t}_ws_heard, {s}_waterside).
-  Topic {t}_ws_asked with {dealer} "Ask {{dealer}} where the girl with the eels rows in from" when knows(actor, {t}_ws_seen) once {
+  Objective {t}_ws_go when seeks(party, {t}_ws_heard) until been(party, {s}_waterside) toward {s}_waterside "Go to {{s}_waterside}.".
+  Topic {t}_ws_asked with {dealer} "Ask {{dealer}} where the girl with the eels comes from" when knows(actor, {t}_ws_seen) once {
     Says "'{town},' says {{dealer}}. '{{r}} keeps the boats there, and lends one to anyone who'll bail. The children chalk riddles on the shed doors for strangers.'".
     On discuss { Assert knows(actor, {t}_ws_heard). }
   }

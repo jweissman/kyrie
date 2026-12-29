@@ -1,3 +1,4 @@
+import { Services } from '../record';
 import { ChoiceKind } from './choice-kind';
 import type { Act } from './screen-types';
 
@@ -9,7 +10,7 @@ export class ChoiceWords {
   // What unfolds outside a fight (the owner's ruling of 20 November, PB-29): a store's list (its wares, a mentor's
   // lessons) and the Book's (spells prepared, a development spent, as creation's long pages are). Every other act is a
   // row of its own, in whole words, wherever it is offered.
-  static readonly unfolds: ReadonlySet<string> = new Set(['buy', 'buy_goods', 'buy_item', 'train_member',
+  static readonly unfolds: ReadonlySet<string> = new Set(['buy', ...Services.wares, 'train_member',
     'prepare_spell', 'raise_quality', 'learn_skill', 'learn_spell', 'take_feat', 'take_perk']);
   private static readonly does = / goes first$/;
   static joined(label: string, rest: string): string {

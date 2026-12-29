@@ -64,10 +64,10 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a riddle on a way', () => {
     // what has a reason, not a wait or a camp), less the door's own row, which stays drawn at the head of its acts as
     // what is attended to (its acts' ids are under its own: exit:p__hall/0:Look at the speaking door/0:…).
     // With every lens out and no page turned on from the four (doc/design/menu-items.md rule 4), the four may all be
-    // the door's: then the surroundings given back are the four themselves, and none of its words among them.
+    // the door's, its gravest words among them: then the surroundings given back are the four themselves, and no more.
     const around = before.filter(a => !/Press the word|speaking door/.test(a));
     const back = (now: string[]) => around.length ? around.some(a => now.includes(a))
-      : before.every(a => now.includes(a)) && !now.some(a => /Press the word/.test(a));
+      : now.length === before.length && before.every(a => now.includes(a));
     expect(before.length).toBeGreaterThan(0);
     await driver.inLens('look', /speak|say|word/i, /door/i);
     // Its words over the lens's pages, each once, each an act the observation holds; never the surroundings' acts.

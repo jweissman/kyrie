@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import { SiteBuild } from '../src/cli/site-build';
 import { MonoBrowser } from './support/mono-browser';
 import { MonoDriver } from './support/mono-driver';
+import { SetOut } from './support/set-out';
 
 // The map's board (Mission 18, the owner's addendum), where the browser can draw in three dimensions: the country as
 // hex tiles over the whole map, where you are on it, each town and place known a button reached by the keys, and a
@@ -26,7 +27,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the map\'s board, in three dimensio
     const { page, errors, driver } = await MonoBrowser.page(browser, { width: 1280, height: 800 },
       { site, pointer: false, query: '?world=kite&origin=debt' });
     await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
-    await page.click('[data-action="start"]');
+    await SetOut.now(page);
     await page.waitForSelector('[data-mode="explore"]', { timeout: 60000 });
     const from = (await driver.inspect()).place?.id;
     // Play begins in the town (Mission 20's amendment 1); M raises the map wherever the company is, and keeps it up.

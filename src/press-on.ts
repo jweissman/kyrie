@@ -13,8 +13,11 @@ type ArenaAbility = Battle['repertoire'][number];
 // nothing never paused (the cold play of 25 November, its design D2: a party lost under Press on to the end, and
 // Brokk; OR-830). It stops when:
 // - one of the company goes down, or to a third of their strength or less;
-// - the blows the other side has declared for the rest of the round could bring one of the company down, each at the
-//   worst its dice can do, a critical and all: a killing blow is possible;
+// - the blows the other side has declared for the rest of the round could bring one of the company down, at a chance
+//   worth weighing (Peril.worth, one in ten: what the fight itself says of it). It had stopped for any chance at all: a
+//   render at three of its thirty, "as good as won" on the row, was let go after one shot for "would fall only if every
+//   blow coming landed hard", and in the next fight that word had used up the one stop there was for whoever plays, so
+//   that "That could bring you down" ran on to the fight's end unasked (returner-v3-3, P154, P168, P175; OR-12266);
 // - someone new joins the other side (one called up, or come late);
 // - some of the other side break and run, so that the company may let them go or go after them;
 // - the company's blows barely bite its foes, who keep most of their strength (FightTurn: OR-1971, the fight's turn,
@@ -55,7 +58,8 @@ export class PressOn {
       ...(state.departed ?? []).map(f => [`fled:${f.id}`, `${name(f)} breaks and runs.`] as [string, string]),
       ...state.combatants.filter(f => f.team !== 'fighters' && f.hp > 0)
         .map(f => [`come:${f.id}`, `${name(f)} joins the fight.`] as [string, string]),
-      ...ours.filter(f => f.hp > 0 && (threat.get(f.id)?.harm ?? 0) >= f.hp)
+      ...ours.filter(f => f.hp > 0 && (threat.get(f.id)?.harm ?? 0) >= f.hp
+        && Peril.material(battle, f, Peril.aimed(battle, f)))
         .map(f => [`threat:${f.id}`, PressOn.peril(battle, f, { threat: threat.get(f.id)!, name })] as [string, string]),
       ...this.turned(battle),
     ];
@@ -65,16 +69,11 @@ export class PressOn {
     const grind = this.said.has('grind') ? undefined : FightTurn.grind(battle.events, battle.view.combatants);
     return grind ? [['grind', grind]] : [];
   }
-  // How a killing blow possible is said: by its striker where one blow could do it and the chance is worth weighing
-  // (Peril); by the blows coming where it would take them together; and, where it would take every blow landing hard,
-  // as the long chance it is (five rats at their worst had read "Odile could fall to the first rat's next blow" of a
-  // bite that does two or three: cold round A1, OR-1851). The halt is the same in each: what is possible is asked.
+  // How a killing blow is said: by its striker where one blow could do it, else by the blows coming, which would take
+  // them together.
   private static peril(battle: Battle, f: Readonly<Fighter>,
     at: { threat: { heaviest: number; by: string }; name: (f: { id: string; name: string }) => string }): string {
     const by = battle.view.combatants.find(x => x.id === at.threat.by)!, who = f.id === battle.view.you ? 'You' : at.name(f);
-    if (!Peril.material(battle, f, Peril.aimed(battle, f))) {
-      return `${who} would fall only if every blow coming landed hard.`;
-    }
     return at.threat.heaviest >= f.hp ? `${who} could fall to ${at.name(by)}'s next blow.`
       : `${who} could fall to the blows coming.`;
   }

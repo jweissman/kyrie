@@ -1,4 +1,4 @@
-import { useRef, useState, type MouseEvent, type ReactNode } from 'react';
+import { useLayoutEffect, useRef, useState, type MouseEvent, type ReactNode } from 'react';
 import type { ReaderApp } from './reader-app';
 import { PartyAside, type AsideAim, type AsideFact, type AsideFollower, type AsideMember, type AsideShown } from '../../src/creation/party-aside';
 import type { PageRow } from '../../src/creation/opening-pages';
@@ -58,7 +58,7 @@ export class AsideView {
       <GameMark.View app={app} within />
       <header className="aside-head">
         {shown.when && <p className="aside-when"><b>{shown.when.hour}</b>{AsideView.words(shown.when.day)}</p>}</header>
-      <AsideView.In parts={`${shown.members.length}:${shown.facts.length}:${!!shown.hex}:${!!shown.aim}`}>
+      <AsideView.In at={AsideView.at(app)} parts={`${shown.members.length}:${shown.facts.length}:${!!shown.hex}:${!!shown.aim}`}>
         {lead && <div onClick={taken}>
           <AsideView.Lead m={lead} draw={draw} />
           {others.length + shown.followers.length > 0 && <ul className="aside-company">{others.map(m => <li key={m.id}>
@@ -77,10 +77,18 @@ export class AsideView {
   }
   // What is under the head, scrolled where it is longer than the window, and saying so (aside.css): since the hex
   // stands in it, a window 800 px high holds it all for nobody. parts: which of them stand in it.
-  private static In({ parts, children }: { parts: string; children: ReactNode }) {
+  // at: where play stands (AsideView.at); come to another place it is read from its head again, whoever leads the company
+  // first. Left scrolled where a row of it had been pressed, it stood through the day with a sliver of her own likeness
+  // under the hour (returner-v3-3, photograph 012; OR-12268).
+  private static In({ at: stands, parts, children }: { at: string; parts: string; children: ReactNode }) {
     const at = useRef<HTMLDivElement>(null);
+    useLayoutEffect(() => { if (at.current) { at.current.scrollTop = 0; } }, [stands]);
     Scrolled.useCue(at, parts);
     return <div className="aside-in" ref={at}>{children}</div>;
+  }
+  private static at(app: ReaderApp): string {
+    const screen = app.state.phase === 'play' ? app.state.frame?.screen : undefined;
+    return screen ? `${screen.place.id}:${!!app.state.frame?.combat}` : app.state.phase;
   }
   // Someone's page opened by their likeness and their name together; in a fight only read.
   private static Opens({ m, draw, className, children }: { m: AsideMember; draw: Draw; className: string; children: ReactNode }) {
@@ -164,15 +172,16 @@ export class AsideView {
         ? <Told.Link key={i} id={s.link} label={AsideView.words(s.text)} /> : AsideView.words(s.text))}</p>
     </section>;
   }
-  // The game's own rows, small, as the title's dark draws them (BeginMenu.Row: a new life held); what the one under the
-  // hand does is said in the line kept for it, so that nothing moves.
+  // The game's own rows, small, as the title's dark draws them (BeginMenu.Row: a new life held); what the one the
+  // hand or the keys last came to does is said in the line kept for it, the first of them until then: the line is never
+  // empty, and nothing moves (OR-13518).
   static Foot({ app, rows, over }: { app: ReaderApp; rows: PageRow[]; over: boolean }) {
     const [lit, consider] = useState<string>(), drawn = BeginMenu.drawn(app, rows);
     const leaving = new Set(rows.filter(r => ['new', 'title'].includes(r.act.kind)).map(r => r.id));
-    return <div className="aside-foot" onMouseLeave={() => consider(undefined)}>
+    return <div className="aside-foot">
       <ul>{drawn.map(r => <li key={r.id}><BeginMenu.Row lit={lit === r.id} consider={consider}
         row={over && leaving.has(r.id) ? { ...r, go: () => { app.aside(); r.go(); } } : r} /></li>)}</ul>
-      <SaidLine.View className="aside-said" said={drawn.find(r => r.id === lit)?.say ?? ''} all={drawn.map(r => r.say)}
+      <SaidLine.View className="aside-said" said={(drawn.find(r => r.id === lit) ?? drawn[0])?.say ?? ''} all={drawn.map(r => r.say)}
         render={AsideView.words} />
     </div>;
   }

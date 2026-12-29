@@ -19,7 +19,7 @@ SITUATION hall-scene at hall_of_doors
 *The Hall of Doors: long, dim, cold, with a floor of black and white stone worn into dips, and at the far end two doors side by side in the wall. One is iron, red-hot along its edges, and the air in front of it shakes. The other is a slab of granite on hinges as thick as your leg, with moss growing on it, and a draught coming under it that smells of cellars. Between them a little man sits at a desk with a ledger.*
 ---
 SITUATION museum-scene at museum
-[id museum_scene] *The Museum of the Tour: a long gallery of glass cabinets, two hundred years of things brought home. A stuffed salamander, still smoking very slightly. A sylph's feather under a bell jar, standing on its tip. A merfolk crown of shells labelled PRESENTED. A bowl of stones from the Plane of Earth, each labelled with the name of the Tourist who picked it up, in a larger hand than the name of the stone.*
+[id museum_scene] *The Museum of the Tour: a long gallery of glass cabinets, two hundred years of things brought home. A stuffed salamander, still smoking slightly. A sylph's feather under a bell jar, standing on its tip. A merfolk crown of shells labelled PRESENTED. A bowl of stones from the Plane of Earth, each labelled with the name of the Tourist who picked it up, in a larger hand than the name of the stone.*
 [id cabinet14] [when not emberFreed(museum)] *In Cabinet Fourteen, on black velvet, under glass, a coal the size of a hen's egg is burning. It has burnt since the year it was brought home; the label says so: AN EMBER OF THE HOUR COURT. BROUGHT HOME BY THE HON. THOS. MOTTRAM, 1210. When you lean close it brightens, and when you speak it gives off a little flurry of sparks against the glass, as if it were trying to say something back.*
 ---
 SITUATION chapel-scene at chapel
@@ -201,7 +201,7 @@ SCENE cole-ember with cole
 > [id cole_ember] [once] [when not emberFreed(museum)] Ask Dr. Cole about the ember in Cabinet Fourteen
 *He stops dusting.*
 EVANDER (CONT'D). It's alive.
-*He says it very quietly.*
+*He says it quietly.*
 EVANDER. They don't believe me, upstairs. A child of the Hour Court, a little one, a spark. Thomas Mottram scooped it up in a fire-tongs in the year 1210 and brought it home in a brass warming-pan and gave it to the Museum, and it's been in that case for eighty years.
 *He goes to the cabinet; the coal brightens.*
 EVANDER. It talks to me. In sparks. I've learned a little. It says the same thing, mostly.

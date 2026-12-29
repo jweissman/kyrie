@@ -179,7 +179,7 @@ Module ombra "The Book of Faces" {
     On success { Assert knows(actor, marrick_was_treasurer). Assert mk_pavane_told(actor). }
     On failure { Assert mk_veil_refused(actor). }
     Result "She is a long time at it, with the cloth between finger and thumb. 'Nineteen,' she says. 'Lamps. My master cut her Treasurer on a morning like this one, in the second week of the Rains, and I held the bowl, and she cried through the whole of the fitting, and I, God forgive me, told her to hold still.' She folds the cloth, and lays it on the shelf, and the plate under it says T for the Sluice year, and then, in the same hand, R. 'The Registrar is dead. I know it as a Fitter knows it: the cloth goes on when a mask comes back to me with nobody in it. I have not said so to a living soul, because it is not mine to say.' She looks at you. 'Do not make me sorry.'".
-    Otherwise "'No.' She does not raise her voice. 'There are cloths on a Fitter's Wall that are not to be lifted by a stranger, and that one is the first of them.' She stands between you and the shelf, and the lamp swings very slightly on its hook, as though something had passed.".
+    Otherwise "'No.' She does not raise her voice. 'There are cloths on a Fitter's Wall that are not to be lifted by a stranger, and that one is the first of them.' She stands between you and the shelf, and the lamp swings slightly on its hook, as though something had passed.".
   }
   Action mk_p_veil_free(actor: group, site: place) "Ask Madame Pavane, whose face you have cast, to lift the black cloth" {
     Speaker pavane.
@@ -315,7 +315,7 @@ Module ombra "The Book of Faces" {
     On discuss { Assert mk_dov_keeps(actor). Assert mk_dov_free(actor). Assert mk_dov_will_show(actor). }
   }
   Topic mk_dov_cut with dov "Ask Dov to cut the mask off your face" when mk_clinging(actor) and mk_dov_trusts(actor) once {
-    Says "He is up the ridge in two bounds, with a little knife out of his apron, and his hands, which were shaking, are perfectly steady. 'Hold still,' he says. 'It isn't the glue. It's never the glue.' He puts the point under the edge, at the brow, and says very gently, to the mask, not to you: 'It's all right. You can let go. You aren't owed.' It comes away in his palm. You do not remember, afterwards, what you were saying to the Hospice. It was a great deal.".
+    Says "He is up the ridge in two bounds, with a little knife out of his apron, and his hands, which were shaking, are perfectly steady. 'Hold still,' he says. 'It isn't the glue. It's never the glue.' He puts the point under the edge, at the brow, and says gently, to the mask, not to you: 'It's all right. You can let go. You aren't owed.' It comes away in his palm. You do not remember, afterwards, what you were saying to the Hospice. It was a great deal.".
     On discuss { Assert mk_freed(actor). Set mk_hold(actor) to 0. Retract masked(actor). Retract wears(actor, mk_face_drowned). }
   }
   Topic mk_dov_cold with dov "Ask the boy in the lane what has happened" when mk_dov_dismissed(actor) and not mk_maule_took_dov(actor) {

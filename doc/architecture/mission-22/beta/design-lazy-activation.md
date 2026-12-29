@@ -555,6 +555,10 @@ declared time-based activation for early hooks. 5. Split local hooks from distan
    fact too, those projected of a body among them, so no body can be missing when it is taken. Bodies left for later
    would all be made by the first press: some 0.3 s on an hour waited, which takes 0.15 to 0.18 now, against the 50 ms
    allowed. The digest would have to change first, and a replay and a game opened again are checked by it.
+   Since 28 December (OR-12938) the digest, the clock's conditions and a commit's owners of things each read again only
+   the creatures written since they last asked (EachCreature, ItemOwners), and an hour waited reads those it moves. The
+   digest's words are what they were, so no record changed. What still needs every body is its facts, projected at the
+   start and summed in the world's key.
 
 ## Restoring the lists of deferred placements (r5, OR-7850)
 

@@ -4,6 +4,7 @@ import { Roles } from './ports/roles';
 import { Callings } from './ports/callings';
 import { ItemCatalog } from './item-catalog';
 import { Materials } from './ports/materials';
+import { Conditions } from './ports/conditions';
 import { Bodies } from './ports/bodies';
 import { DailyUses, type Daily } from './rules/daily-uses';
 import { ActorValues } from './rules/actor-values';
@@ -19,6 +20,8 @@ export interface ConditionInstance {
   by?: string; barrier?: number; absorbs?: Record<string, number>; tempHp?: number; images?: number;
   waits?: boolean; dispellable?: true; casterLevel?: number;
   dispelGroup?: string;
+  // A physical grip depends on the continued presence of the creature named by "by".
+  grapple?: true;
   // What it was laid with, its caster's throw (see ConditionAmount).
   amount?: number;
   // The save its holder makes again on each turn it loses to it, a success ending it (see ShakingOff).
@@ -113,6 +116,15 @@ export class CreatureSchema {
       throw new Error(`${creature.id}: a role is one of the sixteen, not ${creature.role}`);
     }
   }
+  private static duplicates(conditions: ConditionInstance[]): boolean {
+    const seen = new Set<string>();
+    for (const c of conditions) {
+      const key = `${c.id}:${c.source ?? ''}`;
+      if (seen.has(key) && Conditions.of(c.id)?.stacking !== 'independent') { return true; }
+      seen.add(key);
+    }
+    return false;
+  }
   static validate(creature: Creature, catalog: ItemCatalog) {
     if (Object.hasOwn(creature.base, 'scores')) {
       throw new Error('Legacy score/modifier creature data requires migration');
@@ -163,7 +175,7 @@ export class CreatureSchema {
     if (!Array.isArray(creature.state.conditions) || creature.state.conditions.some(c =>
       (c.clock !== undefined && !['owner-turn', 'world-time', 'until-removed'].includes(c.clock))
       || typeof c.id !== 'string' || !c.id || !Number.isSafeInteger(c.remaining) || c.remaining < 1)
-      || new Set(creature.state.conditions.map(c => `${c.id}:${c.source ?? ""}`)).size !== creature.state.conditions.length) {
+      || this.duplicates(creature.state.conditions)) {
       throw new Error('Invalid creature conditions');
     }
   }

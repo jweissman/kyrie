@@ -24,7 +24,7 @@ SITUATION lit-wards at salt_lane
 ---
 SITUATION city-warm at gate_plaza
 [id city_warm] [if from 18 o'clock] [when wardsLit(city) >= 3] *The air in Gate Plaza is warmer than it was in the afternoon, and smells of woodsmoke. The brokers on the Stair have taken their hats off, though nobody seems to have told them to.*
-[id city_warm_all] [if from 18 o'clock] [when wardsLit(city) >= 5] *All Quittance is warm. The Honest Bell, under the Arch, is humming very slightly, like a cat.*
+[id city_warm_all] [if from 18 o'clock] [when wardsLit(city) >= 5] *All Quittance is warm. The Honest Bell, under the Arch, is humming slightly, like a cat.*
 ---
 SITUATION arch-hum at arch_hall
 [when wardsLit(city) >= 5] *The Honest Bell is humming. Mr Prest has stopped writing in the Roll and is looking up at it with his pen in the air.*

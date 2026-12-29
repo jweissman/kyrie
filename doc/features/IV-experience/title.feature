@@ -9,6 +9,32 @@ Feature: The title and Play
     In: Interface › The embers varied
     Test: sends a few sparks up together now and then, from one place, coming up out of the dark
 
+  @OR-13361 @P2
+  Scenario: puts no spark anywhere while it is seen, and brings no light at once
+    Spec: test/small/ember-trials.test.ts
+    In: the embers, tried in other motions
+    Test: puts no spark anywhere while it is seen, and brings no light at once
+    Sources: OR-13361 (the owner, 28 December: "It would be interesting to explore some motion design with the
+      particles ... they could scatter and become stars, or fall to become rain/meteors"; DR-532,
+      asks/2026-12-28-one-template-and-the-embers.md)
+    Status: closed (28 Dec): the lookbook's fourth instrument (web/lookbook/embers-instrument.tsx): the game's one
+      field of sparks alone on the flat dark, the fire's motion and five trials of the lookbook's (EmberTrial: stars,
+      a sign's own stars, a sky turning, rain, stars and a meteor), each begun from the fire after a beat and given
+      back at a press; the title's page with its embers in each (`lookbook/specimen.html#title/mono/-/-/-/-/stars`).
+      The field has a seam for a motion (EmberField.motion); the stars were given to the game the same day
+      (OR-13365, DR-533), the motions moved beside the field (EmberWay)
+
+  @OR-13365 @P2
+  Scenario: is the same every time, and the game is given the stars alone, by the engine's hint
+    Spec: test/small/ember-trials.test.ts
+    In: the embers, tried in other motions
+    Test: is the same every time, and the game is given the stars alone, by the engine's hint
+    Sources: OR-13365 (the owner, 28 December: "Build star passage"; DR-533,
+      asks/2026-12-28-the-star-passage.md)
+    Status: closed (28 Dec): New Game lets the title's fire go into a sky. The engine says so
+      (PageHints.backdrop: embers on the title, the sky on New Game's page and the making's), the frame draws it, and a motion reaches the field by no other way; the title's veil is drawn up off the sparks and let
+      down again on the way back; Back gives them to the fire
+
   Scenario: offers New Game alone with nothing kept; New Game and Continue over a kept game
     Spec: test/features/interface/play.pin.test.ts
     In: Interface › Ways in
@@ -171,10 +197,10 @@ Feature: The title and Play
     In: Interface › The first five seconds
     Test: offers nothing it cannot yet use: its two rows at most and the rail's three marks, each a way somewhere
 
-  Scenario: hangs the curtain with no light at all: the embers on a flat dark
+  Scenario: draws the embers on a flat dark, with no light at all behind them
     Spec: test/features/interface/embers-particles.pin.test.ts
     In: Interface › The embers, a field with depth
-    Test: hangs the curtain with no light at all: the embers on a flat dark
+    Test: draws the embers on a flat dark, with no light at all behind them
 
   @OR-4853 @P2 @direction
   Scenario: lets heat rise and cool: the hot quicker, each slowing, paling to blue-white and going out
@@ -617,3 +643,24 @@ Feature: The title and Play
     Spec: test/features/interface/identity-stabs.pin.test.ts
     In: Interface › The studio's stab, a seal and then a cover
     Test: sets the cover as an issue: its number, its name, the wizard in the clear of his rays, and what the game is
+
+  @OR-13383 @P3 @requirement
+  Scenario: A company stands across the title, their gazes going round whoever looks
+    Spec: test/small/title-ways.test.ts
+    In: the company across the title
+    Test: is drawn once a visit, and begins at the left with somebody who looks left
+    Wanted: "Try the party/character spread (ie as in combat, the aside, backstage etc) on the homepage ... left-to-right
+      with their gazes going in a circle around the viewer". Acceptance: each sitter's gaze is
+      written down; a circuit is drawn at each visit, those who look left at the left and those who look right at the
+      right, and holds while the page is up; a dozen draws in the lookbook at 1280, 820 and 390, looked at; it is put on
+      the title only if the name and New Game are still what is seen first (DR-484) and the first frame is no
+      later | the owner, 28 December (asks/2026-12-28-the-company-on-the-title.md, DR-537)
+    How: the company's own drawing, as a fight and the fire have it; each sitter's gaze (left, at the viewer, right)
+      written beside what they show
+    Status: closed (28 Dec, title-company-1228): a company stands behind the game's name (the lead's ruling on the
+      photographs), drawn by Together from a circuit of heroes (Circuit), one a visit; fetched after the name and New
+      Game are drawn, faded in once when all of it has come, and never there where one likeness fails. The lookbook
+      keeps a dozen draws of it (lookbook/company.html). The Spectrum's title and the terminal's are as they were:
+      their page is the name and the ways in, with no pictures. Wanted of the owner's next plates, looking left: a mage,
+      a monk, a man who is a thief, a woman who is a commoner, a man of the nobility
+    When: M22-beta, Game

@@ -2,6 +2,7 @@ import { Glob } from 'bun';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { NodeBundleSource } from '../campaign/node-bundle-source';
+import { KyrTemplates } from '../world/kyr-template';
 
 // Which generator wrote a line of generated Kyr (a drawn world's region: `Person s1_merchant "Mik" at s1_shop {`), so
 // that `kyrie inspect --why` can say where the choice was made (settlement-writer's `at ${s.id}_${f.selling ===
@@ -33,7 +34,8 @@ export class WhyWriter {
       });
     }
     for (const file of [...new Glob('data/**/*.kyrt').scanSync(root)].sort()) {
-      readFileSync(join(root, file), 'utf8').split('\n').forEach((l, i) => {
+      // What the template writes once above its sections is put in wherever a line says it (KyrTemplates.whole).
+      KyrTemplates.whole(readFileSync(join(root, file), 'utf8')).split('\n').forEach((l, i) => {
         const re = /^\s*[A-Z][a-z]+ /.test(l) ? this.kyrt(l) : undefined;
         if (re) { out.push({ file, line: i + 1, re }); }
       });

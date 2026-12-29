@@ -32,7 +32,7 @@ GAMMER. Take it up there and leave it where it belongs. I am seventy-one. There 
 ---
 // ── Off the road: a hum, a smell, a quarrel about the time ──────────────────────────────────────────────────────
 SITUATION springs-hum at springs
-[when not dark()] *Standing still by the springs, you can feel the Long Man in your back teeth. A note too low to hear comes up through the soles of your feet and goes on; the water in the ditch is shivering very slightly at its edges. The cold that comes off the turf smells of a cellar that has had a bell in it.*
+[when not dark()] *Standing still by the springs, you can feel the Long Man in your back teeth. A note too low to hear comes up through the soles of your feet and goes on; the water in the ditch is shivering slightly at its edges. The cold that comes off the turf smells of a cellar that has had a bell in it.*
 ---
 SITUATION ox-clocks at taproom
 *Two clocks hang in the Ox: one over the hearth, which has one hand and agrees with nothing; and a slate by the door on which Martin Pask chalks, each noon, what the chapel bell has said, so that he can tell the hearth-clock how wrong it is.*

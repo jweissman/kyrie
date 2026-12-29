@@ -116,6 +116,26 @@ describe('the scene dialect\'s traps, at the author\'s line', () => {
     expect(page('> "Proclaim: the masks are off"', '*They are.*', '> "Proclaim: no man pays"', '*None does.*')).toBe('lowered');
     expect(page('> Proclaim: the masks are off', '*They are.*')).toBe('lowered');
   });
+  // A page with both kinds of choice played its `*` choices alone, and its topics were never offered nor missed (What
+  // the Bear Left: OR-13235).
+  it('refuses a page that writes some of its choices with > and some with *, at the first >', () => {
+    const page = (...lines: string[]) => lower([...head, 'SCENE moll-talk with moll', ...lines].join('\n'));
+    const topic = ['> Ask Moll her name', 'MOLL. Moll.'];
+    const choice = ['* Pick her pocket [stealth against her wits 12]', '    *You do.*'];
+    expect(page(...topic, ...choice))
+      .toMatch(/^trap\.scene:13:\d+: > Ask Moll her name: a ">" line and a "\*" choice on one page/);
+    expect(page(...choice, ...topic)).toMatch(/^trap\.scene:15:\d+: > Ask Moll her name/);
+    expect(page(...topic)).toBe('lowered');
+    expect(page(...choice)).toBe('lowered');
+  });
+  // `his pride 14` in one choice and `his pride 15` in another: refused by both their places, with the way out.
+  it('names both choices that give one difficulty two numbers', () => {
+    const page = (n: number, whose = 'pride') => lower([...head, 'SCENE moll-talk with moll',
+      '* Ask her [persuasion against her pride 14]', '    *She shrugs.*', `* Beg her [persuasion against her ${whose} ${n}]`, '    *She shrugs.*'].join('\n'));
+    expect(page(15)).toMatch(/^trap\.scene:15:\d+: \[persuasion against her pride 15\]: .*, at trap\.scene:13: /);
+    expect(page(14)).toBe('lowered');
+    expect(page(15, 'temper')).toBe('lowered');
+  });
   // What takes time in a talk, or does something where its check fails, had to be moved to a SITUATION with them; a
   // talk's choice is that act (OR-12777, refused before: OR-8402, OR-11750).
   it('lowers a talk\'s choice that takes time, or whose failure does something, as an act with them', () => {
@@ -179,5 +199,14 @@ describe('the scene dialect\'s traps, at the author\'s line', () => {
     const page = t.journey.latest;
     expect(page).toContain('A boy runs off toward the reeve');
     expect(page).not.toContain('A notice is nailed');
+  });
+});
+// Every other description is written between stars. A thing's was taken for a direction there, and dropped, so that
+// two lots of a sale were seen as nothing at all (Lot Forty-One's friction, OR-13248).
+describe('a thing of a script', () => {
+  it('takes what it is seen as between stars, as it does without them', () => {
+    const seen = (words: string) => /State lit \\"(.*?)\\"/.exec(SceneLowering.lower([{ file: 'trap.scene',
+      text: [...head, 'THING lamp: the lamp, at cell', `LIT. ${words}`].join('\n') }], phrases).modules[0]!.kyr)?.[1];
+    expect([seen('*The lamp is lit.*'), seen('The lamp is lit.')]).toEqual(['The lamp is lit.', 'The lamp is lit.']);
   });
 });

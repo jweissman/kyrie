@@ -1,4 +1,4 @@
-import { ModuleWriter, PutQuestions, type World, KyrObservations } from 'kyr-lang';
+import { ModuleWriter, PutQuestions, type Operator, type World, KyrObservations } from 'kyr-lang';
 import { CampaignTick, type Happening, type TickHost } from './campaign-tick';
 
 // Whoever has a question for the company (PutQuestions) and is where it stands, and where that is.
@@ -12,7 +12,7 @@ export interface Asking { here?: string; who: ReadonlySet<string> }
 // not their coming, and they are then spoken to as anyone is.
 export class Comers {
   static present(host: TickHost): Asking {
-    const { world, playerActor: player } = host, asking = PutQuestions.by(host.module.rules ?? []);
+    const { world, playerActor: player } = host, asking = PutQuestions.by(host.module.rules);
     const here = player && asking.size ? world.one('at', player) : undefined;
     return here ? { here, who: new Set([...asking.keys()].filter(who => world.one('at', who) === here)) }
       : { who: new Set() };
@@ -25,7 +25,7 @@ export class Comers {
     for (const who of now.who) {
       if (before.who.has(who) || !this.would(host.world, who, player)) { continue; }
       const spoken = host.world.apply(PutQuestions.greeting(who, player));
-      const theirs = PutQuestions.by(host.module.rules ?? []).get(who)!
+      const theirs = PutQuestions.by(host.module.rules).get(who)!
         .filter(r => spoken.test(r.when, { '?c': player, '?s': now.here! }));
       // One it has not answered is asked still (RuleWords.asked), and nothing put again.
       if (!theirs.length && !this.holds(spoken, PutQuestions.relation, who, player)) { continue; }
@@ -34,6 +34,16 @@ export class Comers {
       break;
     }
     return now;
+  }
+  // Whatever is said to one with a question for the company begins speaking with them, whichever installation it is
+  // said in: the language's lowering greets them in the words of their question's own module alone
+  // (PutQuestions.speaking). Asked about the crypt by the word of a life's origin, Finnan had never asked what
+  // brought the company to the woods, nor of the herb it came back with (29 December; the whole suite's herb-wife;
+  // OR-13434).
+  static greeted(world: World, action: Operator, host: Pick<TickHost, 'module' | 'playerActor'>): World {
+    const who = action.speaker, player = host.playerActor;
+    return who && player && !this.holds(world, 'addressed', who, player)
+      && PutQuestions.by(host.module.rules ?? []).has(who) ? world.apply(PutQuestions.greeting(who, player)) : world;
   }
   // Whether they can and would speak to it: both awake, each aware of the other, and no quarrel between them.
   private static would(world: World, who: string, player: string): boolean {

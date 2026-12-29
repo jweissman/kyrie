@@ -35,6 +35,12 @@ async function golden(): Promise<string[]> {
 async function journeys(world: string): Promise<string[]> {
   const { journey } = await PlayTool.start(PlayTool.parse(['--earned', '--world', world, '--as', 'human/warrior/Wat']));
   const s = journey.session, out: string[] = [];
+  // From the heart of the town a life begins outside of: until then it knows no way from the town out into the country,
+  // which a village's gate opens on (OR-13419).
+  const town = s.campaign.world.one('at', 'party')!.replace(/_approach$/, '');
+  if (town.length < s.campaign.world.one('at', 'party')!.length) {
+    await Played.perform(s, `go(${town}_approach_way,${town}_green)`);
+  }
   for (const to of TravelCensus.far(s.campaign, 2).slice(0, 3)) {
     for (let tries = 0; tries < 4; tries++) {
       await Played.leg(s, `travel:${to.id}`);

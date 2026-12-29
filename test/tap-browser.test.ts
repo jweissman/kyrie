@@ -7,6 +7,7 @@ import type { Page } from 'playwright-core';
 import { SiteBuild } from '../src/cli/site-build';
 import { MonoBrowser } from './support/mono-browser';
 import type { MonoDriver } from './support/mono-driver';
+import { SetOut } from './support/set-out';
 
 // A tap commits, at once, everywhere (the owner's play of the live build, IG-07: "Long-click is a mess and doesn't work
 // at all. I click, and nothing happens"): a creation card is chosen by one click, or one tap on a tablet, and a
@@ -25,7 +26,8 @@ class Tapping {
     const search = '.scene-rail .rail-mark.by-glyph[data-act]';
     if (await page.locator(search).count()) { return search; }
     if (!await page.locator('.glance .lens-time').count()) { await d.click('.rail-mark.opens-wait'); }
-    return '.glance .lens-time [data-act]';
+    // Of its rows the acts, no way among them: what the scene leads with stands over a lens (LensKept).
+    return '.glance .lens-time [data-act]:not([data-act^="exit:"]):not([data-act^="travel:"])';
   }
 }
 
@@ -42,7 +44,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a tap commits', () => {
     const { page, errors, driver: d } = await MonoBrowser.page(browser, { width, height },
       { site, pointer: touch, query: '?world=kite' });
     await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
-    await d.click('[data-action="start"]');
+    await SetOut.now(page); await d.settle();
     await page.waitForSelector('[data-mode="explore"]', { timeout: 60000 });
     await d.enter();
     // A sustained act: done by one press, at once.

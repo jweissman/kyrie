@@ -6,7 +6,8 @@
 //   bin/kyrie inspect --why placement <campaign.json> | --world <seed> <id> [step ...]
 //   bin/kyrie inspect --dependents <campaign.json> | --world <seed> <symbol>   (see WhyDependents: nothing is played)
 //   bin/kyrie inspect --why people <campaign.json> | --world <seed>   (the ledger's people: see WhyPlacement.people)
-//   bin/kyrie inspect --why process <campaign.json> | --world <seed> <name> [step ...]   (a Route, Promise, Occasion)
+//   bin/kyrie inspect --why process <campaign.json> | --world <seed> <name> [step ...]   (a Route, Promise, Occasion,
+//     Situation; or an Objective: what ended it, what followed it and why, see WhyAim)
 //   bin/kyrie inspect --why command <campaign.json> | --world <seed> [step ...]   (each command's lineage)
 import { PlayTool } from './play-tool';
 import type { Journey } from '../session/journey';
@@ -15,6 +16,7 @@ import { WhyPlacement } from './why-placement';
 import { WhySources } from './why-sources';
 import { WhyDependents } from './why-dependents';
 import { WhyProcess } from './why-process';
+import { WhyAim } from './why-aim';
 import { WhyCommand } from './why-command';
 
 export class WhyTool {
@@ -37,13 +39,13 @@ export class WhyTool {
       return 0;
     }
     const all = [...started.lead, ...await PlayTool.steps(o.file), ...steps];
-    if (kind === 'process') { return this.process(j, all, what, print); }
+    if (kind === 'process') { return this.process(j, { steps: all, name: what, sources }, print); }
     try {
       if (kind === 'command') { for (const line of await WhyCommand.play(j, all, sources)) { print(line); } return 0; }
       const fact = asked && WhyFact.resolved(j.campaign.world, asked);
       const played = fact ? await WhyFact.play(j, all, fact) : undefined;
       if (!asked) { for (const step of all) { await j.step(step); } }
-      print(`-- watch ${j.watch()}, at ${j.at(j.campaign.playerActor ?? 'party') ?? 'nowhere'}`);
+      print(PlayTool.stands(j));
       const lines = fact ? await WhyFact.report(j, sources, fact, played!)
         : sources ? await WhyPlacement.report(sources, started.report, what) : ['Nothing is known of how it was placed.'];
       for (const line of lines) { print(line); }
@@ -58,13 +60,17 @@ export class WhyTool {
     for (const line of lines) { print(line); }
     return 0;
   }
-  // A Route, a Promise or an Occasion, by its name, played through the steps (MT-30).
-  private static async process(j: Journey, steps: string[], name: string, print: (line: string) => void) {
-    const found = WhyProcess.found(j.campaign.module, name);
-    if (!found.length) { print(`Nothing in the campaign is a Route, Promise or Occasion called ${name}.`); return 1; }
+  // A Route, a Promise or an Occasion, by its name, played through the steps (MT-30); or an aim (OR-12937).
+  private static async process(j: Journey, { steps, name, sources }: { steps: string[]; name: string;
+    sources?: WhySources | undefined }, print: (line: string) => void) {
+    const { module } = j.campaign, found = WhyProcess.found(module, name), aim = WhyAim.found(module, name)[0];
+    if (!found.length && !aim) {
+      print(`Nothing in the campaign is a Route, Promise, Occasion, Situation or Objective called ${name}.`); return 1;
+    }
     try {
-      const advances = await WhyProcess.play(j, steps, found[0]!);
-      for (const line of WhyProcess.report(j, found[0]!, advances)) { print(line); }
+      const lines = found[0] ? WhyProcess.report(j, found[0], await WhyProcess.play(j, steps, found[0]))
+        : await WhyAim.report(j, aim!, await WhyAim.play(j, steps, aim!.id), sources);
+      for (const line of lines) { print(line); }
     } catch (e) { print(`! ${(e as Error).message}`); return 1; }
     return 0;
   }

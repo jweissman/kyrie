@@ -1,19 +1,19 @@
 import { EntityIndex } from 'kyr-lang';
 import { AimAnswer, type Aimed } from './aim-answer';
-import { AimCare } from './aim-care';
 import type { AimCase } from './aim-case';
 import { AimGrown } from './aim-grown';
 import { CompanyLodging } from './company-lodging';
 import { CompanyRecall } from './company-recall';
 import { CompanySenses } from './company-senses';
 import { Guarded } from './guarded';
+import { HomeTown } from './home-town';
+import { Homeward } from './homeward';
 import { KnownWays } from './known-ways';
 import { Promotion, type Candidate } from './promotion';
 import { RegionIds } from '../region-ids';
 import type { Screen } from './screen-types';
 import { SiteOutsides } from './site-outsides';
 import { Stranded } from './stranded';
-import { WayPast } from './way-past';
 
 type Campaign = AimCase['campaign'];
 // A company told that what is left of a site is beyond it, in a place it knows no way back out of: come down a pipe it
@@ -41,9 +41,8 @@ export class AimPenned {
   private static is(campaign: Campaign, screen: Screen, cands: readonly Candidate[]): boolean {
     const here = screen.place.id, { byId } = EntityIndex.of(campaign.module.entities);
     const site = SiteOutsides.siteOf(byId, here);
-    if (!site || WayPast.townly(campaign)(here)) { return false; }
-    const { bed, past } = AimCare.bed(campaign, screen, cands.filter(c => !c.held),
-      { grave: AimAnswer.grave, cures: false });
+    if (!site || HomeTown.rooms(campaign)(here)) { return false; }
+    const { bed, past } = Homeward.way(campaign, screen, cands.filter(c => !c.held), 'bed');
     return !bed && !past
       && !KnownWays.way(campaign, here, id => SiteOutsides.siteOf(byId, id) !== site, { barred: true });
   }

@@ -9,6 +9,7 @@ import { MonoBrowser } from './support/mono-browser';
 import { MonoDriver } from './support/mono-driver';
 import { LensPages } from './support/lens-pages';
 import { Rail } from './support/rail';
+import { SetOut } from './support/set-out';
 
 // The spatial journey (doc/history/missions/19/spatial-play.md (archived: docs-archive-2026-12-28); the owner, 4
 // November evening): a world moved
@@ -49,7 +50,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a journey through the world, laid o
       { site, pointer: false, query: '?world=a1&origin=kin' });
     const w = new Walk(page, driver);
     await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
-    await page.click('[data-action="start"]');
+    await SetOut.now(page);
     await page.waitForSelector('[data-mode="explore"]', { timeout: 60000 });
     // Play begins in the town, as it is painted (Mission 20's amendment 1: no longer on the map), nothing over the
     // picture but whoever is here, and no list of ways.

@@ -24,10 +24,10 @@ describe('a band that warns the company', () => {
     }
     expect(met.map(m => m.includes(words))).toEqual([true, false, false]);
     // Known by now, they are named by the warning, and not said to be here before it.
-    expect(met[1]).toContain('The beetles would still have you gone. In');
+    expect(met[1]).toContain('The beetles would still have you gone. Stay, and in');
     expect(met[2]).toContain('The beetles will not give way.');
     for (const m of met.slice(1)) { expect(m).not.toContain('The beetles are here'); }
-    for (const m of met) { expect(m).toMatch(/In (?:\d+|a few) minutes they will be on you\./); }
+    for (const m of met) { expect(m).toMatch(/Stay, and in (?:\d+|a few) minutes they will be on you\./); }
   }, 20000);
   // One that stands beside another who warns leaves it to them (OR-12300: the gnolls and their cur had each said it,
   // and the news of whose room it had been was held back behind the second); alone, it warns for itself.
@@ -54,8 +54,8 @@ describe('a band that warns the company', () => {
     const by = 'rule:temper_warns';
     const came = (line: string, source?: string) => Glance.came({} as Parameters<typeof Glance.came>[0], { to: 'the north recess',
       arrived: false, stopped: `The beetles ${words}`, by, legs: [{ place: 'the cross-chamber', at: '9:00 a.m.' }] },
-    { situation: [], changed: [], exchange: { lines: [{ text: line, kind: 'event', source }] } } as unknown as Leaf).came;
-    expect(came(`They ${words}. They will not wait long.`, by)).toBe('You stopped short of the north recess.');
+    { situation: [], changed: [], exchange: { lines: [{ text: line, kind: 'event', source, halts: source === by }] } } as unknown as Leaf).came;
+    expect(came(`They ${words}. They will not wait long.`, by)).toBe('You stopped short of the north recess, warned off.');
     expect(came(`The beetles ${words}. They will not wait long.`)).toBe('You stopped short of the north recess.');
     expect(came('It is evening.', 'rule:evening')).toBe(`You stopped short of the north recess. The beetles ${words}.`);
   });

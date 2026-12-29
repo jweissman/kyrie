@@ -28,18 +28,15 @@ import { Narrator, type Told } from '../../src/presentation/narrator';
 import { Prologue } from '../../src/presentation/prologue';
 import { FightBegun } from '../../src/presentation/fight-begun'; import { FightFates } from '../../src/presentation/fight-fates';
 import { Obituary } from '../../src/narrative/obituary';
-import { BandNames } from '../../src/narrative/band-names';
+import { Fought } from '../../src/presentation/fought';
 import { Itineraries } from '../../src/presentation/itinerary';
 import { BuildStamp } from '../../src/session/build-stamp';
 import { Oracle, type OracleAct } from '../../src/presentation/oracle';
 import { EngineAside } from './engine-aside';
 import { AwaitedStagings } from '../../src/campaign/awaited-stagings'; import { Likenesses } from '../../src/presentation/likenesses';
 import { Glance } from '../../src/presentation/glance'; import { DangerAhead } from './danger-ahead'; import { DangerSense } from '../../src/presentation/danger-sense';
-import { FlightMarks } from './flight-marks'; import { BoundJourney } from './bound-journey'; import { LegTold, type LegPassed } from './leg-told'; import { Earned } from 'kyr-lang'; import { Atmospheres } from '../../src/presentation/atmosphere'; import { Scenery } from '../../src/ui/scenery'; import { Serials } from './serials';
+import { FlightMarks } from './flight-marks'; import { BoundJourney } from './bound-journey'; import { LegTold, type LegPassed, type Trail } from './leg-told'; import { Earned } from 'kyr-lang'; import { Atmospheres } from '../../src/presentation/atmosphere'; import { Scenery } from '../../src/ui/scenery'; import { Serials } from './serials';
 
-// A journey as it goes: each leg as it was told, and the frame the last one left, if it left one. passed: where the
-// last leg was told by its receipt, the host as it was before it (see passed), for the frame built where it ends.
-interface Trail { legs: NonNullable<Frame['travel']>['legs']; last?: Frame; passed?: { country?: string; recap: boolean } }
 // What the page said was done (EngineAside.said); for a journey's leg, the act of the way taken and where the leg goes.
 interface Context { said: string; move: boolean; named: boolean; way?: string; to?: string }
 
@@ -235,7 +232,7 @@ export class EngineHost {
     // among them, were fought out with no page at all (Mission 20's fourth round, F 144, 147).
     // A foregone fight (easily won) is one act: begun pressing, fought through unless it turns (see Foregone).
     this.aside.first.acted(); this.fought = undefined; this.began = campaign.history.length;
-    this.pressing = Foregone.is(this.screen, command);
+    this.pressing = false; this.foregone = new Foregone(this.screen, command, () => campaign);
     const row = context.way ? undefined : PlayerFrame.of(campaign).row(command);
     this.doing = context.way ? context.said : row?.choice.name;
     try {
@@ -306,7 +303,7 @@ export class EngineHost {
   private bound?: string; private boundFor?: string; private travelling = false; private trail?: Trail;
   private async travel(destination: string): Promise<Frame> {
     const session = this.session; if (!session) { throw new Error('No game is under way'); }
-    const trail: Trail = this.trail = { legs: [] };
+    const trail: Trail = this.trail = { legs: [], taught: [] };
     this.bound = destination;
     this.boundFor = Undertakings.aimedAt(session.campaign, destination);
     // Kept once it ends, not after every leg (each a whole game written out: AX-05, a journey of four legs had kept
@@ -340,13 +337,15 @@ export class EngineHost {
     const trail = this.trail!;
     const view = await this.act(command, { said, move: true, named: false, ...this.wholeLegs ? {} : { way: id, to } });
     const passed = this.wholeLegs ? undefined : LegTold.of(this.session!.campaign, this.told!, view);
-    if (passed) { this.passed(trail, passed); } else { this.framed(trail, this.settled()); }
-    return this.session!.campaign.history.at(-1)!;
+    if (passed) { this.passed(trail, passed); } else { this.framed(trail); }
+    const { campaign } = this.session!, event = campaign.history.at(-1)!;
+    trail.taught.push(Travel.taught(campaign, event, to)); return event;
   }
-  private framed(trail: Trail, last: Frame, at = trail.legs.length) {
-    trail.last = last; trail.passed = undefined;
-    trail.legs[at] = { place: last.screen.place.name, id: last.screen.place.id, at: last.screen.clock,
-      journey: last.leaf.journey ?? [], lines: (last.leaf.exchange?.lines ?? []).map(l => l.text) };
+  // What the legs before it taught is told with it (its own feedback's way), and is not its own to keep.
+  private framed(trail: Trail, at = trail.legs.length) {
+    this.told = LegTold.after(trail, at, this.told!);
+    const last = trail.last = this.settled(); trail.passed = undefined;
+    trail.legs[at] = LegTold.framed(trail, at, last);
   }
   // A leg told by its receipt leaves the host as its frame would have (see leaf): the country it came into, the told
   // marked, a recap let go; and the journey held let go where its aim is no longer followed (see journeying). What it
@@ -362,7 +361,7 @@ export class EngineHost {
   private ended(trail: Trail) {
     const passed = trail.passed; if (!passed) { return; }
     this.country = passed.country; this.resumed = passed.recap;
-    this.framed(trail, this.settled(), trail.legs.length - 1);
+    this.framed(trail, trail.legs.length - 1);
   }
   // Coming to a march-stone draws the country beyond it, the first time: some seconds, once, said while it lasts. It
   // is drawn as part of the command (see PlaySession.extend), so a replay of the game draws it too.
@@ -378,16 +377,16 @@ export class EngineHost {
   // Pressed on to its end (the cold review's REV-16: a fight decided, then clicked through blow by blow): each turn of
   // the company's fought by its own tactics, until the fight ends or the engine's one rule stops it (see PressOn),
   // which says why (Pressing.halted).
-  private pressing = false; private readonly pressed = new Pressing(); private readonly flow = new FightFlow();
-  readonly fights = new FightFrame(this.pressed, this.flow);
+  private pressing = false; private foregone = new Foregone(); private readonly pressed = new Pressing();
+  private readonly flow = new FightFlow(); readonly fights = new FightFrame(this.pressed, this.flow);
   readonly controller = (battle: Battle) => new Promise<Command>(resolve => {
     // A fight begins where the company now is (it may have just come there), not where the page last showed it.
     if (!this.opening.length) {
       this.opening = FightBegun.opening(this.session?.campaign, this.began, this.doing); this.screen = undefined;
     }
-    this.pressing ||= !battle.activeTime && Foregone.met(battle);
-    const pressed = this.pressed.next(battle, this.pressing, this.session && BandNames.of(this.session.campaign));
-    if (pressed.command && !battle.activeTime) { resolve(pressed.command); return; }
+    this.pressing = this.foregone.through(battle, this.pressing);
+    const pressed = this.pressed.next(battle, this.pressing, this.session && Fought.called(this.session.campaign));
+    if (pressed.command && (pressed.whole || !battle.activeTime)) { resolve(pressed.command); return; }
     this.pressing = this.flow.next(battle, pressed.command, c => this.fight(c));
     this.turn = { battle, resolve }; this.fought = battle; this.post({ kind: 'frame', frame: this.frame() });
     this.underway.turned();
@@ -542,8 +541,8 @@ export class EngineHost {
   }
   // The frame with the question asked of it from the session's focus (OR-1451), kept as the last frame told.
   protected readonly aside = new EngineAside(() => ({ session: this.session, screen: this.screen, acting: this.up.under
-    || this.busy === this.game && !this.turn && this.working }), m => this.post(m), () => this.up.heard());
-  private readonly rehearsal = new EngineRehearsal(this, this.aside);
+    || this.busy === this.game && !this.turn && this.working }), m => this.post(m), this.up);
+  protected readonly rehearsal: EngineRehearsal = new EngineRehearsal(this, this.aside);
   // A command of the session's own done (an aim followed, the focus), held as the last, and the game kept.
   private readonly keeping = (done: Commanded) => { this.commanded = done; this.saving(); };
   protected asked(frame: Frame): Frame { return this.aside.asked(this.session!, frame); }

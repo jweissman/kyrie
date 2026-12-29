@@ -17,10 +17,13 @@ import { MenuPlacement } from './support/menu-placement';
 // The columns allowed at each size: lowered as each page comes onto the frame (OR-380), never raised. The title is a
 // page as any other (OR-382, the owner's ruling of 24 November), differing by its hints alone: since the owner's of 17
 // December its ways in stand centred under its name (OR-8688), and since that of the 27th nothing else does (DR-484):
-// its rows are measured in the middle of the page at both sizes and not counted, as the Book's are not.
+// its rows are measured in the middle of the page at both sizes and not counted, as the Book's are not. Nor is the
+// making's first page, whose three large cards stand across it (the owner, 28 December: "basically just those three as
+// large cards"; OR-13304, test/presenting-cards-browser).
 const held: Record<number, number> = { 1280: 1, 390: 1 };
 // The Book is not among them: the backstage owns the whole viewport, a folio of its own (OR-5142, e26e0b38c), its
 // rows set in the paper's layout, not the frame's column; it is still walked to and measured.
+const apart = ['title', 'presenting', 'book'];
 const framed = ['begin', 'creation', 'opening', 'scene', 'lens:talk', 'lens:go', 'talk', 'map', 'options'];
 describe.skipIf(!process.env.KYRIE_BROWSER)('the primary action menu, placed by the frame', () => {
   let site = '', browser: Awaited<ReturnType<typeof MonoBrowser.launch>>;
@@ -32,7 +35,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the primary action menu, placed by 
         const { page, errors } = await MonoBrowser.page(browser, size, { site, pointer: false, query: '' });
         // KYRIE_SHOTS: a folder each page is photographed into as it is measured.
         const placed = await MenuPlacement.walk(page, site, process.env.KYRIE_SHOTS);
-        const columns = MenuPlacement.columns(placed.filter(p => p.surface !== 'book' && p.surface !== 'title'));
+        const columns = MenuPlacement.columns(placed.filter(p => !apart.includes(p.surface)));
         console.log(JSON.stringify(placed.map(p => [p.surface, MenuPlacement.name(p),
           Object.values(p.box).map(Math.round)])));
         // Every page the walk reaches has its menu measured, and the frame's pages share one column.

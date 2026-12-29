@@ -64,7 +64,7 @@ Module world_passages "Passages, obstacles and the condition of things" {
   Relation following(group, group).
   Query holding(a: group, k: itemkind) means memberOf(?m, a) and ownedItem(?i, ?m) and itemKind(?i, k).
   // Carrying a particular thing: this key, not any key.
-  Query carries(a: group, i: entity) means memberOf(?m, a) and ownedItem(i, ?m).
+  Query carries(a: group, i: item) means memberOf(?m, a) and ownedItem(i, ?m).
   // A kind of thing any of the company carries (a crowbar): what a change was done with, told so (OR-10195).
   Query carriesKind(a: group, k: entity) means memberOf(?m, a) and ownedItem(?i, ?m) and itemKind(?i, k).
   // What a way or a change needs: a skill, a kind of thing, or one particular thing.
@@ -94,6 +94,9 @@ Module world_passages "Passages, obstacles and the condition of things" {
   // And so with whoever holds a way from one end (a level's gate, against going down: OR-11176): a company come up from
   // below had found the wolf at the shaft's head across the way home, and met its band at the stair's foot.
   Query behind(a: group, g: group) means barsFrom(g, ?e) and not at(a, ?e).
+  // One that lies right across the way it holds (a slab with a cat on it, a hole with a badger in it): nobody slips past
+  // it, however quietly. It is fought, or the way is let be (OR-13290).
+  Relation fills(group, passage).
   Query opens(a: group, o: entity) means keyholder(a, o) or (serves(a, ?m) and keyholder(?m, o))
     or (barsFrom(o, ?e) and not at(a, ?e)).
   Query barredFor(w: passage, a: group) means on(?o, w) and state(?o, ?s) and blocksWhen(?o, ?s) and not opens(a, ?o).
@@ -150,7 +153,7 @@ Module world_passages "Passages, obstacles and the condition of things" {
     Requires able(actor) and at(actor, origin) and connects(way, origin, destination) and guards(gatekeeper, way)
       and able(gatekeeper) and state(gatekeeper, ?t) and blocksWhen(gatekeeper, ?t) and not tolerates(gatekeeper, actor)
       and (at(gatekeeper, origin) or at(gatekeeper, destination)) and not behind(actor, gatekeeper)
-      and capable(actor, stealth)
+      and capable(actor, stealth) and not fills(gatekeeper, way)
       and visibleTo(way, actor) and not barred(way) and not hazardous(way) and equippedFor(actor, way) and mobile(actor)
       and equippedInto(actor, way, destination).
     Time travelTime(way).

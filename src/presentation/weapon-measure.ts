@@ -21,6 +21,13 @@ export class WeaponMeasure {
     return [...m.missChance ? [{ label: 'Unsteady aim', value: `${m.missChance} in a hundred blows go astray` }] : [],
       ...m.rangedConcealment ? [{ label: 'Missile cover', value: `${m.rangedConcealment}% miss chance` }] : [],
       ...m.seeInvisible ? [{ label: 'Sight', value: 'can see invisible creatures' }] : [],
+      ...m.darkvision ? [{ label: 'In the dark', value: 'fights as well as in the light' }] : [],
+      // What a ring of turning does to a spell aimed at its wearer alone, and to whoever casts one they resist.
+      ...m.turnOnSave ? [{ label: 'A spell at them alone', value: 'the better of two throws resists it; a 20 may turn it back' }]
+        : [],
+      ...m.reflectSpellChance ? [{ label: 'Spells turned back',
+        value: `${Math.round(100 * m.reflectSpellChance)} in a hundred aimed at them alone` }] : [],
+      ...m.spellSaveDamage ? [{ label: 'A spell resisted', value: `harms whoever cast it (${m.spellSaveDamage})` }] : [],
       ...limits.length ? [{ label: 'Restrictions', value: limits.join(', ') }] : []];
   }
   static of(catalog: ItemCatalog, c: Creature): Blow {

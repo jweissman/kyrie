@@ -100,7 +100,7 @@ Module outlaw_folk "Outlaws" {
   Initially Assert established(hamo_road).
   // Sir Hamo beaten or the merchant home, what the settlement said of the road is old news.
   Rule hamo_old when (ended(band) or ended(mercer)) and not stale(hamo_road) { Assert stale(hamo_road). }
-  Objective outlaws_heard when knows(party, hamo_road) and not ended(band) and not ended(mercer)
+  Objective outlaws_heard when knows(party, hamo_road) until ended(band) or ended(mercer)
     "Sir Hamo Ashdown's outlaws rob the road, and hold out at {outside}.".
   Observe tithed_once at town when losses(town) >= 1 "Sir Hamo's men rode into the market at noon and took a tithe of everything on the stalls, with the reeve standing by because there was nothing he could do." teaches hamo_road.
   // What was shut on their doorstep, opened under their eyes (the sentry's at his post, or theirs where the way in

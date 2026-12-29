@@ -38,10 +38,12 @@ export class SceneNames {
   }
   private read(f: SceneFile): void {
     for (const entry of SceneNames.list(f.front.cast ?? '')) {
-      const m = /^([\w-]+)\s*(?:\(([^)]*)\))?$/.exec(entry);
+      // `brazier (the Brazier, she)`: how whoever has no page of their own is said, their pronoun after their name.
+      const m = /^([\w-]+)\s*(?:\(([^)]*?)(?:,\s*(he|she|they|it))?\))?$/.exec(entry);
+      if (m?.[3]) { this.pronouns.set(m[1]!, m[3]); }
       // `assessor (Hanne Orrow)`: a name, each word capitalised, is who they are called, and a part of it finds them as
       // their own does (HANNE); a role (`the fixer`) is found only whole.
-      const named = m?.[2] && /^[A-Z][\w'’-]*(?:\s+[A-Z][\w'’-]*)*$/.test(m[2].trim());
+      const named = m?.[2] && (m[3] ? /^(?:the )?[A-Z]/ : /^[A-Z][\w'’-]*(?:\s+[A-Z][\w'’-]*)*$/).test(m[2].trim());
       if (m) {
         this.add(this.cast, m[1]!, named ? m[2]!.trim() : SceneNames.titled(m[1]!),
           { roles: m[2] && !named ? [m[2]] : [], titled: !named });
@@ -157,10 +159,12 @@ export class SceneNames {
       ?? SceneNames.part(this.things, words, true) ?? SceneNames.part(this.cast, words, false))?.id;
   }
   // What an aim leads toward: named whole, one of the cast, a thing or a place, before a word inside another's name.
-  // The Lull's own place `gap` was read as "the gap in the Shift Bridge", and the aim led nowhere.
+  // The Lull's own place `gap` was read as "the gap in the Shift Bridge", and the aim led nowhere. An id is read first
+  // of all, whatever else is called by the word: Windfall's place `orchard` was its trees, "the orchard" (OR-13219).
   toward(words: string): string | undefined {
-    const whole = [this.cast, this.things, this.sets].flatMap(among => SceneNames.whole(among, words) ?? []);
-    return whole[0]?.id ?? this.person(words.trim()) ?? this.thing(words.trim());
+    const all = [this.cast, this.things, this.sets], own = all.flat().find(n => n.id === words.trim());
+    const whole = all.flatMap(among => SceneNames.whole(among, words) ?? []);
+    return own?.id ?? whole[0]?.id ?? this.person(words.trim()) ?? this.thing(words.trim());
   }
   // How a speaker is tagged ("says Ysmay"): the cast's own name where the capitals are it or a part of it, else the
   // capitals as words. Undefined where the cast knows no one by them. byRole: found by a word of their role too.

@@ -7,6 +7,7 @@ import { Roles } from '../ports/roles';
 import { FictionalTime } from '../time';
 import type { Screen } from './screen-types';
 
+export interface Moment { world: CampaignView['world']; parts: readonly unknown[] }
 // The campaign as a player's reading of it turns on (OR-740; platform-separation.md, the fifth review's step 1), one
 // immutable value for as long as none of it changes, from which the rows, what is perceived and what is withheld are
 // derived once each (reading). Its parts, each compared by identity or value:
@@ -62,6 +63,12 @@ export class CampaignReading {
     const value = derive();
     at.set(name, { world: new WeakRef(world), parts, value });
     return value;
+  }
+  // The campaign as it stands now, and whether it stands so still: for whoever holds what was worked out from it by
+  // means of their own, for as long as a frame (ChartPlans).
+  static moment(campaign: CampaignView): Moment { return { world: campaign.world, parts: this.parts(campaign) }; }
+  static stands(campaign: CampaignView, at: Moment): boolean {
+    return at.world === campaign.world && this.same(at.parts, this.parts(campaign));
   }
   private static readonly deriving = new WeakMap<CampaignView, Map<string, { world: WeakRef<object>;
     parts: readonly unknown[]; value: unknown }>>();

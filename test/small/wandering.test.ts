@@ -60,6 +60,18 @@ describe('what may find the company while it works', () => {
       .filter(c => lever.test(c.label)).flatMap(c => c.marks ?? []);
     expect(marks).toContainEqual({ kind: 'roused', said: row.roused! });
   });
+  // Two hours given to a friend in the deep had said nothing of it (OR-13413).
+  it('says it of what is done with somebody too', async () => {
+    const t = await start(world(`${goes('banshees', 'gallery')}${goes('hounds', 'well')}
+      Person hob "Hob" at bones { Role "a farmer's son". Peaceable. }
+      Action sit(actor: group, friend: group, site: place) "Sit with {friend} by the wall" {
+        Requires able(actor) and at(actor, site) and at(friend, site) and talks(friend) and distinct(actor, friend).
+        Time 6.
+        Result "Nobody says anything for an hour.".
+      }`));
+    const row = ScreenModel.build(t.campaign).people.flatMap(p => p.acts).find(a => /^Sit with/.test(a.label));
+    expect(row?.roused).toBe('Those who go about the long halls may find you here in an hour.');
+  });
   it('says nothing where no rule brings anyone, nor off the level those who go about keep to', async () => {
     expect(act(await start(world('')), lever)?.roused).toBeUndefined();
     const off = world(goes('banshees', 'gallery') + goes('hounds', 'well'))

@@ -1,4 +1,4 @@
-import type { CombatEvent, Fighter, Outcome } from './model';
+import type { BattleState, CombatEvent, Fighter, Outcome } from './model';
 import { Counted } from './counted';
 import { FightChange } from './fight-change';
 
@@ -27,8 +27,14 @@ export class FightEnd {
     const whole = ours.length > 0 && !wounded && ours.every(f => f.hp >= f.maxHp);
     return { ...beaten.length ? { beaten } : {}, ...whole ? { unhurt: true } : {} };
   }
+  // An end naming whom it was won over as the fight had them (its own record is by each creature's name): of one alone,
+  // as it is called there ("the dead cat", in the bone-house it is named by).
+  static over(end: Ended, { combatants }: Pick<BattleState, 'combatants'>): Ended {
+    const foes = combatants.filter(f => f.team !== 'fighters');
+    return end.beaten?.length === 1 && foes.length === 1 ? { ...end, beaten: [foes[0]!.name] } : end;
+  }
   static won(end: Pick<Ended, 'beaten' | 'unhurt'>): string {
-    const over = this.over(end.beaten ?? []);
+    const over = this.beaten(end.beaten ?? []);
     return `The fight is won${over ? ` over ${over}` : ''}${end.unhurt ? ' without a wound' : ''}.`;
   }
   // Won with every one of the other side fallen: their fall and the end said once (who: as their fall names
@@ -39,7 +45,7 @@ export class FightEnd {
   // The other side by its one kind ("Rat 1", "Rat 2": the rats), or the strongest named first of several kinds (the
   // fight's end lists them strongest first) and the rest. A band's members by the band, never by their place in it
   // ("won over the second of the king's men and the rest": OR-11490).
-  private static over(names: readonly string[]): string | undefined {
+  private static beaten(names: readonly string[]): string | undefined {
     const all = names.map(n => FightEnd.placed.exec(n)?.[1] ?? n.replace(/\s+\d+$/, '')), kind = all[0];
     if (!kind) { return undefined; }
     // One of several alike is told by its kind among others too ("won over Gnoll and the rest", of two and a cur).

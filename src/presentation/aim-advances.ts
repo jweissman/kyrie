@@ -74,10 +74,10 @@ export class AimAdvances {
     const actor = campaign.playerActor ?? 'party';
     // Never what someone has on or in hand: a debt is not paid by selling the weapon that is to be lived by (the owner,
     // 15 November: gold is a viable step, not any act that raises the purse).
-    const worn = Carriers.worn(campaign);
+    const none = new Set<string>(), worn = coin ? Carriers.worn(campaign) : none;
     // Read only where a thing could be bought here: who sells it is what the company recalls, a whole perception (a
     // journey's leg asks of its way alone, and builds none: OR-1361).
-    const { kinds, grown } = process.waitsOn.supply, none = new Set<string>();
+    const { kinds, grown } = process.waitsOn.supply;
     const wanted = rows.some(r => r.action.schema === 'buy_item') && AimLeads.sellers(campaign, def).length ? kinds : none;
     // Save a thing bought that someone the aim waits on keeping wants (feverwort for the fevered child: PL-28), or the
     // same gathered where it grows (OR-12552).

@@ -35,10 +35,11 @@ export class PlayerContract {
     'src/process': ['Acquainted', 'Acts', 'Asking', 'ChainLink', 'Coming', 'Comings', 'Companions',
       'ContestedOpening', 'Dealing', 'Demands', 'Hand', 'Keepers', 'Lights', 'ProcessChain', 'ProcessStep',
       'ProcessSupply', 'ProcessTarget', 'ProcessView', 'ProcessWait', 'ProcessWaits', 'Processes', 'Provocation',
-      'Recourse', 'Recourses', 'RefusalReasons', 'Sellers', 'SpellCast', 'Spells', 'Ware', 'WayBars', 'WayFind',
-      'WayFinds', 'WayInfo', 'WayOn', 'WayOpening', 'WayStatus', 'Ways'],
+      'Recourse', 'Recourses', 'RefusalReasons', 'Sellers', 'SpellCast', 'Spells', 'Stake', 'Stakes', 'Ware', 'WayBars',
+      'WayFind', 'WayFinds', 'WayInfo', 'WayOn', 'WayOpening', 'WayStatus', 'Ways'],
     'src/record': ['ActConsequence', 'Bodily', 'CampaignEvent', 'Condition', 'ConsequencesRead', 'CreatureDelta',
-      'Health', 'Held', 'InertAct', 'JourneyLeg', 'SpellAct', 'SpellActs', 'Thing', 'ToldPlaces', 'ToldWitness'],
+      'Health', 'Held', 'InertAct', 'JourneyLeg', 'Services', 'SpellAct', 'SpellActs', 'Thing', 'ToldPlaces',
+      'ToldWitness'],
     'src/time': ['ActionTime', 'Calendar', 'CalendarStart', 'FictionalTime', 'Night'],
   };
   // Those that stand beneath the campaign (src/process reads the campaign's view, so it is not one).

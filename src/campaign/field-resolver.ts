@@ -1,9 +1,10 @@
 import { RuleConstants } from '../ports/rule-constants';
+import { ActionTime } from '../time/action-time';
 import { FictionalTime } from '../time/fictional-time';
 import type { Recovery } from '../rules/daily-uses';
 import type { CampaignActor } from './definition';
 import type { CreatureStore } from '../creature-store';
-import { type Operator, type Call, type Module, type World, ModuleWriter, ObservationText } from 'kyr-lang';
+import { EntityIndex, type Operator, type Call, type Module, type World, ModuleWriter, ObservationText } from 'kyr-lang';
 import type { CombatEvent } from '../model';
 import { FieldUse } from './field-use';
 import { Items } from './items';
@@ -16,6 +17,8 @@ interface FieldHost {
   module: Module; creatures: CreatureStore; actors: CampaignActor[]; world: World; seed: string;
   // A check made to come out so, for a test (see Checks.make).
   forced?: 'pass' | 'fail';
+  // The minutes gone of the watch it is done in.
+  minutes?: number;
 }
 // What a resolved command does to the company itself, outside a fight: rest and recovery, rewards and study, a
 // spell cast in the field, and what is bought, taken, blessed, used, risked, given or set down.
@@ -39,7 +42,7 @@ export class FieldResolver {
   }
   static resolve(action: Operator, host: FieldHost): CombatEvent[] {
     const call = structuredClone(action.resolve!), { creatures, seed } = host;
-    call.args = call.args.map(id => host.module.entities.find(e => e.id === id)?.creatureId ?? id);
+    call.args = call.args.map(id => EntityIndex.of(host.module.entities).byId.get(id)?.creatureId ?? id);
     if (call.name === 'recover' || call.name === 'rough') {
       const actor = host.actors.find(a => a.id === call.args[0])!;
       // Whoever can still tend the others: up, and not dead.
@@ -83,11 +86,12 @@ export class FieldResolver {
   }
   private static spell(action: Operator, call: Call, host: FieldHost): CombatEvent[] {
     const { creatures, seed } = host;
+    const late = (host.minutes ?? 0) + ActionTime.minutes(action, host.world) >= FictionalTime.minutesPerTick / 2;
     if (call.name === 'rite') {
       const [ability, caster, company] = call.args as [string, string, string];
       const band = host.actors.find(a => a.id === company && a.members.includes(caster));
       if (!band) { throw new Error('A rite needs its own company'); }
-      return FieldUse.perform(creatures, band.members, { ability, caster, target: caster, seed, rite: true });
+      return FieldUse.perform(creatures, band.members, { ability, caster, target: caster, seed, rite: true, late });
     }
     if (call.name === 'convey' || call.name === 'invoke' && FieldUse.carries(call.args[0]!)) {
       const [ability, caster, destination] = call.args as [string, string, string];
@@ -105,7 +109,7 @@ export class FieldResolver {
         return FieldUse.cast(creatures, { ability: call.args[0]!, caster: call.args[1]!, foes: band.members, seed });
       }
       return FieldUse.perform(creatures, [call.args[1]!, call.args[2]!],
-        { ability: call.args[0]!, caster: call.args[1]!, target: call.args[2]!, seed });
+        { ability: call.args[0]!, caster: call.args[1]!, target: call.args[2]!, seed, late });
     }
     throw new Error('Unknown spell resolution');
   }
@@ -132,7 +136,10 @@ export class FieldResolver {
     if (call.name === 'transfer_item') {
       return Items.transfer(creatures, { id: call.args[0]!, label }, call.args[1]!, call.args[2]!);
     }
-    if (call.name === 'drop') { return Items.drop(creatures, call.args[1]!, call.args[0]!); }
+    if (call.name === 'drop') {
+      const spent = action.schema === 'change_thing_spending';
+      return Items.drop(creatures, call.args[1]!, call.args[0]!, spent ? 'spend' : 'keep');
+    }
     if (call.name === 'douse') { return Items.douse(creatures, call.args[0]!); }
     if (call.name === 'realize') { return this.realize(call, host); }
     if (call.name === 'check') {

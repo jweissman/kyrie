@@ -16,6 +16,9 @@ describe('every committed change classified (ConsequencePolicy)', () => {
     expect(ConsequencePolicy.classify('- at(lamp, cellar)', [lamp], 'party')).toBe('merged');
     expect(ConsequencePolicy.classify('+ ownedItem(lamp, bran)', [], 'party')).toBe('silent');
   });
+  it('merges what the fallen wore into what became of them', () => {
+    expect(ConsequencePolicy.classify('- wearing(club, footpad)', [], 'party')).toBe('merged');
+  });
   it('covers the company come somewhere, defers an occasion, and keeps the clock silent', () => {
     expect(ConsequencePolicy.classify('+ at(party, green)', [], 'party')).toBe('covered');
     expect(ConsequencePolicy.classify('+ engaged_in(party, riddle)', [], 'party')).toBe('deferred');

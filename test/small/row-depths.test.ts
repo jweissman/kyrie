@@ -2,6 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { RowDepth } from '../../src/frame/row-depth';
 import { RowDepths } from '../../src/frame/row-depths';
+import { RowsApart } from '../../src/frame/rows-apart';
 import { MenuTree } from '../../src/frame/menu-tree';
 import { QuestionMenu } from '../../src/frame/question-menu';
 import { TerminalDepths } from '../../src/cli/terminal-depths';
@@ -12,9 +13,12 @@ import type { Listed, Offered } from '../../src/cli/terminal';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { Act } from '../../web/reader/stage/act';
+import { RowAside } from '../../web/reader/stage/row-aside';
 import { TalkStage } from '../../web/reader/stage/talk-stage';
 import { Presses } from '../../src/presentation/press';
 import type { Leaf } from '../../src/presentation/fold';
+import type { Choice } from '../../src/presentation/choice-list';
+import type { TalkAsked } from '../../src/frame/talk-question';
 
 // A row's three depths (the owner, 28 November, OR-2223;
 // doc/design/direction-2026-11-28-spectrum.md (archived: docs-prune-2026-12-28)): every row the
@@ -37,6 +41,32 @@ const world = `
 const start = () => Tiny.start(world, { horizon: ['canon'], party: [{ name: 'Oswy', raceId: 'human',
   classId: 'warrior' }] });
 const framed = (t: Tiny) => MenuTree.framed({ screen: t.screen, leaf: t.leaf } as unknown as Frame);
+
+// A row's aside as RowAside.fit measures it: what is drawn of it by its marks, six pixels a character, and its room.
+class Measured {
+  readonly isConnected = true;
+  private readonly marks = new Set<string>();
+  private readonly parts: { said: string; marks: Set<string> }[];
+  constructor(said: string[], private readonly room: number) {
+    this.parts = said.map(s => ({ said: s, marks: new Set() }));
+  }
+  said(): string {
+    const few = this.parts.slice(1).find(p => p.marks.has('data-said'));
+    return this.marks.has('data-dropped') ? '' : this.marks.has('data-brief') ? few!.said : this.parts[0]!.said;
+  }
+  get clientWidth(): number { return Math.round(this.room); }
+  get scrollWidth(): number { return Math.max(this.clientWidth, this.said().length * 6); }
+  getBoundingClientRect(): { width: number } { return { width: this.room }; }
+  // Its words, as wide as they are whatever their box shows of them.
+  readonly ownerDocument = { createRange: () => ({ selectNodeContents: () => undefined,
+    getBoundingClientRect: () => ({ width: this.said().length * 6 }) }) };
+  setAttribute(mark: string): void { this.marks.add(mark); }
+  removeAttribute(mark: string): void { this.marks.delete(mark); }
+  private readonly few = () => this.parts.slice(1).map(({ marks }) => ({ setAttribute: (m: string) => { marks.add(m); },
+    removeAttribute: (m: string) => { marks.delete(m); }, on: marks }));
+  querySelectorAll(): unknown[] { return this.few(); }
+  querySelector(): unknown { return this.few().find(p => p.on.has('data-said')); }
+}
 
 describe('a row\'s intent', () => {
   it('is its title where that is short enough for one of the four', () => {
@@ -61,6 +91,27 @@ describe('a row\'s intent', () => {
       ['Take the fiddle down from over the settle', 'Take the fiddle']];
     for (const [title, intent] of cases) { expect([title, RowDepth.intent(title)]).toEqual([title, intent]); }
     for (const [, intent] of cases) { expect(RowDepth.wide(intent)).toBe(false); }
+  });
+  // "Leave an offering — 4 coin", twice, on a church's page (the impatient presser's cold play of the live village, 28
+  // December: v3-11, P116): whom each asks the god's favour for was said only of the row lit.
+  it('says what it is for that another of its page is not, where the two would read alike (OR-13392)', () => {
+    const told = (...titles: string[]) => {
+      const depths = Object.fromEntries(titles.map(t => [t, RowDepth.of(t)]));
+      const apart = RowsApart.told(depths, titles.map(id => ({ id })));
+      return titles.map(t => apart[t]!.intent);
+    };
+    const gift = (who: string) => `Leave an offering, and ask the god's favour for ${who}`;
+    expect(told(gift('you'), gift('Hilary Ellery'), 'Wait or rest')).toEqual(['Leave an offering for you',
+      'Leave an offering for Hilary', 'Wait or rest']);
+    // The one asked for whoever asks it says no more, as its own words do not.
+    expect(told("The altar of Nodens: leave an offering, and ask the god's favour · 4 coin", `${gift('Hilary Ellery')} · 4 coin`,
+      `${gift('Averne Fennick')} · 4 coin`)).toEqual(['Leave an offering', 'Leave an offering for Hilary', 'Leave an offering for Averne']);
+    // Alone it stands as it was; and two of one first name are not told apart by it.
+    expect(told(gift('Hilary Ellery'))).toEqual(['Leave an offering']);
+    expect(told(gift('Hild Ellery'), gift('Hild Brook'))).toEqual(['Leave an offering for Hild Ellery', 'Leave an offering for Hild Brook']);
+    // Nothing is made up where no word leads to what differs.
+    const plain = ['Take the fiddle down from over the settle', 'Take the fiddle carefully from over the settle'];
+    expect(told(...plain)).toEqual(plain.map(t => RowDepth.intent(t)));
   });
   it('keeps whom a thing is told to where the row is as long without them (OR-12865)', () => {
     const told = 'Tell Posy what the hill is waiting for, and that it is hers to decide';
@@ -106,13 +157,23 @@ describe('a row\'s intent', () => {
     expect(RowDepth.intent('Ask the gatekeeper to let us through · one try'))
       .toBe('Ask the gatekeeper to let us through');
   });
+  // The golden walk had met no band that talks until the footpads stood on its road (OR-12097).
+  it('calls a pretence a lie on one line, and says beyond it which', () => {
+    const { intent, says } = RowDepth.of('Pretend to two footpads you are after the same thing · one try');
+    expect([intent, says]).toEqual(['Lie to two footpads', 'You are after the same thing · one try']);
+  });
   it('says under its intent what its title says beyond it, never its words again', () => {
     const cases: [string, string | undefined][] = [
       ['Pole Ianto\'s fuel boat down the cut to Porthalen · likely · one try', 'Down the cut to Porthalen · likely · one try'],
       ['Feel along the wall in the dark — Wenna goes first', 'Wenna goes first'],
       ['Collect an old miner\'s pinch-bar for Wenna', 'For Wenna'],
       ['Talk to Dai Probert — tell Dai you will get him out', undefined],
-      ['Ask Dai Probert to join the company', undefined]];
+      ['Ask Dai Probert to join the company', undefined],
+      // Never from the middle of a phrase: "Of Arawn after the work …" had stood under both (OR-13439).
+      ['Ask at the church of Arawn after the work in Grovewatch that others will not do',
+        'After the work in Grovewatch that others will not do'],
+      ['Resolve to ask at the church of Arawn after the work in Grovewatch that others will not do',
+        'The church of Arawn after the work in Grovewatch that others will not do']];
     for (const [title, says] of cases) {
       const d = RowDepth.of(title);
       expect([title, d.says]).toEqual([title, says]);
@@ -130,6 +191,9 @@ describe('a row\'s intent', () => {
     + 'verb (OR-2271: the golden walk\'s three wide intents)', () => {
     const cases: [string, string][] = [
       ['Ask Dai Probert to join the company', 'Ask Dai to join the company'],
+      // OR-13388: "To join the company", of nobody.
+      ['Averne Fennick: to join the company', 'Ask Averne to join the company'],
+      ['Brother Thurstan: to join the company', 'Ask Thurstan to join the company'],
       ['Holgar: how things are in Porthalen', 'Ask how things are in Porthalen'],
       ['Sukey Bell: how things are in Cotter\'s Cross', 'Ask how things are'],
       ['Tell Holgar the fuel boat is at the quay', 'Tell Holgar of the fuel boat']];
@@ -143,12 +207,23 @@ describe('a row\'s second look (OR-2270)', () => {
     source: 'heard', signal: 'speech' }] }] }] as unknown as Leaf[];
   it('is said to be had only where there is more than the row\'s words: what its title says beyond its intent, or a '
     + 'why', () => {
+    expect(RowDepth.beyond("Collect the founder's blue mantle",
+      "Collect the founder's blue mantle, with not a moth-hole in it for Giles Marsh"))
+      .toBe('For Giles Marsh, with not a moth-hole in it');
     expect(RowDepth.of('Go down').more).toBeUndefined();
     expect(RowDepth.of('Pay the toll', []).more).toBeUndefined();
     expect(RowDepth.of('Ask Eamon for news of the beeches beyond the mill-race').more).toBe('beside');
     expect(RowDepth.of('Talk to Eamon', knowing).more).toBe('beside');
   });
   // "To gain: the woodcutter may have something for you" told nothing (25 December).
+  // "Theobald Reeve: to join the company · 5 coin · would join you, 5 coin" (the green, 29 December; OR-12099).
+  it('says a price once, and on a row that asks someone along, not that they would come', () => {
+    const asks = 'Ask Theobald to join the company';
+    expect(RowDepth.unstaked('would join you, 5 coin', '5 coin', asks)).toBeUndefined();
+    expect(RowDepth.unstaked('would join you, 5 coin', undefined, 'Talk to Theobald')).toBe('would join you, 5 coin');
+    expect(RowDepth.unstaked('the way in: a rope, 5 coin', '5 coin', 'Talk to Levan')).toBe('the way in: a rope');
+    expect(RowDepth.unstaked('5 coin · a bed, 15 coin', '5 coin', 'Talk to Finnan')).toBe('a bed, 15 coin');
+  });
   it('says what is to be gained only where it is known', () => {
     const gains = (...grounds: object[]) => [{ witnesses: [{ aspects: ['payoff'], grounds }] }] as unknown as Leaf[];
     const may = { aspect: 'payoff', said: 'Wat may have something for you', source: 'inference', signal: 'uncertain',
@@ -219,6 +294,62 @@ describe('the engine\'s question', () => {
       const c = GlanceStage.taken(app, a)!;
       expect(place.depths?.[a.choice]?.title).toBe(GlanceStage.label(app, a, c));
     }
+  });
+  // The careful reader looked for it before the first fight of her life, and found it on no row (v3-16, P78, P79).
+  it('says on an attack\'s row how the fight would go, once, whether or not the row is lit (OR-13461)', async () => {
+    const t = await Tiny.start(`Place cellar "the cellar" is room. Company party "You" of 1 at cellar.
+      Person foe "a rat" at cellar { Role "what is in the cellar". Species rat. }`, { horizon: ['inhabitants', 'canon'],
+    party: [{ name: 'Wat', raceId: 'human', classId: 'warrior', level: 10 }] });
+    const depth = RowDepths.of(MenuTree.question(framed(t), { kind: 'place' })).get('attack(t__foe)')!;
+    expect(depth.stake).toBe('easily won');
+    expect(RowDepth.look(depth, depth.intent)).toEqual(['Danger: It is no match for you.']);
+  });
+  // At 390 the hours had been kept and the odds let go on a place's row, and in a talk and a lens neither was said.
+  it('keeps a check\'s odds on a row with no room for all it stakes, in one word at the least (OR-12463)', () => {
+    const label = 'Work out the missing wheel\'s teeth, by the ones on either side of it';
+    const depth = RowDepth.of(`${label} — 2h · an even chance · one try`, [], undefined, { spends: 120,
+      looks: 'an even chance', final: true });
+    expect([depth.intent, depth.stake]).toEqual(['Work out the missing wheel\'s teeth', '2h · an even chance · one try']);
+    const few = ['2h · an even chance', 'an even chance', 'even'];
+    expect(RowDepth.few(depth, depth.intent)).toEqual(few);
+    expect(RowDepth.few(RowDepth.of('Ask Carlin to come', [], undefined, { costs: 6, spends: 60 }), '')).toEqual(['6 coin']);
+    const app = { state: { frame: { screen: { party: [] } }, open: [] }, menu: { sections: [], choices: [] },
+      props: { query: new URLSearchParams() }, choose: () => undefined } as unknown as ReaderApp;
+    const html = renderToStaticMarkup(createElement(TalkStage.Reply, { choice: { id: 'wheel', label, tone: 'person',
+      command: 'wheel()' }, draw: Act.draw(app), depth }));
+    expect(few.filter(f => html.includes(`<span class="brief-said">· ${f}</span>`))).toEqual(few);
+    // Drawn, the first of them its room holds, and none where it holds none.
+    const drawn = (room: number) => {
+      const row = new Measured(['2h · an even chance · one try', ...few], room);
+      RowAside.fit(row as unknown as HTMLElement);
+      return row.said();
+    };
+    expect([200, 130, 100, 30, 10].map(drawn)).toEqual(['2h · an even chance · one try', ...few, '']);
+  });
+  it('keeps a ware\'s price on its row whatever more is said of it, and the odds of a haggle over it (OR-12466)', () => {
+    const lamp: Choice = { id: 'lamp', label: 'A lantern', tone: 'person', command: 'buy_item(lamp,p1)',
+      priced: { coin: 7, left: 2, use: 'a light; it burns lamp oil' }, follows: 'you have no oil' };
+    const haggle: Choice = { id: 'haggle', label: 'Haggle with Myriil · Pernel tries it · an even chance · one try',
+      tone: 'person', command: 'haggle(m)' };
+    const depths = { haggle: RowDepth.of(haggle.label, [], undefined, { looks: 'an even chance', final: true }) };
+    const app = { state: { frame: { screen: { party: [], purse: { coin: 7 } } }, open: [] },
+      menu: { sections: [], choices: [] }, props: { query: new URLSearchParams() },
+      choose: () => undefined } as unknown as ReaderApp;
+    const q = { rows: [haggle, lamp], buys: [], marks: {}, depths } as unknown as TalkAsked;
+    const html = renderToStaticMarkup(createElement(TalkStage.Trading, { app, q, draw: Act.draw(app) }));
+    expect([...html.matchAll(/class="brief-said">([^<]*)</g)].map(m => m[1])).toEqual(['· an even chance', '· even',
+      '7 coin · 2 left', '7 coin']);
+    expect(html).toContain('<span class="said">Haggle with Myriil</span>');
+  });
+  // The torch at 390: 220 pixels of words in 219, and the pixel was forgiven.
+  it('says a ware\'s use whole or not at all, were it a part of a pixel too wide (OR-12467)', () => {
+    const said = '1 coin · 6 left · a light, burned in the using', wide = said.length * 6;
+    const drawn = (room: number) => {
+      const row = new Measured([said, '1 coin · 6 left', '1 coin'], room);
+      RowAside.fit(row as unknown as HTMLElement);
+      return row.said();
+    };
+    expect([wide, wide - .3, wide - 1].map(drawn)).toEqual([said, '1 coin · 6 left', '1 coin · 6 left']);
   });
   it('gives a coloured row its why, in the grounds\' words, and a talk\'s rows their intents', async () => {
     const t = await (await start()).play('Talk to Eamon'), frame = framed(t);

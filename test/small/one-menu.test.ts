@@ -1,8 +1,11 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { MenuTree } from '../../src/frame/menu-tree';
+import { TimeRow } from '../../src/frame/time-row';
+import { ChoiceKind } from '../../src/presentation/choice-kind';
 import { PlaceQuestion } from '../../src/frame/place-question';
 import type { Frame } from '../../src/creation/protocol';
+import { AskedRows } from '../support/asked-rows';
 import { MenuCensus } from '../support/menu-census';
 
 // One page, one menu, strict four (the owner's playtest of 27 November, OR-1490): the yard of test/small/offer-page,
@@ -52,15 +55,15 @@ describe('the place at rest', () => {
       const p = page(n), q = p.question!.place!, c = MenuCensus.count(MenuCensus.html(p));
       expect([c.menus, c.promoted, c.rows]).toEqual([1, 0, q.rows.length + q.controls.length]);
       expect(q.rows.length).toBeLessThanOrEqual(4);
-      // The way back the last row (OR-8724, no longer the rail's): to the page before, or from the person lens's to the
-      // four.
+      // The way back no row (WayOut): to the page before, or from the person lens's to the four.
       // Next within its run: the place's pages, or the person lens's.
       const own = asked.page.own!, end = (n < own ? own : asked.page.of) - 1;
       expect(q.controls.map(r => r.command)).toEqual(n < end ? [`focus:page:${n + 1}`] : []);
       expect(q.back?.command).toBe(`focus:page:${n === own ? 0 : n - 1}`);
-      expect(q.rows.at(-1)?.id).toBe(PlaceQuestion.back);
-      expect(q.rows.slice(0, -1).filter(r => r.id.startsWith('place:kind:') || /^focus:page:/.test(r.command ?? '')))
+      expect(q.rows.map(r => r.id)).not.toContain(PlaceQuestion.back);
+      expect(q.rows.filter(r => r.id.startsWith('place:kind:') || /^focus:page:/.test(r.command ?? '')))
         .toEqual([]);
+      AskedRows.whole(framed, q.rows.filter(r => r.id !== TimeRow.id)).forEach(r => seen.add(r.id));
       q.rows.forEach(r => { seen.add(r.id); labels.push(r.label); });
       headings.push(...(q.groups ?? []).map(g => g.label));
     }
@@ -70,7 +73,10 @@ describe('the place at rest', () => {
     expect(seen.has(PlaceQuestion.yourself.id)).toBe(true);
     // Every row of the scene, at one flat level, is one of the four or on a page after them.
     const four = new Set(asked.rows.slice(0, 4).flatMap(r => [r.id, r.command]));
-    const missing = framed.question!.resting!.choices
+    // Its waits by the one row that asks for how long (TimeRow).
+    const waits = new Set(MenuTree.question(framed, { kind: 'place', asking: TimeRow.id }).place!.rows.map(r => r.id));
+    expect([seen.has(TimeRow.id), waits.size]).toEqual([true, 3]);
+    const missing = framed.question!.resting!.choices.filter(c => !ChoiceKind.time.has(c.does ?? ''))
       .filter(c => !seen.has(c.id) && !four.has(c.id) && !four.has(c.command));
     expect(missing.map(c => c.label)).toEqual([]);
     // Each in whole words, standing alone: the dog's "Make much of" is "Make much of Fly" (OR-8081).

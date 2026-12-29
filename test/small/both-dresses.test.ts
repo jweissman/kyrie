@@ -4,6 +4,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import type { Entry, Frame } from '../../src/creation/protocol';
 import type { SheetPage } from '../../src/frame/sheet-menu';
 import { SheetMenu } from '../../src/frame/sheet-menu';
+import { Notebook } from '../../src/frame/notebook';
 import { CharacterSheet as SheetRowsOf } from '../../src/frame/character-sheet';
 import type { CombatScreen, CombatantRow, MemberRow, Screen } from '../../src/presentation/screen-types';
 import type { Choice } from '../../src/presentation/choice-list';
@@ -39,7 +40,8 @@ class Dresses {
   static readonly fighter = (id: string, over: Partial<CombatantRow>): CombatantRow => ({ id, name: id, line: id, hp: 9,
     maxHp: 9, mana: 0, maxMana: 0, statuses: [], acting: false, down: false, ...over });
   static readonly foe = Dresses.fighter('rat', { name: 'zfoe', told: 'ztold', line: 'zline', intent: 'zbite → Wenna',
-    harm: '1 to 6', barrier: 4, statuses: [{ id: 'p', name: 'Zprone', glyph: 'ward', turns: 2, said: 'Zprone.' }] });
+    harm: '1 to 6', barrier: 4, statuses: [{ id: 'p', name: 'Zprone', glyph: 'ward', turns: 2, said: 'Zprone.' }],
+    face: { id: 'z', src: 'z.webp', medium: 'z.webp', figure: 'zcut.webp', mirrored: true } });
   static readonly ally = Dresses.fighter('wenna', { name: 'Zally', line: 'zkind', hp: 11, maxHp: 13, temporary: 5, acting: true });
   static combat(over: Partial<CombatScreen>): CombatScreen {
     return { turn: 1, actor: 'wenna', actorName: 'Zally', whose: 'Zwhose turn', ours: true, outcome: null, round: 1,
@@ -70,7 +72,8 @@ class Dresses {
       dc: 15, from: 'book', text: 'zrule' }, { id: 'sand', name: 'zsand', kind: 'spell', level: 3, yet: true, from: 'book', text: '' }],
     spellcasting: { dc: 14, levels: [{ level: 1, ready: 1, spent: 1, slots: [{ id: 'a', name: 'zslot', ready: true }] }] },
     perks: [{ name: 'Zperk', lets: 'zlets' }], specialty: { name: 'Zspecialty', about: 'zabout', of: 'zof', prayers: false },
-    born: { sign: 'Zsign', gifts: ['zgift'] }, heart: { name: 'zheart', line: 'zmend' },
+    born: { sign: 'Zsign', gifts: ['zgift'] }, apart: { name: 'Zapart', line: 'zknack' },
+    heart: { name: 'zheart', line: 'zmend' },
     persona: { told: 'zpersona', like: '', words: [] } } } as unknown as MemberRow;
   static app(state: object, page?: SheetPage): ReaderApp {
     return { state: { phase: 'play', view: 'company', member: 'averil', options: {}, open: [], ...state },
@@ -126,7 +129,8 @@ class Dresses {
       { name: 'plate', kind: 'plate', price: 100, stock: 1, use: 'zarmour', buy: buy('plate') },
       { name: 'spear', kind: 'spear', price: 3, stock: 1, use: 'zweapon', buy: buy('spear', 'buy(spear)', 'zbetter') }];
     const asked = TradeQuestion.rows({ sales: [], services: [], wares, short: [] }, { page: 0, who: 'Zkeeper', purse: 12 });
-    const talk = { talk: { subject: { id: 'k', name: 'Zkeeper' } }, trading: true, ...asked, marks: {}, lines: [], buys: [] };
+    const talk = { talk: { subject: { id: 'k', name: 'Zkeeper' } }, trading: true, dismiss: TradeQuestion.back, ...asked,
+      marks: {}, lines: [], buys: [] };
     const app = Dresses.app({ frame: Dresses.frame({ question: { talk } }) });
     const q = talk as unknown as TalkAsked, parts = ZxTrade.parts(app), said = parts.rows.map(r => r.say).join('\n');
     return { painted: Dresses.drawn(createElement(TalkStage.Trading, { app, q, draw: Act.draw(app) })),
@@ -167,29 +171,38 @@ describe('what the engine tells, in both dresses', () => {
   });
   it('tells a fight whole on both pages', () => {
     const words: Words = { whose: 'Zwhose', head: 'Zhead', grind: 'zgrind',
-      halted: 'zhalted', threshold: 'zagainst', coming: 'zcoming', foes: 'ztold', allies: 'Zally', moment: 'not reached you yet',
+      // Over the rows, where the eye is as the fight stops, and never in the log alone (OR-12266).
+      halted: { painted: /class="turn"(?:(?!class="moves").)*Stopped: zhalted/s,
+        spectrum: /zx-actions-region(?:(?!zx-rows).)*Stopped: zhalted/s }, threshold: 'zagainst', coming: 'zcoming', foes: 'ztold', allies: 'Zally', moment: 'not reached you yet',
       reckoned: 'zreckoned', known: 'zknown', standing: 'zstanding', order: 'zsecond', laws: 'zrule', exchanges: 'zexchange',
       after: 'zafter', cost: 'zcost', onward: 'zonward' };
     expect(Dresses.untold(DressVerdicts.combat.both, words, fought)).toEqual([]);
   });
   it('tells each fighter whole on both pages', () => {
-    const words: Words = { name: 'Zally', told: 'ztold', line: 'zline', hp: { painted: /\b11 of 13\b/, spectrum: /11\/13/ },
-      maxHp: { painted: /\b11 of 13\b/, spectrum: /11\/13/ }, barrier: 'guard',
-      temporary: { painted: /13 and 5/, spectrum: /13\+5/ }, statuses: 'zprone', down: 'down', yielded: 'yields',
+    const words: Words = { name: 'Zally', told: 'ztold', line: 'zline', 
+      // How hurt, and never the count of it (OR-13517): a meter, and in a word to a reader.
+      hp: { painted: /<i style="width:84\./, spectrum: /aria-label="hurt"><i class="zx-left"/ },
+      maxHp: { painted: /class="hurt hurt"/, spectrum: /aria-label="hurt"/ }, barrier: 'guard',
+      temporary: { painted: /5 temporary hit points/, spectrum: /\+5/ }, statuses: 'zprone', down: 'down', yielded: 'yields',
       intent: 'Wenna', harm: '1 to 6', acting: { painted: /fighter acting/, spectrum: /acting/ },
       readiness: { painted: /class="readiness"/, spectrum: /class="zx-ready"/ } };
     expect(Dresses.untold(DressVerdicts.combatant.both, words, fought)).toEqual([]);
+    // A double of someone's, turned about (OR-12265).
+    expect(fought.painted).toMatch(/class="face mirrored"/);
+    expect(fought.spectrum).toMatch(/class="zx-foe[^"]* mirrored"/);
   });
   it('tells a character whole on both sheets', () => {
     const words: Words = { name: 'Zname', line: 'zmage', background: 'Once a zsage', level: { painted: /level 4/i, spectrum: /LEVEL(<[^>]*>|\s|█|░)*4\b/ },
-      hp: { painted: /<b>3<\/b> of 17/, spectrum: /3\/17/ }, maxHp: { painted: /of 17/, spectrum: /\/17/ },
+      hp: { painted: /class="hp"[^>]*><i style="width:17\.6/, spectrum: /HEALTH<\/span><span[^>]*>█░+/ },
+      maxHp: { painted: /<b>17<\/b>/, spectrum: /░<\/span><span class="zx-gauge-value">17</ },
       mana: { painted: /<b>2<\/b> of 19/, spectrum: /2\/19/ }, maxMana: { painted: /of 19/, spectrum: /\/19/ },
       progress: 'zprogress', conditions: 'zweary', boons: 'zlit', fallen: 'zfallen', sheet: 'zlore', development: 'zchange',
       made: 'zmade' };
     const likenesses = ['portrait', 'face'];
     expect(Dresses.untold(DressVerdicts.member.both.filter(f => !likenesses.includes(f)), words, sheet)).toEqual([]);
     const facts: Words = { qualities: 'zspry', fighting: 'zfighting', saves: 'zsave', skills: 'zlore', battle: 'zclothing',
-      does: 'zburn', spellcasting: 'zslot', burden: 'zburden', specialty: 'zabout', born: 'zgift', heart: 'zmend', perks: 'zlets',
+      does: 'zburn', spellcasting: 'zslot', burden: 'zburden', specialty: 'zabout', born: 'zgift',
+      apart: 'zknack', heart: 'zmend', perks: 'zlets',
       persona: 'zpersona' };
     expect(Dresses.untold(DressVerdicts.sheet.both, facts, sheet)).toEqual([]);
   });
@@ -206,6 +219,18 @@ describe('what the engine tells, in both dresses', () => {
       dear: { painted: /choice-row shut[^>]*data-choice="plate"/, spectrum: /dear/ } };
     expect(Dresses.untold(DressVerdicts.priced.both, words, trade)).toEqual([]);
     for (const page of [trade.painted, trade.spectrum]) { expect(page).not.toContain('zweapon'); }
+  });
+  // And over the aims already met, which had stood between it and what is still to do (OR-12475).
+  it('tells what the company asked after on both sheets, under a heading of its own, before the aims met', () => {
+    const { screen } = Dresses.frame({});
+    const frame = Dresses.frame({ screen: { ...screen, objectives: [], deadlines: [], knowledge: [], done: [],
+      surfaces: [], askedAfter: [{ id: 'dog', text: 'Go to the zdale.', told: 'Znan told you: Zdog.' }],
+      ended: [{ id: 'cat', how: 'met', text: 'Zcat.' }] } });
+    const app = Dresses.app({ frame }, SheetMenu.character(frame.screen, [], { member: 'averil', page: SheetMenu.aims },
+      Notebook.of(frame.screen))!);
+    for (const page of [createElement(SheetRows.View, { app }), createElement(ZxSides.Book, { app })]) {
+      expect(Dresses.drawn(page)).toMatch(/What you asked after[^]*Znan told you: Zdog\.[^]*Met: Zcat\./i);
+    }
   });
   it('tells an act\'s figures and a development\'s changes on both sheets', () => {
     const act: Words = { name: 'zburn', kind: 'spell', level: 'first level', yet: 'zsand', dice: 'zdice', average: '2.5', cost: 'zcost',
@@ -230,7 +255,7 @@ describe('A character\'s sheet, in both dresses', () => {
     expect(ZxSides.known(m, 'quality:dexterity')).toEqual([]);
   });
   it('says how they stand, what holds them and what helps them, and what follows for the fallen', () => {
-    expect(ZxSides.who(m)[0]!.text).toBe('elf mage, weary, lit by a torch');
+    expect(ZxSides.who(m)[0]!.text).toBe('elf mage, badly hurt, weary, lit by a torch');
     expect(SheetFacts.stands({ ...m, conditions: [], boons: [], fallen: 'dead by dawn' })).toBe('elf mage, dead by dawn');
   });
   it('gives an act its figures on the page of its rule, its own difficulty only where the spells\' is another', () => {

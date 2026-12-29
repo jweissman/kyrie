@@ -9,7 +9,7 @@ import { Fold } from './fold';
 import { DoableJourneys } from './doable-journeys';
 import { Engaged } from './engaged';
 import { Leaving } from './leaving';
-import { QuestionTitle } from './question-title';
+import { QuestionTitle } from './question-title'; import { Services } from '../record';
 import { ThingTitle } from './thing-title'; import type { CastSaid } from './spell-words';
 
 // One resolution from the engine's offer to rows that can be done (mission-22/doable-design.md, TB-12): what each
@@ -22,12 +22,14 @@ import { ThingTitle } from './thing-title'; import type { CastSaid } from './spe
 // which is that thing (its words the thing's own; a client that knows the act's full words says those). says: what
 // opening it reads out, whole, before its rows (a riddle on a door, its rows the answers: Choice.focus, CL-34).
 // called: what a row led for an act within it is called where that act's own words would not do (see called).
-// needed: called by what the company needs (DailyNeeds): still a talk, so whoever does the act by it says the act.
+// needed: called by what the company needs (DailyNeeds), or by what it would do with them (QuestionTitle.toward): still
+// a talk, so whoever does the act by it says the act.
 export interface Row {
   id: string; label: string; does?: string; opens?: Row[]; for?: string; lens?: Lens; led?: true; only?: true;
   // Where doing it takes the company (Act.to), by its action's movement: what a map reads, never the command.
   to?: string; step?: true;
-  says?: string; called?: string; needed?: true; witnesses: Witness[];
+  // asks: that it is called by a question of theirs, which its press puts to them (FourAsks).
+  says?: string; called?: string; asks?: true; needed?: true; witnesses: Witness[];
   // Its words drawn under what holds it, where those are shorter than its own (a topic under its person's talk, "Ask
   // about her work" for "Ask Sabine about her work"; an act under its thing in the pack, "Light" for "Light a torch"):
   // the engine's, so that a client drawing it there says the engine's words, not its own (MT-18).
@@ -62,7 +64,7 @@ export interface Row {
   chart?: string;
 }
 type Offered = Pick<Glance, 'acts' | 'lenses' | 'offer' | 'likenesses' | 'sensed' | 'following' | 'lead'>
-  & Partial<Pick<Glance, 'compass'>>;
+  & Partial<Pick<Glance, 'compass' | 'back'>>;
 interface Read { tree: Map<string, Choice>; parents?: Map<string, string>; acts: Map<string, Promoted>; glance: Offered;
   // The scene's choices by the command each does: a row offered by its command finds there its words under its holder.
   commands?: Map<string, Choice>;
@@ -115,7 +117,8 @@ export class Doable {
       ...scene.about ? { about: scene.about } : {}, ...scene.marks?.length ? { marks: scene.marks } : {},
       ...scene.cast ? { cast: scene.cast, ...scene.emblem ? { emblem: scene.emblem } : {} } : {} } : {};
     return row?.does || shut ? { id: row!.id, label: row!.called ?? row!.label, tone: 'thing', ...asks,
-      ...row!.does ? { command: row!.does } : {}, ...shut ? { disabled: shut } : {} } : undefined;
+      ...row!.does ? { command: row!.does } : {}, ...shut ? { disabled: shut } : {},
+      ...row?.note && this.read(glance, screen).at.acts.get(id)?.off ? { note: row.note } : {} } : undefined;
   }
   private static valid(glance: Offered, screen: Screen, id: string, at: { command?: string; label: string }):
     Row | undefined {
@@ -177,8 +180,10 @@ export class Doable {
     // Engaged, only what answers the threat (OR-163: Engaged).
     // What leaves (taking leave, going out) last, within whatever holds it (Leaving: the owner's playtest, 25 Nov).
     const ways = Leaving.ways(screen), keptLead = Leaving.keptLead(glance);
-    const rows = this.leaving(Engaged.rows(DoableJourneys.mapped([...offered, ...journeys], screen, out), screen),
-      ways, keptLead);
+    const engaged = Engaged.rows(DoableJourneys.mapped([...offered, ...journeys], screen, out), screen);
+    const back = Engaged.flight(screen, glance.back);
+    const rows = this.leaving(!back ? engaged : [...engaged, { ...this.row(back.id, back.label,
+      { ...at, command: back.command }), leaves: true as const }], ways, keptLead);
     const read = { rows, at, lensOf };
     const by = this.kept.get(glance) ?? new WeakMap<Screen, Kept>();
     by.set(screen, read);
@@ -263,10 +268,11 @@ export class Doable {
     return !r.led && !!r.does && (gear || unlit) && !!at.packed?.has(r.does) ? { ...r, pack: true } : r;
   }
   // A row's words: the offer's, but one question standing for those it folds is said by the scene's words for it
-  // ("Ask Kynes for news"), never by the one it asks now (CL-67).
+  // ("Ask Kynes for news"), never by the one it asks now (CL-67); and a thing for sale with whoever sells it, as their
+  // talk says it ("Buy a ten-foot pole from Sabine · 1 coin": the runner had left her out, 29 December, OR-13283).
   private static worded(o: { label: string; command?: string }, commands: Map<string, Choice>): string {
-    const fold = o.command ? commands.get(o.command) : undefined;
-    return fold?.folds ? fold.alone ?? fold.label : o.label;
+    const c = o.command ? commands.get(o.command) : undefined;
+    return c?.folds ? c.alone ?? c.label : (c && Attending.ware(c) && c.alone) || o.label;
   }
   // The same act for another of the company, where the scene offers it for the one it is (gather, take, buy "for
   // Carlin" beside "for Wenna"): the scene and the page offer the one, what is had then given in the pack, and the
@@ -355,7 +361,10 @@ export class Doable {
       .filter((w): w is Witness => !!w);
     // Not a look at a way barred, which opens onto its tries and is never done by the first of them, whatever inside
     // it bears what it is led for (CL-34; AT-07: the try now bears the look's 'worth a look').
-    const led = act?.exit && !act.for ? undefined : this.leads(act)?.command ?? act?.for;
+    // One called by a need of the company's is led for what meets it, and never for a question it could ask besides:
+    // "Talk to Clovis about a bed" had asked her what the shrine was short of (OR-13384).
+    const led = act?.exit && !act.for ? undefined
+      : (act?.want ? act.for : undefined) ?? this.leads(act)?.command ?? act?.for;
     // What it is led for, only where the four lead with it (a fifth led, kept in the rest, is the talk it is: MT-15).
     // A talk led for a question or an act of theirs is called by what it does (TB-01: it does that act), in the world's
     // whole words (LedWords), a stranger's by both, the talk first (CL-45): the act's words from within the talk, else
@@ -374,13 +383,17 @@ export class Doable {
     const offered = act?.command ?? at.command, journey = offered?.startsWith('travel:') ? offered : undefined;
     const does = journey ?? (c ? c.command ?? act?.command : offered ?? id);
     const short = [under?.label, does && at.packed?.get(does)].find(w => w && w !== full && full.length > w.length);
+    // Where a way that takes an aim up goes (HeldWay), and which aim is put off by it (HeldActs), before what is said
+    // beside the way itself.
+    const note = [(act?.takes || act?.off) && at.led !== false ? act.note : undefined, c?.note].filter(Boolean).join(' · ');
     const base = { id, label: full, ...short ? { short } : {},
       witnesses, ...at.lens ? { lens: at.lens } : {},
       ...at.led ? { led: true as const } : {}, ...led && at.led !== false && !inner?.decides ? { for: led } : {},
       // One led for what the company needs says the need, a talk still a talk (DailyNeeds, OR-11311).
       ...act?.want && at.led !== false ? { called: act.label, needed: true as const }
-        : asked ? { called: this.titled(c?.alone || (c?.label ?? label), asked, !!act?.unmet) } : {},
-      ...c?.disabled ? { shut: c.disabled } : {}, ...c?.note ? { note: c.note } : {},
+        : act?.takes && at.led !== false ? { called: act.label }
+        : asked && inner ? this.titled(c?.alone || (c?.label ?? label), asked, !!act?.unmet, inner) : {},
+      ...c?.disabled ? { shut: c.disabled } : {}, ...note ? { note } : {},
       // Its cast is said however the offer names the row: by the act's own command too, beside the act by hand.
       ...under?.cast ? { cast: under.cast, ...under.note ? { note: under.note } : {} } : {},
       ...at.parents?.get(id) && !at.opening
@@ -415,8 +428,13 @@ export class Doable {
     return this.made({ ...base, opens, ...c?.focus ? { says: c.focus } : {} }, legal);
   }
   // A talk led for a question is called by the question, in a title short enough to be read whole (QuestionTitle).
-  private static titled(talk: string, asked: string, unmet: boolean): string {
-    return QuestionTitle.of(unmet ? this.called(talk, asked) : asked, talk, asked);
+  // One led for what is done with them and not said is still a talk, and says what for (OR-13385).
+  private static titled(talk: string, asked: string, unmet: boolean, act: Pick<Choice, 'does' | 'deed' | 'spoken'>):
+    Pick<Row, 'called' | 'asks' | 'needed'> {
+    const put = QuestionTitle.put(unmet ? this.called(talk, asked) : asked, talk, asked);
+    return Services.done.has(act.does ?? '') || (act.deed && !act.spoken)
+      ? { called: QuestionTitle.toward(talk, asked), needed: true }
+      : { called: put.title, ...put.asks ? { asks: true as const } : {} };
   }
   // A talk led for a question to someone not yet met is talking to them, the question after it: "Ask the factor about
   // the king-barrow", led on the landing before anyone had said who the factor was, had asked a stranger by a title

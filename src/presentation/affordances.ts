@@ -1,12 +1,11 @@
-import type { Mark, Why } from './glance-types';
+import type { Mark, Why } from './glance-types'; import { SceneModel, type Scene, type SceneSubject } from './scene';
 import { ThreatBearing } from './threat-bearing'; import { Attending } from './attending';
 import type { Choice } from './choice-list'; import type { ExitRow, Screen } from './screen-types';
 import { Anew, type News } from './anew'; import { AimRoute } from './aim-route'; import { AimPlaces } from './aim-places';
 import { Leaves } from './leaves'; import { Keeper } from './keeper'; import { Home, type HomeReading } from './home';
-import type { Candidate, Kind } from './promotion'; import { Marks } from './marks'; import { LedFight } from './led-fight'; import { DailyNeeds } from './daily-needs'; import { Obligations } from './obligations'; import type { Sale } from './laden';
+import type { Candidate, Kind } from './promotion'; import { Marks } from './marks'; import { LedFight } from './led-fight'; import { DailyNeeds } from './daily-needs'; import { Obligations } from './obligations'; import type { Sale } from './laden'; import type { Debt } from './debts';
 import type { Asking } from '../process'; import { ChoicePrice } from './choice-price'; import { Deals } from './deals'; import { CompanyLodging } from './company-lodging';
-import { WalkRows } from './walk-rows';
-import { SceneModel, type Scene, type SceneSubject } from './scene';
+import { WalkRows } from './walk-rows'; import { TalkFocus } from './talk-focus';
 
 // What the glance reads the page's choices with, besides the screen: each command's action as the rules declare it
 // (its kind, what it is done to, whether it is written to be asked of someone), what the company's aims name, the way
@@ -16,7 +15,7 @@ export interface Reading {
   // The words of the aim followed (whether one is); the choices whose doing changes what it waits on, or leads to
   // where what it waits on is (see Glance.advances, AimLeads).
   // And for each act, the other ways of one choice with it (see Alternatives).
-  aim?: string; advances?: Set<string>; coin?: boolean; alternatives?: Map<string, string[]>;
+  aim?: string; advances?: ReadonlySet<string>; coin?: boolean; alternatives?: Map<string, string[]>;
   // Whether what it waits on is known to lie within the site here (see AimLeads.within): only then is a way further in
   // the aim's.
   within?: boolean;
@@ -74,9 +73,9 @@ export interface Reading {
     open: boolean; abed?: boolean; emptied?: 'bed' | 'dusk';
     // Where in the settlement a bed is to be had, a step from here, when there is none here (home: the company's own);
     // and for a hungry company, where it is fed, when nothing here feeds it (DailyNeeds).
-    // cold: who lets a bed here, and has turned the company away for what it is.
-    // sale: who in the town would buy what the company carries, and where (Laden).
-    bed?: string; home?: true; food?: string; cold?: string; sale?: Sale;
+    // bare, lots: its pack wants food (TownFirst). cold: who lets a bed here, but not to them. sale: who buys (Laden).
+    // debt: who pays what the company is owed (Debts).
+    bed?: string; home?: true; food?: string; bare?: true; lots?: true; cold?: string; sale?: Sale; debt?: Debt;
     // When the company carries nothing to make light by: the kinds of thing that light, any of them worth buying.
     unlit?: ReadonlySet<string>;
     // With nothing to see by, the ways from here into somewhere unlit, and who sells a light (see CompanyLight).
@@ -186,26 +185,30 @@ export class Affordances {
   }
   // Who lies dead or down: only what the aim followed waits on done about them (Marsh Howe's den cleared, the search
   // among the zombies' bones for the coin they dragged in, had been only under `all`: PL-25). And what one of the
-  // company waits to be answered, with no reason of its own to lead (AimAsked leads it before its hour is slept away).
+  // company waits to be answered, with no reason of its own to lead (AimAsked leads it before its hour is slept away);
+  // but once they have asked it again, their talk is led to (Leaves.pressed).
   private static remains(s: SceneSubject, r: Reading): Candidate[] {
     const open = Attending.all(s.choices).filter(c => c.command && !c.disabled);
     const step = open.find(c => r.advances?.has(c.command!) && !r.done.has(c.command!));
-    return open.filter(c => c === step || c.awaited)
-      .map(c => this.candidate(c, { subject: s.id, kind: 'act', whys: c === step ? ['advance'] : [], r }));
+    return [...Leaves.pressed(s, open, r), ...open.filter(c => c === step || c.awaited)].map(c => this.candidate(c, {
+      subject: s.id, kind: c.opens ? 'talk' : 'act', whys: c === step ? ['advance'] : c.opens ? ['favour'] : [], r }));
   }
   // A danger: its gentlest act (one of its own first, then any that is neither a risk nor a blow), and the attack;
   // a fight the page asks of is never led with (ThreatBearing.asked).
   private static threat(s: SceneSubject, r: Reading, asked: boolean): Candidate[] {
-    const gentle = this.gentle(ThreatBearing.acts(s, r), r, true), attack = s.choices.find(c => this.kind(c, r) === 'attack');
+    const { gentle, after } = ThreatBearing.past(s, r, asked, open => this.gentle(open, r, true));
     // At the place the aim followed is about, the gentle way past what holds it (a parley with the hobs at the gate
     // of the old place the debt is to be paid from) is the aim's next step: the gold had gone, and a company led only
     // by it went off and was led back, again and again (the gold walk, 11 November).
     // Words whose failure is a fight that could end the company, at a toss, are the danger's still, but never led: said
     // and asked on their row (ChoiceFight.risky; OR-2091: the robbers' captain's parley at an even chance).
+    // At a toss, where the fight they fail into is one the company should win, they stand after the blow, and are no
+    // step of an aim that does not wait on them (s4's thief, three beside her, was led into them first).
+    const toss = after || !!gentle?.toss && !r.advances?.has(this.command(gentle) ?? '');
+    const attack = s.choices.find(c => this.kind(c, r) === 'attack');
+    const about = !!gentle && !toss && (this.about([gentle], r) || r.named.has(r.here));
     return [...gentle ? [{ ...this.candidate(gentle, { subject: s.id, kind: 'act', r,
-      whys: ['danger', ...this.about([gentle], r) || r.named.has(r.here) ? ['about' as const] : []] }),
-    ...this.risky(gentle) ? { held: true as const } : {} }] : [],
-
+      whys: about ? ['danger', 'about'] : ['danger'] }), ...toss ? { toss } : {}, ...this.risky(gentle) ? { held: true as const } : {} }] : [],
     // A danger the aim followed is about (the old buck rat its nest is kept by) is gone at for the aim, red and gold:
     // the page had led past it, to the drain beyond, as "toward your aim" (round 7, both players).
     ...attack ? [this.candidate(attack, { subject: s.id, kind: 'attack', r,
@@ -241,8 +244,8 @@ export class Affordances {
     // they sell; the page had led with "Talk to Adrik — your aim" for as long as he had an answer to repeat.
     // Nor a ware: a talk led for the debt had been led for a ten-foot pole, and one who followed the page bought the
     // shop out a pole at a time (the gold walker, amendment 6). A sale the aim waits on is serving's (see advances).
-    const fresh = leaves.filter(c => r.speakers.has(c.command!) && !c.again
-      && !/^(buy|sell)_/.test(r.schema.get(c.command!) ?? ''));
+    // Nor a word by the way, nor a healer asked after (Leaves.aside).
+    const fresh = leaves.filter(c => r.speakers.has(c.command!) && !c.again && !Leaves.aside(r.schema.get(c.command!)));
     const person = s.kind === 'person', sent = this.sent(fresh, screen, r), talked = Leaves.talked(s.id, { leaves, fresh, r });
     // Someone the aim followed names leads, and family while the company's own errand is followed; someone another aim
     // names, or family while a job is, after it (the owner, 4 November: a sister marked first while the rats job was).
@@ -253,11 +256,13 @@ export class Affordances {
     // November: the innkeeper led fifteen times over, each time for another of the lands beyond). Family on the
     // company's own errand as kin, while there is anything new to say to them.
     // Among everything done about them, not only what is said (sitting up with the child stands beside the talk).
-    // While they wait on an answer to what they asked, nothing else is said to them: an answer that moves the aim on is
-    // its step, never a question the talk will not put until it is answered (the woodwright asking what brings the
-    // company up to the woods, the wanderer's gold had been on "Ask about the old woods", and every reply blue:
-    // talked to and left forty times; OR-2036's walk of every origin).
-    const answering = leaves.some(x => x.answer);
+    // While they wait on an answer to what they asked, an answer that moves the aim on is its step, and what else would
+    // is only where their talk has a row to spare for it beside the answers (TalkQuestion.answered): never a question
+    // the talk will not put until it is answered (the woodwright asking what brings the company up to the woods, the
+    // wanderer's gold had been on "Ask about the old woods", and every reply blue: talked to and left forty times;
+    // OR-2036's walk of every origin). With two answers it had led to Finnan to be asked about the crypt and, he asking
+    // first, was nowhere in his talk, though the row stood there (the second expedition, MarkTruth; 29 December).
+    const answering = leaves.filter(x => x.answer).length >= TalkFocus.rows;
     // Never a deed no one speaks, which their talk has no row for: it is led for itself (subject). "Hang the lamp in
     // the ring", gold, had opened the fisher's talk with only the leave in it, as long as it was followed (OR-12970).
     const moving = Attending.all(Attending.within(s)).filter(c => c.command && !c.disabled && r.advances?.has(c.command)
@@ -337,10 +342,9 @@ export class Affordances {
     // (the priest led for his job had stood for his care of the wounded, the innkeeper for a bed); else what the
     // company needs of them.
     ...!answer && (kin || named || held) && asked ? { for: asked.command! }
-      : !answer && moving[0] ? { for: moving[0].command! } : !answer && within.sways ? { for: within.sways }
-        // Led for what they owe the company, for the asking that gives it, never each thing there is to ask first
-        // (Kynes, with a job to give, led for ten questions running: OR-10845).
-        : !answer && (leading ?? within.owed) ? { for: leading ?? within.owed! } : {} })];
+      // Led for what they owe the company, for the asking that gives it, never each thing there is to ask first
+      // (Kynes, with a job to give, led for ten questions running: OR-10845).
+      : answer ? {} : Leaves.led(moving[0]?.command ?? Leaves.put(within, r) ?? leading ?? within.owed) })];
   }
   // What pays the company, said to someone with something for it now (see Owed): the act inside their talk's payoff.
   private static owes(s: SceneSubject, leaves: Choice[], screen: Screen): Choice | undefined {
@@ -364,7 +368,8 @@ export class Affordances {
   // teaches it nothing (Taklinn, whom the spiders job names, had been led nineteen turns running for rumours).
   // Talk, trade and services: what is done with someone, never an act on them that is new (see newest).
   private static readonly talkish = new RegExp(['talk_to', 'take_leave', 'look_closely', 'ask', 'buy_', 'sell_', 'take_lodging',
-    'take_healing', 'make_offering', 'learn_', 'train_', 'sing_', 'work_', 'pay_', 'haggle', 'sell$'].map(k => `^${k}`).join('|'));
+    'take_healing', 'make_offering', 'learn_', 'train_', 'sing_', 'work_', 'pay_', 'haggle', 'sell$', 'praise', 'jest',
+    'hearten', 'coin_down', 'plead_need', 'press_for'].map(k => `^${k}`).join('|'));
   private static newest(leaves: Choice[], r: Reading): Choice | undefined {
     return leaves.find(c => !r.done.has(c.command!) && (r.serves?.has(c.command!) || (!r.speakers.has(c.command!)
       && !this.talkish.test(r.schema.get(c.command!) ?? ''))));
@@ -375,8 +380,8 @@ export class Affordances {
     // Not where the company keeps a room of its own a step from here (needs.bed: CompanyLodging).
     // Or what comes to one (CompanyLodging.had); and it feeds, where no food is sold here.
     const host = !r.needs.bed && CompanyLodging.had(leaves, r);
-    const bed = r.needs.abed && host, meal = r.needs.hungry && !(r.needs.weary && (bed || r.needs.bed))
-      && (leaves.find(c => CompanyLodging.feeds(c.command, r)) ?? (!r.needs.food && !bed && host));
+    const { needs: n } = r, bed = n.abed && host, meal = (n.bare || (n.hungry && !(n.weary && (bed || n.bed))))
+      && (CompanyLodging.meal(leaves, r) ?? (!n.bare && !n.food && !bed && host));
     const cure = r.needs.hurt.size > 0 && this.offered(leaves, r, ['take_healing']);
     // Something to make light by, from one who sells it, for a company that has none (a cleric whose job lay under
     // the ground had walked from the quarry to the chandler's and back without ever being told a torch was a coin).
@@ -385,14 +390,14 @@ export class Affordances {
     // Someone who would join a company of one (a cleric alone had turned back from every fight of the first town's
     // jobs, and never been told the traveller at the inn would come for a few coin).
     const hand = r.needs.alone && this.offered(leaves, r, ['recruit']);
-    const kit = r.kit && leaves.find(c => r.kit!.has(c.command!));
-    const sale = Deals.best(leaves, r.deals), lesson = this.offered(leaves, r, ['train_member', 'learn_spell']);
+    const kit = r.kit && leaves.find(c => r.kit!.has(c.command!)), sale = Deals.best(leaves, r.deals);
+    const lesson = this.offered(leaves, r, ['train_member', 'learn_spell']);
     return [...bed ? [{ why: 'night' as const, note: `${CompanyLodging.abed(r.needs)}: ${ChoicePrice.priced(bed)}`, choice: bed }] : [],
       ...meal ? [{ why: 'hungry' as const, note: ChoicePrice.priced(meal), choice: meal }] : [],
       // Before the aim: going on with nothing to see by is going on into the dark.
       ...light ? [{ why: 'dark' as const, note: `a light: ${ChoicePrice.priced(light)}`, choice: light }] : [],
       ...hand ? [{ why: 'companion' as const, note: `would join you${ChoicePrice.fee(hand)}`, choice: hand }] : [],
-      ...cure ? [{ why: 'hurt' as const, note: ChoicePrice.priced(cure), choice: cure }] : [],
+      ...cure ? [{ why: 'hurt' as const, note: ChoicePrice.priced(cure), choice: cure }] : Leaves.asked(leaves, r),
       ...Home.offered(leaves, r), ...sale ? [{ why: 'spoils' as const, note: ChoicePrice.priced(sale), choice: sale }] : [],
       ...lesson ? [{ why: 'means' as const, choice: lesson, note: `a lesson in ${lesson.lesson ?? ''}` }] : [],
       ...kit ? [{ why: 'means' as const, choice: kit, note: `the way in: ${ChoicePrice.priced(kit)}` }] : []];
@@ -634,12 +639,13 @@ export class Affordances {
   // An opener's own command is its talk where it has one, and never a trade: done by a headless player, "Talk to
   // Mik", once he had been spoken to, had bought a coil of rope, a torch, rashers of bacon, ten times over (the
   // runner's blind walk, 15 November: TB-04).
-  // One with a focus (a riddle to read) is none of its tries: it is opened, and read (CL-34).
+  // One with a focus (a riddle to read) is none of its tries: it is opened, and read (CL-34). Nor a word by the way
+  // (TalkFocus.asides): led to Dai Probert under the fall, the gold-follower never promised to get him out.
   private static command(c: Choice): string | undefined {
-    if (c.command) { return c.command; }
-    if (c.focus) { return undefined; }
+    if (c.command || c.focus) { return c.command; }
     const open = Attending.all(c.children ?? []).filter(k => k.command && !k.disabled && !k.grave && !k.risk);
-    return (open.find(k => k.does === 'talk_to') ?? open.find(k => !/^(buy|sell)_/.test(k.does ?? '')))?.command;
+    return (open.find(k => k.does === 'talk_to')
+      ?? open.find(k => !/^(buy|sell)_/.test(k.does ?? '') && !TalkFocus.aside(k)))?.command;
   }
   private static risky(c: Choice): boolean {
     return !!c.risk || (!!c.children?.length && c.children.every(k => this.risky(k)));
@@ -672,8 +678,8 @@ export class Affordances {
       ...at.kind === 'talk' && at.subject && at.r.known && !at.r.known.has(at.subject) ? { unmet: true as const } : {},
       ...at.leaves && Object.keys(at.leaves).length ? { leaves: at.leaves, ...at.sale ? { sale: at.sale } : {} } : {},
       ...at.exit ? { exit: at.exit } : {}, ...at.news ? { news: at.news } : {},
-      kind: at.kind, whys, ...at.notes ? { notes: at.notes } : {},
-      order: 0, marks: this.marksOf(c, command), ...c.minutes ? { minutes: c.minutes } : {},
+      kind: at.kind, whys, ...at.notes ? { notes: at.notes } : {}, ...c.minutes ? { minutes: c.minutes } : {},
+      order: 0, marks: this.marksOf(c, command), ...command ? {} : Leaves.sole(c),
       ...this.risky(c) ? { risk: true } : {}, ...c.own ? { own: true } : {}, ...c.teaches ? { teaches: true } : {},
       ...at.r.gives?.has(at.leaves?.asked ?? '') ? { gives: true as const } : {},
       ...!at.subject && Leaves.chore(command, at.r) ? { chore: true as const } : {}, ...Leaves.opened(c, command, at.r),

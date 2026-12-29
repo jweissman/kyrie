@@ -7,7 +7,7 @@ import { Crossing } from './crossing';
 import { CampaignTick, type Happening } from './campaign-tick';
 import { ActionTime } from '../time/action-time';
 import { FictionalTime } from '../time/fictional-time';
-import { EntityIndex, Spatial, type Call } from 'kyr-lang';
+import { EntityIndex, Spatial, type Call, type World } from 'kyr-lang';
 import { Costs } from '../costs';
 
 // What a world's manifest offers to hold back (written by the world assembler for a placement whose scenario says it
@@ -282,7 +282,7 @@ export class PendingPlacements {
   }
   private static async making(campaign: Campaign, taking: readonly PendingPlacement[], source: BundleSource,
     stop?: Stop): Promise<Happening[]> {
-    const current = campaign.tickState.current, ids = new Set(taking.map(p => p.id));
+    const current = campaign.tickState.current, ids = new Set(taking.map(p => p.id)), stood = campaign.world;
     current.held = current.held!.filter(x => !ids.has(x.id));
     current.neared = [...current.neared ?? [], ...taking.map(p => ({ id: p.id, at: current.elapsed }))];
     const requests = taking.flatMap(p => [this.source(p, source)].flatMap(from => p.requests.map(r => ({ r, from }))));
@@ -297,18 +297,20 @@ export class PendingPlacements {
     }
     await asked();
     const before = campaign.world, said = Costs.time('caught up',
-      () => taking.flatMap(p => this.caughtUp(campaign, p.requests.map(r => r.id))));
+      () => taking.flatMap(p => this.caughtUp(campaign, p.requests.map(r => r.id), stood)));
     campaign.commitWorld(Costs.time('names placed', () => campaign.world.placed(before)));
     return said;
   }
   // Its own rules run through the watches it waited (see CampaignTick.caughtUp), and the shared rules with them; and
-  // its own people acting through them as they would have, by their planner (OR-1822).
-  private static caughtUp(campaign: Campaign, modules: readonly string[]): Happening[] {
+  // its own people acting through them as they would have, by their planner (OR-1822). stood: the world before any of
+  // those taken up with it had joined.
+  private static caughtUp(campaign: Campaign, modules: readonly string[], stood: World): Happening[] {
     const own = modules.map(id => `${id}__`), rules = campaign.module.rules ?? [];
     const mine = rules.filter(r => own.some(p => r.id.startsWith(p))), theirs = new Set(mine);
     const shared = rules.filter(r => !r.id.includes('__') || theirs.has(r));
     const actors = new Set(campaign.installations.filter(m => modules.includes(m.id)).flatMap(m => m.actors));
-    return campaign.within(() => CampaignTick.caughtUp(campaign, mine, campaign.readout, { shared, actors }));
+    return campaign.within(() => CampaignTick.caughtUp(campaign, mine, campaign.readout,
+      { shared, actors, stood }));
   }
   // Why modules, installed, could not wait unneared (none, if they can): someone of theirs acts on goals that ask after
   // the company (where it stands, what it holds, what it has done), which a catch-up run where the company was not

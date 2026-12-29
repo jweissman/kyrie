@@ -1,6 +1,7 @@
 import type { Frame } from '../creation/protocol';
 import type { Choice } from '../presentation/choice-list';
 import type { Leaf } from '../presentation/fold';
+import { FourAsks } from '../presentation/four-asks';
 import { Hand } from '../presentation/hand';
 import { Acting } from '../narrative/acting';
 import { FourWords } from './four-words';
@@ -9,6 +10,7 @@ import type { PlaceAsked } from './place-question';
 import type { Question, TalkAsked } from './talk-question';
 import { RowDepth, type Depth } from './row-depth';
 import { RowStakes } from './row-stakes';
+import { RowsApart } from './rows-apart';
 
 // The three depths of every row a question asks (OR-2223, RowDepth), by the row's id: worked out here once a question
 // for every client, the page drawing a row's intent where it has no room for its title, the terminal printing it,
@@ -25,16 +27,20 @@ export class RowDepths {
       : new Map<string, string>();
     const depths: Record<string, Depth> = {}, stakes = new RowStakes(menu);
     const party = frame.screen.party, by = Acting.of(party), rows = Hand.rows(place.rows, party);
-    rows.forEach((r, i) => {
+    const bound = rows.map((r, i) => {
       // One of the four put after a row of its own (a perk asked between: DR-346) is that one still, in its words.
-      const led = (i < place.promoted ? primary[i] : primary.find(p => p.choice === r.id))?.choice;
+      const lead = primary.find(p => p.choice === r.id);
+      const led = (lead ?? (i < place.promoted ? primary[i] : undefined))?.choice;
       const title = led && titles.get(led);
       const words = title ? Hand.led(r, title, by) : r.alone ?? r.label;
-      const depth = RowDepth.of(words, place.marks[r.id], r.press, stakes.of(r));
+      // What it asks at its press is bound here, with its title, and is the row's from then on (FourAsks).
+      const said = lead && g ? FourAsks.bound(g, frame.screen, r, menu.scene) : undefined;
+      const depth = this.told(RowDepth.of(words, place.marks[r.id], r.press, stakes.of(r, said?.word)), r);
       depths[r.id] = depth;
       if (led && led !== r.id) { depths[led] = depth; }
+      return said ? { ...r, asks: said.asks } : r;
     });
-    return { ...place, rows, depths };
+    return { ...place, rows: bound, depths: RowsApart.told(depths, bound) };
   }
   // Each row's depths a question holds, by the row's id and by the command it does (a client that lists acts by their
   // commands finds them so: the terminal); a lens's acts' after the place's and a talk's (OR-8558), never over them.
@@ -61,6 +67,12 @@ export class RowDepths {
     return { ...talk, rows, depths: this.each(rows, talk.marks) };
   }
   private static each(rows: Choice[], marks: Record<string, Leaf[]>): Record<string, Depth> {
-    return Object.fromEntries(rows.map(r => [r.id, RowDepth.of(r.label, marks[r.id], undefined, r)]));
+    return RowsApart.told(Object.fromEntries(rows
+      .map(r => [r.id, this.told(RowDepth.of(r.label, marks[r.id], undefined, r), r)])), rows);
+  }
+  // Whatever coin changes hands for says on a second look the words it is told of by: of one sale of several things,
+  // each and the coin it brings, so that none is sold unseen (OR-13283).
+  private static told(depth: Depth, r: Choice): Depth {
+    return r.about && r.priced ? { ...depth, says: r.about, more: depth.more ?? 'beside' } : depth;
   }
 }

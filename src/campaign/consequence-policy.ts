@@ -40,11 +40,17 @@ export interface Authored {
   // condition:<c>).
   lines?: ReadonlyMap<string, string>;
 }
+// Who has heard of a thing by being there as it was handed on (HandedOn, DR-509): said by them afterwards, in words.
+// Where an act or a rule has somebody told in its own words, those words are the witness, and are read first.
+const heard = ['heardOf'];
 const silent = ['canTrain', 'relieves', 'untilTurn', 'dice', 'watch', 'untilDark', 'untilMorning', 'untilLight', 'hour',
   'nightCount', 'day', 'dayDice', 'season', 'lastSlept', 'lingered', 'treatable', 'needsCare', 'carried', 'brings',
   'sorelyHurt', 'capable', 'stale', 'changedBy', 'patience', 'recovered', 'tried', 'unopened', 'nextMeal', 'swappable', 'canCast',
   // Eating sooner for where they are: said beside the hour of the meal, as that is (PartyAside.facts).
   'hungryWork',
+  // A difficulty weighed by whoever hears the word, and its edge by whoever says it (bonds.kyr): the rules' own
+  // reckoning, said on the row as how the check looks.
+  'toBeat', 'edge',
   // A binding tried and not come off is not tried again while they lie there (care.kyr): the rules' own reckoning.
   'bindingTried',
   // What a member can wield, said only of the kinds they carry (belongings.kyr; OR-9360): the rules' reckoning of a
@@ -64,6 +70,12 @@ const silent = ['canTrain', 'relieves', 'untilTurn', 'dice', 'watch', 'untilDark
   'keeps', 'able', 'awake',
   // Who else stood by as the company struck a band (Witnesses, OR-11928): what they make of it is told as they act.
   'witnessedAttack',
+  // An element let loose where it was (elements.kyr, Exposure): the blow or the spell that did it is told, and whatever
+  // the place makes of it by its own rule. A fight won by a spell of dread told the rest of itself and not this.
+  'exposedTo',
+  // How a thing kept came to whoever has it, and what for (dominion.kyr, OR-11005): the act or the rule that handed it
+  // on tells it in its own words.
+  'handedOn', 'handedFor', 'handingNumber',
   // And who knows the company forced a thing, and when it did (roles.kyr, passages.kyr; OR-12574): one of them answers
   // it in words, the same turn, and the rest say nothing.
   'knowsForced', 'forcedOn',
@@ -89,7 +101,10 @@ const silent = ['canTrain', 'relieves', 'untilTurn', 'dice', 'watch', 'untilDark
   'bringingUp', 'broughtUpNext',
   // Since when somebody has gone along, that they have asked their favour, and when the next may be (bonds.kyr,
   // OR-11135): the favour's own words are its telling.
-  'alongSince', 'askedFavour', 'favourBy', 'favourNext',
+  'alongSince', 'askedFavour', 'insists', 'favourBy', 'favourNext',
+  // That one has left the company for something of their own, and when (people.kyr, OR-13344): told by their words as
+  // they go, and by whoever speaks of them after.
+  'partedFrom', 'partedAt',
   // Marks taken off once what they waited on is done (OR-9563): a pile gathered to its last (belongings.kyr), a rest's
   // meal reckoned (care.kyr's rested), and a band's waiting or forewarning ended with the band or the company's going
   // (inhabitants.kyr's awaits, core.kyr's forewarned), each told by what ended it.
@@ -103,14 +118,18 @@ const silent = ['canTrain', 'relieves', 'untilTurn', 'dice', 'watch', 'untilDark
   // The break determines the offered repairs. The change of state tells the repair itself.
   'answers', 'suits', 'probeable', 'repairTo', 'smallBreak',
   // A house cold to what a company is, until it is brought round (roles.kyr, OR-11386): its refusal and its mending are
-  // told in words. And what a calling has shown a keeper wrong in the house (OR-11385), told by the act.
-  'soured', 'turnedAway', 'eyeUsed',
+  // told in words, and so are its prices taken down again (roles.kyr's brought_round, OR-13170). And what a calling has
+  // shown a keeper wrong in the house (OR-11385), told by the act.
+  'soured', 'sweetened', 'smoothedOver', 'turnedAway', 'eyeUsed',
   // How often a place has been robbed (dominion.kyr), told there by what is seen and said of it; and the price a band
   // names for its ground (inhabitants.kyr), a disposition, as tolerates is, told by the band's own words.
   'losses', 'tribute',
   // Word put about of a thing done, and who tells it in words of their own (discovery.kyr's noised, ownWords): nobody
   // has heard it yet, and it is told a day after, in words, by whoever has.
   'noised', 'ownWords',
+  // What the company has set out to do (people.kyr, OR-11560): said by the company where somebody asks it, and told
+  // as it changes by the aim that stands for it.
+  'undertakes',
   // Whom the company has told where it has been, and what it did there (bonds.kyr): the talk's own words tell it, or
   // the thing they were waiting to hear of, done.
   'outingNamed', 'heardOuting', 'heardDeed',
@@ -118,7 +137,9 @@ const silent = ['canTrain', 'relieves', 'untilTurn', 'dice', 'watch', 'untilDark
   // and their question taken home unanswered. They tell it themselves, as they come in and as they are met again.
   'messageBy', 'calledOn', 'errandDone', 'replied', 'asks'] as const;
 const covered = ['knows', 'learned', 'weary', 'hungry', 'fallen', 'dead', 'yielded', 'routed', 'willing', 'achieved', 'keyholder', 'hire'] as const;
-const merged = ['forSale', 'shelf', 'travelsWith'] as const;
+// What is worn (CreatureFacts, OR-13527): put on or taken off by an act that says so, or gone with its wearer, told
+// by what became of them (two footpads fallen on a road had left their cloth and clubs unclassed).
+const merged = ['forSale', 'shelf', 'travelsWith', 'wearing'] as const;
 const deferred = ['engaged_in', 'tricksHers'] as const;
 export interface Tally {
   // tabled: the relations of the changes covered by the kernel's table alone, no line of the telling witnessing them.
@@ -158,7 +179,7 @@ export class ConsequencePolicy {
     if (seen) { return { class: 'covered', witness: `observation:${seen}` }; }
     if (authored.kept.has(name)) { return { class: 'silent', witness: 'private' }; }
     if (away) { return { class: 'silent', witness: `elsewhere:${away}` }; }
-    return undefined;
+    return heard.includes(name) ? { class: 'silent', witness: 'kernel' } : undefined;
   }
   // Each class, each witness's kind (engine, kernel, act, rule, observation, private, elsewhere), and the changes
   // unclassified, of an event's record.

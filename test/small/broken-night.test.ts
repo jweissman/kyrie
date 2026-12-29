@@ -1,4 +1,5 @@
 import { expect, it } from 'bun:test';
+import { HomeTown } from '../support/home-town';
 import { Tiny } from '../support/tiny';
 import { Interruption } from '../../src/campaign/interruption';
 import { ToldContract } from '../support/told-contract';
@@ -32,6 +33,23 @@ it('a night in a bed, broken into, is told as a rest broken, and one that is not
     'You eat a hot supper and sleep long under a roof.']);
 });
 
+// Four nights of a hundred and twenty turns were each "You eat a hot supper and sleep long under a roof." (the
+// repetition census, 28 December), whether it was one's own wounds that had brought the company home, a companion's,
+// or none.
+it('a night is told by whose wounds it mends', async () => {
+  const t = await HomeTown.come(1), told: (string | undefined)[] = [];
+  await t.play('^To the long house');
+  for (const hurt of [[0], [0, 1], [1], []]) {
+    for (const who of hurt) { HomeTown.hurt(t, 0.3, who); }
+    await t.play('^Take a bed by the fire');
+    told.push(t.campaign.history.findLast(e => e.action.includes('take_lodging'))!.response);
+  }
+  const own = 'Your wounds are washed and bound, and you sleep long.';
+  expect(told).toEqual([own, own,
+    "The company's wounds are washed and bound, and you sleep long.",
+    'You eat a hot supper and sleep long under a roof.']);
+});
+
 // "Your rest is broken. ‘Two days,’ says Thamior", of a favour done the day before, and the six hours were to begin
 // again (OR-12523). What asks nothing of a company asleep waits for the morning; what must be answered wakes it.
 const green = (told: string) => `
@@ -54,4 +72,29 @@ it('a remark made in the night waits for the morning, and what must be answered 
   const warned = await slept(`"'Off my grass by sunrise,' says {hob}." said by hob { Assert warned(hob, party). }`);
   expect([warned.cut, warned.watches]).toEqual([true, 12]);
   expect(warned.told).toMatch(/^Your rest is broken\. .Off my grass by sunrise/);
+});
+
+// Giles asked for an hour at a wall, and five hours later had put down everything and gone, while the company slept: he
+// had said nowhere that he would (impatient-presser-v3-11, P117 to P119; OR-13343). An hour before, he asks again and
+// says it, and a rest is broken by it; his talk is then led to, wherever the company is.
+it('one who will wait no longer says so an hour before, breaks a rest with it, and is led to', async () => {
+  const t = await Tiny.start(`
+  Place bones "the bone-house" is room indoors.
+  Place green "the green" is room outdoors. Initially Assert restful(green).
+  Passage door "the door" is path between bones and green taking 10 minutes.
+  Company party "You" of 1 at green. Initially Set quantity(party, rations) to 4.
+  Person hob "Hob Ware" at green { Role "a drover". Ancestry human. Peaceable. Pronouns he. }
+  Initially Assert travelsWith(hob, party).
+  Stage favour "a favour" of hares-in-the-wall at ?here when at(party, ?here) and at(party, bones)
+    and travelsWith(?who, party) { asker bound to ?who. }
+  Goal false.`, { horizon: ['bonds', 'conflict', 'inhabitants', 'belongings', 'care', 'probing'] });
+  await t.play('To the bone-house', 'To the green');
+  const led = () => t.glance.acts.map(a => a.label);
+  expect(led()).not.toContain('Talk to Hob Ware');
+  await t.perform('rest(party,t__green)');
+  const event = t.campaign.history.at(-1)!;
+  expect(event.response).toStartWith(`${Interruption.unrested} 'I am going to that wall within the hour,' says Hob Ware`);
+  expect([led().includes('Talk to Hob Ware'), t.journey.holds('travelsWith', 'hob', 'party')]).toEqual([true, true]);
+  await t.play('Wait an hour');
+  expect(t.journey.holds('travelsWith', 'hob', 'party')).toBe(false);
 });

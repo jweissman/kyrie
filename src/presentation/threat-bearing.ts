@@ -13,6 +13,15 @@ export class ThreatBearing {
     return Attending.all(s.choices).filter(c => !!c.command && r.schema.get(c.command) !== 'talk_to'
       && !!r.touches?.get(c.command)?.has(s.id));
   }
+  // The way past a danger that is no blow, and whether it stands after the blow (after). Food thrown to a beast
+  // (inhabitants.kyr's throw_food) is a sure way and costs a day's: it is led to where the fight could go against the
+  // company (asked), and else stands after the blow, where nothing else is a way past (OR-13520).
+  static past(s: SceneSubject, r: { schema: Map<string, string>; touches?: Map<string, Set<string>> }, asked: boolean,
+    gentle: (open: Choice[]) => Choice | undefined): { gentle?: Choice; after: boolean } {
+    const acts = this.acts(s, r), fed = acts.find(c => r.schema.get(c.command!) === 'throw_food' && !c.disabled);
+    const way = asked && fed ? fed : gentle(acts.filter(c => c !== fed)) ?? fed;
+    return { ...way ? { gentle: way } : {}, after: !!way && !asked && way === fed };
+  }
   // Whether the page asks of a fight with them (grave, deadly, or one that could fell the one who plays): never led
   // with; the lead goes to the way back, someone to take along, or rest, and the attack stays a plain row, asked
   // (OR-412: thorn's gold-follower had been led into the vault's keeper and died at its first blow, the ask pressed

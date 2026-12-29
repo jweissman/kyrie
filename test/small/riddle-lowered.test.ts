@@ -8,6 +8,7 @@ import { JoinOrder } from '../../src/campaign/join-order';
 import { CountryCache } from '../../src/campaign/country-cache';
 import { StartSnapshots } from '../../src/session/start-snapshots';
 import { Tiny } from '../support/tiny';
+import { KyrTemplates } from '../../src/world/kyr-template';
 
 // The transition IR's first authoring proof (BRIEF §6: "replace a hand-built riddle … with a clearer authored form,
 // preserving intended history and player results"): the shrine-keeper's rite in the first hour's old woods, whose
@@ -15,7 +16,7 @@ import { Tiny } from '../support/tiny';
 // now a Riddle (packages/kyr-lang/src/riddles.ts). Its hand-written form is kept as the oracle
 // (test/fixtures/riddle/rite-by-hand.kyrt, as data/generation/town/woods.kyrt had it): the two lower to the same
 // module, and the same walks through either leave the same history.
-const woods = readFileSync('data/generation/town/woods.kyrt', 'utf8').split('\n');
+const woods = KyrTemplates.whole(readFileSync('data/generation/town/woods.kyrt', 'utf8')).split('\n');
 const from = woods.findIndex(l => l.startsWith('  Entity {t}_rite_asks')), to = woods.findIndex(l => /^ {2}Riddle /.test(l));
 const riddle = woods.slice(from, woods.indexOf('  }', to) + 1).join('\n');
 const hand = readFileSync('test/fixtures/riddle/rite-by-hand.kyrt', 'utf8');

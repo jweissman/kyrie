@@ -14,6 +14,7 @@ import { RegionMarket } from './region-market';
 import { StrategicAtlas } from './strategic-atlas';
 import type { Region, Settlement, Site } from './region-writer';
 import { RegionKey } from './region-key';
+import { Histories } from './history/histories';
 import { FamilyNames } from '../canon/family-names';
 import { StoryPeople } from './story-people';
 import below from '../../data/generation/town/below.kyrt' with { type: 'text' };
@@ -24,12 +25,14 @@ import { RegionRecruits } from './region-recruits';
 import { Draw } from './land/draw';
 import { Communities } from './community/community';
 import { ReferenceSettlement } from './reference-settlement';
+import { Village } from './village';
 import { RegionGates } from './region-gates';
 import { RegionWoods } from './region-woods';
 import { WoodsCounsel } from './deep/woods-counsel';
 import { RegionWeather } from './region-weather';
 import { TownTally } from './town-tally';
 import { FirstDeep } from './deep/first-deep';
+import { DeepWrong } from './deep/deep-wrong';
 import { SettlementArchetypes } from './settlement-archetypes';
 
 // What lies under the town the company begins in: an adventure a step from its door, with no journey to make first
@@ -157,9 +160,9 @@ export class RegionUndertown {
       return asked ? [{ id, giver: `${t}${asked.by}`, at: values[`${asked.by.slice(1)}at`]!,
         ask: asked.words.replaceAll('{t}', t).replace(/ (?:in|under) the .+$/, '') }] : [];
     });
-    const taken = jobs.map(j => `not ${t}_u_given(${j.id}_job) and not ${t}_u_done(${j.id}_job)`);
-    return jobs.flatMap((j, i) => this.posted('unasked', { ...j, notice,
-      free: [`able(${j.id})`, ...jobs.slice(0, i).map(b => `not able(${b.id})`), ...taken].join(' and ') }));
+    const asked = jobs.map(j => `${t}_u_given(${j.id}_job) or ${t}_u_done(${j.id}_job)`).join(' or ');
+    return jobs.flatMap((j, i) => this.posted('unasked', { ...j, notice, asked,
+      free: [`able(${j.id})`, ...jobs.slice(0, i).map(b => `not able(${b.id})`)].join(' and ') }));
   }
   // A group of the notice's template filled: the notice itself, one who is asked of it, or its spending.
   private static posted(group: string, values: Record<string, string>): string[] {
@@ -190,40 +193,49 @@ export class RegionUndertown {
   // the world's seed (FirstDeep, OR-7353).
   static art(region: Region): string {
     const taken = region.sites.find(x => x.work?.deep)?.work?.art;
-    return ReferenceSettlement.of(region) ? FirstDeep.art(region, taken)
+    return ReferenceSettlement.of(region) ? FirstDeep.of(region)
       : ['bone', ...DeepPurposes.order].find(a => a !== taken)!;
   }
   // What the town is built over, as told beside it: the purpose in its archetype's words where the town is the
   // reference game's (the headland's, not the woods', for the coast: SettlementArchetypes.dress).
-  static purpose(region: Region): DeepPurpose | undefined {
-    const purpose = DeepPurposes.of(this.art(region));
+  // under: the settlement it lies under. Only the reference game's own is wronged by it (DeepWrong): the country's town
+  // has the same makers' work with nothing taken out of it, and nobody there to ask for a thing back.
+  static purpose(region: Region, under?: Settlement): DeepPurpose | undefined {
+    const purpose = DeepPurposes.of(this.art(region)), village = ReferenceSettlement.of(region);
+    if (!purpose || !village) { return purpose; }
     // And under a country it was not written for, its first level holds the country's own (DeepCountries).
-    return purpose && ReferenceSettlement.of(region) ? DeepCountries.dress(SettlementArchetypes.dress(purpose,
-      ReferenceSettlement.archetype(region)), region.terrain) : purpose;
+    const dressed = DeepCountries.dress(SettlementArchetypes.dress(purpose, ReferenceSettlement.archetype(region)),
+      region.terrain);
+    return under && !ReferenceSettlement.is(region, under) ? dressed : DeepWrong.dress(dressed, village.name);
   }
   // The makers of what the town is built over (or the woods beside it are), as the country's history has them.
   static makers(region: Region): NonNullable<Region['history']>['makers'][number] {
-    const art = this.art(region), history = region.history!;
-    return history.makers.find(m => m.art === art) ?? history.makers[0]!;
+    return Histories.of(region.history!, this.art(region), region.world ?? RegionKey.of(region));
+  }
+  // What is known of them where the country's history has them not: told beside the woods they lie under, and the
+  // country's to give, as its own makers' is (an order's errand asks for it: ReferenceOrigins).
+  static unwritten(region: Region): { id: string; text: string }[] {
+    const makers = region.history && ReferenceSettlement.of(region) ? this.makers(region) : undefined;
+    return !makers || region.history!.makers.includes(makers) ? [] : Histories.told(makers);
   }
   // What the deep place is called: called and kinded as what it is (the Delvers' mine under a town had been "the old
   // dead", a barrow: SI-02), under the old woods where the town is the reference game's; and named as it is seen, a
   // barrow, never "the old dead" (a place that read as walking into corpses: OR-2760).
   static called(region: Region, s: Settlement): string {
-    const plan = this.purpose(region)?.plan;
+    const plan = this.purpose(region, s)?.plan;
     return (ReferenceSettlement.is(region, s) ? plan?.wooded ?? 'the barrow under the old woods'
       : plan?.buried ?? 'the barrow under {town}').replace('{town}', s.name);
   }
   // The way into the deep under the town: its first level's mouth, and the room the mouth opens on (DeepSites.entry).
   static entry(region: Region, s: Settlement): { mouth: string; in: string } | undefined {
-    const purpose = this.purpose(region);
+    const purpose = this.purpose(region, s);
     return purpose && region.history ? DeepSites.entry(region, `${s.id}_ud`, purpose, ReferenceSettlement.is(region, s))
       : undefined;
   }
   // The deep's vent under the woods, the room its second door comes down into (RegionWoods' `top`), where it has one:
   // its id, and the fact of finding it, which opens it from either side (OR-7353).
   static vent(region: Region, s: Settlement): string | undefined {
-    const purpose = this.purpose(region);
+    const purpose = this.purpose(region, s);
     if (!purpose?.woods || !ReferenceSettlement.is(region, s)) { return undefined; }
     const site: Site = { id: `${s.id}_ud`, kind: purpose.plan.kind, name: this.called(region, s), hours: 0 };
     const laid = DeepSites.laid(region, site, { purpose, wooded: true });
@@ -231,7 +243,7 @@ export class RegionUndertown {
   }
   // The far room of its first level (depths), which the way on goes by.
   static far(region: Region, s: Settlement): string | undefined {
-    const purpose = this.purpose(region);
+    const purpose = this.purpose(region, s);
     if (!purpose || !region.history) { return undefined; }
     const site: Site = { id: `${s.id}_ud`, kind: purpose.plan.kind, name: this.called(region, s), hours: 0 };
     const { layout } = DeepSites.laid(region, site, { purpose, wooded: ReferenceSettlement.is(region, s) });
@@ -239,14 +251,14 @@ export class RegionUndertown {
   }
   // The room its prize lies in, at the bottom.
   static heart(region: Region, s: Settlement): string | undefined {
-    const purpose = this.purpose(region);
+    const purpose = this.purpose(region, s);
     if (!purpose) { return undefined; }
     const site: Site = { id: `${s.id}_ud`, kind: purpose.plan.kind, name: this.called(region, s), hours: 0 };
     const { layout } = DeepSites.laid(region, site, { purpose, wooded: ReferenceSettlement.is(region, s) });
     return DeepPlans.kept(layout).heart.id;
   }
   private static catacombs(region: Region, s: Settlement): string[] {
-    const purpose = this.purpose(region), taken = region.sites.find(x => x.work?.deep);
+    const purpose = this.purpose(region, s), taken = region.sites.find(x => x.work?.deep);
     const history = region.history;
     if (!purpose || !history) { return []; }
     const t = s.id, w = `${t}_ud`, makers = this.makers(region);
@@ -267,7 +279,8 @@ export class RegionUndertown {
     // What a site placed in the country has from being placed (see RegionSites): that it is named, and found. It
     // lies within the town, under it, so that going down into it is going in, not a journey across the country.
     const plan = DeepSites.plan(region, site, { purpose, wooded });
-    const deep = DeepSites.lines(region, site, { purpose, values, rivals: false, buried: s.name, wooded, plan })
+    const deep = DeepSites.lines(region, site, { purpose, values, rivals: false, buried: s.name, wooded, plan,
+      tally: { town: t, fee: TownTally.fee.bind(TownTally) } })
       .filter(l => !(taken && /^\s*Measure deepWater/.test(ModuleSource.text([l])[0]!)));
     // Under the woods, the way up to the stones drawn for the world, and the deep's second door off it (its vent).
     const beside = DeepSites.beside(plan.purpose, plan.layout), depths = this.depths(plan.layout);
@@ -278,25 +291,33 @@ export class RegionUndertown {
       ...beside.vent && purpose.woods ? { vent: beside.vent, words: purpose.woods } : {},
       ...region.calendar ? { sky: RegionWeather.kinds(region, region.calendar) } : {} })
       : this.vaulted(s, { w, site: site.name }),
+      // And the first way down to it, under the church of the village beside them (OR-13290).
+      ...wooded ? [...Village.crypt(region, s, { w, site: site.name }), ...DeepWrong.lines(s, { w, site: site.name,
+        wild: DeepWrong.wild(region), purpose, layout: plan.layout, last: depths.last! })] : [],
       // The measures every deep site declares are the country's already when it has one of its own.
-      ...deep,
-      ...wooded && s.cell !== undefined ? [ModuleSource.asserted({ generator: 'mint',
-        construct: 'Initially' }, 'mint_known', `t${s.cell}`)] : [],
-      ...wooded ? MintSite.lines(s, MintSite.neighbour(region),
-        `${region.world}:${RegionKey.town(region, s)}`) : [],
+      ...deep, ...(wooded ? this.unwritten(region) : [])
+        .flatMap(f => ModuleSource.discovery({ generator: 'region-undertown', construct: 'history' }, f)),
+      ...wooded ? this.mint(region, s) : [],
       ...KyrTemplates.group(this.template, 'glass', dreams, 'undertown'),
       ...wooded ? KyrTemplates.group(this.template, 'dragon', dreams, 'undertown') : [],
       // What the shrine-keeper can say of each depth below the first, once the company has been above it.
       ...wooded ? WoodsCounsel.lines({ t, w, priest: `${t}_priest` }, plan, x => DeepSites.defenses(x))
         : [],
       ...this.below(region, s, { w, site: site.name, deep: { ...beside,
-        ...depths,
+        ...depths, ...wooded && purpose.wrong ? { wronged: 'yes' } : {},
         house: wooded ? `${t}_taproom` : SettlementWriter.standing(region, s, 'innkeeper') } }),
       ...this.tally(region, s, { site, plan, wooded })];
   }
+  // The Mint, off the road by the country's town, which is found from that town's inn, and whose work goes to the
+  // village (DR-510: it had been found from the first town's own fire).
+  private static mint(region: Region, s: Settlement): string[] {
+    const town = Village.town(region), by = town ?? s, provenance = { generator: 'mint', construct: 'Initially' };
+    return [...by.cell === undefined ? [] : [ModuleSource.asserted(provenance, 'mint_known', `t${by.cell}`)],
+      ...MintSite.lines(by, town ? s : MintSite.neighbour(region), `${region.world}:${RegionKey.town(region, s)}`)];
+  }
   // Where the town's tally-board hangs, and its Company meets: its keeper's own room; none where nothing lies under it.
   static board(region: Region, s: Settlement): string | undefined {
-    if (!this.purpose(region) || !region.history) { return undefined; }
+    if (!this.purpose(region, s) || !region.history) { return undefined; }
     return ReferenceSettlement.is(region, s) ? `${s.id}_taproom` : SettlementWriter.standing(region, s, 'innkeeper');
   }
   // The town's tally-board and its Company: work that always pays, all of it down in the deep (TownTally).

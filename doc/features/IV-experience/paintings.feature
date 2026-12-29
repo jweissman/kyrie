@@ -160,6 +160,42 @@ Feature: Paintings and portraits
     Sources: OR-11137 (the owner, 28 December: "it would be nice to have a hot-reloadable lookbook!", DR-399)
     Status: closed (28 Dec): `bin/kyrie lookbook --watch [--port 8090]`
 
+  @OR-13355 @P2
+  Scenario: draws each instrument alone, with every set it may be tried with
+    Spec: test/lookbook.test.ts
+    In: the lookbook
+    Test: draws each instrument alone, with every set it may be tried with
+    Sources: OR-13355 (the owner, 28 December: "If we could see the sky instrument in isolation, or the circular
+      carousel wheels and test them with different objects/entities/glyph sets"; DR-530,
+      asks/2026-12-28-lookbook-instruments.md)
+    Status: closed (28 Dec): the lookbook's third kind of specimen (web/lookbook/instruments.tsx): the wheel, the sky
+      of the making and the sky opened in play, each alone and live by the game's own component and wiring, its sets
+      a link each, what it holds said under it; `lookbook/specimen.html#wheel/mono/signs` opens one in a window of
+      any size
+
+  @OR-13356 @P3 @requirement
+  Scenario: The opened sky in the lookbook is the engine's row
+    Wanted: The lookbook's opened sky (DR-530) is drawn from an instrument's row made in the lookbook, its reading a
+      stand-in ("Full, and the Waking Bear rising."): the fixed fragment has no night and no one lying back to watch
+      the sky | the lookbook's instruments, 28 December (asks/2026-12-28-lookbook-instruments.md)
+    Status: open (28 Dec): acceptance: the fragment has a frame at night with the sky opened, by one who reads the
+      stars and one who does not; Instruments.Night draws from those rows and makes none
+    How: an act of the fragment after dark (src/cli/lookbook-rows.ts), its frame kept beside the five
+    When: M22-beta, Instruments
+
+  @OR-13357 @P3 @direction
+  Scenario: An instrument's numbers in the hand, and its rows beside it
+    Wanted: An instrument alone in the lookbook (DR-530) is tried at any size and with any set, but its timings (the
+      wheel's rest of 160 ms, its dwell of 140 and its turn of 900; the sky's rest and its drift) are read from the
+      source and changed there; and the wheel is tried without the rows it is a second way to, so the rest that turns
+      it from a row is not tried at all | the lookbook's instruments, 28 December
+      (asks/2026-12-28-lookbook-instruments.md)
+    Status: open (28 Dec): acceptance: each instrument's timings are tokens of the page, set from its lookbook page
+      and kept in the address; the wheel has a set with its rows beside it, the page's own (ComposedRow)
+    How: the timings read from custom properties where a script holds them today (CallingWheel.rest, .dwell,
+      ComposedCreation.rest); the rows by ComposedCreation.Options in the instrument's stage
+    When: M22-beta, Instruments
+
   @OR-543 @P3 @direction
   Scenario: A lookbook (the owner, 25 November)
     Wanted: A lookbook (the owner, 25 November): `bin/kyrie lookbook` writes a design manual beside the handbooks, a
@@ -399,11 +435,39 @@ Feature: Paintings and portraits
     Status: closed (27 Dec, company-1227): a row of creation's last page, Another face, gives the next sitter who fits the life, and after the last its own again, on that page in both dresses. It is kept with the life that sets out (test/company-from-the-sitters.test.ts), and let go where the life is changed into one it does not fit. The terminal has no row for it, having no pictures
     When: M22-beta, Game
 
-  @OR-12534 @P3 @requirement
+  @OR-12534 @P2 @requirement
   Scenario: The side panel's company stands together
-    Wanted: The panel beside play has each of the company in a row of their own, one large and the rest small, where a fight and the company's page have them standing together, cut out of their ground (DR-487). Acceptance: the panel shows the company as the one picture, each still pressed for their own page, hit points shown on the hurt alone, at 1280 and 390 | the lead, on DR-487 (asks/2026-12-27-the-company-from-the-sitters.md)
-    Status: open (27 Dec)
-    When: M22-gamma, Game
+    Wanted: The panel beside play has each of the company in a row of their own, one large and the rest small, where a fight and the company's page have them standing together, cut out of their ground (DR-487). Acceptance: the panel shows the company as the one picture, each still pressed for their own page, hit points shown on the hurt alone, at 1280 and 390; and everywhere the company is drawn, its figures stand close, each a little over the next | the lead, on DR-487 (asks/2026-12-27-the-company-from-the-sitters.md)
+    Status: open (27 Dec; asked for again 28 Dec, DR-511, and brought into beta)
+    Note: 29 December, the owner again: the grouped portraits "should go in the main circle there" (asks/2026-12-29-playtest.md, DR-546)
+    When: M22-beta, Game
+
+  @OR-13514 @P2 @requirement
+  Scenario: On a character's page the others stand smaller, and are pressed to turn to
+    Wanted: Whoever else is of the company is drawn on the page of one, smaller and cut out, and a press on them
+      turns the page to them; no row says "Turn to" anybody, and every client has the same by its own means | the
+      owner, 29 December (asks/2026-12-29-playtest.md, DR-546)
+    Spec: test/small/hero-page.test.ts
+    In: the hero page
+    Test: has the others of the company in its rail, each pressed to turn to them, and no row to turn by
+    Status: closed (29 Dec, hero-pages-1229): the others are the page's rail, the engine's (HeroAsked.rail). On a desk
+      they stand along the foot of the page beside whoever is shown; on an upright page, in the band, on the side whoever
+      is shown leaves to them. The Spectrum opens the sheet, whose rail is the whole company, and the terminal prints
+      every one of them at once. Looked at in photographs at 1280, 820 and 390, with companies of three and of five
+    When: M22-beta, Game
+
+  @OR-13515 @P2 @requirement
+  Scenario: In a fight and in a rehearsal the company stands close together
+    Wanted: The company is drawn too far apart in both. They stand as a party, shoulder to shoulder, each still told
+      from the next and still pressed by themselves, at 1280, 820 and 390 | the owner, 29 December
+      (asks/2026-12-29-playtest.md, DR-546)
+    Spec: test/small/company-together.test.ts
+    In: a company standing together
+    Test: stands shoulder to shoulder, no face behind another, and each wide enough to press (OR-13515)
+    Status: closed (29 Dec, health-meter-1229): each has a little less than their shoulders' width for a place, where it
+      had been half as much again, in the fight, at its threshold, in a rehearsal and over the sheet; and on a phone
+      never less than 64 px while the page has it
+    When: M22-beta, Game
 
   @OR-12750 @P3 @requirement
   Scenario: A company that sleeps out is seen where it sleeps
@@ -559,3 +623,90 @@ Feature: Paintings and portraits
     Wanted: Missing plates: bone flute, bronze mirror, cloak, betony; new kinds show an empty square | E95, E72 (betony), M19-145
     Status: open · progress (19 Nov, re-checked): a cloak plate and mirror plates now exist (web/reader/paintings/gear/cloak.webp, gear/mirror.webp, valuables/hand_mirror.webp). Remains: no plate for a bone flute or betony by name; the owner's art to add
     When: later, aesthetic
+
+  @OR-13381 @P2 @requirement
+  Scenario: The sittings of 28 December are adapted
+    Spec: test/small/sitters.test.ts
+    In: a sitter for whoever they fit
+    Test: says where every sitter looks, and keeps whoever was painted from further off out of a company
+    Wanted: Every new sitting in the owner's checkout (the people of the plays, the muses, the graces, the furies, the
+      fates and the hours, and some twenty of the soldier's trades) checked in byte for byte, looked at, cut from its
+      field, described by what it shows, and bound to whoever it could be | the owner, 28 December
+      (asks/2026-12-28-the-company-on-the-title.md, DR-537)
+    How: scripts/sitters-cut.py, by the sitter; a ground that is not true black (courage) cut at a level of its own; each
+      cut-out looked at whole over light and dark; data/paintings/likeness.json and company.json say who each could be
+    Status: closed (28 Dec, sittings-1228): 129 new pictures and four painted again (Beatrice, Cassandra, Hector and the
+      Storyteller; the first pictures of three are kept as the Nurse, the Speaker and Alazon), 237 sitters in all, each
+      with what it shows, its callings and where it looks. Most stand on true black and are cut as before; 33 stand on a
+      lit ground, where no level parts a black gown from the wall, and are cut by a matte read once from the painting and
+      kept (assets/mattes). 212 sitters stand for a company, 110 of them new, their heads level and of one size,
+      Courage's too; a side the painting's own edge cuts through is let go softly. 18 are whole figures painted from
+      further off (Agamemnon, Aglaea, Ajax, Alecto, Calliope, Clotho, Dike, Diomedes, Erato, Euphrosyne, Euterpe, Hector,
+      Lachesis, Polyhymnia, Telemachus, Terpsichore, Tisiphone, Urania): each is shown alone by the part of its picture
+      that brings it near, and is of no company until painted again. Left out of a company besides: Eirene, with her
+      child, and the Thespian, seen from behind with an arm raised
+    When: M22-beta, Game
+
+  @OR-13382 @P2 @requirement
+  Scenario: A player character is painted only as somebody who could be a hero, of their standing
+    Spec: test/small/another-face.test.ts
+    In: another face for a life
+    Test: is a hero's, of the calling it follows, and of the standing it was born to where one is left
+    Wanted: "Specially marking certain ones to serve as different social statuses/standings (we picked one for a
+      protagonist that wasn't really appropriate for a hero ...) ideally we'd start picking appropriate portraits for
+      each of the classes". Acceptance: each sitter says whether they could be the hero of a life and what standing they
+      are of; over every calling, sex and birth creation offers, the likeness given is a hero's of that calling, and of
+      that standing where one is left; every calling has a man and a woman, and the callings short of one are listed |
+      the owner, 28 December (asks/2026-12-28-the-company-on-the-title.md, DR-537)
+    How: two marks in data/paintings/company.json, read by CompanySitters for whoever is played and nobody else; the
+      choice of another face at creation (OR-12619) offers heroes first
+    Status: closed (28 Dec, heroes-1228): 151 of the 212 sitters in a company are marked as heroes, each of low, middling
+      or high standing; whoever is played is one of these, of their calling, then of their birth's standing, then not
+      old. Before, a man who began as a cleric was the Elder a third of the time, and a woman who began as a ranger the
+      Woman in her shawl as often. Every calling has a man and a woman, and every calling creation offers at least four
+      of each for a hero's birth. Short of a standing, and so wanted of the owner's next plates: a thief who is a woman
+      of high birth, a monk of high birth of either sex, and men whose first calling is the commoner's
+    When: M22-beta, Game
+
+  @OR-13430 @P2 @defect
+  Scenario: The gate of a village is painted as a village's gate
+    Wanted: The gate a life's first village is left by is told as a gap in a paling with a trader's cart beside it, and
+      painted as the broken arch of a ruined keep: any place called a gate draws from the forts' paintings. Acceptance:
+      over the site's four countries the gate shows a painting of a town's or a village's gate, or of its country |
+      the pictures taken for OR-13419
+    Spec: test/scenery-kinds.test.ts
+    In: the painting of a place
+    Test: is of a village's gate by the country it opens on, at every hour and season, and of no castle or keep
+    Status: closed (29 Dec, ways-row-1228): a kind of its own, told by the gate being its village's shop besides, painted
+      by the land: a field gate on a lane, a hamlet's track, a shore, a fen's landing; by night the lane under the moon
+    When: M22-beta, Game
+
+  @OR-13432 @P2 @defect
+  Scenario: A village's places are painted as their pages tell of them, in any sky
+    Wanted: In the rain a life's first village is painted as a town's wet back lane, its green, its smithy and its church
+      alike; and its church, "A long stone under a low roof … the thatch lets rain in", is a sunlit marble temple on a fair
+      day. Acceptance: over the site's four countries, none of the village's six places (green, gate, church, healer's
+      house, smithy, woods' edge) shows a painting its page denies, in four weathers and two hours; the church is seen
+      from within | the pictures taken for OR-13419; careful reader v3-16, P60
+    Spec: test/scenery-kinds.test.ts
+    In: the painting of a village
+    Test: is of its places as their pages tell of them, in any sky, and never of a town's
+    Status: closed (29 Dec, painted-1229): the page's path says which settlement is a village (townSize), and a village is
+      painted by a village's own and never by a town's lanes: in rain and fog the thatched village in that sky, though it
+      is painted in spring. Where nothing of a place or its land is painted in the sky now, its own weather-free painting
+      is kept. The church is a stone under a roof of shingles, seen from within; the healer's a room with a hearth, herbs
+      and a curtained bed, where it had been a town inn's taproom; the wood and the fell have their own nights; the head of
+      a fell's lane and the end of a fen's causeway are no town's street and no stone bridge. Not to be had of the
+      paintings there are, and so wanted of the owner's next plates: a village's green in rain, in fog and under snow by
+      day, and a thatched church from within
+    When: M22-beta, Game
+
+  Scenario: A toll road that runs beneath tree roots is painted as a way under them, with no sky over it
+    Spec: test/small/site-own-painting.test.ts
+    In: a place said to be in the open
+    Test: is a way under tree roots, for the toll road that runs beneath them, with no sky over it at any hour
+
+  Scenario: Whoever may come along and is called somebody's child, or is still learning, has a young face
+    Spec: test/small/company-sitters.test.ts
+    In: whoever is called somebody's child, or is still learning
+    Test: has a young face, and whoever is only told by their work any

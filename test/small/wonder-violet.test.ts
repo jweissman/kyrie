@@ -2,6 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { EngineHost } from '../../web/engine/engine-host';
 import { Fold } from '../../src/presentation/fold';
+import { TimeRow } from '../../src/frame/time-row';
 
 // Each probe on the kernel and the packages it reads (OR-407).
 const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: [], ...options });
@@ -57,7 +58,7 @@ describe('a wonder', () => {
     const seam = t.leaf.glance?.acts.find(a => a.subject === 't__seam');
     expect([seam?.aspects, seam?.command]).toEqual([['wonder'], 'change_thing(t__seam_kindle)']);
     const kindle = 't__seam/0:Hold the flame to the seam', strike = 't__seam/0:Strike the seam with the pick';
-    expect(place.rows.map(r => r.id)).toEqual([kindle, strike]);
+    expect(place.rows.map(r => r.id)).toEqual([kindle, strike, TimeRow.id]);
     const mark = Fold.mark(place.marks[kindle]!, true);
     expect(mark?.tone).toBe('violet');
     expect(mark?.witnesses.map(w => [w.id, w.aspects])).toEqual([['change_thing(t__seam_kindle)', ['wonder']]]);

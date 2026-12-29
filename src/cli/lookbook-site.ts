@@ -7,6 +7,7 @@ import { SiteBuild } from './site-build';
 import { FrameCensus } from './frame-census';
 import { LookbookColours } from './lookbook-colours';
 import { ColoursPage } from '../../web/lookbook/colours-page';
+import { CompanyPage } from '../../web/lookbook/company-page';
 import { SidesPage } from '../../web/lookbook/sides-page';
 import { LookbookPage, type LookbookFacts } from '../../web/lookbook/lookbook-page';
 import { Specimens } from '../../web/lookbook/specimens';
@@ -52,9 +53,10 @@ export class LookbookSite {
   static facts(): LookbookFacts {
     const foundations = readFileSync(join(SiteBuild.root, 'web/reader/foundations.css'), 'utf8');
     // Each token as it is first set (a narrower screen's own are set again below it).
-    const type = [...new Map([...foundations.matchAll(/--type-([a-z]+): ([^;]+);/g)].toReversed()
+    const type = [...new Map([...foundations.matchAll(/--type-([a-z-]+): ([^;]+);/g)].toReversed()
       .map(m => [m[1]!, m[2]!] as [string, string])).entries()].toReversed();
-    return { commit: SiteBuild.commit(), divergences: FrameCensus.divergences(), held: FrameCensus.kept().count, type,
+    return { commit: SiteBuild.commit(), divergences: FrameCensus.divergences(),
+      instruments: FrameCensus.instruments(), held: FrameCensus.kept().count, type,
       grammar: LookbookSite.grammar() };
   }
   // The colour grammar as AGENTS.md rules it, and the two rulings on where an Atlas colour may stand.
@@ -83,6 +85,16 @@ export class LookbookSite {
     return LookbookSite.document(renderToStaticMarkup(createElement(SidesPage.View, { commit: SiteBuild.commit() })),
       { title: 'The sides exchanged', base: '../', script: LookbookSite.sizing });
   }
+  // The company across the title, a dozen draws of it (OR-13383).
+  static company(): string {
+    return LookbookSite.document(renderToStaticMarkup(createElement(CompanyPage.View, { commit: SiteBuild.commit() })),
+      { title: 'The company across the title', base: '../', script: LookbookSite.sizing });
+  }
+  // The one template, measured (DR-531): drawn in the browser by the specimens' own script, from the pages as they are.
+  static template(): string {
+    return LookbookSite.document('<div id="template" class="lookbook colours template"></div>',
+      { title: 'The one template, measured', base: '../', script: '<script src="lookbook/lookbook.js"></script>' });
+  }
   // A page of the site's: the game's stylesheets in the game's order, the lookbook's after them, from the site's root.
   static document(body: string, at: { title: string; base: string; script: string }): string {
     const sheets = [...SiteBuild.sheets, 'lookbook/lookbook.css'].map(s => `<link rel="stylesheet" href="${s}">`).join('');
@@ -109,6 +121,8 @@ export class LookbookSite {
     await writeFile(join(out, 'index.html'), LookbookSite.page(LookbookSite.facts()));
     await writeFile(join(out, 'colours.html'), LookbookSite.colours());
     await writeFile(join(out, 'sides.html'), LookbookSite.sides());
+    await writeFile(join(out, 'company.html'), LookbookSite.company());
+    await writeFile(join(out, 'template.html'), LookbookSite.template());
     await writeFile(join(out, 'specimen.html'), LookbookSite.document('<div id="specimen"></div>',
       { title: 'A specimen', base: '../', script: '<script src="lookbook/lookbook.js"></script>' }));
   }

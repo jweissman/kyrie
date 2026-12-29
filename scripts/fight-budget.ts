@@ -37,7 +37,7 @@ export class FightBudget {
   static readonly hire = 'region__s1_ud_waiting';
   // The bands read outside the barrow, by id, with the depth said of them.
   static readonly outside: readonly (readonly [string, string])[] = [['oubliette__rats', 'oubliette'],
-    ['oubliette__captain', 'oubliette'], ['region__s1_th_wolves', 'woods'], ['region__s1_wood_boar', 'woods']];
+    ['oubliette__captain', 'oubliette'], ['region__s3_th_wolves', 'woods'], ['region__s1_wood_boar', 'woods']];
   // Where the first dungeon's places begin, and its first three levels by the depth said of them: the makers' level
   // ids as written, whichever of the deeps lies there ("barrow 1", "mine 2").
   static readonly under = 'region__s1_ud_';

@@ -25,9 +25,9 @@ export class ZxHour {
   // the fever's town, a country away from the deep.
   static readonly life = { campaign: 'world', seed: ZxHour.world, opening: 'none',
     party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }] };
-  // A talk's leave, never a reply that begins with the word (the wagoner's "Leave him to it" had been taken for it,
-  // and the hour stood in his talk to its end: OR-8748).
-  static readonly leave = /^Take your leave$|^Leave$/;
+  // A talk's leave, or the turn from it to the place's rows (OR-13285), never a reply that begins with the word (the
+  // wagoner's "Leave him to it" had been taken for it, and the hour stood in his talk to its end: OR-8748).
+  static readonly leave = /^Take your leave$|^Leave it there…$|^Leave$/;
   readonly pages: ZxPage[] = [];
   readonly walk: ZxWalk;
   constructor(readonly page: Page, readonly touch: boolean, readonly each?: (at: string) => Promise<void>) {
@@ -106,6 +106,16 @@ export class ZxHour {
     }
     return false;
   }
+  // Out of a talk: by the cross in the console line, or its row where there is nothing else to say.
+  async leaves(): Promise<boolean> { return await this.walk.away() || this.take(ZxHour.leave); }
+  // Out of whatever is open (a trade, then the talk it was opened from) to the place, a page at a time by Escape, as
+  // the × is: neither has a row for it (DR-540).
+  private async out(): Promise<void> {
+    for (let i = 0; i < 4 && !await this.page.locator('.zx [data-action="person"]').count(); i++) {
+      await this.page.keyboard.press('Escape');
+      await this.page.waitForTimeout(900);
+    }
+  }
   // A row by its words, turning the pages of the list (More…) until it is found or the list comes round to a page
   // already read (OR-8748: eight turns had never come round Levan's counter, thirteen pages, from the third, where a
   // ware is bought, to the first, where the company's things are sold: sold false at every size).
@@ -116,7 +126,8 @@ export class ZxHour {
       const page = (await this.rows()).map(r => r.text).join('|');
       if (read.has(page)) { return false; }
       read.add(page);
-      if (!await this.take(/^More…|^Something else…|^Back to the first/)) { return false; }
+      // The rest of a place is folded under a row of its own (People and time ›), as a list's is under More….
+      if (!await this.take(/^More…|^Something else…|^Back to the first|›$/)) { return false; }
     }
     return false;
   }
@@ -188,13 +199,11 @@ export class ZxHour {
     await this.page.waitForFunction('window.kyrieMono.inspect().mode === "explore"', null, { timeout: 180000 });
     await this.page.waitForSelector('.zx:not([aria-busy]) .zx-row', { timeout: 60000 });
     await this.look('the town');
-    if (await this.take(/^Talk to/)) { await this.look('a talk'); await this.take(ZxHour.leave); }
+    // The reference life begins in a village (DR-510): somebody on its green asked to come along, and its trader at the
+    // gate, a way the green's own rows name.
+    if (await this.take(/^(Talk to|Ask) [A-Z]/)) { await this.look('a talk'); await this.leaves(); }
     await this.look('the scene again');
-    // The store, from wherever the first scene is: straight to it where a way says so, else by the town's open place.
-    if (!await this.find(/store$/)) {
-      await this.find(/^To the (landing|market|green|square|quay)/);
-      await this.find(/store$/);
-    }
+    await this.find(/^To the gate/);
     await this.look('the store');
     // Its keeper, before whoever else is in it for hire.
     await this.find(/^Talk to Levan/);
@@ -211,8 +220,7 @@ export class ZxHour {
     const sell = /^Sell a (torch|candle|ten-foot pole)/;
     const sold = await this.find(sell) || (await this.find(/^Sell…$/) && await this.find(sell));
     await this.look('a thing sold');
-    await this.find(/^Back$/);
-    await this.take(ZxHour.leave);
+    await this.out();
     // Yourself, a mark of the console's line, by the diamond.
     await Rail.click(this.page, '.zx [data-action="person"]', this.touch);
     await this.look('yourself');
@@ -247,7 +255,7 @@ export class ZxHour {
     const asked = await this.find(/what work there is/);
     await this.look('the board\'s first job');
     if (await this.find(/^Ask .* about (the )?(Company|Lantern|Ropewardens|Chalk|Stair)/)) { await this.look('the Company'); }
-    await this.take(ZxHour.leave);
+    await this.leaves();
     return asked;
   }
   // The stair, then down to the first fight, fought through by its first blow at its first foe.

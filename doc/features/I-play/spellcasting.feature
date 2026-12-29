@@ -4,6 +4,38 @@
 # (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
 Feature: Spellcasting
 
+  Scenario: A sharper mind raises the difficulty of a personal spell
+    Spec: test/fight-carried.test.ts
+    Test: raises the save against a mage’s Fireball with Fox’s Cunning and leaves the scroll alone
+
+  Scenario: Resurrection preserves the companion and the charges left in their wand
+    Spec: test/raised.test.ts
+    Test: restores a fallen companion at full health from a seventh-level slot without replacing their possessions
+
+  Scenario: A companion sees in a dark fight until the spell is dispelled
+    Spec: test/arcane-migration.test.ts
+    Test: Darkvision lifts the penalty only for the subject until dispelled
+
+  Scenario: A reader’s level leaves a wand’s volley unchanged
+    Spec: test/fight-carried.test.ts
+    Test: keeps a wand’s volley and the scrolls’ power independent of the reader
+
+  Scenario: A stored spell ignores the reader’s penetration feat
+    Spec: test/fight-carried.test.ts
+    Test: keeps Spell Penetration on personal spells and off stored spells
+
+  Scenario: A shrine raises the carrier with the same wand and enchanted blade
+    Spec: test/field-magic.test.ts
+    Test: raises the carrier with the same charged wand and the blade’s remaining enchantment
+
+  Scenario: A temporary passage closes on time after a save
+    Spec: test/high-field-magic.test.ts
+    Test: closes a saved circle at its deadline and withdraws the crossing
+
+  Scenario: A warrior reads a fifth-level caster’s Fireball scroll and every target saves against 14
+    Spec: test/fight-carried.test.ts
+    Test: uses the scroll’s caster level and save difficulty and spends the scroll
+
   Scenario: A return to Mind Fog preserves the original resistance check
     Spec: test/spell-areas.test.ts
     Test: remembers resistance across departures and returns until a new fog is cast
@@ -566,6 +598,27 @@ Feature: Spellcasting
     Spec: test/spellcasting.test.ts
     In: SRD alignment and signature spells
     Test: pins a grouped summon as side-owned high-level creatures
+
+  @OR-13227 @P2 @requirement
+  Scenario: A willing friend takes a kind spell without a save
+    Wanted: Of 159 spells that do not pass beside their SRD record, 154 differ in save, difficulty, target or duration
+      (scripts/srd-manifest.ts, "Differences on mapped titles"). Of 80 that differ on a save, the record marks 39
+      harmless, and 30 differ in nothing else. First Bear's Endurance: a willing friend waives the save, one who is not
+      willing may resist, and each casting spends one slot. After it the 23 that differ on their target alone and the 20
+      on their duration alone, by the target left out and the last tick | the SRD branch's closeout, as it was brought in
+      (28 December)
+    Status: open (28 Dec)
+    When: M22-beta, World
+
+  @OR-13228 @P3 @requirement
+  Scenario: A thing is called back to the hand from where it lies
+    Wanted: A thing put down keeps its charges, its metal and what is left of a spell on it (LooseItems), which was what
+      twenty-three spells on things and fifteen on gear waited for. Next, a recall: refused while somebody else holds the
+      thing, done from inside a chest, with one owner after it and nothing left where it lay (Instant Summons, Teleport
+      Object); and a room that runs out giving back what is in it by the same rule (Magnificent Mansion) | the SRD
+      branch's closeout, as it was brought in (28 December)
+    Status: open (28 Dec)
+    When: M22-beta, World
 
   @OR-9889 @P3 @requirement
   Scenario: Gate is a ninth-level signature portal and army summon
@@ -1366,3 +1419,23 @@ Feature: Spellcasting
     Wanted: The fights are too easy, and an at-will heal (Love's Kindle, 1d3+10, under Wait → Tend) makes hit points meaningless; warned dangers (wolves "will not wait") do nothing when walked past (R, S)
     Status: open · progress (19 Nov, audit): the at-will heal mended (src/rules/tended.ts, small/tended). Open: a six-hour rest or an hour at a healer gives back every spell (mission-21/rules/recovery.md's two proposed rules, for the lead to rule); warned dangers walked past doing nothing is OP-04's · 26 Dec (triage): "too easy" is OR-7545's, measured there; warned dangers walked past are OP-04's; the at-will heal is mended. What is left is a ruling: what six hours' rest, or an hour at a healer, gives back of a day's spells.
     When: M21, rules
+
+  Scenario: Domination changes command and charm changes allegiance
+    Spec: test/arcane-corrections.test.ts
+    In: spellbook effects in combat
+    Test: turns a charmed foe against its side and gives command only for domination
+
+  Scenario: A blade on the ground keeps the unspent duration of its spell
+    Spec: test/field-magic.test.ts
+    In: magic on a particular weapon
+    Test: keeps the blade and its remaining spell through a watch on the ground and a reload
+
+  Scenario: A natural twenty turns a targeted spell back on its caster
+    Spec: test/fight-carried.test.ts
+    In: a thing that casts a spell
+    Test: turns the whole spell on a natural twenty with the original save DC and one slot
+
+  Scenario: The Wand of Wonder draws for up to five foes
+    Spec: test/fight-carried.test.ts
+    In: a thing that casts a spell
+    Test: draws the wand’s nine wonders across seeds, up to five per charge

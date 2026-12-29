@@ -49,7 +49,7 @@ EVENT piran_climbs_unasked when not piranPlans(piran) and not piranFell(piran) a
 (Assert piranFell(piran).) (piran to ledges)
 ---
 SITUATION piran-fallen at ledges
-[if piran is at ledges] [when piranFell(piran)] *Piran Penhallow lies on the ledge against the rock with one leg out in front of him at an angle no leg should make. He fell from the face above, in the dark, and the ledge caught him. He is grey and sweating and very quiet. The gannets have drawn back from him.*
+[if piran is at ledges] [when piranFell(piran)] *Piran Penhallow lies on the ledge against the rock with one leg out in front of him at an angle no leg should make. He fell from the face above, in the dark, and the ledge caught him. He is grey and sweating and quiet. The gannets have drawn back from him.*
 ---
 EVENT piran_found when piranFell(piran) and at(piran, ledges) and hour(clock) >= 6 and hour(clock) < 21 and not piranCarried(piran) and dayN(reach) >= 3
 (Assert piranCarried(piran).) (Retract at(piran, ledges).) (piran to clifftop)

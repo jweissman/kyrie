@@ -20,10 +20,10 @@ import { KnowledgeDoor } from './knowledge-door';
 import { KnowledgeRatchets } from './knowledge-ratchets';
 import { ClauseCensus } from './clause-census';
 import { EmptyWords } from './empty-words';
+import { SoundHeld } from './sound/sound-held';
 import { BookLinks } from './book-links';
 import { BookRepetition } from './book-repetition';
 import { MemoCensus } from './memo-census';
-import { CorpusWords } from './corpus-words';
 import { LabelLint } from './label-lint';
 import { AnswerCensus } from './answer-census';
 import { SheetCensus } from './sheet-census';
@@ -74,7 +74,6 @@ if (import.meta.main) {
       ...Ratchets.falling('book-links', BookLinks.read().counts),
       ...Ratchets.falling('book-repetition', BookRepetition.read().repeated),
       ...Ratchets.falling('memo-census', MemoCensus.count()),
-      'corpus.read': { direction: 'min' as const, value: (await CorpusWords.count()).words },
       ...Ratchets.falling('empty-words', { indeterminate: empty.indeterminate.length, similes: empty.similes.length,
         stock: empty.stock.length }),
       ...Ratchets.falling('sheet-census', { ...sheet }),
@@ -100,6 +99,7 @@ if (import.meta.main) {
       'kyr-writers.templates': { direction: 'min' as const, value: writers.templates },
       'untimed-specs': { direction: 'min' as const, value: Ratchets.untimed() },
       'small.whole': { direction: 'min' as const, value: SmallLane.whole() },
+      ...Ratchets.falling('sound', await SoundHeld.count()),
       'world-starters': { direction: 'min' as const, value: WorldStarters.list().length },
       'pages-unread': { direction: 'min' as const, value: PagesUnread.list().length },
       'creation.presses': { direction: 'min' as const, value: CreationPresses.total() },

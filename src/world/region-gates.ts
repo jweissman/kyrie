@@ -4,6 +4,7 @@ import { TownReturn } from './town-return';
 import { Foundings } from './founding';
 import { Provinces, type Province } from './provinces';
 import type { Country } from './countries';
+import { ReferenceSettlement } from './reference-settlement';
 import { RegionGeography } from './region-geography';
 import { RegionRoads } from './region-roads';
 import { RegionBorders } from './region-borders';
@@ -25,7 +26,8 @@ export class RegionGates {
     const q = JSON.stringify, id = Provinces.room(p.country);
     const from = RegionBorders.from(region, p.gate.seat, p.gate.road), country = Provinces.country(p.country);
     const seen = country.skyline ? ` Ahead, ${country.skyline}.` : '';
-    const minutes = Math.max(30, p.gate.road.hours * RegionRoads.minutesPerHour), green = `${from.id}_green`;
+    const minutes = Math.max(30, p.gate.road.hours * RegionRoads.minutesPerHour);
+    const gate = ReferenceSettlement.gate(region, from);
     const land = { id: `${id}_land`, name: `the edge of ${p.name}`, type: 'place',
       space: { kind: 'wilderness', parent: 'region' } };
     const into = { id, name: `the way into ${p.name}`, type: 'place', space: { kind: 'room', parent: `${id}_land` } };
@@ -35,9 +37,9 @@ export class RegionGates {
     ModuleSource.field({ field: 'place', value: into as Entity },
       `  Place ${id} ${q(into.name)} is room within ${land.id}.`, this.provenance('Place')),
     // (A road takes its whole watches: none under ten minutes.)
-    ModuleSource.passage({ id: `${id}_road`, name: `the road to ${p.name}`, sides: [green, id], oneWay: false,
+    ModuleSource.passage({ id: `${id}_road`, name: `the road to ${p.name}`, sides: [gate, id], oneWay: false,
       kind: 'road', ticks: Math.max(1, Math.ceil(minutes / 10)) }, `  Passage ${id}_road ${q(`the road to ${p.name}`)}`
-      + ` is road between ${green} and ${id} taking ${RegionRoads.time(minutes)}.`, this.provenance('Passage')),
+      + ` is road between ${gate} and ${id} taking ${RegionRoads.time(minutes)}.`, this.provenance('Passage')),
     ModuleSource.observed({ id: `${id}_scene`, place: id, when: { kind: 'boolean', value: true },
       text: `The road goes on into ${p.name}.${seen}` }, this.provenance('Observe'))];
   }

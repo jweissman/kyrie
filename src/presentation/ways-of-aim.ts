@@ -1,4 +1,5 @@
 import { type Entity, EntityIndex } from 'kyr-lang';
+import { Processes } from '../process';
 import type { AimCase } from './aim-case';
 import { AimAside } from './aim-aside';
 import { AimLeading, type AimLead } from './aim-lead';
@@ -14,6 +15,7 @@ import { type Bar, LedAgain, type Stop } from './led-again';
 import { PlayerRevision } from './player-revision';
 import { Shut } from './shut';
 import { SiteOutsides } from './site-outsides';
+import { SiteRest } from './site-rest';
 import { Stranded } from './stranded';
 import { Undertakings } from './undertakings';
 import { VisitedPlaces } from './visited-places';
@@ -86,8 +88,22 @@ export class WaysOfAim {
   static stopped(campaign: Campaign, place: string): Stop | undefined {
     const led = LedAgain.of(campaign), was = led.stop(place), stop = was?.kept ? undefined : led.stopped(place);
     if (was?.till !== undefined && was.till <= campaign.elapsed) { return undefined; }
+    // A try that failed there twice is what is left to do there, once it is worth another, whatever else has been seen.
+    if (was?.tried) { return stop; }
+    const through = this.through(campaign, place);
+    if (through) { return through; }
     if (stop) { return stop.bar && !stop.bar.works && Shut.opened(campaign, stop.bar) ? undefined : stop; }
-    return was && !was.bar && this.still(campaign, was, place) ? was : this.had(campaign, place);
+    return was && !was.bar && this.still(campaign, was, place) ? this.anew(campaign, was, place)
+      : this.had(campaign, place);
+  }
+  // One for what is beyond the company, said as it is now, much having been done since: the night slept that they were
+  // told at the king's door to take first, s0's thief was told of it for forty pages more (28 December, DR-510). Not
+  // where whom to ask was said in it.
+  private static anew(campaign: Campaign, stop: Stop, place: string): Stop {
+    const said = !stop.held || stop.hands === 'asked' ? undefined
+      : PlayerRevision.of(campaign).reading(`stop said|${campaign.following?.id ?? ''}|${place}`,
+        () => AimAside.kept(campaign, place)?.said);
+    return said ? { ...stop, said } : stop;
   }
   // Where someone the aim's step is with, stood beside before it was followed, waits for something else first
   // (AimLeads.waiting): a stop, as if the page there had said so.
@@ -96,6 +112,18 @@ export class WaysOfAim {
     return place !== at.here && CompanyRecall.of(campaign).been(place)
       && AimLeads.waiting(campaign, AimLeading.of(campaign, at)?.next ?? []).has(place)
       ? { said: AimAside.unfound, held: false } : undefined;
+  }
+  // A room of the site the aim names whole, all of it seen and nothing there to go on to: from outside it too, and for
+  // as long as that is so. "You have been everywhere in the cave" said at its mouth, a monk had been led back in from
+  // the road five times, each for another reason, and at last nowhere (OR-13286).
+  private static through(campaign: Campaign, place: string): Stop | undefined {
+    const def = Undertakings.followed(campaign);
+    const { visited } = VisitedPlaces.account(campaign, campaign.playerActor ?? 'party');
+    const about = def && visited.has(place) ? Processes.of(campaign, def).about : undefined;
+    const said = about && SiteRest.seen({ campaign }, place, about);
+    const lead = said ? AimLeading.of(campaign, AimLeading.stand(campaign, { place: { id: place } })) : undefined;
+    return said && lead?.source === 'here' && !AimLeads.there(campaign, place)
+      ? { said, held: true, through: true } : undefined;
   }
   // Whether a stop met at a place, or further in from it, stands no more: what held the way there, or barred it, can be
   // seen to now. Such a place is not finished with, though nothing has been done since but to sleep: Palelake, left for

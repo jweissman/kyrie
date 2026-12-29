@@ -12,6 +12,7 @@
 // gives its name and the way to it. One with ">> danger" is written only away from the roads and the towns: a danger
 // gives warning first. Add an option to add a meeting; nothing in the engine needs to change. One with a ">> place" line
 // is come on too by exploring the wild beside a first town, at the place it names there (`beside`, at the end).
+:: gathered "What grows here is gathered, not found."
 --- country
   // What has been done at a meeting, once (the pack gone through, the thanks given).
   Relation wildSpent(entity).
@@ -41,17 +42,19 @@
 >> lead
 --- wood boar 2
   // A boar where it roots: its sign first, then its warning, so that there is a moment to go round; past it, the
-  // pack of someone who did not heed it.
-  Observe {m}_rooting at {tract} as sign when able({m}_boar) "The ground under the oaks is rooted up in raw swathes, the earth in them still dark and wet. Whatever did it is not far off.".
+  // pack of someone who did not heed it, for whoever kills it, sees it off, or gives it something better to eat
+  // (bandSort: a calling's own way, and a day's food; OR-13520).
+  Query {m}_let_by() means not able({m}_boar) or quit({m}_boar) or tolerates({m}_boar, party).
+  Observe {m}_rooting at {tract} as sign when able({m}_boar) and not quit({m}_boar) "The ground under the oaks is rooted up in raw swathes, the earth in them still dark and wet. Whatever did it is not far off.".
   Person {m}_boar "a boar" at {tract} {
     Role "an old boar with one tusk broken, rooting for mast". Species boar. Variant wild. Numbers 1. Level 1. Temperament territorial. Lair {tract}.
     Warns "A boar comes out of the holly with its head low, and stands, and blows. It does not mean to go round you.".
   }
-  Initially Set encounterXp({m}_boar) to 20. Initially Assert peril({m}_boar).
+  Initially Set encounterXp({m}_boar) to 20. Initially Assert peril({m}_boar). Initially Assert bandSort({m}_boar, sort_beast).
   Observe {m}_pack_seen at {tract} when not wildSpent({m}_pack) "Trampled into the bracken by the rooting lies a pack, its strap broken, as if dropped by someone running.".
   Entity {m}_pack: fact "A pack trampled into the bracken.".
   Action {m}_pack_open "Go through the pack trampled into the bracken" at {tract} {
-    Requires not able({m}_boar) and not wildSpent({m}_pack).
+    Requires {m}_let_by() and not wildSpent({m}_pack).
     Time 1.
     On success { Assert wildSpent({m}_pack). Increase quantity(actor, gold) by 7. Give herbs to actor. }
     Result "In the pack: a heel of bread gone green, a twist of dried herbs, and a purse with seven coin in it.".
@@ -64,7 +67,7 @@
     State growing "Woundwort grows thick in a wet hollow under the trees, purple-flowered and rank-smelling: the herb the hedge-doctors bind on cuts.".
   }
   Initially Assert grows({m}_stand).
-  Discovery {m}_stand_hid "What grows here is gathered, not found.".
+  Discovery {m}_stand_hid {!gathered}.
   Item {m}_stand_1 "a bunch of woundwort" is herbs in {m}_stand hidden until {m}_stand_hid.
   Item {m}_stand_2 "a bunch of woundwort" is herbs in {m}_stand hidden until {m}_stand_hid.
   Initially Assert crop({m}_stand_1, {m}_stand). Initially Assert crop({m}_stand_2, {m}_stand).
@@ -86,7 +89,7 @@
     State growing "Betony grows thick at the foot of the bees' oak, purple-spiked: the honey-hunter's cure for stings.".
   }
   Initially Assert grows({m}_stand).
-  Discovery {m}_stand_hid "What grows here is gathered, not found.".
+  Discovery {m}_stand_hid {!gathered}.
   Item {m}_stand_1 "a twist of betony" is betony in {m}_stand hidden until {m}_stand_hid.
   Item {m}_stand_2 "a twist of betony" is betony in {m}_stand hidden until {m}_stand_hid.
   Initially Assert crop({m}_stand_1, {m}_stand). Initially Assert crop({m}_stand_2, {m}_stand).
@@ -122,17 +125,19 @@
 >> lead
 --- fell wolf 2
 >> place: the boulder field
-  // A wolf over a kill: the kill seen first, then the wolf, which warns before it fights for it.
-  Observe {m}_kill at {tract} as sign when able({m}_wolf) "A ewe lies torn open among the stones, not long dead, and the tracks round her are a dog's, but bigger than any dog's.".
+  // A wolf over a kill: the kill seen first, then the wolf, which warns before it fights for it. Killed, seen off or
+  // fed, it leaves the ewe to be looked at.
+  Query {m}_let_by() means not able({m}_wolf) or quit({m}_wolf) or tolerates({m}_wolf, party).
+  Observe {m}_kill at {tract} as sign when able({m}_wolf) and not quit({m}_wolf) "A ewe lies torn open among the stones, not long dead, and the tracks round her are a dog's, but bigger than any dog's.".
   Person {m}_wolf "a grey wolf" at {tract} {
     Role "a lean grey wolf, alone and hungry, over its kill". Species wolf. Numbers 1. Level 1. Temperament territorial. Lair {tract}.
     Warns "A grey wolf gets up from behind the stones with blood to the eyes, and does not run. Its lip goes back from its teeth.".
   }
-  Initially Set encounterXp({m}_wolf) to 20. Initially Assert peril({m}_wolf).
-  Observe {m}_mark at {tract} when not able({m}_wolf) and not wildSpent({m}_mark) "The dead ewe has a shepherd's mark on her fleece, red ruddle on the shoulder: the shepherd on the fell will want to know.".
+  Initially Set encounterXp({m}_wolf) to 20. Initially Assert peril({m}_wolf). Initially Assert bandSort({m}_wolf, sort_beast).
+  Observe {m}_mark at {tract} when {m}_let_by() and not wildSpent({m}_mark) "The dead ewe has a shepherd's mark on her fleece, red ruddle on the shoulder: the shepherd on the fell will want to know.".
   Entity {m}_mark: fact "A wolf killed a marked ewe on the fell.".
   Action {m}_fleece "Cut the ruddled fleece off the dead ewe, to show whose she was" at {tract} {
-    Requires not able({m}_wolf) and not wildSpent({m}_mark).
+    Requires {m}_let_by() and not wildSpent({m}_mark).
     Time 1.
     On success { Assert wildSpent({m}_mark). Increase quantity(actor, gold) by 4. }
     Result "You cut the marked fleece away. Rolled in it, where it had been tied to her neck against the wolf, are four coin: some shepherd's charm that did not work.".
@@ -145,7 +150,7 @@
     State growing "Among the ling a patch of yarrow grows, white flat heads and feathery leaves: the soldier's herb, for a wound.".
   }
   Initially Assert grows({m}_stand).
-  Discovery {m}_stand_hid "What grows here is gathered, not found.".
+  Discovery {m}_stand_hid {!gathered}.
   Item {m}_stand_1 "a handful of yarrow" is herbs in {m}_stand hidden until {m}_stand_hid.
   Item {m}_stand_2 "a handful of yarrow" is herbs in {m}_stand hidden until {m}_stand_hid.
   Initially Assert crop({m}_stand_1, {m}_stand). Initially Assert crop({m}_stand_2, {m}_stand).
@@ -238,7 +243,7 @@
     State growing "Along a wet ditch meadowsweet stands in a creamy froth, and the smell of it is like honey and almonds.".
   }
   Initially Assert grows({m}_stand).
-  Discovery {m}_stand_hid "What grows here is gathered, not found.".
+  Discovery {m}_stand_hid {!gathered}.
   Item {m}_stand_1 "a sheaf of meadowsweet" is herbs in {m}_stand hidden until {m}_stand_hid.
   Item {m}_stand_2 "a sheaf of meadowsweet" is herbs in {m}_stand hidden until {m}_stand_hid.
   Initially Assert crop({m}_stand_1, {m}_stand). Initially Assert crop({m}_stand_2, {m}_stand).
@@ -306,7 +311,6 @@
 >> seen: a row of fallen stones
 >> toward: north
 --- beside open
-  Initially Assert exploredFrom({t}_green, {t}_wood_edge, {t}_wood).
   Initially Assert exploredFrom({t}_wood_edge, {t}_wood_edge, {t}_wood).
   Initially Assert exploredFrom({t}_wood_ride, {t}_wood_ride, {t}_wood).
   Initially Assert exploredFrom({t}_wood_burners, {t}_wood_burners, {t}_wood).

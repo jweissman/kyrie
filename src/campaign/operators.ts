@@ -1,11 +1,11 @@
 import { BindingPlan, type JoinStep } from './binding-plan';
 import { ActionSchemas } from './action-schemas';
 import { Config } from '../ports/config';
-import { ActFinds, ComputedRelations, type Call, type Module, type Operator, type Predicate, type World, Candidates,
-  EntityIndex, QueryIndex, QueryProposals, WorldMemo } from 'kyr-lang';
+import { LineIndex, ActFinds, ComputedRelations, type Call, type Module, type Operator, type Predicate, type World,
+  Candidates, EntityIndex, QueryIndex, QueryProposals, WorldMemo } from 'kyr-lang';
 import type { CampaignActor } from './definition';
 import { PresenceGate } from './presence-gate';
-import { KeptGroundings } from './kept-groundings';
+import { KeptGroundings, type Asking } from './kept-groundings';
 import { SchemaAsks } from './schema-asks';
 import { HostTransitions } from './host-transitions';
 import { SchemaFamilies } from './schema-families';
@@ -75,8 +75,8 @@ export class Operators {
   applicable(world: World, actor?: string, only?: ReadonlySet<string>): Operator[] {
     if (!only) { return this.legal(world, actor, this.performed(actor)); }
     // One shut for the actor is passed over, as legal passes it: it grounds to nothing, and is asked nothing.
-    const closed = actor === undefined ? undefined : this.closed(world, actor);
-    return this.performed(actor, only).filter(s => !closed?.(s))
+    const { bars } = this.gates(world, actor);
+    return this.performed(actor, only).filter(s => bars?.(s) === undefined)
       .flatMap(s => this.groundings.of(world, s, actor, this.schemaOps.bind(this, world, s, actor)));
   }
   // Of the world played in, those of these schemas alone that applicable(world, actor) would give, in its order: asked
@@ -98,7 +98,8 @@ export class Operators {
       this.performing.set(key, all);
       if (this.performing.size > 16) { this.performing.delete(this.performing.keys().next().value!); }
     }
-    return only ? all.filter(s => only.has(s.id)) : all;
+    // Those few looked up by their ids: four readers a page ask for a few dozen, and each had gone through them all.
+    return only ? LineIndex.of(all).picked(only) : all;
   }
   private readonly performing = new Map<string, Operator[]>();
   private performs(actor: string | undefined): Operator[] {
@@ -161,26 +162,27 @@ export class Operators {
   private legal(world: World, actor: string | undefined, schemas: readonly Operator[], only?: ReadonlySet<string>):
     Operator[] {
     const ground = this.grounding.bind(this, world, actor);
-    if (actor === undefined) { return this.groundings.all(world, actor, schemas, { ground, ...only ? { only } : {} }); }
-    return this.groundings.all(world, actor, schemas, { ground, closed: this.closed(world, actor),
-      ...only ? { only } : {} });
+    return this.groundings.all(world, actor, schemas, { ground, ...this.gates(world, actor), ...only ? { only } : {} });
   }
-  // Which schemas are shut for the actor where it stands (see shut), who is with it found once for them all.
-  private closed(world: World, actor: string): (schema: Operator) => boolean {
-    const here = world.declares('at') ? world.one('at', actor) : undefined;
-    return this.shut.bind(this, world, actor, { present: PresenceGate.with(world, actor), here });
+  // What shuts each schema for the actor where it stands (see barred), and all that could open one there: who is with
+  // it, found once for them all, and the place. Nothing shuts one of no actor's.
+  private gates(world: World, actor: string | undefined): Pick<Asking, 'bars' | 'beside'> {
+    if (actor === undefined) { return {}; }
+    const here = world.declares('at') ? world.one('at', actor) : undefined, present = PresenceGate.with(world, actor);
+    return { bars: this.barred.bind(this, world, actor, { present, here }),
+      beside: here === undefined ? present : new Set([...present, here]) };
   }
   // What one schema grounds to (kept from world to world: see KeptGroundings).
   private readonly groundings: KeptGroundings;
   private grounding(world: World, actor: string | undefined, schema: Operator): Operator[] {
     return this.schemaOps(world, schema, actor);
   }
-  // Whether a schema is shut for the actor by who it needs (see PresenceGate.with), checked as schemaOps checks it.
-  private shut(world: World, actor: string, by: { present: ReadonlySet<string>; here?: string }, schema: Operator):
-    boolean {
-    if (!schema.parameters?.length || !PresenceGate.shut(schema, by.present, by.here)) { return false; }
-    if (Operators.checking) { this.unneeded(world, schema, actor); }
-    return true;
+  // What shuts a schema for the actor (PresenceGate.bars), checked as schemaOps checks it.
+  private barred(world: World, actor: string, by: { present: ReadonlySet<string>; here?: string }, schema: Operator):
+    string | undefined {
+    const bar = schema.parameters?.length ? PresenceGate.bars(schema, by.present, by.here) : undefined;
+    if (bar !== undefined && Operators.checking) { this.unneeded(world, schema, actor); }
+    return bar;
   }
   private schemaOps(world: World, schema: Operator, actor?: string): Operator[] {
     // A candidate's precondition is the schema's under its binding (World.test binds a schema's parameters as an

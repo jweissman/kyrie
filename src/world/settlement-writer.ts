@@ -17,6 +17,7 @@ import { RegionNews } from './region-news';
 import { TownMatters } from './town-matters';
 import { TownMerchant } from './town-merchant';
 import { ReferenceSettlement } from './reference-settlement';
+import { Village } from './village';
 import type { Region, Settlement } from './region-writer';
 import forms from '../../data/catalog/forms.json';
 import { KyrTemplates } from './kyr-template';
@@ -33,6 +34,9 @@ interface MerchantType {
 interface Tables {
   merchantType: { groups: Record<string, MerchantType> };
 }
+
+// Someone a settlement is known by: who, what they are there, whose settlement, and where they stand.
+export interface Known { id: string; role: (typeof SettlementWriter.known)[number]; of: Settlement; at: string }
 
 // A settlement as Kyr, as its founding made it: its heart (a green, a ford, a pit-head, a gate-yard), and about it only
 // what the place has: an inn where travellers are why it exists, an alehouse in someone's front room, a guest-hall or
@@ -72,11 +76,27 @@ export class SettlementWriter {
     return { taproom: f.keeping !== 'none', shrine: Foundings.holyPlace(region, s) === `${s.id}_shrine`,
       shop: f.selling === 'shop' };
   }
+  // Those of a settlement whom its country speaks of by what they are, and where one so known is from (OR-13330): asked
+  // of the settlements that write them, never read off how an id is spelled.
+  static readonly known = ['innkeeper', 'priest', 'merchant', 'traveller'] as const;
+  static who(region: Region, id: string | undefined): Known | undefined {
+    return region.settlements.flatMap(s => this.known.map(role => this.person(region, s, role))).find(k => k.id === id);
+  }
+  static person(region: Region, s: Settlement, role: Known['role']): Known {
+    return { id: `${s.id}_${role}`, role, of: s, at: this.standing(region, s, role) };
+  }
   // Where the one who keeps travellers, the god or the goods stands: in their own room, or on the heart.
-  static standing(region: Region, s: Settlement, role: 'innkeeper' | 'priest' | 'merchant' | 'traveller'): string {
+  static standing(region: Region, s: Settlement, role: Known['role']): string {
     const has = this.rooms(region, s);
     const room = { innkeeper: 'taproom', traveller: 'taproom', priest: 'shrine', merchant: 'shop' }[role] as keyof typeof has;
     return has[room] ? `${s.id}_${room}` : `${s.id}_green`;
+  }
+  // What whoever hears the company's news there lives by: they lodge travellers at an inn, or heal and lodge them in a
+  // house of their own (the first settlement's keeper, ReferenceSettlement.dealer), or buy and sell, or take in whoever
+  // comes where there is no inn.
+  static livesBy(region: Region, s: Settlement, role: 'innkeeper' | 'merchant'): 'lodges' | 'heals' | 'buys' | 'hosts' {
+    return role === 'merchant' ? 'buys' : ReferenceSettlement.is(region, s) ? 'heals'
+      : this.rooms(region, s).taproom ? 'lodges' : 'hosts';
   }
   static lines(s: Settlement, i: number, region: Region): string[] {
     // The reference game's settlement: three working places, and nothing besides (see ReferenceSettlement).
@@ -172,7 +192,9 @@ export class SettlementWriter {
         this.of(s, 'innkeeper', region), ...work, ['Peaceable'], ...this.pronoun(s, 'innkeeper', f),
         ['Sells', 'rations', stock.price, none ? Math.min(2, stock.stock) : stock.stock],
         ['Sells', 'torch', 1, none ? 1 : 3], ['Sells', 'candle', 1, none ? 2 : 4],
-        ...s.size === 'hamlet' ? Outfitters.hamlet.map(([what, fee, n]) => ['Sells', what, fee, n] as PersonPart) : []] });
+        ...s.size === 'hamlet' ? Outfitters.hamlet.map(([what, fee, n]) => ['Sells', what, fee, n] as PersonPart) : [],
+        // And in the town near the village a life begins in, the wonders that come up out of the old places.
+        ...Village.town(region) === s ? ReferenceSettlement.sells(ReferenceSettlement.chest) : []] });
   }
   // A townsperson made as a value, by the settlement writer (OR-8067).
   private static readonly made = { generator: 'settlement-writer', construct: 'Person' };
@@ -211,10 +233,11 @@ export class SettlementWriter {
   // (each fact its value, on its one line: ModuleSource.sharing, OR-8067). As Kyr, the one line of the writer's it was;
   // as values, the person's line and the facts', counted with the newline between them (pad), so that a country's
   // files part where they did.
-  static purse(person: string[], p: { who: string; coin: number; deals: readonly Change[]; generator: string }):
+  static purse(person: string[], p: { who: string; coin: number; deals: readonly Change[]; generator: string;
+    treasure?: false }):
     string[] {
     const provenance = { generator: p.generator, construct: 'Initially' };
-    const facts = ModuleSource.sharing([ModuleSource.change('assert', 'buysValuables', p.who),
+    const facts = ModuleSource.sharing([...p.treasure === false ? [] : [ModuleSource.change('assert', 'buysValuables', p.who)],
       ModuleSource.set('purse', [p.who], p.coin), ModuleSource.set('quantity', [p.who, 'gold'], p.coin), ...p.deals]
       .map(initial => ({ initial, provenance })), true);
     return ModuleSource.asText ? [...person.slice(0, -1), `${person.at(-1)!}\n${facts}`] : [...person, facts];
@@ -245,7 +268,8 @@ export class SettlementWriter {
   // letter was for "the priest of Lugh", and Vance, the priestess of Lugh, read it).
   static called(region: Region, s: Settlement): string {
     const i = region.settlements.indexOf(s), f = Foundings.of(region, i), h = Foundings.table.holy[f.holy];
-    return this.titled(Foundings.fill(h.role, { ...this.words(s), cult: RegionFaith.cults(region)[i]!.name }),
+    const role = ReferenceSettlement.is(region, s) ? 'priest of the church of {cult}' : h.role;
+    return this.titled(Foundings.fill(role, { ...this.words(s), cult: RegionFaith.cults(region)[i]!.name }),
       this.said(s, 'priest', f));
   }
   // A townsperson's people, as a Person says it.

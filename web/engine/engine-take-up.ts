@@ -1,9 +1,11 @@
 import type { Module } from 'kyr-lang';
 import type { Expander, PlaySession } from '../../src/session/play-session';
 import { CommandCarrier } from '../../src/session/command-carrier';
+import { CommandCoordinator } from '../../src/session/command-coordinator';
 import type { Frontier } from '../../src/world/frontier';
 import type { Campaign } from '../../src/campaign/campaign';
 import { OwedChecks } from '../../src/campaign/owed-checks';
+import { FallAwaited } from '../../src/campaign/fall-awaited';
 import { PlayCensus } from '../../src/presentation/play-census';
 import type { Request } from '../../src/creation/protocol';
 import type { Screen } from '../../src/presentation/screen-types';
@@ -21,6 +23,7 @@ import { PresentationResources } from '../../src/ports/presentation-resources';
 import { HexBoundary } from '../../src/hex-boundary';
 import { JoinOrder } from '../../src/campaign/join-order';
 import { WorldKeying } from './world-keying';
+import { Scenarios } from '../scenarios';
 
 // What the world held back that the company has come within reach of, taken up between frames (OR-6680), while the
 // player reads: once the game is kept after a frame, and the player has been reading for a moment (grace: a hand
@@ -28,6 +31,9 @@ import { WorldKeying } from './world-keying';
 // take-up:<ids>) is taken, charged to the last command's receipt as the country beyond prepared is, and the game kept
 // again (again). A command pressed meanwhile gives it up at its next module, the world put back (yieldTo), and takes up
 // what it comes near itself, as before.
+// None of it is begun before the authored texts are in (AuthoredTexts.held), nor asks for them: a press made meanwhile
+// would wait for their fetch. A press that needs them asks itself; once they are in, all of it is begun as after a
+// frame (engine-worker.ts, OR-13481).
 export class EngineTakeUp {
   private taking?: Promise<boolean>; private yielding = false;
   // The command pressed meanwhile, where the page said it; and whether what waited through the first frame was given
@@ -50,7 +56,7 @@ export class EngineTakeUp {
       // After anything being taken up now. Dropped for it, nothing had armed this again, and the stories come near were
       // left for the next press to make (OR-12321).
       void this.settled().then(() => this.ready(session, asked))
-        .then(ready => ready && !this.taking && this.run(session))
+        .then(ready => ready && Scenarios.texts.held && !this.taking && this.run(session))
         .then(took => took ? this.again() : this.checked(session, asked));
     }, EngineTakeUp.grace);
   }
@@ -103,11 +109,20 @@ export class EngineTakeUp {
     for (const { destination: { id }, visited, blocked } of screen.exits) {
       const row = `exit:${id}`, whole = rows.has(row);
       if (visited || blocked || stood.has(row) || (!whole && stood.has(id))) { continue; }
-      stood.add(whole ? row : id);
       yield;
       const there = new Supposed(session.campaign, id);
+      yield* there.opening();
       if (whole) { yield* EngineTakeUp.supposed(there); } else { there.offered(); }
+      stood.add(whole ? row : id);
     }
+  }
+  // The first of them the page has a row for, read as soon as the frame has gone (EngineNear): whoever presses on at
+  // once presses that, and the rest of what is read ahead waits until the player has been reading a while (grace).
+  *near(session: PlaySession, screen: Screen): Generator<void> {
+    const stood = this.stoodAt(session), rows = session.told?.question.place?.rows.map(r => r.id) ?? [];
+    const first = rows.flatMap(row => screen.exits.filter(e => `exit:${e.destination.id}` === row))
+      .find(e => !e.visited && !e.blocked && !stood.has(`exit:${e.destination.id}`));
+    if (first) { yield* EngineTakeUp.beside(session, { ...screen, exits: [first] }, stood); }
   }
   // The page of a place the company does not stand at, but for its dangers, which are reckoned a fight at a time
   // (DangerAhead): a page that waits on one is read as far as that, and the rest left to the step.
@@ -115,7 +130,11 @@ export class EngineTakeUp {
     const steps = EngineTakeUp.page(c);
     while (FightBudget.unreckoned(() => !steps.next().done)) { yield; }
   }
+  // The bands whose fall something waits on, first: what the first fight reckoned reads of the module whole, and every
+  // module joined to it after carries (FallAwaited, OR-127). Read as the start was made, it had stood between Play and
+  // the first press answered, which reads none of it (OR-13225).
   private static *standing(session: PlaySession): Generator<void> {
+    yield void FallAwaited.of(session.campaign.module, '');
     yield AttentionReads.ready(session.campaign);
     yield* EngineTakeUp.cast(session);
   }
@@ -143,10 +162,22 @@ export class EngineTakeUp {
   // made meanwhile had waited behind the whole of it (OR-7614: taproom returns 650 ms queued).
   private async readAhead(session: PlaySession): Promise<void> {
     if (this.yielding) { return; }
-    const c = session.campaign, steps = EngineTakeUp.reading(session, this.stoodAt(session));
+    const c = session.campaign, steps = this.led(session);
     try {
       while (!this.yielding && session.campaign === c && !steps.next().done) { await this.heard(); }
     } catch { /* the next frame says it */ }
+  }
+  // And last, the step that the page leads with, tried (CommandCoordinator.tried) once in the worker's life: in one
+  // piece, and so after all that a press need not wait behind.
+  private tried = false;
+  private *led(session: PlaySession): Generator<void> {
+    yield* EngineTakeUp.reading(session, this.stoodAt(session));
+    if (this.tried) { return; }
+    this.tried = true;
+    yield;
+    const row = session.told?.question.place?.rows.find(r => r.id.startsWith('exit:'));
+    const act = row?.command && CommandCoordinator.given(session.campaign, row.command)?.act;
+    if (act) { CommandCoordinator.tried(session.campaign, act); }
   }
   static *reading(session: PlaySession, stood = new Set<string>()): Generator<void> {
     const c = session.campaign;
@@ -187,7 +218,7 @@ export class EngineTakeUp {
   // A world with no frontier of its own (a campaign named: a1) takes up what it held through the first frame at once
   // after it all the same, never 400 ms on (at), where the first press had come first and paid for it (OR-8825).
   prepare(frontier: Frontier | undefined, session: PlaySession | undefined, toward: (string | undefined)[]): void {
-    if (!session || this.preparing) { return; }
+    if (!session || this.preparing || !Scenarios.texts.held) { return; }
     if (!frontier) { if (session.holding()) { void this.soon(session); } return; }
     // What the world held through the first frame taken up first (soon): the country beyond is drawn from the world
     // as it will stand (its names, its paintings, what it holds back), not as it stood at the start.
@@ -277,7 +308,7 @@ export class EngineTakeUp {
   // What the world held through the first frame, taken up now where nothing holds it off (EngineHost.saving); and
   // whatever is being taken up already, waited for.
   first(session: PlaySession | undefined): Promise<unknown> {
-    return !this.still && session?.holding() ? this.soon(session) : this.settled();
+    return !this.still && Scenarios.texts.held && session?.holding() ? this.soon(session) : this.settled();
   }
   // Settled: whatever is being taken up, taken up.
   settled(): Promise<unknown> { return this.taking ?? Promise.resolve(); }

@@ -6,24 +6,26 @@ import { AimCare } from './aim-care';
 import type { AimCase } from './aim-case';
 import { AimFriend } from './aim-friend';
 import { AimGrown } from './aim-grown';
-import { AimHurt } from './aim-hurt';
 import { AimInstead } from './aim-instead';
+import { AimKindle } from './aim-kindle';
 import { AimMeanwhile } from './aim-meanwhile';
 import { AimRecourses } from './aim-recourses';
 import { AimShutNow } from './aim-shut-now';
 import { AimStandoff } from './aim-standoff';
 import { AimStride } from './aim-stride';
 import { AimWaits } from './aim-waits';
+import { Guarded } from './guarded';
+import { Homeward } from './homeward';
 import { Laden } from './laden';
 import { CompanyLodging } from './company-lodging';
 import { CompanySenses } from './company-senses';
 import type { Promoted } from './glance-types';
 import { HandsSought } from './hands-sought';
 import { LightSought } from './light-sought';
+import { Outing } from './outing';
 import { Outmatched } from './outmatched';
 import { Promotion, type Candidate } from './promotion';
 import { SiteOutsides } from './site-outsides';
-import { WayPast } from './way-past';
 import type { Recourse } from '../process';
 
 // What the company needs before its aim's way on, each a rule of the aim's order (AimOrder).
@@ -32,6 +34,8 @@ export class AimNeeds {
   static threat(c: AimCase): Answer | undefined {
     const at = AimStandoff.of(c.screen, { acts: c.acts, cands: c.open, grave: AimAnswer.grave,
       acting: c.bearing, past: c.round.bind(c),
+      // A way that will clear of itself is waited for somewhere else, as is said with it (threatened).
+      ...c.lead.clears ? {} : { beyond: Guarded.hostile.bind(Guarded, c.campaign, c.here) },
       held: c.stand.stand.ways.some(w => !!w.guarded && w.to === c.lead.next[0]) });
     return this.interim(c, at && !at.step ? { said: AimShutNow.threatened(c, at.said) } : at);
   }
@@ -48,22 +52,31 @@ export class AimNeeds {
   static weary(c: AimCase): Answer | undefined { return AimWaits.rested(c.campaign, c.screen, c.at); }
   // Hungry in a town, what feeds it there before the aim's way on (OR-12486).
   static hungry(c: AimCase): Answer | undefined { return AimWaits.fed(c.campaign, c.screen, c.at); }
-  // Hurt, a rest or a bed before what is not yet seen (AimHurt); chosen: read again once the lead has chosen its step.
-  static hurt(c: AimCase, acts = c.acts, chosen?: true): Answer | undefined {
-    return AimHurt.rested(c.campaign.playerActor, c.screen,
-      { acts, cands: c.cands, world: c.stand, sited: this.sited.bind(this, c), ...chosen ? { chosen } : {} },
-      () => c.tended);
+  // Hurt, what mends them before what the lead has chosen (Outing).
+  static hurt(c: AimCase, acts: Promoted[]): Answer | undefined {
+    return Outing.first(c.at.turn, c.screen, { acts, cands: c.cands, sited: this.sited.bind(this, c) });
   }
-  // Whether the aim followed goes on to somewhere in a site.
-  private static sited(c: AimCase): boolean {
-    const to = AimAside.whither(c.campaign);
-    return !!to && !!SiteOutsides.siteOf(EntityIndex.of(c.campaign.module.entities).byId, to);
+  // The site of the place the aim followed goes on to; none known, undefined; one in no site, null.
+  private static site(c: AimCase, to = AimAside.whither(c.campaign)): string | null | undefined {
+    return to && (SiteOutsides.siteOf(EntityIndex.of(c.campaign.module.entities).byId, to) ?? null);
+  }
+  private static sited(c: AimCase): boolean { return !!this.site(c); }
+  // In the dark within a site, or with the aim's next step under the ground, the light to hand (AimKindle): never where
+  // the aim goes on out of it, back up a shaft's rungs into the daylight (OR-10862), which wants no light; nor under a
+  // town where the aim wants hands and somebody is here to ask, who is talked to in the dark as by a light
+  // (test/features/world/gold-to-help).
+  static kindle(c: AimCase): Answer | undefined {
+    const to = this.site(c), here = this.site(c, c.here), inside = !!here && (to === undefined || to === here);
+    return inside || (AimKindle.below(c) && !(c.stand.help && this.helper(c))) ? AimKindle.first(c) : undefined;
   }
   // A level earned, the night that takes it before the company sets out (AimGrown); never one that would take it past
   // the hour its aim waits for.
   static grown(c: AimCase): Answer | undefined {
-    return AimWaits.tonight(c.campaign) ? undefined : AimGrown.rested(CompanyLodging.earned(c.campaign), c.screen,
+    // Asked last: what the aim waits for is read days ahead, and had been for every page of a company with no level to
+    // take (the first page of a life in debt stood twelve seconds on it, OR-13420).
+    const night = AimGrown.rested(CompanyLodging.earned(c.campaign), c.screen,
       () => CompanyLodging.setting(c.campaign, c.here, c.lead.next), c.at);
+    return night && !AimWaits.tonight(c.campaign) ? night : undefined;
   }
   // An aim set aside while it waited, and waiting no longer, taken up again first (AimAgain).
   static again(c: AimCase): Answer | undefined { return AimAgain.led(c); }
@@ -73,7 +86,8 @@ export class AimNeeds {
   // stair drawn plain, and its successor was nowhere; OR-7350).
   static help(c: AimCase): Answer | undefined {
     const help = c.stand.help;
-    if (!help || this.ready(c, help)) { return undefined; }
+    if (!help) { return HandsSought.more(c); }
+    if (this.ready(c, help)) { return undefined; }
     const said = Outmatched.need(c.campaign, help), step = this.helper(c);
     if (step) { return AimAnswer.first(step, AimAnswer.plain(c.acts, step.choice), said); }
     // With no help here, never the aim's ways on toward the fight beyond the company, even plain: what leads for its
@@ -81,7 +95,7 @@ export class AimNeeds {
     // the foot of the stair, the bone hounds beyond it, and straight back up, by its two ways, round (OR-10310's
     // reckoning, the hounds deadly).
     const told = { ...AimInstead.said(c, said), stop: { said, held: true, hands: 'asked' as const },
-      ...AimFriend.out(c.acts, AimInstead.nearer(c.acts), () => WayPast.townward(c.campaign, c.at)) };
+      ...AimFriend.out(c.acts, AimInstead.nearer(c.acts), () => Homeward.led(c.campaign, c.at)) };
     // And the way to them is the step, gold, wherever one is known, before any other aim (OR-11544): told in the bone
     // hall to ask Dharash, at Fargrim's house, s22's warrior was led to take up another's fall, and never asked him.
     const way = AimMeanwhile.to(c, help.hand);
@@ -144,6 +158,11 @@ export class AimNeeds {
   static waits(c: AimCase): Answer | undefined {
     const told = AimWaits.led(c.campaign, c.at);
     return told?.continuance.kind === 'frontier' && AimWaits.hence(c.campaign) ? AimMeanwhile.until(c, told) : told;
+  }
+  // More carried than can be, the way home to whoever would buy it (Laden.home), before anything of the aim's.
+  static full(c: AimCase): Answer | undefined {
+    const { turn } = c.at;
+    return turn?.why === 'full' && turn.act ? AimAnswer.before(c.acts, turn.act, turn.said) : undefined;
   }
   // Short of coin, the way to whoever would buy what the company carries (Laden).
   static laden(c: AimCase): Answer | undefined { return Laden.step(c); }

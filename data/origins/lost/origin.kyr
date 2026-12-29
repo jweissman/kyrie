@@ -12,13 +12,13 @@ Module origin "Gone under" {
   Initially Assert at(sisters_letter, approach). Initially Assert learnedFrom(party, sisters_letter, named).
   // Told as had, it is had: in the pack from the first, and read there (DR-045; "You have her last letter" had been said
   // over a pack with no letter in it: OR-11563). What it says serves the search: the pin to look for, and when.
-  Entity her_words: fact "Your sister writes: 'They swear there is silver down there. I go into {work} tomorrow, with the two of them. Mother's pin is on my cloak. Look for me at summer's end.'".
+  Entity her_words: fact "Your sister {sister} writes: 'They swear there is silver down there. I go into {work} tomorrow, with the two of them. Mother's pin is on my cloak. Look for me at summer's end.'".
   Kind her_letter_kind "a letter from your sister" is document teaching her_words worth 0 weighing 0 described "One sheet, folded small, in your sister's round hand.".
   Item her_letter is her_letter_kind at approach. Initially Assert handed(her_letter, party).
   // What it has come to do, said as "You mean to…" where someone asks (undertakes: OR-11560), until it is done.
-  Entity meant: fact "find your sister, who went into {work} and did not come out". Initially Assert undertakes(party, meant).
+  Entity meant: fact "find your sister {sister}, who went into {work} and did not come out". Initially Assert undertakes(party, meant).
   Observe arrival at approach as fixture when true "{scene}".
-  Observe letter at approach as feature when watch(clock) < 1 "Your sister went into {work}, in {where}, with two men who swore there was silver in it. They came back at summer's end without her, and will not say why. You have her last letter, and you have come to look for her.".
+  Observe letter at approach as feature when watch(clock) < 1 "Your sister went into {work}, in {where}, this midsummer, with two men who swore there was silver in it. They came back without her, and will not say why. You have her last letter, and you have come to look for her.".
   // Someone at home to ask of her, and where to look (Origins.lost): followed, the hook had gone quiet with no one to
   // ask (round 6, the register's US-01).
   Entity keeper: group "Whoever keeps the inn".
@@ -39,13 +39,13 @@ Module origin "Gone under" {
   Initially Assert keepsake(pin).
   // (Found for good, whatever becomes of the pin after.)
   Relation signFound(group).
-  Objective gone when reasonKnown(party) and not carries(party, pin) and not signFound(party) toward delving "Look for your sister in {delving}, out in {where}. She went in with two men, and did not come out with them.".
+  Objective gone when reasonKnown(party) until carries(party, pin) or signFound(party) toward delving "Look for your sister {sister} in {delving}, in {where}. She went in with two men, and did not come out with them.".
   // Found, it is said and seen through, as the dead man's map's cross is: the pin taken up had ended the origin with
   // nothing said. The aim asks for a sign of her, which the pin is, not for what became of her, which it does not tell
   // (the second blind playtest, BL-11: seen through "without saying what became of her"). Where the country says how she
   // came through (then), her story is seen through there, by word of her, and what the pin was worth is the pin's own
   // still (OR-12835).
-  Rule pin_taken when carries(party, pin) once says "On the back you read her mark and the day she left: midsummer." { Assert signFound(party). }
+  Rule pin_taken when carries(party, pin) once says "On the back you read '{sister}', and the day she left: midsummer." { Assert signFound(party). }
   Rule search_done when {ended} once { Retract undertakes(party, meant). }
 {then}  Milestone m_pin "found your sister's cloak-pin" worth {pinworth} when carries(party, pin).
   Goal {ended}.

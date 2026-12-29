@@ -37,6 +37,9 @@
 {"act":"travel:region__s4"}
 {"act":"camp(region__t174)"}
 {"act":"travel:region__s4"}
+{"act":"region__wr173r/0:Attack"}
+{"act":"fight:through"}
+{"act":"travel:region__s4"}
 {"act":"wait_for_dark"}
 {"act":"wait_hour"}
 {"act":"wait_hour"}

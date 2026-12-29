@@ -6,38 +6,46 @@
 --- edge
   Place {id}_land {!country} is wilderness within region.
   Place {id} {!called} is room within {id}_land.
-  Passage {id}_road {!road} is road between {from}_green and {id} taking {!time}.
+  Passage {id}_road {!road} is road between {from} and {id} taking {!time}.
   Observe {id}_scene at {id} when true {!seen}.
 // What the folk say of an authored country beyond (src/world/region-borders.ts: rumour), and of a province at its way
-// in (RegionGates): `heard` what is known of it {id}, once told, putting the road's end {room} on the company's map;
-// `way` each way it may go there {id}_{way}, a fact for the country to mark ({!fact} its words). `told` whoever keeps
-// travellers in a town {sid} telling it, asked in {!title}, saying {!says}; not passed on as news once the country
+// in (RegionGates): `heard` what is known of it {id}, once told, putting the road's end {room} on the company's map, and
+// an aim once it is chosen of what was asked after, {!go} (seeks, DR-541);
+// `way` each way it may go there {id}_{way}, a fact for the country to mark ({!fact} its words). `told` whoever {who} has
+// the road's news in a town {sid} telling it, asked in {!title}, saying {!says}; not passed on as news once the country
 // marks it old ({fresh}: what the country says when it is seen through).
 --- heard
   Discovery {id} {!heard}.
   Initially Assert leadsTo({id}, {room}).
+  Objective {id}_go when seeks(party, {id}) until been(party, {room}) toward {room} {!go}.
 --- way
   Entity {id}_{way}: fact {!fact}.
 --- told unless fresh
-  Topic {id}_told_{sid} with {sid}_innkeeper {!title} when not knows(actor, {id}) {
+  Topic {id}_told_{sid} with {who} {!title} when not knows(actor, {id}) {
     Says {!says}.
     On discuss { Assert knows(actor, {id}). }
   }
 --- told if fresh
-  Topic {id}_told_{sid} with {sid}_innkeeper {!title} when not knows(actor, {id}) and not stale({id}) {
+  Topic {id}_told_{sid} with {who} {!title} when not knows(actor, {id}) and not stale({id}) {
     Says {!says}.
     On discuss { Assert knows(actor, {id}). }
   }
 // `back` the company back from a country seen through, told what the road brought down of it ({!says}), by which way
-// it went ({key}, {!when}: not the other ways' words) before it says its own part; where its notice {notice} hangs at
-// {place}, the notice comes down.
+// it went ({key}, {!when}: not the other ways' words) before it says its own part, and whoever hears it keeps the
+// company a bed that night for the tale (onTheHouse, OR-234); where its notice {notice} hangs at {place}, it comes
+// down. `home` that telling as an aim ({!aim}), in the town a life begins in: one of a country, by whichever way it
+// went ({!told}: one of its tellings told), to whoever hears it {who}.
 --- back
-  Topic {topic} with {sid}_innkeeper {!title} when stale({id}){!when} once only {
+  Topic {topic} with {who} {!title} when stale({id}){!when} once only {
     Says {!says}.
+--- back unless notice
+    On discuss { Assert onTheHouse({who}, actor). }
 --- back if notice
-    On discuss { Retract intact({notice}). Retract at({notice}, {place}). }
+    On discuss { Assert onTheHouse({who}, actor). Retract intact({notice}). Retract at({notice}, {place}). }
 --- back
   }
+--- home
+  Objective {id}_back_{sid}_aim when stale({id}) until {!told} toward {who} by {place} {!aim}.
 // A border's notice is made as a value (RegionBorders.notice, OR-8067); `after` the notice {notice} still hanging
 // once the country is seen through ({!when}, by which way: {key}), talked of as old news until it comes down.
 --- after

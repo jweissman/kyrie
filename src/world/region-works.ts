@@ -33,6 +33,8 @@ import { ItemNames, type VocabularyContext } from 'kyr-lang';
 import { ModuleSource, ModuleWriter, type Observation, type Predicate } from './kyr-values';
 import type { Region, Settlement, Site } from './region-writer';
 import { RegionKey } from './region-key';
+import { ReferenceSettlement } from './reference-settlement';
+import { Village } from './village';
 
 // The makers' works in a generated region, as Kyr, from their plans (data/generation/works). Every work has its
 // outside: how it looks and the name cut over it. One a scenario has not taken is written whole: its rooms and ways,
@@ -131,10 +133,13 @@ export class RegionWorks {
       where: RegionSites.where(RegionGeography.seats(region).find(s => s.site === site)!, region) };
   }
   // The settlements whose people tell of a work: the nearest, and its neighbour along the road (or the nearest again).
+  // The village a life begins in tells of its own woods and what lies under them; what stands farther off is told of
+  // in the country's town (DR-510: whoever sat at the healer's fire had been asked of three towers at once).
   static towns(region: Region, site: Site): [Settlement, Settlement] {
-    const town = RegionGeography.near(region, site);
+    const town = RegionGeography.near(region, site), away = Village.town(region);
     const road = RegionGeography.roads(region).find(r => r.from.id === town.id || r.to.id === town.id);
-    return [town, road ? (road.from.id === town.id ? road.to : road.from) : town];
+    const next = road ? (road.from.id === town.id ? road.to : road.from) : town;
+    return [town, next].map(s => away && ReferenceSettlement.is(region, s) ? away : s) as [Settlement, Settlement];
   }
   // The treasure a work holds, from its makers' (Orsino's junk and gems): a common thing and a rich one, by kind and
   // by name, drawn for the work.
@@ -182,9 +187,7 @@ export class RegionWorks {
     const history = region.history!, first = history.makers[0]!, s = history.successors;
     const lines = [...RegionRenewal.lines()];
     // Each the field its line makes (OR-8067).
-    lines.push(...history.makers.flatMap((m, i) => [this.told(`history_${m.art}`, i ? `${m.epithet.replace(/^t/, 'T')} made things in this country too, before the folk. ${m.craft} ${m.belief}`
-      : `Before the folk came, ${m.epithet} held this country. ${m.craft} ${m.belief}`),
-    this.told(`history_${m.art}_fate`, `How ${m.epithet} ended: ${m.fate}`)]));
+    lines.push(...history.makers.flatMap((m, i) => Histories.told(m, !i).map(f => this.told(f.id, f.text))));
     // The kingdom came after all of them: cut in the Barrow-Kin's barrow, it did not follow the Water-Wardens alone.
     const before = history.makers.map(m => m.epithet).join(' and ');
     lines.push(this.told('history_successors', `After ${before} came the kingdom of ${s.name}, where the power lay with ${s.were}. It fell to ${s.fall}.`));

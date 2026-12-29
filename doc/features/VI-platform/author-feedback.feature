@@ -179,3 +179,42 @@ Feature: Fast feedback while shaping content: a change seen in motion at once
     Wanted: `bin/kyrie names --in <id>` says every relation, measure, query, rule and ending of the adventure's own that the shared rules or the canon have, together. Four had been met one at a time, by a load that stopped at each | the friction.md of The Hill Goes Home (adventure/soulby), 27 December
     Status: closed (27 Dec, soulby-1227): it reads the module's own files, the flags and pages of its scenes among them, and ends with how many names it read
     When: M22-beta, Instruments
+
+  @OR-13550 @P2 @requirement
+  Scenario: A spec that fails by the die says which step the die decided, and how a spec says it
+    Wanted: "a spec can say that this check succeeds, or fails": two authors asked for it in one day, and one had tried
+      four seeds for a knife stolen. `Roll pass.` and `Roll fail.` had been there since OR-5760, in one table of one
+      guide, and nothing that an author runs said so | the friction.md of Smoor and of Kettlewarm, 29 December
+    Spec: test/small/spec-play-claims.test.ts
+    In: the spec dialect's later claims, played both ways
+    Test: says of a claim that fails after a check which step the die decided, and how a spec says it (OR-13550)
+    Status: closed (29 Dec, adventures-1229): said where the spec fails, and in the spec that `bin/kyrie new` writes
+    When: M22-beta, Instruments
+
+  @OR-13551 @P3 @requirement
+  Scenario: What two authors were refused is refused in words that mend it
+    Wanted: `Rule bell once says …` was answered with six words that might have followed; a measure asked of the company
+      where it is nobody's, with a shape and no more; and `bin/kyrie names settled` said "free" over the line that
+      says it is not | the friction.md of Smoor and of Kettlewarm, 29 December
+    Spec: packages/kyr-lang/test/parse-diagnostics.test.ts
+    In: a parse error
+    Test: says that a Rule's condition comes before how often it is told
+    Status: closed (29 Dec, adventures-1229): each says how it is written. The other things they asked for are in the
+      language, and the author's checklist has them now: an ending that says more where more is so, somebody there who
+      cannot be talked to, somebody who walks with the company. A script's cast may say the pronoun of one with no page
+      of their own. Tried on main, a STATE called `dead` is refused by nothing, and its author
+      had met a relation of that name. `people` named beside `world`, to have somebody join, was "Duplicate action recruit",
+      and is installed once (test/rule-packages)
+    When: M22-beta, Instruments
+
+  @OR-13253 @P3 @requirement
+  Scenario: A story can say once what a clock calls, and what a draw names
+    Wanted: Two things an author wrote out by hand. A lot that is put up at eleven, stands an hour, and goes to somebody
+      if nobody has it by then is a thing with three states, two rules and a query to each hour. And an act that goes by
+      what the seed drew (tap your nose, pull your ear, cough) is three acts, three sights and three discoveries, for a
+      label cannot say what a measure holds. A walk through a check that may fail writes the act three times over, two of
+      them passed over where the first came off | Lot Forty-One's friction.md, 28 December
+    Status: open (28 Dec); a check's outcome is settled by `Roll pass.` or `Roll fail.` before the walk (OR-13550)
+    How: a THING's state with an hour to it ("at eleven: block; at one, unsold: ring"); a label that takes a word from a
+      list by a measure; a walk's step that is tried until it comes off, or names the roll it is played with
+    When: M22-beta, Instruments

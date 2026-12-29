@@ -1,4 +1,5 @@
 import type { Attribute } from '../creature';
+import { Persona } from '../ports/persona';
 import { ActorValues } from '../rules/actor-values';
 
 // The six qualities said as graded words, the owner's chancery ratings (29 November: "We should usually present the
@@ -16,7 +17,6 @@ export class QualityWords {
   // The persona's word (eco's: see Persona) that grades each quality's own faculty, on a scale with these four words:
   // the sheet says it once, by the quality's word from the score the rules read, and the persona's quarters leave it
   // out (one word per faculty: OR-7999, "INTELLIGENCE dense" beside "Mental incisive").
-  static readonly faculty: Record<Attribute, string> = { strength: 'brawn', dexterity: 'agility',
-    constitution: 'verve', intelligence: 'acuity', wisdom: 'gravity', charisma: 'presence' };
+  static readonly faculty: Record<Attribute, string> = Persona.faculty;
   static of(id: Attribute, score: number): string { return this.scales[id][ActorValues.step(score)]!; }
 }

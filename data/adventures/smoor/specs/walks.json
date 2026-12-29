@@ -1,0 +1,36 @@
+{
+  "arrive": [
+    "^To the square"
+  ],
+  "gear": [
+    "To Master Mossop",
+    "Ask about the pipe",
+    "Ask him to whistle down the pipe",
+    "Have him ask whether the ember lives",
+    "Have him ask whether anybody was with her when it fell",
+    "Ask who would dig in the Craw",
+    "Tell him you will go down",
+    "To the square",
+    "To the Almshouse",
+    "Tell Dorcas a girl in the Hob is out of fuel for the ember",
+    "Ask him for charcoal for the ember",
+    "To the square",
+    "To the bakehouse",
+    "Ask for her ash poles",
+    "Ask if she has anything that would strike a light",
+    "To the Stack",
+    "Into the Flue below",
+    "Fill a lantern and light it",
+    "Set the ash poles against the right wall",
+    "Take",
+    "Dig out the left side of the fall",
+    "To the Hob"
+  ],
+  "same": [
+    "Feed the ember willow charcoal",
+    "Take Pim and the pot up by the Long Drop",
+    "To the square",
+    "To the Hearthwarden's hall",
+    "Put the ember-pot in the Hearthwarden's hands"
+  ]
+}

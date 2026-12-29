@@ -32,12 +32,12 @@ class Back {
 
 describe('back in town with what was won', () => {
   it('leads with whoever buys a treasure the company carries, and what it fetches', async () => {
-    expect((await Back.at('region__s1_shop', { rings: true }))[0]).toBe('spoils: Talk to Falkor — sell a cord of grave rings, 7 coin');
+    expect((await Back.at('region__s1_shop', { rings: true }))[0]).toBe('spoils: Sell a cord of grave rings to Falkor — 7 coin');
   }, 120000);
   // Kite's warrior takes an aquamarine out of the spring-head on her first day, and a dealer of her first town gives a
   // hundred and twenty-five coin for it. Following the page she had come home with it four times and gone out with it
   // four times, ten coin in her purse, for nothing led to the counter. The rule by itself, and the row that says what a
-  // find brings: test/small/home-with-a-find. Whoever the town has for hire at its counters (OR-12618) she leaves where
+  // find brings: test/home-with-a-find. Whoever the town has for hire at its counters (OR-12618) she leaves where
   // they are.
   it('leads to whoever buys a find brought home, before the company leaves the town again (OR-12210)', async () => {
     const { journey } = await PlayTool.start(PlayTool.parse(['--world', 'kite', '--as', 'human/warrior/Wenna',
@@ -69,7 +69,7 @@ describe('back in town with what was won', () => {
     expect(sold?.homes).toBe(1);
     expect(sold?.coin).toBeGreaterThanOrEqual(125);
     // Where a dealer's counter is led to, said by what the find is and what it brings, and no aim of the company's, so
-    // never in gold (led to so in test/small/home-with-a-find).
+    // never in gold (led to so in test/home-with-a-find).
     expect(led.length).toBeGreaterThan(0);
     for (const row of led) { expect(row).toMatch(/aquamarine.*125 coin\)$/); }
   }, 300000);

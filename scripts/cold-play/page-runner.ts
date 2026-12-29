@@ -13,6 +13,7 @@
 import { chromium, type Page } from 'playwright-core';
 import { createInterface } from 'node:readline';
 import { MonoDriver, type ChoiceShape } from '../../test/support/mono-driver';
+import { SetOut } from '../../test/support/set-out';
 
 interface Row { id: string; label: string; aspects?: string[] }
 export class PageRunner {
@@ -57,10 +58,11 @@ export class PageRunner {
     return { id: c.id, label: c.label, ...c.disabled ? { aspects: [`shut: ${c.disabled}`] } : {} };
   }
   // The rows the page's menu draws and shows, but its turning to the next page (place:more, said among the rest); in a
-  // fight, the hand's own rows too, the blow and the way out beside it (OR-1971: cold round F6's Flee, drawn beside
-  // Attack for ten rounds of the banshees, had been listed among the rest, the fight's pace alone led with).
+  // fight, the hand's own rows too, the blow, the moves named and the way out beside it (OR-1971: cold round F6's Flee,
+  // drawn beside Attack for ten rounds of the banshees, had been listed among the rest, the fight's pace alone led
+  // with).
   private drawn(): Promise<Row[]> {
-    return this.page.locator(['choice', 'attack', 'words'].map(a => `.intentions [data-action="${a}"][data-choice]`)
+    return this.page.locator(['choice', 'attack', 'move'].map(a => `.intentions [data-action="${a}"][data-choice]`)
       .join(', ')).evaluateAll(ns => ns
       .filter(n => (n as HTMLElement).checkVisibility() && !n.getAttribute('data-choice')!.startsWith('place:'))
       .map(n => ({ id: n.getAttribute('data-choice')!,
@@ -174,7 +176,7 @@ export class PageRunner {
     const made = creation === undefined ? undefined : await PageRunner.create(page, creation);
     if (made) { /* made through creation, row by row */ } else if (await page.$('[data-action="set-out-now"]')) {
       await page.click('[data-action="set-out-now"]');
-    } else { await page.click('[data-action="start"]'); }
+    } else { await SetOut.now(page); }
     // Attached, not visible: on the deployed page of 29 November (4266b4fb) the play's root is never seen as visible
     // to Playwright though the scene is drawn, so waiting to see it timed out on every life (cold round D2's start).
     await page.waitForSelector('[data-mode="explore"], [data-mode="prologue"]',

@@ -12,9 +12,10 @@ export type Ground = 'place' | 'road' | 'town';
 // home (coin gained, or a valuable taken up).
 export interface Expedition { place: string; fights: number; reward: boolean }
 // A walk's time and fights by ground, and its expeditions; and, of its time and fights at combat places, those in the
-// first dungeon (below: the ground under a town, its undertown and the deep site below it), the core loop's own.
+// first dungeon (below: the ground under a town, its undertown and the deep site below it), the core loop's own, with
+// the nights slept above for the fights fought there (nights; spent: it has fought there, and not slept since).
 export interface Grounds { place: { minutes: number; fights: number }; road: { minutes: number; fights: number };
-  expeditions: Expedition[]; below?: { minutes: number; fights: number } }
+  expeditions: Expedition[]; below?: { minutes: number; fights: number; nights?: number; spent?: boolean } }
 export class QuantityPlaces {
   static empty(): Grounds {
     return { place: { minutes: 0, fights: 0 }, road: { minutes: 0, fights: 0 }, expeditions: [],
@@ -47,6 +48,11 @@ export class QuantityPlaces {
       if (on !== 'town') { g[on].fights++; }
       if (g.below && this.below(c, where)) { g.below.fights++; }
     }
+    if (g.below) {
+      this.night(g.below, { minutes: at.minutes, events: at.events, town: ground === 'town',
+        fought: fought.some(where => this.below(c, where)),
+        abroad: [at.from, ...this.legs(at.events)].some(p => this.ground(c, p) === 'road') });
+    }
     const was = this.place(c, at.from), now = this.place(c, at.to), open = g.expeditions.at(-1);
     const reward = at.gold > 0 || at.events.some(e => e.changes.some(x => /^\+ ownedItem\(/.test(x)
       && this.valuable(c, x)));
@@ -56,6 +62,21 @@ export class QuantityPlaces {
     }
     if (now && now !== was) { g.expeditions.push({ place: now, fights: 0, reward: false }); }
   }
+  // The night slept in the town for the fights below it is the first dungeon's, as those fights are: one night to each
+  // time it fought there, and none once it has taken a road or slept where it fought (OR-12097: a1's three nights at
+  // the inn, after its six fights below, had been 23 of its 29 hours off the dungeon).
+  static night(below: NonNullable<Grounds['below']>, turn: { town: boolean; abroad: boolean; minutes: number;
+    fought: boolean; events: readonly Pick<CampaignEvent, 'action'>[] }): void {
+    const slept = turn.events.some(e => this.beds.test(e.action)), spent = !!below.spent && !turn.abroad;
+    if (spent && slept && turn.town) { below.nights = (below.nights ?? 0) + turn.minutes; }
+    below.spent = turn.fought || (spent && !slept);
+  }
+  // The places a turn's steps went to, in order.
+  private static legs(events: readonly Pick<CampaignEvent, 'action'>[]): string[] {
+    return events.flatMap(e => /^go\(.*?([^,\s]+)\)/.exec(e.action)?.[1] ?? []);
+  }
+  // Every way to sleep the night: a bed taken, a room of one's own, a rest in a safe room, a camp.
+  private static readonly beds = /^(?:rest|rest_unfed|camp|sleep_own_room|take_lodging\w*)\(/;
   // Whether a turn went in sleep, in a safe room or a camp made.
   static slept(events: readonly Pick<CampaignEvent, 'action'>[]): boolean {
     return events.some(e => e.action.startsWith('rest(') || e.action.startsWith('camp('));

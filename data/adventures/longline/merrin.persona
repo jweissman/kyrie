@@ -40,7 +40,7 @@ MERRIN. I've thought about that. A lot, lately. She never said what she was send
 (learn merrin_unknown)
 > [once] [if you know line_known] [when not merrinKnows(party)] Tell Merrin about the other kite
 *Merrin listens with her whole face. You tell it as plainly as you can: the brown kite, the paper on the line, the rock.*
-MERRIN (very quietly). Thirty-one years.
+MERRIN (quietly). Thirty-one years.
 *She puts the kite down on the turf, carefully, like something asleep.*
 MERRIN. I was in that loft every day. I thought I was the only one she told things to.
 (merrinKnows)

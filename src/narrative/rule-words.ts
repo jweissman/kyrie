@@ -2,12 +2,12 @@ import type { CampaignView } from '../campaign-view';
 import type { CampaignEvent } from '../record';
 import { FictionalTime } from '../time';
 import type { Voiced } from './telling';
-import { EntityIndex, type Module, type WorldRule } from 'kyr-lang';
+import { LineIndex, EntityIndex, type Module, type WorldRule } from 'kyr-lang';
 
 // source: what the line was made from, a rule's words (rule:<id>) or an observation's (observation:<id>), as the
 // relevance policy names its witnesses (ConsequencePolicy), so that a change it covers is known told by what was drawn
 // (OR-10066), never by its words.
-type Line = { text: string; kind: 'event' | 'change'; update?: true; halts?: true; source?: string; utterance?: string };
+type Line = { text: string; kind: 'event' | 'change' | 'telling'; update?: true; halts?: true; source?: string; utterance?: string };
 
 type Taught = Record<'teaching' | 'noting' | 'halting' | 'calling', Set<string>>;
 
@@ -24,8 +24,9 @@ type QuestionLine = Omit<Line, 'kind'> & { kind: 'speech'; by: string; asks?: tr
 export class RuleWords {
   static readonly rested = 3 * 24 * 60 / FictionalTime.minutesPerTick;
   static tell(campaign: CampaignView, event: CampaignEvent): { told: Voiced[]; unsaid: string[] } {
-    const rules = new Map((campaign.module.rules ?? []).filter(r => r.say && !r.again).map(r => [r.id, r]));
-    const heard = (event.perceptions ?? []).filter(p => p.kind === 'event' && rules.has(p.id.split('@')[0]!));
+    const rules = LineIndex.of(campaign.module.rules);
+    const heard = (event.perceptions ?? []).filter(p => p.kind === 'event'
+      && rules.picked([p.id.split('@')[0]!]).some(r => r.say && !r.again));
     if (!heard.length) { return { told: [], unsaid: [] }; }
     const told: Voiced[] = [], unsaid: string[] = [];
     for (const p of heard) {
@@ -98,7 +99,7 @@ export class RuleWords {
   }
   // Who puts the question a rule puts, by its id; none of any other rule.
   private static question(module: Module, id: string): string | undefined {
-    const rule = id.endsWith('_put') ? module.rules?.find(r => r.id === id) : undefined;
+    const rule = id.endsWith('_put') ? LineIndex.of(module.rules).get(id) : undefined;
     const q = rule && module.actions.find(a => a.id === id.slice(0, -'_put'.length));
     return q?.topic && q.speaker && q.speaker === rule!.place ? q.speaker : undefined;
   }
@@ -135,9 +136,12 @@ export class RuleWords {
   // What was told, as event lines: the questions put, and the rest; what came to the purse with the world's words is a
   // change among the rest, said whatever the room (OR-696), and so is who calls the company over (calling: "'Nobody is
   // minding the market,' says Aiden", come home to the landing, with no word that he had called from his door:
-  // OR-13157); and the words of a rule that notes (noting) an update.
+  // OR-13157); and the words of a rule that notes (noting) an update. What a rule has whoever was spoken to say,
+  // to words of the company's with no telling of their own (by), is the telling of them: "'Ruth Coll,' says Hob
+  // Ware. 'At the shrine.'" had been drawn dim, as a thing that happens by (DR-528).
   static parted(module: Module, heard: readonly { id: string; text: string; lines?: import('kyr-lang').EventLine[] }[],
-    told: { besides?: string; paid?: readonly string[] } = {}): [QuestionLine[], (Line | QuestionLine)[]] {
+    told: { besides?: string; paid?: readonly string[]; by?: string | undefined } = {}):
+    [QuestionLine[], (Line | QuestionLine)[]] {
     const asked = RuleWords.askers(module, heard), paid = new Set(told.paid);
     const { noting, halting, calling } = RuleWords.taught(module);
     const questions: QuestionLine[] = [], events: (Line | QuestionLine)[] = [];
@@ -150,7 +154,8 @@ export class RuleWords {
         questions.push({ ...source, kind: 'speech', text: p.text, by: this.nameOf(module, speaker), asks: true });
         continue;
       }
-      const kind = paid.has(p.id) || calling.has(id) ? 'change' : 'event';
+      const answered = !!told.by && !!p.id.split('@')[1]?.split(',').includes(told.by);
+      const kind = paid.has(p.id) || calling.has(id) ? 'change' : answered ? 'telling' : 'event';
       if (!p.lines) { events.push({ ...source, text: p.text, kind }); continue; }
       for (const [index, { text, by }] of p.lines.entries()) {
         const part = { ...source, text, utterance: `${p.id}#${index}` };

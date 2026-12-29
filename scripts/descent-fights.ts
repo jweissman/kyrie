@@ -93,13 +93,14 @@ export class DescentFights {
         [aside, step, other, known] = [row.aside, row.label, this.other(said, row), FirstHourFights.said(s)];
         tried = this.tried(s, row.id.replace(/\/0:.*$/, ''));
       } else if (at !== 'through') { known = FirstHourFights.said(s); }
-      const from = s.campaign.history.length, company = new Set(s.campaign.readout.partyIds);
-      const line = JSON.stringify({ act: row?.id ?? RunnerFight.through });
+      const from = s.campaign.history.length;
+      const before = FirstHourFights.before(s, { walk: calling, turn: met.length, said: known });
+      const { company } = before, line = JSON.stringify({ act: row?.id ?? RunnerFight.through });
       const next = await AsMeant.ask(r, line);
       if ('error' in next) { return { met, stopped: `${at}: ${next.error}` }; }
       said = next;
       for (const e of s.campaign.history.slice(from).filter(x => x.combat.some(c => c.type === 'initiative'))) {
-        const f = FirstHourFights.read(s, e, { walk: calling, turn: met.length, company, said: known });
+        const f = FirstHourFights.read(s, e, { ...before, turn: met.length });
         const struck = e.combat.filter(c => c.type === 'attack' && company.has(c.target));
         const needs = struck.map(c => c.type === 'attack' ? c.need : 0);
         met.push({ ...f, calling, step: step || e.action, ...aside ? { aside } : {}, other,

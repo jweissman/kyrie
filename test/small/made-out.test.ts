@@ -22,11 +22,12 @@ const world = (more = '') => `
   Passage way_in "the way in" is path between mouth and passage.
   Passage run "the run" is path between passage and hall.
   Observe passage_scene at passage when true "A cold passage of upright slabs runs into the mound.".
-${RegionMarvels.snare({ id: 'hall', way: 'run', trap }).join('\n')}
+${RegionMarvels.snare({ id: 'hall', way: 'run', between: ['passage', 'hall'], trap }).join('\n')}
   ${more}
   Company party "You" of 1 at mouth.
   Goal false.`;
-const sign = 'A glyph cut in the wall beside the way shimmers faintly.', known = 'The glyph cut in the wall is a word';
+const sign = 'A glyph cut in the wall beside the run between the passage and the hall shimmers faintly.';
+const known = 'The glyph cut in the wall beside the run between the passage and the hall is a word';
 const drawn = (t: Tiny, turned: 'arrive' | 'act' = 'arrive') => {
   const scene = new TerminalScene();
   scene.lines(t.screen, t.leaf, turned);
@@ -38,8 +39,7 @@ const start = async (classId: string, more?: string) => {
   await t.perform('go(t__way_in,t__passage)');
   return t;
 };
-const come = async (classId: string) => {
-  const t = await start(classId);
+const shown = (t: Tiny) => {
   const p = SceneTold.of({ screen: t.screen, leaf: t.leaf, subjects: [] }).find(x => x.kind === 'setting')!;
   return { terminal: drawn(t), page: p.lines.map(l => Typography.curl(l)),
     held: p.held.join(' ') };
@@ -47,7 +47,7 @@ const come = async (classId: string) => {
 
 describe('a trap made out as it is come to', () => {
   it('is told by what it is, and its sign kept for a look', async () => {
-    const { terminal, page, held } = await come('cleric');
+    const { terminal, page, held } = shown(await start('cleric'));
     for (const lines of [terminal, page]) {
       expect(lines.join(' ')).not.toContain(sign);
       expect(lines.filter(l => l.includes(known) && l.includes(' it out.'))).toHaveLength(1);
@@ -55,12 +55,17 @@ describe('a trap made out as it is come to', () => {
     }
     expect(held).toContain(sign);
   });
-  it('is told by its sign to whoever cannot read it', async () => {
-    const { terminal, page } = await come('warrior');
+  // "A wire runs low across the way", in a hall of four ways: the player could not tell which (OR-12469).
+  it('is told by its sign to whoever cannot read it, and by the name of its way from either end', async () => {
+    const t = await start('warrior', 'Passage round "the way round" is path between mouth and hall.');
+    const { terminal, page } = shown(t);
     for (const lines of [terminal, page]) {
       expect(lines.join(' ')).toContain(sign);
       expect(lines.join(' ')).not.toContain(known);
     }
+    await t.perform('go(t__way_in,t__mouth)');
+    await t.perform('go(t__round,t__hall)');
+    expect(t.screen.observed.map(o => o.text)).toContain(sign);
   });
   // The candle in the barrow's first passage (OR-12581): the passage, its sign, the glyph and whose lore it was had
   // been a line each, four of a screen's seven.
@@ -74,6 +79,21 @@ describe('a trap made out as it is come to', () => {
       expect(one).toHaveLength(1);
       expect([one[0]!.includes(known), / makes? it out\.$/.test(one[0]!), told.join(' ').includes(sign)])
         .toEqual([true, true, false]);
+    }
+  });
+});
+describe('a trap on a way', () => {
+  const lines = (trapped: string[]) => trapped.filter(l => / State primed | Observe hall_snare_(read|knew) | Discovery /
+    .test(l));
+  it('is told by its way whatever the trap, and with the ends of its way only where others there have its name', () => {
+    const kinds = new Map(RegionMarvels.traps.map(([, t]) => [t.mechanism, t]));
+    expect(kinds.size).toBeGreaterThan(4);
+    for (const of of kinds.values()) {
+      const shared = lines(RegionMarvels.snare({ id: 'hall', way: 'run', trap: of, between: ['passage', 'hall'] }));
+      const own = lines(RegionMarvels.snare({ id: 'hall', way: 'run', trap: of }));
+      expect(shared.length).toBeGreaterThan(2);
+      expect(shared.filter(l => !l.includes('{run} between {passage} and {hall}'))).toEqual([]);
+      expect(own.filter(l => !l.includes('{run}') || l.includes('between {'))).toEqual([]);
     }
   });
 });

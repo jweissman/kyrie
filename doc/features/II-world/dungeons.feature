@@ -20,12 +20,12 @@ Feature: Dungeons and sites
     Test: joins no two authored places whose depths differ by more than one
 
   Scenario: A floor below the makers' works is drawn as a shape by Deem, gone into by one way and home by another (OR-10951)
-    Spec: test/small/deep-shapes.test.ts
+    Spec: test/deep-shapes.test.ts
     In: a floor below the makers' works
     Test: is gone into by one way and home by another, with no dead end, and is never shaped as the floor above
 
   Scenario: Something is told of each way through such a floor before one is taken, and its end is shown where it begins (OR-10951)
-    Spec: test/small/deep-shapes.test.ts
+    Spec: test/deep-shapes.test.ts
     In: the ways through a floor below the makers' works, on ten seeds
     Test: part before its way down, something told of each before one is taken, and its end shown where it begins
 
@@ -137,10 +137,10 @@ Feature: Dungeons and sites
     In: World › The way down
     Test: is there for every level below the first of every kind of deep site, whatever its draw
 
-  Scenario: leads a new life from the town to the stones and down into resistance, and nowhere else
+  Scenario: leads a new life from the green to the crypt under the church and down into resistance, and nowhere else
     Spec: test/features/world/the-start-is-the-dungeon.pin.test.ts
     In: World › The start is the dungeon
-    Test: leads a new life from the town to the stones and down into resistance, and nowhere else
+    Test: leads a new life from the green to the crypt under the church and down into resistance, and nowhere else
 
   Scenario: shows the stones from the ride, and the way down between them, to one who has asked nobody
     Spec: test/features/world/the-stones-in-sight.pin.test.ts
@@ -157,10 +157,10 @@ Feature: Dungeons and sites
     In: World › The stones in sight
     Test: leads the herb-wife's word straight to the stones and down, not round by the shrine
 
-  Scenario: leads every life creation offers on s0 to the stair under the fallen stones within twelve moves
+  Scenario: leads every life creation offers on s0 down under the village within twelve moves
     Spec: test/features/world/every-origin-finds-the-deep.pin.test.ts
     In: World › Every life finds the deep
-    Test: leads every life creation offers on s0 to the stair under the fallen stones within twelve moves
+    Test: leads every life creation offers on s0 down under the village within twelve moves
 
   Scenario: has someone to take on, and a lantern and food to be found by searching
     Spec: test/features/world/the-ledge-below-the-vault.pin.test.ts
@@ -610,7 +610,7 @@ Feature: Dungeons and sites
   Scenario: The first town is one of several archetypes, chosen by the first country's terrain
     Spec: test/fresh-seeds.test.ts
     In: the coast's first town, over a pool of seeds
-    Test: has its two traders, a chandler and a net-maker, and a shrine to the sea's god to rest at
+    Test: has a trader at its gate, a healer, and a church to the sea's god to rest at
     Status: closed (5 Dec, coast-1205): the reference settlement is one template among archetypes
       (SettlementArchetypes): the woods' on a forest, as it was, and the coast's on the frost country: a fishing town
       (the strand at its heart), a chandler and a net-maker and fishmonger, a shrine of Lir, its own matters and
@@ -618,9 +618,9 @@ Feature: Dungeons and sites
       the cove, the conger's ledge, the fallen stones on the headland's back and the stair down between them, its way
       out drawn among the cliff path, the cove (a strand under the cliff open only at low tide) and the gully. The deep
       under it is the repertoire's, told in the headland's words (each purpose's `coast`). A fresh life draws either.
-      Proved over six coast seeds by properties (test/fresh-seeds) and walks (test/features/world/gold-to-the-deep:
-      every life led by gold into the deep within twelve acts, a first expedition home; test/first-deep-held: the first
-      dungeon's guarantees)
+      Proved over six coast seeds by properties (test/fresh-seeds; test/first-deep-held: the first dungeon's guarantees)
+      and by walks on two of them, one to each deep a coast is drawn (test/features/world/gold-to-the-deep-coast: every
+      life led by gold into the deep within twelve acts, a first expedition home)
 
   @OR-7591 @P2 @direction
   Scenario: The marsh has a first town of its own, the fen beside it and the deep under its island
@@ -641,7 +641,7 @@ Feature: Dungeons and sites
   Scenario: The mountain's first town keeps its two traders and a shrine, and a dwarven mountain stays its people's own
     Spec: test/fresh-seeds.test.ts
     In: the mountain's first town, over a pool of seeds
-    Test: is the mountain archetype on every seed, its two traders and a shrine to rest at
+    Test: is the mountain archetype on every seed, its trader, its healer and a church to rest at
 
   Scenario: The mountain's first town says none of the woods', the headland's or the fen's words
     Spec: test/fresh-seeds.test.ts
@@ -782,8 +782,8 @@ Feature: Dungeons and sites
       December, s0 with the second level and all below left out:** 296 KB of the deep's 644, 338 of 13,386 entities,
       168 of 1,185 rules; no start or turn shorter than the readings differ among themselves (half a second of six, the
       machine busy). It pays once a dungeon has many more levels. What ties the town to them: 124 declarations outside
-      the levels name something on them (a tally rule for each band, OR-11180; the jobs; the overdue hand; the brother
-      of whoever waits at the stair)
+      the levels name something on them (a tally rule for each band, none since OR-11180; the jobs; the overdue hand; the
+      brother of whoever waits at the stair)
     How: the lines of a deep as a file of their own, written on a turn after the town's (Turns); the start's own
       measures (OR-8490) say whether it is worth its cost
     Note: three other costs of the start that a profile had named, read again (26 Dec, frame-1226: twenty starts each of
@@ -799,7 +799,21 @@ Feature: Dungeons and sites
     Wanted: The town's tally writes a rule for each band of its dungeon (42 on s0, 60 on s4: notice.kyrt's band), and
       the hail of the overdue another. Acceptance: what a band is worth is a fact said of it, where it is placed, and
       one rule reads it; ten seeds pay what they pay now | OR-11174's reading, 25 December
-    Status: open (25 Dec)
+    Spec: test/tally-board.test.ts
+    In: the standing bounty
+    Test: pays by one rule that names no band, each once, what it is said to be worth
+    Status: closed (28 Dec, bounty-1230): the deep says of each band it places what it is worth to the town that keeps a
+      tally of it (sites.kyrt's worth), and the town's one rule owes that once, naming no band. s0 to s9, 482 bands of
+      them, pay what they paid, band by band and all together, put down or driven off, and every other entity, rule,
+      act, aim, observation and first fact of the ten countries is word for word what it was: 21 to 63 rules fewer. The
+      keeper's hail of a first return still has two rules for each band of the first level, since each names its own
+    When: M22-beta, World
+
+  Scenario: Every band of a deep says what it is worth to the town above it
+    Spec: test/small/deep-plan.test.ts
+    In: a deep's plan
+    Test: says of each of them what it is worth to the town that keeps a tally of it
+    Sources: OR-11180
     When: M22-beta, World
 
   Scenario: offers a detour for the ring against the dragon drawn below the works

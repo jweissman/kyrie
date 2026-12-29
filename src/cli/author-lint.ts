@@ -161,9 +161,10 @@ export class AuthorLint {
   static neverThere(lint: CampaignLint) {
     const company = lint.session.campaign.playerActor, rules = lint.module.rules ?? [];
     const nowhere = lint.module.entities.filter(e => e.type === 'group' && e.id.includes('__') && e.id !== company
-      && !lint.world.one('at', e.id)).map(e => e.id).filter(x => !this.places(lint.module, x));
+      && !lint.world.one('at', e.id)).map(e => e.id);
+    const puts = this.puts(lint.module), never = nowhere.filter(x => !this.places(puts, x));
     for (const r of rules.filter(x => x.id.includes('__'))) {
-      for (const x of nowhere.filter(n => this.asksAt(r.when, n))) {
+      for (const x of never.filter(n => this.asksAt(r.when, n))) {
         lint.add('advice', 'never-there', `${LintSource.at(lint.path, r.id, 'Rule')}${r.id} asks at(${x}, ?…), but `
           + `${x} is nowhere and nothing puts them anywhere: it never happens; to bring them in, assert their place `
           + '(Assert at(…)) without asking where they were, or give them `Arrives at … when …`');
@@ -176,12 +177,16 @@ export class AuthorLint {
   }
   // Whether anything puts someone somewhere: there, or brought (see Bringing). What does only once they are somewhere
   // does not: an act asking at(x, reed_marsh), a rule its own at(x, ?p).
-  private static places(m: Module, x: string): boolean {
-    const changes: Change[] = [...(m.rules ?? []).filter(r => !this.asksAt(r.when, x, true)).flatMap(r => r.effects),
-      ...m.actions.filter(a => !this.asksAt(a.requires, x, true))
-        .flatMap(a => WorldMade.written([...a.success, ...a.failure])),
-      ...m.initial];
-    return changes.some(c => c.kind === 'assert' && ['at', 'bringing'].includes(c.call.name) && c.call.args[0] === x);
+  private static places(puts: readonly { who: string; when?: Predicate }[], x: string): boolean {
+    return puts.some(p => p.who === x && !(p.when && this.asksAt(p.when, x, true)));
+  }
+  // Each change of a module that puts somebody somewhere, and on what condition: read once, for everyone asked of.
+  private static puts(m: Module): { who: string; when?: Predicate }[] {
+    const each: { changes: readonly Change[]; when?: Predicate }[] = [{ changes: m.initial },
+      ...(m.rules ?? []).map(r => ({ changes: r.effects, when: r.when })),
+      ...m.actions.map(a => ({ changes: WorldMade.written([...a.success, ...a.failure]), when: a.requires }))];
+    return each.flatMap(({ changes, when }) => changes.flatMap(c => c.kind === 'assert'
+      && ['at', 'bringing'].includes(c.call.name) ? [{ who: c.call.args[0]!, ...when ? { when } : {} }] : []));
   }
   // The calls a condition asks in any of its branches, not under a "not".
   private static asked(p: Predicate): { name: string; args: string[] }[] {

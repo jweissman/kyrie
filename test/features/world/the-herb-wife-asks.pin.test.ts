@@ -34,14 +34,14 @@ describe('World › The herb-wife asks, and the shrine tests', () => {
     };
     // Found as the page's player finds it, a talk open (TalkWay, OR-1451: on another page, under Trade, else put by).
     const act = async (words: string) => {
-      const way = await TalkWay.find(r, s, x => new RegExp(words, 'i').test(x.label)), found = way.o;
+      const way = await TalkWay.find(r, s, TalkWay.called(new RegExp(words, 'i'))), found = way.o;
       s = way.said;
       if (!found) { throw new Error(`${words}: ${rows(s).map(x => x.label).join(' | ')}`); }
       await say(found.id);
     };
     // Taking leave, where the talk still stands (an hour's lesson ends it).
     const maybe = async (words: string) => {
-      const way = await TalkWay.find(r, s, x => new RegExp(words, 'i').test(x.label), { stay: true }), found = way.o;
+      const way = await TalkWay.find(r, s, TalkWay.called(new RegExp(words, 'i')), { stay: true }), found = way.o;
       s = way.said;
       if (found) { await say(found.id); }
     };
@@ -57,10 +57,12 @@ describe('World › The herb-wife asks, and the shrine tests', () => {
     const dealer = name('innkeeper'), priest = name('priest');
     // A talk, plain or led with a question by its short title ("Finnan: what is out in the country round", OR-802).
     // Or led with the question a life's aim leads to (come over the hills, the work is asked after: OR-1075).
-    const talk = (who: string) => `^(Talk to ${who}( —|$)|${who}: |Ask ${who} (about the old woods$|how things are))`;
+    const talk = (who: string) => `^(Talk to ${who}( —|$)|${who}: |Ask ${who} (about the old woods|what work there is)$)`;
     await to('green'); await to('taproom');
     // Greeted, the herb-wife asks; nothing was pressed to be asked.
     expect(rows(s).some(x => /asks what brings you/.test(x.label))).toBe(false);
+    // Asked first of what the company has come for, or who would come along, as every keeper of the village can be: he
+    // answers, and puts his own at the same press, whoever's word it was (OR-13434; 29 December, DR-510).
     await act(talk(dealer));
     expect(said()).toMatch(/What brings you up to the old woods\?/);
     // Asked from the place by her talk's row, then turned to (talk:, no time): her talk's question is offered.

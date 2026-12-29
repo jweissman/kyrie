@@ -15,6 +15,12 @@ export type Reckoned = NonNullable<Act['reckoned']>;
 // that talks), said so, where that fight could end a life (OR-2091: the robbers' captain's parley, at an even chance,
 // had killed a thief at one blow when it failed).
 export class ChoiceFight {
+  // The company's own doubles, in a glass (Resolve reflection): nobody of the world's, so that no band's row reckoned
+  // them, and the one fight of its evening with no red on its row was four on four (returner-v3-3, P165; OR-12265).
+  // Played out, a company against itself is always one it could lose (one, two and four of them were played), and is
+  // said so with no fight played for its row.
+  static readonly doubles: Reckoned = { danger: 'grave', mortal: true, never: true,
+    text: 'They are as strong as you are, and you may well lose. The glass takes the wounds: nobody is hurt by it.' };
   // The fight its success begins (foe) or its failure (failing), as Provocation reads them from the act.
   // And the band a way goes into that falls on whoever comes in, heard from here (arrival: Provocation.arrival): said
   // as heard, as what is drawn out is (OR-2662), however the fight would go. Said only where it could be lost, the way
@@ -23,7 +29,8 @@ export class ChoiceFight {
   // the aim keeps from: marked as one, the adit's old wolves had turned talirawe's gold round at its mouth.
   static of(action: Operator, at: { foe?: string; failing?: { band: string; now: boolean }; arrival?: string;
     signed?: boolean },
-    reckon: (group: string, assault?: boolean) => Reckoned | undefined): Reckoned | undefined {
+    reckon: (group: string, assault?: boolean) => Reckoned | undefined,
+    could?: (group: string, coming?: boolean) => boolean): Reckoned | undefined {
     const { foe, failing, arrival } = at, drawn = Provocation.draws.has(action.schema ?? action.id);
     const begun = foe ? reckon(foe) : undefined;
     // Whose fight it is goes with it, so that another band's in the same room is not read as this one's odds changed
@@ -37,7 +44,11 @@ export class ChoiceFight {
     }
     // A failure that comes to a fight is the band falling on the company, reckoned as it would (assault): the row's
     // attack is the other question, the page's "A fight:" (OR-10211).
-    const after = failing && ChoiceFight.fallen(failing.band, reckon);
+    // Nothing is said of one that no reckoning of asks of the company, and that is asked first, by fewer fights
+    // (could: DangerSense.asks): a man on the road, a hard fight that nobody would fall in, had been played out
+    // whole both ways, 384 fights, for a row with no word of him on it (OR-13133).
+    const after = failing && (!could || could(failing.band, true) || could(failing.band))
+      && ChoiceFight.fallen(failing.band, reckon);
     if (!after || !ChoiceFight.asks(after)) { return undefined; }
     // Said as the other fight it is, beside the attack's: theirs, begun by them on the company (impatient-presser-v3-3,
     // P92: "Should be won" on the attack and "A hard fight … you could fall" on the word, read as one fight reckoned
@@ -61,20 +72,33 @@ export class ChoiceFight {
     const met = reckon(band, true);
     return met && { ...met, band, text: who ? `${who} in there. ${met.text}` : ChoiceFight.hear(met) };
   }
+  // The same of the place a way goes to, where anybody is known there.
+  static known(to: string | undefined, { past, reckon }: { past?: (place: string) => { band: string; who?: string }
+    | undefined; reckon?: (group: string, assault?: boolean) => Reckoned | undefined }): Reckoned | undefined {
+    const met = to && reckon && past?.(to);
+    return met ? this.past(met, reckon) : undefined;
+  }
   // Whether the row is a risk, as an attack is, and so never the danger's lead (Affordances.gentle): a fight it begins,
   // and words whose failure could end a life unless the page says they are likely or sure to come off (odds: the
   // check's, as its row says them, ChoiceWording.of, never read back from the row's words, OR-9547: talking a band
   // round "· likely" is led, at "· an even chance" it is not).
   static readonly falls = 'Failed, it comes to a fight: they fall on you first.';
-  static risky(r: Reckoned, odds?: Odds): boolean { return !r.failed || (odds !== 'sure' && odds !== 'likely'); }
+  static risky(r: Reckoned, odds?: Odds): boolean { return !r.failed || this.toss(odds); }
+  // Whether words come off less often than likely. Where their failure is a fight, however it would go, they are the
+  // player's to choose, and never led before the blow (Affordances.threat).
+  static toss(odds?: Odds): boolean { return odds !== 'sure' && odds !== 'likely'; }
   // Where it could be lost, or fell the one who plays (as Marks.asks has it): any other is the words' own risk.
   private static asks(r: Reckoned): boolean { return r.danger === 'grave' || r.danger === 'deadly' || !!r.mortal; }
   // As heard, or by its sign where it lies in wait and makes no sound, with why it changed (ForecastCause).
   private static hear(r: Reckoned, signed = false): string {
     const by = r.apt ? ChoiceFight.apt : ChoiceFight.doubtful(r) ? ChoiceFight.doubt : ChoiceFight.heard[r.danger];
-    const said = signed ? by.replace('By the sound of it', 'By the look of it') : by;
+    const said = (signed ? by.replace('By the sound of it', 'By the look of it') : by)
+      + (r.long && !DangerSense.grave.has(r.danger) ? ChoiceFight.long : '');
     return r.cause ? ForecastCause.told(said, r.cause) : said;
   }
+  // One the page it opens will say is long says so first, naming nobody (OR-13502); not one
+  // they would lose, of which that is enough.
+  static readonly long = ' It would be long: your weapons would barely bite.';
   // A hard fight the company would win less than three times in four: never said to be likely won, heard as met
   // (OR-10431; DangerSense's judge, by the odds its words claim).
   private static doubtful(r: Reckoned): boolean { return r.danger === 'hard' && (r.odds?.[0] ?? 1) < DangerSense.likely; }

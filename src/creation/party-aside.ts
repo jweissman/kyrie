@@ -3,7 +3,7 @@ import type { CombatScreen, HexDrawn, MemberRow, Screen } from '../presentation/
 import { LikenessFrames, type LikenessFrame } from '../presentation/likeness-frame';
 import { AimSaid } from '../presentation/aim-said';
 import { Surfaces } from '../presentation/surfaces';
-import { Words } from '../presentation/words';
+import { Words } from '../presentation/words'; import { Hurt } from '../presentation/hurt';
 import { FictionalTime } from '../time';
 import { Notebook } from '../frame/notebook';
 import type { Framed } from '../frame/rail-marks';
@@ -118,8 +118,8 @@ export class PartyAside {
     const under = now ? now.statuses.filter(s => !s.helps).map(s => s.name) : m.conditions;
     const ails = [...new Set(under.map(c => c.toLowerCase()))];
     return { id: m.id, name: m.name, line: `Level ${m.level} ${m.line}`, ...m.likeness ? { likeness: m.likeness } : {},
-      hp, maxHp, ...hp < maxHp ? { hurt: true } : {}, said: down ? 'Down' : hp < maxHp ? `${hp} of ${maxHp} hit points`
-        : `${hp} hit points, unhurt`,
+      hp, maxHp, ...hp < maxHp ? { hurt: true } : {}, said: down ? 'Down' : Hurt.word({ hp, maxHp })
+        ?? `${hp} hit points, unhurt`,
       ...down ? { down: m.fallen ?? 'Down, and out of the fight.' } : {}, ails,
       ...shut || !m.sheet ? {} : { opens: { id: `aside:member:${m.id}`, label: m.name, tone: 'company',
         command: `view:hero:${m.id}` } } };

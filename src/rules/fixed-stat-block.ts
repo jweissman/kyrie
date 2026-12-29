@@ -1,5 +1,6 @@
 import { RuleConstants } from '../ports/rule-constants';
 import { Fighting } from './fighting';
+import type { Attribute } from './catalog-schema';
 import type { Fighter } from '../model';
 
 // A fixed stat block's saves and the bonus its blows are struck at (Statistics.saves, attackBonus: proof-slices.md,
@@ -35,10 +36,11 @@ export class FixedStatBlock {
     return f.classId ? undefined : block;
   }
   // The bonus to a save of this kind that makes it the block's: none for a creature of a calling, or of a kind without.
-  static save(f: Pick<Fighter, 'classId' | 'equipment' | 'level'>, kind: string, scores: Record<string, number>) {
-    const block = this.fixed(f)?.saves, attribute = RuleConstants.saveKinds[kind];
+  static save(f: Fighter, kind: string) {
+    const block = this.fixed(f)?.saves, attribute = RuleConstants.saveKinds[kind] as Attribute;
     if (!block || !attribute) { return 0; }
-    return block[this.families[attribute]!] - Fighting.statMod(scores[attribute]!) - f.level;
+    // Cancel the printed score's contribution only. A wound or enhancement changes the live roll.
+    return block[this.families[attribute]!] - Fighting.statMod(f[attribute]) - f.level;
   }
   // A blow's to-hit from the block's bonus, in place of its score's modifier; for a beast or monster without one, its
   // natural blows at the SRD's rate (natural); undefined for any other creature.

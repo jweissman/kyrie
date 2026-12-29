@@ -93,6 +93,7 @@ Module world_arcana "The arcana: cards that are charms" {
   // Whether a company holds a card is asked from the card, and who has it: of the company's own things, every one of them
   // taken up or put down asked each card's rules again, where nobody held any.
   Query holdsCard(c: group, k: itemkind) means itemKind(?i, k) and ownedItem(?i, ?m) and memberOf(?m, c).
+  Query holdsAny(c: group) means arcanum(?k) and holdsCard(c, ?k).
   Rule card_taken_up when company(?c) and arcanum(?k) and holdsCard(?c, ?k) and heldSince(?c, ?k) < 1 {
     Set heldSince(?c, ?k) to watch(clock) + 1.
   }
@@ -100,7 +101,7 @@ Module world_arcana "The arcana: cards that are charms" {
   Query ripe(c: group, k: itemkind) means heldSince(c, k) >= 1 and watch(clock) >= heldSince(c, k) + 431.
   Action learn_card(actor: group, bearer: member, card: item, form: itemkind, quality: quality) "Take to heart what {card} has taught {bearer}" {
     Description "Carried three days, a card's truth is learnt: what it raises is raised for good, by one.".
-    Requires able(actor) and memberOf(bearer, actor) and awake(bearer) and ownedItem(card, bearer)
+    Requires able(actor) and holdsAny(actor) and memberOf(bearer, actor) and awake(bearer) and ownedItem(card, bearer)
       and itemKind(card, form) and teachesQuality(form, quality) and ripe(actor, form) and not learntFrom(bearer, form).
     Time 1.
     Resolve endow(bearer, quality, by_one).
@@ -124,7 +125,7 @@ Module world_arcana "The arcana: cards that are charms" {
     or (naming(t) and tierGives(k, tier_skills, ?b)).
   Action slot_card(actor: group, card: item, form: itemkind, bearer: member, tier: booktier) "Set {card} in {bearer}'s {tier}" {
     Description "In skills or abilities a card lends one of its own. In spells and effects its price waits. In legend it makes you a name. In bonds it cannot be lost at cards.".
-    Requires able(actor) and memberOf(bearer, actor) and awake(bearer) and ownedItem(card, bearer)
+    Requires able(actor) and holdsAny(actor) and memberOf(bearer, actor) and awake(bearer) and ownedItem(card, bearer)
       and itemKind(card, form) and arcanum(form) and cardBears(form, tier) and not cardSet(card) and not tierTaken(bearer, tier).
     Time 1.
     On success { Assert slotted(card, bearer, tier). Assert setIn(actor, form, tier). }
@@ -255,8 +256,8 @@ Module world_arcana "The arcana: cards that are charms" {
   // renounced: no act that asks it is offered); each kept apart from what anything else grants or withholds.
   Relation cardGrants(itemkind, capability). Relation cardWithholds(itemkind, capability).
   Relation cardGiven(group, capability). Relation cardWithheld(group, capability).
-  Query cardGranting(c: group, a: capability) means holding(c, ?k) and cardGrants(?k, a).
-  Query cardWithholding(c: group, a: capability) means holding(c, ?k) and cardWithholds(?k, a).
+  Query cardGranting(c: group, a: capability) means cardGrants(?k, a) and holdsCard(c, ?k).
+  Query cardWithholding(c: group, a: capability) means cardWithholds(?k, a) and holdsCard(c, ?k).
   Rule card_grants when company(?c) and cardGranting(?c, ?a) and not cardGiven(?c, ?a) {
     Assert granted(?c, ?a). Assert cardGiven(?c, ?a).
   }
@@ -273,7 +274,7 @@ Module world_arcana "The arcana: cards that are charms" {
   Query strengthSpares(c: group, b: group) means holding(c, arcanum_strength) and beast(b).
   Query vowSpares(c: group, b: group) means holding(c, arcanum_hierophant) and able(b) and not company(b).
   // A card that binds asked first, so that a company holding neither is held on its hand, not asked at every step.
-  Query sparer(c: group) means holding(c, arcanum_strength) or holding(c, arcanum_hierophant).
+  Query sparer(c: group) means holdsCard(c, arcanum_strength) or holdsCard(c, arcanum_hierophant).
   Query sparing(c: group, b: group) means company(c) and sparer(c) and at(c, ?p) and at(b, ?p) and distinct(b, c)
     and not assails(b, c) and (strengthSpares(c, b) or vowSpares(c, b)).
   Rule card_spares when sparing(?c, ?b) and not spares(?c, ?b) { Assert spares(?c, ?b). }

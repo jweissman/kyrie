@@ -35,13 +35,13 @@ describe('a hurt companion', () => {
     await Played.leg(s, 'wait');
     const [tend, ...others] = Hurt.tending(s);
     expect(others).toEqual([]);
-    expect(tend).toMatchObject({ label: 'Tend yourself', note: '3 of 9' });
+    expect(tend).toMatchObject({ label: 'Tend yourself', note: 'badly hurt' });
     // Dori's drawn spells hold Cure Light Wounds since the draw by rank (srd-proving-cases.md, case 11).
     expect(tend!.children!.map(c => c.label)).toEqual(['Dori: cast Cure Light Wounds', 'Dori: cast Cure Minor Wounds',
       'Dori: use bandages', 'Dori: use healing herbs']);
     await Played.leg(s, tend!.children![0]!.command!);
     const after = ScreenModel.build(s.campaign).party.find(m => m.name === 'Elen')!;
     expect(after.hp).toBeGreaterThan(3);
-    expect(Hurt.tending(s)[0]?.note ?? 'mended').not.toBe('3 of 9');
+    expect(Hurt.tending(s)[0]?.note ?? 'mended').not.toBe('badly hurt');
   }, 60000);
 });

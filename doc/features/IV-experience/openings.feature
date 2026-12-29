@@ -60,17 +60,17 @@ Feature: Openings
     Test: is begun only when asked: the country keeps its own start
 
   Scenario: begins sixty lives on s0 in many first scenes and first acts, none of them every other life's
-    Spec: test/small/opening-drawn.test.ts
+    Spec: test/opening-drawn.test.ts
     In: the opening, drawn
     Test: begins sixty lives on s0 in many first scenes and first acts, none of them every other life's
 
   Scenario: begins the same life the same way, and a life scripted without a sign meets what its country meets
-    Spec: test/small/opening-drawn.test.ts
+    Spec: test/opening-drawn.test.ts
     In: the opening, drawn
     Test: begins the same life the same way, and a life scripted without a sign meets what its country meets
 
   Scenario: makes every answer of every meeting a choice that later play reads
-    Spec: test/small/opening-drawn.test.ts
+    Spec: test/opening-drawn.test.ts
     In: the opening, drawn
     Test: makes every answer of every meeting a choice that later play reads
 
@@ -78,7 +78,7 @@ Feature: Openings
   Scenario: More meetings on the way in, from the kits and situations
     Wanted: More meetings on the way in, drawn from the kits and situations (data/kits, data/situations) rather than
       written for the road: three meetings (the wagoner, the poacher's boy, the pedlar) and five reasons for coming
-      give nine first scenes in twenty lives on s0 (test/small/opening-drawn's ratchet). A debt's and the brothers'
+      give nine first scenes in twenty lives on s0 (test/opening-drawn's ratchet). A debt's and the brothers'
       lives begin under a roof, with no meeting, and walking on from a meeting changes nothing later play reads.
     Status: open
     How: decompose a kit's opening beat (the toll-road's toll, the tinker's cart, the bounty's notice) into a meeting
@@ -399,7 +399,7 @@ Feature: Openings
     Status: open (28 Dec): built (pit-1228) and played headlessly by its builder to each of its endings; it waits on a
       cold player's account of it. Eight rooms, two ways into most, tied by the water; Morrow at the grate by the second
       act, on his own talk page; his round to hide from; the roped steps and the drain; Wenna and Aled in either order.
-      Its proof: test/small/mill-morrow, mill-round, mill-water, mill-endings, mill-after, mill-colours, mill-page-words,
+      Its proof: test/mill-morrow, mill-round, mill-water, mill-endings, mill-after, mill-colours, mill-page-words,
       and every state walked, which is the night's (test/mill-dead-ends and -b). Walked whole before the walk followed
       what is said with Morrow, 3,915 states left a way out of each; as it stands it is walked only in part: the night's
       first run of it was stopped with its runner before it ended (run 51668319640), and the next is to say the rest
@@ -407,12 +407,12 @@ Feature: Openings
     When: M22-beta, Game
 
   Scenario: Morrow comes down for the light and asks who holds it, and the page is his talk (OR-11019)
-    Spec: test/small/mill-morrow.test.ts
+    Spec: test/mill-morrow.test.ts
     In: Morrow at the grate
     Test: comes down for the light, asks who holds it, and the page is his talk
 
   Scenario: Morrow's word lets the ladder down and is no victory (OR-11019)
-    Spec: test/small/mill-morrow.test.ts
+    Spec: test/mill-morrow.test.ts
     In: Morrow at the grate
     Test: gives his word, which lets the ladder down, binds Kell, and pays nothing
 
@@ -422,7 +422,7 @@ Feature: Openings
     Test: is heard first, and lain hidden from, and what he owes is overheard
 
   Scenario: Each room the water touches tells its state, and the act that moves the water tells the change before it is pressed (OR-11019)
-    Spec: test/small/mill-water.test.ts
+    Spec: test/mill-water.test.ts
     In: the water in the mill
     Test: runs dry at the sluice, which says what will, and each room it leaves says so
 
@@ -432,7 +432,7 @@ Feature: Openings
     Test: leaves a way out, and something to do, from every state, knowing nothing
 
   Scenario: Morrow told of the silver goes below the last step for it, and the bolt is shot (OR-11019)
-    Spec: test/small/mill-endings.test.ts
+    Spec: test/mill-endings.test.ts
     In: the ways the mill ends
     Test: told Kell is at the silver, he goes below the last step, and the bolt is shot
 
@@ -985,7 +985,7 @@ Feature: Openings
   @OR-8429 @P1 @requirement
   Scenario: The oubliette's contest telegraphed on its first pages, and every Atlas colour met in it
     Wanted: What is contested, by whom, and why it matters said on the opening's first pages (Morrow's hold on the mill and the noon hanging, Wenna's father), and every Atlas colour met within the opening. Split from OR-8377 (its measures closed 13 December). Acceptance: the first three pages name the contest; a census of the Atlas colours the opening's walk meets, all of them | the owner's playtest, 12 December, night (asks/2026-12-12-playtest-night-2.md (archived: docs-decisions-2026-12-28))
-    Spec: test/small/mill-colours.test.ts
+    Spec: test/mill-colours.test.ts
     In: the colours met in the mill
     Test: leaves no colour of the Atlas unmet
     Status: closed (28 Dec, pit-1228): the first three pages name the contest (in the dark, Wenna: "Morrow hangs my
@@ -1271,3 +1271,25 @@ Feature: Openings
     Spec: test/features/world/the-hole.pin.test.ts
     In: the hole, staged
     Test: has no dog where it was told gone, and no band's parley for Hob beside his own
+
+  @OR-13436 @P1 @defect
+  Scenario: Whoever is met on the road is answered by the answers to them, and by nothing else that is done meanwhile
+    Wanted: a gatherer was up a tree with dogs under it, with four ways to help her. Her sister's letter read out of the
+      pack first, the four were gone and the letter stood in their place: any act had counted as the answer | the careful
+      reader's cold play, 29 December (v3-16, P50 to P52)
+    Spec: test/small/opening-question.test.ts
+    In: a new game's opening
+    Test: waits for its answer while a thing of the pack is seen to
+    Status: closed (29 Dec, first-rooms-1229): Focusing.after. An act that leads the company off, or a fight, ends it still
+    When: M22-beta, Game
+
+  @OR-13437 @P2 @defect
+  Scenario: What a letter says is told on the page it is read from, and not on the page of who reads it
+    Wanted: the sister's letter stood on four pages running: the pack's, the sheet's, the pack's again and the road's | the
+      careful reader's cold play, 29 December (v3-16, P46 to P49)
+    Spec: test/small/exchange-act.test.ts
+    In: the act an exchange tells
+    Test: is told on the page of whoever carries the thing, in lines, and an act of the place is not
+    Status: closed (29 Dec, first-rooms-1229): SheetTold, for the painted page and the Spectrum alike. Read in a place, it is
+      told once more as the pack is shut, as whatever was done last is
+    When: M22-beta, Game

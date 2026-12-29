@@ -9,6 +9,7 @@ import { Journey } from '../src/session/journey';
 import type { PlaySession } from '../src/session/play-session';
 import './support/hosts-let-go';
 import { PlayerView } from '../src/presentation/player-view';
+import { GoldFollower } from './support/gold-follower';
 import { HeldWalk } from './support/held-walk';
 import { HonestPlayer } from './support/honest-player';
 import { Undertaken } from './support/undertaken';
@@ -31,12 +32,12 @@ describe('a scenario of its own beside a Westernesse life, in one process', () =
     const alone = await society();
     await alone.play('To the plots', 'Talk to Stan Mullery', 'Ask Stan Mullery about plot 14', 'Take your leave');
     const westAlone = await westernesse();
-    // Re-pinned on purpose: OR-8722's rename in the library's Common (Oakhythe is Streamhold).
-    await westAlone.play('To the landing at Streamhold', 'To Finnan\'s house');
+    // Re-homed 28 December (DR-510): a life begins in a village, whose heart is its green.
+    await westAlone.play('To Streamhold green', 'To Finnan\'s house');
 
     const allotment = await society(), west = await westernesse();
     await allotment.play('To the plots');
-    await west.play('To the landing at Streamhold');
+    await west.play('To Streamhold green');
     await allotment.play('Talk to Stan Mullery', 'Ask Stan Mullery about plot 14');
     await west.play('To Finnan\'s house');
     await allotment.play('Take your leave');
@@ -62,8 +63,9 @@ describe('a scenario of its own beside a Westernesse life, in one process', () =
 const campaign = 'data/campaigns/tethys.campaign.json';
 const rows = (f: Frame) => f.question?.place?.rows ?? [];
 const press = (host: EngineHost, f: Frame, label: string) => {
-  const row = rows(f).find(r => r.label === label);
-  expect(row?.command, `${label} among ${rows(f).map(r => r.label).join(' | ')}`).toBeDefined();
+  // The way back is led for the aim as well, and says so, where it goes beside it (HeldWay).
+  const row = rows(f).find(r => r.label === label || r.note === label.replace('Back to', 'To'));
+  expect(row?.command, `${label} among ${rows(f).map(r => `${r.label} (${r.note})`).join(' | ')}`).toBeDefined();
   return host.handle({ kind: 'perform', command: row!.command! }) as Promise<Frame>;
 };
 const session = (host: EngineHost) => (host as unknown as { session: PlaySession }).session;
@@ -112,7 +114,7 @@ class Led {
     const q = f.question?.place ?? f.question?.talk;
     const gold = q?.rows.find(r => (q.marks[r.id] ?? []).some(l => l.witnesses
       .some(w => w.aspects.includes('undertaking'))));
-    return (q?.rows.find(r => r.command?.startsWith('follow:')) ?? gold
+    return (GoldFollower.taking(f) ?? gold
       ?? q?.rows.find(r => r.command?.startsWith('take_leave')))?.command;
   }
   // The pages of a place's question: the rows of each, and those of Yourself's by their words.

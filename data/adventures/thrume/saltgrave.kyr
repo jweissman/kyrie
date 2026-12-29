@@ -52,7 +52,7 @@ Module thrume "Thrume" {
     Requires not dreamt(actor).
     Time 6.
     On success { Assert dreamt(actor). }
-    Result "You sleep, and you are standing in a palace of white stone with the sky so close above it you could touch the clouds. Under the floor something vast is beating, very slowly, and the whole palace rises and falls with it like a chest. Far away, at the end of a long hall, someone grey with no mouth turns to look at you, and you wake on the pallet with your heart going like a bird's.".
+    Result "You sleep, and you are standing in a palace of white stone with the sky so close above it you could touch the clouds. Under the floor something vast is beating, slowly, and the whole palace rises and falls with it like a chest. Far away, at the end of a long hall, someone grey with no mouth turns to look at you, and you wake on the pallet with your heart going like a bird's.".
   }
   Relation dreamt(group).
   Relation carting(group). Relation ringBroken(group).

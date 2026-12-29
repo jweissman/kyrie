@@ -17,7 +17,7 @@ import { MonoDriver } from './mono-driver';
 //   at a laptop's window: "it shouldn't make content hidden due to overflowing the area"; an answer and three notes
 //   had put the four under the window's foot).
 export interface MonoPage { at: string; mode: string; four: string[]; moved: string[]; numbered: string[];
-  ground: string[]; marks: number; outside: string[] }
+  ground: string[]; marks: number; outside: string[]; card?: number }
 export class MonoHour {
   readonly pages: MonoPage[] = [];
   private readonly taken = new Map<string, number>();
@@ -42,7 +42,7 @@ export class MonoHour {
       const turn = (e: Element) => /^(place:more|focus:page:)/.test(e.getAttribute('data-act') ?? '')
         || /^(more-talk|more-cards)$/.test(e.getAttribute('data-action') ?? '') || e.getAttribute('data-option') === 'more'
         || e.closest('[data-question="more"], .more-talk') !== null;
-      const store = !!document.querySelector('[data-action="trade-back"]');
+      const store = !!document.querySelector('[data-action="talk:back"]');
       const menus = [...document.querySelectorAll('[data-slot="menu"]')];
       const four = store ? [] : menus.flatMap(m => [...m.querySelectorAll('.choice-row')])
         .filter((e, i, all) => visible(e) && !turn(e) && all.indexOf(e) === i)
@@ -82,7 +82,9 @@ export class MonoHour {
         .filter(e => { const r = e.getBoundingClientRect();
           return r.top < -1 || (r.bottom > innerHeight + 1 && !scrolled(e, r.bottom - innerHeight)); })
         .map(e => `${(e as HTMLElement).innerText.replace(/\s+/g, ' ').trim().slice(0, 40)} at ${Math.round(e.getBoundingClientRect().top)}`);
-      return { four, numbered, ground, marks, outside };
+      // Where the place's card stands, on a screen that has it over the panel (HeadYield).
+      const card = document.querySelector('.world-page.scale-scene[data-over] .title-block')?.getBoundingClientRect().top;
+      return { four, numbered, ground, marks, outside, ...card === undefined ? {} : { card: Math.round(card) } };
     });
     const moved = await this.steady();
     await this.seen?.(at);
@@ -162,14 +164,14 @@ export class MonoHour {
   }
   // A talk: its first question not yet asked, once; then its leave.
   private async talk() {
-    const who = (await this.d.inspect()).choices.find(c => /#leave$/.test(c.id))?.id ?? 'someone';
+    const who = await this.page.locator('.talk .speaker h1').first().textContent().catch(() => undefined) ?? 'someone';
     const ask = this.page.locator('.talk .replies:not(.leave) li:not(.asked) > .choice-row').first();
     if (!this.talked.has(who) && await ask.count()) {
       this.talked.add(who);
       await ask.click(); await this.d.settle(); await this.page.waitForTimeout(600);
       return;
     }
-    if (await this.page.locator('[data-action="trade-back"]').count()) { await this.page.click('[data-action="trade-back"]'); }
+    if (await this.page.locator('[data-action="talk:back"]').count()) { await this.page.click('[data-action="talk:back"]'); }
     await this.d.key('Escape');
     await this.page.waitForTimeout(400);
   }

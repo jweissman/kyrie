@@ -4,17 +4,21 @@ import { Glanced } from '../support/glanced';
 import { MenuOracle } from '../support/menu-oracle';
 import { MenuTree } from '../../src/frame/menu-tree';
 import { QuestionMenu } from '../../src/frame/question-menu';
+import { Threads } from '../../src/frame/threads';
 
 // The resting scene's menu is the frame's (OR-1071): over the atlas's grid of kinds and places, with and without an
 // aim followed, the frame's tree drawn with each fold open, and with all of them, is the menu the page had built, and
-// its marks are the page's old folds (MenuOracle). The walks hold it at every turn (test/menu-tree).
-describe('the frame holds the resting menu', () => {
+// its marks are the page's old folds (MenuOracle). The walks hold it at every turn (test/menu-tree). And over the same
+// frames no thread of the Atlas is broken (Threads; how each is broken by hand is test/small/threads'): that spec had
+// drawn twenty of these thirty again for it (OR-13306).
+describe('the frame holds the resting menu, and no thread of its colours is broken', () => {
   for (const kind of ['companion', 'danger', 'payoff', 'knowledge', 'sign'] as Kind[]) {
     for (const at of ['green', 'lane', 'yard'] as Where[]) {
       for (const aim of [false, true]) {
         it(`with ${kind} at the ${at}${aim ? ', its aim followed' : ''}`, async () => {
           const t = await Atlas.start(kind, at, { aim }), frame = Glanced.of(t.session).frame();
           expect(MenuOracle.differences(frame)).toEqual([]);
+          expect(Threads.of(frame)).toEqual([]);
         });
       }
     }

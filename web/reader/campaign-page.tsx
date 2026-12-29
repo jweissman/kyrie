@@ -1,3 +1,4 @@
+import { Pressable } from './pressable';
 import type { MouseEvent } from 'react';
 import type { ReaderApp } from './reader-app';
 import { Toast } from './toast';
@@ -10,18 +11,18 @@ export class CampaignPage {
       <div className="opening campaign-page" data-mode="campaigns">
         <main className="campaign-sheet">
           <header className="opening-head">
-            <button type="button" className="back" data-action="back-to-title" onClick={app.opening.title}>Kyr</button>
+            <Pressable.Own className="back" data-action="back-to-title" onClick={app.opening.title}>Kyr</Pressable.Own>
             <h1>Where will the company go?</h1>
           </header>
           <ol className="cards">
             {campaigns.map((c, i) => (
               <li key={c.id}>
-                <button type="button" className={`card${c.recommended ? ' recommended' : ''}`} data-nav
+                <Pressable.Own className={`card${c.recommended ? ' recommended' : ''}`} data-nav
                   data-action="campaign" data-id={c.id} data-index={i} onClick={CampaignPage.pick.bind(null, app)}>
                   <span className="l">{c.title}{c.recommended && <em> start here</em>}</span>
                   <span className="blurb">{c.note}</span>
                   <span className="meta">{c.detail}</span>
-                </button>
+                </Pressable.Own>
               </li>
             ))}
           </ol>

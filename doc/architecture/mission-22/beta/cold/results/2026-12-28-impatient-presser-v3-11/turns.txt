@@ -1,0 +1,178 @@
+> look
+> shot
+> press SET OUT NOW
+> press #1
+> press Go on
+> press #1
+> shot
+> press Go on
+> press Set out
+> press Giles Marsh
+> shot
+> press Set out
+> press Light a torch
+> press Go on to
+> shot
+> press Attack
+> shot
+> press Engage
+> shot
+> press Company, strike
+> press Press on
+> press Go on
+> press To the founder's vault
+> press Search here
+> shot
+> press Collect the dead
+> press Light a candle
+> press Gather up
+> press Out to the church
+> press To the gate
+> press Sell a silver
+> shot
+> press Sell a silver
+> press Trade
+> shot
+> press Sell the dead man
+> press Sell the 3
+> press Sell the founder
+> press Buy
+> shot
+> press A lantern
+> press More
+> press More
+> press More
+> press More
+> press Haggle
+> press More
+> press A torch
+> press More
+> press A flask of lamp oil
+> press A flask of lamp oil
+> press Back
+> press Ask who would
+> press Leave it there
+> press Hilary
+> press To Brookland green
+> press To the church
+> press Emeny
+> press Ask whether
+> press Down to the crypt
+> shot
+> press To the bone-house
+> press To the founder's vault
+> press To the stair
+> press Into the old halls
+> press Gather up
+> press To the hall of doors
+> shot
+> press To the echoing gallery
+> press To the head of the stair
+> press Lift the settled
+> press Slip past
+> press Push the switch
+> shot
+> press To the choir
+> press Engage
+> shot
+> press Company, strike
+> shot
+> press Strike with
+> press Go on
+> press To the singing-school
+> press Gather up the coins
+> press Pull the wall
+> press Back to the choir
+> press Knock
+> press Engage
+> press Company, strike
+> press Fight on
+> shot
+> press Fight on
+> press Fight on
+> press Company, strike
+> press Strike with
+> press Go on
+> press Fill a lantern
+> press To the cantors
+> press People, things
+> shot
+> press Talk to Giles
+> press Take your leave
+> press Resolve to ask Aiden
+> press To the church
+> press Out to the church
+> press Attack the door-spider
+> press Gather up the coins
+> press To the church
+> press Attack the little
+> press Engage
+> press #1
+> press Fight on
+> press Go on
+> press To the church
+> press To Brookland green
+> press To Aiden
+> press Ask Aiden
+> shot
+> press Claim from Aiden
+> press Something else
+> press Something else
+> press Something else
+> press Leave it there
+> press Ways, people
+> press Back
+> press To Brookland green
+> press To the church
+> press Talk to Clovis about a bed
+> press Something else
+> shot
+> press Something else
+> press Something else
+> press Something else
+> press Something else
+> press Take your leave
+> press Ways, people, things
+> press #5
+> press Next page
+> press Next page
+> shot
+> press Things and time
+> press Wait or rest
+> press Rest six hours
+> shot
+> press Take Blade
+> press Have Hilary Ellery take Appraiser
+> press Have Emeny Godsell take Spell
+> press #5
+> press People, things
+> press Talk to Hilary
+> press Ask about the letter
+> press To join the company
+> press Set out for the stair
+> press Fill and light
+> press Read the marks
+> press Into the old halls
+> press To the head of the stair
+> press Down to the foot
+> press Attack the walking
+> press Engage
+> press #1
+> press Fight on
+> press Company, strike
+> press Fight on
+> press #1
+> press Ask Godwin
+> press Ask him
+> press Lift the stone bar
+> press To the church
+> press Read Hilary Ellery the letter
+> press To Aiden
+> press Go on to Aiden
+> shot
+> press Tell Aiden of the lamp
+> press The party and your aim
+> shot
+> press See your aims
+> shot
+> press Follow your aim to bring the tuning

@@ -53,11 +53,13 @@ describe('a way on opened, and held still', () => {
       }
     }
   }, 60000);
-  // Never gold, being a fight; and never "does not bar the way out", which is not where the aim goes.
+  // The fight is never gold; and never "does not bar the way out", which is not where the aim goes.
   it('is said to be held where nothing but a fight goes by, the fight first where it should be won', async () => {
     const said = 'The gatehouse bear stands in your aim\'s way, and will not let you by.';
     expect(await freed(site(1), 'warrior')).toEqual({ gold: [], said,
       rows: ['Attack the gatehouse bear', 'To the reading-room'] });
-    expect(await freed(site(6), 'warrior')).toEqual({ gold: [], said, rows: ['To the reading-room'] });
+    // And beyond the one who goes, the way back is gold, and that is said (OR-13414).
+    expect(await freed(site(6), 'warrior')).toEqual({ gold: ['To the reading-room'], rows: ['To the reading-room'],
+      said: 'The gatehouse bear warns you off, and is beyond you as you are: go back while you can.' });
   }, 60000);
 });

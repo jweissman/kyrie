@@ -7,7 +7,7 @@ import { SpecPlay } from '../../src/session/spec-play';
 // where it does not, and an opening begins the life its spec names. The journey is a stand-in that keeps what it is
 // told to show, so that no world is drawn: what each claim reads, not the adventure, is under test.
 class Shown {
-  taken: { label: string; page: string; told: string; grave?: string }[] = [];
+  taken: { label: string; page: string; told: string; grave?: string; event?: unknown }[] = [];
   offered = ['Hold the line', 'Hold the door', 'Sail on'];
   clock = 0;
   played: string[] = [];
@@ -16,6 +16,7 @@ class Shown {
       this.played.push(s);
       this.clock += 60;
       this.taken.push({ label: s, page: `the page of ${s}`, told: s === 'Wait' ? 'the lamps hum like a hive' : '',
+        ...s === 'Bluff' ? { event: { combat: [{ type: 'check', skill: 'deception', success: false }] } } : {},
         ...s === 'Lend the loaf' ? { grave: 'It is lent and not given.' } : {} });
     }
     return '';
@@ -69,5 +70,13 @@ describe('the spec dialect\'s later claims, played both ways', () => {
   it('bounds the minutes passed since a mark', async () => {
     await play('Mark minutes. Play "Wait", "Wait", "Wait". Expect measure minutes >= 180 more. Expect measure minutes < 200 more.');
     await fails('Mark minutes. Play "Wait". Expect measure minutes >= 180 more.');
+  });
+  // Two authors hunted for a seed where a line of the language settles it: the failure is where they are told of it.
+  it('says of a claim that fails after a check which step the die decided, and how a spec says it (OR-13550)', async () => {
+    const why = (body: string) => play(body).then(() => '', (e: Error) => e.message);
+    expect(await why('Play "Bluff". Expect choice "Fly".')).toContain('the die decided "Bluff" (deception: it failed)');
+    expect(await why('Play "Bluff". Expect choice "Fly".')).toContain('"Roll pass."');
+    expect(await why('Roll fail. Play "Bluff". Expect choice "Fly".')).not.toContain('the die');
+    expect(await why('Play "Wait". Expect choice "Fly".')).not.toContain('the die');
   });
 });

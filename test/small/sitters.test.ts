@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'bun:test';
 import { existsSync } from 'node:fs';
+import measured from '../../data/paintings/paint.json';
+import seen from '../../data/paintings/seen.json';
+import { CompanySitters } from '../../src/paintings/company-sitters';
 import { Likeness } from '../../src/paintings/likeness';
 import { LikenessWords } from '../../src/paintings/likeness-words';
 import { Sitters, type Sought } from '../../src/paintings/sitters';
@@ -15,13 +18,26 @@ const ask = (role: string, more: Partial<Sought> = {}) =>
   Sitters.of({ role, sex: 'man', folk: 'human', key: `one ${role}`, ...more });
 describe('a sitter for whoever they fit', () => {
   it('has every sitter looked at, with a sex, an age and callings, served in both sizes and cut out', () => {
-    expect(ids.length).toBe(108);
+    expect(ids.length).toBe(237);
     for (const id of ids) {
       const s = Likeness.sitter(id)!;
       expect([id, s.sex, s.age].join(' ')).toMatch(/^sitting-[\w-]+ (?:man|woman) (?:child|young|adult|old)$/);
       expect(Sitters.callings[id]!.size, id).toBeGreaterThan(4);
-      for (const at of [id, `large/${id}`, `cut/${id}`]) { expect(existsSync(`web/reader/paintings/${at}.webp`), at).toBe(true); }
+      for (const at of [id, `large/${id}`, `cut/${id}`]) {
+        expect(existsSync(`web/reader/paintings/${at}.webp`), at).toBe(true);
+      }
     }
+  });
+  // A company is laid out by where each looks (DR-537), and stands on one ground with its heads of one size: whoever
+  // was painted from further off is of none until they are painted again.
+  it('says where every sitter looks, and keeps whoever was painted from further off out of a company', () => {
+    const looks = { left: 0, viewer: 0, right: 0 };
+    for (const id of Object.keys(CompanySitters.stands)) { looks[Likeness.sittings[id]!.gaze]++; }
+    for (const id of ids) { expect(['left', 'viewer', 'right'], id).toContain(Likeness.sittings[id]!.gaze); }
+    expect(Math.min(...Object.values(looks))).toBeGreaterThan(11);
+    const far = Object.entries(seen.paintings).filter(([, s]) => 'near' in s).map(([id]) => id);
+    expect(far.length).toBe(18);
+    expect(far.filter(id => CompanySitters.stands[id])).toEqual([]);
   });
   it('is of their calling and their sex, for every calling the sitters sit for', () => {
     for (const calling of callings) {
@@ -137,6 +153,26 @@ describe('a sitter for whoever they fit', () => {
     for (const id of ids) { expect(Likeness.portrait(id).cut).toBe(`paintings/cut/${id}.webp`); }
     const old = [...Likeness.sitters.keys()].filter(id => !Sitters.is(id));
     expect(old.filter(id => Likeness.portrait(id).cut)).toEqual([]);
+  });
+  // A page sets them by their own edges (DR-548, OR-13523; the owner, 29 December: "some of the seated figures have
+  // sharp discontinuities … flush with the bottom and right"), measured once from the copy.
+  it('has its edges measured, for every one, and a side cut straight never left in the open unsaid', () => {
+    const paint = measured.paint as Record<string, number[]>, sides = { left: 0, right: 0 };
+    expect(Object.keys(paint).sort()).toEqual([...ids].sort());
+    for (const id of ids) {
+      const p = Likeness.portrait(id).paint!, [left, right] = paint[id]!.slice(5) as [number, number];
+      expect(p.right - p.left > .3 && p.foot > .98 && p.crown < p.foot, id).toBe(true);
+      // The face stands under the crown and is a face's length from it, whatever is held over the head.
+      const face = Likeness.portrait(id).focus / 100 - p.crown;
+      expect(face > .02 && face < .22, `${id}: ${face}`).toBe(true);
+      // The side more of it is cut by lies along the page's own edge or the black; the other, where it is cut, is said.
+      const l = left >= Likeness.sliver, r = right >= Likeness.sliver;
+      expect(p.cut, id).toBe(l && r ? 'both' : l ? 'left' : r ? 'right' : undefined);
+      if (p.cut) { expect(p.side, id).toBe(left > right ? 'left' : 'right'); }
+      sides[p.side]++;
+    }
+    expect(Math.min(sides.left, sides.right)).toBeGreaterThan(50);
+    expect([...Likeness.sitters.keys()].filter(id => !Sitters.is(id) && Likeness.portrait(id).paint)).toEqual([]);
   });
   // Whoever no sitter fits is an old master's of the years said of them, in their role or as they are met: a small grey
   // woman over her spectacles had been a girl with a guitar, and an old boatwoman a grown rogue (OR-11096).

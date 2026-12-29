@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "name": "The Common Fire",
+  "pitch": {
+    "heading": "The Common Fire",
+    "text": "On Sweeping Day every fire in Smoor is put out, and the town's one ember is carried down the Flue to the warm Seam to wait for the six o'clock bell. The Master Sweep is in bed, a roof has fallen on the way down, and the child who carries the ember has been burning her own clothes to keep it alive. Every hearth in town is a door."
+  },
+  "modules": [
+    {
+      "id": "smoor",
+      "bundle": "../adventures/smoor/module.json"
+    }
+  ],
+  "party": [
+    {
+      "name": "Tester",
+      "raceId": "elf",
+      "classId": "ranger",
+      "backgroundId": "hunter"
+    }
+  ]
+}

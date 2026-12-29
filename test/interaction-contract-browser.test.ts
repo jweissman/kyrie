@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import type { Page } from 'playwright-core';
 import { SiteBuild } from '../src/cli/site-build';
 import { MonoBrowser } from './support/mono-browser';
+import { SetOut } from './support/set-out';
 
 // One action system (the owner, 15 November): every control that changes the game references an action identity in
 // the observation now (kyrieMono.inspect().observed), and no executable control stands outside it. Controls that only
@@ -64,7 +65,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('every control references the observ
     const { page, driver, errors } = await MonoBrowser.page(browser, { width: 1280, height: 800 },
       { site, pointer: true, query: '?world=a1&origin=lost' });
     await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
-    await page.click('[data-action="start"]');
+    await SetOut.now(page);
     await page.waitForSelector('[data-mode="explore"]', { timeout: 60000 });
     await driver.settle();
     const found: Record<string, string[]> = { scene: await Census.bypassing(page) };

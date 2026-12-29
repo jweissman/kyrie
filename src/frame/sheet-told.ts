@@ -13,12 +13,15 @@ export class SheetTold {
     'light_item', 'read_item', 'transfer_item', 'take_from', 'put_item']);
   // What a member learns or casts, from theirs.
   static readonly grows: ReadonlySet<string> = new Set(['learn_spell', 'take_feat', 'prepare_spell', 'field_spell']);
-  static of(leaf: Pick<Leaf, 'exchange'>): Exchange | undefined {
+  // pack: whether the page is of what they carry. What a letter says is told there, where it is read, and not again on
+  // the page of who they are: a sister's had stood on four pages running (OR-13437).
+  static of(leaf: Pick<Leaf, 'exchange'>, { pack }: { pack: boolean }): Exchange | undefined {
     const ex = leaf.exchange;
-    return ex?.act && (this.things.has(ex.act) || this.grows.has(ex.act)) ? ex : undefined;
+    return ex?.act && (this.things.has(ex.act) && (pack || ex.act !== 'read_item') || this.grows.has(ex.act)) ? ex
+      : undefined;
   }
   // The same in lines, for a client that draws no more of it, within an act's room.
-  static lines(leaf: Pick<Leaf, 'exchange'>): string[] {
-    return ToldLines.said(this.of(leaf)?.lines ?? []).map(l => l.text);
+  static lines(leaf: Pick<Leaf, 'exchange'>, page: { pack: boolean }): string[] {
+    return ToldLines.said(this.of(leaf, page)?.lines ?? []).map(l => l.text);
   }
 }

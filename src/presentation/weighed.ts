@@ -1,8 +1,10 @@
 // A question a page asks of a fight, by the method of DangerSense that answers it: its whole forecast, struck at first
 // (there) or as it falls on whoever comes in (falling); whether it asks before it is begun, either way (asks, coming);
-// and which side of a line its odds are (beyond, doubted).
+// whether the one who plays would fall in it (fells); and which side of a line its odds are (beyond, doubted), or lie
+// by the first few of its fights (outclassed).
 export interface Weighs {
-  readonly of: 'there' | 'falling' | 'asks' | 'coming' | 'beyond' | 'doubted'; readonly group: string;
+  readonly of: 'there' | 'falling' | 'asks' | 'coming' | 'fells' | 'beyond' | 'doubted' | 'outclassed';
+  readonly group: string;
 }
 
 // What a game's pages have lately asked of its fights, by band, the last asked first: what the next page will ask again
@@ -13,7 +15,7 @@ export class Weighed {
   static readonly most = 30;
   // Those answered by yes or no, by as few fights as settle each: a page may ask any of them in place of another, as
   // the first come out.
-  private static readonly verdicts = ['beyond', 'doubted', 'asks', 'coming'] as const;
+  private static readonly verdicts = ['beyond', 'fells', 'doubted', 'asks', 'coming'] as const;
   private readonly asked = new Map<string, Set<Weighs['of']>>();
   note({ of, group }: Weighs): void {
     const had = this.asked.get(group) ?? new Set();

@@ -12,6 +12,22 @@ import type { Fighter } from '../model';
 // the effect"): a condition laid by a save marked `again` keeps the save and its difficulty, and its holder, on each
 // turn it loses to it, saves again; a success ends it, and the turn is spent on the effort.
 export class ShakingOff {
+  // A rout can name both a summoner and a creature already removed with its owner.
+  static depart(actor: Fighter, context: EffectContext): boolean {
+    const at = context.fighters.indexOf(actor);
+    if (at < 0) { return false; }
+    context.fighters.splice(at, 1);
+    this.release(actor, context);
+    return true;
+  }
+  // A physical hold ends on death or departure. A spell hand can outlive its caster.
+  static release(holder: Fighter, context: EffectContext) {
+    for (const target of context.fighters) {
+      if (!target.statuses.some(s => s.grapple && s.by === holder.id)) { continue; }
+      for (const s of target.statuses) { if (s.grapple && s.by === holder.id) { s.remaining = 0; } }
+      Effecting.given.expire(target, s => !!s.grapple && s.by === holder.id, context);
+    }
+  }
   static validate(effect: Effect) {
     if (effect.kind !== 'apply' || effect.escape === undefined) { return; }
     const check = effect.escape;

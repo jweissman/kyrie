@@ -18,7 +18,7 @@ Feature: Pacing that breathes: quiet, preparation and watching that set up tensi
   Scenario: A trader with no fresh answer or useful bargain lets the conversation end
     Spec: test/small/trade-drawn.test.ts
     In: the counters here, drawn by a talk
-    Test: leads with taking leave when a trader has only old answers and nothing useful to trade
+    Test: leads with the way on from the talk when a trader has only old answers and nothing useful to trade
     Sources: OR-10370
 
   @OR-3187 @P3 @direction
@@ -42,7 +42,7 @@ Feature: Pacing that breathes: quiet, preparation and watching that set up tensi
   Scenario: A trader has finished speaking and the company can take its leave
     Spec: test/small/trade-drawn.test.ts
     In: the counters here, drawn by a talk
-    Test: leads with taking leave when a trader has only old answers and nothing useful to trade
+    Test: leads with the way on from the talk when a trader has only old answers and nothing useful to trade
     Sources: OR-10370
 
   @OR-5445 @P2 @direction

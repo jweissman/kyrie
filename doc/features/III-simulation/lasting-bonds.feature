@@ -54,6 +54,16 @@ Feature: Relationships that outlive the situations that made them
     Status: open (27 Dec)
     When: M22-beta, Game
 
+  @OR-12479 @P2 @requirement
+  Scenario: Whoever goes out a second time can say what they went for, and what of the first trip sent them
+    Wanted: The best thing any blind player has said of the village is why they left it again: a lamp for a healer whose
+      mother was lost under the stones. Every play now ends by saying what was learned below, what had changed at home
+      and why it went out again, or did not, beside its marks and never in them. Acceptance: three blind plays in a row,
+      of one revision, each going out again for something it was told or found | a review the owner passed on,
+      29 December (asks/2026-12-29-one-act-known-by-all.md, DR-544)
+    Status: open (29 Dec): asked of every play from the impatient presser of 29 December on
+    When: M22-beta, Game
+
   @OR-12940 @P2 @defect
   Scenario: Whoever the captain lets go home is home, and his father knows it
     Wanted: Cook well enough at the Leaving Supper and the captain grants one thing: asked for Nat Tuck, she sends him

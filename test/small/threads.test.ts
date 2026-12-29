@@ -1,28 +1,21 @@
 import { describe, expect, it } from 'bun:test';
-import { Atlas, type Kind, type Where } from '../support/atlas';
+import { Atlas } from '../support/atlas';
 import { Glanced } from '../support/glanced';
 import { Threads } from '../../src/frame/threads';
 import { Fold } from '../../src/presentation/fold';
+import { MenuTree } from '../../src/frame/menu-tree';
+import type { Menu } from '../../src/frame/menu-model';
 import { TalkFocus } from '../../src/presentation/talk-focus';
 import type { Choice } from '../../src/presentation/choice-list';
 import type { Frame } from '../../src/creation/protocol';
 
 // The Atlas's threads over one frame (Threads; the owner, 30 November: "the indicator threads should never lie or be
-// broken"), on a fragment: over the atlas's hamlet, each kind of opportunity at each place, with and without its aim,
-// no thread is broken; a thread broken by hand is said by its kind; and the three causes the walks found, held at
-// their cause (thread-1130): every view reads one fold, an act that cannot be done bears no colour, and a talk's few
-// put what bears a colour before what bears none. The walks hold the same at every turn (test/thread-census).
+// broken"): a thread broken by hand is said by its kind; and the three causes the walks found, held at their cause
+// (thread-1130): every view reads one fold, an act that cannot be done bears no colour, and a talk's few put what bears
+// a colour before what bears none. That none is broken over the atlas's hamlet, each kind of opportunity at each place,
+// with and without its aim, is test/small/menu-tree's, of the frames it draws; and at every turn of the walks,
+// test/thread-census's.
 describe('the Atlas threads', () => {
-  for (const kind of ['companion', 'danger', 'payoff', 'knowledge', 'sign'] as Kind[]) {
-    for (const at of ['green', 'lane'] as Where[]) {
-      it(`hold with ${kind} at the ${at}, with and without its aim`, async () => {
-        for (const aim of [false, true]) {
-          const t = await Atlas.start(kind, at, { aim });
-          expect(Threads.of(Glanced.of(t.session).frame())).toEqual([]);
-        }
-      });
-    }
-  }
   it('are said broken where a talk\'s row is drawn plain over a reply that teaches, and where two views differ',
     async () => {
       const t = await Atlas.start('knowledge', 'green'), frame = Glanced.of(t.session).frame(), q = frame.question!;
@@ -43,6 +36,18 @@ describe('the Atlas threads', () => {
     expect(aspects(teaches)).toEqual(['knowledge']);
     expect(aspects({ ...teaches, disabled: 'It costs 50 coin, and you have 21.' })).toEqual([]);
     expect(aspects({ ...teaches, command: 'osric_ford_again', again: true })).toEqual([]);
+  });
+  // The brothers' letter, led out of the talk with whoever it is for: it pays, as the glance leads it, and teaches the
+  // way, as its row does; its first page's row had been green alone (s0's order life, 29 December: OR-13491).
+  it('draw what is led out of a talk by all its row bears, where the menu itself holds no such row', () => {
+    const give: Choice = { id: 'osric/0:Give', label: 'Give Osric the letter', tone: 'person', command: 'give_letter',
+      teaches: true };
+    const menu = { choices: [], scene: { subjects: [{ id: 'osric', choices: [give] }], near: [], far: [], you: [] } };
+    const act = { choice: give.id, command: give.command, label: give.label, aspects: ['payoff'] };
+    const frame = { leaf: { glance: { acts: [act] } }, screen: { exits: [], party: [] } } as unknown as Frame;
+    const marks = MenuTree.marks(frame, menu as unknown as Menu, menu.scene as unknown as Menu['scene']);
+    expect(Threads.colours(marks.led[give.id])).toEqual(['green', 'blue']);
+    expect(Threads.colours(marks.led[give.id])).toEqual(Threads.colours(marks.rows[give.id]));
   });
   it('put what bears a colour among a talk\'s few before what bears none', () => {
     const topic = (n: number): Choice => ({ id: `t${n}`, label: `Ask about ${n}`, tone: 'person', command: `t${n}` });

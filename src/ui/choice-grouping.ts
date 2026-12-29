@@ -2,14 +2,15 @@ import { NewsFold } from './news-fold'; import { Lessons } from './lessons';
 import { SecondPerson, type Operator, type Predicate } from 'kyr-lang';
 import { Presses, type Held } from '../presentation/press';
 import { PurchaseCompare } from './purchase-compare'; import { PronounWords } from './pronoun-words';
-import { ActionTime } from '../time';
+import { ActionTime } from '../time'; import { Services } from '../record';
 import { Provocation } from '../process';
-import { ChoiceFight } from './choice-fight';
+import { ChoiceFight } from './choice-fight'; import { FindsRow } from './finds-row';
+import { ServiceRows } from './service-rows';
 import type { ExitActs } from '../presentation/passages';
 import type { Act } from '../presentation/screen-types';
 import { Exposure } from './exposure';
 import { Carriers } from '../presentation/carriers'; import { ItemUses } from '../presentation/item-uses';
-import { ActTree } from './act-tree'; import { Leaders } from './leaders';
+import { ActTree } from './act-tree'; import { Leaders } from './leaders'; import { HeroWord } from '../presentation/hero-word';
 import { ChoiceIds } from '../presentation/choice-ids';
 import { ChoiceWords } from '../presentation/choice-words';
 import { ChoiceTries } from '../presentation/choice-tries';
@@ -35,10 +36,6 @@ export class ChoiceGrouping {
     lead: { slot: 'target', param: 'companion', path: ['Ask {them} to come with you'] },
     // What joining costs, where it costs anything (the terminal line: Cyril's 6 coin was said only in her reply).
     recruit: { slot: 'target', param: 'recruit', path: ['Ask {recruit} to join the company{hirefee}'] },
-    buy_goods: { slot: 'target', param: 'seller', path: ['Buy', 'A {goods} — {goodsfee} coin'] },
-    take_lodging: { slot: 'target', param: 'host', path: ['Take {service} — {fee} coin'] },
-    take_healing: { slot: 'target', param: 'healer', path: ['Ask for {service} — {fee} coin'] },
-    take_raising: { slot: 'target', param: 'healer', path: ['Ask them to raise {lost} from the dead — {fee} coin'] },
     camp: { slot: 'camp', path: ['Make camp for the night'] },
     part_ways: { slot: 'target', param: 'companion', path: ['Let {them} make {their} own way'] },
     send_off: { slot: 'target', param: 'companion', path: ['Tell {them} not to wait for you'] },
@@ -63,9 +60,6 @@ export class ChoiceGrouping {
     give_food: { slot: 'target', param: 'recipient', path: ['Give one ration'] },
     attack: { slot: 'target', param: 'opponent', path: ['Attack'], risk: true },
     buy: { slot: 'target', param: 'merchant', path: ['Buy', '{goods} — 2 coin'] },
-    buy_item: { slot: 'target', param: 'merchant', path: ['Buy', '{find} — {price} coin', 'for {recipient}{versus}'],
-      also: { param: 'find', path: ['Buy from {merchant} — {price} coin', 'for {recipient}'],
-        yours: ['Buy from {merchant} — {price} coin', ''] } },
     // Haggling is the trade's, held by the trader beside what they sell, never a row of the place for each ware (the
     // owner's playtest, 25 November: "haggle with Helga for the price of x" three times in the first town's menu).
     haggle_wares: { slot: 'target', param: 'merchant', path: ['{choice}'] },
@@ -99,11 +93,7 @@ export class ChoiceGrouping {
     take_out: { slot: 'target', param: 'find', path: ['Take {find} from {box}', 'for {recipient}'] },
     put_in: { slot: 'target', param: 'box', path: ['Put in', '{cargo}'] },
     search: { slot: 'camp', path: ['Search here'] },
-    ...ChoiceTries.rules, ...ArcanaRows.rules,
-    // What it fetches is said before it is sold (the follow-up review sold a lamp and learned its price after).
-    sell: { slot: 'target', param: 'buyer', path: ['Sell {ware} — {sellfee} coin'] },
-    sell_valuable: { slot: 'target', param: 'buyer', path: ['Sell {ware} — {worthfee} coin'] },
-    sell_ware: { slot: 'target', param: 'buyer', path: ['Sell {ware} — {worthfee} coin'] },
+    ...ChoiceTries.rules, ...ArcanaRows.rules, ...FindsRow.sales, ...ServiceRows.rules,
     open_door: { slot: 'target', param: 'door', path: ['Open'] },
     close_door: { slot: 'target', param: 'door', path: ['Close'] },
     unlock_door: { slot: 'target', param: 'door', path: ['Unlock with {key}'] },
@@ -141,8 +131,10 @@ export class ChoiceGrouping {
     find_food: { slot: 'camp', path: ['{choice}'] }, see_to_hurts: { slot: 'camp', path: ['{choice}'] },
     send_for: { slot: 'camp', path: ['{choice}'] }, send_back: { slot: 'camp', path: ['{choice}'] },
     // Never beside the way in, as a place's own is (draw_out): the way stays a way, led to as for anybody else. By
-    // the place, for the company knows no more of it: "the band next door" was of nobody told of (OR-11648).
-    rouse: { slot: 'camp', param: 'whence', path: ['Rouse what is near', 'In {whence}'], alone: 'Rouse {whence}' },
+    // the place, for the company knows no more of it: "the band next door" was of nobody told of (OR-11648). In the
+    // words of a place's own act, which does the same: "Rouse the bone-house" stood beside "To the bone-house".
+    rouse: { slot: 'camp', param: 'whence', path: ['Draw them out', 'Of {whence}'],
+      alone: 'Draw them from {whence}' },
     teach_companion: { slot: 'camp', param: 'pupil', path: ['Teach a companion', '{skill}, to {pupil}'] },
     look_over: { slot: 'item', param: 'ware', path: ['Look it over'], alone: 'Look {ware} over' },
     // What one who lies senseless was carrying is taken from the pack, under the thing in their keeping, beside what
@@ -164,7 +156,7 @@ export class ChoiceGrouping {
     const several = new Set([...ways].filter(([, w]) => w.size > 1).map(([d]) => d));
     const struck = this.struck(rows), hands = context.carrier ? Carriers.hands(rows, context.carrier) : undefined;
     const each = { ...context, several, struck, ...hands ? { hands } : {} };
-    for (const row of Leaders.only(rows, context)) { this.place(out, row, each); }
+    for (const row of HeroWord.most(Leaders.only(rows, context), context)) { this.place(out, row, each); }
     NewsFold.of(out.targets, context.names, context.news?.lands, context.news?.hearsay);
     for (const acts of [...out.targets.values(), ...out.items.values(), ...out.members.values(), out.camp,
       ...[...out.exits.values()].map(e => e.acts)]) { ActTree.distinguish(acts); }
@@ -196,11 +188,12 @@ export class ChoiceGrouping {
     // A way in reckoned for what is heard there (Provocation.arrival) is said so and stays a way: a risk, it would be
     // led never, and the aim led back to it from outside (OR-2761); a ward is led before it (Wards).
     // And one known to be there (WayPast).
-    const going = (action.schema ?? action.id) === 'go', past = going && b.destination ? context.past?.(b.destination) : undefined;
-    const reckoned = context.reckon && (ChoiceFight.of(action, Provocation.read(action, context), context.reckon)
-      ?? (past && ChoiceFight.past(past, context.reckon)));
+    const going = (action.schema ?? action.id) === 'go';
+    const read = Provocation.read(action, context), toss = !!read.failing && ChoiceFight.toss(context.odds?.(action));
+    const reckoned = action.resolve?.name === 'reflection' ? ChoiceFight.doubles : context.reckon && (ChoiceFight.of(action, read, context.reckon, context.asks)
+      ?? ChoiceFight.known(going ? b.destination : undefined, context));
     const risk = !going && !!reckoned && ChoiceFight.risky(reckoned, context.odds?.(action));
-    if (reckoned) { Object.assign(leaf, { reckoned, ...risk ? { risk: true } : {} }); }
+    Object.assign(leaf, reckoned && { reckoned }, risk && { risk }, toss && { toss });
     const on = Object.entries(b).filter(([k]) => k !== 'actor' && k !== 'site').map(([, v]) => v);
     if (!this.rules[action.schema ?? action.id] && !action.grave && !('risk' in leaf)
       && (this.hurts(action) || on.some(v => context.struck?.has(v)))) { Object.assign(leaf, { risk: true }); }
@@ -269,9 +262,9 @@ export class ChoiceGrouping {
   }
   // What doing it takes, in coin and of the day, whether there is one try at it, and whether it rules out others said
   // there.
-  private static stakes({ fee, final, spends, looks, hand, decides }: Row['choice']): Partial<Act> {
-    return { ...fee ? { costs: fee } : {}, ...final ? { final } : {}, ...spends ? { spends } : {},
-      ...looks ? { looks } : {}, ...hand ? { hand } : {}, ...decides ? { decides } : {} };
+  private static stakes({ fee, final, spends, follows, looks, hand, decides }: Row['choice']): Partial<Act> {
+    return { ...fee ? { costs: fee } : {}, ...spends ? { spends } : {}, ...decides ? { decides } : {},
+      ...final ? { final } : {}, ...follows ? { follows } : {}, ...looks ? { looks } : {}, ...hand ? { hand } : {} };
   }
   private static place(out: Grouped, row: Row, context: GroupingContext) {
     const { choice, action } = row;
@@ -281,8 +274,9 @@ export class ChoiceGrouping {
       ...(action.description ? { about: action.description } : {}),
       ...(row.by?.length && !context.solo ? { by: row.by } : {}), ...row.cast ? { cast: row.cast } : {},
       ...(bound.length ? { bound } : {}), ...(action.grave ? { grave: action.grave } : {}), ...this.press(action),
-      ...(action.answers ? { answer: true } : {}), ...ChoiceGrouping.owned(action), ...ChoiceIds.again(action),
-      ...ChoiceGrouping.stakes(choice), ...context.waits?.(action) ? { awaited: true as const, deed: false } : {},
+      ...(action.answers || Services.answers.has(action.schema ?? '') ? { answer: true } : {}),
+      ...ChoiceGrouping.owned(action), ...ChoiceIds.again(action), ...ChoiceGrouping.stakes(choice),
+      ...context.waits?.(action) ? { awaited: true as const, deed: false } : {},
       ...context.rows ? {} : { ...ChoiceGrouping.grounded(action, context), ...Lessons.of(action, context.names) } };
     const schema = action.schema ?? action.id, b = action.bindings ?? {}, by = action.speaker;
     ChoiceGrouping.warn(leaf, action, context);
@@ -428,13 +422,19 @@ export class ChoiceGrouping {
       key === 'price' ? String(data.context.prices.get(data.b.find ?? '') ?? 0) :
       key === 'fee' ? String(data.context.fees?.get(data.b.service ?? '') ?? 0) :
       key === 'goodsfee' ? String(data.context.fees?.get(`${data.b.seller}:${data.b.goods}`) ?? 0) :
+      key === 'lotfee' ? String(this.lot(data)) :
       key === 'sellfee' ? String(data.context.fees?.get(`pays:${data.b.buyer}:${data.b.form}`) ?? 0) :
       key === 'worthfee' ? String(data.context.fees?.get(`worth:${data.b.form}`) ?? 0) :
+      key === 'finds' || key === 'findsfee' ? String(data.context.fees?.get(`${key}:${data.b.buyer}`) ?? 0) :
       key === 'hirefee' ? ` — ${data.context.fees?.get(`hire:${data.b.recruit}`) ?? 0} coin`.replace(/^ — 0 coin$/, '') :
       key === 'them' || key === 'their' ? PronounWords.of(data.context.world, data.b.companion, key) :
       key === 'versus' ? PurchaseCompare.said(this.compared(data)) :
       key === 'instead' ? PurchaseCompare.instead(data.context, data.b.tool ?? '') :
         data.context.names.get(data.b[key] ?? key) ?? data.b[key] ?? key);
+  }
+  // So many of a good by the one, at what each of them costs: a lot is called by its number.
+  private static lot({ b, context: { fees, names } }: Filling): number {
+    return (fees?.get(`${b.seller}:rations`) ?? 0) * Number(names.get(b.lot ?? '') ?? 0);
   }
   // What a thing for sale is beside what its buyer has on (PurchaseCompare.of), as a field of its own (Act.versus).
   private static versus(schema: string, data: Filling): { versus?: string } {

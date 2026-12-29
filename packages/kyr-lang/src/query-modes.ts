@@ -1,5 +1,6 @@
 import type { Predicate, Query, Value, WorldDefinition } from './world-definition';
 import { ComputedRelations } from './computed-relations';
+import { QueryIndex } from './query-index';
 
 interface Modes { negated: string[]; binds: string[]; named: string[] }
 
@@ -28,7 +29,7 @@ export class QueryModes {
       case 'and': case 'or': return this.reads(module, p.left) || this.reads(module, p.right);
       case 'call': {
         if (ComputedRelations.has(p.name)) { return true; }
-        const query = this.query(module, p.name);
+        const query = QueryIndex.of(module, p.name);
         return !!query && this.of(module, query.body).negated.length > 0;
       }
       default: return false;
@@ -56,16 +57,8 @@ export class QueryModes {
     if (!modes) { modes = this.modes(module, p, new Set()); kept.set(p, modes); }
     return modes;
   }
-  // A module's queries by name, and what each one's body does, read once (a query that asks itself, however deeply,
-  // is read as binding and negating nothing more of its own).
-  private static readonly queries = new WeakMap<readonly Query[], Map<string, Query>>();
-  private static query(module: WorldDefinition, name: string): Query | undefined {
-    let byName = this.queries.get(module.queries);
-    if (!byName || byName.size !== module.queries.length) {
-      byName = new Map(module.queries.map(q => [q.name, q])); this.queries.set(module.queries, byName);
-    }
-    return byName.get(name);
-  }
+  // What a query's body does, read once (one that asks itself, however deeply, is read as binding and negating nothing
+  // more of its own).
   private static body(module: WorldDefinition, query: Query, asking: Set<string>): Modes {
     const kept = this.read.get(module)?.get(query.body);
     if (kept) { return kept; }
@@ -102,7 +95,7 @@ export class QueryModes {
   }
   private static call(module: WorldDefinition, p: Extract<Predicate, { kind: 'call' }>, asking: Set<string>): Modes {
     if (ComputedRelations.has(p.name)) { return { negated: [...p.args], binds: [], named: [...p.args] }; }
-    const query = this.query(module, p.name);
+    const query = QueryIndex.of(module, p.name);
     if (!query) { return { negated: [], binds: [...p.args], named: [...p.args] }; }
     if (asking.has(query.name)) { return { negated: [], binds: [], named: [...p.args] }; }
     const body = this.body(module, query, asking);

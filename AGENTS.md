@@ -97,7 +97,8 @@ One line each; the rest are in [doc/DECISIONS.md](doc/DECISIONS.md), by area, ea
 ## Testing
 
 - **Timing every spec:** a new or moved timing-bearing spec lands with its kept time in `test/timings.json` in the same
-  commit (a package's in its own `test/timings.json`); untimed specs are measured, never covered by raising the
+  commit (a package's in its own `test/timings.json`; a small one's in `test/small-warm.json`, by `bun
+  scripts/small-lane.ts --time`); untimed specs are measured, never covered by raising the
   `untimed-specs` ceiling.
 - **The experience gate:** `bun run quality` (scripts/quality/) holds by ratchet (ratchets.json, CI and local
   apart) the slice's P0/P1 defects, a turn's heap, the continuity census, main's CI minutes and the golden walk's
@@ -114,8 +115,12 @@ One line each; the rest are in [doc/DECISIONS.md](doc/DECISIONS.md), by area, ea
 - **Pins:** feature pins in `test/features/<pillar>/<feature>.pin.test.ts`, one behaviour each; experiential pins by
   failure family (promise fidelity, attention, continuity, variety, prose economy, identity); a few charming Fun Friday
   pins.
-- **No test over ten seconds on the push suite** (the owner, 24 November): the push lane (test/lanes.json) takes files
-  under ten kept seconds and test/small; slower runs nightly or in CI, world walks are CI's canary (test/canary.json).
+- **A push is checked in about a minute** (the owner, 28 December; DR-521): three jobs (lint, types and the ultrafast
+  specs; test:small within its budget; the page booted), and a landing waits on nothing else. The whole suite and every
+  measure are the nightly's, main's last night and no other; what a person asks for, of any branch, is On demand's
+  (`gh workflow run on-demand.yml --ref <branch> -f run="quality browser"`).
+- **No quick spec over ten seconds** (the owner, 24 November): the push lane (test/lanes.json) takes files
+  under ten kept seconds and test/small; slower ones and the world walks (test/canary.json) are the night's.
 - **Flaky specs are quarantined** (test/quarantine.json, with why and the replacement), outside every gating lane.
 - **Every change to the page is looked at** (DR-019): a contact sheet at 1280 and 390, looked at page by page; its
   contrast held by scripts/contact-sheet-contrast.ts.
@@ -131,23 +136,27 @@ One line each; the rest are in [doc/DECISIONS.md](doc/DECISIONS.md), by area, ea
 - **Worktrees:** under /var/tmp/kyrie, dated, made by `scripts/machine/worktree.sh <name> <base> [<new branch>]` (a
   sparse checkout without assets/, then `bun install`; `FULL=1` for painting work). Run git as `git -C <path>`, chain
   with `&&`, and guard every git-changing `cd <worktree> || exit 1`.
-- **Image specs** are named `*-images.test.ts` and run in CI's images job (`KYRIE_IMAGES=1 bun test $(bun
+- **Image specs** are named `*-images.test.ts` and run in the night's images job (`KYRIE_IMAGES=1 bun test $(bun
   scripts/test-lane.ts images)` in a full worktree).
 - **Landing:** `scripts/landing/land.sh <sha>` (an explicit sha; it changes the sha). The lead gates with
   `scripts/landing/gate.sh` (`WT= TAG= SHA=`), stacks batches with `scripts/landing/stack.sh`, and lands in order
-  through `hs landing` (DR-435: `enqueue <sha> --needs-ci --reason … --apply`, then `run --apply`). Batch landings: each
-  push cancels main's CI (the owner, 26 November). Run `bun run test:small` before landing prose. Main's push CI runs
-  the push lane only: a branch that changes what a page offers, the rules, data, the gold, forecasts, fights or lives
-  gets a green full-lane run (`gh workflow run ci.yml --ref <branch>`) first. Main's nightly is read every morning; red
-  is a red main. `scripts/support` names every tool. doc/architecture/features.json merges by key.
+  through `hs landing` (DR-435: `enqueue <sha> --reason … --apply`, then `run --apply`). Batch landings: each
+  push cancels main's CI (the owner, 26 November). Run `bun run test:small` before landing prose. Land on the gate and
+  the push's check alone; a branch that changes what a page offers, the rules, fights or lives runs the specs near the
+  change here first (`bun run test:for`), and may ask On demand for a lane beside its landing, never before it. The
+  nightly is read every morning; a red one is a red main, mended first. `scripts/support` names every tool.
+  doc/architecture/features.json merges by key.
 - **Gates:** a gate is the runner's exit status, read in its own call before committing, never a grep. Guard spec
   paths (`test -n "$f" &&`); check a spec name is free; never read `process.env` at module load in shared src.
 - **Inner loop** (DR-412): between edits `bun run test:for` (the specs nearest the change); before a push `bun run
   check:fast` and `bun run test:small` (a budget's worth, the cheapest and what changed), through
-  `scripts/machine/heavy.sh`. CI runs every small spec; `test:small:all` here only to chase a red. No long tests on this machine (the owner, 25 November): the canary, world gate, full suite and browser runs
-  are CI's. Land small and often; a red main is mended or reverted at once. `gh run watch --interval 60`, one at a time.
-- **Branch nightlies are the lead's** (the owner, 21 December): a builder dispatches ci.yml only; the lead runs one
-  nightly lane (`-f only=<job>`) for a batch of branches.
+  `scripts/machine/heavy.sh`. The night runs every small spec; `test:small:all` here only to chase a red. No long tests
+  on this machine (the owner, 25 November): the canary, world gate, full suite and browser runs are the night's. Land
+  small and often; a red main is mended or reverted at once. `gh run watch --interval 60`, one at a time.
+- **Runs asked for are few** (the owner, 21 and 28 December): some twenty runners serve every branch at once. A builder
+  asks for the push's own three jobs and no more (`gh workflow run ci.yml --ref <branch>`, two minutes, where this
+  machine's slots are taken), or for some specs by name in one job (On demand's `specs`); the lead asks On demand for one
+  lane, once for a batch of branches.
 - **Helpers and machine load** (the owner, 26 December; DR-476, DR-343): four or five helpers most of the time, one or
   two building what lands next, the rest derisking what comes after; the lead alone lands. Every heavy run goes
   through `scripts/machine/heavy.sh` (three 5 GB slots). No edits in a tree while its suite runs; no poll loops; never

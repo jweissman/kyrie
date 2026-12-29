@@ -2,9 +2,9 @@ Module season "Hold One Season" {
   // The Ghessil Uplands as a country beyond a march: the company that comes into the Shift Market is the world's own.
   Entity party: group "Your company". Relation paid(group).
   // The job is asked for at the hall; then the way after Garret is the crew's own.
-  Objective find_garret_placed when not cameUp(garret) and asleep(garret) and not offered(dagny, party) toward dagny by mutual_yard "Garret, a cutter of the Mutual, is held in an open granary vault under Quell. Dagny will pay fourteen crowns if you bring him up.".
-  Objective fetch_garret_placed when not cameUp(garret) and asleep(garret) and not dragged(garret) and offered(dagny, party) toward garret by well_head "Get Garret out of the light, in the ninth granary vault, down the North Well.".
-  Objective wait_garret_placed when not cameUp(garret) and asleep(garret) and dragged(garret) toward party "Garret lies in the Granary Ring, coming round slowly. It will be hours before he can walk.".
+  Objective find_garret_placed when not cameUp(garret) and asleep(garret) until offered(dagny, party) toward dagny by mutual_yard "Garret, a cutter of the Mutual, is held in an open granary vault under Quell. Dagny will pay fourteen crowns if you bring him up.".
+  Objective fetch_garret_placed when not cameUp(garret) and offered(dagny, party) until dragged(garret) or not asleep(garret) toward garret by well_head "Get Garret out of the light, in the ninth granary vault, down the North Well.".
+  Objective wait_garret_placed when not cameUp(garret) and dragged(garret) until not asleep(garret) toward party "Garret lies in the Granary Ring, coming round slowly. It will be hours before he can walk.".
   // ── What is said of the Uplands in the country behind them, once the plateau's question is settled ───────────────────
   Entity word: fact "What is said of the Ghessil Uplands in the country behind them.".
   Entity word_covered: fact "What is said there of the Pit covered.".

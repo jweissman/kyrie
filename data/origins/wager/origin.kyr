@@ -1,6 +1,6 @@
 Module origin "The wager" {
   // A boast to be made good (OR-10898; the owner, 28 December: "positive obvious loops"): in, out again with the proof
-  // in hand, and paid at the inn, where what lies further down is told. {work} is where, {keeper} who holds the money.
+  // in hand, and paid by whoever holds the money, where what lies further down is told. {work} is where, {keeper} who holds the money.
   Kind chapter. Entity title: chapter "The wager".
   Entity party: group "You".
   Place approach "The way in" is room. Place delving "Where the bell hangs" is room.
@@ -21,11 +21,12 @@ Module origin "The wager" {
   Item door_bell "the bell from the door" is bell at delving.
   Initially Assert keepsake(door_bell).
   Observe bell_hangs at delving when at(door_bell, delving) "A small green bell hangs just inside, from a new nail. It has been taken down before, and hung up again.".
-  Objective wager_go when reasonKnown(party) and not carries(party, door_bell) and not wagerPaid(party) toward delving "Twelve coin says you will not go down into {work} and bring out the bell that hangs there.".
+  Objective wager_go when reasonKnown(party) until carries(party, door_bell) or wagerPaid(party) toward delving "Twelve coin says you will not go down into {work} and bring out the bell that hangs there.".
   Objective wager_back when carries(party, door_bell) and not wagerPaid(party) toward keeper "You have the bell. Take it to {keeper}, who holds the money.".
-  Topic wager_won with keeper "Put the bell on the counter" when carries(actor, door_bell) and not wagerPaid(actor) once {
-    Says "{keeper} rings {door_bell} once, and puts your twelve coin on the counter.".
-    On discuss { Assert wagerPaid(actor). Increase quantity(actor, gold) by 12. Give door_bell to keeper. }
+  Topic wager_won with keeper "Give {keeper} the bell" when carries(actor, door_bell) and not wagerPaid(actor) once {
+    Says "{keeper} rings {door_bell} once, and counts out your twelve coin.".
+    // They know what brought the company, and do not ask (toldReason).
+    On discuss { Assert wagerPaid(actor). Assert toldReason(actor, keeper). Increase quantity(actor, gold) by 12. Give door_bell to keeper. }
   }
 {then}  Milestone m_wager "won the wager at {home}" worth 100 when wagerPaid(party).
   Goal wagerPaid(party).

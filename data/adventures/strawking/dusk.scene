@@ -137,7 +137,7 @@ EVENT stone_race_not once when laidOut(party) and raceYear() and not raceMended(
 *Amos Harrowgate's knot is so small that the Guard have to look for it twice. When they hold it up he nods, and nobody near him moves any nearer.*
 ---
 EVENT stone_nest_free once when laidOut(party) and nestFreeLegal()
-*Nest Tudwal has come out with the village, and not under any arm. At the back of the crowd Eurig Mabbot is leading a grey mare on a halter, very slowly, as though it had been a bad idea, and Nest, without turning round, puts back her hand, and he puts the halter in it.*
+*Nest Tudwal has come out with the village, and not under any arm. At the back of the crowd Eurig Mabbot is leading a grey mare on a halter, slowly, as though it had been a bad idea, and Nest, without turning round, puts back her hand, and he puts the halter in it.*
 ---
 EVENT stone_nest_gone once when laidOut(party) and mareYear() and nestGone()
 *There is no Nest Tudwal at the Stone. Somewhere in the dark of the fell a grey mare is going at a walk, with her rider's head down, and a village that will never say which of its people shut the stable door on the wrong side.*

@@ -24,9 +24,11 @@ import { Acts, Processes } from '../process';
 // lies, is a lead, and its next step. On Gothgiba's waterside the gold had gone back to the fevered child's bailey,
 // where nothing could be done without herbs, beside "Ask Harbek where willow grows".
 export class AimLeads {
-  // What brings the aim followed about here (see AimAdvances), and its leads.
-  static advances(campaign: CampaignView, rows: FrameRows): Set<string> {
-    return new Set([...AimAdvances.of(campaign, rows), ...this.of(campaign, rows), ...this.opening(campaign, rows)]);
+  // What brings the aim followed about here (see AimAdvances), and its leads: worked out once for the frame's rows, the
+  // attention and the glance both asking (OR-13452).
+  static advances(campaign: CampaignView, rows: FrameRows): ReadonlySet<string> {
+    return PlayerRevision.of(campaign).keyed('aim advanced', [rows], () => new Set([...AimAdvances.of(campaign, rows),
+      ...this.of(campaign, rows), ...this.opening(campaign, rows)]));
   }
   // The schemas whose rows advances could find (OR-5412): AimAdvances'; what teaches something, where the aim's
   // places lie where something known leads (of); and what opens the aim's place (opening).

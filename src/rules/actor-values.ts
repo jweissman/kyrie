@@ -1,3 +1,4 @@
+import type { Modifiers } from './modifiers';
 import { Conditions } from '../ports/conditions';
 import { CharacterFacts } from './character-facts';
 import { Identities } from './identities';
@@ -8,9 +9,8 @@ import type { Fighter } from '../model';
 
 // The values an actor's expressions read (Effects.context): Orsino's #str, #wis are the record's scores; #level is
 // the level it stands at, #hitDice its source Hit Dice, #castingLevel the level it casts at (see CastingLevel),
-// #castingScore the score it casts with (its calling's: a mage's Intelligence, a bard's Charisma; for a calling that
-// casts nothing, or a kind of no calling, Charisma, as the SRD's spell-like abilities read it), #bonusSpellDC what its
-// gear and conditions add to its spells' difficulty, and #shield how much harder to hit the shield it bears makes it.
+// #castingScore is the effective score for the calling, such as Intelligence for a mage or Charisma for a bard.
+// Innate powers use Charisma. Gear and conditions contribute #bonusSpellDC. A shield supplies #shield.
 export class ActorValues {
   // The six qualities, in the order a creature's record keeps them (CreatureSchema.attributes).
   static readonly attributes: Attribute[] = [
@@ -22,6 +22,9 @@ export class ActorValues {
     const modifier = Math.floor((score - 10) / 2);
     return modifier < 0 ? 0 : modifier < 2 ? 1 : modifier < 4 ? 2 : 3;
   }
+  // The value of a persona's word that a score is, on its scale of 1 to 6: a step for each of its modifier, so that its
+  // four words fall where step's do.
+  static graded(score: number): number { return Math.min(6, Math.max(1, Math.floor((score - 10) / 2) + 2)); }
   static hitDice(actor: Fighter): number { return CharacterFacts.given.hitDice(actor); }
   static scores(fighter: Fighter, m: Partial<Record<Attribute, number>> = {}): Record<Attribute, number> {
     const out = {} as Record<Attribute, number>;
@@ -32,12 +35,15 @@ export class ActorValues {
     }
     return out;
   }
-  static of(actor: Fighter, bonusSpellDC: number): Record<string, number> {
-    const hitDice = this.hitDice(actor);
+  static of(actor: Fighter, modifiers: Modifiers): Record<string, number> {
+    const hitDice = this.hitDice(actor), key = this.castsWith(actor.classId);
+    // A temporary enhancement or a fixed score affects spell saves without rewriting the base scores.
+    const castingScore = modifiers.attributes?.[key] || actor.statuses.some(s => Conditions.of(s.id)?.fixes?.[key])
+      ? this.scores(actor, modifiers.attributes)[key] : actor[key];
     return { strength: actor.strength, dexterity: actor.dexterity, intelligence: actor.intelligence,
       wisdom: actor.wisdom, constitution: actor.constitution, charisma: actor.charisma, hp: actor.hp,
       maxHp: actor.maxHp, mana: actor.mana, level: actor.level, hitDice, castingLevel: CastingLevel.of(actor, hitDice),
-      castingScore: actor[this.castsWith(actor.classId)], bonusSpellDC, shield: actor.equipment?.shield ?? 0 };
+      castingScore, bonusSpellDC: modifiers.bonusSpellDC ?? 0, shield: actor.equipment?.shield ?? 0 };
   }
   static castsWith(classId: string | undefined): Attribute {
     return (classId ? Callings.of(Identities.given.resolve('classes', classId))?.spellcasting?.attribute : undefined) ?? 'charisma';

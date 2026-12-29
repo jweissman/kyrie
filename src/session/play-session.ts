@@ -2,7 +2,8 @@ import { DreamOpponents } from '../campaign/dream-opponents';
 import { OpenCommand, type Receipt, type Spent } from './open-command';
 import type { CreatureGenerationContext } from '../content';
 import { Costs, type Stage } from '../costs';
-import { Campaign, type CampaignSave } from '../campaign/campaign';
+import { Campaign, type CampaignSave } from '../campaign/campaign'; import { KeptFacts } from '../campaign/kept-facts';
+import type { Restored } from '../campaign/campaign-types';
 import type { CampaignEvent } from '../record';
 import type { Assembly } from '../campaign/load-cache';
 import type { BundleSource } from '../campaign/bundle-source';
@@ -12,7 +13,7 @@ import { PlayerView } from '../presentation/player-view';
 import { PlayerFrame } from '../presentation/player-frame';
 import type { Memorial } from '../memorial';
 import { AwaitedStagings } from '../campaign/awaited-stagings';
-import type { Journeyed } from './travel';
+import { Travel, type Journeyed } from './travel';
 import { TakingUp, type Expander } from './taking-up';
 import type { Stop } from '../campaign/pending-placements';
 import { HexBoundary } from '../hex-boundary';
@@ -31,6 +32,7 @@ import type { TalkLine } from '../frame/talk-lines';
 import { Pursuit } from './pursuit'; import { DangerSense } from '../presentation/danger-sense';
 import { CommandCoordinator, type Given, type Commanded, type Hands, type TranscriptStep } from './command-coordinator';
 import { StaleOffer } from './stale-offer';
+import type { Asked } from '../presentation/choice-list';
 import { CommandCarrier, type Carrying, type CombatController, type Known } from './command-carrier';
 
 export type { TranscriptStep } from './command-coordinator';
@@ -60,6 +62,8 @@ export interface SessionCheckpoint {
   version: 1 | 2; transcript: Transcript; save: CampaignSave; focus?: Focus; conversation?: Conversation;
   said?: [number, Said][]; lens?: Lens }
 
+// A checkpoint whose save's facts are written apart from it, where they could be (PlaySession.setDown).
+export interface KeptCheckpoint { checkpoint: SessionCheckpoint; facts?: Restored['facts'] }
 // The game between commands, as a host marks it before an act it will tell (see PlaySession.mark).
 export interface SessionMark {
   campaign: ReturnType<Campaign['mark']>; steps: number; receipts: number; focus: ReturnType<SessionFocus['mark']>;
@@ -157,7 +161,7 @@ export class PlaySession {
   }
   // handed: the checkpoint is the session's own from now on (owned), and was kept by this engine (trusted).
   // settled: kept whole by this engine, its facts as it kept them (see Restored).
-  static resume(checkpoint: SessionCheckpoint, handed: { owned?: boolean; trusted?: boolean; settled?: boolean } = {})
+  static resume(checkpoint: SessionCheckpoint, handed: Omit<Restored, 'save' | 'projected'> = {})
     : PlaySession {
     KeptRecord.checkpoint(checkpoint);
     const { focus, conversation } = checkpoint, focused = checkpoint.version === 2 && focus
@@ -239,6 +243,12 @@ export class PlaySession {
       focus, ...conversation ? { conversation } : {}, ...said.length ? { said } : {},
       ...this.lens ? { lens: this.lens } : {} };
   }
+  // The game to be written whole and read back by this engine alone (StartSnapshots): its facts apart from it, each
+  // once (KeptFacts); resume is handed both.
+  setDown(): KeptCheckpoint {
+    const checkpoint = this.checkpoint(true), { save, facts } = KeptFacts.written(checkpoint.save);
+    return { checkpoint: { ...checkpoint, save }, ...facts ? { facts } : {} };
+  }
   // The game as it stands between commands, to be taken back to whole (retract): marked by a host before an act whose
   // frame it builds after the session has ended the command (ActWhole, the page's engine), so that an act whose
   // telling fails is no act at all (BRIEF §5C: the view is among what a command commits whole or leaves alone).
@@ -313,19 +323,20 @@ export class PlaySession {
   private async enacting(command: string, controller: CombatController, id?: Known): Promise<Commanded> {
     const then = typeof id !== 'string' && !this.replaying ? this.attending.then(command) : undefined;
     const done = await this.performing(command, controller, id);
-    if (!then || this.attending.focus.kind !== 'talk' || !this.says(then)) { return done; }
+    if (!then || !this.says(then)) { return done; }
     // Told with what the talk's opening told (CampaignEvent.greeted): a copy, not the campaign's record.
-    const { voiced, perceptions, unsaid } = done.result, after = await this.performing(then, controller);
+    const { voiced, perceptions, unsaid } = done.result, after = await this.performing(then.command, controller, then);
+    if (after.receipt) { after.receipt.asked = { act: then.act, of: then.of }; }
     return { ...after, result: { ...after.result, greeted: { voiced, perceptions, unsaid } } };
   }
   // A word said to them, offered now: a question (Topic), something spoken (Speaker) or asking them to join the company
   // (recruit: the row titled "to join the company" had only opened the talk, OR-8017), never a trade or any other act
   // done within the talk (Levan's talk, led for buying the bell the shrine-keeper was owed, had sold it as it opened).
-  private says(command: string): boolean {
-    try {
-      const id = CommandCoordinator.act(this.campaign, command), op = this.campaign.offered().find(o => o.id === id);
-      return !!op && (!!op.topic || !!op.speaker || op.schema === 'recruit');
-    } catch { return false; }
+  // The act bound to the row as it was offered, and no other of its name: standing still, and asked of whoever the
+  // press turned to.
+  private says({ act, of }: Asked): boolean {
+    const { focus } = this.attending, op = this.campaign.offered().find(o => o.id === act);
+    return !!op && focus.kind === 'talk' && focus.with === of && (!!op.topic || !!op.speaker || op.schema === 'recruit');
   }
   private async performing(command: string, controller: CombatController, id?: Known): Promise<Commanded> {
     this.seal();
@@ -364,7 +375,8 @@ export class PlaySession {
   // OR-7985).
   private resolving(command: string, known?: Known): { id: string; aims: string[]; asked?: string } {
     const id = typeof known === 'string' ? known : CommandCoordinator.act(this.campaign, command, known?.act), action = this.campaign.operator(id);
-    const takes = HeldLead.taken(this.campaign, command, action);
+    // Never by a leg of a journey, whose first way out of here may be the aim's: where it goes is what was chosen.
+    const takes = Travel.journeying(this.campaign) ? undefined : HeldLead.taken(this.campaign, command, action);
     if (takes) { this.follow(takes); }
     return { id, aims: Undertakings.held(this.campaign).map(o => o.id),
       ...action?.topic ? { asked: action.schema ?? action.id } : {} };
@@ -396,19 +408,23 @@ export class PlaySession {
     this.campaign.fighting = true;
     try { return await controller(battle); } finally { this.campaign.fighting = false; }
   }
-  // An aim chosen to follow (the glance offers it as an act: HeldLead.pull): no time passes and no world fact
-  // changes, so it is told as a command and kept in the steps, for the browser, the terminal and a replay alike.
+  // An aim chosen to follow (the glance offers it as an act: HeldLead.pull): no time passes, and no world fact changes
+  // but that one of what the company asked after is now to be seen about (Undertakings), so it is told as a command and
+  // kept in the steps, for the browser, the terminal and a replay alike.
   private follow(aim: string): CampaignEvent {
-    // `follow:` alone lets the aim go (none is followed again); else the aim must be one held now (a stale one is
-    // refused).
-    const held = aim ? Undertakings.held(this.campaign).find(o => o.id === aim) : undefined;
-    if (aim && !held) { throw new Error(`No aim ${aim} is held`); }
+    // `follow:` alone lets the aim go (none is followed again); else the aim must be one held now, or one of what was
+    // asked after (a stale one is refused: Pursuit.follow).
+    // One set aside before, that still waits, is kept so too, and said to be (SetAsideWaits).
+    const { following, setAside } = this.campaign, last = following?.id ?? setAside.at(-1);
+    const was = Undertakings.held(this.campaign).find(o => o.id !== aim && o.id === last);
     Pursuit.follow(this.campaign, aim || undefined);
+    const held = aim ? Undertakings.held(this.campaign).find(o => o.id === aim) : undefined;
     this.steps.push({ command: `follow:${aim}`, digest: Digest.of(this.campaign) });
     // Told as the act it is, a decision, by the aim it takes up (HeldActs.made), never as a deed ("You set your mind to
     // it" beside "Ask Owain how many head came down": OR-8003). Nor is a screen built for it (OR-91).
     return { action: 'follow', elapsed: 0, changes: [], result: 'success', combat: [],
-      response: held ? HeldActs.made(PlayerView.aim(this.campaign, held)) : 'You set your mind to nothing in particular.' };
+      response: held ? HeldActs.made(PlayerView.aim(this.campaign, held), was && PlayerView.aim(this.campaign, was))
+        : 'You set your mind to nothing in particular.' };
   }
   // A command of the session's own, no act of the world: an aim followed (follow:), or the focus (focus:…), whose
   // steps are kept as follow:'s are, so that a replay reaches the same focus; told as no event of the world.

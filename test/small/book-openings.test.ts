@@ -1,9 +1,6 @@
 import { describe, expect, it } from 'bun:test';
+import { BookRepetition } from '../../scripts/book-repetition';
 import { readFileSync } from 'node:fs';
-import { CanonVocabulary } from '../../src/canon/canon-vocabulary';
-import { CatalogContext } from '../../src/item-catalog';
-import { Handbooks } from '../../src/handbook/handbooks';
-import { HandbookPublisher } from '../../src/handbook/publish';
 import { EncyclopediaHtml } from '../../src/handbook/encyclopedia-html';
 import { EncyclopediaPlates } from '../../src/handbook/encyclopedia-plates';
 import { Folio } from '../../src/handbook/folio';
@@ -13,7 +10,7 @@ import { EncyclopediaData } from '../../src/handbook/encyclopedia-data';
 // The plates that open the books' chapters (OR-10941, DR-379): the owner's pictures printed in the books' one ink
 // (scripts/book-openings.py), each once, at the head of the chapter it shows, in the book apart and the book in the
 // frame alike.
-const book = HandbookPublisher.book(new Handbooks(process.cwd(), CanonVocabulary.context(), CatalogContext.canon));
+const book = BookRepetition.book();
 const openings = Object.entries(EncyclopediaPlates.openings);
 const file = (from: string) => readFileSync(`web/reader/paintings/openings/${from}.png`);
 describe('a chapter\'s opening plate', () => {

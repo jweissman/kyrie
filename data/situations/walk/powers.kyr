@@ -52,7 +52,7 @@ Module walk "The Walk of the Milestones" {
     Resolve check(actor, insight, dc_fair).
     On success { Assert knows(actor, bound_seen). }
     Result "{said}".
-    Otherwise "{dray} says nothing you can use, and says it very carefully.".
+    Otherwise "{dray} says nothing you can use, and says it carefully.".
   }
 
   // ---- What can be laid before the Bench. Any of the three gives the Bench a reason to hold its hand until noon; the one that
@@ -61,13 +61,13 @@ Module walk "The Walk of the Milestones" {
     Requires holding(actor, roll_kind) and knows(actor, hal_named) and not names_spoken(walk).
     Time 10 minutes.
     On success { Assert names_spoken(walk). Assert reprieve(walk). }
-    Result "{dray} reads down the roll with a finger, which is not how he reads anything else, and stops. For some time he does not say anything. 'My mother,' he says at last, 'does not know I have heard that name aloud in eleven years.' He puts the roll down very gently. 'I will hold the Bench's hand until noon. I do not say more than that. Do not make me say more.'".
+    Result "{dray} reads down the roll with a finger, which is not how he reads anything else, and stops. For some time he does not say anything. 'My mother,' he says at last, 'does not know I have heard that name aloud in eleven years.' He puts the roll down gently. 'I will hold the Bench's hand until noon. I do not say more than that. Do not make me say more.'".
   }
   Action grant_to_bench(actor: group, site: place) "Lay the milestone's grant of the road before {dray}" with dray {
     Requires knows(actor, stone_true) and not grant_shown(walk).
     Time 10 minutes.
     On success { Assert grant_shown(walk). Assert reprieve(walk). }
-    Result "You give {dray} the inscription as you read it, line by line, and the Office's old phrases for the wayfarer who keeps the road. He asks you to say the third line again, and then the fourth, and then he takes out his tablet and writes it down, slowly, and reads it back to himself. 'Item,' he says, very quietly. 'It is a lawful thing.' He closes the tablet. 'I will hold the Bench's hand until noon.'".
+    Result "You give {dray} the inscription as you read it, line by line, and the Office's old phrases for the wayfarer who keeps the road. He asks you to say the third line again, and then the fourth, and then he takes out his tablet and writes it down, slowly, and reads it back to himself. 'Item,' he says, quietly. 'It is a lawful thing.' He closes the tablet. 'I will hold the Bench's hand until noon.'".
   }
   Action ledger_to_bench(actor: group, site: place) "Lay the steward's ledger before {dray}, with the note on his debt" with dray {
     Requires holding(actor, walk_ledger_kind) and not ledger_shown(walk).

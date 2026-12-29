@@ -41,17 +41,24 @@
      off-white against halation, not white): the body; the meta text (a purse, an hour, a row's aside, a label), one
      token; the faintest, still a text's. */
   --ivory: #E8E0D5; --dim: #B3ADA2; --faint: #8F897E; --text-meta: var(--dim); --edge: rgba(236, 230, 217, .10); --edge-strong: rgba(236, 230, 217, .24);
+  /* Ink and shade, each a short ladder (DR-535, OR-13353): the page's ivory at a few strengths, a wash, an edge
+     (--edge), a firmer edge, a strong edge (--edge-strong), then the strengths words and marks are set at; and black
+     at three, under a lifted thing and over a painting. A sheet names a step, never an alpha. (What stands under the
+     hand or the keys reads --touch, a role and no step of the ladder.) */
+  --ivory-4: rgba(236, 230, 217, .04); --ivory-16: rgba(236, 230, 217, .16); --ivory-35: rgba(236, 230, 217, .35);
+  --ivory-55: rgba(236, 230, 217, .55); --ivory-78: rgba(236, 230, 217, .78); --ivory-90: rgba(236, 230, 217, .9);
+  /* The night's flat dark, on which the one sky stands (OR-13303). */
+  --night: #07080c;
+  --black-35: rgba(0, 0, 0, .35); --black-55: rgba(0, 0, 0, .55); --black-75: rgba(0, 0, 0, .75);
   /* Gold is where attention is: your choice, your aim, your turn, the way on. */
   --gold: #F2BD4C; --gold-glow: rgba(242, 189, 76, .16); --gold-line: rgba(242, 189, 76, .55);
   /* The neutral accent: what is chosen, focused, pressed or set apart, which is not the aim (amendment 6, C: gold is
      the aim followed and nothing else). */
   --accent: #EFE6D1; --accent-glow: rgba(239, 230, 209, .1); --accent-line: rgba(239, 230, 209, .5);
-  --gold-bright: #FFD27A; --gold-deep: #D9A53A;
   /* Under the finger or the keys: light, not gold, which is the aim's and what is marked first (PD-10). */
   --touch: rgba(236, 230, 217, .62); --touch-glow: rgba(236, 230, 217, .07);
   --ember: #FF6B45; --ember-glow: rgba(255, 107, 69, .14); --verdigris: #5FD3B6; --azure: #79AEF7; --violet: #B49CFF;
-  /* Hit points left, on the hurt alone: the ring about a likeness, the character's bar and a fight's cards, never an opportunity's nor a
-     word's. An oxblood (the owner, 25 December: "it's red (because they're hurt) but oxblood and not confusable with
+  /* Hit points left, on the hurt alone: the ring about a likeness, the meter (.hp), never an opportunity's nor a word's. An oxblood (the owner, 25 December: "it's red (because they're hurt) but oxblood and not confusable with
      the red atlas indicator", DR-422, OR-11374): a third darker than danger's ember and without its orange, more than
      twice as far from it as the nearest two of the Atlas's colours are from one another (both at their full strength: a
      row draws danger's mark at little over half of it, and so nearer: OR-11403), and as dark as a mark may be and still
@@ -63,19 +70,17 @@
   /* The hour's light, which tints the ground: set on the shell by the time of day. */
   --hour: rgba(242, 189, 76, .10);
   /* The names the compositions knew the old page's colours by, now the lantern's. */
-  --paper: var(--surface); --ink: var(--ivory); --grey: var(--dim); --hair: var(--edge); --wash: var(--raised);
-  --blue: var(--gold); --red: var(--ember); --yellow: var(--verdigris); --river: var(--azure);
+  --paper: var(--surface); --ink: var(--ivory); --grey: var(--dim); --hair: var(--edge);
+  --blue: var(--gold); --red: var(--ember); --yellow: var(--verdigris);
   --land: #15171C; --known: #1B1E24; --wood: #17221D; --fell: #221F1A; --heath: #241C1F; --fen: #16211F;
   --peak: #24232A; --water: #142235;
   /* Two faces: Newsreader tells and speaks; Source Sans 3 names what can be done and where one is. */
   --do: 'Source Sans 3', 'Source Sans Pro', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
   --told: 'Newsreader', 'Iowan Old Style', 'Charter', Georgia, serif;
-  --display: var(--do); --text: var(--told);
-  /* The type scale, as font shorthands, largest first: the game's name; a place's or a page's heading; the question a
-     page asks (creation's, a sheet's), in the telling voice; told prose over a painting; the body; a chosen thing's
-     sentence; a control's word; a note; the small gold capitals that say what kind of thing follows (a chapter, "Why
-     you came", "You are at"), and a quiet word (Back, Details). Each phase sets its words by these, not its own. */
-  --type-mark: 300 clamp(44px, 8vw, 116px)/1 var(--do);
+  /* The type scale, as font shorthands, largest first: a place's or a page's heading; the question a page asks
+     (creation's, a sheet's), in the telling voice; told prose over a painting; the body; a chosen thing's sentence; a
+     control's word; a note; the small capitals that say what kind of thing follows (a chapter, "Why you came", "You
+     are at"). The menu's seven roles are with them below (--type-title to --type-key). */
   --type-heading: 300 clamp(30px, 3.2vw, 40px)/1.1 var(--do);
   --type-ask: italic 400 clamp(28px, 3.4vw, 44px)/1.15 var(--told);
   --type-prose: 400 clamp(19px, 1.65vw, 23px)/1.62 var(--told);
@@ -84,15 +89,17 @@
   --type-control: 500 13.5px/1.2 var(--do);
   --type-note: 400 13.5px/1.35 var(--do);
   --type-kicker: 500 11.5px/1.3 var(--do);
-  --type-word: 500 11.5px/1 var(--do);
-  --track-kicker: .22em; --track-control: .18em; --track-word: .2em;
-  /* Surfaces drawn over a painting: a card at rest, chosen and gone quiet beside the chosen; the veil a sheet is
-     drawn on; the shadow a lifted thing casts and the stage's; the glow of what is chosen. */
-  --card-ground: linear-gradient(180deg, rgba(38, 40, 48, .88), rgba(20, 21, 27, .92));
-  --card-chosen: linear-gradient(180deg, rgba(44, 46, 55, .94), rgba(24, 25, 31, .96));
-  --card-quiet: linear-gradient(180deg, rgba(30, 32, 39, .62), rgba(16, 17, 22, .7));
-  --veil: rgba(9, 10, 13, .9);
+  --track-kicker: .22em; --track-control: .18em;
+  /* Surfaces drawn over a painting: their corner; the shadow a lifted thing casts and the stage's; the glow of what
+     is chosen. */
   --radius: 2px;
+  /* The corners, a short scale by what is drawn (DR-535): a hair (a key, a bar, a leaf), a mark, a control (a card, a
+     tile, a field), a row, a panel, and a pill; round is 50%. No sheet writes a corner of its own. */
+  --radius-mark: 3px; --radius-control: 6px; --radius-row: 10px; --radius-panel: 14px; --radius-pill: 999px;
+  /* Words over a painting, legible by a dark about them: close under a small word, wide about a line of prose, soft
+     under a large name. One of the three, never a shadow written out. */
+  --halo: 0 1px 3px rgba(0, 0, 0, .85); --halo-wide: 0 1px 2px rgba(0, 0, 0, .9), 0 0 12px rgba(5, 6, 9, .85);
+  --halo-soft: 0 1px 12px rgba(0, 0, 0, .8);
   --shadow-lift: 0 14px 34px rgba(0, 0, 0, .45); --shadow-stage: 0 30px 90px rgba(0, 0, 0, .55);
   --glow-chosen: 0 0 36px rgba(239, 230, 209, .18); --glow-go: 0 0 24px rgba(239, 230, 209, .35);
   /* A painting behind the page, by how near it stands: far behind play (blurred, the stage lit over it), behind the
@@ -102,16 +109,73 @@
   /* Behind the choice of a life: the country seen, dim and a little soft, never a smear (M22's third review, OR-51:
      at 22 px it had read as mud, or a painting that had failed to load). */
   --plate-creating: blur(5px) saturate(.75) brightness(.34);
-  --plate-near: blur(2px) saturate(.72) brightness(.46);
   --plate-scene: saturate(.85) brightness(.84);
   /* The stage's frame: gold corners marking its bounds, not a box; and a portrait's ring. */
   --corner: 18px; --corner-w: 1.5px;
-  --ring: 1px solid var(--accent-line); --ring-chosen: 2px solid var(--accent);
-  /* Motion: quick for what answers a touch, settling for what arrives, slow for a painting coming up. */
-  --quick: 120ms; --settle: 280ms; --slow: 1.1s; --ease: cubic-bezier(.2, .7, .2, 1);
+  --ring: 1px solid var(--accent-line);
+  /* Where the keys stand: one ring for every control that is not a row (a row is lit), and its gap. */
+  --focus: 2px solid var(--accent); --focus-gap: 3px;
+  /* Motion: quick for what answers a touch, settling for what arrives. */
+  --quick: 120ms; --settle: 280ms; --ease: cubic-bezier(.2, .7, .2, 1);
   color-scheme: dark;
 }
-@media (prefers-reduced-motion: reduce) { :root { --quick: 0ms; --settle: 0ms; --slow: 0ms; } }
+@media (prefers-reduced-motion: reduce) { :root { --quick: 0ms; --settle: 0ms; } }
+/* ---- The rest of the page's tokens, each once here (OR-13350): they had been set at the head of the sheet that first
+   read them (menu.css, row.css, glance.css, frame.css, aside.css, reader.css, folio.css). What a size asks of them is
+   scale.css's, and a theme's own inks its theme's (books.css). ---- */
+:root {
+  /* Space: one 4px grid, six steps. Nothing between them. */
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px;
+  /* Type: seven roles, two faces. The telling's voice (Newsreader) tells and speaks; the doing voice (Source Sans 3)
+     names what can be done and where one is. Capitals only for the one small label role, never for a choice. */
+  --type-title: 300 clamp(26px, 2.5vw, 34px)/1.12 var(--do);
+  --type-tell-lead: 400 clamp(17.5px, 1.35vw, 19.5px)/1.5 var(--told);
+  --type-tell: 400 clamp(16px, 1.2vw, 17.5px)/1.55 var(--told);
+  --type-choice: 500 15.5px/1.25 var(--do);
+  --type-aside: 400 13px/1.35 var(--do);
+  --type-label: 600 10.5px/1.2 var(--do); --track-label: .16em;
+  --type-key: 600 10.5px/1 var(--do);
+  /* Surfaces: one panel over a painting, one choice, one sheet. */
+  --panel-ground: rgba(12, 13, 17, .76); --panel-blur: blur(18px) saturate(1.12);
+  --panel-edge: rgba(236, 230, 217, .09); --panel-shadow: 0 24px 60px rgba(0, 0, 0, .5);
+  --choice-ground: rgba(236, 230, 217, .045); --choice-edge: rgba(236, 230, 217, .08);
+  --choice-ground-hot: rgba(236, 230, 217, .1); --choice-edge-hot: rgba(236, 230, 217, .22);
+  --choice-h: 46px; --indicator-w: 3px;
+  /* Radiance, restrained: the followed step's gold breathes a little light. */
+  --glow-step: 0 0 14px rgba(242, 189, 76, .38);
+  /* Paper: the one light composition (the book), its ink and its rules. */
+  --paper-ground: #EDE6D6; --paper-raised: #E3DAC6; --paper-ink: #29241D; --paper-dim: #6A6153; --paper-faint: #998E7C;
+  --paper-edge: rgba(41, 36, 29, .14);
+  /* One distance between one row and the next, in every menu (OR-505; test/row-spacing-browser measures it). */
+  --row-gap: 8px;
+  /* A row with no tone of its own: its mark in the neutral ink. */
+  --row-neutral: rgba(236, 230, 217, .28);
+  /* A row's states, each a share of its tone on its ground (row.css): the hand on it, lit, pressed; and how long the
+     light takes to leave. What the hand or the keys are on elsewhere, in the same shares (menu.css). */
+  --row-hover: 7%; --row-lit: 13%; --row-press: 26%; --row-out: 140ms;
+  --tint-hover: 13%; --tint-press: 26%; --edge-hover: 42%;
+  /* How an opportunity stands, one value for each condition wherever it is drawn (row.css). */
+  --cond-afar: .45; --cond-idle: .45; --cond-idle-lit: .85;
+  /* The tones by name, for a gradient through several (Emphasis.prism). */
+  --tone-gold: var(--gold); --tone-green: var(--verdigris); --tone-blue: var(--azure);
+  --tone-red: var(--ember); --tone-violet: var(--violet);
+  /* The title's composition (frame.css): its name, a way in under it, and the room between. */
+  --title-name: clamp(46px, min(15.4vw, 17vh), 118px); --title-way: 48px; --title-gap: clamp(20px, 6vh, 56px);
+  /* The aside beside the scene (aside.css): its width, and the least a scene keeps beside it. */
+  --aside-w: 360px; --scene-least: 880px;
+  /* The page's size (Options): a zoom of the whole page, its window units divided by it (reader.css). */
+  --z: 1; --vw: calc(100vw / var(--z)); --vh: calc(100dvh / var(--z));
+  /* The pointer is the reticle (menu.css): a ring at rest, over what can be chosen, and pressed. */
+  --cursor-rest: image-set(url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' id='reticle-rest' width='44' height='44' viewBox='0 0 44 44'%3E%3Ccircle cx='22' cy='22' r='15' fill='none' stroke='%230A0B0E' stroke-opacity='.22' stroke-width='3'/%3E%3Ccircle cx='22' cy='22' r='15' fill='none' stroke='%23ECE6D9' stroke-opacity='.6' stroke-width='1.4'/%3E%3C/svg%3E") 1x, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' id='reticle-rest' width='88' height='88' viewBox='0 0 44 44'%3E%3Ccircle cx='22' cy='22' r='15' fill='none' stroke='%230A0B0E' stroke-opacity='.22' stroke-width='3'/%3E%3Ccircle cx='22' cy='22' r='15' fill='none' stroke='%23ECE6D9' stroke-opacity='.6' stroke-width='1.4'/%3E%3C/svg%3E") 2x) 22 22, auto;
+  --cursor-act: image-set(url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' id='reticle-act' width='44' height='44' viewBox='0 0 44 44'%3E%3Ccircle cx='22' cy='22' r='15' fill='none' stroke='%230A0B0E' stroke-opacity='.22' stroke-width='3'/%3E%3Ccircle cx='22' cy='22' r='15' fill='none' stroke='%23ECE6D9' stroke-opacity='.85' stroke-width='1.5'/%3E%3C/svg%3E") 1x, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' id='reticle-act' width='88' height='88' viewBox='0 0 44 44'%3E%3Ccircle cx='22' cy='22' r='15' fill='none' stroke='%230A0B0E' stroke-opacity='.22' stroke-width='3'/%3E%3Ccircle cx='22' cy='22' r='15' fill='none' stroke='%23ECE6D9' stroke-opacity='.85' stroke-width='1.5'/%3E%3C/svg%3E") 2x) 22 22, pointer;
+  --cursor-press: image-set(url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' id='reticle-press' width='44' height='44' viewBox='0 0 44 44'%3E%3Ccircle cx='22' cy='22' r='15' fill='none' stroke='%230A0B0E' stroke-opacity='.22' stroke-width='3'/%3E%3Ccircle cx='22' cy='22' r='15' fill='none' stroke='%23ECE6D9' stroke-opacity='.85' stroke-width='1.5'/%3E%3C/svg%3E") 1x, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' id='reticle-press' width='88' height='88' viewBox='0 0 44 44'%3E%3Ccircle cx='22' cy='22' r='15' fill='none' stroke='%230A0B0E' stroke-opacity='.22' stroke-width='3'/%3E%3Ccircle cx='22' cy='22' r='15' fill='none' stroke='%23ECE6D9' stroke-opacity='.85' stroke-width='1.5'/%3E%3C/svg%3E") 2x) 22 22, pointer;
+}
+/* On a phone a row is a finger's height, one line as everywhere (OR-8558). */
+@media (max-width: 600px) { :root { --choice-h: 48px; } }
+/* The folio's four sizes (OR-5145), in the folio alone: a page's title, a card's or a section's subtitle, the body, and
+   the caption every label, kicker and how is set in; no other size there. */
+[data-theme="folio"] { --fs-title: 34px; --fs-subtitle: 21px; --fs-body: 16px; --fs-caption: 12px; }
+@media (max-width: 640px) { [data-theme="folio"] { --fs-title: 28px; --fs-subtitle: 19px; } }
 
 /* ---- The small gold capitals that say what kind of thing follows: a chapter, "Why you came", "You are at". ---- */
 .kicker { font: var(--type-kicker); letter-spacing: var(--track-kicker); text-transform: uppercase; color: var(--dim);
@@ -121,7 +185,7 @@
    the way on, is gold in every phase. Its words in sentence case, as every choice's: capitals are for a label, never
    for anything pressed (Mission 21's design system; the owner: "a bunch of hyperlinks"). ---- */
 .option { all: unset; box-sizing: border-box; cursor: pointer; display: inline-flex; align-items: center;
-  justify-content: center; gap: 10px; min-height: 46px; padding: 11px 24px; font: var(--t-choice);
+  justify-content: center; gap: 10px; min-height: 46px; padding: 11px 24px; font: var(--type-choice);
   letter-spacing: 0; text-transform: none; color: var(--ivory); border: 1px solid var(--edge-strong);
   border-radius: var(--radius); background: var(--raised); -webkit-tap-highlight-color: transparent; user-select: none;
   transition: border-color var(--quick), background var(--quick), box-shadow var(--quick); }
@@ -132,13 +196,13 @@
 .option.go:active { background: #D9CFB8; }
 .option[disabled], .option[aria-disabled="true"] { opacity: .4; cursor: default; transform: none; }
 /* A quiet word: Back, Set out now, Details, Roll again, Close. */
-.quiet-word { all: unset; box-sizing: border-box; cursor: pointer; font: var(--t-aside); letter-spacing: 0;
+.quiet-word { all: unset; box-sizing: border-box; cursor: pointer; font: var(--type-aside); letter-spacing: 0;
   text-transform: none; color: var(--dim); padding: 14px 4px; -webkit-tap-highlight-color: transparent;
   transition: color var(--quick); }
 .quiet-word:hover, .quiet-word:focus-visible { color: var(--accent); outline: none; }
 /* The question a page asks. */
 .ask { font: var(--type-ask); text-align: center; margin: 0 0 clamp(18px, 3.4vh, 38px); color: var(--ivory);
-  text-wrap: balance; text-shadow: 0 2px 24px rgba(0, 0, 0, .6); }
+  text-wrap: balance; text-shadow: var(--halo-soft); }
 
 /* ---- A card held up: the campaigns' and creation's. ---- */
 .card { all: unset; box-sizing: border-box; cursor: pointer; position: relative; display: flex; flex-direction: column;
@@ -160,7 +224,7 @@
     var(--g) 100% 100% / var(--c) var(--w) no-repeat, var(--g) 100% 100% / var(--w) var(--c) no-repeat; }
 
 /* ---- A portrait in its ring: round, gold-edged, the same at creation's corner, on the road and in a scene. ---- */
-.portrait-ring { border-radius: 50%; overflow: hidden; border: var(--ring); box-shadow: 0 8px 22px rgba(0, 0, 0, .5); }
+.portrait-ring { border-radius: 50%; overflow: hidden; border: var(--ring); box-shadow: 0 8px 22px var(--black-55); }
 .portrait-ring img { width: 100%; height: 100%; object-fit: cover; display: block; }
 /* The faces kept for comparison (?face=…). */
 :root.face-jost { --do: 'Jost', 'Futura', 'Avenir Next', 'Helvetica Neue', Arial, sans-serif; }
@@ -190,9 +254,9 @@
 .card-face { all: unset; box-sizing: border-box; display: block; position: relative; aspect-ratio: 16 / 25;
   perspective: 700px; -webkit-tap-highlight-color: transparent; }
 button.card-face { cursor: zoom-in; }
-button.card-face:focus-visible { outline: 1px solid var(--edge-strong); outline-offset: 3px; border-radius: 10px; }
+button.card-face:focus-visible { outline: var(--focus); outline-offset: var(--focus-gap); border-radius: var(--radius-row); }
 .card-face .card-leaf { position: absolute; inset: 0; display: grid; place-items: center; overflow: hidden;
-  background: #000; border: 3px solid #000; border-radius: 9px; box-shadow: 0 0 0 1px var(--edge-strong);
+  background: #000; border: 3px solid #000; border-radius: calc(var(--radius-row) - 1px); box-shadow: 0 0 0 1px var(--edge-strong);
   transform: rotateX(var(--card-rx, 0deg)) rotateY(var(--card-ry, 0deg));
   transition: transform 480ms cubic-bezier(.2, .7, .2, 1); }
 .card-face:hover .card-leaf { transition-duration: 140ms; }
@@ -209,13 +273,20 @@ button.card-face:focus-visible { outline: 1px solid var(--edge-strong); outline-
 .card-whole-painting { display: block; max-width: 100%; max-height: calc(100dvh - 88px); object-fit: contain; }
 .card-whole-name { margin: 0; font: 500 13px/1.3 var(--do); letter-spacing: var(--track-label);
   text-transform: uppercase; color: var(--ivory); }
+/* Health, a meter of what is left of whoever is hurt, on any page (HealthMeter, OR-13517): the one colour of a hurt,
+   and never on a word. What stands before the hit points is drawn beside it, of one who is whole with no meter. */
+.hp { position: relative; display: block; height: 6px; background: var(--ivory-16); }
+.hp.whole { background: none; }
+.hp > i { display: block; height: 100%; background: var(--hp); transition: width var(--settle) var(--ease); }
 /* ---- What goes on past the edge of a column that scrolls (Scrolled: data-more, data-above). A line is shown whole or
    not at all: a band of the column's own ground (--cover), as tall as the line it would cut (--cut-foot, --cut-head),
    holds the sign that there is more, at the foot and at the head, a small chevron in the meta ink, no Atlas colour
    (OR-10892). A sticky band keeps within the column's padding, so it is set back over it (--pad-foot, --pad-head), to
    the column's very edge: a sliver of the next line had shown past it. A place's telling, a fight's, a sheet of the
    Book with its menu's lists and cards, and a conversation, at a desk what is said and upright the whole page (its head
-   the speaker's: talk.css). ---- */
+   the speaker's: talk.css). At the head it goes a pixel past the edge and a pixel past the line, since a column that
+   begins at a part of a pixel had shown a row of the hidden line's own over the sign and the tails of its letters
+   under it (OR-13523). ---- */
 :root { --sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='8' viewBox='0 0 14 8'%3E%3Cpath d='M2 1.5l5 5 5-5' fill='none' stroke='%23ECE6D9' stroke-opacity='.8' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   --sign-up: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='8' viewBox='0 0 14 8'%3E%3Cpath d='M2 6.5l5-5 5 5' fill='none' stroke='%23ECE6D9' stroke-opacity='.8' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
 :is(.world-page.scale-scene .told-col, .fight .telling > .beat, .talk, .talk .dialogue, [data-sheet] > .book,
@@ -227,5 +298,5 @@ button.card-face:focus-visible { outline: 1px solid var(--edge-strong); outline-
   .sheet-menu > :is(.sheet-list, .note-cards, .pack-scroll))[data-more]::after { bottom: calc(-1 * var(--pad-foot, 0px));
   height: var(--cut-foot, 14px); margin: calc(-1 * var(--cut-foot, 14px)) 0 0; }
 :is(.world-page.scale-scene .told-col, .fight .telling > .beat, .talk .dialogue)[data-above]::before {
-  top: calc(-1 * var(--pad-head, 0px)); height: var(--cut-head, 14px); margin: 0 0 calc(-1 * var(--cut-head, 14px));
-  transform: scaleY(-1); }
+  top: calc(-1 * var(--pad-head, 0px) - 1px); height: calc(var(--cut-head, 14px) + 2px);
+  margin: 0 0 calc(-1 * var(--cut-head, 14px) - 2px); transform: scaleY(-1); }

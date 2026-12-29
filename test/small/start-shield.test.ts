@@ -13,7 +13,7 @@ describe('the cold-start shield', () => {
       color: 'lightgrey' });
   });
   it('is shown on the README, published by a nightly job allowed to fail', () => {
-    const readme = readFileSync('README.md', 'utf8'), nightly = readFileSync('.github/workflows/nightly.yml', 'utf8');
+    const readme = readFileSync('README.md', 'utf8'), nightly = readFileSync('.github/workflows/lanes.yml', 'utf8');
     expect(readme).toContain('[![cold start](https://img.shields.io/endpoint?url=');
     expect(readme).not.toContain('[![health]');
     const job = nightly.slice(nightly.indexOf('  start-shield:'), nightly.indexOf('  health:'));
@@ -25,7 +25,7 @@ describe('the cold-start shield', () => {
 
 describe('the nightly acceptance funnel', () => {
   it('gates the WebKit first hour alongside the other browsers (OR-9664)', () => {
-    const nightly = readFileSync('.github/workflows/nightly.yml', 'utf8');
+    const nightly = readFileSync('.github/workflows/lanes.yml', 'utf8');
     const job = nightly.slice(nightly.indexOf('  webkit:'), nightly.indexOf('  tour:'));
     expect(job).toContain('KYRIE_ENGINE: webkit');
     expect(job).toContain('test/set-out-now-browser.test.ts');

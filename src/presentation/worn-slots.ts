@@ -40,11 +40,14 @@ export class WornSlots {
   // The light cell with the flame they bear, where they bear one: lit where the place is unlit, else put out and
   // carried, or out where they are down, each with what is left of it. Asked per page (where the member
   // stands decides it), not of the record.
-  static lit(worn: WornSlot[], c: Creature, unlit: boolean): WornSlot[] {
+  // gone: the minutes of this watch gone by, which a flame that burns has burnt of its last (CarriedFlame.left).
+  static lit(worn: WornSlot[], c: Creature, unlit: boolean, gone = 0): WornSlot[] {
     const kind = Object.keys(this.flames).find(k => c.state.conditions.some(s => s.id === k));
     const held = kind && c.state.conditions.find(s => s.id === kind);
     if (!kind || !held) { return worn; }
-    const name = this.flames[kind]!, left = held.clock === 'world-time' ? FictionalTime.spoken(held.remaining) : undefined;
+    const name = this.flames[kind]!, spent = unlit ? gone : 0;
+    const left = held.clock !== 'world-time' ? undefined
+      : FictionalTime.about(held.remaining * FictionalTime.minutesPerTick - spent);
     const up = c.state.hp > 0;
     const said = `${!unlit ? 'ready for the dark' : up ? 'lit' : 'fallen and out'}${left ? `, with ${left} left` : ''}`;
     const flame = { kind, name: name.replace(/^./, x => x.toUpperCase()), lit: unlit && up,

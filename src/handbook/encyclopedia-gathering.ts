@@ -36,7 +36,7 @@ export class EncyclopediaGathering {
     return plates.length ? `<div class="frieze">${plates.map(p => this.plate(chapter, p)).join('')}</div>` : '';
   }
   private static plate(chapter: string, p: Gathered['plates'][number]): string {
-    return `<a class="plate" href="${chapter}.html?entry=${encodeURIComponent(p.id)}"><img src="../${this.esc(p.plate)}" `
+    return `<a class="plate" href="${p.id}.html"><img src="../${this.esc(p.plate)}" `
       + `alt="" loading="lazy"><span>${this.esc(p.title)}</span></a>`;
   }
   static readonly css = `

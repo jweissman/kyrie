@@ -22,7 +22,7 @@ export class PresenceGate {
     return (here !== undefined && world.one('at', who) === here)
       || world.test(ModuleWriter.call('travelsWith', who, actor));
   }
-  // Everyone who may be with an actor in this world, found once for all its actions (see shut): those where it is, and
+  // Everyone who may be with an actor in this world, found once for all its actions (see bars): those where it is, and
   // those who travel with it. As many or more than open admits, never fewer: a gate it leaves open is still tested.
   static with(world: World, actor: string): Set<string> {
     const out = new Set<string>(), here = world.declares('at') ? world.one('at', actor) : undefined;
@@ -31,11 +31,12 @@ export class PresenceGate {
     for (const fact of world.relatedTo('travelsWith', actor)) { out.add(fact.args[0]!); }
     return out;
   }
-  // Whether an action is shut for an actor because who it needs is not among those with it (with), or it is done at a
-  // place other than where the actor stands (here).
-  static shut(schema: Operator, present: ReadonlySet<string>, here?: string): boolean {
+  // What shuts an action for an actor: who it needs, where they are not among those with it (with), or the place it is
+  // done at, where the actor stands at another (here); none where neither does. Shut by one, it stays so till that one
+  // is among them, or the actor stands there (KeptGroundings files it by what is given here).
+  static bars(schema: Operator, present: ReadonlySet<string>, here?: string): string | undefined {
     const who = this.gate(schema), site = this.site(schema);
-    return (!!who && !present.has(who)) || (!!site && site !== here);
+    return who && !present.has(who) ? who : site && site !== here ? site : undefined;
   }
   // The place an action is done at, named at the top of its precondition (at(actor, P), P no parameter), if one is.
   static site(schema: Operator): string | undefined { return this.gated(schema).site; }

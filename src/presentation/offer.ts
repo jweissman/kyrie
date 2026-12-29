@@ -113,9 +113,9 @@ export class Offers {
     const graves = out ? live.filter(c => c.marks.some(m => m.kind === 'grave') && !held.has(c.command ?? '')) : [];
     const leaves = new Set(graves.length ? acts.filter(a => out!.has(byChoice.get(a.choice)?.exit ?? '')).map(a => a.choice)
       : []);
-    const piled = PileLead.of(acts.map(a => this.promoted(a, byChoice.get(a.choice))).map(o => leaves.has(o.choice)
-      ? this.ungilded(o) : o), live, campaign, c => this.candidate(c)), promoted = piled.promoted;
-    for (const h of piled.held) { held.add(h); }
+    const promoted = acts.map(a => this.promoted(a, byChoice.get(a.choice)))
+      .map(o => leaves.has(o.choice) ? this.ungilded(o) : o);
+    for (const h of PileLead.held(acts, live, campaign)) { held.add(h); }
     const led = this.distinct([...promoted.filter(o => !leaves.has(o.choice)), ...graves.map(c => this.candidate(c)),
       ...promoted.filter(o => leaves.has(o.choice))]
       .filter((o, i, all) => all.findIndex(x => x.choice === o.choice) === i), live);
@@ -159,7 +159,7 @@ export class Offers {
         const reasonless = !c.whys.length && !waitsOnly && !(bare && type === 'wait') && !ways.includes(c.choice);
         if (shown.has(c.choice) || (distinct && types.has(type)) || upkeep || again || idle || reasonless
           || apart.has(c.choice) || c.passed || c.spent || (beside.has(c.choice) && !c.whys.includes('leads'))
-          || (!!taking && HeldActs.leadsBy(c, taking.pull, taking.places) && !c.whys.includes('leads'))
+          || (!!taking && HeldActs.leadsBy(c, taking.pull, taking.about) && !c.whys.includes('leads'))
           || held.has(c.command ?? '')) { continue; }
         // The ways of one choice side by side, or none of them (OR-242; see Alternatives).
         const choice = this.together(c, byChoice);
@@ -257,7 +257,8 @@ export class Offers {
         kind: this.kind(r.action.schema), whys: [], order: cands.length + i,
         marks: [...r.action.grave ? [{ kind: 'grave' as const, said: r.action.grave, ask: true }] : [],
           ...warned && Patience.spends(screen!, { id: r.choice.id, command: r.choice.id,
-            minutes: Transitions.takes(r.action).minutes, does: r.action.schema }) ? [Marks.rouses(screen!)] : []] }));
+            minutes: Transitions.takes(r.action).minutes, does: r.action.schema })
+            ? [Marks.rouses(screen!, r.choice.id)] : []] }));
   }
   // The rest in an order by what each is, the scene's own order within: talk and ways and what is done here before
   // the company's own gear (setting a thing down, giving it across, packing it), which a town's rest had led with
@@ -279,13 +280,25 @@ export class Offers {
       : /^(camp|rest)/.test(s) ? 'rest' : s === 'search' ? 'search' : s === 'eat' ? 'eat' : /light|kindle/.test(s) ? 'light'
         : /^(go|travel|walk|enter|leave|climb|descend)/.test(s) ? 'way' : 'act';
   }
-  // The journey set out on, at the head of the four (see Glance.held): what it put out of the four goes to the rest.
-  static headed(offer: Offer, bound: Promoted): Offer {
-    const head: Offered = { ...this.promoted(bound, undefined), type: 'journey' };
-    const all = [head, ...offer.primary.filter(o => o.choice !== bound.choice)];
+  // The journey set out on, at the head of the four (see Glance.held), or after what comes before the going on (asked):
+  // what it put out of the four goes to the rest.
+  static headed(offer: Offer, bound: Promoted, asked?: string): Offer {
+    const way = this.all(offer).find(o => o.choice === bound.choice);
+    const head: Offered = { ...way, ...this.promoted(bound, undefined), type: way?.type ?? 'journey' };
+    const four = offer.primary.filter(o => o.choice !== bound.choice), first = four.filter(o => o.choice === asked);
+    const all = [...first, head, ...four.filter(o => o.choice !== asked)];
     return { primary: all.slice(0, this.four),
       rest: [...all.slice(this.four), ...offer.rest.filter(o => o.choice !== bound.choice)] };
   }
+  // The journey held as the way out of here that it goes by, where its end is next door (next: the ways there) and the
+  // place offers that way: its command, its words and what it risks, for the journey's reason.
+  static nextDoor(offer: Offer | undefined, bound: Promoted, next: readonly string[]): Promoted {
+    const way = offer && this.all(offer).find(o => next.includes(o.choice));
+    if (!way) { return bound; }
+    const { choice, command, label, marks } = way, own = bound.marks.filter(m => !marks.some(w => w.kind === m.kind));
+    return { ...bound, choice, exit: choice, label, ...command ? { command } : {}, marks: [...marks, ...own] };
+  }
+  private static all(offer: Offer): Offered[] { return [...offer.primary, ...offer.rest]; }
   // A surface's own choices, ranked by it best first: the first four, and the rest as they came.
   static ranked<T>(ranked: T[], offered: (t: T) => Offered): Offer {
     return { primary: ranked.slice(0, this.four).map(t => offered(t)),

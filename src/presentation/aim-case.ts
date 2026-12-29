@@ -2,7 +2,6 @@ import type { CampaignView } from '../campaign-view';
 import { AimActing } from './aim-acting';
 import { AimAnswer, type Aimed, type Led } from './aim-answer';
 import { AimAside } from './aim-aside';
-import { AimCare } from './aim-care';
 import { AimInstead } from './aim-instead';
 import type { AimLead } from './aim-lead';
 import type { AimStand } from './aim-stand';
@@ -11,6 +10,7 @@ import { CompanyLight } from './company-light';
 import { DailyNeeds } from './daily-needs';
 import type { Promoted } from './glance-types';
 import { Guarded } from './guarded';
+import { Homeward, type Way } from './homeward';
 import { Promotion, type Candidate } from './promotion';
 import type { Screen } from './screen-types';
 import { SnareRound } from './snare-round';
@@ -46,6 +46,15 @@ export class AimCase {
   // Those that act on the lead's step: of every row not held, and of those that could be led with.
   get bearing(): Candidate[] { return this.once('bearing', () => this.acting(this.open)); }
   get stepping(): Candidate[] { return this.once('stepping', () => this.acting(this.eligible)); }
+  // The places on the way to it from here, for the gold to go along (AimStride): as the lead has them, or to where the
+  // one it names is said to be found. Told only that Finnan keeps a house on the green, s0's cleric was led to him from
+  // the hall of the bones a room at a time, eight presses, the walk out to the church on every page (OR-13449).
+  get along(): readonly string[] {
+    return this.once('along', () => {
+      const on = this.stand.ways.from(this.here);
+      return on.length ? on : AimActing.along(this.campaign, this.screen, this.lead);
+    });
+  }
   acting(cands: Candidate[]): Candidate[] { return AimActing.of(this.campaign, this.screen, this.lead, cands); }
   // The row the glance's own reading made gold, the candidate it was, and the way out of here it goes by.
   get gold(): Promoted | undefined { return this.once('gold', () => this.acts.find(a => a.continues)); }
@@ -66,18 +75,12 @@ export class AimCase {
   get unlit(): Set<string> | undefined { return this.once('unlit', () => CompanyLight.of(this.campaign, this.screen).dark); }
   dark(c: Pick<Candidate, 'exit'>): boolean { return !!this.unlit?.has(this.to(c) ?? ''); }
   // The way toward a healer or a bed, or a bed alone.
-  care(cures = true): ReturnType<typeof AimCare.bed> {
-    return this.once(`care ${cures}`, () => AimCare.bed(this.campaign, this.screen, this.open,
-      { grave: AimAnswer.grave, cures }));
-  }
-  // The first, as a row led for it, which says so where it goes toward a bed.
-  get tended(): Candidate | undefined {
-    const { bed } = this.care();
-    return bed && bed.choice === this.care(false).bed?.choice ? DailyNeeds.toward(bed) : bed;
+  care(to: 'care' | 'bed' = 'care'): Way {
+    return this.once(`care ${to}`, () => Homeward.way(this.campaign, this.screen, this.open, to));
   }
   get abed(): Candidate | undefined {
-    const { bed } = this.care(false);
-    return bed && DailyNeeds.toward(bed);
+    const { bed, short } = this.care('bed');
+    return bed && DailyNeeds.toward(bed, short);
   }
   // The act that makes the way on past a threat here safe, where there is one.
   round(cands: Candidate[] = this.open): Candidate | undefined {

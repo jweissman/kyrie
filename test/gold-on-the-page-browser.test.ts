@@ -46,9 +46,14 @@ class GoldOnThePage {
     if (s.glance?.acts.some(a => a.continues)) { await row.waitFor({ timeout: 3000 }).catch(() => undefined); }
     return await row.count() ? await row.getAttribute('data-choice') ?? undefined : undefined;
   }
-  // An aim the page offers to be taken up, by its row.
-  static async offered(d: MonoDriver): Promise<string | undefined> {
-    const row = d.page.locator('.intentions [data-choice^="follow:"] >> visible=true').first();
+  // An aim the page offers to be taken up, by its row: a decision of its own, or the way out that takes it up as it is
+  // gone by (HeldWay: "Set out to look for your sister", the first row of a life since DR-510).
+  static async offered(d: MonoDriver, s: MonoInspection): Promise<string | undefined> {
+    const taken = s.glance?.acts.find(a => a.takes)?.choice;
+    const row = d.page.locator(`.intentions [data-choice${taken ? `="${taken}"` : '^="follow:"'}] >> visible=true`).first();
+    // Waited for as a gold row is: on CI's Safari the first page had not drawn it, and the walk had ended there, at one
+    // place, both nights (28 and 29 December).
+    if (taken) { await row.waitFor({ timeout: 8000 }).catch(() => undefined); }
     return await row.count() ? await row.getAttribute('data-choice') ?? undefined : undefined;
   }
   // A stop said with what the engine led and what the page drew in its place.
@@ -77,6 +82,10 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the gold on the deployed page, from
     await page.click('[data-action="set-out-now"]');
     await MonoBrowser.entered(page, ['explore', 'prologue'], 180000);
     await GoldOnThePage.opened(d);
+    // The life drawn, so that it can be played again without a browser (SetOut.begin; test/support/first-scenes).
+    const drawn = await d.inspect();
+    console.log(`The life drawn: seed ${drawn.seed}, ${drawn.party?.map(m => m.name).join(', ')}, `
+      + `aims ${drawn.aims?.map(a => a.id).join(', ') || 'none'}`);
     const places: string[] = [], marks: number[] = [], seen = new Map<string, number>(), by: string[] = [];
     let stopped: string | undefined;
     for (let n = 0; n < GoldOnThePage.moves; n++) {
@@ -91,7 +100,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the gold on the deployed page, from
       }
       if (!gold && (s.mode === 'talk' || s.asking)) { await d.away(); s = await d.inspect(); gold = await GoldOnThePage.gold(d, s); }
       // No aim followed yet, and one offered to take up (a new life's first row): taken up, the gold is that aim's.
-      if (!gold && !(s.aims ?? []).some(a => a.followed)) { gold = await GoldOnThePage.offered(d); }
+      if (!gold && !(s.aims ?? []).some(a => a.followed)) { gold = await GoldOnThePage.offered(d, s); }
       const mark = GoldOnThePage.mark(s);
       if (!seen.has(mark)) { seen.set(mark, seen.size); }
       places.push(s.place?.id ?? s.mode); marks.push(seen.get(mark)!);

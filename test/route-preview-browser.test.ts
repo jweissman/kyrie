@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { SiteBuild } from '../src/cli/site-build';
 import { MonoBrowser } from './support/mono-browser';
+import { SetOut } from './support/set-out';
 
 // The way a journey would go is laid on the map before it is set out on (OPR-03: "the route preview no longer shows
 // before setting out", counted fixed as not reproduced headlessly, and never checked in the page). The map raised from
@@ -27,7 +28,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a place chosen on the map', () => {
     const { page, errors, driver } = await MonoBrowser.page(browser, { width: 1440, height: 900 },
       { site, pointer: false, query: '?world=a1&origin=debt' });
     await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
-    await page.click('[data-action="start"]');
+    await SetOut.now(page);
     await page.waitForSelector('[data-mode="explore"]', { timeout: 120000 });
     // The map is earned (OR-1245): the spec stands on the earned stage.
     await driver.mode('m');

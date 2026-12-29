@@ -1,6 +1,23 @@
 {
   "about": "Abilities: what a creature can choose to do. Orsino skills and spells are generated into data/catalog/orsino/abilities.json; this file holds Kyr's own abilities and adaptations. kind is technique, spell (with tradition, level and school or domain; a spell spends one slot) or natural. effect is written in the Kyr effect language; effects is the typed form.",
   "abilities": {
+    "wand_wonders": {
+      "name": "Wonders",
+      "kind": "technique",
+      "description": "Draw a spell by chance for each foe, up to five.",
+      "effects": [{"kind": "random", "target": "random enemies", "count": {"kind": "literal", "value": 5}, "effects": [
+        {"kind": "cast", "ability": "magic_missile", "target": "enemy"},
+        {"kind": "cast", "ability": "fireball", "target": "enemy"},
+        {"kind": "cast", "ability": "lightning_bolt", "target": "enemy"},
+        {"kind": "cast", "ability": "cone_of_cold", "target": "enemy"},
+        {"kind": "cast", "ability": "invisibility", "target": "self"},
+        {"kind": "cast", "ability": "flight", "target": "self"},
+        {"kind": "cast", "ability": "heal", "target": "self"},
+        {"kind": "cast", "ability": "summon_monster", "target": "self"},
+        {"kind": "cast", "ability": "summon_elemental", "target": "self"}
+      ]}],
+      "source": {"kyr": true, "notes": "The nine draws of Orsino’s Wand of Wonder, at the wielder’s level."}
+    },
     "lesser_planar_binding": {"name": "Planar Binding, Lesser", "kind": "spell", "description": "Call a medium fire elemental to fight for you, if it fails a Will save and an opposed Charisma check.", "effects": [{"kind": "summon", "creature": "elemental/medium_fire_elemental", "target": "self", "level": 4}], "cost": 1, "spell": {"tradition": "arcane", "level": 5, "school": "conjuration", "bargain": true}, "source": {"kyr": true, "srd35": "spell:planar-binding-lesser", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "One specified elemental and one service for the encounter. Assumes the circle and preparation. No escape attempts, counteroffers or reprisals."}},
     "planar_binding": {"name": "Planar Binding", "kind": "spell", "description": "Call a large fire elemental to fight for you, if it fails a Will save and an opposed Charisma check.", "effects": [{"kind": "summon", "creature": "elemental/large_fire_elemental", "target": "self", "level": 8}], "cost": 1, "spell": {"tradition": "arcane", "level": 6, "school": "conjuration", "bargain": true}, "source": {"kyr": true, "srd35": "spell:planar-binding", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "One specified elemental and one service for the encounter. Assumes the circle and preparation. No escape attempts, counteroffers or reprisals."}},
     "greater_planar_binding": {"name": "Planar Binding, Greater", "kind": "spell", "description": "Call a huge fire elemental to fight for you, if it fails a Will save and an opposed Charisma check.", "effects": [{"kind": "summon", "creature": "elemental/huge_fire_elemental", "target": "self", "level": 16}], "cost": 1, "spell": {"tradition": "arcane", "level": 8, "school": "conjuration", "bargain": true}, "source": {"kyr": true, "srd35": "spell:planar-binding-greater", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "One specified elemental and one service for the encounter. Assumes the circle and preparation. No escape attempts, counteroffers or reprisals."}},
@@ -17,9 +34,9 @@
     "antipathy": {"name": "Antipathy", "kind": "spell", "description": "Enchant a rank for two hours per level. Evil creatures entering it must make a Will save or flee.", "effects": [{"kind": "apply", "status": "fear", "duration": {"kind": "deem", "expression": "1200 * #castingLevel"}, "target": "enemies", "targetTrait": "evil", "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "18 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}], "cost": 1, "spell": {"tradition": "arcane", "level": 8, "school": "enchantment", "onEntry": true, "zoneDuration": {"kind": "deem", "expression": "1200 * #castingLevel"}, "resistance": true}, "area": "burst", "source": {"kyr": true, "srd35": "spell:antipathy", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "The chosen alignment is evil. Fear or fascination stands for avoidance or attraction. No partial penalty or later compulsion."}},
     "sympathy": {"name": "Sympathy", "kind": "spell", "description": "Enchant a rank for two hours per level. Evil creatures entering it must make a Will save or watch the spot until hurt.", "effects": [{"kind": "apply", "status": "fascinated", "duration": {"kind": "deem", "expression": "1200 * #castingLevel"}, "target": "enemies", "targetTrait": "evil", "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "18 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}], "cost": 1, "spell": {"tradition": "arcane", "level": 8, "school": "enchantment", "onEntry": true, "zoneDuration": {"kind": "deem", "expression": "1200 * #castingLevel"}, "resistance": true}, "area": "burst", "source": {"kyr": true, "srd35": "spell:sympathy", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "The chosen alignment is evil. Fear or fascination stands for avoidance or attraction. No partial penalty or later compulsion."}},
     "sequester": {"name": "Sequester", "kind": "spell", "description": "Hide one ally from battle in a motionless trance. A dispel releases them.", "effects": [{"kind": "apply", "status": "sheltered_sleep", "duration": {"kind": "deem", "expression": "14400 * #castingLevel"}, "target": "ally"}], "cost": 1, "spell": {"tradition": "arcane", "level": 7, "school": "abjuration"}, "source": {"kyr": true, "srd35": "spell:sequester", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Combat invisibility and suspended activity. No object or world divination. Requires another active ally in battle."}},
-    "shadow_conjuration": {"name": "Shadow Conjuration", "kind": "spell", "description": "Call a shadow ally with 20% health for one round per level. A foe who sees through it takes 20% damage from its attacks.", "effects": [{"kind": "summon", "target": "self", "creature": "lion", "from": ["lion", "bear", "snake"], "level": 5, "duration": {"kind": "deem", "expression": "#castingLevel"}}], "cost": 1, "spell": {"tradition": "arcane", "level": 4, "school": "illusion", "shadow": 20}, "source": {"kyr": true, "srd35": "spell:shadow-conjuration", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "A selection of summons and Acid Splash. The first hit tests disbelief once per witness. Armour and special powers of a summoned shadow are unchanged."}},
-    "greater_shadow_conjuration": {"name": "Shadow Conjuration, Greater", "kind": "spell", "description": "Call a shadow ally with 60% health for one round per level. A foe who sees through it takes 60% damage from its attacks.", "effects": [{"kind": "summon", "target": "self", "creature": "elemental", "from": ["elemental", "wyvern"], "level": 11, "duration": {"kind": "deem", "expression": "#castingLevel"}}], "cost": 1, "spell": {"tradition": "arcane", "level": 7, "school": "illusion", "shadow": 60}, "source": {"kyr": true, "srd35": "spell:shadow-conjuration-greater", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "A selection of summons and Acid Splash. The first hit tests disbelief once per witness. Armour and special powers of a summoned shadow are unchanged."}},
-    "shades": {"name": "Shades", "kind": "spell", "description": "Call a shadow ally with 80% health for one round per level. A foe who sees through it takes 80% damage from its attacks.", "effects": [{"kind": "summon", "target": "self", "creature": "elemental", "from": ["elemental", "ifrit"], "level": 15, "duration": {"kind": "deem", "expression": "#castingLevel"}}], "cost": 1, "spell": {"tradition": "arcane", "level": 9, "school": "illusion", "shadow": 80}, "source": {"kyr": true, "srd35": "spell:shades", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "A selection of summons and Acid Splash. The first hit tests disbelief once per witness. Armour and special powers of a summoned shadow are unchanged."}},
+    "shadow_conjuration": {"name": "Shadow Conjuration", "kind": "spell", "description": "Call a shadow ally with 20% health for one round per level. A foe who sees through it takes 20% damage from its attacks.", "effects": [{"kind": "summon", "target": "self", "creature": "lion", "from": ["lion", "bear", "snake", "monkey/ape", "lizard/monitor", "centipede/huge_centipede", "snake/large_viper", "fiend/dretch"], "level": 5, "duration": {"kind": "deem", "expression": "#castingLevel"}}], "cost": 1, "spell": {"tradition": "arcane", "level": 4, "school": "illusion", "shadow": 20}, "source": {"kyr": true, "srd35": "spell:shadow-conjuration", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "A selection of summons and Acid Splash. The first hit tests disbelief once per witness. Armour and special powers of a summoned shadow are unchanged."}},
+    "greater_shadow_conjuration": {"name": "Shadow Conjuration, Greater", "kind": "spell", "description": "Call a shadow ally with 60% health for one round per level. A foe who sees through it takes 60% damage from its attacks.", "effects": [{"kind": "summon", "target": "self", "creature": "elemental", "from": ["elemental", "wyvern", "centipede/gargantuan_centipede", "spider/huge_spider"], "level": 11, "duration": {"kind": "deem", "expression": "#castingLevel"}}], "cost": 1, "spell": {"tradition": "arcane", "level": 7, "school": "illusion", "shadow": 60}, "source": {"kyr": true, "srd35": "spell:shadow-conjuration-greater", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "A selection of summons and Acid Splash. The first hit tests disbelief once per witness. Armour and special powers of a summoned shadow are unchanged."}},
+    "shades": {"name": "Shades", "kind": "spell", "description": "Call a shadow ally with 80% health for one round per level. A foe who sees through it takes 80% damage from its attacks.", "effects": [{"kind": "summon", "target": "self", "creature": "elemental", "from": ["elemental", "ifrit", "centipede/colossal_centipede", "spider/gargantuan_spider"], "level": 15, "duration": {"kind": "deem", "expression": "#castingLevel"}}], "cost": 1, "spell": {"tradition": "arcane", "level": 9, "school": "illusion", "shadow": 80}, "source": {"kyr": true, "srd35": "spell:shades", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "A selection of summons and Acid Splash. The first hit tests disbelief once per witness. Armour and special powers of a summoned shadow are unchanged."}},
     "shadow_evocation": {"name": "Shadow Evocation", "kind": "spell", "description": "Imitate Fireball or another attack. Will disbelief reduces damage to 20%. The attack still allows its usual save.", "effects": [{"kind": "damage", "amount": {"kind": "deem", "expression": "roll(cappedLevel(10), 6)"}, "damageType": "fire", "triggers": false, "target": "enemies", "save": {"kind": "reflex", "difficulty": {"kind": "deem", "expression": "15 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}, "success": "half"}}], "cost": 1, "spell": {"tradition": "arcane", "level": 5, "school": "illusion", "shadow": 20, "resistance": true}, "area": "burst", "resist": {"kind": "will", "difficulty": "15 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}, "source": {"kyr": true, "srd35": "spell:shadow-evocation", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Selected damaging evocations. Disbelief is checked once before the copied attack. Both saves use the illusion slot."}},
     "greater_shadow_evocation": {"name": "Shadow Evocation, Greater", "kind": "spell", "description": "Imitate Cone of Cold or another attack. Will disbelief reduces damage to 60%. The attack still allows its usual save.", "effects": [{"kind": "damage", "amount": {"kind": "deem", "expression": "roll(cappedLevel(15), 6)"}, "damageType": "cold", "triggers": false, "target": "enemies", "save": {"kind": "reflex", "difficulty": {"kind": "deem", "expression": "18 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}, "success": "half"}}], "cost": 1, "spell": {"tradition": "arcane", "level": 8, "school": "illusion", "shadow": 60, "resistance": true}, "area": "cone", "resist": {"kind": "will", "difficulty": "18 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}, "source": {"kyr": true, "srd35": "spell:shadow-evocation-greater", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Selected damaging evocations. Disbelief is checked once before the copied attack. Both saves use the illusion slot."}},
     "prismatic_wall": {"name": "Prismatic Wall", "kind": "spell", "description": "Crossing the seven colours deals 20 fire, 40 acid and 80 lightning damage, then risks poison, petrification, madness and exile. Ten minutes a level.", "effects": [{"kind": "damage", "target": "enemies", "damageType": "fire", "amount": {"kind": "deem", "expression": "20"}, "triggers": false, "save": {"kind": "reflex", "difficulty": {"kind": "deem", "expression": "18 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}, "success": "half"}}, {"kind": "damage", "target": "enemies", "damageType": "acid", "amount": {"kind": "deem", "expression": "40"}, "triggers": false, "save": {"kind": "reflex", "difficulty": {"kind": "deem", "expression": "18 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}, "success": "half"}}, {"kind": "damage", "target": "enemies", "damageType": "lightning", "amount": {"kind": "deem", "expression": "80"}, "triggers": false, "save": {"kind": "reflex", "difficulty": {"kind": "deem", "expression": "18 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}, "success": "half"}}, {"kind": "kill", "target": "enemies", "save": {"kind": "poison", "difficulty": {"kind": "deem", "expression": "18 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}, {"kind": "apply", "status": "petrified", "target": "enemies", "duration": 1000, "save": {"kind": "fortitude", "difficulty": {"kind": "deem", "expression": "18 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}, "dispellable": false}, {"kind": "apply", "status": "insane", "target": "enemies", "duration": 1, "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "18 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}, "clock": "until-removed", "dispellable": false}, {"kind": "apply", "status": "mazed", "target": "enemies", "duration": 1000, "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "18 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}, "dispellable": false}], "cost": 1, "spell": {"tradition": "arcane", "level": 8, "school": "abjuration", "onEntry": true, "zoneDuration": {"kind": "deem", "expression": "100 * #castingLevel"}, "resistance": true}, "area": "burst", "source": {"kyr": true, "srd35": "spell:prismatic-wall", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "A rank stands for the barrier. Resolve all seven colours on placement and entry. No projectile interception, proximity blindness or individual colour removal. Exile uses Maze."}},
@@ -286,6 +303,15 @@
       "cost": 1,
       "spell": {"tradition": "arcane", "level": 1, "school": "transmutation", "resistance": true},
       "source": {"kyr": true, "srd35": "spell:reduce-person", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Willing subjects only. Weapon size and carrying capacity stay fixed."}
+    },
+    "darkvision": {
+      "name": "Darkvision",
+      "kind": "spell",
+      "description": "Touch a companion to let them fight without light for one hour per caster level.",
+      "effects": [{"kind": "apply", "target": "ally", "status": "dark_sighted", "duration": {"kind": "deem", "expression": "6 * #castingLevel"}, "clock": "world-time"}],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 2, "school": "transmutation"},
+      "source": {"kyr": true, "srd35": "spell:darkvision", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Willing creatures only. Removes the ordinary darkness penalty in combat. Distance, colour and magical darkness are outside this rule."}
     },
     "see_invisibility": {
       "name": "See Invisibility",
@@ -2481,9 +2507,9 @@
     "summon_monster": {
       "name": "Summon Monster I",
       "kind": "spell",
-      "description": "Call hound, badger or eagle to fight beside you for one round per caster level.",
+      "description": "Call a hound, badger, eagle or baboon to fight beside you for one round per caster level.",
       "effects": [
-        {"kind": "summon", "target": "self", "creature": "hound", "from": ["hound", "badger", "eagle"], "level": 1, "duration": {"kind": "deem", "expression": "#castingLevel"}}
+        {"kind": "summon", "target": "self", "creature": "hound", "from": ["hound", "badger", "eagle", "monkey/baboon"], "level": 1, "duration": {"kind": "deem", "expression": "#castingLevel"}}
       ],
       "cost": 1,
       "spell": {"tradition": "arcane", "level": 1, "school": "conjuration"},
@@ -2492,24 +2518,24 @@
     "summon_monster_ii": {
       "name": "Summon Monster II",
       "kind": "spell",
-      "description": "Call wolf, boar or crocodile to fight beside you for one round per caster level.",
+      "description": "Call a wolf, boar, crocodile, large centipede, medium spider or medium viper to fight beside you for one round per caster level.",
       "effects": [
-        {"kind": "summon", "target": "self", "creature": "wolf", "from": ["wolf", "boar", "crocodile"], "level": 3, "duration": {"kind": "deem", "expression": "#castingLevel"}}
+        {"kind": "summon", "target": "self", "creature": "wolf", "from": ["wolf", "boar", "crocodile", "centipede/large_centipede", "spider/medium_spider", "snake/medium_viper"], "level": 3, "duration": {"kind": "deem", "expression": "#castingLevel"}}
       ],
       "cost": 1,
       "spell": {"tradition": "arcane", "level": 2, "school": "conjuration"},
-      "source": {"orsino": "arcaneSpell:summon_monster_ii", "fidelity": "adapted", "srd35": "spell:summon-monster-ii", "conversion": "srd35-westernesse-v1", "notes": "Uses the Sor/Wiz slot and the SRD school. The local bestiary supplies one ally for one round per caster level, at most until the fight ends."}
+      "source": {"orsino": "arcaneSpell:summon_monster_ii", "fidelity": "adapted", "srd35": "spell:summon-monster-ii", "conversion": "srd35-westernesse-v1", "notes": "Uses the Sor/Wiz slot and the SRD school. The local bestiary supplies one ally for one round per caster level, at most until the fight ends. The venomous breeds use the source sizes without the fiendish template."}
     },
     "summon_monster_iii": {
       "name": "Summon Monster III",
       "kind": "spell",
-      "description": "Call lion, bear or snake to fight beside you for one round per caster level.",
+      "description": "Call a lion, bear, snake, ape, monitor lizard, huge centipede, large viper or dretch to fight beside you for one round per caster level.",
       "effects": [
-        {"kind": "summon", "target": "self", "creature": "lion", "from": ["lion", "bear", "snake"], "level": 5, "duration": {"kind": "deem", "expression": "#castingLevel"}}
+        {"kind": "summon", "target": "self", "creature": "lion", "from": ["lion", "bear", "snake", "monkey/ape", "lizard/monitor", "centipede/huge_centipede", "snake/large_viper", "fiend/dretch"], "level": 5, "duration": {"kind": "deem", "expression": "#castingLevel"}}
       ],
       "cost": 1,
       "spell": {"tradition": "arcane", "level": 3, "school": "conjuration"},
-      "source": {"orsino": "arcaneSpell:summon_monster_iii", "fidelity": "adapted", "srd35": "spell:summon-monster-iii", "conversion": "srd35-westernesse-v1", "notes": "Uses the Sor/Wiz slot and the SRD school. The local bestiary supplies one ally for one round per caster level, at most until the fight ends."}
+      "source": {"orsino": "arcaneSpell:summon_monster_iii", "fidelity": "adapted", "srd35": "spell:summon-monster-iii", "conversion": "srd35-westernesse-v1", "notes": "Uses the Sor/Wiz slot and the SRD school. The local bestiary supplies one ally for one round per caster level, at most until the fight ends. The venomous breeds use the source sizes without the fiendish template."}
     },
     "summon_vermin": {
       "name": "Summon Vermin",
@@ -2586,7 +2612,7 @@
       "description": "Restore ten hit points per caster level, up to 150, and clear afflictions from one ally.",
       "effects": [
         {"kind": "heal", "amount": {"kind": "deem", "expression": "min(150, 10 * #castingLevel)"}, "target": "ally"},
-        {"kind": "remove", "status": "", "pattern": "blinded|color_blinded|confused|dazed|dazzled|deafened|disease|diseased|exhausted|fatigue|fatigued|feebleminded|broken_mind|fevered|insane|nauseated|numbed|poison|sickened|stun|stunned", "target": "ally"}
+        {"kind": "remove", "status": "", "pattern": "blinded|color_blinded|confused|dazed|dazzled|deafened|disease|diseased|exhausted|fatigue|fatigued|feebleminded|broken_mind|fevered|insane|nauseated|numbed|venom_weak|venom_sick|poison|sickened|stun|stunned", "target": "ally"}
       ],
       "cost": 1,
       "spell": {"tradition": "divine", "level": 6, "domain": "life", "school": "conjuration"},
@@ -2682,9 +2708,9 @@
     "summon_monster_divine": {
       "name": "Summon Monster I",
       "kind": "spell",
-      "description": "Call hound, badger or eagle to fight beside you for one round per caster level.",
+      "description": "Call a hound, badger, eagle or baboon to fight beside you for one round per caster level.",
       "effects": [
-        {"kind": "summon", "target": "self", "creature": "hound", "from": ["hound", "badger", "eagle"], "level": 1, "duration": {"kind": "deem", "expression": "#castingLevel"}}
+        {"kind": "summon", "target": "self", "creature": "hound", "from": ["hound", "badger", "eagle", "monkey/baboon"], "level": 1, "duration": {"kind": "deem", "expression": "#castingLevel"}}
       ],
       "cost": 1,
       "spell": {"tradition": "divine", "level": 1, "school": "conjuration", "domain": "nature"},
@@ -2693,31 +2719,31 @@
     "summon_monster_ii_divine": {
       "name": "Summon Monster II",
       "kind": "spell",
-      "description": "Call wolf, boar or crocodile to fight beside you for one round per caster level.",
+      "description": "Call a wolf, boar, crocodile, large centipede, medium spider or medium viper to fight beside you for one round per caster level.",
       "effects": [
-        {"kind": "summon", "target": "self", "creature": "wolf", "from": ["wolf", "boar", "crocodile"], "level": 3, "duration": {"kind": "deem", "expression": "#castingLevel"}}
+        {"kind": "summon", "target": "self", "creature": "wolf", "from": ["wolf", "boar", "crocodile", "centipede/large_centipede", "spider/medium_spider", "snake/medium_viper"], "level": 3, "duration": {"kind": "deem", "expression": "#castingLevel"}}
       ],
       "cost": 1,
       "spell": {"tradition": "divine", "level": 2, "school": "conjuration", "domain": "nature"},
-      "source": {"kyr": true, "srd35": "spell:summon-monster-ii", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Uses the Clr slot and the SRD school. The local bestiary supplies one ally for one round per caster level, at most until the fight ends."}
+      "source": {"kyr": true, "srd35": "spell:summon-monster-ii", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Uses the Clr slot and the SRD school. The local bestiary supplies one ally for one round per caster level, at most until the fight ends. The venomous breeds use the source sizes without the fiendish template."}
     },
     "summon_monster_iii_divine": {
       "name": "Summon Monster III",
       "kind": "spell",
-      "description": "Call lion, bear or snake to fight beside you for one round per caster level.",
+      "description": "Call a lion, bear, snake, ape, monitor lizard, huge centipede, large viper or dretch to fight beside you for one round per caster level.",
       "effects": [
-        {"kind": "summon", "target": "self", "creature": "lion", "from": ["lion", "bear", "snake"], "level": 5, "duration": {"kind": "deem", "expression": "#castingLevel"}}
+        {"kind": "summon", "target": "self", "creature": "lion", "from": ["lion", "bear", "snake", "monkey/ape", "lizard/monitor", "centipede/huge_centipede", "snake/large_viper", "fiend/dretch"], "level": 5, "duration": {"kind": "deem", "expression": "#castingLevel"}}
       ],
       "cost": 1,
       "spell": {"tradition": "divine", "level": 3, "school": "conjuration", "domain": "nature"},
-      "source": {"kyr": true, "srd35": "spell:summon-monster-iii", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Uses the Clr slot and the SRD school. The local bestiary supplies one ally for one round per caster level, at most until the fight ends."}
+      "source": {"kyr": true, "srd35": "spell:summon-monster-iii", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Uses the Clr slot and the SRD school. The local bestiary supplies one ally for one round per caster level, at most until the fight ends. The venomous breeds use the source sizes without the fiendish template."}
     },
     "summon_monster_iv_divine": {
       "name": "Summon Monster IV",
       "kind": "spell",
-      "description": "Call mephit or archon to fight beside you for one round per caster level.",
+      "description": "Call a mephit or an archon to fight beside you for one round per caster level.",
       "effects": [
-        {"kind": "summon", "target": "self", "creature": "mephit", "from": ["mephit", "archon"], "level": 7, "duration": {"kind": "deem", "expression": "#castingLevel"}}
+        {"kind": "summon", "target": "self", "creature": "mephit", "from": ["mephit", "archon", "mephit/ooze_mephit", "mephit/water_mephit"], "level": 7, "duration": {"kind": "deem", "expression": "#castingLevel"}}
       ],
       "cost": 1,
       "spell": {"tradition": "divine", "level": 4, "school": "conjuration", "domain": "law"},
@@ -2737,13 +2763,13 @@
     "summon_monster_vi_divine": {
       "name": "Summon Monster VI",
       "kind": "spell",
-      "description": "Call elemental or wyvern to fight beside you for one round per caster level.",
+      "description": "Call an elemental, wyvern, gargantuan centipede or huge spider to fight beside you for one round per caster level.",
       "effects": [
-        {"kind": "summon", "target": "self", "creature": "elemental", "from": ["elemental", "wyvern"], "level": 11, "duration": {"kind": "deem", "expression": "#castingLevel"}}
+        {"kind": "summon", "target": "self", "creature": "elemental", "from": ["elemental", "wyvern", "centipede/gargantuan_centipede", "spider/huge_spider"], "level": 11, "duration": {"kind": "deem", "expression": "#castingLevel"}}
       ],
       "cost": 1,
       "spell": {"tradition": "divine", "level": 6, "school": "conjuration", "domain": "storm"},
-      "source": {"kyr": true, "srd35": "spell:summon-monster-vi", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Uses the Clr slot and the SRD school. The local bestiary supplies one ally for one round per caster level, at most until the fight ends."}
+      "source": {"kyr": true, "srd35": "spell:summon-monster-vi", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Uses the Clr slot and the SRD school. The local bestiary supplies one ally for one round per caster level, at most until the fight ends. The venomous breeds use the source sizes without the fiendish template."}
     },
     "summon_monster_vii_divine": {
       "name": "Summon Monster VII",
@@ -2759,24 +2785,24 @@
     "summon_monster_viii": {
       "name": "Summon Monster VIII",
       "kind": "spell",
-      "description": "Call elemental or ifrit to fight beside you for one round per caster level.",
+      "description": "Call an elemental, ifrit, colossal centipede or gargantuan spider to fight beside you for one round per caster level.",
       "effects": [
-        {"kind": "summon", "target": "self", "creature": "elemental", "from": ["elemental", "ifrit"], "level": 15, "duration": {"kind": "deem", "expression": "#castingLevel"}}
+        {"kind": "summon", "target": "self", "creature": "elemental", "from": ["elemental", "ifrit", "centipede/colossal_centipede", "spider/gargantuan_spider"], "level": 15, "duration": {"kind": "deem", "expression": "#castingLevel"}}
       ],
       "cost": 1,
       "spell": {"tradition": "arcane", "level": 8, "school": "conjuration"},
-      "source": {"kyr": true, "srd35": "spell:summon-monster-viii", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Uses the Sor/Wiz slot and the SRD school. The local bestiary supplies one ally for one round per caster level, at most until the fight ends."}
+      "source": {"kyr": true, "srd35": "spell:summon-monster-viii", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Uses the Sor/Wiz slot and the SRD school. The local bestiary supplies one ally for one round per caster level, at most until the fight ends. The venomous breeds use the source sizes without the fiendish template."}
     },
     "summon_monster_viii_divine": {
       "name": "Summon Monster VIII",
       "kind": "spell",
-      "description": "Call elemental or ifrit to fight beside you for one round per caster level.",
+      "description": "Call an elemental, ifrit, colossal centipede or gargantuan spider to fight beside you for one round per caster level.",
       "effects": [
-        {"kind": "summon", "target": "self", "creature": "elemental", "from": ["elemental", "ifrit"], "level": 15, "duration": {"kind": "deem", "expression": "#castingLevel"}}
+        {"kind": "summon", "target": "self", "creature": "elemental", "from": ["elemental", "ifrit", "centipede/colossal_centipede", "spider/gargantuan_spider"], "level": 15, "duration": {"kind": "deem", "expression": "#castingLevel"}}
       ],
       "cost": 1,
       "spell": {"tradition": "divine", "level": 8, "school": "conjuration", "domain": "magic"},
-      "source": {"kyr": true, "srd35": "spell:summon-monster-viii", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Uses the Clr slot and the SRD school. The local bestiary supplies one ally for one round per caster level, at most until the fight ends."}
+      "source": {"kyr": true, "srd35": "spell:summon-monster-viii", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Uses the Clr slot and the SRD school. The local bestiary supplies one ally for one round per caster level, at most until the fight ends. The venomous breeds use the source sizes without the fiendish template."}
     },
     "summon_monster_ix": {
       "name": "Summon Monster IX",
@@ -5871,11 +5897,11 @@
       "description": "Restore each ally by ten points per caster level, to 250, and clear the afflictions a Heal can end.",
       "effects": [
         {"kind": "heal", "amount": {"kind": "deem", "expression": "min(250, 10 * #castingLevel)"}, "target": "allies"},
-        {"kind": "remove", "status": "", "pattern": "blinded|color_blinded|confused|dazed|dazzled|deafened|disease|diseased|exhausted|fatigue|fatigued|feebleminded|broken_mind|fevered|insane|nauseated|numbed|poison|sickened|stun|stunned", "target": "allies"}
+        {"kind": "remove", "status": "", "pattern": "blinded|color_blinded|confused|dazed|dazzled|deafened|disease|diseased|exhausted|fatigue|fatigued|feebleminded|broken_mind|fevered|insane|nauseated|numbed|venom_weak|venom_sick|poison|sickened|stun|stunned", "target": "allies"}
       ],
       "cost": 1,
       "spell": {"tradition": "divine", "level": 9, "school": "conjuration", "domain": "life"},
-      "source": {"orsino": "divineSpell:mass_heal", "srd35": "spell:heal-mass", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "The SRD's ninth-level Heal, Mass: ten hit points per caster level to 250, and Heal's removals for each target. Kyr rolls the heal independently for every ally in the encounter, without the SRD's close range or target-count limit. Only represented afflictions are removed; ability damage is limited to Numbed and Fevered; undead harm and the willing target's spell-resistance waiver are omitted. The extracted spell row has no heal field, so the source text's 10-per-level formula is retained here."}
+      "source": {"orsino": "divineSpell:mass_heal", "srd35": "spell:heal-mass", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "The SRD's ninth-level Heal, Mass: ten hit points per caster level to 250, and Heal's removals for each target. Kyr rolls the heal independently for every ally in the encounter, without the SRD's close range or target-count limit. Only represented afflictions are removed; ability damage is limited to represented illnesses and venoms; undead harm and the willing target's spell-resistance waiver are omitted. The extracted spell row has no heal field, so the source text's 10-per-level formula is retained here."}
     },
     "meteor_swarm": {
       "name": "Meteor Swarm",
@@ -5915,9 +5941,9 @@
     "summon_monster_iv": {
       "name": "Summon Monster IV",
       "kind": "spell",
-      "description": "Call mephit or archon to fight beside you for one round per caster level.",
+      "description": "Call a mephit or an archon to fight beside you for one round per caster level.",
       "effects": [
-        {"kind": "summon", "target": "self", "creature": "mephit", "from": ["mephit", "archon"], "level": 7, "duration": {"kind": "deem", "expression": "#castingLevel"}}
+        {"kind": "summon", "target": "self", "creature": "mephit", "from": ["mephit", "archon", "mephit/ooze_mephit", "mephit/water_mephit"], "level": 7, "duration": {"kind": "deem", "expression": "#castingLevel"}}
       ],
       "cost": 1,
       "spell": {"tradition": "arcane", "level": 4, "school": "conjuration"},
@@ -5937,13 +5963,13 @@
     "summon_monster_vi": {
       "name": "Summon Monster VI",
       "kind": "spell",
-      "description": "Call elemental or wyvern to fight beside you for one round per caster level.",
+      "description": "Call an elemental, wyvern, gargantuan centipede or huge spider to fight beside you for one round per caster level.",
       "effects": [
-        {"kind": "summon", "target": "self", "creature": "elemental", "from": ["elemental", "wyvern"], "level": 11, "duration": {"kind": "deem", "expression": "#castingLevel"}}
+        {"kind": "summon", "target": "self", "creature": "elemental", "from": ["elemental", "wyvern", "centipede/gargantuan_centipede", "spider/huge_spider"], "level": 11, "duration": {"kind": "deem", "expression": "#castingLevel"}}
       ],
       "cost": 1,
       "spell": {"tradition": "arcane", "level": 6, "school": "conjuration"},
-      "source": {"orsino": "arcaneSpell:summon_monster_vi", "srd35": "spell:summon-monster-vi", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Uses the Sor/Wiz slot and the SRD school. The local bestiary supplies one ally for one round per caster level, at most until the fight ends."}
+      "source": {"orsino": "arcaneSpell:summon_monster_vi", "srd35": "spell:summon-monster-vi", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Uses the Sor/Wiz slot and the SRD school. The local bestiary supplies one ally for one round per caster level, at most until the fight ends. The venomous breeds use the source sizes without the fiendish template."}
     },
     "summon_monster_vii": {
       "name": "Summon Monster VII",
@@ -6096,7 +6122,7 @@
       "spell": {"tradition": "divine", "level": 3, "school": "abjuration", "domain": "ocean"},
       "source": {"orsino": "divineSpell:protection_from_fire", "srd35": "spell:protection-from-energy", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Protection from Energy with fire fixed at preparation. The other four energy choices are omitted."}
     },
-    "resurrect": {"name": "Resurrection", "kind": "spell", "description": "It's alive!", "effects": [{"kind": "revive", "amount": {"kind": "literal", "value": 1}, "target": "dead ally", "percent": 100}], "cost": 1, "spell": {"tradition": "divine", "level": 7, "school": "conjuration", "domain": "life"}, "source": {"orsino": "divineSpell:resurrect", "srd35": "spell:resurrection", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "The SRD's Resurrection by its structure (doc/architecture/mission-22/beta/spells-orsino.md (archived: docs-prune-2026-12-28), the pass of 24 December; OR-9874): its school conjuration beside Life. What it does is Orsino's still; doc/architecture/mission-21/rules/srd-fidelity.md says how far from the SRD's. A cleric's prayers are drawn by domain, so its school moves no draw."}},
+    "resurrect": {"name": "Resurrection", "kind": "spell", "description": "Return a fallen companion to life at full health.", "effects": [{"kind": "revive", "amount": {"kind": "literal", "value": 1}, "target": "dead ally", "percent": 100}], "cost": 1, "spell": {"tradition": "divine", "level": 7, "school": "conjuration", "domain": "life"}, "source": {"orsino": "divineSpell:resurrect", "srd35": "spell:resurrection", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "The SRD's Resurrection by its structure (doc/architecture/mission-22/beta/spells-orsino.md (archived: docs-prune-2026-12-28), the pass of 24 December; OR-9874): its school conjuration beside Life. What it does is Orsino's still; doc/architecture/mission-21/rules/srd-fidelity.md says how far from the SRD's. A cleric's prayers are drawn by domain, so its school moves no draw."}},
     "spike_growth": {
       "name": "Spike Growth",
       "kind": "spell",

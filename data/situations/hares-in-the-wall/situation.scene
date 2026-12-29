@@ -13,6 +13,7 @@ flags: looked, refused, over
 ## Glossary
 it is new: not askedFavour(asker)
 nobody has answered: not looked(asker) and not refused(asker) and not over(asker) and not pastAnswering(asker)
+it is nearly past: favourPresses(asker, you) and not looked(asker) and not refused(asker) and not over(asker)
 you are at the wall: at(you, home)
 you are gone on: not at(you, home) and not threatened(you)
 you have looked: looked(asker)
@@ -33,7 +34,7 @@ SCENE THE ASKING at home
 SCENE THE ANSWER with asker
 * Go over the wall with {asker} [perception against forty years of dust 12; when nobody has answered and you are at the wall; an hour]
     success: *Low down is a stone with a hare on it, and it turns. Behind it are eleven coins in a child's shoe. 'That was mine,' says {asker}. 'I was beaten for losing it.'* (you have looked) (+11 gold) ({asker} is obliged to you)
-    failure: *You find a second hare, a better one, and a long way under it a third with no ears.* (you have looked) ({asker} likes you) ({asker} thinks it over)
+    failure: *You find a second hare, a better one, and a long way under it a third with no ears. 'He cut that one in the dark,' says {asker}.* (you have looked) ({asker} likes you) ({asker} thinks it over)
 * Give {asker} two hours to go back to the wall [when nobody has answered and you are gone on; 2 hours]
     *{asker} comes back with a child's shoe. 'Mine,' {they asker} says. 'It was behind the hare.'*
     (you have looked) ({asker} is obliged to you)
@@ -50,6 +51,10 @@ ASKER. He went for salt, and came home without any. My mother never asked him ab
 ---
 EVENT heard when it is new
 ({asker} wants it within 5 hours)
+---
+EVENT again when it is nearly past
+*'I am going to that wall within the hour,' says {asker}, 'with you or without you. If it is without you, do not wait for me.'*
+({asker} asks you again)
 ---
 EVENT counted when it is thought over
 *'Two days,' says {asker}, out of nothing. 'He never could count.' {They asker} is smiling.*

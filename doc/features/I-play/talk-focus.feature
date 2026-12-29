@@ -14,10 +14,10 @@ Feature: Conversation held to its focus
     In: Interface › Speech kept with its turn
     Test: keeps what was told by the command that caused it, the same after a save, a restore and the world gone on, with nothing told twice
 
-  Scenario: draws her topics alone, every one within reach over its pages, and her leave-taking on each
+  Scenario: draws her topics alone, every one within reach over its pages, and the turn to the green beside each
     Spec: test/features/interface/talk-focus.pin.test.ts
     In: Interface › A conversation held to its focus
-    Test: draws her topics alone, every one within reach over its pages, and her leave-taking on each
+    Test: draws her topics alone, every one within reach over its pages, and the turn to the green beside each
 
   Scenario: says three things of a long answer in the talk, and the rest as Rudd is asked to go on
     Spec: test/features/interface/speech-in-turns.pin.test.ts
@@ -105,6 +105,32 @@ Feature: Conversation held to its focus
     Test: asks it at one press: the talk opens on its answer, and does not offer it again
     Sources: OR-2324 (P1; the blind phone cold round of 7 December, every led talk two presses, seven times in 146):
       "Ask Owain how many head came down" had opened Owain's talk, which offered the same question again, gold
+
+  @OR-13384 @P1 @defect
+  Scenario: A row that names what somebody is needed for opens on it
+    Wanted: "Talk to Clovis about a bed" opens on the bed. It had asked her at its press what the shrine was short of,
+      and by day, the bed wanted for a level earned, none of her talk's six pages had a bed on it | the impatient
+      presser's cold play of the live village, 28 December (v3-11, P107)
+    Spec: test/small/needs-answered.test.ts
+    In: a need, answered on the page
+    Test: is what the talk opens on, by day and for a level earned as at night, and asks nothing else of them
+    Status: closed (29 Dec, played-pages-1229): a row called by a need is led for what meets it alone (Doable.row), and
+      the conversation keeps what it was opened for till that is had (Conversation.led, TradeUse.called)
+    When: M22-beta, Game
+
+  @OR-13385 @P1 @defect
+  Scenario: A row says its word at its press, or says that it is a talk
+    Wanted: "Ask Godwin Sallow to come with you" asks him at the press, under the ground as in the town; "Sell a silver
+      sanctus-bell" is "Talk to Ziven, to sell a silver sanctus-bell", for a talk opened sells nothing (OR-9890). Each
+      had opened a page whose first row was the same words, lit | the impatient presser's cold play of the live
+      village, 28 December (v3-11, P23 and P141)
+    Spec: test/small/four-asks-what-it-says.test.ts
+    In: one of the four, pressed
+    Test: says that it is a talk, and what for, where what it is led for is done and not said
+    Status: closed (29 Dec, played-pages-1229): a word is said by the row titled by it, wherever the page puts the row
+      (FourAsks, which had counted from the top of the offer's four, none of them on a site's page); what is done with
+      somebody and not said to them (Services.done) names their talk, and what for (QuestionTitle.toward)
+    When: M22-beta, Game
 
   Scenario: is counted where an act says it outside their talk, and the rules' own outside it each say why
     Spec: test/small/speech-in-talk.test.ts
@@ -207,6 +233,7 @@ Feature: Conversation held to its focus
   Scenario: Talk as a query of the world: anyone asked what they would know
     Wanted: Any person may be asked a question the world can answer ("where's the nearest smith?", "who buys furs?", "is there a healer near?"), answered from what that person would know (their place, their trade, their bonds, what they have seen and heard), in their voice, and shaped by what the company needs now (hurt: the healer; poor: work; lost: the road); a wrong or partial answer where they know no better, never the system's omniscience. One query layer over what is known (OR-7718), asked through talk. Acceptance: in the reference town, three people asked the same question answer by what each would know | the owner, 12 December (asks/2026-12-12-voice-and-generativity.md (archived: docs-decisions-2026-12-28))
     Status: open (12 Dec)
+    How: the first slice is built as OR-13319 (a healer and a bed asked after, DR-528); OR-13307 holds the next
     When: M23, Game
 
   @OR-8595 @P3 @direction
@@ -251,6 +278,28 @@ Feature: Conversation held to its focus
       heads while speaking); dark-field portraits from OR-1095; the frame census of OR-2540
     When: M22-gamma, Game
 
+  @OR-13523 @P1 @requirement
+  Scenario: Whoever is spoken with fills the height of a desk's page, beside words on plain black
+    Wanted: The likeness in a talk at a desk's size drawn by the figure in it, never by the picture's frame: standing
+      on the page's foot and against the black the words stand on, as tall as the page can hold with the head whole, no
+      side the painter cut straight left showing in the open. The owner: "lots of negative space beneath the
+      character ... some of the seated figures have sharp discontinuities ... flush with the bottom and right (and
+      always as full-height as we can represent)" | the owner, 29 December (asks/2026-12-29-the-likeness-in-a-talk.md)
+    How: DR-548; the paint's bounds and cut sides measured from the cut-outs (scripts/sitters-cut.py); two or three
+      compositions of a dozen sitters on one sheet at 1280, 1600 and 1920, one chosen; the setting-out page and the
+      character's page (OR-13511) draw their figure by the same measure
+    Spec: test/small/sitters.test.ts
+    In: a sitter for whoever they fit
+    Test: has its edges measured, for every one, and a side cut straight never left in the open unsaid
+    Status: closed (29 Dec, talk-figure-1229): each sitter's edges, the crown of the head and the sides cut straight are
+      measured once from the cut-out (data/paintings/paint.json), and the page sets the figure by them: 94 hundredths of
+      the page's height, or as wide as leaves the whole of them to be seen; measured in the browser at 1280 and 1600 by
+      test/talk-composed-browser and looked at at 1280, 1366 by 650, 1600, 1920, 820 and 390. Three compositions of
+      twelve sitters are kept in /var/tmp/kyrie/sheets-talk-figure-1229. The other reading of the owner's words, the
+      figure on black at the page's far right with the words left of it and the place left out, is its sheets
+      3-figure-on-black, should it be asked for
+    When: M22-beta, Game
+
   @OR-9744 @P1 @requirement
   Scenario: A talk is left by a dismiss every client draws, not by a row
     Wanted: A talk is left by a dismiss every client draws, not by a row: the engine offers leaving (and going back)
@@ -261,7 +310,74 @@ Feature: Conversation held to its focus
       analogous affordances for all clients". It amends the four (Back is the fourth where there is somewhere to go
       back to) for a talk and every page that is left by dismissing it; one projection, never a client's own control |
       The owner's playtest, 24 December (asks/2026-12-17-playtest.md)
-    Status: open (24 Dec)
+    Spec: test/small/talk-over.test.ts
+    In: the rows of a talk
+    Test: are never the leave where there is anything to say, though she waits on an answer
+    Status: closed (29 December, talk-x-1228): the engine offers leaving with every page of a talk as its dismiss, and
+      each client draws its own affordance for it: the page an × at the upper right and Escape, the terminal its typed
+      back and its picker's, the Spectrum a cross in its console line, the runner a row of the rest; it is a row of the
+      four only where there is nothing else to say or do. The pages of play that go back by a row are OR-13423
+    When: M22-beta, Game
+
+  @OR-13456 @P2 @requirement
+  Scenario: A trade is gone back from by the same cross as a talk
+    Wanted: Going back from a trade is the talk's dismiss while it is traded in, drawn by each client as leaving a talk
+      is, and Back is no row of the trade, but where the aim's gold is in what is to be said beside it | OR-13423's
+      first part, split from it
+    Spec: test/small/trade-question.test.ts
+    In: trade's question
+    Test: goes back by a row only where the aim's gold is in what is to be said, or nothing is open to trade
+    Status: closed (29 December, back-x-1229): the dismiss of a talk traded in goes back to what can be said in it, and
+      each client draws it as it draws leaving a talk; Back is a row of the trade only where the aim's gold is in what
+      is to be said beside it, or nothing is open to trade
+    When: M22-beta, Game
+
+  @OR-13457 @P2 @requirement
+  Scenario: A page of a place turned to is gone back from by the same cross as a talk
+    Wanted: A page of a place turned to, and what is asked in place of the four, are left by the engine's own way out,
+      drawn by each client as leaving a talk is, and Back is no row of theirs, so that such a page has four things to
+      do | OR-13423's second part, split from it; the owner, 17 December (asks/2026-12-17-playtest.md); DR-540
+    Spec: test/small/way-out.test.ts
+    In: the way out of a page
+    Test: is drawn by every client apart from the four things there are to do
+    Status: closed (29 December, back-place-1229): WayOut is the engine's one way out of a page turned to and of what is
+      asked in place of the four, and each client draws it as it draws leaving a talk; Back is a row there only where
+      nothing else can be pressed, and such a page has four things to do
+    When: M22-beta, Game
+
+  @OR-12096 @P2 @defect
+  Scenario: The wait alone is no page of a place
+    Wanted: A place whose four rows leave only the wait over has no page for it: the time mark, which every client has,
+      asks for how long | a life that read every page had turned to one row, Wait…, at almost every new place, sixteen
+      turned pages in its first 44 presses (the loop's census, 29 December)
+    Spec: test/small/place-rows-gathered.test.ts
+    In: the ways to let time pass
+    Test: are no page by themselves beside four rows, the time mark having them; in the dark, with no mark, they are
+    Status: closed (29 December, land-1229-j78): the wait that would have been a page alone is left to the time mark,
+      which asks for how long; in the dark, where no mark is drawn, it keeps its page; the same life turns twelve
+      pages in 40 presses
+    When: M22-beta, Game
+
+  @OR-13469 @P2 @requirement
+  Scenario: A page of a fight's hand turned to is left by the same cross as a talk
+    Wanted: A kind of move opened, what More… holds and whom a move is aimed at are left by the engine's own way out, drawn by
+      each client in its place, and never by a row of the page, but where nothing on it can be pressed. The way out of the
+      fight itself is a row, Flee | OR-13423's third part, split from it; the owner, 17 December
+      (asks/2026-12-17-playtest.md); DR-540
+    Spec: test/small/lens-question.test.ts
+    In: a fight's hand
+    Test: is four at most on every level, More… the fourth where a page follows, the way back no row of it (OR-13469)
+    Status: closed (29 December, fight-hand-1229): WayOut.hand answers for each page of the hand, drawn as the × in the page's
+      corner and the Spectrum's cross, with Escape; the two walk the hand by one path (HandWalk), a page at a time, so that a
+      kind opened from More… goes back to More…; such a page has four rows, all of them in the one menu, where Back, Not now
+      and the turn to the next page had stood apart from it on the painted page
+    When: M22-beta, Game
+
+  @OR-13423 @P2 @requirement
+  Scenario: A page that is gone back from is left by the same cross as a talk
+    Wanted: A lens focused is left as a talk, a trade (OR-13456), a page of a place (OR-13457) and a page of a fight's hand (OR-13469) are, by the engine's own way out drawn by each client in its place, and Back is no row of it; and so is a step of creation, if its Back is judged one of these.
+    How: WayOut answers for a lens's page (LensLevel.back) as it does for a talk and a place; its page gets the fourth row.
+    Status: open (29 Dec)
     When: M22-beta, Game
 
   Scenario: puts news of whatever they have heard last
@@ -313,4 +429,134 @@ Feature: Conversation held to its focus
       talk's first row, to be asked there; one the row is titled by is asked at the press, as before. The aim's gold goes
       on to it in the talk, and stays on the talk while only a greeting has been said (Leaves.talked; Tethys's gold had
       led to Malvane and to nothing after)
+    When: M22-beta, Game
+
+  @OR-13440 @P2 @defect
+  Scenario: A row titled by a question asks it wherever the first page puts it
+    Wanted: With the ways gathered behind More ways…, the drover's lad of iscoed's green came after a row of the page's
+      own: his row said "Piers Tolley: where his drove went", and pressed only opened the talk, the question unasked
+    Spec: test/small/four-asks-what-it-says.test.ts
+    In: one of the four, pressed
+    Test: asks the question its label says, and only that
+    Status: closed (29 Dec, loop-join-1): it asks as it is titled, wherever the page has put it (OR-13385: FourAsks.after
+      reads the title drawn, RowDepths); drawn as the talk alone, its press opens the talk
+    When: M22-beta, Game
+
+  @OR-13310 @P1 @defect
+  Scenario: A talk is never only its leave
+    Wanted: "No diving into conversations that have only 'take your leave' (a longstanding bug)": a carter asked his one
+      question kept "Talk to Wat" among the four, which opened on "Wat turns to you." over the leave and a turn to
+      what could be asked again; so with nearly everyone in a town, whose questions are asked once | the owner, 28
+      December (asks/2026-12-28-narratology.md); DR-526
+    Spec: test/talk-not-its-leave.test.ts
+    In: a talk is never only its leave
+    Test: has no row for one of whom everything has been asked, and tells of them as having nothing to say
+    Status: closed (28 Dec, narratology-1228): whoever has been asked everything has no row and is told of as having
+      nothing to say for now (Attending.opener; DR-500), till something new can be said to them; one who only greets is
+      heard at the place, and no talk is opened (Focusing.sayable). Within a talk the leave still stands alone once the
+      last thing is asked, and what was asked can be asked again from there (DR-332). One still asked a deed in so many
+      words keeps their talk, which holds that deed (test/small/blue-teaches)
+    When: M22-beta, Game
+
+  @OR-13319 @P2 @requirement
+  Scenario: A company in want asks anybody after it, and is answered by their own knowledge
+    Wanted: "conversation as a query-mechanism for the world": the first slice of OR-8358. A company with one of it
+      down and no healer known, or weary with no bed known, asks anybody it can speak with after one; a townsman
+      names their own town's by name and place, the keeper of a town's talk the next town's by hearsay, anybody else
+      a name to ask; the place told is kept by the world, and the page leads there | the owner, 28 December
+      (asks/2026-12-28-asking-and-kind-words.md); DR-528
+    Spec: test/asked-after.test.ts
+    In: asking after a healer
+    Test: is answered with their own town's healer by name and place, which the world keeps, and asked no more
+    Status: closed (28 Dec, narratology-1228): services.kyr's ask_after and its five answers; the place told kept as
+      toldWhere and read as a telling (Knowing.toldAt); the care step leads to somebody to ask, then toward the
+      healer told of (AimCare, CompanyBed.told, Leaves.asked)
+    When: M22-beta, Game
+
+  @OR-13307 @P2 @requirement
+  Scenario: More is asked after, and hearsay may be wrong
+    Wanted: OR-13319's remainder. The wants a company has most: a buyer for a full pack, the next place or person its
+      aim names, work. Hearsay that is out of date or wrong, said as hearsay (DR-045), and a healer gone from the
+      place told. An answer in the voice of the one asked, by OR-13317's habits, in place of three manners. The
+      question put to a company that is hurt and not yet down | DR-528's trade-offs
+    Status: open (28 Dec)
+    How: acceptance: a want of each kind asked after in a tiny world on services' horizon, and one answer that is
+      stale told as hearsay and found so. A want that no service answers takes two relations more, who answers it and
+      who is in need of it (the pull request had them with nothing in play to use them)
+    When: M23, Game
+
+  @OR-13308 @P2 @requirement
+  Scenario: Words that warm: praise, a jest and a heartening word, heard by a part of the hearer
+    Wanted: "several conversation-carried actions that are available to everyone (inspire, praise/compliment/etc...)
+      and give minor relational bonuses; for most people these are unlikely to have much effect but if you have high
+      charisma or other perks they may be heuristically favored more often" | the owner, 28 December
+      (asks/2026-12-28-asking-and-kind-words.md); DR-522
+    Spec: test/words-that-warm.test.ts
+    In: words that warm
+    Test: are heard by a part of the hearer: demeanor, wit and faith, and their nature
+    Status: closed (28 Dec, narratology-1228): bonds.kyr's praise, jest and hearten, each a check to beat by the
+      hearer's grade and nature (word_weighed), with an edge by the company's persona (word_edged); one standing where
+      it lands, one word a day to each, none past warm; in a talk one word at most, the likeliest, after everything
+      to ask, never in a question's place and never making a fold (TalkFocus.unforced; photographed at 1280 and 390;
+      and no word holds a talk open past its last question, TalkOver)
+    When: M22-beta, Game
+
+  @OR-13309 @P2 @direction
+  Scenario: A word has an occasion, and regard is read and worn
+    Wanted: OR-13308's remainder, toward a model of regard. A word with an occasion of the world's: thanks for a
+      service done, praise for a fight seen, heart for one hurt or in trouble, each easier for it. A word that goes
+      badly wrong costs something with the proud. The hearer's nature shown as the company comes to know them, so that
+      the choice of word is read and not guessed. Regard that cools with a season's absence. A companion's own word
+      for the company. A perk that names a word. A word for one with nothing left to be asked, by an occasion and
+      never by the day alone (DR-093) | DR-522's trade-offs
+    Status: open (28 Dec)
+    When: M23, Game
+
+  @OR-13324 @P2 @requirement
+  Scenario: An answer is kept back by one close-mouthed, and won three ways
+    Wanted: "skill checks posable 'live' in conversation (but also able to gate possible questions/interactions
+      entirely)", where nobody wrote a topic. One close-mouthed, asked after a thing they know, keeps it back. The
+      need plainly told wins it, or misses and leaves only the purse; a coin wins it surely; a hard word wins it or
+      shuts them to that company for good. Won, they answer that company from then on | the owner, 28 December (asks/2026-12-28-conversation-overall.md); DR-524
+    Spec: test/asked-after.test.ts
+    In: an answer kept back
+    Test: is won by the need plainly told, or lost by it: then only the purse is left with him, and another may be asked
+    Status: closed (28 Dec, narratology-1228): services.kyr's after_kept and the acts plead_need, coin_down and
+      press_for; the three are rows of the talk, the two words with their odds and "one try"
+
+  @OR-13434 @P1 @defect
+  Scenario: Whoever has a question for the company puts it, whichever word was said to them
+    Wanted: Finnan, asked about the crypt by the word of a life's origin, told of two carried in from there, and asked
+      nothing: not what brought the company up to the woods, nor, his herb brought back to him, whether it knew what it
+      had. A word begins speaking with whoever has a question only where the question's own module has it, and an
+      origin's is another | main's whole suite, 29 December (run 52499257491: the herb-wife's pin, the reference loop's)
+    Spec: test/small/who-comes-asks.test.ts
+    In: whoever comes with a question
+    Test: asks it as well when another installation has the word that is said to them
+    Status: closed (29 Dec, keepers-pins-1229): Comers.greeted, as the act is done. What the company asked is answered
+      first, and theirs told after it, at the one press (OR-10820)
+    When: M22-beta, Game
+
+  @OR-12098 @P2 @defect
+  Scenario: Whoever pays a wager knows what brought the company, and does not ask
+    Wanted: Finnan, handed the bell, counted out the wager he had held the money for, said what lies at the bottom of the
+      stair, and asked in the same breath what brought the company up to the old woods | the experience gate on main, 29
+      December (run 52529070973: an answer of 2.8 sentences on the mean against 2.6, this the longest, at five)
+    Spec: test/road-meeting.test.ts
+    In: the wager, followed by the page
+    Test: goes down for the bell, is led home with it, and is paid at the counter
+    Status: closed (29 Dec, finnan-1229): what brought the company is told to whoever holds the money as the wager is
+      paid (toldReason), and the question is not asked of a company whose reason they know; an answer is 2.5 sentences
+    When: M22-beta, Game
+
+  @OR-13435 @P1 @defect
+  Scenario: What the aim leads to somebody for is on their page beside the answers they wait on
+    Wanted: Finnan's row was gold for what the aim would have him asked, and turned to, he asked first: with three
+      answers to give him the page had one row more, who would come along had it, and the gold of his talk was
+      nowhere | main's whole suite, 29 December (run 52499257491: the second expedition's three pages, the town's lead)
+    Spec: test/small/question-asked-at-a-press.test.ts
+    In: a row of the four titled by a question
+    Test: keeps the aim's question on the page beside the answers to theirs
+    Status: closed (29 Dec, keepers-pins-1229): the aim's question is not let go while the page has a row to spare
+      (Affordances), and has that row before any other colour (TalkPages.promised)
     When: M22-beta, Game

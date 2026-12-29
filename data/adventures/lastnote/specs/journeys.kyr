@@ -1,0 +1,44 @@
+// The Last Note, played by the labels a player sees: the four endings, and who whistles the Home.
+Module lastnote_journeys "The Last Note, the four endings" {
+  Spec pair_gathers "Tamsen finishes the phrase and Fettle gathers the dale" seed lastnote
+    from arrive, osmund, tamsen, humming, tamsenComes, tamsenWhistles, waitEnd {
+    Expect releasedByTamsen(party) and not reeveMoved(party).
+    Expect homeSung(party).
+    Expect reached(come_bye).
+  }
+
+  Spec whole_dale "the Trial goes up the hill and Fettle works the last run" seed lastnote
+    from arrive, osmund, tamsen, humming, tamsenComes, tamsenWhistles, evidence, vouch, waitEnd {
+    Expect reeveMoved(party) and releasedByTamsen(party).
+    Expect reached(whole_dale).
+  }
+
+  Spec you_whistle "the company whistles all three parts with the borrowed bone" seed lastnote
+    from arrive, osmund, tamsen, humming, youWhistle, waitEnd {
+    Expect releasedByYou(party) and not tamsenCame(party).
+    Expect homeSung(party).
+    Expect reached(come_bye).
+  }
+
+  Spec higher_ground "the Trial is moved and the dog is never let go" seed lastnote
+    from arrive, osmund, evidence, vouch, waitEnd {
+    Expect reeveMoved(party) and not wickReleased(party).
+    Expect reached(higher_ground).
+  }
+
+  Spec scar_down "nobody does anything, and the Scar comes down on the Trial" seed lastnote
+    from arrive, waitEnd {
+    Expect not reeveMoved(party) and not wickReleased(party).
+    Expect reached(scar_down).
+  }
+
+  // A company come down off the fell past midnight had stood at the wall and heard nothing, where she was still in the yard.
+  Spec late_hum "she is heard humming for as long as she is out in the yard, past midnight too" seed lastnote {
+    Play arrive, osmund, tamsen, "To the Whistling Stone", "=day 1 23:40", "To the green".
+    Expect knows(party, home_heard).
+  }
+
+  Spec coach "Tamsen takes the coach if she is not asked to the Stone" seed lastnote from arrive, osmund, tamsen, waitEnd {
+    Expect tamsenGone(party).
+  }
+}

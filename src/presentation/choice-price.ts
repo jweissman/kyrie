@@ -17,8 +17,17 @@ export class ChoicePrice {
     return priced && label.endsWith(` — ${priced}`) ? label.slice(0, -` — ${priced}`.length) : label;
   }
   // What is said of a ware beside its price: how it compares with what its buyer has on, else what it is for (OR-11915:
-  // a counter's lamp said nothing of the oil it burns, which the engine had told of it and no page drew).
-  static beside(c: Choice): string | undefined { return c.priced?.versus ?? c.priced?.use; }
+  // a counter's lamp said nothing of the oil it burns, which the engine had told of it and no page drew), and what
+  // follows from buying it: that the company has none (Choice.follows).
+  static beside(c: Choice): string | undefined {
+    return [c.priced?.versus ?? c.priced?.use, c.follows].filter(Boolean).join(' · ') || undefined;
+  }
+  // What a trader buys, at the head of the trade: "Buys chapel plate for 12 coin, grave rings for 8." had been
+  // "chapel plate (12), grave rings (8)", which said neither how many nor how much.
+  static buys(all: readonly { name: string; price: number }[]): string {
+    return `Buys ${all.slice(0, 4).map((b, i) => `${b.name.toLowerCase()} for ${b.price}${i ? '' : ' coin'}`).join(', ')}${
+      all.length > 4 ? ', and more' : ''}.`;
+  }
   static fee(c: Choice): string {
     const fee = this.coin(c);
     return fee ? `, ${fee}` : '';

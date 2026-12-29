@@ -1,5 +1,6 @@
 import type { Offered, Runner, Said } from '../../src/cli/runner';
 import { RunnerOffer } from '../../src/cli/runner-offer';
+import { LeavesWalked } from './leaves-walked';
 import { TalkWay } from './talk-way';
 
 // An act found by its words as a player finds it: among what is offered, else under the talk of one of the people here
@@ -17,11 +18,11 @@ export class RunnerFind {
   }
   static async find(r: Runner, s: Said, label: RegExp): Promise<{ said: Said; o?: Offered }> {
     const all = (x: Said) => RunnerOffer.flat([...x.offer.primary, ...x.offer.rest]);
-    const here = all(s).find(x => label.test(x.label));
+    const here = all(s).find(TalkWay.called(label));
     if (here) { return { said: s, o: here }; }
     // As the turn stands now (a talk already turned to since s was said): in it, on another page, under its Trade, or
     // at the place once the talk is put by (TalkWay: focus:place, no time).
-    const now = await TalkWay.find(r, r.said(), x => label.test(x.label));
+    const now = await TalkWay.find(r, r.said(), TalkWay.called(label));
     if (now.o) { return { said: now.said, o: now.o }; }
     if (now.said !== s && !TalkWay.talking(now.said)) { s = now.said; }
     // Each person here talked to (talk_to), else turned to (talk:<person>, no time): a talk is their row
@@ -44,7 +45,7 @@ export class RunnerFind {
       // down where nothing worth trading leads it (TradeUse).
       const trading = await r.ask(JSON.stringify({ act: 'focus:trade:on' }));
       // A long counter a page at a time (TradeQuestion, OR-2551).
-      const sold = trading && !('error' in trading) ? await TalkWay.paged(r, trading, x => label.test(x.label))
+      const sold = trading && !('error' in trading) ? await TalkWay.paged(r, trading, TalkWay.called(label))
         : undefined;
       if (sold) { return sold; }
     }
@@ -52,13 +53,13 @@ export class RunnerFind {
     // through the pack (CL-67), as the turn still stands.
     for (const lens of ['journeys', 'pack']) {
       const lensed = await r.ask(JSON.stringify({ lens })), far = 'error' in lensed ? undefined : all(lensed)
-        .find(x => label.test(x.label));
+        .find(TalkWay.called(label));
       if (far) { return { said: s, o: far }; }
     }
     return { said: s };
   }
   private static paged(all: (x: Said) => Offered[], s: Said, label: RegExp): Offered | undefined {
-    return all(s).find(x => label.test(x.label));
+    return all(s).find(TalkWay.called(label));
   }
   private static async turn(r: Runner, whom: string): Promise<Said | { error: string }> {
     const talked = await r.ask(JSON.stringify({ act: `talk_to(${whom})` }));
@@ -68,6 +69,10 @@ export class RunnerFind {
     return /^(.+)#talk$/.exec(o.id)?.[1] ?? /^talk_to\((.+)\)$/.exec(RunnerOffer.act(o))?.[1];
   }
   static async act(r: Runner, s: Said, label: RegExp): Promise<Said> {
+    // (A leave first: looked for among the people here, it would talk to each of them.)
+    const offered = TalkWay.rows(r.said()).some(TalkWay.called(label));
+    const left = offered ? undefined : await LeavesWalked.of(r, label.source);
+    if (left) { return left; }
     const { o } = await RunnerFind.find(r, s, label);
     if (!o) { throw new Error(`no ${label} among ${[...s.offer.primary, ...s.offer.rest].map(x => x.label).join(' | ')}`); }
     const done = await r.ask(JSON.stringify({ act: o.id }));

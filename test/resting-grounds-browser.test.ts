@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import type { Page } from 'playwright-core';
 import { SiteBuild } from '../src/cli/site-build';
 import { MonoBrowser } from './support/mono-browser';
+import { SetOut } from './support/set-out';
 
 // Every word of the resting page on a ground (OR-11251; DR-409; the owner, 24 December: "tons of text outside of any
 // scrim"). The page is read whole, not a list of the parts known to be on it, so that a line a later change sets on
@@ -61,7 +62,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the words of the resting page', () 
     it(`each stand on a ground at ${size.width}×${size.height}, each row under the hand`, async () => {
       const { page, errors } = await MonoBrowser.page(browser, size, { site, query: '?world=s0&origin=kin' });
       await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
-      await page.click('[data-action="start"]');
+      await SetOut.now(page);
       await page.waitForSelector('[data-mode="explore"]', { timeout: 120000 });
       const found: string[] = [];
       let aims = 0;

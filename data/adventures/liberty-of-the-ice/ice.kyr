@@ -42,7 +42,7 @@ Module pellam "The Liberty of the Ice" {
     Time 2.
     On success { Assert benchTruth(actor). Assert benchTried(actor). Assert broomTold(broom). Assert harkerWary(harker).
       Assert benchWon(actor). Retract at(silver_tongue, limbo). Assert at(silver_tongue, lamb). }
-    Result "You tell it as a tall tale, a wool-factor who hires shepherds for a farm in the hills and sells them by the dozen to a lead mine, and the crowd laughs at first, and then does not, and then a man near the flap gets up and goes out quickly. Broom has opened her eyes in the first minute and does not shut them. When you have finished it is very quiet in the Frozen Lamb. 'That's not a lie,' says Broom at last. 'That's not a lie at all.' She takes a little silver tongue on a ribbon out of her coat, and looks at it, and gives it to you all the same. 'It's the stone with no plum,' she says. 'It's the best I've heard.' The man who went out was Kemble, Master Harker's clerk.".
+    Result "You tell it as a tall tale, a wool-factor who hires shepherds for a farm in the hills and sells them by the dozen to a lead mine, and the crowd laughs at first, and then does not, and then a man near the flap gets up and goes out quickly. Broom has opened her eyes in the first minute and does not shut them. When you have finished it is quiet in the Frozen Lamb. 'That's not a lie,' says Broom at last. 'That's not a lie at all.' She takes a little silver tongue on a ribbon out of her coat, and looks at it, and gives it to you all the same. 'It's the stone with no plum,' she says. 'It's the best I've heard.' The man who went out was Kemble, Master Harker's clerk.".
   }
   Relation harkerWary(group).
 }

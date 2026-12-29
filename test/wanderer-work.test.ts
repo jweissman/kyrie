@@ -3,6 +3,7 @@ import { PlayTool } from '../src/cli/play-tool';
 import { Runner, type Said } from '../src/cli/runner';
 import { Narrator } from '../src/presentation/narrator';
 import { ScreenModel } from '../src/ui/screen-model';
+import { TalkWay } from './support/talk-way';
 
 // Come over the hills to no trouble in particular (thorn's Misthythe), the first aim is whoever keeps the inn, where
 // work is heard of; and asked, they tell of it. The aim had been seen through on the threshold (OR-310), at first with
@@ -18,7 +19,7 @@ describe('the wanderer come to the inn', () => {
     expect(s.aims?.map(a => a.text))
       .toEqual([expect.stringMatching(/^Ask at the taproom of the Laughing Flame after work/)]);
     for (const label of [/^To the landing at/, /^Into the Laughing Flame/]) {
-      const o = [...s.offer.primary, ...s.offer.rest].find(x => label.test(x.label))!;
+      const o = [...s.offer.primary, ...s.offer.rest].find(TalkWay.called(label))!;
       s = await r.ask(JSON.stringify({ act: o.id })) as Said;
     }
     // Come in at the door, the aim stands, and nothing is told unasked; its keeper spoken with, it is seen through.
@@ -48,7 +49,7 @@ describe('the wanderer come to the inn', () => {
     expect((s.aims ?? []).filter(a => /_u_\w+_job/.test(a.id))).toEqual([]);
     // And whom to ask is the aim now, by what it is about and where they are; taken up, the gold goes there.
     expect(s.aims?.map(a => a.text)).toEqual([expect.stringMatching(/^Ask \S+ about .+, at .+: it is on the notice/)]);
-    s = await r.ask(JSON.stringify({ act: `follow:${s.aims![0]!.id}` })) as Said;
+    s = await r.ask(JSON.stringify({ follow: s.aims![0]!.id })) as Said;
     expect(Narrator.leaf(c, ScreenModel.build(c)).glance!.acts.filter(a => a.continues).length).toBe(1);
     expect(notes()).toMatch(/A notice on the post by the well.* Ask [^.']+ at /);
   }, 120000);

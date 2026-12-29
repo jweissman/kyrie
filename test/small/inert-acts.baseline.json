@@ -1,5 +1,5 @@
 {
- "about": "The acts and topics of every authored adventure that change nothing anything else asks after (AU-56, test/small/inert-acts): none may be added; mend one and take it out. 0 acts, 1241 topics. Questions opening another act count; their own recall does not; nor does the memory the language gives every topic of its speaker (acquainted).",
+ "about": "The acts and topics of every authored adventure that change nothing anything else asks after (AU-56, test/small/inert-acts): none may be added; mend one and take it out. 0 acts, 1245 topics. Questions opening another act count; their own recall does not; nor does the memory the language gives every topic of its speaker (acquainted).",
  "works": {
   "a-winter-in-carth": [
    "topic words gaunt__annis_kept",
@@ -292,6 +292,17 @@
    "topic words hollins__sorrel_survey",
    "topic words hollins__tobit_told"
   ],
+  "kettlewarm": [
+   "act words kettlewarm__sit_after",
+   "topic words kettlewarm__d_count",
+   "topic words kettlewarm__d_eye",
+   "topic words kettlewarm__d_how",
+   "topic words kettlewarm__g_crew",
+   "topic words kettlewarm__g_dead",
+   "topic words kettlewarm__q_what",
+   "topic words kettlewarm__w_bread",
+   "topic words kettlewarm__w_slay"
+  ],
   "let-one-remember": [
    "topic unread corrow__pell_registry",
    "topic words corrow__agnes_hightown",
@@ -347,6 +358,21 @@
    "topic words corrow__wenna_herself",
    "topic words corrow__wenna_who",
    "topic words corrow__wil_measuring"
+  ],
+  "lotforty": [
+   "topic words lotforty__a_mother",
+   "topic words lotforty__d_mother",
+   "topic words lotforty__d_pot",
+   "topic words lotforty__g_bid",
+   "topic words lotforty__g_wait",
+   "topic words lotforty__g_why",
+   "topic words lotforty__n_buys",
+   "topic words lotforty__n_marks",
+   "topic words lotforty__s_who",
+   "topic words lotforty__t_letgo",
+   "topic words lotforty__t_sale",
+   "topic words lotforty__t_thorn",
+   "topic words lotforty__w_cellar"
   ],
   "low-water": [
    "topic words lowwater__abel_arch",
@@ -725,6 +751,22 @@
    "topic words skerrow__orrin_pharos_dark",
    "topic words skerrow__orrin_pharos_fed",
    "topic words skerrow__orrin_pharos_lit"
+  ],
+  "smoor": [
+   "topic words smoor__dorcas_cold",
+   "topic words smoor__jonty_cards",
+   "topic words smoor__mossop_cant",
+   "topic words smoor__mossop_name",
+   "topic words smoor__mossop_why",
+   "topic words smoor__pim_come",
+   "topic words smoor__pim_master",
+   "topic words smoor__pim_men",
+   "topic words smoor__pim_who",
+   "topic words smoor__tegan_dough",
+   "topic words smoor__tegan_pim",
+   "topic words smoor__ysolde_09",
+   "topic words smoor__ysolde_hearth",
+   "topic words smoor__ysolde_mossop"
   ],
   "tallow": [
    "topic words tallow__ask_portal",

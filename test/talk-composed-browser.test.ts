@@ -10,22 +10,33 @@ import { WholeLines } from './support/whole-lines';
 
 // The conversation page composes with a painting and without one (OR-1092, OR-1088, the owner, 26 November: its
 // composition had been borrowed from the portraits, the name set large over them, and broke without one). Nothing is
-// set over the painting but its credit and, since DR-422 (OR-11373), the card of who is spoken with: out of what is
-// read, on the line between likeness and words, its foot by the painting's, and on a narrow screen under the likeness,
-// at the head of the words; its name written as a row of the company is, no longer the page's heading. Without a
-// painting the likeness's column holds a plate, centred in it, on a wide screen, and on a narrow one the page is the
-// conversation alone, the emblem beside the name.
+// set over the likeness. On a wide screen (DR-548, OR-13523; the owner, 29 December: "going back to the black rhs
+// design … flush with the bottom and right (and always as full-height as we can represent)") the right side is plain
+// black from the page's head to its foot, their name at its head (out of what is read: OR-11373) and what is said
+// under it; the place is on the left, and whoever is spoken with stands in it on the page's foot, as tall as it holds
+// or as wide as leaves the whole of them to be seen, against the black or, cut by the painter on the left, the page's
+// own edge. On a narrow screen their name is under the likeness, at the head of the words. Without a painting a plate
+// stands in the place on a wide screen, and on a narrow one the page is the conversation alone, the emblem beside the
+// name.
 class Composed {
   static async read(page: Page) {
     return page.evaluate(() => {
       const box = (s: string) => { const e = document.querySelector(s); const r = e?.getBoundingClientRect();
         return r && r.width > 0 && r.height > 0 ? { x: r.x, y: r.y, w: r.width, h: r.height } : undefined; };
+      // The figure's own box, by where the engine says its paint is, and the side it stands to.
+      const figure = () => {
+        const img = document.querySelector<HTMLElement>('.talk .sitter > img')!, r = img.getBoundingClientRect();
+        const [left, crown, right, foot] = ['left', 'crown', 'right', 'foot'].map(v => Number(img.style.getPropertyValue(`--${v}`)));
+        return { side: img.dataset.side, left: r.x + left! * r.width, right: r.x + right! * r.width,
+          crown: r.y + crown! * r.height, foot: r.y + foot! * r.height };
+      };
       const probe = document.createElement('span'); probe.style.font = 'var(--type-heading)'; document.body.append(probe);
       const heading = getComputedStyle(probe).fontSize; probe.remove();
       const name = document.querySelector('.talk .speaker .n');
       return { heading, name: name && getComputedStyle(name).fontSize, inDialogue: !!name?.closest('.dialogue'),
         overPainting: document.querySelectorAll('.sitter :is(h1, .n, .r, .when)').length,
         sitter: box('.talk .sitter')!, dialogue: box('.talk .dialogue')!, plate: box('.talk .sitter .plate'),
+        figure: figure(), place: box('.talk .sitter .scene-surface'),
         seal: box('.talk .speaker .seal'),
         speaker: box('.talk .speaker'), first: box('.talk .lines .line') };
     });
@@ -41,7 +52,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the conversation page, composed', (
     browser = await MonoBrowser.launch();
   }, 300000);
   afterAll(async () => { await browser?.close(); await rm(site, { recursive: true, force: true }); });
-  for (const [width, height] of [[1280, 800], [820, 1180], [390, 844]] as const) {
+  for (const [width, height] of [[1280, 800], [1600, 950], [820, 1180], [390, 844]] as const) {
     it(`with a painting at ${width}`, async () => {
       const { page, driver, errors } = await MonoBrowser.page(browser, { width, height }, { site, query: '?world=a1&origin=lost' });
       // A scripted life, which meets the carter on the causeway (MonoBrowser.scripted: a life made at creation meets
@@ -58,9 +69,24 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the conversation page, composed', (
       expect(parseFloat(painted.name!)).toBeLessThan(parseFloat(painted.heading));
       const card = painted.speaker!, words = painted.first!, line = painted.dialogue.x;
       if (width >= 1024) {
-        // On the line, and into the margin alone: clear of the words.
-        expect([card.x < line, card.x + card.w > line, card.x + card.w <= words.x]).toEqual([true, true, true]);
+        // The place and the likeness on the left, to the page's head and foot, and nothing of them under the words.
+        const { sitter, figure: f, dialogue } = painted, black = sitter.x + sitter.w;
+        expect([sitter.x, sitter.y, sitter.h, painted.place?.w]).toEqual([0, 0, height, sitter.w]);
+        expect([black <= line + 1, card.x >= black - 1, dialogue.x + dialogue.w < width]).toEqual([true, true, true]);
+        // Their name over what is said, in the safe zone, and out of what scrolls.
+        expect([card.y >= height * .08, card.y + card.h <= words.y + 1]).toEqual([true, true]);
+        // The figure on the page's foot, against the black or the page's own edge, the head whole on the page, as tall
+        // as the page holds or as wide as the room it has.
+        expect(Math.abs(f.foot - height)).toBeLessThanOrEqual(2);
+        expect(Math.abs(f.side === 'left' ? f.left : f.right - black)).toBeLessThanOrEqual(2);
+        expect([f.crown >= height * .05, f.left >= -2, f.right <= black + 2]).toEqual([true, true, true]);
+        const tall = (f.foot - f.crown) / height, wide = (f.right - f.left) / sitter.w;
+        expect(Math.max(tall / .94, wide)).toBeGreaterThan(.98);
+        expect(tall).toBeGreaterThan(width === 1280 ? .75 : .9);
       } else {
+        // The head under the marks in the glass's corner, and the figure down past the band's foot.
+        expect(painted.figure.crown).toBeGreaterThanOrEqual(50);
+        expect(painted.figure.foot).toBeGreaterThanOrEqual(painted.sitter.y + painted.sitter.h - 2);
         expect(card.y).toBeGreaterThanOrEqual(painted.sitter.y + painted.sitter.h - 1);
         expect(card.y + card.h).toBeLessThanOrEqual(words.y + 1);
       }

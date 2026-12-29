@@ -12,6 +12,7 @@ import { MonoBrowser } from './support/mono-browser';
 import { Identity } from '../src/presentation/identity';
 import { MonoDriver } from './support/mono-driver';
 import { Rail } from './support/rail';
+import { SetOut } from './support/set-out';
 
 // The opening and the choice of a life (Mission 18's A3 and A6), and the stage held inside the screen (A1). The studio
 // mark plays when asked for (automation is otherwise spared it, and so is one who asks for less motion), its name set
@@ -109,7 +110,7 @@ class Stage {
     };
     await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
     const creating = await each();
-    await page.click('[data-action="start"]');
+    await SetOut.now(page);
     await page.waitForSelector('[data-mode="explore"]', { timeout: 60000 });
     // Play begins in the town (Mission 20's amendment 1); the map raised over it, earned (OR-1245).
     const playing = await each();
@@ -291,7 +292,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the opening and the choice of a lif
       if (touch) { await page.emulateMedia({ reducedMotion: 'reduce' }); }
       await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
       // The circumstance named by the address (a tester's way in: the world gives it otherwise).
-      await page.click('[data-action="start"]');
+      await SetOut.now(page);
       await page.waitForSelector('[data-mode="prologue"]', { timeout: 120000 });
       // Each page goes on only by its one Continue, at a press (the owner, 16 November: some sign that input is wanted;
       // nothing by itself, nor at a touch anywhere else; 23 November, OR-169: no long presses, it had been held).

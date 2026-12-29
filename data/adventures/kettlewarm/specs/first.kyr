@@ -1,0 +1,72 @@
+// The Wake at Kettlewarm, played by the labels a player sees.
+Module kettlewarm_first "The Wake at Kettlewarm, the journeys" {
+  Spec arrives "the fell road comes down into the square" seed kettlewarm {
+    Play arrive.
+    Expect at(party, square).
+  }
+
+  Spec hour "an hour at the Ribs is long enough to hear her heart" seed kettlewarm {
+    Play arrive, reeve, heard.
+    Expect knows(party, heartbeat) and knows(party, rota).
+  }
+
+  Spec stays "the buyer heard, the dale sworn, she is asked to stay" seed kettlewarm {
+    Play arrive, reeve, heard, told, rows, pact, quailknow, quail, said, dusk, "Ask her to stay".
+    Expect quailOut(party) and pact(party) and reeveKnows(party).
+    Expect reached(e_slept).
+  }
+
+  Spec rises "told she may go, she rises" seed kettlewarm {
+    Play arrive, reeve, heard, quailknow, quail, said1, dusk, "Tell her she may go".
+    Expect reached(e_rose).
+  }
+
+  Spec cut "nobody stops the crew, and at the third stroke the heart stops" seed kettlewarm {
+    Play arrive, "=until dusk3()".
+    Expect reached(e_cut).
+  }
+
+  Spec leftToHer "left to choose, with four truths she stays" seed kettlewarm {
+    Play arrive, reeve, heard, rows, quailknow, quail, said, dusk, "Say nothing, and let her choose".
+    Expect reached(e_leftToHer).
+  }
+
+  Spec knives "the knives in the dyke: no cut at dusk, and she is asked" seed kettlewarm {
+    Play arrive, nightfield, ">field".
+    Roll pass.
+    Play "Take the flensing knives", dusk, ">ribs".
+    Expect knivesGone(party) and not cutBegun(party).
+    Expect choice "Say nothing, and let her choose".
+  }
+  Spec knives_heard "a handle rings on a wheel-iron, and Gaul sleeps with his hand on the roll" seed kettlewarm {
+    Play arrive, nightfield, ">field".
+    Roll fail.
+    Play "Take the flensing knives", "Talk to Tolly Gaul".
+    Expect told "Sleep well?".
+    Expect not knivesGone(party).
+  }
+
+  Spec bluff "the Slaying has begun, and Gaul's men lay their knives down till it is done" seed kettlewarm {
+    Play arrive, reeve, heard, wystan, "=until crewComes()".
+    Expect wystanArmed(party).
+    Roll pass.
+    Play bluff, dusk, ">ribs".
+    Expect gaulBluffed(party) and not cutBegun(party).
+  }
+  Spec bluff_laughed_at "Gaul laughs until he coughs, and the cut goes on" seed kettlewarm {
+    Play arrive, reeve, heard, wystan, "=until crewComes()".
+    Roll fail.
+    Play bluff, dusk.
+    Expect reached(e_cut).
+  }
+  Spec quail_asked_cold "asked with nothing said of the bells, Quail comes for an hour" seed kettlewarm {
+    Play arrive, heard, ">field".
+    Roll pass.
+    Play "Ask Quail to come and sit an hour at the Ribs".
+    Expect quailOut(party).
+  }
+  Spec eye "Dill is told that an eye was open" seed kettlewarm {
+    Play arrive, reeve, heard, rows, said, "Look at her eye", "Ask Dill whether the Brazier is really dead", "Tell Dill that you saw an eye".
+    Expect told "She's not supposed to".
+  }
+}

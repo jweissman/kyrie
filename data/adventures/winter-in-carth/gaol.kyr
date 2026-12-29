@@ -38,7 +38,7 @@ Module gaunt "A Winter in Carth" {
     On discuss { Assert hernHeardHawise(hern). Increase hernReasons(hern) by 1. }
   }
   Topic window_hawise with hern_window "Give Hern the Lady Penitentiary's words: that he was sorry once, really, for one of them" when carryingHawise(actor) and not hernHeardHawise(hern) once {
-    Says "The hands go still on the bars. 'She said that,' says Hern's voice. Then, a long while after: 'Once. Aye. A fishmonger's wife, and a week's fast, when I was fifteen. I was sorry all week. For her.' A cough. 'She was in the next pen. She'd remember.' Then, very quietly: 'If it's true, it's not giving in. Is it.'".
+    Says "The hands go still on the bars. 'She said that,' says Hern's voice. Then, a long while after: 'Once. Aye. A fishmonger's wife, and a week's fast, when I was fifteen. I was sorry all week. For her.' A cough. 'She was in the next pen. She'd remember.' Then, quietly: 'If it's true, it's not giving in. Is it.'".
     On discuss { Assert hernHeardHawise(hern). Increase hernReasons(hern) by 1. }
   }
   Topic gaol_live_love with hern "Tell Hern you are sorry for him, and would rather he lived" when hernGaoled(hern) and saidLove(actor) and not toldToLive(hern) once {

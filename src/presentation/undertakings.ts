@@ -8,7 +8,8 @@ import { FictionalTime } from '../time';
 import { AimWords } from './aim-words'; import { SiteOutsides } from './site-outsides';
 import type { Promoted } from './glance-types'; import { Outcome } from './outcome';
 import { Stories } from './stories';
-import { CompanyRecall } from './company-recall';
+import { CompanyRecall } from './company-recall'; import { CompanyKnowledge } from './company-knowledge';
+import { CompanySenses } from './company-senses'; import { Typography } from './typography';
 import { ContestedOpening, Processes, type ProcessWaits } from '../process';
 import { Outmatched } from './outmatched';
 import { InstalledBy } from '../installed-by';
@@ -114,6 +115,7 @@ export class Undertakings {
       .map(({ o, def, story, near }) => ({ id: o.id, text: FictionalTime.prose(o.text), ...story ? { story } : {},
         ...o.id === followed ? { followed: true as const } : { follow: `follow:${o.id}` },
         ...o.id === followed && chosen ? { chosen: true as const } : {},
+        ...def && o.id !== followed && this.unasked(campaign, def) ? { unasked: true as const } : {},
         ...def && Stakes.own(def) ? { own: true as const } : {}, ...near && near !== 'known' ? { near } : {},
         ...def ? { places: this.places(campaign, def) } : {}, ...def && this.who(campaign, def).length
           ? { who: this.who(campaign, def) } : {}, ...this.parts(campaign, def, world),
@@ -121,6 +123,36 @@ export class Undertakings {
     const folded = this.folded(campaign, ordered), leads = this.leads(campaign);
     return { objectives: folded.map(o => o.text), ...folded.length ? { aims: folded } : {},
       ...leads.length ? { leads } : {} };
+  }
+  // What the company asked after (DR-541): what somebody told it because it asked, and it has not been to see since. It
+  // is kept beside what it means to do and is no aim: one of them chosen (seeks: data/rules/discovery.kyr) is an aim
+  // like any other, and leaves the list; and so does one it has been to, or met whoever it was about, or whose story is
+  // over, with no press. What was only told it unasked is in neither list. The champion's dog asked after at the
+  // shrine was nowhere among a company's aims, and a mill never asked about stood first (returner-v3-3, P82 and P191).
+  // The last asked first, each with who told it, and the aim it is once chosen, as say has its words: none to follow
+  // yet where it lies past the edge of what the company has a map of; and none where an aim already leads.
+  static askedAfter(campaign: CampaignView, aims: Screen['aims'] = [], say: (o: Objective) => string)
+    : Pick<Screen, 'askedAfter'> {
+    const open = new Map(Processes.sought(campaign).map(s => [s.fact, s]));
+    const { byId } = EntityIndex.of(campaign.module.entities);
+    const led = new Set(aims.filter(a => !a.unasked).flatMap(a => a.places ?? []));
+    const list = this.asked(campaign, [...open.keys()]).flatMap(({ fact, who, said }) => {
+      const { aim, near } = open.get(fact)!, to = aim.toward?.[0], text = Typography.curl(say(aim));
+      const told = `${CompanySenses.label(campaign, who).split(',')[0]!} told you: ${Typography.curl(said)}`;
+      // Of somebody and not of somewhere, whom to go to is said after it.
+      return to && led.has(to) ? [] : [{ id: aim.id, text,
+        told: to && byId.get(to)?.type === 'group' ? `${told} ${text}` : told,
+        ...near ? { follow: `follow:${aim.id}` } : {}, ...to ? { places: [to] } : {} }];
+    });
+    return list.length ? { askedAfter: list } : {};
+  }
+  // Whether an aim is of something of the country only told the company unasked, and not chosen since.
+  private static unasked(campaign: CampaignView, aim: Objective): boolean {
+    const facts = Processes.unsought(campaign, aim);
+    return facts.length > 0 && !this.asked(campaign, facts).length;
+  }
+  private static asked(campaign: CampaignView, facts: readonly string[]) {
+    return CompanyKnowledge.asked(campaign, campaign.playerActor ?? 'party', new Set(facts));
   }
   // Which parts of it are done, where it is made of parts (ProcessView.parts: the Notes tell them under it, OR-468).
   private static parts(campaign: CampaignView, def: Objective | undefined, world: CampaignView['world']) {
@@ -218,7 +250,8 @@ export class Undertakings {
     return new Set([...rows.filter(r => (r.action.success ?? []).some(c => c.kind === 'assert' && c.call?.name === 'knows'
       && (waited.has(c.call.args[1] ?? '') || leading.has(c.call.args[1] ?? '')))).map(r => r.choice.id), ...moving]);
   }
-  // The places an aim is about, by id, most particular first: those its words or condition name; then the outside of
+  // The places an aim is about, by id, most particular first: where it is done, and then where its author has it gone
+  // to by (so that two aims done in one place are known for it); those its words or condition name; then the outside of
   // a site among them (the barrow's outside, where the map has it); then what they lie in (the inn's town). For the
   // page to find the aim on the map and among the journeys by id, not by matching the aim's words against place names
   // (the owner, 4 November).
@@ -239,8 +272,8 @@ export class Undertakings {
     const addressed = at ? Spatial.ancestry(byId, at).slice(1)
       .filter(e => ['settlement', 'site'].includes(e.space?.kind ?? '')).map(e => e.id) : [];
     // And the places its words say, which the company has been told ("the child at the market-place").
-    const all = [...new Set([...target.routeTo ? [target.routeTo] : [], ...named, ...joined, ...around, ...sought,
-      ...addressed, ...words.places])];
+    const all = [...new Set([...[target.actionAt, target.routeTo].flatMap(id => id ?? []), ...named, ...joined,
+      ...around, ...sought, ...addressed, ...words.places])];
     // A contested opening's aim lies in its own rooms, never the town they stand within: the town's ways had taken
     // the oubliette's gold out by the yard, past the rats and the captain.
     const own = InstalledBy.of(o), opening = own && ContestedOpening.installed(campaign)?.id === own;
@@ -281,24 +314,26 @@ export class Undertakings {
   // its going, where that is the errand's or the player chose the one gone; an aim heard of is never followed for them.
   // The story an aim is part of: the installation it was written in.
   static story(id: string): string { return id.replace(/__.*$/, ''); }
-  // Whether one aim is the next part of another: their ids alike but for the last word (…_rats_job_aim, …_job_run).
-  static part(id: string, of: string): boolean {
-    const a = id.split('_'), b = of.split('_');
-    return a.length === b.length && a.length > 2 && a.slice(0, -1).join('_') === b.slice(0, -1).join('_');
-  }
   // Of the aims an act raised, those a word with somebody gave the company to do (AimMet.given): never a thing only
   // heard of.
   static taken(campaign: CampaignView, by: string, arisen: readonly { id: string }[]): Set<string> {
-    if (!arisen.length || !campaign.operator(by)?.topic) { return new Set(); }
+    return arisen.length && campaign.operator(by)?.topic ? this.agreed(campaign, arisen) : new Set();
+  }
+  // The same of a word known to be one (Pursuit.after's asked), once the command is done and its acts are let go of.
+  static agreed(campaign: CampaignView, arisen: readonly { id: string }[]): Set<string> {
     const aims = this.held(campaign).filter(o => arisen.some(a => a.id === o.id));
     const heard = new Set(Processes.heard(campaign, aims, campaign.playerActor ?? '').map(o => o.id));
     return new Set(aims.map(o => o.id).filter(id => !heard.has(id)));
   }
   // The one of these aims that is known of by what another's own story taught (…teaches story: the sister's pin says
   // what she went down for, and bringing that up is the country's aim, held from then).
+  // Or by the answer to what that other was to ask: told by a keeper of the woods, whose stones are the country's own
+  // aim, a life with a debt to pay out of them had been led by nothing from the moment that it was told.
   static opened(campaign: CampaignView, by: string, arisen: readonly Objective[]): Objective | undefined {
     const story = this.story(by), of = Processes.taught(campaign, arisen, id => this.story(id) === story);
-    return of.length === 1 ? of[0] : undefined;
+    const asked = of.length ? undefined : (campaign.module.objectives ?? []).find(o => o.id === by);
+    const [one, ...more] = asked ? Processes.answered(campaign, asked, arisen, campaign.playerActor ?? '') : of;
+    return more.length ? undefined : one;
   }
   // How long until a day an aim waits for, in days.
   static until(campaign: CampaignView, watch: number): string {

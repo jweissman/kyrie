@@ -61,8 +61,9 @@ describe('a tower whose way in wants climbing or a rope', () => {
     await t.perform('go(t__track,t__green)');
     expect(t.gold.map(a => a.label)).toEqual(['To the chandlery']);
     await t.perform('go(t__shop_door,t__shop)');
-    // Her talk led for the rope (the buy inside it, the talk's own: Affordances' means).
-    expect(t.gold.map(a => [a.label, a.for])).toEqual([['Talk to Nest', 'buy_item(t__nest_rope_1,t__member_party_1)']]);
+    // The rope itself, at one press (OR-12946): it had been her talk, and the buy inside it.
+    expect(t.gold.map(a => [a.label, a.command])).toEqual([['Buy a coil of rope from Nest · 2 coin',
+      'buy_item(t__nest_rope_1,t__member_party_1)']]);
     await t.perform('buy_item(t__nest_rope_1,t__member_party_1)');
     // The foot is the way up again, never spent.
     expect(t.glance.lead).toEqual({ aim: 't__climb', source: 'toward', next: ['t__foot'] });
@@ -94,7 +95,7 @@ $&`);
     }
     await t.perform('go(t__shop_door,t__shop)');
     await t.perform('t__wage');
-    expect(t.gold.map(a => a.for)).toEqual(['buy_item(t__nest_rope_1,t__member_party_1)']);
+    expect(t.gold.map(a => a.command)).toEqual(['buy_item(t__nest_rope_1,t__member_party_1)']);
   });
   // The chandler asks something of her own across the counter the rope lies on: answering her is the way to it, never
   // "Nothing here bears on your aim now" (a prince on s2, at the store for iron spikes; OR-11640).
@@ -114,6 +115,6 @@ $&`);
     expect(t.glance.continuance).toMatchObject({ kind: 'gilded', said: 'Nest waits for your answer first.' });
     expect(t.gold.map(a => a.label)).toEqual(['Talk to Nest']);
     await t.perform('t__nest_look');
-    expect(t.gold.map(a => a.for)).toEqual(['buy_item(t__nest_rope_1,t__member_party_1)']);
+    expect(t.gold.map(a => a.command)).toEqual(['buy_item(t__nest_rope_1,t__member_party_1)']);
   });
 });

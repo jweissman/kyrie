@@ -1,8 +1,10 @@
 import type { Frame } from '../../src/creation/protocol';
 import { ChartLaid, type ChartSent } from '../../src/frame/chart-laid';
+import { ChartPlans } from '../../src/frame/chart-plans';
 import { Itineraries } from '../../src/presentation/itinerary';
 import { KnownWays, type Over } from '../../src/presentation/known-ways';
 import { PlayCensus } from '../../src/presentation/play-census';
+import type { Screen } from '../../src/presentation/screen-types';
 import type { PlaySession } from '../../src/session/play-session';
 import { EngineBetween, type Standing } from './engine-between';
 
@@ -16,7 +18,10 @@ export class EngineChart extends EngineBetween {
   // what it takes, and the ways across the open country as much again as the first search over them (OR-12924: read
   // with it, 45 ms in one piece, and a life's first press had waited behind it).
   private static readonly searches: Over[] = [{}, { clear: true }, { clear: true, roam: true }, { roam: true }];
-  protected *steps({ session: { campaign } }: Standing): Iterator<void> {
+  // And its journeys, planned a few at a time (ChartPlans), and the chart worked out from them, before it is sent; none
+  // of it where the chart is kept.
+  private readonly plans = new WeakMap<Screen, ChartPlans>();
+  protected *steps({ session: { campaign }, frame }: Standing): Iterator<void> {
     const { at, inside } = Itineraries.standing(campaign);
     if (inside) { return; }
     for (const over of EngineChart.searches) {
@@ -25,6 +30,14 @@ export class EngineChart extends EngineBetween {
       campaign.within(() => KnownWays.tree(campaign, at, over));
       yield;
     }
+    const screen = this.of(frame)?.screen;
+    if (!screen || Itineraries.chartKept(campaign, screen)) { return; }
+    const plans = new ChartPlans(campaign, screen);
+    this.plans.set(screen, plans);
+    yield* plans.steps();
+    yield;
+    Itineraries.charted(campaign, screen, plans);
+    yield;
   }
   protected laid({ session, frame }: Standing): void {
     const shown = this.of(frame);
@@ -43,6 +56,6 @@ export class EngineChart extends EngineBetween {
     return frame && ChartLaid.wanted(frame) && (!frame.combat || frame.combat.outcome) ? frame : undefined;
   }
   private chart(session: PlaySession, frame: Frame): ChartSent {
-    return ChartLaid.of(frame, Itineraries.charted(session.campaign, frame.screen));
+    return ChartLaid.of(frame, Itineraries.charted(session.campaign, frame.screen, this.plans.get(frame.screen)));
   }
 }

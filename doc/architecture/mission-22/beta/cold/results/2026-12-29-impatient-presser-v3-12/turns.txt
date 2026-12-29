@@ -1,0 +1,194 @@
+> look
+> shot
+> press #1
+> look
+> press New Game
+> shot
+> press A new life
+> shot
+> press #1
+> press #1
+> press #1
+> shot
+> press #1
+> shot
+> press #1
+> press #1
+> press #1
+> press #1
+> shot
+> press #1
+> press #1
+> shot
+> press #1
+> press #1
+> press #1
+> press #1
+> shot
+> press #1
+> press #1
+> press Gather up
+> press #1
+> shot
+> press #1
+> press #1
+> look
+> press #1
+> press #1
+> press Something else
+> press #1
+> press To the stair
+> press #1
+> shot
+> press To the gate-hall
+> press #2
+> press #2
+> press #2
+> press #1
+> shot
+> press #1
+> press #1
+> press #1
+> press #2
+> press #1
+> press #1
+> press #1
+> shot
+> press #1
+> press #1
+> press #1
+> shot
+> press #1
+> press #1
+> press #1
+> shot
+> press #2
+> shot
+> press Hilary
+> press #1
+> press #1
+> press #1
+> press Averne
+> shot
+> press Something else
+> press Back
+> press Fenris: the
+> press #1
+> press #1
+> press Ask about your sister
+> shot
+> press Something else
+> press Trade
+> shot
+> press Buy
+> press More
+> press More
+> press More
+> press More
+> press More
+> press More
+> press More
+> press A lantern
+> press A flask of lamp oil
+> press A flask of lamp oil
+> press More
+> press More
+> press An oil firebomb
+> press An oil firebomb
+> press Bandages
+> press Back to talking
+> press To the doorway
+> shot
+> press #1
+> press #1
+> press Collect a lantern
+> press To the gate-hall
+> press #1
+> look
+> press #1
+> press Something else
+> press #1
+> press Something else
+> press More to do
+> press #1
+> press Something else
+> press #1
+> press Back
+> press Something else
+> press Look at a rotted
+> press #1
+> press Back
+> press To the gate-hall
+> press To the reading-room
+> shot
+> press A box: gather
+> press #1
+> press Engage
+> press Face the gate
+> press #3
+> shot
+> press Engage
+> press #1
+> press #3
+> press #1
+> press #1
+> press Locatah 1
+> press #1
+> press #1
+> press #1
+> press #1
+> press Down to the foot
+> shot
+> press Engage
+> press Company, strike
+> press #1
+> press #1
+> shot
+> press Something else
+> press #1
+> press #1
+> press #1
+> shot
+> press Engage
+> press Company, strike
+> press Press on to the end
+> press Go on
+> shot
+> press #1
+> shot
+> press #3
+> press #3
+> shot
+> press #1
+> press Something else
+> press #1
+> press #1
+> press #1
+> press #1
+> press #1
+> shot
+> press #1
+> shot
+> press Take a pallet
+> shot
+> press #2
+> press To Alarion's house
+> shot
+> press #3
+> press Talk to Alarion
+> press #2
+> press #1
+> press Something else
+> press Something else
+> press Show your sister's pin
+> press Leave it there
+> press #1
+> press #1
+> press The party and your aim
+> shot
+> press See your aims
+> shot
+> press Follow your aim to find Sarra
+> shot
+> press Back to the scene
+> press #1

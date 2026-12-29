@@ -36,17 +36,18 @@ class Walk {
   async play(steps: string[]): Promise<void> {
     for (const step of steps) {
       // Found as the page's player finds it, a talk open (TalkWay, OR-1451).
-      const found = step === 'through' ? undefined : await TalkWay.find(this.r, this.s, x => new RegExp(step, 'i').test(x.label));
+      const found = step === 'through' ? undefined : await TalkWay.find(this.r, this.s, TalkWay.called(new RegExp(step, 'i')));
       if (found) { this.s = found.said; }
       const row = found?.o;
       if (step !== 'through') { expect([step, row?.label]).toEqual([step, expect.any(String)]); }
+      const before = this.r.session.campaign.following;
       let said = await AsMeant.ask(this.r, JSON.stringify({ act: row?.id ?? RunnerFight.through }));
       // Pressed on, the fight is handed back at each new danger (PressOn, OR-830), and pressed on again past it.
       for (let i = 0; i < 40 && step === 'through' && !('error' in said) && said.moment === 'fight'; i++) {
         said = await AsMeant.ask(this.r, JSON.stringify({ act: RunnerFight.through }));
       }
       expect([step, 'error' in said ? said.error : '']).toEqual([step, '']);
-      this.s = said as Said;
+      this.s = await TalkWay.gone(this.r, said as Said, row, before);
     }
   }
 }
@@ -74,7 +75,7 @@ describe('the first town\'s frame', () => {
       await walk.play(['^To the market-place', '^To the shrine', '^Talk to Rökkurvíg$']);
       expect(walk.holds('knows', 'party', 'region__s1_u_burial_chapter')).toBe(true);
       const before = walk.session.campaign.fighters[0]!.experience;
-      await walk.play(['^Take your leave', '^To the market-place', '^To the churchyard', '^Down to the crypt',
+      await walk.play(['^To the market-place', '^To the churchyard', '^Down to the crypt',
         '^To the ossuary', '^Put the grave-goods back']);
       expect(walk.holds('region__s1_u_done', 'region__s1_u_pickers_job')).toBe(true);
       // Its experience the world's, and the Log's: no longer said in the flow (the owner, 29 November).

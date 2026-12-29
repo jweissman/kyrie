@@ -17,11 +17,7 @@
    (once, until the books became their own parchment, OR-8507); what made it a folio is its form, a page read rather
    than lived, not its paper. */
 [data-theme="folio"] { --folio-paper: #0D1014; --folio-x: clamp(20px, 5vw, 72px);
-  /* One strict type scale on the page (OR-5145): a page's title, a card's or a section's subtitle, the body, and the
-     caption every label, kicker and how is set in; no other size. */
-  --fs-title: 34px; --fs-subtitle: 21px; --fs-body: 16px; --fs-caption: 12px;
   color: var(--ink); color-scheme: dark; }
-@media (max-width: 640px) { [data-theme="folio"] { --fs-title: 28px; --fs-subtitle: 19px; } }
 .shell:has([data-theme="folio"]) .ambient { display: none; }
 .shell:has([data-theme="folio"]) { background: var(--folio-paper); }
 :root .shell .frame > [data-theme="folio"], :root .shell.scene-full .book-frame[data-theme="folio"] {
@@ -51,7 +47,7 @@
 :root :is([data-theme="folio"], .creation-book) .folio-sheet.folio-sheet { flex: 1 0 auto; box-sizing: border-box; width: 100%;
   max-width: none; margin: 0; padding: clamp(22px, 3vw, 40px) var(--folio-x) 56px;
   color: var(--ink); border: 1px solid var(--edge-strong); color-scheme: dark;
-  box-shadow: 0 0 0 1px rgba(0, 0, 0, .5), 0 24px 70px rgba(0, 0, 0, .55);
+  box-shadow: 0 0 0 1px var(--black-55), 0 24px 70px var(--black-55);
   background: linear-gradient(180deg, rgba(255, 255, 255, .035), rgba(255, 255, 255, .01) 40%), #101317; }
 /* No sheet of its own on the paper: the page's words set on it, no border, shadow or ground. */
 :root [data-theme="folio"] .folio-sheet.folio-sheet { flex: 1 0 auto; box-sizing: border-box; width: 100%; max-width: none;
@@ -89,7 +85,7 @@
 [data-theme="folio"].book-page .book-sheet, [data-theme="folio"] .notes-book .book-sheet { margin: 0 0 26px; max-width: 46em; }
 :is(.book-page, .notes-book) .book-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin: 0 0 22px; }
 :is(.book-page, .notes-book) .book-card { all: unset; box-sizing: border-box; display: flex; flex-direction: column; gap: 6px;
-  min-height: 150px; padding: 20px 22px 16px; border: 1px solid var(--edge); border-radius: 2px;
+  min-height: 150px; padding: 20px 22px 16px; border: 1px solid var(--edge); border-radius: var(--radius);
   background: var(--choice-ground); color: var(--ink); cursor: pointer; }
 :is(.book-page, .notes-book) .book-card:is(:hover, :focus-visible) { background: var(--choice-ground-hot); border-color: var(--edge-strong); }
 :is(.book-page, .notes-book) .book-card h2 { margin: 0; font: 300 var(--fs-subtitle)/1.15 var(--do); color: var(--ink); }
@@ -153,7 +149,8 @@
 /* The company together over the page (DR-487; together.css), whoever it is of forward of the others. */
 :root [data-theme="folio"] > .members.roster { position: static; margin: 0; padding: 4px 0 4px var(--safe-l); border: 0;
   background: none; backdrop-filter: none; }
-:root [data-theme="folio"] > .members.roster .together { --stand: clamp(104px, 21vh, 220px); width: fit-content; max-width: 100%; }
+:root [data-theme="folio"] > .members.roster .together { --stand: clamp(104px, 21vh, 220px); width: fit-content; max-width: 100%;
+  padding-inline: calc(var(--stand) * .17); }
 /* A companion's portrait and condition on their profile. Their abilities and training open on their own leaves. */
 :root [data-theme="folio"] .character :is(.member-profile, .study-spread, .training) { max-width: 74rem; margin: 0 auto; }
 :root [data-theme="folio"] .character :is(.profile-details, .study-spread, .training) { display: grid;
@@ -192,6 +189,7 @@
 :root [data-theme="folio"] .character .gauge .label { margin: 0; }
 :root [data-theme="folio"] .character .gauge .of { justify-self: end; letter-spacing: 0; text-transform: none; font-size: var(--fs-caption); color: var(--dim); }
 :root [data-theme="folio"] .character .gauge b { font: 500 var(--fs-body)/1 var(--told); letter-spacing: 0; color: var(--ink); font-variant-numeric: tabular-nums; }
+:root [data-theme="folio"] .character .gauge .hp { height: 8px; margin-top: 4px; }
 :root [data-theme="folio"] .character .gauge .bar { grid-column: 1 / -1; height: 8px; margin-top: 4px; background: var(--hair); }
 :root [data-theme="folio"] .character .body-of .gauge .bar i.mana { background: var(--dim); }
 :root [data-theme="folio"] .character .body-of .standing { margin: 0; font: 500 var(--fs-body)/1.4 var(--do); color: var(--ink); white-space: normal; }
@@ -306,8 +304,7 @@
 @media (max-width: 640px) {
   :root [data-theme="folio"] .character :is(.head-of, .member-profile .head-of) .likeness { width: 72px; }
   :root [data-theme="folio"] > .members.roster { padding-right: var(--safe-r); }
-  :root [data-theme="folio"] > .members.roster .together { --stand: clamp(92px, 14.5vh, 150px); width: auto; }
-  .roster .together .line { font-size: var(--fs-caption); }
+  :root [data-theme="folio"] > .members.roster .together { --stand: clamp(92px, 14.5vh, 150px); width: auto; padding-inline: 0; }
   :root [data-theme="folio"] .character .values { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 

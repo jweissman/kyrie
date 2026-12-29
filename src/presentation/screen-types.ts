@@ -7,7 +7,7 @@ import type { Surface } from 'kyr-lang';
 import type { Counter } from './trade-model';
 import type { Danger } from './danger-sense';
 import type { CharacterSheet, Development, Recruit } from './character-sheet';
-import type { Face } from '../ports/presentation-resources';
+import type { Face, Portrait } from '../ports/presentation-resources';
 import type { CardPicture } from '../ports/card-picture';
 import type { LikenessFrame } from './likeness-frame';
 import type { Stands } from '../rules/pools';
@@ -22,6 +22,8 @@ export type Passage = 'open' | 'guarded' | 'hazard' | 'climb' | 'hidden' | 'door
 export interface Act {
   // act: the grounded act its row carries, sent with the command (OR-8750).
   key: string; label: string; command?: string; act?: string; minutes?: number; risk?: boolean; children?: Act[];
+  // That it is words whose failure is a fight, at odds below likely (ChoiceFight.toss).
+  toss?: true;
   // That the company's light will give out before it is done, in words (see LightLeft): no trap, nor any danger.
   gutters?: string;
   // That those who go about where the company is may find it before it is done, in words (see Wandering).
@@ -69,8 +71,10 @@ export interface Act {
   // What doing it takes from the purse, whatever its words say (ChoiceWording.costs): a talk opened never says such a
   // word as it opens (OR-9890).
   costs?: number;
-  // The minutes a try that may fail spends, an hour or more (ChoiceWording.spends).
+  // The minutes a press spends, half an hour or more (ChoiceWording.spends).
   spends?: number;
+  // What follows from it that its words leave out (ChoiceWording.follows).
+  follows?: string;
   // How its try looks to whoever would make it (ChoiceWording.odds).
   looks?: string;
   // Who of the company would make it, by their id, where it is not the one who plays (ChoiceWording.hand).
@@ -117,7 +121,7 @@ export interface Act {
   // it brings on (failed: words to a band that talks, OR-2091). band: whose it is. heard: one the company should win,
   // heard where a way goes: the way's mark is what is heard there (Marks), and the aim still leads by it (OR-12811).
   reckoned?: { danger: Danger; text: string; mortal?: boolean; failed?: true; bout?: true; cause?: string;
-    band?: string; heard?: true; odds?: readonly [number, number]; apt?: true; never?: boolean };
+    band?: string; heard?: true; odds?: readonly [number, number]; apt?: true; never?: boolean; long?: true };
 }
 // underground: below the ground (a cellar, a crypt, a mine), where the town's walks and the map are not to hand; and
 // how many storeys down (see Depth). dungeon: that ground is a dungeon's, laid out in levels, and which it is, counted
@@ -127,6 +131,8 @@ export interface Act {
 export interface PlaceRef {
   id: string; name: string; kind: string; underground?: boolean; open?: boolean; indoors?: boolean; depth?: number;
   dungeon?: number;
+  // A settlement no bigger than a village (townSize): it has a green and a few houses, and none of a town's lanes.
+  village?: boolean;
 }
 export interface ExitRow {
   id: string; kind: 'exit'; name: string; destination: PlaceRef; transition: Transition; passage: Passage;
@@ -214,8 +220,7 @@ export interface TargetRow {
   // A painting of someone who could be them: the small copy, the large one for conversation, where the face sits (a
   // percentage of the height, for cropping, and across, of the width), and who painted it, as far as the painting
   // itself says.
-  portrait?: { src: string; large: string; cut?: string; focus: number; across?: number; credit?: string;
-    card?: CardPicture };
+  portrait?: Portrait;
   // One person of a people the paintings show, and none of them theirs (a child, where every child's is given: DR-487,
   // OR-12900): a talk with them is held over the place's own painting, with nobody in it.
   faceless?: true;
@@ -288,8 +293,7 @@ export interface MemberRow {
   // What the last thing done, a development spent on them, made of it (Developments.made).
   made?: string;
   // The painting chosen to be them, where one was (the protagonist's, at creation).
-  portrait?: { src: string; large: string; cut?: string; focus: number; across?: number; credit?: string;
-    card?: CardPicture };
+  portrait?: Portrait;
   // A portrait of someone of their calling, people and presentation, where one fits (see CompanyPortraits).
   face?: Face;
   // Either, as a round frame holds it by its face (see LikenessFrames): what every client draws a member's face by.
@@ -367,11 +371,15 @@ export interface Screen {
   // parts: what it is made of, each done or not (see ProcessView.parts).
   // linked, names: of the aim followed, its words with whom and where they name linked, and who and where those are, by
   // the names the company has for them (AimNamed, OR-11378).
-  aims?: { id: string; text: string; followed?: true; follow?: string; chosen?: true; own?: true;
+  // unasked: of something of the country only told the company unasked, and not chosen since (Undertakings).
+  aims?: { id: string; text: string; followed?: true; unasked?: true; follow?: string; chosen?: true; own?: true;
     near?: 'here' | 'told'; places?: string[];
     who?: string[]; story?: { id: string; title: string };
     about?: string[]; folds?: string[]; parts?: { text: string; done: boolean }[];
     linked?: string; names?: Named[] }[];
+  // What the company asked after and has not been to see (Undertakings), the last asked first: the aim it is once
+  // chosen, by its id and words; who told it, and what they said; and the action that chooses it, where it can be yet.
+  askedAfter?: { id: string; text: string; told: string; follow?: string; places?: string[] }[];
   // The leads, apart from the aims (US-07): what the company knows of work to be had and who to ask of it (a notice, a
   // cold chimney), not held until the one named is asked (see Undertakings.leads).
   leads?: { id: string; text: string; ask: string[] }[];
@@ -382,6 +390,9 @@ export interface Screen {
   // The questions a lead sent the company to ask (the notice's "ask Holgar for the key"): whoever is to be asked is led
   // for it (see TalkWeight.sought, Affordances).
   sought?: string[];
+  // The questions a talk leads with (OR-13406): what somebody kept to themselves till the company had been below, open
+  // now, and then who would come along, while the company is short of hands (TalkWeight).
+  leading?: string[];
   // Whom and what the company's aims and family name (people, places, ways): met and gone to first (see Stakes).
   aimed?: string[];
   // mealAt: the watch the next ration is eaten at (a day apart after it), for what a journey would cost of them.
@@ -416,8 +427,9 @@ export interface Screen {
   roads?: NonNullable<Screen['destinations']>;
   // The other places of the town the company is in, further than a step (by its square), to walk to directly; and the
   // places below it that the company has made sure, gone down to in one act (descent: see Descents). Within a site, its
-  // rooms still open, and the way out of it whole (site, out: see SiteWalks).
-  around?: (NonNullable<Screen['destinations']>[number] & { descent?: true; site?: true; out?: true })[];
+  // rooms still open, and the way out of it whole (site, out: see SiteWalks). round: in a village, by way of a place
+  // that has it itself (see TownRooms.walks).
+  around?: (NonNullable<Screen['destinations']>[number] & { descent?: true; site?: true; out?: true; round?: true })[];
   // The quarters of the town the company is in, its own first (see Quarters): what Go… sets the town out by.
   quarters?: QuarterRow[];
   // Every other place the map draws that the company knows a way to (see Itineraries.mapped), to set out for from it.
@@ -492,6 +504,10 @@ export interface RegionChart {
 export interface CombatScreen {
   time?: { beat: number; full: number; move: string; mark?: string; threat?: string; running?: true };
   company?: { direct: boolean; order: import('../model').CompanyOrder };
+  // A fight that plays itself, nobody's hand in it (a trial of the books', DR-507): the rows it is watched by, how long
+  // each blow of it is shown (ms), and which showing of it this is, counted from the first, so that one begun again is
+  // drawn from its start. skipped: shown to here at once, none of the blows before it played.
+  watched?: { rows: Choice[]; beat: number; showing: number; skipped?: true };
   turn: number; actor: string; actorName: string; ours: boolean; outcome: string | null;
   // The one who plays, by the fighter they are; and whose turn it is, in words ("Your turn", "The rat acts"), none
   // once it is over.
@@ -572,8 +588,9 @@ export interface CombatScreen {
   // A fight that has ended: how it ended, and what was gained by it, held on its page until the player goes on.
   after?: string[];
   // And what it cost each of the company, from the fight's own record (FightChange): how they stand, the harm taken
-  // and the mending had, every client drawing these words (OR-10181).
-  cost?: string[];
+  // and the mending had, every client drawing these words (OR-10181). rehearsed: it was fought by copies of them (a
+  // rehearsal, a glass's doubles), so that nobody bears it afterwards, and it is told as what it would have cost.
+  cost?: string[]; rehearsed?: true;
   // The ways on from it, where they are more than going on at the place it was fought in (a rehearsal's).
   onward?: Choice[];
 }
@@ -592,6 +609,9 @@ export interface CombatantRow extends Stands {
   statuses: ConditionMark[]; acting: boolean; down: boolean;
   // Beaten in a bout and yielded: a little life left, beaten all the same (Morale.yielded).
   yielded?: true;
+  // A foe that could end the company by itself, or that any country tells of (GreatFoe, DR-547): the engine's hint that
+  // it is drawn as large as the page allows, where every other is a card, however few they are.
+  great?: true;
   // For a foe: what it means to do this round, and what that will cost whom it is meant for where it lands, in words
   // ("1 to 6": FightStakes.harm); and the damage it shrugs off or fears.
   intent?: string; harm?: string; defenses?: string;

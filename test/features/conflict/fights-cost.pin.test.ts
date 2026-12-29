@@ -26,8 +26,11 @@ describe('Conflict › Fights that cost', () => {
   const standing = () => bands.filter(b => FirstHourBands.median(b.rounds) > 1);
 
   it('meets a fight on the golden walk, and it costs the company something past its first round', () => {
-    expect(walk.length).toBeGreaterThan(0);
-    for (const f of walk) {
+    // One the company's own reckoning calls slight is over as it says (the road's two footpads, met by a warrior and
+    // her hire, since 29 December: OR-12097); the walk meets one that is not.
+    const meant = walk.filter(f => f.said !== 'slight');
+    expect(meant.length).toBeGreaterThan(0);
+    for (const f of meant) {
       // Past its first round, its leader standing. Whether this one fight's foe lands a blow is not held here: a lone
       // warrior is hit by the conger in about three fights in eight (75 of 200 keyed, 77 of 200 on the old stream),
       // and the cost of fights that stand is the bands' to hold, over thirty trials each, below.

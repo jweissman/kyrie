@@ -5,7 +5,7 @@ import { EngineWrites } from './engine-writes';
 
 // What grounding reads: the relations nothing writes, the facts they start with, the entities by type, and who acts.
 type Grounding = { constants: Set<string>; facts: Set<string>; types: Map<string, Module['entities']>;
-  actors?: readonly Pick<CampaignActor, 'id' | 'actions' | 'allActions'>[] };
+  actors?: readonly Pick<CampaignActor, 'id' | 'actions' | 'allActions'>[]; may?: ReadonlySet<string> | undefined };
 export class ActionSchemas {
   static placeholders(template: string): string[] {
     return [...template.matchAll(/\{([A-Za-z_][A-Za-z0-9_]*)\}/g)].map(match => match[1]!);
@@ -78,7 +78,10 @@ export class ActionSchemas {
     const context = this.context({ ...module,
       entities: [...module.entities, ...Makings.of(module).flatMap(m => m.entities)] });
     return new Set(module.actions.filter(action => {
-      try { return this.some(module, action, { ...context, actors }); } catch (error) {
+      // Who may take it, found once: each of its trials had looked through every actor again (OR-8136).
+      const own = actors?.filter(a => a.allActions || a.actions.includes(action.id));
+      const may = own && new Set(own.map(a => a.id));
+      try { return this.some(module, action, { ...context, may }); } catch (error) {
         const why = error instanceof Error ? error.message : String(error);
         if (why !== ActionSchemas.many(action.id)) { failed?.set(action.id, why); }
         return true;
@@ -96,7 +99,7 @@ export class ActionSchemas {
     if (!parameter) { return true; }
     const names = new Set(parameters.map(p => p.name));
     for (const e of parameter.type === 'entity' ? module.entities : context.types.get(parameter.type) ?? []) {
-      if (parameter.name === 'actor' && !this.mayAct(action, e.id, context.actors)) { continue; }
+      if (parameter.name === 'actor' && context.may?.has(e.id) === false) { continue; }
       if (++at.tried.n > 20000) { return true; }
       const binding = { ...at.binding, [parameter.name]: e.id };
       if (this.constantTruth(action.requires, binding, { parameters: names, ...context }) !== false

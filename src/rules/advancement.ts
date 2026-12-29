@@ -41,9 +41,12 @@ export class Advancement {
   // A creature's challenge (Challenge's measure: as levels of a lone warrior), from its kind's at its first level and
   // its fifth (a kind not measured by its base's; a person, or anyone unmeasured, a warrior of their own level).
   static challenge(catalog: ItemCatalog, creature: Creature): number {
-    const kinds = this.table.challenge ?? {}, id = creature.raceId;
+    return this.challengeOf(catalog, creature.raceId, creature.base.level);
+  }
+  static challengeOf(catalog: ItemCatalog, id: string, level: number): number {
+    const kinds = this.table.challenge ?? {};
     const pair = kinds[id] ?? (catalog.isBody(id) ? kinds[catalog.creature(id).variantOf ?? ''] : undefined) ?? [1, 5];
-    return this.challengeAt(pair, creature.base.level);
+    return this.challengeAt(pair, level);
   }
   // Between the first level and the fifth, and beyond, by how it grows; never under a quarter of its first.
   static challengeAt([first, fifth]: readonly [number, number], level: number): number {

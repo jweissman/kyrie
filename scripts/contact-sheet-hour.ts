@@ -8,6 +8,7 @@ import { SheetWalks, type SheetRun } from './contact-sheet-walks';
 import { FightSave } from '../test/support/fight-save';
 import { PlacePages } from '../test/support/place-pages';
 import { Rail } from '../test/support/rail';
+import { SetOut } from '../test/support/set-out';
 
 // The first hour in a1, played by the engine's question, never by a scene expected of it (the walk had gone to
 // Millholm's green and asked Bask the salter what the matter is, and broke on its first page once a1's life began
@@ -39,7 +40,7 @@ export class SheetHour {
     const { page, cam } = this;
     await cam.step('opening', 'The first place, at rest (Set out now)', async () => {
       await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
-      await page.click('[data-action="start"]');
+      await SetOut.now(page);
       await page.waitForSelector('[data-mode="explore"]', { timeout: 120000 });
     });
   }
@@ -97,7 +98,7 @@ export class SheetHour {
         await cam.step('talk-check', `A check in a conversation: ${asked.label}`, () => d.pick(c => c.id === asked.id, asked.label));
         if (!cam.broken && await page.locator('[data-action="trade"]').count()) {
           await cam.step('store', "A stall's goods", () => d.click('[data-action="trade"]'));
-          if (!cam.broken && await page.locator('[data-action="trade-back"]').count()) { await d.click('[data-action="trade-back"]'); }
+          if (!cam.broken && await page.locator('[data-action="talk:back"]').count()) { await d.click('[data-action="talk:back"]'); }
         }
         if (!cam.broken) { await d.away().catch(SheetHour.none); }
         return true;

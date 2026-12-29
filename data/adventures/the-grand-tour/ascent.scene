@@ -77,9 +77,9 @@ SITUATION perrin-goes-up at winch_floor
 > [id perrin_goes_up] [once] [when following(perrin, party) and rectorFree() and day(clock) == 3 and hour(clock) >= 5 and hour(clock) < 12] Put Perrin Halyard in the basket, in time for his funeral
 *The capstans stop. Mother Kittiwake takes off her cap to him, and puts it on again.*
 MOTHER KITTIWAKE. The dead ride free, love. So do their friends.
-*The gang sings him up through the cloud, very softly for them. At the top he stands behind an orange tree, on his oar, until six footmen have set the white coffin on the rail.*
+*The gang sings him up through the cloud, softly for them. At the top he stands behind an orange tree, on his oar, until six footmen have set the white coffin on the rail.*
 (Time until hour 12.) (broughtUp) (gangFriend) (party to balustrade)
 > [id perrin_goes_home] [once] [unless broughtUp] [when following(perrin, party) and rectorTaken(quance) and basketRuns() and hour(clock) >= 12] Take Perrin Halyard up in the basket, to his mother
 MOTHER KITTIWAKE. The dead ride free, love. So do their friends.
-*The gang sings him up through the cloud, very softly for them. The footman at Halyard House opens the door, and sits down on the step.*
+*The gang sings him up through the cloud, softly for them. The footman at Halyard House opens the door, and sits down on the step.*
 (Time 30 minutes.) (broughtUp) (gangFriend) (party to drawing_room)

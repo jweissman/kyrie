@@ -1,3 +1,4 @@
+import { Pressable } from './pressable';
 import { useEffect, useState, type ChangeEvent } from 'react';
 import type { ReaderApp } from './reader-app';
 import { Toast } from './toast';
@@ -9,27 +10,26 @@ import { PageFrame } from './page-frame';
 import { BeginMenu } from './begin-menu';
 import { PressGuard } from './press-guard';
 import { OpeningPages, type PageRow } from '../../src/creation/opening-pages';
-import { Embers } from './embers';
-import { Glyphs } from './creation/glyphs';
 import { PageActs } from './page-acts';
+import { TitleCompany } from './title-company';
 
 type Beat = 'ident' | 'reveal' | 'ready';
 
-// The title, the first page of the game's own language (the owner, 14 November, TO-01..03: "a quiet, extremely
-// legible foreground over a deeper, more complex, subtly moving background"). Once a session the studio's stab, the
-// prismatic wizard (Ident), plays and goes out to the dark; then the title is simply there, whole, at once: its name,
-// its rows and its rail never one before another and never faded up (the owner's play, 30 November, night: "I saw
-// options before the rest of the UI faded in … animation should be sparing and transparency double so — fine to fade
-// the painting from black"; OR-4852), and only the embers come up out of the dark behind it. The title is the engine's
-// page (OpeningPages.title, OR-382), drawn in the one frame as any page is: the embers its backdrop, low on the page, and
-// on the screen's middle the game's name over its two rows, New Game and Continue where a kept game can be taken up
-// (OR-4850: "New and Continue should be the stars of the show"), in words with no box about them, lit at once by its
-// mark when the hand or the keys are on it; a kept game that could not be opened said under them in
-// a plain line; and on the rail at the corner, where a player's book sits in play, the engine's two quiet marks, Options
-// (a hammer) and the encyclopedia (a book). Any key or touch skips the stab straight to the way in.
-// One who asks for less motion is shown the title at once. Nothing here says how a country is made; a save brought
-// from elsewhere is Options'; the campaigns for testing are the address's (?campaign=), no list of the title's. The
-// names shown are the game's (src/presentation/identity.ts).
+// The title, the first page of the game's own language (the owner, 14 November, TO-01..03: "a quiet, extremely legible
+// foreground over a deeper, more complex, subtly moving background"). Once a session the studio's stab, the prismatic
+// wizard (Ident), plays and goes out to the dark; then the title is simply there, whole, at once: its name, its rows
+// and its rail never one before another and never faded up (the owner's play, 30 November, night: "I saw options before
+// the rest of the UI faded in … animation should be sparing and transparency double so — fine to fade the painting from
+// black"; OR-4852), and only the embers, and then the company, come up out of the dark behind it. The title is the
+// engine's page (OpeningPages.title, OR-382), drawn in the one frame as any page is: the embers its backdrop, low on
+// the page, and on the screen's middle a company behind the game's name (TitleCompany), and the name over its two rows,
+// New Game and Continue where a kept game can be taken up (OR-4850: "New and Continue should be the stars of the
+// show"), in words with no box about them, lit at once by its mark when the hand or the keys are on it; a kept game
+// that could not be opened said under them in a plain line; and on the rail at the corner, where a player's book sits
+// in play, the engine's two quiet marks, Options (a hammer) and the encyclopedia (a book). Any key or touch skips the
+// stab straight to the way in. One who asks for less motion is shown the title at once. Nothing here says how a country
+// is made; a save brought from elsewhere is Options'; the campaigns for testing are the address's (?campaign=), no list
+// of the title's. The names shown are the game's (src/presentation/identity.ts).
 export class TitlePage {
   static View({ app }: { app: ReaderApp }) {
     const s = app.state, query = app.props.query;
@@ -51,7 +51,8 @@ export class TitlePage {
       attrs={{ 'data-mode': over ? s.phase : 'title' }}
       body="title-main" hidden={beat === 'ident'}
       backdrop={beat !== 'ident' ? asked.hints.backdrop : undefined}
-      background={beat === 'ident' && !TitlePage.early() && <Ident.View game={named.game} studio={named.studio} />}
+      background={beat === 'ident' ? !TitlePage.early() && <Ident.View game={named.game} studio={named.studio} />
+        : !over && <TitleCompany.View />}
       // The game's name, and the ways in under it, in words: nothing else (the owner, 27 December: "a very simple layout,
       // it's currently too noisy and chaotic"; OR-12571). How a new game begins asks in its place (BeginMenu), the name
       // not kept over it.
@@ -82,18 +83,15 @@ export class TitlePage {
   // A mark of the title's rail (OpeningPages.rail): the engine's row drawn as play's rail draws its book, its emblem in
   // a quiet round, its words said to a pointer and a reader, sending its act. Neutral: it is no opportunity.
   static mark(app: ReaderApp, row: PageRow, item: (way: string) => Record<string, unknown>) {
-    return <button type="button" key={row.id} className="rail-mark title-mark" data-control="title-mark"
+    return <Pressable.View form="mark" key={row.id} className="title-mark" data-control="title-mark"
       data-action={row.id} {...item(row.id)} aria-label={row.said ?? row.label}
-      {...PressGuard.once(PageActs.take(app, row))}>
-      {row.glyph && <Glyphs.View id={row.glyph} className="rail-glyph" />}</button>;
+      glyph={row.glyph} {...PressGuard.once(PageActs.take(app, row))} />;
   }
   static focus(way: string) {
     if (!document.activeElement || document.activeElement === document.body) {
       document.querySelector<HTMLElement>(`[data-way="${way}"]`)?.focus({ preventScroll: true });
     }
   }
-  // The title's embers (see Embers), by its old name: what the specs and the loading page draw.
-  static readonly Motes = Embers.View;
   // How long the embers take to come up behind the title (the title itself is there at once).
   static readonly reveal = 2600;
   // Where the opening has got to: the stab once a session (and when the address asks, ?ident), going out to the
@@ -143,8 +141,8 @@ export class TitlePage {
   // On the page itself, beside the early mark (which is the page's, not the app's: SiteBuild.mark), so that it stands
   // above it.
   static Skip({ skip }: { skip: () => void }) {
-    const button = <button type="button" className="skip-mark" data-action="skip" aria-label="Skip"
-      {...PressGuard.once(skip)}><i className="skip-ring" aria-hidden="true" /><span>Skip</span></button>;
+    const button = <Pressable.Own className="skip-mark" data-action="skip" aria-label="Skip"
+      {...PressGuard.once(skip)}><i className="skip-ring" aria-hidden="true" /><span>Skip</span></Pressable.Own>;
     return typeof document === 'undefined' ? button : createPortal(button, document.body);
   }
   // The click that follows a pointerdown which skipped the opening, wherever it lands, is the skip's, however long the

@@ -1,6 +1,6 @@
 /* ---- Someone of the company shown (HeroPage, DR-377): the conversation's composition (talk.css), their likeness in the
    sitter's column and what they are beside it. Setting out, the making's last page, and Your character are this one
-   page. Details are said in the line kept for them; nothing here floats, moves or blinks. ---- */
+   page. Each figure has its own words under it; nothing here waits for a hand, floats, moves or blinks. ---- */
 .hero-page { display: grid; grid-template-columns: minmax(300px, 44%) minmax(0, 1fr); height: var(--frame-h);
   overflow: hidden; position: relative; }
 .hero-bars {
@@ -12,7 +12,14 @@
 .hero-page:not(:has(> .slot > .sitter)) { grid-template-columns: minmax(0, 1fr); }
 /* In play it stands on the room's own ground: the place's painting is the place's, and shone through under the band. */
 .hero-page:not(.composed) { background: var(--ground); }
-.hero-page .sitter { grid-column: 1; grid-row: 1; }
+.hero-page .sitter { grid-column: 1; grid-row: 1; position: relative; min-width: 0; }
+.hero-page .sitter:not(.in-place) > img { inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* One of the owner's sitters stands on the page's own ground (OR-13511), with nothing beside them that a side cut
+   straight could lie against: it is let go, as an open one is in a talk. */
+.hero-page .sitter { background: none; }
+.hero-page .sitter.in-place > img[data-side="right"][data-cut~="right"] { --fade-right: 14%; }
+/* In the making any other's ground goes out into the sky behind the page (OR-13303), no edge between the two. */
+.composed.hero-page .sitter:not(.in-place) { mask-image: linear-gradient(to right, #000 70%, transparent); }
 /* The head and the rows stand whole; what is between gives way and scrolls where the page is short. */
 .hero-page .hero-col { grid-column: -2; grid-row: 1; position: relative; height: var(--frame-h); min-width: 0;
   box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; max-width: 46rem;
@@ -24,19 +31,17 @@
   color: var(--dim); }
 .hero-name { margin: 0; font: var(--type-heading); letter-spacing: .01em; color: var(--ivory); }
 .hero-made { margin: 6px 0 0; font: 400 15px/1.45 var(--do); color: var(--dim); }
-.hero-made > span { outline: none; cursor: default; }
-.hero-made > span:is(:hover, :focus-visible) { color: var(--ivory); }
 .hero-like { margin: 6px 0 0; font: 400 18px/1.45 var(--told); color: var(--ivory); }
 
 /* The histogram, small, at the right of the name (DR-389): a bar to an attribute, as tall as its score of twenty, a
    hairline across at ten, the middling score. */
 .hero-bars { --wide: 30px; --tall: 44px; list-style: none; margin: 0; padding: 0; display: grid;
   grid-template-columns: repeat(6, var(--wide)); gap: 0; }
-.hero-bars > li { display: grid; justify-items: center; outline: none; cursor: default; }
+.hero-bars > li { display: grid; justify-items: center; }
 .hero-bar { position: relative; display: block; width: 100%; height: var(--tall); border-bottom: 1px solid var(--edge-strong); }
 .hero-bar::before { content: ''; position: absolute; left: 0; right: 0; bottom: 50%; border-top: 1px solid var(--edge); }
 .hero-bar i { position: absolute; left: 50%; bottom: 0; width: 10px; height: var(--high); margin-left: -5px;
-  border-radius: 2px 2px 0 0; opacity: .9; transition: height .6s var(--ease);
+  border-radius: var(--radius) var(--radius) 0 0; opacity: .9; transition: height .6s var(--ease);
   background: linear-gradient(to top, color-mix(in oklab, var(--light) 34%, transparent), var(--light)); }
 .hero-bar u { position: absolute; left: 50%; bottom: var(--born); width: 18px; margin-left: -9px;
   border-top: 1px solid var(--ivory); }
@@ -48,20 +53,27 @@
 .hero-bars > [data-quality="charisma"] { --light: var(--light-charisma); }
 .hero-mod { margin-top: 4px; font: 600 14px/1.2 var(--do); font-variant-numeric: tabular-nums; color: var(--ivory); }
 .hero-short { font: 500 10.5px/1.4 var(--do); letter-spacing: .06em; color: var(--dim); }
-.hero-page :is(.hero-bars > li:is(:hover, :focus-visible) .hero-short, dl > div:is(:hover, :focus-visible) dt) { color: var(--ivory); }
-.hero-page dl > div { outline: none; }
-.hero-page :is(.hero-bars > li, dl > div):focus-visible { box-shadow: 0 0 0 1px var(--accent-line); border-radius: 3px; }
 
-/* What is looked at, said whole; at rest, their best and their least. Two lines kept, whatever is in them. */
-.hero-said { margin: 8px 0 0; height: 2.9em; overflow: hidden; font: 400 15px/1.45 var(--do); color: var(--dim); }
+/* What they can do for being who they are, and their best and their least. */
+.hero-said { margin: 6px 0 0; font: 400 15px/1.45 var(--do); color: var(--dim); text-wrap: pretty; }
 
 .hero-page dl { margin: 0; display: grid; grid-template-columns: .8fr 1fr 1.2fr; gap: 0 20px; }
 .hero-page dt { font: 500 11.5px/1.4 var(--do); letter-spacing: .08em; color: var(--dim); }
 .hero-page dd { margin: 1px 0 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px;
   font: 500 20px/1.25 var(--do); color: var(--ivory); }
-.hero-page .hero-figures { margin-top: 4px; padding: 10px 0 0; border-top: 1px solid var(--edge); }
-.hero-note { font: 400 13.5px/1.4 var(--do); color: var(--dim); }
+/* How much is left of whoever is hurt, under the figure and its word, the column across. */
+.hero-page dd > .hp { flex: 1 0 100%; margin: 3px 0; }
+.hero-page .hero-figures { margin-top: 12px; padding: 10px 0 0; border-top: 1px solid var(--edge); }
+:is(.hero-note, .hero-page .hero-is) { font: 400 13.5px/1.4 var(--do); color: var(--dim); }
 .hero-page .hero-menu { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: var(--row-gap); }
+
+/* The others of the company, smaller, along the foot of the page beside whoever is shown, flush with it as they are; the
+   column keeps that much of its foot for them. Nothing is laid behind them but the page's own ground. */
+.hero-page:has(.hero-others) { --others: clamp(92px, 16vh, 148px); }
+.hero-others { position: relative; z-index: 3; grid-column: -2; grid-row: 1; align-self: end; min-width: 0;
+  padding: 0 var(--safe-r) 0 clamp(24px, 4vw, 56px); }
+.hero-page .hero-others .together { --stand: var(--others); background: none; justify-content: start; }
+.hero-page:has(.hero-others) .hero-col { padding-bottom: calc(var(--others) + 12px); }
 
 /* Setting out (ComposedGo): the making's stages over the name, its two acts under what was made, and its edge (Back)
    in the column, never over the painting. Stronger than the making's own places for them (creation.css, read later). */
@@ -69,12 +81,21 @@
 .composed.hero-page .composed-rows { min-height: 0; margin: clamp(8px, 3vh - 12px, 12px) 0 0; padding: 0; }
 .composed.hero-page .ask { position: static; margin: 22px 0 0; padding: 0; width: auto; max-width: none; }
 .hero-page .creation-edge { left: 44%; padding: 0 var(--safe-r) var(--safe-b) clamp(24px, 4vw, 56px); }
-.hero-page:has(.creation-edge) .hero-col { padding-bottom: calc(var(--safe-b) + 44px); }
-.composed.hero-page .composed-how { margin-top: 6px; }
-/* On a short window a caster's, with a line and a row more (its spells, and the choosing of others), leaves the sentence
-   of what they are like to play, so that the three figures of a fight stay in sight. */
+.hero-page:has(.creation-edge) .hero-col { padding-bottom: calc(var(--safe-b) + var(--edge-h, 44px)); }
+.composed.hero-page .composed-how { display: flex; align-items: center; min-height: var(--how-h, 0); margin: var(--how, 6px 0 0); }
+/* Setting out has the stages and more rows, so what they can do at heart is left to play; and a caster's, with a line and
+   a row more (its spells, and the choosing of others), leaves the sentence of what they are like at a laptop's height,
+   so that the three figures of a fight stay in sight. */
+.composed.hero-page .hero-can { display: none; }
+@media (max-height: 860px) { .composed.hero-page:has(.hero-known) .hero-like { display: none; } }
+/* On a short window the sentence goes from every life made, and a caster's best and least too; in play, what they can do
+   at heart is read on the sheet (SheetFacts.heart). The note under the rows shares the way back's line. */
 @media (max-height: 719px) and (min-width: 1024px) and (orientation: landscape) {
-  .composed.hero-page:has(.hero-known) .hero-like { display: none; }
+  .composed.hero-page .hero-like, .hero-can, .composed.hero-page:has(.hero-known) .hero-said { display: none; }
+  .hero-page:has(.composed-how) { --edge-h: 0px; --how-h: 44px; --how: 0 0 0 48px; }
+  .hero-page:has(.composed-how) .hero-col { justify-content: flex-end; }
+  .hero-page .hero-col { padding-top: 20px; }
+  .hero-page .hero-figures { margin-top: 6px; }
 }
 
 /* On an upright or narrow page the likeness is a band over the rest, as a conversation's is, whatever room is left: a
@@ -83,14 +104,27 @@
   .hero-page { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(16%, 1fr) auto; }
   .hero-page:not(:has(> .slot > .sitter)) { grid-template-rows: minmax(0, 1fr); }
   .hero-page .sitter { grid-row: 1; height: auto; min-height: 0; max-height: none; }
+  .composed.hero-page .sitter { mask-image: linear-gradient(to bottom, #000 70%, transparent); }
   .hero-page .hero-col { grid-column: 1; grid-row: 2; height: auto; max-height: calc(var(--frame-h) * .84); max-width: none;
     justify-content: flex-start; padding: 8px var(--safe-r) var(--safe-b) var(--safe-l); }
   .hero-page:not(:has(> .slot > .sitter)) .hero-col { grid-row: 1; max-height: none; padding-top: var(--safe-t); }
+  /* The others stand in the band, at its foot, on the side whoever is shown leaves to them. */
+  .hero-page:has(.hero-others) { --others: clamp(80px, 11vh, 124px); }
+  .hero-page:has(.hero-others) .hero-col { padding-bottom: var(--safe-b); }
+  .hero-others { grid-column: 1; justify-self: end; padding: 0 var(--safe-r) 0 0; }
+  .hero-page .hero-others .together { --side-cols: repeat(var(--many), minmax(0, max(calc(var(--stand) * .5), 48px))); }
+  .hero-page .hero-others .fighter > .about { padding-inline: 0; }
+  /* They go out at either side, past the last of their names: whoever is shown stands behind them. */
+  .hero-page .hero-others .together { --out: 16px; padding-inline: var(--out); margin-inline: calc(var(--out) * -1);
+    mask-image: linear-gradient(to right, transparent, var(--ground) var(--out) calc(100% - var(--out)), transparent); }
+  .hero-page:has(.hero-others) .sitter.in-place > img:not([data-cut]) {
+    left: calc(27% - (var(--left) + var(--right)) / 2 * var(--high) * var(--wide)); }
+  .hero-page:has(.sitter > img[data-side="right"][data-cut]) .hero-others { justify-self: start; padding: 0 0 0 var(--safe-l); }
   .hero-like { margin-top: 6px; font-size: 16.5px; line-height: 1.4; }
   .hero-head { gap: 0 14px; }
   .hero-bars { --wide: 26px; --tall: 36px; }
-  .hero-said { margin-top: 8px; font-size: 14.5px; }
-  .hero-page dl { gap: 0 12px; }
+  .hero-said { margin-top: 4px; font-size: 14px; line-height: 1.35; }
+  .hero-page dl { gap: 0 12px; grid-template-columns: .9fr 1fr 1.1fr; }
   .hero-page dd { font-size: 18px; }
   .hero-page .hero-figures { margin-top: 6px; padding-top: 6px; }
   .hero-made { font-size: 14px; line-height: 1.35; }
@@ -100,5 +134,10 @@
   .composed.hero-page .hero-like { display: none; }
   .hero-page .stages-rail { padding-bottom: 4px; }
   .hero-page .creation-edge { left: 0; padding-left: var(--safe-l); }
+  .hero-page:has(.composed-how) { --edge-h: 0px; --how-h: 44px; --how: 0 0 0 48px; }
+  /* However low the band, the head whole and the shoulders: near a third of the figure. */
+  .hero-page .sitter.in-place > img { --high: min(max(min(78cqw, 460px) / ((var(--right) - var(--left)) * var(--wide)),
+    (100cqh - var(--over)) / (var(--foot) - var(--crown))), (100cqh - var(--over)) * 3.2 / (var(--foot) - var(--crown))); }
 }
+@media (max-width: 600px) { .hero-can { display: none; } }
 @media (prefers-reduced-motion: reduce) { .hero-bar i { transition: none; } }

@@ -27,6 +27,11 @@ Module care "Rest, mending and lessons" {
   Relation companion(member).
   // Whether anyone goes with whoever the company is.
   Query accompanied(c: group) means memberOf(?m, c) and companion(?m).
+  // Who one of the company is opens a line to them: a word of the hero's own at its high end, or at its low (each about
+  // a quarter of all heroes; the middle opens none). A companion's words are the companion's own.
+  Query isHigh(g: group, w: personaword) means memberOf(?m, g) and not companion(?m) and persona(?m, w) >= 5.
+  Query isLow(g: group, w: personaword) means memberOf(?m, g) and not companion(?m) and persona(?m, w) >= 1
+    and persona(?m, w) <= 2.
   Relation fieldUsable(ability).
   // One who falls lies senseless (fallen) until a rest, when they come round or die where they fell (slain).
   Relation fallen(member). Relation levelDrained(member). Relation needsCare(member). Relation sorelyHurt(member). Relation canCast(member, ability). Relation treatable(member, ability).

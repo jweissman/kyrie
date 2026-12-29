@@ -223,7 +223,7 @@ SAMPHIRE. You've got taller. I planned for that.
 TAMSIN. You planned for me to be six. I planned for you to be *gone*, which is different.
 *She comes round the bar. She does not hug her. She takes the bucket out of her hand and looks into it, and finds it full of fresh water, carried twelve miles.*
 TAMSIN (says Tamsin). It's coming back. I tasted it.
-SAMPHIRE (very quietly). Ah. Then I had better be in a fit mood.
+SAMPHIRE (quietly). Ah. Then I had better be in a fit mood.
 (samphireMoved)
 ---
 EVENT sam_lashes once when samphireMoved(party) and at(party, wet_bar) and day(clock) == 3 and hour(clock) >= 12 and not returnOn()

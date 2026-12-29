@@ -1,0 +1,34 @@
+---
+id: kettlewarm
+title: The Wake at Kettlewarm
+---
+// An hour at her side comes first, for everything is said to her after it. Then the cut is to be stopped, by the buyer who
+// has the one rule; then the dale is to have a fire of its own, and she is to be told what is true of her. Each step is
+// somebody to go to, and one is asked at a time. The bluff and the knives are the player's own to find.
+
+## Glossary
+it is undecided: not decided()
+she is heard: knows(party, heartbeat)
+the cut is stopped: cutStopped()
+the reeve has heard her: reeveKnows(party)
+the kiln is drawn: knows(party, flue_plan)
+the houses have sworn: pact(party)
+something is unsaid: (knows(party, t_hettie) and not saidHettie(party)) or (knows(party, t_marjory) and not saidMarjory(party)) or (knows(party, t_wystan) and not saidWystan(party)) or (knows(party, t_dill) and not saidDill(party))
+---
+## Aims
+wake_ask: The Reeve of Kettlewarm sits the wake in Brazier Square. Ask her what the buyer from Gaunt is here for.; when it is undecided and not knows(party, contract); until knows(party, contract); toward hettie by square
+wake_sit: Sit with the Brazier at the Ribs. Her people take it in turns.; after wake_ask; when it is undecided and knows(party, contract) and not she is heard and not knows(party, rota) and not done(sit_shift); until done(sit_shift) or knows(party, rota) or she is heard; toward ribs
+wake_hour: Nobody has sat with her longer than twenty minutes. Sit an hour at the Ribs.; after wake_sit; when it is undecided and not she is heard and (knows(party, rota) or done(sit_shift)); until she is heard; toward ribs
+wake_buyer: The cut begins at the third dusk. Ask Odalys Quail whether she has done it before, and why.; after wake_hour; when it is undecided and she is heard and not the cut is stopped and not knows(party, t_quail); until knows(party, t_quail) or the cut is stopped; toward quail by field
+wake_bring: Ask Odalys Quail to come and sit an hour at the Ribs.; after wake_buyer; when it is undecided and she is heard and not the cut is stopped and knows(party, t_quail); until the cut is stopped; toward quail by field
+wake_reeve: Tell Hettie Thurrow what you heard.; after wake_bring; when it is undecided and the cut is stopped and she is heard and not the reeve has heard her; until the reeve has heard her; toward hettie by square
+wake_remember: She can hear. Ask Hettie Thurrow what she remembers of her.; after wake_reeve; when it is undecided and the cut is stopped and she is heard and the reeve has heard her and not knows(party, t_hettie); until knows(party, t_hettie); toward hettie by square
+wake_beans: Ask Marjory Hartle about the beans. It is a thing the Brazier does.; after wake_remember; when it is undecided and the cut is stopped and she is heard and knows(party, t_hettie) and not knows(party, t_marjory); until knows(party, t_marjory); toward marjory by rows
+wake_kiln: Ask Marjory Hartle whether the Rows could be kept warm without her.; after wake_beans; when it is undecided and the cut is stopped and she is heard and knows(party, t_marjory) and not the kiln is drawn; until the kiln is drawn; toward marjory by rows
+wake_sworn: Tell Hettie Thurrow what Marjory has drawn.; after wake_kiln; when it is undecided and the cut is stopped and she is heard and the reeve has heard her and the kiln is drawn and not the houses have sworn; until the houses have sworn; toward hettie by square
+wake_knight: Tell Wystan Ullage that you sat an hour. He has known her for forty-one years.; after wake_sworn; when it is undecided and the cut is stopped and she is heard and the houses have sworn and not knows(party, t_wystan); until knows(party, t_wystan); toward wystan by bakery
+wake_child: Ask Dill Hartle whether she talks to the Brazier.; after wake_knight; when it is undecided and the cut is stopped and she is heard and knows(party, t_wystan) and not knows(party, t_dill); until knows(party, t_dill); toward dill
+wake_say: Say to her at the Ribs what you have been told of her.; after wake_child; when it is undecided and the cut is stopped and she is heard and knows(party, t_dill) and something is unsaid; until not something is unsaid; toward ribs
+wake_dusk: The wake ends at the third dusk. Be at the Ribs when she makes up her mind.; after wake_say; when it is undecided and the cut is stopped and she is heard and knows(party, t_dill) and not something is unsaid and not dusk3(); until dusk3() or decided(); toward ribs
+wake_answer: She has asked to be told what to do.; after wake_dusk; when it is undecided and the cut is stopped and dusk3(); until decided(); toward ribs
+wake_after: Ask the Reeve how the dale does.; when decided() and not emptied(party) and not (done(h_after_kept) or done(h_after_flown) or done(h_after_carved)); until done(h_after_kept) or done(h_after_flown) or done(h_after_carved); toward hettie by square

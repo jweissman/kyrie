@@ -6,7 +6,6 @@ import { AimAside } from './aim-aside';
 import { AimCare } from './aim-care';
 import { AimCase } from './aim-case';
 import { AimErrand, type Errand } from './aim-errand';
-import { AimHurt } from './aim-hurt';
 import { AimKindle } from './aim-kindle';
 import { AimLeading } from './aim-lead';
 import { AimMeans } from './aim-means';
@@ -15,12 +14,13 @@ import { AimRecourses } from './aim-recourses';
 import { CompanyRecall } from './company-recall';
 import { Guarded } from './guarded';
 import { HeldLead } from './held-lead';
+import { Homeward } from './homeward';
 import { Means } from './means';
+import { Outing } from './outing';
 import type { Screen } from './screen-types';
 import type { Shut } from './shut';
 import { SnareRound } from './snare-round';
 import { Undertakings } from './undertakings';
-import { WayPast } from './way-past';
 
 export type { Continuance } from './aim-answer';
 
@@ -33,12 +33,8 @@ export class AimContinuity {
   static of(campaign: CampaignView, screen: Screen, at: Led): Aimed {
     const led = AimKindle.led(campaign, screen, at) || this.aimed(campaign, screen,
       SnareRound.unstayed(screen, at, Guarded.besets.bind(Guarded, campaign)));
-    // Its way beyond the company, the hurt are led home as they are with no aim followed (AimHurt.homeward): s0's
-    // warrior, at six of fourteen at the foot of the stair, was led on into the hall of the bones, and all three fell.
-    const out = led.continuance?.kind !== 'frontier' ? led
-      : { ...led, acts: this.homeward(campaign, screen, at, led.acts) };
-    return !out.acts.some(a => a.continues) ? out
-      : AimErrand.said(screen, at.cands, out, this.errand(campaign, screen, at));
+    return !led.acts.some(a => a.continues) ? led
+      : AimErrand.said(screen, at.cands, led, this.errand(campaign, screen, at));
   }
   // The errand the lead is on, where it is one for a thing. None while what holds the place it is wanted at is beyond
   // the company: the page says that, and of whom to go to for help, first (s1's cleric, the door-spider at the wheel
@@ -49,11 +45,6 @@ export class AimContinuity {
     return { what: ItemNames.called(Means.item(campaign.catalog, kind) ?? kind), next: lead.next,
       acting: new Set(AimActing.of(campaign, screen, lead, cands).map(c => c.choice)),
       along: new Set(AimLeading.along(campaign, lead, screen.place.id)) };
-  }
-  private static homeward(campaign: CampaignView, screen: Screen, at: Led, acts: Led['acts']): Led['acts'] {
-    const actor = campaign.playerActor;
-    return AimHurt.homeward(actor, screen, acts, () => AimHurt.tended(actor, screen, at.cands)
-      ?? AimCare.bed(campaign, screen, at.cands.filter(c => !c.held), { grave: AimAnswer.grave }).bed);
   }
   private static aimed(campaign: CampaignView, screen: Screen, at: Led): Aimed {
     const lead = AimLeading.at(campaign, screen);
@@ -70,20 +61,20 @@ export class AimContinuity {
   // Else, with an aim held and none followed, offered to be taken up (HeldLead.pull), that is what stands, said,
   // and never gold (the owner, 12 November: gold comes only with an aim chosen): a life whose errand was seen through
   // (the sister's cloak-pin taken up at the wood's top) had been led nothing gold and told nothing (OR-9649).
-  // And the one who plays badly hurt, a way on what leads: the way toward a healer or a bed first (AimHurt.homeward).
+  // And the company to turn back, a way on what leads: what is next for that first (Outing.led).
   // Nor to and fro over ground already walked: with nothing to lead by but bare ways into places been to, the way
   // toward a town, where the next aim is (OR-11106: the drover's oxen avenged, a cleric of kite went from a fell to a
   // den and back till every way had been taken, and the page led nowhere).
   private static unaimed(campaign: CampaignView, screen: Screen, at: Led): Aimed {
     const cands = at.cands.filter(c => !c.held), grave = AimAnswer.grave;
-    const care = at.s.down ? AimCare.of(campaign, screen, { cands, ...AimCare.bed(campaign, screen, cands, { grave }) })
+    const care = at.s.down ? AimCare.of(campaign, screen, { cands, ...Homeward.way(campaign, screen, cands) })
       : undefined;
     if (care?.step) { return AimAnswer.needed(AimAnswer.interim(at.acts, care.step, care.said)); }
-    const on = SnareRound.led(this.homeward(campaign, screen, at, at.acts),
+    const on = SnareRound.led(Outing.led(at.turn, at.acts),
       SnareRound.past(screen, at.cands, grave, Guarded.hostile.bind(Guarded, campaign)));
     const to = new Map(screen.exits.map(e => [e.id, e.destination.id])), recall = CompanyRecall.of(campaign);
     const walked = on.length > 0 && on.every(a => a.why === 'way' && recall.been(to.get(a.exit ?? '') ?? ''));
-    const acts = walked ? WayPast.townward(campaign, { ...at, acts: on }) : on;
+    const acts = walked ? Homeward.led(campaign, { ...at, acts: on }) : on;
     return HeldLead.pull(campaign, screen) ? AimAnswer.stands(acts, this.unfollowed, {}) : { acts };
   }
   static readonly unfollowed = 'No aim is followed. One you hold is yours to take up.';

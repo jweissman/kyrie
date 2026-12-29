@@ -56,11 +56,11 @@ describe('Interface › The character and the body', () => {
     const html = renderToStaticMarkup(createElement(CharacterPage.Body, { member: m as MemberRow }));
     expect(html).toContain(`<b>${ac}</b>`);
     expect(html).toContain('<span class="label">Armour Class</span>');
-    // Hit points in figures, and a bar under them on one who is hurt alone (OR-11374).
+    // How much health they have whole, and on one who is hurt alone the meter of what is left (OR-11374, OR-13517).
     const health = (hp: number) => /<p class="gauge health">.*?<\/p>/.exec(renderToStaticMarkup(createElement(
       CharacterPage.Body, { member: { ...m, hp } as MemberRow })))![0];
-    expect(health(m.maxHp)).toContain(`<b>${m.maxHp}</b> of ${m.maxHp}`);
-    expect(health(m.maxHp)).not.toContain('class="bar"');
-    expect(health(m.maxHp / 2)).toMatch(/class="bar"[^>]*><i[^>]*style="width:50%"/);
+    expect(health(m.maxHp)).toMatch(new RegExp(`<b>${m.maxHp}</b>\\s*</span></p>`));
+    expect(health(m.maxHp)).not.toContain('class="hp"');
+    expect(health(m.maxHp / 2)).toMatch(/class="hp"[^>]*><i[^>]*style="width:50%"/);
   });
 });

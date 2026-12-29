@@ -11,41 +11,32 @@ import type { Campaign } from '../src/campaign/campaign';
 // disputation) are not given names its own folk have: a fresh play met two Caelynns on one quay, a fisher and a sick
 // child's elder sister (play 5, PT-28). Nor are two of them given one name: where the folk have every name of their
 // people but one, a story's people drawn a name already taken were all given that one (three Kildraks in wren).
+// Six countries, each built once and asked everything here (OR-13306: ten had been built, for one question each): kite
+// and wren, where the folk's names were given again; ash and h2, where an author's was; troupe, and a1 beside them.
 describe('the people of a story', () => {
-  it('are named apart from the folk of the country they are cast in', async () => {
-    for (const seed of ['kite', 'wren', 'pine', 'larch', 'a1', 'b2']) {
-      const w = await WorldAssembler.assemble(seed, NodeBundleSource.shared, { origin: 'wanderer',
-        party: [{ name: 'Aud', raceId: 'human', classId: 'ranger' }] });
-      const s = await PlaySession.start(w.path, seed, w.source), c = s.campaign;
-      const folk = Communities.everyone(w.report.region);
-      const cast = c.module.entities.filter(e => e.type === 'group' && !e.id.startsWith('region__')
-        && /^(fever|drover|disputation|oldcoin|tower)/.test(e.id)).map(e => e.name.split(', ')[0]!);
-      const twice = cast.filter((n, i) => cast.indexOf(n) !== i);
-      expect([seed, cast.filter(n => folk.has(n)), twice]).toEqual([seed, [], []]);
-    }
-  }, 240000);
-  // A story's own people keep the names their author gave them, and the country's people are named apart from them
-  // (NAV-04): in ash a tin-miner, and in h2 an armourer, had been called Odile, in the country where Silkholme's
-  // silk-gatherer Odile is; the placement says the names it holds. And no settlement of a country has two people of
-  // one name, nor anyone of a story (by a name of their own) one of the country's people has.
-  it('keep their authors\' names, and no settlement has two people of one name', async () => {
-    for (const seed of ['ash', 'h2', 'kite', 'troupe']) {
-      const w = await WorldAssembler.assemble(seed, NodeBundleSource.shared, { origin: 'wanderer',
-        party: [{ name: 'Aud', raceId: 'human', classId: 'ranger' }] });
-      const c = (await PlaySession.start(w.path, seed, w.source)).campaign;
-      const brood = w.report.placements.find(p => p.scenario === 'brood-hollow');
-      if (['ash', 'h2'].includes(seed)) {
-        expect([seed, brood?.named]).toEqual([seed, ['Garth', 'Odile']]);
-        expect(w.report.region.reserved).toEqual(expect.arrayContaining(['Garth', 'Odile']));
-        // But for the author's own of another adventure (Odile Harrowby, of the Windfall), a march away.
-        const has = Set.prototype.has.bind(new Set(c.module.entities.map(e => e.id)));
-        expect(c.module.entities.filter(e => e.type === 'group' && /^Odile\b/.test(e.name)
-          && !RegionIds.province(e.id, has)).map(e => e.id))
-          .toEqual(['brood__odile']);
-      }
-      expect([seed, Census.alike(c)]).toEqual([seed, []]);
-    }
-  }, 240000);
+  it.each(['kite', 'wren', 'ash', 'h2', 'troupe', 'a1'])('are named apart from the country\'s, in %s', async seed => {
+    const w = await WorldAssembler.assemble(seed, NodeBundleSource.shared, { origin: 'wanderer',
+      party: [{ name: 'Aud', raceId: 'human', classId: 'ranger' }] });
+    const c = (await PlaySession.start(w.path, seed, w.source)).campaign;
+    const folk = Communities.everyone(w.report.region);
+    const cast = c.module.entities.filter(e => e.type === 'group' && !e.id.startsWith('region__')
+      && /^(fever|drover|disputation|oldcoin|tower)/.test(e.id)).map(e => e.name.split(', ')[0]!);
+    expect(cast).not.toEqual([]);
+    const twice = cast.filter((n, i) => cast.indexOf(n) !== i);
+    expect([cast.filter(n => folk.has(n)), twice]).toEqual([[], []]);
+    // A story's own people keep the names their author gave them, and the country's people are named apart from them
+    // (NAV-04): in ash a tin-miner, and in h2 an armourer, had been called Odile, in the country where Silkholme's
+    // silk-gatherer Odile is; the placement says the names it holds. And no settlement of a country has two people of
+    // one name, nor anyone of a story (by a name of their own) one of the country's people has.
+    expect(Census.alike(c)).toEqual([]);
+    if (!['ash', 'h2'].includes(seed)) { return; }
+    expect(w.report.placements.find(p => p.scenario === 'brood-hollow')?.named).toEqual(['Garth', 'Odile']);
+    expect(w.report.region.reserved).toEqual(expect.arrayContaining(['Garth', 'Odile']));
+    // But for the author's own of another adventure (Odile Harrowby, of the Windfall), a march away.
+    const has = Set.prototype.has.bind(new Set(c.module.entities.map(e => e.id)));
+    expect(c.module.entities.filter(e => e.type === 'group' && /^Odile\b/.test(e.name)
+      && !RegionIds.province(e.id, has)).map(e => e.id)).toEqual(['brood__odile']);
+  }, 60000);
 });
 
 // Who is where: the people of each settlement, and the country's people by name.

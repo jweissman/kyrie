@@ -6,6 +6,7 @@ import type { CampaignEvent } from '../record/command-event';
 import type { Fighter } from '../model';
 import type { WorldState } from 'kyr-lang';
 import type { PendingAction } from './campaign-tick';
+import type { WrittenFacts } from './kept-facts';
 
 // What a campaign is and leaves behind: its state and its save (the record of each command is src/record's).
 export interface ModuleStatus {
@@ -60,14 +61,16 @@ export interface CampaignState {
   resume?: SetAside;
 }
 // Aims set aside, the latest last; and of each that waited then on more than the company was, where that was reckoned
-// from, how many the company were, and whether whoever would go along asked more than they had (AimAgain).
-export interface Waited { from: string; hands: number; dear?: true }
+// from, how many the company were, and whether whoever would go along asked more than they had; or the act of its own
+// that had failed there until it was worth no other try, by its id and its row's words (AimAgain).
+export interface Waited { from: string; hands: number; dear?: true; tried?: { act: string; label: string } }
 export interface SetAside { aside?: string[]; waited?: Record<string, Waited> }
 export interface CampaignSave {
   actionFormat?: 'schemas';
   // Where the definition's schemas are the module's actions, and written once, there (see SavedSchemas).
   schemas?: 'actions';
   version: 1; module: import('./saved-declarations').SavedModule; definition?: CampaignDefinition; state: Omit<CampaignState, 'party' | 'creatures'>;
+  looseItems?: import('../loose-items').LooseItem[];
   creatures: Creature[]; events: CampaignEvent[]; encounter: number;
   observations: Record<string, number>;
   // Where each module it holds back joins when it is taken up (JoinOrder, KeptJoins), while it holds one.
@@ -77,8 +80,9 @@ export interface CampaignSave {
 // and its creature facts checked against its creatures unless it was kept whole by this very engine, its facts kept
 // before it was written (settled: a world made ahead, StartSnapshots). A game kept in the browser is kept in two parts,
 // its state and its world (KeptGame), and is trusted but not settled: the parts may not be one game's.
+// facts: its facts, where it was written with them apart (KeptFacts), read back into it as it is taken up.
 // projected: of a settled save, the actors its projection had read (a country kept: OR-8418), where not all of them.
 export interface Restored { save: CampaignSave; owned?: boolean; trusted?: boolean; settled?: boolean;
-  projected?: readonly string[] }
+  facts?: WrittenFacts | undefined; projected?: readonly string[] }
 // Whether an install projects everyone once it is in; or asked before each long part of doing so (Campaign.install).
 export type Everyone = boolean | (() => Promise<void>);

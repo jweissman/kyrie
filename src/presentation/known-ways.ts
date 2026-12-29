@@ -1,7 +1,7 @@
 import { PlayerFrame } from './player-frame';
 import type { CampaignView } from '../campaign-view';
-import { MercyCommands, type Entity, type Module, type World, ObservationText, EntityIndex, Spatial, WorldMemo,
-  Earned, ModuleWriter } from 'kyr-lang';
+import { LineIndex, MercyCommands, type Entity, type Module, type World, ObservationText, EntityIndex, Spatial,
+  WorldMemo, Earned, ModuleWriter } from 'kyr-lang';
 import { VisitedPlaces } from './visited-places';
 import { WaysInto } from './ways-into';
 import { AboutTown } from './about-town';
@@ -105,7 +105,7 @@ export class KnownWays {
   }
   // Every way the company knows, as the chart reads them (and across the country not yet seen, roaming).
   private static known(campaign: CampaignView, roam: boolean): WayInfo[] {
-    const actor = campaign.playerActor!, at = `${actor}:${campaign.history.length}:${roam}`;
+    const actor = campaign.playerActor!, at = `${actor}:${VisitedPlaces.upTo(campaign)}:${roam}`;
     const been = this.been.bind(this, campaign, actor);
     return this.read.of(campaign.world, at, () => roam ? [...this.chart(campaign).ways(been(), true),
       ...Overland.unseen(campaign)] : this.chart(campaign).ways(been()));
@@ -122,7 +122,7 @@ export class KnownWays {
     const towns = new Set(hearts.map(([t]) => t).filter(t => [...visited].some(v => v.startsWith(`${t}_`))));
     return towns.size ? new Set([...visited, ...hearts.filter(([t]) => towns.has(t)).map(([, h]) => h)]) : visited;
   }
-  // The way to take first for a step written to a place of the town in another quarter (Itineraries.byQuarter): one of
+  // The way to take first for a step written to a place of the town in another quarter (Journey.byQuarter): one of
   // the choices that goes to a quarter's heart from which a way of that name, or to a place of that name, goes.
   static quarterWay<O extends { command: string }>(campaign: CampaignView, step: string, choices: O[]): O | undefined {
     const way = /^\^?(?:To|Into|Take) (.+)$/.exec(step)?.[1], world = campaign.world;
@@ -278,8 +278,8 @@ export class KnownWays {
     const w = campaign.world;
     if (w.test(ModuleWriter.call('visibleTo', way, campaign.playerActor ?? 'party'))) { return true; }
     const facts = w.relates('revealedBy') ? w.related('revealedBy', way).map(r => r.args[1]!) : [];
-    return (campaign.module.observations ?? []).some(o => o.place === from && !!o.teaches && facts.includes(o.teaches)
-      && !o.by && w.test(o.when));
+    return LineIndex.of(campaign.module.observations).teaching(facts)
+      .some(o => o.place === from && !o.by && w.test(o.when));
   }
   // The places on the way from one place to another, the first first (both ends), or none.
   static places(campaign: CampaignView, from: string, to: string, over: Over = {}): string[] {

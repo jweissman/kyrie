@@ -9,6 +9,7 @@ import { SpeechMeasure } from '../../../src/presentation/speech-measure';
 import { SpeechTurns } from '../../../src/presentation/speech-turns';
 import { Typography } from '../../../src/presentation/typography';
 import { Played } from '../../support/played';
+import { KyrTemplates } from '../../../src/world/kyr-template';
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. Interface › A turn says three things or fills five
 // lines, whichever comes first (OR-2500, the owner's play of 29 November: "Orym told me five different things … if
@@ -18,7 +19,7 @@ import { Played } from '../../support/played';
 // template's (data/generation/town/woods.kyrt), read here as written and said by each by name. Each turn they say is
 // three things at most and five lines at most at the talk page's measure on a phone (SpeechMeasure: forty characters
 // a line); the rest is owed and asked for; nothing said is lost.
-const woods = readFileSync('data/generation/town/woods.kyrt', 'utf8');
+const woods = KyrTemplates.whole(readFileSync('data/generation/town/woods.kyrt', 'utf8'));
 const says = (topic: string, name: string) => new RegExp(`Topic \\{t\\}_${topic} [^\\n]*\\n\\s*Says "([^"]*)"`)
   .exec(woods)![1]!.replaceAll('{{dealer}}', name);
 const world = (id: string, name: string, line: string) => `

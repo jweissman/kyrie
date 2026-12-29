@@ -1,3 +1,5 @@
+import { LooseItems, type LooseItem } from './loose-items';
+import { ItemOwners } from './item-owners';
 import { Creation } from './rules/creation';
 import { Traits } from './ports/traits';
 import { Spellcasting } from './rules/spellcasting';
@@ -16,8 +18,8 @@ export class CreatureStore {
   static catalogAmong(kinds: KindsMade | undefined, ...own: (KindsMade | undefined)[]): ItemCatalog {
     return ItemCatalog.among(kinds, ...own);
   }
-  static fromKinds(kinds: KindsMade | undefined, creatures: Creature[] = []): CreatureStore {
-    return new CreatureStore(this.catalogOf(kinds), creatures);
+  static fromKinds(kinds: KindsMade | undefined, creatures: Creature[] = [], loose?: LooseItem[]): CreatureStore {
+    return new CreatureStore(this.catalogOf(kinds), creatures, loose);
   }
   private records = new Map<string, Creature>();
   private occupied = new Set<string>();
@@ -52,7 +54,9 @@ export class CreatureStore {
   static guard?: boolean;
   static get guarded(): boolean { return this.guard ?? Config.current.env === 'test'; }
   // The kinds of thing its creatures' things are of: their campaign's (see ItemCatalog).
-  constructor(readonly catalog: ItemCatalog, creatures: Creature[] = []) {
+  loose: LooseItems;
+  constructor(readonly catalog: ItemCatalog, creatures: Creature[] = [], loose?: LooseItem[]) {
+    this.loose = new LooseItems(catalog, loose);
     for (const creature of creatures) { this.insert(creature); }
   }
   // One kept from before every gift of a sign was given holds them all (SkyGifts.borne).
@@ -61,18 +65,15 @@ export class CreatureStore {
     CreatureSchema.validate(creature, this.catalog);
     if (this.records.has(creature.id)) { throw new Error(`Duplicate creature ${creature.id}`); }
     const owned = this.owned();
-    if (creature.state.inventory?.some(i => owned.has(i.id))) { throw new Error('Item has multiple owners'); }
+    if (creature.state.inventory?.some(i => owned.has(i.id) || this.loose.has(i.id))) { throw new Error('Item has multiple owners'); }
     this.write(creature);
-    for (const i of creature.state.inventory ?? []) { owned.add(i.id); }
+    owned.take(creature);
     this.revision++;
   }
-  // The ids of the things its creatures hold, made once and added to as each is inserted (each insert had gathered
-  // every record's things again: a world's six hundred creatures, some 0.1 s of an s0 start), made again after a
-  // commit replaces records.
-  private items?: Set<string>;
-  private owned(): Set<string> {
-    return this.items ??= new Set([...this.records.values()].flatMap(c => (c.state.inventory ?? []).map(i => i.id)));
-  }
+  // Whose the things its creatures hold are, made once and changed as each is inserted or committed (each insert had
+  // gathered every record's things again: a world's six hundred creatures, some 0.1 s of an s0 start).
+  private items?: ItemOwners;
+  private owned(): ItemOwners { return this.items ??= ItemOwners.among(this.records.values()); }
   // A store with these creatures besides. Records are replaced when they change, never changed where they lie, so
   // the two stores can share the ones they both hold.
   // Of a campaign's kinds as they are now (a module installed brings its own, and creatures who carry them).
@@ -81,8 +82,9 @@ export class CreatureStore {
   with(catalog: ItemCatalog, added: Creature[], order?: readonly string[]): CreatureStore {
     const next = new CreatureStore(catalog);
     // What they hold carried over where it is known, not gathered again from every record (OR-1363).
-    next.records = new Map(this.records); next.items = this.items && new Set(this.items);
+    next.records = new Map(this.records); next.items = this.items?.copy();
     next.stamps = new Map(this.stamps);
+    if (this.loose.size) { next.loose = this.loose.copy(catalog); }
     for (const creature of added) { next.insert(creature); }
     if (order) {
       const listed = order.filter(id => next.records.has(id)), seen = new Set(listed);
@@ -92,6 +94,8 @@ export class CreatureStore {
     return next;
   }
   has(id: string): boolean { return this.records.has(id); }
+  // Its creatures' ids, in the order it keeps them, no record read.
+  get ids(): Iterable<string> { return this.records.keys(); }
   // A copy as it stands, to be read against after (CreatureDelta): a with of nothing added.
   held(): CreatureStore { return this.with(this.catalog, []); }
   get(id: string): Creature {
@@ -150,20 +154,15 @@ export class CreatureStore {
         throw new Error('Combat cannot replace generated characteristics');
       }
     });
-    const all = [...this.records.values()].filter(c => !ids.includes(c.id)).concat(next);
-    const previousItems = new Map([...this.records.values()].flatMap(c =>
-      (c.state.inventory ?? []).map(i => [i.id, i.definition] as const)));
-    if (all.some(c => c.state.inventory?.some(i => previousItems.has(i.id)
-      && (options.remade?.get(i.id) ?? previousItems.get(i.id)) !== i.definition))) { throw new Error('Cannot replace instantiated item identity'); }
-    const itemIds = all.flatMap(c => (c.state.inventory ?? []).map(i => i.id));
-    if (new Set(itemIds).size !== itemIds.length) { throw new Error('Item has multiple owners'); }
+    this.owned().check(next, this.loose, options.remade);
     // A record the commit leaves as it was stays where it lies, and so does the revision: a watch's lease of everyone
     // under a lasting condition had written every record again, changed or not, and every group's facts were then
     // projected again (CreatureFacts) for every watch of a journey (OR-145, M22-beta's journey leg).
     const changed = next.filter(c => !Equality.deep(c, this.records.get(c.id)));
+    if (!changed.length) { return; }
+    this.owned().replace(changed.map(c => this.records.get(c.id)!), changed);
     changed.forEach(c => { this.write(structuredClone(c)); });
-    if (changed.length) { this.items = undefined; }
-    if (changed.length) { this.revision++; }
+    this.revision++;
   }
   private static kept(base: Creature['base'], options: { advancement?: boolean }) {
     if (!options.advancement) { return base; }

@@ -1,3 +1,4 @@
+import { Pressable } from '../pressable';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Scrolled } from './scrolled';
 import { Glyphs } from '../creation/glyphs';
@@ -60,8 +61,7 @@ export class WorldStage {
     // Mission 21's compositions (see Look): one panel holding the place's name, its telling, its menu and its tools
     // (veil, plate); lenses that never open a page (attend).
     const resting = !overworld && !!frame.leaf.glance, panel = resting && Look.is('veil', 'plate');
-    const bar = useRef<HTMLElement>(null), page = useRef<HTMLElement>(null);
-    Scrolled.useTall(bar, '--bar-h');
+    const page = useRef<HTMLElement>(null);
     HeadYield.use(page, frame);
     return (
       <article ref={page} className={`world-page scale-${overworld ? 'board' : 'scene'} kind-${PlaceStage.kind(screen)}`
@@ -71,7 +71,7 @@ export class WorldStage {
         id="page">
         {/* The sky sense under the place's head, in its flow (nothing floats over text): the painting's side on a wide
             screen, the head's own line on a phone. */}
-        {!panel && <header ref={bar} className="world-bar" {...PageFrame.slot('header')}><div className="title-block"><Told.Heading frame={frame} app={app} />
+        {!panel && <header className="world-bar" {...PageFrame.slot('header')}><div className="title-block"><Told.Heading frame={frame} app={app} />
           {resting && <SkySense.View instruments={frame.leaf.instruments} />}</div></header>}
         <div className="world-body">
           <section className="surface" aria-label="Where you are" {...PageFrame.slot('background')}>
@@ -159,9 +159,9 @@ export class WorldStage {
   static Still({ subject: x, fell, children }: { subject: SceneSubject; fell: string; children: ReactNode }) {
     const [told, tell] = useState(false), why = WorldStage.why(x);
     useEffect(() => { if (!told) { return; } const t = setTimeout(() => tell(false), 3200); return () => clearTimeout(t); }, [told]);
-    return <button type="button" data-action="likeness-still" className={`portrait still${fell}${told ? ' told' : ''}`} aria-disabled="true"
+    return <Pressable.Own data-action="likeness-still" className={`portrait still${fell}${told ? ' told' : ''}`} aria-disabled="true"
       aria-label={`${x.name}: ${why}`} onClick={() => tell(true)}>{children}
-      {told && <span className="still-why" role="status">{why}</span>}</button>;
+      {told && <span className="still-why" role="status">{why}</span>}</Pressable.Own>;
   }
   // One of the company down is said as the Company page says it (round 8, N: "down", and nothing said what it meant);
   // someone never spoken to has no talk to be had, not "nothing more" (round 8, M; OR-13150). One at their own business
@@ -190,7 +190,7 @@ export class WorldStage {
         ? <img className="whole" src={x.portrait.src} alt="" decoding="async" />
         : <img src={x.portrait.src} alt="" decoding="async" style={{ objectPosition: `50% ${x.portrait.focus}%` }} />
       : <Glyphs.View id={Glyphs.met(x)} className="emblem" />;
-    const name = Typography.curl(Words.upper(x.name));
+    const name = Typography.curl(Words.upper(x.called ?? x.name));
     const body = <><span className="face" aria-hidden="true">{face}</span>
       <Pip.View mark={pip} />
       <span className="pn">{name}</span>

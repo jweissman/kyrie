@@ -1,6 +1,6 @@
 import { Nearby } from './nearby';
-import { EntityIndex, ObservationText, ModuleWriter, type Module, type World, KyrObservations, Delta, type Changed,
-  type Entity, type WorldDelta, type Observation, type WorldRule } from 'kyr-lang';
+import { LineIndex, EntityIndex, ObservationText, ModuleWriter, type Module, type World, Delta,
+  type Changed, type Entity, type WorldDelta, type Observation, type WorldRule } from 'kyr-lang';
 import type { CampaignEvent } from '../record/command-event';
 import { CampaignTick, type Happening, type TickHost } from './campaign-tick';
 
@@ -14,8 +14,8 @@ export class Perceptions {
     // One near a variable is seen as an instance (glow@iron_lamp): it teaches what its declaration does (audit, F5).
     const ids = new Set(seen.filter(p => p.kind === 'observation').map(p => p.id.split('@')[0]!));
     const heard = new Set(seen.filter(p => p.kind === 'event').map(p => p.id.split('@')[0]!));
-    const observed = (module.observations ?? []).filter(o => o.teaches && ids.has(o.id)),
-      said = (module.rules ?? []).filter(r => r.teaches && heard.has(r.id));
+    const observed = LineIndex.of(module.observations).picked(ids).filter(o => o.teaches),
+      said = LineIndex.of(module.rules).picked(heard).filter(r => r.teaches);
     const [news, told] = [this.unknown(world, player, observed), this.unknown(world, player, said)];
     const facts = [...new Set([...news, ...told].map(o => o.teaches!))];
     const how = this.how(module, news, told);
@@ -51,6 +51,12 @@ export class Perceptions {
     return { read, from, heard: new Set([...observed.filter(o => o.aspect === 'sound'), ...said.filter(r => !r.by && this.voiced(r))]
       .map(o => o.teaches!).filter(f => !seen.has(f))) };
   }
+  // Whether somebody has told the company something unasked (word.kyrt's rumours) among what it perceived.
+  private static newsIn(module: Module, perceived: CampaignEvent['perceptions']): boolean {
+    const told = LineIndex.of(module.observations);
+    return !!perceived?.some(p => p.kind === 'observation' && told.picked([p.id.split('@')[0]!])
+      .some(o => o.aspect === 'hearsay' && o.anchor === 'near'));
+  }
   // Whether what a rule says is somebody's word: said by them, or written by the rule itself as told.
   private static voiced(r: WorldRule): boolean {
     return !!r.by || r.effects.some(e => e.call.name === 'toldBy' && e.call.args[2] === r.teaches);
@@ -60,7 +66,10 @@ export class Perceptions {
   // read, an ending on that: see CampaignTick.answer); all that is seen, learned and answered in the same moment, a few
   // times over at most. Each thing perceived is told once; what is learned, and what the rules then do, is committed
   // to the host, and noted among the command's changes; answered says whether the rules did anything.
-  static settle(host: TickHost, seen: { before: World; after: World; happenings: Happening[]; first?: boolean }):
+  // parting: what somebody it was talking with said as it walked off from them (TalkOver), told after the rest, unless
+  // somebody where it has come to has news for it too: one of them an act, and theirs keeps.
+  static settle(host: TickHost, seen: { before: World; after: World; happenings: Happening[]; first?: boolean;
+    parting?: NonNullable<CampaignEvent['perceptions']> }):
     { perceptions: CampaignEvent['perceptions']; noted: WorldDelta; answered: boolean } {
     // Its module read as it stands (host.module): the rules' answer may bring something into the world.
     const player = host.playerActor;
@@ -72,6 +81,9 @@ export class Perceptions {
       this.after(host.module, { before: seen.before, after: seen.before, player, happenings: [] })) : undefined;
     if (opened?.changes.length) { host.commitWorld(host.world.apply(opened.changes)); }
     let world = host.world, perceived = this.after(host.module, { ...seen, player }), answered = false;
+    if (seen.parting?.length && !this.newsIn(host.module, perceived)) {
+      perceived = [...perceived ?? [], ...seen.parting];
+    }
     const all = [...opened?.told ?? [], ...perceived ?? []], noted: Changed[] = [...opened?.noted ?? []];
     let came: readonly Entity[] = [];
     for (let pass = 0; perceived && pass < 3; pass++) {
@@ -106,7 +118,7 @@ export class Perceptions {
     // heard or felt there is perceived, and teaches (The House That Grows' 14: told, and its lesson not learned).
     const dark = module.queries.some(q => q.name === 'benighted') && after.test(ModuleWriter.call('benighted', player));
     return [...happenings,
-      ...KyrObservations.read(after, player, dark, Nearby).map(o => ({ ...o, kind: 'observation' as const })),
+      ...Nearby.seen(after, player, dark).map(o => ({ ...o, kind: 'observation' as const })),
       ...after.related('knows', player).filter(r =>
          !before.test(ModuleWriter.call('knows', player, r.args[1]!))).map(r => ({
         id: r.args[1]!, text: ObservationText.render(EntityIndex.of(module.entities).byId.get(r.args[1]!)!.name, after),

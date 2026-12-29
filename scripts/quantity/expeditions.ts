@@ -9,7 +9,7 @@ import { Tactics } from '../../src/tactics';
 import { QuantityLadder, type Ladder } from './ladder';
 import { QuantityDungeon } from './dungeon';
 import { QuantityCaution } from './caution';
-import { QuantityDescents, type Delver } from './descending';
+import { QuantityDescents, type Delver } from './descending'; import { QuantityCrypt, type Clearer } from './crypt';
 import { QuantityStaging, type Stager } from './staging';
 import { QuantityProvinces } from './provinces';
 import { QuantityDays } from './days';
@@ -81,7 +81,7 @@ export class QuantityExpeditions {
   static kind(id: string): Kind {
     if (/^(go\(|travel:)/.test(id)) { return 'traversal'; }
     if (/^(wait|take_lodging|work_keep|camp\(|rest|bed|.*_heal)/.test(id)) { return 'recovery'; }
-    if (/^(light_item|douse|put_item|take_item|take_out|take_pile|equip_item|give_item|buy_item|buy_goods|haggle)/
+    if (/^(light_item|douse|put_item|take_item|take_out|take_pile|equip_item|give_item|buy_(item|goods|lot)|haggle)/
       .test(id)) {
       return 'administration';
     }
@@ -161,6 +161,8 @@ export class QuantityExpeditions {
       options += this.offered(s, seen, 'region__s1_green');
       await this.prepare(s);
       options += this.offered(s, seen, 'region__s1_shop');
+      // The crypt under the church cleared first, by a company told of it that has never been in its vault (OR-12263).
+      await QuantityCrypt.clear(s, this as unknown as Clearer);
       // The stair below the woods made ready to go on from, where there is something there still to do (OR-1920).
       await QuantityStaging.stage(s, this as unknown as Stager);
       trip.descended = await QuantityDescents.descend(s, n - 1, this as unknown as Delver);
@@ -182,8 +184,9 @@ export class QuantityExpeditions {
     Object.assign(trip, QuantityDays.spent(s, from, clock));
     trip.coin = this.coin(s); trip.invested = QuantityStaging.invested.get(s) ?? 0;
     trip.watches = this.watch(s) - began;
-    trip.rooms = s.campaign.world.related('been').filter(r => r.args[0] === 'party' && r.args[1]!.startsWith('region__s1_ud_'))
-      .length;
+    // The rooms under the town, past the stair: the deep's, and the crypt's under the church (DR-510).
+    trip.rooms = s.campaign.world.related('been').filter(r => r.args[0] === 'party' && r.args[1] !== QuantityStaging.stair
+      && QuantityPlaces.below(s.campaign, r.args[1]!)).length;
     trip.items = this.items(s);
     QuantityHands.came(s, trip);
     trip.fell = !this.standing(s); trip.changed.options = options;
@@ -216,6 +219,7 @@ export class QuantityExpeditions {
       if (!s.campaign.running || !this.standing(s)) { trip.approach.turned = 'fell'; return; }
       if (QuantityCaution.fallen(s, stood)) { trip.approach.turned = 'fallen'; return; }
       if (QuantityCare.hurt(s, 0.6) && !await QuantityCaution.mend(s, id => this.act(s, id))) { trip.approach.turned = 'hurt'; return; }
+      if (QuantityCaution.blind(s, this.ids(s))) { trip.approach.turned = 'dark'; return; }
       const here = this.here(s);
       been.add(here);
       trip.approach.deepest = Math.max(trip.approach.deepest, this.depth(s, here));
@@ -247,8 +251,7 @@ export class QuantityExpeditions {
     if (fight) { return fight; }
     // In the dark, a light lit before anything else: what lies in a dark room is not seen, and a company that lit a
     // torch only once it had nowhere else to go had walked past the halls' newcomers' things where they fell.
-    const light = c.world.test({ kind: 'call', name: 'benighted', args: ['party'] })
-      ? ids.find(id => id.startsWith('light_item(')) : undefined;
+    const light = QuantityCaution.light(s, ids);
     if (light) { return light; }
     const words = this.policy.grammar ? this.words(Journey.of(s).choices(), at.tried, g => QuantityCaution.mortal(s, g))
       : undefined;
@@ -257,15 +260,11 @@ export class QuantityExpeditions {
     // way out (met a second time, home); one that warns it off, left by any way at once (QuantityCaution.away).
     const away = QuantityCaution.away(s, [...beyond], at), back = QuantityCaution.back(s, ids, 'region__s1_ud');
     if (away === 'home' || away === 'back') { return away === 'back' ? back : undefined; }
-    // A pile of two finds or more taken up in one act, where the page offers it (OR-1870: never what lies in a lair),
-    // and never where the company is leaving. (Its command is the same in every room: tried in this one, by where.)
-    const pile = away === 'leave' ? undefined : ids.find(id => id.startsWith('take_pile(') && !at.tried.has(`${this.here(s)}:${id}`));
-    if (pile) { at.tried.add(`${this.here(s)}:${pile}`); for (const f of this.pile(s)) { this.found.add(f); } return pile; }
-    const loot = away === 'leave' ? undefined : this.loot(Journey.of(s).choices(), at.tried, act => this.kindOf(s, act), act => this.guarded(s, act));
-    if (loot) { this.found.add(this.itemOf(loot)); return loot; }
-    // A lock that somebody has a hand for is tried, once, by a company that could take what it breathes out (OR-13003).
-    const lock = away === 'leave' || !QuantityCare.whole(s) ? undefined : this.lock(ids, at.tried);
-    if (lock) { return lock; }
+    // What lies about taken up, and never where the company is leaving; and a lock that somebody has a hand for tried,
+    // once, by a company that could take what it breathes out (OR-13003).
+    const taken = away === 'leave' ? undefined
+      : this.gather(s, ids, at.tried) ?? (QuantityCare.whole(s) ? this.lock(ids, at.tried) : undefined);
+    if (taken) { return taken; }
     // A way the page says is grave (it could be lost, what lies in wait there) is gone round, not into.
     // So is a way into a room whose dwellers the page reckons, by the sound of them, could end a life if drawn out.
     const dread = QuantityCaution.dreaded(s, ids);
@@ -274,7 +273,9 @@ export class QuantityExpeditions {
     at.avoided.push(...ids.filter(id => grave.has(id) && id.startsWith('go(') && !at.avoided.includes(id)));
     const ways = ids.filter(id => id.startsWith('go(') && !grave.has(id))
       .map(id => ({ id, to: /,([^,)]+)\)$/.exec(id)?.[1] ?? '' }))
-      .filter(w => QuantityPlaces.place(c, w.to) === at.place && w.to !== 'region__s1_ud' && this.depth(s, w.to) <= at.most
+      // On from the stair's foot, never back into the crypt it was come down by (DR-510: gone in and out of the vault
+      // again, s0's company had found nothing to do on its second trip, and on every one after).
+      .filter(w => w.to.startsWith('region__s1_ud_') && QuantityPlaces.place(c, w.to) === at.place && this.depth(s, w.to) <= at.most
         && !at.shunned.has(w.to));
     // Listened for first where a way can be listened at (the halls' sounds): one that tells of what lies in wait is
     // gone round by the grave branch above, once heard.
@@ -329,6 +330,15 @@ export class QuantityExpeditions {
   // talirawe's thief, on the second outing, stood before two of them, listened at each, and went on (OR-13003).
   static lock(ids: readonly string[], tried: Set<string>): string | undefined {
     return ids.find(id => /_(casket|order)_pick(\(|$)/.test(id) && !tried.has(id));
+  }
+  // A pile of two finds or more taken up in one act, where the page offers it (OR-1870: never what lies in a lair; its
+  // command is the same in every room: tried in this one, by where), else a thing at a time.
+  private static gather(s: PlaySession, ids: readonly string[], tried: Set<string>): string | undefined {
+    const pile = ids.find(id => id.startsWith('take_pile(') && !tried.has(`${this.here(s)}:${id}`));
+    if (pile) { tried.add(`${this.here(s)}:${pile}`); for (const f of this.pile(s)) { this.found.add(f); } return pile; }
+    const loot = this.loot(Journey.of(s).choices(), tried, act => this.kindOf(s, act), act => this.guarded(s, act));
+    if (loot) { this.found.add(this.itemOf(loot)); }
+    return loot;
   }
   // What a pile taken up here holds: each thing the rules call loose here (data/rules/belongings.kyr).
   private static pile(s: PlaySession): string[] {

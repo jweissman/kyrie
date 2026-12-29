@@ -106,23 +106,28 @@ export class ClockAhead {
   // The rules that move what these ask, what those rules ask, and so on back; but not back through where the company
   // is or what is in its purse, which every road and every reward of every story moves. One evening of the Lull's had
   // been looked for by four hundred and twenty rules, a circus's fortnight of shows among them, for twenty-five
-  // (OR-11799).
+  // (OR-11799). Nor from what is asked first: a debt to be paid had been looked for by a thousand rules, ten seconds of
+  // a first page, for a purse that no hour fills (OR-13420).
   static turning({ module, playerActor: party = 'party' }: Pick<ProcessSource, 'module' | 'playerActor'>,
     wants: readonly Predicate[]): Turning {
     return ProcessMemo.of(module, `turning|${party}|${JSON.stringify(wants)}`, () => {
       const seen = new Set<string>(), picked = new Set<number>();
-      let asked = wants.flatMap(p => this.asked(module, p));
+      let asked = this.timely(party, wants.flatMap(p => this.asked(module, p)));
       while (asked.length) {
         const fresh = asked.filter(c => !seen.has(this.key(c)) && seen.add(this.key(c))
           && !this.clock.includes(c.name));
         const by = this.moving(module, fresh).filter(n => !picked.has(n));
         for (const n of by) { picked.add(n); }
-        asked = by.flatMap(n => [module.rules![n]!.when, ...module.rules![n]!.effects])
-          .flatMap(p => this.asked(module, p)).filter(c => !(c.args[0] === party && ['at', 'quantity'].includes(c.name)));
+        asked = this.timely(party, by.flatMap(n => [module.rules![n]!.when, ...module.rules![n]!.effects])
+          .flatMap(p => this.asked(module, p)));
       }
       return { rules: [...picked].sort((a, b) => a - b).map(n => module.rules![n]!),
         clocked: seen.has('dark()') || this.clock.some(name => seen.has(`${name}(clock)`)) };
     });
+  }
+  // What time alone may turn: not where the company is, nor what is in its purse.
+  private static timely(party: string, asked: readonly Call[]): Call[] {
+    return asked.filter(c => !(c.args[0] === party && ['at', 'quantity'].includes(c.name)));
   }
   // What a condition asks, or a change reads, through the conditions its module names; either way.
   private static asked(module: Module, p: Predicate | Change): Call[] {

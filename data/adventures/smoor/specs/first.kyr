@@ -1,0 +1,70 @@
+// The Common Fire, played by the labels a player sees.
+Module smoor_first "The Common Fire, the ways through" {
+  Spec arrives "the road comes into the square" seed smoor {
+    Play arrive.
+    Expect at(party, square).
+  }
+  Spec at_the_seam "rope, poles, charcoal and a spade bring the company to the Hob" seed smoor from arrive, gear {
+    Expect at(party, seam) and state(ember, glowing).
+  }
+  Spec ember_up "the ember comes up and the Warden lights from it" seed smoor from arrive, gear {
+    Play "Feed the ember willow charcoal", "Tell her to come up", "Take Pim and the pot up by the Long Drop".
+    Expect pimUp(party).
+    Play "To the square", "To the Hearthwarden's hall", "Put the ember-pot in the Hearthwarden's hands".
+    Expect litPot(party) and reached(e_pot) and count(reached(?ending)) == 1.
+  }
+  Spec struck_hushed "a company that waits strikes a new coal, and Pim keeps it quiet" seed smoor from arrive, gear {
+    Play "=until emberFading()".
+    Expect state(ember, cold).
+    Play "Strike a new coal in the pot with the charcoal and tinderbox".
+    Expect state(ember, struck).
+    Play "Tell her a fire kept by honest hands is the fire", "Tell her to come up", "Take Pim and the pot up by the Long Drop".
+    Play "To the square", "To the Hearthwarden's hall", "Put the ember-pot in the Hearthwarden's hands".
+    Expect litStruck(party) and count(reached(?ending)) == 1.
+  }
+  Spec struck_told "Pim will not hush it, and the Warden lights from a new coal and says so" seed smoor from arrive, gear {
+    Play "=until emberFading()", "Strike a new coal in the pot with the charcoal and tinderbox".
+    Roll fail.
+    Play "Tell her a fire kept by honest hands is the fire", "Take Pim and the pot up by the Long Drop".
+    Play "To the square", "To the Hearthwarden's hall", "Put the ember-pot in the Hearthwarden's hands".
+    Expect not pimHushed(party) and reached(e_struck_told) and count(reached(?ending)) == 1.
+  }
+  Spec cold_pot "handed a cold pot, the Warden asks for a fire, and the page leads to where one is kept" seed smoor from arrive, gear {
+    Play "=until emberFading()", "Take Pim and the pot up by the Long Drop".
+    Play "To the square", "To the Hearthwarden's hall", "Open the ember-pot before the Hearthwarden".
+    Expect pimTold(party) and knows(party, fire_wanted).
+    Play "Talk to Ysolde Venables".
+    Expect told "A thing that is a fire".
+  }
+  Spec almshouse_coal "with the ember out, the old men's brazier lights Smoor" seed smoor from arrive, gear {
+    Play "=until emberFading()", "Tell her to come up", "Take Pim and the pot up by the Long Drop".
+    Expect pimUp(party) and state(ember, cold).
+    Play "To the square", "To the Almshouse", "Ask why they keep a fire the Warden has forbidden", "Ask him to lend the brazier to the Hall".
+    Expect holding(party, sm_brazier).
+    Play "To the square", "To the Hearthwarden's hall", "Ask about the winter of 'nine", "Tell her about the old men's brazier", "Set the old men's brazier before the Hearthwarden".
+    Expect litBrazier(party) and reached(e_brazier) and count(reached(?ending)) == 1.
+  }
+  Spec defiance "the brazier carried past a Warden who was not told" seed smoor from arrive, gear {
+    Play "=until emberFading()", "Tell her to come up", "Take Pim and the pot up by the Long Drop".
+    Play "To the square", "To the Almshouse", "Ask why they keep a fire the Warden has forbidden", "Ask him to lend the brazier to the Hall".
+    Play "To the square", "To the Hearthwarden's hall", "Light a taper at the brazier yourself, and walk it to the Hearth".
+    Expect reached(e_defied) and count(reached(?ending)) == 1.
+  }
+  Spec the_hall_goes_down "a company that never goes below is overtaken by seven" seed smoor from arrive {
+    Play "=until lateOn()".
+    Expect reached(e_late) and count(reached(?ending)) == 1.
+  }
+  Spec cold_night "a rescue with no fire to light the town ends in the cold" seed smoor from arrive, gear {
+    Play "=until emberFading()", "Tell her to come up", "Take Pim and the pot up by the Long Drop", "=until coldOn()".
+    Expect reached(e_cold) and count(reached(?ending)) == 1.
+  }
+  Spec warden_opens_the_hearth "telling the Warden the truth opens the Common Hearth, and Cressy breaks on Mossop's word" seed smoor from arrive {
+    Play "To Master Mossop", "Ask about the pipe", "Ask him to whistle down the pipe", "Have him ask whether anybody was with her when it fell", "Ask who would dig in the Craw".
+    Play "To the square", "To the Hearthwarden's hall", "Tell her the girl is shut in the Hob".
+    Expect hearthLeave(party).
+    Play "To the Stack".
+    Expect at(party, stack).
+    Play "To the Hearthwarden's hall", "To the square", "To the taproom of the Damper", "Tell him Mossop has told you what was dug".
+    Expect knows(party, props_known).
+  }
+}

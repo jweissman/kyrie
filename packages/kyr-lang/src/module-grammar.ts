@@ -21,7 +21,7 @@ interface UnmadeModule { id: string; name: string; fields: Field[]; starts: numb
 // gives them to the grammar), and what they and the other parsers read a node by. The package's own: a caller reads
 // Kyr by ModuleParser (OR-10451).
 export class ModuleGrammar {
-  static readonly grammar = Grammars.quick;
+  static get grammar(): ohm.Grammar { return Grammars.quick; }
   // Built on first use, not as the module loads: its actions are the other parsers', which import this one, so read
   // at load they could be half-made, as Kyr's entry loaded first met them (c006d2d13; OR-542).
   private static made?: ohm.Semantics;
@@ -196,8 +196,9 @@ export class ModuleGrammar {
     return ModuleGrammar.consequences(changes);
   }
   static EventPlain(_dot: Node) { return []; }
-  static Objective(_o: Node, id: Node, _w: Node, when: Node, until: Node, toward: Node, text: Node, _dot: Node): Field {
-    return ObjectiveParser.of({ id, when, until, toward, text });
+  static Objective(_o: Node, id: Node, after: Node, _w: Node, when: Node, until: Node, toward: Node, text: Node,
+    _dot: Node): Field {
+    return ObjectiveParser.of({ id, after, when, until, toward, text });
   }
   static Seen(_s: Node, text: Node, _dot: Node): Field { return { field: 'seen', value: ModuleGrammar.ast(text) }; }
   static Perceived(_p: Node, _by: Node, senses: Node, _dot: Node): Field {

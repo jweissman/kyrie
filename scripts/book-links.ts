@@ -8,17 +8,14 @@
 // it).
 //   bun scripts/book-links.ts            say it: the counts, and every name left
 //   bun scripts/book-links.ts --write    write the counts back to ratchets.json where they fell
-import { CanonVocabulary } from '../src/canon/canon-vocabulary';
-import { CatalogContext } from '../src/item-catalog';
-import { Handbooks } from '../src/handbook/handbooks';
-import { HandbookPublisher } from '../src/handbook/publish';
+import { BookRepetition } from './book-repetition';
 import { EncyclopediaLinks, type Left } from '../src/handbook/encyclopedia-links';
 import { Ratchets } from './ratchet-ledger';
 
 export class BookLinks {
   static readonly prefix = 'book-links';
   static read(): { counts: Record<string, number>; left: Left[] } {
-    const book = HandbookPublisher.book(new Handbooks(process.cwd(), CanonVocabulary.context(), CatalogContext.canon));
+    const book = BookRepetition.book();
     const where = book.where();
     return { counts: EncyclopediaLinks.census(book.chapters, where),
       left: EncyclopediaLinks.left(book.chapters, where) };

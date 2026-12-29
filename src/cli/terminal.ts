@@ -1,4 +1,5 @@
 import { TerminalPlace } from './terminal-place';
+import { TerminalTalk } from './terminal-talk';
 import { TerminalLens } from './terminal-lens'; import { Config } from '../ports/config';
 import { RailMarks } from '../frame/rail-marks';
 import { TerminalInput, type Asking, type Picking } from './terminal-input';
@@ -23,7 +24,7 @@ import { Battle } from '../battle';
 import { ActionTime } from '../time/action-time';
 import type { BattleState, Command } from '../model';
 import { Tactics } from '../tactics'; import { Foregone } from '../ui/foregone'; import { Pressing } from '../pressing';
-import { BandNames } from '../narrative/band-names';
+import { Fought } from '../presentation/fought';
 import { CombatTelling } from '../ui/combat-telling';
 import { PlaySession } from '../session/play-session';
 import { RepeatGuard } from '../session/repeat-guard';
@@ -36,6 +37,7 @@ import type { Screen } from '../presentation/screen-types';
 import { SceneModel } from '../presentation/scene';
 import { Focusing } from '../session/focus';
 import type { Question } from '../frame/talk-question';
+import { WayOut } from '../frame/way-out';
 import { QuestionAsked } from '../frame/question-asked';
 import { TerminalDepths } from './terminal-depths';
 import type { Glance, Lens, Successor } from '../presentation/glance-types';
@@ -183,7 +185,7 @@ export class Terminal {
     // One with a focus reads it out, and every row of it is among the first: a riddle and all its answers (CL-34).
     const o = at.opened, opened = o?.opens && TerminalDoable.unfolded(o.opens.flatMap(k => byId.get(k) ?? []), o.says);
     if (o && opened) { return { all, ...opened, first: opened.first.map(c => marks.first(c)), opened: o.name }; }
-    const talked = question?.talk && this.talk(question, byId, marks);
+    const talked = question?.talk && TerminalTalk.offered(question.talk, byId, marks);
     if (talked) { return { all, ...talked }; }
     // At the place, its page of the question (OR-1494): the four and Something else…, or a page after them, as the
     // page draws it; every other act under all.
@@ -212,16 +214,6 @@ export class Terminal {
     const typed = all.find(c => c.id === next.command)?.name ?? next.label;
     console.log(`\nNext: ${Typography.plain(next.text)}${next.at ? ` (${next.at})` : ''}`
       + `${next.aim ? human ? ' · a to follow' : ` · follow ${n}` : typed ? ` · ${Typography.plain(typed)}` : ''}`);
-  }
-  // While someone is spoken with, what can be put to them: the engine's question (OR-1451), each row as the turn lists
-  // its act, marked as the question marks it, the question's own rows (Trade, the next page, Back) by their commands.
-  // "Talk to the wagoner" had been drawn blue, and opened onto nothing to ask him (M21's playability investigation).
-  private static talk(question: Question, byId: Map<string, Listed>, marks: TerminalMarks):
-    Omit<Offered, 'all'> | undefined {
-    const talk = question.talk!;
-    const first = talk.rows.flatMap(r => !r.command ? [] : [{ ...byId.get(r.command) ?? { id: r.command, name: r.label,
-      time: 0 }, ...marks.of(r.command), ...r.teaches ? { told: ['teaches'] } : {} } as Listed]);
-    return first.length ? { first, talk: true, rest: [] } : undefined;
   }
   // A choice typed as it is printed, or without its notes: what comes before the first " · " (its minutes, its odds),
   // without its signal in brackets, stress or curled quotes, in any case. "Read the notice on the well-post · 1 min",
@@ -320,7 +312,9 @@ export class Terminal {
       ...offered.lens ? { lens: offered.lens.name } : {}, instruments: turn.current?.leaf.instruments,
       ...turn.current?.screen.surfaces ? { surfaces: turn.current.screen.surfaces } : {},
       ...turn.current ? { marks: RailMarks.of(turn.current).marks } : {},
-      ...session.focus.kind === 'talk' ? { with: this.whom(turn.current?.screen, session.focus.with) } : {},
+      ...session.focus.kind === 'talk' ? { with: this.whom(turn.current?.screen, session.focus.with),
+        ...TerminalTalk.away(offered) ? { back: 'back' } : {} }
+        : WayOut.of(turn.current?.question) ? { back: 'back' } : {},
       ...focus ? { focus } : {} });
     const picked = await input.pick({ ...menu, attend: attention.attend.bind(attention) });
     if (!picked) { return null; }
@@ -354,10 +348,10 @@ export class Terminal {
   }
   // A choice typed: by its number among those led with, by its id, or by its words as printed.
   private static chosen(offered: Offered, answer: string): Listed | undefined {
-    const numbered = Number(answer) - 1;
-    return numbered >= 0 && numbered < offered.first.length ? offered.first[numbered]
-      : [...offered.all, ...offered.first].find(c => c.id === answer || Terminal.same(c.name, answer)
-        || (!!c.intent && Terminal.same(c.intent, answer)));
+    const numbered = Number(answer) - 1, away = TerminalTalk.away(offered);
+    return numbered >= 0 && numbered < offered.first.length ? offered.first[numbered] : answer === 'back' && away ? away
+      : [...offered.all, ...offered.first, ...away ? [away] : []].find(c => c.id === answer
+        || Terminal.same(c.name, answer) || (!!c.intent && Terminal.same(c.intent, answer)));
   }
   // What is not an act in the story: looking again, the map, the sheet, the aims, the whole list, a save.
   private static async aside(session: PlaySession, answer: string, all: Listed[],
@@ -438,17 +432,18 @@ export class Terminal {
       // fights it (see Foregone; BP-01).
       // Pressed on to its end (TerminalFight's end) is the same, from the turn it was asked for (HP-05).
       // Either stops where the engine's one rule says (PressOn), and says why.
-      let pressing = Foregone.is(turn.current?.screen, choice.id);
-      const pressed = new Pressing();
+      const foregone = new Foregone(turn.current?.screen, choice.id, () => session.campaign), pressed = new Pressing();
+      let pressing = false;
       // What came of each exchange since the company's last turn, told before it chooses again, as the page's fight
       // tells it (CombatTelling): only the hurts had shown between turns, the blows told after the fight.
       const told = new Map<Battle, number>(), rounds = new Map<Battle, number>();
       // What was perceived before it and after it, and what came of it, are the command's own telling (OR-9503).
       const done = turn.commanded = await session.command({ key: choice.id }, async battle => {
-        const press = pressed.next(battle, pressing ||= Foregone.met(battle), BandNames.of(session.campaign));
+        const press = pressed.next(battle, pressing = foregone.through(battle, pressing),
+          Fought.called(session.campaign));
         if (press.command) { return press.command; }
         if (press.halted) { console.log(`${FightStopped.why(pressed, battle)} Choose again.`); pressing = false; }
-        const called = BandNames.of(session.campaign);
+        const called = Fought.called(session.campaign);
         TerminalFight.told(battle, { told, rounds, called });
         const command = await Terminal.command(battle.state, battle.legalCommands(), input, () => {
           pressing = true;

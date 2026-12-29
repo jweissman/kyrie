@@ -124,7 +124,7 @@ describe('hit points moved outside a fight', () => {
     expect(event.consequences).toEqual([{ kind: 'health', who: me, name: 'Sibyl', amount: 3, left: 4,
       most: 10, handled: 'told' }]);
     const lines = ToldConsequences.lines(c, event);
-    expect(lines.map(l => l.text)).toEqual(['You recover 3 hit points (4 of 10).']);
+    expect(lines.map(l => l.text)).toEqual(['You recover 3 hit points (badly hurt now).']);
     expect(BodyContract.health(event, lines, [me])).toEqual([]);
     expect(BodyContract.health(event, [], [me])).toEqual([`${me}'s hit points 1 to 4, told by no line with its amount`]);
     expect(BodyContract.health({ ...event, consequences: [] }, [], [me]))

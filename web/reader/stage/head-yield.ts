@@ -5,13 +5,15 @@ import { HeadWatch } from './head-watch';
 // The place's head gives way, never the rows nor the newest telling (OR-8718, the lead's call of 19 December). Where
 // the panel stands under the head (a phone, an upright tablet), the panel is never less tall than what it must hold
 // (--need: the newest paragraph whole, OR-243, and the rows under it with their reserved line); where the head as it
-// is would stand in that room, it is set smaller (compact: its words smaller, its lines closer), then to its name,
-// where, when and how deep, and the purse (least), then lifted into the band over the safe zone (lifted: it is read,
-// never touched), each as wide as what stands beside it leaves (the rail, the game's mark); and last, should even that
-// not do, cut at its foot rather than drawn under the telling. At 390 by 844 Wenna's eight lines and the four rows had
-// needed 608 px beside a head of 233, and Strike a match stood past the window's foot, reached by the keys alone. The
-// painting stays whole behind; what the head leaves out is the Book's and the telling's. Beside the panel (a wide
-// screen) the head has its own room and is never set smaller.
+// is would stand in that room, it is set smaller and lifted into the band over the safe zone (lifted: it is read, never
+// touched), its name, where, when and how deep, the purse and the aim; then without the aim (least), each as wide as
+// what stands beside it leaves (the rail, the game's mark); and last, should even that not do, cut at its foot rather
+// than drawn under the telling. And once lifted on a screen it stays so there: it had been given back its full size on
+// every page with little told, and stood at three heights and in two hands over a new life's first fifteen pages at
+// 390, whoever is here moved with it at each (29 December, OR-12476). At 390 by 844 Wenna's eight lines and the four
+// rows had needed 608 px beside a head of 233, and Strike a match stood past the window's foot, reached by the keys
+// alone. The painting stays whole behind; what the head leaves out is the Book's and the telling's. Beside the panel
+// (a wide screen) the head has its own room and is never set smaller.
 // All that is told has the room too, as far as three tenths of the screen (--told-high, rest.css; OR-10892, the
 // phone run of 28 December: Morrow's surrender, eleven lines, in a box of a line and a half under a head of 140 px),
 // and gives it back before the head is cut, and wherever it would come up under the rail over it.
@@ -19,7 +21,9 @@ import { HeadWatch } from './head-watch';
 // had the whole page styled again before the next could be read, twelve times a fit and a fit twice an act, a quarter
 // of an act's settling at 390 (OR-12923). Those parts keep them to themselves (rest.css, @property).
 export class HeadYield {
-  static readonly steps = ['compact', 'least', 'lifted'] as const;
+  static readonly steps = ['lifted', 'least'] as const;
+  // The screen it was last lifted on, by its size.
+  private static lifted = '';
   // Between the head's foot and the telling's top, and between the head and what stands beside it.
   static readonly clear = 8;
   // What may stand beside the head: the rail's marks, its lenses taken up, and the game's mark in its corner.
@@ -42,7 +46,9 @@ export class HeadYield {
     if (told && told.scrollTop !== at) { told.scrollTop = at; }
     return HeadYield.stands(el, bar);
   }
-  private static bar(el: HTMLElement): string { return el.style.getPropertyValue('--bar-h'); }
+  private static bar(el: HTMLElement): string {
+    return HeadYield.by(el)[0]?.style.getPropertyValue('--bar-now') ?? '';
+  }
   // What a fit reads of the page, as it stands: the bar's height a fit begins from, and each part's box. A fit that
   // would begin where the last one ended, over the same boxes, would only end there again.
   private static stands(el: HTMLElement, bar = HeadYield.bar(el)): string {
@@ -80,7 +86,10 @@ export class HeadYield {
     else { el.style.removeProperty('--rail-foot'); }
     // With the lenses taken up under the rail, the head under them is set smaller at once, so that the lens's telling
     // and rows keep the room the strip takes (OR-9600).
-    if (!(strip?.height && rail && strip.top >= rail.bottom) && HeadYield.fits(el, card, focus)) { return; }
+    const { innerWidth, innerHeight } = window, screen = `${innerWidth} ${innerHeight}`;
+    if (HeadYield.lifted !== screen && !(strip?.height && rail && strip.top >= rail.bottom)
+      && HeadYield.fits(el, card, focus)) { return; }
+    HeadYield.lifted = screen;
     for (const step of HeadYield.steps) {
       HeadYield.set(el, card, step);
       HeadYield.widen(el, card);
@@ -92,24 +101,25 @@ export class HeadYield {
     const room = HeadYield.room(focus) - card.getBoundingClientRect().top;
     Scrolled.write(card, '--head-h', Math.max(0, Math.floor(room)));
   }
-  // Who stands by the bar: who is here, under it, and the panel. While a fit tries its steps the bar's height is told
-  // to them alone (--bar-now); at its end the page is told it (--bar-h), for whoever comes to stand there after.
+  // Who stands by the bar: who is here, under it, and the panel. The bar's height is told to them alone (--bar-now), as
+  // each step is tried and as the fit ends; whoever comes to stand there after is fitted before it is seen (HeadWatch).
+  // The page had been told it too, and all of the page was styled again for that, twice over as a new place's page was
+  // drawn (OR-13486).
   private static by(el: HTMLElement): NodeListOf<HTMLElement> {
     return el.querySelectorAll('.world-body > .focus, .surface :is(.portraits, .lens-strip)');
   }
   private static settled(el: HTMLElement) {
-    let now = '';
-    for (const part of HeadYield.by(el)) {
-      now ||= part.style.getPropertyValue('--bar-now');
-      part.style.removeProperty('--bar-now');
-    }
-    if (now) { Scrolled.write(el, '--bar-h', parseFloat(now)); }
+    const bar = el.querySelector<HTMLElement>('.world-bar');
+    if (bar) { HeadYield.told(el, bar); }
+  }
+  private static told(el: HTMLElement, bar: HTMLElement) {
+    const tall = Math.ceil(bar.getBoundingClientRect().height);
+    for (const part of HeadYield.by(el)) { Scrolled.write(part, '--bar-now', tall); }
   }
   // Whether the head's foot, or who is here under it, stands clear of the telling, the head's bar measured as it now
-  // is (as Scrolled.useTall writes it once the frame is drawn).
+  // is.
   private static fits(el: HTMLElement, card: HTMLElement, focus: HTMLElement): boolean {
-    const bar = Math.ceil(card.parentElement!.getBoundingClientRect().height);
-    for (const part of HeadYield.by(el)) { Scrolled.write(part, '--bar-now', bar); }
+    HeadYield.told(el, card.parentElement!);
     return HeadYield.foot(el, card) <= HeadYield.room(focus);
   }
   private static foot(el: HTMLElement, card: HTMLElement): number {

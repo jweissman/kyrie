@@ -53,7 +53,7 @@ ANNET. They say the Tovash did it. I want the name. And I want the pensions, whi
 > [id coyle_named] [once] [if you know breach_cut] Tell Annet Sorrel who cut the Breach
 *She hears it out without sitting down.*
 ANNET (she says). Bren of Ennick. Who holds the dying.
-*Behind her a clerk puts his pen down very quietly.*
+*Behind her a clerk puts his pen down quietly.*
 ANNET (she says). I will go to Ennick myself, (beat) and look at his door.
 (Assert accused(coyle, bren).)
 ---
@@ -78,7 +78,7 @@ RUAN. The Office has closed the Hour to us. My people go down anyway, and are no
 > [id ruan_tone] [once only] [if you know tone_below] Tell Ruan Haldane about the tone below
 *Ruan sits down.*
 RUAN. Once an hour. And they did not tell me.
-*After a while he laughs, very quietly.*
+*After a while he laughs, quietly.*
 RUAN. Then it has answered. Teodar was right.
 *He gives you a tablet from his sleeve: the Waiting's copy of the transcript.*
 SIX (CONT'D). Take it to whoever can read it.

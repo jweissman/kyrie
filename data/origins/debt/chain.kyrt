@@ -2,6 +2,8 @@
 // src/world/debt-shapes.ts draws the shape (salvage, carry or recover) and src/world/origins.ts the old places the inn
 // tells of; the names in braces are the origin template's own, filled with it.
 // The salvage's first word: ask at the inn what is out in the country round.
+:: nearest "By market day you owe {creditor} {owed(loan)} coin. The nearest of the old places {keeper} told of is {near}: what is in such places could pay it."
+:: next "By market day you owe {creditor} {owed(loan)} coin, and {near} has not paid it. The next {keeper} told of is {further}: what is in such places could pay it."
 --- work
   Objective owing_work when owed(loan) > 0 and not called(party) and (spoke(party) or not at(party, shop)) and quantity(party, gold) < owed(loan) and not worthSelling(party) and not knows(party, told) toward keeper "By market day you owe {creditor} {owed(loan)} coin. There is work for one with nothing to lose: ask {keeper} at {inn} about the country round.".
 // The debt's aims over the old places the innkeeper told of, each in turn: the nearest; been to and come back to the
@@ -10,16 +12,16 @@
 --- salvage near
   Place near "the old place" is site.
 --- salvage alone if alone
-  Objective owing_out when not called(party) and (spoke(party) or not at(party, shop)) and quantity(party, gold) < owed(loan) and not worthSelling(party) and knows(party, told) until owed(loan) <= 0 toward near "By market day you owe {creditor} {owed(loan)} coin. The nearest of the old places {keeper} told of is {near}: what is in such places could pay it.".
+  Objective owing_out when not called(party) and (spoke(party) or not at(party, shop)) and quantity(party, gold) < owed(loan) and not worthSelling(party) and knows(party, told) until owed(loan) <= 0 toward near {!nearest}.
 --- salvage led unless alone
-  Objective owing_out when not called(party) and (spoke(party) or not at(party, shop)) and quantity(party, gold) < owed(loan) and not worthSelling(party) and knows(party, told) and not nearSpent(party) until owed(loan) <= 0 toward near "By market day you owe {creditor} {owed(loan)} coin. The nearest of the old places {keeper} told of is {near}: what is in such places could pay it.".
+  Objective owing_out when not called(party) and (spoke(party) or not at(party, shop)) and quantity(party, gold) < owed(loan) and not worthSelling(party) and knows(party, told) and not nearSpent(party) until owed(loan) <= 0 toward near {!nearest}.
   Place further "the next old place" is site.
   Relation nearSpent(group).
   Rule near_spent when been(party, near) and at(party, shop) and owed(loan) > 0 and not nearSpent(party) { Assert nearSpent(party). }
 --- salvage twice if twice
-  Objective owing_further when not called(party) and (spoke(party) or not at(party, shop)) and quantity(party, gold) < owed(loan) and not worthSelling(party) and knows(party, told) and nearSpent(party) until owed(loan) <= 0 toward further "By market day you owe {creditor} {owed(loan)} coin, and {near} has not paid it. The next {keeper} told of is {further}: what is in such places could pay it.".
+  Objective owing_further when not called(party) and (spoke(party) or not at(party, shop)) and quantity(party, gold) < owed(loan) and not worthSelling(party) and knows(party, told) and nearSpent(party) until owed(loan) <= 0 toward further {!next}.
 --- salvage thrice if thrice
-  Objective owing_further when not called(party) and (spoke(party) or not at(party, shop)) and quantity(party, gold) < owed(loan) and not worthSelling(party) and knows(party, told) and nearSpent(party) and not furtherSpent(party) until owed(loan) <= 0 toward further "By market day you owe {creditor} {owed(loan)} coin, and {near} has not paid it. The next {keeper} told of is {further}: what is in such places could pay it.".
+  Objective owing_further when not called(party) and (spoke(party) or not at(party, shop)) and quantity(party, gold) < owed(loan) and not worthSelling(party) and knows(party, told) and nearSpent(party) and not furtherSpent(party) until owed(loan) <= 0 toward further {!next}.
   Place furthest "the last old place" is site.
   Relation furtherSpent(group).
   Rule further_spent when nearSpent(party) and been(party, further) and not within(party, further) and owed(loan) > 0 and not furtherSpent(party) { Assert furtherSpent(party). }
@@ -47,7 +49,7 @@
     Says "{creditor} weighs the purse and does not open it. 'That is the carriage, and that is the debt,' says {creditor}. 'We are square.'".
     On discuss { Spend purse_kind from actor. Set owed(loan) to 0. Retract inDebtTo(actor, creditor). Assert squared(actor). Assert knows(actor, named). Assert knows(actor, found). }
   }
-  Objective owing_carry when owed(loan) > 0 and not called(party) and spoke(party) and not carrying(party) toward creditor "You owe {creditor} {owed(loan)} coin by market day. {creditor} might take it in work: ask.".
+  Objective owing_carry when owed(loan) > 0 and not called(party) and spoke(party) until carrying(party) or owed(loan) <= 0 toward creditor "You owe {creditor} {owed(loan)} coin by market day. {creditor} might take it in work: ask.".
   Objective carry_go when holding(party, bale_kind) and owed(loan) > 0 until knows(party, purse_given) toward other by otherplace "Carry {carried} to the merchant at {othertown}, and the debt to {creditor} is paid.".
   Objective carry_return when holding(party, purse_kind) and owed(loan) > 0 until owed(loan) <= 0 toward creditor "Take the purse from {othertown} back to {creditor}, and you are square.".
 // recover: the lost thing sets where it went: what went into the river at the ford fished out downstream and sold at
@@ -80,6 +82,6 @@
     Says "{creditor} runs a hand over it and says nothing for a while. 'Short of a little,' says {creditor}. 'We are square all the same.'".
     On discuss { Spend lost_kind from actor. Set owed(loan) to 0. Retract inDebtTo(actor, creditor). Assert squared(actor). Assert knows(actor, named). Assert knows(actor, found). }
   }
-  Objective owing_lost when owed(loan) > 0 and not called(party) and spoke(party) and not knows(party, lost_seen) toward creditor "You owe {creditor} {owed(loan)} coin by market day, for {lost}. Ask {creditor} whether anything was ever found of it.".
+  Objective owing_lost when owed(loan) > 0 and not called(party) and spoke(party) until knows(party, lost_seen) or owed(loan) <= 0 toward creditor "You owe {creditor} {owed(loan)} coin by market day, for {lost}. Ask {creditor} whether anything was ever found of it.".
   Objective lost_go when knows(party, lost_seen) and not holding(party, lost_kind) and owed(loan) > 0 until knows(party, lost_back) toward other by otherplace "What you lost at the ford is for sale at {othertown}: claim it from the merchant there.".
   Objective lost_return when holding(party, lost_kind) and owed(loan) > 0 until owed(loan) <= 0 toward creditor "Take {lost} back to {creditor}, and you are square.".

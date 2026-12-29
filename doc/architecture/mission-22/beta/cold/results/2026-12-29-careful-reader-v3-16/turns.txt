@@ -1,0 +1,167 @@
+> look
+> shot
+> press Westernesse
+> shot
+> press The encyclopedia
+> look
+> shot
+> press #4
+> shot
+> key Escape
+> shot
+> press New Game
+> shot
+> press Create a character
+> shot
+> press #1
+> press The Hart
+> press More
+> hold The Lantern
+> shot
+> press Hero
+> press Aristocrat
+> press Prince
+> hold Hero
+> press Mage
+> press Thief
+> press More
+> press Ranger
+> press Monk
+> hold Ranger
+> shot
+> hold Isot
+> shot
+> press Keen
+> press Unseen
+> press More
+> press Haggler
+> press Mathematician
+> press More
+> press More
+> hold Far-seeing
+> shot
+> press More
+> press More
+> press More
+> press Set out
+> shot
+> press Go on
+> shot
+> press Go on
+> shot
+> press The party
+> shot
+> press See your aims
+> shot
+> press Follow your aim
+> press the founder's vault
+> shot
+> press Isot — Level 1
+> shot
+> press Back to the road
+> press Isot — Level 1
+> shot
+> press What Isot carries
+> press More
+> press A letter from
+> press Read
+> shot
+> key Escape
+> key Escape
+> key Escape
+> press Go on
+> shot
+> press Talk to the gatherer
+> press Something else
+> press Throw the dogs
+> press Ask where she
+> key d
+> shot
+> press To Streamvillage green
+> shot
+> press Giles Hale: to join
+> press Ways, people
+> press Back
+> press To the church of Rhiannon
+> shot
+> press Talk to Hadrian
+> press Something else
+> press Something else
+> press Something else
+> press Something else
+> press Ask for news
+> press Ask Hadrian to go on
+> press Tell Hadrian
+> press Tell Hadrian what
+> shot
+> press Ask for news
+> press Leave it there
+> press Talk to Goda
+> press Ways, people
+> press Talk to Goda
+> press Ask whether
+> look
+> shot
+> press Down to the crypt
+> shot
+> press Light a candle
+> shot
+> press Search here
+> press To the bone-house
+> shot
+> key d
+> press Attack the dead cat
+> shot
+> press Go over the wall
+> shot
+> press Things and time
+> press Search here
+> press To the founder's vault
+> shot
+> key d
+> press Search here
+> shot
+> press Collect your sister
+> press Gather up what lies here
+> press Out to the church
+> press To the gate of
+> shot
+> press Sell a silver wine-jar
+> shot
+> press Trade
+> shot
+> press Sell the 4
+> press Buy
+> press More
+> shot
+> press More
+> press More
+> press More
+> press More
+> press A lantern
+> press More
+> press A flask of lamp oil
+> press A coil of rope
+> key Escape
+> press Tell Cedric
+> press Leave it there
+> key a
+> key a
+> shot
+> press Marian Ashby
+> press To Streamvillage green
+> press Hamond Hogg
+> press To the church of Rhiannon
+> press Down to the crypt
+> press Fill a lantern
+> press To the bone-house
+> press To the founder's vault
+> press To the stair
+> shot
+> press Read the marks
+> press People and time
+> press Talk to Orabel
+> shot
+> press Ask whether she
+> press Into the old cisterns
+> shot

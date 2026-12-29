@@ -1,21 +1,20 @@
-import type { Hand } from '../process';
+import { type Hand, Processes } from '../process';
 import { EntityIndex } from 'kyr-lang';
 import { AimBesides } from './aim-besides';
-import { AimCare } from './aim-care';
 import { AimAnswer, type Aimed, type Ended, type Said } from './aim-answer';
 import { AimAside } from './aim-aside';
 import type { AimCase } from './aim-case';
 import { AimGrown } from './aim-grown';
-import { AimHurt } from './aim-hurt';
 import { AimStride } from './aim-stride';
 import { AimWaits } from './aim-waits';
-import { CompanyBed } from './company-bed';
 import { CompanyRecall } from './company-recall';
 import { CompanySenses } from './company-senses';
 import { FindsFirst } from './finds-first';
 import type { Promoted, Why } from './glance-types';
 import { Guarded } from './guarded';
 import { HeldLead } from './held-lead';
+import { HomeTown } from './home-town';
+import { Homeward } from './homeward';
 import { LedAgain } from './led-again';
 import { LensKept } from './lens-kept';
 import { Outmatched } from './outmatched';
@@ -23,7 +22,9 @@ import { Promotion, type Candidate } from './promotion';
 import type { Screen } from './screen-types';
 import { RegionIds } from '../region-ids';
 import { SiteOutsides } from './site-outsides';
+import { SiteRest } from './site-rest';
 import { SnareRound } from './snare-round';
+import { Undertakings } from './undertakings';
 import { WayPast } from './way-past';
 import { Words } from './words';
 
@@ -94,15 +95,23 @@ export class AimMeanwhile {
   // Nothing the company knows of bears on the aim at all, here or anywhere: another taken up in its place, whether set
   // aside for it or itself wanting more than the company is (OR-12237). Its lead then is only where the company stands,
   // or somebody it knows no place of (AimAside.unplaced: OR-12844).
-  static nowhere(aim: AimCase, told: Said): Said | undefined {
+  // Or it has seen all of the site it names (through): other work, and with none, once what is here is seen to, the way
+  // home, where word of it is to be had (OR-13286).
+  static nowhere(aim: AimCase, told: Said, through = this.through(aim, told)): Said | undefined {
     const { campaign, screen, lead } = aim;
     const said = told.continuance?.said;
     // Somebody not met yet is looked for before any other work, by a way here never taken (OR-13145).
     if (said === AimAside.stranger && this.untaken(aim)) { return undefined; }
-    const lost = said === AimAside.unfound || said === AimAside.stranger ? lead.source === 'here'
-      : !!said && said === AimAside.unplaced(campaign, lead.next[0]!);
+    const lost = through || (said === AimAside.unfound || said === AimAside.stranger ? lead.source === 'here'
+      : !!said && said === AimAside.unplaced(campaign, lead.next[0]!));
     const other = lost ? HeldLead.elsewhere(campaign, screen, told.acts.some(a => this.goes(a))) : undefined;
-    return other && said ? { ...told, ...this.taking(other, told, said) } : undefined;
+    if (other && said) { return { ...told, ...this.taking(other, told, said) }; }
+    return through && told.acts.every(a => !!a.exit || !!a.command?.startsWith('travel:'))
+      ? this.homeward(aim, told, 'word of it') : undefined;
+  }
+  private static through({ campaign, here }: AimCase, { continuance: { said } }: Said): boolean {
+    const def = Undertakings.followed(campaign);
+    return !!def && !!said && said === SiteRest.seen({ campaign }, here, Processes.of(campaign, def).about);
   }
   private static taking(other: Promoted, told: Aimed, said: string): Said {
     return AimAnswer.taking(other, AimBesides.of(told.acts), `${said} There is other work in hand meanwhile.`);
@@ -131,7 +140,7 @@ export class AimMeanwhile {
     const into = this.leading(aim, c => !aim.exits.get(c.exit!)?.visited
       && c.whys.some(w => LensKept.continuing.includes(w)));
     if (into) { return { ...told, acts: [...led, Promotion.ledFor(into, 'unvisited')] }; }
-    const up = screen.place.underground ? WayPast.townward(campaign, { ...aim.at, acts: led }) : [];
+    const up = screen.place.underground ? Homeward.led(campaign, { ...aim.at, acts: led }) : [];
     if (up.length) { return { ...told, acts: up }; }
     if (!led.every(a => aim.cands.find(c => c.choice === a.choice)?.taken)) { return { ...told, acts: led }; }
     const other = HeldLead.instead(campaign, screen, !led.length), said = told.continuance?.said;
@@ -148,11 +157,20 @@ export class AimMeanwhile {
   // From a room whose way on comes to such a stop, the stop said as it was there: the same hands (OR-11544: told in the
   // barrow's cross-chamber to ask one at the inn, the way out gold, s0's wizard came into the long passage, nothing
   // gold there, and went to and fro between the two).
+  // Come home to a town, other work in hand comes before the rooms unseen: they are a journey down again, and the aim
+  // waits as well by the other (S0's warrior had the way to the Lull told him at his eleventh move, and with the
+  // king's hall held against him had yet to take it at his hundred and seventieth: DR-510).
   static past(aim: AimCase, at: Ended, told: Said): Said {
-    return at.hands ? this.hands(aim, told, at) ?? this.unseen(aim, told, at.said) ?? told : told;
+    return (at.hands ? this.hands(aim, told, at) ?? this.homework(aim, told, at.said) ?? this.unseen(aim, told, at.said)
+      : at.through && this.nowhere(aim, told, true)) || told;
+  }
+  private static homework({ campaign, screen }: AimCase, told: Said, said: string): Said | undefined {
+    const home = screen.path.some(p => p.kind === 'settlement') && !screen.path.some(p => p.kind === 'site');
+    const other = home ? HeldLead.instead(campaign, screen) : undefined;
+    return other && { ...told, ...this.taking(other, told, said) };
   }
   // Someone here, or the way to someone known of; asked: whom to ask is said already.
-  private static hands(aim: AimCase, told: Aimed, { said, hands }: Ended): Said | undefined {
+  static hands(aim: AimCase, told: Aimed, { said, hands }: Ended): Said | undefined {
     const hand = this.hand(aim);
     if (hand) { return AimGrown.led(told.acts, hand.step, `${said} ${hand.name} might come along.`); }
     const known = this.known(aim), over = known && hands !== 'asked' ? `${said} ${known.said}` : said;
@@ -170,15 +188,11 @@ export class AimMeanwhile {
   private static unseen(aim: AimCase, told: Aimed, stands: string): Said | undefined {
     const { step, at } = this.nearer(aim) ?? this.snared(aim) ?? {};
     if (!step || !at) { return undefined; }
-    // Badly hurt, a rest or the way to a bed instead, as before any way into what is not yet seen (AimHurt).
-    const rest = AimHurt.rested(aim.campaign.playerActor, aim.screen,
-      { acts: told.acts, cands: aim.cands, world: aim.stand, chosen: true }, () => aim.tended);
-    if (rest) { return rest; }
     const { byId } = EntityIndex.of(aim.campaign.module.entities), site = SiteOutsides.siteOf(byId, at)!;
     // Said of a site with nothing more of it open, it stands alone: the two together were each the other's denial.
     const more = `There is more of ${byId.get(site)!.name} to be seen first.`;
     const said = stands === aim.stand.spent ? more : `${stands} ${more}`;
-    const led = AimGrown.led(told.acts, step, said);
+    const led = AimGrown.led(AimStride.besides(aim.screen, step, told.acts), step, said);
     return !AimAnswer.risky(step) ? led : { acts: AimAnswer.ungilded(led.acts),
       continuance: { kind: 'led', witness: step.choice, need: true, said } };
   }
@@ -228,10 +242,10 @@ export class AimMeanwhile {
   }
   // The way there gold; or said, and not led, where it is straight back out by the way the gold has just brought the
   // company in (gold-rounds, s7's commoner: into the barrow's forecourt, and back out to the one waiting at the stair).
-  static sent({ campaign, here }: AimCase, told: Aimed, step: Candidate, said: string): Said {
+  static sent({ campaign, screen, here }: AimCase, told: Aimed, step: Candidate, said: string): Said {
     return LedAgain.of(campaign).back(campaign, here, step.command)
       ? { acts: told.acts, continuance: { kind: 'frontier', said, ...told.continuance?.need ? { need: true } : {} } }
-      : AimGrown.led(told.acts, step, said);
+      : AimGrown.led(AimStride.besides(screen, step, told.acts), step, said);
   }
   // Out of the town, the way home, for more hands, or for paid work (HandsSought).
   static homeward(aim: AimCase, told: Said, what: string): Said | undefined {
@@ -276,7 +290,7 @@ export class AimMeanwhile {
     if (!help || help.at === screen.place.id) { return undefined; }
     const open = aim.open.filter(c => !c.barred && !c.marks.some(m => !!m.ask));
     return open.find(c => c.choice === `travel:${help.at}` || aim.to(c) === help.at)
-      ?? (WayPast.townly(campaign)(help.at) ? this.home(aim)?.step : undefined)
+      ?? (HomeTown.rooms(campaign)(help.at) ? this.home(aim)?.step : undefined)
       ?? this.toward(aim, open, help.by);
   }
   // Where the way there is one the page asks about, and it is dark: the night waited out here first. The cold come down
@@ -315,11 +329,9 @@ export class AimMeanwhile {
   }
   private static why(c: Candidate): Why | undefined { return c.whys.find(w => this.on.has(w)); }
   private static home({ campaign, screen, open }: AimCase): { step: Candidate; name: string } | undefined {
-    if (WayPast.townly(campaign)(screen.place.id)) { return undefined; }
-    const { byId } = EntityIndex.of(campaign.module.entities), town = CompanyBed.home(campaign, byId);
-    const { grave } = AimAnswer, inTown = WayPast.townly(campaign);
+    const inTown = HomeTown.rooms(campaign), town = inTown(screen.place.id) ? undefined : HomeTown.of(campaign);
     // Its first step; else, every step of it past a band or a snare already come by, the journey as the page offers it.
-    const step = town ? AimCare.bed(campaign, screen, open, { grave, cures: false }).bed
+    const step = town ? Homeward.way(campaign, screen, open, 'town').bed
       ?? open.find(c => c.kind === 'travel' && !c.barred && !c.marks.some(m => !!m.ask)
         && inTown(c.choice.replace(/^travel:/, ''))) : undefined;
     return step && { step, name: CompanySenses.label(campaign, town!) };

@@ -15,7 +15,7 @@ import { Wounded } from './wounded';
 // one whose page has nothing to do but wait, where it is not a cage, leads with nothing.
 // Folded, since none of them can shut a way: the gate-bolt, which joins the yard to the bank and is read by nothing
 // else (they are joined already, by the stones, the loft and the hoist); the silver dug up, which only opens one more
-// way out (paid to Morrow: test/small/mill-endings); and the wounds of a fight, mended after it as the pit's straw
+// way out (paid to Morrow: test/mill-endings); and the wounds of a fight, mended after it as the pit's straw
 // mends them, for a ration and six hours (test/opening-players, OR-8805). And a room walked into from a state that
 // differs from one already met by the room alone is not walked into again.
 export interface MillState { key: string; path: string[]; acts: number }
@@ -28,12 +28,13 @@ export class MillWalk {
   private readonly checked = new Set<string>();
   private readonly fought = new Set<string>();
   private static readonly own = 'oubliette__';
-  // What changes nothing a state is told by: the waits but the hour's, talk that only tells, gear shifted from hand to
-  // hand, a word with someone who may let the company by (the fight had else is walked), and a blow at a friend.
+  // What changes nothing a state is told by: the waits but the hour's, talk that only tells or warms, the gate-bolt
+  // (folded, above), gear shifted from hand to hand, a word with someone who may let the company by (the fight had else
+  // is walked), and a blow at a friend.
   private static readonly idle = new RegExp(`^(${['wait\\(', 'wait_for_dark', 'wait_watch', 'search\\(', 'rest_',
     'talk_to', 'take_leave', 'hold_here', '(un)?equip_item', 'light_item', 'douse_item', 'transfer_item', 'put_item', 'bind_wounds',
-    'talk_round', 'face_down', 'pass_off', 'look_down', 'take_(from|pile)', `take_item\\(party,${MillWalk.own}held`,
-    `attack\\(party,${MillWalk.own}(wenna|miller)`, `${MillWalk.own}(feel_through|why_|aled_|kell_|clear_the_weed|look_in|read_the_tallies)`,
+    'jest', 'praise', 'hearten', 'talk_round', 'face_down', 'pass_off', 'look_down', 'take_(from|pile)', `take_item\\(party,${MillWalk.own}held`,
+    `attack\\(party,${MillWalk.own}(wenna|miller)`, `${MillWalk.own}(draw_the_gate_bolt|feel_through|why_|aled_|kell_|clear_the_weed|look_in|read_the_tallies)`,
     `${MillWalk.own}captain_(silence|clerk|loft)\\(party,${MillWalk.own}(yard|cellar)`,
     `${MillWalk.own}wenna_(who|silver|next|caged|father|morrow)`].join('|')})`);
   private static readonly foes = ['kell', 'rats', 'captain', 'riders'];
@@ -165,7 +166,9 @@ export class MillWalk {
     if (weak === 'us') { Wounded.company(c, () => 1); }
     if (weak === 'them') { MillWalk.foes.forEach(f => Wounded.at(c, MillWalk.id(f))); }
     let event = await Played.leg(s, act);
-    for (let n = 0; n < 12 && MillWalk.hours.test(act) && MillWalk.key(c) === from.key; n++) {
+    // Passed again only while it is still offered: an hour that brings somebody up to them is waited out no further.
+    const waits = () => MillWalk.hours.test(act) && MillWalk.key(c) === from.key && c.offered().some(o => o.id === act);
+    for (let n = 0; n < 12 && waits(); n++) {
       event = await Played.leg(s, act);
     }
     if (asked) { this.checked.add(does); }

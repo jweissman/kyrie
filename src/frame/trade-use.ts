@@ -6,7 +6,7 @@ import { ChoiceWords } from '../presentation/choice-words';
 import { Deals } from '../presentation/deals';
 import { Knowing } from '../presentation/knowing';
 import { TalkFocus } from '../presentation/talk-focus';
-import type { Ware } from './wares';
+import { type Ware, Wares } from './wares';
 import type { Screen } from '../presentation/screen-types';
 
 // Whether trading with someone is worth leading with (the owner's play, 30 November: "Trade is promoted when nothing
@@ -38,7 +38,7 @@ export class TradeUse {
     const had = { kinds, lights, rations };
     const wanted = this.needs.flatMap(need => {
       const ware = wares.filter(w => this.lacks(need, w.kind, had) && !!this.leaf(w.buy))
-        .sort((a, b) => a.price - b.price)[0];
+        .sort((a, b) => Number(b.lot ?? 0) - Number(a.lot ?? 0) || a.price - b.price)[0];
       return ware ? [this.bought(ware, this.leaf(ware.buy)!)] : [];
     });
     return { useful, wanted };
@@ -49,22 +49,35 @@ export class TradeUse {
   // night", the player found the pallet on the talk's third page, inside Trade. And hungry, the rations it can buy of
   // them (wanted), or, where they sell none, the bed whose host feeds it (DailyNeeds, OR-11311),
   // had for an evening's work where there is no coin for it.
+  // led: what the page leads them for now, and what the company turned to them for (Conversation.led).
   static care(screen: Pick<Screen, 'party' | 'expedition'>, services: readonly Choice[],
-    { led, wanted }: { led?: string | undefined; wanted: readonly Choice[] }): Choice[] {
+    { led = [], wanted }: { led?: readonly (string | undefined)[]; wanted: readonly Choice[] }): Choice[] {
     const open = services.filter(c => !!c.command && !c.disabled), { daylight, weary, hungry } = screen.expedition;
-    const food = hungry ? wanted.find(c => c.binds?.goods === 'rations') : undefined;
+    const food = hungry ? wanted.find(c => c.does === 'buy_lot' || c.binds?.goods === Wares.food) : undefined;
     const hurt = screen.party.some(m => m.hp < m.maxHp / 2 && !Conditions.dead(m.conditions));
     const bed = daylight === 'night' || weary || (hungry && !food);
     return [...new Set([hurt ? open.find(c => c.does === 'take_healing') : undefined,
       bed ? open.find(c => TalkFocus.lodging.has(c.does ?? '')) ?? open.find(c => c.does === 'work_keep') : undefined,
-      food, led && led !== food?.command ? open.find(c => c.command === led) : undefined])]
+      food, ...led.map(l => l && l !== food?.command ? open.find(c => c.command === l && !this.sale(c)) : undefined)])]
       .filter((c): c is Choice => !!c);
+  }
+  // A sale led to is Trade's own row, whose colour it bears: beside Trade it had stood in the talk twice.
+  private static sale(c: Choice): boolean { return Deals.schemas.includes(c.does ?? ''); }
+  // Their care, and that of it the talk was opened for (sought): what the row they were turned to by named, till it is
+  // had. The bed a level earned had led to was led for no more once they were spoken to, and stood on none of the
+  // talk's six pages (OR-13384).
+  static called(screen: Pick<Screen, 'party' | 'expedition'>, services: readonly Choice[], { led, named, asked, wanted }:
+    { led?: string | undefined; named?: string | undefined; asked: readonly string[]; wanted: readonly Choice[] }):
+    { care: Choice[]; sought: Choice[] } {
+    const came = services.find(c => c.command === named && !asked.includes(c.id));
+    const care = this.care(screen, services, { led: [led, came?.command], wanted });
+    return { care, sought: came ? care : [] };
   }
   // Whether a ware of this kind is one the company is without and needs.
   private static lacks(need: (typeof TradeUse.needs)[number], kind: string,
     had: { kinds: Set<string>; lights: Set<string>; rations: number }): boolean {
     if (need === 'light') { return had.lights.has(kind) && ![...had.kinds].some(h => had.lights.has(h)); }
-    return kind === 'rations' && had.rations < 1 && !had.kinds.has('rations');
+    return kind === Wares.food && had.rations < 1 && !had.kinds.has(Wares.food);
   }
   // Said as the act it is, out of the counter's list, where each ware's row is its name alone ("A ration").
   static bought({ list }: Pick<Ware, 'list'>, c: Choice): Choice {

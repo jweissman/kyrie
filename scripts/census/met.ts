@@ -1,3 +1,4 @@
+import { EntityIndex, Spatial } from 'kyr-lang';
 import type { CampaignView } from '../../src/campaign-view';
 import { ItemCatalog } from '../../src/item-catalog';
 import { Canon } from '../../src/canon/canon';
@@ -14,7 +15,7 @@ import { PageLacks } from './page-lacks';
 //   fights    each fight, by the move it began at and who was fought (OR-11676: how soon a life comes to its first);
 //   beside    kinds that stood where the company stood, fought or not (an animal seen, a beast that warned);
 //   things    carried, or named by an act the page draws; deeds    the kinds of act done;
-//   places    stood in, and the sites of the country they are of; back    moves onto ground already stood on;
+//   places    stood in, and the towns and sites they are of (site); back    moves onto ground already stood on;
 //   walked    moves that ended in another place, a journey one however many its legs (deeds.go counts each leg);
 //   crossed   those moves by the reason the page led with (Why; gold where it was the aim's step);
 //   came      those moves by what the company had that it had not when it was last there (Crossings, OR-11283): empty
@@ -48,6 +49,7 @@ export class Met {
   static async life(seed: string, calling: string, moves: number): Promise<Life> {
     const { s } = await FirstHour.made(calling, undefined, seed), c = s.campaign, h = new HonestPlayer(s);
     const foes = new Set<string>(), things = new Set<string>(), places = new Set<string>(), field = new Set<string>();
+    const sites = new Set<string>();
     const cast = new Set<string>(), fieldCast = new Set<string>(), deeds: Record<string, number> = {};
     const carried = new Set<string>(), equipped = new Set<string>(), usedInCombat = new Set<string>();
     const asked = new Map<string, Set<string>>(), beside = new Set<string>(), trail: string[] = [];
@@ -55,7 +57,7 @@ export class Met {
     const unled: Record<string, number> = {}, fights: string[] = [], walk = new Crossings(s), lacks: string[] = [];
     let stopped: string | undefined, n = 0, aimless = 0, walked = 0;
     for (; n < moves && c.running; n++) {
-      const here = c.world.one('at', 'party') ?? ''; places.add(here);
+      const here = c.world.one('at', 'party') ?? ''; places.add(here); Met.site(c, here).forEach(id => sites.add(id));
       const { glance: g, screen } = h.glanced, lead = g.acts[0];
       const led = lead ? `${lead.why}${lead.continues ? ' gold' : ''}` : 'none';
       const aim = screen.aims?.find(a => a.followed)?.id;
@@ -94,9 +96,16 @@ export class Met {
       foes: [...foes], fights, beside: [...beside], things: [...things],
       carried: [...carried], equipped: [...equipped], usedInCombat: [...usedInCombat], trail, unled, aimless,
       places: places.size, back: Object.values(came).reduce((a, b) => a + b, 0), crossed, came, walked, lacks,
-      sites: [...new Set([...places].map(p => /^region__s\d+/.exec(p)?.[0] ?? p))], deeds,
+      sites: [...sites], deeds,
       known: this.known(c), field: [...field], cast: [...cast], fieldCast: [...fieldCast],
       asked: Object.fromEntries([...asked].map(([k, at]) => [k, at.size])) };
+  }
+  // The town or the site a place is of, by the map; none in open country. By the first word of a place's id a town was
+  // one with the crypt under its church and the deep below that, and each room of a story's own was a site by itself:
+  // the middle life's count went 17, 7.5, 2 in three nights (27 to 29 December), where the map has 4, 3, 3 (OR-11102).
+  static site(c: Pick<CampaignView, 'module'>, at: string): string[] {
+    const of = Spatial.ancestry(EntityIndex.of(c.module.entities).byId, at);
+    return of.filter(e => e.space!.kind === 'site' || e.space!.kind === 'settlement').slice(0, 1).map(e => e.id);
   }
   // What the company carries, and what of it is worn or in hand.
   private static packed(items: readonly { kind: string; equipped?: unknown }[],

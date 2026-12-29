@@ -73,13 +73,13 @@ Five pieces for each entry (DR-022; the rules line's brief of 14 November):
   handbook` (DR-024). Never edit `data/catalog/orsino/` or the SRD extracts: they are generated.
 - The spec being written; `bun scripts/test-changed.ts --list` for the specs a change reaches.
 - `bun run check:fast` and `bun run test:small`, each read by its exit status.
-- A branch that changes rules, data, fights or lives gets a green full-lane run before it lands (`gh workflow run
-  ci.yml --ref <branch>`). The world gate, the experience gate, the canary and `met-night` are CI's.
+- The whole suite, the world gate, the experience gate, the canary and `met-night` are the nightly's, on main. Nothing
+  waits on them to land (DR-521); one is asked for on a branch by `gh workflow run on-demand.yml --ref <branch> -f
+  run="quantity met"`.
 - **May rise:** `item-pipeline.*`, `spell-pipeline.*`, `creature-pipeline.*`, and the night's `met.*` counts of foes,
   things, sites and spells. Every landing writes the gains (`bun scripts/ratchets.ts update`).
 - **Must not rise,** though content pushes them up: `book-repetition.*`, `book-links.*`, `book-sources.untraced`,
-  `empty-words.*`, `corpus.read`, `quantity.words`, `sheet-census.hidden`. Write terse entries, and make room for new
-  words in `.kyr`, `.kyrt`, `.scene` and `.persona` files.
+  `empty-words.*`, `sheet-census.hidden`. Write terse entries. The count of all the words is suspended (DR-551).
 
 ## 6. Traps
 

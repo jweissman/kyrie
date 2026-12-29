@@ -1,5 +1,6 @@
 import type { Campaign } from '../../campaign/campaign';
 import { CharacterSheets } from '../../presentation/character-sheet';
+import { Hurt } from '../../presentation/hurt';
 import { PlayShares } from './play-shares';
 
 export class PlaySheets {
@@ -35,7 +36,7 @@ export class PlaySheets {
       + 'h1,h2{line-height:1.2}section{break-inside:avoid}li{margin:.2rem 0}'
       + '@media print{body{font-size:10pt;margin:0}section{break-inside:auto}}</style></head><body><main>'
       + `<h1>${PlayShares.escape(c.name)}</h1><p>${PlayShares.escape(c.ancestry)} ${PlayShares.escape(c.calling ?? '')}, level ${c.level}`
-      + ` · HP ${c.hp}/${c.maxHp} · ${c.gold} coin</p><p>${PlayShares.escape(data.note)} Snapshot at revision ${revision}; `
+      + ` · HP ${[c.maxHp, Hurt.word(c)].filter(Boolean).join(', ')} · ${c.gold} coin</p><p>${PlayShares.escape(data.note)} Snapshot at revision ${revision}; `
       + 'print or save as PDF from your browser.</p>'
       + this.list('Qualities', qualities)
       + this.list('Fighting', s.fighting.map(x => `${x.label}: ${x.value}`))

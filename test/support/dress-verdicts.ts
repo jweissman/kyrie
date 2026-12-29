@@ -26,11 +26,14 @@ export class DressVerdicts {
       ['turn', 'actor', 'actorName', 'ours', 'outcome', 'you', 'round', 'abilities', 'unavailable', 'danger', 'log'],
     'engine: a fight\'s clock is seen on each fighter and never named (DR-482), and the order followed is said on its row':
       ['time', 'company'],
+    'engine: a fight of copies says so in the words its cost is told under (FightTold.end)': ['rehearsed'],
+    'engine: a fight that plays itself says so by its rows, the hand\'s (TrialBook.watched)': ['watched'],
     'painted only: which of its two layouts to draw; the Spectrum has the one the hint was named for': ['stage', 'layout'],
   });
   static readonly combatant = new ToldFields<CombatantRow>().all({
     both: ['name', 'told', 'line', 'hp', 'maxHp', 'barrier', 'temporary', 'statuses', 'down', 'yielded', 'intent', 'harm',
       'acting', 'readiness'],
+    'engine: a hint of how large a foe is drawn, by each dress in its own room (GreatFoe, test/small/great-foe)': ['great'],
     'engine: what a spell can still be cast from is said on the hand\'s own rows': ['id', 'mana', 'maxMana', 'slots', 'maxSlots'],
     'neither: the company\'s lore tells what a foe shrugs off, where it knows (CombatScreen.known)': ['defenses'],
     'painted only: a likeness; the Spectrum draws a foe\'s as a sprite and none of the company\'s in a fight': ['face'],
@@ -44,10 +47,9 @@ export class DressVerdicts {
   });
   static readonly sheet = new ToldFields<CharacterSheet>().all({
     both: ['qualities', 'fighting', 'saves', 'skills', 'battle', 'does', 'spellcasting', 'burden', 'specialty', 'born',
-      'heart', 'perks', 'persona'],
+      'apart', 'heart', 'perks', 'persona'],
     'painted only: the hero\'s page of spells known, which are the acts here': ['known'],
     'painted only: the body plan\'s empty places; what is worn says so on its own row in both': ['worn'],
-    'neither: it is one of the perks': ['apart'],
   });
   static readonly act = new ToldFields<DoesRow>().all({
     both: ['name', 'kind', 'level', 'yet', 'dice', 'average', 'cost', 'left', 'needs', 'dc', 'text'],
@@ -88,17 +90,17 @@ export class DressVerdicts {
     'spectrum only: the turn to the lenses\' rest, which the painted page has as lenses': ['lens'],
   });
   static readonly talk = new ToldFields<TalkAsked>().all({
-    both: ['talk', 'lines', 'rows', 'buys', 'refused', 'marks', 'depths', 'list'],
-    'engine: the rows are made of them': ['trading', 'owed', 'asked', 'opened', 'answers', 'shown', 'page', 'trades', 'sales',
-      'services', 'wares', 'short', 'opens'],
+    both: ['talk', 'dismiss', 'lines', 'rows', 'buys', 'refused', 'marks', 'depths', 'list'],
+    'engine: the rows are made of them': ['trading', 'owed', 'own', 'asked', 'opened', 'answers', 'shown', 'page', 'trades', 'sales',
+      'services', 'wares', 'short', 'opens', 'onward'],
   });
   static readonly choice = new ToldFields<Choice>().all({
     both: ['label', 'children', 'note', 'disabled', 'grave', 'press', 'marks', 'spent', 'priced', 'focus', 'odds', 'harm',
       'stake', 'minutes', 'versus'],
-    'engine: whose words, colour or place another field already is': ['rank', 'drawnAs', 'id', 'tone', 'command', 'act', 'cast',
-      'risk', 'gutters', 'roused', 'alone', 'apart', 'instead', 'folds', 'news', 'opens', 'does', 'targets', 'binds', 'to',
+    'engine: whose words, colour or place another field already is': ['rank', 'drawnAs', 'id', 'tone', 'command', 'act', 'asks',
+      'cast',      'risk', 'gutters', 'roused', 'alone', 'apart', 'instead', 'folds', 'news', 'opens', 'does', 'targets', 'binds', 'to',
       'offTrail', 'moves', 'teaches', 'sways', 'local', 'answer', 'own', 'deed', 'spoken', 'again', 'lesson', 'kindles',
-      'costs', 'decides', 'final', 'spends', 'looks', 'stakeBrief', 'awaited'],
+      'costs', 'decides', 'final', 'spends', 'follows', 'looks', 'stakeBrief', 'awaited', 'toss'],
     'spectrum only: a sheet\'s row says under it what the painted page sets out beside it': ['about'],
     'painted only: an emblem beside its words': ['emblem'],
     'painted only: those a row says the same of, each struck by its own card; the Spectrum has no cards': ['alike'],
@@ -106,18 +108,18 @@ export class DressVerdicts {
   static readonly glance = new ToldFields<Glance>().all({
     both: ['came', 'sight', 'life', 'contents', 'changed', 'acts', 'back', 'spent', 'idle', 'aim', 'continuance', 'goal',
       'next', 'need', 'rail'],
-    'engine: what the rows, their marks and the telling are made of': ['arrival', 'asks', 'ways', 'onward', 'sensed', 'aimed',
-      'following', 'pointed', 'lead', 'lenses', 'enclosed', 'stood', 'still', 'leads', 'after', 'offer', 'why', 'recourses', 'grounds',
-      'legs', 'unjustified'],
+    'engine: what the rows, their marks and the telling are made of': ['arrival', 'asks', 'ways', 'onward', 'begun', 'sensed',
+      'aimed', 'following', 'pointed', 'lead', 'lenses', 'enclosed', 'stood', 'still', 'leads', 'after', 'offer', 'why', 'recourses', 'turn',
+      'grounds', 'legs', 'unjustified'],
     'painted only: a likeness of who is here; the Spectrum says who (the setting\'s roll)': ['likenesses'],
     'painted only: the compass is the places lens; the Spectrum lists the ways as rows': ['compass'],
   });
   static readonly screen = new ToldFields<Screen>().all({
-    both: ['clock', 'place', 'path', 'date', 'weather', 'party', 'purse', 'bonds', 'aims', 'ended', 'expedition', 'engaged', 'warned',
+    both: ['clock', 'place', 'path', 'date', 'weather', 'party', 'purse', 'bonds', 'aims', 'askedAfter', 'ended', 'expedition', 'engaged', 'warned',
       'dark', 'destinations', 'roads', 'mapped', 'chart', 'region', 'hex', 'trade'],
     'engine: what the rows, the notes and the telling are made of': ['title', 'elapsed', 'running', 'prose', 'observed',
       'exits', 'people', 'things', 'items', 'camp', 'knowledge', 'done', 'surfaces', 'deadlines', 'capabilities', 'fresh',
-      'map', 'objectives', 'leads', 'paying', 'weighty', 'sought', 'aimed', 'unplaced', 'overland', 'around', 'quarters'],
+      'map', 'objectives', 'leads', 'paying', 'weighty', 'sought', 'leading', 'aimed', 'unplaced', 'overland', 'around', 'quarters'],
     'neither: laid for a client that draws it, and none does now': ['formations', 'services', 'plan'],
     'painted only: the deeds the company goals list on the first page of a life; the notes hold them in both': ['deeds'],
   });

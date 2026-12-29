@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { LastNight, type Night } from '../../scripts/health/last-night';
 import { MissionExit } from '../../scripts/health/exit';
+import { Reds } from '../../scripts/health/reds';
 
 // The exit's evidence is what main's last runs say (OR-12192): it had called a walk proved where its spec's file was
 // there, passed or not, and an ordinary act in time by a reading three days old where main's last nightly had it over.
@@ -38,5 +39,41 @@ describe('what main\'s last runs say', () => {
     expect(MissionExit.proof('test/small/last-night.test.ts')).toMatchObject({ met: false,
       said: expect.stringContaining('no run of main\'s read') });
     expect(MissionExit.proof('test/no-such.test.ts')).toEqual({ met: false, said: 'no spec' });
+  });
+});
+
+// The two shapes of a spec's failure as bun prints it, a gate's row not held, and a job that lost its runner.
+const broke = (test: string, ms: number) => ['error: expect(received).toEqual(expected)', '', '  {',
+  `-   "waits": [],`, `+   "waits": [ "green: ${ms} rows for time" ],`, '  }', '', '- Expected  - 1', '+ Received  + 1', '',
+  '      at <anonymous> (/home/runner/kyrie/test/x.test.ts:16:8)', '', `(fail) ${test} [${ms}.50ms]`];
+const part = clock(['##[group]test/village.test.ts:', '(pass) the village > has a green [3.00ms]',
+  ...broke('the village > waits', 7), ...broke('the village > waits again', 8), '##[endgroup]',
+  '##[group]test/small/green.test.ts:', ...broke('the green > waits', 3), '##[endgroup]',
+  '3 tests failed:', '(fail) the village > waits [7.50ms]', '##[error]Process completed with exit code 1.']);
+const thrown = clock(['##[group]test/page.test.ts:', 'error: No choice ^A torch', '      at pick (/home/x.ts:1:1)',
+  '(fail) the page > opens [9.00ms]']);
+const worlds = clock(['| Measure | Kind | Now | Held | Holds | Note |', '|---|---|---|---|---|---|',
+  '| Best take | band | 155 | … to 100 | **no** | best take 465 |', '| Towns | band | 4 | 2 to 6 | yes | |',
+  'error: script "quantity" exited with code 1', '##[error]Process completed with exit code 1.']);
+
+describe('what a red night says of itself (OR-13332)', () => {
+  it('is each red job\'s first failure, what it said, whether it is new, and the cheapest spec that shows it', () => {
+    const jobs = [['suite 1/16', part], ['the page', thrown], ['the world gate', worlds],
+      ['the loop', clock(['- homecoming: 7.5, kept 6.5', '##[error]Process completed with exit code 1.'])],
+      ['suite 3/16', clock(['(pass) a > b [1.00ms]', '##[error]The runner has received a shutdown signal.'])], ['lost', '']]
+      .map(([name, log]) => ({ name: name!, reds: Reds.of(log!) }));
+    expect(jobs[0]!.reds.map(r => [r.file, r.what])).toEqual([['test/village.test.ts', 'the village > waits'],
+      ['test/village.test.ts', 'the village > waits again'], ['test/small/green.test.ts', 'the green > waits']]);
+    expect(Reds.told(jobs, new Set(['the page > opens']), { 'test/village.test.ts': 28_000,
+      'test/small/green.test.ts': 900, 'test/page.test.ts': 60_000 })).toEqual([
+      '- **suite 1/16**: test/village.test.ts, the village > waits: - "waits": [] + "waits": [ "green: 7 rows for time" ]. '
+        + 'New tonight. The cheapest spec that shows it: test/small/green.test.ts (0.9 s). And 2 more: the village > waits '
+        + 'again; the green > waits.',
+      '- **the page**: test/page.test.ts, the page > opens: No choice ^A torch. It failed the night before too. No cheap '
+        + 'spec shows it.',
+      '- **the world gate**: Best take: 155 against at most 100; best take 465. New tonight.',
+      '- **the loop**: homecoming: 7.5 against 6.5. New tonight.',
+      '- **suite 3/16**: the job itself: The runner has received a shutdown signal. New tonight.',
+      '- **lost**: the job itself: no log was kept: its runner was lost. New tonight.']);
   });
 });

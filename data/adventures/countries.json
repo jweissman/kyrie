@@ -1,5 +1,5 @@
 {
- "about": "Authored countries a generated world may hold, each where its requirements fit: beyond a march on the side named, of a country of one of the terrains named. The first march a company reaches where one fits leads into it instead of a country drawn from the seed; each is placed once in a world (src/world/frontier.ts). Of the countries among one kind (the independent adventures), the first region's marches lead into only the one its seed chooses; the rest lie further out, each beyond a country drawn from the seed (Countries.plan), so that a world holds them all. Each says what the folk of the first region say of it (rumour, with {keeper} whoever keeps travellers in the town it is asked in), what it is asked about (topic), what the company knows of it once told (heard), what is said of it a country further off (far: \"where ...\"), what is seen of it from somewhere high in the country next to it, over the march (skyline: the builder's, from what its folk say of it, for its authors to rewrite), and, for one whose news is posted, the notice every town of the first region has nailed up (notice); and, for one that says when it is seen through, how the talk goes there after and what whoever keeps travellers says to the company come back from it (after).",
+ "about": "Authored countries a generated world may hold, each where its requirements fit: beyond a march on the side named, of a country of one of the terrains named. The first march a company reaches where one fits leads into it instead of a country drawn from the seed; each is placed once in a world (src/world/frontier.ts). Of the countries among one kind (the independent adventures), the first region's marches lead into only the one its seed chooses; the rest lie further out, each beyond a country drawn from the seed (Countries.plan), so that a world holds them all. Each says what the folk of the first region say of it (rumour, with {keeper} whoever keeps travellers in the town it is asked in), what it is asked about (topic), what the company knows of it once told (heard), what is said of it a country further off (far: \"where ...\"), what is seen of it from somewhere high in the country next to it, over the march (skyline: the builder's, from what its folk say of it, for its authors to rewrite), and, for one whose news is posted, the notice every town of the first region has nailed up (notice); and, for one that says when it is seen through, how the talk goes there after and what whoever keeps travellers says to the company come back from it (after). By which way it went (after.by), each way names the endings that are it (endings), any other ending falling to the one word said of them all; the placement marks what is said as old by them (src/world/country-word.ts), and the adventure writes nothing of it, but where its word goes by more than its endings: it then imports `word` and `word_<way>`, marks them itself, and its ways name no endings.",
  "countries": [
   {
    "id": "longman",
@@ -66,7 +66,7 @@
    "far": "people pay to sleep in a salt town under the fells, and some of them do not come home",
    "after": {
     "talk": "The talk of Saltgrave in the east has changed in the telling: the salt did not come for a week and then it did, and nobody who drinks it will say what is different.",
-    "told": "{keeper} listens to all of it, the salt town and the sleeping houses and the giants in their hall, with one hand flat on the bar. 'There was a week the salt did not come up the road,' {keeper} says, 'and then there was salt again. I did not ask what had been done to it.' {keeper} pours a drink and slides it across, and does not pour one for the company's account. 'I'll thank you not to tell me while I'm serving.'"
+    "told": "{keeper} listens to all of it, the salt town and the sleeping houses and the giants in their hall, with one hand flat on {bar}. 'There was a week the salt did not come up the road,' {keeper} says, 'and then there was salt again. I did not ask what had been done to it.' {keeper} pours a drink and slides it across, and does not pour one for the company's account. 'I'll thank you not to tell me while I'm serving.'"
    },
    "lead": {
     "seen": "A salt-carter on {heart} sleeps sitting up on his load. His mate says he paid for a bed in Saltgrave and came home worse.",
@@ -320,7 +320,7 @@
    "far": "the lord's riders hanged three carters from a bridge after a toll rising; the Ash is advancing while the Rì's succession is open, and Amos Pinch has put the dead before the tolls",
    "after": {
     "talk": "The south road's news of Wrayford has gone to one sentence, which the carters say with their eyes on the table: the captain came, and the rail is bare, and nobody will tell it twice the same.",
-    "told": "{keeper} hears you out, the bridge and the rail and the captain's verdict, and refills your cup before you have finished. 'The drovers coming through said it went quiet after,' {keeper} says at last. 'They said a town can go quiet in two ways, and would not tell me which.' {keeper} turns the cup a quarter-turn on the bar. 'Do not tell me which. I shall have to pour for both kinds.'"
+    "told": "{keeper} hears you out, the bridge and the rail and the captain's verdict, and refills your cup before you have finished. 'The drovers coming through said it went quiet after,' {keeper} says at last. 'They said a town can go quiet in two ways, and would not tell me which.' {keeper} turns the cup a quarter-turn on {bar}. 'Do not tell me which. I shall have to pour for both kinds.'"
    },
    "lead": {
     "seen": "Three empty carts stand on {heart} with nobody to drive them. Drovers have left a sprig of rowan on each seat.",
@@ -349,7 +349,7 @@
    "among": "independent",
    "after": {
     "talk": "A barge-man up from the east says Calamy has had its Kindling, and that the books were in the room for it, and will say no more than that he did not stop to see.",
-    "told": "{keeper} hears you out about the Kindling, and the Bound, and the Quick Sewn, and listens as one listens to a language one half understands. 'Books,' {keeper} says. 'That talked.' {keeper} lifts the account-book from under the bar, a plain one, and puts it down again, and then, more gently, back in the drawer. 'I've been writing in that for twenty years,' {keeper} says. 'It has never once answered.' A pause. 'I should not like to find out it has been listening.'",
+    "told": "{keeper} hears you out about the Kindling, and the Bound, and the Quick Sewn, and listens as one listens to a language one half understands. 'Books,' {keeper} says. 'That talked.' {keeper} lifts the account-book from under {bar}, a plain one, and puts it down again, and then, more gently, back in the drawer. 'I've been writing in that for twenty years,' {keeper} says. 'It has never once answered.' A pause. 'I should not like to find out it has been listening.'",
     "by": {
      "ash": {
       "told": "{keeper} hears you out about the Kindling and the almanacks and the year of ash, and gets up to put another log on, which is not necessary. 'Three thousand,' {keeper} says. 'On a fire. After they had learned to speak.' {keeper} stands with the poker in one hand. 'I burned my father's letters when he died, and I have not stopped being sorry,' {keeper} says. 'It never occurred to me to ask them first.'"
@@ -387,7 +387,7 @@
    },
    "after": {
     "talk": "A playbill of the Trial of the Wheel at Pentrice still hangs where travellers will see it, curling at the corners. The Trial is over: the word off the west road is all of what happened on the last night, and nobody tells it the same way twice.",
-    "told": "{keeper} hears you out, all of it, from the Westgate to the verdict, and laughs in the right places, and once does not laugh at all. 'We heard some of it,' {keeper} says then. 'Off the west road. Not the half of it.' {keeper} reaches up and takes down the playbill of the Trial of the Wheel, and folds it, and puts it behind the bar, not on the fire."
+    "told": "{keeper} hears you out, all of it, from the Westgate to the verdict, and laughs in the right places, and once does not laugh at all. 'We heard some of it,' {keeper} says then. 'Off the west road. Not the half of it.' {keeper} reaches up and takes down the playbill of the Trial of the Wheel, and folds it, and puts it behind {bar}, not on the fire."
    },
    "herald": {
     "scenario": "players.scenario.json",
@@ -692,7 +692,7 @@
    "name": "Sennet",
    "topic": "the Grand Tour at Sennet",
    "terrain": "marsh",
-   "rumour": "'Away in the east of the country, down on the coast, there's Sennet,' says {keeper}. 'A port, all glass-houses, with a House of Doors on the headland whose doors open on the planes, and a hill floating over the bay with the gentry living on it, and the merfolk living in the drowned streets underneath.' {keeper} leans on the bar. 'The Rector there has proclaimed a Grand Tour, the first in two hundred years. Whoever brings her the four petals of the Rose goes first through the Door of Doors, that opens on anywhere.' {keeper} lowers their voice. 'And a young lord went off the edge of the floating hill the night she proclaimed it, they say, in the fog. Word from Dun Rì is that the succession is open and the Ash is advancing. Peg Arklow says four petals cannot buy a claimant the right to the Door of Doors.'",
+   "rumour": "'Away in the east of the country, down on the coast, there's Sennet,' says {keeper}. 'A port, all glass-houses, with a House of Doors on the headland whose doors open on the planes, and a hill floating over the bay with the gentry living on it, and the merfolk living in the drowned streets underneath.' {keeper} leans on {bar}. 'The Rector there has proclaimed a Grand Tour, the first in two hundred years. Whoever brings her the four petals of the Rose goes first through the Door of Doors, that opens on anywhere.' {keeper} lowers their voice. 'And a young lord went off the edge of the floating hill the night she proclaimed it, they say, in the fog. Word from Dun Rì is that the succession is open and the Ash is advancing. Peg Arklow says four petals cannot buy a claimant the right to the Door of Doors.'",
    "heard": "Away in the east of the country, down on the coast, lies Sennet: a port with a House of Doors whose doors open on the planes, a hill floating over its bay with the gentry on it, and merfolk in the drowned streets beneath. Its Rector has proclaimed a Grand Tour for the four petals of the Rose; the prize is to be first through the Door of Doors. The Rì's succession is open as the Ash advances. Peg Arklow says four petals cannot buy a claimant the right to the Door of Doors.",
    "skyline": "far off over the sea, a hill hanging in the sky with houses on it, and a chain coming down from it",
    "far": "a hill of houses floats over a bay, and the Rector of its House of Doors has proclaimed a Grand Tour",
@@ -704,7 +704,7 @@
    },
    "after": {
     "talk": "The proclamation of the Grand Tour at Sennet still hangs where travellers will see it, curling at the corners. The word up the coast road is that the Tour is settled, one way or another, and nobody tells it the same way twice.",
-    "told": "{keeper} hears you out, all of it, from the coast road to the Door of Doors, and once, at the part about the hill, puts down the glass. 'We heard some of it,' {keeper} says then. 'Up the coast road. Not the half.' {keeper} takes the proclamation down, and folds it in four, and puts it behind the bar with the things worth keeping.",
+    "told": "{keeper} hears you out, all of it, from the coast road to the Door of Doors, and once, at the part about the hill, puts down the glass. 'We heard some of it,' {keeper} says then. 'Up the coast road. Not the half.' {keeper} takes the proclamation down, and folds it in four, and puts it behind {bar} with the things worth keeping.",
     "by": {
      "snow": {
       "talk": "It snowed on Sennet in June, the carters from the coast say, out of a clear sky, and the hill is still up there.",
@@ -797,7 +797,7 @@
    },
    "after": {
     "talk": "The Watch of Ombra's notice still hangs where travellers will see it, curling in the damp. The word down the west road is that the Drawing was held, one way or another, and that nobody tells it the same way twice.",
-    "told": "{keeper} hears you out, all of it, from the Gate of Strangers to the Urn Hall, and at the part about the name said kindly puts down the cup. 'We heard some of it,' {keeper} says then. 'Down the west road. Not the half.' {keeper} takes the Watch's notice off its nail, and smooths it flat with the side of a hand, and puts it away behind the bar with the things worth keeping."
+    "told": "{keeper} hears you out, all of it, from the Gate of Strangers to the Urn Hall, and at the part about the name said kindly puts down the cup. 'We heard some of it,' {keeper} says then. 'Down the west road. Not the half.' {keeper} takes the Watch's notice off its nail, and smooths it flat with the side of a hand, and puts it away behind {bar} with the things worth keeping."
    },
    "covers": [
     "fen",
@@ -852,7 +852,7 @@
     "told": "{keeper} takes in all of it, the Combs and the lamp and the island that nobody goes to, and does not say anything for a full minute. 'The Dorothea has been in and out of Tolleth twice since she brought the news,' {keeper} says. 'Same hour. Always an hour earlier than anyone expects.' {keeper} nods at the window. 'You will have thought it a long way to go for a lamp. I never knew anyone who went for the lamp.' {keeper} turns the cup on its saucer. 'The cutter men say the same oil burns in another lamp down the coast, on a rock you cross to when the sands let you. I never knew them for liars, only for men who are not asked.'",
     "by": {
      "dark": {
-      "told": "{keeper} hears you out about the hill and the barrow and the window with nothing in it, and does not say anything for a good while. 'Orsett has a handsome reflector, then,' {keeper} says. 'And the Reach has a lamp the less, and nobody's name on the account.' {keeper} turns the lamp on the counter down by a quarter. 'There is another down the coast, on the sands. The keepers write, those two. One word, I am told, once a year.' {keeper} looks at the window. 'That will be a short letter this Michaelmas.'"
+      "told": "{keeper} hears you out about the hill and the barrow and the window with nothing in it, and does not say anything for a good while. 'Orsett has a handsome reflector, then,' {keeper} says. 'And the Reach has a lamp the less, and nobody's name on the account.' {keeper} turns the lamp on {bar} down by a quarter. 'There is another down the coast, on the sands. The keepers write, those two. One word, I am told, once a year.' {keeper} looks at the window. 'That will be a short letter this Michaelmas.'"
      },
      "fed": {
       "told": "{keeper} hears you out about the stair and the hall of wheels and the green at the bottom, and puts down the cup. 'It has been showing on the Reach for a week,' {keeper} says. 'Low, and green, on the rim. The pilots call it a star that has lost its way and is steering by them. I had thought that a pretty way to put it.' {keeper} nods. 'Whoever keeps the lamp down on the sands will have felt it. I am told they write each other, those two. I should like to read one of the letters.'"
@@ -1021,7 +1021,7 @@
    "far": "a village at a ford is waiting, and nobody in it knows yet what to do about the soldiers on the road",
    "after": {
     "talk": "The talk this week is of Sallowfield on the Brimble, and of the Margrave's unpaid company, and of which of the two is still standing. Nobody here has been there. Everyone has a cousin who has.",
-    "told": "{keeper} hears you out about the ford and the green and the three nights, and does not interrupt, which for {keeper} is a kind of tribute. 'Sixty souls,' {keeper} says at the end, 'and a coach.' {keeper} turns the mug on the bar. 'The coach went on, I suppose. They always do.' And then, setting it down: 'Nan Ashworth sent me a letter at Michaelmas, last year, about a cheese. I've never answered it. I think I'll answer it.'",
+    "told": "{keeper} hears you out about the ford and the green and the three nights, and does not interrupt, which for {keeper} is a kind of tribute. 'Sixty souls,' {keeper} says at the end, 'and a coach.' {keeper} turns the mug on {bar}. 'The coach went on, I suppose. They always do.' And then, setting it down: 'Nan Ashworth sent me a letter at Michaelmas, last year, about a cheese. I've never answered it. I think I'll answer it.'",
     "by": {
      "burned": {
       "told": "{keeper} hears you out about the ford and the three nights and the green, and goes quiet at the word green. 'Black timbers,' {keeper} says. 'And the chapel standing.' {keeper} looks for a long time at nothing. 'Nan Ashworth had a cellar she said had never in its life been lent to an army,' {keeper} says. 'I hope that is still true. I should like it to be the last true thing.' {keeper} pours, and does not put the price on the slate."
@@ -1061,6 +1061,34 @@
    "heard": "South of here, toward the sand, lies Wickering in the Sere country: a salt town that waits every year on a cloud driven in like cattle, and this year it has not come. The Rì's succession is open as the Ash advances. Hannibal Muckle says no crown can order a cloud into the salt pans.",
    "skyline": "a white salt town under a sky with one cloud in it",
    "far": "a salt town waits on a cloud that a drover drives in like cattle, and this year it is late",
+   "after": {
+    "talk": "The salt-carters in from Wickering say it rained there for six hours, and nobody went in out of it.",
+    "told": "You tell {keeper} about the cloud. 'And she came when she was called,' {keeper} says. You say that it took three of them to call her. {keeper} goes to the door, and looks up for some time. 'We never thought to give ours names,' says {keeper}.",
+    "by": {
+     "sea": {
+      "endings": [
+       "over_the_water"
+      ],
+      "talk": "The salt-carters in from Wickering are carting water home. They say the cloud came, and went by them out to sea, and that the whole town stood on the wall to see her go.",
+      "told": "You tell {keeper} about the cloud. 'They were thirsty,' says {keeper}, 'and they had her there, and she went by.' You say yes. {keeper} pours you some water, and watches you drink it."
+     },
+     "burst": {
+      "endings": [
+       "cloudburst"
+      ],
+      "talk": "The salt-carters in from Wickering say the cloud came down all at once, and the lower street went out by boat. They have no salt on. It is back in the sea, they say.",
+      "told": "You tell {keeper} about the glass, and the cloud. 'So they got their rain,' says {keeper}. You say that they got all of it. 'It is a thing to be careful how you ask for,' says {keeper}."
+     },
+     "dry": {
+      "endings": [
+       "the_wandering",
+       "the_cup"
+      ],
+      "talk": "The salt-carters in from Wickering say it did not rain. Some of them have their beds on the cart.",
+      "told": "You tell {keeper} about the cloud. 'And where is she now?' {keeper} asks. You say that nobody could tell you. {keeper} goes and puts the lid on the water-butt."
+     }
+    }
+   },
    "lead": {
     "seen": "A drover on {heart} is buying smoke-pots and whistles. She says the Widow has not come to Wickering.",
     "ask": "merchant",
@@ -1104,6 +1132,47 @@
      "bell_road"
     ]
    },
+   "after": {
+    "talk": "The fish-carts in from Quillet have smoked eel on them to the top of the boards. There is a bell in the tower again, the carters say, and one of the horses turned round when he heard it and had to be spoken to.",
+    "told": "You tell {keeper} about the bell. 'Thirty boats out,' says {keeper}, 'and thirty in?' You say thirty. {keeper} counts it over on one hand, and seems to find that it comes out.",
+    "by": {
+     "mouth": {
+      "endings": [
+       "older_mouth_bream",
+       "older_mouth_eve",
+       "older_mouth_closed",
+       "older_mouth",
+       "two_voices"
+      ],
+      "talk": "The fish-carts in from Quillet say there are two bells there now, the new one and the broken one, and that the eels know a way out to the east that is on nobody's chart.",
+      "told": "You tell {keeper} about the two bells. 'So the old one was not done,' says {keeper}. You say that it had one more thing to say, to the eels. {keeper} thinks about that. 'They would never tell anybody,' says {keeper}."
+     },
+     "cracked": {
+      "endings": [
+       "cracked_rung"
+      ],
+      "talk": "The fish-carts in from Quillet have no eels on them. They say the new bell is cracked, and is the ugliest noise on the coast, and that every boat came home to it.",
+      "told": "You tell {keeper} about the bell. 'Cracked,' says {keeper}. You say that you never heard anything like it. 'And they have left it up?' You say that they have, and that nobody there will hear a word against it."
+     },
+     "poor": {
+      "endings": [
+       "home_poor"
+      ],
+      "talk": "The fish-carts in from Quillet are empty. They say the new bell brought every boat home, and that the eels heard it, and went by.",
+      "told": "You tell {keeper} about the bell. 'A good one?' {keeper} asks. You say that all of the boats came in to it, and none of the eels. {keeper} turns this over. 'I would sooner have it that way about,' says {keeper}."
+     },
+     "lost": {
+      "endings": [
+       "rung_out",
+       "thin_voice",
+       "cresset_night",
+       "dark_washes"
+      ],
+      "talk": "The fish-carts in from Quillet have black on the tail-boards. They tell you how many boats went out. They do not tell you how many came in.",
+      "told": "You tell {keeper} about the night the boats were out. {keeper} does not ask about the bell. {keeper} sets a candle in the window, for no boat that could see it from there."
+     }
+    }
+   },
    "lead": {
     "seen": "A bell-founder's wagon stands on {heart} with an empty mould on it. Its driver is asking at every door for old bronze.",
     "ask": "merchant",
@@ -1138,6 +1207,33 @@
    "skyline": "a bare timber bell-frame over low roofs at the edge of a brown moor",
    "far": "a town on a moor that swallows carts has cracked the bell it rings the cutters home by",
    "eponym": true,
+   "after": {
+    "talk": "The peat-carts in from Hexworth say there is a dusk bell again, and that it brought the last haul in off the moor through the fog. It has a different voice, they say, and then they say that nobody says so.",
+    "told": "You tell {keeper} about the bell. 'And they all came in off the Edge?' {keeper} asks. You say all of them, by the sound of her. 'I should like to hear that,' says {keeper}. 'Not from the Edge, I mean. From indoors.'",
+    "by": {
+     "lamps": {
+      "endings": [
+       "lamps"
+      ],
+      "talk": "The peat-carts in from Hexworth say the new bell did not carry, and that the last haul was fetched in off the moor by lamps, and a rope made out of braces. Several of the carters are holding their trousers up.",
+      "told": "You tell {keeper} about the lamps, and the handbell, and the rope. 'Out of braces,' says {keeper}. You say that everybody gave. {keeper} looks away over the moor side of things for a moment, and then, thoughtfully, down."
+     },
+     "kit": {
+      "endings": [
+       "kit_alive"
+      ],
+      "talk": "The peat-carts in from Hexworth say one of the cutters was a long time coming in off the moor. He is alive, they say, and walks with a stick, and will not be going back to it.",
+      "told": "You tell {keeper} about Kit Hasket. 'But he is alive,' says {keeper}. You say that he is, and walks with a stick. 'Then they got most of him,' says {keeper}."
+     },
+     "lost": {
+      "endings": [
+       "nothing_called"
+      ],
+      "talk": "The peat-carts in from Hexworth have a black ribbon on the lead horse. They have a new bell there, they say, and it has been rung for a funeral.",
+      "told": "You tell {keeper} about Kit Hasket. {keeper} asks how old he was, and you say. After that {keeper} talks about something else, rather fast."
+     }
+    }
+   },
    "lead": {
     "seen": "A peat-cutter's cart stands on {heart} with a broken bell-rope coiled on its load.",
     "ask": "innkeeper",
@@ -1224,6 +1320,33 @@
    "skyline": "the smoke of sixty cooking fires going straight up over a low wall",
    "far": "soldiers camped on a town will march when their captain has eaten the right supper, and nine were not",
    "eponym": true,
+   "after": {
+    "talk": "The carters in from Haddle Cross say the soldiers have gone off the glebe, by tens, and shut the gate after them. It was a pot of something grey that moved them, they say.",
+    "told": "You tell {keeper} about the supper. 'And what was wrong with the other nine?' {keeper} asks. You say that there was nothing wrong with them. {keeper} nods slowly, as anybody would who has cooked for company.",
+    "by": {
+     "near": {
+      "endings": [
+       "near_enough"
+      ],
+      "talk": "The carters in from Haddle Cross say the soldiers marched on the eighth day, with the granary empty behind them. The captain said that the supper was good. She said it over her shoulder, they say.",
+      "told": "You tell {keeper} about the supper. 'Good,' says {keeper}. 'She said that it was good?' You say that she did. 'That is a terrible thing to say of a supper,' says {keeper}."
+     },
+     "swan": {
+      "endings": [
+       "the_swan"
+      ],
+      "talk": "The carters bound for Haddle Cross take their own bread, and eat it before they get there. The soldiers are on the glebe yet, they say.",
+      "told": "You tell {keeper} about the captain. 'And she is still hungry?' {keeper} asks. You say that hunger was never the trouble. {keeper} goes and counts the loaves."
+     },
+     "none": {
+      "endings": [
+       "no_supper"
+      ],
+      "talk": "The carters in from Haddle Cross say the soldiers got no supper, and went across the square and saw to the granary themselves.",
+      "told": "You tell {keeper} about the long table, with the lamps lit all down it. 'And nothing on it?' says {keeper}. You say that it got to be ten o'clock. {keeper} puts something in front of you, and waits there until you have eaten it."
+     }
+    }
+   },
    "lead": {
     "seen": "A reeve's man on {heart} is buying every spice in the shop. He says a captain at Haddle Cross must be fed right.",
     "ask": "merchant",
@@ -1302,6 +1425,35 @@
    "heard": "East on the Saltings lies Hythe, forty houses on the last dry ground before the sea. The Wardens' orchard behind it walks a step a night toward the churchyard. The Rì's succession is open as the Ash advances. Tamsin Soames says an orchard already walking will not stop for a coronation.",
    "skyline": "a squat grey church over flat salt fen, beside an orchard in rows too even for an accident",
    "far": "an orchard on the salt fen walks a step a night toward a churchyard",
+   "after": {
+    "talk": "The carters in from Hythe say the orchard has stopped, and the water is sweet. It leans, they say, all of it one way, toward a pear tree in the churchyard.",
+    "told": "You tell {keeper} about the orchard. 'It came all that way for a child of its own,' says {keeper}. You say that it was only a step a night. 'I have gone slower for less,' says {keeper}.",
+    "by": {
+     "leans": {
+      "endings": [
+       "graft_only",
+       "salt_out"
+      ],
+      "talk": "The carters in from Hythe say the orchard has stopped walking. It leans toward the churchyard instead, they say, and nobody there will tell you that the matter is closed.",
+      "told": "You tell {keeper} about the orchard. 'And it will stay where it is?' {keeper} asks. You say that some there give it three winters, and some of them ten. 'That is as much as most of us are given,' says {keeper}."
+     },
+     "burned": {
+      "endings": [
+       "burned"
+      ],
+      "talk": "The carters in from Hythe smell of apple-wood smoke. They do not seem to like it.",
+      "told": "You tell {keeper} about the orchard. {keeper} asks how many trees, and you say, by rows. 'It was only walking,' says {keeper}."
+     },
+     "came": {
+      "endings": [
+       "green",
+       "midwinter"
+      ],
+      "talk": "The carters in from Hythe say the orchard got there. It came in at night, with no sound but the leaves, and nothing was broken, and nobody can decide whom to tell.",
+      "told": "You tell {keeper} that the orchard got there. 'And then?' {keeper} asks. You say that then it was there. {keeper} goes out to have a look at the nearest tree, and comes in again, and says nothing about it."
+     }
+    }
+   },
    "lead": {
     "seen": "A bailiff's man is sharpening a felling axe at the trough on {heart}.",
     "ask": "innkeeper",
@@ -1388,7 +1540,7 @@
    "far": "a whale calf is wedged in a tide-mill's race at the head of a sea-loch",
    "after": {
     "talk": "The carts from the loch road come with flour again. The wheel at Tolt is turning, the carters say, and the calf went out over the bar on the night tide.",
-    "told": "{keeper} hears you out about the calf and the tide. 'Eleven days,' {keeper} says, 'and he only wanted lifting.' {keeper} sets a loaf on the bar. 'That is Tolt flour. Have the end of it.'",
+    "told": "{keeper} hears you out about the calf and the tide. 'Eleven days,' {keeper} says, 'and he only wanted lifting.' {keeper} sets a loaf on {bar}. 'That is Tolt flour. Have the end of it.'",
     "by": {
      "boiled": {
       "talk": "The carts from the loch road come with flour again. They boiled the calf on the hard at Tolt, the carters say, and the herring have left the loch.",
@@ -1481,6 +1633,36 @@
    "heard": "North on the Brackmoor lies Exall, three hundred people on a ridge, with a drift-whale hung by its lip from the steeple of St Ebba's. It sinks a house-height each dusk. The Rì's succession is open as the Ash advances. Judith Sowden says the falling whale is no omen any claimant can order away.",
    "skyline": "a ridge-top town under a long grey shape that is not a cloud, hung from a church spire",
    "far": "a drift-whale hangs by its lip from a church spire on a ridge, and sinks a house-height each dusk",
+   "after": {
+    "talk": "The carters in from Exall say the whale has let go of the steeple and gone up. There was sun in the High Street, they say, and nobody knew where to stand.",
+    "told": "You tell {keeper} about the whale. 'And it just went?' says {keeper}. You say that it got up in stages, like a man out of a chair. {keeper} sits down in a chair, and gets up out of it, to see.",
+    "by": {
+     "struck": {
+      "endings": [
+       "arithmetic_dorcas",
+       "arithmetic"
+      ],
+      "talk": "The carters in from Exall have brought lamp-oil, more of it than they have jars for. They say that it has been raining there.",
+      "told": "You tell {keeper} about the harpoon. 'And the oil?' {keeper} asks. You say that it came down the High Street like rain, and was warm. {keeper} looks at the lamp for a while, and does not light it."
+     },
+     "stays": {
+      "endings": [
+       "stays_dorcas",
+       "stays"
+      ],
+      "talk": "The carters in from Exall say it does not rain there any more. There is a whale on the town, they say, and there is talk of putting a door in it.",
+      "told": "You tell {keeper} about the whale. 'On top of them?' says {keeper}. You say that it settled on them like a hen. {keeper} considers it. 'It would be warm,' says {keeper}."
+     },
+     "fall": {
+      "endings": [
+       "fall_dorcas",
+       "fall"
+      ],
+      "talk": "The carters do not go to Exall now. They say that there is a ridge there.",
+      "told": "You tell {keeper} about Exall, and it does not take long. {keeper} looks up at the ceiling, and goes on looking. 'How many?' says {keeper}. You say three hundred and eleven, and a goat."
+     }
+    }
+   },
    "lead": {
     "seen": "A carter on {heart} is selling whale-oil by the jug. He says it came off a whale that fell out of the sky.",
     "ask": "merchant",
@@ -1513,6 +1695,19 @@
    "heard": "South in the Summermark lies Orlane, a valley of wild roses, and above it Saint Arda's ruined abbey, where the red dragon Avarrax keeps the town's stolen bell. The Rì's succession is open as the Ash advances. Maelin Vale says the abbey bell is no trophy for a new king.",
    "skyline": "a green valley with one black hill in it, and a roofless abbey on the hill that glows red even at noon",
    "far": "a roofless abbey on a black hill holds a red glimmer even at noon, above a valley of wild roses",
+   "after": {
+    "talk": "The carters in from Orlane say there is a bell there again of an evening, and three young people ringing it who look as if they had been spoken to.",
+    "told": "You tell {keeper} about the bell. 'And the dragon?' {keeper} asks. You say that it will not be wanting it. {keeper} asks how big it was, and then says not to say.",
+    "by": {
+     "open": {
+      "endings": [
+       "open_hand_end"
+      ],
+      "talk": "The carters in from Orlane say the bell is back, and that there is a length of the rope left hanging toward the road, for the dragon. They say it as they would say that there was a cup out for the priest.",
+      "told": "You tell {keeper} about the dragon. 'And you asked it for the bell,' says {keeper}, 'and it gave it back.' You say that there was more to it than that. 'There generally is,' says {keeper}."
+     }
+    }
+   },
    "lead": {
     "seen": "A woman on {heart} asks every traveller from the south after her son. He went up a hill after a dragon.",
     "ask": "priest",
@@ -1544,6 +1739,41 @@
    "heard": "West lies the Cleave, a gorge crossed by a road of spider-silk that nine great spiders keep, and the road is dead: they will not spin it again. The Rì's succession is open as the Ash advances. Hesper Lunn says the midwife and her patient cannot wait for the next Rì.",
    "skyline": "a black gorge in the high country, and a bridge across it of grey silk, hanging slack",
    "far": "a road of grey silk hangs slack across a black gorge, and great shapes sit still on the hub at its middle",
+   "after": {
+    "talk": "The carters in from the Cleave came over it by the spiders' bridge. It is a girl, they say.",
+    "told": "You tell {keeper} about the bridge, and the midwife, and the child. 'And what have they called her?' {keeper} asks. You say Prudence. 'After all that,' says {keeper}.",
+    "by": {
+     "basket": {
+      "endings": [
+       "five_coin"
+      ],
+      "talk": "The carters in from the Cleave say the bridge is dead yet. The midwife went over it in a cheese-basket, they say, with a hood on, and there is a child.",
+      "told": "You tell {keeper} about the midwife in the basket. 'Did she say anything?' {keeper} asks. You say that she has not, and will not, and that nobody is to bring it up. 'I shall not breathe a word,' says {keeper}, looking round for somebody."
+     },
+     "hands": {
+      "endings": [
+       "three_rules",
+       "lucky_hands"
+      ],
+      "talk": "The carters in from the Cleave say the midwife never got over in time, and a stranger caught the child. The child is well, they say, and the stranger had to sit down.",
+      "told": "You tell {keeper} about the child. {keeper} looks at your hands. 'Those?' says {keeper}. You look at them too."
+     },
+     "rough": {
+      "endings": [
+       "gammers_kitchen"
+      ],
+      "talk": "The carters in from the Cleave say the child lived, and the mother is mending. They say it in that order.",
+      "told": "You tell {keeper} about the child. 'And the mother?' {keeper} asks. You say that she is a long time getting up. {keeper} says that you did well. Somebody else has told you that, in the same voice."
+     },
+     "alone": {
+      "endings": [
+       "without_you"
+      ],
+      "talk": "The carters in from the Cleave say there is a child on the far side, and that it did not wait for anybody.",
+      "told": "You tell {keeper} about the child. 'So they managed,' says {keeper}. You say that they did, with a lamp, and a dog. 'I expect that the dog was a help,' says {keeper}, kindly."
+     }
+    }
+   },
    "lead": {
     "seen": "A coil of grey silk as thick as a rope hangs from the shrine's door-ring.",
     "ask": "priest",
@@ -1577,6 +1807,33 @@
    "heard": "North, where the carriers' road ends, lies Stairfoot under the Organ Stair. A mule train waits there to carry a humming mirror over the Cut to the Star-Readers. The Rì's succession is open as the Ash advances; Marta Vellacott will not carry for a king who spares people as he saves labour.",
    "skyline": "a mountain road in seven pale zigzags, and near the top a crack in the rock that sounds when the wind is up",
    "far": "a mule train waits to carry a humming mirror over a pass whose rock plays in the wind",
+   "after": {
+    "talk": "The carriers in from Stairfoot say the mirror got over the Stair, with eleven mules and nobody lost.",
+    "told": "You tell {keeper} about the mirror. 'And did you look in it?' {keeper} asks. You say that it was in a crate, and that it hummed. 'I should have looked,' says {keeper}.",
+    "by": {
+     "chord": {
+      "endings": [
+       "the_chord"
+      ],
+      "talk": "The carriers in from Stairfoot say the mirror got over, and that the mountain is playing. It is four notes, they say. There are four of them, and they each take one, to show you.",
+      "told": "You tell {keeper} about the Organ Stair. 'A tune?' {keeper} asks. You say a chord; it has only the one wind to do it with. 'Then it is doing very well,' says {keeper}."
+     },
+     "cracked": {
+      "endings": [
+       "the_seam"
+      ],
+      "talk": "The carriers in from Stairfoot say the mirror got over the Stair with a crack in it, and is to be two mirrors.",
+      "told": "You tell {keeper} about the mirror. 'That is seven years' bad luck,' says {keeper}. You say that it is only cracked. 'Three and a half, then,' says {keeper}."
+     },
+     "smashed": {
+      "endings": [
+       "forty_crowns"
+      ],
+      "talk": "The carriers in from Stairfoot say the mirror was broken on the Stair, and that Marta Vellacott has gone home the long way round.",
+      "told": "You tell {keeper} about the crate. 'Broken by the wind?' {keeper} asks. You do not say anything for a moment, and it is a moment too long. {keeper} finds something to wipe."
+     }
+    }
+   },
    "lead": {
     "seen": "A mule-driver on {heart} is buying fleeces, sixty of them. She says they are for packing a mirror.",
     "ask": "merchant",
@@ -1611,6 +1868,34 @@
    "skyline": "a town in steaming terraces hung with lemon cloth, and west of it a long glacier shaped like a lens",
    "far": "a town of dyers hangs its cloth to face a glacier, and waits for a colour that does not come",
    "eponym": true,
+   "after": {
+    "talk": "The dyers' carts in from Woadsel have blue on them again. They will not let anybody touch it.",
+    "told": "You tell {keeper} about the blue. 'And where had it got to?' {keeper} asks. You say that there is a hut above the town, and a woman in it who paints. {keeper} thinks. 'Did anybody ask her?' says {keeper}.",
+    "by": {
+     "ridge": {
+      "endings": [
+       "ridge_hour"
+      ],
+      "talk": "The dyers' carts in from Woadsel say the whole town took its cloth up the Ridge for the hour, three hundred of them, and a woman there drew them at it. The blue has no name yet, they say. They have had several tries.",
+      "told": "You tell {keeper} about the Ridge. 'What sort of a blue?' {keeper} asks. You say that there is no word for it. {keeper} waits. You say colder than you would think, and not lonely. 'Ah,' says {keeper}, 'that one.'"
+     },
+     "split": {
+      "endings": [
+       "two_blues"
+      ],
+      "talk": "The dyers' carts in from Woadsel have a thin sort of blue on them, like a harebell. There was only so much, they say, and it has been gone halves in.",
+      "told": "You tell {keeper} about the pane. 'Halves,' says {keeper}. You say that nobody there is quite satisfied. 'Then it was fair,' says {keeper}."
+     },
+     "grey": {
+      "endings": [
+       "out_west",
+       "grey_winter"
+      ],
+      "talk": "The dyers' carts in from Woadsel have grey on them, and only grey. They say that everybody tells them how well it goes with everything.",
+      "told": "You tell {keeper} that the blue did not come back to them. 'It is a good grey,' says {keeper}, feeling a sleeve of it. You agree that it is a very good grey."
+     }
+    }
+   },
    "lead": {
     "seen": "A cloth-buyer on {heart} is unrolling a bolt of grey. He says it was paid for as blue.",
     "ask": "merchant",
@@ -1645,6 +1930,26 @@
    "skyline": "thirty chimneys beside a black mere, and behind them a pale green meadow with a bare hump in its middle",
    "far": "a village beside a mere puts out every light for a night, and the blind lead the sighted through its meadow",
    "eponym": true,
+   "after": {
+    "talk": "The carters in from Selve say the moths went up in the dark, and the seed is set. They did not see it, they say. They were there.",
+    "told": "You tell {keeper} about the dark. 'Then what did you see?' {keeper} asks. You say a shoulder, with your hand on it. {keeper} shuts both eyes, to try it, and opens them again rather soon.",
+    "by": {
+     "cut": {
+      "endings": [
+       "stubble"
+      ],
+      "talk": "There is oil in from Selve, a great deal of it, and it burns white. The carters say that there will not be any more.",
+      "told": "You tell {keeper} about the meadow. 'In the dark,' says {keeper}. 'So nobody saw.' You say no. There is a blind woman there, you say, who has counted the stalks."
+     },
+     "light": {
+      "endings": [
+       "scattering"
+      ],
+      "talk": "The carters in from Selve say that somebody showed a light. They say it as you would say that somebody had died.",
+      "told": "You tell {keeper} about the light. 'A big one?' {keeper} asks. You say that it was quite small. 'And it is seven years,' says {keeper}, and looks at the lamp as if it had spoken."
+     }
+    }
+   },
    "lead": {
     "seen": "A blind man on {heart} is selling places at what he calls the Dimming. He takes the coin by its weight.",
     "ask": "priest",
@@ -1679,6 +1984,26 @@
    "skyline": "a long dark tarn in a bowl of rock under a pass, and in the pass a stone drum in scaffolding",
    "far": "a tarn under a pass shows next year's sky one night a year, and a lamp is being built over it",
    "eponym": true,
+   "after": {
+    "talk": "The drovers down from Sennow say there is to be a lamp on the pass, with a hood to it. It will shine on the road and not on the sky, they say, and it took them some time to see the use of that.",
+    "told": "You tell {keeper} about the tarn. 'And what does it say of next year?' {keeper} asks. You say that there were stars in it, and a village with its windows lit. {keeper} asks how many windows. You say that they were counting them when you left.",
+    "by": {
+     "bright": {
+      "endings": [
+       "bright_pass"
+      ],
+      "talk": "The drovers down from Sennow say there is to be a lamp on the pass that you could read by. There is a woman there who did the reading, they say. They do not know about her.",
+      "told": "You tell {keeper} about the lamp. 'Then nobody will go off the road,' says {keeper}. You say no, nobody will. 'Well, then,' says {keeper}. You say that the tarn showed smoke. 'Well,' says {keeper}."
+     },
+     "dark": {
+      "endings": [
+       "dark_pass"
+      ],
+      "talk": "The drovers down from Sennow say there will be no lamp on the pass. They carry their own, and go in pairs.",
+      "told": "You tell {keeper} about the lamp. 'So they have kept their sky,' says {keeper}. You say that they have. 'And the road?' says {keeper}. You say that it is as dark as it ever was."
+     }
+    }
+   },
    "lead": {
     "seen": "A star-chart is pinned inside the shrine's door, dated a year from now.",
     "ask": "priest",
@@ -1750,6 +2075,40 @@
    "heard": "South lies Ullamar, a drained lake forty miles across, sailed by land-sloops on wheels. Corsey on its east shore has lost the starter its bread rises from, and its Master Baker waits at Maing with a crock of another, for a sloop to carry it over. The Rì's succession is open as the Ash advances; Avert Maugh says a crown kept for one house dies of it.",
    "skyline": "a white floor to the end of sight, and on it a sail with no sea under it",
    "far": "a baker waits on a dry quay with a crock of living bread, for a sloop to cross the salt",
+   "after": {
+    "talk": "There is Corsey bread about again. It is flat, and sour, the carters say, and the city ate it standing up.",
+    "told": "You tell {keeper} about the bread. 'Does it taste of the Pan?' {keeper} asks. You say about the crust. {keeper} would like to know if that is good. You say that nobody in Corsey had stopped to ask.",
+    "by": {
+     "shared": {
+      "endings": [
+       "two_pots"
+      ],
+      "talk": "The carters say there is bread in Corsey, and bread on the south shore, and that it came out of the one pot. Each of them says that the other's is bad.",
+      "told": "You tell {keeper} about the two pots. 'And it did it no harm to be cut?' {keeper} asks. You say that it grows back. {keeper} is quiet for some time. 'Then why did they ever not?' says {keeper}."
+     },
+     "thief": {
+      "endings": [
+       "sister_pot"
+      ],
+      "talk": "The carters say there is bread in Corsey again, and that it was a thief who brought it back. He was thanked, they say, and has not got over it.",
+      "told": "You tell {keeper} about the pot. 'And he brought it to them?' {keeper} asks. You say on a sled, with a plate on. 'With a plate on,' says {keeper}. It seems to settle something."
+     },
+     "wreck": {
+      "endings": [
+       "into_the_eye"
+      ],
+      "talk": "The carters say the sloop that was taking Corsey its bread went down in the Pan, where there is no water to go down in. They say the baker was got off it, and the crock with him.",
+      "told": "You tell {keeper} about the wreck. 'And he never let go of the crock?' {keeper} asks. You say not once, in nine days. 'It must be good bread,' says {keeper}."
+     },
+     "flat": {
+      "endings": [
+       "flat_cakes"
+      ],
+      "talk": "The carters in from over the Pan say it is flat cakes in Corsey again this winter. They sell them by the dozen, for roofs.",
+      "told": "You tell {keeper} about the crock. 'Dead?' says {keeper}. You say that nothing in it would rise. 'It is only flour and water,' says {keeper} after a time, as one does say something at a graveside."
+     }
+    }
+   },
    "lead": {
     "seen": "A carter on {heart} is selling loaves at a price nobody here will pay. He says they are going south, to a town that has no bread.",
     "ask": "merchant",
@@ -1784,6 +2143,27 @@
    "heard": "East on the coast, the sea left the harbour of Landfall nineteen years ago in one tide, and five stranded ships out on the mud have become a town. The pilot of the Tern Light says the sea comes back at the third dusk. The Rì's succession is open as the Ash advances.",
    "skyline": "a harbour wall standing in front of a grey plain where the sea should be",
    "far": "a harbour town chalks OUT on its tide-slate every morning, nineteen years after the sea went away",
+   "after": {
+    "talk": "The carters in from Landfall say the sea is back. They had to leave the road for it.",
+    "told": "You tell {keeper} about the sea. 'Nineteen years,' says {keeper}. 'And did it say where it had been?' You say that it did not. 'No,' says {keeper}. 'They don't.'",
+    "by": {
+     "wrecked": {
+      "endings": [
+       "stage_over",
+       "light_dark"
+      ],
+      "talk": "The carters in from Landfall say the sea is back. It came in hard, they say, and not every ship that had waited nineteen years for it was ready.",
+      "told": "You tell {keeper} about the sea. 'They must have been glad of it,' says {keeper}. You say that some were. {keeper} looks at you. You say that you can know a thing is coming for nineteen years, and it can still come on a Tuesday."
+     },
+     "swept": {
+      "endings": [
+       "caught"
+      ],
+      "talk": "The carters in from Landfall say the sea is back. It came over the flat as fast as a horse, they say, with somebody running in front of it.",
+      "told": "You tell {keeper} about the sea. 'And where were you?' {keeper} asks. You say in front of it. {keeper} picks something out of your hair, and lays it on {bar}. It is weed."
+     }
+    }
+   },
    "lead": {
     "seen": "A carter on {heart} has a bucket of grey mud. He says it is from the bottom of a harbour.",
     "ask": "merchant",
@@ -1817,6 +2197,33 @@
    "heard": "West, the red canyon called the Reply gives back what is shouted into it after a year, each voice to the cairn it went out from, on one night. The village of Rejoinder on its lip courts and quarrels by it. The Rì's succession is open as the Ash advances.",
    "skyline": "a red cliff with a row of white cairns along its lip",
    "far": "a village on a canyon's lip waits for its year's voices to come back, on the one night they do",
+   "after": {
+    "talk": "The carters in from Rejoinder say everybody there has sent off next year's words. They are all hoarse.",
+    "told": "You tell {keeper} about the canyon. 'And did you shout anything into it?' {keeper} asks. You say that {keeper} had better ask you in a year.",
+    "by": {
+     "yes": {
+      "endings": [
+       "sixty_one"
+      ],
+      "talk": "The carters in from Rejoinder say a stranger shouted the Warden's word for her this year, from cairn forty. Then she sat down on the bench, they say. Nobody there had ever seen her do it.",
+      "told": "You tell {keeper} about Ines Larkin. 'Sixty-one years,' says {keeper}. 'And what was the word?' You say Yes. {keeper} does not seem to want anything else explained."
+     },
+     "heard": {
+      "endings": [
+       "all_heard"
+      ],
+      "talk": "The carters in from Rejoinder say everybody there is talking, at every door, and nobody has finished.",
+      "told": "You tell {keeper} about the voices. 'And they all got home?' {keeper} asks. You say to the doorsteps they were meant for, a year late. 'A year,' says {keeper}. 'We have letters that do worse.'"
+     },
+     "wool": {
+      "endings": [
+       "wool_night"
+      ],
+      "talk": "The carters in from Rejoinder have wool, cheap, with a twist in it. It has been over a door-latch, they say, so that somebody need not hear something.",
+      "told": "You tell {keeper} about the wool. 'So they never heard it?' {keeper} asks. You say that they had asked not to. 'That is not the same as not wanting to know,' says {keeper}."
+     }
+    }
+   },
    "lead": {
     "seen": "A twist of grey wool is tied to a post on {heart}. A carter says it is a refusal, in a village far to the west.",
     "ask": "priest",
@@ -1895,6 +2302,26 @@
    "heard": "South on the coast, at the lowest ebb in sixty-one years, the hill of shell called Old Winnard has risen out of the Hexam Slakes, and Ebbscar holds its Landing Fair on its back for three days. The Rì's succession is open as the Ash advances.",
    "skyline": "a ribbed hill standing up out of a plain of grey mud, with flags on it",
    "far": "a fair is held on a hill of shell that comes up out of the sea once in sixty-one years",
+   "after": {
+    "talk": "The carters in from Ebbscar say the hill has gone down again, and took nobody with it. Something went down to the sea after the lamps, they say, a great many of them, and small.",
+    "told": "You tell {keeper} about Old Winnard. 'So it was not a hill,' says {keeper}. You say no. 'Then what did they think it was, all that time?' You say a hill. {keeper} sees the difficulty.",
+    "by": {
+     "most": {
+      "endings": [
+       "most_of_them"
+      ],
+      "talk": "The carters in from Ebbscar say the hill has gone down, and that most of the young got to the water. They say most, and wait to see if you will ask.",
+      "told": "You tell {keeper} about the young, and the gulls. 'Most of them?' says {keeper}. You say that Nan Ibb says it is better, and that it is not good. {keeper} says that she sounds a sensible woman."
+     },
+     "few": {
+      "endings": [
+       "nans_night"
+      ],
+      "talk": "The carters in from Ebbscar are selling shell by the bucket. They have let the price down twice.",
+      "told": "You tell {keeper} about the lamps. 'And they were hung the wrong way?' {keeper} asks. You say that they were hung the way they were always hung. {keeper} turns the nearest one to face the road, and then turns it back."
+     }
+    }
+   },
    "lead": {
     "seen": "A boy on {heart} is selling pale pearls off a tray. He says they are warm, and one of them ticked.",
     "ask": "merchant",
@@ -1927,6 +2354,34 @@
    "skyline": "a steep dale of barley under a dark hill with one split oak on it",
    "far": "a thunder eleven years late is walking down a field toward a dale village, and the village has learned to whisper",
    "eponym": true,
+   "after": {
+    "talk": "The carters in from Brattle say the thunder has arrived, and that it was a girl, saying Coming. She was eleven years late for her tea, they say.",
+    "told": "You tell {keeper} about the girl, and her mother with two cups on the bench. 'Eleven years,' says {keeper}. 'It would be stewed.'",
+    "by": {
+     "bell": {
+      "endings": [
+       "bell_kept",
+       "bell_taken"
+      ],
+      "talk": "The carters in from Brattle say the thunder went into the bell, and that the girl is home. The bell hums, they say, when nobody has touched it.",
+      "told": "You tell {keeper} about the bell. 'All of it?' {keeper} asks. You say that it took the whole of the thunder, and did not crack. 'I have known people like that,' says {keeper}."
+     },
+     "wool": {
+      "endings": [
+       "walled"
+      ],
+      "talk": "The carters in from Brattle say there is a wall of fleeces across the Long Field, with the thunder lying against it. You can put your ear to it. They advise you not to.",
+      "told": "You tell {keeper} about the wall. 'And the girl?' {keeper} asks. You say that she is where she was. {keeper} asks about the mother, and you say that she is where she was, too."
+     },
+     "loud": {
+      "endings": [
+       "arrived"
+      ],
+      "talk": "The carters in from Brattle are shouting. They do not know that they are.",
+      "told": "You tell {keeper} about Brattle. You find that you are shouting, and stop. 'But the girl came down?' says {keeper}. You say that she did. 'Then somebody can tell her how long it was,' says {keeper}, 'when she can hear it.'"
+     }
+    }
+   },
    "lead": {
     "seen": "A pedlar on {heart} sells plugs of tallow-coloured wax off a tray. His placard says: STAND IN THE PRESENCE OF NOTHING.",
     "ask": "innkeeper",
@@ -1962,6 +2417,43 @@
    "skyline": "a town with no streets to speak of, its roofs run together, and small figures walking on them",
    "far": "a town races along its own rooftops to touch a bronze cock, and the winner may ask the town for one thing",
    "eponym": true,
+   "after": {
+    "talk": "The carters in from Thackrow say Fenn Peverel has won again. It is his sixth, they say, and he looked as if it had been somebody else's.",
+    "told": "You tell {keeper} about the race. 'And the winner may ask for anything?' says {keeper}. 'What did he have?' You say a barrel of ale. 'That's sensible,' says {keeper}. You say that he did not drink it.",
+    "by": {
+     "door": {
+      "endings": [
+       "e_door",
+       "e_fenn_given",
+       "e_fenn_helped",
+       "e_fenn_door"
+      ],
+      "talk": "The carters in from Thackrow say there is a house on the course that has been shut up for years, and the door of it is open. They were given tea, they say.",
+      "told": "You tell {keeper} about the house with the grey shutter. 'So that was why,' says {keeper}. You say that any child there could have told them. 'Nobody likes to be told a thing by a child,' says {keeper}."
+     },
+     "pip": {
+      "endings": [
+       "e_pip"
+      ],
+      "talk": "The carters in from Thackrow say there is to be a cellar girl in the race next year, with a number. They have put money on her already, and would rather you did not mention it.",
+      "told": "You tell {keeper} about your wish. 'You could have asked for anything,' says {keeper}. You say that you did."
+     },
+     "cup": {
+      "endings": [
+       "e_cup"
+      ],
+      "talk": "The carters in from Thackrow say the Cup went round the roofs all night, from hand to hand, and that nobody can tell you now who won it.",
+      "told": "You tell {keeper} about the race. 'And who won?' {keeper} asks. You say that you did. 'And you gave them back the Cup?' You say only to the next roof. {keeper} nods, as though that were the rule."
+     },
+     "purse": {
+      "endings": [
+       "e_purse"
+      ],
+      "talk": "The carters in from Thackrow say a stranger won the race, and might have asked the town for anything, and asked it for forty crowns.",
+      "told": "You tell {keeper} about the race. 'Anything you liked,' says {keeper}, 'and you had forty crowns.' You say yes. 'Well,' says {keeper}, 'it's a good round sum.'"
+     }
+    }
+   },
    "lead": {
     "seen": "A bill is pasted on {heart}: THE RIDGE RACE AT THACKROW. ROOFS ONLY. THE WINNER ASKS THE TOWN FOR ONE THING.",
     "ask": "merchant",
@@ -1995,6 +2487,41 @@
    "heard": "On the coast at Samphire Stair the sea leaves the Pellmouth Flats once in thirty-one years, and the drowned Lowlight Playhouse stands open until the Bore returns; its play has never had a third act. The Rì's succession is open as the Ash advances.",
    "skyline": "a line of lanterns going down a stair to a floor of wet sand, and far out a dark roof standing in it",
    "far": "the sea goes out once in thirty-one years and a drowned theatre stands open on the sand for one night",
+   "after": {
+    "talk": "The carters in from Samphire Stair say the sea went out, and there was a theatre, and the sea came back. Nobody was lost, they say. They sound as if they had paid for a seat.",
+    "told": "You tell {keeper} about the theatre. 'And was it any good?' {keeper} asks. You say that it has no third act. 'They should say so at the door,' says {keeper}.",
+    "by": {
+     "swept": {
+      "endings": [
+       "set_down"
+      ],
+      "talk": "The carters in from Samphire Stair say somebody went out past the post, and the sea brought them back and set them down on the step. It does not do that as a rule, they say.",
+      "told": "You tell {keeper} about the Bore. 'You went past the post,' says {keeper}. You say that you did. 'And it put you back?' You say quite gently. {keeper} feels your sleeve. It is still damp."
+     },
+     "home": {
+      "endings": [
+       "thirty_one_years",
+       "true_sentence"
+      ],
+      "talk": "The carters in from Samphire Stair say the play has been finished, and that the Ebb-Reeve's husband came up the Stair after it in a blue coat. He was drowned thirty-one years ago, they say. They did not like to mention it.",
+      "told": "You tell {keeper} about Marde Pelter. 'After thirty-one years,' says {keeper}. 'And is it in the play, what you would say to him?' You say that something is. {keeper} waits. You say that it was not that."
+     },
+     "wife": {
+      "endings": [
+       "salt_wife"
+      ],
+      "talk": "The carters in from Samphire Stair say there is a new Reeve there, a cousin, who is late with the bell. Of the old one they say that she went down to see the play.",
+      "told": "You tell {keeper} about Marde Pelter. 'And she had never once gone past the post?' {keeper} asks. You say not in thirty-one years. {keeper} asks you how the play ends. You say that that is how."
+     },
+     "meant": {
+      "endings": [
+       "good_understudy"
+      ],
+      "talk": "The carters in from Samphire Stair say the play has been finished, by somebody who was not in it.",
+      "told": "You tell {keeper} about the play. 'And did you know the words?' {keeper} asks. You say that there were some written down, and that you used others. 'That is either very brave,' says {keeper}, 'or amateurs.'"
+     }
+    }
+   },
    "lead": {
     "seen": "A playbill is pasted on {heart}, salt-stained: THE SALT WIFE, A MASQUE IN THREE ACTS. ONE NIGHT ONLY.",
     "ask": "innkeeper",
@@ -2029,6 +2556,35 @@
    "heard": "Downwind of the Strewnfield lies Cullet, a glass-town where once in thirty-one years the sky lets down a Fall of glass over the Catchfield, each bead a voice said there at the last. In the open it flays. The Rì's succession is open as the Ash advances.",
    "skyline": "a town of glass-houses with smoke going straight up, and beyond it a ring of twelve standing stones on grey sand",
    "far": "once in thirty-one years the sky lets down every word said on a field, as glass beads that speak",
+   "after": {
+    "talk": "The carters in from Cullet say the Fall came, and was a good one. They have a little plaster on, here and there.",
+    "told": "You tell {keeper} about the Fall. 'And the glass talks?' {keeper} asks. You say yes. 'What about?' You say that somebody mentioned a cow. {keeper} is a little disappointed in the sky.",
+    "by": {
+     "song": {
+      "endings": [
+       "two_stones",
+       "singer_home",
+       "fragments"
+      ],
+      "talk": "The carters in from Cullet say a gaffer there has his mother's voice back out of the sky, or some of it, thirty-one years late. She is singing. They have the tune, they say, and cannot get rid of it.",
+      "told": "You tell {keeper} about the ninth stone. 'And did he know her?' {keeper} asks. You say that he was three. {keeper} begins to say something, and asks instead how it went. You hum it."
+     },
+     "kept": {
+      "endings": [
+       "kept"
+      ],
+      "talk": "The carters in from Cullet say the Fall came, and was a good one. There is a gaffer there who asks everybody whether a thing fell at nine, they say. They tell him that they were in the cellar.",
+      "told": "You tell {keeper} about the Fall. 'And did you bring any of it away?' {keeper} asks. You say no. There is a woman singing, very small, between your back teeth, and you shut your mouth on her."
+     },
+     "sold": {
+      "endings": [
+       "cabinet"
+      ],
+      "talk": "The carters in from Cullet say one of the beads went off to Dun Rì for three hundred crowns. It was somebody's mother, they say.",
+      "told": "You tell {keeper} about the Fall. 'Three hundred crowns,' says {keeper}, 'for a bead?' You say that it was a rare one. {keeper} asks whose it was. You say that you did not find it."
+     }
+    }
+   },
    "lead": {
     "seen": "A woman on {heart} is selling bolts of quilted felt. Her sign says: THE FALL IS TONIGHT, GET UNDER COVER.",
     "ask": "merchant",
@@ -2062,6 +2618,35 @@
    "heard": "On Skelder Moor lies Stranding, a village built against a sky-whale that came down eleven years ago, its lamps burning blue with no wick. The Rì's succession is open as the Ash advances.",
    "skyline": "a long grey hill on the moor with a ribcage, and blue lights along its foot in broad day",
    "far": "a village has built itself against a whale that fell out of the sky, and lights its lamps from her",
+   "after": {
+    "talk": "The carters in from Skelder Moor say the whale got up. There is a bare place there the shape of her, they say, and it is warm, and the sheep have taken it over.",
+    "told": "You tell {keeper} about the Dowager. 'So the priest was right,' says {keeper}. You say that he was. 'He will be unbearable,' says {keeper}.",
+    "by": {
+     "hangs": {
+      "endings": [
+       "moored",
+       "low_sky"
+      ],
+      "talk": "The carters in from Skelder Moor say the whale got up, and has got no further. The village is under her, they say, and it does not get rained on, and does not like to talk about it.",
+      "told": "You tell {keeper} about the Dowager. 'And can she not go?' {keeper} asks. You say that she cannot. {keeper} asks how they like it, with her up there. You say that they do not look up much."
+     },
+     "crooked": {
+      "endings": [
+       "long_fall",
+       "crooked_rise"
+      ],
+      "talk": "The carters in from Skelder Moor say the whale got up, and went east, and was not straight. They would sooner talk about the sheep.",
+      "told": "You tell {keeper} about the Dowager. 'But she got up,' says {keeper}. You say yes. 'After eleven years,' says {keeper}. You say yes. {keeper} does not ask how far."
+     },
+     "cut": {
+      "endings": [
+       "kept_down"
+      ],
+      "talk": "Whale-oil is cheap. The carters in from Skelder Moor say there will be plenty of it for years, now, and that the moor has gone very quiet.",
+      "told": "You tell {keeper} about the Dowager. 'I heard that she hummed,' says {keeper}. You say that she used to."
+     }
+    }
+   },
    "lead": {
     "seen": "A pedlar on {heart} sells combs cut from grey baleen. His tray says: FROM THE DOWAGER'S MOUTH, STRANDING.",
     "ask": "innkeeper",
@@ -2096,6 +2681,34 @@
    "heard": "West in the Candlewood lies Wennock, where one night a year the candlewings rise out of the oaks, lit like glow-worms, and go over the green to the Lorn Mere. This year the Reeve has hung a hundred white lanterns for a fete. The Rì's succession is open as the Ash advances.",
    "skyline": "a dark wood of old oaks, and past it a long black mere with no boat on it",
    "far": "moths the size of a hand rise out of an oak wood once a year, lit from inside, and nobody has seen where they go",
+   "after": {
+    "talk": "The carters in from Wennock say the moths went out over the mere, and the Warden came home without them. She did not use to look back at it, they say.",
+    "told": "You tell {keeper} about the moths. 'And where do they go?' {keeper} asks. You say over the water. 'And then?' You say that there is a road, and that she did not take it.",
+    "by": {
+     "crossed": {
+      "endings": [
+       "walks_on",
+       "orchard_kept"
+      ],
+      "talk": "The carters in from Wennock say the Warden walked out in front of the moths, and did not turn round at the shore. There is a boy who has the stick now, they say.",
+      "told": "You tell {keeper} about Ennor Tillet. 'Into the mere?' says {keeper}. You say on to it. 'That is a different thing,' says {keeper}, and thinks, and asks you if it is. You say that it is, and nothing else."
+     },
+     "notice": {
+      "endings": [
+       "orchard_told"
+      ],
+      "talk": "The carters in from Wennock say there is a notice up about the far shore, and an order of standing, and amber lanterns only. Everybody is going, they say.",
+      "told": "You tell {keeper} about the far shore. 'And is it as good as they say?' {keeper} asks. You say that when you saw it there was nobody there. {keeper} says that that must have been a pity."
+     },
+     "gold": {
+      "endings": [
+       "gold_rain"
+      ],
+      "talk": "Candle-gold is cheap. The carters in from Wennock say there was a great deal of it on the ground this year.",
+      "told": "You tell {keeper} about the moths. 'And their Warden?' {keeper} asks. You say that nobody there mentions her. {keeper} has a pinch of the gold in a paper, and says that it is a pretty colour, and folds it up again."
+     }
+    }
+   },
    "lead": {
     "seen": "A dyer on {heart} has hung a skein of silk to dry, yellow as a lit window. His board says: CANDLE-GOLD, FROM WENNOCK.",
     "ask": "merchant",
@@ -2132,6 +2745,34 @@
    "skyline": "a long flat mere holding the sky, and over it a pale shape that is not a cloud",
    "far": "a village has netted the reflection of a whale out of the sky, and the whale will not leave without its face",
    "eponym": true,
+   "after": {
+    "talk": "The carters in from Ostrel say the whale has its face back, and has gone up, and north. It was calling, they say. They stopped the cart for some time, in case it was them that it wanted.",
+    "told": "You tell {keeper} about the whale. 'And did anything answer?' {keeper} asks. You say not while you were there. {keeper} goes to the door, and stands in it. 'It's a big sky,' says {keeper}.",
+    "by": {
+     "answered": {
+      "endings": [
+       "answered"
+      ],
+      "talk": "The carters in from Ostrel say the whale went up singing, and a line of others came down out of the north to fetch it.",
+      "told": "You tell {keeper} about the whale. 'There were others?' says {keeper}. You say that they had been a long way off. 'But they came,' says {keeper}. You say that they did. 'But they came,' says {keeper}."
+     },
+     "lying": {
+      "endings": [
+       "meres_keep",
+       "meadows"
+      ],
+      "talk": "The carters in from Ostrel say the whale has come down, and is lying there, and people go and stand by it. They went themselves, they say, and took their hats off, and then did not know when to put them on.",
+      "told": "You tell {keeper} about the whale. 'And can nothing be done for it?' {keeper} asks. You say that there is always somebody with it. {keeper} says that that is something."
+     },
+     "jars": {
+      "endings": [
+       "lamp"
+      ],
+      "talk": "There is whale-light in from Ostrel, in jars, nine hundred of them. The carters say it was a crown a head to see where it came from.",
+      "told": "You tell {keeper} about the jars. 'I heard that it gives a good light,' says {keeper}. You say that it does. {keeper} waits, and you say again that it does."
+     }
+    }
+   },
    "lead": {
     "seen": "A carter on {heart} has a crate of grey glass jars, each with a cold glow at the bottom. The crate is stencilled: OSTREL MOONLIGHT, UNSOLD.",
     "ask": "priest",
@@ -2166,6 +2807,34 @@
    "heard": "South lies Gorsedown, on the lip of the Skirl, a gorge whose wind never stops. Its bridge, the Span, stands only while the cantor sings it, and at midsummer it came up thin. The Rì's succession is open as the Ash advances.",
    "skyline": "a long crack across the downs, and at its lip a grey village and a standing stone",
    "far": "a bridge over a gorge stands only while somebody sings it",
+   "after": {
+    "talk": "The carters in from Gorsedown came over the Skirl by the bridge, and did not stop to ask whether anybody was singing it. It takes two, they say, and then it stays up.",
+    "told": "You tell {keeper} about the bridge. 'Two voices,' says {keeper}. 'And one would not do?' You say that one had been doing, for years, and getting thinner. 'It does get thinner,' says {keeper}.",
+    "by": {
+     "flat": {
+      "endings": [
+       "e_flat"
+      ],
+      "talk": "The carters in from Gorsedown say the bridge is up, and is flat, and that you go over it one at a time. The geese like it, they say.",
+      "told": "You tell {keeper} about the wedding. 'Four hours late?' says {keeper}. You say that it came over in single file. 'And did they marry?' You say that by then they felt that they had better."
+     },
+     "gave": {
+      "endings": [
+       "e_gave"
+      ],
+      "talk": "The carters in from Gorsedown go round by the ferry. The bridge went, they say, with a harp on it, and they do not say who was behind the harp.",
+      "told": "You tell {keeper} about the bridge. {keeper} asks who was on it, and you say. 'And the cantor?' You say that she does not sing it now. 'No,' says {keeper}."
+     },
+     "wet": {
+      "endings": [
+       "e_rope",
+       "e_without"
+      ],
+      "talk": "The carters in from Gorsedown say there was a wedding over the Skirl, and that it got over wet. Nobody there mentions the bridge, they say.",
+      "told": "You tell {keeper} about the wedding. 'But they are married?' {keeper} asks. You say yes, and that they will be dry by now. 'It is a start,' says {keeper}."
+     }
+    }
+   },
    "lead": {
     "seen": "A carter on {heart} is selling a cask of perry cheap. Chalked on it: FOR THE PAUNCEFOOT WEDDING, IF THE SPAN HOLDS.",
     "ask": "innkeeper",
@@ -2211,6 +2880,26 @@
      "cavel_keeps"
     ]
    },
+   "after": {
+    "talk": "The carters in from Bell Landing say the market has it all in writing now, and that they had to stand in the square while it was read out. The barefoot novice has gone off down the road, they say, with nothing in her hands.",
+    "told": "You tell {keeper} about the bell. 'And does it still sound?' {keeper} asks. You say at sunset, in other places. 'And who is to see to those?' says {keeper}. You say that it is not to be Mara Venn. 'Good,' says {keeper}.",
+    "by": {
+     "duty": {
+      "endings": [
+       "bell_duty"
+      ],
+      "talk": "The carters in from Bell Landing say the market has it all in writing now. The barefoot novice has gone on east, they say, with a piece of a bell tied up in a page.",
+      "told": "You tell {keeper} about Mara Venn. 'And she could have stopped there?' {keeper} asks. You say that she was asked. 'There are people you should not ask,' says {keeper}."
+     },
+     "left": {
+      "endings": [
+       "bell_left"
+      ],
+      "talk": "The carters in from Bell Landing say the measures there are all different again, and the weighing house is shut. They did rather well out of it, they say.",
+      "told": "You tell {keeper} about the market. 'So they are arguing,' says {keeper}. You say loudly. 'Then they have not given it up,' says {keeper}."
+     }
+    }
+   },
    "lead": {
     "seen": "A copyist's wet rubbing hangs on the shrine's rail: one curved tooth and a seven-pointed star, marked EAST.",
     "ask": "priest",
@@ -2252,7 +2941,7 @@
     "by": {
      "counted": {
       "talk": "The carters down from the Doon say there is a hill there with forty-one chimneys that no one had marked before, and an Ash tally-board on its green.",
-      "told": "{keeper} hears you out about the hill, and the clerk who went up it with his board. 'Two hundred and twelve,' {keeper} says. 'So it is on every list now.' {keeper} wipes the same place on the bar twice. 'Well. They can be written to, at least.'"
+      "told": "{keeper} hears you out about the hill, and the clerk who went up it with his board. 'Two hundred and twelve,' {keeper} says. 'So it is on every list now.' {keeper} wipes the same place on {bar} twice. 'Well. They can be written to, at least.'"
      },
      "lost": {
       "talk": "The carters down from the Doon say Aberdoon has beaten its bounds, and nothing came of it. The road still bends.",
@@ -2302,7 +2991,7 @@
     "by": {
      "over": {
       "talk": "The carters down from the Skelling Shore say somebody rode a kite over the Quern at dusk, a mile and a quarter of white water, and lived.",
-      "told": "{keeper} hears you out about the ride over the Quern. 'On a kite,' {keeper} says. 'With the ashes in the harness.' {keeper} holds a hand out flat over the bar, and tips it, to see how that would be."
+      "told": "{keeper} hears you out about the ride over the Quern. 'On a kite,' {keeper} says. 'With the ashes in the harness.' {keeper} holds a hand out flat over {bar}, and tips it, to see how that would be."
      },
      "ashore": {
       "talk": "The carters down from the Skelling Shore say there are two in the Pennow loft again, and that one of them came over the Quern in a coracle.",
@@ -2364,7 +3053,7 @@
      },
      "burnt": {
       "talk": "The carters up from the Gaddow cut say a boat of fireworks went up at the bottom lock in broad daylight. It was heard at the mere.",
-      "told": "{keeper} hears you out about the boat. 'A lamp,' {keeper} says. 'On the hatch.' {keeper} gets up and shuts the glass of the one over the bar."
+      "told": "{keeper} hears you out about the boat. 'A lamp,' {keeper} says. 'On the hatch.' {keeper} gets up and shuts the glass of the one over {bar}."
      },
      "none": {
       "talk": "The carters up from the Gaddow cut say the parish stood round its basin till midnight on Wassail Night and nothing went up. The boat is still there.",
@@ -2410,7 +3099,7 @@
    "far": "a village plays a giantess at stones across a valley, and has a move to make",
    "after": {
     "talk": "The carters down from Drumble say the game goes on, and nobody can win it now, and nobody there will hear a word against that.",
-    "told": "{keeper} hears you out about the two games, the one by day and the one by lantern. 'Thirty-nine years,' {keeper} says, 'and neither of them told anybody.' {keeper} moves a cup a hand's breadth along the bar, and leaves it there.",
+    "told": "{keeper} hears you out about the two games, the one by day and the one by lantern. 'Thirty-nine years,' {keeper} says, 'and neither of them told anybody.' {keeper} moves a cup a hand's breadth along {bar}, and leaves it there.",
     "by": {
      "resigned": {
       "talk": "The carters down from the north say Drumble has gone west with its clock on a cart, every house of it, and the giantess sits by an empty board.",
@@ -2422,7 +3111,7 @@
      },
      "lapsed": {
       "talk": "The carters down from Drumble say the third day went by there and nobody moved. The giantess came down and carried the village's stones off in her apron.",
-      "told": "{keeper} hears you out about the lantern the giantess left lit on the bench. 'After she had won?' {keeper} asks. You say yes. {keeper} looks at the lamp over the bar, and trims it."
+      "told": "{keeper} hears you out about the lantern the giantess left lit on the bench. 'After she had won?' {keeper} asks. You say yes. {keeper} looks at the lamp over {bar}, and trims it."
      }
     }
    },
@@ -2471,7 +3160,7 @@
      },
      "burned": {
       "talk": "The egg-carts down from Crowle come in at any hour now, or not at all. They burned their cock up there, and nobody has the time.",
-      "told": "{keeper} hears you out about the post on the green. The clock over the bar strikes while you are telling it, and {keeper} gets up and stops it with a finger until you have done."
+      "told": "{keeper} hears you out about the post on the green. The clock over {bar} strikes while you are telling it, and {keeper} gets up and stops it with a finger until you have done."
      },
      "sold": {
       "talk": "There is a cock's egg hatched at Pentrice, in a glass case, at a penny a look. The man who has it is from Crowle, and is putting roofs on the whole village.",
@@ -2533,7 +3222,7 @@
      },
      "lapsed": {
       "talk": "The carters in from Fendley say the Bounds were never finished. It got dark, and both sides went home.",
-      "told": "{keeper} hears you out about Fendley. 'Then when is the next?' {keeper} asks. You say that it is in seven years. {keeper} works out on the bar, with a finger, how old everybody will be."
+      "told": "{keeper} hears you out about Fendley. 'Then when is the next?' {keeper} asks. You say that it is in seven years. {keeper} works out on {bar}, with a finger, how old everybody will be."
      }
     }
    },
@@ -2653,6 +3342,326 @@
     "ask": "priest",
     "about": "the card on the milestone",
     "says": "'Ketterick Law, at Soulby, in the north hills,' says {who}. 'Every road in four counties is measured from the thorn on top of it. They took a dead shepherd out of it, and it has gone after her.'"
+   }
+  },
+  {
+   "id": "bearsrind",
+   "province": true,
+   "late": true,
+   "bundle": "bearsrind/placed.json",
+   "entry": "road",
+   "marker": "quarn",
+   "eponym": true,
+   "side": "west",
+   "beside": [
+    "hills",
+    "mountain",
+    "forest",
+    "marsh",
+    "frost",
+    "desert"
+   ],
+   "covers": [
+    "meadow",
+    "heath",
+    "fell"
+   ],
+   "name": "the Quarn Edge",
+   "topic": "Quarn, where something has eaten the best cheeses for nine nights and left the rest",
+   "terrain": "hills",
+   "rumour": "'West in the hills there is Quarn,' says {keeper}. 'They keep their cheeses in an old lead mine, and something has eaten the best of them for nine nights and left the rest. Affery Blaise, who has the keeping of them, says it is a wolf.' {keeper} shrugs. 'The succession is open at Dun Rì, and whoever sits there next will want cheese. Their Factor tastes at Quarn on the third day. The Ash has offered for every wheel in the place, whatever it tastes of.'",
+   "heard": "West in the hills lies Quarn, which keeps its cheeses in an old lead mine. Something has eaten the best of them for nine nights, and left the rest. The Rì's succession is open, and the Rì's Cheese-Factor has come to Quarn all the same, to taste at noon on the third day. The Ash has offered for every wheel there, whatever it tastes of.",
+   "skyline": "a few grey roofs under a hill, and a black doorway in the hill with a lamp over it",
+   "far": "something has eaten the best cheeses out of a lead mine for nine nights, and left the rest",
+   "after": {
+    "talk": "The carters in from Quarn say the Factor has tasted, and has ordered. They say there is a bear in the mine there, and that she is paid.",
+    "told": "{keeper} hears you out about the cheese. 'And it was a bear,' {keeper} says. You say that it was, and that she had good taste. {keeper} looks for some time at the cheese from the cart.",
+    "by": {
+     "struck": {
+      "talk": "The carters in from Quarn have gone over to onions. They say the Rì's table will not look at a Quarn cheese for seven years.",
+      "told": "{keeper} hears you out about the cheese. 'Seven years,' {keeper} says. You say that it was the autumn make, and that it was pink. {keeper} turns the cheese from the cart round, to see the other side of it."
+     },
+     "shot": {
+      "talk": "The carters in from Quarn say it was a bear. They have seen the skin.",
+      "told": "{keeper} hears you out about the bear. 'And there was a cub?' {keeper} asks. You say that there was a cub. {keeper} does not ask anything else."
+     },
+     "driven": {
+      "talk": "The carters in from Quarn say the hill smoked for an afternoon, and a bear came out of it with her cub in her mouth.",
+      "told": "{keeper} hears you out about the smoke. 'She will be back,' says {keeper}. 'I would be. For cheese.'"
+     },
+     "thin": {
+      "talk": "The carters in from Quarn say the Factor tasted three cheeses there, and praised them, and that there were three.",
+      "told": "{keeper} hears you out about the cheese. 'And what had been eating it?' {keeper} asks. You say that it was a bear. 'Had been?' says {keeper}."
+     }
+    }
+   },
+   "lead": {
+    "seen": "A carter on {heart} is selling Quarn cheese cheap, and it smells of coins. A card on the cart says THE BEST IS ALL EATEN, ASK BY WHAT.",
+    "ask": "merchant",
+    "about": "the cheap cheese",
+    "says": "'From Quarn, in the west hills,' says {who}. 'They age it in an old mine, and the best of it has been eaten there, nine nights running. This was never touched, and the Rì's Factor is there to taste what is left.'"
+   }
+  },
+  {
+   "id": "lastnote",
+   "province": true,
+   "late": true,
+   "bundle": "lastnote/placed.json",
+   "entry": "road",
+   "marker": "scarfoot",
+   "side": "east",
+   "beside": [
+    "hills",
+    "mountain",
+    "forest",
+    "marsh",
+    "frost",
+    "desert"
+   ],
+   "covers": [
+    "fell",
+    "heath",
+    "meadow"
+   ],
+   "name": "the Harrowgill dale",
+   "topic": "Harrowgill, where a champion's dog will not work for anybody",
+   "terrain": "hills",
+   "rumour": "'East, in the dales, there is Harrowgill,' says {keeper}. 'Maud Ellerby is dead there, who won the sheepdog Trial fourteen years. She died with a whistle in her mouth, half way through. Her dog is sitting where she fell, and he will not eat. They hold the Trial all the same, on the third day.' {keeper} thinks about that. 'Osmund Thirsk was second to her thirteen times. The succession is open at Dun Rì, and the Ash has written to ask him how it is borne.'",
+   "heard": "East in the dales lies Harrowgill, under a cliff of black peat. Maud Ellerby, who won its sheepdog Trial fourteen years, died in the middle of a whistle, and her dog waits at her stone and will not eat. The Trial is held all the same, on the third day. The Rì's succession is open, and the Ash has written to Harrowgill, to the man who was always second, to ask how it is borne.",
+   "skyline": "forty slate roofs in the bowl of a dale, and a black cliff over them with a bright line across its top",
+   "far": "a champion's dog sits by a stone and waits for the end of a whistle, three days before the Trial",
+   "eponym": true,
+   "after": {
+    "talk": "The drovers in from Harrowgill say the hill came down on the Trial field, and there was nobody on it.",
+    "told": "{keeper} hears you out about the dog. 'And he brought them all up,' {keeper} says. You say that he did, and the Reeve too, who argued. {keeper} whistles to the dog under the table, five notes, badly. It comes.",
+    "by": {
+     "run": {
+      "talk": "The drovers in from Harrowgill say the hill came down on the Trial field, and everybody had been moved up off it that morning. They say it, and then they talk about the dog.",
+      "told": "{keeper} hears you out about the dog. 'And who whistled the end of it?' {keeper} asks. You say who it was. {keeper} whistles to the dog under the table, five notes, badly. It comes."
+     },
+     "waits": {
+      "talk": "The drovers in from Harrowgill say the hill came down on the old Trial field, and there was nobody on it. They say there was no Run this year. There was a horn, and then a silence.",
+      "told": "{keeper} hears you out about the hill. 'And the dog?' {keeper} asks. You say that he is at the Stone. {keeper} gives the dog under the table the end of a loaf, and does not say what it is for."
+     },
+     "lost": {
+      "talk": "The drovers in from Harrowgill say the hill came down on the Trial. They do not say any more than that, and nobody asks them to.",
+      "told": "{keeper} hears you out, and does not ask you anything. The dog under the table gets up and goes to the door, and {keeper} lets it out."
+     }
+    }
+   },
+   "lead": {
+    "seen": "A drover on {heart} is nailing up a bill: HARROWGILL TRIAL, THE THIRD DAY, NOON. Under it somebody has written: WILL HE RUN?",
+    "ask": "innkeeper",
+    "about": "the Harrowgill bill",
+    "says": "'He means Fettle, Maud Ellerby's dog, in the dale east of here,' says {who}. 'She died on the fell in the middle of a whistle. He is lying there yet, waiting for the rest of it.'"
+   }
+  },
+  {
+   "id": "lotforty",
+   "province": true,
+   "late": true,
+   "bundle": "lotforty/placed.json",
+   "entry": "road",
+   "marker": "lot41",
+   "eponym": true,
+   "side": "south",
+   "beside": [
+    "hills",
+    "mountain",
+    "forest",
+    "marsh",
+    "frost",
+    "desert"
+   ],
+   "covers": [
+    "meadow",
+    "heath"
+   ],
+   "name": "the Pelle lanes",
+   "topic": "the sale at Larkhall, in Pelle, where nobody may look at the last lot",
+   "terrain": "hills",
+   "rumour": "'South, down the lanes, there is Pelle,' says {keeper}. 'Mother Peverin is dead there, who kept a house for children nobody could keep. They are selling it up, in forty-one lots, and the last of them is the cellar, and nobody may look at it. Nobody will say where her youngest, Tuck, has gone.' {keeper} thinks about that. 'The succession is open at Dun Rì, and they had written to ask her how you hold up a house with nobody at the head of it. The Ash has written that a house is only so many lots.'",
+   "heard": "South down the lanes lies Pelle, where Mother Peverin kept a house for children nobody could keep. She is dead, and Larkhall is to be sold up in forty-one lots. The last is the cellar, and nobody may look at it. The Rì's succession is open. Dun Rì had written to ask her how a house is held up with nobody at the head of it, and the Ash has written that a house is only so many lots.",
+   "skyline": "a long brown house at the top of a lane with all its shutters open, and somebody sitting in the garden whose head is level with the eaves",
+   "far": "a house is to be sold up in forty-one lots, and nobody may look at the last, which is the cellar",
+   "after": {
+    "talk": "The carters in from Pelle say there was a sale at Larkhall, and the house was not sold. There are nine people in it, they say, and one more, and at night it hums.",
+    "told": "You tell {keeper} about the cellar. 'Nineteen days,' says {keeper}, 'because he was told to?' You say until the carpenter came. {keeper} looks up at the beams for some time. 'And does she travel?' says {keeper}.",
+    "by": {
+     "kept": {},
+     "bought": {
+      "talk": "The carters in from Pelle say there is a back gate there where you can have your cart lifted. They had nothing the matter with theirs, they say, and went twice.",
+      "told": "You tell {keeper} about the sale. 'A giantess bought the cellar?' says {keeper}. You say for eighty, in salt. 'Whatever for?' You say that her son was in it. 'Well, then,' says {keeper}. 'Eighty is not a great deal.'"
+     },
+     "hole": {
+      "talk": "The carters in from Pelle say a dealer from Gaunt paid six gold there for a hole in the ground. She seemed pleased with it, they say.",
+      "told": "You tell {keeper} about Lot 41. 'And did she know that it was empty?' {keeper} asks. You say that she knew before anybody. 'Then it was kindly done,' says {keeper}. You say that she would rather it did not get about."
+     },
+     "roof": {
+      "talk": "The carters in from Pelle say there is a house there with no roof, and a roof in the next field with no house. A cow has gone in, they say.",
+      "told": "You tell {keeper} about the roof. 'Clean off?' says {keeper}. You say like the lid of a pie. 'And nobody hurt?' You say that they were laughing. {keeper} has a look at the rafters, and seems to count the pegs."
+     },
+     "stands": {
+      "talk": "The carters in from Pelle say there is somebody there holding up a house. You take your boots off in the parlour, they say. Everybody does.",
+      "told": "You tell {keeper} about Tuck. 'And he is down there now?' {keeper} asks. You say yes. 'Holding it up?' You say yes. {keeper} goes to sit down, and thinks, and sits down more gently."
+     }
+    }
+   },
+   "lead": {
+    "seen": "A sale-bill is nailed up on {heart}: LARKHALL, AT PELLE. ALL ON VIEW EXCEPT LOT 41. Somebody has written under it, IS IT THE CAT?",
+    "ask": "merchant",
+    "about": "the sale at Larkhall",
+    "says": "'Pelle, down the south lanes,' says {who}. 'Mother Peverin's house, who took in children nobody could keep. It is forty lots of teacups, and a cellar nobody may look into.'"
+   }
+  },
+  {
+   "id": "smoor",
+   "province": true,
+   "late": true,
+   "bundle": "smoor/placed.json",
+   "entry": "road",
+   "marker": "mossop",
+   "eponym": true,
+   "side": "west",
+   "beside": [
+    "hills",
+    "mountain",
+    "forest",
+    "marsh",
+    "frost",
+    "desert"
+   ],
+   "covers": [
+    "heath",
+    "fell",
+    "meadow"
+   ],
+   "name": "the Smoor country",
+   "topic": "Smoor, where every fire is put out for a day",
+   "terrain": "hills",
+   "rumour": "'West, under the crag, there is Smoor,' says {keeper}. 'One day in the year they put out every fire in the town. A sweep carries the last ember down under the hill, and brings it up at the six o'clock bell, and the whole place is lit from it. It has been the one fire since before there was a town.' {keeper} looks at the hearth. 'The Master Sweep is in bed with his chest this year. They have sent the girl. She is eleven.'",
+   "heard": "West lies Smoor, built against a crag that breathes. On Sweeping Day every fire in it is put out, and one ember is carried down the Flue to be kept warm until the bell at six, when the town is lit from it again. The Master Sweep is ill this year, and has sent his apprentice, who is eleven. Whoever comes there is let in between six and eleven of a morning.",
+   "skyline": "a town built against a cliff, and a great grey crack in the cliff that breathes out smoke",
+   "far": "every fire in the town is put out for a day, and a girl of eleven has gone under the hill with the ember",
+   "after": {
+    "talk": "The carters in from Smoor say the town is lit. They say everybody there will tell you what from, and that no two of them agree.",
+    "told": "You tell {keeper} about Smoor. 'And it's lit?' says {keeper}. You say that it is. {keeper} puts a log on, and stands and looks at it for longer than a log wants.",
+    "by": {
+     "same": {
+      "endings": [
+       "e_pot"
+      ],
+      "talk": "The carters in from Smoor say the ember came up at the bell in a girl's two hands, and it was the same one. They were told so four times between the gate and the inn.",
+      "told": "You tell {keeper} about Pim Skerry. 'Her stockings last,' says {keeper}. You say that she was not going to be taken up without stockings. 'No,' says {keeper}. 'Well, you wouldn't.'"
+     },
+     "struck": {
+      "endings": [
+       "e_struck_told"
+      ],
+      "talk": "The carters in from Smoor say it is a new fire there this year, and that the Warden stood up and said so. The street sang, they say, and not well.",
+      "told": "You tell {keeper} about the coal. 'And the Warden said it, out loud?' {keeper} asks. You say in the same breath as the lighting. {keeper} thinks about that. 'My mother told me this fire was her mother's,' says {keeper}. 'I have never asked.'"
+     },
+     "hushed": {
+      "endings": [
+       "e_struck_hush"
+      ],
+      "talk": "The carters in from Smoor say the ember came up as it always has. There is nothing to tell, they say.",
+      "told": "You tell {keeper} that Smoor is lit. 'The old ember?' {keeper} asks. You say that it is a good coal. {keeper} looks at you, and wipes a cup, and does not ask again."
+     },
+     "pan": {
+      "endings": [
+       "e_brazier",
+       "e_defied"
+      ],
+      "talk": "The carters in from Smoor say the town was lit from a pan of charcoal that thirty old people had been keeping under a card table. It had been there for years, they say, and everybody knew.",
+      "told": "You tell {keeper} about the Almshouse. 'Under the table?' says {keeper}. You say with a cloth over it. 'And nobody smelled it?' You say that nobody had said so. {keeper} laughs, and looks under the nearest table, and stops laughing."
+     },
+     "cold": {
+      "endings": [
+       "e_cold",
+       "e_late"
+      ],
+      "talk": "The carters in from Smoor say it was a bad Sweeping Day, and the town was lit in the middle of the night, in the wrong order. They do not stop there long.",
+      "told": "You tell {keeper} about Smoor. {keeper} hears all of it, and does not say anything about the bell. 'Have you eaten?' says {keeper}."
+     }
+    }
+   },
+   "lead": {
+    "seen": "A sweep's boy on {heart} is selling ash poles off a barrow, and looks west every time he makes change. SMOOR, says the barrow. FIRES OUT.",
+    "ask": "merchant",
+    "about": "the fires at Smoor",
+    "says": "'Under the crag, west of here,' says {who}. 'They let every fire go out, and light the town again off one ember. The Master Sweep is sick, and it is a child that has the carrying of it.'"
+   }
+  },
+  {
+   "id": "kettlewarm",
+   "province": true,
+   "late": true,
+   "bundle": "kettlewarm/placed.json",
+   "entry": "road",
+   "marker": "marjory",
+   "eponym": true,
+   "side": "north",
+   "beside": [
+    "hills",
+    "mountain",
+    "forest",
+    "marsh",
+    "frost",
+    "desert"
+   ],
+   "covers": [
+    "fell",
+    "heath",
+    "meadow"
+   ],
+   "name": "the Kettlewarm dale",
+   "topic": "Kettlewarm, where they are keeping a wake for a dragon",
+   "terrain": "hills",
+   "rumour": "'North, over the fell, there is Kettlewarm,' says {keeper}. 'It never snows there. They have a dragon lies across the top of the dale, and she warms it. The Brazier, they call her. The old baker kills her every midsummer, for the children.' {keeper} turns a cup over. 'She has died. They are sitting up with her, a household at a time. And there is a lady come from Gaunt, with a price.'",
+   "heard": "North over the fell lies Kettlewarm, a dale kept green by the dragon who lies across the head of it. She has died, and the village is keeping her wake in shifts. A buyer from the Apothecaries' Hall of Gaunt sits it with them. When the wake is over her crew will begin to cut.",
+   "skyline": "one green dale among white fells, with steam on it, and a hill the colour of old copper lying across its head",
+   "far": "a village is keeping a wake for the dragon that warmed it, and a buyer sits among the mourners",
+   "after": {
+    "talk": "The drovers in from Kettlewarm say the wake is over, and that they were asked in and given bread.",
+    "told": "You tell {keeper} about the Brazier. 'And was she fond of them?' {keeper} asks. You say that she had wondered the same. {keeper} thinks about it, and goes to see to the fire.",
+    "by": {
+     "rose": {
+      "endings": [
+       "e_rose"
+      ],
+      "talk": "The drovers in from Kettlewarm say a dragon went over, with an old man on her neck in one greave, shouting. They have all had to say it twice.",
+      "told": "You tell {keeper} about the forty-second Slaying. 'He went with her?' says {keeper}. You say that nobody saw him get up. 'And the bakery?' You say that it is in good hands, and that they are eight years old."
+     },
+     "stays": {
+      "endings": [
+       "e_slept"
+      ],
+      "talk": "The drovers in from Kettlewarm say she is dead right enough, and that it is an hour's wait to be let sit with her.",
+      "told": "You tell {keeper} that the Brazier is dead. 'Firmly?' says {keeper}. You say that that was the word. {keeper} looks at you for a time, and then sends a loaf with the next cart north, and says that it should not be too hot."
+     },
+     "own": {
+      "endings": [
+       "e_leftToHer"
+      ],
+      "talk": "The drovers in from Kettlewarm say nobody there would tell her what to do. She made up her own mind, they say.",
+      "told": "You tell {keeper} that you said nothing. 'Nothing at all?' says {keeper}. You say that it had seemed to be her turn. {keeper} nods, and says nothing, to see what it is like."
+     },
+     "cut": {
+      "endings": [
+       "e_cut",
+       "e_away"
+      ],
+      "talk": "The drovers in from Kettlewarm say it is snowing there. There is salt all down the road, they say, and it is not for the ice.",
+      "told": "You tell {keeper} about the third stroke. {keeper} does not ask you anything. After some time {keeper} gets up and moves the kettle off the fire, because of the noise that it is making."
+     }
+    }
+   },
+   "lead": {
+    "seen": "Somebody on {heart} has hung a lantern on the north side of the post, and written under it: FOR THE BRAZIER. A HOUSEHOLD A SHIFT. BRING BREAD.",
+    "ask": "innkeeper",
+    "about": "the lantern for the Brazier",
+    "says": "'She was a dragon, over the fell at Kettlewarm,' says {who}. 'She kept them warm. They are sitting up with her, and there is a buyer from Gaunt sitting up with them.'"
    }
   }
  ]

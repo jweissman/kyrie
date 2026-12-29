@@ -1,8 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import { CanonVocabulary } from '../../src/canon/canon-vocabulary';
-import { CatalogContext } from '../../src/item-catalog';
-import { Handbooks } from '../../src/handbook/handbooks';
-import { HandbookPublisher } from '../../src/handbook/publish';
+import { BookRepetition } from '../../scripts/book-repetition';
 import { EncyclopediaData } from '../../src/handbook/encyclopedia-data';
 import { DrawnEmblems } from '../../src/presentation/drawn-emblems';
 import { Emblems } from '../../src/presentation/emblems';
@@ -14,8 +11,7 @@ import { Books, type BookEntry, type BookSection } from '../../src/presentation/
 // part of the book they are in (a land the world's, a rope the things'), a count that only falls as the language grows
 // (the owner's sheets to come: OR-8511). Where a part's emblem is the thing's own (a plant, a perk, a people, a
 // calling) it is no stand-in.
-const data = new EncyclopediaData(HandbookPublisher.book(new Handbooks(process.cwd(), CanonVocabulary.context(),
-  CatalogContext.canon))).data();
+const data = new EncyclopediaData(BookRepetition.book()).data();
 const own = new Set(['plants', 'perks', 'peoples', 'callings']);
 const all = (ss: readonly BookSection[]): BookEntry[] => ss.flatMap(s => [...s.entries ?? [],
   ...all(s.sections ?? [])]);

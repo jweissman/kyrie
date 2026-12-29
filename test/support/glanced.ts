@@ -21,7 +21,10 @@ import { ScreenViews } from '../../src/presentation/screen-views';
 import type { Frame } from '../../src/creation/protocol';
 import { Undertakings } from '../../src/presentation/undertakings';
 import { Pursuit } from '../../src/session/pursuit';
+import { Foregone } from '../../src/ui/foregone';
+import { Pressing } from '../../src/pressing';
 import { Played } from './played';
+import type { Battle } from '../../src/battle';
 
 // A game played for its glance (OWN-18, OWN-19): each command as the page does it, and the page told of it, with
 // what the glance led with and what the page draws to choose among.
@@ -49,15 +52,32 @@ export class Glanced {
     return s;
   }
   static of(s: PlaySession) { return new Glanced(s); }
-  // Who fights its fights, where not the company's own tactics (each question held to a contract: GoldRounds).
-  fights?: CombatController;
+  // Its fights as the page fights them: one foregone whole, engaged as it was reckoned (Foregone, Pressing.turn), any
+  // other by the company's own tactics; each question held to a contract where one is kept (watching: GoldRounds).
+  // And each is drawn as it first waits for the company, as the browser draws it, the act that began it still under
+  // way: no measure had drawn one, and what a fight's page put into the page's memory was seen by a blind player alone,
+  // the gold stopped for good wherever a fight had been (OR-13441, OR-13444). Its later turns are drawn over the same
+  // moment of the record, and are not drawn here.
+  watching?: (how: CombatController, command: string) => CombatController;
+  fighting(command: string): CombatController {
+    const foregone = new Foregone(this.screen, command), drawn = new WeakSet<Battle>();
+    let pressing = false;
+    const how: CombatController = battle => {
+      pressing = foregone.through(battle, pressing);
+      if (pressing) { return Promise.resolve(Pressing.turn(battle)); }
+      if (!drawn.has(battle)) { drawn.add(battle); this.fought(); }
+      return PlaySession.auto(battle);
+    };
+    return this.watching?.(how, command) ?? how;
+  }
+  private fought(): void { Narrator.shown(this.campaign, ScreenModel.build(this.campaign), this.told); }
   get campaign() { return this.s.campaign; }
   get glance(): View { return this.leaf.glance!; }
   // Sent with the act its choice carries where the page drew it (OR-8750), as the page sends a row's.
   async perform(command: string): Promise<View> {
     const act = this.choices().find(x => x.command === command)?.act;
     const c = this.s.campaign, before = PlayerView.observe(c);
-    const event = await Played.leg(this.s, command, this.fights, act);
+    const event = await Played.leg(this.s, command, this.fighting(command), act);
     const moved = before.location?.id !== c.world.one('at', c.playerActor ?? 'party');
     this.screen = ScreenModel.build(c);
     this.told = { event, feedback: ActionFeedbackView.read(c, event, before), said: command, moved };
@@ -97,6 +117,13 @@ export class Glanced {
   menu(): string[] {
     const m = QuestionMenu.drawn(this.frame(), 'here', []);
     return [...m.choices.map(c => c.id), ...m.overland ?? []];
+  }
+  // Whether the page draws an act to choose: a row of its menu; or, of what somebody here is led for at one press
+  // (Served), a word of theirs, whose talk is a row of it.
+  draws(id: string): boolean {
+    const menu = new Set(this.menu()), who = SceneModel.build(this.screen).subjects
+      .find(s => Attending.all(s.choices).some(c => c.id === id));
+    return menu.has(id) || (!!who && menu.has(`${who.id}#talk`));
   }
   // Every command a player can reach from here: the place and everything opened under it, the pack, each member.
   reachable(): Set<string> { return new Set(this.choices().flatMap(c => c.command ? [c.command] : [])); }

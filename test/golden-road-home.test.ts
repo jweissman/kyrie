@@ -89,7 +89,10 @@ describe('the road home, on the warrior\'s route', () => {
   // question is asked by line 30's talk.
   beforeAll(async () => {
     ({ at } = await Route.played('human/warrior/Wenna', 'warrior-lines.txt', 52,
-      { asked: { 23: ['regionfavourroad__walk_in_front_of_asker_to_meet_the_white_horse'] },
+      // The footpads stand on the roads they go over since 29 December (OR-12097, DR-510): the leg to Gatesend stops
+      // before them at the Whitewater's bridge, and the company does as the page leads, and sets out again.
+      { asked: { 23: ['regionfavourroad__walk_in_front_of_asker_to_meet_the_white_horse'],
+        36: ['region__wr173r/0:Attack', 'fight:through', 'travel:region__s4'] },
         after: { 50: [JSON.stringify({ act: 'travel:region__s1' })] }, played: [31],
         // The road out is a minute longer through the market street now (into Holgar's, and out of the chandlery to
         // the reeve: ways follow topology, OR-8098, OR-8151), so the company goes weary a leg sooner, short of the
@@ -104,7 +107,11 @@ describe('the road home, on the warrior\'s route', () => {
     // walk over the town's ground they have been goes since OR-11102 (AimStride): to Gatesend's green. (While the
     // road's favour was a man with an adze to beat, what he was worth made the gate wound shut the warrior's second
     // level, and the brothers' guest-hall was led to first, OR-11141. The country draws the white horse now, no fight.)
-    expect([at[47]!.at, at[47]!.led]).toEqual(['gate__gatehouse', ['travel:region__s4_green']]);
+    // Since 28 December (DR-510) the gold is first to the guest-hall, twelve minutes off, for a bed: Carlin is at
+    // five of eight, and nobody sets out half mended from a town with a bed (OR-13283). Led as it is gold, and why.
+    expect([at[47]!.at, at[47]!.led]).toEqual(['gate__gatehouse', ['travel:region__s4_taproom']]);
+    expect(at[47]!.going).toMatchObject({ kind: 'gilded', act: 'travel:region__s4_taproom' });
+    expect(at[47]!.need?.join(' ')).toContain('Carlin is hurt');
     // Step 52, come to the landing (one later for the stop at Gatesend): the claim itself, said to the reeve.
     expect([at[52]!.at, at[52]!.led]).toEqual(['region__s1_green', ['gate__claim_whole']]);
     // And says no need of another aim's there: the corn-store's padlock is nothing to the claim (GR-11).

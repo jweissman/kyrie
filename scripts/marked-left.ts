@@ -18,7 +18,8 @@ import type { Glance } from '../src/presentation/glance-types';
 // borne by it and drawn by nothing; and as the page is seen, where such an act is plain (plain: OR-10746). What is said
 // to somebody who waits for an answer leads for that, and is plain by its kind (a companion's favour, OR-11135; what
 // they have just asked of the company, taken up: Undertakings.raised, OR-12186): it is not counted among the acts a
-// mark should come before.
+// mark should come before. Nor is a bed at night: it leads because the hour asks it (OR-13428), and its page would have
+// it nowhere else among the four.
 export interface MarkedOut { ranked?: string[]; plain: boolean }
 export class MarkedLeft {
   static async measure(): Promise<ReturnType<typeof MarkedLeft.sum>> {
@@ -43,8 +44,8 @@ export class MarkedLeft {
     const left = Object.values(glance.lenses).flatMap(lens => lens.promoted).filter(row => !led.has(row.choice));
     const bare = glance.acts.filter(act => !act.aspects.length
       && !(act.command?.startsWith('travel:') && DoableJourneys.unmapped(ScreenModel.build(session.campaign), act.command)));
-    const last = bare.filter(act => !act.weighs);
-    const plain = bare.some(act => act.why !== 'answer' && act.why !== 'favour'
+    const last = bare.filter(act => !act.weighs && act.why !== 'night');
+    const plain = bare.some(act => act.why !== 'answer' && act.why !== 'favour' && act.why !== 'night'
       && !(act.why === 'held' && act.weighs)) && left.some(row => row.aspects.length);
     const ranked = last.length > 0 && left.some(row => row.aspects.length || row.weighs);
     return ranked || plain ? { plain, ...ranked ? { ranked: last.map(act => act.why) } : {} } : undefined;

@@ -11,6 +11,8 @@ import { Promotion } from './promotion';
 
 // A row that may be a way: its command, its exit, its choice, and the aim it is drawn for.
 type Way = { choice: string; command?: string; exit?: string; aim?: string };
+// What an aim is about: the place its own, and every aim held about it.
+interface About { places: ReadonlySet<string>; aims: ReadonlySet<string> }
 // Where the company is shut in: here (the place, who and what is in it), and where its barred ways go.
 interface Confined { here: ReadonlySet<string>; beyond: ReadonlySet<string> }
 // The journey held by the host (see EngineHost.bound), and whether the game was just taken up again.
@@ -46,7 +48,11 @@ export class HeldActs {
     // barrow; and a commoner who had chosen the tower had been drawn off it, first of all, at every place it waited.
     // And before the ways it leads by itself, where they are all there is (beside), and any other at a risk (OR-13097).
     const only = !!before && this.leading(kept, pull, screen);
-    const at = kept.findIndex(a => only || !before ? a.tier > 0 : before.has(a.why) || AimBesides.risks(a));
+    // Nor before what the page says will not wait, in gold, or what else answers it: a man bitten had asked for his
+    // hand to be seen to, and "To the moor", an errand's, was led over the seeing to it.
+    const need = continuance?.need && kept.find(a => a.continues)?.why;
+    const at = kept.findIndex(a => only || !before ? a.tier > 0 && a.why !== need
+      : before.has(a.why) || AimBesides.risks(a));
     const i = at < 0 ? kept.length : at;
     // Nor, one that leads out of here, before what is next to ask whoever is spoken to (HeldLead.fold).
     const said = heard ? Math.max(i, kept.findLastIndex(a => a.why === 'talking') + 1) : i;
@@ -99,28 +105,31 @@ export class HeldActs {
     // Nor every lead there is, where the aim is offered beside one followed that waits: whoever keeps to theirs had
     // been left with nothing but the offer (at the fallen stones, the way back to the landing, for the ring tower).
     if (screen?.aims?.some(a => a.followed) && this.leading(acts, pull, screen)) { return new Set(); }
-    const places = HeldActs.own(screen, pull.aim);
-    return new Set(acts.filter(a => HeldActs.leadsBy(a, pull, places) && !this.named(a, continuance))
+    const about = HeldActs.own(screen, pull.aim);
+    return new Set(acts.filter(a => HeldActs.leadsBy(a, pull, about) && !this.named(a, continuance))
       .map(a => a.choice));
   }
   // Whether it is the row the page names for the aim followed: its step, or its way said to be at a risk
   // (AimLed.inward). "To the back-stone: your aim's way, at a risk" had no row beside another errand that goes by it;
   // nor had the setting out for the barrow, the gold itself, where the keeper had just asked for the delver lost there
   // (OR-12370).
-  private static named(a: Promoted, continuance?: Continuance): boolean {
+  static named(a: Promoted, continuance?: Continuance): boolean {
     return !!continuance && ('witness' in continuance ? a.choice === continuance.witness
       : Guarded.risky(a.label, true) === continuance.said);
   }
   // Whether every act led is a way the aim to take up leads by.
   private static leading(acts: readonly Promoted[], pull: Promoted, screen?: Pick<Screen, 'aims'>): boolean {
-    const places = HeldActs.own(screen, pull.aim);
-    return pull.choice.startsWith('follow:') && acts.every(a => HeldActs.leadsBy(a, pull, places));
+    const about = HeldActs.own(screen, pull.aim);
+    return pull.choice.startsWith('follow:') && acts.every(a => HeldActs.leadsBy(a, pull, about));
   }
   // The place the aim is about itself, its most particular (Undertakings.places: what its words or condition name
-  // first): never what it lies in or passes by, the town round it or a site's outside, which other ways go into.
-  static own(screen: Pick<Screen, 'aims'> | undefined, aim?: string): ReadonlySet<string> {
+  // first): never what it lies in or passes by, the town round it or a site's outside, which other ways go into. And
+  // every aim held about that same place, itself among them: the way into the woods, led for what was told of the
+  // stair under the stones, stood beside the wager to go down it (OR-13284).
+  static own(screen: Pick<Screen, 'aims'> | undefined, aim?: string): About {
     const first = screen?.aims?.find(a => a.id === aim)?.places?.[0];
-    return new Set(first ? [first] : []);
+    return { places: new Set(first ? [first] : []), aims: new Set([...aim ? [aim] : [],
+      ...first ? (screen!.aims ?? []).filter(a => a.places?.[0] === first).map(a => a.id) : []]) };
   }
   // Those acts themselves, for the offer's rest (Offers.scene).
   static aside(at: Pick<Held, 'acts' | 'continuance'>, pull?: Promoted, screen?: Pick<Screen, 'aims'>): Promoted[] {
@@ -128,10 +137,10 @@ export class HeldActs {
     return at.acts.filter(a => beside.has(a.choice));
   }
   // A way (a journey or a way out of here) led for the aim, or into the place it is about.
-  static leadsBy(a: Way, pull: Pick<Promoted, 'aim' | 'choice'>, places: ReadonlySet<string>): boolean {
+  static leadsBy(a: Way, pull: Pick<Promoted, 'choice'>, about: About): boolean {
     const to = HeldActs.to(a);
     if (!to || a.choice === pull.choice) { return false; }
-    return (!!pull.aim && a.aim === pull.aim) || places.has(to);
+    return (!!a.aim && about.aims.has(a.aim)) || about.places.has(to);
   }
   // Where a row goes, where it is a way: a journey's end (travel:<place>), or a way out's (exit:<place>).
   static to(a: Way): string | undefined {
@@ -140,11 +149,11 @@ export class HeldActs {
   }
   // The places the aim to take up (the follow row among these) is about, and its row: what no way beside it may go to.
   static taken(rows: readonly { choice: string }[], screen?: Pick<Screen, 'aims'>)
-    : { pull: Pick<Promoted, 'aim' | 'choice'>; places: ReadonlySet<string> } | undefined {
+    : { pull: Pick<Promoted, 'aim' | 'choice'>; about: About } | undefined {
     const row = rows.find(r => r.choice.startsWith('follow:'));
     if (!row) { return undefined; }
     const aim = row.choice.slice('follow:'.length);
-    return { pull: { choice: row.choice, aim }, places: HeldActs.own(screen, aim) };
+    return { pull: { choice: row.choice, aim }, about: HeldActs.own(screen, aim) };
   }
   // Which aim is offered to be followed: a small story's the company has come to, or has just been told of in the town
   // it is in (near: Troubles), its own errand, else the first held (as the Notes list them).
@@ -189,21 +198,49 @@ export class HeldActs {
     const act = HeldActs.said(screen, pull), about = HeldActs.subject(screen, pull);
     const label = act ?? (about && `see about ${about}`);
     return { choice, command: choice, label: label ? HeldActs.resolving(label) : HeldActs.taking, why: 'held', aim: pull.id,
-      facets: ['here'], tier: 1, aspects: [], note: act ? 'take it up as your aim' : AimSaid.short(pull.text), marks: [] };
+      facets: ['here'], tier: 1, aspects: [], note: act ? HeldActs.resolves : AimSaid.short(pull.text), marks: [] };
   }
   static readonly taking = 'Take up this aim';
-  // The row that takes up an aim said by what it bids: a decision, never the deed.
+  static readonly resolves = 'take it up as your aim';
+  // Of the rows led that take up an aim, each says beside it which it puts off: the one followed, or, with none
+  // followed, the one set aside that still waits (SetAsideWaits). "Resolve to pick the wild thyme", first and lit, had
+  // taken the place of the search for a sister, and "Resolve to ask Alarion what work is chalked on the board", in gold
+  // under her own aim, did it again (OR-12477; impatient-presser-v3-12, P147 and P153). Pressed, it says that one is
+  // kept (made).
+  static puttingOff(acts: Promoted[], { aims = [], map }: Pick<Screen, 'aims' | 'map'>, aside?: string): Promoted[] {
+    const off = aims.find(a => a.followed) ?? aims.find(a => a.id === aside);
+    if (!off) { return acts; }
+    const said = `putting off ${this.aimNamed({ map }, off)}`;
+    return acts.map(a => a.aim !== off.id && (a.takes || a.choice.startsWith('follow:'))
+      ? { ...a, note: a.note && a.note !== HeldActs.resolves ? `${a.note}, ${said}` : said, off: true } : a);
+  }
+  // The row that takes up an aim said by what it bids: a decision, never the deed; or, where it goes there too
+  // (HeldWay), the setting out.
   static resolving(act: string): string { return `Resolve to ${act.charAt(0).toLowerCase()}${act.slice(1)}`; }
+  static settingOut(act: string): string {
+    const going = /^Go (?:out )?(.+)/.exec(act)?.[1];
+    return `Set out ${going ?? `to ${act.charAt(0).toLowerCase()}${act.slice(1)}`}`;
+  }
+  // The same of an aim whose words bid nothing (a wager's), by where it leads; no name known for that, the way itself,
+  // the aim's words beside it as they were.
+  static settingOn(screen: Pick<Screen, 'map'>, aim: { places?: string[] }, way: string): { label: string; note?: string } {
+    const there = this.there(screen, aim);
+    return there ? { label: `Set out for ${there}`, note: way } : { label: way };
+  }
   // Its telling when pressed (PlaySession.follow): that an aim is taken up, never the deed done ("You set your mind to
   // it" had read as doing it, OR-8003), and which: "You make it your aim." had left the player to ask what (the owner,
   // 28 December: "make _what_ your aim? How would I confirm that"), the row that said it gone from the page by then.
   // Its "your aim" is a link of the page's own (Told.Link, OR-11131), which opens the aside at it; any other client
   // says the words alone, as it does of every link.
-  static made(aim: string): string {
-    const act = AimSaid.act(aim);
-    return act ? `You make it [[your aim|${AimSaid.link}]] to ${act.charAt(0).toLowerCase()}${act.slice(1)}.`
+  // before: the aim followed until then, where it is held still: that it is kept is said with it. "Resolve to ask
+  // Aiden" had taken the tuning-stone's place with no word of it, and was thought to have lost it (OR-13387).
+  static made(aim: string, before?: string): string {
+    const act = AimSaid.act(aim), was = before && AimSaid.act(before);
+    const told = act ? `You make it [[your aim|${AimSaid.link}]] to ${this.lower(act)}.`
       : `You take up [[an aim|${AimSaid.link}]]: ${AimSaid.told(aim)}`;
+    return before ? `${told} The one before it${was ? `, to ${this.lower(was)},` : ''} is kept among your aims.` : told;
   }
+  private static lower(act: string): string { return `${act.charAt(0).toLowerCase()}${act.slice(1)}`; }
   // An aim as a row that follows it names it, among others held: by what it bids, else by whom or what its words
   // are about, else by them. "Follow Twelve coin says you will not go down…" and "Follow Go down the stair" had been
   // rows (careful-reader-v3-13, P76; OR-12764).

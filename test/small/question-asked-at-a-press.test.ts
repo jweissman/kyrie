@@ -132,7 +132,6 @@ describe('a row of the four titled by a question', () => {
     // Asked, with nothing more of his that bears on it, it is led for no longer.
     await t.perform('talk_to(t__captain)');
     await t.perform('t__captain_ship');
-    await t.perform('take_leave(t__captain)');
     expect(gold('place')).toEqual([]);
   });
   // Left unanswered, it is theirs still (OR-10821): remarked on as the company goes, and asked again as it comes back,
@@ -164,15 +163,16 @@ describe('a row of the four titled by a question', () => {
     expect(await said('Talk to Nell')).toMatch(/Nell.* ‘What brings you up here\?’$/);
   });
   // A question of two answers left a row for one thing more and the turn to the rest as a fifth (OR-10825): four at
-  // most (DR-267), the answers and the turn, and what else can be said is on the pages after, without them.
+  // most (DR-267), the answers and the turn, and what else can be said is on the pages after, without them. Its first
+  // page says the first of them already, and the turn has what is left (OR-13406).
   it('keeps to four rows under a question of two answers, the rest a page on', async () => {
     const more = ['bread', 'road', 'dog'].map(x => `Topic nell_${x} with nell "Ask Nell about the ${x}" when true once {
       Says "'Ask me tomorrow,' says Nell.". }`).join('\n');
     const t = await Tiny.start(porch.replace('  Goal false.', `${more}\n  Goal false.`), { horizon: [] });
     await t.perform(t.campaign.offered().find(a => a.name.startsWith('Talk to Nell'))!.id);
     const talk = () => asked(t).question.talk!, labels = () => talk().rows.map(r => r.label);
-    expect(labels()).toEqual(['Say you have come for herbs', 'Say you would rather not say', 'Take your leave',
-      'Something else… (1 of 3)']);
+    expect(labels()).toEqual(['Say you have come for herbs', 'Say you would rather not say', 'Ask about the weather',
+      'Something else…']);
     const seen = new Set<string>(labels());
     for (let i = 1; i < 5; i++) {
       await t.session.command({ key: talk().rows.at(-1)!.command! });
@@ -183,6 +183,27 @@ describe('a row of the four titled by a question', () => {
       'Ask about the dog', 'Say you have come for herbs']));
     // And her question is hers: never a row of the company's, to be asked again.
     expect([...seen].filter(l => l.startsWith('Nell asks'))).toEqual([]);
+  });
+  // The aim's gold led to her, and her talk had it nowhere: three answers of the company's to what she asks left the
+  // page one row more, which another question took (the second expedition, 29 December: Finnan, gold, and no act of his
+  // the gold's). It is on her page beside the answers, before any other colour.
+  it('keeps the aim\'s question on the page beside the answers to theirs', async () => {
+    const t = await Tiny.start(porch.replace('  Goal false.', `
+      Entity well: fact "The well is dry.". Entity road: fact "The road is out.". Relation gone(group).
+      ${['road', 'well'].map(x => `Topic nell_${x} with nell "Ask Nell about the ${x}" when not knows(actor, ${x}) once {
+        Says "'Out,' says Nell.". On discuss { Assert knows(actor, ${x}). } }`).join('')}
+      Topic nell_stones with nell "Say you are going up to the stones" answering nell_asks when true {
+        Says "'Then keep to the ride,' says Nell.". }
+      Objective water when not (knows(party, well) and knows(party, road)) "Find out about the well and the road.".
+      Goal gone(party).`), { horizon: [] });
+    await t.perform('follow:t__water');
+    const place = asked(t).question.place!, row = place.rows[0]!;
+    expect(place.depths?.[row.id]?.title).toBe('Ask Nell about the road');
+    await t.perform(row.command!);
+    const { rows, marks } = asked(t).question.talk!;
+    const gold = rows.slice(0, 4).filter(r => marks[r.id]?.some(l => l.witnesses.some(w => w.aspects.includes('undertaking'))));
+    expect(gold.map(r => r.label)).toEqual(['Ask about the well']);
+    expect([rows.slice(0, 4).filter(r => r.answer).length, t.glance.continuance?.kind]).toEqual([3, 'step']);
   });
   // One who speaks as the company comes up has opened the talk (OR-10832): the innkeeper of Riverview said "Work?" and
   // told of the notice, and then "Yes?", without hurry. Come back to later, she greets it as anyone does.
@@ -198,8 +219,9 @@ describe('a row of the four titled by a question', () => {
     await said('Take your leave');
     expect((await said('Talk to Nell')).join(' ')).toMatch(/Nell/);
   });
-  // What bears a colour is on the page her own row's colour promised, in the turn's place (test/thread-census: Finnan's
-  // two answers had put his blue question a page on).
+  // What bears a colour is on the page her own row's colour promised (test/thread-census: Finnan's two answers had put
+  // his blue question a page on). The row left beside it is the next there is to say, and the rest waits with them, as
+  // it had beside three answers (OR-13406: what was left was turned through a row at a time, six pages of it).
   it('keeps what bears a colour beside two answers, and the rest until she is answered', async () => {
     const more = `Entity well: fact "The well is dry.".
       Topic nell_bread with nell "Ask Nell about the bread" when true once { Says "'Ask me tomorrow,' says Nell.". }
@@ -209,10 +231,9 @@ describe('a row of the four titled by a question', () => {
     await t.perform(t.campaign.offered().find(a => a.name.startsWith('Talk to Nell'))!.id);
     const labels = () => asked(t).question.talk!.rows.map(r => r.label);
     expect(labels()).toEqual(['Say you have come for herbs', 'Say you would rather not say', 'Ask about the well',
-      'Take your leave']);
+      'Ask about the weather']);
     await t.perform(t.campaign.offered().find(a => a.name.startsWith('Say you would rather'))!.id);
-    expect(labels()).toEqual(expect.arrayContaining(['Ask about the well', 'Take your leave']));
-    expect(labels()).toHaveLength(4);
+    expect(labels()).toEqual(['Ask about the weather', 'Ask about the well', 'Ask about the bread']);
   });
   // The row is the talk, marked as the talk in every client: the page's four (Question.marks.led, which
   // GlanceStage.marked reads) and the place's question (the terminal's, the runner's) bear the one mark.

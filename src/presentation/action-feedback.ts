@@ -5,15 +5,14 @@ import { Narration, type Tidied } from './narration'; import { FightFates } from
 import { Conditions } from '../ports/conditions';
 import { Undertakings } from './undertakings';
 import { Sentences } from './sentences';
-import { BandNames } from '../narrative/band-names';
 import type { CampaignView } from '../campaign-view'; import { ToldWitness, type CampaignEvent } from '../record';
 import { PlayerView, type PlayerSnapshot } from './player-view';
 import { CombatPresenter } from './combat-presenter';
-import { Fought } from './fought';
+import { Fought } from './fought'; import { LightWaning } from './light-waning'; import { Presence } from './presence';
 import { Outmatched } from './outmatched';
 import { Stories } from './stories';
 import { FictionalTime } from '../time';
-import { type Operator, type Predicate, ObservationText, Delta } from 'kyr-lang';
+import { EntityIndex, LineIndex, type Operator, type Predicate, ObservationText, Delta } from 'kyr-lang';
 import { Itineraries } from './itinerary';
 import { Telling } from '../narrative/telling'; import { Days } from '../narrative/days'; import { Answers } from '../narrative/answers';
 import { RuleWords } from '../narrative/rule-words'; import { Spoken, type Greeted } from './spoken'; import { AimMet } from './aim-met'; import { LitPlace } from './lit-place'; import { ToldConsequences } from './told-consequences';
@@ -38,7 +37,8 @@ type Taught = { id: string; text: string; credit?: true };
 // used: of each event a thing's use brought about (an act whose source is a thing: a torch lit), the thing.
 type At = { names: Parameters<typeof CombatPresenter.format>[1]; fight: boolean;
   bouts: ReadonlyMap<CampaignEvent['combat'][number], number>;
-  used?: ReadonlyMap<CampaignEvent['combat'][number], string>; passed?: ReturnType<typeof LineMoments.passed> };
+  used?: ReadonlyMap<CampaignEvent['combat'][number], string>; passed?: ReturnType<typeof LineMoments.passed>;
+  rehearsed?: true };
 // A count the act moved (coin, rations): what it is called, what there was and what there is (OR-5201: kept by its
 // fields where it is made, never written as words and read back).
 export interface Tally { name: string; from: number; to: number }
@@ -103,6 +103,8 @@ export interface ActionFeedback {
   given?: string[];
   // The aim followed, past doing: what it stood on has gone (AimsConcluded).
   past?: string;
+  // The aim followed, put off by one that comes before it (AimsConcluded).
+  waits?: string;
   // The aim followed, over by nothing the record can name, with none followed in its place (AimMet).
   over?: string;
   // Light brought by it to where the company stood in the dark (LitPlace).
@@ -256,10 +258,10 @@ export class ActionFeedbackView {
   // again by the name it goes by once learned.
   private static shown(campaign: CampaignView, taught: { id: string; text: string }[]):
     Map<string, string | undefined> {
-    const entities = campaign.module.entities;
+    const { byId } = EntityIndex.of(campaign.module.entities);
     return new Map(taught.flatMap(t => {
       const o = this.observation(campaign, t.id);
-      const fact = o?.teaches ? entities.find(e => e.id === o.teaches) : undefined;
+      const fact = o?.teaches ? byId.get(o.teaches) : undefined;
       return o && fact ? [[fact.id, fact.name === o.text ? t.text : undefined] as const] : [];
     }));
   }
@@ -303,7 +305,7 @@ export class ActionFeedbackView {
     // of it is told before the fight, not lost (two cold players learned the brood was burned only from the reward).
     const split = event.prelude?.fought ?? 0, onset = event.prelude?.response;
     const at = { names, fight: event.combat.some(e => e.type === 'initiative'), bouts: LineMoments.bouts(event.combat),
-      passed: LineMoments.passed(event) };
+      passed: LineMoments.passed(event), ...event.rehearsed ? { rehearsed: event.rehearsed } : {} };
     if (!event.prelude) { return this.blows(event.combat, before, at); }
     // And the roll of what was done, before what came of it: a warning-off failed into a fight told no roll (CL-10).
     const rolled = event.combat.slice(0, split).filter(e => e.type === 'check').map(e => this.line(e, at));
@@ -316,9 +318,10 @@ export class ActionFeedbackView {
   // A line of what happened made from its event (dice: whether a blow's are said), with what it is and gained; a roll
   // made outside a fight (a check; a save where the act was no fight) is marked as one.
   private static line(e: CampaignEvent['combat'][number], at: At, dice = true): FeedbackLine {
-    const text = CombatPresenter.format(e, at.names, dice);
-    return { text, ...ToldWitness.line(e), ...LineMoments.moment(e, at.names), ...Narration.gain(e, at.names),
-      ...e.type === 'gain' && e.item ? { item: e.item } : {},
+    const text = CombatPresenter.format(e, at.names, dice), { left, ...moment } = LineMoments.moment(e, at.names);
+    // What a bout with straw or a glass's doubles did is nobody's loss: "It cost you 5 HP (5 left)", of one unhurt.
+    return { text, ...ToldWitness.line(e), ...moment, ...left && !at.rehearsed ? { left } : {},
+      ...Narration.gain(e, at.names), ...e.type === 'gain' && e.item ? { item: e.item } : {},
       ...at.bouts.has(e) ? { bout: at.bouts.get(e)! } : {},
       ...e.type === 'status' && at.used?.get(e) ? { used: at.used.get(e)! } : {},
       ...e.type === 'check' || (e.type === 'save' && !at.fight) ? { rolled: true as const } : {} };
@@ -357,7 +360,7 @@ export class ActionFeedbackView {
   // What lasting conditions ran out in an event, in the words they are told by (a leg of a journey: see Travel).
   static lapses(campaign: CampaignView, event: CampaignEvent): string[] {
     if (!event.combat.length) { return []; }
-    const names = Fought.told(campaign, [event], BandNames.of(campaign));
+    const names = Fought.told(campaign, [event], Fought.called(campaign));
     return this.lapsed(event, names).lapsed ?? [];
   }
   // What ran out in it, and what a journey's legs before it brought, where it is a journey's last (see Travel.way).
@@ -367,9 +370,11 @@ export class ActionFeedbackView {
       .filter(p => paying.has(p.id.split('@')[0]!)).map(p => p.id);
     return paid.length ? { paid } : {};
   }
-  private static ran(event: CampaignEvent, names: Parameters<typeof CombatPresenter.format>[1]): Pick<ActionFeedback,
-    'lapsed' | 'way'> {
-    return { ...this.lapsed(event, names), ...event.way?.length ? { way: [...event.way] } : {} };
+  // waning: a light in its last minutes, told as one run out is.
+  private static ran(event: CampaignEvent, names: Parameters<typeof CombatPresenter.format>[1], waning: string[]):
+    Pick<ActionFeedback, 'lapsed' | 'way'> {
+    const lapsed = [...this.lapsed(event, names).lapsed ?? [], ...waning];
+    return { ...lapsed.length ? { lapsed } : {}, ...event.way?.length ? { way: [...event.way] } : {} };
   }
   // What lasting conditions ran out (a light, a ward): by the event, and the condition's lifetime; and what the company
   // lost once its fight was over (ToldWitness.after), which the fight's own page, closed at its end, does not tell.
@@ -390,7 +395,7 @@ export class ActionFeedbackView {
   // fact's own text is the journal's (the page read the fact before the rule's words: the register's NAR-10).
   private static spoken(campaign: CampaignView, event: CampaignEvent): Set<string> {
     const heard = new Set((event.perceptions ?? []).filter(p => p.kind === 'event').map(p => p.id.split('@')[0]!));
-    return new Set((campaign.module.rules ?? []).filter(r => r.teaches && heard.has(r.id)).map(r => r.teaches!));
+    return new Set(LineIndex.of(campaign.module.rules).picked(heard).flatMap(r => r.teaches ?? []));
   }
   private static session(event: CampaignEvent, after: PlayerSnapshot, before: PlayerSnapshot): ActionFeedback {
     return { attempt: event.response ?? event.action, result: event.response ?? '', resources: [], time: '',
@@ -423,16 +428,16 @@ export class ActionFeedbackView {
   // A fight told after it names a band's members by the band (see BandNames), not by their numbers in it: drawn only
   // where something of a fight is told (every creature the world holds had been drawn as a fighter for each act).
   private static named(campaign: CampaignView, event: CampaignEvent): Parameters<typeof CombatPresenter.format>[1] {
-    return Fought.told(campaign, [event], event.combat.length > 0 ? BandNames.of(campaign) : undefined);
+    return Fought.told(campaign, [event], event.combat.length > 0 ? Fought.called(campaign) : undefined);
   }
   // after: what is perceived now, as the one who asks has it read (a journey's leg, PlayerView.glimpse).
   static read(campaign: CampaignView, event: CampaignEvent, before: PlayerSnapshot,
     after = PlayerView.observe(campaign)): ActionFeedback {
-    const action = campaign.operator(event.action);
+    const action = campaign.operator(event.action), split = event.prelude?.fought;
     // A command of the session that is no act of the world (an aim chosen to follow): said as it was.
     if (!action) { return this.session(event, after, before); }
-    const names = this.named(campaign, event);
-    const combat = this.fights(event, before, names), split = event.prelude?.fought;
+    const names = this.named(campaign, event), combat = this.fights(event, before, names);
+    const waning = LightWaning.told(before, after, !!after.location && Presence.unlit(campaign, after.location.id));
     const learned = after.knowledge.filter(k => !before.knowledge.some(b => b.id === k.id));
     // What taught the company something is what it saw, though once it knows, the place no longer shows it so.
     const taught = ActionFeedbackView.taught(campaign, event)
@@ -440,10 +445,10 @@ export class ActionFeedbackView {
     const shown = ActionFeedbackView.shown(campaign, taught), spoken = ActionFeedbackView.spoken(campaign, event);
     const unsaid = learned.filter(k => !spoken.has(k.id) && !shown.has(k.id));
     const changed = this.changed(campaign, event, { before, after, taught, known: new Set(learned.map(k => k.id)) });
-    const old = new Set(before.choices.map(c => c.id)), now = new Set(after.choices.map(c => c.id));
+    const old = this.standing(event, before), now = new Set(after.choices.map(c => c.id));
     const arose = ActionFeedbackView.aims(before, after, ActionFeedbackView.errands(campaign, before, after));
     const { aims, offered, offeredIds, amended } = arose, taken = this.begun(campaign, before, arose.taken);
-    const battleResult = FightFates.ended(event.combat, before, after);
+    const battleResult = FightFates.ended(event.combat, before, after, names);
     // A try or a search that turns up nothing says so, rather than leaving the player to wonder.
     const quiet = ActionFeedbackView.probes.includes(action.schema ?? '') && action.schema !== 'search' && !learned.length && !changed.length
       && !combat.length && !RuleWords.said(event).length;
@@ -472,9 +477,9 @@ export class ActionFeedbackView {
     return { resources, attempt: this.attempt(campaign, event, before),
       result: FictionalTime.prose(warned ? `${result} ${warned}`.trim() : result), ...fallback && !warned ? { fallback } : {},
       time: this.time(before, { elapsed: event.elapsed, minutes: after.minutes }),
-      immediate: [...combat, ...PlayerView.chronicle(campaign).filter(e => e.kind === 'npc'
+      immediate: [...combat, ...waning.map(text => ({ text })), ...PlayerView.chronicle(campaign).filter(e => e.kind === 'npc'
         && e.at > before.elapsed && e.at <= event.elapsed).map(e => ({ text: `You witness: ${e.text}`, witnessed: e.text }))],
-      ...this.ran(event, names), discoveries: learned.map(k => shown.get(k.id) ?? k.text),
+      ...this.ran(event, names, waning), discoveries: learned.map(k => shown.get(k.id) ?? k.text),
       ...facts !== undefined ? { fromFacts: { ids: unsaid.map(k => k.id), warning: warned } } : {},
       learned: learned.map(k => k.id), ...this.leads(campaign, learned, new Set(before.knowledge.map(k => k.id))),
       ...!response && battleResult ? { ended: true, ...FightFates.downed(event.combat, before, after),
@@ -493,6 +498,10 @@ export class ActionFeedbackView {
       ...AimMet.of(before, after, () => ToldConsequences.units(campaign, event)),
       ...AimMet.given(after, Undertakings.taken(campaign, event.action, arose.arisen)),
       shown: before.observations.map(o => o.text), ...LitPlace.lit(before, after) };
+  }
+  // What could be done before it: to talk again to somebody whose talk it ended (TalkOver) is nothing an act opened.
+  private static standing(event: CampaignEvent, before: PlayerSnapshot): Set<string> {
+    return new Set([...before.choices.map(c => c.id), ...(event.parted ?? []).map(who => `talk_to(${who})`)]);
   }
   private static closed(before: PlayerSnapshot, after: PlayerSnapshot): { closed?: string } {
     const was = before.followed;

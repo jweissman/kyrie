@@ -146,7 +146,8 @@ export class ScenarioWord {
     const id = role && at.placement.bindings[role], site = at.region.sites.find(s => s.id === id);
     if (!id) { return; }
     this.names(fact, site, at);
-    at.lines.push(...this.word('leads', { fact, place: this.named(`{${role}}`, at.placement, at).slice(1, -1) }));
+    const place = this.named(`{${role}}`, at.placement, at).slice(1, -1);
+    at.lines.push(...this.word('leads', { fact, place, until: `been(party, ${place})`, go: JSON.stringify(`Go to {${place}}.`) }));
     const zone = RegionGeography.atlas(at.region).zones.find(z => z.id === site?.zone);
     for (const way of [...zone ? RegionZones.told(at.region, zone, site!.part ?? 0) : [], ...site ? [`${id}_track`] : []]) {
       const local = `by_${way}`;

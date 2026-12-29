@@ -45,11 +45,12 @@ describe('the keeper of the vault', () => {
     expect(vault.gold).not.toContain('region__s1_u_keeper/0:Attack');
     expect(PlayerView.choices(c).some(x => x.choice.id.startsWith('attack(region__s1_u_keeper'))).toBe(true);
     // Back in the undercroft, the stair down is no step of the aim's, and the need says why. The gold is the way out to
-    // the hand at the landing it says to ask (OR-11544): it had been nothing, whoever would come along only named.
+    // the hand it says to ask (OR-11544): it had been nothing, whoever would come along only named; and as far as the
+    // cellar it is known ground, walked whole (OR-13449).
     await Played.leg(s, 'go(region__s1_u_vault_stair,region__s1_u_undercroft)');
     const undercroft = look();
     expect(undercroft.place).toBe('the undercroft');
-    expect(undercroft.gold).toEqual(['exit:region__s1_u_drain']);
+    expect(undercroft.gold).toEqual(['travel:region__s1_u_cellar']);
     expect(undercroft.need.join(' ')).toMatch(/beyond (you as you are|the company as it is)/);
   }, 600000);
 });

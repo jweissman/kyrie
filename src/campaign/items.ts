@@ -32,8 +32,11 @@ export class Items {
       if (!creature.state.hp) { throw new Error('Dead creatures cannot collect items'); }
       const inventory = (creature.state.inventory ??= []), slot = worn ? store.catalog.get(definition).slot : undefined;
       const free = !!slot && !inventory.some(i => i.equipped && store.catalog.get(i.definition).slot === slot);
-      inventory.push({ id, definition, ...free ? { equipped: true } : {} });
-      lease.commit(lease.creatures);
+      const kept = store.loose.get(id);
+      if (kept && kept.item.definition !== definition) { throw new Error('Cannot replace instantiated item identity'); }
+      inventory.push({ ...kept?.item, id, definition, ...free ? { equipped: true } : {} });
+      if (kept) { creature.state.conditions = creature.state.conditions.concat(kept.spells); }
+      store.loose.collect(id, () => lease.commit(lease.creatures));
       return [{ type: 'gain', turn: 0, actor: owner, target: owner, detail: label ?? store.catalog.get(definition).name, amount: 1,
         item: id }];
     } finally { lease.release(); }
@@ -171,14 +174,16 @@ export class Items {
       return [];
     } finally { lease.release(); }
   }
-  static drop(store: CreatureStore, owner: string, id: string): CombatEvent[] {
+  static drop(store: CreatureStore, owner: string, id: string, use: 'keep' | 'spend' = 'keep'): CombatEvent[] {
     const lease = store.acquire([owner]);
     try {
       const creature = lease.creatures[0]!, item = creature.state.inventory?.find(i => i.id === id);
       if (!item || !creature.state.hp) { throw new Error('Cannot release unowned item'); }
       creature.state.inventory = creature.state.inventory!.filter(i => i.id !== id);
+      const spells = creature.state.conditions.filter(s => WeaponMagic.on(s, id));
       WeaponMagic.move(id, creature);
       lease.commit(lease.creatures);
+      if (use === 'keep') { store.loose.put(item, spells); }
       return [];
     } finally { lease.release(); }
   }

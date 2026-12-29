@@ -74,7 +74,7 @@
   {
    "id": "OR-417", "date": "2026-11-24", "found": "the owner's play",
    "what": "the page's lead went round: \"bouncing between two adjacent hexes endlessly\"; seven of fifteen seeds looped",
-   "class": "hard-lock", "spec": "test/no-lead-round.test.ts", "seek": "lead-round"
+   "class": "hard-lock", "spec": "test/gold-rounds.test.ts", "seek": "lead-round"
   },
   {
    "id": "OR-2550", "date": "2026-11-29", "found": "the owner's play of the Spectrum",

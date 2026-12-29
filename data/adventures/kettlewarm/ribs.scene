@@ -1,0 +1,75 @@
+---
+id: kettlewarm
+title: The Wake at Kettlewarm
+cast: brazier (the Brazier, she)
+---
+// ── The Brazier ────────────────────────────────────────────────────────────────────────────────────────────────
+// She is spoken to only as the wake speaks to her: she is in the cast, and is nobody's to talk to until she talks.
+SITUATION brazier-here at ribs
+[id brazier_breath] [when not decided()] [as ambience] *The wall of her rises and falls so slowly that you have to look at a lantern to be sure.*
+[id brazier_warm] [when not lost()] [as ambience] *The warm of her flank comes through your sleeve.*
+---
+THING body: her body, at ribs
+Wonder natural unique for aesthetic, scientific "She lies across the head of the dale from the Ribs to the tail, a hill of scale the colour of old copper, with a village built into the folds of her. Her flank is warm to the hand all the way up. Her breath does not stir the loaves laid at her foot.".
+LYING. The ribs rise round you like the roof of a barn. Loaves lie along the stone, and lanterns, and a heap of small things people have left: a thimble, a horseshoe, a child's boot. The warmth comes off the wall of her in waves.
+STIRRING. The ribs rise round you. The air is warmer than it was, and a smell of hot iron comes and goes. One lantern at the foot has gone out, and nobody has relit it.
+CUT. The ribs stand open to the night.
+KEPT. The ribs rise round you like the roof of a barn. A bench has been set under them, with a cushion on it, and a list of names is nailed to the end. The warmth comes off the wall of her in waves.
+Tries listening.
+---
+SCENE the-ribs at ribs when not decided()
+* Take a shift at her side, as the village does [id sit_shift; once; 20 minutes]
+    *You sit on the warm stone with your back to a rib. Nothing happens. You are not sure what you expected. After twenty minutes a woman with a pie-dish comes to relieve you, and you give up the place to her, and feel a little foolish at how much you did not want to.*
+* Stay at her side for a full hour [id sit_hour; once; 1 hour; when knows(party, rota) or knows(party, dill_hint) or done(sit_shift)]
+    *The other households come and go. Dill stays on her stool. You stay where you are, and the lanterns burn lower, and when the cold of the stone comes up through your coat, you are almost asleep.*
+    *Then, under the ribs, under the floor of your own breath, there is a sound. It is slow as a barn door in a wind. A long time goes by. Then it comes again.*
+    (learn heartbeat)
+* Say to her what Hettie told you of the warm side [id say_hettie; once; 5 minutes; when knows(party, t_hettie)]
+    *You tell her about the school, and the turning in her sleep. You say it plainly. The wall of her is warm, and does not change.*
+    (saidHettie) (heardTruths +1)
+* Say to her what Wystan told you of hitting harder [id say_wystan; once; 5 minutes; when knows(party, t_wystan)]
+    *You tell her that every midsummer she said it low, under the pipes: hit me harder. You tell her he always did. A lantern at the foot of the ribs gutters and recovers.*
+    (saidWystan) (heardTruths +1)
+* Say to her what Marjory told you of Candlemas [id say_marjory; once; 5 minutes; when knows(party, t_marjory)]
+    *You tell her about the seven breaths, and the beds, and the count that has never been wrong by a day.*
+    (saidMarjory) (heardTruths +1)
+* Say to her what Dill told you of the washing-song [id say_dill; once; 5 minutes; when knows(party, t_dill)]
+    *Dill, on her stool, turns her face away and pretends to be busy with the slate. You tell the Brazier that the tune was wrong again, and that someone corrected it.*
+    (saidDill) (heardTruths +1)
+* Say to her what Quail told you of the bells at Gaunt [id say_quail; once; 5 minutes; when knows(party, t_quail)]
+    *You tell her about the Minster steps. You tell her the bells rang without a rope. You say a verger's daughter looked up, and has been looking up since.*
+    (saidQuail) (heardTruths +1)
+---
+SCENE the-ribs-stir at ribs when heardTruths() >= 2 and not decided()
+* Look at her eye [id look_eye; once; 1 minute]
+    *The nearest lid, which is the size of a barn door, has come open the width of a finger. There is a slow gold line in it, and it moves a little, the way a lantern moves when someone has put a hand near.*
+    (learn eye_open)
+---
+SCENE the-ribs-kept at ribs when kept()
+* Take an hour at her side [id sit_after; once; 1 hour]
+    *You put your name on the list, and sit, and tell her about the road. Nobody relieves you until the hour is done. Under the ribs, under the floor of your own breath, there is a sound, slow as a barn door in a wind. It comes twice, which it is not supposed to do.*
+---
+// ── The third dusk ──────────────────────────────────────────────────────────────────────────────────────────────
+SCENE the-third-dusk at ribs when dusk3() and cutStopped() and not decided()
+*The dusk comes down through the ribs. The whole dale has climbed the stair, and stands among them in its good clothes, four hundred and eleven people holding lanterns, and nobody says the wake is done.*
+*The great lid lifts. Gold, and a pupil like a doorway. She looks at the dale, one house at a time, for a very long time. Hettie Thurrow takes off her hat. Behind her somebody begins to cry, and stops, because it is not the occasion.*
+*Then she looks at you.*
+BRAZIER (says the Brazier). Sit down. You have been saying things at me for three days, and I should like to say one.
+BRAZIER. I am old. I have been a kettle and a wall and a pageant for forty-one years. I wished to know if there was a dale in it, as well. I could not ask. One has to lie very still, and be said to.
+*The eye closes and opens. The breath that comes with it moves every flame in the Ribs the one way.*
+[when saidHettie(party)] BRAZIER. The school. I turned over so that nobody would catch cold. You are the first to say it. I had begun to think it was the weather.
+[when saidWystan(party)] BRAZIER. Hit me harder, I said. Forty-one years. He has a bad shoulder, and I knew it, and I said it anyway.
+[when saidMarjory(party)] BRAZIER. Seven. It is always seven. I count too.
+[when saidDill(party)] BRAZIER. The child corrects the tune. She is right to.
+[when saidQuail(party)] BRAZIER. I did not know about the bells. I did not know it was a girl.
+BRAZIER. I will do as I am told. I should like to be told by somebody who is not afraid of me.
+* Tell her she may go [id let_go; once; 10 minutes]
+    *You say that she has done enough, and that nobody here has the right to a dragon. You say it carefully, because you are not sure it is true.*
+    (Assert leaves(party).)
+* Ask her to stay, and say that the dale will keep its own fires [id ask_stay; once; 10 minutes; when pact(party)]
+    *You say that the Rows are being warmed from a kiln, that every house in the dale has put its name in the Reeve's book, and that she is wanted as a neighbour. You say it is a good deal less than she has been.*
+    (Assert stays(party).)
+* Say nothing, and let her choose [id say_nothing; once; 10 minutes]
+    *You sit. It is a long time before anybody moves.*
+    (Assert leftToHer(party).)
+---

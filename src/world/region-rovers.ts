@@ -48,9 +48,12 @@ export class RegionRovers {
       .sort((a, b) => Terrain.distance(land, a.cell!, home) - Terrain.distance(land, b.cell!, home))[0];
     const values = { r: `wr${home}r`, home: RegionTracts.id(home), folk: region.ancestry, town: town?.name ?? region.name };
     const ranges = road.filter(c => Terrain.distance(land, home, c) <= this.range);
-    // And the marches, where the roads go out of the country: as far from any town as a road goes (OR-9580).
+    // The roads those stretches are of, each a place of its own (RegionRoads), where whoever walks a road is: it had
+    // gone over the country beside them and stood on none, and 25 hours of road had met nobody (OR-12097). And the
+    // marches, where the roads go out of the country: as far from any town as a road goes (OR-9580).
+    const ways = RegionGeography.roads(region).filter(r => r.route.cells.some(c => ranges.includes(c))).map(r => r.way);
     return [...KyrTemplates.declared(section.lines, values, 'roving'), ...ranges.map(c => this.roams(values.r, c)),
-      ...this.marches(region).map(e => this.declared('haunts', values.r, e)),
+      ...[...ways, ...this.marches(region)].map(p => this.declared('haunts', values.r, p)),
       ...RegionBehind.lines(region, { ...values, home })];
   }
   // One band besides that goes about by night (roving.kyrt's night group: a pack, or the hungry dead), over a stretch

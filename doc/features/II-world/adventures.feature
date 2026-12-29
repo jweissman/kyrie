@@ -63,10 +63,10 @@ Feature: Adventures and their endings
     In: World › The town leads out
     Test: after the first return, a waymark on the old ride is noticed, nobody asked, and its track leads into the Lull
 
-  Scenario: a life on talirawe led by the page through the town, the woods and the deep never leaves the hex
+  Scenario: a life on talirawe led by the page through the village, the crypt and the deep never leaves the hex
     Spec: test/features/world/the-town-leads-out.pin.test.ts
     In: World › The town leads out
-    Test: a life on talirawe led by the page through the town, the woods and the deep never leaves the hex
+    Test: a life on talirawe led by the page through the village, the crypt and the deep never leaves the hex
 
   Scenario: on s0 writes one for each province that has one, nearest first, each read only after the first return
     Spec: test/small/town-leads.test.ts
@@ -999,6 +999,21 @@ Feature: Adventures and their endings
     In: World › The town leads on
     Test: leads a life from the first town into soulby by its sign on the green
 
+  Scenario: leads a life from the first town into lotforty by its sign on the green
+    Spec: test/features/world/the-town-leads-on.pin.test.ts
+    In: World › The town leads on
+    Test: leads a life from the first town into lotforty by its sign on the green
+
+  Scenario: leads a life from the first town into lastnote by its sign on the green
+    Spec: test/features/world/the-town-leads-on.pin.test.ts
+    In: World › The town leads on
+    Test: leads a life from the first town into lastnote by its sign on the green
+
+  Scenario: leads a life from the first town into bearsrind by its sign on the green
+    Spec: test/features/world/the-town-leads-on.pin.test.ts
+    In: World › The town leads on
+    Test: leads a life from the first town into bearsrind by its sign on the green
+
   Scenario: the hill is kept: two remember, Eluned reads the name, the valley answers
     Spec: data/adventures/leftoff/specs/hill.kyr
     Test: the hill is kept: two remember, Eluned reads the name, the valley answers
@@ -1547,6 +1562,176 @@ Feature: Adventures and their endings
     Spec: data/adventures/soulby/specs/journeys.kyr
     Test: Posy will not play the verse to a hill that is walking, or if she has not been told
 
+  Scenario: Tuck is asked how you hold up a house when nobody comes down to tell you to stop
+    Spec: data/adventures/lotforty/specs/after.kyr
+    Test: Tuck is asked how you hold up a house when nobody comes down to tell you to stop
+
+  Scenario: The nine have Larkhall: Rue Marlby is in the kitchen the morning after, and the room has gone home
+    Spec: data/adventures/lotforty/specs/after.kyr
+    Test: The nine have Larkhall: Rue Marlby is in the kitchen the morning after, and the room has gone home
+
+  Scenario: The roof is in the next field, and Tuck comes up out of the cellar
+    Spec: data/adventures/lotforty/specs/after.kyr
+    Test: The roof is in the next field, and Tuck comes up out of the cellar
+
+  Scenario: A night in one of the nine beds, over somebody who hums
+    Spec: data/adventures/lotforty/specs/after.kyr
+    Test: A night in one of the nine beds, over somebody who hums
+
+  Scenario: Under New Management: Gurda's salt buys the cellar, Wennie sets the post, Tuck walks out
+    Spec: data/adventures/lotforty/specs/first.kyr
+    Test: Under New Management: Gurda's salt buys the cellar, Wennie sets the post, Tuck walks out
+
+  Scenario: Vacant Possession: the post is set and the dealer buys a hole
+    Spec: data/adventures/lotforty/specs/first.kyr
+    Test: Vacant Possession: the post is set and the dealer buys a hole
+
+  Scenario: Not a Fixture: Tuck sits up in the cabbages for Mr. Whistler, who strikes the lot out
+    Spec: data/adventures/lotforty/specs/first.kyr
+    Test: Not a Fixture: Tuck sits up in the cabbages for Mr. Whistler, who strikes the lot out
+
+  Scenario: Not a Fixture: Mr. Whistler kneels at the vent and strikes the lot out, and the post is set after
+    Spec: data/adventures/lotforty/specs/first.kyr
+    Test: Not a Fixture: Mr. Whistler kneels at the vent and strikes the lot out, and the post is set after
+
+  Scenario: A House That Stands on Someone: the lot is withdrawn, the beam is not mended
+    Spec: data/adventures/lotforty/specs/first.kyr
+    Test: A House That Stands on Someone: the lot is withdrawn, the beam is not mended
+
+  Scenario: A House That Stands on Someone: Mrs. Nutting strikes the cellar out of her own catalogue
+    Spec: data/adventures/lotforty/specs/first.kyr
+    Test: A House That Stands on Someone: Mrs. Nutting strikes the cellar out of her own catalogue
+
+  Scenario: The Roof Comes Off: nobody acts, and the dealer buys the cellar
+    Spec: data/adventures/lotforty/specs/first.kyr
+    Test: The Roof Comes Off: nobody acts, and the dealer buys the cellar
+
+  Scenario: Split the ring: the signal Mr. Spick knows, sent back, and the chest for ten gold
+    Spec: data/adventures/lotforty/specs/first.kyr
+    Test: Split the ring: the signal Mr. Spick knows, sent back, and the chest for ten gold
+
+  Scenario: Mr. Spick's hand is read from the third row by whoever watches him and not the lots
+    Spec: data/adventures/lotforty/specs/first.kyr
+    Test: Mr. Spick's hand is read from the third row by whoever watches him and not the lots
+
+  Scenario: The chest bought back of Mrs. Nutting for sixty, of Gurda's salt
+    Spec: data/adventures/lotforty/specs/first.kyr
+    Test: The chest bought back of Mrs. Nutting for sixty, of Gurda's salt
+
+  Scenario: Rue is told what the cat was, and is not surprised
+    Spec: data/adventures/lotforty/specs/first.kyr
+    Test: Rue is told what the cat was, and is not surprised
+
+  Scenario: Osmund Thirsk says at last to somebody what Maud Ellerby never said
+    Spec: data/adventures/lastnote/specs/after.kyr
+    Test: Osmund Thirsk says at last to somebody what Maud Ellerby never said
+
+  Scenario: Osmund Thirsk is asked to Dun Rì, for whoever is not seated
+    Spec: data/adventures/lastnote/specs/after.kyr
+    Test: Osmund Thirsk is asked to Dun Rì, for whoever is not seated
+
+  Scenario: The drove-master's purse goes to whoever got the dog down
+    Spec: data/adventures/lastnote/specs/after.kyr
+    Test: The drove-master's purse goes to whoever got the dog down
+
+  Scenario: the road comes onto the green
+    Spec: data/adventures/lastnote/specs/first.kyr
+    Test: the road comes onto the green
+
+  Scenario: Tamsen finishes the phrase and Fettle gathers the dale
+    Spec: data/adventures/lastnote/specs/journeys.kyr
+    Test: Tamsen finishes the phrase and Fettle gathers the dale
+
+  Scenario: the Trial goes up the hill and Fettle works the last run
+    Spec: data/adventures/lastnote/specs/journeys.kyr
+    Test: the Trial goes up the hill and Fettle works the last run
+
+  Scenario: the company whistles all three parts with the borrowed bone
+    Spec: data/adventures/lastnote/specs/journeys.kyr
+    Test: the company whistles all three parts with the borrowed bone
+
+  Scenario: the Trial is moved and the dog is never let go
+    Spec: data/adventures/lastnote/specs/journeys.kyr
+    Test: the Trial is moved and the dog is never let go
+
+  Scenario: nobody does anything, and the Scar comes down on the Trial
+    Spec: data/adventures/lastnote/specs/journeys.kyr
+    Test: nobody does anything, and the Scar comes down on the Trial
+
+  Scenario: Tamsen takes the coach if she is not asked to the Stone
+    Spec: data/adventures/lastnote/specs/journeys.kyr
+    Test: Tamsen takes the coach if she is not asked to the Stone
+
+  Scenario: Affery Blaise has said it in front of forty people, and the Factor has gone
+    Spec: data/adventures/bearsrind/specs/after.kyr
+    Test: Affery Blaise has said it in front of forty people, and the Factor has gone
+
+  Scenario: What turned Dair's milk is gone from his yard once he is told of it
+    Spec: data/adventures/bearsrind/specs/after.kyr
+    Test: What turned Dair's milk is gone from his yard once he is told of it
+
+  Scenario: The cub is in the byre with Tam, and Affery works alone
+    Spec: data/adventures/bearsrind/specs/after.kyr
+    Test: The cub is in the byre with Tam, and Affery works alone
+
+  Scenario: Where the sow was shot and the cub left to be sold, Tam is gone by morning
+    Spec: data/adventures/bearsrind/specs/after.kyr
+    Test: Where the sow was shot and the cub left to be sold, Tam is gone by morning
+
+  Scenario: Joss Marrick, sent back to the green, lets the sow be fed
+    Spec: data/adventures/bearsrind/specs/after.kyr
+    Test: Joss Marrick, sent back to the green, lets the sow be fed
+
+  Scenario: Who Has the Nose: Tam named, the share left, Sourlow's wheels burned openly
+    Spec: data/adventures/bearsrind/specs/first.kyr
+    Test: Who Has the Nose: Tam named, the share left, Sourlow's wheels burned openly
+
+  Scenario: The Bear's Share: the sow is fed, Affery keeps her secret
+    Spec: data/adventures/bearsrind/specs/first.kyr
+    Test: The Bear's Share: the sow is fed, Affery keeps her secret
+
+  Scenario: Forty Wheels, Quietly: Sourlow's make burned by night
+    Spec: data/adventures/bearsrind/specs/first.kyr
+    Test: Forty Wheels, Quietly: Sourlow's make burned by night
+
+  Scenario: A Good Wheel Spent: the sow shows which wheels are bad
+    Spec: data/adventures/bearsrind/specs/first.kyr
+    Test: A Good Wheel Spent: the sow shows which wheels are bad
+
+  Scenario: Smoke: the sow driven out, the cub with her
+    Spec: data/adventures/bearsrind/specs/first.kyr
+    Test: Smoke: the sow driven out, the cub with her
+
+  Scenario: What the Bear Left: Joss shoots the sow
+    Spec: data/adventures/bearsrind/specs/first.kyr
+    Test: What the Bear Left: Joss shoots the sow
+
+  Scenario: A Thin Table: nothing done about the bear
+    Spec: data/adventures/bearsrind/specs/first.kyr
+    Test: A Thin Table: nothing done about the bear
+
+  Scenario: The Pink Rind: noon comes on the third day
+    Spec: data/adventures/bearsrind/specs/first.kyr
+    Test: The Pink Rind: noon comes on the third day
+
+  Scenario: The Cub in the Stable: Tam takes what the shot left
+    Spec: data/adventures/bearsrind/specs/first.kyr
+    Test: The Cub in the Stable: Tam takes what the shot left
+
+  Scenario: Affery Blaise pays in cheese, once the Factor has gone
+    Spec: data/adventures/bearsrind/specs/after.kyr
+    Test: Affery Blaise pays in cheese, once the Factor has gone
+
+  Scenario: a story come to late and by night, comes to its end on its own day, counted from the coming
+    Spec: test/come-late.test.ts
+    In: a story come to late and by night
+    Test: comes to its end on its own day, counted from the coming
+
+  Scenario: a story come to late and by night, says nothing of it to a company that has left, and says it when they are back
+    Spec: test/come-late.test.ts
+    In: a story come to late and by night
+    Test: says nothing of it to a company that has left, and says it when they are back
+
   Scenario: nobody settles it by dark, and the Bounds are seven years off
     Spec: data/adventures/bounds/specs/after.kyr
     Test: nobody settles it by dark, and the Bounds are seven years off
@@ -1870,6 +2055,119 @@ Feature: Adventures and their endings
     How: the verses dealt to their holders with the seed; Soulby a spring on, by a day's jump
     When: M22-beta, World
 
+  @OR-13232 @P3 @requirement
+  Scenario: What the Bear Left's thin parts: its Tasting is told and not stood at, and Joss Marrick wants nothing but the bounty
+    Wanted: What the Bear Left's thin parts. The Tasting it leads up to is told as an ending, by its author's direction, and
+      is not a scene to stand at: forty wheels cut, one by one, before a hill of people. Joss Marrick has no turn of his
+      own: twelve years after one bear, he shoots her or is sent back to the green. Of the three things that turn a
+      dairy's milk, one is drawn with the seed, and what each asks of Dair is a line. No person has played it | its
+      friction.md (adventure/what-the-bear-left bdf11d3da2), integrated 28 December
+    Status: open (28 Dec): mended as it was integrated: its three days are the company's own; the cause seen in the yard is
+      told to Dair, and said in the endings; a shot that misses is paid for; the days after the Tasting stand
+    How: a scene of the Tasting by the wheels that are left, each cut in its turn; Joss at the ledge with the cub in view
+    When: M22-beta, World
+
+  @OR-13239 @P3 @requirement
+  Scenario: The Last Note's thin parts: its worst end is told and not stood in, and Cob Hallam is never met
+    Wanted: The Last Note's thin parts. Where nobody moves the field and nobody finishes the phrase, the Scar comes down on
+      four hundred people in four lines, and there is nothing to be done there in the hour after. Cob Hallam, who took the
+      dog a bacon rind, and the Rì's drove-master with his purse are named and never met. What goes amiss at the Trial is
+      two dice for its comedy, and turns nothing. No person has played it | its friction.md (adventure/last-note
+      2ba78b4ed3), integrated 28 December
+    Status: open (28 Dec): mended as it was integrated: its days are the company's own; the Run and the Scar are told by
+      where the company stands; the Reeve says whom he would listen to; the purse is given up; the days after stand
+    How: the hour after the Scar as a place to dig in, with whoever was on the wall; Cob Hallam at the Stone by day
+    When: M22-beta, World
+
+  @OR-13252 @P3 @requirement
+  Scenario: Lot Forty-One's thin parts: thirty-nine lots are patter, and Mr. Whistler at the vent is one paragraph
+    Wanted: Lot Forty-One's thin parts. Of forty-one lots two can be bid for; the heron, the teapot, the hip-bath that
+      Tuck would have liked and the cup that Rue has come for are told and never sold to the company. Mr. Whistler
+      kneels at the vent, and strikes out a lot for the first time in thirty years, in one paragraph with no say in it for
+      the company. The other seven foundlings have no names. No person has played it | its friction.md
+      (adventure/lotforty b1a8f9622e), integrated 28 December
+    Status: open (28 Dec): mended as it was integrated (OR-13251): Mrs. Nutting persuaded, the chest bought back for sixty
+      and Gurda asked to wait are each played by a walk; Tuck and his mother have a scene
+    How: three or four small lots called through the first hour, the bath and the cup among them, each somebody's; the
+      vent as a talk of three, with Tuck's part heard and Mr. Whistler's to be turned
+    When: M22-beta, World
+
+  @OR-13552 @P1 @requirement
+  Scenario: Smoor and Kettlewarm stand in the world, on the days the company comes to them
+    Wanted: two new adventures, The Common Fire (adventure/smoor) and The Wake at Kettlewarm (adventure/kettlewarm),
+      played as campaigns of their own alone. Each counted its hours from the world's first morning, so that a company
+      come on the eighth day would have found the ember out and the dragon cut. Smoor's Warden, handed a cold pot, never
+      said what she would take; the page led nobody past the Craw, nor past the first three things true of the
+      Brazier | their friction.md, 29 December
+    Spec: test/adventures-led.test.ts
+    In: a company led by the page alone
+    Test: is carried through ${c.adventure} from ${c.from} to ${c.to}
+    Status: closed (29 Dec, adventures-1229): rumour, sign and way in as every late story has them, and each told of at
+      home by the way it went. Kettlewarm's days begin when the company comes down the road. Smoor's is the day it
+      comes into the square, let in from six to eleven of a morning; at any other hour a rope is across the street and
+      the fires are in. A led company plays each to an ending and to whoever answers for it
+    When: M22-beta, World
+
+  @OR-13553 @P2 @requirement
+  Scenario: What came of Smoor and of Kettlewarm is kept there
+    Wanted: each ended in its prose. Wystan had ridden off on a dragon and stood at his table; the dale was as green
+      where she was flown or cut; Smoor's hearths were cold at every ending, and its children sent out in their coats;
+      Cressy sat in the taproom he had been turned out of | their friction.md, 29 December
+    Spec: test/adventures-led.test.ts
+    In: Kettlewarm, with nobody there to stop it
+    Test: is cut at the third dusk, says so to whoever comes back, and is empty nine days after
+    Status: closed (29 Dec, adventures-1229): every room and every person of both says how it stands. Gone, she leaves a
+      hollow; the crew goes home; a dale that swore to a kiln keeps it, and one that did not is empty nine days after.
+      In Smoor every hearth is lit and is no way down, and who was sent off, found or lost is where he was left. What
+      had been written and read by nothing is read: the knives missed, the eye seen, the cold pot shown. The Craw is
+      dark, and Mossop's lantern has oil
+    When: M22-beta, World
+
+  @OR-13554 @P3 @requirement
+  Scenario: The Common Fire's thin parts: nothing in a hearth is of the seed's drawing, and Pim is carried up in one act
+    Wanted: the author wished for a find in each house's flue, another in each world (a ring, a nest, a boot), and built
+      none. Pim goes up the Long Drop in one act of an hour, from the Hob to the bakehouse. Nobody in the square can be
+      told, before the bell, that a girl is below. No person has played it | its friction.md, integrated 29 December
+    Status: open (29 Dec)
+    How: a table of finds with who lost each, drawn a hearth, and a word to whoever misses it; Pim `following` the
+      company from the Hob, with a line of hers in the Craw, on the Drop and in the Stack; one talk on the square that
+      costs the Warden her quiet
+    When: M22-beta, World
+
+  @OR-13555 @P3 @requirement
+  Scenario: The Wake at Kettlewarm's thin parts: every world has the same five true things said of her
+    Wanted: nothing of it is drawn by the seed. The five truths, the crew and the assessors who will come now are one
+      telling, and the assessors never come. The talk runs long in places, by the prose lint's advice. No person has
+      played it | its friction.md, integrated 29 December
+    Status: open (29 Dec)
+    How: a table of truths by household, five drawn of a dozen, each with whom it is had of and what she answers to it
+      at dusk; the Rì's assessor up the road ten days after, to be told by the company that she is dead, or that she is
+      not
+    When: M22-beta, World
+
+  @OR-13245 @P1 @requirement
+  Scenario: Every written story can be told of at home, by the way it went
+    Wanted: once a story is seen through, somebody in the company's own town hears of it (OR-13244). Twenty-five of the
+      sixty-eight had no `after` in data/adventures/countries.json and never said that they were over, so that a life led
+      through one came home and nobody asked | bears-1229, 28 December
+    Spec: test/after-by-way.test.ts
+    In: the word of a country, marked by whoever placed it
+    Test: is old by the way it went, where the ending is named, and by the one word where it is not
+    Status: closed (28 Dec, stories-over-1231): each of the twenty-five has a line of talk and one told at home for its
+      best end and for each other way it goes, seventy-three of them, in countries.json alone. Each way names its endings
+      there, and the placement says that the story is over by them (src/world/country-word.ts): nothing is written in an
+      adventure's own files. Every one of its hundred and forty-six endings was reached in a world, and marks what it
+      should; no ending is named twice, or named that is none
+    When: M22-beta, World
+
+  @OR-13254 @P3 @requirement
+  Scenario: The older stories leave it to the placement to say that they are over
+    Wanted: forty-four adventures import `word` and mark it themselves, twenty-nine of them by each way it goes, in the
+      same few lines; the placement does it now by the endings a way names (OR-13245). Those whose word goes by their
+      endings alone name them in countries.json and lose the lines; those whose word goes by more, as Wet Drusilla's by
+      which leg of it was run, keep them. Lot Forty-One's goes with them once it is in | stories-over-1231, 28 December
+    When: M22-beta, World
+
   @OR-11309 @P2 @requirement
   Scenario: two written stories have no way in: Tallow's long campaign and the Book of Faces' revision
     Wanted: a door, or their situations taken apart for use elsewhere (DR-396). Tallow's long campaign
@@ -2077,7 +2375,7 @@ Feature: Adventures and their endings
   Scenario: A first town's story-shape heard on a gold-follower's way through the town
     Spec: test/features/world/gold-to-the-deep.pin.test.ts
     In: World › Gold to the deep, past a first town's kit
-    Test: tells each kit at the house the gold leads to, and begins it there on four starts
+    Test: tells each kit at the town's house to whoever comes in, and begins it there on four starts
     Status: closed (19 Dec, vary8-1219): each kit's sign is told at the board of the house as well as on the green (the
       house's keeper staged as the beast's, the trial's and the debt's `house`, the toll's trader the same: Trader 2,
       whose house the first aim and the return lead to), a line seen there while the trouble stands, and asked of her
@@ -2086,7 +2384,9 @@ Feature: Adventures and their endings
       On heduduha, tafofuwe, susuvuze and getenujo the line is met at the first frame in the house, two acts in; each
       kit's fragment is test/features/world/the-house-hears-the-town.pin. Before it, nine blind bots over three starts
       (shapes2-1219, cold play): none of the six who followed the gold took a kit up, and four never heard its sign,
-      told only on the green as a journey crossed it among the town's other noises
+      told only on the green as a journey crossed it among the town's other noises. Since 28 December the kits are the
+      country's town's, and are heard there on coming in by the road; a life's gold leads no nearer than the village
+      (DR-510)
     When: M22-beta, World
 
   @OR-8755 @P2 @requirement
@@ -2318,10 +2618,10 @@ Feature: Adventures and their endings
     In: a toll on the crossing, staged
     Test: draws the crossing and its goods by the country, its people the same for the same staging
 
-  Scenario: tells each kit at the house the gold leads to, and begins it there on four starts
+  Scenario: tells each kit at the town's house to whoever comes in, and begins it there on four starts
     Spec: test/features/world/gold-to-the-deep.pin.test.ts
     In: World › Gold to the deep, past a first town's kit
-    Test: tells each kit at the house the gold leads to, and begins it there on four starts
+    Test: tells each kit at the town's house to whoever comes in, and begins it there on four starts
 
   Scenario: none of the reference world's adventures absent as it starts
     Spec: test/aims-across-the-hex.test.ts
@@ -2419,3 +2719,132 @@ Feature: Adventures and their endings
     Spec: test/features/world/a-neighbour-on-trial.pin.test.ts
     In: a neighbour on trial, staged
     Test: his neighbour has her say, to whoever asks before anything is known, and the gold goes on from it
+
+  @OR-13200 @P2 @defect
+  Scenario: The Ringing at Bell Landing has an aim, from the bell heard to the bell-piece given
+    Wanted: it declared no aim, so the page led a company round Bell Landing and never to Mara Venn, and to no ending;
+      twenty-one installed adventures were so | the lead's brief, 28 December (DR-480)
+    Spec: test/adventures-led.test.ts
+    In: a company led by the page alone
+    Test: is carried through ${c.adventure} from ${c.from} to ${c.to}
+    Status: closed (28 Dec, aims-1229): three aims, each handing on to the next (what rings there, a promise of its own
+      for the market, the bell-piece given); the bell is restored at the ninth press
+    When: M22-beta, World
+
+  @OR-13201 @P2 @defect
+  Scenario: Sennow has an aim, from the kitchen's talk of tonight to the lamp riveted with its hood on
+    Wanted: it declared no aim: a led company heard everybody out and walked between the inn and the shore past ten
+      o'clock, with nobody on the water; and the Hart's rising could be worked out in the kitchen, or anywhere | the
+      lead's brief, 28 December
+    Spec: test/adventures-led.test.ts
+    In: a company led by the page alone
+    Test: is carried through ${c.adventure} from ${c.from} to ${c.to}
+    Status: closed (28 Dec, aims-1229): eight aims, a step each; brother and sister both go out, and the hood is cut, at
+      the twenty-fifth press. The rising is worked out at the works, where the bearing is
+    When: M22-beta, World
+
+  @OR-13202 @P2 @defect
+  Scenario: The Seventh Dark has an aim, from the Warden's house to the gleaning at dawn
+    Wanted: it declared no aim: a led company slept through the one dark night of the year it had paid to see | the
+      lead's brief, 28 December
+    Spec: test/adventures-led.test.ts
+    In: a company led by the page alone
+    Test: is carried through ${c.adventure} from ${c.from} to ${c.to}
+    Status: closed (28 Dec, aims-1229): one aim at a time through the evening, the walk, the lamps and the lilies, to
+      the lamps drowned and the lilies gleaned, at the fiftieth press. Who comes to the night not knowing what the oil is
+      for is led to Mattock Ibbotson instead, which no led life has yet played
+    When: M22-beta, World
+
+  @OR-13203 @P2 @defect
+  Scenario: The Pitch of the Glass has an aim, from Marta's yard to the tower's answer
+    Wanted: it declared no aim: a led company took Dunstan Lathe's forty crowns to lose the mirror it was hired to carry
+      | the lead's brief, 28 December
+    Spec: test/adventures-led.test.ts
+    In: a company led by the page alone
+    Test: is carried through ${c.adventure} from ${c.from} to ${c.to}
+    Status: closed (28 Dec, aims-1229): nine aims, a step each: the work, the hum, the mule, the pipes, the Cut, the
+      Saddle and the sun; the tower answers at the eighteenth press. Whoever packs the crate or stops the pipes instead is
+      led straight on to the Cut
+    When: M22-beta, World
+
+  @OR-13204 @P2 @defect
+  Scenario: Windfall has an aim, from the apples on the road to the fourth morning
+    Wanted: it declared no aim: a company at Hythe had nothing to lead it to the grafter, the pear or the wheel, and the
+      orchard was felled on the third night | the lead's brief, 28 December (DR-480)
+    Spec: test/adventures-led.test.ts
+    In: a company led by the page alone
+    Test: is carried through ${c.adventure} from ${c.from} to ${c.to}
+    Status: closed (28 Dec, aims-1229): one aim at a time through the writ, the salt, the pear, the graft and the wheel,
+      with a wait for the ebb on each side of the causeway; both banks, its best ending, comes at the thirtieth press
+    When: M22-beta, World
+
+  @OR-13205 @P2 @defect
+  Scenario: The Ridge Race has an aim, from the flag-keeper to one Wish asked of the town
+    Wanted: it declared no aim; and in a drawn country, where its ending does not close the game, a winner could ask one
+      Wish after another, the purse among them, though each says that the Wish is asked once | the lead's brief, 28
+      December (DR-480)
+    Spec: test/adventures-led.test.ts
+    In: a company led by the page alone
+    Test: is carried through ${c.adventure} from ${c.from} to ${c.to}
+    Status: closed (28 Dec, aims-1229): the day before the Race goes to the shuttered house and to Fenn Peverel, the
+      Race goes through the house, and the Wish is the player's, once (wished); a Wish is asked at the twenty-eighth press
+    When: M22-beta, World
+
+  @OR-13206 @P2 @defect
+  Scenario: A Whale on Skelder Moor has an aim, from the hill with a ribcage to her rising
+    Wanted: it declared no aim; and the iron in her side was one even throw, which the page leads to twice and no more, so
+      that a company that failed both was led nowhere | the lead's brief, 28 December (DR-480)
+    Spec: test/adventures-led.test.ts
+    In: a company led by the page alone
+    Test: is carried through ${c.adventure} from ${c.from} to ${c.to}
+    Status: closed (28 Dec, aims-1229): an aim for each thing that would hold her or hurt her, and for the village
+      asleep on her; with the man who threw the iron there, it is drawn without a throw. She rises whole at the
+      forty-first press
+    When: M22-beta, World
+
+  @OR-13207 @P2 @defect
+  Scenario: The Candlewing Road has an aim, from the lanterns on the green to the far shore
+    Wanted: it declared no aim, on the one night of the year it is about | the lead's brief, 28 December (DR-480)
+    Spec: test/adventures-led.test.ts
+    In: a company led by the page alone
+    Test: is carried through ${c.adventure} from ${c.from} to ${c.to}
+    Status: closed (28 Dec, aims-1229): amber glass before the bell or, too late for that, the lamps held or their wicks
+      pulled; then the Warden's road read for her over the water. The far shore's choice, at the twenty-sixth press, is
+      the player's
+    When: M22-beta, World
+
+  @OR-13216 @P2 @defect
+  Scenario: The Mild Intention has an aim, from the man on the bollard to the lights of Corsey
+    Wanted: it declared no aim; a company short of the fifteen coin for a berth had one throw to stand in for it, which
+      the page leads to twice and no more; and ten coin could be laid on the crossing once it was made | the lead's brief,
+      28 December (DR-480)
+    Spec: test/adventures-led.test.ts
+    In: a company led by the page alone
+    Test: is carried through ${c.adventure} from ${c.from} to ${c.to}
+    Status: closed (28 Dec, aims-1229): the baker's errand, the Mother's rye, water and peat, the pilot's deaf ear, the
+      stretches of the Pan, and the Weatherwife's share. The baker lends the fare out of his forty, and pays the rest at
+      Corsey; the slate is shut once the sloop has sailed. Two pots, one for each shore, at the twenty-ninth press
+    When: M22-beta, World
+
+  @OR-13217 @P2 @defect
+  Scenario: Act Three at Lowlight has an aim, from the lantern lane to the end of the play
+    Wanted: it declared no aim, on one night in thirty-one years; sixty presses alone came to no end of it, or to the
+      Bore | the lead's brief, 28 December (DR-480)
+    Spec: test/adventures-led.test.ts
+    In: a company led by the page alone
+    Test: is carried through ${c.adventure} from ${c.from} to ${c.to}
+    Status: closed (28 Dec, aims-1229): word sent down to the drummer, his apple-peel shown to his wife, and she brought
+      past her rope to the stage: the play is finished at the twenty-third press. Where the sea is two hours early there
+      is no time for that by any way, and the company is led back behind the rope to see the Bore in
+    When: M22-beta, World
+
+  @OR-13218 @P2 @defect
+  Scenario: The Weather Drove has an aim, from the open barrels of Wickering to the word that turns the Widow
+    Wanted: it declared no aim, with a gun to be fired on the third evening | the lead's brief, 28 December (DR-480)
+    Spec: test/adventures-led.test.ts
+    In: a company led by the page alone
+    Test: is carried through ${c.adventure} from ${c.from} to ${c.to}
+    Status: closed (28 Dec, aims-1229): Thea's letter taken to her sister, the salt covered so that the fires go out,
+      and the three of them brought together to call. It rains at the thirtieth press; which way the Widow goes is the
+      player's to say, and she has been seen close by then
+    When: M22-beta, World

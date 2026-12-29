@@ -1,8 +1,8 @@
 {
  "about": "The adventures played census's ratchet (test/support/adventure-census; test/adventures-played-census-1…4 play it, test/small/adventures-played-held reads it whole): of every province the first town leads to, how many a life led by its lead enters and how many it plays from the way in to one of its endings; each it does not end named with its row in doc/architecture/bugs.md and its stall as last read. The counts only rise: one mended comes off the list, and its count goes up.",
- "adventures": 67,
- "entered": 67,
- "ended": 37,
+ "adventures": 72,
+ "entered": 72,
+ "ended": 44,
  "stalls": {
   "borrowedbell": {
    "row": "OR-9590",
@@ -54,11 +54,6 @@
    "entered": true,
    "stall": "steps at march_road (To Larum street | To the way into Larum and the Pass | Make camp for the night | a longsword: Set down here | chain mail: Set down here)"
   },
-  "leaven": {
-   "row": "OR-9590",
-   "entered": true,
-   "stall": "nothing new in 72 hours at road (To the sloop-quay | To the Corsey quay | To the way into the Ullamar country | Lie back and watch the sky | a longsword: Set down here)"
-  },
   "longman": {
    "row": "OR-9590",
    "entered": true,
@@ -68,11 +63,6 @@
    "row": "OR-9590",
    "entered": true,
    "stall": "steps at rim_road (To the head of the Stair | To the way into the Bowl of Ammerlin | a longsword: Set down here | chain mail: Set down here | a torch: Light)"
-  },
-  "lull": {
-   "row": "OR-9590",
-   "entered": true,
-   "stall": "steps at green (Take your leave | Ask Quick Nan again how she can sell in the Lull | Carry Quick Nan's tray through the morning on the Green, for a third of the take | Talk to Gurney | Talk to the people of Linger)"
   },
   "muster": {
    "row": "OR-9590",

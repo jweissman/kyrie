@@ -76,7 +76,7 @@ export interface Said { turn: number; moment: 'arrive' | 'outcome' | 'inspect' |
   // way back (the compass's), its act the command back; and the person lens, its act the command self (OR-8198).
   offer: { primary: Offered[]; rest: Offered[]; lenses?: Partial<Record<Kept, Offered[]>>;
     more?: Partial<Record<Kept, number>>; page?: Turns };
-  aim?: string; aims?: Aim[]; need?: string[]; next?: Next;
+  aim?: string; aims?: Aim[]; askedAfter?: Omit<Aim, 'followed'>[]; need?: string[]; next?: Next;
   amid?: true; broken?: string[]; end?: true; ending?: { title: string; lines: string[] };
   // How the aim followed goes on from here (Glance.continuance): its step, or what stands, in words, never nothing.
   going?: { kind: string; act?: string; said?: string };
@@ -118,7 +118,7 @@ export class Runner {
   private told?: Told;
   private payoff = new RunnerPayoff();
   private scene = new TerminalScene();
-  private fight = new RunnerFight();
+  private fight = new RunnerFight(() => this.campaign);
   private again = new RunnerAgain();
   // since: how long the story was as it began (see FightBegun), and its words.
   // The act's own result, as the session's one lifecycle returns it (Commanded, OR-9503): told from its telling.
@@ -208,11 +208,10 @@ export class Runner {
   // in a talk, the question's rows alone (RunnerTalks.asked), every act of the place still to be asked for.
   private offer(screen: Screen, g: Leaf['glance'], question?: Question) {
     const made = RunnerOffer.of(screen, g, this.names(), this.with);
-    const asked = question?.talk ? RunnerTalks.asked(question, RunnerOffer.flat([...made.offer.primary,
-      ...made.offer.rest, ...made.under])) : undefined;
+    const rows = [...made.offer.primary, ...made.offer.rest, ...made.under], flat = RunnerOffer.flat(rows);
+    const asked = question?.talk ? RunnerTalks.asked(question, flat) : undefined;
     // At the place, its page of the question (OR-1494), as the page and the terminal draw it: the four and Something
     // else…, or a page after them; every other row of the scene in the rest.
-    const flat = RunnerOffer.flat([...made.offer.primary, ...made.offer.rest, ...made.under]);
     // (The first page's four are the glance's offer, the runner's primary already: test/one-projection.)
     const paged = !asked && question?.place?.page.at ? RunnerTalks.placed(question.place, flat) : undefined;
     const shown = new Set(paged?.map(o => o.id) ?? []);
@@ -222,8 +221,8 @@ export class Runner {
       made.offer.primary = [...made.offer.primary, { id: on.command, label: on.label, type: 'talk', marks: [],
         does: on.command, aspects: [] }];
     }
-    const out = asked ? { ...made, offer: { primary: asked, rest: [] }, under: [...made.offer.primary,
-      ...made.offer.rest, ...made.under] } : paged ? { ...made, offer: { ...made.offer, primary: paged,
+    const out = asked ? { ...made, offer: { primary: asked, rest: RunnerTalks.away(question!) }, under: rows }
+      : paged ? { ...made, offer: { ...made.offer, primary: paged,
       rest: [...made.offer.primary, ...made.offer.rest].filter(o => !shown.has(o.id)), ...this.paging(question) } }
       : !asked && question?.place ? { ...made, offer: { ...made.offer, ...this.paging(question) } } : made;
     this.again.keep(RunnerOffer.flat([...out.offer.primary, ...out.offer.rest, ...out.under]));
@@ -302,7 +301,7 @@ export class Runner {
     if (!c.running || this.fight.fighting || c.command) { return; }
     this.session.spend('background', () => {
       AttentionReads.ready(c);
-      Array.from(ReckonedAhead.steps(c, (at, lasting) => StandingAhead.of(at, lasting)));
+      Array.from(ReckonedAhead.steps(c, (at, of) => StandingAhead.of(at, of)));
     });
   }
   // A line from an agent, answered by what the turn then says, or an error. Never thrown (the owner, 30 November;
@@ -390,16 +389,17 @@ export class Runner {
     if (!('act' in asked) || asked.act !== RunnerEnding.again.id) { return this.said('look'); }
     if (!RunnerEnding.can(this.session)) { return { error: `not offered: ${asked.act}` }; }
     this.current = await RunnerEnding.begin(this.session);
-    this.payoff = new RunnerPayoff(); this.scene = new TerminalScene(); this.fight = new RunnerFight();
-    this.told = undefined; this.now = undefined; this.doing = undefined;
-    this.n++;
+    this.payoff = new RunnerPayoff(); this.scene = new TerminalScene();
+    this.fight = new RunnerFight(() => this.campaign);
+    this.told = undefined; this.now = undefined; this.doing = undefined; this.n++;
     return this.said('arrive');
   }
   // An act set going: what stood before it is let go.
   // What was perceived before it is read by the session as it begins (Commanded.telling).
   private lead(act: string, grounded?: string): Promise<Commanded> {
     this.now = undefined;
-    return this.session.command({ key: act, ...grounded ? { act: grounded } : {} }, this.fight.controller);
+    return this.session.command({ key: act, ...grounded ? { act: grounded } : {} },
+      this.fight.sets(this.standing.screen, act).controller);
   }
   // A command of the session's own (an aim followed, the focus), held as the last.
   private async own(command: string): Promise<Commanded> {
@@ -436,9 +436,9 @@ export class Runner {
   // there had thrown and ended the runner (the beat map replaying cold play 5, 19 November: CL-62).
   private async follow(by: string | number | null): Promise<Said | { error: string }> {
     if (this.fight.fighting) { return { error: 'not offered in the fight: an aim is followed once it is over' }; }
-    const aims = this.standing.screen.aims ?? [];
-    const id = typeof by === 'number' ? aims[by - 1]?.id ?? String(by) : by;
-    if (id !== null && !aims.some(a => a.id === id)) { return { error: `no aim: ${id}` }; }
+    const { aims = [], askedAfter = [] } = this.standing.screen, said = aims.filter(a => !a.unasked);
+    const id = typeof by === 'number' ? said[by - 1]?.id ?? String(by) : by;
+    if (id !== null && ![...aims, ...askedAfter].some(a => a.id === id)) { return { error: `no aim: ${id}` }; }
     this.now = undefined;
     if (id !== null) { await this.own(`follow:${id}`); } else { Pursuit.follow(this.campaign); }
     return this.said('look');

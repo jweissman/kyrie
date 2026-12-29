@@ -2,6 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { Canon } from '../../src/canon/canon';
+import { Circuit } from '../../src/paintings/circuit';
 import { CompanySitters } from '../../src/paintings/company-sitters';
 import { Likeness } from '../../src/paintings/likeness';
 
@@ -33,5 +34,53 @@ describe('the sitters who stand for a company', () => {
       expect([classId, new Set(drawn).size]).toEqual([classId, 6]);
       expect(drawn.every(id => Likeness.sitter(id)!.sex === 'woman')).toBe(true);
     }
+  });
+});
+
+// "A farmer's son" splitting kindling had the white beard of an old soldier (OR-13439).
+describe('whoever is called somebody\'s child, or is still learning', () => {
+  const ages = (role: string, classId = 'warrior') => [...new Set(Array.from({ length: 40 }, (_, i) =>
+    Likeness.sitter(CompanySitters.of({ classId, sex: 'man', key: `n${i}`, role })!)!.age))].sort();
+  it('has a young face, and whoever is only told by their work any', () => {
+    expect(ages('a farmer\'s son, splitting kindling with a sword too good for it')).toEqual(['young']);
+    expect(ages('a student sorting candle-ends by length', 'mage')).toEqual(['young']);
+    expect(ages('a soldier mending a fence').length).toBe(3);
+  });
+});
+
+// Whoever is played is drawn as somebody who could be the hero of a life (DR-537, OR-13382: a woman who was a ranger
+// had been the old market woman one time in three, and a man who was a cleric a bald elder), and nobody else is asked;
+// every life creation could make is asked of in test/small/another-face.
+describe('the hero of a life', () => {
+  const { heroes, standing, stands } = CompanySitters, of = (id: string) => (['low', 'middling', 'high'] as const)
+    .filter(s => standing[s].has(id));
+  it('is marked on every sitter, with one standing each, a man and a woman at the least of every calling', () => {
+    expect(Object.keys(stands).filter(id => of(id).length !== 1)).toEqual([]);
+    expect([...heroes, ...standing.low, ...standing.middling, ...standing.high].filter(id => !stands[id])).toEqual([]);
+    const short = [...new Set(Object.values(stands).flat())].flatMap(c => (['man', 'woman'] as const).filter(sex =>
+      ![...heroes].some(id => stands[id]!.includes(c) && Likeness.sitter(id)!.sex === sex)).map(sex => `${c} ${sex}`));
+    expect(short).toEqual([]);
+  });
+  it('is asked of nobody hired or met: they are drawn from everyone of their calling, as before', () => {
+    const hired = Array.from({ length: 80 }, (_, i) => CompanySitters.of({ classId: 'cleric', sex: 'woman', key: `n${i}` })!);
+    expect(new Set(hired.filter(id => !heroes.has(id))).size).toBeGreaterThan(1);
+  });
+});
+
+// A company drawn by who looks where (DR-537, OR-13383).
+describe('a circuit of sitters', () => {
+  const drawn = Array.from({ length: 300 }, (_, i) => Circuit.drawn(`visit ${i}`));
+  it('has one or two who look left, one or two who look at you, and one or two who look right, in turn', () => {
+    const ways = drawn.map(d => d.map(Circuit.gaze).join(' '));
+    expect(ways.filter(w => !/^(left ?){1,2}(viewer ?){1,2}(right ?){1,2}$/.test(w))).toEqual([]);
+    expect(new Set(ways).size).toBe(8);
+  });
+  it('has nobody twice, nobody unfit to be a hero, and both men and women', () => {
+    expect(drawn.filter(d => new Set(d).size < d.length || d.some(id => !CompanySitters.heroes.has(id)))).toEqual([]);
+    expect(drawn.filter(d => new Set(d.map(id => Likeness.sitter(id)!.sex)).size < 2)).toEqual([]);
+  });
+  it('is the same for the same key, and brings nearly everybody in time', () => {
+    expect(Circuit.drawn('visit 7')).toEqual(drawn[7]!);
+    expect(new Set(drawn.flat()).size).toBeGreaterThan(CompanySitters.heroes.size * .9);
   });
 });

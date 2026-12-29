@@ -23,16 +23,30 @@ const shrine = `
     Solved { Assert knows(actor, named). }
   }
   Goal false.`;
+// A healer asks what a plant is called, with more of her last answer still to say, and more to be asked of her.
+const plant = shrine.replace(/ {4}Answer shut[^]*?otherwise "Nothing comes."\./, `    Answer shut "Say a door" rightly "'Yes.'".`)
+  .replace('Goal false.', ['the well', 'the road', 'the weather'].map((x, i) => `Topic t${i} with priest "Ask Anwen about ${x}"
+    when true once { Says "'It is what it is,' says Anwen.". }`).join('\n') + '\n  Goal false.');
 describe('a question with more answers than a page has rows', () => {
-  it('is turned through, four rows to a page, and every answer is on one of them', async () => {
+  it('is four answers to a page, and none past them', async () => {
     const t = await Tiny.start(shrine, { horizon: ['inhabitants', 'services'] });
     await t.play('Ask Anwen what lies under the stones');
     const frame = MenuTree.framed({ screen: t.screen, leaf: t.leaf } as unknown as Frame);
     const page = (n: number) => MenuTree.question(frame, { kind: 'talk', with: 't__priest', page: n, trading: false })
       .talk!.rows.map(r => r.label);
-    const pages = [page(0), page(1)];
-    expect(pages.map(p => p.length)).toEqual([4, 4]);
-    expect(pages.flat().filter(l => /^(Say|Think)/.test(l)).map(l => l.split(' · ')[0]!).sort())
+    expect(page(0).map(l => l.split(' · ')[0]!).sort())
       .toEqual(['Say a door, drawn shut', 'Say a sun, rising', 'Say an open hand', 'Think back to the carvings']);
+  });
+  it('leads the page, and the rest of what was said before it, with a row left for what else can be asked', async () => {
+    const t = await Tiny.start(plant, { horizon: ['inhabitants', 'services'] });
+    await t.play('Ask Anwen what lies under the stones');
+    const frame = MenuTree.framed({ screen: t.screen, leaf: t.leaf } as unknown as Frame);
+    const page = (more: object) => MenuTree.question(frame, { kind: 'talk', with: 't__priest', page: 0, trading: false,
+      ...more }).talk!.rows.map(r => r.label.split(' · ')[0]!);
+    const answers = ['Say a sun, rising', 'Say a door'], turn = expect.stringContaining('Something else…');
+    expect(page({ owed: { by: 'Anwen', with: 't__priest', turns: ['\'And mind the step.\''], said: '' } }))
+      .toEqual(['Ask Anwen to go on', ...answers, turn]);
+    // Said to its end, it leaves a row, and one of the others stands in it.
+    expect(page({})).toEqual([...answers, expect.stringMatching(/^Ask about /), turn]);
   });
 });

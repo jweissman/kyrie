@@ -15,6 +15,14 @@ export class AimSought {
     const under = byId.get(id)?.space?.shelter === 'underground' ? line[1]?.id : undefined;
     return site ?? (under && `${under}:under`);
   }
+  // Whether, at the door of these sites and in none, whoever or whatever the aim is toward is known to be somewhere
+  // else (at): what a site could teach is no step then. On a village green, with work to be asked after at a house
+  // beside it, the woods had been the way, since old stones may be seen in them, and at their edge the house again
+  // (OR-13179).
+  static elsewhere(byId: Map<string, Entity>,
+    { here, at, sites }: { here: string; at: string | undefined; sites: ReadonlySet<string> }): boolean {
+    return !!at && at !== here && !this.site(byId, here) && !sites.has(this.site(byId, at) ?? '');
+  }
   static level(byId: Map<string, Entity>, id: string): string | undefined {
     return Spatial.ancestry(byId, id).find(e => e.space?.kind === 'level')?.id;
   }

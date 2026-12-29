@@ -119,7 +119,7 @@ EVENT fate_hester_tobias when accounting() and diedBy(hester, tobias) and not sp
 (Assert spreadFact(fate_hester).)
 ---
 EVENT fate_simeon_with when accounting() and simeonWith(hester) and not spreadFact(fate_simeon)
-*Simeon Eddowes sat with Hester Lumb at the end, as she drank what she had asked for, and held her hand, and told her a gloss he had been keeping sixty years, and she laughed at it. He lives at the Glossary now, and paints, very slowly, and every board he paints holds.*
+*Simeon Eddowes sat with Hester Lumb at the end, as she drank what she had asked for, and held her hand, and told her a gloss he had been keeping sixty years, and she laughed at it. He lives at the Glossary now, and paints, slowly, and every board he paints holds.*
 (Assert spreadFact(fate_simeon).)
 ---
 EVENT fate_simeon_home when accounting() and simeonHome(simeon) and not spreadFact(fate_simeon)

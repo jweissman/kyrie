@@ -56,7 +56,7 @@ describe('the dark on an aim\'s way, with nothing to see by', () => {
     expect(asked.others).toBeUndefined();
     expect(gold(t)).toEqual([asked.hand!.act]);
     expect(asked.hand!.act).toStartWith('buy_item(');
-    await t.perform(buys!.for!);
+    await t.perform(buys!.command!);
     expect(light(t)).toBeUndefined();
   }, 60000);
   it('stands as it was after a change it does not turn on, and is made again for one that it does', async () => {

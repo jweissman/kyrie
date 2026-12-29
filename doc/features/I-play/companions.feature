@@ -15,7 +15,7 @@ Feature: Companions and hirelings
     Test: walks the shrine-keeper of s0 from first meeting to companion, and Levan to a coin off
 
   Scenario: offers no companionship before trust, and at six she comes for nothing, who keeps the fire said
-    Spec: test/small/town-standing.test.ts
+    Spec: test/town-standing.test.ts
     In: the path to companionship with the first town
     Test: offers no companionship before trust, and at six she comes for nothing, who keeps the fire said
 
@@ -206,7 +206,7 @@ Feature: Companions and hirelings
   Scenario: The character's six attributes stand small in the head of their page, beside the name
     Spec: test/small/hero-page.test.ts
     In: the hero page
-    Test: has the six bars in its head beside the name, and says what is looked at of whoever is shown (DR-389)
+    Test: has the six bars in its head beside the name (DR-389)
 
   @OR-7341 @P1 @requirement
   Scenario: A companion lost on the way, alive: left injured, captured, held
@@ -447,6 +447,113 @@ Feature: Companions and hirelings
     Spec: test/alone-told.test.ts
     In: one who comes alone
     Test: of the calling of the one at the inn is told of another in the town, who says why they would come, and joins
+
+  @OR-13386 @P2 @defect
+  Scenario: Nobody who has come along is asked whether they would
+    Wanted: Under "Emeny Godsell joins you" no row asks whether she would come along. Joining takes back that somebody
+      would come, and four of a village's twelve, and a town's hand below a blessed company, were asked it still | the
+      impatient presser's cold play of the live village, 28 December (v3-11, P47)
+    Spec: test/small/village-hours.test.ts
+    In: the hours those for hire keep
+    Test: are asked whether they would come along till they have said they would, and never once they have come
+    Status: closed (29 Dec, played-pages-1229): one rule says who is asked (people.kyr's mightCome): nobody who has said
+      they would, has come, waits where the company left them, or shuns it
+    When: M22-beta, World
+
+  @OR-13388 @P2 @defect
+  Scenario: A row that asks somebody to join says whom, and what they ask for it
+    Wanted: "Ask Averne to join the company", 3 coin, on the narrowest page as on the widest. It had read "To join the
+      company", of nobody, and her name and her price came after the press | the impatient presser's cold play of the
+      live village, 28 December (v3-11, P122 and P127)
+    Spec: test/small/join-beside-a-warning.test.ts
+    In: a row titled for asking someone to join
+    Test: says whom, and what they ask for it, before it is pressed
+    Status: closed (29 Dec, played-pages-1229): a title that bids somebody do something keeps whom in its short words
+      (RowDepth.bidden), and a row titled by a word stakes what the word costs (RowStakes)
+    When: M22-beta, Game
+
+  @OR-12099 @P3 @defect
+  Scenario: A row says its price once
+    Wanted: the row that asks Theobald Reeve along, on a new life's first green, read "Theobald Reeve: to join the
+      company · 5 coin · would join you, 5 coin": its price twice, and that he would come on the row that asks him |
+      the green photographed at 1280, 29 December
+    Spec: test/small/row-depths.test.ts
+    In: a row's second look (OR-2270)
+    Test: says a price once, and on a row that asks someone along, not that they would come
+    Status: closed (29 Dec, price-once-1229): a row's note is given less the price that stands on the row, at the end of
+      a phrase as alone, and a row asking someone along no longer says they would join (RowDepth.unstaked)
+    When: M22-beta, Game
+
+  @OR-12470 @P3 @defect
+  Scenario: A name under a likeness is said in whole words
+    Wanted: on a new life's first hand at 390, a companion's name stood under the likeness as "Theobal", "d Reeve", and
+      the badger was named by the place it stood in, "The badger of the bone-house", in five lines | the first eight
+      pages photographed at 390 and 1280, 29 December
+    Spec: test/small/foregone-fight.test.ts
+    In: a foregone fight
+    Test: has its own page where whoever holds the way of the aim followed is called as nobody else is
+    Status: closed (29 Dec, phone-names-1229): a name under a likeness breaks between words alone, and whoever is named
+      by the place they stand in is called there without it, "The badger" (Words.there, SceneSubject.called)
+    When: M22-beta, Game
+
+  @OR-12471 @P3 @defect
+  Scenario: A fight foretold is not called a risk as well
+    Wanted: the page that asks how to attack said "Attack the badger", "easily won" and "A RISK" on one row | the first
+      eight pages photographed at 390, 29 December
+    Spec: test/action-system.test.ts
+    In: the act atom
+    Test: says a risk beside a fight only where the row has not said how it would go
+    Status: closed (29 Dec, phone-names-1229): a row that asks for a fight and says how it would go no longer says a
+      risk as well; one that has not said it still does (Act.View, the class foretold)
+    When: M22-beta, Game
+
+  @OR-12472 @P3 @defect
+  Scenario: What a danger is doing is told once on the page that asks how to meet it
+    Wanted: "The badger's bed is against the founder's slab." stood in the danger's own box and again over "Attack the
+      badger", on the page that asks for a life's first blow | the first eight pages photographed at 390, 29 December
+    Spec: test/small/foregone-fight.test.ts
+    In: a foregone fight
+    Test: is asked for without telling again what the danger's own box says it is doing
+    Status: closed (29 Dec, first-lines-1229): the page that asks how to meet a danger leaves out what the danger's own
+      box has told of it, as it left out what the place had told (PlaceQuestion.unsaid, SceneTold.dangers); it says what
+      the badger is and that it is no match for you
+    When: M22-beta, Game
+
+  @OR-12473 @P3 @defect
+  Scenario: A hat is whole on whoever stands in the company's line
+    Wanted: In a fight and by the fire the tallest hats are cut by the head of the company's ground (the sentry's, the
+      gentleman's, the earl's, the swordswoman's, the homilist's): each figure is drawn with the first 42 of its 520
+      lines over the ground's edge, which is where a hat stands. The title's company, drawn from the ground's head, has
+      them whole | the company photographed at 1280 and 390, 28 December
+    How: web/reader/together.css (.together .fighter .face img); a figure whose hat is over that line lowered by as
+      much, by scripts/sitters-figures.py or its own top, looked at at both sizes in both places
+    Status: open (29 Dec)
+    When: M22-beta, Game
+
+  @OR-12475 @P3 @defect
+  Scenario: What was asked after stands over the aims already met
+    Wanted: On the page of what the company means to do, "What you asked after" stood under every "Met:" line, two pages
+      down in the Spectrum and out of sight on the painted page for a life with several aims behind it | the pages
+      photographed for returner-b-1229, 29 December
+    Spec: test/small/both-dresses.test.ts
+    In: what the engine tells, in both dresses
+    Test: tells what the company asked after on both sheets, under a heading of its own, before the aims met
+    Status: closed (29 Dec, asked-first-1229): the engine gives the aims met or past doing apart from the page's words
+      (SheetPage.ended), and each page draws them last, under what was asked after
+    When: M22-beta, Game
+
+  @OR-12476 @P2 @defect
+  Scenario: On a phone the card that names the place stays where it stands
+    Wanted: Over a new life's first fifteen pages at 390 the card naming the place stood at three heights and in two
+      sizes, from one press to the next, and the faces of whoever is here moved with it | the pages photographed at 390,
+      29 December
+    Spec: test/mono-hour-browser.test.ts
+    In: the painted page's first minutes, in mono's dress
+    Test: holds the four, moves nothing at a hover, numbers no row and keeps the words on solid ground, at ${size.width} by ${size.height}
+    Status: closed (29 Dec, still-head-1229): once the card is lifted out of the telling's way on a screen it stays
+      lifted there, in one size, the aim told in it (HeadYield.lifted); the first page of a life keeps it whole. The
+      faces under it stand at one height
+    When: M22-beta, Game
 
   @HP-04 @P2 @requirement
   Scenario: One companion is written the whole way

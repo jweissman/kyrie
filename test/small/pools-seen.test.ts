@@ -81,7 +81,7 @@ describe('what stands before anyone\'s hit points, seen', () => {
     expect(both).toContain('aria-label="a guard for 5"');
     expect(both).toContain('class="pool barrier" style="width:50%"');
     expect(both).toContain('class="pool temporary" style="width:20%"');
-    expect(both).toContain('6 of 10 and 2');
+    expect(both).toContain('aria-label="2 temporary hit points"');
     expect(drawn({ barrier: 25 })).toContain('width:100%');
   });
 });
@@ -94,7 +94,7 @@ describe('what a blow will do, said before it is chosen', () => {
     const screen = Bout.read(b), strike = screen.abilities.find(a => a.id === 'melee')!;
     const rows = ChoiceList.all(ChoiceList.combat(screen)).find((c: Choice) => c.id === 'ability:melee')!.children!;
     expect(rows.map(r => r.harm)).toEqual(strike.targets.map(t => FightStakes.harm(t.harm!)));
-    expect(rows[0]!.note).toStartWith(`${rows[0]!.odds} · for ${rows[0]!.harm} · `);
+    expect(rows[0]!.note).toBe(`${rows[0]!.odds} · for ${rows[0]!.harm}`);
     const said = (target: Pick<Choice, 'odds' | 'harm'>) => renderToStaticMarkup(createElement(FightCard.Chance, { target }))
       .replaceAll(/<[^>]+>/g, '');
     expect(said(rows[0]!)).toBe(`Hits ${rows[0]!.odds}, for ${rows[0]!.harm}`);

@@ -33,6 +33,20 @@ describe('the rooms of a site still to be seen', () => {
     await t.play('To the colonnade');
     expect(golds(t)).toEqual(['To the pipe gallery']);
   });
+  // A choir's stone hummed the louder toward the tuning-room, and the gold went to the school, back, and to the
+  // cantors' rooms, with no word there of why the tuning-room was not the way (OR-13442; impatient-presser-v3-11, P65
+  // to P78).
+  it('are led to with the reason said, where one beside this holds a fight the company could fall in', async () => {
+    const t = await start(site('Person bears "the bears" at gallery { Role "bears". Species bear. Numbers 3. '
+      + 'Temperament territorial. Lair gallery. }'));
+    expect(golds(t)).toEqual(['To the wardens\' hall']);
+    expect(t.glance.need).toEqual(['In the pipe gallery is a fight you could fall in. Not yet seen: the wardens\' hall.']);
+    // And of a fight it should win, or a room that nobody is in, nothing is said.
+    for (const by of ['', 'Person rat "the rat" at gallery { Role "a rat". Species rat. Numbers 1. Level 1. '
+      + 'Temperament territorial. Lair gallery. }']) {
+      expect((await start(site(by))).glance.need).toBeUndefined();
+    }
+  });
   // At an adit's crossing the first room was behind a barricade, and the page led by the old stope beside it, past
   // goblins, and turned back there for what lay behind the barricade: a mage went out and in until she fell (OR-13142).
   it('are led to by the bar across the way to the first of them, where it can be worked at here', async () => {

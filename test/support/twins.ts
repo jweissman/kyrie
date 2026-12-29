@@ -6,6 +6,7 @@ import { PlayerView } from '../../src/presentation/player-view';
 import { WorldReads, type World, ModuleWriter, type Module } from 'kyr-lang';
 import { Nearby } from '../../src/campaign/nearby';
 import { Anchoring } from '../../src/campaign/anchoring';
+import { TalkWay } from './talk-way';
 
 // Two sessions of one game played alike, one keeping what it may from world to world and the other nothing (see
 // test/projection-equals-full and test/projection-equals-drawn).
@@ -73,7 +74,7 @@ export class Twins {
     expect(await this.afresh(() => f.said())).toEqual(said);
     for (let i = 0; i < acts && kept.campaign.running; i++) {
       const all = [...said.offer.primary, ...said.offer.rest];
-      const o = (i === 0 && first ? all.find(x => first.test(x.label)) : undefined) ?? said.offer.primary[0];
+      const o = (i === 0 && first ? all.find(TalkWay.called(first)) : undefined) ?? said.offer.primary[0];
       if (!o) { break; }
       const line = JSON.stringify({ act: o.id }), ours = await k.ask(line);
       expect(await this.afresh(() => f.ask(line))).toEqual(ours);

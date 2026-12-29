@@ -53,7 +53,7 @@ export class CreationPortrait {
     if (!m.raceId || !m.classId) { return undefined; }
     const name = CreationDefaults.named(m, flow.setting);
     return { who: { id: name, name, raceId: m.raceId, classId: m.classId,
-      ...m.backgroundId ? { backgroundId: m.backgroundId } : {} },
+      ...m.backgroundId ? { backgroundId: m.backgroundId } : {}, ...m.standing ? { standing: m.standing } : {} },
       said: m.pronouns ? { pronoun: `pron_${m.pronouns}` } : {} };
   }
   // The making's stages: its phases, each a few of the steps asked (CreationPortrait.phases), and setting out; each

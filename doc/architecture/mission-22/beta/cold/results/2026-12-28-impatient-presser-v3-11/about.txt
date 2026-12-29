@@ -1,0 +1,7 @@
+revision: e2c2f97f
+address: https://jweissman.github.io/kyrie/mono.html?world=nuvabefu (deployed; built 2026-12-29T04:01:40.851Z)
+world: nuvabefu
+render: the page's own default
+viewport: 1280x800
+begun: 2026-12-29T04:07:27.511Z
+played: nuvabefu

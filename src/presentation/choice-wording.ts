@@ -5,8 +5,11 @@ import { Checks, type Odds } from '../rules/checks';
 import { Harm } from '../rules/harm';
 import type { CampaignView } from '../campaign-view';
 import type { Creature } from '../creature';
+import { Carriers } from './carriers';
 import { ChoicePrice } from './choice-price';
+import { ItemUses } from './item-uses';
 import { OutOf } from './out-of';
+import { HeroWord } from './hero-word';
 import { ActIndex } from './act-index';
 import { Patience } from './patience';
 import { PerkText } from './perk-text';
@@ -79,12 +82,28 @@ export class ChoiceWording {
   static costs(world: World, action: Operator, player?: string): number {
     return action.schema === 'recruit' ? 0 : this.fee(world, action, player);
   }
-  // How long a try that may fail takes, in minutes, where it is an hour or more of the day: a stake as its coin is
-  // (OR-11654: two hours over a missing wheel's teeth, and nothing on the row said so); and what is paid for so
-  // (paid: a lesson's coin was on its row, its hour was not, OR-12071). None for what neither fails nor costs.
+  // How long a press takes, in minutes, where it is half an hour or more of the day: a try that may fail, a stake as
+  // its coin is (OR-11654: two hours over a missing wheel's teeth, and nothing on the row said so); what is paid for
+  // (paid: a lesson's coin was on its row, its hour was not, OR-12071); and an act of a story's own, whatever comes of
+  // it (OR-13181: a stove stoked, and cabinets gone through, half an hour each, known only once it was spent). None for
+  // the rules' own acts that neither fail nor cost: a wait and a rest say their hours in their names.
   static spends(world: World, action: Operator, paid = false): number | undefined {
-    const minutes = paid || action.resolve?.name === 'check' ? ActionTime.minutes(action, world) : 0;
-    return minutes >= 60 ? minutes : undefined;
+    const told = paid || action.resolve?.name === 'check' || !!action.schema?.includes('__');
+    const minutes = told ? ActionTime.minutes(action, world) : 0;
+    return minutes >= this.long ? minutes : undefined;
+  }
+  private static readonly long = 30;
+  // What follows from the act that nothing on its row says, told only once it was done: a load that slows the company
+  // ("Gather up what lies here", and then "you will go at half your pace"), and a lamp sold with nothing to burn in it
+  // ("It burns oil, and none of you carries any", the coin paid: impatient-presser-v3-11, P20 and P30, 29 December).
+  // A stake as its coin is, said before the press.
+  static follows(campaign: CampaignView, action: Operator): string | undefined {
+    const bought = action.resolve?.name === 'purchase' ? action.resolve.args[1]! : undefined;
+    const fuel = bought && ItemUses.fuel(campaign.catalog, bought), dry = fuel && !Carriers.kinds(campaign).has(fuel);
+    // And by which word of theirs a line is the hero's to say (HeroWord), in the owner's form: "[high verve]".
+    const own = HeroWord.said(action);
+    return [...Knowing.slows(campaign, action) ? ['heavy', 'half your pace'] : [], ...dry ? ['you have no oil'] : [],
+      ...own ? [`[${own}]`] : []].join(' · ') || undefined;
   }
   // What the act takes from the company's coin when it comes off (Decrease quantity(actor, gold) by …).
   private static fee(world: World, action: Operator, player?: string): number {
@@ -172,6 +191,14 @@ export class ChoiceWording {
   private static chance(campaign: CampaignView, check: Call, company?: Company): Odds | undefined {
     const at = this.made(campaign, check, company);
     return at && Checks.odds(campaign.catalog, at.company, at.skill,
+      { difficulty: at.difficulty, rests: at.rests, edge: at.edge });
+  }
+  // The chance itself, none where nothing is checked or its difficulty is not set yet: what a try that failed is
+  // reckoned against when it might be made again (Tries).
+  static likelihood(campaign: CampaignView, action: Operator): number | undefined {
+    const at = action.resolve?.name === 'check'
+      ? this.made(campaign, action.resolve, Spells.company(campaign, action)) : undefined;
+    return at && Checks.has(campaign.catalog, at.company, at.skill,
       { difficulty: at.difficulty, rests: at.rests, edge: at.edge });
   }
   // Who of the company would make the check (Checks.maker, as the roll finds them), where it is not the one who plays

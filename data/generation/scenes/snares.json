@@ -1,5 +1,5 @@
 {
-  "about": "How each of Orsino's trap mechanisms (orsino-world.json) is understood and dealt with in a generated work: what it is called until it is known (called: the carved wall, not the hidden switch before it is found, CB-19), what is noticed of it in passing (sign), what looking closely at it shows (seen), and the ways of making it safe, each with what it needs. Written by hand: Orsino gives a trap's mechanism and what it does, not how it is found out or got past. Each calling has an answer to some of them and none to all: a thief's trapwork and a pole for what is set by hand, a scholar's lore and a priest's rites for what is written, a warrior's strength for what can be lifted, a ranger's eye for a snare, a monk's stride and tumble (a wire gone over clean: the owner, 28 November, the core's four callings each with something of their own to do) (the play-structure audit's PT-20: every trap had the same two answers, and a lone mage with neither walked into it).",
+  "about": "How each of Orsino's trap mechanisms (orsino-world.json) is understood and dealt with in a generated work: what it is called until it is known (called: the carved wall, not the hidden switch before it is found, CB-19), what is noticed of it in passing (sign), what looking closely at it shows (seen), each saying which way it is on ({way}), and the ways of making it safe, each with what it needs. Written by hand: Orsino gives a trap's mechanism and what it does, not how it is found out or got past. Each calling has an answer to some of them and none to all: a thief's trapwork and a pole for what is set by hand, a scholar's lore and a priest's rites for what is written, a warrior's strength for what can be lifted, a ranger's eye for a snare, a monk's stride and tumble (a wire gone over clean: the owner, 28 November, the core's four callings each with something of their own to do) (the play-structure audit's PT-20: every trap had the same two answers, and a lone mage with neither walked into it).",
   "reads": ["lore", "rites", "trapwork", "woodcraft", "insight"],
   "readsAbout": "The skills that read a mechanism on sight, without looking closely: a company with one of these that is also a way of dealing with it is told what it is as soon as it is seen (the product-design review's PD-01: a diviner was told nothing of a humming enchanted object, and died of it). Strength or a pole deals with a thing; it does not tell you what it is.",
   "beyond": "None of you knows how to deal with it as you are: it wants {needs}.",
@@ -8,8 +8,8 @@
   "mechanisms": {
     "pressure plate": {
       "called": "the uneven flag",
-      "sign": "One flagstone across the way is not quite level with the others, and there is no dust in the crack round it.",
-      "seen": "One flagstone stands a finger's breadth higher than the rest, with no dust in the crack round it. It is a trap: any weight on the stone would set it off.",
+      "sign": "One flagstone before {way} is not quite level with the others, and there is no dust in the crack round it.",
+      "seen": "One flagstone before {way} stands a finger's breadth higher than the rest, with no dust in the crack round it. It is a trap: any weight on the stone would set it off.",
       "ways": [
         { "id": "spring", "label": "Lean on the plate with the pole, standing well back", "needing": "pole", "to": "drawn" },
         { "id": "wedge", "label": "Wedge the plate so it cannot sink", "needing": "trapwork", "to": "made_safe" },
@@ -19,8 +19,8 @@
     },
     "tripwire": {
       "called": "the wire across the way",
-      "sign": "A wire catches the light low across the way, at the height of an ankle.",
-      "seen": "A wire runs low across the way, from a peg to a hole in the stone. Pull it, or catch a foot in it, and it goes.",
+      "sign": "A wire catches the light low across {way}, at the height of an ankle.",
+      "seen": "A wire runs low across {way}, from a peg to a hole in the stone. Pull it, or catch a foot in it, and it goes.",
       "ways": [
         { "id": "spring", "label": "Hook the wire with the pole and pull, from well back", "needing": "pole", "to": "drawn" },
         { "id": "pin", "label": "Pin the wire slack against the floor and step over it", "needing": "trapwork", "to": "made_safe" },
@@ -30,8 +30,8 @@
     },
     "hidden switch": {
       "called": "the carved wall",
-      "sign": "The wall here is carved all over, and the carving is thickest where the way is narrowest.",
-      "seen": "There is a switch in the wall at the narrowest place, made to look like carving. A hand leaning there would push it in.",
+      "sign": "The wall beside {way} is carved all over, and the carving is thickest at the narrowest place.",
+      "seen": "There is a switch in the wall beside {way}, at the narrowest place, made to look like carving. A hand leaning there would push it in.",
       "ways": [
         { "id": "spring", "label": "Push the switch in with the pole's end, standing clear", "needing": "pole", "to": "drawn" },
         { "id": "wedge", "label": "Wedge the switch so it cannot go in", "needing": "trapwork", "to": "made_safe" },
@@ -41,8 +41,8 @@
     },
     "arcane glyph": {
       "called": "the shimmering glyph",
-      "sign": "A glyph cut in the wall beside the way shimmers faintly.",
-      "seen": "The glyph cut in the wall is a word that goes off when read. Someone who knew the letters could unsay it.",
+      "sign": "A glyph cut in the wall beside {way} shimmers faintly.",
+      "seen": "The glyph cut in the wall beside {way} is a word that goes off when read. Someone who knew the letters could unsay it.",
       "ways": [
         { "id": "unsay", "label": "Unsay the glyph, letter by letter", "needing": "lore", "to": "made_safe" },
         { "id": "spring", "label": "Hold the pole's end across the glyph, looking away", "needing": "pole", "to": "drawn" },
@@ -51,8 +51,8 @@
     },
     "magical rune": {
       "called": "the glowing rune",
-      "sign": "A rune glows in the floor across the way, slow as breathing.",
-      "seen": "The rune in the floor is a trap. Anyone who steps over it sets it off.",
+      "sign": "A rune glows in the floor before {way}, slow as breathing.",
+      "seen": "The rune before {way} is a trap. Anyone who steps over it sets it off.",
       "ways": [
         { "id": "unsay", "label": "Break the rune's lines with the right words", "needing": "lore", "to": "made_safe" },
         { "id": "spring", "label": "Lay the pole's end on the rune from as far off as it allows", "needing": "pole", "to": "drawn" },
@@ -62,8 +62,8 @@
     "enchanted object": {
       "called": "the humming thing",
       "_literary": "An enchanted thing is told as what it seems, an ordinary thing that hums, until it is understood: its \"something\" and \"whatever\" are what the company does not yet know.",
-      "sign": "Something stands in the way that has no business there: an ordinary-looking thing that hums when you come near it.",
-      "seen": "The humming thing is a trap. It stands exactly where anyone going through must knock against it, and a knock sets it off. A pole would do it as well as a passing hip.",
+      "sign": "Something stands in {way} that has no business there: an ordinary-looking thing that hums when you come near it.",
+      "seen": "The humming thing in {way} is a trap. It stands exactly where anyone going through must knock against it, and a knock sets it off. A pole would do it as well as a passing hip.",
       "ways": [
         { "id": "spring", "label": "Knock the humming thing over with the pole", "needing": "pole", "to": "drawn" },
         { "id": "unsay", "label": "Talk the humming thing quiet", "needing": "lore", "to": "made_safe" },

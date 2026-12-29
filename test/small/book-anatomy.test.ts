@@ -1,8 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import { CanonVocabulary } from '../../src/canon/canon-vocabulary';
-import { CatalogContext } from '../../src/item-catalog';
-import { Handbooks } from '../../src/handbook/handbooks';
-import { HandbookPublisher } from '../../src/handbook/publish';
+import { BookRepetition } from '../../scripts/book-repetition';
 import { EncyclopediaHtml } from '../../src/handbook/encyclopedia-html';
 import { EncyclopediaEntry } from '../../src/handbook/encyclopedia-entry';
 
@@ -12,7 +9,7 @@ import { EncyclopediaEntry } from '../../src/handbook/encyclopedia-entry';
 // _dimension door_"): its kind, what is seen of it, its plate, its figures, its account, what it does and where to
 // read on, in that order whatever it is an entry of; italics for what is seen and a spell's name alone.
 describe('the books set every entry by one anatomy', () => {
-  const book = HandbookPublisher.book(new Handbooks(process.cwd(), CanonVocabulary.context(), CatalogContext.canon));
+  const book = BookRepetition.book();
   const html = new EncyclopediaHtml(book);
   const pages = book.chapters.map(chapter => html.chapter(chapter));
   const article = /<article class="item entry[^"]*" id="([^"]+)">[^]*?<\/article>/g;
@@ -48,8 +45,8 @@ describe('the books set every entry by one anatomy', () => {
     expect(fireball).toMatch(/<p class="seen">A bead of fire/);
     // A creature's spells are named in italics where its abilities are told; a condition's name never is.
     const mummy = articles.find(([id]) => id === 'species-mummy')![1];
-    expect(mummy).toMatch(/<a class="wikilink spell" href="magic\.html\?entry=ability-[a-z_-]+">/);
-    expect(mummy).toMatch(/<a class="wikilink" href="conditions\.html\?entry=[a-z_-]+">frightened<\/a>/);
+    expect(mummy).toMatch(/<a class="wikilink spell" href="ability-[a-z-]+\.html">/);
+    expect(mummy).toMatch(/<a class="wikilink" href="condition-[a-z-]+\.html">frightened<\/a>/);
   });
   it('heads what an entry does by what it is: abilities, a use, properties, an effect', () => {
     expect(['species:x', 'ability:x', 'trait:x'].map(id => EncyclopediaEntry.rulesNamed(id)))

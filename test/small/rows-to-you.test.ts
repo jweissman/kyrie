@@ -147,7 +147,7 @@ describe('the rows of a page', () => {
     seen.push(CombatModel.ended(last!, last!.events));
     expect([...new Set(seen.map(s => s.whose))].sort()).toEqual(expect.arrayContaining(["Bran's turn", 'Your turn']));
     expect(seen[0]!.order).toEqual(expect.arrayContaining(['You', 'Bran']));
-    expect(seen.at(-1)!.cost!.join(' ')).toMatch(/^You (\d+ of \d+|unhurt)/);
+    expect(seen.at(-1)!.cost!.join(' ')).toMatch(/^You (unhurt|hurt|badly hurt|near death|down)/);
     expect(seen.flatMap(s => [s.whose, ...s.order, ...s.cost ?? [], ...s.foes.map(f => f.intent ?? '')])
       .filter(x => /Sibyl/.test(x ?? ''))).toEqual([]);
     expect(seen[0]!.allies.map(f => f.name)).toEqual(['Sibyl', 'Bran']);

@@ -36,7 +36,7 @@
   Person {t}_th_veteran "Garrow Pelt" at {t}_green {
     Role "an old soldier, who sits by the well and tells a story about a march over the water that nobody asks him to repeat". Ancestry human. Calling warrior. Level 2. Peaceable. Manner stoic. Pronouns he.
   }
-  Entity {t}_th_veteran_fact: fact "An old soldier in {town} says that on a campaign over the water he saw a column marching in good order under a winged wheel. They did not speak the tongue and would not be spoken to. He cannot say whether they were in earnest or players in a show.".
+  Entity {t}_th_veteran_fact: fact "An old soldier in {town} says that on a campaign over the water he saw a column marching in good order under a winged wheel, and would not be spoken to. He cannot say whether they were in earnest or players in a show.".
   Topic {t}_th_veteran_ask with {t}_th_veteran "Ask Garrow Pelt about the march over the water" when not knows(actor, {t}_th_veteran_fact) once {
     Says "'The third summer, we came on a hundred of them in a valley, under a wheel with a wing,' says {{t}_th_veteran}. 'Our captain said players. Players do not keep step like that on a hill, with no audience.'".
     On discuss { Assert knows(actor, {t}_th_veteran_fact). Increase heard_threads(party) by 1. }

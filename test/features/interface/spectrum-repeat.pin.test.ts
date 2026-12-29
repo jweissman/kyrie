@@ -5,6 +5,7 @@ import { Presses, type Repeat } from '../../../src/presentation/press';
 import { RepeatGuard } from '../../../src/session/repeat-guard';
 import { ZxPlay } from '../../../web/reader/spectrum/zx-play';
 import { ZxTree } from '../../../web/reader/spectrum/zx-tree';
+import { FightHand } from '../../../src/frame/fight-hand';
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. Interface › The Spectrum's scene holds the act just
 // done to be done again (OR-2226: "this must be long-pressed again"; Frame.repeat): the scene's row of the act the
@@ -47,7 +48,7 @@ describe('Interface › The Spectrum\'s scene holds the act just done to be done
       Presses.again(undefined, 'wait(10)')]).toEqual([undefined, undefined, undefined]);
     const chosen: [string, boolean][] = [];
     const pace = { id: 'pace', title: '', tone: 'company' as const, glyph: '', choices: [Again.wait] };
-    const [row] = ZxTree.rows(Again.app(chosen), [pace], { path: [], go: () => undefined });
+    const [row] = ZxTree.hand(Again.app(chosen), FightHand.of([pace]), { path: [], go: () => undefined });
     expect(row!.press).toEqual(Again.repeat.press);
     row!.go();
     expect(chosen).toEqual([['wait', true]]);

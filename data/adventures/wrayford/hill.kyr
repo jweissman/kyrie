@@ -31,7 +31,7 @@ Module wrayford "The Third Night" {
     Requires kitHunting(kit) and at(hal, starling).
     Time 1 minute.
     On success { Retract kitHunting(kit). }
-    Result "Kit comes down the ladder fast and stops on the last rung when he sees you between them. For a moment nobody moves. Then Hal says, 'Let him,' and Kit says, 'Get out of the way,' and you do not, and after a long time Kit sits down on the wet stone where he is and puts his head in his hands and Hal, very slowly, sits down too.".
+    Result "Kit comes down the ladder fast and stops on the last rung when he sees you between them. For a moment nobody moves. Then Hal says, 'Let him,' and Kit says, 'Get out of the way,' and you do not, and after a long time Kit sits down on the wet stone where he is and puts his head in his hands and Hal, slowly, sits down too.".
   }
   Rule kit_finds_hal_watched at starling when kitHunting(kit) and at(hal, starling) and at(kit, starling) and at(party, starling) and not halHurt(hal) says "Kit comes down the ladder from the chapel with his face white and his fists shut." { }
   Rule gidley_weeping at gate_road when hour(clock) == 9 and stillHanging() and at(gidley, gate_road) and not weptToday(gidley) says "Alderman Gidley arrives at the Bridge End in his blue gown, as he has every morning, and stands below the rail with his hat in his hand and weeps, beautifully, for some minutes, while the crowd watches. Then he wipes his eyes, and asks Pinch for the morning's takings, and goes up the Cartway to the Guildhall." { Assert weptToday(gidley). }

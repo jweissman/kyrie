@@ -262,7 +262,7 @@ Module pentrice "Gosse's Company" {
     On discuss { Assert knows(actor, fallow_wardrobe). }
   }
   Topic dorcas_truth with dorcas "Tell Dorcas what Fallow wants her for" answering dorcas_fallow when knows(actor, fallow_wardrobe) and fallowOffered(dorcas) and not dorcasStays(dorcas) and not dorcasGone(dorcas) once {
-    Says "Dorcas listens without moving. Then she gets up, and puts her darning down on the hamper very gently, and goes to the window, and looks down into the yard as if Corin Fallow were in it. 'His wardrobe,' she says. 'Twenty-five years at the top of the bill, and Corin Fallow wants me to sew his boys into their stays.' She turns round. 'Give me a part,' she says, 'and I'll make him eat his Siege.'".
+    Says "Dorcas listens without moving. Then she gets up, and puts her darning down on the hamper gently, and goes to the window, and looks down into the yard as if Corin Fallow were in it. 'His wardrobe,' she says. 'Twenty-five years at the top of the bill, and Corin Fallow wants me to sew his boys into their stays.' She turns round. 'Give me a part,' she says, 'and I'll make him eat his Siege.'".
     On discuss { Assert dorcasStays(dorcas). }
   }
   Action ask_dorcas_stay(actor: group, site: place) "Ask Dorcas to stay with the company for the Trial" with dorcas {
@@ -296,7 +296,7 @@ Module pentrice "Gosse's Company" {
     Requires quantity(actor, honey) >= 1 and knows(actor, mallory_trick)
       and not kitVoiceHeld(kit) and week().
     On success { Decrease quantity(actor, honey) by 1. Assert kitVoiceHeld(kit). }
-    Result "You make it as the Canon said, with the horehound bruised and the honey stirred in off the boil, and you tell Kit what the Canon said, word for word: sing under the voice, not over it; never reach for the top of a line, let it come down to you. Kit drinks it making faces. Then he says Bell's first speech, very carefully, under the voice, and it holds, all of it, low and clear and a little husky, like a girl who has been crying. He looks at you with his mouth open.".
+    Result "You make it as the Canon said, with the horehound bruised and the honey stirred in off the boil, and you tell Kit what the Canon said, word for word: sing under the voice, not over it; never reach for the top of a line, let it come down to you. Kit drinks it making faces. Then he says Bell's first speech, carefully, under the voice, and it holds, all of it, low and clear and a little husky, like a girl who has been crying. He looks at you with his mouth open.".
   }
   // ── Casting, with Hepzibah ──────────────────────────────────────────────────────────────────────────────────────
   // Parts: the Widow, Bell and Master Tapwell. Swale is the Ghost, Gosse is Pomfret and the Prologue, Pudding is Lob,
@@ -395,7 +395,7 @@ Module pentrice "Gosse's Company" {
   Rule kit_cracks_widow at moon_loft when rehearsedII(pentrice) and plays(kit, part_widow) and not kitVoiceHeld(kit) and not kitCracked(kit)
     says "Between scenes, cueing the lovers for Hepzibah, Kit reaches for the top of Bell's line about the moon and his voice goes straight up through the roof and comes down a man's. Nobody laughs. Kit sits down on the floor with his hands over his face. 'And I'm the Widow,' he says, through them. 'For now.'" teaches kit_fear { Assert kitCracked(kit). }
   Rule kit_holds at moon_loft when rehearsedII(pentrice) and plays(kit, part_bell) and kitVoiceHeld(kit) and not kitCracked(kit) once
-    says "In the garden scene Kit takes Bell's line about the moon under his voice, as the Canon said, low and husky, and it holds; and Hepzibah, at the book, says 'Well,' very softly." { }
+    says "In the garden scene Kit takes Bell's line about the moon under his voice, as the Canon said, low and husky, and it holds; and Hepzibah, at the book, says 'Well,' softly." { }
   Action rehearse_three "Rehearse the third act in the loft: the Fountain, the bear, who walks first" at moon_loft with hepzibah {
     Time 6.
     Requires at(gosse, moon_loft)

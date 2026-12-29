@@ -9,7 +9,7 @@ Module lull "The Lull" {
   Observe kitchen_dark at lindsell_kitchen when folded() "The Lindsells' kitchen in the dark. At the bench under the window someone has fallen asleep with her head on her arms among the trays of little wheels.".
   Observe hester_scene at hester_room when lullOpen() and not hesterDead(hester) "A small room with a big bed, and in the bed a very small old woman, propped up, with a face like a walnut and eyes like a bird's. The window is open on the Gardens. There is a chair by the bed with the shape of a man worn into it, and a cup on the sill that nobody has drunk from.".
   Observe hester_gone at hester_room when lullOpen() and hesterDead(hester) "The small room with the big bed, and the bed made, very smooth, and nobody in it. The window is open. On the chair by the bed somebody has left a folded weaver's shirt.".
-  Observe hester_dark at hester_room when folded() and not hesterDead(hester) "Hester Lindsell's room in the dark. The old woman is asleep, or something like it, with her hands open on the sheet; her breath is very slow, and in the chair beside her, sleeping too, an old man holds one of them.".
+  Observe hester_dark at hester_room when folded() and not hesterDead(hester) "Hester Lindsell's room in the dark. The old woman is asleep, or something like it, with her hands open on the sheet; her breath is slow, and in the chair beside her, sleeping too, an old man holds one of them.".
   Observe hester_dark_gone at hester_room when folded() and hesterDead(hester) "Hester Lindsell's room in the dark, the bed empty, and in the chair beside it an old man asleep, holding nothing.".
   Initially Assert lullFolk(hester). Initially Assert held(hester). Initially Assert bedAt(hester, hester_room).
   Relation hesterDead(group). Relation hesterEased(group). Relation diedBy(group, group). Measure hesterTrust(group).
@@ -118,7 +118,7 @@ Module lull "The Lull" {
     Assert clockGiven(tobias). Assert tobiasConfessed(tobias). Assert corinKnowsWindow(corin). Assert tobiasLovePath(tobias). Retract at(corin_clock, green). Assert at(corin_clock, hester_room).
   }
   Rule clock_given_grief at green when corinClockHeld(corin) and lullDusk() and at(tobias, green) and hesterDeadByHim() and not clockGiven(tobias)
-    says "Corin picks the clock up off the grass and walks the length of the Long Table with it, to the top, and puts it into her grandfather's hands. Tobias holds it to his ear. Then he gives it back to her, very gently, and gets up, and goes home without a word, and the Table watches him go." {
+    says "Corin picks the clock up off the grass and walks the length of the Long Table with it, to the top, and puts it into her grandfather's hands. Tobias holds it to his ear. Then he gives it back to her, gently, and gets up, and goes home without a word, and the Table watches him go." {
     Assert clockGiven(tobias). Retract at(corin_clock, green). Assert at(corin_clock, lindsell_kitchen).
   }
   Query hesterDeadByHim() means diedBy(hester, tobias) and not tobiasForgiven(tobias).

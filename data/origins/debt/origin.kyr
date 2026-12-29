@@ -20,7 +20,7 @@ Module origin "What is owed" {
   // What it has come to do, said as "You mean to…" where someone asks (undertakes: OR-11560), until it is done.
   Entity meant: fact "pay {creditor} what you owe". Initially Assert undertakes(party, meant).
   Rule meant_done when squared(party) once { Retract undertakes(party, meant). }
-  Observe owed at shop as feature when owed(loan) > 0 and watch(clock) < 2 "You owe {merchant}, who keeps the store, fifty coin for {lost} you lost at the ford last spring. It is due on market day, ten days from now.".
+  Observe owed at shop as feature when owed(loan) > 0 and watch(clock) < 2 "You owe {merchant}, who trades here, fifty coin for {lost} you lost at the ford last spring. It is due on market day, ten days from now.".
   // Come to the shop only after the first watches (a life begun in the oubliette under the mill, let out late), the debt
   // is told on coming in, once (careful-reader-v3-4, P105: it had come as an aim alone, OR-10154).
   Relation dunned(group).
@@ -103,6 +103,6 @@ Module origin "What is owed" {
   Query worthSelling(a: group) means carries(a, ?x) and itemKind(?x, ?k) and valuable(?k) and worth(?k) >= 5.
   Objective owing_laden when not called(party) and (spoke(party) or not at(party, shop)) and quantity(party, gold) < owed(loan) and worthSelling(party) until owed(loan) <= 0 toward creditor "What you have found would fetch coin. {creditor} buys such things, and is owed {owed(loan)} by market day.".
   Objective owing_paid when not called(party) and (spoke(party) or not at(party, shop)) and quantity(party, gold) >= owed(loan) until owed(loan) <= 0 toward creditor "You have the {owed(loan)} coin you owe {creditor}: pay it at {shop}, before market day.".
-  Objective owing_late when owed(loan) > 0 and called(party) toward creditor "{creditor} has called in what you owe: {owed(loan)} coin.".
+  Objective owing_late when owed(loan) > 0 and called(party) until owed(loan) <= 0 toward creditor "{creditor} has called in what you owe: {owed(loan)} coin.".
   Goal squared(party).
 }

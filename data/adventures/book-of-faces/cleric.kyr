@@ -129,7 +129,7 @@ Module ombra "The Book of Faces" {
     On success { Assert knows(actor, cl_lacke_1). Increase cl_trust(cl_warden) by 1. Increase cl_stage(cl_warden) by 1. Set cl_lastnight(cl_warden) to day(clock). Retract cl_open(cl_warden). }
     On failure { Increase cl_stage(cl_warden) by 1. Set cl_lastnight(cl_warden) to day(clock). Retract cl_open(cl_warden). }
     Result "Every sin is of a kind that could be told in a coffee-house; each is pitched a little higher than the last, like a man trying a floor with his weight. He is not confessing. He is knocking on the wall to hear what is behind it. The glove on the ledge has four small points in the knuckles, catching the candle. 'Warden,' you do not say. 'You have not yet told me why you have come.' The lovely voice stops. Then, in a different one, smaller and a good deal older: 'No. I have not.' He sits back. 'Another night, perhaps.'".
-    Otherwise "You give him three Aves and a lecture on the horse. He thanks you with perfect courtesy, and leaves a coin in the saucer, and goes out whistling very faintly. It is, you reflect, the first time anyone has paid you to be fooled.".
+    Otherwise "You give him three Aves and a lecture on the horse. He thanks you with perfect courtesy, and leaves a coin in the saucer, and goes out whistling faintly. It is, you reflect, the first time anyone has paid you to be fooled.".
   }
   Discovery cl_lacke_1 "The first penitent wears grey leather gloves with a stud-plate of four pins in the knuckles, and confessed a stream of small delightful sins to find out whether the box keeps its seal: the Warden of Locks.".
   Topic cl_warden_hear2 with cl_warden "Hear what the man in the Heron's cowl says on the night of the Swap" when penitentsCome() and hearer(actor) and not masked(actor) and cl_stage(cl_warden) == 1 and not cl_open(cl_warden) and cl_lastnight(cl_warden) != day(clock) once {
@@ -309,7 +309,7 @@ Module ombra "The Book of Faces" {
     Resolve check(actor, rites, dc_fair).
     On success { Assert handPlayed(actor, hand_blessing). Assert cl_blessed_true(actor). Set handWay(hand_blessing) to 3. }
     Result "You turn your back on the Urn. It is not in the form, and it is the one thing in the form the Concord has never forbidden because nobody ever thought to try. You lift your hand over the Hall instead, over the four hundred masks and the doors and the water beyond, and bless what is there: the bakers and the ferrymen and the lamp-boys, the Spent in their cloisters, the strangers at the Gate, the people who are drawn and the people who are not. You say nothing about the Urn at all. When you have finished the Hall is silent in a way you have not heard in it, the silence of a crowd that has been spoken to as a crowd of people. Father Ansel puts his hand over his mouth.".
-    Otherwise "You turn from the Urn and the words will not come in their order; a blessing is a thing that cannot be hurried, and the Hall is watching. You lower your hand. Father Ansel says, very quietly, 'Try again. Take your time. They will wait.'".
+    Otherwise "You turn from the Urn and the words will not come in their order; a blessing is a thing that cannot be hurried, and the Hall is watching. You lower your hand. Father Ansel says, quietly, 'Try again. Take your time. They will wait.'".
   }
   // ── Milestones ────────────────────────────────────────────────────────────────────────────────────────────────────
   Milestone cl_m_assigned "took the Chapel's grille from a Hearer who could no longer sit it" worth 25 when cl_assigned(party).

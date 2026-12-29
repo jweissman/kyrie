@@ -2,14 +2,15 @@ import { describe, expect, it } from 'bun:test';
 import { Voice } from '../../src/narrative/voice';
 import { Tiny } from '../support/tiny';
 
-// Nobody is said to do what they cannot (OR-10875): one who goes with the company does not bid it farewell, one whose
+// Nobody is said to do what they cannot (OR-10875): one who goes with the company says no goodbye to it, one whose
 // leg is broken is helped up to come, and one held does nothing free hands would (impatient-presser-v3-4, P75, P76:
 // Gilbert Thorne, his leg broken, "comes, and stays near enough to touch", and then "Look after yourself";
 // careful-reader-v3-8, #33, #38: Wenna, waist-deep behind the grille, "works on until you speak").
 const world = `
   Place hall "the hall" is room indoors.
   Company party "You" of 1 at hall.
-  Person gilbert "Gilbert Thorne" at hall { Role "a delver". Ancestry human. Peaceable. Pronouns he. Manner compassionate. }
+  Person gilbert "Gilbert Thorne" at hall { Role "a delver". Ancestry human. Peaceable. Pronouns he. Manner compassionate.
+    Farewell "'Look after yourself,' says Gilbert.". }
   Topic gilbert_come with gilbert "Ask Gilbert to come with you" when hobbled(gilbert) and not following(gilbert, party) {
     Says "Slowly, then.". On discuss { Assert following(gilbert, party). } }
   Topic gilbert_talk with gilbert "Ask Gilbert how he is" when true { Says "Cold.". }
@@ -26,12 +27,11 @@ describe('who is held, and who goes along', () => {
     const t = await Tiny.start(world, { pages: true, horizon: ['inhabitants'] });
     await t.play('Talk to Gilbert');
     expect(oneOf(t.journey.page, said('address', 'lame'))).toBe(true);
+    // The words his author gave him for a goodbye are said where he is left (OR-13285), and not as he comes along.
     await t.play('Take your leave');
-    expect(oneOf(t.journey.page, said('farewell', 'lame'))).toBe(true);
-    await t.play('Talk to Gilbert', 'Ask Gilbert to come with you', 'Take your leave');
-    // Nor "After you", nor falls in behind, on one leg and leaning on them (impatient-presser-v3-10, P111; OR-13158).
-    expect(oneOf(t.journey.page, said('farewell', 'carried'))).toBe(true);
-    expect(oneOf(t.journey.page, [...said('farewell', 'with'), 'Look after yourself'])).toBe(false);
+    expect(t.journey.latest).toContain('Look after yourself');
+    await t.play('Talk to Gilbert', 'Ask Gilbert how he is', 'Ask Gilbert to come with you');
+    expect(t.journey.latest).not.toContain('Look after yourself');
   });
   it('has one whose leg is broken helped up to come, however they are asked', () => {
     const fit = Voice.fitting('join', { bond: 'escort', kind: 'person', manner: 'compassionate', held: 'lame', going: 'with' });
@@ -43,7 +43,7 @@ describe('who is held, and who goes along', () => {
       await t.play('Talk to Wenna');
       expect([/works on|looks up|wipes/.test(t.journey.page), oneOf(t.journey.page, said('address', 'bound'))]).toEqual([false, true]);
       await t.play('Take your leave');
-      expect([/turned away/.test(t.journey.page), oneOf(t.journey.page, said('farewell', 'bound'))]).toEqual([false, true]);
+      expect(/turned away/.test(t.journey.page)).toBe(false);
     }
   });
 });

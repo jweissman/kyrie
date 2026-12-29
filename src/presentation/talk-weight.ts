@@ -1,5 +1,5 @@
 import type { CampaignView } from '../campaign-view';
-import { type Change, type Objective, EntityIndex, ModuleWriter, ObservationText, type World } from 'kyr-lang';
+import { type Change, type Objective, type Predicate, EntityIndex, ModuleWriter, ObservationText, type World } from 'kyr-lang';
 import { ActIndex } from './act-index';
 import { AskedAbout } from './asked-about';
 import { Outcome } from './outcome';
@@ -34,6 +34,23 @@ export class TalkWeight {
     // And news it brings them (DR-416: a trader's word against a witness's had stood under "Something else…").
     const news = rows.filter(r => knowing.brings(r.action));
     return new Set([...bearing, ...[...joining, ...telling, ...swaying, ...news].map(r => r.choice.id), ...sought]);
+  }
+  // The questions of who would come along, asked while the company is short of hands, by what asking does (seeksHands).
+  private static hands(rows: FrameRows): string[] {
+    return rows.filter(r => (r.action.success ?? []).some(c => c.kind === 'assert' && c.call.name === 'seeksHands'))
+      .map(r => r.choice.id);
+  }
+  // The questions somebody kept to themselves till the company had been below (holdsTongue), now they may be asked, by
+  // what asking one requires: let go of at the return with nothing said, on the page after they had not been seen.
+  private static waited(rows: FrameRows): string[] {
+    return rows.filter(r => this.keptBack(r.action.requires)).map(r => r.choice.id);
+  }
+  private static keptBack(p: Predicate | undefined): boolean {
+    if (p?.kind === 'and' || p?.kind === 'or') { return this.keptBack(p.left) || this.keptBack(p.right); }
+    return p?.kind === 'not' && this.tongue(p.value);
+  }
+  private static tongue(p: Predicate): boolean {
+    return p.kind === 'and' ? this.tongue(p.left) || this.tongue(p.right) : p.kind === 'call' && p.name === 'holdsTongue';
   }
   // The questions that make an aim of a lead (see asked), by id: the talk leads with them (TalkFocus).
   static sought(campaign: CampaignView, rows: FrameRows = PlayerFrame.of(campaign).spoken): string[] {
@@ -93,9 +110,12 @@ export class TalkWeight {
       return aim ? { ...a, aim } : a;
     });
   }
-  static shown(campaign: CampaignView, frame = PlayerFrame.of(campaign)): { weighty?: string[]; sought?: string[] } {
-    const rows = frame.spoken, sought = this.sought(campaign, rows);
-    const weighty = [...this.of(campaign, rows, sought)];
-    return { ...weighty.length ? { weighty } : {}, ...sought.length ? { sought } : {} };
+  static shown(campaign: CampaignView, frame = PlayerFrame.of(campaign)):
+    { weighty?: string[]; sought?: string[]; leading?: string[] } {
+    const rows = frame.spoken, sought = this.sought(campaign, rows), waited = this.waited(rows);
+    const weighty = [...new Set([...this.of(campaign, rows, sought), ...waited])];
+    const leading = [...waited, ...this.hands(rows)];
+    return { ...weighty.length ? { weighty } : {}, ...sought.length ? { sought } : {},
+      ...leading.length ? { leading } : {} };
   }
 }

@@ -5,7 +5,7 @@ description: Tessary on the Ossel, a city of salt and paper built on piles over 
 ---
 SITUATION causeway-scene at causeway_end
 [id causeway_scene] [when not dark()] *The marsh road comes out of the reeds onto a causeway of fitted stone, older than the road, raised a man's height above the saltings. It runs straight for a league to a wall on a low ridge: Tessary, a long grey city with its back to the sea, a smoke of salt-boiling over its eastern end and the masts of its harbour standing up behind it like reeds. The tide is a sound you hear before you see it, a long breath on the far side of everything.*
-[id causeway_night] [when dark()] *The causeway runs out ahead of you into the dark, a pale stone line over black saltings. A league off, Tessary is a row of lamps along a ridge, and above the lamps, very faintly, the masts.*
+[id causeway_night] [when dark()] *The causeway runs out ahead of you into the dark, a pale stone line over black saltings. A league off, Tessary is a row of lamps along a ridge, and above the lamps, faintly, the masts.*
 [id causeway_carts] [when not dark()] *Carts of peat and rushes are coming in ahead of you, and one going out, empty, with a soldier asleep in the back of it in a red coat gone brown.*
 ---
 // The Landgate: where the Causeway comes in, and everyone who comes in reads the board.
@@ -20,7 +20,7 @@ SITUATION landgate-scene at landgate
 SITUATION withies-scene at withies
 [id withies_scene] [when not dark() and not visitedBefore(withies)] *The Withies stand on piles over a backwater of the Ossel: tarred houses on stilts, joined by boardwalks that sway, every one with a ladder down to a boat and a row of eel-traps drying on the rail. Washing hangs between the houses. So do red coats, a good many of them, airing. A girl is mending a net with a soldier's bayonet.*
 [id withies_scene_again] [when not dark() and visitedBefore(withies)] *The Withies: swaying boardwalks, eel-traps on the rails, red coats airing between the stilt-houses.*
-[id withies_night] [when dark()] *Lamps in the stilt-houses, and the backwater black under the boardwalks. Somebody is singing a marching song very slowly in one of the houses, and stops, and starts again.*
+[id withies_night] [when dark()] *Lamps in the stilt-houses, and the backwater black under the boardwalks. Somebody is singing a marching song slowly in one of the houses, and stops, and starts again.*
 ---
 // The Watersteps: the sea-stair at the end of the Withies, where the called leave their boots.
 SITUATION steps-scene at tideline_steps
@@ -124,7 +124,7 @@ SITUATION marrable-scene at marrable_room
 *A small house of the Terraces, the smallest, with no garden to speak of. Inside it is a soldier's house: everything square, everything put away. On a table, a pile of papers weighted down with a pistol-butt with no pistol.*
 ---
 SITUATION chapel-scene at chapel
-*A whitewashed chapel the size of a boat-shed. Over the altar the saint is painted holding a pair of scales level, very carefully, with the face of someone who has been asked to hold them for a long time. Votive weights hang on cords from the ceiling, brass and lead and stone, hundreds of them, each the weight of a promise someone wanted kept.*
+*A whitewashed chapel the size of a boat-shed. Over the altar the saint is painted holding a pair of scales level, carefully, with the face of someone who has been asked to hold them for a long time. Votive weights hang on cords from the ceiling, brass and lead and stone, hundreds of them, each the weight of a promise someone wanted kept.*
 ---
 SITUATION chandlery-scene at chandlery
 *Rope in coils from the rafters like sleeping eels, and the whole shop smells of tar and wet hemp. Lanterns, oilskins, hooks, rations in tins; and behind a counter worn into a dip by elbows, a chandler in a leather apron, splicing something and not looking at his hands.*

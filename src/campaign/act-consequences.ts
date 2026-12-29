@@ -1,4 +1,4 @@
-import { ModuleWriter, ObservationText, type Change, type Module, type Operator, type World, type WorldDelta } from 'kyr-lang';
+import { LineIndex, ModuleWriter, ObservationText, type Change, type Module, type Operator, type World, type WorldDelta } from 'kyr-lang';
 import type { CombatEvent } from '../model';
 import { Agreed } from './agreed';
 import { AimsConcluded, type Concluding } from './aims-concluded';
@@ -15,10 +15,11 @@ import { ToldWitness, type Witness } from '../record/told-witness';
 // regarded: whose regard for the company its own changes wrote (RegardConsequences), its words said or not.
 // delta: the command's own (World.delta, OR-9505), carried live with it: what the act did is read from it, never from
 // a second comparison of the two worlds (OR-9912).
-// goals: the installed modules' goals, which an aim may be met by; on: whom and what it was done to (AimsConcluded).
+// goals: the installed modules' goals, which an aim may be met by; on: whom and what it was done to; own: what the act
+// itself writes, its words said or not (AimsConcluded).
 export interface Act { combat?: readonly CombatEvent[]; id?: string; said?: readonly string[];
   wrote?: readonly string[]; writes?: Operator['success']; regarded?: readonly string[]; delta?: WorldDelta;
-  goals?: Concluding['goals']; on?: Concluding['on'] }
+  goals?: Concluding['goals']; on?: Concluding['on']; own?: Concluding['own'] }
 // A measure's value before the act and after it, as the delta holds them (its fact gone, its fact come).
 type Measured = Map<string, { before: number; after: number }>;
 // What an act did to the company, read from its delta and its events: the consequences its record keeps
@@ -43,7 +44,8 @@ export class ActConsequences {
       ...this.learned(changes, members, after, { combat, said, words }),
       ...RegardConsequences.of(delta, company, { before, after, done: act.regarded }),
       ...this.moved(changes, company), ...this.ended(combat),
-      ...AimsConcluded.of(company, before, after, { delta, combat, goals: act.goals, on: act.on })];
+      ...AimsConcluded.of(company, before, after, { delta, combat, goals: act.goals, on: act.on,
+        own: act.own })];
   }
   static covered<C extends ActConsequence>(c: C, witness: Witness): C { return { ...c, handled: 'covered', witness }; }
   // Things in the order they were given, where a gain says so (the lantern, then the flasks: "You take a lantern and
@@ -68,7 +70,7 @@ export class ActConsequences {
     const { before, combat, action, success, words } = by, world = host.world;
     const written = success ? action.success : action.failure;
     const consequences = this.of(host.playerActor, before, world, { combat, id: action.id, goals: host.installations,
-      on: Object.values(action.bindings ?? {}),
+      on: Object.values(action.bindings ?? {}), own: written,
       regarded: written.flatMap(c => RegardConsequences.relations.has(c.call.name) ? [c.call.args[0]!] : []),
       delta: by.seen.noted.changes.length ? world.delta(before) : by.delta, ...words ? { said: words.names,
         wrote: written.map(c => c.call.name), writes: written } : {} });
@@ -97,10 +99,10 @@ export class ActConsequences {
     // Whoever a rule's words, heard, brought into the company or sent from it ("Usk stops at his own door"): told by
     // them. The rule that moved that one, not any that moves someone.
     // One left behind (place), by the words of the rule that put them where they are.
-    const ruled = (module.rules ?? []).filter(r => heard.has(r.id)).flatMap(r => r.effects
+    const ruled = LineIndex.of(module.rules).picked(heard.keys()).flatMap(r => r.effects
       .filter(c => ['travelsWith', 'at'].includes(c.call.name))
       .map(c => ({ who: c.call.args[0]!, at: c.call.name === 'at', id: heard.get(r.id)! })));
-    const about = new Map((module.observations ?? []).filter(o => heard.has(o.id) && o.about)
+    const about = new Map(LineIndex.of(module.observations).picked(heard.keys()).filter(o => o.about)
       .map(o => [o.about!, heard.get(o.id)!]));
     event.consequences = event.consequences.map(c => {
       if (c.kind === 'joined' || c.kind === 'parted' || c.kind === 'gone-off') {
@@ -114,7 +116,7 @@ export class ActConsequences {
         : c.kind === 'opened' ? this.happened(module, heard, [c.way, ...c.through ?? []]) : undefined;
       if (said) { return this.covered(c, `rule:${said}`); }
       if (c.kind === 'changed') {
-        const state = module.observations?.find(o => heard.has(o.id) && o.about === c.thing
+        const state = LineIndex.of(module.observations).picked(heard.keys()).find(o => o.about === c.thing
           && o.when?.kind === 'call' && o.when.name === 'state'
           && o.when.args[0] === c.thing && o.when.args[1] === c.to);
         return state ? this.covered(c, `observation:${heard.get(state.id)!}`) : c;
@@ -126,10 +128,10 @@ export class ActConsequences {
   // The Event heard that tells one of these come to its state, and nothing more (its own receipt apart): what it is
   // now, the only one it could have been heard of.
   private static happened(module: Module, heard: ReadonlyMap<string, string>, things: string[]): string | undefined {
-    const rule = (module.rules ?? []).find(({ id, say, when }) => {
+    const rule = LineIndex.of(module.rules).picked(heard.keys()).find(({ say, when }) => {
       const once = when.kind === 'and' && when.right.kind === 'not' && when.right.value.kind === 'call'
         && when.right.value.name === 'receipt', of = once ? when.left : when;
-      return !!say && heard.has(id) && of.kind === 'call' && of.name === 'state' && things.includes(of.args[0]!);
+      return !!say && of.kind === 'call' && of.name === 'state' && things.includes(of.args[0]!);
     });
     return rule && heard.get(rule.id);
   }

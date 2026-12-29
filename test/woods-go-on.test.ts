@@ -88,6 +88,11 @@ describe('the old woods', () => {
     expect(aims()).toEqual([]);
     await t.play('?minor potion of healing: Set down here$');
     expect(aims()).toEqual(['t__n_wood_fetch']);
+    // Had some other way, a draught takes the reason to pick away, and no herb is said to be picked (OR-13497).
+    t.follow('n_wood_fetch');
+    await t.perform(t.session.campaign.offered().find(o => o.id.startsWith('take_item(party,minor_healing_potion'))!.id);
+    expect(aims()).toEqual([]);
+    expect(JSON.stringify(t.leaf.exchange?.lines ?? [])).not.toMatch(/aim is met/);
   });
   // Somebody whose mother's bell was in the pack had greeted it with "Woundwort closes cuts" (the blind returner of 27
   // December, P241; OR-12604).

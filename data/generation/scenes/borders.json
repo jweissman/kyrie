@@ -1,5 +1,12 @@
 {
   "about": "How the edge of a country is marked where an old road leaves it: by what the kingdom after the makers set at its bounds (by its kind: warlords, abbots, princes), and by the lie of the land (by terrain). A country's borders are drawn from both, each border its own, so that no two read alike. {region} is the country's name, {kingdom} the kingdom's; the sign of the country beyond is said after. Written by hand.",
+  "bar": {
+    "about": "What stands in front of whoever hears the road's news in a town, by what they live by: {bar} in what is told of a country (countries.json's rumour and told).",
+    "lodges": "the bar",
+    "heals": "the dresser",
+    "buys": "the counter",
+    "hosts": "the table"
+  },
   "kingdom": {
     "warlords": [
       "The road passes a ruined watch-post on a knoll: four walls of a tower with no roof, an arrow-slit in each, and the stump of a beacon-post where the lords of {kingdom} watched their bounds.",

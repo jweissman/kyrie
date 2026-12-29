@@ -18,6 +18,8 @@ import { RegionRumours } from './region-rumours';
 import { RegionShut } from './region-shut';
 import { RegionUndertown } from './region-undertown';
 import { ReferenceSettlement } from './reference-settlement';
+import { Village } from './village';
+import { DeepWrong } from './deep/deep-wrong';
 import { FirstAims } from './first-aims';
 import { RegionOutskirts } from './region-outskirts';
 import { RegionPractitioners } from './region-practitioners';
@@ -309,7 +311,7 @@ export class RegionWriter {
   private static deep(region: Region, company: Company | null): string[] {
     const town = ReferenceSettlement.of(region);
     return company && town ? [...RegionUndertown.lines(region, town), ...RegionExplore.lines(region, town),
-      ...RegionBounds.lines(region, town)] : [];
+      ...RegionBounds.lines(region, Village.town(region) ?? town)] : [];
   }
   // Who comes into the country, and where: a region beyond the first has no company of its own.
   private static company(region: Region, company: Company | null): string[] {
@@ -344,8 +346,9 @@ export class RegionWriter {
       // And what its inns keep shut (the shops' and the shrines' are the country's: CountryLines).
       ...region.settlements.flatMap(t => RegionShut.inn(region, t, home)),
       ...RegionTies.lines(region), ...RegionThreads.lines(region), ...RegionMarket.letters(region),
-      // And one of each calling who would come along, where the town has nobody of it already (DR-487; TownHires).
-      ...TownHires.lines(region, home, company.start?.place));
+      // And one of each calling who would come along, where the town has nobody of it already (DR-487; TownHires): the
+      // village's town has them in the country's own lines, whoever begins there (CountryLines).
+      ...home === Village.town(region) ? [] : TownHires.lines(region, home, company.start?.place));
     lines.push(...this.told('company', { name: company.size > 1 ? 'Your company' : 'You', size: `${company.size}`,
       at: company.start ? StockOpenings.place(company.start) : `${region.settlements[0]!.id}_green`,
       coin: `${company.coin ?? 12}` }));
@@ -455,8 +458,11 @@ export class RegionWriter {
         ...has.shop ? [`${s.id}_shop`] : [], `${s.id}_innkeeper`, `${s.id}_priest`, `${s.id}_merchant`, `${s.id}_traveller`,
         `${s.id}_country_told`,
         // The deep place under the reference game's woods, for a life's reason to lead to (ReferenceOrigins).
-        ...ReferenceSettlement.is(region, s) ? [`${s.id}_ud`, `${s.id}_ud_named`,
+        // And each place of the village and its crypt, for whoever is told of somebody there (TownHires.other).
+        ...ReferenceSettlement.is(region, s) ? [...Village.exported(s), ...DeepWrong.exported(region, s), `${s.id}_ud`, `${s.id}_ud_named`,
           `${s.id}_wood_stones`, `${s.id}_wood_stones_known`, `${s.id}_wood_door`, `${s.id}_ud_story`, `${s.id}_ud_bane`,
+          // Whether a life has come to ask of the wild (woods.kyrt's `sent`), said by its reason.
+          `${s.id}_wood_sent`,
           // Its second door, the vent's head in the woods, where the lost sister went in (OR-7353).
           `${s.id}_wood_top`, ...this.vented(region, s), ...RegionGates.ways(region, s)] : []];
     }),
@@ -469,6 +475,7 @@ export class RegionWriter {
         ? RegionBorders.words(`${RegionBorders.room(b)}_beyond`, region.beyond?.[b.side]?.after) : []]),
     ...RegionGates.ids(region),
     ...(region.history?.makers ?? []).flatMap(m => [`history_${m.art}`, `history_${m.art}_fate`]),
+    ...RegionUndertown.unwritten(region).map(f => f.id),
     ...region.history ? ['history_successors'] : [],
     ...practitioners.map(p => p.id)];
     // A site's land is the wild country it stands in, or its own stretch of open country.

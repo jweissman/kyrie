@@ -1,5 +1,5 @@
 {
-  "about": "What the first town's shrine-keeper says along the path to companionship (data/generation/town/bond.kyrt), in the keeper's own voice: droll where their wit is high, grim where their demeanor is low, plain otherwise (src/world/town-standing.ts). {P} is the keeper, {D} Trader 2, {M} Trader 1; {they}, {them}, {their} and {They} the keeper's pronouns; {town} the town; {called} what its shrine keeps. Each turn within the speech rules: three things or five lines.",
+  "about": "What the first town's shrine-keeper says along the path to companionship (data/generation/town/bond.kyrt), in the keeper's own voice: droll where their wit is high, grim where their demeanor is low, plain otherwise (src/world/town-standing.ts). {P} is the keeper, {D} Trader 2, {M} Trader 1; {they}, {them}, {their} and {They} the keeper's pronouns; {town} the town; {called} what its shrine keeps. A nature whose question asks what brought the company (tells) answers by it (told). Each turn within the speech rules: three things or five lines.",
   "voices": {
     "plain": {
       "lacks": "'The thatch lets the rain in, and the lamp has no oil,' says {P}. 'The bell went the night {D}'s mother did. Ask {D} who had it.'",
@@ -37,16 +37,20 @@
   },
   "asks": {
     "idealist": { "asked": "{P} asks what troubles you", "ask": "'You have not sat down since you came in,' says {P}. 'What is it?'", "truly": "Tell {P} what troubles you",
-      "heard": "You tell {P} the whole of it, in the wrong order. 'Well,' says {P}. 'Now two of us know.'" },
+      "heard": "{P} moves along the step, and you sit down." },
     "guardian": { "asked": "{P} asks whether you have eaten", "ask": "'Have you eaten?' says {P}. 'You have come a long way.'", "truly": "Tell {P} how far you have come",
       "heard": "You tell {P} of the road, and the nights on it. 'Then warm yourself by the fire,' says {P}." },
     "rational": { "asked": "{P} asks what you mean to do in {town}", "ask": "'What do you mean to do in {town}?' says {P}. 'Folk do not come here for the thatch.'",
-      "truly": "Tell {P} plainly what you mean to do", "heard": "{P} puts the broom down and listens.",
-      "mean": "You tell {P} you mean to {?why}. {P} nods slowly. 'That is worth the walk,' says {P}. 'Come and tell me how it went.'",
-      "stones": "You tell {P} you mean to go down under the stones, and come back up with what is there. {P} nods slowly. 'Then take light, and plenty of it.'",
-      "unsettled": "You tell {P} you have settled nothing yet. 'Then sit a while,' says {P}. 'There is no hurry here.'" },
+      "truly": "Tell {P} plainly what you mean to do", "heard": "{P} puts the broom down and listens." },
     "artisan": { "asked": "{P} asks where you came from", "ask": "'Where did you come from?' says {P}. 'Tell it well.'", "truly": "Tell {P} the road you came by",
       "heard": "You tell {P} of every mile of it, the worst first. {P} laughs in the right places. 'I will tell that one at the fire.'" }
+  },
+  "tells": ["idealist", "rational"],
+  "told": {
+    "known": "You tell {P} you mean to {?why}.",
+    "mean": "You tell {P} you mean to {?why}. {P} nods slowly. 'That is worth the walk,' says {P}. 'Come and tell me how it went.'",
+    "stones": "You tell {P} you mean to go down under the stones, and come back up with what is there. {P} nods slowly. 'Then take light, and plenty of it.'",
+    "unsettled": "You tell {P} you have settled nothing yet. 'Then sit a while,' says {P}. 'There is no hurry here.'"
   },
   "unheard": "'As you like,' says {P}.",
   "sold": "{P} does not look up from the fire. 'I hear the bell is for sale at {M}'s. A bed here is six coin to you until it hangs.'",

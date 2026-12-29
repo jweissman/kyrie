@@ -123,15 +123,21 @@ export class PutQuestions {
     return rule.effects.some(e => e.kind === 'assert' && e.call.name === this.relation && e.call.args[0] === rule.place)
       ? rule.place : undefined;
   }
-  // The questions put in a module's rules, by who puts them.
-  static by(rules: readonly Rule[]): Map<string, Rule[]> {
+  // The questions put in a module's rules, by who puts them: read of the rules once, and again where they have grown
+  // (every rule had been gone through for whoever is asked after, eight times a turn: OR-13451).
+  static by(rules: readonly Rule[] = PutQuestions.none): ReadonlyMap<string, readonly Rule[]> {
+    const had = this.read.get(rules);
+    if (had?.length === rules.length) { return had.of; }
     const of = new Map<string, Rule[]>();
     for (const rule of rules) {
       const who = this.putBy(rule);
       if (who) { of.set(who, [...of.get(who) ?? [], rule]); }
     }
+    this.read.set(rules, { length: rules.length, of });
     return of;
   }
+  private static readonly none: readonly Rule[] = [];
+  private static readonly read = new WeakMap<readonly Rule[], { length: number; of: ReadonlyMap<string, Rule[]> }>();
   // What it is to have spoken to somebody, which is when they put theirs.
   static greeting(who: string, company: string): Change[] {
     return ['addressed', 'acquainted'].map(name => ({ kind: 'assert', call: PutQuestions.call(name, who, company) }));

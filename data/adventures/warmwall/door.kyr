@@ -34,7 +34,7 @@ Module warmwall "The Warm Wall" {
     Resolve check(actor, deception, dc_hard).
     On success { Assert reassured(maud). Assert lied(party). }
     On failure { Assert lieTriedMaud(party). }
-    Result "Maud Veale's hands stop. 'She has,' she says, as if reading it off a wall. 'In that case.' She squares the pile of towels very carefully. 'In that case it would be ungenerous not to.'".
+    Result "Maud Veale's hands stop. 'She has,' she says, as if reading it off a wall. 'In that case.' She squares the pile of towels carefully. 'In that case it would be ungenerous not to.'".
     Otherwise "'I would hear it from her wheel,' says Maud, 'and not from you.' She is not unkind.".
   }
 }

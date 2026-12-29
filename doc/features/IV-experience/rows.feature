@@ -351,16 +351,42 @@ Feature: Rows, lenses and the frame
     Status: open (24 Nov)
     When: M22-beta, Game
 
-  @OR-535 @P2 @requirement
-  Scenario: The embers become the sky
-    Wanted: The embers become the sky: in creation the title's sparks go out on its first page (OR-530) and the
-      observatory's stars come two steps later (ancestry, how you present, then the sign), so the passage is two
-      images, not one. Wanted (the owner, 25 November): when the player builds a character, the cooled sparks drift
-      and settle into the observatory's own stars, by asking the sign first in a built life or by keeping the sparks
-      as creation's backdrop until the sky; and creation's backdrop given as an engine hint (OpeningPages' backdrop
-      for creation's steps), not chosen by the page | the owner's playtest, 25 Nov (OR-530's remainder)
-    Status: open (25 Nov)
-    When: M22-beta, page, title, creation
+  @OR-535 @P2
+  Scenario: calls the nearest sparks to places of the page's own, gently, and lets them back to the sky
+    Spec: test/small/ember-trials.test.ts
+    In: the embers, called to a sign
+    Test: calls the nearest sparks to places of the page's own, gently, and lets them back to the sky
+    Sources: OR-535 (the owner's playtest, 25 Nov, OR-530's remainder: "the cooled sparks drift and settle into the
+      observatory's own stars ... and creation's backdrop given as an engine hint"; the owner, 28 December: "Build
+      star passage"; DR-533, asks/2026-12-28-the-star-passage.md)
+    Status: closed (28 Dec): the passage is one image. The engine hints the sky behind New Game's page and the
+      making's (PageHints.backdrop); the title's sparks are thrown out and come to rest among its stars and stay
+      through the making, turning as it turns; the sky's instrument stands on that one sky, and the sparks nearest the sign
+      it rests on are called to that figure's stars (SkySparks), going on to another sign as it is read. The Spectrum
+      draws the same hint in cells. What is left: OR-13363 (the phone's window), OR-13364 (a browser's proof)
+
+  @OR-13363 @P3 @requirement
+  Scenario: On a phone no spark is called to the sign
+    Wanted: On a phone the sky of the making is a window at the head of the page with a ground of its own (the rows
+      pass under it), so the sparks, stars by then, are covered there and none is called to the sign it shows
+      (SkySparks is given nothing where the instrument is inset). The passage on a phone is the sky alone | the lead,
+      building the star passage, 28 December (DR-533)
+    Status: open (28 Dec): acceptance: at 390 by 844 a spark stands at each star of the sign the window shows once it
+      rests, and no spark is seen over the rows passing under the window
+    How: the window's ground left to the page's sky while nothing is scrolled under it, or the window given the
+      sparks called to it on a canvas of its own from the one field
+    When: M22-beta, Game
+
+  @OR-13364 @P3 @requirement
+  Scenario: The sparks called to a sign are proved in no browser
+    Wanted: Which sparks are called, how gently and that they go home are held headlessly (test/small/ember-trials).
+      Where the sign's stars stand is read from the page as drawn (SkySparks.read: the lens and the turning move a
+      figure after it is laid out), and that reading was checked by hand in Chromium on 28 December, at 1280 by 800,
+      for two signs; no spec opens a browser on it | the lead, building the star passage, 28 December (DR-533)
+    Status: open (28 Dec): acceptance: a browser spec of CI's opens the sign's page, waits for the sky to rest and
+      finds light on the embers' canvas at each star of the lit sign, then at another sign's after it is read
+    How: beside test/sky-focus-browser.test.ts, which already measures the lit sign's marks
+    When: M22-beta, Instruments
 
   @OR-1247 @P3 @requirement
   Scenario: The Pack beside the company's one page
@@ -588,11 +614,106 @@ Feature: Rows, lenses and the frame
       PageFrame.View (the Spectrum's screen its dress of it), the census falling to none | lookbook-1129, 29 November
     Status: open (29 Nov): the census's count only falls (test/lookbook); each page moved through the frame is
       one divergence fewer, written by `bin/kyrie lookbook`. Fourteen at first; the thing looked at went on 28
-      December, its page deleted (OR-9300)
+      December, its page deleted (OR-9300); the three instruments the Spectrum does not draw
+      are listed apart, for a client may leave an instrument (DR-530). The lookbook's template sheet (lookbook/template.html, DR-531) says of each
+      page whether the one frame made it: the resting scene, the held page and the character's are the three that
+      are their own. Ten the same day: the fight told by its end is drawn by the one frame (FightStage.Told:
+      its telling the narrative, its way on and the blows' word the menu), every box and every pixel as it was at
+      four sizes (1280 by 800, 1024 by 600, 820 by 1180, 390 by 844), and its rows in the scene's own column.
+      Nine: the place's glance page (PlaceStage.View) was drawn by nothing, and is deleted; its parts, which the
+      resting scene draws, stay
     How: the frame's slots given what WorldStage lays out today (its painting, head, told column, menu and rail),
       then the Book and the fight told; the Spectrum's ZxScreen made a dress of PageFrame (its slots its
       regions), not a frame of its own
     When: M22-beta, Instruments
+
+  @OR-13362 @P3 @requirement
+  Scenario: The deleted glance page's rules are still in the sheets
+    Wanted: The place's glance page (PlaceStage.View) was drawn by nothing and was deleted on 28 December (OR-2540).
+      Its rules stay in two sheets, matching nothing: thirty-one lines of glance.css and stage.css name .scene-page,
+      .glance-page or .place-head, classes no component writes now | found deleting the view, 28 December (DR-531)
+    Status: open (28 Dec): acceptance: no rule of web/reader's sheets names .scene-page, .glance-page or .place-head;
+      the three browser specs that list .scene-page or .on-pane beside the live page's classes
+      (darkness-and-light, glance, opening) name the live ones alone; the core contact sheet pixel-equal before
+      and after
+    How: by hand, a rule at a time (several stand in media blocks beside live rules)
+    When: M22-beta, Game
+
+  @OR-13358 @P2 @requirement
+  Scenario: The frame places the menu, and no page a formula of its own
+    Wanted: The frame owns the menu column by its tokens (OR-305: --menu-x, --menu-rows, --menu-edge), and each page
+      places its rows by them in a rule of its own: eight sheets read them on twenty-three lines (a padding in the
+      talk, a grid's columns in Options, an offset in the Book, the fight's eight). Measured on 28 December
+      (lookbook/template.html): at a desk the rows' column is 643 px across and 481 wide on a place at rest, a
+      conversation, the making and the held page; Options stands 1 px off it, a fight 515 px to its left, the
+      character's page 189 px to its right and 161 narrower; on a phone every page but the title has one column
+      | the owner, 28 December: "the outer frames should be owned, and everything passed inside should be uniform"
+      (asks/2026-12-28-one-template-and-the-embers.md, DR-531)
+    Status: open (28 Dec): acceptance: one rule of the frame's places the menu slot, and the header and the
+      narrative with it, in an arrangement the page names (the column at the right; at the left, a fight's; under
+      the page's own body, a phone's); the template sheet reads "the same column" or a named arrangement on every
+      page; no sheet but frame.css reads --menu-x, --menu-rows or --menu-edge
+    How: the slots given boxes of their own in the frame's grid (they lay nothing out today: display: contents), a
+      page at a time behind the contact sheet, the conversation first (it is the frame's already and the measure
+      the others are held to), then the resting scene with OR-2540, then the fight
+    When: M22-beta, Game
+
+  @OR-13359 @P2
+  Scenario: writes a button in four places and no other: the choice, the row, the Spectrum's row and the one atom
+    Spec: test/small/buttons-written.test.ts
+    In: the buttons of the page
+    Test: writes a button in four places and no other: the choice, the row, the Spectrum's row and the one atom
+    Sources: OR-13359 (the owner, 28 December: "exactly one page-level template, as well as menu-action item component
+      and button" (asks/2026-12-28-one-template-and-the-embers.md, DR-531); and "Finish the buttons"
+      (asks/2026-12-28-design-system-polish.md, DR-536))
+    Status: closed (28 Dec): 46 buttons had been written out in 29 files; a button is now written by the engine's
+      choice (Act.View), the row (ChoiceRow), the Spectrum's row (ZxRows) and the atom (Pressable), and nowhere else on
+      the page; the atom a specimen of the lookbook's atoms in its states. What is left is OR-13373: the looks
+
+  @OR-13373 @P3 @requirement
+  Scenario: A pressed thing's look is one of the atom's forms
+    Wanted: 33 pressed things in 23 files are drawn by the atom's second door (Pressable.Own), each with a class
+      and a look of its own: the game's mark, a way back, a card five ways, a tile, a likeness, a map's three controls,
+      a stage's dot, the oracle's two | left by DR-536, which gave every one the atom's element and none its look
+    Status: open (28 Dec): acceptance: the forms named (a mark, a word, a way on, a face that is a picture), each a
+      specimen of the lookbook's atoms in every state; the count of looks of their own
+      (test/small/buttons-written.test.ts, 33) under ten, and each of those said why
+    How: the marks first (the game's, the skip, the map's shut and a way let go are a glyph in a circle, as the
+      rail's are); a look at a time, on a contact sheet at 1280 and 390, the count lowered with each
+    When: M22-beta, Game
+
+  @OR-13370 @P2
+  Scenario: draws the foundations' scales from the page's own tokens, each defined in the foundations
+    Spec: test/lookbook.test.ts
+    In: the lookbook
+    Test: draws the foundations' scales from the page's own tokens, each defined in the foundations
+    Sources: OR-13370 (the owner, 28 December: "if you identify things that _aren't_ in the design system, you could
+      try to migrate them in"; DR-535, asks/2026-12-28-design-system-polish.md)
+    Status: closed (28 Dec): the lookbook's first rung shows the corners, the ink's ladder and the shade's, the three
+      halos, the ring and the two times, each swatch reading its token and none a value of the lookbook's
+
+  @OR-13371 @P2
+  Scenario: draws a rail's mark and a quiet word by the one atom, and writes neither class on a button by hand
+    Spec: test/small/buttons-written.test.ts
+    In: the buttons of the page
+    Test: draws a rail's mark and a quiet word by the one atom, and writes neither class on a button by hand
+    Sources: OR-13371 (the owner, 28 December: "exactly one page-level template, as well as menu-action item component
+      and button"; DR-535; the first of OR-13359's forms)
+    Status: closed (28 Dec): Pressable draws the title's marks, the making's edge marks, the scene rail's four, the
+      folded lenses' diamond and the Spectrum's, and the two quiet words that are pressed; a specimen of the lookbook's
+      atoms in three states; neither class is written on a button or handed to the atom's other door
+
+  @OR-13360 @P2
+  Scenario: is read as a ladder from the foundations to the templates, the one template measured on a page of its own
+    Spec: test/lookbook.test.ts
+    In: the lookbook
+    Test: is read as a ladder from the foundations to the templates, the one template measured on a page of its own
+    Sources: OR-13360 (the owner, 28 December: "Ideally our design system itself builds up this way, from foundations
+      to atoms all the way to fully built-out templates"; DR-531, asks/2026-12-28-one-template-and-the-embers.md)
+    Status: closed (28 Dec): the lookbook's page in four rungs (foundations, atoms, organisms with the instruments,
+      templates), every element on one; the three main flows outlined side by side; lookbook/template.html draws
+      every frame out of sight at 1280 and 390 and reads where it puts the frame's slots, each page's menu one over
+      another and its column against the resting scene's in a table
 
   Scenario: a company of 1 against 1, at every size
     Spec: test/fight-fit-browser.test.ts
@@ -881,10 +1002,10 @@ Feature: Rows, lenses and the frame
     In: Interface › The question's controls
     Test: holds the four alone on the first page, no More…, the rest a lens away, alike in every client
 
-  Scenario: the way back the fourth row, never on the rail, nor the person lens
+  Scenario: the way back no row of a page turned to, and never on the rail; the person lens on it
     Spec: test/small/way-back-on-the-compass.test.ts
     In: the way back and the person lens
-    Test: the way back the fourth row, never on the rail; the person lens on it
+    Test: the way back no row of a page turned to, and never on the rail; the person lens on it
 
   Scenario: is the way the company came into a site, on the first page
     Spec: test/small/way-back-on-the-compass.test.ts
@@ -1037,7 +1158,7 @@ Feature: Rows, lenses and the frame
   Scenario: Back and Yourself out of the four: a way back on the compass, the person lens from the start
     Spec: test/small/way-back-on-the-compass.test.ts
     In: the way back and the person lens
-    Test: the way back the fourth row, never on the rail; the person lens on it
+    Test: the way back no row of a page turned to, and never on the rail; the person lens on it
     Wanted: Back becomes an icon on the place's way back (a nav path), found from the compass; Yourself becomes the person lens again, given from the beginning. Both made in the engine's question (the frame controls of four-1215), every client alike. Acceptance: the four rows hold only the place's own acts at every size; a fragment proves the way back is offered on the compass and the person lens at the first page | the owner, 11 December (asks/2026-12-11-resting-scene.md (archived: docs-decisions-2026-12-28))
     Status: closed (12 Dec, back-1219, landed in batch5): the way back an icon beside the compass (place:back; a site's way in, place:came), the person lens (place:self) from the first page holding the company's own acts; neither among the four, on every client; its first half taken back by OR-8724 (19 Dec: the owner, 18 December, "There should be no 'back' icon in the rail"): the way back the last of the rows again, the person lens kept, by a glyph of its own
 
@@ -1778,7 +1899,7 @@ Feature: Rows, lenses and the frame
       P155, 28 December
     Spec: test/small/party-aside.test.ts
     In: the party's aside
-    Test: draws hit points on the hurt alone, by the ring, its figures for a reader; in words what ails them, and one down
+    Test: draws hit points on the hurt alone, by the ring, its word for a reader; in words what ails them, and one down
     Status: closed (28 Dec, forecast-1229): a passage under the row, six lines in the Spectrum and three on the painted page
     When: M22-beta, Game
 
@@ -1816,6 +1937,17 @@ Feature: Rows, lenses and the frame
       lit row of the aims' page; it had pressed the panel's own row again, and nothing came of it
     When: M22-beta, Game
 
+  @OR-12268 @P3 @defect
+  Scenario: The party's aside is read from its head at the next place, whoever leads the company first
+    Wanted: Her own portrait cut to a sliver under the hour, through a day of play | returner-v3-3, photograph 012,
+      29 December
+    Spec: test/lit-anew-browser.test.ts
+    In: the light on a page that stands while acts are done
+    Test: is what Enter takes on a page the aside opened
+    Status: closed (29 Dec, doubles-1229): it had stayed scrolled where a row of its foot had been pressed; come to another
+      place, or to a fight, it is at its head again, and left where it was read while the company stays
+    When: M22-beta, Game
+
   @OR-12677 @P1 @defect
   Scenario: What the aim waits on, once it lies at the company's feet, leads the page before any help is asked for
     Wanted: The box that the dead man's map had marked was dug up, and lay only under "Time" beside a wait of an hour;
@@ -1838,6 +1970,17 @@ Feature: Rows, lenses and the frame
     Status: closed (28 Dec, join-1229): whoever the page has just told of takes the places its first page leaves empty, and stands behind no turn (PlaceRest.pages); the Master of the college of Dun Ri had spoken, and the page of two rows had her on the next
     When: M22-beta, Game
 
+  @OR-13424 @P3 @defect
+  Scenario: An order to somebody who has come along is no row of the place
+    Wanted: The empty places of a first page hold no order to a companion, which stands among the company's own rows |
+      one-menu-census, the healer's house, 29 December
+    Spec: test/small/commander.test.ts
+    In: a commander
+    Test: has the order among the company's own rows, and on no page of the place's
+    Status: closed (29 Dec, talk-x-1228): an order to a companion stands among the company's own rows, on the pages of
+      Yourself (PlaceRest.rank, TalkFocus.orders); the healer's first page had two empty places, filled by "Ask Avelina Read to stay here" and the pedlar's
+    When: M22-beta, Game
+
   @OR-13161 @P2 @defect
   Scenario: A turn to further pages is called by every kind they hold, from a later page too
     Wanted: "Ways ›", pressed for a way, turned to a chest to break open and to a trap | impatient-presser-v3-10, P39,
@@ -1846,5 +1989,231 @@ Feature: Rows, lenses and the frame
     In: the rest past the four
     Test: turns on from a later page by every kind the pages after it hold
     Status: closed (28 Dec, cold15-1229): "Things and time ›" (PlaceQuestion.pager), as the turn from the four has been
-      since OR-11202
+      since OR-11202. Since 29 Dec (OR-12258) the kinds are the turn's note, and its name is one at every visit
+    When: M22-beta, Game
+
+  @OR-13181 @P2 @defect
+  Scenario: A row says the half hour that it takes
+    Wanted: a stove stoked and cabinets gone through, half an hour each, and neither row said it | careful-reader-v3-15,
+      P64 and P66, 28 December
+    Spec: test/small/check-once.test.ts
+    In: a check tried once
+    Test: says on its row the half hour an act of a story takes, whatever comes of it
+    Status: closed (28 Dec, untils-1229): from an hour it was, and of tries and paid acts alone (ChoiceWording.spends); a
+      search of the place stays as it was, at twenty minutes
+    When: M22-beta, Game
+
+  @OR-13350 @P2
+  Scenario: sets the page’s tokens in the foundations alone, the type’s roles under one prefix
+    Spec: test/design-constraints.test.ts
+    In: the design system, held by the stylesheets
+    Test: sets the page’s tokens in the foundations alone, the type’s roles under one prefix
+    Sources: OR-13350 (the review of the foundations, 28 December, doc/reviews/2026-12-28-ui-foundations.md: two
+      sheets had defined the tokens, foundations.css read first and menu.css eighteenth, and three a type scale,
+      --type-*, --t-* and --fs-*; the lookbook had shown the one the rows are not set by)
+    Status: closed (28 Dec): every token set on the root is foundations.css's (160 declarations, from seven sheets'
+      heads), scale.css alone setting one again for a size and a theme its own inks; the type's roles fifteen under
+      --type-* (--t-title is --type-title), the folio's four sizes there in the folio's own scope; the twenty tokens
+      nothing read taken out, and none may be added (the same spec: names no token in the foundations that nothing
+      reads); the lookbook's type section lists all fifteen. Proof of no change: 2,514 resolved values (every token
+      on the root, in the folio and in the books, at six sizes) equal before and after; of the core contact sheet's
+      twenty pictures at 1280 and 390, seventeen equal pixel for pixel, and the title at 1280 and creation at both
+      differ in the embers alone, which drift (0.14% to 0.42% of their pixels). No name kept as an alias: nothing
+      outside the sheets read one
+
+  @OR-13367 @P2
+  Scenario: writes no corner of its own: every radius is square, round or a step of the scale
+    Spec: test/design-constraints.test.ts
+    In: the design system, held by the stylesheets
+    Test: writes no corner of its own: every radius is square, round or a step of the scale
+    Sources: OR-13367 (the owner, 28 December: "go through the design system as a whole and find ways to add polish
+      broadly"; DR-535, asks/2026-12-28-design-system-polish.md; the review of the foundations, §5: 87 corners in 20
+      values)
+    Status: closed (28 Dec): six steps in the foundations (--radius, -mark, -control, -row, -panel, -pill); every
+      corner of the page's sheets is one of them, square or round, and a leaf set inside a face a step less a hairline
+
+  @OR-13368 @P2
+  Scenario: sets the dark about a word by a halo, and writes out no more than the shadows kept
+    Spec: test/design-constraints.test.ts
+    In: the design system, held by the stylesheets
+    Test: sets the dark about a word by a halo, and writes out no more than the shadows kept
+    Sources: OR-13368 (DR-535, asks/2026-12-28-design-system-polish.md; the review of the foundations, §5: twenty text
+      shadows each saying "legible over a painting" in different numbers)
+    Status: closed (28 Dec): three halos in the foundations (--halo, --halo-wide, --halo-soft); every text shadow is
+      one of them or none, but two outlines of four shadows, counted
+
+  @OR-13369 @P2
+  Scenario: rings where the keys stand with the one ring
+    Spec: test/design-constraints.test.ts
+    In: the design system, held by the stylesheets
+    Test: rings where the keys stand with the one ring
+    Sources: OR-13369 (DR-535, asks/2026-12-28-design-system-polish.md)
+    Status: closed (28 Dec): an outline drawn at :focus-visible is the foundations' (--focus, at --focus-gap or the
+      place's own inset), on the page, the aside, the book's board, a fight's card and the resting rail
+
+  @OR-13372 @P3 @requirement
+  Scenario: A lifted thing's shadow and a thing's layer are steps of a scale
+    Wanted: box shadows are written 106 times in 65 values with five by a token, and z-index 113 times in 17 values
+      to 2147483000 with none | the review of the foundations, 28 December (doc/reviews/2026-12-28-ui-foundations.md,
+      §5); left by DR-535, which gave corners, halos, the ring and ink their scales
+    Status: open (28 Dec): acceptance: a short scale of lifts and one of layers in the foundations, the sheets snapped
+      to them, and a spec that refuses a value outside each (test/design-constraints.test.ts)
+    How: as the corners were (DR-535): count, name the steps from what is drawn most, snap, look at the contact sheet;
+      the two drawers' cast shadows are pinned by test/small/no-flash and move with that spec
+    When: M22-beta, Instruments
+
+  @OR-13351 @P3 @requirement
+  Scenario: A word is set by its role, never by hand
+    Wanted: 57 declarations set a word by a role token and 608 by hand; the ten core pages draw 59 text styles in 26
+      sizes, the one small label in twelve, a name in five | the review of the foundations, 28 December
+      (doc/reviews/2026-12-28-ui-foundations.md)
+    Status: open (28 Dec): acceptance: the words set by hand (test/design-constraints.test.ts) under 150; the small
+      label one style at 12 px or more; a place's name and a person's each one style by frame, shown in the lookbook
+    How: a sheet at a time after OR-13350, the label first, then names, a row's aside, a note; each lowers the count in
+      its own commit and is looked at on a contact sheet
+    When: M22-beta, Instruments
+
+  @OR-13352 @P2 @requirement
+  Scenario: A row's ground is its surface's, the same on every page of that surface
+    Wanted: the one row has one face, height and corner on every page, and six grounds: an opaque slab over a place's
+      painting (rest.css), a faint one in a fight, none in a conversation, a ring on the sheet, each set by a rule that
+      names its page; a fight's rows are the faintest things on its page | the review of the foundations, 28 December
+      (doc/reviews/2026-12-28-ui-foundations.md)
+    Status: open (28 Dec): acceptance: three surfaces (over a painting, on glass, on paper) each bind the row's and the
+      panel's ground once; no rule of a page's sheet sets a row's ground; the lookbook shows the row on each surface; a
+      fight's rows measure the contrast a place's do
+    How: the frame sets the surface on its slot; row.css reads --row-ground; the rules at rest.css:660, row.css:137 to
+      146 and stage.css:165 go
+    When: M22-beta, Game
+
+  @OR-13353 @P3 @requirement
+  Scenario: Ink and shade come in named steps, and a token is named for its role
+    Wanted: 478 colours are written out in the sheets, 263 of them distinct: the page's ivory at 37 alphas, black at
+      14; a token named for its hue serves a role (--ivory is a dark brown on the books' paper) | the review of the
+      foundations, 28 December (doc/reviews/2026-12-28-ui-foundations.md)
+    Status: open (28 Dec): acceptance: the colours written out (test/design-constraints.test.ts) under 150; a ladder
+      of named steps for ivory and for black; the inks read by role names that the books' paper binds
+    Note: 346 written out on 28 December, from 478: the ladder is in the foundations (DR-535: ivory at nine named
+      strengths, black at three) and 106 alphas name a step; gradients' stops and the grounds' near-blacks are next
+    How: after OR-13350; the sheet of colours (OR-11375) lists the written ones by sheet, the order to take them in
+    When: M22-beta, Instruments
+
+  @OR-13354 @P3 @requirement
+  Scenario: A sheet wins by its layer, and the page turns at five named widths
+    Wanted: 385 rules begin with a bare :root to outweigh an earlier sheet, 129 double a class and 18 declarations
+      are !important; the media queries turn at 26 widths, five pairs of them a pixel apart (at 600 px wide some
+      sheets hold the page for a phone and some do not) | the review of the foundations, 28 December
+      (doc/reviews/2026-12-28-ui-foundations.md)
+    Status: open (28 Dec): acceptance: the sheets in cascade layers (foundations, components, pages, themes, scale),
+      under 50 lifts left; five widths, each written one way, and a spec that refuses another
+      (test/design-constraints.test.ts: the widths at five)
+    How: a sheet moved whole into its layer at a time, its lifts dropped in the same commit; the widths after
+    When: M22-gamma, Instruments
+
+  @OR-13392 @P2 @defect
+  Scenario: Two rows of one page whose words differ never read alike
+    Wanted: "Leave an offering for Hilary" and "Leave an offering for Averne". Both had read "Leave an offering", at one
+      price, and for whom each was said only of the row lit | the impatient presser's cold play of the live village,
+      28 December (v3-11, P116)
+    Spec: test/small/row-depths.test.ts
+    In: a row's intent
+    Test: says what it is for that another of its page is not, where the two would read alike (OR-13392)
+    Status: closed (29 Dec, played-pages-1229): a page's rows cut to the same words are told apart by what one title says
+      and the others do not (RowsApart), on a place's pages, a talk's and a lens's
+    When: M22-beta, Game
+
+  @OR-13461 @P2 @defect
+  Scenario: An attack says on its row how the fight would go
+    Wanted: The Spectrum had said it only of the row lit, and whoever looked for it before the first fight of a life found
+      it on no row | careful-reader-v3-16, P78, P79, 29 December (DR-539)
+    Spec: test/small/row-depths.test.ts
+    In: the engine's question
+    Test: says on an attack's row how the fight would go, once, whether or not the row is lit (OR-13461)
+    Status: closed (29 Dec, first-fight-1229): "easily won" stands at the right of "Attack the dead cat", as a price does
+      (RowStakes, Depth.stake), and the line under the rows no longer says it over again
+    When: M22-beta, Game
+
+  @OR-12463 @P2 @defect
+  Scenario: A row with no room for all it stakes keeps how its try looks
+    Wanted: At 390 the odds of a check gave way to its words: a row said "2h", or nothing, where at a desk it said "2h · one try
+      · unlikely", and in a talk and on a lens's page no phone's row said them | the cold plays of 28 and 29 December, looked
+      at again on a phone, 29 December
+    Spec: test/small/row-depths.test.ts
+    In: the engine's question
+    Test: keeps a check's odds on a row with no room for all it stakes, in one word at the least (OR-12463)
+    Status: closed (29 Dec, beside-fight-1229): the few words of a row are given in order, the longest first, and it says the
+      first there is room for (RowDepth.few, RowAside): "2h · unlikely", then "unlikely"; for "an even chance", "even". A
+      talk's row and a lens's have their few words as a place's do. A row stays one line, so the longest of them on a phone
+      say no odds until they are lit
+    When: M22-beta, Game
+
+  @OR-12466 @P2 @defect
+  Scenario: A counter's rows keep their price and their odds on a phone
+    Wanted: At 390 a candle, a lantern and a flask of oil stood on the trader's counter with no price, since what each is for
+      had no room beside it; and "Haggle with Myriil · Pernel tries it · an even chance" was cut at the edge of its row | the
+      counter photographed for OR-12463 and OR-12464, 29 December
+    Spec: test/small/row-depths.test.ts
+    In: the engine's question
+    Test: keeps a ware's price on its row whatever more is said of it, and the odds of a haggle over it (OR-12466)
+    Status: closed (29 Dec, beside-fight-1229): a ware's few words are its price and how many are left, then its price
+      (TalkStage.traded); and a counter's other rows have the depths the engine gives them, as the talk's own rows do
+    When: M22-beta, Game
+
+  @OR-13512 @P3 @requirement
+  Scenario: A linked word in play brings its card of the books, in dark glass
+    Wanted: Where a word of the telling or of a sheet is one the encyclopedia explains, the books' card comes beside
+      it, as in the books and in play's own glass, by a press or a hand at rest on it; nothing moves for it, and
+      nothing that must be known is there alone | the owner, 29 December (asks/2026-12-29-playtest.md, DR-546)
+    Status: open (29 Dec)
+    When: M22-gamma, Game
+
+  @OR-13518 @P2 @requirement
+  Scenario: Nothing on the page is shown only on hover, and nothing flickers
+    Wanted: A census of the page's sheets and parts finds every rule that shows, hides or moves something under a
+      hand alone, and every one that blinks or comes and goes by itself. Each is mended or is one of a few named
+      exceptions with why, and the number only falls | the owner, 29 December (asks/2026-12-29-playtest.md, DR-546)
+    Spec: test/small/hand-alone.test.ts
+    In: nothing shows only under a hand, or comes and goes by itself
+    Test: shows, hides and moves nothing under a hand alone, and has nothing blink or go, but what is named here with why
+    Status: closed (29 Dec, hero-pages-1229): of 49 found, 19 are mended and 30 named, each with why, a number that only
+      falls. Nothing breathes while the engine works: the step under way is lit, and those done are ticked. In a fight
+      the words of a condition come at a press and never as a hand goes by, when the turn's own words had gone from
+      under it. The lenses' diamond keeps one strength, a face no longer lifts, everyone in a crowd is named, and the
+      panel's line and the Spectrum's hex and diamond wait for no hand. Named still: the making's choices, where the
+      hand is the cursor as the keys are; the places' names on the map; the help of a move in a fight; and what the
+      owner asked for (a mark of the rail named under the hand, a card's slight turn)
+
+  @OR-12474 @P3 @requirement
+  Scenario: A room seen and empty leaves its place among the four to the way out
+    Wanted: A room seen and empty stands among the four before the way out | the repetition census's wanderer under the
+      village's church, 29 December
+    Status: open (29 Dec): tried, and not shown to help. With such rooms left to the rest wherever the way out is one
+      walk, thirty-two lives of the wanderer stood in 16.8 places each against 16.3, a difference that chance alone
+      gives about one time in two; trips repeated 10 against 8, lines told again 37 against 39 in a hundred turns (On
+      demand 52543524711). Sixteen lives read before had seemed to show two places more
+    How: another mend than leaving them to the rest (the branch emptied-rooms-1), read on lives and by a test fixed
+      beforehand (DR-543)
+
+  @OR-12467 @P2 @defect
+  Scenario: A ware's words are whole or not there, to a part of a pixel
+    Wanted: On the counter at 390 a torch read "1 coin · 8 left · a light, burned in the usi…": its words were 220 pixels wide
+      in a row that left them 219, and the row forgave one pixel, so the browser cut them | the counter photographed for
+      OR-12463, 29 December
+    Spec: test/small/row-depths.test.ts
+    In: the engine's question
+    Test: says a ware's use whole or not at all, were it a part of a pixel too wide (OR-12467)
+    Status: closed (29 Dec, book-weight-1229): the words' own width is read beside their box's (RowAside.runs), and one
+      too wide by anything says its price and how many are left
+    When: M22-beta, Game
+
+  @OR-13531 @P2 @defect
+  Scenario: Somebody the company was sent to has a row on the page where they stand, before an idle way
+    Wanted: Clovis named three who might come along ("For a healer, Emeny Godsell …"). At the church "Talk to Emeny
+      Godsell" was a page further, under "Something else…", with "To Aiden's house" and "To Brookland green" above it,
+      which nothing asked for; so was Joyce, so was Ziven at the gate, eleven presses of it in 150 | careful-reader-v3-17,
+      P79, P87, P140
+    How: a claim on the four places of its own among FourSeats' passes, before the ways on are counted (src/frame/four-seats):
+      who a kept word names, or the aim does, and is here and not yet spoken with since, takes the place of the last way
+      with no mark
+    Status: open (29 Dec)
     When: M22-beta, Game

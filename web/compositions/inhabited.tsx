@@ -3,7 +3,9 @@ import type { CombatScreen, TargetRow } from '../../src/presentation/screen-type
 import type { SceneSubject } from '../../src/presentation/scene';
 import { ConditionMarks } from '../../src/presentation/condition-marks';
 import { Typography } from '../../src/presentation/typography';
+import { Hurt } from '../../src/presentation/hurt';
 import { Words } from '../../src/presentation/words';
+import { HealthMeter } from '../reader/health-meter';
 import { Stage } from '../reader/stage/stage';
 import { MapView } from '../reader/map-view';
 import { Offers, type Group, type Offer } from './offer';
@@ -106,9 +108,8 @@ export class Inhabited {
         {(rows as CombatScreen['foes']).map(r => <div key={r.id} className={`fighter${r.down ? ' down' : ''}${r.acting
           ? ' acting' : ''}`}>
           <p className="who">{Typography.curl(Words.upper(r.told ?? r.name))} <span className="line-of">{r.line}</span></p>
-          <div className="bar" aria-hidden="true"><span style={{ width: `${Math.round(100 * r.hp / r.maxHp)}%` }}
-            className={r.hp <= r.maxHp / 3 ? 'low' : ''} /></div>
-          <p className={`hp${r.down || r.hp <= r.maxHp / 3 ? ' hurt' : ''}`}>{r.down ? 'Down' : `${r.hp} of ${r.maxHp}`}
+          <HealthMeter.View left={r.down ? undefined : Hurt.left(r)} />
+          <p className={`how-hurt${r.down || r.hp <= r.maxHp / 3 ? ' hurt' : ''}`}>{r.down ? 'Down' : Words.upper(Hurt.word(r) ?? 'unhurt')}
             {r.statuses.length > 0 && ` · ${r.statuses.map(s => ConditionMarks.brief(s)).join(', ').toLowerCase()}`}{r.acting && ' · to act'}</p>
         </div>)}</section>)}</div>;
   }

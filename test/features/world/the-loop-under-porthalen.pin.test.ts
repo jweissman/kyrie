@@ -96,22 +96,23 @@ class Walk {
   holds(name: string, ...args: string[]): boolean {
     return this.session.campaign.world.test(ModuleWriter.call(name, ...args));
   }
-  row(words: string): Row | undefined { return rows(this.s).find(x => new RegExp(words, 'i').test(x.label)); }
+  row(words: string): Row | undefined { return rows(this.s).find(TalkWay.called(new RegExp(words, 'i'))); }
   async play(steps: string[]): Promise<void> {
     for (const step of steps) {
       // Found as the page's player finds it, a talk open (TalkWay, OR-1451).
       const way = step === 'through' ? undefined
-        : await TalkWay.find(this.r, this.s, x => new RegExp(step.slice(1), 'i').test(x.label));
+        : await TalkWay.find(this.r, this.s, TalkWay.called(new RegExp(step.slice(1), 'i')));
       if (way) { this.s = way.said; }
       const row = way?.o;
       if (step !== 'through' && !row) { throw new Error(`No ${step} after ${this.log.slice(-4).join(' / ')}: ${this.said()}`); }
+      const before = this.r.session.campaign.following;
       let said = await AsMeant.ask(this.r, JSON.stringify({ act: row?.id ?? RunnerFight.through }));
       // Pressed on, the fight is handed back at each new danger (PressOn, OR-830), and pressed on again past it.
       for (let i = 0; i < 40 && step === 'through' && !('error' in said) && said.moment === 'fight'; i++) {
         said = await AsMeant.ask(this.r, JSON.stringify({ act: RunnerFight.through }));
       }
       expect([step, 'error' in said ? said.error : '']).toEqual([step, '']);
-      this.s = said as Said;
+      this.s = await TalkWay.gone(this.r, said as Said, row, before);
       // At every turn: something to do, unless the company is dead.
       expect([step, !!this.s.end || rows(this.s).length > 0]).toEqual([step, true]);
       const screen = ScreenModel.build(this.session.campaign);

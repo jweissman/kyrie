@@ -12,6 +12,14 @@ export class ZxWalk {
     if (this.touch) { await this.page.locator(`.zx-row[data-n="${n}"]`).first().tap(); }
     else { await this.page.keyboard.press(String(n)); }
   }
+  // Out of a talk by the cross in the console line, where no row of it is the leave (TalkAsked.dismiss, DR-332).
+  async away(): Promise<boolean> {
+    const cross = this.page.locator('[data-control="rail-mark"][data-action$="leave"]').first();
+    if (!await cross.count()) { return false; }
+    await cross.click();
+    await this.page.waitForTimeout(900);
+    return true;
+  }
   template(): Promise<string | null> { return this.page.locator('.zx').first().getAttribute('data-template'); }
   rows(): Promise<ZxWalkRow[]> {
     return this.page.locator('.zx-row').evaluateAll(els => els.map(e => ({ n: Number(e.getAttribute('data-n')),
@@ -70,6 +78,9 @@ export class ZxWalk {
       await this.hinted();
       await each?.(i, template ?? '');
       if (ZxWalk.stair(place)) { return seen; }
+      // A talk with nothing gold in it is left.
+      const led = template !== 'talk' || rows.some(r => r.gold || /leave/i.test(r.text));
+      if (!led && await this.away()) { this.walked.push(`${place}: the talk left`); continue; }
       const pick = ZxWalk.unread(rows, place, tried) ?? ZxWalk.pick(rows, place, template, tried);
       this.walked.push(`${place}: ${pick.text}`);
       await this.take(pick.n);
@@ -87,12 +98,15 @@ export class ZxWalk {
   }
   // By the word, never a part of one: at Alistair's store, on a country drawn new, the walk had read itself arrived.
   static stair(place: string): boolean { return /\bstair/i.test(place); }
-  // The row the walk to the stair takes here (toTheStair), the place's tried rows kept in tried.
+  // The row the walk to the stair takes here (toTheStair), the place's tried rows kept in tried. What holds the way is
+  // fought where the page puts that first: the village's way down goes by the beast in the bone-house (DR-510), and the
+  // walk had gone up and down its steps to the end.
   static pick<R extends Pick<ZxWalkRow, 'text' | 'gold'>>(rows: R[], place: string, template: string | null,
     tried: Set<string>): R {
     const fresh = (r: R) => !tried.has(`${place}|${r.text}`);
     const pick = ZxWalk.ways.map(w => rows.find(r => w.test(r.text) && fresh(r))).find(Boolean)
       ?? rows.find(r => r.gold && fresh(r))
+      ?? rows.slice(0, 1).find(r => /^Attack\b/.test(r.text))
       ?? rows.find(r => template === 'talk' && /leave/i.test(r.text))
       ?? rows.find(r => ZxWalk.way(r.text) && /market|road into|green|square/i.test(r.text) && fresh(r))
       ?? rows.find(r => ZxWalk.way(r.text) && fresh(r))

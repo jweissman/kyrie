@@ -20,6 +20,8 @@ export class RuntimeCapabilities {
     ].map(s => ({ ...s, exclusive: false })),
     { name: 'combat', types: ['group'], exclusive: false },
     { name: 'reflection', types: ['group'], exclusive: false },
+    // A band fought by rehearsal's terms where it stands (the yard's straw man): the company's copies take the blows.
+    { name: 'exercise', types: ['group'], exclusive: false },
     { name: 'enlist', types: ['group', 'group'], exclusive: false },
     { name: 'inter', types: ['member'], exclusive: false },
     // A member's ability on one of the company, a hostile spell at a band outside a fight (CF-03: FieldUse.cast), or

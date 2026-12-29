@@ -34,6 +34,7 @@ Phrase liked(who: group, person: person) reads "{person} liked that", "{person} 
 Phrase wantsBy(person: person, n: integer) reads "{person} wants it within {n} hours", "{person} wants it within {n} hour" {
   Assert askedFavour(person). Set favourBy(person) to watch(clock) + n * 6. Set favourNext(clock) to watch(clock) + 36.
 }
+Phrase asksYouAgain(who: group, person: person) reads "{person} asks you again" { Assert insists(person, who). }
 // What comes of a favour comes three hours after it is done at the soonest: a wall gone back to at the last of its
 // hours, its thanks had come in the same breath, "out of nothing" (OR-12501).
 Phrase obliged(who: group, person: person) reads "{person} is obliged to you" {
@@ -46,9 +47,11 @@ Phrase thinksOn(person: person) reads "{person} thinks it over" {
 Phrase refusedFavour(who: group, person: person) reads "{person} is refused" {
   Decrease standingWith(person, who) by 1 or to nothing. Assert hushed(person).
 }
-// One who goes with the company leaves it for a place, and is found there, theirs to be asked along again.
+// One who goes with the company leaves it for a place, and is found there, theirs to be asked along again; till they
+// are, whoever speaks of them knows that they were of it (partedFrom).
 Phrase leavesYou(who: group, person: person, place: place) reads "{person} leaves you for {place}" {
-  Retract travelsWith(person, who). Assert waitsHere(person, who). Assert at(person, place).
+  Retract travelsWith(person, who). Assert waitsHere(person, who). Assert partedFrom(person, who).
+  Set partedAt(person) to watch(clock). Assert at(person, place).
 }
 Phrase disliked(who: group, person: person) reads "{person} disliked that", "{person} did not like that" {
   Decrease standingWith(person, who) by 1 or to nothing.
@@ -70,6 +73,9 @@ Phrase tells(who: group, person: person, told: belief) reads "you tell {person} 
   "{person} hears that {told}", "{person} hears {told}" {
   Assert heardOf(person, told).
 }
+// Whoever is told something and takes it to somebody (belief.kyr's passesTo): all they have heard, once the two are
+// together.
+Phrase carriesWord(person: person, to: person) reads "{person} carries word to {to}" { Assert passesTo(person, to). }
 Phrase hears(who: group, told: belief) reads "you hear that {told}", "you hear {told}", "you hear of {told}" {
   Assert heardOf(who, told).
 }
@@ -106,10 +112,14 @@ Phrase check(who: group, skill: skill, dc: dc) reads "check {skill} {dc}", "roll
 Phrase easier(dc: dc, n: integer) reads "the {dc} easier by {n}", "{dc} easier by {n}" { Decrease toBeat(dc) by n. }
 // A difficulty made easier or harder from now on (`the draught against 16`): what a check against it must beat.
 Phrase against(dc: dc, n: integer) reads "the {dc} against {n}", "{dc} against {n}" { Set toBeat(dc) to n. }
+// How long it takes: `(an hour)`, `(2 hours)`, `(30 minutes)`, or with `time` before it, as Kyr says it; a bare `(time 3)`
+// counts in tens of minutes.
 Phrase time(n: integer) reads "time {n}" { Time n. }
-Phrase hour() reads "an hour" { Time 1 hour. }
-Phrase hours(n: integer) reads "{n} hours" { Time n hours. }
-Phrase minutes(n: integer) reads "{n} minutes" { Time n minutes. }
+Phrase hour() reads "an hour", "1 hour", "time an hour", "time 1 hour" { Time 1 hour. }
+Phrase hours(n: integer) reads "{n} hours", "time {n} hours" { Time n hours. }
+Phrase minutes(n: integer) reads "{n} minutes", "time {n} minutes" { Time n minutes. }
+// Waited until the day is over, broken off where the company is set upon.
+Phrase waitsNight(who: group) reads "wait until nine at night" { Time until hour 21. Interrupted when threatened(who). }
 Phrase fight(who: group, person: person) reads "fight {person}", "{person} attacks" {
   Assert assails(person, who). Bring person to who.
 }

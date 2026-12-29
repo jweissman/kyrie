@@ -4,7 +4,7 @@ import { SceneModel } from './scene';
 import { Promotion, type Candidate, type Situation } from './promotion';
 import type { Promoted } from './glance-types';
 import { LensKept } from './lens-kept';
-import { CompanyLodging } from './company-lodging';
+import { Outing, type Turning } from './outing';
 import { Conditions as ConditionSense } from '../ports/conditions';
 
 // What the place is like for choosing its leads (Glance.of): a threat here, a warning, the dark, the company's needs
@@ -18,21 +18,21 @@ export class GlanceSituation {
       aimed: !!screen.aims?.some(a => a.followed) };
   }
   // Nothing led at all, everything here gone round (OR-417): the way toward the town, where the next true lead is.
-  // And hurt in a town with still nothing led: a rest here, or the way out it came by (HurtRest).
+  // And hurt, with still nothing led: what mends them (Outing), or the way out it came by.
   // Only where nothing within the hex leads at all (a site hexes off, the aim seen through), a way beyond it, which
   // every client draws as the map opened on it (DoableJourneys.mapped): never nothing.
   // And where the aim followed waits, its own ways, led by nothing (AimContinuity.besides), had held the two places the
   // four have for ways: what the place has besides them leads (a mage in Quillet, her aim's fight beyond her: the way
   // home and the way to the barrow taken off, and the cottage and the green never led: the-first-level-led-on).
   static fallback(scopes: Candidate[][],
-    at: { hurt: Set<string>; settled: boolean; leadable: Candidate[]; s: Situation },
+    at: { leadable: Candidate[]; s: Situation; turn?: Turning | undefined },
     townward: (cands: Candidate[]) => Promoted[]): Promoted[] {
     for (const scope of scopes) {
       const cands = scope.filter(c => !c.held);
       const home = townward(cands);
       if (home.length) { return home; }
-      const rest = CompanyLodging.rest(cands, at, Promotion);
-      if (rest.length) { return rest; }
+      const mend = at.turn && (at.turn.act ?? cands.find(c => !c.barred && !!c.exit && c.kind === 'way'));
+      if (mend) { return [Outing.row(mend)]; }
     }
     return Promotion.pick(at.leadable.filter(c => !c.whys.some(w => LensKept.continuing.includes(w))), at.s)
       .filter(a => a.why !== 'way');

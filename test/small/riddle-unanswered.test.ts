@@ -3,12 +3,13 @@ import { readFileSync } from 'node:fs';
 import { MenuTree } from '../../src/frame/menu-tree';
 import type { Frame } from '../../src/creation/protocol';
 import { Tiny } from '../support/tiny';
+import { KyrTemplates } from '../../src/world/kyr-template';
 
 // The blind run at 79405209 (careful reader v3-12, P84 to P86; OR-12064): the old woman asked what mark is on the
 // stones, "Say a ram's horn" was blue and "Say a spiral, winding in" gold and blue, and the player, who had never been
 // there, pressed the gold and was told "Then you've seen it". No answer to a question put to the player is led by; what
 // may be tried toward it (calling it to mind) is.
-const woods = readFileSync('data/generation/town/woods.kyrt', 'utf8').split('\n');
+const woods = KyrTemplates.whole(readFileSync('data/generation/town/woods.kyrt', 'utf8')).split('\n');
 const from = woods.findIndex(l => l.startsWith('  Entity {t}_rite_asks')), to = woods.findIndex(l => /^ {2}Riddle /.test(l));
 const riddle = woods.slice(from, woods.indexOf('  }', to) + 1).join('\n').replaceAll('{{t}_priest}', 'Mother Ash')
   .replaceAll('{t}_', '').replaceAll('{w}_', 'barrow_').replaceAll('{site}', 'the barrow');
@@ -31,9 +32,9 @@ describe('a question put to the player', () => {
     const t = await Tiny.start(world, { horizon: [], pages: true });
     t.follow('door');
     await t.play('Talk to Mother Ash', 'what lies under the fallen stones');
-    // Of the four, the two answers drawn first and the rest under Something else…, which the recall gilds.
-    expect(gilded(t)).toEqual({ 'Say a sun, rising': false, 'Say a door, drawn shut': false, 'Take your leave': false,
-      'Something else… (1 of 2)': true });
+    // All four on the one page, and what may be tried the one in gold.
+    expect(gilded(t)).toEqual({ 'Say a sun, rising': false, 'Say a door, drawn shut': false, 'Say an open hand': false,
+      'Think what is told of the makers\' doors': true });
     const led = t.look().glance.acts.flatMap(a => a.inside?.map(i => i.command) ?? []);
     expect(led).toEqual(['t__rite_recall']);
   });

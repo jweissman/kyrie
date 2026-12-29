@@ -44,7 +44,7 @@ export class HeldWalk {
   private logged = 0;
   private held(acts: readonly Promoted[]): Promoted | undefined {
     const followed = this.player.glanced.screen.aims?.find(a => a.followed)?.id;
-    return acts.find(a => this.undertaken.serves(a, followed)) ?? acts.find(a => !a.command?.startsWith('follow:'));
+    return acts.find(a => this.undertaken.serves(a, followed)) ?? acts.find(a => a.why !== 'held');
   }
   private note(): boolean {
     const g = this.player.glanced, { glance, screen } = g, session: PlaySession = this.player.s;

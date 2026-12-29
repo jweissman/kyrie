@@ -77,9 +77,11 @@ export class SkillReading {
         this.having(world, actor, lacked, asks.refused.get(id)), actor, new Set([id])))]
       .filter(op => !legal.has(op.id));
     for (const { skill, only } of lacking) {
+      // A world where the company has it is supposed only where something that asks for it opened.
+      const asking = gained.filter(op => only.has(op.schema ?? op.id));
+      if (!asking.length) { continue; }
       const one = world.apply([{ kind: 'assert', call: ModuleWriter.call('capable', actor, skill.id) }]);
-      const opened = gained.filter(op => only.has(op.schema ?? op.id) && one.test(op.requires)
-        && one.admits(op.success));
+      const opened = asking.filter(op => one.test(op.requires) && one.admits(op.success));
       for (const row of ActionPresentation.choices(opened, campaign.schemaList)) {
         const or = this.instead(campaign, row.action, needs).filter(n => n !== skill.name);
         const had = 'thing' in skill ? undefined : SkillSources.where(campaign, skill.id);

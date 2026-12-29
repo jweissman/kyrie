@@ -9,7 +9,7 @@ import { MadeLife } from '../../support/made-life';
 // clocks/advanced challenges from the start";
 // doc/design/direction-2026-11-29-standing.md (archived: docs-prune-2026-12-28); the feature map's
 // standing-start). On s0, the reference town, the same warrior set out in each of the four standings, come to the
-// landing: the purse, the station, what is worn and wielded, how well the shrine's keeper knows the name, and what the
+// green: the purse, the station, what is worn and wielded, how well the shrine's keeper knows the name, and what the
 // standing owes from the first (its aims), as a digest. The hero's is today's start. The purse is the wealth chart's
 // (OR-7451: a commoner nothing, an
 // aristocrat ten thousand, a prince's 1,000,000 not counted); the hero's is the origin's until OR-7518.
@@ -18,7 +18,7 @@ class Start {
     const { journey } = await PlayTool.start(PlayTool.parse(['--world', 's0', '--as', 'human/warrior/Wenna',
       '--opening', 'none', '--standing', standing]));
     const comes = journey.screen().prose.join(' ');
-    await journey.step('To the landing at Streamhold');
+    await journey.step('To Streamhold green');
     const c = journey.session.campaign, w = c.world, n = (name: string, ...args: string[]) =>
       w.number(ModuleWriter.call(name, ...args));
     const f = c.fighters[0]!;
@@ -95,7 +95,9 @@ describe('Character › Two lives of one country', () => {
   }, 120000);
   it('at the shrine: the one who read there once is known, and the other has only his errand', async () => {
     for (const life of [thief, mage]) { await life.to('shrine'); }
-    const [stranger, known] = [await thief.talks('priest'), await mage.talks('priest')];
+    // By the row the page leads with, the letter given at one press (29 December). A bare talk, which the mage's page
+    // does not offer beside it, had her asking whether he has eaten with the letter still in his pack.
+    const [stranger, known] = [await thief.does('give_letter'), await mage.does('give_letter')];
     // Known a turn later, once the letter is given: with whatever is said next, an answer to her question of the one
     // she thinks well of already, or a question of his own.
     const next = [await thief.does('_priest_matter'), await mage.does('_answer_true')];

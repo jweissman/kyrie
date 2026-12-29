@@ -232,7 +232,7 @@ Module ombra "The Book of Faces" {
   Rule ct_assessor_home when (hour(clock) >= 20 or hour(clock) < 8) and not at(assessor, ct_assessor_kitchen) { Assert at(assessor, ct_assessor_kitchen). }
   Observe ct_assessor_kneads near assessor when at(assessor, ct_assessor_kitchen) and privateHours() "She is kneading, in her own face, with her sleeves pushed up: Hanne Orrow, a baker's widow of the Drip, who is the Assessor of the Pound from the Third Bell to the Ninth. The dough goes over and comes back with the sound of a slow, large, patient animal turning in its sleep." teaches ct_widow_story.
   Topic ct_assessor_beam with assessor "Ask the Assessor what the Hall will weigh" when ctDay(actor) once {
-    Says "'Anything,' says the bronze face, 'that is brought honestly and set down gently.' It is a rote answer, and she hears it. 'A pound is not a heaviness. It is a promise that two strangers can make about a thing without having to meet.' A pause, in which something shifts behind the bronze, very slightly. 'My husband said it was a promise you could eat.'".
+    Says "'Anything,' says the bronze face, 'that is brought honestly and set down gently.' It is a rote answer, and she hears it. 'A pound is not a heaviness. It is a promise that two strangers can make about a thing without having to meet.' A pause, in which something shifts behind the bronze, slightly. 'My husband said it was a promise you could eat.'".
   }
   Topic ct_assessor_cold with assessor "Say something to the Assessor" when ctBare(actor) once {
     Says "'The Hall weighs things,' says the Assessor, to the beam, and sets a cheese on it with great gentleness. 'It is not an instrument for what is not entered.'".
@@ -549,7 +549,7 @@ Module ombra "The Book of Faces" {
     On success { Assert ct_fenn_yields(fenn). Assert ct_fenn_cowed(fenn). }
     On failure { Assert ct_fenn_bolted(fenn). Set ct_fenn_back(fenn) to day(clock) + 2. }
     Result "You tell her what the Warrant is for, and what a signing hand is to a Hearing, and watch it go in. She does not argue. She takes the book from the table, and lays it in your hands, and says, quite politely, 'There. That is all of it. I will not be in the Office tomorrow.' She is already packing, in her mind, one case, with the shawl on top.".
-    Otherwise "She stands up, very slowly, and is out of the door in her shawl before you have decided whether to follow. The kettle is still on. In the morning her desk at the Office is empty, her cowl on its hook, and, Lacke will say, a Heron has a sister in the Drip, whom she will be visiting for some days.".
+    Otherwise "She stands up, slowly, and is out of the door in her shawl before you have decided whether to follow. The kettle is still on. In the morning her desk at the Office is empty, her cowl on its hook, and, Lacke will say, a Heron has a sister in the Drip, whom she will be visiting for some days.".
   }
   // What she gives, and what she tells. She will not give the book while she can still be the signing hand.
   Topic ct_fenn_testimony with fenn "Ask her to say what she has seen, as she would tell it to her mother" when ctNight(actor) and at(fenn, ct_fenn_room) and ct_fenn_trust(fenn) and not ct_fenn_yields(fenn) and not knows(actor, lacke_taxed) once {

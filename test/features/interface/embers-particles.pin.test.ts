@@ -9,7 +9,7 @@ import { ColourCensus } from '../../support/colour-census';
 // Feature pins: see test/features/choice/consequence.pin.test.ts. Depth, not flatness (the owner, 28 November, evening,
 // OR-2224: "we really don't need the periodic background highlightings ... I'd rather there were a much more
 // convincing particle sim of the embers already there than a completely separate decorative lighting scheme"): the
-// curtain's folds no longer caught in bands of light (one still light from below, at most), and the embers a field of
+// dark behind them caught in no bands of light (one still light from below, at most), and the embers a field of
 // particles: heat that rises and cools, pale warm white to the night's blue-white and out; near and far, the near
 // larger and quicker; now and then a spark thrown up fast; cheap (and drawn only while seen: embers-seen.pin).
 const frame = readFileSync('web/reader/frame.css', 'utf8');
@@ -23,13 +23,16 @@ const lit = () => {
 describe('Interface › The embers, a field with depth', () => {
   // The embers on darkness and nothing else (the owner, 29 November, night: "just the embers on darkness I think is
   // fine, we don't need highlights as well"; AGENTS.md): no band, no light from below, no glow; a flat dark.
-  it('hangs the curtain with no light at all: the embers on a flat dark', () => {
-    const curtain = rule('.curtain');
-    expect(curtain).not.toMatch(/repeating-|gradient/);
-    expect(curtain).not.toMatch(/animation|transition|transform/);
-    expect(ColourCensus.greyless(curtain)).toBe(false);
-    expect(renderToStaticMarkup(createElement(Backdrop.View, { kind: 'curtain' })))
-      .toMatch(/^<div class="curtain"[^>]*><div class="motes" aria-hidden="true"><canvas><\/canvas><\/div><\/div>$/);
+  it('draws the embers on a flat dark, with no light at all behind them', () => {
+    const motes = rule('.motes');
+    expect(motes).not.toMatch(/background|gradient|shadow|filter/);
+    expect(motes).not.toMatch(/animation|transition|transform/);
+    // The fire's on the title; in the sky they are let go into, the same sparks its stars (DR-533), the night behind.
+    const hung = (kind: 'embers' | 'sky') => renderToStaticMarkup(createElement(Backdrop.View, { kind }));
+    const drawn = (way: string) => `<div class="motes" aria-hidden="true" data-sparks="${way}"><canvas></canvas></div>`;
+    expect(hung('embers')).toBe(drawn('fire'));
+    expect(hung('sky')).toMatch(/^<div class="night"[^>]*><canvas class="obs-canvas"[^>]*><\/canvas><\/div>/);
+    expect(hung('sky').endsWith(drawn('stars'))).toBe(true);
   });
   it('lets heat rise and cool: the hot quicker, each slowing, paling to blue-white and going out', () => {
     const f = lit(), e = f.embers[0]!;

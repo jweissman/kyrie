@@ -68,8 +68,8 @@ export class ModuleMade {
     Spatial.addEscorts(module); Spatial.addSearches(module); Endings.rank(module, fields);
     Superseded.lower(module, false); Bringing.lower(module);
     // Resolve done(act) before matching incident reads to action writes. These calls
-    // can live only in a semantic record, with no rule in the executable module.
-    WorldReceipts.settle(module, SymbolReferences.situations(module));
+    // can live only in a semantic record, with no rule in the executable module, or in what ends an aim.
+    WorldReceipts.settle(module, [...SymbolReferences.situations(module), ...SymbolReferences.ends(module)]);
     SituationOrder.serve(module); RecordPhases.lower(module);
     if (module.settles) { module.rules = module.rules?.map(r => ({ ...r, settles: true })); }
     const calls = new Map<Call, { field: string; start: number; spans: CallSpans }>();

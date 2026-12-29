@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'bun:test';
 import { ModuleWriter } from 'kyr-lang';
+import type { Frame } from '../../src/creation/protocol';
+import { QuestionAsked } from '../../src/frame/question-asked';
+import { Knowing } from '../../src/presentation/knowing';
 import { Words } from '../../src/presentation/words';
 import { Tiny } from '../support/tiny';
 
@@ -85,7 +88,26 @@ describe('what a calling notices', () => {
       }
     }
     expect(said).toEqual({ warrior: 'inn: Tell Finnan the door-bar is rotten', thief: 'inn: Tell Finnan the lock has been picked at',
-      mage: 'shop: Tell Wat a jar is marked wrong', ranger: 'shop: Tell Wat the hides have gone bad',
-      cleric: 'shrine: Tell Mel the lamp is smoking', monk: 'shrine: Tell Mel you can set that hip right' });
+      mage: 'shop: Tell Wat a jar is marked wrong', ranger: 'shop: Tell Wat the hides by the door have gone bad',
+      cleric: 'shrine: Tell Mel the lamp over the altar is smoking', monk: 'shrine: Tell Mel you can set that hip right' });
   }, 20000);
+  // Told after the sale, it had taken a coin off prices already paid (careful-reader-v3-16, P105; OR-13427).
+  it('is what a trader\'s talk opens on, before Trade and what they ask to be asked, while it would lower their prices',
+    async () => {
+      const asks = ['road', 'weather', 'mill', 'bridge'].map(x => `Topic about_${x} with k_shop "Ask Wat about the ${x}"
+        when true { Says "'It stands.'". }`).join(' ');
+      const shop = async (classId: string) => {
+        const t = await Noticed.start(houses.replace('Goal false.', `${asks} Goal false.`), classId, 's0', ['roles', 'services', 'people']);
+        await Noticed.go(t, 'shop');
+        const asked = () => QuestionAsked.settle(t.session, { screen: t.screen, leaf: t.leaf } as Frame).talk!;
+        asked(); await t.perform('talk_to(t__k_shop)');
+        return { t, asked };
+      };
+      const { t, asked } = await shop('ranger');
+      expect(asked().rows.slice(0, 3).map(r => r.label))
+        .toEqual(['Tell Wat the hides by the door have gone bad', 'Ask about the road', 'Trade']);
+      await t.perform(Noticed.act(t, 'show_wrong(')!.id);
+      expect(Knowing.cheaper(t.session.campaign, 't__k_shop', asked().rows)).toEqual([]);
+      expect((await shop('warrior')).asked().rows[0]!.label).toBe('Ask about the road');
+    });
 });

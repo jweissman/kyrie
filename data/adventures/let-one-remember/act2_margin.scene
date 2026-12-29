@@ -42,7 +42,7 @@ EVENT anchors_tire when crossing(party) and watch(clock) >= nextAnchor(margin) a
 (Decrease anchorDays(margin) by 1.) (Set nextAnchor(margin) to nextAnchor(margin) + 144.)
 ---
 EVENT anchors_fall_silent when crossing(party) and anchorDays(margin) == 0 and not stranded(party)
-*Somewhere very far off, a voice that has been saying your name for days says it once more, hoarsely, and stops. Nobody takes it up. The grey is very quiet, and you find you cannot remember what the shore looked like, or which way it was.*
+*Somewhere very far off, a voice that has been saying your name for days says it once more, hoarsely, and stops. Nobody takes it up. The grey is quiet, and you find you cannot remember what the shore looked like, or which way it was.*
 (stranded)
 ---
 // Iniry Calde, forgotten in the Short Grey of 2604.

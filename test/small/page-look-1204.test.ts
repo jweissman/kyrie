@@ -33,7 +33,8 @@ describe('the page\'s look (OR-7500..7507)', () => {
   });
   it('gives the leave and the folio\'s rows a ground and an edge', () => {
     const row = read(join(reader, 'row.css'));
-    expect(row).toMatch(/\.talk \.leave \.choice-row\.choice-row[^{]*\{[^}]*box-shadow: inset/);
+    // (Not the way on, among them since the leave is no row: it is one of what can be said, DR-332.)
+    expect(row).toMatch(/\.talk \.leave > li:not\(\.way-on\) \.choice-row\.choice-row[^{]*\{[^}]*box-shadow: inset/);
     // On the glass since OR-8148: the row's own ground and an edge, as on every page.
     const folio = new RegExp('\\[data-theme="folio"\\] \\.choice-row\\.choice-row[^{]*\\{[^}]*'
       + 'background-color: var\\(--choice-ground\\); box-shadow: inset');

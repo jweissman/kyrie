@@ -1,3 +1,9 @@
+import { Battle } from '../src/battle';
+import { CreatureFidelity } from '../src/cli/srd-creature-fidelity';
+import { DeepBelow } from '../src/world/deep/deep-below';
+import { DeepLayouts } from '../src/world/deep/deep-layout';
+import { DeepPurposes } from '../src/world/deep/deep-purposes';
+import { StatBlockCheck } from '../src/canon/stat-block-check';
 import { describe, expect, it } from 'bun:test';
 import animals from '../data/catalog/animals.json';
 import monsters from '../data/catalog/monsters.json';
@@ -149,5 +155,60 @@ describe('the telling names what passed a guard', () => {
     expect(passed[0]!.text).toContain('Silver passes the unicorn\'s guard.');
     const turned = CombatTelling.exchanges([hit({ guarded: [{ defense: 'resistance', amount: 10, to: 'cold' }] })], state);
     expect(turned[0]!.text).toContain('The unicorn turns 10 of the slashing.');
+  });
+});
+
+describe('hydras', () => {
+  const content = new Content('flooded halls');
+  it('heals before acting and rolls one bite per head at any rank', () => {
+    const names = ['five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
+    for (const [i, name] of names.entries()) {
+      const heads = i + 5, kind = 'chimera/' + name + '_headed_hydra';
+      for (const rank of [1, 17]) {
+        const hydra = content.creature(kind, 'hydra', 'goblins', rank);
+        expect(CreatureFidelity.row(kind, hydra).grades).toEqual({
+          structural: 'pass', resolution: 'pass', identity: 'proved' });
+        const hero = content.character('warrior', 'hero', 'fighters');
+        hero.hp = hero.maxHp = 999;
+        hydra.hp = 5;
+        const b = new Battle({ id: 'pool', combatants: [hydra, hero], abilities: Content.abilities }, kind);
+        if (b.state.actor === 'hero') { b.step(b.legalCommands().find(c => c.ability === 'wait')!); }
+        expect(b.state.actor).toBe('hydra');
+        expect(b.events.filter(e => e.type === 'heal')).toMatchObject([
+          { actor: 'hydra', target: 'hydra', amount: heads + 10, hp: heads + 15 }]);
+        b.step(b.legalCommands().find(c => c.ability === 'melee')!);
+        expect(b.events.filter(e => e.type === 'attack' && e.actor === 'hydra')).toHaveLength(heads);
+      }
+    }
+  });
+  it('caps healing at full health and leaves a fallen hydra down', () => {
+    const actor = content.creature('chimera/five_headed_hydra', 'hydra', 'goblins');
+    const context: EffectContext = { actor, fighters: [actor], turn: 1, events: [], content,
+      abilities: [], retreat: false, location: null };
+    actor.hp -= 2;
+    KindDefenses.fastHeal(actor, context);
+    expect(actor.hp).toBe(actor.maxHp);
+    KindDefenses.fastHeal(actor, context);
+    actor.hp = 0;
+    KindDefenses.fastHeal(actor, context);
+    expect(actor.hp).toBe(0);
+    expect(context.events).toMatchObject([{ type: 'heal', amount: 2 }]);
+    expect(StatBlockCheck.validDefenseAmount({ kind: 'fastHealing', amount: 0 })).toBe(false);
+  });
+  it('keeps printed hit points separate from rolling seven Hit Dice', () => {
+    const raceId = 'chimera/seven_headed_hydra';
+    expect(content.creature(raceId, 'seven', 'goblins').maxHp).toBe(77);
+    const rolls = Array.from({ length: 6 }, (_, i) =>
+      content.createCreature(ItemCatalog.canon, 'h' + i, { raceId, hitPoints: 'rolled' }).base.maxHp);
+    expect(new Set(rolls).size).toBeGreaterThan(1);
+    expect(rolls.every(n => n >= 45 && n <= 108)).toBe(true);
+    expect(StatBlockCheck.refused({ listedHp: 77 })).toHaveLength(1);
+  });
+  it('draws the five-headed hydra as a warden in the flooded halls', () => {
+    const key = 'pool-13', purpose = DeepBelow.extend(DeepPurposes.of(DeepPurposes.order[0]!)!, key);
+    const layout = DeepLayouts.make(purpose, 'bd', key);
+    const keeper = DeepBelow.wardens(purpose, layout, key).find(k => k.warden.species === 'chimera/five_headed_hydra');
+    expect(keeper?.warden.count).toBe(1);
+    expect(DeepBelow.lines(purpose, layout, key).join('\n')).toContain('the five-headed hydra');
   });
 });

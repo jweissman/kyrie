@@ -1,0 +1,273 @@
+> look
+> press #1
+> press New Game
+> press Create a character
+> press A woman
+> press More
+> press More
+> press The Hearth
+> hold The Hearth
+> press Hero
+> hold Hero
+> press More
+> press Ranger
+> hold Ranger
+> hold Isot
+> press Keen-eyed
+> hold Keen-eyed
+> press Set out into
+> press Go on
+> press Go on
+> press Keep the keeper
+> press Go on
+> look
+> press Yourself
+> press Your character
+> press What Isot carries
+> press Back to the scene
+> look
+> press #6
+> press Back to the scene
+> press Set out to look
+> key d
+> press Giles Hale
+> press Something else
+> press #5
+> press To Elara's house
+> press Ask about your sister
+> press Say you are going up
+> press Say you go together
+> press Ask who would come
+> press Ask what work
+> press Trade
+> press A prepared yarrow
+> press Back to talking
+> press Set out for the founder
+> press Light a candle
+> press Search here
+> press To the bone-house
+> press Attack the dead cat
+> press Engage
+> press Shoot with
+> press Go on
+> press Collect the church
+> press Search here
+> press Go over the wall
+> press Something else
+> press Talk to Giles
+> press Ask about his father
+> press Yourself
+> press Your character
+> press What Isot carries
+> press More
+> press A letter from
+> press Read
+> press Back
+> key p
+> key p
+> press GILES HALE
+> press Back
+> press Back to the scene
+> press To the founder's vault
+> press Search here
+> press Collect your sister
+> press #8
+> press Something else
+> press Collect the founder
+> press Something else
+> press Collect a silver
+> press Something else
+> press Collect a salt-cellar
+> press Something else
+> press More to do here
+> press Collect a pair
+> press Something else
+> press Talk to Giles
+> press Take your leave
+> press Out to the church
+> press Talk to Hadrian
+> press Ask what lies
+> press Think what is told
+> press Ask about your sister
+> press Something else
+> press Give back the cat
+> press Ask what is under
+> press Ask Hadrian to go on
+> press Leave it there
+> press Something else
+> press #5
+> press Goda Godsell
+> press Ask about your sister
+> press To the gate
+> press Talk to Cedric
+> press Tell Cedric a jar
+> press Ask about your sister
+> press Trade
+> press Sell the 3 things
+> press Buy
+> press A lantern
+> press More
+> press A flask of lamp oil
+> press A flask of lamp oil
+> press A coil of rope
+> press More
+> press More
+> press More
+> press More
+> key o
+> key o
+> press An oil firebomb
+> press An oil firebomb
+> press Back to talking
+> press Leave it there
+> press Something else
+> press #5
+> press Joyce Bywater
+> look
+> press Ask what is down
+> press Ask Cedric to go on
+> press Tell Cedric of the hides
+> press Leave it there
+> press Yourself
+> press Your character
+> press What Isot carries
+> press More
+> press #5
+> press What Isot carries
+> press More
+> press More
+> press The founder's plain helm
+> press Give to Goda
+> press GODA GODSELL
+> press More
+> press The founder's plain helm
+> press Equip
+> key Escape
+> key Escape
+> key Escape
+> press To the founder's vault
+> press Fill a lantern
+> press o the founder's vault
+> press Something else
+> press Talk to Giles
+> press Give two hours
+> press To the stair
+> press Something else
+> press Talk to Orabel
+> press Ask about your sister
+> press Ask whether she
+> press Something else
+> press Read the marks
+> press Into the old cisterns
+> press To the gate-hall
+> press Face the eels
+> press Gentle the eels
+> press Collect a cave pearl
+> look
+> press More ways
+> press #3
+> press Something else
+> press Unsay the glyph
+> press More ways
+> press To the reading-room
+> press Something else
+> press Next page
+> press More to do here
+> press Search here
+> press Something else
+> press Next page
+> press More to do here
+> press #4
+> press Collect Juliana
+> press Collect a brothers
+> look
+> press Something else
+> press Next page
+> look
+> press More to do here
+> press Read the brothers
+> press To the overflow
+> press Gather up the coins
+> press Look at the stone casket
+> press #2
+> press #2
+> press Take a hand mirror
+> press Back to the reading-room
+> press Wedge the switch
+> press To the head of the stair
+> press Face the great snake
+> press Gentle the great
+> press Gather up the coins
+> press Something else
+> press Look at a damp
+> look
+> press Unstrap
+> press Take a scroll
+> key d
+> press To the gate-hall
+> press To the master sluice
+> press Collect a lead
+> press Something else
+> press Look at the master
+> press #2
+> look
+> press Gather up the coins
+> press Out to the church
+> press Something else
+> press Talk to Lucas
+> press Ask about your sister
+> press Ask Lucas Crane to go on
+> press Ask Lucas Crane to go on
+> press Ask whether he
+> press To Elara's house
+> press Give Elara
+> look
+> press Ask Elara what work
+> press Talk to Elara
+> press Say you found no one
+> press Ask about the shrine's bell
+> press Trade
+> press Back to talking
+> press Leave it there
+> press To the gate
+> press Talk to Cedric
+> press Trade
+> press Sell a cave pearl
+> press Sell a lead gate-seal
+> press Sell a brothers' ewer
+> press Buy
+> press More
+> press A crowbar
+> press A ten-foot pole
+> press Back to talking
+> press Say you wanted more light
+> press Leave it there
+> look
+> press Go out and hold
+> press To the doorway
+> press Back to the stair
+> press Something else
+> press Fill and light
+> press Something else
+> press Search here
+> press Collect a bronze
+> press Something else
+> press More to do here
+> press #5
+> press Into the doorway
+> press To the head of the stair
+> press Down to the foot
+> press Something else
+> press Talk to Nicol
+> press Ask him to come
+> press Out to the church
+> press Hadrian: the shrine
+> press Give the bell
+> press Leave it there
+> press To Elara's house
+> press Tell Elara of the lamp
+> press Something else
+> press #6
+> press Talk to Elara
+> press Something else
+> press #4

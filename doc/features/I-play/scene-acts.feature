@@ -291,6 +291,15 @@ Feature: Acts offered in a scene
       is held to say what became of it. The barricade's was the one of 50 that did not
     When: M22-beta, Game
 
+  @OR-13443 @P2 @defect
+  Scenario: A barricade pulled down opens the room it stood in, and promises no way
+    Wanted: "The wall of hymn-boards lies in splinters, and the way across is clear": across to where no page said, and no new way was offered | impatient-presser-v3-11, P68, 28 December
+    Spec: test/small/broken-is-said-so.test.ts
+    In: a thing broken or cleared
+    Test: is said to be so by the page of the act, and what is clear for it
+    Status: closed (29 December, blind-gold-1): "The wall of hymn-boards lies in splinters, and the room is clear." It stood across half the room, with space to go round it, and barred no way.
+    When: M22-beta, Game
+
   @OR-13155 @P1 @defect
   Scenario: Of several foes alike, one that fled and one that fell are told apart, and what the fight cost is said
     Wanted: "The centipede gets away. The fight is won: the centipede has fallen.", of two; and nothing of the blow the
@@ -338,4 +347,15 @@ Feature: Acts offered in a scene
     Test: says so still where there is room only for its short words
     Status: closed (28 Dec, cold15-1229): "Let Naivara bind your wounds", "Bind Hilary Ellery's wounds, by Naivara"
       (Tending.said): whose they are is no longer said before a colon, which a narrow row leaves out
+    When: M22-beta, Game
+
+  @OR-13210 @P2 @defect
+  Scenario: An aim to have a thing in hand is led to whoever sells it, and to the buying
+    Wanted: told to buy a rope of Bartle Moult, in his own rope-walk, the page said "Nothing here bears on your aim now"
+      and led off across the moor: only what somebody else wants kept for them was led to a shop | aims-1229, 28 December
+    Spec: test/small/fever-shop.test.ts
+    In: the fever's gold, with herbs sold in the town
+    Test: goes to the shop for what the company is to have in hand, and buys it
+    Status: closed (28 Dec, aims-1229): what an aim waits on the company holding is among its supplies
+      (ProcessSupplies.kinds)
     When: M22-beta, Game

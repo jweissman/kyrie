@@ -37,11 +37,11 @@ describe('what leaves', () => {
     expect(here.offer.rest.at(-1)?.id).toBe('exit:t__lane');
     expect(here.offer.primary.some(o => Leaving.is(o, ways))).toBe(false);
     expect(trails(here.offer.rest)).toBe(true);
-    // Turned to Mabel: what is had of her, taking leave of her last (the engine's question, OR-1451: what she has for
-    // sale under Trade, the place's ways not beside her talk).
+    // Turned to Mabel: what is had of her, the turn to the place's own rows last (the engine's question, OR-1451: what
+    // she has for sale under Trade; OR-13285: nothing that only takes leave of her).
     const talk = await ask(r, { act: 't__mabel#talk' });
     const all = [...talk.offer.primary, ...talk.offer.rest];
-    expect(all.at(-1)?.does).toBe('take_leave(t__mabel)');
+    expect(all.at(-1)?.does).toBe('focus:place');
     expect(trails(talk.offer.rest)).toBe(true);
     t.look();
     const rows = Doable.of(t.glance, t.screen);

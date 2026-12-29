@@ -17,9 +17,11 @@ import type { ZxLine, ZxParts } from './zx-screen';
 import { ZxRows, type Depths, type ZxRow } from './zx-rows';
 import { PlaceQuestion } from '../../../src/frame/place-question';
 import type { Question } from '../../../src/frame/talk-question';
+import { WayOut } from '../../../src/frame/way-out';
 import { RailMarks } from '../../../src/frame/rail-marks';
 import { MarkAsked } from '../../../src/frame/mark-asked';
 import { ZxPages } from './zx-pages';
+import { ZxTree } from './zx-tree';
 import { ZxPainting } from './zx-painting';
 import { ZxTold } from './zx-told';
 import { ToldLines } from '../../../src/presentation/told-lines';
@@ -97,6 +99,8 @@ export class ZxPlay {
     // Its acts, then its controls (see more, Back) at the list's foot, where they always stand (PlaceQuestion.drawn);
     // the person lens a mark of the console line, as it is one of the painted page's rail.
     const listed = asked ? PlaceQuestion.drawn(asked).filter(c => c !== asked.self) : app.menu.choices;
+    // What calls for the player before what waits for nobody: the Book's note after all that is told (OR-12269).
+    const { came, noted } = Toasts.parted(frame.leaf);
     const rows = listed.map(c => ZxPlay.row(app, c, { ...asked ? { marks: asked.marks } : {}, depths }));
     const focus = frame.question?.focus, asking = focus?.kind === 'place' && focus.asking || '';
     const lit = ZxPlay.lit(listed, frame.question);
@@ -104,9 +108,9 @@ export class ZxPlay {
     // never paged again.
     return { kind: 'scene', id: `scene:${frame.screen.elapsed}:${frame.screen.place.id}:${asked?.page.at ?? 0}:${asking}`,
       ...asked ? { paged: true } : {}, ...frame.revision !== undefined ? { offer: frame.revision } : {},
-      ...ZxPlay.head(app, frame), ...ZxPlay.toast(frame), ...ZxPlay.picture(frame), rows, lit, ...ZxPlay.rail(app, frame),
-      ...ZxPlay.asked(frame),
-      lines: [...ZxPlay.told(app, frame), ...ZxPlay.now(ZxPlay.lines('says', asked?.says ? [asked.says] : []))],
+      ...ZxPlay.head(app, frame), toast: ZxPages.plain(came), ...ZxPlay.picture(frame), rows, lit, ...ZxPlay.rail(app, frame),
+      ...ZxPlay.asked(frame), lines: [...ZxPlay.told(app, frame),
+        ...ZxPlay.now(ZxPlay.lines('says', asked?.says ? [asked.says] : [])), ...ZxPlay.lines(ZxTold.idle, noted ? [noted] : [])],
       ...s.pending ? { busy: ZxPlay.busy(s.pending.said) } : {} };
   }
   // The row the light is on as the page comes: the row asked again, else the engine's own (PlaceAsked.lit), else the
@@ -119,8 +123,9 @@ export class ZxPlay {
   // The person lens (RailMarks), the one lens the Spectrum turns to by a mark: the others' acts are the diamond's to say.
   static rail(app: ReaderApp, frame: Frame): Pick<ZxParts, 'rail'> {
     const m = RailMarks.of(frame).marks.find(x => x.part === 'person'), act = m?.act;
-    return m && act ? { rail: [{ id: m.part, label: ZxPages.plain(m.label), said: ZxPages.plain(m.label), glyph: m.glyph,
-      ...m.on ? { on: true } : {}, go: () => app.choose(act) }] } : {};
+    const away = ZxPlay.away(app).rail ?? [];
+    return m && act ? { rail: [...away, { id: m.part, label: ZxPages.plain(m.label), said: ZxPages.plain(m.label), glyph: m.glyph,
+      ...m.on ? { on: true } : {}, go: () => app.choose(act) }] } : { rail: away };
   }
   static busy(said: string): string { return `${ZxPages.plain(Words.echo(Words.lastSaid(said)))}…`; }
   // What the scene tells, as the engine composes it (Question.told: SceneTold, OR-2413), each part a line or a few, in
@@ -183,8 +188,13 @@ export class ZxPlay {
     return { kind: 'talk', id: `talk:${subject.id}:${frame.screen.elapsed}:${t.page.at}:${t.trading}:${t.lines.length}`,
       ...ZxPlay.head(app, frame), ...ZxPlay.toast(frame), ...ZxPlay.asked(frame), title: ZxPages.plain(subject.name),
       ...face ? { picture: ZxPainting.sitter(ZxPainting.sitting(subject.id, face.large, s.seed), face) } : ZxPlay.picture(frame),
-      lines, rows, paged: true, lit: ZxRows.first(rows), back: app.back,
+      lines, rows, paged: true, lit: ZxRows.first(rows), back: app.back, ...ZxPlay.away(app),
       ...s.pending ? { busy: ZxPlay.busy(s.pending.said) } : {} };
+  }
+  // What the page is gone back from by, a row of it or not (WayOut: DR-332, DR-540): a cross in the console line.
+  static away(app: ReaderApp): Pick<ZxParts, 'rail'> {
+    const away = WayOut.back(app.state.frame?.question);
+    return away ? { rail: [ZxTree.cross(away, () => app.choose(away))] } : {};
   }
   static readonly heard = 6;
   // The exchange's last lines, those since the company last spoke its answer.

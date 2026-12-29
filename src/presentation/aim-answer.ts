@@ -1,6 +1,7 @@
 import { AimBesides } from './aim-besides';
 import type { Promoted } from './glance-types';
 import type { Stop } from './led-again';
+import type { Turning } from './outing';
 import { Promotion, type Candidate, type Situation } from './promotion';
 
 // How the aim followed goes on from here (the owner's trust contracts, 18 November, B: "Gold must not vanish silently
@@ -16,14 +17,16 @@ import { Promotion, type Candidate, type Situation } from './promotion';
 export type Continuance = { kind: 'step' | 'gilded' | 'led'; witness: string; said?: string; need?: true; risk?: true }
   | { kind: 'frontier'; said: string; need?: true };
 
-// What stands where the aim's way comes to a stop further on, said from here; hands: that more of them would do (Stop).
-export type Ended = Pick<Stop, 'said' | 'hands'>;
+// What stands where the aim's way comes to a stop further on, said from here; hands: that more of them would do;
+// through: that all of its site has been seen (Stop).
+export type Ended = Pick<Stop, 'said' | 'hands' | 'through'>;
 
 // What was led with, what could be, and, where the aim's fight would end the one who goes alone, who to take along.
 // out: the ways out of what the aim is about (Threshold.leaving), each a retreat; ended: what stands where its way
-// comes to a stop (AimStops); risked: what holds its end across the hex already said (AimBarred.far).
+// comes to a stop (AimStops); risked: what holds its end across the hex already said (AimBarred.far); turn: why the
+// company should turn back, and by which row (Outing).
 export type Led = { acts: Promoted[]; cands: Candidate[]; s: Situation; aside?: string; out?: Set<string>;
-  risked?: true; ended?: Ended };
+  risked?: true; ended?: Ended; turn?: Turning | undefined };
 // stop: where the aim goes no further from here, that it does not, and why (AimStops).
 export type Said = { acts: Promoted[]; continuance: Continuance; stop?: Stop };
 export type Aimed = { acts: Promoted[]; continuance?: Continuance; stop?: Stop };
@@ -53,6 +56,10 @@ export class AimAnswer {
   // reason promises nothing, and it had been drawn plain, whoever the aim followed is to be asked of gold beside it).
   static taking(row: Promoted, rest: Promoted[], said: string): Said {
     return this.needed(this.first({ ...row, aspects: ['undertaking'] }, this.plain(rest, row.choice), said));
+  }
+  // What the company needs before any step of its aim: gold and first, what leads besides the aim after it, and why.
+  static before(acts: Promoted[], step: Candidate, said: string): Said {
+    return this.needed(this.first(Promotion.gild(step), AimBesides.of(acts), said));
   }
   // What an answer says, drawn on the page with what is wanted.
   static needed(said: Said): Said { return { ...said, continuance: { ...said.continuance, need: true } }; }

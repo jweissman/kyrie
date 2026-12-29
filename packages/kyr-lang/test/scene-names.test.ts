@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'bun:test';
+import { SceneAims } from '../src/scene-aims';
 import { SceneNames } from '../src/scene-names';
+import { SceneScript } from '../src/scene-script';
+import type { SceneFile } from '../src/scene-types';
 
 // A thing a script names is never a person by a word of their role (OR-8613): the Light on Scarth Holm's
 // `[if tide is low]` had read as state(piers, low), Piers being "a clerk of the Tide Board", so that Dib's line along
@@ -74,5 +77,46 @@ describe('what an aim in a script leads toward', () => {
     expect(names.toward('gap')).toBe('bridge_gap');
     names.sets.push({ id: 'gap', name: 'the Weaver\'s Gap', also: [], roles: [] });
     expect([names.toward('gap'), names.toward('the Weaver\'s Gap')]).toEqual(['gap', 'gap']);
+  });
+  it('is the place of that id, though a thing is called by the word', () => {
+    const names = new SceneNames();
+    names.things.push({ id: 'trees', name: 'the orchard', also: [], roles: [] });
+    names.sets.push({ id: 'orchard', name: 'the Wardens\' Orchard', also: [], roles: [] });
+    expect([names.toward('orchard'), names.toward('the orchard')]).toEqual(['orchard', 'trees']);
+  });
+  // Kyr had `toward a by b`, for someone not yet found, and a script's aim had not: Mara Venn, whom nobody has named to
+  // the company before it comes to her square, could not be led to from the script (OR-13208).
+  it('is whoever it names, by where they are gone in after', () => {
+    const file = SceneScript.read('## Aims\nhome: Ask Mara Venn.; when been(party, square); toward Mara Venn by the square\n'
+      + 'walk: Walk to the inn.; when been(party, square); toward the inn by the water');
+    const names = new SceneNames();
+    names.cast.push({ id: 'mara', name: 'Mara Venn', also: [], roles: [] });
+    names.sets.push({ id: 'square', name: 'the square', also: [], roles: [] },
+      { id: 'inn', name: 'the inn by the water', also: [], roles: [] });
+    const [home, walk] = SceneAims.lower(file, names);
+    expect(home).toContain(' toward mara by square "Ask Mara Venn."');
+    expect(walk).toContain(' toward inn "Walk to the inn."');
+  });
+});
+// An aim's parts, each in its place, and the aim it is the next step of by that one's id (OR-12937).
+describe('an aim a script offers', () => {
+  it('may say which aim it is the next step of', () => {
+    const beats = ['yard_ask: Ask her.; when open(party)', 'yard_get: Get it back.; after yard_ask; when told(party)']
+      .map((text, i) => ({ kind: 'plain', text, line: i + 1 }));
+    const [first, next] = SceneAims.lower({ file: 'yard.scene', pages: [{ kind: 'AIMS', beats }] } as unknown as SceneFile,
+      new SceneNames());
+    expect(first).toStartWith('Objective yard_ask when ');
+    expect(next).toStartWith('Objective yard_get after yard_ask when ');
+  });
+});
+describe('somebody the cast alone names', () => {
+  // Somebody there who is nobody to talk to has no page to say what they are called by (The Wake at Kettlewarm's
+  // dragon had been written a person, and offered as one: OR-13552).
+  it('has the pronoun the cast gives them', () => {
+    const file = SceneScript.read(['---', 'id: x', 'title: X', 'cast: brazier (the Brazier, she), heron (a grey heron)', '---',
+      'SITUATION s at ribs', '[id a] *It is warm.*', ''].join('\n'));
+    const names = SceneNames.of([file]);
+    expect(names.speaker('BRAZIER')).toEqual({ id: 'brazier', tag: 'the Brazier' });
+    expect([...names.pronouns]).toEqual([['brazier', 'she']]);
   });
 });

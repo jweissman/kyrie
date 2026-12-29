@@ -1,31 +1,43 @@
 import type { CampaignView } from '../campaign-view';
+import { Costs } from '../costs';
+import { AimBesides } from './aim-besides';
 import { ArrivalAttention } from './arrival-attention';
+import { Compass } from './compass';
 import { DecisionFrame } from './decision-frame';
 import { EmptyBelow } from './empty-below';
 import { Engaged } from './engaged';
 import { GlanceLines } from './glance-lines';
 import { GlancePage, type Telling } from './glance-page';
 import type { Glance as View, Promoted } from './glance-types';
+import { SetAsideWaits } from './set-aside-waits';
 import { GoldSaid } from './gold-said';
 import { Grounds } from './grounds';
 import { HeldActs, type Host } from './held-acts';
+import { Instruments } from './instruments';
+import { Introduced } from './introduced';
 import { LeadsOn } from './leads-on';
 import { LedAgain } from './led-again';
 import { LedPages } from './led-pages';
 import { LedUnchosen } from './led-unchosen';
+import { LensSubjects } from './lens-subjects';
+import { Likenesses } from './likenesses';
 import type { Leaf, Told } from './narrator';
 import { NeedStood, type Wants } from './need-stood';
 import { Offers } from './offer';
 import { PlayerFrame } from './player-frame';
 import { PlayerRevision } from './player-revision';
 import { Promotion } from './promotion';
+import { RowsNamed } from './rows-named';
 import type { Screen } from './screen-types';
 import { Spent } from './spent';
+import { Succession } from './succession';
 import { Surfaces } from './surfaces';
 import { TellingPoints } from './telling-points';
 import { Threshold } from './threshold';
+import { Toasts } from './toasts';
+import { ToldOnce } from './told-once';
 import { Undertakings } from './undertakings';
-import { WaysLed } from './ways-led'; import { WaysOfAim } from './ways-of-aim';
+import { HeldWay } from './held-way'; import { WaysLed } from './ways-led'; import { WaysOfAim } from './ways-of-aim';
 import { Words } from './words';
 
 export type { Host, Telling };
@@ -47,19 +59,34 @@ export class Glance {
     return LedPages.with(Grounds.apply(campaign, screen, scene, { arrival, ...asks.length ? { asks } : {},
       ...GlanceLines.said(page.lines), acts, ways, offer, ...WaysLed.aimed(page, leads.continuance),
       ...TellingPoints.said(page), ...Threshold.leads(campaign, screen, reading.named),
-      ...LeadsOn.onward(campaign, screen, page.recall), lenses,
+      ...LeadsOn.onward(campaign, screen, page.recall), ...LeadsOn.begun(campaign, screen), lenses,
       ...reading.legs ? { legs: reading.legs } : {},
       ...Spent.said(cands, reading.idle, leads.continuance), ...page.sensed.length ? { sensed: page.sensed } : {},
-      why: Promotion.why(leadable, s, offer.primary, page.recourses),
-      ...page.recourses.length ? { recourses: page.recourses } : {}, ...this.said(page),
+      why: Promotion.why(leadable, s, offer.primary, page.records), ...page.records, ...this.said(page),
       rail: Surfaces.rail(screen, lenses, offer) }),
       // In a hand of cards the page has the hand's moves alone, and says nothing of whether the aim goes on from here:
       // laid down, the window table had left "Nothing at Aiden's house bears on your aim now" to be said from the room
       // over it, of an aim that was to ask Aiden for work (OR-12607).
       () => { const stop = screen.engaged ? undefined : leads.stop;
-        LedAgain.led({ campaign, here: page.here, wants: this.wants(page) }, acts, cands,
+        LedAgain.led({ campaign, here: page.here, screen, wants: this.wants(page) }, acts, cands,
           WaysOfAim.met(campaign, page.here, stop));
-        LedUnchosen.led(campaign, page.here, offer.primary, cands); });
+        LedUnchosen.led(campaign, page.here, offer.primary, cands);
+        HeldWay.led(page, leads.pull); });
+  }
+  // A leaf with what stands beside its telling: the toasts, the instruments, and what its place leads to, which is its
+  // glance (of), with what pulls next as an aim followed is seen through (Succession, PL-06) and the way out (Compass).
+  // While a fight waits for its turn (Campaign.fighting) the page is the fight's, which draws none of what its place
+  // leads to, and none of that is worked out: the first page of a fight had waited, by the second, for whether the
+  // rooms an aim waits in could be won, each fought through by the dice (AimAside, HeldLead: OR-13446).
+  static led(campaign: CampaignView, screen: Screen, told: Told | undefined,
+    { leaf, telling }: { leaf: Leaf; telling: Telling }): Leaf {
+    const beside = { ...Toasts.on(campaign, told?.event, leaf), instruments: Instruments.of(campaign, screen) };
+    if (campaign.fighting) { return { ...leaf, ...beside }; }
+    const glance = Costs.time('glance', () => this.of(campaign, screen, told, telling));
+    const whole = { ...ToldOnce.changed(Introduced.warned(RowsNamed.with(glance, screen), leaf, screen), leaf),
+      ...Succession.next(campaign, screen, told), ...Compass.of(campaign, screen, glance) };
+    return LedPages.with({ ...Introduced.said(leaf, whole, screen), ...beside,
+      glance: Likenesses.with(LensSubjects.with(campaign, screen, whole), screen) }, LedPages.of(glance));
   }
   // What the page says beside its rows: the aim, what is wanting, and what came of the act just done.
   private static said(page: GlancePage): Pick<View, 'aim' | 'goal' | 'need' | 'stood' | 'still' | 'after'> {
@@ -79,8 +106,10 @@ export class Glance {
       ...stood.length ? { stood } : {}, ...still ? { still } : {}, ...after ? { after } : {} };
   }
   // What it says of the company and of the way on: how each stands, what bars it, and why the gold stops.
+  // With none followed, why the one set aside is not gone back to (SetAsideWaits); not over a hand of cards.
   private static wants({ campaign, screen, reading, helped, leads: { acts, continuance, past } }: GlancePage): Wants {
-    const gold = GoldSaid.drawn(continuance, helped, acts, past);
+    const aside = screen.engaged ? undefined : SetAsideWaits.said(campaign, screen);
+    const gold = [...GoldSaid.drawn(continuance, helped, acts, past), ...aside ? [aside] : []];
     return { state: this.state(screen, gold), bars: Threshold.barred(screen, reading.named, campaign), gold };
   }
   // The aim this place is about, if one is; said on coming somewhere new, at the opening and on resuming, and when the
@@ -109,20 +138,35 @@ export class Glance {
   // Engaged (at: the frame it was made for), no journey is gone on with until the threat is answered (OR-163), or the
   // occasion left (OR-177). Nor beside the way there itself, led with already: "Go on to the old corn-store" had stood
   // over the gold "To the old corn-store" next door (OR-12917); nor beside a way led to it from further off.
+  // And after the aim's own step where the company stands (asked), which alone is gold: called over on the village's
+  // green, a life bound for the founder's vault was told to ask Theobald there before it went in alone, and "Go on to
+  // the founder's vault" was first and lit; and in the crypt it was gold over the torch, and led on in the dark to
+  // whatever slept there (OR-12949).
   static held(glance: View, host: Host, at?: Pick<Screen, 'warned' | 'engaged' | 'exits'>): View {
     const next = at?.exits.filter(e => e.destination.id === host.bound?.id).map(e => e.id) ?? [];
     const { bound: held } = HeldActs.of(host), led = !!held && glance.acts.some(a => a.choice !== held.choice
       && (next.includes(a.exit ?? '') || a.to === host.bound!.id || a.command === held.command));
-    const bound = at && (Engaged.holds(at) || led) ? undefined : held;
-    const acts = bound ? this.first(glance.acts, bound) : glance.acts;
-    const offer = bound && glance.offer ? Offers.headed(glance.offer, bound) : undefined;
+    // And where its end is a step off and led to by nothing else, it is gone on to by that way itself, one row and not
+    // two: "Go on to Aiden's house" had stood over "To Aiden's house" (impatient-presser-v3-11, P146; OR-13391).
+    const bound = at && (Engaged.holds(at) || led) ? undefined : held && Offers.nextDoor(glance.offer, held, next);
+    // Where the journey held is that very step, it is the gold: on the way down to whoever would go along, the walk
+    // there the aim's step and said, the crypt's page had nothing gold on it (OR-13482).
+    const asked = this.asked(glance), on = bound && asked && asked !== bound.choice ? AimBesides.plain(bound) : bound;
+    const acts = on ? this.first(glance.acts, on, asked) : glance.acts;
+    const offer = on && glance.offer ? Offers.headed(glance.offer, on, asked) : undefined;
     return { ...glance, ...host.resumed ? { arrival: 'resume' as const } : {}, acts,
       ways: glance.ways.filter(id => !acts.some(a => a.choice === id)), ...offer ? { offer } : {} };
   }
+  // The aim's step where it is an act here (a light lit, in the dark), or is said with its reason to come first.
+  private static asked({ acts, continuance: k }: View): string | undefined {
+    const step = k?.kind === 'step' || k?.kind === 'gilded' ? acts.find(a => a.choice === k.witness) : undefined;
+    return step && (k!.said || !(step.exit || step.choice.startsWith('travel:'))) ? step.choice : undefined;
+  }
   // The journey held, at the head of what the aim asks, and the rest capped again: three at most, two ways.
-  private static first(acts: Promoted[], bound: Promoted): Promoted[] {
+  private static first(acts: Promoted[], bound: Promoted, asked?: string): Promoted[] {
     // After what the aim is about where the company stands: a journey stopped by the fresh ruts goes on after them.
-    const rest = acts.filter(a => a.choice !== bound.choice), at = rest.findIndex(a => a.tier > 0 && a.why !== 'about');
+    const rest = acts.filter(a => a.choice !== bound.choice);
+    const at = rest.findIndex(a => a.tier > 0 && a.why !== 'about' && a.choice !== asked);
     const all = at < 0 ? [...rest, bound] : [...rest.slice(0, at), bound, ...rest.slice(at)];
     const ways = all.filter(a => (a.exit || a.choice.startsWith('travel:')) && a.why !== 'retreat');
     return Promotion.continued(all.filter(a => !ways.slice(2).includes(a)).slice(0, Promotion.cap));
@@ -142,11 +186,15 @@ export class Glance {
     const told = [...leaf?.situation ?? [], ...leaf?.changed ?? [], ...leaf?.exchange?.lines.map(l => l.text) ?? []].join(' ');
     // Under a warning it is said to be that, whose words follow: "You stopped short of the doorway." alone, and then
     // "The eels would still have you gone", had read as no reason (impatient-presser-v3-9, P117; OR-13059).
-    const why = by ? leaf?.exchange?.lines.find(l => l.source === by) : undefined;
+    // And what else it stopped for is said to be heard or seen: "You stopped short of Aiden's house." and no more, over
+    // four paragraphs, had read as stopped for nothing (impatient-presser-v3-11, P146; OR-13390).
+    const said = by ? leaf?.exchange?.lines.filter(l => l.source === by) ?? [] : [];
+    const why = !said.length ? '' : said.some(l => l.halts) ? ', warned off'
+      : said.some(l => l.kind === 'speech') ? ' to listen' : ' to look';
     const via = [...new Set(travel.legs.slice(0, -1).map(l => l.place))].slice(-2);
     // The hour ends with its own stop ("1:32 p.m."), and is not given a second ("1:32 p.m..").
     const at = last.at.replace(/\.$/, ''), came = travel.arrived ? `${via.length ? `By ${via.join(' and ')}, to` : 'To'} ${to}: ${at}.`
-      : stopped ? `You stopped short of ${to}${why?.halts ? ', warned off' : ''}.${why || told.includes(stopped) ? '' : ` ${stopped}.`}` : `On the way to ${to}: ${at}.`;
+      : stopped ? `You stopped short of ${to}${why}.${why || told.includes(stopped) ? '' : ` ${stopped}.`}` : `On the way to ${to}: ${at}.`;
     return { ...glance, came };
   }
   // The company's state, said only when something is wrong: who is low or down, in words and never as a count (the

@@ -66,7 +66,10 @@ export class PageCensus {
         const attrs = /^<button\b([^>]*)>/.exec(m[0])![1]!, cls = /class="([^"]*)"/.exec(attrs)?.[1] ?? '';
         // Nor a fight's log, the fight's own book (FightStage.LogMark: it reads what happened and does nothing in the
         // world), which the specification counts no menu action item ("a book").
-        if (/\b(act-glyph|rail-mark)\b/.test(cls) || /data-action="(likeness|fight-log)/.test(attrs)) { continue; }
+        // Nor the × a talk is left by, the window's own mark in its corner, beside the game's (PageAway, DR-332:
+        // "without needing a menu item").
+        if (/\b(act-glyph|rail-mark|page-away)\b/.test(cls)
+          || /data-action="(likeness|fight-log)/.test(attrs)) { continue; }
         const id = /data-act="([^"]*)"/.exec(attrs)?.[1] ?? /data-choice="([^"]*)"/.exec(attrs)?.[1]
           ?? `(${/data-action="([^"]*)"/.exec(attrs)?.[1] ?? cls})`;
         const label = PageCensus.plain(PageCensus.unescape(m[0].replace(/<[^>]+>/g, ' ')));
@@ -98,8 +101,8 @@ export class PageCensus {
     // A fight's kinds of move (its sections) are the engine's too, each a level of its question (rule 9).
     // The end of a life is the engine's page (EndingPage, OR-2416), its rows the engine's, whatever else is asked.
     if (!frame.combat && !frame.screen.running) { return EndingPage.of(frame).rows.map(r => ({ id: r.id, label: r.label, tone: 'company' })); }
-    // A fight's hand is the engine's at every level (Question.hand: FightHand, rule 9), its kinds, More… and Back among
-    // its rows; whom each move is aimed at, within its move.
+    // A fight's hand is the engine's at every level (Question.hand: FightHand, rule 9), its kinds and More… among its
+    // rows; whom each move is aimed at, within its move.
     return frame.combat ? [...Attending.all([...q?.fight?.choices ?? [], ...Object.values(q?.hand?.levels ?? {})
       .flatMap(ps => ps.flatMap(p => p.rows))])]
       : q?.opening ? q.opening.rows : q?.talk ? Attending.all(q.talk.rows)
@@ -174,7 +177,7 @@ export class PageCensus {
     });
   }
   // Every level of a fight's hand past its first rows and every page of each (Question.hand: FightHand, rule 9), the
-  // hand drawn as the page draws it at that level (FightMoves.View, its panel the level's node): its items counted
+  // hand drawn as the page draws it at that page (FightMoves.View, the hand walked to it): its items counted
   // against the hand's rows. The whole page is counted at the hand's first rows (PageCensus.page).
   static handPages(frame: Frame): Page[] {
     const levels = frame.question?.hand?.levels ?? {};
@@ -184,8 +187,8 @@ export class PageCensus {
         RowWords.strict = false;
         let html: string;
         try {
-          html = renderToStaticMarkup(createElement(FightMoves.View, { app, aim: () => undefined, open: () => undefined,
-            ...node === FightHand.top ? {} : { panel: node }, leafAt: at }));
+          html = renderToStaticMarkup(createElement(FightMoves.View, { app, path: [{ node, page: at }],
+            go: () => undefined }));
         } finally { RowWords.strict = strict; }
         const items = this.items(html), phantoms = items.filter(i => !this.engine(frame, i));
         return { kind: 'fight' as const, items, over: Math.max(0, items.length - 4), phantoms, repeats: [],
@@ -199,11 +202,14 @@ export class PageCensus {
   static tally(pages: Page[]): Record<Kind, Tally> {
     const out = Object.fromEntries(this.kinds.map(k => [k, { pages: 0, over: 0, phantoms: 0, repeats: 0, lists: 0,
       most: 0, examples: [] as string[], allowed: [] as string[] }])) as Record<Kind, Tally>;
+    const excused = new Set<string>();
     for (const p of pages) {
       const t = out[p.kind];
       t.pages++; t.over += p.over; t.phantoms += p.phantoms.length; t.repeats += p.repeats.length;
       t.lists += p.list && p.kind !== 'trade' ? 1 : 0; t.most = Math.max(t.most, p.items.length);
-      if (p.allowed?.length) { t.allowed.push(p.allowed.join(', ')); }
+      // A page of the same rows drawn again a step later is the one page.
+      const same = p.items.map(i => i.id).join('\u0000');
+      if (p.allowed?.length && !excused.has(same)) { excused.add(same); t.allowed.push(p.allowed.join(', ')); }
       const why = [p.over ? `${p.items.length} items` : '', p.phantoms.length
         ? `phantoms ${p.phantoms.map(x => `${x.id} «${x.label}»`).join(', ')}` : '',
       p.repeats.length ? `repeated ${p.repeats.join(', ')}` : ''].filter(Boolean).join('; ');

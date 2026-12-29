@@ -19,10 +19,10 @@ Feature: Skills as competence, abilities as interventions, perks as exceptional 
     In: a quality a perk raises (OR-6099)
     Test: is read by a field check as by a fight, and counted once
 
-  Scenario: the hero page leads to the sheet they are changed on, to the next of the company, and back
+  Scenario: the hero page leads to the sheet they are changed on, to a rehearsal, and back
     Spec: test/small/hero-page.test.ts
     In: the hero page
-    Test: leads to the sheet they are changed on, to the next of the company, and back, and to nothing else
+    Test: leads to the sheet they are changed on, to a rehearsal, and back, and to nothing else
 
   Scenario: the hero page says the core alone: six attributes, three figures, and what made them in a line
     Spec: test/small/hero-page.test.ts

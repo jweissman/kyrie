@@ -3,10 +3,10 @@ import { readFileSync } from 'node:fs';
 
 // The reticle is a ring, one size (the owner, 15 November: "it switches between two sizes on click and release", and
 // "it should never gain cross-bars, it should always just be a circle"): at rest, over anything that can be chosen and
-// pressed, each of the page's cursors (web/reader/menu.css) draws the same circle. Nothing is held (OR-185), so there
-// is no cursor over a hold and no ring the page fills while one lasts.
+// pressed, each of the page's cursors (web/reader/foundations.css) draws the same circle. Nothing is held (OR-185), so
+// there is no cursor over a hold and no ring the page fills while one lasts.
 describe('the reticle', () => {
-  const css = readFileSync('web/reader/menu.css', 'utf8');
+  const css = readFileSync('web/reader/foundations.css', 'utf8');
   const pattern = /--cursor-(\w+): image-set\(url\("data:image\/svg\+xml,(.*?)"\) 1x,/g;
   const cursors = [...css.matchAll(pattern)]
     .map(m => ({ name: m[1]!, svg: decodeURIComponent(m[2]!) }));

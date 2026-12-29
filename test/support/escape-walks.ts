@@ -102,6 +102,10 @@ export class EscapeWalks {
             const condition = seeker(j, most)[i]!;
             if (condition.at) { j.put('party', condition.at); }
             out.push(await this.played(new Runner(j.session), condition, player, turns));
+            // Each life let go before the next is opened: left to the collector's own time, two seeds' sixty walks held
+            // more than eight gigabytes at once, and CI's suite lost its runner twice in the shard that walks them
+            // (29 December); collected so, the thirty of s0 stay near two.
+            Bun.gc(true);
           }
         }
       }

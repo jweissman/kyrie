@@ -7,7 +7,6 @@ import type { BattleAbilities } from './battle-abilities';
 import { Effects } from './effects';
 import { Parley } from './parley';
 import { Summoning } from './summoning';
-import { Fighting } from './rules/fighting';
 import { HitDicePool } from './rules/hit-dice-pool';
 import { Positions } from './rules/positions';
 import { Reach } from './rules/reach';
@@ -25,7 +24,7 @@ export class FightOptions {
   static control(f?: Fighter): boolean {
     if (!f) { return false; }
     const m = Effects.modifiers(f);
-    return (f.team === 'fighters' && !m.changeAllegiance) !== !!m.controlledActions;
+    return m.controlledActions ? f.team !== 'fighters' : f.team === 'fighters' && !m.changeAllegiance;
   }
   // What a creature may do: the abilities it knows plus melee or ranged from its weapon (Orsino's validActions),
   // except a spell or levelled skill above ⌈level / 2⌉, a spell without a slot or under noSpellcasting, an ability on
@@ -58,7 +57,7 @@ export class FightOptions {
       // One of a band gathers a heavy blow at a time (HeavyBlow), so that there is one thing coming to answer.
       && !(a.windup && !actor.windup && fighters.some(f => f.windup && f.hp > 0 && f.team === actor.team))
       && (!Summoning.calls(a) || Summoning.mayCall(actor, fighters))
-      && (a.spell ? Metamagic.slot(a) : a.level ?? 0) <= Fighting.maxSpellLevel(actor.level)
+      && Spellcasting.withinLevel(actor, a)
       && !(a.spell && Effects.modifiers(actor).noSpellcasting)
       && (FightOptions.placed(actor, a)
         || fighters.some(f => f.hp > 0 && f.team !== actor.team && FightOptions.open(f, a)))

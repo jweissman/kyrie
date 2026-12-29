@@ -31,7 +31,7 @@ Module romance_reach "The Rose of Orlane, under the count" {
     Give briar_crown to party.
     Play "Offer Galt the briar crown".
     Expect rlBridgeKept(party).
-    Expect not holding(party, briar_crown).
+    Expect not carries(party, briar_crown).
   }
 
   Spec sword_given "Maelin works a sword loose for a company sworn to the Ri" seed "reach-romance-ri" {

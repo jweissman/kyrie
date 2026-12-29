@@ -21,6 +21,9 @@ Module evening "An evening at the Stone Horn" {
     Role "a net-mender of the waterside, who has the bench by the fire every evening and keeps a place on it". Ancestry human. Level 1. Peaceable. Pronouns she. Manner jovial.
     Seen when hour(clock) >= 17 and hour(clock) < 23.
   }
+  // Whatever anybody in the room has heard of, she has too, and {keeper} has it of her (belief.kyr): how word of what is
+  // done on the green comes to the inn.
+  Initially Assert overhears(gwen). Initially Assert passesTo(gwen, keeper).
 
   // The room of an evening, Hywel playing; the song by the hour.
   Observe crwth_first at taproom when hour(clock) >= 18 and hour(clock) < 20 and not listened(party) "In the corner by the fire an old man has a crwth on his knee, six strings and a bow, and is playing something slow that the room half knows. Nobody is quite listening, and nobody is talking over it either.".

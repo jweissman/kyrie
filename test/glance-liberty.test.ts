@@ -30,8 +30,9 @@ describe('the Liberty of the Ice at a glance', () => {
     expect(street.acts.length).toBeGreaterThan(0);
     expect(street.acts.filter(a => !/#talk$/.test(a.choice)).length).toBeLessThanOrEqual(3);
     expect(street.acts.filter(a => a.why === 'own').length).toBeLessThanOrEqual(1);
-    const menu = new Set(g.menu());
-    expect([...street.acts.map(a => a.choice), ...street.ways].filter(id => !menu.has(id))).toEqual([]);
+    // The purse that was lifted is asked for at one press, out of its thief's talk (29 December: OR-13283, DR-510).
+    expect(street.acts.map(a => a.label)).toContain('Ask her for your purse back');
+    expect([...street.acts.map(a => a.choice), ...street.ways].filter(id => !g.draws(id))).toEqual([]);
     const words = g.words();
     expect(words.glance).toBeLessThan(words.full / 3);
     const reachable = g.reachable();

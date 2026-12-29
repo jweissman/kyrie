@@ -13,6 +13,21 @@ export class TalkWay {
   static talking(s: Said): boolean {
     return TalkWay.rows(s).some(o => /^(take_leave\(|focus:place$|focus:trade:)/.test(o.does ?? ''));
   }
+  // A row that leaves the talk: the turn to the place's own rows, or the leave of somebody who waits on an answer.
+  static leaves(o: Offered): boolean { return /^(take_leave\(|focus:place$)/.test(o.does ?? o.id); }
+  // A row by its words, as a player finds it: what it is called, or, of a way out that takes an aim up as it is gone by
+  // ("Set out to look for your father": To the bridge-foot; HeldWay), where it goes. What a talk's row is led for
+  // ("Falkor: what is at the grain") is found in the talk as well, by the same words ("Ask Falkor about what is…").
+  static called(words: RegExp): (o: { id: string; label: string; note?: string }) => boolean {
+    return o => words.test(o.label) || (o.id.startsWith('exit:') && words.test(o.note ?? ''))
+      || words.test(o.label.replace(/^Ask (.+?) about /, '$1: '));
+  }
+  // A way gone by on a walk that follows nothing and means the way and no more: the aim its row took up is let go.
+  static async gone(r: Runner, s: Said, way: Offered | undefined, before: unknown): Promise<Said> {
+    if (before || !way?.id.startsWith('exit:') || !r.session.campaign.following) { return s; }
+    await r.ask(JSON.stringify({ follow: null }));
+    return { ...r.said('look'), scene: s.scene };
+  }
   static async find(r: Runner, s: Said, match: (o: Offered) => boolean,
     { depth = 0, stay = false }: { depth?: number; stay?: boolean } = {}):
     Promise<{ said: Said; o?: Offered }> {

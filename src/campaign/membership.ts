@@ -1,5 +1,5 @@
 import type { CreatureStore } from '../creature-store';
-import { EntityIndex, ModuleWriter, type Module, type Operator, type World } from 'kyr-lang';
+import { EntityIndex, LineIndex, ModuleWriter, type Module, type Operator, type World } from 'kyr-lang';
 import type { CampaignActor } from './definition';
 
 export interface LiveCache { base: CampaignActor[]; key: string; actors: CampaignActor[] }
@@ -150,15 +150,17 @@ export class Membership {
     if (!actor || !full || !world.module.relations.some(r => r.name === 'companyFull') || !world.test(full)) {
       return actor ? this.unfit(at, actor) : [];
     }
-    const joining = new Set(at.module.actions.filter(a => a.resolve?.name === 'enlist').map(a => a.id));
+    const joining = this.joining(at.module);
     const legal = new Set(at.offered().map(a => a.id));
     return at.operators.applicable(world.apply([{ kind: 'retract', call: full }]), actor, joining)
       .filter(op => !legal.has(op.id));
   }
   // Not full, those that would join more than it has room for: grounded here, and left out of the offer (fits).
   private static unfit(at: Parameters<typeof Membership.crowded>[0], actor: string): Operator[] {
-    const joining = new Set(at.module.actions.filter(a => a.resolve?.name === 'enlist').map(a => a.id));
-    return at.operators.applicable(at.world, actor, joining).filter(op => !this.fits(op, at.readout));
+    return at.operators.applicable(at.world, actor, this.joining(at.module)).filter(op => !this.fits(op, at.readout));
+  }
+  private static joining({ actions }: Module): Set<string> {
+    return new Set(LineIndex.of(actions).resolving('enlist').map(a => a.id));
   }
   // What each who leaves had put by when they joined is theirs again.
   private static repay(current: Current, bodies: string[], creatures?: CreatureStore) {

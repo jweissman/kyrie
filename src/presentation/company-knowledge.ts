@@ -111,6 +111,20 @@ export class CompanyKnowledge {
     return (campaign.operator(action)?.success ?? []).some(c => c.kind === 'assert' && !Outcome.learnt.has(c.call.name)
       && c.call.args.includes(fact));
   }
+  // Of these facts, those that came as the answer to a question the company put to somebody, with who gave it and what
+  // was said, the last first: never what was told with an answer to something else, nor unasked, nor what is over
+  // (Undertakings).
+  static asked(campaign: CampaignView, actor: string, facts: ReadonlySet<string>)
+    : { fact: string; who: string; said: string }[] {
+    if (!facts.size) { return []; }
+    const { byId } = EntityIndex.of(campaign.module.entities), over = this.over(campaign.world);
+    return [...this.learned(campaign, actor)].flatMap(([fact, { action }]) => {
+      const op = facts.has(fact) && !over.has(fact) ? campaign.operator(action) : undefined;
+      const who = op?.speaker ?? op?.bindings?.informant;
+      return who && op?.success?.some(c => c.kind === 'assert' && c.call.name === 'knows' && c.call.args.includes(fact))
+        ? [{ fact, who, said: ObservationText.render(byId.get(fact)?.name ?? '', campaign.world) }] : [];
+    }).reverse();
+  }
   // What is over: every fact the world marks stale (data/rules/discovery.kyr: stale), the spent leads among them.
   static over(world: World): Set<string> {
     return new Set(this.rows(world, 'stale').map(r => r.args[0]!));

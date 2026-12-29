@@ -148,7 +148,7 @@ Module circus "Wapshott's Peregrine Circus" {
     says "THE BISHOP. The great tortoise is led in on a cabbage, and the Steward leans forward and reads the crowned wheel on his shell, and looks at the Colonel, and says nothing." {
     Assert masqueTold(methuselah). Increase revelsScore(wapshotts) by 1. }
   Rule inv_lion at revels_hall when masqueTold(wapshott) and lionHere(neb) and not masqueTold(neb)
-    says "A LION OF BARBARY, OF THE LINE OF NEBUCHADNEZZAR. And the old blind lion walks the length of the hall on no chain at all, very slowly, with Billie Ostrander's hand on his mane, and lies down at the foot of the Dowager's dais and puts his chin on his paws. 'A lion,' says the Dowager, quite softly. 'At last.'" {
+    says "A LION OF BARBARY, OF THE LINE OF NEBUCHADNEZZAR. And the old blind lion walks the length of the hall on no chain at all, slowly, with Billie Ostrander's hand on his mane, and lies down at the foot of the Dowager's dais and puts his chin on his paws. 'A lion,' says the Dowager, quite softly. 'At last.'" {
     Assert masqueTold(neb). Increase revelsScore(wapshotts) by 2. }
   Rule inv_glimmer_kept at revels_hall when masqueTold(wapshott) and exhibit(glimmer) and not masqueTold(glimmer)
     says "THE GLIMMER, A FOX OF THE FENS THAT BURNETH COLD. The lamps are lowered, and in the dark a small pale fox walks along the edge of the stage with her brush alight, and the green boards whiten where she steps." {
@@ -185,7 +185,7 @@ Module circus "Wapshott's Peregrine Circus" {
     says "Then Pip, alone, in her first entrée: three minutes. She falls off a barrel, and gets up, and looks at the barrel, and decides to forgive it, and goes to shake its hand, and it rolls away. The Dowager laughs. Pip, who has heard the Dowager laugh, stops dead, and turns pink to the hair, and has to be fetched off." {
     Assert masqueTold(pip). Increase revelsScore(wapshotts) by 1. }
   Rule m5_ladder_two at revels_hall when revelsOn(wapshotts) and masque(wapshotts) == 5 and partnered(party) and partnerRehearsed(party) and at(party, revels_hall) and not masqueTold(mumchance)
-    says "Then Mumchance comes out with his ladder, and you come out after him, and you play the ladder for two that he has waited forty years to play. He climbs; you help; he falls; and every time, your help is a foot to the left of where it was needed. On the last fall you do not catch him, exactly as rehearsed, and he lies there, and the hall waits; and in the gallery Mother Pell says, in his voice, very softly, 'Again.' The court does not wait for the Dowager. Nobody could have." {
+    says "Then Mumchance comes out with his ladder, and you come out after him, and you play the ladder for two that he has waited forty years to play. He climbs; you help; he falls; and every time, your help is a foot to the left of where it was needed. On the last fall you do not catch him, exactly as rehearsed, and he lies there, and the hall waits; and in the gallery Mother Pell says, in his voice, softly, 'Again.' The court does not wait for the Dowager. Nobody could have." {
     Assert masqueTold(mumchance). Increase revelsScore(wapshotts) by 4. }
   Rule m5_ladder_alone at revels_hall when revelsOn(wapshotts) and masque(wapshotts) == 5 and not (partnered(party) and partnerRehearsed(party) and at(party, revels_hall)) and not masqueTold(mumchance)
     says "Then Mumchance and his ladder that leans on nothing, before the Household of the Progress. It is the old act, done perfectly, by an old man on old knees; and it is very funny, and you can see, if you know where to look, the place in it where a second person ought to be." {
@@ -288,7 +288,7 @@ Module circus "Wapshott's Peregrine Circus" {
     Assert offstage(dowager). Assert offstage(steward). Retract away(fenwick). Retract jabezBusy(jabez). }
   Rule fenwick_home when revelsDone(wapshotts) and day(clock) > revelsDay(wapshotts) + 1 and not warrantFenwick(wapshotts) and travels(fenwick) and (not crateCome(wapshotts) or backFromSarn(wapshotts)) { Retract travels(fenwick). Assert offstage(fenwick). }
   Rule hench_leaves near hench when henchGoes(hench) and revelsDone(wapshotts) and day(clock) > revelsDay(wapshotts) and travels(hench)
-    says "Hench leaves with the Dowager's household in the morning, his trunk on the back of her carriage, in a new black coat. He shakes hands with everyone in the backyard, formally, and with Bucephalus, and goes. The wardrobe wagon is very quiet. On its steps, folded, is the Margravine's green spangle, on a note: FOR THE RAVEN." {
+    says "Hench leaves with the Dowager's household in the morning, his trunk on the back of her carriage, in a new black coat. He shakes hands with everyone in the backyard, formally, and with Bucephalus, and goes. The wardrobe wagon is quiet. On its steps, folded, is the Margravine's green spangle, on a note: FOR THE RAVEN." {
     Retract travels(hench). Assert offstage(hench). }
   Rule sallow_goes_after when revelsDone(wapshotts) and rivalSallow() and day(clock) > revelsDay(wapshotts) and sallowAtRevels(sallow) and not offstage(sallow) { Assert offstage(sallow). }
   Rule neb_goes_after when revelsDone(wapshotts) and rivalSallow() and day(clock) > revelsDay(wapshotts) and not exhibit(neb) and not offstage(neb) { Assert offstage(neb). }

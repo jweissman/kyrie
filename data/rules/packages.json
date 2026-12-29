@@ -10,12 +10,13 @@
     "station": {},
     "services": {
       "needs": "hungry, nextMeal, lastSlept, weary: a bed and a supper",
-      "care": "fallen, levelDrained: raising the dead and restoring",
+      "care": "fallen, levelDrained, sorelyHurt, companion: raising the dead and restoring, a healer asked after, and a night told by whose wounds it mends",
       "belongings": "forSale, soldBy, price: haggling over goods for sale",
       "station": "genteel: work for one's keep is beneath a house"
     },
     "houses": {
-      "belongings": "handed: what a room has ready is given"
+      "belongings": "handed: what a room has ready is given",
+      "services": "keepsRoom: a house put up is slept in as one's own"
     },
     "discovery": {},
     "care": {
@@ -29,7 +30,7 @@
     "dominion": {},
     "probing": {},
     "inhabitants": {
-      "conflict": "assails: a band falls on the company",
+      "conflict": "assails, felled: a band falls on the company, or has heard whom it put down",
       "dominion": "captured: whom a seizing creature has taken",
       "care": "levelOf: a band outmatched would rather bargain (OR-8103)"
     },
@@ -79,8 +80,8 @@
     "roles": {
       "bonds": "roleOf, standingWith, warmTo, esteemed, firstWord: what a keeper is at heart, whom they are warm to, and the trouble they tell",
       "care": "needsCare: hurts seen to",
-      "services": "onTheHouse, haggledDown: what a house gives whoever showed it what was wrong",
-      "belongings": "valuable, worth, dealerPays: a find looked over",
+      "services": "onTheHouse, haggledDown, haggledUp, smoothedOver, haggledItem, easedItem, goodsPrice, haggled, eased: what a house gives whoever showed it what was wrong, and the prices it names over a thing broken",
+      "belongings": "valuable, worth, dealerPays, objected, owns: a find looked over, and a keeper's own thing taken",
       "exploring": "anyHurt: whether anyone has a hurt to see to",
       "inhabitants": "outmatched, servesUnder: whether whoever saw a thing forced or a fight gives way, what falls on anybody, and whom the fallen answered to",
       "conflict": "witnessedAttack, robs, yields: a fight as those who saw it answer it"

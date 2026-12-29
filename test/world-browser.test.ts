@@ -7,6 +7,7 @@ import { SiteBuild } from '../src/cli/site-build';
 import { MonoBrowser } from './support/mono-browser';
 import { LensPages } from './support/lens-pages';
 import { Rail } from './support/rail';
+import { SetOut } from './support/set-out';
 
 // A generated world begun in the browser, as a player begins it: the creation page read for a while, then Begin.
 // Found measuring the browser: wren never began ("names a kind missing from the item catalog: abbey_chalice"),
@@ -27,13 +28,13 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a generated world in the browser', 
       { site, pointer: false, query: `?world=${seed}` });
     await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
     await page.waitForTimeout(3000);
-    await page.click('[data-action="start"]');
+    await SetOut.now(page);
     await page.waitForSelector('[data-mode="explore"]', { timeout: 60000 });
     // Kept as it is played, and taken up again where it was, its world kept with it: once what was kept has changed
     // with the move (a game is kept from its start, so that it is kept at all is not enough).
     await page.waitForFunction(() => !!localStorage.getItem('kyrie.mono.v1.summary'), null, { timeout: 30000 });
     const kept = await page.evaluate(() => localStorage.getItem('kyrie.mono.v1.summary'));
-    await driver.pick(c => /^To /.test(c.label), 'a way on');
+    await driver.pick(c => c.id.startsWith('exit:'), 'a way on');
     const [place, clock] = [(await driver.inspect()).place?.id, await page.textContent('[data-id="clock"] .at')];
     await page.waitForFunction(was => localStorage.getItem('kyrie.mono.v1.summary') !== was, kept, { timeout: 30000 });
     await page.reload();
@@ -55,7 +56,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a generated world in the browser', 
     const { page, errors, driver } = await MonoBrowser.page(browser, { width: 1440, height: 900 },
       { site, pointer: false, query: "?world=mere" });
     await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
-    await page.click('[data-action="start"]');
+    await SetOut.now(page);
     await page.waitForSelector('[data-mode="explore"]', { timeout: 60000 });
     // Play begins on the map; entered, the place.
     await driver.enter();
@@ -83,9 +84,11 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a generated world in the browser', 
     const { page, errors, driver } = await MonoBrowser.page(browser, { width: 390, height: 844 },
       { site, pointer: true, query: '?world=mere' });
     await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
-    await page.click('[data-action="start"]');
+    await SetOut.now(page);
     await page.waitForSelector('[data-mode="explore"]', { timeout: 60000 });
-    await driver.pick(c => /^To the market-place/.test(c.label), 'the market-place');
+    // Wherever this life begins: play opens on the map, and entered, on the place. It had named the market-place, which
+    // a life drawn into the country has no way to from where it stands.
+    await driver.enter();
     await Rail.open(page, 'go');
     const names: boolean[] = [];
     await LensPages.every(page, async () => {

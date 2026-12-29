@@ -75,7 +75,7 @@
     On discuss { Assert {t}_rooke_warned(party). }
   }
   Topic {t}_rooke_stand with {t}_rooke "Stand by it: the seal is a forgery" when {t}_rooke_warned(party) and not {t}_rooke_backed(party) and not {t}_rooke_challenged(party) and not {t}_rooke_end(party) once {
-    Says "'Boys,' says Maudlin Rooke, very softly. 'Show the gentleman how a road is kept.'".
+    Says "'Boys,' says Maudlin Rooke, softly. 'Show the gentleman how a road is kept.'".
     On discuss { Assert {t}_rooke_challenged(party). }
   }
   Topic {t}_rooke_back with {t}_rooke "Say you were mistaken, and go" when {t}_rooke_warned(party) and not {t}_rooke_backed(party) and not {t}_rooke_challenged(party) and not {t}_rooke_end(party) once {
@@ -89,7 +89,7 @@
   // At home the missing wing stands out. Away, suspect the mark after comparing the two rates
   // or hearing Rooke vouch for the seal. Any receipt still proves the forgery against the grant.
   Query {t}_dues_doubt(g: group) means knows(g, {t}_rec_a) or (knows(g, {t}_rec_b) and knows(g, {t}_rec_c)) or ({t}_rooke_asked(g) and (knows(g, {t}_rec_b) or knows(g, {t}_rec_c))).
-  Objective {t}_rooke_aim_seal when {t}_dues_doubt(party) and not knows(party, {t}_forged) and not {t}_rooke_end(party) toward {t}_manor_muniments "Hold the bailiff's receipt up against the seal on the Hall's old grant: a wheel, or a wheel with a wing.".
+  Objective {t}_rooke_aim_seal when {t}_dues_doubt(party) and not {t}_rooke_end(party) until knows(party, {t}_forged) toward {t}_manor_muniments "Hold the bailiff's receipt up against the seal on the Hall's old grant: a wheel, or a wheel with a wing.".
   Objective {t}_rooke_aim_act when knows(party, {t}_forged) and not {t}_rooke_end(party) toward {t}_reeve "The bailiff's seal is a forgery: tell {{t}_reeve}, or face her before the queue, or take her price.".
   Topic {t}_rooke_report with {t}_reeve "Tell {{t}_reeve} the bailiff's seal is a forgery" when knows(party, {t}_forged) and not {t}_rooke_reported(party) and not {t}_rooke_end(party) once {
     Says "{{t}_reeve} puts the receipt in his coat. 'I cannot raise the wardens on a seal, but the castellan's clerk can. It will take days, and once it is said to the right clerk it cannot be hidden.'".

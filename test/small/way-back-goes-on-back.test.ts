@@ -82,7 +82,9 @@ describe('the way back', () => {
       Passage ditch "the ditch" is path between eaves and bank taking 30 minutes.
       Company party "You" of 1 at green.`, { pages: true, horizon: ['probing'] });
     await House.to(t, 'eaves');
-    expect(t.glance.offer!.primary.map(o => o.command)).toContain('travel:t__green');
+    // The way out is the step itself, among the four once.
+    expect(t.glance.offer!.primary.filter(o => /t__green/.test(o.command ?? '')).map(o => o.command))
+      .toEqual(['go(t__up,t__green)']);
     expect(House.page(t).rows.map(r => r.label).filter(l => /the green$/.test(l))).toEqual(['Back to the green']);
   });
 });

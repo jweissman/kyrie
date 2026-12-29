@@ -15,6 +15,7 @@ import { PlaySession } from '../../../src/session/play-session';
 import type { Battle } from '../../../src/battle';
 import { CombatModel } from '../../../src/ui/combat-model';
 import { FightChange } from '../../../src/fight-change';
+import { Hurt } from '../../../src/presentation/hurt';
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. Conflict › Fights foretold (the economy review,
 // 27 November, OR-1391: difficulty is bimodal, many trivial fights and a sudden lethal one; each dangerous class wants
@@ -129,7 +130,10 @@ describe('Conflict › One fact, one reckoning', async () => {
     // the crossing reads "a hard fight … you could fall" by torchlight and by candlelight alike, so the candle changes
     // nothing to tell; where it changes the forecast, it says so (the clause itself: test/small/forecast-cause).
     // And from the dark, the light had is part of why (28 December: set down at the mouth, she carries no torch lit).
-    expect(after?.cause).toEqual(after?.danger === before?.danger ? undefined
+    // Nothing more to tell, that is: why it had changed already, the two mended since they last heard of it, is said by
+    // either light (29 December, the walk here led by who is asked after the sister: OR-13470).
+    expect(before?.danger).toBeDefined();
+    expect(after?.cause).toEqual(after?.danger === before?.danger ? before?.cause
       : expect.stringMatching(/^(you have a light and )?you go by candlelight$/));
     expect(contract.changed(c, ScreenModel.build(c))).toEqual([]);
   });
@@ -176,6 +180,6 @@ it('tells a level earned in a command\'s first fight where the command is told, 
   const told = c.history.at(-1)!.combat, ours = last!.state.combatants.filter(f => f.team === 'fighters');
   const whole = FightChange.of(told, ours);
   expect(told.filter(e => e.type === 'initiative').length).toBeGreaterThanOrEqual(2);
-  expect(CombatModel.ended(last!, told).cost).toEqual(ours.map(f => FightChange.cost(whole.get(f.id)!,
+  expect(CombatModel.ended(last!, told).cost).toEqual(ours.map(f => Hurt.cost(whole.get(f.id)!,
     f.id === last!.state.you ? { ...f, name: 'You' } : f)));
 }, 60000);

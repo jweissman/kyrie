@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'bun:test';
+import { TalkWay } from '../../support/talk-way';
 import { TwoExpeditions } from '../../support/two-expeditions';
 import { PlayTool } from '../../../src/cli/play-tool';
 import { HonestPlayer } from '../../support/honest-player';
@@ -41,7 +42,7 @@ describe('World › The town leads out', () => {
       // Its way in is in the town's own hex (OR-8125): a track off the old woods, hidden until Finnan told of it.
       for (let i = 0; i < 12 && w.at() !== 'region__way_lull' && !w.wiped(); i++) {
         const gold = w.rows().find(x => x.aspects.includes('undertaking'));
-        const leave = w.rows().find(x => /^Take your leave/.test(x.label));
+        const leave = w.rows().find(x => TalkWay.leaves(x));
         const next = gold ?? leave;
         if (!next) { throw new Error(`nothing leads on at ${w.at()}: ${w.rows().map(x => x.label).join(' | ')}`); }
         await w.say(next.id, next.label);
@@ -91,9 +92,11 @@ describe('World › The town leads out', () => {
       await w.to('green'); await w.to('wood_edge'); await w.to('wood_ride');
       // Said where it lies, and its way offered under it: the Lull's, and no other of the sixteen off the ride.
       expect(w.said()).toContain('A waymark lies fallen where a track goes off north. ' + mark('the Lull'));
-      // (Once each: a way is among the rows and among the ways on too.)
-      expect([...new Map(w.rows().filter(x => /^To the way to /.test(x.label)).map(x => [x.id, x.aspects]))])
-        .toEqual([['exit:region__way_lull', ['exploration']]]);
+      // (Once each: a way is among the rows and among the ways on too. One somebody on the green had told of as the
+      // company went is known by their word, and is no waymark's: OR-13285.)
+      const told = (id: string) => w.holds('knows', 'party', `hearsay__${/__way_(\w+)$/.exec(id)?.[1]}_told`);
+      const ways = w.rows().filter(x => /^To the way to /.test(x.label) && !told(x.id));
+      expect([...new Map(ways.map(x => [x.id, x.aspects]))]).toEqual([['exit:region__way_lull', ['exploration']]]);
       expect(found()).toEqual(['eelbell', 'lull']);
       expect(w.holds('region__gate_lull_lead_led', 'party')).toBe(false);
       await w.say('exit:region__way_lull', 'To the way to the Lull');
@@ -121,12 +124,13 @@ describe('World › The town leads out', () => {
   // The slice keeps its hex (the owner's playtest of 24 December, OR-9746: "I kept getting taken to the world map and
   // paths beyond the hex; finally I was actually granted the world map for some reason (a little obscure)"). A life on
   // talirawe, the owner's seed, of the lost origin, followed by the page's leads alone (HonestPlayer): into the old
-  // workings under the stones, back to the town, where the first province's lead is seen and asked of the chandler
-  // (the three-night candles). Her lead had handed over a map of the district unsaid: the world map was earned, and
+  // workings under the stones (since 28 December through the crypt under the church, DR-510), back to the town, where
+  // the first province's lead is seen and asked of the chandler (the three-night candles).
+  // Her lead had handed over a map of the district unsaid: the world map was earned, and
   // the page led the life out by the road, to the edge of another country and into a far dungeon hexes off (46 of 170
   // moves out of the hex, red before). Now no map is given, and every place it stands in is in the town's own hex.
   // About thirty-five seconds.
-  it('a life on talirawe led by the page through the town, the woods and the deep never leaves the hex', async () => {
+  it('a life on talirawe led by the page through the village, the crypt and the deep never leaves the hex', async () => {
     const { journey } = await PlayTool.start(PlayTool.parse(['--world', 'talirawe', '--origin', 'lost',
       '--as', 'human/warrior/Gytha']));
     const s = journey.session, c = s.campaign, h = new HonestPlayer(s);
@@ -141,8 +145,9 @@ describe('World › The town leads out', () => {
     // follows its own aim down the workings instead.
     expect(Earned.of(c.world, c.playerActor)).not.toContain('the_map');
     expect(out).toEqual([]);
-    // The core loop walked: the town, the woods and the deep.
-    expect([...been].some(p => /_s1_ud_/.test(p)) && [...been].some(p => /_s1_wood_/.test(p))).toBe(true);
+    // The core loop walked: the village, the crypt under its church, and the deep that opens off it (DR-510, 28
+    // December: until then by the old woods).
+    expect([...been].some(p => /_s1_ud_/.test(p)) && been.has('region__s1_crypt_vault')).toBe(true);
   }, 240_000);
   // And with a map of the land carried (OR-9840; the owner, 25 November: "Ways to another hex appear only on the map …
   // crossing hexes begins by opening the map, and an aim whose way leaves the hex leads, in gold, to the map"). The

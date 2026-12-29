@@ -11,19 +11,18 @@
 // effects, which lower to code, are not. A word is a token with a letter in it (CorpusCounts.words). A work's specs
 // (`specs/`) are its tests, read by no player, and not counted; nor is a module's title, written at the head of each
 // of its files. The world gate's `words` reads this count (scripts/quantity).
-// The whole may only fall (ratchets.json: corpus.read) until it is within the budget; headroom is made by pruning and
-// decomposing the stories that are not working into reusable situations and kits, never by deleting them (AGENTS.md).
+// Counted, and held to nothing since 29 December (DR-551: "You can suspend the global word count for now"): it was a
+// ratchet that only fell (corpus.read, last at 1,668,031). A sentence's length and sound are held where they were.
 // The first hour's words are no ceiling of their own (scripts/quality/bands.ts: reported).
 // Re-pinned once (22 December, OR-9584), as a measure of its own: corpus.words (1,055,181) counted the quoted strings
 // of data's Kyr alone, none of the 687 scene scripts and with the works' specs; the one count read 1,605,967, the
 // scripts' 580,479 words counted in and the specs' 22,491 out. The budget is unchanged.
-//   bun scripts/corpus-words.ts [--write] [--areas]
+//   bun scripts/corpus-words.ts [--areas]
 import { readFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { Glob } from 'bun';
 import { DeclaredLines, SceneModules } from 'kyr-lang';
 import { CorpusReader } from './corpus-reader';
-import { Ratchets } from './ratchet-ledger';
 
 export interface CorpusCount { words: number; areas: Record<string, number>; files: Record<string, number> }
 export class CorpusWords {
@@ -92,15 +91,14 @@ export class CorpusWords {
     return out;
   }
   static async main(args: string[]): Promise<number> {
-    const { words, areas } = await this.count(), kept = Ratchets.group('corpus').read;
+    const { words, areas } = await this.count();
     console.log(`corpus: ${words} words, the budget ${this.budget} (${words > this.budget ? `${words - this.budget} over`
-      : 'within'}); kept ${kept ?? '—'}`);
+      : 'within'}; suspended, DR-551)`);
     if (args.includes('--areas')) {
       for (const [a, n] of Object.entries(areas).sort((x, y) => y[1] - x[1]).slice(0, 30)) {
         console.log(`${String(n).padStart(8)}  ${a}`);
       }
     }
-    if (args.includes('--write')) { Ratchets.update({ 'corpus.read': { direction: 'min', value: words } }); }
     return 0;
   }
 }

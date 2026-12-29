@@ -45,7 +45,7 @@ Module whaleface "A Face for the Whale" {
     Requires state(netline, fast) and following(carys, actor) and following(mererid, actor) and hauling() == 0 and hour(clock) >= 18.
     Time 10 minutes.
     On success { Assert towing(actor). Assert state(netline, towed). }
-    Result "Carys lifts the line. It takes her weight, and then the whole mere's, and she says nothing, and does not breathe. Over the water, very slowly, the whale lifts its head. Then it follows. It comes after the lead boat down the mere at the pace of an oar, level, enormous, hung over the water on its own face, and behind it come all the boats, with their lamps, in a line.".
+    Result "Carys lifts the line. It takes her weight, and then the whole mere's, and she says nothing, and does not breathe. Over the water, slowly, the whale lifts its head. Then it follows. It comes after the lead boat down the mere at the pace of an oar, level, enormous, hung over the water on its own face, and behind it come all the boats, with their lamps, in a line.".
   }
   Observe at_dusk at still as sign when state(netline, fast) and hour(clock) < 18 "The afternoon breeze is still ruffling the open mere. A face would not hold on it: the netters cast at night, and so must you.".
   Action ease_line(actor: group) "Let Carys ease the line out of the reeds, as she would a cast" {
@@ -122,8 +122,8 @@ Module whaleface "A Face for the Whale" {
   }
   Observe mer_speaks at broad as sign when mererSpoke(party) "In the lead boat Mererid speaks without turning her head. 'Carys. I was fourteen. A second moon came up in the north, and I cast for it.' The oars do not stop. 'My mother walked it home. I held a lamp in the ninth boat. For seventy years I have told every netter on this mere never to cast under a passing sky. I told it like a rule, and it was a thing I did.' A long pause. 'It is not a rule. You are not the first.' Carys says nothing. Then she shifts the line to her other hand, and takes her great-grandmother's, and overhead the whale sings its phrase." teaches mererid_secret.
   Objective find_mererid when not knows(party, walk_known) and hauls() < 3 toward mererid by strand "The whale will be on the roofs of Ostrel by the next dawn. Carys's great-grandmother is the Master Netter, and she was in a boat the last time.".
-  Objective stop_the_haul when knows(party, walk_known) and hauling() == 1 and hauls() < 3 toward rhodri by strand "Rhodri Fowle begins to haul the whale down to the green at two.".
-  Objective prepare_walk when knows(party, walk_known) and hauling() == 0 and not towing(party) and not state(netline, cut) toward carys by still "Dusk is the earliest the mere is still. The walk wants Carys at the line, Mererid in the lead boat, lamps, and a plan for the wind.".
+  Objective stop_the_haul when knows(party, walk_known) and hauling() == 1 and hauls() < 3 until hauling() == 0 and hauls() < 3 toward rhodri by strand "Rhodri Fowle begins to haul the whale down to the green at two.".
+  Objective prepare_walk when knows(party, walk_known) and hauling() == 0 and not state(netline, cut) until towing(party) toward carys by still "Dusk is the earliest the mere is still. The walk wants Carys at the line, Mererid in the lead boat, lamps, and a plan for the wind.".
   Objective take_it_home when towing(party) and not state(whale, freed) toward flats by flats "Walk the whale to the Sheen: over Cullis Weir and down the Lenn, to be there at the ebb.".
   Milestone m_mererid "learned what a drift-whale steers by" worth 40 when knows(party, faces_known).
   Milestone m_walk "learned that it can be walked home" worth 60 when knows(party, walk_known).

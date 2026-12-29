@@ -20,7 +20,8 @@ import { Held } from './stage/held';
 import type { Lens } from '../../src/presentation/glance-types';
 import { TalkLines } from '../../src/frame/talk-lines';
 import { TalkQuestion } from '../../src/frame/talk-question';
-import { PlaceQuestion, type PlaceAsked } from '../../src/frame/place-question';
+import { PlaceQuestion } from '../../src/frame/place-question';
+import { WayOut } from '../../src/frame/way-out';
 import { ThingAsked } from '../../src/frame/thing-asked';
 import { Focusing } from '../../src/session/focus';
 import { Grave } from '../../src/presentation/grave';
@@ -48,6 +49,7 @@ import { EncyclopediaOverlay } from './encyclopedia-overlay';
 import { Shell } from './shell';
 import { Spectrum } from './spectrum/spectrum';
 import { Stage } from './stage/stage';
+import { FightPlay } from './stage/fight-play';
 import { Attending } from '../../src/presentation/attending';
 import { ArmedRow } from '../../src/frame/armed-row';
 import { QuestionMenu } from '../../src/frame/question-menu';
@@ -190,7 +192,7 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
   // engine's own idle (OR-121: the title is up before the country is asked for).
   booted: Promise<void> = Promise.resolve();
   override state: AppState = ReaderApp.initial(ReaderStore.read(), this.props.query);
-  private static initial(saved?: SavedGame, query?: URLSearchParams): AppState {
+  protected static initial(saved?: SavedGame, query?: URLSearchParams): AppState {
     // A world of its own named in the address opens on its own way in, never first on this game's title (OR-8618).
     const opening = !!query?.get('campaign');
     return { phase: opening ? 'loading' : 'title', options: ReaderOptions.read(query), campaign: '', seed: '', party: [],
@@ -214,9 +216,15 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
     KeyLabels.attach();
     ReaderOptions.apply(this.state.options);
     AuthorLink.probe(this);
-    this.booted = this.opening.boot();
+    this.booted = this.boot();
   }
   override componentWillUnmount() { window.removeEventListener('keydown', this.keys.press); }
+  // What a page opened from another, with no game of its own in it, does otherwise (TrialReader): how it begins, a row
+  // that is its own to take, and that there is somewhere it is left for, in place of the party's aside.
+  readonly apart: boolean = false;
+  protected boot(): Promise<void> { return this.opening.boot(); }
+  protected taken(row: Choice): boolean { return !row; }
+  leave(): void { this.aside(); }
   // A new place opens at the top; what came of something done at the same place is in view where it is told; the
   // choice the keys are on is brought into view with them.
   override componentDidUpdate(_props: unknown, prev: AppState) {
@@ -246,14 +254,14 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
     }
   }
   // What is drawn anew when a frame comes, and stands while its map's chart is laid on it (ChartHeld).
-  static shown(frame?: Frame): unknown { return frame?.combat ?? frame?.leaf; }
+  static shown(frame?: Frame): unknown { return FightPlay.page(frame?.combat) ?? frame?.combat ?? frame?.leaf; }
   // The page, and each leaf of it that scrolls, back at its top.
   static top() {
     window.scrollTo({ top: 0 });
     const leaves = '.leaves, .verso, .recto, .scene, .on-pane, .ways-all, .book, .lines, .told-col';
     for (const leaf of document.querySelectorAll<HTMLElement>(leaves)) { leaf.scrollTop = 0; }
   }
-  private listen(message: Message) {
+  protected listen(message: Message) {
     if (message.kind === 'saved') {
       // Kept in order: a world going into the vault is waited on before the states after it (see WorldVault).
       this.keeping = this.keeping.then(() => this.keep(message)).catch(() => undefined);
@@ -269,8 +277,7 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
       const combat = message.frame.combat, was = this.state.frame?.combat;
       if (FightRefresh.endedUnasked(this.state.frame, message.frame)) { PressGuard.cameUnasked(); }
       const fight = combat ? was && !was.outcome ? this.state.fight
-        : { seen: 0, hp: {}, first: true, bout: (this.state.fight?.bout ?? 0) + 1, began: Object.fromEntries(combat.allies.map(f => [f.id, f.hp])),
-          ...ReaderApp.aimed(message.frame) } : undefined;
+        : ReaderApp.begun(message.frame, this.state.fight) : undefined;
       const news = [...this.state.news ?? [], ...News.of(message.frame, this.state.news)];
       this.setState({ frame: message.frame, pending: undefined, cursor: 0, open: [], hovered: undefined, fight, news,
         charted: undefined, view: combat ? 'here' : this.state.view, outdoors: false }, () => {
@@ -281,6 +288,11 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
         void this.earn();
       }
     }
+  }
+  // A fight as it opens: nothing seen of it yet, and how the company stood.
+  protected static begun(frame: Frame, before?: FightMark): FightMark {
+    return { seen: 0, hp: {}, first: true, bout: (before?.bout ?? 0) + 1,
+      began: Object.fromEntries(frame.combat!.allies.map(f => [f.id, f.hp])), ...ReaderApp.aimed(frame) };
   }
   private static aimed(frame: Frame): { aim?: string } {
     const aim = Followed.of(frame.screen);
@@ -338,15 +350,14 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
   // again: a repeat meant, the act just done held to be done again (Frame.repeat, OR-2226).
   readonly choose = (pressed: Choice, again = false) => {
     const { frame, pending } = this.state;
-    if (pending || pressed.disabled || !frame) { return; }
+    if (pending || pressed.disabled || !frame || this.taken(pressed)) { return; }
     const book = MenuModel.book(pressed.command);
     // A fight's report goes on by its one row; a page opened over it is opened as from anywhere (OR-11070), and a
     // rehearsal's ways on are the engine's.
     if (frame.combat?.outcome && this.state.view === 'here' && !book && !RehearsalRows.move(pressed.command)) {
       this.onward(); return;
     }
-    // Someone talked to, or left, is the engine's, by the row's command (talk_to or focus:talk, take_leave or
-    // focus:place).
+    // Someone talked to, or left, is the engine's, by the row's command (talk_to or focus:talk, and focus:place).
     // A thing of several acts is the engine's focus, asked in place of the four in the one frame (OR-8669), never a
     // page of the page's own; one of one act is that act (OR-8049).
     const choice = ThingAsked.pressed(frame, pressed);
@@ -397,11 +408,6 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
     const focus = s.frame?.question?.focus;
     return focus?.kind === 'talk' ? { kind: 'person', id: focus.with } : { kind: 'place' };
   }
-  // What the engine asks in place of the four (Focus.asking), while the scene is what is shown.
-  private get asked(): PlaceAsked | undefined {
-    const q = this.state.frame?.question;
-    return q?.focus.kind === 'place' && q.focus.asking ? q.place : undefined;
-  }
   // Automation (kyrieMono.act): a command done by its id, as choosing it would, and timed as a choice is.
   readonly act = (command: string, said: string) => {
     if (this.state.pending || !this.state.frame) { return; }
@@ -427,14 +433,14 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
     this.setState({ frame: { ...frame, combat: undefined }, fight: undefined, cursor: 0, open: [], hovered: undefined },
       () => { LensHeld.settle(this); });
   }
-  private static mark(frame: Frame, prev?: FightMark): FightMark {
+  protected static mark(frame: Frame, prev?: FightMark): FightMark {
     const c = frame.combat!, began = prev?.began;
     const low = Object.fromEntries(c.allies.map(f => [f.id, Math.min(f.hp, prev?.low?.[f.id] ?? began?.[f.id] ?? f.hp)]));
     return { seen: (c.exchanges.at(-1)?.n ?? -1) + 1, first: false,
       hp: Object.fromEntries([...c.foes, ...c.allies].map(f => [f.id, f.hp])), ...began ? { began } : {}, low,
       ...prev?.aim ? { aim: prev.aim } : {}, ...prev?.bout ? { bout: prev.bout } : {} };
   }
-  private readonly failed = (error: unknown) => { this.setState({ pending: undefined, error: Failure.said(error) }); };
+  protected readonly failed = (error: unknown) => { this.setState({ pending: undefined, error: Failure.said(error) }); };
   // hand: chosen by the player's hand, which the engine refuses as the act just done, again back to back, unless again.
   private async perform(choice: Choice, said: string, hand?: { again: boolean }) {
     performance.mark('page:perform');
@@ -474,6 +480,7 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
           : going && fromScene ? false : ReaderApp.outdoors(frame, next));
       const told = outdoors ? await this.charts.had(next) : next;
       performance.mark('page:frame');
+      if (next.screen.place.id !== frame.screen.place.id) { PressGuard.left(choice.id, next.question?.place?.rows ?? []); }
       this.setState({ frame: told, pending: undefined, cursor: 0,
         open: keeps ? this.state.open : this.kept(next), hovered: keeps ? this.state.hovered : undefined,
         // Set out from the map, the journey is told where it arrives; anything else done from the map or the company
@@ -564,7 +571,7 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
       else { SheetRows.turn(app, back); }
     }
     else if (s.frame?.question?.focus.kind === 'talk' && s.frame.question.focus.trading && app.menu.talk) {
-      app.choose(app.menu.choices.find(c => c.id === TalkQuestion.back) ?? app.menu.talk.leave);
+      app.choose(s.frame.question.talk?.dismiss ?? TalkQuestion.away);
     }
     else if (s.open.length) { app.setState({ open: s.open.slice(0, -1), cursor: 0 }); }
     // The map raised over a town or a building: a hex chosen on it let go of, then the map put away (a cold player could
@@ -572,15 +579,16 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
     else if (s.outdoors && s.frame && !WorldStage.wild(s.frame.screen)) { app.outdoor(false); app.setState({ charted: undefined }); }
     else if (s.outdoors && s.charted?.id) { app.setState({ charted: undefined }); }
     else if (s.view !== 'here') { app.setState({ view: 'here', cursor: 0 }); }
-    else if (app.attention.kind === 'person' && app.menu.talk) { app.choose(app.menu.talk.leave); }
-    // From what is asked in place of the four (a thing's acts, a riddle's words), by its own way back.
-    else if (app.asked?.back) { app.choose(app.asked.back); }
+    else if (app.attention.kind === 'person' && app.menu.talk) { app.choose(TalkQuestion.away); }
+    // From a page of the place turned to, or what is asked in place of the four (a thing's acts, a riddle's words), by
+    // the engine's own way out of it.
+    else if (WayOut.back(s.frame?.question)) { app.choose(WayOut.back(s.frame?.question)!); }
     // The rail's talk lens, open over the place: put away as its mark puts it away (OR-7131: it was passed over, and
     // Escape with it open brought up the aside). Never in a fight, whose page draws no rail: the lens is kept through
     // one begun where it was open, and the press would have done nothing to be seen.
     else if (s.talking && !s.frame?.combat) { LensHeld.hold(app); app.setState({ talking: false }); }
     // Nothing nearer to go back to: the party's aside, the game's own rows at its foot (PartyAside, OR-4480).
-    else { app.aside(); }
+    else { app.leave(); }
   }
   // The party's aside unfolded, or put away, as its mark and Escape do (DR-382): play goes on beside it.
   readonly aside = () => { this.setState(AsideStands.toggled(this)); };
@@ -676,20 +684,20 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
       : Stage.prologue(this) ? 'prologue' : frame && Held.page(frame, s.view) === 'combat' ? 'combat' : s.view === 'here' && this.attention.kind !== 'place'
         ? 'talk' : { here: 'explore', hero: 'hero', company: 'party', pack: 'pack',
           journal: 'journal', map: 'map', story: 'story' }[s.view];
-    return { mode, observed: this.observed(), place: frame?.screen.place, path: frame?.screen.path,
+    return { mode, seed: s.seed, observed: this.observed(), place: frame?.screen.place, path: frame?.screen.path,
       attention: this.attention, talk: frame?.question?.talk?.lines ?? [],
       sections: menu.sections.map(sec => ({ id: sec.id, title: sec.title, choices: sec.choices.map(MenuModel.shape) })),
       choices: menu.choices.map(MenuModel.shape), selected: s.keyed ? menu.choices[s.cursor]?.id : undefined, trail: s.open,
       // The engine's question at the place: the rows it asks, the four first (PlaceQuestion), which the page draws.
       ...frame?.question?.place ? { asked: frame.question.place.rows.map(MenuModel.shape), lit: frame.question.place.lit } : {},
       // The thing, or the riddle, asked in place of the four (Focus.asking), where one is.
-      ...this.asked ? { asking: frame?.question?.focus.kind === 'place' && frame.question.focus.asking } : {},
+      ...frame?.question?.focus.kind === 'place' && frame.question.focus.asking ? { asking: frame.question.focus.asking } : {},
       // A place at a glance: how the company came, what it leads with and why, the ways it rows; where the rest is drawn;
       // and a choice chosen once that asks again before it is done.
       ...frame?.leaf.glance && menu.sheets && s.view === 'here' && this.attention.kind === 'place' && !frame.combat
         ? { glance: { arrival: frame.leaf.glance.arrival, sight: frame.leaf.glance.sight?.id,
           acts: frame.leaf.glance.acts.map(a => ({ choice: a.choice, why: a.why, marks: a.marks.map(m => m.kind),
-            ...a.continues ? { continues: true } : {} })),
+            ...a.continues ? { continues: true } : {}, ...a.takes ? { takes: true } : {} })),
           ways: frame.leaf.glance.ways, ...ReaderApp.frontier(frame.leaf.glance) }, sheets: menu.sheets } : {},
       ...armed ? { armed: armed.id } : {}, lensing: Explorer.lensing(this),
       // The aims as the journal draws them, which is followed and by what (GR-24: a page cold play wrote none down).

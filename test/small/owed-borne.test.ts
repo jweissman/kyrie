@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
+import { Owed } from '../../src/narrative/owed';
 import { PlayerView } from '../../src/presentation/player-view';
 import { Voice } from '../../src/narrative/voice';
 import { VoiceContext } from '../../src/narrative/voice-context';
@@ -28,6 +29,20 @@ const ditch = `
   }
   Goal false.`;
 describe('a payoff inside a talk is borne outside it', () => {
+  it('and never by one with something to sell, for the coin it takes', async () => {
+    const sold = (coin: string) => Tiny.start(ditch.replace('Goal false.', `
+      Topic meal with carter "Have a meal of the wagoner" when quantity(party, gold) >= 2 once {
+        Says "'There,' says the wagoner.". On discuss { ${coin} Increase quantity(actor, rations) by 1. } }
+      Topic shop with carter "Talk shop with the wagoner" when craft(actor, craft_mechanisms) once {
+        Says "'You know wheels,' says the wagoner.". On discuss { Increase quantity(actor, rations) by 1. } }
+      Initially Set quantity(party, gold) to 20. Goal false.`), { horizon: ['inhabitants', 'probing'], earned: true });
+    expect((await sold('')).screen.paying).toEqual(['t__meal']);
+    const bought = await sold('Decrease quantity(actor, gold) by 2.');
+    expect(bought.screen.paying ?? []).toEqual([]);
+    // Nor is what anyone of a trade is given owed for something done, as his thanks are for the wheel: thorn's first
+    // act on coming in had been to talk shop, before the way that its aim goes (29 December).
+    expect(['carter_thanks', 'shop', 'meal'].map(id => Owed.due(bought.campaign.module, `t__${id}`))).toEqual([true, false, false]);
+  });
   it('by the wagoner, once his wheel is out of the ditch', async () => {
     const t = await Tiny.start(ditch, { horizon: ['inhabitants', 'probing'], earned: true });
     const heave = PlayerView.choices(t.campaign).find(c => /heave/.test(c.choice.id))!;
@@ -38,8 +53,8 @@ describe('a payoff inside a talk is borne outside it', () => {
     for (const who of owed) {
       expect(glance.likenesses?.[who]?.aspects).toContain('payoff');
       expect(glance.lenses.people.promoted.find(a => a.subject === who)?.aspects).toContain('payoff');
-      // And it is for the act that pays: the page finds it inside.
-      expect(glance.acts.find(a => a.subject === who)?.inside?.map(i => i.command)).toContain('t__carter_thanks');
+      // And its row is the act that pays, done at one press (it had been his talk, the act inside: OR-12946).
+      expect(glance.acts.find(a => a.subject === who)?.command).toBe('t__carter_thanks');
       // And spoken to, they take it as that, not as a stranger with a question (cold play 3, CL-22: Leif grinning
       // "before you have said anything at all" after the solemn reckoning he had paid for).
       const context = VoiceContext.of(t.campaign, { kind: 'address', actor: who }, new Set());

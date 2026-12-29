@@ -43,8 +43,7 @@ export class DeepRooms {
     const r = c.room, key = `${at.key}:${r.id}`, { hoard, device } = at.dealt?.get(r.id) ?? {};
     return [...c.dwellers ? this.dwellers(c.dwellers, r.id) : [],
       ...c.dwellers && device ? this.placed(device, r.id, c.dwellers.level) : [],
-      ...c.trap ? RegionMarvels.snare({ id: c.room.id, way: c.trap.way.id, trap: c.trap.trap, under: !c.room.open })
-        : [],
+      ...c.trap ? this.snare(c, c.trap) : [],
       ...c.riddle ? this.casket(r.id, { difficulty: c.riddle, purpose: at.purpose, key }) : [],
       ...c.wonder ? this.wonder(c.wonder, r.id, at.fragment) : [],
       ...(c.treasure?.items ?? []).flatMap((kind, n) => this.section('find', { room: r.id, n: String(n),
@@ -55,6 +54,11 @@ export class DeepRooms {
         ? this.coins(r.id, c.treasure.coin, { key, ...hoard ? { pairs: [hoard] } : {} }) : [],
       ...c.special ? this.camp(r.id, { level: r.level, purpose: at.purpose, first: at.first === r.id }) : [],
       ...c.special ? this.left(r, key) : []];
+  }
+  // The trap on the way in: on one of the level's plain passages, which have one name among them, told by its ends.
+  private static snare({ room }: DeepContent, { way, trap }: NonNullable<DeepContent['trap']>): string[] {
+    return RegionMarvels.snare({ id: room.id, way: way.id, trap, under: !room.open,
+      ...way.kind === 'tunnel' ? { between: [way.a, way.b] } : {} });
   }
   // A thing by its own name: the makers' own by the name the site gives it, a catalog item by the catalog's.
   static called(id: string, purpose?: DeepPurpose): string {

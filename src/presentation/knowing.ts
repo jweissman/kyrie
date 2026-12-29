@@ -1,12 +1,13 @@
 import { PresenterNode } from './presenter-graph';
 import { HexBoundary } from '../hex-boundary';
 import type { ItemCatalog } from '../item-catalog';
+import { Burden } from '../rules/burden';
 import { ItemKnown } from './item-known';
 import { Beliefs } from '../narrative/beliefs';
 import { Valuable } from '../narrative/valuable';
 import { Demands, Processes } from '../process';
 import type { CampaignView } from '../campaign-view';
-import { DeclaredReads, type Predicate, type Call, type Operator, ModuleWriter, ObservationText, PutQuestions,
+import { DeclaredReads, Guards, type Predicate, type Call, type Operator, ModuleWriter, ObservationText, PutQuestions,
   WorldReceipts, type World } from 'kyr-lang';
 import { Outcome } from './outcome';
 import { Telling, type Moved, type Since } from './telling';
@@ -187,7 +188,7 @@ export class Knowing {
   // since, one they could not have put before what has changed since.
   static puts(campaign: CampaignView, who: string, since?: Since): boolean {
     const { playerActor: actor, module, world } = campaign, here = this.here(campaign);
-    const theirs = PutQuestions.by(module.rules ?? []).get(who);
+    const theirs = PutQuestions.by(module.rules).get(who);
     if (!theirs || !actor || !here) { return false; }
     const spoken = world.apply(PutQuestions.greeting(who, actor)), is: Record<string, string> = { '?c': actor, '?s': here };
     return theirs.map(r => ModuleWriter.conditionCalls(r.when, c => ({ ...c, args: c.args.map(a => is[a] ?? a) })))
@@ -210,8 +211,9 @@ export class Knowing {
     const w = campaign.world, actor = campaign.playerActor ?? 'party';
     return w.relates('warned') && w.test(ModuleWriter.call('warned', group, actor));
   }
-  // Who gives care where the company stands, able, and what (services.kyr's offers: a dressing, a bed): for
-  // CompanyBed.here.
+  // Who gives care where the company stands, able, and what (services.kyr's offers: a healer's dressing, a host's bed):
+  // the one answer to whether it can be healed or rest here, which the banner, the gold and the talk's rows agree with
+  // (CareClaims, OR-10190).
   static caring(campaign: CampaignView): { who: string; service: string; kind: 'healing' | 'lodging' }[] {
     const w = campaign.world, call = ModuleWriter.call, at = Knowing.here(campaign);
     if (!at || !w.relates('offers') || !w.relates('serviceOf')) { return []; }
@@ -230,6 +232,27 @@ export class Knowing {
       && w.number(call('quantity', who!, goods)) >= 1 && w.number(call('goodsPrice', who!, goods)) <= purse
       && !(w.relates('refusesService') && w.test(call('refusesService', who!, company))))
       .flatMap(r => w.one('at', r.args[0]!) ?? []));
+  }
+  // What brings a trader's prices down for the asking, of what can be said to them: an act whose rule has them ask less
+  // once it is done (haggledDown), and that is not a try (Haggle is one, and is a row of the trade). Read from the
+  // act's changes as they would be made in this world, never from its name. A reader had told Cedric of the bad hides
+  // after buying from him, and been thanked with prices he had no more use for (careful-reader-v3-16, P105; OR-13427).
+  static cheaper<C extends { command?: string | undefined; does?: string | undefined }>(campaign: CampaignView
+    | undefined, who: string, said: readonly C[]): C[] {
+    if (!campaign || this.so(campaign.world, this.less, who)) { return []; }
+    const able = new Set(campaign.schemaList.filter(a => !a.resolve && this.lowers(a)).map(a => a.id));
+    return said.filter(c => {
+      const act = c.command && able.has(c.does ?? '') ? campaign.operator(PlayerView.resolve(campaign, c.command)) : undefined;
+      return !!act && this.lowers(Guards.settled(campaign.world, act), who);
+    });
+  }
+  private static readonly less = 'haggledDown';
+  private static lowers(a: Operator, who?: string): boolean {
+    return a.success.some(c => c.kind === 'assert' && c.call.name === this.less && (!who || c.call.args[0] === who));
+  }
+  // Whether the company is one that eats (needs.kyr's eats).
+  static eats(campaign: CampaignView): boolean {
+    return this.so(campaign.world, 'eats', campaign.playerActor ?? 'party');
   }
   // What the company carries, its own, on nobody and in nobody's hand, that someone awake to deal would buy with the
   // coin they have, by the rules' own terms (belongings.kyr's sell and sell_valuable: Deals.schemas): for the price
@@ -253,6 +276,35 @@ export class Knowing {
         ? [{ item, kind, buyer, coin, named: price >= 1 }] : [];
     }));
   }
+  // Whether someone of the company carries more than they can (the rules' laden); whether nobody would without these.
+  static laden(campaign: CampaignView): boolean {
+    const w = campaign.world;
+    return w.module.queries.some(q => q.name === 'laden')
+      && w.test(ModuleWriter.call('laden', campaign.playerActor ?? 'party'));
+  }
+  static eased(campaign: CampaignView, without: ReadonlySet<string>): boolean {
+    const w = campaign.world, company = campaign.playerActor ?? 'party';
+    return w.relatedTo('memberOf', company).map(m => m.args[0]!).every(m => w.relatedTo('ownedItem', m)
+        .map(r => r.args[0]!).filter(i => without.has(i)).reduce((n, i) => n - this.much(w, 'mass', this.kindIn(w, i)!),
+          this.much(w, 'carried', m)) <= this.much(w, 'capacity', m));
+  }
+  // Whether an act would leave whoever takes something up by it carrying more than they can, in a company that goes at
+  // its own pace till then: what the rules tell once it is so (laden_felt), known before the press (ChoiceWording's
+  // follows). A pack or a mule taken up carries for itself, one of a kind counted (Burden.capacity).
+  static slows(campaign: CampaignView, { resolve }: Pick<Operator, 'resolve'>): boolean {
+    const w = campaign.world, by = resolve?.args[this.takers[resolve.name] ?? -1];
+    if (!by || !w.measures('capacity') || this.laden(campaign)) { return false; }
+    const items = resolve!.name === 'gather_pile' ? w.relatedTo('at', resolve!.args[2]!).map(r => r.args[0]!)
+      .filter(i => this.loose(campaign, i)) : [resolve!.args[0]!];
+    const kinds = items.flatMap(i => this.kindIn(w, i) ?? []), has = new Set(w.relatedTo('ownedItem', by)
+      .map(r => this.kindIn(w, r.args[0]!)));
+    const most = [...new Set(kinds)].filter(k => !has.has(k))
+      .reduce((n, k) => n + Burden.carries(campaign.catalog, k), this.much(w, 'capacity', by));
+    return kinds.reduce((n, k) => n + this.much(w, 'mass', k), this.much(w, 'carried', by)) > most;
+  }
+  // Where each act that hands somebody a thing names them (runtime-capabilities).
+  private static readonly takers: Record<string, number> = { acquire: 2, purchase: 2, transfer_item: 2,
+    gather_pile: 1 };
   // Whether somebody goes along to be taken home (Processes.homes).
   static escorts(campaign: CampaignView): boolean {
     return Processes.homes(campaign.world, campaign.playerActor ?? 'party').length > 0;
@@ -282,6 +334,13 @@ export class Knowing {
     const w = campaign.world;
     return w.relates('wearing') && !!w.one('wearing', item);
   }
+  // Whether things of a kind are worn, by whoever has them.
+  static wearable(campaign: CampaignView, form: string): boolean {
+    const w = campaign.world;
+    return w.relates('wearable') && w.related('wearable').some(r => r.args[0] === form);
+  }
+  // Whether a kind of thing is used up by whoever has a use for it: a draught, a candle, a day's food.
+  static consumed(campaign: CampaignView, kind: string): boolean { return this.so(campaign.world, 'consumable', kind); }
   // Whether a thing lying here is spoils to the company: a find (Valuable.find) or loose coin, and no one else's.
   static spoils(campaign: CampaignView, item: string): boolean {
     const w = campaign.world;
@@ -324,12 +383,21 @@ export class Knowing {
   static toldAt(campaign: CampaignView, who: string): string | undefined {
     return this.tellings.of(campaign.world, campaign.playerActor ?? 'party').get(who);
   }
+  // Every fact that says where somebody is to be found, known or not yet.
+  static tells(campaign: CampaignView): { fact: string; who: string; place: string }[] {
+    return DeclaredReads.optional(campaign.world, 'tellsWhere')
+      .map(({ args: [fact, who, place] }) => ({ fact: fact!, who: who!, place: place! }));
+  }
   private static readonly tellings = new PresenterNode<string, Map<string, string>>('told where',
     { read: Knowing.tellsWhere });
+  // Or by somebody it asked (services.kyr's toldWhere: "Ask Hob Ware after a healer"; DR-528): where it was told, never
+  // where they stand now (OR-880).
   private static tellsWhere(this: void, w: World, actor: string): Map<string, string> {
-    return new Map(DeclaredReads.optional(w, 'tellsWhere').filter(({ args: [fact] }) =>
+    const asked = DeclaredReads.optional(w, 'toldWhere').filter(r => r.args[0] === actor)
+      .map(r => [r.args[1]!, r.args[2]!] as const);
+    return new Map([...asked, ...DeclaredReads.optional(w, 'tellsWhere').filter(({ args: [fact] }) =>
       w.test(ModuleWriter.call('knows', actor, fact!)) && !w.test(ModuleWriter.call('stale', fact!)))
-      .map(r => [r.args[1]!, r.args[2]!]));
+      .map(r => [r.args[1]!, r.args[2]!] as const)]);
   }
   static postedLeads(campaign: CampaignView): readonly string[] {
     return this.posts.of(campaign.world, campaign.playerActor ?? 'party');

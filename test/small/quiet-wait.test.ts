@@ -18,10 +18,13 @@ const yard = `
   Event cart near drover when watch(clock) >= 56 "The wool cart comes in at the gate.".
   Observe y at yard when true "A shearing yard.".
   Goal false.`;
-const waited = async (step: string) => {
+const wait = async (step: string) => {
   const t = await start(yard), told = await t.journey.play(step);
   return { t, told, digests: t.session.transcript.steps.map(s => s.digest) };
 };
+// Each wait played once, and read by whichever spec asks after it.
+const waits: Record<string, ReturnType<typeof wait>> = {};
+const waited = (step: string) => waits[step] ??= wait(step);
 
 describe('a wait told only as it ends', () => {
   it('leaves the world as the wait told hour by hour does, every hour, and tells the same', async () => {

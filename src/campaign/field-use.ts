@@ -10,18 +10,22 @@ import type { CampaignActor } from './definition';
 import { ModuleWriter, type World, type ArenaAbility } from 'kyr-lang';
 import { Content } from '../content';
 import { EffectShadows } from '../ports/effects';
+import { WeaponMagic } from '../rules/weapon-magic';
 import { Spellcasting } from '../rules/spellcasting';
 import { CombatProjection } from '../combat-projection';
 import { Effects } from '../effects';
 import { Fighting } from '../rules/fighting';
 import { AbilityUse } from '../ability-use';
+import { AbilityIndex } from '../rules/ability-index';
 import { Expressions } from '../rules/expressions';
 import { OutsideFight } from '../rules/outside-fight';
 import { RandomStreams } from '../rules/random-streams';
 import { QuietWatches } from './quiet-watches';
 import { Exposure } from './exposure';
 import type { CreatureStore } from '../creature-store';
+import { EachCreature } from '../each-creature';
 import { DeclaredChoices } from './declared-choices';
+import type { Battle } from '../battle';
 import type { CombatEvent, Fighter } from '../model';
 import type { Attribute, Creature } from '../creature';
 import type { CompanyWords } from '../rules/trait-perks';
@@ -34,14 +38,23 @@ export class FieldUse {
   // outings and no perk was chosen in a first hour (the open-ended playthrough of 8 December). Before that it had been
   // the whole of Orsino's reward shared, and a lone character reached the fifth level in one ruin (PT-02, PT-03).
   static award(store: CreatureStore, party: string[], world: World,
-    result: { opponent: string; members: string[]; events: CombatEvent[] }) {
+    result: { opponent: string; members: string[]; events: CombatEvent[]; part?: number }) {
     const authored = world.module.measures.some(m => m.name === 'encounterXp')
       ? world.number(ModuleWriter.call('encounterXp', result.opponent)) : 0;
     const fought = this.fought(store, party, result.events);
     const level = fought.reduce((sum, id) => sum + store.get(id).base.level, 0) / Math.max(1, fought.length);
     const won = result.members.reduce(
       (sum, id) => sum + Advancement.encounter(Advancement.challenge(store.catalog, store.get(id)), level), 0);
-    this.grant(store, fought, Math.max(authored, Math.floor(won / Math.max(1, fought.length))), result.events);
+    const each = Math.floor(won * (result.part ?? 1) / Math.max(1, fought.length));
+    this.grant(store, fought, Math.max(authored, each), result.events);
+  }
+  // The company's own doubles beaten in a glass: half of what beating their like is worth, since nobody can fall by it.
+  // It had been worth nothing, and "was anything won by it?" was asked of the best scene of the game (returner-v3-3,
+  // P176; OR-12265).
+  static doubled(store: CreatureStore, party: string[], world: World,
+    { battle: { doubles, upright }, events }: { battle: Battle; events: CombatEvent[] }) {
+    const members = [...doubles ?? []].flatMap(([double, whose]) => upright.has(double) ? [whose] : []);
+    this.award(store, party, world, { opponent: '', members, events, part: 0.5 });
   }
   // Whoever took part in it and lives, down at its end or not (the SRD's; OR-13018): the one who stood in front and
   // fell had learnt nothing of it, and those behind them everything. The dead learn nothing, nor does whoever was down
@@ -75,7 +88,8 @@ export class FieldUse {
       if (c.state.hp > 0 && !dead) { return []; }
       const revive = Content.abilities.find(a => a.id === RuleConstants.combat.ids.raising)?.effects.find(e => e.kind === 'revive');
       const percent = revive && 'percent' in revive ? Math.min(revive.percent ?? 50, 100) : 50;
-      c.state.hp = Math.max(c.state.hp, 1, Math.floor(percent / 100 * c.base.maxHp)); c.state.conditions = [];
+      c.state.hp = Math.max(c.state.hp, 1, Math.floor(percent / 100 * c.base.maxHp));
+      c.state.conditions = c.state.conditions.filter(s => WeaponMagic.carried(s, c));
       lease.commit([c]);
       return [{ type: 'revive', turn: 0, actor: id, target: id, detail: 'returned to life', amount: c.state.hp }];
     } finally { lease.release(); }
@@ -150,11 +164,12 @@ export class FieldUse {
   // and to wait out a night, and in the day, or in a lit room.
   static advance(store: CreatureStore, elapsed: number, events: CombatEvent[],
     scene?: { world: World; actors: CampaignActor[]; player?: string; asleep?: boolean; seed?: string }) {
+    if (store.loose.size) { store.loose.advance(); }
     const timed = this.timed(store);
     if (!timed.length) { return false; }
     const place = scene?.player ? scene.world.one('at', scene.player) : undefined;
     const company = scene?.actors.find(a => a.id === scene.player)?.members ?? [];
-    const dark = !!place && !scene?.asleep && scene!.world.test(ModuleWriter.call('unlit', place));
+    const dark = !!scene && this.wanted(scene.world, scene.player, scene.asleep);
     const held = { company, dark };
     // A watch in which nothing would tick (every condition on the clock a flame held unlit, none run out) leaves every
     // record as it was: none is leased, run down and written back, and nothing is projected again for it (OR-721: the
@@ -171,9 +186,11 @@ export class FieldUse {
         const start = events.length;
         // With a fight's dice and what lapses (a countdown's blast) as in a fight, outside one: a tick of dice had
         // thrown, and a death save had been skipped (the architecture review's A23).
-        // Keep exact rounds between fights until a watch actually passes. A watch spends a hundred rounds.
+        // Keep exact rounds between fights until a watch actually passes. A watch spends a hundred rounds. What had
+        // waited for its holder's turn in a fight waits for no watch: a sword's magic lasted a watch over (OR-13495).
         for (const s of target.statuses) {
-          if (!s.clock && this.ticks(s)) { s.clock = 'world-time'; s.remaining = Math.ceil(s.remaining / 100); }
+          if (s.clock || !this.ticks(s)) { continue; }
+          s.clock = 'world-time'; s.remaining = Math.ceil(s.remaining / 100); delete s.waits;
         }
         Effects.advance(target, 'world-time', { fighters, turn: elapsed, events, field: true,
           expressions: new Expressions(RandomStreams.key(scene?.seed ?? 'field', 'field', elapsed, target.id)),
@@ -188,18 +205,32 @@ export class FieldUse {
     } finally { lease.release(); }
     return true;
   }
-  // Those under a condition on the world's clock, read once for each revision of the store (every watch had gone
-  // through every creature of the country for them).
-  private static readonly clocked = new WeakMap<CreatureStore, { version: number; creatures: readonly Creature[] }>();
+  // Whether a flame of the company's is wanted where it stands: the place is unlit, and nobody is asleep there.
+  static wanted(world: World, player: string | undefined, asleep = false): boolean {
+    const place = player ? world.one('at', player) : undefined;
+    return !!place && !asleep && world.test(ModuleWriter.call('unlit', place));
+  }
+  // Whether a condition will have run out so many watches on, as advance runs it down: what a page is read ahead by
+  // (StandingAhead). burning: whether a flame of the company's is wanted meanwhile (held).
+  static spent(s: Creature['state']['conditions'][number], watches: number, burning: boolean): boolean {
+    return this.ticks(s) && (burning || !this.burns(s.id))
+      && (s.clock ? s.remaining + Number(!!s.waits) : Math.ceil(s.remaining / 100)) <= watches;
+  }
+  // Those under a condition on the world's clock, each asked again only once it has been written (OR-12938: whose
+  // condition runs on had been asked of everyone after any change to anyone).
+  static readonly clocked = new EachCreature(c => c.state.conditions.some(s => FieldUse.ticks(s)) ? c.id : undefined);
   private static ticks(s: Creature['state']['conditions'][number]): boolean {
     return s.clock === 'world-time' || (!s.clock && !!s.dispelGroup && Effects.lasting(s));
   }
+  // Read once for each revision of the store, as it was: a watch asks it many times over (the same list, the same
+  // creatures).
+  private static running?: { of: readonly unknown[]; creatures: readonly Creature[] };
   private static timed(store: CreatureStore): readonly Creature[] {
-    const was = this.clocked.get(store);
-    if (was?.version === store.version) { return was.creatures; }
-    const creatures = store.live.filter(c => c.state.conditions.some(s => this.ticks(s)));
-    this.clocked.set(store, { version: store.version, creatures });
-    return creatures;
+    const of = this.clocked.of(store);
+    if (this.running?.of !== of) {
+      this.running = { of, creatures: of.flatMap(id => id === undefined ? [] : [store.peek(id)]) };
+    }
+    return this.running.creatures;
   }
   // A flame of the company's own, put out where it is not wanted (not in the dark), or fallen with whoever bore it
   // (Conditions.unheld): it does not burn down. A dead light had: "It is pitch dark", its bearer down with half an hour
@@ -306,7 +337,7 @@ export class FieldUse {
   static rite(id: string): string | undefined { return Abilities.of(id)?.spell?.rite; }
   static petition(id: string): boolean { return !!Abilities.of(id)?.spell?.petition; }
   static looses(id: string): boolean {
-    const ability = Content.abilities.find(a => a.id === id);
+    const ability = AbilityIndex.find(Content.abilities, id);
     return !!ability?.spell && ability.effects.some(e => (e.kind === 'damage' && !!EffectShadows.element(e.damageType))
       || Exposure.tried(e) !== undefined);
   }
@@ -334,7 +365,7 @@ export class FieldUse {
   // A spell that carries its caster's company and does nothing else (Plane Shift: "Travel to plane"): the company's
   // to cast outside a fight, to the place its act names (GT-02).
   static carries(id: string): boolean {
-    const ability = Content.abilities.find(a => a.id === id);
+    const ability = AbilityIndex.find(Content.abilities, id);
     return !!ability?.spell && !!ability.effects.length && ability.effects.every(e => e.kind === 'travel');
   }
   // Cast for the slot it costs in a fight; its travel event says where the company went (see Campaign.carry).
@@ -370,7 +401,7 @@ export class FieldUse {
   }
   static perform(store: CreatureStore, ids: string[], options: {
     ability: string; caster: string; target: string; seed: string; service?: 'recover' | 'reward';
-    recovery?: Recovery; rite?: true;
+    recovery?: Recovery; rite?: true; late?: boolean;
   }): CombatEvent[] {
     const paid = Content.abilities.find(a => a.id === options.ability);
     const id = options.rite && this.rite(options.ability), rite = id && Content.abilities.find(a => a.id === id);
@@ -391,7 +422,8 @@ export class FieldUse {
         spellCastId: `${options.seed}:${options.caster}:${ability.id}`,
         ...(actor.abilitySources?.[ability.id] ? { source: actor.abilitySources[ability.id] } : {}),
         content: new Content(`${options.seed}:content`), abilities: Content.abilities.map(a => a.id),
-        retreat: false, location: null, ...options.recovery ? { recovery: options.recovery } : {} };
+        retreat: false, location: null, late: !!options.late,
+        ...options.recovery ? { recovery: options.recovery } : {} };
       AbilityUse.perform(ability, options.target, new Expressions(options.seed), context);
       const committed = lease.creatures.map(c => CombatProjection.creature(fighters.find(f => f.id === c.id)!, c));
       // Mended in the field by a healing cantrip, they are tended until the company rests (see Tended).

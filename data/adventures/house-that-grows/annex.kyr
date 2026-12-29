@@ -72,7 +72,7 @@ Module hhg "The House That Grows" {
     Result "Through the glass you see a widow look up from her knitting at the knock. The stools scrape round.".
   }
   Topic pammu_hour with pammu "Ask Old Pammu about the low hour" when true once {
-    Says "'The thief,' says Old Pammu. 'An hour before light. There's not a watcher born it doesn't take, if they sit. You stand, you walk, you keep a friend by you.' He rings the bell very softly against his knee. 'We had four. Now Kezu's not here, we've three and me.'".
+    Says "'The thief,' says Old Pammu. 'An hour before light. There's not a watcher born it doesn't take, if they sit. You stand, you walk, you keep a friend by you.' He rings the bell softly against his knee. 'We had four. Now Kezu's not here, we've three and me.'".
   }
   // ---- If the council sells ----
   // The Company's guards take the stools. They are paid to watch and they do, after their fashion: they were not
@@ -254,7 +254,7 @@ Module hhg "The House That Grows" {
   // The nearest drawer to the barley is the bedroom's: a chest of drawers a child would need a ladder to open.
   Thing drawer "the bottom drawer of the great chest" at bedroom {
     State shut "Against the far wall stands a chest of drawers as tall as a barn door. Its bottom drawer is shut.".
-    State full "Against the far wall stands a chest of drawers as tall as a barn door. Its bottom drawer is shut, and from inside it comes, very faintly, the sound of a hand-bell.".
+    State full "Against the far wall stands a chest of drawers as tall as a barn door. Its bottom drawer is shut, and from inside it comes, faintly, the sound of a hand-bell.".
   }
   Initially Assert state(drawer, shut).
   Observe pammu_gone at barley as event when folded(pammu) and at(watchers, barley) "One of the stools is empty, and the widows will not look at it. 'Pammu,' says one. 'In the low hour. We were all three nodding.'" teaches pammu_taken.

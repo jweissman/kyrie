@@ -40,7 +40,7 @@ Module hollins "Behind the Wainscot" {
       and not regimentMarched(regiment) and not pyeStabbed(pye) and not orderedEasy(party).
     Time 3.
     On success { Assert orderedEasy(party). Assert standDown(regiment). Assert tolerates(regiment, party). Assert peaceable(regiment). }
-    Result "{m} comes to attention at the edge of the courtyard, feet together, and says it plainly, in the voice of someone who has said it to better men: 'Regiment. The war is over. The Colonel is home. Stand easy.' Every head in the Fort turns. The Captain's sword comes down, very slowly, a degree at a time, until the point rests on the boards. 'THE COLONEL,' he says. A long whirr. 'IS HOME.' Then, to the ranks, in a smaller voice: 'REGIMENT. STAND EASY.' One by one they sit down on the courtyard floor with their muskets across their knees, and the drummer, uncertain, puts his sticks away in his belt as if he were putting away a toy.".
+    Result "{m} comes to attention at the edge of the courtyard, feet together, and says it plainly, in the voice of someone who has said it to better men: 'Regiment. The war is over. The Colonel is home. Stand easy.' Every head in the Fort turns. The Captain's sword comes down, slowly, a degree at a time, until the point rests on the boards. 'THE COLONEL,' he says. A long whirr. 'IS HOME.' Then, to the ranks, in a smaller voice: 'REGIMENT. STAND EASY.' One by one they sit down on the courtyard floor with their muskets across their knees, and the drummer, uncertain, puts his sticks away in his belt as if he were putting away a toy.".
   }
   // ── The Lady, told of the notches: the first page, and a chart lent ─────────────────────────────────────────────────
   Relation notchesTold(group).

@@ -22,9 +22,9 @@ button { cursor: pointer; }
 a { color: inherit; }
 p { margin: 0 0 .7em; text-wrap: pretty; hyphens: auto; }
 ::selection { background: var(--accent-glow); color: var(--ivory); }
-kbd { font: 500 10.5px/1 var(--do); color: var(--dim); border: 1px solid var(--edge-strong); border-radius: 2px; padding: 2px 5px;
+kbd { font: 500 10.5px/1 var(--do); color: var(--dim); border: 1px solid var(--edge-strong); border-radius: var(--radius); padding: 2px 5px;
   margin-left: 8px; vertical-align: 1px; }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+:focus-visible { outline: var(--focus); outline-offset: var(--focus-gap); }
 .label { font: 500 11px/1.2 var(--do); letter-spacing: .2em; text-transform: uppercase; color: var(--dim); margin: 0 0 10px; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 * { scrollbar-width: thin; scrollbar-color: var(--edge-strong) transparent; }
@@ -37,17 +37,15 @@ kbd { font: 500 10.5px/1 var(--do); color: var(--dim); border: 1px solid var(--e
 .act { all: unset; box-sizing: border-box; position: relative; cursor: pointer; display: inline-flex; align-items: center;
   flex-wrap: wrap; gap: 2px 10px; min-height: 44px; padding: 9px 16px 9px 34px; font: 500 15.5px/1.3 var(--do);
   color: var(--ivory); background: linear-gradient(90deg, var(--touch-glow), transparent 75%) no-repeat 0 0 / 0% 100%,
-  var(--raised); border: 1px solid var(--edge); border-radius: 2px; -webkit-tap-highlight-color: transparent;
+  var(--raised); border: 1px solid var(--edge); border-radius: var(--radius); -webkit-tap-highlight-color: transparent;
   user-select: none; transition: background-size var(--settle) var(--ease), border-color var(--quick), color var(--quick); }
 .act::before { content: ''; position: absolute; left: 14px; top: 50%; width: 7px; height: 7px; margin-top: -4px;
-  border: 1.5px solid var(--dim); transform: rotate(45deg); transition: background var(--quick), border-color var(--quick),
-  transform var(--settle) var(--ease); }
+  border: 1.5px solid var(--dim); transform: rotate(45deg); transition: background var(--quick), border-color var(--quick); }
 /* A glyph (a rail mark, a likeness, a way tile, the fight's reticle) keeps its own face: the row's diamond is a row's
    alone, and had stood as a small square behind the rail's glyphs (the owner's playtest, 13 December, OR-8421). */
 .act.act-glyph::before { content: none; }
 .act:hover, .act.sel, .act:focus-visible { background-size: 100% 100%, auto; border-color: var(--touch); outline: none; }
-.act:hover::before, .act.sel::before, .act:focus-visible::before { background: var(--ivory); border-color: var(--ivory);
-  transform: rotate(135deg); }
+.act:hover::before, .act.sel::before, .act:focus-visible::before { background: var(--ivory); border-color: var(--ivory); }
 .act.sel, .act:focus-visible { box-shadow: inset 2px 0 0 var(--ivory); }
 .act:active { background: var(--accent-glow); transform: translateY(1px); transition-duration: 40ms; }
 /* A row pressed and its answer awaited: held as chosen, steadily, as a selected row is drawn (OR-145's committed
@@ -66,6 +64,8 @@ kbd { font: 500 10.5px/1 var(--do); color: var(--dim); border: 1px solid var(--e
   border-color: var(--ember); }
 .act.risk::after { content: 'a risk'; font: 600 10.5px/1 var(--do); letter-spacing: .14em; text-transform: uppercase;
   color: var(--ivory); }
+/* A fight whose row says how it would go says no more than that: "easily won" had "a risk" after it (OR-12471). */
+.act.risk.foretold::after { content: none; }
 .act.grave::after { content: 'cannot be undone'; font: 600 10.5px/1 var(--do); letter-spacing: .14em; text-transform: uppercase;
   color: var(--ivory); }
 .act.opens::after { content: '›'; color: var(--dim); font-size: 18px; line-height: 1; }
@@ -82,7 +82,7 @@ kbd { font: 500 10.5px/1 var(--do); color: var(--dim); border: 1px solid var(--e
 .book-page { max-width: 42rem; margin: 0 auto; padding: 32px 24px 96px; }
 .book-page:has(.character) { max-width: 80rem; padding: 26px clamp(20px, 3.4vw, 48px) 72px; }
 .sheet h2 { font: 400 36px/1.1 var(--told); margin: 0 0 22px; }
-.sheet h3 { font: 500 11.5px/1.2 var(--do); letter-spacing: .14em; text-transform: uppercase; color: var(--grey); margin: 30px 0 10px; }
+.sheet h3 { font: var(--type-kicker); letter-spacing: .14em; text-transform: uppercase; color: var(--grey); margin: 30px 0 10px; }
 .sheet ul { padding-left: 1.1em; margin: 0 0 1em; }
 .sheet li { margin: 0 0 .45em; }
 .sheet .how { color: var(--grey); font: 400 14px/1.45 var(--do); }
@@ -102,7 +102,7 @@ kbd { font: 500 10.5px/1 var(--do); color: var(--dim); border: 1px solid var(--e
 .journal .aims .aim-pick { all: unset; flex: 1 1 auto; min-width: 0; cursor: pointer; }
 .journal .aims .aim-card.aim-card[data-considered] { background: color-mix(in oklab, var(--ivory) var(--tint-hover), transparent);
   border-color: color-mix(in oklab, var(--ivory) 30%, transparent); }
-.journal .aims .aim-card:has(.aim-pick:focus-visible) { outline: 1px solid color-mix(in oklab, var(--ivory) 50%, transparent); }
+.journal .aims .aim-card:has(.aim-pick:focus-visible) { outline: var(--focus); }
 /* The rest of what the company could take up, under the aim it follows, smaller and in sight (Mission 20). */
 .book-page:has(.journal) { max-width: 62rem; }
 .journal .aims-more h3 { margin-top: 22px; }
@@ -146,7 +146,6 @@ kbd { font: 500 10.5px/1 var(--do); color: var(--dim); border: 1px solid var(--e
    window is the window once zoomed (the owner, 29 November: at "Larger" the frame had stood 15% past the window on
    every page, the fight's company and rows, the title's and the Spectrum's alike, cut off at its right and foot;
    zoom scales 100vw with everything else). */
-:root { --z: 1; --vw: calc(100vw / var(--z)); --vh: calc(100dvh / var(--z)); }
 :root[data-size="smaller"] { --z: .9; }
 :root[data-size="larger"] { --z: 1.15; }
 :root[data-size] #mono { zoom: var(--z); }
@@ -178,8 +177,8 @@ kbd { font: 500 10.5px/1 var(--do); color: var(--dim); border: 1px solid var(--e
 .help dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; }
 /* The marks, under the keys: each the row's own short line in its tone. */
 .help dl.marks { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--edge); }
-.help .mark-swatch { display: inline-block; width: 3px; height: 16px; border-radius: 2px; vertical-align: middle; }
-.help .mark-swatch.neutral { background: rgba(236, 230, 217, .32); }
+.help .mark-swatch { display: inline-block; width: 3px; height: 16px; border-radius: var(--radius); vertical-align: middle; }
+.help .mark-swatch.neutral { background: var(--ivory-35); }
 .help .mark-icon { width: 16px; height: 16px; vertical-align: middle; color: var(--ivory); fill: currentColor; }
 .help div { display: contents; }
 .help dt kbd { font: 500 13px var(--do); color: var(--ink); margin: 0; }
@@ -277,9 +276,9 @@ kbd { font: 500 10.5px/1 var(--do); color: var(--dim); border: 1px solid var(--e
 .character .gauge .label { margin: 0; }
 .character .gauge b { font: 500 20px/1 var(--told); font-variant-numeric: tabular-nums; }
 .character .gauge .of { color: var(--grey); }
+.character .gauge .hp { grid-column: 1 / -1; }
 .character .gauge .bar { grid-column: 1 / -1; height: 5px; background: var(--hair); }
 .character .gauge .bar i { display: block; height: 100%; background: var(--ink); }
-.character .gauge.health .bar i { background: var(--hp); }
 .character .gauge .bar i.mana { background: var(--blue); }
 .character .gauge .bar i.experience { background: var(--ink); }
 .character .qualities-of { grid-column: 1 / span 2; }

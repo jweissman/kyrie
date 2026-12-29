@@ -31,7 +31,7 @@ describe('Choice and consequence › The First Aims', () => {
     const play = async (steps: string[]) => {
       for (const step of steps) {
         // Found as the page's player finds it, a talk open (TalkWay, OR-1451).
-        const way = step === 'through' ? undefined : await TalkWay.find(r, s, x => new RegExp(step, 'i').test(x.label));
+        const way = step === 'through' ? undefined : await TalkWay.find(r, s, TalkWay.called(new RegExp(step, 'i')));
         if (way) { s = way.said; }
         const found = way?.o;
         if (step !== 'through') { expect([step, found?.label]).toEqual([step, expect.any(String)]); }

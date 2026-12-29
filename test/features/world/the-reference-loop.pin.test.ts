@@ -53,10 +53,9 @@ describe('World › The reference loop', () => {
     const { journey } = await PlayTool.start(PlayTool.parse(['--world', 's0', '--as', 'human/warrior/Wenna',
       '--opening', 'none']));
     const r = new Runner(journey.session), c = journey.session.campaign;
-    let s = r.said('look');
+    let s = r.said('look'), moves = 0;
     const P = (x: string) => `region__s1_${x}`, at = () => c.world.one('at', 'party');
     const coin = () => s.purse?.coin ?? NaN;
-    let moves = 0;
     const say = async (id: string) => {
       moves++;
       const said = await r.ask(JSON.stringify({ act: id }));
@@ -77,14 +76,14 @@ describe('World › The reference loop', () => {
     };
     const act = async (words: string) => {
       // Found as the page's player finds it, a talk open (TalkWay, OR-1451).
-      const way = await TalkWay.find(r, s, x => new RegExp(words, 'i').test(x.label)), found = way.o;
+      const way = await TalkWay.find(r, s, TalkWay.called(new RegExp(words, 'i'))), found = way.o;
       s = way.said;
       RunnerFind.unsold(found);
       if (!found) { throw new Error(`${words} at ${at()} not among ways ${rows(s).filter(x => /^(exit|travel)/.test(x.id)).map(x => x.id).join(' ')}; ${rows(s).map(x => x.label).join(' | ')}`); }
       await say(found.id);
     };
     const maybe = async (words: string) => {
-      const way = await TalkWay.find(r, s, x => new RegExp(words, 'i').test(x.label)), found = way.o;
+      const way = await TalkWay.find(r, s, TalkWay.called(new RegExp(words, 'i'))), found = way.o;
       s = way.said;
       RunnerFind.unsold(found);
       if (found) { await say(found.id); }
@@ -103,11 +102,13 @@ describe('World › The reference loop', () => {
         if (room.endsWith('passage')) { await maybe(RunnerFind.snare); await maybe('pole'); await lit(); }
       }
     };
-    const dealer = c.module.entities.find(e => e.id === P('innkeeper'))!.name.split(', ')[0]!;
+    const [dealer, keeper, smith] = ['innkeeper', 'merchant', 'smith'].map(x =>
+      c.module.entities.find(e => e.id === P(x))!.name.split(', ')[0]!) as [string, string, string];
     // The store's wares are bought within its keeper's talk (OR-801: a trader's wares are the trader's), opened by
     // whatever she is first asked; the way out of the store leaves the talk.
-    const keeper = c.module.entities.find(e => e.id === P('merchant'))!.name.split(', ')[0]!;
     const store = async () => { await to('shop'); await act(`^(Talk to|Ask) ${keeper}`); };
+    // Arms are the smith's in the village (DR-510, 28 December), and the store's no more.
+    const forge = async () => { await to('green'); await to('smithy'); await act(`^(Talk to|Ask) ${smith}`); };
     // Someone's talk is opened by its row, the bare talk or the question it is led with, titled short (OR-802). Or,
     // where a life's aim leads to them (come over the hills, the work is asked after: OR-1075), the talk led with that
     // question ("Ask Finnan"), which it asks. Or the aim to take up that names them, said as taking it up ("Resolve to
@@ -123,11 +124,13 @@ describe('World › The reference loop', () => {
     expect(coin()).toBe(purse - 3);
     // Trader 2: the woods asked about, and someone at the fire taken on.
     await to('green'); await to('taproom');
-    // The aim folded into his talk asks him at once (OR-8069); else his talk opened, the woods asked about.
+    // Asked what the company has come for, he asks at the same press what brings it up to the woods (OR-13434), and
+    // tells the way by what it answers. (Re-homed 29 December, DR-510: a village's healer had been asked of the woods
+    // first.)
     await talk(dealer);
-    const woods = s.scene.lines.join(' ');
-    if (!(await maybe('about the old woods'))) { expect(woods).toMatch(/Go up by the field path and stay on the ride/); }
-    else { expect(s.scene.lines.join(' ')).toMatch(/Go up by the field path and stay on the ride/); }
+    expect(s.scene.lines.join(' ')).toMatch(/What brings you up to the old woods\?/);
+    await act('^Say you are going up to the old stones');
+    expect(s.scene.lines.join(' ')).toMatch(/Then stay on the ride/);
     await act('^(Talk to .*come along|.*: whether .* would come along)'); await act('to join the company');
     expect(c.readout.partyIds.length).toBe(2);
     // The woods: woundwort on the ride, the stones in sight from it and the deer-path up to them, and the way down
@@ -167,9 +170,9 @@ describe('World › The reference loop', () => {
     await to('green'); await to('shrine'); await talk(priest); await act('what lies past the passage-grave');
     // (Whatever else is laid there is counselled too: the wrapped dead's fire, where the world has drawn any.)
     expect(s.scene.lines.join(' ')).toContain('a club');
-    await to('green'); await store(); await act('^Buy a club'); await act('^Buy an oil firebomb');
+    await forge(); await act('^Buy a club'); await to('green'); await store();
     // And food to go down with (each descent eats a ration: OR-5442), the hooded lantern found at the stair sold.
-    await act('^Sell a hooded lantern'); await act('^Buy one ration');
+    await act('^Buy an oil firebomb'); await act('^Sell a hooded lantern'); await act('^Buy one ration');
     // And a coil of rope, for the way down (the club and the bomb spent the purse: a spare pole sold for it, the
     // company carrying two and the rune wanting one). Thea's battleaxe is asked about first, and kept: she fights the
     // newcomers with it (OR-2660).

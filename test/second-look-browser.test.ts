@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { SiteBuild } from '../src/cli/site-build';
 import { MonoBrowser } from './support/mono-browser';
+import { SetOut } from './support/set-out';
 
 // A row's second look on a phone, by a finger (OR-2270; the owner, 28 November: a tap reads, a long press commits):
 // every row of play is taken at a press (OR-185), so the way to a row's second look is the small mark the engine says
@@ -23,7 +24,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a row\'s second look at a touch', (
     const { page, errors, driver: d } = await MonoBrowser.page(browser, { width: 390, height: 844 },
       { site, pointer: true, query: '?world=a1&origin=lost' });
     await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
-    await page.click('[data-action="start"]');
+    await SetOut.now(page);
     await page.waitForSelector('[data-mode="explore"]', { timeout: 60000 });
     await d.settle();
     expect(await page.locator('.row-more:visible').count()).toBe(0);

@@ -4,6 +4,7 @@ import type { Menu } from '../../src/frame/menu-model';
 import { QuestionMenu } from '../../src/frame/question-menu';
 import { TalkQuestion, type Question } from '../../src/frame/talk-question';
 import { PlaceQuestion } from '../../src/frame/place-question';
+import { WayOut } from '../../src/frame/way-out';
 import { MenuTree } from '../../src/frame/menu-tree';
 import { QuestionAsked } from '../../src/frame/question-asked';
 import { PlaySession, type SessionCheckpoint } from '../../src/session/play-session';
@@ -109,8 +110,12 @@ export class ThreeClients {
   // place on the page), and each row that does something by its command, in their order (OR-8080: a heading one
   // client leaves out is a difference).
   private static headed(place: NonNullable<NonNullable<Frame['question']>['place']>): string[] {
-    const paged = new Set(PlaceQuestion.paged(place).map(r => r.command));
-    return place.rows.flatMap((r, i) => [...(place.groups ?? []).filter(g => g.at === i).map(g => `## ${g.label}`),
+    const paged = new Set(PlaceQuestion.paged(place).map(r => r.command)), groups = place.groups ?? [];
+    // A kind whose every row opens a view of the page's own (Yourself's, a page by itself since OR-13284) is the page's
+    // alone, its heading with it (PlaceQuestion.headings).
+    const listed = groups.filter((g, i) => place.rows.slice(g.at, groups[i + 1]?.at)
+      .some(r => !r.command?.startsWith('view:') && r.id !== place.back?.id));
+    return place.rows.flatMap((r, i) => [...listed.filter(g => g.at === i).map(g => `## ${g.label}`),
       ...r.command && paged.has(r.command) ? [r.command] : []]);
   }
   // A client's rows with its headings before the rows they stand over.
@@ -155,7 +160,9 @@ export class ThreeClients {
     const others = place ? PlaceQuestion.others(place).filter(r => !had.has(r.command))
       .map(r => [r.command, aspects(r.id).map(String).sort()]) : [];
     const first = four.filter(r => !own.has(r.command!)).map(r => [r.command!, aspects(r.id).map(String).sort()]);
-    return Object.fromEntries([...kinds, ...drawn, ...first, ...others]);
+    // What a talk is left by where no row is it: each client's own mark, the page's in its corner (WayOut).
+    const away = talk && WayOut.of({ talk });
+    return Object.fromEntries([...kinds, ...drawn, ...first, ...others, ...away ? [[away.command, []]] : []]);
   }
   private terminalRows(at: ReturnType<ThreeClients['terminalAsked']>): Record<string, string[]> {
     const offered = Terminal.foreground(this.terminal, at.glance, at.screen, { question: at.question });
@@ -163,8 +170,10 @@ export class ThreeClients {
     const keys = at.question.place ? TerminalMenus.scene({ first: [], all: [], ...at.screen.surfaces
       ? { surfaces: at.screen.surfaces } : {} }).keys ?? {} : {};
     const map = Object.values(keys).some(k => k.command === 'map') ? [['view:map', []] as const] : [];
+    // And what a talk is left by, the terminal's own back (TerminalTalk).
+    const away = offered.talk && offered.back ? [[offered.back.command, []] as const] : [];
     return Object.fromEntries([...[...offered.first, ...offered.rest ?? []]
-      .map(l => [l.id, TerminalMarks.aspects(l)] as const), ...map]) as Record<string, string[]>;
+      .map(l => [l.id, TerminalMarks.aspects(l)] as const), ...map, ...away]) as Record<string, string[]>;
   }
   private runnerRows(): Record<string, string[]> {
     const o = this.said?.offer;

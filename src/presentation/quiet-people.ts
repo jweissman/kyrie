@@ -19,8 +19,8 @@ interface Told { id: string; who: string; short: string; many: boolean; held?: b
 export class QuietPeople {
   static readonly none = new QuietPeople(new Set(), new Set(), new Set());
   // mute: those no row reaches; spoken: those of them who have spoken with the company; lately: those with a line of
-  // their own in what has just been told, who are not said to have nothing to say with it ("When my leg mends, I go
-  // down with you," had "Nicol Rook has nothing to say to you now" after it).
+  // their own in what has just been told, or told of in it (shown), who are not said to have nothing to say with it
+  // ("When my leg mends, I go down with you," had "Nicol Rook has nothing to say to you now" after it).
   constructor(private readonly mute: ReadonlySet<string>, private readonly spoken: ReadonlySet<string>,
     private readonly lately: ReadonlySet<string>) {}
   has(id: string): boolean { return this.mute.has(id); }
@@ -33,6 +33,13 @@ export class QuietPeople {
       .filter(r => !!r.command && this.left(r, spent)).map(r => new NamedIn(Typography.curl(r.label)));
     return new Set(scene.subjects.filter(s => s.kind === 'person' && !s.state && !s.choices.some(c => this.left(c, spent))
       && !rows.some(r => r.says(Counted.unnumbered(s.name)))).map(s => s.id));
+  }
+  // Whom what just happened tells of first of all, by their name or the first of it: a sister who takes her brother's
+  // face in both hands had been, on the same page, one who takes no notice (OR-13345).
+  static shown({ people }: Pick<Screen, 'people'>, event?: { perceptions?: { kind: string; text: string }[] }): string[] {
+    const told = (event?.perceptions ?? []).filter(p => p.kind === 'event').map(p => new NamedIn(Typography.curl(p.text)));
+    return !told.length ? [] : people.filter(({ name }) =>
+      told.some(t => t.at(name) === 0 || t.at(Words.bare(name).split(' ')[0]!) === 0)).map(p => p.id);
   }
   private static left(c: Choice, spent: ReadonlySet<string>): boolean {
     return !spent.has(c.id) && !(c.command && spent.has(c.command));

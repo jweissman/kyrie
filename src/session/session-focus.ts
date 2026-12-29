@@ -5,7 +5,7 @@ import type { ThingsTold } from '../frame/rows-told';
 import type { TalkLine } from '../frame/talk-lines';
 import type { Operator } from 'kyr-lang';
 import { Focusing, type Focus, type Conversation } from './focus';
-import { FourAsks } from '../presentation/four-asks';
+import { FourAsks } from '../presentation/four-asks'; import type { Asked } from '../presentation/choice-list';
 import { SpeechOwed } from '../presentation/speech-owed';
 import type { Owed } from '../presentation/speech-turns';
 import type { Told as Opened } from '../presentation/prologue';
@@ -38,21 +38,19 @@ export class SessionFocus {
   // they lie, so they are held as they are.
   mark() { return { now: this.now, seen: this.seen, fresh: this.fresh }; }
   back(mark: ReturnType<SessionFocus['mark']>) { ({ now: this.now, seen: this.seen, fresh: this.fresh } = mark); }
-  // The word one of the four the place's question last asked says once the talk its command opens is open (FourAsks,
-  // OR-2324: "Ask Owain how many head came down" asks it at one press), or none. Only a talk begun (talk_to): turning
-  // back to someone already talked with (focus:talk) says nothing of itself.
-  then(command: string): string | undefined {
-    const seen = this.seen;
-    return this.now.focus.kind === 'place' && seen && command.startsWith('talk_to(') ? FourAsks.after({ ...seen.glance ? { glance: seen.glance } : {},
-      screen: seen.screen, ...seen.question.place ? { place: seen.question.place } : {} }, command) : undefined;
+  // What a row of the place's question last asked puts to them once the talk its command opens is open, as the row was
+  // offered (FourAsks, OR-2324: "Ask Owain how many head came down" asks it at one press), or none. Only a talk begun:
+  // turning back to someone already talked with (focus:talk) says nothing of itself.
+  then(command: string): Asked | undefined {
+    return this.now.focus.kind === 'place' ? FourAsks.after(this.seen?.question.place?.rows ?? [], command) : undefined;
   }
   // A command of its own (focus:…): no time, no world fact. Asked to go on, the turn said (SpeechOwed).
   command(command: string, campaign: CampaignView): string | undefined {
     const parsed = Focusing.parse(command);
     if (!parsed) { throw new Error(`Unknown focus: ${command}`); }
     if (parsed.kind === 'on') { return this.on(); }
-    const turned = parsed.kind === 'talk' ? this.turned(parsed.with) : [];
-    this.now = Focusing.turned({ ...this.now, command: parsed, campaign, turned });
+    const turned = parsed.kind === 'talk' ? this.turned(parsed.with) : { turned: [] };
+    this.now = Focusing.turned({ ...this.now, command: parsed, campaign, ...turned });
     return undefined;
   }
   // A new game's opening told apart, its first page up (OR-2412): the host's, as it tells it; told again (a frame
@@ -137,7 +135,7 @@ export class SessionFocus {
     const row = this.seen?.question.talk?.rows.find(r => r.command === act.command), said = row?.label;
     const asking = this.asks(campaign, act);
     const next = Focusing.after({ ...this.now, ...op ? { op } : {}, command: act.command, event: act.event, moved,
-      fought: act.fought, campaign, before: elapsed, turned: person ? this.turned(person) : [],
+      fought: act.fought, campaign, before: elapsed, ...person ? this.turned(person) : { turned: [] },
       ...row ? { asked: row.id } : {}, ...heard ? { heard } : {}, ...asking ? { asking } : {} });
     this.about = said && SpeechOwed.about(said);
     const kept = { ...next, focus: SessionFocus.still(next.focus, this.now.focus.owed) };
@@ -150,11 +148,20 @@ export class SessionFocus {
   }
   // What is asked in place of the four, where the act answered it at a stake and changed nothing's state: a wrong word
   // pressed on the speaking door, which asks still. (Sent back to the four, the player was told the whole place again
-  // on the way to each word after the first.)
-  private asks(campaign: CampaignView, act: { command: string; event: CampaignEvent }): string | undefined {
-    const focus = this.now.focus, rows = this.seen?.question.place?.rows ?? [];
-    return focus.kind === 'place' && focus.asking && rows.some(r => r.command === act.command && r.grave)
-      && !campaign.changed(act.event).changes.some(c => c.name === 'state') ? focus.asking : undefined;
+  // on the way to each word after the first.) And where one thing was taken up or put down of several asked about, the
+  // others: a pack of four finds had been asked for four times over (OR-13261).
+  private asks(campaign: CampaignView, act: { command: string; event: CampaignEvent; ahead: Ahead }):
+    string | undefined {
+    const { focus } = this.now, rows = this.seen?.question.place?.rows ?? [];
+    if (focus.kind !== 'place' || !focus.asking) { return undefined; }
+    return SessionFocus.several(campaign, act.ahead.op) || (rows.some(r => r.command === act.command && r.grave)
+      && !campaign.changed(act.event).changes.some(c => c.name === 'state')) ? focus.asking : undefined;
+  }
+  // Whether more is there to be taken up or put down as it was: from the same box, or in it.
+  private static several(campaign: CampaignView, op?: Operator): boolean {
+    const does = op?.schema, box = op?.bindings?.box;
+    return !!does && ['take_item', 'take_out', 'put_in'].includes(does)
+      && campaign.offered().some(o => o.schema === does && o.bindings?.box === box);
   }
   // The lines a frame told the step untold with, added to the conversation.
   told(lines: TalkLine[]): void {
@@ -170,9 +177,10 @@ export class SessionFocus {
     if (told.question.focus.kind !== this.now.focus.kind) { this.now = { focus: told.question.focus }; }
     this.seen = told;
   }
-  // What the place led with about someone as the company turned to them: the acts inside their talk, by command.
-  private turned(person: string): string[] {
-    return (this.seen?.glance?.acts ?? []).filter(a => a.subject === person)
-      .flatMap(a => (a.inside ?? []).map(x => x.command));
+  // What the place led with about someone as the company turned to them: the acts inside their talk, by command, and
+  // the one a need of the company's led to them for.
+  private turned(person: string): Pick<Conversation, 'turned' | 'led'> {
+    const acts = (this.seen?.glance?.acts ?? []).filter(a => a.subject === person), led = acts.find(a => a.want)?.for;
+    return { turned: acts.flatMap(a => (a.inside ?? []).map(x => x.command)), ...led ? { led } : {} };
   }
 }

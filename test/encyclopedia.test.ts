@@ -8,6 +8,8 @@ import { Encyclopedia, type Land } from '../src/handbook/encyclopedia';
 import { EncyclopediaHtml } from '../src/handbook/encyclopedia-html';
 import { HandbookPublisher } from '../src/handbook/publish';
 import { BookBattle } from '../src/handbook/book-battle';
+import { HandbookHtml } from '../src/handbook/render-html';
+import { TrialBook } from '../src/ui/trial-book';
 import { SceneTexts } from '../src/cli/scene-texts';
 
 // The Encyclopedia of Imbar (Mission 19, Priority Eight): the reader's book, made from the entries the authors'
@@ -25,8 +27,11 @@ describe('the Encyclopedia of Imbar', () => {
   it('tries a creature, a legal war band and four thieves from the book without a campaign', () => {
     const site = new EncyclopediaHtml(book, true);
     for (const [chapter, id] of [['creatures', 'species:owlbear'], ['peoples', 'ancestry:elf'], ['callings', 'class:thief']]) {
-      expect(site.chapter(book.chapters.find(c => c.id === chapter)!)).toContain('data-bout="' + id + '"');
+      const page = site.chapter(book.chapters.find(c => c.id === chapter)!), { level } = BookBattle.match(id!);
+      expect([TrialBook.address(id!, level), TrialBook.address(id!, level, true)]
+        .filter(to => !page.includes(`href="../${HandbookHtml.esc(to)}"`))).toEqual([]);
     }
+    expect(html.chapter(book.chapters.find(c => c.id === 'creatures')!)).not.toContain('?trial=');
     expect(BookBattle.supports('item:dagger')).toBeFalse();
     const trial = BookBattle.run('species:owlbear');
     expect(trial.reference).toContain('CR 4');
@@ -80,7 +85,7 @@ describe('the Encyclopedia of Imbar', () => {
     // A creature's spells linked to their entries in Magic, never told again (OR-9724).
     expect(creatures).toContain('<b class="rule-name">Spells a day.</b>');
     // (A spell's name in italics where it is spoken of: its link marked a spell's.)
-    expect(creatures).toContain('<a class="wikilink spell" href="magic.html?entry=ability-charm">Charm Person</a>');
+    expect(creatures).toContain('<a class="wikilink spell" href="ability-charm.html">Charm Person</a>');
     expect(creatures).toContain('2d6 + 2 × level radiant damage');
     expect(creatures).not.toContain('<b class="rule-name">2d6');
     const unicorn = /<article class="item entry" id="species-unicorn">[^]*?<\/article>/.exec(creatures)![0];

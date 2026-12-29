@@ -1,9 +1,11 @@
-import { type Module, type World, KeptReading, type Kept, ObservationText, type Asked } from 'kyr-lang';
+import { type Module, type World, KeptReading, type Kept, ObservationText, type Asked, WorldReads } from 'kyr-lang';
 import { AskedNames } from './asked-names';
 import type { Names } from './known-names';
 
 type Part = Kept<unknown> & { from: string; shape: string; asked?: ReadonlyMap<string, string | undefined>;
   entities?: Asked };
+// Some of what a part is worked out from, read ahead of it (KeptParts.ahead).
+export type Ahead<T> = ReturnType<typeof KeptReading.read<{ value: T; asked?: Asked }>>;
 // A part of the page kept from one world to the next of its line, of the same module, while nothing it read of the
 // world has been written, or nothing of what it picked of a name written (see KeptReading), and what else it was
 // worked out from is as it was: `from`, said in words by the part (where the company has been, read from the log; the
@@ -31,6 +33,26 @@ export class KeptParts {
     const asking = new AskedNames(at.names);
     return this.part(world, key, at.from, { read: read.bind(null, asking), names: at.names, asking });
   }
+  // Whether a part is kept that holds still, kept by this.
+  static holds(world: World, key: string, from: string): boolean {
+    const was = this.keeping ? this.by.get(world.module)?.get(key) : undefined;
+    return !!was && was.from === from && was.shape === this.shape(world.module) && this.unwritten(world, was);
+  }
+  private static unwritten(world: World, was: Part): boolean {
+    return KeptReading.holds(world, was) && ObservationText.held(world, was.entities);
+  }
+  // Some of what a part is worked out from, worked out ahead of it by whoever asks for the part, and held by them under
+  // no key while the campaign stands as it did (ChartPlans). Had again as the part is worked out, which so reads all
+  // that it read, of the world and of its names.
+  static ahead<T>(world: World, read: () => T): Ahead<T> { return this.lent(world, read); }
+  static had<T>(world: World, { value: { value, asked }, kept }: Ahead<T>): T {
+    if (!kept || !KeptReading.holds(world, kept)) { WorldReads.all(); }
+    ObservationText.held(world, asked);
+    return value;
+  }
+  private static lent<T>(world: World, read: () => T): Ahead<T> {
+    return KeptReading.read(world, () => ObservationText.lent(world, read));
+  }
   // A part kept or worked out again; and the names of things it asked (AskedEntities), held apart from what naming
   // them read (who someone is now turns on where everyone is and the hour), and asked again as it is held.
   private static part<T>(world: World, key: string, from: string,
@@ -39,11 +61,11 @@ export class KeptParts {
     this.by.set(world.module, kept);
     const was = kept.get(key), shape = this.shape(world.module);
     if (was && was.from === from && was.shape === shape && (!by.names || AskedNames.same(was.asked!, by.names))
-      && KeptReading.holds(world, was) && ObservationText.held(world, was.entities)) {
+      && this.unwritten(world, was)) {
       return this.keep(kept, key, was).value as T;
     }
     this.told?.(key, was && this.why(world, was, from, shape));
-    const now = KeptReading.read(world, () => ObservationText.lent(world, by.read)), { value, asked } = now.value;
+    const now = this.lent(world, by.read), { value, asked } = now.value;
     // What it asked, asked again outside it (see ObservationText.held).
     ObservationText.held(world, asked);
     if (now.kept) {

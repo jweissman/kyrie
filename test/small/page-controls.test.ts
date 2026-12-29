@@ -45,6 +45,9 @@ const allowed: Record<string, [string, Why][]> = {
   'web/reader/toast.tsx': [['dismiss', 'notice']],
   'web/reader/oracle-mark.tsx': [['oracle', 'developer'], ['oracle-copy', 'developer']],
   'web/reader/game-mark.tsx': [['game-mark', 'way out']],
+  // What a talk is left by (TalkAsked.dismiss, the engine's; the owner, 17 December: "it makes sense for there to be an
+  // 'x' in the upper-right corner during conversation"; DR-332), where a row of its four had been.
+  'web/reader/stage/page-away.tsx': [['page-away', 'way out']],
   // The title's rail (OpeningPages.rail, OR-4850): Options and the encyclopedia, the engine's rows with their own acts,
   // drawn as the owner asked, marks at the corner and never rows.
   'web/reader/title-page.tsx': [['skip', 'before play'], ['title-mark', 'before play']],
@@ -54,7 +57,8 @@ const allowed: Record<string, [string, Why][]> = {
   'web/reader/company-page.tsx': [['back-to-campaigns', 'before play'], ['preset', 'before play'],
     ['alone', 'before play'], ['start', 'before play'], ['campaigns', 'before play']],
   'web/reader/companion-card.tsx': [['change-companion', 'before play']],
-  'web/reader/creation/composed-creation.tsx': [['creation-mark', 'before play']],
+  // Its ways out, and the one small arrow that folds the rest of a step's page (CreationStep.fold, OR-13304).
+  'web/reader/creation/edge-mark.tsx': [['creation-mark', 'before play']],
   // An ancestry's card, which turns over to its page (OR-1801), and taken by a hold where the engine holds the choice
   // (OR-1975); and the page's two leaves, the pages either side, turned to while it is open (OR-1974): the book's own.
   'web/reader/creation/creation-cards.tsx': [['card', 'before play'], ['book-page', 'book']],
@@ -98,11 +102,11 @@ const rows: Record<string, string[]> = {
   'web/reader/stage/attention.tsx': ['pick', 'lens-page'],
   // The end of a life: the engine's page, every row by its own id (EndingPage, OR-2416).
   'web/reader/stage/book-stage.tsx': ['action'],
-  'web/reader/stage/fight-moves.tsx': ['attack', 'engage', 'words', 'panel', 'whom', 'move', 'more-moves', 'action'],
+  'web/reader/stage/fight-moves.tsx': ['attack', 'engage', 'panel', 'whom', 'move'],
   'web/reader/stage/glance.tsx': ['choice', 'aim-map', 'choice'],
   'web/reader/stage/lens-focused.tsx': ['defocus', 'lens-page', 'focus'],
   'web/reader/stage/prologue-stage.tsx': ['answer', 'action'],
-  'web/reader/stage/talk-stage.tsx': ['trade-back', 'more-talk', 'trade', 'unbought'],
+  'web/reader/stage/talk-stage.tsx': ['action', 'more-talk', 'trade', 'unbought'],
   // The title's rows, the engine's by their ids (OpeningPages.title, OR-382): the ways in, Options and Quit (OR-1072).
   'web/reader/title-page.tsx': ['action'],
 };
@@ -130,10 +134,16 @@ class Source {
   static row(t: string): string {
     return /action: '([^']+)'/.exec(t)?.[1] ?? /data=\{\{ (\w+)/.exec(t)?.[1] ?? '(unnamed)';
   }
-  static async scan(read: (src: string) => string[]): Promise<Record<string, string[]>> {
+  // A file's controls: its buttons written out (a row's), and those it draws by the one atom (Pressable, OR-13359),
+  // by either door, each named where it stands; the atom's own button is the atom, and names none.
+  static controls(src: string, file: string): string[] {
+    const own = file.endsWith('/pressable.tsx') ? [] : Source.tags(src, '<button');
+    return [...own, ...Source.tags(src, '<Pressable.View'), ...Source.tags(src, '<Pressable.Own')].map(t => Source.button(t));
+  }
+  static async scan(read: (src: string, file: string) => string[]): Promise<Record<string, string[]>> {
     const out: Record<string, string[]> = {};
     for await (const f of new Glob('web/reader/**/*.tsx').scan('.')) {
-      const kinds = read(await Bun.file(f).text());
+      const kinds = read(await Bun.file(f).text(), f);
       if (kinds.length) { out[f] = kinds; }
     }
     return out;
@@ -146,7 +156,7 @@ class Source {
 
 describe('the page\'s own controls', () => {
   it('are the allowed set, by name, file by file', async () => {
-    const drawn = await Source.scan(src => Source.tags(src, '<button').map(t => Source.button(t)));
+    const drawn = await Source.scan(Source.controls);
     expect(Source.sorted(drawn)).toEqual(Source.sorted(Object.fromEntries(Object.entries(allowed)
       .map(([f, ks]) => [f, ks.map(([k]) => k)]))));
     expect(Object.values(allowed).flat().filter(([, w]) => !why[w])).toEqual([]);
@@ -171,9 +181,10 @@ describe('the page\'s own controls', () => {
   // 48 with the book's and your character's marks off the rail, rows of the party's aside (DR-382).
   // 46 with the character sheet read and not pressed (OR-8545, 28 December): a thing carried chosen in the grid and a
   // rule read in place are rows of the frame's menu (SheetMenu).
-  it('count no more than they did: 70 in 28 files on 18 November, 53 on the 19th, 35 on the 25th, 46 now', async () => {
-    const drawn = await Source.scan(src => Source.tags(src, '<button').map(t => Source.button(t)));
-    expect(Object.values(drawn).flat().length).toBe(46);
+  // 47 with the × a talk is left by (OR-9744, DR-332), the engine's dismiss, in place of a row on every page of it.
+  it('count no more than they did: 70 in 28 files on 18 November, 53 on the 19th, 35 on the 25th, 47 now', async () => {
+    const drawn = await Source.scan(Source.controls);
+    expect(Object.values(drawn).flat().length).toBe(47);
   });
   it('make rows of the one row of no kind not named', async () => {
     const drawn = await Source.scan(src => Source.tags(src, '<ChoiceRow.Button').map(t => Source.row(t)));

@@ -47,6 +47,9 @@
 {"act":"travel:region__s4"}
 {"act":"company/0:Make camp for the night"}
 {"act":"travel:region__s4"}
+{"act":"region__wr173r/0:Attack"}
+{"act":"fight:through"}
+{"act":"travel:region__s4"}
 {"act":"go(gate__bank_path,gate__bank)"}
 {"act":"go(gate__gate_door,gate__gatehouse)"}
 {"act":"search(gate__gatehouse)"}

@@ -1,10 +1,18 @@
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { Scales } from '../web/lookbook/scales';
 import { describe, expect, it } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { LookbookSite } from '../src/cli/lookbook-site';
 import { FrameCensus } from '../src/cli/frame-census';
+import { CompanyPage } from '../web/lookbook/company-page';
 import { Specimens } from '../web/lookbook/specimens';
 import { Elements } from '../web/lookbook/elements';
+import { EmbersInstrument } from '../web/lookbook/embers-instrument';
+import { EmberWay } from '../web/reader/ember-way';
+import { Instruments } from '../web/lookbook/instruments';
+import type { LookbookRowSet } from '../web/lookbook/lookbook-app';
 
 // The lookbook (OR-543; the owner, 29 November: "nail the lookbook and some kind of way to inspect what it is we're
 // building from a foundations point of view"): its rows the engine's own answers to one fixed fragment, its specimens
@@ -35,20 +43,113 @@ describe('the lookbook', () => {
   // No parallel drawing (AGENTS.md: one projection): every component a specimen draws is the game's, imported from the
   // clients' own files; and the only markup of the lookbook's own is the containers the components' stylesheets read.
   it('draws every element by the game\'s own component, by import', () => {
-    for (const file of ['web/lookbook/frames.tsx', 'web/lookbook/elements.tsx']) {
+    const context = [...Elements.context, ...Instruments.context, ...EmbersInstrument.context];
+    for (const file of ['web/lookbook/frames.tsx', 'web/lookbook/elements.tsx', 'web/lookbook/instruments.tsx',
+      'web/lookbook/embers-instrument.tsx']) {
       const text = read(file), drawn = [...text.matchAll(/<([A-Z]\w*)\.\w+/g)].map(m => m[1]!);
       const imported = new Map([...text.matchAll(/import \{([^}]+)\} from '([^']+)'/g)]
         .flatMap(m => m[1]!.split(',').map(n => [n.replace(/type /, '').trim(), m[2]!] as const)));
-      const own = drawn.filter(c => c !== 'Elements' && !/^\.\.\/reader\//.test(imported.get(c) ?? ''));
+      // An instrument is held live by a component of the lookbook's (Instruments.Wheel), which draws the game's.
+      const mine = ['Elements', 'Instruments', 'EmbersInstrument'];
+      const own = drawn.filter(c => !mine.includes(c) && !/^\.\.\/reader\//.test(imported.get(c) ?? ''));
       expect(own, `${file} draws a component not of the clients'`).toEqual([]);
       const classes = [...text.matchAll(/className="([^"]+)"/g)].flatMap(m => m[1]!.split(/\s+/));
-      expect(classes.filter(c => !Elements.context.includes(c)), `${file} draws markup of its own`).toEqual([]);
+      expect(classes.filter(c => !context.includes(c)), `${file} draws markup of its own`).toEqual([]);
     }
     // Each specimen drawn by at least one client.
     expect(Specimens.all.filter(s => !s.draw.mono && !s.draw.spec).map(s => s.id)).toEqual([]);
   });
+  // The instruments (OR-13355, DR-530; the owner, 28 December: "the sky instrument in isolation, or the circular
+  // carousel wheels ... with different objects/entities/glyph sets"): each alone, by the game's own component, with
+  // every set it may be tried with. The wheel draws a card by its painting, else its figure, else its glyph; the sky
+  // as many signs as the set has, whole, in a window or one at a time; the opened sky the moon at the age it is given.
+  it('draws each instrument alone, with every set it may be tried with', () => {
+    const rows = JSON.parse(read('web/lookbook/rows.generated.json')) as LookbookRowSet;
+    const drawn = (id: string, variant: string) => LookbookSite.drawn(rows, r =>
+      Specimens.find(id)!.draw.mono!(r, { variant, told: () => undefined }));
+    const count = (html: string, mark: string) => html.split(mark).length - 1;
+    const wheel = (set: string) => {
+      const html = drawn('wheel', set);
+      return ['class="wheel-emblem"', '<img ', 'wheel-figure', 'wheel-glyph'].map(mark => count(html, mark));
+    };
+    expect(wheel('callings')).toEqual([6, 6, 0, 0]);
+    expect(wheel('figures')).toEqual([6, 0, 6, 0]);
+    expect(wheel('glyphs')).toEqual([6, 0, 0, 6]);
+    expect(wheel('signs')).toEqual([12, 0, 0, 12]);
+    expect(wheel('perks')).toEqual([7, 0, 0, 7]);
+    expect(wheel('two')[0]).toBe(2);
+    const sky = (set: string) => {
+      const html = drawn('sky', set), classes = /class="(observatory[^"]*)"/.exec(html)?.[1]?.split(' ') ?? [];
+      return [count(html, 'data-sign='), classes.includes('whole'), classes.includes('inset')];
+    };
+    expect(sky('twelve')).toEqual([12, true, false]);
+    expect(sky('window')).toEqual([12, true, true]);
+    expect(sky('six')).toEqual([6, true, false]);
+    expect(sky('one')).toEqual([12, false, false]);
+    expect(drawn('night', 'full')).toContain('data-phase="0.5"');
+    expect(drawn('night', 'quarter')).toContain('sky-sense-emblem');
+    expect(drawn('night', 'dark')).not.toContain('sky-moon');
+    // Every set of every instrument is on its page, a link each, and a line of what it holds under it.
+    for (const s of Instruments.all) {
+      expect(s.kind).toBe('instrument');
+      for (const v of s.variants ?? []) { expect(drawn(s.id, v.id)).toContain('class="lookbook-readout"'); }
+    }
+  });
+  // The embers alone and live, in the motions they may be tried in (OR-13361, DR-532; the owner, 28 December: "they
+  // could scatter and become stars, or fall to become rain/meteors"): the game's one field and nothing over it, a
+  // set for the fire's and one for each trial; the Spectrum's own embers in its dress; and the title's page with its
+  // embers given a motion, reached from the lookbook alone. What each motion does is held headlessly
+  // (test/small/ember-trials).
+  it('draws the embers alone, a set for each motion they may be tried in, and the title with each', () => {
+    const rows = JSON.parse(read('web/lookbook/rows.generated.json')) as LookbookRowSet, embers = Specimens.find('embers')!;
+    expect(embers.variants!.map(v => v.id)).toEqual(['fire', 'stars', 'sign', 'turning', 'rain', 'meteors']);
+    expect(EmbersInstrument.sets.flatMap(s => s.trial ?? []).sort()).toEqual([...EmberWay.ids].sort());
+    for (const { id } of embers.variants!) {
+      const html = LookbookSite.drawn(rows, r => embers.draw.mono!(r, { variant: id, told: () => undefined }));
+      expect(html).toContain('<div class="motes" aria-hidden="true"><canvas></canvas></div></button>');
+      expect(html).toContain(`data-set="${id}" data-motion="fire"`);
+      expect(html).toContain('class="lookbook-readout"');
+      expect(html.includes('disabled=""')).toBe(id === 'fire');
+    }
+    expect(LookbookSite.drawn(rows, r => embers.draw.spec!(r, { told: () => undefined }))).toContain('class="zx-embers"');
+    const title = Specimens.find('title')!, page = LookbookSite.page(LookbookSite.facts());
+    for (const motion of ['stars', 'sign', 'meteors', 'rain'] as const) {
+      expect(Specimens.read(Specimens.moved(title, motion).replace(/^[^#]*/, '')).motion).toBe(motion);
+      expect(page).toContain(`src="${Specimens.moved(title, motion)}"`);
+    }
+    expect(Specimens.read('#title/mono/-/-/-/-/lightning').motion).toBeUndefined();
+    expect(read('web/lookbook/lookbook.css')).toContain('html[data-embers] .title-page[data-mode="title"] .motes');
+  });
+  // The ladder and the template (OR-13360, DR-531; the owner, 28 December: "from foundations to atoms all the way to
+  // fully built-out templates", "exactly one page-level template"): the lookbook is read in that order, every element
+  // on a rung; the three main flows are outlined side by side; and a page of its own measures where every frame puts
+  // its menu, from the pages as they are drawn.
+  it('is read as a ladder from the foundations to the templates, the one template measured on a page of its own', () => {
+    const page = LookbookSite.page(LookbookSite.facts());
+    const rungs = ['id="foundations"', 'id="palette"', 'id="type"', 'id="atoms"', 'id="organisms"', 'id="instruments"',
+      'id="templates"', 'id="frame"', 'id="frames"', 'id="divergences"'].map(mark => page.indexOf(mark));
+    expect(rungs.every(at => at > 0)).toBe(true);
+    expect(rungs).toEqual([...rungs].sort((a, b) => a - b));
+    expect(Specimens.all.filter(s => s.kind === 'element' && !s.tier).map(s => s.id)).toEqual([]);
+    for (const [id, variant] of [['scene', undefined], ['talk', 'told'], ['fight', undefined]] as const) {
+      expect(page).toContain(`src="${Specimens.href(Specimens.find(id)!, 'mono', variant, true)}"`);
+    }
+    expect(page).toContain('href="lookbook/template.html"');
+    expect(LookbookSite.template()).toContain('<div id="template"');
+  });
   // The sides exchanged (OR-11337, DR-425; the owner, 25 December): a trial for the eye, and no switch of the game's
   // (DR-234). Both dresses of both pages are on one page of the lookbook; no sheet or script of the game's names it.
+  // The foundations' short scales (DR-535: corners, ink, shade, the dark about a word, the keys' ring, time), drawn on
+  // the ladder's first rung from the page's own tokens: each one named there is defined in foundations.css.
+  it('draws the foundations\' scales from the page\'s own tokens, each defined in the foundations', () => {
+    const sheet = read('web/reader/foundations.css'), drawn = renderToStaticMarkup(createElement(Scales.View));
+    for (const token of Scales.tokens) {
+      expect({ token, defined: sheet.includes(`--${token}:`) }).toEqual({ token, defined: true });
+      expect(drawn).toContain(`var(--${token})`);
+    }
+    expect(drawn).not.toMatch(/#[0-9a-f]{3,8}\b|rgba?\(/i);
+    expect(read('web/lookbook/lookbook-page.tsx')).toContain('<Scales.View />');
+  });
   it('shows the resting scene and a fight with their sides exchanged, and the game has no switch for it', () => {
     const page = LookbookSite.sides();
     for (const id of ['scene', 'fight']) {
@@ -63,11 +164,26 @@ describe('the lookbook', () => {
     expect(game.length).toBeGreaterThan(100);
     expect(game.filter(f => /data-sides|dataset\.sides/.test(read(f)))).toEqual([]);
   });
+  // The company across the title (OR-13383, DR-537), the game's own page, the owner's five among a dozen draws.
+  it('shows a dozen draws of the title\'s company, each named by who looks where', () => {
+    const page = LookbookSite.company(), title = Specimens.find('title')!;
+    expect(CompanyPage.draws.length).toBe(12);
+    for (const { id, company } of CompanyPage.draws) {
+      const at = Specimens.accompanied(title, id);
+      expect(page.split(`src="${at}"`).length - 1).toBe(CompanyPage.sizes.length);
+      expect(Specimens.read(at.split('#')[1]!)).toMatchObject({ id: 'title', dress: 'mono', company: id });
+      expect(CompanyPage.faces(id)!.map(f => f.id)).toEqual([...company]);
+    }
+    expect(page).toContain('andromache (left), general (viewer), green knight (viewer), courage (right), atalanta (right)');
+  });
   it('counts what does not go through the one frame, and the count only falls', () => {
     const found = FrameCensus.divergences(), kept = FrameCensus.kept();
     expect(found.length, 'a page made outside the frame, or drawn by one client alone, is new: draw it by '
       + 'PageFrame.View (or both clients), or say why and hold it with bin/kyrie lookbook --census').toBeLessThanOrEqual(kept.count);
     expect(found.length, 'the census has fallen: write it with bin/kyrie lookbook').toBe(kept.count);
+    // An instrument a client may leave is no divergence: listed apart, and none of the count.
+    expect(FrameCensus.instruments().map(d => d.at)).toEqual(['lookbook:wheel', 'lookbook:sky', 'lookbook:night']);
+    expect(found.filter(d => FrameCensus.instruments().some(i => i.at === d.at))).toEqual([]);
     // The resting scene is drawn outside the frame today: the census sees it.
     expect(found.some(d => d.at === 'web/reader/stage/world-stage.tsx')).toBe(true);
   });

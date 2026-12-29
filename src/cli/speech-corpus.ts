@@ -22,7 +22,9 @@ export class SpeechCorpus {
       .sort();
   }
   static lines(firstHour = false, files = this.files(firstHour)): SpeechLine[] {
-    return files.flatMap(f => this.read(f)).filter(l => SpeechTurns.spans(Typography.curl(l.text)).some(s => s.quoted));
+    // One with no mark in it says nothing.
+    return files.flatMap(f => this.read(f)).filter(l => /['"‘“]/.test(l.text)
+      && SpeechTurns.spans(Typography.curl(l.text)).some(s => s.quoted));
   }
   static read(file: string): SpeechLine[] {
     const text = readFileSync(file, 'utf8'), rows = text.split('\n');

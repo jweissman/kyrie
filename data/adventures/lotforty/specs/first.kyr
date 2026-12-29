@@ -1,0 +1,47 @@
+// Lot Forty-One, played by the labels a player sees: a walk to each ending, and to each way through a lot
+// (specs/walks.json).
+Module lotforty_first "Lot Forty-One, the endings" {
+  Spec gurdas "Under New Management: Gurda's salt buys the cellar, Wennie sets the post, Tuck walks out" seed lotforty from gurdas {
+    Expect reached(e_gurdas).
+    Expect tuckFree(party) and propped(party) and state(lot41, sold_gurda).
+    Expect told "They are the same hand".
+  }
+  Spec vacant "Vacant Possession: the post is set and the dealer buys a hole" seed lotforty from vacant {
+    Expect reached(e_vacant).
+    Expect tuckFree(party) and state(lot41, ring).
+  }
+  Spec kept "Not a Fixture: Tuck sits up in the cabbages for Mr. Whistler, who strikes the lot out" seed lotforty from kept {
+    Expect reached(e_kept).
+    Expect state(lot41, withdrawn) and tuckFree(party).
+  }
+  Spec struck "Not a Fixture: Mr. Whistler kneels at the vent and strikes the lot out, and the post is set after" seed lotforty from struck {
+    Expect reached(e_kept).
+    Expect state(lot41, withdrawn) and tuckFree(party).
+  }
+  Spec standing "A House That Stands on Someone: the lot is withdrawn, the beam is not mended" seed lotforty from standing {
+    Expect reached(e_standing).
+    Expect not tuckFree(party).
+  }
+  Spec passed "A House That Stands on Someone: Mrs. Nutting strikes the cellar out of her own catalogue" seed lotforty from passed {
+    Expect reached(e_standing).
+    Expect nuttingStands(party) and state(lot41, passed).
+  }
+  Spec roof "The Roof Comes Off: nobody acts, and the dealer buys the cellar" seed lotforty from roof {
+    Expect reached(e_roof).
+    Expect state(lot41, ring).
+  }
+  Spec split "Split the ring: the signal Mr. Spick knows, sent back, and the chest for ten gold" seed lotforty from split {
+    Expect ringSplit(party) and holding(party, thorn_chest).
+  }
+  Spec watched "Mr. Spick's hand is read from the third row by whoever watches him and not the lots" seed lotforty from watch {
+    Expect knowsTell().
+    Expect not clerked(party).
+  }
+  Spec sixty "The chest bought back of Mrs. Nutting for sixty, of Gurda's salt" seed lotforty from sixty {
+    Expect reached(e_kept).
+    Expect propped(party) and quantity(party, gold) < 60.
+  }
+  Spec kin "Rue is told what the cat was, and is not surprised" seed lotforty from kin {
+    Expect rueTold(party).
+  }
+}

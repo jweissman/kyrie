@@ -51,13 +51,13 @@ const classified = (name: string, k: Kernel) => k.kept.has(name)
   || ConsequencePolicy.witnessed(`+ ${name}(one, other)`, [], 'party') !== undefined;
 // Unclassified on 21 December: each a write no words witness, of a relation ConsequencePolicy has no class for
 // (OR-9563). 60 then; 45 on 22 December, the fifteen plain bookkeeping classed silent (a held card's dues, a
-// haggle's marks, marks taken off once done, the ways a thing can be tried).
+// haggle's marks, marks taken off once done, the ways a thing can be tried); and on the 29th an element let loose,
+// which the gold's walk met.
 const latent: readonly string[] = ['admits', 'assails', 'assumesFalse', 'believes', 'calledIn', 'cameHome',
   'cardGiven', 'cardWithheld', 'companion', 'company', 'conviction', 'deceived', 'dismissed', 'doubts', 'earned',
-  'exposedTo', 'following', 'granted', 'heardOf', 'heeded', 'hermitSees', 'holds', 'honored', 'hostile',
+  'following', 'granted', 'heeded', 'hermitSees', 'holds', 'honored', 'hostile',
   'hushed', 'levelDrained', 'levelOf', 'petted', 'reasoned', 'refusesService', 'renounced', 'scorns',
-  'seenThrough', 'setIn', 'slain', 'slotted', 'spares', 'swayedBy', 'tierGiven', 'travelling', 'unseen', 'vacant',
-  'wearing'];
+  'seenThrough', 'setIn', 'slain', 'slotted', 'spares', 'swayedBy', 'tierGiven', 'travelling', 'unseen', 'vacant'];
 describe('every relation the kernel changes in play is classified (OR-9518)', () => {
   const k = kernel();
   const open = [...k.writers.keys()].filter(n => k.declared.has(n) && !classified(n, k)).sort();

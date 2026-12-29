@@ -22,7 +22,7 @@ export class SheetDiffers {
       ['in', 'Into the inn', /^exit:region__s1_taproom$/],
       ['known', 'Thea, who worked the same barges', /^(Talk to Thea|Thea: )/],
       ['helped', 'Her ring fetched', /^Fetch Thea/],
-      ['left', 'Thea left', /^Take your leave/],
+      ['left', 'Thea left', /^(Take your leave|Leave it there)/],
       ['innkeeper', 'Finnan, of the scratched lock', /^(Talk to Finnan|Finnan: )/],
       ['bound', 'Finnan answered', /^Say you are going up to the old stones/],
       ['alone', 'Finnan answered again', /^Say you go better alone/],
@@ -82,13 +82,16 @@ export class SheetDiffers {
   // A row pressed where the page has it; the trade opened from whichever page of the talk it is on, and put by; and
   // the compass, where a way was taken from it, put away, so that the place come into is pictured at rest.
   private static async press(page: Page, d: MonoDriver, row: RegExp, id: string): Promise<void> {
-    const back = '[data-action="trade-back"]', trade = '[data-action="trade"]', more = '[data-action="more-talk"]';
+    const back = '[data-action="talk:back"]', trade = '[data-action="trade"]', more = '[data-action="more-talk"]';
     // Put by before anything but its own Buy… and Sell….
     if (id !== 'shut') { while (await page.locator(back).count()) { await d.click(back); await d.settle(); } }
     if (id === 'trade') {
       for (let n = 0; n < 4 && !await page.locator(trade).count(); n++) { await d.click(more); await d.settle(); }
       return d.click(trade);
     }
+    // Left by the cross in the corner, where no row of the talk is its leave.
+    const cross = page.locator('[data-control="page-away"]');
+    if (id === 'left' && await cross.count()) { return cross.first().click(); }
     if (id === 'shut') { return d.click('.trading .choice-row >> nth=0'); }
     await d.pick(c => row.test(c.id) || row.test(c.label), id);
     if (await page.locator('.opens-compass[aria-expanded="true"]').count()) { await d.click('.opens-compass'); }

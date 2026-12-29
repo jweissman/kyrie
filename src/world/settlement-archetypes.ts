@@ -28,14 +28,10 @@ export interface ArchetypeWords {
   wild: string;
   // What the store sells for, and what the house trades in.
   merchant: string; dealer: string;
-  // The store and the house, as they are seen.
+  // The gate where the trader stands, and the healer's house, as they are seen.
   shop: string; tap: string;
-  // What each of the three says the matter is in the town (TownMatters.plain): the house's, the store's, the shrine's.
-  matters: [string, string, string];
   // The way down said of the town: where it is ({town}), and its sight of awe ({town}).
   named: string; found: string; awe: string;
-  // The house's role, where the trade the town lives by is not the archetype's own.
-  role?: string;
   // What the town's heart shows of the archetype by day, after what its founding shows (the sea, for the coast).
   green?: string;
   // Who sees a band go down into the deep while the company is up, and says so in the town.
@@ -61,12 +57,9 @@ export class SettlementArchetypes {
     words: {
       wild: 'the old woods', witness: 'A charcoal-burner',
       merchant: 'sells what the woods ask for and buys what comes out of them',
-      dealer: 'trades in what the woods give and hears what is seen in them',
-      shop: 'A long low room under the eaves, sacks and coils of rope along one wall and arms on pegs along the other. A lamp burns over the counter, and the scales on it are kept bright.',
-      tap: 'Smoke from a fire in the middle of the floor goes up through the thatch. Bunches of herbs hang from the rafters, and skins are stretched on frames by the door. Whoever comes out of the woods comes here first, to sell what they found and say what they saw. What the house has bought is kept in an iron-bound chest under the bench.',
-      matters: ["'Rain on the thatch, and the price of skins,' says {keeper}. 'What comes out of the woods comes through here.'",
-        "'Trade is slow,' says {merchant}. 'Folk buy rope and lamp-oil to go up the hill, and sell me what they bring down.'",
-        "'Births and burials,' says {priest}. 'Now and then a sprain from the woods.'"],
+      dealer: 'mends whoever is carried in and hears what is seen in the woods',
+      shop: 'A gap in the paling where the road comes in, and a cart drawn up beside it under an awning. Sacks and coils of rope are stacked against its wheel. The scales on the tailboard are kept bright.',
+      tap: 'Smoke from a fire in the middle of the floor goes up through the thatch. Bunches of herbs hang from the rafters. A cot stands behind a curtain, for whoever is carried in.',
       named: 'Under the fallen stones in the old woods above {town} a stair goes down, into {site}.',
       found: 'The way down into {site} is between the fallen stones under the beeches, in the old woods.',
       awe: 'From a ledge you look out over a hall that could hold the whole of {town}. Its pillars go down past your light.',
@@ -77,14 +70,10 @@ export class SettlementArchetypes {
     words: {
       wild: 'the headland', witness: 'A boy at the nets',
       merchant: 'sells what the boats and the headland ask for and buys what comes up out of it',
-      dealer: 'mends nets, sells the catch, and hears what is seen along the shore',
-      role: 'net-maker and fishmonger',
+      dealer: 'mends whoever is carried in and hears what is seen along the shore',
       green: 'Past the last house the grey sea comes in over the shingle.',
-      shop: 'A chandlery under a turf roof: coils of rope and cork floats along one wall, tar in pots, and arms on pegs along the other. A lamp burns over the counter, and the scales on it are kept bright.',
-      tap: 'A fire of driftwood in the middle of the floor, and the smoke going up through the turf. Nets hang drying from the rafters, and split fish on a line by the door. Whoever comes in off the boats or the headland comes here first, to sell the catch and say what they saw. What the house has bought is kept in an iron-bound chest under the bench.',
-      matters: ["'Wind, and the price of fish,' says {keeper}. 'What comes in off the sea comes through here.'",
-        "'Trade is slow,' says {merchant}. 'Folk buy rope and lamp-oil for the boats, and now and then for the headland.'",
-        "'Births and drownings,' says {priest}. 'The sea gives, and the sea takes back.'"],
+      shop: 'The road comes in between two whale ribs, and a cart stands beside them under a patched sail. Coils of rope and pots of tar are stacked against its wheel. The scales on the tailboard are kept bright.',
+      tap: 'A driftwood fire burns in the middle of the floor. Dried kelp and split fish hang from the rafters. A cot stands behind a curtain, for whoever is carried in.',
       named: 'Under the fallen stones on the headland above {town} a stair goes down, into {site}.',
       found: 'The way down into {site} is between the fallen stones on the headland, beyond the strand.',
       awe: 'From a ledge you look out over a sea-cave that could hold the whole of {town}. Far down the sea moves in the dark.',
@@ -95,14 +84,10 @@ export class SettlementArchetypes {
     words: {
       wild: 'the fen', witness: 'A reed-cutter',
       merchant: 'sells what the fen asks for and buys what comes out of it',
-      dealer: 'cuts reed, sells eels, and hears what is seen out on the fen',
-      role: 'reed-cutter and eel-seller',
+      dealer: 'mends whoever is carried in and hears what is seen out on the fen',
       green: 'Past the last staithe the reeds begin, and open water shines among them.',
-      shop: 'A long room on piles over the water: coils of rope and eel-traps along one wall, poles and arms on pegs along the other. A lamp burns over the counter, and the scales on it are kept bright.',
-      tap: 'A peat fire in the middle of the floor, and the smoke going up through the reed thatch. Eel-traps hang from the rafters, and bundles of cut reed stand by the door. Whoever comes in off the fen comes here first, to sell what they cut or caught and say what they saw. What the house has bought is kept in an iron-bound chest under the bench.',
-      matters: ["'Water, and the price of eels,' says {keeper}. 'What comes in off the fen comes through here.'",
-        "'Trade is slow,' says {merchant}. 'Folk buy rope and lamp-oil for the punts, and now and then for the island.'",
-        "'Births and fevers,' says {priest}. 'The fen breathes them in and out.'"],
+      shop: 'The causeway comes in over a plank bridge, and a punt lies beside it under a reed awning, heaped with goods. Poles and coils of rope lean on its side. The scales in the bow are kept bright.',
+      tap: 'A peat fire burns in the middle of the floor, under the reed thatch. Bundles of bog-myrtle hang from the rafters. A cot stands behind a curtain, for whoever is carried in.',
       named: 'Under the fallen stones on the island in the fen beyond {town} a stair goes down, into {site}.',
       found: 'The way down into {site} is between the fallen stones on the island in the fen.',
       awe: 'From a ledge you look out over a hall that could hold the whole of {town}. Black water fills it from wall to wall, still as glass.',
@@ -113,14 +98,10 @@ export class SettlementArchetypes {
     words: {
       wild: 'the fell', witness: 'A shepherd',
       merchant: 'sells what the fell asks for and buys what comes down off it',
-      dealer: 'keeps sheep, sells fleeces, and hears what is seen up on the fell',
-      role: 'shepherd and wool-seller',
+      dealer: 'mends whoever is carried in and hears what is seen up on the fell',
       green: 'Above the last roof the fell goes up in grey scree to the sky.',
-      shop: 'A long low room of dry stone under a slate roof: coils of rope and crooks along one wall, picks and arms on pegs along the other. A lamp burns over the counter, and the scales on it are kept bright.',
-      tap: 'A fire of peat and heather in the middle of the floor, and the smoke going up through a gap in the slates. Fleeces are piled on the benches, and crooks lean by the door. Whoever comes down off the fell comes here first, to sell what they found and say what they saw. What the house has bought is kept in an iron-bound chest under the bench.',
-      matters: ["'Snow, and the price of wool,' says {keeper}. 'What comes down off the fell comes through here.'",
-        "'Trade is slow,' says {merchant}. 'Folk buy rope and lamp-oil for the high pasture, and now and then for the stones.'",
-        "'Births and falls,' says {priest}. 'The fell takes its tithe in broken legs.'"],
+      shop: 'The road comes in through a gap in a dry-stone wall, and a cart stands in the lee of it under a hide. Coils of rope and sacks are stacked against its wheel. The scales on the tailboard are kept bright.',
+      tap: 'A fire of peat and heather burns in the middle of the floor. Fleeces are piled on the benches, and bunches of herbs hang over them. A cot stands behind a curtain, for whoever is carried in.',
       named: 'Under the fallen stones on the shoulder of the fell above {town} a stair goes down, into {site}.',
       found: 'The way down into {site} is between the fallen stones on the shoulder of the fell.',
       awe: 'From a ledge you look out over a hall that could hold the whole of {town}. Its far wall is the bare rock of the fell.',
@@ -142,7 +123,7 @@ export class SettlementArchetypes {
     const over = (purpose as DeepPurpose & Record<string, unknown>)[archetype.id];
     return over && typeof over === 'object' ? this.merge(purpose, over as Record<string, unknown>) as DeepPurpose : purpose;
   }
-  private static merge(base: unknown, over: Record<string, unknown>): unknown {
+  static merge(base: unknown, over: Record<string, unknown>): unknown {
     const out: Record<string, unknown> = { ...base as Record<string, unknown> };
     for (const [k, v] of Object.entries(over)) {
       const was = out[k];

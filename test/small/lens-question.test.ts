@@ -1,18 +1,20 @@
 import { describe, expect, it } from 'bun:test';
 import { LensQuestion } from '../../src/frame/lens-question';
 import { FightHand } from '../../src/frame/fight-hand';
+import { HandWalk, type HandPath } from '../../src/frame/hand-walk';
+import { WayOut } from '../../src/frame/way-out';
 import type { FourAt } from '../../src/frame/four-words';
 import type { LensAct, Lensed } from '../../src/presentation/glance-types';
 import type { Choice, Section } from '../../src/presentation/choice-list';
 
 // OR-8098's cheap twin of the page census (doc/design/menu-items.md, "How it is held"): a lens over the place at rest
-// and a fight's hand are the engine's questions, every page of each at most four rows, Back and More… counted, and
+// and a fight's hand are the engine's questions, every page of each at most four rows, More… counted, and
 // every row a player can press on them one of those rows (rules 6 and 9). The lens had been the page's own beyond its
 // four (LensFocused: a thing gathered by focus, its More… and "Leave it for now"), the hand the page's own at every
 // level (FightMoves: seven rows at most, a kind's four moves with More… and Back beside them).
 const act = (subject: string, n: number): LensAct => ({ choice: `${subject}/${n}`, label: `Do ${subject} ${n}`,
   command: `do(${subject},${n})`, subject });
-const at = (lensed: Lensed): FourAt => ({ glance: { lenses: { things: lensed } } as unknown as FourAt['glance'],
+const at = (lensed: Lensed): FourAt => ({ glance: { acts: [], lenses: { things: lensed } } as unknown as FourAt['glance'],
   menu: { choices: [], sections: [], scene: { subjects: [{ id: 'chest', name: 'the chest', choices: [] }] } } as unknown as
     FourAt['menu'] });
 describe('a lens\'s question', () => {
@@ -77,7 +79,7 @@ describe('a lens focused beside the rows it keeps', () => {
 const move = (id: string, label = id): Choice => ({ id, label, tone: 'ability', command: id });
 const section = (id: string, choices: Choice[]): Section => ({ id, title: id, tone: 'ability', glyph: '', choices });
 describe('a fight\'s hand', () => {
-  it('is four at most on every level, More… the fourth where the hand holds more, Back counted', () => {
+  it('is four at most on every level, More… the fourth where a page follows, the way back no row of it (OR-13469)', () => {
     const sections = [section('strike', [move('strike'), move('shoot')]), section('away', [move('flee')]),
       section('abilities', [1, 2, 3, 4, 5].map(n => move(`a${n}`))), section('spells', [move('bolt')]),
       section('other', [move('defend'), move('wait')]), section('pace', [move('fight:auto')])];
@@ -85,15 +87,24 @@ describe('a fight\'s hand', () => {
     expect(pages.every(p => p.rows.length <= 4)).toBe(true);
     const top = hand.levels[FightHand.top]![0]!;
     expect(top.rows.map(r => r.id)).toEqual(['strike', 'a1', 'a2', FightHand.more]);
-    // More… holds the rest, and every kind opens on a level of its own whose Back goes where it came from.
-    expect(hand.levels[FightHand.rest]![0]!.rows.map(r => r.id)).toEqual([FightHand.kindId('abilities'),
-      FightHand.kindId('spells'), FightHand.more, FightHand.back]);
-    expect(hand.levels[FightHand.rest]![1]!.rows.map(r => r.id)).toEqual(['flee', FightHand.kindId('other'),
-      FightHand.more, FightHand.back]);
-    expect(hand.levels.other![0]!.rows.map(r => r.id)).toEqual(['shoot', 'defend', 'wait', FightHand.back]);
-    expect(hand.levels.other![0]!.to[FightHand.back]).toBe(FightHand.rest);
-    // Five abilities two at a time, More… and Back counted.
-    expect(hand.levels.abilities!.map(p => p.rows.length)).toEqual([4, 4, 3]);
+    // More… holds the rest, and every kind opens on a level of its own.
+    expect(hand.levels[FightHand.rest]!.map(p => p.rows.map(r => r.id))).toEqual([[FightHand.kindId('abilities'),
+      FightHand.kindId('spells'), 'flee', FightHand.more], [FightHand.kindId('other'), 'fight:auto']]);
+    expect(hand.levels.other![0]!.rows.map(r => r.id)).toEqual(['shoot', 'defend', 'wait']);
+    // Five abilities: three and More…, then the last two.
+    expect(hand.levels.abilities!.map(p => p.rows.map(r => r.label)))
+      .toEqual([['a1', 'a2', 'a3', 'More abilities…'], ['a4', 'a5']]);
+    // Every page turned to is left by its own way out, and the hand's first rows have none (WayOut.hand).
+    const outs = (node: string) => hand.levels[node]!.map(p => WayOut.hand(p)?.label);
+    expect([outs(FightHand.top), outs(FightHand.rest), outs('abilities')])
+      .toEqual([[undefined], ['Back', 'Back'], ['Back', 'Back']]);
+    // Gone back from a page at a time, each to the page before it as it stood.
+    const kind = (id: string) => ({ id: FightHand.kindId(id), label: id, tone: 'ability' as const });
+    const more = { ...kind(''), id: FightHand.more };
+    const path = [more, more, kind('other')].reduce<HandPath>((at, row) => HandWalk.turned(hand, at, row)!, HandWalk.first);
+    const back = [0, 1, 2, 3].map(n => HandWalk.at(hand, path.slice(0, path.length - n)).page);
+    const rest = hand.levels[FightHand.rest]!;
+    expect(back).toEqual([hand.levels.other![0]!, rest[1]!, rest[0]!, top]);
     // Every move of the hand reached on some level.
     const reached = new Set(pages.flatMap(p => p.rows.map(r => r.id)));
     expect(sections.flatMap(s => s.choices).filter(c => !reached.has(c.id))).toEqual([]);
@@ -102,7 +113,26 @@ describe('a fight\'s hand', () => {
     const hand = FightHand.of([section('strike', [move('strike')]), section('abilities', [move('a1')]),
       section('pace', [move('fight:auto')])]);
     expect(hand.levels[FightHand.top]![0]!.rows.map(r => r.id)).toEqual(['strike', 'a1', 'fight:auto']);
-    expect(FightHand.whom([1, 2, 3], 0).shown).toEqual([1, 2, 3]);
-    expect(FightHand.whom([1, 2, 3, 4, 5], 0).shown).toEqual([1, 2]);
+  });
+  // Whom a move is aimed at is a page of the hand too, four at a time; the page it was chosen on is what Not now goes
+  // back to.
+  it('asks whom as it asks the rest, and one alone is not asked', () => {
+    const at = (n: number): Choice => ({ id: 'strike', label: 'Strike', tone: 'ability',
+      children: Array.from({ length: n }, (_, i) => move(`strike/${i}`)) });
+    const pages = (n: number) => FightHand.aimed(at(n)).map(p => [p.rows.length, p.back!.label]);
+    expect([pages(4), pages(6)]).toEqual([[[4, 'Not now']], [[4, 'Not now'], [3, 'Back']]]);
+    const hand = FightHand.of([section('strike', [at(2)])]), aimed = HandWalk.turned(hand, HandWalk.first, at(2))!;
+    expect(HandWalk.at(hand, aimed).aim?.id).toBe('strike');
+    expect([HandWalk.back(aimed), HandWalk.turned(hand, HandWalk.first, at(1))]).toEqual([HandWalk.first, undefined]);
+    expect(HandWalk.act(at(1)).id).toBe('strike/0');
+  });
+  // The way back is a row where the page has nothing else to press, and there alone (DR-540).
+  it('has Back for a row only on a page where nothing can be done', () => {
+    const shut = (n: number) => Array.from({ length: n }, (_, i): Choice => ({ id: `s${i}`, label: `s${i}`, tone: 'ability', disabled: 'no slot' }));
+    const rows = (spells: Choice[]) => FightHand.of([section('strike', [move('strike')]), section('spells', spells)]).levels.spells!
+      .map(p => p.rows.map(r => r.id));
+    expect(rows(shut(3))).toEqual([['s0', 's1', 's2', FightHand.back.id]]);
+    expect(rows(shut(4))).toEqual([['s0', 's1', 's2', FightHand.more], ['s3', FightHand.back.id]]);
+    expect(rows([...shut(3), move('light')])).toEqual([['s0', 's1', 's2', 'light']]);
   });
 });

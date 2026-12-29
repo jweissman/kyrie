@@ -30,7 +30,7 @@
   Observe {t}_manor_marks at {t}_manor_garden as sign noticed by lore when true "The marked stones in the garden wall are dressed in the way of {old}: the house was built, in part, of what was carried down off the hill.".
   Person {t}_manor_steward "the steward of the Hall" at {t}_manor_hall {
     Role "the steward who keeps the Hall while the family is away, a precise person with a ring of keys". Ancestry human. Background caretaker. Level 1. Peaceable. Manner stoic. Seen when hour(clock) >= 7 and hour(clock) < 21.
-    Resents "The steward looks at what you have in your hands, and then at you, for a long moment. 'I shall have to ask you to go,' the steward says, 'and not to come back.' And opens the front door, and stands by it until you do.".
+    Resents "The steward looks at what you have in your hands, and then at you. 'I shall have to ask you to go,' the steward says, 'and not to come back.' And opens the front door, and stands by it until you do.".
   }
   Topic {t}_manor_steward_house with {t}_manor_steward "Ask {{t}_manor_steward} about the Hall" when true once {
     Says "'The family is at court for the season, and the Hall is kept for them,' says {{t}_manor_steward}. 'You may look round, if you touch nothing. The library is open to anyone who can read.'".

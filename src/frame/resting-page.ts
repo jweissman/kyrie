@@ -7,6 +7,8 @@ import { Emphasis } from '../presentation/emphasis';
 import { HeldActs } from '../presentation/held-acts';
 import { Obligations } from '../presentation/obligations';
 import { PerkAsked } from '../presentation/perk-asked';
+import { Promotion } from '../presentation/promotion';
+import type { Tier } from '../presentation/glance-types';
 import { DoableJourneys } from '../presentation/doable-journeys';
 import type { MenuNode } from './menu-tree';
 import { PlaceMarks } from './place-marks';
@@ -26,7 +28,7 @@ export class RestingPage {
   static readonly most = 4;
   private readonly kept = new Map<string, unknown>();
   // reserved: how many of the four a row of the question's own has taken (SpeechOwed).
-  constructor(readonly frame: Seen, readonly menu: MenuNode, private readonly reserved = 0) {}
+  constructor(readonly frame: Seen, readonly menu: MenuNode, readonly reserved = 0) {}
   // Every choice of the scene, whoever's or whatever's it is.
   get all(): Choice[] {
     return this.once('all', () => [...Attending.all(this.menu.choices),
@@ -52,6 +54,14 @@ export class RestingPage {
     return (this.frame.leaf.glance?.offer?.rest ?? []).filter(o => o.whys?.length)
       .map(o => RestingPage.chosen(this.frame, this.all, o)).filter(c => c.command !== this.came?.command);
   }
+  // What of it is led for a reason of this tier or one before it (Promotion.tiers: what presses, what the company is
+  // about, what it needs, what the place has), and not as a way on alone, whose place is worked out by itself
+  // (OnwardRows).
+  ledFor(tier: Tier): Choice[] {
+    return this.once(`for:${tier}`, () => (this.frame.leaf.glance?.offer?.primary ?? []).flatMap((o, i) =>
+      (o.whys?.some(w => Promotion.tiers[w][0] <= tier && w !== 'deeper' && !HeldActs.idle.has(w))
+        ? this.led[i]!.slice(0, 1) : [])));
+  }
   // Whether a row leaves the place: a way or a journey, as the engine offers it, or one that turns to the rows that do.
   leaves(c: Choice): boolean {
     const ways = this.once('ways', () => {
@@ -61,7 +71,8 @@ export class RestingPage {
     });
     return !!c.command?.startsWith('focus:page:') || ways.has(c.id) || ways.has(c.command ?? '');
   }
-  golden(c: Choice): boolean { return PlaceMarks.tone(this.menu, c) === 'gold'; }
+  golden(c: Choice): boolean { return this.tone(c) === 'gold'; }
+  private tone(c: Choice): string | undefined { return this.of('tone', c, () => PlaceMarks.tone(this.menu, c)); }
   // Whether it is the aim's: its gold, or the way that the page's own need says is its way, at a risk (HeldActs.risk).
   // The last of what the engine leads with, that one lay under More… wherever the way back had the fourth row, and the
   // page that named it had no row to go by (thorn's mage at the head of the stair, twice; OR-12531).
@@ -75,11 +86,20 @@ export class RestingPage {
     });
   }
   // What gives its place among the four to nothing: the aim's gold or its way at a risk, what it waits on done here,
-  // a danger, what will not wait, and whoever has something new to say.
+  // a danger, what will not wait, whoever has something new to say, and an act begun here.
   stays(c: Choice): boolean {
-    return ['gold', 'red'].includes(PlaceMarks.tone(this.menu, c) ?? '') || c === this.pressing || c === this.word
-      || c === this.advance || this.risked(c);
+    return ['gold', 'red'].includes(this.tone(c) ?? '') || c === this.pressing || c === this.word
+      || c === this.advance || this.risked(c) || this.begun(c);
   }
+  // Whether the company stands in a room of a site.
+  get within(): boolean { return this.frame.screen.path.some(p => p.kind === 'site'); }
+  // Whether it is something here for the company to have: a wonder to take up, coins to gather.
+  prize(c: Choice): boolean {
+    return c.tone === 'thing' && (PlaceMarks.of(this.menu, [c])[c.id] ?? [])
+      .some(l => l.witnesses.some(w => w.aspects.includes('payoff')));
+  }
+  // Whether it goes on with an act the company has begun here (LeadsOn.begun).
+  begun(c: Choice): boolean { return !!c.command && !!this.frame.leaf.glance?.begun?.includes(c.command); }
   // The first that does here what the aim waits on. The box the map had marked, dug up a moment before, had given its
   // place to the way to the town, and lay under "Time" (impatient-presser-v3-9, P12 and P94; OR-12677).
   private get advance(): Choice | undefined {
@@ -129,8 +149,14 @@ export class RestingPage {
     if (map && DoableJourneys.beyond(frame.screen, { command: o.command, exit: o.choice })) { return map; }
     return { id: o.choice, label: o.label, tone: 'way', command: row?.chart ? row.does! : o.command ?? o.choice };
   }
-  private once<T>(key: string, read: () => T): T {
+  once<T>(key: string, read: () => T): T {
     if (!this.kept.has(key)) { this.kept.set(key, read()); }
     return this.kept.get(key) as T;
+  }
+  // The same of one row, which is asked of it for each way that the place could be laid (Gathering).
+  of<T>(key: string, c: Choice, read: () => T): T {
+    const rows = this.once(`row:${key}`, () => new Map<Choice, T>());
+    if (!rows.has(c)) { rows.set(c, read()); }
+    return rows.get(c) as T;
   }
 }

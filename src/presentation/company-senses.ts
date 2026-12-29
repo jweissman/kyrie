@@ -1,12 +1,13 @@
 import { Beginnings } from './beginnings';
 import type { CampaignView } from '../campaign-view';
-import { ModuleWriter, ObservationText, type Entity, type Objective,
+import { LineIndex, ModuleWriter, ObservationText, type Entity, type Objective,
   type Observation, type World } from 'kyr-lang';
 import { PlaceShelter } from '../place-shelter';
 import type { Ways } from '../process';
 import { ToldWitness, type CampaignEvent } from '../record';
 import { RegionIds } from '../region-ids';
 import { AimWords } from './aim-words';
+import { CampaignReading } from './campaign-reading';
 import { CompanyRecall } from './company-recall';
 import type { Candidate } from './promotion';
 import type { CardTable, Screen } from './screen-types';
@@ -100,6 +101,14 @@ export class CompanySenses {
     const held = Object.fromEntries(words.map(a => [a, w.number(ModuleWriter.call('persona', member, `persona_${a}`))]));
     return Object.values(held).every(v => v > 0) ? held : undefined;
   }
+  // Who plays (CampaignReading.player), and how high a word of theirs stands.
+  static player(campaign: CampaignView) {
+    const who = CampaignReading.player(campaign);
+    return who && { ...who, graded: this.graded.bind(this, campaign, who.you) };
+  }
+  private static graded(campaign: CampaignView, member: string, word: string): number | undefined {
+    return this.persona(campaign, member, [word])?.[word];
+  }
   static capable(campaign: CampaignView, actor: string, capability: string): boolean {
     const w = campaign.world;
     return w.relates('capable') && w.test(ModuleWriter.call('capable', actor, capability));
@@ -150,6 +159,11 @@ export class CompanySenses {
       && (['offers', 'sells'].some(r => w.relates(r) && w.related(r, who).length > 0)
         || w.relates('soldBy') && w.relatedTo('soldBy', who).length > 0);
   }
+  // The house of trade somebody keeps, by their sign over it: none for whoever only stands somewhere.
+  static house(campaign: CampaignView, who: string): string | undefined {
+    const at = this.kept(campaign.module, who);
+    return at && this.sign(campaign, who, at) ? at : undefined;
+  }
   // Whether someone is the company's own family (kin: the drover's son's mother), known before the life's first day.
   static family(campaign: CampaignView, who: string): boolean {
     const w = campaign.world;
@@ -187,14 +201,6 @@ export class CompanySenses {
     const w = campaign.world;
     return w.relates('woundsBound') && w.test(ModuleWriter.call('woundsBound', member));
   }
-  // Where someone offers healing (services.kyr's offers, serviceOf … healing), whose dressing binds the wounds of
-  // whoever lies senseless (FieldResolver): where they stand.
-  static healers(campaign: CampaignView): Set<string> {
-    const w = campaign.world, call = ModuleWriter.call;
-    if (!w.relates('offers') || !w.relates('serviceOf')) { return new Set(); }
-    return new Set(w.related('offers').filter(f => w.test(call('serviceOf', f.args[1]!, 'healing')))
-      .flatMap(f => w.one('at', f.args[0]!) ?? []));
-  }
   // Those of these things that grow (a stand of willow, meadowsweet), where anything does.
   static growing(campaign: CampaignView, things: Iterable<string>): Set<string> {
     const w = campaign.world;
@@ -219,7 +225,7 @@ export class CompanySenses {
     return ToldWitness.whose(world, told);
   }
   // A rule as its author wrote it, for what its words told of (WentBy).
-  static rule({ module }: CampaignView, id: string) { return module.rules?.find(r => r.id === id); }
+  static rule({ module }: CampaignView, id: string) { return LineIndex.of(module.rules).get(id); }
   // Whose words a rule's are: whoever says them, and whoever they are heard near (bound: whom it stood near).
   private static whose(rule?: { by?: string; anchor?: string; place?: string }, bound?: string): string[] {
     return [...rule?.by ? [rule.by] : [], ...rule?.anchor === 'near' ? [bound ?? rule.place ?? ''] : []];

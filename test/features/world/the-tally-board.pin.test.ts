@@ -49,13 +49,13 @@ describe('World › The tally-board', () => {
       return say(rows(s).some(x => x.id === `${way}/0:Go`) ? `${way}/0:Go` : way);
     };
     const act = async (words: string) => {
-      const way = await TalkWay.find(r, s, x => new RegExp(words, 'i').test(x.label)), found = way.o;
+      const way = await TalkWay.find(r, s, TalkWay.called(new RegExp(words, 'i'))), found = way.o;
       s = way.said;
       if (!found) { throw new Error(`${words} at ${at()}: ${rows(s).map(x => x.label).join(' | ')}`); }
       await say(found.id);
     };
     const maybe = async (words: string) => {
-      const way = await TalkWay.find(r, s, x => new RegExp(words, 'i').test(x.label)), found = way.o;
+      const way = await TalkWay.find(r, s, TalkWay.called(new RegExp(words, 'i'))), found = way.o;
       s = way.said;
       if (found) { await say(found.id); }
       return !!found;
@@ -101,7 +101,13 @@ describe('World › The tally-board', () => {
     const back = async () => {
       if (!await maybe('^Hide in the cleft|^Wait until first light')) { /* nothing hunts the way out */ }
       // Whoever stops the company on its way out is fought, and it goes on.
-      for (let i = 0; i < 6 && at() !== P('green'); i++) { if (!await maybe(`^Out to ${heart}`)) { await act('^Attack '); await lit(); } }
+      // Stopped among the trees, it goes on by the way it came.
+      const on: Record<string, string> = { wood_stones: 'wood_ride', wood_ride: 'wood_edge', wood_edge: 'green' };
+      for (let i = 0; i < 8 && at() !== P('green'); i++) {
+        const next = on[at()!.slice(P('').length)];
+        if (await maybe(`^Out to ${heart}`)) { continue; }
+        if (next) { await to(next); } else { await act('^Attack '); await lit(); }
+      }
       await to('taproom');
     };
     await to('green');
@@ -109,12 +115,12 @@ describe('World › The tally-board', () => {
     await to('shop');
     await act('^(Talk to|Ask) '); await act('^Buy a torch'); await maybe('^Buy a torch');
     await to('green'); await to('taproom');
-    // The board, by the door, as the keeper says the first time: the deep named from the town.
-    expect(told()).toMatch(/The jobs on the tally-board pay better, all of them under the woods/);
     // Someone at the fire who would come along, as the loop takes them on.
     await act('^(Talk to .*come along|.*: whether .* would come along)'); await act('to join the company');
-    // What the matter is, asked first: a stranger asks after work once the keeper has said it (OR-423).
-    await act('how things are');
+    // Who would come along, asked first: a stranger asks after work once the keeper has been asked it (OR-423, DR-510).
+    // The board's work is an aim to take up from then (28 December, DR-510; said on coming in, until then).
+    await act('who would come along');
+    expect(told()).toMatch(/what work is chalked on the board/);
     await answered();
     // The first job: whatever the board has chalked first, its kind as drawn for s0.
     const done: string[] = [];
@@ -133,7 +139,10 @@ describe('World › The tally-board', () => {
         }
         if (/put down/i.test(said) || !foundBy(k)) { await maybe('^Attack the'); await lit(); }
         // (The search, as the aim's step, is called by the aim's words: "Search the back-stone".)
-        if (/tally-stick/.test(said)) { await act('^Search (here|the )'); await act('tally-stick'); }
+        // Begun again after whatever breaks it off (beetles come to the light), until the stick is found.
+        for (let i = 0; i < 4 && /tally-stick/.test(said) && !foundBy(k); i++) {
+          await maybe('^Attack the'); await lit(); await act('^Search (here|the )'); await maybe('tally-stick');
+        }
       }
       expect([k, foundBy(k)]).toEqual([k, true]);
       expect(next()).toBe(true);

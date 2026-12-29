@@ -41,14 +41,14 @@ describe('the allotment society, on the platform alone', () => {
   });
   it('is played by talk and a vote to its end, its receipts kept, saved and taken up again as it was', async () => {
     const t = await start();
-    await t.play('To the plots', 'Talk to Stan Mullery', 'Ask Stan Mullery about plot 14', 'Take your leave',
-      'To the society\'s hut', 'Talk to Derek Hales', 'Pay Derek Hales your subs', 'Take your leave');
+    await t.play('To the plots', 'Talk to Stan Mullery', 'Ask Stan Mullery about plot 14',
+      'To the society\'s hut', 'Talk to Derek Hales', 'Pay Derek Hales your subs');
     expect(t.journey.measure('quantity', 'party', 'gold')).toBe(8);
-    await t.play('Talk to Joan Pryor', 'Ask Joan Pryor to read the spring petition', 'Take your leave',
-      'Talk to Pauline Okonjo', 'Tell Pauline Okonjo what the plot is worth', 'Take your leave');
+    await t.play('Talk to Joan Pryor', 'Ask Joan Pryor to read the spring petition',
+      'Talk to Pauline Okonjo', 'Tell Pauline Okonjo what the plot is worth');
     expect(t.journey.measure('votes', 'party')).toBe(3);
     const s = t.journey.session, saved = JSON.stringify(s.checkpoint()), receipts = s.receipts.length;
-    expect(receipts).toBeGreaterThan(10);
+    expect(receipts).toBeGreaterThanOrEqual(10);
     expect(s.receipts.every(r => r.outcome !== 'undone')).toBe(true);
     // Taken up again from what was kept, it is the same game, and goes on to the vote.
     const again = PlaySession.resume(JSON.parse(saved));

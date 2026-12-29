@@ -15,6 +15,7 @@ import { Pellam } from './support/pellam';
 import { LensPages } from './support/lens-pages';
 import { Rail } from './support/rail';
 import { Turned } from './support/turned';
+import { SetOut } from './support/set-out';
 
 // A place at a glance on the page (OWN-18, OWN-19): one column under the place's head, at most three things worth
 // doing, no foot of status and acts, no panes side by side, nothing wider or taller than the screen; Look about, Every
@@ -137,11 +138,11 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a place at a glance', () => {
       });
       const quiet = { scroll: false, panes: 0, led: true };
       await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
-      await page.click('[data-action="start"]');
+      await SetOut.now(page);
       await page.waitForSelector('[data-mode="explore"]', { timeout: 60000 });
       await Rail.earn(page);
       expect(await each(() => Glancing.quiet(page))).toEqual(sizes.map(() => quiet));
-      await d.pick(c => /^To the bridge-foot/.test(c.label), 'the bridge-foot');
+      await d.pick(c => c.id === 'exit:region__s2_green', 'the bridge-foot');
       expect(await each(() => Glancing.quiet(page))).toEqual(sizes.map(() => quiet));
       expect((await d.inspect()).glance?.arrival).toBe('first');
       await Glancing.shot(page, 'first-arrival');

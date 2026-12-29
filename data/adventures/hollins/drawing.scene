@@ -5,7 +5,7 @@ title: Behind the Wainscot
 SITUATION carpet-scene at carpet
 [id carpet_scene] [when not dark()] *The Carpet: a plain of faded red and blue wool, its pile as high as your knee and worn to the threads along the paths the giants walked, three hundred years ago. Its pattern is a garden of flowers each the size of a field. Far off across it the sofa stands like a cliff, the tea table beside it on four turned legs as tall as trees, and on the north wall a black piano, and in the west wall the great mouth of the fireplace.*
 [id carpet_night] [when dark()] *The Carpet at night, a dark field. The only light is the fire, banked red in the great grate, and the shapes of the furniture are hills against it. The wool moves round your legs in the draught, and whispers.*
-[id carpet_lady] [if lady is at carpet] [as ambience] *On the sofa above, the Lady sits with a rug over her knees, enormous and quiet, her head nodding; and the floor of the room trembles, very slightly, with her breathing.*
+[id carpet_lady] [if lady is at carpet] [as ambience] *On the sofa above, the Lady sits with a rug over her knees, enormous and quiet, her head nodding; and the floor of the room trembles, slightly, with her breathing.*
 [id carpet_cat] [if bishop is at carpet] [when prowling()] [as sign] *Out on the Carpet, between you and everything, something long and grey is lying with its paws tucked under, and its eyes, which are the size of cartwheels, are open, and turned your way.*
 ---
 THING fire: the drawing-room fire, on hearth_edge is scenery

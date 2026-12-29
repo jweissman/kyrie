@@ -31,7 +31,7 @@ AGAIN:
 HAWKER (says the hawker) (and squints). Have I seen you? I have. Pity.
 ---
 SITUATION book-burning at hour_court
-[if bookBurned] [if crowned] *On the white fire beside the petal Dame Philippa's Handbook is burning, very slowly, from one corner, page by page, the green ink going up last. The court will not take its eyes off it.*
+[if bookBurned] [if crowned] *On the white fire beside the petal Dame Philippa's Handbook is burning, slowly, from one corner, page by page, the green ink going up last. The court will not take its eyes off it.*
 ---
 EVENT ember_gives_petal when emberThanked(party) and not petalTaken(fire_petal) and not rivalHas(fire_petal) and not rectorHas(fire_petal)
 (+1 fire_petal) (Assert petalTaken(fire_petal).)

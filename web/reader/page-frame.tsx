@@ -31,7 +31,7 @@ export interface PageParts {
   // folio and the books both, so that the folio's form holds and the books' material is laid over it.
   theme?: 'folio' | 'books';
   // What stands behind the page as the engine hints it (PageHints.backdrop): drawn by the frame under whatever the page
-  // sets in its background (an instrument, the sky), never chosen by the page (creation's curtain, OR-1800).
+  // sets in its background (an instrument, the sky), never chosen by the page (creation's sky, OR-13303).
   backdrop?: Kind;
 }
 export type Slot = 'background' | 'header' | 'narrative' | 'menu' | 'rail';

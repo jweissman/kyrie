@@ -40,7 +40,8 @@ export class ComposedGo {
           onConsider={ComposedGo.none} onChoose={() => change(true)} />];
     const { className, attrs, rail, backdrop } = frame, shown = HeroPage.parts(hero);
     return { kind: 'creation', className: `${className ?? ''} hero-page`, ...attrs ? { attrs } : {}, rail,
-      ...backdrop ? { backdrop } : {}, body: 'hero-col composed-go', background: shown.background,
+      ...backdrop ? { backdrop } : {}, body: 'hero-col composed-go',
+      background: shown.background,
       header: <>{c && <StagesRail.View stages={c.stages} at="go" label="The making's stages" go={id => app.opening.to(id as never)} />}
         {shown.header}</>,
       narrative: changing && c ? <p className="ask">{Typography.curl(c.change.ask)}</p> : shown.narrative,

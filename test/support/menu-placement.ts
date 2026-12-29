@@ -2,6 +2,7 @@
 import type { Page } from 'playwright-core';
 import { MonoDriver } from './mono-driver';
 import { Rail } from './rail';
+import { SetOut } from './set-out';
 
 // Where each page draws its primary action menu (OR-305, the owner's cold play of 24 November: "the global page
 // template owns the primary action menu's placement, layout and behaviour; no screen decides it for itself"). The
@@ -29,8 +30,9 @@ export class MenuPlacement {
       const W = innerWidth, H = innerHeight;
       const menus = Array.from(document.querySelectorAll('[data-menu]')).filter(m =>
         !m.parentElement?.closest('[data-menu]') && !m.closest('[aria-hidden="true"]'));
+      // The × a page is left by stands in the page's corner, no row of its column (DR-540).
       const rows = menus.flatMap(m => Array.from(m.querySelectorAll('.choice-row, [data-act], button')))
-        .map(e => e.getBoundingClientRect()).filter(r => r.width > 2 && r.height > 2 && r.bottom > 0 && r.top < H
+        .filter(e => !e.matches('[data-control="page-away"]')).map(e => e.getBoundingClientRect()).filter(r => r.width > 2 && r.height > 2 && r.bottom > 0 && r.top < H
           && r.right > 0 && r.left < W);
       if (!rows.length) { return undefined; }
       const x = Math.min(...rows.map(r => r.left)), y = Math.min(...rows.map(r => r.top));
@@ -57,17 +59,20 @@ export class MenuPlacement {
     await MonoDriver.enter(page, '[data-action="begin"]'); await page.waitForSelector('[data-mode="begin"]');
     await at('begin');
     await page.goto(`file://${site}/mono.html?world=kite&render=painted`); await page.waitForSelector('[data-mode="create"]');
+    // Its first page, three large cards across the page (OR-13304), and the first of its pages that has rows.
+    await at('presenting');
+    await page.click('[data-option="she"]'); await page.waitForSelector('.creation[data-page="sign"]');
     await at('creation');
     // The opening, asked for as automation is otherwise spared it: its first beat, once its way on has appeared.
     await page.goto(`file://${site}/mono.html?world=kite&opening&render=painted`); await page.waitForSelector('[data-mode="create"]');
-    await page.click('[data-action="start"]');
+    await SetOut.now(page);
     await page.waitForSelector('[data-mode="prologue"]', { timeout: 120000 });
     await page.waitForSelector('[data-action="beat"]', { state: 'attached' }); await page.waitForTimeout(2000);
     await at('opening');
     // The game the opening began let go of, so that the next country is made afresh (a kept game is taken up).
     await page.evaluate(() => localStorage.clear());
     await page.goto(`file://${site}/mono.html?world=a1&origin=kin&render=painted`); await page.waitForSelector('[data-mode="create"]');
-    await page.click('[data-action="start"]');
+    await SetOut.now(page);
     await page.waitForSelector('[data-mode="explore"]', { timeout: 120000 }); await d.settle();
     await at('scene');
     // The surfaces a player earns (the lenses, the map, the book: OR-1245, hidden under compactification until found)

@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { SiteBuild } from '../src/cli/site-build';
 import { MonoBrowser } from './support/mono-browser';
+import { SetOut } from './support/set-out';
 
 // What someone answers is read from its first words, whatever it brings with it (M22's second review, OR-40: Fox's
 // reply to the letter had been pushed off the top of the conversation, "You know now" and "A new aim" whole beneath
@@ -23,7 +24,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('an answer that brings an aim', () =
     const { page, errors, driver } = await MonoBrowser.page(browser, { width: 390, height: 844 },
       { site, pointer: false, query: '?world=a1&origin=kin' });
     await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
-    await page.click('[data-action="start"]');
+    await SetOut.now(page);
     await page.waitForSelector('[data-mode="explore"]', { timeout: 120000 });
     await driver.go('s2_green'); await driver.talk();
     await page.click('.surface .portraits [data-subject="region__s2_merchant"] .portrait'); await driver.settle();

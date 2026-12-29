@@ -1,3 +1,4 @@
+import { ItemNames } from 'kyr-lang';
 import type { Choice } from './choice-list';
 import { RowPerson } from './row-person';
 import type { Screen } from './screen-types';
@@ -28,8 +29,7 @@ export class Kindling {
         ?? acts.find(a => a.command && a.does === 'use_item' && a.bound?.includes(i.ownerName));
       // "a torch", "the lantern", but "Garth's spare torch" as it is named, and "your torch" as it is (it had read
       // "light a your torch").
-      const name = /^(the|a|an|your) /i.test(i.name) ? i.name.toLowerCase() : /^[A-Z]\w*'s /.test(i.name) ? i.name
-        : `a ${i.name.toLowerCase()}`;
+      const name = /^(the|a|an|your) /i.test(i.name) ? i.name.toLowerCase() : ItemNames.called(i.name);
       return own?.command ? [{ id: `light:${i.id}`, label: RowPerson.does(screen, { id: i.owner, name: i.ownerName }, `light ${name}`), tone: 'item' as const,
         command: own.command, about: i.description }] : [];
     }).filter((c, n, all) => all.findIndex(o => o.label === c.label) === n), this.castLight(screen))
@@ -43,12 +43,19 @@ export class Kindling {
     return lamp ? [{ id: 'light:lamp', label: 'Fill a lantern and light it', tone: 'item' as const,
       command: lamp.command! }] : [];
   }
-  // And a caster with a spell that gives light casts it there, if it can now (see Illumination).
+  // And a caster with a spell that gives light casts it there, if it can now (see Illumination): on the first it may be
+  // cast on, for it goes about with them and lights the company, and on another is no other thing to do (a place's page
+  // had held a row for each of them, OR-13338).
   private static castLight(screen: Screen): Choice[] {
+    const cast = new Set<string>();
     return screen.party.flatMap(m => m.acts.filter(a => a.light).flatMap((a): Choice[] => {
       const can = [a, ...a.children ?? []].find(x => x.command && !x.disabled);
-      return can ? [{ id: `light:${m.id}:${a.key}`, label: RowPerson.does(screen, m, `cast ${a.label}`), tone: 'spell',
-        command: can.command!, ...a.about ? { about: a.about } : {}, ...SpellSchools.field(can.targets) }] : [];
+      const spell = `${m.id}|${can?.binds?.technique ?? a.key}`;
+      if (!can || cast.has(spell)) { return []; }
+      cast.add(spell);
+      return [{ id: `light:${m.id}:${a.key}`, label: RowPerson.does(screen, m, `cast ${a.label}`), tone: 'spell',
+        command: can.command!, ...can.does ? { does: can.does } : {}, ...can.binds ? { binds: can.binds } : {},
+        ...a.about ? { about: a.about } : {}, ...SpellSchools.field(can.targets) }];
     }));
   }
 }

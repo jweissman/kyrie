@@ -93,13 +93,15 @@ describe('kite at a glance', () => {
     expect(glance.acts.slice(0, 2).map(a => a.why)).toEqual(['named', 'kin']);
     Kite.drawn(Kite.g, glance);
   });
-  it('at nightfall leads with the aim, marked for the dark, and the way to a bed', async () => {
+  // A bed the company can pay for comes before a step out under the night sky (29 December: OR-13428, DR-510); the
+  // aim's way had come first, marked for the dark, and is the gold still.
+  it('at nightfall leads with the way to a bed, and then the aim, marked for the dark', async () => {
     const glance = await Kite.g.choose(/^wait_for_dark(\(|$)/);
     expect(glance.arrival).toBe('stay');
-    const [bridge, inn] = glance.acts;
-    expect(bridge).toMatchObject({ choice: 'exit:region__s5_s2_way', why: 'named' });
-    expect(bridge!.marks.map(m => m.kind)).toContain('night');
+    const [inn, bridge] = glance.acts;
     expect(inn).toMatchObject({ choice: 'exit:region__s2_taproom', why: 'night', tier: 2 });
+    expect(bridge).toMatchObject({ choice: 'exit:region__s5_s2_way', why: 'named', continues: true });
+    expect(bridge!.marks.map(m => m.kind)).toContain('night');
   });
   it('comes back at night to its night line, whole, and nothing said to have changed', async () => {
     await Kite.g.to('region__s5_s2_way');

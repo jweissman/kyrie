@@ -104,7 +104,7 @@ Manner cheerful.
 *A brown man with a drum on a strap between his knees taps out something on its rim, and stops, and looks at his fingers as if they had done it by themselves.*
 MARO (he says). Maro Tilt, of the Marches. I play. I went to the Annex for a face and the clerk said a drum is not a trade; I said a drum is all of them. He said he was very sorry. They are all very sorry.
 *He taps once more, softly.*
-MARO. I am told I may not drum in the Hospice. I am drumming very quietly.
+MARO. I am told I may not drum in the Hospice. I am drumming quietly.
 AGAIN:
 *Maro Tilt taps the rim of his drum once, as one says hello with a finger.*
 ---
@@ -188,7 +188,7 @@ EVENT gt_fate_quill once when newsHour() and not gt_lens_bought(party)
 *Of Cyprian Lorimer: he sold the last of the lenses at the Drawing to a party of Heron-clerks, at twice the price, who held them up to the Chapel door and said they could see the whole matter quite clearly. He is putting up his prices for the next.*
 ---
 EVENT gt_fate_maro once when newsHour()
-*Of Maro Tilt: on the last night he drummed, very softly, in the Hospice, and the Mother did not stop him; and in the Square a Watch domino was seen to tap, once, on the Gatehouse door, in time.*
+*Of Maro Tilt: on the last night he drummed, softly, in the Hospice, and the Mother did not stop him; and in the Square a Watch domino was seen to tap, once, on the Gatehouse door, in time.*
 ---
 EVENT gt_fate_tibb_said_yes once when newsHour() and gt_face_yes(party) and not faceTaken(party)
 *Of Mother Tibb: you told her you would take the face, and did not, and she has not mentioned it. She goes on Thursdays to the stall in the Drip all the same, and buys two rolls.*

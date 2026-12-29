@@ -6,14 +6,11 @@ import type { SceneSubject } from '../../../src/presentation/scene';
 import type { ExitRow, Screen } from '../../../src/presentation/screen-types';
 import type { ReaderApp } from '../reader-app';
 import { Typography } from '../../../src/presentation/typography';
-import { Scenery } from '../../../src/ui/scenery';
 import { Likeness } from '../../../src/paintings/likeness';
 import { Words } from '../../../src/presentation/words';
 import { Act, type Draw } from './act';
 import { Told } from './told';
-import { GlanceStage } from './glance';
 import { SceneTold } from '../../../src/frame/scene-told';
-import { Raised } from './raised';
 import { ChoiceRow } from './choice-row';
 import { Fold } from '../../../src/presentation/fold';
 import { Guidance } from '../guidance';
@@ -21,33 +18,12 @@ import { Guidance } from '../guidance';
 // A way out of a place, with every choice that goes by it (go; open it first; look at what is on it).
 export interface Way { exit: ExitRow; choices: Choice[] }
 
-// Standing somewhere (OWN-18, OWN-19). Across the head of the stage, the place as it looks (its painting, where one
-// fits, dimming into the stage) with its name, where and when set on it; under it, one column: the place at a glance
-// (see GlanceStage), what the engine leads with where the company stands. The whole telling with everyone and
-// everything here, every way, and yourself are each a sheet raised over it by one touch (Look about, Every way, More:
-// see Raised), so that the page shows what is perceived now and what is worth doing now, and nothing written is lost.
-// A town square, a road in the wild and a cellar in the dark share this one shape but are lit differently: a
-// settlement's head is its lane or market, the wild's its land under the hour's sky, a site's the ruin, and the dark
-// has no painting at all, only the little the company can see.
+// The parts of a place on the page (OWN-18, OWN-19): who and what is here, a subject's plate, a way out and its
+// acts, the country's painting at a place's head, and the kind of place for its lighting (a settlement, a site, the
+// wild). The resting scene draws them (WorldStage, GlanceStage). The page this once made of its own (a head across
+// the stage and one column under it) was drawn by nothing and is gone (28 December, OR-2540): a page is the one
+// frame's.
 export class PlaceStage {
-  static View({ app }: { app: ReaderApp }) {
-    const frame = app.state.frame!, screen = frame.screen, draw = Act.draw(app);
-    const view = screen.dark ? undefined : Scenery.of(screen), up = Raised.up(app);
-    return (
-      <article className={`scene-page glance-page kind-${PlaceStage.kind(screen)}${screen.dark ? ' dark' : ''}`
-        + `${up ? ` raised-${up}` : ''}`} id="page">
-        <header className={`place-head${view ? ' painted' : ''}`}>
-          {view && <PlaceStage.Country view={view} />}
-          <div className="title-block"><Told.Heading frame={frame} app={app} /></div>
-        </header>
-        <section className="scene" aria-label="The place">
-          <div className="measure">{frame.leaf.glance ? <GlanceStage.View app={app} draw={draw} />
-            : <div className="telling"><Told.Place app={app} here={<PlaceStage.Here app={app} draw={draw} />} /></div>}
-          </div>
-        </section>
-      </article>
-    );
-  }
   // What kind of place this is, for its lighting: a settlement, a site, or the wild.
   static kind(screen: Screen): 'settlement' | 'site' | 'wild' {
     const kinds = screen.path.map(p => p.kind);

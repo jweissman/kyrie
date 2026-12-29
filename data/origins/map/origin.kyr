@@ -22,7 +22,7 @@ Module origin "A dead man's map" {
   // Found once, it is found for good: sold, as its lid asks to be, it had set the search going again (tazegoze's cleric
   // came back to the stones for days).
   Relation crossFound(group).
-  Objective marked when reasonKnown(party) and not carries(party, cache) and not crossFound(party) toward delving "The dead man's map marks {delving}, out in {where}, with a cross at its door. Search there.".
+  Objective marked when reasonKnown(party) until carries(party, cache) or crossFound(party) toward delving "The dead man's map marks {delving}, in {where}, with a cross at its door. Search there.".
   // Found, it is seen through, and said: the cross on the map had given a box the catalog calls empty, with no word of
   // it and nothing for the finding (round 7, K 139-142).
   Rule cache_opened when carries(party, cache) once says "The box is heavier than it looks. The stones on its lid are real enough to sell. Inside is only a fold of paper: the drover's mark and a crossed-out name." { Assert crossFound(party). }

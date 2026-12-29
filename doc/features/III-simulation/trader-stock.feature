@@ -27,18 +27,19 @@ Feature: Traders with real stock, means, tastes and ways to restock
     When: M22-beta, Game
 
   @OR-12758 @P2 @defect
-  Scenario: Whoever keeps a shop has Trade on the first page of their talk, and each page says which of how many it is
+  Scenario: Whoever keeps a shop has Trade on the first page of their talk
     Wanted: Ziven's "Something else…" gave one new row a turn, with no count, and Trade came on the fourth, so that a torch
       cost a reader seven presses; and Back from the goods came to a page of the talk without it, as if trading were over |
       careful-reader-v3-13, P71 and P85 to P88, 27 December
     Spec: test/small/trade-in-reach.test.ts
     In: a shopkeeper's talk
-    Test: has Trade on its first page, after what there is to say, and every page counted
+    Test: has Trade on its first page, after what there is to say, and one name for the turn on every page
     Status: closed (27 Dec, cold13-1227): Trade stands on the first page of whoever has wares, in the place of the last
       row there that bears no colour, else of the last whose colours other rows of the page bear too; never of care, of
       what pays, or of a question that weighs. Where none can give way it leads the second page, and where the page sells
-      a thing the company lacks, that row stands for it. The turn says "Something else… (1 of 2)", and "Ask Ziven to go
-      on" stands on the first page alone. Adds to DR-405, which gave Trade the first page only where there was room
+      a thing the company lacks, that row stands for it. "Ask Ziven to go on" stands on the first page alone. Adds to
+      DR-405, which gave Trade the first page only where there was room. The turn said "Something else… (1 of 2)" until
+      29 Dec (OR-12258): "(1 of 16)" told a returning player nothing to go by, and it is "Something else…" on every page
     When: M22-beta, Game
 
   Scenario: A deal is marked from the talk to the sale itself

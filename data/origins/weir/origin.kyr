@@ -70,7 +70,7 @@ Module origin "Your aunt's weir" {
   }
   // The life's own errand (OR-247: the lease was in the pack and never an aim, and the sea-gate's story took the life
   // over): the weir is the company's, and kept by lifting its trap and selling what is in it, Nest's way.
-  Objective weir_lift when reasonKnown(party) and not done(lift_trap) and not sold(party) toward weir by hamletgreen "Lift the trap at Tegwen's eel-weir. It is below {hamlet}, and Nest says it wants lifting every morning.".
+  Objective weir_lift when reasonKnown(party) and not sold(party) until done(lift_trap) toward weir by hamletgreen "Lift the trap at Tegwen's eel-weir. It is below {hamlet}, and Nest says it wants lifting every morning.".
   Objective weir_sell when done(lift_trap) and not sold(party) toward nest "Bring the creel of eels from Tegwen's weir to Nest, and sell it her: she takes them to {town}.".
   Goal false.
 }

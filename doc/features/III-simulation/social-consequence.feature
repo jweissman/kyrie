@@ -5,13 +5,13 @@
 Feature: Words that change bonds, chances and what is going on
 
   Scenario: Nothing said to the witness, a blameless man is turned from her door
-    Spec: test/small/missing-bell.test.ts
+    Spec: test/missing-bell.test.ts
     In: the missing bell
     Test: left unsaid, has the tinker turned from the door
 
   @OR-12576 @P2 @direction
   Scenario: A beaten band belonged to something larger, which comes
-    Spec: test/small/somebody-behind.test.ts
+    Spec: test/somebody-behind.test.ts
     In: somebody behind a band
     Test: asks after the two at the inns, then sends three to the company on the road, who name a price
     Wanted: "a group that you defeated turns out to have a larger institution around it and they come to attack you". A

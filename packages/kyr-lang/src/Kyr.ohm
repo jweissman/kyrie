@@ -90,7 +90,9 @@ Kyr <: KyrEffect {
          | "near" term -- near
          | "beside" ident WayEnd? -- beside
          | "within" term -- within
-  Objective = "Objective" ident "when" Predicate ObjectiveUntil? ObjectiveToward? string "."
+  Objective = "Objective" ident ObjectiveAfter? "when" Predicate ObjectiveUntil? ObjectiveToward? string "."
+  // The aim it is the next step of (OR-12937): that one ended, a player who followed it follows this one.
+  ObjectiveAfter = "after" ident
   ObjectiveUntil = "until" Predicate
   ObjectiveToward = "toward" NonemptyListOf<ident, ","> ObjectiveRoute?
   ObjectiveRoute = "by" ident
@@ -214,7 +216,9 @@ Kyr <: KyrEffect {
   RiddleEnd = RiddleWrong RiddleSolved "}"
   RiddleAsks = "Asks" string RiddleTeaches
   RiddleTeaches = "teaches" ident "."
-  RiddleAnswer = "Answer" ident string RiddleSays
+  // An answer is said, one of them rightly; or tried by a check, right where the check is made (a trial).
+  RiddleAnswer = "Answer" ident string RiddleReply
+  RiddleReply = RiddleBy | RiddleSays
   RiddleSays = RiddleRight? string "."
   RiddleRight = "rightly"
   RiddleRecall = "Recall" ident string RiddleBy

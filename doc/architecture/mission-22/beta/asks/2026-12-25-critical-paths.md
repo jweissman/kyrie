@@ -72,8 +72,8 @@ The owner's message, word for word, with the review it passed on (its links made
 > |---|---|
 > | `knowledge-provenance` | [heard-not-seen.test.ts](../../../../../test/small/heard-not-seen.test.ts) distinguishes hearing, witnessing and named speech. |
 > | `word-given` | [word-given.test.ts](../../../../../test/small/word-given.test.ts) exercises delegated authority, expiry and breaking an agreement. |
-> | `repair` | [town-standing.test.ts](../../../../../test/small/town-standing.test.ts#L66) exercises paying for repairs and the thatch subsequently being mended. |
-> | `standing` | [town-standing.test.ts](../../../../../test/small/town-standing.test.ts#L161) exercises standing changing merchant prices. |
+> | `repair` | [town-standing.test.ts](../../../../../test/town-standing.test.ts#L66) exercises paying for repairs and the thatch subsequently being mended. |
+> | `standing` | [town-standing.test.ts](../../../../../test/town-standing.test.ts#L161) exercises standing changing merchant prices. |
 > | `containers` | [opened-box.test.ts](../../../../../test/small/opened-box.test.ts) exercises concealed contents, opening and retrieval. |
 > | `holdings` | [house-grows.test.ts](../../../../../test/small/house-grows.test.ts) exercises a maintained holding, expansion, use, persistence and replay. |
 >

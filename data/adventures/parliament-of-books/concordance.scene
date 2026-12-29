@@ -69,7 +69,7 @@ EVENT concordance_sewn when haskSewing(hask) and watch(clock) >= sewingFrom(hask
 PERSON concordance: the Concordance of Every Word, at hex_concordance
 Role "the book that knows where every word in the Library occurs". Peaceable. Pronouns it. Manner stoic.
 Seen when concordanceRestored(concordance).
-*The great book is whole, its spine closed over new thread, its red columns still, and from it comes every word at once, very quietly, in order:*
+*The great book is whole, its spine closed over new thread, its red columns still, and from it comes every word at once, quietly, in order:*
 CONCORDANCE. Abacus. Abandon. Abase.
 *Then, on purpose:*
 CONCORDANCE. Thank you.

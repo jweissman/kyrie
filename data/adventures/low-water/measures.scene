@@ -8,7 +8,7 @@ SITUATION square-scene at measures_square
 [id square_scene_again] [when familiar(measures_square)] *Measures Square, the Office down one side and the Sounding up the other, and the old fountain brimming between them.*
 [id fountain_hums] [when starved(reckoner)] *The fountain in the square is humming, low and steady, and the water in its basin stands up in fine rings.*
 [id fountain_humming] [when humming(ammerlin)] *The fountain in the square is humming, low and steady, and children are standing round it with their hands on its rim, feeling it.*
-[id fountain_still] [when broken(reckoner)] *The fountain in the square brims as it always has. Something about it has changed and it takes you a while to know what: the water in the basin no longer trembles, very faintly, as all the water in the Bowl did. It is only water now.*
+[id fountain_still] [when broken(reckoner)] *The fountain in the square brims as it always has. Something about it has changed and it takes you a while to know what: the water in the basin no longer trembles, faintly, as all the water in the Bowl did. It is only water now.*
 ---
 // The Office.
 SITUATION hall-scene at office_hall
@@ -121,7 +121,7 @@ RUAN. They're saying the Office knew. That there was a clerk who'd measured it. 
 *He looks at you.*
 RUAN. Do you?
 > [id ruan_bells] [once] [when complete(reckoner)] Ask Ruan Tell what people made of the bells
-*'Every bell in the Bowl, and nobody pulling. My cellar rang like a cart of pans. The carters' horses broke their tethers on the Rim.' He sets down a measure-jug very carefully, as if it might start ringing too.*
+*'Every bell in the Bowl, and nobody pulling. My cellar rang like a cart of pans. The carters' horses broke their tethers on the Rim.' He sets down a measure-jug carefully, as if it might start ringing too.*
 RUAN (CONT'D). Precentor Penhale was in here at dawn saying the dead had risen. Then the Ward came in saying the Mere had gone down six spans in a breath, and Penhale went quiet, and had a brandy, which he never does.
 > [id ruan_hum] [once] [when humming(ammerlin) or fifthRestored(bowl)] Ask Ruan Tell about the fountains
 RUAN (CONT'D). Purring.

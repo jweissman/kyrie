@@ -3,6 +3,8 @@
 // {!hire}, {!hiring}, the traveller's {!name} and {!role}).
 // Why the company has come, said as it arrives, as a module of its own so it stands apart from the town: one
 // `contact` for each old acquaintance sent word to (an entity of its own), `told` what each sent word of.
+:: alongshe "Ask {{id}} whether she would come along"
+:: alonghe "Ask {{id}} whether he would come along"
 --- arrival
 Module arrival "Why the company came" {
   Entity party: group "Your company".
@@ -21,13 +23,16 @@ Module arrival "Why the company came" {
 // {who} and {where} are the inn's traveller and the inn; or another of the town's and theirs, where the one who comes is
 // of the traveller's own calling (TownHires.other). Both are the module's to name whoever comes, so that a country kept
 // is the same for all who come into it (RegionHeld).
+// One who has been of the company is no stranger looking for work, whoever's side they are by now: gone back to a wall
+// for his father's sake, Giles had been offered that evening as one at the well, where he did not stand (OR-13344).
 --- hiring
   Place inn "The inn" is room.
 --- hiring if another
   Place whereabouts "Where they are" is room.
 --- hiring
   Initially Assert tellsWhere(hire, {who}, {where}).
-  Observe hiring at inn as feature when not willing({who}, party) and not travelsWith({who}, party) {!hiring}.
+  Observe hiring at inn as feature when not willing({who}, party) and not travelsWith({who}, party) and not stale(hire) {!hiring}.
+  Observe hiring_parted at inn as feature when partedFrom({who}, party) and heardParted({who}) and at({who}, ?where) and distinct(?where, inn) {!parted}.
   Rule hire_taken when travelsWith({who}, party) and not stale(hire) { Assert stale(hire). }
 --- end
   Goal false.
@@ -38,7 +43,7 @@ Module arrival "Why the company came" {
 --- traveller
   Person {id} {!name} at {at} { Role {!role}. Ancestry {ancestry}. Calling {calling}. Peaceable.{!pronouns} }
   Initially Set hire({id}) to {hire}.
-  Topic {id}_brings with {id} "Ask {{id}} whether {they} would come along" when true once {
+  Topic {id}_brings with {id} "Ask {{id}} whether {they} would come along" when not shuns({id}, actor) once {
     Says "'{brings} If you are going anywhere, I would come along. {hire} coin, and my board.'".
     On discuss { Assert willing({id}, actor). Assert toldMatter({id}, actor). }
   }
@@ -67,7 +72,8 @@ Module arrival "Why the company came" {
 // uneasy.kyrt). Each section is somebody at a place where such a one would be ("if shrine"), with a reason of their own
 // to be asking for work and a price a first errand pays, said in three sentences at the most. The place is one the life
 // does not begin at, and nothing marks the way to them until the company has been there or was told of them, so the
-// town's first page says nothing of them.
+// town's first page says nothing of them. One who will not go along with the company (people.kyr's shuns) is not to be
+// asked, so that nobody says "Gladly" and stays where they are (OR-13170).
 // {id} is theirs, {he} or {she} their name as they present, {at} where they stand; {t} the town's id, {merchant} its
 // merchant's name, and ">> called" how they are spoken of by one who names them. "if shrine", "if shop", "if edge"
 // (where the wild begins: the edge of the old woods, or the hill-path to the old stones), "if stones" (the fallen
@@ -78,7 +84,7 @@ Module arrival "Why the company came" {
 >> called a mystic
   Person {id} "{she}" at {at} { Role "a mystic on a stool by the counter, who tells {merchant}'s honest customers from the others". Ancestry human. Calling mystic. Level 1. Peaceable. Manner acerbic. Pronouns she. }
   Initially Set hire({id}) to 6.
-  Topic {id}_ask with {id} "Ask {{id}} whether she would come along" when knowsWhereabouts(actor, {id}) once {
+  Topic {id}_ask with {id} {!alongshe} when knowsWhereabouts(actor, {id}) and not shuns({id}, actor) once {
     Says "'Gladly,' she says. 'Yesterday a customer asked for {{t}_merchant}'s opinion of her, and I gave it. Six coin.'".
     On discuss { Assert willing({id}, actor). }
   }
@@ -86,7 +92,7 @@ Module arrival "Why the company came" {
 >> called a mystic
   Person {id} "{she}" at {at} { Role "a mystic, sitting as far out of the town as the path allows". Ancestry human. Calling mystic. Level 1. Peaceable. Manner compassionate. Pronouns she. }
   Initially Set hire({id}) to 6.
-  Topic {id}_ask with {id} "Ask {{id}} whether she would come along" when knowsWhereabouts(actor, {id}) once {
+  Topic {id}_ask with {id} {!alongshe} when knowsWhereabouts(actor, {id}) and not shuns({id}, actor) once {
     Says "'A man prayed in silence for his brother's field, and I heard it from here,' she says. 'Six coin, and let it be before I meet the brother.'".
     On discuss { Assert willing({id}, actor). }
   }
@@ -94,7 +100,7 @@ Module arrival "Why the company came" {
 >> called a nun
   Person {id} "{she}" at {at} { Role "a nun from a house in the hills, sweeping a floor that is already clean". Ancestry human. Calling monk. Level 1. Peaceable. Manner stoic. Pronouns she. }
   Initially Set hire({id}) to 6.
-  Topic {id}_ask with {id} "Ask {{id}} whether she would come along" when knowsWhereabouts(actor, {id}) once {
+  Topic {id}_ask with {id} {!alongshe} when knowsWhereabouts(actor, {id}) and not shuns({id}, actor) once {
     Says "'For the price of a beam,' she says. 'Our roof came in with the snow. Six coin.'".
     On discuss { Assert willing({id}, actor). }
   }
@@ -102,7 +108,7 @@ Module arrival "Why the company came" {
 >> called a monk
   Person {id} "{he}" at {at} { Role "a monk with a shaved head, standing by the path with his eyes shut". Ancestry human. Calling monk. Level 1. Peaceable. Manner grim. Pronouns he. }
   Initially Set hire({id}) to 7.
-  Topic {id}_ask with {id} "Ask {{id}} whether he would come along" when knowsWhereabouts(actor, {id}) once {
+  Topic {id}_ask with {id} {!alonghe} when knowsWhereabouts(actor, {id}) and not shuns({id}, actor) once {
     Says "'My abbot sent me out for a year to learn patience,' he says. 'I have seven months left, and I would sooner walk them. Seven coin, for the house.'".
     On discuss { Assert willing({id}, actor). }
   }
@@ -110,7 +116,7 @@ Module arrival "Why the company came" {
 >> called a singer
   Person {id} "{she}" at {at} { Role "a singer in black, with nobody to sing for". Ancestry human. Calling bard. Level 1. Peaceable. Manner acerbic. Pronouns she. }
   Initially Set hire({id}) to 6.
-  Topic {id}_ask with {id} "Ask {{id}} whether she would come along" when knowsWhereabouts(actor, {id}) once {
+  Topic {id}_ask with {id} {!alongshe} when knowsWhereabouts(actor, {id}) and not shuns({id}, actor) once {
     Says "'I was sent for to sing at a burial, and he got better,' she says. 'Six coin, and I'll sing at yours for nothing.'".
     On discuss { Assert willing({id}, actor). }
   }
@@ -118,7 +124,7 @@ Module arrival "Why the company came" {
 >> called a singer
   Person {id} "{he}" at {at} { Role "a singer on a milestone, trying one line over and over". Ancestry human. Calling bard. Level 1. Peaceable. Manner cheerful. Pronouns he. }
   Initially Set hire({id}) to 6.
-  Topic {id}_ask with {id} "Ask {{id}} whether he would come along" when knowsWhereabouts(actor, {id}) once {
+  Topic {id}_ask with {id} {!alonghe} when knowsWhereabouts(actor, {id}) and not shuns({id}, actor) once {
     Says "'That town has had all nine of my songs twice,' he says. 'Six coin, and I'll come and see the tenth happen.'".
     On discuss { Assert willing({id}, actor). }
   }
@@ -126,7 +132,7 @@ Module arrival "Why the company came" {
 >> called a ranger
   Person {id} "{she}" at {at} { Role "a ranger with a strung bow, reading the ground by the path". Ancestry human. Calling ranger. Level 1. Peaceable. Manner acerbic. Pronouns she. }
   Initially Set hire({id}) to 7.
-  Topic {id}_ask with {id} "Ask {{id}} whether she would come along" when knowsWhereabouts(actor, {id}) once {
+  Topic {id}_ask with {id} {!alongshe} when knowsWhereabouts(actor, {id}) and not shuns({id}, actor) once {
     Says "'I took four gentlemen to see the stones last summer, and they were to send the money,' she says. 'Seven coin, and I have it first.'".
     On discuss { Assert willing({id}, actor). }
   }
@@ -134,7 +140,7 @@ Module arrival "Why the company came" {
 >> called a ranger
   Person {id} "{he}" at {at} { Role "a ranger with a wolfskin over his arm, waiting on {merchant}'s best price". Ancestry human. Calling ranger. Level 1. Peaceable. Manner stoic. Pronouns he. }
   Initially Set hire({id}) to 6.
-  Topic {id}_ask with {id} "Ask {{id}} whether he would come along" when knowsWhereabouts(actor, {id}) once {
+  Topic {id}_ask with {id} {!alonghe} when knowsWhereabouts(actor, {id}) and not shuns({id}, actor) once {
     Says "'Two coin for a whole wolf, and it killed both my dogs,' he says. 'I would sooner walk, for six and my board.'".
     On discuss { Assert willing({id}, actor). }
   }
@@ -142,7 +148,7 @@ Module arrival "Why the company came" {
 >> called a mage
   Person {id} "{she}" at {at} { Role "a mage on her knees, taking a rubbing of an old carving". Ancestry human. Calling mage. Level 1. Peaceable. Manner cheerful. Pronouns she. }
   Initially Set hire({id}) to 6.
-  Topic {id}_ask with {id} "Ask {{id}} whether she would come along" when knowsWhereabouts(actor, {id}) once {
+  Topic {id}_ask with {id} {!alongshe} when knowsWhereabouts(actor, {id}) and not shuns({id}, actor) once {
     Says "'I have read eleven books about whoever cut this,' she says, 'and none of the authors went down the steps. Six coin, and I'll hold the lamp.'".
     On discuss { Assert willing({id}, actor). }
   }
@@ -150,7 +156,7 @@ Module arrival "Why the company came" {
 >> called who is good with locks
   Person {id} "{she}" at {at} { Role "a young traveller with a padlock in her lap, opening it and shutting it". Ancestry human. Calling thief. Level 1. Peaceable. Manner cheerful. Pronouns she. }
   Initially Set hire({id}) to 6.
-  Topic {id}_ask with {id} "Ask {{id}} whether she would come along" when knowsWhereabouts(actor, {id}) once {
+  Topic {id}_ask with {id} {!alongshe} when knowsWhereabouts(actor, {id}) and not shuns({id}, actor) once {
     Says "'I was asked to see to a lock in this town, and then asked where I learned,' she says. 'Six coin, and I'd like to be on the road before that gets about.'".
     On discuss { Assert willing({id}, actor). }
   }
@@ -158,7 +164,7 @@ Module arrival "Why the company came" {
 >> called a locksmith
   Person {id} "{he}" at {at} { Role "a locksmith with very clean hands, keeping well away from the strongbox". Ancestry human. Calling thief. Level 1. Peaceable. Manner proud. Pronouns he. }
   Initially Set hire({id}) to 7.
-  Topic {id}_ask with {id} "Ask {{id}} whether he would come along" when knowsWhereabouts(actor, {id}) once {
+  Topic {id}_ask with {id} {!alonghe} when knowsWhereabouts(actor, {id}) and not shuns({id}, actor) once {
     Says "'I opened it when {{t}_merchant} lost the key, and it is counted every time I come in,' he says. 'Seven coin, and they can stop.'".
     On discuss { Assert willing({id}, actor). }
   }
@@ -166,7 +172,7 @@ Module arrival "Why the company came" {
 >> called a soldier
   Person {id} "{he}" at {at} { Role "a soldier at the back of the shrine, with his helmet in his lap". Ancestry human. Calling warrior. Level 1. Peaceable. Manner stoic. Pronouns he. }
   Initially Set hire({id}) to 6.
-  Topic {id}_ask with {id} "Ask {{id}} whether he would come along" when knowsWhereabouts(actor, {id}) once {
+  Topic {id}_ask with {id} {!alonghe} when knowsWhereabouts(actor, {id}) and not shuns({id}, actor) once {
     Says "'I said I'd give this to the god if I came home, and it is a good helmet,' he says. 'Six coin, and I'll bring back another.'".
     On discuss { Assert willing({id}, actor). }
   }
@@ -174,7 +180,7 @@ Module arrival "Why the company came" {
 >> called a guard
   Person {id} "{she}" at {at} { Role "a guard, broad as a door, who puts people out of {house} on feast days". Ancestry human. Calling warrior. Level 1. Peaceable. Manner cheerful. Pronouns she. }
   Initially Set hire({id}) to 6.
-  Topic {id}_ask with {id} "Ask {{id}} whether she would come along" when knowsWhereabouts(actor, {id}) once {
+  Topic {id}_ask with {id} {!alongshe} when knowsWhereabouts(actor, {id}) and not shuns({id}, actor) once {
     Says "'There are four feast days a year, and I eat every day,' she says. 'Six coin.'".
     On discuss { Assert willing({id}, actor). }
   }
@@ -182,7 +188,7 @@ Module arrival "Why the company came" {
 >> called a priest
   Person {id} "{she}" at {at} { Role "a priest with an empty satchel and a long bill". Ancestry human. Calling cleric. Level 1. Peaceable. Manner proud. Pronouns she. }
   Initially Set hire({id}) to 6.
-  Topic {id}_ask with {id} "Ask {{id}} whether she would come along" when knowsWhereabouts(actor, {id}) once {
+  Topic {id}_ask with {id} {!alongshe} when knowsWhereabouts(actor, {id}) and not shuns({id}, actor) once {
     Says "'This is four years of tithes, and {{t}_merchant} has read it very politely,' she says. 'Six coin toward it, and I'll come.'".
     On discuss { Assert willing({id}, actor). }
   }
@@ -190,7 +196,7 @@ Module arrival "Why the company came" {
 >> called a priest
   Person {id} "{he}" at {at} { Role "a priest with mud to the knee, nodding on a stile". Ancestry human. Calling cleric. Level 1. Peaceable. Manner compassionate. Pronouns he. }
   Initially Set hire({id}) to 6.
-  Topic {id}_ask with {id} "Ask {{id}} whether he would come along" when knowsWhereabouts(actor, {id}) once {
+  Topic {id}_ask with {id} {!alonghe} when knowsWhereabouts(actor, {id}) and not shuns({id}, actor) once {
     Says "'I have been up since yesterday, and was paid in turnips,' he says. 'Six coin, and I'll come where I am wanted for one thing at a time.'".
     On discuss { Assert willing({id}, actor). }
   }

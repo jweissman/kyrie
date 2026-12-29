@@ -1,4 +1,5 @@
 import type { CombatantRow, CombatScreen } from './screen-types';
+import { Hurt } from './hurt';
 
 type Target = CombatScreen['abilities'][number]['targets'][number];
 interface Alike { t: Target; foe?: CombatantRow; kin: string }
@@ -39,13 +40,19 @@ export class BlowAsked {
   }
   private static tells(foe: CombatantRow, kin: Alike[], next: string | undefined): string[] {
     const foes = kin.map(k => k.foe!), goes = new Set(foes.flatMap(f => this.goes(f) ?? []));
-    const whole = foe.hp >= foe.maxHp, others = whole ? foes.filter(f => f.hp >= f.maxHp) : foes;
-    const health = !others.some(f => f.hp !== foe.hp || f.maxHp !== foe.maxHp) ? []
-      : [`${whole ? '' : 'hurt, '}${foe.hp} of ${foe.maxHp}`];
     const under = foe.statuses.filter(s => !s.helps && foes.some(f => !f.statuses.some(x => x.name === s.name)));
     const at = goes.size > 1 ? this.goes(foe) : undefined;
-    return [...foe.id === next ? ['acting next'] : [], ...health,
+    return [...foe.id === next ? ['acting next'] : [], ...this.health(foe, foes),
       ...under.map(s => s.name.toLowerCase()), ...at ? [`going for ${at}`] : []];
+  }
+  // How hurt it is, in the word its card has (OR-13517), where not all of them are so; and the worst of those one word
+  // is said of, so that whoever is nearest falling is never one of several alike. Of those unhurt, one there is more of
+  // than of another is "a stout one".
+  private static health(foe: CombatantRow, foes: readonly CombatantRow[]): string[] {
+    const word = Hurt.word(foe), alike = foes.filter(f => Hurt.word(f) === word);
+    if (!word) { return alike.some(f => f.maxHp < foe.maxHp) ? ['a stout one'] : []; }
+    const worst = alike.some(f => f.hp > foe.hp) && !alike.some(f => f.hp < foe.hp);
+    return worst ? [word, 'the worst of them'] : alike.length < foes.length || alike.some(f => f.hp < foe.hp) ? [word] : [];
   }
   private static goes(f: CombatantRow): string | undefined { return f.intent?.split(' → ')[1]; }
 }

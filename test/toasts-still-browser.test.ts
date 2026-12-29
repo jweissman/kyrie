@@ -13,8 +13,8 @@ import { MonoBrowser } from './support/mono-browser';
 // that stands on the screen's foot.
 // KYRIE_TOAST_SHOTS: a directory for a picture of each with the long line in it, for looking at.
 class Lines {
-  static readonly short = '+14 coin · +22 experience each';
-  static readonly long = 'Gave up a flask of lamp oil and two bone combs · Learned of Secretgate, a timbered adit in Greatmountain';
+  static readonly short = 'You find 14 coin · You each gain 22 experience';
+  static readonly long = 'You give up a flask of lamp oil and two bone combs · You learn of Secretgate, a timbered adit in Greatmountain';
   static boxes(page: Page, of: string): Promise<number[][]> {
     return page.evaluate(q => [...document.querySelectorAll(q)].map(e => {
       const r = e.getBoundingClientRect();
@@ -35,7 +35,8 @@ class Lines {
     }, text);
     await page.waitForTimeout(300);
   }
-  // The words the line stands over, each read where it is in view: cut to whatever it scrolls in.
+  // The words the line stands over, each read where it is in view: cut to whatever it scrolls in, inside its
+  // borders: a talk on a phone keeps the line's room at its foot as one.
   static under(page: Page): Promise<string[]> {
     return page.evaluate(() => {
       const line = document.querySelector('[data-id="toasts"]')!, at = line.getBoundingClientRect(), under: string[] = [];
@@ -46,9 +47,10 @@ class Lines {
         let { left, top, right, bottom } = of.getBoundingClientRect();
         for (let e = n.parentElement; e; e = e.parentElement) {
           const r = e.getBoundingClientRect(), { overflowX, overflowY, visibility, opacity } = getComputedStyle(e);
+          const foot = r.top + e.clientTop + e.clientHeight;
           if (e === line || visibility === 'hidden' || opacity === '0') { right = left; }
           if (overflowX !== 'visible') { [left, right] = [Math.max(left, r.left), Math.min(right, r.right)]; }
-          if (overflowY !== 'visible') { [top, bottom] = [Math.max(top, r.top), Math.min(bottom, r.bottom)]; }
+          if (overflowY !== 'visible') { [top, bottom] = [Math.max(top, foot - e.clientHeight), Math.min(bottom, foot)]; }
         }
         const over = Math.min(right, at.right) - Math.max(left, at.left) > 1
           && Math.min(bottom, at.bottom) - Math.max(top, at.top) > 1;
@@ -89,7 +91,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a toast on the page', () => {
       await page.waitForTimeout(800);
       await Lines.still(page, '.glance [data-menu] .choice-row', `place-${size.width}`);
       await d.pick(c => /#talk$/.test(c.id), 'someone to talk to');
-      await d.pick(c => !/#(leave|back)$/.test(c.id) && !c.disabled, 'something said');
+      // Measured as the talk is opened: the last thing said in it ends it, its rows gone with it (OR-13285).
       await page.waitForTimeout(800);
       await Lines.still(page, '.talk .answer .choice-row', `talk-${size.width}`);
       expect(errors).toEqual([]);

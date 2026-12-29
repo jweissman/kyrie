@@ -18,7 +18,7 @@ export class DeepMechanisms {
   static readonly q = JSON.stringify;
   static lines(layout: DeepLayout, words: Words, said: MechanismWords): string[] {
     return [...layout.links.flatMap(l => l.mechanism === 'winch' && said.winch ? this.winch(l, said.winch)
-      : l.mechanism === 'seal' && said.seal ? this.seal(l, words, said.seal) : []),
+      : l.mechanism === 'seal' && said.seal ? this.seal(l, words, said.seal, layout) : []),
     ...said.drowned ? layout.levels.filter(l => l.flooded).flatMap(l => this.drowned(layout, l, said.drowned!)) : [],
     ...said.vent ? this.vent(layout, said.vent) : [],
     ...said.kindling ? this.kindling(layout, said.kindling, words.taught) : [],
@@ -45,18 +45,24 @@ export class DeepMechanisms {
   static room(layout: DeepLayout, role: string): DeepRoom | undefined {
     return layout.levels.flatMap(l => l.rooms).find(r => r.role === role);
   }
+  // The thing wanted to mend what a deep place does to its village (DeepWrong).
+  private static wanted(layout: DeepLayout): string { return `${layout.site}_wanted_kind`; }
   private static way(l: DeepLink): Record<string, string> {
     return { id: l.id, name: l.name, a: l.a, b: l.b, minutes: String(l.minutes) };
   }
   private static winch(l: DeepLink, w: NonNullable<MechanismWords['winch']>): string[] {
-    return this.kyr('winch', { ...this.way(l), gear: `${l.id}_wheel`, kind: w.kind, thing: w.thing, seized: w.seized,
-      turning: w.turning, free: w.free, shut: w.shut, climb: w.climb });
+    const gear = `${l.id}_wheel`, { lift, lifted } = w;
+    return [...this.kyr('winch', { ...this.way(l), gear, kind: w.kind, thing: w.thing, seized: w.seized,
+      turning: w.turning, free: w.free, shut: w.shut, climb: w.climb }),
+    ...lift && lifted ? this.kyr('winchbelow', { id: l.id, b: l.b, gear,
+      lift: this.q(lift), lifted: this.q(lifted) }) : []];
   }
-  private static seal(l: DeepLink, words: Words, w: NonNullable<MechanismWords['seal']>): string[] {
+  private static seal(l: DeepLink, words: Words, w: NonNullable<MechanismWords['seal']>, layout: DeepLayout): string[] {
     const cut = `${l.id}_cut`;
     const read = w.read.replace('{oldup}', words.oldup).replace('{FATE}', words.fate.toUpperCase());
     return [...this.kyr('seal', { ...this.way(l), kind: w.kind, wall: `${l.id}_wall`, cut, thing: w.thing,
       standing: w.standing, broken: w.broken, breaks: w.break, needs: w.needs ?? 'brawn or crowbar', rebuild: w.rebuild,
+      answers: w.answers ? `\n    Change answer ${this.q(w.answers)} from standing to broken needing ${this.wanted(layout)}.` : '',
       builds: w.needs ?? 'brawn', words: w.words, unread: w.unread, label: w.readLabel,
       read: `${read}${words.bane ? ` ${words.bane}` : ''}` }),
     ...words.taught ? this.kyr('sealtold', { cut, a: l.a, taught: words.taught, told: w.told }) : []];
@@ -64,7 +70,7 @@ export class DeepMechanisms {
   // A drowned level: every way on it but the one into it is under water until the water is down; it goes down only
   // while the water above is turned onto the wheel and the wheel's chain draws it, a watch at a time.
   private static drowned(layout: DeepLayout, level: DeepLevel, w: NonNullable<MechanismWords['drowned']>): string[] {
-    const spring = this.room(layout, 'race_head'), pump = this.room(layout, 'pump'), id = level.id;
+    const spring = this.room(layout, 'race_head'), pump = this.room(layout, 'pump'), id = level.id, q = this.q;
     const arrival = layout.links.find(l => l.between && level.rooms.some(r => r.id === l.b))?.b;
     const ways = layout.links.filter(l => !l.between && level.rooms.some(r => r.id === l.a));
     const lines = [...this.kyr('drowned', { level: id }),
@@ -75,9 +81,10 @@ export class DeepMechanisms {
     const gate = `${spring.id}_gate`;
     const outflow = w.flowing && w.diverted ? [layout.levels[0]!.rooms[0]!.id, layout.site].flatMap(at =>
       this.kyr('outflow', { gate, at, flowing: w.flowing!, diverted: w.diverted! })) : [];
-    return [...lines, ...outflow, ...this.kyr('pumping', { level: id, gate, chain: `${pump.id}_chain`,
-      spring: spring.id, pump: pump.id, gatething: w.gate, gateshut: w.gateShut, gateopen: w.gateOpen, open: w.open,
-      shut: w.shut,
+    return [...lines, ...outflow, ...this.kyr(w.begun ? 'sluicewrong' : 'sluice', { gate, spring: spring.id,
+      gatething: q(w.gate), gateshut: q(w.gateShut), gateopen: q(w.gateOpen), open: q(w.open), shut: q(w.shut),
+      key: this.wanted(layout) }), ...this.kyr('pumping', { level: id, gate, chain: `${pump.id}_chain`,
+      spring: spring.id, pump: pump.id,
       chainthing: w.chain, slack: w.slack, engaged: w.engaged, engage: w.engage, drained: w.drained,
       running: w.running, idle: w.idle, dry: w.dry, heard: w.heard })];
   }

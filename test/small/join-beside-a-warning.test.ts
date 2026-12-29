@@ -42,13 +42,25 @@ describe('a row titled for asking someone to join', () => {
     expect(joined(t)).toBe(true);
     expect(t.leaf.exchange?.lines.map(l => l.text)).toContain('‘Stay close,’ you say, and Thurstan lets out a breath.');
   });
+  // OR-13388: a row read only "To join the company", and whom and for how much came after its press.
+  it('says whom, and what they ask for it, before it is pressed', async () => {
+    const t = await Tiny.start(vault(false).replace('  Goal false.', `  Initially Set hire(novice) to 3.
+  Initially Set quantity(party, gold) to 5.
+  Goal false.`), { horizon: ['inhabitants'] });
+    const { place } = QuestionAsked.settle(t.session, { screen: t.screen, leaf: t.leaf } as Frame);
+    const row = place!.rows.find(r => r.command === 'talk_to(t__novice)')!;
+    expect(place!.depths![row.id]).toMatchObject({ intent: 'Ask Thurstan to join the company', stake: '3 coin' });
+    await t.perform(row.command!);
+    expect([joined(t), t.journey.measure('quantity', 'party', 'gold')]).toEqual([true, 2]);
+  });
   it('where a warning falls as the talk opens, tells it, the join taken, and the company then answers the rat', async () => {
     const t = await pressed(true), lines = t.leaf.exchange?.lines.map(l => l.text) ?? [];
     expect(t.world.related('receipt').map(c => c.args[0])).toContain('t:rule:rat_arrives');
     expect(t.world.one('at', 't__rat')).toBe('t__cellar');
     expect(joined(t)).toBe(true);
     // With how long it will wait, said in the same line (WarningWait).
-    expect(lines[0]).toMatch(/^By the far wall a rat sits up in the light and does not run\. In .* the rat will/);
+    expect(lines[0])
+      .toMatch(/^By the far wall a rat sits up in the light and does not run\. Stay, and in .* the rat will/);
     expect(lines).toContain('‘Stay close,’ you say, and Thurstan lets out a breath.');
     expect(t.journey.choices().map(c => c.label)).toContain('Attack');
   });

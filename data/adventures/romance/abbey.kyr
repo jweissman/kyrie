@@ -10,7 +10,7 @@ Module romance "The Rose of Orlane" {
   Action open_screen "Lay an open hand in Saint Arda's stone hand" at nave {
     Requires state(iron_screen, barred) and knows(actor, arda_mercy). Time 1 minute.
     On success { Assert state(iron_screen, open). }
-    Result "Stone warms under your palm. The saint's fingers close very gently about yours, and the iron screen swings inward without a sound.".
+    Result "Stone warms under your palm. The saint's fingers close gently about yours, and the iron screen swings inward without a sound.".
   }
   Action force_screen "Force the iron screen" at nave {
     Requires state(iron_screen, barred) and not knows(actor, arda_mercy).

@@ -42,6 +42,21 @@ const green = `
 
 // An aim that waits on having been somewhere further in (a work's _sought: a1's cistern, down to its spring-head) names
 // only the work; at its door the gold walker had nothing led (PB-16), the door's tries not the aim's step.
+// Work to be asked after at a house on a green, whose other way goes into woods where the same may be seen (OR-13179).
+const village = `
+  Place road "the road in" is room outdoors. Place green "the green" is room outdoors.
+  Place house "Aiden's house" is room indoors.
+  Place wood "the old woods" is site.
+  Place margin "the wood's edge" is room within wood outdoors.
+  Passage lane_in "the road" is road between road and green. Passage door "the door" is door between green and house.
+  Passage up "the path up" is path between green and margin.
+  Person keeper "Aiden" at house { Role "a healer". Ancestry human. Peaceable. Pronouns he. }
+  Entity stones: fact "Old stones lie in the woods.". Entity heard: fact "Work is heard of at Aiden's house.".
+  Initially Assert established(heard). Initially Assert knows(party, heard). Initially Assert tellsWhere(heard, keeper, house).
+  Observe seen at margin as fixture when true "Grey stones lie in a row." teaches stones.
+  Company party "You" of 1 at road.
+  Objective work when not knows(party, stones) toward keeper "Ask at {house} after the work.".
+  Goal false.`;
 const head = hold.replace(/Observe carving[^\n]*\n\s*Objective writing[^\n]*/,
   'Objective writing when not been(party, hall) toward porch "Go down into the old hold.".');
 
@@ -117,6 +132,16 @@ describe('the aim followed and its next step', () => {
     await t.perform('change_thing(t__slab_heave)');
     expect(t.glance.lead).toEqual({ aim: 't__writing', source: 'taught', next: ['t__hall'] });
   });
+  it('is whoever it is toward, where the company was told they are, and no wood beside the way that could teach as much',
+    async () => {
+      const t = await start(village);
+      t.follow('work');
+      for (const place of ['road', 'green']) {
+        expect([place, t.where(), t.glance.lead]).toEqual([place, `t__${place}`,
+          { aim: 't__work', source: 'toward', next: ['t__keeper'] }]);
+        if (place === 'road') { await t.play('To the green'); }
+      }
+    });
   it('is the way its author says the aim is gone to by, until it is taken', async () => {
     const t = await start(green);
     t.follow('crypt');

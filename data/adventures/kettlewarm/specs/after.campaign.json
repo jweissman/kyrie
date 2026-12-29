@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "name": "Kettlewarm, once the wake is over",
+  "modules": [
+    {
+      "id": "kettlewarm",
+      "bundle": "../module.json",
+      "chapter": true
+    }
+  ],
+  "party": [
+    {
+      "name": "Tester",
+      "raceId": "elf",
+      "classId": "ranger",
+      "backgroundId": "hunter"
+    }
+  ]
+}

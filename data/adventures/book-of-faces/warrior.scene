@@ -40,7 +40,7 @@ CAPTAIN (says the Captain) (and the Seconds go down the stair with their swords 
 *The Urn Hall's stair is held. It is held, you see afterwards, over eleven people lying on it, and the Captain does not look at you for the rest of the night, and is, throughout, entirely correct.*
 (10 minutes) (Assert handPlayed(actor, hand_stair).) (Assert arcDone(actor, hand_stair).) (Set handWay(hand_stair) to 2.) (wr_held) (wr_crowd_bled)
 > [id wr_open_line] [if you are at urn_hall] [if wr_breaker] [when drawingNight() and handReady(actor, hand_stair) and not handPlayed(actor, hand_stair)] Tell the Seconds to stand aside, and let the crowd through
-REEVE (very softly, and looks along the line of her Seconds, and gives a signal that is not in the Guild's book). A breaker.
+REEVE (softly, and looks along the line of her Seconds, and gives a signal that is not in the Guild's book). A breaker.
 *They step apart, forty of them, each a pace to the side, all at once, as men do who have been waiting to be told, and the crowd, which had braced for a wall, goes down the stair of the Urn Hall in a rush that is almost embarrassed.*
 CAPTAIN (says the Captain). It is the first time in three hundred years, (beat) that the Stair has refused to hold.
 (10 minutes) (Assert handPlayed(actor, hand_stair).) (Assert arcDone(actor, hand_stair).) (Set handWay(hand_stair) to 3.) (wr_line_opened)

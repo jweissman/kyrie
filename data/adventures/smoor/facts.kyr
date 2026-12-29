@@ -1,0 +1,101 @@
+Module smoor "The Common Fire" {
+  // Sweeping Day is the company's: the day it first comes into the square, which it may from six in the morning until
+  // eleven. Come at any other hour, it finds a rope across the street, and the fires still in. The ember in the Hob has
+  // fuel to three in the afternoon.
+  Relation came(group). Measure sweepDay(group).
+  Rule sweeping when at(party, square) and not came(party) { Assert came(party). Set sweepDay(party) to day(clock). }
+  Query gateOpen() means came(party) or (hour(clock) >= 6 and hour(clock) < 11).
+  Query dayOver() means came(party) and day(clock) > sweepDay(party).
+  // The night at the rope, for whoever has come at the wrong hour.
+  Measure untilSix(clock). Relation satAtRope(group).
+  Rule six_counts when not gateOpen() and hour(clock) >= 11 and untilSix(clock) != (30 - hour(clock)) * 6 { Set untilSix(clock) to (30 - hour(clock)) * 6. }
+  Rule six_nears when not gateOpen() and hour(clock) < 6 and untilSix(clock) != (6 - hour(clock)) * 6 { Set untilSix(clock) to (6 - hour(clock)) * 6. }
+  Action sit_rope "Sit by the rope until it is lifted at six" at road {
+    Requires not gateOpen().
+    Time untilSix(clock).
+    On success { Assert satAtRope(actor). }
+    Result "After midnight the plume over the crag begins to thin. By five there is none. At six a man in a black apron comes down the street, unties the rope and says good morning to you.".
+  }
+  Query emberFading() means dayOver() or (came(party) and hour(clock) >= 15).
+  Query bellOn() means dayOver() or (came(party) and hour(clock) >= 18).
+  Query lateOn() means dayOver() or (came(party) and hour(clock) >= 19).
+  Query coldOn() means dayOver() or (came(party) and hour(clock) >= 21).
+  // Fires in the hearths of Smoor: lit by the company's fire, or, where it brought none, in some manner by the morning.
+  Relation litAnyhow(group).
+  Query alight() means litPot(party) or litStruck(party) or litBrazier(party) or litAnyhow(party).
+  // Nobody goes down a chimney with a fire in it; but whoever is down there already is let up.
+  Query flueOpen() means not alight() or within(party, flue).
+
+  Kind sm_poles "a bundle of ash poles" is gear worth 1 weighing 4 described "Six ash poles from the bakehouse's wood-stack, each as long as a man and as thick as a wrist, cut slantwise at one end.".
+  Kind sm_charcoal "a sack of charcoal" is gear worth 1 weighing 2 described "Willow charcoal in a flour sack, the old men's, with a hand-print of ash on the outside.".
+  Kind sm_tinder "Tegan's tinderbox" is gear worth 1 weighing 1 described "A tin box of flint, steel and char-cloth, burnt black at the corners. Tegan has used it every day for thirty years and lit nothing today.".
+  Kind sm_pot "the ember-pot" is gear worth 0 weighing 3 described "A clay pot in an iron cradle with a lid on a chain. It is warm through the clay.".
+  Kind sm_brazier "the old men's brazier" is gear worth 0 weighing 6 described "A shallow iron pan on three legs with two carrying rings, the bottom red with charcoal. It has been lit since the frost began.".
+
+  Relation hearthLeave(group). Relation bakeFirst(group). Relation emberFed(group). Relation pimUp(group).
+  Relation jontyTrusts(group). Relation wardenYields(group). Relation pimHushed(group). Relation pimTold(group).
+  Relation litPot(group). Relation litStruck(group). Relation litBrazier(group). Relation defied(group).
+  Relation mossopTold(group). Relation morningAfter(group).
+  Relation cressyShamed(group). Relation cressyHushed(group). Relation cressyPaid(group). Relation mossopShamed(group).
+ 
+
+  Discovery sweeping_known "On Sweeping Day every fire in Smoor is put out at dawn. The sweeps carry the Common Fire's ember down to the Hob, where the crag is warm, sweep the Stack above it, and bring the ember up at the six o'clock bell. The Hearthwarden lights the town from it.".
+  Discovery pim_down "Pim Skerry, Master Mossop's apprentice, took the ember-pot down to the Hob before five this morning, and has not come up.".
+  Discovery pim_alive "Pim answered the call-pipe: she is alive, and she is below.".
+  Discovery fall_known "Pim's knocks said the way is shut. The Craw, the narrow place at the foot of the Long Drop, has come down between her and the Stack.".
+  Discovery branches_known "Every hearth in Smoor is a branch of the Flue. A sweep can go down the Common Hearth, or in at the back of the bakehouse oven, or the Almshouse range, or the taproom chimney, and meet the others in the Stack.".
+  Discovery fuel_known "The ember in the Hob has one scuttle of charcoal to live on, enough until two in the afternoon. After that Pim has only what she can burn of her own.".
+  Discovery soot_known "Lazarus Cressy buys lampblack from the Flue: the deep soot at the Craw, two hundred years of it, is the best in the March. He is not licensed to dig it.".
+  Discovery props_known "A fall in the Craw wants holding before it is dug: three poles, slanted from the right wall, and the digging done from the left.".
+  Discovery brazier_known "The old men of the Almshouse keep a brazier lit under the card table. It has not gone out since the frost began.".
+  Discovery cold09_known "In the winter of 'nine the Flue was cold for eleven days and the Almshouse lost fourteen people. The Hearthwarden's husband was one.".
+  Discovery bribe_known "Master Mossop took Cressy's money, for a chest-doctor, and let him dig at the Craw.".
+  Discovery diggers_known "Men were digging in the Craw when it fell, and they ran.".
+  Discovery deadline_known "The Hearthwarden will send the Hall down the Long Drop with picks at seven if the girl is not up.".
+  Discovery pim_hurt "Pim says she is not hurt, and her knock for it was slow.".
+  Discovery fire_wanted "The Hearthwarden will not light Smoor from nothing. She will light it from any thing that is a fire already, and somewhere in this town something is warm.".
+  Discovery pim_burning "Pim has been burning her own clothes to keep the ember alive.".
+
+  Milestone m_pipe "spoke to Pim down the call-pipe" worth 30 when knows(party, pim_alive).
+  Milestone m_cressy "heard what Lazarus Cressy dug for" worth 60 when knows(party, props_known).
+  Milestone m_brazier "found the old men's brazier" worth 60 when knows(party, brazier_known).
+  Milestone m_seam "reached the Hob" worth 150 when been(party, seam).
+  Milestone m_up "brought Pim up with the pot" worth 200 when pimUp(party).
+  Milestone m_lit "lit Smoor" worth 300 when litPot(party) or litStruck(party) or litBrazier(party).
+
+  // It is dark below the Drop, where no hearth's light comes down: a sweep's lantern is for this.
+  Initially Assert unlit(gullet).
+
+  Thing fall "the fall" at gullet {
+    State choked "The Craw is stopped with a slope of black soot and broken stone that reaches the roof. A cold thread of air comes through it, and, now and then, a knock.".
+    State propped "Three ash poles stand slantwise against the right wall, holding the roof over the fall. The left side is soft with soot and ready to be dug.".
+    State open "A crawl runs through the fall on the left side, wide enough for a person pushing a pot ahead of them, with three poles holding the roof over it.".
+    Change prop "Set the ash poles against the right wall" from choked to propped consuming sm_poles when knows(party, props_known) "The roof is soot over stone, and you cannot tell where it wants holding. Whoever dug here knew.".
+    Change dig "Dig out the left side of the fall" from propped to open needing shovel when true "The roof is held, but the left side has to be dug by somebody with a shovel.".
+  }
+
+  Thing ember "the ember" at seam {
+    State glowing "The ember is the size of a plum, in a bed of charcoal, breathing red when the air moves. A scuttle stands empty beside it.".
+    State cold "The pot holds grey ash and a smell of old matches. There is nothing in it that glows.".
+    State struck "In the pot a new coal is taking, small and orange. It has been fed on willow charcoal and a lot of careful breath.".
+  }
+
+  Rule ember_goes when emberFading() and state(ember, glowing) and not emberFed(party) {
+    Retract state(ember, glowing). Assert state(ember, cold).
+  }
+
+  Action feed_ember "Feed the ember willow charcoal" at seam before ember {
+    Requires state(ember, glowing) and holding(actor, sm_charcoal) and not emberFed(party).
+    Time 5 minutes.
+    On success { Spend sm_charcoal from actor. Assert emberFed(party). }
+    Result "You tip the charcoal in a little at a time. The ember takes it, and brightens, and Pim lets her breath out.".
+  }
+  Action strike_ember "Strike a new coal in the pot with the charcoal and tinderbox" at seam before ember {
+    Requires state(ember, cold) and holding(actor, sm_charcoal) and holding(actor, sm_tinder).
+    Time 30 minutes.
+    On success { Spend sm_charcoal from actor. Retract state(ember, cold). Assert state(ember, struck). }
+    Result "It takes thirty minutes and the last of Tegan's char-cloth. Pim breathes on it, and you shield it, and at the end of it there is a coal in the pot.".
+  }
+
+  Item cressy_spade "Cressy's spade" is shovel at gullet.
+}

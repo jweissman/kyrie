@@ -11,14 +11,16 @@ import { GlanceLines } from './glance-lines';
 import { GlanceReading } from './glance-reading';
 import { GlanceRows, type Rows } from './glance-rows';
 import { GlanceSituation } from './glance-situation';
-import type { Arrival, Sensed } from './glance-types';
+import type { Arrival, Glance, Sensed } from './glance-types';
 import type { Reading } from './affordances';
 import type { Told } from './narrator';
+import { Outing, type Turning } from './outing';
 import { Perception } from './perception';
 import type { Situation } from './promotion';
 import { SceneModel, type Scene } from './scene';
 import type { Screen } from './screen-types';
 import { Threshold } from './threshold';
+import { Undertakings } from './undertakings';
 
 // What the narrator hands the glance: the lines it tells of the place now, whether the company has been here before,
 // and what has changed since it was.
@@ -63,6 +65,13 @@ export class GlancePage {
   get recourses(): readonly Recourse[] {
     return this.once('recourses', () => AimRecourses.all(this.campaign, this.here));
   }
+  // Why the company should turn back, and the row that is next for it: the one record of it (Outing).
+  get turning(): Turning | undefined { return this.once('turning', () => Outing.turning(this)); }
+  // The records of both, as the reasons and every client are given them.
+  get records(): Pick<Glance, 'recourses' | 'turn'> {
+    return { ...this.recourses.length ? { recourses: this.recourses } : {},
+      ...this.turning ? { turn: Outing.drawn(this.turning, this) } : {} };
+  }
   get hand(): Recourse['hand'] { return Outmatched.recourse(this.campaign, this.here)?.hand; }
   // Help at hand for it, as the world has it (OR-8741), never by whether a row leads to it.
   get helped(): boolean { return !!AimAside.helped(this.campaign, { here: this.here }); }
@@ -76,6 +85,12 @@ export class GlancePage {
   }
   get rows(): Rows { return this.once('rows', () => GlanceRows.of(this)); }
   get leads(): Leads { return this.once('leads', () => GlanceLeads.of(this)); }
+  // The page as it would be with one of the aims held followed: worked out beside this one, and shown to nobody.
+  following(id: string): GlancePage {
+    const aims = this.screen.aims?.map(a => a.id === id ? { ...a, followed: true as const } : a);
+    return new GlancePage(Undertakings.as(this.campaign, id), { ...this.screen, ...aims ? { aims } : {} }, this.told,
+      this.telling);
+  }
   // What is made, taken through each pass in turn.
   through<T>(passes: readonly GlancePass<T>[], start: T): T {
     return passes.reduce((made, pass) => pass.of(made, this), start);

@@ -74,7 +74,15 @@ describe('buried Mints', () => {
     expect(t.glance.sight?.text).toContain('A toll road runs under the tree roots');
     await move('go(minttc0__mint_road');
     await move('go(t__inroad');
+    // By the name alone in a sentence, never by all that is said of them; and of whom they name, more may be asked, and
+    // what is to be used is given (returner-v3-3, P86 and P89; OR-12252).
+    const named = (t.world.module.observations ?? []).map(o => o.text).filter(l => /Kat|Ed\b|Jan/.test(l));
+    expect([named.length > 1, named.filter(l => /(Kat|Ed|Jan), an? /.test(l))]).toEqual([true, []]);
     await move('minttc0__mint_secret');
+    expect(t.world.test(ModuleWriter.call('carries', 'party', 'minttc0__mint_pledge'))).toBe(true);
+    await move('minttc0__mint_boss');
+    // And whoever was asked after is kept, to be an aim once it is chosen (OR-12254).
+    expect(t.screen.askedAfter?.map(a => a.id)).toEqual(['minttc0__mint_seek']);
     await move('go(t__inroad');
     await move('go(minttc0__mint_road');
     await move('go(minttc0__mint_enter');

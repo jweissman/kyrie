@@ -1,0 +1,50 @@
+---
+id: haywad
+title: A Whale on Skelder Moor
+---
+// The whale that is not dead, from the hill with a ribcage to her rising: the child who counts her heart, the ropes that
+// are to hold her, the taps, the iron and the lamps that burn her breath, and Stranding got out of its beds. A step at
+// a time, each learned of the one before; whoever leaves one out sees her rise the worse for it.
+
+## Glossary
+there is time: not closing() and not state(bladder, slashed)
+she is alive: knows(party, alive_known)
+she is to rise: knows(party, rises_known)
+the way in is known: knows(party, blowhole_known)
+the ropes are planned: knows(party, moult_plan)
+Moult is shaken: knows(party, moult_shaken)
+the splice is known: knows(party, splice_known)
+the ropes are seen to: moultWeak(party) or not state(hawsers, coiled)
+the taps are seen: knows(party, taps_known)
+the secret is known: knows(party, marit_secret)
+the name is known: knows(party, susannah_known)
+the wound is known: knows(party, wound_known) and knows(party, wound_gas)
+Marit agrees: maritAgrees(party)
+the taps are shut: state(taps, shut)
+the iron is out: state(iron, drawn)
+the bell is rung: state(bell, rung)
+---
+## Aims
+moor_count: Climb the hill that has a ribcage. Stranding is built against its side.; when been(party, road) and there is time; until knows(party, heart_known); toward back
+moor_heart: Take off your boots, and feel the heart.; when knows(party, heart_known) and there is time; until she is alive; toward back
+moor_when: Ask Otty when the Dowager will stand up.; when knows(party, heart_known) and she is alive and there is time; until she is to rise; toward otty
+moor_way: Ask Otty for the way inside the Dowager.; when she is alive and she is to rise and there is time; until the way in is known; toward otty
+moor_rope: Ask the ropewalker about his iron stakes. Forty of them stand round the Dowager's tail.; when she is to rise and the way in is known and there is time; until the ropes are planned; toward moult by walk
+moor_tell: Tell Moult that the Dowager is alive.; when she is to rise and she is alive and the way in is known and the ropes are planned and there is time and not the ropes are seen to; until Moult is shaken; toward moult
+moor_splice: Ask Moult about his splices.; when the way in is known and Moult is shaken and there is time and not the ropes are seen to; until the splice is known; toward moult
+moor_weak: Ask Moult for ropes that will let her go.; when the way in is known and Moult is shaken and the splice is known and there is time; until moultWeak(party); toward moult
+moor_shaft: Buy a rope from Moult, for the shaft in her back.; when the way in is known and the ropes are seen to and there is time and not the taps are seen; until holding(party, rope); toward moult
+moor_airs: Go down into the Dowager by the crease in her back.; when the way in is known and the ropes are seen to and holding(party, rope) and there is time; until the taps are seen; toward airs by back
+moor_taps: Ask at the Trying-Works about the brass taps. Somebody has bled the Dowager of her lift.; when the ropes are seen to and the taps are seen and there is time; until the secret is known; toward marit by vats
+moor_lodger: Ask at the Blowhole who hurt her. The lamps burn a seep from under her left fin.; when the ropes are seen to and the secret is known and there is time; until the name is known; toward hesper by taproom
+moor_name: Say the name Susannah to the old lodger.; when the ropes are seen to and the secret is known and the name is known and there is time; until the wound is known; toward ledbetter
+moor_come: Ask Ledbetter to come down with you. It was his iron, and he knows how it is drawn.; when the ropes are seen to and the secret is known and the wound is known and there is time and not the iron is out; until ledbetterComes(party); toward ledbetter
+moor_marit: Tell Marit Oldroyd about the lamps. They burn the breath that leaks from a wound.; when ledbetterComes(party) and the ropes are seen to and the secret is known and the wound is known and there is time; until Marit agrees; toward marit
+moor_bar: Buy a crowbar from Moult, to draw the iron.; when the ropes are seen to and the wound is known and Marit agrees and there is time and not the iron is out; until holding(party, crowbar); toward moult
+moor_shut: Shut the brass taps in the Airs.; when the ropes are seen to and the wound is known and Marit agrees and holding(party, crowbar) and there is time; until the taps are shut; toward airs
+moor_iron: Draw the iron out of her side, slowly.; when the ropes are seen to and the wound is known and holding(party, crowbar) and the taps are shut and there is time; until the iron is out; toward wound
+moor_priest: Tell Father Isbister that she is alive. A hundred and thirty people sleep on her back and in her side.; when she is alive and she is to rise and the iron is out and there is time; until isbTold(party); toward isbister by nave
+moor_bell: Ask Father Isbister to ring Stranding awake.; when isbTold(party) and she is to rise and the iron is out and there is time; until bellAgreed(party); toward isbister
+moor_night: Wait for her last night on the moor.; when bellAgreed(party) and the iron is out and not racing(); until racing(); toward party
+moor_ring: Ring Stranding out of its beds.; when bellAgreed(party) and the iron is out and racing() and there is time; until the bell is rung; toward nave
+moor_dawn: See the Dowager rise, at first light.; when the iron is out and the bell is rung and racing() and there is time; until closing(); toward party

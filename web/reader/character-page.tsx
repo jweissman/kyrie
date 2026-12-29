@@ -6,8 +6,10 @@ import { SheetFacts, type SheetFact } from '../../src/frame/sheet-facts';
 import type { LikenessFrame } from '../../src/presentation/likeness-frame';
 import { Typography } from '../../src/presentation/typography';
 import { Told } from './stage/told';
+import { Hurt } from '../../src/presentation/hurt';
 import { Words } from '../../src/presentation/words';
 import { Surfaces } from '../../src/presentation/surfaces';
+import { HealthMeter } from './health-meter';
 import { CompanyGoals } from './company-goals';
 import { CompanyTable } from './company-table';
 import { InventoryPage } from './inventory-page';
@@ -20,7 +22,7 @@ import { CharacterDoes } from './character-does';
 export class CharacterPage {
   static View({ app }: { app: ReaderApp }) {
     const frame = app.state.frame!, screen = frame.screen, page = app.menu.page, of = page?.of;
-    const m = screen.party.find(x => x.id === app.state.member) ?? screen.party[0]!, exchange = SheetTold.of(frame.leaf);
+    const m = screen.party.find(x => x.id === app.state.member) ?? screen.party[0]!, exchange = SheetTold.of(frame.leaf, { pack: false });
     if (page?.rehearsal) { return <CompanyTable.View page={page} party={screen.party} />; }
     if (page?.inventory) { return <InventoryPage.View app={app} page={page} member={m} />; }
     return (
@@ -46,7 +48,7 @@ export class CharacterPage {
           <div className="profile-details"><section className="condition" aria-label="Condition">
             <CharacterPage.Body member={m} />
             {!!m.sheet?.qualities.length && <ul className="hero-bars" aria-label="Attributes">{m.sheet.qualities.map(q =>
-              <HeroPage.Bar key={q.id} bar={Heroes.bar(q)} passive />)}</ul>}
+              <HeroPage.Bar key={q.id} bar={Heroes.bar(q)} />)}</ul>}
               {m.sheet?.persona?.like && <p className="portrait-words">{Typography.curl(m.sheet.persona.like)}</p>}
             <CharacterPage.Stands app={app} screen={screen} />
           </section><CharacterPage.Build member={m} /></div>
@@ -94,17 +96,16 @@ export class CharacterPage {
       </li>
     );
   }
-  // How hurt they are and how well armoured, beside each other: the health in figures, and on one who is hurt a
-  // bar under them the column's width, 8 px, the one colour in the column (OR-11374); the power points under it, for a mystic; what is changing
+  // How hurt they are and how well armoured, beside each other: how much health they have whole, and under it on
+  // one who is hurt the meter of what is left (OR-13517), the column's width, 8 px, the one colour in the column (OR-11374); the power points under it, for a mystic; what is changing
   // them on one line beneath; the armour class large beside it, the armour's name under it (BattleLine.worn).
   static Body({ member: m }: { member: MemberRow }) {
     const b = m.sheet?.battle;
     return (
       <div className="body-of">
         <div className="gauges">
-          <p className="gauge health"><span className="label">Hit points</span><span className="of"><b>{m.hp}</b> of {m.maxHp}
-          </span>{m.hp < m.maxHp && <span className="bar" aria-hidden="true"><i
-            style={{ width: `${Math.max(0, m.hp / m.maxHp) * 100}%` }} /></span>}</p>
+          <p className="gauge health"><span className="label">Hit points</span><span className="of"><b>{m.maxHp}</b>
+          </span><HealthMeter.View left={Hurt.left(m)} /></p>
           {m.maxMana > 0 && <p className="gauge power"><span className="label">Power points</span><span className="of">
             <b>{m.mana}</b> of {m.maxMana}</span><span className="bar" aria-hidden="true"><i className="mana"
               style={{ width: `${(m.mana / m.maxMana) * 100}%` }} /></span></p>}
@@ -116,13 +117,13 @@ export class CharacterPage {
     );
   }
   // The build, as far as the sheet holds it now: how far the next level is (a measure) and what it will bring, the sign
-  // they were born under with its gifts, and what they are at heart. Its later parts (three levels ahead, perks, legends, the book's open
-  // places) are the design's later slices.
+  // they were born under with its gifts, the perk their life began with, and what they are at heart. Its later parts
+  // (three levels ahead, perks, legends, the book's open places) are the design's later slices.
   static Build({ member: m }: { member: MemberRow }) {
     const [got, of] = m.toward && !m.toward.ready ? [m.toward.have, m.toward.need] : [m.experience, 0];
     const brings = m.toward && !m.toward.ready ? m.next?.length ? `Level ${m.toward.level} brings ${m.next.join(', ')}.`
       : undefined : m.progress && !m.development ? `${m.progress}.` : undefined;
-    if (!of && !brings && !m.sheet?.born && !m.sheet?.heart) { return null; }
+    if (!of && !brings && !m.sheet?.born && !m.sheet?.apart && !m.sheet?.heart) { return null; }
     return (
       <section className="build" aria-label="The build">
         {of > 0 && <p className="gauge"><span className="label">To level {m.level + 1}</span><span className="of">
@@ -130,6 +131,7 @@ export class CharacterPage {
             style={{ width: `${Math.min(100, (got / of) * 100)}%` }} /></span></p>}
         {brings && <p className="progress">{Typography.curl(brings)}</p>}
         {m.sheet && <><CharacterPage.Fact fact={SheetFacts.born(m.sheet)} className="born" />
+          <CharacterPage.Fact fact={SheetFacts.apart(m.sheet)} className="born" />
           <CharacterPage.Fact fact={SheetFacts.heart(m.sheet)} className="born" /></>}
       </section>
     );

@@ -17,6 +17,11 @@ Module world_services "Lodging, goods and camping" {
     On success { Decrease quantity(actor, gold) by fee(service). Increase quantity(host, gold) by fee(service).
       Retract hungry(actor). Increase nextMeal(actor) by 144.
       Set lastSlept(actor) to watch(clock) + untilMorning(clock). Retract weary(actor). }
+    // Told by whose wounds it mends: a company that comes home comes to the same bed again and again.
+    Result "Your wounds are washed and bound, and you sleep long."
+      when memberOf(?m, actor) and not companion(?m) and (sorelyHurt(?m) or fallen(?m)).
+    Result "The company's wounds are washed and bound, and you sleep long."
+      when memberOf(?m, actor) and not slain(?m) and (sorelyHurt(?m) or fallen(?m)).
     Result "You eat a hot supper and sleep long under a roof.".
   }
   Action take_lodging_guest(actor: group, host: group, service: service, site: place) "Take {service} from {host}, on the house" {
@@ -69,15 +74,20 @@ Module world_services "Lodging, goods and camping" {
     Result "You fetch water, carry up kegs and scrub the long table, and {host} gives you bed and supper.".
   }
   // One whose word is good has a bed on it, in place of working for one (Good for It: OR-11094), and owes the house for
-  // the night until it is settled there; a house still owed gives no second. That it is owed is a fact beside how much,
+  // the night until it is settled there; a house still owed gives no second. A host who is easy (people.kyr's leans)
+  // takes the word of a stranger who has not the coin (OR-13170). That it is owed is a fact beside how much,
   // so that settling is asked of whoever owes and of nobody else.
   Relation owesBed(group, group). Measure owedBed(group, group).
+  // Asked of the company before any bed is: one with four coin has the price of a night in any inn, and one with less is
+  // trusted only where somebody easy lets one.
+  Query bedOnWord(c: group) means companyHolds(c, good_for_it)
+    or (quantity(c, gold) < 4 and at(c, ?p) and at(?h, ?p) and offers(?h, ?bed) and leans(?h, lean_easy)).
   Action take_lodging_on_word(actor: group, host: group, service: service, site: place) "Take {service} from {host} on your word" {
     Description "A night under a roof, to be paid for when you can.".
     Requires able(actor) and able(host) and distinct(actor, host) and at(actor, site) and at(host, site)
       and not refusesService(host, actor) and not onTheHouse(host, actor) and offers(host, service)
-      and serviceOf(service, lodging) and fee(service) > 0 and not owesBed(host, actor)
-      and companyHolds(actor, good_for_it).
+      and bedOnWord(actor) and serviceOf(service, lodging) and fee(service) > 0 and not owesBed(host, actor)
+      and (companyHolds(actor, good_for_it) or (quantity(actor, gold) < fee(service) and leans(host, lean_easy))).
     Time untilMorning(clock). Resolve recover(actor). Meanwhile asleep(actor).
     On success { Assert owesBed(host, actor). Set owedBed(host, actor) to fee(service).
       Retract hungry(actor). Increase nextMeal(actor) by 144.
@@ -121,7 +131,7 @@ Module world_services "Lodging, goods and camping" {
       and memberOf(lost, actor) and fallen(lost) and quantity(actor, gold) >= fee(service).
     Time untilMorning(clock). Resolve raise(lost).
     On success { Decrease quantity(actor, gold) by fee(service). Increase quantity(healer, gold) by fee(service). }
-    Result "{healer} keeps the vigil through the long hours, and at the end of them {lost} draws a breath.".
+    Result "{healer} keeps the vigil, and {lost} draws a breath.".
   }
   // One the dead have drained of levels (a wraith's touch, a vampire's) has them back by a priest's restoration at the
   // shrine: an hour's prayer, for a price; nothing else gives them back.
@@ -135,13 +145,30 @@ Module world_services "Lodging, goods and camping" {
     On success { Decrease quantity(actor, gold) by fee(service). Increase quantity(healer, gold) by fee(service). }
     Result "{healer} prays over {lost} for an hour. The cold goes, and {lost} breathes again.".
   }
+  // As much as a company with none in its pack lacks, at once: food for two goings below, and the meal it goes without.
+  // One at a time, it was three presses of a homecoming's nine (OR-13425). As many of them as the coin and the sacks
+  // allow; one alone is the act below.
+  Kind lot. Measure many(lot). Entity lot_2: lot "2". Entity lot_3: lot "3".
+  Initially Set many(lot_2) to 2. Initially Set many(lot_3) to 3.
+  Query lacked(s: group, c: group, lot: lot, n: number) means
+    many(lot) == min(n, min(quantity(s, rations), quantity(c, gold) / goodsPrice(s, rations))).
+  Action buy_lot(actor: group, seller: group, lot: lot, site: place) "Buy {lot} rations from {seller}" {
+    Time 3 minutes.
+    Requires able(actor) and able(seller) and distinct(actor, seller) and at(actor, site) and at(seller, site)
+      and not refusesService(seller, actor) and sells(seller, rations) and quantity(actor, rations) < 1
+      and ((hungry(actor) and lacked(seller, actor, lot, 3)) or (not hungry(actor) and lacked(seller, actor, lot, 2))).
+    On success { Decrease quantity(actor, gold) by goodsPrice(seller, rations) * many(lot).
+      Increase quantity(seller, gold) by goodsPrice(seller, rations) * many(lot).
+      Decrease quantity(seller, rations) by many(lot). Increase quantity(actor, rations) by many(lot). }
+    Result "{seller} hands over {lot} rations.".
+  }
   Action buy_goods(actor: group, seller: group, goods: good, site: place) "Buy one {goods} from {seller}" {
     Time 3 minutes.
     Requires able(actor) and able(seller) and distinct(actor, seller) and at(actor, site) and at(seller, site)
       and not refusesService(seller, actor) and sells(seller, goods) and quantity(seller, goods) >= 1 and quantity(actor, gold) >= goodsPrice(seller, goods).
     On success { Decrease quantity(actor, gold) by goodsPrice(seller, goods). Increase quantity(seller, gold) by goodsPrice(seller, goods).
       Decrease quantity(seller, goods) by 1. Increase quantity(actor, goods) by 1. }
-    Result "{seller} counts the coins and hands over a {goods}.".
+    Result "{seller} hands over a {goods}.".
   }
   // Haggling (the owner, 15 November: a skill check for a better price): one argument with a trader over everything
   // they sell, once, things on a shelf (an item for sale, which is how most of what is sold is sold) and goods by the
@@ -166,7 +193,7 @@ Module world_services "Lodging, goods and camping" {
     Result "{merchant} thinks it over, and asks a coin less for each thing on the shelf.".
     Otherwise "{merchant} will not hear of it. You have not done asking."
       when askedAgain(merchant, actor) and not haggledWith(merchant, actor).
-    Otherwise "{merchant} will not be argued with, and everything on the shelf is a coin dearer for the asking.".
+    Otherwise "{merchant} will not be argued with, and everything on the shelf is a coin dearer.".
   }
   Rule haggled_down when haggledDown(?m) and soldBy(?w, ?m) and forSale(?w) and price(?w) > 1 and not haggledItem(?w) {
     Decrease price(?w) by 1. Assert haggledItem(?w).
@@ -204,6 +231,114 @@ Module world_services "Lodging, goods and camping" {
   Relation thanksPricedItem(item).
   Rule thanks_priced_item when grateful(?seller, ?company) and soldBy(?ware, ?seller) and forSale(?ware) and price(?ware) > 1
     and not thanksPricedItem(?ware) { Decrease price(?ware) by 1. Assert thanksPricedItem(?ware). }
+  // Asking after (the owner, 12 December: "using dialogue to query the system ('what's the nearest x?')"; 28 December:
+  // "conversation as a query-mechanism for the world"; DR-215, DR-528, OR-13319). A want is a thing a company may be in
+  // need of: a healer with one of it laid low, a bed when it is weary. While it has the want and knows of nobody to
+  // answer it, anybody it speaks with is asked after it, and answers by their own knowledge. Everybody knows the
+  // people of their own town, and of next door. Those with a town's talk (discovery.kyr's hearsTalk) have heard of the
+  // towns its word comes from. Anybody else sends the company to one of those. The place told is kept (toldWhere), and
+  // the page leads there (Knowing.toldAt, CompanyBed).
+  Kind want. Relation answeredBy(want, servicekind).
+  Entity want_healer: want "a healer". Entity want_bed: want "a bed".
+  Initially Assert answeredBy(want_healer, healing). Initially Assert answeredBy(want_bed, lodging).
+  Relation toldWhere(group, group, place). Relation inquiredOf(group, group, want) private.
+  Relation inquiring(group, group, want) private. Relation pointedTo(group, group, want). Measure askedVainly(group, want).
+  Query healerWanted(c: group) means memberOf(?m, c) and (fallen(?m) or sorelyHurt(?m)).
+  Query wanting(c: group, w: want) means (answeredBy(w, healing) and healerWanted(c)) or (answeredBy(w, lodging) and weary(c)).
+  Query provides(h: group, w: want) means answeredBy(w, ?k) and offers(h, ?s) and serviceOf(?s, ?k).
+  Query knowsOne(c: group, w: want) means provides(?h, w) and (toldWhere(c, ?h, ?p) or (at(?h, ?q) and been(c, ?q))).
+  // Asked after in quiet: a company with an enemy before it asks nobody for a bed.
+  Query openWant(c: group, w: want) means wanting(c, w) and not knowsOne(c, w) and not threatened(c).
+  Query townsfolk(h: group, g: group) means townSize(?t, ?z) and within(g, ?t) and within(h, ?t).
+  Query neighbourOf(h: group, g: group) means townsfolk(h, g) or (at(g, ?here) and at(h, ?p) and connects(?way, ?here, ?p)).
+  Query sentElsewhere(c: group, g: group, w: want) means pointedTo(c, ?k, w) and distinct(?k, g) and not inquiredOf(c, ?k, w).
+  Query openHanded(g: group) means manner(g, manner_cheerful) or manner(g, manner_compassionate).
+  Query closeMouthed(g: group) means manner(g, manner_grim) or manner(g, manner_acerbic).
+  Action ask_after(actor: group, informant: group, wanted: want, site: place) "Ask {informant} after {wanted}" {
+    Speaker informant.
+    Time 1 minute.
+    Requires able(actor) and company(actor) and able(informant) and distinct(actor, informant) and at(actor, site)
+      and at(informant, site) and talks(informant) and peaceable(informant) and not hostile(informant, actor)
+      and not unseen(informant, actor) and openWant(actor, wanted) and not provides(informant, wanted)
+      and not inquiredOf(actor, informant, wanted) and not sentElsewhere(actor, informant, wanted)
+      and askedVainly(actor, wanted) < day(clock).
+    On success { Assert inquiredOf(actor, informant, wanted). Assert inquiring(actor, informant, wanted). }
+  }
+  // Their own town's, in their own manner; then the next town's, by hearsay; then somebody with the road's talk; then
+  // no. One name is told: with it the company knows of somebody, and no more is said.
+  Rule after_known heard near ?g when inquiring(?c, ?g, ?w) and not knowsOne(?c, ?w) and provides(?h, ?w)
+    and neighbourOf(?h, ?g) and at(?h, ?p) and not openHanded(?g) and not closeMouthed(?g)
+    says "'{?h},' says {?g}. 'At {?p}.'" {
+    Assert toldWhere(?c, ?h, ?p).
+  }
+  Rule after_known_gladly heard near ?g when inquiring(?c, ?g, ?w) and not knowsOne(?c, ?w) and provides(?h, ?w)
+    and neighbourOf(?h, ?g) and at(?h, ?p) and openHanded(?g) says "'{?h}, at {?p},' says {?g}. 'Say I sent you.'" {
+    Assert toldWhere(?c, ?h, ?p).
+  }
+  Rule after_known_shortly heard near ?g when inquiring(?c, ?g, ?w) and not knowsOne(?c, ?w) and provides(?h, ?w)
+    and neighbourOf(?h, ?g) and at(?h, ?p) and closeMouthed(?g) and wonOver(?g, ?c) says "'{?h},' says {?g}, and nods toward {?p}." {
+    Assert toldWhere(?c, ?h, ?p).
+  }
+  Rule after_heard heard near ?g when inquiring(?c, ?g, ?w) and not knowsOne(?c, ?w) and not withholds(?g, ?c, ?w)
+    and hearsTalk(?g, ?town, ?talk) and wordGoes(?other, ?town) and provides(?h, ?w) and within(?h, ?other) and at(?h, ?p)
+    says "'None here,' says {?g}. 'They speak of {?h}, over at {?other}.'" {
+    Assert toldWhere(?c, ?h, ?p).
+  }
+  Rule after_sent heard near ?g when inquiring(?c, ?g, ?w) and not knowsOne(?c, ?w) and not withholds(?g, ?c, ?w)
+    and not sentElsewhere(?c, ?g, ?w) and hearsTalk(?k, ?town, ?talk) and neighbourOf(?k, ?g) and distinct(?k, ?g)
+    and not inquiredOf(?c, ?k, ?w) and at(?k, ?p)
+    says "'Not me,' says {?g}. 'Ask {?k}, at {?p}. All the talk of the road comes there.'" {
+    Assert pointedTo(?c, ?k, ?w). Assert toldWhere(?c, ?k, ?p).
+  }
+  Rule after_none heard near ?g when inquiring(?c, ?g, ?w) and not knowsOne(?c, ?w) and not withholds(?g, ?c, ?w)
+    and not sentElsewhere(?c, ?g, ?w) says "'No,' says {?g}. 'None here, and none near that I have heard of.'" {
+    Set askedVainly(?c, ?w) to day(clock).
+  }
+  // The close-mouthed keep a known answer back from a company that has not won them (DR-524). The need plainly told
+  // wins it, or misses and leaves only the purse; a coin wins it surely; a hard word wins it or shuts them for good.
+  // Won, they answer that company from then on. The answer is always anybody else's to give.
+  Relation keepsBack(group, group, want) private. Relation wonOver(group, group) private.
+  Relation deafTo(group, group) private.
+  Query hasAnswer(g: group, w: want) means provides(?h, w) and neighbourOf(?h, g).
+  Query withholds(g: group, c: group, w: want) means hasAnswer(g, w) and closeMouthed(g) and not wonOver(g, c).
+  // Answered elsewhere, the three ways go with the need.
+  Query keptFrom(g: group, c: group, w: want) means keepsBack(g, c, w) and openWant(c, w).
+  Rule after_kept heard near ?g when inquiring(?c, ?g, ?w) and withholds(?g, ?c, ?w)
+    says "'Who is asking?' says {?g}." {
+    Assert keepsBack(?g, ?c, ?w).
+  }
+  Rule after_answered when inquiring(?c, ?g, ?w) { Retract inquiring(?c, ?g, ?w). }
+  Action plead_need(actor: group, informant: group, wanted: want, site: place) "Tell {informant} the need plainly" {
+    Speaker informant.
+    Time 1 minute.
+    Requires able(actor) and at(actor, site) and at(informant, site) and keptFrom(informant, actor, wanted)
+      and not deafTo(informant, actor).
+    Resolve check(actor, persuasion, dc_fair).
+    On success { Retract keepsBack(informant, actor, wanted). Assert wonOver(informant, actor).
+      Assert inquiring(actor, informant, wanted). }
+    On failure { Assert deafTo(informant, actor). }
+    Otherwise "'Not my trouble,' says {informant}.".
+  }
+  Action coin_down(actor: group, informant: group, wanted: want, site: place) "Put a coin down for {informant}" {
+    Speaker informant.
+    Time 1 minute.
+    Requires able(actor) and at(actor, site) and at(informant, site) and keptFrom(informant, actor, wanted)
+      and quantity(actor, gold) >= 1.
+    On success { Decrease quantity(actor, gold) by 1. Increase quantity(informant, gold) by 1.
+      Retract keepsBack(informant, actor, wanted). Assert wonOver(informant, actor).
+      Assert inquiring(actor, informant, wanted). }
+  }
+  Action press_for(actor: group, informant: group, wanted: want, site: place) "Press {informant} for it" {
+    Speaker informant.
+    Time 1 minute.
+    Requires able(actor) and at(actor, site) and at(informant, site) and keptFrom(informant, actor, wanted)
+      and not deafTo(informant, actor).
+    Resolve check(actor, intimidation, dc_hard).
+    On success { Retract keepsBack(informant, actor, wanted). Assert wonOver(informant, actor).
+      Assert inquiring(actor, informant, wanted). }
+    On failure { Assert deafTo(informant, actor). Retract keepsBack(informant, actor, wanted). }
+    Otherwise "{informant} looks at you, and says nothing.".
+  }
   // Where a night in the open costs something (the cold on a pass, after dark), and what: the camp says so before it
   // is made (see Exposure).
   Relation unsheltered(place, entity).
@@ -211,6 +346,6 @@ Module world_services "Lodging, goods and camping" {
     Requires able(actor) and at(actor, site) and not indoors(site) and not settled(site) and not hungry(actor).
     Time untilMorning(clock). Resolve rough(actor). Interrupted when threatened(actor). Meanwhile asleep(actor).
     On success { Set lastSlept(actor) to watch(clock). Retract weary(actor). }
-    Result "You find what shelter there is, and sleep with one ear open.".
+    Result "You find what shelter you can, and sleep lightly.".
   }
 }

@@ -479,7 +479,7 @@ Source: asks/2026-12-15-tethys-company-rail.md (archived: docs-decisions-2026-12
 ### DR-267 · At most four rows, everything counted; every lens out from the start · 2026-12-15 · active
 
 "there should always be a 'back' capability if it exists, but it should just be the fourth menu item". More… and Back… count; a specification of the menu action item is "a crowning achievement of m22"; a ratchet watches a long walk. (OR-8098 closed 21 December on its census)
-Source: asks/2026-12-15-tethys-company-rail.md (archived: docs-decisions-2026-12-28); asks/2026-12-16-playtest-rows-aside-focus.md (archived: docs-decisions-2026-12-28). Supersedes: DR-170, DR-041. Capability: IV-experience/rows.feature. Rows: OR-8627, OR-8629, OR-8098, OR-8667, OR-8626.
+Source: asks/2026-12-15-tethys-company-rail.md (archived: docs-decisions-2026-12-28); asks/2026-12-16-playtest-rows-aside-focus.md (archived: docs-decisions-2026-12-28). Supersedes: DR-170, DR-041. Superseded in part by: DR-540. Capability: IV-experience/rows.feature. Rows: OR-8627, OR-8629, OR-8098, OR-8667, OR-8626.
 
 ### DR-268 · Buying and selling apart, and a trader asks which first · 2026-12-15 · active
 
@@ -579,7 +579,89 @@ Source: asks/2026-12-17-design-threads.md. Supersedes: DR-065, DR-042. Capabilit
 ### DR-332 · A talk is left by an engine-offered dismiss, in every client · 2026-12-17 · active
 
 "it makes sense for there to be an 'x' in the upper-right corner during conversation … it should always be available in the play environment ('back', 'take your leave') without needing a menu item", so "remove 'take your leave' from conversation options unless there's literally nothing else", with "analogous affordances for all clients".
-Source: asks/2026-12-17-playtest.md. Capability: I-play/talk-focus.feature. Rows: OR-9744.
+Source: asks/2026-12-17-playtest.md. Capability: I-play/talk-focus.feature. Rows: OR-9744, OR-13456 (a trade gone back from), OR-13423 (the rest of play).
+
+### DR-526 · A talk is never only its leave · 2026-12-28 · active
+
+"No diving into conversations that have only 'take your leave' (a longstanding bug)". A cloud builder's calls, each of which can be taken back:
+
+- **Whoever has been asked everything has no row at the place,** and is told of as having nothing to say for now, as one with nothing but goodbye is (DR-500); a question asked once more was no reason to talk to them, and had kept "Talk to Wat" among the four for nearly everyone in a town. Their row comes back with the first new thing that can be said to them. The trade-off: asking again is reached only from a talk that is open, so what somebody said is read again in the Notes or not at all once their talk is spent.
+- **One who only greets is heard at the place:** a talk begun with someone to whom nothing can be said stays where it was, their word told there. One who has answered the company before is turned to all the same, for what they said to be asked again and for a counter they keep (met on the rebase onto OR-13285, whose page of such a talk has the way on beside its leave).
+- **Within a talk the leave still stands alone once the last thing is asked** (DR-332), with the turn to what can be asked again beside it.
+- **One who is still asked a deed in so many words keeps their talk** with what was asked of them before ("Offer the wagoner a hand", OR-8659): it holds more than its leave.
+
+Source: asks/2026-12-28-narratology.md. Adds to: DR-332, DR-500. Capability: I-play/talk-focus.feature. Rows: OR-13310.
+
+### DR-527 · A talk is drawn in the place: its painting over the whole page, whoever is spoken with in it, no card on the line · 2026-12-28 · active, in part (DR-548)
+
+"the interlocutors' name now shows up in a box on the border between the portrait and the conversation area. I don't think we should emphasize that borderline; ideally conversation reads as 'just' the scene page with the individual interlocutor sitting presented against the normal scene background." A cloud builder's calls, looked at in photographs at 1280, 1366 by 650, 820 and 390, each of which can be taken back:
+
+- **The page is the place's own.** Its painting lies over the whole page, a little out of focus; whoever is spoken with stands in it left of what is said, one of the page's own sitters cut out as before (OR-8557), an old painting hung there with its sides and head let go into the place. There is no column for the likeness and no line beside it.
+- **Their name stands where the place's name stands on its own page,** on the same ground at the same corner, in the title's type, clear of their face. It is still out of the reading (the owner, 25 December). The card on the line between likeness and words (OR-11373's choice of three) is withdrawn.
+- **What is said is in the column the place's telling and rows stand in,** on the telling's ground, as tall as what is in it; the place is seen about it.
+- **On an upright screen** the place is behind the likeness in its band, the band's foot goes into the page's ground, and their name is the ground's first line with no rule under it. The scroll's own measures (TalkScroll, Scrolled) are as they were.
+- **A toast in a talk is said at the page's foot,** where it stood over the card. The trade-off: it lies over the figure's coat; what a check came to belongs in what is said (OR-13314), and the toast goes from the talk then.
+- **Not done:** on an upright screen the name is not yet at the place's corner over the band (it would stand over the face at 390, and the band's sign that more was said hangs from the name's line: OR-13315).
+
+Source: asks/2026-12-28-narratology.md. Supersedes in part: DR-422 (the card of OR-11373). Adds to: DR-018, DR-027. Capability: IV-experience/voices.feature, I-play/talk-focus.feature. Rows: OR-13313, OR-13314, OR-13315.
+
+### DR-528 · A company in want asks anybody after it, and each answers by their own knowledge · 2026-12-28 · active
+
+The owner, 28 December: "Please try to continue, especially on conversation as a query-mechanism for the world." The first slice of DR-215, the builder's call under DR-359, each part of which can be taken back.
+
+- **A want is a thing of the world** (services.kyr's `want`): a healer, for a company with one of it down or sorely hurt; a bed, for one that is weary. Two and no more: a want of another kind, with its people to answer it and its company in need of it, comes with the thing that asks for it (OR-13307; DR-023).
+- **The question is offered only while it is of use:** the company has the want, knows of nobody to answer it, and stands with somebody peaceable under no threat. It is one row in their talk ("Ask after a healer"), and anybody with it has a row at the place. The first answer that names somebody ends it for everybody.
+- **Three grades of answer, by the one asked.** Everybody knows the people of their own town and of next door, and names one with the place. Those with a town's talk (the innkeeper, the merchant, the priest: `hearsTalk`) have heard of the towns its word comes from, and say so as hearsay. Anybody else names one of those to ask, and the company asks nobody else there meanwhile. With none of the three, the answer is no, and the question waits a day.
+- **The place told is kept by the world** (`toldWhere`; DR-045) and read as a telling is (Knowing.toldAt), so an aim that names the person leads there. With one of the company down, the page leads to somebody to ask ("no healer is known: somebody here may know of one"), and after the answer toward the healer told of, by a place it has never stood in.
+- **An answer is in the manner of the one asked,** three ways for now: plainly, gladly, shortly.
+
+The trade-offs. The question is narrow by design: two wants, and never offered to a company that already knows an answer, so that it adds no row to a page that has no use for it. Hearsay is always true in this slice. A healer who has moved on is still told of as before.
+
+Source: asks/2026-12-28-asking-and-kind-words.md; the builder, under DR-359. Adds to: DR-215, DR-045. Capability: I-play/talk-focus.feature. Rows: OR-13319, OR-13307.
+
+### DR-522 · Words that warm: praise, a jest and a heartening word, heard by a part of the hearer · 2026-12-28 · active
+
+The owner, 28 December: "start incorporating some basic psychological models -- ie several conversation-carried actions that are available to everyone (inspire, praise/compliment/etc...) and give minor relational bonuses; for most people these are unlikely to have much effect but if you have high charisma or other perks they may be heuristically favored more often". The builder's call under DR-359, each part of which can be taken back.
+
+- **Three words, open to every company with anybody it is talking with** (bonds.kyr): praise of their work, a jest, a heartening word. They are said in an open talk alone, to somebody peaceable, by a company under no threat. They are no reason for a talk: nobody spent keeps a row for a word (DR-526), and no row returns by the day alone (DR-093).
+- **Each is a check, hard for most,** by a different skill: praise by persuasion, a jest by performance, heart by insight. So charisma carries two of them and wisdom the third.
+- **Each is heard by a part of the hearer,** from the grades bonds.kyr already draws for a town's people. Praise is weighed by their demeanor, a jest by their wit, heart by their faith: sixteen to beat at a grade of three, one less for each grade above and one more for each below. Each of the four natures takes to a word or two, two easier: guardians and artisans to praise, artisans and rationals to a jest, idealists to heart.
+- **A company with one of presence, of wit or of warmth** (persona words of four or more) says the matching word with an edge, two dice and the higher kept.
+- **Minor, and bounded.** A word that lands is one standing. One word a day to each person, hit or miss. Words alone warm nobody past warm (three): trust is for deeds.
+- **A word never takes the place of a thing to ask, and never makes a page fold** (DR-267). One word stands in a talk at most, the likeliest to land, since one is heard in a day. While there is something to ask, a likely word takes a row left free, or goes within a fold already there; an unlikely one waits. With everything asked it goes with the things asked again, a page past the leave. With nothing ever to ask (a deed done, a counter and no question) it stands on the page beside the leave. Restated the same evening from photographs: three words had grown a second page under a wagoner's leave and made a boy's talk of two pages four. The trade-off: the engine picks the word, the player does not.
+- **A word holds no talk open.** A talk is over with the last thing said in it (DR-508, OR-13285); a word left to say is nothing it goes on for (Services.asides, read by TalkOver). Met on the rebase onto that change: three words would have held every talk in the game open after its last question. So a word is said while the talk goes on, or by one who turns back to them. The trade-off: after the last question the word is one press further off.
+- **No word leads.** The gold follows none of them, and a talk is led for none (Leaves.aside); so with a healer asked after (DR-528), which leads only by the hurt.
+
+The trade-offs. A miss costs only the day's word, so there is no reason not to try once a day in a talk that is open anyway; that is the price of "minor". The hearer's grades are not shown to the player, who reads them off the odds on the row. The edge is by persona, which perks are offered by, and no perk names a word yet. Somebody with one question and no trade is given one word in all, since nothing brings their row back: the people a company returns to are the people it can warm.
+
+Source: asks/2026-12-28-asking-and-kind-words.md; the builder, under DR-359. Adds to: DR-526, DR-093. Capability: I-play/talk-focus.feature. Rows: OR-13308, OR-13309.
+
+
+### DR-523 · A talk has a few forms, each the engine's; its flow is Kyr's rules, and no second interpreter · 2026-12-28 · active
+
+The owner, 28 December: "questions to the player, skill checks posable 'live' in conversation (but also able to gate possible questions/interactions entirely)? It's almost like we need a little interpreter just for the conversation flow, or at least permit semi-arbitrary widgets (trials, questions etc)" (asks/2026-12-28-talk-forms.md). The builder's distillation, each line a call that can be taken back.
+
+- **One interpreter.** A talk's flow is rules over the talk's own facts (who is addressed, the question that stands, the things asked, the patience left). A form of exchange is written as a block and lowered to topics, acts and rules, as `Riddle` is (kyr-lang's riddle-names). No engine of its own, no script of turns.
+- **A closed set of forms, not arbitrary widgets** (DR-006, DR-007). Each is a step the engine hints and every client draws, the terminal and the Spectrum among them: a question put to the company; a trial; an offer; a thing noticed. A new form is a ruling, never a page's invention.
+- **A trial is a riddle met by any faculty.** The person sets it in words; each way of meeting it is a row that names its faculty and its odds; it is met once; its end is a line of the talk and a fact of the world (DR-045). `Riddle` is widened to carry it, and no new word is added to Kyr (DR-023).
+- **A faculty may open a thing to ask.** Shut, it is no row (DR-267: four rows are too few to spend on one that cannot be pressed). The talk says the shut thing in a line where the person would let it show, and says who noticed when it opens.
+- **A person holds the floor in turn.** They ask before they answer, set a trial before they trust, and close a talk whose patience is spent. A talk in which only the company moves is a list.
+
+Rows: OR-13320, OR-13322, OR-13323; the look of each on the page is OR-13314's.
+
+
+### DR-524 · A talk is exchanges between two who each want something; an answer may be kept back, and won · 2026-12-28 · active
+
+The owner, 28 December: "Let's try to zoom out a bit and try to deepen our approach to conversation overall if we can!" (asks/2026-12-28-conversation-overall.md). The model is doc/design/conversation.md; these are its standing lines, the builder's distillation, each a call that can be taken back.
+
+- **The unit is the exchange:** one line of theirs and at most three replies (DR-267). A topic is stock an exchange is drawn from.
+- **The systemic layer is the body of talk.** A move read from the world (a town's healer, a manner, a regard, the company's deeds) reaches every drawn person; a written topic is a peak on it. A systemic move enters a talk only where the talk has a use for it, and never as a row in every talk.
+- **Six laws,** each to be counted: an exchange changes something the world keeps; the company's make shows in a row or its odds; people want things, and ask, test and keep back; knowledge has a price; news is the company's coin; one line, three replies.
+- **An answer may be kept back** (services.kyr). One close-mouthed, asked after a thing they know, says "Who is asking?" and tells nothing. The need plainly told (persuasion) wins it, or misses and leaves only the purse; a coin wins it surely; a hard word (intimidation) wins it, or shuts them to that company for good. Each word is one try, and the row says so. Won, they answer that company from then on. Anybody else may still be asked. The trade-off: the plain word costs nothing to try before the coin, so the only gamble is the hard word; a stake on the plain word waits on regard being read here (OR-13309).
+- **A trial is written as a riddle** whose answers are tried by a check (DR-523): `Answer id "label" by check(actor, faculty, dc) "said" otherwise "said".` No new word in Kyr.
+- **One trial stands in play** (the owner the same evening: "make sure at least a simple example is actually integrated into the playable experience"; asks/2026-12-28-a-trial-in-play.md). Honoria Bulstrode's arm-wrestling at the circus every first country keeps is met by an arm, an eye or a joke, and had again with the Feint. It is outside the first hour, which takes mends alone (DR-506). The trade-off: it was a pull of the arm to be tried each day, and is now one try.
+
+Rows: OR-13320, OR-13324, OR-13325 (closed); OR-13326, OR-13321.
 
 ### DR-334 · The encyclopedia as a design instrument: links everywhere, slim prose, each world's own books · 2026-12-17 · active
 
@@ -753,6 +835,18 @@ Source: asks/2026-12-13-oubliette-sense.md (archived: docs-decisions-2026-12-28)
 Encyclopedia lines are written directly ("Humans learn quickly and speak Common, the language of traders"). Prose is linted with a denylist of fixations and reserved words used at most once per adventure, and needs "something deeper… analyzing prosody or at least vowels and consonants" against "tin-eared" doggerel.
 Source: asks/2026-12-13-prose-mouthfeel-and-overnight.md (archived: docs-decisions-2026-12-28). Capability: II-world/lore.feature. Rows: OR-8554, OR-8555.
 
+### DR-525 · Prose is measured for its sound: beats, shut syllables and breath, against books that are good in the mouth · 2026-12-28 · active
+
+"our prose has monstrous mouthfeel and very little phonaesthetics -- we should try to find ways to measure sonority, but I feel like that requires extensive NLP if not modelling vocal tracts? But maybe there's some baseline checks we can do (we should have a list of gross/banned words but maybe there's more there)". A cloud builder's calls, each of which can be taken back:
+
+- **A pronouncing dictionary is enough.** It says each word's sounds and its stress; a sentence's beats, its shut syllables and its consonants are then counted (scripts/sound). No model of a voice is used.
+- **A measure is kept only where it tells the game's prose from prose that is good in the mouth,** twelve books read the same way (four of Dunsany's, Morris, Malory, Stevenson, Kipling, Grahame, MacDonald, Conrad). The share of long vowels, of consonants that sound of themselves and of hissing ones did not, and hold nothing: the game's sounds are English's own. Its rhythm is not: what is told in a first hour has 0.47 beats to the syllable against 0.41, and 15 syllables to the sentence against 28.
+- **Held, each only falling:** leaden sentences (half their syllables beats, three beats in ten shut by two consonants: 13 in a hundred of the first hour's telling, 2.5 in the books); short sentences that jingle by accident; and the words kept back, said past their allowance.
+- **Two lists of words kept back** (data/editorial/reserved-words.json, the owner's to add to and strike from): the unlovely, once an adventure, as DR-227 has it; and the worn, found by counting (ledger, tally, chalk, slate, clerk, wax, seal, brass, bronze, wet, damp), a few times an adventure.
+- **The trade-off:** the plain-prose ratchets all take away (no long sentence, no list, no simile), and what they leave is short and all beats; this count is the first that asks for air. Where it and clause-load disagree over a sentence, clause-load holds, and the count is brought down by the word chosen.
+
+Source: asks/2026-12-28-narratology.md. Adds to: DR-227, DR-017. Capability: II-world/lore.feature, IV-experience/voices.feature. Rows: OR-8555, OR-9502, OR-13311, OR-13312.
+
 ### DR-239 · The Hologram Mage: a paragon quest of light and sound · 2026-12-14 · held
 
 An illusions guru waits in a labyrinth modelled on the *maze* dimension, which only a light mage and a sound mage together can pass. It opens the Hologram Mage path, whose *simulacrum* is "a 9th level spell, sort of a greater illusion", departing from the SRD on purpose. (M24)
@@ -793,10 +887,10 @@ Source: asks/2026-12-16-dialogue-and-review2.md. Capability: none (buglist: pros
 Gamma is "a creative invasion of the platform": small worlds that press much of the platform (a condemned gladiator, an astronomical academy, a magician's laboratory, a sheep-mystery investigation …), "future creative commissions, not reasons to postpone the Beta close". The cosmology and history go into "a coherent, revisable worldbuilding record", settled canon apart from possibilities. (Gamma)
 Source: asks/2026-12-16-archaeology.md. Capability: II-world/cosmology.feature.
 
-### DR-318 · A corpus budget of 500,000 words; the first hour's words are no ceiling · 2026-12-16 · active
+### DR-318 · A corpus budget of 500,000 words; the first hour's words are no ceiling · 2026-12-16 · held
 
 "I'm not sure the ratchet should prevent us from adding _first hour_ words -- if anything we should probably prune and decompose adventures that aren't working … I do think a global budget of half a million words is reasonable for now". Sentence quality stays held. (How a table's prose is counted is BIBLE §9.7, open)
-Source: asks/2026-12-16-word-budget.md. Supersedes: DR-017. Capability: V-language/authored-patterns.feature. Rows: OR-9211.
+Source: asks/2026-12-16-word-budget.md. Suspended by: DR-551. Supersedes: DR-017. Capability: V-language/authored-patterns.feature. Rows: OR-9211.
 
 ### DR-322 · A character begins embedded in a world · 2026-12-17 · held
 
@@ -1958,7 +2052,7 @@ Source: asks/2026-12-23-crossing-and-stolen-writing.md. Adds to: DR-368, DR-352.
 Two reviews the owner passed on "if it helps our sequencing". They keep DR-384's order, and say what fell out of it: what comes after a receipt. The lead's calls, which can be taken back. First, beta's evidence: each led life of the adventure census says at which step it failed (a lead found, chosen, its way in come to, the adventure entered), and the next work on wayfinding is the first step that fails, no other. Then the crossing carries, beside the offer and its receipt, a first case each of three rows that stood with none: OR-2055 (one way not offered is told apart as withheld by a rule, unknown to the player, passed over by the page, or stale when sent), OR-2056 (the civic vote with one optional instrument left out has no control of it, no computation and no dependency), and OR-2052 (the same commands cold and warm, inspected and not, in the background and before the page, come to the same offers, receipts, digest and next draw; and work begun for one game never publishes into the next). OR-2052's is taken first, with the start's work in the background, since that work grows now. The second crossing is also read by its author: a row's source opened, a condition changed, the walk replayed to that point (OR-8136's smallest case). The stolen writing's later readers read committed history alone, and its one event away from the company is the keeper moving the writing once (OR-9823, OR-2333's first case). The memory lane (OR-9665) answers for OR-2050's map of what is kept and until when. Not taken up: rights, chronicles (OR-2332, OR-2354) and one transition model for Effect and Change (OR-1205, OR-1331, OR-9878) until a story or the custody slice asks for them. The trade: the crossing is a longer slice, and nothing of it starts before the sprint's exit rows have landed.
 Source: asks/2026-12-24-receipts-and-subtraction.md. Adds to: DR-384, DR-368. Capability: VI-platform/layers.feature, VI-platform/testing.feature, VI-platform/incremental.feature. Rows: OR-2050, OR-2052, OR-2055, OR-2056, OR-8125, OR-8136, OR-8471, OR-8750, OR-9823.
 
-### DR-386 · A foe's heavy blow is the house's own rule, and a fight easily won is told in a line · 2026-12-23 · active
+### DR-386 · A foe's heavy blow is the house's own rule, and a fight easily won is told in a line · 2026-12-23 · active, in part (DR-564)
 
 "Fights are dull." The lead's calls, which can be taken back. **The heavy blow** is a rule of our own beside the SRD, whose nearest are total defense and the concentration a blow breaks. A foe draws back as a round opens and the blow lands as the next opens, so that each of the company has one turn between; one of a band at a time, in turn. A guard by the one it is aimed at turns it whole and leaves the striker open until the round ends; an act that takes a quarter of the striker's strength, or costs it its turn, breaks it; left alone, it lands whole. A guard is ready again in two turns, where it had been four. Each kind has its blow by data. Of the kinds built to the SRD's own numbers the barrow's ghoul, the king's mummy and the long centipede have none; the dead of the mound and the fire beetle keep theirs, since the first hours meet them. Rats and bats have none. The answers and their odds stand on their rows among the four, on that turn alone. It had been drawn as a guard that takes half: measured so, the choice changed little, since at first level any plain hit takes a quarter.
 **An easily won fight that comes at you** is fought through from its first moment and told in a line where you stand, its costs said and the world's state written, as one you begin already was; it is handed back if it turns.
@@ -2946,7 +3040,7 @@ Source: asks/2026-12-27-gate.md. Adds to: DR-491. Capability: I-play/spellcastin
 
 A spell may change a situation outside a fight. Offer the concrete change among the company's intentions. The same change can follow an adjudicated trial through the play session, with the authority of each route kept separate. The encyclopedia can put its creatures, peoples and callings to the test in isolated automatic fights.
 
-(On the branch these were called rehearsals. A rehearsal is a fight the player fights, on the fight's own page (DR-482), so the book's is called a trial: the same engine, both sides by the game's own tactics, to be read. The one the player fights is OR-12920.)
+(On the branch these were called rehearsals. A rehearsal is a fight the player fights, on the fight's own page (DR-482), so the book's is called a trial: the same engine, both sides by the game's own tactics, to be read. Since 28 December it is watched on the fight's own page, and may be fought there (DR-507, OR-12920).)
 
 Source: asks/2026-12-27-world-magic.md. Adds to: DR-472, DR-482. Capabilities: I-play/spellcasting.feature and I-play/fights.feature.
 
@@ -3003,7 +3097,7 @@ The lead's call on the study of why blind players' clarity stays at six (doc/des
 
 - **The page behind the turn begins with whom this page has just told of** and has no row for among its four, in the order they are told of; then a thing told of that has a find in it. After them the order is as it was, the ways first (the owner's playtest of 27 November), and where nobody told of is behind the turn nothing changes.
 - **Nobody is said to be here whom no row reaches.** Somebody met on the road and helped has a word for the company there, and so a row. Whoever has nothing but goodbye, or has had done with them what there was to do, is told of in words that promise no talk, and that say why there is none (amended 28 December, OR-13150: "has nothing to say to you now" was said of a man who had just called out, and of people never met): who has never spoken with the company takes no notice of it, who has has nothing more to say to it now, and there is no stopping to talk to somebody while a danger would have the company gone; at an occasion of the company's own (a hand of cards), when nobody else can be spoken to, they are not told of. That such a person is not talked to stands (the owner, 9 November).
-- **The turn keeps its name,** by the kinds of row behind it ("Ways, people, things and time ›": OR-11202). One that called it by those told of, and by how many rows more ("Oswy Hart, Wat and 9 more ›"), was built and tried, and nobody found more by it.
+- **The turn has one name** at every place and every visit, "Something else…", as a talk's has, and says in its note the kinds of row behind it ("Ways, people, things and time": OR-11202). Amended 29 December (OR-12258, the lead's builder, which can be taken back): ~~the turn keeps its name, by the kinds of row behind it~~. Called so, one turn had six names in a day of a returner's play, and she took them for as many drawers. One that called it by those told of, and by how many rows more ("Oswy Hart, Wat and 9 more ›"), was built and tried before, and nobody found more by it.
 - **A player's one mark of clarity is two:** whether they followed what happened, and whether they could find and judge what to do. Older runs keep their one.
 
 Over the same pages, played again on the code before and after (scripts/census/told-of.ts, people alone): 982 told of as here before, 346 among the four, 397 behind the turn and 239 on no page; 760 after, 362 among the four, 398 behind the turn, and nobody without a row. A row behind the turn was 3.2 presses off in the mean and is 2.1; 130 of the 397 were on the page the turn goes to, and 368 of the 398 are.
@@ -3079,6 +3173,35 @@ Source: the lead's brief, under DR-359. Adds to: DR-397, DR-502. Capability: I-p
 I-play/fights.feature. Rows: OR-13020, OR-13021, OR-13047, OR-13093, OR-13094,
 OR-13095, OR-13097.
 
+### DR-504 · A disposition is read from who somebody is, and is what an act before them is answered by · 2026-12-28 · active
+
+"It would be nice if people had a disposition in addition to a temperament, and a specific idea about you that depended
+on your actions. If I break something in front of you, it could be intimidating, or make you annoyed at me." The
+builder's calls, each of which can be taken back:
+
+- **Five, and never declared** (people.kyr's `leans`). Stern: proud or grim, or able to face people down. Curious: one
+  who knows lore, locks or a stage. Easy: cheerful or jovial. Timid: compassionate. Greedy: whoever is left. An author
+  writes a manner and a calling, as before.
+- **The idea stays the act** (DR-485). Nothing new is kept of anybody but whose thing was asked for back, and who has
+  refused to come along. No page names a disposition.
+- **One thing broken, four answers.** Laughed off, once; put on the price of everything; a bed or a coin off, out of
+  fear; the door shut. Paying for the damage ends the second and the last.
+- **A stranger with no coin** has a bed on their word from an easy host, and from nobody else.
+- **A thing taken from whoever keeps an inn, a shop or a shrine** makes an enemy of one who is stern alone. The timid
+  let it go; the rest will have it back, or its worth. Handed back, it settles the taking and not the box it was in.
+- **Who comes along.** Somebody for hire who is stern or timid will not, until it is put right with whose it was. One
+  who is easy or curious, or who saw robbers put down, comes for nothing.
+- **Word goes round a deep.** Folk whose stronger neighbour the company felled lay down their arms, unless they are
+  stern; whoever has moved in since has heard nothing.
+- **A town's three keepers have three manners, by the country's draw** (OR-12683), so that no two first towns answer
+  alike.
+
+Trade-off: breaking a box before a timid priest pays, in a bed for the night, and a first deep whose captain is felled
+first has one fight fewer.
+Source: asks/2026-12-27-simple-title-and-a-world-that-answers.md, under DR-359. Adds to: DR-485. Capability:
+III-simulation/temperament.feature, III-simulation/witnesses.feature, IV-experience/voices.feature. Rows: OR-12575,
+OR-12682, OR-12683, OR-13170, OR-13171, OR-13172, OR-13173, OR-13174.
+
 ### DR-505 · The gains are made to hold across a whole interaction, and one slot of five is the language's · 2026-12-28 · active
 
 From a review the owner passed on "if it helps with sequencing". The batch in hand lands first, since its last branch is
@@ -3143,7 +3266,9 @@ of its 1,849 ms went to laying out all 732 entries, and one spell opened alone l
   browser's own find and a printing reach it. The same page loads in 320 ms, one spell in 221 (it was 1,692), and the
   creatures in 279 (OR-12418). No script draws rows as the reader scrolls.
 - **A trial is a fight on the fight's own page,** played by the one engine, which can be paused, stepped and begun again;
-  no second page of a fight is kept for the books (OR-12920).
+  no second page of a fight is kept for the books (OR-12920). It is the game's page opened at that fight, with a worker of
+  its own: played in the game's own worker, a trial would have met the game under way there, which holds its installation
+  through its waits. So a trial over a game is a second engine beside it, about 300 MB while it is open.
 - **What is left of the weight is gone through once** (OR-12419): the marks written out at every entry, the cards' words
   sent with every page, and the 7.2 MB sent for a trial.
 
@@ -3192,6 +3317,779 @@ begun for beta, and the page of a town changes under every walk that is pinned t
 Source: asks/2026-12-28-the-loop-is-the-goal.md. Adds to: DR-032, DR-136, DR-267, DR-428, DR-429. Amends: DR-374, DR-506.
 Capability: II-world/expedition-economy.feature. Rows: OR-13280, OR-13281, OR-13282, OR-13283, OR-13284, OR-13285,
 OR-13286, OR-13287, OR-9867.
+
+### DR-509 · Each hand a thing goes through is kept as it is done, and word of it goes as any other word does · 2026-12-28 · active
+
+The reviews of 28 December ask that another story, written apart, be able to ask who handed a thing on, to whom and
+why, after a save. The builder's calls, each of which can be taken back:
+
+- **The engine writes it, and no author does** (dominion.kyr's `handedOn`: who had it, who has it now, the thing, the
+  handing). It is read as each act or rule becomes the world, so that two hands within one command are both kept. The
+  receipts of DR-115 were looked at first and are not it: a receipt says that an act was done, once.
+- **A handing has a name of its own**: the act or rule that did it, and its number. It is that name which is heard of
+  (`heardOf`, as a rumour is), so that the ways word already goes (`passesTo`, `overhears`) carry it with no new rule, and
+  somebody who saw the first hand knows nothing of the second.
+- **The reason is the story's to say** (`handedFor`), in a fact another's person can repeat. Nothing guesses at it.
+- **People speak of a thing by the last hand they heard of** (`saidToHave`), and may be out of date.
+- **Nothing is written of the company's hearing it**: the player has read it.
+
+Trade-off: a thing given on a busy green writes one fact for each who was by, fifteen of them in Porthalen. And a thing
+given out of a talk, which nobody was said to keep, still leaves no record (OR-13176).
+Source: asks/2026-12-28-arch-review-nine-steps.md, asks/2026-12-28-arch-review-a-player-decision.md. Adds to: DR-115,
+DR-408, DR-506. Capability: VI-platform/layers.feature, III-simulation/witnesses.feature. Rows: OR-11005, OR-13176,
+OR-13177.
+
+### DR-510 · A life begins in a village, and the opening is held to a count of presses · 2026-12-28 · active
+
+The owner: "What if what we have now as the "First Town" is really a _second_ town somewhere in the hex, and the first
+place you land is much simpler -- a tiny farming village"; "keep the top-level set of actions pretty spare"; "10 clicks
+to a recruitment, 20 clicks to a dungeon, 30 clicks to combat, 50 clicks to a major reward/incentive to keep exploring,
+70 clicks to carrying-capacity limits".
+
+What was found the same day:
+
+- **The first town had been asked for as "almost absurdly small"** (25 November, DR-032) and was built so. It has since
+  grown to 24 to 26 people in about 20 places, one encounter, hire and story at a time, because nothing counted them.
+- **The lit row is inside the budget, a reader is not.** Of the 17 blind lives, the 11 that went down did so at their
+  35th command at the middle, and the 12 that fought at their 57th.
+
+What is ruled:
+
+- **A life begins in a village:** six places, nine people about at any hour at most, two at most on a page, three
+  things each to talk of (who would come along, what is worth going to see, what is bought and sold). A trader at the
+  gate buys whatever was found.
+- **The way down is under the church.** Its crypt opens into the deep that lies under the woods, whose stair among the
+  stones stays as a second way in.
+- **The basic callings,** warrior, cleric, thief and mage, are each there as three different people, who keep hours and
+  are found in different places at different times. Every other calling is for hire in the town.
+- **Today's first town is the second,** the nearest settlement by road, and keeps everything that made it full.
+- **The five counts are a budget,** read each night for whoever takes the lit row and for a reader who looks about, and
+  kept as ratchets. So are the village's places, people and topics: one more fails the check.
+- **What a world draws** is the village's dress, people, hours, crypt and prize; never how many places or topics.
+- **No opening is made a corridor.** The fixed openings stay the perks and origins they are.
+
+Trade-off: about 230 specs name places of the first town, and each is moved, re-pointed or deleted as its place goes.
+What the origins and stories lead to in the first town has to be found again in one or the other. The big town's own
+page waits until the village's is right.
+
+Source: asks/2026-12-28-a-village-first.md. Design: architecture/mission-22/beta/village.md. Amends: DR-032, DR-487
+(which had one of each calling in the first town), DR-508 (OR-13284 is the village's page first). Adds to: DR-039,
+DR-267. Capability: II-world/expedition-economy.feature. Rows: OR-13288, OR-13289, OR-13290, OR-13291, OR-13292,
+OR-13293, OR-13294, OR-13295.
+
+### DR-511 · Gear that earns, the company drawn close, anyone won over, cycles by terrain, and more that is possible than is offered · 2026-12-28 · active
+
+"Much more should be _possible_ and modelable", of six things the owner asked to have looked into, in no order.
+
+What was found the same day:
+
+- **The company already stands together** in a fight, backstage and over a sheet, shoulders overlapping (DR-487). The
+  panel beside play still gives each a row of their own (OR-12534).
+- **Charm Person is an act of a fight alone,** which turns a foe for as long as it lasts. Nothing in talk reads it, and
+  nobody without a hire written for them can be asked along.
+- **A ruling may already make somebody willing** ("you can recruit …"); what they are worth once they come, and how
+  far a ruling reaches beside that, has been tried by nobody.
+- **Fishing is one written scene** by the water, once; a hook and a net are for sale, and do nothing there.
+
+The lead's calls, which can be taken back:
+
+- **None goes before the opening** (DR-510). The panel's company is the one small enough for beta. The others are
+  gamma's, each begun by a look at what is there, and the fishing pole is the first slice of gear that earns.
+- **Possible is not offered.** An act that helps nobody is legal, has its consequence, and is found by typing it, by
+  the lens of the thing it is done to, or by a ruling. It takes no row of a page and no gold (DR-267, DR-369).
+- **What rulings reach for is counted,** and what is reached for often becomes an act of the engine's. That is how the
+  possible grows, and the tests of a ruling's power are the list it grows from.
+
+Source: asks/2026-12-28-six-things-to-investigate.md. Adds to: DR-472, DR-479, DR-487. Rows: OR-12534, OR-13296 to
+OR-13301.
+
+### DR-512 · Trace shared SRD gaps through play · 2026-12-28 · active
+
+Compare monster, item, spell and ability coverage and identify shared engine work.
+Keep source mappings separate from measured resolution and focused play proofs.
+Source: asks/2026-12-28-srd-path.md. Adds to: DR-022, DR-491. Review: [critical path](architecture/mission-22/beta/srd-path.md).
+
+### DR-513 · Follow each creature into play · 2026-12-28 · active
+
+Aim beyond 300 mapped monsters. Track the form actually encountered, the rules it demonstrates
+and the choices it gives a player. Prioritize shared engine gaps and carry each proof into play.
+Source: asks/2026-12-28-monster-pipeline.md. Adds to: DR-494, DR-512. Capability: II-world/creatures.feature.
+
+### DR-514 · Prove the shared SRD rules · 2026-12-28 · active
+
+Advance spell sources, lasting objects and places, creature identity, monster combat and perception
+through small playable fixes and tests of the remaining risks.
+Source: asks/2026-12-28-engine-path.md. Adds to: DR-513. Capability: I-play/spellcasting.feature.
+
+### DR-515 · Carry shared rules into the catalog · 2026-12-28 · active
+
+As engine blockers fall, check the spell, item and creature catalogs for content that can use the new rule.
+Source: asks/2026-12-28-horizontal-sweep.md. Adds to: DR-514. Capability: I-play/spellcasting.feature.
+
+### DR-516 · Continue the SRD critical path · 2026-12-28 · active
+
+Prove shared casting rules with creatures that can use their powers in play.
+Source: asks/2026-12-28-innate-spells.md. Adds to: DR-515. Capability: II-world/creatures.feature.
+
+### DR-517 · Sweep the catalog for shared rules · 2026-12-28 · active
+
+Look for small rules changes that bring several remaining creatures into play together.
+Source: asks/2026-12-28-fast-healing.md. Adds to: DR-516. Capability: II-world/creatures.feature.
+
+### DR-518 · Refresh the SRD branch regularly · 2026-12-28 · active
+
+Rebase the SRD worktree onto current main between batches and verify the combined changes.
+Source: asks/2026-12-28-srd-rebase.md. Adds to: DR-517.
+
+### DR-519 · Review the SRD work against play · 2026-12-28 · active
+
+Repair gaps in the branch and distinguish source coverage, resolution, focused tests and access in play.
+Source: asks/2026-12-28-srd-review.md. Adds to: DR-517. Review: [closeout](architecture/mission-22/beta/srd-path.md).
+
+### DR-520 · Follow SRD content into encounters and trade · 2026-12-28 · active
+
+Review items, spells, creatures and encounter tables together. Prioritise shared gaps in play and repair them.
+Source: asks/2026-12-28-srd-content.md. Adds to: DR-519. Review: [closeout](architecture/mission-22/beta/srd-path.md).
+Make both wonders work. Source: asks/2026-12-28-srd-wonders.md.
+Use the owner’s rule for Spell Turning and keep the older effects on the Ring of Reprisal.
+Source: asks/2026-12-28-srd-turning.md.
+Review and push the repaired branch. Source: asks/2026-12-28-srd-branch.md.
+
+### DR-521 · A push is checked in about a minute, the whole suite is the night's, and nothing waits on it to land · 2026-12-28 · active
+
+"It doesn't really help that we have a fast push lane if we still gate all batches on a full CI push and some of the
+nightly." On the day it was said, main had stood still for twelve hours; a batch waited for 23 jobs of CI and up to nine
+of the nightly's, each branch's run was cancelled three or four times over, and a push to main took 15 jobs, eight
+minutes from end to end and some fifty of a runner's.
+
+- **A landing waits for its own gate and the push's check, and for nothing else.** The gate is what it was, on the
+  machine: check:fast and test:small on the tree as it will stand on main.
+- **The push's check is three jobs of about a minute:** lint and types with the ultrafast specs; the small worlds within
+  their budget, the cheapest first; the page booted. A builder may ask for those three on a branch in place of a
+  heavy slot here (`gh workflow run ci.yml --ref <branch>`), and for no more. What cannot be done in that is the night's.
+- **The whole suite is run every night on main,** with the language's corpus, the images, the player contracts and every
+  small world. A red night is a red main, mended first thing: the price is a red found the next morning and not before
+  the landing, among a day's landings.
+- **The nightly is last night's run and no other.** What a person asks for, of any branch, is On demand's
+  (on-demand.yml), one lane or several by name, the suite among them.
+- **A branch starts no run by itself,** and a builder asks for the push's three jobs at most: one lane, On demand, where a
+  change is of a kind the gate cannot see, and the lead says so.
+- **A spec too dear to keep as it is** is made cheaper, put lower or retired, the dearest first (OR-13306); one that
+  flakes goes to the quarantine the day it does.
+
+Supersedes, in part: the full-lane run a branch had to pass before a change of rules, data or pages could land (AGENTS.md,
+Landing), DR-412's lanes where they differ, and "branch nightlies are the lead's" (21 December).
+
+Two calls of the same message: a toast says what came to the company as a sentence with a verb ("You find 10 gold"),
+never as a sum with a sign; and creation asks man, woman or other on a page of three large cards and little else, its
+sky behind every painted page.
+
+Source: asks/2026-12-28-the-push-in-a-minute.md. Adds to: DR-412, DR-320, DR-047. Rows: OR-13302 to OR-13306.
+
+### DR-529 · The first expedition and the choice to make a second go before all else · 2026-12-28 · active
+
+A review the owner passed on "if it helps sequencing". It puts the village, its crypt and the return to its gate ahead of
+all other work, as DR-508 and DR-510 do, and gives each stream an outcome of its own.
+
+What was checked in the code the same evening, and holds:
+
+- **The loop's gate read nothing of the opening.** The nightly drew the five milestones in a table and compared others.
+- **Who hears of a deed is found by how an id is spelled** (OR-13330), which the town's move would break.
+
+What is ruled:
+
+- **The five milestones fail a night.** For whoever looks about, each may come no later than was kept, but for a tenth;
+  and the lives that never came to one are counted beside it.
+- **The order:** the village, crypt and town, landed as one; then the one answer about turning back, on its smallest
+  case (OR-13282) with its promise followed through the press (OR-13331); then the return and the second outing.
+- **Beside it, each with evidence of its own:** the first press, the fights foreseen and the bounties as data; the
+  author's own line found by the inspector; one story told, doubted and answered (OR-8158).
+- **A successful play hides nothing.** A slow turn, a misleading row and an author sent into the engine are each
+  measured apart from whether the loop closed.
+
+Trade-off: the supper and the names two modules share wait. A dear interior put off till it is neared waits for the
+village's landing, and is judged by the time it saves, not by the bytes.
+
+Source: asks/2026-12-28-first-expedition-and-the-second.md. Adds to: DR-505, DR-508, DR-510. Rows: OR-13330, OR-13331,
+OR-13332.
+
+### DR-530 · The lookbook holds the instruments alone and live, tried with other sets · 2026-12-28 · active
+
+The owner: "perhaps the lookbook may be an underappreciated design tool here. If it's somewhere we can house MWEs for
+major components it seems very interesting? If we could see the sky instrument in isolation, or the circular carousel
+wheels and test them with different objects/entities/glyph sets -- it just seems like we could do much more directed and
+granular interaction design thinking".
+
+- **An instrument is a third kind of specimen,** after the frame and the element: one of the page's instruments alone,
+  answering the hand as it does in play, by the game's own component and wiring and no drawing of the lookbook's
+  (OR-13355). The wheel, the sky of the making and the sky opened in play are the first three.
+- **Each is tried with several sets,** every set a step's own cards from the lookbook's rows, and at any size its
+  window is given. A component that draws only one set's picture is widened in the game, never copied: the wheel now
+  draws a card by its painting, else its figure, else its glyph.
+- **What it holds is said under it** (attended, facing, drawn up, taken), in a tool's neutral words. The sets' links and
+  that line are the lookbook's own and no control of the game's (DR-007 stands for the game's page).
+- ~~**The census counts them.** The Spectrum draws none of the three, which the frame census had not seen: it is held at
+  14, from 11. Nothing new diverges; three that did are now counted.~~ **The census lists them apart** (as it was joined
+  to main): the engine hints an instrument and says that a client may leave it, so the Spectrum, which reads the same
+  rows without one, diverges in nothing; and how many the lookbook shows is no measure of the pages a player meets. The
+  count is of those pages alone, and falls from 11 to 9.
+
+Trade-off: the opened sky's reading is a stand-in of the lookbook's until its fragment has a night (OR-13356), and an
+instrument's timings are still read from the source, not set in the page (OR-13357).
+
+Source: asks/2026-12-28-lookbook-instruments.md. Adds to: DR-240, DR-399. Capability: IV-experience/paintings.feature.
+Rows: OR-13355, OR-13356, OR-13357, OR-13350.
+
+### DR-531 · One template: the frame owns the page, and the design system is read as a ladder · 2026-12-28 · active
+
+The owner: "I would love to see 'exactly one' page-level template, as well as menu-action item component and button,
+and see everything else reuse it or provide content for it ... especially the main flows (combat/conversation/resting
+scene) should definitively be variations of an identical template. Ideally our design system itself builds up this way,
+from foundations to atoms all the way to fully built-out templates ... the outer frames should be owned, and everything
+passed inside should be uniform/drawn from design system organisms".
+
+Measured the same day, from the pages as they are drawn (lookbook/template.html): at a desk the rows stand in one
+column, 643 px across and 481 wide, on a place at rest, a conversation and the making; a fight is the same column at
+the left, the character's page a narrower one, Options a pixel off; on a phone every page but the title has the one
+column. So the pages are one template already in what a player sees, and not in how it is made: the frame's slots lay
+nothing out, and eight sheets each place their rows by the frame's tokens in a rule of their own.
+
+- **The frame owns the layout,** and a page names an arrangement and fills the slots (OR-13358). A fight's menu at
+  the left is an arrangement of the one frame, never a page's own grid. This adds to DR-026 (every screen an engine
+  page) and to OR-305 (the frame owns the menu's place), which had stopped at tokens.
+- **The resting scene is the first page owed to the frame** (OR-2540): of the three main flows it alone makes its own
+  page.
+- **One row, one button** (OR-13359). The row is one already. The 46 buttons written out by hand are held by a count
+  that only falls, until one atom draws them.
+- **The lookbook is the ladder** (OR-13360): foundations, atoms, organisms (the instruments among them), templates.
+  A thing joins the game by its rung, and a page is given organisms, never markup of its own.
+
+Trade-off, and a call that can be taken back: nothing of the three main flows' markup was moved today. The frame's
+ownership is a page-by-page change behind the contact sheet, and the browser suites that hold those pages are CI's;
+today's part is the measure, the ladder and the two ratchets.
+
+Two pages left the census the same day, eleven to nine (as DR-530 now counts). The fight told by its end is drawn by
+the one frame, its boxes and pixels as they were at four sizes, its rows in the scene's own column. The place's
+glance page was drawn by nothing, and is deleted (its rules in the sheets are OR-13362's). The resting scene and the
+place's page had shared one obstacle, which the scene still has: the telling and the rows are one component
+(GlanceStage), and the frame wants them apart, a narrative and a menu.
+
+Source: asks/2026-12-28-one-template-and-the-embers.md. Adds to: DR-007, DR-026, DR-240, DR-530. Capability:
+IV-experience/rows.feature. Rows: OR-13358, OR-13359, OR-13360, OR-13362, OR-2540.
+
+### DR-532 · The embers are a material: tried in other motions in the lookbook, the game given none yet · 2026-12-28 · active
+
+The owner: "It would be interesting to explore some motion design with the particles (in title and creation pages). I
+always thought it would be neat for them to be a design element: they could scatter and become stars, or fall to
+become rain/meteors etc. It would be interesting just to spend a lot of time with them especially if they're going to
+be the _entire visual idea_ of the title page".
+
+- **One field, other motions.** The lookbook's embers instrument draws the game's one field (EmberField, EmberLoop,
+  as the page has it) alone, in the fire's motion and in five trials (EmberTrial, EmberWay since DR-533): thrown out and come to rest as
+  stars; the nearest settled into a sign's own stars; the sky turning about a pole; the lift gone and the sparks
+  fallen as rain; stars, and a meteor now and then. The same sparks and the same light throughout; only the thing
+  moving a spark differs.
+- **The passage is the motion.** A trial begins from the fire as it stands, and a press gives the sparks back. No
+  spark is put anywhere while it is seen and no light is there at once: measured headlessly a frame at a time, no
+  light changes by more than four parts in a hundred between frames (test/small/ember-trials). So "nothing flashes"
+  holds in every motion.
+- **No light is added** (DR-047 stands): each motion is the embers on darkness and nothing else.
+- ~~**The game is given none of them** (DR-234): the field has a seam for a motion and the page sets none; the trials
+  and the title's page with its embers in a motion are reached from the lookbook alone.~~ The stars are the game's
+  since DR-533; the other four stay the lookbook's.
+
+Seen on the title's page at 1280 by 800, stills and exposures of four to six seconds:
+
+- **Stars** read as a night sky at once, and the name stands well on them. Ninety sparks make a thin sky.
+- **A sign** reads as a figure from eleven sparks, on a phone best of all. Centred, it stands behind the name; it
+  needs a place of its own on the title.
+- **Rain** reads in motion and not in a still, and it crosses the name and the row all the while, the thing the
+  slower fire was chosen to stop (OR-4853). It suits a page with no rows.
+- **A meteor** is an event, one every three to eight seconds: better as an answer to an act than as weather.
+- **The turning sky** moves five pixels a second at the page's edge: the quietest, and the one to live with longest.
+
+Calls, each of which can be taken back: the trials live under web/lookbook, the game's bundle carrying none of them;
+the title's mask (its embers kept to the foot of the page, clear of the name) is lifted in the trial alone, since a
+sky is the whole dark; each spark takes the free place nearest it, since by a place of its own number every spark
+crossed the page; two sparks are kept dark for the meteors, so that no star is seen to go out. The lead's
+recommendation: the stars, with a sign settling out of them, as the passage from the title into the making (OR-535),
+begun by New Game; the fire kept as the title's resting state.
+
+Source: asks/2026-12-28-one-template-and-the-embers.md. Adds to: DR-047, DR-234, DR-530. Capability:
+IV-experience/title.feature. Rows: OR-13361, OR-535.
+
+### DR-533 · The star passage: New Game lets the fire go into a sky, and the sign is made of its sparks · 2026-12-28 · active
+
+The owner: "Build star passage" (asks/2026-12-28-the-star-passage.md), of the lead's recommendation in DR-532 and
+the owner's ask of 25 November (OR-535: "the cooled sparks drift and settle into the observatory's own stars").
+
+- **The engine says what stands behind a page** (DR-006), and the embers move by it: the fire's on the title
+  (`backdrop: 'embers'`), the stars wherever the sky stands (`backdrop: 'sky'`: New Game's page and every page of the
+  making). No page sets a motion (test/small/ember-trials holds that a motion reaches the field through
+  EmberLoop.move alone, called by the embers' own drawing). ~~A hint of its own, `PageHints.sparks`~~, for as long as
+  the making had a curtain and not the sky.
+- **One sky, not two** (OR-13303, as it was joined to main): the night's own stars come up slowly behind the sparks,
+  over the four seconds after New Game, so that the sparks are seen to go first, and stand behind every page to
+  setting out. The sparks are among them, each drawn in to a point as it comes to rest, for the night's stars are
+  points (OR-2516). The ring of signs turned, or the sky left to its own drift, both go by one clock and one turning
+  (SkyStand), the near sparks a little further than the far, out at one side and in at the other. Those called to a
+  sign stay on it.
+- **The passage is the motion** (DR-532 stands): at New Game the sparks are thrown out from the fire as it stands
+  and come to rest, each at the free place nearest it; the title's veil (its embers kept to the foot of the page) is
+  drawn up off them over the same second and let down again on the way back, so no spark is there or gone at once.
+  Back gives the sparks to the fire. One field carries it from page to page: a sky once settled stays settled.
+- **The sign is made of them.** Where the sky's instrument stands full behind the page, its ground is the page's own sky,
+  so the sparks stand under it; once the sky rests on a sign, the sparks nearest that figure are called to its
+  stars, one each, cooling and drawing in as they land so that the instrument's mark is the star (no halo: OR-2516).
+  The sky turned to another sign, they go to that one; the page left, home to their own places.
+- **Both dresses** (DR-005). The Spectrum, the page most players see first, draws the same hint as the machine
+  would: from the tick it is told, no spark goes out or is born anew; each rises on to a row of its own and stays, one
+  white block. Its making's pages keep the sky, on one clock for the application's life.
+- **No light is added** (DR-047 stands): the embers on darkness and nothing else, the same sparks cooled.
+
+Calls, each of which can be taken back: the stars and not the turning sky, rain or meteors, which stay the
+lookbook's trials (the making is read for minutes; a still sky is the one to read on); the sky begins at New Game's
+page, before the first page of the making, so that the passage is seen while there is little to read; ~~the making's
+page on the folio (the callings' emblems) has no curtain and so no sky~~ (every page has it, OR-13303); the sparks are called
+to the sign only when the sky has rested (two looks that agree), so they follow a reading and not a turning hand;
+the motions moved beside the field (web/reader/ember-way.ts), the lookbook importing them from the game.
+
+Not done, each a row: on a phone the sky is a window with a ground of its own, and no spark is called into it
+(OR-13363); the calling is read from the page as drawn, and no spec in the push lane opens a browser on it
+(OR-13364). The Spectrum has no instrument for the sign, so nothing is called there. Seen at 1280 by 800 and 390 by
+844 in Chromium alone.
+
+### DR-534 · A star is drawn as a star: a white-hot point and crisp fine points, its colour a pale cast · 2026-12-28 · active
+
+The owner, of the sky's instrument: "maybe you could improve the stars -- they're just orange circles, they could
+look much more like stars" (asks/2026-12-28-the-star-passage.md).
+
+- **The mark** (Observatory.Star): a small point, white at its heart; about it, by magnitude, straight-sided fine
+  points: none for the faintest, four for the brighter, and four shorter between them for a sign's brightest. A
+  star's size is said by how far its points reach, never by a larger disc.
+- **Its colour a cast.** The sky's seven colours (SkyTexture.stars) are taken half way to white for the marks: a
+  star to the eye is nearly white. The sky's dust keeps the full colours; it is points of one pixel.
+- **On the lit sign alone** where one is opened: the others, points of the sky behind the list, small and dim, have no
+  fine points, which had stood under the sentence and the rows.
+- **What stands** of the owner's word of 29 November (OR-2510, OR-2516): no halo, no gradient, no blur, no twinkle,
+  no light behind the instrument. ~~OR-2517's "crisp discs … no rays"~~ is superseded in this alone: the mark has
+  points, crisp as the figure's lines are, and spills no light on the page (test/features/interface/sky-drift.pin
+  holds both: no gradient or filter in the instrument, and each mark's points by its magnitude).
+
+A call that can be taken back: points and not a drawn glow, since the glow was the thing the owner had removed.
+
+### DR-535 · Short scales for shape, ink, shade, the dark about a word, the ring and time; one pressable · 2026-12-28 · active
+
+The owner: "go through the design system as a whole and find ways to add polish broadly; and also if you identify
+things that _aren't_ in the design system, you could try to migrate them in. Try to make sure everything gets a
+slight touchup" (asks/2026-12-28-design-system-polish.md).
+
+- **Corners** (foundations.css): square (`--radius`), then `--radius-mark` 3, `--radius-control` 6, `--radius-row` 10,
+  `--radius-panel` 14 and `--radius-pill`; round is 50%. Twenty values became these; a sheet writes no corner of its
+  own (test/design-constraints.test.ts).
+- **Ink and shade:** ivory at named strengths (`--ivory-4`, `--edge`, `--ivory-16`, `--edge-strong`, `--ivory-35`,
+  `--ivory-55`, `--ivory-78`, `--ivory-90`, `--ivory`) and black at three (`--black-35`, `--black-55`,
+  `--black-75`). 106 alphas written by hand name a step; a word's colour was never moved to a weaker one. Gradients
+  keep their own stops. The colours written out fell from 478 to 346 (OR-13353 stays open: its acceptance is 150).
+- **The dark about a word** over a painting: `--halo`, `--halo-wide`, `--halo-soft`; twenty text shadows became
+  these three, and two outlines of four shadows are kept and counted.
+- **The ring:** where the keys stand is `outline: var(--focus)` at `--focus-gap`, one ring in the accent, on every
+  page that had drawn its own.
+- **Time:** a transition of 60 to 170 ms is `--quick`, and an easing keyword on one is `--ease`. Longer movements
+  (a sky's drift, a card's turn, a page's arrival) keep their own times; they are choreography, each pinned by a spec.
+- **One pressable** (web/reader/pressable.tsx, `Pressable`): the button that is no row, in two forms so far, a rail's
+  mark and a quiet word. ~~Eight of the 46 written out are drawn by it; the count is 39 (test/small/buttons-written).~~ Every one is,
+  since DR-536.
+  The page's allowed controls (test/small/page-controls) read its uses where they stand, by name, as before.
+- **The lookbook** shows the scales on its first rung, each swatch drawn from the page's token (web/lookbook/scales.tsx),
+  and the pressable among its atoms.
+
+Calls that can be taken back: the nearest step took each value, so some corners moved a pixel or two (a 7 px or 8 px
+control is 6, a 9 px row is 10) and some faint washes by a hundredth; three values pinned by specs were left as
+written (two drawers' cast shadows and the sky's cross-fade). Box shadows and layers have no scale yet (OR-13372).
+
+### DR-536 · A button is written in four places: the choice, the row, the Spectrum's row and the one atom · 2026-12-28 · active
+
+The owner: "Finish the buttons" (asks/2026-12-28-design-system-polish.md), of OR-13359 and DR-535's one pressable.
+
+- **Four places and no other** (test/small/buttons-written): an engine's choice (Act.View, which the one row and a
+  glyph both draw by), the row's own (ChoiceRow), the Spectrum's row (ZxRows), and the atom (Pressable). 46 buttons
+  were written out in 29 files that morning.
+- **The atom has two doors.** `Pressable.View` draws the forms whose look is the atom's: a mark (eight places, the
+  map's and the Spectrum's diamond among them; it must be named aloud, which the types hold) and a quiet word. `Pressable.Own`
+  draws a pressed thing whose look is still its component's: a card, a tile, a likeness, the game's mark, a map's
+  control. The element and its contract are the atom's there; the class is the place's.
+- **Counted, and only falling:** 33 pressed things have a look of their own, in 23 files. A look becomes a
+  form one at a time, each looked at on a contact sheet (OR-13373).
+- **The allowed controls** (DR-007, test/small/page-controls) are read where they stand through either door, by the
+  same names; their count is unchanged at 46.
+
+Calls that can be taken back: a second door and not a class handed to the first, so that a look of its own is
+visible in the source and countable; the engine's choice kept as a button of its own, since it is the row's, in
+both its looks. No look changed in this: every page draws the markup it drew.
+
+### DR-537 · A hero is painted as somebody who could be one, of their standing; the company is tried across the title · 2026-12-28 · active
+
+The owner: "try the party/character spread (ie as in combat, the aside, backstage etc) on the homepage ... left-to-right
+with their gazes going in a circle around the viewer", and "specially marking certain ones to serve as different social
+statuses/standings (we picked one for a protagonist that wasn't really appropriate for a hero and it would be nice to
+prevent that at least -- ideally we'd start picking appropriate portraits for each of the classes)". The lead's calls,
+each of which can be taken back:
+
+- **Two marks on a sitter, written down by looking.** Whether they could be the hero of a life, and what standing they
+  are of: low, middling or high. A player character is painted only as one who could be a hero, of their calling first
+  and of the standing they were born to where one is left. Whoever is hired or met is chosen as before (DR-487).
+- **Every calling has heroes of its own,** a man and a woman at the least and more where the sittings allow. A calling
+  short of one is said, as a plate the owner may paint next, and never filled by somebody unfit.
+- **A circuit is drawn, and none is written out** (the owner, the same evening: "classify the sittings by facing
+  direction and randomly pick a circuit for now"). Each sitter's gaze is written down once; a draw takes one or two who
+  look left, one or two who look at the viewer and one or two who look right, in that order, and stays as it is while
+  the page is up.
+- **Heads stand level.** Where a sitter's head is, and how large, is measured once from the cut-out, and whoever stands
+  higher in the frame is set lower: Courage by about a sixth. One painted at another distance (Telemachus, a whole
+  figure at less than half the size) is in no company until painted again.
+- **It is tried in the lookbook first,** several draws of it, at a desk, a tablet and a phone. The title is the game's
+  name and the ways in (DR-484): the company may stand under or behind them only if the name and New Game are still what
+  is seen first, and it is drawn by what draws the company in a fight and at the fire, never by a second drawing.
+
+- **It stands behind the name** (the lead, on the photographs, the same evening). Their faces are over the name, which lies
+  across the dark they fade into; under New Game they had stood behind the rail's marks. DR-484 is kept: the company is
+  a picture, says nothing and takes no press. The title is drawn first and whole, the likenesses are fetched after it,
+  and it is as it was wherever one does not come. One company a visit. The Spectrum's title and the terminal's have
+  none.
+
+Trade-off: a company across the title is more to paint before the first press, where the first frame is already slow
+(4.5 s against 1). It is to be measured, and may not hold the name or New Game back.
+
+Source: asks/2026-12-28-the-company-on-the-title.md. Adds to: DR-379, DR-487. Tries against: DR-484. Capability:
+IV-experience/paintings.feature, IV-experience/title.feature. Rows: OR-13381, OR-13382, OR-13383.
+
+### DR-538 · Prestige classes are many, early, taken level by level, and two make a third; the first is a dancer · 2026-12-28 · active
+
+The owner: "it would be neat to make a combat approach/martial tradition for Dancing ... I guess a prestige class for the
+Bard", and of prestige classes "there should be lots of them, you should be able to branch into them early. More important
+they should 'recombine' ie if you get 5 levels of two prestige classes there should be a decent chance they unlock a new
+one". The lead's calls, each of which can be taken back:
+
+- **A level is taken in a class.** From the third level a life may put the level it gains into a prestige class it has
+  found somebody to teach it. Each of a class's levels gives something, so that one taken is not the whole of it.
+- **They are found in the big town,** and out in the world, from people who practise them. The village teaches the plain
+  callings (DR-510): this is a reason to take the road.
+- **Two make a third by what they do.** Each class is read by what its gifts do (steps, song, shadow, beasts, salvage and
+  the like: DR-009, never declared). A third class stands on two such kinds and not on two names. With ten kinds there
+  are forty-five pairs; fifteen classes written over them would answer about four in five pairs of classes, where each
+  has two kinds. By names, twenty classes would want a hundred and ninety pairs looked at.
+- **What a crossing needs is seen before it is chosen,** as a class not yet open with the two kinds it wants, so that a
+  life can aim at one.
+- **How many levels of each is tried at three and at five.** A life that branches at its third level has five of each at
+  its twelfth, and three of each at its eighth. The owner's number is five; few lives have come so far.
+- **The dancer fights by figures.** Each act in a fight is a step. A step unlike the last goes on with the figure, the
+  same step twice breaks it, and three together finish it, to an effect of the three. The choice is what to do next
+  given what was just done, which no other calling is asked.
+- **After the loop.** Nothing here is beta's (DR-508). The dancer alone is tried first, as a Friday's slice, once the
+  village has landed.
+
+Source: asks/2026-12-28-dancing-and-prestige.md. Capability: I-play/callings.feature. Rows: OR-13401 to OR-13403.
+
+### DR-539 · The first fight of a life has its own page, however easily it is won, and so has one with whoever bars the aim's way · 2026-12-29 · active, in part (DR-564)
+
+The lead's call, on the second blind play of the village, and one that can be taken back. The cat of the bone-house, "the
+best-introduced creature I have met in a while", fell to one press and one sentence, because a fight reckoned easily won
+is fought through and told in a line (DR-386). So a new player's first fight was never seen.
+
+- **The first fight of a life is fought on its own page,** whatever it was reckoned: it is where a player learns what a
+  fight is.
+- **So is one with whoever stands in the way of the aim followed,** alone, and called as nobody else is or drawn by a
+  painting of their own: a foe, not a pack of rats again. Every other fight easily won is told in a line as before.
+- **An attack says on its row how the fight would go,** lit or not, in the few words the page has for it: "easily won",
+  "should be won", "a hard fight", "could be lost", "beyond you". So does "Stand your ground", which begins the same one.
+- **Such a fight is short.** A slight foe falls in a round or two. Of fifteen lives of the village, eleven had a first
+  fight reckoned easily won, told in a line until now; on its page a first fight takes two to four presses. It is begun
+  at the fifth press by ten of the eleven who are led (at the sixty-eighth by the other), and at the fifteenth or
+  sixteenth by the four who look about first.
+- **One rule for every client** (DR-005): the page, the terminal and the runner read it. The runner had asked every turn
+  of a fight the player began, even one easily won, and no longer does past the first.
+
+Trade-off: a life pays two to four presses more, once, and one more for each named foe who bars its aim. What it was to
+come to by a budgeted press (DR-510) it still does: the fight is begun as early as it was.
+
+Source: careful-reader-v3-16, P75 to P81. Adds to: DR-386, DR-510. Capability: I-play/fights.feature,
+IV-experience/rows.feature. Rows: OR-13460, OR-13461.
+
+### DR-540 · The way out of a page of a place is no row of it either · 2026-12-29 · active
+
+A page turned to (More ways…, a page after the four, the company's own) and what is asked in place of the four (a thing looked at, how long to wait, a riddle) are left as a talk is: by the × in the corner, Escape, the Spectrum's cross, the terminal's back. The × stands there always, a row or none. Back is a row of them only where nothing else can be pressed, so such a page holds four things to do where it had held three. The way the company came is a way, and stays a row. The owner, 17 December: "it should always be available in the play environment ('back', 'take your leave') without needing a menu item", "with analogous affordances for all clients". It takes the place of DR-267's "just the fourth menu item" there. The trade-off: a player who reads only the rows is not told of the way out in words; the × stands beside the game's own mark on every such page. A page of a fight's hand turned to (a kind of move, what More… holds, whom) is left so as well, a page at a time (OR-13469); the way out of the fight itself is a row, Flee. A lens follows (OR-13423). The lead's call, and one that can be taken back.
+Source: asks/2026-12-17-playtest.md. Supersedes in part: DR-267. Capability: IV-experience/rows.feature. Rows: OR-13457, OR-13469, OR-13423.
+
+### DR-541 · What the company asked after stands under a heading of its own, and is an aim once it is chosen · 2026-12-29 · active
+
+The lead's ruling, on the returner's blind play of 29 December, and one that can be taken back. A ranger asked at the
+shrine for news and was told of a champion's dog in the next dale. "What you mean to do" never held it. First there was a
+mill she had never asked about, brought up as she came onto the green.
+
+- **What the company asked after is kept** until it has been to the place or met the person. What was only told it
+  unasked is not.
+- **It stands below what the company means to do,** on the same page, under "What you asked after". Each line says who
+  told it and where it is. The last asked is first, four on the page at most, the rest behind "More of what you asked
+  after…".
+- **It is no aim until the player chooses it.** So the old reason holds, that six things heard are not six errands, and
+  nothing asked is forgotten. Chosen, it is an aim like any other, and leaves the list.
+- **A place nobody asked about does not stand there at all,** first or last. An aim that rests on something of the
+  country brought up unasked is told as it is said and offered in the talk, and is left off the page until it is chosen.
+  A trouble of the town's own, told in its streets, is an offer made there and stays an aim: the crypt under the church.
+- **One rule for every client** (DR-005): the page, the terminal and the runner read it.
+
+Trade-off: a list that grows with every question asked could become a chore. Being there, meeting them, or their story
+ending takes a line off without a press.
+
+Source: returner-v3-3, P82 and P191. Capability: I-play/notes.feature. Rows: OR-12254.
+
+### DR-544 · One act known the same from the offer to its author's line, a led question first · 2026-12-29 · active
+
+A review the owner passed on, "if it might impact how we structure workflows or sequencing". It holds that the village
+has moved the critical path: from getting home to trusting what a row does, what a person says of it, and what it left.
+
+What was checked in the code the same morning, and holds:
+
+- **What a talk's row asks is found from its title and its place on the page** (FourAsks), so that words changed can
+  change the act. Two test readers did as much, counting a talk's pages from "(1 of 3)" in a row, and four of the
+  night's specs went red when those words were dropped: the same fault, on our own side.
+- **The homecoming of whoever looks about is measured by no night.**
+
+What is ruled:
+
+- **The order:** the night's reds, each with its cause; then OR-8079 on one led conversation; then OR-12477, the
+  company's one commitment through five acts, by the same builder. The reader's homecoming (OR-12478) and the engine's
+  texts apart (OR-13481) run beside them. The author's own line (OR-12942, OR-12943) follows the texts.
+- **"Mended on main" and "seen green together by a night" are two things,** and only the second closes beta.
+- **A play whose player had our instructions in view** is evidence of what to mend, and none of the three that must pass.
+- **Every play says why it went out again,** beside its marks (OR-12479).
+- **Two rooms joined by the one placement** (OR-11006) waits for beta, as the review says.
+
+Trade-off: the encyclopedia's weight and combats a day keep their builders, so the led question starts when the first of
+the five now building is done.
+
+Source: asks/2026-12-29-one-act-known-by-all.md. Adds to: DR-505, DR-508, DR-529. Rows: OR-8079, OR-12477, OR-12478,
+OR-12479.
+
+### DR-545 · A play is judged as well by the tale told of it afterwards, and the game is mended toward that tale · 2026-12-29 · active
+
+The owner: "analyze our corpus from the standpoint of _final artifacts_ (teleplays, agent glosses of play sessions) and
+try to drive changes that move those terminal artifacts _closer_ to our envisioned model for them." The model is "some
+very obvious fairy tale structure", and "it would start with a megastructure".
+
+- **The tale** is a play's record told in some 300 words, by a teller who has nothing else, to somebody who was not
+  there. It is read for eight beats: a realm and one great wrong; somebody with one quality; who asked them; one thing to
+  find; trials of different kinds, each leaving something; a turn or a price; home, changed; and what is still wrong.
+- **What a tale lacks is the game's to give, and never the teller's** (DR-153). A beat is mended by an event of the
+  world, and the next tale is its proof.
+- **It is a reading beside the others:** a play may pass its basics and leave no tale, and the reverse. No score of it
+  closes beta.
+- **The village's quiet stands** (DR-510). The great wrong is what lies under it, the deepworks, and need not be loud:
+  it must be seen early and named in what people say.
+
+Trade-off: one more thing to read of each play. It takes a teller some minutes and replaces no rung of the ladder.
+
+Source: asks/2026-12-29-the-tale-told-after.md. Adds to: DR-153, DR-396, DR-510. Capability:
+IV-experience/narration.feature. Rows: OR-13492, OR-13493, OR-13494.
+
+### DR-546 · A page explains itself, health is a meter, the party stands together, and a fight can always be rehearsed · 2026-12-29 · active
+
+The owner's playtesting notes, "nothing urgent". What is ruled of them:
+
+- **Nothing is shown only on hover, and nothing flickers.** What a player needs is on the page at rest. A hand may
+  bring a card of the books, in dark glass, over a word that is linked; it is never the only way to know a thing.
+  A census of the page's sheets and parts holds it (test/small/hand-alone): a hand may light a thing, by its ink, its
+  ground or its edge; whatever else it does is named there with why, and the count only falls. (Trade-off: a wait is
+  told in words and ticks alone, with nothing moving to say that the page is alive.)
+- **Setting out has no line of hints that changes under the hand.** The likeness is whole, cut out, on the page's own
+  dark, there and on the character's page, which are one composition.
+  Each figure has its own words under it, a few of them; the histogram keeps its short names, and a sentence says
+  what the best and the least of the six are for. What a sign, a perk or a spell does is read on the sheet, a row on.
+  (Trade-offs: the middle four attributes go unexplained there; and a small window leaves out what they are like, or
+  what they can do at heart, before it cuts a figure of a fight or a face.)
+- **Health is a meter in its own colour, drawn of whoever is hurt and of nobody else,** never "x of y", on every page
+  and in every client that can draw one.
+- **The party is one group wherever it is drawn:** in the aside's circle, in a fight, in a rehearsal, close together. On
+  the page of one, the others stand smaller, and are pressed to turn to them; no row says "Turn to …".
+- **A fight can always be rehearsed,** if only against straw. The village has a yard for it, early.
+- **The stars are formed from the embers.** The instruments are measured in frames before they are mended.
+
+Trade-off: a card on hover in play is a second exception to DR-124's "no hover text", after the books' own (DR-507).
+
+Source: asks/2026-12-29-playtest.md. Adds to: DR-124, DR-377, DR-507. Rows: OR-3193, OR-7766, OR-12534, OR-13511 to
+OR-13518.
+
+### DR-547 · Asperity is a price on every act, plainly marked, and no foe's strength; a fight is put as one where it is worth one · 2026-12-29 · active
+
+The owner: "why is there a fight versus a single beetle? Who is that challenging? I think we need to have a serious
+discussion about what asperity means in OSR games". The lead's opening of that discussion is
+[asperity.md](design/asperity.md).
+
+- **A foe is put to the player as a fight where two of four stand:** it can cost something that matters here; it stands
+  before something wanted or carries it; it is not alone, or not all there is; it changes how things are to be done.
+- **Any other is an obstacle, a sign, or one line told in passing,** its cost, if any, said in it.
+- **The full height of the page is a great enemy's alone.** Any other is a card, however few they are.
+- **The first lesson is the yard's,** so that the first real fight may be real.
+
+Trade-off: the village's count of presses to a first fight (DR-510's 30) must be met by a fight worth having, which may
+come some presses later than the beetle did.
+
+Source: asks/2026-12-29-playtest.md. Adds to: DR-397, DR-510. Rows: OR-13516, OR-13519, OR-13520.
+
+### DR-543 · A wandering player is measured over several lives, with the slack its draws take · 2026-12-29 · active
+
+The lead's ruling, and one that can be taken back. The repetition census held the lines told again and the trips
+repeated over five walks to the line. One of them is a wanderer, who goes where its draws take it. On one build
+thirty-two of its lives were told a line again from 16 to 65 times in a hundred turns. So whatever moved a row of its
+four moved the count by more than most mends do.
+
+- **The four walks whose picks no draw makes are held to the line,** as before: lines told again and trips repeated.
+- **The wanderer has a measure of its own,** over four lives, the first by name, held on the mean life. The mean of four
+  lives moved less between two readings of one build than the middling life did (6.4 against 6.8). For the trips the
+  middling life is blind: most lives repeat none.
+- **It may rise by no more than its draws alone move it,** nineteen times in twenty: 13 told again in a hundred turns,
+  two trips in the four lives. It lowers its ratchet only by falling further than that.
+- **The other three counts are read over the five walks,** as before.
+
+On the one build, caff0e6444: the old rule read 23 told again (106 of 452 turns) and no trip repeated. The four walks
+read 21 and none, and the bar falls to 21. The wanderer's four lives read 33 and one.
+
+Trade-off: four lives catch only a great change in what a wanderer meets. A smaller one is asked of some thirty lives,
+once on both builds, the lives and the test fixed before they are read. The first asked so was whether a room seen and
+empty should leave the four (OR-12474): sixteen lives had seemed to say so, and thirty-two fresh ones did not.
+
+Source: the lead, 29 December; On demand 52526196318, 52543524711. Capability: IV-experience/narration.feature. Rows:
+OR-13487, OR-12474.
+
+### DR-548 · In a talk the words stand on plain black, and whoever is spoken with fills the height beside them · 2026-12-29 · active
+
+"I think maybe we need to explore going back to the black rhs design, if only because some of the seated figures have sharp discontinuities which produces awkard lines and negative spaces. If the rhs was simple black, we could make sure they're flush with the bottom and right (and always as full-height as we can represent)." The lead's calls, each of which can be taken back:
+
+- **At a desk's size the right side is black again,** from the page's head to its foot: what is said and what may be said stand on it, with no card's edge about them. The place is seen on the left, behind whoever is spoken with.
+- **A figure is set by the figure, never by the picture's frame.** Where the paint begins and ends is measured once from the cut-out. The figure stands on the page's foot and against the black, as tall as the page can hold with the head whole.
+- **A side the painter cut straight is hidden:** it lies along the page's foot, against the black, or, for whoever is cut on the left, against the page's own left edge, where a cut reads as the page's own. Nobody is turned about: a lute would change hands, and most who are cut on the left look right, to the words. Of the few cut on both sides the open one is let go softly into the place. (Trade-off: some seventy of the 237 are flush with the left and not with the black.)
+- **The place goes down into the black** over its last third, so that no line is drawn between them.
+- **Their name heads the black, what they are under it,** on a line apart from what scrolls, as it does upright; no card stands over the place (in place of DR-527's corner). (Trade-off: the words begin some seventy pixels lower.)
+- **It is chosen by looking:** three compositions of the same dozen sitters, the seated and the cut among them, side by side at 1280, 1600 and 1920. Not taken: every figure against the black, those cut on the left turned about; and the figure on black at the page's far right, the words left of it and the place left out, the other reading of the owner's words (the sheets: OR-13523). The upright page keeps its band, held to the same measure.
+
+Source: asks/2026-12-29-the-likeness-in-a-talk.md. Supersedes in part: DR-527 (the place over the whole page, and no column). Adds to: DR-018, DR-379. Capability: I-play/talk-focus.feature. Rows: OR-13523.
+
+### DR-549 · What teaches is told, and a row that takes up another aim names the one it puts off · 2026-12-29 · active
+
+A blind player in her twelfth life lost her aim three ways in fifteen presses: it was taught by a line she was never
+shown, it stopped with no word, and a lit first row replaced it with an errand (impatient-presser-v3-12).
+
+- **What the company learns by somebody's words is told,** whatever else the page has to say, and what was said on the
+  way is told where the journey ends. So is a line of a place that a question or an aim rests on. A line of a place that
+  teaches what neither rests on may still be left for a look about.
+- **An aim that waits is said to wait,** and for what, whether it is followed or was set aside with nothing followed since.
+- **"Resolve to …" may stand first, in gold, only where the aim followed has nothing to do from here,** or none is
+  followed. It is not taken off the first place there: a page with no gold had left lives with no lead at all (OR-8125).
+  It says which aim it puts off, and the page after says that one is kept.
+
+Trade-off: a line beside the row in the one case where a commitment changes, and one more line on a page where an aim waits.
+
+Source: asks/2026-12-29-one-act-known-by-all.md. Adds to: DR-544. Capability: I-play/notes.feature. Rows: OR-12477,
+OR-13500, OR-13501, OR-13503.
+
+### DR-550 · Who somebody is opens what they may say, at either end of a word; and a role is something to live up to · 2026-12-29 · active
+
+"Skills should be a source of conversation options; but equally so should heroic attributes … eg you should be able to say 'Why yes, my dear, I do give a damn [high verve]' or alternatively 'Hmmm, why is that you think? [low cunning]'"; and "quest lines and perks for 'living up' to your role (ie 'champion') and temperament (ie 'idealist')". The review is doc/design/2026-12-29-who-you-are.md. The lead's calls, each of which can be taken back:
+
+- **All twenty-six matter, at both ends.** High is 5 or 6, low 1 or 2, a quarter of all heroes each; the middle opens nothing. For the six words that stand for an ability score, the score is the word (OR-13532).
+- **A word is a licence, a skill a trial.** A line a word opens is never rolled for. It has its word at its end, in brackets, quietly and in no colour; at most one of a page's four rows is one; one not held is not shown (DR-523).
+- **It leads somewhere of its own,** or it is not written. A companion's is said by them.
+- **How true a hero has been to their role is one measure,** raised by the deeds that role esteems already (bonds.kyr), and never lowered. It brings a word from somebody who saw, then a perk, then an errand that presses on what the role is. A temperament is one question put three times in a life, and marked neither right nor wrong. (Trade-off: sixteen errands and four longer lines are much to write; one of each is made well first.)
+- **The making of a character tells it,** and asks for one lean, by a memory and not by sliders.
+
+Source: asks/2026-12-29-who-you-are-opens-words.md. Adds to: DR-394, DR-523. Capability: I-play/talk-checks.feature, III-simulation/temperament.feature. Rows: OR-7330, OR-13532, OR-13533, OR-13534, OR-13535, OR-13538.
+
+### DR-551 · The count of all the words is suspended; a sentence's length and sound are held as before · 2026-12-29 · active
+
+"You can suspend the global word count for now I think. We need to prep to enter Gamma. We should still retain a sentence word count limit and all phonaesthetic/mellifluousness ratchets ofc". The corpus's words (corpus.read) and the world gate's words and texts are counted and reported, and hold nothing. Every ratchet of a sentence stays as it was: its length, its sound, empty words, repetition, labels, the first hour's. What is written must still be met by a life (DR-395).
+Source: asks/2026-12-29-who-you-are-opens-words.md. Supersedes, while it stands: DR-318. Capability: V-language/authored-patterns.feature. Rows: OR-10360, OR-9211.
+
+### DR-580 · Beta is measured by seven things it was to establish, and what is left of it deepens the simulation · 2026-12-29 · active
+
+- **The seven** (the owner's): layers coherent and apart; Kyr and Mercy expressive and reliable; assembly and activation
+  economical; campaigns kept and taken up again; navigation intelligible; the ordinary experience genuinely playable;
+  the loop of adventure and advancement working again and again. Trust, the parting of platform and product, and speed
+  serve these, and do not gate beta in themselves.
+- **How they stand is said plainly** in doc/design/2026-12-29-what-beta-was-for.md: one holds, two
+  mostly, and four do not, among them the three a player feels. That a condition is structurally proved is never told as though it were played.
+- **What is left deepens what the engine can simulate** (the lead's, and can be taken back): first a count of what is
+  said and not held (OR-13583), then one construct for what spreads (OR-13580), then a past that was played (OR-13581),
+  then households and bands that want things (OR-9258, the shop and one band).
+- **How it is held:** only what is near is worked out; no turn is slower; each replaces hand-written rules and pasted
+  lines; one village; no state the page cannot say.
+
+Source: asks/2026-12-29-what-beta-was-for.md. Adds to: DR-508, DR-045. Capability: III-simulation/truth-and-knowledge.feature.
+
+### DR-564 · Two of the four are read from the world, a day's food is a way past a beast, and the first fight of a life must have them too · 2026-12-29 · active
+
+How DR-547's four are read, and what follows where fewer than two stand. The lead's builder's calls, each of which can be
+taken back.
+
+- **Nobody writes them.** Cost is the reckoning's: anything over "no match for you". Wanted: it holds a way, or lies where
+  something is to be carried off, or stands before the aim followed. Others: more than one. A way: it can be spoken with,
+  fed, or met by one of the company's callings, it shrinks from something, or it shrugs off some harm.
+- **With fewer than two, a slight or a fair fight is told in a line,** the first of a life and one that bars the aim
+  among them (DR-539 had shown both whatever was in them). One that turns is handed back to the player, as before. One
+  that could go against the company is always theirs, whatever stands.
+- **A beast may be thrown a day's food,** which is sure, costs a ration, and wins nothing: it is there still, and whoever
+  wanted it gone says so. The page leads with it only where the fight could go against the company, and else sets it
+  under the blow.
+- **The crypt's foes are no stronger.** A thief alone must beat each more often than not (DR-510), and every stronger or
+  second foe tried either broke that or was still no match for a warrior.
+
+Trade-off: a warrior's first fight is still one she wins in a round, behind which there is something wanted and beside
+which there are two other ways; what it costs her is open (OR-13506).
+
+Source: asks/2026-12-29-playtest.md. Adds to: DR-547. Supersedes in part: DR-539, DR-386. Capability:
+I-play/fights.feature. Rows: OR-13505, OR-13506, OR-13520.
+
+### DR-565 · The yard is behind the smithy, and its straw man is fought in the world by a rehearsal's terms · 2026-12-29 · active
+
+DR-546 asks for a yard early in a life, so that there is always a fight to rehearse. The builder's calls, each of which
+can be taken back.
+
+- **It is behind the smithy, and no place of its own.** The village stays at its six places and the green gains no row;
+  the smith is somebody to say what was seen.
+- **The bout is a real act and a real fight,** each turn on the page, fought by copies of the company as a standing
+  glass's doubles are: nobody is hurt by it, and nothing says that anybody was (`Resolve exercise(band)`). It is never
+  told in a line, however easily it is won.
+- **It teaches the one rule a new life is hurt by not knowing:** a great blow is drawn back before it lands, and is
+  guarded against, or spoilt by a hard enough hit. The straw man draws back its arm so.
+- **It has none of a golem's hard hide,** or its first page said that weapons barely bite it. It has no painting: its
+  card in the fight is its name on black until one is made, and a stone golem's would be worse.
+- **It earns some twenty experience, once.** Beaten, its row goes, and the bout is had from the company's page, for
+  nothing more than a rehearsal gives. So it is no way to gather experience without going anywhere (OR-11603).
+- **It is the first fight of the life that fights it,** so that an easily won one after it is told in a line unless it
+  bars the way of the aim (DR-539).
+
+Trade-off: no aim leads there, so a player who never looks in on the smith never sees it.
+
+Source: asks/2026-12-29-playtest.md. Adds to: DR-546, DR-547. Capability: I-play/fights.feature. Rows: OR-13516.
+
+### DR-587 · Whoever would have a name has one: the kinds that think, and a beast that is somebody's · 2026-12-29
+
+The owner: "many intelligent monster races (all fey, dragons, celestials, demons etc) at least _some_ beasts (familiars,
+but also just summoned and domesticated ones in particular) should have proper names (not just "Pseudodragon 1")". How it
+is read, each call to be taken back if it plays badly:
+
+- **Who has one.** Every fey, dragon, celestial and fiend, and any other creature that speaks. Of beasts, the one that is
+  somebody's: a familiar, one summoned, one tamed or kept. A wild wolf and a rat of a crypt have none.
+- **It is theirs for good,** drawn by who they are, as anyone's name is: the same at every reading and replay, and no two
+  in one country alike.
+- **The page says the name and the kind** where they first stand ("Bracken, a badger"), and the name alone after that. Two
+  of a kind in one fight are told apart by their names and not by a number.
+- **An author's name stands.** A creature its story names, or calls by a title of its own, is called so.
+- **The names.** Orsino's `companionName` for beasts, by kind, without those that are well-known characters of others'
+  books and films (this repository is public); for those who think, names in the sound of their own tongue.
+
+Source: asks/2026-12-29-names-for-beasts.md. Adds to: DR-009. Capability: III-simulation/temperament.feature. Rows:
+OR-13584.
 
 ## Done
 

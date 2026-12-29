@@ -72,7 +72,7 @@ class Country {
   // What can be said to Hob Ware, as his talk opens, but the leave.
   static said(t: Tiny): string[] {
     const focus = { kind: 'talk' as const, with: 't__hob', page: 0, trading: false };
-    return TalkQuestion.of({ screen: t.screen, leaf: t.leaf }, focus, undefined, t.campaign).talk!.rows
+    return TalkQuestion.of({ screen: t.screen, leaf: t.leaf }, focus, { campaign: t.campaign }).talk!.rows
       .filter(c => c.tone !== 'way' && c.command !== 'focus:place').map(c => c.label.split(' · ')[0]!);
   }
   static along(t: Tiny, who = 'hob'): boolean { return t.journey.holds('travelsWith', who, 'party'); }
@@ -210,16 +210,19 @@ describe('a favour asked, and its answers', () => {
     expect(led('rest', 120).acts.map(a => [a.choice, !!a.continues])).toEqual([['cut', false], ['leave', false]]);
     expect(led('rest', 120)).toMatchObject({ continuance: { kind: 'led', witness: 'cut' } });
   });
-  // A bed is asked for in a talk, whose row says no time: at a shrine by night the one row was the priestess's, for her
-  // pallet, and whoever had asked was dead in the morning (OR-12170: three led lives of the site's own four worlds).
-  it('is led before a night\'s bed asked for in a talk, and before a rest led where no aim leads', async () => {
+  // A bed was asked for in a talk, whose row said no time: at a shrine by night the one row was the priestess's, for
+  // her pallet, and whoever had asked was dead in the morning (OR-12170: three led lives of the site's own four
+  // worlds). Its row is the bed itself now, and says until when (OR-13283): the answers stand before it as they did.
+  it('is led before a night\'s bed, and before a rest led where no aim leads', async () => {
     const answers = ["Hold Hob Ware's arm, and cut out the bite", 'Tell Hob Ware to put the glove back'];
-    const led = (at: Tiny) => Country.led(at).filter(l => !l.startsWith('Take ')).slice(0, 3);
+    const led = (at: Tiny) => Country.led(at).filter(l => !/^Take (Ansa|up)/.test(l)).slice(0, 3);
     const t = await Country.abed('black-hand');
     await t.play('To the inn');
-    expect(led(t)).toEqual([...answers, 'Talk to Ruth Coll about a bed']);
+    expect(led(t)).toEqual([...answers, 'Take a pallet by the fire']);
     await t.play('To the green', 'Take Ansa Pell on', ...Country.hours(2));
-    expect(led(Country.hurt(t))).toEqual([...answers, 'Rest six hours']);
+    // (The mine's aim, held and not taken up, is the way to it: one row since the village's pages, DR-510.)
+    expect(Country.led(Country.hurt(t)).slice(0, 2)).toEqual(answers);
+    expect(Country.led(t)).toContain('Rest six hours');
     // And says whose asking it is that will not wait (OR-12507).
     expect(t.glance.continuance?.said).toBe('What Hob Ware asks of you will not wait that long.');
   }, 30_000);
@@ -291,8 +294,9 @@ describe('where and by whom a favour is answered', () => {
     await t.play('To the green');
     expect([rows().filter(([l]) => answers.includes(l!)).length, talk()]).toEqual([0, [['Talk to Hob Ware', 'waits for your answer']]]);
     expect(Country.said(t)).toEqual([...answers, 'Ask about the bite']);
+    // Answered, he has nothing more to be asked, and no row (DR-526).
     await t.play('Tell Hob Ware to put the glove back');
-    expect(talk()).toEqual([['Talk to Hob Ware', undefined]]);
+    expect(talk()).toEqual([]);
   }, 20_000);
   it('can be asked about before it is answered, once', async () => {
     const about: Record<string, string> = { 'tin-bird': 'the tin bird', 'dark-lamp': 'his uncle', 'black-hand': 'the bite',
@@ -358,4 +362,27 @@ describe('where and by whom a favour is answered', () => {
     await t.play(...Country.hours(6));
     expect(t.journey.latest).not.toContain('going back to look at that wall');
   }, 20_000);
+});
+
+// Told that a night under a roof came first, s4's warrior was led to two hours in the deep workings while Diggory went
+// back to a wall, and what goes about there killed them both (OR-13413).
+describe('what is asked, below, where something goes about', () => {
+  it('leads no answer that would keep the company where something may find it before a step that would not', () => {
+    const cand = (choice: string, minutes: number, ...marks: Candidate['marks'][number]['kind'][]) => ({ choice,
+      command: choice, label: choice, kind: 'act', whys: [], order: 0, minutes,
+      marks: marks.map(kind => ({ kind, said: kind })) }) as unknown as Candidate;
+    const asks = new Map(['stay', 'leave'].map(c => [c, { here: false, left: 10, by: 'Diggory' }]));
+    const led = (...cands: Candidate[]) => AimAsked.before(asks, cands, {
+      acts: [{ ...Promotion.gild(cands[0]!), continues: true as const }],
+      continuance: { kind: 'gilded', witness: cands[0]!.choice, need: true, said: 'A night under a roof first.' } });
+    const rows = (l: ReturnType<typeof led>) => l.acts.map(a => [a.choice, !!a.continues]);
+    const home = led(cand('home', 49), cand('stay', 120, 'roused'), cand('leave', 0));
+    expect(rows(home)).toEqual([['home', true], ['stay', false], ['leave', false]]);
+    expect(home.continuance).toMatchObject({ witness: 'home',
+      said: 'A night under a roof first. What Diggory asks of you will not wait that long.' });
+    // Where nothing goes about, or the step itself stays longer among it, the answers lead as they did.
+    expect(rows(led(cand('home', 49), cand('stay', 120), cand('leave', 0)))[0]).toEqual(['stay', true]);
+    expect(rows(led(cand('rest', 360, 'roused'), cand('stay', 120, 'roused'), cand('leave', 0)))[0])
+      .toEqual(['stay', true]);
+  });
 });

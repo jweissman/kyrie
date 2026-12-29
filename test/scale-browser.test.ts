@@ -7,6 +7,7 @@ import type { Page } from 'playwright-core';
 import { SiteBuild } from '../src/cli/site-build';
 import { MonoBrowser } from './support/mono-browser';
 import { Rail } from './support/rail';
+import { SetOut } from './support/set-out';
 
 // The page in proportion at every size (OR-1085, the review of the 820x1180 contact sheet): every row and tab a finger
 // takes at least 44 px tall and 8 px or more from the next, the rail's marks among them, folded and taken up, at a
@@ -53,7 +54,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the page in proportion', () => {
     const sizes = [[1280, 800], [820, 1180], [390, 844]] as const;
     const { page, driver } = await MonoBrowser.page(browser, { width: 1280, height: 800 }, { site, query: '?world=a1&origin=lost' });
     await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
-    await page.click('[data-action="start"]'); await driver.settle();
+    await SetOut.now(page); await driver.settle();
     // The lenses are earned (OR-1245); folded, at rest, behind the diamond (OR-1084).
     await Rail.earn(page);
     for (const [width, height] of sizes) {

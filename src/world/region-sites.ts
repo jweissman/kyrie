@@ -4,6 +4,7 @@ import sites from '../../data/generation/scenes/sites.json';
 import { Terrain } from './land/terrain';
 import { Histories } from './history/histories';
 import { RegionEcology } from './region-ecology';
+import { ReferenceSettlement } from './reference-settlement';
 import { RegionGeography, type Seat } from './region-geography';
 import { RegionRoads } from './region-roads';
 import { RegionZones } from './region-zones';
@@ -176,7 +177,8 @@ export class RegionSites {
   // Where a track to a site in open country starts: the nearer of the nearest settlement and the nearest road.
   private static start(seat: Seat, region: Region): { from: string; minutes: number } {
     const land = RegionGeography.atlas(region).land, cell = seat.site.cell!;
-    const town = { from: `${seat.town.id}_green`, gap: Terrain.distance(land, seat.town.cell!, cell) };
+    const town = { from: ReferenceSettlement.gate(region, seat.town),
+      gap: Terrain.distance(land, seat.town.cell!, cell) };
     const road = RegionGeography.roads(region).map(r => {
       const meet = r.route.cells
         .reduce((m, c) => Terrain.distance(land, c, cell) < Terrain.distance(land, m, cell) ? c : m);

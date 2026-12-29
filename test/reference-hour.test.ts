@@ -4,6 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { MonoBrowser } from './support/mono-browser';
 import { SiteBuild } from '../src/cli/site-build';
+import { SetOut } from './support/set-out';
 
 // The reference first hour, played through the page by its leads alone, with a picture of every step (KYRIE_TOUR; the
 // pictures to KYRIE_SHOTS): a fixed world (kahitude), an ordinary warrior, the debt. At a place, what the glance leads
@@ -26,7 +27,7 @@ describe.skipIf(!process.env.KYRIE_TOUR)('the reference hour, through the page',
       await page.screenshot({ path: join(out, `${String(n).padStart(2, '0')}-${what.replace(/\W+/g, '-').slice(0, 40)}.png`) });
     };
     await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
-    await page.click('[data-action="start"]');
+    await SetOut.now(page);
     await page.waitForSelector('[data-mode="explore"]', { timeout: 120000 });
     // The reason the company came, followed as the page offers it: nothing is followed for the player, and gold comes
     // only with Follow this (the owner, 12 November).

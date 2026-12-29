@@ -17,9 +17,8 @@ export class EncyclopediaWords {
       if (s.sections) { this.address(s.sections, entries); }
     }
   }
-  static leaf(id: string, chapter = ''): string {
-    return `${chapter ? `${chapter}.html` : ''}?entry=${encodeURIComponent(HandbookHtml.anchor(id))}`;
-  }
+  // An entry's own page (EncyclopediaReading), beside the chapters'.
+  static leaf(id: string): string { return `${HandbookHtml.anchor(id)}.html`; }
   private static readonly indices = new WeakMap<Map<string, Where>, WikiIndex>();
   // The book's entries by name and by id, the first of each name kept.
   static index(where: Map<string, Where>): WikiIndex {
@@ -39,7 +38,7 @@ export class EncyclopediaWords {
       const w = s.link ? where.get(s.link) : undefined;
       // A spell's name in italics where it is spoken of, as the manuals set one (EncyclopediaHtml.css).
       const spell = w && s.link!.startsWith('ability:') && /\bspell\b/.test(w.kind ?? '');
-      return w ? `<a class="wikilink${spell ? ' spell' : ''}" href="${this.leaf(s.link!, w.chapter)}">${HandbookHtml.esc(s.text)}</a>`
+      return w ? `<a class="wikilink${spell ? ' spell' : ''}" href="${this.leaf(s.link!)}">${HandbookHtml.esc(s.text)}</a>`
         : HandbookHtml.esc(s.text);
     }).join('');
   }

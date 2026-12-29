@@ -9,10 +9,10 @@ import type { Promoted } from './glance-types';
 import { Guarded } from './guarded';
 import { HeldActs } from './held-acts';
 import { Processes } from '../process';
+import { Homeward } from './homeward';
 import { Promotion } from './promotion';
 import { SupplySought } from './supply-sought';
 import { Undertakings } from './undertakings';
-import { WayPast } from './way-past';
 
 // What stands in the aim's way as the world has it (AimStand), each a rule of the aim's order (AimOrder).
 export class AimBarred {
@@ -41,7 +41,7 @@ export class AimBarred {
   // gold, else by its place.
   private static kept(c: AimCase, guard: { room: string; keeper: string }, into: boolean): Said {
     const { campaign, gold } = c, back = into ? c.back : undefined;
-    const out = WayPast.past(campaign, AimInstead.nearer(c.acts), c.cands);
+    const out = Homeward.by(campaign, AimInstead.nearer(c.acts), c.cands);
     if (out) { return AimAside.led([], out); }
     return AimAnswer.stands(gold && back ? this.without(c, gold, back.id) : AimInstead.besides(c),
       back ? Guarded.said(back.way ?? back.name, guard.keeper,
@@ -57,7 +57,7 @@ export class AimBarred {
     const rest = c.acts.filter(a => a !== gold);
     if (rest.length) { return rest; }
     const visited = new Set(c.screen.exits.filter(e => e.visited && !e.blocked && e.id !== exit).map(e => e.id));
-    const home = WayPast.homeward(c.campaign, c.cands) ?? c.cands.find(x => !!x.exit && visited.has(x.exit)
+    const home = Homeward.toward(c.campaign, c.cands) ?? c.cands.find(x => !!x.exit && visited.has(x.exit)
       && ['way', 'travel'].includes(x.kind) && !AimAnswer.risky(x));
     return AimAnswer.plain([home && home.exit !== exit ? Promotion.gild(home) : gold]);
   }

@@ -12,7 +12,8 @@ import type { Witness } from './told-witness';
 //   (following) and is not where it is now, with where they are (place, as it is called: OR-10870);
 // - gone-off: someone else who stood where the company stays, or a thing, gone somewhere else (place, where the company
 //   knows it; holding, what was seen lying in it: GoneOff, OR-11382);
-// - agreed: someone who said they would come, for a hire the purse cannot meet yet (hire; have: Agreed);
+// - agreed: someone who said they would come, for a hire the purse cannot meet yet (hire; have) or to a company with
+//   no room for them yet (full: Agreed);
 // - led-out: whoever follows it, come up with it out of the deep into the open air (lame: on a bad leg; LedOut);
 // - condition: a condition come on one of the company, or gone: weariness and hunger, the company's, from the world;
 //   the rest, a creature's (a torch's light, a fever), read as experience is (BodyConsequences);
@@ -47,7 +48,7 @@ export type ActConsequence = (
   | { kind: 'acquired' | 'spent'; of: string; name: string; quantity: number; left: number }
   | { kind: 'put-by'; thing: string; name: string; by: string }
   | { kind: 'joined' | 'parted'; who: string; name: string; place?: string }
-  | { kind: 'agreed'; who: string; name: string; hire: number; have: number }
+  | { kind: 'agreed'; who: string; name: string; hire: number; have: number; full?: true }
   | { kind: 'led-out'; who: string; name: string; lame?: true }
   | { kind: 'gone-off'; who: string; name: string; thing?: true; place?: string; holding?: string[] }
   | { kind: 'opened'; way: string; name: string; through?: string[] }
@@ -56,7 +57,7 @@ export type ActConsequence = (
   | { kind: 'learned'; who: string; what: string; name?: string; owner?: string }
   | { kind: 'moved'; to: string }
   | { kind: 'fight-ended'; outcome: string }
-  | { kind: 'aim'; aim: string; ended: 'met' | 'lapsed' | 'led-on'; by: string }
+  | { kind: 'aim'; aim: string; ended: 'met' | 'lapsed' | 'put-off' | 'led-on'; by: string }
   | { kind: 'experience' | 'mana'; who: string; name: string; amount: number; left: number }
   | { kind: 'health'; who: string; name: string; amount: number; left: number; most: number }
   | { kind: 'level-ready' | 'level'; who: string; name: string; level: number; hp?: { gained: number; most: number } }

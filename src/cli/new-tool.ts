@@ -33,7 +33,7 @@ export class NewTool {
         '  Passage gate "the town gate" is road between road and square taking 10 minutes.',
         '  Observe road_scene at road when true "The road comes up to a gate in a low wall.".',
         '  Observe square_scene at square when true "A square of trodden earth, and a well.".',
-        '  // How it ends: Ending done "The End" when … "Here the story ends.".',
+        '  // How it ends: Ending done "The End" when … "Here the story ends." also when … "And this, where this is so too.".',
         '}', ''].join('\n'),
       [`data/adventures/${id}/company.kyr`]: [`Module ${id} ${q(title)} {`,
         // Played alone, by a test company of one: placed in a world (placed.json), the world's own company comes in.
@@ -61,6 +61,7 @@ export class NewTool {
       [`data/adventures/${id}/specs/walks.json`]: json({ arrive: ['^To the square'] }),
       [`data/adventures/${id}/specs/first.kyr`]: [`// ${title}, played by the labels a player sees: what each spec's`
         + ' words say is so once its steps are played (doc/dev/authoring.md).',
+        '// "Roll pass." or "Roll fail." before a step says how its checks come out, whatever the seed.',
         `Module ${id}_first ${q(`${title}, the way in`)} {`,
         `  Spec arrives "the road comes into the square" seed ${id} {`, '    Play arrive.',
         '    Expect at(party, square).', '  }', '}', ''].join('\n'),
@@ -72,7 +73,8 @@ export class NewTool {
   static path(id: string): string[] {
     const c = `data/campaigns/${id}.campaign.json`;
     return ['The author\'s path (doc/authoring/checklist.md), in this order:',
-      `  bin/kyrie names <Surname> <Place> ... --in ${id}   is each name free, across every other adventure?`,
+      `  bin/kyrie names <Surname> <Place> <relation> ... --in ${id}   is each name free, across every other adventure and`
+        + ' the shared rules?',
       `  bin/kyrie lint ${c}   does it load and lint clean?`,
       `  bin/kyrie play ${c} --choices   does it play as you meant, by hand?`,
       `  bin/kyrie inspect --why fact ${c} "<fact>"   why is something so, or not?`,

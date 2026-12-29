@@ -61,14 +61,13 @@ export class MarkTruth {
     const app = { state: { frame, asked: [], talk: [], open: [], keyed: false }, menu,
       props: { query: new URLSearchParams() }, trade: () => undefined } as never;
     const out: { rows: Set<string>; more: Set<string> }[] = [];
-    for (let at = 0; at < this.most; at++) {
+    const of = MenuTree.question(frame, { kind: 'talk', with: id, page: 0, trading: false }).talk?.page.of ?? 1;
+    for (let at = 0; at < Math.min(this.most, of); at++) {
       const html = renderToStaticMarkup(createElement(TalkStage.View, { app, talk: menu.talk, at }));
       const answer = /<div class="answer">(.*)/s.exec(html)?.[1] ?? '';
       const [rows, more = ''] = answer.split('<li class="more-talk">');
-      out.push({ rows: this.tones(DrawerTruth.said(rows!, menu.talk.leave.label)), more: this.tones(more.split('</li>')[0]!) });
+      out.push({ rows: this.tones(DrawerTruth.said(rows!, DrawerTruth.ways(frame, id, at))), more: this.tones(more.split('</li>')[0]!) });
       if (!more) { break; }
-      const pages = Number(/(\d+) of (\d+)/.exec(more)?.[2] ?? 1);
-      if (at + 1 >= pages) { break; }
     }
     return out;
   }

@@ -50,12 +50,23 @@ describe('a level earned and not yet taken', () => {
     expect(GoldBreach.of(t.campaign, t.glance, t.screen)).toBeUndefined();
     await t.play('To the inn');
     expect(GoldBreach.of(t.campaign, t.glance, t.screen)).toBeUndefined();
-    expect(t.gold[0]?.for).toMatch(/^take_lodging\(/);
-    await t.perform(t.gold[0]!.for!);
+    expect(t.gold[0]?.command).toMatch(/^take_lodging\(/);
+    await t.perform(t.gold[0]!.command!);
     expect(t.screen.party[0]!.toward).toMatchObject({ level: 3, ready: false });
     await t.play('To the yard');
     expect(t.gold.map(a => a.label)).toEqual(['To the barrow\'s mouth']);
     expect(t.glance.need ?? []).toEqual([]);
+  }, 30000);
+  // The dead take a level and leave what was earned for it: he had it already, and no night gives it back (LevelDrain).
+  // S0's warrior was led to the church's pallet thirty nights running, her friend drained in the barrow and "Ready for
+  // level 2" at every waking (28 December).
+  it('is none of a level that he holds, and the dead have taken from him', async () => {
+    const t = Grown.earned(await Grown.at('delve', town, 'Hob'), 1);
+    await t.play('To the inn');
+    await t.perform(t.gold[0]!.command!);
+    const holds = LevelEarned.drained(t.campaign, 1), { level, toward } = t.look(true).screen.party[1]!;
+    expect([holds, level, toward?.level, toward?.ready]).toEqual([2, 1, 3, false]);
+    expect(t.glance.acts.map(a => a.label)).not.toContainEqual(expect.stringMatching(/bed|pallet/));
   }, 30000);
   // From the woods to the shrine for the night, and at the shrine back to the woods, twice over: the stair the aim goes
   // to is the town's own, and the one way to it goes out of the town (gold-rounds, s0's thief; OR-13096).
@@ -67,7 +78,7 @@ describe('a level earned and not yet taken', () => {
   Company party`));
     await t.play('To the barrow\'s mouth', 'To the yard', 'To the inn');
     Grown.earned(t);
-    expect(t.gold[0]?.for).toMatch(/^take_lodging\(/);
+    expect(t.gold[0]?.command).toMatch(/^take_lodging\(/);
   }, 30000);
   it('names a friend whose level it is, and leads to no bed the company cannot pay for', async () => {
     const t = Grown.earned(await Grown.at('delve', town, 'Hob'), 1);
@@ -98,7 +109,7 @@ describe('a level earned and not yet taken', () => {
     await t.play('To the yard');
     expect(gold()).toEqual(['To the inn, for a bed']);
     await t.play('To the inn');
-    await t.perform(t.gold[0]!.for!);
+    await t.perform(t.gold[0]!.command!);
     expect(t.screen.party[0]!.toward).toMatchObject({ level: 3, ready: false });
     expect(wants() ?? AimGrown.more).toContain(AimGrown.more);
   }, 30000);
@@ -143,7 +154,7 @@ describe('a level earned and not yet taken', () => {
     await t.play('To the barrow\'s mouth', 'To the nave', 'To the crossing', 'To the nave');
     expect(led()).toEqual(['t__nave', ['To the crossing']]);
     Grown.earned(t);
-    expect(led()).toEqual(['t__nave', ['To the barrow\'s mouth, toward a bed']]);
+    expect(led()).toEqual(['t__nave', ['Out to the yard, toward a bed']]);
     expect(t.glance.need?.join(' ')).toEndWith('a night under a roof first, for you are ready for level 2.');
     await t.play('To the barrow\'s mouth');
     expect(led()).toEqual(['t__mouth', ['Enter Holm, toward a bed']]);

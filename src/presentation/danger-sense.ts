@@ -15,7 +15,7 @@ import { ReckonedWords } from './reckoned-words'; import { LedFight } from './le
 import { Rehearsed, type Trial } from './rehearsed';
 import { ForecastKeys, type ForecastKey } from './forecast-key';
 import { ForecastScopes, type Scope, type WrittenForecast } from './forecast-scope';
-import { ForecastCause } from './forecast-cause';
+import { ForecastCause } from './forecast-cause'; import { Foreseen } from './foreseen'; import { OpenQuestion } from './open-question';
 import { Engagement } from '../campaign/engagement'; import { Muster } from '../muster';
 import type { Encounter } from '../campaign/encounters';
 import type { CampaignView } from '../campaign-view'; import type { Creature } from '../creature';
@@ -30,9 +30,10 @@ export type Danger = 'slight' | 'fair' | 'hard' | 'grave' | 'deadly';
 // calibration holds the fights to them (ForecastCalibration, OR-10211).
 // cause: why it differs from what was reckoned of the same band before, in the world's terms (ForecastCause).
 // apt: they may well fall in it, in one such fight in four or more (ReckonedWords, OR-13042).
+// long: said to be a long one (grind), so that a row which hears the band says it too (ChoiceFight.hear).
 // never: whether a company is never led into it, as the lead reads it (DangerSense.shuns), carried beside the words.
 export interface Reckoning { danger: Danger; text: string; mortal?: boolean; bout?: true;
-  odds?: readonly [number, number]; falls?: string; apt?: true; cause?: string; never?: boolean }
+  odds?: readonly [number, number]; falls?: string; apt?: true; cause?: string; never?: boolean; long?: true }
 
 // Where a fight is fought, and, for one already joined, how it opened.
 // Of its campaign's kinds of thing (catalog): what the company fights with is of them.
@@ -58,6 +59,8 @@ export interface Sides { ours: Creature[]; foes: Creature[]; key: ForecastKey; i
 // doubt: the least odds the fights bear out, where they sit across a line still at the most (ReckonSample.doubt).
 // A trial's seed, and whether the company plays it by plain blows (PlainBlows) or the game's tactics.
 interface Played { seed: string; plain?: boolean }
+// What is asked of a fight that is answered yes or no (Weighs).
+type Verdict = Exclude<Weighs['of'], 'there' | 'falling'>;
 interface Fight { odds: number; doubt?: number | undefined; fallen: number; hurt: number; frail?: string; held?: string;
   blunted: number; hurtBy: string[]; worst: number; harmed: boolean; sure: boolean; mortal: boolean; mended: number;
   apt?: boolean; never?: boolean | undefined }
@@ -70,10 +73,7 @@ export class DangerSense {
     if (assault) { return this.assault(campaign, group); }
     const set = this.setup(campaign, group, 'there');
     if (!set) { return undefined; }
-    const reckoning = this.forecast(set), foreseen = this.scope.foreseen;
-    foreseen.set(this.lineup(set.ours, set.foes), reckoning);
-    if (foreseen.size > 200) { foreseen.delete(foreseen.keys().next().value!); }
-    return this.caused(campaign, `${group}:attack`, set, reckoning);
+    return this.caused(campaign, `${group}:attack`, set, Foreseen.keep(this.scope.foreseen, set, this.forecast(set)));
   }
   // With why it changed told, by band and question (ForecastCause), kept with the game's forecasts.
   private static caused(campaign: CampaignView, band: string, set: Sides, reckoning: Reckoning): Reckoning {
@@ -115,17 +115,48 @@ export class DangerSense {
   // first few fights put past doubt what the later ones undo: none of 504 fights of four worlds (OR-13132).
   // coming: as it falls on whoever comes in to it, held to an assault's bar, as the row of a way in is (assault).
   static asks(campaign: CampaignView, group: string, coming = false): boolean {
-    const met = this.setup(campaign, group, coming ? 'coming' : 'asks');
-    const set = met && coming ? this.joins(campaign, group, met) ?? met : met;
-    if (!set) { return false; }
-    const { id, canon } = set, line = this.lost(set), asked = this.scope.asked;
-    let said = asked.get(id, canon);
-    for (const played: Trial[] = []; said === undefined;) {
+    return this.open(campaign, coming ? 'coming' : 'asks', group).answer();
+  }
+  // Whether the one who plays would fall in one such fight in ten or more, as there would say (mortal), by as few of
+  // the same fights as settle that alone (ReckonSample.fells).
+  static fells(campaign: CampaignView, group: string): boolean {
+    return this.open(campaign, 'fells', group).answer();
+  }
+  // A verdict on a fight as a question asked of it so many of its fights at a time, beside those of others.
+  // Who would fight, and where, is read as it is first asked, once.
+  static open(campaign: CampaignView, of: Verdict | 'shuns', group: string): OpenQuestion {
+    let set: Sides | undefined, read = false;
+    const asked = of === 'shuns' ? this.shunned(campaign) : of;
+    return new OpenQuestion(upto => {
+      if (!read) {
+        const met = this.setup(campaign, group, asked);
+        set = met && asked === 'coming' ? this.joins(campaign, group, met) ?? met : met; read = true;
+      }
+      return !!set && this.settles(set, asked, upto);
+    });
+  }
+  // It, kept by its fight's key: its fights played six at a time, in their order, until they settle it, or so many are.
+  private static settles(set: Sides, of: Verdict, upto: number): boolean | undefined {
+    const { id, canon } = set, kept = this.scope[of === 'coming' ? 'asks' : of], played: Trial[] = [];
+    let said = kept.get(id, canon);
+    while (said === undefined && played.length < upto) {
       for (let n = 0; n < this.trials; n++) { played.push(this.trial(set, played.length)); }
-      said = ReckonSample.asks(played, line, this.bar(set));
-      if (said !== undefined) { asked.set(id, canon, said); }
+      said = this.says(set, of, played);
+      if (said !== undefined) { kept.set(id, canon, said); }
     }
     return said;
+  }
+  private static says(set: Sides, of: Verdict, played: readonly Trial[]): boolean | undefined {
+    const line = this.lost(set);
+    switch (of) {
+      case 'asks': case 'coming': return ReckonSample.asks(played, line, this.bar(set));
+      case 'fells': return ReckonSample.fells(played, line, this.bar(set));
+      case 'doubted': return LedFight.never(played);
+      case 'outclassed': return ReckonSample.leaning(played, line);
+      // As reckon would say, whose own fights these are: played to reckon's most, the reckoning is made from them.
+      case 'beyond': return ReckonSample.side(played, line)
+        ?? (played.length < ReckonSample.most ? undefined : DangerSense.grave.has(this.forecast(set).danger));
+    }
   }
   private static coming(campaign: CampaignView, group: string): boolean { return this.asks(campaign, group, true); }
   private static bar({ place }: Sides): number { return place.moment ? ReckonSample.assault : ReckonSample.mortality; }
@@ -137,39 +168,17 @@ export class DangerSense {
   // in its order and to its count, stopped once the rest could not change which side of the line the odds fall on;
   // reckon itself where its count is open. Never read of a reckoning made before it: near the line the two can part,
   // and a verdict that turned on which was asked first led the company by it (OR-9403).
+  // Settled sooner than the whole reckoning, often: a new life's start reads a keeper beyond it in a few fights, not
+  // the hundred it may take to say how hard it is.
   static beyond(campaign: CampaignView, group: string): boolean {
-    for (;;) {
-      const said = this.advance(campaign, group);
-      if (said !== undefined) { return said; }
-    }
+    return this.open(campaign, 'beyond', group).answer();
   }
   // One fight more toward that verdict, kept by its key, so that it can be reckoned a fight at a time while the player
-  // reads (the host's idle: OR-145 (b)) and the act that needs it reads it kept: the verdict once settled; 'reckon'
-  // where only the whole reckoning can say (every fight of the first six won); else none yet. The same fights in the
-  // same order whenever they are played, so a verdict made ahead is the one made at the act.
+  // reads (the host's idle: OR-145 (b)) and the act that needs it reads it kept: the verdict once settled, else none
+  // yet. The same fights in the same order whenever they are played, so a verdict made ahead is the one of the act.
   static advance(campaign: CampaignView, group: string): boolean | undefined {
-    const set = this.setup(campaign, group, 'beyond');
-    if (!set) { return false; }
-    const { id, canon } = set, line = this.lost(set), scope = this.scope;
-    const made = scope.verdicts.get(id, canon);
-    if (made !== undefined) { return made; }
-    // The next of the fights reckon would play, in its order, until they settle which side of the grave line the odds
-    // fall (as reckon's own do: ReckonSample.side), or reach reckon's most, where the reckoning itself is made from
-    // them (kept: none is played twice). Settled sooner than the whole reckoning, often: a new life's start reads a
-    // keeper beyond it in a few fights, not the hundred it may take to say how hard it is.
-    const played = scope.under.get(id, canon) ?? [];
-    played.push(this.trial(set, played.length));
-    const side = played.length % this.trials ? undefined : ReckonSample.side(played, line);
-    if (side !== undefined) {
-      scope.under.delete(id);
-      return scope.verdicts.set(id, canon, side);
-    }
-    if (played.length < ReckonSample.most) {
-      scope.under.set(id, canon, played);
-      return undefined;
-    }
-    scope.under.delete(id);
-    return scope.verdicts.set(id, canon, DangerSense.grave.has(this.forecast(set).danger));
+    const open = this.open(campaign, 'beyond', group);
+    return open.at(0) ?? FightBudget.within(new FightBudget(1, Infinity), () => open.at(ReckonSample.most));
   }
   // Whether the page keeps from leading into a fight with a group (Guarded; the rule is LedFight's), by as few of the
   // fights as settle that: for someone alone, one they could fall in at all (asks). With a friend beside them a hard
@@ -179,21 +188,15 @@ export class DangerSense {
   // moves; led on to every hard fight, "it could go against you" among them, s7's thief and her friend had fallen in
   // the third of three one after another.
   static shuns(campaign: CampaignView, group: string): boolean {
-    const alone = this.standing(campaign, campaign.readout.partyIds).length < 2;
-    return alone ? this.asks(campaign, group) : this.doubted(campaign, group);
+    return this.open(campaign, 'shuns', group).answer();
   }
-  private static doubted(campaign: CampaignView, group: string): boolean {
-    const set = this.setup(campaign, group, 'doubted');
-    if (!set) { return false; }
-    const { id, canon } = set, kept = this.scope.doubted, made = kept.get(id, canon);
-    if (made !== undefined) { return made; }
-    const played: Trial[] = [];
-    let under: boolean | undefined;
-    while (under === undefined) {
-      for (let n = 0; n < this.trials; n++) { played.push(this.trial(set, played.length)); }
-      under = LedFight.never(played);
-    }
-    return kept.set(id, canon, under);
+  private static shunned(campaign: CampaignView): Verdict {
+    return this.standing(campaign, campaign.readout.partyIds).length < 2 ? 'asks' : 'doubted';
+  }
+  private static doubted(campaign: CampaignView, group: string) { return this.open(campaign, 'doubted', group).answer(); }
+  // As beyond, by the first two dozen of its fights at the most: weighed of every way in at once (Guarded.ward).
+  private static outclassed(campaign: CampaignView, group: string) {
+    return this.open(campaign, 'outclassed', group).answer();
   }
   static readonly grave: ReadonlySet<Danger> = new Set(['grave', 'deadly']);
   // Who would fight, the key their fights are seeded by, and where; none where either side has no one standing.
@@ -222,7 +225,7 @@ export class DangerSense {
     // (The key seeds the trials: a fight in the light is keyed, and so reckoned, as it was before darkness counted.
     // Nor does it name the light: by a torch, a candle or none, where the place is lit, it is one fight, OR-11623.)
     const seed = JSON.stringify([group, ...dark.dark ? ['dark'] : [], ...[...ours, ...foes].map(c => [c.id, c.state.hp,
-      c.state.mana, LevelDrain.level(c), c.state.conditions.map(s => s.id).filter(id => !Flames.light(id)),
+      c.state.mana, LevelDrain.level(c), c.state.conditions.map(s => s.id).filter(id => !Flames.idle(id)),
       (c.state.inventory ?? []).filter(i => i.equipped).map(i => i.definition), c.state.daily ?? {}])]);
     // A bout is reckoned as it will be fought, and said to be one: the odds of a sparring bout had read as a killing
     // (the Quiet in the Sky's QIS-04).
@@ -242,8 +245,7 @@ export class DangerSense {
   private static readonly scopes = new ForecastScopes();
   private static get scope(): Scope { return this.scopes.now; }
   private static within(campaign: CampaignView): number {
-    return this.scopes.within(JSON.stringify([campaign.module.id, campaign.readout.seed]),
-      ForecastKeys.rules(campaign.catalog));
+    return this.scopes.within(JSON.stringify([campaign.module.id, campaign.readout.seed]), ForecastKeys.rules);
   }
   // A game begun, or taken up from where it was kept: nothing has been said in it yet of how any fight would go.
   static begun<T extends { campaign: CampaignView }>(g: T): T { this.within(g.campaign); return this.scopes.begun(g); }
@@ -254,16 +256,6 @@ export class DangerSense {
   }
   // Every forecast let go, as a host starting over would (and a spec, to make one afresh beside the one kept).
   static forget(): void { this.scopes.forget(); }
-  // What the company reckoned of a fight before it began, by who would be in it and how each stands: a fight joined
-  // is reckoned as it was foreseen until something in it has changed (someone hurt, a spell spent). Each reckoning is
-  // a few fights played out, and two of them had said two things of one fight a breath apart: "Easily won: Sable
-  // reckons it is no match for you" over the attack on a great centipede, then, the fight begun and no blow struck,
-  // "Traubon reckons you would likely beat it, but Sable could fall" (the fresh playtest of 7 November).
-  private static lineup(ours: Creature[], foes: Creature[]): string {
-    return JSON.stringify([ours, foes].map(side => side.toSorted((a, b) => a.id.localeCompare(b.id))
-      .map(c => [c.id, c.state.hp, c.state.mana, LevelDrain.level(c), (c.state.ready ?? []).flat().length,
-        (c.state.inventory ?? []).filter(i => i.equipped).map(i => i.definition).sort()])));
-  }
   // What a bout is, as it is fought (Morale.yielded, OR-8531): over once most of a side is down, one alone at its first
   // fall; "to the first fall" had been said of the yard, and Aled fell and the bout went on (OR-10021).
   static readonly bout = 'It is a bout, until most of one side is down: no one will be killed.';
@@ -275,7 +267,7 @@ export class DangerSense {
   // opens: seen as it began, the company strikes first.
   static of(battle: Battle): Reckoning {
     const set = this.joining(battle);
-    const seen = this.scope.foreseen.get(this.lineup(set.ours, set.foes));
+    const seen = Foreseen.of(this.scope.foreseen, set, !!battle.opening);
     const reckoning = seen ?? this.forecast(set);
     this.lately.set(battle, { active: battle.activeTime, reckoning });
     return reckoning;
@@ -302,7 +294,7 @@ export class DangerSense {
   // after (OR-1351: some 85 ms of trials had stood between every blow and the frame answering it).
   static known(battle: Battle): { reckoning?: Reckoning; fresh: boolean } {
     const set = this.joining(battle), scope = this.scope;
-    const seen = scope.foreseen.get(this.lineup(set.ours, set.foes));
+    const seen = Foreseen.of(this.scope.foreseen, set, !!battle.opening);
     const last = this.lately.get(battle);
     const now = seen ?? scope.reckoned.get(set.id, set.canon);
     const reckoning = now ?? (last?.active === battle.activeTime ? last.reckoning : undefined);
@@ -323,7 +315,7 @@ export class DangerSense {
   private static joined(battle: Battle): string {
     const standing = battle.state.combatants.filter(f => f.hp > 0);
     return JSON.stringify(['joined', battle.opening ?? '', ...standing.map(f => [f.id, f.hp, f.mana, f.level,
-      f.statuses.map(s => s.id).filter(id => !Flames.light(id)), f.equipment.weapon.name, f.equipment.armorAc])]);
+      f.statuses.map(s => s.id).filter(id => !Flames.idle(id)), f.equipment.weapon.name, f.equipment.armorAc])]);
   }
   // Those still standing in a fight, each side, as the creatures they came into it as, less what they have spent.
   static fighters(battle: Battle): { ours: Creature[]; foes: Creature[] } {
@@ -453,7 +445,8 @@ export class DangerSense {
   // should win, and they fell on her and ended her (OR-8981).
   static assault(campaign: CampaignView, group: string): Reckoning | undefined {
     const set = this.setup(campaign, group, 'falling');
-    return set && this.caused(campaign, `${group}:assault`, set, this.falling(campaign, group, set)!);
+    return set && this.caused(campaign, `${group}:assault`, set,
+      Foreseen.keep(this.scope.foreseen, set, this.falling(campaign, group, set)!, true));
   }
   private static falling(campaign: CampaignView, group: string, set = this.setup(campaign, group)) {
     return set && (this.braced(campaign, group, set) ?? this.forecast(set));
@@ -572,6 +565,7 @@ export class DangerSense {
       + this.grind(fight, them)
       + (DangerSense.grave.has(danger) ? '' : this.mends(fight, one ?? (people ? 'They' : 'It'))),
     ...fight.mortal ? { mortal: true } : {}, odds: this.odds(danger, likely, grave),
+    ...fight.blunted > 0.5 ? { long: true } : {},
     ...danger === 'hard' || downed ? { falls: frail ?? 'someone' } : {}, ...danger === 'hard' && apt ? { apt } : {},
     ...!alone && fight.never !== undefined ? { never: fight.never } : {} };
   }

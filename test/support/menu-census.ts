@@ -1,3 +1,4 @@
+import { AskedRows } from './asked-rows';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import type { Frame } from '../../src/creation/protocol';
@@ -6,6 +7,7 @@ import { DangerRows } from '../../src/frame/danger-rows';
 import { PlaceQuestion } from '../../src/frame/place-question';
 import { PlaceRest } from '../../src/frame/place-rest';
 import { OnwardRows } from '../../src/frame/onward-rows';
+import { GatheredRow } from '../../src/frame/gathered-row';
 import { MenuTree } from '../../src/frame/menu-tree';
 import type { Campaign } from '../../src/campaign/campaign';
 import type { Operator } from 'kyr-lang';
@@ -80,8 +82,9 @@ export class MenuCensus {
   static unreached(frame: Frame): string[] {
     const first = frame.question?.place;
     if (!first) { return []; }
-    const rows = Array.from({ length: first.page.of }, (_, n) =>
+    const own = Array.from({ length: first.page.of }, (_, n) =>
       MenuTree.question(frame, { kind: 'place', page: n }).place?.rows ?? []).flat();
+    const rows = [...AskedRows.whole(frame, own), ...AskedRows.marked(frame, own)];
     // The way back is its way's own row (WayBack), and stands for the tries at that way as the way does
     // (PlaceRest.gone).
     const back = frame.leaf.glance?.back;
@@ -117,6 +120,9 @@ export class MenuCensus {
       const q = MenuTree.question(frame, { kind: 'place', page: at.page }).place;
       for (const r of [...q?.rows ?? [], ...q?.controls ?? []]) {
         if (r.command && !out.has(r.command)) { out.set(r.command, at.n); }
+        for (const { row, presses } of AskedRows.behind(frame, r)) {
+          if (!out.has(row.command!)) { out.set(row.command!, at.n + presses); }
+        }
         const to = Number(/^focus:page:(\d+)$/.exec(r.command ?? '')?.[1] ?? 0);
         if (!been.has(to)) { been.add(to); queue.push({ page: to, n: at.n + 1 }); }
       }
@@ -148,7 +154,7 @@ export class MenuCensus {
     ...frame.screen.people.map(p => p.id)]);
     const chain = first.page.own ?? first.page.of;
     return [...new Set(Array.from({ length: Math.max(0, chain - 1) }, (_, n) =>
-      MenuTree.question(frame, { kind: 'place', page: n + 1 }).place).flatMap(q => (q?.rows ?? [])
+      MenuTree.question(frame, { kind: 'place', page: n + 1 }).place).flatMap(q => AskedRows.whole(frame, q?.rows ?? [])
       .filter(r => r.id !== q?.back?.id && !/^travel:/.test(r.command ?? '') && !ids.has(r.id)
         && !ids.has(r.command ?? '') && !ids.has(/^(.+?)[#/]/.exec(r.id)?.[1] ?? ''))
       .map(r => `${r.id} (${r.label})`)))];
@@ -187,15 +193,18 @@ export class MenuCensus {
     return Array.from({ length: first.page.of }, (_, n) => MenuTree.question(frame, { kind: 'place', page: n }).place)
       .flatMap((q, n) => {
         if (!q) { return []; }
-        // The way back is a row, the last of them (OR-8724; doc/design/menu-items.md rule 3: "Back is the fourth").
-        // On the company's own pages the turn on is one too, More…, just before it (rule 2).
+        // The way back is a row, the last of them, where it is a way or nothing else can be pressed (rule 3, WayOut).
+        // On the company's own pages the turn on is one too, More…, after the page's acts (rule 2).
         const own = q.page.own !== undefined && n >= q.page.own, led = presses.has(`focus:page:${n}`);
         // And on the first page a counted row turns to the ways it names (OnwardRows), to what can be done about a
         // danger here, or in the pitch dark, where no lens is drawn to hold it, to the rest; a page so turned to turns
-        // on by one as well (DangerRows).
-        const turn = q.rows.at(-2), turns = turn?.id === PlaceQuestion.more ? turn : undefined;
+        // on by one as well (DangerRows). What there is to do here is asked for from whichever page has room for its
+        // row (GatheredRow), as how long to wait is; and so are the ways, where every row of the first page keeps its
+        // place (Gathering.after).
+        const turns = q.rows.slice(-2).find(r => r.id === PlaceQuestion.more);
         const turning = q.rows.filter((r, i) => !(r.id === q.back?.id && i === q.rows.length - 1)
           && !(!n && ([DangerRows.id, OnwardRows.id].includes(r.id) || dark && r.id === PlaceQuestion.more))
+          && !(GatheredRow.is(r.id) && r.command === `focus:ask:${r.id}`)
           && !(n && r === turns && (own || led))
           && (/^(Back|Something else|More)\b/.test(r.label) || /^focus:page:/.test(r.command ?? '')
             // An act of the world that begins with the word is no way off the page (Leave an offering, at a shrine;

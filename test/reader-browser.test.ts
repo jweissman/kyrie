@@ -78,6 +78,9 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the reader', () => {
       expect((await d.inspect()).selected).not.toBe(before);
       expect(await Reading.hover(page)).toBe(0);
     }
+    // Her answer was the last thing said, so the talk is over (OR-13285); turned to again, it stands open.
+    expect((await d.inspect()).mode).toBe('explore');
+    await d.pick(c => /^Talk to Wren/.test(c.label), 'Wren');
     // Something done from the pack in the middle of a conversation is not said in it: the follow-up review tended a
     // wound from the pack and was put back in the creditor's dialogue with the bandaging told there.
     expect((await d.inspect()).mode).toBe('talk');

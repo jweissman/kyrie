@@ -107,8 +107,12 @@ export class SceneTold {
   // What someone here is doing is told with them, not again in the telling (an origin's greeting was told twice); so
   // is what a danger is doing, in its own block (its first line).
   private static beside(subjects: readonly SceneSubject[]): string[] {
-    return subjects.flatMap(x => SceneTold.danger(x) ? x.says?.slice(0, 1) ?? []
-      : x.kind === 'person' ? x.says ?? [] : []).map(t => Typography.curl(t));
+    return [...this.dangers(subjects), ...subjects.filter(x => !SceneTold.danger(x) && x.kind === 'person')
+      .flatMap(x => x.says ?? [])].map(t => Typography.curl(t));
+  }
+  // What each danger is doing, as its own block has it.
+  static dangers(subjects: readonly SceneSubject[]): string[] {
+    return subjects.filter(SceneTold.danger).flatMap(x => x.says?.slice(0, 1) ?? []);
   }
   // What came of what was done, where anything did.
   private static exchange(leaf: Leaf): Exchange | undefined {

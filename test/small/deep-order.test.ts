@@ -35,6 +35,13 @@ const open = (t: Tiny) => t.world.test(ModuleWriter.call('state', `t__${id}`, 't
 const presses = (t: Tiny) => t.journey.choices().filter(c => /^Press the boss/.test(c.label)).map(c => c.label);
 const start = (classId: string) => Tiny.start(world, { horizon: ['belongings', 'probing'], party: [{ name: 'Wynn', raceId: 'human', classId }] });
 describe('an order chest in a deep site', () => {
+  // The waterworks' had lost what its carving teaches, and the company's notes would have read "{known}".
+  it('has every word it is told in, under every kind of deep place that has one', () => {
+    const orders = Object.entries(DeepPurposes.all).flatMap(([art, p]) => 'order' in p
+      ? [{ art, words: Object.keys(p.order as object).sort() }] : []);
+    expect(orders.length).toBe(4);
+    for (const { art, words } of orders) { expect({ art, words }).toEqual({ art, words: orders[0]!.words }); }
+  });
   it('stands in place of the riddle, with three marks as three flat acts', async () => {
     expect(content[0]!.riddle).toBeUndefined();
     const t = await start('warrior');
@@ -60,6 +67,15 @@ describe('an order chest in a deep site', () => {
     expect(before.every(c => /_m\d\(/.test(c))).toBe(true);
     expect(open(t)).toBe(true);
     expect(t.world.test(ModuleWriter.call('inside', `t__${id}_gift`, `t__${id}`))).toBe(true);
+  });
+  // As the casket's words are: in the dark no mark of it is pressed or made out, nor its catch felt for, nor the lid
+  // levered (impatient-presser-v3-11, P77, 29 December).
+  it('offers none of its acts in the dark', async () => {
+    const party = ['mage', 'warrior', 'thief'].map(classId => ({ name: classId, raceId: 'human', classId }));
+    const acts = async (kyr: string) => (await Tiny.start(kyr.replace('of 1', 'of 3'), { horizon: ['belongings', 'probing'],
+      party: party as never })).campaign.offered().flatMap(o => o.id.match(`^t__${id}_(read|force|pick|m\\d)`)?.[1] ?? []);
+    expect([...new Set(await acts(world))].sort()).toEqual(['force', 'm0', 'm1', 'm2', 'pick', 'read']);
+    expect(await acts(world.replace('Company', 'Initially Assert unlit(crypt).\n  Company'))).toEqual([]);
   });
   it('is read by lore, or forced in an hour at the cost of what it holds', async () => {
     const mage = await start('mage');

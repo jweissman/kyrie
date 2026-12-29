@@ -9,8 +9,10 @@ export class AsideStands {
   // Before play too, wherever the mark is drawn (GameMark.shown): the game's rows alone.
   static readonly before = new Set(['begin', 'company', 'loading', 'book', 'closed']);
   // Which aside the page now has, if any: play's, or the one before play.
+  // None on a page opened from another (ReaderApp.apart), which has no game to say anything of.
   static of(app: ReaderApp): 'play' | 'before' | undefined {
     const s = app.state;
+    if (app.apart) { return undefined; }
     return s.phase === 'play' ? s.frame ? 'play' : undefined : AsideStands.before.has(s.phase) ? 'before' : undefined;
   }
   // The aside unfolded, or put away, and nothing else of the page changed (but the keys' help, put away).

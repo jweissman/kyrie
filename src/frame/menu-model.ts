@@ -13,6 +13,7 @@ import { SheetApart } from './sheet-apart';
 import { MenuTree, type Told } from './menu-tree';
 import { Surfaces } from '../presentation/surfaces';
 import { MapWays } from '../presentation/map-ways';
+import { WalkRows } from '../presentation/walk-rows';
 import { RowPerson } from '../presentation/row-person';
 import { RehearsalRows } from '../presentation/rehearsal-view';
 import type { SheetPage } from './sheet-menu';
@@ -57,15 +58,16 @@ export class MenuModel {
   static resting(found: Scene, opened: Set<string>, frame: Told): Menu {
     const screen = frame.screen, inside = MenuModel.inside(screen);
     // Each talk's row done by its command (MenuTree.turning: the owner's one "Talk to" row, OR-1451).
-    const kept = { ...found, subjects: found.subjects.map(x => ({ ...x, choices: x.choices.map(MenuTree.turning) })),
+    const glance = frame.leaf.glance, kept = { ...found, near: this.taking(found.near, glance),
+      far: this.taking(found.far, glance),
+      subjects: found.subjects.map(x => ({ ...x, choices: x.choices.map(MenuTree.turning) })),
       // The spells to prepare are the caster's own page's, first of what waits there to be decided (SheetMenu): the
       // row here opened that page and did nothing, and stood on 62 pages of the 164 of four first hours (OR-12934).
       you: found.you.filter(c => !/^prepare:/.test(c.id))
         .map(c => /^advance:/.test(c.id) ? this.developing(c, screen) : c) };
     // On a road the page draws what the glance leads with, as a place does (the fresh ruts the father's cart went off
     // by had been one of four things under "By the road": Mission 19).
-    const glance = frame.leaf.glance;
-    const aimed = frame.leaf.glance?.aimed;
+    const aimed = glance?.aimed;
     const journeys = [...this.onward(frame.bound), ...this.destinations(screen, frame.bound?.id, aimed)];
     // In a town or a site of a drawn country the page keeps to its own ways and those a step away; the journeys
     // across the country are the map's, gone out to by one way (the owner, 31 October: "move all cross-hex travel
@@ -108,6 +110,12 @@ export class MenuModel {
       ...glance.offer?.primary ?? [], ...glance.offer?.rest ?? []].map(a => [a.choice, a.label])) } : {},
     // Every way and journey across the hex, laid or only known to be had: each is the map's row (see found).
     ...country ? { overland: new Set([...far, ...across]) } : {} };
+  }
+  // A way that takes an aim up as it is gone by (HeldWay) says so wherever it is drawn, where it goes beside it.
+  private static taking(ways: Choice[], glance?: Glance): Choice[] {
+    const act = glance?.acts.find(a => a.takes);
+    return !act ? ways : ways.map(c => c.id !== act.choice ? c
+      : { ...c, label: act.label, note: [act.note, c.note].filter(Boolean).join(' · ') });
   }
   // The continuation first, ahead of what will not wait (the owner, 18 November: "If a golden option exists, it should
   // be first"; it had been set among the rest by a hash of the place, so that the first button was not always the right
@@ -192,7 +200,7 @@ export class MenuModel {
   // four of them, joined by "and", and no time (OR-11653).
   static around(screen: Frame['screen']): Choice[] {
     return (screen.around ?? []).map(d => ({ id: `travel:${d.id}`,
-      label: `${d.descent ? 'Down to' : 'To'} ${d.name.replace(/^The /, 'the ')}`,
+      label: `${WalkRows.towards(d)} ${d.name.replace(/^The /, 'the ')}`,
       tone: 'way' as const, command: `travel:${d.id}`, minutes: d.minutes,
       // A way down the company made sure, by that way ("by the rope in the dead-shaft"), not every room above it.
       note: [d.minutes > 10 ? ChoiceList.minutes(d.minutes) : '', d.descent ? `by ${d.legs.at(-1)?.way ?? ''}`
@@ -263,7 +271,8 @@ export class MenuModel {
   // An aim held and none followed, offered to be followed as any act is (the glance leads with it: Glance.held).
   static following(frame: Told): Choice[] {
     const pull = frame.leaf.glance?.acts.find(a => a.choice.startsWith('follow:'));
-    return pull ? [{ id: pull.choice, label: pull.label, tone: 'company', command: pull.choice }] : [];
+    return pull ? [{ id: pull.choice, label: pull.label, tone: 'company', command: pull.choice,
+      ...pull.off && pull.note ? { note: pull.note } : {} }] : [];
   }
   static onward(bound: Frame['bound']): Choice[] {
     if (!bound) { return []; }

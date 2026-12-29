@@ -110,10 +110,13 @@ export class QuantityLadder {
     return { value: held.length, note: this.rungs.map(r => `${r.name} ${this.on(l, r).length}`).join(', ') };
   }
   // The most one expedition brought home, against the shelf of each rung above the start (%): no rung is bought out
-  // by one expedition.
+  // by one expedition. Read over several lives, it is the median of each life's own best, as the fifth's take is and
+  // for its reason: between two medians, on 29 December, stood 352 coin that nobody had brought home, the median purse
+  // s3's 398 after the fourth and s7's 750 after the fifth.
   static bought(l: Ladder | undefined): Reading {
     if (!l) { return { value: null, note: 'not read' }; }
-    const purses = [l.start, ...l.coin], take = Math.max(0, ...purses.slice(1).map((c, i) => c - purses[i]!));
+    const each = Object.values(l.each ?? {});
+    const take = this.mid((each.length ? each : [l.coin]).map(coin => Math.max(0, ...this.takes(l.start, coin))));
     const shelves = this.rungs.slice(1).map(r => ({ r, worth: this.on(l, r).reduce((t, [, p]) => t + p, 0) }))
       .filter(x => x.worth > 0);
     const pct = shelves.map(x => Math.round((100 * take) / x.worth));

@@ -15,10 +15,20 @@ export class GeneratedWorld {
     c.commit(c.world.apply([{ kind: 'assert', call: ModuleWriter.call('at', 'party', `region__${place}`) }]));
   }
   // Whoever a first town has for hire (OR-12618) set aside, where a spec proves how one alone is led to help farther on
-  // than the first of them.
+  // than the first of them: gone, and none of them willing. Gone alone, one the life was told of as it began was still
+  // looked for on the village's green, from every place but the green (DR-510).
   static unhired(s: PlaySession): void {
-    const c = s.campaign, hires = c.world.related('at').filter(r => /^region__s\d+_hire_/.test(r.args[0]!));
-    c.commitWorld(c.world.apply(hires.map(r => ({ kind: 'retract' as const, call: ModuleWriter.call('at', ...r.args) }))));
+    const c = s.campaign, hired = (name: string) => c.world.related(name)
+      .filter(r => /^region__s\d+_hire_/.test(r.args[0]!)).map(r => ({ kind: 'retract' as const,
+        call: ModuleWriter.call(name, ...r.args) }));
+    c.commitWorld(c.world.apply([...hired('at'), ...hired('willing')]));
+    c.refreshProjection();
+  }
+  // Whatever holds the way to the vault under a first village's church set aside (Village.crypt), where a spec's
+  // subject is past it.
+  static unheld(s: PlaySession): void {
+    const c = s.campaign, at = c.world.related('at').filter(r => /^region__s\d+_crypt_foe$/.test(r.args[0]!));
+    c.commitWorld(c.world.apply(at.map(r => ({ kind: 'retract' as const, call: ModuleWriter.call('at', ...r.args) }))));
     c.refreshProjection();
   }
   // Walks the company to a place by the shortest way the world joins them, taking each way as the company can (a

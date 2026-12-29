@@ -7,6 +7,7 @@ import { SiteBuild } from '../src/cli/site-build';
 import { MonoBrowser } from './support/mono-browser';
 import { LensPages } from './support/lens-pages';
 import { Rail } from './support/rail';
+import { SetOut } from './support/set-out';
 
 // Nothing is held (the owner, 23 November, OR-185: "No long presses"; a night's rest and a camp had been held, 16
 // November): a wait, a search, a camp and a rest are each done at one press of the mouse or one key, nothing filling
@@ -32,7 +33,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('nothing held in play', () => {
     const { page, errors, driver: d } = await MonoBrowser.page(browser, { width: 1280, height: 800 },
       { site, pointer: false, query: '?world=kite&origin=kin' });
     await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
-    await page.click('[data-action="start"]');
+    await SetOut.now(page);
     await page.waitForSelector('[data-mode="explore"]', { timeout: 60000 });
     await d.enter();
     await Rail.click(page, '.rail-mark.opens-wait'); await d.settle();
@@ -48,7 +49,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('nothing held in play', () => {
     const { page, errors, driver: d } = await MonoBrowser.page(browser, { width: 1280, height: 800 },
       { site, pointer: false, query: '?world=kite&origin=kin' });
     await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
-    await page.click('[data-action="start"]');
+    await SetOut.now(page);
     await page.waitForSelector('[data-mode="explore"]', { timeout: 60000 });
     await d.enter();
     await Afield.go(page, d);
@@ -66,7 +67,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('nothing held in play', () => {
     const { page, driver: d } = await MonoBrowser.page(browser, { width: 1280, height: 800 },
       { site, pointer: false, query: '?world=kite&origin=kin' });
     await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
-    await page.click('[data-action="start"]');
+    await SetOut.now(page);
     await page.waitForSelector('[data-mode="explore"]', { timeout: 60000 });
     await d.enter();
     await Afield.go(page, d);

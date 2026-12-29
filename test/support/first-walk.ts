@@ -1,7 +1,8 @@
 // Set out now on a seed made ahead, as the page asks it of its engine's worker (FirstKept.asked) in a process of its
 // own, its first frame said; then the first press on that frame, made once the start is answered (pressed) and, on a
-// second engine, made at once behind it through the page's own client (EngineClient.start; held). order: what the
-// second engine was asked, as it was asked. test/first-kept compares them.
+// second engine, made at once behind it through the page's own client (EngineClient.start; held), whose start is asked
+// as the page asks it behind the frame kept (FirstKept.behind; under, its first frame). order: what the second engine
+// was asked, as it was asked. test/first-kept compares them.
 //   bun test/support/first-walk.ts <dir> <seed> [--apart]
 import { StartSnapshotFiles } from '../../src/cli/start-snapshot-files';
 import type { Envelope, Frame, Request } from '../../src/creation/protocol';
@@ -37,9 +38,9 @@ export class FirstWalk {
     const pressed = FirstKept.said(await host.handle(press) as Frame);
     const order: string[] = [], behind = this.worker(new EngineHost(() => undefined), order);
     const client = new EngineClient(() => undefined, behind);
-    const start = client.start(ask => FirstKept.asked(of, ask)), held = client.request<Frame>(press);
-    await start;
-    return { said, pressed, held: FirstKept.said(await held), order };
+    const start = client.start(ask => FirstKept.behind(of, ask)), held = client.request<Frame>(press);
+    const under = FirstKept.said(await start);
+    return { said, pressed, under, held: FirstKept.said(await held), order };
   }
 }
 if (import.meta.main) {

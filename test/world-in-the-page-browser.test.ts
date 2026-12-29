@@ -27,7 +27,7 @@ import kept from './world-in-the-page.json';
 // `ahead`, a world made ahead, 0.42 s on this machine; `start`, a world drawn, 4.2 s): the row's aim is within twice.
 const seed = 'pufopude', runs = 4;
 // catalog: the worker's first answer (its script begun); telling: the set-out's own time in the worker; acting: the
-// first press's, there.
+// first press's, there. Behind a frame kept no life is asked, and its creation is said as -1 (FirstKept.behind).
 interface Run { total: number; answered: number; catalog: number; telling: number; acting: number; world: number;
   creation: number; setOut: number; page: number; title: number }
 // begun: the engine's own phases of the first frame drawn (Frame.timing; none of a kept one).
@@ -39,7 +39,8 @@ interface Mono { kyrieMono: { inspect(): { pending: boolean; first?: string; err
 class InThePage {
   static readonly slack = 0.5;
   // Beta's target for a life begun, in ms from Play (BRIEF §4), its runner's own speed read out where it is slower than
-  // CI's usual: held for a world made ahead, to its first press answered. A world drawn is far from it (OR-10800).
+  // CI's usual: held for a world made ahead, to its first press answered. A world drawn is far from it (OR-10800); and
+  // Safari's engine a little over it (OR-13485), held by its own baselines alone.
   static readonly begun = 1500;
   // Each message between the page and its worker, timed in the page (its kind, and for a reply, the request's).
   // A function expression, as the page is given it (a method's text is no expression).
@@ -143,15 +144,22 @@ class InThePage {
     const keys = ['total', 'answered', 'catalog', 'telling', 'acting', 'world', 'creation', 'setOut', 'page', 'title'] as const;
     return Object.fromEntries(keys.map(k => [k, InThePage.median(rs.map(r => r[k]))])) as Record<keyof Run, number>;
   }
+  // Safari's engine has its own numbers, on CI alone (OR-13485): the same site, opened as its players open it.
+  static readonly safari = process.env.KYRIE_ENGINE === 'webkit';
   static baseline(how: Case | 'answered'): number {
-    const by = (process.env.CI ? kept.ci : kept.local) as Record<string, number | null>;
+    const by = (!process.env.CI ? this.safari ? {} : kept.local : this.safari ? kept.webkit : kept.ci) as Record<string,
+      number | null>;
     return by[how] ?? Infinity;
   }
+  // The line a log is read by: Chrome's is the exit's (scripts/health/last-night.ts), Safari's says that it is.
+  static readonly line = `IN THE PAGE${this.safari ? ' OF WEBKIT' : ''}`;
 }
 
 describe.skipIf(!process.env.KYRIE_BROWSER)('A new world in the page', () => {
   let site = '', browser: Browser;
   const servers = {} as Record<Case, ReturnType<typeof Bun.serve>>;
+  // How often each site was asked for the authored files' texts (AuthoredTexts, OR-13481).
+  const texts: Record<Case, number> = { ahead: 0, unkept: 0, drawn: 0 };
   beforeAll(async () => {
     site = await mkdtemp(join(tmpdir(), 'kyrie-in-the-page-'));
     await SiteBuild.site(site);
@@ -164,17 +172,20 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('A new world in the page', () => {
     // The site as built; the same with no first frame kept; and with no seed made ahead (a world drawn, its parses
     // taken).
     const without = { ...index, seeds: { [seed]: { ...index.seeds[seed]!, first: undefined } } };
-    const serving = (named: AheadIndex) => Bun.serve({ port: 0, fetch: async (request: Request) =>
-      new URL(request.url).pathname.endsWith('/snapshots/index.json') ? Response.json(named)
-        : SiteBuild.serve(site, request) });
-    servers.ahead = serving(index); servers.unkept = serving(without); servers.drawn = serving({ ...index, seeds: {} });
+    const serving = (how: Case, named: AheadIndex) => Bun.serve({ port: 0, fetch: async (request: Request) => {
+      const { pathname } = new URL(request.url);
+      if (/\/texts-\w+\.js$/.test(pathname)) { texts[how]++; }
+      return pathname.endsWith('/snapshots/index.json') ? Response.json(named) : SiteBuild.serve(site, request);
+    } });
+    servers.ahead = serving('ahead', index); servers.unkept = serving('unkept', without);
+    servers.drawn = serving('drawn', { ...index, seeds: {} });
     browser = await MonoBrowser.launch();
   }, 600000);
   afterAll(async () => {
     await browser?.close(); for (const s of Object.values(servers)) { await s.stop(true); }
     await rm(site, { recursive: true, force: true });
   });
-  it.each(['ahead', 'unkept', 'drawn'] as const)('%s', async how => {
+  it.each([["ahead"], ["unkept"], ["drawn"]] as const)('%s', async how => {
     // The runner's own speed, read before the runs and after (RunnerSpeed), and said with them.
     const rs: Run[] = [], pressed: Pressed[] = [], runner = [await RunnerSpeed.read(browser)];
     for (let i = 0; i < runs; i++) {
@@ -183,7 +194,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('A new world in the page', () => {
     }
     runner.push(await RunnerSpeed.read(browser));
     const said = InThePage.said(rs), baseline = InThePage.baseline(how);
-    console.log(`IN THE PAGE ${how} ${JSON.stringify(said)} totals=${JSON.stringify(rs.map(r => r.total))} `
+    console.log(`${InThePage.line} ${how} ${JSON.stringify(said)} totals=${JSON.stringify(rs.map(r => r.total))} `
       + `baseline=${baseline} runner=${JSON.stringify(runner)} pressed=${JSON.stringify(pressed[0])}`);
     // Every press answered by the engine; and the kept frame the one the engine then told.
     for (const p of pressed) {
@@ -192,20 +203,23 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('A new world in the page', () => {
       expect(p.first).toBe(how === 'ahead' ? 'same' : undefined);
     }
     expect(rs.every(r => r.setOut > 0)).toBe(true);
+    // The first press on a world made ahead answered, and the texts no part of what was waited for; a world drawn is
+    // drawn from them, fetched once a page.
+    expect(texts[how]).toBe(how === 'drawn' ? runs : 0);
     // As on a usual runner (RunnerSpeed): one half as slow again had read 2,154 ms, red, where it was 1,485.
     expect(RunnerSpeed.steadied(said.total, runner)).toBeLessThanOrEqual(baseline * (1 + InThePage.slack));
     // The first press on the kept frame, held apart: a frame drawn sooner is never read as a press answered sooner.
     if (how === 'ahead') {
       expect(RunnerSpeed.steadied(said.answered, runner))
         .toBeLessThanOrEqual(InThePage.baseline('answered') * (1 + InThePage.slack));
-      expect(RunnerSpeed.steadied(said.answered, runner)).toBeLessThan(InThePage.begun);
+      if (!InThePage.safari) { expect(RunnerSpeed.steadied(said.answered, runner)).toBeLessThan(InThePage.begun); }
     }
   }, 900000);
   it.each(['ahead', 'unkept'] as const)('the opening, as a player has it: %s', async how => {
     const rs: Opened[] = [];
     for (let i = 0; i < runs; i++) { rs.push(await InThePage.opening(browser, servers[how].port!)); }
     const said = Object.fromEntries((['words', 'row', 'on'] as const).map(k => [k, InThePage.median(rs.map(r => r[k]))]));
-    console.log(`IN THE PAGE opening ${how} ${JSON.stringify(said)} runs=${JSON.stringify(rs)}`);
+    console.log(`${InThePage.line} opening ${how} ${JSON.stringify(said)} runs=${JSON.stringify(rs)}`);
     expect(rs.every(r => r.on > 0)).toBe(true);
   }, 300000);
 });

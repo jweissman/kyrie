@@ -20,7 +20,7 @@ Feature: Temperament in how a person acts and speaks, never in what an act means
     Test: speak in a voice of their own, droll or grim, each line within the speech rules
 
   Scenario: asks a question of the company unasked, by the keeper's nature, once she knows its face
-    Spec: test/small/town-standing.test.ts
+    Spec: test/town-standing.test.ts
     In: the path to companionship with the first town
     Test: asks a question of the company unasked, by the keeper's nature, once she knows its face
 
@@ -36,24 +36,28 @@ Feature: Temperament in how a person acts and speaks, never in what an act means
 
   @OR-7330 @P2 @requirement
   Scenario: A script's line opened by a person's graded word
-    Wanted: The persona core's graded words as checks in a scene script: 27 attributes in four dimensions (physical:
-      verve, brawn, cunning, agility, guile; social: wealth, sophistication, sway, worldliness; mental: acuity,
-      gravity, education, disposition, valor, presence; spiritual: wit, empathy, integrity, beauty, warmth, resolve,
-      temperament, gender, philosophy, faith, demeanor, justice), each a scale of four words (eco's, with the names
-      that collided with the SRD or the engine renamed: strength brawn, insight acuity, charm warmth, health vigor,
-      power sway, knowledge worldliness, depth gravity, spirit verve). `[naive]`, a first-column word, opens a line to
-      that tier alone; any higher word is inclusive upward (`Agree with her [contemplative]` is open to the
-      contemplative and the enlightened). The words a Mercy vocabulary in data/rules, the check a condition phrase as
-      `[if …]` is, the tier a world fact of the person drawn by their own id (middle tiers about 49% each, an extreme
-      about 1%); a check's word may not be an SRD ability's or skill's name (the lint says so). Wealth and sway are
-      read from what the world holds (gold, offices), never rolled apart from it | the owner, 3 December ("a very
-      rich starting point to design other systems around"; the persona core distinct from the SRD's projection);
-      jweissman/eco src/ecosphere/types/Person.ts
-    Status: open (3 Dec)
-    How: acceptance: a fragment's scene with a line `[contemplative]` offered to a contemplative and an enlightened
-      company member and to no naive or narrow one, and `[naive]` to the naive alone; the tiers read from the world,
-      the same on every replay
+    Wanted: A script's line opened by a person's graded word, `[high verve]` or `[low cunning]`, at either end of any of the
+      26 words; the word shown on the line as its tag; in the middle of a word, nothing; at most one such line beside the
+      plain answers | the owner, 3 December ("a very rich starting point to design other systems around") and 29
+      December ("Why yes, my dear, I do give a damn [high verve]"; DR-550); jweissman/eco src/ecosphere/types/Person.ts
+    Spec: test/own-words.test.ts
+    In: a line opened by who the hero is
+    Test: is there for a hero at that end of the word, tagged with it, and for nobody in the middle
+    Status: closed (29 Dec, land-1229-m90): a script's line is opened by the graded word its speaker has at the high end or
+      the low (`isHigh`, `isLow` in data/rules/care.kyr; HeroWord), tagged with the word on its row, one such line beside the
+      plain answers and nothing in the middle; the village healer's "Who goes with you?" is the first asked so, in four
+      ways. The other people's lines are OR-13533's
     When: M22-beta, Instruments
+
+  @OR-13584 @P2 @requirement
+  Scenario: Whoever would have a name has one
+    Wanted: "Pseudodragon 1": the kinds that think (fey, dragons, celestials, fiends, whoever speaks) and the beasts that
+      are somebody's (familiars, summoned, tamed or kept) have proper names, said with their kind where first met and
+      alone after; two of a kind are told apart by name | the owner, 29 December (DR-587)
+    How: names by kind from Orsino's companionName and in the sound of each people's tongue; drawn by who they are where
+      the cast is made (Cast.numbered) and where one is summoned; an author's own name stands
+    Status: open (29 Dec)
+    When: M22-beta, Game
 
   @OR-7331 @P2 @requirement
   Scenario: The SRD's six derived from the persona core
@@ -63,7 +67,7 @@ Feature: Temperament in how a person acts and speaks, never in what an act means
       verve, resolve. INT: acuity, education, the higher of gravity and cunning. WIS: worldliness, philosophy,
       empathy. CHA: the average of verve and cunning (rounded down), the lower of presence and warmth, the higher of
       beauty and sway | the owner, 3 December (ruled)
-    Spec: test/small/generation-setting.test.ts
+    Spec: test/generation-setting.test.ts
     In: the persona core, drawn
     Test: derives each of the six from its three terms, each word saying its value
     Status: closed (24 Dec, triage-1224): the Deem template `persona` (data/generation) draws a person's 26 graded
@@ -140,5 +144,107 @@ Feature: Temperament in how a person acts and speaks, never in what an act means
       what they have heard, apart from their temperament, which says how they act on it. Acceptance: two of one
       temperament and different dispositions meet a stranger differently, and what the company then does can move the
       one and not the other | the owner, 27 December (asks/2026-12-27-simple-title-and-a-world-that-answers.md)
-    Status: open (27 Dec)
+    Spec: test/small/disposition.test.ts
+    In: a disposition
+    Test: is read from what somebody is already, and everybody has one and one alone
+    Status: closed (28 Dec, disposition-1229): everybody is stern, curious, easy, timid or greedy, read from their manner
+      and what they can do (people.kyr's leans), and never declared. A host who is easy lets a stranger with no coin have
+      a bed on their word. One box broken in front of its keeper is laughed off once by one easy or curious, put on the
+      price of everything by one greedy, met with a bed or a coin off by one timid, and shuts the door of one stern until
+      it is paid for. Who comes along for hire is OR-13170; a thing taken, OR-12682; a band that has heard, OR-13172
+    How: DR-504
+    When: M22-gamma, Game
+
+  @OR-13170 @P3 @requirement
+  Scenario: Whoever is for hire answers for themselves a thing broken or a fight before them
+    Wanted: Somebody for hire saw a keeper's box broken open and came along for the same six coin as before. Acceptance:
+      of three who saw it, one will not come until it is put right, one comes for nothing, and one comes at the price
+      asked; and nobody says "Gladly" who will not come | the brief of 28 December, on the owner's ask of 27 December
+    Spec: test/small/disposition.test.ts
+    In: a thing broken before somebody for hire
+    Test: keeps one who is stern from coming along until it is put right, and has one who is curious come for nothing
+    Status: closed (28 Dec, disposition-1229): people.kyr's shuns takes the row to join from one stern or timid until
+      whose it was is paid; one easy or curious, or who saw robbers put down, wants no coin
+    When: M22-beta, Game
+
+  @OR-13172 @P3 @requirement
+  Scenario: A band whose better the company put down lays down its arms
+    Wanted: The robbers' captain dead, his grave-robbers next door barred the way as if nothing had happened. Acceptance:
+      in the first deep, folk who live there and are weaker than one of their neighbours the company has felled yield as
+      it comes in; one stern does not, nor anybody come in since | the brief of 28 December, on the owner's ask of
+      27 December
+    Spec: test/small/disposition.test.ts
+    In: a band whose better the company put down
+    Test: lays down its arms as the company comes in, unless it is stern or it was in another place
+    Status: closed (28 Dec, disposition-1229): inhabitants.kyr's temper_cowed. In s0 the grave-robbers after their captain,
+      in a1 the goblins after their chief
+    When: M22-beta, Game
+
+  @OR-13173 @P3 @requirement
+  Scenario: A gift, a fight lost and a hurt bound up are read by disposition
+    Wanted: What is broken, taken and won before somebody is answered by who they are; a gift is thanked alike by
+      everybody, and nobody has a word for a company they saw beaten, or saw bind up a stranger. Acceptance: one gift
+      before three dispositions is answered three ways, one of them by more than words; a keeper who saw the company
+      carried from a fight offers a bed or asks for the coin first | the builder's reading of what was left, 28 December
+    Status: open (28 Dec)
+    How: roles.kyr's answers, read off gifts (belongings.kyr) and off witnessedAttack with the company routed
+    When: M22-gamma, Game
+
+  @OR-13174 @P3 @requirement
+  Scenario: Somebody stern sends for the watch, in a town that has one
+    Wanted: The worst that comes of a thing forced is a door shut, or its owner told. No town has a watch to send for.
+      Acceptance: where a town has somebody who keeps its peace, one stern who sees a thing forced sends for them; they
+      come, and name what will settle it | the builder's reading of what was left, 28 December
+    Status: open (28 Dec)
+    How: an ordinary arrival whose cause the world holds, as the footpads' institution is (OR-12576)
+    When: M22-gamma, World
+
+  @OR-13184 @P3 @defect
+  Scenario: A person is said by no word that their manner belies
+    Wanted: "Arannis, callous", of a kind herb-wife | careful-reader-v3-15, P30 and P82, 28 December
+    Spec: test/small/town-natures.test.ts
+    In: the natures of the first town's people
+    Test: are said by no word that their manner belies
+    Status: closed (28 Dec, untils-1229): PersonWords.said reads the manner; the drawn grades stand as they were
+    When: M22-beta, Game
+
+  @OR-13532 @P2 @defect
+  Scenario: A hero's brawn, agility, verve, acuity, gravity and presence are what their ability scores say
+    Wanted: Six of a hero's words stand for an ability score: the page and the perks read the score
+      (QualityWords.faculty, TraitPerks.value), and the world holds the draw, made apart from it (PersonaFacts), so that
+      a warrior of strength 17 can be held as brawn 1; a word of praise is made easier by the draw and not by the
+      presence the page tells of | the review of 29 December (doc/design/2026-12-29-who-you-are.md)
+    How: PersonaFacts sets the six from the scores, as it sets wealth and sway from the company's
+    Spec: test/small/persona-kept.test.ts
+    In: a person's persona
+    Test: is held by the world as their ability scores say, in the six words that stand for one
+    Status: closed (29 Dec, land-1229-m90): the six words are graded from the ability scores wherever the world holds
+      them, so brawn, agility, verve, acuity, gravity and presence are what the page says
+    When: M22-beta, Game
+
+  @OR-13534 @P2 @requirement
+  Scenario: A hero is known for living up to their role, and an errand comes to them for it
+    Wanted: "create quest lines and perks for 'living up' to your role (ie 'champion')". One measure of how true a hero
+      has been, raised by the deeds their own role esteems (bonds.kyr), never lowered: at the first, somebody who saw says
+      the role aloud; at three, a perk of the role's among the next level's; at five, an errand that presses on what the
+      role is; after it, its people know the hero for one | the owner, 29 December; DR-550
+    How: the champion's first, whole; then the others, a role at a time
+    Status: open (29 Dec)
+    When: M22-gamma, Game
+
+  @OR-13535 @P3 @direction
+  Scenario: A temperament is one question, put to a hero three times in a life
+    Wanted: "and temperament (ie 'idealist')". Four longer lines, one a temperament, crossing its roles: an idealist is
+      asked if the cause is worth the person, a guardian who is let in, an artisan if they would spoil it to finish it, a
+      rational if they would rather be right; harder each time, answered by what is done, marked neither right nor
+      wrong, and kept by the world | the owner, 29 December; DR-550
+    Status: open (29 Dec)
+    When: M22-gamma, World
+
+  @OR-13538 @P2 @requirement
+  Scenario: The making of a character says who they are at heart, and asks for one lean
+    Wanted: The words, the temperament and the role are drawn while a character is made, and no step says so. Told in a
+      line where the figure is seen whole; and one of three memories chosen, each raising a word to 5 and lowering
+      another to 2 | the owner, 29 December ("how those work and flow into player formation"); DR-550
+    Status: open (29 Dec)
     When: M22-gamma, Game

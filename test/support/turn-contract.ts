@@ -1,6 +1,6 @@
 import type { Battle } from '../../src/battle';
 import type { Campaign } from '../../src/campaign/campaign';
-import { BandNames } from '../../src/narrative/band-names';
+import { Fought } from '../../src/presentation/fought';
 import { CombatModel } from '../../src/ui/combat-model';
 import { RoundsTold } from '../../src/ui/rounds-told';
 import type { CombatController } from '../../src/session/command-carrier';
@@ -17,7 +17,7 @@ import { ToldYou } from './told-you';
 // - each who fell in an exchange is told to fall there (P54: one swing killed four bats, and one bat fell).
 export class TurnContract {
   static breaches(c: Campaign, battle: Battle): string[] {
-    const screen = CombatModel.build(battle, BandNames.of(c), undefined, { quick: true }), told = screen.exchanges;
+    const screen = CombatModel.build(battle, Fought.called(c), undefined, { quick: true }), told = screen.exchanges;
     const ours = new Set(screen.allies.map(a => a.id)), acts = battle.events.filter(e => this.act(e, ours));
     const own = told.filter(t => t.actor && ours.has(t.actor) && t.text), lines = RoundsTold.lines(told, ours);
     const fresh = [...RoundsTold.fresh(lines)].map(i => lines[i]!).filter(l => l.kind !== 'round');
@@ -25,7 +25,7 @@ export class TurnContract {
     return [...!before && own.length < acts.length ? [`${acts.length} turns of the company's, ${own.length} told`] : [],
       ...own.length && fresh[0]?.text !== own.at(-1)!.text ? [`"${own.at(-1)!.text}" not said first on a phone`] : [],
       ...this.fallen(battle.events, told),
-      ...ToldYou.named(c, [...told, ...FoeIntents.lines(battle, BandNames.of(c)).map(text => ({ text })),
+      ...ToldYou.named(c, [...told, ...FoeIntents.lines(battle, Fought.called(c)).map(text => ({ text })),
         ...ChoiceList.combat(screen).flatMap(s => s.choices).flatMap(x => [x, ...x.children ?? []])
           .map(x => ({ text: x.label }))])
         .map(t => `"${t}" names the one who plays`)];

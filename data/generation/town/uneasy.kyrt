@@ -151,7 +151,7 @@
   }
   // The bargain kept among the aims (OR-10126: careful-reader-v3-3, P118-121: his offer had been the talk's words
   // alone, the job in no aim and no row to take it up).
-  Objective {t}_th_wolves_aim when inDebtTo({t}_th_garrick, party) and able({t}_th_wolves) toward {t}_th_hollow "Kill the hollow's wolf for Garrick Thorne: twelve coin.".
+  Objective {t}_th_wolves_aim when inDebtTo({t}_th_garrick, party) until not able({t}_th_wolves) toward {t}_th_hollow "Kill the hollow's wolf for Garrick Thorne: twelve coin.".
   Objective {t}_th_pelts_aim when not able({t}_th_wolves) until not inDebtTo({t}_th_garrick, party) toward {t}_th_garrick "Take the pelt to Garrick Thorne.".
   Topic {t}_th_why with {t}_th_garrick "Ask Garrick Thorne why he will not go himself" when knows(actor, {t}_th_wolves_known) once {
     Says "'See this!' says Garrick Thorne, holding up the shaking fist. 'I'd drop the sword at the sight of a wolf. Every child in {town} would see their hero on his back!'".
@@ -171,8 +171,8 @@
     Greets "'I'm the wolf-killer now,' says Wat. 'Garrick says anybody can be, if they practise.'" when {t}_th_owned({t}_th_garrick).
   }  Initially Assert believes({t}_th_wat, {t}_th_hero). Initially Set conviction({t}_th_wat, {t}_th_hero) to 2.
 
-  Place {t}_th_hollow "the wolf hollow" is room within {t}_wood outdoors.
-  Passage {t}_th_hollow_way "the sheep-track into the hollow" is path between {t}_wood_edge and {t}_th_hollow taking 20 minutes hidden until {t}_th_wolves_known.
+  Place {t}_th_hollow "the wolf hollow" is room within {wilds} outdoors.
+  Passage {t}_th_hollow_way "the sheep-track into the hollow" is path between {edge} and {t}_th_hollow taking 20 minutes hidden until {t}_th_wolves_known.
   Observe {t}_th_hollow_scene at {t}_th_hollow as fixture when true "A dip of bracken under a rock, gnawed bones in it, and a smell like wet dog.".
   // One, since it springs (HeavyBlow, OR-11142): two of them beat a thief and a monk of the first level one time in
   // three, by the game's own tactics (25 December).
@@ -289,7 +289,7 @@
 --- house lodger
   Relation {t}_lg_asked(group).
   Entity {t}_lg_boots: fact "A pair of boots stands at the stair-foot in {innkeeper}'s house, grey with dust.".
-  Entity {t}_lg_told: fact "{innkeeper}'s lodger went down under the stones in {wild} in the spring and never came up. His trunk is still in his room.".
+  Entity {t}_lg_told: fact "{innkeeper}'s lodger went down under the stones in {wilddeep} in the spring and never came up. His trunk is still in his room.".
   Entity {t}_lg_book: fact "The lodger wrote that the stair under the stones goes down further than {town} believes. Cold air comes up it at night.".
   Observe {t}_lg_seen at {t}_taproom as fixture when true "A pair of boots stands at the stair-foot, grey with dust." teaches {t}_lg_boots.
   Topic {t}_lg_ask with {t}_innkeeper "Ask {{t}_innkeeper} whose boots stand at the stair" when knows(actor, {t}_lg_boots) once {
@@ -298,7 +298,7 @@
   }
   Place {t}_lg_room "the lodger's room under the eaves" is room within {t} indoors.
   Passage {t}_lg_stair "the steep stair behind the boots" is stair between {t}_taproom and {t}_lg_room hidden until {t}_lg_told.
-  Observe {t}_lg_room_scene at {t}_lg_room as fixture when true "A cot and a candle-end on a saucer. A map of {wild} is pinned over it.".
+  Observe {t}_lg_room_scene at {t}_lg_room as fixture when true "A cot and a candle-end on a saucer. A map of {wilddeep} is pinned over it.".
   // The map is there to be read, and says what his book does (OR-12072: it had been named, and nothing could be done
   // with it).
   Thing {t}_lg_map "the map over the cot" at {t}_lg_room { Tries looking. }
@@ -312,7 +312,7 @@
     Time 20 minutes.
     Resolve check(actor, brawn, dc_fair).
     On success { Retract state({t}_lg_trunk, strapped). Assert state({t}_lg_trunk, rifled). Increase quantity(actor, gold) by 9. Give lantern to actor. Assert knows(actor, {t}_lg_book). }
-    Result "The lock tears out. Under a cloak lie a lantern, a book and eighteen coins, nine of them the keeper's.".
+    Result "The lock tears out. Under a cloak lie a dry lantern, a book and eighteen coins, nine of them the keeper's.".
     Otherwise "The lid groans and holds.".
   }
 //
@@ -333,8 +333,8 @@
     Says "'After the bell at the fold!' says Elspie. 'Bring her back, and you'll have cheese.'".
     On discuss { Assert {t}_gt_asked(actor). Assert knows(actor, {t}_gt_way). }
   }
-  Place {t}_gt_fold "the old fold" is room within {t}_wood outdoors.
-  Passage {t}_gt_fold_way "the path out to the old fold" is path between {t}_wood_edge and {t}_gt_fold taking 20 minutes hidden until {t}_gt_way.
+  Place {t}_gt_fold "the old fold" is room within {wilds} outdoors.
+  Passage {t}_gt_fold_way "the path out to the old fold" is path between {edge} and {t}_gt_fold taking 20 minutes hidden until {t}_gt_way.
   Observe {t}_gt_fold_scene at {t}_gt_fold as fixture when true "A ring of tumbled wall stands on a rise, nettles inside it. A sheep-bell hangs from the gatepost, green with age.".
   Observe {t}_gt_bell at {t}_gt_fold as ambience by sound when true "The bell on the gatepost rings once. There is no wind.".
   Thing {t}_gt_goat "Elspie's goat" at {t}_gt_fold {

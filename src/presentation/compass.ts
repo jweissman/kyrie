@@ -9,6 +9,8 @@ import { Offers, type Offered } from './offer';
 import { Typography } from './typography';
 import { DoableJourneys } from './doable-journeys';
 import { HeldActs } from './held-acts';
+import { Engaged } from './engaged';
+import { Homeward } from './homeward';
 
 // Where the company can go next, and how it leaves, inside an enclosed place (a building, a site, under the ground, a
 // ship): the owner, 14 November (CN-02, CN-03). Inside a building the world map had opened, with a confusing Back and
@@ -24,7 +26,8 @@ export class Compass {
   static of(campaign: CampaignView, screen: Screen, glance: Pick<Glance, 'lenses' | 'offer' | 'acts' | 'continuance'>):
     Pick<Glance, 'enclosed' | 'compass' | 'offer'> {
     const here = screen.place.id;
-    if (!campaign.running || !Itineraries.enclosed(campaign, here)) { return {}; }
+    if (!campaign.running) { return {}; }
+    if (!Itineraries.enclosed(campaign, here)) { return this.home(campaign, screen, glance); }
     const out = this.out(campaign, screen), next = this.next(campaign, screen, glance);
     // Something left is what the glance leads with for a reason, not a lens's own acts filling it (why 'present').
     const left = [...glance.lenses.things.promoted, ...glance.lenses.people.promoted].some(a => a.why !== 'present');
@@ -36,6 +39,15 @@ export class Compass {
         HeldActs.risk(glance)?.choice);
     return { enclosed: true, compass: { ...out ? { out } : {}, ...next ? { next } : {},
       exhausted: !screen.dark && !next && !left }, ...offer ? { offer } : {} };
+  }
+  // And in the country about the town it goes home to, the way back there, in the same place. Out by the gate with no
+  // aim followed, the one way in had been worded as the aim's, and no row was the way home (OR-12251).
+  private static home(campaign: CampaignView, screen: Screen,
+    { offer, ...led }: Pick<Glance, 'offer' | 'acts' | 'continuance'>): Pick<Glance, 'offer'> {
+    const home = Engaged.holds(screen) || ContestedOpening.holds(campaign) ? undefined : Homeward.about(campaign);
+    const out = home && this.route(campaign, home.to);
+    const said = out && this.offered(offer, { ...out, said: `Back to ${home.town}` }, true, HeldActs.risk(led)?.choice);
+    return said ? { offer: said } : {};
   }
   // The offer with the way out the last of the four, where it is open and not among them already: in a site or under
   // the ground the way out is always in sight (as the compass's own rows had made room for it beside the four), what
@@ -51,12 +63,12 @@ export class Compass {
     // beside it (Out to the old drift's mouth, which the page drew as a second of the four: OR-462's one act, one row).
     if (offer.primary.some(o => this.is(o, command) || this.reaches(o, command))) { return offer; }
     if (!displace && offer.primary.length >= Offers.four) { return offer; }
-    const row: Offered = { ...offer.rest.find(o => this.is(o, command)) ?? { choice: command, command,
-      label: `Out to ${Typography.plain(out.name)}`, type: 'journey', aspects: [], marks: [],
+    const row: Offered = { ...offer.rest.find(o => this.is(o, command) || this.reaches(o, command)) ?? {
+      choice: command, command, label: out.said ?? `Out to ${Typography.plain(out.name)}`, type: 'journey', aspects: [], marks: [],
       ...out.minutes ? { minutes: out.minutes } : {} }, ...displace ? { leaves: true } : {} };
     const full = offer.primary.length >= Offers.four, last = full && offer.primary.findLast(o => o.choice !== keep);
     return { primary: [...offer.primary.filter(o => o !== last), row],
-      rest: [...last ? [last] : [], ...offer.rest.filter(o => !this.is(o, command))] };
+      rest: [...last ? [last] : [], ...offer.rest.filter(o => o.choice !== row.choice && !this.is(o, command))] };
   }
   private static is(o: Offered, command: string): boolean { return o.choice === command || o.command === command; }
   private static reaches(o: Offered, command: string): boolean {

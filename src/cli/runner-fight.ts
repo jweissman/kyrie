@@ -1,5 +1,7 @@
 import { RoundsTold } from '../ui/rounds-told';
 import type { Battle } from '../battle';
+import type { CampaignView } from '../campaign-view';
+import type { Screen } from '../presentation/screen-types';
 import type { Command } from '../model';
 import { Tactics } from '../tactics';
 import { Pressing } from '../pressing';
@@ -39,6 +41,11 @@ export class RunnerFight {
   // told with the turn it stopped at.
   private rest = false;
   private pressed = new Pressing();
+  private foregone: Foregone;
+  // campaign: whose fights they are (Foregone).
+  constructor(private readonly campaign?: () => CampaignView) { this.foregone = new Foregone(undefined, '', campaign); }
+  // The act set going, on the screen it was offered on, whose row says how its fight would go.
+  sets(screen: Screen, act: string): this { this.foregone = new Foregone(screen, act, this.campaign); return this; }
   private halted?: string;
   private opened = false;
   private ground = false;
@@ -54,10 +61,10 @@ export class RunnerFight {
     if (this.battle !== battle) { this.left = this.left.concat(RoundsTold.onset(battle)); }
     this.battle = battle;
     // One it would easily win is fought through, as the page's host fights it (Foregone).
-    this.rest ||= Foregone.met(battle);
+    this.rest = this.foregone.through(battle, this.rest);
     if (this.rest || battle.company?.halted) {
       this.halted = this.pressed.halt(battle) && FightStopped.why(this.pressed, battle);
-      if (!this.halted) { return Promise.resolve(Tactics.choose(battle.state, battle.legalCommands())); }
+      if (!this.halted) { return Promise.resolve(Pressing.turn(battle)); }
       this.rest = false;
     }
     return new Promise(resolve => { this.pending = { battle, resolve }; this.waking?.(); });

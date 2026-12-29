@@ -119,7 +119,11 @@ export class CanonRuntime {
   }
   // The conditions and the abilities as the fight reads them, lowered once (Content's and the rules' Ontology alike).
   static statusTable(): Record<string, Condition> { return this.lowConditions ??= this.conditions(); }
-  static arena(): ArenaAbility[] { return this.lowAbilities ??= this.abilities(); }
+  static arena(): ArenaAbility[] { return this.lowAbilities ??= this.built?.() ?? this.abilities(); }
+  // The abilities as this engine's build lowered them, given by the page's worker alone (WorkerAbilities): lowered
+  // there afresh by the first creature read, some 760 of them, and the rules read by the grammar for the verbs a few
+  // are written in, they had stood between Play and the first press answered (OR-13225).
+  static built?: () => ArenaAbility[];
   private static lowConditions?: Record<string, Condition>;
   private static lowAbilities?: ArenaAbility[];
   static conditions(): Record<string, Condition> {

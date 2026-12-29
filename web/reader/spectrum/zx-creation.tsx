@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import type { ReaderApp } from '../reader-app';
 import type { CreationStep } from '../../../src/creation/creation-flow';
+import type { PageHints } from '../../../src/creation/opening-pages';
 import { PressGuard } from '../press-guard';
 import { ZxScreen, type ZxMark, type ZxParts } from './zx-screen';
 import type { ZxRow } from './zx-rows';
@@ -41,6 +42,7 @@ export class ZxCreation {
     const place = step.place ? [`Step ${step.place.at} of ${step.place.of}`] : [];
     // The engine's page of the step (CreationPages): drawn as it is, never paged again by the frame (OR-2542, OR-2844).
     return { kind: 'page', id: `create:${step.id}:${n}`, head: place, title: ZxPages.plain(step.ask), rows, paged: true,
+      ...ZxCreation.behind(step.hints),
       rail: [...step.roll !== undefined ? [{ id: 'roll', label: step.again ?? 'Other names…', glyph: 'die',
         go: () => app.opening.roll() }] : [], ...ZxCreation.edges(app, step.edges)],
       lines: step.how ? [{ text: ZxPages.plain(step.how), kind: 'how' }] : [],
@@ -88,7 +90,12 @@ export class ZxCreation {
       ...review.map(r => ({ id: `review-${r.step}`, label: `${r.head}: ${ZxPages.plain(r.name)}`,
         go: () => app.opening.to(r.step) }))];
     return { kind: 'page', id: 'create:go', title: ZxPages.plain(name), rows, lit: 0, ...ZxCreation.face(app),
+      ...ZxCreation.behind(app.state.creation?.hints),
       rail: ZxCreation.edges(app, app.state.creation?.edges), lines: [{ text: ZxPages.plain((app.state.creation?.life ?? []).join(' ')) }],
       ...app.state.creation?.back ? { back: () => app.opening.move('back') } : {} };
+  }
+  // What the engine hints stands behind a page of the making (PageHints): the sky.
+  static behind(hints?: PageHints): Pick<ZxParts, 'backdrop'> {
+    return hints?.backdrop ? { backdrop: hints.backdrop } : {};
   }
 }

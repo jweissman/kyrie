@@ -17,6 +17,10 @@ Module discovery_rules "Reliable discovery and trusted reports" {
   Relation testimony(group, source).
   // A teller can share a rumour without the company already knowing what to ask about.
   Relation hearsay(source).
+  // Who keeps the news of the country to themselves for now (word.kyrt), with something else to say to the company
+  // first. A village's keeper is not asked for it either, till then (keepsVillage: OR-13406). And who brings up nothing
+  // of the country round for now (bonds.kyr's bringsUp).
+  Relation holdsNews(group). Relation keepsVillage(group). Relation holdsTongue(group).
   Relation witnessed(group, fact).
   // Known by reading it (a tally, a tablet): the writing's own account, as good as whoever wrote it.
   // And what it is written in (a notice on a post, a letter), which says so for whoever has read it: "read in the notice".
@@ -40,6 +44,10 @@ Module discovery_rules "Reliable discovery and trusted reports" {
   // A lead and who to ask of it (a notice on a post, a cold chimney): known, it is a lead in the Notes and not an aim;
   // asked, the one asked gives the aim, and the lead's knowing is let go (HP-01, US-07: see Undertakings.leads).
   Relation askedOf(fact, group).
+  // What the company asked after and has since set out to see about, chosen from what it asked (Undertakings; DR-541):
+  // the aim toward where the fact leads is held from then, and never for having only been told (`Objective … when
+  // seeks(party, fact) until been(party, place)`). Written by the engine, as the player chooses it.
+  Relation seeks(group, fact).
   // A clue and the thread it is one of (a scene script's `(+1 Clue [The Wayworn Cult])`, OR-5630): the thread is a fact
   // too, and its clues are what is known on it.
   Relation clueOn(fact, fact).
@@ -104,7 +112,7 @@ Module discovery_rules "Reliable discovery and trusted reports" {
     Description "They tell you what they know of it.".
     Requires able(actor) and able(informant) and distinct(actor, informant)
       and at(actor, site) and at(informant, site) and not unseen(informant, actor) and testimony(informant, topic)
-      and reveals(topic, statement) and noticeable(topic)
+      and reveals(topic, statement) and noticeable(topic) and not (hearsay(topic) and keepsVillage(informant) and holdsNews(informant))
       and knows(informant, statement) and established(statement) and not stale(statement)
       and not knows(actor, statement).
     On success {
@@ -137,9 +145,9 @@ Module discovery_rules "Reliable discovery and trusted reports" {
     // one says itself what is in the way, on being searched.
     // The place last, where what its name says of where it lies can trail it ("the Black Rhyne, behind the pens"): put
     // before "with care", it read as a name pasted into the sentence (cold play 4, CL-47's 7).
-    Result "With care, a little at a time, you search {site}. You find nothing but what you can already see." when
+    Result "You search {site}. You find nothing but what you can already see." when
       not answers(site, rummaging) and not searchedAnywhere().
-    Result "With care, a little at a time, you search {site}.".
+    Result "You search {site}.".
   }
   Action destroy_source(actor: group, witness: source, site: place) "Destroy {witness}" {
     Result "You destroy {witness}.".

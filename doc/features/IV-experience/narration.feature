@@ -439,6 +439,110 @@ Feature: Narration
     Status: open (7 Dec)
     When: M22-beta, Game
 
+  @OR-13492 @P2 @requirement
+  Scenario: A play is retold by somebody who was not there, and the tale is read for its beats
+    Wanted: A life played by itself, by the gold or looking about, is told in some 300 words by a teller who has its record
+      alone and invents nothing, and a second reader says which of eight beats stand in the tale; from a life begun to
+      its reading in under ten minutes, so that a change to a story can be read the same hour | the owner, 29 December
+      (asks/2026-12-29-the-tale-told-after.md, DR-545)
+    How: scripts/teleplay.ts plays and writes the life; the teller's brief and the reader's stand beside the blind plays'
+      (cold/briefs/teller.md, tale-reader.md), and how it is run and kept is cold/tales/README.md
+    Status: open (29 Dec): the briefs are written; no life has yet been told and read by two who do not know the game
+    When: M22-beta, Game
+
+  @OR-13493 @P2 @requirement
+  Scenario: The tales told of the village's first evening have the beats of a tale
+    Wanted: The tales of four lives read for the eight beats, what each lacks counted, and the beat most often lacking given
+      by an event of the world, its proof the next four tales; and no two of the four the same tale | the owner,
+      29 December (asks/2026-12-29-the-tale-told-after.md, DR-545)
+    How: the first tale has two beats of the eight (cold/tales/2026-12-29-cleric.md). The waterworks first: its springs,
+      its sluice and the Wardens' warning are simulated already, and nobody above ground is told to care. The valley's
+      water seen to be wrong in the first minutes, asked for by somebody once the crypt is quiet, named by the aim, its
+      price said at the last gate, and known at the well; then the other kinds of deep place, each by lines of its own
+      file. The waterworks is done (OR-13507), and the barrow (OR-13509). A wrong for each of the others, seen on
+      the green as plainly as a dry well: the Delvers' mine, a crack goes across the green and is wider each morning, over a gallery that something is still
+      digging; the Stone-Singers' halls, the church bell is rung and makes no sound, and no dog barks; the mint, every
+      coin in the village has gone smooth on both sides, and the trader weighs them. Each errand is to go
+      by the greatest sight of its place, as the key's goes by the ledge over the hall
+    Status: open (29 Dec): the waterworks' tales are told again (cold/tales/2026-12-29-dry-well.md), and the
+      barrow's (cold/tales/2026-12-29-headstones-s0.md): four beats of eight, and six once two speeches were reworded
+    When: M22-beta, Game
+
+  @OR-13507 @P2 @requirement
+  Scenario: The cisterns under a village have dried its well, and what is done below is known at home
+    Wanted: The first tale's five steps for the waterworks: the wrong seen above ground, asked for by one person once the
+      crypt is quiet, named by the aim, its price said before it is paid, and home changed by it | the owner, 29 December
+      (asks/2026-12-29-the-tale-told-after.md, DR-545)
+    Spec: test/village-wronged.test.ts
+    In: the wrong under the village
+    Test: is seen on the green, and somebody there says since when
+    Test: is asked for once, by whoever keeps the church, when the crypt is quiet, and no sooner
+    Test: is the aim of whoever is asked: the thing, the works, and the well
+    Test: is met from below by whoever goes straight on through the vault, and leads to the same thing
+    Test: is turned back by the key and nothing else, which also opens the way up
+    Test: is warned of at the last gate in plain letters, before the plate can be pulled, and once
+    Test: comes home to the well as the two gates were left
+    Test: says at the sluice what turning it down the race again would cost
+    Status: closed (29 Dec, deep-wrong-1229): under a village the master sluice stands locked open, by a party that went
+      down at harvest and did not come up. The well is what the sluice and the last gate make it: dry, full, full of
+      something that looks up, or good water. The words are the `wrong` of the waterworks' own file, and the events
+      data/generation/deep/mechanisms.kyrt's (DeepWrong), which another deep place's file can fill
+    When: M22-beta, Game
+
+  @OR-13508 @P2 @requirement
+  Scenario: Somebody in the first hour greets a life by its calling
+    Wanted: A life's calling is said to its face by somebody in the first village, unasked, before its first descent, so
+      that a record of the life says who it is of | three tellers of three (cold/tales/2026-12-29-dry-well.md), each given
+      a cleric's record, called him "a traveller": the record never says that he is a cleric
+    How: whoever keeps the village's house looks a stranger over by their calling (town/woods.kyrt, firstLook), and only
+      once addressed; whoever keeps the church of a cleric's own god says nothing of it. What a life is like otherwise is
+      the pages' and creation's (OR-13513)
+    Spec: test/calling-hailed.test.ts
+    In: a life greeted by its calling
+    Test: is called over by whoever keeps the church as what it is, each calling in words of its own
+    Test: is called over once, of two who set out together
+    Test: is called over without it, of a calling nobody here has a word for
+    Status: closed (29 Dec, greeted-1229): the priest's first call, which every life hears on the green, begins with what
+      they are ("A cleric! You will know the words."). A cleric's life at Streamvillage,
+      played and told blind again, begins "A cleric came over the hills". A house's heir is called over without a word
+      for it, and who a life is besides its calling is still OR-13513's
+    When: M22-beta, Game
+
+  @OR-13509 @P2 @requirement
+  Scenario: The barrow under a village has turned its headstones, and what the deep did to a traveller is seen at home
+    Wanted: The five steps for the barrow by the door the waterworks has (OR-13507); two things met on the way down that
+      matter at the last gate; and somebody at home who sees what the deep did to one of the company, once, by how it is
+      with them | the owner, 29 December (asks/2026-12-29-the-tale-told-after.md, DR-545)
+    Spec: test/barrow-wronged.test.ts
+    In: the wrong under the village, by the barrow
+    Test: is seen on the green, and is in the world by an empty hand
+    Test: comes home to the headstones right, and is told so once
+    Test: comes home to the headstones ill, and is told so once
+    Test: comes home to the headstones healed, and is told so once
+    Test: comes home without the horn to headstones still turned, and is told so once
+    Test: is mended by the horn, which stays in the hand it is laid in
+    Test: says beforehand what taking the horn out again would cost, and it costs that
+    Test: has the one left behind say what was done, and what to carry to the last gate
+    Test: keeps the king's men behind the last gate for whoever brings the jar to it, and for nobody else
+    Test: lets the horn break the last gate, for a company with nothing else to
+    Test: has somebody at home see what the deep did to one of the company, once, and tells nobody of it below
+    Test: leaves the hair of whoever has the jar beside them as it was, and that is seen at home too
+    Test: has them see one sorely hurt, or one who did not come back, before the hair of whoever is whole
+    Status: closed (29 Dec, barrow-wrong-1229): the king's horn is gone from the stone hand that held it, and the dead of
+      the village lie awake until it is back. What a wrong's fields had lacked for it, the rest will want: works of its own
+      where the deep place has none (works.made), signs named for no one village's trouble, a thing that is laid down and
+      leaves the company, what the one left behind tells (told), what brought to the seal keeps those behind it in (held),
+      and what the thing does to whoever has it (changed)
+    When: M22-beta, Game
+
+  @OR-13494 @P3 @requirement
+  Scenario: Tethys told afterwards is a raygun radio play of the forties
+    Wanted: Each setting has a model of its own for its last artifacts; Tethys's teleplay is heard as a gothic of rayguns
+      from the wireless of the 1940s, and its tale is another than Westernesse's | the owner, 29 December
+      (asks/2026-12-29-the-tale-told-after.md, DR-545)
+    Status: open (29 Dec): after Westernesse's own
+    When: M22-gamma, World
+
   @OR-8137
   Scenario: Kyrie TV, slice 1: an autoplay life watched as an illustrated serial
     Spec: test/small/tv-heard.test.ts
@@ -549,6 +653,19 @@ Feature: Narration
       text)
     When: M22-beta, Game
 
+  @OR-12269 @P2 @defect
+  Scenario: What calls for the player is told before what the Book noted by the way
+    Wanted: At 1280 by 800 the first job's call stopped at "calls you over from the", above PGDN, while three lines of
+      "In the Book: Grovewatch grew up where the land was good" stood whole under it | returner-v3-3, P25 and photograph
+      005, 29 December
+    Spec: test/small/toasts.test.ts
+    In: every client
+    Test: tells what the Book noted by the way after all else, where a client has one column for both
+    Status: closed (29 Dec, doubles-1229): in the Spectrum the Book's note is the telling's last line, in the dim ink, and
+      over the rows stands only what the act came to (Toasts.parted); on the painted page it is in the painting's corner,
+      over nothing, as it was
+    When: M22-beta, Game
+
   @OR-10066 @P1 @requirement
   Scenario: What an act's telling says is held to what the act did, at every turn of the cheap walkers
     Spec: test/small/told-contract.test.ts
@@ -652,6 +769,17 @@ Feature: Narration
       cover it; a level earned is said in the flow; the coin the purses moved (creatureGold) is the coin its count
       was told to move. The spec's second case breaks each and the contract names it. The census's three gold lives,
       eighty moves each, read no breach under it
+    When: M22-beta, Instruments
+
+  @OR-13195 @P3 @defect
+  Scenario: Why a forecast changed names one who has left by their name
+    Wanted: "Now that region__s1_ud_waiting_person is gone and you are armed otherwise, …" was said to s4's thief at her
+      forty-fourth press, of Carric Amakiir, who had left her | s4's led life, 28 December
+    Spec: test/small/forecast-cause.test.ts
+    In: why a forecast changed
+    Test: names one who has left the company since
+    Status: closed (28 Dec, crypt-2): the names of whoever stood in the last reckoning are kept with it, and arms are
+      said to be other only where the company is the same
     When: M22-beta, Instruments
 
   @OR-10211 @P1 @requirement
@@ -822,7 +950,14 @@ Feature: Narration
     Wanted: A fight easily won is one act (Foregone), played through by rounds, where its forecast is of the fight that
       Engage begins (OR-13041). By rounds the 20 bands told as no match are still won 99 times in a hundred, 91 at the
       least; played through engaged, the word and the fight are one | forecast-1229, 28 December
-    Status: open (28 Dec)
+    Spec: test/small/foregone-fight.test.ts
+    In: a foregone fight
+    Test: is fought by a company of two blow for blow as its reckoning fights it
+    Status: closed (28 Dec, aimsled-1231): the page, the terminal, the runner and the walks that follow the page engage
+      it at its first turn (Pressing.turn), and it stays one act till it is handed back. Each fight a command brings is
+      reckoned for itself (Foregone.through): one that fell on the company after a foregone one had been fought out with
+      it unasked. Whoever plays fights their own turns in it as the reckoning does, not by the word "strike" to the
+      company, by which no heavy blow was turned: two warriors of pufopude fell so to eels that were no match for them
     When: M22-beta, Game
 
   @OR-10212 @P1 @requirement
@@ -1190,4 +1325,96 @@ Feature: Narration
     In: a band that warns the company
     Test: is not told twice where a journey is really stopped by it
     Status: closed (28 Dec, goldstops-1229): "You stopped short of the doorway, warned off.", and then the warning
+    When: M22-beta, Game
+
+  @OR-13302 @P1 @requirement
+  Scenario: A toast says what came to the company as a sentence with a verb
+    Wanted: "The toast line should never say '+1 gold' -- always 'You [find/earn/gain/etc] 10 gold'". The verb is read
+      from the act (found, earned, sold for, given, paid, spent, lost, eaten), and what is left is said after it where it
+      is said now. Acceptance: no toast of any act of the golden walk or the led lives begins with a sign, and each has a
+      verb that is true of its act | the owner, 28 December (asks/2026-12-28-the-push-in-a-minute.md, DR-521)
+    Spec: test/small/toasts.test.ts
+    In: what an act came to
+    Test: says how coin came: found, earned, given or gained, and never by a sign
+    Status: closed (28 Dec, toast-1228): every toast that says what came to the company is a sentence with a verb:
+      "You find 10 coin (21 now)", "You are given", "You earn" and "You gain" by the act, sold for and paid for,
+      "You eat a ration (2 left)", "You each gain 22 experience", "Ama joins the company"; what is left is said after
+      it, where it was. No toast of any act begins with a sign, the golden walk's and the led lives' being the same
+      one wording, and the log's count reads as a sentence too
+    When: M22-beta, Game
+
+  @OR-13336 @P2 @defect
+  Scenario: What is named as several already is counted without another ending
+    Wanted: Four bandages in a pack are "four bandages", where the row had read "Four bandageses" (seen in a village's crypt, 28 December).
+    Spec: test/pack-stacked.test.ts
+    In: the pack
+    Test: says how many in words
+    Status: closed (28 December, village-4): the count keeps a name of several as it is: four bandages, two pairs of boots.
+    When: Four bandages are carried in one pack.
+
+  @OR-13337 @P2 @defect
+  Scenario: A talk that waits on an answer keeps to four rows
+    Wanted: A question asked with more still to be said, and other things to ask besides, is four rows at most: a healer who wanted the name of a plant had made five.
+    Spec: test/small/talk-answers-turned.test.ts
+    In: a question with more answers than a page has rows
+    Test: leads the page, and the rest of what was said before it, with a row left for what else can be asked
+    Status: closed (28 December, village-4): the page holds asking them to go on, the answers and the leave, and what else can be asked comes once the answer is given.
+    When: A speaker asks a question before they have said all they had to.
+
+  @OR-13465 @P3 @defect
+  Scenario: A roll says whose it was, and whoever asked for the hour has a word at the end of it
+    Wanted: "Go over the wall with Giles Hale: missed, perception 7 against 12" named no roller, and Giles, whose hour it was,
+      said nothing | careful-reader-v3-16, P81, 29 December
+    Spec: test/small/toasts.test.ts
+    In: what an act came to
+    Test: says whose a check was where the one who plays is not alone (OR-13465)
+    Status: closed (29 Dec, first-fight-1229): "missed, your perception 7 against 12" in a company (Toasts.maker), and the
+      hares in the wall, missed, end on a line of theirs
+    When: M22-beta, Game
+
+  @OR-13466 @P3 @defect
+  Scenario: A load eased by a sale is said of the sale
+    Wanted: "You go easier for what you have set down" had come on buying a lantern, and the sale that lightened her said
+      nothing | careful-reader-v3-16, P93, P100, 29 December
+    Spec: test/small/full-pack.test.ts
+    In: a pack that will hold no more
+    Test: is a reason to turn back, said with who buys, the errand kept and led to again once it is sold
+    Status: closed (29 Dec, first-fight-1229): what changes hands in a sale of all that was found is answered by the world's
+      rules in the same command (WatchLoop.hand)
+    When: M22-beta, Game
+
+  @OR-13439 @P2 @defect
+  Scenario: What a row's page says under it is a whole phrase, and a village's page shows and tells what the place is
+    Wanted: "To Grovewatch green · Of Arawn after the work in Grovewatch that others will not do"; a road that "runs under
+      the tree roots" painted under an open sky; "This one has a roof" of a church whose thatch lets the rain in; and a
+      farmer's son with the face of a white-bearded soldier | the returner's cold play, 29 December (v3-3, P22, P51, P79)
+    Spec: test/small/row-depths.test.ts
+    In: a row's intent
+    Test: says under its intent what its title says beyond it, never its words again
+    Status: closed (29 Dec, first-rooms-1229): a row's words are cut before "after" as before any word of place, and what
+      is left over that says which thing is meant is told with the thing. The other three are held by the scenario after
+      this one and two of paintings.feature: the keeper says the church has walls, the toll road is seen from within, as a
+      way under roots, and whoever may come along and is called a son, a daughter, a student or an apprentice is drawn as
+      somebody young. The healer's house and the church's inside, which the same play saw as a town's passage and a
+      hillside, are OR-13432's; "In 9 minutes the owl …", OR-13464's
+    When: M22-beta, Game
+
+  Scenario: A shrine's keeper says nothing of its roof to a stranger, which the shrine's own page tells
+    Spec: test/small/greeted-by-sight.test.ts
+    In: what a shrine's keeper says to a stranger
+    Test: says nothing of its roof
+
+  @OR-13487 @P1 @defect
+  Scenario: The crypt under a village's church is told in the dark by what is felt in each of its rooms
+    Wanted: The repetition census tells a line again 24 times in a hundred turns, where 23 are kept: "It is pitch dark.
+      Without a light you can see nothing." is ten of them in one life, for the crypt, its bone-house and its vault
+      alike, where a barrow's rooms each have a word for their dark. And that word was told in no terminal as the room
+      was come into: the glance, which it draws, led with nothing there | the repetition census, On demand 52529793912
+    Spec: test/village-crypt.test.ts
+    In: the crypt under the village's church
+    Test: is told as dark once, with no light, and after that each of its rooms by what is felt there
+    Status: closed (29 Dec, crypt-felt-1): a felt line for each room (village.kyrt), led with in the dark
+      (GlanceLines.sight), and the bone-house put straight has a second sentence that stands alone. Lines
+      told again in the census's 452 turns: 109, then 105 (23 in a hundred), the dark rooms now told among them;
+      test/repetition-census holds the count
     When: M22-beta, Game

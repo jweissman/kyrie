@@ -3,7 +3,7 @@ import type { CombatEvent } from '../model';
 import { FieldUse } from './field-use';
 import { Overcome } from './overcome';
 import { Spoils } from './spoils';
-import { World, ModuleWriter, type Change, Milestones, ObservationText, type Predicate } from 'kyr-lang';
+import { LineIndex, World, ModuleWriter, type Change, Milestones, ObservationText, type Predicate } from 'kyr-lang';
 import type { CampaignDefinition, InstalledModule } from './definition';
 import type { ModuleStatus } from './campaign-types';
 
@@ -97,7 +97,7 @@ export class Progression {
   }
   // Whether the milestone's condition names the company itself, not under a negation.
   private static names(world: World, id: string, player: string): boolean {
-    const rule = world.module.rules?.find(r => r.id === `${id}_achieved`);
+    const rule = LineIndex.of(world.module.rules).get(`${id}_achieved`);
     return !!rule && this.named(rule.when, player);
   }
   private static named(p: Predicate, player: string): boolean {

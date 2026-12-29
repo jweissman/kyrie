@@ -25,6 +25,10 @@ describe('the first quarter hour, by the gold', () => {
     expect(q.fights).toBeGreaterThanOrEqual(2);
     const commands = q.steps.map(x => x.command);
     expect(commands.indexOf('recruit(region__s1_u_hand)')).toBeGreaterThan(places.indexOf('the sealed vault'));
-    expect(commands.filter(x => /^attack\(region__s1_u_(raiser|dead|keeper)/.test(x))).toEqual([]);
+    // Back down by one walk (29 December, OR-13449), the four of them come to him within these steps, where the walk
+    // had ended on the way: a hard fight, says the page, that they would likely win.
+    expect(commands.filter(x => /^attack\(region__s1_u_(raiser|dead)/.test(x))).toEqual([]);
+    expect(commands.indexOf('attack(region__s1_u_keeper)'))
+      .toBeGreaterThan(commands.indexOf('recruit(region__s1_u_hand)'));
   }, 300000);
 });

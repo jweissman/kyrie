@@ -12,6 +12,8 @@
 //     are idolatry or only manners. A companion whose belief is tested and not refuted.
 //   Hesper Lowe, a boat-wright's apprentice at the landing: wants to cast a bell. Needs a pattern worth casting.
 // Nothing here is an aim. Everyone is met by walking into the first town's heart or its inn.
+:: knave "The knave goes down from your sleeve without a sound. She watches it go and says nothing, and the trick is yours."
+:: penny "Lay your cards down, and let her have the penny"
 --- base
   Relation {t}_death_accident(group). Relation {t}_death_oak(group). Relation {t}_death_told(group).
   Relation {t}_iv_asked(group). Relation {t}_iv_stays(group). Relation {t}_an_insists(group).
@@ -84,7 +86,7 @@
     State down "The fiddle is lighter than it looks. One string has gone, and the three left are slack as wet washing. There is a little cake of rosin in its belly, rattling.".
     State tuned "You turn the pegs a hair at a time. Each one creaks and slips, then holds. Now the three strings sound against each other, and nearly agree.".
     State halting "You saw out a tune. It comes out as a goose would sing it. The cat gets up and leaves the room. An old drover at the fire laughs into his cup, not unkindly.".
-    State played "Slower, this time. The tune comes in pieces, and then whole, four bars and round again. An old drover at the fire knows it and begins to hum. The second time round you play the wrong note in the same place, and it starts to sound like yours.".
+    State played "Slower, this time. The tune comes in pieces, and then whole. An old drover at the fire knows it and begins to hum. The second time round you play the wrong note in the same place, and it starts to sound like yours.".
     Change unhang "Take the fiddle down from over the settle" from hung to down.
     Change tune "Tune the fiddle" from down to tuned.
     Change attempt "Try a tune on the fiddle" from tuned to halting.
@@ -111,7 +113,7 @@
     Time 3.
     Resolve check(actor, stealth, dc_fair).
     On success { Assert {t}_fox_seen(actor). }
-    Result "You sit so long your legs go to sleep. Then a vixen comes out of the bank, looks straight at you, and decides you are a stone. Three cubs tumble out behind her and fight over a feather. When the light goes they go in one by one, the last one looking back.".
+    Result "You sit so long your legs go to sleep. Then a vixen comes out of the bank, looks at you, and decides you are a stone. Three cubs tumble out behind her and fight over a feather. When the light goes they go in, the last one looking back.".
     Otherwise "A blackbird finds you first. It says so, loudly and over and over. Nothing comes out of the bank. Another time, perhaps.".
   }
   Observe {t}_fox_after at {t}_stones_top when {t}_fox_seen(party) "The cubs' run through the bracken is beaten flat. A grey feather lies on the path where they fought over it.".
@@ -263,7 +265,7 @@
 --- anselm plain 1 unless station
 >> comes cleric
   Topic {t}_anselm_join with {t}_anselm "Ask {{t}_anselm} to come and see where the coins come from" when been(party, {t}_stones_under) once {
-    Says "'Under the hill,' says {{t}_anselm}, very quietly. 'I should like to see what the dead keep. I will come, if you will have a clerk who prays badly when he is frightened.'".
+    Says "'Under the hill,' says {{t}_anselm}, quietly. 'I should like to see what the dead keep. I will come, if you will have a clerk who prays badly when he is frightened.'".
     On discuss { Assert willing({t}_anselm, actor). Set hire({t}_anselm) to 0. }
   }
 --- death laidout 1
@@ -276,7 +278,7 @@
   }
   Observe {t}_dead_learned at {t}_shrine of {t}_dead as reading when state({t}_dead, seen) "Joss Hatherly was hit, or fell, before he went in the water. He had walked a long way on wet ground." teaches {t}_death_bruise.
   // What the body and the tablet say is something to find out, as an aim: they had made none (cold play 6, CL-56).
-  Objective {t}_death_aim when knows(party, {t}_death_bruise) and not knows(party, {t}_death_oak_fact) and not {t}_death_told(party) toward {t}_innkeeper "Find out where Joss Hatherly was the night he drowned. He had walked a long way on wet ground.".
+  Objective {t}_death_aim when knows(party, {t}_death_bruise) and not {t}_death_told(party) until knows(party, {t}_death_oak_fact) toward {t}_innkeeper "Find out where Joss Hatherly was the night he drowned. He had walked a long way on wet ground.".
   Objective {t}_death_oak_aim when knows(party, {t}_death_oak_fact) and not {t}_death_told(party) toward {t}_reeve "Tell the reeve what Joss Hatherly's tablet says of the oak cut behind the Hall's chain.".
   Entity {t}_death_bruise: fact "Joss Hatherly, a wood-warden's scaler, was found drowned at the landing with a bruise over one ear and silt in his boots: he had walked from further up the river than the landing.".
   // The tablet is the innkeeper's to hand over, to one who has heard of the dead man or seen him: the oak's aim is
@@ -411,7 +413,7 @@
     Resolve check(actor, insight, {t}_hands).
     On success { Assert {t}_cards_watched(actor). Increase tricksMine({t}_cards) by 1. }
     On failure { Increase tricksHers({t}_cards) by 1. }
-    Result "You watch her hands, not the cards, and see the queen come from the bottom of the pack. You put one finger on it. Morwen Ashlock lets go of it and pushes the trick to you. 'Fair,' she says, and plays the rest of the hand straight.".
+    Result "You watch her hands, not the cards, see the queen come from the bottom of the pack, and put a finger on it. Morwen Ashlock pushes the trick to you. 'Fair,' she says, and plays the rest of the hand straight.".
     Otherwise "You watch her hands so hard you lose track of your own cards. She takes the trick, and you never saw from where.".
   }
   Action {t}_cards_thumb(actor: group, site: place) "Watch her thumb on the pack this trick" {
@@ -429,7 +431,7 @@
     Resolve check(actor, deception, dc_hard).
     On success { Assert {t}_cards_slipped(actor). Increase tricksMine({t}_cards) by 1. }
     On failure { Assert {t}_cards_caught(actor). Retract engaged_in(actor, {t}_cards). Retract engaged_in(actor, {t}_morwen). Retract {t}_for_fool(actor). Assert state({t}_cards, taken). }
-    Result "The knave goes down from your sleeve without a sound. She watches it go and says nothing, and the trick is yours.".
+    Result {!knave}.
     Otherwise "Morwen Ashlock puts one finger on the back of your hand, quite gently, and turns over the card under it. 'No,' she says. 'At my table, I cheat.' She sweeps your cards away with the penny under them.".
   }
   // Led by the Horned Bride, a cheat seen is not called: she looks at what you wear and lets it go, and the trick is
@@ -440,17 +442,17 @@
     Resolve check(actor, deception, dc_hard).
     On success { Assert {t}_cards_slipped(actor). Increase tricksMine({t}_cards) by 1. }
     On failure { Increase tricksHers({t}_cards) by 1. }
-    Result "The knave goes down from your sleeve without a sound. She watches it go and says nothing, and the trick is yours.".
+    Result {!knave}.
     Otherwise "Morwen Ashlock's finger comes down on the back of your hand, and stops. She is looking at the Bride at your throat. She takes the trick instead, and says nothing.".
   }
-  Action {t}_cards_lay(actor: group, site: place) "Lay your cards down, and let her have the penny" {
+  Action {t}_cards_lay(actor: group, site: place) {!penny} {
     Requires able(actor) and at(actor, site) and engaged_in(actor, {t}_cards) and not leads(actor, the_fool).
     Time 1.
     On success { Assert {t}_cards_laid(actor). Retract engaged_in(actor, {t}_cards). Retract engaged_in(actor, {t}_morwen). Retract {t}_for_fool(actor). Assert state({t}_cards, taken). }
     Result "You lay your cards face down. Morwen Ashlock turns them over, looks, and nods. 'Knowing when is most of it,' she says, and puts your penny with hers.".
   }
   // Led by the Fool, a hand laid down costs nothing: she gives the penny back (found by laying one down with it).
-  Action {t}_cards_lay_fool(actor: group, site: place) "Lay your cards down, and let her have the penny" {
+  Action {t}_cards_lay_fool(actor: group, site: place) {!penny} {
     Requires able(actor) and at(actor, site) and engaged_in(actor, {t}_cards) and leads(actor, the_fool).
     Time 1.
     On success { Assert {t}_cards_laid(actor). Retract engaged_in(actor, {t}_cards). Retract engaged_in(actor, {t}_morwen). Retract {t}_for_fool(actor). Assert state({t}_cards, taken). Increase quantity(actor, gold) by 1. }

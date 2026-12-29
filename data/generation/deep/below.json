@@ -860,6 +860,15 @@
           "temperament": "territorial"
         },
         {
+          "species": "chimera/five_headed_hydra",
+          "kind": "beast",
+          "count": 1,
+          "level": 9,
+          "label": "the five-headed hydra",
+          "role": "five heads rise from one scaly back, the gashes in its hide closing as it swims",
+          "temperament": "territorial"
+        },
+        {
           "species": "behemoth",
           "kind": "giant",
           "count": 1,

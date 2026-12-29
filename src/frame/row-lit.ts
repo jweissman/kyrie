@@ -16,6 +16,11 @@ export class RowLit {
     const open = asked.rows.filter(r => !r.spent && !r.disabled), gold = open.filter(r => this.bears(asked, r, 'undertaking'));
     return gold.find(r => !this.turns(r)) ?? gold[0] ?? open.find(r => this.safe(asked, r)) ?? open[0] ?? asked.rows[0];
   }
+  // The same, but none that is a danger, spent or shut: what a page is left by for no reason of its own (TalkOnward).
+  static safest(asked: PlaceAsked): Choice | undefined {
+    const lit = this.of(asked);
+    return lit && !lit.spent && !lit.disabled && this.safe(asked, lit) ? lit : undefined;
+  }
   // A page turned, which does nothing: More…, a kind's rows, Back to the four.
   private static turns(r: Choice): boolean { return /^focus:(?:page:|place$)/.test(r.command ?? ''); }
   // Not to be taken back, a risk said on its row, or a mark of danger on it.

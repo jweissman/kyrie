@@ -1,5 +1,5 @@
 import { ContestedOpening } from '../process';
-import { Delta } from 'kyr-lang';
+import { EntityIndex, Delta } from 'kyr-lang';
 import { Undertakings } from './undertakings';
 import { NarratorWords } from './narrator-words';
 import { FightSeen } from './fight-seen';
@@ -18,11 +18,10 @@ import { ScreenEconomy } from './screen-economy';
 import type { Typed } from './line-moments'; import { ToldConsequences } from './told-consequences'; import { AimMet } from './aim-met';
 import { Spoken } from './spoken'; import { Hand } from './hand'; import { Acting } from '../narrative/acting'; import { PlayerView } from './player-view'; import { CampaignReading } from './campaign-reading'; import { SpeechOwed } from './speech-owed'; import type { Owed } from './speech-turns';
 import { Prologue, type Opening, type Told as Opened } from './prologue';
-import { Strangers } from './strangers'; import { Succession } from './succession'; import { Readings } from './readings'; import { WentBy } from './went-by'; import { RowsNamed } from './rows-named';
-import { Compass } from './compass'; import { Noted, type Note } from './noted';
-import { Likenesses } from './likenesses'; import { LensSubjects } from './lens-subjects';
-import { ToldOnce } from './told-once'; import { FightFates } from './fight-fates'; import { Toasts, type Toast } from './toasts'; import { CompanyRecall } from './company-recall';
-import { Glance } from './glance'; import { LedPages } from './led-pages'; import { PlayerRevision } from './player-revision'; import { Grounds } from './grounds'; import { CompanySenses } from './company-senses'; import { Instruments } from './instruments'; import { Introduced } from './introduced'; import { LitPlace } from './lit-place';
+import { Strangers } from './strangers'; import { Readings } from './readings'; import { WentBy } from './went-by';
+import { Noted, type Note } from './noted';
+import { FightFates } from './fight-fates'; import type { Toast } from './toasts'; import { CompanyRecall } from './company-recall';
+import { Glance } from './glance'; import { LedPages } from './led-pages'; import { PlayerRevision } from './player-revision'; import { Grounds } from './grounds'; import { CompanySenses } from './company-senses'; import { LitPlace } from './lit-place';
 import { SceneBudget } from './scene-budget'; import { Voice } from '../narrative/voice';
 import { GlanceLines } from './glance-lines';
 import { AskedAbout } from './asked-about'; import { HeardAlike } from './heard-alike';
@@ -54,7 +53,8 @@ export interface ExchangeLine extends Typed {
   // Of a word said as its talk opened: told before the company's word (their greeting; Spoken.greeted). And a question
   // the one spoken with puts, its answers offered under it (RuleWords.askers). And the words of what stops the company
   // where it stands, to be answered first (a warning's: RuleWords.taught).
-  before?: true; asks?: true; halts?: true;
+  // passed: said on a leg of the journey before the one it ended with (Spoken.passed).
+  before?: true; asks?: true; halts?: true; passed?: true;
 }
 // notes: in the narration's words, for the terminal; noted: the same by kind, for the page (AR-05).
 // aims: the aims it took up, by id with their words (the notes say them too, in the narration's words).
@@ -114,11 +114,15 @@ export class Narrator {
   // page's host heads a copy). An opening is told once, as it is asked.
   static leaf(...a: Parameters<typeof Narrator.leafed>): Leaf {
     const [campaign, screen, told, opening] = a;
-    return opening ? this.told(...a) : PlayerRevision.of(campaign).keyed('leaf', [Grounds.of(campaign), screen, told],
-      () => this.told(...a));
+    return opening ? this.told(...a) : PlayerRevision.of(campaign).keyed('leaf',
+      [Grounds.of(campaign), screen, told, campaign.fighting], () => this.told(...a));
   }
   // The page the player is shown, by the client that draws it: its leaf, and what it leads with remembered against the
-  // next command. Whatever else asks a leaf only reads it (a card, the map, the page read ahead; LedPages).
+  // next command. Whatever else asks a leaf only reads it (a card, the map, the page read ahead; LedPages). A fight's
+  // page, drawn while the act that began it is still under way, leads with none of the place's rows (Glance.led), so
+  // nothing is remembered of it, and the page the act was chosen from stands: a thing knocked down in a choir, and a
+  // fight come of it, "Nothing at the choir bears on your aim now" had been said from the next room on, with more of
+  // the halls to see (OR-13441).
   static shown(...a: Parameters<typeof Narrator.leafed>): Leaf { return LedPages.shown(this.leaf(...a)); }
   private static told(...a: Parameters<typeof Narrator.leafed>): Leaf {
     return Costs.time('leaf', () => a[0].within(() => Narrator.leafed(...a)));
@@ -188,16 +192,11 @@ export class Narrator {
       ...told?.moved ? { moved: true } : {}, ...journey.length ? { journey } : {},
       ...seen.roll && presence.includes(seen.roll) ? { roll: seen.roll } : {},
     });
-    // And, as an aim followed is seen through, what pulls next (see Succession, PL-06).
+    // And what its place leads to (Glance.led).
     const spent = told?.moved ? SceneBudget.came(arrival, gone, glanced.unsaid) : undefined;
-    const glance = Costs.time('glance', () => Glance.of(campaign, screen, told, { kept,
-      known, changed: fresh, gone, ...spent === undefined ? {} : { spent }, opened: !!opening,
-      ...opening ? { apart: this.apart(screen, opening) } : {} }));
-    const whole = { ...ToldOnce.changed(Introduced.warned(RowsNamed.with(glance, screen), leaf, screen), leaf),
-      ...Succession.next(campaign, screen, told), ...Compass.of(campaign, screen, glance) };
-    return LedPages.with({ ...Introduced.said(leaf, whole, screen), ...Toasts.on(campaign, told?.event, leaf),
-      instruments: Instruments.of(campaign, screen),
-      glance: Likenesses.with(LensSubjects.with(campaign, screen, whole), screen) }, LedPages.of(glance));
+    return Glance.led(campaign, screen, told, { leaf, telling: { kept, known, changed: fresh, gone,
+      ...spent === undefined ? {} : { spent }, opened: !!opening,
+      ...opening ? { apart: this.apart(screen, opening) } : {} } });
   }
   // What came of a command and what the place come to says, as the leaf's telling begins: read by the leaf, and by a
   // journey's leg passed, told by what came of it alone (see passed).
@@ -349,7 +348,7 @@ export class Narrator {
   private static quiet(campaign: CampaignView, screen: Screen, told?: Told): QuietPeople {
     const mute = QuietPeople.of(screen, Spent.here(campaign, screen.elapsed));
     return new QuietPeople(mute, CompanySenses.spokenWith(campaign, mute),
-      CompanySenses.speakers(campaign, told?.event));
+      new Set([...CompanySenses.speakers(campaign, told?.event), ...QuietPeople.shown(screen, told?.event)]));
   }
   // The roll of who is here is said apart (roll), for a page that shows them by their likenesses instead: the page
   // had known it by its words ("… is here.", "Here are …": AR-05). quiet: whom no row of the place reaches, told of
@@ -471,12 +470,12 @@ export class Narrator {
     // A question someone puts as they are greeted is told after the greeting, as they would say it (RuleWords.askers),
     // and what came to the purse with the world's words is a change, said whatever the room (OR-696).
     // And what the talk's opening told, where this was said as it opened (Spoken.greeted).
-    const [put, events] = RuleWords.parted(campaign.module, feedback.events,
-      { besides: chapter?.text, paid: feedback.paid }), { before = [], asks = [] } = feedback.greeted ?? {};
+    const [put, events] = RuleWords.parted(campaign.module, feedback.events, { besides: chapter?.text,
+      paid: feedback.paid, by: telling.length ? '' : event.speaker }), { before = [], asks = [] } = feedback.greeted ?? {};
     // A thing changed is told by what came of it (the water going down) before how it is now (the well dry); a wait,
     // by how the place has become (night on the crest) before what broke it off (the Mower come up onto it).
     const changing = /^change_thing/.test(action?.schema ?? ''), waiting = /^wait/.test(action?.schema ?? '');
-    const { seen, result: done } = Readings.last(campaign, told, { changing, here }, result);
+    const { seen, news, result: done } = Readings.last(campaign, told, { changing, here }, result);
     // A chapter opens the telling, of a walk or a wait; one come to by an act that passed the time follows the act (the
     // Grand Tour's "Sennet wakes to the winch-gang's horn" was told before the night's bed and supper: GTR-X05).
     const opened = chapter ? [{ text: chapter.text, kind: 'opening' as const }] : [], first = told.moved || waiting;
@@ -484,7 +483,7 @@ export class Narrator {
     // Averne's answer: OR-12916), but for a warning, which the answer is given in the face of.
     const answer = action?.schema === 'recruit' && !events.some(e => e.halts) ? voiced : [], rolled = Spoken.rolled(event.speaker, fight, feedback);
     const lines: ExchangeLine[] = [...before,
-      ...first ? opened : [], ...(feedback.way ?? []).map(({ kept, ...l }) => ({ ...l, kind: kept ? 'change' as const : 'event' as const })),
+      ...first ? opened : [], ...Spoken.passed(feedback.way),
       ...waiting ? seen.filter(l => l.text !== feedback.result) : [], ...feat, ...changing ? events : [],
       ...rolled, ...done, ...first ? [] : opened, ...spoken.map(text => ({ text, kind: 'speech' as const, by: speaker! })),
       ...answer, ...changing || fight ? [] : events, ...answer.length ? [] : voiced, ...put, ...asks,
@@ -493,7 +492,7 @@ export class Narrator {
       ...outcome, ...consequent,
       // What a fight set off is told after the blows that set it off: the Banns at Hessel read a man on his knees
       // saying "You'll live" before the blow that felled the footpad (its friction 3).
-      ...fight && !changing ? events : [], ...waiting ? [] : seen,
+      ...fight && !changing ? events : [], ...waiting ? [] : seen, ...news,
       // Weariness come on is told after the rest, not in the middle of a scene; and the map earned (LastingTold).
       ...ToldConsequences.lasting(campaign, event), ...AimMet.lines(feedback),
     ];
@@ -567,11 +566,11 @@ export class Narrator {
     return { ...told, lines: told.lines.flatMap(l => ScreenEconomy.parted(l)) };
   }
   private static nameOf(campaign: CampaignView, id: string): string {
-    return this.short(campaign.module.entities.find(e => e.id === id)?.name ?? id);
+    return this.short(EntityIndex.of(campaign.module.entities).byId.get(id)?.name ?? id);
   }
   // "A drover went out and did not come home. His dog did." told by Eamon is
   // "‘A drover went out and did not come home,’ says Eamon. ‘His dog did.’"
-  // "Coin: 22 → 21" reads "−1 coin (21 now)" (NarratorWords).
+  // "Coin: 22 → 21" reads "You give up 1 coin (21 left)" (NarratorWords).
   static resource(t: Tally): string { return NarratorWords.resource(t); }
   // What was learned, as much of it as can be acted on (NarratorWords.gist).
   static gist(fact: string): string { return NarratorWords.gist(fact); }

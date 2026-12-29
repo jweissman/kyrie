@@ -1,4 +1,8 @@
 import { describe, expect, it } from 'bun:test';
+import { FindsFirst } from '../../src/presentation/finds-first';
+import type { Promoted } from '../../src/presentation/glance-types';
+import { Guarded } from '../../src/presentation/guarded';
+import type { Candidate } from '../../src/presentation/promotion';
 import { Tiny } from '../support/tiny';
 import { HonestPlayer } from '../support/honest-player';
 import type { CreatureStore } from '../../src/creature-store';
@@ -58,5 +62,48 @@ describe('what lies here for the taking', () => {
     await t.play('^To the old mill');
     await t.play('^To the cist|^Back to the cist');
     expect(t.glance.acts.slice(0, 2).map(a => a.label)).toEqual(['To the old mill', 'Look at an aquamarine']);
+  });
+  // At a haulage shaft's foot the line said "Your aim's way on is to the haulage way, at a risk", and the star-iron had
+  // put that row, the last of the four, off the page (OR-13421; test/gold-rounds-c, talirawe's warrior).
+  it('puts another off the four than the row the page\'s own line names', async () => {
+    const t = await start(torc), screen = t.screen, here = screen.place.id;
+    const row = (choice: string) => ({ choice, label: `To ${choice}`, exit: choice, why: 'toward', whys: [], facets: [],
+      tier: 2, aspects: [], marks: [] }) as unknown as Promoted;
+    const find = { choice: 'torc', label: 'torc', kind: 'study', order: 0, marks: [], whys: ['spoils'] } as Candidate;
+    const s = { threat: false, warned: false, dark: false, settled: false, open: false };
+    const led = (said?: string) => FindsFirst.led(['hall', 'stair', 'yard', 'haulage'].map(row), [find],
+      { campaign: t.campaign, here, screen, s }, said ? { kind: 'frontier', said } : undefined).map(a => a.choice);
+    expect(led()).toEqual(['torc', 'hall', 'stair', 'yard']);
+    expect(led(Guarded.risky('To haulage', true))).toEqual(['torc', 'hall', 'stair', 'haulage']);
+  });
+});
+// What the page puts first is what it leads with (OR-13261): a pile's one act stood first of the four while the lead
+// under it was the first find by itself, so that whoever followed the lead took five finds of the founder's vault by
+// five presses, each asked for behind More to do here….
+const vault = `
+  Place vault "the vault" is room.
+  Place stair "the stair" is room.
+  Passage up "the steps" is path between vault and stair.
+  Company party "You" of 1 at vault.
+  Item idol "a golden idol" is golden_idol at vault.
+  Item crown "a broken crown" is broken_crown at vault.
+  Item coil "a coil of rope" is rope at vault.
+  Goal false.`;
+const lying = (t: Tiny) => t.campaign.offered().filter(o => o.schema === 'take_item').length;
+describe('a pile of finds', () => {
+  it('is what the page leads with, as it is the first of its rows', async () => {
+    const t = await Tiny.start(vault, { horizon: ['belongings'] }), { acts, offer } = t.leaf.glance!;
+    expect(lying(t)).toBeGreaterThan(1);
+    expect(acts[0]?.command).toMatch(/^take_pile\(/);
+    expect(offer!.primary[0]?.choice).toBe(acts[0]!.choice);
+    // What it is to the company is what its finds are, and none of them is led beside it.
+    expect(acts[0]!.aspects).toContain('payoff');
+    expect(acts.filter(a => a.command?.startsWith('take_item('))).toEqual([]);
+  });
+  it('is taken up in one press by whoever takes the lead', async () => {
+    const t = await Tiny.start(vault, { horizon: ['belongings'] }), before = t.campaign.history.length;
+    await new HonestPlayer(t.session).step();
+    expect(t.campaign.history.length - before).toBe(1);
+    expect(lying(t)).toBe(0);
   });
 });

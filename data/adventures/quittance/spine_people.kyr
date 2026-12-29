@@ -31,7 +31,7 @@ Module quittance "Quittance" {
     Requires ottolineSees(actor) and not kinUsed(actor) and arc(prewitt) < 3 and not prewittHardened(actor).
     Time 1.
     On success { Assert kinUsed(actor). Increase arc(prewitt) by 1. }
-    Result "'Not tonight,' says Ottoline, 'and not here.' She goes up the stair to the Chief Underwriter's room with a ledger under her arm, as she has gone every morning for four years. The door closes. You wait on the counting-floor among the hundred clerks, who go on writing. Some while later the door opens, and she comes out, and her face is quite blank and her eyes are quite wet, and she does not say what he said, only: 'He asked whether I'd eaten.' Then she sits down at her desk and begins, very quietly, to work.".
+    Result "'Not tonight,' says Ottoline, 'and not here.' She goes up the stair to the Chief Underwriter's room with a ledger under her arm, as she has gone every morning for four years. The door closes. You wait on the counting-floor among the hundred clerks, who go on writing. Some while later the door opens, and she comes out, and her face is quite blank and her eyes are quite wet, and she does not say what he said, only: 'He asked whether I'd eaten.' Then she sits down at her desk and begins, quietly, to work.".
   }
   // ── Sedley Prewitt ──────────────────────────────────────────────────────────────────────────────────────
   Topic prewitt_hello with prewitt "Give your names, and say who sent you" when true once only {

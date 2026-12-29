@@ -36,7 +36,7 @@ Module hhg "The House That Grows" {
   }
   Thing bunk_leaf "a door with cold air under it" on bunk_door { State shut blocking "A glass door, shut, with a draught coming under it that smells of wind.". }
   Thing lamp_leaf "a door that glints" on lamp_door { State shut blocking "A glass door, shut. Something glints in rows beyond it.". }
-  Thing choir_leaf "a door with a hum behind it" on choir_door { State shut blocking "A glass door, shut. Through it, very faintly, a hum.". }
+  Thing choir_leaf "a door with a hum behind it" on choir_door { State shut blocking "A glass door, shut. Through it, faintly, a hum.". }
   Thing kezu_leaf "the green door in Kezu's wall" on kezu_wall { State shut blocking "A door of green glass the height of a child, shut, its seam warm.". }
   // Left long enough, the hall of coats seals its far door and opens another into the bunk room.
   Passage coats_bunks "a new door in the hall of coats" is door between coats_high and bunk_room hidden until coats_moved.
@@ -106,7 +106,7 @@ Module hhg "The House That Grows" {
   Discovery lamp_lore "The Ithren used their lamps for night watches, before the court took the star-scrapings that fed them for drinking: lit, they looked at you.".
   // ---- The choir room ----
   Discovery choir_found "Beyond the humming door off the Long Hall are forty glass cradles that sing.".
-  Observe choir_scene at choir_room as fixture when true "Forty cradles of glass stand in a row down the room, each rocking very slightly, and all forty hum one lullaby in one voice: an old tune of Thale, low and slow." teaches choir_found.
+  Observe choir_scene at choir_room as fixture when true "Forty cradles of glass stand in a row down the room, each rocking slightly, and all forty hum one lullaby in one voice: an old tune of Thale, low and slow." teaches choir_found.
   Measure listened(group).
   // The lullaby cannot be a hazard (a condition applied outside a fight lasts no time, or stops the game), so falling
   // asleep to it is a place: the dream the Choir sings you into, for an hour.

@@ -1,6 +1,23 @@
 {
  "about": "Which Revised 3.5 SRD entry each catalog creature and spell answers to (data/sources/srd35), for the fidelity census (scripts/srd-fidelity.ts). A creature entry may say which SRD special attacks its conversion carries, and as what. Identities name the focused test that proves an entry's play identity (proof-slices.md). Conversions name the rule a field departs from the SRD by, which the census then reads as converted.",
  "creatures": {
+  "centipede/tiny_centipede": {"srd": "monstrous-centipede-tiny", "carries": {"poison": "rider:numbed"}},
+  "centipede/small_centipede": {"srd": "monstrous-centipede-small", "carries": {"poison": "rider:numbed"}},
+  "centipede/large_centipede": {"srd": "monstrous-centipede-large", "carries": {"poison": "rider:numbed"}},
+  "centipede/huge_centipede": {"srd": "monstrous-centipede-huge", "carries": {"poison": "rider:numbed"}},
+  "centipede/gargantuan_centipede": {"srd": "monstrous-centipede-gargantuan", "carries": {"poison": "rider:numbed"}},
+  "centipede/colossal_centipede": {"srd": "monstrous-centipede-colossal", "carries": {"poison": "rider:numbed"}},
+  "spider/tiny_spider": {"srd": "monstrous-spider-tiny", "carries": {"poison": "rider:venom_weak", "web": "ensnare"}},
+  "spider/medium_spider": {"srd": "monstrous-spider-medium", "carries": {"poison": "rider:venom_weak", "web": "ensnare"}},
+  "spider/large_spider": {"srd": "monstrous-spider-large", "carries": {"poison": "rider:venom_weak", "web": "ensnare"}},
+  "spider/huge_spider": {"srd": "monstrous-spider-huge", "carries": {"poison": "rider:venom_weak", "web": "ensnare"}},
+  "spider/gargantuan_spider": {"srd": "monstrous-spider-gargantuan", "carries": {"poison": "rider:venom_weak", "web": "ensnare"}},
+  "spider/colossal_spider": {"srd": "monstrous-spider-colossal", "carries": {"poison": "rider:venom_weak", "web": "ensnare"}},
+  "snake/tiny_viper": {"srd": "snake-tiny-viper", "carries": {"poison": "rider:venom_sick"}},
+  "snake/small_viper": {"srd": "snake-small-viper", "carries": {"poison": "rider:venom_sick"}},
+  "snake/medium_viper": {"srd": "snake-medium-viper", "carries": {"poison": "rider:venom_sick"}},
+  "snake/large_viper": {"srd": "snake-large-viper", "carries": {"poison": "rider:venom_sick"}},
+  "snake/huge_viper": {"srd": "snake-huge-viper", "carries": {"poison": "rider:venom_sick"}},
   "badger": {
    "srd": "badger"
   },
@@ -389,6 +406,12 @@
    },
    "notes": "Improved grab on a hit, opposed by level and Strength, holding for one turn. Omitted attacks: pounce, rake 1d3+1."
   },
+  "monkey/ape": {"srd": "ape"},
+  "monkey/baboon": {"srd": "baboon"},
+  "lizard/monitor": {"srd": "lizard-monitor"},
+  "pony/mule": {"srd": "mule"},
+  "pony/donkey": {"srd": "donkey"},
+  "dolphin/porpoise": {"srd": "porpoise"},
   "monkey/forest_monkey": {
    "srd": "monkey"
   },
@@ -643,9 +666,18 @@
    "srd": "magma-mephit",
    "notes": "Conditional fast healing, breath, summoning and spell-like abilities omitted. Unmodelled specials: Breath weapon, spell-like abilities, summon mephit."
   },
+  "chimera/five_headed_hydra": {"srd": "five-headed-hydra", "notes": "One bite per head and fast healing while alive. Head severing, regrowth, low-light vision and scent omitted."},
+  "chimera/six_headed_hydra": {"srd": "six-headed-hydra", "notes": "One bite per head and fast healing while alive. Head severing, regrowth, low-light vision and scent omitted."},
+  "chimera/seven_headed_hydra": {"srd": "seven-headed-hydra", "notes": "One bite per head and fast healing while alive. Head severing, regrowth, low-light vision and scent omitted."},
+  "chimera/eight_headed_hydra": {"srd": "eight-headed-hydra", "notes": "One bite per head and fast healing while alive. Head severing, regrowth, low-light vision and scent omitted."},
+  "chimera/nine_headed_hydra": {"srd": "nine-headed-hydra", "notes": "One bite per head and fast healing while alive. Head severing, regrowth, low-light vision and scent omitted."},
+  "chimera/ten_headed_hydra": {"srd": "ten-headed-hydra", "notes": "One bite per head and fast healing while alive. Head severing, regrowth, low-light vision and scent omitted."},
+  "chimera/eleven_headed_hydra": {"srd": "eleven-headed-hydra", "notes": "One bite per head and fast healing while alive. Head severing, regrowth, low-light vision and scent omitted."},
+  "chimera/twelve_headed_hydra": {"srd": "twelve-headed-hydra", "notes": "One bite per head and fast healing while alive. Head severing, regrowth, low-light vision and scent omitted."},
+  "fiend/dretch": {"srd": "dretch", "notes": "Daily Scare and Stinking Cloud at caster level two. Scare reaches at least one target. Cold iron bypasses reduction. Good weapons, telepathy and demon summoning omitted."},
   "mephit/ooze_mephit": {
    "srd": "ooze-mephit",
-   "notes": "Conditional fast healing, breath, summoning and spell-like abilities omitted. Unmodelled specials: Breath weapon, spell-like abilities, summon mephit."
+   "notes": "Daily Stinking Cloud at caster level six. Conditional fast healing, breath, summoning and hourly Acid Arrow omitted."
   },
   "mephit/salt_mephit": {
    "srd": "salt-mephit",
@@ -657,7 +689,7 @@
   },
   "mephit/water_mephit": {
    "srd": "water-mephit",
-   "notes": "Conditional fast healing, breath, summoning and spell-like abilities omitted. Unmodelled specials: Breath weapon, spell-like abilities, summon mephit."
+   "notes": "Daily Stinking Cloud at caster level six. Conditional fast healing, breath, summoning and hourly Acid Arrow omitted."
   }
  },
  "spells": {
@@ -765,6 +797,7 @@
   "touch_of_fatigue": "touch-of-fatigue",
   "force_shield": "shield",
   "reduce_person": "reduce-person",
+  "darkvision": "darkvision",
   "see_invisibility": "see-invisibility",
   "scare": "scare",
   "command_undead": "command-undead",
@@ -1089,6 +1122,56 @@
   "fog_cloud_ocean": "fog-cloud"
  },
  "identities": {
+  "aid": "test/arcane-corrections.test.ts",
+  "false_life": "test/arcane-corrections.test.ts",
+  "charm": "test/arcane-corrections.test.ts",
+  "charm_monster": "test/arcane-corrections.test.ts",
+  "dominate_person": "test/arcane-corrections.test.ts",
+  "daze_monster": "test/arcane-corrections.test.ts",
+  "fear_cone": "test/arcane-corrections.test.ts",
+  "silence_divine": "test/arcane-corrections.test.ts",
+  "resurrect": "test/raised.test.ts",
+  "bulls_strength": "test/effects.test.ts",
+  "cats_grace": "test/effects.test.ts",
+  "cats_grace_mass": "test/effects.test.ts",
+  "eagles_splendor": "test/effects.test.ts",
+  "foxs_cunning": "test/effects.test.ts",
+  "foxs_cunning_mass": "test/effects.test.ts",
+  "owls_wisdom": "test/effects.test.ts",
+  "cure_light_mass": "test/effects.test.ts",
+  "cure_moderate_mass": "test/effects.test.ts",
+  "cure_serious_mass": "test/effects.test.ts",
+  "cure_critical_mass": "test/effects.test.ts",
+  "dispel_magic": "test/effects.test.ts",
+  "divine_power": "test/small/divine-power.test.ts",
+  "chimera/five_headed_hydra": "test/srd-defenses.test.ts",
+  "chimera/six_headed_hydra": "test/srd-defenses.test.ts",
+  "chimera/seven_headed_hydra": "test/srd-defenses.test.ts",
+  "chimera/eight_headed_hydra": "test/srd-defenses.test.ts",
+  "chimera/nine_headed_hydra": "test/srd-defenses.test.ts",
+  "chimera/ten_headed_hydra": "test/srd-defenses.test.ts",
+  "chimera/eleven_headed_hydra": "test/srd-defenses.test.ts",
+  "chimera/twelve_headed_hydra": "test/srd-defenses.test.ts",
+  "monkey/ape": "test/summoning.test.ts",
+  "monkey/baboon": "test/summoning.test.ts",
+  "lizard/monitor": "test/summoning.test.ts",
+  "centipede/tiny_centipede": "test/long-centipede.test.ts",
+  "centipede/small_centipede": "test/long-centipede.test.ts",
+  "centipede/large_centipede": "test/long-centipede.test.ts",
+  "centipede/huge_centipede": "test/long-centipede.test.ts",
+  "centipede/gargantuan_centipede": "test/long-centipede.test.ts",
+  "centipede/colossal_centipede": "test/long-centipede.test.ts",
+  "spider/tiny_spider": "test/long-centipede.test.ts",
+  "spider/medium_spider": "test/long-centipede.test.ts",
+  "spider/large_spider": "test/long-centipede.test.ts",
+  "spider/huge_spider": "test/long-centipede.test.ts",
+  "spider/gargantuan_spider": "test/long-centipede.test.ts",
+  "spider/colossal_spider": "test/long-centipede.test.ts",
+  "snake/tiny_viper": "test/long-centipede.test.ts",
+  "snake/small_viper": "test/long-centipede.test.ts",
+  "snake/medium_viper": "test/long-centipede.test.ts",
+  "snake/large_viper": "test/long-centipede.test.ts",
+  "snake/huge_viper": "test/long-centipede.test.ts",
   "lesser_planar_binding": "test/spell-lists.test.ts",
   "planar_binding": "test/spell-lists.test.ts",
   "greater_planar_binding": "test/spell-lists.test.ts",
@@ -1231,6 +1314,7 @@
   "remove_curse": "test/arcane-migration.test.ts",
   "resist_fire_arcane": "test/arcane-migration.test.ts",
   "scare": "test/arcane-migration.test.ts",
+  "darkvision": "test/arcane-migration.test.ts",
   "see_invisibility": "test/arcane-migration.test.ts",
   "touch_of_fatigue": "test/arcane-migration.test.ts",
   "touch_of_idiocy": "test/arcane-migration.test.ts",
@@ -1440,6 +1524,10 @@
   "fog_cloud_ocean": "test/spell-areas.test.ts"
  },
  "conversions": {
+  "darkvision": {
+   "save": "The creature touched accepts the spell. Only allies can receive it.",
+   "dc": "A willing subject waives the harmless Will save."
+  },
   "sound_burst": {
    "dc": "The SRD's difficulty plus half the casting level, matching Kyr's saves that add the saver's level.",
    "duration": "The instantaneous burst leaves a one-round stun on a hearing creature that fails its save."

@@ -5,7 +5,7 @@ import { EncyclopediaBooks, type Book } from './encyclopedia-books';
 import { EncyclopediaPlates } from './encyclopedia-plates';
 import { EncyclopediaParts } from './encyclopedia-parts';
 import { HandbookHtml } from './render-html';
-import { DrawnEmblems } from '../presentation/drawn-emblems';
+import { EncyclopediaMarks } from './encyclopedia-marks';
 import { Emblems } from '../presentation/emblems';
 import { FigureMark } from '../presentation/figure-mark';
 import { Identity } from '../presentation/identity';
@@ -60,7 +60,7 @@ export class EncyclopediaShelf {
       c.id === 'callings' ? EncyclopediaShelf.figures(c) : ''}</a>`;
   }
   private static card(title: string, line: string, emblem: string | undefined, note: string): string {
-    return `${DrawnEmblems.html(emblem, '../', 'card-emblem')}<h2>${this.esc(title)}</h2>`
+    return `${EncyclopediaMarks.html(emblem, 'head', 'card-emblem')}<h2>${this.esc(title)}</h2>`
       + `<p>${this.esc(line)}</p><span class="n">${this.esc(note)}</span>`;
   }
   private static figures(c: Chapter): string {

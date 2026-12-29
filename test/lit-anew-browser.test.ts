@@ -20,6 +20,18 @@ class Light {
     return page.waitForFunction(() => !(window as unknown as { kyrieMono: { inspect(): Now } })
       .kyrieMono.inspect().pending, null, { timeout: 60000 });
   }
+  // The first way out of the place gone by.
+  static async gone(page: Page) {
+    await page.evaluate(() => {
+      interface Row { command?: string; children?: Row[] }
+      const game = (window as unknown as { kyrieMono: { inspect(): { choices: Row[] };
+        act(command: string, said: string): unknown } }).kyrieMono;
+      const all = (rows: Row[]): string[] => rows.flatMap(r => [r.command ?? '', ...all(r.children ?? [])]);
+      const way = all(game.inspect().choices).find(c => c.startsWith('go('))!;
+      return game.act(way, 'Go');
+    });
+    await Light.idle(page);
+  }
   // The rows drawn, and the one the light is on.
   static rows(page: Page) {
     return page.evaluate(() => [...document.querySelectorAll<HTMLElement>('.zx-row')].map(r => ({ id: r.dataset.row!,
@@ -47,10 +59,15 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the light on a page that stands whi
         expect([n, on]).toEqual([n, now.lit]);
         seen.push(now.lit);
       }
-      // An act done where the company stands, where one is offered that has not been; else what is lit.
-      const ways = /^(?:go|travel|focus|place|lens|attack|ascend|descend)/;
-      const act = rows.find(r => !r.lit && !done.has(r.id) && !ways.test(r.id));
-      if (act) { done.add(act.id); await page.keyboard.press(act.n); } else { await page.keyboard.press('Enter'); }
+      // A talk is left at its first page: a keeper's has twenty things to ask, and it is the place's page that is read.
+      if (now.mode === 'talk') { await page.keyboard.press('Escape'); await page.waitForTimeout(80); continue; }
+      // An act done where the company stands, where one is offered that has not been; else what is lit, or, that done
+      // before, whatever has not been.
+      const ways = /^(?:go|exit|travel|focus|place|lens|attack|ascend|descend)|#talk$/;
+      const act = rows.find(r => !r.lit && !done.has(r.id) && !ways.test(r.id))
+        ?? (now.lit && done.has(now.lit) ? rows.find(r => !r.lit && !done.has(r.id)) : undefined);
+      done.add(act?.id ?? now.lit ?? '');
+      await page.keyboard.press(act?.n ?? 'Enter');
       await page.waitForTimeout(80);
     }
     expect(seen.length).toBeGreaterThan(8);
@@ -70,6 +87,12 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the light on a page that stands whi
     await page.keyboard.press('ArrowUp'); await page.keyboard.press('Enter');
     await page.waitForFunction(() => (window as unknown as { kyrieMono: { inspect(): Now } }).kyrieMono.inspect()
       .mode === 'explore', null, { timeout: 2000 });
+    // Left scrolled, the aside is read from its head at the next place, whoever leads the company first (OR-12268).
+    const down = () => page.evaluate(() => document.querySelector('.aside-in')!.scrollTop);
+    await page.evaluate(() => { document.querySelector('.aside-in')!.scrollTop = 90; });
+    const was = await down();
+    await Light.gone(page); await page.waitForTimeout(400);
+    expect([was > 40, await down()]).toEqual([true, 0]);
     expect(errors).toEqual([]);
     await page.close();
   }, 300000);

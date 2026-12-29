@@ -32,7 +32,7 @@ describe('the pedlar robbed on the road in', () => {
     const { journey, r, c } = await Road.start();
     journey.roll('pass');
     const s = await RunnerFind.act(r, r.said(), /^Stand up to the robbers/);
-    expect(Road.text(s)).toContain("'Keep it. It's the least of what they'd have had.'");
+    expect(Road.text(s)).toContain("'Keep it. There's no oil in it.'");
     expect(c.world.one('at', 'origin__robbers')).toBeUndefined();
   }, 120000);
   it.each(['human/warrior/Aud', 'elf/mage/Ilse'])('as %s, comes to a real fight when the stand does not, its end told and felt', async as => {

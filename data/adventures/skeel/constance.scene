@@ -38,7 +38,7 @@ SITUATION drowned-scene at slip
 ---
 SCENE give-names with hosken
 > [id give_names] [once] [if you know crew_names] [when not crewNamed(reach)] Give Parson Hosken the names of the Constancy's men
-*He writes them down in the back of his prayer-book, one by one, as you say them, moving his lips: Abel Dunn, master; Matthew Ferrar, mate; and the rest. When you have finished he reads them through once aloud, very quietly, as if in church.*
+*He writes them down in the back of his prayer-book, one by one, as you say them, moving his lips: Abel Dunn, master; Matthew Ferrar, mate; and the rest. When you have finished he reads them through once aloud, quietly, as if in church.*
 PARSON (he says). Eleven names. Eleven stones. I shall cut them myself if I must.
 *He takes off his spectacles and wipes them on his cassock, which makes them worse, and puts them on again.*
 PARSON. Thank you. You do not know what you have done for me.

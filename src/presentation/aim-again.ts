@@ -5,6 +5,7 @@ import { AimAnswer, type Answer } from './aim-answer';
 import { AimAside } from './aim-aside';
 import type { AimCase } from './aim-case';
 import { AimLeading } from './aim-lead';
+import { AimLeads } from './aim-leads';
 import { CompanyRecall } from './company-recall';
 import { CompanySaid } from './company-said';
 import { CompanySenses } from './company-senses';
@@ -12,9 +13,12 @@ import { HandsSought } from './hands-sought';
 import { HeldLead } from './held-lead';
 import { Itineraries } from './itinerary';
 import { Knowing } from './knowing';
+import { LedAgain } from './led-again';
 import { Outmatched } from './outmatched';
+import { PlayerFrame } from './player-frame';
 import { SiteOutsides } from './site-outsides';
 import { SiteRest } from './site-rest';
+import { TriedAgain } from './tried-again';
 import { Undertakings } from './undertakings';
 import { WaysOfAim } from './ways-of-aim';
 import { Words } from './words';
@@ -34,11 +38,23 @@ export class AimAgain {
   // led back, with nothing kept of what it had waited on (OR-13149).
   static waited(campaign: AimCase['campaign']): Waited | undefined {
     const here = Knowing.here(campaign), kept = here && AimAside.kept(campaign, here);
-    const from = kept ? here : here && WaysOfAim.halt(campaign, here);
-    return from && (kept || AimAside.kept(campaign, from)) ? { from, hands: campaign.readout.partyIds.length,
-      ...HandsSought.waits({ campaign }, from) ? { dear: true } : {} } : undefined;
+    const from = kept ? here : here && WaysOfAim.halt(campaign, here), hands = campaign.readout.partyIds.length;
+    if (from && (kept || AimAside.kept(campaign, from))) {
+      return { from, hands, ...HandsSought.waits({ campaign }, from) ? { dear: true } : {} };
+    }
+    const tried = here && this.spent(campaign, here), on = tried ? { from: here, tried } : LedAgain.of(campaign).spent;
+    return on && { ...on, hands };
+  }
+  // The act of the aim followed that is here, and has failed until it is worth no other try as things stand
+  // (TriedAgain): what the aim waits on then is a night, or somebody who does it better (OR-13212).
+  static spent(campaign: AimCase['campaign'], here: string): Waited['tried'] {
+    const { rows } = PlayerFrame.of(campaign), aims = AimLeads.advances(campaign, rows);
+    const frame = PlayerFrame.of(campaign);
+    const row = rows.find(r => aims.has(r.choice.id) && TriedAgain.spent(frame, here, r.action.id, r.action));
+    return row && { act: row.action.id, label: row.choice.name.split(' · ')[0]! };
   }
   static waits(campaign: AimCase['campaign'], id: string, was: Waited | undefined): boolean {
+    if (was?.tried) { return TriedAgain.spent(PlayerFrame.of(campaign), was.from, was.tried.act); }
     return !!was && !!AimAside.kept(Undertakings.as(campaign, id), was.from) && !this.hired(campaign, id, was);
   }
   // Whoever would go along for it now, having asked more than they had when it was set aside: the coin earned since.
@@ -56,6 +72,9 @@ export class AimAgain {
       const help = over ? this.hired(campaign, id, was) : undefined;
       const row = over && (help || !this.cut(campaign, screen.place.id, id))
         ? HeldLead.taking(campaign, screen, id) : undefined;
+      if (row && was!.tried) {
+        return AimAnswer.taking(row, acts, `${was!.tried.label}: that is worth another try now.`);
+      }
       if (row) {
         const why = help ? this.beside(campaign, help) : this.why(campaign.readout.partyIds.length, was!.hands,
           this.open(Undertakings.as(campaign, id), was!.from));

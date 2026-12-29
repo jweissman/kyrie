@@ -20,21 +20,25 @@ import type { Told as Opened } from '../presentation/prologue';
 // opened (at the place): what a new game's opening told, gone on from into the first place (its beats), which the place
 // does not tell again (SceneTold, OR-2413); kept across its pages, let go by anything done. The first goal is never the
 // opening's (OR-5140), so the place says it.
+// own (in a talk): the company's own words asked, under the one row they stand under (TalkPages.folded); set by
+// focus:ask:talk:own, let go by anything done or turned to.
 // asks (trading): whether to buy or to sell is asked first (DR-268, TradeQuestion.asked); its page is then the side.
 // asking (at the place): an opener with a focus asked in place of the four (OR-1301: the speaking door's riddle, its
 // words the rows), by its row's id; set by focus:ask:<id>, let go by anything done or focus:place.
 export type Focus = { kind: 'place'; page?: number; owed?: Owed; armed?: string; opened?: Opening; asking?: string }
-  | { kind: 'talk'; with: string; page: number; trading: boolean; asks?: true; owed?: Owed; armed?: string }
+  | { kind: 'talk'; with: string; page: number; trading: boolean; asks?: true; own?: true; owed?: Owed; armed?: string }
   | { kind: 'opening'; told: Opened; page: number; answered?: boolean; owed?: Owed; armed?: string };
 export interface Opening { beats: string[] }
 // The conversation under way while the focus is talk: with whom, since when (the elapsed turn it opened at) and at
 // what turn the last thing was done in it; its lines, the text the player saw (narration is durable); the commands put
 // in it; heard, the commands that could be said before the last thing said (what is new since stands out); turned, the
-// acts the place led with about them as they were turned to (those inside their talk, by command). untold: the step
+// acts the place led with about them as they were turned to (those inside their talk, by command); led, the one the
+// company was led to them for by a need (Promoted.want: "Talk to Clovis about a bed"). untold: the step
 // whose telling the next frame adds to the lines (opening: the turning itself, which they answer; exchange: whether an
 // act of the world was done, whose exchange is told).
 export interface Conversation {
   with: string; since: number; at: number; lines: TalkLine[]; asked: string[]; heard?: string[]; turned: string[];
+  led?: string;
   // came: it is they who came to the company, in the course of an act that was none of theirs (Focusing.comer).
   untold?: { opening: boolean; exchange: boolean; said?: string; turn?: number; came?: true };
 }
@@ -54,12 +58,13 @@ export class Focusing {
   static own(command: string): boolean { return command.startsWith('follow:') || this.is(command); }
   // A grave act chosen once (OR-2802): the command that arms it, taking no time.
   static arm(command: string): string { return `${this.prefix}arm:${command}`; }
-  // The focus with nothing armed in it.
+  // The focus with nothing armed in it, nor a talk's own words asked.
   static unarmed<F extends Focus>(focus: F): F {
-    if (focus.armed === undefined) { return focus; }
-    const out = { ...focus };
+    if (focus.armed === undefined && !(focus.kind === 'talk' && focus.own)) { return focus; }
+    const out: Focus = { ...focus };
     delete out.armed;
-    return out;
+    if (out.kind === 'talk') { delete out.own; }
+    return out as F;
   }
   // A talk whose question of buying or selling is answered, or let go.
   private static answered(focus: Extract<Focus, { kind: 'talk' }>): Extract<Focus, { kind: 'talk' }> {
@@ -101,6 +106,16 @@ export class Focusing {
   static there(campaign: CampaignView, person: string): boolean {
     return campaign.offered().some(op => this.theirs(op, person));
   }
+  // What is neither said to someone nor asked of them: greeting and parting, a blow, an order to one of the company.
+  private static readonly unsaid = new Set(['talk_to', 'take_leave', 'attack', 'hold_here']);
+  // Whether anything can be said to someone now that has not been: an act of theirs that is none of those, and no
+  // question asked once more (recalls). With none, their talk would hold its leave alone (DR-526).
+  // One who has answered the company before is turned to all the same: whoever comes back to them has a reason to
+  // (TalkOver.waits), what they said to be asked again, and a counter they keep (test/small/trade-drawn).
+  static sayable(campaign: CampaignView, person: string): boolean {
+    return campaign.offered().some(op => this.theirs(op, person) && !this.unsaid.has(op.schema ?? '') && !op.recalls)
+      || campaign.history.some(e => e.speaker === person && !this.unsaid.has(e.action.split('(')[0]!));
+  }
   // Where the company stands, as the world has it.
   static where(campaign: CampaignView): string | undefined {
     return campaign.world.one('at', campaign.playerActor ?? 'party');
@@ -112,49 +127,51 @@ export class Focusing {
     return campaign.changed(event).changes.flatMap(c => c.sign === '+' && c.name === 'addressed' && c.args[1] === player
       ? [c.args[0]!] : []).find(who => !this.theirs(op, who) && this.there(campaign, who));
   }
-  // Whether one talked with has come along by it, with nothing more to be said to them: their talk had stood open after
-  // it on "Take your leave" alone, taken of somebody at the company's elbow. With more to say, it goes on.
-  private static joined(event: CampaignEvent, campaign: CampaignView, person: string): boolean {
-    return campaign.changed(event).changes.some(c => c.sign === '+' && c.name === 'travelsWith' && c.args[0] === person)
-      && !campaign.offered().some(op => op.speaker === person && !['talk_to', 'take_leave'].includes(op.schema ?? ''));
-  }
-  private static turnedTo(person: string, elapsed: number, turned: string[]):
+  private static turnedTo(person: string, elapsed: number, { turned, led }: Pick<Conversation, 'turned' | 'led'>):
     { focus: Focus; conversation: Conversation } {
     return { focus: { kind: 'talk', with: person, page: 0, trading: false }, conversation: { with: person,
-      since: elapsed, at: elapsed, lines: [], asked: [], turned, untold: { opening: true, exchange: true } } };
+      since: elapsed, at: elapsed, lines: [], asked: [], turned, ...led ? { led } : {},
+      untold: { opening: true, exchange: true } } };
   }
   // The focus after an act of the world, by its kind (Choice.does: the act's schema, never its words): talking to
   // someone opens a conversation with them, or goes on with the one under way with them; taking leave, going anywhere,
-  // a fight, the end, or the long silence closes it; an act that is the one talked with's goes on with it (asked); an
-  // act done aside (from the pack, the company's page) returns to the place. asking: what was asked in place of the
-  // four and asks still (SessionFocus.asks): a wrong word pressed on the speaking door leaves the company at the door.
+  // a fight, the end, the long silence, or the last thing there was to say to them (CampaignEvent.parted: TalkOver)
+  // closes it; an act that is the one talked with's goes on with it (asked); an act done aside (from the pack, the
+  // company's page) returns to the place. asking: what was asked in place of the four and asks still
+  // (SessionFocus.asks): a wrong word pressed on the speaking door leaves the company at the door.
   static after(at: { focus: Focus; conversation?: Conversation; op?: Operator; command: string; event: CampaignEvent;
     moved: boolean; fought: boolean; campaign: CampaignView; asked?: string; before: number; turned: string[];
-    heard?: string[]; asking?: string }):
+    led?: string; heard?: string[]; asking?: string }):
     { focus: Focus; conversation?: Conversation } {
     const { focus, conversation: was, op, event, campaign } = at, schema = op?.schema;
-    // Whoever is met on the road answered: the opening's page of what came of it (OR-2412), unless it is all over.
+    // Whoever is met on the road answered: the opening's page of what came of it (OR-2412), unless it is all over. Any
+    // other act (a letter read out of the pack) leaves its page as it was, unless it took the company from it: the
+    // answers to a gatherer up a tree had gone with her sister's letter read (OR-13436).
     if (focus.kind === 'opening') {
-      return { focus: campaign.running ? { ...this.unarmed(focus), answered: true } : this.place };
+      const own = !!focus.told.meeting?.choices.some(c => c.command === at.command);
+      return { focus: !campaign.running ? this.place : own || at.moved || at.fought
+        ? { ...this.unarmed(focus), answered: true } : this.unarmed(focus) };
     }
-    const ended = at.moved || at.fought || !campaign.running || schema === 'take_leave'
-      || (focus.kind === 'talk' && this.joined(event, campaign, focus.with));
-    if (ended) { return { focus: this.place }; }
+    if (at.moved || at.fought || !campaign.running || schema === 'take_leave') { return { focus: this.place }; }
     const comer = this.comer(op, event, campaign);
     if (comer) {
-      const { focus: to, conversation } = this.turnedTo(comer, event.elapsed, []);
+      const { focus: to, conversation } = this.turnedTo(comer, event.elapsed, { turned: [] });
       return { focus: to, conversation: { ...conversation, untold: { opening: true, exchange: true, came: true } } };
     }
     if (schema === 'talk_to') {
       const person = this.whom(op);
-      if (!person) { return { focus: this.place }; }
-      const to = this.turnedTo(person, event.elapsed, at.turned);
+      // Greeted by one with nothing more to say, the company stands at the place still: their word is told there, and
+      // no talk is opened over its leave alone (the owner, 28 December; DR-526).
+      if (!person || !this.sayable(campaign, person)) { return { focus: this.place }; }
+      const to = this.turnedTo(person, event.elapsed, at);
       return focus.kind === 'talk' && focus.with === person && was
         ? { ...to, conversation: { ...was, at: event.elapsed, untold: { opening: false, exchange: true } } } : to;
     }
     if (at.asking) { return { focus: { kind: 'place', asking: at.asking } }; }
     if (focus.kind !== 'talk' || !was || event.elapsed - at.before >= this.night || !this.theirs(op, focus.with)
-      || !this.there(campaign, focus.with)) { return { focus: this.place }; }
+      || event.parted?.includes(focus.with) || !this.there(campaign, focus.with)) {
+      return { focus: this.place };
+    }
     const asked = [...was.asked, at.asked ?? at.command];
     // Trading, the trade's page stays where it was (a thing bought on its third page, the third page again).
     const page = focus.trading ? focus.page : 0;
@@ -164,7 +181,7 @@ export class Focusing {
   // The focus after a command of its own: turned to someone (no time), back to the place, a page of the talk, the
   // wares open or shut. A talk with someone not here, or a page or the wares outside a talk, is refused.
   static turned(at: { focus: Focus; conversation?: Conversation; command: FocusCommand; campaign: CampaignView;
-    turned: string[] }): { focus: Focus; conversation?: Conversation } {
+    turned: string[]; led?: string }): { focus: Focus; conversation?: Conversation } {
     const { command: c, campaign } = at, focus = this.unarmed(at.focus);
     if (c.kind === 'place') { return { focus: focus.kind === 'opening' ? this.opened(focus) : this.place }; }
     // The opening's next page (OR-2412); with no opening told (a replay), nothing.
@@ -174,7 +191,7 @@ export class Focusing {
     }
     // A grave act chosen once: armed where the company is attending, nothing else changed.
     if (c.kind === 'arm') {
-      return { focus: { ...focus, armed: c.command }, ...at.conversation ? { conversation: at.conversation } : {} };
+      return { focus: { ...at.focus, armed: c.command }, ...at.conversation ? { conversation: at.conversation } : {} };
     }
     if (c.kind === 'talk') {
       if (!this.there(campaign, c.with)) { throw new Error(`No one by ${c.with} is here to talk to`); }
@@ -185,7 +202,8 @@ export class Focusing {
       }
       const now = campaign.elapsed;
       return { focus: { kind: 'talk', with: c.with, page: 0, trading: false }, conversation: { with: c.with, since: now,
-        at: now, lines: [], asked: [], turned: at.turned, untold: { opening: true, exchange: false } } };
+        at: now, lines: [], asked: [], turned: at.turned, ...at.led ? { led: at.led } : {},
+        untold: { opening: true, exchange: false } } };
     }
     // At the place, an opener with a focus asked in place of the four (OR-1301): the riddle's words its rows.
     if (focus.kind === 'place' && c.kind === 'ask') {
@@ -196,6 +214,10 @@ export class Focusing {
     if (focus.kind === 'place' && c.kind === 'page') {
       return { focus: { kind: 'place', ...c.page ? { page: c.page } : {}, ...focus.owed ? { owed: focus.owed } : {},
         ...focus.opened ? { opened: focus.opened } : {}, ...focus.asking ? { asking: focus.asking } : {} } };
+    }
+    if (focus.kind === 'talk' && c.kind === 'ask' && c.id === 'talk:own') {
+      return { focus: { ...this.answered(focus), trading: false, own: true },
+        ...at.conversation ? { conversation: at.conversation } : {} };
     }
     if (c.kind === 'ask') { throw new Error('A focus is asked only at the place'); }
     if (focus.kind !== 'talk' || c.kind === 'on') { throw new Error('Trade is turned to only in a talk'); }

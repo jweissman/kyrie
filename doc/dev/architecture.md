@@ -493,12 +493,14 @@ is legal, known, led with, coloured or said. What each may decide:
 | **Automated players** | `src/autoplay/`, `test/support/` (`gold-follower.ts`, `golden-walk.ts`) | a policy | |
 
 **The browser's shape.** The page and the engine are separate scripts. The engine runs in a dedicated Web Worker
-(`web/engine/engine-worker.ts`), so the page stays responsive whatever the engine is doing. They talk only by
-messages: `Request` and `Frame` in `src/creation/protocol.ts`; no request (`creation`, `set-out`, `begin`, `resume`,
-`perform`, `travel`, `fight`, `attention`…) is a fact or a rule. The page's side is
+(`web/engine/engine-worker.ts`), so the page stays responsive whatever the engine is doing. The texts of the authored
+files (`data/`) are a third script, which the engine reads in when a text is first asked for, or once it has been idle
+for a while (`web/engine/authored-texts.ts`): read one through `Scenarios.source()`, which waits for them. The page
+and the engine talk only by messages: `Request` and `Frame` in `src/creation/protocol.ts`; no request (`creation`,
+`set-out`, `begin`, `resume`, `perform`, `travel`, `fight`, `attention`…) is a fact or a rule. The page's side is
 `web/reader/engine-client.ts`; it also runs a watchdog and a flight recorder for hangs. `EngineHost` holds the
-session, carries out a `perform` through `session.command`, and answers with a `Frame`. A fight pauses on each of
-the company's turns until the page sends a `fight` choice.
+session, carries out a `perform` through `session.command`, and answers with a `Frame`. A fight pauses on each of the
+company's turns until the page sends a `fight` choice.
 
 The terminal and the runner create their sessions through `DrawnWorld` or `PlaySession.start` and read
 `ScreenModel.of(done.projection())`. Every screen is an engine page, the title and creation included: creation is a
@@ -518,7 +520,8 @@ read (`KeptShape`, `src/kept/kept-shape.ts`; `KeptRecord`, `src/session/kept-rec
   conversation under way (so a game reopened mid-talk opens on the same talk), and the said-record.
 - The **transcript**: `{ scenario, seed, party, drawn?, steps }`. Each `TranscriptStep` is the command as sent, the
   player's fight choices, and a **digest** (`src/session/digest.ts`): a checksum of the world's facts and measures,
-  the hour, and each creature's health, level and experience.
+  the hour, and each creature's health, level and experience (`src/bodies-key.ts`, which reads again only the
+  creatures written since it was last asked).
 
 **In the browser** (`web/engine/kept-game.ts`, `web/reader/reader-store.ts`, `world-vault.ts`): the world a game is
 played in changes rarely, so it is kept once under a content key, in IndexedDB where available. The state, which

@@ -1,6 +1,7 @@
 import { describe, expect, it, spyOn } from 'bun:test';
 import { AimAgain } from '../../src/presentation/aim-again';
 import { AimAside } from '../../src/presentation/aim-aside';
+import { AimReason } from '../../src/presentation/aim-reason';
 import { AimStops } from '../../src/presentation/aim-stops';
 import type { Screen } from '../../src/presentation/screen-types';
 import { DeepSounds } from '../../src/world/deep/deep-sounds';
@@ -50,7 +51,7 @@ const stood = async (...ways: string[]) => {
 };
 describe('more hands wanted before a fight that whoever plays may well fall in', () => {
   it('are led to from where they are wanted', async () => {
-    expect(await stood()).toEqual({ gold: ['Up to the adit mouth'], said: wants });
+    expect(await stood()).toEqual({ gold: ['Out to the old bank'], said: wants });
   });
   it('are led to past what lies on the way to be had', async () => {
     expect(await stood('go(t__way_in,t__mouth)')).toEqual({ gold: ['To the old bank'], said: wants });
@@ -62,7 +63,7 @@ describe('more hands wanted before a fight that whoever plays may well fall in',
   // was never led back: nothing was kept of what it had waited on.
   it('are what the aim waits on as it is set aside there, asked again of where it was stopped', async () => {
     const t = await come(adit('', 'bear. Numbers 3'), 'go(t__way_in,t__mouth)', 'go(t__track,t__bank)');
-    const kept = spyOn(AimAside, 'kept').mockImplementation((_c, from) => from === 't__adit' ? wants : undefined);
+    const kept = spyOn(AimAside, 'kept').mockImplementation((_c, from) => from === 't__adit' ? AimReason.of(wants) : undefined);
     try { expect(AimAgain.waited(t.campaign)).toEqual({ from: 't__adit', hands: 2 }); } finally { kept.mockRestore(); }
   });
   // From another country the aim leads to the outside of the site alone, and what stopped it lies within.

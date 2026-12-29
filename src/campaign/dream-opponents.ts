@@ -89,6 +89,8 @@ export class DreamOpponents {
     const one = BandNoun.one(said), people = !!race && Content.playableRaces.includes(race);
     const kind = races.size > 1 ? undefined : people ? one && `the ${one}` : this.kind(Content.race(c.catalog, race!)?.name);
     const called = count === 1 ? said : kind;
+    // One of a kind that is called what its kind is ("the straw man") is in the list once, by itself.
+    if (race && said === this.kind(Content.race(c.catalog, race)?.name)) { found.delete(race); }
     found.set(id, { ...told, id, name: said, said, ...called ? { called } : {} });
   }
   // "the umber wolf", whatever article its author named the kind with.

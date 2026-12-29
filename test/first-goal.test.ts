@@ -83,7 +83,7 @@ describe('the first place after the road\'s meeting is answered', () => {
 
 describe('the three new origins', () => {
   // Each begins on the way into the first town, where someone is met on the road, and its aim is the place it names.
-  it.each([['map', /dead man.s map marks/], ['lost', /Look for your sister in/], ['courier', /Carry the sealed letter to/]])(
+  it.each([['map', /dead man.s map marks/], ['lost', /Look for your sister \w+ in/], ['courier', /Carry the sealed letter to/]])(
     '%s begins on the road in, with its aim', async (origin, said) => {
       const { frame } = await Begun.begin(origin as string);
       expect(frame.screen.place.id).toMatch(/_approach$/);

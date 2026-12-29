@@ -54,7 +54,7 @@ Module ombra "The Book of Faces" {
   Kind mo_cord_kind "a guest-cord of the Bare Brothers" is gear worth 0 weighing 0 described "A length of undyed rope the width of a finger, knotted nine times: one knot for each of the Quiets, tied loose, to be tightened by whoever has kept it. It is warm from a man's hand. It is the only thing the Brothers own that they were willing to give away.".
   Item mo_cord is mo_cord_kind at offstage.
   Topic mo_amery_masked with amery "Speak to Brother Amery" when masked(actor) and publicHours() {
-    Says "The Brother turns, and looks at the mask, and then very carefully at the wall behind it. 'The Brothers do not speak to masks,' he says, to the wall, 'and masks do not speak to the Brothers. It is the single article on which the Order and the city have agreed in three hundred years.' He goes back to the broom. 'I should take it as a kindness, if you would take it off before you come again. I do not say it to be answered.'".
+    Says "The Brother turns, and looks at the mask, and then carefully at the wall behind it. 'The Brothers do not speak to masks,' he says, to the wall, 'and masks do not speak to the Brothers. It is the single article on which the Order and the city have agreed in three hundred years.' He goes back to the broom. 'I should take it as a kindness, if you would take it off before you come again. I do not say it to be answered.'".
   }
   Topic mo_ask_in with amery "Ask Brother Amery to take you in as a guest of the Brothers" when not masked(actor) and not mo_vow(actor) and not mo_asked(actor) once {
     Says "'Take,' says Brother Amery. 'The Brothers do not take; we are found, like the weather. What is it you want of us? Everybody wants something of the Bare Brothers, it is the whole of our usefulness: a quiet corner, a burial, a bell.' He leans on the broom. 'Nine days. It will be nine days of being set exercises. It will not be pleasant, and at the end of it I will not be able to tell you that you passed. Convince me you are not here to be Bare in a better coat.' He does not look at the bell in the corner, which hangs fouled, and has hung so since the morning.".
@@ -254,7 +254,7 @@ Module ombra "The Book of Faces" {
     Requires able(actor) and company(actor) and at(actor, cloister_garth) and at(mo_wick, cloister_garth) and mo_open(mo_q5) and not mo_done(actor, mo_q5).
     Time 1 minute.
     On success { Assert mo_done(actor, mo_q5). Assert moQuiet(actor, mo_q5). Assert mo_wick_gone(actor). Assert at(mo_wick, offstage). }
-    Result "You say nothing. He looks at you for a moment, in case. Then he picks up the bundle and goes out through the garth door with his hood back, into the rain, and the door is a long time swinging after him. Somewhere in the cloister a Brother who saw him go has begun, very softly, to sweep. It is a thing the Rule is for, you suppose. You do not feel that it was for him.".
+    Result "You say nothing. He looks at you for a moment, in case. Then he picks up the bundle and goes out through the garth door with his hood back, into the rain, and the door is a long time swinging after him. Somewhere in the cloister a Brother who saw him go has begun, softly, to sweep. It is a thing the Rule is for, you suppose. You do not feel that it was for him.".
   }
   // ── 6. The Hoard: the Flood, and the Order's last sacks ────────────────────────────────────────────────────────────────
   // To hoard. The Flood sends the low islands up the hill to the cloister; the Order's last store is for the ninth night,

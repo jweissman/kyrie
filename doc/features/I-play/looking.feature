@@ -32,7 +32,7 @@ Feature: Looking, searching and reading a place
     Wanted: Look, Examine, Search and sustained Explore as distinct acts in the existing vocabulary; something worth
       doing in an ordinary scene without a dungeon or a golden undertaking; the four promoted kept, further
       exploration through lenses and expanded acts
-    Spec: test/small/exploring.test.ts
+    Spec: test/exploring.test.ts
     In: the wild beside the first town
     Test: has something come of the first three explorings in every kind of country
     Status: closed (24 Dec, triage-1224), clause by clause. Four acts, each its own: Look (look_closely, probing.kyr;
@@ -70,7 +70,7 @@ Feature: Looking, searching and reading a place
     Status: open (19 Nov, re-checked)
     How: no Kyr fixture or terminal walk yet proves repeat exploration, persistent discovery, conditional encounters
       or skill-sensitive observation together; it waited on RI-02's Explore, which is there now, its finds each kept
-      once come on (OR-8560; test/small/exploring, on a fragment)
+      once come on (OR-8560; test/exploring, on a fragment)
     When: M21, playability
 
   @OR-1201 @P2 @requirement

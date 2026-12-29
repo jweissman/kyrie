@@ -2,6 +2,7 @@
 // A Kyr template (see src/world/kyr-template.ts), written for the residents of every generated settlement (see
 // src/world/community/community-writer.ts, which decides who knows what and who is troubled by what). {r} is the
 // resident's id and {name} their name. Change what is said or what is paid here; nothing in the engine needs to change.
+:: matter "Ask {name} what the matter is"
 --- willow
   // Someone whose work is by the water knows where the willow grows: {places} the waters nearest it.
   Entity {r}_willows: fact "Willows grow by the water on {places}: willow bark breaks a fever.".
@@ -24,13 +25,13 @@
   Objective {goat}_lead when {goat}_asked() and following({goat}, party) until cameHome({goat}) toward {green} "Bring {goatname} home to {name}.".
 --- road
   // Up the road to {other}.
-  Topic {r}_goat with {r} "Ask {name} what the matter is" when not cameHome({goat}) once {
+  Topic {r}_goat with {r} {!matter} when not cameHome({goat}) once {
     Says "'{goatname} has had her tether through again,' says {name}. 'She'll be off up the road to {other}, eating somebody's hedge. If you see her, bring her home.'".
     On discuss { Assert {goat}_asked(). }
   }
 --- garden
   // Where no road is free for her: in the town.
-  Topic {r}_goat with {r} "Ask {name} what the matter is" when not cameHome({goat}) once {
+  Topic {r}_goat with {r} {!matter} when not cameHome({goat}) once {
     Says "'{goatname} has had her tether through again,' says {name}. 'She will be in somebody's garden. If you see her, bring her home.'".
     On discuss { Assert {goat}_asked(). }
   }
@@ -42,7 +43,7 @@
   Initially Assert wants({r}, {wants}). Relation {r}_asked().
   Objective {r}_want when {r}_asked() and not holding(party, {wants}) until grateful({r}, party) toward {shop} "Get {name} a {thing}.".
   Objective {r}_bring when {r}_asked() and holding(party, {wants}) until grateful({r}, party) toward {r} "Give {name} the {thing}.".
-  Topic {r}_wants with {r} "Ask {name} what the matter is" when not grateful({r}, party) once {
+  Topic {r}_wants with {r} {!matter} when not grateful({r}, party) once {
     Says "'I need a {thing},' says {name}. 'If you can get one, I'd pay you back and a bit over.'".
     On discuss { Assert {r}_asked(). }
   }

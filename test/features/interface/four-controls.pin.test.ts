@@ -52,11 +52,10 @@ describe('Interface › The question\'s controls', () => {
     expect(second.rows.length).toBeLessThanOrEqual(4);
     expect(second.controls.map(c => c.id)).not.toContain(PlaceQuestion.back);
     expect(second.back?.command).toBe('focus:page:0');
-    // A page past the four: Back the last of the rows, the fourth at most (OR-8724: the way back off the rail and in
-    // the menu).
-    expect(MenuCensus.html(page(1))).toMatch(/<ol[^>]*class="led[^"]*"(?:(?!<\/ol>)[\s\S])*data-choice="place:back"/);
-    expect(second.rows.at(-1)?.id).toBe(PlaceQuestion.back);
-    // The terminal: the way back as back; the one list: the acts (the way back the last of them), the controls,
+    // A page past the four: Back the × in the page's corner, and no row (WayOut, DR-540).
+    expect(MenuCensus.html(page(1))).toMatch(/data-control="page-away" data-action="place:back"/);
+    expect(second.rows.map(r => r.id)).not.toContain(PlaceQuestion.back);
+    // The terminal: the way back as back; the one list: the acts, the controls,
     // then the person lens, which the page's two dresses give to the party's aside.
     const said = TerminalPlace.offered(second, new Map(), { all: [], shown: [] });
     expect(said?.back?.command).toBe('focus:page:0');

@@ -12,7 +12,7 @@ SITUATION slack-shaft-scene at shaft_head
 *The foot of a very long stair. The light here has no source: it is level, pale and shadowless, like the light inside a page. The walls are the black metal of the square, ruled with fine lines at a spacing that your eye keeps trying to read as writing, and above, a great way up, a square of ordinary gold lamplight.*
 ---
 SITUATION slack-quay-scene at hours_quay
-[id slack_quay_scene] *A quay of black metal under a ruled sky: not stars, lines, pale on pale, ruling the dome from edge to edge and very slowly sliding. There is no water. Where the water should be there is a level surface of something like slack tide, still, bright and without depth, in which the ruled sky is reflected exactly, so that you seem to stand on the lip of a second sky.*
+[id slack_quay_scene] *A quay of black metal under a ruled sky: not stars, lines, pale on pale, ruling the dome from edge to edge and slowly sliding. There is no water. Where the water should be there is a level surface of something like slack tide, still, bright and without depth, in which the ruled sky is reflected exactly, so that you seem to stand on the lip of a second sky.*
 [id quay_ship] [if remainder is at hours_quay] *A ship lies against the quay. She is long and low and the colour of old paper, with a single mast and sails that are not cloth; and along her side, in marks no one reads, and under them in Aenean capitals, a name: RELIQUA.*
 [id quay_gone] [unless remainder is at hours_quay] *The quay is bare. A ring in it, big as a wheel, has had a rope on it recently.*
 ---

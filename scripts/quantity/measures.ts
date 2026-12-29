@@ -178,16 +178,17 @@ export class QuantityMeasures {
         + 'beside it every generated placement; may only rise', read: 'bestiary' },
     // The adventures' prose and dialogue, as `kyrie stats` counts them (the owner, 14 December: "50k+ lines of prose?
     // What is happening here, that's so much? … we should target _maybe_ 10k, I think it's a ratchet for now").
-    { id: 'texts', label: '10. Prose and dialogue texts of the adventures', kind: 'down',
+    { id: 'texts', label: '10. Prose and dialogue texts of the adventures', kind: 'report',
       why: 'the corpus had grown to 21,159 texts and 1.17 million words, most of it met by no walk; held to fall, '
         + 'toward ten thousand (targets.json), by cutting and by stories decomposed into reusable situations',
       read: 'texts' },
+    // Both reported and held to nothing since 29 December (DR-551).
     // The corpus in words, the one count (scripts/corpus-words.ts, OR-9584): what a player reads in data's Kyr,
     // templates and scene scripts alike, the scripts lowered by the compiler. Re-pinned once, 22 December, from
     // 1,165,193 (the adventures' compiled prose and dialogue, which counted neither choices' labels, the situations,
     // the generation nor the scene scripts' Person pages) to the one count; the owner's budget is half a million (21
     // December, OR-9211), superseding the million of 14 December.
-    { id: 'words', label: '10. Words of the corpus a player reads (the one count)', kind: 'down',
+    { id: 'words', label: '10. Words of the corpus a player reads (the one count)', kind: 'report',
       why: 'half a million words is the corpus\'s budget (the owner, 21 December): the start and the heap pay for every '
         + 'word installed, and most of the corpus is met by no walk; re-pinned once when the scene scripts were counted',
       read: 'words' },
@@ -241,7 +242,9 @@ export class QuantityMeasures {
         + 'carried on, 99 for none. The band is not met: over eleven lives it read 12 where three had read 3, so it '
         + 'is held by what it reads and may only fall, until OR-10550 is met', read: 'rung2' },
     { id: 'bought', label: '3. One expedition\'s best take against a rung\'s whole shelf (%, the most)', kind: 'band',
-      ceiling: 100, why: 'no rung bought out by one expedition (OR-1124)', read: 'bought' },
+      ceiling: 100, why: 'no rung bought out by one expedition (OR-1124); the median of each life\'s own best take, as '
+        + 'the fifth\'s is (OR-1622), so that it names what a life did: read off the median purse until 29 December, '
+        + 'it had stepped from one life\'s purse to another\'s', read: 'bought' },
     // The dungeon's treasure by level, against the ladder (OR-1129): each level's take pays the rung of its depth.
     { id: 'take1', label: '3. Coin and what a dealer pays for the first level of the reference dungeon', kind: 'band',
       floor: 26, ceiling: 250, why: 'the first level pays the first rung (26 to 250), so that the next rung is a '
@@ -289,8 +292,9 @@ export class QuantityMeasures {
       why: 'even off the Gladiator start and not led along the core loop, a combat a day of game time at least (the '
         + 'owner, 1 December, who had said one or two; ten times the fights since the 28th: DR-397): the census walks\' fights over their game time, pooled (a fight too rare to read a '
         + 'rate from one walk\'s hours), off the first dungeon, the core loop\'s own, where the page\'s gold now leads '
-        + 'every new life (OR-1501; OR-7128: a1\'s two hours below had read as 15 fights a day); each walk\'s, its time '
-        + 'below, and the five-expedition lives\', said beside it', read: 'daily' },
+        + 'every new life (OR-1501; OR-7128: a1\'s two hours below had read as 15 fights a day), and off the nights slept '
+        + 'in the town for the fights there (OR-12097); each walk\'s, its time below, those nights and the '
+        + 'five-expedition lives\', said beside it', read: 'daily' },
     { id: 'exposure', label: '5. Atlas colours both offered and taken, walked (median, of 5)', kind: 'report',
       why: 'a life meets every kind of opportunity and takes some of each (the owner, 1 December: "exposure to the '
         + 'different Atlas colours"); each colour\'s rows offered and taken said; a floor where one is clearly too low',

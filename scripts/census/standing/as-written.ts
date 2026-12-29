@@ -72,8 +72,10 @@ export class AsWritten {
         const [name, rest, raw, hole, at] = found as [string?, string?, string?, string?, number?];
         if (whole === '"') { quoted = !quoted; return whole; }
         if (name) { return `{${name}${rest}}`; }
-        // Put in after a condition ("hail(party){after}"), a further one, or none: read without it.
-        if (hole && !quoted && body[at! - 1] === ')') { return ''; }
+        // Put in after a condition ("hail(party){after}"), a further one, or none, or after a clause's end ("Species
+        // rat.{runts}"), a further clause: read without it. Alone in brackets where a condition stands, a condition.
+        if (hole && !quoted && /[).]$/.test(body.slice(0, at))) { return ''; }
+        if (hole && !quoted && /(?:when|and|or|not) \($/.test(body.slice(0, at)) && body[at! + whole.length] === ')') { return 'true'; }
         // Where a number is asked (Numbers {count}, at {x}, {y}), a number.
         if (hole && !raw && !quoted && (/^[xy]$/.test(hole) || /\b(?:Numbers|Level|worth) $/.test(body.slice(0, at)))) { return '1'; }
         return !hole ? whole : raw && !quoted ? this.hole : quoted ? `{${hole}}` : hole;

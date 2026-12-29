@@ -19,6 +19,8 @@ import text from '../../data/generation/scenes/borders.kyrt' with { type: 'text'
 // country beyond is called and what kind of country it is, and little more; what is there is drawn the first time a
 // company goes on (see Frontier).
 type Beyond = NonNullable<NonNullable<Region['beyond']>[Border['side']]>;
+// Whoever of a town hears the road's news, where they are found, and what stands in front of them there.
+interface Hearer { who: string; place: string; bar: string }
 export class RegionBorders {
   static readonly template = KyrTemplates.parse(text);
   static lines(region: Region): string[] {
@@ -57,8 +59,8 @@ export class RegionBorders {
     // goes (a generated neighbour's had been "the eastern edge of Acornweald", and a lead to Thrume, by Highfells,
     // "Set out for the southern edge of Acornweald": the navigation review); the country's edge where none is known.
     const edge = beyond ? `the march-stone of ${beyond.name}` : `the ${b.side}ern edge of ${region.name}`;
-    return [...this.edge(b, { id, from: from.id, country: q(`the ${b.side}ern marches of ${region.name}`),
-      called: q(edge), road: q(`the old road ${b.side}`), seen: q(`${mark}${there}`) }),
+    return [...this.edge(b, { id, from: ReferenceSettlement.gate(region, from),
+      country: q(`the ${b.side}ern marches of ${region.name}`), called: q(edge), road: q(`the old road ${b.side}`), seen: q(`${mark}${there}`) }),
       ...this.rumour({ room: this.room(b), way: `the road ${b.side}`, seat: b.seat }, beyond, region)];
   }
   // Where the road comes down to a great sea (see WorldShape): the shore, named for the sea and seen from it, and no
@@ -66,8 +68,8 @@ export class RegionBorders {
   private static shore(b: Border, region: Region, sea: string): string[] {
     const q = JSON.stringify, id = this.room(b), at = borders.shore;
     const from = this.from(region, b.seat, b.road), seen = new Draw(`${RegionKey.of(region)}:shore:${b.side}`).pick(at.seen);
-    return this.edge(b, { id, from: from.id, country: q(`the ${b.side}ern shore of ${region.name}`),
-      called: q(this.said(at.room, region, sea)), road: q(at.road.replaceAll('{side}', b.side)),
+    return this.edge(b, { id, from: ReferenceSettlement.gate(region, from),
+      country: q(`the ${b.side}ern shore of ${region.name}`), called: q(this.said(at.room, region, sea)), road: q(at.road.replaceAll('{side}', b.side)),
       seen: q(this.said(seen, region, sea)) });
   }
   // The march or the shore itself (data/generation/scenes/borders.kyrt), its road out taking the road's time.
@@ -89,18 +91,23 @@ export class RegionBorders {
     const q = JSON.stringify, id = `${b.room}_beyond`, seat = region.settlements[b.seat]!;
     // Once the country marks what is said of it old news (seen through), it is not passed on as news.
     const fresh = this.remembers(beyond) ? 'fresh' : '';
-    const lines = [...this.kyr('heard', { id, heard: q(beyond.heard), room: b.room }), ...this.ways(id, beyond),
+    const lines = [...this.kyr('heard', { id, heard: q(beyond.heard), room: b.room, go: q(`Go to ${beyond.name}.`) }),
+      ...this.ways(id, beyond),
       ...beyond.notice ? this.notice(b, beyond, region) : []];
-    // Not asked of in the reference game's town, which hears of nothing out in the country but its old woods (the
+    // Not asked of in the town a life begins in, which hears of nothing out in the country but its old woods (the
     // owner, 26 November: no "incredibly specific questions about the world" before anything grounds them); it gives
-    // one grounded lead to each province once the company is back from the deep, and only so (RegionGates.leads).
-    for (const s of ReferenceSettlement.others(region)) {
-      const keeper = `${s.id}_innkeeper`, about = beyond.topic ?? b.way;
-      const directions = s === seat ? '' : ` '${seat.name} is where ${b.way} goes out from,' {${keeper}} adds.`;
-      const says = beyond.rumour.replaceAll('{keeper}', `{${keeper}}`) + directions;
-      lines.push(...this.kyr('told', { id, sid: s.id, title: q(`Ask {${keeper}} about ${about}`), says: q(says), fresh }),
-        ...this.back(b, beyond, { sid: s.id,
-          place: SettlementWriter.standing(region, s, 'innkeeper'), posted: this.posted(region, beyond!).includes(s) }));
+    // one grounded lead to each province once the company is back from the deep, and only so (RegionGates.leads). A
+    // country seen through is told of there as in every town, and there it is an aim (DR-508, OR-13244): no story had
+    // been told of where its company lives.
+    const home = ReferenceSettlement.of(region);
+    for (const s of region.settlements) {
+      const by = this.hearer(region, s), { who } = by, about = beyond.topic ?? b.way;
+      const directions = s === seat ? '' : ` '${seat.name} is where ${b.way} goes out from,' {${who}} adds.`;
+      const says = this.heard(beyond.rumour, by) + directions;
+      lines.push(...s === home ? [] : this.kyr('told', { id, sid: s.id, who, title: q(`Ask {${who}} about ${about}`),
+        says: q(says), fresh }),
+      ...this.back(b, beyond, { sid: s.id, by, home: s === home,
+        posted: this.posted(region, beyond!).includes(s) }));
     }
     return lines;
   }
@@ -192,15 +199,31 @@ export class RegionBorders {
   static words(id: string, after: After | undefined): string[] {
     return [id, ...Object.keys(after?.by ?? {}).map(k => `${id}_${k}`)];
   }
+  // Whoever of a settlement the news of the road is had from and brought to, by their work there: who lodges
+  // travellers, and where nobody does, who buys of them; where they are found; and a country's words of them as they
+  // say it: {keeper} their name, {bar} what stands in front of them by what they live by (borders.json's bar), since
+  // whoever heals has no bar to lean on, nor has a trader (OR-13246).
+  private static hearer(region: Region, s: Region['settlements'][number]): Hearer {
+    const role = (['innkeeper', 'merchant'] as const).find(r => s[r]) ?? 'innkeeper';
+    return { who: `${s.id}_${role}`, place: SettlementWriter.standing(region, s, role),
+      bar: borders.bar[SettlementWriter.livesBy(region, s, role)] };
+  }
+  private static heard(text: string, { who, bar }: Hearer): string {
+    return text.replaceAll('{keeper}', `{${who}}`).replaceAll('{bar}', bar);
+  }
+  // What a tale is worth to whoever hears it (the template's onTheHouse), said after it.
+  private static readonly bed = "'There is a bed for you here tonight,' {keeper} says, 'and nothing to pay.'";
   // The company back from a country seen through, told what the road brought down of it before the company says its
   // own part: the report and the company's own history, said apart (a world that remembers). The notice comes down.
   private static back(b: { room: string }, beyond: NonNullable<NonNullable<Region['beyond']>[Border['side']]>,
-    { sid, place, posted }: { sid: string; place: string; posted: boolean }) {
+    { sid, by, home, posted }: { sid: string; by: Hearer; home: boolean; posted: boolean }) {
     if (!this.remembers(beyond)) { return []; }
-    const q = JSON.stringify, id = `${b.room}_beyond`, keeper = `${sid}_innkeeper`;
+    const q = JSON.stringify, id = `${b.room}_beyond`, { who, place } = by, been = `Tell {${who}} you have been to ${beyond!.name}`;
     const notice = beyond.notice && posted ? `${b.room}_notice_${sid}` : '';
-    const title = q(`Tell {${keeper}} you have been to ${beyond!.name}`);
-    return this.afters(id, beyond!.after!).flatMap(a => this.kyr('back', { topic: `${id}_back_${sid}${a.key}`, sid,
-      title, id, when: a.when, says: q(a.told.replaceAll('{keeper}', `{${keeper}}`)), notice, place }));
+    const afters = this.afters(id, beyond!.after!).map(a => ({ ...a, topic: `${id}_back_${sid}${a.key}` }));
+    return [...afters.flatMap(a => this.kyr('back', { topic: a.topic, who, title: q(been), id, when: a.when,
+      says: q(this.heard(`${a.told} ${this.bed}`, by)), notice, place })),
+    ...home ? this.kyr('home', { id, sid, who, place, aim: q(`${been}, and how it went.`),
+      told: afters.map(a => `done(${a.topic})`).join(' or ') }) : []];
   }
 }

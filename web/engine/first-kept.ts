@@ -25,12 +25,19 @@ export class FirstKept {
   static readonly indexKey = 'index';
   static readonly version = 1;
   // What Set out now asks of the engine, one after another: the country, the life, and the setting out. The site's
-  // build, the page and the specs ask them here, so that what is kept is the answer to what the page asks.
+  // build and the specs ask them here, so that what is kept is the answer to what the page asks.
   static async asked(of: FirstAsk, ask: Asking): Promise<FirstAnswers> {
     const setting = await ask({ kind: 'world', seed: of.seed }) as Setting;
     const creation = await ask({ kind: 'creation' }) as CreationState;
     const frame = await ask({ kind: 'set-out', rolled: true, apart: of.apart }) as Frame;
     return { setting, creation, frame };
+  }
+  // What the page asks of the engine behind the first frame kept, the country and the setting out alone: the life's own
+  // page is kept with that frame and read by nothing in the engine, and its making had stood between Play and the first
+  // press answered, a tenth of the wait (OR-13225).
+  static async behind(of: FirstAsk, ask: Asking): Promise<Frame> {
+    await ask({ kind: 'world', seed: of.seed });
+    return await ask({ kind: 'set-out', rolled: true, apart: of.apart }) as Frame;
   }
   // A frame as it is compared: all of it but how long it took, which is no part of what it says.
   static said(frame: Frame): string { return JSON.stringify({ ...frame, timing: undefined }); }

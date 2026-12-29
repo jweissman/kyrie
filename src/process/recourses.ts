@@ -78,7 +78,7 @@ export class Recourses {
     const { first, dear } = this.sought(from, known), bar = this.bar(from, aim, known, first);
     if (!bar) { return undefined; }
     const alone = bar.by === 'band' && bar.why === 'beyond' && this.grounds(from, aim).alone;
-    const led = this.led(from, first, known), hand = led && alone ? this.near(led, known) : led;
+    const led = this.led(from, first, known), hand = led && (alone || bar.by === 'site') ? this.near(led, known) : led;
     return this.kept(from, { of: aim.id, ...bar, ...hand ? { hand } : alone && dear ? { dear } : {} });
   }
   // Whoever holds the place the company stands in against its going on (Demands; OR-5903), and the act that meets them.
@@ -208,7 +208,9 @@ export class Recourses {
     const ranked: Hand[][] = [[], [], []], { possible, dear } = Companions.among(from);
     for (const who of possible) {
       const at = known.where(who), hire = at ? Companions.hire(from.world, who) : 0;
-      if (!at || hire > purse) { continue; }
+      // Told of here, and not here to be seen: they are nowhere it knows (OR-13290: on a village's green, the one its
+      // board had looking for work in the taproom, the need had named him and not whoever sat on the well).
+      if (!at || hire > purse || (at === here && from.world.one('at', who) !== here)) { continue; }
       ranked[at === here ? 0 : known.met(who) ? 1 : 2]!.push({ who, at, ...hire > 0 ? { paid: true as const } : {} });
     }
     const more = dear.flatMap(who => {

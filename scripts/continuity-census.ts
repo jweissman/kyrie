@@ -1,4 +1,5 @@
 import { Membership } from '../src/campaign/membership';
+import { Engaged } from '../src/presentation/engaged';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { PlayTool } from '../src/cli/play-tool';
 import { Runner, type Said } from '../src/cli/runner';
@@ -60,10 +61,11 @@ const walks: Walk[] = [
   { name: 'mage', as: 'elf/mage/Ilse/scholar', lines: 'doc/architecture/mission-22/cold/cold-5-lines.txt' },
   { name: 'gold', as: 'human/warrior/Wenna', steps: 80 }];
 // And the occasions, not threats, engaged in for the focus invariant (the golden walks hold none): the riddle, and Fog
-// at Morwen Ashlock's table in the reference town (OR-6160).
+// at Morwen Ashlock's table in the inn of a1's first town (OR-6160). Each is engaged in, or it measures nothing: the
+// table's had walked a village with no inn, and never sat down (OR-13490, test/continuity-occasions).
 const occasions: Walk[] = [{ name: 'riddle', as: 'human/warrior/Wenna',
   lines: 'doc/architecture/mission-22/golden/riddle-walk.txt' },
-{ name: 'table', as: 'human/warrior/Wenna', world: 's0', lines: 'doc/architecture/mission-22/golden/table-walk.txt' }];
+{ name: 'table', as: 'human/warrior/Wenna', world: 'a1', lines: 'doc/architecture/mission-22/golden/table-walk.txt' }];
 // And lives begun as creation begins them, followed by the gold (GoldRounds), for the telling's contract alone
 // (ToldContract, OR-10066): the cold runs' world and opening (talirawe, the oubliette: careful-reader v3), and two of
 // the gold's lives on s0 (a thief whose companion falls; a prince's mage), eighty moves each.
@@ -99,16 +101,18 @@ export class ContinuityCensus {
   }
   // Whether each act teaches, as its blue says (Attest.reply, of the Outcome: OR-206): tried and undone, by what the
   // company knows after it beyond what an hour idle would have brought it (the town's dogs heard while the riddle was
-  // listened to are the hour's); and the Outcome's prediction against what was learned, where the act came off (an
-  // act with a check is read on its success: a failure teaching nothing is that contingency, not a breach).
+  // listened to are the hour's) and beyond the record of what it has itself done (Outcome.made: PL-03); and the
+  // Outcome's prediction against what was learned, where the act came off (an act with a check is read on its success:
+  // a failure teaching nothing is that contingency, not a breach).
   private static tried(s: PlaySession, replies: Choice[], at: At): Breach[] {
     const g = Glanced.of(s).glance, out: Breach[] = [], c = s.campaign, idle = this.idle(s);
     for (const r of replies.filter(x => !/^talk_to\(/.test(x.command ?? ''))) {
       const blue = Attest.reply(g, r).some(w => w.aspects.includes('knowledge')), before = this.facts(s);
       const op = this.operator(s, r.command!), predicted = op ? Outcome.taught(c.module, c.world, op, 'party') : [];
+      const made = Outcome.made(op?.success ?? []);
       let result: string;
       try { result = c.execute(r.command!).result; } catch { continue; }
-      const learned = [...this.facts(s)].filter(f => !before.has(f) && !idle.has(f));
+      const learned = [...this.facts(s)].filter(f => !before.has(f) && !idle.has(f) && !made.has(f));
       c.undo();
       const taught = learned.length > 0, contingent = result === 'failure' && blue && predicted.length > 0;
       if (blue !== taught && !contingent) {
@@ -320,7 +324,10 @@ export class ContinuityCensus {
     const rows = RunnerOffer.flat([...said.offer.primary, ...said.offer.rest]), threat = !!screen.warned;
     const acts = new Set(rows.map(o => RunnerOffer.act(o))), at = { ...where, invariant: 'focus' };
     const by = screen.warned?.id ?? screen.engaged?.id;
-    const stray = rows.filter(o => /^(travel:|view:map|follow:)/.test(RunnerOffer.act(o))
+    // The way back a company warned off in open country came by is a journey of one leg, and is offered (OR-12097).
+    const back = new Set(screen.exits.flatMap(e => Engaged.flight(screen, e.id)?.command ?? []));
+    const others = rows.filter(o => !back.has(RunnerOffer.act(o)));
+    const stray = others.filter(o => /^(travel:|view:map|follow:)/.test(RunnerOffer.act(o))
       || (/^wait/.test(RunnerOffer.act(o)) && !(threat && RunnerOffer.act(o) === 'wait')));
     const out: Breach[] = stray.map(o => ({ ...at, what: `offered beside ${by}: ${o.label}` }));
     const leaves = [...acts].some(a => /^go\(/.test(a) || (threat && a === 'wait'));

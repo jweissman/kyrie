@@ -861,7 +861,7 @@
     { "id": "address.again.monk", "when": { "moment": "again", "calling": "monk" }, "text": "{Actor} [nod|nods] to you, and [let|lets] the quiet go on a while." },
     { "id": "address.inn.ranger", "when": { "moment": "first", "calling": "ranger", "house": "inn" }, "speech": true, "text": "‘Mud off at the step,’ [say|says] {actor}. ‘You’ve come in by the woods.’" },
     { "id": "address.shop.ranger", "when": { "moment": "first", "calling": "ranger", "house": "shop" }, "speech": true, "text": "{Actor} [sniff|sniffs]. ‘Wood smoke. You’ve been sleeping out.’" },
-    { "id": "address.shrine.ranger", "when": { "moment": "first", "calling": "ranger", "house": "shrine" }, "speech": true, "text": "‘You’ll have your own church, out there,’ [say|says] {actor}. ‘This one has a roof.’" },
+    { "id": "address.shrine.ranger", "when": { "moment": "first", "calling": "ranger", "house": "shrine" }, "speech": true, "text": "‘You’ll have your own church, out there,’ [say|says] {actor}. ‘This one has walls.’" },
     { "id": "address.first.ranger", "when": { "moment": "first", "calling": "ranger" }, "speech": true, "text": "‘You walk quiet,’ [say|says] {actor}. ‘I never heard you come.’" },
     { "id": "address.again.ranger", "when": { "moment": "again", "calling": "ranger" }, "speech": true, "text": "‘So the woods let you go again,’ [say|says] {actor}." },
     { "id": "address.inn.commoner", "when": { "moment": "first", "station": "commoner", "house": "inn" }, "speech": true, "text": "‘Back door, next time,’ [say|says] {actor}. ‘Well, you’re in now.’" },

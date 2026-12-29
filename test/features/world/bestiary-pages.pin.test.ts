@@ -45,14 +45,14 @@ describe('World › The bestiary read as a design instrument', () => {
     }
     const discerner = article(html.chapter(chapter('creatures')), 'species-discerner');
     expect(discerner).toContain('<b class="rule-name">Spells a day.</b>');
-    expect(discerner).toContain('<a class="wikilink spell" href="magic.html?entry=ability-charm">Charm Person</a>');
+    expect(discerner).toContain('<a class="wikilink spell" href="ability-charm.html">Charm Person</a>');
     // What is its own stays told whole: its scream.
     expect(discerner).toContain('<b class="rule-name">Scream.</b> Every enemy is <a class="wikilink" '
-      + 'href="conditions.html?entry=condition-fear">frightened</a>');
+      + 'href="condition-fear.html">frightened</a>');
   });
   it('heads a creature\'s traits "Feats", each still a link, in the book apart and in the frame (OR-9725)', () => {
     const discerner = article(html.chapter(chapter('creatures')), 'species-discerner');
-    expect(discerner).toContain('<p class="see"><span class="label">Feats</span> <a href="creatures.html?entry=trait-outsider">');
+    expect(discerner).toContain('<p class="see"><span class="label">Feats</span> <a href="trait-outsider.html">');
     expect(discerner).not.toContain('See also');
     const page = BookPages.page(BookEntries.entry('species-discerner'), { book: data }, now, true);
     expect(page.rows.find(r => r.id === 'see:trait-outsider')?.group).toBe('Feats');
@@ -69,10 +69,10 @@ describe('World › The bestiary read as a design instrument', () => {
     expect(gathering).toContain(`<dt class="label">Holds</dt><dd>${n} entries in `);
     expect(gathering).toMatch(/<dt class="label">The most<\/dt><dd>Beasts \(\d+\)/);
     expect(gathering).toMatch(/<dt class="label">Met most in<\/dt><dd>[a-z]/);
-    expect(gathering.match(/<a class="plate" href="creatures\.html\?entry=species-/g)?.length).toBe(4);
+    expect(gathering.match(/<a class="plate" href="species-[a-z-]+\.html"/g)?.length).toBe(4);
     const bestiary = html.bookPage(EncyclopediaBooks.byId('bestiary')!);
     expect(bestiary).toMatch(/<section class="gathering book-frieze" aria-label="From its pages"><a class="plate"/);
-    expect(bestiary).toContain('href="plants.html?entry=plant-');
+    expect(bestiary).toContain('href="plant-');
     // In the frame, the subject's own page leads with the same gathering, and the plate it opens with (OR-10941); a
     // subject with no such plate, with one of its entries'.
     const page = BookPages.page(BookEntries.chapter('creatures'), { book: data }, now, true);

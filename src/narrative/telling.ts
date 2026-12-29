@@ -44,9 +44,14 @@ export class Telling {
       ...talking ? [] : Telling.deferred(campaign, event, company, petted)]
       .filter(h => !talking || h.kind !== 'greet' || h.actor === Telling.spokenTo(campaign, event))
       .filter(h => this.priority[h.kind] !== undefined)
+      // Nor does one who spoke within the hour take being asked something as being spoken to again: they answer it (a
+      // talk is over with its last answer: OR-13285. "'Again,' says Finnan, as a thing noted" had followed one).
+      .filter(h => h.kind !== 'address' || !action?.topic || !Telling.lately(campaign, event, h.actor))
       .filter(h => !(h.kind === 'part' && home.has(h.actor)))
-      // Taking leave is a farewell; walking off from someone mid-word is not.
-      .filter(h => h.kind !== 'farewell' || action?.schema === 'take_leave')
+      // Their question left unanswered is remarked on (take_leave). A talk over any other way is told by what they say
+      // of their own as it is, and by nothing where they come along, or in a fight (OR-13285).
+      .filter(h => h.kind !== 'farewell' || action?.schema === 'take_leave' || (!event.combat.length
+        && this.words(campaign, 'farewelling', h.actor ?? '').length > 0 && !VoiceContext.along(campaign, h.actor ?? '', company)))
       // The dead and the senseless say nothing at all.
       .filter(h => !h.actor || !this.silent(campaign, h.actor))
       .filter(h => !(['turn', 'object', 'part'].includes(h.kind) && this.named(campaign, said, h.actor ?? '')))
@@ -79,6 +84,9 @@ export class Telling {
   private static talking(campaign: CampaignView, action: string): boolean {
     const op = campaign.operator(action);
     return !!op?.topic || op?.schema === 'talk_to';
+  }
+  private static lately(campaign: CampaignView, event: CampaignEvent, actor?: string): boolean {
+    return campaign.history.some(e => e !== event && !!actor && e.speaker === actor && event.elapsed - e.elapsed < 6);
   }
   private static spokenTo(campaign: CampaignView, event: CampaignEvent): string | undefined {
     const op = campaign.operator(event.action);
@@ -152,10 +160,17 @@ export class Telling {
     const known = new Set(before.flatMap(e => campaign.changed(e).changes.flatMap(c => c.sign === '+'
       && ties[c.name] && c.value === undefined && c.args.length === 2 && c.args[1] === company
       && whom.has(c.args[0]!) ? [`${ties[c.name]!}:${c.args[0]!}`] : [])));
+    // Heard too is whoever has told it something, unasked, since it came where it stands: the shrine's keeper, who had
+    // thanked a ranger for the quiet under her floor, had then told her "You'll have your own church, out there", as to
+    // a stranger (returner-v3-3, P50 and P51; OR-12253).
+    const came = before.findLastIndex(e => campaign.changed(e).changes.some(c => c.sign === '+' && c.name === 'at'
+      && c.args[0] === company));
+    const told = before.slice(Math.max(0, came)).flatMap(e => campaign.changed(e).changes.flatMap(c => c.sign === '+'
+      && c.name === 'toldBy' && c.args[0] === company && whom.has(c.args[1]!) ? [`heard:${c.args[1]!}`] : []));
     // Or has already answered something put to them: Gek, who gave her job and her key to a question asked before any
     // greeting, had then said "I don't know you" (cold play 5, CL-36).
     const answered = new Set(before.map(e => e.speaker).filter((x): x is string => !!x));
-    return [...known, ...actors.filter(a => answered.has(a)).map(a => `met:${a}`)];
+    return [...known, ...told, ...actors.filter(a => answered.has(a)).map(a => `met:${a}`)];
   }
   // Whoever has nobody in them still standing (a sergeant cut down, a band all fallen). Not a group gone into the
   // company: a recruit's own band is done with when they join, and they say so.

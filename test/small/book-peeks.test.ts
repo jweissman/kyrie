@@ -1,8 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import { CanonVocabulary } from '../../src/canon/canon-vocabulary';
-import { CatalogContext } from '../../src/item-catalog';
-import { Handbooks } from '../../src/handbook/handbooks';
-import { HandbookPublisher } from '../../src/handbook/publish';
+import { BookRepetition } from '../../scripts/book-repetition';
 import { EncyclopediaHtml } from '../../src/handbook/encyclopedia-html';
 import { EncyclopediaData } from '../../src/handbook/encyclopedia-data';
 import { EncyclopediaPeeks } from '../../src/handbook/encyclopedia-peeks';
@@ -14,7 +11,7 @@ import { BookEntries } from '../../src/creation/book-entries';
 // modal hover on wikilinks within the encyclopedia? (This is after all an interaction design element we want in the
 // main app flow)"; OR-9990): the head from the engine's entry data (BookPeek), the same in the book apart and in the
 // frame, set under the line it is read from, on the paper itself, taking no pointer.
-const book = HandbookPublisher.book(new Handbooks(process.cwd(), CanonVocabulary.context(), CatalogContext.canon));
+const book = BookRepetition.book();
 const data = new EncyclopediaData(book).data(), now = { size: 'usual', rolls: 'shown', render: 'painted' } as const;
 describe('the books\' peeks', () => {
   it('heads an entry by its name, what it is and its first sentence, cut short where it runs long', () => {
@@ -29,7 +26,7 @@ describe('the books\' peeks', () => {
     const heads = JSON.parse(/<script type="application\/json" id="peeks">(.*?)<\/script>/.exec(peoples)![1]!) as
       Record<string, [string, string, string]>;
     expect(heads['tongue-quenya']![0]).toBe('Quenya');
-    const linked = new Set([...peoples.matchAll(/class="wikilink" href="[^"]*\?entry=([^"]+)"/g)].map(m => m[1]!));
+    const linked = new Set([...peoples.matchAll(/class="wikilink" href="([^"]+)\.html"/g)].map(m => m[1]!));
     expect([...linked].filter(id => !heads[id])).toEqual([]);
     expect(peoples).toContain(EncyclopediaPeeks.script.trim().slice(0, 40));
   });

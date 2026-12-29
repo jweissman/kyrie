@@ -20,6 +20,7 @@ export class Strangers {
   static readonly word = 'someone';
   // Told apart where there are more than one ("Talk to someone", "Talk to someone else").
   private static readonly words = new Set([this.word, 'someone else', 'another']);
+  static nameless(who: string | undefined): boolean { return !!who && this.words.has(who); }
   // Each of them by the word they are called by.
   static of({ campaign }: Of): ReadonlyMap<string, string> {
     return PlayerRevision.of(campaign).reading('strangers', () => {

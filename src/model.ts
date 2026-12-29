@@ -5,7 +5,7 @@ export type { Creature } from './creature';
 
 import type { ArenaAbility } from 'kyr-lang';
 import type { Equipment } from './item-catalog';
-import type { Daily } from './rules/daily-uses';
+import type { Daily, InnateSpells } from './rules/daily-uses';
 
 export type RememberedFighter = Pick<Fighter, 'raceId' | 'classId' | 'name' | 'level'>;
 // said: as a sentence speaks of it ("the marsh hounds"); called: what each of them is called in the fight, as a band's
@@ -58,7 +58,7 @@ export interface Fighter {
   // against or hurt by is its own.
   variations?: string[];
   // A creature's own powers by its kind, cast without slots (see Spellcasting).
-  innate?: string[];
+  innate?: string[]; innateSpells?: InnateSpells;
   // What it has used today of what it can do only so often a day (see DailyUses).
   daily?: Daily;
   // Where it fights (urban, forest, cave...), for perks that hold only there.
@@ -89,6 +89,8 @@ export interface Scenario {
   muster?: { readonly abilities: ArenaAbility[]; readonly quiet: boolean; meant?: ReadonlyMap<string, Command> };
   // Played out only to be reckoned, never kept step by step (see Battle's rehearsed).
   rehearsed?: boolean;
+  // Its foes were made for it alone (a standing glass's, a dream's: CompanyMirror), and the world keeps none of them.
+  made?: boolean;
   // A rehearsal can test company orders on a readiness clock. Other encounters retain round initiative.
   activeTime?: boolean;
 }

@@ -15,9 +15,11 @@ import type { TickHost } from '../campaign/campaign-tick';
 import { RegionIds } from '../region-ids';
 import { FictionalTime } from '../time';
 import { Itineraries } from '../presentation/itinerary';
+import { KnownWays } from '../presentation/known-ways';
 import { StepPage, type Moment } from './step-page';
 import type { Commanded, Given } from './command-coordinator';
 import { JourneyScreens } from './journey-screens';
+import { LeaveWalked } from './leave-walked';
 
 // A choice the page offers, as an author names it in a step: its label ("Push and pull at it", "Pack › A torch ›
 // Light", "a torch: Light"), and the same under the heading it is offered beneath ("the Sleeper's left eyelid: Push and
@@ -56,6 +58,7 @@ export interface Taken {
 //   ~pattern   a way that is not open yet: wait a while and try again, up to twelve times
 //   >place     go to a place by the shortest way the world joins them, a way at a time (a place of a generated
 //              world's first region by its own id, z3_deep; any other by its whole id); or to where someone is
+// "Take your leave" is passed over where the talk is over already (LeaveWalked).
 // A pattern's straight quotes match the page's curled ones, and the other way about. A step that matches choices doing
 // different things takes the first, and says so in `ambiguous`; a journey started strict, or run with
 // JOURNEY_STRICT=1, fails there instead, naming them. (Low Water's 22 and 24: ?=+6 had been read as a label and passed
@@ -193,9 +196,20 @@ export class Journey {
     if (step.startsWith('~')) { return this.through(step.slice(1)); }
     if (step.startsWith('>')) { return this.go(step.slice(1)); }
     if (step.startsWith('map:')) { return this.setOut(step.slice(4)); }
-    const c = this.find(step) ? this.chosen(step) : await Itineraries.byQuarter(this, step) ?? this.chosen(step);
+    if (LeaveWalked.step.test(step) && !this.find(step) && this.left.passes(this.campaign, step)) { return ''; }
+    const c = this.find(step) ? this.chosen(step) : await this.byQuarter(step) ?? this.chosen(step);
     return this.offer(c);
   }
+  // A step written to a place of the town in another quarter (a script's "To Mik's salt-house" from the landing), where
+  // the way to that quarter is offered and the place opens off its heart: the quarter's way first, as a player would
+  // (ways follow topology, OR-8098: a town's walks further than a step are no place's ways); then the step's own row.
+  private async byQuarter(step: string): Promise<Offered | undefined> {
+    const via = KnownWays.quarterWay(this.campaign, step, this.choices());
+    if (!via) { return undefined; }
+    await this.perform(via.command, via.label);
+    return this.find(step);
+  }
+  private readonly left = new LeaveWalked();
   private async optional(step: string): Promise<string> {
     try { return await this.step(step); } catch (error) {
       if (error instanceof Error && error.name === 'Unoffered') { return ''; }

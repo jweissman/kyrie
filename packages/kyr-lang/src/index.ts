@@ -17,12 +17,14 @@ export { DeclarationSites, type DeclaredSite, type SiteSpan, type Sites, type Sy
 export { DeclaredReads } from './declared-reads';
 export { Diagnostics, type SourceFile } from './diagnostics';
 export { SecondPerson } from './second-person';
+export { AimWords } from './aim-words';
 export { Discovery, type DiscoveryBinding, type DiscoveryDefinition } from './discovery';
 export { Earned, type Earning, type Lens, type Surface } from './earned';
 export { EndingOrder } from './ending-order';
 export { Endings, type EndingSpec } from './endings';
 export { EngineOwned } from './engine-owned';
 export { EntityIndex } from './entity-index';
+export { LineIndex } from './line-index';
 export { FileValues } from './file-values';
 export { Goers } from './goers';
 export { Grammars } from './grammars';

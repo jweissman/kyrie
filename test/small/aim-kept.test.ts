@@ -47,7 +47,7 @@ const after = async (act: string, kyr = two) => {
 };
 // The page of what the company means to do, of its first member's sheet.
 const meant = (t: Tiny) =>
-  SheetMenu.character(t.screen, [], { member: t.screen.party[0]!.id, page: SheetMenu.aims })?.says;
+  SheetMenu.character(t.screen, [], { member: t.screen.party[0]!.id, page: SheetMenu.aims })?.ended;
 
 describe('an aim ended', () => {
   it('is kept, met or past, on the page of what the company means to do', async () => {

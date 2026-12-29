@@ -4,7 +4,6 @@ import { join } from 'node:path';
 import { Folio } from '../../src/handbook/folio';
 import { EncyclopediaHtml } from '../../src/handbook/encyclopedia-html';
 import { EncyclopediaManual } from '../../src/handbook/encyclopedia-manual';
-import { EncyclopediaReading } from '../../src/handbook/encyclopedia-reading';
 import type { Encyclopedia } from '../../src/handbook/encyclopedia';
 
 // The encyclopedia in the game's one register (the owner, 27 November: "a UI that actually harmonizes well with
@@ -46,7 +45,6 @@ describe('the encyclopedia in the one register', () => {
     expect(css).toContain(`${listed} { columns: 2 19em;`);
     expect(phone).toContain(`${listed} { columns: 1; }`);
     expect(css).toMatch(/\.entries p, main\.reading p[^{]*\{[^}]*text-align: left; hyphens: auto;/);
-    expect(EncyclopediaReading.script).toContain('main.className = \'reading\'');
   });
   // Each spread about a screen and a half, so that a long section is never two columns the length of all of it.
   it('sets a long listing in spreads, each balanced on its own, every entry once and in order', () => {
@@ -71,10 +69,10 @@ describe('the encyclopedia in the one register', () => {
     expect(html).toMatch(/<div class="spread"[^>]*><article class="item entry" id="species-short3">/);
     expect(EncyclopediaHtml.css).toContain('.entries .spread.runs > .entry { break-inside: auto; }');
   });
-  it('lays its head and its pages on the one paper, the plates\' keys before them', () => {
+  it('lays its head and its pages on the one paper', () => {
     const book = { chapters: [{ id: 'peoples', title: 'Peoples', lede: [], sections: [] }], where: () => new Map() };
     const page = new EncyclopediaHtml(book as unknown as Encyclopedia).page('A page', '<main></main>', 'peoples');
-    expect(page).toMatch(/<body><svg class="keys"[^>]*>.*?<\/svg><header class="head">/s);
+    expect(page).toMatch(/<body><header class="head">/);
     const rail = page.match(/<nav class="book-rail"[^>]*>(.*?)<\/nav>/s)?.[1];
     expect(rail).toMatch(/^<a class="sheet-key book-home".*?<\/a><div class="sheets">/s);
     expect(page).toContain('</header><div class="leaf"><div class="folio">');

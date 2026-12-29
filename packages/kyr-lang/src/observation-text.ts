@@ -8,6 +8,7 @@ import { KeptReading, type Kept } from './kept-reading';
 import { KyrText } from './kyr-text';
 import { AskedEntities, type Asked } from './asked-entities';
 import { SecondPerson } from './second-person';
+import { AimWords } from './aim-words';
 
 // How a measure in a text asks to be said: in words ("one", not "1"), as a time of day, and with the one of two forms
 // of a phrase that agrees with it.
@@ -144,10 +145,15 @@ export class ObservationText {
   // name, its commas joined (PersonParser.PersonKnown).
   static label(world: World, id: string, binding: Record<string, string> = {}): string {
     const entity = this.entity(world, id);
-    if (!entity) { return id; }
+    if (!entity) { return this.aim(world, id, binding) ?? id; }
     const known = this.knownAs(world, entity);
     const name = entity.type === 'group' ? (known ?? entity.name).split(', ')[0]! : known ?? this.known(world, entity);
     return this.named(world, name, binding);
+  }
+  // An aim, which is no entity, by what it bids, in the words that finish "You mean to…" (OR-13477).
+  private static aim(world: World, id: string, binding: Record<string, string>): string | undefined {
+    const text = world.module.objectives?.find(o => o.id === id)?.text;
+    return text && this.named(world, AimWords.meant(text), binding);
   }
   // A name's own references read: whom it names, their pronouns and what they are.
   private static named(world: World, name: string, binding: Record<string, string> = {}): string {

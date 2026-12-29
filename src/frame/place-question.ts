@@ -1,20 +1,26 @@
 import type { Choice } from '../presentation/choice-list';
 import type { Frame } from '../creation/protocol';
 import type { Leaf } from '../presentation/fold';
+import type { SceneSubject } from '../presentation/scene';
 import { Attending } from '../presentation/attending';
 import { Sentences } from '../presentation/sentences';
 import { Typography } from '../presentation/typography';
 import type { MenuNode } from './menu-tree';
 import type { Depth } from './row-depth';
+import { BoxRow } from './box-row';
 import { FourSeats } from './four-seats';
+import { GatheredRow } from './gathered-row';
+import { Gathering } from './gathering';
 import { PlaceMarks } from './place-marks';
 import { PlaceRest } from './place-rest';
 import { QuestionPages, type Group, type Page } from './question-pages';
 import { RestingPage, type Seen } from './resting-page';
 import { RowLit } from './row-lit';
+import { SceneTold } from './scene-told';
 import { WayBack } from './way-back';
 import { SpeechOwed } from '../presentation/speech-owed';
 import { ThingAsked } from './thing-asked';
+import { TimeRow } from './time-row';
 import type { Owed } from '../presentation/speech-turns';
 
 // The place's question (the owner's playtest of 27 November, OR-1490: "one page, one menu, strict four"): what can be
@@ -50,9 +56,10 @@ export interface PlaceAsked {
   // An opener's focus asked in place of the four, said above its rows (the speaking door's riddle: OR-1301).
   says?: string;
   // The way back: the page before, out of a focus asked in place of the four, or on the first page the way the company
-  // came into a site (Glance.back); none where there is nowhere to go back to. The fourth of the rows, their last
-  // (doc/design/menu-items.md rule 3; OR-8724, the owner, 18 December: "There should be no 'back' icon in the rail"),
-  // never on the rail; said here too for the clients that type it (the terminal's back, the runner's page.back).
+  // came into a site (Glance.back); none where there is nowhere to go back to. The way the
+  // company came is the last of the rows; the others are no row, and each client draws them as its own way out
+  // (WayOut, DR-540), never on the rail (the owner, 18 December: "There should be no 'back' icon in the rail"); said
+  // here for the clients that type it (the terminal's back, the runner's page.back).
   back?: Choice;
   // The person lens (OR-8198; the owner: "'Yourself' I think just becomes the person lens again"): the company's own
   // acts (its page, its waits, a thing it carries used) on a page of their own, out of the four's frame and never
@@ -70,9 +77,10 @@ export interface Elsewhere { id: string; label: string; command: string }
 // A question's pages, and how they are turned (PlaceQuestion.pager): the page shown, how many of the first page lead,
 // where Back goes from the first page (out of a focus; else the way the company came), how many pages next turns
 // through. lensed: the rest is the lenses' (rule 4), so no page is turned on from the first. counted: how many pages
-// each counted row of the first page turns to (DangerRows, OnwardRows).
+// each counted row of the first page turns to (DangerRows, OnwardRows). asks: by its row's id, what each that asks
+// for one of several does (Seats.asks). apart: the wait, on no page of the place (PlaceRest.pages).
 interface Paging { pages: Page[]; page: number; promoted: number; out?: string; came?: Choice | undefined;
-  chain?: number; lensed?: boolean; counted?: number[] }
+  chain?: number; lensed?: boolean; counted?: number[]; asks?: Record<string, Choice[]>; apart?: Choice[] }
 // A heading as a client that lists rows by their commands draws it: its words, before the row that does before.
 export interface Heading { label: string; before: string }
 // The page, and the commands of see more and Back, and its headings, as a client given commands takes them.
@@ -91,6 +99,13 @@ export class PlaceQuestion {
   // player class"): a hand mirror of its own, never the leader's calling emblem nor the talk lens's hooded head.
   static readonly glyph = 'yourself';
   static readonly yourself = PlaceRest.yourself;
+  // What asks by this id: which of the rows gathered behind it (GatheredRow), for how long (TimeRow), or what to do to
+  // a thing (ThingAsked).
+  private static opener(frame: Asked, menu: MenuNode, id: string): Choice | undefined {
+    if (GatheredRow.is(id)) { return GatheredRow.opener(id, FourSeats.of(new RestingPage(frame, menu)).asks[id]); }
+    return id === TimeRow.id ? TimeRow.opener(menu, new Set(frame.leaf.glance?.spent ?? []))
+      : BoxRow.opener(frame, menu, id) ?? ThingAsked.opener(menu, id);
+  }
   // owed: what the one who last spoke has yet to say, asked for by the row after the four (SpeechOwed).
   // An opener's focus asked in place of the four (OR-1301): the speaking door's riddle said (says), its words and tries
   // the rows, Back to the four; none where the opener is no longer here (answered, the door open), and the four come
@@ -98,7 +113,7 @@ export class PlaceQuestion {
   static asking(frame: Asked, id: string, page = 0): PlaceAsked | undefined {
     const menu = frame.menu;
     if (!menu || frame.combat) { return undefined; }
-    const scene = menu.scene, opener = ThingAsked.opener(menu, id);
+    const scene = menu.scene, opener = this.opener(frame, menu, id);
     if (!opener) { return undefined; }
     // A thing looked at is asked here too, in the one frame (OR-8669: looking at cards had drawn a page of its own),
     // what it is said above its acts.
@@ -109,17 +124,17 @@ export class PlaceQuestion {
     const says = all.length ? about : [about, ...this.closed(opener)].filter(Boolean).join(' ');
     const first = all.filter(c => this.staked(c) || !!c.cast && all.some(o => this.staked(o) && this.same(o, c)));
     const rows = [...first, ...all.filter(c => !first.includes(c))];
-    // Four at a time, everything counted (OR-9020; doc/design/menu-items.md rules 2 and 3): its words and tries, More…
-    // where a page follows, and Back to the four (focus:place) or the page before, fourth. The turn is a row of the
-    // page, never a control beside it.
+    // Four at a time, everything counted (OR-9020; doc/design/menu-items.md rules 2 and 3): its words and tries, and
+    // More… the fourth where a page follows. The turn is a row of the page, never a control beside it. Back to the four
+    // (focus:place) or the page before is no row (WayOut).
     const asked = this.pager(menu, { pages: this.leaves(rows).map(r => ({ rows: r, label: '' })), page, promoted: 0,
-      out: 'focus:place' });
-    const turn = asked.controls.find(c => c.id === this.more), acts = asked.rows.filter(r => r !== asked.back);
+      out: BoxRow.within(id) ? `focus:ask:${BoxRow.within(id)!}` : 'focus:place' });
+    const turn = asked.controls.find(c => c.id === this.more);
     const counted = turn ? { ...asked, controls: asked.controls.filter(c => c !== turn),
-      rows: [...acts, { ...turn, label: this.further }, ...asked.back ? [asked.back] : []] } : asked;
+      rows: [...asked.rows, { ...turn, label: this.further }] } : asked;
     const on = { ...counted.page, at: counted.page.at + 1, of: counted.page.of + 1 };
     return RowLit.on(this.greyed(frame, { ...counted, page: on,
-      ...says ? { says: this.unsaid(frame, says) } : {} }));
+      ...says ? { says: this.unsaid(frame, says, scene.subjects) } : {} }));
   }
   // Why nothing can be done with a thing looked at, where nothing can: the marks on a lintel in the old script were
   // looked at and said again, with only Back, and no word that lore would read them (OR-11650).
@@ -134,20 +149,22 @@ export class PlaceQuestion {
   }
   // The turn to a focus's next page, a row among its four (rule 2: More… counted).
   static readonly further = 'More…';
-  // A focus's rows cut into pages of four with Back: three where the rest fit, else two and More….
+  // A focus's rows cut into pages of four: four where the rest fit, else three and More….
   private static leaves<T>(rows: T[]): T[][] {
     const out: T[][] = [];
     let rest = rows;
-    for (; rest.length > this.room - 1; rest = rest.slice(this.room - 2)) { out.push(rest.slice(0, this.room - 2)); }
+    for (; rest.length > this.room; rest = rest.slice(this.room - 1)) { out.push(rest.slice(0, this.room - 1)); }
     return [...out, rest];
   }
   // What a focus reads out, less the sentences the scene has just told (the speaking door's "A door of one grey stone
   // fills the way in", said by the place and again at the head of its riddle): the riddle begins where the scene
-  // leaves off, at the words cut across it. Whole where the scene told none of it.
-  private static unsaid(frame: Pick<Frame, 'leaf'>, says: string): string {
+  // leaves off, at the words cut across it; and less what a danger's own box says it is doing ("The badger's bed is
+  // against the founder's slab.", twice on the page asking for a life's first blow: OR-12472). Whole where all is told.
+  private static unsaid(frame: Pick<Frame, 'leaf'>, says: string, subjects: readonly SceneSubject[]): string {
     const l = frame.leaf;
     const told = new Set([...l.situation ?? [], ...l.presence ?? [], ...l.glanced?.situation ?? [],
-      ...l.glanced?.presence ?? []].flatMap(t => Sentences.split(t)).map(t => this.plain(t)));
+      ...l.glanced?.presence ?? [], ...SceneTold.dangers(subjects)]
+      .flatMap(t => Sentences.split(t)).map(t => this.plain(t)));
     const left = Sentences.split(says).filter(x => !told.has(this.plain(x)));
     return left.length ? left.join(' ') : says;
   }
@@ -176,46 +193,52 @@ export class PlaceQuestion {
     if (!frame.leaf.glance?.offer || !frame.menu || frame.combat) { return undefined; }
     const page = new RestingPage(frame, frame.menu, reserved), seats = FourSeats.of(page);
     return this.pager(frame.menu, { ...PlaceRest.pages(page, seats), page: at, promoted: seats.promoted,
-      came: page.came, lensed: page.lensed });
+      came: page.came, lensed: page.lensed, asks: seats.asks });
   }
   // The question's pages turned by the frame's quiet control (OR-8098; the owner, 9 December: "we should _never_
   // show more than four items, even including 'Back' or 'something else...'"): never a row, and never counted in the
-  // four. Next page while there is one in its run (the place's pages, or the person lens's own). Back is the way back,
-  // the last of the rows (OR-8724; doc/design/menu-items.md rule 3: "Back is the fourth"), never on the rail: to the
-  // page before, out of the person lens's pages or a focus asked in place of the four (out), or from the first page the
-  // way the company came (came), where no row already goes that way. chain: how many
+  // four. Next page while there is one in its run (the place's pages, or the person lens's own). Back is no row
+  // (doc/design/menu-items.md rule 3; WayOut, DR-540), but where the page has nothing else to press: to the page
+  // before, or out of the person lens's pages or a focus asked in place of the four (out). From the first page the way
+  // the company came is a way, and the last of its rows (came), where no row already goes that way. chain: how many
   // pages lead, turned by next; those after them are the person lens's. Next and the person lens marked with the fold
   // of what the pages they turn to hold; the way back only where it is a way (a page turned back is a page's quiet
   // concept, no Atlas colour: the owner, 29 November), and the person lens none while pressed.
   private static pager(menu: MenuNode, at: Paging): PlaceAsked {
-    const { pages, promoted, out, came, counted = [] } = at, chain = at.chain ?? pages.length;
+    const { pages, promoted, out, came, counted = [], asks = {}, apart = [] } = at, chain = at.chain ?? pages.length;
     const n = Math.max(0, Math.min(at.page, pages.length - 1)), shown = pages[n]!, mine = n >= chain;
     const { from, last, own } = QuestionPages.run(n, { counted, chain, of: pages.length }), next = n ? n + 1 : from;
     const marks = PlaceMarks.of(menu, shown.rows), end = at.lensed && !n && !mine ? 0 : last;
     const to = n ? `focus:page:${n === from ? 0 : n - 1}` : out;
+    // Each page after the first with all that its rows ask for one of, for the mark of what turns to it.
+    const whole = pages.map((p, i) => (!i ? p
+      : { ...p, rows: p.rows.flatMap(c => (asks[c.id]?.length ? asks[c.id]! : c)) }));
     const back: Choice | undefined = to ? { id: this.back, label: 'Back', tone: 'way', command: to }
       : came;
-    // By every kind it turns to, from a later page as from the first: "Ways ›" had turned to a chest to break open, a
-    // way's trap over it (impatient-presser-v3-10, P39; OR-13161).
-    const named = !n || pages[next]?.label ? QuestionPages.ahead(pages.slice(next, last + 1)) : undefined;
-    const turn: Choice | undefined = next <= last ? { id: this.more, label: named ? `${named}\u00a0›` : 'Next page', tone: 'way' as const, command: `focus:page:${next}` } : undefined;
+    // By one name at every place and every visit, as a talk's is (OR-12258), and in its note every kind it turns to,
+    // from a later page as from the first (OR-11202, OR-13161).
+    const kinds = QuestionPages.ahead(pages.slice(next, last + 1));
+    const turn: Choice | undefined = next <= last ? { id: this.more, label: n ? 'Next page' : 'Something else…',
+      ...kinds ? { note: kinds } : {}, tone: 'way' as const, command: `focus:page:${next}` } : undefined;
     const on = own ? undefined : turn, controls = on && n < end ? [on] : [], lens = controls.length ? undefined : on;
     const self: PersonLens | undefined = pages.length > chain ? { id: this.person, label: 'Yourself', tone: 'company',
       command: `focus:page:${mine ? 0 : chain}`, on: mine } : undefined;
     const rows = [...shown.rows];
     // The company's own, and pages a row turned to, turn on by a counted More…, never a control beside four (rule 2).
     if (turn && own) { rows.push({ ...turn, label: 'More…' }); }
-    if (back && !rows.some(r => r.command === back.command)) { rows.push(back); }
+    if (back && !(to ? rows.some(r => !r.disabled) : rows.some(r => r.command === back.command))) { rows.push(back); }
     return { rows, promoted: n ? 0 : promoted,
       page: { at: n, of: pages.length, top: pages.length, ...self ? { own: chain } : {} },
       controls, ...shown.groups?.length ? { groups: shown.groups } : {}, ...back ? { back } : {},
       ...self ? { self } : {}, ...lens ? { lens } : {},
-      marks: { ...marks, ...n ? {} : Object.fromEntries(QuestionPages.turnings(pages, { counted, chain })
+      marks: { ...marks, ...n ? {} : Object.fromEntries(QuestionPages.turnings(whole, { counted, chain })
         .map(([id, to]) => [id, this.held(menu, marks, to)])),
-        ...turn ? { [this.more]: this.held(menu, marks, pages.slice(next, last + 1)) } : {},
+        ...Object.fromEntries(shown.rows.filter(c => asks[c.id]?.length)
+          .map(c => [c.id, this.held(menu, marks, [{ rows: asks[c.id]!, label: '' }])])),
+        ...turn ? { [this.more]: this.held(menu, marks, whole.slice(next, last + 1)) } : {},
         ...back && !to ? { [back.id]: PlaceMarks.way(menu, back) } : {},
         ...self && !mine ? { [this.person]: this.held(menu, marks, pages.slice(chain)) } : {} },
-      others: this.elsewhere(pages, n) };
+      others: this.elsewhere(menu, [...pages, { rows: [...Object.values(asks).flat(), ...apart], label: '' }], n) };
   }
   // The fold of what these pages hold.
   private static held(menu: MenuNode, marks: Record<string, Leaf[]>, pages: Page[]): Leaf[] {
@@ -224,9 +247,13 @@ export class PlaceQuestion {
   // The rows the other pages hold that do something by a command (not a page turned, not the company's own page), each
   // once, in the pages' order: the waits and the ways a page after the four holds had been the page's alone, the
   // terminal listing only the page shown (the focus-parity baseline's "place row page, not terminal", 4 December).
-  private static elsewhere(pages: Page[], n: number): Elsewhere[] {
+  // And each way to let time pass, whichever page has the one row that asks for how long (TimeRow, or More to do
+  // here…), and what is done to each thing whose look has a row there (Gathering.asked).
+  private static elsewhere(menu: MenuNode, pages: Page[], n: number): Elsewhere[] {
     const on = new Set(pages[n]!.rows.map(c => c.id)), seen = new Set<string>();
-    return pages.filter((_, i) => i !== n).flatMap(p => p.rows).flatMap(c => !c.command || on.has(c.id)
+    const waits = pages.some(p => p.rows.some(r => TimeRow.is(r))) ? TimeRow.all(menu) : [];
+    const off = pages.filter((_, i) => i !== n).flatMap(p => p.rows);
+    return [...off, ...Gathering.asked({ menu }, off), ...waits].flatMap(c => !c.command || on.has(c.id)
       || /^(focus|view):/.test(c.command) || seen.has(c.command) || !seen.add(c.command) ? []
       : [{ id: c.id, label: c.label, command: c.command }]);
   }
@@ -253,7 +280,7 @@ export class PlaceQuestion {
     const r = place.controls.find(x => x.id === this.more);
     return r?.command ? { command: r.command, label: r.label, at: place.page.at, of: place.page.of } : undefined;
   }
-  // The way back (PlaceAsked.back), the last of the rows (OR-8724): the terminal's back, the runner's page.back.
+  // The way back (PlaceAsked.back), a row or not: the terminal's back, the runner's page.back.
   static previous(place: PlaceAsked): { command: string; label: string; at: number; of: number } | undefined {
     const b = place.back;
     return b?.command ? { command: b.command, label: b.label, at: place.page.at, of: place.page.of } : undefined;

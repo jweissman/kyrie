@@ -194,7 +194,7 @@ Module sennet "The Grand Tour" {
     Requires holding(actor, pharos_lens) and not steadied(remainder).
     Time 6.
     On success { Spend pharos_lens from actor. Assert steadied(remainder). Assert befell(remainder_steadied). Retract at(divider, rem_deck). Assert at(divider, nowhere_slack). }
-    Result "The ring takes the lens as a hand takes a hand. A moment after, the green glass catches a light that has no source, and the whole of the ruled sky turns, very slowly, and finds a point in it to be arranged about. On the count-room's chart, a hundred feet below, a pin stops. Orrel Sabe lays down his slate. He does not count.".
+    Result "The ring takes the lens as a hand takes a hand. A moment after, the green glass catches a light that has no source, and the whole of the ruled sky turns, slowly, and finds a point in it to be arranged about. On the count-room's chart, a hundred feet below, a pin stops. Orrel Sabe lays down his slate. He does not count.".
   }
   // ── The Divider ────────────────────────────────────────────────────────────────────────────────────────────────
   // The slack is thin and thinning, and a company that lingers in it is a thing the count has not yet divided. After
@@ -213,7 +213,7 @@ Module sennet "The Grand Tour" {
     Resolve check(actor, persuasion, dc_fair).
     On success { Assert turned(actor). Retract at(divider, rem_deck). Assert at(divider, nowhere_slack). Assert thin(remainder). }
     Result "Orrel Sabe looks at the cord for some time. 'It was not rung in my mother's time,' he says. 'Or her mother's.' Then he puts it into your hand, and the rest of the Watch makes a sound like a held breath leaving. You pull it: eleven, as it has always been, and then, with the whole of your weight, a twelfth. The Divider stands where it is, and the lines on it slow. It folds, from the top down, like a ledger being closed. The sound of the twelfth goes on in the ruled sky a long time. 'We have used something,' says Sabe, quietly. 'I do not know what.'".
-    Otherwise "'No,' says Sabe, very gently, and takes the cord out of your hand. 'Not by one who has not yet learned what it is for.'".
+    Otherwise "'No,' says Sabe, gently, and takes the cord out of your hand. 'Not by one who has not yet learned what it is for.'".
   }
   Action speak_the_sentence "Say the tern's sentence to the Divider" at rem_deck {
     Description "A remainder is a thing that does not divide. A sentence in a dead tongue, said as it has been said for a hundred thousand years, is a thing that does not.".

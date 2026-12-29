@@ -40,7 +40,7 @@ const vault = `
   Initially Assert willing(osmund, party). Initially Set hire(osmund) to 0.`;
 
 describe('cold play 1, heard', () => {
-  it('gives a mage her turn in a fight, her spells among her moves, and says each fighter\'s hit points', async () => {
+  it('gives a mage her turn in a fight, her spells among her moves, and says how hurt each fighter is', async () => {
     const content = new Content('cold-one'), keeper = 'region__vault_keeper';
     const store = new CreatureStore(ItemCatalog.canon, [
       content.createCreature(ItemCatalog.canon, 'ysolde', { raceId: 'human', classId: 'mage' }),
@@ -52,7 +52,7 @@ describe('cold play 1, heard', () => {
     expect(lines.some(l => /'s turn$/.test(l))).toBe(true);
     expect(moves[0]).toMatch(/^1\. Melee Attack/);
     expect(moves.some(m => !/^\d+\. (Melee Attack|Defend|Flee)\b/.test(m))).toBe(true);
-    expect(lines.join('\n')).toMatch(/"hp":"\d+\/\d+"/);
+    expect(lines.join('\n')).toMatch(/"name":"[^"]+","health":"/);
     expect(lines.join('\n')).not.toContain(keeper);
   });
   it('names what each row is done to and whom it asks, on every page of the place', async () => {
@@ -72,12 +72,12 @@ describe('cold play 1, heard', () => {
       expect.stringContaining('Ask Osmund Pyle to join')]));
     expect(joins.filter(j => /Ask (him|her|them) /.test(j))).toEqual([]);
   });
-  it('says the company\'s hit points and coin on `character`', async () => {
+  it('says the company\'s health and coin on `character`', async () => {
     const run = Bun.spawn(['bin/kyrie', 'campaign', 'test/fixtures/household/household.campaign.json'],
       { stdin: new TextEncoder().encode('character\n'), stdout: 'pipe', stderr: 'pipe' });
     const out = await new Response(run.stdout).text();
     await run.exited;
-    expect(out).toMatch(/^HP \d+\/\d+\b/m);
+    expect(out).toMatch(/^HP \d+ · mana/m);
     expect(out).toMatch(/^Coin \d+/m);
   }, 30000);
 });

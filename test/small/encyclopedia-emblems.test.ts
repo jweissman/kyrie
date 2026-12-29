@@ -1,14 +1,12 @@
 import { describe, expect, it } from 'bun:test';
+import { BookRepetition } from '../../scripts/book-repetition';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import emblems from '../../data/paintings/emblems.json';
 import { DrawnEmblems } from '../../src/presentation/drawn-emblems';
 import { Emblems } from '../../src/presentation/emblems';
 import { EmblemCategories } from '../../src/presentation/emblem-categories';
-import { CanonVocabulary } from '../../src/canon/canon-vocabulary';
-import { CatalogContext } from '../../src/item-catalog';
-import { Handbooks } from '../../src/handbook/handbooks';
-import { HandbookPublisher } from '../../src/handbook/publish';
+import { EncyclopediaMarks } from '../../src/handbook/encyclopedia-marks';
 import { EncyclopediaHtml } from '../../src/handbook/encyclopedia-html';
 import { EncyclopediaParts } from '../../src/handbook/encyclopedia-parts';
 import { EncyclopediaBooks } from '../../src/handbook/encyclopedia-books';
@@ -22,7 +20,7 @@ import type { Section } from '../../src/handbook/model';
 // the book read by nine parts, the ontology's; its contents every chapter and every heading and group; each section
 // and entry named its category; and its creatures' plates printed whole, never faded at an edge.
 const web = join(import.meta.dir, '../../web/reader');
-const book = HandbookPublisher.book(new Handbooks(process.cwd(), CanonVocabulary.context(), CatalogContext.canon));
+const book = BookRepetition.book();
 const html = new EncyclopediaHtml(book);
 class Walk {
   static all(sections: readonly Section[]): Section[] {
@@ -112,7 +110,7 @@ describe('the encyclopedia organised by them (OR-7171)', () => {
     }
   });
   it('gives each book and each subject its part\'s emblem, and a chapter\'s contents every group, none dropped', () => {
-    const emblem = /<img class="card-emblem" src="\.\.\/paintings\/emblems\/ontology\/(\w+)\.webp"/g;
+    const emblem = /<img class="card-emblem" src="marks\/128\/ontology-(\w+)\.webp"/g;
     const books = /<nav class="four books-three"[^]*?<\/nav>/.exec(html.landing())![0];
     expect([...books.matchAll(/<a\b[^>]*data-book=[^]*?<\/a>/g)].map(([card]) =>
       [...card.matchAll(emblem)].map(m => m[1]))).toEqual([['calling'], ['animal'], ['plane']]);
@@ -143,10 +141,10 @@ describe('the encyclopedia organised by them (OR-7171)', () => {
     expect(orders.find(s => s.id === 'species-beast')!.category).toBe('orders:beast');
     expect(orders.find(s => s.id === 'species-demon')!.category).toBe('orders:fiend');
     const page = html.chapter(creatures);
-    expect(page).toContain('<h3><img class="mark" src="../paintings/emblems/orders/beast.webp" alt="" title="Beast" '
-      + 'data-emblem="orders:beast">Beasts</h3>');
-    expect(page).toMatch(new RegExp('<p class="kind"><a href="creatures\\.html#species-beast"><img class="mark" [^>]*'
-      + 'data-emblem="orders:beast">Beast</a>'));
+    expect(page).toContain('<h3><img class="mark" src="marks/128/orders-beast.webp" alt="" title="Beast" '
+      + 'data-emblem="orders:beast" loading="lazy">Beasts</h3>');
+    expect(page).toMatch(new RegExp('<p class="kind"><a href="creatures\\.html#species-beast"><i class="mark [^>]*'
+      + 'data-emblem="orders:beast"></i>Beast</a>'));
     // The things of power are treasure, with the arms, since the owner's browse of 5 December (OR-7782).
     const arms = book.chapters.find(c => c.id === 'arms')!;
     const kinds = arms.sections.find(s => s.id === 'wonders-kept')!.sections!.map(s => s.category);
@@ -154,13 +152,32 @@ describe('the encyclopedia organised by them (OR-7171)', () => {
   });
   it('draws the owner\'s drawing where it has room, the line glyph only where none stands for the thing (OR-7175)', () => {
     const peoples = html.chapter(book.chapters.find(c => c.id === 'peoples')!);
-    expect(peoples).toContain('<a href="callings.html?entry=class-warrior"><img class="mark" '
-      + 'src="../paintings/emblems/warrior.webp"');
+    expect(peoples).toContain('<a href="class-warrior.html"><i class="mark m-callings-warrior" ');
     // The mystic, one calling with the monk (the owner, 9 December), has no cell of the sheet: its line glyph.
-    expect(peoples).not.toMatch(/<a href="callings\.html\?entry=class-(?!mystic)[a-z]+"><svg/);
+    expect(peoples).not.toMatch(/<a href="class-(?!mystic)[a-z]+\.html"><svg/);
     // A people has no drawing: its line glyph by its name.
-    expect(peoples).toMatch(new RegExp('<h3><a class="entry-name" href="\\?entry=ancestry-human">'
+    expect(peoples).toMatch(new RegExp('<h3><a class="entry-name" href="ancestry-human\\.html">'
       + '<svg class="emblem"[^>]*><path[^>]*/></svg>Human</a></h3>'));
+  });
+  // The marks small (OR-12419): a chapter had sent each at 256 pixels, a megabyte of them, to draw them at 22, and
+  // asked for its picture anew at each of some six hundred, under a filter apiece.
+  it('sends each mark at the size it is drawn, in the paper\'s ink already, a name\'s as a ground its class gives', async () => {
+    const page = html.chapter(book.chapters.find(c => c.id === 'arms')!), css = EncyclopediaHtml.css;
+    expect(page).not.toContain('paintings/emblems/');
+    expect(page).not.toMatch(/<img class="mark" src="marks\/64\//);
+    const named = new Set([...page.matchAll(/<i class="mark m-([a-z-]+)"/g)].map(m => m[1]!));
+    expect(named.size).toBeGreaterThan(20);
+    expect([...named].filter(n => !css.includes(`.m-${n} { background-image: url(marks/64/${n}.webp); }`))).toEqual([]);
+    // Nothing said of every mark takes the picture its class gives away again.
+    expect(css).not.toMatch(/\bi(?:, img\))?\.mark[^{}]*\{[^}]*background(?:-image)?:/);
+    expect(css).not.toContain('filter: url(');
+    expect(page).toMatch(/<details id="chapter-contents" open><script>[^<]*parentElement\.open = false; }<\/script>/);
+    const drawn = new Uint8Array(readFileSync(join(web, DrawnEmblems.of('weapons:sword')!.src)));
+    for (const size of ['name', 'head'] as const) {
+      const made = new Uint8Array(await EncyclopediaMarks.made(drawn, size)), wide = EncyclopediaMarks.pixels[size];
+      expect(await new Bun.Image(made).metadata()).toMatchObject({ width: wide, height: wide, format: 'webp' });
+      expect([size, made.length < drawn.length / 2]).toEqual([size, true]);
+    }
   });
   // Printed in the book's ink since OR-8507 (scripts/ink-plates.py): laid on the paper as it is, no filter or blend.
   it('prints a creature\'s plate whole in the book\'s ink, never masked, filtered or faded at its edge', () => {

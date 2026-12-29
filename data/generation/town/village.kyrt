@@ -1,0 +1,492 @@
+# village: the farming village a life begins in (DR-510): its smithy, what lies under its church, and those who would come along.
+// A Kyr template (see src/world/kyr-template.ts), written for the reference game's first settlement (src/world/village.ts
+// and src/world/village-folk.ts). {t} is the settlement's id, {town} its name, {w} the deep place's under its woods, {site}
+// that one's name, {old} whoever made it. What the village holds is counted (test/small/village): a place, a person or a
+// topic more fails there.
+:: along "Ask {{id}} whether she would come along"
+:: beans "'You came up again,' she says. 'Then the beans can manage until harvest. Eight coin.'"
+:: dust "'You have the dust of a grave on you,' she says. 'Is it dangerous? Then I'll walk there with you, for nothing.'"
+:: underneath "'You have been underneath,' she says. 'Were the names the right way round? I'll come for nothing, to see them.'"
+--- smithy
+  Place {t}_smithy "the smithy" is room within {t} outdoors.
+  Passage {t}_smithy_door "the path to the smithy" is path between {t}_smithy and {t}_green.
+  Observe {t}_smithy_scene at {t}_smithy as fixture when true "A forge and an anvil stand under a lean-to roof. Ploughshares wait in a row to be mended. Behind them are a few blades and an oiled coat of rings.".
+// Behind the smithy, a straw man to learn on, before anything that bites (OR-13516, DR-546): a bout with it is fought by
+// a rehearsal's terms, so that its flour sack hurts nobody; its arm goes back before it comes round, as a great foe's
+// does (HeavyBlow); the smith says what was seen of whoever fought it; and once beaten it can be fought again from the
+// company's own page, wherever they are (tellsOfFoe), so that there is always a fight to rehearse.
+--- yard
+  Person {t}_straw "the straw man" nowhere { Species golem/straw. Numbers 1. Level 1. Temperament obedient. }
+  Entity {t}_straw_known: fact "A great blow is drawn back before it lands. That is the moment to guard, or to spoil it with a blow of your own. You learnt it from the straw man in {town}.".
+  Initially Assert tellsOfFoe({t}_straw_known, {t}_straw).
+  Observe {t}_yard at {t}_smithy as fixture when not knows(party, {t}_straw_known) "In the yard behind the forge there is a straw man on a post, with a flour sack for a fist.".
+  Query {t}_yard_open() means at({t}_smith, {t}_smithy) and able({t}_smith) and not hostile({t}_smith, party) and not benighted(party).
+  Query {t}_yard_as(k: callingkind) means memberOf(?m, party) and not companion(?m) and hasCalling(?m, k).
+  Action {t}_exercise "Fight the straw man in the yard" at {t}_smithy {
+    Requires {t}_yard_open() and not knows(actor, {t}_straw_known).
+    Description "It is straw, and nobody is hurt by it. {{t}_smith} will say what you did.".
+    Resolve exercise({t}_straw).
+    On success { Assert knows(actor, {t}_straw_known). }
+    Result "{{t}_smith} looks up. Some of the straw man is on the roof." when {t}_yard_as(calling_warrior).
+    Result "'I never saw you go round,' says {{t}_smith}. The straw man has been opened from behind." when {t}_yard_as(calling_thief).
+    Result "{{t}_smith} goes to look for the straw man's head. 'I have had him eleven years.'" when {t}_yard_as(calling_mage).
+    Result "{{t}_smith} ties its head back on. 'You said sorry to it,' {{t}_smith} says. 'I heard you.'" when {t}_yard_as(calling_cleric).
+    Otherwise "{{t}_smith} helps you up. 'It does that to everybody once.'".
+  }
+  Milestone {t}_exercised "learnt a thing from the straw man" worth 20 when knows(party, {t}_straw_known).
+// What one sort of company sees in its six places and no other does (OR-13433): each a line of its own, by the skill a
+// calling or a birth brings (noticed by), or by its station, true of the place on whatever ground it stands. No calling
+// has two in one place, and none is a row or a word more on a keeper's page. A town had told lives apart by its keepers'
+// news, drawn by lot, and by the wares a full purse could buy (scripts/census/differs.ts).
+--- seen
+  Observe {t}_seen_prints at {t}_green as sign noticed by woodcraft when true "Boot-prints cross the green to the church door. Fewer come back.".
+  Observe {t}_seen_hares at {t}_wood_edge as sign noticed by woodcraft when true "Hare tracks come this far, and turn back.".
+  Observe {t}_seen_weight at {t}_shop as sign noticed by lore when true "The smallest weight bears the head of a king six hundred years dead. It still weighs true.".
+  Observe {t}_seen_law at {t}_shrine as sign noticed by lore when true "The god's law is cut over the door in the old tongue. The mason has left out the 'not'.".
+  Observe {t}_seen_bolt at {t}_shrine as sign noticed by lockwork when true "There is a new bolt on the trapdoor, on the upper side.".
+  Observe {t}_seen_milk at {t}_wood_edge as sign noticed by rites when true "A saucer of milk stands by the path, for an older god than the church's.".
+  Observe {t}_seen_cot at {t}_taproom as sign noticed by mending when true "The blankets on the cot are folded small. Whoever was carried in last walked out.".
+  Observe {t}_seen_shutters at {t}_green as sign noticed by insight when true "Every shutter on the green is open by the width of an eye.".
+  Observe {t}_seen_rafters at {t}_shrine as sign noticed by climbing when true "The rafters run from door to altar, a stride apart. You could be across before {{t}_priest} looked up.".
+  Observe {t}_seen_blade at {t}_smithy as sign noticed by brawn when true "One of the blades is notched near the hilt. Whoever held it was losing.".
+  Observe {t}_seen_prices at {t}_shop as sign noticed by persuasion when true "The prices on the tailboard have been rubbed out and written lower.".
+  Observe {t}_seen_flags at {t}_shrine as sign when lowly(party) "The paving by the door is worn hollow. Your sort have always stood there.".
+  Observe {t}_seen_crest at {t}_taproom as sign when genteel(party) "The curtain by the cot is velvet, with a crest in one corner. You have danced with that family.".
+// The healer's look before she asks what brings a life there (woods.kyrt's `dealer`), and never once she knows it (the
+// bell put in Finnan's hand, he paid the wager and then looked at her boots: OR-13526), at whoever plays, by whom they are
+// taken for (roles.kyr's firstLook, OR-13433).
+--- look
+  Rule {t}_wood_looks when addressed({t}_innkeeper, party) and not toldReason(party, {t}_innkeeper) and not been(party, {w}) and memberOf(?m, party) and not companion(?m) and hasCalling(?m, ?k) and firstLook(?k, ?look) once says "{{t}_innkeeper} looks at {?look}." { }
+// Ground by its heart, which the smith has for sale and puts a house up on (OR-13294; the acts are data/rules/houses.kyr's):
+// {heart} is the village's open middle. Dearer than a life sets out with, and within a first trip's silver; and said at
+// the smith's own door, since the green is where a life is told of the way down and who would come along.
+--- plot
+  Entity {t}_plot: homestead "the ground by {heart}".
+  Initially Assert keepsHome({t}_smith, {t}_plot). Initially Assert homeStands({t}_plot, {t}). Initially Assert homeFronts({t}_plot, {t}_green). Initially Set plotPrice({t}_plot) to 30.
+  Observe {t}_plot_board at {t}_smithy as fixture when not homeSold({t}_plot) "A board by the door says there is ground for sale by {heart}, thirty coin.".
+  Observe {t}_plot_bought at {t}_green as fixture when ownsHome(party, {t}_plot) and not homeHas({t}_plot, hearth_room) "Your ground is staked out with string, and has no house on it yet.".
+// What the trader has that is worth saving for (ReferenceSettlement.dear), pointed out once, when a company first stands
+// there with the coin to think of it: {big} is the country's town, where such things are sold.
+--- dear
+  Rule {t}_wares_shown when at(party, {t}_shop) and at({t}_merchant, {t}_shop) and able({t}_merchant) and quantity(party, gold) >= 100 once says "{{t}_merchant} sees you look at the wand, the boots, the ring and the belt. 'From {big}, and not for looking at.'" { }
+// ---- Under the church: a few rooms, a fight near the stair, a prize past it, silver too heavy to carry all of, and a
+// broken wall into the deep under the woods ({w}). Each country draws one foe, one prize and one lot of silver from the
+// tables below (Village.crypt), so that no two of the countries the site hands out are alike under their church. A foe is
+// one that somebody of any of the four basic callings can beat alone with some care, and two can beat without much: held
+// by the fights' own odds in test/village-crypt, which a new one has to pass. ">> heard" is what the priest says of
+// it ({heard}), so that whoever goes down has been told what sort of thing to ready for. Each also leaves the bone-house
+// changed once it is beaten, until whoever keeps the church has put it straight.
+--- crypt
+  Place {t}_crypt "the crypt" is room within {t} underground 1 down.
+  Place {t}_crypt_bones "the bone-house" is room within {t} underground 1 down.
+  Place {t}_crypt_vault "the founder's vault" is room within {t} underground 1 down.
+  Passage {t}_crypt_stair "the steps down into the crypt" is stair between {t}_shrine and {t}_crypt.
+  Passage {t}_crypt_arch "the low arch into the bone-house" is path between {t}_crypt and {t}_crypt_bones.
+  Passage {t}_crypt_slab "the cracked slab before the founder's vault" is path between {t}_crypt_bones and {t}_crypt_vault.
+  Passage {t}_crypt_breach "the hole broken in the vault's far wall" is path between {t}_crypt_vault and {w} taking 5 minutes.
+  // Whoever is among the bones holds the slab, and nobody goes by them to the vault while they stand; one come up from the
+  // deep, on its other side, is let by (data/generation/deep/rooms.kyrt, holder).
+  Initially Assert barsFrom({t}_crypt_foe, {t}_crypt_bones). Initially Assert fills({t}_crypt_foe, {t}_crypt_slab).
+  // A beast, whether or not it still breathes: it can be fed, or met by whatever way a calling has with such a thing.
+  Initially Assert bandSort({t}_crypt_foe, sort_beast).
+  Initially Assert unlit({t}_crypt). Initially Assert unlit({t}_crypt_bones). Initially Assert unlit({t}_crypt_vault).
+  Observe {t}_crypt_trap at {t}_shrine as fixture when true "A trapdoor stands open in the floor, and steps go down." teaches {t}_crypt_way.
+  Observe {t}_crypt_scene at {t}_crypt as fixture when true "Low vaults on thick pillars. The names of {town}'s dead are cut in the floor, the oldest worn to nothing.".
+  Observe {t}_crypt_bones_scene at {t}_crypt_bones as fixture when not knows(party, {t}_crypt_quiet) "Skulls rise to the roof on either side. Some have been pulled down and lie about the floor.".
+  Observe {t}_crypt_bones_straight at {t}_crypt_bones as fixture when knows(party, {t}_crypt_quiet) "Skulls rise to the roof on either side. Every skull is back in its row.".
+  Observe {t}_crypt_vault_scene at {t}_crypt_vault as fixture when true "A stone man lies on a stone bed with his hands crossed. The wall at his head has been broken in from the other side.".
+  // In the dark each is told by what is felt there, as the deep's rooms are (sites.kyrt's dark): that it is pitch dark had
+  // been told in the same words in all three, ten times in one life (OR-13487). Whoever first comes down is told that it is
+  // dark and that a light is wanted, and only after is the crypt told by its feel.
+  Observe {t}_crypt_felt at {t}_crypt as felt when benighted(party) and been(party, {t}_crypt_bones) "Cold pillars come under your hand, one and then another.".
+  Observe {t}_crypt_bones_felt at {t}_crypt_bones as felt when benighted(party) "Your hand meets bone, row on row, as high as you can reach.".
+  Observe {t}_crypt_vault_felt at {t}_crypt_vault as felt when benighted(party) "Your hand goes over a face of stone, and below it two hands, one over the other.".
+  Observe {t}_crypt_draught at {t}_crypt_vault as sign when not been(party, {w}) "A draught is coming through the broken wall." teaches {t}_crypt_through.
+  Entity {t}_crypt_through: fact "The vault under the church of {town} is broken through into {site}.".
+  Initially Assert leadsTo({t}_crypt_through, {w}).
+  // What a life's own reason may have told it before it comes (ReferenceOrigins.under).
+  Entity {t}_crypt_founder: fact "Whoever founded {town} lies in a vault under its church, with his silver.".
+  Entity {t}_crypt_way: fact "A trapdoor in the floor of the church at {town} goes down to its crypt.".
+  Initially Assert established({t}_crypt_founder). Initially Assert established({t}_crypt_way).
+  Initially Assert leadsTo({t}_crypt_founder, {t}_crypt_vault). Initially Assert leadsTo({t}_crypt_way, {t}_crypt).
+  Initially Assert leadsVia({t}_crypt_way, {t}_shrine_door). Initially Assert leadsVia({t}_crypt_way, {t}_crypt_stair).
+  // And through its rooms, as anyone there says: a life come for the vault, or for what is past it, is led on from the
+  // church. A lost sister's had been told in the church that the place was still to be explored.
+  Initially Assert leadsVia({t}_crypt_founder, {t}_crypt_arch). Initially Assert leadsVia({t}_crypt_founder, {t}_crypt_slab).
+  Initially Assert leadsVia({t}_crypt_through, {t}_crypt_arch). Initially Assert leadsVia({t}_crypt_through, {t}_crypt_slab).
+  Initially Assert leadsVia({t}_crypt_through, {t}_crypt_breach).
+  Milestone {t}_crypt_reached "found the founder's vault under the church" worth 25 when been(party, {t}_crypt_vault).
+  // The first thing a new life is told in {town}, unasked, by whoever keeps the church: from its door to a company on the
+  // green, or to its face inside. It is a trouble brought up (bringsUp: data/rules/bonds.kyr), so that the page offers it
+  // before the life's own errand; said by a rule of its own, since the priest's tongue is held of every other trouble
+  // until the company has been below (notice.kyrt's returnbase).
+  Entity {t}_crypt_told: fact "Whoever clears the crypt under the church of {town} may keep all they can carry out of it.".
+  Initially Assert leadsTo({t}_crypt_told, {t}_crypt). Initially Assert bringsUp({t}_priest, {t}_crypt_told).
+  Query {t}_crypt_untold() means alert({t}_priest) and at({t}_priest, {t}_shrine) and not hostile({t}_priest, party) and not knows(party, {t}_crypt_told) and not been(party, {t}_crypt).
+  // Said to somebody, by what they are: three tellers of three were given a cleric's life, and told of "a traveller"
+  // (OR-13508). A calling with no word of its own here (a house's heir) is called over without one.
+  Entity {t}_crypt_asking: fact "{heard} Clear it out and keep all you can carry: the founder was buried with his silver.".
+  Kind {t}_hail. Relation {t}_hails(callingkind, {t}_hail).
+  Entity {t}_hail_warrior: {t}_hail "A warrior! I had asked for one.". Initially Assert {t}_hails(calling_warrior, {t}_hail_warrior).
+  Entity {t}_hail_mage: {t}_hail "A mage! Do not burn anything.". Initially Assert {t}_hails(calling_mage, {t}_hail_mage).
+  Entity {t}_hail_thief: {t}_hail "A thief! For once it is allowed.". Initially Assert {t}_hails(calling_thief, {t}_hail_thief).
+  Entity {t}_hail_cleric: {t}_hail "A cleric! You will know the words.". Initially Assert {t}_hails(calling_cleric, {t}_hail_cleric).
+  Entity {t}_hail_ranger: {t}_hail "A ranger! It has not gone far.". Initially Assert {t}_hails(calling_ranger, {t}_hail_ranger).
+  Entity {t}_hail_monk: {t}_hail "A monk! Mind your feet.". Initially Assert {t}_hails(calling_monk, {t}_hail_monk).
+  Entity {t}_hail_bard: {t}_hail "A bard! Do not wake the rest.". Initially Assert {t}_hails(calling_bard, {t}_hail_bard).
+  Entity {t}_hail_mystic: {t}_hail "A mystic! You knew I would ask.". Initially Assert {t}_hails(calling_mystic, {t}_hail_mystic).
+  Entity {t}_hail_commoner: {t}_hail "You have worked for a living.". Initially Assert {t}_hails(calling_commoner, {t}_hail_commoner).
+  Query {t}_hailed(hail: {t}_hail) means memberOf(?m, party) and not companion(?m) and hasCalling(?m, ?k) and {t}_hails(?k, hail).
+  Rule {t}_crypt_hailed when at(party, {t}_green) and {t}_crypt_untold() and {t}_hailed(?hail) once says "{{t}_priest}, who keeps the church, calls you over to its door. '{?hail} {{t}_crypt_asking}'" teaches {t}_crypt_told { Assert toldBy(party, {t}_priest, {t}_crypt_told). }
+  Rule {t}_crypt_called when at(party, {t}_green) and {t}_crypt_untold() and not {t}_hailed(?hail) says "{{t}_priest} calls you over. '{{t}_crypt_asking}'" teaches {t}_crypt_told { Assert toldBy(party, {t}_priest, {t}_crypt_told). }
+  Rule {t}_crypt_asked when at(party, {t}_shrine) and {t}_crypt_untold() says "{{t}_priest} points you to the trapdoor. '{{t}_crypt_asking}'" teaches {t}_crypt_told { Assert toldBy(party, {t}_priest, {t}_crypt_told). }
+  // The beast killed, or sent off by a calling's own way with it (quit). One only fed is there still: whoever keeps the
+  // church says so, once, to a company come up from the vault past it.
+  Query {t}_crypt_empty() means dead({t}_crypt_foe) or quit({t}_crypt_foe).
+  Observe {t}_crypt_bones_gone at {t}_crypt_bones as fixture when quit({t}_crypt_foe) and not knows(party, {t}_crypt_quiet) "There is a bed scraped out among the bones, and nothing in it.".
+  Rule {t}_crypt_heard_still when at(party, {t}_shrine) and been(party, {t}_crypt_vault) and tolerates({t}_crypt_foe, party) and not {t}_crypt_empty() and alert({t}_priest) and at({t}_priest, {t}_shrine) and not hostile({t}_priest, party) once says "{{t}_priest} listens at the trapdoor. 'You have your silver, and I still have my lodger.'" { }
+  // Whoever keeps the church hears that the beast is dead, and puts the bone-house straight behind the company: what it
+  // did is seen by somebody, and the room it comes back through is another than it left.
+  Entity {t}_crypt_quiet: fact "The bone-house under the church of {town} is quiet again.".
+  Rule {t}_crypt_thanked when at(party, {t}_shrine) and {t}_crypt_empty() and alert({t}_priest) and at({t}_priest, {t}_shrine) and not hostile({t}_priest, party) and not knows(party, {t}_crypt_quiet){!unwronged} says "{{t}_priest} listens at the trapdoor to the quiet. 'Thank you. I can put my dead back in their rows.'" teaches {t}_crypt_quiet { Assert toldBy(party, {t}_priest, {t}_crypt_quiet). }
+  Objective {t}_crypt_go when knows(party, {t}_crypt_told) and not been(party, {t}_crypt_vault) toward {t}_crypt_vault by {t}_crypt "Clear the crypt under the church of {town}.".
+  Query {t}_crypt_silver() means carries(party, {t}_crypt_a) or carries(party, {t}_crypt_b) or carries(party, {t}_crypt_c) or carries(party, {t}_crypt_d).
+  Query {t}_crypt_sold() means realized({t}_crypt_a) or realized({t}_crypt_b) or realized({t}_crypt_c) or realized({t}_crypt_d).
+  Objective {t}_crypt_sell when been(party, {t}_crypt_vault) and {t}_crypt_silver() until {t}_crypt_sold() toward {t}_merchant by {t}_shop "Take the founder's things up to {{t}_merchant} at the gate, who buys such things.".
+  Objective {t}_crypt_on after {t}_crypt_sell when knows(party, {t}_crypt_through) and ({t}_crypt_sold() or not {t}_crypt_silver()) and not been(party, {w}){!unwronged} until been(party, {w}) toward {w} "Go through the broken wall of the founder's vault into {site}.".
+// What the beast had of the church's, where it had any (its section's "lost"): seen once it is dead, there to be taken up,
+// and given back to whoever keeps the church. The page had told of a candle in the owl's nest, and a company in want of
+// a light had no way to take it (OR-12257).
+--- lost
+  Rule {t}_crypt_left when {t}_crypt_empty() once { Assert at({t}_crypt_lost, {t}_crypt_bones). }
+  Topic {t}_crypt_returned with {t}_priest "Give {{t}_priest} back {lost}" when carries(actor, {t}_crypt_lost) once {
+    Says "'I had given that up,' says {{t}_priest}.".
+    On discuss { Spend {t}_crypt_lost from actor. Increase standingWith({t}_priest, actor) by 1. }
+  }
+--- foe rat
+>> heard Something gnaws down in my crypt all night, and by day it has stopped hiding.
+  Person {t}_crypt_foe "the great rat of the bone-house" at {t}_crypt_bones {
+    Role "a rat the size of a dog, fat and bold". Species rat. Variant great. Numbers 1. Level 1. Temperament territorial. Lair {t}_crypt_bones. Guards {t}_crypt_slab.
+    State {t}_crypt_held blocking "The rat lies across the founder's slab.".
+    Warns "The rat sits up on a heap of skulls and shows you its teeth.".
+    Comes "The rat comes over the skulls at you.".
+  }
+  Observe {t}_crypt_bones_after at {t}_crypt_bones as fixture when dead({t}_crypt_foe) and not knows(party, {t}_crypt_quiet) "Nothing gnaws in here now. The rat had made its nest of hymn pages.".
+--- foe cat
+>> heard We buried the church cat at harvest. Something is down in my crypt, and it mews.
+>> lost the cat's bell
+  Initially Assert bandSort({t}_crypt_foe, sort_dead).
+  Person {t}_crypt_foe "the dead cat of the bone-house" at {t}_crypt_bones {
+    Role "the church cat, some months buried, still at its rounds". Species cat. Variant zombie. Numbers 1. Level 1. Temperament territorial. Lair {t}_crypt_bones. Guards {t}_crypt_slab.
+    State {t}_crypt_held blocking "The cat sits on the founder's slab.".
+    Warns "The cat gets up, one end at a time, and arches its back at you.".
+    Comes "The cat comes for you. Its tail stays behind.".
+  }
+  Observe {t}_crypt_bones_after at {t}_crypt_bones as fixture when dead({t}_crypt_foe) and not knows(party, {t}_crypt_quiet) "The dead cat lies still.".
+  Observe {t}_crypt_bones_lost at {t}_crypt_bones as fixture when at({t}_crypt_lost, {t}_crypt_bones) "There is a bell on its ribbon, with no tongue in it.".
+  Kind {t}_crypt_lost_kind "the church cat's bell" is gear worth 1 weighing 0 described "A cat's bell on a ribbon.".
+  Item {t}_crypt_lost "the church cat's bell" is {t}_crypt_lost_kind nowhere.
+--- foe spider
+>> heard There is a web across my crypt steps, and I cannot find the choirboy's hat.
+>> lost the choirboy's hat
+  Person {t}_crypt_foe "the spider of the bone-house" at {t}_crypt_bones {
+    Role "a pit spider as big as a cat, with a web strung from skull to skull". Species spider. Variant pit. Variant young. Variant stiff. Numbers 1. Level 1. Temperament territorial. Lair {t}_crypt_bones. Guards {t}_crypt_slab.
+    State {t}_crypt_held blocking "The web is strung across the founder's slab.".
+    Warns "The web shakes. The spider has come to the middle of it.".
+    Comes "The spider drops off its web at you.".
+  }
+  Observe {t}_crypt_bones_after at {t}_crypt_bones as fixture when dead({t}_crypt_foe) and not knows(party, {t}_crypt_quiet) "What is left of the web hangs over the slab.".
+  Observe {t}_crypt_bones_lost at {t}_crypt_bones as fixture when at({t}_crypt_lost, {t}_crypt_bones) "A choirboy's hat is stuck in the web.".
+  Kind {t}_crypt_lost_kind "a choirboy's hat" is gear worth 1 weighing 0 described "A black felt hat, very small.".
+  Item {t}_crypt_lost "a choirboy's hat" is {t}_crypt_lost_kind nowhere.
+--- foe centipede
+>> heard There are feet under my floor at prayers. A great many, and all in step.
+  Person {t}_crypt_foe "the centipede of the bone-house" at {t}_crypt_bones {
+    Role "a centipede as long as an arm, wound in and out of the skulls". Species centipede. Numbers 1. Level 1. Temperament territorial. Lair {t}_crypt_bones. Guards {t}_crypt_slab.
+    State {t}_crypt_held blocking "The centipede lies in coils on the founder's slab.".
+    Warns "Skulls rattle, one after another, as the centipede comes up through them.".
+    Comes "The centipede runs at you, every foot in step.".
+  }
+  Observe {t}_crypt_bones_after at {t}_crypt_bones as fixture when dead({t}_crypt_foe) and not knows(party, {t}_crypt_quiet) "The skulls have stopped rattling.".
+--- foe badger
+>> heard Something in my crypt snores through the sermon.
+  Person {t}_crypt_foe "the badger of the bone-house" at {t}_crypt_bones {
+    Role "an old badger, bedded down in a heap of ribs". Species badger. Numbers 1. Level 1. Temperament territorial. Lair {t}_crypt_bones. Guards {t}_crypt_slab.
+    State {t}_crypt_held blocking "The badger's bed is against the founder's slab.".
+    Warns "The snoring stops.".
+    Comes "The badger comes out of its bed at you, low and quick.".
+  }
+  Observe {t}_crypt_bones_after at {t}_crypt_bones as fixture when dead({t}_crypt_foe) and not knows(party, {t}_crypt_quiet) "The badger's bed of ribs is kicked all over the floor.".
+--- foe adder
+>> heard I found a cast skin on the crypt steps, as long as my leg. Whoever left it is still down there.
+  Person {t}_crypt_foe "the adder of the bone-house" at {t}_crypt_bones {
+    Role "an old adder, coiled in a skull too small for it". Species snake. Numbers 1. Level 1. Temperament territorial. Lair {t}_crypt_bones. Guards {t}_crypt_slab.
+    State {t}_crypt_held blocking "The adder lies along the founder's slab.".
+    Warns "The adder lifts its head out of the skull and hisses.".
+    Comes "The adder strikes at you.".
+  }
+  Observe {t}_crypt_bones_after at {t}_crypt_bones as fixture when dead({t}_crypt_foe) and not knows(party, {t}_crypt_quiet) "The skull the adder had for a house is empty.".
+--- foe beetle
+>> heard A red light goes round my crypt after dark, and nobody is carrying it.
+  Person {t}_crypt_foe "the lamp-beetle of the bone-house" at {t}_crypt_bones {
+    Role "a beetle with two red lamps in its head". Species beetle. Numbers 1. Level 1. Temperament territorial. Lair {t}_crypt_bones. Guards {t}_crypt_slab.
+    State {t}_crypt_held blocking "The beetle stands on the founder's slab.".
+    Warns "Two red lamps are turning to look at you. There is a beetle behind them.".
+    Comes "The red lamps come at you across the floor.".
+  }
+  Observe {t}_crypt_bones_after at {t}_crypt_bones as fixture when dead({t}_crypt_foe) and not knows(party, {t}_crypt_quiet) "The beetle's lamps have gone out.".
+--- foe owl
+>> heard Something flew up my crypt steps at me without a sound, and took the candle.
+>> lost the candle
+  Person {t}_crypt_foe "the owl of the bone-house" at {t}_crypt_bones {
+    Role "an owl the size of a child, with a nest among the skulls". Species owl. Numbers 1. Level 1. Temperament territorial. Lair {t}_crypt_bones. Guards {t}_crypt_slab.
+    State {t}_crypt_held blocking "The owl sits over the founder's slab.".
+    Warns "The owl turns its head all the way round to look at you.".
+    Comes "Without a sound, the owl is at you.".
+  }
+  Observe {t}_crypt_bones_after at {t}_crypt_bones as fixture when dead({t}_crypt_foe) and not knows(party, {t}_crypt_quiet) "There are grey feathers everywhere.".
+  Observe {t}_crypt_bones_lost at {t}_crypt_bones as fixture when at({t}_crypt_lost, {t}_crypt_bones) "The priest's candle is in the owl's nest.".
+  Item {t}_crypt_lost "the priest's candle" is candle nowhere.
+--- prize cloak
+  Item {t}_crypt_prize "the founder's grey cloak" is cloak_of_protection at {t}_crypt_vault.
+--- prize bracers
+  Item {t}_crypt_prize "a pair of silver bracers off the stone man's wrists" is silvered_bracers at {t}_crypt_vault.
+--- prize ring
+  Item {t}_crypt_prize "the founder's iron ring" is ring_of_strength at {t}_crypt_vault.
+--- prize boots
+  Item {t}_crypt_prize "the founder's riding boots, still supple" is boots_of_swiftness at {t}_crypt_vault.
+--- prize amulet
+  Item {t}_crypt_prize "the founder's amulet, warm to the hand" is amulet_of_health at {t}_crypt_vault.
+--- prize helm
+  Item {t}_crypt_prize "the founder's plain helm" is helm_of_intellect at {t}_crypt_vault.
+--- prize mantle
+  Item {t}_crypt_prize "the founder's blue mantle, with not a moth-hole in it" is mantle_of_charisma at {t}_crypt_vault.
+--- prize shoes
+  Item {t}_crypt_prize "the founder's grey shoes, their soles hardly worn" is boots_of_elvenkind at {t}_crypt_vault.
+--- silver altar
+  // Each goes by its kind's name, written once.
+  Kind {t}_crypt_a_kind "a silver altar-cross" is treasure worth 60 weighing 12 described "A silver cross as long as an arm, on a foot of solid metal.".
+  Kind {t}_crypt_b_kind "a silver alms-dish" is treasure worth 36 weighing 9 described "A dish wide as a shield, with a hunt beaten into the rim.".
+  Kind {t}_crypt_c_kind "a pair of silver lamp-stands" is treasure worth 28 weighing 10 described "Each is a coiled snake that can stand in a wind.".
+  Kind {t}_crypt_d_kind "a lead coffin-plate" is treasure worth 8 weighing 14 described "A sheet of lead with a name and a year. Somebody would pay for the lead.".
+  Item {t}_crypt_a is {t}_crypt_a_kind at {t}_crypt_vault.
+  Item {t}_crypt_b is {t}_crypt_b_kind at {t}_crypt_vault.
+  Item {t}_crypt_c is {t}_crypt_c_kind at {t}_crypt_vault.
+  Item {t}_crypt_d is {t}_crypt_d_kind at {t}_crypt_vault.
+--- silver bells
+  Kind {t}_crypt_a_kind "a silver sanctus-bell" is treasure worth 58 weighing 13 described "A silver bell as big as a bucket. It is cracked up the side, and says only 'tock'.".
+  Kind {t}_crypt_b_kind "a rack of hand-bells" is treasure worth 38 weighing 10 described "Hand-bells of silver on an oak bar, seven of them once. The fourth is gone.".
+  Kind {t}_crypt_c_kind "a bell-wheel's bronze rim" is treasure worth 22 weighing 12 described "Half of a hoop, worn bright in the groove where the rope ran.".
+  Kind {t}_crypt_d_kind "an iron bell-clapper" is treasure worth 7 weighing 13 described "A clapper as long as a leg, good iron and nothing else.".
+  Item {t}_crypt_a is {t}_crypt_a_kind at {t}_crypt_vault.
+  Item {t}_crypt_b is {t}_crypt_b_kind at {t}_crypt_vault.
+  Item {t}_crypt_c is {t}_crypt_c_kind at {t}_crypt_vault.
+  Item {t}_crypt_d is {t}_crypt_d_kind at {t}_crypt_vault.
+  // The church has an empty bell-frame, and this came out from under it (careful-reader-v3-17, P126; OR-13545): given
+  // to whoever keeps it, it is not sold, and no coin comes of it. It hangs there as it is, cracked, until the church's
+  // own is brought home (bond.kyrt), and is heard of a morning from the green.
+  // An act of the place and no talk: a row found only by talking had been a row not found.
+  Action {t}_bell_given(actor: group, site: place) "Give {{t}_priest} the silver bell for the empty frame" {
+    Requires able(actor) and at(actor, site) and at(actor, {t}_shrine) and at({t}_priest, site) and alert({t}_priest) and not hostile({t}_priest, actor) and carries(actor, {t}_crypt_a) and not {t}_shrine_bell_hung().
+    Time 3.
+    On success { Spend {t}_crypt_a from actor. Assert {t}_shrine_tocks(). Set {t}_tock_day() to day(clock) + 1. Increase standingWith({t}_priest, actor) by 2. If esteemed({t}_priest, deed_gift), Increase standingWith({t}_priest, actor) by 1. }
+    Result "{{t}_priest} gives it a knock. 'Tock,' says the bell. 'That will do,' says {{t}_priest}, and goes for a rope.".
+  }
+  Measure {t}_tock_day().
+  Observe {t}_tock_frame at {t}_shrine as fixture when {t}_shrine_tocks() and not {t}_shrine_bell_hung() "The founder's silver bell hangs in the frame by the door, crack and all.".
+  Observe {t}_tock_door at {t}_shrine as fixture when {t}_shrine_tocks() and {t}_shrine_bell_hung() "The founder's silver bell holds the church door open.".
+  Rule {t}_tock_heard when at(party, {t}_green) and {t}_shrine_tocks() and not {t}_shrine_bell_hung() and day(clock) >= {t}_tock_day() and not dark() and alert({t}_innkeeper) and at({t}_innkeeper, {t}_taproom) and not hostile({t}_innkeeper, party) once says "The church goes 'tock'. 'My mother's bell rang,' says {{t}_innkeeper} from {their {t}_innkeeper} door. 'But I was up in time.'" { }
+--- silver table
+  Kind {t}_crypt_a_kind "a silver wine-jar" is treasure worth 56 weighing 13 described "A two-handled jar, covered in vines, with a dry red crust in the bottom.".
+  Kind {t}_crypt_b_kind "a salt-cellar like a ship" is treasure worth 44 weighing 8 described "A silver ship on wheels, to be pushed down a long table. The salt went in the hold.".
+  Kind {t}_crypt_c_kind "a pair of silver candlesticks" is treasure worth 27 weighing 10 described "Two candlesticks as tall as a child, each with three feet like a lion's.".
+  Kind {t}_crypt_d_kind "a stack of pewter plates" is treasure worth 9 weighing 14 described "Two dozen pewter plates, with knife-marks on all but one.".
+  Item {t}_crypt_a is {t}_crypt_a_kind at {t}_crypt_vault.
+  Item {t}_crypt_b is {t}_crypt_b_kind at {t}_crypt_vault.
+  Item {t}_crypt_c is {t}_crypt_c_kind at {t}_crypt_vault.
+  Item {t}_crypt_d is {t}_crypt_d_kind at {t}_crypt_vault.
+--- silver arms
+  Kind {t}_crypt_a_kind "a silver-faced shield" is treasure worth 62 weighing 14 described "A tall shield faced with beaten silver, made to be carried behind a coffin.".
+  Kind {t}_crypt_b_kind "a gilt helm-crest" is treasure worth 40 weighing 8 described "A gilded boar with its bristles up, made to stand on a helm. One tusk is gone.".
+  Kind {t}_crypt_c_kind "a set of silver harness" is treasure worth 25 weighing 10 described "The bit, bosses and bells of a horse, in what is left of its blanket.".
+  Kind {t}_crypt_d_kind "a sword rusted into its sheath" is treasure worth 8 weighing 12 described "A long sword that will never be drawn. There is some silver wire on the grip.".
+  Item {t}_crypt_a is {t}_crypt_a_kind at {t}_crypt_vault.
+  Item {t}_crypt_b is {t}_crypt_b_kind at {t}_crypt_vault.
+  Item {t}_crypt_c is {t}_crypt_c_kind at {t}_crypt_vault.
+  Item {t}_crypt_d is {t}_crypt_d_kind at {t}_crypt_vault.
+--- silver saint
+  Kind {t}_crypt_a_kind "a saint's silver arm" is treasure worth 64 weighing 12 described "An arm of silver plate, hollow, with two fingers raised. A bone knocks about inside it.".
+  Kind {t}_crypt_b_kind "a silver-bound psalter" is treasure worth 35 weighing 9 described "Covered in silver, with a clasp like a hand. The mice have had the psalms.".
+  Kind {t}_crypt_c_kind "a silver censer on its chains" is treasure worth 30 weighing 9 described "A censer like a little church, with smoke-holes for windows.".
+  Kind {t}_crypt_d_kind "a marble head" is treasure worth 10 weighing 15 described "Some bishop's head in white marble, with a kind face and no nose.".
+  Item {t}_crypt_a is {t}_crypt_a_kind at {t}_crypt_vault.
+  Item {t}_crypt_b is {t}_crypt_b_kind at {t}_crypt_vault.
+  Item {t}_crypt_c is {t}_crypt_c_kind at {t}_crypt_vault.
+  Item {t}_crypt_d is {t}_crypt_d_kind at {t}_crypt_vault.
+--- silver tithe
+  Kind {t}_crypt_a_kind "a silver corn-measure" is treasure worth 54 weighing 12 described "A silver tub to measure the tithe in. The inside is a finger smaller than it should be.".
+  Kind {t}_crypt_b_kind "a sack of black pennies" is treasure worth 42 weighing 11 described "Old pennies gone black, stuck together in the shape of the sack.".
+  Kind {t}_crypt_c_kind "a nest of bronze weights" is treasure worth 24 weighing 13 described "Eight of them, one inside another. The largest has been hollowed out from beneath.".
+  Kind {t}_crypt_d_kind "an iron strongbox" is treasure worth 9 weighing 15 described "An empty strongbox, with three locks and a key to none of them.".
+  Item {t}_crypt_a is {t}_crypt_a_kind at {t}_crypt_vault.
+  Item {t}_crypt_b is {t}_crypt_b_kind at {t}_crypt_vault.
+  Item {t}_crypt_c is {t}_crypt_c_kind at {t}_crypt_vault.
+  Item {t}_crypt_d is {t}_crypt_d_kind at {t}_crypt_vault.
+// What the village has always said of it, and what it holds (data/situations/founders-bushel): no part of the world until
+// somebody carries it up.
+  Stage {t}_bushel "the founder's bushel" of founders-bushel at {t}_shrine when carries(party, {t}_crypt_a) {
+    shop bound to {t}_shop. keeper bound to {t}_priest. trader bound to {t}_merchant. bushel bound to {t}_crypt_a.
+  }
+// ---- Those who would come along (OR-13291): each of the four basic callings three times over, each of the three at a
+// place and in a part of the day of their own (src/world/village-folk.ts chooses which), and otherwise elsewhere, at work or asleep.
+// "if green" is where a section is written for; ">> called" how one who names them speaks of them. {id} is theirs, {he} or
+// {she} their name as they present, and {from} where they are as the life begins. Each says as they are first spoken to
+// why they would come and for how much, so that whoever talks to them can take them on with the next press. Two of each
+// calling's three ask no more than a new life has; the third wants something first, or more coin than that. What the
+// keepers say of them (_told) names their calling and where they stand.
+--- warrior kindling 1 if green
+>> called a farmer's son
+  Person {id} "{he}" at {from} { Role "a farmer's son, splitting kindling with a sword too good for it". Carries shortsword. Ancestry human. Calling warrior. Level 1. Peaceable. Manner cheerful. Pronouns he.
+    Greets "'It was my grandfather's, and all it has ever done is split wood,' he says. 'Five coin, and we are yours.'" when willing({id}, party) and not shuns({id}, party). }
+  Initially Assert willing({id}, party).
+  Initially Set hire({id}) to 5.
+  Entity {id}_told: fact "'For a fighter, {he}, on the green.'".
+--- warrior beans 1 if edge
+>> called an old soldier
+  Person {id} "{she}" at {from} { Role "a soldier come home, mending a fence with a shield propped against it". Ancestry human. Calling warrior. Level 1. Peaceable. Manner stoic. Pronouns she.
+    Greets {!beans} when willing({id}, party). Greets again {!beans} when willing({id}, party). }
+  Topic {id}_ask with {id} {!along} when mightCome({id}, actor) once {
+    Says "'I am home from the wars to grow beans,' she says. 'Go down under the church and come up again. Then ask me.'".
+  }
+  Rule {id}_minded when been(party, {t}_crypt) and together({id}, party) once { Assert willing({id}, party). }
+  Initially Set hire({id}) to 8.
+  Entity {id}_told: fact "'For a fighter, {she}, at the wood's edge.'".
+--- warrior bellows 1 if smithy
+>> called the smith's striker
+  Person {id} "{he}" at {from} { Role "a big man working the smith's bellows". Ancestry human. Calling warrior. Level 1. Peaceable. Manner proud. Pronouns he.
+    Greets "'{{t}_smith} says I swing like a gate,' he says. 'Six coin, and I'll swing at anything you like.'" when willing({id}, party) and not shuns({id}, party). }
+  Initially Assert willing({id}, party).
+  Initially Set hire({id}) to 6.
+  Entity {id}_told: fact "'For a fighter, {he}, at the smithy.'".
+--- cleric wax 1 if shrine
+>> called a lay sister
+  Person {id} "{she}" at {from} { Role "a lay sister scraping candle-wax off the altar step". Ancestry human. Calling cleric. Level 1. Peaceable. Manner compassionate. Pronouns she.
+    Greets "'I can close a wound and say the words over it,' she says. 'Here there is only scraping. Three coin, for the poor-box.'" when willing({id}, party) and not shuns({id}, party). }
+  Initially Assert willing({id}, party).
+  Initially Set hire({id}) to 3.
+  Entity {id}_told: fact "'For a healer, {she}, in the church.'".
+--- cleric cow 1 if green
+>> called a hedge-priest
+  Person {id} "{he}" at {from} { Role "a hedge-priest with his hand on a cow's forehead". Ancestry human. Calling cleric. Level 1. Peaceable. Manner cheerful. Pronouns he.
+    Greets "'She is on the mend, and I am out of cows,' he says. 'Four coin, and I'll do the same for you.'" when willing({id}, party) and not shuns({id}, party). }
+  Initially Assert willing({id}, party).
+  Initially Set hire({id}) to 4.
+  Entity {id}_told: fact "'For a healer, {he}, on the green.'".
+--- cleric feet 1 if shop
+>> called a pilgrim
+  Person {id} "{she}" at {from} { Role "a pilgrim resting her feet on the tail of {merchant}'s cart". Ancestry human. Calling cleric. Level 1. Peaceable. Manner stoic. Pronouns she.
+    Greets {!dust} when willing({id}, party). Greets again {!dust} when willing({id}, party). }
+  Topic {id}_ask with {id} {!along} when mightCome({id}, actor) once {
+    Says "'I have walked to nine shrines, and not one was dangerous,' she says. 'Find me one that is, and I'll ask nothing for walking there.'".
+  }
+  Rule {id}_minded when been(party, {t}_crypt) and together({id}, party) once { Assert willing({id}, party). }
+  Initially Set hire({id}) to 0.
+  Entity {id}_told: fact "'For a healer, {she}, at the gate.'".
+--- thief eggs 1 if shop
+>> called a juggler
+  Person {id} "{she}" at {from} { Role "a young woman juggling three of {merchant}'s eggs". Ancestry human. Calling thief. Level 1. Peaceable. Manner cheerful. Pronouns she.
+    Greets "'One of these is not paid for,' she says. 'Four coin, and I'll open anything that is shut.'" when willing({id}, party) and not shuns({id}, party). }
+  Initially Assert willing({id}, party).
+  Initially Set hire({id}) to 4.
+  Entity {id}_told: fact "'For locks, {she}, at the gate.'".
+--- thief pew 1 if shrine
+>> called a thin man
+  Person {id} "{he}" at {from} { Role "a thin man who sleeps with his boots on". Ancestry human. Calling thief. Level 1. Peaceable. Manner acerbic. Pronouns he. }
+  Topic {id}_ask with {id} "Ask {{id}} whether he would come along" when mightCome({id}, actor) once {
+    Says "'Nobody looks for me in here,' says {{id}}. 'I owe fifteen coin in the town. Whoever pays it can have me.'".
+    On discuss { Assert willing({id}, actor). }
+  }
+  Initially Set hire({id}) to 15.
+  Entity {id}_told: fact "'For locks, {he}, in the church.'".
+--- thief roofs 1 if green
+>> called a thatcher
+  Person {id} "{she}" at {from} { Role "a thatcher who has run out of roofs to mend". Ancestry human. Calling thief. Level 1. Peaceable. Manner proud. Pronouns she.
+    Greets "'I go up walls for a living,' she says. 'Down should be easier. Six coin.'" when willing({id}, party) and not shuns({id}, party). }
+  Initially Assert willing({id}, party).
+  Initially Set hire({id}) to 6.
+  Entity {id}_told: fact "'For locks, {she}, on the green.'".
+--- mage mushrooms 1 if edge
+>> called a hedge-witch
+  Person {id} "{she}" at {from} { Role "a hedge-witch with a basket of the wrong mushrooms". Ancestry human. Calling mage. Level 1. Peaceable. Manner acerbic. Pronouns she.
+    Greets "'They are the wrong ones on purpose,' she says. 'Five coin, and I'll show you what else I know.'" when willing({id}, party) and not shuns({id}, party). }
+  Initially Assert willing({id}, party).
+  Initially Set hire({id}) to 5.
+  Entity {id}_told: fact "'For spells, {she}, at the wood's edge.'".
+--- mage candles 1 if shop
+>> called a student
+  Person {id} "{he}" at {from} { Role "a student sorting {merchant}'s candle-ends by length". Ancestry human. Calling mage. Level 1. Peaceable. Manner proud. Pronouns he.
+    Greets "'I read by them all winter, and now I owe for them,' he says. 'Six coin would do it, and I have three spells.'" when willing({id}, party) and not shuns({id}, party). }
+  Initially Assert willing({id}, party).
+  Initially Set hire({id}) to 6.
+  Entity {id}_told: fact "'For spells, {he}, at the gate.'".
+--- mage names 1 if shrine
+>> called a scholar
+  Person {id} "{she}" at {from} { Role "a scholar on her knees, copying the names off the church floor". Ancestry human. Calling mage. Level 1. Peaceable. Manner stoic. Pronouns she.
+    Greets {!underneath} when willing({id}, party). Greets again {!underneath} when willing({id}, party). }
+  Topic {id}_ask with {id} {!along} when mightCome({id}, actor) once {
+    Says "'The oldest of these are cut backwards, to be read from underneath,' says {{id}}. 'I won't be the first down there. I would be the second.'".
+  }
+  Rule {id}_minded when been(party, {t}_crypt) and together({id}, party) once { Assert willing({id}, party). }
+  Initially Set hire({id}) to 0.
+  Entity {id}_told: fact "'For spells, {she}, in the church.'".
+// Their hours (OR-13291): each has a place, and the hours from which and until which they stand there; the rest of the day
+// they are elsewhere. Somebody spoken to, following or told to wait stays, and one hired is in no place and so keeps
+// no hours. The night's go on past midnight, to the 29th hour. And whoever keeps a place says who is about: the four
+// callings, each by the one of its three whose hours it is. It is the one question of theirs besides news and trade, and
+// stands where another town's keepers are asked how things are (town-matters.ts): what else they know is asked after it, and
+// a company with no room for anybody, which cannot ask it, is told the rest as if it had.
+--- hours
+  Relation {t}_stands(group, place). Measure {t}_from(group). Measure {t}_until(group). Relation {t}_tells(group, fact).
+  Query {t}_inHours(h: group) means (hour(clock) >= {t}_from(h) and hour(clock) < {t}_until(h)) or hour(clock) + 24 < {t}_until(h).
+  Query {t}_about() means {t}_stands(?h, ?p) and at(?h, ?p).
+  Rule {t}_comes near ?h when {t}_stands(?h, ?p) and at(?h, elsewhere) and {t}_inHours(?h) and able(?h) says "{?h} comes by." { Assert at(?h, ?p). }
+  Rule {t}_goes near ?h when {t}_stands(?h, ?p) and at(?h, ?p) and not {t}_inHours(?h) and able(?h) and not addressed(?h, party) and not following(?h, party) and not waitsHere(?h, party) says "{?h} goes off home." { Assert at(?h, elsewhere). }
+--- for_hire
+  Initially Assert {t}_stands({id}, {at}). Initially Set {t}_from({id}) to {comes}. Initially Set {t}_until({id}) to {goes}.
+  Initially Assert {t}_tells({id}, {id}_told).
+--- who merchant
+  Topic {t}_merchant_matter with {t}_merchant "Ask {{t}_merchant} who would come along" when {t}_about() and not companyFull(actor) {
+    Says "'Whoever wants work comes to me before anybody,' says {{t}_merchant}.".
+    On discuss { Assert seeksHands(actor). Assert toldMatter({t}_merchant, actor). }
+  }
+--- who innkeeper
+  Topic {t}_innkeeper_matter with {t}_innkeeper "Ask {{t}_innkeeper} who would come along" when {t}_about() and not companyFull(actor) {
+    Says "'I have mended most of them,' says {{t}_innkeeper}.".
+    On discuss { Assert seeksHands(actor). Assert toldMatter({t}_innkeeper, actor). }
+  }
+--- who priest
+  Topic {t}_priest_matter with {t}_priest "Ask {{t}_priest} who would come along" when {t}_about() and not companyFull(actor) {
+    Says "'I would sooner you did not go alone,' says {{t}_priest}.".
+    On discuss { Assert seeksHands(actor). Assert toldMatter({t}_priest, actor). }
+  }
+--- who smith
+  Topic {t}_smith_matter with {t}_smith "Ask {{t}_smith} who would come along" when {t}_about() and not companyFull(actor) {
+    Says "'They have all been in to look at the swords,' says {{t}_smith}.".
+    On discuss { Assert seeksHands(actor). }
+  }
+--- keepers
+  // A village's three keepers are asked first for what an adventure needs. While they hold their tongue (notice.kyrt's
+  // returnbase), they are asked nothing that has nothing to do with going down: the country's news, how the store keeps, what
+  // the shrine is short of and where its bell went, and what the old folk say (OR-13406: a healer's first talk had run to
+  // five pages). A town's keepers are asked whatever they know, from the first (keepsVillage).
+  Initially Assert keepsVillage({t}_innkeeper). Initially Assert keepsVillage({t}_merchant). Initially Assert keepsVillage({t}_priest).
+  Initially Assert holdsNews({t}_merchant). Initially Assert holdsNews({t}_priest).
+--- told
+  Rule {t}_who_told when seeksHands(party) and {t}_tells(?h, ?w) and {t}_stands(?h, ?p) and at(?h, ?p) says "{?w}" again "{?w}" { }
+  Rule {t}_who_done when seeksHands(party) { Retract seeksHands(party). }
+--- calls
+  // Whoever is for hire on the green, which every way into the village crosses, speaks to one who comes by alone, once in
+  // a life: a journey stops there, so that nobody goes by those who would come with them and down into the ground alone.
+  Rule {t}_calls near ?h when {t}_stands(?h, {t}_green) and at(?h, {t}_green) and at(party, {t}_green) and willing(?h, party) and not severalOf(party){!unwronged} once says "'By yourself?' says {?h}, and looks behind you." { }
+--- full
+  Rule {t}_who_full when companyFull(party) once { Assert toldMatter({t}_merchant, party). Assert toldMatter({t}_innkeeper, party). Assert toldMatter({t}_priest, party). }

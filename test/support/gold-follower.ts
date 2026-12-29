@@ -2,6 +2,7 @@ import { PlaceQuestion } from '../../src/frame/place-question';
 import { EngineHost } from '../../web/engine/engine-host';
 import { Fold } from '../../src/presentation/fold';
 import { Creation } from '../../web/engine/creation';
+import { AimContinuity } from '../../src/presentation/aim-continuity';
 import { NodeBundleSource } from '../../src/campaign/node-bundle-source';
 import type { Frame } from '../../src/creation/protocol';
 import type { Choice } from '../../src/presentation/choice-list';
@@ -12,7 +13,9 @@ import { Walked } from './walked';
 // on the page's own host, then at every frame the one row of the question drawn in the aim's gold (at the place, in a
 // talk, or inside a thing's opener drawn gold); where none is, the aim to take up (the page's "take it up as your aim"
 // row, the player's own choice: nothing is followed for them); and in a talk that has nothing gold, leaving it. No row
-// is ever chosen for its words. Each act is logged, and where nothing leads on, what the page drew there.
+// is ever chosen for its words. Where an aim held waits to be taken up till what is here is settled, or a step away
+// (DR-501: the robbers on the road, 28 December), the row the page lights (DR-502). Each act is logged, and where
+// nothing leads on, what the page drew there.
 export interface Followed { origin: string; reached: boolean; acts: number; log: string[]; stopped?: string }
 export class GoldFollower {
   static readonly most = 30;
@@ -21,10 +24,11 @@ export class GoldFollower {
     const setting = await new Creation().generate(seed, undefined, NodeBundleSource.shared);
     return (setting.origins ?? []).map(o => o.id);
   }
-  // Whether the company stands in the deep: on the stair under the fallen stones, its mouth (RegionWoods), or in a room
-  // of it. The lost sister's aim met at the air shaft, her pin's own aim goes in by the shaft (OR-10865), which
-  // comes out past the stair.
-  static deep(f: Frame): boolean { return /_ud(_|$)/.test(f.screen.place.id); }
+  // Whether the company stands in the deep: in the founder's vault under a village's church, whose wall opens on it
+  // (Village.crypt, DR-510: every reason but the debt goes in by it), past whatever holds the way there; on the stair
+  // under the fallen stones, its mouth (RegionWoods); or in a room of it.
+  static deep(f: Frame): boolean { return this.down(f.screen.place.id); }
+  static down(place: string): boolean { return /_(ud(_|$)|crypt_vault$)/.test(place); }
   // One host to a country, a life after another on it, as New Game begins one: the country drawn once for them all, a
   // life's beginning at half the time (OR-11338).
   private static kept?: { seed: string; host: EngineHost };
@@ -41,7 +45,7 @@ export class GoldFollower {
     for (let acts = 0; acts <= most; acts++) {
       each?.(f);
       if (this.deep(f)) { return { origin, reached: true, acts, log }; }
-      const pick = this.pick(f);
+      const pick = this.pick(f) ?? this.fight(f);
       if (!pick || acts === most) {
         const stopped = `at ${f.screen.place.name}: ${this.drawn(f)}`;
         return { origin, reached: false, acts, log, stopped };
@@ -70,6 +74,11 @@ export class GoldFollower {
     const full = new Map(this.flat(all).filter(c => c.children?.length || c.command).map(c => [c.id, c]));
     return this.flat(rows).map(r => ({ row: full.get(r.id) ?? r, tone: Fold.mark(marks[r.id] ?? [], true)?.tone }));
   }
+  // The row that takes up the aim offered, by itself or as the way out of here that is its step (HeldWay).
+  static taking(f: Frame): Choice | undefined {
+    const { choice } = f.leaf.glance?.acts.find(a => a.why === 'held') ?? {};
+    return this.rows(f).find(x => !!choice && x.row.id === choice)?.row;
+  }
   static pick(f: Frame): Choice | undefined {
     const rows = this.rows(f), gold = rows.filter(x => x.tone === 'gold');
     const act = gold.find(x => x.row.command && !x.row.command.startsWith('focus:'))?.row;
@@ -77,9 +86,22 @@ export class GoldFollower {
     const inside = opener ? this.flat(opener.children!).filter(c => c.command) : [];
     const within = inside.find(c => Fold.mark(f.question?.marks?.within[c.id] ?? [], true)?.tone === 'gold') ?? inside[0];
     const page = gold.find(x => x.row.command?.startsWith('focus:'))?.row;
-    const follow = rows.find(x => x.row.command?.startsWith('follow:'))?.row;
-    const leave = f.question?.talk ? rows.find(x => /^take_leave\(/.test(x.row.command ?? ''))?.row : undefined;
-    return act ?? within ?? page ?? follow ?? leave;
+    const follow = this.taking(f);
+    return act ?? within ?? page ?? follow ?? this.leave(f) ?? this.lit(f);
+  }
+  // What a talk is left by, a row of it or not (TalkAsked.dismiss, DR-332).
+  static leave(f: Frame): Choice | undefined { return f.question?.talk?.dismiss; }
+  private static lit(f: Frame): Choice | undefined {
+    const at = f.leaf.glance?.continuance, place = f.question?.place;
+    const waits = at && 'said' in at && at.said === AimContinuity.unfollowed;
+    return waits && place ? this.flat(place.rows).find(r => r.id === place.lit && r.command) : undefined;
+  }
+  // No fight is gold (AimAnswer.grave). Where the page says that the one here stands in the aim's way or warns the
+  // company off, and the fight is one it is told it wins, it is the player's to take, and a walk (walk) takes it.
+  static fight(f: Frame): Choice | undefined {
+    const at = f.leaf.glance?.continuance;
+    return at?.kind !== 'frontier' ? undefined : this.rows(f).find(x => x.row.command?.startsWith('attack(')
+      && /^(easily won|should be won)/.test(x.row.note ?? ''))?.row;
   }
   private static drawn(f: Frame): string {
     return this.rows(f).map(x => `${x.row.label}${x.tone ? ` (${x.tone})` : ''}`).join(' | ');

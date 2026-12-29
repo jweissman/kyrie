@@ -162,6 +162,11 @@ describe('the quantity gate', () => {
     expect([at('rung2').value, at('rungs').value]).toEqual([5 + Math.ceil(325 / 12.6), 3]);
     // The best take, 77 at the third return, is 86% of the first rung's 90.
     expect(at('bought').value).toBe(86);
+    // Over several lives, the median of each one's own best (100, 308 and 18 coin), and no step from one life's purse
+    // to another's: at the third return the median purse goes from 40 to 300.
+    const three = QuantityLadder.median({ s0: { ...ladder, coin: [100, 200, 300] },
+      s4: { ...ladder, coin: [12, 12, 320] }, s7: { ...ladder, coin: [30, 40, 50] } });
+    expect([three.coin, at('bought', three).note.split(';')[0]]).toEqual([[30, 40, 300], 'best take 100']);
     // A rung with no ware, and a purse that never grows, are read as never.
     expect(at('rung2', { ...ladder, wares: ladder.wares.slice(0, 4) }).note).toBe('no ware on the second rung');
     expect(QuantityLadder.expeditions({ ...ladder, coin: [9, 9] }, 400)).toBe(QuantityLadder.never);

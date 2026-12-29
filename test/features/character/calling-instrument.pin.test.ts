@@ -30,7 +30,8 @@ const told = { look: () => undefined, read: () => undefined, choose: () => undef
 describe('Character › The calling as an instrument', () => {
   it('hints the emblems as the calling\'s instrument, on the folio, every calling offered by its picture, all at once', () => {
     const step = made().state().steps.find(s => s.id === 'calling')!;
-    expect(step.hints).toEqual({ instrument: 'emblems', theme: 'folio' });
+    // The sky behind it, as behind every page of the making (OR-13303); it had had nothing of the frame's.
+    expect(step.hints).toEqual({ backdrop: 'sky', instrument: 'emblems', theme: 'folio' });
     expect(step.all).toBe(true);
     expect(step.cards.map(c => c.art)).toEqual(step.cards.map(c => `emblems/${c.id}.webp`));
   });

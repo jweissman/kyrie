@@ -1,0 +1,223 @@
+> look
+> shot first
+> press #1
+> press New Game
+> press #1
+> press #1
+> press #3
+> hold #3
+> press #2
+> press #2
+> press #4
+> press #2
+> press #2
+> shot name
+> hold Gytha
+> press #4
+> press #4
+> press #2
+> press #2
+> press #2
+> press #1
+> shot opening
+> press #1
+> press #1
+> press #2
+> press #1
+> shot road
+> press #2
+> press #1
+> press #1
+> shot green
+> press Yourself
+> press Your character
+> press #1
+> key Escape
+> key Escape
+> press #1
+> press More ways
+> press #3
+> press Back
+> press Back
+> press #1
+> shot crypt
+> press #1
+> press Search here
+> press #1
+> shot owl
+> press #1
+> shot fight1
+> press Fight by rounds
+> press #1
+> press Go on
+> press Things
+> press Search here
+> press Go over the wall
+> press #1
+> press #1
+> shot vault
+> press Gather up
+> press Out to the church
+> shot home1
+> press Talk to Dayereth
+> press Ask for news
+> press #1
+> press #4
+> press #1
+> press #1
+> press #1
+> press #1
+> press Buy
+> press #5
+> press #5
+> press #5
+> press #5
+> press #2
+> press A lantern
+> press A ration
+> press A ration
+> press More
+> press A flask of lamp oil
+> press A flask of lamp oil
+> press More
+> press More
+> press Bandages
+> press An oil firebomb
+> press Back to talking
+> press #1
+> press Ask for news
+> press Leave it there
+> press To the country
+> press Look out over
+> press The party and your aim
+> shot side
+> press See your aims
+> press Back to the scene
+> press #1
+> shot knocking
+> press Dig down
+> press To the buried toll road
+> shot tollroad
+> press Set out through the broken wall
+> press To the gate of Grovewatch
+> press Myriil: the calfskin ledger
+> press Leave it there
+> press Emeny Ashby
+> press To Grovewatch green
+> press Perkin Reeve
+> press To the church of Arawn
+> press Ask Dayereth
+> press #1
+> press Something else
+> press Give a flask
+> press Pay 10 coin
+> press Trade
+> press Leave it there
+> key Escape
+> key Escape
+> press Ways, people
+> press To Grovewatch green
+> press More ways
+> press To Arannis's house
+> shot arannis
+> press People and time
+> press Talk to the gatherer
+> press Sit with the gatherer
+> press Ask Arannis
+> press Ask what work there is
+> press Say you are going up
+> press Say you go together
+> press Something else
+> press Ask about the shrine's bell
+> press Trade
+> press Buy
+> press A minor potion of healing
+> press A prepared yarrow poultice
+> key Escape
+> shot out2
+> press Set out for the stair
+> shot stair
+> press Fill and light
+> press Read the marks
+> press Talk to Laucian
+> press Ask whether he would come
+> press Into the old workings
+> press Collect a string
+> press To the adit
+> shot adit
+> press Face the old wolf
+> press Gentle the old wolf
+> press Gather up the coins
+> press Draw the fuse
+> press Push the switch
+> press To the crossing
+> press More ways
+> press To the old stope
+> shot stope
+> press Face the goblins
+> press Give the thieves' sign
+> press Gather up the coins
+> press Collect a lump
+> press People, things
+> press Fill a lantern
+> press Draw out
+> press Attack the grey render
+> shot render
+> press Fight by rounds
+> press Shoot with the shortbow
+> press Use an oil firebomb
+> press #1
+> press Dirty Trick
+> press Shoot with the shortbow
+> press Strike with the dagger
+> press Strike with the shortsword
+> press Strike with the shortsword
+> press Press on to the end
+> look
+> press Press on to the end
+> press Go on
+> press Collect a huge
+> press To the shaft head
+> shot shafthead
+> press Collect a lump
+> press Lean on the plate
+> press Work the seized wheel
+> press To the ore pass
+> shot orepass
+> press Gather up the coins
+> press Collect a lump
+> press Look closely
+> shot glass
+> press Stand before the glass
+> shot doubles
+> press Shoot with the shortbow
+> press Emeny Ashby's double
+> press Company, strike
+> press Shoot with the shortbow
+> press Pernel Pike's double
+> press Shoot with the shortbow
+> press Perkin Reeve's double
+> press Fight on
+> press Pause combat
+> press Go on
+> shot afterglass
+> press To the church of Arawn
+> shot home2
+> press Talk to Dayereth
+> press Tell Dayereth
+> press Leave it there
+> shot letter
+> press Read Perkin Reeve the letter as it stands
+> press Ways, people
+> press To Grovewatch green
+> shot greeneve
+> press More ways
+> press #3
+> press To Arannis's house
+> shot arannis2
+> press Ask Arannis after Gilbert
+> press Say you found no one
+> press Tell Arannis of the lamp
+> press Claim from Arannis
+> press See your aims
+> shot aims

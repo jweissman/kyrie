@@ -562,7 +562,7 @@ Feature: Testing instruments
   Scenario: A conversation's leave kept in view at a desktop's and a phone's size, as the turn asks its question
     Spec: test/set-out-origin.test.ts
     In: a life set out from Play
-    Test: asks your brother what he means to do as the talk opens, and keeps the leave
+    Test: asks your brother what he means to do as the talk opens, and turns back to the place
     Sources: OR-8425 (frame-browser's 1440 by 900 and 390 by 844 red on main, at d8b1b99ff as well; CI's push runs only
       820 by 1180, the night's browser lane all three, red there unread)
     Status: closed (10 Dec, library-1210): not a topic lost: since OR-2324 (cec62b641) turning to your brother from the
@@ -1040,4 +1040,110 @@ Feature: Testing instruments
     In: a blind session
     Test: says a line the page draws twice running as drawn twice
     Status: closed (28 Dec, forecast-1229): "(drawn 2 times)" after it (BlindPage.said)
+    When: M22-beta, Instruments
+
+  @OR-13404 @P2 @defect
+  Scenario: A blind session goes on past an ornament that has no words
+    Wanted: The new creation page draws something hidden from whoever has the page read to them, and the blind player's
+      kit took it for a control it had not listed: every press on the page failed | the village looked at, 28 December
+    Spec: test/small/blind-address.test.ts
+    In: a blind session
+    Test: passes over what is drawn with no words to it, as a page read aloud would
+    Status: closed (28 December, village-7): what is drawn with no words to it is passed over (BlindPage.said)
+    When: M22-beta, Instruments
+
+  @OR-13305 @P1 @requirement
+  Scenario: A push is checked in about a minute, and the nightly is last night's run and no other
+    Wanted: "Migrate anything to nightly that's keeping push checks running any longer than 1m or so"; "Nightly should
+      just be last night's runs"; "we end up DDOSing ourselves because every branch fires off tens of github jobs".
+      Acceptance: a push to main takes three jobs and under two minutes from end to end, a landing waits for nothing
+      else, and no lane but the schedule's runs under the nightly's name | the owner, 28 December (asks/2026-12-28-the-push-in-a-minute.md, DR-521)
+    Spec: test/small/push-lane.test.ts
+    In: what runs when
+    Test: checks a push in three jobs, runs every lane at night and by no dispatch, and any lane when it is asked for
+    Status: closed (28 Dec, lanes-1228): a push to main takes three jobs, 52, 58 and 97 seconds long on the branch's
+      second run, 1:49 from end to end where main's had taken fifteen jobs and eight minutes. A landing waits for its
+      gate and nothing else; the slower checks have migrated to the nightly's lanes, no lane but the schedule's runs
+      under the nightly's name, and what a person asks for is On demand's
+    When: M22-beta, Instruments
+
+  @OR-13332 @P2 @requirement
+  Scenario: A red night says, for each lane, its first failure and the cheapest spec that shows it
+    Wanted: The health page names each red lane of last night's run with the first test that failed in it, what it said,
+      whether it failed the night before, and the cheapest spec that fails for the same reason, or that there is none |
+      the review of 28 December (asks/2026-12-28-first-expedition-and-the-second.md)
+    How: scripts/health/last-night.ts reads the run; the junit reports are kept as artifacts of each lane
+    Spec: test/small/last-night.test.ts
+    In: what a red night says of itself (OR-13332)
+    Test: is each red job's first failure, what it said, whether it is new, and the cheapest spec that shows it
+    Status: closed (29 Dec, night-says-1229): the night's run says it on its own page once it has ended red (the job "what
+      was red" of lanes.yml), and `bun scripts/health/reds.ts <run>` says it here of any run: each red lane, the first
+      test that failed in it and what it said, whether that failed the night before, and the cheapest spec that fails for
+      the same reason, or that there is none. Tried on the run of 29 December (52529070973): four red jobs, each named
+      with its own cause. The health page itself does not repeat it
+    When: M22-beta, Instruments
+
+  @OR-13306 @P2 @requirement
+  Scenario: The specs too dear to keep as they are, made cheaper, put lower or retired
+    Wanted: "Cheapening or retiring tests that are too painful to keep in their current form." Read from the kept times:
+      the dearest twenty files first, each made to pay only for what it tests, or put lower, or let go with the reason.
+      Acceptance: the whole suite's kept time is a third less, and no spec but a world walk takes over a minute | the owner, 28 December (asks/2026-12-28-the-push-in-a-minute.md, DR-521)
+    Status: open (28 Dec, interface-1231). Read from two whole runs of CI's (52390422329 and 52406678511): 202 files take
+      over a minute, 482 of the suite's 857 minutes, and most of them have grown since their time was kept. Where to
+      begin: (1) the hard scans no-throw-s0, -s4 and -s7 (603, 798 and 458 s) and observations-court (283 s, 15 when it
+      was kept) ask at every place, some 4,100 since every province is installed, where they were written for 300: ask a
+      province's places on one seed of the three. (2) the-town-leads-on walks 23 of the provinces gold-path-census walks
+      again whole. (3) screen-oracle (241 s, 27 when kept): four fifths of it is one reading asked afresh for every name.
+      (4) first-hour.pin (892 s) is many lives; adventures-entered (1,006 s) was, and is three files, each life with a limit of its own (29 Dec). (5) standing-modules-found draws
+      seven countries, first-deep-held ten, generated-ir eight, each twice. Tried and let go: drawing a tiny world's page
+      only when it is read saves three in a hundred of the small specs. Mended: a check's member is looked up by id,
+      where every entity of the world had been gone through for each row worded (6 in a hundred of screen-oracle).
+      The kept times are taken again from the later run, but for the small specs and the canary: a runner's first file
+      pays for the engine's own start, some eight seconds, so that a small spec reads three times itself there. Three
+      walks of the canary have grown by half and more: thread-census (51 s to 110), honest-start (79 to 108) and
+      story-names (64 to 94), which puts it over its 720 seconds (773).
+      The small ones (29 Dec, small-ledger-1231): the fifty-nine with no kept time have theirs, each new one comes with
+      its own (bun scripts/small-lane.ts --time) and none may be without. Made cheaper, in the ledger's seconds: six that
+      begin a creation 13.4 to 2.7 (its catalog computed once a process), speech-prose 3.2 to 2.0, threads 1.5 to 0.1
+      (its grid is menu-tree's). Twenty-two that walk a story, draw a country or read an instrument are in test/. Of the
+      canary, story-names 61 to 29 and honest-start 81 to 60 on the lead's machine: each country and life begun once.
+      Tried and let go: a tiny world's start shared between specs (1 in a hundred)
+
+  @OR-13209 @P3 @defect
+  Scenario: A led player who opens a look takes the row it was opened for
+    Wanted: sent to sink the Seventh Dark's lamps, the honest player opened the look at them and took its first row,
+      which sends them off on their wagon: the page had the other in gold | aims-1229, 28 December
+    Spec: test/adventures-led.test.ts
+    In: a company led by the page alone
+    Test: is carried through ${c.adventure} from ${c.from} to ${c.to}
+    Status: closed (28 Dec, aims-1229): HonestPlayer.step plays Promoted.for where the lead is a look
+    When: M22-beta, Instruments
+
+  @OR-13444 @P2 @requirement
+  Scenario: A led life draws a fight's page, as the browser does
+    Wanted: Every game in the browser kept a fight's page in place of the page its act was chosen from, and the gold
+      stopped wherever a fight had been (OR-13441); no measure of ours could show it, for no led life drew a page while a
+      fight waited: a blind player found it | impatient-presser-v3-11, P79, 28 December
+    Spec: test/small/page-read-only.test.ts
+    In: a reading of the page
+    Test: has a fight's page among those that a led life draws, as the browser draws it
+    Status: closed (29 Dec, loop-join-1): whoever plays by the glance (Glanced, and so the honest player, the presser and
+      the loop's lives) draws each fight not foregone once, as it first waits for the company; the later turns, over the
+      same moment of the record, it does not. With OR-13441's fault put back this spec and the one beside it are red. The
+      loop's own counts are not: of five lives read so (kite's cleric draws 4 such pages, bakoru's thief 5, nuvabefu's 1,
+      two of the villages none) each came to every milestone at the same press with the fault as without
+    When: M22-beta, Instruments
+
+  @OR-13447 @P2 @requirement
+  Scenario: The loop's census counts as owed what is due for a thing done, and names what it leaves out
+    Wanted: The loop read red (unmet 9, kept 4) for two led lives that went down again with something "owed": a
+      hiring-man's four coin in advance, offered to whoever will dig for him from the second day. And two lives that
+      look about were counted as owed what they had asked for and been given in the same room | loop run 52474710015,
+      29 December
+    Spec: test/town-needs.test.ts
+    In: what a company come home is owed
+    Test: is not a digger's four coin in advance, a job on offer, which is named beside
+    Status: closed (29 Dec, loop-join-3): TownNeeds counts what is due by the page's rule (Owed.due), reads the room after
+      every act of looking about, and names in the table whatever pays and is left out, so that a debt taken for an
+      offer is seen there. Its cases are written by hand: the hounds and the wager are owed, the digger's advance is not
     When: M22-beta, Instruments

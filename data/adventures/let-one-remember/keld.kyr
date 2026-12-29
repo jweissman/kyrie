@@ -38,7 +38,7 @@ Module corrow "Let One Remember" {
     Says "'They come at dawn,' says Saska. 'Three, four. They stand at the edge of the west field and look at the houses. Things that went into the grey all the way and came back with nothing: no name, no place, no people.' Her hands are still on the chair-arms. 'They want belonging, and we are made of it. My grandmother said they mutter. They do. Always the same word, each one his own word.' She will not say what the words are.".
   }
   Topic saska_syllable with saska "Ask Mother Saska what she has sworn never to say" when true once {
-    Says "The fire ticks. 'My grandmother heard a thing said, in the grey, before they brought her back,' says Saska. 'One piece of a name. She said it once to me, when I was eight, and made me swear. I have kept it seventy years by never saying it.' She smiles very slightly. 'A man from the consulate in Wendmouth came to ask me about the grey last month. A pleasant man. The dogs did not bark at him. I have been thinking about that.'".
+    Says "The fire ticks. 'My grandmother heard a thing said, in the grey, before they brought her back,' says Saska. 'One piece of a name. She said it once to me, when I was eight, and made me swear. I have kept it seventy years by never saying it.' She smiles slightly. 'A man from the consulate in Wendmouth came to ask me about the grey last month. A pleasant man. The dogs did not bark at him. I have been thinking about that.'".
     On discuss { Assert knows(actor, webb_at_keld). }
   }
   Discovery webb_at_keld "Corin Webb of the Lusk consulate has been to Keld asking Mother Saska about the grey; the Keld dogs did not bark at him.".

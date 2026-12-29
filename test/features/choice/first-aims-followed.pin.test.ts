@@ -7,6 +7,7 @@ import { ScreenModel } from '../../../src/ui/screen-model';
 import { Milestones } from 'kyr-lang';
 import { ContinuityCensus } from '../../../scripts/continuity-census';
 import { AsMeant } from '../../support/as-meant';
+import { GoldFollower } from '../../support/gold-follower';
 import { GoldenWalk } from '../../support/golden-walk';
 import { HonestPlayer } from '../../support/honest-player';
 import { TalkWay } from '../../support/talk-way';
@@ -27,7 +28,7 @@ describe('Choice and consequence › The First Aims followed', () => {
     for (const step of ['^Read the notice on the well-post', "^To Holgar's salt-house",
       '^Holgar: the rats in the corn-store', '^Buy a torch', '^To the old corn-store', '^Light a torch',
       '^Down to the corn-store cellar']) {
-      const row = (await TalkWay.find(r, r.said('look'), x => new RegExp(step, 'i').test(x.label))).o;
+      const row = (await TalkWay.find(r, r.said('look'), TalkWay.called(new RegExp(step, 'i')))).o;
       expect([step, row?.label]).toEqual([step, expect.any(String)]);
       await AsMeant.ask(r, JSON.stringify({ act: row!.id }));
     }
@@ -92,7 +93,7 @@ describe('Choice and consequence › a new life\'s first aim, taken up where it 
     await host.handle({ kind: 'creation', step: 'origin', value: origin });
     const begun = await host.handle({ kind: 'set-out', origin }) as Frame;
     expect(begun.screen.surfaces).toContain('the_map');
-    let frame = await press(begun.question!.place!.rows.find(r => r.id.startsWith('follow:'))!.command!);
+    let frame = await press(GoldFollower.taking(begun)!.command!);
     // As far as the map, which the aim's way across the country opens.
     for (let i = 0; i < 5; i++) {
       const at = frame.screen.place.id, gold = frame.leaf.glance!.acts.filter(a => a.continues);

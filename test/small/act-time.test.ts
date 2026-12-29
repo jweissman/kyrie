@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { ModuleParser, Transitions } from 'kyr-lang';
 import { Tiny } from '../support/tiny';
 import { ActionTime } from '../../src/time/action-time';
+import { KyrTemplates } from '../../src/world/kyr-template';
 
 // Time in Kyr (the language lane's brief, lang5-1201 item 3): an act's time and cost, said in Kyr (`Time 2.`, `Time 3
 // minutes.`, `Time until hour 6.`, `Time travelTime(way).`, `Cost 4.`), are its transition's (Takes), carried through
@@ -19,7 +20,7 @@ const timed = ModuleParser.parse(`Module t "t" {
   Action walk(actor: group, by: way) "Walk" { Time travelTime(by). }
   Goal false.
 }`);
-const woods = readFileSync('data/generation/town/woods.kyrt', 'utf8').split('\n');
+const woods = KyrTemplates.whole(readFileSync('data/generation/town/woods.kyrt', 'utf8')).split('\n');
 const from = woods.findIndex(l => l.startsWith('  Entity {t}_rite_asks')), to = woods.findIndex(l => /^ {2}Riddle /.test(l));
 const rite = woods.slice(from, woods.indexOf('  }', to) + 1).join('\n').replaceAll('{{t}_priest}', 'Mother Ash')
   .replaceAll('{t}_', '').replaceAll('{w}_', 'barrow_').replaceAll('{site}', 'the barrow');

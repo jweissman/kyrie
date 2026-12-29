@@ -6,7 +6,6 @@ import { RegionRecruits } from './region-recruits';
 import { RegionShops } from './region-shops';
 import { Herbals } from './herbals';
 import { Foundings } from './founding';
-import { TownMatters } from './town-matters';
 import { RegionGeography } from './region-geography';
 import { RegionRoads } from './region-roads';
 import { RegionZones } from './region-zones';
@@ -14,6 +13,7 @@ import { Atlases } from './land/atlas';
 import { StrategicAtlas } from './strategic-atlas';
 import { Communities } from './community/community';
 import type { Region, Settlement } from './region-writer';
+import chest from '../../data/generation/town/chest.json';
 import making from '../../data/origins/making.json';
 import { LifeOffers, type LifeOffered } from './life-offers';
 import { CompanySitters } from '../paintings/company-sitters';
@@ -23,16 +23,18 @@ import { RegionKey } from './region-key';
 import { ColdHouses } from './cold-houses';
 import { TownStanding } from './town-standing';
 import { Surveyors } from './surveyors';
+import { Village } from './village';
+import { DeepWrong } from './deep/deep-wrong';
 import { Held } from './held';
 import { SettlementArchetypes, type SettlementArchetype } from './settlement-archetypes';
 import uneasy from '../../data/generation/town/uneasy.kyrt' with { type: 'text' };
 
 // The reference game's settlement (the owner, 25 November: doc/design/direction-2026-11-25-reference-game.md §2;
-// register OR-611): the first town of the first country, made almost absurdly small. It works three ways and has
-// nothing else: one trader for provisions and equipment, who buys what is brought back; one for what the country itself
-// gives, who buys what is gathered and hunted, hears everything, and has someone at the fire who would come along; and
-// a shrine to rest, recover and reflect at. No decorative businesses, no large roster of people to talk to, no list of
-// errands: the old woods are beside it (see RegionWoods), and what lies under the woods is found there.
+// register OR-611): the farming village the first country begins in (DR-510), made almost absurdly small. A trader at
+// its gate sells provisions and buys whatever was found; a healer sells what the country itself gives, hears
+// everything, and has someone at the fire who would come along; its church is where to rest, recover and reflect; and a
+// smith has arms (Village). What had made it a full town is written for the country's town (beyond). The old woods are
+// beside it (see RegionWoods), and the way down into what lies under them is under its church (Village.crypt).
 //
 // One terrain done thoroughly first (§6: "implement one terrain thoroughly, with contracts that let a second be tried
 // cheaply"): the forest, the terrain the first country draws most often. A second terrain is one more archetype
@@ -100,6 +102,12 @@ export class ReferenceSettlement {
     const s = region.settlements[0];
     return s && this.is(region, s) ? s : undefined;
   }
+  // The room a settlement is left and come home by: the village's gate, where its trader is, so that no road, nor the
+  // open country, nor a way into the wild is a row of its green (the lead, 28 December, DR-510, OR-13419); of any
+  // other settlement, its heart.
+  static gate(region: Region, s: { id: string }): string {
+    return this.of(region)?.id === s.id ? `${s.id}_shop` : `${s.id}_green`;
+  }
   // Trader 1's goods: provisions, light, the gear for going under ground, and plain arms and armour, enough to be
   // ready for the woods and the dark.
   static readonly provisions: [string, number, number][] = [['rations', 2, 8], ['torch', 1, 8], ['candle', 1, 6],
@@ -116,21 +124,21 @@ export class ReferenceSettlement {
   // the start's purse; these are two to eight times it.
   static readonly dearer: [string, number, number][] = [['longbow', 30, 1], ['greatsword', 30, 1], ['scale', 40, 1],
     ['healing_potion', 40, 1], ['chainmail', 50, 1], ['banded', 60, 1], ['splint', 70, 1], ['plate', 100, 1]];
-  // Trader 2's chest (OR-1124's ladder above the first rung): the SRD's wonders, come up out of the old places and
-  // bought by the house, one of each at the catalog's worth. The first rung's top (bracers to wand),
-  // the second rung (300 to 1,200: a ring of protection to one of spell turning) and the long haul (a belt of giant
-  // strength), each a few expeditions on from the last. The deep's own treasure stays rolled on its tables.
-  static readonly chest: [string, number, number][] = [['silvered_bracers', 80, 1],
-    ['cloak_of_protection', 100, 1], ['major_healing_potion', 120, 1],
-    // A second return can buy the strength to bring out a heavier load (OR-7390).
-    ['ring_of_strength', 150, 1],
-    // And between it and the wand, where a purse of 160 to 249 had found nothing new (nightly 51141138104).
-    ['boots_of_swiftness', 200, 1], ['wand_of_magic_missile', 250, 1], ['ring_of_protection', 300, 1],
-    ['wand_of_wonder', 500, 1], ['ring_of_regeneration', 800, 1], ['ring_of_spell_turning', 1200, 1],
-    ['belt_of_giant_strength', 2500, 1]];
+  // The chest the keeper of the town's inn has under the bench (OR-1124), one of each at catalog worth. The second rung
+  // runs from 300 to 1,200. The ring and boots bridge the gap between the potion and wand (OR-7390).
+  static readonly chest: [string, number, number][] = Object.entries(chest).map(([id, price]) => [id, price, 1]);
   // Trader 2's: what the country gives (the settlement's own trade's stock) and the woods' remedies.
   static readonly remedies: [string, number, number][] = [['herbs', 1, 4], ['yarrow_poultice', 2, 2],
     ['antidote', 3, 2], ['minor_healing_potion', 18, 1]];
+  // What the trader has that is worth saving for (DR-510, OR-12260): the village's plate is had from a first trip's
+  // coin, and nothing in it had cost more, so that a second trip's bought nothing the first's could not. A wand that
+  // blesses a whole company for a fight, in anybody's hand; boots for whoever is quick; a ring for whoever stands in
+  // front, which opens the ladder's second rung; gauntlets for whoever hits hardest, for one good trip had bought that
+  // rung out while the ring was all of it (465 coin to its 300: the world gate, 29 December); and a belt for the long
+  // haul, which nobody in the village has ever had the coin for. Each at the catalog's worth; the rest of such things
+  // are the town's (chest).
+  static readonly dear: [string, number, number][] = [['wand_of_bless', 150, 1], ['boots_of_swiftness', 200, 1],
+    ['ring_of_protection', 300, 1], ['gauntlets_of_ogre_power', 400, 1], ['belt_of_giant_strength', 2500, 1]];
   // The three working places off the heart, and where each of its three stands (SettlementWriter.standing reads these).
   static rooms(): { taproom: boolean; shrine: boolean; shop: boolean } {
     return { taproom: true, shrine: true, shop: true };
@@ -143,8 +151,8 @@ export class ReferenceSettlement {
       ModuleSource.place(this.placed, { id: t, name: s.name, kind: 'settlement', parent: 'region' }),
       ModuleSource.asserted(this.provenance, 'townSize', t, `size_${s.size}`),
       ModuleSource.place(this.placed, { id: `${t}_green`, name: f.heart, kind: 'room', parent: t }),
-      ModuleSource.place(this.placed, { id: `${t}_shop`, name: `${s.merchant}'s store`, kind: 'room', parent: t }),
-      ModuleSource.door(this.placed, { id: `${t}_shop_door`, name: `${s.merchant}'s door`, kind: 'door',
+      ModuleSource.place(this.placed, { id: `${t}_shop`, name: `the gate of ${s.name}`, kind: 'room', parent: t }),
+      ModuleSource.door(this.placed, { id: `${t}_shop_door`, name: 'the lane to the gate', kind: 'path',
         sides: [`${t}_shop`, `${t}_green`] }),
       SettlementWriter.observe(`${t}_shop_scene`, `${t}_shop`, { aspect: 'fixture', when: 'true',
         text: this.archetype(region).words.shop }),
@@ -153,17 +161,17 @@ export class ReferenceSettlement {
         sides: [`${t}_taproom`, `${t}_green`] }),
       SettlementWriter.observe(`${t}_tap`, `${t}_taproom`, { aspect: 'fixture', when: 'true',
         text: this.archetype(region).words.tap }),
-      // Whose the house and the store are, as their doors say.
-      ...[['innkeeper', 'taproom'], ['merchant', 'shop']].map(([who, room]) =>
-        ModuleSource.asserted(this.provenance, 'homeOf', `${t}_${who}`, `${t}_${room}`)),
-      ModuleSource.place(this.placed, { id: `${t}_shrine`, name: `the shrine of ${cult.name}`, kind: 'room', parent: t }),
-      ModuleSource.door(this.placed, { id: `${t}_shrine_door`, name: 'the shrine\'s doorway', kind: 'doorway',
+      // Whose the house is, as its door says.
+      ModuleSource.asserted(this.provenance, 'homeOf', `${t}_innkeeper`, `${t}_taproom`),
+      ModuleSource.place(this.placed, { id: `${t}_shrine`, name: `the church of ${cult.name}`, kind: 'room', parent: t }),
+      ModuleSource.door(this.placed, { id: `${t}_shrine_door`, name: 'the church door', kind: 'doorway',
         sides: [`${t}_shrine`, `${t}_green`] }),
       ModuleSource.asserted(this.provenance, 'restful', `${t}_shrine`),
       ...this.trader(s, f, region), ...this.dealer(s, f, region), ...this.keeper(s, f, region),
-      ...TownMatters.plain(s, this.archetype(region).words.matters), ...this.uneasy(s, region),
+      ...Village.lines(region, s),
       // Someone at the fire who would come along: the country's own traveller, at Trader 2's.
       ...RegionRecruits.traveller(s, i, region, `${t}_taproom`),
+      ...DeepWrong.seen(region, s),
       SettlementWriter.observe(`${t}_day`, `${t}_green`, { aspect: 'fixture', when: 'not dark()',
         text: [SettlementScenes.green(region, i, cult.name), this.archetype(region).words.green].filter(Boolean).join(' '), teaches: `${t}_why` }),
       SettlementWriter.observe(`${t}_night`, `${t}_green`, { aspect: 'fixture', when: 'dark()',
@@ -173,13 +181,13 @@ export class ReferenceSettlement {
       ...RegionFaith.lines(s, cult, `${t}_shrine`),
       // A path to companionship with the town's people, proved on its shrine's keeper (OR-2520).
       ...TownStanding.lines(region, s, f, cult), ...ColdHouses.lines(region, s),
-      // And one table, at the fire in Trader 2's house: the arcana's card game (OR-2582; doc/design/
-      // arcana-2026-11-29.md).
-      ...ReferenceSettlement.table(t),
-      // And one who draws the maps of the country, found by asking after the map pinned up in Trader 2's house: they
-      // pay for word of its sides (Surveyors, RegionBounds).
-      ...Surveyors.sought(region, s),
     ];
+  }
+  // What had made the first town full, written for the country's town (DR-510): its encounters; the arcana's card table
+  // at the inn's window (OR-2582); and one who draws the maps of the country, found by asking after the map pinned up
+  // in the inn, who pays for word of its sides (Surveyors, RegionBounds).
+  static beyond(region: Region, town: Settlement): string[] {
+    return [...this.uneasy(town, region), ...this.table(town.id), ...Surveyors.sought(region, town)];
   }
   // What Trader 2 keeps back, for one who reads feeling (a telepath's Empathy: data/rules/minds.kyr's feels): unease
   // over a ring in the chest, come up off a dead hand. Once it is read, it can be asked after, and the ring is let go
@@ -187,8 +195,10 @@ export class ReferenceSettlement {
   // And the town's own encounters (uneasy.kyrt), each found by noticing or asking: one of each kind drawn for the
   // town (encounters).
   private static uneasy(s: Settlement, region: Region): string[] {
+    const village = region.settlements[0]!, { wild } = this.archetype(region).words;
     return [...KyrTemplates.declared(this.encounters(region).flatMap(x => x.lines), { s: s.id, innkeeper: s.innkeeper,
-      t: s.id, town: s.name, wild: this.archetype(region).words.wild }, 'uneasy ring'),
+      t: s.id, town: s.name, wild: `the pastures above ${s.name}`, wilds: s.id, edge: `${s.id}_green`,
+      wilddeep: `${wild} by ${village.name}` }, 'uneasy ring'),
     ...KyrTemplates.declared(this.shapes(region).flatMap(x => x.lines), { t: s.id, terrain: region.terrain },
       'town shapes')];
   }
@@ -226,39 +236,36 @@ export class ReferenceSettlement {
     const family = Communities.plan(region, s).residents[0]?.family;
     return family ? `The ${family}s are the oldest family in ${s.name}.` : '';
   }
-  private static sells(wares: [string, number, number][]): PersonPart[] {
+  static sells(wares: [string, number, number][]): PersonPart[] {
     return wares.map(([what, fee, n]) => ['Sells', what, Herbals.fee(what, fee), n]);
   }
   // A townsperson of the reference town made as a value (OR-8067).
   private static readonly made = { generator: 'reference-settlement', construct: 'Person' };
-  // Trader 1: provisions, equipment, buying and selling. They buy back what they sell (at half its worth: sell_ware),
-  // and whatever of value comes up out of the ground, as far as their purse goes.
+  // The trader at the gate: provisions, and one buyer for whatever of value comes up out of the ground, wonders among
+  // it, as far as their purse goes (OR-13292).
   private static trader(s: Settlement, f: ReturnType<typeof Foundings.of>, region: Region): string[] {
     const t = s.id;
     return SettlementWriter.purse(ModuleSource.person(this.made, { id: `${t}_merchant`, name: s.merchant, at: `${t}_shop`,
-      parts: [['Role', `keeper of the store at ${s.name}, who ${this.archetype(region).words.merchant}`],
+      parts: [['Role', `the trader at the gate of ${s.name}, who ${this.archetype(region).words.merchant}`],
         SettlementWriter.of(s, 'merchant', region), ['Peaceable'], ...SettlementWriter.pronoun(s, 'merchant', f),
-        ...this.sells([...this.provisions, ...this.arms, ...this.dearer]), ['Buys', 'grave_rings', 8],
+        ...this.sells([...this.provisions, ...this.dear]), ['Buys', 'grave_rings', 8],
         ['Buys', 'chapel_plate', 12]] }), { who: `${t}_merchant`, coin: 600, generator: 'reference-settlement',
-      deals: [...RegionShops.dealing(`${t}_merchant`, 'general'), ...RegionShops.dealing(`${t}_merchant`, 'arms')] });
+      deals: [...RegionShops.dealing(`${t}_merchant`, 'general'), ...RegionShops.dealing(`${t}_merchant`, 'arms'),
+        ...RegionShops.dealing(`${t}_merchant`, 'rare')] });
   }
-  // Trader 2: what the country gives, and exchange; whatever is gathered or hunted in the woods is bought here, and
-  // everything heard of them is told here (the rumours of the country are this one's, as an innkeeper's are). The
-  // wonders that come up out of the old places are bought here too, at half their worth, for the chest (OR-1621: a
-  // ring of protection carried up out of the grave had sold nowhere in the town).
+  // The healer: remedies, and what the country gives; whatever is gathered or hunted in the woods is bought here, and
+  // everything heard of them is told here (the rumours of the country are this one's, as an innkeeper's are).
   private static dealer(s: Settlement, f: ReturnType<typeof Foundings.of>, region: Region): string[] {
     const t = s.id, own = SettlementWriter.trade(s), words = this.archetype(region).words;
-    const have = new Set(this.remedies.map(([w]) => w));
-    const local = own.stock.filter(([w]) => !have.has(w) && !this.provisions.some(([p]) => p === w));
     const buys = [...new Map([...own.buys, ...Herbals.buys()]).entries()]
       .map(([what, fee]) => ['Buys', what, fee] as PersonPart);
     return SettlementWriter.purse(ModuleSource.person(this.made, { id: `${t}_innkeeper`, name: s.innkeeper,
-      at: `${t}_taproom`, parts: [['Role', `${words.role ?? own.role} at ${s.name}, who ${words.dealer}`],
+      at: `${t}_taproom`, parts: [['Role', `healer at ${s.name}, who ${words.dealer}`],
         SettlementWriter.of(s, 'innkeeper', region), ['Profession', 'herbalist'],
         ...Held.parts(words.dealer), ['Peaceable'],
-        ...SettlementWriter.pronoun(s, 'innkeeper', f), ...this.sells([...local, ...this.remedies, ...this.chest]),
+        ...SettlementWriter.pronoun(s, 'innkeeper', f), ...this.sells(this.remedies),
         ...buys] }), { who: `${t}_innkeeper`, coin: 200, generator: 'reference-settlement',
-      deals: [...RegionShops.dealing(`${t}_innkeeper`, 'remedies'), ...RegionShops.dealing(`${t}_innkeeper`, 'rare')] });
+      deals: RegionShops.dealing(`${t}_innkeeper`, 'remedies'), treasure: false });
   }
   // The shrine: rest (a pallet by its fire for a coin, or a night on its floor for a ration), recovery (a dressing,
   // and the old learning of a restoration) and reflection, at its altar (RegionFaith).
@@ -266,9 +273,9 @@ export class ReferenceSettlement {
     const t = s.id;
     // A cleric: one the company may come to ask along (TownStanding).
     return ModuleSource.person(this.made, { id: `${t}_priest`, name: s.priest, at: `${t}_shrine`,
-      parts: [['Role', SettlementWriter.called(region, s)], SettlementWriter.of(s, 'priest', region),
-        ['Profession', 'priest'], ['Calling', 'cleric'], ['Peaceable'], ...SettlementWriter.pronoun(s, 'priest', f),
-        ['Offers', 'lodging', 'a pallet by the shrine\'s fire, and a bowl of what is in the pot', 1],
+      parts: [['Role', SettlementWriter.called(region, s)],
+        SettlementWriter.of(s, 'priest', region), ['Profession', 'priest'], ['Calling', 'cleric'], ['Peaceable'], ...SettlementWriter.pronoun(s, 'priest', f),
+        ['Offers', 'lodging', 'a pallet by the church\'s stove, and a bowl of what is in the pot', 1],
         ['Offers', 'healing', 'a dressing, and a prayer said over it', 2], ['Offers', 'restoring', 'a restoration', 100]] });
   }
 }

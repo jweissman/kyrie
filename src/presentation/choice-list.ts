@@ -10,10 +10,13 @@ import { ChoiceWords } from './choice-words'; import type { CastSaid } from './s
 import { ChoiceTries } from './choice-tries';
 import { TradeModel } from './trade-model';
 import { WayNames } from './way-names'; import { PackAlight } from './pack-alight'; import { ChoiceIds } from './choice-ids'; import { Wards } from './wards';
-import { RowPerson } from './row-person'; import { BlowAsked } from './blow-asked';
+import { RowPerson } from './row-person'; import { BlowAsked } from './blow-asked'; import { Hurt } from './hurt';
 
 type Move = CombatScreen['abilities'][number];
 export type Tone = 'way' | 'person' | 'creature' | 'thing' | 'company' | 'item' | 'member' | 'ability' | 'spell';
+// A question bound as the row that asks it is offered: its own act as it is grounded (Choice.act), the command that
+// does it, and whom it is asked of. Done as this act by whatever name the row goes by and wherever it stands (OR-8079).
+export interface Asked { act: string; command: string; of: string }
 // One thing the player can choose. A choice either performs its command when chosen or opens a short list of
 // further choices (who carries the torch, which goods to buy). A disabled choice says why it cannot be done.
 export interface Choice {
@@ -24,6 +27,8 @@ export interface Choice {
   id: string; label: string; tone: Tone;
   // act: the grounded act its row carries (row.action.id), which a client sends with the command (OR-8750).
   command?: string; act?: string; children?: Choice[];
+  // asks: of a talk's row titled by a question within it, what its press puts to them once the talk is open (FourAsks).
+  asks?: Asked;
   // cast: the spell cast for it, by whom and what it spends (Act.cast), which its note says too.
   note?: string; cast?: CastSaid; about?: string; risk?: boolean; minutes?: number; disabled?: string; gutters?: string;
   roused?: string;
@@ -65,19 +70,20 @@ export interface Choice {
   // kindles: it lights the dark the company stands in (Kindling).
   // awaited: an answer to what one of the company asked of it (Act.awaited).
   answer?: boolean; awaited?: true; own?: boolean; deed?: boolean; spoken?: boolean; again?: true; spent?: true;
-  lesson?: string; kindles?: true;
+  // toss: words whose failure is a fight, at odds below likely (Act.toss).
+  lesson?: string; kindles?: true; toss?: true;
   // What it risks, said on it before it is chosen (see Marks).
   marks?: Mark[];
   // The emblem drawn beside its words: a spell's school or domain (see SpellSchools), an icon in ink, never a tone.
   // And its price, the act's (Act.price), never its words'; in a trade, how many are left, what it is for, how it
   // compares, dear, a sale's (TradeQuestion). costs, decides: what doing it takes from the purse (Act.costs), and
   // whether it rules out others said there (Act.decides), drawn by no client (OR-9890, OR-10432); final: whether a try
-  // failed is the only one (Act.final); spends: the minutes a try that may fail takes, an hour or more (Act.spends);
-  // looks: how the try looks (Act.looks). What costs coin or hours, or has one try, is said on the row where its words
-  // do not (Depth.stake).
+  // failed is the only one (Act.final); spends: the minutes it takes, half an hour or more (Act.spends);
+  // follows: what comes of it that its words leave out (Act.follows); looks: how the try looks (Act.looks). What costs
+  // coin or hours, or has one try, is said on the row where its words do not (Depth.stake).
   emblem?: string;
   priced?: { coin: number; left?: number; use?: string; versus?: string; dear?: true; fetches?: true };
-  costs?: number; decides?: true; final?: true; spends?: number; looks?: string;
+  costs?: number; decides?: true; final?: true; spends?: number; follows?: string; looks?: string;
 }
 // What the choices are about: a person, a creature, a thing, the ways out, the company itself.
 export interface Section {
@@ -120,9 +126,9 @@ export class ChoiceList {
   // What is done toward whoever warns (a blow, a coin, a word) is no wait to them: the spiders' Attack read "will not
   // wait for it" (play 9). The warning stands in place of the plain note, one thing said beside the act, never two
   // run out of the row half-said (M22's OR-06: "the way yo… · The rats … wil…").
-  private static marked(c: Choice, screen: Pick<Screen, 'warned' | 'exits'>): Choice {
+  private static marked(c: Choice, screen: Pick<Screen, 'warned' | 'exits' | 'people'>): Choice {
     return c.children ? { ...c, children: c.children.map(k => this.marked(k, screen)) }
-      : Patience.spends(screen, c) ? { ...c, note: Patience.note(screen.warned!.by) } : c;
+      : Patience.spends(screen, c) ? { ...c, note: Patience.note(screen, c.command) } : c;
   }
   // A caster's spells can be prepared from wherever the company is: an hour of study or prayer.
   // What a companion can do with study: spend a level gained, or prepare a different spell.
@@ -326,9 +332,11 @@ export class ChoiceList {
     return { id, label, tone, ...(a.command ? { command: a.command } : {}), ...a.act ? { act: a.act } : {},
       ...(note ? { note } : {}), ...a.cast && !a.disabled ? { cast: a.cast } : {},
       ...a.costs ? { costs: a.costs } : {}, ...a.decides ? { decides: true } : {}, ...a.final ? { final: true } : {},
-      ...a.spends ? { spends: a.spends } : {}, ...a.looks ? { looks: a.looks } : {},
+      ...a.spends ? { spends: a.spends } : {}, ...a.follows ? { follows: a.follows } : {},
+      ...a.looks ? { looks: a.looks } : {},
       ...(a.minutes ? { minutes: a.minutes } : {}), ...(about ? { about } : {}),
-      ...(a.risk ? { risk: true } : {}), ...(a.gutters ? { gutters: a.gutters } : {}),
+      ...(a.risk ? { risk: true } : {}), ...a.toss ? { toss: true as const } : {},
+      ...(a.gutters ? { gutters: a.gutters } : {}),
       ...(a.roused ? { roused: a.roused } : {}), ...(a.sways ? { sways: true } : {}),
       ...(a.disabled ? { disabled: a.disabled } : {}), ...(a.press ? { press: a.press } : {}),
       ...ChoiceKind.of(a),
@@ -387,6 +395,7 @@ export class ChoiceList {
   static combat(c: CombatScreen): Section[] {
     // A fight that has ended is held on its page, how it ended and what it was worth, until the player goes on.
     if (c.outcome) { return [{ id: 'onward', title: '', tone: 'way', glyph: '→', choices: c.onward ?? [this.onward] }]; }
+    if (c.watched) { return [{ id: 'clock', title: '', tone: 'ability', glyph: '▶', choices: c.watched.rows }]; }
     if (!c.ours || c.time?.running) { return c.time?.running ? FightPace.held() : []; }
     const risen = FightStakes.risen(c.abilities);
     const titles: Record<string, string> = { tempo: 'Engage', orders: 'Company orders', strike: 'Strike', answer: 'Answer it', out: 'Get out', away: 'Get away', hurt: 'Get away', abilities: 'Abilities', spells: 'Spells',
@@ -425,13 +434,6 @@ export class ChoiceList {
   private static readonly last = ['defend', 'wait', 'flee'];
   private static readonly kinds: Record<string, string> = { melee: 'strike', ranged: 'strike', demand: 'words',
     engage_time: 'tempo', company_strike: 'orders', company_hold: 'orders', defend: 'other', wait: 'other', flee: 'other' };
-  // What the fight's pace and the company's orders come to, said on the row: a player had pressed "Engage in active
-  // time" for being lit, seen nothing move, and had "Company, strike" spend a blow of their own they had not chosen
-  // (impatient-presser-v3-7, P48 to P51; OR-11889).
-  private static readonly plain: Record<string, string> = {
-    engage_time: 'turns come by speed; time waits for your order',
-    company_strike: 'you too: each strikes as they judge best',
-    company_hold: 'you too: no one strikes; each covers the threatened, tends the hurt or stands on guard' };
   private static readonly onward: Choice = { id: 'onward', label: 'Go on', tone: 'way' };
   private static kind(a: CombatScreen['abilities'][number]): string {
     return ChoiceList.kinds[a.id] ?? (a.carried !== undefined ? 'carried' : a.spell ? 'spells' : 'abilities');
@@ -446,7 +448,7 @@ export class ChoiceList {
     const ends = ({ flee: 'ends the fight for all', demand: 'ends the fight if they yield' } as Record<string, string>)[a.id];
     const scope = ends ? `${a.odds === undefined ? '' : a.odds >= 1 ? 'sure, now · ' : `${this.odds(a.odds)} · `}${ends}` : a.targets.length ? ''
       : ({ party: 'the whole company', allies: 'every ally', enemies: 'every foe', all: 'everyone' } as Record<string, string>)[a.scope] ?? '';
-    const note = [a.id === `company_${c.company?.order}` ? 'Current order' : '', ChoiceList.plain[a.id], a.turns, cost, a.gist, scope].filter(Boolean).join(' · ');
+    const note = [a.id === `company_${c.company?.order}` ? 'Current order' : '', FightPace.plain(a.id, c.company), a.turns, cost, a.gist, scope].filter(Boolean).join(' · ');
     const base = { id: `ability:${a.id}`, ...FightStakes.row(a), ...a.rank === undefined ? {} : { rank: a.rank }, label: a.name, tone, about: a.id === 'flee' && c.grind ? `${c.grind} ${a.text}` : a.text,
       ...(note ? { note } : {}), ...SpellSchools.field([Metamagic.original(a.id)]) };
     if (!a.targets.length) { return { ...base, command: `${a.id}>` }; }
@@ -464,8 +466,8 @@ export class ChoiceList {
   // Whom a move is aimed at, a row: by name, and what tells them from others called alike (ToldApart).
   private static target(c: CombatScreen, a: Move, t: Move['targets'][number], tells = ''): Choice {
     const f = [...c.foes, ...c.allies].find(x => x.id === t.id), ahead = FightStakes.ahead(t);
-    const under = (f?.statuses ?? []).filter(s => !s.helps).map(s => s.name), hp = f && `${f.hp}/${f.maxHp}`;
-    const note = [...FightStakes.noted(ahead), FightStakes.breaks(t), hp, ...under, t.against].filter(Boolean).join(' · ');
+    const under = (f?.statuses ?? []).filter(s => !s.helps).map(s => s.name), hurt = f && Hurt.word(f);
+    const note = [...FightStakes.noted(ahead), FightStakes.breaks(t), hurt, ...under, t.against].filter(Boolean).join(' · ');
     return { id: `ability:${a.id}/${t.id}`, label: [this.aimed(c, t), tells].filter(Boolean).join(', '),
       tone: a.spell ? 'spell' : 'ability', command: `${a.id}>${t.id}`, targets: [t.id], ...note ? { note } : {}, ...ahead,
       ...t.breaks ? { stake: FightStakes.breaks(t) } : {} };

@@ -1,5 +1,6 @@
-import { EntityIndex, Spatial, type Entity, type Objective } from 'kyr-lang';
+import { EntityIndex, ModuleWriter, Spatial, type Entity, type Objective } from 'kyr-lang';
 import { InstalledBy } from '../installed-by';
+import { ProcessNeeds } from './process-needs';
 import type { ProcessSource, ProcessView } from './process-view';
 
 // The troubles near where the company stands (OR-11113): those somebody has brought up to it unasked
@@ -34,6 +35,23 @@ export class Troubles {
       for (const r of known.has(fact!) ? w.related('leadsTo', fact!) : []) { out.set(r.args[1]!, near); }
     }
     return out;
+  }
+  // The facts an aim rests on the company knowing that somebody brought up to it unasked, of somewhere past the streets
+  // they were told of in, and that it has not chosen since to go and see about (seeks: DR-541); none, where it has any.
+  // One of the town itself is an offer made there: the crypt under the church, and not the mill in the town's wood.
+  static unsought({ world: w, module, playerActor = 'party' }: ProcessSource, aim: Objective): string[] {
+    if (!w.relates('bringsUp') || !w.relates('seeks')) { return []; }
+    const { byId } = EntityIndex.of(module.entities);
+    const facts = ProcessNeeds.parts(module, aim.when).flatMap(p => p.kind === 'call' && p.name === 'knows'
+      && p.args[0] === 'party' ? [p.args[1]!] : []);
+    const brought = facts.filter(f => w.related('bringsUp').some(({ args: [who, fact] }) => fact === f
+      && w.related('leadsTo', f).some(r => this.ground(byId, r.args[1]) !== this.ground(byId, w.one('at', who!)))));
+    return brought.some(f => w.test(ModuleWriter.call('seeks', playerActor, f))) ? [] : brought;
+  }
+  // The town a place stands in, or the site or country out of its streets.
+  private static ground(byId: ReadonlyMap<string, Entity>, place?: string): string | undefined {
+    const grounds = ['settlement', 'site', 'wilderness'];
+    return place && Spatial.ancestry(byId, place).find(e => grounds.includes(e.space?.kind ?? ''))?.id;
   }
   private static town(byId: ReadonlyMap<string, Entity>, place?: string): string | undefined {
     return place && Spatial.ancestry(byId, place).find(e => e.space?.kind === 'settlement')?.id;

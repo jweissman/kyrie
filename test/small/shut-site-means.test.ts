@@ -36,9 +36,9 @@ describe('a site shut for want of something', () => {
     await t.play('To the lane');
     // At the chandler's, the lead is still hers until the rope is had.
     expect(t.glance.lead?.source).toBe('means');
-    // Hers is the step: talking to her, where what she sells is offered.
-    expect(t.gold.map(a => a.label)).toEqual(['Talk to Nest']);
-    await t.perform('buy_item(t__nest_rope_1,t__member_party_1)');
+    // Hers is the step: the rope itself, bought of her at that press (Served, OR-13283).
+    expect(t.gold.map(a => a.label)).toEqual(['Buy a coil of rope from Nest · 2 coin']);
+    await t.perform(t.gold[0]!.command!);
     expect(t.glance.lead).toEqual({ aim: 't__spoil', source: 'toward', next: ['t__mouth'] });
     expect(t.gold.map(a => a.label)).toEqual(['To before the keep\'s gate']);
     // At the mouth again, the breach is a way in (the keep's rooms exploration, as any site's: AimLeading.deeper).

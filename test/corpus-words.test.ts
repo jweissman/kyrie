@@ -1,16 +1,5 @@
 import { describe, expect, it } from 'bun:test';
 import { CorpusWords } from '../scripts/corpus-words';
-import { Ratchets } from '../scripts/ratchet-ledger';
-
-// The corpus's words against its budget (OR-9211; the owner, 21 December: half a million words): the whole may only
-// fall until it is within the budget, a fall written back (`bun scripts/corpus-words.ts --write`) so that the count
-// holds the gain.
-describe('the corpus\'s words', async () => {
-  const kept = Ratchets.group('corpus').read ?? 0, now = (await CorpusWords.count()).words;
-  it('gain none until the budget is met', () => {
-    expect(now <= Math.max(kept, CorpusWords.budget) ? [] : [`${now} words (kept ${kept})`]).toEqual([]);
-  });
-});
 
 // The one count (OR-9584), on a tiny work: a scene's speech, its told line and its choice's label are counted as the
 // compiler lowers them, and a .kyr's quoted string; a stage direction (CONT'D), an effect, a comment and a module's

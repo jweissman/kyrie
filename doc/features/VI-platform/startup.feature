@@ -746,6 +746,8 @@ Feature: Start-up and loading
     How: not begun. To be chosen between: left out where one room is taken up, if 3 to 4 MB in 130 is not worth it; or done
       for the room's own file alone, its country being shared by every room opened in it. Acceptance: a restart shorter by
       what it saves on the same seeds, the game the same byte for byte, and the memory of one room and of several said
+    Note: a start made ahead, its facts kept apart with each name once, is no longer gone through (OR-13480): 2.2 MB
+      in the 94 a first page of pufopude holds, for a third of its taking up. A room's own file still is
     When: M22-beta, Instruments
 
   @OR-12124 @P3 @requirement
@@ -997,6 +999,130 @@ Feature: Start-up and loading
     In: a press on it before the engine is ready
     Test: is asked of the engine after its start, in order, and answered by it
     Sources: OR-10400
+    When: M22-beta, Instruments
+
+  @OR-13225 @P1 @requirement
+  Scenario: The first press on a kept frame waits for nothing that neither its start nor itself reads
+    Spec: test/small/read-when-idle.test.ts
+    In: the catalog's abilities, found sound as the engine was built
+    Test: are those the build lowered, the same to the letter, and no rule is read for them or for a vocabulary
+    Sources: the coordinator, 28 December: the browser lane's `ahead` answered its first press in 1,432, 1,465, 1,528
+      and 1,562 ms on runners of usual speed, against 1,500, so that a nightly was red about every second night
+    Status: closed (28 Dec, firstpress-1231): between Play and that press the worker had fetched the start, 19 MB, once
+      it had begun and heard which seed; made the life's own page, answered to nobody; read the rules and their parses,
+      which only a world drawn asks; lowered the catalog's 760 abilities and looked each over; written every fact of the
+      world twice and looked up every name in each; and read what falls to a band's fall. The page fetches the start as
+      it names the seed and hands it over (SiteSnapshots.given); a start's facts are written once, apart from its save
+      (KeptFacts), 12.8 MB; the build lowers the abilities (WorkerAbilities); the rest waits until the engine has been
+      asked nothing for two seconds (EngineLull), or until the player reads. The kept frame is still held the same as
+      the engine's own. The spec's own line, main (cf9f29c68f) and this by turns on one busy machine, the median: 3,193
+      ms then 2,359, eight of each; a new world unkept, four of each, 4,013 then 2,792; and one that no site made ahead,
+      drawn in the page, no slower: sixteen of each, 13,117 then 12,288, the quickest 7,213 and 7,169
+    When: M22-beta, Instruments
+
+  Scenario: The start is fetched by the page while its engine's script is read
+    Spec: test/small/kept-start.test.ts
+    In: the start a kept first frame is of
+    Test: is read by the worker from what it was handed, and fetched there only where that did not come
+    Sources: OR-13225
+    When: M22-beta, Instruments
+
+  @OR-13480 @P1 @requirement
+  Scenario: The first press on a kept frame waits for no fight fought again
+    Spec: test/small/start-snapshots.test.ts
+    In: a start made ahead
+    Test: brings with it the fights already reckoned and who hangs in which painting
+    Sources: OR-13225, OR-11262; the coordinator, 29 December: the browser lane's `ahead` answered its first press in
+      1,733 ms, 1,617 as on a usual runner, against 1,500, and was red the night before as well
+    Status: closed (29 Dec, press-1229): the wait was read by its layers. Two of them had nothing to do with the
+      runner. A start kept its forecasts told whole and not the verdicts a page asks in their place since OR-13453, so
+      that the first page's fights, 84 of them on pufopude, were fought out again behind the press: every answer is
+      kept now, whatever was asked, and none is fought. And the engine's script, 33 MB, is read whole by the browser
+      before the worker answers anything, 0.48 s here, of which the last 0.2 to 0.3 fell after Play: its data is given
+      as JSON to parse, its files as plain strings, and no letter past ASCII stands in it, 0.30 s. Three smaller:
+      DEEM's grammar and the Atlas were read from their texts by every worker and page as it began; a start's strings
+      were gone through to be held once, for 2.2 MB in 94; and a start was held at two bytes a letter. What is left is
+      the world taken up, its first page told and the walk itself, no part of it a tenth of the whole. The press is a
+      walk out to the green since the village opens on it, where it had been the following of a mark: 360 ms in the
+      worker against 60. Main and this by turns in one browser, twelve of each, the machine busy: the worker's own
+      time to the press answered 2,936 ms then 2,214 (medians), the press answered 2,073 then 1,601, the quickest
+      1,784 and 1,413
+    When: M22-beta, Instruments
+
+  Scenario: A script of the site reads no text as it begins
+    Spec: test/small/engine-prebuilt.test.ts
+    In: the engine as the site builds it
+    Test: gives the browser's scripts DEEM's grammar made, and none makes it of its source
+    Sources: OR-13480
+    When: M22-beta, Instruments
+
+  Scenario: The engine's script and the authored files' beside it are written in ASCII alone
+    Spec: test/small/engine-prebuilt.test.ts
+    In: the engine as the site builds it
+    Test: writes every letter past ASCII by its number, in the engine's script and in the authored files' beside it
+    Sources: OR-13480
+    When: M22-beta, Instruments
+
+  @OR-13481 @P2 @requirement
+  Scenario: The authored files' texts are no part of what a new life waits to have read
+    Spec: test/small/texts-apart.test.ts
+    In: the authored files' texts, apart from the engine's script
+    Test: are no part of what the engine is built of
+    Status: closed (29 Dec, texts-apart-1229): the texts of the 2,382 authored files are a script of their own beside
+      the engine's (AuthoredTexts), named by the stamp of the engine built with them, so that no other build's are
+      ever read. They are fetched once the engine has been asked nothing for a while and is answering nothing
+      (EngineLull), or at once where a world is to be drawn or a text is asked for; a page opened from its file reads
+      both in. The engine's script is 13.95 MB from 35.17, and 3.06 from 8.33 compressed; what a page fetches before
+      the first press on a world made ahead is answered is 7.4 MB from 12.7. Old and new by turns in Chromium, three
+      runs of each, medians, the machine at other work: the worker's first answer 399 ms from 579 at 1280, and 1,706
+      from 2,549 at 390 with the renderer at a quarter of its speed. Play to that press answered, at 390 and that
+      speed: 6.9 s from 12.3 over ten megabits a second; from this machine's own disk 6.4 from 8.2, one of the new
+      three 12.4. At 1280 from its disk no difference is to be seen (1,655 and 1,580 ms, within the spread of the
+      runs). None of the 63 first presses tried on three worlds of the pool asks for the texts. A world drawn waits
+      for them and is the same, and so is a life made at creation (test/engine-ahead, whose walks begin without them)
+    When: M22-beta, Instruments
+
+  Scenario: No reading of an authored file fails because the texts are not in
+    Spec: test/small/texts-apart.test.ts
+    In: the authored files' texts, apart from the engine's script
+    Test: are fetched again where a fetch failed or brought something else, and no reading fails by it
+    Sources: OR-13481
+    When: M22-beta, Instruments
+
+  Scenario: A press does not wait on texts asked for by what is taken up while the player reads
+    Spec: test/small/texts-apart.test.ts
+    In: the authored files' texts, apart from the engine's script
+    Test: are not asked for by what is taken up while the player reads, which is left until they are in
+    Sources: OR-13481
+    When: M22-beta, Instruments
+
+  @OR-13485 @P2 @requirement
+  Scenario: A life begun cold in Safari is answered in a few seconds, as the site is served
+    Wanted: The nightly's WebKit lane read 14.2 to 15.1 s from Play to the first frame, cold, where Chrome read 7.7 to
+      12.5: the page was opened from its file. Whether a player in Safari waits so on the served site | the
+      coordinator, 29 December
+    Spec: test/world-in-the-page-browser.test.ts
+    In: A new world in the page
+    Test: ahead
+    Status: closed (29 Dec, safari-1229): no. Over http, nothing cached, on CI in WebKit and in Chrome (medians of
+      four, runs 52532952475 and 52529727598): the title drawn in 1,048 ms and 710, the first page 217 ms after Play
+      and 88, and the first press on it, made at once, answered in 2,123 ms and 1,529 (3,307 on a second runner half
+      as slow again, run 52539918760); with no first page kept, 2,758 and 2,110; a world drawn in the page, 10,191 and
+      7,425 (OR-10800). A page opened from its file takes no world made ahead, so that it drew one, 14 s of it: the
+      worker, its script and the first country 3.3 s; a start made ahead for the title 5.3 s; the entry's own 5.5 s.
+      The WebKit lane now opens the page as the site is served, its times held by baselines of their own
+      (test/world-in-the-page.json, webkit)
+    Note: in those 5.3 s the worker was busy with the start made ahead while the entry pressed waited behind it. Over
+      http on a slow device it may be the same wait, where a world is drawn
+    Note: Chrome's first press is held to 1,500 ms from Play, as on CI's usual runner; Safari's is 1,651 and 1,715,
+      held by its baseline and not by that bar, which it has yet to meet (DR-286)
+    When: M22-beta, Instruments
+
+  Scenario: A start's facts are written once and read back once
+    Spec: test/small/start-snapshots.test.ts
+    In: a start made ahead
+    Test: holds each of its facts written once, and read back once, the game kept to the byte
+    Sources: OR-13225
     When: M22-beta, Instruments
 
   @OR-8385 @P1 @requirement

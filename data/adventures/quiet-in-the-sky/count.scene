@@ -16,7 +16,7 @@ SITUATION lq-marched-halt at banner_lanes
 [if lqMarched] [when haltStands()] *A third of the banner tents in the lanes stand empty, their flaps tied back. On each tent-pole someone has cut twelve notches.*
 ---
 SITUATION lq-marched-larum at larum_street
-[if lqMarched] *Larum heard boots on the Pass the night of the Testing: a long column, going down, very quiet. Nobody in the street will say what they saw. Every door has salt across its sill.*
+[if lqMarched] *Larum heard boots on the Pass the night of the Testing: a long column, going down, quiet. Nobody in the street will say what they saw. Every door has salt across its sill.*
 ---
 // Or give them an ending of their own: Halvard taken off his bier, the Field has seen a death that was not sold.
 EVENT lq_halvard_answers when not state(halvard, lying) and at(lq_herald, banner_lanes) and not lqHeraldGone(party)

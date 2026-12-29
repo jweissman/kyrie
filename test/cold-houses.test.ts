@@ -35,11 +35,15 @@ class Cold {
   static row(t: Tiny, act: string): string | undefined {
     return t.session.campaign.offered().find(o => o.id.startsWith(act))?.id;
   }
+  // His talk as the page asks it, or the trade of it.
+  static talk(t: Tiny, trading: boolean) {
+    const frame = MenuTree.framed({ screen: t.screen, leaf: t.leaf } as Frame) as Frame;
+    return MenuTree.question(frame, { kind: 'talk', page: 0, with: 't__finnan', trading }, undefined,
+      t.session.campaign).talk!;
+  }
   // What the trade says over his counter, and whether any of it can be had.
   static counter(t: Tiny): { refused?: string; had: boolean } {
-    const frame = MenuTree.framed({ screen: t.screen, leaf: t.leaf } as Frame) as Frame;
-    const q = MenuTree.question(frame, { kind: 'talk', page: 0, with: 't__finnan', trading: true }, undefined,
-      t.session.campaign).talk!;
+    const q = this.talk(t, true);
     return { ...q.refused ? { refused: q.refused } : {},
       had: q.rows.some(r => r.priced && [r, ...r.children ?? []].some(x => x.command)) };
   }
@@ -84,6 +88,13 @@ describe('a house that is cold to what somebody is', () => {
     const poor = await Cold.at('innkeeper', 'guardian', { gold: 2 });
     expect([!!Cold.row(poor, 'pay_last('), !!Cold.row(poor, 'carry_water(')]).toEqual([false, true]);
   });
+  // The coin and the work had been two rows of what is said to a keeper of the village (OR-13406).
+  it('is brought round over its counter, and not among what is said to its keeper', async () => {
+    const t = await Cold.at('innkeeper', 'guardian');
+    const [said, had] = [false, true].map(trading => Cold.talk(t, trading).rows.map(r => r.does ?? r.id)) as string[][];
+    expect([said!.filter(r => /pay_last|carry_water/.test(r)), said!.includes('talk:trade')]).toEqual([[], true]);
+    expect(had).toEqual(expect.arrayContaining(['pay_last', 'carry_water']));
+  });
   // The page had led a warrior in from the green for a bed nine times over, where no bed is let to a warrior, and out
   // again (OR-11777): what brings the keeper round is the step to it, first what their own calling notices there. (The
   // act names the keeper first since OR-12765, as its row does: "Tell Finnan the lock has been picked at".)
@@ -92,7 +103,7 @@ describe('a house that is cold to what somebody is', () => {
     const lead = () => t.look().glance.acts[0]!;
     expect([lead().label, lead().for]).toEqual(['Talk to Finnan about a bed', 'show_wrong(t__finnan,eye_lock)']);
     await t.perform(Cold.row(t, 'show_wrong(')!);
-    expect([lead().label, lead().for]).toEqual(['Talk to Finnan about a bed', expect.stringMatching(/^take_lodging/)]);
+    expect([lead().label, lead().command]).toEqual(['Take a bed from Finnan, on the house', expect.stringMatching(/^take_lodging/)]);
     const payable = async (classId: string, more = '') => CompanyLodging.payable((await Cold.at('innkeeper', 'guardian',
       { classId, more })).campaign);
     expect([await payable('mage'), await payable('thief'), await payable('mage', 'Initially Assert refusesService(finnan, party).')])

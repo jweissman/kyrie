@@ -8,7 +8,8 @@ import { LensPages } from './lens-pages';
 export interface ChoiceShape { id: string; drawnAs?: string; label: string; command?: string;
   children?: number; disabled?: string }
 export interface MonoInspection {
-  mode: string; place?: { id: string; name: string }; path?: { kind: string; name: string }[];
+  // seed: the world's, by which a life drawn at random is played again.
+  mode: string; seed?: string; place?: { id: string; name: string }; path?: { kind: string; name: string }[];
   sections: { id: string; title: string; choices: ChoiceShape[] }[];
   choices: ChoiceShape[]; selected?: string; trail: string[];
   // The engine's question at a place: the rows it asks (PlaceQuestion), a row the four draw from inside an opener too.
@@ -20,9 +21,10 @@ export interface MonoInspection {
   talk?: { kind: string; text: string }[];
   // At a place: what its glance leads with and rows, and which sheet draws each other choice (see Raised).
   // frontier: what the glance says stands where nothing is led (the aim's frontier), as a gold walk reads a stop.
-  // continues: the act that carries the followed aim on (the gold).
+  // continues: the act that carries the followed aim on (the gold); takes: the one that takes an aim up (HeldWay).
   glance?: { arrival: string; sight?: string;
-    acts: { choice: string; why: string; marks: string[]; continues?: true }[]; ways: string[]; frontier?: string };
+    acts: { choice: string; why: string; marks: string[]; continues?: true; takes?: true }[]; ways: string[];
+    frontier?: string };
   sheets?: { look: string[]; ways: string[]; more: string[] };
   armed?: string;
   // Every id the page can do now (the engine's offer as the page holds it), and the aims as the journal draws them.

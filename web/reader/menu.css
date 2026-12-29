@@ -1,40 +1,12 @@
-/* ---- The design system's tokens and its one choice row (Mission 21:
-   doc/history/missions/21/aesthetic/design-system.md (archived: docs-archive-2026-12-28)). Read after the pages' sheets: the pages lay rows out, this sheet alone says how a row looks. ---- */
-:root {
-  /* Space: one 4px grid, eight steps. Nothing between them. */
-  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 64px;
-  /* Type: seven roles, two faces. The telling's voice (Newsreader) tells and speaks; the doing voice (Source Sans 3)
-     names what can be done and where one is. Capitals only for the one small label role, never for a choice. */
-  --t-title: 300 clamp(26px, 2.5vw, 34px)/1.12 var(--do);
-  --t-tell-lead: 400 clamp(17.5px, 1.35vw, 19.5px)/1.5 var(--told);
-  --t-tell: 400 clamp(16px, 1.2vw, 17.5px)/1.55 var(--told);
-  --t-choice: 500 15.5px/1.25 var(--do);
-  --t-aside: 400 13px/1.35 var(--do);
-  --t-label: 600 10.5px/1.2 var(--do); --track-label: .16em;
-  --t-key: 600 10.5px/1 var(--do);
-  /* Surfaces: one panel over a painting, one choice, one sheet. */
-  --panel-ground: rgba(12, 13, 17, .76); --panel-blur: blur(18px) saturate(1.12);
-  --panel-edge: rgba(236, 230, 217, .09); --panel-radius: 14px; --panel-shadow: 0 24px 60px rgba(0, 0, 0, .5);
-  --choice-ground: rgba(236, 230, 217, .045); --choice-edge: rgba(236, 230, 217, .08);
-  --choice-ground-hot: rgba(236, 230, 217, .1); --choice-edge-hot: rgba(236, 230, 217, .22);
-  --choice-radius: 10px; --choice-h: 46px; --indicator-w: 3px;
-  /* At most this many choices a menu shows before "All …"; the scene's own few are four. */
-  --menu-max: 4;
-  /* Radiance, restrained: the followed step's gold breathes a little light; focus is light, never gold. */
-  --glow-step: 0 0 14px rgba(242, 189, 76, .38); --ring-focus: 0 0 0 1px rgba(236, 230, 217, .34);
-  /* Paper: the one light composition (the book), its ink and its rules. */
-  --paper-ground: #EDE6D6; --paper-raised: #E3DAC6; --paper-ink: #29241D; --paper-dim: #6A6153; --paper-faint: #998E7C;
-  --paper-edge: rgba(41, 36, 29, .14);
-}
-:root { --row-neutral: rgba(236, 230, 217, .28); }
+/* ---- The design system's one choice row (Mission 21:
+   doc/history/missions/21/aesthetic/design-system.md (archived: docs-archive-2026-12-28)); its tokens are the
+   foundations' (foundations.css, OR-13350). Read after the pages' sheets: the pages lay rows out, this sheet alone says
+   how a row looks. ---- */
 /* The pointer is the reticle (IG-15, the owner: "target reticule" meant the cursor): a ring wherever the hand is, one size
    at rest, over anything that can be chosen and when pressed (only its brightness differs: the owner, 15 November: it had
    switched between two sizes on click and release), always only a circle, never crossed by ticks, and large enough to
    find. The system's own cursor stands behind each, and a touch screen has none. A click commits at once, as everything
    does; nothing is held (OR-185). */
-:root { --cursor-rest: image-set(url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' id='reticle-rest' width='44' height='44' viewBox='0 0 44 44'%3E%3Ccircle cx='22' cy='22' r='15' fill='none' stroke='%230A0B0E' stroke-opacity='.22' stroke-width='3'/%3E%3Ccircle cx='22' cy='22' r='15' fill='none' stroke='%23ECE6D9' stroke-opacity='.6' stroke-width='1.4'/%3E%3C/svg%3E") 1x, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' id='reticle-rest' width='88' height='88' viewBox='0 0 44 44'%3E%3Ccircle cx='22' cy='22' r='15' fill='none' stroke='%230A0B0E' stroke-opacity='.22' stroke-width='3'/%3E%3Ccircle cx='22' cy='22' r='15' fill='none' stroke='%23ECE6D9' stroke-opacity='.6' stroke-width='1.4'/%3E%3C/svg%3E") 2x) 22 22, auto;
-  --cursor-act: image-set(url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' id='reticle-act' width='44' height='44' viewBox='0 0 44 44'%3E%3Ccircle cx='22' cy='22' r='15' fill='none' stroke='%230A0B0E' stroke-opacity='.22' stroke-width='3'/%3E%3Ccircle cx='22' cy='22' r='15' fill='none' stroke='%23ECE6D9' stroke-opacity='.85' stroke-width='1.5'/%3E%3C/svg%3E") 1x, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' id='reticle-act' width='88' height='88' viewBox='0 0 44 44'%3E%3Ccircle cx='22' cy='22' r='15' fill='none' stroke='%230A0B0E' stroke-opacity='.22' stroke-width='3'/%3E%3Ccircle cx='22' cy='22' r='15' fill='none' stroke='%23ECE6D9' stroke-opacity='.85' stroke-width='1.5'/%3E%3C/svg%3E") 2x) 22 22, pointer;
-  --cursor-press: image-set(url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' id='reticle-press' width='44' height='44' viewBox='0 0 44 44'%3E%3Ccircle cx='22' cy='22' r='15' fill='none' stroke='%230A0B0E' stroke-opacity='.22' stroke-width='3'/%3E%3Ccircle cx='22' cy='22' r='15' fill='none' stroke='%23ECE6D9' stroke-opacity='.85' stroke-width='1.5'/%3E%3C/svg%3E") 1x, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' id='reticle-press' width='88' height='88' viewBox='0 0 44 44'%3E%3Ccircle cx='22' cy='22' r='15' fill='none' stroke='%230A0B0E' stroke-opacity='.22' stroke-width='3'/%3E%3Ccircle cx='22' cy='22' r='15' fill='none' stroke='%23ECE6D9' stroke-opacity='.85' stroke-width='1.5'/%3E%3C/svg%3E") 2x) 22 22, pointer; }
 @media (pointer: fine) {
   :is(.shell, .aside), :is(.shell, .aside) * { cursor: var(--cursor-rest) !important; }
   :is(.shell, .aside) :is(input[type="text"], input:not([type]), textarea) { cursor: text !important; }
@@ -51,7 +23,6 @@
    colour is the indicator's alone (the owner, 24 November, OR-187: a gold row pressed had flashed gold across its
    ground, the colour leaving its mark). Pressed, deeper, at once. Never movement, never a box that changes size
    (IG-08). A fighter targeted is ringed in the fight's red: the ring is its mark (see fight.css). */
-:root { --tint-hover: 13%; --tint-press: 26%; --edge-hover: 42%; }
 :is(.choice-row, .way-in, .creation-go .option, .creation .card) { --row-tone: rgb(236, 230, 217); }
 .fight .fighter.target { --row-tone: var(--tone-red); }
 
@@ -69,8 +40,8 @@
   column-gap: var(--s2); width: 100%; max-width: 100%; min-width: 0; min-height: var(--choice-h); margin: 0; overflow: hidden;
   white-space: nowrap;
   padding: 7px 14px 7px 22px;
-  font: var(--t-choice); letter-spacing: 0; text-transform: none; text-align: left; color: var(--ivory); cursor: pointer;
-  background: transparent; border: 1px solid transparent; border-radius: var(--choice-radius);
+  font: var(--type-choice); letter-spacing: 0; text-transform: none; text-align: left; color: var(--ivory); cursor: pointer;
+  background: transparent; border: 1px solid transparent; border-radius: var(--radius-row);
   text-wrap: balance; -webkit-tap-highlight-color: transparent;
   transition: background var(--quick), border-color var(--quick); }
 :root :is(.shell, .aside, .world-page, .talk, .fight, .field-map) .choice-row.choice-row:is(.opened, [aria-expanded="true"]) {
@@ -79,7 +50,7 @@
 :root :is(.shell, .aside, .world-page, .talk, .fight, .field-map) .choice-row.choice-row::before { display: none; }
 /* Its one indicator: a short rounded line, the tone of what it is; faint and neutral where it is nothing in particular. */
 :root :is(.shell, .aside, .world-page, .talk, .fight, .field-map) .choice-row.choice-row > .row-mark { position: absolute; left: 9px; top: 11px;
-  bottom: 11px; width: var(--indicator-w); border-radius: 3px; background: var(--prism); }
+  bottom: 11px; width: var(--indicator-w); border-radius: var(--radius-mark); background: var(--prism); }
 :root :is(.shell, .aside, .world-page, .talk, .fight, .field-map) .choice-row.choice-row > .row-mark[style*="gold"] { box-shadow: var(--glow-step); }
 :root :is(.shell, .aside, .world-page, .talk, .fight, .field-map) .choice-row.choice-row.afar > .row-mark { opacity: var(--cond-afar); }
 /* What is truly several things at once: its line a slow gradient through its tones (OKLab), still for less motion. */
@@ -104,30 +75,28 @@
 :root :is(.shell, .aside, .world-page, .talk, .fight, .field-map) .choice-row.choice-row > .row-icons { flex: none; display: flex;
   align-items: center; margin: 0 0 0 calc(-1 * var(--s2) + 2px); }
 :root :is(.shell, .aside, .world-page, .talk, .fight, .field-map) .choice-row.choice-row > :is(.why, .about, .grave-said, .mark-tag) {
-  font: var(--t-aside); color: var(--dim); }
+  font: var(--type-aside); color: var(--dim); }
 :root :is(.shell, .aside, .world-page, .talk, .fight, .field-map) .choice-row.choice-row > .row-label { font: inherit; }
-/* On a phone a row is a finger's height, one line as everywhere (OR-8558): a way's whole name wider than the row
-   ("Into the old stones above Broadholm by the path up the hill") is drawn by its intent, the engine's (RowDepth), never
-   by a second line (it had been 56 px, room for two). */
-@media (max-width: 600px) {
-  :root { --choice-h: 48px; }
-}
-:root :is(.shell, .aside, .world-page, .talk, .fight, .field-map) .choice-row.choice-row > .row-aside { font: var(--t-aside); color: var(--dim); }
+/* On a phone a row is a finger's height (--choice-h, foundations.css), one line as everywhere (OR-8558): a way's whole
+   name wider than the row ("Into the old stones above Broadholm by the path up the hill") is drawn by its intent, the
+   engine's (RowDepth), never by a second line (it had been 56 px, room for two). */
+:root :is(.shell, .aside, .world-page, .talk, .fight, .field-map) .choice-row.choice-row > .row-aside { font: var(--type-aside); color: var(--dim); }
 /* An aside said whole or not at all: dropped where the row has no room for all of it (RowAside), never cut to a stub. */
 :root :is(.shell, .aside, .world-page, .talk, .fight, .field-map) .choice-row.choice-row > :is(.row-aside, .row-fitted)[data-dropped] {
   display: none; }
-/* A risk said whole, or in the engine's few words where the row has no room for the whole (RowAside.Fitted). */
-.row-fitted:not([data-brief]) > .brief-said, .row-fitted[data-brief] > .whole { display: none; }
+/* A risk said whole, or in the engine's few words where the row has no room for the whole: those of them that fit
+   (RowAside.Fitted). */
+.row-fitted:not([data-brief]) > .brief-said, .row-fitted[data-brief] > :is(.whole, .brief-said:not([data-said])) { display: none; }
 /* A pixel over and under, so that its box holds the whole of its letters' own (FightFit had read them as cut). */
 .row-fitted { padding-block: 1px; }
-:root :is(.shell, .aside, .world-page, .talk, .fight, .field-map) .choice-row.choice-row > .led-mark { font: var(--t-aside); color: var(--ivory); }
+:root :is(.shell, .aside, .world-page, .talk, .fight, .field-map) .choice-row.choice-row > .led-mark { font: var(--type-aside); color: var(--ivory); }
 :root :is(.shell, .aside, .world-page, .talk, .fight, .field-map) .choice-row.choice-row > :is(.row-key, .row-opens) { flex: none; margin-left: auto;
-  position: static; min-width: 0; padding: 0; border: 0; background: none; font: var(--t-key); color: var(--dim); opacity: .7; }
+  position: static; min-width: 0; padding: 0; border: 0; background: none; font: var(--type-key); color: var(--dim); opacity: .7; }
 /* Nothing pressed to the row's far edge where its words end short (OR-8485: a wide empty middle, the title and marks at
    either edge): its key follows what the row says, as everything in it does. */
 :root :is(.shell, .aside, .world-page, .talk, .fight, .field-map) .choice-row.choice-row > :is(.row-key, .row-opens) { margin-left: 0; }
 :root :is(.shell, .aside, .world-page, .talk, .fight, .field-map) .choice-row.choice-row:is(.risk, .grave)::after { flex: none; }
-:root :is(.shell, .aside, .world-page, .talk, .fight, .field-map) .choice-row.choice-row .row-label small { font: var(--t-aside); color: var(--dim); }
+:root :is(.shell, .aside, .world-page, .talk, .fight, .field-map) .choice-row.choice-row .row-label small { font: var(--type-aside); color: var(--dim); }
 /* A key's label means nothing to a finger: hidden, on every page, while the last input was a touch (KeyLabels, OR-1560:
    :root[data-touch], set from the last input, where `@media (hover: none)` had hidden them on a phone forever and on a
    touch laptop never, in three rules of three sheets). */
@@ -154,7 +123,7 @@
    room is there wherever a finger can be used at all, not from the last input (:root[data-touch]): a mouse and then a
    finger had moved the page under the finger, whose press was lost. */
 :root .look-line { list-style: none; box-sizing: border-box; position: relative; display: grid;
-  min-height: calc(2.8em + 16px); margin: 2px 0 0; padding: 8px 0; overflow: hidden; font: var(--t-aside);
+  min-height: calc(2.8em + 16px); margin: 2px 0 0; padding: 8px 0; overflow: hidden; font: var(--type-aside);
   line-height: 1.4; }
 :root .look-line > .look-room { display: none; }
 @media (any-pointer: coarse) {
@@ -163,18 +132,17 @@
 }
 :root .look-line > .look-room::before { content: attr(data-said); }
 :root .look-line > .second-look { position: absolute; top: 0; left: 0; max-width: 100%; box-sizing: border-box; margin: 0;
-  padding: 6px 12px; border-radius: 6px; background: rgba(12, 13, 17, .84); font: inherit; line-height: inherit;
+  padding: 6px 12px; border-radius: var(--radius-control); background: rgba(12, 13, 17, .84); font: inherit; line-height: inherit;
   color: var(--ivory); }
 :root .look-line > .second-look > p { margin: 0; display: -webkit-box; -webkit-box-orient: vertical;
   -webkit-line-clamp: var(--said-lines, 2); overflow: hidden; }
 /* Taking one's leave, quieter than what can be said. */
-:root .talk .dialogue .leave .choice-row.choice-row { color: var(--dim); }
+:root .talk .dialogue .leave > li:not(.way-on) .choice-row.choice-row { color: var(--dim); }
 :root .talk .dialogue .choosing:not(:has(button)) + .leave .choice-row.choice-row { color: var(--ivory); }
 
 /* ---- How pages lay rows out: in a column, one spacing apart in every menu (OR-505: --row-gap, the one distance
    between one row and the next; a group's heading stands between groups, never a gap of a list's own).
    test/row-spacing-browser measures it. ---- */
-:root { --row-gap: 8px; }
 :root :is(.glance .led, .glance .openers, .talk .replies, .talk .dialogue .answer > .leave, ol.led, .options-page .rows,
   .title-menu ul, .journal .keep, .world-page .focus .led, .world-page.scale-scene .glance .led, .fight .hand-menu,
   .plates) { gap: var(--row-gap); }
@@ -197,8 +165,8 @@
 :root :is(.sheet-key, .more-talk > summary, .openers .opener, .fight-log-toggle .option,
   .book-head :is(.back-to, .at-place), .option.quiet) { text-transform: none; letter-spacing: 0; }
 :root :is(.sheet-key, .more-talk > summary, .fight-log-toggle .option, .book-head :is(.back-to, .at-place)) {
-  font: var(--t-aside); }
-:root .openers .opener:not(.choice-row) { font: var(--t-choice); }
+  font: var(--type-aside); }
+:root .openers .opener:not(.choice-row) { font: var(--type-choice); }
 /* The fold's word stands where the rows' words do (their padding and border), not at the column's edge. */
 :root :is(.more-talk, .said-before) > summary { padding-left: 23px; }
 
@@ -226,16 +194,15 @@ ol.led > li { list-style: none; min-width: 0; }
 /* A heading of a kind on the page after the four (PlaceAsked.groups, OR-7989): plain small words, dim, never a hue, on
    the rows' dark glass: on the painting itself they had been all but unseen against a sky (OR-10665). */
 ol.led > li.asked-heading { margin: 10px 0 0; font-size: .78rem; letter-spacing: .06em; text-transform: uppercase;
-  color: var(--dim); width: fit-content; padding: 2px 10px; border-radius: 6px; background: rgba(12, 13, 17, .84); }
+  color: var(--dim); width: fit-content; padding: 2px 10px; border-radius: var(--radius-control); background: rgba(12, 13, 17, .84); }
 /* What is seen of what a lens's acts are done to, on the same glass for the same reason (OR-10666). */
-.glance .lens > .lens-seen { width: fit-content; padding: 6px 12px; border-radius: 6px;
+.glance .lens > .lens-seen { width: fit-content; padding: 6px 12px; border-radius: var(--radius-control);
   background: rgba(12, 13, 17, .84); }
 ol.led > li.asked-heading:first-child { margin-top: 0; }
 /* The one distance above them too (OR-505): a margin of their own had stood Ways › 10 px under the fourth row (OR-8745). */
 ol.led > li.question-controls { display: flex; justify-content: space-between; gap: var(--row-gap); margin-top: 0; }
 ol.led > li.question-controls > * { flex: 0 1 auto; min-width: 0; }
 ol.led > li.question-controls > [data-choice="place:more"] { margin-left: auto; }
-ol.led > li.question-controls > [data-choice="place:back"] { order: -1; }
 :root :is(.shell, .world-page) ol.led > li.question-controls .choice-row.choice-row.quiet-row { width: auto;
   min-height: 44px; color: var(--dim); background-color: transparent; }
 :root :is(.shell, .world-page) ol.led > li.question-controls .choice-row.choice-row.quiet-row:hover { color: var(--ivory); }

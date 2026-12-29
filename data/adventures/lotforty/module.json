@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "source": [
+    "site.scene",
+    "site.kyr",
+    "aims.scene",
+    "sale.scene",
+    "sale.kyr",
+    "folk.scene",
+    "folk.kyr",
+    "cellar.scene",
+    "endings.kyr",
+    "company.kyr"
+  ],
+  "rules": [
+    "world"
+  ],
+  "globals": [
+    "party"
+  ],
+  "canon": [
+    "imbar"
+  ],
+  "exports": {
+    "party": "party",
+    "region": "country",
+    "road": "road"
+  }
+}

@@ -5,6 +5,7 @@ import { DailyNeeds } from '../presentation/daily-needs';
 import { Presses, type Press } from '../presentation/press';
 import { ChoiceList, type Choice } from '../presentation/choice-list';
 import { ChoicePrice } from '../presentation/choice-price';
+import { QuestionTitle } from '../presentation/question-title';
 import { MarkAsked, type Asked } from './mark-asked';
 
 // A row's three depths (the owner, 28 November, OR-2223: "favor just printing out the high-level intent for actions if
@@ -21,10 +22,10 @@ import { MarkAsked, type Asked } from './mark-asked';
 //   night: "We should use subtitles to unpack what the action item is, not to mostly repeat its text"): what its cut
 //   phrases say ("Down the cut to Porthalen · likely · one try" under "Pole Ianto's fuel boat"; "Wenna goes first").
 // - stake: what the press takes from the purse, the hours of a long way or of a try that may fail, that there is one
-//   try, and its odds, where the intent drops them: from the act's own fields (Choice.costs, Choice.spends,
-//   Choice.final, Choice.looks), the one that weighs most first, drawn on the row by every client, lit or not
-//   (OR-11567: "Sit down across from Morwen" had taken a coin, said only in the line under the rows, and only of the
-//   row lit).
+//   try, its odds, a load that would slow the company, and how a fight it begins would go, where the intent drops
+//   them: from the act's own fields (Choice.costs, Choice.spends, Choice.final, Choice.looks, Choice.follows, its
+//   fight's mark), the one that weighs most first, drawn on the row by every client, lit or not (OR-11567: "Sit down
+//   across from Morwen" had taken a coin, said only in the line under the rows, and only of the row lit).
 // - more: whether a second look at it says anything (what it says beyond its intent, or a why), and how a hand that
 //   cannot hover reaches it (OR-2270; the owner, 28 November: a tap reads, a long press commits): 'press', the row's
 //   own press, where the engine says the row is held (Press, OR-1975: a press reads it and a hold takes it); 'beside',
@@ -33,10 +34,11 @@ import { MarkAsked, type Asked } from './mark-asked';
 export interface Why { aspect: Aspect; means: string; said: string; source: Source; signal: Signal }
 export type More = 'press' | 'beside';
 // - asked: what a marked row answers when the player asks why it is marked (MarkAsked), whole.
-export interface Depth { intent: string; title: string; says?: string; stake?: string; why?: Why[]; more?: More;
-  asked?: Asked[] }
+// - odds: which of what it stakes is how its try looks, the last a row with no room for all of it leaves out (few).
+export interface Depth { intent: string; title: string; says?: string; stake?: string; odds?: string; why?: Why[];
+  more?: More; asked?: Asked[] }
 // What a row stakes, as its act says it.
-export type Staked = Pick<Choice, 'costs' | 'final' | 'spends' | 'looks' | 'disabled'>;
+export type Staked = Pick<Choice, 'costs' | 'final' | 'spends' | 'follows' | 'looks' | 'disabled'> & { fight?: string };
 // What of a depth a second look is said from.
 type Colour = Pick<Why, 'aspect' | 'said'> & Partial<Pick<Why, 'means'>>;
 interface Weighed { title: string; says: string; why: readonly Colour[] }
@@ -49,7 +51,7 @@ export class RowDepth {
   // (frame.css: about 481 px), its words the row's less its padding and edge (menu.css: about 443 px), at the phone's
   // measure of about 7.9 px a character, 55 characters; and no less at any width over a phone's (601 px: 80% of it,
   // the safe zone's, the same 443 px). A title wider than that is drawn by its intent wherever it is drawn.
-  static readonly desk = 55;
+  static readonly desk = QuestionTitle.desk;
   // The words a row is drawn by, on one line (OR-8558: never two, never cut by a client): its intent on a phone
   // (narrow), its title where there is room for it, else its intent.
   static line(depth: Pick<Depth, 'intent' | 'title'>, narrow: boolean): string {
@@ -57,17 +59,25 @@ export class RowDepth {
   }
   // press: how the row is taken, where the engine says (Press); none, a press takes it.
   static of(title: string, leaves: readonly Leaf[] = [], press?: Press, staked: Staked = {}): Depth {
-    const why = this.why(leaves), intent = this.intent(title), stakes = this.stakes(intent, staked);
+    const intent = this.intent(title), stakes = this.stakes(intent, staked);
+    const why = this.fought(this.why(leaves), staked);
     // What stands on the row itself is not said again beneath it.
     const says = this.beyond(intent, title.split(' · ').filter(s => !stakes.includes(s)).join(' · '));
     const more = !!says || why.length > 0, stake = stakes.join(' · '), asked = MarkAsked.of(leaves);
-    return { intent, title, ...says ? { says } : {}, ...stake ? { stake } : {}, ...why.length ? { why } : {},
+    return { intent, title, ...says ? { says } : {}, ...stake ? { stake } : {},
+      ...staked.looks && stakes.includes(staked.looks) ? { odds: staked.looks } : {}, ...why.length ? { why } : {},
       ...asked.length ? { asked } : {}, ...more ? { more: Presses.held(press) ? 'press' as const : 'beside' as const } : {} };
   }
-  // One that cannot be done says why instead.
+  // A danger's why without how its fight would go, where the row says that ("Danger: easily won: It is no match for
+  // you." under "Attack the dead cat · easily won").
+  private static fought(why: Why[], { fight }: Staked): Why[] {
+    return fight ? why.map(w => w.aspect === 'danger' ? { ...w, said: w.said.replace(`${fight}: `, '') } : w) : why;
+  }
+  // In the order a title says them ("Heave · unlikely · one try"). One that cannot be done says why instead.
   private static stakes(intent: string, c: Staked): string[] {
     const said = c.disabled ? [] : [c.costs && !ChoicePrice.says(intent, c.costs) ? `${c.costs} coin` : '',
-      c.spends ? ChoiceList.minutes(c.spends) : '', c.final ? 'one try' : '', c.looks ?? ''];
+      c.spends ? ChoiceList.minutes(c.spends) : '', ...c.follows?.split(' · ') ?? [], c.looks ?? '',
+      c.final ? 'one try' : '', c.fight ?? ''];
     return said.filter(s => s && !intent.includes(s));
   }
   // What of it the words drawn leave out: a title drawn whole says its coin, its one try and its odds, never a way's
@@ -75,10 +85,22 @@ export class RowDepth {
   static staked(stake: string | undefined, drawn: string): string {
     return (stake?.split(' · ') ?? []).filter(s => !drawn.includes(s)).join(' · ');
   }
-  // A row's own note less what stands on the row itself (its price, its hours).
-  static unstaked(note: string | undefined, stake: string | undefined): string | undefined {
-    const on = stake?.split(' · ') ?? [];
-    return note?.split(' · ').filter(s => !on.includes(s)).join(' · ') || undefined;
+  // What a row says of it with no room for the whole, the longest first: a check's odds with the coin and hours before
+  // them, the odds alone, and those in one word; of what is no check, the first. The hours had been kept and the odds
+  // let go ("Work out the missing wheel's teeth", of "2h · unlikely"), and in a talk all of it (OR-12463).
+  static few({ stake, odds }: Pick<Depth, 'stake' | 'odds'>, drawn: string): string[] {
+    const said = this.staked(stake, drawn).split(' · ').filter(Boolean), at = said.indexOf(odds ?? '');
+    return at < 0 ? said.slice(0, 1)
+      : [...new Set([said.slice(0, at + 1).join(' · '), odds!, odds!.replace(/^an (even) chance$/, '$1')])];
+  }
+  // A row's own note less what stands on the row itself: its price, its hours, alone or at the end of what it says
+  // ("5 coin · would join you, 5 coin" beside Theobald's asking); and, on a row that asks them to, that they would.
+  static unstaked(note: string | undefined, stake: string | undefined, intent = ''): string | undefined {
+    const on = stake?.split(' · ') ?? [], asks = / join the company$/.test(intent);
+    return note?.split(' · ').filter(s => !on.includes(s)).map(s => {
+      const own = on.find(o => s.endsWith(`, ${o}`));
+      return own ? s.slice(0, -own.length - 2) : s;
+    }).filter(s => !(asks && s === 'would join you')).join(' · ') || undefined;
   }
   static wide(intent: string): boolean { return intent.length > this.width; }
   // What a second look at a row says beyond the words drawn, and never those words again: what its title says beyond
@@ -112,10 +134,21 @@ export class RowDepth {
     // Of a thing named before its act, what the act says beyond the act drawn ("And let her deal you a hand").
     const thing = this.titled.exec(full), act = this.titled.exec(drawn);
     const [title, intent] = thing ? [this.upper(thing[2]!), this.upper(act?.[2] ?? drawn)] : [full, drawn];
+    const lie = intent.startsWith('Lie to ') && this.lie.exec(title)?.[2];
+    if (lie) { return this.upper(lie); }
     if (intent === title || !title.startsWith(intent)) { return undefined; }
-    const rest = title.slice(intent.length).replace(/^[\s,;:·—–-]+/, '').trim();
-    return rest && !this.repeats(intent, rest) ? this.upper(rest) : undefined;
+    // Whom an act is for is said before words set apart of its thing: "With not a moth-hole in it for Giles Marsh".
+    const rest = title.slice(intent.length)
+      .replace(/^, ([^,·]+) (for (?:[A-Z][\w'’-]*(?: (?=[A-Z])|$))+)$/, '$2, $1')
+      .replace(/^[\s,;:·—–-]+/, '').trim();
+    if (!rest || this.repeats(intent, rest)) { return undefined; }
+    // What says which thing is meant is said with the thing: "Of Arawn after the work in Grovewatch" had stood alone
+    // under "Ask at the church" (returner-v3-3, P22).
+    const whose = /^(?:of|that) /.test(rest) && this.last.exec(intent)?.[0];
+    return this.upper(whose ? `${whose} ${rest}` : rest);
   }
+  // The thing a row's words end on.
+  private static readonly last = /\b(?:the|an?|[\w-]+['’]s) (?:[\w-]+ ){0,2}[\w-]+$/i;
   // Each colour the row bears, in the one precedence (Emphasis), with the first ground that entitles it. Never that
   // somebody may have something for you: "To gain: the woodcutter may have something for you" told nothing the green
   // beside it did not (25 December). What is owed or would be bought is known, and is said.
@@ -176,7 +209,7 @@ export class RowDepth {
   // And a row led for what the company needs keeps the need, its place made shorter ("To the loft, for your own bed"),
   // or gone: "Go for a bed" (DailyNeeds, OR-11311).
   private static readonly steps = ['wanted', 'noted', 'dashed', 'bearing', 'thing', 'asked', 'clause', 'anded',
-    'nameless', 'named', 'firsted', 'between', 'told', 'measured', 'quartered', 'owned'] as const;
+    'nameless', 'named', 'firsted', 'between', 'told', 'pretended', 'measured', 'quartered', 'owned'] as const;
   private static step(step: (typeof RowDepth.steps)[number], t: string): string | undefined {
     return step === 'noted' ? t.split(' · ')[0] : step === 'clause' ? t.split(/[,;] /)[0] : this[step](t);
   }
@@ -214,6 +247,9 @@ export class RowDepth {
     const m = /^(To|Into|Onto|Along) the ([\w-]+) between ([A-Z][\w'’-]*) and ([A-Z][\w'’-]*)$/.exec(t);
     return m ? `${m[1]} the ${m[3]}–${m[4]} ${m[2]}` : /^To the way into [A-Z][\w'’-]*(?= and )/.exec(t)?.[0];
   }
+  // "Pretend to two footpads you are after the same thing" as "Lie to two footpads": what the lie is, said beyond it.
+  private static pretended(t: string): string { return t.replace(this.lie, 'Lie to $1'); }
+  private static readonly lie = /^Pretend to (.+?) (you are .+)$/;
   // "Gather a handful of bergamot leaves" as "Gather bergamot leaves": how much of it is for the title to say.
   private static measured(t: string): string | undefined {
     const some = '(?:bunch|bundle|cluster|handful|sprig|strand|twist)';
@@ -245,6 +281,8 @@ export class RowDepth {
     const name = names.find(n => n.length + 2 + said.length <= this.width);
     return name && `${name}: ${said.charAt(0).toLowerCase()}${said.slice(1)}`;
   }
+  // The act of a title that names its thing first ("The altar of Nodens: leave an offering"), else the title.
+  static act(t: string): string { const m = this.titled.exec(t); return m ? this.upper(m[2]!) : t; }
   private static readonly titled = new RegExp('^((?:The|A|An|Some) [^:]+): '
     + '(?!(?:what|whether|where|why|how|who|if|when|the|a|an|his|her|their|its|your|some)\\b)(.+)$');
   // A thing's names, the longest first: to its first phrase of place ("The fiddle" of "… over the settle"), without its
@@ -262,7 +300,7 @@ export class RowDepth {
     if (!m) { return undefined; }
     const after = m[2]!, whose = this.meant(m[1]!, after);
     if (whose && !this.wide(`${whose}: ${after}`)) { return `${whose}: ${after}`; }
-    const would = this.would(whose, after);
+    const would = this.would(whose, after) ?? this.bidden(m[1]!, after);
     if (would) { return would; }
     if (/^(what|whether|where|why|how|who|if|when)\b/.test(after)) { return `Ask ${after}`; }
     return /^(the|a|an|his|her|their|its|your|some)\b/.test(after) ? `Ask about ${after}` : this.upper(after);
@@ -279,6 +317,13 @@ export class RowDepth {
   private static would(whose: string | null | undefined, after: string): string | undefined {
     const what = /^whether (?:he|she|they) would (.+)$/.exec(after)?.[1], said = `Ask ${whose} to ${what}`;
     return whose && what && !this.wide(said) ? said : undefined;
+  }
+  // "Averne Fennick: to join the company" as "Ask Averne to join the company": the row had read "To join the company",
+  // of nobody, on two pages of a church with a stranger in it (OR-13388).
+  private static bidden(name: string, after: string): string | undefined {
+    const said = [name, this.given(name)].map(n => `Ask ${n} ${after}`);
+    return /^[A-Z][\w'’-]*(?: [A-Z][\w'’-]*)*$/.test(name) && /^to [a-z]/.test(after)
+      ? said.find(s => !this.wide(s)) : undefined;
   }
   // "Ask the reeve about the sea-gate" as "Ask about the sea-gate": whom it is asked of is the page's to show. One
   // asked by name keeps it where what is asked about can be said shorter and still be known ("Ask Ziven about the
@@ -302,8 +347,15 @@ export class RowDepth {
   // "Ask Dai Probert to …" as "Ask Dai to …": of a run of names after the asking or telling, the first.
   private static named(t: string): string | undefined {
     const m = /^(Ask|Tell|Thank|Pay|Warn) ([A-Z][\w'’-]*)((?: [A-Z][\w'’-]*)+)( .+)?$/.exec(t);
-    return m ? `${m[1]} ${m[2]}${m[4] ?? ''}` : undefined;
+    return m ? `${m[1]} ${this.given(`${m[2]}${m[3]}`)}${m[4] ?? ''}` : undefined;
   }
+  // The one of somebody's names that says who they are: never what they are called by ("Brother Thurstan": Thurstan).
+  static given(name: string): string {
+    const names = name.split(' ');
+    return names.length > 1 && this.styles.has(names[0]!) ? names[1]! : names[0]!;
+  }
+  private static readonly styles: ReadonlySet<string> = new Set(['Brother', 'Sister', 'Father', 'Mother', 'Old', 'Young',
+    'Captain', 'Master', 'Mistress', 'Dame', 'Sir', 'Lady', 'Lord', 'Doctor', 'Dr.', 'Clerk']);
   // "Tell Holgar the fuel boat is at the quay" as "Tell Holgar of the fuel boat": what is told of, where it is told how
   // that stands.
   private static told(t: string): string | undefined {
@@ -314,7 +366,7 @@ export class RowDepth {
   // The title less its last phrase of place or purpose that leaves it whole, the latest first.
   private static readonly phrase = new RegExp(` (?:${['to', 'down', 'for', 'at', 'in', 'on', 'from', 'over', 'behind',
     'under', 'past', 'above', 'below', 'by', 'round', 'through', 'along', 'across', 'toward', 'towards', 'into',
-    'before', 'beside', 'with', 'beyond', 'near', 'of', 'that(?= (?:lies|stands|hangs|leads|waits|runs) )']
+    'before', 'after', 'beside', 'with', 'beyond', 'near', 'of', 'that(?= (?:lies|stands|hangs|leads|waits|runs) )']
     .join('|')})(?= )`, 'g');
   // A head left on a particle after the thing it is done to ("Hold the boy's kite up") only where no other head is.
   private static shed(t: string): string | undefined { return this.shedding(t, false) ?? this.shedding(t, true); }

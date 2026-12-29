@@ -36,7 +36,7 @@ export class FightAtThreshold {
     return kinds.length ? <ul className="met" aria-hidden="true">
       {kinds.map(f => <li key={f.id}><Together.Face name={f.name} face={f.face} /></li>)}</ul> : null;
   }
-  static View({ app, opens, engage }: { app: ReaderApp; opens?: string; engage: () => void }) {
+  static View({ app, engage }: { app: ReaderApp; engage: () => void }) {
     const frame = app.state.frame!, combat = frame.combat!, parts = FightTold.parts(frame), told = useRef<HTMLDivElement>(null);
     Scrolled.useCue(told, combat);
     const of = (...kinds: FightKind[]) => parts.filter(p => kinds.includes(p.kind)).map(p => Typography.curl(p.text));
@@ -52,7 +52,6 @@ export class FightAtThreshold {
       </div>
       <FightCard.Side fighters={combat.allies} />
       {combat.allies.some(a => a.statuses.length) && <div className="worn-room"><FightWorn.Said fighters={combat.allies} /></div>}</>}
-      menu={<div className="moves"><FightMoves.View app={app} aim={() => undefined} panel={opens}
-        open={node => { if (!node) { engage(); } }} /></div>} />;
+      menu={<div className="moves"><FightMoves.View app={app} path={[]} go={engage} /></div>} />;
   }
 }

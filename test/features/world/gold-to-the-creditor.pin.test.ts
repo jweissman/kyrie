@@ -35,6 +35,6 @@ describe('World › Gold to the creditor', () => {
     await t.perform('talk_to(t__creditor)');
     expect(asked(t)).toContain('Pay your debt · 55 coin (gold)');
     await t.perform('focus:trade:on');
-    expect(asked(t)).toContain('Back (gold)');
+    expect(asked(t)).toContain('Back to talking (gold)');
   });
 });

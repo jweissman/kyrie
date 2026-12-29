@@ -1,0 +1,103 @@
+---
+id: founders-bushel
+title: The founder's bushel
+order: complication
+stakes: truth, livelihood
+rules: core, bonds, belief, services
+unclocked: nine farms have paid by it since the first harvest, and pay by it until somebody says how much it holds
+bound:
+  home: the church, a place
+  shop: the trader's pitch, a place
+  keeper: the keeper
+  trader: the trader
+  bushel: the founder's bushel, an item
+cast: farmer (the woman with the sack)
+claims:
+  full measure: The founder gave every farm a full bushel of seed.; held by keeper, firmly
+facts:
+  seed told: {keeper} says the founder gave every farm a full bushel of seed out of a silver tub, and each pays one back at harvest.; bears out the full measure
+  short: The founder's silver bushel holds a hand less than {trader}'s.; refutes the full measure
+  seed chest: A farm wrote down what the founder gave it, a bushel less a hand.; refutes the full measure
+---
+// The silver tub out of the crypt (data/generation/town/village.kyrt, silver tithe), its inside a finger smaller than it
+// should be. The keeper tells what everybody has always told of it; the trader fills it; she doubts him before she
+// doubts it; and a woman who heard none of that pays her bushel in, and has the other half (OR-8158). Who has heard
+// what, and what it does to who believes it, is belief.kyr's: there is no mark here of anybody told.
+## Glossary
+the founder is praised: believes(keeper, full_measure)
+the founder is found out: conviction(keeper, full_measure) == 0
+you have heard of the seed: knows(you, seed_told)
+you know it is short: knows(you, short)
+you know of the chest: knows(you, seed_chest)
+{keeper} knows it is short: heardOf(keeper, short)
+the woman knows it is short: heardOf(farmer, short)
+you have the bushel: carries(you, bushel)
+{keeper} is there: at(keeper, home) and at(you, home)
+{trader} is there: at(trader, shop) and at(you, shop)
+the farms have begun to pay: hasSleptOn(trader)
+{keeper} has been round the farms: hasSleptOn(keeper)
+the woman is there: at(farmer, home)
+{keeper} has a bed for you: onTheHouse(keeper, you)
+// Nobody leaves a barrow half seen to talk of a corn-measure: the two aims are the village's, and wait for it.
+nothing here means you harm: not inPeril(you)
+---
+## Cast
+THE FARMER: the woman with the sack, a farm woman (nowhere)
+    a human; she; peaceable; stoic
+    seen: A woman waits with one sack. Her mule looks in at the door.
+---
+## Aims
+tell_keeper: Tell {keeper} how much the founder's bushel holds.; when you know it is short and you have heard of the seed and the founder is praised and nothing here means you harm; until {keeper} knows it is short; toward keeper by home
+ask_farmer: Ask the woman with the sack what the founder gave her farm.; when {keeper} knows it is short and the farms have begun to pay and the founder is praised and nothing here means you harm; until the woman knows it is short; toward farmer by home
+---
+SCENE IN THE CHURCH at home when {keeper} is there
+* when you have the bushel and not you have heard of the seed: [id spotted; teaches seed told]
+    KEEPER (says {keeper}, seeing the tub). The founder's bushel! He gave every farm that full of seed, to be paid back at harvest.
+* when you know it is short and you have heard of the seed and not {keeper} knows it is short and the founder is praised: [id wondered]
+    KEEPER (says {keeper}). They tell me {trader} filled the founder's bushel. I should have liked to see that.
+* when the founder is found out: [id owned]
+    *{keeper} does the sum on {their keeper} fingers, and runs out of fingers.*
+    KEEPER. Nine farms. Every harvest.
+    ({keeper} sleeps on it)
+* when the founder is found out and {keeper} has been round the farms: [id righted]
+    KEEPER (says {keeper}). I have been round all nine farms with {trader}'s bushel. I owe them a barn. You I owe a bed.
+    ({keeper} has a bed for you) ({keeper} is obliged to you)
+---
+SCENE AT THE GATE at shop when {trader} is there
+* when you have the bushel and not you know it is short: [id poured; teaches short]
+    *{trader} fills a wooden bushel with oats and tips it into the silver one. The last of the oats run over the brim.*
+    TRADER (says {trader}). Good silver. A bad bushel.
+    ({trader} sleeps on it)
+---
+SCENE WITH THE KEEPER with keeper
+// Theirs to put, once there is anything to answer.
+> [id weighed] [asks] [when you know it is short and you have heard of the seed and not {keeper} knows it is short and the founder is praised] What {trader} said of the bushel
+KEEPER. What did {trader} say of our bushel?
+> [answers weighed] Say it is a hand short
+KEEPER. Then {trader}'s is a hand long. Ask the farms. They pay in this week, one a day.
+(you tell keeper of short)
+> [answers weighed] Say it is good silver
+KEEPER. It would be. The founder never stinted.
+> [once] [when you know it is short and not you have heard of the seed] Ask {keeper} what the silver tub was for
+KEEPER. The founder's own bushel. One full of seed for every farm, the year he came. Each pays us one back at harvest.
+(you have heard of the seed)
+> [once] [when you know it is short and you have heard of the seed and the founder is praised] Tell {keeper} the founder's bushel is a hand short
+KEEPER. Then {trader}'s is a hand long. Ask the farms. They pay in this week, one a day.
+(you tell keeper of short)
+---
+SCENE BY THE DOOR with farmer
+> [once] Ask the woman what is in the sack
+FARMER (says the woman). The founder's bushel. We have nine farms and one mule, so it takes us nine days.
+> [once] [when you know it is short] Tell her how much the founder's bushel holds
+FARMER (says the woman). 'One bushel, less a hand.' It is written in the lid of our seed-chest. We thought Great-gran could not count.
+(you know of the chest) (you tell the farmer of short) (the farmer hears seed chest) (the farmer carries word to {keeper})
+---
+// One farm's bushel a day, by daylight, for as long as the full measure is believed in.
+EVENT comes when the farms have begun to pay and the founder is praised and not the woman is there
+(the farmer to home)
+---
+EVENT goes when the woman is there and dark()
+(the farmer is taken from the church)
+---
+EVENT done once when {keeper} has been round the farms and the woman is there
+(the farmer is taken from the church)

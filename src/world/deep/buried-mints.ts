@@ -22,8 +22,8 @@ export class BuriedMints {
     const [home, other] = this.nearest(chart, cell, rid);
     if (!home) { throw new Error(`No settlement in ${land}`); }
     const plan = MintPlans.draw(`${seed}:${here}:${chart.cover[cell]}`, { id: 'town', name: names.get(home)!.name,
-      merchant: names.get(`${home}_merchant`)!.name,
-      priest: names.get(`${home}_priest`)!.name, innkeeper: names.get(`${home}_innkeeper`)!.name }, true);
+      merchant: this.named(names, `${home}_merchant`), priest: this.named(names, `${home}_priest`),
+      innkeeper: this.named(names, `${home}_innkeeper`) }, true);
     const refuge = other ? `${other}_green` : [`${home}_taproom`, `${home}_shop`, `${home}_shrine`]
       .find(p => names.has(p)) ?? here;
     const filled = { country: land, tract: here, party: 'party', town_green: `${home}_green`,
@@ -35,6 +35,11 @@ export class BuriedMints {
       new OverlayBundleSource(base, files));
   }
 
+  // Somebody by the name alone, as its lines are sentences: "Each sale Myriil, the trader at the gate of Grovewatch,
+  // who sells what the woods ask for and buys what comes out of them makes in Grovewatch …" (OR-12252).
+  private static named(names: ReadonlyMap<string, { name: string }>, id: string): string {
+    return names.get(id)!.name.split(', ')[0]!;
+  }
   static nearest(chart: LandChart, cell: number, rid: string): string[] {
     return Object.keys(chart.places).filter(p => p.startsWith(`${rid}__`) && /^s\d+$/.test(p.slice(rid.length + 2)))
       .map(id => ({ id, distance: Terrain.hexes(chart, cell, chart.places[id]!) }))

@@ -2,7 +2,7 @@ import { AbilityUse } from './ability-use';
 import { Content } from './content';
 import { Targeting } from './rules/targeting';
 import { Positions } from './rules/positions';
-import type { Effect } from 'kyr-lang';
+import type { Amount, ArenaAbility, Effect } from 'kyr-lang';
 import type { EffectContext } from './effects';
 import type { Expressions } from './rules/expressions';
 import type { Fighter } from './model';
@@ -25,6 +25,21 @@ export class CompoundEffects {
     // A nested effect aimed at the user lands on the user (Orsino's randomEffect target correction).
     return AbilityUse.effectOn(chosen, chosen.target === 'self' && actor ? actor : target, options);
   }
+  // A fixed-level consumable uses the minimum casting score for its spell level (SRD Magic Item Basics).
+  // Bind the saves on a copy so a later exposure or recovery keeps the same DC as the first roll.
+  private static stored(spell: ArenaAbility): ArenaAbility {
+    if (!spell.spell) { return spell; }
+    const level = spell.spell.level;
+    const difficulty = { kind: 'literal' as const, value: 10 + level + Math.floor(level / 2) };
+    return { ...spell, effects: spell.effects.map(e => this.bindSave(e, difficulty)),
+      ...spell.resist && { resist: { ...spell.resist, difficulty } } };
+  }
+  private static bindSave(effect: Effect, difficulty: Amount): Effect {
+    if (effect.kind === 'random' || effect.kind === 'cycle') {
+      effect = { ...effect, effects: effect.effects.map(e => this.bindSave(e, difficulty)) };
+    }
+    return effect.save ? { ...effect, save: { ...effect.save, difficulty } } : effect;
+  }
   // The named ability, by the same creature, on the same target when it may be, else on the first it may.
   static cast(effect: Extract<Effect, { kind: 'cast' }>, target: Fighter, options: Options): Took {
     const actor = options.context.actor;
@@ -38,10 +53,13 @@ export class CompoundEffects {
     const chosen = !aimed ? loose : recipient?.id;
     if (!chosen) { return false; }
     // An incidental spell such as a randomly drawn Flare can find its victim already immune to another dose.
-    if (aimed && recipient && inner.effects.length === 1 && !Targeting.eligible(aimed, recipient)) { return false; }
     const castingLevel = effect.castingLevel ?? options.context.castingLevel;
-    const result = AbilityUse.perform(inner, chosen, options.expressions, {
-      ...options.context, ...castingLevel === undefined ? {} : { castingLevel }, free: true
+    if (aimed && recipient && inner.effects.length === 1
+      && !Targeting.eligible(aimed, recipient, actor, castingLevel)) { return false; }
+    const stored = effect.castingLevel !== undefined && options.context.source?.kind === 'item';
+    const result = AbilityUse.perform(stored ? this.stored(inner) : inner, chosen, options.expressions, {
+      ...options.context, ...stored && { storedSpell: true },
+      ...castingLevel === undefined ? {} : { castingLevel }, free: true
     });
     return result.outcome === 'failure' ? false : result.outcome === 'partial' ? 'partial' : 'full';
   }

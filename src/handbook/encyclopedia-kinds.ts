@@ -33,7 +33,7 @@ export class EncyclopediaKinds {
         .sort((a, b) => a.title.localeCompare(b.title)) }));
     const relics = kinds.relics.flatMap(id => {
       const i = items.definition(id);
-      return i ? [{ ...CompanyChapters.item(id, i), kind: 'a relic' }] : [];
+      return i ? [{ ...CompanyChapters.item(id, i, items), kind: 'a relic' }] : [];
     }).sort((a, b) => a.title.localeCompare(b.title));
     return [...sections, { id: 'wonders-relics', title: 'Relics', entries: relics }];
   }
@@ -54,7 +54,7 @@ export class EncyclopediaKinds {
   static treasure(items: CanonItemReader): Section[] {
     const all = [...this.powers].flatMap(id => {
       const i = items.definition(id);
-      return i ? [CompanyChapters.item(id, i)] : [];
+      return i ? [CompanyChapters.item(id, i, items)] : [];
     }).sort((a, b) => a.title.localeCompare(b.title));
     return [{ id: 'wonders-kept', title: 'Things of power, worn and wielded',
       entries: all.filter(e => e.kind !== 'consumable') },

@@ -358,7 +358,7 @@ Module bound_howe "The Bound Howe" {
   }
   Observe props_sign at trench as sign when state(props, loose) "A fresh tongue of spoil lies at the foot of the trench wall, and the timber above it has been slewed sideways. A spade stands upright in it.".
   Observe shaft_scene at shaft_head when true "The shaft is a round hole as wide as a cart, timbered at the lip and fitted with a winch and a boom. The winch drum is wound with a hundred feet of rope. A bell hangs on a cord from the boom to the camp.".
-  Observe shaft_voices at shaft_head as sound when true "From the shaft, very faint, a voice calls up out of the dark: 'Rope! Drop the rope! Hob, are you there?' It calls again, always the same, and always a little higher in the throat.".
+  Observe shaft_voices at shaft_head as sound when true "From the shaft, faint, a voice calls up out of the dark: 'Rope! Drop the rope! Hob, are you there?' It calls again, always the same, and always a little higher in the throat.".
   Topic sentry_down with sentry "Ask {sentry} to let the company down the shaft" when tolerates(foreman, actor) once {
     Says "'The foreman says to,' says {sentry}. He turns the winch-handle once, and the boom swings out. 'Mind the voice. Down there it calls for Hob. Hob was my brother. If you find a man who answers to Hob, that's not Hob.'".
     On discuss { Assert tolerates(sentry, actor). }
@@ -486,7 +486,7 @@ Module bound_howe "The Bound Howe" {
   Relation voice_answered(). Relation flute_roused().
   Rule flute_rouses when flute_roused() and at(party, flutes) and able(household) and not tolerates(household, party) and at(household, gallery) { Bring household to party. Assert assails(household, party). Retract flute_roused(). }
   Rule flute_calm when flute_roused() { Retract flute_roused(). }
-  Event voice_answers at flutes when voice_answered() and not king_asks() "Through the flutes, very faint, comes the sound of many people breathing slowly together, and then one voice, near your ear: 'Who keeps the bound now?'" teaches asked_bound then { Assert king_asks(). Assert tolerates(king, party). Assert tolerates(sworn, party). }
+  Event voice_answers at flutes when voice_answered() and not king_asks() "Through the flutes, faint, comes the sound of many people breathing slowly together, and then one voice, near your ear: 'Who keeps the bound now?'" teaches asked_bound then { Assert king_asks(). Assert tolerates(king, party). Assert tolerates(sworn, party). }
   Relation king_asks().
   Discovery asked_bound "The dead of the howe asked, through the flute, who keeps the bound now.".
   Observe stave_low at flutes as feature when kinflute(flute_low) "On the lintel of the steps, three signs are cut in a row, from the lowest up: a ring, a short bar, a long bar. The ring is the king's." teaches stave_known.
@@ -647,15 +647,15 @@ Module bound_howe "The Bound Howe" {
   Observe taproom_walkers at taproom when host_abroad() and not dark() "Someone has scratched a line of salt across the threshold of the taproom, and nobody will say who.".
 
   // ---- Aims.
-  Objective ridge_aim when knows(party, ridge_told) and day(clock) >= 3 and not been(party, lee) and not been(party, hearth) toward outside "A salvage crew is digging into a king's howe on the ridge above {outside}; an old woman keeps the dead's rest from a hearth to the north.".
+  Objective ridge_aim when knows(party, ridge_told) and day(clock) >= 3 until been(party, lee) or been(party, hearth) toward outside "A salvage crew is digging into a king's howe on the ridge above {outside}; an old woman keeps the dead's rest from a hearth to the north.".
   // Between the ridge and the king's door, where the page had led about the camp and the stones by nothing for twenty
   // presses (OR-11795): the diggers' days are short, and the door is the other way in.
   Objective door_aim when (been(party, lee) or been(party, hearth)) and crew_digging() and not state(face_wall, broken) until been(party, forecourt) toward forecourt "The diggers will be through the howe's flank within days. The king's own door is past the standing stones.".
   Objective warden_aim when knows(party, warden_told) and not trusted(warden, party) toward hearth "The old woman at the fire on the ridge knows what the dead will bear, and she wants salt.".
-  Objective levy_aim when knows(party, levy_told) and not levy_met(party) and not bound_broken(party) toward clerk "The shire-reeve's clerk will pay by the weight for the torc of the king of the howe, or for any torc of the Barrow-Kin.".
+  Objective levy_aim when knows(party, levy_told) and not bound_broken(party) until levy_met(party) toward clerk "The shire-reeve's clerk will pay by the weight for the torc of the king of the howe, or for any torc of the Barrow-Kin.".
   Objective howe_aim when been(party, forecourt) and not been(party, throne) toward forecourt "The king of the Barrow-Kin sits at the heart of the howe, his sword across his knees: past the great stone, along the gallery, up the steps.".
   Objective plan_aim when (knows(party, sketch_read) or knows(party, tally_read) or knows(party, plate_read)) and not knows(party, plan_whole) toward outside "Three hands drew the plan of the howe: the diggers' sketch, the warden's tally, the cairn's plate. Put them together.".
-  Objective close_aim when been(party, throne) and not howe_kept(party) and not bound_broken(party) toward forecourt "Whatever was taken, shut the door behind you.".
+  Objective close_aim when been(party, throne) and not bound_broken(party) until howe_kept(party) toward forecourt "Whatever was taken, shut the door behind you.".
   Objective report_aim when (holding(party, king_torc) or holding(party, kin_torc)) and not levy_met(party) toward clerk "Take the torc to the shire-reeve's clerk, who will pay by the weight.".
 
   // ---- Milestones.

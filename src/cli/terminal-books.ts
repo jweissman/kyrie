@@ -1,5 +1,6 @@
 import { ScreenModel } from '../ui/screen-model';
 import { LandCrossing } from '../presentation/land-crossing';
+import { Notebook } from '../frame/notebook';
 import { Itineraries } from '../presentation/itinerary';
 import type { PlaySession } from '../session/play-session';
 import { Typography } from '../presentation/typography';
@@ -7,6 +8,7 @@ import { MapWays } from '../presentation/map-ways';
 import { CharacterSheets, type CharacterSheet } from '../presentation/character-sheet';
 import type { DoesRow } from '../presentation/does-rows';
 import type { Glance } from '../presentation/glance-types';
+import { TerminalMenus } from './terminal-menus';
 import type { Listed } from './terminal';
 
 // The terminal's books, said as text where the page opens a page: the map's places and journeys, and who the company
@@ -37,7 +39,7 @@ export class TerminalBooks {
       // Who they are first, as the page draws it (people and calling), then the level and what they were before: an
       // elf thief had been "level 1, Drifter", a mage "Trader" (round 12, B; M21's cold mage).
       console.log(`\n${m.name} — ${m.line}, level ${m.level}${m.background ? ` · ${m.background}` : ''}`);
-      console.log(`HP ${m.hp}/${m.maxHp} · mana ${m.mana}/${m.maxMana} · XP ${m.experience}`);
+      console.log(`${[`HP ${m.maxHp}`, TerminalMenus.health(m)].filter(Boolean).join(' ')} · mana ${m.mana}/${m.maxMana} · XP ${m.experience}`);
       // The qualities and saves as the sheet says them: the modifier, its word under it (here beside it), and the
       // saves the SRD's way (OR-8189: one projection, the page's form).
       console.log(m.sheet ? m.sheet.qualities.map(q => `${q.short} ${CharacterSheets.signed(q.mod)} ${q.said}`).join(' · ')
@@ -91,8 +93,8 @@ export class TerminalBooks {
   }
   // The aims held, as the Notes list them, and the one followed; `follow <n>` chooses one, as Follow this does.
   static async aims(session: PlaySession, answer: string) {
-    const aims = ScreenModel.build(session.campaign).aims ?? [];
-    const n = Number(answer.slice(6).trim()) - 1;
+    const { aims: all = [], askedAfter = [] } = ScreenModel.build(session.campaign), held = all.filter(a => !a.unasked);
+    const aims = [...held, ...askedAfter.filter(a => a.follow)], n = Number(answer.slice(6).trim()) - 1;
     if (answer.startsWith('follow')) {
       if (!aims[n]) { console.log('Follow which? (see aims)'); return; }
       await session.command({ key: `follow:${aims[n].id}`, quiet: true });
@@ -100,11 +102,14 @@ export class TerminalBooks {
     }
     if (answer === 'unfollow') { await session.command({ key: 'follow:', quiet: true }); return; }
     // Under the story each is part of, then the rest (see Stories), numbered as they are followed by.
-    aims.forEach((a, i) => {
-      const under = a.story?.title ?? 'Besides', was = aims[i - 1]?.story?.title ?? (i ? 'Besides' : undefined);
+    held.forEach((a, i) => {
+      const under = a.story?.title ?? 'Besides', was = held[i - 1]?.story?.title ?? (i ? 'Besides' : undefined);
       if (under !== was) { console.log(Typography.plain(under)); }
       console.log(`  ${i + 1}. ${a.followed ? '(followed) ' : ''}${Typography.plain(a.text)}`);
     });
-    if (!aims.length) { console.log('No aim is held.'); }
+    if (!held.length) { console.log('No aim is held.'); }
+    // What was asked after, numbered on from them, each an aim once it is followed (DR-541).
+    if (askedAfter.length) { console.log(Notebook.titles.asked); }
+    for (const a of askedAfter) { console.log(`  ${a.follow ? `${aims.indexOf(a) + 1}. ` : ''}${Typography.plain(a.told)}`); }
   }
 }

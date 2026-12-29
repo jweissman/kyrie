@@ -116,5 +116,5 @@ EVENT wen_lost when stormOn(party) and wenOut(party) and not wenSafe(party) and 
 (wenLost) (no longer wenOut) (Retract at(wen, off_skerrow).) (wen to nowhere)
 ---
 SITUATION grief-green at green
-[id grief_green] [if wenLost] *The island is very quiet. Jory Kestle sits on the sea-wall with his hands between his knees. The net is still spread over his table, half mended, as the boy left it.*
+[id grief_green] [if wenLost] *The island is quiet. Jory Kestle sits on the sea-wall with his hands between his knees. The net is still spread over his table, half mended, as the boy left it.*
 [id saved_green] [if wenSafe] [if stormOn] *In the grey of the morning Jory Kestle is asleep on the jetty bench with a boy's head in his lap and an old man's coat over them both. The rain has stopped. The bench is too short for either of them, and neither moves.*

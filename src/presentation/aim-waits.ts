@@ -13,7 +13,7 @@ import { Promotion, type Candidate } from './promotion';
 import { AimBesides } from './aim-besides';
 import { CompanyLodging } from './company-lodging';
 import type { Promoted } from './glance-types';
-import type { Continuance } from './aim-answer';
+import { AimAnswer, type Said } from './aim-answer';
 import type { Screen } from './screen-types';
 
 // Why the aim followed waits, where every act that would further it is refused here and now by its own requirement on
@@ -104,10 +104,17 @@ export class AimWaits {
   private static offered(campaign: CampaignView, step: ProcessStep, at: string): boolean {
     return Acts.at(campaign, at, new Set([step.act])).length > 0;
   }
-  // Whoever an act done here for the aim wants here, and who is not: seen to be gone, never where they are.
+  // Whoever an act done here for the aim wants here, or whom it is toward and who keeps this house
+  // (CompanyRecall.home), and who is not: seen to be gone, never where they are.
   static away(campaign: CampaignView, def: Objective, here: string): string | undefined {
-    return this.places(campaign, def).filter(x => x.at === here).flatMap(x => x.wants)
-      .find(id => EntityIndex.of(campaign.module.entities).byId.has(id) && CompanyRecall.where(campaign, id) !== here);
+    const wanted = this.places(campaign, def).filter(x => x.at === here).flatMap(x => x.wants)
+      .filter(id => EntityIndex.of(campaign.module.entities).byId.has(id));
+    return wanted.find(id => CompanyRecall.where(campaign, id) !== here || this.out(campaign, id, here))
+      ?? (def.toward ?? []).find(id => this.out(campaign, id, here));
+  }
+  // Whether somebody keeps the house the company is in, and it has seen that they are not in it.
+  private static out(campaign: CampaignView, id: string, here: string): boolean {
+    return !!CompanyRecall.of(campaign).lastAt(id) && CompanyRecall.where(campaign, id) === here;
   }
   // Whether every act that would bring what it waits on about is somebody's whom the company does not know.
   static unmet(campaign: CampaignView, def: Objective): boolean {
@@ -117,33 +124,25 @@ export class AimWaits {
   }
   // The aim waiting: the bed, or the wait for the light, gold, said with why; else what stands said, and nothing
   // toward the aim's place led, since nothing is to be had there now (Holgar's salt-house, four times).
-  static led(campaign: CampaignView, at: { acts: Promoted[]; cands: Candidate[] }):
-    { acts: Promoted[]; continuance: Continuance } | undefined {
+  static led(campaign: CampaignView, at: { acts: Promoted[]; cands: Candidate[] }): Said | undefined {
     const wait = this.of(campaign);
     if (!wait) { return this.opening(campaign, at); }
-    const off = AimBesides.of(at.acts);
     const open = wait.sleep ? at.cands.filter(c => !c.barred && !c.held) : [];
     const night = open.find(c => c.whys.includes('night'));
     const bed = night ? CompanyLodging.letting(night)
       : wait.said === this.light ? open.find(c => c.does === 'wait_for_light') : undefined;
-    if (!bed) { return { acts: off, continuance: { kind: 'frontier', said: wait.said, need: true } }; }
-    const rest = off.filter(a => a.choice !== bed.choice);
-    return { acts: Promotion.continued([Promotion.gild(bed), ...rest].slice(0, Promotion.all)),
-      continuance: { kind: 'gilded', witness: bed.choice, said: wait.said, need: true } };
+    return bed ? AimAnswer.before(at.acts, bed, wait.said) : AimAnswer.stands(AimBesides.of(at.acts), wait.said);
   }
   // Here, where what the aim waits on opens at its hour: sitting it out is the step (AimPlaced.waited, OR-10561), and
   // no way on is, back to the inn it had come from.
-  private static opening(campaign: CampaignView, at: { acts: Promoted[]; cands: Candidate[] }):
-    { acts: Promoted[]; continuance: Continuance } | undefined {
+  private static opening(campaign: CampaignView, at: { acts: Promoted[]; cands: Candidate[] }): Said | undefined {
     const def = Undertakings.followed(campaign), wait = def && AimPlaced.waited(campaign, def);
     if (!wait?.next.includes(Knowing.here(campaign) ?? '')) { return undefined; }
     const step = at.cands.find(c => !c.barred && !c.held && wait.acts.has(c.does ?? ''));
     if (!step) { return undefined; }
-    const rest = AimBesides.of(at.acts).filter(a => a.choice !== step.choice);
     // The way on shut by the hour, that said beside the wait, and by what (OR-10860).
     const said = KnownWays.shut(campaign, Knowing.here(campaign)!, Processes.of(campaign, def!).about);
-    return { acts: Promotion.continued([Promotion.gild(step), ...rest].slice(0, Promotion.all)),
-      continuance: { kind: 'gilded', witness: step.choice, ...said ? { said, need: true as const } : {} } };
+    return said ? AimAnswer.before(at.acts, step, said) : AimAnswer.first(Promotion.gild(step), AimBesides.of(at.acts));
   }
   // Weary, a bed to be had (OR-7537; the review of 9 December: a blocking bodily need outranks an aim whose acts are
   // still possible but unwise now): where the aim's step is a way on (a way gone by, a journey set out on: the debt's
@@ -156,7 +155,7 @@ export class AimWaits {
   // came, and weary by two in the afternoon, a led life was put to bed at the carver's, and woke with the valley shut
   // on it for six days (OR-12489).
   static rested(campaign: CampaignView, screen: Pick<Screen, 'expedition'>, at: { acts: Promoted[]; cands: Candidate[] }):
-    { acts: Promoted[]; continuance: Continuance } | undefined {
+    Said | undefined {
     return screen.expedition.weary && !this.of(campaign)?.sleep && !this.tonight(campaign) ? this.before(at, 'night', this.rest) : undefined;
   }
   // Whether what the aim waits for comes sooner than a night's sleep, begun now, would be over.
@@ -172,7 +171,7 @@ export class AimWaits {
   // may be what pays.
   static readonly eat = 'You are hungry: eat before you go on.';
   static fed(campaign: CampaignView, screen: Pick<Screen, 'expedition' | 'path' | 'exits' | 'place'>,
-    at: { acts: Promoted[]; cands: Candidate[] }): { acts: Promoted[]; continuance: Continuance } | undefined {
+    at: { acts: Promoted[]; cands: Candidate[] }): Said | undefined {
     if (!screen.expedition.hungry || !screen.path.some(p => p.kind === 'settlement')) { return undefined; }
     const sold = Knowing.provisions(campaign);
     return this.before({ ...at, cands: at.cands.filter(c => !c.whys.includes('hungry') || sold.has(this.goes(screen, c))) },
@@ -184,16 +183,14 @@ export class AimWaits {
     return way || (/^travel:(.+)$/.exec(c.choice)?.[1] ?? screen.place.id);
   }
   private static before(at: { acts: Promoted[]; cands: Candidate[] }, why: 'night' | 'hungry', said: string):
-    { acts: Promoted[]; continuance: Continuance } | undefined {
+    Said | undefined {
     const [met] = at.cands.filter(c => !c.barred && !c.held && c.whys.includes(why))
       .map(c => CompanyLodging.letting(c, why));
     const gold = at.acts.find(a => a.continues), step = gold && at.cands.find(c => c.choice === gold.choice);
     if (!met || (step && !['way', 'travel', 'step'].includes(step.kind)) || gold?.choice === met.choice) {
       return undefined;
     }
-    const rest = AimBesides.of(at.acts).filter(a => a.choice !== met.choice);
-    return { acts: Promotion.continued([Promotion.gild(met), ...rest].slice(0, Promotion.all)),
-      continuance: { kind: 'gilded', witness: met.choice, said, need: true } };
+    return AimAnswer.before(at.acts, met, said);
   }
   // Whether the aim waits for a day at all, or only waits, by its author's word: with no place its words or its rules
   // name, no room is explored for it.

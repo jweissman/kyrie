@@ -1,4 +1,5 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { Pressable } from '../pressable';
+import { useLayoutEffect, useRef, useState } from 'react';
 import type { CombatScreen } from '../../../src/presentation/screen-types';
 import type { ReaderApp } from '../reader-app';
 import { Typography } from '../../../src/presentation/typography';
@@ -6,7 +7,8 @@ import { Words } from '../../../src/presentation/words';
 import { FightLog } from '../fight-log';
 import { Scrolled } from './scrolled';
 import { PageFrame } from '../page-frame';
-import { FightMoves, type Aiming } from './fight-moves';
+import { FightMoves } from './fight-moves';
+import { HandWalk, type HandPath } from '../../../src/frame/hand-walk';
 import { FightPlay } from './fight-play';
 import { FightAtThreshold } from './fight-at-threshold';
 import { FightCard } from './fight-card';
@@ -26,34 +28,22 @@ import { Glyphs } from '../creation/glyphs';
 // stays: the last blows, how it ended and what it was worth, and how each side stands, until the player goes on.
 export class FightStage {
   // The fight at its threshold (OR-10899), until it is engaged or one of the company acts; then its page, come across
-  // from the right where it was engaged.
+  // from the right where it was engaged. One that plays itself has no threshold, and tells how it opened in its log.
   static View({ app }: { app: ReaderApp }) {
-    const [engaged, engage] = useState(false), opens = FightMoves.hand(app).opens;
-    return opens && !engaged ? <FightAtThreshold.View app={app} opens={opens} engage={() => { engage(true); }} />
-      : <FightStage.Fought app={app} across={engaged || !!app.state.frame?.combat?.time} />;
+    const [engaged, engage] = useState(false), opens = FightMoves.hand(app).opens, fight = app.state.frame?.combat;
+    return opens && !engaged ? <FightAtThreshold.View app={app} engage={() => { engage(true); }} />
+      : <FightStage.Fought app={app} across={engaged || !!fight?.time && !fight.watched} />;
   }
   // The acts and the sides each say when more of them lies below (see Scrolled).
   static Fought({ app, across }: { app: ReaderApp; across: boolean }) {
     const [log, show] = useState(false), moves = useRef(null), sides = useRef(null),
       told = useRef(null), field = useRef(null);
-    const [aiming, aim] = useState<Aiming | undefined>(), [panel, open] = useState<string | undefined>();
     const s = app.state, frame = s.frame!, asked = frame.combat!, mark = s.fight;
     // The round as it is played, blow by blow; then as it stands (FightPlay).
     const play = FightPlay.use(asked, mark), combat = play?.seen ?? asked, beat = play?.beat;
-    // Aiming and an open kind are let go whenever the fight moves on, and with Escape.
-    useEffect(() => { aim(undefined); open(undefined); }, [asked.round, asked.actorName, asked.exchanges.length]);
-    // A level at a time, as Not now and Back are (OR-1561): out of aiming to the kind it was aimed from, then the hand.
-    // Taken before the page's own keys (capture) and kept from them while there is something to put away: Escape had
-    // put the aiming away and opened the game's own page of then over the fight as well (OR-4480's app.back, 2 December).
-    useEffect(() => {
-      const key = (e: KeyboardEvent) => {
-        if (e.key !== 'Escape' || !(aiming || panel)) { return; }
-        e.stopImmediatePropagation();
-        if (aiming) { aim(undefined); } else { open(undefined); }
-      };
-      window.addEventListener('keydown', key, true);
-      return () => window.removeEventListener('keydown', key, true);
-    }, [aiming, panel]);
+    // Where the hand is walked, let go whenever the fight moves on; whom it is aimed at, lit on their cards.
+    const [path, go] = FightStage.useWalk(`${asked.round}:${asked.actorName}:${asked.exchanges.length}`);
+    const aiming = FightMoves.aiming(app, path);
     const first = mark?.first ?? true;
     // Ended, the fight says how, once, above (the owner, 11 November late: "The fight is won" over "The fight is
     // over").
@@ -131,12 +121,17 @@ export class FightStage {
           {s.pending && <span className="working"> · {Typography.curl(Words.lastSaid(s.pending.said))}…</span>}</p>
           {/* The fight's turn (see FightTurn: OR-1971), over the rows that answer it, the way out beside the blow, while
               it holds: in the beat it had been under the round's blows, out of view on a desk and on a phone. */}
-          {combat.ours && !combat.outcome && combat.grind && <p className="grind" data-region="grind">
-            {Typography.curl(combat.grind)}</p>}</div></>}
+          {FightTold.parts({ ...frame, combat }).filter(p => p.kind === 'grind' || p.kind === 'halted').map(p =>
+            <p key={p.kind} className="grind" data-region={p.kind}>{Typography.curl(FightTold.line(p))}</p>)}</div></>}
         menu={<div className="moves" ref={moves}>
-          <FightMoves.View app={app} aiming={aiming} aim={aim} panel={panel} open={open} />
+          <FightMoves.View app={app} path={path} go={go} />
         </div>} />
     );
+  }
+  // The hand's first rows until a page of it is turned to; and again once the turn it was turned to in has passed.
+  private static useWalk(turn: string): [HandPath, (path: HandPath) => void] {
+    const [at, set] = useState<{ turn: string; path: HandPath }>({ turn, path: HandWalk.first });
+    return [at.turn === turn ? at.path : HandWalk.first, path => set({ turn, path })];
   }
   // Who acts this round, in turn, the next first (the engine's order: initiative is drawn again each round, so it is
   // said as this round's, never the fight's). Its line is kept when there is none to say (one left, the fight over),
@@ -183,21 +178,21 @@ export class FightStage {
     // Several of one kind once, in the plural ("The rats are down."), as the telling has them (AlikeLines).
     const fell = Counted.together(down).map(({ item: { name }, count }) => count > 1 ? Counted.plural(name) : name);
     const draw = Act.draw(app);
-    return (
-      <div className="fight-told" id="page" data-region="fight-told">
-        <div className="fight-told-col">
-          {fell.length > 0 && <p className="told-end">{Typography.curl(Words.upper(
-            `${Words.listed(fell)} ${down.length > 1 ? 'are' : 'is'} down.`))}</p>}
-          {(combat.after ?? []).map(l => <p key={l} className="after">{Typography.curl(l)}</p>)}
-          <FightStage.Aftermath app={app} />
-          {log && <FightLog.Memo exchanges={combat.exchanges} began={app.state.frame!.opening} />}
-          <p className="fight-told-foot">
-            {onward && <ChoiceRow.Act choice={onward} draw={draw} label={Typography.curl(onward.label)} />}
-            <FightStage.LogMark log={log} show={show} words={log ? 'Put it away' : 'The fight, blow by blow'} />
-          </p>
-        </div>
-      </div>
-    );
+    // The one frame's page (OR-2540, DR-531): the telling its narrative, the way on and the blows' quiet word its
+    // menu, in the column the sheet places.
+    return <PageFrame.View kind="fight-told" className="fight-told" attrs={{ 'data-region': 'fight-told' }}
+      column="fight-told-col"
+      narrative={<>
+        {fell.length > 0 && <p className="told-end">{Typography.curl(Words.upper(
+          `${Words.listed(fell)} ${down.length > 1 ? 'are' : 'is'} down.`))}</p>}
+        {(combat.after ?? []).map(l => <p key={l} className="after">{Typography.curl(l)}</p>)}
+        <FightStage.Aftermath app={app} />
+        {log && <FightLog.Memo exchanges={combat.exchanges} began={app.state.frame!.opening} />}
+      </>}
+      menu={<p className="fight-told-foot">
+        {onward && <ChoiceRow.Act choice={onward} draw={draw} label={Typography.curl(onward.label)} />}
+        <FightStage.LogMark log={log} show={show} words={log ? 'Put it away' : 'The fight, blow by blow'} />
+      </p>} />;
   }
   // What the fight cost the company, each by how they stood as it began, and what is still to do (the product-design
   // review's PD-13: an end that told what was won, never what it cost or what remained).
@@ -244,9 +239,8 @@ export class FightStage {
       case 'began': return <p className="began" data-fresh={FightTold.beginning(combat) || undefined}>{said}</p>;
       case 'moment': case 'known': case 'coming': return <p className={kind}>{said}</p>;
       case 'round': case 'blow': case 'latest': return <p className={`told ${kind}`} data-fresh={fresh || undefined}>{said}</p>;
-      case 'halted': return <p className="moment halted" data-region="halted">{said}</p>;
       case 'after': return <p className="after" data-fresh={!!combat.outcome || undefined}>{said}</p>;
-      case 'against': case 'weight': case 'law': case 'order': case 'grind': case 'cost': case 'still':
+      case 'against': case 'weight': case 'law': case 'order': case 'grind': case 'halted': case 'cost': case 'still':
         return null;
     }
   }
@@ -269,8 +263,8 @@ export class FightStage {
     // a phone, and its onset had been told only there (OR-8772: The Long Man's thing in the floor at 390 by 844).
     const began = FightTold.beginning(combat) ? app.state.frame!.opening.filter(Boolean) : [];
     // Within the turn's fixed region, from the company's own act, what answers it going on under a fade at its foot
-    // (OR-10872); before it has acted, and once the fight is over, at its newest, what came before under a fade at its
-    // head (fight.css).
+    // (OR-10872); before it has acted, at its newest, what came before under a fade at its head (fight.css); and once the
+    // fight is over, at its newest too, but never past the blow that ended it (data-read-from: OR-12465).
     const at = FightStage.useRead(`${combat.exchanges.length}:${combat.outcome ?? ''}`,
       !playing && !combat.outcome && !FightTold.beginning(combat));
     if (!latest.length && !combat.outcome && !reckoning && !began.length) { return null; }
@@ -278,7 +272,8 @@ export class FightStage {
       {/* Its first sentence, as the head had said it: the rest is the log's, at its head (the whole fight). */}
       {reckoning && <p className={`reckoning ${reckoning.danger}`}>{Typography.curl(reckoning.text.split(/(?<=\.) /)[0]!)}</p>}
       {began.map((l, i) => <p key={`b${i}`} className="began">{Typography.curl(l)}</p>)}
-      {latest.map((l, i) => <p key={`f${i}`} className={`told ${l.kind}`}>{Typography.curl(l.text)}</p>)}
+      {latest.map((l, i) => <p key={`f${i}`} className={`told ${l.kind}`}
+        data-read-from={!!combat.outcome && i === latest.length - 1 || undefined}>{Typography.curl(l.text)}</p>)}
       {combat.outcome && (combat.after ?? []).map(l => <p key={l} className="after">{Typography.curl(l)}</p>)}
       {combat.outcome && <FightStage.Aftermath app={app} />}
     </div>;
@@ -318,7 +313,7 @@ export class FightStage {
   // The fight's own book, its log, opened and put away from its head or its end: an instrument like the book's (OR-94's
   // allowed set), which reads what happened and does nothing in the world.
   static LogMark({ log, show, words }: { log: boolean; show: (on: boolean) => void; words: string }) {
-    return <button type="button" className="quiet-word fight-log-toggle" data-action="fight-log" aria-pressed={log}
-      onClick={() => show(!log)}>{words}</button>;
+    return <Pressable.View form="word" className="fight-log-toggle" data-action="fight-log" aria-pressed={log}
+      onClick={() => show(!log)}>{words}</Pressable.View>;
   }
 }

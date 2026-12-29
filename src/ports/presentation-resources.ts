@@ -5,13 +5,22 @@ import type { LandChart, Module, World } from 'kyr-lang';
 import { Installed } from './installed';
 
 // figure: their figure alone at the company's one distance, where they are one of the owner's sitters (DR-487,
-// scripts/sitters-figures.py): any six of them stand side by side as one picture.
-export interface Face { id: string; src: string; medium: string; figure?: string; at?: [number, number] }
+// scripts/sitters-figures.py): any six of them stand side by side as one picture. mirrored: turned about, as a glass
+// shows them (a double of someone's, in a fight).
+export interface Face { id: string; src: string; medium: string; figure?: string; at?: [number, number];
+  mirrored?: true }
 // focus: where the face sits down, across: where it sits across, each a percentage of the painting's height or width.
 // card: where the thing is a card of the arcana, its face as every page draws a card (CardPictures, OR-8188).
 // cut: a sitter's figure alone, its field let through, for the place to be seen behind them.
-export interface Portrait { src: string; large: string; cut?: string; focus: number; across?: number; credit?: string;
-  card?: CardPicture }
+// paint: where the paint is in that cut-out, by which a page sets the figure and never by its picture's frame (DR-548).
+export interface Portrait { src: string; large: string; cut?: string; paint?: Paint; focus: number; across?: number;
+  credit?: string; card?: CardPicture }
+// The figure's edges and the crown of the head, each a fraction of the picture's width or height, and how wide the
+// picture is for its height.
+// cut: the sides of the picture the paint is cut straight by. side: the side the figure stands to, so that a cut lies
+// where the page itself ends: the left for one cut most on the left, else the right.
+export interface Paint { left: number; crown: number; right: number; foot: number; wide: number;
+  cut?: 'left' | 'right' | 'both'; side: 'left' | 'right' }
 // kinds: what each emblem of the set is drawn for, where it stands for several things by their kind.
 export interface EmblemSet { about?: string; kinds?: Record<string, string[]>; paths: Record<string, string>;
   text?: Record<string, string> }
@@ -29,17 +38,23 @@ export interface LikenessResources {
 }
 export interface CompanyPortraitResources {
   said(world: World, ref: string): string | undefined;
-  member(member: { id: string; name: string; raceId: string; classId?: string; backgroundId?: string },
+  // standing: what a life being made is born to; one in play has the likeness its making gave it.
+  member(member: { id: string; name: string; raceId: string; classId?: string; backgroundId?: string;
+    standing?: string },
     said: { pronoun?: string; likeness?: string }, taken?: Set<string>): Face | undefined;
   // The likenesses a member could have instead of the one they are given, theirs first; none where there is no choice.
-  faces(member: { id: string; name: string; raceId: string; classId?: string; backgroundId?: string },
+  faces(member: Parameters<CompanyPortraitResources['member']>[0],
     said: { pronoun?: string }): string[];
   // The face of one who is of no company and nobody the world holds (one who came at a foe's call).
   stranger(member: { id: string; raceId: string; classId?: string }, taken: ReadonlySet<string>): Face | undefined;
+  // A company to stand together with nobody named, from left to right, the same for the same key (Circuit); none where
+  // nobody has sat for one.
+  circuit(key: string): Face[];
 }
 export interface CreaturePortraitResources {
-  face(catalog: ItemCatalog, raceId: string): Face | undefined;
-  of(catalog: ItemCatalog, raceId: string): Portrait | undefined;
+  // varied: the variations of the one shown, besides their kind's own.
+  face(catalog: ItemCatalog, raceId: string, varied?: readonly string[]): Face | undefined;
+  of(catalog: ItemCatalog, raceId: string, varied?: readonly string[]): Portrait | undefined;
 }
 // What the paintings read of a world to know who its people are: named here, so that the port, which the rules and the
 // fights stand over, reaches no campaign (OR-8703). A CampaignView has it all.
@@ -121,6 +136,7 @@ export class PresentationResources {
   private static noMember(): Face | undefined { return undefined; }
   private static noFaces(): string[] { return []; }
   private static noFace(): Face | undefined { return undefined; }
+  private static noCompany(): Face[] { return []; }
   private static noCreature(): Portrait | undefined { return undefined; }
   private static unpainted(): boolean { return false; }
   // No one is painted.
@@ -161,7 +177,8 @@ export class PresentationResources {
       emblems: { sets: {} },
       paintingFit: { rules: [], paintings: {} },
       likeness: { ids: this.ids, src: this.noSrc, portrait: this.noPortrait },
-      companyPortraits: { said: this.noSaid, member: this.noMember, stranger: this.noMember, faces: this.noFaces },
+      companyPortraits: { said: this.noSaid, member: this.noMember, stranger: this.noMember, faces: this.noFaces,
+        circuit: this.noCompany },
       creaturePortraits: { face: this.noFace, of: this.noCreature },
       sittings: { painted: this.unpainted, of: this.noSitting, band: this.noBand, ready: this.unready,
         written: this.noneHung, given: this.unhung },

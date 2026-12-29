@@ -2,6 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { Met, type Life } from '../scripts/census/met';
 import { MetNight } from '../scripts/census/met-night';
 import { PageLacks } from '../scripts/census/page-lacks';
+import { Shortfall } from '../scripts/census/shortfall';
 import { Tiny } from './support/tiny';
 
 // What led lives meet, read every night (OR-11102): the reading of lives already walked; the walk itself is the
@@ -22,7 +23,7 @@ class Lives {
 }
 describe('what led lives meet, read every night', () => {
   it('counts the kinds a middling life meets, the kinds any did, and what of its acts was walking', () => {
-    expect(MetNight.read(Lives.three)).toEqual({ foes: 2, 'foes all': 3, things: 2, 'things all': 3, sites: 1,
+    expect(MetNight.read(Lives.three)).toEqual({ foes: 2, 'foes all': 3, things: 2, 'things all': 3, 'towns and sites': 1,
       'spells known': 0, 'spells cast': 0, 'spells cast all': 2, walked: 50, 'crossed again': 20, 'ground lost': 7, unled: 9,
       aimless: 5, 'ran out': 0, fell: 1, 'ways unshown': 2, 'no work shown': 1 });
     expect(MetNight.asked(Lives.three)).toEqual([['lore', 3], ['stealth', 1]]);
@@ -43,6 +44,28 @@ describe('what led lives meet, read every night', () => {
     expect(MetNight.ledger(now)['met.foes']).toEqual({ direction: 'max', value: 2 });
     // Every move back is told and not held: what is held of them is the ground lost.
     expect(Object.keys(MetNight.ledger(now))).not.toContain('met.crossed again');
+  });
+  // A night went red with its reason on the error stream alone, and neither the run's summary nor the last of its log
+  // said which reading it was (29 December).
+  it('says under its table which reading fell short, or that none did', () => {
+    const now = MetNight.read(Lives.three), table = MetNight.table(Lives.three, now, now);
+    const short = MetNight.short(now, { ...now, 'things all': 9 });
+    expect(Shortfall.text(table, 'Led lives meet less than they did', short))
+      .toEndWith('**Led lives meet less than they did:**\n\n- things all: 3, kept 9\n');
+    expect(Shortfall.text(table, 'Led lives meet less than they did', [])).toEndWith('Every reading kept is held.\n');
+  });
+  // A town had been one with the deep under it, by the first word of a place's id, and every room of a story's own a
+  // site by itself.
+  it('counts the towns and the sites a life stood in by the map, and open country as neither', async () => {
+    const t = await Tiny.start(`
+      Place holm "Holm" is settlement. Place green "the green" is room within holm outdoors.
+      Place crypt "the crypt" is room within holm underground. Place deep "the deep" is site within holm.
+      Place stair "the stair" is room within deep underground. Place hall "the hall" is room within deep underground.
+      Place moor "the moor" is wilderness.
+      Passage lych "the lych gate" is path between green and moor.
+      Company party "You" of 1 at green. Goal false.`, { horizon: [] });
+    const sites = ['green', 'crypt', 'stair', 'hall', 'moor'].map(id => Met.site(t.campaign, `t__${id}`));
+    expect(sites).toEqual([['t__holm'], ['t__holm'], ['t__deep'], ['t__deep'], []]);
   });
   // Sixteen lives crossed their own ground more by a third in a day, and nothing said what had led them back.
   it('says what the page led them back over their own ground by, most first, and each life by itself', () => {

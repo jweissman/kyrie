@@ -1,0 +1,57 @@
+---
+id: lastnote
+title: The Last Note
+---
+// The dog, the whistle and the hill, from the bill on the milestone to the end of the table in the Dipper: what he is
+// waiting for, the ground that is moving over the field, and the three parts of the phrase, each of them had from
+// whoever has it. A step at a time, each learned of the one before and said to be after it; whoever leaves one out sees
+// the third day worse. (The bone and the whistle are the two ways to the same end, whichever the company has come by.)
+
+## Glossary
+there is time: not slid(party)
+he is waiting: not wickReleased(party) and not slid(party)
+the dog is known of: knows(party, fettle_waits)
+the rival is known: knows(party, osmund_second)
+the hour is told: knows(party, osmund_heard)
+the Out is learned: knows(party, out_known)
+the Lift is heard: knows(party, lift_heard)
+the Home is learned: knows(party, home_known)
+she is told: tamsenTrust(party)
+the hum is heard: knows(party, home_heard)
+the hill is seen to: reeveMoved(party)
+the signs are seen: evidence()
+Osmund speaks: osmundVouches(party)
+she has come: tamsenCame(party)
+the wind is up: eveningWind()
+the night is come: yardHour()
+you have the bone: holding(party, maud_whistle)
+he is let go: wickReleased(party)
+Osmund is in the Dipper: at(osmund, taproom)
+the Scar is down: slid(party)
+it is spoken of: spokenOf(party)
+the crowd has its field: been(party, highfold) or not reeveMoved(party)
+the purse is given up: done(hob_purse)
+---
+## Aims
+note_dog: Ask in the Dipper about the dog on the board. It says that Fettle is still to be confirmed.; when he is waiting; until the dog is known of; toward taproom
+note_crooks: Ask Osmund about the ribbons on the crooks.; after note_dog; when he is waiting and the dog is known of; until the rival is known; toward osmund
+note_hour: Ask Osmund where he was when she died.; after note_crooks; when he is waiting and the dog is known of and the rival is known; until the hour is told; toward osmund
+note_out: Ask Osmund to teach you the Out. It is the first of the three parts.; after note_hour; when he is waiting and the hour is told; until the Out is learned; toward osmund
+note_tell: Tell Tamsen what Fettle is waiting for. She is Maud Ellerby's granddaughter, and it is her part that is missing.; after note_out; when he is waiting and the Out is learned; until she is told; toward kitchen
+note_ewes: Go up to the Whistling Stone, and see him.; after note_tell; when he is waiting and she is told; until knows(party, ewes_gone); toward voice_stone
+note_beck: See why the ewes have left good grass.; after note_ewes; when there is time and knows(party, ewes_gone) and not the hill is seen to; until the signs are seen; toward scarfoot
+note_vouch: Tell Osmund what you found on the Scar.; after note_beck; when there is time and the signs are seen and not the hill is seen to; until Osmund speaks; toward osmund
+note_reeve: Tell the Reeve that Osmund Thirsk says so.; after note_vouch; when there is time and Osmund speaks; until the hill is seen to; toward allotment
+note_wind: Wait for the evening wind. The Stone sings the Lift when it rises, at five or so.; after note_reeve; when he is waiting and the Out is learned and the hill is seen to and not the wind is up; until the wind is up or the Lift is heard; toward party
+note_lift: Hear the Stone sing the Lift.; after note_wind; when he is waiting and the Out is learned and the hill is seen to and the wind is up; until the Lift is heard; toward voice_stone
+note_dark: Wait for the dark. Tamsen packs all day, and is out in the yard after nine.; after note_lift; when he is waiting and she is told and the hill is seen to and the Lift is heard and not the night is come and not she has come; until the night is come or the hum is heard; toward party
+note_hum: Listen at the Ellerby wall, from the green.; after note_dark; when he is waiting and she is told and the hill is seen to and the Lift is heard and the night is come; until the hum is heard; toward green
+note_home: Tell Tamsen that you heard her humming.; after note_hum; when he is waiting and she is told and the hum is heard; until the Home is learned; toward tamsen
+note_come: Ask Tamsen to come up to the Stone.; after note_home; when he is waiting and the Home is learned and not you have the bone; until she has come; toward tamsen
+note_bone: Whistle Fettle all three parts at the Stone.; after note_come; when he is waiting and the Home is learned and the Lift is heard and you have the bone; until he is let go; toward voice_stone
+note_whistle: Whistle Fettle the first two parts, and leave the Home to Tamsen.; after note_bone; when he is waiting and the Lift is heard and the Out is learned and she has come; until he is let go; toward voice_stone
+note_fold: Go up to the High Fold, where the Trial is.; after note_whistle; when there is time and he is let go and the hill is seen to; until been(party, highfold); toward highfold
+note_run: Be in the dale at three on the third day. He has the Lady's Run to do.; after note_fold; when there is time and he is let go and the crowd has its field; until the Scar is down; toward party
+note_down: Let them come down off the fell. Osmund will be in the Dipper when he has finished looking at it.; after note_run; when the Scar is down and not Osmund is in the Dipper; until Osmund is in the Dipper; toward party
+note_after: Ask Osmund what he made of it.; after note_down; when the Scar is down and Osmund is in the Dipper; until it is spoken of; toward taproom
+note_purse: Ask the Reeve what becomes of the drove-master's purse. It was for the winner's pups.; after note_after; when he is let go and it is spoken of; until the purse is given up; toward hobbet

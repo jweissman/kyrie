@@ -25,15 +25,17 @@ import { RowDepths } from './row-depths';
 import { SecondLook } from './second-look';
 import { SceneSurface } from './scene-surface';
 import { Scenery } from '../../../src/ui/scenery';
+import { PageAway } from './page-away';
 import { TalkScroll } from './talk-scroll';
 import { Scrolled } from './scrolled';
 import type { Depth } from '../../../src/frame/row-depth';
 import { PageFrame } from '../page-frame';
+import { Standing } from '../standing';
 import type { Promoted } from '../../../src/presentation/glance-types';
 
 // Speaking with someone. Their painting, large, with their name on it; beside it the conversation: what they were
 // doing when you came over, what they said to you and you to them, in order, and what you came to know, which scrolls
-// when it is long; and held under it, what you might say next, numbered, and taking your leave, never scrolled away
+// when it is long; and held under it, what you might say next, numbered, and the way on from it, never scrolled away
 // (an instrumented session spent four of its ten scrolls reaching "Take your leave": the play-structure
 // investigation's PT-42). Nothing else on the stage: the place is where you left it.
 export class TalkStage {
@@ -59,22 +61,26 @@ export class TalkStage {
     // Asking them to go on, where their turn left more to say (SpeechOwed), is the first row, before any answer.
     const o = q.owed ? 1 : 0, opened = new Set(q.opened), a = o + q.answers.length, trade = row(TalkQuestion.trade);
     const more = row(q.trading ? TradeQuestion.more : TalkQuestion.more);
-    const back = row(TalkQuestion.back);
-    const backMark = back && Fold.mark(drawn(back), gilded), leaveMark = Fold.mark(drawn(talk.leave), gilded);
+    const back = row(TradeQuestion.back.id);
+    const backMark = back && Fold.mark(drawn(back), gilded);
+    const leave = row(talk.leave.id), leaveMark = Fold.mark(drawn(talk.leave), gilded);
     // The page turned (a talk's Something else…, a trade's other side), marked by the fold of what it turns to.
     const turned = more && <li className="more-talk"><ChoiceRow.Button data={{ action: 'more-talk' }}
       onClick={() => app.choose(more)} {...ChoiceRow.mark(Fold.mark(drawn(more), gilded))}
       label={more.label} aside={more.note} /></li>;
-    // Four acts in view (the owner's ruling 2): taking your leave always, and in the three rows before it any answer
-    // owed, then what can be said and Trade, a page at a time; each row's key is its place, 1 to 4.
-    // No × beside the menu: taking your leave is its last row, and Escape (the owner, 16 November night: every
-    // control of a page in its one menu or its rail).
+    // The way on from the talk, at the place, where the page has a row to spare (TalkOnward): a row as the others are.
+    const on = q.trading ? undefined : q.onward, onMark = on && Fold.mark(drawn(on), gilded), before = a + q.shown.length;
+    // Four acts in view (the owner's ruling 2): any answer owed, then what can be said and Trade, a page at a time, and
+    // the way on; each row's key is its place, 1 to 4. The turn to the place's own rows is the × in the corner, on
+    // every page (PageAway; the owner, 17 December, DR-332), and Escape: a row only where there is nothing else to say
+    // or do.
     return (
       <PageFrame.View kind="talk" className="talk" body="dialogue" apart
         background={<TalkStage.Sitter app={app} />}
         header={<TalkStage.Speaker app={app} name={name} role={role} />}
         narrative={<TalkStage.Lines lines={q.lines} pending={s.pending?.said} ready={Moments.ready(frame.screen)} app={app} />}
         menu={<div className="answer">
+            <PageAway.View app={app} />
             <div className="choosing">
               {q.trading ? <TalkStage.Trading app={app} q={q} draw={draw} /> : <>
                 {who.recruit && <TalkStage.Recruit recruit={who.recruit} coin={frame.screen.purse.coin} />}
@@ -94,21 +100,23 @@ export class TalkStage {
                     row={trade} leaves={drawn(trade)} gilded={gilded} />} />
               </>}
             </div>
-            {/* The way out, always in view at the foot (round 5: under the fade at a long counter, half there): Back
-                from trading, which is the way out while trading; else taking your leave, the last of the four. */}
+            {/* Always in view at the foot (round 5: under the fade at a long counter, half there): the way on, the page
+                turned, and going back from the trade, or taking your leave, where that is a row. */}
             <ol className="leave replies">
               {/* Each marked by the engine's question as the Spectrum's are (TalkQuestion.marks: Back by what is to be said
                   beside the trade, the leave by the aim's step beyond the talk, OR-7363), never neutral by the page. */}
-              {/* While trading, the turn to the trade's other side before Back, which is the last (doc/design/menu-items.md
-                  rule 3: Back is the fourth); in a talk the leave, then the page turned below the acts, which run 1 to 4
+              {/* While trading, the turn to the trade's other side before going back, where that is a row (it is the × in
+                  the corner else: PageAway, OR-13456); in a talk the leave, then the page turned below the acts, which run 1 to 4
                   without a gap (M22's review: 1, 2, 3, the pager, 4). Each marked by the fold of what it turns to
                   (AT-07 §5 step 3): the other side of the trade, and the topics not in view. */}
+              {on && <li className={`way-on${onMark?.tone ? ' marked' : ''}`}><ChoiceRow.Act choice={on} draw={draw}
+                number={before + 1} {...ChoiceRow.mark(onMark)} label={on.label} /></li>}
               {q.trading && turned}
               {q.trading && back ? <li className={backMark?.tone ? 'marked' : undefined}><ChoiceRow.Button
-                data={{ action: 'trade-back' }} onClick={() => app.choose(back)} {...ChoiceRow.mark(backMark)} label="Back" />
+                data={{ action: back.id }} onClick={() => app.choose(back)} {...ChoiceRow.mark(backMark)} label={back.label} />
               </li>
-                : <li className={leaveMark?.tone ? 'marked' : undefined}><ChoiceRow.Act choice={talk.leave} draw={draw}
-                  number={a + q.shown.length + 1} {...ChoiceRow.mark(leaveMark)} label={talk.leave.label} /></li>}
+                : leave && <li className={leaveMark?.tone ? 'marked' : undefined}><ChoiceRow.Act choice={leave} draw={draw}
+                  number={before + (on ? 2 : 1)} {...ChoiceRow.mark(leaveMark)} label={leave.label} /></li>}
               {!q.trading && turned}
               {/* What a considered row says, in its reserved line at the foot (OR-2557). */}
               <SecondLook.Line app={app} />
@@ -143,33 +151,31 @@ export class TalkStage {
   static aspects(leaves: readonly Leaf[] | undefined): string {
     return [...new Set((leaves ?? []).flatMap(l => l.witnesses.flatMap(w => w.aspects)))].join(' ');
   }
-  // The painting: someone who could be them, as large as the page allows, cropped to the face, with who painted it
-  // as far as the painting itself says. Where no painting fits them, the page is theirs in type: their name, large,
-  // and what they are, rather than a picture of someone they are not (the country's own painting behind the name of
-  // a minstrel read as "a different landscape each time instead of a face": the cold evaluation).
-  // A painting that cannot be had (images refused, or the page offline) leaves the page in type, as one that does not
-  // fit: the Bushweald play without images found a black slab, a broken picture and its painter's credit.
-  // Nothing is set over the painting (OR-1088, OR-1092, the owner, 26 November: the page had borrowed its composition
-  // from the portraits, its name set large over them, and broke without one, and over a light-ground portrait): the
-  // painting has its column to itself, its edges darkened into the room, and the painter's credit at its darkened
-  // foot. Unpainted, the column holds a plate, as a book's are (the people's emblem, or anyone's, inked in a ruled
-  // frame of a portrait's proportion), so that the page composes the same with or without a likeness: never a hole,
-  // never a name alone (the owner, 5 and 7 November). One who would be painted, and has no painting left that is theirs
-  // (a child, OR-12900: TargetRow.faceless), is spoken with over the place's own painting, with nobody in it, as the
-  // Spectrum's page is; the plate is for whoever is known by their people's emblem, and for a place with no painting.
+  // The place is seen behind whoever is spoken with (DR-527), left of the plain black what is said stands on (DR-548;
+  // the owner, 29 December: "going back to the black rhs design"). One of the talk page's own sitters, cut out of the
+  // black they were painted on, stands in it (OR-8557) on the page's foot and as tall as the page, by the figure's own
+  // edges (Standing); a painting of someone who could be them is hung in it, its edges let go into the place, with who
+  // painted it as far as the painting says.
+  // A painting that cannot be had (images refused, or the page offline) leaves the plate, as one that does not fit: the
+  // Bushweald play without images found a black slab, a broken picture and its painter's credit.
+  // Nothing is set over the likeness (OR-1088, OR-1092, the owner, 26 November: the page had borrowed its composition
+  // from the portraits, its name set large over them, and broke without one, and over a light-ground portrait).
+  // Unpainted, a plate stands in the place, as a book's are (the people's emblem, or anyone's, inked in a ruled frame
+  // of a portrait's proportion), so that the page composes the same with or without a likeness: never a hole, never a
+  // name alone (the owner, 5 and 7 November). One who would be painted, and has no painting left that is theirs (a
+  // child, OR-12900: TargetRow.faceless), is spoken with over the place with nobody in it, as the Spectrum's page is.
   static Sitter({ app }: { app: ReaderApp }) {
     const given = app.menu.talk!.subject.portrait, [failed, fail] = useState<string[]>([]);
-    // One of the talk page's own sitters is set in the place they are met in, its painting behind them (OR-8557).
     const src = [given?.cut, given?.large].find(p => p && !failed.includes(p)), portrait = src ? given : undefined;
-    const screen = app.state.frame!.screen;
+    const screen = app.state.frame!.screen, cut = !!src && src === given?.cut;
     if (!portrait && app.menu.talk!.subject.faceless && Scenery.seen(screen)) {
       return <div className="sitter nobody"><SceneSurface.Painted screen={screen} /></div>;
     }
     return (
-      <div className={`sitter${portrait ? '' : ' unpainted'}${src && src === given?.cut ? ' in-place' : ''}`}>
-        {src && src === given?.cut && <SceneSurface.Painted screen={screen} />}
+      <div className={`sitter${portrait ? '' : ' unpainted'}${cut ? ' in-place' : portrait ? ' hung' : ''}`}>
+        <SceneSurface.Painted screen={screen} />
         {portrait && <img src={src} alt="" decoding="async" onError={() => fail([...failed, src!])}
-          style={{ objectPosition: `50% ${src === portrait.cut ? portrait.focus - 8 : portrait.focus}%` }} />}
+          {...cut && portrait.paint ? Standing.by(portrait.paint) : { style: { objectPosition: `50% ${portrait.focus}%` } }} />}
         {/* Credited where the painter is known; nothing said where not ("Painter unrecorded" read as a defect). */}
         {portrait?.credit && <p className="credit">{portrait.credit}</p>}
         {!portrait && <figure className="plate" aria-hidden="true">
@@ -177,11 +183,11 @@ export class TalkStage {
       </div>
     );
   }
-  // Who is spoken with, on a small card at the edge between their likeness and what is said (OR-11373; the owner, 25
-  // December: "literally on the gutter line/margin we could have a tiny station ID/quick persona card"): their name and
-  // what they are, as a row of the company says it. It heads the page and no longer the reading, whose first words are
-  // the first thing in it; where and when are the place's, a turn away, and the aside's. With no painting on a narrow
-  // screen, their emblem is small beside the name, the plate's.
+  // Who is spoken with heads the black what is said stands on, wide or upright: their name and what they are on one
+  // line, with no card or rule about it and nothing of it over the place or the likeness (DR-548). It stays while what
+  // is said goes by under it, out of the reading, whose first words are the first thing in it (the owner, 25
+  // December); where and when are the place's, a turn away, and the aside's. With no painting on a narrow screen,
+  // their emblem is small beside the name, the plate's.
   static Speaker({ app, name, role }: { app: ReaderApp; name: string; role?: string }) {
     return (
       <header className="speaker">
@@ -265,33 +271,36 @@ export class TalkStage {
   // trader, and to Trade, ended at the thing it was for (the owner, 24 December).
   static Trading({ app, q, draw }: { app: ReaderApp; q: TalkAsked; draw: Draw }) {
     const coin = app.state.frame!.screen.purse.coin, { buys } = q;
-    const rows = q.rows.filter(c => c.id !== TalkQuestion.back && c.id !== TradeQuestion.more);
+    const rows = q.rows.filter(c => c.id !== TradeQuestion.back.id && c.id !== TradeQuestion.more);
     return <section className="trading" aria-label="Trade">
       <p className="label">{`You have ${coin} ${app.state.frame!.screen.purse.currency ?? 'coin'}`}</p>
       {q.refused && <p className="buys">{Typography.curl(q.refused)}</p>}
-      {buys.length > 0 && <p className="buys">Buys {buys.slice(0, 4).map(b => `${b.name.toLowerCase()} (${b.price})`)
-        .join(', ')}{buys.length > 4 ? ', and more' : ''}.</p>}
+      {buys.length > 0 && <p className="buys">{ChoicePrice.buys(buys)}</p>}
       <ol className="replies trade-list" data-list {...q.list ? { 'data-list-hint': q.list.id } : {}}
         aria-label={q.list?.label ?? 'Trade'}>
-        {rows.map((c, i) => TalkStage.traded(c, i + 1, { draw, leaves: q.marks[c.id] ?? [], gilded: Guidance.shown(app) }))}</ol>
+        {rows.map((c, i) => TalkStage.traded(c, i + 1, { draw, leaves: q.marks[c.id] ?? [], gilded: Guidance.shown(app),
+          depth: q.depths?.[c.id] }))}</ol>
     </section>;
   }
   private static nothing(): void { /* a shut row does nothing */ }
   // One row of the trade: a ware with its price and how many are left (quiet beyond the purse), a shut row with why,
-  // a sale or a service as what is said is drawn.
-  private static traded(c: Choice, n: number, at: { draw: Draw; leaves: Leaf[]; gilded: boolean }): ReactNode {
-    const { draw, leaves, gilded } = at, mark = Fold.mark(leaves, gilded);
-    const p = c.priced, label = Typography.curl(c.label);
+  // a sale or a service as what is said is drawn. Where the row has no room for what a ware is for, its price and how
+  // many are left are still said, or its price (OR-12466: a phone's candle, lantern and oil had none).
+  private static traded(c: Choice, n: number, at: { draw: Draw; leaves: Leaf[]; gilded: boolean;
+    depth: Depth | undefined }): ReactNode {
+    const { draw, leaves, gilded, depth } = at, mark = Fold.mark(leaves, gilded);
+    const p = c.priced, label = Typography.curl(RowDepths.words(depth, () => c.label));
     const ware = p?.left !== undefined ? `${p.coin} coin · ${p.left > 0 ? `${p.left} left` : 'none left'}` : undefined;
     if (c.disabled && !c.command && !p?.dear) {
       return <li key={c.id}><ChoiceRow.Button shut data={{ action: 'unbought' }} onClick={TalkStage.nothing}
         label={label} aside={ware ?? Typography.curl(`${c.disabled}${p ? ` (${p.coin})` : ''}`)} /></li>;
     }
-    if (!ware) { return <TalkStage.Reply key={c.id} choice={c} draw={draw} number={n} leaves={leaves} gilded={gilded} />; }
+    if (!ware) { return <TalkStage.Reply key={c.id} choice={c} draw={draw} number={n} leaves={leaves} gilded={gilded}
+      {...depth ? { depth } : {}} />; }
     // Beyond the purse, it is quieter and says nothing more: what the company has is said once, above.
     return <li key={c.id} className={mark?.tone ? 'marked' : undefined}><ChoiceRow.Act choice={c} draw={draw}
       quiet={!!p?.dear} number={n} label={label} {...ChoiceRow.mark(mark)}
-      aside={[ware, ChoicePrice.beside(c)].filter(Boolean).join(' · ')} /></li>;
+      aside={[ware, ChoicePrice.beside(c)].filter(Boolean).join(' · ')} brief={[ware, `${p!.coin} coin`]} /></li>;
   }
   // A question already put stays to be put again, quieter, and says so; one the last answer opened is marked new.
   // What pays the company is marked green, as the likeness that has something for it is (see Owed), and said so to a
@@ -311,10 +320,13 @@ export class TalkStage {
     </>;
   }
   // Who told of what is asked, and that it was asked already, beside the row's words as any row's aside is: whole, or
-  // where the row has no room for it not at all (OR-11097: "· aske" on a phone). A row asked again says so itself.
-  private static beside(c: Pick<Choice, 'cast' | 'again'> & { note?: string | undefined }, asked?: boolean): ReactNode {
+  // where the row has no room for it not at all (OR-11097: "· aske" on a phone), but for what it stakes, which is then
+  // said in fewer words (few: RowDepths.brief). A row asked again says so itself.
+  private static beside(c: Pick<Choice, 'cast' | 'again'> & { note?: string | undefined; few?: readonly string[] | undefined },
+    asked?: boolean): ReactNode {
     const said = [c.note, asked && !c.again ? 'asked' : ''].filter(Boolean).join(' · ');
-    return said && <RowAside.View {...c.cast ? { brief: `· ${c.cast.brief}` } : {}}>{`· ${Typography.curl(said)}`}</RowAside.View>;
+    const few = c.few ?? (c.cast ? [c.cast.brief] : []);
+    return said && <RowAside.View brief={few.map(b => `· ${b}`)}>{`· ${Typography.curl(said)}`}</RowAside.View>;
   }
   // depth: its three depths as the engine's question holds them (OR-2223): its intent drawn on a phone, its title and
   // why on a second look.
@@ -332,7 +344,7 @@ export class TalkStage {
         <ChoiceRow.Act choice={c} draw={draw} number={number}
           {...bar ? { indicator } : {}} {...seen.look ? { look: seen.look } : {}} more={seen.more}
           label={<span className="said">{Typography.curl(words)}{pays && <span className="for-you sr-only">, for you</span>}</span>}
-          extra={TalkStage.beside({ ...c, note: RowDepths.beside(depth, words, c.note) }, asked)} />
+          extra={TalkStage.beside({ ...c, note: RowDepths.beside(depth, words, c.note), few: RowDepths.brief(depth, words).brief }, asked)} />
         {c.children && draw.open.has(c.id) && <ol className="opened-list">{c.children.map(k => <TalkStage.Reply key={k.id}
           choice={k} draw={draw} />)}</ol>}
       </li>

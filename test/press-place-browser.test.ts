@@ -71,9 +71,9 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a press\'s words in their own place
 
   it('painted: the telling held, nothing cut, no row moved; the talk opens with its speaker\'s name in view', async () => {
     const { page, errors } = await MonoBrowser.page(browser, { width: 1280, height: 800 }, { site, query: '?world=a1&origin=lost' });
-    // A scripted life, which meets the wagoner on the causeway (MonoBrowser.scripted): a1's default life made at
-    // creation meets what is drawn by who it is (Origins.meeting), and since names-1219 the boy it had talked to was
-    // not there (OR-8773).
+    // A scripted life (MonoBrowser.scripted): a1's default life made at creation meets what is drawn by who it is
+    // (Origins.meeting), and since names-1219 the boy it had talked to was not there (OR-8773). Its first row sets out
+    // to the green (HeldWay, DR-510), where somebody who might come along stands.
     await MonoBrowser.scripted(page, 'a1', 'kin');
     await page.waitForTimeout(1200);
     const rows = '.glance [data-menu] .choice-row';
@@ -85,7 +85,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a press\'s words in their own place
     // The talk, held for, and its first page read as it settles.
     await page.waitForSelector('[data-mode="explore"]:not([aria-busy])');
     await page.waitForTimeout(600);
-    const talk = page.locator('.choice-row[data-act]', { hasText: /the wagoner/ }).first();
+    const talk = page.locator('.choice-row[data-choice$="_hand#talk"]').first();
     const t = (await talk.boundingBox())!;
     await page.mouse.move(t.x + t.width / 2, t.y + t.height / 2, { steps: 3 });
     await page.mouse.down(); await page.waitForTimeout(1400); await page.mouse.up();

@@ -160,7 +160,7 @@ describe('what a country\'s lakes grow', () => {
       for (const e of all.filter(x => x.option.is === 'place' && !x.home)) {
         const town = region.settlements.filter(t => t.cell !== undefined)
           .sort((a, b) => Terrain.distance(land, a.cell!, e.cell) - Terrain.distance(land, b.cell!, e.cell))[0]!;
-        const reached = ways.get(town.id) ?? Lakes.reached(region, `${town.id}_green`);
+        const reached = ways.get(town.id) ?? Lakes.reached(region, ReferenceSettlement.gate(region, town));
         ways.set(town.id, reached);
         expect([s, e.id, reached.has(e.id)]).toEqual([s, e.id, true]);
         expect([chart.places[e.id], chart.signs[e.id]]).toEqual(e.option.sign ? [e.cell, e.option.sign] : []);

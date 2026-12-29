@@ -18,6 +18,11 @@ unchanged: would a player willingly make a fifth expedition?
 
 - **A life's beginning:** it opens on the road into its town, with a perk chosen last (OR-10895, OR-153). The oubliette
   is for the perk that means it. A world made ahead is there at Play.
+- **Making a life:** New Game lets the title's fire go into the night sky, its sparks the stars (OR-535), and that sky,
+  in which the signs are read, stands behind every page of it (OR-13303). How one presents is asked by three large
+  cards, the rest of that page under one small arrow (OR-13304).
+- **The page's making:** short scales for its corners, inks, rings and times, and one atom for every pressed thing
+  (DR-535, DR-536); the lookbook holds the instruments live, to be tried alone (DR-530).
 - **The page:** a thing's acts, a lens, a bed and a camp are found from the one menu (OR-8539, OR-8543); the way the
   story asks for is always on the page (OR-10860); on a phone nothing is read through a slot (OR-10890).
 - **Fights:** a threshold of two rows, a heavy blow that is gathered and can be answered, a fight easily won told in a
@@ -419,6 +424,266 @@ unchanged: would a player willingly make a fifth expedition?
 - **What you set out to do is not lost on the way.** Of sixteen lives held to what they undertook, none is left with
   nothing toward it, and none is led to a stop. Held in underground, you are led to the way out, and through it unseen
   where one of you can; a locked door is not gone back to for every other thing you do (OR-13190, OR-13191).
+- **People answer you by who they are:** break something in front of a careful shopkeeper and their prices go up; a hired
+  hand of an upright turn will not come along after it. A band that hears its captain is dead may lay its arms down. Each
+  is read from the manner and the calling they already had (OR-12575).
+- **A thing remembers whose hands it came through:** give the reeve Mardle's tally-book and she hands it to Gwil Pryce in
+  front of you. Ffion, who saw it, says so afterwards; the innkeeper only once word has reached him (OR-11005).
+- **An aim says how it ended:** 19 of 88 aims in the led lives had gone from the page with nothing said. None does now,
+  and a row that takes half an hour says so before it is pressed (OR-13180, OR-13181).
+- **Whether a life gets round is read every night:** down into a ruin, home, a service, and down again. All 24 lives do,
+  16 by the lit row alone and 8 looking about first. Of a hundred presses by whoever looks about, 54 only turn a page,
+  and that is what is worked on next (OR-13280, OR-13281).
+- **What the Bear Left**, a new adventure. West in the hills there is Quarn, which keeps its cheeses in an old lead mine;
+  something has eaten the best of them for nine nights and left the rest, and the Rì's Factor tastes at noon on the third
+  day. Nine ends, by what is done about the bear, a pink rind and a boy's nose. The days are yours, however late you come,
+  and Affery Blaise says afterward how it was (OR-13230, OR-13231).
+- **Every written story has a way in, in every world.** The country was full, and one world in three had left some of its
+  sixty-eight stories out, eleven in the worst (OR-13237).
+- **For authors:** a page that writes choices with both `>` and `*` is refused, where it lost its talk in silence; a check
+  that names no skill there is lists those there are (OR-13235, OR-13236).
+- **The page after a wait, a road or a night comes sooner.** How the fights about you would go is worked out while you
+  read, for the company as the act that the page leads with would leave it: at the end of its road, by its own dice, with
+  a candle burnt out or a ward run out by then. A story that comes in meanwhile no longer undoes that work
+  (OR-13220 to OR-13223; what is left is OR-13133).
+- **A push is checked in about a minute.** Three jobs hold a push and a landing: lint, types and the quickest specs; the
+  small worlds within their budget; the page booted. The whole suite and every measure are the nightly's, which is now
+  last night's run and no other; what somebody asks for by hand, of any branch, has a workflow of its own, On demand
+  (DR-521, OR-13305).
+- **More adventures say what you are there for.** The Ringing at Bell Landing, Sennow, The Seventh Dark, The Pitch of the
+  Glass, Windfall, The Ridge Race, A Whale on Skelder Moor, The Candlewing Road, The Mild Intention, Act Three at
+  Lowlight and The Weather Drove each give a company an aim, a step at a time as it is learned, and the gold follows it
+  to an ending (OR-13200 to OR-13207, OR-13216 to OR-13218).
+- **Told to buy a thing, you are led to whoever sells it,** and to the buying (OR-13210).
+- **The Last Note**, a new adventure. East in the dales Maud Ellerby, fourteen times champion, has died in the middle of a
+  whistle, and her dog waits at her stone for the rest of it, three days before the Trial and under a hill that is moving.
+  Four ends, by who finishes the phrase and who is believed about the hill (OR-13238).
+- **Things keep their owners' names.** Maud Ellerby's whistle, Dame Hawise's ring and fifty-four more had been said in small
+  letters (OR-13240). In Thrume a draught from a door is felt at last by whoever has the token (OR-13241).
+- **What has failed twice is not lost.** The page led you to try a thing twice, and never again, and said that nothing could
+  be done there. It says now that it has failed, turns you to other work, and brings you back once you have slept on it or
+  have somebody along, or a tool, that makes it likelier (OR-13212).
+- **Somebody at home asks where you have been.** Once a story is seen through, telling it to whoever keeps the inn in your
+  own town is the next thing the page leads to, and there is a bed for you there that night, with nothing to pay. Every
+  town had such a talk but the one a life begins in, and none kept anything of it (OR-13244).
+- **A talk is over when it is over.** With the last thing said, or anything done that is not theirs, you stand in the place
+  again with nothing to press; and while it goes on, the way on from the place stands on its page (OR-13285).
+- **What you found is sold in one act,** to whoever here buys, saying how many things and the coin; and a talk led to for
+  what you have to ask opens on it (OR-13283).
+- **Bad odds are yours to choose.** Words that come off at a toss, and turn a band on you when they fail, are not led with
+  before a blow at a band you should beat; a fight that is no match is one press, and the way on goes round no danger that
+  lets you by (OR-13194, OR-13287, OR-13048).
+- **What an act came to is said in sentences.** "You find 10 coin (21 now)", "You pay 3 coin for a lantern", "You each
+  gain 22 experience: found Ironkeep", where it had said "+10 coin" (OR-13302).
+- **Every written story is told of at home, by the way it went.** Twenty-five of them had never said that they were over.
+  The carters bring word of how each one ended, and whoever hears it from you has something to say to it (OR-13245).
+- **People keep their hours on the night you come.** Whoever in a story goes about by the hour had stood still until the
+  next morning; in Harrowgill you can now hear Tamsen over the yard wall on your first night there (OR-13255).
+- **Whoever sent you to a ruin hears what became of it.** A traveller at an inn who told you of a tower is who you take
+  word of it to; and where whoever told you is dead, or has come along with you, the healer at home sits down to hear
+  it, and knows of the next (OR-13330).
+- **Magic and beasts nearer the SRD** (DR-512 to DR-520). A scroll or a wand casts at the strength it was written with,
+  whoever reads it. A bite's venom works twice, and a summoned viper's as a wild one's. Darkvision is a spell, and
+  beasts that have it fight in the dark. Hydras of five heads to twelve heal as they bite, and one may keep the hoard in
+  the flooded halls. A wand of wonder and two rings of turning do what they say, and a blade put down keeps what is left
+  of the spell on it. What is left is OR-13226 to OR-13229.
+- **Lot Forty-One**, a new adventure. South in the Pelle lanes a house is sold up in forty-one lots, a hand the size of a
+  door bids one from the parlour window, and nobody may look at the last lot, which is the cellar. Five ends, by who buys
+  it and by whether somebody can be let go of what he is holding up (OR-13251).
+- **A checkout with nothing made says how to make it,** and a walk played in the terminal ends with the hour (OR-13250,
+  OR-13249).
+- **The first press of a new life is answered sooner,** by about a quarter. The page brings the world while its engine is
+  still beginning, and nothing is read before that press that the press does not ask (OR-13225).
+- **A life begins in a village** (DR-510). Six places: the green, the gate, the church, the smithy, the healer's house and
+  the wood's edge, no page of them more than two deep. A buyer stands at the gate. Twelve people of the four basic
+  callings are for hire, and keep hours: who is about in the morning is not who is about at night. The smith has ground
+  to sell, and will put a house on it. The big town, with everything it had, is the next one by road (OR-13284,
+  OR-13288, OR-13291, OR-13292, OR-13294).
+- **The way down is under the church** (OR-13290). Every reason for coming leads there first: a foe one can beat, a prize,
+  and more silver than can be carried. For somebody who turns every page and speaks to everybody, the middle life now
+  hires by the 10th press, is under ground by the 11th, fights by the 16th, has the prize by the 29th and a full pack by
+  the 32nd, and has gone down a second time by the 74th, where it was the 149th. The night fails if any of them comes
+  later (DR-529).
+- **Two walks of the night that proved what others prove are gone,** some fourteen minutes of a runner, and specs can be
+  run by name in one job of their own (OR-13306).
+- **The village speaks of itself as it is.** Its healer had promised to tell your tale in a taproom, its trader had a
+  glass case by the door, and a wager had been made before a full inn: there is none of these in it, and each now says
+  what is there (OR-13295).
+- **The founder's silver bushel is a hand short, and nobody in the village knows it.** Where the tithe's silver lies under
+  the church, the priest will tell you what the founder gave with it; the trader will show you what it holds; and she
+  will not believe you, until a farm woman comes in with a sack. Or say it is good silver, and leave it (OR-13257).
+- **A company stands behind the name on the title.** Three to six of the painted sitters, another company at each visit,
+  each looking toward the rest. The name and the ways in stay where they were, and are there first (OR-13383, DR-537).
+- **A hero's face goes with who they are.** Each sitter is marked for the callings and the standing they could have, and a
+  new hero is drawn from those that fit (OR-13382).
+- **The first page of a life in debt comes at once,** where it had stood twelve seconds: the engine had looked fourteen
+  days ahead, through a thousand rules, for money that no hour brings (OR-13420).
+- **The gold does not point back down a road past robbers,** and what it names on the page keeps its row there
+  (OR-13421, OR-13422).
+- **The village is left by its gate, and come home to by it.** The roads, the old roads out to the marches, the open
+  country and the paths into the wild leave from beside the trader; the green keeps the ways of the village alone, which
+  fit one question (OR-13419). The gate is painted as a field's gate on a lane, a hamlet's track, a shore or a fen's
+  landing, by its country, where it had been the arch of a ruined keep (OR-13430).
+- **A talk is left by the × in the corner,** and by Escape: on the Spectrum a cross in the line at the foot, in the
+  terminal its back. "Leave it there…" had been one of every page's four rows; a talk now has four things to say, and
+  what the aim does next stands among them (OR-9744, DR-332).
+- **A row says what its press does.** One that asks somebody to join names them and their price; one that names a need
+  opens on it; whoever has come along is not asked whether they would; two that read alike each say what sets them apart
+  (OR-13384 to OR-13388, OR-13392).
+- **The gold goes on after a fight,** where a page drawn in the fight had been taken for the end of the way (OR-13441).
+- **One of the company who means to go says so first,** an hour before, and a journey stops for what they ask; the town
+  speaks of them afterwards as having been with you (OR-13341 to OR-13345).
+- **Every way out of a place stands behind one row,** More ways…, but those the page leads with (OR-13415).
+- **Some fights begin at once that had kept you waiting:** the first page of the fight at the sluice-niche took twelve
+  seconds in one life and now takes a tenth of one, for it no longer works out what the place leads to, which it does
+  not show. Some pages still wait: another fight's first page, and the page after some (OR-13446, OR-13453).
+- **A trade is gone back from by the ×,** as a talk is left; Back is a row only where nothing else can be pressed (OR-13456).
+- **A room under the ground is two pages at most.** Near half of them had been three to six. A chest or a pack is one row,
+  which asks what you take out of it or leave in it; a prize you can see is on the first page; and where there is more to
+  do than two pages hold, "Talk among yourselves…" is one row for your company and "More to do here…" names the rest.
+  Where several finds lie together, "Gather up what lies here" is what the page leads with (OR-13261).
+- **A door that is too much for you is left until it is not.** Told that a king's hall was held by more than they could
+  take, a company had been led home and straight down to it again. It waits now until somebody comes along or you are the
+  stronger for it, and home leads to other work (OR-13409). With an empty pack you are led to buy food before you go
+  below again (OR-13407), and a friend the dead have drained is no longer put to bed for a level (OR-13408).
+- **Coming home is six or seven presses, where it was thirteen,** from the town come home to until the way down again, at
+  the middle of sixteen lives that follow the lit row. Each need of a company come home is one row with its price and its
+  hours, done at one press: the pay due to it, the sale of its finds, the healer, the bed, food for two trips. They stand
+  before the aim's way out of the town. A job on offer is not led as if it were pay, nor a thing that a story asks for as
+  if it were for sale, and a night spent hurt says that the wounds were bound. Whoever speaks to everybody first takes
+  thirty-seven presses, and that is still the number to bring down (OR-13283, OR-12946, OR-12947).
+- **A page you turn to is left by the ×** too (More ways…, Wait…, a thing looked at), and has room for four things to do
+  where it had three and Back (OR-13457).
+- **A keeper of the village is asked first for what an adventure needs:** who would come along, where there is to go, and
+  Trade, on one page as they are met, where the healer's talk had run to five. What else they know waits till you have
+  been below, and is on the first page when you are back (OR-13406).
+- **The village is painted as its pages tell of it, in any sky.** In the rain it had been a town's back lane, green, smithy
+  and church alike. It is a thatched village in the rain now, its church a stone under a low roof seen from within, the
+  healer's house a room with a hearth and a curtained bed (OR-13432).
+- **The village shows each life something of its own.** A ranger reads the tracks on the green, a thief the bolt on the
+  trapdoor, a mage the law cut over the church door; somebody of a great house knows the crest on the healer's curtain;
+  and she looks at another thing in each of them before she asks what they have come for (OR-13433).
+- **Fewer pages wait for the dice.** Coming to Whitewatch, one life waited three to seven seconds while the game played
+  out whether the places about it could be won; now a third of one. A flame changed, a wheel wound and a hand hired had
+  taken up to seven, and take one or less. Some pages still wait, where a fight could go either way (OR-13453 to
+  OR-13455).
+- **A won fight always comes to its page.** In the mill at the ford, a fight with Kell could be won and the page after
+  it never come: the game asked by every way there is whether the end of an aim was your own doing (OR-13459).
+- **The first press of a new life is answered sooner,** by about a quarter: 1.6 seconds from Play where it was 2.1, on
+  one busy machine (OR-13480).
+- **Whoever has something to ask you asks it, whatever you said to them first.** Asked about the crypt, Finnan told of two
+  carried in from there and never asked what brought you to the woods, nor about the herb you had brought him. He answers
+  now, and then asks; and where the gold led you to him for a question, it is on his page beside your answers (OR-13434,
+  OR-13435).
+- **The gold keeps to the way you were told.** In the old woods, sent to a track the charcoal-burners had spoken of, it
+  went out to the green and back to the edge, over and over. It goes on along the ride now, a stretch at a time, to the
+  place as it was told (OR-13418).
+- **No page for "Wait…" alone.** A room of four rows had turned to a second page that held nothing but the wait, in
+  almost every new place. The time mark on the rail asks for how long, as it did (OR-12096).
+- **Read the letter in your pack, and whoever you met on the road still waits for your answer.** The letter had taken the
+  place of the four choices (OR-13436), and was told again on the next three pages (OR-13437).
+- **What lies under the old woods was made by one people.** Halls sung out of the rock by the Stone-Singers had marks at
+  the door that told how the Water-Wardens dressed their limestone (OR-13438).
+- **The page says and shows what the place is.** The old toll road under the trees is painted beneath their roots; a
+  farmer's son has a young man's face; the priestess says nothing of a roof that leaks; and no row's note begins in the
+  middle of a phrase (OR-13439).
+- **Paid is paid.** Finnan, having counted out your wager, no longer asks in the same breath what brought you there
+  (OR-12098).
+- **A name under a face is whole words,** "Theobald Reeve" and never "Theobal", "d Reeve", and the badger of the
+  bone-house is "The badger" there (OR-12470); a fight said to be easily won is not called a risk as well (OR-12471).
+- **A phone's row says how a try looks,** and what a ware costs: "2h · unlikely" where it had said "2h" or nothing
+  (OR-12463), and the candle and the lantern have their price at the counter (OR-12466).
+- **What ended a fight is the first thing its report shows on a phone** (OR-12465).
+- **The Spectrum lights a row you can take,** and says once that somebody will not serve you (OR-12464).
+- **Gauntlets of ogre power stand at the village's gate for 400 coin,** beside the ring: one good trip does not buy both
+  (OR-13488).
+- **A torch no longer dies on the page of the prize.** What a light has left is told by the minute, a flame says when it
+  burns low, and the gold is then to light the next before you take up the silver (OR-12255).
+- **The healer who owes you coin is marked.** The way to her door says "to claim 11 coin" in a payoff's colour
+  (OR-12256).
+- **What the beast of the crypt stole can be taken back:** the priest's candle, a choirboy's hat, the church cat's bell,
+  and whoever keeps the church is glad of it (OR-12257).
+- **In the dark, the crypt is told by touch:** cold pillars, rows of bone, a face of stone (OR-13487).
+- **"Something else…" is what the turn of a page is called everywhere** (OR-12258), and a trap says which way it is on
+  (OR-12469).
+- **"Company, strike" says how far it goes** before you press it (OR-12259), and what the badger is doing is told once
+  (OR-12472).
+- **On a phone the place's name stays where it stands:** its card, once lifted out of the telling's way, no longer
+  changes its size from page to page, and the faces under it keep still (OR-12476).
+- **What you asked after stands over the aims you have already met** (OR-12475).
+- **A page draws a little sooner after an act:** a band on the way out is weighed only where it matters (OR-13455).
+- **Safari is held to its own times each night,** on the page as the site serves it (OR-13485).
+- **A play is judged as well by the tale told of it afterwards** (DR-545), and a talk's row is next to carry the very
+  question it asks (DR-544, OR-8079).
+- **A herb is picked by picking it:** a potion bought no longer counts, and the gold leads to the ride (OR-13497).
+- **Somebody you knew before the game is told as such:** "You know Alarion of old, who sold you a map" (OR-13499).
+- **A village over the old cisterns has a dry well,** and you are told since when. Whoever keeps the church asks you, once
+  the crypt is quiet, to find the Wardens' master key and turn the springs home. The well is afterwards as you left the
+  two gates below, and the healer says so (OR-13507).
+- **A village over the king-barrow has had its headstones turned in a night,** every one to face the mound. The old king's
+  horn is gone from its stone hand. The man with the broken leg says who blew it and what to carry to the last gate, and
+  the village is told, once, how you left things. The healer looks you over as well: whoever carried the horn has come home
+  with white hair (OR-13509).
+
+- **The country's footpads are on its roads.** They had kept to the fields beside them, and a company could walk a day
+  of road and meet nobody. They stand in the way now, one day in four, by daylight, and say so before they strike: turn
+  about and they let you go. Warned off in open country by anyone, the way you came is a row of the page (OR-12097).
+- **A phone answers its first press sooner:** the authored texts come after the page, 7.4 MB before it, not 12.7
+  (OR-13481).
+- **A pressed link in the books opens at once:** the entry alone is sent, and its marks at the size drawn (OR-12419).
+- **A way toward a sale is judged by coming nearer the shop,** and the Atlas's honesty finds it kept (OR-13522).
+- **A page looks for hired hands only when there is a place to want them for** (OR-13525).
+- **A keeper sizes up a stranger, and never somebody whose errand they know** (OR-13526).
+- **A row that takes up another aim says which it puts off,** and the reply says it is kept. An aim put off that waits on
+  something, the light or an hour, is said to, and for what (OR-12477, OR-13500, OR-13501, DR-549).
+- **The gold no longer paces between three rooms of the deep:** a gate that would shut a company in below can be heaved
+  up from below by anybody, in time, and no room of any deep place shuts in a company with no gear (OR-13496).
+- **A light cast lasts its ten minutes,** where it had gone out as it was cast (OR-13495).
+- **A far place taken up as you near it changes nothing where you stand:** two footpads come to the end of your road had
+  spoken an hour early.
+- **Whoever you talk with fills the height of the page,** standing on its foot before the place you met them in, and
+  what is said stands beside them on plain black (OR-13523, DR-548). Your own likeness stands so too, cut out on the
+  page's own dark, at setting out and on your character's page (OR-13511).
+- **A few odd words put right:** whoever is for hire goes off home, not to the fields at midnight; a guard bars the
+  way and says so, where you had been "watched impatiently".
+- **A life come on a wager begins with its way lit:** one new life in four had opened on "To Ridgeland green", with no
+  word of its aim; its first row is "Set out for the founder's vault" now (OR-13528).
+- **A lamp's row at a trader's says when you have no oil for it,** and a trader buys "chapel plate for 12 coin", where
+  it had been "chapel plate (12)" (OR-13529).
+- **The silver bell from under the church can be given to it:** the frame by its door is empty, and one row on its page
+  gives the bell for no coin. It is cracked, says "tock", and is heard from the green in the morning (OR-13545).
+
+- **Your character's page, and setting out, explain themselves:** no line of hints changes under the hand. Each figure
+  has a few words of its own, and the perk a life began with is told on its sheet (OR-13511).
+- **On your character's page the others of the company stand beside them, smaller:** a press on one turns the page to
+  them, and the row that said "Turn to" is gone (OR-13514). Whoever is hurt has the meter there as well (OR-13517).
+- **Nothing blinks while the game works, and less waits for a hand to go over it:** a condition's words in a fight come at
+  a press, and the diamond and the faces keep still. What is left is counted, each with why (OR-13518).
+
+- **Health is a meter in its own colour, and never "7 of 12".** It is drawn only of whoever is hurt: under their figure,
+  on their card, on their sheet; where nothing can be drawn a word says it, hurt, badly hurt or near death (OR-13517).
+- **Only a great enemy fills the page.** A dragon has its whole height, and so has a bear that meets you alone; a beetle
+  by itself is a card, as each of three is (OR-13519, DR-547).
+- **The company stands close together,** shoulder to shoulder, in a fight, in a rehearsal and over a sheet (OR-13515).
+- **You are greeted as what you are:** whoever keeps the village's church calls you over by your calling, before you have
+  said a word: "A mage! Do not burn anything." (OR-13508).
+- **Who you are opens what you may say.** Asked who goes with you, a hero of high verve, high empathy, low cunning or low
+  valor has an answer nobody else has, marked with the word; it is one line, beside the plain ones (OR-7330, DR-550).
+- **There is a straw man behind the village's smithy to learn to fight on,** and to rehearse against
+  ever after (OR-13516).
+- **A fight is put on a page where something is at stake in it,** and told in a line where nothing is; any beast can be
+  fed and gone by, for a day's food (OR-13520, OR-13505).
+- **Each piece of gear says what it is for and what limits it** in the encyclopedia, read from the rules (OR-13536).
+- **The count of all the words is suspended;** the length of a sentence and its sound are held as before (DR-551).
+- **What beta was for, read again:** of its seven things one holds, two mostly, four do not yet; what is left of it goes
+  to what the world can hold and do by itself (DR-580).
+
+- **Two new adventures stand in the world.** In **Smoor**, to the west, every fire is put out for a day, and the child who
+  carries the town's one ember down the Flue has not come up. In **Kettlewarm**, to the north, a village sits up with the
+  dragon that kept it warm, and a buyer from Gaunt sits up with them. Each begins on the day you come, is told of at home
+  by how it went, and stays as you left it: a dale with no fire of its own is empty nine days after (OR-13552, OR-13553).
+- **Authors are told more where they are stopped:** a spec that fails by a throw of the die says how to settle it, and the
+  checklist has what authors asked for that the language can already do (OR-13550, OR-13551).
 
 ## Next to land
 

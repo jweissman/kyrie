@@ -96,7 +96,7 @@ Module lowwater "Low Water" {
     Says "Isaura stops where she is, and stands there. 'He said that?' Yes. 'He said Measure's figures?' Yes. She looks down toward the Ward, where somewhere her brother is shouting at people about sandbags. 'Huh,' says Isaura Vant, Clerk-Measurer, Third Grade, and does not write it down.".
   }
   Topic isaura_broken with isaura travelling "Ask Isaura how she feels about the Reckoner stopping" when broken(reckoner) once {
-    Says "'The Mere will stand,' she says. 'The figures will close. The forty ells will come to the Mere, and I'll be able to put them somewhere.' She is very quiet. 'And I'll never know what it was counting.' She tucks the ledger into her coat. 'I'm glad. I'm glad about the Mere. I want that recorded first. The other thing I'll keep in the tally, where it belongs.'".
+    Says "'The Mere will stand,' she says. 'The figures will close. The forty ells will come to the Mere, and I'll be able to put them somewhere.' She is quiet. 'And I'll never know what it was counting.' She tucks the ledger into her coat. 'I'm glad. I'm glad about the Mere. I want that recorded first. The other thing I'll keep in the tally, where it belongs.'".
   }
   Topic isaura_complete with isaura travelling "Ask Isaura how she feels about the count being finished" when complete(reckoner) once {
     Says "'It closed.' She says it with wonder, and some fear. 'Whatever it was counting, the account is closed. Nine wheels locked.' She looks at her own book. 'Somebody's going to come and settle it, I suppose. Or nobody. Or they already have.' Then, practical, because she is: 'The Mere fell six spans in one breath. I measured it, after. Six. The Ward will want that figure.'".

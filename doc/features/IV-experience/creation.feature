@@ -34,15 +34,10 @@ Feature: Character creation
     In: three callings in the laboratory
     Test: each see acts the others do not
 
-  Scenario: hints the curtain for every page of the making, and the stars where the sky is asked
-    Spec: test/features/interface/creation-curtain.pin.test.ts
-    In: Interface › Creation behind its curtain
-    Test: hints the curtain for every page of the making, and the stars where the sky is asked
-
-  Scenario: is drawn by the frame, the embers before it, and no painting behind it
-    Spec: test/features/interface/creation-curtain.pin.test.ts
-    In: Interface › Creation behind its curtain
-    Test: is drawn by the frame, the embers before it, and no painting behind it
+  Scenario: is drawn by the frame on a flat dark, its stars and the title's sparks and no light, no painting behind it
+    Spec: test/features/interface/creation-sky.pin.test.ts
+    In: Interface › Creation under its sky
+    Test: is drawn by the frame on a flat dark, its stars and the title's sparks and no light, no painting behind it
 
   Scenario: hints cards for the ancestry alone, one card to each of its rows, none of them a choice
     Spec: test/features/character/ancestry-cards.pin.test.ts
@@ -164,6 +159,17 @@ Feature: Character creation
     In: Interface › The sky floats
     Test: drifts for two seconds and more, eased in and out, never overshooting
 
+  @OR-13366 @P2
+  Scenario: draws a star as a star: a white-hot point and crisp fine points by its magnitude, no halo and no glow
+    Spec: test/features/interface/sky-drift.pin.test.ts
+    In: Interface › The sky floats
+    Test: draws a star as a star: a white-hot point and crisp fine points by its magnitude, no halo and no glow
+    Sources: OR-13366 (the owner, 28 December: "maybe you could improve the stars -- they're just orange circles,
+      they could look much more like stars"; DR-534, asks/2026-12-28-the-star-passage.md)
+    Status: closed (28 Dec): a star of the sky's instrument is a white-hot point with crisp fine points by its
+      magnitude (none, four, or four and four shorter), its colour taken half way to white; no gradient, filter or
+      halo in the instrument, as before
+
   Scenario: takes the one drift for every move of the sky: the lens, the ring's layers, the signs falling back
     Spec: test/features/interface/sky-drift.pin.test.ts
     In: Interface › The sky floats
@@ -269,6 +275,7 @@ Feature: Character creation
       the suns in the background, and better handling of the constellations themselves (how they are drawn, picked and
       turned to) | The owner's playtest, 26 November, night
     Status: open (26 Nov)
+    Note: 29 December, the owner again: "still seem jagged/slow/laggy. The sky should be a bit more impressive. The constellations still feel sub-par" (asks/2026-12-29-playtest.md, DR-546)
     When: M22-beta, Game
 
   @OR-2443 @P3 @direction
@@ -533,6 +540,7 @@ Feature: Character creation
       on the next page or instrument | the owner, 6 December (asks/2026-12-06-studio-stab-embers.md (archived: docs-decisions-2026-12-28))
     Status: open (7 Dec, register-1207)
     How: after the sky's centring (5ff14316d)
+    Note: 29 December, the owner again: "One idea was for the stars to form _from_ the embers" (asks/2026-12-29-playtest.md, DR-546)
     When: M22-beta, Game
 
   @OR-7938 @P1 @requirement
@@ -757,6 +765,32 @@ Feature: Character creation
       begin from split to OR-8427
     When: M22-beta, Game
 
+  @OR-13511 @P2 @requirement
+  Scenario: Setting out shows the whole likeness, cut out on the page's own dark, and explains itself
+    Wanted: The last page of the making has the portrait in a black field of its own, and a line of hints that
+      changes with what the hand is over. The likeness stands at the page's full height, cut out, on the cosmic
+      ground, there and on the character's page (one composition, HeroPage); the line of hints is gone, and each
+      figure says what it is in its own words. At 1280 and at 390, nothing on the page is told by hovering alone |
+      the owner, 29 December (asks/2026-12-29-playtest.md, DR-546)
+    Spec: test/small/hero-page.test.ts
+    In: the hero page
+    Test: explains itself at rest: every figure with its own words under it, and nothing kept for a hand
+    Status: closed (29 Dec, talk-figure-1229 and hero-pages-1229): the likeness stands cut out at the page's full height
+      by the measure a talk sets it by. The line of hints is gone. Under the hit points, the armour class and what is in
+      hand stand a few words of what each means; a sentence says what their best and their least attributes are for;
+      and what they are at heart is followed by what it lets them do. The perk their life began with is told on the
+      sheet, where it had been told nowhere. Looked at in photographs at 1280, 820 and 390
+    When: M22-beta, Game
+
+  @OR-13513 @P2 @requirement
+  Scenario: What somebody is like is said in words worth reading, of a list long enough not to repeat
+    Wanted: The little descriptions of a new character read strangely. The list is read whole, what is odd or empty
+      in it goes, and it is widened by several kinds: what they do with their hands, keep, fear, will not do, and
+      are known for. Acceptance: of a hundred characters drawn, no line is met more than three times, and a reader
+      who is shown twenty finds none strange | the owner, 29 December (asks/2026-12-29-playtest.md, DR-546)
+    Status: open (29 Dec)
+    When: M22-beta, Game
+
   @OR-8424 @P1 @requirement
   Scenario: The sky and the carousel precise in their interaction
     Wanted: The sky (birth signs) and the callings' carousel do not yet feel precision engineered: what a press, a drag, a key and a hold each do on them, what answers under the hand, and how a choice is read and taken, designed as an instrument's controls are, not defaulted. Beside OR-8368 (their motion settled before their page is left). Acceptance: each instrument's interactions written down (press, drag, keys, hold, the answer each gets), built to it, and looked at in motion on contact sheets at 1280 and 390 | the owner's playtest, 13 December, morning (asks/2026-12-13-playtest-morning.md (archived: docs-decisions-2026-12-28))
@@ -889,3 +923,50 @@ Feature: Character creation
     Status: closed (27 Dec, cold13-1227): "Tactician: Sees the shape of a fight before it begins. +2 initiative: you act
       sooner when a fight begins.", and nothing after it; the full page keeps its short list beside the row
     When: M22-beta, Game
+
+  @OR-13303 @P2 @requirement
+  Scenario: The sky stands behind every page of the painted creation
+    Wanted: "Maybe the 'cosmic' background should be for _every_ page in the painted creation flow." Acceptance: every
+      page of it at 1280 and 390 has the one sky, its words' contrast held, and nothing of it is a light behind words
+      (DR-047) | the owner, 28 December (asks/2026-12-28-the-push-in-a-minute.md, DR-521)
+    Spec: test/features/interface/creation-sky.pin.test.ts
+    In: Interface › Creation under its sky
+    Test: hints the one sky for every page of the making, and the stars to read where the sky is asked
+    Status: closed (28 Dec): one sky behind New Game's page and every page of the making, setting out's too, in place
+      of the curtain and its embers. The title's fire is let go into it (OR-535, DR-533): its sparks come to rest among
+      the night's own stars and turn with them, one sky and not two (SkyStand). It stands where the signs' ring was left turned, whole on the first page and the sky's own, and at three fifths of
+      its strength where there is much to read. Looked at page by page at 1280x800, 390x844 and 844x390
+    When: M22-beta, Game
+
+  @OR-13304 @P2 @requirement
+  Scenario: Man, woman or other is asked by three large cards and little else
+    Wanted: "Gender select (man/woman/other) should be a very simple screen -- basically just those three as large
+      cards? I was imagining that even the menu action item could 'hide' beneath a little folding arrow." Acceptance:
+      three large cards and the question, the rest of the menu folded under one small arrow, at 1280 and 390, by touch,
+      pointer and keys | the owner, 28 December (asks/2026-12-28-the-push-in-a-minute.md, DR-521)
+    Spec: test/features/interface/creation-sky.pin.test.ts
+    In: Interface › How one presents, by three large cards
+    Test: shows the question and one small arrow; unfolded, the stages, the sentence, how it is made and the ways out
+    Status: closed (28 Dec): the question and three cards, and the rest under one arrow, Set out now among it, on this
+      page alone. By touch, pointer and keys at both sizes: test/presenting-cards-browser.test.ts
+    When: M22-beta, Game
+
+  Scenario: hints the one sky for every page of the making, and the stars to read where the sky is asked
+    Spec: test/features/interface/creation-sky.pin.test.ts
+    In: Interface › Creation under its sky
+    Test: hints the one sky for every page of the making, and the stars to read where the sky is asked
+
+  Scenario: stands where the instrument read through it left it, until it is turned again
+    Spec: test/features/interface/creation-sky.pin.test.ts
+    In: Interface › Creation under its sky
+    Test: stands where the instrument read through it left it, until it is turned again
+
+  Scenario: asks for three large cards, each with its emblem, and the rest folded, on that page alone
+    Spec: test/features/interface/creation-sky.pin.test.ts
+    In: Interface › How one presents, by three large cards
+    Test: asks for three large cards, each with its emblem, and the rest folded, on that page alone
+
+  Scenario: shows the question and one small arrow; unfolded, the stages, the sentence, how it is made and the ways out
+    Spec: test/features/interface/creation-sky.pin.test.ts
+    In: Interface › How one presents, by three large cards
+    Test: shows the question and one small arrow; unfolded, the stages, the sentence, how it is made and the ways out

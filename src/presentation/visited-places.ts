@@ -4,6 +4,8 @@ import { ToldPlaces, type CampaignEvent } from '../record';
 import type { CampaignView } from '../campaign-view';
 import { EntityIndex, Spatial, Delta, type WorldDelta } from 'kyr-lang';
 
+interface Account { visited: ReadonlySet<string>; told: ReadonlyMap<string, string | undefined>;
+  entered: { of: number; areas: Set<string> } }
 interface Deck { vessel: string; site: string }
 // Where a company has been, from the event log: kept per log and read on from where the last reading stopped.
 export class VisitedPlaces {
@@ -31,12 +33,23 @@ export class VisitedPlaces {
     }
     return this.areas(byId, place).some(id => entered.areas.has(id));
   }
+  // Whether a place is a town the company has stood anywhere in: come to by its gate, it is known before its heart has
+  // been walked to (OR-13419).
+  static town(campaign: CampaignView, id: string): boolean {
+    return EntityIndex.of(campaign.module.entities).byId.get(id)?.space?.kind === 'settlement' && this.within(campaign, id);
+  }
   // Directions become leads on the next move. A command's places are recorded after
   // it is committed, so consume only completed visits, never the command just added.
-  static account(campaign: CampaignView, actor: string): {
-    visited: ReadonlySet<string>; told: ReadonlyMap<string, string | undefined>;
-    entered: { of: number; areas: Set<string> }
-  } {
+  static account(campaign: CampaignView, actor: string): Account {
+    const t = this.logged(campaign, actor), at = campaign.supposed;
+    // Where it is only supposed to have come is added for that reading of it alone, and never to what is kept.
+    return !at || t.visited.has(at) ? t
+      : { told: t.told, visited: new Set([...t.visited, at]), entered: { of: 0, areas: new Set() } };
+  }
+  // What a reading is kept by, where it turns on where the company has been: how much is done, and where it is
+  // supposed to have come since.
+  static upTo({ history, supposed }: CampaignView): string { return `${history.length}${supposed ? `+${supposed}` : ''}`; }
+  private static logged(campaign: CampaignView, actor: string): Account {
     const log = campaign.history;
     let t = PlayerRevision.keeping ? this.travels.get(log) : undefined;
     if (!t || t.actor !== actor || log.length < t.read || (t.read > 0 && log[t.read - 1] !== t.last)) {

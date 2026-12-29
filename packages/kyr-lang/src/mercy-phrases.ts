@@ -90,7 +90,7 @@ export class MercyPhrases {
     return { statements: sentences.filter(s => !MercyPhrases.part(s)), parts: sentences.filter(MercyPhrases.part),
       needs: phrase.needs && MercyPhrases.substitute(phrase.needs, values) };
   }
-  private static part(this: void, s: string): boolean { return /^(Resolve|Time|Cost)\b/.test(s); }
+  private static part(this: void, s: string): boolean { return /^(Resolve|Time|Cost|Interrupted)\b/.test(s); }
   // A phrase's statements as the parser's own changes, filled (OR-8392): its body read once, each hole marked by a
   // value of its own (a name, a figure, a string: its mark), and each mark then replaced by what fills it. So an act
   // read by a phrase is handed to the compiler as values, with no Kyr written between them; the phrase's words are

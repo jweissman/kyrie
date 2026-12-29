@@ -18,7 +18,7 @@
 --- country
   // Where each rover goes about.
   Relation roams(group, place). Relation roverDone(entity).
-  // The marches a road's band keeps to, where the country's roads go out, far from any town (OR-9580).
+  // The roads a road's band goes up and down (OR-12097), and the marches, where they go out, far from any town (OR-9580).
   Relation haunts(group, place).
   // The day the road's band last came on the company: it may come again on another (OR-9580).
   Measure rovedDay(group).
@@ -71,17 +71,18 @@
     Role "two lean grey wolves, keeping pace a long stone's throw off". Species wolf. Numbers 2. Level 1. Temperament territorial. Lair {home}.
     Warns "The two wolves stop on a rise and watch you, heads low. The nearer lifts its lip. They will not come closer if you go on your way.".
   }
-  Initially Set encounterXp({r}) to 40. Initially Assert peril({r}).
+  Initially Set encounterXp({r}) to 40. Initially Assert peril({r}). Initially Assert bandSort({r}, sort_beast).
   Initially Set roamOdds({r}) to 10.
   Entity {r}_comes: fact "Two grey wolves keep pace with you a long stone's throw off, now in sight and now gone.". Initially Assert comesAs({r}, {r}_comes).
 >> danger
 --- road footpads
   // On a long road, now and then, footpads (the owner, 24 November: "I'm fine with roads having a little more danger;
   // the world is starved for genuine danger as it is"). One such band to a country, going up and down a stretch of its
-  // roads; met by day, on the die of a leg there, as a rover is; and they keep to the marches, where the country's
-  // roads go out far from any town, and are met there one day in four. They come again on another day while they stand
-  // (OR-9580: met once a life over a few stretches, they had left thorn's 36 hours of road without a fight). They warn
-  // first: walked on past, they let you go; stood up to, waited out, or turned on, they fight.
+  // roads; met by day, on the die of a leg in the country beside them, as a rover is; and on those roads themselves,
+  // where a company that walks one is (OR-12097), and at the marches, where the roads go out far from any town, one day
+  // in four. They come again on another day while they stand (OR-9580: met once a life over a few stretches, they had
+  // left thorn's 36 hours of road without a fight). They warn first: walked on past, they let you go; stood up to,
+  // waited out, or turned on, they fight.
   Person {r} "two footpads" at {home} {
     Role "two hard-faced men with cudgels, who live off the road between the farms". Carries club. Ancestry {folk}. Numbers 2. Level 1. Temperament territorial. Lair {home}.
     Warns "Two men with cudgels step out of the hedge ahead and stand in the road.", "'Far enough,' says one. 'Turn about, or come on and see.'" said by {r}.
@@ -101,7 +102,7 @@
     Warns "Eyes in the dark, low down, two pairs and then three. The pack stands off at the edge of the light, heads low. They will let you go if you go on.".
   }
   Initially Set encounterXp({r}) to 60. Initially Assert peril({r}).
-  Initially Set roamOdds({r}) to 15. Initially Assert byNight({r}).
+  Initially Set roamOdds({r}) to 15. Initially Assert byNight({r}). Initially Assert bandSort({r}, sort_beast).
   Entity {r}_comes: fact "Out in the dark a wolf howls, close, and another answers it from across the way.". Initially Assert comesAs({r}, {r}_comes).
 --- night ghouls 1
   // Or the hungry dead, up out of an old burying-ground and going about the fields until light; they warn as the pack
@@ -111,7 +112,7 @@
     Warns "Two stooping shapes come up out of the dark ahead and stop when the light finds them. They hiss, and do not come on yet.".
   }
   Initially Set encounterXp({r}) to 60. Initially Assert peril({r}).
-  Initially Set roamOdds({r}) to 15. Initially Assert byNight({r}).
+  Initially Set roamOdds({r}) to 15. Initially Assert byNight({r}). Initially Assert bandSort({r}, sort_dead).
   Entity {r}_comes: fact "Ahead in the dark there is a sound of digging with bare hands, and then it stops.". Initially Assert comesAs({r}, {r}_comes).
 --- account
   // Whom the road's footpads answer to, and how those people settle it with a company that has put the two down, as the

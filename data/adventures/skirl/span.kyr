@@ -15,8 +15,8 @@ Module skirl "The Skirl" {
   Discovery ferry_known "Haldo Ebbet runs the rope ferry for six crowns, eight to a boat, and not the geese.".
   Discovery edmer_known "Edmer Quillfeather has waited at the west lip since the lamp was lit, with a speech that has a part about bridges.".
   // What the wedding wants of the company, once Philomena has said it.
-  Objective raise_span when knows(party, deadline_known) and state(span, down) and not hesperWilling(party) and not wedGone(party) and not ledRope(party) toward gwenllian by kitchen "The wedding is at dusk tomorrow, over the Skirl, and the Span goes up when the cantor is ready.".
-  Objective lead_over when not state(span, down) and partyGathered(party) and not wedGone(party) and not ledThin(party) and not ledOld(party) and not ledWhole(party) and not ledRope(party) toward odile by east_lip "The Span is up, and the wedding is waiting at the lip.".
+  Objective raise_span when knows(party, deadline_known) and not wedGone(party) until hesperWilling(party) or ledRope(party) or not state(span, down) toward gwenllian by kitchen "The wedding is at dusk tomorrow, over the Skirl, and the Span goes up when the cantor is ready.".
+  Objective lead_over when not state(span, down) and partyGathered(party) and not wedGone(party) until ledThin(party) or ledOld(party) or ledWhole(party) or ledRope(party) toward odile by east_lip "The Span is up, and the wedding is waiting at the lip.".
   Hazard span_gives "the Span giving way" means { Deal (3d6) physical damage to ally unless dexterity save against (12). }
   Initially Assert state(span, down).
   Rule thin_fades at east_lip when state(span, thin) and watch(clock) >= singAt(span) + 12

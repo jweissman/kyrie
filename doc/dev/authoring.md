@@ -9,13 +9,11 @@ forget the interface and become interested in what happens next? For the current
 [STATUS.md](../STATUS.md). For how a change is tested, gated and landed, see [workflow.md](workflow.md). For how the
 engine is built, see [architecture.md](architecture.md).
 
-**Read this first: the corpus has a word budget.** Everything a player can read (Kyr strings, scene speech, labels,
-told lines) is counted by `bun scripts/corpus-words.ts [--areas]`. The budget is 500,000 words, and the corpus holds
-about three times that. `test/corpus-words.test.ts` fails any change that adds words while the corpus is over
-budget. So **new words need room made first**: prune or decompose a story that is not working into reusable situations
-and kits (never delete it), write the fall back with `bun scripts/corpus-words.ts --write`, then add. The cheapest room
-is a line written out once for each of several places: a relation says which they are, and one line tells it of any
-(`Observe camp_view at ?p as feature when walkCamp(?p) "…"`, data/situations/walk/towns.kyr).
+**Read this first: a sentence is held, the whole is not.** The count of all the words (`bun scripts/corpus-words.ts
+[--areas]`) is reported and holds nothing for now (DR-551). What holds is how a line reads: its length, its sound, empty
+words, a phrase said again (the ratchets of test/small). The cheapest good line is still one written once for each of
+several places: a relation says which they are, and one line tells it of any (`Observe camp_view at ?p as feature when
+walkCamp(?p) "…"`, data/situations/walk/towns.kyr).
 
 **And this second: content counts when a life meets it** (DR-395). What is placed and never met is not yet in the game.
 [§10](#10-testing-content-cheaply) names the readings of led lives that show it.
@@ -160,9 +158,20 @@ tells of a hand at it: so say what was found in the state's words.
 Say whose a lock is, `Initially Assert keyholder(clerk, muniment_press).`: opened by force within their hearing, or picked
 under their eyes, it is answered by them, or by somebody who goes and tells them (`data/rules/roles.kyr`, OR-12574).
 Write no rule for it. With no keyholder it is nobody's, and nobody answers.
+How each answers is their disposition, which is read from the `Manner` and the `Calling` you give them and is never
+written (`leans` in `data/rules/people.kyr`, DR-504): proud or grim, stern; cheerful or jovial, easy; compassionate,
+timid; one who knows lore, locks or a stage, curious; anybody else, greedy. Ask it where a rule of yours should turn on
+it, `leans(clerk, lean_stern)`. A topic that has somebody agree to come along asks `not shuns(ros, actor)`.
 A fight seen is answered the same way (OR-12681). Say whom somebody answers to, `serves(doorward, castellan)`, and that a
 band lives off whoever comes by, `robs(chief)`, and write no rule for whoever was there. A company that was set upon
 (`assails`) is not held to have attacked.
+A thing that changes hands is written by moving who `keeps` it, both writes in the one rule, or by a shared act (`give`,
+`sell`). Each hand is then the world's to remember (DR-509): `handedOn(?had, ?took, book, ?h)`, and `heardOf(ffion, ?h)`
+of whoever was by. Never write either. Say what it was for beside the move, `Assert handedFor(book, reeve, short_count).`,
+a fact worded so that anybody could repeat it. Another story asks who has it, as far as somebody has heard, with
+`saidToHave(ffion, ?now, book)`. To have word come to somebody who was not by, say who of your own people passes it on
+(`passesTo(gwen, keeper)`) or hears whatever is said beside them (`overhears(gwen)`); they do it once they stand together.
+A `Give` out of a talk, of a thing nobody was said to keep, leaves no record.
 Someone hurt whom the company may tend says so, `Initially Assert suits(brother, treating).`, taken back once they are
 tended: any cure then answers the act that changes them, and its `Result` is told. A catch made not to look like one asks
 `capable(actor, lockwork) or capable(actor, catches)`, which Detect Secret Doors answers (OR-11120).
@@ -208,7 +217,9 @@ Action heave "Put your shoulder to the wheel" at road before cart {
   be put again whatever its words: write `once only` where its subject can go.
 - `for 12 gold` sets a price, paid to the one it is `with`, or spent.
 - `Resolve check(actor, persuasion, dc_fair).` makes it a check; `On failure { … }` and `Otherwise "…"` say what a
-  failure does and tells.
+  failure does and tells. One an aim turns on is led twice, and then again once the company has slept or its chance is
+  better (somebody who does it better, a tool, a difficulty eased); until then the page says that it failed, and leads
+  to other work. So a check needs no second way written only against a stop.
 - `Speaker nell.` names who answers, for an act that is a word said to someone.
 - `Make { Place shelter "a lean-to" is room within site. … }` in `On success`, `On failure` or `On discuss` puts a
   place, a way or a thing in the world that was not there (manual, "`Make { … }`"). People are not made: `Bring` someone
@@ -244,6 +255,8 @@ Milestone vigil_milestone "sat up with Hesper through the dark" worth 60 when ke
   are six watches to the hour. In a world, a country's days are counted from the first morning after it is reached, and
   its hour is the world's. An ending waits for the company to have come there, without being told to. People who keep
   hours, one or a procession, are a `Route` (`Route walk for rector, mabyn priority 5 { ford "…" at ford from hour 13. }`).
+  A leg `from watch 0` is from the first, on the night a company comes as well; `watch(clock) >= 0` is not so until that
+  first morning.
 - `Observe` is what a place shows while its condition holds; `teaches` makes seeing it knowing it. A sign is told
   each time it holds; ambience is told the first time.
 - `Objective` is an aim the company is told it might pursue (`toward <place or person>` gives it a lead). For someone
@@ -253,14 +266,19 @@ Milestone vigil_milestone "sat up with Hesper through the dark" worth 60 when ke
   the page says that it waits, and until when where the clock or the story's own count of days gives it. Condition
   aims on what the company *knows*, never on what happened out of its sight.
   What stands beside a `not` is taken for the aim's guard, and only the `not` for its end: `drained() and not
-  lifted(grate)` is for lifting the grate. Where that is the wrong way round, or there is more than one `not`, say the
-  end: `when knows(party, grant) and not tollDeaf(party) until not state(chain, up)` is held while the one holds and the
-  other does not, and the page leads to what brings the end about and to nothing else. A script says it the same way
-  (`; when …; until …; toward …`).
+  lifted(grate)` is for lifting the grate, and is said to be met as an act of the company's lifts it (never as the
+  hour does). Where that is the wrong way round, or there is no `not` or more than one, say the end; without it the
+  page can say only "Your aim is over", and test/small/aims-ended-told refuses it. `when knows(party, grant) and not
+  tollDeaf(party) until not state(chain, up)` is held while the one holds and the other does not, and the page leads
+  to what brings the end about and to nothing else. A script says it the same way (`; after …; when …; until …; toward …`).
   Give the steps of one errand one end: as the first is done and the next comes to be held, the page follows on into it,
-  and nothing is said to be lost. Steps with ends of their own are named alike but for the last word (`chain_ask`,
-  `chain_tell`), and the page goes on from one to the next by that. An end that is someone's being in a place
-  (`until at(dova, dock)`) is led to by the acts that take them there.
+  and nothing is said to be lost: `ask_her when agreed(party) and not knows(party, cores) until kept(dova)`, and then
+  `tell_him when agreed(party) and knows(party, cores) until kept(dova)`. Steps with ends of their own go on from one to
+  the next where the next is the one aim that the same act brings to be held. Where it brings several, say which is next:
+  `Objective child_carry after child_hear when …`. What two aims are called ties nothing.
+  `bin/kyrie inspect --why process <campaign> <aim> [step …]` says which was followed and why, and where none was,
+  what to write. An end that is someone's being in a place (`until at(dova, dock)`) is led to by the acts that take
+  them there.
   An aim toward somebody who moves on is led by what the company has been told of them: a fact that says where they
   are, `Initially Assert tellsWhere(seen_at_ford, rector, ford).`, taught by whoever saw them go; once they are gone
   from there too, a `Rule` asserts `stale(seen_at_ford)`. With none, the page has no way to lead to them.
@@ -321,8 +339,12 @@ one part's forms; `data/openings/oubliette/opening.scene` is the fullest example
    incident that must be resolved; `turn:` and `done when` close it; `left:` says what stands where it is given up. A
    core `resolved when` one thing `or` another, each of them some act's doing, is a choice of ends: the page has a row
    for each, and none of them in the aim's gold (OR-11112).
-4. **`## Aims`**: `id: what the company is told; when <words>; toward <place or thing>`. Each lowers to an
-   `Objective`.
+4. **`## Aims`**: `id: what the company is told; when <words>; until <words>; toward <whom, or a place or thing>`. Each
+   lowers to an `Objective`. For someone not yet found, say by where they are gone in after (`toward Mara Venn by the
+   square`). The page finds the way to an act by what the act is asked for, so a story led from its road to its ending is
+   a chain of small aims, each `until` one thing that one act does, and a wait for an hour is an aim of its own (`toward
+   party`). What would spoil the aim goes in its `when … not …`, never in its `until … or …`, where the page would lead
+   to it (OR-13200).
 5. **`## Places`, `## Ways`, `## Things`, `## Cast`**: the sets and the people. A way is `<its words>: a stair from the
    pit to the cellar, 20 minutes, open when <words>`, with a `shut:` line. A thing lists its states and its changes
    (`* Cut the bell-rope [taut to cut; when …; refused: …]`). A cast head is `NAME: Their Name, what they are (in the
@@ -346,17 +368,27 @@ one part's forms; `data/openings/oubliette/opening.scene` is the fullest example
    against 11`. Acts in parentheses are glossary phrases or Mercy phrases from `data/rules/scene.mercy`: `(Wenna joins
    you)`, `(+30 gold)`, `(pay Widow Arkle 6 gold)`. A choice is named by its label, so other words make it another act:
    one that something reads (`done(<act>)`) says its own name, `[id slip_out; once; …]`, and is refused until it does.
-   A difficulty has one number, said once or said the same each time.
+   A check asks one of these: astronomy, brawn, climbing, concentration, deception, digging, insight, intimidation,
+   lockwork, lore, mathematics, mending, perception, performance, persuasion, rites, stealth, trapwork, tumbling,
+   wayfinding, woodcraft (or a capability of your module's own).
+   A difficulty has one number in all the module's pages: `against his pride 14` in one choice and `against his pride 15`
+   in another is refused, and the second wants words of its own (`against his temper 15`).
+   A page writes its choices all with `*` or all with `>`, never both: a talk with topics and one check in it is two
+   pages with the same person. In a `*` bracket, `when`, `if` and `unless` take what they take on a `>` line, a phrase
+   (`if you know nose_clue`) or a condition of the world's (`when knows(party, nose_clue)`).
    On a `>` line a bare label ends at its colon, and what follows is told as it is taken; a colon of the label's own
    wants quotes, `> "Proclaim: the masks are off"`. What cannot be taken back is asked first, `[grave: That is one of
    your three.]`. A few of something to spend, three decrees or three matches, is a kind the company holds, `(-1
-   decree)` by each act: it shows among their things, and an act it cannot pay for is not offered.
+   decree)` by each act: it shows among their things, and an act it cannot pay for is not offered. Whether they have
+   one of a kind is `holding(party, decree)`; `carries(party, long_key)` asks for one thing declared by itself (`Item
+   long_key …`). Each is refused where the other is meant.
 8. **Beats**: `* when <words>:` lines the page plays itself when they come to hold.
 9. **Talk pages**: `SCENE cavel-rubbing with cavel`, then topics as `> [once] Ask Brother Cavel what the rubbing came
    off`, speech below, and `(learn bell_borrowing)` to teach (`data/goings-on/factors/cavel.scene`). A question that is
    theirs to put, and not the company's, is `> [id captain_who] [asks] Who you are`, put as they are spoken with; what
    may be said to it is `> [answers captain_who] Say nothing`, one answer and no more. A choice that takes time, or
-   whose `OTHERWISE:` does something, is an act with them, offered in the same talk.
+   whose `OTHERWISE:` does something, is an act with them, offered in the same talk. How long is `(an hour)`, `(2 hours)`
+   or `(30 minutes)`, with `time` before it if you like.
 10. **Thing pages**: `THING egg: the egg, at loft`, then what is seen of it in each state, the first how it begins:
    `HALF FULL. …` is `(egg is half_full)` in an act and `[if egg is half_full]` in a guard. A state is a name of the
    module, so no person or place may have it too. A thing is moved as a person is, `(Assert at(egg, barn).)`, and is
@@ -462,7 +494,8 @@ Situation ditched "A cart in the ditch" at road {
 
 **What the tools show.** `bin/kyrie inspect --why process <campaign> <situation> [step …]` tells its record: where it
 is written, who takes part, its phases, `cart waits on horse`, `cart served by heave`, the phase now, and each step
-that advanced it. `bin/kyrie inspect --why command <campaign> [step …]` tells each command played:
+that advanced it. Of an `Objective`, by its id, it tells what ended it, which aims could have followed and which did.
+`bin/kyrie inspect --why command <campaign> [step …]` tells each command played:
 the act and the line it is written at, who it bound, the incidents it served and resolved, the phases it moved, every
 fact it changed, and what was told. From the walk-through in §11:
 
@@ -488,7 +521,9 @@ politely forever.
 ## 6. Talk
 
 Conversation as it stands: a person has topics; the company opens a talk with them; the page draws that person's
-topics alone and their leave-taking. Long answers are said three things a turn, the rest asked for
+topics alone, and beside them the way out of the talk. A talk is over with the last thing there is to say, or with
+anything done that is not theirs (`src/campaign/talk-over.ts`), so a rule that waits for `not addressed(them, party)` goes
+off then; a line of theirs for it is a `Farewell`. Long answers are said three things a turn, the rest asked for
 (`doc/features/I-play/talk-focus.feature`). It is moving toward one scrolling page and then an engine-owned dialectic
 (OR-149, OR-165); write topics and acts, not page layout.
 
@@ -516,6 +551,12 @@ topics alone and their leave-taking. Long answers are said three things a turn, 
 - **Questions.** A topic put `once` is a question; topics `answering` it are its answers, offered under "Your answer".
   A question whose condition is `addressed(nell, actor)` is put by the person when greeted. An action with their
   `Speaker` that `Requires asks(nell, actor)` is an answer that may not come off (manual §5).
+- **Trials.** A `Riddle` is a question put by someone with its answers, one said `rightly`. An answer may be tried
+  instead: `Answer lift "Lift it" by check(actor, brawn, dc_fair) "It comes up." otherwise "It stays.".` Each is a
+  row with its odds; the trial is met once, solved where the check is made and answered wrong where not; `Again`
+  gives a second try on new grounds. Three ways at most, by three faculties (test/trial.test.ts).
+  One to read: Honoria's arm-wrestling (data/goings-on/circus/art.kyr). Keep a way's label short, so that its odds
+  fit beside it on a phone.
 - **Promises.** `Promise id "…" to person kept when … broken when …`, made by an act or topic asserting
   `promiseMade(id)`; it stands as an aim until kept or broken (manual, "A promise made").
 - **A person with much to say** goes in a `.persona` file: front matter (person, name, at, role, people, pronouns,
@@ -578,8 +619,15 @@ wrong at its line.
   grew), and whose talk it is (`inn_talk`, `shop_talk`, `shrine_talk`). A day later that person in each of the two towns
   nearest has heard of it (`heardOf(who, rim_off)`, which any rule, topic or greeting may read) and can be asked what is
   said of the place. One with words of their own for it has a Topic of yours: add `Assert ownWords(near, rim_off).`
+- In a scene, that is the mark of how it ended, and needs no other: the glossary says `the fine is paid: noised(fine_paid,
+  home, inn_talk)`, the act `(the fine is paid)` makes it so, and every page reads it. Who has been told is `[if you have
+  yet to tell near of heifer out]`, never a flag (data/situations/pound-heifer).
+- What somebody believes, and is wrong in, is a claim they hold (`claims:`), and what tells against it a fact that
+  `refutes` it: `(you tell keeper of short)` shakes them a degree, a second fact has them let it go, and `(the farmer
+  carries word to {keeper})` has one person take what they hear to another (data/situations/founders-bushel).
 - An element's own Kyr is a few plain shapes (a Person has no hours, a place no things). What changes, or goes by the
-  clock, belongs in the situation it stages, which is ordinary Kyr (data/situations/pound-heifer).
+  clock, belongs in the situation it stages, which is a scene or ordinary Kyr (data/situations/pound-heifer,
+  data/situations/peat-man).
 - Its specs: the story in a Tiny world (test/picayunes), its line in `Wild.plays` (test/wild-meetings), and
   test/lake-elements, which holds every chain to the same.
 - It moves nothing drawn before it, but a country that has it is another world: a kept trace there is re-pinned (§10).
@@ -623,7 +671,10 @@ tables, and state what they `provides` and `claims`. A slot's three are asked to
 (`?home`) is one thing throughout them, and nothing to the next slot, so what a later slot needs is bound by a slot of
 its own; a slot may name only those before it (OR-10485).
 **Adventures** are installed as provinces of the first country
-(`data/adventures/countries.json`; `bin/kyrie countries --diff` shows what a change moves). The reference game itself
+(`data/adventures/countries.json`; `bin/kyrie countries --diff` shows what a change moves). What is told of one at home
+once it is over stands there too, as its `after`: `talk`, `told`, and under `by` each way it may go with the `endings`
+that are that way; an ending no way names falls to the first two. The adventure's own files say nothing of it
+(OR-13245). The reference game itself
 (the first town, its woods and the first deep) is mostly generated: `src/world/reference-settlement.ts`,
 `data/generation/town/` and `deep/`, and `data/origins/reference.kyrt` for what each reason opens there.
 
@@ -667,11 +718,22 @@ origins, not adventures.
 An author's own choice goes under `places` in `scenery.json`. Indoors and underground places are painted from within. A
 person's portrait is chosen by calling (`Role`), not by name: portraits show callings. A child's Role says the years
 ("a girl of nine"), or a grown sitter is painted. Commission a painting only for a calling the corpus lacks. The
-owner's sitters (`assets/sittings`) are chosen before the old masters for whoever they
-fit: record what a new one shows and the callings it sits for in `data/paintings/seen.json` (and a child's years, the
-fewest and the most: a child sits only for somebody whose words say a number between them), cut it out with
-`python3 scripts/sitters-cut.py`, look at the copy over light and dark, and count what goes against people's words with
-`bun scripts/likeness-census.ts`. `bin/kyrie suggest paintings [--terrain t]` lists painted places no place uses yet.
+owner's sitters (`assets/sittings`) are chosen before the old masters for whoever they fit. A new one is brought in so:
+
+1. Record in `data/paintings/seen.json` what it shows, how far down the face is, the callings it sits for, where it
+   looks (`gaze`: left, viewer or right, as whoever looks at the picture sees it), and a child's years, the fewest and
+   the most (a child sits only for somebody whose words say a number between them). One painted from further off than
+   the rest has `near`, the part of the picture that brings it to their distance.
+2. `bun scripts/bg-import.ts`, then `bun scripts/paintings.ts assets/portraits`.
+3. Cut it out with `python3 scripts/sitters-cut.py`, which measures where its paint is too (`data/paintings/paint.json`:
+   a page sets a figure by that), and look at the copy whole, over light and dark. One on a lit ground
+   wants a matte in `assets/mattes`: the script's header says how those were made.
+4. Where it could be of a company, write its callings in `data/paintings/company.json` and make its figure with
+   `python3 scripts/sitters-figures.py`, which sets every head level and of one size. Name it there under `heroes` if it
+   could be the hero of a life, and under `standing` as low, middling or high: whoever is played is painted by these.
+5. Count what goes against people's words with `bun scripts/likeness-census.ts`.
+
+`bin/kyrie suggest paintings [--terrain t]` lists painted places no place uses yet.
 The images live in `assets/` (not in sparse worktrees); [the registry](../paintings/registry.md) is generated.
 
 **The books' opening plates.** A picture in `assets/illustrations` opens one chapter of the encyclopedia: name it in
@@ -707,8 +769,10 @@ expect(t.journey.offers('Put your shoulder to the wheel')).toBe(true);
 package (a `Thing` needs `probing`). Omit it to load every shared rule (slower).
 
 **Lint and compile.** `bin/kyrie compile <module.kyr>` prints the lowered module or the error at its line.
-`bin/kyrie lint <campaign.json>` loads and lints a campaign in seconds; `--world <seed>` lints a whole generated
-world (about 90 s). `bin/kyrie scene lint <file|dir>` lints scripts.
+`bin/kyrie lint <campaign.json>` loads and lints a campaign in some four seconds, and `bin/kyrie lint <file.kyrt>` one
+template by its grammar in one or two, which is enough for a line added to it; `--world <seed>` lints a whole generated
+world (about 20 s). `bin/kyrie scene lint <dir>` lints a module's scripts, all of them at once: one named alone takes
+what its neighbours declare for unknown (OR-12944).
 
 **Play by the labels a player sees.**
 
@@ -744,7 +808,7 @@ Spec paid "the way down is shut until Malvane is paid" seed "halcyon-paid" {
 
 | Step | Does |
 |---|---|
-| `Play "…", "…".` | takes each choice by its label, or a walk of `specs/walks.json` by its name (`Play arrive.`) |
+| `Play "…", "…".` | takes each choice by its label, or a walk of `specs/walks.json` by its name (`Play arrive.`); `">green"` goes to a place by its id, however the page words the way there |
 | `Fight "…".` | takes a choice that begins a fight, and fights it out |
 | `Roll pass.` / `fail.` / `free.` | how every check comes out from here on; `free` gives the die back |
 | `Coin 12.`, `Give lamp to party.` | the company's coin, or a thing, without the steps that would |

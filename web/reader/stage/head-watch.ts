@@ -1,7 +1,9 @@
-// The place's head fitted (HeadYield) as the page is drawn, and again as it changes: the page's size, the rows' and
-// each paragraph told's; and what is told or offered within the frame (its words said first, its rows after), once a
-// frame; and the rail's lenses taken up or put away (its class), which moves the head under them on a phone (OR-9600).
+// The place's head fitted (HeadYield) as the page is drawn, and again as it changes: the page's size, its bar's, the
+// rows' and each paragraph told's; and what is told or offered within the frame (its words said first, its rows
+// after), once a frame; and the rail's lenses taken up or put away (its class), which moves the head under them on a
+// phone (OR-9600).
 export class HeadWatch {
+  private static readonly parts = '.world-bar, .focus > .glance > .do-col, .focus > .glance > .told-col > *';
   private readonly seen: ResizeObserver;
   private readonly changed: MutationObserver;
   private at = 0;
@@ -26,7 +28,7 @@ export class HeadWatch {
     this.was = this.fit();
     this.seen.disconnect();
     this.seen.observe(this.el);
-    for (const part of this.el.querySelectorAll('.focus > .glance > .do-col, .focus > .glance > .told-col > *')) {
+    for (const part of this.el.querySelectorAll(HeadWatch.parts)) {
       this.seen.observe(part);
     }
   }

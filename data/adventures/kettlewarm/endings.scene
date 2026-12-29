@@ -1,0 +1,44 @@
+---
+id: kettlewarm
+title: The Wake at Kettlewarm
+cast: brazier (the Brazier, she)
+---
+ENDING e_rose: The Forty-Second Slaying when leaves(party)
+*'Go?' says the Brazier. She turns the word over, as one turns a coin that turns out to be foreign. 'No one has said that to me in nine hundred years. They tell me to stay or they tell me to die, and you have been very kind.'*
+*She lifts her head out of the dale, the whole length of her neck, and the ribs go with it, and the village comes out of her folds like a loaf out of a cloth.*
+BRAZIER. Wystan Ullage. You have slain me forty-one times, and I should like you to try a forty-second.
+*The old man in his father's armour, with a bread-peel for a lance, is on her neck before anyone has seen him go. He is shouting something. It is not clear that it is a battle-cry.*
+*She goes up out of the dale in one stroke, with the lanterns flickering after her, and the warm goes out of the stone like a tide, and does not come back. Down in the Rows the glass begins to fog the wrong way.*
+[when pact(party)] *In the morning Marjory Hartle lights the kiln, and the flue ticks, and it is a dull little warmth. Hettie's book is full to the margins. Dill has the bakery, and sells a loaf a day with a thumb-print in it, and says that it is for somebody who will come back.*
+[when not pact(party)] *By the first frost the Rows are dead, and Hettie Thurrow has the carts out. The Hall of Gaunt writes twice. The dale goes down the road in the grey, house by house, behind a cart with a bakery's peel nailed to the side of it, and nobody quite looks up.*
+[when quailOut(party)] *Odalys Quail stands on the steps the whole time, in her black gloves. When the shadow goes over the dale she looks up, and she does not look down until it is gone.*
+---
+ENDING e_slept: Good Morning when stays(party)
+*'Then I shall be dead,' says the Brazier, 'firmly. You will say so to the Hall, and to the Ri's assessors, who will come now. You will have no use for a thing that is neither a wall nor a kettle, and I find I am looking forward to it.'*
+*The lid comes down. The heat comes in a long breath, and holds, and settles, and that is all.*
+BRAZIER (very faintly). Bring bread. Not too hot.
+*By Candlemas the Rows are on their own kiln, and the glass has a smell of charcoal in it that nobody likes and everyone is proud of. The wake does not end. It is kept, at the Ribs, in shifts of an hour, in the hearing of the whole dale, and what is said at her side is no longer a eulogy. A child goes up each morning with a slate, and tells her the tune was wrong.*
+[when quailOut(party)] *Odalys Quail sends the Hall a report that the carcass could not be read. She does not return the Reeve's advance. She comes up the road in the spring, with a loaf, and sits her shift.*
+[when gaulBluffed(party)] *Wystan Ullage takes the midsummer pageant down from the wall and puts it back up. He does not slay her that year. He sits at the foot of the ribs in the armour, with his visor up, and tells her about the weather.*
+---
+ENDING e_leftToHer: Her Own Mind when leftToHer(party)
+*She lies a long time with the eye open. Then, as one lays down a thing one has carried further than one meant, she says, 'No. I will do it myself.'*
+[when heardTruths() >= 4] *She sets her head down in the dale, among the houses, and the warmth goes on as it was. She says nothing more about it, and neither does anyone else. It is understood in Kettlewarm from that night that she is dead, and a good neighbour, and that she heard what they said.*
+[when heardTruths() < 4] *She goes up out of the dale by herself in the dark, without any pageant, and the village is left holding its lanterns in the cold. Nobody has said what she needed to hear, and you are not sure whose fault that was, and neither is she.*
+---
+ENDING e_cut: The Third Stroke when cutSeen(party)
+*The crew goes up the Ribs at dusk by the light of a hundred lanterns, with Gaul at the head and the knives in their rolls, and the whole dale stands at the foot of the stair and watches, because it is the custom.*
+*They set the first strip of hide on the first barrel, and it comes away as clean as a boot from a boot-tree. At the second the whole of her moves, and nobody on the stair thinks it is the wind.*
+*At the third stroke the heart stops in the middle of a beat. For one moment the Ribs go warm all over, the breath of a very large animal letting go of something. Then the warmth goes out of the stone.*
+BRAZIER (very quietly, to nobody). Oh.
+*The Reeve sells her to the Hall by candlelight, and the money buys the dale a road out of it. Quail sits at the end of the stair with her gloves in her lap. Dill counts for an hour, and then another, and does not make a mark.*
+[when knows(party, heartbeat)] *You knew, and it was not enough, and there will be days you will tell yourself it was.*
+---
+ENDING e_away: Told Standing Up when cutBegun(party) and not cutSeen(party) and within(party, country)
+*The road comes over the shoulder of snow, and the snow goes on down the other side of it, as far as the square.*
+*They cut her at the third dusk, while you were elsewhere. Hettie Thurrow tells you so standing up, with her hat in her hands.*
+HETTIE. She was alive at the third stroke. I heard her. She said oh.
+*She puts the hat back on.*
+HETTIE. I have had four hundred people tell me it was the wind.
+[when knows(party, heartbeat)] *You had heard her heart, and had gone back up the road.*
+---

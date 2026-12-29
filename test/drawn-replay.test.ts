@@ -44,8 +44,10 @@ describe('a game in a generated world', () => {
     // as the page begins one (OR-7850): the replay draws it so again.
     expect(transcript.drawn).toEqual({ party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }],
       origin: 'wanderer', lazy: 'frame' });
-    // Its three commands, and what the world held through the first frame taken up by a step of its own before them.
-    expect(transcript.steps.filter(x => !PlaySession.taking(x.command)).length).toBe(3);
+    // Its three commands, the aim the way into the town takes up as it is gone by (OR-13284), and what the world held
+    // through the first frame taken up by a step of its own before them.
+    const [waited, took, ...on] = transcript.steps.map(x => x.command).filter(x => !PlaySession.taking(x));
+    expect([waited, took, on.length]).toEqual(['wait', 'follow:origin__work', 2]);
     expect(session.canonical()).not.toContain(process.cwd());
     const dir = mkdtempSync(join(tmpdir(), 'kyrie-replay-')), file = join(dir, 'a1.transcript.json');
     try {

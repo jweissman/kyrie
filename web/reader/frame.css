@@ -25,7 +25,7 @@ html, body { overflow: hidden; }
   background: radial-gradient(ellipse 70% 65% at 50% 50%, transparent 0%, rgba(10, 11, 14, .55) 55%, var(--ground) 100%),
     linear-gradient(180deg, var(--hour), transparent 55%); }
 .frame { position: relative; width: var(--frame-w); height: var(--frame-h); background: rgba(18, 19, 24, .94);
-  border: 1px solid var(--edge); box-shadow: var(--shadow-stage), 0 0 0 1px rgba(0, 0, 0, .6);
+  border: 1px solid var(--edge); box-shadow: var(--shadow-stage), 0 0 0 1px var(--black-55);
   overflow: clip; isolation: isolate; }
 /* The stage's corners, drawn in gold: its bounds marked, not boxed. */
 .frame::after { content: ''; position: absolute; inset: -1px; pointer-events: none; z-index: 20;
@@ -86,14 +86,17 @@ html, body { overflow: hidden; }
 /* The title's composition (OR-12571; the owner, 27 December: "a very simple layout"): the name, and the ways in under it
    in words, about the screen's middle, and nothing else on it but the rail's marks. The name stands where it does with
    one way in or two. */
-:root { --title-name: clamp(46px, min(15.4vw, 17vh), 118px); --title-way: 48px; --title-gap: clamp(20px, 6vh, 56px); }
 .title-menu.simple { width: auto; margin-top: calc((100vh - var(--title-name) * 1.1 - var(--title-gap) - var(--title-way) * 2) / 2); }
 .title-page[data-mode="title"] .title-main { align-self: start; }
 .title-menu.simple .mark { margin: 0 0 var(--title-gap); font: 400 var(--title-name)/1.1 var(--told); letter-spacing: -.02em;
   color: var(--ivory); text-align: center; white-space: nowrap; }
 .title-menu.simple ul { gap: 0; justify-items: center; }
-/* The embers on the title keep to its foot, clear of the name and the ways in. */
-.title-page[data-mode="title"] .motes { mask-image: linear-gradient(180deg, transparent 52%, #000 92%); }
+/* The embers on the title keep to its foot, clear of the name and the ways in. New Game lets them go as stars over
+   the whole page (DR-533): the same veil drawn up off them, slowly, and let down again on the way back, so that no
+   spark is there or gone at once (stretched twelvefold from the foot, only its clear end is over the page). */
+.title-page .motes { mask-image: linear-gradient(180deg, transparent 52%, #000 92%); mask-repeat: no-repeat;
+  mask-position: 0 100%; mask-size: 100% 1200%; transition: mask-size 1800ms var(--ease); }
+.title-page[data-mode="title"] .motes { mask-size: 100% 100%; }
 /* A kept game that could not be opened, said plainly under the ways in (OR-300): words, neutral, never a row. */
 .title-menu .title-told { margin: 14px 0 0; font: 400 14px/1.5 var(--told); color: var(--dim); text-wrap: pretty; }
 /* The title's rail (OpeningPages.rail, OR-4850): Options, a hammer, and the encyclopedia, a book, at the corner where
@@ -103,7 +106,7 @@ html, body { overflow: hidden; }
   bottom: max(calc(var(--safe-y, 24px) + 2px), calc(env(safe-area-inset-bottom) + 16px)); display: flex; gap: 8px; }
 .title-rail .rail-mark { width: 44px; height: 44px; color: var(--dim); }
 .title-rail .rail-mark:is(:focus-visible, [data-considered]) { color: var(--ivory);
-  background: rgba(236, 230, 217, .05); outline: none; }
+  background: var(--ivory-4); outline: none; }
 /* The ways in are the game's own rows (ChoiceRow's grammar: a mark at the left, the words, a quiet line under them),
    centred under the name: a row's ground and edge at rest, so that each reads as a choice and not a link (IG-16). The
    one the hand or the keys are on is lit at once in the row's tint, its words full; pressed, deeper; nothing slides to
@@ -115,7 +118,7 @@ html, body { overflow: hidden; }
    OR-4850): two rows, larger than any menu's, the tallest in the game and further apart, their words in capitals a
    size up; nothing else on the title is pressed but the rail's two quiet marks. */
 :root .title-menu .way-in.choice-row.choice-row { justify-content: flex-start; padding: 0 14px 0 30px;
-  color: rgba(236, 230, 217, .8);
+  color: var(--ivory-90);
   --row-tone: rgb(236, 230, 217); }
 :root .title-menu .way-in.choice-row.choice-row > .row-label { font: 500 15px/1.2 var(--do); letter-spacing: .26em;
   text-transform: uppercase; padding-left: .26em; }
@@ -123,7 +126,7 @@ html, body { overflow: hidden; }
    touch's height. */
 :root .title-menu.simple .way-in.choice-row.choice-row { width: auto; height: var(--title-way); min-width: 200px;
   justify-content: center; padding: 0 26px; background: none; border-color: transparent; box-shadow: none;
-  color: rgba(236, 230, 217, .72); }
+  color: var(--ivory-78); }
 :root .title-menu.simple .way-in.choice-row.choice-row > .row-mark { left: 4px; top: 13px; bottom: 13px; }
 :root .title-menu.simple .way-in.choice-row.choice-row > .row-label { font-size: 14px; letter-spacing: .26em;
   padding-left: .26em; }
@@ -138,14 +141,14 @@ html, body { overflow: hidden; }
 /* The embers are a field of particles drawn on a canvas (EmberField, EmberLoop; OR-2224): heat rising and cooling to
    the night's blue-white (OR-530), near and far, blown in the wind (OR-1803). Every colour of it within grey's range. */
 .motes canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-/* Creation's curtain (the owner, 27 November: "black curtain and embers"; OR-1800), the frame's backdrop for every
-   page of the making: the dark the height of the screen, one flat dark, the embers going up before it. No folds caught
-   in bands of light (OR-2224), no light from below, no vignette (the owner's play, 29 November: "Still seeing weird
-   highlighting/backlights on title and creation pages -- just the embers on darkness I think is fine, we don't need
-   highlights as well"; OR-2516): the depth is the embers'. Still: nothing of it moves but the sparks, no painting and
-   nothing panned or zoomed. Neutral throughout. */
-.curtain { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; background: #060607; }
-.curtain .motes { z-index: 1; }
+/* The night sky behind every page of the making (the owner, 28 December: "Maybe the 'cosmic' background should be for
+   _every_ page in the painted creation flow"; OR-13303), the frame's backdrop from its first step to setting out: the
+   one sky (SkyCanvas), on the night's flat dark. No light from below, no vignette, no glow and nothing that twinkles
+   (OR-2516, OR-2510): its stars are points, and the galaxy's band the only light in it. Nothing of it is panned or
+   zoomed but by the hand on the signs' ring. At New Game it comes up out of the dark, slowly, after the title's sparks
+   (Backdrop.Night, DR-533). */
+.night { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; background: var(--night); }
+.night[data-rising] { animation: fade-in 4s ease-in both; }
 /* The opening (OR-4852): the stab, going out to the dark; then the title cut to, whole and at once, its name, its rows
    and its rail never one before another and never faded; only the embers come up out of the dark behind it. Nothing
    of the page arrives by a fade, back from Options or anywhere else. */
@@ -201,12 +204,12 @@ html, body { overflow: hidden; }
 @keyframes rays-open { from { transform: scale(.32) rotate(-9deg); } to { transform: none; } }
 @keyframes words-struck { from { opacity: 0; } to { opacity: 1; } }
 @keyframes ident-out { 0%, 99.9% { opacity: 1; } 100% { opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .title-page *, .sky-page *, .ident, .shell .ambient { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .title-page *, .sky-page *, .ident, .shell .ambient, .night { animation: none !important; }
   .motes { display: none; }
   .title-page * { transition: none !important; } }
 
-/* ---- Creation: the cards and almost nothing else (OWN-14). The whole screen, as the title is: the curtain behind it
-   and the embers before it (OR-1800), no painting. One question, at the same height on every page so that Continue does not move
+/* ---- Creation: the cards and almost nothing else (OWN-14). The whole screen, as the title is: the night sky behind it
+   (OR-13303), no painting (OR-1800). One question, at the same height on every page so that Continue does not move
    it; its cards centred beneath, all of one proportion; the chosen card's sentence, Details and Continue; Back and Set
    out now quiet words in the corners. What is longer than the screen scrolls, downward, with Continue kept in sight
    at the foot. ---- */
@@ -232,7 +235,7 @@ html, body { overflow: hidden; }
   background: color-mix(in oklab, var(--ivory) var(--tint-hover), transparent); }
 :is(.creation-edge .edge-mark, .edge-mark.whole-sky) .rail-glyph { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; }
 /* Setting out, in its words (OR-120): the same quiet round drawn long about them, never a glyph alone. */
-:is(.creation-edge .edge-mark, .edge-mark.whole-sky).worded { width: auto; padding: 0 16px; border-radius: 20px; font: var(--t-aside);
+:is(.creation-edge .edge-mark, .edge-mark.whole-sky).worded { width: auto; padding: 0 16px; border-radius: var(--radius-pill); font: var(--type-aside);
   letter-spacing: .04em; white-space: nowrap; }
 /* The life chosen so far, its emblems in a small row in the corner, the likeness last once it is settled. */
 .signature { position: absolute; right: var(--safe-r); bottom: var(--safe-b); margin: 0;
@@ -252,14 +255,6 @@ html, body { overflow: hidden; }
 .creation .how { text-align: center; font: 400 14.5px/1.5 var(--do); color: var(--dim); max-width: 46em; margin: 0 auto 14px; }
 
 .creation .card:is(:hover, :focus-visible) { outline: none; }
-.creation .card:is(:hover, :focus-visible, :active)::before { display: block; }
-
-/* Chosen is the strong edge on an unchanged ground, its words and emblem at full strength; the others recede in their
-   words and emblems, never in the ground, and come back under the hand. Lit by the hand is a wash beneath the words and a
-   hair of edge, never a lighter card (the owner, 15 November: the card chosen had been the paler one, hard to read, and
-   selection felt inverted). */
-.creation .cards:has(.chosen) .card:not(.chosen) :is(.card-name, .card-line, .glyph) { opacity: .6; transition: opacity var(--quick); }
-.creation .cards:has(.chosen) .card:not(.chosen):is(:hover, :focus-visible) :is(.card-name, .card-line, .glyph) { opacity: 1; }
 
 .card .glyph { width: 48px; height: 48px; flex: none; fill: none; stroke: var(--ivory); stroke-width: 1.6;
   stroke-linecap: round; stroke-linejoin: round; transition: stroke var(--quick); }
@@ -293,7 +288,7 @@ html, body { overflow: hidden; }
 /* How you present: three words in one rule-edged row, the chosen gold. The names your people give: up to six at a
    roll, in rows of three tablets of one width, read as a table and not a row of filters; the one you bear edged in
    gold, the one that waits in an emptied name edged faintly; Roll again beneath them, after a small die. */
-.presenting { display: inline-flex; margin: 0 0 clamp(8px, 1.8vh, 18px); border: 1px solid var(--edge); border-radius: 2px;
+.presenting { display: inline-flex; margin: 0 0 clamp(8px, 1.8vh, 18px); border: 1px solid var(--edge); border-radius: var(--radius);
   background: rgba(16, 17, 22, .6); }
 .presenting button { all: unset; box-sizing: border-box; cursor: pointer; padding: 10px 16px; font: 500 11px/1 var(--do);
   letter-spacing: .2em; text-transform: uppercase; color: var(--dim); -webkit-tap-highlight-color: transparent;
@@ -316,7 +311,7 @@ html, body { overflow: hidden; }
 .frame > .opening:not(.title-page) > main { max-width: 62rem; margin: 0 auto; }
 .frame > .opening.loading { display: grid; place-items: center; text-align: center; }
 .loading h1 { font: 300 clamp(30px, 4vw, 48px)/1.1 var(--do); }
-.loading .stage { height: auto; color: var(--dim); font: italic 400 18px/1.5 var(--told); animation: breathe 1.6s var(--ease) infinite; }
+.loading .stage { height: auto; color: var(--dim); font: italic 400 18px/1.5 var(--told); }
 /* What a page that waits says of it (OpeningPages.waits, OR-2104), quiet, in no colour, still. */
 .loading .waits { margin: 14px 0 0; font: var(--type-note); color: var(--dim); }
 /* Under the opening's first page, the words and the row waiting come after the page's words, as its way on does; that
@@ -326,23 +321,22 @@ html, body { overflow: hidden; }
    way on, none of them gone out and risen again (the row had stood half a second before the words came back: OR-6601). */
 :root .prologue-page.waited :is([data-slot="menu"] > .go-on.choice-row.choice-row, .chapter, .beat) { animation: none; }
 
-.creation .trade { all: unset; box-sizing: border-box; cursor: pointer; padding: 5px 10px; border-radius: 2px;
+.creation .trade { all: unset; box-sizing: border-box; cursor: pointer; padding: 5px 10px; border-radius: var(--radius);
   font: 400 13px/1.3 var(--do); color: var(--dim); border: 1px solid var(--hair); transition: color var(--quick); }
 .creation .trade:hover, .creation .trade:focus-visible { color: var(--ivory); outline: none; border-color: var(--edge); }
 .creation .trade[aria-pressed="true"] { color: var(--accent); border-color: var(--accent-line); background: var(--accent-glow); }
 /* Setting out, step by step as the engine begins each (M19-49): those done quiet, the one under way lit. */
 .loading .steps { list-style: none; margin: 14px 0 0; padding: 0; display: flex; gap: 18px; justify-content: center;
-  font: 400 12.5px/1.4 var(--do); letter-spacing: .06em; color: rgba(236, 230, 217, .32); }
+  font: 400 12.5px/1.4 var(--do); letter-spacing: .06em; color: var(--ivory-35); }
 /* Said only where setting out is long (M22: with the start made ready while the life is chosen it takes a moment, and
    a checklist for a moment is machinery; a cold one, Set out now at once, still takes seconds and says so). */
 @keyframes steps-late { from { opacity: 0; } to { opacity: 1; } }
 .loading.leaving .steps { opacity: 0; animation: steps-late 400ms var(--ease) 2500ms forwards; }
 @media (prefers-reduced-motion: reduce) { .loading.leaving .steps { animation-duration: 1ms; } }
-.loading .steps li.done { color: rgba(236, 230, 217, .55); }
+.loading .steps li.done { color: var(--ivory-55); }
 .loading .steps li.done::before { content: '✓ '; }
-.loading .steps li.now { color: var(--ivory); position: relative; animation: breathe 2.4s ease-in-out infinite; }
-/* The step under way breathes (opacity alone, on the compositor), and how far through it the engine is fills a line. */
-@keyframes breathe { 50% { opacity: .55; } }
+.loading .steps li.now { color: var(--ivory); position: relative; }
+/* The step under way is lit and still (OR-13518), and how far through it the engine is fills a line. */
 .loading .steps .step-of { position: absolute; left: 0; right: 0; bottom: -8px; height: 1px; background: var(--edge); }
 .loading .steps .step-of i { position: absolute; inset: 0 auto 0 0; width: var(--of); background: var(--accent);
   transition: width .6s var(--ease); }
@@ -354,9 +348,9 @@ html, body { overflow: hidden; }
    quiet, above the mark, done at a press. */
 .skip-mark { position: fixed; z-index: 10001; right: max(24px, env(safe-area-inset-right)); bottom: max(22px,
   env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 9px; padding: 8px 10px; background: none;
-  border: 0; color: rgba(236, 230, 217, .55); font: 500 11px/1 var(--do); letter-spacing: .22em; text-transform: uppercase;
+  border: 0; color: var(--ivory-55); font: 500 11px/1 var(--do); letter-spacing: .22em; text-transform: uppercase;
   cursor: pointer; -webkit-tap-highlight-color: transparent; }
-.skip-mark:is(:hover, :focus-visible) { color: rgba(236, 230, 217, .9); outline: none; }
+.skip-mark:is(:hover, :focus-visible) { color: var(--ivory-90); outline: none; }
 .skip-mark .skip-ring { position: relative; width: 18px; height: 18px; border-radius: 50%;
   box-shadow: inset 0 0 0 1.5px currentColor; }
 @media (prefers-reduced-motion: reduce) { .skip-mark { display: none; } }

@@ -1,3 +1,4 @@
+import { Pressable } from '../pressable';
 import { useCallback, useContext, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { PageFrame } from '../page-frame';
 import { CommitHold } from '../commit-hold';
@@ -93,7 +94,8 @@ export interface ZxParts {
   // The page's rail (the title's; the person lens, in play): marks in the console line, by the diamond.
   rail?: ZxMark[];
   // What the engine hints stands behind the page (PageHints.backdrop): the embers drawn in the Spectrum's dress where
-  // it is 'embers' (ZxEmbers, OR-4490); any other, the black paper.
+  // it is 'embers' (ZxEmbers, OR-4490), and those let go into stars where it is the 'sky' (DR-533); any other, the
+  // black paper.
   backdrop?: Backdrop;
 }
 export class ZxScreen {
@@ -109,11 +111,12 @@ export class ZxScreen {
   }
   private static Keyed({ parts, kept }: { parts: ZxParts; kept: { by?: string; page: number } }) {
     const grid = ZxGrids.use(), per = ZxScreen.per(parts, grid);
-    const [lit, light] = useState(parts.lit ?? -1), [armed, arm] = useState<string>(), [said, say, asked] = ZxSaid.use(parts);
+    const [armed, arm] = useState<string>(), [said, say, asked] = ZxSaid.use(parts);
     const [taken, takes] = useState<{ id: string; n: number }>();
     const take = (id: string) => takes(t => ({ id, n: (t?.n ?? 0) + 1 }));
     const [page, turn] = useState(() => ZxScreen.opens(parts, per, kept));
     const paged = ZxScreen.paged(parts.rows, { per, page, fixed: parts.fixed ?? 0 }), [pressed, press] = useState<string>();
+    const first = ZxRows.lights(paged.rows, parts.lit ?? -1), [lit, light] = useState(first);
     const to = (n: number) => ({ go: () => { turn(n); light(0); say(undefined); } });
     const shown = { ...paged, rows: paged.rows.map(r => r.id === 'zx-more' ? { ...r, ...to(paged.page + 1) }
       : r.id === 'zx-earlier' ? { ...r, ...to(paged.page - 1) } : ZxScreen.pressed(r, press)) };
@@ -122,8 +125,8 @@ export class ZxScreen {
     latest.current = now;
     useEffect(() => ZxKeys.listen(latest, { light, arm, say, turn, take }), []);
     // A screen drawn, or a page of it turned, under a hand at rest.
-    useLayoutEffect(() => { PressGuard.rest(); }, [page]);
-    ZxAttention.use(shown.rows, { lit, first: parts.lit ?? -1, offer: parts.offer },
+    useLayoutEffect(() => { PressGuard.rest(); light(n => ZxRows.lights(paged.rows, n)); }, [page]);
+    ZxAttention.use(shown.rows, { lit, first, offer: parts.offer },
       n => { light(n); arm(undefined); say(undefined); }, light);
     // What the lit row is, else what a key said; and where a page held for a long press's answer was let go with none
     // (CommitHold), that, in the same line.
@@ -150,7 +153,8 @@ export class ZxScreen {
         {...parts.picture.sitter ? { sitter: ZxPainting.held(parts.picture, ZxGrids.bled(ZxGrids.clear(grid, !!parts.field)),
           ZxGrids.bleed(grid)) } : {}}
         {...shaken ? { shaken: [shaken[0] * grid.cell, shaken[1] * grid.cell] as [number, number] } : {}} />}
-      {parts.backdrop === 'embers' && <ZxEmbers.View grid={grid} low={!!parts.named} />}
+      {(parts.backdrop === 'embers' || parts.backdrop === 'sky')
+        && <ZxEmbers.View grid={grid} low={!!parts.named} stars={parts.backdrop === 'sky'} />}
       {/* No bar where it would say nothing (Options, the ball: OR-8548, under one line or none). */}
       {(!!parts.head?.length || !!parts.status || !!parts.emblem) && <header className="zx-head" {...PageFrame.slot('header')}>
         {parts.emblem && ZxScreen.udg[parts.emblem] && <svg className="zx-emblem" viewBox="0 0 8 8" aria-hidden="true"
@@ -182,11 +186,11 @@ export class ZxScreen {
   private static Aside() {
     const mark = useContext(ZxConsole.Aside);
     if (!mark) { return null; }
-    return <button type="button" className="zx-mark zx-game" data-control="game-mark"
+    return <Pressable.Own className="zx-mark zx-game" data-control="game-mark"
       data-action="aside" aria-label={mark.said} aria-expanded={false}
       onClick={e => { PressGuard.unfocused(e); mark.go(); }}>
       <svg viewBox="0 0 8 8" aria-hidden="true" focusable="false" shapeRendering="crispEdges">
-        <path d={ZxScreen.cells(ZxScreen.udg.the_aside!)} /></svg></button>;
+        <path d={ZxScreen.cells(ZxScreen.udg.the_aside!)} /></svg></Pressable.Own>;
   }
   // That the game can no longer be kept, over the rows as what an act came to is; and the save to take instead, a mark in
   // the console line on every page, the fight's among them (Notices.Unkept, OR-11910).
@@ -203,10 +207,10 @@ export class ZxScreen {
   // under the hand or the keys; its words said to a pointer and a reader.
   private static Mark({ mark }: { mark: ZxMark }) {
     const cell = mark.glyph ? ZxScreen.udg[mark.glyph] : undefined;
-    return <button type="button" className={`zx-mark${cell ? '' : ' words'}`} data-control="rail-mark" data-action={mark.id}
+    return <Pressable.Own className={`zx-mark${cell ? '' : ' words'}`} data-control="rail-mark" data-action={mark.id}
       aria-label={mark.said ?? mark.label} aria-pressed={mark.on} onClick={mark.go}>
       {cell ? <svg viewBox="0 0 8 8" aria-hidden="true" focusable="false" shapeRendering="crispEdges">
-        <path d={ZxScreen.cells(cell)} /></svg> : mark.label.toUpperCase()}</button>;
+        <path d={ZxScreen.cells(cell)} /></svg> : mark.label.toUpperCase()}</Pressable.Own>;
   }
   // The rail's emblems as the machine draws them, a character cell of eight rows of eight pixels each (# lit): the
   // book open, its two pages meeting at the spine; the hammer from the side, its face at the left of its head, its
@@ -215,6 +219,7 @@ export class ZxScreen {
     the_book: ['........', '.##..##.', '###..###', '###..###', '###..###', '###..###', '.######.', '........'],
     yourself: ['...##...', '..####..', '..####..', '...##...', '.######.', '.######.', '.######.', '........'],
     the_aside: ['........', '.######.', '........', '.######.', '........', '.######.', '........', '........'],
+    away: ['........', '.#...#..', '..#.#...', '...#....', '..#.#...', '.#...#..', '........', '........'],
     // The fight's sword (RoundsTold.head's emblem), point up and to the right: blade, guard, grip and pommel.
     fight: ['......##', '.....###', '....###.', '#..###..', '.####...', '..##....', '.#.##...', '#...#...'],
     // The die a hand of names is dealt again by.
@@ -251,10 +256,11 @@ export class ZxScreen {
   private static Menu({ parts, grid, shown, at }: { parts: ZxParts; grid: ZxGrid; shown: { rows: ZxRow[]; pages: number };
     at: { lit: number; armed?: string; said: string; asked?: string; light: (n: number) => void; read: (row: ZxRow, n: number) => void;
       taken?: { id: string; n: number }; pressed?: string } }) {
+    const out = ZxGrids.outset(grid, !!parts.field);
     return <>
       <ol className="zx-rows" {...PageFrame.slot('menu')} aria-label="What you can do"
         // Fractional cells round down at 4/3 scale. Leave half a CSS pixel each side for the last glyph.
-        style={{ marginInline: grid.phone ? `calc(-${ZxGrids.outset(grid)}ch - 0.5px)` : 0 }}>
+        style={{ marginInline: out ? `calc(-${out}ch - 0.5px)` : 0 }}>
         {shown.rows.map((row, i) => <li key={row.id}><ZxRows.Row row={row} n={i + 1} lit={at.lit === i}
           armed={at.armed === row.id} taken={at.taken?.id === row.id ? at.taken.n : 0} pressed={at.pressed === row.id}
           onLight={() => { if (!at.pressed && !parts.busy) { at.light(i); } }} onRead={() => at.read(row, i)} /></li>)}
@@ -310,23 +316,22 @@ export class ZxScreen {
     const bar = gauges.some(g => g.bar !== undefined) ? ZxScreen.bar(false) + 1 : 0;
     return longest(g => g.name) + bar + 1 + longest(g => g.value) > ZxGrids.column(grid) * 2 - 2;
   }
-  // Names and bars in columns: a fighter's hurt, a quality's score.
+  // Names and bars in columns: a fighter's hurt, a quality's score; one with no bar keeps its place.
   private static Gauges({ gauges, grid }: { gauges: ZxGauge[]; grid: ZxGrid }) {
-    const short = ZxScreen.short(gauges, grid);
+    const short = ZxScreen.short(gauges, grid), barred = gauges.some(g => g.bar !== undefined);
     return <div className="zx-gauges" data-region="gauges">{gauges.map(g => <p key={g.id}
       className={`zx-gauge${g.kind ? ` zx-g-${g.kind}` : ''}`} data-gauge={g.id}>
       <span className="zx-gauge-name">{ZxScreen.named(g, short)}</span>
-      {g.bar !== undefined && <span className="zx-gauge-bar" aria-hidden="true">{ZxField.bar(g.bar, ZxScreen.bar(short))}</span>}
+      {barred && <span className="zx-gauge-bar" aria-hidden="true">{ZxField.bar(g.bar, ZxScreen.bar(short))}</span>}
       <span className="zx-gauge-value">{g.value}</span></p>)}</div>;
   }
   // The diamond: one character cell at the bottom right, its ink the first colour of what the folded lenses hold as
   // the engine says it; dim where nothing does (and before play, where there is no engine of play to say).
   private static Diamond({ parts, say }: { parts: ZxParts; say: (s?: string) => void }) {
     const d = parts.diamond;
-    return <button type="button" className={`rail-mark zx-diamond${d?.tone ? ` tone-${d.tone}` : ' dim'}`} data-action="diamond"
+    return <Pressable.View form="mark" className={`zx-diamond${d?.tone ? ` tone-${d.tone}` : ' dim'}`} data-action="diamond"
       aria-label={d?.words.length ? `What stands out here: ${d.words.join('; ')}` : 'Nothing stands out here'}
-      onPointerEnter={() => say(ZxKeys.held(parts))} onPointerLeave={() => say(undefined)}
-      {...d?.tone ? {} : { 'aria-hidden': true, tabIndex: -1 }} onClick={() => say(ZxKeys.held(parts))}>{d?.tone ? '◆' : ''}</button>;
+      {...d?.tone ? {} : { 'aria-hidden': true, tabIndex: -1 }} onClick={() => say(ZxKeys.held(parts))}>{d?.tone ? '◆' : ''}</Pressable.View>;
   }
   // The keys, each whole (a key and what it does never parted at a line's end): as many lines as the box's width
   // needs, so that none is cut at its right (it had read "… D why M s" in the scene's box and the fight's actions). D is

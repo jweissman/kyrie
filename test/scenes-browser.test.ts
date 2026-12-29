@@ -8,6 +8,7 @@ import { SiteBuild } from '../src/cli/site-build';
 import { MonoBrowser } from './support/mono-browser';
 import type { MonoDriver } from './support/mono-driver';
 import { LensPages } from './support/lens-pages';
+import { SetOut } from './support/set-out';
 
 // The game's scenes, each as a player meets it (Mission 21's aesthetic transformation, completion plan §3: designed,
 // built and judged scene by scene, not component by component): resting quiet and crowded, a conversation, waiting,
@@ -64,7 +65,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the scenes', () => {
     const { page, driver: d, errors } = await MonoBrowser.page(browser, { width, height }, { site, query: '?world=a1&origin=kin' });
     const s = new Scenes(page, d, `${width}x${height}`), faults: string[] = [];
     await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
-    await d.click('[data-action="start"]');
+    await SetOut.now(page); await d.settle();
     await page.waitForSelector('[data-mode="explore"]', { timeout: 60000 });
     // Resting, quiet: where the company begins.
     faults.push(...await s.held('resting-quiet')); await s.shot('resting-quiet');

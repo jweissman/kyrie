@@ -90,7 +90,7 @@ EVENT ct_fate_cob_owned once when newsHour() and ct_cob_owned(party)
 *Of Cob Hallard: he walked the pound to the Hall in the rain with his domino in his hand, and was given a new one, with the Hall's stamp, and told it was not his fault. He did not believe it. He weighs the Drip's bread to the ounce now, and shouts the weight out, to show anyone who will look that he is not hiding it.*
 ---
 EVENT ct_fate_cob_shamed once when newsHour() and ct_cob_shamed(party)
-*Of Cob Hallard: told by the Hall that he has been mistaken, in a form with no space for his name, and he has been a very quiet man since. His father's pound is a thing he sometimes sits and looks at, in the evenings, in a shop where it hangs in a net on a nail with its stamp taken off.*
+*Of Cob Hallard: told by the Hall that he has been mistaken, in a form with no space for his name, and he has been a quiet man since. His father's pound is a thing he sometimes sits and looks at, in the evenings, in a shop where it hangs in a net on a nail with its stamp taken off.*
 ---
 EVENT ct_fate_cob_swapped once when newsHour() and ct_pound_swapped(party)
 *Of Cob Hallard: found the pound true on its hook one morning, and has said nothing about it to anyone, and pats it, from time to time, a little more carefully than he used to.*

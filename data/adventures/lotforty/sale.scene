@@ -1,0 +1,35 @@
+---
+id: lotforty
+title: Lot Forty-One
+---
+EVENT window_bid once when saleOn() and not elevenCame() and at(party, parlour)
+*At ten Mr. Whistler takes up the gavel and sells the teapot, Lot 3, to a woman in the third row, for four gold. As the gavel falls a hand comes in at the window. It is the size of a door, and it lays itself palm up on the sill, among the cleared dust. 'One,' says the window. 'I have a bid,' says Mr. Whistler, who has had a long career, 'from the window.' Mrs. Nutting does not turn her head. Nobody else looks at anything else.*
+---
+SITUATION sale-parlour at parlour
+[id parlour_hand] [when saleOn()] [as feature] *A hand the size of a door lies palm up on the window-sill.*
+[id parlour_saw] [when state(lot41, block) and fourCame()] [as feature] *It has gone four, and the gavel is lying on its side. There has been a saw going under the floor. 'I have never knocked down a lot,' says Mr. Whistler, 'while the lot was knocking.'*
+---
+SITUATION watch-spick at parlour
+* Watch Mr. Spick instead of the lots [id watch_spick; once; when saleOn() and not knowsTell(); insight against the easy; 20 minutes]
+    success: *You let the teacups go by. Mr. Whistler sells a barometer, a stuffed heron and a pair of boots, and Mr. Spick sits with his hands in his lap and bids on all three, a half-second after Mrs. Nutting lifts the corner of her catalogue.* (learn ring_known)
+    failure: *You watch the lots. Mr. Whistler sells a barometer, a heron and a pair of boots, and you could not say who bought any of them.*
+---
+SITUATION signals at parlour
+> [id tap_nose] [when state(lot6, block) and knows(actor, tell_nose) and not ringSplit(actor)] Tap your nose at Mr. Spick as the bidding opens
+*Mr. Spick sees a signal that is his employer's, and bids. Mrs. Nutting, who did not lift her catalogue, raises hers a little to see who is bidding against her. Mr. Spick sees the catalogue and bids again. Mr. Whistler takes it to eleven, to twelve, to thirteen, with a look of pure love, and then Mrs. Nutting turns round in her chair and looks at Mr. Spick, and does not look away.*
+(20 minutes) (ringSplit)
+> [id tug_ear] [when state(lot6, block) and knows(actor, tell_ear) and not ringSplit(actor)] Pull your left ear at Mr. Spick as the bidding opens
+*Mr. Spick sees a signal that is his employer's, and bids. Mrs. Nutting, who did not lift her catalogue, raises hers a little to see who is bidding against her. Mr. Spick sees the catalogue and bids again. Mr. Whistler takes it to eleven, to twelve, to thirteen, with a look of pure love, and then Mrs. Nutting turns round in her chair and looks at Mr. Spick, and does not look away.*
+(20 minutes) (ringSplit)
+> [id cough_once] [when state(lot6, block) and knows(actor, tell_cough) and not ringSplit(actor)] Cough once, dryly, at Mr. Spick as the bidding opens
+*Mr. Spick sees a signal that is his employer's, and bids. Mrs. Nutting, who did not lift her catalogue, raises hers a little to see who is bidding against her. Mr. Spick sees the catalogue and bids again. Mr. Whistler takes it to eleven, to twelve, to thirteen, with a look of pure love, and then Mrs. Nutting turns round in her chair and looks at Mr. Spick, and does not look away.*
+(20 minutes) (ringSplit)
+> [id bid_tools] [when state(lot6, block) and not ringSplit(actor) and quantity(actor, gold) >= 30] Bid thirty gold for Lot 6 against the ring
+*You lift your hand. Mr. Spick bids. You bid. Mr. Spick bids. At thirty, Mrs. Nutting turns her head and looks at you with something close to respect, and lifts her finger from the catalogue. 'Sold,' says Mr. Whistler, 'to the gentleman who is not in my book.' A woman at the back of the room puts her hand over her mouth.*
+(10 minutes) (-30 gold) (+1 thorn_chest) (lot6 is mine)
+> [id bid_tools_cheap] [when state(lot6, block) and ringSplit(actor) and quantity(actor, gold) >= 10] Bid ten gold for Lot 6, while the dealers are at odds
+*Mrs. Nutting and Mr. Spick, who have not spoken to one another in this room, are speaking now. You wait until the bidding has gone slack and lift your hand at ten. 'Sold,' says Mr. Whistler, who would have liked it to go longer.*
+(10 minutes) (-10 gold) (+1 thorn_chest) (lot6 is mine)
+> [id bid_41] [when state(lot41, block) and gurdaPays(actor) and quantity(actor, gold) >= 80] Bid eighty for Lot 41, in Gurda's name
+*You lift your hand and say eighty. Mr. Whistler looks at the card, and at you, and at the window, in which a hand has laid itself on the sill, palm up, in the manner of one at a very good seat. 'Eighty,' he says. Mr. Spick bids eighty-five, and you say ninety, and Mr. Whistler, who is an honest man, tells you that eighty was the bid and ninety is only enthusiasm. Mrs. Nutting picks up her gloves. 'Sold,' says Mr. Whistler, softly, 'for the window.'*
+(10 minutes) (-80 gold) (lot41 is sold_gurda)

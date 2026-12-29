@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
+import { AskedRows } from '../support/asked-rows';
 import { MenuTree } from '../../src/frame/menu-tree';
 import { PlaceQuestion } from '../../src/frame/place-question';
 import type { Frame } from '../../src/creation/protocol';
@@ -28,11 +29,31 @@ const at = async () => {
   const t = await Tiny.start(winze, { party: [{ name: 'Hild', raceId: 'human', classId: 'warrior' }], pages: true,
     horizon: ['belongings', 'probing'] });
   await t.play('To the winze head');
-  const page = (n: number) => MenuTree.question(MenuTree.framed({ screen: t.screen, leaf: t.leaf } as unknown as Frame),
-    { kind: 'place', page: n }).place!;
+  const framed = MenuTree.framed({ screen: t.screen, leaf: t.leaf } as unknown as Frame);
+  const page = (n: number) => MenuTree.question(framed, { kind: 'place', page: n }).place!;
   const first = page(0);
-  return { t, first, rest: Array.from({ length: (first.page.own ?? first.page.of) - 1 }, (_, i) => page(i + 1)) };
+  return { framed, first, rest: Array.from({ length: (first.page.own ?? first.page.of) - 1 }, (_, i) => page(i + 1)) };
 };
+// A pack of four finds had been asked for once for each of them (OR-13261).
+describe('a box of several finds', () => {
+  const pack = `Place loft "the loft" is room indoors. Company party "You" of 1 at loft.
+    Thing pack "a rotted pack" at loft { State full "The straps have rotted through.". }
+    Initially Assert receptacle(pack).
+    ${['rope', 'torch', 'dagger'].map(x => `Item ${x}1 "a ${x}" is ${x} nowhere. Initially Assert inside(${x}1, pack).`)
+    .join('\n')} Goal false.`;
+  it('is asked once: each taken leaves the rest asked for, and the last goes back to the place', async () => {
+    const t = await Tiny.start(pack, { horizon: ['belongings', 'probing'],
+      party: [{ name: 'Hild', raceId: 'human', classId: 'warrior' }] });
+    const asked = () => MenuTree.question(MenuTree.framed({ screen: t.screen, leaf: t.leaf } as unknown as Frame),
+      t.session.focus).place!;
+    const finds = () => [...asked().rows, ...asked().others ?? []].filter(r => r.command?.startsWith('take_out('));
+    await t.perform('focus:ask:t__pack#look');
+    const left = [finds().length];
+    while (finds().length) { await t.perform(finds()[0]!.command!); left.push(finds().length); }
+    expect(left).toEqual([3, 2, 1, 0]);
+    expect(t.session.focus).toEqual({ kind: 'place' });
+  });
+});
 describe('a wonder in a box here', () => {
   it('has its row on the first page, in the colour of a find', async () => {
     const { first } = await at(), row = first.rows.find(r => /gloves of dexterity/.test(r.label));
@@ -40,13 +61,16 @@ describe('a wonder in a box here', () => {
     expect((first.marks[row!.id] ?? []).flatMap(l => l.witnesses.flatMap(w => w.aspects))).toContain('payoff');
   });
   it('is never behind a row for putting things in, and the pages after are turned to by all they hold', async () => {
-    const { first, rest } = await at(), rows = rest.flatMap(p => p.rows.slice(0, -1)), last = rows.findLastIndex(r =>
-      r.tone === 'thing' && r.does !== 'put_in'), put = rows.findIndex(r => r.does === 'put_in');
-    expect(put).toBeGreaterThan(last);
+    const { framed, first, rest } = await at(), rows = rest.flatMap(p => p.rows.slice(0, -1));
+    // What could be put in the pack is behind the pack's one row (BoxRow, OR-13261).
+    expect(rows.filter(r => r.does === 'put_in')).toEqual([]);
+    expect(AskedRows.all(framed, rows).filter(r => r.id === 't__pack#look').map(r => r.command))
+      .toEqual(['focus:ask:t__pack#look']);
     const kinds = [...new Set(rest.flatMap(p => (p.groups ?? []).map(g => g.label.split(' ')[0]!.toLowerCase())))];
     expect(kinds.length).toBeGreaterThan(1);
-    const turn = PlaceQuestion.drawn(first).find(r => r.id === PlaceQuestion.more)!.label;
-    expect(kinds.filter(k => !turn.toLowerCase().includes(k))).toEqual([]);
+    // By one name at every place, and in its note by every kind (OR-12258).
+    const turn = PlaceQuestion.drawn(first).find(r => r.id === PlaceQuestion.more)!;
+    expect([turn.label, kinds.filter(k => !turn.note!.toLowerCase().includes(k))]).toEqual(['Something else…', []]);
     // Nor does the way the company came stand on them again: it is the fourth of the four.
     expect(rows.map(r => r.command)).not.toContain(first.back?.command);
   });

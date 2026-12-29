@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import { AimHurt } from '../../src/presentation/aim-hurt';
+import { CompanyLodging } from '../../src/presentation/company-lodging';
 import { CompanyRecall } from '../../src/presentation/company-recall';
 import type { Candidate } from '../../src/presentation/promotion';
 import type { Screen } from '../../src/presentation/screen-types';
@@ -14,10 +14,8 @@ const cand = (choice: string, more: Partial<Candidate>): Candidate =>
 const band = { id: 'band', name: 'the burned men', reckoning: 'lose' } as unknown as Screen['people'][number];
 describe('with a danger at hand', () => {
   it('a hurt company is not led to rest, as it is with none', () => {
-    const party = [{ id: 'ilse', name: 'Ilse', hp: 2, maxHp: 9 }] as unknown as Screen['party'];
     const rest = cand('rest(party)', { kind: 'rest', does: 'rest' });
-    const on = (people: Screen['people']) => AimHurt.rested('party', { party, exits: [], path: [], people },
-      { acts: [], cands: [rest], world: { braces: true }, chosen: true }, () => undefined)?.acts[0]?.choice;
+    const on = (people: Screen['people']) => CompanyLodging.resting([rest], { people })?.choice;
     expect([on([]), on([band])]).toEqual(['rest(party)', undefined]);
   });
   it('no other band is led to be drawn out, nor fills the four, and one is with none at hand', async () => {

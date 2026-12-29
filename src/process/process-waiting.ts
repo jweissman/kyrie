@@ -1,5 +1,5 @@
-import { type Objective, type Wanted, type Way, Bearing, EntityIndex, KyrObjectives, ModuleWriter, QueryIndex }
-  from 'kyr-lang';
+import { LineIndex, type Objective, type Wanted, type Way, Bearing, EntityIndex, KyrObjectives, ModuleWriter,
+  QueryIndex } from 'kyr-lang';
 import { ProcessActs } from './process-acts';
 import { ProcessAhead } from './process-ahead';
 import { ProcessBars } from './process-bars';
@@ -56,8 +56,7 @@ export class ProcessWaiting implements ProcessWaits {
       .map(c => c.args.at(-1)!);
     const facts = w.related('revealedBy').filter(r => things.includes(r.args[0]!)).map(r => r.args[1]!)
       .filter(f => !w.test(ModuleWriter.call('knows', 'party', f)));
-    return (facts.length ? module.observations ?? [] : [])
-      .filter(o => o.teaches && facts.includes(o.teaches) && o.place)
+    return LineIndex.of(module.observations).teaching(facts).filter(o => o.place)
       .map(o => ({ ...ModuleWriter.call('searched', '?g', o.place!), way: 'up' as const }));
   }
   // A fact it waits on that is learned by seeing something come about (the marks on Neblalac's pillar read, and
@@ -66,7 +65,7 @@ export class ProcessWaiting implements ProcessWaits {
   // (round 11, T).
   private shown(): Wanted[] {
     const { world: w, module } = this.at, facts = this.unknown('party');
-    return (facts.length ? module.observations ?? [] : []).filter(o => o.teaches && facts.includes(o.teaches) && o.when)
+    return LineIndex.of(module.observations).teaching(facts).filter(o => o.when)
       .flatMap(o => ProcessNeeds.atoms(module, o.when))
       .filter(c => c.name !== 'knows' && !w.test(c))
       .map(c => ({ ...c, way: 'up' as const }));
@@ -80,8 +79,9 @@ export class ProcessWaiting implements ProcessWaits {
   get learned(): readonly string[] {
     return this.once('learned', () => {
       const { world: w, module } = this.at, facts = this.facts;
-      const taught = [...module.observations ?? [], ...module.rules ?? []]
-        .flatMap(o => o.teaches && facts.includes(o.teaches) && o.place ? [o.place] : []);
+      const { observations, rules } = module;
+      const taught = [...LineIndex.of(observations).teaching(facts), ...LineIndex.of(rules).teaching(facts)]
+        .flatMap(o => o.place ? [o.place] : []);
       const read = w.relates('reveals') ? w.related('reveals').filter(r => facts.includes(r.args[1]!))
         .flatMap(r => w.one('at', r.args[0]!) ?? []) : [];
       return [...taught, ...read];

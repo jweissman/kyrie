@@ -18,6 +18,8 @@ export class Scenery {
   // Only the owner's commissioned paintings, never an old master (Commissioned: the owner, 25 November).
   static get views(): Record<string, string[]> { return this.read().views; }
   static get within(): Record<string, string[]> { return this.read().within; }
+  // The land about, by its kind's own name.
+  private static terrain(screen: Screen): string { return RegionIds.bare(screen.region?.terrain ?? ''); }
   // A country by its terrain alone, as it is seen before it is entered (the page that asks who comes to it).
   static country(terrain: string | undefined, key: string): string | undefined {
     const views = Commissioned.first(this.views[terrain ?? ''], this.views.wild);
@@ -30,7 +32,7 @@ export class Scenery {
   // these, so that the painting behind the choice sharpens into the way in.
   static get approaches(): Record<string, string[]> { return this.read().approaches; }
   static approach(screen: Screen, country?: string): string | undefined {
-    const terrain = screen.region?.terrain?.replace(/^.*__/, '') ?? '';
+    const terrain = this.terrain(screen);
     const season = /; (\w+)$/.exec(screen.date?.long ?? '')?.[1];
     // Where the approaches of its land are only old masters, the land's own country (Commissioned); and where none of
     // a list fits the sky it opens under, the next (a marsh's one dusk bog in rain by day had opened on nothing, with
@@ -77,19 +79,21 @@ export class Scenery {
     const roofed = this.roofed(screen), season = /; (\w+)$/.exec(screen.date?.long ?? '')?.[1];
     const own = this.authored(screen);
     if (roofed && !own) { return undefined; }
-    // A town by night is a town's night, its windows lit, not the wild's moon over dark country.
-    const night = Commissioned.first(this.views[`night:${this.where(screen)}`], this.views.night);
-    if (screen.dark) { return this.pick(this.seasonal(night, season), screen.place.id, screen); }
+    if (screen.dark) { return this.pick(this.seasonal(this.nights(screen), season), screen.place.id, screen); }
     if (own) { return own; }
     const where = this.where(screen), named = this.named(screen);
-    const known = named && SceneKinds.views(named, { roofed: false, underground: false });
+    const lands = named?.kind.lands, land = SceneKinds.ownId(screen.region?.terrain ?? '').find(w => lands?.[w]);
+    const known = land ? lands![land] : named && SceneKinds.views(named, { roofed: false, underground: false });
     // A kind seen from within (a taproom, a cellar) is not painted as the country, nor is one with nothing to show.
     if (known && (!named!.kind.ground || !known.length)) { return undefined; }
     // A kind none of whose paintings fits the sky now (a sunlit market-place in rain, a garden at night) gives way to
     // what it lies in, painted for that sky (the town's own rain, its lit windows): never one against it, and never
     // none while one fits (the painting misses of a new life's first steps, 27 November, OR-1760).
     const kind = known && this.pick(this.seasonal(known, season), screen.place.id, screen);
-    if (kind) { return kind; }
+    // One painted by its own country has nothing nearer to give way to, and is kept with the weather drawn over it.
+    const kept = kind ?? (lands && (this.fair(this.seasonal(known!, season), screen)
+      ?? this.fair(this.seasonal(known!), screen)));
+    if (kept) { return kept; }
     // A site's ground, named by a name and no kind (Seolforfyrd), by the kind the map knows it for (a ruin): the
     // toll-house of dressed stone on the water had been a sunny glade with stags in it (Mission 20's first cold round).
     const mark = screen.region?.land?.marks.find(m => m.id === screen.place.id);
@@ -101,22 +105,40 @@ export class Scenery {
     // night), and the page draws the weather over it where the outside is seen.
     const its = sited?.length ? this.seasonal(sited, season) : [];
     const site = this.pick(its, screen.place.id, screen) ?? this.fair(its, screen);
-    return site ?? this.land(screen, where, season);
+    // And where neither it nor its land is painted in the sky now, its own weather-free painting, then its land's: a
+    // village's green in snow is a village, and never a town's back lane that happens to be painted grey (OR-13432).
+    return site ?? this.land(screen, where, season) ?? this.fair(this.seasonal(known ?? [], season), screen)
+      ?? this.land(screen, where, season, true);
   }
+  // The dark over a place: a town's night, its windows lit; a village's; else its terrain's own, a wood's under the
+  // moon; else the wild's moon over dark country.
+  private static nights(screen: Screen): string[] {
+    const where = this.where(screen), terrain = this.terrain(screen);
+    const own = where !== 'settlement' ? `night:${terrain}` : this.village(screen) ? 'night:settlement:village' : '';
+    return Commissioned.first(this.views[own], this.views[`night:${where}`], this.views.night);
+  }
+  private static village(screen: Screen): boolean { return screen.path.some(p => p.village); }
   // What a place is painted by where its kind is not: its land's form, its settlement's land, its terrain, its kind
   // of where; the first of these with a painting that fits the sky now, and after dark its where's night (a town's
   // lit windows, the wild's moon), which the hour's own rule keeps from the day.
-  private static land(screen: Screen, where: 'site' | 'settlement' | 'wild', season?: string): string | undefined {
+  // A village is painted by a village's own, and by no town's. Where a season's own painting does not fit the hour (the
+  // wood in snow by day, at night), the land's in no season does, before what is further from it; and then one in the
+  // sky's own weather, out of its season (a village in the rain with two apple trees in flower, at midsummer, and not a
+  // golden afternoon in a storm). fair: in any weather.
+  private static land(screen: Screen, where: 'site' | 'settlement' | 'wild', season?: string,
+    fair?: boolean): string | undefined {
     const area = screen.region?.areas.find(a => a.here);
-    const form = area?.form?.replace(/^land_/, ''), terrain = screen.region?.terrain?.replace(/^.*__/, '');
+    const form = area?.form?.replace(/^land_/, ''), terrain = this.terrain(screen);
     // A site whose own paintings were only old masters is painted by its land (Commissioned).
     const keys = where === 'site' ? ['site', terrain, 'wild'].filter((k): k is string => !!k)
       : [form && `${where}:${form}`, terrain && where === 'settlement' && `settlement:${terrain}`,
-        where === 'wild' ? terrain : undefined, where].filter((k): k is string => !!k);
-    const night = screen.expedition?.daylight && screen.expedition.daylight !== 'day'
-      ? [`night:${where}`, 'night'] : [];
-    for (const k of [...keys, ...night]) {
-      const view = this.pick(this.seasonal(this.views[k] ?? [], season), screen.place.id, screen);
+        where === 'wild' ? terrain : undefined, where === 'settlement' && this.village(screen)
+          ? 'settlement:village' : where].filter((k): k is string => !!k);
+    const lists = keys.map(k => this.views[k] ?? []);
+    if (screen.expedition?.daylight && screen.expedition.daylight !== 'day') { lists.push(this.nights(screen)); }
+    const tried = lists.flatMap(l => [this.seasonal(l, season), this.timeless(l), this.skied(l, screen, season)]);
+    for (const list of tried) {
+      const view = fair ? this.fair(list, screen) : this.pick(list, screen.place.id, screen);
       if (view) { return view; }
     }
     return undefined;
@@ -127,7 +149,8 @@ export class Scenery {
   // "mint" of its id (returner-v3-1, P200: OR-12394). A part a site paints its own way (a barrow's forecourt) stays.
   private static named(screen: Screen, fits?: (kind: SceneKind) => boolean): Named | undefined {
     const named = SceneKinds.of(screen, fits), kind = named?.kind;
-    return kind && screen.place.open && !named.part && !kind.ground && !kind.unpainted ? undefined : named;
+    const room = !!kind && !kind.ground && !kind.unpainted && !kind.covered;
+    return room && screen.place.open && !named.part ? undefined : named;
   }
   // Under a roof or under the ground, a painting of a room of the kind, not of the country (the owner, 4 November:
   // the cellar's page had only words where a picture should be): a taproom by a tankard on its shelf, a crypt by a
@@ -170,7 +193,7 @@ export class Scenery {
   }
   static seen(screen: Screen): string | undefined {
     const lit = screen.dark ? { ...screen, dark: false } : screen;
-    return (screen.dark && !this.roofed(screen) ? this.of(screen) : undefined) ?? this.of(lit) ?? this.inside(lit);
+    return (screen.dark && !this.enclosed(lit) ? this.of(screen) : undefined) ?? this.of(lit) ?? this.inside(lit);
   }
   // Whether the scene is shown from within, its sky unseen (Atmospheres.sky, so that the weather is drawn only where
   // the outside is seen): under a roof or the ground; or a place in the open painted as a room, a kind seen from
@@ -179,10 +202,13 @@ export class Scenery {
   // and a room is shown in its place. A kind of the open whose own paintings were all old masters (unpainted: a hut) is
   // shown as the land it lies in, so its sky is seen (OR-10375).
   static indoor(screen: Screen): boolean {
-    if (this.roofed(screen)) { return true; }
-    const lit = screen.dark ? { ...screen, dark: false } : screen, named = this.named(lit);
-    if (named && !named.kind.ground && !named.kind.unpainted) { return true; }
-    return !this.of(lit) && !!this.inside(lit);
+    const lit = screen.dark ? { ...screen, dark: false } : screen;
+    return this.enclosed(lit) || (!this.of(lit) && !!this.inside(lit));
+  }
+  // Under a roof, or of a kind seen from within: its own room by night too, never the country's moon.
+  private static enclosed(screen: Screen): boolean {
+    const kind = this.roofed(screen) ? undefined : this.named(screen)?.kind;
+    return this.roofed(screen) || (!!kind && !kind.ground && !kind.unpainted);
   }
   // Or said itself to be indoors: the old corn-store, in the town's open, had been shown as the granary from outside.
   static roofed(screen: Screen): boolean {
@@ -216,9 +242,12 @@ export class Scenery {
   // Of those that fit, the ones painted in the sky's own weather where there are any (rain in the rain, fog in the
   // fog): a town's lane in fog had stood for its market-place in rain with the lane in rain beside it.
   static own(screen: Pick<Screen, 'weather'>, views: string[]): string[] {
-    const sky = this.weathers.find(([said]) => said.test(screen.weather ?? ''))?.[1];
-    const own = sky ? views.filter(v => sky.test(Fits.looked(v)?.weather ?? '')) : [];
+    const own = views.filter(v => this.wet(v, screen));
     return own.length ? own : views;
+  }
+  private static wet(view: string, screen: Pick<Screen, 'weather'>): boolean {
+    const sky = this.weathers.find(([said]) => said.test(screen.weather ?? ''))?.[1];
+    return !!sky && sky.test(Fits.looked(view)?.weather ?? '');
   }
   private static readonly weathers: [RegExp, RegExp][] = [[/rain|storm|drizzle|squall|sleet|gale/, /rain|storm/],
     [/fog|mist/, /fog|mist/], [/snow/, /snow/]];
@@ -228,6 +257,14 @@ export class Scenery {
     const cold = views.filter(v => this.winter.has(v));
     if (season === 'winter' && cold.length) { return cold; }
     return views.filter(v => !Object.entries(this.seasons).some(([s, own]) => s !== season && own.has(v)));
+  }
+  // Those of a list painted in the sky's own weather, in any season but winter; none in winter.
+  private static skied(views: string[], screen: Screen, season?: string): string[] {
+    return season === 'winter' ? [] : views.filter(v => !this.winter.has(v) && this.wet(v, screen));
+  }
+  // Those of a list painted in no season.
+  private static timeless(views: string[]): string[] {
+    return views.filter(v => !Object.values(this.seasons).some(own => own.has(v)));
   }
   private static get seasons(): Record<string, ReadonlySet<string>> { return this.read().seasons; }
   // The setting's scenery (src/ports/presentation-resources.ts), read when asked, made once for each: only the owner's

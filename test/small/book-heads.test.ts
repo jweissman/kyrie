@@ -1,8 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import { CanonVocabulary } from '../../src/canon/canon-vocabulary';
-import { CatalogContext } from '../../src/item-catalog';
-import { Handbooks } from '../../src/handbook/handbooks';
-import { HandbookPublisher } from '../../src/handbook/publish';
+import { BookRepetition } from '../../scripts/book-repetition';
 import { EncyclopediaHtml } from '../../src/handbook/encyclopedia-html';
 import type { Section } from '../../src/handbook/model';
 import { EncyclopediaHeads } from '../../src/handbook/encyclopedia-heads';
@@ -11,7 +8,7 @@ import { EncyclopediaHeads } from '../../src/handbook/encyclopedia-heads';
 // content describing what a given section describes or includes"; OR-9998), and the Lives and Skills page set right
 // (OR-9991: "profession names are not aligned with glyphs … something busted about text beneath 'SKILLS' header, it
 // describes a specific rule relating to Mathematics perk but this should be the global skill table?").
-const book = HandbookPublisher.book(new Handbooks(process.cwd(), CanonVocabulary.context(), CatalogContext.canon));
+const book = BookRepetition.book();
 const sections = (ss: readonly Section[]): Section[] => ss.flatMap(s => [s, ...sections(s.sections ?? [])]);
 const all = book.chapters.flatMap(c => sections(c.sections));
 const lives = book.chapters.find(c => c.id === 'lives')!, skills = sections(lives.sections).find(s => s.id === 'skills')!;
@@ -45,6 +42,6 @@ describe('the books\' heads', () => {
   it('centres a name\'s glyph on its name, the link holding both (OR-9991)', () => {
     expect(EncyclopediaHtml.css).toContain('.entry h3 > a.entry-name { display: inline-flex; align-items: center;');
     const page = new EncyclopediaHtml(book).chapter(lives);
-    expect(page).toMatch(/<h3><a class="entry-name" href="\?entry=background-kind-wild"><svg class="emblem"/);
+    expect(page).toMatch(/<h3><a class="entry-name" href="background-kind-wild\.html"><svg class="emblem"/);
   });
 });

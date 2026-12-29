@@ -1,0 +1,20 @@
+Module lotforty "Lot Forty-One" {
+  Query saleDone() means within(party, country) and lot41Settled() and (tuckFree(party) or fiveCame()).
+
+  Ending e_vacant "Vacant Possession" when saleDone() and tuckFree(party) and state(lot41, ring)
+    "At three Mr. Whistler calls Lot 41 as the cellar, now vacant, with every fixture and fitting but the one you came for. Mrs. Nutting buys it for six gold and does not look toward the garden, where Tuck is lying on his back in the cabbages telling the sky about the bath. She is a dealer. She knows a bad bargain when she has made it on purpose. A month later Wennie Thorn has a commission from Gaunt for forty stairs, and a letter that says only: the marks were lovely. The post holds. The beam will outlast the house.".
+  Ending e_gurdas "Under New Management" when saleDone() and tuckFree(party) and state(lot41, sold_gurda)
+    "The cellar is bought in a giantess's name, and Mr. Whistler writes it in his own hand because his clerk has fainted. Gurda stays a week, and then a season. Tuck will not leave until the carpenter says the post is done, and Wennie Thorn says a post is never done. Larkhall acquires a new custom: whoever has something that wants lifting, mended or carried up the lane asks at the back gate. Dilys Hobbin makes porridge in the bucket.".
+  Ending e_kept "Not a Fixture" when saleDone() and tuckFree(party) and (state(lot41, withdrawn) or state(lot41, passed))
+    "Lot 41 is struck from the sale, and without it the executor sighs and lets the nine have the house. Rue Marlby pays the shares out of what the other forty lots made, and the foundlings keep Larkhall between them. Tuck is the tenth. He sleeps in the cellar with his back against a post, and at night the whole house hums with him. Nobody calls it the cat.".
+  Ending e_roof "The Roof Comes Off" when saleDone() and not tuckFree(party) and state(lot41, ring)
+    "At four Mrs. Nutting goes down with a lantern and Mr. Whistler, who has not been asked. She comes up in five minutes, not speaking. In the garden Gurda has stood up. She puts two fingers under the eave of Larkhall and lifts, and the roof comes off like the lid of a pie. Tuck, who has held up a house for nineteen days, finds that somebody else is holding it, and sits down in the cellar and cannot stop laughing. Gurda carries the roof down the lane and sets it in a field. Mrs. Nutting owns a cellar with the sky in it. She takes off her gloves and finds, to her surprise, that she is laughing too. Each of the nine receives a lump of red salt for the roof.".
+  Ending e_standing "A House That Stands on Someone" when saleDone() and not tuckFree(party) and (state(lot41, sold_gurda) or state(lot41, withdrawn) or state(lot41, passed))
+    "Nobody buys the cellar, and nobody has to. By dark all of Pelle knows, and walks softly in the parlour. Dilys carries porridge down twice a day. Gurda sits in the garden. Wennie Thorn says she will come when she has the chest. Tuck hums to the beam, and the beam, for the first time in forty years, has someone who listens to it. The house stands on its son. It has the best foundations in the march.".
+
+  Milestone m_hum "found what hums under Larkhall" worth 20 when tuckMet(party).
+  Milestone m_split "split the dealers' ring" worth 40 when ringSplit(party).
+  Milestone m_struck "had a lot struck from the sale" worth 60 when state(lot41, withdrawn) or nuttingStands(party).
+  Milestone m_post "set a post under the beam" worth 60 when propped(party).
+  Milestone m_free "let Tuck put his hands down" worth 150 when tuckFree(party).
+}

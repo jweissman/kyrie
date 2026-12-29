@@ -3,7 +3,7 @@ import type { CommandPart } from './command-ledger';
 import type { CampaignActor } from './definition';
 import type { Creature } from '../creature';
 import type { CombatEvent } from '../model';
-import { type Change, type Entity, type Operator, type World, ObservationText, SecondPerson } from 'kyr-lang';
+import { EntityIndex, type Change, type Entity, type Operator, type World, ObservationText, SecondPerson } from 'kyr-lang';
 
 // A committed receipt, not an executor. World and CreatureStore remain the only state owners.
 export class CommandResolutions {
@@ -12,7 +12,7 @@ export class CommandResolutions {
     const members = actors?.find(a => a.id === action.actor)?.members;
     if (members && !creatures.some(c => members.includes(c.id) && c.state.hp > 0)) { return false; }
     const target = action.resolve?.name === 'expose'
-      ? entities.find(e => e.id === action.resolve!.args[1])?.creatureId : undefined;
+      ? EntityIndex.of(entities).byId.get(action.resolve.args[1]!)?.creatureId : undefined;
     return !target || creatures.some(c => c.id === target && c.state.hp > 0);
   }
   // What a failed exposure says where its author said nothing: the one who went first brought down, and, on a way, the

@@ -43,6 +43,14 @@ describe('the answer to a press, in the Spectrum', () => {
     // A page of the title's or the books' answers nothing: it is read from its head.
     expect(Answer.now({ kind: 'page', lines: [place] })).toEqual([]);
   });
+  // A night's sleep, who went, a letter and a level, and under them what the four rows ask: "Take Spoken To First" and
+  // "Take Blade focus" had stood under the first of it, the question below the box's foot (v3-11, P119; OR-13393).
+  it('is what the page asks, where it asks something, and never the telling before it', () => {
+    const asks = 'You have a perk to choose, one of these.';
+    const lines = [{ text: 'You sleep for six hours.', now: true as const }, ...ZxPlay.part({ kind: 'asked', text: asks })];
+    expect(Answer.now({ lines })).toEqual([asks]);
+    expect(Answer.now({ lines, asked: 'You could be killed.' })).toEqual([asks, 'You could be killed.']);
+  });
   it('begins, in a talk, at what the company last said, and never loses its first lines to the older ones\' cut', () => {
     const said = (n: number) => Array.from({ length: n }, (_, i) => ({ text: `line ${i + 1}`, kind: 'speech' as const }));
     const lines = [...said(4), { text: 'You ask for news.', kind: 'you' as const }, ...said(8)];

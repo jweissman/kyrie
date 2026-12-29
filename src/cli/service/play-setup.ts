@@ -132,9 +132,10 @@ export class PlaySetup {
     const drawing = await WorldDrawings.of(world, NodeBundleSource.shared, CountryDesigns.ask(design));
     return CountryDesigns.unplaced(design, drawing);
   }
-  private static authored(campaign: string, seed: string, lead?: Character, party?: z.infer<typeof character>[]) {
+  private static async authored(campaign: string, seed: string, lead?: Character,
+    party?: z.infer<typeof character>[]) {
     const members = party?.map(m => this.member(this.chosen(m))) ?? (lead
-      ? [this.member(lead), ...new Creation().setting(campaign).party.slice(1)] : undefined);
+      ? [this.member(lead), ...(await new Creation().setting(campaign)).party.slice(1)] : undefined);
     return PlaySession.start(campaign, seed, NodeBundleSource.shared, members);
   }
   private static async generated(world: string, lead: Character, options: Pick<ServiceManifest, 'opening' | 'origin'>

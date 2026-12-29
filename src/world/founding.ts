@@ -79,6 +79,10 @@ export class Foundings {
   // reads a settlement's name.
   static kinds(region: Region): Kind[] {
     const out: (Kind | undefined)[] = region.settlements.map(() => undefined), draw = new Draw(`${RegionKey.of(region)}:foundings`);
+    // The village a life begins in is fields, or what its archetype says (the coast's, a fishing place:
+    // SettlementArchetypes). Before it is one (Village.seated), it is named as the chief place of its valley it was.
+    const first = ReferenceSettlement.of(region), says = first && ReferenceSettlement.archetype(region).founding;
+    if (first && first.size !== 'town') { out[0] = says ?? 'farm'; }
     const fort = this.fort(region);
     if (fort !== undefined) { out[fort] = 'fortress'; }
     // One crossing: the settlement, not the town, nearest where a road fords or bridges a named river.
@@ -91,11 +95,7 @@ export class Foundings {
     if (came >= 0) { out[came] = 'migration'; }
     const quiet = region.settlements.map((s, i) => i).filter(i => !out[i] && region.settlements[i]!.size !== 'town');
     if (quiet.length && draw.chance(0.5)) { out[quiet.at(-1)!] = 'monastery'; }
-    // The first town of an archetype that says what made it (the coast's, a fishing town: SettlementArchetypes).
-    const first = region.settlements[0];
-    if (first && ReferenceSettlement.is(region, first) && ReferenceSettlement.archetype(region).founding) {
-      out[0] = ReferenceSettlement.archetype(region).founding;
-    }
+    if (says) { out[0] = says; }
     return region.settlements.map((s, i) => out[i] ?? this.living(region, s, draw));
   }
   // What a settlement no circumstance made lives by: the town by its market or its harbour; the rest by their trade,
@@ -143,6 +143,10 @@ export class Foundings {
     const W = land.width, near = [-W, -1, 1, W, -W - 1, -W + 1, W - 1, W + 1].map(d => at + d);
     return near.some(c => land.cover[c] === 'sea') ? 'sea' : undefined;
   }
+  // The village a life begins in is small, and has more than its size would give it (DR-510): a house travellers sleep
+  // in, a church, and a trader's yard at its gate. Read as a hamlet's, its traveller had been said to be on the green,
+  // and its priest to keep a cross by the way.
+  private static readonly village = { keeping: 'alehouse', holy: 'shrine', selling: 'shop' } as const;
   private static make(region: Region, s: Settlement, kind: Kind): Founding {
     const e = this.table.foundings[kind], draw = new Draw(`${RegionKey.of(region)}:${s.id}:founding`);
     const crossed = kind === 'crossing' ? this.crossing(region, region.settlements.indexOf(s)) : undefined;
@@ -159,8 +163,8 @@ export class Foundings {
       ...scenes?.length ? { scene: this.fill(draw.pick(scenes), words) } : {},
       ...e.life ? { life: this.fill(draw.pick(e.life), words) } : {},
       ...place ? { place: this.filled(place, words) } : {},
-      keeping: e.keep[s.size as keyof Sized] as Keeping, holy: e.holy[s.size as keyof Sized] as Holy,
-      selling: e.sell[s.size as keyof Sized] as 'shop' | 'door', works: e.works };
+      ...ReferenceSettlement.is(region, s) ? this.village : { keeping: e.keep[s.size as keyof Sized] as Keeping,
+        holy: e.holy[s.size as keyof Sized] as Holy, selling: e.sell[s.size as keyof Sized] as 'shop' | 'door' }, works: e.works };
   }
   private static place(e: Entry, s: Settlement): FoundingPlace | undefined {
     if (!e.place) { return undefined; }

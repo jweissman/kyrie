@@ -125,7 +125,8 @@ describe('an aim set aside because it waited', () => {
   // Asked of where the page said that it waits, never of where the company stands: in a town's taproom the barrow's
   // crown had seemed to wait on nothing.
   it('is not gone back to while it waits, when the one taken up meanwhile is done, and is kept for when it does not', async () => {
-    const t = await waiting();
+    // With no other work held, which the way back to the smithy would take up (HeldWay).
+    const t = await waiting(undefined, country.replace(/ *Objective work .*\n/, ''));
     await t.play('To the smithy\'s loft');
     expect(t.campaign.following?.id).toBe('t__ask');
     await t.play('Ask in the loft');

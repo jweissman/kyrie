@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { WorldAssembler } from '../../src/world/world-assembler';
 import { RegionRovers } from '../../src/world/region-rovers';
+import { RegionGeography } from '../../src/world/region-geography';
 import { RegionTracts } from '../../src/world/region-tracts';
 import { ModuleSource } from 'kyr-lang';
 
@@ -47,6 +48,20 @@ describe('the road\'s band', () => {
       expect(person).toContain('Warns "');
       expect(lines.some(l => l.includes(`haunts(${id}, edge_`))).toBe(true);
       expect(lines.some(l => l.includes(`roams(${id}, edge_`))).toBe(false);
+    });
+  }
+  // They had gone over the country beside a road and never the road's own place, where whoever walks one is, and 25
+  // hours of road met nobody (OR-12097).
+  for (const seed of ['iscoed', 'a1', 'thorn', 's0']) {
+    it(`stands on ${seed}'s own roads, each it goes over and no other, and never on a new life's first`, () => {
+      const region = WorldAssembler.region(seed, [0, 0]), text = ModuleSource.text(RegionRovers.lines(region)).join('\n');
+      const id = /Rule (wr\d+r)_comes/.exec(text)![1]!;
+      const on = (relation: string) => [...text.matchAll(new RegExp(`${relation}\\(${id}, (\\w+)\\)`, 'g'))].map(m => m[1]!);
+      const beside = new Set(on('roams')), over = RegionGeography.roads(region)
+        .filter(r => r.route.cells.some(c => beside.has(RegionTracts.id(c)))).map(r => r.way);
+      expect(over.length).toBeGreaterThan(0);
+      expect(on('haunts').filter(p => !p.startsWith('edge_')).sort()).toEqual(over.sort());
+      expect([...beside, ...on('haunts')].filter(p => p.endsWith('_approach'))).toEqual([]);
     });
   }
 });

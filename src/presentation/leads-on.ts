@@ -1,6 +1,7 @@
 import type { CampaignView } from '../campaign-view';
 import type { Screen } from './screen-types';
 import { EntityIndex, Spatial } from 'kyr-lang';
+import { Acts } from '../process';
 import { Passages } from './passages';
 import { Threshold } from './threshold';
 import { SiteRest } from './site-rest';
@@ -14,6 +15,7 @@ import { WaysOfAim } from './ways-of-aim';
 import type { CompanyRecall } from './company-recall';
 import { Engaged } from './engaged';
 import type { Glance } from './glance-types';
+import { PlayerRevision } from './player-revision';
 import { Itineraries } from './itinerary';
 import { KnownWays } from './known-ways';
 
@@ -97,15 +99,26 @@ export class LeadsOn {
       ? SiteOutsides.siteOf(EntityIndex.of(campaign.module.entities).byId, here) : undefined;
     return site ? SiteRest.way({ campaign }, here, site) ?? [] : at.ways(campaign, here);
   }
-  // The ways of a place in a site: the way the company came (CompanyRecall.back), and each open way on that it has not
-  // taken (OR-10864). The first page's rows were chosen by weight, and a way nothing asked for was on no row until the
-  // compass was pressed: two cold players of 28 December stood at the head of a winze, and at a wall just broken
-  // through, with the way down on neither page. The question gives each its place (OnwardRows).
+  // What the company has begun here and not done with (Acts.begun): the question gives it the first row (FourSeats). A
+  // try at it that failed had put it off the page, behind the waits (OR-13284).
+  static begun(campaign: CampaignView, screen: Screen): Pick<Glance, 'begun'> {
+    if (Engaged.holds(screen)) { return {}; }
+    // By the command its row has: an act that asks for nobody and nothing but the company is said by its name alone.
+    const own = `(${campaign.playerActor ?? 'party'})`;
+    const begun = PlayerRevision.of(campaign).offered.filter(o => Acts.begun(campaign, o))
+      .flatMap(o => [o.id, ...o.schema && o.id === o.schema + own ? [o.schema] : []]);
+    return begun.length ? { begun } : {};
+  }
+  // The ways of a place in a site: the way the company came (CompanyRecall.back), as it is where somebody warns it off
+  // in open country (Engaged.flight), and each open way on that it has not taken (OR-10864). The first page's rows were
+  // chosen by weight, and a way nothing asked for was on no row until the compass was pressed: two cold players of 28
+  // December stood at the head of a winze, and at a wall just broken through, with the way down on neither page. The
+  // question gives each its place (OnwardRows).
   static onward(campaign: CampaignView, screen: Screen, recall: CompanyRecall): Pick<Glance, 'back' | 'onward'> {
     const enclosed = Itineraries.enclosed(campaign, screen.place.id);
     const on = this.untaken(campaign, screen, recall, enclosed);
-    const back = enclosed ? recall.back(screen, id => Itineraries.enclosed(campaign, id)) : {};
-    return { ...back, ...on.length ? { onward: on } : {} };
+    const back = enclosed || screen.warned ? recall.back(screen, id => Itineraries.enclosed(campaign, id)) : {};
+    return { ...enclosed || Engaged.flight(screen, back.back) ? back : {}, ...on.length ? { onward: on } : {} };
   }
   // Never while the company is at a hand of cards or a riddle, whose moves the page is for (Engaged), nor in the dark,
   // whose first need is a light; nor out of doors in a town, whose page is its people's and its trades' first and whose

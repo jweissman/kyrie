@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import type { Page } from 'playwright-core';
 import { SiteBuild } from '../src/cli/site-build';
 import { MonoBrowser } from './support/mono-browser';
+import { SetOut } from './support/set-out';
 
 // The start holds still (the owner on the live build, 14 November: "the cards keep shuffling on me; and there's some
 // weird vertical dissolve that seems to scroll a blank screen out of the way when you start"). IG-08: on creation's
@@ -101,7 +102,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the start holds still', () => {
     }
     expect(shuffled).toEqual([]);
     // Set out, into the opening: watched.
-    await d.click('[data-action="start"]');
+    await SetOut.now(page); await d.settle();
     await MonoBrowser.entered(page);
     await Steady.watch(page, 2000, moved);
     expect([...new Set(moved)]).toEqual([]);

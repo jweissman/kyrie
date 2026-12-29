@@ -1,5 +1,5 @@
 Module dorothea "The Dorothea" {
-  Place portness "Port Ness" is region.
+  Place portness "the Ness" is region.
   Place ness_town "Port Ness" is settlement within portness.
   Place ness_flats "the Ness flats" is wilderness within portness.
   Place ness_light_site "the Ness Light" is site within portness.
@@ -49,7 +49,7 @@ Module dorothea "The Dorothea" {
     Resolve check(actor, lockwork, dc_hard).
     On success { Retract houseHolds(lamp_ness). Assert lampLit(lamp_ness). Increase freed(actor) by 1. Assert nessBond(actor). Assert missingBond(actor). }
     On failure { Assert marked(actor). Retract at(actor, counting_room). Assert at(actor, ness_row). }
-    Result "The lock has a second lever, set back under the first, such as a clerk would use who does not trust his Factor. You find it by the sound. The bond is on top, in a fold of the Factor's own paper: a thumb-mark, and a line of print. You put it in your sleeve and shut the lid without a click. Pym, who has been very carefully reading his day-book upside down, turns a page.".
+    Result "The lock has a second lever, set back under the first, such as a clerk would use who does not trust his Factor. You find it by the sound. The bond is on top, in a fold of the Factor's own paper: a thumb-mark, and a line of print. You put it in your sleeve and shut the lid without a click. Pym, who has been carefully reading his day-book upside down, turns a page.".
     Otherwise "The lock bites, and the lid thuds, and Pym says, in a high small voice, 'Factor!' Ysolde Stannard's step is on the stair before the echo. 'The door,' she says, in a voice you will remember, 'will be bolted behind this company.' You are on the Row, with the door shut at your back, before you have decided to be.".
   }
   Relation missingBond(group).

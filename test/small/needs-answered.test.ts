@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
+import { LevelEarned } from '../support/level-earned';
 import { MenuTree } from '../../src/frame/menu-tree';
+import { QuestionAsked } from '../../src/frame/question-asked';
 import { RowDepth } from '../../src/frame/row-depth';
 import { TradeUse } from '../../src/frame/trade-use';
 import { Runner } from '../../src/cli/runner';
@@ -53,6 +55,9 @@ const rows = (t: Tiny): string[] => {
 const had = (t: Tiny, who: RegExp) => MenuTree.question(frame(t), { kind: 'talk', page: 0,
   with: t.screen.people.find(p => who.test(p.id))!.id, trading: false }).talk!.rows[0]!;
 const needs = /food|a bed|camp/;
+// The question the page asks of the session, as its host asks it; and what it asks once one of its rows is pressed.
+const asks = (t: Tiny) => QuestionAsked.settle(t.session, { screen: t.screen, leaf: t.leaf } as Frame);
+const pressed = async (t: Tiny, command: string) => { asks(t); await t.perform(command); return asks(t); };
 
 describe('what is had of someone who can heal', () => {
   // OR-11493: a page lists the conditions by their names, and the dead had been looked for by the id.
@@ -76,8 +81,9 @@ describe('a need, answered on the page', () => {
     await t.play('^To the mill');
     expect(gold()).toEqual(['To Levan\'s store, for food']);
     await t.perform(t.gold[0]!.choice);
-    expect(gold()).toEqual([expect.stringMatching(/Levan|ration/)]);
-    await t.perform(had(t, /merchant/).command!);
+    // Bought at one press (Served, 28 December): the talk, its Trade and the ration's row, until then.
+    expect(gold()).toEqual([expect.stringMatching(/^Buy one ration from Levan/)]);
+    await t.perform(t.gold[0]!.command!);
     expect([gold(), t.screen.expedition.hungry]).toEqual([['To the green'], false]);
   });
   // An act the aim wants done here is no setting out, and stands.
@@ -108,18 +114,18 @@ describe('a need, answered on the page', () => {
     expect(t.gold.map(a => a.label)).toEqual([]);
     expect(t.glance.continuance?.said).toBe('Your aim waits until 7:00 p.m., 5 hours from now.');
   });
-  it('is food for a hungry company: the way to it, then whoever sells it, then the ration, eaten as it is bought', async () => {
+  it('is food for a hungry company: the way to it, then the ration, eaten as it is bought', async () => {
     const t = await hungry();
     expect(t.glance.need).toEqual(['Hungry']);
     expect(rows(t)[0]).toBe('To Levan\'s store, for food');
     // The need is said once: no "you are hungry" beside "for food".
     expect(t.glance.acts.find(a => a.label === 'To Levan\'s store, for food')).not.toHaveProperty('note');
     await t.play('^To Levan\'s store');
-    expect(rows(t)[0]).toBe('Talk to Levan about food');
-    expect(had(t, /merchant/).label).toBe('Buy a ration');
+    const [ration] = t.glance.acts;
+    expect(ration!.label).toBe('Buy one ration from Levan · 2 coin');
     // Among many wares it is the act still, never the counter's own row for it ("A ration").
     expect(TradeUse.bought({ list: 'Buy' }, { id: 'r', label: 'A ration', tone: 'thing' }).label).toBe('Buy a ration');
-    await t.perform(had(t, /merchant/).command!);
+    await t.perform(ration!.command!);
     expect(JSON.stringify(t.leaf)).toContain('You are no longer hungry.');
     expect(rows(t).filter(r => needs.test(r))).toEqual([]);
   });
@@ -130,7 +136,7 @@ describe('a need, answered on the page', () => {
     expect(rows(both)[0]).toBe('To the shrine of Lugh, for a bed and supper');
     expect(rows(both).filter(r => needs.test(r))).toHaveLength(1);
     await both.play('^To the shrine');
-    expect(rows(both)[0]).toBe('Talk to Samwise about a bed and supper');
+    expect(rows(both)[0]).toBe('Take a pallet · 1 coin');
     expect(had(both, /priest/).label).toBe('Take a pallet');
     await both.play('^Take a pallet');
     expect([both.screen.expedition.hungry, both.screen.expedition.weary]).toEqual([false, false]);
@@ -147,16 +153,42 @@ describe('a need, answered on the page', () => {
     await t.play('^Ask Samwise about the road');
     const said = MenuTree.question(frame(t), { kind: 'talk', page: 0, with: t.screen.people.find(p => /priest/.test(p.id))!.id,
       trading: false }).talk!.rows.map(r => r.label);
-    expect(said).toEqual(['Tell', 'Say you would rather not say', 'Work for Samwise for your keep', 'Take your leave']);
+    // Beside their two answers what the company needs of him, and one thing to ask: no turn to the rest while he waits
+    // (OR-13406: it had been gone through a row at a time, four pages of it).
+    expect(said).toEqual(['Tell', 'Say you would rather not say', 'Work for Samwise for your keep', 'Ask about the bell']);
   });
-  it('is a talk on the page, which pays nothing, and the act itself in the runner, called so', async () => {
+  it('is the act itself on the page and in the runner, called so, with its price', async () => {
     const t = await start(weary);
     await t.play('^To the shrine');
-    expect(rows(t)[0]).toBe('Talk to Samwise about a bed');
-    // The runner's row, done at one press, had the talk's words and paid for the pallet (OR-9890).
-    const row = new Runner(t.session).said().offer.primary.find(o => o.id === 't__n_priest#talk')!;
-    expect(row.label).toMatch(/^Take a pallet/);
+    // One row alike in both (OR-13283). It had been a talk on the page, and the runner's, done at one press, had the
+    // talk's words and paid for the pallet (OR-9890): no row that says it is a talk pays.
+    expect(rows(t)[0]).toBe('Take a pallet · 1 coin');
+    const row = new Runner(t.session).said().offer.primary[0]!;
+    expect(row.label).toMatch(/^Take a pallet · 1 coin/);
     expect(row.does).toMatch(/^take_lodging\(/);
+  });
+  // OR-13384: "Talk to Clovis about a bed", for a level earned, had asked what the shrine was short of as it opened,
+  // and by day none of her talk's six pages had a bed on it: turned to, she was led for it no more.
+  it('is what the talk opens on, by day and for a level earned as at night, and asks nothing else of them', async () => {
+    const t = await start('Relation walked(group).', 'Entity short: fact "The shrine is short of lamp oil.".',
+      'Topic lacks with n_priest "Ask Samwise what the shrine is short of" when true once { Says "\'Oil.\'".'
+        + ' On discuss { Assert knows(actor, short). } }',
+      'Objective ground when not walked(party) toward n_mill "Have the corn ground at the mill.".');
+    LevelEarned.by(t.session.campaign);
+    await t.look(true).follow('ground');
+    await t.play('^To the shrine');
+    expect(t.screen.expedition).toMatchObject({ daylight: 'day', weary: false, hungry: false });
+    // Led for the bed itself since (OR-13283), and turned to all the same by whoever presses her own row (29 December).
+    expect(rows(t)).toContain('Take a pallet · 1 coin');
+    const talk = (await pressed(t, 'talk_to(t__n_priest)')).talk!;
+    expect(talk.lines.filter(l => l.kind === 'you')).toEqual([]);
+    expect(talk.rows[0]!.label).toBe('Take a pallet');
+    // Nor is it the glance that keeps it there, for a talk that a row named the bed of: she may be led for no more.
+    const after = frame(t.look(true)), { glance } = after.leaf, { conversation, focus } = t.session;
+    const other = { ...after, leaf: { ...after.leaf, glance: { ...glance!, acts: glance!.acts.filter(a => a.subject !== 't__n_priest') } } };
+    const labels = (c: typeof conversation) => MenuTree.question(other, focus, c).talk!.rows.map(r => r.label);
+    const named = { ...conversation!, led: 'take_lodging(t__n_priest_lodging,t__n_priest)' };
+    expect([labels(named)[0], labels(conversation).includes('Take a pallet')]).toEqual(['Take a pallet', false]);
   });
   it('is a camp in the open, and for a hungry company the way back to the town', async () => {
     const worn = await start(weary);

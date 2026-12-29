@@ -120,7 +120,7 @@ SITUATION amb-salt at salt_lane
 [when hour(clock) >= 17 or hour(clock) < 5] [as ambience] *Eel-pie, tallow, hot oil, wet wool, smoke from a hundred real hearths, and over it all a fiddle being played by someone with more love than skill.*
 ---
 SITUATION amb-mort at mort_lodge
-[as sound] *Rooks in the yews, gravel under the porter's boots, and from the almshouse, very faint, a kettle that has been on the boil since breakfast.*
+[as sound] *Rooks in the yews, gravel under the porter's boots, and from the almshouse, faint, a kettle that has been on the boil since breakfast.*
 ---
 SITUATION amb-cellar at cellar_foot
 [as sound] *The draught in the cellars makes a sound, down the arcade, like someone breathing in to speak and then thinking better of it.*

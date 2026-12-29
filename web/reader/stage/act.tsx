@@ -1,3 +1,4 @@
+import { Pressable } from '../pressable';
 import { useState, type MouseEvent, type ReactNode } from 'react';
 import type { Choice } from '../../../src/presentation/choice-list';
 import type { ReaderApp } from '../reader-app';
@@ -42,7 +43,8 @@ export class Act {
     // Chosen once and asking again, as the session holds it (Question.armed, OR-2802).
     const opens = !!c.children && !/#(talk|look)$/.test(c.id), armed = Grave.armed(c, s.frame?.question);
     const classes = ['act', variant === 'row' ? 'choice-row' : 'act-glyph', className ?? '', selected ? 'sel' : '',
-      c.risk ? 'risk' : '', c.grave ? 'grave' : '', c.disabled ? 'shut' : '',
+      c.risk ? c.marks?.some(m => m.kind === 'fight' && m.brief) ? 'risk foretold' : 'risk' : '',
+      c.grave ? 'grave' : '', c.disabled ? 'shut' : '',
       opens ? draw.open.has(c.id) ? 'opened' : 'opens' : ''].filter(Boolean).join(' ');
     const tags = marked && !quiet ? Marks.tags(c) : [];
     // One aside to a row, never two half-said (M22's baseline: "the way yo… · The rats … wil…"): a risk or what cannot
@@ -129,10 +131,10 @@ export class Act {
     // One page has no tabs.
     if (sheets.length < 2) { return null; }
     return (
-      <ul {...PageFrame.slot('rail')} className="sheets" aria-label="Books">{sheets.map(([view, label, key]) => <li key={view}><button type="button"
+      <ul {...PageFrame.slot('rail')} className="sheets" aria-label="Books">{sheets.map(([view, label, key]) => <li key={view}><Pressable.Own
         className="sheet-key" data-action="mode" data-view={view} data-key={key}
         aria-pressed={app.state.view === view}
-        onClick={Act.open.bind(null, app)}>{label}<kbd>{key.toUpperCase()}</kbd></button></li>)}</ul>
+        onClick={Act.open.bind(null, app)}>{label}<kbd>{key.toUpperCase()}</kbd></Pressable.Own></li>)}</ul>
     );
   }
   // Taken by its id, as the engine named it (data-choice), never by its place in the menu, which may have changed

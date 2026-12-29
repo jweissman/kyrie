@@ -59,6 +59,8 @@ export interface GroupingContext {
   solo?: boolean;
   // Who of the company is the one who plays, by their member id (RowPerson.you): "you" in a row, or left out of it.
   you?: string;
+  // How high a word of theirs stands, of 1 to 6: which of the lines their words open is most theirs (HeroWord.most).
+  graded?: (word: string) => number | undefined;
   // The world as it is, by which a choice is reckoned as long as the clock will reckon it (ActionTime): a step through
   // a door is a minute, not ten.
   world?: World;
@@ -68,6 +70,8 @@ export interface GroupingContext {
   catalog: ItemCatalog;
   // How a fight with a group would go, for a choice that begins one (see DangerSense).
   reckon?: (group: string, assault?: boolean) => NonNullable<Act['reckoned']> | undefined;
+  // Whether the company would be asked before such a fight, by fewer fights than its words take (DangerSense.asks).
+  asks?: (group: string, coming?: boolean) => boolean;
   // A band known to be where a way goes, that the company reckons could end it (WayPast): by name where seen there.
   past?: (place: string) => { band: string; who?: string } | undefined;
   // How a check looks to the one who would make it, the odds its row says (ChoiceWording.chance), for a choice whose

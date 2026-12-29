@@ -5,6 +5,7 @@ import { Fold } from '../../src/presentation/fold';
 import { Compass } from '../../src/presentation/compass';
 import { MenuTree } from '../../src/frame/menu-tree';
 import { PlaceQuestion } from '../../src/frame/place-question';
+import { WayOut } from '../../src/frame/way-out';
 import { TerminalPlace } from '../../src/cli/terminal-place';
 import type { Frame } from '../../src/creation/protocol';
 import { MenuCensus } from '../support/menu-census';
@@ -43,7 +44,7 @@ const drawn = (framed: Frame, n: number) =>
 const menu = (html: string) => /<ol[^>]*class="led[^"]*"[\s\S]*?<\/ol>/.exec(html)?.[0] ?? '';
 
 describe('the way back and the person lens', () => {
-  it('the way back the fourth row, never on the rail; the person lens on it', async () => {
+  it('the way back no row of a page turned to, and never on the rail; the person lens on it', async () => {
     const t = await Tiny.start(yard, { pages: true, horizon: ['probing'] });
     const framed = MenuTree.framed({ screen: t.screen, leaf: t.leaf } as unknown as Frame);
     const first = asked(framed, 0), self = first.page.own!;
@@ -56,26 +57,29 @@ describe('the way back and the person lens', () => {
       on: false });
     // Next never turns to the person lens's page: the last of the place's has no next.
     expect(asked(framed, self - 1).controls).toEqual([]);
-    // A page after the four: the way back to the page before, the last of at most four rows, never a control.
+    // A page after the four: the way back to the page before, no row nor control of it (WayOut).
     const second = asked(framed, 1);
     expect(second.back?.command).toBe('focus:page:0');
     expect(second.rows.length).toBeLessThanOrEqual(4);
-    expect(second.rows.at(-1)).toMatchObject({ id: PlaceQuestion.back, label: 'Back', command: 'focus:page:0' });
+    expect(WayOut.of({ place: second })).toMatchObject({ id: PlaceQuestion.back, label: 'Back', command: 'focus:page:0' });
+    expect(second.rows.map(r => r.id)).not.toContain(PlaceQuestion.back);
     expect(second.controls.map(r => r.id)).not.toContain(PlaceQuestion.back);
     // The person lens's page: the company's own, the character's page first; pressed, and turned back to the four.
     const mine = asked(framed, self);
     expect(mine.rows[0]?.command).toBe('view:hero');
     expect(mine.self).toMatchObject({ on: true, command: 'focus:page:0' });
     expect(mine.back?.command).toBe('focus:page:0');
-    expect(mine.rows.at(-1)?.id).toBe(PlaceQuestion.back);
+    expect(WayOut.of({ place: mine })?.command).toBe('focus:page:0');
     // Off the first page's rows on every page: no Back, no Yourself, no character's page.
     for (let n = 0; n < self; n++) {
       expect(asked(framed, n).rows.map(r => r.command)).not.toContain('view:hero');
     }
-    // The page: the way back the menu's last row and never on the rail; the person lens on it, never among the rows.
+    // The page: the way back the × in its corner, never among the rows nor on the rail; the person lens on the rail,
+    // never among the rows. The first page has none, having nothing to go back to.
     const html = drawn(framed, 1), rail = /<nav[^>]*scene-rail[\s\S]*?<\/nav>/.exec(html)?.[0] ?? '';
-    const last = /data-choice="place:back"[^]*<\/button><\/li>(<li class="look-line"[^>]*><\/li>)?<\/ol>$/;
-    expect(menu(html)).toMatch(last);
+    const cross = /data-control="page-away" data-action="place:back"/;
+    expect([html, drawn(framed, 0)].map(x => cross.test(x))).toEqual([true, false]);
+    expect(menu(html)).not.toMatch(/place:back/);
     expect(rail).not.toMatch(/place:back|back-mark/);
     expect(rail).toMatch(/person-mark[\s\S]*Yourself|Yourself[\s\S]*person-mark|data-choice="place:self"/);
     expect(menu(drawn(framed, 0))).not.toMatch(/place:back|place:self|Yourself/);

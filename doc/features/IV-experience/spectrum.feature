@@ -440,7 +440,7 @@ Feature: The Spectrum: the player descaled, a rendering option
   Scenario: Both clients draw a trade's long counter as the same pages of the engine's
     Spec: test/small/trade-question.test.ts
     In: trade's question
-    Test: lists a long counter as one item, buying first, the turn to selling and Back its own rows, Back last
+    Test: lists a long counter as one item, buying first, the turn to selling its own row, and Back none
     Status: closed (29 Nov, arch-1129): the trade paged by the engine (TradeQuestion, OR-2551), the painted page and the
       Spectrum drawing the same pages, its More… and Back the engine's rows; the painted page's scrolling counter, the
       one exception to the four, gone (§5). Its remainder, the painted page's trade, fight and character in pages of
@@ -666,6 +666,11 @@ Feature: The Spectrum: the player descaled, a rendering option
     In: Interface › The Spectrum's embers
     Test: draws the backdrop it is hinted: the embers where the engine says embers, none elsewhere
 
+  Scenario: lets the fire go into stars where the engine says so: each spark risen to a row of its own, and still
+    Spec: test/features/interface/spectrum-embers.pin.test.ts
+    In: Interface › The Spectrum's embers
+    Test: lets the fire go into stars where the engine says so: each spark risen to a row of its own, and still
+
   Scenario: rises a whole cell a tick, slowly, between the status line and the console line, never on the words' lines
     Spec: test/features/interface/spectrum-embers.pin.test.ts
     In: Interface › The Spectrum's embers
@@ -799,7 +804,7 @@ Feature: The Spectrum: the player descaled, a rendering option
 
   Scenario: asks a fight as every dress does: Engage or Flee first, then the blow and what would do most, by name
     Spec: test/features/interface/spectrum-fight.pin.test.ts
-    In: Interface › The fight in the Spectrum, broken apart
+    In: Interface › What a fight asks in the Spectrum
     Test: asks a fight as every dress does: Engage or Flee first, then the blow and what would do most, by name
 
   @OR-9208 @P2 @direction
@@ -859,7 +864,7 @@ Feature: The Spectrum: the player descaled, a rendering option
   Scenario: In the Spectrum's fight everyone of the company is read, and the place's name whole
     Spec: test/features/interface/spectrum-fight.pin.test.ts
     In: Interface › The fight in the Spectrum, broken apart
-    Test: stands the company together, each the sitter who is them, by name and what is left of them (DR-487)
+    Test: stands the company together, each the sitter who is them, by name and, hurt, a bar of what is left (DR-487, OR-13517)
     Wanted: On a phone the head of a fight says "Roun…" and the company's hurt is cut after its second name, so a player
       cannot see who is about to fall. Acceptance: each of the company and what is left of them in view at 390 by 844 and
       from 1280 up, five of them too, no line of the log moved as one is hurt, and the place's name whole | the lead,
@@ -895,10 +900,10 @@ Feature: The Spectrum: the player descaled, a rendering option
     In: Interface › The Spectrum's creature and juice
     Test: stands a figure whole in its box, however wide or tall, its feet at the foot
 
-  Scenario: stands the company together, each the sitter who is them, by name and what is left of them (DR-487)
+  Scenario: stands the company together, each the sitter who is them, by name and, hurt, a bar of what is left (DR-487, OR-13517)
     Spec: test/features/interface/spectrum-fight.pin.test.ts
     In: Interface › The fight in the Spectrum, broken apart
-    Test: stands the company together, each the sitter who is them, by name and what is left of them (DR-487)
+    Test: stands the company together, each the sitter who is them, by name and, hurt, a bar of what is left (DR-487, OR-13517)
 
   @OR-12763 @P3 @defect
   Scenario: A key's answer goes once the page it was said of is another
@@ -966,3 +971,45 @@ Feature: The Spectrum: the player descaled, a rendering option
       whole where there is no room for it, and never ends in the middle of a companion's name (SaidRoom.useWhole),
       looked at on the walk to the stair at 390 (test/spectrum-browser.test.ts, ZxWalk.cut), where two had
     When: M22-beta, Game
+
+  @OR-13393 @P2 @defect
+  Scenario: What a page asks stands over its rows in the Spectrum, however long the telling before it
+    Wanted: "You have a perk to choose, one of these. Being radiant, you could take Spoken To First: …" whole, over "Take
+      Spoken To First" and "Take Blade focus". After a night's sleep, a parting, a letter and a level it had stood below
+      the box's foot, and the two rows over nothing that said what they were | the impatient presser's cold play of the
+      live village, 28 December (v3-11, P119)
+    Spec: test/small/spectrum-answer.test.ts
+    In: the answer to a press, in the Spectrum
+    Test: is what the page asks, where it asks something, and never the telling before it
+    Status: closed (29 Dec, played-pages-1229): what a page asks is the answer the box holds whole, whichever question it
+      is (ZxTold.asking), as the painted page has held it; it had been so for a grave act alone. The telling before it
+      is above, under the sign that there is more
+    When: M22-beta, Game
+
+  @OR-13467 @P2 @defect
+  Scenario: A row's words are whole before anything said beside them
+    Wanted: "Shoot with the shortbow: the dead cat" broke one letter over its row in a fight at 1280, and "easily won" wrapped
+      down the edge of a long row on a phone | the cat's fight photographed at 1280 and 390, 29 December (DR-539)
+    Spec: test/small/spectrum-said.test.ts
+    In: what a press costs, risks or asks, in the Spectrum
+    Test: stands beside a row's words where their line holds both, and under them where it does not
+    Status: closed (29 Dec, fight-hand-1229): what is said beside a row gives way first, going under its words where the line
+      does not hold both, and never the words; and a fight's rows are as wide as their region
+    When: M22-beta, Game
+
+  @OR-12464 @P2 @defect
+  Scenario: A page of the Spectrum opens lit on a row that can be taken, and a refusal is said once
+    Wanted: The elders' trade opened with its shut row lit, and said "The elders will not serve you." over the rows and again on
+      the row | the cold plays of 28 and 29 December, looked at again on 29 December
+    Spec: test/small/zx-light.test.ts
+    In: the row the Spectrum lights as a screen comes
+    Test: is one that can be taken while there is one, and why they will not deal is said once (OR-12464)
+    Status: closed (29 Dec, beside-fight-1229): the row lit is the one the page or the engine asks for, and the first that is
+      not shut instead of one that is (ZxRows.lights), on every page of the Spectrum; and where a whole counter is refused,
+      each of its rows says "Refused" and the reason stands once, over them (TradeQuestion.unsaid)
+    When: M22-beta, Game
+
+  Scenario: says on a lamp's row, lit or not, that the company has no oil for it
+    Spec: test/features/interface/spectrum-trade.pin.test.ts
+    In: Interface › Trade in the Spectrum
+    Test: says on a lamp's row, lit or not, that the company has no oil for it

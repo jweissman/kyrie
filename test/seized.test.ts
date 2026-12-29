@@ -10,10 +10,10 @@ describe('a seizing temperament', () => {
     const j = await Journey.start('test/fixtures/probes/seized/probe.campaign.json', 'k');
     await j.play('To the black wall');
     expect(j.taken.at(-1)!.page).toContain('hold out their hands, palm up. Not yet.');
-    expect(j.taken.at(-1)!.page).toContain('In 10 minutes the Weights will be on you.');
+    expect(j.taken.at(-1)!.page).toContain('Stay, and in 10 minutes the Weights will be on you.');
     // The wait is told after the warning it belongs to (play 9 read it before).
     const page = j.taken.at(-1)!.page;
-    expect(page.indexOf('Not yet.')).toBeLessThan(page.indexOf('In 10 minutes'));
+    expect(page.indexOf('Not yet.')).toBeLessThan(page.indexOf('in 10 minutes'));
     // Staying is standing one's ground, the one wait offered while they warn (OR-163: Engaged).
     await j.play('Stand your ground');
     expect(j.taken.at(-1)!.page).toContain('The Weights take you by the arms');

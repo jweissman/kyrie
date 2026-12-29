@@ -38,13 +38,17 @@ export interface CampaignView {
   // The actors as they stand, after anyone has joined the company; the creatures, each by its id and its version; the
   // aim the company follows; and the placements that may wait.
   readonly live: readonly CampaignActor[];
-  readonly creatureStore: Pick<CreatureStore, 'version' | 'versionOf' | 'has' | 'peek' | 'live'>;
+  readonly creatureStore: Pick<CreatureStore, 'version' | 'versionOf' | 'ids' | 'has' | 'peek' | 'live'>;
   readonly following: Readonly<NonNullable<CampaignState['following']>> | undefined;
   readonly waits: CampaignState['waits'];
+  // The aims set aside for one ended since, none followed until one of them has a step (Pursuit.resume), latest last.
+  readonly setAside: readonly string[];
   // A reading kept while nothing it read of the world is written (KeptReading.memo).
   readonly readWorld: (key: object, read: () => unknown, options?: { keep?: boolean; scope?: object }) => unknown;
   // What has been done: its record, and whether a command is open on it or a fight of one waits on the player.
   readonly history: readonly CampaignEvent[];
+  // The place it is read as having just come to, where its record ends short of that (Supposed); none as it stands.
+  readonly supposed?: string;
   // What a command of the record changed in the world, or one of its people's decisions, as values: the change it was
   // kept with, given with it. Its text (CampaignEvent.changes) is the record's, never read here.
   changed(by: Changing): WorldDelta;
@@ -56,7 +60,15 @@ export interface CampaignView {
   operator(id: string): Operator | undefined;
   offered(): readonly Operator[];
   offeredOf(schemas: ReadonlySet<string>): readonly Operator[] | undefined;
+  // What the dice of an act are keyed by, were it done next.
+  fieldSeed(action: Operator): string;
   // The rules it is played under, a reading made within them; and the mode its glances' grounds are drawn in.
   within<T>(run: () => T): T;
   readonly grounds?: 'production' | 'census' | 'strict';
 }
+
+// What a page leads with, as the company is foreseen by it (StandingAhead): an act, or a way somewhere, by where it
+// goes and the minutes it takes.
+export type LedAhead = Readonly<{ act?: Operator | undefined; to?: string | undefined; minutes?: number }>;
+// lasting: whether a spell is a ward that lasts, as the page leads one (Tending.ward).
+export type Foresight = Readonly<{ lasting: (technique: string) => boolean; led: readonly LedAhead[] }>;

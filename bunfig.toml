@@ -2,7 +2,7 @@
 # tools run with bun. One boot, in order: the configuration read, the setting's parts and paintings given, the
 # installation carried through awaits, the parse store kept on disk (src/boot/node-boot.ts). The page and the worker
 # boot at their own roots (web/page-boot.ts, web/engine/worker-boot.ts), and bin/kyrie at its own.
-preload = ["./src/boot/preload.ts"]
+preload = ["./src/boot/made-first.ts", "./src/boot/preload.ts"]
 
 [test]
 # A spec worker collects as it goes (smol): the heaviest pins peaked some 300 MB lower, no slower (OR-7963).
@@ -11,5 +11,6 @@ smol = true
 # module's relation says so: DeclaredReads.optional). And a spec worker keeps its caches lean (test/support/lean-caches),
 # lets go of every engine host a spec asked anything of as it ends (test/support/hosts-let-go), and gives back the
 # temporary folders its specs made (test/support/temp-let-go).
-preload = ["./src/boot/preload.ts", "./test/support/declared-strict.ts", "./test/support/lean-caches.ts",
+preload = ["./src/boot/made-first.ts", "./src/boot/preload.ts", "./test/support/declared-strict.ts",
+  "./test/support/lean-caches.ts",
   "./test/support/hosts-let-go.ts", "./test/support/temp-let-go.ts"]

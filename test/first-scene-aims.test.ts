@@ -5,6 +5,7 @@ import { ScreenModel } from '../src/ui/screen-model';
 import { AimSaid } from '../src/presentation/aim-said';
 import { HeldActs } from '../src/presentation/held-acts';
 import type { Screen } from '../src/presentation/screen-types';
+import { FirstScenes } from './support/first-scenes';
 // A row of the four: the glance's (Promoted) or the offer the page draws (Offered).
 type Row = { choice: string; label: string; command?: string; exit?: string; aim?: string };
 // The first scene of every origin (OR-6900, OR-6901): its four (the glance's, and the offer the page draws) say
@@ -35,7 +36,7 @@ class FirstScene {
     }
     const taking = HeldActs.taken(acts, { aims: aims as Screen['aims'] });
     for (const a of taking ? acts : []) {
-      if (HeldActs.leadsBy(a, taking!.pull, taking!.places)) { out.push(`the aim to take up beside a way it leads by, "${a.label}"`); }
+      if (HeldActs.leadsBy(a, taking!.pull, taking!.about)) { out.push(`the aim to take up beside a way it leads by, "${a.label}"`); }
     }
     return out;
   }
@@ -58,4 +59,19 @@ describe('the first scene of every origin', () => {
   it.each(FirstScene.lives)('%s, %s: its four say acts, and no two go one way', async (world, origin) => {
     expect([origin, await read(world, origin)]).toEqual([origin, []]);
   }, 60000);
+});
+
+// Every life set out with at once has, on its first scene, a row in the aim's gold or an aim offered to take up
+// (OR-13528). The page's own walk drew one that had neither (the night of 28 December): of sixty lives begun so,
+// sixteen had none, every one that had come on a wager and no other. A life for each reason that such a life is given.
+const lives = { fresh0: 'origin__work', fresh2: 'origin__marked', fresh33: 'origin__wager_go', fresh63: 'origin__gone' };
+describe('the first scene of a life set out with at once', () => {
+  for (const [seed, aim] of Object.entries(lives)) {
+    it(`leads on, or offers its aim: ${aim}`, async () => {
+      const first = await FirstScenes.of(seed);
+      expect(first.aims).toEqual([aim]);
+      expect({ rows: first.rows, led: first.gold.length + first.takes.length })
+        .toEqual({ rows: first.rows, led: 1 });
+    }, 60_000);
+  }
 });

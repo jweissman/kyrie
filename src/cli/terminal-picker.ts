@@ -35,7 +35,7 @@ export interface Key { name?: string; ch?: string; ctrl?: boolean }
 // The picker of the terminal's human mode (TP-01): focus, unfolding the rest, inspecting, asking once, and back, as one
 // small state that takes keys and answers what was chosen. It knows nothing of the game: its rows are the engine's
 // choices as the terminal lists them, and what it answers goes down the same path as a line typed headless. Pure, so
-// that its keys are proved without a terminal (test/small/terminal-awkward).
+// that its keys are proved without a terminal (test/terminal-awkward).
 export class TerminalPicker {
   static readonly more = '…more';
   focus = 0;

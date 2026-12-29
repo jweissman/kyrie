@@ -12,3 +12,14 @@ Feature: People pursuing ordinary and extraordinary aims while the company is el
       Experience › Offstage Causality &
       Delayed Consequences: "Agents and actors acting on their own leads"
     Note: crosses III participants-act
+
+  @OR-13581 @P1 @requirement
+  Scenario: The village has lived a season before anybody comes to it
+    Wanted: A past that was played and not told: the village's people deal, owe, quarrel and go down by the rules they
+      will go on by, for a season before the life begins, each act kept as an event with who, whom, what and when. What
+      they say of the past is said from that record, whoever saw a thing knows it, and an old acquaintance (OldTies) is
+      one the record holds. "Alarion sold you a map" is a line with no sale behind it | the owner, 29 December (asks/2026-12-29-what-beta-was-for.md; DR-580)
+    How: the kept event first, and the first town's acquaintances made of it; then its dealings and debts; drawn with
+      the world, keyed, and never again on a visit
+    Status: open (29 Dec)
+    When: M22-beta, Game

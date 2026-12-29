@@ -5,21 +5,27 @@ import { KeyedReads, LineReads, type Module, type Operator, type World, KeptRead
 type Grounding = Kept<Operator[]> & { mark: LineMark; among: boolean };
 // Every schema an actor may ground, as last grounded together: the world line they were asked in (World.stamped),
 // the schemas each filed by the keys its grounding read (LineReads: the one vocabulary of keyed reads the world's rules
-// are woken by too) or, filed on nothing, asked every time (shut, or read everything), and the grounding each was given
-// by, and what they ground to, each and in order.
+// are woken by too), and the grounding each was given by, and what they ground to, each and in order. A schema is told
+// by where it stands among them.
 interface Line {
-  line: number[]; module: Module; schemas: readonly Operator[]; out: Operator[]; values: Map<string, Operator[]>;
-  filed: LineReads<string>; used: Map<string, Grounding>; actor?: string;
-  // Woken by a write while only some of the schemas were asked (see all's only), and not asked since: asked by the
-  // next that asks them, whatever it asks; and whether out is behind the values for it.
-  pending: Set<string>; stale: boolean;
+  line: number[]; module: Module; schemas: readonly Operator[]; out: Operator[]; values: Operator[][];
+  filed: LineReads<number>; used: (Grounding | undefined)[]; actor?: string;
+  // Those shut, filed by the one it wants beside the actor, or the place it is done at (Asking.bars): none is asked
+  // again until that one is there, or the actor comes to that place.
+  shut: Map<string, Set<number>>;
+  // Those to be asked by the next that asks them: never asked yet, or what they read is not known (everything), or
+  // woken while only some of the schemas were asked (see all's only); and whether out is behind the values for it.
+  pending: Set<number>; stale: boolean;
 }
 // A grounding given without grounding it (kept, or shut), for the oracle to hold to a fresh one (ReadsOracle).
 export interface Given { actor?: string; schema: Operator; kept: readonly Operator[]; ground: () => Operator[];
   why: string }
-// How the caller grounds a schema, and finds it shut; and, where only some of the schemas are asked, which (see all).
+// How the caller grounds a schema, and finds what shuts it (who or where, by id; none, where it is open), and everyone
+// beside the actor with the place it stands at, any of which may open one; and, where only some of the schemas are
+// asked, which (see all).
 export interface Asking {
-  ground(schema: Operator): Operator[]; closed?(schema: Operator): boolean; only?: ReadonlySet<string>;
+  ground(schema: Operator): Operator[]; bars?(schema: Operator): string | undefined; beside?: ReadonlySet<string>;
+  only?: ReadonlySet<string>;
 }
 // What each schema was last grounded to, in the last two worlds it was asked in that read differently (see of).
 interface Actor { kept: Map<string, Grounding[]>; line?: Line }
@@ -110,9 +116,11 @@ export class KeptGroundings {
     return was.mark === ModuleLine.mark(module) || (!was.among && ModuleLine.descends(module, was.mark));
   }
   // What the schemas ground to together, in their order: each as `of` has it. A schema the caller finds shut in this
-  // world (closed: no one it needs is with the actor, see PresenceGate) grounds to nothing without a reading of its
-  // own, and is asked again every time: when the company moves, a thousand words with people elsewhere had each been
-  // found stale by where the company is, and each read afresh to find it so (OR-183).
+  // world (bars: someone it needs is not with the actor, or it is done elsewhere, see PresenceGate) grounds to nothing
+  // without a reading of its own: when the company moves, a thousand words with people elsewhere had each been found
+  // stale by where the company is, and each read afresh to find it so (OR-183). It is filed by what shuts it, and asked
+  // again when that is there: shut, a thousand of them had been asked again on every act (OR-13450).
+  // Only those due are gone through, never every schema: those woken by a write, those opened, and those pending.
   // Asked for only some of them (only: a journey's leg wants its ways, the attention the schemas its reasons read, the
   // telling the topics that could pay), the rest are not asked, and those a write woke are kept pending for whoever
   // asks them next, so that a subset and the whole asked after it in the same line share one grounding, one index and
@@ -120,61 +128,66 @@ export class KeptGroundings {
   all(world: World, actor: string | undefined, schemas: readonly Operator[], ask: Asking): Operator[] {
     const a = this.actor(actor ?? ''), was = a.line, same = !!was && this.same(was, world, schemas), only = ask.only;
     const line = same ? was! : KeptGroundings.line(world, schemas, actor);
-    const asleep = same ? line.filed.woken(world) : undefined;
+    if (same) { this.wake(line, world, ask); }
+    const due = [...line.pending].filter(i => !only || only.has(schemas[i]!.id)).sort((x, y) => x - y);
+    if (WorldReads.under() || KeptGroundings.oracle) { this.passed(line, world, ask, new Set(due)); }
     let changed = !same;
-    for (const schema of schemas) {
-      if (only && !only.has(schema.id)) {
-        if (asleep?.has(schema.id)) { line.pending.add(schema.id); }
-        continue;
-      }
-      if (asleep && !line.pending.has(schema.id) && line.filed.sleeps(asleep, schema.id)) {
-        this.passed(line, world, schema, ask); continue;
-      }
-      line.pending.delete(schema.id);
-      if (this.ask(line, world, schema, ask)) { changed = true; }
+    for (const i of due) {
+      line.pending.delete(i);
+      if (this.ask(line, world, i, ask)) { changed = true; }
     }
     line.filed.settle();
     line.line = world.stamped([]);
     a.line = line;
     if (only) {
       line.stale ||= changed;
-      return schemas.filter(s => only.has(s.id)).flatMap(s => line.values.get(s.id) ?? []);
+      return schemas.flatMap((s, i) => only.has(s.id) ? line.values[i]! : KeptGroundings.none);
     }
-    if (changed || line.stale) { line.out = schemas.flatMap(s => line.values.get(s.id) ?? []); line.stale = false; }
+    if (changed || line.stale) { line.out = line.values.flat(); line.stale = false; }
     return line.out;
   }
-  // One schema asked again in this world (kept where its reading holds, shut, or grounded) and filed by what it read:
-  // whether what it grounds to changed.
-  private ask(line: Line, world: World, schema: Operator, ask: Asking): boolean {
-    const shut = ask.closed?.(schema);
-    const ground = ask.ground.bind(ask, schema);
-    if (shut) {
-      KeptGroundings.oracle?.(world, { actor: line.actor, schema, kept: KeptGroundings.none, ground, why: 'shut' });
+  // Those a key written since wakes, and those what shut them opens, to be asked.
+  private wake(line: Line, world: World, { beside }: Asking) {
+    for (const i of line.filed.woken(world)) { line.pending.add(i); }
+    for (const by of beside ?? []) {
+      for (const i of line.shut.get(by) ?? []) { line.pending.add(i); }
+      line.shut.delete(by);
     }
-    const took = shut ? { value: KeptGroundings.none } : this.take(world, schema, line.actor, ground);
-    const value = took.value;
-    this.index(line, schema.id, took.kept, world);
-    const had = line.values.get(schema.id);
-    if (value === had || (had && KeptGroundings.alike(had, value))) { return false; }
-    line.values.set(schema.id, value);
+  }
+  // One schema asked again in this world (kept where its reading holds, shut, or grounded) and filed by what it read,
+  // or by what shuts it: whether what it grounds to changed.
+  private ask(line: Line, world: World, i: number, ask: Asking): boolean {
+    const schema = line.schemas[i]!, bar = ask.bars?.(schema);
+    const took = bar === undefined ? this.take(world, schema, line.actor, ask.ground.bind(ask, schema))
+      : { value: KeptGroundings.none };
+    if (bar !== undefined) {
+      this.unopened(line, world, i, ask);
+      line.shut.set(bar, (line.shut.get(bar) ?? new Set()).add(i));
+    } else if (!took.kept) { line.pending.add(i); }
+    this.index(line, i, took.kept, world);
+    const had = line.values[i]!;
+    if (took.value === had || KeptGroundings.alike(had, took.value)) { return false; }
+    line.values[i] = took.value;
     return true;
   }
   // Why a schema's grounding for an actor was passed over or asked again in this world (the oracle's, the census'):
-  // the keys it is filed on and those written since; none where it is asked every time.
-  why(world: World, actor: string | undefined, schema: string): ReturnType<LineReads<string>['why']> {
-    return this.by.get(actor ?? '')?.line?.filed.why(schema, world);
+  // the keys it is filed on and those written since; none where it is asked every time, or shut.
+  why(world: World, actor: string | undefined, schema: string): ReturnType<LineReads<number>['why']> {
+    const line = this.by.get(actor ?? '')?.line;
+    return line?.filed.why(line.schemas.findIndex(s => s.id === schema), world);
   }
   private static alike(a: readonly Operator[], b: readonly Operator[]): boolean {
     return a.length === b.length && a.every((op, i) => op === b[i]);
   }
   private static line(world: World, schemas: readonly Operator[], actor: string | undefined): Line {
-    return { line: world.stamped([]), module: world.module, schemas, actor, out: [], values: new Map(),
-      filed: new LineReads(), used: new Map(), pending: new Set(), stale: false };
+    return { line: world.stamped([]), module: world.module, schemas, actor, out: [],
+      values: schemas.map(() => KeptGroundings.none), filed: new LineReads(), used: schemas.map(() => undefined),
+      shut: new Map(), pending: new Set(schemas.keys()), stale: false };
   }
   // Whether the schemas are those last grounded, in a world of the same line and module.
   private same(line: Line, world: World, schemas: readonly Operator[]): boolean {
-    return line.module === world.module && world.agrees([], line.line) && line.schemas.length === schemas.length
-      && line.schemas.every((s, i) => s === schemas[i]);
+    return line.module === world.module && world.agrees([], line.line) && (line.schemas === schemas
+      || (line.schemas.length === schemas.length && line.schemas.every((s, i) => s === schemas[i])));
   }
   // A schema filed by the names its grounding read (the whole names of KeyedReads), where it holds; or asked every time
   // (none kept, or read everything). By name, not by the things it picked: what it picked of a name written is told by
@@ -183,21 +196,29 @@ export class KeptGroundings {
   // (KeyedReads.read), the golden walk's groundings were asked again no less often within the world's own (3,018
   // against 3,049) and the legal actions took 2 to 3 ms longer an act, each grounding left asleep later reading what
   // was written of its names from a world of its own (28 November).
-  private index(line: Line, id: string, kept: Grounding | undefined, world: World) {
-    const keys = kept?.reads;
-    if (!keys) { line.filed.free(id); line.used.delete(id); return; }
-    line.used.set(id, kept!);
-    line.filed.file(id, keys, world);
+  private index(line: Line, i: number, kept: Grounding | undefined, world: World) {
+    line.used[i] = kept;
+    if (kept) { line.filed.file(i, kept.reads, world); } else { line.filed.free(i); }
   }
-  // A grounding kept and not asked again is still read by whatever reading is under way (see WorldReads.note); and
-  // under the oracle, grounded afresh too.
-  private passed(line: Line, world: World, schema: Operator, ask: Asking) {
-    const kept = line.used.get(schema.id)!;
-    if (WorldReads.under()) { WorldReads.note(kept.reads, kept.picks); }
-    if (!KeptGroundings.oracle) { return; }
-    const keys = line.filed.why(schema.id, world)!.keys.map(k => KeyedReads.said(k)).join(' ');
-    KeptGroundings.oracle(world, { actor: line.actor, schema, kept: line.values.get(schema.id)!,
-      ground: ask.ground.bind(ask, schema), why: `filed on ${keys || 'nothing'}, none written since` });
+  // Those kept and not asked again are still read by whatever reading is under way (see WorldReads.note); and under
+  // the oracle, each is grounded afresh too, one kept and one shut alike.
+  private passed(line: Line, world: World, ask: Asking, due: ReadonlySet<number>) {
+    const noted = WorldReads.under();
+    for (const [i, schema] of line.schemas.entries()) {
+      if (due.has(i) || line.pending.has(i) || (ask.only && !ask.only.has(schema.id))) { continue; }
+      const kept = line.used[i];
+      if (!kept) { this.unopened(line, world, i, ask); continue; }
+      if (noted) { WorldReads.note(kept.reads, kept.picks); }
+      if (!KeptGroundings.oracle) { continue; }
+      const keys = line.filed.why(i, world)!.keys.map(k => KeyedReads.said(k)).join(' ');
+      KeptGroundings.oracle(world, { actor: line.actor, schema, kept: line.values[i]!,
+        ground: ask.ground.bind(ask, schema), why: `filed on ${keys || 'nothing'}, none written since` });
+    }
+  }
+  private unopened(line: Line, world: World, i: number, ask: Asking) {
+    const schema = line.schemas[i]!;
+    KeptGroundings.oracle?.(world, { actor: line.actor, schema, kept: KeptGroundings.none,
+      ground: ask.ground.bind(ask, schema), why: 'shut' });
   }
   private actor(actor: string): Actor {
     let kept = this.by.get(actor);

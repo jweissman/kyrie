@@ -105,7 +105,7 @@ CUDDY (CONT'D). Everybody, by morning.
 CUDDY. Before? Nobody. Nobody walks the Strand at night but me, and I was abed.
 *He looks out at the sand.*
 CUDDY. Only the withies were wrong, after. Three of them out by Scarth Bank, pulled and stuck back a yard off, the way a man does who's walking with a lantern and leans on them. I put them right. I never said.
-*He rings the bell, very softly.*
+*He rings the bell, softly.*
 CUDDY. You don't, in Skeel.
 (learn withies_moved)
 > [id cuddy_wet] [once only] [if caughtByFlood] Tell Cuddy Pascoe the sea caught you on the Strand

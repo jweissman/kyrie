@@ -1,6 +1,8 @@
 import { ModuleWriter } from 'kyr-lang';
 import { beforeAll, describe, expect, it } from 'bun:test';
-import { createElement } from 'react';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { createElement, Fragment } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { Campaign } from '../../src/campaign/campaign';
 import { DreamOpponents } from '../../src/campaign/dream-opponents';
@@ -13,10 +15,13 @@ import { Tiny } from '../support/tiny';
 import { KyrTemplates } from '../../src/world/kyr-template';
 import { RegionUndertown } from '../../src/world/region-undertown';
 import { HeroPage } from '../../src/frame/hero-page';
-import { Heroes } from '../../src/presentation/hero-shown';
+import { MenuTree } from '../../src/frame/menu-tree';
+import { QuestionMenu } from '../../src/frame/question-menu';
+import type { Frame } from '../../src/creation/protocol';
+import { Heroes, type HeroShown } from '../../src/presentation/hero-shown';
 import { CharacterSheets } from '../../src/presentation/character-sheet';
 import { HeroPage as Page } from '../../web/reader/hero-page';
-import { HeroLooked } from '../../web/reader/hero-looked';
+import { Typography } from '../../src/presentation/typography';
 
 // Someone of the company shown, and nothing changed (DR-377; the owner, 28 December: "a really stripped down version of
 // the character page … stripped down, just the core"): the page's words and rows are the engine's (HeroPage, Heroes),
@@ -27,19 +32,32 @@ const yard = `
 let t: Tiny;
 beforeAll(async () => {
   t = await Tiny.start(yard, { horizon: [], party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior', level: 1,
-    backgroundId: 'soldier' }, { name: 'Odo', raceId: 'human', classId: 'mage', level: 2, backgroundId: 'scribe' }] });
+    backgroundId: 'soldier', role: 'provider' }, { name: 'Odo', raceId: 'human', classId: 'mage', level: 2,
+    backgroundId: 'scribe', role: 'persuader' }] });
 });
 describe('the hero page', () => {
-  it('leads to the sheet they are changed on, to the next of the company, and back, and to nothing else', () => {
+  it('leads to the sheet they are changed on, to a rehearsal, and back, and to nothing else', () => {
     const [wenna, odo] = t.screen.party, asked = HeroPage.of(t.screen, odo!.id)!;
     expect(HeroPage.of(t.screen)!.member).toBe(wenna!.id);
     expect(asked.hero.name).toBe('Odo');
     expect(asked.rows.map(r => [r.label, r.command])).toEqual([['Change gear and skills', `view:company:${odo!.id}`],
-      ['Turn to Wenna', `view:hero:${wenna!.id}`], ['Rehearse a fight', `view:company:${odo!.id}#asked:rehearsal`], ['Back', 'view:here']]);
-    // Alone, there is no one to turn to; a development waiting is said beside the row that spends it.
+      ['Rehearse a fight', `view:company:${odo!.id}#asked:rehearsal`], ['Back', 'view:here']]);
+    // Alone, there is no one else to draw; a development waiting is said beside the row that spends it.
     const alone = HeroPage.of({ party: [{ ...wenna!, development: { left: 1 } as never }] })!;
     expect(alone.rows.map(r => [r.label, r.note])).toEqual([['Change gear and skills', 'a development to spend'],
       ['Rehearse a fight', undefined], ['Back', undefined]]);
+    expect(alone.rail).toEqual([]);
+  });
+  it('has the others of the company in its rail, each pressed to turn to them, and no row to turn by', () => {
+    const [wenna, odo] = t.screen.party, asked = HeroPage.of(t.screen, odo!.id)!;
+    expect(asked.rail.map(r => [r.label, r.note, r.command])).toEqual([['Wenna', wenna!.line, `view:hero:${wenna!.id}`]]);
+    // By the one name there is room for, but where two share it.
+    const named = (first: string) => HeroPage.of({ party: [first, 'Wenna Underhill'].map(name => ({ ...wenna!, id: name, name })) })!;
+    expect(['Odo', 'Wenna Hale'].map(x => named(x).rail[0]!.label)).toEqual(['Wenna', 'Wenna Underhill']);
+    // Among the menu's choices, for the keys; and a client with no such page opens the sheet, the company its rail.
+    const frame = MenuTree.framed({ screen: t.screen, leaf: t.leaf } as unknown as Frame);
+    expect(QuestionMenu.drawn(frame, 'hero', [], { member: odo!.id }).choices.map(c => c.id)).toEqual([...asked.rows, ...asked.rail].map(c => c.id));
+    expect(QuestionMenu.drawn(frame, HeroPage.sheet('hero'), [], {}).page!.rail.map(c => c.id)).toEqual([wenna!.id, odo!.id]);
   });
   it('learns a reported opponent in a dream and keeps only its first lesson', async () => {
     const lesson = yard + 'Person low_innkeeper "the innkeeper" at yard { Role "the innkeeper". Peaceable. }'
@@ -144,39 +162,34 @@ describe('the hero page', () => {
     expect(hero.bars.filter(b => b.high <= 0 || b.high > 1 || !/^[+−]\d+$/.test(b.mod))).toEqual([]);
     expect(hero.figures.map(f => f.id)).toEqual(['hits', 'armour', 'hand']);
     expect(hero.made[0]?.value).toMatch(/^Once a /);
-    // Everything looked at has its words, which the page says in the one line it keeps for them.
-    expect([...hero.bars, ...hero.figures].filter(x => !x.said)).toEqual([]);
+    // A bar has its words for whoever hears the page, and a figure its own under it.
+    expect([...hero.bars.map(b => b.said), ...hero.figures.map(f => f.is)].filter(x => !x.trim())).toEqual([]);
   });
-  it('says what they are at heart among what made them, and looked at, what that lets them do and where', async () => {
-    const made = async (role: string) => HeroPage.of((await Tiny.start(yard.replace('of 2', 'of 1'), { horizon: [],
-      party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior', backgroundId: 'soldier',
-        role }] })).screen)!.hero.made.at(-1)!;
-    expect(await made('provider')).toEqual({ id: 'heart', value: 'a provider at heart',
-      said: 'Provider. You can find the company a day\'s food outside a town, once a day.' });
+  it('says what they are at heart among what made them, and what that lets them do and where', () => {
+    const [provider, persuader] = t.screen.party.map(m => HeroPage.of(t.screen, m.id)!.hero) as [HeroShown, HeroShown];
+    expect([provider.made.at(-1), provider.can]).toEqual([{ id: 'heart', value: 'a provider at heart' },
+      'You can find the company a day\'s food outside a town, once a day.']);
     // One whose role lets them do nothing yet (OR-11025) is still told by it.
-    expect(await made('persuader')).toEqual({ id: 'heart', value: 'a persuader at heart' });
+    expect([persuader.made.at(-1), persuader.can]).toEqual([{ id: 'heart', value: 'a persuader at heart' }, undefined]);
   });
-  it('has the six bars in its head beside the name, and says what is looked at of whoever is shown (DR-389)', () => {
-    const [wenna, odo] = t.screen.party.map(m => HeroPage.of(t.screen, m.id)!.hero);
-    const head = renderToStaticMarkup(createElement(Page.Head, { hero: wenna! }));
-    const told = (hero = wenna!) => renderToStaticMarkup(createElement(Page.Told, { hero }));
-    expect([head, told()].map(h => h.match(/class="hero-bar"/g)?.length)).toEqual([6, undefined]);
-    expect(told()).toContain(`aria-hidden="true">${wenna!.rests}</p>`);
-    // Turned to the next of them with the hand still on a bar, the line says theirs.
-    Page.looked.look('strength');
-    try {
-      expect([told(), told(odo!)].map(h => /class="hero-said"[^>]*>(\w+ \d+)/.exec(h)?.[1]))
-        .toEqual([wenna!, odo!].map(h => h.bars[0]!.said.split(',')[0]!));
-    } finally { Page.looked.look(); }
+  it('has the six bars in its head beside the name (DR-389)', () => {
+    const { hero } = HeroPage.of(t.screen)!, head = renderToStaticMarkup(createElement(Page.Head, { hero }));
+    const told = renderToStaticMarkup(createElement(Page.Told, { hero }));
+    expect([head, told].map(h => h.match(/class="hero-bar"/g)?.length)).toEqual([6, undefined]);
   });
-  it('looks at nothing once the page is put away', () => {
-    const looked = new HeroLooked();
-    let heard = 0;
-    const away = looked.subscribe(() => { heard++; });
-    looked.look('strength'); looked.look('strength');
-    expect([looked.now(), heard]).toEqual(['strength', 1]);
-    away();
-    expect(looked.now()).toBeUndefined();
+  // The owner, 29 December: "there shouldn't be a changing text area with hints on what you're hovering over … ideally
+  // the page is _self-explanatory_ without the need for hover-text/info boxes" (DR-546, OR-13511).
+  it('explains itself at rest: every figure with its own words under it, and nothing kept for a hand', () => {
+    for (const m of t.screen.party) {
+      const { hero } = HeroPage.of(t.screen, m.id)!, parts = Page.parts(hero);
+      const html = renderToStaticMarkup(createElement(Fragment, {}, parts.header, parts.narrative));
+      const plain = Typography.curl([hero.can ?? '', hero.rests, ...hero.figures.map(f => f.is)].join('|')).split('|');
+      expect(plain.filter(words => !html.includes(words))).toEqual([]);
+      expect(hero.rests).toMatch(/^Best in \w+ \([\w-]+\): .+\. Least in \w+ \([\w-]+\): .+\.$/);
+      expect(html).not.toMatch(/tabindex|aria-hidden="true">[^<]*[a-z]{4}/i);
+    }
+    const css = readFileSync(join(import.meta.dir, '../../web/reader/hero.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+    expect(css).not.toMatch(/:hover/);
   });
   it('marks what a score was born at only where it is changed now', () => {
     const m = t.screen.party[0]!, [first, ...rest] = m.sheet!.qualities;
@@ -190,5 +203,18 @@ describe('the hero page', () => {
     const begun = Heroes.begun('Wenna'), hero = HeroPage.of(t.screen)!.hero;
     expect(begun.bars.map(b => b.id)).toEqual([...CharacterSheets.srd]);
     expect(begun.figures.map(f => f.label)).toEqual(hero.figures.map(f => f.label));
+  });
+});
+describe('the hit points of whoever is shown', () => {
+  it('draws what is left of whoever is hurt as a meter under their hit points, and nothing of one who is whole', () => {
+    const m = t.screen.party[0]!, told = (hp: number) => {
+      const hero = Heroes.member({ ...m, hp })!;
+      return [hero.figures[0]!.note, renderToStaticMarkup(createElement(Page.Told, { hero }))] as const;
+    };
+    const [whole, hurt] = [told(m.maxHp), told(m.maxHp / 2)];
+    expect([whole[0], whole[1].includes('class="hp')]).toEqual(['unhurt', false]);
+    expect(hurt[0]).toMatch(/hurt|near death/);
+    expect(hurt[1]).toContain('<span class="hp" aria-hidden="true"><i style="width:50%"></i></span>');
+    expect(hurt[1]).not.toMatch(/\d of \d/);
   });
 });

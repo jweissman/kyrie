@@ -1,8 +1,10 @@
 import { EntityIndex } from 'kyr-lang';
 import { Processes } from '../process';
 import { AimAdvances } from './aim-advances';
+import { AimAgain } from './aim-again';
 import { AimAnswer, type Answer, type Said } from './aim-answer';
 import { AimAside } from './aim-aside';
+import { Homeward } from './homeward';
 import type { Bar } from './led-again';
 import { WaysOfAim } from './ways-of-aim';
 import type { AimCase } from './aim-case';
@@ -24,8 +26,8 @@ import { SiteOutsides } from './site-outsides';
 import { SiteRest } from './site-rest';
 import { SnareRound } from './snare-round';
 import { Stranded } from './stranded';
+import { TriedAgain } from './tried-again';
 import { Undertakings } from './undertakings';
-import { WayPast } from './way-past';
 
 // Nothing the glance read is the aim's step: the lead decides, each a rule of the aim's order (AimOrder), and the last
 // says what stands.
@@ -67,7 +69,7 @@ export class AimLed {
   }
   private static seen(c: AimCase): Candidate[] { return c.stepping.filter(x => !x.exit || !c.dark(x)); }
   private static unlit(c: AimCase): Said {
-    const home = WayPast.homeward(c.campaign, c.cands);
+    const home = Homeward.toward(c.campaign, c.cands);
     return home ? AimAnswer.gold(c.acts.filter(a => !a.continues), home, this.dark)
       : AimAnswer.stands(c.acts, this.dark, {});
   }
@@ -78,7 +80,7 @@ export class AimLed {
   }
   // As far along as a walk here goes, over ground walked before (AimStride).
   private static walk(c: AimCase, step: Candidate): Candidate | undefined {
-    return AimStride.of(c.screen, c.stand.ways, { step, cands: c.eligible, grave: AimAnswer.grave });
+    return AimStride.of(c.screen, c.stand.ways, { step, cands: c.eligible, grave: AimAnswer.grave, on: c.along });
   }
   // At a risk where nothing safe acts on it, or where the act is done to nobody (OR-11083). Never into a fight the
   // page keeps from leading into (AimKept), or only with nothing else worth doing first.
@@ -103,6 +105,7 @@ export class AimLed {
   static retry(c: AimCase): Answer | undefined {
     const last = c.campaign.history.at(-1);
     const again = last?.result === 'failure' ? c.cands.find(x => !x.barred && x.command === last.action) : undefined;
+    if (again && AimAgain.spent(c.campaign, c.here)) { return undefined; }
     return again && AimAnswer.stands(c.acts, `${again.label.split(' · ')[0]}: that try did not come off.`
       + ' Another may, or more hands.', {});
   }
@@ -120,8 +123,26 @@ export class AimLed {
     return who ? AimAnswer.gold(c.acts, owed, `${who.charAt(0).toUpperCase()}${who.slice(1)} waits for your answer first.`)
       : undefined;
   }
-  // Nothing here acts on the aim's step: what stands, said.
+  // Its step is in past dwellers who could end the company, and no row here is led by in to them (a band that could be
+  // drawn out: Marks.dreaded): that, and never how many minutes off the place is, by which the aim's way led back here
+  // from the next room as if nothing kept it.
+  static held(c: AimCase): Answer | undefined {
+    return c.lead.source === 'toward' && AimAside.held(c.campaign, c.lead, c.here)
+      ? AimInstead.grown(c, AimInstead.said(c, c.stand.deeper)) : undefined;
+  }
+  // Nothing here acts on the aim's step: what stands, said. An act of its own here that is worth no other try as things
+  // stand is never said to be nothing that would further it (OR-13212: at the Dowager's iron, its row for a third try
+  // under the look).
   static stands(c: AimCase): Said {
+    const tried = AimAgain.spent(c.campaign, c.here);
+    if (!tried) { return this.nothing(c); }
+    // Another aim meanwhile; with none, whatever else is here, and a way never taken.
+    const said = TriedAgain.said(PlayerFrame.of(c.campaign), tried);
+    const told = AimAnswer.stands(c.acts, said, { stop: { held: false, tried } });
+    const other = AimMeanwhile.barred(c, told);
+    return other === told ? AimMeanwhile.until(c, told) : other;
+  }
+  private static nothing(c: AimCase): Said {
     // Something can be done to the bar, but none of it is the step yet (the speaking door's words, a guess until its
     // letters are read): never "nothing here opens it".
     const tried = PlayerFrame.of(c.campaign).rows.some(r => Object.entries(r.action.bindings ?? {})
@@ -132,7 +153,7 @@ export class AimLed {
     // What bars the way is said for the bar it is, here or from before it (AimStops.before).
     const bar: Bar | undefined = barred ? WaysOfAim.bar(c.campaign, { thing: c.lead.next[0]!, at: c.here }, tried)
       : c.stops.before() ?? (c.lead.source === 'here' ? c.lead.bar : undefined);
-    const told = AimAnswer.stands(bare ? WayPast.townward(c.campaign, c.at) : c.acts,
+    const told = AimAnswer.stands(bare ? Homeward.led(c.campaign, c.at) : c.acts,
       bar && !barred ? c.stops.still(bar) : c.lead.bar ? c.stops.still(c.lead.bar)
         : AimAside.frontier(c.campaign, c.here, c.lead, tried),
       { stop: { held: false, ...bar ? { bar } : AimWaits.till(c.campaign) } });
@@ -156,8 +177,10 @@ export class AimLed {
     const way = into[0] ?? SnareRound.safe({ eligible: c.eligible, cands: c.cands },
       { to, grave: AimAnswer.grave, next, ...unlit ? { unlit } : {} }) ?? this.past(c, next) ?? this.onward(c, next);
     if (way) {
-      const past = SiteRest.across({ campaign: c.campaign }, c.here, c.to(way) ?? '');
-      return this.back(c, way) ?? AimAnswer.gold(AimAnswer.plain(c.acts), way, past ?? said, this.walk(c, way));
+      const { campaign, here } = c, to = c.to(way) ?? '', past = SiteRest.across({ campaign }, here, to);
+      const by = past ? undefined : SiteRest.passed({ campaign }, here, to);
+      const on = AimAnswer.gold(AimAnswer.plain(c.acts), way, past ?? by ?? said, this.walk(c, way));
+      return this.back(c, way) ?? (by ? AimAnswer.needed(on) : on);
     }
     if (unlit && !!next && unlit.has(next)) { return this.unlit(c); }
     // Its row is drawn, plain, with what it risks: at the gate-hall "Down to the pipe gallery by the great pipe: your

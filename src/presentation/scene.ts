@@ -2,10 +2,13 @@ import { ChoiceKind } from './choice-kind';
 import { ChoiceList, type Choice, type Section } from './choice-list';
 import type { Screen, TargetRow } from './screen-types';
 import { TalkFocus } from './talk-focus';
+import { Words } from './words';
 
 // One subject on the page: someone or something here, with what can be done with it said beside it.
 export interface SceneSubject {
   id: string; kind: 'creature' | 'person' | 'animal' | 'companion' | 'thing'; name: string; note?: string;
+  // What they are called under their likeness, where they are named by the place they stand in (Words.there).
+  called?: string;
   about?: string;
   // How a fight with it would go, as the company reckons it, when it is one that might be fought.
   danger?: string; choices: Choice[];
@@ -88,7 +91,9 @@ export class SceneModel {
     const said = row?.state ? s.note?.replace(/(?:^| · )(?:dead|down)$/, '') : s.note;
     const note = [role.join(', '), said].filter(Boolean).join(' · '), live = !!row?.anew
       || s.choices.some(c => SceneModel.live(c));
-    return { id: s.id, kind, name: name!, ...note ? { note } : {}, ...s.about ? { about: s.about } : {},
+    const called = Words.there(name!, screen.place.name);
+    return { id: s.id, kind, name: name!, ...called !== name ? { called } : {},
+      ...note ? { note } : {}, ...s.about ? { about: s.about } : {},
       ...row?.reckoning ? { danger: ChoiceList.chances[row.reckoning.danger] } : {},
       ...row?.portrait ? { portrait: row.portrait } : row?.faceless ? { faceless: true as const } : {},
       ...row?.emblem ? { emblem: row.emblem } : {},

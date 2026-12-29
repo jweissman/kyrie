@@ -1,7 +1,6 @@
 import { type Objective, type Operator, type Predicate, type World, ModuleWriter } from 'kyr-lang';
 import { BeyondEdge } from './beyond-edge';
 import { ContestedOpening } from './contested-opening';
-import { Errands } from './errands';
 import { InstalledBy } from '../installed-by';
 import { Process } from './process';
 import { LeadAims } from './lead-aims';
@@ -41,37 +40,45 @@ export class Processes {
   // The aims the company would hold by learning any one of these facts: each waits on that, and on nothing else that is
   // not so already (OR-11795).
   static opened(campaign: ProcessSource, facts: readonly string[]): readonly Objective[] {
-    const w = campaign.world, by = this.waiting(campaign);
+    const w = campaign.world, by = this.waiting(campaign, 'knows');
     return LeadAims.yielded(campaign, this.near(campaign, facts.flatMap(f => by.get(f) ?? [])
       .filter(x => !w.test(x.aim.when) && x.rest.every(p => w.test(p))).map(x => x.aim)), this.aims(campaign));
   }
-  // Every aim by each fact it waits on the company knowing, with all else it asks.
-  private static waiting({ module }: ProcessSource): ReadonlyMap<string, { aim: Objective; rest: Predicate[] }[]> {
-    return ProcessMemo.of(module, 'aims by what is known', () => {
-      const by = new Map<string, { aim: Objective; rest: Predicate[] }[]>();
+  // The aims the company may choose of what it knows, each by the fact (seeks: DR-541): held once it does, and never
+  // for having been told. near: whether it could be held as things stand (BeyondEdge).
+  static sought(campaign: ProcessSource): { fact: string; aim: Objective; near: boolean }[] {
+    const w = campaign.world, by = this.waiting(campaign, 'seeks');
+    const open = !by.size ? [] : w.related('knows', campaign.playerActor ?? 'party').map(r => r.args[1]!)
+      .flatMap(fact => (by.get(fact) ?? []).filter(x => !w.test(x.aim.when) && x.rest.every(p => w.test(p)))
+        .map(({ aim }) => ({ fact, aim })));
+    const near = new Set(this.near(campaign, open.map(x => x.aim)));
+    return open.map(x => ({ ...x, near: near.has(x.aim) }));
+  }
+  // The troubles of the country an aim rests on, brought up unasked, and gone to see about by nobody since.
+  static unsought(campaign: ProcessSource, aim: Objective): string[] { return Troubles.unsought(campaign, aim); }
+  // The world once an aim is chosen of those that may be, or of a trouble brought up: what it is of is gone to see
+  // about from then (seeks). None, for any other aim: nothing is changed by choosing it.
+  static choose(campaign: ProcessSource, id: string): World | undefined {
+    const asked = this.sought(campaign).filter(s => s.aim.id === id && s.near).map(s => s.fact);
+    const held = asked.length ? undefined : this.aims(campaign).find(o => o.id === id);
+    const facts = held ? this.unsought(campaign, held) : asked;
+    return !facts.length ? undefined : campaign.world.apply(facts.map(f => ({ kind: 'assert' as const,
+      call: ModuleWriter.call('seeks', campaign.playerActor ?? 'party', f) })));
+  }
+  // Every aim by each fact it waits on the company knowing, or going to see about, with all else it asks.
+  private static waiting({ module }: ProcessSource, by: 'knows' | 'seeks'):
+    ReadonlyMap<string, { aim: Objective; rest: Predicate[] }[]> {
+    return ProcessMemo.of(module, `aims by what the company ${by}`, () => {
+      const aims = new Map<string, { aim: Objective; rest: Predicate[] }[]>();
       for (const aim of module.objectives ?? []) {
         const parts = ProcessNeeds.parts(module, aim.when);
         for (const p of parts) {
-          if (p.kind !== 'call' || p.name !== 'knows' || p.args[0] !== 'party') { continue; }
-          by.set(p.args[1]!, [...by.get(p.args[1]!) ?? [], { aim, rest: parts.filter(x => x !== p) }]);
+          if (p.kind !== 'call' || p.name !== by || p.args[0] !== 'party') { continue; }
+          aims.set(p.args[1]!, [...aims.get(p.args[1]!) ?? [], { aim, rest: parts.filter(x => x !== p) }]);
         }
       }
-      return by;
+      return aims;
     });
-  }
-  // Whether something that someone gave the company is still to do: an aim held that their own words opened (Errands).
-  // Leif, his job told and paid, had called "Come back and tell me how it goes!" after it (OR-8011).
-  static given(campaign: ProcessSource, giver: string): boolean {
-    const own = Errands.of(campaign.module).get(giver);
-    return !!own && this.held(campaign).some(p => own.has(p.id));
-  }
-  // Whether they may be told of it after: whoever keeps a house in a town (bonds.kyr's mayBeTold), or one whom an aim
-  // their own words open leads back to. A drover with no word to be brought back had called "Tell me after."
-  // (OR-12378).
-  static hears(campaign: ProcessSource, giver: string): boolean {
-    const { module, world } = campaign, own = Errands.of(module).get(giver);
-    return (module.queries.some(q => q.name === 'mayBeTold') && world.test(ModuleWriter.call('mayBeTold', giver)))
-      || !!own && !!module.objectives?.some(o => own.has(o.id) && !!o.toward?.includes(giver));
   }
   // The aims told of and not held for lying wholly past the edge of the hex (BeyondEdge): none once the map is had.
   static past(campaign: ProcessSource): readonly Objective[] {
@@ -84,6 +91,11 @@ export class Processes {
   static taught(campaign: ProcessSource, aims: readonly Objective[], by: (rule: string) => boolean): Objective[] {
     const facts = new Set((campaign.module.rules ?? []).flatMap(r => r.teaches && by(r.id) ? [r.teaches] : []));
     return aims.filter(o => this.rests(o, fact => facts.has(fact)));
+  }
+  // Those of these aims held for knowing one of the facts another names, now that it is known: what that one was to
+  // ask, answered (the debt's to ask a keeper about the woods, and theirs to go up to the stones the keeper told of).
+  static answered(campaign: ProcessSource, asked: Objective, aims: readonly Objective[], who: string): Objective[] {
+    return this.heard(campaign, aims, who).filter(o => this.rests(o, fact => this.rests(asked, f => f === fact)));
   }
   // Those of these aims held for knowing a thing, as the company does: heard of, and nothing taken on.
   static heard(campaign: ProcessSource, aims: readonly Objective[], who: string): Objective[] {
@@ -104,6 +116,14 @@ export class Processes {
   static ending(campaign: ProcessSource, action: Operator): boolean { return ProcessEnds.ending(campaign, action); }
   // Where that end stands as the answer to what one who goes with the company has asked of it; none, where it is none.
   static asked(campaign: ProcessSource, action: Operator) { return ProcessAsks.stands(campaign, action); }
+  // Who of those who go with the company have asked something of it so far.
+  static askers(campaign: ProcessSource): readonly string[] { return ProcessAsks.askers(campaign); }
+  // And who has asked it again, and will not wait much longer.
+  static insisting(campaign: ProcessSource): readonly string[] { return ProcessAsks.insisting(campaign); }
+  // The story by which somebody still waits on an answer of the company's, and where they asked it.
+  static unanswered(campaign: ProcessSource, who: string, offered: readonly Operator[]) {
+    return ProcessAsks.unanswered(campaign, who, offered);
+  }
   // Who waits on that answer, away from where they asked: it is said to them.
   static awaits(campaign: ProcessSource, action: Operator): string | undefined {
     const at = this.asked(campaign, action);

@@ -2,6 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { WaysShown } from '../support/ways-shown';
 import { OnwardRows } from '../../src/frame/onward-rows';
+import { WayOut } from '../../src/frame/way-out';
 import { PlaceQuestion, type PlaceAsked } from '../../src/frame/place-question';
 import { CompanyRecall } from '../../src/presentation/company-recall';
 import { LeadsOn } from '../../src/presentation/leads-on';
@@ -39,25 +40,23 @@ describe('the ways on from a room of a site', () => {
     expect(WaysShown.lost(t)).toEqual([]);
     expect(page.rows.length).toBeLessThanOrEqual(PlaceQuestion.room);
     expect(page.rows.at(-1)?.label).toBe('Back to the fell');
-    // Turned to, the ways are its first rows, and Back is its last.
+    // Turned to, its rows are ways, and Back is none of them (WayOut).
     const more = page.rows.find(r => r.id === OnwardRows.id);
     if (more) {
-      const turned = Page.of(t, 1);
-      expect([turned.rows.length <= PlaceQuestion.room, turned.rows.at(-1)?.label]).toEqual([true, 'Back']);
+      const turned = WaysShown.on(t, more)[0]!;
+      expect(turned.rows.length).toBeLessThanOrEqual(PlaceQuestion.room);
+      expect(turned.rows.map(r => r.id)).not.toContain(PlaceQuestion.back);
+      expect(WayOut.of({ place: turned })).toMatchObject({ label: 'Back', command: 'focus:place' });
     }
   });
-  // With the lenses out too, the page they are turned to is four to press at most, Back and a counted More… among them:
+  // With the lenses out too, the page they are turned to is four to press at most, a counted More… among them:
   // three ways, Back and a Next page beside them had been five (OR-11020; the old woods on s0).
   it.each([4, 5, 6, 7].map(n => [n]))('turned to with the lenses out, %i of them are four to press at most', async n => {
     const t = await Page.in(n), glance = { ...t.glance, lenses: { place: { promoted: [], rest: [] },
       things: { promoted: [], rest: [] } } } as unknown as typeof t.glance;
     const lensed = { screen: t.screen, leaf: { ...t.leaf, glance } }, first = WaysShown.page(lensed)!;
-    const pages = [first], seen = first.rows.map(r => r.command ?? '');
-    expect(first.rows.map(r => r.id)).toContain(OnwardRows.id);
-    for (let p = first; p.rows.some(r => /^focus:page:/.test(r.command ?? '') && /…$/.test(r.label));) {
-      p = WaysShown.page(lensed, Number(p.rows.find(r => /…$/.test(r.label))!.command!.replace('focus:page:', '')))!;
-      pages.push(p); seen.push(...p.rows.map(r => r.command ?? ''));
-    }
+    const more = first.rows.find(r => r.id === OnwardRows.id)!, pages = [first, ...WaysShown.on(lensed, more)];
+    const seen = pages.flatMap(p => p.rows).map(r => r.command ?? '');
     expect(pages.map(p => p.rows.length + p.controls.length).filter(n => n > PlaceQuestion.room)).toEqual([]);
     expect(t.glance.onward!.filter(w => !seen.some(c => c.includes(w.replace(/^exit:/, ''))))).toEqual([]);
   });
@@ -67,6 +66,16 @@ describe('the ways on from a room of a site', () => {
     expect(WaysShown.lost(t)).toEqual([]);
     expect(page.rows.length).toBeLessThanOrEqual(PlaceQuestion.room);
     expect(more.note!.split(', ')).toHaveLength(n - (page.rows.length - 2));
+  });
+  // In a room of more rows than two pages hold, two of its ways taken already, More ways… asks which way in place of
+  // the four (WaysRow, OR-13284), and turns to no page.
+  it('are named by a row that asks which way, among those already taken', async () => {
+    const t = await Page.in(4, mine(4).replace(/^ *Thing rope.*$/m, ''));
+    for (const way of [0, 1]) { for (const to of [`way${way}`, 'hall']) { await t.perform(`go(t__to${way},t__${to})`); } }
+    const more = Page.of(t).rows.find(r => r.id === OnwardRows.id)!;
+    expect([t.glance.onward, more.command]).toEqual([['exit:t__way2', 'exit:t__way3'], `focus:ask:${OnwardRows.id}`]);
+    expect(more.note).toContain('ore bin');
+    expect(WaysShown.lost(t)).toEqual([]);
   });
   // Down into a level, a way's row says the level, and so does More ways…: the ice cellar was "Into the glacier
   // cellars" from Thrume's long hall (a life the gold's specs walk, 26 December).

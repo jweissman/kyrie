@@ -32,12 +32,13 @@ const come = async (hour: string): Promise<Tiny> => {
   return t;
 };
 // A talk led for a bed opens on the bed (OR-10894; the phone run of 28 December, P141 to P146: the market-place said "a
-// bed for the night" of the shrine, and there the pallet was three pages into the talk, inside Trade).
+// bed for the night" of the shrine, and there the pallet was three pages into the talk, inside Trade). And beside its
+// host the page's row is the bed itself, at its price, where it had been the talk about it (OR-13283).
 describe('a bed at night', () => {
-  it('is the first row of the talk the company is led to for it, at one press', async () => {
+  it('is a row of the page at one press, with its price and its supper, and the first row of its host\'s talk', async () => {
     const t = await come('21:30');
     expect(t.glance.acts.map(a => [a.label, a.why, a.note]))
-      .toContainEqual(['Talk to Ruth Coll about a bed and supper', 'night', 'for the night: take a pallet by the fire, 1 coin']);
+      .toContainEqual(['Take a pallet by the fire · 1 coin', 'night', 'until morning · supper with it']);
     expect(talk(t)[0]).toMatch(/^Take a pallet by the fire/);
     expect(talk(t).length).toBeLessThanOrEqual(4);
   });
@@ -79,8 +80,8 @@ describe('a bed given', () => {
     await t.play('^To the inn');
     const frame = MenuTree.framed({ screen: t.screen, leaf: t.leaf } as Frame) as Frame;
     const said = MenuTree.question(frame, { kind: 'talk', with: 't__aiden', page: 0, trading: false }).talk!.rows;
-    expect(said.map(r => r.label)).toEqual(['Take the bed Aiden has kept for you', 'Trade', 'Take your leave',
-      'Something else… (1 of 2)']);
+    expect(said.map(r => r.label)).toEqual(['Take the bed Aiden has kept for you', 'Trade', 'Ask what work there is',
+      'Ask about the salt']);
     await t.play('^Take the bed Aiden has kept for you');
     const again = t.session.campaign.offered().some(o => o.id.startsWith('take_lodging'));
     expect([t.screen.purse.coin, t.screen.expedition.daylight, again]).toEqual([10, 'day', false]);

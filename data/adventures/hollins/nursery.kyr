@@ -32,7 +32,7 @@ Module hollins "Behind the Wainscot" {
   Discovery regiment_orders "The Tin Regiment's orders, from the Child: keep the little people safe from Mother, Mother's traps, the cat and the mice, until she comes home, and never stop. If Mother returns, they march.".
   Topic ordinance_mother with ordinance "Tell Captain Ordinance that Mother's traps have come back, and whose they are" when knows(actor, regiment_orders) and (watDead(wat) or pyeSuspects(pye) or hiredBy(actor, pye)) and not regimentMarched(regiment) and not regimentStopped(regiment) and not standDown(regiment) once {
     Grave "The Regiment will march on Mrs Pyecroft's hatbox tonight, with bayonets. What they do there will be done.".
-    Says "The Captain's whole body whirrs. 'TRAPS,' he says. 'MOTHER'S TRAPS.' His sword comes up, very slowly, to the vertical. 'WHERE.' You tell him: the hatbox on the dressing table, in her room, where the woman who lays them sleeps. 'REGIMENT,' says the Captain, and every tin head in the courtyard turns. 'TONIGHT, WE MARCH.'".
+    Says "The Captain's whole body whirrs. 'TRAPS,' he says. 'MOTHER'S TRAPS.' His sword comes up, slowly, to the vertical. 'WHERE.' You tell him: the hatbox on the dressing table, in her room, where the woman who lays them sleeps. 'REGIMENT,' says the Captain, and every tin head in the courtyard turns. 'TONIGHT, WE MARCH.'".
     On discuss { Assert regimentMarched(regiment). }
   }
   Relation pyeStabbed(group).

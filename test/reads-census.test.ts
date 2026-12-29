@@ -227,6 +227,10 @@ import kept from '../ratchets.json';
 // again with each day and each place come to: 3,397 -> 3,400.
 // danger-1229 (OR-13020, 28 December): the waits of hours ask who stands where the company does, so the three offered
 // are grounded again at each place come to: groundings 2,366 -> 2,447, whole 609 -> 680, nothing 1,889 -> 1,899.
+// talk-1228 (DR-522, DR-524, DR-528, OR-13325; 28 December): asking anybody after a healer, three words that warm,
+// three ways with an answer kept back and the four ways at Honoria's table fit in what was kept: 2,447 and 1,899. The
+// want, that nobody is known for it and that no enemy is near are one query (services.kyr's openWant), so that a
+// company in want of nothing is not asked again whether it is threatened at each step of a fight.
 describe('the rules and groundings asked again over the golden walk', () => {
   it('ask again no more than they did, and the same rules hold', async () => {
     ReadsCensus.install();

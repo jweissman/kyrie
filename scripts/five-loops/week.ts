@@ -68,7 +68,7 @@ export class FiveLoopsWeek {
   // Nothing left to do here today: the talk left, a bed, a camp, or the hours let go by.
   private static waits(said: Said): string | undefined {
     const rows = RunnerOffer.flat([...said.offer.primary, ...said.offer.rest]);
-    const leave = rows.find(o => /^Take your leave|^Back$|^Lie as you are/.test(o.label));
+    const leave = rows.find(o => /^Take your leave|^Leave it there|^Back$|^Lie as you are/.test(o.label));
     if (leave) { return leave.id; }
     const sleeps = [/^sleep_/, /^take_lodging/, /^camp\(/, /^rest\(/, /^wait_for_(dark|light)/, /^wait/];
     return sleeps.map(v => rows.find(o => v.test(o.does ?? o.id) || v.test(o.id))).find(Boolean)?.id;

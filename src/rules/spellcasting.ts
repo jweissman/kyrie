@@ -10,12 +10,13 @@ import { Fighting } from './fighting';
 import { AbilityIndex } from './ability-index';
 import { Repertoire } from './repertoire';
 import type { Attribute } from '../creature';
-import { DailyUses, type Daily } from './daily-uses';
+import { DailyUses, type Daily, type InnateSpells } from './daily-uses';
 
 // What a caster carries for spells: slots by spell level, the spell prepared in each, and which are still ready.
 // innate: a creature's own powers by its kind (a ghoul's paralysing touch, a vampire's drain), cast without slots.
 interface Caster { experience?: number;
   slots?: number[]; mana: number; prepared?: string[][]; ready?: string[][]; innate?: string[];
+  innateSpells?: InnateSpells;
   level?: number; daily?: Daily; channel?: { spell: string; remaining: number } }
 interface Spell { id?: string; cost?: number; spell?: { level: number }; uses?: number }
 
@@ -88,6 +89,10 @@ export class Spellcasting {
     }
     return creature;
   }
+  static withinLevel(actor: Fighter, ability: ArenaAbility): boolean {
+    return !!actor.innateSpells?.[ability.id]
+      || (ability.spell ? Metamagic.slot(ability) : ability.level ?? 0) <= Fighting.maxSpellLevel(actor.level);
+  }
   static needsSlot(ability: Spell): boolean { return Metamagic.slot(ability) > 0; }
   // The level index of the ready slot a spell would spend, if any: the lowest of its level or higher that is ready.
   static slotFor(caster: Caster, ability: Spell): number | undefined {
@@ -95,11 +100,13 @@ export class Spellcasting {
     for (let i = minimum; i < ready.length; i++) { if (ready[i]!.length) { return i; } }
     return undefined;
   }
-  // How many casts of a spell the ready slots allow: those of its level or higher.
+  // A spell draws on ready slots or the innate pool. A daily limit can further restrict either.
   static casts(caster: Caster, ability: Spell): number {
     if (caster.channel && caster.channel.spell === ability.id) { return caster.channel.remaining; }
     const slots = (caster.ready ?? []).slice(Math.max(0, Metamagic.slot(ability) - 1));
-    return Math.min(SpellModes.available(caster, ability.id), slots.reduce((n, r) => n + r.length, 0));
+    const ready = DailyUses.innate(caster, ability) ? Infinity : slots.reduce((n, r) => n + r.length, 0);
+    return Math.max(0, Math.min(SpellModes.available(caster, ability.id), DailyUses.left(caster, ability) ?? Infinity,
+      ready));
   }
   // Whether it can be used now: what it costs is there, and what it can do only so often a day is not used up (an
   // innate spell draws on its kind's spells a day: see DailyUses).
@@ -132,7 +139,8 @@ export class Spellcasting {
     delete actor.channel;
     const duration = ability.spell?.sustain ?? 1;
     const turns = typeof duration === 'number' ? duration
-      : Lasting.at(duration, CastingLevel.of(actor, ActorValues.hitDice(actor)));
+      : Lasting.at(duration, actor.innateSpells?.[ability.id]?.castingLevel
+        ?? CastingLevel.of(actor, ActorValues.hitDice(actor)));
     const remaining = (prior?.remaining ?? turns) - 1;
     if (remaining > 0) {
       actor.channel = { spell: ability.id, level: ability.spell!.level,
@@ -140,18 +148,21 @@ export class Spellcasting {
     }
     // Not again this turn, or for its cooldown after; but a weapon strikes as often as its bearer has actions.
     if (ability.cooldown || !this.weapon.includes(ability.id)) {
-      // A creature's innate spell, with no slot to spend, rests twice its level in turns before it is cast again.
-      const rests = ability.spell && actor.innate?.includes(ability.id) ? ability.spell.level * 2 : 0;
+      // Only spells sharing the creature's pool have the extra wait between casts.
+      const pooled = actor.innate?.includes(ability.id) && !actor.innateSpells?.[ability.id];
+      const rests = ability.spell && pooled ? ability.spell.level * 2 : 0;
       actor.cooldowns[Metamagic.original(ability.id)] = Math.max(ability.cooldown ?? 0, rests) + 1;
     }
   }
   static spend(caster: Caster, ability: Spell) {
     if (!SpellModes.available(caster, ability.id)) { throw new Error('Insufficient experience or caster level'); }
+    if (!DailyUses.ready(caster, ability)) { throw new Error(`No daily uses for ${ability.id}`); }
+    const slot = ability.spell && this.needsSlot(ability) && !DailyUses.innate(caster, ability);
+    const i = slot ? this.slotFor(caster, ability) : undefined;
+    if (slot && i === undefined) { throw new Error(`No ready slot for ${ability.id}`); }
     DailyUses.spend(caster, ability);
     if (!ability.spell) { caster.mana -= ability.cost ?? 0; return; }
-    if (!this.needsSlot(ability) || caster.innate?.includes(ability.id ?? '')) { return; }
-    const i = this.slotFor(caster, ability);
-    if (i === undefined) { throw new Error(`No ready slot for ${ability.id}`); }
+    if (i === undefined) { return; }
     const xp = SpellModes.price(ability.id);
     if (xp) { caster.experience! -= xp; }
     // The slot that named it, where one of that level did. Otherwise take the first ready.

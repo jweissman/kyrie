@@ -1,7 +1,7 @@
 {
  "about": "The Revised 3.5 SRD condition summary, graded against Kyrie's handwritten and generated condition catalogues. This is an audit concordance, not executable rules.",
  "conditions": {
-  "ability-damaged": {"name":"Ability damaged","grade":"adapted","difference":"Kyrie represents named, per-amount ability losses, but does not generally recover one point per day.","mapped":[{"catalog":"hand","id":"enfeebled"},{"catalog":"hand","id":"fevered"}]},
+  "ability-damaged": {"name":"Ability damaged","grade":"adapted","difference":"Kyrie represents named, per-amount ability losses, but does not generally recover one point per day.","mapped":[{"catalog":"hand","id":"enfeebled"},{"catalog":"hand","id":"fevered"},{"catalog":"hand","id":"numbed"},{"catalog":"hand","id":"venom_weak"},{"catalog":"hand","id":"venom_sick"}]},
   "ability-drained": {"name":"Ability drained","grade":"adapted","difference":"Kyrie's drained condition represents lost levels rather than permanent loss from one ability score.","mapped":[{"catalog":"hand","id":"drained"}]},
   "blinded": {"name":"Blinded","grade":"divergent","difference":"Missing the SRD miss chance, loss of Dexterity to AC, half speed and skill restrictions.","mapped":[{"catalog":"orsino","id":"blinded"}]},
   "blown-away": {"name":"Blown away","grade":"absent","difference":"Wind and creature size do not yet move a creature the SRD distance.","mapped":[]},

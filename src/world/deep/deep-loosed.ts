@@ -24,7 +24,8 @@ export class DeepLoosed {
     const through = DeepKnown.through(layout, upper), up = through?.rooms.at(-1)?.id === door.a
       ? [...through.rooms].reverse() : [];
     const entry = DeepKnown.entry(layout, upper)?.id, at = { door: door.id, wall, band, level };
-    return [...this.kyr('loosed', { ...at, from: below.room.id, to: door.a }),
+    return [...this.kyr('loosed', { ...at, from: below.room.id, to: door.a,
+      held: loosed.held ? ` and not ${layout.site}_held()` : '' }),
       ...up.slice(1).flatMap((r, i) => this.kyr('spread', { ...at, i: `${i}`, from: up[i]!.id, to: r.id })),
       ...this.kyr('loosedseen', { ...at, to: door.a, scene: q(loosed.scene) }),
       ...entry && loosed.sign ? this.kyr('loosedsign', { ...at, entry, sign: q(loosed.sign) }) : []];

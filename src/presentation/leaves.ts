@@ -1,3 +1,4 @@
+import { TalkFocus } from './talk-focus';
 import type { Why } from './glance-types';
 import { Aspects } from './aspects';
 import { Attending } from './attending';
@@ -26,6 +27,26 @@ export class Leaves {
   static talked(id: string, { leaves, fresh, r }: { leaves: Choice[]; fresh: readonly Choice[]; r: Reading }): boolean {
     const word = r.named.has(id) && r.greeted?.has(id) && fresh.some(c => !r.done.has(c.command!));
     return this.stowing(leaves) || (r.talked.has(id) && !word);
+  }
+  // Of an opener that does nothing of itself, since the one act in it is a risk, that act and the danger it bears: the
+  // standing glass, whose row is "Stand before the glass and face your doubles", was led blue and violet, and was a
+  // fight of four on four (returner-v3-3, P165; OR-12265).
+  static sole(c: Choice): Pick<Candidate, 'sole' | 'marks'> | undefined {
+    const [only, ...more] = c.children ?? [], marks = only?.marks?.filter(m => Aspects.dangers.has(m.kind));
+    return !c.focus && !more.length && only?.command && marks?.length
+      ? { sole: only.command, marks: [...c.marks ?? [], ...marks] } : undefined;
+  }
+  // What is said to somebody that no talk is led for as new: a ware, a word by the way (TalkFocus.asides: a captain
+  // who had hailed the company was led to in gold for "Praise Captain Morrow's work"), a healer asked after (asked).
+  static aside(schema = ''): boolean {
+    return /^(buy|sell)_/.test(schema) || TalkFocus.asides.has(schema) || schema === 'ask_after';
+  }
+  // Somebody to ask after a healer, for a company with someone hurt that knows of none (services.kyr's ask_after;
+  // DR-528): the reason their talk is led for, and the act within it.
+  static asked(leaves: Choice[], r: Reading): { why: Why; note: string; choice: Choice }[] {
+    const ask = r.needs.hurt.size > 0 && leaves.find(c => r.schema.get(c.command!) === 'ask_after'
+      && r.args.get(c.command!)?.includes('want_healer'));
+    return ask ? [{ why: 'hurt', note: 'may know of a healer', choice: ask }] : [];
   }
   // With no talk to open, the act that has someone join, where they could: one that enlists them outright first (the
   // rope thrown at Wenna's feet, OR-7728; Reading.enlists), else one not a risk, else any.
@@ -67,6 +88,12 @@ export class Leaves {
   private static ended(choices: Choice[], r: Reading): Why[] {
     const ends = choices.filter(c => r.ends?.has(c.command ?? '')).map(c => r.asks?.get(c.command!));
     return ends.some(a => a?.here) ? ['favour', 'ends'] : ends.some(a => !a) ? ['ends'] : [];
+  }
+  // The talk of one who has asked the company again for what they wait on, away from where they asked it, till they are
+  // answered: it had lain behind the page's turn while Giles made up his mind to go (OR-13343).
+  static pressed(s: SceneSubject, open: Choice[], r: Reading): Choice[] {
+    const again = open.map(c => r.asks?.get(c.command!)).some(at => at?.again && !at.here);
+    return again ? s.choices.filter(c => c.opens === 'talk') : [];
   }
   // The first act on somebody with nothing to say, and each other that is an end (the heifer's fine paid, or begged off
   // her keeper).
@@ -143,6 +170,13 @@ export class Leaves {
     return { whys: [...come ? ['opened' as const] : [], ...c ? ['sways' as const] : []],
       leaves: { ...come ? { opened: come } : {}, ...c ? { sways: c } : {} } };
   }
+  // What is to be put to them: what would move them to act, else what was raised with the company as it came where it
+  // stands (brought), so that the talk opens on it and is done with it. The storekeeper led for the man her counter
+  // remembers had been led for twelve other things of hers first, one a press, he on her second page (OR-13283).
+  static put(within: NonNullable<Candidate['leaves']>, r: Reading): string | undefined {
+    return within.sways ?? (within.opened && r.opened?.has(within.opened) ? within.opened : undefined);
+  }
+  static led(command: string | undefined): Pick<Candidate, 'for'> { return command ? { for: command } : {}; }
   // Whether all that is new to ask of them is what they have heard (NewsFold): one question while there is more.
   static news(asked: readonly (Choice | undefined)[]): { news?: true } {
     const all = asked.filter(c => !!c);

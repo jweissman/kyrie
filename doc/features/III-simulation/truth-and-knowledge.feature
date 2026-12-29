@@ -12,3 +12,13 @@ Feature: What is true apart from what anyone knows of it
       Platform › Incremental
       Computation, Causality, and World Time: "Separating fact, belief, claim, and presentation"
     Note: crosses III belief and VI knowing-trails
+
+  @OR-13583 @P1 @requirement
+  Scenario: Every sentence that says something of somebody is counted by whether the world holds it
+    Wanted: Thirty-two of the 62 faults the judges named in two days are the page or a person saying what the world does
+      not hold. A census of the first village's templates: each sentence that says something of a named person, place
+      or thing, by whether its condition holds a fact behind it; told things framed as told apart (DR-045). A ratchet
+      that only falls | the owner, 29 December (asks/2026-12-29-what-beta-was-for.md; DR-580)
+    How: read from the templates' own conditions and effects, beside the consequence census, which counts acts alone
+    Status: open (29 Dec)
+    When: M22-beta, Instruments

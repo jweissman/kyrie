@@ -113,10 +113,6 @@ export class ProjectStats {
     }
     return folders.size;
   }
-  // The corpus's words as last kept: the one count (scripts/corpus-words.ts, OR-9584), ratchets.json's corpus.read.
-  static words(): number {
-    return Recorded.json<Record<string, { value: number }>>('ratchets.json')?.['corpus.read']?.value ?? 0;
-  }
   static specs(): CountGroup {
     const specs = StatsCounts.specs();
     return { title: `Specs, ${specs.length} by tier`, counts: StatsCounts.tiers.map(name => ({ label: name,
@@ -127,11 +123,8 @@ export class ProjectStats {
     const files = [...new Bun.Glob('data/**/*.kyr').scanSync(Recorded.root)];
     const adventures = this.folders();
     const lines = files.reduce((n, f) => n + Recorded.text(f).split('\n').length, 0);
-    const words = this.words();
-    return { title: 'The corpus (bin/kyrie stats for the rest)', counts: [
+    return { title: 'The corpus (its words: bun scripts/corpus-words.ts; bin/kyrie stats for the rest)', counts: [
       { label: 'adventures', value: adventures }, { label: '.kyr files under data/', value: files.length },
-      { label: 'lines of Kyr', value: lines },
-      ...words ? [{ label: 'words a player reads', value: words, note: 'the one count, as kept (scripts/corpus-words.ts)' }]
-        : []] };
+      { label: 'lines of Kyr', value: lines }] };
   }
 }

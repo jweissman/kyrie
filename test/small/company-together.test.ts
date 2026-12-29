@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'bun:test';
+import { readFileSync } from 'node:fs';
 import { createElement, type ReactElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import type { CombatantRow } from '../../src/presentation/screen-types';
@@ -34,6 +35,20 @@ describe('a company standing together', () => {
       const zx = html(createElement(ZxCompany.View, { ours, at: { left: 0, top: 0, width: 7 * n, height: 11 } }));
       expect(pictures(zx)).toEqual(figures(n));
     }
+  });
+  it('stands shoulder to shoulder, no face behind another, and each wide enough to press (OR-13515)', () => {
+    const css = (file: string) => readFileSync(`web/reader/${file}.css`, 'utf8'), together = css('together');
+    const cols =
+      /--side-cols: repeat\(var\(--many\), minmax\(0, max\(calc\(var\(--stand\) \* ([\d.]+)\), (\d+)px\)\)\)/;
+    const [, place, least] = cols.exec(together)!.map(Number);
+    const wide = Number(/\.face img \{[^}]*?width: calc\(var\(--stand\) \* ([\d.]+)\)/.exec(together)![1]);
+    // Of a figure's picture the head is a third across, and the shoulders at the middling three fifths (measured of the
+    // sitters' 212 figures): a place no wider than the shoulders and a good deal wider than the head.
+    expect(place! / wide).toBeLessThan(.6);
+    expect(place! / wide).toBeGreaterThan(.45);
+    expect(least!).toBeGreaterThanOrEqual(44);
+    // The threshold's ground is as wide as they are so, and no wider.
+    expect(css('fight')).toContain(`calc((var(--many) * ${String(place).replace(/^0/, '')} + `);
   });
   it('are named in the letters there is room for, by whole words (OR-12809)', () => {
     const at = { left: 0, top: 0, width: 18, height: 11 };

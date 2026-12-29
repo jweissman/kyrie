@@ -99,6 +99,7 @@ export class CreatureFidelity {
     const attacker = Effects.combatant(f);
     const theirs = m.attacks.flatMap(a => Array.from({ length: a.count }, () => this.blow(a.dice, a.plus)));
     const ours = (f.equipment.routine ?? [f.equipment.weapon]).map(w => {
+      if (/^\d+$/.test(w.damage) && w.damageBonus === 0) { return w.damage; }
       const match = /^(\d+)d(\d+)([+-]\d+)?$/.exec(w.damage.replace(/\s+/g, ''));
       if (!match) { return undefined; }
       const stat = w.missile ? attacker.dexterity : attacker.strength;
@@ -150,6 +151,7 @@ export class CreatureFidelity {
       ? [`reduction ${d.amount}/${[...d.unless ?? []].sort().join(d.all ? '+' : ' or ') || '-'}`]
       : d.kind === 'resistance' ? d.to.map(t => d.mode === 'flat' ? `resistance ${String(t)} ${d.amount}` : `fraction ${String(t)} ${d.amount}`)
         : d.kind === 'immunity' ? d.to.map(t => `immunity ${String(t)}`)
+          : d.kind === 'fastHealing' ? [`fast healing ${d.amount}`]
           : d.kind === 'spellResistance' ? [`SR ${d.amount}`] : [`regeneration ${d.amount}`])
       .filter(x => !/resistance electric /.test(x) || !theirs.includes(x.replace('electric', 'lightning'))).sort();
     for (const [type, amount] of Object.entries(resistances)) {

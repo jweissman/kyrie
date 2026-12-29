@@ -13,6 +13,7 @@ flags: cut, maimed, refused, over
 ## Glossary
 it is new: not askedFavour(asker)
 nobody has answered: not cut(asker) and not refused(asker) and not over(asker) and not pastAnswering(asker)
+it is nearly past: favourPresses(asker, you) and not cut(asker) and not refused(asker) and not over(asker)
 the bite is out: cut(asker)
 the fingers are gone: maimed(asker)
 the glove stays on: refused(asker)
@@ -44,6 +45,10 @@ ASKER. There was a hole in a wall, and I thought I saw a coin in it. It shut.
 ---
 EVENT heard when it is new
 ({asker} wants it within 8 hours)
+---
+EVENT again when it is nearly past
+*{asker} holds one arm with the other. 'It is past the elbow,' {they asker} says. 'In an hour there will be nothing to cut.'*
+({asker} asks you again)
 ---
 EVENT healed when it has healed
 *{asker} opens the hand, and shuts it, and shows you. {They asker} has set the tooth in a stick of ash for a handle, and gives it to you.*

@@ -32,12 +32,14 @@ describe('a place of streets', () => {
     expect(back).toBeUndefined();
     return rows.map(r => r.label);
   };
-  it('has a way out as the last of its rows, where none of what it leads with goes anywhere', async () => {
-    expect(await page(1)).toEqual(['Move the pump', 'To Northgate']);
-    expect(await page(3)).toEqual(['Move the pump', 'Move the trough', 'Move the bell', 'To Northgate']);
+  // Where the ways are more than two pages hold, that row asks for one of them (WaysRow, OR-13284); and with every way
+  // behind it, the one row left is no page of its own (OR-13415).
+  it('has a way out among its rows, where none of what it leads with goes anywhere', async () => {
+    expect(await page(1)).toEqual(['Move the pump', 'To Northgate', 'To the Mercer Steps', 'To the Shambles']);
+    expect(await page(3)).toEqual(['Move the pump', 'Move the trough', 'Move the bell', 'More ways…']);
   }, 20000);
   // Four things to do, and the last of them gives its place, still a lens away.
   it('is never more than four rows for it', async () => {
-    expect(await page(4)).toEqual(['Move the pump', 'Move the trough', 'Move the bell', 'To Northgate']);
+    expect(await page(4)).toEqual(['Move the pump', 'Move the trough', 'Move the bell', 'More ways…']);
   }, 20000);
 });

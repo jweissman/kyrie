@@ -6,11 +6,10 @@ import type { Counter } from '../presentation/trade-model';
 import type { Frame } from '../creation/protocol';
 import { Fold, type Leaf } from '../presentation/fold';
 import { Attest } from '../presentation/attest';
-import { Emphasis } from '../presentation/emphasis';
 import type { Focus, Conversation } from '../session/focus';
 import { Wares, type Ware } from './wares';
 import { TradeQuestion, type Drawn, type Listed, type Trading } from './trade-question';
-import { Paging } from './paging';
+import { TalkPages } from './talk-pages';
 import { TradeUse } from './trade-use';
 import type { TalkLine } from './talk-lines';
 import type { Menu } from './menu-model';
@@ -18,6 +17,7 @@ import type { CampaignView } from '../campaign-view';
 import { PlayerFrame } from '../presentation/player-frame';
 import { RefusalReading } from '../presentation/refusal-reading';
 import { SpeechOwed } from '../presentation/speech-owed';
+import { Knowing } from '../presentation/knowing';
 import type { PlaceAsked } from './place-question';
 import type { Depth } from './row-depth';
 import type { Books, SheetNode } from './sheet-tree';
@@ -29,6 +29,7 @@ import type { ViewName } from '../presentation/screen-views';
 import type { Lens } from '../presentation/glance-types';
 import type { LensAsked } from './lens-question';
 import type { Hand } from './fight-hand';
+import { type Onward, TalkOnward } from './talk-onward';
 
 // The question asked from the focus, on every frame (OR-1451, engine-focus.md §4): the focus, and while it is a talk,
 // the talk's menu, worked out once here for every client (the page draws it, the terminal prints it, the runner offers
@@ -85,12 +86,22 @@ export interface TalkAsked {
   // Why they will not deal with the company, where they will not (RefusalReading.why): said over the counter in place
   // of what they buy. Each of its rows is shut, and one with its price and how many are left had no room to say why.
   refused?: string;
+  // The company's own words, under one row of its rows (TalkPages.folded), where they are.
+  own?: Choice[];
   // The command that takes trade up (TradeQuestion.opens): on the side that bears a mark, else the question of which.
   opens: string;
+  // The way on from the talk, among the rows where the page has one to spare, or the aim's next step lies there: the
+  // row the place's page would light with the talk closed (TalkOnward).
+  onward?: Choice;
+  // What the talk is left by, offered on every page of it for each client to draw its own way (DR-332, OR-9744: the
+  // page an × in the corner, and Escape; the terminal its back): a row of the four only where there is nothing else to
+  // say or do. Of somebody who waits on an answer it is their leave, their question left as it is. Trading, it goes
+  // back to what can be said (TradeQuestion.back), as is the page of the company's own words.
+  dismiss: Choice;
   // Every row of the question as drawn, each with its command: Trade (opens), the next page
-  // (focus:page:<n>), Back from trading (focus:trade:off) and the leave (take_leave, or focus:place) among them;
-  // trading, a page of the trade (TradeQuestion, OR-2551), each row's price its own, More… and Back. page: the
-  // talk's page, or trading, the trade's.
+  // (focus:page:<n>) and the leave where it is one (focus:place, or take_leave); trading, a page of the trade
+  // (TradeQuestion, OR-2551), each row's price its own, with the turn to its other side. page: the talk's page, or
+  // trading, the trade's.
   rows: Choice[]; marks: Record<string, Leaf[]>;
   // Trading, the list the rows hold (TradeQuestion: the side of the trade shown, its entries one item among the page's
   // four, doc/design/menu-items.md rule 10), which every client draws together.
@@ -101,7 +112,8 @@ export interface TalkAsked {
 export class TalkQuestion {
   static readonly trade = 'talk:trade';
   static readonly more = 'talk:more';
-  static readonly back = TradeQuestion.back;
+  // The place's own rows again, nothing done: what a talk is left by (TalkAsked.dismiss).
+  static readonly away: Choice = { id: 'talk:leave', label: 'Leave it there…', tone: 'person', command: 'focus:place' };
   // The menu a client draws while the focus is a talk: the question's rows, the scene kept whole so that what is said
   // is said to them by name (MenuModel.said).
   static menu(frame: Pick<Frame, 'screen' | 'question'>): Menu | undefined {
@@ -110,50 +122,53 @@ export class TalkQuestion {
     return { scene: SceneModel.build(frame.screen), talk: t.talk, choices: t.rows, sections: [{ id: t.talk.subject.id,
       title: t.talk.subject.name, tone: 'person', glyph: '☺', choices: t.rows }] };
   }
-  static of(frame: Pick<Frame, 'screen' | 'leaf'>, focus: Focus, conversation?: Conversation,
-    campaign?: CampaignView): Question {
+  // onward: the way on from it, at the place it is held in (TalkOnward), asked only of a page with a row to spare.
+  static of(frame: Pick<Frame, 'screen' | 'leaf'>, focus: Focus, { conversation, campaign, onward }: {
+    conversation?: Conversation; campaign?: CampaignView; onward?: (who: string) => Onward | undefined } = {}):
+    Question {
     if (focus.kind !== 'talk') { return { focus }; }
-    const talk = this.talk(frame, focus);
-    return talk ? { focus, talk: this.asked(frame, focus, { talk, conversation, campaign }) }
-      : { focus: { kind: 'place' } };
+    const found = Attending.talk(SceneModel.build(frame.screen), focus.with);
+    if (!found) { return { focus: { kind: 'place' } }; }
+    const answers = TalkOnward.answers(campaign, focus.with, found.replies), talk = this.leaving(found, answers);
+    const context = { talk, conversation, campaign, answers, ...answers ? {} : { onward } };
+    return { focus, talk: this.asked(frame, focus, context) };
   }
-  // The one talked with as the scene holds them, their leave the session's own where the world has none to take (a
-  // companion's talk, turned to by its holder).
-  private static talk(frame: Pick<Frame, 'screen'>, focus: Extract<Focus, { kind: 'talk' }>): Talk | undefined {
-    const talk = Attending.talk(SceneModel.build(frame.screen), focus.with);
-    if (!talk) { return undefined; }
-    return talk.leave.command ? talk : { ...talk, leave: { ...talk.leave, command: 'focus:place' } };
+  // The one talked with as the scene holds them, with the row their page is left by: the turn to the place; or, where
+  // they wait on an answer, their leave (the session's own where the world has none to take, of a companion).
+  private static leaving(talk: Talk, answers: boolean): Talk {
+    if (!answers) { return { ...talk, leave: this.away }; }
+    return talk.leave.command ? talk : { ...talk, leave: { ...talk.leave, command: this.away.command! } };
   }
-  private static fronted(salient: Choice[], care: Choice[], bearing: (c: Choice) => boolean): (Choice | 'trade')[] {
-    const [coloured, plain] = [true, false].map(b => salient.filter(c => !care.includes(c) && bearing(c) === b));
-    return [...care, ...coloured!, 'trade', ...plain!];
+  // What the place led with about them as they were turned to, or as it leads now.
+  private static turnedBy(g: Frame['leaf']['glance'], who: string, conversation?: Conversation): string[] {
+    return conversation?.turned.length ? conversation.turned
+      : (g?.acts ?? []).filter(a => a.subject === who).flatMap(a => (a.inside ?? []).map(x => x.command));
   }
   private static asked(frame: Pick<Frame, 'screen' | 'leaf'>,
     focus: Extract<Focus, { kind: 'talk' }>,
-    context: { talk: Talk; conversation?: Conversation; campaign?: CampaignView }): TalkAsked {
-    const { talk, conversation, campaign } = context;
-    const screen = frame.screen, g = frame.leaf.glance, who = talk.subject.id;
+    context: { talk: Talk; answers: boolean; conversation?: Conversation; campaign?: CampaignView;
+      onward?: ((who: string) => Onward | undefined) | undefined }): TalkAsked {
+    const { talk, conversation, campaign } = context, { screen, leaf: { glance: g } } = frame, who = talk.subject.id;
     const counter = screen.trade?.find(c => c.id === who), { wares, rest } = Wares.of(counter, talk.replies);
     const all = Attending.all(TalkFocus.simple(rest)), asked = this.ids(all, conversation?.asked ?? []);
     // In the order they stood on the page before (TalkFocus.stood).
     const heard = conversation?.heard?.flatMap(put => this.ids(all, [put]));
-    const led = g?.acts.find(a => a.subject === who)?.for;
-    // What the place led with about them as they were turned to, or as it leads now.
-    const marked = conversation?.turned.length ? conversation.turned
-      : (g?.acts ?? []).filter(a => a.subject === who).flatMap(a => (a.inside ?? []).map(x => x.command));
+    // What the page leads to them for: within their talk, or the act itself, a row of the page (Served).
+    const act = g?.acts.find(a => a.subject === who), led = act?.for ?? act?.command;
+    const marked = this.turnedBy(g, who, conversation), cheaper = Knowing.cheaper(campaign, who, all);
     // What bears a colour of the Atlas, by its one fold (Threads, the owner, 30 November: "the heuristic should promote
     // those actions"): among the few before what bears none.
     const replies = this.replies(g, talk, screen.paying ?? [], asked);
-    const coloured = Object.keys(replies).filter(id => Emphasis.ranked(replies[id]!.flatMap(l => l.witnesses
-      .flatMap(w => w.aspects)), true).length);
-    const focused = TalkFocus.of(rest, { ...led ? { led } : {}, marked, ...heard ? { heard } : {}, asked,
-      weighty: screen.weighty ?? [], paying: screen.paying ?? [], coloured });
+    const coloured = Object.keys(replies).filter(id => TalkPages.hues(replies[id]).length);
+    const focused = TalkFocus.of(rest, { ...led ? { led } : {}, cheaper, marked, ...heard ? { heard } : {}, asked,
+      weighty: screen.weighty ?? [], paying: screen.paying ?? [], coloured, leading: screen.leading ?? [] });
     const trades = wares.length > 0 || focused.services.length > 0 || (counter?.buys.length ?? 0) > 0;
-    // Asking them to go on stands over the first page, and takes a row of its four; the pages after have that row back,
-    // and hold two things apiece (OR-12758: one more at a turn, four turns to Trade).
-    const { on, past } = SpeechOwed.rows(focus.owed, who), lead = on ? 1 : 0;
-    // Three rows beside the leave, everything counted (doc/design/menu-items.md rule 2: owed speech takes a slot).
-    const { owed, first, room } = this.answered(focused.answers, on ? 2 : 3);
+    // Asking them to go on stands over the first page, and takes a row of its four; the pages after have that row back.
+    const { on, past } = SpeechOwed.rows(focus.owed, who);
+    // Where the aim's next step lies at the place, and nothing said here has it, the first page keeps a row for it.
+    const steps = !context.answers && !!this.elsewhere(g, talk, replies)[0], lead = Number(!!on) + Number(steps);
+    // Four rows, everything counted (doc/design/menu-items.md rule 2).
+    const { owed, first, room } = this.answered(focused.answers, TalkFocus.rows - lead);
     const { sales, rest: services } = TalkFocus.parted(focused.services);
     // Trade leads only where there is something worth trading, or where what is had of them bears a colour (a
     // valuable they would buy: thread-1130); else what the company lacks and needs stands in its place, and the counter
@@ -165,53 +180,83 @@ export class TalkQuestion {
     const bears = Attending.all(counted).some(bearing), leads = trades && (use.useful || bears);
     // Their care, for a company with one of it hurt or down, a bed at night, and whatever of theirs the talk is led
     // for, each a row of its own before what is said, never only inside Trade (impatient-presser-v3-1, P73, and v3-4,
-    // P143).
-    const care = TradeUse.care(screen, Attending.all(focused.services), { led, wanted: use.wanted });
+    // P143). And where the row they were turned to by named what they are needed for, that before anything (OR-13384).
+    const { care, sought } = TradeUse.called(screen, Attending.all(focused.services),
+      { led, named: conversation?.led, asked, wanted: use.wanted });
     // News of whatever they have heard comes after all of it, what the company lacks among it (TalkFocus).
     const [news, own] = [true, false].map(n => focused.salient.filter(c => !!c.news === n)) as [Choice[], Choice[]];
     const wanted = trades && !leads ? use.wanted.filter(c => !care.includes(c)) : [];
-    const salient = TalkFocus.told([...first, ...care, ...own, ...wanted, ...news]);
+    const salient = TalkPages.salient([...first, ...care, ...own, ...wanted, ...news], { sought, care, cheaper });
     // Their care first of all: the bed kept for a company at night had stood on the second page, behind a blue question
     // and a green Trade (OR-12602).
-    const order = this.after(past, asked, leads && bears
-      ? [...this.fronted(salient, care, bearing), ...focused.more]
-      : [...salient, ...leads ? ['trade' as const] : [], ...focused.more]);
+    const { order, own: mine } = TalkPages.ordered({ salient, more: focused.more, past, care, cheaper },
+      { asked, room: room - Number(trades && !leads), leads, bears, bearing });
+    if (mine.length) { replies[TalkPages.own.id] = mine.flatMap(c => replies[c.id] ?? []); }
     // Everything asked and nothing new to say (OR-5445): the page leads with the leave, and what can be asked again is
     // a page on (Ask again…). A gold-follower on Iscoed had asked Carlin each thing again twice over, the leave beside
     // it unchosen for ten turns.
-    const spent = !salient.length && !leads && !focused.answers.length && !on && !past.length && order.length > 0
-      && order.every(c => c !== 'trade' && this.spent(asked, c));
+    const spent = !(salient.length || leads || focused.answers.length || on || past.length) && this.over(asked, order);
     // What Trade bears is what is had within it, as its row's mark is (marks): a talk green for what they would buy had
     // put Trade past its More…, its colour counted as none.
     const hues = this.hued.bind(this, replies, counted), drawn = this.drawn.bind(this, replies);
     const tail = trades && !leads ? ['trade' as const] : [], later = [...order, ...tail];
-    const said = this.stood(order, tail, { room, hues, shop: wares.length > 0, sold: use.wanted,
-      kept: this.kept.bind(this, care, screen.paying), weighty: screen.weighty });
-    const waits = owed.length > 0 && room === 1 && later.length > 1;
+    const said = TalkPages.stood(order, tail, { room, hues, shop: wares.length > 0, sold: use.wanted,
+      kept: TalkPages.kept.bind(TalkPages, [...care, ...cheaper], screen.paying), weighty: screen.weighty });
     // Beside an answer owed, what a colour promised, or else what the company needs of them (OR-11311: "Talk to
-    // Zachariah about food" had opened on his question alone, the work for its keep behind Something else…).
-    const promised = waits ? [...said.filter(c => hues(c).length), ...care].slice(0, 1) : [];
-    const paged = spent ? this.rested(later, room, focus.page, wares.length ? ['trade'] : [])
-      : waits ? this.waiting(later, promised, focus.page) : Paging.of(said, room + lead, focus.page, { lead });
+    // Zachariah about food" had opened on his question alone, the work for its keep behind Something else…). With two
+    // answers to choose of, what was left had been turned through a row at a time, six pages of it (OR-13406).
+    const waits = later.length > room && room > 0 && owed.length > Number(room > 1), { leading } = screen;
+    const promised = waits ? TalkPages.promised(said, [sought, care], { hues, leading, room }) : undefined;
+    // Where the answers they wait on leave no row, there is nothing else to say until one is given (OR-13337: a healer
+    // asking for a plant's name, with more to say besides, had made five of the page).
+    const paged = room ? TalkPages.of({ page: focus.page, room, lead }, { said, later, spent,
+      trade: wares.length ? ['trade'] : [], promised }, focus.own ? mine : []) : { shown: [], at: 0, pages: 1 };
     const trade = { sales, services, wares, short: counter?.short ?? [] };
-    const out = { talk, lines: conversation?.lines ?? [], trading: focus.trading,
-      ...on && !paged.at ? { owed: on } : {}, asked, opened: [...focused.opened],
-      answers: waits && paged.at ? [] : owed, shown: paged.shown, trades, ...trade,
-      page: { at: paged.at, of: paged.pages }, ...this.dealt(who, trade, { counter, campaign, drawn }) };
+    const out = { talk, dismiss: focus.trading ? TradeQuestion.back : paged.own ? this.said(paged.at) : talk.leave,
+      lines: conversation?.lines ?? [], trading: focus.trading, asked, opened: [...focused.opened],
+      ...on && !paged.at && !paged.own ? { owed: on } : {}, ...mine.length ? { own: mine } : {}, trades, ...trade,
+      answers: waits && paged.at ? [] : owed, shown: paged.shown, page: { at: paged.at, of: paged.pages },
+      ...this.dealt(who, trade, { counter, campaign, drawn }) };
+    const beyond = focus.trading ? [...focused.answers, ...salient, ...focused.more] : [];
     const traded = focus.trading ? TradeQuestion.rows(out, { page: focus.page, who: counter?.name ?? talk.subject.name,
-      purse: screen.purse.coin, drawn, asks: !!focus.asks }) : undefined;
-    const rows = this.named(traded?.rows ?? this.talking(out, salient, focused.more), campaign);
-    const hidden = traded?.hidden ?? later
-      .filter(x => !paged.shown.includes(x)).flatMap(x => x === 'trade' ? counted : [x]);
-    return { ...out, ...traded ? { page: traded.page } : {}, ...traded?.list ? { list: traded.list } : {}, rows,
-      marks: this.marks(rows, replies, { services: counted, hidden, sides: traded?.sides ?? {},
-        leave: this.left(g, who, talk, replies),
-        talk: traded ? [...focused.answers, ...salient, ...focused.more] : [] }) };
+      purse: screen.purse.coin, drawn, asks: !!focus.asks, aimed: this.golden(replies, beyond) }) : undefined;
+    const { beside, ...named } = traded || paged.own ? this.alone((traded?.rows ?? paged.shown) as Choice[], campaign)
+      : this.leading(this.talking(out), { ...context, out, steps, all: [...salient, ...focused.more] });
+    const hidden = traded?.hidden ?? later.filter(x => !paged.shown.includes(x)).flatMap(x => x === 'trade' ? counted : [x]);
+    return { ...out, ...named, ...traded ? { page: traded.page } : {}, ...traded?.list ? { list: traded.list } : {},
+      marks: this.marks(named.rows, replies, { services: counted, hidden, sides: traded?.sides ?? {},
+        leave: this.left(g, talk, replies, beside), talk: beyond }) };
   }
-  // The rest of an earlier answer (SpeechOwed.past): after what has not been asked, before what only says itself again.
-  private static after(past: Choice[], asked: string[], asks: (Choice | 'trade')[]): (Choice | 'trade')[] {
-    const at = asks.findLastIndex(c => c === 'trade' || !this.spent(asked, c)) + 1;
-    return [...asks.slice(0, at), ...past, ...asks.slice(at)];
+  // Its rows as they are named: what can be said (asks), the way on from it (beside) where the page has a row to spare
+  // (the first keeps one for the aim's step, where it lies there), and the turn to its next page. The leave is a row
+  // where there is nothing else to say or do (DR-332, OR-9744), or that step is no one row's of the place: in its gold
+  // then (left).
+  private static leading(asks: Choice[], { talk, campaign, onward, out, all, steps }: { talk: Talk;
+    campaign?: CampaignView; onward?: ((who: string) => Onward | undefined) | undefined;
+    out: Pick<TalkAsked, 'page' | 'trades' | 'asked'>; all: Choice[]; steps: boolean }):
+    Pick<TalkAsked, 'rows' | 'onward'> & { beside?: Onward } {
+    const { at, of } = out.page, next = of > 1 ? [{ id: this.more, tone: 'person' as const, command: `focus:page:${at + 1}`,
+      label: this.again(out, all) ? 'Ask again…' : 'Something else…' }] : [];
+    const beside = asks.length + next.length > 3 ? undefined : onward?.(talk.subject.id);
+    const led = !!beside?.leaves.some(l => this.aimed(l)), full = asks.length + next.length + Number(!!beside) > 3;
+    const leaves = (!asks.length && !beside) || (steps && !at && !led && !full);
+    const rows = this.named([...asks, ...beside ? [beside.row] : [], ...leaves ? [talk.leave] : [], ...next], campaign);
+    return { rows, ...beside ? { onward: rows.find(r => r.id === beside.row.id)!, beside } : {} };
+  }
+  // The rows of a page of the trade, or of the company's own words, with no way on from the talk beside them.
+  private static alone(rows: Choice[], campaign?: CampaignView): { rows: Choice[]; beside?: undefined } {
+    return { rows: this.named(rows, campaign) };
+  }
+  // Back from the company's own words, to the page they were turned to from: what that page is left by (DR-540).
+  private static said(page: number): Choice {
+    return { id: 'talk:own:back', label: 'Back', tone: 'person', command: `focus:page:${page}` };
+  }
+  // Whether all that is left of a talk is asked already, an unlikely word by the way aside. A word by the way alone
+  // (nothing to ask again) is no such page: it stands beside the leave, and makes no fold.
+  private static over(asked: string[], order: (Choice | 'trade')[]): boolean {
+    const spent = TalkPages.spent.bind(TalkPages, asked);
+    return order.some(c => c !== 'trade' && spent(c))
+      && order.every(c => c !== 'trade' && (spent(c) || (TalkFocus.aside(c) && !TalkFocus.favoured(c))));
   }
   // How the trade opens, and what they buy; or, where they will not deal with the company, why.
   private static dealt(who: string, trade: Trading, { counter, campaign, drawn }: { counter?: Counter;
@@ -227,10 +272,10 @@ export class TalkQuestion {
       : { owed: answers, first: [], room: rows - answers.length };
   }
   private static hued(replies: Record<string, Leaf[]>, counted: Choice[], c: Choice | 'trade'): string[] {
-    return this.hues(c === 'trade' ? this.fold(replies, counted) : replies[c.id]);
+    return TalkPages.hues(c === 'trade' ? this.fold(replies, counted) : replies[c.id]);
   }
   private static drawn(replies: Record<string, Leaf[]>, c: Choice): number {
-    return TradeQuestion.drawn(this.hues(replies[c.id]));
+    return TradeQuestion.drawn(TalkPages.hues(replies[c.id]));
   }
   // Each row in the name its act was given in play, where it has one.
   private static named(rows: Choice[], campaign?: CampaignView): Choice[] {
@@ -241,72 +286,14 @@ export class TalkQuestion {
       return name ? { ...row, label: name } : row;
     });
   }
-  // Every colour the talk bears on its first page where it can be: one past the page's More… takes the place of the
-  // last plain row before it, never what pays (s0's gold-follower at Finnan's, rl1fix-1205: the bounty and his plain
-  // question about the matter on the page, the blue question of who drew the map past it, his talk's row blue at the
-  // place). A colour already on the page leaves the order as it was (the rats the notice sent the company to Holgar
-  // about, plain, before the first of his blue questions).
-  private static hues(leaves: readonly Leaf[] | undefined): string[] {
-    return Emphasis.ranked((leaves ?? []).flatMap(l => l.witnesses.flatMap(w => w.aspects)), true);
+  // Talking: an answer owed, and the page shown (Trade in its place among it).
+  private static talking(q: Pick<TalkAsked, 'owed' | 'answers' | 'shown' | 'opens'>): Choice[] {
+    return [...q.owed ? [q.owed] : [], ...q.answers, ...q.shown.map(c => c === 'trade' ? { id: this.trade,
+      label: 'Trade', tone: 'person' as const, command: q.opens } : c)];
   }
-  private static spread<T>(order: readonly T[], room: number, hues: (c: T) => string[], kept: (c: T) => boolean): T[] {
-    if (order.length <= room) { return [...order]; }
-    const first = Math.max(1, room - 1), head = order.slice(0, first), tail = order.slice(first);
-    const shown = new Set(head.flatMap(hues));
-    for (const t of [...tail]) {
-      const hue = hues(t);
-      if (!hue.length || hue.some(h => shown.has(h))) { continue; }
-      const back = head.map((c, n) => ({ c, n })).reverse().filter(x => typeof x.c === 'object' && !kept(x.c));
-      // The last plain row gives its place; else the last whose every colour another of the page bears.
-      const i = (back.find(x => !hues(x.c).length) ?? back.find(x => x.n > 0
-        && hues(x.c).every(h => head.some(y => y !== x.c && hues(y).includes(h)))))?.n;
-      if (i === undefined) { break; }
-      const out = head[i]!;
-      head[i] = t; tail.splice(tail.indexOf(t), 1, out); hue.forEach(h => shown.add(h));
-    }
-    return [...head, ...tail];
-  }
-  // What can be said, Trade on its first page wherever more than a page of it is a shopkeeper's (OR-12758): in the
-  // place of the last there that bears no colour, else of the last whose every colour another of the page bears; never
-  // of care, nor of what pays, nor of what an aim sent them to ask (weighty: that gives way to a colour alone, spread).
-  // Where none gives way (Threads: no colour is past a plain row), it is first of the page after; and where what the
-  // company lacks is there to be bought (sold), that stands for it. A reader who had bought at Ziven's counter turned
-  // four pages to find it again.
-  private static stood(asks: (Choice | 'trade')[], tail: 'trade'[], { room, hues, kept, weighty, shop, sold }: {
-    room: number; shop: boolean; sold: Choice[]; weighty?: string[] | undefined; hues: (c: Choice | 'trade') => string[];
-    kept: (c: Choice | 'trade') => boolean }): (Choice | 'trade')[] {
-    const order = [...this.spread(asks, room, hues, kept), ...tail], n = Math.max(1, room - 1);
-    const first = order.slice(0, n), others = first.map(c => first.filter(x => x !== c).flatMap(hues));
-    if (!shop || order.length <= room || first.some(c => c === 'trade' || sold.includes(c))) { return order; }
-    const free = first.filter(c => !kept(c) && !(c !== 'trade' && TalkFocus.weighty(c, weighty))).reverse();
-    const out = free.find(c => !hues(c).length)
-      ?? free.find(c => hues(c).every(h => others[first.indexOf(c)]!.includes(h)));
-    return [...first.filter(c => c !== out), 'trade', ...out ? [out] : [], ...order.slice(n).filter(c => c !== 'trade')];
-  }
-  // What gives its place to nothing: their care, and what pays.
-  private static kept(care: Choice[], paying: string[] | undefined, c: Choice | 'trade'): boolean {
-    return c !== 'trade' && (care.includes(c) || TalkFocus.kept(c, paying ?? []));
-  }
-  private static waiting<T>(order: T[], promised: T[], page: number): { shown: T[]; at: number; pages: number } {
-    return promised.length ? { shown: promised, at: 0, pages: 1 } : this.rested(order, 3, page);
-  }
-  // A talk with nothing new in it: its first page the leave alone, what can be asked again on the pages after.
-  // lead: what stands on that first page all the same, and on none after (a shopkeeper's Trade).
-  private static rested<T>(order: T[], room: number, page: number, lead: T[] = []):
-    { shown: T[]; at: number; pages: number } {
-    // A page of what can be asked again keeps a row for the turn on (Ask again…), the leave the fourth.
-    const rest = order.filter(c => !lead.includes(c)), per = Math.max(1, room - 1);
-    const pages = 1 + Math.ceil(rest.length / per), at = ((page % pages) + pages) % pages;
-    return { shown: at ? rest.slice((at - 1) * per, at * per) : lead, at, pages };
-  }
-  // Talking: an answer owed, the page shown (Trade in its place among it), taking leave, and the next page, which says
-  // which of how many this one is.
-  private static talking(q: Omit<TalkAsked, 'rows' | 'marks'>, salient: Choice[], more: Choice[]): Choice[] {
-    const again = !q.trades && [...salient, ...more].every(c => this.spent(q.asked, c));
-    const next = q.page.of > 1 ? [{ id: this.more, tone: 'person' as const, command: `focus:page:${q.page.at + 1}`,
-      label: `${again ? 'Ask again…' : 'Something else…'} (${q.page.at + 1} of ${q.page.of})` }] : [];
-    return [...q.owed ? [q.owed] : [], ...q.answers, ...q.shown.map(c => c === 'trade' ? { id: this.trade, label: 'Trade', tone: 'person' as const,
-      command: q.opens } : c), q.talk.leave, ...next];
+  // Whether the pages after hold only what has been asked.
+  private static again(q: Pick<TalkAsked, 'trades' | 'asked'>, all: Choice[]): boolean {
+    return !q.trades && all.every(c => TalkPages.spent(q.asked, c));
   }
   // What each thing to say bears, as the talk drawer marks it: itself, or what it opens; asked again, or put already
   // in this talk, nothing (see MenuTree.replies).
@@ -330,17 +317,32 @@ export class TalkQuestion {
     return Object.fromEntries(rows.map(r => [r.id, of.leave[r.id] ?? sides[r.id]
       ?? (r.id === this.trade ? this.fold(replies, of.services)
       : r.id === this.more || r.id === TradeQuestion.more ? this.fold(replies, of.hidden)
-        : r.id === TradeQuestion.back ? this.fold(replies, of.talk) : replies[r.id] ?? [])]));
+        : r.id === TradeQuestion.back.id ? this.fold(replies, of.talk) : replies[r.id] ?? [])]));
   }
   // The leave, where nothing to be said here carries the aim on and its next step lies at the place: the aim's gold
   // alone, of that step (OR-9501). The leave had borne nothing, so that a talk the aim had led into, its topic put,
   // left the page with no gold on it, and the oubliette's builder had made Wenna's plan an act of the pit.
-  private static left(g: Frame['leaf']['glance'], who: string, talk: Talk, replies: Record<string, Leaf[]>):
+  // The way on beside it bears what it bears at the place, but for the aim's gold while something to be said here has
+  // it; and where it has that gold, the leave has none.
+  private static left(g: Frame['leaf']['glance'], talk: Talk, replies: Record<string, Leaf[]>, on?: Onward):
     Record<string, Leaf[]> {
-    if (Object.values(replies).some(ls => ls.some(l => this.aimed(l)))) { return {}; }
-    const steps = (g?.acts ?? []).filter(a => a.continues && a.subject !== who)
+    const here = this.held(replies);
+    const beside = on ? { [on.row.id]: here ? on.leaves.filter(l => !this.aimed(l)) : on.leaves } : {};
+    if (on?.leaves.some(l => this.aimed(l))) { return beside; }
+    const steps = this.elsewhere(g, talk, replies);
+    return { ...beside, ...steps.length ? { [talk.leave.id]: steps } : {} };
+  }
+  private static held(replies: Record<string, Leaf[]>): boolean {
+    return Object.values(replies).some(ls => ls.some(l => this.aimed(l)));
+  }
+  // The aim's next step where it lies at the place, and nothing to be said here carries the aim on.
+  private static elsewhere(g: Frame['leaf']['glance'], talk: Talk, replies: Record<string, Leaf[]>): Leaf[] {
+    return this.held(replies) ? [] : (g?.acts ?? []).filter(a => a.continues && a.subject !== talk.subject.id)
       .map(a => Fold.step(a.choice, [Attest.only(Attest.witness(g, a.choice), 'undertaking')])).filter(l => this.aimed(l));
-    return steps.length ? { [talk.leave.id]: steps } : {};
+  }
+  // Whether the aim's gold is among these things to be said.
+  private static golden(replies: Record<string, Leaf[]>, said: Choice[]): boolean {
+    return this.fold(replies, said).some(l => this.aimed(l));
   }
   private static aimed(l: Leaf): boolean {
     return l.witnesses.some(w => w.aspects.includes('undertaking'));
@@ -348,10 +350,6 @@ export class TalkQuestion {
   // A ware bought for each of the company in turn is folded by each of its buyings.
   private static fold(replies: Record<string, Leaf[]>, cs: Choice[]): Leaf[] {
     return Attending.all(cs).filter(c => !c.children?.length || c.command).flatMap(c => replies[c.id] ?? []);
-  }
-  // A reply put already, or asked again.
-  private static spent(asked: string[], c: Choice): boolean {
-    return asked.includes(c.id) || !!c.again;
   }
   // The ids of what can be said that are one of these (by its id as it was drawn, or the command it did).
   private static ids(all: Choice[], put: string[]): string[] {

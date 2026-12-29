@@ -66,11 +66,25 @@ Feature: Installed Kyr domains that say what a world holds and what may be done 
     When: M22-beta, Instruments
 
   @OR-8079 @P2 @requirement
-  Scenario: The offered row carries the act's bound identity, and the session matches by it
-    Wanted: A row of the four (and every offered row) carries the ActionId of the act it performs, so that FourAsks
-      and PlaySession.says (OR-2324's one-press asking) match a row to its act by identity, not by the command string;
-      ModuleNamespace threads the binding result into the installed definition instead of mapping people's act lists by
-      name. The second consumer of OR-7968's identity, after the receipt (OR-7634) | the identity builder
-      (identity-1214), 9 December
-    Status: open (9 Dec)
+  Scenario: A led question carries its own act and whom it is asked of, and the session matches by it
+    Wanted: A row titled by a question within somebody's talk carries the question's own act and whom it is asked of, bound
+      as it is offered, so that FourAsks and PlaySession.says (OR-2324's one-press asking) match a row to its act by
+      identity, and not by its title or its place on the page. The second consumer of OR-7968's identity, after the
+      receipt (OR-7634) | the identity builder (identity-1214), 9 December; DR-544, one led conversation first
+    Spec: test/small/led-question-bound.test.ts
+    In: a led question
+    Test: asks the act it was offered with, whatever it is called and wherever it stands, and its receipt says which
+    Status: closed (29 Dec, led-question-1229): the row's title and its act are made together, from the one row the offer
+      makes (Row.asks, Choice.asks); called otherwise, or stood on another page, it does the same act; where that act no
+      longer stands, though one of its name does, the talk is opened and nothing asked; the receipt names the act and the
+      person; and a word that costs coin or rules out others is never bound (test/small/talk-opened-pays-nothing)
+    When: M22-beta, Instruments
+
+  @OR-13504 @P3 @requirement
+  Scenario: Every other offered row matches its act by the act's identity
+    Wanted: What OR-8079 left beside the led question: a row that sends its command with its act (Choice.act, OR-8750) is
+      still found by the command's words where the act no longer stands, and ModuleNamespace maps people's act lists by
+      name where it could thread the binding's result into the installed definition
+      | split from OR-8079 (led-question-1229), 29 December
+    Status: open (29 Dec)
     When: M22-beta, Instruments

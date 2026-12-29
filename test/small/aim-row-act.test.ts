@@ -2,9 +2,10 @@ import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { AimSaid } from '../../src/presentation/aim-said';
 
-// The row that takes an aim up is said by its act, never by the aim's statement (OR-6900), and never stands beside
-// the way it leads by (OR-6901). On the lost sister's first page the four had read "Your sister went into the fallen
-// stones" (the aim's first clause, how things stand) beside "To the fallen stones under the beeches" (the way there).
+// The row that takes an aim up is said by its act, never by the aim's statement (OR-6900), and never stands beside the
+// way it leads by (OR-6901): the two are one row, which takes it up and goes (OR-13284). On the lost sister's first
+// page the four had read "Your sister went into the fallen stones" (the aim's first clause, how things stand) beside
+// "To the fallen stones under the beeches" (the way there).
 const world = (aim: string, toward = 'stones') => `
   Place yard "the yard" is room outdoors.
   Place stones "the fallen stones" is room outdoors.
@@ -20,19 +21,51 @@ describe('the row that takes an aim up', () => {
   it('is said by what the aim bids, its "there" the place, and the way there is not beside it', async () => {
     const t = await Tiny.start(world('Your sister went into the fallen stones, and did not come out. '
       + 'Search there for any sign of her.'), { horizon: ['probing', 'inhabitants'] });
-    const take = t.glance.acts.find(a => a.command === 'follow:t__gone');
-    expect(take).toMatchObject({ label: 'Resolve to search the fallen stones', note: 'take it up as your aim' });
-    // The way to the stones is the aim's gold once it is taken up; until then it is among the place's ways only.
-    expect(t.glance.acts.filter(a => /stones/.test(a.label)).map(a => a.command)).toEqual(['follow:t__gone']);
+    const take = t.glance.acts.find(a => a.aim === 't__gone');
+    expect(take).toMatchObject({ label: 'Set out to search the fallen stones', note: 'To the fallen stones' });
+    expect(t.glance.acts.filter(a => /stones/.test(a.label))).toEqual([take!]);
     // Nor filled back into the four the page draws (Offers.scene).
-    expect(t.glance.offer?.primary.filter(a => /stones/.test(a.label)).map(a => a.choice)).toEqual(['follow:t__gone']);
+    expect(t.glance.offer?.primary.filter(a => /stones/.test(a.label)).map(a => a.choice)).toEqual([take!.choice]);
     await t.perform(take!.command!);
-    expect(t.glance.acts.some(a => /stones/.test(a.label) && a.command !== 'follow:t__gone')).toBe(true);
+    expect([t.where(), t.screen.aims?.find(a => a.followed)?.id]).toEqual(['t__stones', 't__gone']);
+  });
+  // A wager's words are a taunt, and bid nothing: its row had been the way to the green, no word on it of the wager,
+  // and a life come on one had no aim to take up on its first page (OR-13528).
+  it('is said by where the aim leads where its words bid nothing, and takes it up as it goes', async () => {
+    const t = await Tiny.start(world('Twelve coin says you will not go down into the fallen stones.'),
+      { horizon: ['probing', 'inhabitants'] });
+    const take = t.glance.acts.find(a => a.aim === 't__gone');
+    expect(take).toMatchObject({ label: 'Set out for the fallen stones', note: 'To the fallen stones', takes: true });
+    await t.perform(take!.command!);
+    expect([t.where(), t.screen.aims?.find(a => a.followed)?.id]).toEqual(['t__stones', 't__gone']);
+  });
+  // Bought a torch of Holgar with the rats' job in hand, a life had gone to the shrine by the market street, the first
+  // way of the rats' as well, and followed the rats.
+  it('takes nothing up by a journey elsewhere, whose first way out of here is the aim\'s', async () => {
+    const town = `Place town "Holm" is settlement.
+      ${['yard', 'lane', 'chapel', 'store'].map(x => `Place ${x} "the ${x}" is room within town outdoors.`).join('\n')}
+      Passage gate "the gate" is path between yard and lane. Passage porch "the porch" is path between lane and chapel.
+      Passage hatch "the hatch" is path between lane and store. Company party "You" of 1 at yard.
+      Objective rats when not been(party, store) toward store "Go to {store}.". Goal false.`;
+    const go = async (command: string) => {
+      const t = await Tiny.start(town, { horizon: ['inhabitants'] });
+      for (const way of ['gate,t__lane', 'porch,t__chapel', 'porch,t__lane', 'gate,t__yard']) {
+        await t.perform(`go(t__${way})`); t.follow();
+      }
+      t.look();
+      expect(t.glance.acts[0]).toMatchObject({ aim: 't__rats', command: 'go(t__gate,t__lane)', takes: true });
+      await t.perform(command);
+      return [t.where(), t.screen.aims?.find(a => a.followed)?.id];
+    };
+    expect(await go('travel:t__chapel')).toEqual(['t__chapel', undefined]);
+    expect(await go('go(t__gate,t__lane)')).toEqual(['t__lane', 't__rats']);
   });
   // "Take up this aim" had stood lit on five pages of a blind run at 390 wide, where the words beside it are dropped,
   // and had not said which (OR-12065).
   it('is said by whom or what the aim is about where it only says how things stand, its words beside it', async () => {
-    const take = async (aim: string, toward?: string) => (await Tiny.start(world(aim, toward), { horizon: ['probing', 'inhabitants'] }))
+    // With no way out of the yard: a way there is the row (HeldWay).
+    const take = async (aim: string, toward?: string) => (await Tiny.start(world(aim, toward).replace(/Passage gate .*/, ''),
+      { horizon: ['probing', 'inhabitants'] }))
       .glance.acts.find(a => a.command === 'follow:t__gone');
     expect(await take('Fifty coin by market day, owed to {wat}.', 'wat'))
       .toMatchObject({ label: 'Resolve to see about Wat', note: 'Fifty coin by market day' });
@@ -46,5 +79,11 @@ describe('the row that takes an aim up', () => {
       .toBe('Search Ironkeep');
     // A later sentence that leans on the one before is no act alone.
     expect(AimSaid.act('The brothers want the old writing. Find what is written there of it.')).toBeUndefined();
+    // The place with its own word before it: "Resolve to find what is written the stair under the fallen stones"
+    // (OR-13405).
+    const at = 'the long barn', says = (does: string) => AimSaid.act(`He is gone. ${does}.`, at);
+    expect(['Read what is written there', 'Search there', 'Go there', 'Wait there until noon'].map(says)).toEqual([
+      'Read what is written at the long barn', 'Search the long barn', 'Go to the long barn',
+      'Wait at the long barn until noon']);
   });
 });

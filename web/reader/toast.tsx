@@ -1,3 +1,4 @@
+import { Pressable } from './pressable';
 import type { ReaderApp } from './reader-app';
 
 // Something went wrong, said plainly where it can be seen and dismissed. Or the engine has stopped answering
@@ -14,8 +15,8 @@ export class Toast {
     return (
       <div className="toast" role="alert" data-id={stalled ? 'stalled' : 'error'}>
         <p>{said}</p>
-        <button type="button" data-action="dismiss" onClick={stalled ? app.beginAgain : app.dismiss}
-          aria-label={label}>{glyph}</button>
+        <Pressable.Own data-action="dismiss" onClick={stalled ? app.beginAgain : app.dismiss}
+          aria-label={label}>{glyph}</Pressable.Own>
       </div>
     );
   }

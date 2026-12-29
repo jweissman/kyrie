@@ -6,7 +6,7 @@ Module lull "The Lull" {
   Observe yard_mill at mill_yard when lullOpen() "The Mill yard: setts with grass between, a mounting-block, the great double doors of the Mill, iron-studded, shut. Over the doors is a stone shield with a hammer and a fleece on it and a name cut away. Along the ground floor the windows are boarded; one of them, low down, has its boards painted white and lettered: GLOSS 3. THAT THE MILL IS STOPPED.".
   Observe yard_mill_dark at mill_yard when folded() "The Mill yard in the dark, and the Mill above it lit grey from within, every window, all seven storeys, and the whole building faintly shaking. From inside comes a sound like heavy rain on a roof that does not stop: looms, hundreds of them, going. The boarded window low down is not boarded. It is open, the way it was the night the strikers climbed out of it.".
   Observe floor_scene at mill_floor when lullOpen() "The ground floor of the Mill: a long room of iron pillars and dust, the light coming grey through the boarded windows. The great doors are barred on the inside with a beam of black oak as thick as a man, set in iron brackets, and the beam is cut all over with letters.".
-  Observe floor_dark at mill_floor when folded() "The Mill's ground floor in the grey light that comes down the stairwell from above, where the noise is. The lint of the Ravel lies on the floor like snow and drifts in the draught from the stair. The great doors are barred on the inside with a beam of black oak cut all over with letters, and they are moving: outward, a finger's breadth, against the beam, and back, and again, very slowly, though there is nobody at them, as if the whole Mill were leaning on them from inside, breathing.".
+  Observe floor_dark at mill_floor when folded() "The Mill's ground floor in the grey light that comes down the stairwell from above, where the noise is. The lint of the Ravel lies on the floor like snow and drifts in the draught from the stair. The great doors are barred on the inside with a beam of black oak cut all over with letters, and they are moving: outward, a finger's breadth, against the beam, and back, and again, slowly, though there is nobody at them, as if the whole Mill were leaning on them from inside, breathing.".
   Initially Assert state(beam, barring).
   Observe beam_read at mill_floor as feature when not knows(party, beam_names) and tried(beam, looking) "Cut deep along the beam, in capitals: WE HAVE STOPPED. And under it, names, fifty-one of them, in fifty-one hands, some cut neat and some hacked, some barely letters: AGNES CRANE. AMOS TOLLEY. HESTER LUMB. NELL LUMB, in a child's hand, a little crooked, very deep. SIMEON'S FATHER, OSWY EDDOWES. You read them all. There is no Tobias Lindsell." teaches beam_names.
   Discovery beam_names "On the beam that bars the Mill doors from inside are cut WE HAVE STOPPED and the fifty-one strikers' names: Agnes Crane, Amos Tolley, Hester Lumb, Nell Lumb, Oswy Eddowes and the rest. Tobias Lindsell's name is not among them.".
@@ -41,7 +41,7 @@ Module lull "The Lull" {
   Observe green_sound at green as sound when folded() "From up the leat, faint, comes a sound like rain on a roof that does not stop; and once, from the head of the valley, an oar.".
   Observe sixnight_shoulder at tump_shoulder as feature when folded() and inSixnightNow(party) "The road you came by goes up into the dark and does not come down anywhere. There is no stone at the end of it. There is no end of it.".
   Topic sleeper_wake with folk "Try to wake the people of Linger" when folded() once only {
-    Says "You shake a shoulder; you shout; you hold a light to a face. They sleep on with their hands open, breathing very slowly, a breath to your ten, and do not wake.".
+    Says "You shake a shoulder; you shout; you hold a light to a face. They sleep on with their hands open, breathing slowly, a breath to your ten, and do not wake.".
   }
   // The Hands.
   Species hands_kind "a shape of grey lint, working" like spirit temperament seizing described "The shape of a weaver, made of the Ravel: grey lint packed close into a body, with hands that are very exact and no face at all.".
@@ -70,5 +70,5 @@ Module lull "The Lull" {
   Kind shilling_kind "one shilling, notched" is gear worth 1 weighing 0 described "A single old silver shilling, worn, with a notch filed in its edge by somebody who meant to know it again.".
   Item shillings is wrought_shillings_kind in pay_chest.
   Item notched_shilling "one shilling, notched" is shilling_kind in pay_chest.
-  Observe chest_looked near pay_chest when tried(pay_chest, looking) "The lid is painted with the Wroughts' hammer and fleece. Chalked inside the lid, very faint: SEVENTH DAY. 1 TAKER.".
+  Observe chest_looked near pay_chest when tried(pay_chest, looking) "The lid is painted with the Wroughts' hammer and fleece. Chalked inside the lid, faint: SEVENTH DAY. 1 TAKER.".
 }

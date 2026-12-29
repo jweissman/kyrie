@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import type { Page } from 'playwright-core';
 import { SiteBuild } from '../src/cli/site-build';
 import { MonoBrowser } from './support/mono-browser';
+import { SetOut } from './support/set-out';
 
 // Play is held to the screen (Mission 17's commission, IV): the whole page never scrolls, at a desktop's size or a
 // phone's, and what is long scrolls within its own leaf. A place opens at a glance (OWN-18, OWN-19): its own line,
@@ -57,10 +58,10 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('play held to the screen', () => {
       const { page, errors, driver } = await MonoBrowser.page(browser, { width, height },
         { site, pointer: width < 500, query: '?world=kite&origin=kin' });
       await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
-      await page.click('[data-action="start"]');
+      await SetOut.now(page);
       await page.waitForSelector('[data-mode="explore"]', { timeout: 60000 });
       expect((await MonoBrowser.metrics(page)).scroll).toBe(false);
-      await driver.pick(c => /^To the bridge-foot/.test(c.label), 'the bridge-foot');
+      await driver.pick(c => c.id === 'exit:region__s2_green', 'the bridge-foot');
       expect((await MonoBrowser.metrics(page)).scroll).toBe(false);
       // At a glance: the place told whole, then your brother on the rail, then at most four things worth doing.
       expect(await Frame.above(page, '[data-region="glance"] .setting', '[data-region="glance"] .life')).toBe(true);
@@ -86,13 +87,16 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('play held to the screen', () => {
       // shouldn't start scrolled"): the leave had been brought into view here, and the first of what is said put off
       // the top by it.
       expect(await Frame.inView(page, '.dialogue .line >> nth=0')).toBe(true);
-      // His answer goes on: asked to, and the leave is still in view.
+      // The way out of the talk is in view, a row below the fold or not (OR-13457); asked to go on, the page still does
+      // not scroll, and the talk is over with his last answer (OR-13285), nothing left on the page to put away.
+      expect(await Frame.inView(page, '.page-away')).toBe(true);
       const on = (await driver.inspect()).choices.find(c => /to go on$/.test(c.label));
       if (on) { await driver.pick(c => c.id === on.id, 'him to go on'); }
-      expect([(await MonoBrowser.metrics(page)).scroll, await Frame.inView(page, '.dialogue .leave .act')])
-        .toEqual([false, true]);
+      const talking = (await driver.inspect()).mode === 'talk';
+      expect([(await MonoBrowser.metrics(page)).scroll, await page.locator('.page-away').count()])
+        .toEqual([false, talking ? 1 : 0]);
       // A book is a page of its own under the head, scrolled within itself.
-      await driver.back();
+      if (talking) { await driver.back(); }
       await driver.mode('c');
       expect([(await driver.inspect()).mode, (await MonoBrowser.metrics(page)).scroll]).toEqual(['party', false]);
       expect(errors).toEqual([]);
@@ -104,20 +108,20 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('play held to the screen', () => {
     const { page, errors, driver } = await MonoBrowser.page(browser, { width: 820, height: 1180 },
       { site, pointer: true, query: '?world=kite&origin=kin' });
     await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
-    await page.click('[data-action="start"]');
+    await SetOut.now(page);
     await page.waitForSelector('[data-mode="explore"]', { timeout: 60000 });
-    await driver.pick(c => /^To the bridge-foot/.test(c.label), 'the bridge-foot');
+    await driver.pick(c => c.id === 'exit:region__s2_green', 'the bridge-foot');
     await driver.pick(c => /^Into the Merry Sun/.test(c.label), 'the inn');
     await driver.pick(c => /#talk$/.test(c.id) && /Aspen/.test(c.label), 'the innkeeper');
     const talk = await page.evaluate(() => {
       const d = document.querySelector('.dialogue')!.getBoundingClientRect(), l = document.querySelector('.dialogue .lines')!;
       // Three things to say at most, the rest under Something else (the owner, 5 November: an innkeeper had stood
-      // with twenty-five at once).
+      // with twenty-five at once), and the way out of the talk in the corner (DR-332).
       const shown = document.querySelectorAll('.dialogue .choosing > .replies:not(.more-talk, .to-trade) > li').length;
       return { foot: innerHeight - d.bottom < 40, said: l.scrollHeight - l.clientHeight <= 1,
         replies: shown > 0 && shown <= 3 && !!document.querySelector('.dialogue .more-talk') };
     });
-    expect([talk, await Frame.inView(page, '.dialogue .leave .act')])
+    expect([talk, await Frame.inView(page, '.page-away')])
       .toEqual([{ foot: true, said: true, replies: true }, true]);
     expect(errors).toEqual([]);
     await page.close();

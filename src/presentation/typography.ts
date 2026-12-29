@@ -53,25 +53,30 @@ export class Typography {
   }
   // A mark after a dash closes a speech broken off where one is open, and opens one only where none is (OR-7226:
   // "'Forty years she's—' She stops." had been set "‘Forty years she’s—‘ She stops.", and the rest paired wrong).
+  // Read by its marks alone, which are few: every line a page or a census curls comes here, and each had been taken
+  // apart letter by letter for it (OR-13306).
   private static dashed(text: string): string {
-    const open = { '“': false, '‘': false }, out = [...text];
-    for (let i = 0; i < out.length; i++) {
-      const c = out[i]!, kind = c === '“' || c === '”' ? '“' : c === '‘' || c === '’' ? '‘' : undefined;
-      if (!kind) { continue; }
+    const open = { '“': false, '‘': false };
+    let out = '', from = 0;
+    for (const { 0: c, index: i } of text.matchAll(/[“”‘’]/g)) {
+      const kind = c === '“' || c === '”' ? '“' : '‘', shut = kind === '“' ? '”' : '’';
       // An unpaired '86 loses the century. A paired '12 coin,' opens speech (OR-10355).
       // Within speech a shortened year must leave the outer quotation open.
-      if (c === '‘' && /[0-9]/.test(out[i + 1] ?? '')) {
-        const rest = out.slice(i + 1).join('');
-        if (/^\d{2}\b/.test(rest) && (open[c] || !/^[^‘]*’(?![\p{L}\p{N}])/u.test(rest))) {
-          out[i] = '’';
-          continue;
-        }
+      if (c === '‘' && Typography.year(text.slice(i + 1), open[c])) {
+        out += text.slice(from, i) + shut; from = i + 1;
+        continue;
       }
       // An apostrophe within a word ("she’s") opens and closes nothing.
-      if (c === '’' && /[\p{L}\p{N}]/u.test(out[i - 1] ?? '') && /[\p{L}\p{N}]/u.test(out[i + 1] ?? '')) { continue; }
-      if (c === kind && /[—–]/.test(out[i - 1] ?? '') && open[kind]) { out[i] = kind === '“' ? '”' : '’'; }
-      open[kind] = out[i] === kind;
+      if (c === '’' && /[\p{L}\p{N}]$/u.test(text.slice(Math.max(0, i - 2), i))
+        && /^[\p{L}\p{N}]/u.test(text.slice(i + 1, i + 3))) { continue; }
+      const breaks = c === kind && open[kind] && /[—–]/.test(text.charAt(i - 1));
+      if (breaks) { out += text.slice(from, i) + shut; from = i + 1; }
+      open[kind] = c === kind && !breaks;
     }
-    return out.join('');
+    return from ? out + text.slice(from) : text;
+  }
+  // Whether what follows a mark is a shortened year's two figures, not the first words of something said.
+  private static year(rest: string, open: boolean): boolean {
+    return /^[0-9]{2}\b/.test(rest) && (open || !/^[^‘]*’(?![\p{L}\p{N}])/u.test(rest));
   }
 }

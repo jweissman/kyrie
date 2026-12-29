@@ -6,6 +6,8 @@ import { FirstFights, type Walked } from './support/first-fights';
 // steps offer, never a trivial skirmish whose only trace is experience"). The first two fights of a life on the
 // reference seed s0 and on s4, each played by the gold-follower and by the careful player (test/support/first-fights).
 // Read 21 December: each of the eight leaves a hurt, a use spent, a thing won, a band routed or the board's bounty.
+// Since 28 December the first of each life is whatever holds the founder's vault under the village's church (DR-510):
+// beaten on s0 without a scratch, it leaves the way to the vault, and the silver there, open.
 // Not yet held: blood drawn (five of the eight draw none from warriors in mail: OR-10326), and the dark
 // vessel the dead of the mound leave standing on s0, broken in one blow for 165 experience and nothing else of its own
 // (OR-9343). About forty seconds, four lives: CI's suite and the night's, never the push lane's ten seconds.

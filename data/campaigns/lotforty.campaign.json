@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "name": "Lot Forty-One",
+  "pitch": {
+    "heading": "Lot Forty-One",
+    "text": "Larkhall sells up on a Tuesday, and the last lot is the cellar. A hand the size of a door has been bidding from the window, and something under the parlour floor has been holding up the house since the night its mistress died."
+  },
+  "modules": [
+    {
+      "id": "lotforty",
+      "bundle": "../adventures/lotforty/module.json"
+    }
+  ],
+  "party": [
+    {
+      "name": "Tester",
+      "raceId": "elf",
+      "classId": "ranger",
+      "backgroundId": "hunter"
+    }
+  ]
+}

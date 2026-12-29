@@ -12,6 +12,13 @@
 // than another creature: the store's apprentice and runaway are the people its job turns out to be about, not foes
 // (the variety study's experiment, doc/architecture/mission-22/variety-study/experiment.md (archived: docs-compact-2026-12-28)). A country of the strategic atlas may fix a group's option (its `fix` in
 // data/imbar/atlas.json): Iscoed's first town keeps the rats, so the first-hour route it is measured by holds.
+:: lean "{ratsrole} come up out of the deep work, lean and bold"
+:: scarred "a scarred rat, grey to the tail"
+:: oldrat "the old rat that leads them"
+:: girl "Ask {{t}_priest} about the girl from the corn-store"
+:: keeping "Ask {{t}_merchant} how the corn-store is keeping"
+:: tencoin "Ask {{t}_merchant} for the ten coin for the corn-store"
+:: asrats "Ask {{t}_merchant} about the rats in the corn-store"
 --- base
   // Each fight under the town is worth three times its plain worth, so that a company that clears all of it (some
   // thousand) comes to the stair below the vault at the second level, not the first (the builder's descent of 8
@@ -89,7 +96,7 @@
   }
   Initially Assert answers({t}_u_pit, rummaging).
   Discovery {t}_u_pit_spoil "A carter's luck-stone lay under the spoil at the foot of the west face. It is a flint the size of a fist, worn through with a hole for the string." {
-    Found by searching {t}_u_pit "You turn the spoil over, a stone at a time. Under the last of the broken face, a flint with a hole worn through it comes up into your hand. It is somebody's luck, dropped and never found.".
+    Found by searching {t}_u_pit "You turn the spoil over, a stone at a time. Under the last of the broken face, a flint with a hole worn through it comes into your hand, somebody's luck.".
   }
   Relation {t}_u_pit_worked(group).
   Action {t}_u_pit_work "Work along the faces of the pit, ledge by ledge" at {t}_u_pit {
@@ -97,7 +104,7 @@
     Requires not benighted(actor) and not {t}_u_pit_worked(actor).
     Time 6.
     On success { Assert {t}_u_pit_worked(actor). Assert knows(actor, {t}_u_pit_ledge). Increase quantity(actor, gold) by 2. }
-    Result "Halfway up the west face, a ledge runs along under the ivy. It was the quarrymen's, with a niche cut in its back for their dinners. In it, a purse rotted to a rag, and two coins green with age.".
+    Result "Halfway up the west face, a ledge runs under the ivy, with a niche cut in it for the quarrymen's dinners. In it, a purse rotted to a rag, and two coins green with age.".
   }
   Place {t}_u_cellar "the corn-store cellar" is room within {t} underground 1 down.
   Passage {t}_u_trap "the trapdoor" is stair between {t}_u_store and {t}_u_cellar.
@@ -154,13 +161,13 @@
   // (by one who knows locks), the sacks the innkeeper sees on the landing at dawn. The crux is a night's watch and
   // then a word: the lad marched up to the merchant, or talked round and kept. Left too long, he runs.
   // The options of the store are drawn in the order they are written, the plainest last: the rats keep the most weight.
-  Observe {t}_u_store_scene at {t}_u_store as fixture when true "Sacks are stacked to the rafters at the front, and there are fewer at the back than there should be. A trapdoor is in the floor. The boards round it are swept clean, though nothing else here is.".
+  Observe {t}_u_store_scene at {t}_u_store as fixture when true "Sacks are stacked to the rafters at the front, and there are fewer at the back than there should be. A trapdoor is in the floor. The boards round it alone are swept clean.".
   Place {t}_u_warren "the crawl behind the cellar wall" is room within {t} underground 1 down.
   Passage {t}_u_runs "a hole in the cellar wall" is crawl between {t}_u_cellar and {t}_u_warren taking 2 minutes.
   Place {t}_u_nest "the shelf over the drain" is room within {t} underground 2 down.
   Passage {t}_u_nest_way "a crawl going down" is crawl between {t}_u_warren and {t}_u_nest taking 2 minutes.
   Observe {t}_u_cellar_scene at {t}_u_cellar as fixture when true "A low brick cellar under the corn-store, damp to the touch. Spilled grain lies over the floor, and the stair is worn pale.".
-  Observe {t}_u_warren_scene at {t}_u_warren as fixture when true "A crawlway of earth and old brick runs behind the cellar wall. It is wide enough for a man bent double, and its floor is trodden hard.".
+  Observe {t}_u_warren_scene at {t}_u_warren as fixture when true "A crawlway of earth and brick runs behind the cellar wall. It is wide enough for a man bent double, and its floor is trodden hard.".
   Observe {t}_u_nest_scene at {t}_u_nest as fixture when true "A dry shelf above the drain water. A rope is tied off to an iron ring in the wall. Grain is spilled at its foot, as from a sack let down.".
   Person {t}_u_apprentice "the apprentice" at {merchantat} {
     Role "the merchant's apprentice, a thin lad floured to the elbows, who keeps the corn-store's tally". Ancestry human. Level 1. Peaceable. Manner stoic. Pronouns he.
@@ -177,7 +184,7 @@
   Relation {t}_u_apprentice_caught(entity). Relation {t}_u_apprentice_exposed(entity).
   Relation {t}_u_apprentice_kept(entity). Relation {t}_u_apprentice_fled(entity).
   Measure {t}_u_store_given_at(group). Measure {t}_u_thanked_at(group).
-  Topic {t}_u_apprentice_job_ask with {t}_merchant "Ask {{t}_merchant} about the rats in the corn-store" when (toldMatter({t}_merchant, actor) or knows(actor, {t}_u_notice) or been(actor, {t}_u_store)) and not {t}_u_given({t}_u_apprentice_job) and not {t}_u_done({t}_u_apprentice_job) once {
+  Topic {t}_u_apprentice_job_ask with {t}_merchant {!asrats} when (toldMatter({t}_merchant, actor) or knows(actor, {t}_u_notice) or been(actor, {t}_u_store)) and not {t}_u_given({t}_u_apprentice_job) and not {t}_u_done({t}_u_apprentice_job) once {
     Says "'Rats,' says {{t}_merchant}: 'a sack a night, and never a hole gnawed.' At the shelves the apprentice stops, then starts again. A key comes off a nail: 'Find where they get in under the trapdoor, for ten coin and a lantern.'".
     On discuss { Assert knows(actor, {t}_u_apprentice_job). Assert {t}_u_given({t}_u_apprentice_job). Give corn_store_key to actor. Assert keyholder(actor, {t}_u_store_lock). Set {t}_u_store_given_at({t}_merchant) to watch(clock). }
   }
@@ -196,7 +203,7 @@
     Requires dark() and (knows(actor, {t}_u_apprentice_swept) or knows(actor, {t}_u_apprentice_bolt) or knows(actor, {t}_u_apprentice_landing)) and not {t}_u_apprentice_caught({t}_u_apprentice_job) and not {t}_u_done({t}_u_apprentice_job).
     Time 12.
     On success { Assert {t}_u_apprentice_caught({t}_u_apprentice_job). Assert knows(actor, {t}_u_apprentice_seen). Retract at({t}_u_apprentice, {merchantat}). Assert at({t}_u_apprentice, {t}_u_cellar). Retract unlit({t}_u_cellar). }
-    Result "Late, a light comes through the hole in the far wall. Two men with empty sacks come after it. Behind them, holding the lantern up, is the apprentice of {{t}_merchant}. You step out. The men are back through the hole and away down the drain before the lantern stops swinging. The lad stands where he is, with the light, and does not run.".
+    Result "Late, a light comes through the hole in the far wall, and two men with empty sacks after it. Behind them, holding the lantern up, is the apprentice of {{t}_merchant}. You step out. The men are away down the drain before the lantern stops swinging. The lad does not run.".
   }
   // Then a word, and what the house comes to by it: the lad marched up, or talked round and kept.
   Action {t}_u_apprentice_marched "Take the apprentice up to {{t}_merchant} by the collar" at {t}_u_cellar {
@@ -210,7 +217,7 @@
     Time 1.
     Resolve check(actor, persuasion, dc_fair).
     On success { Assert {t}_u_apprentice_kept({t}_u_apprentice_job). Assert {t}_u_done({t}_u_apprentice_job). Assert knows(actor, {t}_u_apprentice_buyer). Retract at({t}_u_apprentice, {t}_u_cellar). Assert at({t}_u_apprentice, {merchantat}). Assert unlit({t}_u_cellar). }
-    Result "He sits down on the stair. It was a man off a boat with a ring painted on its bow, he says. A shilling a sack, and his mother's rent. He will brick up the hole himself before morning. He goes up the stair ahead of you, and does not look back.".
+    Result "He sits down on the stair. It was a man off a boat with a ring painted on its bow. A shilling a sack, and his mother's rent. He will brick up the hole himself before morning. He goes up ahead of you, and does not look back.".
     Otherwise "'You'll tell him anyway,' he says, and will not look at you.".
   }
   // Left two days and a night unwatched, the lad runs, and takes the seed-corn with him: said wherever the company is.
@@ -220,12 +227,12 @@
   }
   Rule {t}_u_apprentice_onward when ({t}_u_paid({t}_u_apprentice_job) or ({t}_u_done({t}_u_apprentice_job) and not {t}_u_given({t}_u_apprentice_job))) and not {t}_u_done({t}_u_onward) { Assert {t}_u_done({t}_u_onward). Assert {t}_u_onward_by({t}_u_warren). }
   Milestone {t}_u_apprentice_found "found out what was taking the corn-store's grain" worth 120 when {t}_u_apprentice_caught({t}_u_apprentice_job).
-  Topic {t}_u_apprentice_paid with {t}_merchant "Ask {{t}_merchant} for the ten coin for the corn-store" when {t}_u_apprentice_exposed({t}_u_apprentice_job) and not {t}_u_paid({t}_u_apprentice_job) once {
+  Topic {t}_u_apprentice_paid with {t}_merchant {!tencoin} when {t}_u_apprentice_exposed({t}_u_apprentice_job) and not {t}_u_paid({t}_u_apprentice_job) once {
     Says "Ten coin are counted out hard, one at a time. A lantern and two flasks of oil are set beside them. 'I'd sooner it had been rats,' says {{t}_merchant}.".
     On discuss { Increase quantity(actor, gold) by 10. Give lantern to actor. Give 2 lamp_oil to actor. Assert {t}_u_paid({t}_u_apprentice_job). Retract knows(actor, {t}_u_apprentice_job). Assert grateful({t}_merchant, actor). Set {t}_u_thanked_at({t}_merchant) to watch(clock). }
   }
   Topic {t}_u_apprentice_quiet with {t}_merchant "Tell {{t}_merchant} the grain is safe now, naming no one" when {t}_u_apprentice_kept({t}_u_apprentice_job) and not {t}_u_paid({t}_u_apprentice_job) once {
-    Says "'Not rats, then.' {{t}_merchant} gives the lad at the shelves a long look, and lets it go. Six coin are counted out, and a lantern set beside them. 'Six, for a thing I'm not to know.'".
+    Says "'Not rats, then.' {{t}_merchant} gives the lad at the shelves a long look, and lets it go. Six coin are counted out, and a dry lantern set beside them. 'Six, for a thing I'm not to know.'".
     On discuss { Increase quantity(actor, gold) by 6. Give lantern to actor. Assert {t}_u_paid({t}_u_apprentice_job). Retract knows(actor, {t}_u_apprentice_job). }
   }
   Topic {t}_u_apprentice_late with {t}_merchant "Tell {{t}_merchant} the apprentice took the grain" when {t}_u_apprentice_fled({t}_u_apprentice_job) and not {t}_u_paid({t}_u_apprentice_job) and (knows(actor, {t}_u_apprentice_swept) or knows(actor, {t}_u_apprentice_bolt) or knows(actor, {t}_u_apprentice_landing)) once {
@@ -234,7 +241,7 @@
   }
   // What the house came to, read after by the merchant, the innkeeper and the lad himself (the study's consequence
   // by approach): the lad marched up is gone, and the merchant does the tally; kept, he is a friend who knows the drain.
-  Topic {t}_u_apprentice_favour with {t}_merchant "Ask {{t}_merchant} how the corn-store is keeping" when grateful({t}_merchant, actor) and {t}_u_apprentice_exposed({t}_u_apprentice_job) and watch(clock) >= {t}_u_thanked_at({t}_merchant) + 72 once {
+  Topic {t}_u_apprentice_favour with {t}_merchant {!keeping} when grateful({t}_merchant, actor) and {t}_u_apprentice_exposed({t}_u_apprentice_job) and watch(clock) >= {t}_u_thanked_at({t}_merchant) + 72 once {
     Says "'I keep the tally myself now,' says {{t}_merchant}. A candle and a flask of oil come across the counter. 'No charge.'".
     On discuss { Give candle to actor. Give lamp_oil to actor. }
   }
@@ -255,10 +262,10 @@
   Topic {t}_u_apprentice_gone_told with {t}_innkeeper "Ask {{t}_innkeeper} about the apprentice who ran" when {t}_u_apprentice_fled({t}_u_apprentice_job) once {
     Says "'Went off in the boat with the ring on its bow,' says {{t}_innkeeper}. 'The seed-corn under a sail.' '{{t}_merchant} will be buying seed at the spring price.'".
   }
-  Objective {t}_u_apprentice_job_aim when {t}_u_given({t}_u_apprentice_job) and not knows(party, {t}_u_apprentice_swept) and not knows(party, {t}_u_apprentice_bolt) and not knows(party, {t}_u_apprentice_landing) and not {t}_u_done({t}_u_apprentice_job) toward {t}_u_cellar by {t}_u_store "Find what is taking the grain from {{t}_u_cellar}, under {{t}_u_store} at {town}.".
-  Objective {t}_u_apprentice_job_watch when (knows(party, {t}_u_apprentice_swept) or knows(party, {t}_u_apprentice_bolt) or knows(party, {t}_u_apprentice_landing)) and not {t}_u_apprentice_caught({t}_u_apprentice_job) and not {t}_u_done({t}_u_apprentice_job) toward {t}_u_cellar by {t}_u_store "No rat takes the grain from under {{t}_u_store}. Wait in {{t}_u_cellar} after dark, and see what comes.".
+  Objective {t}_u_apprentice_job_aim when {t}_u_given({t}_u_apprentice_job) until knows(party, {t}_u_apprentice_swept) or knows(party, {t}_u_apprentice_bolt) or knows(party, {t}_u_apprentice_landing) or {t}_u_done({t}_u_apprentice_job) toward {t}_u_cellar by {t}_u_store "Find what is taking the grain from {{t}_u_cellar}, under {{t}_u_store} at {town}.".
+  Objective {t}_u_apprentice_job_watch when knows(party, {t}_u_apprentice_swept) or knows(party, {t}_u_apprentice_bolt) or knows(party, {t}_u_apprentice_landing) until {t}_u_apprentice_caught({t}_u_apprentice_job) or {t}_u_done({t}_u_apprentice_job) toward {t}_u_cellar by {t}_u_store "No rat takes the grain from under {{t}_u_store}. Wait in {{t}_u_cellar} after dark, and see what comes.".
   Objective {t}_u_apprentice_job_word when at({t}_u_apprentice, {t}_u_cellar) and not {t}_u_done({t}_u_apprentice_job) toward {t}_u_apprentice "The apprentice of {{t}_merchant} stands caught with the lantern in {{t}_u_cellar}. Take him up to {{t}_merchant}, or talk to him.".
-  Objective {t}_u_apprentice_job_owed when {t}_u_given({t}_u_apprentice_job) and {t}_u_done({t}_u_apprentice_job) and not {t}_u_paid({t}_u_apprentice_job) and not {t}_u_apprentice_fled({t}_u_apprentice_job) toward {t}_merchant "Tell {{t}_merchant} at {{merchantat}} the grain will stop going. Ten coin are owed for it, or six for keeping a secret.".
+  Objective {t}_u_apprentice_job_owed when {t}_u_given({t}_u_apprentice_job) and {t}_u_done({t}_u_apprentice_job) and not {t}_u_apprentice_fled({t}_u_apprentice_job) until {t}_u_paid({t}_u_apprentice_job) toward {t}_merchant "Tell {{t}_merchant} at {{merchantat}} the grain will stop going. Ten coin are owed for it, or six for keeping a secret.".
 >> 'GRAIN going from the old corn-store, a sack a night. Rats, says {{t}_merchant}. Ten coin, and a lantern. Ask for the key at {{merchantat}}.'
 --- store runaway 1
   // Something at the grain that is no rat (the variety study's §8, under its §9 rule that a cause must move the crux
@@ -273,7 +280,7 @@
   Place {t}_u_nest "the shelf over the drain" is room within {t} underground 2 down.
   Passage {t}_u_nest_way "a crawl going down" is crawl between {t}_u_warren and {t}_u_nest taking 2 minutes.
   Observe {t}_u_cellar_scene at {t}_u_cellar as fixture when true "A low brick cellar under the corn-store, damp to the touch. Spilled grain is trodden into the floor, and there are no droppings in it.".
-  Observe {t}_u_warren_scene at {t}_u_warren as fixture when true "A crawlway of earth and old brick runs behind the cellar wall. At its end, sacking is heaped into a bed, with the crusts of a loaf.".
+  Observe {t}_u_warren_scene at {t}_u_warren as fixture when true "A crawlway of earth and brick runs behind the cellar wall. At its end, sacking is heaped into a bed, with the crusts of a loaf.".
   Observe {t}_u_nest_scene at {t}_u_nest as fixture when true "A dry shelf above the drain water. The ashes of a small fire are here, made more than once. The dust beside it is pressed flat where a small body slept.".
   Person {t}_u_runaway "the hungry girl" at {t}_u_warren {
     Role "a girl of ten or so, all eyes and elbows, run from a hard master to live on the merchant's grain". Ancestry human. Level 1. Peaceable. Manner stoic. Pronouns she.
@@ -302,7 +309,7 @@
     Requires at({t}_u_runaway, {t}_u_warren) and quantity(actor, rations) >= 1 and not {t}_u_runaway_trusts({t}_u_runaway_job).
     Time 3.
     On success { Decrease quantity(actor, rations) by 1. Assert {t}_u_runaway_trusts({t}_u_runaway_job). }
-    Result "You sit down on the earth with the bread on your open hand, and wait. Then she comes, a step at a time, and takes it. She eats it where she stands. When it is gone she sits down, out of reach, and looks at you.".
+    Result "You sit down on the earth with the bread on your open hand, and wait. Then she comes, a step at a time, takes it, and eats where she stands. After it she sits down, out of reach, and looks at you.".
   }
   Action {t}_u_runaway_coaxed "Tell the girl you are not from the mill, and mean her no harm" at {t}_u_warren {
     Requires at({t}_u_runaway, {t}_u_warren) and not {t}_u_runaway_trusts({t}_u_runaway_job).
@@ -336,7 +343,7 @@
     Says "'A child. On my corn, all winter.' {{t}_merchant} counts out ten coin, a lantern and two flasks of oil.".
     On discuss { Increase quantity(actor, gold) by 10. Give lantern to actor. Give 2 lamp_oil to actor. Assert {t}_u_paid({t}_u_runaway_job). Retract knows(actor, {t}_u_runaway_job). Assert grateful({t}_merchant, actor). Set {t}_u_thanked_at({t}_merchant) to watch(clock). }
   }
-  Topic {t}_u_runaway_bounty with {t}_merchant "Ask {{t}_merchant} for the ten coin for the corn-store" when {t}_u_runaway_handed({t}_u_runaway_job) and not {t}_u_paid({t}_u_runaway_job) once {
+  Topic {t}_u_runaway_bounty with {t}_merchant {!tencoin} when {t}_u_runaway_handed({t}_u_runaway_job) and not {t}_u_paid({t}_u_runaway_job) once {
     Says "'Back where she belongs,' says {{t}_merchant}, and counts out ten coin. A lantern and two flasks of oil go on the counter beside them.".
     On discuss { Increase quantity(actor, gold) by 10. Give lantern to actor. Give 2 lamp_oil to actor. Assert {t}_u_paid({t}_u_runaway_job). Retract knows(actor, {t}_u_runaway_job). }
   }
@@ -346,7 +353,7 @@
   }
   // What came of her, read after by the merchant, the priest and the girl herself (consequence by approach): kept at
   // the shrine she tells what she saw below; sent back, the priest says so.
-  Topic {t}_u_runaway_favour with {t}_merchant "Ask {{t}_merchant} how the corn-store is keeping" when grateful({t}_merchant, actor) and {t}_u_runaway_sheltered({t}_u_runaway_job) and watch(clock) >= {t}_u_thanked_at({t}_merchant) + 72 once {
+  Topic {t}_u_runaway_favour with {t}_merchant {!keeping} when grateful({t}_merchant, actor) and {t}_u_runaway_sheltered({t}_u_runaway_job) and watch(clock) >= {t}_u_thanked_at({t}_merchant) + 72 once {
     Says "'Dry and quiet: the priest's girl sweeps it out for a loaf,' says {{t}_merchant}. A candle and a flask of oil come across the counter. 'No charge.'".
     On discuss { Give candle to actor. Give lamp_oil to actor. }
   }
@@ -358,19 +365,19 @@
     Says "She puts a white clay chit on the table, a child's name half erased on it. 'Little debt. The master said a counting-firm had bought us.'".
     On discuss { Give mill_chit to actor. Assert knows(actor, {t}_u_runaway_mill). }
   }
-  Topic {t}_u_runaway_kept with {t}_priest "Ask {{t}_priest} about the girl from the corn-store" when {t}_u_runaway_sheltered({t}_u_runaway_job) once {
+  Topic {t}_u_runaway_kept with {t}_priest {!girl} when {t}_u_runaway_sheltered({t}_u_runaway_job) once {
     Says "'She sleeps, and she eats,' says {{t}_priest}. 'She has asked twice whether you will come back.'".
   }
-  Topic {t}_u_runaway_returned with {t}_priest "Ask {{t}_priest} about the girl from the corn-store" when {t}_u_runaway_handed({t}_u_runaway_job) once {
+  Topic {t}_u_runaway_returned with {t}_priest {!girl} when {t}_u_runaway_handed({t}_u_runaway_job) once {
     Says "{{t}_priest} does not look up. 'Back at the mill. You did what you were paid for.'".
   }
-  Topic {t}_u_runaway_gone with {t}_priest "Ask {{t}_priest} about the girl from the corn-store" when {t}_u_runaway_lost({t}_u_runaway_job) and knows(actor, {t}_u_runaway_prints) once {
+  Topic {t}_u_runaway_gone with {t}_priest {!girl} when {t}_u_runaway_lost({t}_u_runaway_job) and knows(actor, {t}_u_runaway_prints) once {
     Says "'Gone down the drain when the poison went down, they say,' says {{t}_priest}. 'A carter saw a girl on the road at first light, alone.'".
   }
-  Objective {t}_u_runaway_job_aim when {t}_u_given({t}_u_runaway_job) and not knows(party, {t}_u_runaway_prints) and not {t}_u_done({t}_u_runaway_job) toward {t}_u_cellar by {t}_u_store "Find what is at the grain in {{t}_u_cellar}, under {{t}_u_store} at {town}. In two days {{t}_merchant} lays poison.".
-  Objective {t}_u_runaway_job_found when knows(party, {t}_u_runaway_prints) and not {t}_u_runaway_trusts({t}_u_runaway_job) and not {t}_u_done({t}_u_runaway_job) toward {t}_u_runaway by {t}_u_cellar "A child's bare prints go through the grain. Find who sleeps behind the wall of {{t}_u_cellar}, and come quietly.".
+  Objective {t}_u_runaway_job_aim when {t}_u_given({t}_u_runaway_job) until knows(party, {t}_u_runaway_prints) or {t}_u_done({t}_u_runaway_job) toward {t}_u_cellar by {t}_u_store "Find what is at the grain in {{t}_u_cellar}, under {{t}_u_store} at {town}. In two days {{t}_merchant} lays poison.".
+  Objective {t}_u_runaway_job_found when knows(party, {t}_u_runaway_prints) until {t}_u_runaway_trusts({t}_u_runaway_job) or {t}_u_done({t}_u_runaway_job) toward {t}_u_runaway by {t}_u_cellar "A child's bare prints go through the grain. Find who sleeps behind the wall of {{t}_u_cellar}, and come quietly.".
   Objective {t}_u_runaway_job_send when {t}_u_runaway_trusts({t}_u_runaway_job) and not {t}_u_done({t}_u_runaway_job) toward {t}_u_runaway "The girl in {{t}_u_warren} will go where you send her: to {{t}_priest} at the shrine, or up to {{t}_merchant}.".
-  Objective {t}_u_runaway_job_owed when {t}_u_given({t}_u_runaway_job) and {t}_u_done({t}_u_runaway_job) and not {t}_u_runaway_lost({t}_u_runaway_job) and not {t}_u_paid({t}_u_runaway_job) toward {t}_merchant "Tell {{t}_merchant} at {{merchantat}} what has been at the grain.".
+  Objective {t}_u_runaway_job_owed when {t}_u_given({t}_u_runaway_job) and {t}_u_done({t}_u_runaway_job) and not {t}_u_runaway_lost({t}_u_runaway_job) until {t}_u_paid({t}_u_runaway_job) toward {t}_merchant "Tell {{t}_merchant} at {{merchantat}} what has been at the grain.".
 >> 'Something is eating the grain in the old corn-store at night. Ten coin, and a lantern. Ask {{t}_merchant} at {{merchantat}} for the key.'
 --- store rats 12
   // The rats: the corn-store is locked and its key is the merchant's, given with the job. A brood in the runs behind
@@ -400,15 +407,15 @@
   Entity {t}_u_rats_source: fact "The rats come up into the cellar by a run of their own from their nest below, over the old drain.".
   Initially Assert tellsOfFoe({t}_u_rats_source, {t}_u_rats).
   Initially Assert tellsOfFoe({t}_u_rats_job, {t}_u_rats).
-  Topic {t}_u_rats_job_ask with {t}_merchant "Ask {{t}_merchant} about the rats in the corn-store" when (toldMatter({t}_merchant, actor) or knows(actor, {t}_u_notice) or been(actor, {t}_u_store)) and not {t}_u_given({t}_u_rats_job) and not {t}_u_done({t}_u_rats_job) once {
-    Says "'Rats, {nestof}, have got into the old corn-store,' says {{t}_merchant}. 'Kill them, and find where they get in under the trapdoor. Ten coin, and a lantern.'{ratsbane}".
+  Topic {t}_u_rats_job_ask with {t}_merchant {!asrats} when (toldMatter({t}_merchant, actor) or knows(actor, {t}_u_notice) or been(actor, {t}_u_store)) and not {t}_u_given({t}_u_rats_job) and not {t}_u_done({t}_u_rats_job) once {
+    Says "'Rats got into the old corn-store, {nestof},' says {{t}_merchant}. 'Kill them, and find where they get in under the trapdoor. Ten coin, and a lantern.'{ratsbane}".
     On discuss { Assert knows(actor, {t}_u_rats_job). Assert {t}_u_given({t}_u_rats_job). Give corn_store_key to actor. Assert keyholder(actor, {t}_u_store_lock). }
   }
-  Observe {t}_u_rats_run_seen at {t}_u_warren as sign when not knows(party, {t}_u_rats_source) "The rats have worn a path in the dirt along the back wall of the runs. It goes down through the old brickwork, toward the smell of the drain." teaches {t}_u_rats_source.
+  Observe {t}_u_rats_run_seen at {t}_u_warren as sign when not knows(party, {t}_u_rats_source) "A path is worn in the dirt along the back wall of the runs. It goes down through the old brickwork, toward the smell of the drain." teaches {t}_u_rats_source.
   // Heard where it cannot be seen: a company whose light gave out on the long way round through the catacombs had come
   // up into the runs in the dark, killed the rats there, and been led to and fro for where they got in, the path in the
   // dirt unseen (OR-423's seed c3).
-  Observe {t}_u_rats_run_heard at {t}_u_warren as sound when benighted(party) and not knows(party, {t}_u_rats_source) "In the dark you hear the rats scrabble along the back wall of the runs. The sound goes down through the old brickwork, toward the smell of the drain." teaches {t}_u_rats_source.
+  Observe {t}_u_rats_run_heard at {t}_u_warren as sound when benighted(party) and not knows(party, {t}_u_rats_source) "In the dark you hear the rats scrabble along the back wall of the runs. The sound goes down through the brickwork, toward the smell of the drain." teaches {t}_u_rats_source.
   Observe {t}_u_nest_scene at {t}_u_nest as fixture when true "A dry shelf above the drain water, heaped with chewed sacking, straw and grain-husks over bones. The stink is enough to make the eyes run.".
   // Nothing done to the nest from far off: the buck rat is too old for bait, but not for fire.
   Action {t}_u_nest_burned(actor: group, site: place) "Throw an oil firebomb into the nest" {
@@ -459,10 +466,10 @@
   Objective {t}_u_rats_job_aim when {t}_u_given({t}_u_rats_job) and not {t}_u_done({t}_u_rats_job) toward {t}_u_cellar, {t}_u_rats by {t}_u_store "Clear the rats out of {{t}_u_cellar}, under {{t}_u_store} at {town}, and find where they get in.".
   // The cellar's rats dead and how they came up not yet found, the job's second half is still asked: it had dropped
   // out of the aim unsaid, and the cold player was never told where they got in (cold play 5, CL-35).
-  Objective {t}_u_rats_job_way when {t}_u_done({t}_u_rats_job) and not knows(party, {t}_u_rats_source) and not {t}_u_nest_cleared({t}_u_rats_job) and not {t}_u_paid({t}_u_rats_job) toward {t}_u_warren by {t}_u_cellar "The rats in {{t}_u_cellar} are dead. Find where they got in: there will be more where they came from.".
-  Objective {t}_u_rats_job_run when {t}_u_done({t}_u_rats_job) and knows(party, {t}_u_rats_source) and not {t}_u_nest_cleared({t}_u_rats_job) and not {t}_u_paid({t}_u_rats_job) toward {t}_u_nest, {t}_u_buck by {t}_u_warren "Clear the nest down the rats' run from {{t}_u_warren} under {{t}_u_store}. Deal with the old buck rat that keeps it, or they will be back.".
+  Objective {t}_u_rats_job_way when {t}_u_done({t}_u_rats_job) and not {t}_u_paid({t}_u_rats_job) until knows(party, {t}_u_rats_source) or {t}_u_nest_cleared({t}_u_rats_job) toward {t}_u_warren by {t}_u_cellar "The rats in {{t}_u_cellar} are dead. Find where they got in: there will be more where they came from.".
+  Objective {t}_u_rats_job_run when {t}_u_done({t}_u_rats_job) and knows(party, {t}_u_rats_source) and not {t}_u_paid({t}_u_rats_job) until {t}_u_nest_cleared({t}_u_rats_job) toward {t}_u_nest, {t}_u_buck by {t}_u_warren "Clear the nest down the rats' run from {{t}_u_warren} under {{t}_u_store}. Deal with the old buck rat that keeps it, or they will be back.".
   Topic {t}_u_rats_job_paid with {t}_merchant "Tell {{t}_merchant} the rats under the corn-store are dead, nest and all" when {t}_u_done({t}_u_rats_job) and {t}_u_nest_cleared({t}_u_rats_job) and not {t}_u_halved({t}_u_rats_job) and not {t}_u_paid({t}_u_rats_job) once {
-    Says "{{t}_merchant} hears about the nest and the old buck rat, and counts out ten coin, with a lantern and two flasks of oil set on the counter. 'That drain goes under half the town,' says {{t}_merchant}. 'If you're going back down it, go with a light that won't blow out.'".
+    Says "{{t}_merchant} hears about the nest and the old buck rat, and counts out ten coin, with a lantern and two flasks of oil set on the counter. 'That drain goes under half the town,' says {{t}_merchant}. 'If you're going back, go with a light that won't blow out.'".
     On discuss { Increase quantity(actor, gold) by 10. Give lantern to actor. Give 2 lamp_oil to actor. Assert {t}_u_paid({t}_u_rats_job). Retract knows(actor, {t}_u_rats_job). Assert grateful({t}_merchant, actor). Set {t}_u_thanked_at({t}_merchant) to watch(clock). }
   }
   Topic {t}_u_rats_job_rest with {t}_merchant "Tell {{t}_merchant} the rats' nest in the drain is cleared" when {t}_u_done({t}_u_rats_job) and {t}_u_nest_cleared({t}_u_rats_job) and {t}_u_halved({t}_u_rats_job) and not {t}_u_paid({t}_u_rats_job) once {
@@ -476,7 +483,7 @@
   // Owed only to a company that took the job, and "the rest" only once half was paid: one that had killed the rats
   // unasked had been told of the rest of a pay it had never been offered (round 6, I 144, J 38).
   Objective {t}_u_rats_job_owed when {t}_u_given({t}_u_rats_job) and {t}_u_done({t}_u_rats_job) and {t}_u_nest_cleared({t}_u_rats_job) and {t}_u_halved({t}_u_rats_job) and not {t}_u_paid({t}_u_rats_job) toward {t}_merchant "Tell {{t}_merchant} at {{merchantat}} that the rats and their nest are dealt with. The rest of the pay is yours, and a lantern.".
-  Objective {t}_u_rats_job_owed_whole when {t}_u_given({t}_u_rats_job) and {t}_u_done({t}_u_rats_job) and {t}_u_nest_cleared({t}_u_rats_job) and not {t}_u_halved({t}_u_rats_job) and not {t}_u_paid({t}_u_rats_job) toward {t}_merchant "Tell {{t}_merchant} at {{merchantat}} that the rats and their nest are dealt with. Ten coin are yours, and a lantern.".
+  Objective {t}_u_rats_job_owed_whole when {t}_u_given({t}_u_rats_job) and {t}_u_done({t}_u_rats_job) and {t}_u_nest_cleared({t}_u_rats_job) and not {t}_u_halved({t}_u_rats_job) until {t}_u_paid({t}_u_rats_job) toward {t}_merchant "Tell {{t}_merchant} at {{merchantat}} that the rats and their nest are dealt with. Ten coin are yours, and a lantern.".
 >> 'RATS in the old corn-store, a nest of them. Ten coin, and a lantern. Ask {{t}_merchant} at {{merchantat}} for the key.'
   Rule {t}_u_rats_onward when ({t}_u_paid({t}_u_rats_job) or ({t}_u_done({t}_u_rats_job) and not {t}_u_given({t}_u_rats_job))) and not {t}_u_done({t}_u_onward) { Assert {t}_u_done({t}_u_onward). Assert {t}_u_onward_by({t}_u_warren). }
   // By force or by craft, the job is paid, and the merchant remembers which (M21's FF-04). A door torn open is docked
@@ -497,7 +504,7 @@
   // A favour remembered (M21's paragon pin, in FF-06): the rats seen to, the merchant is grateful, and greets the
   // company as a friend; come back a day on, and there is a friend's price on what lights the way down.
   Measure {t}_u_thanked_at(group).
-  Topic {t}_u_favour with {t}_merchant "Ask {{t}_merchant} how the corn-store is keeping" when grateful({t}_merchant, actor) and watch(clock) >= {t}_u_thanked_at({t}_merchant) + 72 once {
+  Topic {t}_u_favour with {t}_merchant {!keeping} when grateful({t}_merchant, actor) and watch(clock) >= {t}_u_thanked_at({t}_merchant) + 72 once {
     Says "'The grain is going out by the cartload,' says {{t}_merchant}. A candle and a flask of oil come across the counter. 'No charge.'".
     On discuss { Give candle to actor. Give lamp_oil to actor. }
   }
@@ -606,7 +613,7 @@
   // The book he leaves on the bones, as each ending says, is there to be taken (M19-143: it was told, and Search found
   // nothing): left when he goes, or dropped when he falls.
   // A book, read: taken, it had had no Read row (cold play 6, CL-56).
-  Kind raiser_book "a book of the dead" is document teaching {t}_u_dead_read worth 6 weighing 1 described "A small fat book in a scraped calf binding, copied out by several hands over a long time. It holds rites for the dead. In the margins, in a newer hand, is how they might be called back up. Someone has drawn the chalk ring on the last page and got it wrong.".
+  Kind raiser_book "a book of the dead" is document teaching {t}_u_dead_read worth 6 weighing 1 described "A small fat book in a scraped calf binding, copied out by several hands over a long time. It holds rites for the dead. In the margins, in a newer hand, is how they might be called back up. The chalk ring on the last page is drawn wrong.".
   Entity {t}_u_book_left: fact "The raiser's book of the dead lies on the bones in the ossuary.".
   Item {t}_u_raiser_book "a book of the dead" is raiser_book at {t}_u_ossuary hidden until {t}_u_book_left.
   Rule {t}_u_book_dropped when ({t}_u_done({t}_u_raiser) or not able({t}_u_raiser)) and at(party, {t}_u_ossuary) and not knows(party, {t}_u_book_left) says "The man with the black candle has left his book on the bones." teaches {t}_u_book_left { }
@@ -765,12 +772,12 @@
 --- pit spiders
   Place {t}_u_brood "the brood-chamber" is room within {t} underground 1 down.
   Observe {t}_u_adit_scene at {t}_u_adit as fixture when true "The old quarry's adit runs straight into the hill, its walls bitten by picks. Grey threads of web cross it at the height of a face.".
-  Observe {t}_u_gallery_scene at {t}_u_gallery as fixture when true "A gallery cut square out of the rock, wider than it is high, where the stone was taken out in blocks. The roof is thick with web, and the web is thick with husks.".
+  Observe {t}_u_gallery_scene at {t}_u_gallery as fixture when true "A gallery wider than it is high, where the stone was taken out in blocks. The roof is thick with web, and the web is thick with husks.".
   Passage {t}_u_brood_way "a crack at the back of the gallery, hung with web" is crawl between {t}_u_gallery and {t}_u_brood taking 2 minutes.
   // The spiders: the quarry's gate is the inn's, given with the job; the Hobb boy who went in after his ferret saw the
   // mother at the back and dropped his father's knife; the spiders dead and their egg-sacs burned, the inn pays in what
   // a company going on needs, and the knife given back is the Hobbs' to repay.
-  Observe {t}_u_pit_scene at {t}_u_pit as fixture when true "A bowl of grey stone cut out of the hill long ago, ivy over its faces. At the bottom a square adit goes back into the rock behind a barred gate. A board on the gate says KEEP OUT in three hands.".
+  Observe {t}_u_pit_scene at {t}_u_pit as fixture when true "A bowl of grey stone cut out of the hill long ago, ivy over its faces. At the bottom an adit goes in behind a barred gate. A board on the gate says KEEP OUT in three hands.".
   // Told at the door (PL-07: two great cave spiders killed a first-level warrior in two fights of three, placements.md):
   // what they leave in the web across the adit, seen by anyone with a light, before the gallery.
   Observe {t}_u_husks at {t}_u_adit when able({t}_u_spiders) "Things hang in the web across the cutting ahead, wrapped grey and sucked dry. A fox, a dog, something the size of a calf. Whatever strung it takes prey that big.".
@@ -835,7 +842,7 @@
     Requires holding(actor, oil_firebomb) and able({t}_u_spiders).
     Time 1 minutes.
     On success { Spend oil_firebomb from actor. Slay {t}_u_spiders. }
-    Result "The flask bursts against the web. The fire runs up it into the dark of the cutting, faster than you would have thought. Something screams in a voice like wet wood in a grate. When it has burned out, nothing moves in there.".
+    Result "The flask bursts against the web, and the fire runs up it into the dark of the cutting. Something screams in a voice like wet wood in a grate. When it has burned out, nothing moves there.".
   }
   Rule {t}_u_spiders_cleared when not able({t}_u_spiders) and not {t}_u_done({t}_u_spiders_job) { Assert {t}_u_done({t}_u_spiders_job). }
   // The town answers it: with the spiders gone the Hobb boy is let out again, and goes back to the quarry with a ferret.
@@ -845,7 +852,7 @@
   // Toward where the spiders are, the gallery past the adit: toward the adit, the gold had led back out of the
   // gallery with the spiders in it, "the way you came" (rounds 10 and 11, R and U).
   Objective {t}_u_spiders_job_aim when {t}_u_given({t}_u_spiders_job) and not {t}_u_done({t}_u_spiders_job) toward {t}_u_gallery by {t}_u_pit "Burn the spiders out of {{t}_u_adit} under {{t}_u_pit} at {town}.".
-  Objective {t}_u_spiders_job_eggs when {t}_u_done({t}_u_spiders_job) and knows(party, {t}_u_spiders_eggs) and state({t}_u_eggs, hanging) and able({t}_u_mother) toward {t}_u_brood "Deal with the spiders' mother in {{t}_u_brood} behind the quarry's gallery, and burn her eggs, or the spiders will come again.".
+  Objective {t}_u_spiders_job_eggs when {t}_u_done({t}_u_spiders_job) and knows(party, {t}_u_spiders_eggs) and able({t}_u_mother) until not state({t}_u_eggs, hanging) toward {t}_u_brood "Deal with the spiders' mother in {{t}_u_brood} behind the quarry's gallery, and burn her eggs, or the spiders will come again.".
   // With her dead, what is left is the eggs: "deal with the spiders' mother" had stood under the fight that killed her
   // (round 10, R 100).
   Objective {t}_u_spiders_job_burn when {t}_u_done({t}_u_spiders_job) and knows(party, {t}_u_spiders_eggs) and not able({t}_u_mother) until not state({t}_u_eggs, hanging) toward {t}_u_brood "Burn the spiders' eggs in {{t}_u_brood} behind the quarry's gallery, or the spiders will come again.".
@@ -872,7 +879,7 @@
   // November: the dungeons "deathly dull"). Nothing feeds at the foot of the web: fewer, stranger things below.
   Thing {t}_u_cutting_roof "the roof of the old cutting" on {t}_u_gallery_way {
     State loose dangerous "Stones have come down from the roof of the cutting, and more hang cracked above it.".
-    State shored "A prop of old timber holds up the cracked roof of the cutting.".
+    State shored "A timber prop holds up the cracked roof of the cutting.".
     Hurts with {t}_u_cutting_fall when loose then loose.
     Change shore "Shore up the cracked roof with the quarrymen's old timbers" from loose to shored needing brawn.
   }
@@ -883,8 +890,8 @@
   // The pit's second cause: a she-bear has denned for the winter in the back of the old workings with her cub, and
   // the wolves that follow her for her leavings hold the gallery. She can be fought; smoked out with oil and wet
   // bracken at the crack; or, by one who knows wild things, talked past, and left to take her cub over the hill.
-  Observe {t}_u_pit_scene at {t}_u_pit as fixture when true "A bowl of grey stone cut out of the hill long ago, ivy over its faces. At the bottom a square adit goes back into the rock behind a barred gate. Claw-marks score the gate's bars at the height of a man's chest.".
-  Observe {t}_u_gallery_scene at {t}_u_gallery as fixture when true "A gallery cut square out of the rock, wider than it is high, where the stone was taken out in blocks. The floor is trodden to dust, and there are bones in the corners.".
+  Observe {t}_u_pit_scene at {t}_u_pit as fixture when true "A bowl of grey stone cut out of the hill long ago, ivy over its faces. At the bottom an adit goes in behind a barred gate. Claw-marks score the gate's bars at the height of a man's chest.".
+  Observe {t}_u_gallery_scene at {t}_u_gallery as fixture when true "A gallery wider than it is high, where the stone was taken out in blocks. The floor is trodden to dust, and there are bones in the corners.".
   Passage {t}_u_brood_way "a crack at the back of the gallery, smelling of animal" is crawl between {t}_u_gallery and {t}_u_brood taking 2 minutes.
   Observe {t}_u_den_scene at {t}_u_brood as fixture when true "A low cave at the back of the workings, bedded deep with bracken dragged in from the hill. It is warm, and it stinks.".
   Person {t}_u_dogs "{wolves} in the old workings" at {t}_u_gallery {
@@ -911,7 +918,7 @@
     Requires holding(actor, lamp_oil) and able({t}_u_bear) and not {t}_u_bear_gone().
     Time 1.
     On success { Spend lamp_oil from actor. Assert {t}_u_bear_gone(). Retract at({t}_u_bear, {t}_u_brood). }
-    Result "The bracken catches and smokes thick and yellow. The draught takes the smoke in through the crack. Then there is a cough like a man's. She comes out past you at a run with the cub at her heels, away up the adit into the light.".
+    Result "The bracken smokes thick and yellow, and the draught takes it in through the crack. There is a cough like a man's. She comes out past you at a run with the cub at her heels, away up the adit into the light.".
   }
   Action {t}_u_bear_let_by "Stand aside from the crack, slowly, and let the she-bear take her cub out" at {t}_u_brood {
     Requires able({t}_u_bear) and not {t}_u_bear_gone() and knows(actor, {t}_u_bear_cub) and capable(actor, woodcraft).
@@ -919,7 +926,7 @@
     Resolve check(actor, woodcraft, dc_fair).
     On success { Assert {t}_u_bear_gone(). Retract at({t}_u_bear, {t}_u_brood). }
     On failure { Assert assails({t}_u_bear, actor). }
-    Result "You go back against the wall, eyes down, and leave the way to the crack clear. She watches you a long time. Then she drops to all fours. She goes past close enough to touch, the cub pressed to her flank, and out.".
+    Result "You go back against the wall, eyes down, and leave the way to the crack clear. She watches you a long time. Then she goes past on all fours, close enough to touch, the cub pressed to her flank, and out.".
     Otherwise "You move too quickly. She comes down off her hind legs at you.".
   }
   Rule {t}_u_bear_done when (not able({t}_u_bear) or {t}_u_bear_gone()) and not {t}_u_done({t}_u_bear_job) { Assert {t}_u_done({t}_u_bear_job). }
@@ -953,9 +960,9 @@
   // down are then the aim's (AimRoute.onward): toward a place never seen, nothing in the town had been gold.
   // Said of the one way the company has seen, and what to do: three rooms it had not been to and a fourth below them had
   // been named to it, and nothing said to go down (OR-12913).
-  Objective {t}_u_onward_sought when {t}_u_done({t}_u_onward) and not been(party, {t}_u_undercroft) and not {t}_u_restock_held() and {t}_u_onward_by({t}_u_warren) toward {t}_u_undercroft by {t}_u_warren "Find where the old ways under {town} lead, down below {{t}_u_warren}.".
-  Objective {t}_u_onward_sought_yard when {t}_u_done({t}_u_onward) and not been(party, {t}_u_undercroft) and not {t}_u_restock_held() and {t}_u_onward_by({t}_u_ossuary) toward {t}_u_undercroft by {t}_u_ossuary "Find where the old ways under {town} lead, down behind {{t}_u_ossuary}.".
-  Objective {t}_u_onward_sought_pit when {t}_u_done({t}_u_onward) and not been(party, {t}_u_undercroft) and not {t}_u_restock_held() and {t}_u_onward_by({t}_u_gallery) toward {t}_u_undercroft by {t}_u_gallery "Find where the old ways under {town} lead, down below {{t}_u_gallery}.".
+  Objective {t}_u_onward_sought when {t}_u_done({t}_u_onward) and not {t}_u_restock_held() and {t}_u_onward_by({t}_u_warren) until been(party, {t}_u_undercroft) toward {t}_u_undercroft by {t}_u_warren "Find where the old ways under {town} lead, down below {{t}_u_warren}.".
+  Objective {t}_u_onward_sought_yard when {t}_u_done({t}_u_onward) and not {t}_u_restock_held() and {t}_u_onward_by({t}_u_ossuary) until been(party, {t}_u_undercroft) toward {t}_u_undercroft by {t}_u_ossuary "Find where the old ways under {town} lead, down behind {{t}_u_ossuary}.".
+  Objective {t}_u_onward_sought_pit when {t}_u_done({t}_u_onward) and not {t}_u_restock_held() and {t}_u_onward_by({t}_u_gallery) until been(party, {t}_u_undercroft) toward {t}_u_undercroft by {t}_u_gallery "Find where the old ways under {town} lead, down below {{t}_u_gallery}.".
   Objective {t}_u_floor_sought when knows(party, {t}_u_flag_seen) and not knows(party, {t}_u_vault_found) toward {t}_u_undercroft "Something is under the floor of {{t}_u_undercroft}: one flag cut with letters does not sit level. The same ring may be cut somewhere in the ways down to it.".
   Place {t}_u_undercroft "the undercroft" is room within {t} underground 2 down.
   Passage {t}_u_drain_mouth "the mouth of the drain" is passage between {t}_u_drain and {t}_u_undercroft taking 2 minutes.
@@ -1041,22 +1048,22 @@
   Rule {t}_u_restock_charnel_in when {t}_u_restocked() and {t}_u_onward_by({t}_u_ossuary) and not {t}_u_came({t}_u_charnel_rats) { Assert {t}_u_came({t}_u_charnel_rats). Assert at({t}_u_charnel_rats, {t}_u_charnel). Assert at({t}_u_charnel_lead, {t}_u_charnel). }
   Rule {t}_u_restock_face_in when {t}_u_restocked() and {t}_u_onward_by({t}_u_gallery) and not {t}_u_came({t}_u_face_rats) { Assert {t}_u_came({t}_u_face_rats). Assert at({t}_u_face_rats, {t}_u_face). Assert at({t}_u_face_lead, {t}_u_face). }
   Person {t}_u_drain_rats "{rats} in the drain" nowhere {
-    Role "{ratsrole} come up out of the deep work, lean and bold". Species rat.{runts} Numbers {brood}. Level 1. Temperament territorial. Lair {t}_u_drain.
+    Role {!lean}. Species rat.{runts} Numbers {brood}. Level 1. Temperament territorial. Lair {t}_u_drain.
   }
-  Person {t}_u_drain_lead "the old rat that leads them" nowhere {
-    Role "a scarred rat, grey to the tail". Species rat. Numbers 1. Level 1. Temperament territorial. Lair {t}_u_drain.
+  Person {t}_u_drain_lead {!oldrat} nowhere {
+    Role {!scarred}. Species rat. Numbers 1. Level 1. Temperament territorial. Lair {t}_u_drain.
   }
   Person {t}_u_charnel_rats "{rats} in the charnel passage" nowhere {
-    Role "{ratsrole} come up out of the deep work, lean and bold". Species rat.{runts} Numbers {brood}. Level 1. Temperament territorial. Lair {t}_u_charnel.
+    Role {!lean}. Species rat.{runts} Numbers {brood}. Level 1. Temperament territorial. Lair {t}_u_charnel.
   }
-  Person {t}_u_charnel_lead "the old rat that leads them" nowhere {
-    Role "a scarred rat, grey to the tail". Species rat. Numbers 1. Level 1. Temperament territorial. Lair {t}_u_charnel.
+  Person {t}_u_charnel_lead {!oldrat} nowhere {
+    Role {!scarred}. Species rat. Numbers 1. Level 1. Temperament territorial. Lair {t}_u_charnel.
   }
   Person {t}_u_face_rats "{rats} at the working face" nowhere {
-    Role "{ratsrole} come up out of the deep work, lean and bold". Species rat.{runts} Numbers {brood}. Level 1. Temperament territorial. Lair {t}_u_face.
+    Role {!lean}. Species rat.{runts} Numbers {brood}. Level 1. Temperament territorial. Lair {t}_u_face.
   }
-  Person {t}_u_face_lead "the old rat that leads them" nowhere {
-    Role "a scarred rat, grey to the tail". Species rat. Numbers 1. Level 1. Temperament territorial. Lair {t}_u_face.
+  Person {t}_u_face_lead {!oldrat} nowhere {
+    Role {!scarred}. Species rat. Numbers 1. Level 1. Temperament territorial. Lair {t}_u_face.
   }
   // Come on them, they are the next thing to do down here: an aim of what is seen, not of what anyone says.
   Relation {t}_u_restock_seen().
@@ -1069,9 +1076,9 @@
   // While they are there, met, the old ways' way on waits on them: they stand in it.
   Query {t}_u_restock_held() means {t}_u_restock_seen() and (({t}_u_onward_by({t}_u_warren) and ((able({t}_u_drain_rats) and at({t}_u_drain_rats, {t}_u_drain)) or (able({t}_u_drain_lead) and at({t}_u_drain_lead, {t}_u_drain)) or not knows(party, {t}_u_drain_cache_found))) or ({t}_u_onward_by({t}_u_ossuary) and ((able({t}_u_charnel_rats) and at({t}_u_charnel_rats, {t}_u_charnel)) or (able({t}_u_charnel_lead) and at({t}_u_charnel_lead, {t}_u_charnel)) or not knows(party, {t}_u_charnel_goods))) or ({t}_u_onward_by({t}_u_gallery) and ((able({t}_u_face_rats) and at({t}_u_face_rats, {t}_u_face)) or (able({t}_u_face_lead) and at({t}_u_face_lead, {t}_u_face)) or not knows(party, {t}_u_face_tools)))).
   Rule {t}_u_restock_met when {t}_u_restocked() and not {t}_u_restock_seen() and ((at(party, {t}_u_drain) and {t}_u_onward_by({t}_u_warren)) or (at(party, {t}_u_charnel) and {t}_u_onward_by({t}_u_ossuary)) or (at(party, {t}_u_face) and {t}_u_onward_by({t}_u_gallery))) { Assert {t}_u_restock_seen(). }
-  Objective {t}_u_restock_drain when {t}_u_restock_seen() and {t}_u_onward_by({t}_u_warren) and ((able({t}_u_drain_rats) and at({t}_u_drain_rats, {t}_u_drain)) or (able({t}_u_drain_lead) and at({t}_u_drain_lead, {t}_u_drain)) or not knows(party, {t}_u_drain_cache_found)) toward {t}_u_drain "Rats have come up into {{t}_u_drain} after what the first trouble left, and have been turning over what lay hidden there. Clear them out, and see what they have turned up.".
-  Objective {t}_u_restock_charnel when {t}_u_restock_seen() and {t}_u_onward_by({t}_u_ossuary) and ((able({t}_u_charnel_rats) and at({t}_u_charnel_rats, {t}_u_charnel)) or (able({t}_u_charnel_lead) and at({t}_u_charnel_lead, {t}_u_charnel)) or not knows(party, {t}_u_charnel_goods)) toward {t}_u_charnel "Rats have come up into {{t}_u_charnel} after what the first trouble left, and have been turning over what lay hidden there. Clear them out, and see what they have turned up.".
-  Objective {t}_u_restock_face when {t}_u_restock_seen() and {t}_u_onward_by({t}_u_gallery) and ((able({t}_u_face_rats) and at({t}_u_face_rats, {t}_u_face)) or (able({t}_u_face_lead) and at({t}_u_face_lead, {t}_u_face)) or not knows(party, {t}_u_face_tools)) toward {t}_u_face "Rats have come up into {{t}_u_face} after what the first trouble left, and have been turning over what lay hidden there. Clear them out, and see what they have turned up.".
+  Objective {t}_u_restock_drain when {t}_u_restock_seen() and {t}_u_onward_by({t}_u_warren) until knows(party, {t}_u_drain_cache_found) and not (able({t}_u_drain_rats) and at({t}_u_drain_rats, {t}_u_drain)) and not (able({t}_u_drain_lead) and at({t}_u_drain_lead, {t}_u_drain)) toward {t}_u_drain "A new pack has come up into {{t}_u_drain} for what the first trouble left: rats, turning over what lay hidden there. Clear them out, and see what they have turned up.".
+  Objective {t}_u_restock_charnel when {t}_u_restock_seen() and {t}_u_onward_by({t}_u_ossuary) until knows(party, {t}_u_charnel_goods) and not (able({t}_u_charnel_rats) and at({t}_u_charnel_rats, {t}_u_charnel)) and not (able({t}_u_charnel_lead) and at({t}_u_charnel_lead, {t}_u_charnel)) toward {t}_u_charnel "A new pack has come up into {{t}_u_charnel} for what the first trouble left: rats, turning over what lay hidden there. Clear them out, and see what they have turned up.".
+  Objective {t}_u_restock_face when {t}_u_restock_seen() and {t}_u_onward_by({t}_u_gallery) until knows(party, {t}_u_face_tools) and not (able({t}_u_face_rats) and at({t}_u_face_rats, {t}_u_face)) and not (able({t}_u_face_lead) and at({t}_u_face_lead, {t}_u_face)) toward {t}_u_face "A new pack has come up into {{t}_u_face} for what the first trouble left: rats, turning over what lay hidden there. Clear them out, and see what they have turned up.".
   Observe {t}_u_drain_turned at {t}_u_drain as sign when {t}_u_restocked() and {t}_u_onward_by({t}_u_warren) and not knows(party, {t}_u_drain_cache_found) "The rats have been at the silt where the water slows. Something in it catches the light.".
   Observe {t}_u_charnel_turned at {t}_u_charnel as sign when {t}_u_restocked() and {t}_u_onward_by({t}_u_ossuary) and not knows(party, {t}_u_charnel_goods) "The rats have pulled the cloth half off the last shelf. Under it something hard and cold shows.".
   Observe {t}_u_face_turned at {t}_u_face as sign when {t}_u_restocked() and {t}_u_onward_by({t}_u_gallery) and not knows(party, {t}_u_face_tools) "The rats have dragged a leather bag half out from under the rotten ladder.".
@@ -1234,7 +1241,7 @@
 
 --- glass
   Discovery {t}_u_glass_spares "The glass keeps the wounds its doubles give.".
-  Discovery {t}_u_glass_lesson "The company beat its doubles in the standing glass.".
+  Discovery {t}_u_glass_lesson "The company beat its doubles in the standing glass, and can rehearse against them.".
   Thing {t}_u_company_glass "the standing glass" at {glassat} is scenery {
     Wonder magical rare for spiritual "In the standing glass your hand rises before you lift it.".
     Tries looking.

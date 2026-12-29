@@ -7,7 +7,11 @@ import { Creation } from '../../web/engine/creation';
 import { EngineAhead } from '../../web/engine/engine-ahead';
 import { Runner } from '../../src/cli/runner';
 import { Journey } from '../../src/session/journey';
-import { PlaySession } from '../../src/session/play-session';
+import { PlaySession, type SessionCheckpoint } from '../../src/session/play-session';
+import type { WrittenFacts } from '../../src/campaign/kept-facts';
+import { FallAwaited } from '../../src/campaign/fall-awaited';
+import { SharedStrings } from '../../src/campaign/shared-strings';
+import { EngineTakeUp } from '../../web/engine/engine-take-up';
 import { Digest } from '../../src/session/digest';
 import { PresentationResources } from '../../src/ports/presentation-resources';
 import { DangerSense } from '../../src/presentation/danger-sense';
@@ -30,11 +34,14 @@ const party = [{ name: 'Wenna', raceId: 'human', classId: 'warrior' },
 const begun = () => PlaySession.start('test/fixtures/ford-road/campaign.json', 'snapshot', NodeBundleSource.shared,
   party);
 const ask = ['ford-road', party];
-// The first screen, and how a fight with each of the world's others would go.
+// The first screen, and how a fight with each of the world's others would go: told whole, and each question of it that
+// a page asks alone, by as few of its fights as settle that (OR-13480).
+const verdicts = ['asks', 'coming', 'fells', 'beyond', 'doubted', 'outclassed'] as const;
 const warned = ({ campaign }: PlaySession) => {
   const { inhabitants, partyIds } = campaign.readout;
   const others = Object.entries(inhabitants).filter(([, who]) => !partyIds.some(id => who.includes(id)));
-  return [ScreenModel.build(campaign).prose, others.map(([band]) => DangerSense.reckon(campaign, band)?.text)];
+  return [ScreenModel.build(campaign).prose, others.map(([band]) => [...verdicts.map(of =>
+    DangerSense.open(campaign, of, band).answer()), DangerSense.reckon(campaign, band)?.text])];
 };
 // A few turns played by what each offers first (its first choice not a way out), each turn's page and digest.
 async function played(session: PlaySession): Promise<string[]> {
@@ -123,6 +130,52 @@ describe('a start made ahead', () => {
     const kept = JSON.parse(store.kept.get(key)!) as object, someone = made.campaign.module.entities[0]!.id;
     store.kept.set(key, JSON.stringify({ ...kept, paintings: [[someone, 'as-kept']] }));
     expect(sittings.of((await StartSnapshots.take(ask, store))!.campaign, someone)).toBe('as-kept');
+  }, 30000);
+  // OR-13225: the world's facts and its module's first ones, nearly all the same, were each written whole and read
+  // back, every name of each looked up to be held once, and then each fact.
+  it('holds each of its facts written once, and read back once, the game kept to the byte', async () => {
+    const store = new Memory(), made = await begun(), { save } = made.checkpoint();
+    const text = store.kept.get((await StartSnapshots.keep(ask, made, store))!)!;
+    const { checkpoint, facts } = JSON.parse(text) as
+      { checkpoint: SessionCheckpoint; facts: WrittenFacts };
+    expect([checkpoint.save.state.world.relations.length, facts.held]).toEqual([0, save.state.world.relations.length]);
+    const first = save.module.initial.filter(c => c.kind === 'assert').length;
+    expect(first).toBeGreaterThan(0);
+    expect((checkpoint.save.module.initial as unknown[]).filter(c => typeof c === 'number')).toHaveLength(first);
+    expect(new Set(facts.words).size).toBe(facts.words.length);
+    const taken = (await StartSnapshots.take(ask, store))!, { world, module } = taken.campaign;
+    const held = new Set(world.view.relations);
+    const still = module.initial.filter(c => c.kind === 'assert' && world.test(c.call));
+    expect(still.length).toBeGreaterThan(0);
+    expect(still.filter(c => !held.has(c.call))).toEqual([]);
+    expect(JSON.stringify(taken.checkpoint())).toBe(JSON.stringify(made.checkpoint()));
+    // The live game it was kept from is not changed by its being written.
+    expect(JSON.stringify(made.checkpoint().save)).toBe(JSON.stringify(save));
+  }, 30000);
+  it('reads nothing of its module whole before its first press, and that while the player reads', async () => {
+    const previous = EngineAhead.store, store = new Memory(), whole = spyOn(FallAwaited, 'whole');
+    const strings = spyOn(SharedStrings, 'of');
+    const request = { campaign: Creation.generated, seed: 'ford', party };
+    const key = (await StartSnapshots.keep(EngineAhead.ask(EngineStarts.key(request)), await begun(), store))!;
+    await store.write('index', JSON.stringify({ content: store.content, seeds: { ford: { starts: [key] } } }));
+    EngineAhead.store = store;
+    try {
+      const session = await new EngineStarts(new Creation(), () => undefined).take(request);
+      expect(whole).not.toHaveBeenCalled();
+      // Nor gone through for the names it holds twice, which its facts, written apart, hold once (OR-13480).
+      expect(strings).not.toHaveBeenCalled();
+      Array.from(EngineTakeUp.reading(session));
+      expect(whole).toHaveBeenCalledTimes(1);
+    } finally { EngineAhead.store = previous; whole.mockRestore(); strings.mockRestore(); }
+  }, 30000);
+  // OR-13480: a page holds a text with one letter past ASCII in it at two bytes a letter, and is as long again in
+  // reading it.
+  it('is written in ASCII alone, and read back with every letter it had', async () => {
+    const store = new Memory(), made = await begun(), named = ['ford-road', 'Mìrlan’s “ford”'];
+    const text = store.kept.get((await StartSnapshots.keep(named, made, store))!)!;
+    expect(/^[\x20-\x7e]+$/.test(text)).toBe(true);
+    expect((JSON.parse(text) as { ask: string }).ask).toBe(JSON.stringify(named));
+    expect(await StartSnapshots.take(named, store)).toBeDefined();
   }, 30000);
   it('is no start for other content, another ask, or a snapshot that will not read', async () => {
     const store = new Memory(), made = await begun();

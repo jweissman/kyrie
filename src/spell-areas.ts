@@ -10,7 +10,7 @@ import { SpellTargets } from './rules/spell-targets';
 import { Targeting } from './rules/targeting';
 import type { AbilityUse } from './ability-use';
 
-interface Trigger extends Pick<EffectContext, 'resisting' | 'spellCastId'> {
+interface Trigger extends Pick<EffectContext, 'resisting' | 'spellCastId' | 'storedSpell'> {
   origin: Fighter; inside: Set<string>; left: number;
 }
 interface ActiveArea {
@@ -71,7 +71,7 @@ export class SpellAreas {
     const e = a.effects[0]!, group = e.group;
     const left = group && 'hitPoints' in group ? group.hitPoints - SpellTargets.pick(e, caster, context.aim!.at,
       { fighters: context.fighters, area: a.area }).reduce((sum, f) => sum + f.hp, 0) : Infinity;
-    return { left, resisting: context.resisting, spellCastId: context.spellCastId,
+    return { left, storedSpell: context.storedSpell, resisting: context.resisting, spellCastId: context.spellCastId,
       inside: new Set(caught.filter(f => Targeting.reaches(caster, f)).map(f => f.id)),
       origin: { ...caster, statuses: [...caster.statuses] } };
   }
@@ -111,7 +111,7 @@ export class SpellAreas {
       const present = this.occupants(zone, caster, context.fighters, ethereal);
       const occupants = entry ? this.arrivals(entry, present, ability.effects[0]!) : present;
       const tick = { ...context, spell: true, spellProfile: ability.spell, values, castingLevel: values.castingLevel!,
-        ...entry && { actor: entry.origin, hooking: true,
+        ...entry && { actor: entry.origin, hooking: true, storedSpell: entry.storedSpell,
           resisting: entry.resisting, spellCastId: entry.spellCastId },
         source: { id: ability.id, kind: 'ability' as const } };
       for (const f of occupants) {

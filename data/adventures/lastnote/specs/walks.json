@@ -1,0 +1,68 @@
+{
+  "arrive": [
+    "To the green"
+  ],
+  "osmund": [
+    "Into the Dipper",
+    "Ask Osmund about her dog",
+    "Ask Osmund about the ribbons",
+    "Ask Osmund where he was",
+    "Ask Osmund to teach you the Out",
+    "Out to the green"
+  ],
+  "tamsen": [
+    "Into the Ellerby cottage",
+    "To the Ellerby kitchen",
+    "Ask Tamsen about her grandmother",
+    "Ask Tamsen about the letter",
+    "Tell Tamsen that Fettle",
+    "To the Ellerby yard",
+    "^(Out to|To) the green"
+  ],
+  "humming": [
+    "=day 1 21:20",
+    "Wait a while",
+    "Into the Ellerby cottage",
+    "Tell Tamsen that you heard"
+  ],
+  "tamsenComes": [
+    "Ask Tamsen to come up",
+    "^(Out to|To) the green",
+    "To the Whistling Stone",
+    "Listen at it"
+  ],
+  "tamsenWhistles": [
+    "Wait a while",
+    "Whistle the Out and the Lift"
+  ],
+  "youWhistle": [
+    "Ask Tamsen if you might borrow",
+    "^(Out to|To) the green",
+    "To the Whistling Stone",
+    "Listen at it",
+    "Whistle all of Maud"
+  ],
+  "evidence": [
+    "?To the Whistling Stone",
+    "To the foot of Slipe Scar",
+    "To the crack on Slipe Scar",
+    "To the foot of Slipe Scar",
+    "To the Whistling Stone",
+    "To the green"
+  ],
+  "vouch": [
+    "?^(Out to|To) the green",
+    "Into the Dipper",
+    "Tell Osmund what you found",
+    "^(Out to|To) the green",
+    "To the Long Allotment",
+    "Tell the Reeve that Osmund",
+    "^(Out to|To) the green"
+  ],
+  "toStone": [
+    "To the Whistling Stone"
+  ],
+  "waitEnd": [
+    "=day 3 16:30"
+  ]
+}

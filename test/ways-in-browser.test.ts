@@ -12,6 +12,7 @@ import type { Page } from 'playwright-core';
 import { SiteBuild } from '../src/cli/site-build';
 import { MonoBrowser } from './support/mono-browser';
 import { Rail } from './support/rail';
+import { SetOut } from './support/set-out';
 
 // The title's menu is its ways in alone (OR-4850): Options and the encyclopedia are its rail's marks, apart from it.
 const apart: string[] = [];
@@ -29,7 +30,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the ways in, and back to the title 
         const base = page.url().split('?')[0]!;
         await page.goto(`${base}?world=a1&origin=lost&render=painted`);
         await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
-        await page.click('[data-action="start"]');
+        await SetOut.now(page);
         await page.waitForSelector('[data-mode="explore"]', { timeout: 60000 });
         await driver.settle();
         await page.waitForTimeout(3000);

@@ -113,8 +113,8 @@ export interface Promoted {
   // Within an opener, the act each of its aspects is for, best first (see Promotion.inside): the page draws each where
   // the player finds it, the topic that teaches in blue, the asking to come along in rose.
   // borne: an act that bears what the opener is drawn as, and nothing it is led for (Promotion.inside).
-  // weighs: as weighs, below, of the act within.
-  inside?: { command: string; aspects: Aspect[]; whys?: Why[]; borne?: true; weighs?: true }[];
+  // weighs: as weighs, below, of the act within. marks: its own, where the opener does nothing of itself.
+  inside?: { command: string; aspects: Aspect[]; whys?: Why[]; borne?: true; weighs?: true; marks?: Mark[] }[];
   label: string;
   why: Why; facets: Facet[]; tier: Tier;
   // Drawn for an aim held and not followed (why held): which aim, by id (see Undertakings.heldFor).
@@ -128,6 +128,8 @@ export interface Promoted {
   to?: string;
   // What need of the company's a way or a talk is led for, said in its label (DailyNeeds).
   want?: Want;
+  // A way out of here said by what the aim bids that it takes up as it is gone by (HeldWay).
+  takes?: true;
   // Every reason it is worth doing, best first (why among them): what each aspect stands on (see Grounds).
   whys?: Why[];
   // The one led act that is the followed aim's known next step, where one is known (see Promotion.continued): the
@@ -143,6 +145,8 @@ export interface Promoted {
   afar?: true;
   // What the reason is, in words beside it: "your brother", "your aim", "the way you came", how a fight would go.
   note?: string;
+  // That its note says which aim taking this one up puts off (HeldActs.puttingOff), which every client draws beside it.
+  off?: true;
   // That its note says only that it is the aim's ("your aim", "toward your aim"): said only on the one that carries the
   // aim on, where the way is shown (Promotion.aimWords; AR-05: the page had matched the note's words).
   aimSaid?: true;
@@ -153,7 +157,9 @@ export interface Promoted {
 // each lens is read off the same glance, from the same candidates the resting scene's four come from.
 export type Lens = 'things' | 'people' | 'places' | 'time';
 // One act in a lens's rest: what the page draws it as and does it by, and why it is not now (disabled).
-export interface LensAct { choice: string; label: string; command?: string; subject?: string; disabled?: string }
+// takes, note: a way that takes an aim up as it is gone by (HeldWay), and the way itself, said beside the aim's words.
+export interface LensAct { choice: string; label: string; command?: string; subject?: string; disabled?: string;
+  takes?: boolean; note?: string }
 // A lens's promoted acts (at most four, ranked as the resting scene's are; gold only on the glance's own next step) and
 // the rest of its acts, in the scene's order.
 // leaves: of each opener among them (a talk, a look, with no command of its own), the acts within it.
@@ -171,7 +177,9 @@ export interface Lensed { promoted: Promoted[]; rest: LensAct[]; leaves?: Record
 // secured: a way out that sets out from a place below the company made sure, by rooms it has been in (Descents.up):
 // the climb back earned by what was done on the way in (OR-1862).
 export interface Route { to: string; name: string; ways: string[]; minutes: number; command?: string; barred?: string;
-  secured?: true }
+  secured?: true;
+  // The row that goes by it, where it is no way out of doors (the way home, from the country about the town).
+  said?: string }
 // Inside an enclosed place, the way out, the next known place worth going, and whether nothing known is left inside.
 export interface Compass { out?: Route; next?: Route; exhausted: boolean }
 // What a likeness here is to the company (see Likenesses): its aspects, or the undertaking alone where it is the
@@ -203,6 +211,8 @@ export interface Glance {
   back?: string;
   // In a site, or at its door, each open way on not yet taken (exit ids: LeadsOn.onward, OR-10864).
   onward?: string[];
+  // The acts here that go on with one the company has begun (Acts.begun, OR-13284), by their commands.
+  begun?: string[];
   // Places left twice having done nothing there, with nothing new since (see CompanyRecall.idle): a way to one has
   // nothing new to give for now, and is drawn dim, though it can be taken (and is lit again when anything changes).
   idle?: string[];
@@ -255,6 +265,9 @@ export interface Glance {
   // (the runtime's records, Recourses, OR-8751): what the gold, the need, what stands beside the aim and the reasons
   // above are each made from, given as they are to every client.
   recourses?: readonly Recourse[];
+  // Why the company should turn back, whose hurt it is, as the page says it, and the row that is next for it (Outing,
+  // OR-13282): one record, as recourses are.
+  turn?: Turn;
   // How the scene's rail of lenses is drawn at rest (OR-1084, the owner, 26 November: "fade the lenses rail in the
   // resting scene, or at least let it be folded into a single icon"): folded to one emblem, the diamond, always
   // there (OR-1880), which unfolds to the lenses had when the engine says so or when taken up, by a pointer or the
@@ -320,5 +333,7 @@ export interface Conflict { duty: Duty; choice: string; label: string; held: { c
 // Why one row of the scene is led or not (see FourWhys): its duty, its best reason, in words, the led rows above it.
 export interface RowWhy { choice: string; label: string; led: boolean; duty: Duty; why?: Why; said: string;
   over?: string[] }
-// recourses: what stands in the way of the aim, which rows are led to get past (Glance.recourses).
-export interface FourWhy { rows: RowWhy[]; conflict?: Conflict[]; recourses?: readonly Recourse[] }
+// recourses: what stands in the way of the aim, which rows are led to get past (Glance.recourses); turn: Glance.turn.
+export interface FourWhy { rows: RowWhy[]; conflict?: Conflict[]; recourses?: readonly Recourse[]; turn?: Turn }
+// Why the company should turn back: whose hurt it is, or that it can carry no more; and the row's choice, if any.
+export interface Turn { why: 'hurt' | 'full'; who?: string; said: string; choice?: string }

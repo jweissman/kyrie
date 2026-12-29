@@ -1,3 +1,5 @@
+import { Services } from '../record';
+import { RegionIds } from '../region-ids';
 import type { Choice } from './choice-list';
 
 // What is said in a conversation, as attention holds it (the owner, 5 November: an innkeeper had stood with
@@ -7,13 +9,12 @@ import type { Choice } from './choice-list';
 // ordered it); the rest a touch away, not yet asked before those that have been; and what is had of them for coin or
 // work (a bed, care, a song for supper, a lesson, a sale) set apart for trading, not among what is said.
 export class TalkFocus {
+  // The rows of a talk's page, the answers they wait for counted among them (doc/design/menu-items.md, rule 2).
+  static readonly rows = 4;
   static readonly most = 3;
   static readonly flat = 3;
   // The kinds of act had of someone for coin or work (Choice.does, never the command's words).
-  static readonly services = new Set(['take_lodging', 'take_lodging_guest', 'take_lodging_on_word',
-    'take_lodging_owed', 'settle_bed', 'take_healing', 'work_keep', 'sing_supper', 'sell', 'sell_valuable', 'sell_ware', 'buy_goods', 'haggle', 'haggle_wares', 'train_member', 'learn_skill', 'learn_spell', 'learn_reward',
-    // What a role lets the company do for a keeper, and a keeper for the company (roles.kyr).
-    'play_to_room', 'work_trade', 'take_put_by', 'have_hurts_seen', 'ask_worth', 'learn_from']);
+  static readonly services = Services.names;
   // A bed had of someone, of the kinds above (Choice.does).
   static readonly lodging: ReadonlySet<string> = new Set(['take_lodging', 'take_lodging_guest',
     'take_lodging_on_word', 'take_lodging_owed']);
@@ -32,18 +33,60 @@ export class TalkFocus {
   // own acts), and a topic is not displaced by it (the owner's forty-step play, 17 November: "Ask them to stay here"
   // had taken a conversation's second place).
   static readonly orders = new Set(['hold_here']);
+  // A word by the way (bonds.kyr's words that warm: DR-522), by what it is (Choice.does). One is heard in a day, so
+  // one stands in a talk at most: the likeliest to land (Choice.looks). It never takes the place of a thing to ask,
+  // never makes a page fold, and lengthens a fold only where it is likely.
+  static readonly asides = Services.asides;
+  private static readonly lands = ['sure', 'likely', 'an even chance', 'unlikely', 'beyond you'];
+  static aside(this: void, c: Choice | 'trade'): boolean { return c !== 'trade' && TalkFocus.asides.has(c.does ?? ''); }
+  static favoured(this: void, c: Choice | 'trade'): boolean {
+    return c !== 'trade' && TalkFocus.aside(c) && (c.looks === 'sure' || c.looks === 'likely');
+  }
+  // What the company has to say or do of its own (Services.own), and a word by the way: after all there is to ask, and
+  // under one row of a talk that has no room for them (TalkPages.folded, OR-13406).
+  static own(this: void, c: Choice | 'trade'): c is Choice {
+    return c !== 'trade' && (TalkFocus.aside(c) || Services.own.has(RegionIds.bare(c.does ?? '')));
+  }
+  private static landing(c: Choice): number { return TalkFocus.lands.indexOf(c.looks ?? 'beyond you'); }
+  private static byTheWay(fresh: Choice[]): { favoured: Choice[]; rest: Choice[] } {
+    const words = fresh.filter(TalkFocus.aside).sort((a, b) => TalkFocus.landing(a) - TalkFocus.landing(b));
+    return { favoured: words.filter(TalkFocus.favoured), rest: words.filter(c => !TalkFocus.favoured(c)) };
+  }
+  // A talk's rows in their order, with the one word that stands, if any (room: the rows beside the leave). While
+  // there is something to ask, a likely word takes a row left free, or goes within a fold already there; an unlikely
+  // one waits. With everything asked it goes with the things asked again, a page past the leave. With nothing ever to
+  // ask (a deed done, a counter) it stands on the page. After a wagoner was helped, the leave alone had grown a
+  // second page for three words, and a boy's talk of two pages was four (the photographs of 28 December).
+  static unforced(order: (Choice | 'trade')[], room: number, asked: readonly string[]): (Choice | 'trade')[] {
+    const words = order.filter((c): c is Choice => TalkFocus.aside(c));
+    const one = [...words].sort((a, b) => TalkFocus.landing(a) - TalkFocus.landing(b))[0];
+    if (!one) { return order; }
+    const plain = order.filter(c => !TalkFocus.aside(c)), free = room - plain.length;
+    const said = plain.filter((c): c is Choice => c !== 'trade');
+    const done = said.length > 0 && said.every(c => asked.includes(c.id) || !!c.again);
+    const stands = done || (TalkFocus.favoured(one) ? free !== 0 : free > 0 && !said.length);
+    return order.filter(c => !TalkFocus.aside(c) || (stands && c === one));
+  }
   static of(all: Choice[],
-    at: { led?: string; marked?: string[]; heard?: string[]; asked: string[]; weighty?: string[]; paying?: string[];
-      coloured?: string[] }) {
+    at: { led?: string; cheaper?: readonly Choice[]; marked?: string[]; heard?: string[]; asked: string[];
+      weighty?: string[]; paying?: string[]; coloured?: string[]; leading?: string[] }) {
     const replies = TalkFocus.simple(all).filter(c => !TalkFocus.orders.has(c.does ?? ''));
     const answers = replies.filter(c => c.answer);
-    const services = replies.filter(c => !c.answer && TalkFocus.service(c));
+    // A lesson of an author's for coin is among them, where they have anything else to be had: the healer's in reading
+    // the woods had stood among what is asked of her (OR-13406).
+    const had = replies.filter(c => !c.answer && TalkFocus.service(c));
+    const services = had.length ? replies.filter(c => had.includes(c) || (!c.answer && !!c.lesson && !!c.costs)) : had;
     // (What is told of the lands beyond is one question already, the engine's: NewsFold.)
     const said = replies.filter(c => !c.answer && !services.includes(c));
     // What is refused (a try spent, a way barred: "Orsik will not serve you") goes with what was asked: it had held a
     // conversation's second place beside topics that could be taken (the owner's play, 17 November).
     const spent = said.filter(c => at.asked.includes(c.id) || !!c.again || !!c.disabled);
-    const fresh = said.filter(c => !spent.includes(c)), heard = new Set(at.heard ?? []);
+    const unsaid = said.filter(c => !spent.includes(c)), words = TalkFocus.byTheWay(unsaid);
+    // What lowers their prices (Knowing.cheaper) is said before Trade, the company's own words or not.
+    const lowers = new Set(at.cheaper?.map(c => c.id));
+    const own = unsaid.filter(c => TalkFocus.own(c) && !TalkFocus.aside(c) && c.command !== at.led
+      && !lowers.has(c.id));
+    const fresh = unsaid.filter(c => !TalkFocus.aside(c) && !own.includes(c)), heard = new Set(at.heard ?? []);
     // What they wait to be answered, first of all (OR-12933). What pays the company next: someone marked as having
     // something for it says what (see Owed). Then its journey told, which they have asked for, or asked to be told of
     // (bonds.kyr's tell_outing).
@@ -51,6 +94,8 @@ export class TalkFocus {
       ...fresh.filter(c => TalkFocus.tells(c)),
       ...at.led ? fresh.filter(c => c.command === at.led || c.id === at.led
         || !!c.children?.some(k => k.command === at.led)) : [],
+      // What they kept to themselves till the company had been below, then who would come along (TalkWeight, OR-13406).
+      ...(at.leading ?? []).flatMap(id => fresh.filter(c => c.command === id)), ...fresh.filter(c => lowers.has(c.id)),
     // What the glance found in them, that their likeness is drawn for (see Promoted.inside): never under the fold.
     ...fresh.filter(c => !!at.marked?.some(m => c.command === m || !!c.children?.some(k => k.command === m))),
     ...fresh.filter(c => TalkFocus.weighty(c, at.weighty))].filter((c, i, all) => all.indexOf(c) === i);
@@ -76,10 +121,11 @@ export class TalkFocus {
     // short keeps it.
     const few = ranked.slice(0, room), front = few.filter(c => led.includes(c));
     const marked = few.filter(c => !led.includes(c) && marks(c));
-    const rest = said.filter(c => few.includes(c) && !front.includes(c) && !marked.includes(c));
+    const rest = fresh.filter(c => few.includes(c) && !front.includes(c) && !marked.includes(c));
     const salient = [...front, ...TalkFocus.stood([...marked, ...rest], at.heard)];
-    return { answers, salient, more: [...ranked.slice(room), ...spent], services,
-      opened: new Set(opened.map(c => c.id)) };
+    // The words by the way after all there is to ask, and before what was asked already.
+    const more = [...ranked.slice(room), ...own, ...words.favoured, ...words.rest, ...spent];
+    return { answers, salient, more, services, opened: new Set(opened.map(c => c.id)) };
   }
   // Under what is led now, what stood on the page before keeps the order it stood in (heard, as it was drawn), each in
   // one of the places they hold now, whatever led there then and leads no more (OR-10866: "Help him" over "Leave him to

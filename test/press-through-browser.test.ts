@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import type { Page } from 'playwright-core';
 import { SiteBuild } from '../src/cli/site-build';
 import { MonoBrowser } from './support/mono-browser';
+import { SetOut } from './support/set-out';
 
 // A finger held on a row, then lifted, presses that row and nothing on the page that comes after it (M22's second
 // review, finding 1: on a phone the opening's last Continue, held, let go over the rail's hourglass of the first
@@ -45,7 +46,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a held press, lifted on the next pa
     page.on('pageerror', e => errors.push(String(e)));
     await page.goto(`file://${join(site, 'mono.html')}?world=a1&origin=lost&opening&render=painted`);
     await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
-    await page.click('[data-action="start"]');
+    await SetOut.now(page);
     await page.waitForSelector('[data-mode="prologue"]', { timeout: 120000 });
     await page.evaluate(`(${Finger.heard.toString()})()`);
     for (let i = 0; i < 8 && await page.locator('[data-mode="prologue"]').count(); i++) {

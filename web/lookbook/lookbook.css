@@ -9,7 +9,18 @@ html:has(> body > .lookbook), html:has(> body > .lookbook) > body { height: auto
 :root .lookbook[data-theme="folio"] .folio-leaf.folio-leaf { overflow: visible; }
 .lookbook .folio-sheet { font: var(--type-body); }
 .lookbook .folio-sheet h2 { margin: 48px 0 12px; font: 300 28px/1.15 var(--do); color: var(--ink); }
-.lookbook .folio-sheet h3 { margin: 28px 0 8px; font: 500 17px/1.3 var(--do); color: var(--ink); }
+.lookbook .folio-sheet h3 { margin: 40px 0 10px; font: 300 24px/1.2 var(--do); color: var(--ink); }
+.lookbook .folio-sheet h4 { margin: 28px 0 8px; font: 500 17px/1.3 var(--do); color: var(--ink); }
+/* The ladder (DR-531): foundations, atoms, organisms, templates; each rung a rule, its number and a line. */
+.lookbook .lb-ladder { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 18px 0 0; font: var(--type-control);
+  letter-spacing: var(--track-control); text-transform: uppercase; }
+.lookbook .lb-tier { margin: 72px 0 8px; padding-top: 18px; border-top: 1px solid var(--edge-strong); }
+.lookbook .lb-tier h2 { margin: 0 0 6px; }
+.lookbook .lb-tier h2 small { font: var(--type-kicker); letter-spacing: var(--track-kicker); color: var(--grey);
+  vertical-align: middle; margin-right: 8px; }
+.lookbook .lb-flows { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0 0 12px; }
+.lookbook .lb-flows.lb-phones { grid-template-columns: repeat(3, minmax(0, 220px)); }
+.lookbook .lb-pair figure.lb-phones { max-width: 220px; }
 .lookbook .folio-sheet p, .lookbook .folio-sheet li { max-width: 78ch; }
 .lookbook .folio-sheet a { color: var(--ink); }
 .lookbook .folio-sheet code { font: 400 13.5px/1.4 ui-monospace, monospace; color: var(--grey); }
@@ -40,6 +51,8 @@ html:has(> body > .lookbook), html:has(> body > .lookbook) > body { height: auto
 .lookbook .lb-type dt { font: var(--type-note); color: var(--grey); }
 .lookbook .lb-type dd { margin: 2px 0 0; color: var(--ink); overflow-wrap: anywhere; }
 @media (max-width: 760px) {
+  .lookbook .lb-flows, .lookbook .lb-flows.lb-phones { grid-template-columns: minmax(0, 1fr); }
+  .lookbook .lb-flows.lb-phones .lb-screen { max-width: 260px; }
   .lookbook .lb-pair, .lookbook .lb-pair.lb-phones { grid-template-columns: minmax(0, 1fr); }
   .lookbook .lb-pair.lb-phones .lb-screen { max-width: 260px; }
 }
@@ -53,6 +66,44 @@ html[data-specimen] .zx .lookbook-box { position: static; width: auto; height: a
 html[data-specimen] .lookbook-rail { position: static; display: flex; gap: 8px; }
 html[data-specimen] .lookbook-figures p { display: flex; align-items: end; gap: 18px; color: var(--ivory); }
 html[data-specimen] .lookbook-figures small { font: var(--type-note); color: var(--dim); }
+/* An instrument alone (Instruments): the sets it may be tried with, the instrument filling the rest of its window, and
+   the line of what it holds. The lookbook's own words in the neutral ink of a tool, apart from the game's. */
+html[data-kind="instrument"] #specimen { display: flex; flex-direction: column; height: 100%; }
+.lookbook-sets { flex: none; display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline; padding: 8px 14px;
+  border-bottom: 1px solid var(--edge); font: 500 13px/1.5 var(--do); color: var(--dim); }
+.lookbook-sets b { font-weight: 600; color: var(--ivory); }
+.lookbook-sets a { color: var(--dim); text-decoration: none; }
+.lookbook-sets a:hover { color: var(--ivory); }
+.lookbook-sets a[aria-current] { color: var(--ivory); text-decoration: underline; text-underline-offset: 4px; }
+.lookbook-instrument { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; position: relative; }
+html[data-specimen] .lookbook-instrument .lookbook-stage { flex: 1 1 auto; min-height: 0; position: relative;
+  inset: auto; overflow: hidden; }
+/* The wheel has the whole stage, a little in from its edges; the sky's window stands at its head, as on a phone. */
+html[data-specimen] .lookbook-instrument .lookbook-stage .calling-wheel { position: absolute; inset: 20px 20px 16px;
+  height: auto; }
+html[data-specimen] .lookbook-instrument .lookbook-stage .sky-window { position: relative; top: auto; }
+.lookbook-instrument .lookbook-head { position: absolute; left: 24px; top: 12px; }
+/* A page's embers in a motion of the lookbook's (the embers' trial): the title's are let up from its foot, where the
+   game keeps them, since a sky is the whole dark. The game has no such dress. */
+html[data-embers] .title-page[data-mode="title"] .motes { mask-image: none; }
+/* The Spectrum's embers have the whole stage too, on its own black. */
+.lookbook-instrument .lookbook-stage.zx-app { background: #000; }
+.lookbook-instrument .lookbook-stage.zx-app .zx { position: absolute; inset: 0; }
+/* The embers' stage is the whole dark, and pressed (EmbersInstrument): a button with nothing of a button's look. */
+.lookbook-instrument .lookbook-embers { display: block; width: 100%; margin: 0; padding: 0; border: 0; background: none;
+  cursor: var(--cursor-act); }
+.lookbook-instrument .lookbook-embers:disabled { cursor: var(--cursor-rest); }
+.lookbook-instrument .lookbook-embers:focus-visible { outline: 1px solid var(--edge-strong); outline-offset: -1px; }
+.lookbook-readout { flex: none; display: flex; flex-wrap: wrap; gap: 2px 20px; margin: 0; padding: 8px 14px;
+  border-top: 1px solid var(--edge); font: 400 12.5px/1.5 ui-monospace, monospace; color: var(--dim); }
+.lookbook-readout b { font-weight: 400; color: var(--ivory); }
+/* An instrument on the lookbook's page: live at a desk's width, and beside it at a phone's. */
+.lookbook .lb-stages { display: flex; gap: 16px; margin: 0 0 12px; }
+.lookbook iframe.lb-instrument { flex: 1 1 auto; min-width: 0; display: block; border: 1px solid var(--edge-strong);
+  background: #0A0B0E; }
+.lookbook iframe.lb-instrument.lb-narrow { flex: none; width: 390px; }
+@media (max-width: 1100px) { .lookbook .lb-stages { flex-direction: column; }
+  .lookbook iframe.lb-instrument.lb-narrow { max-width: 100%; } }
 /* The frame's regions, outlined over the page (LookbookRegions): a tool's dashed line and its name, neutral. */
 .lookbook-regions { position: fixed; inset: 0; z-index: 2147483647; pointer-events: none; }
 .lookbook-region { position: absolute; box-sizing: border-box; border: 2px dashed #EFE6D1;
@@ -122,6 +173,14 @@ html[data-specimen] .lookbook-figures small { font: var(--type-note); color: var
 .colours .lb-written i { width: 22px; height: 22px; border-radius: 2px; outline: 1px solid var(--edge-strong); }
 @media (max-width: 899px) { .colours .lb-worn { grid-template-columns: minmax(0, 1fr); } }
 
+/* ---- The one template, measured (DR-531; TemplateSheet): every page's menu outlined and its first row filled, one over
+   another, in a tool's neutral ink: where pages agree the box is bright. ---- */
+.template .lb-overlay { display: block; width: 100%; height: auto; margin: 14px 0 18px; background: var(--ground);
+  outline: 1px solid var(--edge-strong); }
+.template .lb-overlay .lb-slot { fill: none; stroke: rgba(236, 230, 217, .5); stroke-width: 1.5;
+  vector-effect: non-scaling-stroke; stroke-dasharray: 5 4; }
+.template .lb-overlay .lb-row { fill: rgba(236, 230, 217, .14); }
+
 /* ---- The sides exchanged, a trial (OR-11337, DR-425): the resting scene's menu at the left and a fight's at the right,
    on a desk's screen. Here alone: a specimen's page asks for it (specimen-main.tsx), and the game never reads this
    sheet. Each rule turns one of the game's own over, and adds nothing. ---- */
@@ -149,3 +208,20 @@ html[data-specimen] .lookbook-figures small { font: var(--type-note); color: var
     justify-self: end; margin-left: 0; margin-right: var(--menu-edge); }
   :root[data-sides="exchanged"] .fight .turn > .worn-said { left: 0; right: var(--menu-edge); }
 }
+/* ---- The company across the title (company.html): a dozen draws, each at a desk, a tablet and a phone. ---- */
+.lookbook.company .lb-company { display: grid; grid-template-columns: 1280fr 820fr 390fr; gap: 16px; align-items: start; margin: 0 0 28px; }
+.lookbook.company .lb-screen { margin: 0; }
+/* The foundations' short scales (Scales): a row to a scale, a chip to a step, each drawn from the page's own token. */
+.lb-scales { display: grid; gap: var(--s4); }
+.lb-scale > h4 { margin: 0 0 var(--s2); font: var(--type-label); letter-spacing: var(--track-label); text-transform: uppercase; color: var(--dim); }
+.lb-scale > div { display: flex; flex-wrap: wrap; gap: var(--s4); padding: var(--s3); border-radius: var(--radius-control); }
+.lb-scale.over > div { background: var(--faint); }
+.lb-chip { margin: 0; display: grid; gap: var(--s1); justify-items: start; }
+.lb-chip > span { display: grid; place-items: center; width: 56px; height: 40px; }
+.lb-chip.wide > span { width: 150px; }
+.lb-chip figcaption { font: var(--type-aside); color: var(--dim); }
+.lb-scale.over .lb-chip figcaption code { color: var(--ground); }
+.lb-time { display: block; width: 14px; height: 14px; border-radius: 50%; background: var(--ivory); transform: translateX(-52px);
+  transition: transform var(--quick) var(--ease); }
+.lb-chip:hover .lb-time { transform: translateX(52px); }
+

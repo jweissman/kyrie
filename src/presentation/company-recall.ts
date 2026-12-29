@@ -4,9 +4,10 @@ import { VisitedPlaces } from './visited-places';
 import { EntityIndex, Spatial, type Entity, type Module, type WorldDelta, Delta } from 'kyr-lang';
 import { CampaignReading } from './campaign-reading';
 import { CompanySenses } from './company-senses';
-import { Knowing } from './knowing';
+import { Knowing } from './knowing'; import { KnownWays } from './known-ways';
 import { Presence } from './presence';
 import type { Screen } from './screen-types';
+import { Tries, type Try } from './tries';
 
 // What the company remembers of its own story, for the glance (see Glance): where it has been, whom it has spoken
 // with, what it has done where, and what it has seen, as of the command before the last (so that what the last one
@@ -24,8 +25,14 @@ interface Read {
   // Where the company last stood in a place with each one and each thing it has been in a place with: where it last
   // saw them, which is all it knows of where they are (OR-880).
   saw: Map<string, string>;
+  // And where it last saw each one it has since seen to be gone from there, knowing no more where they are (OR-13417).
+  left: Map<string, string>;
+  // Who was not where the company had been told they were, as it stood there, by that place (OR-12948).
+  absent: Set<string>;
   // Whom it has been beside with light to see them by, and whether it has a light now (Strangers).
   sighted: Set<string>; lit: boolean;
+  // The places it has been in with light to see them by.
+  seenIn: Set<string>;
   // Where the company came from to where it was before the last command.
   came?: string;
   // The rooms behind the company on its way here, the nearest last, none of them twice: come again to one of them, it
@@ -42,8 +49,9 @@ interface Read {
   // try failed is done until the company is more than it was (the sea-gate's windlass, too stiff for a mage alone, had
   // dropped from the four for good though Gesk had been hired to put his back to it: cold play 5's 10, CL-33).
   failed: Map<string, Map<string, number>>; grown: number;
-  // And how many times, at the company's present strength: a fresh try is one (see missed).
-  tries: Map<string, number>;
+  // And how that try stands: how many times running, and what it turned on then (Tries). rested: the nights it has
+  // slept and the days turned; till: when its last command was done.
+  tries: Map<string, Map<string, Try>>; rested: number; till: number;
   // And how many times each command came off where it was given (see undone).
   cameOff: Map<string, Map<string, number>>;
   // The words it saw as it came somewhere, and how many times each line (a return's lines: OR-5444).
@@ -64,7 +72,8 @@ export class CompanyRecall {
   private static readonly logs = new WeakMap<readonly CampaignEvent[], { r: Read; now?: Made }>();
   private constructor(private readonly r: Read, private readonly lastly: { talked: Set<string>; asked?: string;
     done: Set<string>; from?: string; came?: string; behind?: string; left?: string; acted?: boolean; grown: number;
-    failed?: boolean; eased?: boolean; met?: string[]; heard: Set<string>; went: Map<string, string | undefined> }) {}
+    failed?: boolean; met?: string[]; heard: Set<string>; went: Map<string, string | undefined>;
+    rested: number; tried?: Try }) {}
   get met(): readonly string[] { return this.lastly.met ?? this.r.met; }
   private static learned(delta: WorldDelta): string[] { return Delta.facts(delta, 'knows').map(args => args[1]!); }
   // In an enclosed place (indoors, under the ground, in a building or a site: one rule with the compass, see
@@ -103,10 +112,10 @@ export class CompanyRecall {
   // What it remembers before anything is done: where each thing begins, and whom and what it begins beside.
   private static begun(campaign: CampaignView, actor: string): Read {
     const r: Read = { actor, read: 0, at: new Map(), visited: new Set(), seen: new Set(), texts: new Set(),
-      talked: new Set(), asked: new Set(), done: new Map(), spoke: new Map(), saw: new Map(), sighted: new Set(),
-      lit: false, behind: [], acts: 0, stay: 0, idle: new Map(),
-      failed: new Map(), grown: 0, tries: new Map(), cameOff: new Map(), arrived: new Set(),
-      recalled: new Map(), lately: new Map(), heard: new Set(), met: [] };
+      talked: new Set(), asked: new Set(), done: new Map(), spoke: new Map(), saw: new Map(), left: new Map(),
+      absent: new Set(), sighted: new Set(), lit: false, seenIn: new Set(), behind: [], acts: 0, stay: 0,
+      idle: new Map(), failed: new Map(), grown: 0, tries: new Map(), rested: 0, till: 0, cameOff: new Map(),
+      arrived: new Set(), recalled: new Map(), lately: new Map(), heard: new Set(), met: [] };
     Beginnings.into(r.at, campaign.module);
     if (r.at.has(actor)) { r.visited.add(r.at.get(actor)!); this.met(r, r.at.get(actor)!); this.sight(campaign, r); }
     return r;
@@ -127,14 +136,17 @@ export class CompanyRecall {
     const went = last && from && !moved ? this.went(r, campaign.changed(last), from)
       : new Map<string, string | undefined>((to ? this.missing(r, to, gone) : []).map(id => [id, undefined]));
     const asked = last && this.asking(campaign, last);
-    return new CompanyRecall(r, { talked, ...asked ? { asked } : {}, done, went,
-      heard: new Set(last ? this.own(last) : []),
+    const grown = r.grown + (last && this.grew(campaign.changed(last)) ? 1 : 0);
+    const rests = last ? Tries.rests(campaign.changed(last), r.till, last) : 0;
+    const tried = last?.result === 'failure' && from && !this.eased(campaign, last)
+      ? Tries.failed(r.tries.get(from)?.get(last.action), last, r, rests) : undefined;
+    return new CompanyRecall(r, { talked, ...asked ? { asked } : {}, done, went, rested: r.rested + rests,
+      ...tried ? { tried } : {}, heard: new Set(last ? this.own(last) : []),
       ...from ? { from } : {}, ...came ? { came } : {},
       ...behind ? { behind } : {}, ...left ? { left } : {},
       ...moved ? { met: this.learned(campaign.changed(last)) } : {},
-      acted: !!last && !moved && CompanyRecall.news(campaign.changed(last)), grown: r.grown
-        + (last && this.grew(campaign.changed(last)) ? 1 : 0), ...last?.result === 'failure' ? { failed: true } : {},
-      ...last && this.eased(campaign, last) ? { eased: true } : {} });
+      acted: !!last && !moved && CompanyRecall.news(campaign.changed(last)), grown,
+      ...last?.result === 'failure' ? { failed: true } : {} });
   }
   // One command: what it was done to, where, and what it showed; and where it left the company.
   private static take(campaign: CampaignView, r: Read, event: CampaignEvent) {
@@ -144,17 +156,19 @@ export class CompanyRecall {
     if (asked) { r.asked.add(asked); }
     for (const own of this.own(event)) { r.heard.add(own); }
     if (whom && here) { r.spoke.set(whom, here); r.saw.set(whom, here); }
+    const rests = Tries.rests(delta, r.till, event);
     if (here && event.result === 'failure') {
       r.failed.set(here, (r.failed.get(here) ?? new Map()).set(event.action, r.grown));
-      const tried = CompanyRecall.tried(here, event.action, r.grown);
-      if (this.eased(campaign, event)) { r.tries.delete(tried); }
-      else { r.tries.set(tried, (r.tries.get(tried) ?? 0) + 1); }
+      const tries = r.tries.get(here) ?? new Map<string, Try>();
+      if (this.eased(campaign, event)) { tries.delete(event.action); }
+      else { r.tries.set(here, tries.set(event.action, Tries.failed(tries.get(event.action), event, r, rests))); }
     } else if (here) {
       r.done.set(here, (r.done.get(here) ?? new Set()).add(event.action));
       const off = r.cameOff.get(here) ?? new Map<string, number>();
       r.cameOff.set(here, off.set(event.action, (off.get(event.action) ?? 0) + 1));
     }
     if (CompanyRecall.grew(delta)) { r.grown++; }
+    r.rested += rests; r.till = event.elapsed;
     for (const p of event.perceptions ?? []) { r.seen.add(p.id); r.texts.add(p.text); }
     VisitedPlaces.moves(delta, r.at);
     const there = r.at.get(r.actor);
@@ -169,9 +183,10 @@ export class CompanyRecall {
       }
     } else if (there) {
       this.arrived(r, delta, there);
-      for (const [id, to] of this.went(r, delta, there)) { if (to) { r.saw.set(id, to); } else { r.saw.delete(id); } }
+      for (const [id, to] of this.went(r, delta, there)) { if (to) { r.saw.set(id, to); } else { this.lose(r, id); } }
     }
     this.sight(campaign, r, delta);
+    this.looked(campaign, r, delta);
     if (here && there && there !== here) {
       if (!r.stay) { r.idle.set(here, { at: r.acts, times: CompanyRecall.times(r, here) + 1 }); }
       r.stay = 0;
@@ -191,8 +206,12 @@ export class CompanyRecall {
   }
   // Come to a place: everyone and everything in it seen there.
   private static met(r: Read, place: string) {
-    for (const id of this.missing(r, place)) { r.saw.delete(id); }
+    for (const id of this.missing(r, place)) { this.lose(r, id); }
     for (const [id, at] of r.at) { if (at === place && id !== r.actor) { r.saw.set(id, place); } }
+  }
+  private static lose(r: Read, id: string) {
+    const at = r.saw.get(id);
+    if (at) { r.left.set(id, at); r.saw.delete(id); }
   }
   // Whoever begins where the company stands, in what has been taken up since it came there: seen there.
   private static joined(r: Read, begun: readonly string[]) {
@@ -204,9 +223,18 @@ export class CompanyRecall {
     const there = r.at.get(r.actor);
     if (delta && Delta.has(delta, '+', 'capable', [r.actor, 'light'])) { r.lit = true; }
     if (there && (r.lit || !Presence.unlit(campaign, there))) {
+      r.seenIn.add(there);
       for (const [id, at] of r.saw) { if (at === there) { r.sighted.add(id); } }
     }
     if (delta && Delta.has(delta, '-', 'capable', [r.actor, 'light'])) { r.lit = false; }
+  }
+  // Somebody it was told is to be found where it stands is there, or is not: told so again, it may look there again.
+  private static looked(campaign: CampaignView, r: Read, delta: WorldDelta) {
+    const here = r.at.get(r.actor), learnt = this.learned(delta);
+    for (const { fact, who, place } of Knowing.tells(campaign)) {
+      if (learnt.includes(fact)) { r.absent.delete(CompanyRecall.come(place, who)); }
+      if (place === here && r.at.get(who) !== here) { r.absent.add(CompanyRecall.come(place, who)); }
+    }
   }
   // Those last seen in the place it comes to who are elsewhere now: it sees that they are gone, and knows no more where
   // they are. The gold had led a warrior on from where Garret was last seen into the rooms beyond, and from each of
@@ -281,6 +309,11 @@ export class CompanyRecall {
   }
   // Whether the company had been here before the last command.
   been(place: string): boolean { return this.r.visited.has(place); }
+  // Whether it has only stood there in the dark, and not gone back to no purpose: what is there is still to be seen,
+  // by one with a light (SiteRest).
+  dim(place: string): boolean {
+    return this.been(place) && !this.r.seenIn.has(place) && CompanyRecall.times(this.r, place) < 2;
+  }
   // Whether it had been here before it came: set upon as it came in, the fight is a command after the coming, and the
   // place is told once it is over, for the first time (the pipe gallery, a crocodile springing out of it, had been told
   // as a place come back to: its bronze warden told nowhere and to be pushed over by the first row; OR-12528).
@@ -316,6 +349,10 @@ export class CompanyRecall {
   sawAt(id: string): string | undefined {
     return this.lastly.went.has(id) ? this.lastly.went.get(id) : this.r.saw.get(id);
   }
+  // Where it last saw somebody it has since seen to be gone from there, who is known to be nowhere else.
+  lastAt(id: string): string | undefined {
+    return this.sawAt(id) ? undefined : this.lastly.went.has(id) ? this.r.saw.get(id) : this.r.left.get(id);
+  }
   // Where the company knows what an aim names to be: a place is where it is; someone or something, here where it is
   // seen now, else where the company last saw it (sawAt), or was told they are (Knowing.toldAt). Else nowhere: the
   // aim's other words (the town it names, who is to be asked) lead instead, never the world's truth (OR-880).
@@ -326,8 +363,13 @@ export class CompanyRecall {
   }
   // Never seen in this life, the company's own family where they keep: a son knows the inn his mother cooks at before
   // he sets out (the kin opening's way home to tell her had been lost with OR-880, test/honest-start; OR-951).
+  // And whoever keeps a house of trade, a bed let or wares sold in it, there, by their sign, once the company knows a
+  // way to its door: never met, or met and seen since to be out. In a village with "To Finnan's house" a row of its
+  // green, a company was told that nobody had said where Finnan was (OR-13417).
   private static home(campaign: CampaignView, id: string): string | undefined {
-    return CompanySenses.family(campaign, id) ? CompanySenses.kept(campaign.module, id) : undefined;
+    if (CompanySenses.family(campaign, id)) { return CompanySenses.kept(campaign.module, id); }
+    const house = CompanySenses.house(campaign, id);
+    return house && this.doorSeen(campaign, house) ? house : undefined;
   }
   // The same without a screen, for the gold's parts that read an aim apart from any one place drawn (AimLeading,
   // Threshold, Outmatched and the rest: OR-881): someone or something standing where the company stands now is seen
@@ -339,14 +381,38 @@ export class CompanyRecall {
     return here && at.get(here)!.includes(id) ? here
       : CompanyRecall.of(campaign).sawAt(id) ?? Knowing.toldAt(campaign, id) ?? this.home(campaign, id);
   }
+  // Where what an aim is toward is to be come to: as its author says, else where the company knows it to be; or, never
+  // seen nor told of, at the one place that the aim's own words say (said: "ask Finnan at Finnan's house about them",
+  // of a debt whose life had not met him: it had been led off the green into the woods, and straight back).
+  static toward(campaign: CampaignView, t?: { actionAt?: string; subject?: string }, said: readonly string[] = []):
+    string | undefined {
+    const at = t?.actionAt ?? (t?.subject ? this.where(campaign, t.subject) : undefined);
+    return at ?? (t?.subject && said.length === 1 ? said[0] : undefined);
+  }
+  // The same, of somebody to be asked along: never where they were only said to be, once the company has stood there
+  // and they were not (DR-510: the hands of a village keep hours, and one told of on a life's first page, on the green,
+  // is in the fields from noon; the gold had led to the green for him from every place but the green).
+  static found(campaign: CampaignView, id: string): string | undefined {
+    const at = this.where(campaign, id), recall = this.of(campaign);
+    if (!at || recall.r.absent.has(this.come(at, id))) { return undefined; }
+    return at === Knowing.here(campaign) && !CompanySenses.standing(campaign, [id]).has(at) ? undefined : at;
+  }
   // A trader, or a thing for sale, where the company knows it to be (where), or, never seen, at the shop it keeps in a
   // town the company has been in: a town's shops are known by their signs (the herb-shop a door off the green, as the
   // walks about a town are offered), never by whoever stands in them now (OR-881).
   static shop(campaign: CampaignView, id: string): string | undefined {
     const at = this.where(campaign, id), kept = at ? undefined : CompanySenses.kept(campaign.module, id);
-    if (at || !kept) { return at; }
-    const byId = EntityIndex.of(campaign.module.entities).byId, town = this.town(byId, kept);
-    return town && [...Knowing.of(campaign).visited].some(p => this.town(byId, p) === town) ? kept : undefined;
+    return at ?? (kept && this.townBeen(campaign, kept) ? kept : undefined);
+  }
+  // Whether the company has stood in a house, or knows a way into it (KnownWays): the keeper of an inn whose green it
+  // had not stood on was known to be there, by no way it knew, and a debtor was led nowhere (test/honest-start).
+  private static doorSeen(campaign: CampaignView, house: string): boolean {
+    return Knowing.of(campaign).visited.has(house) || KnownWays.every(campaign).some(w => w.to === house);
+  }
+  // Whether the company has been in the town a place is in.
+  private static townBeen(campaign: CampaignView, place: string): boolean {
+    const byId = EntityIndex.of(campaign.module.entities).byId, town = this.town(byId, place);
+    return !!town && [...Knowing.of(campaign).visited].some(p => this.town(byId, p) === town);
   }
   static town(byId: Map<string, Entity>, place: string): string | undefined {
     return Spatial.ancestry(byId, place).find(e => e.space?.kind === 'settlement')?.id;
@@ -382,18 +448,24 @@ export class CompanyRecall {
   }
   // Whether it was only tried here, the last command included, and never came off: done, but a fresh try at the aim's
   // step is still its step (OR-241: failed at the sea-gate's windlass, "or a fresh try", it had gone from the four).
-  // One fresh try, at the company's present strength: tried twice and not come off, it is done until the company is
-  // more than it was, as any try failed is (the gold-follower had levered the lettered flag four hours over, its words
-  // "It was not made to be lifted", and never looked for the ring that opens it: test/porthalen-hall).
-  missed(place: string, command: string): boolean {
+  // One fresh try, as things stand: tried twice and not come off, it is spent until something it turned on has changed
+  // (Tries). chance: its chance now, where the caller can reckon it (TriedAgain).
+  missed(place: string, command: string, chance?: () => number | undefined): boolean {
+    if (!this.failing(place, command)) { return false; }
+    const tried = this.trying(place, command);
+    return !tried || Tries.open(tried, this.lastly, chance?.());
+  }
+  // Whether it was tried here and has never come off, the last command included.
+  failing(place: string, command: string): boolean {
     const last = this.lastly.from === place && !this.lastly.failed ? this.lastly.done : [];
-    const done = [...this.r.done.get(place) ?? [], ...last];
-    if (!this.did(place, command) || done.some(d => CompanyRecall.same(command, d))) { return false; }
-    const at = this.lastly.grown, tried = [...this.r.tries].filter(([k]) => k.startsWith(`${place} ${at} `)
-      && CompanyRecall.same(command, k.slice(`${place} ${at} `.length))).reduce((n, [, t]) => n + t, 0);
-    const now = this.lastly.failed && !this.lastly.eased && this.lastly.from === place
-      && [...this.lastly.done].some(d => CompanyRecall.same(command, d)) ? 1 : 0;
-    return tried + now < 2;
+    return this.did(place, command)
+      && ![...this.r.done.get(place) ?? [], ...last].some(d => CompanyRecall.same(command, d));
+  }
+  // How a try that failed here stands: none where its failure eased it, which makes the next a fresh one.
+  private trying(place: string, command: string): Try | undefined {
+    const { from, failed, done, tried } = this.lastly;
+    if (failed && from === place && [...done].some(d => CompanyRecall.same(command, d))) { return tried; }
+    return [...this.r.tries.get(place) ?? []].findLast(([act]) => CompanyRecall.same(command, act))?.[1];
   }
   // Whether it came off here once, and once only, before the last command: what it brought about and the world has
   // undone since is done again by it (the three cut down from the rail at Wrayford, taken with them, and put back on it
@@ -403,7 +475,6 @@ export class CompanyRecall {
     return [...this.r.cameOff.get(place) ?? []].filter(([done]) => CompanyRecall.same(command, done))
       .reduce((n, [, t]) => n + t, 0) === 1;
   }
-  private static tried(place: string, action: string, grown: number): string { return `${place} ${grown} ${action}`; }
   // Whether a command as the page offers it is one done: the same, or the same act with the page's arguments among the
   // engine's, in order (the page leaves out those its label does not show, the company first): "work_keep(innkeeper)"
   // is "work_keep(party,innkeeper)". Without it nothing offered in that form had ever counted as done. So with a

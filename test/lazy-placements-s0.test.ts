@@ -40,8 +40,12 @@ describe('s0, its far placements held back', () => {
   it('installs none of them, is the same to the company meanwhile, and each is, taken up, what it would have been', async () => {
     const eager = await LazyS0.start(false), lazy = await LazyS0.start(true);
     const held = PendingPlacements.held(lazy.campaign).map(p => p.id);
-    expect(held).toEqual(['factors', 'players', 'broodhollow', 'unquiettower', 'arcology', 'boundhowe', 'silentlord',
-      'fellowship', 'walking', 'raidersWord1Teller1', 'raidersWord1Teller2']);
+    // Those who tell of the raiders in the inns further on wait too, however many inns the world drew them in.
+    const teller = /^raidersWord\d+Teller\d+$/, tellers = held.filter(id => teller.test(id));
+    expect(held.filter(id => !teller.test(id))).toEqual(['factors', 'players', 'broodhollow', 'unquiettower',
+      'arcology', 'boundhowe', 'silentlord', 'fellowship', 'walking']);
+    expect(tellers).toEqual(eager.campaign.installed.filter(id => teller.test(id)));
+    expect(tellers.length).toBeGreaterThan(0);
     expect(lazy.campaign.installed.filter(id => LazyProof.pending(lazy.campaign).includes(id))).toEqual([]);
     for (const p of PendingPlacements.held(lazy.campaign)) {
       expect([p.id, PendingPlacements.unfit(eager.campaign, p.requests.map(r => r.id))]).toEqual([p.id, []]);

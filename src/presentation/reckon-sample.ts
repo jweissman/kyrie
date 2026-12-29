@@ -42,6 +42,12 @@ export class ReckonSample {
     const n = played.length, won = played.filter(t => t.won).length;
     return this.bound(won, n, 1) < line ? true : this.bound(won, n, -1) >= line ? false : undefined;
   }
+  // The same by no more than the first two dozen (few): where they leave it open, the side the odds lie on so far.
+  static leaning(played: readonly { won: boolean }[], line: number): boolean | undefined {
+    const n = played.length;
+    return this.side(played, line) ?? (n < this.few ? undefined : played.filter(t => t.won).length < line * n);
+  }
+  static readonly few = 24;
   // Whether a fight asks before it is begun: it could be lost (the odds under the line) or end the one who plays (they
   // fall in one in ten or more), by as few fights as settle it: yes at the first of the two that is past doubt, no once
   // both are; undefined until then. Where a reckoning is settled (settled), this is settled too, at its count or
@@ -61,6 +67,17 @@ export class ReckonSample {
     }
     if (this.bound(won, n, 1, this.strict) < line || this.bound(fell, n, -1, this.strict) >= mortality) { return true; }
     return this.side(played, line) === false && this.bound(fell, n, 1) < mortality ? false : undefined;
+  }
+  // Whether the one who plays would fall in one such fight in ten or more (as Reckoning.mortal says it), by as few
+  // fights as settle that alone: yes once it is past doubt, held as asks holds a yes (strict); no as asks says no. The
+  // odds of a fight near a line of the words' own (nine in ten, likely) are no part of it: they had played 150 fights
+  // on, for a page that wants to know only whether to lead someone there (Guarded.felling, OR-13221).
+  static fells(played: readonly { won: boolean; lead: boolean }[], line: number, mortality = this.mortality):
+    boolean | undefined {
+    const n = played.length, fell = played.filter(t => t.lead).length;
+    if (n >= this.most || this.settled(played, line, mortality)) { return this.mortal(played, mortality); }
+    if (this.bound(fell, n, -1, this.strict) >= mortality) { return true; }
+    return this.asks(played, line, mortality) === false ? false : undefined;
   }
   // Whether the one who plays fell in one fight in ten or more of those played (or the bar given: an assault's).
   static mortal(played: readonly { lead: boolean }[], mortality = this.mortality): boolean {

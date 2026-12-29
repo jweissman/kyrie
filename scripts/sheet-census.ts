@@ -124,6 +124,8 @@ export class SheetCensus {
   private static readonly bearings: Record<string, RegExp> = {
     Restrictions: /^mod:(noActions|noSpellcasting|noMissiles)$/,
     'Unsteady aim': /^mod:missChance$/, 'Missile cover': /^mod:rangedConcealment$/, Sight: /^mod:seeInvisible$/,
+    'In the dark': /^mod:darkvision$/, 'A spell at them alone': /^mod:turnOnSave$/,
+    'Spells turned back': /^mod:reflectSpellChance$/, 'A spell resisted': /^mod:spellSaveDamage$/,
     'Strikes with': /^(weapon|score:strength|score:dexterity|mod:bonusDamage|mod:bonusMeleeDamage|mod:weaponPenalty)$/,
     'To land a blow': /^(toHit|level)$/, Armour: /^(ac|worn)$/,
     'To be struck': /^ac$/, 'Hit points': /^(hp|maxHp)$/, Drained: /^level$/,

@@ -27,35 +27,35 @@ const start = async (kyr: string, asked: { weighty?: string[]; paying?: string[]
     .question.talk!;
   const rows = () => talk().rows.map(r => r.label);
   const press = async (label: string) => {
-    const { command } = talk().rows.find(r => r.label.startsWith(label))!;
+    const { rows: asked, dismiss } = talk(), { command } = [...asked, dismiss].find(r => r.label.startsWith(label))!;
     if (command!.startsWith('focus:')) { await t.session.command({ key: command! }); } else { await t.perform(command!); }
     return rows();
   };
   return { t, rows, press };
 };
 describe('a shopkeeper\'s talk', () => {
-  it('has Trade on its first page, after what there is to say, and every page counted', async () => {
+  it('has Trade on its first page, after what there is to say, and one name for the turn on every page', async () => {
     const { rows, press } = await start(store());
-    expect(rows()).toEqual(['Ask about the halls', 'Trade', 'Take your leave', 'Something else… (1 of 3)']);
-    expect(await press('Something else…')).toEqual(['Ask how things are', 'Ask how the store keeps',
-      'Take your leave', 'Something else… (2 of 3)']);
-    expect(await press('Something else…')).toEqual(['Ask about the rain', 'Take your leave', 'Something else… (3 of 3)']);
-    expect((await press('Something else…'))[1]).toBe('Trade');
+    expect(rows()).toEqual(['Ask about the halls', 'Ask how things are', 'Trade', 'Something else…']);
+    expect(await press('Something else…')).toEqual(['Ask how the store keeps', 'Ask about the rain',
+      'Something else…']);
+    expect((await press('Something else…'))[2]).toBe('Trade');
   });
   it('has it there after an answer cut short, asked to go on with on the first page alone', async () => {
     const { rows, press } = await start(store());
-    expect(await press('Ask about the halls')).toEqual(['Ask Ziven to go on', 'Trade', 'Take your leave',
-      'Something else… (1 of 3)']);
-    expect((await press('Something else…')).slice(0, 2)).toEqual(['Ask how things are', 'Ask how the store keeps']);
+    expect(await press('Ask about the halls')).toEqual(['Ask Ziven to go on', 'Ask how things are', 'Trade',
+      'Something else…']);
+    expect((await press('Something else…')).slice(0, 2)).toEqual(['Ask how the store keeps', 'Ask about the rain']);
     expect(rows()).toHaveLength(4);
   });
   it('is come back to from the goods, Trade on its page still, and once everything has been asked', async () => {
     const { rows, press } = await start(store());
     const first = rows();
     await press('Trade');
-    expect(rows()).toContain('Back');
+    // Left by the talk's dismiss, its × in the corner, and by no row of its own (OR-13456).
+    expect(rows()).toEqual(['A torch', 'A coil of rope']);
     await press('A torch');
-    expect(await press('Back')).toEqual(first);
+    expect(await press('Back to talking')).toEqual(first);
     for (const label of ['Ask about the halls', 'Ask Ziven to go on']) { await press(label); }
     expect(rows()).toContain('Trade');
   });
@@ -66,8 +66,8 @@ describe('a shopkeeper\'s talk', () => {
       Topic dark with ziven "Ask Ziven about the dark" when true
         { Says "'Dark by six.'". On discuss { Assert knows(party, rains). } }`;
     const first = async (paying: string[]) =>
-      (await start(store(blue), { weighty: ['t__matter'], paying })).rows().slice(0, 2);
-    expect(await first([])).toEqual(['Ask how things are', 'Ask about the dark']);
-    expect(await first(['t__halls'])).toEqual(['Ask about the halls', 'Ask about the dark']);
+      (await start(store(blue), { weighty: ['t__matter'], paying })).rows().slice(0, 3);
+    expect(await first([])).toEqual(['Ask how things are', 'Ask about the dark', 'Trade']);
+    expect(await first(['t__halls'])).toEqual(['Ask about the halls', 'Ask how things are', 'Ask about the dark']);
   });
 });

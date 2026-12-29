@@ -75,7 +75,7 @@ Module hessel "The Banns at Hessel" {
   }
   Discovery kit_violet "Kit Danby keeps a pressed violet in the book he reads on the poles: Ismay Cherrett's, dropped on the Parade in the spring. She told him to keep it.".
   Topic kit_book with kit "Ask Kit what he is reading" when true once {
-    Says "He shows you: a book of essays, old, coming apart, bought off a barrow. 'The man in it says,' he begins, and stops, because when he opened it to show you something fell out of the pages into the grass, and he has gone down on one knee after it. It is a violet, pressed flat and brown. He puts it back between the pages very carefully. 'It's nothing,' he says, and puts the book inside his coat.".
+    Says "He shows you: a book of essays, old, coming apart, bought off a barrow. 'The man in it says,' he begins, and stops, because when he opened it to show you something fell out of the pages into the grass, and he has gone down on one knee after it. It is a violet, pressed flat and brown. He puts it back between the pages carefully. 'It's nothing,' he says, and puts the book inside his coat.".
     On discuss { Assert knows(actor, kit_violet). Increase kitTrust(kit) by 1. }
   }
   Relation kitHopes(group). Relation kitPushed(group). Relation kitHasNote(group). Relation kitTryst(group). Relation kitEngaged(group).
@@ -116,7 +116,7 @@ Module hessel "The Banns at Hessel" {
   Observe hetty_again at hetty_shop when visitedBefore(hetty_shop) "Hetty Quiney's shop: the bonnets, the ribbon drawers, the cradle under the counter.".
   Initially Assert state(hat_peg, hung).
   Discovery hat_initials "Inside the crown of the gentleman's hat at Hetty Quiney's are the initials R. W. and, pinned to the lining, a dried beetle.".
-  Observe hat_looked near hat_peg when tried(hat_peg, looking) and not knows(party, hat_initials) "Inside the crown, in gilt on the leather, R. W.; and pinned to the lining, very carefully, a little dried beetle with a green back." teaches hat_initials.
+  Observe hat_looked near hat_peg when tried(hat_peg, looking) and not knows(party, hat_initials) "Inside the crown, in gilt on the leather, R. W.; and pinned to the lining, carefully, a little dried beetle with a green back." teaches hat_initials.
   Observe rupert_at_hetty at hetty_shop when at(rupert, hetty_shop) and not seenOnce(rupert_married) "The Honourable Rupert Wenlock is sitting behind Hetty Quiney's counter in his shirt-sleeves, with a fat baby on his knee, making a beetle walk across the counter for it. The baby is shrieking with joy. Rupert looks up and sees you, and every drop of colour goes out of his face, and he does not stop the beetle." teaches rupert_married.
   Topic hetty_hat with hetty "Ask Hetty whose hat that is on the peg" when knows(actor, hat_initials) and not knows(actor, rupert_married) once {
     Says "Hetty looks at the hat, and at you, and takes the last pin out of her mouth. 'My husband's,' she says. 'He leaves it when he goes up the hill. He's a gentleman up the hill and a husband down it, and I'm about tired of it.' She puts the baby in the cradle. 'You'll have guessed. Everybody'll guess on Monday, when he marries a girl with forty thousand pounds at Saint Ebba's and I'm stood at the door with his son.' She looks at you. 'Unless he stands up on Sunday. He swears every week he will.'".

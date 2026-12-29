@@ -49,7 +49,7 @@ Module hexworth "A Voice for Hexworth" {
     Requires able(actor) and at(actor, shed) and at(gundred, shed) and potReady() and not poured() and not trusted(party) and potAtLeast(1).
     Time 30 minutes.
     On success { Set spill() to 1. Set pouredAt() to watch(clock). Assert state(mould, poured). Assert pouredAlone(party). }
-    Result "She takes the ladle off its hooks and lifts it, and the colour is right. At the third breath it begins to move. By the fifth the metal is going over the lip of the runner and onto the sand, bright and slow, and she says, quite calmly, 'Clay was damp,' and keeps pouring. The mouth of the mould takes what is left of it, and the shed is very quiet.".
+    Result "She takes the ladle off its hooks and lifts it, and the colour is right. At the third breath it begins to move. By the fifth the metal is going over the lip of the runner and onto the sand, bright and slow, and she says, quite calmly, 'Clay was damp,' and keeps pouring. The mouth of the mould takes what is left of it, and the shed is quiet.".
   }
   Action pour_shared(actor: group) "Take the far end of the ladle, with Gundred" {
     Requires able(actor) and at(actor, shed) and at(gundred, shed) and potReady() and not poured() and trusted(party) and potAtLeast(1).
@@ -73,7 +73,7 @@ Module hexworth "A Voice for Hexworth" {
     Result "She comes out whole, and bright, almost silver at the lip. Gundred strikes her once, and Piers winces. The note is a fat clear bright thing with a rattle in the heart of it. 'She is hard,' says Gundred. 'Too hard. Too much tin. She will ring, and ring, and some morning she will stop being a bell.'" when voice() == 4.
     Result "She comes out whole and stands there, a bell-shaped thing the colour of a wet slate. Gundred strikes her. Piers, who can hear the high end, puts a hand over his mouth. A wavering moan, with no top to it, as if somebody were trying to remember a tune. 'Soft,' says Gundred, from the hum alone. 'The tin was short, or the copper was long.'" when voice() == 3.
     Result "She comes out grey, and Piers says a word his master does not pretend to have heard. Gundred strikes her. A dead thud, like a pot hit with a spoon. 'Lead,' she says. 'Somebody's pewter. A bell is a thing that cannot be forgiven.'" when voice() == 2.
-    Result "When the last plate of clay comes away you see it, before she has been struck: a hair of dark running up from the lip, from the place under the shoulder, like a path on a map. Gundred sees it. She does not say anything. Then she says, 'Iron,' very quietly, and puts her hand over the crack, flat, as you would over a mouth.".
+    Result "When the last plate of clay comes away you see it, before she has been struck: a hair of dark running up from the lip, from the place under the shoulder, like a path on a map. Gundred sees it. She does not say anything. Then she says, 'Iron,' quietly, and puts her hand over the crack, flat, as you would over a mouth.".
   }
   Action break_early(actor: group) "Break out the mould before she has cooled" {
     Requires able(actor) and at(actor, shed) and state(mould, poured) and watch(clock) < pouredAt() + 72 and voice() > 0 and holding(actor, crowbar).

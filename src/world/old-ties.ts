@@ -41,7 +41,13 @@ export class OldTies {
     const said = JSON.stringify;
     return KyrTemplates.module(this.template, 'acquaintance', { turns: String(turns), skill: want.skill,
       act: said(want.act), well: said(`${want.well} ${table.thanks}`), ill: said(table.ill),
-      met: said(`${this.toYou(contact)} '${want.want}'`) }, this.id);
+      met: said(`${this.known(contact)} '${want.want}'`) }, this.id);
+  }
+  // That line said as something the company's own one has always known: "Alarion sold you a map of a barrow that turned
+  // out to be real", under his own words, had been read as a sale just made, and never made (impatient-presser-v3-12,
+  // P145; OR-13499).
+  static known(line: string): string {
+    return this.toYou(line).replace(/^\{keeper\} /, 'You know {keeper} of old, who ');
   }
   // A background's line of its two acquaintances, said to the one of them who has come: of {member}, always the "them"
   // of the line, it is said "you".

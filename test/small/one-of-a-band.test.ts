@@ -31,6 +31,7 @@ it('numbers each of a band by one of it, and tells one left of it by a name its 
     Company party "You" of 1 at hall.
     Person rats "the rats in the charnel passage" at lane { Role "rats". Species rat. Numbers 2. Level 1.
       Temperament territorial. }
+    Initially Assert bandSort(rats, sort_beast).
     Goal false.`, { horizon: ['inhabitants'], party: [{ name: 'Aud', raceId: 'human', classId: 'warrior', level: 3 }] });
   const r = new Runner(t.session), pages: string[] = [];
   let page = await r.ask(JSON.stringify({ act: 'go(t__door,t__lane)' }));
@@ -43,5 +44,6 @@ it('numbers each of a band by one of it, and tells one left of it by a name its 
   pages.push(page.scene.lines.join(' '));
   expect(pages.join(' ')).not.toMatch(/\bRats \d/);
   expect(pages[2]).toMatch(/\bRat 2\b/);
-  expect(pages.at(-1)).toMatch(/rats in the charnel passage would still have you gone\. In \d+ minutes they will be/);
+  expect(pages.at(-1))
+    .toMatch(/the charnel passage would still have you gone\. Stay, and in \d+ minutes they will be/);
 });

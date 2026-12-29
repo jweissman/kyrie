@@ -1,0 +1,37 @@
+Module lotforty "Lot Forty-One" {
+  // The sale runs on the clock. A lot unsold at its hour goes to the room.
+  // Lot 6 hangs an hour longer while the dealers are at odds over it, or while the company has the book.
+  Rule lot6_up when elevenCame() and state(lot6, waiting) { Assert state(lot6, block). }
+  Rule lot6_goes when state(lot6, block) and (oneCame() or (noonCame() and not ringSplit(party) and not clerked(party))) { Assert state(lot6, ring). }
+  Rule lot41_up when threeCame() and state(lot41, waiting) { Assert state(lot41, block). }
+  // Nor is a gavel brought down over a carpenter: once the post is being set, Lot 41 stands till the room goes home.
+  Rule lot41_goes when lotDue() and state(lot41, block) {
+    If nuttingStands(party) { Assert state(lot41, passed). }
+    If not nuttingStands(party) { Assert state(lot41, ring). }
+  }
+
+  // The room goes down to Pelle for the night, and comes back at seven; and goes for good when the sale is over.
+  Rule room_goes when abed() and not roomAway(party) and not roomGone(party) {
+    Assert roomAway(party). Assert at(whistler, offstage). Assert at(nutting, offstage). Assert at(spick, offstage). Assert at(rue, offstage).
+    If not chestGiven(party) { Assert at(wennie, offstage). }
+  }
+  Rule room_comes when not abed() and roomAway(party) and not roomGone(party) {
+    Retract roomAway(party). Assert at(whistler, parlour). Assert at(nutting, parlour). Assert at(spick, parlour). Assert at(rue, yard).
+    If not chestGiven(party) { Assert at(wennie, yard). }
+  }
+  Rule room_done when fiveCame() and not roomGone(party) {
+    Assert roomGone(party). Assert at(lot6, offstage). Assert at(lot41, offstage). Assert at(whistler, offstage). Assert at(nutting, offstage). Assert at(spick, offstage). Assert at(rue, offstage).
+    If not tuckFree(party) and not chestGiven(party) { Assert at(wennie, offstage). }
+  }
+  // The nine have the house, where they have it; and Gurda goes nowhere without him.
+  Rule nine_stay when reached(e_kept) and at(rue, offstage) { Assert at(rue, kitchen). }
+  // Once the roof is off there is nobody to hold it up for.
+  Rule roof_off when reached(e_roof) and at(tuck, cellar) { Assert state(hatch, open). Assert at(tuck, garden). }
+
+  Initially Assert state(lot6, waiting).
+  Initially Assert state(lot41, waiting).
+  Initially Assert state(hatch, chained).
+  Observe spick_nose at parlour when roomIn() and (done(watch_spick) or clerked(party)) and tellNose() "Mr. Spick taps the side of his nose just before every bid, a half-second after Mrs. Nutting lifts the corner of her catalogue." teaches tell_nose.
+  Observe spick_ear at parlour when roomIn() and (done(watch_spick) or clerked(party)) and tellEar() "Mr. Spick pulls his left ear just before every bid, a half-second after Mrs. Nutting lifts the corner of her catalogue." teaches tell_ear.
+  Observe spick_cough at parlour when roomIn() and (done(watch_spick) or clerked(party)) and tellCough() "Mr. Spick coughs once, dryly, just before every bid, a half-second after Mrs. Nutting lifts the corner of her catalogue." teaches tell_cough.
+}

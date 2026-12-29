@@ -7,6 +7,7 @@ import type { Page } from 'playwright-core';
 import { SiteBuild } from '../src/cli/site-build';
 import { MonoBrowser } from './support/mono-browser';
 import { refused } from './support/mill-journey';
+import { SetOut } from './support/set-out';
 
 // The opening's pages are read before they go (OR-7269; the owner's play, 2 December: the opening's last page "says
 // something but I completely miss it; it's way too quick but clearly different screen/options"). In a1, painted, at a
@@ -125,7 +126,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the opening\'s pages read before th
     const { page, errors } = await MonoBrowser.page(browser, { width: 1280, height: 800 },
       { site, query: '?world=a1&origin=kin&opening' });
     await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
-    await page.click('[data-action="start"]');
+    await SetOut.now(page);
     await page.waitForSelector('[data-beat="0"] .go-on:not([disabled])', { timeout: 120000 });
     await page.waitForTimeout(1600);
     // Clicks off the way on: on the words, the painting, the corners.

@@ -1,0 +1,63 @@
+---
+id: lastnote
+title: The Last Note
+description: Harrowgill, a dale village under a moving peat-face, three days before its sheepdog Trial, with a dead champion's dog waiting at her stone for the end of a whistle.
+---
+// ── The way in ──────────────────────────────────────────────────────────────────────────────────────────────────
+SITUATION road-scene at road
+[id road_scene] [when not slid(party)] *The dale road comes over a shoulder of moor, and Harrowgill lies below in its bowl: forty slate roofs, a green, a long flat field striped with white flags. Above them all stands a cliff of black peat as high as a church, with a bright raw line across its top.*
+[id road_after] [when slid(party)] *The dale road comes over a shoulder of moor, and Harrowgill lies below in its bowl: forty slate roofs, a green, and behind them a slope of new black peat where the flags were. The cliff has gone back a hundred yards. The bright line across its top is gone.*
+[id road_board] [when not slid(party)] [as sign] *A board is nailed to the milestone: HARROWGILL TRIAL, THE THIRD DAY, NOON. THE LADY'S RUN AT THREE. Under it, chalked: FETTLE TO BE CONFIRMED.*
+---
+SITUATION green-scene at green
+[id green_scene] [when not slid(party)] *A green with a duck-pond, a well, and boys carrying hurdles to the field. The Dipper's sign hangs over the door: a bird on a stone, the paint gone to the wood.*
+[id green_after] [when slid(party)] *A green with a duck-pond and a well. At the bottom of the lane behind the Dipper the ground is new, and black, and perfectly level.*
+[id green_lost] [when slid(party) and not reeveMoved(party) and not gathered(party)] [as sign] *People are sitting on the grass in their good clothes. Nobody is calling to anybody.*
+[id green_dogs] [when not slid(party)] [as ambience] *Every dog on a rope on the green is looking the same way: up the fell.*
+[id green_stand] [when not slid(party)] [as ambience] *People stop talking as a stranger passes, and begin again a little louder.*
+---
+SITUATION taproom-scene at taproom
+[id taproom_scene] *The taproom of the Dipper: a low room of wet wool and old beer, a rack of crooks along one wall, each with ribbons tied under the crook. Fourteen gold ribbons hang on one. On the next, thirteen silver.*
+[id taproom_after] [when slid(party)] [as sign] *The back windows are black to the lintel, and the lamps are lit at noon.*
+---
+SITUATION kitchen-scene at kitchen
+[id kitchen_scene] *A kitchen kept for a woman who is not coming back. Her chair is pulled out from the table, her pipe is on the sill, her crook is behind the door. On the dresser, a tin with a cockerel on the lid.*
+[id kitchen_letter] [when not tamsenGone(party)] [as feature] [teaches tam_hessel] *A letter lies under the clock, on heavy cream paper: a place as second flute in the Hessel Season band, three months, board and a bed. Written on the back in a girl's hand: COACH, THIRD MORNING, NINE.*
+[id kitchen_tin] [when not tamsenCame(party) and not holding(party, maud_whistle)] [as feature] *In the tin on the dresser is a shin-bone cut and bored into a whistle, yellowed with handling.*
+[id kitchen_tin_open] [when tamsenCame(party) or holding(party, maud_whistle)] *The tin with the cockerel stands open on the dresser, and there is nothing in it.*
+---
+SITUATION kitchen-bone at kitchen
+> [id tin_take] [once] [when tamsenGone(party) and knows(party, home_known) and not holding(party, maud_whistle)] Take the bone whistle out of the tin
+*It is lighter than it looked. There is nobody to say that you will do it badly.*
+(+1 maud_whistle)
+---
+SITUATION yard-scene at yard
+*A walled yard with a pump, a washing-line and a sheep-hurdle propped against the wall, its rail worn white at the height of a child's hands. The fell stands over the wall.*
+---
+SITUATION green-night at green
+[id green_hum] [when at(tamsen, yard) and yardHour() and not tamsenCame(party) and not wickReleased(party)] [as sign] [teaches home_heard] *Over the yard wall a girl is humming, under her breath, five notes going down. She gets to the end of them and starts again. She never gets to the end.*
+---
+SITUATION allotment-scene at allotment
+[id allotment_scene] *The Long Allotment: a quarter-mile of flat turf, striped with flags for the course, and benches in rows for four hundred. It is the only flat ground in the dale. The benches face the course and the course faces the fell, and over the top of the fell, very large and quiet, stands the Scar.*
+[id allotment_moved] [when reeveMoved(party) and not slid(party)] [as sign] *Boys are taking the flags up again, and the benches are going away on a cart. Somebody has chalked HIGH FOLD on the judges' hut and an arrow up the hill.*
+---
+// ── The fell ────────────────────────────────────────────────────────────────────────────────────────────────────
+SITUATION stone-scene at stone
+[id stone_scene] *The Whistling Stone stands alone on a spur of the fell: a gritstone pillar twice a man's height, with channels cut down one face and a hole bored through its shoulder. A hundred yards of dead bracken have been trodden flat in a circle around it.*
+[id stone_dale] [when not slid(party)] *From its foot the whole dale is laid out, the green, the roofs, the flagged field.*
+[id stone_after] [when slid(party)] *From its foot the whole dale is laid out, the green, the roofs, and the peat where the field was. The sheep track goes up to a raw black edge, and stops.*
+[id stone_ewes] [when not runs(party) and not slid(party)] [as sign] [teaches ewes_gone] *Sixty ewes stand packed on the high ground above the Stone, shoulder to shoulder. The lower pasture beneath it is empty, and it is the best grass on the fell.*
+---
+SITUATION scarfoot-scene at scarfoot
+[id scarfoot_scene] *The Scar from below is not a cliff but a lean: black peat in tiers, with a wet bright seam at the foot. A track of sheep-prints goes up the face in zigzags. The sheep-prints are all coming down.*
+[id scarfoot_beck] [as sign] [teaches beck_dry] *The beck that rises here is a bed of dry stones for forty yards. Higher up, behind a bank of peat, the stones are wet again.*
+---
+SITUATION crack-scene at crack
+[id crack_scene] *The peat steps climb to a ledge on the face of the Scar, and the dale is below you: green, roofs, the Long Allotment directly beneath, its flags small as teeth.*
+[id crack_crack] [as sign] [teaches scar_crack] *A crack as wide as a forearm runs along the ledge, with fresh black peat on either lip. A stone dropped into it falls for a long count of eleven, and does not seem to land.*
+---
+SITUATION highfold-scene at highfold
+[id highfold_scene] *The High Fold: a stone-walled pen on the shoulder of the fell, the size of the green, built by drovers to hold a whole fell's flock at the clipping. The walls are chest high. There is a spring, and a gate, and room inside for four hundred people sitting close, if anyone wished to.*
+[id highfold_moved] [when reeveMoved(party) and not slid(party)] [as sign] *Hurdles have been carried up, and a bench, and the Dipper's second barrel on a handcart. The Reeve's men are chalking out a course along the wall.*
+[id highfold_board] [when slid(party) and reeveMoved(party)] [as sign] *A board has been put up on the wall: HARROWGILL TRIAL. THE THIRD DAY, NOON. THE FIELD IS HIGHER THIS YEAR.*
+---

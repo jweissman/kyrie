@@ -14,14 +14,20 @@ import { GlanceSituation } from './glance-situation';
 import type { Promoted } from './glance-types';
 import { HeldActs, type Held } from './held-acts';
 import { HeldLead } from './held-lead';
+import { HeldWay } from './held-way';
+import { Homeward } from './homeward';
 import { Laden } from './laden';
 import { LedUnchosen } from './led-unchosen';
 import { LedWords } from './led-words';
+import { PileLead } from './pile-lead';
 import { PlayerFrame } from './player-frame';
 import { Promotion } from './promotion';
 import { Readied } from './readied';
+import { Served } from './served';
+import { SetAsideWaits } from './set-aside-waits';
 import { Stranded } from './stranded';
 import { TalkWeight } from './talk-weight';
+import { TownFirst } from './town-first';
 import { Undertakings } from './undertakings';
 import { WayPast } from './way-past';
 
@@ -43,16 +49,19 @@ export class GlanceLeads {
     'undertaken', 'weighed', 'folded', 'pulled',
     // And what the company carries that someone in the town would buy, before it goes from there.
     'laden',
-    // Before it goes on from a place, what lies there for the taking.
-    'finds',
+    // A bed, a healing or a sale among them is the act itself (Served); and what the town is needed for comes before
+    // the aim's step out of it (TownFirst).
+    'served', 'town',
+    // Before it goes on from a place, what lies there for the taking; two things of it or more, by the one act.
+    'finds', 'piled',
     // How they are said, and which of them on this page, in this order.
     'worded', 'mapped', 'spared', 'readied');
   static of(page: GlancePage): Leads {
     return page.through(this.passes, { acts: Promotion.pick(page.rows.leadable, page.s) });
   }
   // The aim followed goes on from here by its own order (AimOrder), over what the place would lead with.
-  static aimed({ acts }: Leads, { campaign, screen, rows, s, aside, out }: GlancePage): Leads {
-    return AimContinuity.of(campaign, screen, { acts, cands: rows.led.filter(c => !c.held), s,
+  static aimed({ acts }: Leads, { campaign, screen, rows, s, aside, out, turning: turn }: GlancePage): Leads {
+    return AimContinuity.of(campaign, screen, { acts, cands: rows.led.filter(c => !c.held), s, turn,
       ...aside ? { aside: aside.said } : {}, ...out ? { out } : {} });
   }
   // What one who goes with the company has asked, where the step would run past its hour (AimAsked).
@@ -66,20 +75,20 @@ export class GlanceLeads {
     return { ...leads, acts: EmptyBelow.led(leads.acts, rows.led, !!reading.needs.emptied) };
   }
   // Nothing led at all (GlanceSituation.fallback): the way toward the town, a rest, or what the place has.
-  static otherwise(leads: Leads, { campaign, reading, rows, s, out }: GlancePage): Leads {
+  static otherwise(leads: Leads, { campaign, rows, s, out, turning: turn }: GlancePage): Leads {
     if (leads.acts.length) { return leads; }
     return { ...leads, acts: GlanceSituation.fallback([rows.near, rows.led],
-      { ...reading.needs, leadable: rows.leadable, s },
-      cands => WayPast.townward(campaign, { acts: leads.acts, cands, ...out ? { out } : {} })) };
+      { leadable: rows.leadable, s, turn },
+      cands => Homeward.led(campaign, { acts: leads.acts, cands, ...out ? { out } : {} })) };
   }
   // The one way there passes a band the company dreads: said, and what betters the going first (WayPast).
-  static past(leads: Leads, { campaign, screen, rows, s }: GlancePage): Leads {
+  static past(leads: Leads, { campaign, screen, rows, s, turning: turn }: GlancePage): Leads {
     // A level's night under a roof, or something not said where: neither is had with the way out held (OR-13190).
     const { continuance: stands } = leads;
     const moot = stands?.kind === 'frontier' && (stands.said === AimAside.unfound
       || (!!CompanyLodging.earned(campaign) && AimPenned.beyond(campaign, stands.said) !== stands.said));
     const { acts, continuance, said } = WayPast.led(campaign, screen, { ...s, cands: rows.cands, acts: leads.acts,
-      continuance: stands, moot });
+      continuance: stands, moot, turn });
     return { acts, ...leads.stop ? { stop: leads.stop } : {}, ...continuance ? { continuance } : {},
       ...said ? { past: said } : {} };
   }
@@ -99,15 +108,17 @@ export class GlanceLeads {
   }
   // The aim to take up, folded into the act that is its step (HeldLead.fold); and the ways it leads by, which the four
   // are never filled back in with (HeldActs.aside).
-  static folded(leads: Leads, { campaign, screen, rows, s }: GlancePage): Leads {
-    const { acts, continuance } = leads;
-    const held = HeldLead.fold(campaign, { acts, cands: rows.led, s, continuance }, screen), { pull } = held;
+  // Or into the way out of here that is its step (HeldWay).
+  static folded(leads: Leads, page: GlancePage): Leads {
+    const { campaign, screen, rows, s } = page, { acts, continuance } = leads;
+    const fold = HeldLead.fold(campaign, { acts, cands: rows.led, s, continuance }, screen), { pull } = fold;
     // Nor offered before a danger, or where it has stood here unchosen as long as any row may, if something else leads.
-    if (pull?.choice.startsWith('follow:') && held.acts.length
+    if (pull?.choice.startsWith('follow:') && fold.acts.length
       && (HeldLead.fronted(campaign, screen, pull) || LedUnchosen.stood(campaign, screen.place.id, pull))) {
-      return { ...leads, acts: held.acts };
+      return { ...leads, acts: fold.acts };
     }
-    return { ...leads, ...held, aside: HeldActs.aside({ acts: held.acts, continuance }, held.pull, screen) };
+    const held = HeldWay.folded(fold, page), aside = HeldActs.aside({ acts: fold.acts, continuance }, pull, screen);
+    return { ...leads, ...held, aside: aside.filter(a => a.choice !== held.pull?.choice) };
   }
   // That aim among the acts, where its weight puts it (HeldActs.with).
   static pulled(leads: Leads, { screen }: GlancePage): Leads {
@@ -117,10 +128,21 @@ export class GlanceLeads {
     return { ...leads, acts: Laden.led(leads.acts, page.rows.led, page.reading.needs.sale, page) };
   }
   static finds(leads: Leads, page: GlancePage): Leads {
-    return { ...leads, acts: FindsFirst.led(leads.acts, page.rows.led, page) };
+    return { ...leads, acts: FindsFirst.led(leads.acts, page.rows.led, page, leads.continuance) };
+  }
+  static served(leads: Leads, page: GlancePage): Leads {
+    return { ...leads, ...Served.led(leads, page) };
+  }
+  static town(leads: Leads, page: GlancePage): Leads {
+    return { ...leads, acts: TownFirst.led(leads.acts, page) };
+  }
+  static piled(leads: Leads, { rows, campaign }: GlancePage): Leads {
+    return { ...leads, acts: PileLead.led(leads.acts, rows.led, campaign) };
   }
   static worded(leads: Leads, page: GlancePage): Leads {
-    return { ...leads, acts: LedWords.with(page, leads.acts) };
+    const { campaign, screen } = page, aside = SetAsideWaits.of(campaign, screen);
+    const acts = HeldActs.puttingOff(leads.acts, screen, aside);
+    return { ...leads, acts: LedWords.with(page, acts) };
   }
   // A row beyond the hex is the map's, led only as the aim's step, in gold to the map (DoableJourneys.beyond, OR-9840).
   static mapped(leads: Leads, { screen }: GlancePage): Leads {

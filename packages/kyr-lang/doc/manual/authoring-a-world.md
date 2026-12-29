@@ -268,7 +268,8 @@ The words are:
 - `Objects`: what a person says on seeing what is theirs in the company's hands (see "Whose things are", below);
 - `Joins` and `Leaves`: what they say on joining the company and on leaving it; `Leaves "…" to <place>.` also takes
   them there as they go, so one who says they are gone is not still among those here;
-- `Farewell`: what they say when the company takes its leave of them, every time, in place of the tables' farewells;
+- `Farewell`: what they say as the talk with them ends, every time: with the last thing said in it, with anything done
+  that is not theirs, or as the company walks off. One who comes along with the company says none;
 - `Greets`, and `Greets again`: what they say the first time the company speaks to them, and when it comes back. One
   with a `Greets` of their own and no `Greets again` says nothing on a return, rather than a line of the voice
   tables that thirty others share. Several `Greets again`, each with its `when`, say the first that holds, so that a
@@ -488,6 +489,23 @@ A test, a riddle or a claim to weigh is a question with its answers: the right o
 what the company knows (`Resolve check(actor, lore, dc_fair)`) as a word that may not come off. Write where each
 leads: a wrong answer sends the company to look, and a topic for what it has seen since says so (the shrine-keeper's
 test in data/generation/town/woods.kyrt).
+
+A trial is a question met by doing: a `Riddle` whose answers are tried, each by a faculty of its own. Each way is a
+row of the talk with its odds and "one try". The trial is met once: solved where a check is made, answered wrong
+where it is not. `Again` gives another try on new grounds. Write three ways at most; with the leave they fill the page
+(test/trial.test.ts).
+
+```text
+  Riddle anvil with smith "Ask the smith for the loan of his cart" when true until knows(actor, cart_lent) {
+    Asks "'Shift that anvil off the block,' says Wat Coll, 'and the cart is yours for the day.'" teaches trial_set.
+    Answer anvil_lift "Lift it" by check(actor, brawn, dc_fair) "It comes up, and he whistles." otherwise "It stays.".
+    Answer anvil_lever "Rig a bar under it" by check(actor, mending, dc_easy) "It tips, and slides."
+      otherwise "The bar slips.".
+    Again anvil_again "Show him the bar" when wrong(actor) and knows(actor, lever_found) "'That will do it,' he says.".
+    Wrong teaches anvil_heavy.
+    Solved { Assert knows(actor, cart_lent). }
+  }
+```
 
 ### Taught for coin
 

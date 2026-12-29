@@ -39,7 +39,8 @@ export interface SpatialScene {
 export interface SceneMetadata { kind?: string; zone?: string }
 export type ChoiceRows = ReadonlyArray<Readonly<ReturnType<typeof ActionPresentation.choices>[number]>>;
 export interface PartyMember {
-  id: string; name: string; raceId: string; classId?: string; level: number; hp: number; maxHp: number;
+  // holds: the level they hold, where the dead have taken from it, and level is the one they stand at (LevelDrain).
+  id: string; name: string; raceId: string; classId?: string; level: number; holds?: number; hp: number; maxHp: number;
   mana: number; maxMana: number; slots?: number[]; maxSlots?: number[]; gold: number; experience: number;
   prepared?: string[][]; ready?: string[][];
   conditions: string[];
@@ -51,7 +52,7 @@ export interface PresentEntity {
   // role: who they are, where their name says it with them (Entity.role).
   id: string; name: string; type: string; role?: string;
   members?: { name: string; raceId: string; classId?: string; level: number; hp: number; maxHp: number;
-    backgroundId?: string; professionId?: string }[];
+    backgroundId?: string; professionId?: string; variations?: readonly string[] }[];
   state?: 'dead' | 'incapacitated'; intact?: boolean; activity?: string; condition?: string;
   // The container it is seen in, and whether it lies on it (a shelf, a surface) rather than in it.
   within?: string; on?: true;
@@ -175,6 +176,8 @@ export class PlayerView {
       if (ChoiceWording.closes(world, campaign.module, row.action)) { row.choice.final = true; }
       const spends = ChoiceWording.spends(world, row.action, fee > 0);
       if (spends) { row.choice.spends = spends; }
+      const follows = ChoiceWording.follows(campaign, row.action);
+      if (follows) { row.choice.follows = follows; }
       const odds = ChoiceWording.odds(campaign, row.action);
       if (odds) { row.choice.looks = odds; }
       const hand = odds && ChoiceWording.hand(campaign, row.action);
@@ -255,10 +258,10 @@ export class PlayerView {
     if (PlayerRevision.of(campaign).offered.some(a => a.id === command)) { return command; }
     throw Crossing.withheld(campaign, command) ?? CommandRefused.of(campaign, command, 'command');
   }
-  private static lasting(statuses: { id: string; remaining: number; clock?: string }[]):
+  private static lasting(statuses: { id: string; remaining: number; waits?: boolean; clock?: string }[]):
     { lasting?: Record<string, number> } {
     const timed = statuses.filter(s => s.clock === 'world-time' && s.remaining > 0);
-    return timed.length ? { lasting: Object.fromEntries(timed.map(s => [s.id, s.remaining])) } : {};
+    return timed.length ? { lasting: Object.fromEntries(timed.map(s => [s.id, s.remaining + Number(!!s.waits)])) } : {};
   }
   // What the company perceives turns on the player's revision (PlayerRevision: the world and, beside it, the
   // campaign's clock, creatures, log and the aim followed). A page asks it of one revision several times (before a
@@ -369,10 +372,15 @@ export class PlayerView {
   // Your own errand before what the country holds (the page's aim had wandered to whatever was heard of last: the lone
   // tower, then the cisterns, while the brothers' errand was under way: play 7).
   private static own(o: Objective): number { return InstalledBy.of(o) === InstalledBy.origin ? 0 : 1; }
+  private static holds(level: number, c?: Creature): { holds?: number } {
+    return c && c.base.level > level ? { holds: c.base.level } : {};
+  }
   // The company as the page shows it: each member's standing, spells, conditions, abilities and qualities.
   private static members(campaign: CampaignView, creatures: readonly Creature[]): PlayerSnapshot['party'] {
+    const by = new Map(creatures.map(c => [c.id, c]));
     return campaign.fighters.map(f => ({ id: f.id, name: f.name, raceId: f.raceId, classId: f.classId, level: f.level,
-      backgroundId: creatures.find(c => c.id === f.id)?.backgroundId,
+      ...this.holds(f.level, by.get(f.id)),
+      backgroundId: by.get(f.id)?.backgroundId,
       hp: f.hp, maxHp: f.maxHp, mana: f.mana, maxMana: f.maxMana, gold: f.gold, experience: f.experience,
       ...(f.maxSlots ? { slots: [...f.slots ?? []], maxSlots: [...f.maxSlots] } : {}),
       ...(f.prepared ? { prepared: structuredClone(f.prepared), ready: structuredClone(f.ready ?? []) } : {}),
@@ -424,6 +432,7 @@ export class PlayerView {
         members: ids.map(id => ReadoutReads.creature(campaign, id)!).map(c => ({ name: c.name, raceId: c.raceId,
           classId: c.classId, level: c.base.level, hp: c.state.hp, maxHp: c.base.maxHp,
           ...c.backgroundId ? { backgroundId: c.backgroundId } : {},
+          ...c.variations?.length ? { variations: c.variations } : {},
           ...c.professionId ? { professionId: c.professionId } : {} })),
         ...(this.test(world, 'dead', e.id) ? { state: 'dead' as const } :
           !this.test(world, 'able', e.id) ? { state: 'incapacitated' as const } : {}) };

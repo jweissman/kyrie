@@ -17,6 +17,8 @@ export class WholeLines {
     const unsaid = await page.evaluate(() => [...document.querySelectorAll<HTMLElement>(
       '.talk, .talk .dialogue, .fight .telling > .beat, .fight .fresh, .zx-foes, .zx-coming, .zx-text')].flatMap(e => {
       if (getComputedStyle(e).overflowY === 'visible' || !e.clientHeight) { return []; }
+      // At a desk a talk's page scrolls nothing itself: what is said does, in it, and says so.
+      if (e.matches('.talk') && getComputedStyle(e).overflowY === 'hidden') { return []; }
       // Words below its foot, and not its own clearance alone.
       const range = document.createRange(), foot = e.getBoundingClientRect().bottom;
       range.selectNodeContents(e);

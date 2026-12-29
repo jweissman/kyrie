@@ -82,7 +82,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the Encyclopedia in parchment and i
     const landing = `file://${join(site, 'encyclopedia', 'index.html')}`;
     try {
       await page.goto(`${landing}?id=item-battleaxe`);
-      await page.waitForURL('**/arms.html?entry=item-battleaxe');
+      await page.waitForURL('**/item-battleaxe.html');
       expect((await page.locator('main h1').innerText()).trim().toLowerCase()).toBe('battleaxe');
       expect(await page.locator('main dl dt').count()).toBeGreaterThan(0);
       expect(await page.locator('main dl dt').count()).toBe(await page.locator('main dl dd').count());
@@ -95,13 +95,14 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the Encyclopedia in parchment and i
       const first = page.locator('#found a').first();
       expect((await first.innerText()).trim().toLowerCase()).toBe('battleaxe');
       await first.click();
-      expect(new URL(page.url()).searchParams.get('entry')).toBe('item-battleaxe');
+      expect(new URL(page.url()).pathname).toEndWith('/item-battleaxe.html');
       await page.goto(`file://${join(site, 'encyclopedia', 'arms.html')}`);
       await page.getByRole('searchbox', { name: 'Search chapter' }).fill('battleaxe');
       await page.locator('#chapter-results a').first().click();
       const turn = page.locator('.page-turns a').first(), target = await turn.getAttribute('href');
       await turn.click();
-      expect(new URL(page.url()).search).toBe(target!);
+      expect(page.url()).toEndWith(target!);
+      expect(new URL(page.url()).searchParams.get('find')).toBe('battleaxe');
       await page.getByRole('link', { name: 'Back to results' }).click();
       await page.locator('.searching #chapter-results a').first().waitFor();
       expect(await page.locator('#find').inputValue()).toBe('battleaxe');
@@ -136,19 +137,19 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the Encyclopedia in parchment and i
       await contents.getByRole('link', { name: 'Spells by calling and level' }).click();
       expect(new URL(page.url()).hash).toBe('#spells-by-calling');
       const spell = page.locator('#spells-by-calling').getByRole('link', { name: 'Charm Person', exact: true }).last();
-      // The chapter is long (magic.html, 440 KB): its entry is read out of it once the page has loaded, not while
-      // its chapter is still being read in (nightly 50006601706 had read the chapter's h1 mid-load).
       await spell.click();
-      await page.waitForURL(u => u.searchParams.get('entry') === 'ability-charm', { waitUntil: 'load' });
+      await page.waitForURL('**/ability-charm.html', { waitUntil: 'load' });
       expect(await page.locator('main h1').innerText()).toBe('Charm Person');
-      expect(new URL(page.url()).searchParams.get('entry')).toBe('ability-charm');
+      // An address of the entry as it was, of its chapter, still comes to it (OR-12419).
+      await page.goto(`file://${join(site, 'encyclopedia', 'magic.html')}?entry=ability-charm`);
+      await page.waitForURL('**/ability-charm.html', { waitUntil: 'load' });
     } finally { await page.close(); }
   }, 30000);
 
   it('lets a creature plate and its facts each take their own line on a phone', async () => {
     const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
     try {
-      await page.goto(`file://${join(site, 'encyclopedia', 'creatures.html')}?entry=species-tyrant`);
+      await page.goto(`file://${join(site, 'encyclopedia', 'species-tyrant.html')}`);
       const plate = await page.locator('article .painting').boundingBox();
       const facts = await page.locator('article .statblock').boundingBox();
       expect(plate).not.toBeNull();

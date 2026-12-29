@@ -9,9 +9,11 @@ import { TalkStage } from '../../web/reader/stage/talk-stage';
 
 // A conversation held to the focus contract (OR-212; BRIEF §5B: the census extended to the rendered talk drawer, its
 // paging and its focus): each person's talk drawer rendered as the page renders it (TalkStage.View, opened on them,
-// nothing asked), every page of it as More… turns them. On every page their leave-taking is drawn (leaving is plain),
-// nothing is drawn that is not an act of theirs the engine offers (the place's other acts recede), and every topic the
-// engine offers with them is drawn on one page or another (their topics together, none out of reach). What is sold
+// nothing asked), every page of it as More… turns them. On every page the way out of it is drawn (the turn to the
+// place's own rows, or their leave where they wait on an answer, by the corner's cross or a row: DR-332), nothing is
+// drawn that is not an act of theirs the engine offers (the place's other acts recede) but the one way on from it
+// (TalkOnward), and every topic the engine offers with them is drawn on one page or another (their topics together,
+// none out of reach). What is sold
 // is drawn under Trade, not among the topics. Each breach is said, by whom and what.
 export class TalkTruth {
   static of(frame: Frame): string[] {
@@ -20,10 +22,11 @@ export class TalkTruth {
       const pages = this.pages(frame, sub.id);
       if (!pages) { continue; }
       const theirs = Attending.all(sub.choices ?? []), ids = new Set(theirs.map(c => c.id));
-      const drawn = new Set(pages.flat());
+      const drawn = new Set(pages.flat()), leaves = (a: string) => /[#:]leave$/.test(a);
       for (const [i, page] of pages.entries()) {
-        if (!page.some(a => a.endsWith('#leave'))) { out.push(`${sub.name}: no leave-taking on page ${i + 1}`); }
-        for (const a of page.filter(x => !ids.has(x) && !x.endsWith('#leave'))) {
+        if (!page.some(leaves)) { out.push(`${sub.name}: no way out of the talk on page ${i + 1}`); }
+        const on = this.onward(frame, sub.id, i);
+        for (const a of page.filter(x => !ids.has(x) && !leaves(x) && x !== on)) {
           out.push(`${sub.name}: drawn in their talk, not theirs: ${a}`);
         }
       }
@@ -32,16 +35,26 @@ export class TalkTruth {
     }
     return out;
   }
-  // The acts each page of their drawer draws, by the page's own ids; none where no talk is drawn for them.
+  // The way on from the talk with them that a page of it may draw, by the id of its row.
+  static onward(frame: Frame, id: string, page: number): string | undefined {
+    return MenuTree.question(frame, { kind: 'talk', with: id, page, trading: false }).talk?.onward?.id;
+  }
+  // The acts each page of their drawer draws, by the page's own ids, the cross that leaves it (PageAway) among them;
+  // none where no talk is drawn for them.
   static pages(frame: Frame, id: string): string[][] | undefined {
     const menu = QuestionMenu.drawn(MenuTree.framed(frame, { kind: 'talk', with: id, page: 0, trading: false }), 'here', []);
     if (!menu.talk) { return undefined; }
-    const app = { state: { frame, asked: [], talk: [], open: [], keyed: false }, menu,
-      props: { query: new URLSearchParams() }, trade: () => undefined } as never;
-    const html = (at: number) => renderToStaticMarkup(createElement(TalkStage.View, { app, talk: menu.talk!, at }));
-    const first = html(0), of = Number(/more-talk[\s\S]*?\d+ of (\d+)/.exec(first)?.[1] ?? 1);
-    return Array.from({ length: of }, (_, at) => at ? html(at) : first)
-      .map(h => [...h.matchAll(/data-act="([^"]*)"/g)].map(m => this.text(m[1]!)));
+    // The frame as the engine asks it at each page: what the page is gone back from by is its question's (WayOut).
+    const asked = (page: number) => MenuTree.question(frame, { kind: 'talk', with: id, page, trading: false });
+    const state = (page: number) => ({ frame: { ...frame, question: asked(page) }, asked: [], talk: [], open: [],
+      keyed: false });
+    const app = (page: number) => ({ state: state(page), menu, props: { query: new URLSearchParams() },
+      trade: () => undefined }) as never;
+    const html = (at: number) => renderToStaticMarkup(createElement(TalkStage.View,
+      { app: app(at), talk: menu.talk!, at }));
+    return Array.from({ length: asked(0).talk?.page.of ?? 1 }, (_, at) => html(at))
+      .map(h => [...h.matchAll(/data-act="([^"]*)"|data-control="page-away"[^>]*data-action="([^"]*)"/g)]
+        .map(m => this.text(m[1] ?? m[2]!)));
   }
   // An attribute's text as written in the markup.
   private static text(html: string): string {

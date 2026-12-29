@@ -1,6 +1,6 @@
 import type { Content } from './content';
 import type { Expressions } from './rules/expressions';
-import type { Area, ArenaAbility, Effect } from 'kyr-lang';
+import type { Area, ArenaAbility, Effect, Save } from 'kyr-lang';
 import type { CombatEvent, Fighter } from './model';
 import type { HookKey } from './rules/catalog-schema';
 import type { Recovery } from './rules/daily-uses';
@@ -10,6 +10,8 @@ export interface EffectContext {
   actor?: Fighter; recipients?: Fighter[]; values?: Record<string, number>;
   // A nested cast from a scroll may use a fixed caster level below its reader's level.
   castingLevel?: number;
+  // A stored spell has its own power. The bearer still chooses the target and receives credit.
+  storedSpell?: boolean;
   fighters: Fighter[]; turn: number; events: CombatEvent[];
   content: Content; abilities: string[]; retreat: boolean; location: string | null;
   // The seeded stream dice bonuses (bonusDamage "1d4") and temporary hit points are rolled from.
@@ -21,8 +23,14 @@ export interface EffectContext {
   hooking?: boolean;
   // Whether what is being done is a spell, whose harm its caster's bonusSpellDamage adds to.
   spell?: boolean;
+  // Whether half of the watch or more is gone by the time it is cast: what it lays on the world's clock is counted from
+  // the next. A cleric's Light of ten minutes, cast as a watch ended, went out in the same breath (OR-13495).
+  late?: boolean;
   spellProfile?: ArenaAbility['spell'];
   spellCastId?: string;
+  // A single-target saving throw can redirect the whole spell before its first effect.
+  spellSaves?: Map<Save, boolean>;
+  advantage?: { face?: number };
   // The conditions what is being done lays on by itself (a venomous bite's poison): its harm's kind does not also
   // trigger them, so it has one chance to, not two (CB-14, the lead's ruling).
   applies?: ReadonlySet<string>;

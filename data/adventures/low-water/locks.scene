@@ -47,7 +47,7 @@ PIET. They stacked them square. Why would they do that?
 ---
 // The culvert beyond the gate: dry while the Deep is shut, and a death while it is open.
 SITUATION culvert-scene at intake_culvert
-[id culvert_scene] [when not familiar(intake_culvert)] *A culvert of the fine grey stone, round as a pipe and tall as two men, going down at a steady slope into the dark. A thread of water runs along its floor. The walls are polished by three thousand years of water to the smoothness of the inside of a shell, and they hum, very faintly, all the time.*
+[id culvert_scene] [when not familiar(intake_culvert)] *A culvert of the fine grey stone, round as a pipe and tall as two men, going down at a steady slope into the dark. A thread of water runs along its floor. The walls are polished by three thousand years of water to the smoothness of the inside of a shell, and they hum, faintly, all the time.*
 [id culvert_scene_again] [when familiar(intake_culvert)] *The intake culvert, grey and humming, going down into the dark.*
 ---
 EVENT culvert_floods when at(party, intake_culvert) and (state(deep_gate, raised) or state(deep_gate, half)) and not complete(reckoner) and not broken(reckoner)

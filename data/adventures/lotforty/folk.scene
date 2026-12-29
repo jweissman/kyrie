@@ -1,0 +1,177 @@
+---
+id: lotforty
+title: Lot Forty-One
+---
+PERSON whistler: Mr. Absalom Whistler, at parlour
+Role "the auctioneer". Ancestry human. Level 3. Peaceable. Manner jovial. Pronouns he.
+*A broad man in a waistcoat the colour of mustard is arranging a gavel, a glass of water and a handkerchief in a line, and moving each of them an inch.*
+WHISTLER. Ah. A bidder, or a mourner? I can take either. The mourners buy more.
+AGAIN:
+WHISTLER. Number? No. You will want a number. I shall write it on your hand.
+Greets again "'Clerk,' says Mr. Whistler, with real warmth, and turns the ledger a little, so that it faces the other way." when clerked(party).
+---
+SCENE whistler-lots with whistler
+> [id w_lots] [once] Ask Mr. Whistler how the sale will run
+WHISTLER. Forty-one lots, one every few minutes, and I shall not hurry the teacups. At eleven, the joiner's chest, Lot 6. At three, Lot 41. I leave it for last because it is the cellar, and people will pay a great deal for what they have been told they may not see.
+*He lowers his voice a little.*
+WHISTLER. Anything unsold at its hour goes to the room. The room is Mrs. Nutting. I do not make the room. I merely sit in front of it.
+(learn lots_known)
+> [id w_cellar] [once] [when knows(actor, lots_known)] Ask Mr. Whistler why the cellar is nailed shut
+WHISTLER. Executor's instruction. He says it floods. I have sold floods before; one calls it damp, and one does not mention the second Tuesday of the month.
+*He taps the card on the table.*
+WHISTLER. Fixtures and fittings. I do not see the fittings. I never ask for the fittings. I have been an auctioneer for thirty years, and it is the only rule I have.
+> [id w_ring] [once] [when knows(actor, lots_known)] Ask Mr. Whistler who the dealers are
+WHISTLER. Mrs. Nutting, of Gaunt. She has bought for the Minster, for the Margravine, and once, by mistake, for me. And Mr. Spick, who is the gentleman behind her with the cough.
+*He considers this.*
+WHISTLER. He has never bid against her. In thirty years. A man may be so loyal that he is the same man.
+(learn ring_known)
+> [id w_job] [once] [unless clerked(actor)] [when saleOn() and not elevenCame()] Take the book for Mr. Whistler for an hour
+*Mr. Whistler hands you a ledger of lots and a pencil, and sits you at the end of the table. For an hour you write down numbers and what they went for. The hip-bath goes for nothing. A woman in a grey coat buys the heron and weeps into it. From the end of the table you can see the whole room, and who in it is looking at whom. Mr. Spick, you notice, never bids without being told.*
+WHISTLER. Twelve gold, and you have the best seat in the house. I never pay more. I never need to.
+(an hour) (12 gold more) (clerked) (learn ring_known) (learn lots_known)
+> [id w_vent] [once] [when tuckMet(actor) and tuckHolds() and not lot41Settled()] Tell Mr. Whistler what is in Lot 41
+WHISTLER. In the cellar. A what.
+*He looks at you, and then at the nailed door, and then at the hand with the number he has not yet written on it.*
+WHISTLER. Show me.
+*You take him round by the garden. He kneels at the vent in his mustard waistcoat, with his handkerchief on the turf under his knee, and says, to the ground, 'Is anyone there?' After a time something answers. It says, 'Good morning, Mr. Whistler. Lot nineteen is a lovely bath. I would have asked for more.' Mr. Whistler stays where he is for some time.*
+WHISTLER. Lot 41 is withdrawn. A tenancy is not a fixture. A tenant is certainly not a fitting.
+*He gets up, and brushes his knee, and goes in to strike out the card.*
+(an hour) (lot41 is withdrawn)
+> [id w_free] [once] [when tuckFree(actor) and not lot41Settled()] Tell Mr. Whistler what was in Lot 41
+*You take him round by the garden. Tuck sits up in the cabbages, to be polite, and the shadow goes over Mr. Whistler and some way up the wall. 'Good morning, Mr. Whistler,' says Tuck. 'Lot nineteen is a lovely bath. I would have asked for more.' Mr. Whistler takes out his handkerchief, looks at it, and puts it away.*
+WHISTLER. Fixtures and fittings. In thirty years I have never asked.
+*He takes the card for Lot 41 out of his waistcoat, and strikes it through against his knee.*
+WHISTLER. Withdrawn. One cannot sell a cellar out from under a man who has only just come up from it.
+(30 minutes) (lot41 is withdrawn)
+---
+PERSON nutting: Hester Nutting, at parlour
+Role "a dealer from Gaunt". Ancestry human. Level 5. Peaceable. Manner acerbic. Pronouns she.
+*A small woman in grey kid gloves sits in the front row with a catalogue open on her knee. She has marked it in three colours of ink.*
+NUTTING. If you mean to bid on anything I want, say so now. It will save us both a great deal of time and one of us some money.
+AGAIN:
+NUTTING. Mm.
+---
+SCENE nutting-talk with nutting
+> [id n_buys] [once] Ask Mrs. Nutting what she is buying
+NUTTING. What I understand. It is a short list and I am very rich. Today it is Lot 6, which is Old Thorn's chest, and I will not tell you why because you would start to want it. And Lot 41.
+*She turns a page.*
+NUTTING. The cellar. I am told it floods.
+> [id n_marks] [once] [when knows(actor, tools_wennie)] Ask Mrs. Nutting what is in the joiner's chest
+NUTTING. The best joiner's tools in the march. Every one is struck with a maker's mark, and he cut it himself, with a hand-punch, and it is a lovely thing: a little thorn. They will be the only tools in the Minster museum that anyone could still build a staircase with.
+*She is looking at the chest as other people look at a child.*
+NUTTING. I should not tell you that. You have a face which wants a chest.
+> [id n_oats] [once] [when knows(actor, hum_heard) or knows(actor, oats_known)] Ask Mrs. Nutting what she makes of the cellar
+NUTTING. The baker's boy says Larkhall has taken a half-hundredweight of oats a week for eleven years. For one old woman and a cook. I have kept a cat. I know what a cat eats.
+*She closes the catalogue on a finger.*
+NUTTING. I have never in my life bid on a thing I did not understand, and I understand Lot 41 perfectly. It will be very well housed. I should keep it in a good light. I should never let it be bought by someone who would not.
+(learn oats_known)
+---
+SITUATION nutting-stand with nutting
+* Tell Mrs. Nutting that Lot 41 would rather not be owned [id n_stand; once; when tuckMet(actor) and tuckHolds() and not lot41Settled() and not nuttingStands(actor); persuasion against the fair; 20 minutes]
+    success: *She takes a pencil and, in her own catalogue, draws a line through 41. It is a thin and very neat line. 'I could be wrong about a cellar,' says Mrs. Nutting. 'I have been wrong about one before. Do not tell Spick. He will think it is catching.'* (nuttingStands)
+    failure: *'Everything would rather not be owned,' says Mrs. Nutting. 'It is how you know it is worth having.'*
+---
+SCENE nutting-talk2 with nutting
+> [id n_chest] [once] [when state(lot6, ring) and not holding(actor, thorn_chest) and quantity(actor, gold) >= 60] Offer Mrs. Nutting sixty gold for Old Thorn's chest
+NUTTING. Sixty. For something you cannot even say the maker of.
+*She looks at the coins, and at you, and at the chest on her knee. She is quiet for some time, in the way of a woman doing sums that are not about money.*
+NUTTING. Take it. I shall have the marks off a rubbing, and the pleasure of knowing it has gone somewhere it is wanted.
+(-60 gold) (+1 thorn_chest) (lot6 is mine)
+---
+PERSON spick: Cosmo Spick, at parlour
+Role "a dealer's man". Ancestry human. Level 1. Peaceable. Manner stoic. Pronouns he.
+*A thin man two rows behind Mrs. Nutting sits with his hands in his lap, as if they had been put there by someone else.*
+SPICK. I am only here for the teacups.
+AGAIN:
+SPICK. Teacups.
+---
+SCENE spick-talk with spick
+> [id s_who] [once] Ask Mr. Spick who he is bidding for
+SPICK. Myself. I am a man of independent means. I have a house with a door on it.
+*He looks at the back of Mrs. Nutting's head, briefly, as at a clock.*
+SPICK. She lends me the means.
+---
+PERSON wennie: Wennie Thorn, at yard
+Role "a joiner". Ancestry human. Level 2. Peaceable. Manner stoic. Pronouns she.
+*A woman in a leather apron stands at the edge of the yard with her arms folded and a purse in her fist. Her hands are the only part of her that has been in a workshop this week.*
+WENNIE. If you're going to tell me the chest is not for sale, don't. I've read the card.
+AGAIN:
+WENNIE. Eleven o'clock.
+Greets again "Wennie Thorn looks at the house, and not at the board on the gate." when viewingDay().
+Greets again "Wennie Thorn has her hand in her apron pocket, and the button in her hand." when state(lot6, ring) and not holding(party, thorn_chest) and not chestGiven(party).
+Greets again "Wennie Thorn has the lid of the chest up, and is telling the saws over under her breath." when chestGiven(party) and not propped(party).
+Greets again "'It'll want looking at,' says Wennie Thorn. 'Not for forty years. But it'll want looking at.'" when propped(party).
+---
+SCENE wennie-talk with wennie
+> [id wn_chest] [once] [unless chestGiven(actor)] Ask Wennie what she has come for
+WENNIE. Lot 6. My father's chest. He lodged here ten winters when I was small, and when he died the lawyer said everything he had at Larkhall was Mother Peverin's against what he owed. He owed her a bed and a good deal of tea.
+*She opens her fist. There are eight gold in it, and a button.*
+WENNIE. It's every saw he had. I will bid it up till I'm out.
+(learn tools_wennie)
+> [id wn_beam] [once] [when knows(actor, tools_wennie)] Ask Wennie what her father mended at Larkhall
+WENNIE. Everything. The pantry, the stairs, three chairs. He used to say there was only one thing wrong with the house and it was the summer beam in the parlour: it wanted a post under it, a proper one, with a jack. Mother Peverin said Michaelmas. Every year she said Michaelmas.
+*She almost smiles.*
+WENNIE. He died on a Michaelmas.
+(learn thorn_known)
+> [id wn_down] [once] [when holding(actor, thorn_chest) and cellarOpen(actor) and tuckMet(actor) and tuckHolds()] Give Wennie her father's chest and tell her what is under the floor
+*She takes the chest as one takes a child, and holds it for a while without opening it. Then you tell her, and she listens with her face quite still.*
+WENNIE. Under the floor.
+*She puts the chest on her shoulder.*
+WENNIE. Show me where it's cracked.
+*She goes ahead of you through the house, and down the steps.*
+(10 minutes) (-1 thorn_chest) (chestGiven) (Assert at(wennie, cellar).)
+---
+PERSON rue: Rue Marlby, at yard
+Role "one of Mother Peverin's foundlings". Ancestry human. Level 1. Peaceable. Manner cheerful. Pronouns she.
+*A stout woman of fifty with a harbour-master's coat and a child's tea-cup in one hand, which she keeps looking at.*
+RUE. I have come for the cup. It has a chip. I was the one who chipped it. She never said.
+AGAIN:
+RUE. The cup.
+Greets again "'There's a bed over my head with my name cut in it,' says Rue Marlby. 'I came down from it this morning and she'd left the pot on. Dilys, I mean.'" when at(rue, kitchen).
+Greets again "Rue Marlby has filled the cup with tea, and is holding it in both hands." when rueTold(party) and not at(rue, kitchen).
+---
+SCENE rue-talk with rue
+> [id a_mother] [once] Ask Rue about Mother Peverin
+RUE. Nine of us. She took anyone: a boy with a stammer, a girl whose people were hanged, twins from a cart. She never asked what we had done. She asked if we were hungry. And then she made us all say the beam was her fault.
+*She laughs.*
+RUE. It wasn't her fault. It had been creaking since before any of us.
+> [id a_cat] [once] Ask Rue what she remembers of the cellar
+RUE. The cat. She said never to go down, it was the cat's house, it needed its quiet. And at night you could hear it under the floor, humming. We all heard it. Nine of us in two beds and a cot and the cat humming under us. I have slept on four continents and never as well as that.
+*She turns the cup over.*
+RUE. I never saw the cat. None of us did. I think that was the point of it.
+(learn hum_heard)
+> [id a_told] [once] [when tuckMet(actor) and not rueTold(actor)] Tell Rue what the cat is
+*Rue listens, and puts the cup down on the trestle. She does not seem surprised. She seems like a woman who has put a thing down.*
+RUE. Twelve feet, you say. Sitting.
+*She wipes her face with the flat of her hand.*
+RUE. I knew. I never knew I knew. She'd leave a pot on the range at night and in the morning it was empty and I never once thought about the cat's teeth. Is he all right? Does he want anything?
+(rueTold)
+---
+PERSON dilys: Dilys Hobbin, at kitchen
+Role "Mother Peverin's cook". Ancestry human. Level 1. Peaceable. Manner stoic. Pronouns she.
+*A tall old woman in a clean apron stands between you and the cellar door with a ladle held like a thing she has agreed to put down later.*
+DILYS. Not on view.
+AGAIN:
+DILYS. Not on view.
+Greets "A tall old woman in a clean apron is carrying pillows down from the top of the house, which has no top. 'Nine beds,' she says. 'All on view.'" when reached(e_roof).
+Greets again "'Mind the third step,' says Dilys Hobbin. 'I keep meaning to have it seen to.'" when cellarOpen(party) and tuckHolds().
+Greets again "Dilys Hobbin has put the ladle in the pot, where it lives." when not tuckHolds().
+Offers lodging "one of the nine beds at the top of the house" for 1 coin.
+---
+SCENE dilys-talk with dilys
+> [id d_pot] [once] [unless cellarOpen(actor)] Ask Dilys about the pot on the range
+DILYS. Porridge. For the cat.
+*She does not look at the pot. It is warm, and it is the size of a bucket.*
+DILYS. It is a big cat.
+> [id d_mother] [once] Ask Dilys about Mother Peverin
+DILYS. Forty years in the one kitchen, and she never once told me what to cook. She'd say: whatever's in the house. She died on the stairs. She said she'd go up for her cloak. She said it as if it were a thing she'd be back from.
+*She turns the ladle over.*
+DILYS. I was in the garden. I heard her fall.
+> [id d_key] [once] [when (knows(actor, hum_heard) or tuckMet(actor)) and tuckHolds()] Tell Dilys you know what is under the floor
+*Dilys puts the ladle on the table. She puts her hands on the table as well.*
+DILYS. Nineteen days. I have carried it down every morning. He says thank you every morning. He asks if I have slept.
+*She takes a key from her apron, and a second, small one, and lays them side by side.*
+DILYS. That is the cellar. That is the doors in the garden. The executor wants it all kept shut until the hammer. If you open it, you open it for him.
+*She looks at you for a long time.*
+DILYS. Open it for him.
+(cellarOpen)

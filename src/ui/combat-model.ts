@@ -16,7 +16,7 @@ import { AbilityUse } from '../ability-use';
 import { HarmAhead } from '../harm-ahead';
 import { Reckoned } from '../reckoned'; import { Summoning } from '../summoning';
 import { Volley } from '../rules/volley';
-import { HitDicePool } from '../rules/hit-dice-pool';
+import { HitDicePool } from '../rules/hit-dice-pool'; import { GreatFoe } from '../rules/great-foe';
 import { Touch } from '../rules/touch';
 import { Targeting } from '../rules/targeting';
 import { Images } from '../rules/images';
@@ -36,7 +36,7 @@ import { RoundsTold } from './rounds-told';
 import { ItemCatalog } from '../item-catalog';
 import type { CombatantRow, CombatScreen } from '../presentation/screen-types';
 import { PresentationResources, type Face } from '../ports/presentation-resources';
-import { FightChange } from '../fight-change';
+import { FightChange } from '../fight-change'; import { Hurt } from '../presentation/hurt';
 import { FightRecord } from './fight-record';
 import { FightThreshold } from '../presentation/fight-threshold'; import { FightFates } from '../presentation/fight-fates';
 
@@ -59,12 +59,11 @@ export class CombatModel {
     const moment = battle.opening && !battle.state.outcome
       ? quick && battle.activeTime ? DangerSense.known(battle).reckoning : DangerSense.of(battle) : undefined;
     const state = this.called(battle.state, called), actor = state.combatants.find(f => f.id === state.actor);
-    const ours = !!actor && battle.playerControls(actor.id), portraits = PresentationResources.creaturePortraits();
+    const ours = !!actor && battle.playerControls(actor.id);
     const choices = ours && !state.outcome ? CombatChoices.actions(battle.legalCommands(), battle.repertoire) : [];
-    const told = CombatModel.told(battle, state), yielded = CombatModel.yielded(battle);
-    const rows = state.combatants.map(f => [f.team, this.row(battle.catalog, f, state, { told,
-      face: faces?.get(f.id) ?? portraits.face(battle.catalog, f.raceId) ?? this.stranger(f, faces),
-      yielded: yielded.has(f.id) })] as const);
+    const told = this.told(battle, state), yielded = this.yielded(battle), great = GreatFoe.among(battle);
+    const rows = state.combatants.map(f => [f.team, this.row(battle.catalog, f, state, { told, great: great.has(f.id),
+      face: this.face(battle, f, faces), yielded: yielded.has(f.id), double: battle.doubles?.has(f.id) })] as const);
     const side = Map.groupBy(rows, ([team]) => team === 'fighters'), foes = (side.get(false) ?? []).map(([, row]) => row);
     const known = actor && new Reckoned(actor);
     const answers = new Map(choices.map(c => [c.ability.id, FightAnswers.of(state, actor!, c.ability)]));
@@ -105,7 +104,8 @@ export class CombatModel {
       log: battle.events.map(e => this.line(e, state)).filter(line => !!line).slice(-40),
       round: RoundsTold.reached(battle), head: RoundsTold.head(RoundsTold.reached(battle)),
       exchanges: this.exchanged(battle, called, said),
-      ...state.outcome ? { cost: this.cost(battle.events, state) } : {},
+      ...state.outcome ? { cost: this.cost(battle.events, state),
+        ...battle.rehearsed ? { rehearsed: true as const } : {} } : {},
     };
     return this.engaged(battle, state, screen, { moving, told });
   }
@@ -145,6 +145,14 @@ export class CombatModel {
       ...target && target.id !== state.actor ? { mark: target.id === state.you ? 'you' : told.get(target.id) ?? target.name } : {},
       ...threat ? { threat: threat.id } : {} };
   }
+  // The face of whoever is in it: their own; of one of the company's doubles, whose double they are, turned about as a
+  // glass shows them (in "the one where I know exactly what their faces should be" they had been empty boxes:
+  // returner-v3-3, P167; OR-12265); a creature's, its kind's; else a stranger's.
+  private static face({ catalog, doubles }: Battle, f: Fighter, faces?: ReadonlyMap<string, Face>): Face | undefined {
+    const own = faces?.get(f.id), whose = faces?.get(doubles?.get(f.id) ?? '');
+    return own ?? (whose ? { ...whose, mirrored: true }
+      : PresentationResources.creaturePortraits().face(catalog, f.raceId, f.variations) ?? this.stranger(f, faces));
+  }
   // The face of one of a people who came at a foe's call (Summoning.calls), whom the world holds nowhere: of their
   // people and calling, as the company's own are, and nobody's here already; none where nobody here has one.
   private static stranger(f: Fighter, faces?: ReadonlyMap<string, Face>): Face | undefined {
@@ -158,14 +166,17 @@ export class CombatModel {
     CombatScreen['exchanges'] {
     const earlier = battle.previous ? this.exchanged(battle.previous.battle, called, said) : [];
     const state = this.called(battle.state, called), before = RoundsTold.before(battle);
-    const own = CombatTelling.exchanges(battle.events, state, said).map(t => ({ ...t, round: t.round + before,
+    // Coin and experience a blow of a rehearsal would have won are not told: nobody has them after it (DR-482, DR-507).
+    const events = !battle.rehearsed ? battle.events
+      : battle.events.filter(e => e.type !== 'gain' || !['gold', 'experience'].includes(e.detail));
+    const own = CombatTelling.exchanges(events, state, said).map(t => ({ ...t, round: t.round + before,
       ...t.struck ? { struck: this.struck(t.struck, state) } : {} }));
     return FightRecord.kept(battle, [...earlier, ...RoundsTold.onset(battle), ...own].map((t, n) => ({ ...t, n })));
   }
   // What the fight cost each of the company, from its record (FightChange), never a client's memory of how they stood.
   static cost(events: readonly CombatEvent[], state: BattleState): string[] {
     const ours = state.combatants.filter(f => f.team === 'fighters'), changed = FightChange.of(events, ours);
-    return ours.map(f => FightChange.cost(changed.get(f.id)!, f.id === state.you ? { ...f, name: 'You' } : f));
+    return ours.map(f => Hurt.cost(changed.get(f.id)!, f.id === state.you ? { ...f, name: 'You' } : f));
   }
   // Who an exchange hurt, and whether heavily: a quarter of their health or more at a blow, or felled (OR-3052); and
   // whether it felled them.
@@ -243,7 +254,11 @@ export class CombatModel {
     // What it cost is what the command's fights cost (told: each fight's record, the one fought last among them), as
     // it ends (impatient-presser-v3-3, P100-P106: Wenna's second wind against the slump, 7 to 13, said "unhurt" at the
     // end of the blasting charge's fight that followed it; OR-10301).
-    return { ...built, after, ...built.cost ? { cost: this.cost(told, battle.state) } : {} };
+    const { cost, ...rest } = built, ended = told.findLast(e => e.type === 'end');
+    // Won "without a wound", it cost nothing, and is not said over again a name at a time (OR-13462).
+    const spent = cost && !(ended?.type === 'end' && ended.unhurt && !FightChange.wounded(told, battle.view.combatants
+      .filter(f => f.team === 'fighters').map(f => f.id)));
+    return { ...rest, after, ...spent ? { cost: this.cost(told, battle.state) } : {} };
   }
   // One fight's experience told once, though it is paid in two parts, for those who fell and for those who yielded
   // (Overcome.award): "each gain 22 experience" and "each gain 165 experience" had stood one under the other with no
@@ -267,21 +282,21 @@ export class CombatModel {
     return new Set(battle.record.flatMap(e => e.type === 'revive' && e.detail === 'yields' ? [e.target] : []));
   }
   private static row(catalog: ItemCatalog, f: BattleState['combatants'][number], state: BattleState,
-    { face, told, yielded }: { face?: Face | undefined; told: ReadonlyMap<string, string>; yielded?: boolean }):
-    CombatantRow {
+    { face, told, yielded, double, great }: { face?: Face | undefined; told: ReadonlyMap<string, string>;
+      yielded?: boolean; double?: boolean | undefined; great?: boolean }): CombatantRow {
     const apart = told.get(f.id), meter = state.clock?.fighters.find(m => m.id === f.id);
     return { id: f.id, name: f.name, ...apart && apart !== f.name ? { told: apart } : {},
       ...meter ? { readiness: { points: meter.points, full: state.clock!.full, role: meter.role } } : {},
-      line: this.what(catalog, f), hp: f.hp, maxHp: f.maxHp,
+      line: double ? '' : this.what(catalog, f), hp: f.hp, maxHp: f.maxHp,
       mana: f.mana, maxMana: f.maxMana, ...(f.maxSlots ? { slots: [...f.slots ?? []], maxSlots: [...f.maxSlots] } : {}),
       // Nothing of the fallen: what they were under is over.
       statuses: f.hp > 0 ? ConditionMarks.of(f.statuses, Effects.context(f)) : [],
       ...this.stands(f), acting: f.id === state.actor,
-      down: f.hp === 0, ...yielded ? { yielded: true as const } : {}, ...face ? { face } : {},
-      ...f.team === 'fighters' ? {} : this.reading(f, state, told) };
+      down: f.hp === 0, ...yielded ? { yielded: true as const } : {}, ...great ? { great } : {},
+      ...face ? { face } : {}, ...f.team === 'fighters' ? {} : this.reading(f, state, told) };
   }
   // What they are, in a line: their people and their calling ("human warrior"), and of the company's their level, which
-  // is not known of a foe; nothing where their name has said it ("the banshee").
+  // is not known of a foe; nothing where their name has said it ("the banshee", "Pernel's double").
   private static what(catalog: ItemCatalog, f: Fighter): string {
     const race = (Content.race(catalog, f.raceId)?.name ?? f.raceId).toLowerCase();
     const kit = f.classId && Content.classes[f.classId as keyof typeof Content.classes];
@@ -353,7 +368,8 @@ export class CombatModel {
     // A fixed pool names the recipients. A rolled pool shows eligible creatures before the roll.
     const pool = ability.effects.find(e => e.hitDice !== undefined || e.rolledHitDice);
     const group = ability.effects.find(e => e.group);
-    const picked = group ? SpellTargets.pick(group, actor, id, { fighters: state.combatants, area })
+    const picked = group ? SpellTargets.pick(group, actor, id, {
+      fighters: state.combatants, area, level: actor.innateSpells?.[ability.id]?.castingLevel })
       : area ? Positions.caught(actor, id, area, state.combatants).filter(f => Targeting.reaches(actor, f)) : undefined;
     const where = area ? Positions.where(Positions.zone(target, state.combatants), actor) + ': ' : '';
     const focus = !!Volley.burst(effects, area) || !!(group?.group && 'hitPoints' in group.group);

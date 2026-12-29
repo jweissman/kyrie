@@ -41,7 +41,7 @@ PERSON col: Col Dunmore, at thrall_market
 Role "a boy asleep in a niche, with salt on his lips". Ancestry human. Calling commoner. Peaceable.
 ---
 THING col_niche: Col's niche, at thrall_market
-HELD. In a low niche at the end of a row, a boy of sixteen sleeps with his head against the stone and salt on his lips. He is very thin.
+HELD. In a low niche at the end of a row, a boy of sixteen sleeps with his head against the stone and salt on his lips. He is thin.
 BROKEN. Col's niche is broken open, and empty.
 Change smash_niche "Break Col's niche open" from held to broken needing brawn.
 ---

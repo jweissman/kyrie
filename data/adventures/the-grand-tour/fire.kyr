@@ -54,7 +54,7 @@ Module sennet "The Grand Tour" {
       and (fabianLetGo(fabian) or not travelsWith(fabian, party)).
     Time 1 minute.
     On success { Assert shown(philippa_copy). Spend philippa_kind from actor. Assert crowned(actor). Set reign(fire_land) to 9. Assert bookBurned(party). }
-    Result "You hold it up. The court of the ifrit does not understand, and then does, all at once, the way a flock of birds turns. A thing that is forty years old. That has been through the Fire Door nine times, and come back nine times, and not burned. That has someone's writing in it, in green, and someone else's, in pencil, and a flower from another world pressed flat. They come close, burning, and do not touch it. A very old ifrit (perhaps fifty minutes old) begins to weep fire. Then the whole court kneels, and puts the last Monarch's paper crown on you, and sets the red book on the white fire beside the petal, where it begins, very slowly, at one corner, to burn.".
+    Result "You hold it up. The court of the ifrit does not understand, and then does, all at once, the way a flock of birds turns. A thing that is forty years old. That has been through the Fire Door nine times, and come back nine times, and not burned. That has someone's writing in it, in green, and someone else's, in pencil, and a flower from another world pressed flat. They come close, burning, and do not touch it. A very old ifrit (perhaps fifty minutes old) begins to weep fire. Then the whole court kneels, and puts the last Monarch's paper crown on you, and sets the red book on the white fire beside the petal, where it begins, slowly, at one corner, to burn.".
   }
   Relation bookBurned(group).
   Action show_geode(actor: group, site: place) "Show the Hour Court the geode from the Minutes" {

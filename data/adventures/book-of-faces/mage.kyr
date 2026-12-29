@@ -215,7 +215,7 @@ Module ombra "The Book of Faces" {
     Requires drawingNight() and handReady(actor, hand_likeness) and mg_led_form(actor) and not handPlayed(actor, hand_likeness).
     Time 2.
     On success { Assert handPlayed(actor, hand_likeness). Assert mg_urn_shown(actor). Assert arcDone(actor, hand_likeness). }
-    Result "You lay the spell on the Urn as you would lay a hand on a brow, and see what holds it. The bronze jar, which the city has believed in for thirty-one years, is not holding anything. There is no shape in it: no tessera, no lot, no luck, no chance; only the metal, and the weight of the metal, and above it, very faintly, the shape of a hand that has been in and out of its slot a great many times. You let the room see it. Nobody speaks. In the Urn Hall, at the ninth hour, a hundred masks turn toward a jar.".
+    Result "You lay the spell on the Urn as you would lay a hand on a brow, and see what holds it. The bronze jar, which the city has believed in for thirty-one years, is not holding anything. There is no shape in it: no tessera, no lot, no luck, no chance; only the metal, and the weight of the metal, and above it, faintly, the shape of a hand that has been in and out of its slot a great many times. You let the room see it. Nobody speaks. In the Urn Hall, at the ninth hour, a hundred masks turn toward a jar.".
   }
   Action mg_cast_measure "Cast the Likeness of Measure on the Offices" at urn_hall {
     Grave "A likeness cast at the Urn cannot be called back. The Offices will not sit as they did.".

@@ -174,7 +174,7 @@ export class SheetGeometry {
         : behind || el.closest(touched) || el.closest('svg:not(:scope)') ? undefined
           : el.matches('img, svg, canvas, video') ? 'image' : ground ? 'ground' : undefined;
       const p = kind && kit.piece(el, kind, r);
-      const list = el.matches('.choice-row:not(.quiet-row, .quiet)') ? el.closest('ol, ul') : null;
+      const list = el.matches('.choice-row:not(.quiet-row)') ? el.closest('ol, ul') : null;
       const stray = kind === 'touch' && !el.closest('[data-menu], [data-rail]') && !el.matches(named);
       if (p) {
         out.push({ ...p, ...stray ? { stray: true as const } : {}, ...el.matches('.choice-row') ? { row: true as const,

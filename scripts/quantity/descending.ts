@@ -3,6 +3,7 @@ import { Journey } from '../../src/session/journey';
 import { Narrator } from '../../src/presentation/narrator';
 import { Itineraries } from '../../src/presentation/itinerary';
 import { ScreenModel } from '../../src/ui/screen-model';
+import { QuantityCaution } from './caution';
 
 // What the delver does with it (QuantityExpeditions): act, a command pressed; ids, the rows the page offers; depth,
 // the level of the dead place a room is on.
@@ -26,8 +27,7 @@ export class QuantityDescents {
   static async journey(s: PlaySession, command: string, d: Delver): Promise<boolean> {
     if (!await d.act(s, command)) { return false; }
     for (let i = 0; i < 2 && s.journeyed && !s.journeyed.arrived; i++) {
-      const dark = s.campaign.world.test({ kind: 'call', name: 'benighted', args: ['party'] });
-      const light = dark ? d.ids(s).find(id => id.startsWith('light_item(')) : undefined;
+      const light = QuantityCaution.light(s, d.ids(s));
       if (!light || !await d.act(s, light) || !await d.act(s, command)) { break; }
     }
     return true;

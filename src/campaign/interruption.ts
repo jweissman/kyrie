@@ -19,9 +19,10 @@ export interface Watch {
 }
 // An activity the company can be interrupted in (a wait, a rest, a rite) passes a watch at a time. It stops when its
 // interruption comes to hold having not held when it began (someone arrives), or when something happens that the
-// company perceives where it is; a watchful one also when anyone comes or goes, or what is seen there changes. What
-// stopped it is told. One it sleeps through is broken by what must be answered alone (Happenings.wakes): whatever else
-// is said while it sleeps waits for the morning, and is told as it wakes (OR-12523).
+// company perceives where it is, but somebody's going about their day (Happenings.passes); a watchful one also when
+// anyone comes or goes, or what is seen there changes. What stopped it is told. One it sleeps through is broken by
+// what must be answered alone (Happenings.wakes): whatever else is said while it sleeps waits for the morning, and is
+// told as it wakes (OR-12523).
 export class Interruption {
   // Whether an act may be broken off as it runs: its transition's watch says what may (Transitions.watch).
   static breaks(action: Operator): boolean { return !!Transitions.watch(action)?.until; }
@@ -38,7 +39,8 @@ export class Interruption {
   }
   // Why the activity stops after this watch, if it does.
   static check(watch: Watch, world: World, player: string, happenings: Happening[]): BrokenBy | undefined {
-    const heard = happenings.slice(watch.heard).findLast(h => !watch.asleep || Happenings.wakes(h));
+    const heard = happenings.slice(watch.heard).findLast(h => (watch.asleep ? Happenings.wakes(h)
+      : !!watch.seen || !Happenings.passes(h)));
     if (heard) { return Interruption.quoting(heard); }
     const text = this.changes(watch, world, player);
     return text === undefined ? undefined : { text };
@@ -69,7 +71,7 @@ export class Interruption {
   }
   // The ids and words of what the company perceives where it stands, by the language's reader (KyrObservations).
   private static lines(world: World, player: string) {
-    return KyrObservations.read(world, player, false, Nearby);
+    return Nearby.seen(world, player, false);
   }
   // Whether the company is in the dark where it stands (benighted): what is seen there, or seen to happen, is not told.
   static dark(world: World, player: string | undefined): boolean {

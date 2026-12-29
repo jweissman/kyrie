@@ -3,7 +3,6 @@ import { TalkWeight } from './talk-weight';
 import { AimActing } from './aim-acting';
 import { Acquainted } from './acquainted';
 import type { Reading } from './affordances';
-import { AimAside } from './aim-aside';
 import { AimLeads } from './aim-leads';
 import { AimMeans } from './aim-means';
 import { AimPlaces } from './aim-places';
@@ -20,15 +19,18 @@ import type { GlancePage } from './glance-page';
 import { Guarded } from './guarded';
 import { Home } from './home';
 import { Knowing } from './knowing';
+import { Debts } from './debts';
 import { Laden } from './laden';
 import { Leaves } from './leaves';
 import { LightSought } from './light-sought';
 import { Perception } from './perception';
 import { PlayerFrame } from './player-frame';
+import { Outing } from './outing';
 import { PlayerRevision } from './player-revision';
 import { RowSets } from './row-sets';
 import type { Act, Screen } from './screen-types';
 import { TalkingWith } from './talking-with';
+import { TownFirst } from './town-first';
 import { Undertakings } from './undertakings';
 import { WayPast } from './way-past';
 import { WaysLed, type Aims } from './ways-led'; import { WaysOfAim } from './ways-of-aim';
@@ -114,13 +116,14 @@ export class GlanceReading {
     named: ReadonlySet<string>) {
     const { expedition: e, party } = screen, night = e.daylight === 'night', weary = !!e.weary;
     const emptied = EmptyBelow.until(PlayerRevision.of(campaign), screen, schema);
-    const hurt = AimAside.hurt(campaign, screen);
+    const hurt = new Set(Outing.needing(campaign.playerActor, screen).map(m => m.id));
     const needed = hurt.size > 0 || emptied === 'bed' || party.some(CompanyLodging.grown);
-    const sale = Laden.of({ campaign, screen }, { named, hurt: hurt.size > 0 });
+    const sale = Laden.of({ campaign, screen }, named), debt = Debts.of({ campaign, screen });
     return { hungry: e.hungry, rations: screen.purse.rations, weary, hurt, abed: night || weary || needed,
-      ...emptied ? { emptied } : {}, ...sale ? { sale } : {}, night, settled: screen.path.some(p => ['settlement', 'site'].includes(p.kind)),
+      ...emptied ? { emptied } : {}, ...sale ? { sale } : {}, ...debt ? { debt } : {}, night, settled: screen.path.some(p => ['settlement', 'site'].includes(p.kind)),
       open: screen.exits.some(x => !!x.bearing), alone: party.length === 1,
-      ...CompanyLodging.needs(campaign, screen, { schema, args, needed }), ...CompanyLodging.cold(campaign) };
+      ...CompanyLodging.needs(campaign, screen, { schema, args, needed }), ...TownFirst.stores({ campaign, screen }),
+      ...CompanyLodging.cold(campaign) };
   }
   // What the company has done here: not the aim's step only tried and not come off, whose fresh try is still the step
   // (OR-241; see CompanyRecall.missed).

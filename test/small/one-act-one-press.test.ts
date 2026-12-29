@@ -9,6 +9,7 @@ import { RowDepth } from '../../src/frame/row-depth';
 import { ThingAsked } from '../../src/frame/thing-asked';
 import type { Choice } from '../../src/presentation/choice-list';
 import type { Frame } from '../../src/creation/protocol';
+import { AskedRows } from '../support/asked-rows';
 import { LooseCoin } from '../support/loose-coin';
 
 // One act, one press (OR-8049, DR-389; the owner, 28 December: "weirdly _some_ coins let you collect them immediately,
@@ -46,11 +47,12 @@ class Room {
     for (const go of going) { await t.perform(go); }
     return { t, frame: Glanced.of(t.session).frame() };
   }
-  // Every row of the place's question, a page at a time, and of every page of every lens.
+  // Every row of the place's question, a page at a time, and of what its rows ask for, and of every page of every lens.
   static rows(frame: Frame): Choice[] {
     const first = MenuTree.question(frame, { kind: 'place' }), of = first.place!.page.of;
-    return [...Array.from({ length: of }, (_, page) => MenuTree.question(frame, { kind: 'place', page }).place!.rows),
-      ...Object.values(first.lenses ?? {}).flatMap(l => Object.values(l.levels).map(v => v.rows))].flat();
+    const pages = Array.from({ length: of }, (_, page) => MenuTree.question(frame, { kind: 'place', page }).place!.rows);
+    return [AskedRows.all(frame, pages.flat()), ...Object.values(first.lenses ?? {})
+      .flatMap(l => Object.values(l.levels).map(v => v.rows))].flat();
   }
   // The coins and the purse there are each their one act, on every page, and every row does something by a command.
   static async holds(kyr: string, going: string[], at: string) {
@@ -58,8 +60,10 @@ class Room {
     expect(rows.map(r => r.command)).toContain(gather(at));
     expect(rows.map(r => r.label).filter(l => LooseCoin.named.test(l) || /look at (a|the) mouldy purse/i.test(l)))
       .toEqual([]);
-    // And so of every thing there, one of more acts being a row for each: none asks what to do to it (OR-11130).
-    expect(rows.filter(r => ThingAsked.asks(r)).map(r => r.label)).toEqual([]);
+    // And so of every thing there: what asks further is an idol, of two acts, where two pages have not room for a row
+    // for each (OR-11130, OR-13261), and how long to wait, which way and what else, where there are many (OR-13284).
+    expect(rows.filter(r => ThingAsked.asks(r) && !AskedRows.is(r) && !/idol\d#look$/.test(r.id)).map(r => r.label))
+      .toEqual([]);
     expect(rows.map(r => r.label)).toEqual(expect.arrayContaining(['Turn the bronze idol', 'Knock on the bronze idol']));
     // Every row does something by a command, so that no client opens a page of its own for one.
     expect(rows.filter(r => /#look$/.test(r.id) && !r.command).map(r => r.label)).toEqual([]);

@@ -17,6 +17,7 @@
 import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
+import seen from '../data/paintings/seen.json';
 
 export interface Source { path: string; sha1: string; terrain?: string }
 export class BgImport {
@@ -55,10 +56,14 @@ export class BgImport {
     const byDigest = new Map<string, string[]>();
     for (const [id, s] of Object.entries(known)) { byDigest.set(s.sha1, [...byDigest.get(s.sha1) ?? [], id]); }
     const byPath = new Map(Object.entries(known).map(([id, s]) => [s.path, id]));
-    const sources: Record<string, Source> = {}, fresh: string[] = [];
-    for (const path of this.pngs()) {
+    const sources: Record<string, Source> = {}, fresh: string[] = [], pngs = this.pngs(), there = new Set(pngs);
+    // An id goes with its bytes to another name, but not where another picture has been painted under its own (Hector
+    // painted again, and the one he was kept as Alazon): there the id is its name's still.
+    for (const path of pngs) {
       const sha1 = this.sha1(path), terrain = this.terrain(path);
-      let id = this.named(byDigest.get(sha1)?.filter(i => !sources[i]) ?? [], known, path) ?? byPath.get(path);
+      const its = (byDigest.get(sha1) ?? []).map(i => ({ i, at: known[i]!.path }))
+        .filter(({ i, at }) => !sources[i] && (at === path || !there.has(at))).map(({ i }) => i);
+      let id = this.named(its, known, path) ?? byPath.get(path);
       if (!id || sources[id]) { id = this.free(this.id(path), sources, known); }
       if (!known[id] || known[id]!.sha1 !== sha1) { fresh.push(id); }
       sources[id] = { path, sha1, ...terrain ? { terrain } : {} };
@@ -78,8 +83,14 @@ export class BgImport {
     return out;
   }
   static copy(id: string): string { return join(this.root, 'assets/portraits', `${id}.jpeg`); }
-  // The game's copy: 1448 wide at most, as the corpus's scene copies are.
+  // The game's copy: 1448 wide at most, as the corpus's scene copies are; of a sitter painted from further off than the
+  // rest, the part of the picture that brings them near (scripts/sitters-cut.py, near in data/paintings/seen.json).
   static async write(id: string, path: string): Promise<void> {
+    if ((seen as unknown as { paintings: Record<string, { near?: number[] }> }).paintings[id]?.near) {
+      const name = path.split('/').pop()!.replace(/\.png$/, '');
+      await Bun.$`python3 ${join(this.root, 'scripts/sitters-cut.py')} --nearer ${name}`;
+      return;
+    }
     const bytes = readFileSync(join(this.root, path));
     const image = new Bun.Image(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength));
     const { width } = await image.metadata();

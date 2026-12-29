@@ -5,6 +5,8 @@ import { ReferenceSettlement } from '../../src/world/reference-settlement';
 import { RegionGeography } from '../../src/world/region-geography';
 import { RegionUndertown } from '../../src/world/region-undertown';
 import { RegionWriter } from '../../src/world/region-writer';
+import { DeepWrong } from '../../src/world/deep/deep-wrong';
+import { ModuleSource } from '../../src/world/kyr-values';
 import { Terrain } from '../../src/world/land/terrain';
 import { NodeBundleSource } from '../../src/campaign/node-bundle-source';
 import { CanonVocabulary } from '../../src/canon/canon-vocabulary';
@@ -24,13 +26,13 @@ describe('the reference game\'s start', () => {
     const loaded = await Origins.load(base);
     const offered = Origins.choices(loaded, region, placements, CanonVocabulary.context());
     expect(offered.map(o => o.id).sort()).toEqual(['debt', 'lost', 'map', 'order', 'wager', 'wanderer']);
-    // Every reason a life has leads under the stones: the map's cross, the sister, the old writing, the debt's pay.
-    // By the deep place's name under the woods, the old dead or the old workings as it is (OR-1940); the sister, by the
-    // name of the deep's second door, which she went in by (OR-11565).
-    for (const o of offered.filter(x => ['map', 'order', 'wager'].includes(x.id))) {
-      expect([o.id, /under the beeches|the fallen stones/.test(o.choice)]).toEqual([o.id, true]);
+    // Every reason a life has leads under the village's church, the first way down (DR-510, OR-13290): the map's
+    // cross, the sister and the wager to the founder's vault; the old writing, by the deep place's name past the vault,
+    // the old dead or the old workings as it is (OR-1940).
+    for (const o of offered.filter(x => ['map', 'lost', 'wager'].includes(x.id))) {
+      expect([o.id, o.choice.includes("the founder's vault")]).toEqual([o.id, true]);
     }
-    expect(offered.find(o => o.id === 'lost')!.choice).toContain(RegionUndertown.purpose(region)!.woods!.top);
+    expect(offered.find(o => o.id === 'order')!.choice).toContain(RegionUndertown.called(region, town));
     const t = town.id, text = RegionWriter.source(region, { size: 1, contacts: [] }, {}, CanonVocabulary.context());
     // Its keeper counts off none of the country's old places, nor tells of the countries beyond.
     expect(text).not.toContain(`Topic ${t}_country_asked `);
@@ -41,6 +43,13 @@ describe('the reference game\'s start', () => {
     // What it knows of the stones leads to the shrine-keeper, then down.
     expect(text).toContain(`Objective ${t}_wood_go `);
     expect(text).toContain(`Objective ${t}_wood_below `);
+    // The wrong of what lies under it is its own (OR-13509). The king's door under the country's other towns had named
+    // a horn that nobody had written there, and a life whose home was one of them (kin, on s0) could not be begun. That
+    // every origin's first scene is asked and answered is test/first-scene-aims, a minute of the night's.
+    const wronged = /_ud_wanted_kind\b|_ud_held\(\)|_wronged\(\)/;
+    const others = region.settlements.filter(s => s !== town
+      && wronged.test(ModuleSource.text(RegionUndertown.lines(region, s, 1)).join('\n')));
+    expect([wronged.test(text), others.map(s => s.name)]).toEqual([!!DeepWrong.of(region), []]);
     // And the tally-board at the herb-wife's: its first job and its Company, all of it down in the deep, the
     // deep named in the keeper's words (doc/design/direction-2026-11-29-anchors.md (archived: docs-prune-2026-12-28)).
     expect(text).toMatch(new RegExp(`Topic ${t}_job1_ask with ${t}_innkeeper "Ask \\{${t}_innkeeper\\} what work there is"`));

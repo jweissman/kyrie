@@ -71,18 +71,24 @@ export interface DeepGroup {
 }
 import type { Alteration } from './deep-history';
 import type { Parley } from './deep-parley';
+import type { Wrong } from './deep-wrong';
 
 export interface Valuable { id: string; name: string; worth: number; weight: number; text: string }
 // The words a purpose gives its working parts (DeepMechanisms): a way between levels that its gear must be freed to
 // work, a seal with the makers' warning cut in it, a drowned level and the wheel that drains it, a hidden way out.
 export interface MechanismWords {
-  winch?: { kind: string; thing: string; seized: string; turning: string; free: string; shut: string; climb: string };
+  winch?: { kind: string; thing: string; seized: string; turning: string; free: string; shut: string; climb: string;
+    lift?: string; lifted?: string };
   // What opening and shutting it needs, if not main force (brawn or a crowbar): a door that opens to a note, lore.
   seal?: { kind: string; thing: string; noun: string; opened: string; standing: string; broken: string; break: string;
     rebuild: string; words: string; unread: string; read: string; readLabel: string; told: string; needs?: string;
     // Who comes up through it while it stands broken (the dwellers of the room of that role below), and how they are
     // found at its upper side (DeepLoosed).
-    loosed?: { role: string; scene: string; sign?: string } };
+    loosed?: { role: string; scene: string; sign?: string;
+      // Kept from it by what the keeper cannot bear, brought to the seal first (DeepWrong's held).
+      held?: true };
+    // Broken too by the thing its wrong wants, by those behind it (DeepWrong).
+    answers?: string };
   vent?: { found: string; sign: string; night?: string; crawl: string; rungs: string };
   // Its ways shut: flooded, to the roof; sinking, the water on its way down.
   drowned?: { flooded: string; sinking: string; deep: string; going: string; gate: string; gateShut: string;
@@ -90,7 +96,9 @@ export interface MechanismWords {
     shut: string; chain: string; slack: string; engaged: string; engage: string; drained: string; running: string;
     idle: string; dry: string; heard: string;
     // The water running out of the site at its mouth and outside, and once it is turned down the race instead.
-    flowing?: string; diverted?: string };
+    flowing?: string; diverted?: string;
+    // Open before the company came, and swung back only by the thing its wrong wants (DeepWrong).
+    begun?: 'open' };
   // The delver's ways down, one for each level below the first (DeepShortcuts).
   shortcuts?: DeepShortcut[];
   // Something in a room that fire takes (OR-1100): what it is, as it lies and once burnt, and what is seen as it
@@ -207,6 +215,8 @@ export interface DeepPurpose {
   // life's reason says of it: its prize (short, the word, where it lies), the shrine-keeper's reading of the brothers'
   // copies, and what pays a debt.
   woods?: DeepWoods;
+  // The wrong it does to a village over it, and how that is mended (DeepWrong).
+  wrong?: Wrong;
 }
 export interface DeepWoods { mound: string; top: string; mouth: string; topscene: string; topsign: string;
   topknown: string; slip: string; story: string; short: string; word: string; sought: string; shrine: string;

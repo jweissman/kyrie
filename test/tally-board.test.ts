@@ -10,6 +10,9 @@ import { TownTally } from '../src/world/town-tally';
 // measure of the world, had by a fee or a vouching and risen by the deeds it records; and a delver is called on, a
 // duty left a shirking the board holds against them until it is paid off.
 const work = '^Ask Finnan what work there is$', matter = '?^Ask Finnan how things are';
+// Been below once: the Company takes nobody alone who has not (DR-510), and is not asked about before.
+const below = 'Initially Set oak_deepest(party) to 1.';
+const asks = (t: Awaited<ReturnType<typeof T.start>>) => T.labels(t).filter(label => label.startsWith('Ask Finnan about'));
 describe('the tally-board', () => {
   // "Below the drowned cistern is under the cisterns, the old hands say" (the second outings, 27 December, OR-12510).
   it('says what is below a level by where it is, where that is all it is called', () => {
@@ -63,9 +66,9 @@ describe('the tally-board', () => {
   });
   it('names the coin actually paid for the standing bounty, including the warden’s double share', async () => {
     for (const [rank, pay] of [[1, 4], [3, 8]] as const) {
-      const t = await T.start(T.quiet, 61, ['Initially Set oak_owed(party) to 4.',
+      const t = await T.start(T.quiet, 61, ['Initially Set oak_owed(party) to 4. Initially Assert oak_putdown(oak_rats).',
         `Initially Set rankIn(party, oak_co) to ${rank}.`]);
-      await t.play('?^Claim from Finnan');
+      await t.play('^Claim from Finnan the bounty on the rats$');
       expect(T.n(t, 'quantity', 'party', 'gold')).toBe(61 + pay);
       const receipt = `Finnan counts ${pay} coin out of the Company's box.`;
       expect(t.campaign.history.at(-1)?.response).toBe(receipt);
@@ -78,8 +81,8 @@ describe('the tally-board', () => {
     const jobs = TownTally.jobs(T.town(T.quiet));
     // Not asked for before the keeper has said what the matter is (OR-423); then the first job, and the Company.
     expect(T.labels(t)).not.toContain('Ask Finnan what work there is');
-    await t.play(matter, work, '^Ask Finnan about', '^Pay Finnan 10 coin to join');
-    expect(T.holds(t, 't__oak_taken', 't__oak_job1')).toBe(true);
+    await t.play(matter, work);
+    expect([T.holds(t, 't__oak_taken', 't__oak_job1'), asks(t)]).toEqual([true, []]);
     // Asked again with the job in hand, the keeper names the standing bounty: never nothing.
     await t.play(work);
     expect(T.told(t)).toMatch(
@@ -108,6 +111,7 @@ describe('the tally-board', () => {
       expect(T.n(t, 'quantity', 'party', 'gold')).toBe(coin + job.pay);
       // What to do next, between one job paid and the next taken: an aim toward the keeper.
       expect(T.aims(t)).toContain('Ask Finnan what work is chalked on the board.');
+      if (k === 1) { expect(asks(t).length).toBe(1); await t.play('^Ask Finnan about', '^Pay Finnan 10 coin to join'); }
     }
     expect(T.n(t, 'deedsFor', 'party', 't__oak_co')).toBe(3);
     // Three deeds recorded and the first level reached: a delver, chalked at the board, and the work a level down.
@@ -132,12 +136,12 @@ describe('the tally-board', () => {
     expect(T.holds(t, 't__oak_co_shirked', 'party')).toBe(false);
   });
   it('lets the shrine-keeper speak for one she is warm to, for nothing', async () => {
-    const t = await T.start(undefined, 0, ['Initially Set standingWith(oak_priest, party) to 3.']);
+    const t = await T.start(undefined, 0, ['Initially Set standingWith(oak_priest, party) to 3.', below]);
     await t.play(matter, work, '^Ask Finnan about', '^To the green', '^To the shrine', '^Ask Samwise to speak for you');
     expect([T.rank(t), T.holds(t, 'keepsRoom', 'party', 't__oak_room')]).toEqual([1, true]);
   });
   it('makes rank a world fact: a fee or a vouching, a bed of one\'s own, and a rise on three deeds', async () => {
-    const t = await T.start();
+    const t = await T.start(undefined, 30, [below]);
     await t.play(matter, work, '^Ask Finnan about', '^Pay Finnan 10 coin to join');
     expect(T.rank(t)).toBe(1);
     expect(T.holds(t, 'keepsRoom', 'party', 't__oak_room')).toBe(true);
@@ -187,4 +191,29 @@ describe('the tally-board', () => {
       /Rule oak_co_delver heard at oak_taproom when rankIn\(party, oak_co\) == 1 and not lowly\(party\)/);
   });
 });
-
+describe('the standing bounty', () => {
+  // OR-11180: a rule had been written here for each band of the deep, forty-two on s0 and sixty on s4.
+  it('pays by one rule that names no band, each once, what it is said to be worth', async () => {
+    const tallies = (bands: number) => TownTally.lines({ ...T.town(T.quiet), bands: Array.from({ length: bands },
+      (_, i) => T.bands.map(b => ({ ...b, id: `${b.id}${i}` }))).flat() }).filter(l => /^\s*Rule \w+_tally/.test(l));
+    expect([tallies(1).length, tallies(1)]).toEqual([1, tallies(9)]);
+    // Two of them gone at once, one of the two killed after it was driven off; and one that nobody has a price on.
+    const t = await T.start(T.quiet, 30, ['Initially Set oak_worth(oak_rats) to 2.', 'Initially Set oak_worth(oak_ghouls) to 5.',
+      'Initially Set oak_worth(oak_wyrm) to 10.',
+      'Rule spec_gone when at(party, oak_green) once { Slay oak_rats. Slay oak_shades. Assert routed(oak_ghouls). }',
+      'Rule spec_after when at(party, oak_shrine) once { Slay oak_ghouls. }']);
+    // Owed in the moment after, as the rules are asked in their order; and no more for the ghouls once they are killed.
+    const owed = async (...doors: string[]) => { await t.play(...doors); return T.n(t, 't__oak_owed', 'party'); };
+    expect([await owed('^To the green', '^To the shrine'), await owed('^To the green', '^To the shrine')]).toEqual([7, 7]);
+    expect(T.holds(t, 'dead', 't__oak_ghouls')).toBe(true);
+    expect(['rats', 'ghouls', 'wyrm'].map(b => T.n(t, 't__oak_worth', `t__oak_${b}`))).toEqual([0, 0, 10]);
+    // And the claim says for whom it is made: "the bands you put down" had been one grey render, and the goblins the
+    // company had let be (returner-v3-3, P190; OR-13479).
+    const claims = () => T.labels(t).filter(l => l.startsWith('Claim from Finnan'));
+    await t.play('^To the green', '^To Finnan');
+    expect(claims()).toEqual(['Claim from Finnan the bounty on the ghouls and one more']);
+    expect(t.screen.paying).toEqual(['t__oak_bounty_claim']);
+    await t.play('^Claim from Finnan');
+    expect(claims()).toEqual([]);
+  });
+});

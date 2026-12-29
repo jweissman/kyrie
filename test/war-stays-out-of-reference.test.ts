@@ -26,8 +26,8 @@ describe('the war stays outside the reference first hour', () => {
 
     holdsNoWar();
     look();
-    // Re-pinned on purpose: OR-8722's rename in the library's Common (Oakhythe is Streamhold).
-    await j.play('To the landing at Streamhold');
+    // Re-homed 28 December (DR-510): a life begins in a village, whose heart is its green.
+    await j.play('To Streamhold green');
     look();
     await j.play('Into the old woods above Streamhold');
     look();

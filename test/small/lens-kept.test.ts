@@ -88,6 +88,30 @@ describe('a lens opened', () => {
     expect(LensWay.breaches(t.campaign, { screen: t.screen, snapshot: PlayerView.observe(t.campaign),
       now: ToldContract.acts(t.screen), moved: false })).toEqual([]);
   });
+  // The bed a followed aim waits for stands on the page at one press; under Talk it is a row of its keeper's talk, and
+  // had been counted there as drawn, the gold gone from the page with it (OR-13458; three led lives of 29 December).
+  it('keeps the bed the aim leads to, where the lens draws only the talk it is asked in', async () => {
+    const t = await Tiny.start(`
+      Place town "Holm" is settlement.
+      Place shop "the store" is room within town indoors.
+      Place inn "the inn" is room within town indoors.
+      Passage door "the store's door" is door between inn and shop.
+      Company party "You" of 1 at inn. Initially Set quantity(party, gold) to 5. Initially Assert weary(party).
+      Person keeper "Branwen" at inn { Profession priest. Peaceable. Offers lodging "a pallet by the fire" for 1 coin. }
+      Topic salt with keeper "Ask Branwen about the store" when true { Says "'Open by day,' says Branwen.". }
+      Measure wages(group).
+      Action hire(actor: group, site: place) "Hire on at the store" {
+        Requires able(actor) and at(actor, site) and at(actor, shop) and not weary(actor).
+        Time 8. On success { Increase wages(actor) by 3. } Result "You stack sacks.".
+      }
+      Objective living when wages(party) < 20 toward shop "Earn your living at the store.".
+      Goal false.`, { horizon: ['services', 'needs'] });
+    t.follow('living');
+    const step = t.gold[0]!, lens = t.glance.lenses!.people!;
+    expect(step.label).toBe('Take a pallet by the fire · 1 coin');
+    expect(lens.promoted.map(a => a.command)).toEqual(['talk_to(t__keeper)']);
+    expect(lens.kept?.map(a => a.choice)).toEqual([step.choice]);
+  });
   // The kept take a lens's places on its first page only: on the others its own rows keep theirs, so that what pages
   // keeps its pages (the drove landing's ways by quarter had gone from three pages to four: test/lens-rows-valid).
   it('pages its own rows as it would without them, the kept on the first page only', () => {

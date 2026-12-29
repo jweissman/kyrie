@@ -7,6 +7,7 @@ import type { Page } from 'playwright-core';
 import { SiteBuild } from '../src/cli/site-build';
 import { MonoBrowser } from './support/mono-browser';
 import { MonoDriver } from './support/mono-driver';
+import { SetOut } from './support/set-out';
 
 // The first goal is said on screen once, whatever way the opening is left (the second blind playtest, BL-04: "Your
 // first goal" was in the page's text but drawn on no screen in either run, found only in the book). No page of the
@@ -15,7 +16,7 @@ import { MonoDriver } from './support/mono-driver';
 class Opening {
   static async play(page: Page, skip: boolean) {
     await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
-    await page.click('[data-action="start"]');
+    await SetOut.now(page);
     // The opening's own first page, not the loading page that shows it while the world is made (OR-23: the same words,
     // a prologue-page too, data-mode loading); Esc there is before there is an opening to leave.
     await page.waitForSelector('.prologue-page:not(.loading)', { timeout: 120000 });

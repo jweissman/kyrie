@@ -164,9 +164,10 @@ export class ToldConsequences {
     // Led up out of the deep, and come out with it (OR-11201).
     const out = left.flatMap(c => c.kind === 'led-out' ? [`${c.name} ${Counted.several(c.name)
       ? c.lame ? 'limp' : 'come' : c.lame ? 'limps' : 'comes'} out behind you, into the open air`] : []);
-    // Would come, for more than the purse holds: what they wait for, else said nowhere.
-    const agreed = left.flatMap(c => c.kind === 'agreed' ? [`${c.name} will come for ${c.hire} coin, and you have ${
-      c.have || 'none'}`] : []);
+    // Would come, for more than the purse holds or to a company with no room: what they wait for, else said nowhere.
+    const agreed = left.flatMap(c => c.kind === 'agreed' ? [`${c.name} will come${c.hire ? ` for ${c.hire} coin` : ''}${
+      c.full ? ' once one of your companions stays behind' : ''}${
+      c.hire > c.have ? `, and you have ${c.have || 'none'}` : ''}`] : []);
     return [...this.off(left), ...joined.length ? [`${Words.listed(joined)} ${joined.length === 1 ? 'joins' : 'join'} you`] : [],
       ...parted.length ? [`${Words.listed(parted)} ${parted.length === 1 ? 'leaves' : 'leave'} you`] : [],
       ...behind, ...out, ...agreed];
@@ -232,7 +233,7 @@ export class ToldConsequences {
     const ways = left.flatMap(c => c.kind === 'opened' ? [c.name] : []);
     return ways.length ? [`${Words.listed(ways)} ${ways.length === 1 ? 'is' : 'are'} open to you now`] : [];
   }
-  private static counted(names: string[]): string[] {
+  static counted(names: string[]): string[] {
     const n = new Map<string, number>();
     for (const x of names) { n.set(x, (n.get(x) ?? 0) + 1); }
     return [...n].map(([name, k]) => k === 1 ? name : Words.many(k, Words.bare(name)));

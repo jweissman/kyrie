@@ -4,6 +4,9 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import type { Frame } from '../../src/creation/protocol';
 import type { Choice } from '../../src/presentation/choice-list';
 import { FightHand } from '../../src/frame/fight-hand';
+import { FightTold } from '../../src/frame/fight-told';
+import { CompanyMirror } from '../../src/campaign/company-mirror';
+import { CombatModel } from '../../src/ui/combat-model';
 import { PlaySession } from '../../src/session/play-session';
 import { EngineHost } from '../../web/engine/engine-host';
 import { KeptGame } from '../../web/engine/kept-game';
@@ -23,6 +26,10 @@ const yard = `
   Person hound "the grey hound" at yard { Species wolf. Level 2. }
   Person wyvern "the wyvern of the ford" at yard { Species wyvern. Level 9. }
   Initially Assert forewarned(party, hound). Initially Assert forewarned(party, wyvern).
+  Thing pane "the standing glass" at yard is scenery { State clear "A handprint shines on it.". }
+  Action glass "Face your doubles" at yard {
+    Requires state(pane, clear) and not metReflection(actor). Resolve reflection(actor).
+    On success { Assert metReflection(actor). } Result "Your faces are yours again.". }
   Action look "Look about the yard" at yard { Requires able(actor). Result "Nothing stirs.". }`;
 const [hound, wyvern] = ['band:t__hound', 'band:t__wyvern'];
 const started = async () => new Rehearsing((await Tiny.start(yard, { horizon: ['discovery', 'conflict'],
@@ -125,6 +132,29 @@ describe('a rehearsal', () => {
     expect(c.world.delta(place).changes.map(x => [x.name, x.value])).toEqual([['dreamExperience', 2]]);
     expect([c.dreamLessons, c.history.length]).toEqual([[hound, wyvern], 1]);
   }, 30000);
+  // The company's doubles in a glass of the world (returner-v3-3, P165 to P176; OR-12265): the one row of its evening
+  // that began a fight with no red on it, four on four with no Engage or Flee, and nothing said to be won by it.
+  it('is what a glass of the world shows: red on its row, asked at its threshold, by its own faces, and worth something', async () => {
+    const r = await started(), c = r.session.campaign;
+    const act = c.offered().find(o => o.name.startsWith('Face'))!.id;
+    // The glass a thing with one act in it, which is a risk: led for the marvel it is, and for the danger too.
+    const row = r.first.leaf.glance!.offer!.primary.find(p => p.choice.includes('pane'));
+    expect(row!.aspects).toEqual(['danger']);
+    expect(row!.marks[0]).toMatchObject({ kind: 'fight', brief: 'could be lost', ask: true });
+    expect(row!.marks[0]!.said).toContain('nobody is hurt by it');
+    const faces = new Map(c.partyIds.map(id => [id, { id, src: `${id}.webp`, medium: `${id}.webp` }]));
+    const shown = CombatModel.build(c.within(() => CompanyMirror.rehearsed(c, undefined, 'glass')), undefined, faces);
+    expect(shown.foes.map(f => f.face)).toEqual(c.partyIds.map(id => ({ ...faces.get(id)!, mirrored: true })));
+    const asked = await r.perform(act), was = c.partyIds.map(id => c.creatureStore.peek(id).state.experience);
+    expect(rows(asked).map(x => x.label)).toEqual(['Engage', 'Flee', 'Fight by rounds']);
+    expect(asked.combat!.foes.map(f => f.name)).toEqual(['Wenna’s double', 'Odo’s double']);
+    let end = await r.through();
+    for (let i = 0; i < 9 && end.combat!.outcome !== 'fighters'; i++) { await r.perform(act); end = await r.through(); }
+    const gained = c.partyIds.map((id, i) => c.creatureStore.peek(id).state.experience - was[i]!);
+    expect([new Set(gained).size, gained[0]! > 0]).toEqual([1, true]);
+    expect(end.combat!.after!.join(' ')).toContain(`each gain ${gained[0]} experience`);
+    expect(FightTold.end(end.combat!, end.screen)[0]!.label).toBe('What it would have cost');
+  }, 20000);
   it('is no part of the game saved, kept or left in the middle of it', async () => {
     EngineHost.keeps = true;
     const r = await started(), file = () => r.host.handle({ kind: 'checkpoint' });

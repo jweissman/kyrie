@@ -9,6 +9,7 @@ import { RegionRiddles } from '../src/world/region-riddles';
 import type { PlaySession } from '../src/session/play-session';
 import { MenuModel } from '../src/frame/menu-model';
 import { QuestionMenu } from '../src/frame/question-menu';
+import { WayOut } from '../src/frame/way-out';
 import { GlanceStage } from '../web/reader/stage/glance';
 import type { ReaderApp } from '../web/reader/reader-app';
 import { LensRows } from '../web/reader/stage/lens-rows';
@@ -74,18 +75,18 @@ describe('the speaking door, focused', () => {
     expect(MenuModel.lead(app.menu, 'exit:region__w2_stair')?.disabled).toBe('The speaking door bars the way.');
     const asked = MenuTree.question(frame, { kind: 'place', asking: door }).place!;
     expect([asked.says?.includes(question), asked.promoted, asked.page.at]).toEqual([true, 0, 1]);
-    // Four items a page, everything counted (OR-9020; doc/design/menu-items.md rules 2 and 3): two of its words,
-    // More… to the next page a row among them, never a control beside them, and the way back to the four the fourth
-    // (OR-8724), no longer the rail's. Until 21 December three words, Back and a Next page beside them: five.
-    expect(asked.rows.map(r => /^Press the word/.test(r.label))).toEqual([true, true, false, false]);
-    expect(asked.rows[2]).toMatchObject({ label: 'More…', command: 'focus:page:1' });
+    // Four items a page, everything counted (OR-9020; doc/design/menu-items.md rules 2 and 3): three of its words and
+    // More… to the next page a row among them. The way back to the four is the × in the corner, no row of it (DR-540);
+    // until 29 December two words, More… and Back.
+    expect(asked.rows.map(r => /^Press the word/.test(r.label))).toEqual([true, true, true, false]);
+    expect(asked.rows[3]).toMatchObject({ label: 'More…', command: 'focus:page:1' });
     expect(asked.controls).toEqual([]);
     expect(asked.back?.command).toBe('focus:place');
-    expect(asked.rows.at(-1)).toMatchObject({ id: asked.back!.id, label: 'Back', command: 'focus:place' });
-    // The next page: the rest of its words and Back to the page before, four at most, no More….
+    expect(WayOut.of({ place: asked })).toMatchObject({ label: 'Back', command: 'focus:place' });
+    // The next page: its last word and the tries on the door, four at most, no More… and no Back.
     const next = MenuTree.question(frame, { kind: 'place', asking: door, page: 1 }).place!;
     expect(next.rows.length).toBeLessThanOrEqual(4);
-    expect(next.rows.at(-1)).toMatchObject({ label: 'Back', command: 'focus:page:0' });
+    expect(WayOut.of({ place: next })).toMatchObject({ label: 'Back', command: 'focus:page:0' });
     expect([...asked.rows, ...next.rows].filter(r => /^Press the word/.test(r.label))).toHaveLength(4);
     expect(next.controls).toEqual([]);
     // Drawn: the riddle above its words, in the one menu.
@@ -127,13 +128,13 @@ describe('the speaking door, focused', () => {
     const o = TerminalDoable.openers(g.glance, g.screen).find(x => x.id === door)!;
     expect(TerminalDoable.heading({ opened: o.name, says: o.says }).join('\n')).toContain(question);
     expect(o.opens.filter(id => /_word\d\(/.test(id))).toHaveLength(4);
-    // Taken, the engine's question: the riddle said, its four words the first rows (OR-1301).
+    // Taken, the engine's question: the riddle said, its four words the rows (OR-1301).
     await Played.leg(session, `focus:ask:${door}`);
     const screen = ScreenModel.build(session.campaign), leaf = new TerminalScene().leaf(session.campaign, screen);
     const asked = QuestionAsked.settle(session, MenuTree.framed({ screen, leaf } as unknown as Frame));
     const f = Terminal.foreground(session, leaf.glance, screen, { question: asked });
     expect(TerminalDoable.heading(f).join('\n')).toContain(question);
-    expect(f.first.filter(l => /_word\d\(/.test(l.id))).toHaveLength(2);
+    expect(f.first.filter(l => /_word\d\(/.test(l.id))).toHaveLength(3);
     expect(f.back?.command).toBe('focus:place');
     await Played.leg(session, 'focus:place');
     expect(session.focus).toEqual({ kind: 'place' });
@@ -141,10 +142,11 @@ describe('the speaking door, focused', () => {
   it('in the runner: opened, the riddle is on the screen, every word a row, and the right one opens the door', async () => {
     const focused = said(await runner.ask(JSON.stringify({ act: door })));
     expect(focused.scene.lines.join(' ')).toContain(question);
-    // Two words, More… and Back on the first page (OR-9020: More… counted; OR-8724: Back the fourth), the other two
+    // Three words and More… on the first page (OR-9020), the way back beside them, no row of it (DR-540); the last word
     // on the next, turned to by More… as a player turns it.
     const first = words(focused.offer.primary);
-    expect(first).toHaveLength(2);
+    expect(first).toHaveLength(3);
+    expect(focused.offer.page?.back).toBe('focus:place');
     const more = focused.offer.primary.find(o => o.label === 'More…')!;
     const turned = said(await runner.ask(JSON.stringify({ act: more.id })));
     const answers = [...first, ...words(turned.offer.primary)];
@@ -152,7 +154,7 @@ describe('the speaking door, focused', () => {
     expect(answers.map(o => o.label).join(' ')).toContain(`“${answer}”`);
     const right = answers.find(o => o.label.includes(`“${answer}”`))!;
     if (!words(turned.offer.primary).includes(right)) {
-      said(await runner.ask(JSON.stringify({ act: turned.offer.primary.find(o => o.label === 'Back')!.id })));
+      said(await runner.ask(JSON.stringify({ act: turned.offer.page!.back! })));
     }
     const open = () => session.campaign.world.test(ModuleWriter.call('state', 'region__w2_riddle', 'region__open'));
     expect(open()).toBe(false);

@@ -4,7 +4,7 @@ import { FightEnd } from './fight-end'; import { FightLease } from './fight-leas
 import { FightOptions, type Standing } from './fight-options';
 import { AttackRoutine } from './attack-routine'; import { AbilityUse } from './ability-use';
 import type { CreatureStore, CreatureLease } from './creature-store'; import type { Creature } from './creature';
-import { CombatProjection } from './combat-projection';
+import { CombatProjection } from './combat-projection'; import { KindDefenses } from './kind-defenses';
 import { Content } from './content'; import { Muster, type Mustered } from './muster'; import { Expressions } from './rules/expressions';
 import { Effects, type EffectContext } from './effects';
 import { Fighting } from './rules/fighting';
@@ -39,8 +39,8 @@ export class Battle {
   // the way it came for certain (PT-10). Rounds begun, and how often the company has tried to run and been held.
   // A fight played out only to be reckoned (DangerSense's trials) keeps nothing of itself until it ends: the battle
   // never reads back what it keeps, and keeping every step had been a sixth of a forecast's time (OR-114).
-  private readonly moment?: Moment; private readonly rehearsed: boolean; private readonly muster?: Scenario['muster'];
-  private rounds = 0; private held = 0;
+  private readonly moment?: Moment; readonly rehearsed: boolean; private readonly muster?: Scenario['muster'];
+  private rounds = 0; private held = 0; private readonly made: boolean;
   // What the fight is for when it is not lives (see Morale), who stood as it began, and whether the band broke.
   // The terms it is fought on (a bout, a band that breaks), read by its reckoning (DangerSense.joining).
   readonly terms: NonNullable<Scenario['terms']>;
@@ -52,7 +52,7 @@ export class Battle {
   constructor(scenario: Scenario, seed: string, private maxTurns = 500, private lease?: CreatureLease) {
     if (!Number.isSafeInteger(maxTurns) || maxTurns < 1) { throw new Error('Invalid turn limit'); }
     if (scenario.activeTime && !scenario.rehearsed) { throw new Error('Active time requires a rehearsal'); }
-    this.moment = scenario.moment; this.rehearsed = !!scenario.rehearsed;
+    this.moment = scenario.moment; this.rehearsed = !!scenario.rehearsed; this.made = !!scenario.made;
     // A rehearsal's are made for it alone (Battle.encounter), and need no copy.
     const own = scenario.rehearsed && (!scenario.activeTime || lease);
     this.fighters = own ? [...scenario.combatants] : structuredClone(scenario.combatants);
@@ -75,7 +75,8 @@ export class Battle {
     this.commit();
   }
   // A live encounter offers the tempo at its opening. A kept ordinary move still begins an ordinary fight.
-  offerTime = false; rights?: ReadonlySet<string>;
+  // doubles: whose double each of the other side is, in a fight with the company's own (CompanyMirror).
+  offerTime = false; rights?: ReadonlySet<string>; doubles?: ReadonlyMap<string, string>;
   get activeTime(): boolean { return !!this.active; }
   private beginTime(): CombatEvent[] {
     this.active = CompanyTactics.timed(this.kit);
@@ -85,14 +86,14 @@ export class Battle {
   // muster: those who fight, made ready already (a reckoning's, for all its fights); made here for one fight.
   static encounter(store: CreatureStore, participants: Pick<EncounterParticipant, 'creatureId' | 'team'>[],
     options: Mustered & { seed: string; abilities?: ArenaAbility[]; maxTurns?: number; moment?: Moment;
-      terms?: Scenario['terms']; rehearsed?: boolean; muster?: Muster; activeTime?: boolean }): Battle {
+      terms?: Scenario['terms']; rehearsed?: boolean; made?: boolean; muster?: Muster; activeTime?: boolean }): Battle {
     const lease = store.acquire(participants.map(p => p.creatureId), !!options.rehearsed);
     try {
       const muster = options.muster ?? new Muster(store.catalog, lease.creatures, participants, options);
       return new Battle({ id: 'encounter', combatants: options.rehearsed ? muster.fresh() : [...muster.fighters],
         abilities: options.abilities ?? Content.abilities, muster,
         ...options.moment ? { moment: options.moment } : {}, ...options.terms ? { terms: options.terms } : {},
-        rehearsed: options.rehearsed, activeTime: options.activeTime },
+        rehearsed: options.rehearsed, made: options.made, activeTime: options.activeTime },
       options.seed, options.maxTurns ?? 500, lease);
     } catch (error) { lease.release(); throw error; }
   }
@@ -362,7 +363,7 @@ export class Battle {
     this.rounds++;
     const living = this.fighters.filter(f => f.hp > 0);
     const rolls = BattleRoll.initiative(living, this.expressions, this.draws,
-      { round: this.rounds, opening: this.opening, made: !!this.active });
+      { round: this.rounds, opening: this.opening, made: this.made || !!this.active });
     this.order = rolls.map(r => r.id);
     this.cursor = 0;
     this.history.push({ type: 'initiative', turn: this.turn, order: rolls }); this.expressions.keyed(`${this.rounds}:round`);
@@ -398,7 +399,7 @@ export class Battle {
   }
   private depart(f: Fighter) {
     for (const g of [f, ...this.fighters.filter(s => s.summoner === f.id)]) {
-      this.fighters.splice(this.fighters.indexOf(g), 1);
+      if (!ShakingOff.depart(g, this.context())) { continue; }
       if (!g.summoner) { this.departed.push(g); }
     }
   }
@@ -436,12 +437,12 @@ export class Battle {
       // Its turn has come: what others laid on it tells on it now, and runs down from here.
       // And a barrier it put up is down (see Pools).
       for (const s of actor.statuses) { delete s.waits; delete s.barrier; }
-      this.active?.clock.called(actor.id); Guarding.standDown(actor, this.context());
+      this.active?.clock.called(actor.id); const context = this.context();
+      KindDefenses.fastHeal(actor, context); Guarding.standDown(actor, context);
       this.finishIfEliminated();
       if (this.outcome) { return; }
       if (actor.hp > 0 && !actor.statuses.some(s => Effects.skips(s.id))) {
-        this.actions = Battle.actionsOf(actor);
-        this.impulsive(actor);
+        this.actions = Battle.actionsOf(actor); this.impulsive(actor);
         return;
       }
       // A creature that loses its turn loses the blow it was winding up.

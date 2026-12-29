@@ -5,7 +5,7 @@
 Feature: Witnesses who remember faces, names and what happened, imperfectly
 
   Scenario: A witness who heard the bell go, and is honestly wrong about who had it, owns to it when shown better
-    Spec: test/small/missing-bell.test.ts
+    Spec: test/missing-bell.test.ts
     In: the missing bell
     Test: told to the witness, has them own to it before the room, and make it good a day later
 
@@ -29,7 +29,7 @@ Feature: Witnesses who remember faces, names and what happened, imperfectly
       with its keeper in it by day, and each holds something | the builder's study, 27 December
     Spec: test/small/things-kept-shut.test.ts
     In: what a town's keepers keep shut
-    Test: is a thing each in the first town of every country, in the room they stand in, with something of theirs in it
+    Test: is a thing each in the town of every country, in the room they stand in, with something of theirs in it
     Status: closed (27 Dec, answers2-1227): the innkeeper, the merchant and the priest of every town keep one thing shut
       where they stand (settlement.kyrt's shut_ groups, seven things, drawn by the town), broken open by brawn or a bar
       or picked, with a thing of theirs in it. It is found under its room's things, never led with and never listened at
@@ -55,10 +55,31 @@ Feature: Witnesses who remember faces, names and what happened, imperfectly
     When: M22-beta, Game
 
   @OR-12682 @P3 @requirement
-  Scenario: A thing taken or mended before somebody is answered by who they are
+  Scenario: A thing taken before its owner is answered by who they are
     Wanted: Every owner says "That is mine" and is the company's enemy, a child or a captain alike (belongings.kyr's
-      owner_objects), and nobody looks up at a thing set right. Acceptance: one thing taken before three owners is
-      answered three ways, one of them without a fight; and a broken thing of somebody's, mended before them, is thanked
-      | the builder's study, 27 December
-    Status: open (27 Dec)
+      owner_objects). Acceptance: one thing taken before three owners is answered three ways, one of them without a
+      fight | the builder's study, 27 December
+    Spec: test/small/disposition.test.ts
+    In: a thing taken from whoever keeps a house
+    Test: makes an enemy of one who is stern, is let go by one who is timid, and is asked for by anybody else
+    Status: closed (28 Dec, disposition-1229): whoever keeps a town's inn, shop or shrine lets it go if they are timid or
+      outmatched, asks for it back or for its worth if they are not stern, and is an enemy if they are (roles.kyr). The
+      other owners, a captain and his hoard among them, are enemies as before. Something set right before them is OR-13171
     When: M22-gamma, Game
+
+  @OR-13171 @P3 @requirement
+  Scenario: A broken thing of somebody's, mended before them, is thanked
+    Wanted: Nobody looks up at a thing set right. Acceptance: a broken thing of somebody's, mended before them, is thanked,
+      and a thing the company broke itself and then mended is paid for by it | the builder's study, 27 December (of
+      OR-12682)
+    Status: open (28 Dec)
+    When: M22-gamma, Game
+
+  @OR-13177 @P3 @defect
+  Scenario: Ifan at Gatesend knows that Mardle's book is gone when somebody has told him
+    Wanted: The smugglers' two answers to it (iscoed-gate's ifan_unpaid and prowling_early) ask who keeps the book, a hex
+      from the counter it was taken from, and nobody has brought them word. Acceptance: each asks what Ifan has heard
+      (saidToHave), and somebody who was in {town} comes to {hamlet} with it, or the company says it to him; until then
+      he counts on his man at the customs-house | book-handed-1229, 28 December, on the coordinator's reading of DR-506
+    Status: open (28 Dec)
+    When: M22-beta, World

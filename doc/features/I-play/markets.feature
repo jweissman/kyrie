@@ -5,7 +5,7 @@
 Feature: Markets and prices
 
   Scenario: lets Trader 1 take a coin off every ware at two
-    Spec: test/small/town-standing.test.ts
+    Spec: test/town-standing.test.ts
     In: the path to companionship with the first town
     Test: lets Trader 1 take a coin off every ware at two
 
@@ -17,7 +17,13 @@ Feature: Markets and prices
   Scenario: A trader's long counter one list of the engine's, buying before selling, each row's price its own
     Spec: test/small/trade-question.test.ts
     In: trade's question
-    Test: orders the wares and the services, then the sales and what cannot be paid for, each price its row's own
+    Test: orders the haggle over them, the wares, then the sales and what cannot be paid for, each price its row's own
+
+  Scenario: A lamp's row says that the company has no oil for it before it is bought
+    Spec: test/small/lantern-lit.test.ts
+    In: a lantern bought
+    Test: without oil, says so at the sale, in the pack and in the provisions
+    Sources: impatient-presser-v3-11, P30, 28 December
 
   Scenario: The trade's page kept through a thing bought
     Spec: test/small/trade-question.test.ts
@@ -142,7 +148,7 @@ Feature: Markets and prices
 
   @OR-12210 @P2
   Scenario: A find worth coin, brought home, is led to whoever buys it, though no debt asks for the coin
-    Spec: test/small/home-with-a-find.test.ts
+    Spec: test/home-with-a-find.test.ts
     In: a company home with a find worth coin
     Test: is led to its buyer before it leaves the town, by what the thing is and what it brings, and in green
     Status: closed (26 Dec, savings-1226: kite's warrior had carried an aquamarine worth 125 past its buyer four times,
@@ -157,7 +163,7 @@ Feature: Markets and prices
     Wanted: "To Aiden's house" became "To sell the cantor's token" in the Spectrum and on a phone, where the row is too
       narrow for both, and a reader told to take the bell to Aiden hunted four presses for the house, the gold on the row
       | careful-reader-v3-13, P116 to P121, 27 December
-    Spec: test/small/home-with-a-find.test.ts
+    Spec: test/home-with-a-find.test.ts
     In: a company home with a find worth coin
     Test: keeps the place's name where the row is too narrow for both, and says the sale beside it
     Status: closed (27 Dec, cold13-1227): the row is "To Aiden's house", and lit it says "To sell the cantor's token"; where
@@ -258,4 +264,27 @@ Feature: Markets and prices
     Wanted: A thing's default price derived from its measured victory points, coherent across the catalog; an author
       may override with a reason | the owner, 7 December
     Status: open (7 Dec)
+    When: M22-beta, Game
+
+  @OR-13426 @P2 @defect
+  Scenario: The haggle stands before the wares it would lower
+    Wanted: "Haggle with Cedric", an even chance and one try, was alone on the last of five pages of his goods, past
+      every one that it would lower. It is the first row of what he sells, after the aim's own ware alone | the careful
+      reader's cold play, 29 December (v3-16, P98)
+    Spec: test/small/trade-question.test.ts
+    In: trade's question
+    Test: lists a long counter as one item, buying first, the turn to selling its own row, and Back none
+    Status: closed (29 Dec, homecoming-1229)
+    When: M22-beta, Game
+
+  @OR-13427 @P2 @defect
+  Scenario: A favour that lowers a trader's prices is offered before the sale it would lower
+    Wanted: "Tell Cedric of the hides" stood first in his talk only when everything had been bought, and he thanked the
+      company with kinder prices that it had no more use for. While it would bring his prices down it stands before
+      Trade and before what is sold there, after what the page led to him for | the careful reader's cold play, 29
+      December (v3-16, P105)
+    Spec: test/small/noticed-by-a-calling.test.ts
+    In: what a calling notices
+    Test: is what a trader's talk opens on, before Trade and what they ask to be asked, while it would lower their prices
+    Status: closed (29 Dec, homecoming-1229): read from the act's changes in this world, not by its name (Knowing.cheaper)
     When: M22-beta, Game

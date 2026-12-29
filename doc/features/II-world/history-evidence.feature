@@ -16,3 +16,15 @@ Feature: History that leaves evidence in places, things, writings, customs and p
       keeping its etymon and reason as a fact a learned character or a book can tell; generation reading names'
       meanings back into geography and history (V-language causal-generation)
     Status: open (21 Dec): recorded, not activated; in no slice or queue
+
+  @OR-13438 @P2 @defect
+  Scenario: Who made the deep place under the old woods is one people, in its halls, on its marks and in the history
+    Wanted: the Stone-Singers sang the halls out of the rock and "used no chisel", and the marks at the door said that their
+      makers had "dressed limestone": of a people the country's history had not, it was told as the first people's that it
+      had | the impatient presser's cold play, 28 December (v3-11, P59, P130)
+    Spec: test/deep-makers.test.ts
+    In: the makers of the deep under the old woods
+    Test: are one people, on the marks at its door and in the history they teach
+    Status: closed (29 Dec, first-rooms-1229): Histories.of. They are a third people of such a country, with a name of their
+      own over the door and two facts of its history, how they lived and how they ended
+    When: M22-beta, World

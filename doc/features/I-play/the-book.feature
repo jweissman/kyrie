@@ -5,7 +5,7 @@
 Feature: The Book that grows to hold skills, abilities, perks, knowledge, a company and distinctions
 
   Scenario: holds each bond in the book's bonds, the screen's rows every client draws on the character's page
-    Spec: test/small/town-standing.test.ts
+    Spec: test/town-standing.test.ts
     In: the path to companionship with the first town
     Test: holds each bond in the book's bonds, the screen's rows every client draws on the character's page
 
@@ -148,10 +148,35 @@ Feature: The Book that grows to hold skills, abilities, perks, knowledge, a comp
       do not say
     When: M22-beta, World
 
-  Scenario: asks every entry it links to (?entry=) of a page that reads it as an entry
+  Scenario: leads every link to an entry to that entry's own page, and to every entry there is one
     Spec: test/small/encyclopedia-reading.test.ts
     In: the book apart's links
-    Test: asks every entry it links to (?entry=) of a page that reads it as an entry
+    Test: leads every link to an entry to that entry's own page, and to every entry there is one
+
+  Scenario: gives a pressed link the entry alone, never its chapter
+    Spec: test/small/encyclopedia-reading.test.ts
+    In: the book apart's links
+    Test: gives a pressed link the entry alone, never its chapter
+
+  Scenario: sends each mark at the size it is drawn, in the paper's ink already, a name's as a ground its class gives
+    Spec: test/small/encyclopedia-emblems.test.ts
+    In: the encyclopedia organised by them (OR-7171)
+    Test: sends each mark at the size it is drawn, in the paper's ink already, a name's as a ground its class gives
+
+  Scenario: lays the paper on one layer behind the page, its slow mottle a picture, alike in every book
+    Spec: test/small/books-material.test.ts
+    In: the books' material
+    Test: lays the paper on one layer behind the page, its slow mottle a picture, alike in every book
+
+  Scenario: sets an entry among those it stands among, and a weapon beside its like
+    Spec: test/small/encyclopedia-reading.test.ts
+    In: the book apart's links
+    Test: sets an entry among those it stands among, and a weapon beside its like
+
+  Scenario: takes an old address of an entry, of its chapter, to its page
+    Spec: test/small/encyclopedia-reading.test.ts
+    In: the book apart's links
+    Test: takes an old address of an entry, of its chapter, to its page
 
   @OR-11470 @P1 @requirement
   Scenario: Every entry of the books is set by one anatomy
@@ -438,5 +463,48 @@ Feature: The Book that grows to hold skills, abilities, perks, knowledge, a comp
       its marks, written out at every entry, and 66 its contents; a trial sends 7.2 MB, with a map of 6.1 MB beside
       it. Accepted where no page is over 500 KB, a trial sends under 2 MB, and every page has been looked at, 1280
       and 390 wide
+    Note: Measured in a browser on this machine, 29 December, nothing mended yet. The site was served from the machine
+      itself, which had other work, so a difference under a fifth says nothing; each time is the middle of five to seven
+      readings, and a phone is 390 wide with its processor held to a quarter of its speed. Compressed bytes, then elements:
+      spells 1,138 KB (155 sent), 18,732; lives 571 (59), 11,259; creatures 508 (72), 9,734; arms 488 (67), 9,820; the
+      planes, the least of them, 66 (17), 245. First drawn in 170 to 240 ms at 1280 and in 150 to 190 at 390, on a phone in
+      150 to 350: that is not where the weight is felt. Ready to be used: spells 286 ms (a phone 1,200), arms 299 (1,112),
+      lives 279 (761), creatures 264 (834), the planes 93 (443). The filter's first letter: spells 74 ms for 734 rows (459),
+      arms 45 for 443 (288), lives 34 for 277 (163), creatures 27 for 209 (114); "fire" 2 to 9 (10 to 47); cleared, 23 to 45
+      (88 to 225). The three heaviest causes, each by the page measured again without it, turn about:
+      (1) An entry read alone is read out of its whole chapter, at every press of a link: for one spell, 1,138 KB and 18,732
+      elements to show 86. Sent by itself it is ready in 65 ms where it was 162, and on a phone in 228 where it was 674.
+      (2) The marks' pictures. Each is 256 px square and some 30 KB, drawn at 22 px beside a name, and those near the head are
+      sent with the page: 41 of the arms' 43 pictures, 1.15 of their 1.23 MB. Without its pictures the page of arms is ready
+      in 176 ms where it was 295, and on a phone in 657 where it was 1,126, first drawn in 151 where it was 356; spells, with
+      five marks, in 893 where it was 1,124.
+      (3) The paper's grain, two patterns of noise (Folio, and books.css in the game) worked out again under every part of the
+      page drawn: painting the spells as they come takes 306 ms with it and 83 without at 1280, 216 and 38 at 390; arms 220
+      and 54, 167 and 36; and fifteen screens of the spells scrolled 793 and 280, 386 and 196.
+      Next after them, the entries nobody has come to: with none sent, spells are ready on a phone in 792 ms and arms in 745;
+      and the filter's first letter, which makes a row for every entry that has it. Without the words of the cards that open
+      beside a link, or the drawn marks, little changed. Scrolled, no frame took over 32 ms and the middle one took 17, so
+      the page has no need to have its rows made by script as they come into view.
+      Mended since, each read again beside the page as it was, turn about, three times each way:
+      (1) Every entry has a page of its own, written at the build (ability-fireball.html, 4 KB at the middle of them and 22 KB
+      at the most), and the styles and script such pages share are a file kept by the browser. A spell pressed in its chapter
+      sends 12 KB where it sent 155, sets out 88 elements where it read 18,732, and is ready in 32 ms where it was 142, on a
+      phone in 115 where it was 544. A thing in the pack, asked of the front door, is read on a phone in 283 ms where it was
+      807, and a name linked in a scene goes past the front door to its entry. The site is 3,144 files and 13 MB the larger
+      (2) The build writes each mark at 64 pixels beside a name (2 KB) and 128 at a head (7), in the paper's ink, so that no
+      filter lies over any, and a name's is a ground its class gives: an element of its own had asked for its picture anew
+      at each of 589 names, which was more of the wait than the pictures' bytes. A phone's contents, laid out open and then
+      shut at the page's end, are shut as they are met. The page of arms is ready on a phone in 636 ms where it was 928 (five
+      times each way), at 1280 in 236 where it was 312, and sends 325 KB where it sent 1,462; spells on a phone in 747 where
+      it was 874. In the frame the book's cards still draw the game's own pictures
+      (3) The paper is laid once, on a layer of its own that nothing scrolls, and its slow mottle is a picture of 10 KB drawn
+      by the same noise (scripts/book-vellum.ts); the look is the old one to three levels in 255. Painting the spells as they
+      come takes 120 ms at 1280 where it took 268, and 62 at 390 where it took 303; arms 137 and 268, 111 and 210. Fifteen
+      screens of the spells scrolled, 112 and 779, 154 and 536; of arms, 123 and 506, 175 and 477. The machine was busy: nine
+      more readings of the spells at 1280 gave 158 where the old gave 333, the best of them 109 and 236. The game's own pages
+      of the book, 125 and 498 at 1280, 39 and 342 at 390. With a flat paper the spells took 105: the rest is the words
+      Left: seven more readings of the spells at 1280 gave 134 where the old gave 283, so 120 is not yet surely met, and what
+      is over it is the words and the fine grain; two pages are over 500 KB, the spells 1,110 and lives 540, for the entries
+      nobody has come to; and a trial still sends 7.2 MB
     Status: open (28 Dec)
     When: M22-beta, Game

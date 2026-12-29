@@ -1064,7 +1064,7 @@ Feature: Incremental computation
   Scenario: Who has the resting page's four rows is one list of named claims over the engine's offer
     Spec: test/small/four-seats.test.ts
     In: the resting page's four rows
-    Test: are seated by each claim once, the offer cut before any takes a place, the ways on after a danger and a way out last
+    Test: are seated by each claim once, the offer cut before any takes a place, the ways on after a danger and a way out, the ways gathered last
     Sources: OR-11507; asks/2026-12-25-hotspots.md; DR-429; old and new alike at every page the specs' play comes to
 
   @OR-9140
@@ -1560,15 +1560,92 @@ Feature: Incremental computation
 
   @OR-13133 @P1 @requirement
   Scenario: The worst page of a led life waits for no more than 150 ms of fights
-    Wanted: OR-13131 leaves twelve pages of 285 that wait for more than 150 ms of fights, the worst of them two
-      seconds. They are the page after two hours waited, in which the candle and the armour of a spell go out (s4's mage:
-      774 fights); a site's far rooms asked of for the first time once the band before them is dead (s0's monk: 462 and
-      324); one who joins or comes in during the night (192 to 240); and a story written between two pages, which makes
-      the catalog anew and lets every forecast kept of the old one go (288). A fight costs 2 to 2.5 ms on this machine,
-      97 parts in 100 of it the fight itself and none of it set-up made again, so 150 ms is some 70 fights; and one band
-      whose fight sits on a line plays all 192, some 400 ms. So no asking of less mends it: what is wanted is that more of
-      it is read ahead (the hours an act would take; the rooms past a band as if it were dead), that a story put in keeps
-      the forecasts of the bands it does not touch, or that a fight costs less (OR-10430) | OR-13131's remainder, 28 December
+    Wanted: OR-13131 left the pages that a story put in, an act's own time, a road or a cure made slow, and OR-13220 to
+      OR-13222 mended those: over 60 steps each of s0's monk, s1's warrior and s4's mage, read as a player reads, the pages
+      play 1,626 fights for 5,304, and 7 of 193 wait for more than 150 ms of them (some 70 fights) where 16 did, the worst
+      of them 492 for 1,020. What is left cannot be known on the page before: the last exchange of a fight, where it hurts
+      one of the company (492); somebody met on the road the moment a wait brings them (288); who comes in by night (222
+      and 180: OR-13224); the first rooms of a level come to (156, 126); and a way gone and a candle lit in one press (96).
+      In each the most of it is one band whose fight sits near a line and plays all its 192. Asked at once, with nothing
+      read ahead, the same three lives' 194 pages play 11,064 fights for 13,548 since a page weighs only what one of its
+      rows turns on (the scenario below), and every page is the same; the worst plays 588 for 636. Of what is left there a
+      third is the words of rows that say how a fight heard ahead would go, and a third what holds the company from the
+      rest of a site, where every room of it is held. A pause long enough for the stories come near to be taken up
+      (EngineTakeUp.run) is not counted in the 1,626: with it the lives take other turns, and their pages play 5,334
+      fights, the worst 636; why what was weighed before is asked again there is the next to find. So what is wanted is a
+      fight that costs less (2 to 2.5 ms on this machine, no part of it standing out), or a page that may be read before
+      the odds of what is not beside the company are in | OR-13131's remainder, 28 December
+    Status: open (28 Dec)
+    When: M22-beta, Game
+
+  Scenario: A page plays out the fights that one of its rows turns on, and no others
+    Spec: test/small/least-weighed.test.ts
+    In: the fights a page has no need of
+    Test: are not played for the rooms nearer than the quiet one that the rest of a site is gone to by
+    Sources: OR-13133; fightpage-1230, 28 Dec
+
+  @OR-13220 @P1 @defect
+  Scenario: A story put in between two pages lets no forecast go but those it changes
+    Wanted: A forecast was kept by the whole catalog its campaign was installed with, and a story taken up between two
+      pages makes that anew, so every fight weighed before it was weighed again on the page after it: 288 fights over s4's
+      mage, for a story of a man on the road whom none of those fights had in them | reading what each page of a led life
+      plays, 28 December
+    Spec: test/small/forecast-keyed.test.ts
+    In: a forecast kept by what it depends on
+    Test: stands as a story brings kinds nobody there is or holds, and is made again for one of theirs made otherwise
+    Status: closed (28 Dec, fightpage-1229): a forecast is kept by the kinds its own fighters are of, wear, use up and
+      carry, each as its campaign makes it (ForecastKinds), and by the setting's catalog (ForecastKeys.rules). The dice
+      of its fights are keyed as they were, so no word changes. Without it the spec plays 150 fights for none
+    When: M22-beta, Game
+
+  @OR-13221 @P1 @defect
+  Scenario: Whether the one who plays would fall in a fight is settled by as few of its fights as settle that
+    Wanted: Where the page keeps from leading back into a room (Guarded.felling), it wants to know only whether the one
+      who plays would fall there, and it asked for the whole forecast: up to 150 fights more, to part odds near nine in ten
+      that no word of the page then said | reading what each page of a led life plays, 28 December
+    Spec: test/small/forecast-asks.test.ts
+    In: whether a fight asks before it is begun
+    Test: says whether she would fall as the whole does, by fewer of its fights
+    Status: closed (28 Dec, fightpage-1229): a question of its own (DangerSense.fells), its yes held to the one in ten
+      thousand that a fight's asking is held to (OR-13132). Neither parts from the whole reckoning in any of 513
+      different fights that eight lives' pages asked of, by 54 and 53 fights a band where the whole plays 87; and the walk
+      into the barrow holds both, band by band (test/danger-verdict)
+    When: M22-beta, Game
+
+  @OR-13222 @P1 @defect
+  Scenario: The page after hours waited, a road gone or a cure is not waited for
+    Wanted: OR-13131 weighed the bands ahead for a company rested, joined, lit or come out of a fight, and an act that did
+      nothing to the company still left it another by the time it took: two hours waited in which a candle and Mage
+      Armour went out, 774 fights on s4's mage; a road at the end of which s0's monk was weary, 330; and a cure guessed
+      at by dice not its own, 792 played for nobody | reading what each page of a led life plays, 28 December
+    Spec: test/small/standing-led.test.ts
+    In: the bands about a company, once the time of an act has left it otherwise
+    Test: are weighed by fights played before the hour their ward runs out in
+    Status: closed (28 Dec, fightpage-1229): the company is foreseen as what the page leads with would leave it: at the
+      place it goes to, by the dice the act will throw (Campaign.fieldSeed), and with what will have run out by then run
+      out, weary or hungry as the world's own rules have it (StandingAhead). A fight about to be won is weighed for from
+      three fifths of the foes' life, not half. Without it the spec's four acts play 168, 168, 180 and 240 fights at the
+      page after them, for none. The host plays the more for it while the player reads: 59,910 fights over the 180 steps
+      of OR-13133 for 42,835, and none of its steps is longer than it was
+    When: M22-beta, Game
+
+  @OR-13223 @P2 @defect
+  Scenario: A charm taken into the pack is in the forecast of the fights it works in
+    Wanted: What works for its bearer unworn (a black card, thieves' tools) was no part of what a forecast is kept by, so
+      a fight weighed before one was taken was told as it stood without it until something else about the company
+      changed | found with OR-13220, 28 December
+    Spec: test/small/forecast-keyed.test.ts
+    In: a forecast kept by what it depends on
+    Test: is made again for a charm taken into the pack, and not for a thing of no use in a fight
+    Status: closed (28 Dec, fightpage-1229): what works carried is named in the forecast's key (ForecastKinds.borne)
+    When: M22-beta, Game
+
+  @OR-13224 @P2 @requirement
+  Scenario: Whoever will have come in by morning is weighed before the night
+    Wanted: Newcomers to a site are drawn as the watches of a night pass, so no page before it can weigh them, and the
+      page after it does: 180 fights on s1's warrior and 222 on s4's mage, up to 192 of them of one band on the line of
+      falling one time in ten. Wanted is that the night's comings are drawn ahead by the dice they will be drawn by, or
+      that the night itself weighs them as it passes | OR-13133, 28 December
     Status: open (28 Dec)
     When: M22-beta, Game
 
@@ -1590,10 +1667,10 @@ Feature: Incremental computation
     Test: are weighed by fights played before a fight is won
     Sources: OR-13131; forecast2-1229, 28 Dec
 
-  Scenario: A company come out of a fight is weighed once the fight is half won, and its foes as down
+  Scenario: A company come out of a fight is weighed once the fight is near won, and its foes as down
     Spec: test/small/standing-ahead.test.ts
     In: the bands about a company, once an act has left it otherwise
-    Test: are weighed of a company come out of a fight only once the fight is half won, and of its foes as down
+    Test: are weighed of a company come out of a fight only once the fight is near won, and of its foes as down
     Sources: OR-13131; forecast2-1229, 28 Dec
 
   Scenario: A fight played out only to be reckoned is the fight itself, event for event
@@ -1696,6 +1773,32 @@ Feature: Incremental computation
       running kept as a set; each command, an undoing, a replay and a resuming held to the whole reading; the reads
       counted, and the first frame and an act pressed at once timed old and new in pairs | the review of 28 December,
       step 5 (DR-505); design-lazy-activation.md
+    Status: closed (29 Dec, hour-1231): the digest keeps its words for each creature and the clock whether a condition
+      of it runs, each by the creature's version (EachCreature), and a commit asks whose each thing is of what was kept
+      as records were written (ItemOwners), no longer of every creature. An hour waited reads none it does not move,
+      where it read 909 of s0's 910 and 780 of a1's 781, each world installed whole, and ends in the same digest. The
+      digests of an hour take 0.16 ms on s0 and 0.13 on a1, where they took 1.2 and 1.0. Over a round (s0's cleric,
+      106 presses, out, down, home, a sale and down again) the three take 114 to 154 ms, where they took 390 to 483; the
+      round is some 50 s here, so no wait is shorter by what a player could notice: neither the hour's page, the first
+      frame, an act pressed at once nor the worst press moved
+    Spec: test/small/each-creature.test.ts
+    In: what an hour waited reads of the creatures there are
+    Test: is nobody it does not move, and the torch burns down as it did
+    When: M22-beta, Instruments
+
+  @OR-13416 @P3 @requirement
+  Scenario: The followed aim's leading is kept from one turn to the next where nothing it turns on has changed
+    Wanted: The way an aim leads next is kept for one state of the world alone, so the aim followed is led afresh after
+      every act. Of 218 leadings in 60 presses of talirawe's warrior, 126 came out as they last did from that place, and
+      123 of 165 in 60 of the s0 cleric's; kept by the reads they note, 3 and 12 would have held, none of them wrong,
+      for a leading notes 'everything' wherever it reads the company's readout. What it turns on besides the
+      world's rows, and why nothing notes it: the log (campaign.history, by the places visited and what the company
+      recalls), which no reading records; what is on offer (campaign.offered, in the givers passed and an aim's means),
+      which records nothing; and the company's strength and who is about (campaign.readout, in the giver's bands, the
+      sense of danger, the stranded and the carriers), recorded only as everything there is. Wanted: each of the three
+      read by its parts and noted, and then the leading kept by its reads; every leading kept held to the one worked
+      out afresh, over whole lives, and the leadings and the trial fights of a round counted before and after | the
+      leadings counted for OR-12624, 28 December
     Status: open (28 Dec)
     When: M22-beta, Instruments
 
@@ -1707,3 +1810,238 @@ Feature: Incremental computation
       faulty, and no second parse | the review of 28 December (DR-506); module-bundle.ts, ModuleShadow.text
     Status: open (28 Dec)
     When: M22-gamma, Instruments
+
+  @OR-13450 @P3 @requirement
+  Scenario: An act shut where the company stands is not asked of again until what shuts it is there
+    Wanted: The golden walk's fifty-two turns with no journey take 87 ms at the median (the night of 28 December,
+      against 30 aimed at). Listed by what is worked out again there though nothing it reads has changed since the
+      turn before, with what each took at the median and what would keep it: an act of somebody elsewhere, asked again
+      by every reader of what may be done, 1,082 schemas a turn, kept by who or where shuts it; what would further the
+      aim, 5.0 ms, by the frame's rows; the lines seen where the company stands, 2.9 ms, by what they read of the
+      world; who has put a question, 2.7 ms, by the module's rules; who goes about there, 2.1 ms, by the place and
+      what they read; and the rules and lines of the whole world gone through for the two or three a turn told of,
+      some ten times a turn, by an index of the list. Wanted of these, first: each schema asked again only once the
+      one it wants, or the place it is done at, is where the company is | the still turn's profile, 29 December
+    Status: closed (29 Dec, still-1229): KeptGroundings files a shut schema by what shuts it (PresenceGate.bars), and
+      goes through those due alone. Schemas asked in a still turn of the walk: 1,082 and now 86. With OR-13451 and
+      OR-13452 the fifty-two turns take nine tenths of what they took (0.90 line by line, 0.93 of the processor's
+      time; medians 186 and 163 ms), four times beside the branch they stand on at one moment, on a busy machine: 87
+      ms there would be about 80. The 60 ms hoped for of these three is not met. What is left is spread thin, no one
+      thing worked out again taking more than a few ms. The heap after the start and the first page is the same (231
+      MB). The sixty-one pages of the walk are the same
+    Spec: test/small/still-turn.test.ts
+    In: a turn in which nothing is changed but the hour
+    Test: asks nothing of the acts of whoever is elsewhere, which are open again once they are come to
+    When: M22-beta, Instruments
+
+  @OR-13451 @P3 @requirement
+  Scenario: What a turn told of is looked up among the world's rules and lines, never searched for
+    Wanted: A world's rules, lines and acts are some thousands, and an act tells of two or three; each reader of what
+      was told went through them all, some ten times a turn. Wanted: each found by its id, by the fact it teaches, by
+      its place or by what an act comes to, of a list read once | the still turn's profile, 29 December
+    Status: closed (29 Dec, still-1229): kyr-lang's LineIndex, read once for a list and again where it has grown, in
+      place of eighteen searches; and PutQuestions.by, read of the rules once. Two indexes of a module's queries by
+      name are gone into the third (QueryIndex)
+    Spec: test/small/still-turn.test.ts
+    In: a turn in which nothing is changed but the hour
+    Test: goes through neither the rules nor the lines of a place to find those it told of
+    When: M22-beta, Instruments
+
+  @OR-13452 @P3 @requirement
+  Scenario: What two readers of one page ask is worked out once
+    Wanted: The attention and the glance each worked out what would further the aim; the act's telling and the page,
+      each what is seen where the company stands; every act that takes its time, who goes about there. Wanted: each
+      once, and again only where something it read is written | the still turn's profile, 29 December
+    Status: closed (29 Dec, still-1229): AimLeads.advances is kept by the frame's rows, Nearby.seen and Goers.about by
+      what they read of the world (WorldMemo)
+    Spec: test/small/still-turn.test.ts
+    In: a turn in which nothing is changed but the hour
+    Test: reads what is seen there no more, and works out once what would further the aim
+    When: M22-beta, Instruments
+
+  @OR-13446 @P2 @defect
+  Scenario: The glance of a page drawn in a fight plays no other fight out
+    Wanted: As a fight begins, the glance of its first page works out what the place it is in leads to, none of which that
+      page draws: whether the rooms an aim waits in can be won (HeldLead, AimAside, Guarded, DangerSense), each played
+      out by the dice. Three such pages of bakoru's thief waited 2.9, 1.3 and 4.5 s on this machine (the howe's
+      forecourt, the water-stair, the sluice-niche). Wanted: while a fight waits for its turn (Campaign.fighting), the
+      glance works no lead of the place out | the led lives' fight pages timed, 29 December
+    Status: closed (29 Dec, fightfirst-1229): a page drawn while a fight waits for its turn has the telling, the
+      toasts and the instruments alone (Glance.led): no glance, no aim pulled next, no way out. Nothing that draws a fight
+      read them. The spec, of two rooms and one aim, counts twelve fights played without the mend and none with it.
+      Proven of the glance alone: a first page may still play fights out elsewhere, and the page after a fight works its
+      place's leads out as before, so a wait the glance had spent is met there where nothing had been kept of it. What is
+      left, with bakoru's pages timed old against new, is OR-13453
+    Spec: test/small/fight-page-alone.test.ts
+    In: a fight's page
+    Test: plays out no fight of another room, and leads on from its place once it is over
+
+    Status: open (29 Dec)
+    When: M22-beta, Instruments
+
+  @OR-13453 @P2 @defect
+  Scenario: A page plays few fights out to say whether the rooms about it can be won
+    Wanted: Whether a room can be won is reckoned by playing its fight out with the dice (DangerSense), and a page may
+      wait for hundreds of them. Bakoru's thief led for 120 presses, before OR-13446 and with it, once each, side by
+      side on a busy machine; the fight's first page, then the page after it, with the fights each played out: the
+      forecourt, first 6.3 s of 204 and now 5.8 s of 192, after 0.5 s of none and now 0.6 s of 12; the water-stair,
+      first 4.0 s of 138 and now 0.1 s of none, after 0.4 s of none and now 3.7 s of 114; the sluice-niche, first 12.3
+      s of 330 and now 0.1 s of none, after 0.4 s of none, both; the wheel-room, first 0.4 s of 30 and now 0.1 s of
+      none, after 0.6 s and 0.5 s of 84, both. Of 110 acts with no fight taken turn by turn, 12 had a page of over a
+      second: into the halls at Whitewatch 6.9 s of 210; a flame changed at the water-stair 5.1 s of 156; a hand hired
+      at the ford 3.4 s of 198; the wheel wound 3.3 s of 78; the lintel read 3.2 s of 108; a wait 2.7 s of 180. The
+      whole life played 1,770 on the pages after its acts, 192 on fights' first pages. Who asked for those 1,770: what
+      is left of a site (SiteRest) 816, the way in to a site's rooms (SiteOutsides) 288, what an aim waits behind
+      (AimAside) about 280, the ways a wait leads by (WaysLed) 180, a row's own forecast 138. Wanted: a verdict is
+      kept by what it turns on, the company as it would fight and that room's foes, asked only of rooms the page draws
+      or leads by, and played no further than it is plain; the verdicts a page draws stay as they are | bakoru:thief
+      led, 29 December
+    Status: closed (29 Dec, reckon-1229): what turns on several fights (a site to go into, a way to go by, a room to
+      be come to) is asked of them all at once, each played a little way before any is played further, and answered by
+      the plainest (OpenQuestion); why an aim waits is worked out only where it is told (AimReason); and a condition
+      that no fight asks anything of, letters read or a lock opened, is no part of who fights (Flames.idle). Four led
+      lives of 260 acts, no time taken to read a page: 3,780 fights on their pages before and 2,946 now, the same in
+      every row and word of all 260. Nearly all that is spared is bakoru's thief's, beside a howe near the line of her
+      company's odds: 1,866 and 1,080. Kite's cleric's were 1,854 and are 1,806; the other two lives have few. Hers
+      timed three times by turns with the old, on a busy machine: Whitewatch, 6.8, 4.1 and 3.4 s, now 0.3 s each; the
+      flame changed, 7.3, 3.7 and 2.5 s, now 0.9, 0.6 and 0.7; the hand hired, 2.0, 1.8 and 1.3 s, now 0.3, 0.3 and
+      0.4; the wheel wound, 2.9, 2.3 and 1.5 s, now 0.8, 0.5 and 1.0; the forecourt, 5.9, 5.4 and 3.5 s, now 2.8, 1.7
+      and 2.3. Acts with a page of over a second: 8, 8 and 7 of 109, now 5, 4 and 4. Two verdicts move, neither on
+      those pages. A site is warned of ("the first fights in there are more than you can take") where each of its
+      first three bands is beyond the company by two dozen of its fights, those that leave it open taken by the side
+      of the line they lie on, no longer by the last of 192: of 103 ways in that were warned of, at forty starts, five
+      no longer are, and four more now are (still-1229; taken as not beyond the company wherever two dozen left it
+      open, as reckon-1229 first had it, twenty lost their warning). Each room is still barred by its own. And a fight
+      is told the same with such a condition as without: one who had read old letters had been told that, now
+      lettered, a fight was no match for them. What still waits is OR-13455
+    Spec: test/small/least-weighed.test.ts
+    In: a question of several fights
+    Test: is answered by the plainest of them, wherever it stands
+    When: M22-beta, Instruments
+
+  @OR-13454 @P2 @defect
+  Scenario: The bands about the place a page leads to are weighed while the page is read
+    Wanted: While a player reads, the host plays ahead what the next page may ask, for the company as the page's
+      leading act would leave it: the bands about where it stands, and those pages have lately asked of. The first
+      thing a page at the end of a road asks is whether to lead in among whoever is a step on, and those may be
+      neither: Moss Mound, come to by bakoru's thief after four seconds of reading, played 198 fights and took 1.7 s.
+      Wanted: the bands a step on from the place led to are weighed ahead too | OR-13453's lives, read at leisure, 29
+      December
+    Status: closed (29 Dec, reckon-1229): ReckonedAhead.about. With four seconds to read each page, the four lives of
+      OR-13453 play 690 fights on their pages, where they had 1,162 on main and 882 with OR-13453 alone; Moss Mound's
+      are 6. No more are played ahead for it, 28,741 for 29,243, for most were to be played on some page; and no page
+      changed
+    Spec: test/small/standing-led.test.ts
+    In: the bands about a company, once the time of an act has left it otherwise
+    Test: are weighed before the place the page leads to is come to, where they are about that place alone
+    When: M22-beta, Instruments
+
+  @OR-13455 @P2 @defect
+  Scenario: A page that asks of a fight near a line of its odds is drawn without a wait
+    Wanted: Where a fight's odds lie near the line a verdict turns on, up to 192 of it are played to tell. After
+      OR-13453, for a player who reads no page: kite's cleric waits on 192 at the pillared hall, 180 in the bailey,
+      162 in the gate-passage and 150 in the toll-hall, 0.7 to 2 s each on a busy machine; bakoru's thief on 198 at
+      Moss Mound and 114 at the water-stair, 1.5 to 2.9 s. Two pages play more than they did: the marks read at the
+      water-stair 84 for 60, and Moss Mound 198 for 180. Who asks now, over the four lives: the way out past a band
+      (WayPast) 858, a row's own forecast 528, the rest of a site (SiteRest) 630, a way further in (WaysLed) 192. For
+      one who reads four seconds, those left are a fight's: the page after it, of a company that came out otherwise
+      than was foreseen (138, 84 and 66), and the water-stair's 114. Not yet weighed: how many verdicts move if one
+      near the line is settled by 96; what a fight costs, 5 to 27 ms, by who is in it; and leaving the ground out of a
+      fight's key where nobody in it reads it. Wanted: no page of a led life plays more than 60, and the verdicts that
+      move are listed | OR-13453, 29 December
+    Status: closed (29 Dec, nearline-1229): what a page weighs is fewer; where each stops is kept. WayPast weighs a
+      band on the way out only where another way goes round it, and whoever is on the way out only of a company the
+      page could lead out by them: over the four lives and 392 pages the acts wait on 3,432 fights, where they had
+      3,804, and every page is the same. A looser stop was measured over the forty starts and the led lives (3,918
+      fights led, 17,316 of the forty), a verdict that names death or the company's end left exact. Settled by 96, it
+      saves 192 and 204, and three verdicts move (1 led, 2 of the forty); a no said sooner alone (z 1.28), 306 and
+      540, and none moves; a yes so too, 408 and 876, and two move. Yet what a page asks of a fight then
+      parts from what the same page says of it (test/small/forecast-asks: 2.3 in a thousand where one is held), so the
+      stop is as it was. What is still played near a line is OR-13498
+    Spec: test/small/least-weighed.test.ts
+    In: a question of several fights
+    Test: that no way goes round is not asked, and is once another way is open
+    Test: that the way out goes by is not asked of a company led the other way
+    When: M22-beta, Instruments
+
+  @OR-13498 @P3 @defect
+  Scenario: The words told of a fight near a line of its odds cost a page no wait
+    Wanted: A row that tells how a fight would go plays up to 192 of it where its odds lie near a line of its words, 5
+      to 28 ms each by who is in it: kite's cleric waits on 192 at the pillared hall. To stop sooner saves a tenth and
+      parts what the page asks from what it says (OR-13455). To weigh: a fight itself made cheaper, the ground left
+      out of a fight's key where nobody in it reads it, and the words told in two readings, the odds first and the
+      line once it is known. Wanted: no page of a led life waits on more than 60 | OR-13455, 29 December
+    Status: open (29 Dec)
+    When: M22-beta, Instruments
+
+  @OR-13486 @P1 @defect
+  Scenario: Each of a new life's first ways settles in under 300 ms
+    Wanted: test/input-answered-browser holds each of the first three ways of a new life under 300 ms, and is red on CI
+      now and then: at caff0e6444 (On demand 52550055178) twelve lives on six runners took 356, 325 and 303 ms on the
+      mean, steadied, the worst 460, and one life of the twelve was under it | the coordinator, 29 December
+    Status: closed (29 Dec, firstway4-1229): read twice in a row with the scenarios below, twelve lives each
+      (52579907708, 52581185487): 256, 242 and 244 ms, then 240, 229 and 229, the worst way 291 and 290, none over. The
+      readings between: 314, 279 and 302 with the first three below (52550024541); 266, 256 and 247 with the first
+      five and the texts apart (OR-13481; 52558596167), eleven of twelve; 253, 239 and 235 with the next
+      (52565512727, 52567449672), twenty-three of twenty-four; and eleven of twelve again (52573090760), the one 307.
+      Of a way at 390, by its parts at their medians: 155 to 181 ms the engine's, 21 to 36 the page's drawing, 4 to 7
+      from drawn to idle, and 26 to 51 before the press reaches the page, where the harness finds the row and waits for
+      it to hold still: that last had been taken for the page's. The two last scenarios style a third to a half less to
+      draw a way, and move the clock by less than two readings of the same build differ
+    Spec: test/input-answered-browser.test.ts
+    In: every input answered at once
+    Test: at 1280x800: an act, a talk and its reply at once, and a journey at one press, once
+    Test: at 390x844: an act, a talk and its reply at once, and a journey at one press, once
+    When: M22-beta, Instruments
+
+  Scenario: A place of many rows is not laid the same way twice as its pages are made two
+    Spec: test/small/place-rows-gathered.test.ts
+    In: a place that nothing makes two pages
+    Test: is not laid the same way twice, and the mark of each of its rows is read once for all the ways
+    Sources: OR-13486; firstway-1229, 29 Dec
+
+  Scenario: The ways known from a place not yet walked to are searched ahead of the step there
+    Spec: test/small/page-ahead.test.ts
+    In: the page of a way on, read ahead of the step that comes to it
+    Test: has the ways known there already, and searched: the step searches none again
+    Sources: OR-13486; firstway-1229, 29 Dec
+
+  Scenario: The map's chart is planned a few places at a time, a press heard between them
+    Spec: test/small/chart-laid.test.ts
+    In: the map's chart, sent apart from its frame
+    Test: is planned a few places at a time, a press heard between them, and once each
+    Test: is kept while nothing it read is written, and nothing is then planned for it
+    Sources: OR-13486; firstway-1229, 29 Dec
+
+  Scenario: The way on that a page leads with is read ahead as soon as its frame has gone
+    Spec: test/small/page-ahead.test.ts
+    In: the page of a way on, read ahead of the step that comes to it
+    Test: is read at once where the page leads with the way
+    Sources: OR-13486; firstway2-1229, 29 Dec
+
+  Scenario: What is on offer in a place ahead is asked a few schemas at a time, a press heard between them
+    Spec: test/small/page-ahead.test.ts
+    In: the page of a way on, read ahead of the step that comes to it
+    Test: is asked what is on offer there a few schemas at a time, and none of them again for the whole
+    Sources: OR-13486; firstway2-1229, 29 Dec
+
+  Scenario: The first step of a life is tried while the player reads, and taken back whole
+    Spec: test/small/step-tried.test.ts
+    In: a step tried while the player reads
+    Test: leaves the game as it was
+    Test: is the way the page leads with, and tried once
+    Test: fights no one, though a fight falls in it
+    Sources: OR-13486; firstway3-1229, 29 Dec
+
+  Scenario: The row just taken lets go of the focus before the page it led to is drawn
+    Spec: test/small/walked-then-scene.test.ts
+    In: a journey set out on
+    Test: has the row it was taken by let go of the focus before the page it came to is set
+    Sources: OR-13486; firstway4-1229, 29 Dec
+
+  Scenario: The height of the place's bar is told to those who stand by it, and never to the page
+    Spec: test/small/head-fit-once.test.ts
+    In: the head of a page
+    Test: has the height of its bar told to those who stand by it, and never to the page
+    Sources: OR-13486; firstway4-1229, 29 Dec. The first three ways at 390 styled 334, 414 and 483 elements to be drawn,
+      and with this and the row's focus let go, 219, 206 and 226

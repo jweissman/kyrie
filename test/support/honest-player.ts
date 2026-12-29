@@ -62,7 +62,7 @@ export class HonestPlayer {
   // A leg of a journey, with the page as it would be told there: the last of them is the arrival's.
   private async leg(command: string, act: string): Promise<CampaignEvent> {
     const c = this.s.campaign, before = PlayerView.observe(c);
-    const event = await Played.leg(this.s, command, this.g.fights, act), screen = ScreenModel.build(c);
+    const event = await Played.leg(this.s, command, this.g.fighting(command), act), screen = ScreenModel.build(c);
     const feedback = ActionFeedbackView.read(c, event, before);
     const moved = before.location?.id !== c.world.one('at', c.playerActor ?? 'party');
     this.arrived = { screen, leaf: Narrator.leaf(c, screen, { event, feedback, said: command, moved }) };
@@ -116,13 +116,14 @@ export class HonestPlayer {
       const shown = TalkFocus.of(replies, { ...lead.for ? { led: lead.for } : {}, asked: [], marked, weighty, paying })
         .salient;
       const pick = gold[0] ?? this.taken(shown);
-      if (!pick?.command) { this.log.push('  nothing to say'); return false; }
       // A keeper led for no more than being there, with nothing but goods to talk of, is left by the way out: one who
       // follows the page buys what they want, not the first of the shelf for ever (OR-10378: eight torches, six candles
-      // and six flasks of oil had each counted as something having happened, and hid the page's going round).
-      const out = lead.why === 'keeper' && !want && /^Buy /.test(pick.label)
+      // and six flasks of oil had each counted as something having happened, and hid the page's going round). As one is
+      // who has nothing more to say (the trader at the village gate, led for the rations she sells: DR-510).
+      const out = lead.why === 'keeper' && !want && (!pick || /^Buy /.test(pick.label))
         ? PlayerView.choices(this.s.campaign).find(r => r.choice.id.startsWith('go(')) : undefined;
       if (out) { this.log.push(`  leaves: ${out.choice.name}`); await this.perform(out.choice.id); return true; }
+      if (!pick?.command) { this.log.push('  nothing to say'); return false; }
       // A blow struck at a creature that stands in the way is no talk, though it is among what is done with them.
       this.log.push(`  ${pick.does === 'attack' ? 'strikes' : 'says'}: ${pick.label}`);
       await this.perform(pick.command);
@@ -150,7 +151,9 @@ export class HonestPlayer {
       this.log.push(`  does: ${act.label}`);
       await this.perform(act.command);
     } else {
-      await this.perform(lead.command);
+      // A look led for one of several acts within it (Promoted.for) is opened for that one, gold as the page draws it
+      // there: sent to sink the lamps, it had sent them off on their wagon, the first of the look's rows (OR-13209).
+      await this.perform(/#look$/.test(lead.choice) ? lead.for ?? lead.command : lead.command);
     }
     return true;
   }
@@ -159,7 +162,7 @@ export class HonestPlayer {
     Walked.drawn(this.g.screen, command);
     const done = await Travel.go({ campaign: this.s.campaign,
       perform: (c: string, _said: string, act: string) => this.reads ? this.leg(c, act)
-        : Played.leg(this.s, c, this.g.fights, act) }, command.slice('travel:'.length));
+        : Played.leg(this.s, c, this.g.fighting(c), act) }, command.slice('travel:'.length));
     this.log.push(`  journey: ${done.arrived ? 'arrived' : done.stopped}`);
     // A moment's pause to be told of where it stopped; none where none is to be had (a fight met on the way), nor
     // where the company is warned off: a pause there spends the patience of whoever warns it, and no page led to one

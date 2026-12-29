@@ -72,8 +72,8 @@ describe('a check tried once', () => {
     const drawn = rows.map(c => ZxPlay.row(app, c, { depths })).filter(r => /^(?:Sit|Plead)/.test(r.label));
     // Not said again in the line under the rows, which says the rest of what a lit one weighs.
     expect(drawn.map(r => [r.label, r.price, r.say]).sort()).toEqual([
-      ['Plead with Hild to open the gate', 'one try · unlikely', undefined],
-      ['Plead with Wat to open the gate', 'one try · unlikely', undefined],
+      ['Plead with Hild to open the gate', 'unlikely · one try', undefined],
+      ['Plead with Wat to open the gate', 'unlikely · one try', undefined],
       ['Sit down across from Wat Underwood', '1 coin', 'And let him deal you in, a penny a hand']]);
   });
   // "Work out the missing wheel's teeth" took two hours, and only the lit row's line under the rows said so (OR-11654:
@@ -98,6 +98,17 @@ describe('a check tried once', () => {
     const all = [rows, ...Object.values(MenuTree.question(frame, { kind: 'place' }).lenses ?? {})
       .flatMap(l => Object.values(l.levels).map(v => v.rows))].flat();
     expect(all.find(r => r.label.startsWith('Pay Hild'))).toMatchObject({ costs: 2, spends: 60 });
+  });
+  // Half an hour is said too, and of an act of a story's own that cannot fail (OR-13181: a stove stoked and cabinets
+  // gone through, half an hour each, and neither row said it); never of ten minutes.
+  it('says on its row the half hour an act of a story takes, whatever comes of it', async () => {
+    const act = (id: string, minutes: number) => `
+      Action ${id}(actor: group, site: place) "Stoke the ${id}" { Requires able(actor) and at(actor, site).
+        Time ${minutes} minutes. Result "It roars.". }`;
+    const t = await Tiny.start(yard(false).replace(/}\s*$/, `}${act('stove', 30)}${act('grate', 10)}`),
+      { party, horizon: [] });
+    const spends = (name: string) => PlayerView.choices(t.campaign).find(r => r.choice.name === name)!.choice.spends;
+    expect([spends('Stoke the stove'), spends('Stoke the grate')]).toEqual([30, undefined]);
   });
   // The same of a row made anew for a page or a lens, which had held the act's words and command alone.
   it('says what a press takes on a page and in a lens too, where the act is a thing\'s', async () => {
@@ -130,7 +141,7 @@ describe('a check tried once', () => {
     expect(forced.length).toBeGreaterThan(0);
     for (const d of forced) {
       const [, odds, once] = d.title.split(' · ');
-      expect([once, d.stake]).toEqual(['one try', `one try · ${odds}`]);
+      expect([once, d.stake]).toEqual(['one try', `${odds} · one try`]);
       // Each once: a title drawn whole says both itself.
       expect([RowDepths.beside(d, d.title), RowDepths.beside(d, d.intent)]).toEqual([undefined, d.stake]);
     }

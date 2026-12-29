@@ -12,7 +12,9 @@ import { HouseKit } from '../../support/house-kit';
 // November, afternoon, the third time that day: "I still feel like I'm wandering and can't find a dungeon"; OR-2036,
 // OR-2130). Each life the creation page offers in the reference country, begun as the page begins it and played by
 // the gold alone (the row drawn in the aim's gold; where none is, the aim taken up, the player's own choice; in a
-// talk with nothing gold, leaving it: GoldFollower), stands at the stair under the fallen stones within a dozen acts.
+// talk with nothing gold, leaving it: GoldFollower), and the one fight that holds its way taken, stands within a dozen
+// acts in the founder's vault under the village's church, whose broken wall opens on the deep, or at the stair under
+// the fallen stones (DR-510, 28 December; to the stair alone, by the woods, until then).
 // Where the gold had stopped:
 // - the brothers' letter given, the errand's next part was not followed on, and no way out of the shrine was gold
 //   (the field path up from the town's heart was no part of the way the stones were told by);
@@ -22,7 +24,7 @@ import { HouseKit } from '../../support/house-kit';
 //   nothing gold, and the talk was left and taken up again until the walk gave up;
 // - and on the old ride the gold went round by the burners' clearing, not up the slope to the stones.
 describe('World › Gold to the deep', () => {
-  it('leads every life creation offers on s0 to the stair under the stones by gold within twelve acts', async () => {
+  it('leads every life creation offers on s0 into the vault under the church, or down to the stair, by gold within twelve acts', async () => {
     const offered = await GoldFollower.offered('s0');
     expect(offered.length).toBeGreaterThanOrEqual(5);
     const walked = [];
@@ -35,6 +37,11 @@ describe('World › Gold to the deep', () => {
     expect(walked.filter(w => !w.reached || w.acts > 12).map(w => `${w.origin} ${w.acts}: ${w.stopped ?? ''}`))
       .toEqual([]);
     expect(breaches).toEqual([]);
+    // A debt's aim says to ask Finnan at his house about the old woods, and he is asked before they are gone into: it
+    // had been led off the green to their edge, and straight back to him (CompanyRecall.toward).
+    const debt = walked.find(w => w.origin === 'debt')!.log, first = (words: RegExp) => debt.findIndex(l => words.test(l));
+    expect(first(/: Talk to Finnan$/), debt.join('\n')).toBeGreaterThan(0);
+    expect(first(/: (Into the old woods|To the fallen stones)/)).toBeGreaterThan(first(/: Talk to Finnan$/));
   }, 300000);
   // The Spectrum's walk to the stair and down to the first fight (ZxWalk.pick, ZxWalk.below), taken headless over the
   // engine's own rows in the life the first hour walks the town in (ZxHour.life): the lower rung of
@@ -47,10 +54,12 @@ describe('World › Gold to the deep', () => {
     let f = await host.handle({ kind: 'begin', ...ZxHour.life } as never) as Frame;
     const c = () => host.played!.campaign, tried = new Set<string>(), walked: string[] = [];
     // The rows as the Spectrum draws them from the engine's: each with its words, its gold and the command it takes.
-    const rows = (f: Frame) => GoldFollower.rows(f).flatMap(x => {
+    // What a talk is left by after them, a cross in the console line (ZxWalk.away).
+    const rows = (f: Frame) => [...GoldFollower.rows(f).flatMap(x => {
       const command = x.row.command ?? x.row.children?.find(r => r.command)?.command;
       return command ? [{ text: x.row.label, gold: x.tone === 'gold', command }] : [];
-    });
+    }), ...[GoldFollower.leave(f)].flatMap(l =>
+      l?.command ? [{ text: l.label, gold: false, command: l.command }] : [])];
     let stair: number | undefined;
     for (let i = 0; i < 32 && stair === undefined; i++) {
       if (ZxWalk.stair(f.screen.place.name)) { stair = i; break; }
@@ -71,17 +80,18 @@ describe('World › Gold to the deep', () => {
   }, 60000);
 });
 
-// A first town's kit heard on the gold's way (OR-8904; the lower rung, each kit on a fragment:
+// A first town's kit heard at its house (OR-8904; the lower rung, each kit on a fragment:
 // test/features/world/the-house-hears-the-town.pin). Nine blind bots over three starts holding a kit (shapes2-1219):
 // each gold-ignorer met its town's kit, none of the six who followed the gold took one up, and four never heard its
 // sign, told only on the green among the town's other noises as a journey crossed it. On four census starts, one for
-// each kit, a life come over the hills is followed by its gold alone (GoldFollower.pick) to the house its aim leads to;
-// there the kit's sign is told at the board (the line's own id among what the frame says is seen), within four acts,
-// and the company knows it. Then the kit is begun from there by the player's own choice, never by gold: the house's
-// keeper spoken with, her own question answered, the kit's question found among what can be asked of her and asked, and
-// what the kit's first person would have told is known.
+// each kit, a life come over the hills goes by the road to the country's town, where the kits are since a life begins
+// in a village (DR-510, 28 December: its gold had led to the house until then); there the kit's sign is told at the
+// board (the line's own id among what the frame says is seen) as it comes in, and the company knows it. Then the kit
+// is begun from there by the player's own choice, never by gold: the house's keeper spoken with, her own question
+// answered, the kit's question found among what can be asked of her and asked, and what the kit's first person would
+// have told is known.
 describe('World › Gold to the deep, past a first town\'s kit', () => {
-  it('tells each kit at the house the gold leads to, and begins it there on four starts', async () => {
+  it('tells each kit at the town\'s house to whoever comes in, and begins it there on four starts', async () => {
     for (const start of HouseKit.starts) { await HouseKit.walk(start); }
   }, 120_000);
 });
@@ -111,20 +121,23 @@ class Unmapped {
 // was gold at the stair in the dark, and the way back up and the gold down again went round three times): in the dark
 // with a light carried, lighting it is the gold step (AimKindle), and the gold goes on into the barrow, never back up.
 describe('World › Gold to the deep', () => {
-  it('lights what it carries in the dark at the stair, and goes on into the barrow, never back to the stones', async () => {
+  it('lights what it carries in the dark under the church, and goes on into the barrow, never back up', async () => {
     const host = new EngineHost(() => undefined), places: string[] = [];
     let f = await host.handle({ kind: 'begin', campaign: 'world', seed: 'tazegoze', origin: 'map', opening: 'none',
       party: [{ name: 'Randal', raceId: 'human', classId: 'warrior' }] }) as Frame;
-    // Sixteen acts: since the reckoning plays plain blows too (OR-10310), the crown's fight is beyond Randal alone, and
-    // the gold takes him back out of the barrow's mouth to the stair for Hamo, who waits there, then in again.
+    // Sixteen acts: by the green, where he is led to somebody who would go down with him, and the crypt (DR-510), where
+    // the light is first and the dead cat on the founder's slab is fought.
+    let lit: string | undefined;
     for (let i = 0; i < 16 && !/barrow_passage$/.test(f.screen.place.id); i++) {
       places.push(f.screen.place.id);
-      const pick = GoldFollower.pick(f);
+      const pick = GoldFollower.pick(f) ?? GoldFollower.fight(f);
+      if (/^light_item/.test(pick?.command ?? '')) { lit ??= f.screen.place.id; }
       expect(pick?.command, `nothing led at ${f.screen.place.id}`).toBeDefined();
       f = await Walked.fought(host, pick!.command!);
     }
     expect(f.screen.place.id).toMatch(/barrow_passage$/);
+    expect(lit).toBe('region__s1_crypt');
     const below = places.slice(places.findIndex(p => /_ud$/.test(p)));
-    expect(below.some(p => /wood_stones$/.test(p)), places.join(' ')).toBe(false);
+    expect(below.some(p => /_(wood_stones|crypt\w*)$/.test(p)), places.join(' ')).toBe(false);
   }, 120000);
 });

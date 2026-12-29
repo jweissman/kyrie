@@ -28,7 +28,8 @@ export class IntentCatalogue {
     social: ['talk_to', 'ask', 'tell', 'hear_word_of', 'talk_round', 'pass_off', 'sing_supper', 'pay_tribute',
       'make_offering', 'keep_as_kin', 'haggle', 'haggle_wares', 'read_feeling', 'read_thought', 'pay_way', 'smooth_over',
       'wish_welcome', 'limited_wish_welcome', 'miracle_welcome', 'break_silence',
-      'show_wrong', 'pay_last', 'answer_for', 'carry_water', 'play_to_room', 'offer_help', 'take_put_by', 'tell_outing'],
+      'show_wrong', 'pay_last', 'pay_worth', 'answer_for', 'carry_water', 'play_to_room', 'offer_help', 'take_put_by', 'tell_outing',
+      'ask_after', 'praise', 'jest', 'hearten', 'coin_down', 'plead_need', 'press_for'],
     manipulation: ['take_item', 'take_pile', 'take_from', 'take_out', 'put_item', 'put_in', 'give', 'give_back', 'give_valuable',
       'transfer_item', 'equip_item', 'unequip_item', 'use_item', 'eat_item', 'draw_out', 'rouse', 'light', 'light_item', 'light_lamp',
       'douse_light', 'push', 'burn', 'loose_at', 'destroy_source', 'wish_clear', 'miracle_clear', 'limited_wish_clear', 'bury_companion', 'raise_quality', 'change_thing'],
@@ -38,26 +39,27 @@ export class IntentCatalogue {
       'gather', 'make_remedy', 'make_plain', 'make_venom', 'make_goodberry', 'name_sanctuary', 'work_keep', 'field_spell', 'bind_wounds', 'learn_card', 'learn_wick',
       'ward_travel', 'dispel_own', 'slot_card', 'unslot_card', 'find_food', 'work_trade', 'see_to_hurts', 'teach_companion', 'learn_from', 'show_quiet'],
     relationships: ['recruit', 'send_off', 'part_ways', 'pet', 'lead', 'hold_here', 'call_on', 'send_for', 'send_back'],
-    conflict: ['attack', 'assail', 'face_down', 'try_art', 'office_at', 'dare', 'lie_still', 'risk'],
+    conflict: ['attack', 'assail', 'face_down', 'try_art', 'office_at', 'throw_food', 'dare', 'lie_still', 'risk'],
     reflection: ['wait', 'watch_sky', 'wait_hour', 'wait_watch', 'wait_for_dark', 'wait_for_light', 'rest', 'rest_unfed', 'camp',
       'take_lodging', 'take_lodging_guest', 'take_lodging_on_word', 'take_lodging_owed', 'sleep_own_room', 'take_healing', 'take_raising', 'take_restoration',
       'take_feat_rest',
       'have_hurts_seen'],
-    organization: ['raise_room', 'buy_goods', 'buy_item', 'sell', 'sell_valuable', 'sell_ware', 'change_thing_paying',
-      'change_thing_spending', 'take_leave', 'guild_enrol', 'settle_bed'],
+    organization: ['raise_room', 'raise_house', 'buy_plot', 'buy_goods', 'buy_lot', 'buy_item', 'sell', 'sell_valuable', 'sell_ware', 'sell_finds',
+      'change_thing_paying', 'change_thing_spending', 'take_leave', 'guild_enrol', 'settle_bed'],
   };
   // Capabilities, not labels: schemas that only vary the thing acted on collapse to one.
   static readonly distinct: Record<string, string> = { take_lodging_guest: 'take_lodging',
     take_lodging_on_word: 'take_lodging', take_lodging_owed: 'take_lodging', settle_bed: 'take_lodging', light_item: 'light',
     light_lamp: 'light', change_thing_paying: 'change_thing', change_thing_spending: 'change_thing',
-    appraise_beyond: 'appraise', wait_hour: 'wait', wait_watch: 'wait', rest_unfed: 'rest', sell_ware: 'sell',
-    sell_valuable: 'sell', buy_item: 'buy_goods', haggle_wares: 'haggle', wait_for_dark: 'wait', wait_for_light: 'wait',
+    appraise_beyond: 'appraise', wait_hour: 'wait', wait_watch: 'wait', rest_unfed: 'rest', sell_ware: 'sell', sell_finds: 'sell',
+    sell_valuable: 'sell', buy_item: 'buy_goods', buy_lot: 'buy_goods', haggle_wares: 'haggle', wait_for_dark: 'wait', wait_for_light: 'wait',
     take_raising: 'take_healing', take_restoration: 'take_healing', have_hurts_seen: 'take_healing', learn_from: 'learn_skill',
-    show_quiet: 'learn_skill', answer_for: 'pay_last', ask_worth: 'appraise', rouse: 'draw_out', office_at: 'try_art', guild_no_lead: 'guild_survey' };
+    show_quiet: 'learn_skill', answer_for: 'pay_last', pay_worth: 'pay_last', ask_worth: 'appraise', rouse: 'draw_out', office_at: 'try_art', guild_no_lead: 'guild_survey',
+    jest: 'praise', hearten: 'praise', plead_need: 'press_for' };
   // The proof a family has, a spec in which the player meets, recognizes, does and is told the result of its intent
   // (an authoritative fixture or a real walk); none, and the family is named as unproven, not claimed. (15 November)
   static readonly pins: Record<Family, string | undefined> = {
-    perception: 'test/small/look-in-place.test.ts', discovery: 'test/small/exploring.test.ts', movement: 'test/follow-offered-browser.test.ts',
+    perception: 'test/small/look-in-place.test.ts', discovery: 'test/exploring.test.ts', movement: 'test/follow-offered-browser.test.ts',
     social: 'test/news-asked.test.ts', manipulation: 'test/small/given-remedy.test.ts',
     practice: 'test/gathered-plates.test.ts', relationships: 'test/small/commander.test.ts',
     conflict: 'test/small/mage-casts.test.ts', reflection: 'test/small/quiet-wait.test.ts',

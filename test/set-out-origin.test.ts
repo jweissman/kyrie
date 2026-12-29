@@ -26,25 +26,24 @@ describe('a life set out from Play', () => {
   // The brothers' errand at the bridge-foot, as the page plays it, headless (OR-8415: frame-browser's 1440 and 390
   // cases had looked for "Ask what he means to do" among the rows after turning to him, where turning asks it). Turned
   // to from the place, he is asked the word its four led him for at that press (FourAsks.after, OR-2324): the talk
-  // opens on his answer, his own words to go on with, and the leave.
-  it('asks your brother what he means to do as the talk opens, and keeps the leave', async () => {
+  // opens on his answer, his own words to go on with, and the turn to the place's own rows (OR-13285).
+  it('asks your brother what he means to do as the talk opens, and turns back to the place', async () => {
     const host = new EngineHost(() => undefined);
     await host.handle({ kind: 'world', seed: 'kite' });
     await host.handle({ kind: 'creation' });
     let f = await host.handle({ kind: 'set-out', origin: 'kin' }) as Frame;
     // His father's road goes over the edge of the hex, and this country's lives come with the map of it (OR-11254): the
-    // errand is there to be taken up first, and the way in to the bridge-foot then leads.
+    // errand is there to be taken up first, in the row of the way in to the bridge-foot (OR-13284).
     const offered = () => (f.question as { place?: { rows: Choice[] } }).place?.rows ?? [];
     const take = async (label: RegExp) => await host.handle({ kind: 'perform',
       command: offered().find(c => label.test(c.label))!.command! }) as Frame;
-    f = await take(/^Resolve to look for your father/);
-    f = await take(/^To the bridge-foot/);
+    f = await take(/^Set out to look for your father/);
     const turn = offered().find(c => c.command === 'talk_to(drover__son)');
     expect(turn).toBeDefined();
     f = await host.handle({ kind: 'perform', command: turn!.command! }) as Frame;
     const lines = (f.question as { talk?: { lines: { kind: string; text: string }[] } }).talk?.lines ?? [];
     expect(lines.filter(l => l.kind === 'you').map(l => l.text)).toEqual([expect.stringMatching(/what he means to do/)]);
-    expect(rows(f).map(c => c.command)).toContain('take_leave(drover__son)');
+    expect(rows(f).map(c => c.command)).toContain('focus:place');
     expect(rows(f).some(c => /what he means to do/.test(c.label))).toBe(false);
   }, 60000);
   // The row a client lights is the session's attention (OR-8430): what the host is told is what it answers; an offer

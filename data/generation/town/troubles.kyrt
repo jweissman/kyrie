@@ -3,6 +3,7 @@
 // {t}_hesper, {t}_anselm, {t}_boy ...). {station} where the country has the Empire's posting-house. The culprit of the theft
 // and the cause of the animals' trouble are drawn per country (groups "thief" and "animals"), each writing its own clues, so
 // the same situation has a different answer in a different seed; a wrong answer has a cost.
+:: box "The offering-box by the lamp is light in the hand, its lock whole: the bronze things left in it have gone, the coppers have not."
 --- base
   Relation {t}_hesper_gone(group). Relation {t}_hesper_found(group). Relation {t}_theft_solved(group). Relation {t}_theft_wrong(group).
   Relation {t}_animals_known(group). Relation {t}_pilgrim_asked(group).
@@ -56,8 +57,8 @@
 --- thief hesper 1
   // The offering-box at the shrine was emptied: the culprit is the apprentice, who needed the bronze.
   Thing {t}_box "the shrine's offering-box" at {t}_shrine {
-    State shut "The offering-box by the lamp is shut, its lock whole, and light in the hand: the little bronze things that were left in it have gone, and the coppers have not.".
-    State seen "Inside: a green-black smear on the lid's edge, as of oily bronze handled by someone with soot in their palms, and two coppers left.".
+    State shut {!box}.
+    State seen "Inside: two coppers, and a green-black smear on the lid's edge, as of bronze handled with sooty palms.".
     Change look "Look closely at the offering-box" from shut to seen.
   }
   Observe {t}_box_learned at {t}_shrine of {t}_box as reading when state({t}_box, seen) "Somebody took only the bronze: rings, a bracelet, a little bell. Somebody who wanted metal, not money." teaches {t}_theft_clue.
@@ -76,8 +77,8 @@
   Observe {t}_theft_wrong_after at {t}_taproom when {t}_theft_wrong(party) "The traveller's pack stands by the door, packed, and the traveller is not in the room: the priest has had a word with the castellan, and nobody at the inn will look at the stairs.".
 --- thief traveller 1
   Thing {t}_box "the shrine's offering-box" at {t}_shrine {
-    State shut "The offering-box by the lamp is shut, its lock whole, and light in the hand: the little bronze things that were left in it have gone, and the coppers have not.".
-    State seen "Inside: a thread of travelling-cloth caught on the lid's hinge, the grey of a road-cloak, and a smear where a hand slid in sideways.".
+    State shut {!box}.
+    State seen "Inside: a thread of a grey road-cloak on the lid's hinge, and a smear where a hand slid in sideways.".
     Change look "Look closely at the offering-box" from shut to seen.
   }
   Observe {t}_box_learned at {t}_shrine of {t}_box as reading when state({t}_box, seen) "The thief wore a grey road-cloak: somebody travelling, not somebody from here." teaches {t}_theft_clue.
@@ -97,7 +98,7 @@
 --- animals vixen 1
   Observe {t}_animals_seen at {t}_green when not {t}_animals_known(party) "The geese are kept in a bunch at the well, hissing at the lane to the Hall, and three hens have gone from the inn's yard since Tuesday.".
   Thing {t}_tracks "the marks under the garden wall" at {t}_manor_garden {
-    State unread "Under the garden wall, in the soft earth by the fountain, there are small tracks, like a dog's, narrower, going in a line to the wall and under it.".
+    State unread "In the soft earth by the fountain are small tracks, like a dog's, narrower, going in a line to the wall and under it.".
     State read "A fox's, with young: a vixen, with kits. The line goes under the wall by a gap that leads toward the Hall cellar.".
     Change read "Follow the marks under the garden wall" from unread to read.
   }

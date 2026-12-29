@@ -135,7 +135,7 @@ export class TwoExpeditions {
   }
   async to(place: string): Promise<void> { await this.say(`exit:${TwoExpeditions.P(place)}`, `To ${place}`); }
   private async find(words: string): Promise<Offered | undefined> {
-    const way = await TalkWay.find(this.r, this.s, x => new RegExp(words, 'i').test(x.label));
+    const way = await TalkWay.find(this.r, this.s, TalkWay.called(new RegExp(words, 'i')));
     this.s = way.said;
     return way.o;
   }
@@ -193,7 +193,7 @@ export class TwoExpeditions {
     await this.act('^(Talk to|Ask) '); await this.act('^Buy a torch'); await this.maybe('^Buy a torch');
     await this.to('green'); await this.to('taproom');
     await this.act('^(Talk to .*come along|.*: whether .* would come along)'); await this.act('to join the company');
-    await this.act('how things are'); await this.answered();
+    await this.act('who would come along$'); await this.answered();
     await this.act('what work there is');
     this.told.job = this.said();
     this.trip = 'one';
@@ -203,7 +203,12 @@ export class TwoExpeditions {
     await this.maybe('^Search here'); await this.maybe('^Collect a hooded lantern');
     await this.down();
     await this.maybe('^Hide in the cleft|^Wait until first light');
+    await this.out();
+  }
+  // Out to the green, and on again from wherever a band in the way stopped the company short of it.
+  private async out(): Promise<void> {
     await this.act(`^Out to ${this.name('green')}`);
+    for (let i = 0; i < 4 && this.at() !== TwoExpeditions.P('green') && await this.maybe('^Out to '); i++) { /* */ }
   }
   // The return: met at the board, paid, and what the Company stands asked; then the one taken.
   async back(choice: Choice): Promise<void> {
@@ -237,12 +242,8 @@ export class TwoExpeditions {
   async second(choice: Exclude<Choice, 'main'>): Promise<void> {
     await this.to('green'); await this.maybe('^Light a torch');
     this.trip = 'two';
-    const back = TwoExpeditions.P('ud_barrow_back_stone');
     const fights = async () => choice !== 'bless' && await this.maybe('^Attack ');
-    for (let i = 0; i < 4 && this.at() !== back && !this.wiped(); i++) {
-      if (await fights()) { await this.lit(); continue; }
-      await this.act('^(Down to|To) the back-stone'); await this.lit();
-    }
+    await this.again(fights);
     if (await fights()) { await this.lit(); }
     if (this.wiped()) { return; }
     await this.maybe('^Lever the jammed counterweight'); await this.lit();
@@ -262,13 +263,21 @@ export class TwoExpeditions {
     // Said as he is set down there, unasked (OR-12371).
     this.told.owed = this.told.home;
   }
+  // Down to the back-stone by the way chalked, and on again from wherever it is broken off: a band in the way fought, a
+  // waymark seen, a companion's favour come to its hour (OR-11135).
+  private async again(fights: () => Promise<boolean>): Promise<void> {
+    const back = TwoExpeditions.P('ud_barrow_back_stone');
+    for (let i = 0; i < 4 && this.at() !== back && !this.wiped(); i++) {
+      if (await fights()) { await this.lit(); continue; }
+      await this.act('^(Down to|To) the back-stone'); await this.lit();
+    }
+  }
   // The board's own second trip, for the census: the next job taken, gone down to, done and paid.
   async next(): Promise<void> {
     await this.act('what work there is');
     this.trip = 'two';
     await this.to('green'); await this.maybe('^Light a torch');
-    // Set out on again if it is broken off on the way, by a companion's favour come to its hour (OR-11135).
-    await this.act('^Down to the back-stone'); await this.maybe('^Down to the back-stone'); await this.lit();
+    await this.again(() => this.maybe('^Attack '));
     await this.maybe('^Search (here|the )'); await this.maybe('tally-stick'); await this.maybe('^Attack'); await this.lit();
     await this.act(`^Out to ${this.name('green')}`);
     this.trip = 'town3';

@@ -12,17 +12,42 @@ import { Guarded } from './guarded';
 import { Passages } from './passages';
 import { CompanyRecall } from './company-recall';
 import { CompanySenses } from './company-senses';
+import { TriedAgain } from './tried-again';
 import { Processes } from '../process';
 
 // The offered acts that act on the lead's step: done to or with what it names, a way to where it is, a journey to
 // the town or site it lies in (as RunnerLed reads the four).
 export class AimActing {
-  // The first leg of the way to the step that the frontier says is known, where it goes by ways of the hex.
-  private static planned(campaign: CampaignView, here: string, lead: AimLead): string | undefined {
+  // The way to the step that the frontier says is known, where it goes by ways of the hex.
+  private static planned(campaign: CampaignView, here: string, lead: AimLead): string[] {
     const plan = lead.source === 'toward' && lead.next[0] ? Itineraries.plan(campaign, lead.next[0]) : undefined;
     // Never a way that leaves the hex, which is the map's (KnownWays.unmapped; the owner, 25 November).
-    const leg = plan && !Passages.leaves(campaign.module, here, [plan.to]) ? plan.legs[0] : undefined;
-    return leg?.from === here ? leg.to : undefined;
+    const legs = plan && !Passages.leaves(campaign.module, here, [plan.to]) ? plan.legs : [];
+    return legs[0]?.from === here ? legs.map(l => l.to) : [];
+  }
+  // Or where the step is a site not yet come to: the way it is known to be gone to by, else to where it is gone into.
+  private static toward(campaign: CampaignView, screen: Screen, lead: AimLead): string[] {
+    const plan = this.planned(campaign, screen.place.id, lead);
+    return plan.length ? plan : AimLeading.mouths(campaign, AimLeading.stand(campaign, screen), new Set(lead.next));
+  }
+  // Where whoever or whatever the step names is, no place itself: whoever sells what opens the aim's way (the means),
+  // where the company knows they keep shop, never seen there yet (OR-8980: Streamvillage's chandler, for Cloudtower's
+  // broken stair, the journey there laid and nothing gold). And someone never met whom the aim's own words place, there
+  // (CompanySenses.toldFrom; OR-10897: the bell taken off its nail, the money held by Finnan, woodwright at Streamhold,
+  // and no way out toward Streamhold gold).
+  private static whereabouts(campaign: CampaignView, screen: Screen, lead: AimLead): string[] {
+    const { byId } = EntityIndex.of(campaign.module.entities), def = Undertakings.followed(campaign);
+    return lead.next.flatMap(id => byId.get(id)?.space ? [] : CompanyRecall.whereabouts(campaign, screen, id)
+      ?? (lead.source === 'means' ? CompanyRecall.shop(campaign, id) : def
+        && CompanySenses.toldFrom(campaign, def, id, screen.place.id)) ?? []);
+  }
+  // The places on the way there from here, where the step names no place, or names one that no way known comes to. Led
+  // to a barrow whose stair she had only been told of, s0's warrior had gone back down to the vault beside it by the
+  // green, the church and the crypt, a press each, over ground she had walked (OR-13489).
+  static along(campaign: CampaignView, screen: Screen, lead: AimLead): readonly string[] {
+    const to = new Set(this.whereabouts(campaign, screen, lead));
+    const way = to.size ? Guarded.way(campaign, screen.place.id, to.has.bind(to), { able: true }) : undefined;
+    return way?.legs.map(l => l.to) ?? this.toward(campaign, screen, lead);
   }
   static of(campaign: CampaignView, screen: Screen, lead: AimLead, cands: Candidate[]): Candidate[] {
     if (!lead.next.length) { return []; }
@@ -34,14 +59,7 @@ export class AimActing {
     const about = lead.source === 'here' && def ? Processes.of(campaign, def).words.participants : [];
     // Where what it waits on lies here to be found, the search of here acts on it (the drain's letters).
     const search = AimLeading.lies(campaign, AimLeading.stand(campaign, screen));
-    // Whoever sells what opens the aim's way (the means), where the company knows they keep shop, never seen there yet
-    // (OR-8980: Streamvillage's chandler, for Cloudtower's broken stair, the journey there laid and nothing gold).
-    // And someone never met whom the aim's own words place, there (CompanySenses.toldFrom; OR-10897: the bell taken off
-    // its nail, the money held by Finnan, woodwright at Streamhold, and no way out toward Streamhold gold).
-    const step = new Set([...lead.next, ...about,
-      ...lead.next.flatMap(id => byId.get(id)?.space ? [] : CompanyRecall.whereabouts(campaign, screen, id)
-        ?? (lead.source === 'means' ? CompanyRecall.shop(campaign, id) : def
-          && CompanySenses.toldFrom(campaign, def, id, screen.place.id)) ?? [])]);
+    const step = new Set([...lead.next, ...about, ...this.whereabouts(campaign, screen, lead)]);
     // Where the step is what bars the way, an act whose site is the bar acts on it too (the speaking door's words); one
     // whose site is the room the bar stands in does not (beads put in a casket there and taken out, over and over, for
     // a cage's wheel: OR-11102).
@@ -55,8 +73,7 @@ export class AimActing {
     // known way goes on to a room within it: the wood's edge had said the way toward the barrow known, and no way of
     // its own had acted on it, so the gold went round by the green and the store (OR-8860).
     const first = Guarded.step(campaign, here, id => id !== here && step.has(id), { able: true })
-      ?? this.planned(campaign, here, lead)
-      ?? AimLeading.mouth(campaign, AimLeading.stand(campaign, screen), new Set(lead.next));
+      ?? this.toward(campaign, screen, lead)[0];
     // Where the step is to stand here until the day (AimPlaced), the wait for first light acts on it.
     const dawn = lead.source === 'placed' && lead.next[0] === screen.place.id;
     return cands.filter(c => {
@@ -104,11 +121,11 @@ export class AimActing {
   static again(campaign: CampaignView, recall: CompanyRecall, here: string, command: string): boolean {
     const act = PlayerFrame.of(campaign).row(command)?.action;
     return act ? this.stands(campaign, recall, here, act)
-      : recall.missed(here, command) || this.repeats(campaign, command);
+      : TriedAgain.worth(PlayerFrame.of(campaign), here, command) || this.repeats(campaign, command);
   }
   // The same of an act at any place, the company there or not (AimLeads.there).
   static stands(campaign: CampaignView, recall: CompanyRecall, place: string, act: Operator): boolean {
-    return recall.missed(place, act.id) || this.repeats(campaign, act.id)
+    return TriedAgain.worth(PlayerFrame.of(campaign), place, act.id, act) || this.repeats(campaign, act.id)
       || (recall.undone(place, act.id) && this.wanted(campaign, act))
       || AimChain.steps(PlayerRevision.of(campaign), act);
   }

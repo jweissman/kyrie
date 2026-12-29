@@ -390,3 +390,15 @@ Feature: The Atlas: marks and their witnesses
     Wanted: Indicated acts promoted ahead of unindicated ones, reconciled with the four's other heuristics (four different colours, four different intentions: doc/design/menu-items.md) | the owner, 21 December (asks/2026-12-16-rail-kinds.md)
     Status: open (21 Dec): direction
     When: M22-beta, Game
+
+  @OR-13491 @P1 @defect
+  Scenario: What is led out of a talk is drawn at the place by all its row bears
+    Wanted: The brothers' letter, led on the first page out of the talk with whoever it is for, is green there and green
+      and blue in every other view of it: the place read it by the glance alone, and lost that it teaches the way |
+      test/thread-census-wide, s0's order life at turn 0, the suite of 29 Dec (52526908493)
+    Spec: test/small/threads.test.ts
+    In: the Atlas threads
+    Test: draw what is led out of a talk by all its row bears, where the menu itself holds no such row
+    Status: closed (29 Dec, letter-blue-1): what the glance leads with is folded by its own row, the scene's where the
+      menu holds none (MenuTree.marks), as every other view folds it
+    When: M22-beta, Game

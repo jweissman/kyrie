@@ -25,6 +25,7 @@
         "@types/react-dom": "19.2.2",
         "@types/three": "0.169.0",
         "@typescript/native-preview": "^7.0.0-dev.20260707.2",
+        "cmu-pronouncing-dictionary": "^3.0.0",
         "eslint-plugin-no-comments": "1.2.1",
         "jiti": "2.7.0",
         "playwright-core": "1.48.2",
@@ -36,7 +37,7 @@
     },
     "packages/kyr-lang": {
       "name": "kyr-lang",
-      "version": "0.26.1",
+      "version": "0.26.6",
       "dependencies": {
         "deem": "git+https://github.com:443/jweissman/deem.git#12cebde050de752ab484f1d84055c7a54d63a38a",
         "ohm-js": "^17.5.0",
@@ -182,6 +183,8 @@
     "callsites": ["callsites@3.1.0", "", {}, "sha512-P8BjAsXvZS+VIDUI11hHCQEv74YT67YUi5JJFNWIqL235sBmjX4+qx9Muvls5ivyNENctx46xQLQ3aTuE7ssaQ=="],
 
     "chalk": ["chalk@4.1.2", "", { "dependencies": { "ansi-styles": "^4.1.0", "supports-color": "^7.1.0" } }, "sha512-oKnbhFyRIXpUuez8iBMmyEa4nbj4IOQyuhc/wy9kY7/WVPcwIO9VA668Pu8RkO7+0G76SLROeyw9CpQ061i4mA=="],
+
+    "cmu-pronouncing-dictionary": ["cmu-pronouncing-dictionary@3.0.0", "", {}, "sha512-6y5X4OxsYFnHERo6WSVPnLrk53G07MOQ8aUb2z555JgwynpbZsHR0a//WdN6DUcmE1j2auTF2TtL4PpoKze8QQ=="],
 
     "color-convert": ["color-convert@2.0.1", "", { "dependencies": { "color-name": "~1.1.4" } }, "sha512-RRECPsj7iu/xb5oKYcsFHSppFNnsj/52OVTRKb4zP5onXwVF3zVmmToNcOfGC+CRDpfK/U584fMg38ZHCaElKQ=="],
 

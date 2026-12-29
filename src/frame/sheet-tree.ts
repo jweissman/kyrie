@@ -29,10 +29,11 @@ export class SheetTree {
   }
   // A fight's hand: its kinds of move and whom each is aimed at (ChoiceList.combat).
   static fight(combat: CombatScreen): SheetNode { return this.of(ChoiceList.combat(combat)); }
-  // The pack, and each of the company's own page (the character whole: CharacterSheet.carried).
+  // The pack, laid once, and each of the company's own page (the character whole: CharacterSheet.carried).
   static books(screen: Screen): Books {
-    return { pack: this.of(ChoiceList.pack(screen)),
-      company: Object.fromEntries(screen.party.map(m => [m.id, this.of(CharacterSheet.carried(screen, m.id))])),
+    const pack = ChoiceList.pack(screen);
+    return { pack: this.of(pack),
+      company: Object.fromEntries(screen.party.map(m => [m.id, this.of(CharacterSheet.carried(screen, m.id, pack))])),
       notes: Notebook.of(screen), theme: 'folio' };
   }
   // The node as drawn with the folds a client has open: every row whose openers are all open.

@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import { SiteBuild } from '../src/cli/site-build';
 import { MonoBrowser } from './support/mono-browser';
 import type { MonoDriver } from './support/mono-driver';
+import { SetOut } from './support/set-out';
 
 // The old woman's riddle on the page, at a desk and on a phone (OR-177's declared browser acceptance; the owner's
 // playtest of 21 November: her answers had been mixed with unrelated world actions). Stopped for, the menu the page
@@ -44,7 +45,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the old woman\'s riddle on the page
         { site, pointer: size.width < 600, query: '?world=iscoed&origin=drove' });
       page.setDefaultTimeout(8000);
       await page.waitForSelector('[data-mode="create"]', { timeout: 180000 });
-      await page.click('[data-action="start"]');
+      await SetOut.now(page);
       await page.waitForSelector('[data-mode="explore"], [data-mode="prologue"]', { timeout: 180000 });
       await outOfTheAdit(d);
       // Stopped for by her riddle's own act in what is at hand (the things lens, Look…), as a player finds it: with

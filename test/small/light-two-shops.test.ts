@@ -38,6 +38,7 @@ class Shops {
       party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior', outfit: 'own' }] });
     for (const way of ['track,t__mouth', 'timber,t__adit', 'timber,t__mouth', 'track,t__green']) {
       await t.perform(`go(t__${way})`);
+      t.follow();
     }
     t.follow('lift');
     return t;
@@ -57,7 +58,7 @@ describe('a light sought in a town of two shops', () => {
     const t = await Shops.home(2);
     expect(t.glance.need).toEqual(['No light']);
     expect((await Shops.led(t, 5)).slice(0, 4))
-      .toEqual(['To the chandler\'s, for a light', 'Talk to Nell about a light', 'To the landing', 'To the mouth']);
+      .toEqual(['To the chandler\'s, for a light', 'Buy a candle from Nell · 2 coin', 'To the landing', 'To the mouth']);
     expect(t.where('party')).toBe('t__adit');
   });
   it('is asked after once in each where the first wants too much, and then the price is said', async () => {
@@ -70,7 +71,7 @@ describe('a light sought in a town of two shops', () => {
       expect([t.gold, t.glance.need?.includes(dear)]).toEqual([[], true]);
     }
     await t.play('^Ask Mik for an hour');
-    expect(t.gold.map(a => a.label)).toEqual(['Talk to Mik about a light']);
+    expect(t.gold.map(a => a.label)).toEqual(['Buy a torch from Mik · 3 coin']);
   });
   it('is not gone for with an empty purse, and other work is taken up until there is coin', async () => {
     const more = `Place chapel "the chapel" is room within town indoors.

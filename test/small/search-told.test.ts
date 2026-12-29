@@ -25,10 +25,10 @@ describe('a search', () => {
   it('says it found nothing where nothing is put away, and tells what it finds where something is', async () => {
     const t = await Tiny.start(hall, { horizon: [] });
     expect((await Played.leg(t.session, 'search(party,t__hall)')).response).toBe(
-      'With care, a little at a time, you search the cloth-hall. You find nothing but what you can already see.');
+      'You search the cloth-hall. You find nothing but what you can already see.');
     await t.play('To the back store');
     const found = await Played.leg(t.session, 'search(party,t__store)');
-    expect(found.response).toBe('With care, a little at a time, you search the back store, behind the bales.');
+    expect(found.response).toBe('You search the back store, behind the bales.');
     expect(t.world.test({ kind: 'call', name: 'knows', args: ['party', 't__tally'] })).toBe(true);
   });
   it('of a place that keeps something back says what is in the way, never that it is not there', async () => {
@@ -36,7 +36,7 @@ describe('a search', () => {
     Placed.at(t.journey, 'oubliette__wheelpit');
     await t.play('Search here');
     const under = t.journey.latest;
-    expect(under).toMatch(/The race covers the floor\. Whatever is under it stays there.*you search /s);
+    expect(under).toMatch(/The race covers the floor\. Whatever is under it stays there.*[Yy]ou search /s);
     expect(under).not.toMatch(/[Nn]othing/);
   });
 });

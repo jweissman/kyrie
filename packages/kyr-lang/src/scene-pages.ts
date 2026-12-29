@@ -271,7 +271,8 @@ export class ScenePages {
     const line = beats.find(b => 'guards' in b && b.guards.length > 0);
     if (!line) { return; }
     throw new Error(`${at.file}:${line.line}: ${this.lineSaid(line)}a guarded line of ${at.page} is told whatever holds `
-      + '(guard the choice or the page, or give the line one of its own)');
+      + '(guard the choice or the page, or give the line one of its own; what is seen in the place goes above the '
+      + "page's first > choice, whose answer is every line below it)");
   }
   private static lineSaid(b: Beat): string {
     const said = 'text' in b ? b.text : 'words' in b ? b.words : '';
@@ -386,10 +387,13 @@ export class ScenePages {
     for (const b of page.beats) {
       if (b.kind === 'speech') {
         const state = b.speaker.toLowerCase().replace(/[- ]/g, '_');
-        lines.push(`State ${state}${b.parentheticals.map(p => ` ${p}`).join('')} ${this.quoted(b.words)}.`);
+        // Its words bare, or between stars as every other description is written: starred, they had been taken for a
+        // direction and dropped, and the thing was seen as nothing (Lot Forty-One's friction, OR-13248).
+        const words = [b.words, ...b.directions].filter(Boolean).join(' ');
+        lines.push(`State ${state}${b.parentheticals.map(p => ` ${p}`).join('')} ${this.quoted(words)}.`);
         const flags = b.parentheticals.every(p => /^(blocking|dangerous|closed)$/.test(p));
         parts = parts && flags && /^[a-z_]\w*$/.test(state)
-          ? [...parts, { field: 'state', value: { id: state, flags: [...b.parentheticals], text: b.words } }] : undefined;
+          ? [...parts, { field: 'state', value: { id: state, flags: [...b.parentheticals], text: words } }] : undefined;
       } else if (b.kind === 'plain') {
         this.spaced(b.text, `${at.file}:${b.line}:1`);
         at.counts.inline++; lines.push(b.text);

@@ -18,4 +18,4 @@
   Entity notice: fact "What the notice on the well-post says".
   Entity post: thing "The notice on the well-post".
   Rule work_told when acquainted(keeper, party) once says "‘Work?’ says {!host}. ‘The notice on the well-post has jobs on it, every one of them still wanting a body. Read it, and ask after any of them round the town.’" said by keeper { }
-  Objective posted when acquainted(keeper, party) and not knows(party, notice) and not stale(notice) toward post "Read the notice on the well-post: there are jobs on it.".
+  Objective posted when acquainted(keeper, party) and not stale(notice) until knows(party, notice) toward post "Read the notice on the well-post: there are jobs on it.".

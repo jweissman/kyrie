@@ -68,7 +68,7 @@ class Act {
     await this.j.play('==+520');
     this.rations(14); this.water(12);
     this.put('wapshott', 'landing'); this.put('party', 'landing');
-    await this.j.play('Ask the Colonel what he means to do now');
+    await this.j.play('Ask the Colonel what comes next');
   }
   fenwick() { this.set('fenwickCome', 'fenwick'); this.unset('offstage', 'fenwick'); this.set('travels', 'fenwick'); this.put('fenwick', 'tober_a'); }
 }
@@ -326,7 +326,7 @@ describe("Wapshott's, Act IV: the crate", () => {
     await stay.j.play('==+1600', "To the Progress's landing", '==+520');
     for (const f of ['namedLetGo', 'ruleRead', 'colonelMoved', 'billieAboard']) { stay.set(f, 'wapshotts'); }
     stay.put('wapshott', 'landing');
-    await stay.j.play('Ask the Colonel what he means to do now');
+    await stay.j.play('Ask the Colonel what comes next');
     expect(stay.holds('colonelStays', 'wapshotts')).toBe(true);
     expect(stay.holds('billieResigned', 'wapshotts')).toBe(true);
     const egg = await Act.atSarn();
@@ -334,7 +334,7 @@ describe("Wapshott's, Act IV: the crate", () => {
     egg.put('wapshott', 'landing'); egg.put('party', 'landing');
     egg.set('billieAboard', 'wapshotts');
     egg.j.give('egg_a');
-    await egg.j.play('Ask the Colonel what he means to do now');
+    await egg.j.play('Ask the Colonel what comes next');
     expect(egg.holds('takeEgg', 'wapshotts')).toBe(true);
     expect(egg.holds('billieResigned', 'wapshotts')).toBe(true);
   }, 290000);

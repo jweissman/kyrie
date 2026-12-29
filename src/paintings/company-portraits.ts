@@ -4,7 +4,7 @@ import { CompanySitters, type Joining } from './company-sitters';
 import { Likeness } from './likeness';
 import { Sitters } from './sitters';
 import type { World } from 'kyr-lang';
-import type { Face } from '../ports/presentation-resources';
+import type { CompanyPortraitResources, Face } from '../ports/presentation-resources';
 export type { Face } from '../ports/presentation-resources';
 
 export type Presentation = 'man' | 'woman';
@@ -18,6 +18,8 @@ export interface PcPortrait { id: string; class: string; ancestry: string; prese
 // key that is theirs alone.
 export interface Sitting { classId?: string; raceId?: string; backgroundId?: string; presentation?: Presentation;
   key: string }
+// One who goes with the company, as the game holds them; standing: what they were born to, where a life is being made.
+type Going = Parameters<CompanyPortraitResources['member']>[0];
 // The portrait as the page shows it is the installed presentation port's Face. The selector stays setting-owned.
 
 // The portrait of a member of the company: one of the owner's sitters (CompanySitters, DR-487), for a people any of
@@ -54,7 +56,7 @@ export class CompanyPortraits {
   // name, as creation draws the life it makes (CreationPortrait), so that the face chosen is the face that sets out.
   // taken: the faces given the company so far, not given again where the paintings have another (a hired sword had worn
   // the player's own face: Mission 20's second round); the face given is added to it.
-  static member(m: { id: string; name: string; raceId: string; classId?: string; backgroundId?: string },
+  static member(m: Going,
     said: { pronoun?: string; likeness?: string }, taken = new Set<string>()): Face | undefined {
     // A child met as a child stays so once they come along: in the painting they were met in, never a grown sitter's.
     if (said.likeness && Likeness.sitter(said.likeness)?.years) { return undefined; }
@@ -71,9 +73,10 @@ export class CompanyPortraits {
     if (face) { taken.add(face.id); }
     return face;
   }
-  // As the sitter they were met as or chose to be, else as the best of those who fit them and nobody of the company is
-  // (DR-487): by the same name and calling at the making as on the road.
-  private static sitter(m: { id: string; name: string; raceId: string; classId?: string; backgroundId?: string },
+  // As the sitter they were met as or chose to be. Whoever has neither set out with the company, and is played: the
+  // best of the heroes who fit them and nobody of the company is (DR-487, DR-537), by the same name and calling at the
+  // making as on the road.
+  private static sitter(m: Going,
     said: { pronoun?: string; likeness?: string }, taken: Set<string>): Face | undefined {
     const id = said.likeness && Sitters.is(said.likeness) ? said.likeness
       : CompanySitters.of(this.joining(m, said), taken);
@@ -81,15 +84,16 @@ export class CompanyPortraits {
     taken.add(id);
     return this.sat(id);
   }
-  private static joining(m: { id: string; name: string; raceId: string; classId?: string; backgroundId?: string },
+  private static joining(m: Going,
     said: { pronoun?: string; likeness?: string }): Joining {
     const sex = this.presentation({ ...said, name: m.name });
     return { name: m.name, raceId: m.raceId, ...m.classId ? { classId: m.classId } : {},
-      ...m.backgroundId ? { backgroundId: m.backgroundId } : {}, ...sex ? { sex } : {}, key: m.name || m.id };
+      ...m.backgroundId ? { backgroundId: m.backgroundId } : {}, ...sex ? { sex } : {}, key: m.name || m.id,
+      born: m.standing ?? 'hero' };
   }
   // The sitters a life could be given instead of its own (OR-12619), its own first; none of a people nobody has sat
   // for.
-  static faces(m: { id: string; name: string; raceId: string; classId?: string; backgroundId?: string },
+  static faces(m: Going,
     said: { pronoun?: string }): string[] {
     return CompanySitters.peoples.has(m.raceId) ? CompanySitters.ofCalling(this.joining(m, said)) : [];
   }

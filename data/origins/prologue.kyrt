@@ -35,7 +35,7 @@
     State righted "The cart is back on the road, and the horse stands quiet.".
     Change heave "Heave the wheel out with him" from ditched to righted needing brawn or crowbar.
     }
-  Topic carter_thanks with carter "Hear the wagoner's thanks" when state(cart, righted) and not wayIn(cart_righted) and not wayIn(cart_bargained) once {
+  Topic carter_thanks with carter "Hear the wagoner's thanks" when state(cart, righted) and not wayIn(cart_bargained) once {
     Says "'Eat at {{inn}} tonight at my cost,' says the wagoner. He gives you two coins as well, and will not take them back.".
     On discuss { Assert wayIn(cart_righted). Increase quantity(actor, gold) by 2. }
   }
@@ -57,12 +57,14 @@
   Entity cart_robbed: fact "On the way into {home} you lifted a sack off a wagoner's load while his back was to you.".
   // Anyone can take the horse's head while he heaves: slower, and the horse has its own mind. Not once the meeting is
   // answered otherwise: a sack lifted off his load, the horse's head had still been offered, and his thanks after it
-  // (round 6, the register's WM-03).
+  // (round 6, the register's WM-03). Its record is written by the act, as every other answer on the road writes its own
+  // (OR-13490): known by its own words, and told in no second line.
   Action carter_lead "Lead the horse while he heaves" at {approach} {
     Requires state(cart, ditched)
       and not answered(actor).
     Time 3.
-    On success { Retract state(cart, ditched). Assert state(cart, righted). Assert answered(actor). }
+    On success { Retract state(cart, ditched). Assert state(cart, righted). Assert wayIn(cart_righted). Assert answered(actor).
+      Assert knows(actor, cart_righted). }
     Result "You take the horse by the bridle and lead it forward while the wagoner pushes on the wheel. The cart comes up out of the ditch and back onto the road.".
   }
   // One who can go unseen can lift a sack while his back is to the road: something to sell, and a man in {home} who
@@ -191,12 +193,12 @@
     Resolve check(actor, intimidation, dc_fair).
     On success { Assert answered(actor). Assert wayIn(pack_saved). Assert knows(actor, pack_saved). Give lantern to actor. Retract at(robbers, {approach}). }
     On failure { Assert answered(actor). Assert wayIn(pack_saved). Assert knows(actor, pack_saved). Retract peaceable(robbers). Assert assails(robbers, actor). }
-    Result "They look at you, and at each other. They drop the lantern in the road and go off over the field without hurrying. The pedlar gets up, picks the lantern out of the mud, and puts it in your hands. 'Keep it. It's the least of what they'd have had.'".
+    Result "They look at you, and at each other. They drop the lantern in the road and go off over the field without hurrying. The pedlar picks it out of the mud and puts it in your hands. 'Keep it. There's no oil in it.'".
     Otherwise "They look at each other and laugh. 'Two of us,' says the bigger, and puts the lantern down.".
   }
   // The bout, won: they break and run, and the lantern is the pedlar's to give. Lost: the company is the worse for it
   // (the hurt is the fight's own), and they go with a fistful of the pack.
-  Rule robbers_run when routed(robbers) and at(robbers, {approach}) says "The two of them get up and run over the field, the smaller holding his ribs. The pedlar gets up, picks the lantern out of the mud, and puts it in your hands. 'Keep it,' he says. 'You earned it the hard way.'" said by pedlar {
+  Rule robbers_run when routed(robbers) and at(robbers, {approach}) says "The two of them get up and run over the field, the smaller holding his ribs. The pedlar gets up, picks the lantern out of the mud, and puts it in your hands. 'Keep it,' he says. 'There's no oil in it.'" said by pedlar {
     Retract at(robbers, {approach}). Give lantern to party.
   }
   Rule robbers_win when yielded(party, robbers) and at(robbers, {approach}) says "You are sitting in the road with blood in your mouth. They go off over the field laughing, with a fistful of the pack. The pedlar helps you up. 'Brave,' he says, 'and a fool. I'll say so at {{inn}}, both.'" said by pedlar {
@@ -204,12 +206,12 @@
   }
   // Paid, helped or walked past, they go on their way with what they have.
   Rule robbers_go when answered(party) and peaceable(robbers) and at(robbers, {approach}) { Retract at(robbers, {approach}). }
-  Topic pedlar_pay with pedlar "Pay the robbers three coin" when not answered(actor) and quantity(actor, gold) >= 3 once {
+  Topic pedlar_pay with pedlar "Pay the robbers" when not answered(actor) and quantity(actor, gold) >= 3 once {
     Says "The one with the lantern weighs your coin, tosses the lantern into the ditch beside the pedlar, and they go. The pedlar thanks you, and gives you a flask of lamp oil out of the pack for what you paid.".
     On discuss { Assert answered(actor). Assert wayIn(pack_bought). Assert knows(actor, pack_bought). Assert witnessed(actor, pack_bought). Decrease quantity(actor, gold) by 3. Give lamp_oil to actor. }
   }
   Topic pedlar_share with pedlar "Help yourself to the pack" when not answered(actor) once {
-    Says "'Now there's a sensible face,' says the one with the lantern, and lets you have it. You go on into {home} with it. Behind you the pedlar watches you go, and says nothing.".
+    Says "'Now there's a sensible face,' says the one with the lantern. It is yours, burnt dry. You go on into {home} with it, and the pedlar watches you go.".
     On discuss { Assert answered(actor). Assert wayIn(pack_shared). Assert knows(actor, pack_shared). Assert witnessed(actor, pack_shared). Give lantern to actor. }
   }
   Topic pedlar_leave with pedlar "Leave the pedlar to them" when not answered(actor) once {
@@ -292,7 +294,7 @@
     Retract at(gatherer, {approach}). Assert at(gatherer, {inn}).
   }
   Topic gatherer_road with gatherer "Ask the gatherer where she is going" when at(gatherer, {approach}) and (wayIn(dogs_faced) or wayIn(dogs_fed)) once {
-    Says "'To a chair in {home}, with my feet on the floor,' she says. 'Look for me there. I'm paying for your supper.'".
+    Says "'To a chair at {{inn}}, with my feet on the floor,' she says. 'Look for me there. I'm paying for your supper.'".
   }
   Topic gatherer_come with gatherer "Ask the gatherer whether she would come with you" when at(gatherer, {inn}) and (wayIn(dogs_faced) or wayIn(dogs_fed)) and not willing(gatherer, actor) and not travelsWith(gatherer, actor) once {
     Says "'I spent the morning up a tree,' says the gatherer. 'Whatever you are going to do, it will be better than that. I'll come.'".
@@ -319,7 +321,7 @@
     State hurt "The shirt round the brother's leg is red.". State bandaged "His leg is properly bandaged.".
     Greets "'It was a very good bet,' he says, and shuts his eyes.".
   }
-  Initially Assert suits(brother, treating).
+  Initially Assert suits(brother, treating). Initially Assert kin(woodcutter, brother).
   Rule brother_bound when at(brother, {inn}) and state(brother, hurt) { Assert state(brother, bandaged). Retract suits(brother, treating). }
   Observe meeting near woodcutter when not answered(party) "A woodcutter is dragging her wounded brother home, on a door pulled by a rope. His leg is tied up in a shirt. 'He went down underground for a bet,' she says. 'Something down there had hold of him.'".
   Entity brother_carried: fact "On the way into {home} you took one end of a door, and helped a woodcutter carry her brother in.".
@@ -340,7 +342,7 @@
     Resolve check(actor, mending, dc_fair).
     On success { Assert answered(actor). Assert wayIn(brother_tended). Assert knows(actor, brother_tended). Assert state(brother, bandaged). Retract suits(brother, treating). Give lantern to actor. }
     On failure { Assert answered(actor). Assert wayIn(brother_tended). Assert knows(actor, brother_tended). }
-    Result "The teeth went in on both sides and came out clean. You wash it and bind it tight, and his colour comes back. 'He won't be wanting this again,' says the woodcutter, and gives you the lantern he took down with him.".
+    Result "The teeth went in on both sides and came out clean. You wash it and bind it tight, and his colour comes back. 'He won't be wanting this again,' says the woodcutter, and gives you his dry lantern.".
     Otherwise "You do what you can. It is still bleeding when you have done, though not as much. The woodcutter picks up her rope. 'Well, you stopped,' she says.".
   }
   Topic woodcutter_price with woodcutter "Ask a coin to help carry him" when not answered(actor) once {

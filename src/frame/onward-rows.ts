@@ -65,7 +65,7 @@ export class OnwardRows {
       kept: at.kept.filter(c => !taken.has(c.command)),
       promoted: put.reduce((n, c) => Math.min(n, at.four.indexOf(c)), Math.min(at.promoted, end)) };
   }
-  // Whether so many ways have a place on so many rows, the last of them turning to a page of its own (three, and Back).
+  // Whether so many ways have a place on so many rows, the last of them turning to a page of their own.
   private static fits(ways: number, seats: number): boolean {
     return ways <= seats || (seats > 0 && ways - (seats - 1) <= QuestionPages.acts);
   }
@@ -78,7 +78,10 @@ export class OnwardRows {
       ?? may[0];
   }
   private static more(on: Choice[], page: number): Choice {
-    return { id: this.id, label: 'More ways…', tone: 'way', command: `focus:page:${page}`,
-      note: on.map(c => Typography.plain(c.label).replace(/^To /, '').split(' — ')[0]!).join(', ') };
+    return { id: this.id, label: 'More ways…', tone: 'way', command: `focus:page:${page}`, note: this.named(on) };
+  }
+  // The ways such a row turns to, each named by where it goes.
+  static named(ways: readonly Choice[]): string {
+    return ways.map(c => Typography.plain(c.label).replace(/^To /, '').split(' — ')[0]!).join(', ');
   }
 }

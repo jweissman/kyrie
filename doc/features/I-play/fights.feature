@@ -137,6 +137,18 @@ Feature: Fights that cost
     Test: tells a lone mage, by the sound of it, that what she would draw out could end her, and leads her neither in
       nor at it
 
+  @OR-13194 @P1 @defect
+  Scenario: Words at a toss are not led before a fight the company should win
+    Wanted: Words to a band whose failure is a fight are led first, and gold, only where they are likely to come off. s4's
+      thief, three beside her, was led to ask the goblins of the adit to let her by, at an even chance and one try, over
+      the blow at a band the company should beat | batch 3's CI, 28 December
+    Spec: test/small/words-at-a-toss.test.ts
+    In: words at a toss, whose failure is a fight
+    Test: come after the blow at a band the company should beat, and are never the aim's gold
+    Status: closed (28 Dec, goblins-1231): such words stand after the blow, as the player's to choose, unless the aim
+      followed waits on what they win; an act that answers a warning safely is never one of them
+    When: M22-beta, Game
+
   Scenario: lets a thief steal through the forecourt past the dead of the mound, and not a warrior
     Spec: test/features/conflict/going-in-unseen.pin.test.ts
     In: Conflict › Going in unseen
@@ -1269,7 +1281,7 @@ Feature: Fights that cost
   Scenario: The company's card in a fight is the foe's, drawn by one component
     Spec: test/small/fight-card.test.ts
     In: the one card of whoever is in a fight
-    Test: draws a friend and a foe by the same parts, a foe's with what it means to do and without its number
+    Test: draws a friend and a foe by the same parts, a foe's with what it means to do, and neither with a number
     Status: closed (25 Dec: the owner's play, "the player card should be the same component as the enemy; there should be
       symmetry", asks/2026-12-25-fight-cards.md, DR-425); FightCard draws both, of one size and face to face on a wide
       screen, and how much a card says goes by its own box, never by whose it is
@@ -1340,20 +1352,21 @@ Feature: Fights that cost
     When: M22-gamma, Game
 
   @OR-12920 @P2 @requirement
-  Scenario: A creature of the encyclopedia is fought by the player, on the fight's own page
-    Wanted: From a creature's, a people's or a calling's page, four heroes of a fitting level are made and the player fights
-      it with them: "generate a party of heroes that could challenge it and then engage in a combat". What the page offers
-      today is a trial: the same fight by the one engine (Battle), both sides by the game's own tactics, read and not
-      played. Acceptance: chosen from a book opened over a game or from the title, the fight opens on its threshold with the
-      page, hand, clock, flight and end of a rehearsal; the heroes have sitters' faces, no two alike; the game under way is
-      the same before and after. And a trial nobody plays is a playback on that same page, paused, stepped, and begun
-      again: "the rehearsals possible from the phb should be playbacks in the full combat interface, not just a sim"
-      | the owner, 27 and 28 December (asks/2026-12-27-world-magic.md, DR-493; asks/2026-12-28-encyclopedia-pass.md,
-      DR-507), under DR-482 and DR-487
-    How: EngineRehearsal takes a foe the company has met or heard of, and is drawn with the company's own rows
-      (FightFrame.cast); it wants a side that is not the company (BookBattle.open makes one), and the SRD's ratings kept out
-      of the worker's bundle (srd-creature-fidelity reads data/sources/srd35/monsters.json, 396 KB)
-    Status: open (27 Dec)
+  Scenario: A trial of the books is played back on the fight's own page, or fought there
+    Wanted: From a creature's, a people's or a calling's page, four heroes of a fitting level are made and meet it in a
+      fight: "generate a party of heroes that could challenge it and then engage in a combat". "The rehearsals possible
+      from the phb should be playbacks in the full combat interface, not just a sim -- we should be able to pause, replay
+      etc." | the owner, 27 and 28 December (asks/2026-12-27-world-magic.md, DR-493;
+      asks/2026-12-28-encyclopedia-pass.md, DR-507), under DR-482 and DR-487
+    Spec: test/small/book-trial.test.ts
+    In: a trial of the books
+    Test: plays itself a blow at a time, and is paused, stepped, hurried and begun again
+    Status: closed (28 Dec): an entry ends with two links, to watch the fight and to fight it. Each opens the game's own
+      page at that fight (mono.html?trial=), in a worker of its own, so that no game under way hears of it. Watched, both
+      sides play by the game's own tactics, a blow at a time: paused, taken a blow at a time, at twice and four times the
+      pace, shown to its end, begun again by the same dice or by others. Fought, it opens on its threshold with the four
+      in the player's hands. The way back is to the book, where it was left. The book's own bundle of the engine, 7.2 MB,
+      is gone, and with it the list of a trial's lines
     When: M22-beta, Game
 
   @OR-12541 @P1 @requirement
@@ -1534,6 +1547,218 @@ Feature: Fights that cost
     Spec: test/small/fight-pace.test.ts
     In: the fight's pace
     Test: says before it is pressed that everyone fights by their own tactics, the player's own turn too
-    Status: closed (28 Dec, cold15-1229): its note is "everyone by their own tactics, until something changes"
-      (FightPace.on); its name and what it does are as they were
+    Status: closed (28 Dec, cold15-1229): its note said "everyone by their own tactics, until something
+      changes" (FightPace.on); how far it goes is on the row itself since OR-12267
+    When: M22-beta, Game
+
+  @OR-13460 @P1 @defect
+  Scenario: The first fight of a life is seen, and so is one with whoever bars the aim's way
+    Wanted: The church's dead cat, the first foe of a life and the best introduced, had fallen to one press and one sentence,
+      since a fight easily won is told in a line | careful-reader-v3-16, P80, 29 December (DR-539)
+    Spec: test/small/foregone-fight.test.ts
+    In: a foregone fight
+    Test: has its own page all the same where it is the first of a life
+    Status: closed (29 Dec, first-fight-1229): the first fight of a life has its page whatever its reckoning, and so has one
+      with a lone foe of a name or a painting of their own who stands in the way of the aim followed (FightShown), as the
+      page, the terminal and the runner alike have it; in fifteen lives of the village it took two to four presses
+    When: M22-beta, Game
+
+  @OR-13462 @P2 @defect
+  Scenario: A fight's page calls a foe by a short name, and says a thing once
+    Wanted: "The dead cat of the bone-house" had stood in every line of its fight, under a head that says the bone-house, and
+      cut the row that aims at it on a phone; "Coming up: You, You, The dead cat of the bone-house, Giles Hale"; "You unhurt ·
+      Giles Hale unhurt" after "without a wound"; and "Isot candlelit." at the foot | the cat's fight photographed at 1280 and
+      390, 29 December (DR-539)
+    Spec: test/small/foregone-fight.test.ts
+    In: a foregone fight
+    Test: has its own page where whoever holds the way of the aim followed is called as nobody else is
+    Status: closed (29 Dec, first-fight-1229): one named by the place the company stands in is called without it, in its fight
+      and in what is told of it there (BandNames.there), and by the whole name elsewhere; "Coming up: you twice, the dead cat,
+      Giles Hale"; no cost where nobody was hurt; the Spectrum's line of conditions leaves out a light carried
+    When: M22-beta, Game
+
+  @OR-13463 @P3 @defect
+  Scenario: What a skill tells of the dead is not said of every creature of the kind
+    Wanted: "Giles Hale's rites of the dead: cats are the worse for radiant." | the same photographs, 29 December
+    Spec: test/small/foregone-fight.test.ts
+    In: a foregone fight
+    Test: has its own page where whoever holds the way of the aim followed is called as nobody else is
+    Status: closed (29 Dec, first-fight-1229): "rotting cats are the worse for radiant harm", by the word the variation is told
+      by (FoeLore, KindTold.varied)
+    When: M22-beta, Game
+
+  @OR-13464 @P3 @defect
+  Scenario: A warning says how long it bears the company there, and "Stand your ground" what it does
+    Wanted: "In 7 minutes the dead cat of the bone-house will be on you", of a cat across one room; and nothing on the page
+      said what standing did that an attack did not | careful-reader-v3-16, P78, P79, 29 December
+    Spec: test/small/stand-witness.test.ts
+    In: a warned threat answered by standing
+    Test: is reckoned on "Stand your ground" as on an attack on it, and asked before it is pressed
+    Status: closed (29 Dec, first-fight-1229): "Stay, and in 7 minutes it will be on you", as a device's is said; and under
+      "Stand your ground", "You wait for the grey shapes to come at you" (Patience.note)
+    When: M22-beta, Game
+
+  @OR-12265 @P1 @defect
+  Scenario: A fight with the company's own doubles is red on its row, asked first, by their own faces, and worth something
+    Wanted: "Stand before the glass and face your doubles" stood blue and violet, and went straight to round one of four on
+      four; the doubles' faces were four empty black boxes, how hurt they were cut off under their names; and the win named
+      no gain, where the owl and the render had each done | returner-v3-3, P165 to P176, 29 December
+    Spec: test/small/rehearsal-fight.test.ts
+    In: a rehearsal
+    Test: is what a glass of the world shows: red on its row, asked at its threshold, by its own faces, and worth something
+    Status: closed (29 Dec, doubles-1229): the row says "could be lost", since a company against itself always could be
+      (ChoiceFight.doubles), and a thing whose one act is a risk bears that act's danger (Leaves.sole); Engage, Flee and
+      Fight by rounds as before any fight; each double wears the likeness of whom it doubles, turned about; half of what
+      foes as strong would be worth, once (FieldUse.doubled); and a foe's name that takes two lines is the figures' to make
+      room for, never the numbers' (ZxStand)
+    When: M22-beta, Game
+
+  @OR-12266 @P1 @defect
+  Scenario: A fight fought on stops only for what needs an answer, and says over the rows what stopped it
+    Wanted: "Press on to the end" took one shot and stopped, the same row lit and nothing said | returner-v3-3, P154,
+      29 December
+    Spec: test/small/foe-intents.test.ts
+    In: a killing blow said only where it is a chance worth weighing
+    Test: is not said of five rats at a five-HP warrior
+    Status: closed (29 Dec, doubles-1229): it had stopped for a blow that would have felled somebody at its hardest, fewer
+      times than one in ten, and had then nothing left to stop for a real one; it stops now at one time in ten or more
+      (Peril.material), and "Stopped: Perkin Reeve could fall to the grey render's next blow." stands over the rows in both
+      dresses, where it had been a line of the log
+    When: M22-beta, Game
+
+  @OR-12267 @P2 @defect
+  Scenario: "Fight on" says on its row how far it goes
+    Wanted: "Fight on" ran the whole fight by itself; nothing on the row said so, "nor how it differs from 'Press on to the
+      end'" | returner-v3-3, P174, 29 December
+    Spec: test/small/fight-pace.test.ts
+    In: the fight's pace
+    Test: says before it is pressed that everyone fights by their own tactics, the player's own turn too
+    Status: closed (29 Dec, doubles-1229): "Fight on until something changes", its note "everyone by their own tactics, you
+      too"; "Press on to the end" is for a fight as good as won, and goes to it
+    When: M22-beta, Game
+
+  @OR-13468 @P2 @defect
+  Scenario: A foe risen from the dead is not pictured as a live beast
+    Wanted: The first fight's foe, the church's cat some months buried, was painted as a tabby washed and fed: a foe is a kind
+      and what varies it, and its picture had been the kind's alone | the cat's fight photographed at 1280 and 390, 29
+      December (DR-539)
+    Spec: test/small/painted-as-it-is.test.ts
+    In: the risen dead of a kind
+    Test: are shown so on their cards in a fight
+    Status: closed (29 Dec, fight-hand-1229): what varies a creature is read with its kind (CreaturePortraits), and a beast
+      in its dead flesh or its bones is the skull there is, until a dead beast is painted (OR-12277)
+    When: M22-beta, Game
+
+  @OR-12277 @P3 @requirement
+  Scenario: A dead cat is painted, and a dead beast beside it
+    Wanted: A plate of a cat some months dead and up again: the thin hide sunk on the ribs and gone from the jaw, one eye, the
+      head low and the back up, on the bestiary's pale ground, turned three-quarters to the left as the others are; and one of
+      a four-footed beast's bones standing, for the rest of the risen. The first fight of a life begun in the village is with
+      the cat. None of the 151 pictures kept nor of the creatures' plates is of a dead beast: the nearest are the skull and
+      the skeleton of a man | OR-13468, 29 December; the owner paints, and none is generated in their place
+    How: The plate named in the creatures' paintings for the cat's zombie, and the beast's bones for the others.
+    Status: open (29 Dec)
+    When: M22-beta, Game
+
+  @OR-12278 @P1 @defect
+  Scenario: A move of one's own named among a fight's first rows asks whom it is aimed at
+    Wanted: "Spark", the third row of a mage's first turn against five centipedes, did nothing when it was pressed on the
+      painted page, since there was more than one to choose from: it was drawn as an act of the scene, whose choices unfold
+      under it, and a fight has no such place | the hand photographed with a mage at 1280, 29 December; so since the moves
+      came to the first rows by name (OR-11154, 24 December)
+    Spec: test/small/whom-in-place.test.ts
+    In: whom to strike
+    Test: is asked of a move named among the hand's first rows as of the blow
+    Status: closed (29 Dec, fight-hand-1229): every row of the hand is drawn and taken one way (FightMoves.Row), whichever
+      page of it the row is on
+    When: M22-beta, Game
+
+  @OR-12465 @P2 @defect
+  Scenario: What a fight came to is read on a phone from the blow that ended it
+    Wanted: A rehearsal's report at 390 opened at its last line, how the bout ended scrolled away over it | the cold plays of 28
+      and 29 December, looked at again on 29 December
+    Spec: test/small/fight-fresh-scrolls.test.ts
+    In: the newest lines in the turn's own room, never under the telling's heading
+    Test: is read, once the fight is over, from the blow that ended it, however much came of it (OR-12465)
+    Status: closed (29 Dec, beside-fight-1229): a column kept at its end is never scrolled past the head of what it is to be read
+      from, where a part of it is marked so (Scrolled.foot), which is the rule the log beside the field has had since
+      OR-12537; and with three ways on under it or more, the fallen and the line of whose turn is next give it their room on
+      a phone: six lines of it are in view under four rows, where there had been two and a half
+    When: M22-beta, Game
+
+  @OR-13516 @P2 @requirement
+  Scenario: There is a yard to learn in, and always a fight to rehearse
+    Wanted: A company that has met nobody has nobody to rehearse against. The village has a yard by its green, with
+      straw men and butts: an exercise there on the first morning is a real act, which teaches something and earns a
+      little, and its straw man can be rehearsed against ever after, as every foe met can | the owner, 29 December
+      (asks/2026-12-29-playtest.md, DR-546)
+    How: beside Exercise (III-simulation/training-trade) and the rehearsal as it is; the yard within the village's
+      ten places, its rows no more than its page has now
+    Spec: test/village-yard.test.ts
+    In: the yard behind the smithy
+    Test: gives a first bout that hurts nobody, and teaches a thing and earns a little, once
+    Status: closed (29 Dec, yard-1229): behind the smithy, a path off the green, is a straw man on a post.
+      "Fight the straw man in the yard" is a fight by a rehearsal's terms, on a page of its own turns, against something
+      that draws back its arm before a great blow. The smith says what was seen of each calling, the rule of a great blow
+      is kept in the notes, it earns some twenty experience once, and the straw man is in the company's rehearsals from
+      then on (DR-565). It is one row on the smith's page, and none once it is done
+    When: M22-beta, Game
+
+  @OR-13517 @P2 @defect
+  Scenario: Health is a meter in its own colour, and never "x of y"
+    Wanted: A company's card, the roster, the sheet, the aside, a hireling's terms and the tending rows say "7 of
+      12" yet. A meter stands for it, drawn only of whoever is hurt, still, and in view without a hand on it; a
+      reader who hears the page is told "hurt", "badly hurt" or "near death". In the runner, which draws nothing,
+      the figures stay | the owner, 29 December (asks/2026-12-29-playtest.md, DR-546)
+    How: fight-card.tsx points, sheet-rows.tsx, party-aside.ts, recruit-said.ts, blow-asked.ts, character-sheet.ts,
+      tending.ts, fight-change.ts
+    Spec: test/small/health-is-a-meter.test.ts
+    In: health
+    Test: is drawn as a meter of the hurt alone, on each page that draws one of the company
+    Status: closed (29 Dec, health-meter-1229): one reading of a body (Hurt) gives the part left and its word, and one
+      meter draws it (HealthMeter; ZxBar on the Spectrum; block cells in the terminal), in the health colour, still,
+      and not there of whoever is whole; the word is said where nothing can be drawn. The runner's figures stay
+    When: M22-beta, Game
+
+  @OR-13519 @P2 @requirement
+  Scenario: The page's full height is a great enemy's alone
+    Wanted: A lone beetle is drawn as tall as a dragon would be, because it is alone. A foe that could end the
+      company, or that the country tells of, has the full height; any other stands as a card, one or many | the
+      owner, 29 December (asks/2026-12-29-playtest.md, DR-547)
+    Spec: test/small/great-foe.test.ts
+    In: a great foe
+    Test: is one that could end the company, or that any country tells of: never a beetle, however alone
+    Status: closed (29 Dec, health-meter-1229): the engine says which are great (GreatFoe, CombatantRow.great), by a
+      beast's measured challenge against the company's levels, a large people's counted double, and any beast of
+      challenge twelve on; it has what height the others leave it, and one other alone is a card as each of three is
+    When: M22-beta, Game
+
+  @OR-13520 @P2 @requirement
+  Scenario: A foe is put as a fight only where there is something in it to lose or to win
+    Wanted: A single beetle, "easily won", is a page of a fight with nothing at stake. Of the four things a fight
+      may have (a cost that matters here, something wanted behind it, others with it, a way of its own to be met), a
+      foe with fewer than two is passed as an obstacle or told in a line; the first hour's fights are counted by
+      them, and none ends with nothing spent | the owner, 29 December (asks/2026-12-29-playtest.md, DR-547)
+    How: doc/design/asperity.md; the crypt's tables of foes first (town/village.kyrt), then the roads and the deep's
+      first level
+    Spec: test/worth-fighting.test.ts
+    In: a fight worth having
+    Test: is one with two of the four, and one that could be the end of the company
+    Status: closed (29 Dec, asperity-1229): a fight reckoned slight or fair with fewer than two of the four is told in a
+      line (FightShown, Stakes). Every foe of the crypt, and every beast and dead thing of the roads, has a way past it but
+      a blow: a calling's own, or a day's food thrown to a beast. The deep's bands had theirs. Counted by
+      scripts/first-hour-fights.ts over the four countries of the site, a warrior's eighty moves in each: of 32 fights, 18
+      were put on a page and 14 of those had two of the four; now 17 are, and all 17 have. That none ends with nothing
+      spent is OR-13506 (DR-564)
+    When: M22-beta, Game
+
+  @OR-13506 @P2 @requirement
+  Scenario: A fight put to the player spends something
+    Wanted: Of the 17 fights put to a warrior in the site's four countries, nine ended with no wound, no spell and nothing
+      of the day's drawn on: the crypt's in all four, each over in a round. The crypt's foes are a risk to a thief, a mage
+      and a cleric alone, and cannot be stronger and still be beaten by them, so a warrior needs something else to pay
+      with: the light, the hour, a thing had only of the living beast | split from OR-13520, asperity-1229, 29 December
+      (DR-547, DR-564)
+    How: data/generation/town/village.kyrt; scripts/first-hour-fights.ts --village
+    Status: open (29 Dec)
     When: M22-beta, Game

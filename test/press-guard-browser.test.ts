@@ -51,7 +51,8 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a press is taken once, on its own s
   let site = '', browser: Awaited<ReturnType<typeof MonoBrowser.launch>>;
   // Gamel, who stays: whoever may be hired is first on the page now, and the talk with one who joins ends with it
   // (OR-12987).
-  const talk = ':is([data-act="howe__clerk#talk"], [data-act^="talk_to(howe__clerk"])', leave = '[data-act$="#leave"]';
+  const talk = ':is([data-act="howe__clerk#talk"], [data-act^="talk_to(howe__clerk"])',
+    leave = ':is([data-act$="#leave"], [data-act="talk:leave"], [data-control="page-away"])';
   beforeAll(async () => {
     site = await mkdtemp(join(tmpdir(), 'kyrie-press-'));
     await SiteBuild.site(site);
@@ -85,11 +86,11 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a press is taken once, on its own s
     await page.keyboard.up('Enter'); await Sent.idle(page); await page.waitForTimeout(300);
     expect(await Sent.count(page) - before).toBe(1);
     expect(await page.locator(leave).count()).toBe(1);
-    // A press begun on a reply and let go once the leave (by its key) has ended the conversation: nothing more done.
+    // A press begun on a reply and let go once the leave (Escape, the ×'s own key) has ended the conversation: nothing
+    // more done.
     await Sent.over(page, '.talk .replies .choice-row'); await page.mouse.down();
     before = await Sent.count(page);
-    const key = (await page.locator(leave).first().getAttribute('data-number'))!.trim();
-    await page.keyboard.press(key); await Sent.idle(page); await page.waitForTimeout(200);
+    await page.keyboard.press('Escape'); await Sent.idle(page); await page.waitForTimeout(200);
     await page.mouse.up(); await page.waitForTimeout(400); await Sent.idle(page);
     expect(await Sent.count(page) - before).toBe(1);
     // The place came back under a hand that has not moved: a row under it (its hover forced, wherever the hand rests)

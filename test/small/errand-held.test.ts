@@ -47,8 +47,9 @@ describe('an errand for what opens the way', () => {
     }
     expect(way.every(row => row.endsWith(', for a crowbar'))).toBe(true);
     expect(way.length).toBe(6);
-    expect(gold(t)).toEqual(['Talk to Nan about a crowbar']);
-    await t.perform('buy_item(t__nan_crowbar_1,t__member_party_1)');
+    // And there the thing itself, at its price, bought at that press (Served, OR-13283).
+    expect(gold(t)).toEqual(['Buy a crowbar from Nan · 2 coin']);
+    await t.perform(t.gold[0]!.command!);
     way.length = 0;
     for (const step of ['To the Green', "To the wood's edge", ...inside]) { way.push(...gold(t)); await t.play(step); }
     expect([...way, ...gold(t)].filter(row => row.includes('crowbar'))).toEqual([]);
@@ -128,6 +129,6 @@ describe('an errand for what opens the way', () => {
     expect([gold(t), t.glance.need]).toEqual([['Set out for Vine'], ['No light']]);
     const way: string[] = [];
     for (const step of ['To the field', 'To the Green', "To Nan's store"]) { await t.play(step); way.push(...gold(t)); }
-    expect(way).toEqual(['Set out for Vine', "To Nan's store, for a light", 'Talk to Nan about a light']);
+    expect(way).toEqual(['Set out for Vine', "To Nan's store, for a light", 'Buy a candle from Nan · 1 coin']);
   });
 });

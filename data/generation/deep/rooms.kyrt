@@ -3,6 +3,7 @@
 // src/world/deep/deep-rooms.ts, which chooses which rooms have which, and draws the riddle, the answers and the coin).
 // {id} is the thing's id, {room} the room's. Change a state, a hazard's dice or the words here; nothing in the engine
 // needs to change.
+:: casketed "Pressing one answers the riddle; a wrong one, and the casket breathes cold."
 --- casket
   // A casket with a riddle on its lid and four words with a hollow beside each; the right one opens it. {breath} is a
   // wrong word's damage, by the riddle's difficulty; {question} the riddle; {row} "letters" or "words".
@@ -29,7 +30,7 @@
   // first, every word alike, as the speaking door's are (works/riddle-door.kyrt): the wrong ones alone had been marked
   // a risk, and the page led the right one, the one act with none, before it had told the riddle (OR-11892).
   Action {id}_word{n}(actor: group) "Press the {unit} “{word}” on the casket" {
-    Grave "Pressing one answers the riddle; a wrong one, and the casket breathes cold.".
+    Grave {!casketed}.
     Requires able(actor) and at(actor, {room}) and state({id}, sealed) and not benighted(actor).
     Time 1.
     On success { Retract state({id}, sealed). Assert state({id}, open). }
@@ -39,7 +40,7 @@
   // A wrong one: it breathes, and stays down in its hollow, so that it is not pressed again (OR-5444).
   Relation {id}_sunk{n}().
   Action {id}_word{n}(actor: group) "Press the {unit} “{word}” on the casket" {
-    Grave "Pressing one answers the riddle; a wrong one, and the casket breathes cold.".
+    Grave {!casketed}.
     Requires able(actor) and at(actor, {room}) and state({id}, sealed) and not benighted(actor) and not {id}_sunk{n}().
     Time 1.
     On success { Assert strikes({id}_cold, actor). Assert {id}_sunk{n}(). }
@@ -84,7 +85,8 @@
 --- cache
   // A walled-up chamber off a room of the second level, where someone after the makers put by what they meant to come
   // back for (the sites commission, item 1): its cue is in the room's look ({cue}), told only in the light and only to
-  // whoever is there, and nothing of it is offered until the cue has been seen. Found by searching the room, by reading
+  // whoever is there, and nothing of it is offered until the cue has been seen, nor in the dark after (its words had
+  // been to be made out by a company told it could see nothing: impatient-presser-v3-11, P77). Found by searching the room, by reading
   // the mark cut in the newer stone (lore, a while, and it may not come), or by levering the stones out (strength or a
   // crowbar, an hour, and it is heard). {id} is the cache's id, {room} the room, {level} its level;
   // the words are the purpose's own (data/generation/deep/<art>.json, cache).
@@ -98,7 +100,7 @@
     State uncut "{markseen}".
   }
   Action {id}_read "{readlabel}" at {room} {
-    Requires knows(actor, {id}_noticed) and not knows(actor, {id}_found) and capable(actor, lore) and not {id}_tried().
+    Requires knows(actor, {id}_noticed) and not knows(actor, {id}_found) and capable(actor, lore) and not {id}_tried() and not benighted(actor).
     Time 2.
     Resolve check(actor, lore, dc_fair).
     On success { Assert knows(actor, {id}_found). Assert {id}_tried(). }
@@ -107,7 +109,7 @@
     Otherwise "{loreno}".
   }
   Action {id}_force "{forcelabel}" at {room} {
-    Requires knows(actor, {id}_noticed) and not knows(actor, {id}_found) and (capable(actor, brawn) or holding(actor, crowbar)).
+    Requires knows(actor, {id}_noticed) and not knows(actor, {id}_found) and (capable(actor, brawn) or holding(actor, crowbar)) and not benighted(actor).
     Time 6.
     On success { Assert knows(actor, {id}_found). }
     Result "{force}".
@@ -144,7 +146,7 @@
   }
   Observe {id}_frieze_read at {friezeroom} when not knows(party, {id}_order) "{friezeseen}" teaches {id}_order.
   Action {id}_read "{readlabel}" at {room} {
-    Requires state({id}, sealed) and capable(actor, lore) and not knows(actor, {id}_order) and not {id}_tried().
+    Requires state({id}, sealed) and capable(actor, lore) and not knows(actor, {id}_order) and not {id}_tried() and not benighted(actor).
     Time 3.
     Resolve check(actor, lore, dc_fair).
     On success { Assert knows(actor, {id}_order). Assert {id}_tried(). }
@@ -153,7 +155,7 @@
     Otherwise "{loreno}".
   }
   Action {id}_force "{forcelabel}" at {room} {
-    Requires state({id}, sealed) and (capable(actor, brawn) or holding(actor, crowbar)).
+    Requires state({id}, sealed) and (capable(actor, brawn) or holding(actor, crowbar)) and not benighted(actor).
     Time 6.
     // What it breaks is said on its row before it is done (impatient-presser-v3-3, P150: the noon-jar the wall's clue
     // names, broken by a prising no row warned of; test/small/destroyed-grave).
@@ -165,7 +167,7 @@
   // up in the first hour): one try, a while, and it may not come; missed, every mark springs back, and is heard.
   Relation {id}_picked().
   Action {id}_pick "{picklabel}" at {room} {
-    Requires state({id}, sealed) and (capable(actor, lockwork) or capable(actor, catches)) and not {id}_picked().
+    Requires state({id}, sealed) and (capable(actor, lockwork) or capable(actor, catches)) and not {id}_picked() and not benighted(actor).
     Time 2.
     Resolve check(actor, lockwork, dc_fair).
     On success { Retract state({id}, sealed). Assert state({id}, open). Assert {id}_picked(). }
@@ -182,7 +184,7 @@
   // that all it costs is the order (RL1, T86: a wrong press had given no measure of its harm; OR-7533).
   Relation {id}_pressed{n}().
   Action {id}_m{n} "{press}" at {room} {
-    Requires state({id}, sealed) and not {id}_pressed{n}().
+    Requires state({id}, sealed) and not {id}_pressed{n}() and not benighted(actor).
     Time 1.
     On success { Assert {id}_pressed{n}(). }
   }
@@ -197,7 +199,7 @@
   // state is written has no words but its own (CreatureFacts.temperament): its temper's, here.
   Person {id} {!label} at {room} { Role {!role}. {!who} Numbers {count}. Level {level}. Temperament {temperament}.{!varied} Lair {room}.{!guards}
     State {id}_holding blocking "{they} stand{s} across the way.".
-    Warns "{they} watch{es} you impatiently.".
+    Warns "{they} bar{s} the way.".
     Comes "{they} come{s} at you.".
   }
   // Against whoever would go down: a company come up from below is let into the room, as into any band's.
@@ -271,7 +273,7 @@
 --- barricade
   Thing {id} {!label} at {room} {
     State standing {!seen}.
-    State down "{called} lies in splinters, and the way across is clear.".
+    State down "{called} lies in splinters, and the room is clear.".
     Change pull "Pull {the} down" from standing to down.
   }
 --- ward
@@ -338,11 +340,22 @@
   Observe mint_writ at mint_stone as sign when mint_looked() and mint_claim(mint_8_guard, {patron}) "{trace}".
   Topic mint_secret with {patron} "{question} · {boss}" when mint_looked() and mint_claim(mint_8_guard, {patron}) once {
     Says "{reply}".
-    On discuss { Assert mint_aided(). }
+    On discuss { Assert mint_aided(). Give mint_pledge to actor. }
   }
-  Passage mint_private "{link}" is stair between mint_1 and mint_{node} taking 10 minutes opening when mint_aided() "It goes down to {room}, and {person} in {town} can open it.".
+  // Whom the answer named is asked after of whoever named her, and what it said to use is in the company's hands: "press
+  // my half seal into the mud" had been said with no seal given, and nobody to ask who Thess was (OR-12252).
+  // And whoever asked after her may choose to go and find her (seeks, DR-541).
+  Entity mint_sought: fact "{boss} keeps {house}, under the hill.".
+  Topic mint_boss with {patron} "{ask}" when mint_aided() and mint_claim(mint_8_guard, {patron}) once {
+    Says "{told}".
+    On discuss { Assert knows(actor, mint_sought). }
+  }
+  Objective mint_seek when seeks(party, mint_sought) and mint_claim(mint_8_guard, {patron}) until been(party, mint_8) toward mint_8 "Find {boss}, in {house}.".
+  Kind mint_pledge_kind "{pledge}" like signal_whistle described "{lent}".
+  Item mint_pledge "{pledge}" is mint_pledge_kind nowhere.
+  Passage mint_private "{link}" is stair between mint_1 and mint_{node} taking 10 minutes opening when mint_aided() "{person} can open it.".
   Action mint_counterseal "{work}" at mint_{node} {
-    Requires mint_aided() and mint_{node}_solved() and mint_claim(mint_8_guard, {patron}) and at(mint_{column}, mint_{post}) and able(mint_{column}) and not routed(mint_{column}).
+    Requires carries(actor, mint_pledge) and mint_{node}_solved() and mint_claim(mint_8_guard, {patron}) and at(mint_{column}, mint_{post}) and able(mint_{column}) and not routed(mint_{column}).
     Time 1.
     On success { Assert mint_bound(mint_{column}). Retract mint_claim(mint_8_guard, {patron}). Assert grateful({patron}, actor). Assert at(mint_token, mint_{node}). }
     Result "{effect}".

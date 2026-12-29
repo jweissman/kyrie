@@ -13,7 +13,7 @@
     "entities": {"tier": "reference", "by": ["packages/kyr-lang/src/computed-relations.ts", "packages/kyr-lang/src/asking.ts"]},
     "relations": {"tier": "reference", "by": ["packages/kyr-lang/src/world.ts", "packages/kyr-lang/src/kyr-interpreter.ts"]},
     "measures": {"tier": "reference", "by": ["packages/kyr-lang/src/world.ts"]},
-    "queries": {"tier": "reference", "by": ["packages/kyr-lang/src/query-modes.ts", "packages/kyr-lang/src/world.ts"]},
+    "queries": {"tier": "reference", "by": ["packages/kyr-lang/src/query-index.ts", "packages/kyr-lang/src/world.ts"]},
     "initial": {"tier": "reference", "by": ["packages/kyr-lang/src/kyr-interpreter.ts"]},
     "verbs": {"tier": "host-only", "by": ["src/campaign/module-bundle.ts", "src/campaign/module-namespace.ts"]},
     "goal": {"tier": "reference", "by": ["packages/kyr-lang/src/kyr-interpreter.ts"]},
@@ -116,7 +116,8 @@
     "when": {"tier": "reference", "by": ["packages/kyr-lang/src/kyr-objectives.ts", "src/campaign/module-namespace.ts", "src/campaign/venturing-surveys.ts"]},
     "until": {"tier": "reference", "by": ["packages/kyr-lang/src/kyr-objectives.ts", "src/campaign/module-namespace.ts", "src/process/process-needs.ts"]},
     "text": {"tier": "projection", "by": ["src/campaign/module-namespace.ts", "src/campaign/venturing-surveys.ts"]},
-    "toward": {"tier": "host-only", "by": ["src/campaign/module-namespace.ts", "src/campaign/venturing-surveys.ts"]},
+    "after": {"tier": "host-only", "by": ["src/campaign/module-namespace.ts", "src/session/aim-succession.ts"]},
+    "toward": {"tier": "reference", "by": ["packages/kyr-lang/src/kyr-objectives.ts", "src/campaign/module-namespace.ts", "src/campaign/venturing-surveys.ts"]},
     "route": {"tier": "host-only", "by": ["src/campaign/module-namespace.ts", "src/process/process-names.ts"]}
   },
   "Person": {

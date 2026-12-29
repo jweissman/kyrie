@@ -32,7 +32,7 @@ describe('a sister gone under', () => {
     await Played.perform(s, choose(/^search/)!);
     const xp = () => c.readout.creatures.find(x => c.readout.partyIds.includes(x.id))!.state.experience;
     const before = xp(), taken = await Played.leg(s, choose(/origin__pin/)!);
-    expect(told(taken)).toMatch(/her mark and the day/);
+    expect(told(taken)).toMatch(/On the back you read ['‘]\w+['’], and the day she left/);
     expect(xp()).toBeGreaterThan(before);
   }, 120000);
   // The impatient presser's (OR-12835): the pin had ended the search, the aim gone on to a glass the player had never
@@ -51,6 +51,8 @@ describe('a sister gone under', () => {
     Pursuit.follow(c, 'origin__gone');
     put(w().one('at', 'origin__pin')!);
     const offered = (id: RegExp) => PlayerView.choices(c).some(x => id.test(x.choice.id));
+    const lit = async () => { if (offered(/^light_item/)) { await Played.perform(s, does(/^light_item/)); } };
+    await lit();
     for (let i = 0; i < 6 && !offered(/origin__pin/); i++) { await Played.perform(s, does(/^search/)); }
     await Played.perform(s, does(/origin__pin/));
     expect(Undertakings.followed(c)?.id).toBe('origin__after_her');
@@ -60,7 +62,7 @@ describe('a sister gone under', () => {
     expect(said(await Played.leg(s, does(/origin__pin_shown/)))).toMatch(/on her cloak/);
     // At the bottom, where the thing she went down for lies, she left a sheet; and then there is word of her.
     put(w().one('at', 'origin__her_sheet')!);
-    await Played.perform(s, does(/^light_item/));
+    await lit();
     expect(said(await Played.leg(s, does(/origin__her_sheet/)))).toMatch(/I am going to follow it/);
     expect(aims()).toContain('origin__word_of_her');
     put(w().one('at', 'region__s1_innkeeper')!);
