@@ -52,7 +52,7 @@ ask_farmer: Ask the woman with the sack what the founder gave her farm.; when {k
 ---
 SCENE IN THE CHURCH at home when {keeper} is there
 * when you have the bushel and not you have heard of the seed: [id spotted; teaches seed told]
-    KEEPER (says {keeper}, seeing the tub). The founder's bushel! He gave every farm that full of seed, to be paid back at harvest.
+    KEEPER (says {keeper}, seeing the tub). The founder's bushel! He lent every farm that full of seed, until harvest.
 * when you know it is short and you have heard of the seed and not {keeper} knows it is short and the founder is praised: [id wondered]
     KEEPER (says {keeper}). They tell me {trader} filled the founder's bushel. I should have liked to see that.
 * when the founder is found out: [id owned]
