@@ -2158,3 +2158,15 @@ Feature: Rows, lenses and the frame
     Status: closed (29 Dec, beside-fight-1229): a ware's few words are its price and how many are left, then its price
       (TalkStage.traded); and a counter's other rows have the depths the engine gives them, as the talk's own rows do
     When: M22-beta, Game
+
+  @OR-12467 @P2 @defect
+  Scenario: A ware's words are whole or not there, to a part of a pixel
+    Wanted: On the counter at 390 a torch read "1 coin · 8 left · a light, burned in the usi…": its words were 220 pixels wide
+      in a row that left them 219, and the row forgave one pixel, so the browser cut them | the counter photographed for
+      OR-12463, 29 December
+    Spec: test/small/row-depths.test.ts
+    In: the engine's question
+    Test: says a ware's use whole or not at all, were it a part of a pixel too wide (OR-12467)
+    Status: closed (29 Dec, book-weight-1229): the words' own width is read beside their box's (RowAside.runs), and one
+      too wide by anything says its price and how many are left
+    When: M22-beta, Game

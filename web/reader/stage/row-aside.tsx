@@ -55,5 +55,12 @@ export class RowAside {
     }
     if (RowAside.runs(el)) { el.setAttribute('data-dropped', ''); }
   }
-  private static runs(el: HTMLElement): boolean { return el.scrollWidth > el.clientWidth + 1; }
+  // Its words wider than its box by anything at all: the browser cuts them to "…" for a part of a pixel, which the whole
+  // numbers of scrollWidth do not tell, and one forgiven had left "burned in the usi…" on a torch (OR-12467).
+  private static runs(el: HTMLElement): boolean {
+    if (el.scrollWidth > el.clientWidth) { return true; }
+    const words = el.ownerDocument.createRange();
+    words.selectNodeContents(el);
+    return words.getBoundingClientRect().width > el.getBoundingClientRect().width + .02;
+  }
 }

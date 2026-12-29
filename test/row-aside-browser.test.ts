@@ -16,7 +16,7 @@ class Cut {
   // Every aside drawn: its words, and whether it shows them whole (or is dropped, showing none of them).
   static asides(page: Page) {
     return page.evaluate(() => [...document.querySelectorAll<HTMLElement>('.row-aside')]
-      .filter(e => e.offsetParent !== null).map(e => ({ words: e.textContent ?? '', whole: e.scrollWidth <= e.clientWidth + 1 })));
+      .filter(e => e.offsetParent !== null).map(e => ({ words: e.textContent ?? '', whole: e.scrollWidth <= e.clientWidth })));
   }
 }
 describe.skipIf(!process.env.KYRIE_BROWSER)('a row\'s aside at 390', () => {

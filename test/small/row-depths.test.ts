@@ -47,14 +47,19 @@ class Measured {
   readonly isConnected = true;
   private readonly marks = new Set<string>();
   private readonly parts: { said: string; marks: Set<string> }[];
-  constructor(said: string[], readonly clientWidth: number) {
+  constructor(said: string[], private readonly room: number) {
     this.parts = said.map(s => ({ said: s, marks: new Set() }));
   }
   said(): string {
     const few = this.parts.slice(1).find(p => p.marks.has('data-said'));
     return this.marks.has('data-dropped') ? '' : this.marks.has('data-brief') ? few!.said : this.parts[0]!.said;
   }
+  get clientWidth(): number { return Math.round(this.room); }
   get scrollWidth(): number { return Math.max(this.clientWidth, this.said().length * 6); }
+  getBoundingClientRect(): { width: number } { return { width: this.room }; }
+  // Its words, as wide as they are whatever their box shows of them.
+  readonly ownerDocument = { createRange: () => ({ selectNodeContents: () => undefined,
+    getBoundingClientRect: () => ({ width: this.said().length * 6 }) }) };
   setAttribute(mark: string): void { this.marks.add(mark); }
   removeAttribute(mark: string): void { this.marks.delete(mark); }
   private readonly few = () => this.parts.slice(1).map(({ marks }) => ({ setAttribute: (m: string) => { marks.add(m); },
@@ -327,6 +332,16 @@ describe('the engine\'s question', () => {
     expect([...html.matchAll(/class="brief-said">([^<]*)</g)].map(m => m[1])).toEqual(['· an even chance', '· even',
       '7 coin · 2 left', '7 coin']);
     expect(html).toContain('<span class="said">Haggle with Myriil</span>');
+  });
+  // The torch at 390: 220 pixels of words in 219, and the pixel was forgiven.
+  it('says a ware\'s use whole or not at all, were it a part of a pixel too wide (OR-12467)', () => {
+    const said = '1 coin · 6 left · a light, burned in the using', wide = said.length * 6;
+    const drawn = (room: number) => {
+      const row = new Measured([said, '1 coin · 6 left', '1 coin'], room);
+      RowAside.fit(row as unknown as HTMLElement);
+      return row.said();
+    };
+    expect([wide, wide - .3, wide - 1].map(drawn)).toEqual([said, '1 coin · 6 left', '1 coin · 6 left']);
   });
   it('gives a coloured row its why, in the grounds\' words, and a talk\'s rows their intents', async () => {
     const t = await (await start()).play('Talk to Eamon'), frame = framed(t);
