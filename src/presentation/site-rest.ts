@@ -201,11 +201,13 @@ export class SiteRest {
   // (OR-13133).
   // Where the makers' signs show the way deeper, or a room that goes nowhere has been looked into, or the company is at
   // the head of a stair down, the rest only after the way they show and the way to the next (late, and behind past a
-  // fight it should win: SiteLooked, OR-13521).
+  // fight it should win: SiteLooked, OR-13521). Last of all another stair's foot, past such a fight (other): from the
+  // head of each of an adit's two stairs, somebody below both, a thief had been led to the head of the other, on three
+  // trips, and down neither (OR-13540).
   private static open({ campaign }: Read, here: string, site: string): Open | undefined {
     return PlayerRevision.once({ campaign }, `site-open|${campaign.playerActor}|${here}|${site}`, () => {
       const near: string[][] = [], next: string[][] = [], far: string[][] = [], late: string[][] = [];
-      const behind: string[][] = [];
+      const behind: string[][] = [], other: string[][] = [];
       const been = this.done(campaign), marked = SiteLooked.marked({ campaign }, been, site);
       const order = SiteLooked.at({ campaign }, been, here, site);
       for (const legs of this.rooms({ campaign }, here, site)) {
@@ -214,11 +216,13 @@ export class SiteRest {
         const level = this.level({ campaign }, here, way), manned = way.some(id => Guarded.fallOn(campaign, id));
         const left = SiteLooked.last(order, way, manned);
         if (level && !manned && !left && this.free(campaign, here, way)) { return { way, quiet: true }; }
-        (left ? manned ? behind : late : level ? near : manned ? far : next).push(way);
+        const passed = manned ? level ? behind : other : late;
+        (left ? passed : level ? near : manned ? far : next).push(way);
       }
       // With no other level to go on to, a quiet room before a fight, but for one on the way they show.
       const on = near.filter(w => next.length > 0 || marked.has(w.at(-1)!));
-      const way = [...on, ...next, ...late, ...near, ...behind, ...far].find(w => this.free(campaign, here, w));
+      const way = [...on, ...next, ...late, ...near, ...behind, ...far, ...other]
+        .find(w => this.free(campaign, here, w));
       return way && { way, ...late.includes(way) ? { quiet: true } : {} };
     });
   }
