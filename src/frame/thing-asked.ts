@@ -18,6 +18,8 @@ export class ThingAsked {
   // Whether a row asks a focus in place of the four (focus:ask: a riddle's words, a thing's acts), which a client
   // performs as the engine's, never a page of its own (the engine reads its own ids: OR-5200).
   static asks(c: Choice): boolean { return !!c.command?.startsWith('focus:ask:'); }
+  // Whether these are the acts of a box: something can be put in it, or on it (BoxRow).
+  static box(acts: readonly Choice[]): boolean { return acts.some(k => k.does === 'put_in'); }
   // The row that asks a thing's acts.
   static looked(c: Choice): Choice {
     const row = { ...c, command: `focus:ask:${c.id}` };
@@ -44,24 +46,36 @@ export class ThingAsked {
   // What is done to a thing of several acts, each act a row of the scene in its words standing alone (OR-11130; the
   // owner, 24 December: "it should all just be options on the one screen"), the one it is led for first, then the
   // scene's order, a bare closer look last. None for what holds one act (row), a riddle, whose words are asked under
-  // what it reads out (Choice.focus), or anything but a thing's look.
+  // what it reads out (Choice.focus), or anything but a thing's look. Of a box, only the act it is led for, the others
+  // behind its look; and that no putting of a thing in it, but for the aim's gold.
   static acts(frame: At, menu: Scened, c: Choice, command?: string): Choice[] {
     const g = frame.leaf.glance;
     if (c.command || c.focus || !g || !this.look.test(c.id)) { return []; }
     const kids = c.children ?? this.opener(menu, c.id)?.children ?? [];
     const all = Attending.all(kids).filter(k => k.command && !k.children?.length);
-    const row = Doable.one(g, frame.screen, c.id, command);
-    if (row.only) { return []; }
+    const row = Doable.one(g, frame.screen, c.id, command), box = this.box(all);
+    if (row.only && !box) { return []; }
     const thing = menu.scene.subjects.find(x => x.choices.some(k => k.id === c.id))?.name;
     const led = [row.for, command].find(x => all.some(k => k.command === x));
-    const first = all.filter(k => k.command === led), others = all.filter(k => k.command !== led);
+    const first = all.filter(k => k.command === led && (!box || k.does !== 'put_in' || this.aimed(g, k)));
+    const others = box ? [] : all.filter(k => k.command !== led);
     return [...first, ...others.filter(k => k.does !== 'look_closely'), ...others.filter(k => k.does === 'look_closely')]
       .map(k => ({ ...k, label: thing ? ThingTitle.of(thing, k.alone ?? k.label) : k.alone ?? k.label }));
   }
-  // What the scene draws for a row of it: each act of a thing of several, else the one row (row).
+  // Whether the aim goes on by an act of a thing here.
+  private static aimed(g: NonNullable<At['leaf']['glance']>, k: Choice): boolean {
+    return g.acts.some(a => a.aspects.includes('undertaking')
+      && [a.command, a.for, ...(a.inside ?? []).map(i => i.command)].includes(k.command));
+  }
+  // What the scene draws for a row of it: each act of a thing of several, else the one row (row); a box's look, after
+  // the act the place leads it for, where it leads it for one.
   static rows(frame: At, menu: Scened, c: Choice, command?: string): Choice[] {
+    const row = this.row(frame, menu, c, command);
+    if (this.asks(row) && this.box(Attending.all(c.children ?? this.opener(menu, c.id)?.children ?? []))) {
+      return [...command ? this.acts(frame, menu, c, command) : [], row];
+    }
     const acts = this.acts(frame, menu, c, command);
-    return acts.length ? acts : [this.row(frame, menu, c, command)];
+    return acts.length ? acts : [row];
   }
   // A row of the scene as it is offered (command: the act the glance leads it for, where it leads it). A thing at hand
   // that holds one act is that act, in its words and by its command, as the page draws it (Doable's only: "Lead the
@@ -71,6 +85,7 @@ export class ThingAsked {
     const g = frame.leaf.glance, kids = c.children ?? Attending.all(menu.scene.subjects.flatMap(s => s.choices))
       .find(k => k.id === c.id)?.children;
     if (c.command || c.focus || !kids?.length || !g) { return c; }
+    if (this.look.test(c.id) && this.box(Attending.all(kids))) { return this.looked(c); }
     const row = Doable.one(g, frame.screen, c.id, command);
     const kid = row.only && row.does ? Attending.all(kids).find(k => k.command === row.does && !k.children?.length)
       : undefined;
