@@ -1607,3 +1607,15 @@ Feature: Aims and the gold thread
     Status: closed (29 Dec, walk-home-1): the way toward such a site is read whole (AimLeading.mouths,
       AimActing.along), where only its first step had been
     When: M22-beta, Game
+
+  @OR-13547 @P2 @requirement
+  Scenario: The gold lays the thing wanted where it is wanted when the company stands there with it
+    Wanted: a company with the dead miner's tag in hand was sent home through the very hall it hangs in, and past its hook:
+      another aim was followed by then, the tag's having been put off for a fight on the way back that the road home went
+      through all the same. And at Merefast (`s4`) the gold will not enter that hall while a bear is in it, which lets a
+      company pass for seven minutes, and leads round every other room of two levels | two lives, 29 December
+    Status: open (29 Dec)
+    How: at a place where an aim's own act stands and can be done, it comes before the way on to another; a fight that
+      judges the way to an aim barred judges the way home barred too; and a band that lets a company pass is a way through,
+      at a risk, once there is no other
+    When: M22-beta, Game

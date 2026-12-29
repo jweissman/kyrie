@@ -1141,7 +1141,7 @@
       "made": {
         "name": "the miners' rack",
         "empty": "A rack of star-iron tags runs the length of the hall, one to every name on the wall. One hook is empty.",
-        "laid": "Every hook on the miners' rack has its tag.",
+        "laid": "There is a tag on every hook of the miners' rack. Over the hall the rock has gone quiet.",
         "lay": "Hang the tag on the empty hook",
         "lift": "Take a tag off the rack, and set the dead digging under {town}"
       }
@@ -1153,7 +1153,7 @@
       "seen": "A star-iron tag lies at the foot of the wall, thrown down."
     },
     "warned": "There are letters in lamp-black over the old ones. 'Brann went down on a rope. The rope came up. We built this wall back. Leave it.'",
-    "told": "'It was we who took the tag,' says {lost}. 'The dead went back to their digging that night. They rap on the rock, three and then two. Then they wait for the last man to answer. I nearly did. There is daylight in a jar under the wall, in their paymaster's room.'",
+    "told": "'It was we who took the tag,' says {lost}. 'The dead went back to their digging that night. They rapped on the rock, three and then two. Then they waited for the last man to answer. I nearly did. There is daylight in a jar under the wall, in their paymaster's room.'",
     "signs": {
       "amiss": "A crack wide enough to lose a boot in runs across the green at {town}. Down inside it, picks are going.",
       "right": "A plank lies across the crack in the green. No one is digging under it.",
@@ -1171,6 +1171,7 @@
       "healed": "'Every cup is back on its shelf,' says {healer} from {their} door. 'Not one has rattled since.'"
     },
     "changed": {
+      "begun": "Three raps come through the wall, and then two. Before anyone can stop it, a hand has rapped back.",
       "touched": "{healer} looks hard at {?m}. 'You have been tapping on my sill since you came,' {healer} says. 'Three, and then two.'"
     },
     "aims": {

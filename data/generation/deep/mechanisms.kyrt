@@ -162,7 +162,7 @@
   Observe {t}_sign_healed at {t}_green as fixture when not dark() and not {t}_wronged() and dead({w}_keeper) {!signhealed} teaches {w}_mended.
   // Asked for once, by whoever keeps the church, in the thanks for its crypt; and never before.
   Relation {t}_asked().
-  Rule {t}_crypt_asks when at(party, {t}_shrine) and dead({t}_crypt_foe) and alert({t}_priest) and at({t}_priest, {t}_shrine) and not hostile({t}_priest, party) and not knows(party, {t}_crypt_quiet) and {t}_wronged() says {!asked} teaches {t}_crypt_quiet { Assert {t}_asked(). Assert toldBy(party, {t}_priest, {t}_crypt_quiet). }
+  Rule {t}_crypt_asks when at(party, {t}_shrine) and {t}_crypt_empty() and alert({t}_priest) and at({t}_priest, {t}_shrine) and not hostile({t}_priest, party) and not knows(party, {t}_crypt_quiet) and {t}_wronged() says {!asked} teaches {t}_crypt_quiet { Assert {t}_asked(). Assert toldBy(party, {t}_priest, {t}_crypt_quiet). }
   // The thing wanted, which is not for sale.
   Kind {w}_wanted_kind {!thing} is gear worth 0 weighing 1 described {!thingtext}.
   Item {w}_wanted {!thing} is {w}_wanted_kind at {place}.
@@ -170,10 +170,11 @@
   Observe {w}_wanted_seen at {place} as fixture when at({w}_wanted, {place}) {!thingseen}.
   // What is behind the seal, said in plain letters to whoever comes to it, before it is broken.
   Rule {w}_warned when at(party, {sealed}) and state({seal}, standing) and not benighted(party) once says {!warned} { }
-  // The aims, one after another: back to the church with the crypt quiet; or, for a company gone straight on through the
-  // vault's wall, to the works; then the thing, the works, and home; and after that, what is still wrong at the bottom.
-  Objective {t}_crypt_tell after {t}_crypt_sell when {t}_wronged() and been(party, {t}_crypt_vault) and dead({t}_crypt_foe) and not {t}_crypt_silver() and able({t}_priest) and not hostile({t}_priest, party) and not been(party, {w}) and not knows(party, {t}_crypt_quiet) until knows(party, {t}_crypt_quiet) toward {t}_priest by {t}_shrine {!aimtell}.
-  Objective {w}_cause when {t}_wronged() and been(party, {w}) and not {t}_asked() and not been(party, {spring}) until been(party, {spring}) toward {spring} {!aimcause}.
+  // The aims, one after another: back to the church with the crypt quiet, its beast dead or sent off; or, for a company
+  // gone straight on through the vault's wall, or stolen past the beast to the vault, to the works; then the thing, the works, and home; and after that, what is still wrong at the bottom.
+  Objective {t}_crypt_tell after {t}_crypt_sell when {t}_wronged() and been(party, {t}_crypt_vault) and {t}_crypt_empty() and not {t}_crypt_silver() and able({t}_priest) and not hostile({t}_priest, party) and not been(party, {w}) and not knows(party, {t}_crypt_quiet) until knows(party, {t}_crypt_quiet) toward {t}_priest by {t}_shrine {!aimtell}.
+  Query {w}_passed() means been(party, {w}) or (been(party, {t}_crypt_vault) and not {t}_crypt_empty() and not {t}_crypt_silver()).
+  Objective {w}_cause when {t}_wronged() and {w}_passed() and not {t}_asked() and not been(party, {spring}) until been(party, {spring}) toward {spring} {!aimcause}.
   Query {w}_unmended() means {t}_wronged() and not knows(party, {w}_mended) and ({t}_asked() or been(party, {spring})).
   Objective {w}_thing after {w}_cause when {w}_unmended() and not carries(party, {w}_wanted) until carries(party, {w}_wanted) toward {place} {!aimthing}.
   Objective {w}_mend after {w}_thing when {t}_wronged() and carries(party, {w}_wanted) and (not knows(party, {w}_mended) or been(party, {heart})) until not {t}_wronged() toward {spring} {!aimmend}.
@@ -222,6 +223,9 @@
   // come up through it afterwards (loosed).
   Relation {w}_held().
   Rule {w}_holds when at(party, {sealed}) and state({seal}, standing) and holding(party, {bane}) and not benighted(party) once says {!held} { Assert {w}_held(). }
+--- wrongbegun
+  // Where the thing wanted does what it does as it is taken, that is told there; who it was done to, only at home.
+  Rule {w}_begins when at(party, {place}) and ownedItem({w}_wanted, ?m) and memberOf(?m, party) once says {!changedbegun} { }
 --- wrongspared
   // Nothing of it to whoever has the thing wanted with what the keeper cannot bear beside them, and that is seen as well.
   Relation {w}_spared(member).

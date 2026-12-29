@@ -56,8 +56,14 @@ describe('the wrong under the village, by the mine', () => {
   it('has the one left behind say how the dead rap, and what to look for under the wall', async () => {
     const t = TinyWrong.put(await Mine.start(), 'deep_hall');
     await t.play('To the shaft bottom');
-    expect(t.journey.latest).toContain('They rap on the rock, three and then two');
+    expect(t.journey.latest).toContain('They rapped on the rock, three and then two');
     expect(t.journey.holds('knows', 'party', 'deep_bane')).toBe(true);
+  });
+  it('has a hand rap back as the tag is taken, and says so there, once', async () => {
+    const t = await Mine.tag(await Mine.start());
+    expect(t.journey.latest).toContain('Before anyone can stop it, a hand has rapped back.');
+    await TinyWrong.put(t, 'deep_hall').play('To the seal');
+    expect(t.journey.latest).not.toContain('rapped back');
   });
   it('has the wall taken down from below by that rapping, for whoever has the tag and for nobody else', async () => {
     const rap = 'Rap three and then two on the wall, and have it taken down from below', t = await Mine.start();
