@@ -26,7 +26,7 @@ describe('someone met by an answer', () => {
   it('is no stranger, who told the company something as it came in', async () => {
     const t = await Tiny.start(`${yard} Place road "the road" is room outdoors.
       Passage lane "the lane" is path between road and yard.
-      Rule thanked when at(party, yard) says "'It is quiet,' says Gek." teaches job { Assert toldBy(party, gek, job). }`.replace('at yard.', 'at road.'), { horizon: ['discovery'] });
+      Rule thanked when at(party, yard) says "'It is quiet,' says Gek." teaches job { Assert toldBy(party, gek, job). }`.replace('at yard.', 'at road.'), { horizon: [] });
     await t.play('>t__yard');
     await t.perform('talk_to(t__gek)');
     expect(t.session.campaign.history.at(-1)?.voiced?.[0]?.id).toMatch(/^address\.heard/);

@@ -201,7 +201,7 @@
     "test/small/book-unread.test.ts": 1,
     "test/small/book-urgency.test.ts": 1,
     "test/small/books-material.test.ts": 744,
-    "test/small/both-dresses.test.ts": 71,
+    "test/small/both-dresses.test.ts": 55,
     "test/small/boundary-allotment.test.ts": 980,
     "test/small/boundary-leaks.test.ts": 728,
     "test/small/boundary-lines.test.ts": 128,
@@ -888,7 +888,7 @@
     "test/small/mercy-macros.test.ts": 63,
     "test/small/mercy-ontology.test.ts": 21,
     "test/small/messengers.test.ts": 1286,
-    "test/small/met-by-answer.test.ts": 100,
+    "test/small/met-by-answer.test.ts": 63,
     "test/small/milestone-earned.test.ts": 9,
     "test/small/milestones-seen.test.ts": 2,
     "test/small/mill-stays.test.ts": 762,
@@ -1539,6 +1539,6 @@
     "test/small/yard.test.ts": 719,
     "test/small/zx-depth-said.test.ts": 9,
     "test/small/zx-light.test.ts": 5,
-    "test/small/asked-kept.test.ts": 269
+    "test/small/asked-kept.test.ts": 146
   }
 }
