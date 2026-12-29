@@ -33,7 +33,7 @@ Feature: Traders with real stock, means, tastes and ways to restock
       careful-reader-v3-13, P71 and P85 to P88, 27 December
     Spec: test/small/trade-in-reach.test.ts
     In: a shopkeeper's talk
-    Test: has Trade on its first page, after what there is to say, and every page counted
+    Test: has Trade on its first page, after what there is to say, and one name for the turn on every page
     Status: closed (27 Dec, cold13-1227): Trade stands on the first page of whoever has wares, in the place of the last
       row there that bears no colour, else of the last whose colours other rows of the page bear too; never of care, of
       what pays, or of a question that weighs. Where none can give way it leads the second page, and where the page sells
