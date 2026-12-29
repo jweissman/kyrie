@@ -9,6 +9,7 @@ import { Carriers } from './carriers';
 import { ChoicePrice } from './choice-price';
 import { ItemUses } from './item-uses';
 import { OutOf } from './out-of';
+import { OwnWords } from './own-word';
 import { ActIndex } from './act-index';
 import { Patience } from './patience';
 import { PerkText } from './perk-text';
@@ -99,8 +100,10 @@ export class ChoiceWording {
   static follows(campaign: CampaignView, action: Operator): string | undefined {
     const bought = action.resolve?.name === 'purchase' ? action.resolve.args[1]! : undefined;
     const fuel = bought && ItemUses.fuel(campaign.catalog, bought), dry = fuel && !Carriers.kinds(campaign).has(fuel);
-    return [...Knowing.slows(campaign, action) ? ['heavy', 'half your pace'] : [], ...dry ? ['you have no oil'] : []]
-      .join(' · ') || undefined;
+    // And by which word of theirs a line is the hero's to say (OwnWords), in the owner's form: "[high verve]".
+    const own = OwnWords.said(action);
+    return [...Knowing.slows(campaign, action) ? ['heavy', 'half your pace'] : [], ...dry ? ['you have no oil'] : [],
+      ...own ? [`[${own}]`] : []].join(' · ') || undefined;
   }
   // What the act takes from the company's coin when it comes off (Decrease quantity(actor, gold) by …).
   private static fee(world: World, action: Operator, player?: string): number {

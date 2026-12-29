@@ -79,22 +79,25 @@ export class SceneHeads {
     }
     return text;
   }
-  // A line's guards: `when …`, `once`, `once only`, `as <aspect>`, `by <sense>`, `grave: <words>`, and `id <name>`
+  // A line's guards: `when …`, `once`, `once only`, `as <aspect>`, `by <sense>`, `high <word>`,
+  // `low <word>`, `grave: <words>`, and `id <name>`
   // (what a choice is called where something else names it: another module, a spec).
   static guards(guards: readonly string[], head: Head, file: string, line: number): Head {
     const out: Head = { ...head, when: [...head.when], after: [...head.after] };
     for (const g of guards) {
-      const m = /^(when|as|by|id|if|unless|teaches|grave:)\s+(.+)$/.exec(g.trim());
+      const m = /^(when|as|by|id|if|unless|teaches|high|low|grave:)\s+(.+)$/.exec(g.trim());
       if (m?.[1] === 'grave:') { out.grave = m[2]!.trim(); }
       else if (g.trim() === 'once') { out.once = true; } else if (g.trim() === 'once only') { out.once = true; out.only = true; }
       else if (m?.[1] === 'when') { this.condition(m[2]!, out, file, line); }
       else if (m?.[1] === 'if' || m?.[1] === 'unless') {
         this.guard({ text: m[2]!, word: m[1], line }, out, file);
       }
+      // A line that is the hero's to say for who they are (`[high verve]`, `[low cunning]`: care.kyr's high and low).
+      else if (m?.[1] === 'high' || m?.[1] === 'low') { out.when.push(`${m[1]}(party, persona_${m[2]!.trim()})`); }
       else if (m?.[1] === 'as') { out.aspect = m[2]!.trim(); } else if (m?.[1] === 'by') { out.sense = m[2]!.trim(); }
       else if (m?.[1] === 'id' && /^\w+$/.test(m[2]!.trim())) { out.id = m[2]!.trim(); }
       else if (m?.[1] === 'teaches') { out.teaches = SceneNames.ident(m[2]!); }
-      else { throw new Error(`${file}:${line}: [${g}] is no guard: [when …], [if …], [unless …], [once], [once only], [as <aspect>], [by <sense>], [grave: <what cannot be undone>], [id <name>]`); }
+      else { throw new Error(`${file}:${line}: [${g}] is no guard: [when …], [if …], [unless …], [once], [once only], [as <aspect>], [by <sense>], [high <word>], [low <word>], [grave: <what cannot be undone>], [id <name>]`); }
     }
     return out;
   }

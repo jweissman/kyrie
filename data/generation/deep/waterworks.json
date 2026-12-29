@@ -439,7 +439,7 @@
       "healed": "The well is full. A pebble dropped in it sends its ripples out to the stones."
     },
     "since": "'By yourself?' says {?h}. 'The well has been dry since harvest.'",
-    "asked": "{priest} listens at the trapdoor to the quiet. 'Thank you. Three went on through that wall at harvest. They have locked the water away from our well. {healer} is boiling ditch-water for the sick. Find the Wardens' master key down there, and turn the springs home.'",
+    "asked": "'Three went on through that wall at harvest,' says {priest}. 'They have locked the water away from our well, and {healer} boils ditch-water for the sick. Find the Wardens' master key down there, and turn the springs home.'",
     "mended": "The springs run home to the well at {town}.",
     "home": {
       "still": "'Still dry,' says {healer} from {their} door, and sets down two pails from the ditch.",

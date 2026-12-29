@@ -7,8 +7,8 @@ type Warned = { by: string; left: number; id?: string };
 // watch and leaves the time to this. The two had each said it ("The robbers' captain stands and watches you, and will
 // not wait long." over "The robbers' captain will give you a few minutes, no more.").
 export class WarningWait {
-  // The lines with the wait told: in the line of the warning just given, as one thing said ("They watch you and
-  // bar the way. Stay, and in 7 minutes they will be on you."); where none was given now, in a line of its
+  // The lines with the wait told: in the line of the warning just given, as one thing said ("They bar the way.
+  // Stay, and in 7 minutes they will be on you."); where none was given now, in a line of its
   // own.
   static told(screen: Pick<Screen, 'people' | 'warned'>, lines: readonly ExchangeLine[]): ExchangeLine[] {
     const wait = this.said(screen.warned!, screen, lines), warning = lines.findLast(l => l.halts);

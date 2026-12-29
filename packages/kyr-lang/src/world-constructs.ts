@@ -365,8 +365,10 @@ export class WorldConstructs {
     this.assert(module, 'wonderRarity', t.id, `rarity_${w.rarity}`);
     for (const x of w.for) { this.assert(module, 'wonderFor', t.id, `for_${x}`); }
     // Met where it stands by a light, as an event is (told once, whatever else was done: a torch lit there tells it),
-    // teaching the discovery; never again once known.
-    const party = 'party', lit: Predicate = { kind: 'not', value: this.call('benighted', party) };
+    // teaching the discovery; never again once known. Not while somebody stops the company there: it is told when they
+    // are dealt with, as a page with a foe in the way has no room for it (the first hours' crowded screens).
+    const party = 'party', lit: Predicate = { kind: 'and', left: { kind: 'not',
+      value: this.call('benighted', party) }, right: { kind: 'not', value: this.call('halts', '?halting', party) } };
     const here: Predicate = { kind: 'and', left: this.call('at', party, t.site.id), right: lit };
     this.event(context, module, { id: `${met}__met`, anchor: { kind: 'at', id: t.site.id }, text: w.text, effects: [],
       when: { kind: 'and', left: here, right: { kind: 'not', value: this.call('knows', party, met) } }, teaches: met });

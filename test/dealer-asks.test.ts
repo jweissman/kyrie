@@ -59,7 +59,9 @@ describe('the one who buys what the wild gives', () => {
     // Their speech, though it teaches: no wonder of the place, set apart.
     const line = t.leaf.exchange?.lines.find(l => l.text.includes('My mother'));
     expect([line?.kind, line?.by] as unknown[]).toEqual(line ? ['speech', 'Finnan'] : [undefined, undefined]);
-    expect(answers(t)).toEqual(['Say you know no one here', 'Say you go better alone']);
+    // And the one that is this warrior's own to say (test/own-words).
+    expect(answers(t)).toEqual(['Say you know no one here', 'Say you go better alone',
+      'Say you mind very much what became of her']);
     await t.play('^Say you go better alone');
     expect(S.told(t)).toMatch(/'So she said,' says Finnan\. 'Come and tell me when you're back\.'/);
     expect(S.told(t)).not.toContain('Thea');

@@ -4003,6 +4003,22 @@ Source: asks/2026-12-29-who-you-are-opens-words.md. Adds to: DR-394, DR-523. Cap
 "You can suspend the global word count for now I think. We need to prep to enter Gamma. We should still retain a sentence word count limit and all phonaesthetic/mellifluousness ratchets ofc". The corpus's words (corpus.read) and the world gate's words and texts are counted and reported, and hold nothing. Every ratchet of a sentence stays as it was: its length, its sound, empty words, repetition, labels, the first hour's. What is written must still be met by a life (DR-395).
 Source: asks/2026-12-29-who-you-are-opens-words.md. Supersedes, while it stands: DR-318. Capability: V-language/authored-patterns.feature. Rows: OR-10360, OR-9211.
 
+### DR-580 · Beta is measured by seven things it was to establish, and what is left of it deepens the simulation · 2026-12-29 · active
+
+- **The seven** (the owner's): layers coherent and apart; Kyr and Mercy expressive and reliable; assembly and activation
+  economical; campaigns kept and taken up again; navigation intelligible; the ordinary experience genuinely playable;
+  the loop of adventure and advancement working again and again. Trust, the parting of platform and product, and speed
+  serve these, and do not gate beta in themselves.
+- **How they stand is said plainly** in doc/design/2026-12-29-what-beta-was-for.md: one holds, two
+  mostly, and four do not, among them the three a player feels. That a condition is structurally proved is never told as though it were played.
+- **What is left deepens what the engine can simulate** (the lead's, and can be taken back): first a count of what is
+  said and not held (OR-13583), then one construct for what spreads (OR-13580), then a past that was played (OR-13581),
+  then households and bands that want things (OR-9258, the shop and one band).
+- **How it is held:** only what is near is worked out; no turn is slower; each replaces hand-written rules and pasted
+  lines; one village; no state the page cannot say.
+
+Source: asks/2026-12-29-what-beta-was-for.md. Adds to: DR-508, DR-045. Capability: III-simulation/truth-and-knowledge.feature.
+
 ## Done
 
 Met and closed; kept as one line each for the record.

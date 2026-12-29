@@ -15,4 +15,4 @@ Feature: Production by labour, skill, tools, time, place and inputs
     How: goods as quantities with stocks and flows through processes and households (III quantities,
       processing-stages, supply-breaks); one village, one trade route, one workshop and three interdependent
       occupations first, a gamma creative commission (the fishing cooperative)
-    Status: open (21 Dec): recorded, not activated; in no slice or queue
+    Status: open (29 Dec): activated by DR-580, the shop and one band of the first village first, the rest gamma's

@@ -199,7 +199,7 @@
   // state is written has no words but its own (CreatureFacts.temperament): its temper's, here.
   Person {id} {!label} at {room} { Role {!role}. {!who} Numbers {count}. Level {level}. Temperament {temperament}.{!varied} Lair {room}.{!guards}
     State {id}_holding blocking "{they} stand{s} across the way.".
-    Warns "{they} watch{es} you and bar{s} the way.".
+    Warns "{they} bar{s} the way.".
     Comes "{they} come{s} at you.".
   }
   // Against whoever would go down: a company come up from below is let into the room, as into any band's.
