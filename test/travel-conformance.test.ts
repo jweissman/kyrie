@@ -40,7 +40,7 @@ const leafAfter = async (s: PlaySession, command: string) => {
     moved: before.location?.id !== PlayerView.observe(s.campaign).location?.id };
   // Charted and asked the map's question, as Terminal.scene asks it.
   const screen = ScreenModel.build(s.campaign), charted = Itineraries.charted(s.campaign, screen);
-  return { screen, leaf: TravelQuestion.on(Narrator.leaf(s.campaign, screen, told), charted, s.campaign) };
+  return { screen, leaf: TravelQuestion.on(Narrator.shown(s.campaign, screen, told), charted, s.campaign) };
 };
 // The page's: its frame's leaf, asked of the map's chart, which goes to it after the frame (OR-11326).
 const paged = async (host: EngineHost, frame: Frame) => {
@@ -67,7 +67,7 @@ describe('travel as an engine question', () => {
     const down = PlayerView.choices(terminal.campaign).find(r => /,region__s1_green\)$/.test(r.choice.id))!.choice.id;
     // The terminal's own first page drawn too, as the page's was: the way on it that is an aim's step takes the aim up
     // as it is gone by, and only for whoever has been shown it (HeldWay, OR-13284).
-    Narrator.leaf(terminal.campaign, ScreenModel.build(terminal.campaign));
+    Narrator.shown(terminal.campaign, ScreenModel.build(terminal.campaign));
     const frame = await paged(host, await host.handle({ kind: 'perform', command: down }) as Frame);
     const here = await leafAfter(terminal, down);
     expect(frame.leaf.travel?.rows.length).toBeGreaterThan(0);
