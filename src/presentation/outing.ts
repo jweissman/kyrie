@@ -25,9 +25,9 @@ export interface Turning extends Omit<Turn, 'choice'> { you?: boolean; act?: Can
 //   than that is one: what is known of a fight ahead is said by its own row.
 // - More than they can carry, of what somebody at home would buy, is the other (Laden.home).
 // It comes before any way of a site's, or of an aim that goes on into one, and before a journey. Never before what is
-// done where the company stands; and before a step into the next place of a town, or under it, only as what mends them
-// there or a bed next door, no longer way home: from the old drain a warrior was led three rooms up to the corn-store's
-// straw and down again, with nothing known against the undercroft and a rest to be had in it (OR-13412).
+// done where the company stands; and before a step into the next place under a town, or out of doors, only as what
+// mends them there or a bed next door, no longer way home: from the old drain a warrior was led three rooms up to the
+// corn-store's straw and down again, with nothing known against the undercroft and a rest to be had in it (OR-13412).
 export class Outing {
   static readonly hurt = 'You are hurt: rest before you go on into what you have not seen.';
   // Whoever needs mending, the one who plays first, for the rows that mend them. Never the dead, whom no bed and no
@@ -48,7 +48,7 @@ export class Outing {
     return party.find(m => m.ref === actor) ?? party[0];
   }
   // In a town, on its own ground: not under it, nor in a site about it.
-  private static home({ path, place }: Party): boolean {
+  private static home({ path, place }: Omit<Party, 'party'>): boolean {
     return path.some(p => p.kind === 'settlement') && !path.some(p => p.kind === 'site') && !place.underground;
   }
   static turning({ campaign, screen, rows, s }: Pick<GlancePage, 'campaign' | 'screen' | 'rows' | 's'>):
@@ -70,14 +70,14 @@ export class Outing {
   }
   // Hurt, before the aim's step, gold, where that is to go on, or where it has none. sited: whether the aim goes on
   // into a site.
-  static first(turn: Turning | undefined, screen: Pick<Screen, 'exits' | 'path'>,
+  static first(turn: Turning | undefined, screen: Pick<Screen, 'exits' | 'path' | 'place'>,
     at: { acts: Promoted[]; cands: readonly Candidate[]; sited: () => boolean }): Said | undefined {
     const act = turn?.why === 'hurt' ? turn.act : undefined, gold = at.acts.find(a => a.continues);
     const step = gold && at.cands.find(c => c.choice === gold.choice);
     const into = step?.exit ? screen.exits.find(e => e.id === step.exit) : undefined;
     if (!act || !(into || step?.kind === 'travel' || !gold)) { return undefined; }
     const about = !!into && !screen.path.some(p => p.kind === 'site') && !at.sited();
-    const near = !into?.visited && (!this.goes(act) || act.whys.includes('night'));
+    const near = !into?.visited && (!this.goes(act) || act.whys.includes('night') || this.home(screen));
     return about && !near && (this.goes(act) || CompanyLodging.mends(act)) ? undefined
       : AimAnswer.before(at.acts, act, turn!.said);
   }

@@ -68,8 +68,8 @@ export class Gathering {
     return this.alike(this.at.kept.filter(c => PlaceRest.kind(c) === 'yours'), 3)
       .reduce<Seats>((at, f) => this.behind(at, f), this.at);
   }
-  // A bed taken of the priestess at one press (Served) had stood beside "Talk to Hadrian", where it is said too, and the
-  // row for letting time pass had gone behind More to do here… for want of its place (pufopude's shrine by night).
+  // A bed taken of the priestess at one press (Served) had stood beside "Talk to Hadrian", where it is said too, and
+  // the row for letting time pass had gone behind More to do here… for want of its place (pufopude's shrine by night).
   private get talked(): Seats {
     const { at, page } = this, rows = new Set([...at.four, ...at.bumped, ...at.kept].map(c => c.id));
     const said = new Set(page.menu.scene.subjects.filter(x => rows.has(`${x.id}#talk`))

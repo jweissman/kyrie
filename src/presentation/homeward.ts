@@ -49,10 +49,10 @@ export class Homeward {
   }
   // What mends the hurt, the nearest first: here, a bed, what tends them (a spell of somebody's, a thing carried), a
   // healer, or a rest that rests; else the way to a bed or a healer; or, with none known, somebody here is asked after
-  // one. None but the bed or the healer here beside a
-  // danger, which will not wait for it, and no rest while somebody lies unbound, whom it might kill. Pufopude's
-  // warrior, at five of twelve in the gate-hall, was led out of the workings and to the shrine's pallet, eight
-  // pages, with "Let Tolman tend you: cast Cure Light Wounds" the third of her rows at each (OR-12445).
+  // one. None but the bed or the healer here beside a danger, which will not wait for it, and no rest while somebody
+  // lies unbound, whom it might kill. Pufopude's warrior, at five of twelve in the gate-hall, was led out of the
+  // workings and to the shrine's pallet, eight pages, with "Let Tolman tend you: cast Cure Light Wounds" the third of
+  // her rows at each (OR-12445).
   static mend(campaign: Campaign, screen: Screen, cands: Candidate[], hurt: { who: string; dying: boolean }):
     Candidate | undefined {
     const open = cands.filter(c => !c.barred && !c.held), calm = !screen.people.some(p => Marks.threat(p));
