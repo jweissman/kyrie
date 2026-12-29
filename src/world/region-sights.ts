@@ -22,6 +22,8 @@ import text from '../../data/generation/scenes/sights.kyrt' with { type: 'text' 
 // seen well enough to be known for what it is, and the way to it. Over a march, on a clear day, something of the
 // authored country beyond is seen (its skyline): a mountain hanging in the sky over the Corrow.
 export class RegionSights {
+  // The kind of thing that sees past the edge of sight from a height, in clear weather.
+  static readonly glass = 'spyglass';
   static readonly haze = ['foggy', 'misty', 'stormy', 'snowy', 'rainy'];
   static readonly template = KyrTemplates.parse(text);
   private static group(group: string, values: Record<string, string>): string[] {
@@ -45,7 +47,7 @@ export class RegionSights {
     const places = this.places(region);
     const lines = highs.flatMap(h => this.sighted(land, h, places.filter(p => !h.besides.includes(p.id)))
       .flatMap((s, k) => {
-      const glass = s.glass ? ' and holding(party, spyglass)' : '';
+      const glass = s.glass ? ` and holding(party, ${this.glass})` : '';
       const fact = `${h.at}_saw${k + 1}`, text = this.told(s), seen = `state(${h.at}_view, above)${glass}${s.far ? clear : ''}`;
       return [...this.group('saw', { fact, to: s.id, at: h.at, seen, told: q(text), bearing: s.bearing.replace('-', '_'),
         reach: Vantage.reach(s), place: q(`{${s.id}}`) }),
@@ -63,7 +65,7 @@ export class RegionSights {
     const seat = RegionGeography.seats(region).find(x => x.site.id === s.id), { id, at } = o, q = JSON.stringify;
     if (!seat) { return []; }
     // A long way off, only the glass shows it well enough (past the edge of sight, it is seen through the glass only).
-    const seen = `${o.seen}${s.far && !s.glass ? ' and holding(party, spyglass)' : ''}`;
+    const seen = `${o.seen}${s.far && !s.glass ? ` and holding(party, ${this.glass})` : ''}`;
     return this.group('site', { fact: id, at, to: s.id, seen, known: q(`You know it by its look: that is ${seat.site.name}.`),
       name: q(seat.site.name), way: q(RegionSites.way(seat, region)), route: q(RegionSites.route(seat, region)) });
   }
