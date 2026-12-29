@@ -25,7 +25,9 @@ import type { Ware } from './wares';
 // A row's price (Choice.priced): its coin, and in a trade how many are left, what it is for, how it compares,
 // dear, a sale's.
 export type Priced = NonNullable<Choice['priced']>;
-export interface Trading { sales: Choice[]; services: Choice[]; wares: Ware[]; short: NonNullable<Counter['short']> }
+// refused: why they will not deal with the company, said over the trade's rows (TalkAsked.refused).
+export interface Trading { sales: Choice[]; services: Choice[]; wares: Ware[]; short: NonNullable<Counter['short']>;
+  refused?: string }
 // The list the page's rows hold (rule 10's hint): its id, its words, and the ids of its entries among the rows, which
 // every client draws together as one item.
 export interface Listed { id: string; label: string; rows: string[] }
@@ -53,7 +55,8 @@ export class TradeQuestion {
     aimed?: boolean }):
     { rows: Choice[]; page: { at: number; of: number }; hidden: Choice[]; list?: Listed;
       sides?: Record<string, Choice[]> } {
-    const sides = this.sides(q, at).filter(x => x.entries.length);
+    const sides = this.sides(q, at).filter(x => x.entries.length)
+      .map(x => ({ ...x, entries: x.entries.map(c => this.unsaid(c, q.refused)) }));
     const open = sides.some(x => x.entries.some(c => !c.disabled)), back = at.aimed || !open ? [this.back] : [];
     if (!sides.length) { return { rows: back, page: { at: 0, of: 1 }, hidden: [] }; }
     if (at.asks && sides.length > 1) { return { ...this.asked(sides, back), page: { at: 0, of: 1 }, hidden: [] }; }
@@ -63,6 +66,11 @@ export class TradeQuestion {
       label: other.turn }] : [];
     return { rows: [...side.entries, ...turn, ...back], page: { at: n, of: sides.length },
       hidden: other?.entries ?? [], list: { id: side.id, label: side.label, rows: side.entries.map(c => c.id) } };
+  }
+  // Why they will not deal is said once, over the rows, and not again on each of them (OR-12464: "The elders will not
+  // serve you." had stood over the one row of the elders' trade and on it).
+  private static unsaid(c: Choice, refused?: string): Choice {
+    return refused && c.disabled === refused ? { ...c, disabled: 'Refused' } : c;
   }
   // Buying or selling, a row for each, marked by what is on that side (sides).
   private static asked(sides: Side[], back: Choice[]): { rows: Choice[]; sides: Record<string, Choice[]> } {

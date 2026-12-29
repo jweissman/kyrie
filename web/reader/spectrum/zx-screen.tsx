@@ -111,11 +111,12 @@ export class ZxScreen {
   }
   private static Keyed({ parts, kept }: { parts: ZxParts; kept: { by?: string; page: number } }) {
     const grid = ZxGrids.use(), per = ZxScreen.per(parts, grid);
-    const [lit, light] = useState(parts.lit ?? -1), [armed, arm] = useState<string>(), [said, say, asked] = ZxSaid.use(parts);
+    const [armed, arm] = useState<string>(), [said, say, asked] = ZxSaid.use(parts);
     const [taken, takes] = useState<{ id: string; n: number }>();
     const take = (id: string) => takes(t => ({ id, n: (t?.n ?? 0) + 1 }));
     const [page, turn] = useState(() => ZxScreen.opens(parts, per, kept));
     const paged = ZxScreen.paged(parts.rows, { per, page, fixed: parts.fixed ?? 0 }), [pressed, press] = useState<string>();
+    const first = ZxRows.lights(paged.rows, parts.lit ?? -1), [lit, light] = useState(first);
     const to = (n: number) => ({ go: () => { turn(n); light(0); say(undefined); } });
     const shown = { ...paged, rows: paged.rows.map(r => r.id === 'zx-more' ? { ...r, ...to(paged.page + 1) }
       : r.id === 'zx-earlier' ? { ...r, ...to(paged.page - 1) } : ZxScreen.pressed(r, press)) };
@@ -124,8 +125,8 @@ export class ZxScreen {
     latest.current = now;
     useEffect(() => ZxKeys.listen(latest, { light, arm, say, turn, take }), []);
     // A screen drawn, or a page of it turned, under a hand at rest.
-    useLayoutEffect(() => { PressGuard.rest(); }, [page]);
-    ZxAttention.use(shown.rows, { lit, first: parts.lit ?? -1, offer: parts.offer },
+    useLayoutEffect(() => { PressGuard.rest(); light(n => ZxRows.lights(paged.rows, n)); }, [page]);
+    ZxAttention.use(shown.rows, { lit, first, offer: parts.offer },
       n => { light(n); arm(undefined); say(undefined); }, light);
     // What the lit row is, else what a key said; and where a page held for a long press's answer was let go with none
     // (CommitHold), that, in the same line.

@@ -73,8 +73,17 @@ export class ZxRows {
   static tone(mark: Attested | undefined): string | undefined { return mark?.tone ?? undefined; }
   static held(row: ZxRow): boolean { return Presses.held(row.press); }
   // The row the light is on as a screen comes: the first with something still to give, a question already answered or a
-  // row that cannot be taken passed over (Enter pressed again had asked the same question again), else the first.
-  static first(rows: readonly Pick<ZxRow, 'spent' | 'shut'>[]): number { return Math.max(0, rows.findIndex(r => !r.spent && !r.shut)); }
+  // row that cannot be taken passed over (Enter pressed again had asked the same question again), else the first that
+  // can be taken, else the first.
+  static first(rows: readonly Pick<ZxRow, 'spent' | 'shut'>[]): number {
+    const fresh = rows.findIndex(r => !r.spent && !r.shut);
+    return Math.max(0, fresh < 0 ? rows.findIndex(r => !r.shut) : fresh);
+  }
+  // The row a page of a screen lights: the one it asks for, and never one that cannot be taken while another can (a
+  // counter's page of wares dearer than the purse; the elders' one row, refused, over the way back: OR-12464).
+  static lights(rows: readonly Pick<ZxRow, 'spent' | 'shut'>[], asked: number): number {
+    return rows[asked]?.shut ? ZxRows.first(rows) : asked;
+  }
   // The Atlas's indicator may be a gradient, even a flowing one (the owner, 1 December: "this is allowed to be a
   // gradient, even a flowing one, on every platform"; the dress's third exception, spectrum.css): a bar of several
   // opportunities is a gradient of their colours, top to bottom and round again, that flows down it once in `flows`
