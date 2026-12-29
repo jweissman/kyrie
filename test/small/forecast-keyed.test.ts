@@ -49,7 +49,11 @@ describe('a forecast kept by what it depends on', () => {
   it('is one fight by a torch, a candle or no flame, and another for one laid on their back', async () => {
     const c = await begun(), first = told(c, 'here first'), wenna = c.readout.partyIds[0]!;
     const under = (id?: string) => { lit(c, wenna, id); return told(c, 'here first'); };
-    for (const flame of ['torchlit', 'candlelit', 'lit', undefined]) { expect(under(flame)).toEqual({ ...first, played: 0 }); }
+    // Nor is it another for whatever else only lends them something to do about the world: old letters read, a lock
+    // opened (OR-13453: each fight of a page played again for a cleric who read the marks on a wall).
+    for (const idle of ['torchlit', 'candlelit', 'lit', 'lettered', 'unbarring', undefined]) {
+      expect(under(idle)).toEqual({ ...first, played: 0 });
+    }
     expect(under('prone').played).toBeGreaterThan(0);
   });
   // And the fight a band falls on the company with, foreseen from two rooms off with the torch in one hand and come to

@@ -81,7 +81,7 @@ export class StandingAhead {
   private static mark(at: CampaignView): string {
     const { world, playerActor: you, readout: { partyIds } } = at;
     return JSON.stringify([this.those(at, partyIds).map(({ id, base, state: s }) => [id, base, s.hp, s.mana, s.daily,
-      s.ready, s.learnedAbilities, s.conditions.map(c => c.id).filter(c => !Flames.light(c)),
+      s.ready, s.learnedAbilities, s.conditions.map(c => c.id).filter(c => !Flames.idle(c)),
       s.inventory?.filter(i => i.equipped)]), Environment.encounter(world, you, [...partyIds])]);
   }
   private static those({ readout }: CampaignView, ids: readonly string[]): Creature[] {
