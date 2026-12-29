@@ -104,6 +104,6 @@ describe('someone nobody has placed', () => {
     const said = 'Nobody has told you where Thane Morrach is.';
     expect(await read(town())).toEqual([[], said]);
     expect(await read(town('Objective ales when not asked(party) toward joan "Ask Joan what she has on tap.".')))
-      .toEqual([["Resolve to ask Joan what she has on tap, putting off your aim: A lordship for Thane Morrach's head"], `${said} There is other work in hand meanwhile.`]);
+      .toEqual([['Resolve to ask Joan what she has on tap'], `${said} There is other work in hand meanwhile.`]);
   });
 });

@@ -130,6 +130,6 @@ Feature: Notes, journal and recap
     Spec: test/small/set-aside-waits.test.ts
     In: an aim set aside, the other met
     Test: is named on each row that takes up another, and what is pressed says that it is kept
-    Status: closed (29 Dec, one-aim-1229): the row says ", putting off your aim to …" beside what it takes up, of the aim
+    Status: closed (29 Dec, one-aim-1229): the row says "putting off your aim to …" beside what it takes up, of the aim
       followed or of the one set aside that waits, and the page after it says that one is kept (DR-549)
     When: M22-beta, Game

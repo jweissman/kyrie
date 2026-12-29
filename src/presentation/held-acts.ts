@@ -198,19 +198,21 @@ export class HeldActs {
     const act = HeldActs.said(screen, pull), about = HeldActs.subject(screen, pull);
     const label = act ?? (about && `see about ${about}`);
     return { choice, command: choice, label: label ? HeldActs.resolving(label) : HeldActs.taking, why: 'held', aim: pull.id,
-      facets: ['here'], tier: 1, aspects: [], note: act ? 'take it up as your aim' : AimSaid.short(pull.text), marks: [] };
+      facets: ['here'], tier: 1, aspects: [], note: act ? HeldActs.resolves : AimSaid.short(pull.text), marks: [] };
   }
   static readonly taking = 'Take up this aim';
-  // Of the rows led that take up an aim, each says which it puts off: the one followed, or, with none followed, the one
-  // set aside that still waits (SetAsideWaits). "Resolve to pick the wild thyme", first and lit, had taken the place of
-  // the search for a sister, and "Resolve to ask Alarion what work is chalked on the board", in gold under her own aim,
-  // did it again (OR-12477; impatient-presser-v3-12, P147 and P153). Pressed, it says that one is kept (made).
+  static readonly resolves = 'take it up as your aim';
+  // Of the rows led that take up an aim, each says beside it which it puts off: the one followed, or, with none
+  // followed, the one set aside that still waits (SetAsideWaits). "Resolve to pick the wild thyme", first and lit, had
+  // taken the place of the search for a sister, and "Resolve to ask Alarion what work is chalked on the board", in gold
+  // under her own aim, did it again (OR-12477; impatient-presser-v3-12, P147 and P153). Pressed, it says that one is
+  // kept (made).
   static puttingOff(acts: Promoted[], { aims = [], map }: Pick<Screen, 'aims' | 'map'>, aside?: string): Promoted[] {
     const off = aims.find(a => a.followed) ?? aims.find(a => a.id === aside);
     if (!off) { return acts; }
-    const said = `, putting off ${this.aimNamed({ map }, off)}`;
+    const said = `putting off ${this.aimNamed({ map }, off)}`;
     return acts.map(a => a.aim !== off.id && (a.takes || a.choice.startsWith('follow:'))
-      ? { ...a, label: `${a.label}${said}` } : a);
+      ? { ...a, note: a.note && a.note !== HeldActs.resolves ? `${a.note}, ${said}` : said } : a);
   }
   // The row that takes up an aim said by what it bids: a decision, never the deed; or, where it goes there too
   // (HeldWay), the setting out.

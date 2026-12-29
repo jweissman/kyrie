@@ -48,14 +48,14 @@ describe('an aim set aside, the other met', () => {
   Place mill "the mill" is room outdoors. Passage lane "the lane" is path between mouth and mill.
   Company party`);
     const t = await Tiny.start(more, { horizon: ['needs', 'inhabitants', 'conflict'] });
-    const row = () => t.glance.acts.find(a => a.command?.startsWith('follow:'))?.label;
+    const row = () => t.glance.acts.find(a => a.command?.startsWith('follow:'))?.note;
     await t.perform('go(t__track,t__mouth)');
-    expect(row() ?? '').not.toContain('putting off');
+    expect(row()).toBeUndefined();
     t.follow('delve');
     // It has its own step, the way down: no other is offered.
     expect(row()).toBeUndefined();
     await t.perform('go(t__stair,t__cell)');
-    expect(row()).toEndWith(', putting off your aim to bring the ring up out of the barrow');
+    expect(row()).toBe('putting off your aim to bring the ring up out of the barrow');
     await t.perform(t.glance.acts.find(a => a.command?.startsWith('follow:'))!.command!);
     expect(t.leaf.exchange!.lines.map(l => l.text).join(' '))
       .toContain('The one before it, to bring the ring up out of the barrow, is kept among your aims.');
