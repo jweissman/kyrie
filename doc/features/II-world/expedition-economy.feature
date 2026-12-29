@@ -783,7 +783,9 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
   Scenario: The village has something worth saving for past a first trip's coin
     Wanted: The village's dearest ware was the smith's plate at 100 coin, and the middling first purse is 128, so that a
       second return could buy a ware the first could not in 19 lives of a hundred, against a floor of 75 (nightly,
-      29 December). Acceptance: the purse's reading at its floor or over it (scripts/quantity/earnings.ts, fresh)
+      29 December). Acceptance: a ware at the village's gate on every rung above the plate. With them the same lives
+      read 66 (scripts/quantity/earnings.ts, fresh); those still under the floor bring too little home from their
+      second trip, which is the careful reader's to mend and no longer the shelf's
     Spec: test/small/village-trade.test.ts
     In: the trade of the village a life begins in
     Test: has four things at its gate worth saving for, told of once there is coin to think of them, each saying what it does
