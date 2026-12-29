@@ -56,4 +56,16 @@ describe('a light in its last minutes', () => {
     await spend(t, 10);
     expect(golds(t)).toEqual(['Up to the yard']);
   });
+  // A first-level Light is ten minutes long, and is in its last minutes as soon as it is cast: a company with no other
+  // was led to cast it again over each of its four, twice each, and again a room on (OR-13333).
+  it('is no reason to cast a light no longer than the one that burns', async () => {
+    const t = (await Tiny.start(cellar, { party: [{ name: 'Ivo', raceId: 'human', classId: 'mage' }],
+      horizon: ['belongings', 'services', 'inhabitants', 'care'] })).follow('bottom');
+    await t.perform('put_item(t__party_1__candle)');
+    await t.perform('go(t__steps,t__stair)');
+    await t.perform('field_spell(t__member_party_1,conjure_light,t__member_party_1)');
+    expect(t.screen.expedition.flame).toMatchObject({ kind: 'conjured', left: 10 });
+    expect(Kindling.failing(t.screen)).toBe(true);
+    expect(golds(t)).toEqual(['To the hall']);
+  });
 });
