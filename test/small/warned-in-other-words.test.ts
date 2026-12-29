@@ -54,8 +54,8 @@ describe('a band that warns the company', () => {
     const by = 'rule:temper_warns';
     const came = (line: string, source?: string) => Glance.came({} as Parameters<typeof Glance.came>[0], { to: 'the north recess',
       arrived: false, stopped: `The beetles ${words}`, by, legs: [{ place: 'the cross-chamber', at: '9:00 a.m.' }] },
-    { situation: [], changed: [], exchange: { lines: [{ text: line, kind: 'event', source }] } } as unknown as Leaf).came;
-    expect(came(`They ${words}. They will not wait long.`, by)).toBe('You stopped short of the north recess.');
+    { situation: [], changed: [], exchange: { lines: [{ text: line, kind: 'event', source, halts: source === by }] } } as unknown as Leaf).came;
+    expect(came(`They ${words}. They will not wait long.`, by)).toBe('You stopped short of the north recess, warned off.');
     expect(came(`The beetles ${words}. They will not wait long.`)).toBe('You stopped short of the north recess.');
     expect(came('It is evening.', 'rule:evening')).toBe(`You stopped short of the north recess. The beetles ${words}.`);
   });
