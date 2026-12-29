@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'bun:test';
+import { GoldBreach } from '../support/gold-breach';
 import { TinyCrypt } from '../support/tiny-crypt';
 import type { Tiny } from '../support/tiny';
 
@@ -24,6 +25,7 @@ class Pack {
   static async walk(t: Tiny, until: (t: Tiny) => boolean): Promise<string[]> {
     const rows: string[] = [];
     for (let n = 0; n < 30 && !until(t); n++) {
+      expect(GoldBreach.of(t.campaign, t.glance, t.screen)).toBeUndefined();
       const act = t.glance.acts[0]!; rows.push(act.label); await t.perform(act.command!);
     }
     return rows;

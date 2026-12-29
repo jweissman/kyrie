@@ -76,6 +76,8 @@ export class TownFirst {
   // bed: the aim's gold is the bed already. A way gone by before there was anything to go that way for (LedUnchosen) is
   // led now for what is needed there: for how long is this rule's own to say (stood).
   // One way is one row: food is had where the sale is, or the light the aim's gold goes for, once the company is there.
+  // And one that is the aim's step already is that step still, and gold: home with all it could carry, a company's gold
+  // was the way to the sale, and that way led as the sale's had left no gold on the page.
   private static rows(page: GlancePage, gold: Promoted | undefined, bed: boolean): Promoted[] {
     const { needs } = page.reading, open = page.rows.led.filter(c => !c.barred && !c.held && !c.spent);
     const sale = needs.sale && Laden.row(open, needs.sale, page.here);
@@ -86,7 +88,7 @@ export class TownFirst {
     const abed = tired ? open.find(c => c.leaves?.night) ?? open.find(c => c.whys.includes('night')) : undefined;
     return [...owed ? [this.for(owed, 'owed')] : [], ...sale ? [Promotion.ledFor(sale, 'spoils', ['spoils', ...sale.whys])] : [],
       ...food && food.choice !== gold?.choice ? [this.for(food, 'hungry')] : [],
-      ...abed ? [this.for(abed, 'night')] : []].map(a => Served.of(a, page))
+      ...abed ? [this.for(abed, 'night')] : []].map(a => Served.of(a, page)).map(a => a.choice === gold?.choice ? gold : a)
       .filter((a, i, all) => all.findIndex(b => b.choice === a.choice) === i);
   }
   // Owed for something done: a job on offer, its first coin in hand, is a row like any other.
