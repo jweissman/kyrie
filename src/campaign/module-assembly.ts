@@ -1,3 +1,4 @@
+import { SpellModes } from '../rules/spell-modes';
 import { WorldMade } from 'kyr-lang';
 import { ModuleKinds } from '../rules/module-kinds';
 import { Spatial, Discovery, type DiscoveryBinding, type DiscoveryDefinition, World, ModuleParser, ModuleCompiler,
@@ -318,7 +319,7 @@ export class ModuleAssembly {
     // the spell is then not one a companion is treated with there, as it is not declared below.
     if (module.relations.some(r => r.name === 'fieldUsable')) {
       const named = new Set(module.entities.filter(e => e.type !== 'ability').map(e => e.id));
-      for (const ability of Content.abilities.filter(a => FieldUse.safe(a.id) && !named.has(a.id))) {
+      for (const ability of SpellModes.field(Content.abilities).filter(a => FieldUse.safe(a.id) && !named.has(a.id))) {
         module.initial.push({ kind: 'assert', call: ModuleWriter.call('fieldUsable', ability.id) });
       }
     }
@@ -345,7 +346,9 @@ export class ModuleAssembly {
       }
     }
     if (module.kinds.includes('ability')) {
-      for (const a of Content.abilities) { ModuleAssembly.declare(module, declared, { id: a.id, type: 'ability', name: a.name }); }
+      for (const a of SpellModes.field(Content.abilities)) {
+        ModuleAssembly.declare(module, declared, { id: a.id, type: 'ability', name: SpellModes.label(a) });
+      }
     }
   }
   private static declare(module: Module, declared: Set<string>, e: Module['entities'][number]) {

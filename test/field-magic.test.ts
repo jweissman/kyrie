@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'bun:test';
+import { CharacterSheets } from '../src/presentation/character-sheet';
 import { Content } from '../src/content';
 import { Battle } from '../src/arena';
 import { FieldUse } from '../src/campaign/field-use';
@@ -14,6 +15,61 @@ import { Fighting } from '../src/rules/fighting';
 import { Tiny } from './support/tiny';
 import { body, offered, play, start } from './support/mint';
 import { adept, content, foe, lookup } from './support/spell-trial';
+
+describe('a borrowed body on the road', () => {
+  it('descends a shaft with one casting at the obstacle and keeps the route open after expiry', async () => {
+    const t = await Tiny.start(`
+      Place keep "the keep" is settlement.
+      Place cell "the well" is room within keep.
+      Company party "You" of 1 at cell.
+      Relation rope().
+      Action descend "Descend the shaft and fix the rope" at cell {
+        Requires capable(actor, climbing) and not rope().
+        Time 1.
+        On success { Assert rope(). } Result "The rope holds fast at the foot of the shaft.".
+      }
+      Goal false.`, { horizon: ['elements', 'probing'],
+      party: [{ name: 'Wren', raceId: 'human', classId: 'mage', level: 13, traits: ['conjurer'] }] });
+    await prepare(t, 'polymorph');
+    const skill = () => t.world.test({ kind: 'call', name: 'capable', args: ['party', 'climbing'] });
+    expect(skill()).toBe(false);
+    const climb = t.journey.choices().find(c => c.command?.includes('+cast(polymorph__spider,'));
+    expect(climb?.command).toContain('descend');
+    await t.perform(climb!.command!);
+    expect(skill()).toBe(true);
+    expect(storeOf(t).get(owner).state.ready![3]).toEqual([]);
+    expect(t.world.related('t__rope')).toHaveLength(1);
+    await t.perform('wait');
+    await t.perform('wait');
+    expect(skill()).toBe(false);
+    expect(t.world.related('t__rope')).toHaveLength(1);
+  });
+  it('offers only eligible bodies, carries a spider into a fight and loses it with time', async () => {
+    const t = await road();
+    await prepare(t, 'polymorph');
+    const act = (spell: string, n: number) => `field_spell(t__member_party_1,${spell},t__member_party_${n})`;
+    expect(offered(t, act('polymorph', 2))).toBeUndefined();
+    expect(offered(t, act('polymorph__wolf', 2))).toBeUndefined();
+    expect(offered(t, act('polymorph__eagle', 2))).toBeDefined();
+    await press(t, act('polymorph__spider', 1));
+    const saved = storeOf(t), store = new CreatureStore(saved.catalog, JSON.parse(JSON.stringify(saved.snapshot)));
+    const c = store.get(owner);
+    expect(c.state.ready![3]).toEqual([]);
+    expect(c.state.learnedAbilities).not.toContain('polymorph__spider');
+    expect(c.state.conditions.map(s => s.id)).toContain('spider_form');
+    const fighter = CombatProjection.fighter(store.catalog, c, 'fighters');
+    expect(Effects.scores(fighter).dexterity).toBe(17);
+    const sheet = CharacterSheets.sheet(store.catalog, c);
+    expect(sheet.qualities.find(q => q.id === 'dexterity')).toMatchObject({ score: 17, check: 3 });
+    expect(sheet.skills.find(r => r.id === 'climbing')?.from).toBe('Spider Form');
+    expect(sheet.does.find(a => a.id === 'polymorph')?.text).toContain('Spider (2 HD, climbing)');
+    expect(store.catalog.quality(c, 'intelligence')).toBe(c.base.intelligence);
+    expect(CombatProjection.creature(fighter, c).state.conditions).toEqual(c.state.conditions);
+    FieldUse.advance(store, 1, []);
+    FieldUse.advance(store, 2, []);
+    expect(store.get(owner).state.conditions.map(s => s.id)).not.toContain('spider_form');
+  });
+});
 
 describe('travel by a prepared spell', () => {
   it('lands both lists at a visited open square on this plane for one slot', async () => {

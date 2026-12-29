@@ -5,7 +5,6 @@ import { Content } from '../content';
 import type { Creature } from '../creature';
 import { Conditions } from '../ports/conditions';
 import { SpellActs } from '../record/spell-act';
-import { AbilityIndex } from '../rules/ability-index';
 import { Fighting } from '../rules/fighting';
 import { LevelDrain } from '../rules/level-drain';
 import { Spellcasting } from '../rules/spellcasting';
@@ -18,7 +17,7 @@ export interface SpellCast { spell: ArenaAbility; by?: string; slot?: number }
 // spell for a skill that they cannot cast now.
 export class Spells {
   static cast(from: CampaignView, act: Operator): SpellCast | undefined {
-    const cast = SpellActs.cast(act), spell = cast && AbilityIndex.find(Content.abilities, cast.ability);
+    const cast = SpellActs.cast(act), spell = cast && Content.ability(cast.ability);
     if (!spell) { return undefined; }
     const id = EntityIndex.of(from.module.entities).byId.get(cast.caster)?.creatureId ?? cast.caster;
     const { state } = from.creatureStore.peek(id);
@@ -41,7 +40,7 @@ export class Spells {
     return knower && (knower.id === from.partyIds[0] ? 'you' : knower.name);
   }
   private static spent(c: Creature, id: string): boolean {
-    const spell = AbilityIndex.find(Content.abilities, id);
+    const spell = Content.ability(id);
     return !!spell && !Spellcasting.affordable(c.state, spell)
       && (spell.spell?.level ?? spell.level ?? 0) <= Fighting.maxSpellLevel(LevelDrain.level(c));
   }

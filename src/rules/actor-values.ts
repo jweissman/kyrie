@@ -27,18 +27,21 @@ export class ActorValues {
   // four words fall where step's do.
   static graded(score: number): number { return Math.min(6, Math.max(1, Math.floor((score - 10) / 2) + 2)); }
   static hitDice(actor: Fighter): number { return CharacterFacts.given.hitDice(actor); }
-  private static body(fighter: Fighter) {
-    for (const s of fighter.statuses) {
+  static body(base: Record<Attribute, number>, conditions: readonly { id: string }[]) {
+    for (const s of conditions) {
       const breed = Conditions.of(s.id)?.form?.breed;
-      if (breed) { return Bestiary.variations[breed]!.scores!; }
+      if (breed) {
+        const { strength, dexterity, constitution } = Bestiary.variations[breed]!.scores!;
+        return { strength, dexterity, constitution, intelligence: base.intelligence, wisdom: base.wisdom,
+          charisma: base.charisma };
+      }
     }
-    return fighter;
+    return base;
   }
   static scores(fighter: Fighter, m: Partial<Record<Attribute, number>> = {}): Record<Attribute, number> {
-    const out = {} as Record<Attribute, number>, body = this.body(fighter);
+    const out = {} as Record<Attribute, number>, body = this.body(fighter, fighter.statuses);
     for (const a of ActorValues.attributes) {
-      const physical = a === 'strength' || a === 'dexterity' || a === 'constitution';
-      out[a] = Math.max(1, (physical ? body : fighter)[a] + (m[a] ?? 0));
+      out[a] = Math.max(1, body[a] + (m[a] ?? 0));
     }
     for (const s of fighter.statuses) {
       const fixed = Conditions.of(s.id)?.fixes;
@@ -51,7 +54,7 @@ export class ActorValues {
     // A temporary enhancement or a fixed score affects spell saves without rewriting the base scores.
     const castingScore = modifiers.attributes?.[key] || actor.statuses.some(s => Conditions.of(s.id)?.fixes?.[key])
       ? this.scores(actor, modifiers.attributes)[key] : actor[key];
-    const body = this.body(actor);
+    const body = this.body(actor, actor.statuses);
     return { strength: body.strength, dexterity: body.dexterity, intelligence: actor.intelligence,
       wisdom: actor.wisdom, constitution: body.constitution, charisma: actor.charisma, hp: actor.hp,
       maxHp: actor.maxHp, mana: actor.mana, level: actor.level, hitDice, castingLevel: CastingLevel.of(actor, hitDice),

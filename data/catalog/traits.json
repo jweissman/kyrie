@@ -49,6 +49,14 @@
       "spellAccess": {"tradition": "arcane", "subschool": "dream", "focus": "Dreams", "lessons": ["daze", "sleep", "daze_monster", "deep_slumber", "phantasmal_killer", "nightmare_arcane", "portrait_gallery", "limited_wish", "mind_blank", "greater_wish"]},
       "source": {"kyr": true}
     },
+    "metamorph": {
+      "name": "Metamorph",
+      "category": "specialization",
+      "description": "Learn to shrink to half your height. Take a spider’s legs to climb a shaft. In the last lesson, spread a dragon’s wings.",
+      "modifiers": {},
+      "spellAccess": {"tradition": "arcane", "subschool": "transformation", "focus": "Metamorphosis", "lessons": ["mend_object", "reduce_person", "cats_grace", "flight", "polymorph", "baleful_polymorph", "transformation", "statue", "iron_body", "shapechange"]},
+      "source": {"kyr": true}
+    },
     "temple_scribe": {
       "name": "Temple scribe", "category": "specialization",
       "description": "You keep the temple archives. You can read a dead language and follow the cut of a key.",

@@ -4235,6 +4235,11 @@ Keep the SRD work moving. Record the multiclass dependencies in the closeout rev
 The question leaves the single-class rule in place for now.
 Source: asks/2026-12-28-multiclassing.md.
 
+### DR-526 · Explore the uses of a borrowed body on the road · 2026-12-28 · active
+
+Try transformation at an obstacle as well as in a fight. Explore Metamorphosis as a course ending in Shapechange.
+Source: asks/2026-12-28-metamorphosis.md.
+
 ## Done
 
 Met and closed; kept as one line each for the record.

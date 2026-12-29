@@ -1,3 +1,7 @@
+import { Targeting } from './targeting';
+import { LevelDrain } from './level-drain';
+import { CharacterFacts } from './character-facts';
+import { SpellModes } from './spell-modes';
 import { WeaponMagic } from './weapon-magic';
 import { Lasting } from './lasting';
 import { RuleConstants } from '../ports/rule-constants';
@@ -16,6 +20,11 @@ export class OutsideFight {
   // What would do them good: for the dead, only a raising (a healing does not mend the dead); for the living, a
   // healing where they are hurt, a cleansing of what they carry, a ward they have not got.
   static helps(a: ArenaAbility, c: Creature, catalog?: ItemCatalog): boolean {
+    const body = a.effects.find(e => e.target === 'ally' && e.targetTrait === 'living' && e.targetHitDice?.min);
+    if (body && (!Targeting.living(c.traits, catalog?.bodyOf(c.raceId)?.type)
+      || CharacterFacts.given.hitDice({ raceId: c.raceId, level: LevelDrain.level(c) }) < body.targetHitDice!.min!)) {
+      return false;
+    }
     const held = c.state.conditions;
     if (held.some(s => s.id === RuleConstants.combat.ids.slain)) { return a.effects.some(e => e.kind === 'revive'); }
     return a.effects.some(e => (e.kind === 'heal' && c.state.hp < c.base.maxHp)
@@ -41,7 +50,7 @@ export class OutsideFight {
     return !!ability && OutsideFight.mends(ability);
   }
   private static of(id: string): ArenaAbility | undefined {
-    return AbilityIndex.find(Repertoire.given.abilities(), id);
+    return AbilityIndex.find(SpellModes.field(Repertoire.given.abilities()), id);
   }
   private static mends(ability: ArenaAbility): boolean {
     return ability.effects.every(e => {

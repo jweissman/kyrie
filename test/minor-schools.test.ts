@@ -24,7 +24,7 @@ const schools = (calling = 'mage') => {
   return flow;
 };
 const course = (flow: CreationFlow) => flow.steps().find(s => s.id === flow.current())!.cards.map(c => c.id);
-const ways = ['illuminationist', 'acoustician', 'gatekeeper', 'summoner', 'chronomancer', 'oneiromancer'];
+const ways = ['illuminationist', 'acoustician', 'gatekeeper', 'summoner', 'chronomancer', 'oneiromancer', 'metamorph'];
 
 describe('minor schools', () => {
   it('classifies every spell, keeping every named SRD subschool and crossing the major schools', () => {
@@ -41,6 +41,12 @@ describe('minor schools', () => {
     for (const subject of ['calling', 'summoning', 'teleportation']) {
       expect(schools.get(subject)!.has('conjuration')).toBe(true);
     }
+  });
+  it('teaches the borrowed body before the dragon form', () => {
+    const way = Canon.traits.metamorph!.spellAccess!;
+    expect(way.focus).toBe('Metamorphosis');
+    expect(way.lessons![4]).toBe('polymorph');
+    expect(way.lessons![9]).toBe('shapechange');
   });
   it('teaches Blink across schools and keeps Greater Wish distinct from Wish', () => {
     const blink = Canon.traits.gatekeeper!.spellAccess!;

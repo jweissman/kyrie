@@ -1,3 +1,4 @@
+import { SpellModes } from '../rules/spell-modes';
 import { Canon } from './canon';
 import { CanonRuntime } from './canon-runtime';
 import type { Effect } from 'kyr-lang';
@@ -8,8 +9,9 @@ export class EffectsRead {
   static effects(id: string): readonly Effect[] {
     const had = this.read.get(id);
     if (had) { return had; }
-    const a = Canon.abilities[Canon.resolve('abilities', id)];
-    const effects = a && !a.unsupported ? CanonRuntime.ability(id, a).effects : [];
+    const base = SpellModes.fieldBase(id), a = Canon.abilities[Canon.resolve('abilities', base)];
+    const spell = a && !a.unsupported ? CanonRuntime.ability(base, a) : undefined;
+    const effects = !spell ? [] : base === id ? spell.effects : SpellModes.find([spell], id)?.effects ?? [];
     this.read.set(id, effects);
     return effects;
   }

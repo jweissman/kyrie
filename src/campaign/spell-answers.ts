@@ -6,8 +6,8 @@ import type { Creature } from '../creature';
 import type { ItemCatalog } from '../item-catalog';
 import { Conditions } from '../ports/conditions';
 import { EffectShadows } from '../ports/effects';
-import { AbilityIndex } from '../rules/ability-index';
 import { Checks, type Odds } from '../rules/checks';
+import { SpellModes } from '../rules/spell-modes';
 import { Spellcasting } from '../rules/spellcasting';
 import { CreatureFacts } from './creature-facts';
 import type { CampaignActor } from './definition';
@@ -116,7 +116,7 @@ export class SpellAnswers {
       .sort((a, b) => (index.at(a) ?? 0) - (index.at(b) ?? 0));
     for (const caster of members) {
       for (const id of world.related('canCast', caster).map(r => r.args[1]!).sort()) {
-        const ability = AbilityIndex.find(Content.abilities, id);
+        const ability = Content.ability(id);
         if (!ability || !this.answers(ability)) { continue; }
         const on = this.heals(ability) ? { on: this.hurt({ world, actor, here }, ability) } : {};
         for (const cast of this.casts({ world, actor, here }, ability, caster)) {
@@ -134,8 +134,10 @@ export class SpellAnswers {
   // The skills a spell known would answer here, whether or not it can be cast now (SkillReading's word of one not
   // ready): those the company lacks, but for one it renounces, which no spell gives it.
   static skills(at: { world: World; actor: string; here: string }, id: string, caster: string): string[] {
-    const ability = AbilityIndex.find(Content.abilities, id);
-    return ability && this.answers(ability) ? this.casts(at, ability, caster).map(c => c.skill) : [];
+    return [id, ...SpellModes.fieldChoices([id])].flatMap(choice => {
+      const ability = Content.ability(choice);
+      return ability && this.answers(ability) ? this.casts(at, ability, caster).map(c => c.skill) : [];
+    });
   }
   private static casts({ world, actor, here }: { world: World; actor: string; here: string }, ability: ArenaAbility,
     caster: string): Cast[] {

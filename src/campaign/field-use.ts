@@ -1,3 +1,4 @@
+import { SpellModes } from '../rules/spell-modes';
 import { Abilities } from '../ports/abilities';
 import { RuleConstants } from '../ports/rule-constants';
 import type { Recovery } from '../rules/daily-uses';
@@ -394,7 +395,7 @@ export class FieldUse {
   private static caster(fighters: Fighter[], id: string, ability: ArenaAbility, service?: string): Fighter {
     const actor = fighters.find(f => f.id === id);
     if (!actor || actor.hp === 0 || actor.statuses.some(s => Effects.skips(s.id))
-      || (!service && !actor.abilities.includes(ability.id))
+      || (!service && !actor.abilities.includes(SpellModes.fieldBase(ability.id)))
       || (ability.spell?.level ?? ability.level ?? 0) > Fighting.maxSpellLevel(actor.level)
       || (ability.spell && Effects.modifiers(actor).noSpellcasting)) { throw new Error('Caster cannot use this ability'); }
     return actor;
@@ -403,7 +404,7 @@ export class FieldUse {
     ability: string; caster: string; target: string; seed: string; service?: 'recover' | 'reward';
     recovery?: Recovery; rite?: true; late?: boolean;
   }): CombatEvent[] {
-    const paid = Content.abilities.find(a => a.id === options.ability);
+    const paid = SpellModes.field(Content.abilities).find(a => a.id === options.ability);
     const id = options.rite && this.rite(options.ability), rite = id && Content.abilities.find(a => a.id === id);
     if (options.rite && (!rite || !rite.world || !rite.effects.every(e => e.target === 'party'))) {
       throw new Error('Unsupported company rite');

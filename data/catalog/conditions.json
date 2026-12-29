@@ -501,11 +501,45 @@
       "form": {"breed": "black_bear"},
       "name": "Bear Form",
       "description": "A bear’s shoulders push through the mail. Thick fur covers the skin.",
-      "lifetime": "encounter",
+      "lifetime": "persistent",
+      "grants": ["brawn"],
       "modifiers": {"hide": 4},
       "source": {"orsino": "arcaneSpell:polymorph", "fidelity": "adapted", "srd35": "spell:polymorph", "conversion": "srd35-westernesse-v1", "notes": "A bounded physical form retains hit points and learned abilities."},
       "begins": "{target} takes the shape of a bear.",
       "ends": "{target} sheds the bear’s shape."
+    },
+    "spider_form": {
+      "form": {"breed": "medium_spider"},
+      "name": "Spider Form",
+      "description": "Eight hooked feet find purchase on the wall.",
+      "lifetime": "persistent",
+      "modifiers": {},
+      "grants": ["climbing"],
+      "source": {"orsino": "arcaneSpell:polymorph", "fidelity": "adapted", "srd35": "spell:polymorph", "conversion": "srd35-westernesse-v1", "notes": "A bounded physical form retains hit points and learned abilities."},
+      "begins": "{target} takes the shape of a spider.",
+      "ends": "{target} sheds the spider’s shape."
+    },
+    "eagle_form": {
+      "form": {"breed": "golden_eagle", "movement": "flight"},
+      "name": "Eagle Form",
+      "description": "From above, the folds of the land show the road ahead.",
+      "lifetime": "persistent",
+      "modifiers": {},
+      "grants": ["wayfinding"],
+      "source": {"orsino": "arcaneSpell:polymorph", "fidelity": "adapted", "srd35": "spell:polymorph", "conversion": "srd35-westernesse-v1", "notes": "A bounded physical form retains hit points and learned abilities."},
+      "begins": "{target} takes the shape of an eagle.",
+      "ends": "{target} sheds the eagle’s shape."
+    },
+    "wolf_form": {
+      "form": {"breed": "grey"},
+      "name": "Wolf Form",
+      "description": "Each track carries the scent of the creature that left it.",
+      "lifetime": "persistent",
+      "modifiers": {},
+      "grants": ["woodcraft"],
+      "source": {"orsino": "arcaneSpell:polymorph", "fidelity": "adapted", "srd35": "spell:polymorph", "conversion": "srd35-westernesse-v1", "notes": "A bounded physical form retains hit points and learned abilities."},
+      "begins": "{target} takes the shape of a wolf.",
+      "ends": "{target} sheds the wolf’s shape."
     },
     "sheep_form": {
       "form": {},

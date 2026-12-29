@@ -12,7 +12,11 @@ const calls: Readonly<Record<string, [string, number, number]>> = {
 const lesser = ['restoration', 'greater_dispel_magic', 'greater_heroism', 'invisibility_greater', 'cone_of_cold',
   'chain_lightning', 'remove_curse_divine'];
 const evocations = ['magic_missile', 'lightning_bolt', 'scorching_ray', 'ice_storm'];
+const bodies: Readonly<Record<string, [string, number, string]>> = {
+  spider: ['Spider', 2, 'climbing'], wolf: ['Wolf', 2, 'woodcraft'], eagle: ['Eagle', 1, 'flight and wayfinding'],
+};
 const variants: Readonly<Record<string, string[]>> = {
+  polymorph: Object.keys(bodies),
   shadow_evocation: evocations,
   greater_shadow_evocation: [...evocations, 'fireball', 'chain_lightning', 'delayed_blast_fireball'],
   shadow_conjuration: ['acid_splash'], greater_shadow_conjuration: ['acid_splash', 'summon_monster_iii'],
@@ -27,6 +31,25 @@ const forms = Object.fromEntries(Object.entries(variants).flatMap(([id, options]
   [id + '__' + option, { id, option }] as const)));
 
 export class SpellModes {
+  // Only the lasting body choices travel into the field. They are tactics, never separate lessons.
+  static field(all: readonly ArenaAbility[]): readonly ArenaAbility[] {
+    const index = AbilityIndex.of(all);
+    if (index.field) { return index.field; }
+    const extra = this.choices(['polymorph']).flatMap(id => this.find(all, id) ?? []);
+    const list = extra.length ? [...all, ...extra] : all;
+    index.field = list;
+    return list;
+  }
+  static bodies(id: string) {
+    if (id !== 'polymorph') { return; }
+    const options = ['Bear (3 HD, brawn)', ...Object.values(bodies).map(([name, hd, gift]) =>
+      `${name} (${hd} HD, ${gift})`)];
+    return 'Choose a form for yourself or a living ally for one minute per caster level. '
+      + 'The form cannot exceed your caster level or the subject’s Hit Dice. ' + options.join(' · ') + '.';
+  }
+  static label(a: Pick<ArenaAbility, 'id' | 'name'>) { return a.id === 'polymorph' ? a.name + ' · Bear' : a.name; }
+  static fieldChoices(known: string[]) { return known.includes('polymorph') ? this.choices(['polymorph']) : []; }
+  static fieldBase(id: string) { return this.base(id) === 'polymorph' ? 'polymorph' : id; }
   static has(id: string) { return Object.hasOwn(variants, id); }
   static choices(known: string[]): string[] {
     const out: string[] = [];
@@ -38,7 +61,7 @@ export class SpellModes {
   }
   static copied(id: string) {
     const form = forms[id];
-    return form && !calls[form.option] ? form.option : undefined;
+    return form && !bodies[form.option] && !calls[form.option] ? form.option : undefined;
   }
   static base(id: string) { return forms[id]?.id; }
   static price(id = '') {
@@ -74,6 +97,14 @@ export class SpellModes {
     if (!mode || !Object.hasOwn(forms, id)) { return; }
     const base = AbilityIndex.find(all, mode.id);
     if (!base?.spell) { return; }
+    const body = bodies[mode.option];
+    if (body) {
+      const [name, min, gift] = body;
+      return { ...base, id, name: base.name + ' · ' + name,
+        description: `Give yourself or a living companion (${min} HD minimum) ${name.toLowerCase()} form. Gain ${gift} for one minute per caster level.`,
+        effects: base.effects.map(e => e.kind === 'apply'
+          ? { ...e, status: mode.option + '_form', targetHitDice: { min } } : e) };
+    }
     const call = calls[mode.option];
     if (call) {
       const [creature, level, n] = call;

@@ -1,3 +1,4 @@
+import { SpellModes } from '../rules/spell-modes';
 import { OutsideFight } from '../rules/outside-fight';
 import { Counted } from '../counted';
 import { ModuleLine } from 'kyr-lang';
@@ -170,7 +171,7 @@ export class CreatureFacts {
   }
   static { DeclaredJoined.abilities = CreatureFacts.abilitiesAmong.bind(CreatureFacts); }
   private static abilitiesAmong(ids: ReadonlySet<string>): ArenaAbility[] {
-    return Content.abilities.filter(a => ids.has(a.id));
+    return SpellModes.field(Content.abilities).filter(a => ids.has(a.id));
   }
   // Read whole, never carried from a module joined from (see declared): the oracle's (test/small/declared-joined).
   static afresh = false;
@@ -284,13 +285,15 @@ export class CreatureFacts {
       // A spell only by one who casts spells of its tradition: a ranger is not taught a wizard's bolt.
       const tradition = Advancement.specialist(c)?.spellAccess?.tradition;
       changes.push(...this.set(scope, 'canTrain', reference, ready && c.state.experience >= 20
-        ? scope.declared.filter(a => !learned.includes(a.id) && (!a.spell || a.spell.tradition === tradition))
+        ? scope.declared.filter(a => !SpellModes.base(a.id) && !learned.includes(a.id)
+          && (!a.spell || a.spell.tradition === tradition))
           .map(a => a.id) : []));
     }
     for (const item of c.state.inventory ?? []) { scope.catalog.get(item.definition); }
     changes.push(...this.burden(scope, reference, c));
     changes.push(...this.calling(c, reference, scope, learned));
     const known = new Set([...learned, ...Object.keys(scope.catalog.abilities(c))]);
+    for (const id of SpellModes.fieldChoices(learned)) { known.add(id); }
     const useful = scope.field.filter(a => CreatureFacts.helps(a, c, scope.catalog) && !Tended.blocks(a, c));
     if (has.has('relieves')) {
       changes.push(...this.set(scope, 'relieves', reference, this.relievers(scope)
