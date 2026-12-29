@@ -51,8 +51,8 @@ export class SessionFocus {
     const parsed = Focusing.parse(command);
     if (!parsed) { throw new Error(`Unknown focus: ${command}`); }
     if (parsed.kind === 'on') { return this.on(); }
-    const turned = parsed.kind === 'talk' ? this.turned(parsed.with) : [];
-    this.now = Focusing.turned({ ...this.now, command: parsed, campaign, turned });
+    const turned = parsed.kind === 'talk' ? this.turned(parsed.with) : { turned: [] };
+    this.now = Focusing.turned({ ...this.now, command: parsed, campaign, ...turned });
     return undefined;
   }
   // A new game's opening told apart, its first page up (OR-2412): the host's, as it tells it; told again (a frame
@@ -137,7 +137,7 @@ export class SessionFocus {
     const row = this.seen?.question.talk?.rows.find(r => r.command === act.command), said = row?.label;
     const asking = this.asks(campaign, act);
     const next = Focusing.after({ ...this.now, ...op ? { op } : {}, command: act.command, event: act.event, moved,
-      fought: act.fought, campaign, before: elapsed, turned: person ? this.turned(person) : [],
+      fought: act.fought, campaign, before: elapsed, ...person ? this.turned(person) : { turned: [] },
       ...row ? { asked: row.id } : {}, ...heard ? { heard } : {}, ...asking ? { asking } : {} });
     this.about = said && SpeechOwed.about(said);
     const kept = { ...next, focus: SessionFocus.still(next.focus, this.now.focus.owed) };
@@ -170,9 +170,10 @@ export class SessionFocus {
     if (told.question.focus.kind !== this.now.focus.kind) { this.now = { focus: told.question.focus }; }
     this.seen = told;
   }
-  // What the place led with about someone as the company turned to them: the acts inside their talk, by command.
-  private turned(person: string): string[] {
-    return (this.seen?.glance?.acts ?? []).filter(a => a.subject === person)
-      .flatMap(a => (a.inside ?? []).map(x => x.command));
+  // What the place led with about someone as the company turned to them: the acts inside their talk, by command, and
+  // the one a need of the company's led to them for.
+  private turned(person: string): Pick<Conversation, 'turned' | 'led'> {
+    const acts = (this.seen?.glance?.acts ?? []).filter(a => a.subject === person), led = acts.find(a => a.want)?.for;
+    return { turned: acts.flatMap(a => (a.inside ?? []).map(x => x.command)), ...led ? { led } : {} };
   }
 }

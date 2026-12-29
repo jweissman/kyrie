@@ -180,12 +180,13 @@ export class TalkQuestion {
     const bears = Attending.all(counted).some(bearing), leads = trades && (use.useful || bears);
     // Their care, for a company with one of it hurt or down, a bed at night, and whatever of theirs the talk is led
     // for, each a row of its own before what is said, never only inside Trade (impatient-presser-v3-1, P73, and v3-4,
-    // P143).
-    const care = TradeUse.care(screen, Attending.all(focused.services), { led, wanted: use.wanted });
+    // P143). And where the row they were turned to by named what they are needed for, that before anything (OR-13384).
+    const { care, sought } = TradeUse.called(screen, Attending.all(focused.services),
+      { led, named: conversation?.led, asked, wanted: use.wanted });
     // News of whatever they have heard comes after all of it, what the company lacks among it (TalkFocus).
     const [news, own] = [true, false].map(n => focused.salient.filter(c => !!c.news === n)) as [Choice[], Choice[]];
     const wanted = trades && !leads ? use.wanted.filter(c => !care.includes(c)) : [];
-    const salient = TalkFocus.told([...first, ...care, ...own, ...wanted, ...news]);
+    const salient = [...new Set([...sought, ...TalkFocus.told([...first, ...care, ...own, ...wanted, ...news])])];
     // Their care first of all: the bed kept for a company at night had stood on the second page, behind a blue question
     // and a green Trade (OR-12602).
     const order = TalkFocus.unforced(TalkPages.after(past, asked, leads && bears
@@ -204,7 +205,7 @@ export class TalkQuestion {
     // Beside an answer owed, what a colour promised, or else what the company needs of them (OR-11311: "Talk to
     // Zachariah about food" had opened on his question alone, the work for its keep behind Something else…).
     const waits = owed.length > 0 && room === 1 && later.length > 1;
-    const promised = waits ? [...said.filter(c => hues(c).length), ...care].slice(0, 1) : undefined;
+    const promised = waits ? [...sought, ...said.filter(c => hues(c).length), ...care].slice(0, 1) : undefined;
     // Where the answers they wait on leave no row, there is nothing else to say until one is given (OR-13337: a healer
     // asking for a plant's name, with more to say besides, had made five of the page).
     const paged = room ? TalkPages.of({ page: focus.page, room, lead }, { said, later, spent,

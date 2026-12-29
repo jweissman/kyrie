@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
+import { LevelEarned } from '../support/level-earned';
 import { MenuTree } from '../../src/frame/menu-tree';
 import { RowDepth } from '../../src/frame/row-depth';
 import { TradeUse } from '../../src/frame/trade-use';
@@ -10,6 +11,7 @@ import type { Choice } from '../../src/presentation/choice-list';
 import { Conditions } from '../../src/ports/conditions';
 import type { Why } from '../../src/presentation/glance-types';
 import type { Frame } from '../../src/creation/protocol';
+import { EngineHost } from '../../web/engine/engine-host';
 
 // A company hungry or worn is met by a row of the page wherever the need can be met, which says the need in its label
 // (OR-11311, DR-415: the owner on 25 December, "it's still not obvious how to eat or rest"). It had been told it was
@@ -53,6 +55,12 @@ const rows = (t: Tiny): string[] => {
 const had = (t: Tiny, who: RegExp) => MenuTree.question(frame(t), { kind: 'talk', page: 0,
   with: t.screen.people.find(p => who.test(p.id))!.id, trading: false }).talk!.rows[0]!;
 const needs = /food|a bed|camp/;
+// The page's frame after one of its rows is pressed, by the page's own engine.
+const pressed = async (t: Tiny, command: string): Promise<Frame> => {
+  const host = new EngineHost(() => undefined);
+  host.adopt(t.session);
+  return await host.handle({ kind: 'perform', command }) as Frame;
+};
 
 describe('what is had of someone who can heal', () => {
   // OR-11493: a page lists the conditions by their names, and the dead had been looked for by the id.
@@ -158,6 +166,29 @@ describe('a need, answered on the page', () => {
     const row = new Runner(t.session).said().offer.primary.find(o => o.id === 't__n_priest#talk')!;
     expect(row.label).toMatch(/^Take a pallet/);
     expect(row.does).toMatch(/^take_lodging\(/);
+  });
+  // OR-13384: "Talk to Clovis about a bed", for a level earned, had asked what the shrine was short of as it opened,
+  // and by day none of her talk's six pages had a bed on it: turned to, she was led for it no more.
+  it('is what the talk opens on, by day and for a level earned as at night, and asks nothing else of them', async () => {
+    const t = await start('Relation walked(group).', 'Entity short: fact "The shrine is short of lamp oil.".',
+      'Topic lacks with n_priest "Ask Samwise what the shrine is short of" when true once { Says "\'Oil.\'".'
+        + ' On discuss { Assert knows(actor, short). } }',
+      'Objective ground when not walked(party) toward n_mill "Have the corn ground at the mill.".');
+    LevelEarned.by(t.session.campaign);
+    await t.look(true).follow('ground');
+    await t.play('^To the shrine');
+    expect(t.screen.expedition).toMatchObject({ daylight: 'day', weary: false, hungry: false });
+    expect(rows(t)).toContain('Talk to Samwise about a bed');
+    const talk = (await pressed(t, 'talk_to(t__n_priest)')).question!.talk!;
+    expect(talk.lines.filter(l => l.kind === 'you')).toEqual([]);
+    expect(talk.rows[0]!.label).toBe('Take a pallet');
+    // Nor is it the glance that keeps it there: she is led for no more in it, among so much else, once she is met.
+    const after = frame(t.look(true)), { glance } = after.leaf, { conversation, focus } = t.session;
+    const other = { ...after, leaf: { ...after.leaf, glance: { ...glance!, acts: glance!.acts.filter(a => a.subject !== 't__n_priest') } } };
+    const labels = (c: typeof conversation) => MenuTree.question(other, focus, c).talk!.rows.map(r => r.label);
+    expect(labels(conversation)[0]).toBe('Take a pallet');
+    const { led, ...none } = conversation!;
+    expect([led, labels(none).includes('Take a pallet')]).toEqual(['take_lodging(t__n_priest_lodging,t__n_priest)', false]);
   });
   it('is a camp in the open, and for a hungry company the way back to the town', async () => {
     const worn = await start(weary);

@@ -49,16 +49,27 @@ export class TradeUse {
   // night", the player found the pallet on the talk's third page, inside Trade. And hungry, the rations it can buy of
   // them (wanted), or, where they sell none, the bed whose host feeds it (DailyNeeds, OR-11311),
   // had for an evening's work where there is no coin for it.
+  // led: what the page leads them for now, and what the company turned to them for (Conversation.led).
   static care(screen: Pick<Screen, 'party' | 'expedition'>, services: readonly Choice[],
-    { led, wanted }: { led?: string | undefined; wanted: readonly Choice[] }): Choice[] {
+    { led = [], wanted }: { led?: readonly (string | undefined)[]; wanted: readonly Choice[] }): Choice[] {
     const open = services.filter(c => !!c.command && !c.disabled), { daylight, weary, hungry } = screen.expedition;
     const food = hungry ? wanted.find(c => c.binds?.goods === 'rations') : undefined;
     const hurt = screen.party.some(m => m.hp < m.maxHp / 2 && !Conditions.dead(m.conditions));
     const bed = daylight === 'night' || weary || (hungry && !food);
     return [...new Set([hurt ? open.find(c => c.does === 'take_healing') : undefined,
       bed ? open.find(c => TalkFocus.lodging.has(c.does ?? '')) ?? open.find(c => c.does === 'work_keep') : undefined,
-      food, led && led !== food?.command ? open.find(c => c.command === led) : undefined])]
+      food, ...led.map(l => l && l !== food?.command ? open.find(c => c.command === l) : undefined)])]
       .filter((c): c is Choice => !!c);
+  }
+  // Their care, and that of it the talk was opened for (sought): what the row they were turned to by named, till it is
+  // had. The bed a level earned had led to was led for no more once they were spoken to, and stood on none of the
+  // talk's six pages (OR-13384).
+  static called(screen: Pick<Screen, 'party' | 'expedition'>, services: readonly Choice[], { led, named, asked, wanted }:
+    { led?: string | undefined; named?: string | undefined; asked: readonly string[]; wanted: readonly Choice[] }):
+    { care: Choice[]; sought: Choice[] } {
+    const came = services.find(c => c.command === named && !asked.includes(c.id));
+    const care = this.care(screen, services, { led: [led, came?.command], wanted });
+    return { care, sought: came ? care : [] };
   }
   // Whether a ware of this kind is one the company is without and needs.
   private static lacks(need: (typeof TradeUse.needs)[number], kind: string,
