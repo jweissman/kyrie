@@ -1071,7 +1071,11 @@ Feature: Testing instruments
       (4) adventures-entered (1,006 s) and first-hour.pin (892 s) are many lives each. (5) standing-modules-found draws
       seven countries, first-deep-held ten, generated-ir eight, each twice. Tried and let go: drawing a tiny world's page
       only when it is read saves three in a hundred of the small specs. Mended: a check's member is looked up by id,
-      where every entity of the world had been gone through for each row worded (6 in a hundred of screen-oracle)
+      where every entity of the world had been gone through for each row worded (6 in a hundred of screen-oracle).
+      The kept times are taken again from the later run, but for the small specs and the canary: a runner's first file
+      pays for the engine's own start, some eight seconds, so that a small spec reads three times itself there. Three
+      walks of the canary have grown by half and more: thread-census (51 s to 110), honest-start (79 to 108) and
+      story-names (64 to 94), which puts it over its 720 seconds (773)
 
   @OR-13209 @P3 @defect
   Scenario: A led player who opens a look takes the row it was opened for
