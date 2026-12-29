@@ -127,8 +127,11 @@ describe('how the aim followed goes on', () => {
   // Whom the aim is pursued toward has asked something of the company, and nothing else is said to them until it is
   // answered: answering is the aim's step, gold, and the page says why, never that nothing here bears on the aim
   // (OR-10846). Answered, the aim's own question leads again, though the first row of their talk is one asked already
-  // (OR-8125: dropped as asked again, the talk had hidden it).
+  // (OR-8125: dropped as asked again, the talk had hidden it). That is where the answers leave the page no row: where
+  // they do, its own question stands beside them, the step still (OR-13435: test/small/question-asked-at-a-press).
   it('answers whom it is pursued toward in gold, and then leads to its own question', async () => {
+    const others = ['wool', 'salt', 'work'].map(x => `
+      Topic fin_${x} with fin "Say you have come for ${x}" answering fin_why when true { Says "'So,' says Finnan.". }`);
     const t = await Tiny.start(`
       Place house "the house" is room indoors.
       Person fin "Finnan" at house { Role "the innkeeper". Ancestry human. Peaceable. Pronouns he. }
@@ -141,11 +144,9 @@ describe('how the aim followed goes on', () => {
         Says "'It came down the road,' says Finnan.". On discuss { Assert knows(actor, cloth). }
       }
       Topic fin_why with fin "Finnan asks what brings you here" when addressed(fin, actor) once {
-        Says "'What brings you here?' says Finnan.".
-      }
+        Says "'What brings you here?' says Finnan.". }
       Topic fin_herbs with fin "Say you have come for herbs" answering fin_why when true {
-        Says "'Herbs, then,' says Finnan.".
-      }
+        Says "'Herbs, then,' says Finnan.". }${others.join('')}
       Objective asking when not knows(party, cloth) toward fin "Ask {fin} about the cloth.".
       Goal false.`, { horizon: ['inhabitants', 'services'] });
     await t.follow('asking').perform('t__fin_news');

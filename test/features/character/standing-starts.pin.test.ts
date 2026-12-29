@@ -95,7 +95,9 @@ describe('Character › Two lives of one country', () => {
   }, 120000);
   it('at the shrine: the one who read there once is known, and the other has only his errand', async () => {
     for (const life of [thief, mage]) { await life.to('shrine'); }
-    const [stranger, known] = [await thief.talks('priest'), await mage.talks('priest')];
+    // By the row the page leads with, the letter given at one press (29 December). A bare talk, which the mage's page
+    // does not offer beside it, had her asking whether he has eaten with the letter still in his pack.
+    const [stranger, known] = [await thief.does('give_letter'), await mage.does('give_letter')];
     // Known a turn later, once the letter is given: with whatever is said next, an answer to her question of the one
     // she thinks well of already, or a question of his own.
     const next = [await thief.does('_priest_matter'), await mage.does('_answer_true')];

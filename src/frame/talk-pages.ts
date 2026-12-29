@@ -95,13 +95,14 @@ export class TalkPages {
     return this.folded(TalkFocus.unforced(this.after(past, asked, asks), room, asked), room, asked, said.cheaper);
   }
   // The rows left beside the answers they wait on (room), the rest waiting with them: the care they were turned to for
-  // (sought); what a colour promised; else what the company needs of them; else what the talk leads with
-  // (TalkWeight.leading: back from below, a trader asked what the company had wanted there, and what she had kept to
-  // herself was on the second page of three). None of these, the page is the answers' own.
+  // (sought); what a colour promised, the aim's gold before any other; else what the company needs of them; else what
+  // the talk leads with (TalkWeight.leading: back from below, a trader asked what the company had wanted there, and
+  // what she had kept to herself was on the second page of three). None of these, the page is the answers' own.
   static promised(said: (Choice | 'trade')[], [sought, care]: [Choice[], Choice[]], { hues, leading = [], room }: {
     hues: (c: Choice | 'trade') => string[]; leading?: string[] | undefined; room: number }): (Choice | 'trade')[] {
     const led = said.filter(c => c !== 'trade' && !!c.command && leading.includes(c.command));
-    const first = [...sought, ...said.filter(c => hues(c).length), ...care, ...led];
+    const hued = said.filter(c => hues(c).length), aimed = hued.filter(c => hues(c).includes('undertaking'));
+    const first = [...sought, ...aimed, ...hued, ...care, ...led];
     return first.length ? [...new Set([...first, ...said])].slice(0, room) : [];
   }
   // What gives its place to nothing: their care, and what pays.

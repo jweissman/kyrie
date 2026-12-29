@@ -9,6 +9,8 @@ import type { Choice } from './choice-list';
 // ordered it); the rest a touch away, not yet asked before those that have been; and what is had of them for coin or
 // work (a bed, care, a song for supper, a lesson, a sale) set apart for trading, not among what is said.
 export class TalkFocus {
+  // The rows of a talk's page, the answers they wait for counted among them (doc/design/menu-items.md, rule 2).
+  static readonly rows = 4;
   static readonly most = 3;
   static readonly flat = 3;
   // The kinds of act had of someone for coin or work (Choice.does, never the command's words).

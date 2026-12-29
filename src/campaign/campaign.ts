@@ -25,7 +25,7 @@ import { SpellActs } from '../record/spell-act'; import { Journey } from './jour
 import { Engagement } from './engagement'; import { CommandResult } from './command-result'; import { CommandStages } from './command-stages'; import { Fought } from './fought'; import { CommandRecord } from './command-record'; import { CommandRefused } from './command-refused'; import { OwnInstallation } from './own-installation'; import { JoinOrder } from './join-order'; import { AwaitedStagings } from './awaited-stagings'; import { EventDelta, type Changing } from '../record/event-delta';
 
 export type { ModuleStatus, CampaignState, CampaignSave } from './campaign-types'; import type { CampaignState, CampaignSave, Dated, Restored } from './campaign-types'; import type { CampaignEvent } from '../record/command-event';
-import { Crossing, type ExecutionContext } from './crossing'; import { KeptShape } from '../kept/kept-shape';
+import { Comers } from './comers'; import { Crossing, type ExecutionContext } from './crossing'; import { KeptShape } from '../kept/kept-shape';
 import { OwedChecks } from './owed-checks'; import { SavedSchemas } from './saved-schemas'; import { JoinedCheck } from './joined-check'; import { LifeLost } from './life-lost'; import { CampaignCopies } from './campaign-copies';
 export class Campaign implements WatchHost {
   private inputs?: SavedDeclarations;
@@ -432,7 +432,7 @@ export class Campaign implements WatchHost {
   private apply(action: Operator, success: boolean) {
     const before = this.world, done = HostTransitions.apply(before, action, this.operators.schema(action), success);
     const after = Crossing.kept(this, action, before, Journey.along(before, done, this.playerActor));
-    this.commitPaid(after, { act: action });
+    this.commitPaid(Comers.greeted(after, action, this), { act: action });
   }
   // A world committed, the gold it moved counted into and out of the purses of whoever it moved it between, and the
   // things it handed on kept as handed on (HandedOn).

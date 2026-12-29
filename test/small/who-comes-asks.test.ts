@@ -3,6 +3,8 @@ import { QuestionAsked } from '../../src/frame/question-asked';
 import { MenuTree } from '../../src/frame/menu-tree';
 import { Played } from '../support/played';
 import { Tiny } from '../support/tiny';
+import { NodeBundleSource } from '../../src/campaign/node-bundle-source';
+import { OverlayBundleSource } from '../../src/campaign/overlay-bundle-source';
 
 // Whoever comes to where the company stands, by no act of its own, with something to ask it, asks it, and the page is
 // their talk until they are answered or left (Comers; Focusing.after; OR-11080). Nothing in the module says they are
@@ -49,6 +51,24 @@ describe('whoever comes with a question', () => {
     await t.play('To the yard');
     expect(t.session.focus.kind).toBe('place');
     expect(t.journey.holds('asks', 't__hob', 'party')).toBe(false);
+  });
+  // Spoken to by a word of another installation (an origin's "Ask Finnan about the crypt"), they put it as by any of
+  // their own (Comers.greeted, OR-13434; 29 December): it had begun no talk, and what he had asked of a company come
+  // back with his herb was told it nowhere.
+  it('asks it as well when another installation has the word that is said to them', async () => {
+    const t = await Tiny.start(mill, { horizon: ['people'] });
+    const song = `Module song "A song" {
+      Entity party: group "You". Entity hob: group "Someone".
+      Topic hob_song with hob "Ask Hob for a song" when true once { Says "'I have none,' says Hob.". } Goal false. }`;
+    t.campaign.installations[0]!.exports!.hob = 't__hob';
+    await t.campaign.install({ id: 'song', bundle: 'song/module.json', imports: { hob: 't.hob', party: 't.party' } },
+      new OverlayBundleSource(NodeBundleSource.shared, { 'song/song.kyr': song, 'song/module.json': JSON.stringify({
+        version: 1, source: 'song.kyr', rules: ['world'], globals: ['party'], imports: ['party', 'hob'],
+        roles: { party: { type: 'group' }, hob: { type: 'group' } } }) }));
+    await t.play('To the yard');
+    await t.perform('song__hob_song');
+    expect(t.leaf.exchange!.lines.map(l => l.text)).toEqual(['‘I have none,’ says Hob.', '‘Who’s up there?’ Hob asks.']);
+    expect(t.journey.holds('asks', 't__hob', 'party')).toBe(true);
   });
 });
 

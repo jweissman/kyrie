@@ -568,6 +568,11 @@ unchanged: would a player willingly make a fifth expedition?
   taken up to seven, and take one or less. Some pages still wait, where a fight could go either way (OR-13453 to
   OR-13455).
 
+- **Whoever has something to ask you asks it, whatever you said to them first.** Asked about the crypt, Finnan told of two
+  carried in from there and never asked what brought you to the woods, nor about the herb you had brought him. He answers
+  now, and then asks; and where the gold led you to him for a question, it is on his page beside your answers (OR-13434,
+  OR-13435).
+
 ## Next to land
 
 - **The loop, for whoever looks about:** coming home on one page, the town's page with what you have begun first, and a

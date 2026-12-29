@@ -89,7 +89,7 @@
     "test/small/aim-below-gilded.test.ts": 140,
     "test/small/aim-besides.test.ts": 1,
     "test/small/aim-by-known-ways.test.ts": 135,
-    "test/small/aim-continuity.test.ts": 1593,
+    "test/small/aim-continuity.test.ts": 1502,
     "test/small/aim-ended.test.ts": 1504,
     "test/small/aim-holding.test.ts": 289,
     "test/small/aim-kept.test.ts": 1236,
@@ -1107,7 +1107,7 @@
     "test/small/quarter-imports.test.ts": 117,
     "test/small/quarters-topology.test.ts": 17,
     "test/small/query-proposals.test.ts": 29,
-    "test/small/question-asked-at-a-press.test.ts": 352,
+    "test/small/question-asked-at-a-press.test.ts": 678,
     "test/small/question-title.test.ts": 60,
     "test/small/quick-match.test.ts": 258,
     "test/small/quiet-people-why.test.ts": 348,
@@ -1204,6 +1204,7 @@
     "test/small/runner-talk-own-aspects.test.ts": 205,
     "test/small/runner-witnessed.test.ts": 220,
     "test/small/runner.test.ts": 458,
+    "test/small/said-before-pressed.test.ts": 223,
     "test/small/said-by.test.ts": 40,
     "test/small/save-schemas-once.test.ts": 2158,
     "test/small/scene-belief.test.ts": 141,
@@ -1486,6 +1487,7 @@
     "test/small/way-labels.test.ts": 85,
     "test/small/way-laws.test.ts": 494,
     "test/small/way-led-once.test.ts": 960,
+    "test/small/way-out.test.ts": 108,
     "test/small/way-past-a-band.test.ts": 1680,
     "test/small/way-that-clears.test.ts": 424,
     "test/small/way-under-water.test.ts": 147,
@@ -1502,7 +1504,7 @@
     "test/small/went-by.test.ts": 144,
     "test/small/where-it-came-from.test.ts": 246,
     "test/small/whim.test.ts": 85,
-    "test/small/who-comes-asks.test.ts": 161,
+    "test/small/who-comes-asks.test.ts": 289,
     "test/small/who-eats.test.ts": 199,
     "test/small/who-hears.test.ts": 1310,
     "test/small/whom-in-place.test.ts": 5,
@@ -1533,8 +1535,6 @@
     "test/small/writers.test.ts": 101,
     "test/small/yard.test.ts": 719,
     "test/small/zx-depth-said.test.ts": 9,
-    "test/small/zx-light.test.ts": 5,
-    "test/small/way-out.test.ts": 108,
-    "test/small/said-before-pressed.test.ts": 223
+    "test/small/zx-light.test.ts": 5
   }
 }
