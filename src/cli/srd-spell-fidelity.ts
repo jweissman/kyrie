@@ -211,6 +211,9 @@ export class SpellFidelity {
     const sustain = a.spell?.sustain;
     if (typeof sustain === 'object') { return this.duration(this.levels.map(level => Lasting.at(sustain, level))); }
     if (sustain) { return `concentration (up to ${sustain} rounds)`; }
+    // An instantaneous cast can leave a condition with its own clock. Dispel and Extend
+    // already distinguish the two. Keep an explicitly dispellable effect under review.
+    if (a.spell?.instantaneous && !a.effects?.some(e => e.kind === 'apply' && e.dispellable)) { return 'instant'; }
     // The ray drains immediately. Its alternate gift to an undead ally has its own clock.
     if (a.effects?.[0]?.kind === 'enervate') { return 'instant'; }
     const laid = a.effects?.find(e => e.kind === 'apply' || e.kind === 'summon' && e.duration !== undefined);

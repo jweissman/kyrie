@@ -146,6 +146,15 @@
       "spell": {"petition": true, "convey": true, "rite": "heroes_feast", "tradition": "divine", "domain": "magic", "level": 9, "school": "evocation", "resistance": true},
       "source": {"kyr": true, "srd35": "spell:miracle", "fidelity": "adapted", "conversion": "srd35-westernesse-v1", "notes": "Selected ordinary petitions. No costly requests, deity adjudication or component accounting."}
     },
+    "greater_wish": {
+      "name": "Greater Wish",
+      "kind": "spell",
+      "description": "Spend 5000 XP to wake a fallen ally at full health. In battle you can instead cast Mass Heal or Time Stop.",
+      "effects": [{"kind": "revive", "amount": {"kind": "literal", "value": 1}, "target": "dead ally", "percent": 100}],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 9, "school": "universal", "subschool": "dream", "instantaneous": true},
+      "source": {"kyr": true, "notes": "Oneiromancy's summit. A choice among three ninth-level outcomes, paid from spare experience."}
+    },
     "wish": {
       "name": "Wish",
       "kind": "spell",

@@ -252,24 +252,6 @@ describe('damage and defences of the two spellbooks', () => {
     expect(dispelled('greater_dispel_magic', 20)).toBe(true);
     expect(dispelled('greater_dispel_magic', 30)).toBe(false);
   });
-  it('waives the Endurance save for allies and spends one slot even when a foe saves', () => {
-    for (const id of ['bears_endurance', 'bears_endurance_arcane']) {
-      for (const recipient of ['ally', 'resists', 'fails']) {
-        const caster = id === 'bears_endurance' ? priest(id) : adept([id]);
-        const friend = recipient === 'ally', resists = recipient === 'resists';
-        const subject = foe('subject', resists || friend ? 80 : 1);
-        if (friend) { subject.team = caster.team; }
-        const before = Effects.scores(subject).constitution;
-        const { cast, context } = trial(caster, [subject]);
-        cast(id, subject.id);
-        const saves = context.events.filter(e => e.type === 'save');
-        expect(saves).toEqual(friend ? [] : [expect.objectContaining({
-          target: subject.id, kind: 'will', difficulty: 18, success: resists })]);
-        expect(Effects.scores(subject).constitution).toBe(before + (resists ? 0 : 4));
-        expect(caster.slots).toEqual([2, 1, 2, 2, 2, 2, 2, 2, 2]);
-      }
-    }
-  });
   it('grants one Constitution bonus even when both versions of Endurance are cast', () => {
     const ally = { ...foe('friend'), team: 'fighters' as const }, before = Effects.scores(ally).constitution;
     const caster = adept(['bears_endurance_arcane', 'bears_endurance_mass_arcane']);

@@ -600,8 +600,8 @@ Feature: Spellcasting
     Test: pins a grouped summon as side-owned high-level creatures
 
   Scenario: Bear’s Endurance costs a slot even when a foe resists
-    Spec: test/high-magic.test.ts
-    In: damage and defences of the two spellbooks
+    Spec: test/minor-schools.test.ts
+    In: lessons shared across spellbooks
     Test: waives the Endurance save for allies and spends one slot even when a foe saves
 
   @OR-13227 @P2 @requirement
@@ -1258,10 +1258,15 @@ Feature: Spellcasting
     In: the families of spells
     Test: say each playable spell's family or none, and most stand in none
 
-  Scenario: Oneiromancy's written ladder is the map's, a row a rung from its cantrip to Wish
+  Scenario: Greater Wish offers a choice of ninth-level spells
+    Spec: test/minor-schools.test.ts
+    In: lessons shared across spellbooks
+    Test: spends one ninth-level slot and spare experience on each Greater Wish outcome
+
+  Scenario: Oneiromancy's written ladder is the map's, a row a rung from its cantrip to Greater Wish
     Spec: test/small/families.test.ts
     In: the families of spells
-    Test: hold oneiromancy's written ladder to the map, a row a rung from its cantrip to Wish
+    Test: hold oneiromancy's written ladder to the map, a row a rung from its cantrip to Greater Wish
 
   Scenario: Whim casts on a foe a cantrip its caster never learned, drawn by the cast
     Spec: test/small/whim.test.ts

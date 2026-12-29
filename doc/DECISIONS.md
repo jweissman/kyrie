@@ -3843,6 +3843,12 @@ Trade-off: a list that grows with every question asked could become a chore. Bei
 ending takes a line off without a press.
 
 Source: returner-v3-3, P82 and P191. Capability: I-play/notes.feature. Rows: OR-12254.
+### DR-522 · Lessons lead to a summit and can cross schools · 2026-12-28 · active
+
+Give every school and domain a course. Oneiromancy culminates in Greater Wish. Follow subjects
+across schools, starting with Blink and teleportation. Keep a borrowed spell's own classification.
+The first implementation uses the ninth-level ceiling and keeps the SRD's Wish separate.
+Source: asks/2026-12-28-spell-lessons.md. Amends: DR-325, DR-460. See [spell closeout](architecture/mission-22/beta/srd-path.md).
 
 ### DR-544 · One act known the same from the offer to its author's line, a led question first · 2026-12-29 · active
 

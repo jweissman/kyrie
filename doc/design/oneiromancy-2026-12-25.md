@@ -1,4 +1,4 @@
-# Oneiromancy: the night's sleep as a clock, and Wish at the summit (25 December)
+# Oneiromancy: the night's sleep as a clock, and Greater Wish at the summit (25 December)
 
 The owner, 23 December (OR-9691): "Explore Wish as a possible summit of oneiromancy, with an initial cantrip concerning
 attention or consciousness, then dream-divination, shared dreams, dreamwalking, dream voyages and the eventual
@@ -20,7 +20,7 @@ creation, the oneiromancer and the dream conductor; they gave a life its scores 
 
 **The night's sleep is the family's clock.** Two rules follow from it, and every rung keeps one or both:
 
-1. **A power spent comes back with a night slept, and with no shorter rest.** The family's own spells take no slot.
+1. **A power spent comes back with a night slept, and with no shorter rest.** The family's secret cantrips take no slot.
    Each is cast once and is gone until its caster sleeps a night, so a dreamer of any calling can hold them. In the
    rules a spell without a slot is a cantrip, so the family's own first rungs are cantrips with one use a night; a
    levelled spell paid by the night is the fifth of the engine's lacks below.
@@ -32,17 +32,12 @@ The first rule runs on `recharges: night`. The second needs one seam: a conditio
 
 ## Wishes: one mechanism at rising reach
 
-The SRD's Wish duplicates any spell of the eighth level or lower and Limited Wish any of the sixth. Read down the
-ladder, a whim duplicates a cantrip. The three are one mechanism: **a wish casts a spell its caster need not have
-learned**, of either tradition, at a reach that rises with the rung.
+Whim draws a cantrip. Limited Wish and Wish let the caster choose from a short list of spells in battle,
+including spells outside the caster's book. Each also has uses on the road. The full source lists remain open.
 
-The engine can cast a named spell from inside another (`cast`) and can draw one of several effects (`random`). It
-cannot let the caster choose among spells not known: a fight's rows are the abilities a fighter holds, and a page
-holds four rows (DR-267). So the ladder divides at the choosing. **A whim is drawn; a wish is chosen.** The drawn
-whim runs today. The choosing is the summit's gift and waits on an effect whose options the engine asks (DR-006).
-
-A Limited Wish drawn at random among sixth-level spells would run today and is not written: a wish that cannot choose
-is a whim, and the family has one.
+**Greater Wish** is Kyrie's ninth-level lesson. The dreamer can wake a dead companion at full health.
+In battle the same slot can instead buy Mass Heal or Time Stop. Each outcome costs 5000 spare XP.
+The spell reaches ninth-level effects across traditions. Ordinary Wish still offers more choices.
 
 The owner's last step, the navigation of possibility, has an exact meaning in this engine: every random draw is keyed
 by a stable identity (DR-013). A Wish that turned one keyed draw again would be the dreamer walking to the night's
@@ -56,14 +51,15 @@ other outcome. That is noted here and not designed.
 | 0 | **Whim** | whims | written: a cantrip never learned falls on a foe, drawn by the cast; one a night |
 | 0 | **Telling Dream** | dream-divination | not written |
 | 1 | Sleep (the SRD's) | sleep | written: four Hit Dice asleep, the least first; a blow wakes a sleeper |
-| 2 | Daze Monster (the SRD's) | attention | not written; the rules carry it (Daze on any living mind of six Hit Dice) |
+| 2 | Daze Monster (the SRD's) | attention | written for living minds of up to six Hit Dice |
 | 3 | Deep Slumber (the SRD's) | sleep | written: ten Hit Dice asleep |
 | 5 | Nightmare | shared dreams | written as Orsino's waking terror in a fight; the SRD's is sent to a sleeper far off |
 | 5 | Dream (the SRD's) | shared dreams | lacking: no spell carries a word to one who is not in the room |
 | 6 | Dreamwalk | dreamwalking | lacking: no rule keeps the places a company has slept in |
-| 7 | Limited Wish (the SRD's) | whims | lacking: the choosing |
+| 7 | Limited Wish (the SRD's) | whims | a choice of spells for 300 spare XP |
 | 8 | Dream Voyage | dream voyages | lacking: nothing moves a company during its night |
-| 9 | Wish (the SRD's) | the navigation of possibility | lacking: the choosing |
+| 9 | Wish (the SRD's) | the navigation of possibility | a choice of spells for 5000 spare XP |
+| 9 | Greater Wish | the navigation of possibility | return a companion to life, heal the company or stop time |
 
 The two in bold are the family's own and its first slice.
 
@@ -80,8 +76,8 @@ made the evening before.
 
 ## The way in
 
-The family's own spells are **secret**: in no spellbook of their tradition, so no draw, creation pick, level's choice
-or foe's preparation takes them. They are had from the family.
+Whim is **secret**: in no spellbook of their tradition, so no draw, creation pick, level's choice
+or foe's preparation takes it. Greater Wish is open to mages and leads the ninth-level lessons of the Oneiromancer.
 
 | Perk | Offered | Gives |
 |---|---|---|
@@ -95,7 +91,7 @@ The towns' teachers are drawn from fixed lists, and a new one moves every town; 
 ## The engine's lacks, in the order they unlock rungs
 
 1. **A choice among spells not known** (Limited Wish, Wish): an effect whose options the engine asks, a level and then
-   a spell, four rows a page. The summit waits on this alone.
+   a spell, four rows a page. Today only a selection is offered.
 2. **A word carried to one absent** (Dream, the SRD's Nightmare): a spell whose target is a person the caster knows
    and is not with, arriving at that person's night.
 3. **The places a company has slept in, kept** (Dreamwalk): `lastSlept` keeps the hour and not the place. With the
@@ -107,7 +103,7 @@ The towns' teachers are drawn from fixed lists, and a new one moves every town; 
    is prepared into one. The family's higher rungs need a spell that says its own uses, takes no slot and is not
    prepared, so that the dreamer who is no mage still climbs.
 
-Daze Monster needs none of these and is the SRD lane's to land.
+Daze Monster now fills the second lesson.
 
 ## Recalling an opponent
 

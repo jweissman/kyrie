@@ -17,7 +17,8 @@ export class SpellSelection {
   static focused(access: NonNullable<Trait['spellAccess']>, level: number, open: string[]): string[] {
     const lesson = access.lessons?.[level];
     return [...lesson && open.includes(lesson) ? [lesson] : [],
-      ...open.filter(id => id !== lesson && Abilities.of(id)?.spell?.subschool === access.subschool)];
+      ...open.filter(id => id !== lesson && (Abilities.of(id)?.spell?.subschool === access.subschool
+        || access.electives?.includes(id)))];
   }
   static plan(spec: Trait): SpellPlan {
     const access = spec.spellAccess!;

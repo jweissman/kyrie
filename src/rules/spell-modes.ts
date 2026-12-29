@@ -18,6 +18,7 @@ const variants: Readonly<Record<string, string[]>> = {
   shadow_conjuration: ['acid_splash'], greater_shadow_conjuration: ['acid_splash', 'summon_monster_iii'],
   shades: ['acid_splash', 'summon_monster_iii', 'summon_monster_vi'],
   planar_gate: Object.keys(calls), planar_gate_divine: Object.keys(calls), limited_wish: lesser,
+  greater_wish: ['mass_heal', 'time_stop'],
   wish: [...lesser, 'heal', 'disintegrate', 'finger_of_death', 'irresistible_dance', 'horrid_wilting', 'banishment_divine'],
   miracle: [...lesser, 'heal', 'regenerate', 'destruction', 'finger_of_death', 'cure_critical_mass',
     'inflict_critical_wounds_mass', 'banishment_divine', 'greater_spell_immunity'],
@@ -41,9 +42,9 @@ export class SpellModes {
   }
   static base(id: string) { return forms[id]?.id; }
   static price(id = '') {
-    if (!id || (id !== 'limited_wish' && id !== 'wish' && !Object.hasOwn(forms, id))) { return 0; }
+    if (!id || !(this.has(id) || Object.hasOwn(forms, id))) { return 0; }
     const base = this.base(id) ?? id;
-    if (base === 'wish') { return 5000; }
+    if (base === 'wish' || base === 'greater_wish') { return 5000; }
     if (base === 'limited_wish') { return 300; }
     return calls[forms[id]?.option ?? ''] ? 1000 : 0;
   }
@@ -91,7 +92,7 @@ export class SpellModes {
     // Miracle reaches cleric 8 and other lists 7. The wishes reach their own list one
     // level below the slot and other lists three levels below it.
     const same = copy.spell.tradition === base.spell.tradition;
-    const gap = same ? 1 : mode.id === 'miracle' ? 2 : 3;
+    const gap = mode.id === 'greater_wish' ? 0 : same ? 1 : mode.id === 'miracle' ? 2 : 3;
     if (copy.spell.level > level - gap) { return; }
     return { ...copy, id, name: base.name + ' · ' + copy.name, spell: { ...base.spell,
         descriptors: copy.spell.descriptors, instantaneous: copy.spell.instantaneous,

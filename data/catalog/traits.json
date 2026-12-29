@@ -22,7 +22,7 @@
       "category": "specialization",
       "description": "First learn to step out of a snare. Later you can take a whole company out of a losing fight or strand a foe in a maze.",
       "modifiers": {},
-      "spellAccess": {"tradition": "arcane", "subschool": "teleportation", "focus": "Teleportation", "lessons": ["minor_ward", "short_step", "knock", "displacement", "dimension_door", "second_watch", "the_long_stride", "plane_shift", "maze", "the_siege_door"]},
+      "spellAccess": {"tradition": "arcane", "subschool": "teleportation", "focus": "Blink", "electives": ["second_watch", "the_siege_door"], "lessons": ["minor_ward", "short_step", "knock", "blink", "dimension_door", "teleport", "the_long_stride", "greater_teleport", "maze", "teleportation_circle"]},
       "source": {"kyr": true}
     },
     "summoner": {
@@ -44,9 +44,9 @@
     "oneiromancer": {
       "name": "Oneiromancer",
       "category": "specialization",
-      "description": "Put a watchman to sleep without drawing blood. Enter a waking mind and give its worst fear a face.",
+      "description": "Put a watchman to sleep without drawing blood. In time you can wake the dead or wish the world to stand still.",
       "modifiers": {},
-      "spellAccess": {"tradition": "arcane", "subschool": "dream", "focus": "Dreams", "lessons": ["daze", "sleep", "mirror_image", "deep_slumber", "phantasmal_killer", "the_red_rehearsal", "portrait_gallery", "insanity", "mind_blank", "weird"]},
+      "spellAccess": {"tradition": "arcane", "subschool": "dream", "focus": "Dreams", "lessons": ["daze", "sleep", "daze_monster", "deep_slumber", "phantasmal_killer", "nightmare_arcane", "portrait_gallery", "limited_wish", "mind_blank", "greater_wish"]},
       "source": {"kyr": true}
     },
     "temple_scribe": {

@@ -29,7 +29,8 @@ describe('Kyr spells beside their SRD peers', () => {
     for (const [id, a] of Object.entries(Canon.abilities)) {
       if (!spells.includes(id)) { known.add(a.name.toLowerCase()); }
     }
-    const lessons = Object.values(Canon.traits).flatMap(t => t.spellAccess?.lessons ?? []);
+    const lessons = Object.values(Canon.traits).flatMap(t =>
+      [...t.spellAccess?.lessons ?? [], ...t.spellAccess?.electives ?? []]);
     const exceptions = ['borrowed_pulse', 'knotted_shadow', 'spellcatchers_knot', 'the_widows_bell', 'the_funeral_levy'];
     expect(spells).toHaveLength(55);
     for (const id of spells) {
