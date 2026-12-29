@@ -443,7 +443,7 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
     Wanted: S0's led lives went down on the second day with bare packs, came up hungry from the barrow's halls, and spent
       the trip on it: food is one more of what a town meets before the aim's step out of it (OR-12947) | food-6, 28 December
     Spec: test/small/town-first.test.ts
-    In: a town come home to › has food for the way below
+    In: has food for the way below
     Test: for two goings down, and none before the first
     Status: closed (28 Dec, barred-waits): from whoever sells it here, a ration a press, as far as the coin goes; the
       first trip of a life is held up by no shop
