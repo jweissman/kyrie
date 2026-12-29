@@ -42,7 +42,7 @@ describe('what the town does for a company, at one press', () => {
       'Initially Set quantity(party, rations) to 0.');
     await t.play('^To the gate');
     const food = act(t, /^buy_goods/)!;
-    expect([food.label, food.note]).toEqual(['Buy a ration from Osk · 2 coin', undefined]);
+    expect([food.label, food.note]).toEqual(['Buy one ration from Osk · 2 coin', undefined]);
     await t.perform(food.command!);
     expect(coin(t)).toBe(8);
   });
@@ -53,5 +53,14 @@ describe('what the town does for a company, at one press', () => {
     await t.play('^To the gate', '^Ask Osk for the news', '^To the green', '^To the gate');
     expect(t.glance.acts.filter(a => a.subject === 't__osk').map(a => [a.choice, a.label]))
       .toEqual([['t__osk#talk', 'Talk to Osk']]);
+  });
+  // "Take her basket and go", on the first page of a life, before a word was had with whoever's basket it was
+  // (28 December).
+  it('is a talk still, of whoever has something for it that is owed for nothing done', async () => {
+    const t = await HomeTown.come(1, 'Initially Assert wontBuy(osk, gem).', 'Initially Assert wontBuy(osk, ring).',
+      `Topic basket with osk "Take his basket and go" when not paid(actor) once { Says "'Hey,' says Osk.".
+        On discuss { Assert paid(actor). Increase quantity(actor, gold) by 2. } }`);
+    await t.play('^To the gate');
+    expect(t.glance.acts.filter(a => a.subject === 't__osk').map(a => a.label)).toEqual(['Talk to Osk']);
   });
 });

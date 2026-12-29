@@ -82,7 +82,7 @@ describe('a need, answered on the page', () => {
     expect(gold()).toEqual(['To Levan\'s store, for food']);
     await t.perform(t.gold[0]!.choice);
     // Bought at one press (Served, 28 December): the talk, its Trade and the ration's row, until then.
-    expect(gold()).toEqual([expect.stringMatching(/^Buy a ration from Levan/)]);
+    expect(gold()).toEqual([expect.stringMatching(/^Buy one ration from Levan/)]);
     await t.perform(t.gold[0]!.command!);
     expect([gold(), t.screen.expedition.hungry]).toEqual([['To the green'], false]);
   });
@@ -122,7 +122,7 @@ describe('a need, answered on the page', () => {
     expect(t.glance.acts.find(a => a.label === 'To Levan\'s store, for food')).not.toHaveProperty('note');
     await t.play('^To Levan\'s store');
     const [ration] = t.glance.acts;
-    expect(ration!.label).toBe('Buy a ration from Levan · 2 coin');
+    expect(ration!.label).toBe('Buy one ration from Levan · 2 coin');
     // Among many wares it is the act still, never the counter's own row for it ("A ration").
     expect(TradeUse.bought({ list: 'Buy' }, { id: 'r', label: 'A ration', tone: 'thing' }).label).toBe('Buy a ration');
     await t.perform(ration!.command!);
