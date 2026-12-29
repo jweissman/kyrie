@@ -12,6 +12,13 @@
 // than another creature: the store's apprentice and runaway are the people its job turns out to be about, not foes
 // (the variety study's experiment, doc/architecture/mission-22/variety-study/experiment.md (archived: docs-compact-2026-12-28)). A country of the strategic atlas may fix a group's option (its `fix` in
 // data/imbar/atlas.json): Iscoed's first town keeps the rats, so the first-hour route it is measured by holds.
+:: lean "{ratsrole} come up out of the deep work, lean and bold"
+:: scarred "a scarred rat, grey to the tail"
+:: oldrat "the old rat that leads them"
+:: girl "Ask {{t}_priest} about the girl from the corn-store"
+:: keeping "Ask {{t}_merchant} how the corn-store is keeping"
+:: tencoin "Ask {{t}_merchant} for the ten coin for the corn-store"
+:: asrats "Ask {{t}_merchant} about the rats in the corn-store"
 --- base
   // Each fight under the town is worth three times its plain worth, so that a company that clears all of it (some
   // thousand) comes to the stair below the vault at the second level, not the first (the builder's descent of 8
@@ -177,7 +184,7 @@
   Relation {t}_u_apprentice_caught(entity). Relation {t}_u_apprentice_exposed(entity).
   Relation {t}_u_apprentice_kept(entity). Relation {t}_u_apprentice_fled(entity).
   Measure {t}_u_store_given_at(group). Measure {t}_u_thanked_at(group).
-  Topic {t}_u_apprentice_job_ask with {t}_merchant "Ask {{t}_merchant} about the rats in the corn-store" when (toldMatter({t}_merchant, actor) or knows(actor, {t}_u_notice) or been(actor, {t}_u_store)) and not {t}_u_given({t}_u_apprentice_job) and not {t}_u_done({t}_u_apprentice_job) once {
+  Topic {t}_u_apprentice_job_ask with {t}_merchant {!asrats} when (toldMatter({t}_merchant, actor) or knows(actor, {t}_u_notice) or been(actor, {t}_u_store)) and not {t}_u_given({t}_u_apprentice_job) and not {t}_u_done({t}_u_apprentice_job) once {
     Says "'Rats,' says {{t}_merchant}: 'a sack a night, and never a hole gnawed.' At the shelves the apprentice stops, then starts again. A key comes off a nail: 'Find where they get in under the trapdoor, for ten coin and a lantern.'".
     On discuss { Assert knows(actor, {t}_u_apprentice_job). Assert {t}_u_given({t}_u_apprentice_job). Give corn_store_key to actor. Assert keyholder(actor, {t}_u_store_lock). Set {t}_u_store_given_at({t}_merchant) to watch(clock). }
   }
@@ -220,7 +227,7 @@
   }
   Rule {t}_u_apprentice_onward when ({t}_u_paid({t}_u_apprentice_job) or ({t}_u_done({t}_u_apprentice_job) and not {t}_u_given({t}_u_apprentice_job))) and not {t}_u_done({t}_u_onward) { Assert {t}_u_done({t}_u_onward). Assert {t}_u_onward_by({t}_u_warren). }
   Milestone {t}_u_apprentice_found "found out what was taking the corn-store's grain" worth 120 when {t}_u_apprentice_caught({t}_u_apprentice_job).
-  Topic {t}_u_apprentice_paid with {t}_merchant "Ask {{t}_merchant} for the ten coin for the corn-store" when {t}_u_apprentice_exposed({t}_u_apprentice_job) and not {t}_u_paid({t}_u_apprentice_job) once {
+  Topic {t}_u_apprentice_paid with {t}_merchant {!tencoin} when {t}_u_apprentice_exposed({t}_u_apprentice_job) and not {t}_u_paid({t}_u_apprentice_job) once {
     Says "Ten coin are counted out hard, one at a time. A lantern and two flasks of oil are set beside them. 'I'd sooner it had been rats,' says {{t}_merchant}.".
     On discuss { Increase quantity(actor, gold) by 10. Give lantern to actor. Give 2 lamp_oil to actor. Assert {t}_u_paid({t}_u_apprentice_job). Retract knows(actor, {t}_u_apprentice_job). Assert grateful({t}_merchant, actor). Set {t}_u_thanked_at({t}_merchant) to watch(clock). }
   }
@@ -234,7 +241,7 @@
   }
   // What the house came to, read after by the merchant, the innkeeper and the lad himself (the study's consequence
   // by approach): the lad marched up is gone, and the merchant does the tally; kept, he is a friend who knows the drain.
-  Topic {t}_u_apprentice_favour with {t}_merchant "Ask {{t}_merchant} how the corn-store is keeping" when grateful({t}_merchant, actor) and {t}_u_apprentice_exposed({t}_u_apprentice_job) and watch(clock) >= {t}_u_thanked_at({t}_merchant) + 72 once {
+  Topic {t}_u_apprentice_favour with {t}_merchant {!keeping} when grateful({t}_merchant, actor) and {t}_u_apprentice_exposed({t}_u_apprentice_job) and watch(clock) >= {t}_u_thanked_at({t}_merchant) + 72 once {
     Says "'I keep the tally myself now,' says {{t}_merchant}. A candle and a flask of oil come across the counter. 'No charge.'".
     On discuss { Give candle to actor. Give lamp_oil to actor. }
   }
@@ -336,7 +343,7 @@
     Says "'A child. On my corn, all winter.' {{t}_merchant} counts out ten coin, a lantern and two flasks of oil.".
     On discuss { Increase quantity(actor, gold) by 10. Give lantern to actor. Give 2 lamp_oil to actor. Assert {t}_u_paid({t}_u_runaway_job). Retract knows(actor, {t}_u_runaway_job). Assert grateful({t}_merchant, actor). Set {t}_u_thanked_at({t}_merchant) to watch(clock). }
   }
-  Topic {t}_u_runaway_bounty with {t}_merchant "Ask {{t}_merchant} for the ten coin for the corn-store" when {t}_u_runaway_handed({t}_u_runaway_job) and not {t}_u_paid({t}_u_runaway_job) once {
+  Topic {t}_u_runaway_bounty with {t}_merchant {!tencoin} when {t}_u_runaway_handed({t}_u_runaway_job) and not {t}_u_paid({t}_u_runaway_job) once {
     Says "'Back where she belongs,' says {{t}_merchant}, and counts out ten coin. A lantern and two flasks of oil go on the counter beside them.".
     On discuss { Increase quantity(actor, gold) by 10. Give lantern to actor. Give 2 lamp_oil to actor. Assert {t}_u_paid({t}_u_runaway_job). Retract knows(actor, {t}_u_runaway_job). }
   }
@@ -346,7 +353,7 @@
   }
   // What came of her, read after by the merchant, the priest and the girl herself (consequence by approach): kept at
   // the shrine she tells what she saw below; sent back, the priest says so.
-  Topic {t}_u_runaway_favour with {t}_merchant "Ask {{t}_merchant} how the corn-store is keeping" when grateful({t}_merchant, actor) and {t}_u_runaway_sheltered({t}_u_runaway_job) and watch(clock) >= {t}_u_thanked_at({t}_merchant) + 72 once {
+  Topic {t}_u_runaway_favour with {t}_merchant {!keeping} when grateful({t}_merchant, actor) and {t}_u_runaway_sheltered({t}_u_runaway_job) and watch(clock) >= {t}_u_thanked_at({t}_merchant) + 72 once {
     Says "'Dry and quiet: the priest's girl sweeps it out for a loaf,' says {{t}_merchant}. A candle and a flask of oil come across the counter. 'No charge.'".
     On discuss { Give candle to actor. Give lamp_oil to actor. }
   }
@@ -358,13 +365,13 @@
     Says "She puts a white clay chit on the table, a child's name half erased on it. 'Little debt. The master said a counting-firm had bought us.'".
     On discuss { Give mill_chit to actor. Assert knows(actor, {t}_u_runaway_mill). }
   }
-  Topic {t}_u_runaway_kept with {t}_priest "Ask {{t}_priest} about the girl from the corn-store" when {t}_u_runaway_sheltered({t}_u_runaway_job) once {
+  Topic {t}_u_runaway_kept with {t}_priest {!girl} when {t}_u_runaway_sheltered({t}_u_runaway_job) once {
     Says "'She sleeps, and she eats,' says {{t}_priest}. 'She has asked twice whether you will come back.'".
   }
-  Topic {t}_u_runaway_returned with {t}_priest "Ask {{t}_priest} about the girl from the corn-store" when {t}_u_runaway_handed({t}_u_runaway_job) once {
+  Topic {t}_u_runaway_returned with {t}_priest {!girl} when {t}_u_runaway_handed({t}_u_runaway_job) once {
     Says "{{t}_priest} does not look up. 'Back at the mill. You did what you were paid for.'".
   }
-  Topic {t}_u_runaway_gone with {t}_priest "Ask {{t}_priest} about the girl from the corn-store" when {t}_u_runaway_lost({t}_u_runaway_job) and knows(actor, {t}_u_runaway_prints) once {
+  Topic {t}_u_runaway_gone with {t}_priest {!girl} when {t}_u_runaway_lost({t}_u_runaway_job) and knows(actor, {t}_u_runaway_prints) once {
     Says "'Gone down the drain when the poison went down, they say,' says {{t}_priest}. 'A carter saw a girl on the road at first light, alone.'".
   }
   Objective {t}_u_runaway_job_aim when {t}_u_given({t}_u_runaway_job) until knows(party, {t}_u_runaway_prints) or {t}_u_done({t}_u_runaway_job) toward {t}_u_cellar by {t}_u_store "Find what is at the grain in {{t}_u_cellar}, under {{t}_u_store} at {town}. In two days {{t}_merchant} lays poison.".
@@ -400,7 +407,7 @@
   Entity {t}_u_rats_source: fact "The rats come up into the cellar by a run of their own from their nest below, over the old drain.".
   Initially Assert tellsOfFoe({t}_u_rats_source, {t}_u_rats).
   Initially Assert tellsOfFoe({t}_u_rats_job, {t}_u_rats).
-  Topic {t}_u_rats_job_ask with {t}_merchant "Ask {{t}_merchant} about the rats in the corn-store" when (toldMatter({t}_merchant, actor) or knows(actor, {t}_u_notice) or been(actor, {t}_u_store)) and not {t}_u_given({t}_u_rats_job) and not {t}_u_done({t}_u_rats_job) once {
+  Topic {t}_u_rats_job_ask with {t}_merchant {!asrats} when (toldMatter({t}_merchant, actor) or knows(actor, {t}_u_notice) or been(actor, {t}_u_store)) and not {t}_u_given({t}_u_rats_job) and not {t}_u_done({t}_u_rats_job) once {
     Says "'Rats got into the old corn-store, {nestof},' says {{t}_merchant}. 'Kill them, and find where they get in under the trapdoor. Ten coin, and a lantern.'{ratsbane}".
     On discuss { Assert knows(actor, {t}_u_rats_job). Assert {t}_u_given({t}_u_rats_job). Give corn_store_key to actor. Assert keyholder(actor, {t}_u_store_lock). }
   }
@@ -497,7 +504,7 @@
   // A favour remembered (M21's paragon pin, in FF-06): the rats seen to, the merchant is grateful, and greets the
   // company as a friend; come back a day on, and there is a friend's price on what lights the way down.
   Measure {t}_u_thanked_at(group).
-  Topic {t}_u_favour with {t}_merchant "Ask {{t}_merchant} how the corn-store is keeping" when grateful({t}_merchant, actor) and watch(clock) >= {t}_u_thanked_at({t}_merchant) + 72 once {
+  Topic {t}_u_favour with {t}_merchant {!keeping} when grateful({t}_merchant, actor) and watch(clock) >= {t}_u_thanked_at({t}_merchant) + 72 once {
     Says "'The grain is going out by the cartload,' says {{t}_merchant}. A candle and a flask of oil come across the counter. 'No charge.'".
     On discuss { Give candle to actor. Give lamp_oil to actor. }
   }
@@ -1041,22 +1048,22 @@
   Rule {t}_u_restock_charnel_in when {t}_u_restocked() and {t}_u_onward_by({t}_u_ossuary) and not {t}_u_came({t}_u_charnel_rats) { Assert {t}_u_came({t}_u_charnel_rats). Assert at({t}_u_charnel_rats, {t}_u_charnel). Assert at({t}_u_charnel_lead, {t}_u_charnel). }
   Rule {t}_u_restock_face_in when {t}_u_restocked() and {t}_u_onward_by({t}_u_gallery) and not {t}_u_came({t}_u_face_rats) { Assert {t}_u_came({t}_u_face_rats). Assert at({t}_u_face_rats, {t}_u_face). Assert at({t}_u_face_lead, {t}_u_face). }
   Person {t}_u_drain_rats "{rats} in the drain" nowhere {
-    Role "{ratsrole} come up out of the deep work, lean and bold". Species rat.{runts} Numbers {brood}. Level 1. Temperament territorial. Lair {t}_u_drain.
+    Role {!lean}. Species rat.{runts} Numbers {brood}. Level 1. Temperament territorial. Lair {t}_u_drain.
   }
-  Person {t}_u_drain_lead "the old rat that leads them" nowhere {
-    Role "a scarred rat, grey to the tail". Species rat. Numbers 1. Level 1. Temperament territorial. Lair {t}_u_drain.
+  Person {t}_u_drain_lead {!oldrat} nowhere {
+    Role {!scarred}. Species rat. Numbers 1. Level 1. Temperament territorial. Lair {t}_u_drain.
   }
   Person {t}_u_charnel_rats "{rats} in the charnel passage" nowhere {
-    Role "{ratsrole} come up out of the deep work, lean and bold". Species rat.{runts} Numbers {brood}. Level 1. Temperament territorial. Lair {t}_u_charnel.
+    Role {!lean}. Species rat.{runts} Numbers {brood}. Level 1. Temperament territorial. Lair {t}_u_charnel.
   }
-  Person {t}_u_charnel_lead "the old rat that leads them" nowhere {
-    Role "a scarred rat, grey to the tail". Species rat. Numbers 1. Level 1. Temperament territorial. Lair {t}_u_charnel.
+  Person {t}_u_charnel_lead {!oldrat} nowhere {
+    Role {!scarred}. Species rat. Numbers 1. Level 1. Temperament territorial. Lair {t}_u_charnel.
   }
   Person {t}_u_face_rats "{rats} at the working face" nowhere {
-    Role "{ratsrole} come up out of the deep work, lean and bold". Species rat.{runts} Numbers {brood}. Level 1. Temperament territorial. Lair {t}_u_face.
+    Role {!lean}. Species rat.{runts} Numbers {brood}. Level 1. Temperament territorial. Lair {t}_u_face.
   }
-  Person {t}_u_face_lead "the old rat that leads them" nowhere {
-    Role "a scarred rat, grey to the tail". Species rat. Numbers 1. Level 1. Temperament territorial. Lair {t}_u_face.
+  Person {t}_u_face_lead {!oldrat} nowhere {
+    Role {!scarred}. Species rat. Numbers 1. Level 1. Temperament territorial. Lair {t}_u_face.
   }
   // Come on them, they are the next thing to do down here: an aim of what is seen, not of what anyone says.
   Relation {t}_u_restock_seen().

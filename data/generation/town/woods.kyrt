@@ -8,6 +8,10 @@
 // playtest of 27 November, OR-1501: the dungeon had been hard to find, circled for; its mouth is a named, seen place,
 // never found by circling). What is under it, and what the old ones cut there, is still found out by asking. Every way in the woods takes time,
 // and the woods are dark at night; there is a beast in them that will fight for its ground. Nothing here is an errand.
+:: second "There is a second way into {site}, by {top}."
+:: friend "Ask {{t}_traveller} where the friend lies"
+:: seenit "{{t}_priest} lets out a breath. 'Then you've seen it: a stair goes down between the stones, into {site}. Take plenty of light.'"
+:: soitis "'So it is,' says {{t}_priest}. 'A stair goes down between the stones, into {site}. Take plenty of light.'"
 --- base
   Place {t}_wood "the old woods above {town}" is site within {t}.
   Place {t}_wood_edge "the edge of the old woods" is room within {t}_wood outdoors.
@@ -77,10 +81,10 @@
   Riddle {t}_rite with {t}_priest "Ask {{t}_priest} what lies under the fallen stones" when knows(actor, {t}_wood_stones_known) until knows(actor, {w}_named) {
     Asks "'So you know where the stones are,' says {{t}_priest}. 'Plenty say so. Tell me what the old ones cut on them, and I'll tell you what is under them.'" teaches {t}_rite_asks.
     Answer {t}_rite_sun "Say a sun, rising" "'A sun?' says {{t}_priest}. 'Then you haven't been up there. Go up and look, then come back.'".
-    Answer {t}_rite_door "Say a door, drawn shut" rightly "{{t}_priest} lets out a breath. 'Then you've seen it: a stair goes down between the stones, into {site}. Take plenty of light.'".
+    Answer {t}_rite_door "Say a door, drawn shut" rightly {!seenit}.
     Answer {t}_rite_hand "Say an open hand" "'Then you haven't looked,' says {{t}_priest}. 'Go up and look. Come back when you have.'".
     Recall {t}_rite_recall "Think what is told of the makers' doors" by check(actor, lore, dc_fair) "The old makers marked a way down with a door drawn shut, to keep the living out. You say so. 'Then you know,' says {{t}_priest}. 'A stair goes down between the stones, into {site}. Take plenty of light.'" otherwise "You try to call it to mind, and it won't come. 'Then go up and look,' says {{t}_priest}. 'Come back when you have.'".
-    Again {t}_rite_again "Tell {{t}_priest} a shut door is cut on the stones" when (wrong(actor) and been(actor, {t}_wood_stones)) or knows(actor, {t}_wood_mark) "'So it is,' says {{t}_priest}. 'A stair goes down between the stones, into {site}. Take plenty of light.'".
+    Again {t}_rite_again "Tell {{t}_priest} a shut door is cut on the stones" when (wrong(actor) and been(actor, {t}_wood_stones)) or knows(actor, {t}_wood_mark) {!soitis}.
     Wrong teaches {t}_rite_look.
     Solved { Assert knows(actor, {t}_wood_door). Assert knows(actor, {w}_named). }
   }
@@ -131,10 +135,10 @@
   Riddle {t}_rite with {t}_priest "Ask {{t}_priest} what is under {stones}" when knows(actor, {t}_wood_stones_known) until knows(actor, {w}_named) {
     Asks "'So you know where the stones are,' says {{t}_priest}. '{child} Tell me the mark cut on them, and I'll tell you what is under them.'" teaches {t}_rite_asks.
     Answer {t}_rite_sun "Say {wrongly}" "'{surely}?' says {{t}_priest}. 'Then you haven't been {up} there. Go {up} there, then come back.'".
-    Answer {t}_rite_door "Say {mark}{how}" rightly "{{t}_priest} lets out a breath. 'Then you've seen it: a stair goes down between the stones, into {site}. Take plenty of light.'".
+    Answer {t}_rite_door "Say {mark}{how}" rightly {!seenit}.
     Answer {t}_rite_hand "Say {misread}" "'Then you haven't looked,' says {{t}_priest}. 'Go {up} to them. Come back when you have.'".
     Recall {t}_rite_recall "Call to mind what the makers cut over their dead" by check(actor, lore, dc_fair) "The makers cut {mark} over a way down. You say so. 'Then you know,' says {{t}_priest}. 'A stair goes down between the stones, into {site}. Take more light.'" otherwise "Nothing comes to you. 'Then go {up} to them,' says {{t}_priest}. 'Come back when you have.'".
-    Again {t}_rite_again "Tell {{t}_priest} {mark} is cut on the stones" when (wrong(actor) and been(actor, {t}_wood_stones)) or knows(actor, {t}_wood_mark) "'So it is,' says {{t}_priest}. 'A stair goes down between the stones, into {site}. Take plenty of light.'".
+    Again {t}_rite_again "Tell {{t}_priest} {mark} is cut on the stones" when (wrong(actor) and been(actor, {t}_wood_stones)) or knows(actor, {t}_wood_mark) {!soitis}.
     Wrong teaches {t}_rite_look.
     Solved { Assert knows(actor, {t}_wood_door). Assert knows(actor, {w}_named). }
   }
@@ -343,7 +347,7 @@
   Discovery {t}_wood_top_known "{topknown}" {
     Found by searching {t}_wood_{from} "{topsign}".
   }
-  Rule {t}_wood_top_inside when knows(party, {t}_wood_top_known) and not knows(party, {vent}_found) says "There is a second way into {site}, by {top}." teaches {vent}_found { }
+  Rule {t}_wood_top_inside when knows(party, {t}_wood_top_known) and not knows(party, {vent}_found) says {!second} teaches {vent}_found { }
   Initially Assert leadsTo({t}_wood_top_known, {t}_wood_top).
   Initially Assert leadsVia({t}_wood_top_known, {t}_wood_path). Initially Assert leadsVia({t}_wood_top_known, {t}_wood_into).
   Initially Assert leadsVia({t}_wood_top_known, {t}_wood_topway).
@@ -376,7 +380,7 @@
     Says "'The old boar broke a tusk on my friend's spear,' says {{t}_traveller}. 'Two winters ago. He walked home holding his side and was dead by the morning.'".
     On discuss { Assert knows(actor, {t}_tr_story1). }
   }
-  Topic {t}_tr_tell2 with {t}_traveller "Ask {{t}_traveller} where the friend lies" when knows(actor, {t}_tr_story1) and travelsWith({t}_traveller, actor) once {
+  Topic {t}_tr_tell2 with {t}_traveller {!friend} when knows(actor, {t}_tr_story1) and travelsWith({t}_traveller, actor) once {
     Says "'The burners put him under a cold hearth in their clearing,' says {{t}_traveller}. 'Nobody has burned there since.'".
     On discuss { Assert knows(actor, {t}_tr_story2). }
   }
@@ -619,7 +623,7 @@
   Discovery {t}_wood_top_known "{topknown}" {
     Found by searching {t}_wood_{from} "{topsign}".
   }
-  Rule {t}_wood_top_inside when knows(party, {t}_wood_top_known) and not knows(party, {vent}_found) says "There is a second way into {site}, by {top}." teaches {vent}_found { }
+  Rule {t}_wood_top_inside when knows(party, {t}_wood_top_known) and not knows(party, {vent}_found) says {!second} teaches {vent}_found { }
   Initially Assert leadsTo({t}_wood_top_known, {t}_wood_top).
   Initially Assert leadsVia({t}_wood_top_known, {t}_wood_path). Initially Assert leadsVia({t}_wood_top_known, {t}_wood_into).
   Initially Assert leadsVia({t}_wood_top_known, {t}_wood_topway).
@@ -644,7 +648,7 @@
     Says "'The conger took my friend by the arm at the pool,' says {{t}_traveller}. 'Two springs ago. He went under and did not come up.'".
     On discuss { Assert knows(actor, {t}_tr_story1). }
   }
-  Topic {t}_tr_tell2 with {t}_traveller "Ask {{t}_traveller} where the friend lies" when knows(actor, {t}_tr_story1) and travelsWith({t}_traveller, actor) once {
+  Topic {t}_tr_tell2 with {t}_traveller {!friend} when knows(actor, {t}_tr_story1) and travelsWith({t}_traveller, actor) once {
     Says "'The salt-boilers raised a cairn for him in their cove,' says {{t}_traveller}. 'The sea gave him back a week later.'".
     On discuss { Assert knows(actor, {t}_tr_story2). }
   }
@@ -844,7 +848,7 @@
   Discovery {t}_wood_top_known "{topknown}" {
     Found by searching {t}_wood_{from} "{topsign}".
   }
-  Rule {t}_wood_top_inside when knows(party, {t}_wood_top_known) and not knows(party, {vent}_found) says "There is a second way into {site}, by {top}." teaches {vent}_found { }
+  Rule {t}_wood_top_inside when knows(party, {t}_wood_top_known) and not knows(party, {vent}_found) says {!second} teaches {vent}_found { }
   Initially Assert leadsTo({t}_wood_top_known, {t}_wood_top).
   Initially Assert leadsVia({t}_wood_top_known, {t}_wood_path). Initially Assert leadsVia({t}_wood_top_known, {t}_wood_into).
   Initially Assert leadsVia({t}_wood_top_known, {t}_wood_topway).
@@ -869,7 +873,7 @@
     Says "'The old pike took my friend by the leg in the black mere,' says {{t}_traveller}. 'Two summers ago. He went in after a duck and did not come up.'".
     On discuss { Assert knows(actor, {t}_tr_story1). }
   }
-  Topic {t}_tr_tell2 with {t}_traveller "Ask {{t}_traveller} where the friend lies" when knows(actor, {t}_tr_story1) and travelsWith({t}_traveller, actor) once {
+  Topic {t}_tr_tell2 with {t}_traveller {!friend} when knows(actor, {t}_tr_story1) and travelsWith({t}_traveller, actor) once {
     Says "'The reed-cutters set a post for him at their staithe,' says {{t}_traveller}. 'The fen never gave him back.'".
     On discuss { Assert knows(actor, {t}_tr_story2). }
   }
@@ -1070,7 +1074,7 @@
   Discovery {t}_wood_top_known "{topknown}" {
     Found by searching {t}_wood_{from} "{topsign}".
   }
-  Rule {t}_wood_top_inside when knows(party, {t}_wood_top_known) and not knows(party, {vent}_found) says "There is a second way into {site}, by {top}." teaches {vent}_found { }
+  Rule {t}_wood_top_inside when knows(party, {t}_wood_top_known) and not knows(party, {vent}_found) says {!second} teaches {vent}_found { }
   Initially Assert leadsTo({t}_wood_top_known, {t}_wood_top).
   Initially Assert leadsVia({t}_wood_top_known, {t}_wood_path). Initially Assert leadsVia({t}_wood_top_known, {t}_wood_into).
   Initially Assert leadsVia({t}_wood_top_known, {t}_wood_topway).
@@ -1095,7 +1099,7 @@
     Says "'The old bear broke my friend under the crag,' says {{t}_traveller}. 'Two summers ago. He went up after a ewe and did not come down.'".
     On discuss { Assert knows(actor, {t}_tr_story1). }
   }
-  Topic {t}_tr_tell2 with {t}_traveller "Ask {{t}_traveller} where the friend lies" when knows(actor, {t}_tr_story1) and travelsWith({t}_traveller, actor) once {
+  Topic {t}_tr_tell2 with {t}_traveller {!friend} when knows(actor, {t}_tr_story1) and travelsWith({t}_traveller, actor) once {
     Says "'The quarrymen raised a cairn for him at the quarry,' says {{t}_traveller}. 'They carried him down that far.'".
     On discuss { Assert knows(actor, {t}_tr_story2). }
   }

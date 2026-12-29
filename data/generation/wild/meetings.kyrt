@@ -12,6 +12,7 @@
 // gives its name and the way to it. One with ">> danger" is written only away from the roads and the towns: a danger
 // gives warning first. Add an option to add a meeting; nothing in the engine needs to change. One with a ">> place" line
 // is come on too by exploring the wild beside a first town, at the place it names there (`beside`, at the end).
+:: gathered "What grows here is gathered, not found."
 --- country
   // What has been done at a meeting, once (the pack gone through, the thanks given).
   Relation wildSpent(entity).
@@ -64,7 +65,7 @@
     State growing "Woundwort grows thick in a wet hollow under the trees, purple-flowered and rank-smelling: the herb the hedge-doctors bind on cuts.".
   }
   Initially Assert grows({m}_stand).
-  Discovery {m}_stand_hid "What grows here is gathered, not found.".
+  Discovery {m}_stand_hid {!gathered}.
   Item {m}_stand_1 "a bunch of woundwort" is herbs in {m}_stand hidden until {m}_stand_hid.
   Item {m}_stand_2 "a bunch of woundwort" is herbs in {m}_stand hidden until {m}_stand_hid.
   Initially Assert crop({m}_stand_1, {m}_stand). Initially Assert crop({m}_stand_2, {m}_stand).
@@ -86,7 +87,7 @@
     State growing "Betony grows thick at the foot of the bees' oak, purple-spiked: the honey-hunter's cure for stings.".
   }
   Initially Assert grows({m}_stand).
-  Discovery {m}_stand_hid "What grows here is gathered, not found.".
+  Discovery {m}_stand_hid {!gathered}.
   Item {m}_stand_1 "a twist of betony" is betony in {m}_stand hidden until {m}_stand_hid.
   Item {m}_stand_2 "a twist of betony" is betony in {m}_stand hidden until {m}_stand_hid.
   Initially Assert crop({m}_stand_1, {m}_stand). Initially Assert crop({m}_stand_2, {m}_stand).
@@ -145,7 +146,7 @@
     State growing "Among the ling a patch of yarrow grows, white flat heads and feathery leaves: the soldier's herb, for a wound.".
   }
   Initially Assert grows({m}_stand).
-  Discovery {m}_stand_hid "What grows here is gathered, not found.".
+  Discovery {m}_stand_hid {!gathered}.
   Item {m}_stand_1 "a handful of yarrow" is herbs in {m}_stand hidden until {m}_stand_hid.
   Item {m}_stand_2 "a handful of yarrow" is herbs in {m}_stand hidden until {m}_stand_hid.
   Initially Assert crop({m}_stand_1, {m}_stand). Initially Assert crop({m}_stand_2, {m}_stand).
@@ -238,7 +239,7 @@
     State growing "Along a wet ditch meadowsweet stands in a creamy froth, and the smell of it is like honey and almonds.".
   }
   Initially Assert grows({m}_stand).
-  Discovery {m}_stand_hid "What grows here is gathered, not found.".
+  Discovery {m}_stand_hid {!gathered}.
   Item {m}_stand_1 "a sheaf of meadowsweet" is herbs in {m}_stand hidden until {m}_stand_hid.
   Item {m}_stand_2 "a sheaf of meadowsweet" is herbs in {m}_stand hidden until {m}_stand_hid.
   Initially Assert crop({m}_stand_1, {m}_stand). Initially Assert crop({m}_stand_2, {m}_stand).

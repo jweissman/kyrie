@@ -3,6 +3,8 @@
 // chooses which works, and draws the riddle, its answer and three wrong words of the same kind). {id} is the door's
 // id, {way} the way it stands on, {room} the room before it, {question} the riddle. Change the words, the cold's dice
 // or the save here; nothing in the engine needs to change.
+:: presses "Pressing a word answers the riddle; a wrong word, and the stone breathes out cold."
+:: finger "Put a finger in the hollow beside the word, and press."
 --- door
   Hazard {id}_cold "the breath of the stone" means "Deal (1d6) cold damage to ally unless constitution save against (11).".
   Relation {id}_door(thing).
@@ -17,8 +19,8 @@
   // 31 October: a player pressed one thinking it the way in, and the cold killed the company). Whoever presses the
   // right word has opened it, as whoever works any change on a thing has changed it (PT-33).
   Action {id}_word{n}(actor: group, door: thing) "Press the word “{word}”" {
-    Description "Put a finger in the hollow beside the word, and press.".
-    Grave "Pressing a word answers the riddle; a wrong word, and the stone breathes out cold.".
+    Description {!finger}.
+    Grave {!presses}.
     Requires able(actor) and at(actor, {room}) and {id}_door(door) and state(door, sealed).
     Time 1.
     On success { Retract state(door, sealed). Assert state(door, open). Assert changedBy(door, actor). }
@@ -30,8 +32,8 @@
   // told the same breath each time). What it marks was learned by pressing it; the rest still ask alike.
   Relation {id}_sunk{n}().
   Action {id}_word{n}(actor: group, door: thing) "Press the word “{word}”" {
-    Description "Put a finger in the hollow beside the word, and press.".
-    Grave "Pressing a word answers the riddle; a wrong word, and the stone breathes out cold.".
+    Description {!finger}.
+    Grave {!presses}.
     Requires able(actor) and at(actor, {room}) and {id}_door(door) and state(door, sealed) and not {id}_sunk{n}().
     Time 1.
     On success { Assert strikes({id}_cold, actor). Assert {id}_sunk{n}(). }

@@ -3,6 +3,7 @@
 // {t}_hesper, {t}_anselm, {t}_boy ...). {station} where the country has the Empire's posting-house. The culprit of the theft
 // and the cause of the animals' trouble are drawn per country (groups "thief" and "animals"), each writing its own clues, so
 // the same situation has a different answer in a different seed; a wrong answer has a cost.
+:: box "The offering-box by the lamp is shut, its lock whole, and light in the hand: the little bronze things that were left in it have gone, and the coppers have not."
 --- base
   Relation {t}_hesper_gone(group). Relation {t}_hesper_found(group). Relation {t}_theft_solved(group). Relation {t}_theft_wrong(group).
   Relation {t}_animals_known(group). Relation {t}_pilgrim_asked(group).
@@ -56,7 +57,7 @@
 --- thief hesper 1
   // The offering-box at the shrine was emptied: the culprit is the apprentice, who needed the bronze.
   Thing {t}_box "the shrine's offering-box" at {t}_shrine {
-    State shut "The offering-box by the lamp is shut, its lock whole, and light in the hand: the little bronze things that were left in it have gone, and the coppers have not.".
+    State shut {!box}.
     State seen "Inside: a green-black smear on the lid's edge, as of oily bronze handled by someone with soot in their palms, and two coppers left.".
     Change look "Look closely at the offering-box" from shut to seen.
   }
@@ -76,7 +77,7 @@
   Observe {t}_theft_wrong_after at {t}_taproom when {t}_theft_wrong(party) "The traveller's pack stands by the door, packed, and the traveller is not in the room: the priest has had a word with the castellan, and nobody at the inn will look at the stairs.".
 --- thief traveller 1
   Thing {t}_box "the shrine's offering-box" at {t}_shrine {
-    State shut "The offering-box by the lamp is shut, its lock whole, and light in the hand: the little bronze things that were left in it have gone, and the coppers have not.".
+    State shut {!box}.
     State seen "Inside: a thread of travelling-cloth caught on the lid's hinge, the grey of a road-cloak, and a smear where a hand slid in sideways.".
     Change look "Look closely at the offering-box" from shut to seen.
   }

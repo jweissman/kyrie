@@ -3,6 +3,10 @@
 // and src/world/village-folk.ts). {t} is the settlement's id, {town} its name, {w} the deep place's under its woods, {site}
 // that one's name, {old} whoever made it. What the village holds is counted (test/small/village): a place, a person or a
 // topic more fails there.
+:: along "Ask {{id}} whether she would come along"
+:: beans "'You came up again,' she says. 'Then the beans can manage until harvest. Eight coin.'"
+:: dust "'You have the dust of a grave on you,' she says. 'Is it dangerous? Then I'll walk there with you, for nothing.'"
+:: underneath "'You have been underneath,' she says. 'Were the names the right way round? I'll come for nothing, to see them.'"
 --- smithy
   Place {t}_smithy "the smithy" is room within {t} outdoors.
   Passage {t}_smithy_door "the path to the smithy" is path between {t}_smithy and {t}_green.
@@ -236,8 +240,8 @@
 --- warrior beans 1 if edge
 >> called an old soldier
   Person {id} "{she}" at {from} { Role "a soldier come home, mending a fence with a shield propped against it". Ancestry human. Calling warrior. Level 1. Peaceable. Manner stoic. Pronouns she.
-    Greets "'You came up again,' she says. 'Then the beans can manage until harvest. Eight coin.'" when willing({id}, party). Greets again "'You came up again,' she says. 'Then the beans can manage until harvest. Eight coin.'" when willing({id}, party). }
-  Topic {id}_ask with {id} "Ask {{id}} whether she would come along" when mightCome({id}, actor) once {
+    Greets {!beans} when willing({id}, party). Greets again {!beans} when willing({id}, party). }
+  Topic {id}_ask with {id} {!along} when mightCome({id}, actor) once {
     Says "'I am home from the wars to grow beans,' she says. 'Go down under the church and come up again. Then ask me.'".
   }
   Rule {id}_minded when been(party, {t}_crypt) and together({id}, party) once { Assert willing({id}, party). }
@@ -267,8 +271,8 @@
 --- cleric feet 1 if shop
 >> called a pilgrim
   Person {id} "{she}" at {from} { Role "a pilgrim resting her feet on the tail of {merchant}'s cart". Ancestry human. Calling cleric. Level 1. Peaceable. Manner stoic. Pronouns she.
-    Greets "'You have the dust of a grave on you,' she says. 'Is it dangerous? Then I'll walk there with you, for nothing.'" when willing({id}, party). Greets again "'You have the dust of a grave on you,' she says. 'Is it dangerous? Then I'll walk there with you, for nothing.'" when willing({id}, party). }
-  Topic {id}_ask with {id} "Ask {{id}} whether she would come along" when mightCome({id}, actor) once {
+    Greets {!dust} when willing({id}, party). Greets again {!dust} when willing({id}, party). }
+  Topic {id}_ask with {id} {!along} when mightCome({id}, actor) once {
     Says "'I have walked to nine shrines, and not one was dangerous,' she says. 'Find me one that is, and I'll ask nothing for walking there.'".
   }
   Rule {id}_minded when been(party, {t}_crypt) and together({id}, party) once { Assert willing({id}, party). }
@@ -314,8 +318,8 @@
 --- mage names 1 if shrine
 >> called a scholar
   Person {id} "{she}" at {from} { Role "a scholar on her knees, copying the names off the church floor". Ancestry human. Calling mage. Level 1. Peaceable. Manner stoic. Pronouns she.
-    Greets "'You have been underneath,' she says. 'Were the names the right way round? I'll come for nothing, to see them.'" when willing({id}, party). Greets again "'You have been underneath,' she says. 'Were the names the right way round? I'll come for nothing, to see them.'" when willing({id}, party). }
-  Topic {id}_ask with {id} "Ask {{id}} whether she would come along" when mightCome({id}, actor) once {
+    Greets {!underneath} when willing({id}, party). Greets again {!underneath} when willing({id}, party). }
+  Topic {id}_ask with {id} {!along} when mightCome({id}, actor) once {
     Says "'The oldest of these are cut backwards, to be read from underneath,' she says. 'I won't be the first down there. I would be the second.'".
   }
   Rule {id}_minded when been(party, {t}_crypt) and together({id}, party) once { Assert willing({id}, party). }

@@ -5,6 +5,8 @@
 // clock, told on the town's heart (the first two days, the next two, after the fourth), and one point where the company
 // may step in, which the last stage remembers. {s} is the settlement's id, {town} its name. Each stage is one sentence:
 // it stands in the town's glance beside everything else there.
+:: eye "He meets your eye and does not blink. He might be telling the truth."
+:: face "Watch the watchman's face while he tells it again"
 --- afoot barn
   // A barn going up: a frame, then the rafters (and a pair of hands short), then thatched, with a bough on the ridge.
   Relation {s}_af_helped(group).
@@ -120,13 +122,13 @@
   Observe {s}_enc_gone at {s}_green as sign when {s}_enc_turned({s}_enc_guard) "The watchman's pike leans against the well where he left it. Nobody has taken his post.".
 --- guard bitten if bitten
   Initially Assert {s}_enc_bitten({s}_enc_guard).
-  Action {s}_enc_read(actor: group, site: place) "Watch the watchman's face while he tells it again" {
+  Action {s}_enc_read(actor: group, site: place) {!face} {
     Requires able(actor) and at(actor, site) and at({s}_enc_guard, site) and knows(actor, {s}_enc_claim) and not knows(actor, {s}_enc_true) and not dark().
     Time 10 minutes.
     Resolve check(actor, insight, dc_fair).
     On success { Assert knows(actor, {s}_enc_true). }
     Result "His hands shake, and the smell from under the bandage is sweet and wrong. He is telling the truth.".
-    Otherwise "He meets your eye and does not blink. He might be telling the truth.".
+    Otherwise {!eye}.
   }
   Action {s}_enc_cure(actor: group, site: place) "Bind wolfsbane into the watchman's wound before the moon" {
     Requires able(actor) and at(actor, site) and at({s}_enc_guard, site) and knows(actor, {s}_enc_claim) and {s}_enc_bitten({s}_enc_guard) and watch(clock) < {moon}.
@@ -140,13 +142,13 @@
   Rule {s}_enc_hunts when {s}_enc_turned({s}_enc_guard) and dark() and able({s}_enc_wolf) and not at({s}_enc_wolf, {s}_green) { Assert at({s}_enc_wolf, {s}_green). }
   Rule {s}_enc_slinks when {s}_enc_turned({s}_enc_guard) and not dark() and at({s}_enc_wolf, {s}_green) { Retract at({s}_enc_wolf, {s}_green). }
 --- guard lying unless bitten
-  Action {s}_enc_read(actor: group, site: place) "Watch the watchman's face while he tells it again" {
+  Action {s}_enc_read(actor: group, site: place) {!face} {
     Requires able(actor) and at(actor, site) and at({s}_enc_guard, site) and knows(actor, {s}_enc_claim) and not knows(actor, {s}_enc_lie) and not dark().
     Time 10 minutes.
     Resolve check(actor, insight, dc_fair).
     On success { Assert knows(actor, {s}_enc_lie). }
     Result "This time the moor road is the mill lane. The bite is a dog's.".
-    Otherwise "He meets your eye and does not blink. He might be telling the truth.".
+    Otherwise {!eye}.
   }
   Observe {s}_enc_after at {s}_green as sign when watch(clock) >= {moon} and at({s}_enc_guard, {s}_green) and not {s}_enc_exposed(party) "The watchman is at the well, with no bandage on, telling a girl how he once wrestled a bear.".
 //

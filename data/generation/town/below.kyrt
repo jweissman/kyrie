@@ -13,6 +13,8 @@
 // level ({first}) that only what they told finds, and that gives them a perk; a turn once it is done, read from
 // whether the company has been down to the last level ({last}); and an exit the world keeps: gone on into the dark
 // below, or, talked out of it, a quiet life at the Company's house in {town} ({house}). {t} is the town's id.
+:: now "Ask {name} what {he} means to do now"
+:: along "Ask {name} whether {he} would come down with you"
 --- left
   // Whoever stands on the stair has somewhere to go, by whatever road they came to it (OR-11099: the aim to go to the
   // stones ended here, and a life went down with none): the far side of the first level, then the bottom.
@@ -31,7 +33,7 @@
   // One who came down by the stair for what is below, and lost their nerve on the ledge alone.
   Person {w}_waiting "{name}" at {w} { Role "a digger's child of {town}, come down for the old ore". Ancestry {folk}. Calling {calling}. Peaceable. Pronouns {he}. }
   Initially Set hire({w}_waiting) to {fee}.
-  Topic {w}_waiting_ask with {w}_waiting "Ask {name} whether {he} would come down with you" when true once {
+  Topic {w}_waiting_ask with {w}_waiting {!along} when true once {
     Says "'I got this far alone,' says {name}. 'Not further. Take me down with you: {fee} coin.'".
     On discuss { Assert willing({w}_waiting, actor). }
   }
@@ -64,11 +66,11 @@
     Result "Under the soot is a hammer and a star. {name} puts a hand flat on it, then reads every seam around it.".
   }
   // The turn: what {he} means to do, once the face is found, by whether the company has seen the bottom of it all.
-  Topic {w}_wt_turn_deep with {w}_waiting "Ask {name} what {he} means to do now" when travelsWith({w}_waiting, actor) and {w}_wt_found(actor) and been(actor, {last}) and not {w}_wt_bound(actor) once {
+  Topic {w}_wt_turn_deep with {w}_waiting {!now} when travelsWith({w}_waiting, actor) and {w}_wt_found(actor) and been(actor, {last}) and not {w}_wt_bound(actor) once {
     Says "'You have been to the bottom,' says {name}. 'The vein goes on under it. Next time we are down there, I go on.'".
     On discuss { Assert {w}_wt_bound(actor). Assert {w}_wt_bound_deep(actor). }
   }
-  Topic {w}_wt_turn_home with {w}_waiting "Ask {name} what {he} means to do now" when travelsWith({w}_waiting, actor) and {w}_wt_found(actor) and not been(actor, {last}) and not {w}_wt_bound(actor) once {
+  Topic {w}_wt_turn_home with {w}_waiting {!now} when travelsWith({w}_waiting, actor) and {w}_wt_found(actor) and not been(actor, {last}) and not {w}_wt_bound(actor) once {
     Says "'I found her,' says {name}. 'When we are next up at the Company's fire, I stop there. {town} should know where the vein is.'".
     On discuss { Assert {w}_wt_bound(actor). Assert {w}_wt_bound_home(actor). }
   }
@@ -76,7 +78,7 @@
   // One who came down after someone who went below and did not come up.
   Person {w}_waiting "{name}" at {w} { Role "come down after a brother who went below". Ancestry {folk}. Calling {calling}. Peaceable. Pronouns {he}. }
   Initially Set hire({w}_waiting) to {fee}.
-  Topic {w}_waiting_ask with {w}_waiting "Ask {name} whether {he} would come down with you" when true once {
+  Topic {w}_waiting_ask with {w}_waiting {!along} when true once {
     Says "'My brother went down at the turn of the year,' says {name}. 'For {fee} coin I will come, and bring him up if we find him.'".
     On discuss { Assert willing({w}_waiting, actor). }
   }
@@ -109,15 +111,15 @@
     Result "The lamp stands cold in a niche, its blue glass whole. {name} sits beside it a long while, listening to the dark.".
   }
   // The turn: what {he} means to do, once the lamp is found, by whether the company has seen the bottom of it all.
-  Topic {w}_wt_turn_deep with {w}_waiting "Ask {name} what {he} means to do now" when travelsWith({w}_waiting, actor) and {w}_wt_found(actor) and been(actor, {last}) and not {w}_wt_bound(actor) and not {w}_wt_saved(actor) once {
+  Topic {w}_wt_turn_deep with {w}_waiting {!now} when travelsWith({w}_waiting, actor) and {w}_wt_found(actor) and been(actor, {last}) and not {w}_wt_bound(actor) and not {w}_wt_saved(actor) once {
     Says "'He is not at the bottom you reached,' says {name}. 'So there is more of it. Next time we are down there, I go on.'".
     On discuss { Assert {w}_wt_bound(actor). Assert {w}_wt_bound_deep(actor). }
   }
-  Topic {w}_wt_turn_home with {w}_waiting "Ask {name} what {he} means to do now" when travelsWith({w}_waiting, actor) and {w}_wt_found(actor) and not been(actor, {last}) and not {w}_wt_bound(actor) and not {w}_wt_saved(actor) once {
+  Topic {w}_wt_turn_home with {w}_waiting {!now} when travelsWith({w}_waiting, actor) and {w}_wt_found(actor) and not been(actor, {last}) and not {w}_wt_bound(actor) and not {w}_wt_saved(actor) once {
     Says "'The lamp is enough,' says {name}. 'When we are next up at the Company's fire, I stop there.'".
     On discuss { Assert {w}_wt_bound(actor). Assert {w}_wt_bound_home(actor). }
   }
-  Topic {w}_wt_turn_saved with {w}_waiting "Ask {name} what {he} means to do now" when travelsWith({w}_waiting, actor) and {w}_wt_saved(actor) and not {w}_wt_bound(actor) once {
+  Topic {w}_wt_turn_saved with {w}_waiting {!now} when travelsWith({w}_waiting, actor) and {w}_wt_saved(actor) and not {w}_wt_bound(actor) once {
     Says "'He is up, and that is all I came down for,' says {name}. 'When we are next at the Company's fire, I stop there with him.'".
     On discuss { Assert {w}_wt_bound(actor). Assert {w}_wt_bound_home(actor). }
   }

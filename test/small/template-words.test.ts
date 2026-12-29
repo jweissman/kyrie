@@ -36,4 +36,10 @@ describe('a piece of a template that is one whole string', () => {
     const v = { id: 'w1', name: q('The Ember Stone'), effect: q('Deal 1d6 fire damage to party.') };
     expect(fields(hazard, v)).toEqual(parsed(hazard, v));
   });
+  // What two of a template's declarations say is written once above its sections; any other piece is left to be filled.
+  it('is written once above the sections, wherever it is said', () => {
+    const { sections } = KyrTemplates.parse(['# x: words', ':: come "Ask {{id}} to come"', '--- a', 'Topic {id}_a {!come}.',
+      '--- b', 'Topic {id}_b {!come} {!name}.'].join('\n'));
+    expect(sections.map(s => s.lines)).toEqual([['Topic {id}_a "Ask {{id}} to come".'], ['Topic {id}_b "Ask {{id}} to come" {!name}.']]);
+  });
 });
