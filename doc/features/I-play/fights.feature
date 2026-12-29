@@ -1672,3 +1672,16 @@ Feature: Fights that cost
     Status: closed (29 Dec, fight-hand-1229): every row of the hand is drawn and taken one way (FightMoves.Row), whichever
       page of it the row is on
     When: M22-beta, Game
+
+  @OR-12465 @P2 @defect
+  Scenario: What a fight came to is read on a phone from the blow that ended it
+    Wanted: A rehearsal's report at 390 opened at its last line, how the bout ended scrolled away over it | the cold plays of 28
+      and 29 December, looked at again on 29 December
+    Spec: test/small/fight-fresh-scrolls.test.ts
+    In: the newest lines in the turn's own room, never under the telling's heading
+    Test: is read, once the fight is over, from the blow that ended it, however much came of it (OR-12465)
+    Status: closed (29 Dec, beside-fight-1229): a column kept at its end is never scrolled past the head of what it is to be read
+      from, where a part of it is marked so (Scrolled.foot), which is the rule the log beside the field has had since
+      OR-12537; and with three ways on under it or more, the fallen and the line of whose turn is next give it their room on
+      a phone: six lines of it are in view under four rows, where there had been two and a half
+    When: M22-beta, Game

@@ -316,6 +316,12 @@
   .fight.layout-field:not(.threshold) .side.foes:has(> .fighter:nth-child(4)) { --of: .085; }
   /* Three ranks of them leave the newest blow its two lines. */
   .fight.layout-field:not(.threshold) .side.foes:has(> .fighter:nth-child(5)) { --of: .07; }
+  /* A fight that is over with three ways on from it or more (a rehearsal's, a trial's): the fallen give their room, and
+     whose turn is next its line, to what came of it, which had two lines of its six under four rows (OR-12465). */
+  .fight.layout-field.ended:has(.hand-menu > :nth-child(3)) .side.foes { --of: .12; grid-auto-rows: minmax(var(--row), 1fr);
+    align-content: stretch; }
+  .fight.layout-field.ended:has(.hand-menu > :nth-child(3)) .side.foes:has(> .fighter:nth-child(3)) { --of: .05; }
+  .fight.ended:has(.hand-menu > :nth-child(3)) .order-line { display: none; }
   .fight .together { --stand: clamp(68px, 10.2vh, 112px); }
   .fight .together:has(> .fighter:nth-child(5)) .n { font-size: 13px; }
   .fight.threshold .together { --stand: 120px; }
@@ -342,6 +348,12 @@
      among six) would run under the window's foot. */
   :root .fight.layout-field > .slot > .sides {
     min-height: max(calc(var(--frame-h) * .2), min(var(--held, 0px), calc(var(--frame-h) * .33))); }
+  /* What came of a rehearsal under them (above, OR-12465): no more than the fallen stand; one or two of them take what it
+     leaves, up to their height in the fight. */
+  :root .fight.layout-field.ended:has(.hand-menu > :nth-child(3)) > .slot > .sides {
+    min-height: min(var(--held, 0px), calc(var(--frame-h) * .33)); }
+  :root .fight.layout-field.ended:has(.hand-menu > :nth-child(3)):not(:has(.foes > .fighter:nth-child(3))) > .slot > .sides {
+    align-content: stretch; min-height: calc(var(--frame-h) * .12 + 26px); max-height: calc(var(--frame-h) * .215 + 26px); }
   /* (The hand gives way and scrolls, upright as on a phone: below, at max-width 899px.) */
   .fight .telling-head { padding: 2px 0; }
   :root .fight.layout-field > .slot > .sides { grid-template-columns: minmax(0, 1fr); }

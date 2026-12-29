@@ -172,6 +172,16 @@ export class Scrolled {
   }
   // What came of the last press, in each dress: the painted page's part, and the Spectrum's lines (ZxTold).
   static readonly answer = '.happened, .zx-now';
+  // Where a column kept at its end stands: at its foot, never past the head of what it is to be read from, where any
+  // of it is marked so, however much follows it (a fight that is over, on a phone: the blow that ended it, then all it
+  // came to, OR-12465, as the log beside the field has it, OR-12537).
+  static readonly from = '[data-read-from]';
+  static foot(el: HTMLElement): number {
+    const foot = el.scrollHeight - el.clientHeight, from = el.querySelector<HTMLElement>(Scrolled.from);
+    if (!from) { return foot; }
+    const at = (from.getBoundingClientRect().top - el.getBoundingClientRect().top) / (el.currentCSSZoom || 1);
+    return Math.max(0, Math.min(foot, el.scrollTop + at - Scrolled.signed(el) - 2));
+  }
   // What the reader does to a column that says they are reading it where they please.
   private static readonly reads = ['wheel', 'touchstart', 'keydown', 'pointerdown'] as const;
   private static reading(state: { read: boolean }) { state.read = true; }
@@ -190,7 +200,8 @@ export class Scrolled {
       const asked = !!el.querySelector('[data-id="asked"]');
       const answer = asked ? null : el.querySelector<HTMLElement>(Scrolled.answer);
       if (state.head && !asked) { el.scrollTop = 0; }
-      else if (!answer) { el.scrollTop = el.scrollHeight; } else { Scrolled.reveal(answer); }
+      else if (answer) { Scrolled.reveal(answer); }
+      else { el.scrollTop = Scrolled.foot(el); }
     }
     Scrolled.mark(el);
   }
