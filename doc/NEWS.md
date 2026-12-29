@@ -502,8 +502,9 @@ unchanged: would a player willingly make a fifth expedition?
   OR-13288, OR-13291, OR-13292, OR-13294).
 - **The way down is under the church** (OR-13290). Every reason for coming leads there first: a foe one can beat, a prize,
   and more silver than can be carried. For somebody who turns every page and speaks to everybody, the middle life now
-  hires by the 13th press, is under ground by the 14th, fights by the 19th, has the prize by the 33rd and a full pack by
-  the 37th. The night fails if any of them comes later (DR-529).
+  hires by the 10th press, is under ground by the 11th, fights by the 16th, has the prize by the 29th and a full pack by
+  the 32nd, and has gone down a second time by the 74th, where it was the 149th. The night fails if any of them comes
+  later (DR-529).
 - **Two walks of the night that proved what others prove are gone,** some fourteen minutes of a runner, and specs can be
   run by name in one job of their own (OR-13306).
 - **The village speaks of itself as it is.** Its healer had promised to tell your tale in a taproom, its trader had a
