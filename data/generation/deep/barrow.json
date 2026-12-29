@@ -421,7 +421,7 @@
       "seen": "A great horn lies where it was dropped, against the seal-stone."
     },
     "warned": "There is charcoal on the seal-stone, in plain letters. 'Ebbe blew the horn here, and was answered. Leave him shut in.'",
-    "told": "'It was we who carried off the old king's horn,' says {lost}. 'Ebbe blew it at his door. He was answered, and his hair went white. There was a jar in the embalmers' room, warm to touch. We ought to have carried that.'",
+    "told": "'It was we who carried off the old king's horn,' says {lost}. 'Ebbe had it in his hand, and his hair went white. He blew it at the king's door. There was a jar in the embalmers' room, warm to touch. We ought to have carried that beside it.'",
     "held": "The jar of noonlight is hot through the pack. Behind the seal-stone, feet go back from the door.",
     "signs": {
       "amiss": "Every headstone by the church at {town} has turned round to face {wild}.",
@@ -430,7 +430,7 @@
       "healed": "The headstones at {town} stand square to the church, and grass has grown in round them."
     },
     "since": "'By yourself?' says {?h}. 'Those headstones turned in a night. We all heard it.'",
-    "asked": "{priest} listens at the trapdoor to the quiet. 'Thank you. A party went through that wall, and that night the headstones turned. {healer} has the sick waking with their faces to {wild}. The old king called his dead to him with a horn. Find it, and carry it back to the stone hand it came out of.'",
+    "asked": "{priest} listens at the trapdoor to the quiet. 'Thank you. It was a party after the old king's horn that went in by that wall. That same night the headstones turned, and {healer}'s sick woke with their faces to {wild}. Carry it back to its stone hand, and they will all lie easy.'",
     "mended": "The headstones at {town} face the church again.",
     "home": {
       "still": "'Still turned,' says {healer} from {their} door. 'I am up at midnight to turn my sick over again.'",
