@@ -344,7 +344,7 @@ Feature: Conversation held to its focus
     Test: is answered with their own town's healer by name and place, which the world keeps, and asked no more
     Status: closed (28 Dec, narratology-1228): services.kyr's ask_after and its five answers; the place told kept as
       toldWhere and read as a telling (Knowing.toldAt); the care step leads to somebody to ask, then toward the
-      healer told of (AimCare, CompanyBed.told, Leaves.asked). A world's own want is asked after the same way
+      healer told of (AimCare, CompanyBed.told, Leaves.asked)
     When: M22-beta, Game
 
   @OR-13307 @P2 @requirement
@@ -355,7 +355,8 @@ Feature: Conversation held to its focus
       question put to a company that is hurt and not yet down | DR-528's trade-offs
     Status: open (28 Dec)
     How: acceptance: a want of each kind asked after in a tiny world on services' horizon, and one answer that is
-      stale told as hearsay and found so
+      stale told as hearsay and found so. A want that no service answers takes two relations more, who answers it and
+      who is in need of it (the pull request had them with nothing in play to use them)
     When: M23, Game
 
   @OR-13308 @P2 @requirement

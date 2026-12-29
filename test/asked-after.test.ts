@@ -187,15 +187,3 @@ describe('an answer kept back', () => {
     expect(Village.won(t)).toEqual([]);
   });
 });
-describe('a want of a world\'s own', () => {
-  it('is asked after as a healer is, and answered by the people set to answer it', async () => {
-    const ferry = `${ruth}
-  Entity want_ferry: want "a way over the river".
-  Person pike "Old Pike" at shrine { Role "the ferryman". Ancestry human. Peaceable. Pronouns he. }
-  Initially Assert answersWant(pike, want_ferry). Initially Assert inNeedOf(party, want_ferry).`;
-    const t = await Village.start(ferry, false);
-    expect(Village.asked(t)).toEqual(['Ask Hob Ware after a way over the river', 'Ask Ansa Pell after a way over the river']);
-    expect(await Village.ask(t, 'Ansa Pell')).toBe('‘Old Pike,’ says Ansa Pell. ‘At the shrine.’');
-    expect(Village.told(t)).toEqual([['t__pike', 't__shrine']]);
-  });
-});
