@@ -17,7 +17,7 @@
   // temper_yields; OR-8103): what they say, putting down their arms, their things and their purse (sheds), which lie in
   // the room, no coin handed over in words (DR-045). Asked to go, they go back beyond the workings.
   Initially Assert bargains({id}).
-  Entity {id}_plea: fact "The biggest of {label} eyes what you carry and lays down a spear. 'No fight. You pass.'".
+  Entity {id}_plea: fact "The biggest of {label} eyes what you carry and lays down {weapon}. 'No fight. You pass.'".
   Initially Assert plea({id}, {id}_plea).
   Topic {id}_tells with {id} "Ask {label} to go" when tolerates({id}, actor) once {
     Says "'We go.'".

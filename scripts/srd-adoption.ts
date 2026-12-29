@@ -1,5 +1,9 @@
 // Run with bun scripts/srd-adoption.ts. Each record counts once per row, even with several listed forms.
 // The intersections are candidates for a shared rule. A mention alone says nothing about fidelity.
+import { DeepBelow } from '../src/world/deep/deep-below';
+import { DeepLayouts } from '../src/world/deep/deep-layout';
+import { DeepPlans } from '../src/world/deep/deep-plan';
+import { DeepPurposes } from '../src/world/deep/deep-purposes';
 import { BookOpposition } from '../src/canon/book-opposition';
 import { Content } from '../src/content';
 import { Effects } from '../src/effects';
@@ -29,6 +33,33 @@ class Adoption {
     console.log('Attack columns count overlapping subsets of the unpaired records.');
     console.table(rows);
   }
+  // Planned rooms only. Reinforcements and the historical opening and den sample have separate denominators.
+  static rooms() {
+    const rows = new Map(CreatureFidelity.rows().map(row => [row.id, row]));
+    const met = new Set<string>(), passing = new Set<string>(), visits = new Map<string, number>();
+    const samples = 24;
+    let total = 0, mapped = 0, faithful = 0;
+    for (const art of DeepPurposes.order) {
+      for (let i = 0; i < samples; i++) {
+        const key = `adoption${i}:s1_ud:deep`, purpose = DeepBelow.extend(DeepPurposes.of(art)!, key);
+        const layout = DeepLayouts.make(purpose, 's1_ud', key);
+        const plan = DeepPlans.of({ purpose, layout, key }, { waves: 1, below: true });
+        for (const band of plan.bands) {
+          if (band.beyond) { continue; }
+          total++;
+          const match = band.species && rows.get(band.species);
+          if (!match) { continue; }
+          mapped++;
+          met.add(match.srd);
+          visits.set(match.id, (visits.get(match.id) ?? 0) + 1);
+          if (CreatureFidelity.faithful(match)) { faithful++; passing.add(match.srd); }
+        }
+      }
+    }
+    console.log(`${samples} plans per purpose, ${total} starting bands, ${mapped} mapped, ${faithful} passing both grades`);
+    console.log(`${met.size} distinct source monsters in those bands, ${passing.size} with a passing form`);
+    console.log('Bands by mapped form', Object.fromEntries([...visits].sort()));
+  }
   static check(pattern: RegExp, sense: 'darkvision' | 'blindsight') {
     const content = new Content('srd:night');
     const expected = this.forms.filter(([, entry]) => CreatureFidelity.monsters[entry.srd]!.specialQualities
@@ -45,3 +76,4 @@ class Adoption {
 Adoption.report();
 Adoption.check(Adoption.night, 'darkvision');
 Adoption.check(/^blindsight/i, 'blindsight');
+Adoption.rooms();

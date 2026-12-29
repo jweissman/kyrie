@@ -23,6 +23,10 @@ const provedEnhancementsAndRestoration = [
   'cure_moderate_mass', 'cure_serious_mass', 'cure_critical_mass', 'dispel_magic',
   'divine_power', 'resurrect', 'restoration', 'major_restoration', 'minor_restoration', 'stoneskin_arcane', 'true_sight',
 ];
+const armedAndRisen = [
+  'gnoll_guard', 'wolf/wolf_skeleton', 'owlbear/owlbear_skeleton', 'chimera/chimera_skeleton',
+  'kobold_zombie', 'ogre_zombie', 'wyvern/wyvern_zombie', 'grey_render/gray_render_zombie',
+];
 const venomousBreeds = [
   'centipede/tiny_centipede', 'centipede/small_centipede', 'centipede/large_centipede',
   'centipede/huge_centipede', 'centipede/gargantuan_centipede', 'centipede/colossal_centipede',
@@ -397,7 +401,7 @@ describe('SRD durations and resolution grades', () => {
     expect(rows.filter(r => r.grades.identity === 'proved').map(r => r.id).sort()).toEqual(['acid_arrow', 'acid_splash', 'armor', 'barkskin', 'bless', 'blur',
       ...['five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'].map(n => 'chimera/' + n + '_headed_hydra'),
       'aid', 'false_life', 'charm', 'charm_monster', 'dominate_person', 'daze_monster', 'fear_cone', 'silence_divine',
-      ...provedEnhancementsAndRestoration, ...venomousBreeds, 'monkey/ape', 'monkey/baboon', 'lizard/monitor',
+      ...provedEnhancementsAndRestoration, ...venomousBreeds, ...armedAndRisen, 'monkey/ape', 'monkey/baboon', 'lizard/monitor',
       'lesser_planar_binding', 'planar_binding', 'greater_planar_binding', 'prying_eyes',
       'greater_prying_eyes', 'arcane_sight', 'greater_arcane_sight', 'astral_projection',
       'soul_bind', 'trap_the_soul', 'statue', 'reverse_gravity',

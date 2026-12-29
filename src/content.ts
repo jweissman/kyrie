@@ -299,7 +299,8 @@ export class Content {
       this.equip(catalog, creature, chassis, { context: { ...context, gear, ...lot.arms ? { weapon: undefined } : {} },
         randomIdentity });
     }
-    Overlays.carry(catalog, creature, [...gear, ...Overlays.classGear(catalog, { ...context, classId })]);
+    Overlays.carry(catalog, creature, [...gear, ...Overlays.speciesGear(catalog, { ...context, raceId }),
+      ...Overlays.classGear(catalog, { ...context, classId })]);
     LoadoutGear.pack(creature, lot.packed);
     CreatureSchema.validate(
       CreatureVariants.vary(catalog, creature, Content.implied(catalog, raceId, context)), catalog,

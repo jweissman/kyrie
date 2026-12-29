@@ -14,6 +14,291 @@
     "celestial": "defensive"
   },
   "species": {
+    "kobold_zombie": {
+      "variantOf": "zombie",
+      "name": "Kobold zombie",
+      "type": "undead",
+      "kind": "monster",
+      "description": "A dead kobold clutches a short spear in both hands.",
+      "looks": "A dead kobold clutches a short spear in both hands.",
+      "portrait": "monsters/zombie",
+      "statistics": {
+        "attributes": {
+          "strength": 8,
+          "dexterity": 11,
+          "constitution": 10,
+          "intelligence": 1,
+          "wisdom": 10,
+          "charisma": 1
+        },
+        "weapon": "fist",
+        "primary": "strength",
+        "hide": 1,
+        "hitDice": "2d12+3",
+        "listedHp": 16,
+        "saves": {
+          "fortitude": 0,
+          "reflex": 0,
+          "will": 3
+        },
+        "actions": 1
+      },
+      "outfit": {
+        "ancestry": "kobold",
+        "weapon": "spear",
+        "attackBonus": 0,
+        "damageBonus": -1,
+        "damage": "1d6"
+      },
+      "traits": [
+        "undead",
+        "bloodless",
+        "darkvision"
+      ],
+      "abilities": [],
+      "defenses": [
+        {
+          "kind": "reduction",
+          "amount": 5,
+          "unless": [
+            "slashing"
+          ]
+        }
+      ],
+      "habitats": [
+        "barrow"
+      ],
+      "temperament": "savage",
+      "source": {
+        "kyr": true,
+        "fidelity": "adapted",
+        "srd35": "monster:kobold-zombie",
+        "conversion": "srd35-westernesse-v1",
+        "notes": "Printed melee routine and defences. Constitution 10 and Intelligence 1 stand in for absent scores."
+      }
+    },
+    "ogre_zombie": {
+      "variantOf": "zombie",
+      "name": "Ogre zombie",
+      "type": "undead",
+      "kind": "monster",
+      "description": "A dead ogre drags a knotted club along the stones.",
+      "looks": "A dead ogre drags a knotted club along the stones.",
+      "portrait": "monsters/zombie",
+      "statistics": {
+        "attributes": {
+          "strength": 23,
+          "dexterity": 6,
+          "constitution": 10,
+          "intelligence": 1,
+          "wisdom": 10,
+          "charisma": 1
+        },
+        "weapon": "fist",
+        "primary": "strength",
+        "hide": 7,
+        "hitDice": "8d12+3",
+        "listedHp": 55,
+        "saves": {
+          "fortitude": 2,
+          "reflex": 0,
+          "will": 6
+        },
+        "actions": 1
+      },
+      "outfit": {
+        "ancestry": "ogre",
+        "weapon": "greatclub",
+        "attackBonus": 9,
+        "damageBonus": 9,
+        "damage": "2d8"
+      },
+      "traits": [
+        "undead",
+        "bloodless",
+        "darkvision"
+      ],
+      "abilities": [],
+      "defenses": [
+        {
+          "kind": "reduction",
+          "amount": 5,
+          "unless": [
+            "slashing"
+          ]
+        }
+      ],
+      "habitats": [
+        "barrow"
+      ],
+      "temperament": "savage",
+      "source": {
+        "kyr": true,
+        "fidelity": "adapted",
+        "srd35": "monster:ogre-zombie",
+        "conversion": "srd35-westernesse-v1",
+        "notes": "Printed melee routine and defences. Constitution 10 and Intelligence 1 stand in for absent scores."
+      }
+    },
+    "gnoll_guard": {
+      "name": "Gnoll guard",
+      "type": "humanoid",
+      "kind": "monster",
+      "tongues": [
+        "common"
+      ],
+      "description": "A gnoll in a shirt of iron rings rests a chipped axe across one shoulder.",
+      "looks": "A gnoll in a shirt of iron rings rests a chipped axe across one shoulder.",
+      "portrait": "pcs/warrior-gnoll-neither-gnoll-i",
+      "statistics": {
+        "attributes": {
+          "strength": 15,
+          "dexterity": 10,
+          "constitution": 13,
+          "intelligence": 8,
+          "wisdom": 11,
+          "charisma": 8
+        },
+        "hitDice": "2d8+2",
+        "listedHp": 11,
+        "primary": "strength",
+        "weapon": "fist",
+        "hide": 1,
+        "saves": {
+          "fortitude": 4,
+          "reflex": 0,
+          "will": 0
+        }
+      },
+      "outfit": {
+        "ancestry": "gnoll",
+        "weapon": "battleaxe",
+        "armor": "ring",
+        "attackBonus": 3,
+        "damageBonus": 2
+      },
+      "abilities": [],
+      "traits": [
+        "darkvision",
+        "humanoid"
+      ],
+      "temperament": "territorial",
+      "habitats": [
+        "cave"
+      ],
+      "source": {
+        "kyr": true,
+        "srd35": "monster:gnoll",
+        "conversion": "srd35-westernesse-v1",
+        "notes": "Fixed melee statistics with local armour and arms. The guard speaks Common."
+      }
+    },
+    "kobold_guard": {
+      "name": "Kobold guard",
+      "type": "humanoid",
+      "kind": "monster",
+      "tongues": [
+        "common"
+      ],
+      "description": "A small red-scaled sentry holds a spear level with your knees.",
+      "looks": "A small red-scaled sentry holds a spear level with your knees.",
+      "portrait": "pcs/warrior-kobold-neither-kobolds-i",
+      "statistics": {
+        "attributes": {
+          "strength": 9,
+          "dexterity": 13,
+          "constitution": 10,
+          "intelligence": 10,
+          "wisdom": 9,
+          "charisma": 8
+        },
+        "hitDice": "1d8",
+        "listedHp": 4,
+        "primary": "strength",
+        "weapon": "fist",
+        "hide": 1,
+        "saves": {
+          "fortitude": 2,
+          "reflex": 1,
+          "will": -1
+        }
+      },
+      "outfit": {
+        "ancestry": "kobold",
+        "weapon": "spear",
+        "armor": "hide_armor",
+        "attackBonus": 1,
+        "damageBonus": -1
+      },
+      "abilities": [],
+      "traits": [
+        "darkvision",
+        "humanoid"
+      ],
+      "temperament": "territorial",
+      "habitats": [
+        "cave"
+      ],
+      "source": {
+        "kyr": true,
+        "srd35": "monster:kobold-1st-level-warrior",
+        "conversion": "srd35-westernesse-v1",
+        "notes": "Fixed melee statistics with local armour and arms. Light sensitivity remains open."
+      }
+    },
+    "ogre_guard": {
+      "name": "Ogre guard",
+      "type": "giant",
+      "kind": "monster",
+      "tongues": [
+        "common"
+      ],
+      "description": "An ogre in a leather coat grips an oak club with both hands.",
+      "looks": "An ogre in a leather coat grips an oak club with both hands.",
+      "portrait": "pcs/warrior-ogre-neither-ogres-i",
+      "statistics": {
+        "attributes": {
+          "strength": 21,
+          "dexterity": 8,
+          "constitution": 15,
+          "intelligence": 6,
+          "wisdom": 10,
+          "charisma": 7
+        },
+        "hitDice": "4d8+11",
+        "listedHp": 29,
+        "primary": "strength",
+        "weapon": "fist",
+        "hide": 5,
+        "saves": {
+          "fortitude": 6,
+          "reflex": 0,
+          "will": 1
+        }
+      },
+      "outfit": {
+        "ancestry": "ogre",
+        "weapon": "greatclub",
+        "armor": "leather",
+        "attackBonus": 8,
+        "damageBonus": 7,
+        "damage": "2d8"
+      },
+      "abilities": [],
+      "traits": [
+        "darkvision"
+      ],
+      "temperament": "territorial",
+      "habitats": [
+        "cave"
+      ],
+      "source": {
+        "kyr": true,
+        "srd35": "monster:ogre",
+        "conversion": "srd35-westernesse-v1",
+        "notes": "Fixed melee statistics with local armour and arms. Low-light vision remains open."
+      }
+    },
     "brass_bailiff": {
       "variantOf": "golem",
       "name": "Brass bailiff",

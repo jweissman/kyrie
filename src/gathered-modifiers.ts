@@ -107,6 +107,11 @@ export class GatheredModifiers {
     }
     const list: Modifiers[] = [...wards, ...CatalogPort.domain.passives(fighter.traits, at).modifiers,
       fighter.equipment?.modifiers ?? {}, ...KindDefenses.fractions(fighter)];
+    // Energy drain takes a living creature's levels. Animation can change its nature during the fight.
+    if (fighter.traits?.some(t => t === 'undead' || t === 'construct')
+      || ['undead', 'construct'].includes(FighterBody.of(fighter)?.type ?? '')) {
+      list.push({ immune: ['drain'] });
+    }
     // Poison immunity also stops the wound's ability damage and delayed dose.
     if (FighterBody.of(fighter)?.defenses?.some(d => d.kind === 'immunity' && d.to.includes('poison'))) {
       list.push({ immune: ['poison'] });

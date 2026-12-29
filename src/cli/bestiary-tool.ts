@@ -1,3 +1,4 @@
+import { Bestiary } from '../ports/bestiary';
 import { ItemCatalog } from '../item-catalog';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { Canon } from '../canon/canon';
@@ -54,10 +55,11 @@ export class BestiaryTool {
   // Every creature of the catalog's own files that fights: not a device, nor a kind only ever met with what it requires
   // (an elemental's element); not a module's own kinds, installed as it loads.
   static measurable(): string[] {
-    return Canon.catalogued.flatMap(id => {
+    const kinds = Canon.catalogued.flatMap(id => {
       const of = CreatureVariants.structurals(ItemCatalog.canon, id);
       return of.length ? of.map(v => `${id}/${v}`) : CreatureVariants.wanting(ItemCatalog.canon, id) ? [] : [id];
     });
+    return [...new Set([...kinds, ...Object.values(Bestiary.habitats).flatMap(h => h.encounters ?? [])])];
   }
   private static readonly content = new Content('bestiary');
   // The challenge of one of a kind at a level.

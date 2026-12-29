@@ -8,7 +8,7 @@ import type { Homeland } from '../rules/catalog-schema';
 // refuses it.
 const source = ['orsino', 'kyr', 'fidelity', 'notes', 'srd35', 'conversion'];
 const fields = {
-  species: ['name', 'description', 'variantOf', 'type', 'kind', 'alignment', 'looks', 'material', 'requires', 'abundance', 'alone',
+  species: ['outfit', 'name', 'description', 'variantOf', 'type', 'kind', 'alignment', 'looks', 'material', 'requires', 'abundance', 'alone',
     'least', 'statistics', 'abilities', 'traits', 'defenses', 'resistances', 'temperament', 'habitats', 'water',
     'variations',
     'portrait', 'worth', 'omits', 'source', 'tongues'],
@@ -42,7 +42,8 @@ const fields = {
   deity: ['name', 'epithet', 'domains', 'gender', 'observance', 'blessing', 'source'],
   domain: ['name', 'alignment', 'description', 'spellDomain', 'blessing', 'source'],
   material: ['name', 'kind', 'hardness', 'looks', 'source', 'passes'],
-  habitat: ['name', 'orsino', 'covers', 'terrains', 'sites', 'forms', 'water', 'shore'],
+  outfit: ['ancestry', 'weapon', 'armor', 'attackBonus', 'damageBonus', 'damage'],
+  habitat: ['encounters', 'name', 'orsino', 'covers', 'terrains', 'sites', 'forms', 'water', 'shore'],
   variation: ['innateSpells', 'axis', 'name', 'word', 'says', 'kinds', 'attributes', 'health', 'abilities', 'traits', 'hint', 'habitats',
     'abundance', 'resistances', 'types', 'weapon', 'material', 'temperament', 'type', 'source', 'hitDice', 'listedHp', 'defenses',
     'attacks', 'armor', 'forgoes', 'unplaced', 'riders', 'damage', 'armorBonus', 'saves',
@@ -66,6 +67,9 @@ export class CatalogFields {
     return [...families.flatMap(([family, records]) => Object.entries(records)
       .filter(([id]) => !Canon.installed.has(id))
       .flatMap(([id, r]) => CatalogFields.of(`${family} ${id}`, family, r as Record_))),
+    ...Object.entries(Canon.habitats).flatMap(([id, h]) => (h.encounters ?? [])
+      .filter(k => !k.includes('/') || !Canon.isSpecies(k) || !Canon.creature(k).statistics?.hitDice)
+      .map(k => `habitat ${id}: expected a fixed composed creature, got ${k}`)),
     ...Object.entries(Canon.traits).flatMap(([id, t]) => (t.automaticChecks ?? [])
       .filter(s => !Canon.skills[s] || !t.skills?.includes(s))
       .map(s => `trait ${id}: automatic check ${s} must name a granted skill`)),
@@ -73,7 +77,7 @@ export class CatalogFields {
       .map(kind => `trait ${id}: carries unknown item ${kind}`))];
   }
   private static of(where: string, family: keyof typeof fields, r: Record_): string[] {
-    const nested = { species: ['statistics'], item: ['weapon', 'armor'] } as Record<string, (keyof typeof fields)[]>;
+    const nested = { species: ['statistics', 'outfit'], item: ['weapon', 'armor'] } as Record<string, (keyof typeof fields)[]>;
     return [...CatalogFields.unknown(where, r, fields[family]),
       ...(nested[family] ?? []).filter(key => r[key] && typeof r[key] === 'object')
         .flatMap(key => CatalogFields.unknown(`${where} ${key}`, r[key] as Record_, fields[key])),

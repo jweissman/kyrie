@@ -76,6 +76,10 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
   per unwilling creature. Mass Endurance counts a resisting creature against its limit. The four alignment auras
   protect the caster’s rank (DR-540).
 
+- **Guards and the risen** (DR-546). Gnolls carry axes into the cisterns and singing halls.
+  An ogre's club and a kobold's spear can change hands. The dead turn different blows.
+  A club cracks bone and a blade cuts through a zombie's hide.
+
 - **A fight without light** (DR-545). Darkness hinders both sides, including creatures called into the fight.
   Seven ancestries and the ghoul fight in the dark. An ooze can also find an invisible foe on the same plane.
 

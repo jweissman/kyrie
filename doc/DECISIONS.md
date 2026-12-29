@@ -4256,6 +4256,11 @@ Source: asks/2026-12-28-srd-forward.md.
 Count overlapping needs across source records and prove a shared rule in play. Adds to DR-544.
 Source: asks/2026-12-28-srd-adoption.md.
 
+### DR-546 · Extend SRD migration through to play · 2026-12-28 · active
+
+Carry the rules through fixed opponents, measured encounters and the engine's checks of their use.
+Adds to DR-545. Source: asks/2026-12-28-srd-migration.md.
+
 ### DR-592 · A virtue is what it inclines its bearer to, what it does as a fight begins, and an act of its own; two borne together are written as one is · 2026-12-29 · active
 
 "Demonstrate that these influence actual combat decisions, not just passive numerical bonuses." The lead's calls, which can be taken back:
