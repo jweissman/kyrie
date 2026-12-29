@@ -2,10 +2,9 @@ import { NewsFold } from './news-fold'; import { Lessons } from './lessons';
 import { SecondPerson, type Operator, type Predicate } from 'kyr-lang';
 import { Presses, type Held } from '../presentation/press';
 import { PurchaseCompare } from './purchase-compare'; import { PronounWords } from './pronoun-words';
-import { ActionTime } from '../time';
+import { ActionTime } from '../time'; import { Services } from '../record/services';
 import { Provocation } from '../process';
-import { ChoiceFight } from './choice-fight';
-import { FindsRow } from './finds-row';
+import { ChoiceFight } from './choice-fight'; import { FindsRow } from './finds-row';
 import type { ExitActs } from '../presentation/passages';
 import type { Act } from '../presentation/screen-types';
 import { Exposure } from './exposure';
@@ -279,8 +278,9 @@ export class ChoiceGrouping {
       ...(action.description ? { about: action.description } : {}),
       ...(row.by?.length && !context.solo ? { by: row.by } : {}), ...row.cast ? { cast: row.cast } : {},
       ...(bound.length ? { bound } : {}), ...(action.grave ? { grave: action.grave } : {}), ...this.press(action),
-      ...(action.answers ? { answer: true } : {}), ...ChoiceGrouping.owned(action), ...ChoiceIds.again(action),
-      ...ChoiceGrouping.stakes(choice), ...context.waits?.(action) ? { awaited: true as const, deed: false } : {},
+      ...(action.answers || Services.answers.has(action.schema ?? '') ? { answer: true } : {}),
+      ...ChoiceGrouping.owned(action), ...ChoiceIds.again(action), ...ChoiceGrouping.stakes(choice),
+      ...context.waits?.(action) ? { awaited: true as const, deed: false } : {},
       ...context.rows ? {} : { ...ChoiceGrouping.grounded(action, context), ...Lessons.of(action, context.names) } };
     const schema = action.schema ?? action.id, b = action.bindings ?? {}, by = action.speaker;
     ChoiceGrouping.warn(leaf, action, context);
