@@ -252,17 +252,18 @@ export class Narrator {
   private static unsaid<T extends { id: string }>(lines: T[], opening?: Opening): T[] {
     return opening ? lines.filter(l => !opening.apart.has(l.id)) : lines;
   }
-  // A place come back to, where everything it says that lasts was told before, is recalled by its first sentence,
-  // with its sky and passing life as they are now, and what has changed since told under it (What Tessary Owes' W2
-  // and Low Water's 10: every return told as if for the first time). Anything else in it not told before, and it is
-  // told in full.
+  // A place come back to, where everything it says that lasts was told before, is recalled by its first sentence, or
+  // once each of its sentences has been so that day by none (GlanceLines.wellKnown), with its sky and passing life as
+  // they are now, and what has changed since told under it (What Tessary Owes' W2 and Low Water's 10: every return told
+  // as if for the first time). Anything else in it not told before, and it is told in full.
   private static recalled<T extends { id: string; text: string }>(campaign: CampaignView, lines: T[],
     defs: Map<string, Observation>): T[] | undefined {
     const before = new Set(CompanyRecall.past(campaign, true).map(p => p.text));
     const lasting = lines.filter(l => !this.passing(Narrator.def(defs, l.id)));
     if (!lasting.length || lasting.some(l => !before.has(l.text))) { return undefined; }
-    const times = CompanyRecall.of(campaign).seenOnArrival(lasting[0]!.id);
-    return [{ ...lasting[0]!, text: GlanceLines.recalled(FictionalTime.prose(lasting[0]!.text), times) },
+    const recall = CompanyRecall.of(campaign), [{ id, text }] = lasting as [T], said = FictionalTime.prose(text);
+    return [...GlanceLines.wellKnown(said, recall.recalledToday(id, campaign.elapsed)) ? []
+      : [{ ...lasting[0]!, text: GlanceLines.recalled(said, recall.seenOnArrival(id)) }],
       ...lines.filter(l => this.passing(Narrator.def(defs, l.id)))];
   }
   private static passing(def?: Observation): boolean { return ['weather', 'ambience'].includes(def?.aspect ?? 'fixture'); }
