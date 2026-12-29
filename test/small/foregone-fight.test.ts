@@ -19,6 +19,7 @@ import { FightTold } from '../../src/frame/fight-told';
 import { QuestionAsked } from '../../src/frame/question-asked';
 import { BandNames } from '../../src/narrative/band-names';
 import { Fought } from '../../src/presentation/fought';
+import { Content } from '../../src/content';
 
 // A foregone fight is one act (the first blind playtest, 14 November: six rounds of a fight the game had called
 // easily won; BP-01). An attack the reckoning calls easily won is fought through by the company's own tactics, asking
@@ -67,8 +68,11 @@ const toRunner = async (t: Tiny, command: string): Promise<boolean> => {
 };
 // One life of several easy fights: the first by the runner, and whether it asked; the others as each reads them.
 let life: Promise<{ t: Tiny; first: boolean }> | undefined;
-const blooded = () => life ??= cellar('rat', ['first', 'next', 'last'].map(id =>
-  `Person ${id} "a ${id} rat" at cellar { Role "another". Species rat. }`).join('\n  '))
+// The first of them has two of the four things that make a fight worth putting to a player (DR-547): it is not alone,
+// and what lies in the cellar is behind it.
+const blooded = () => life ??= cellar('rat', `${['first', 'next', 'last'].map(id =>
+  `Person ${id} "a ${id} rat" at cellar { Role "another". Species rat. ${id === 'first' ? 'Numbers 2. Lair cellar.' : ''} }`)
+  .join('\n  ')} Item ham "a ham" is backpack at cellar.`)
   .then(async t => ({ t, first: await toRunner(t, 'attack(t__first)') }));
 describe('a foregone fight', () => {
   it('is reckoned so for a rat, and not for an owlbear', async () => {
@@ -135,6 +139,11 @@ describe('a foregone fight', () => {
     const { t, first } = await blooded();
     expect([first, await toRunner(t.look(), 'attack(t__next)')]).toEqual([true, false]);
   });
+  // "Why is there a fight versus a single beetle?" (the owner, 29 December; DR-547): one alone, with nothing behind it
+  // and no way to be met but a blow, is told in a line, be it the first of a life.
+  it('is told in a line, the first of a life or not, where there is nothing in it to lose or to win', async () => {
+    expect(await toRunner(await cellar('rat'), 'attack(t__foe)')).toBe(false);
+  });
   // And the page of the cat's fight, 29 December: "the dead cat of the bone-house" in each of its lines, under a head
   // that says the bone-house; "cats are the worse for radiant"; and "You unhurt" after a fight won without a wound.
   let church: Promise<Tiny> | undefined;
@@ -143,6 +152,7 @@ describe('a foregone fight', () => {
   Person cat "the dead cat of the bone-house" at bones { Role "the church cat". Species cat. Variant zombie.
     Numbers 1. Level 1. Temperament territorial. Lair bones.
     State held blocking "The cat's bed is against the founder's slab.". } Initially Assert guards(cat, slab).
+  Initially Assert bandSort(cat, sort_dead).
   Person gil "Gil" at vault { Role "a carter". Peaceable. }
   Objective bread when not been(party, vault) toward vault "Carry the bread to Gil.".
   Company party "You" of 2 at bones.`, { horizon: ['inhabitants', 'conflict', 'canon'], party: ['warrior', 'cleric']
@@ -164,8 +174,9 @@ describe('a foregone fight', () => {
     expect(SceneModel.build(t.screen).subjects.find(x => x.id === 't__cat'))
       .toMatchObject({ name: 'the dead cat of the bone-house', called: 'the dead cat' });
     // One fought after another, so that it is not the first of the life.
-    const [cat] = t.campaign.readout.inhabitants.t__cat!, own = (aim?: string) => FightShown.of(t.follow(aim).campaign,
-      { previous: {}, state: { combatants: [{ id: cat, team: 'goblins' }] } } as unknown as Battle);
+    const [cat] = t.campaign.readout.inhabitants.t__cat!, foe = new Content(cat!).creature('cat', cat!, 'goblins', 1);
+    const own = (aim?: string) => FightShown.of(t.follow(aim).campaign,
+      { previous: {}, state: { combatants: [foe] } } as unknown as Battle, 'slight');
     expect([own(), own('bread')]).toEqual([false, true]);
     const { asked, said } = await fought(t, 'attack(t__cat)');
     expect(asked).toBeWithin(1, 6);
