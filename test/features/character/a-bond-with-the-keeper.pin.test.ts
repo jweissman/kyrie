@@ -50,10 +50,10 @@ describe('Character › A bond with the keeper', () => {
     await to('green'); await to('shrine');
     // Met: a stranger, and nothing of the shrine's wants is offered yet, nor any companionship.
     await act('^Talk to Samwise|^Samwise: ');
-    expect(labels().some(l => /short of|come with you|join the company/.test(l))).toBe(false);
+    expect(labels().some(l => /missing bell|come with you|join the company/.test(l))).toBe(false);
     expect(s.bonds).toBeUndefined();
     await act('who would come along');
-    await act('what the shrine is short of');
+    await act('about the shrine.s missing bell');
     expect(told()).toMatch(/The bell went the night the last keeper did\. Ask Finnan who had it/);
     expect(standing('priest')).toBe(1);
     expect(s.bonds).toEqual([expect.stringMatching(/^Samwise, \w+, a provider at heart: acquainted$/)]);
