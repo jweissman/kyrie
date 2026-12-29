@@ -64,10 +64,10 @@ export class RowDepth {
     return { intent, title, ...says ? { says } : {}, ...stake ? { stake } : {}, ...why.length ? { why } : {},
       ...asked.length ? { asked } : {}, ...more ? { more: Presses.held(press) ? 'press' as const : 'beside' as const } : {} };
   }
-  // One that cannot be done says why instead.
+  // In the order a title says them ("Heave · unlikely · one try"). One that cannot be done says why instead.
   private static stakes(intent: string, c: Staked): string[] {
     const said = c.disabled ? [] : [c.costs && !ChoicePrice.says(intent, c.costs) ? `${c.costs} coin` : '',
-      c.spends ? ChoiceList.minutes(c.spends) : '', c.final ? 'one try' : '', c.looks ?? ''];
+      c.spends ? ChoiceList.minutes(c.spends) : '', c.looks ?? '', c.final ? 'one try' : ''];
     return said.filter(s => s && !intent.includes(s));
   }
   // What of it the words drawn leave out: a title drawn whole says its coin, its one try and its odds, never a way's

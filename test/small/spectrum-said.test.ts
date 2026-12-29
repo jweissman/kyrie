@@ -91,7 +91,7 @@ describe('what a press costs, risks or asks, in the Spectrum', () => {
   });
   // Six men's patience, a light about to go, a way with no coming back: each a sign on the painted page's row, which
   // the Spectrum draws no signs for and had said nowhere (OR-11905).
-  // At 390 "one try · an even chance" had left "Say you are only passing through" four letters a line, and "passing"
+  // At 390 "an even chance · one try" had left "Say you are only passing through" four letters a line, and "passing"
   // broken over two (OR-12275).
   it('stands under a row\'s words on a phone where it is of several parts, and beside them where it is one', () => {
     const drawn = (stake: string) => {
@@ -100,7 +100,7 @@ describe('what a press costs, risks or asks, in the Spectrum', () => {
         props: { query: new URLSearchParams() } } as unknown as ReaderApp;
       return Said.html({ rows: [ZxPlay.row(app, c, { depths: { t: { intent, title: intent, why: [], stake } } })] });
     };
-    expect(drawn('one try · an even chance')).toContain('<span class="zx-price parts">one try · an even chance</span>');
+    expect(drawn('an even chance · one try')).toContain('<span class="zx-price parts">an even chance · one try</span>');
     expect(drawn('1h 20m')).toContain('<span class="zx-price">1h 20m</span>');
     expect(Said.css).toContain('.zx.phone .zx-row:has(.zx-price.parts) { grid-template-columns: 1ch minmax(0, 1fr); }');
     expect(Said.css).toContain('.zx.phone .zx-price.parts { grid-column: 2; white-space: normal;');
