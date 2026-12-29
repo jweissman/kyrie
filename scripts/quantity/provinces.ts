@@ -85,7 +85,10 @@ export class QuantityProvinces {
     for (let i = 0; i < this.most && !ways.includes(this.at(s)) && this.standing(s); i++) {
       // Whoever bars the road is fought, as the five expeditions' company fights what it meets.
       const rows = TalkWay.rows(said), next = rows.find(x => x.aspects.includes('undertaking'))
-        ?? rows.find(x => /^Attack /.test(x.label)) ?? rows.find(x => TalkWay.leaves(x));
+        ?? rows.find(x => /^Attack /.test(x.label)) ?? rows.find(x => TalkWay.leaves(x))
+        // Out of a trade it is back to the talk first: s4's company had bought its ration and stood at the counter for
+        // good, the gold on the road out behind it (29 December).
+        ?? rows.find(x => x.does === 'focus:trade:off');
       if (!next) { break; }
       said = await this.act(r, said, next);
     }
