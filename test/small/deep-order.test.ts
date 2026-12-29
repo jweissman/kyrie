@@ -35,6 +35,13 @@ const open = (t: Tiny) => t.world.test(ModuleWriter.call('state', `t__${id}`, 't
 const presses = (t: Tiny) => t.journey.choices().filter(c => /^Press the boss/.test(c.label)).map(c => c.label);
 const start = (classId: string) => Tiny.start(world, { horizon: ['belongings', 'probing'], party: [{ name: 'Wynn', raceId: 'human', classId }] });
 describe('an order chest in a deep site', () => {
+  // The waterworks' had lost what its carving teaches, and the company's notes would have read "{known}".
+  it('has every word it is told in, under every kind of deep place that has one', () => {
+    const orders = Object.entries(DeepPurposes.all).flatMap(([art, p]) => 'order' in p
+      ? [{ art, words: Object.keys(p.order as object).sort() }] : []);
+    expect(orders.length).toBe(4);
+    for (const { art, words } of orders) { expect({ art, words }).toEqual({ art, words: orders[0]!.words }); }
+  });
   it('stands in place of the riddle, with three marks as three flat acts', async () => {
     expect(content[0]!.riddle).toBeUndefined();
     const t = await start('warrior');

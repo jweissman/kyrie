@@ -259,7 +259,7 @@
       "shut": "A gate of bronze, green with age, stands down across the stair in its slots.",
       "climb": "the gap over the bronze gate",
       "lift": "Heave the bronze gate up from below, a hand at a time",
-      "lifted": "You wedge it up on stones as it comes. In the third hour the rust gives overhead, and the wheel is turning." },
+      "lifted": "You wedge it up on stones as it comes. In the third hour the rust above you cracks, and the wheel is turning." },
     "seal": { "kind": "door", "thing": "the seal across the gate of the deep cistern", "noun": "the sealed gate of the deep cistern", "opened": "the gate of the deep cistern",
       "standing": "Across the gate of the deep cistern a bronze plate is set in the stone and sealed with lead all round, the lead stamped with the Wardens' mark over and over.",
       "broken": "The bronze plate lies torn from the gate of the deep cistern, its lead seals scattered on the step, and the way down is open.",
@@ -372,7 +372,8 @@
     "force": "It takes an hour to crack the lid. It falls in, and what was inside is broken.",
     "picklabel": "Feel behind the discs for the catch",
     "pick": "Behind the discs the catch is a stone pin, worn smooth. You ease it back, and the lid lifts.",
-    "pickno": "The pin will not move for you. The discs spin back with a grinding the water carries away down the channels."
+    "pickno": "The pin will not move for you. The discs spin back with a grinding the water carries away down the channels.",
+    "known": "The water-carving in the galleries gives the year's water in order: {first}, then {second}, then {third}."
   },
   "woods": {
     "story": "What lies in the still water",
