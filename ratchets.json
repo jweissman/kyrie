@@ -585,7 +585,7 @@
   "sound.jingles": {"direction":"min","value":101},
   "sound.leaden": {"direction":"min","value":1170},
   "sound.reserved": {"direction":"min","value":445},
-  "spec-horizons.horizon": {"direction":"max","value":798},
+  "spec-horizons.horizon": {"direction":"max","value":799},
   "spec-horizons.rules": {"direction":"min","value":24},
   "spell-pipeline.aligned": {"direction":"max","value":189},
   "spell-pipeline.defined": {"direction":"max","value":655},
