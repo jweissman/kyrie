@@ -179,3 +179,14 @@ Feature: Journeys over known ways
     Status: closed (29 Dec, played-pages-1229): the line says "to listen" of words somebody speaks and "to look" of
       anything else told on the page, as it says "warned off" of a warning (Glance.came)
     When: M22-beta, Game
+
+  @OR-13391 @P2 @defect
+  Scenario: A journey whose end is next door is gone on with by one row, the way there
+    Wanted: "To Aiden's house", once, first of the four. "Go on to Aiden's house" had stood over it, lit, two rows for
+      the one place | the impatient presser's cold play of the live village, 28 December (v3-11, P146)
+    Spec: test/small/one-way-one-row.test.ts
+    In: a journey held
+    Test: is gone on to by the way itself where its end is a step off, first, though nothing else leads there
+    Status: closed (29 Dec, played-pages-1229): the journey held is that way, its words, its command and what it risks,
+      wherever the place offers it (Offers.nextDoor); it had been so only where the way was led with (OR-12917)
+    When: M22-beta, Game
