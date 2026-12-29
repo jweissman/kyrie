@@ -106,14 +106,16 @@ describe('an aim across the hex', () => {
 describe('an adventure heard of in the first town', () => {
   it('is told for the asking, stands on the map as heard of, gives no aim, and is come to by its track', async () => {
     const { journey } = await begun, s = journey.session, c = s.campaign, r = new Runner(s), town = 'region__s1';
-    const at = c.world.one('at', c.playerActor!)!, here = (to: string) => ModuleWriter.call('at', c.playerActor!, to);
-    c.commitWorld(c.world.apply([{ kind: 'retract', call: here(at) }, { kind: 'assert', call: here(`${town}_taproom`) }]));
-    c.refreshProjection();
     const act = async (id: string) => {
       const said = await r.ask(JSON.stringify({ act: id }));
       if ('error' in said) { throw new Error(said.error); }
       return said;
     };
+    // Walked in by the green, whose ways it so knows: set down in Finnan's house, it had known of no door out of it.
+    for (const to of [`${town}_green`, `${town}_taproom`]) {
+      const by = c.world.related('connects').find(j => j.args[1] === c.world.one('at', c.playerActor!) && j.args[2] === to)!;
+      await act(`go(${by.args[0]},${to})`);
+    }
     const known = () => new Set(c.world.related('knows', c.playerActor!).map(k => k.args[1]!));
     const was = known(), aims = Undertakings.held(c).map(o => o.id);
     await r.ask('{"look":true}'); await act('wait');
