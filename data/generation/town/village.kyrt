@@ -75,7 +75,7 @@
   Query {t}_crypt_silver() means carries(party, {t}_crypt_a) or carries(party, {t}_crypt_b) or carries(party, {t}_crypt_c) or carries(party, {t}_crypt_d).
   Query {t}_crypt_sold() means realized({t}_crypt_a) or realized({t}_crypt_b) or realized({t}_crypt_c) or realized({t}_crypt_d).
   Objective {t}_crypt_sell when been(party, {t}_crypt_vault) and {t}_crypt_silver() until {t}_crypt_sold() toward {t}_merchant by {t}_shop "Take the founder's things up to {{t}_merchant} at the gate, who buys such things.".
-  Objective {t}_crypt_on when knows(party, {t}_crypt_through) and not {t}_crypt_silver() and not been(party, {w}) until been(party, {w}) toward {w} "Go through the broken wall of the founder's vault into {site}.".
+  Objective {t}_crypt_on after {t}_crypt_sell when knows(party, {t}_crypt_through) and ({t}_crypt_sold() or not {t}_crypt_silver()) and not been(party, {w}) until been(party, {w}) toward {w} "Go through the broken wall of the founder's vault into {site}.".
 --- foe rat
 >> heard Something gnaws down in my crypt all night, and by day it has stopped hiding.
   Person {t}_crypt_foe "the great rat of the bone-house" at {t}_crypt_bones {

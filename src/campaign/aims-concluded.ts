@@ -23,8 +23,8 @@ export interface Concluding { delta: WorldDelta; combat: readonly CombatEvent[];
 // word). The same learned anywhere else leaves the aim to lapse: nobody asked on the lane after all.
 // Where its author says what it is for (until …), it is met as that comes to be so, and by nothing else.
 // Or it lapses: what it stood on goes, and what its author says it is for has not come (OR-11552, DR-470); or it is led
-// on, where another aim is held now for the same end (OR-12076). The record has which, and by what, and the page reads
-// it there.
+// on, where another aim is held now for the same end (OR-12076); or it is put off, where another comes before it
+// (OR-13478). The record has which, and by what, and the page reads it there.
 // Where its author does not say, its end is the one thing that its condition denies, the rest being its guard
 // (`lampFound(keeper) and not lampHung(keeper)`; KyrObjectives.denied, doc/dev/authoring.md): it is met as that comes
 // to be so by the act's own doing, and never by the hour alone (ActBrought). A lamp hung, a man brought home and a road
@@ -43,8 +43,9 @@ export class AimsConcluded {
       const why = reasons.find(r => [...r.reads].some(x => waits.has(x))
         && (!r.there || this.led(o, company, after, act.on ?? [])));
       if (o.until && !after.test(o.until)) {
-        const on = this.next(o, after);
+        const on = this.next(o, after), first = on ? undefined : this.putOff(company, o, before, after);
         return [on ? { ...aim, ended: 'led-on', by: on, witness: own }
+          : first ? { ...aim, ended: 'put-off', by: first, witness: own }
           : { ...aim, ended: 'lapsed', by: this.gone(o, before, after), witness: own }];
       }
       const end = o.until ?? (denied && this.done(denied, { before, after }, brought) ? denied : undefined);
@@ -67,6 +68,16 @@ export class AimsConcluded {
     return after.module.objectives?.find(x => x.id !== o.id && x.until
       && JSON.stringify(this.opened(x.until, after.module)) === end && after.test(x.when))?.id;
   }
+  // The aim that arose as something was taken up which this one goes on without, and which comes before it: the
+  // founder's silver to be sold, before the company goes on through his broken wall. What is carried can be put down,
+  // so the aim it put off is not past doing (OR-13478).
+  private static putOff(company: string, o: Objective, before: World, after: World): string | undefined {
+    const taken = new Set(this.asked(o.when, after).filter(({ leaf, denied }) => denied && leaf.kind === 'call'
+      && leaf.name === 'carries' && leaf.args[0] === company && after.test(leaf) && !before.test(leaf))
+      .map(l => this.said(l.leaf)));
+    return after.module.objectives?.find(x => x.id !== o.id && !before.test(x.when) && after.test(x.when)
+      && this.asked(x.when, after).some(l => !l.denied && taken.has(this.said(l.leaf))))?.id;
+  }
   // And so of an aim gone, by its id, as the world now stands.
   static onward({ module, world }: { module: Module; world: World }, aim: string): string | undefined {
     const was = module.objectives?.find(o => o.id === aim);
@@ -83,6 +94,10 @@ export class AimsConcluded {
     const leaf = this.leaves(this.opened(p, after.module))
       .find(l => before.test(l.leaf) !== after.test(l.leaf) && is(l));
     return leaf ? this.said(leaf.leaf) : '';
+  }
+  // What a condition asks, its names said out, but for what is carried, which is one thing to whoever takes it up.
+  private static asked(p: Predicate, { module }: World): Leaf[] {
+    return this.leaves(Bearing.opened(p, name => name === 'carries' ? undefined : QueryIndex.of(module, name)));
   }
   // A condition with its names said out (Bearing.opened): an aim that named its end and a milestone that wrote the same
   // end out were two things to the text of each fact, and the aim was never said to be met.

@@ -129,6 +129,30 @@ describe('an aim led on to the next step of its errand', () => {
     });
   }
 });
+// One that goes on without a thing, the thing taken up and to be dealt with first: it waits, and is not past doing
+// ("Your aim is past doing: go through the broken wall", as the founder's silver was gathered up beside it, and the
+// broken wall among the company's aims thirty pages on: returner-v3-3, P49 and P82; OR-13478).
+describe('an aim put off by what is taken up', () => {
+  const vault = (sell: string) => `
+    Place top "the vault" is room outdoors. Place deep "the old workings" is room outdoors.
+    Passage wall "the broken wall" is path between top and deep.
+    Item cup "a silver cup" is cloak_pin at top. Company party "You" of 1 at top.
+    Relation sold(item). Query laden() means carries(party, cup).
+    Objective on when not laden() and not been(party, deep) until been(party, deep) toward deep "Go through the broken wall.".
+    ${sell} Goal false.`;
+  const taken = async (sell: string) => {
+    const t = (await Tiny.start(vault(sell), { horizon: ['belongings'] })).follow('on');
+    await t.perform('take_item(t__cup,t__member_party_1)');
+    return { ended: ended(t).map(e => e.slice(0, 2)),
+      said: (t.leaf.exchange?.lines ?? []).map(l => l.text).filter(l => /aim/i.test(l)) };
+  };
+  it('waits, where another aim is held for that thing, and is past doing where none is', async () => {
+    expect(await taken('Objective sell when laden() until sold(cup) toward top "Sell the cup.".')).toEqual({
+      ended: [['t__on', 'put-off']], said: ['Your aim waits: go through the broken wall. Your aim now: Sell the cup.'] });
+    expect(await taken('')).toEqual({ ended: [['t__on', 'lapsed']],
+      said: ['Your aim is past doing: go through the broken wall.'] });
+  });
+});
 // The aim and the milestone that turn on one thing, either of them by its name: with only one named, the aim was gone
 // and nothing said.
 describe('an aim met by a milestone', () => {
