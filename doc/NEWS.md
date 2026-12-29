@@ -535,6 +535,8 @@ unchanged: would a player willingly make a fifth expedition?
 - **One of the company who means to go says so first,** an hour before, and a journey stops for what they ask; the town
   speaks of them afterwards as having been with you (OR-13341 to OR-13345).
 - **Every way out of a place stands behind one row,** More ways…, but those the page leads with (OR-13415).
+- **A fight's first page waits for that fight alone.** It had waited, up to four and a half seconds in one life, while the
+  game worked out whether the rooms an aim waits in could be won, which that page does not show (OR-13446).
 
 ## Next to land
 

@@ -1810,3 +1810,22 @@ Feature: Incremental computation
       faulty, and no second parse | the review of 28 December (DR-506); module-bundle.ts, ModuleShadow.text
     Status: open (28 Dec)
     When: M22-gamma, Instruments
+
+  @OR-13446 @P2 @defect
+  Scenario: The first page of a fight waits for no fight but its own
+    Wanted: As a fight begins, its first page works out what the place it is in leads to, none of which it draws: whether
+      the rooms an aim waits in can be won (HeldLead, AimAside, Guarded, DangerSense), each played out by the dice. Three
+      such pages of bakoru's thief waited 2.9, 1.3 and 4.5 s on this machine (the howe's forecourt, the water-stair, the
+      sluice-niche), 97 in 100 of the last spent in those fights; read again they take none. Wanted: a page
+      drawn while a fight waits for its turn (Campaign.fighting) has no leads of the place worked out for it | the led
+      lives' fight pages timed for OR-13444, 29 December
+    Status: closed (29 Dec, fightfirst-1229): a page drawn while a fight waits for its turn has the telling, the
+      toasts and the instruments alone (Glance.led): no glance, no aim pulled next, no way out. Nothing that draws a fight
+      read them. In a delving of three rooms and two aims the page of a fight begun had played 144 fights out before it
+      was sent, and plays none; the spec, of two rooms and one aim, counts twelve without the mend. Once the fight is
+      over its page is the place's again, its leads worked out for the company as the fight left it, as before. Bakoru's
+      three pages are not timed again
+    Spec: test/small/fight-page-alone.test.ts
+    In: a fight's page
+    Test: plays out no fight of another room, and leads on from its place once it is over
+    When: M22-beta, Instruments

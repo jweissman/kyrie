@@ -1,6 +1,8 @@
 import type { CampaignView } from '../campaign-view';
+import { Costs } from '../costs';
 import { AimBesides } from './aim-besides';
 import { ArrivalAttention } from './arrival-attention';
+import { Compass } from './compass';
 import { DecisionFrame } from './decision-frame';
 import { EmptyBelow } from './empty-below';
 import { Engaged } from './engaged';
@@ -10,21 +12,29 @@ import type { Glance as View, Promoted } from './glance-types';
 import { GoldSaid } from './gold-said';
 import { Grounds } from './grounds';
 import { HeldActs, type Host } from './held-acts';
+import { Instruments } from './instruments';
+import { Introduced } from './introduced';
 import { LeadsOn } from './leads-on';
 import { LedAgain } from './led-again';
 import { LedPages } from './led-pages';
 import { LedUnchosen } from './led-unchosen';
+import { LensSubjects } from './lens-subjects';
+import { Likenesses } from './likenesses';
 import type { Leaf, Told } from './narrator';
 import { NeedStood, type Wants } from './need-stood';
 import { Offers } from './offer';
 import { PlayerFrame } from './player-frame';
 import { PlayerRevision } from './player-revision';
 import { Promotion } from './promotion';
+import { RowsNamed } from './rows-named';
 import type { Screen } from './screen-types';
 import { Spent } from './spent';
+import { Succession } from './succession';
 import { Surfaces } from './surfaces';
 import { TellingPoints } from './telling-points';
 import { Threshold } from './threshold';
+import { Toasts } from './toasts';
+import { ToldOnce } from './told-once';
 import { Undertakings } from './undertakings';
 import { HeldWay } from './held-way'; import { WaysLed } from './ways-led'; import { WaysOfAim } from './ways-of-aim';
 import { Words } from './words';
@@ -61,6 +71,21 @@ export class Glance {
           WaysOfAim.met(campaign, page.here, stop));
         LedUnchosen.led(campaign, page.here, offer.primary, cands);
         HeldWay.led(page, leads.pull); });
+  }
+  // A leaf with what stands beside its telling: the toasts, the instruments, and what its place leads to, which is its
+  // glance (of), with what pulls next as an aim followed is seen through (Succession, PL-06) and the way out (Compass).
+  // While a fight waits for its turn (Campaign.fighting) the page is the fight's, which draws none of what its place
+  // leads to, and none of that is worked out: the first page of a fight had waited, by the second, for whether the
+  // rooms an aim waits in could be won, each fought through by the dice (AimAside, HeldLead: OR-13446).
+  static led(campaign: CampaignView, screen: Screen, told: Told | undefined,
+    { leaf, telling }: { leaf: Leaf; telling: Telling }): Leaf {
+    const beside = { ...Toasts.on(campaign, told?.event, leaf), instruments: Instruments.of(campaign, screen) };
+    if (campaign.fighting) { return { ...leaf, ...beside }; }
+    const glance = Costs.time('glance', () => this.of(campaign, screen, told, telling));
+    const whole = { ...ToldOnce.changed(Introduced.warned(RowsNamed.with(glance, screen), leaf, screen), leaf),
+      ...Succession.next(campaign, screen, told), ...Compass.of(campaign, screen, glance) };
+    return LedPages.with({ ...Introduced.said(leaf, whole, screen), ...beside,
+      glance: Likenesses.with(LensSubjects.with(campaign, screen, whole), screen) }, LedPages.of(glance));
   }
   // What the page says beside its rows: the aim, what is wanting, and what came of the act just done.
   private static said(page: GlancePage): Pick<View, 'aim' | 'goal' | 'need' | 'stood' | 'still' | 'after'> {
