@@ -40,9 +40,10 @@ describe('a wonder in a box here', () => {
     expect((first.marks[row!.id] ?? []).flatMap(l => l.witnesses.flatMap(w => w.aspects))).toContain('payoff');
   });
   it('is never behind a row for putting things in, and the pages after are turned to by all they hold', async () => {
-    const { first, rest } = await at(), rows = rest.flatMap(p => p.rows.slice(0, -1)), last = rows.findLastIndex(r =>
-      r.tone === 'thing' && r.does !== 'put_in'), put = rows.findIndex(r => r.does === 'put_in');
-    expect(put).toBeGreaterThan(last);
+    const { first, rest } = await at(), rows = rest.flatMap(p => p.rows.slice(0, -1));
+    // What could be put in the pack is behind the pack's one row (BoxRow, OR-13261).
+    expect(rows.filter(r => r.does === 'put_in')).toEqual([]);
+    expect(rows.filter(r => r.command === 'focus:ask:t__pack#look')).toHaveLength(1);
     const kinds = [...new Set(rest.flatMap(p => (p.groups ?? []).map(g => g.label.split(' ')[0]!.toLowerCase())))];
     expect(kinds.length).toBeGreaterThan(1);
     const turn = PlaceQuestion.drawn(first).find(r => r.id === PlaceQuestion.more)!.label;
