@@ -545,12 +545,12 @@ Feature: Narration
     Test: comes home to the crack right, and is told so once
     Test: comes home to the crack ill, and is told so once
     Test: comes home to the crack healed, and is told so once
-    Test: comes home without the token to the digging still going on, and is told so once
-    Test: says beforehand what taking a token off again would cost, and it costs that
+    Test: comes home without the tag to the digging still going on, and is told so once
+    Test: says beforehand what taking a tag off again would cost, and it costs that
     Test: has the one left behind say how the dead rap, and what to look for under the wall
-    Test: has the wall taken down from below by that rapping, for whoever has the token and for nobody else
-    Test: has somebody at home hear it from whoever had the token, once
-    Status: closed (29 Dec, mine-wrong-1229): a party took one dead miner's token off its hook, and the rest are a man
+    Test: has the wall taken down from below by that rapping, for whoever has the tag and for nobody else
+    Test: has somebody at home hear it from whoever had the tag, once
+    Status: closed (29 Dec, mine-wrong-1229): a party took one dead miner's tag off its hook, and the rest are a man
       short, digging up under the green for another. It wanted no code: a wrong's fields, as the barrow left them, held it
     When: M22-beta, Game
 
