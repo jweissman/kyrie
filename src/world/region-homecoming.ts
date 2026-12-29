@@ -4,12 +4,16 @@ import { RegionRenewal } from './region-renewal';
 import { RegionRumours } from './region-rumours';
 import { RegionSites } from './region-sites';
 import { RegionStock } from './region-stock';
-import { SettlementWriter } from './settlement-writer';
+import { SettlementWriter, type Known } from './settlement-writer';
+import { Village } from './village';
 import type { Region, Site } from './region-writer';
 import type { WorkPlan } from './history/work-plans';
 import { KyrTemplates } from './kyr-template';
 import { WrittenKyr } from './written-kyr';
 import text from '../../data/generation/works/renewal.kyrt' with { type: 'text' };
+
+// Who hears of it, and who else would where they cannot: whoever sent the company there, or the keeper at home.
+interface Hearers { hearer: Known; others: (Known & { as: 'sender' | 'home' })[] }
 
 // What a work's end is answered by (OR-11793; DR-467). Its aim is to go and see, over in its far room, and nobody had
 // heard what was found there. Whoever of the nearest town told of the work now does (the hook its plan drew), or its
@@ -22,22 +26,45 @@ export class RegionHomecoming {
     const { written, values } = at, w = site.id, kyr = WrittenKyr.of(written, at.vocabulary), { module } = kyr;
     const aim = module.objectives?.find(o => o.id === `${w}_sought`), far = aim && this.far(aim.when);
     if (!far) { return []; }
-    // The traveller of the next town, who may tell of it, is no one to come home to: gone on, or never met.
-    const told = module.actions.find(a => a.id === `${w}_hook`)?.speaker, town = `${values.town}_`;
-    const hearer = told?.startsWith(town) ? told : values.keeper!;
+    const hears = this.hearers(region, module.actions.find(a => a.id === `${w}_hook`)?.speaker, values.town!);
     const treasure = module.initial.flatMap(c => c.kind === 'assert' && c.call.name === 'itemKind'
       && c.call.args[1] === values.rich ? [c.call.args[0]!] : [])[0];
-    const near = this.near(region, site, at.taken), to = { w, far, hearer, town: values.town! };
-    const { keeper, keeperat } = values as { keeper: string; keeperat: string };
+    const near = this.near(region, site, at.taken), to = { w, far, town: values.town!, ...this.telling(w, hears) };
+    const { keeper, keeperat } = values as { keeper: string; keeperat: string }, known = near.map(n => n.known).join(' ');
     // Of the two things asked, each the next step of the other once it is paid (OR-13140); alone, of nothing.
     const lived = this.lived(region, site, at.plan, kyr);
-    return [...this.declared('told', { ...to, keeper, keeperat, hearerat: this.standing(region, hearer),
-      known: near.map(n => n.known).join(' '),
+    return [...this.declared('told', { ...to, keeper, keeperat, known,
       ...lived, fetched: treasure ? `after ${w}_fetched ` : '', smoked: lived.dweller ? `after ${w}_smelt ` : '',
       ...treasure ? { wanted: 'yes', treasure, kept: kyr.holder(treasure) ?? treasure,
         lies: kyr.room(treasure) ?? far, rich: values.rich!, richname: values.richname!,
         price: values.richworth! } : {} }),
-    ...near.flatMap(n => this.declared('next', { ...to, ...n }))];
+    ...near.flatMap(n => this.declared('next', { ...to, ...n })),
+    ...this.others(w, hears).flatMap(o => [...this.declared('other', { ...to, known, ...o }),
+      ...near.flatMap(n => this.declared('next', { ...to, ...o, ...n, n: `${n.n}_${o.as}` }))])];
+  }
+  // Who hears of a work's end, by who they are and not by how their id is spelled (OR-13330): whoever of a settlement
+  // its plan has tell of it, or the innkeeper of the settlement nearest. And, where that one cannot, the others: a
+  // traveller of the next settlement, who may have been the one to send the company; and whoever keeps the house a
+  // life sets out from (the village's healer), where who should have heard is dead, or has come along.
+  static hearers(region: Region, told: string | undefined, town: string): Hearers {
+    const teller = SettlementWriter.who(region, told), sent = teller?.role === 'traveller' && teller.of.id !== town;
+    const near = region.settlements.find(s => s.id === town)!;
+    const home = Village.town(region) ? region.settlements[0]! : near;
+    const hearer = teller && !sent ? teller : SettlementWriter.person(region, near, 'innkeeper');
+    const keeper = SettlementWriter.person(region, home, 'innkeeper');
+    return { hearer, others: [...sent ? [{ ...teller, as: 'sender' as const }] : [],
+      ...keeper.id === hearer.id ? [] : [{ ...keeper, as: 'home' as const }]] };
+  }
+  // When its own hearer is the one to be told: there to hear it, and no traveller sent the company; and when each other
+  // is, as the template asks it.
+  static telling(w: string, { hearer, others }: Hearers): Record<string, string> {
+    return { hearer: hearer.id, hearerat: hearer.at, hears: [`able(${hearer.id})`, `not travelsWith(${hearer.id}, party)`,
+      ...others.some(o => o.as === 'sender') ? [`not ${w}_sent_by()`] : []].join(' and ') };
+  }
+  static others(w: string, { hearer, others }: Hearers): Record<string, string>[] {
+    const sent = others.some(o => o.as === 'sender');
+    return others.map(o => ({ as: o.as, [o.as]: 'yes', main: hearer.id, hearer: o.id, hearerat: o.at,
+      open: o.as === 'sender' ? `${w}_sent_by()` : `not ${w}_hears()${sent ? ` and not ${w}_sent_by()` : ''}` }));
   }
   // What lives there that the company may have to answer for: the first of those its plan wrote who are not peaceable,
   // or what dens in it, and the room they are met in; and what will move in after them. Nobody where nothing would: a
@@ -47,13 +74,6 @@ export class RegionHomecoming {
     const who = taken && (kyr.dwellers()[0] ?? RegionStock.denned(region, site, { great: false, kyr }));
     return who ? { dweller: who.id, seen: who.room, lair: taken.lair, comers: taken.comers, told: taken.told,
       thanks: taken.thanks } : {};
-  }
-  // Where whoever is told of it stands: in a room of their own, where an aim had led to the green and no further
-  // (kite's herb-wife, never met: OR-12372).
-  private static standing(region: Region, hearer: string): string {
-    const [town, role] = [hearer.slice(0, hearer.lastIndexOf('_')), hearer.slice(hearer.lastIndexOf('_') + 1)];
-    return SettlementWriter.standing(region, region.settlements.find(s => s.id === town)!,
-      role as Parameters<typeof SettlementWriter.standing>[2]);
   }
   private static declared(group: string, values: Record<string, string>): string[] {
     return KyrTemplates.declaredWhere(this.template, group, values, 'homecoming');
