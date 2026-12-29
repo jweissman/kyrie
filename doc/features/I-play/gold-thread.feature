@@ -1481,3 +1481,14 @@ Feature: Aims and the gold thread
     Test: is never looked for in the company's purse, whatever pays it by the hour
     Status: closed (28 December, suite-mends-1228): the first page of a life in debt comes in 0.2 s, where it stood twelve; what its aim waits for is looked for in nothing the company's purse holds, however many days ahead, and is asked last, where a night's level is to be taken.
     When: the page of an aim is led
+
+  @OR-13415 @P2 @defect
+  Scenario: The ways out of a place stand behind one row, never two
+    Wanted: On the village's green at phone size, "More ways…" stood over "Ways and time ›": the gate and the smithy were
+      behind the first, and the road out was on the page the second turns to | the village looked at, 28 December
+    Spec: test/small/place-rows-gathered.test.ts
+    In: the ways of a place of more rows than two pages hold
+    Test: are every one of them behind that row or before it, and none on the page after
+    Status: closed (28 Dec, ways-row-1228): More ways… has every way that its page does not lead with, where the two
+      pages it asks on hold them; else as few as bring the place to two pages, as before
+    When: M22-beta, Game
