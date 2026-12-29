@@ -1,5 +1,5 @@
 import type { CampaignView } from '../campaign-view';
-import type { Change, Module, Operator, World } from 'kyr-lang';
+import type { Change, Module, Operator, Predicate, World } from 'kyr-lang';
 import { Valuable } from './valuable';
 import type { ItemCatalog } from '../item-catalog';
 
@@ -53,9 +53,13 @@ export class Owed {
     return kept;
   }
   // Whether doing it pays the company: more of what it counts (coin, rations), so many of a kind given, or a thing
-  // of worth given.
+  // of worth given. Not where it takes coin for it, which is a purchase: "Buy the measure from the surveyor's son" had
+  // been led on kite's green, before the aim, as something owed.
   static pays(o: Operator, actor: string, world: World, catalog: ItemCatalog): boolean {
-    return o.success.some(c => Owed.gives(c, actor, world, catalog));
+    return o.success.some(c => Owed.gives(c, actor, world, catalog)) && !o.success.some(c => Owed.costs(c, actor));
+  }
+  private static costs({ kind, call: { name, args: [who, what] } }: Change, actor: string): boolean {
+    return kind === 'decrease' && name === 'quantity' && who === actor && what === 'gold';
   }
   private static gives(c: Change, actor: string, world: World, catalog: ItemCatalog): boolean {
     const name = c.call.name.replace(/^.*__/, ''), [what, to] = c.call.args;
@@ -65,6 +69,21 @@ export class Owed {
     }
     return c.kind === 'assert' && name === 'handed' && to === actor && Owed.worth(world, catalog, what!);
   }
+  // Whether a topic that pays is for something done (a cart righted, a band put down, a thing brought back), and not
+  // on offer to whoever has heard of it, has the coin or comes on the day: an advance on a job, a digger's first pay.
+  static due(module: Module, topic: string): boolean {
+    return this.done(module.actions.find(a => a.id === topic)?.requires);
+  }
+  private static done(p: Predicate | undefined): boolean {
+    switch (p?.kind) {
+      case 'and': return this.done(p.left) || this.done(p.right);
+      case 'call': return !this.open.has(p.name) && !(p.name === 'at' && ['actor', 'party'].includes(p.args[0]!));
+      case 'not': return p.value.kind === 'call' && p.value.name === 'able';
+      case 'compare': return p.left.kind === 'call' && !p.left.args.some(x => ['clock', 'gold'].includes(x));
+      default: return false;
+    }
+  }
+  private static readonly open: ReadonlySet<string> = new Set(['able', 'distinct', 'knows', 'capable', 'lowly']);
   // A thing given that is worth something: a treasure, or of a kind the catalog prices.
   private static worth(world: World, catalog: ItemCatalog, thing: string): boolean {
     const kind = world.module.relations.some(r => r.name === 'itemKind') ? world.one('itemKind', thing) : undefined;
