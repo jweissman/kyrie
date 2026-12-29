@@ -99,8 +99,8 @@ export class DangerRows {
       promoted: p.put.reduce((n, c) => Math.min(n, at.four.indexOf(c)), Math.min(at.promoted, end)) };
   }
   private static readonly more: Choice = { id: 'place:more', label: 'More…', tone: 'way', command: 'focus:page:1' };
-  // Rows give their places until each act has one, or the page turned to has room for the rest. One blow at most among
-  // them, two being one intention twice (menu-items.md rule 5).
+  // Rows give their places until each act has one, or the page turned to has room for the rest and a blow stands here.
+  // One blow at most among them, two being one intention twice (menu-items.md rule 5).
   private static filled(p: Laying): void {
     while (this.seats(p) < 1 && this.gives(p)) { /* a row put off for each one wanted */ }
     if (p.on.length <= this.seats(p) && [...p.four, ...p.on].filter(this.blow).length < 2) {
@@ -108,9 +108,10 @@ export class DangerRows {
       p.on = [];
       return;
     }
-    while (p.on.length > QuestionPages.acts && (this.seats(p) > 1 || this.gives(p))) {
-      const struck = [...p.four, ...p.own].some(this.blow), at = p.on.findIndex(c => !struck || !this.blow(c));
-      if (at < 0) { break; }
+    for (;;) {
+      const struck = [...p.four, ...p.own].some(this.blow), wants = !struck && p.on.some(this.blow);
+      const at = p.on.findIndex(c => !struck || !this.blow(c));
+      if (!wants && p.on.length <= QuestionPages.acts || at < 0 || !(this.seats(p) > 1 || this.gives(p))) { break; }
       p.own.push(p.on.splice(at, 1)[0]!);
     }
     // None could: a danger's own act goes with the rest of what can be done about them, never the aim's gold for a way.

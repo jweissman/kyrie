@@ -77,14 +77,14 @@ describe('the rest past the four', () => {
     const offer = t.glance.offer!.primary.slice(0, 4).map(o => o.command ?? o.choice);
     expect(first.rows.slice(0, first.promoted).map(r => r.command ?? r.id)).toEqual(offer);
     // No page turned on from the four (doc/design/menu-items.md rule 4: every lens out, the rest a lens away): the
-    // pages past them the lenses' own, the rest three at a time and Back the fourth (OR-8098; OR-8724, the way back
-    // off the rail), the next page, no kind folded into pages of its own.
+    // pages past them the lenses' own, the rest four at a time (OR-8098) and Back no row of them (WayOut), the next
+    // page, no kind folded into pages of its own.
     expect(first.controls).toEqual([]);
     const all = Array.from({ length: first.page.of - 1 }, (_, i) => page(t, i + 1));
-    expect(all.every(p => p.rows.length <= 4 && p.rows.at(-1)?.id === PlaceQuestion.back)).toBe(true);
+    expect(all.every(p => p.rows.length <= 4 && p.rows.every(r => r.id !== PlaceQuestion.back))).toBe(true);
     expect([after.back?.id, after.back?.command]).toEqual([PlaceQuestion.back, 'focus:page:0']);
     expect(after.controls.map(c => c.id)).not.toContain(PlaceQuestion.back);
-    expect(all.flatMap(p => p.rows.slice(0, -1)).filter(r => r.id.startsWith('place:kind:')
+    expect(all.flatMap(p => p.rows).filter(r => r.id.startsWith('place:kind:')
       || /^focus:page:/.test(r.command ?? ''))).toEqual([]);
     // The ways first, every one the four do not lead with behind the row More ways… (28 December, DR-510, OR-13415),
     // the other kinds on the page after.

@@ -60,8 +60,8 @@ class Pages {
   // The buttons of a page that a player chooses a row by: each that names an engine's row or an act.
   static chosen(html: string): { cls: string; id: string }[] {
     return [...html.matchAll(/<button\b([^>]*)>/g)].map(m => m[1]!).filter(a => /\sdata-(choice|act|control)="/.test(a))
-      // What a talk is left by is a mark of the page's corner, beside the game's own, and no row (TalkAway, DR-332).
-      .filter(a => !/\sdata-control="talk-away"/.test(a))
+      // What a talk is left by is a mark of the page's corner, beside the game's own, and no row (PageAway, DR-332).
+      .filter(a => !/\sdata-control="page-away"/.test(a))
       .map(a => ({ cls: /\sclass="([^"]*)"/.exec(a)?.[1] ?? '',
         id: /\sdata-(?:choice|act)="([^"]*)"/.exec(a)?.[1] ?? `(${/\sdata-action="([^"]*)"/.exec(a)?.[1] ?? ''})` }));
   }

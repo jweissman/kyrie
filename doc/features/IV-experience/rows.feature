@@ -1002,10 +1002,10 @@ Feature: Rows, lenses and the frame
     In: Interface › The question's controls
     Test: holds the four alone on the first page, no More…, the rest a lens away, alike in every client
 
-  Scenario: the way back the fourth row, never on the rail, nor the person lens
+  Scenario: the way back no row of a page turned to, and never on the rail; the person lens on it
     Spec: test/small/way-back-on-the-compass.test.ts
     In: the way back and the person lens
-    Test: the way back the fourth row, never on the rail; the person lens on it
+    Test: the way back no row of a page turned to, and never on the rail; the person lens on it
 
   Scenario: is the way the company came into a site, on the first page
     Spec: test/small/way-back-on-the-compass.test.ts
@@ -1158,7 +1158,7 @@ Feature: Rows, lenses and the frame
   Scenario: Back and Yourself out of the four: a way back on the compass, the person lens from the start
     Spec: test/small/way-back-on-the-compass.test.ts
     In: the way back and the person lens
-    Test: the way back the fourth row, never on the rail; the person lens on it
+    Test: the way back no row of a page turned to, and never on the rail; the person lens on it
     Wanted: Back becomes an icon on the place's way back (a nav path), found from the compass; Yourself becomes the person lens again, given from the beginning. Both made in the engine's question (the frame controls of four-1215), every client alike. Acceptance: the four rows hold only the place's own acts at every size; a fragment proves the way back is offered on the compass and the person lens at the first page | the owner, 11 December (asks/2026-12-11-resting-scene.md (archived: docs-decisions-2026-12-28))
     Status: closed (12 Dec, back-1219, landed in batch5): the way back an icon beside the compass (place:back; a site's way in, place:came), the person lens (place:self) from the first page holding the company's own acts; neither among the four, on every client; its first half taken back by OR-8724 (19 Dec: the owner, 18 December, "There should be no 'back' icon in the rail"): the way back the last of the rows again, the person lens kept, by a glyph of its own
 

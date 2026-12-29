@@ -18,7 +18,7 @@ interface Standing { four: readonly Choice[]; room: number; rest: readonly Choic
 // behind More ways…, the road out had been under "Ways and time ›", the row below it (OR-13415).
 export class WaysRow {
   static readonly id = OnwardRows.id;
-  // Asked for on two pages where that will do: two and More…, then three.
+  // Asked for on two pages where that will do: three and More…, then four.
   static readonly most = 2 * QuestionPages.acts - 1;
   // And on three where a third takes the last of them off the page after: a village's green has six past its first page
   // (its smithy, church, gate and woods, and the two ways out of it).
@@ -49,7 +49,7 @@ export class WaysRow {
     return [...ways.values()];
   }
   // These with the ways on not yet taken first, on the page it asks them by, so that none is further than two presses
-  // (OR-10864): three and Back, or two and More…. The others are left to the place's own pages where that is so of the
+  // (OR-10864): four, or three and More…. The others are left to the place's own pages where that is so of the
   // three alone; undefined, where it is of none. many: more are open than two pages could have.
   static near(gathered: readonly Choice[], onward: readonly Choice[], many: boolean): Choice[] | undefined {
     const on = gathered.filter(c => onward.includes(c));

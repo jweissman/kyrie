@@ -20,7 +20,8 @@ import { Held } from './stage/held';
 import type { Lens } from '../../src/presentation/glance-types';
 import { TalkLines } from '../../src/frame/talk-lines';
 import { TalkQuestion } from '../../src/frame/talk-question';
-import { PlaceQuestion, type PlaceAsked } from '../../src/frame/place-question';
+import { PlaceQuestion } from '../../src/frame/place-question';
+import { WayOut } from '../../src/frame/way-out';
 import { ThingAsked } from '../../src/frame/thing-asked';
 import { Focusing } from '../../src/session/focus';
 import { Grave } from '../../src/presentation/grave';
@@ -407,11 +408,6 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
     const focus = s.frame?.question?.focus;
     return focus?.kind === 'talk' ? { kind: 'person', id: focus.with } : { kind: 'place' };
   }
-  // What the engine asks in place of the four (Focus.asking), while the scene is what is shown.
-  private get asked(): PlaceAsked | undefined {
-    const q = this.state.frame?.question;
-    return q?.focus.kind === 'place' && q.focus.asking ? q.place : undefined;
-  }
   // Automation (kyrieMono.act): a command done by its id, as choosing it would, and timed as a choice is.
   readonly act = (command: string, said: string) => {
     if (this.state.pending || !this.state.frame) { return; }
@@ -583,8 +579,9 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
     else if (s.outdoors && s.charted?.id) { app.setState({ charted: undefined }); }
     else if (s.view !== 'here') { app.setState({ view: 'here', cursor: 0 }); }
     else if (app.attention.kind === 'person' && app.menu.talk) { app.choose(TalkQuestion.away); }
-    // From what is asked in place of the four (a thing's acts, a riddle's words), by its own way back.
-    else if (app.asked?.back) { app.choose(app.asked.back); }
+    // From a page of the place turned to, or what is asked in place of the four (a thing's acts, a riddle's words), by
+    // the engine's own way out of it.
+    else if (WayOut.back(s.frame?.question)) { app.choose(WayOut.back(s.frame?.question)!); }
     // The rail's talk lens, open over the place: put away as its mark puts it away (OR-7131: it was passed over, and
     // Escape with it open brought up the aside). Never in a fight, whose page draws no rail: the lens is kept through
     // one begun where it was open, and the press would have done nothing to be seen.
@@ -693,7 +690,7 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
       // The engine's question at the place: the rows it asks, the four first (PlaceQuestion), which the page draws.
       ...frame?.question?.place ? { asked: frame.question.place.rows.map(MenuModel.shape), lit: frame.question.place.lit } : {},
       // The thing, or the riddle, asked in place of the four (Focus.asking), where one is.
-      ...this.asked ? { asking: frame?.question?.focus.kind === 'place' && frame.question.focus.asking } : {},
+      ...frame?.question?.focus.kind === 'place' && frame.question.focus.asking ? { asking: frame.question.focus.asking } : {},
       // A place at a glance: how the company came, what it leads with and why, the ways it rows; where the rest is drawn;
       // and a choice chosen once that asks again before it is done.
       ...frame?.leaf.glance && menu.sheets && s.view === 'here' && this.attention.kind === 'place' && !frame.combat

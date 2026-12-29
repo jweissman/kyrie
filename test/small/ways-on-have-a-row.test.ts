@@ -2,6 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { WaysShown } from '../support/ways-shown';
 import { OnwardRows } from '../../src/frame/onward-rows';
+import { WayOut } from '../../src/frame/way-out';
 import { PlaceQuestion, type PlaceAsked } from '../../src/frame/place-question';
 import { CompanyRecall } from '../../src/presentation/company-recall';
 import { LeadsOn } from '../../src/presentation/leads-on';
@@ -39,14 +40,16 @@ describe('the ways on from a room of a site', () => {
     expect(WaysShown.lost(t)).toEqual([]);
     expect(page.rows.length).toBeLessThanOrEqual(PlaceQuestion.room);
     expect(page.rows.at(-1)?.label).toBe('Back to the fell');
-    // Turned to, the ways are its first rows, and Back is its last.
+    // Turned to, its rows are ways, and Back is none of them (WayOut).
     const more = page.rows.find(r => r.id === OnwardRows.id);
     if (more) {
       const turned = WaysShown.on(t, more)[0]!;
-      expect([turned.rows.length <= PlaceQuestion.room, turned.rows.at(-1)?.label]).toEqual([true, 'Back']);
+      expect(turned.rows.length).toBeLessThanOrEqual(PlaceQuestion.room);
+      expect(turned.rows.map(r => r.id)).not.toContain(PlaceQuestion.back);
+      expect(WayOut.of({ place: turned })).toMatchObject({ label: 'Back', command: 'focus:place' });
     }
   });
-  // With the lenses out too, the page they are turned to is four to press at most, Back and a counted More… among them:
+  // With the lenses out too, the page they are turned to is four to press at most, a counted More… among them:
   // three ways, Back and a Next page beside them had been five (OR-11020; the old woods on s0).
   it.each([4, 5, 6, 7].map(n => [n]))('turned to with the lenses out, %i of them are four to press at most', async n => {
     const t = await Page.in(n), glance = { ...t.glance, lenses: { place: { promoted: [], rest: [] },

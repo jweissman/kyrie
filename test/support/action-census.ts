@@ -35,9 +35,10 @@ export class ActionCensus {
   // extra large and centered") is the one rack of its own height.
   // How one presents is asked by three large cards (the owner, 28 December: "basically just those three as large
   // cards"; OR-13304), their size held by test/presenting-cards-browser.
+  // The × a page is gone back from by is a mark in its corner, and no row (the owner, 17 December; WayOut, DR-540).
   // A note of the company's own encyclopedia is a card of its book, as the encyclopedia's four are (Notebook, OR-5141).
   static readonly shaped = '.card, .figure-card, .note-card, .person, .creature, .lens-tile, details.how > summary, '
-    + '.title-menu.simple .way-in, .large-cards';
+    + '.title-menu.simple .way-in, .large-cards, .page-away';
   static uneven(page: Page, surface: string): Promise<Stray[]> {
     return page.evaluate(({ surface, shaped }) => {
       const h = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--choice-h')) || 46;

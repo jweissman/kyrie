@@ -13,22 +13,23 @@ not yet built.
 
 ## What a menu action item is
 
-Anything pressable on a page that changes the world, changes what the engine is asking, or leaves it: an act, a way,
-Back, More…, Leave, Not now, Trade, the way the company came. Not menu action items, and never able to change the
-world: a lens mark, the diamond, a likeness, a book, a row's second look, a key.
+Anything pressable on a page that changes the world, or changes what the engine is asking: an act, a way, More…, Not
+now, Trade, the way the company came. Not menu action items, and never able to change the
+world: the way out of a page (rule 3), a lens mark, the diamond, a likeness, a book, a row's second look, a key.
 
 ## The rules
 
 1. **One source.** Every menu action item on a page is a row of the engine's question for that page, drawn in its
    order. A client draws exactly those rows in one menu, and nothing else: no controls beside them, no rows unfolded
    under a row, no row in the told column. Every client the same: the painted page, the Spectrum, the terminal.
-2. **Four.** A page shows at most four menu action items, everything counted: Back, More…, owed speech, Trade. The leave
-   of a talk, and going back from its trade, are no items (DR-332): each client draws them apart, the page an × in the
-   corner and Escape, the Spectrum a cross in its console line, the terminal its back. Either is a row only where there
-   is nothing else to say or do, or where the aim's gold is where it goes.
-3. **Back is the fourth.** Where there is somewhere to go back to (a page turned, a focus or a kind opened,
-   aiming, a step of creation, the way into an enclosed site), the rows are at most three acts and Back,
-   fourth. Where there is none, there is no Back. Back is never on the rail.
+2. **Four.** A page shows at most four menu action items, everything counted: More…, owed speech, Trade, and Back where
+   it is a row (rule 3).
+3. **The way out of a page is no row of it** (DR-332, DR-540): the leave of a talk, back from its trade, back from a page
+   of a place turned to, and out of what is asked in place of the four. It is the engine's (WayOut), and each client
+   draws it apart, always in view: the page an × in the corner and Escape, the Spectrum a cross in its console line, the
+   terminal its back, the runner its page.back. It is a row only where the page has nothing else to press, or where the
+   aim's gold is where it goes. The way the company came into an enclosed site is a way, and a row, the last. A lens, a
+   fight's hand and a step of creation still have Back as their fourth row (OR-13423). None of these is ever on the rail.
 4. **The four are the top-weighted.** In the default view the rows are the engine's offer: the urgent first, then the
    aim's next step, then the rest by weight. The default view has no More…: everything else is reached through a lens.
 5. **The four are four different things to do** (the owner, 15 December: "each … a different intention category, or a
@@ -53,8 +54,9 @@ world: a lens mark, the diamond, a likeness, a book, a row's second look, a key.
    again only if the engine hints it. But shopkeepers are an obvious example"). A page may show a long list only when
    its question says so (a list hint), never by a client's choice. Today two kinds of page earn one: a shopkeeper's
    wares (buying and selling apart, OR-8628) and an instrument before play (the sky's twelve signs, a draw of cards).
-   The list is one item among the page's four, its entries chosen within it, the turn to the trade's other side beside it. Any new list hint is a
-   ruling's, not a builder's, and the census counts the pages that carry one, so that it stays sparing.
+   The list is one item among the page's four, its entries chosen within it, the turn to the trade's other side
+   beside it. Any new list hint is a ruling's, not a builder's, and the census counts the pages that carry one, so that
+   it stays sparing.
 11. **Every item has a label**, nonempty and intelligible; colour only on its indicator.
 
 ## Calls made on the rulings' contradictions
@@ -89,14 +91,14 @@ world: a lens mark, the diamond, a likeness, a book, a row's second look, a key.
   the way out of it. Moving the leave fourth raised the repetition census's wanderer (told 23 to 30): a walker that
   presses the last row asks the talk round again.
 - **A focus asked in place of the four** (a riddle's words: OR-1301, OR-9020) turns its pages by a counted More… row,
-  never a control beside the rows: two of its words, More… and Back where a page follows, three and Back on the last.
+  never a control beside the rows: three of its words and More… where a page follows, four on the last.
 - **More ways… on the first page** (the lead's brief, 28 December; OR-10864): in a room of a site, each open way on not
   yet taken has a row of its own among the four; where they do not all fit, one counted row, More ways…, names those left
-  out and turns to a page of them, Back its fourth. It is a kind of row, not a turn to the rest of the page, so rule 4
+  out and turns to a page of them. It is a kind of row, not a turn to the rest of the page, so rule 4
   stands for everything else. It never takes the place of the aim's gold, of a danger or of the way back. A way into an
   adventure only heard of is none of these ways: it comes after the place's own, a lens away (OR-10726, OR-11022).
 - **Letting time pass is one row** (28 December; OR-13284, after OR-8658's time mark): Wait…, or Wait or rest… where one
-  can sleep, asks for how long in place of the four, three ways and Back. Ten minutes are asked only where no hour can
+  can sleep, asks for how long in place of the four, three ways at most. Ten minutes are asked only where no hour can
   be sat out, and until dark not behind a rest; the night sky is one of the ways, once a night.
 - **A place is two pages where that can be** (28 December; OR-13284, DR-510): of a place with more rows than two pages
   hold, the ways the first page does not lead with are behind one row of that page, More ways…, which names them and

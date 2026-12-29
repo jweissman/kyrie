@@ -13,6 +13,7 @@ import { AskedRows } from '../support/asked-rows';
 import { PageCensus } from '../support/page-census';
 import { WorldStage } from '../../web/reader/stage/world-stage';
 import { ZxPlay } from '../../web/reader/spectrum/zx-play';
+import { WayOut } from '../../src/frame/way-out';
 import { ReaderApp } from '../../web/reader/reader-app';
 import type { Focus } from '../../src/session/focus';
 import type { Choice } from '../../src/presentation/choice-list';
@@ -87,7 +88,8 @@ describe('a thing of several acts, looked at', () => {
     expect([into.label, into.command]).toEqual(['Look at Fly', `focus:ask:${fly.id}#look`]);
     await t.perform(into.command!);
     const asked = framed(t.look()).question!.place!;
-    expect(asked.rows.map(r => r.command)).toEqual([...fly.choices.flatMap(c => c.command ?? []), 'focus:place']);
+    expect(asked.rows.map(r => r.command)).toEqual(fly.choices.flatMap(c => c.command ?? []));
+    expect(WayOut.of({ place: asked })?.command).toBe('focus:place');
   });
   // The Spectrum had drawn a page of its own for a thing, which said the thing's words and never what came of an act
   // done to it ("Gather up the coins" told only after Back: OR-2961).
@@ -96,7 +98,8 @@ describe('a thing of several acts, looked at', () => {
     await t.perform('focus:ask:t__cards#look');
     const parts = ZxPlay.scene(PageCensus.app(framed(t.look())));
     expect(parts.lines!.filter(l => l.kind === 'says').map(l => l.text)).toEqual(['The cards lie dealt.']);
-    expect(parts.rows!.map(r => r.label)).toEqual(['Turn a card', 'Gather the cards', 'Back']);
+    expect(parts.rows!.map(r => r.label)).toEqual(['Turn a card', 'Gather the cards']);
+    expect(parts.rail!.map(r => [r.label, r.glyph])).toContainEqual(['Back', 'away']);
     await t.perform(framed(t).question!.place!.rows[0]!.command!);
     const after = ZxPlay.scene(PageCensus.app(framed(t.look())));
     expect(after.lines!.map(l => l.text).join(' ')).toContain('One more card is turned.');

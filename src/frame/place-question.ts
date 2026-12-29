@@ -54,9 +54,10 @@ export interface PlaceAsked {
   // An opener's focus asked in place of the four, said above its rows (the speaking door's riddle: OR-1301).
   says?: string;
   // The way back: the page before, out of a focus asked in place of the four, or on the first page the way the company
-  // came into a site (Glance.back); none where there is nowhere to go back to. The fourth of the rows, their last
-  // (doc/design/menu-items.md rule 3; OR-8724, the owner, 18 December: "There should be no 'back' icon in the rail"),
-  // never on the rail; said here too for the clients that type it (the terminal's back, the runner's page.back).
+  // came into a site (Glance.back); none where there is nowhere to go back to. The way the
+  // company came is the last of the rows; the others are no row, and each client draws them as its own way out
+  // (WayOut, DR-540), never on the rail (the owner, 18 December: "There should be no 'back' icon in the rail"); said
+  // here for the clients that type it (the terminal's back, the runner's page.back).
   back?: Choice;
   // The person lens (OR-8198; the owner: "'Yourself' I think just becomes the person lens again"): the company's own
   // acts (its page, its waits, a thing it carries used) on a page of their own, out of the four's frame and never
@@ -121,14 +122,14 @@ export class PlaceQuestion {
     const says = all.length ? about : [about, ...this.closed(opener)].filter(Boolean).join(' ');
     const first = all.filter(c => this.staked(c) || !!c.cast && all.some(o => this.staked(o) && this.same(o, c)));
     const rows = [...first, ...all.filter(c => !first.includes(c))];
-    // Four at a time, everything counted (OR-9020; doc/design/menu-items.md rules 2 and 3): its words and tries, More…
-    // where a page follows, and Back to the four (focus:place) or the page before, fourth. The turn is a row of the
-    // page, never a control beside it.
+    // Four at a time, everything counted (OR-9020; doc/design/menu-items.md rules 2 and 3): its words and tries, and
+    // More… the fourth where a page follows. The turn is a row of the page, never a control beside it. Back to the four
+    // (focus:place) or the page before is no row (WayOut).
     const asked = this.pager(menu, { pages: this.leaves(rows).map(r => ({ rows: r, label: '' })), page, promoted: 0,
       out: BoxRow.within(id) ? `focus:ask:${BoxRow.within(id)!}` : 'focus:place' });
-    const turn = asked.controls.find(c => c.id === this.more), acts = asked.rows.filter(r => r !== asked.back);
+    const turn = asked.controls.find(c => c.id === this.more);
     const counted = turn ? { ...asked, controls: asked.controls.filter(c => c !== turn),
-      rows: [...acts, { ...turn, label: this.further }, ...asked.back ? [asked.back] : []] } : asked;
+      rows: [...asked.rows, { ...turn, label: this.further }] } : asked;
     const on = { ...counted.page, at: counted.page.at + 1, of: counted.page.of + 1 };
     return RowLit.on(this.greyed(frame, { ...counted, page: on,
       ...says ? { says: this.unsaid(frame, says) } : {} }));
@@ -146,11 +147,11 @@ export class PlaceQuestion {
   }
   // The turn to a focus's next page, a row among its four (rule 2: More… counted).
   static readonly further = 'More…';
-  // A focus's rows cut into pages of four with Back: three where the rest fit, else two and More….
+  // A focus's rows cut into pages of four: four where the rest fit, else three and More….
   private static leaves<T>(rows: T[]): T[][] {
     const out: T[][] = [];
     let rest = rows;
-    for (; rest.length > this.room - 1; rest = rest.slice(this.room - 2)) { out.push(rest.slice(0, this.room - 2)); }
+    for (; rest.length > this.room; rest = rest.slice(this.room - 1)) { out.push(rest.slice(0, this.room - 1)); }
     return [...out, rest];
   }
   // What a focus reads out, less the sentences the scene has just told (the speaking door's "A door of one grey stone
@@ -192,10 +193,10 @@ export class PlaceQuestion {
   }
   // The question's pages turned by the frame's quiet control (OR-8098; the owner, 9 December: "we should _never_
   // show more than four items, even including 'Back' or 'something else...'"): never a row, and never counted in the
-  // four. Next page while there is one in its run (the place's pages, or the person lens's own). Back is the way back,
-  // the last of the rows (OR-8724; doc/design/menu-items.md rule 3: "Back is the fourth"), never on the rail: to the
-  // page before, out of the person lens's pages or a focus asked in place of the four (out), or from the first page the
-  // way the company came (came), where no row already goes that way. chain: how many
+  // four. Next page while there is one in its run (the place's pages, or the person lens's own). Back is no row
+  // (doc/design/menu-items.md rule 3; WayOut, DR-540), but where the page has nothing else to press: to the page
+  // before, or out of the person lens's pages or a focus asked in place of the four (out). From the first page the way
+  // the company came is a way, and the last of its rows (came), where no row already goes that way. chain: how many
   // pages lead, turned by next; those after them are the person lens's. Next and the person lens marked with the fold
   // of what the pages they turn to hold; the way back only where it is a way (a page turned back is a page's quiet
   // concept, no Atlas colour: the owner, 29 November), and the person lens none while pressed.
@@ -220,7 +221,7 @@ export class PlaceQuestion {
     const rows = [...shown.rows];
     // The company's own, and pages a row turned to, turn on by a counted More…, never a control beside four (rule 2).
     if (turn && own) { rows.push({ ...turn, label: 'More…' }); }
-    if (back && !rows.some(r => r.command === back.command)) { rows.push(back); }
+    if (back && !(to ? rows.some(r => !r.disabled) : rows.some(r => r.command === back.command))) { rows.push(back); }
     return { rows, promoted: n ? 0 : promoted,
       page: { at: n, of: pages.length, top: pages.length, ...self ? { own: chain } : {} },
       controls, ...shown.groups?.length ? { groups: shown.groups } : {}, ...back ? { back } : {},
@@ -274,7 +275,7 @@ export class PlaceQuestion {
     const r = place.controls.find(x => x.id === this.more);
     return r?.command ? { command: r.command, label: r.label, at: place.page.at, of: place.page.of } : undefined;
   }
-  // The way back (PlaceAsked.back), the last of the rows (OR-8724): the terminal's back, the runner's page.back.
+  // The way back (PlaceAsked.back), a row or not: the terminal's back, the runner's page.back.
   static previous(place: PlaceAsked): { command: string; label: string; at: number; of: number } | undefined {
     const b = place.back;
     return b?.command ? { command: b.command, label: b.label, at: place.page.at, of: place.page.of } : undefined;

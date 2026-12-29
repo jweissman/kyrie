@@ -55,14 +55,13 @@ describe('the place at rest', () => {
       const p = page(n), q = p.question!.place!, c = MenuCensus.count(MenuCensus.html(p));
       expect([c.menus, c.promoted, c.rows]).toEqual([1, 0, q.rows.length + q.controls.length]);
       expect(q.rows.length).toBeLessThanOrEqual(4);
-      // The way back the last row (OR-8724, no longer the rail's): to the page before, or from the person lens's to the
-      // four.
+      // The way back no row (WayOut): to the page before, or from the person lens's to the four.
       // Next within its run: the place's pages, or the person lens's.
       const own = asked.page.own!, end = (n < own ? own : asked.page.of) - 1;
       expect(q.controls.map(r => r.command)).toEqual(n < end ? [`focus:page:${n + 1}`] : []);
       expect(q.back?.command).toBe(`focus:page:${n === own ? 0 : n - 1}`);
-      expect(q.rows.at(-1)?.id).toBe(PlaceQuestion.back);
-      expect(q.rows.slice(0, -1).filter(r => r.id.startsWith('place:kind:') || /^focus:page:/.test(r.command ?? '')))
+      expect(q.rows.map(r => r.id)).not.toContain(PlaceQuestion.back);
+      expect(q.rows.filter(r => r.id.startsWith('place:kind:') || /^focus:page:/.test(r.command ?? '')))
         .toEqual([]);
       AskedRows.whole(framed, q.rows.filter(r => r.id !== TimeRow.id)).forEach(r => seen.add(r.id));
       q.rows.forEach(r => { seen.add(r.id); labels.push(r.label); });
@@ -76,7 +75,7 @@ describe('the place at rest', () => {
     const four = new Set(asked.rows.slice(0, 4).flatMap(r => [r.id, r.command]));
     // Its waits by the one row that asks for how long (TimeRow).
     const waits = new Set(MenuTree.question(framed, { kind: 'place', asking: TimeRow.id }).place!.rows.map(r => r.id));
-    expect([seen.has(TimeRow.id), waits.size]).toEqual([true, 4]);
+    expect([seen.has(TimeRow.id), waits.size]).toEqual([true, 3]);
     const missing = framed.question!.resting!.choices.filter(c => !ChoiceKind.time.has(c.does ?? ''))
       .filter(c => !seen.has(c.id) && !four.has(c.id) && !four.has(c.command));
     expect(missing.map(c => c.label)).toEqual([]);

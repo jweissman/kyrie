@@ -23,22 +23,22 @@ export class SheetRail {
       await SetOut.now(page);
       await page.waitForSelector('[data-mode="explore"]', { timeout: 120000 });
     });
-    // A page after the four (OR-8724): Back the last of its rows, the rail without it; then back to the four by it.
+    // A page after the four (DR-540): Back the × in the corner, no row of it; then back to the four by it.
     // The four turn on to no page of their own (menu-items.md rule 4), so it is turned to by its command: the walk had
     // looked for the control since taken away, and nothing after it had been pictured.
-    await cam.step('page-turned', 'A page after the four: Back the fourth row, none on the rail', async () => {
+    await cam.step('page-turned', 'A page after the four: Back the × in the corner, no row', async () => {
       await page.evaluate(() => (window as unknown as { kyrieMono: { act(c: string, s: string): void } }).kyrieMono
         .act('focus:page:1', 'The page after'));
-      await page.waitForSelector('ol.led [data-choice="place:back"]'); await d.settle();
-      await page.locator('ol.led [data-choice="place:back"]').first().scrollIntoViewIfNeeded();
+      await page.waitForSelector('[data-control="page-away"]'); await d.settle();
+      await page.locator('[data-control="page-away"]').first().scrollIntoViewIfNeeded();
     });
-    const back = page.locator('ol.led [data-choice="place:back"]').first();
+    const back = page.locator('[data-control="page-away"]').first();
     if (await back.count()) { await back.click(); await d.settle(); }
     // A thing of several acts looked at (OR-9300): asked in place of the four in the one frame, its words over them,
-    // Back the last of them.
-    await cam.step('thing', 'A thing looked at: its words, its acts and Back, in the one frame', async () => {
+    // Back the × in the corner.
+    await cam.step('thing', 'A thing looked at: its words and its acts, Back the × in the corner, in the one frame', async () => {
       await page.locator('ol.led [data-choice$="#look"]').first().click(); await d.settle();
-      await page.waitForSelector('ol.led [data-choice="place:back"]');
+      await page.waitForSelector('[data-control="page-away"]');
     });
     await d.away();
     // Yourself pressed (the person lens's page): its one glyph lit, its rows, Back to the four.

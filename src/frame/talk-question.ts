@@ -114,11 +114,6 @@ export class TalkQuestion {
   static readonly more = 'talk:more';
   // The place's own rows again, nothing done: what a talk is left by (TalkAsked.dismiss).
   static readonly away: Choice = { id: 'talk:leave', label: 'Leave it there…', tone: 'person', command: 'focus:place' };
-  // What the talk is left by where no row of its page is it: each client's own mark (the page's corner, the Spectrum's
-  // console line, the terminal's back, the runner's rest).
-  static apart(talk: Pick<TalkAsked, 'dismiss' | 'rows'>): Choice | undefined {
-    return talk.rows.some(r => r.id === talk.dismiss.id) ? undefined : talk.dismiss;
-  }
   // The menu a client draws while the focus is a talk: the question's rows, the scene kept whole so that what is said
   // is said to them by name (MenuModel.said).
   static menu(frame: Pick<Frame, 'screen' | 'question'>): Menu | undefined {

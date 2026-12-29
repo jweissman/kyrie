@@ -5,7 +5,8 @@ import { TradeModel } from '../presentation/trade-model';
 import { Typography } from '../presentation/typography';
 import type { Offered } from './runner';
 import { Doable, type Row } from '../presentation/doable';
-import { TalkQuestion, type Question } from '../frame/talk-question';
+import type { Question } from '../frame/talk-question';
+import { WayOut } from '../frame/way-out';
 import type { Choice } from '../presentation/choice-list';
 
 // What can be said to each of the people here, as the engine holds it (MT-18, mt18-grouping.md): a row within a
@@ -76,7 +77,7 @@ export class RunnerTalks {
   }
   // What the talk is left by, where no row of it is (TalkAsked.dismiss, DR-332): beside its rows, in the rest.
   static away({ talk }: Question): Offered[] {
-    const away = talk && TalkQuestion.apart(talk);
+    const away = talk && WayOut.of({ talk });
     return away?.command ? [{ id: away.command, label: away.label, type: 'talk', marks: [], does: away.command,
       aspects: [] }] : [];
   }

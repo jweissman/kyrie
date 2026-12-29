@@ -90,7 +90,7 @@ export class SheetDiffers {
       return d.click(trade);
     }
     // Left by the cross in the corner, where no row of the talk is its leave.
-    const cross = page.locator('[data-control="talk-away"]');
+    const cross = page.locator('[data-control="page-away"]');
     if (id === 'left' && await cross.count()) { return cross.first().click(); }
     if (id === 'shut') { return d.click('.trading .choice-row >> nth=0'); }
     await d.pick(c => row.test(c.id) || row.test(c.label), id);

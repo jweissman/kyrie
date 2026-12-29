@@ -310,10 +310,23 @@ Feature: Conversation held to its focus
       is to be said beside it, or nothing is open to trade
     When: M22-beta, Game
 
+  @OR-13457 @P2 @requirement
+  Scenario: A page of a place turned to is gone back from by the same cross as a talk
+    Wanted: A page of a place turned to, and what is asked in place of the four, are left by the engine's own way out,
+      drawn by each client as leaving a talk is, and Back is no row of theirs, so that such a page has four things to
+      do | OR-13423's second part, split from it; the owner, 17 December (asks/2026-12-17-playtest.md); DR-540
+    Spec: test/small/way-out.test.ts
+    In: the way out of a page
+    Test: is drawn by every client apart from the four things there are to do
+    Status: closed (29 December, back-place-1229): WayOut is the engine's one way out of a page turned to and of what is
+      asked in place of the four, and each client draws it as it draws leaving a talk; Back is a row there only where
+      nothing else can be pressed, and such a page has four things to do
+    When: M22-beta, Game
+
   @OR-13423 @P2 @requirement
   Scenario: A page that is gone back from is left by the same cross as a talk
-    Wanted: Every page of play that is left by dismissing it (a kind or a focus opened, aiming, the pages turned; a trade is OR-13456) is left by the engine's dismiss, drawn by each client as a talk's is, and Back is a row of none of them.
-    How: TalkAsked.dismiss made the question's own, for place, lens and fight, as it is a trade's (OR-13456); each client draws it as it draws the talk's.
+    Wanted: A lens focused and a fight's hand (a kind of move opened, aiming) are left as a talk, a trade (OR-13456) and a page of a place (OR-13457) are, by the engine's own way out drawn by each client in its place, and Back is a row of neither.
+    How: WayOut answers for a lens's page (LensLevel.back) and a fight's hand (FightHand.back) as it does for a talk and a place; their pages get the fourth row.
     Status: open (29 Dec)
     When: M22-beta, Game
 

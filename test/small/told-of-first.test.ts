@@ -7,6 +7,7 @@ import { FourSeats } from '../../src/frame/four-seats';
 import { PlaceRest } from '../../src/frame/place-rest';
 import { RestingPage } from '../../src/frame/resting-page';
 import { PlaceQuestion, type PlaceAsked } from '../../src/frame/place-question';
+import { QuestionPages } from '../../src/frame/question-pages';
 import type { Frame } from '../../src/creation/protocol';
 import type { Choice } from '../../src/presentation/choice-list';
 
@@ -46,7 +47,7 @@ const turn = (p: PlaceAsked) => PlaceQuestion.drawn(p).find(r => r.id === PlaceQ
 // The rows of the pages the first turns on to, in order.
 const past = (first: PlaceAsked, at: (n: number) => PlaceAsked): Choice[] => {
   const from = Number(/\d+$/.exec(turn(first).command!)![0]);
-  return Array.from({ length: first.page.own! - from }, (_, i) => at(from + i)).flatMap(p => p.rows.slice(0, -1));
+  return Array.from({ length: first.page.own! - from }, (_, i) => at(from + i)).flatMap(p => p.rows);
 };
 const at = async () => {
   const t = await Tiny.start(room, { party: [{ name: 'Hild', raceId: 'human', classId: 'warrior' }], pages: true,
@@ -63,7 +64,7 @@ describe('whom a page has just told of', () => {
     expect(theirs.filter(r => !told.some(name => r.label.includes(name)))).toEqual([]);
     expect(rows.slice(told.length).map(r => r.id))
       .toEqual(before.map(r => r.id).filter(id => !theirs.some(r => r.id === id)));
-    expect(read.presses.every(p => p <= 1 + Math.ceil(told.length / 3))).toBe(true);
+    expect(read.presses.every(p => p <= 1 + Math.ceil(told.length / QuestionPages.acts))).toBe(true);
   });
   it('gives them the places its own rows leave empty', async () => {
     const { f, first } = await at(), read = ToldOfPage.read(f)!, names = [...read.four, ...read.named, ...read.behind];

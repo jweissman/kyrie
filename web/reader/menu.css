@@ -202,7 +202,6 @@ ol.led > li.asked-heading:first-child { margin-top: 0; }
 ol.led > li.question-controls { display: flex; justify-content: space-between; gap: var(--row-gap); margin-top: 0; }
 ol.led > li.question-controls > * { flex: 0 1 auto; min-width: 0; }
 ol.led > li.question-controls > [data-choice="place:more"] { margin-left: auto; }
-ol.led > li.question-controls > [data-choice="place:back"] { order: -1; }
 :root :is(.shell, .world-page) ol.led > li.question-controls .choice-row.choice-row.quiet-row { width: auto;
   min-height: 44px; color: var(--dim); background-color: transparent; }
 :root :is(.shell, .world-page) ol.led > li.question-controls .choice-row.choice-row.quiet-row:hover { color: var(--ivory); }

@@ -6,6 +6,7 @@ import type { MenuNode, Told } from '../../src/frame/menu-tree';
 import { FourWords } from '../../src/frame/four-words';
 import type { Promoted } from '../../src/presentation/glance-types';
 import { TalkQuestion } from '../../src/frame/talk-question';
+import { WayOut } from '../../src/frame/way-out';
 
 // To leave somebody is no act of its own (OR-13285): a talk is over with the last thing said in it, or with anything
 // done that is not theirs. A page of it turns to the place's own rows, which does nothing, and where it has a row to
@@ -80,7 +81,7 @@ describe('the rows of a talk', () => {
     expect(Talk.rows(five)).toHaveLength(4);
     // What it is left by is offered on every page, and is a row of none of them (DR-332).
     const pages = [Talk.question(two), Talk.question(five), Talk.question(five, 1)].map(q => q.talk!);
-    expect(pages.map(q => [TalkQuestion.apart(q)?.label, q.rows.some(r => r.label === away)]))
+    expect(pages.map(q => [WayOut.of({ talk: q })?.label, q.rows.some(r => r.label === away)]))
       .toEqual([[away, false], [away, false], [away, false]]);
     // The turn does nothing: she is addressed still, and the way on is the row the place's page lights.
     const done = two.campaign.history.length;
@@ -99,7 +100,7 @@ describe('the rows of a talk', () => {
   });
   it('are never the leave where there is anything to say, though she waits on an answer', async () => {
     const t = await Talk.with(`${road} Initially Assert asks(mabel, party).`), asked = Talk.question(t).talk!;
-    expect([asked.rows.length > 0, asked.dismiss.label, TalkQuestion.apart(asked)])
+    expect([asked.rows.length > 0, asked.dismiss.label, WayOut.of({ talk: asked })])
       .toEqual([true, 'Take your leave', asked.dismiss]);
     await t.perform('t__well');
     expect(Talk.open(t)).toBe(true);

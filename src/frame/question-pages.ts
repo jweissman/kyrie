@@ -9,18 +9,18 @@ export interface Page { rows: Choice[]; label: string; groups?: Group[] }
 // The pages of a question, and how many of them each counted row of the first turns to, in order after it.
 export interface Paged { pages: Page[]; counted: number[] }
 
-// A question's rows cut into its pages (doc/design/menu-items.md rules 2 and 3): three acts a page after the first, its
-// fourth place the way back's. The place's question lays its rest out by these (PlaceQuestion).
+// A question's rows cut into its pages (doc/design/menu-items.md rules 2 and 3): four acts a page after the first, the
+// way back no row of it (WayOut). The place's question lays its rest out by these (PlaceQuestion).
 export class QuestionPages {
-  // The acts a page after the first holds, Back the fourth.
-  static readonly acts = 3;
+  // The acts a page after the first holds.
+  static readonly acts = 4;
   static chunk<T>(xs: T[], per: number): T[][] {
     return Array.from({ length: Math.ceil(xs.length / per) }, (_, i) => xs.slice(i * per, (i + 1) * per));
   }
   // A kind's rows a page at a time under its heading, the first page named by it.
   static of(rows: Choice[], label: string): Page[] { return this.headed(this.chunk(rows, this.acts), label); }
-  // The same where the turn to the next page is a counted row, More… and Back the third and fourth of a page that
-  // another follows: two acts on each, three on the last.
+  // The same where the turn to the next page is a counted row, More… the fourth of a page that another follows: three
+  // acts on each, four on the last.
   static counted(rows: Choice[], label: string): Page[] {
     const before = Math.max(0, Math.ceil((rows.length - this.acts) / (this.acts - 1))) * (this.acts - 1);
     return this.headed([...this.chunk(rows.slice(0, before), this.acts - 1),

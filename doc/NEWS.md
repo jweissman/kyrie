@@ -553,6 +553,8 @@ unchanged: would a player willingly make a fifth expedition?
   before the aim's way out of the town. A job on offer is not led as if it were pay, nor a thing that a story asks for as
   if it were for sale, and a night spent hurt says that the wounds were bound. Whoever speaks to everybody first takes
   thirty-seven presses, and that is still the number to bring down (OR-13283, OR-12946, OR-12947).
+- **A page you turn to is left by the ×** too (More ways…, Wait…, a thing looked at), and has room for four things to do
+  where it had three and Back (OR-13457).
 
 - **A keeper of the village is asked first for what an adventure needs:** who would come along, where there is to go, and
   Trade, on one page as they are met, where the healer's talk had run to five. What else they know waits till you have

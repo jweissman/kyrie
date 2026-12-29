@@ -10,7 +10,7 @@ type Scened = Pick<MenuNode, 'scene'>;
 // third of what a reader turned pages for in a town.
 export class TimeRow {
   static readonly id = 'place:time';
-  // Asked with Back, on one page: no turn behind it.
+  // The three most asked for, on one page: no turn behind it.
   static readonly most = 3;
   private static readonly sleeps = new Set(['rest', 'camp', 'rest_unfed']);
   // What each is for, the most asked for first. A few minutes only where no hour can be sat out (a foe not let be is

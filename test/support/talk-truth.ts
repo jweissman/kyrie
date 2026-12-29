@@ -39,7 +39,7 @@ export class TalkTruth {
   static onward(frame: Frame, id: string, page: number): string | undefined {
     return MenuTree.question(frame, { kind: 'talk', with: id, page, trading: false }).talk?.onward?.id;
   }
-  // The acts each page of their drawer draws, by the page's own ids, the cross that leaves it (TalkAway) among them;
+  // The acts each page of their drawer draws, by the page's own ids, the cross that leaves it (PageAway) among them;
   // none where no talk is drawn for them.
   static pages(frame: Frame, id: string): string[][] | undefined {
     const menu = QuestionMenu.drawn(MenuTree.framed(frame, { kind: 'talk', with: id, page: 0, trading: false }), 'here', []);
@@ -49,7 +49,7 @@ export class TalkTruth {
     const html = (at: number) => renderToStaticMarkup(createElement(TalkStage.View, { app, talk: menu.talk!, at }));
     const first = html(0), of = Number(/more-talk[\s\S]*?\d+ of (\d+)/.exec(first)?.[1] ?? 1);
     return Array.from({ length: of }, (_, at) => at ? html(at) : first)
-      .map(h => [...h.matchAll(/data-act="([^"]*)"|data-control="talk-away"[^>]*data-action="([^"]*)"/g)]
+      .map(h => [...h.matchAll(/data-act="([^"]*)"|data-control="page-away"[^>]*data-action="([^"]*)"/g)]
         .map(m => this.text(m[1] ?? m[2]!)));
   }
   // An attribute's text as written in the markup.

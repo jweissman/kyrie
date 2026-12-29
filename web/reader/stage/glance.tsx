@@ -36,6 +36,7 @@ import { CompassStage } from './compass-stage';
 import { Look } from '../look';
 import { Signs } from '../../../src/presentation/signs';
 import { PageFrame } from '../page-frame';
+import { PageAway } from './page-away';
 import { HeldPlace } from '../held-place';
 import { FourWords, type FourAt } from '../../../src/frame/four-words';
 import type { Depth } from '../../../src/frame/row-depth';
@@ -237,13 +238,14 @@ export class GlanceStage {
   static Paged({ app, draw, rows, controls }: { app: ReaderApp; draw: Draw; rows: Choice[]; controls: Choice[] }) {
     const open = SecondLook.use(app), place = app.state.frame?.question?.place, groups = place?.groups ?? [];
     // An opener's focus asked in place of the four (OR-1301): what it reads out whole, above its rows.
-    return <ol {...PageFrame.slot('menu')} className="led asked-page" aria-label="What you could do now">
+    // What it is gone back from by is no row of it (WayOut), but the corner's ×.
+    return <><PageAway.View app={app} /><ol {...PageFrame.slot('menu')} className="led asked-page" aria-label="What you could do now">
       {place?.says && <li className="focus-said" data-question="says"><Told.Said text={place.says} /></li>}
       {rows.map((r, i) => [...groups.filter(g => g.at === i).map(g =>
         <li key={`heading:${g.label}`} className="asked-heading" data-question="heading" aria-hidden="true">{g.label}</li>),
       <GlanceStage.Asked key={r.id} app={app} draw={draw} row={r} n={i + 1} open={open} />])}
       <GlanceStage.Controls app={app} draw={draw} controls={controls} />
-      <SecondLook.Line app={app} /></ol>;
+      <SecondLook.Line app={app} /></ol></>;
   }
   // The lens turned on at the rail (CN-01, CN-05; the owner, 14 November: "A lens is a change of attention, not a game
   // action or a new location"): Go the places, Look the things, Wait the time, Talk the people. Turning one on is the

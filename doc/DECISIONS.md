@@ -479,7 +479,7 @@ Source: asks/2026-12-15-tethys-company-rail.md (archived: docs-decisions-2026-12
 ### DR-267 · At most four rows, everything counted; every lens out from the start · 2026-12-15 · active
 
 "there should always be a 'back' capability if it exists, but it should just be the fourth menu item". More… and Back… count; a specification of the menu action item is "a crowning achievement of m22"; a ratchet watches a long walk. (OR-8098 closed 21 December on its census)
-Source: asks/2026-12-15-tethys-company-rail.md (archived: docs-decisions-2026-12-28); asks/2026-12-16-playtest-rows-aside-focus.md (archived: docs-decisions-2026-12-28). Supersedes: DR-170, DR-041. Capability: IV-experience/rows.feature. Rows: OR-8627, OR-8629, OR-8098, OR-8667, OR-8626.
+Source: asks/2026-12-15-tethys-company-rail.md (archived: docs-decisions-2026-12-28); asks/2026-12-16-playtest-rows-aside-focus.md (archived: docs-decisions-2026-12-28). Supersedes: DR-170, DR-041. Superseded in part by: DR-540. Capability: IV-experience/rows.feature. Rows: OR-8627, OR-8629, OR-8098, OR-8667, OR-8626.
 
 ### DR-268 · Buying and selling apart, and a trader asks which first · 2026-12-15 · active
 
@@ -3815,6 +3815,11 @@ come to by a budgeted press (DR-510) it still does: the fight is begun as early 
 
 Source: careful-reader-v3-16, P75 to P81. Adds to: DR-386, DR-510. Capability: I-play/fights.feature,
 IV-experience/rows.feature. Rows: OR-13460, OR-13461.
+
+### DR-540 · The way out of a page of a place is no row of it either · 2026-12-29 · active
+
+A page turned to (More ways…, a page after the four, the company's own) and what is asked in place of the four (a thing looked at, how long to wait, a riddle) are left as a talk is: by the × in the corner, Escape, the Spectrum's cross, the terminal's back. Back is a row of them only where nothing else can be pressed, so such a page holds four things to do where it had held three. The way the company came is a way, and stays a row. The owner, 17 December: "it should always be available in the play environment ('back', 'take your leave') without needing a menu item", "with analogous affordances for all clients". It takes the place of DR-267's "just the fourth menu item" there. The trade-off: a player who reads only the rows is not told of the way out in words; the × stands beside the game's own mark on every such page. A lens and a fight's hand follow (OR-13423). The lead's call, and one that can be taken back.
+Source: asks/2026-12-17-playtest.md. Supersedes in part: DR-267. Capability: IV-experience/rows.feature. Rows: OR-13457, OR-13423.
 
 ## Done
 

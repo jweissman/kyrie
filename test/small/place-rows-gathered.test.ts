@@ -48,16 +48,16 @@ describe('the ways to let time pass', () => {
     expect(pages.rows.map(p => p.toSorted())).toEqual([['To Wain Row', 'To the Shambles', 'Wait…']]);
     const asked = pages.asked({ asking: TimeRow.id });
     expect([asked.says, asked.rows.map(r => r.label)])
-      .toEqual(['For how long?', ['Wait an hour', 'Wait and watch, until something changes', 'Wait until dark', 'Back']]);
+      .toEqual(['For how long?', ['Wait an hour', 'Wait and watch, until something changes', 'Wait until dark']]);
   });
   // The night sky is one of them, once a night, and no row of its own.
   it('are an hour, the night sky and until first light after dark', async () => {
     const t = await start(green(2, 0)), asked = () => new Pages(t).asked({ asking: TimeRow.id }).rows.map(r => r.label);
     await t.play('=22:00');
     expect(new Pages(t).rows.flat()).not.toContain('Lie back and watch the sky');
-    expect(asked()).toEqual(['Wait an hour', 'Lie back and watch the sky', 'Wait until first light', 'Back']);
+    expect(asked()).toEqual(['Wait an hour', 'Lie back and watch the sky', 'Wait until first light']);
     await t.play('Lie back and watch the sky');
-    expect(asked()).toEqual(['Wait an hour', 'Wait until first light', 'Wait and watch, until something changes', 'Back']);
+    expect(asked()).toEqual(['Wait an hour', 'Wait until first light', 'Wait and watch, until something changes']);
   });
 });
 describe('an act already begun', () => {
@@ -85,7 +85,7 @@ describe('an act already begun', () => {
 });
 describe('the ways of a place of more rows than two pages hold', () => {
   it('are behind one row of its first page, which names them, each once and one press off', async () => {
-    const pages = new Pages(await start(green(7, 0))), [first] = pages.all;
+    const pages = new Pages(await start(green(8, 0))), [first] = pages.all;
     expect(pages.all.length).toBeLessThanOrEqual(2);
     expect(pages.all.every(p => p.rows.length + p.controls.length <= 4)).toBe(true);
     const more = first!.rows.find(r => r.id === WaysRow.id)!;
@@ -94,14 +94,14 @@ describe('the ways of a place of more rows than two pages hold', () => {
     expect(asked[0]!.says).toBe('Which way?');
     expect(more.note!.split(', ')).toEqual(behind.map(l => l.replace('To ', '')));
     const shown = pages.rows.flat().filter(l => l.startsWith('To '));
-    expect([...shown, ...behind].sort()).toEqual(lanes.slice(0, 7).map(l => `To ${l}`).sort());
+    expect([...shown, ...behind].sort()).toEqual(lanes.map(l => `To ${l}`).sort());
   });
   // On the village's green the gate and the smithy had been behind More ways…, and the road out on the page after it,
   // under "Ways and time ›": two rows for the ways, one above the other (28 December, OR-13415).
   // Six past the first page are the green of every village of the site: they had kept two on the page after.
   it('are every one of them behind that row or before it, and none on the page after', async () => {
     const past = [];
-    for (const [ways, things] of [[5, 2], [6, 1], [7, 0], [7, 1], [8, 0], [8, 1]] as const) {
+    for (const [ways, things] of [[5, 3], [6, 2], [7, 1], [7, 2], [8, 0], [8, 1]] as const) {
       const pages = new Pages(await start(green(ways, things))), [first, ...after] = pages.rows;
       expect(first).toContain('More ways…');
       expect(after.flat().filter(l => l.startsWith('To '))).toEqual([]);
@@ -163,7 +163,7 @@ describe('the ways of a place of more rows than two pages hold', () => {
 describe('what there is to do at a place of more rows than two pages hold', () => {
   // A thing of so many acts, each a row of its own while there is room.
   const desk = (at: string, acts: number) => `Thing desk "a desk" at ${at} { State shut "A desk.". State done "A desk.".
-    ${['Dust', 'Wax', 'Tip', 'Oil'].slice(0, acts).map((x, i) => `Change c${i} "${x} the desk" from shut to done.`)
+    ${['Dust', 'Wax', 'Tip', 'Oil', 'Move'].slice(0, acts).map((x, i) => `Change c${i} "${x} the desk" from shut to done.`)
     .join('\n')} }`;
   const placed = (ways: number, things: number, more = '') =>
     green(ways, things).replace('Company party', `${more}\n  Company party`);
@@ -178,7 +178,7 @@ describe('what there is to do at a place of more rows than two pages hold', () =
     const more = rows.find(r => r.id === GatheredRow.things)!, things = behind(pages);
     expect(pages.asked({ asking: GatheredRow.things }).says).toBe('What do you do here?');
     expect(more.note!.toLowerCase().split(', ')).toEqual(things.map(l => l.toLowerCase()));
-    expect(pages.rows.at(-1)!.slice(-2)).toEqual(['Wait…', 'Back']);
+    expect(pages.rows.at(-1)!.slice(-2)).toEqual(['More to do here…', 'Wait…']);
     expect(rows.map(r => r.label).filter(l => things.includes(l))).toEqual([]);
     expect([...things, ...rows.map(r => r.label)].filter(l => l.startsWith('Pry')).sort())
       .toEqual(['barrel', 'basket', 'chest', 'coffer', 'crate', 'trunk'].map(x => `Pry the ${x} open`));
@@ -187,12 +187,12 @@ describe('what there is to do at a place of more rows than two pages hold', () =
   it('stands act by act where two pages hold it, a thing of several acts behind its one look before anything else', async () => {
     const small = new Pages(await start(placed(2, 0, desk('green', 3))));
     expect(small.rows.flat().filter(l => l.endsWith('the desk'))).toHaveLength(3);
-    const large = new Pages(await start(placed(3, 1, desk('green', 4)))), [look] = large.all.flatMap(p => p.rows)
+    const large = new Pages(await start(placed(3, 1, desk('green', 5)))), [look] = large.all.flatMap(p => p.rows)
       .filter(r => r.id === 't__desk#look');
     expect([large.all.length, look?.command]).toEqual([2, 'focus:ask:t__desk#look']);
     expect(large.rows.flat()).not.toContain('More to do here…');
     expect(large.asked({ asking: look!.id }).rows.map(r => r.label))
-      .toEqual(['Dust the desk', 'Wax the desk', 'More…', 'Back']);
+      .toEqual(['Dust the desk', 'Wax the desk', 'Tip the desk', 'More…']);
   });
   // The ways a page of its own had been turned to for, asked for with it; and no fold behind a fold.
   it('is gathered beside the ways where neither would do alone, and what is behind either is done at a press', async () => {
@@ -210,7 +210,7 @@ describe('what there is to do at a place of more rows than two pages hold', () =
   // Three to talk to and three things to open had Wait… alone on a third page.
   it('has letting time pass behind it too, only where nothing less makes it two', async () => {
     const less = new Pages(await start(placed(2, 6)));
-    const more = new Pages(await start(placed(1, 3, folk('green', friends, false))));
+    const more = new Pages(await start(placed(1, 4, folk('green', friends, false))));
     expect([less, more].map(p => [p.all.length, behind(p).includes('Wait an hour')])).toEqual([[2, false], [2, true]]);
     expect(more.rows.flat()).not.toContain('Wait…');
   });
@@ -250,7 +250,7 @@ describe('what a page leads with first', () => {
     expect(large.length).toBeGreaterThan(2);
     expect(large[0]).toEqual(['To Wain Row', 'To the Wharf', 'Talk to Cyril', 'Talk to Dara']);
     // Behind whoever the page has just told of (OR-13014), and before anything else.
-    const after = large.slice(1).flat().filter(l => l !== 'Back');
+    const after = large.slice(1).flat();
     expect(after.slice(0, after.indexOf('More ways…')).filter(l => !l.startsWith('Talk to '))).toEqual([]);
     expect(after).toContain('More ways…');
   });
@@ -269,7 +269,7 @@ describe('an act done for one of several, at a place of more rows than two pages
     expect([pages.all.length, drinks.map(r => [r.id, r.label, r.note])])
       .toEqual([2, [[id, 'Drink to the health of…', friends.join(', ')]]]);
     expect(pages.asked({ asking: id }).rows.map(r => r.label).sort())
-      .toEqual(['Back', ...friends.map(n => `Drink to the health of ${n}`)]);
+      .toEqual(friends.map(n => `Drink to the health of ${n}`));
   });
 });
 // Whoever went with the company had been a row each of every place it came to (OR-13261).
@@ -286,7 +286,7 @@ describe('whoever goes with the company, at a place of more rows than two pages 
       .toEqual(['Talk among yourselves…']);
     const asked = pages.asked({ asking: GatheredRow.company });
     expect([asked.says, asked.rows.map(r => r.label).sort()])
-      .toEqual(['Who do you talk to?', ['Back', ...talks].sort()]);
+      .toEqual(['Who do you talk to?', talks]);
     const few = await joined(1, 0);
     expect(few.rows.flat().filter(l => l.startsWith('Talk '))).toEqual(['Talk to Cyril']);
   });

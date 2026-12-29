@@ -25,7 +25,7 @@ import { RowDepths } from './row-depths';
 import { SecondLook } from './second-look';
 import { SceneSurface } from './scene-surface';
 import { Scenery } from '../../../src/ui/scenery';
-import { TalkAway } from './talk-away';
+import { PageAway } from './page-away';
 import { TalkScroll } from './talk-scroll';
 import { Scrolled } from './scrolled';
 import type { Depth } from '../../../src/frame/row-depth';
@@ -71,7 +71,7 @@ export class TalkStage {
     const on = q.trading ? undefined : q.onward, onMark = on && Fold.mark(drawn(on), gilded), before = a + q.shown.length;
     // Four acts in view (the owner's ruling 2): any answer owed, then what can be said and Trade, a page at a time, and
     // the way on; each row's key is its place, 1 to 4. The turn to the place's own rows is the × in the corner, on
-    // every page (TalkAway; the owner, 17 December, DR-332), and Escape: a row only where there is nothing else to say
+    // every page (PageAway; the owner, 17 December, DR-332), and Escape: a row only where there is nothing else to say
     // or do.
     return (
       <PageFrame.View kind="talk" className="talk" body="dialogue" apart
@@ -79,7 +79,7 @@ export class TalkStage {
         header={<TalkStage.Speaker app={app} name={name} role={role} />}
         narrative={<TalkStage.Lines lines={q.lines} pending={s.pending?.said} ready={Moments.ready(frame.screen)} app={app} />}
         menu={<div className="answer">
-            <TalkAway.View app={app} q={q} />
+            <PageAway.View app={app} />
             <div className="choosing">
               {q.trading ? <TalkStage.Trading app={app} q={q} draw={draw} /> : <>
                 {who.recruit && <TalkStage.Recruit recruit={who.recruit} coin={frame.screen.purse.coin} />}
@@ -105,7 +105,7 @@ export class TalkStage {
               {/* Each marked by the engine's question as the Spectrum's are (TalkQuestion.marks: Back by what is to be said
                   beside the trade, the leave by the aim's step beyond the talk, OR-7363), never neutral by the page. */}
               {/* While trading, the turn to the trade's other side before going back, where that is a row (it is the × in
-                  the corner else: TalkAway, OR-13456); in a talk the leave, then the page turned below the acts, which run 1 to 4
+                  the corner else: PageAway, OR-13456); in a talk the leave, then the page turned below the acts, which run 1 to 4
                   without a gap (M22's review: 1, 2, 3, the pager, 4). Each marked by the fold of what it turns to
                   (AT-07 §5 step 3): the other side of the trade, and the topics not in view. */}
               {on && <li className={`way-on${onMark?.tone ? ' marked' : ''}`}><ChoiceRow.Act choice={on} draw={draw}

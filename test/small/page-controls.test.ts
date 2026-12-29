@@ -47,7 +47,7 @@ const allowed: Record<string, [string, Why][]> = {
   'web/reader/game-mark.tsx': [['game-mark', 'way out']],
   // What a talk is left by (TalkAsked.dismiss, the engine's; the owner, 17 December: "it makes sense for there to be an
   // 'x' in the upper-right corner during conversation"; DR-332), where a row of its four had been.
-  'web/reader/stage/talk-away.tsx': [['talk-away', 'way out']],
+  'web/reader/stage/page-away.tsx': [['page-away', 'way out']],
   // The title's rail (OpeningPages.rail, OR-4850): Options and the encyclopedia, the engine's rows with their own acts,
   // drawn as the owner asked, marks at the corner and never rows.
   'web/reader/title-page.tsx': [['skip', 'before play'], ['title-mark', 'before play']],

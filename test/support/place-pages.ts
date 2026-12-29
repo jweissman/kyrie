@@ -4,14 +4,14 @@ import { Rail } from './rail';
 // The place at rest is one menu (OR-1490): its four, and with every lens out (OR-8629) nothing turned on from them
 // (doc/design/menu-items.md rule 4: the default view has no More…), the rest a lens away; where no lens is out (the
 // pitch dark), the rest of the scene's rows a page at a time, turned on by the question's control (PlaceQuestion); the
-// way back the last of the rows (OR-8724) and the company's own rows the person lens's page, on the rail (OR-8198).
+// way back the × in the corner (WayOut) and the company's own rows the person lens's page, on the rail (OR-8198).
 // A spec looks for a row there as a player does, back to the first page, then turning any pages on, then through each
 // lens; true once the selector has something on it, false where none holds it.
 export class PlacePages {
   static readonly more = '[data-choice="place:more"]';
-  // The way back as it turns a page: the last of the rows (OR-8724; on the first page inside a site the way the
-  // company came, place:came, an act that moves it, never pressed in seeking).
-  static readonly back = '[data-choice="place:back"]';
+  // The way back as it turns a page: the × in the corner (WayOut; on the first page inside a site the way the company
+  // came, place:came, is an act that moves it, never pressed in seeking).
+  static readonly back = '[data-control="page-away"][data-action="place:back"]';
   static readonly backable = PlacePages.back;
   static readonly came = 'place:came';
   // The person lens (OR-8198), the company's own page, given from the first page.

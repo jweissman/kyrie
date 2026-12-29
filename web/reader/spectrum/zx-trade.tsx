@@ -36,7 +36,7 @@ export class ZxTrade {
       ...ZxPlay.toast(frame), ...ZxPlay.asked(frame),
       ...who.portrait ? { picture: ZxPainting.sitter(ZxPainting.sitting(who.id, who.portrait.large, s.seed), who.portrait) }
         : ZxPlay.picture(frame),
-      lines: [...heard, ...ZxTrade.said(t.buys, t.refused)], rows, lit: 0, back: app.back, ...ZxPlay.away(app, t),
+      lines: [...heard, ...ZxTrade.said(t.buys, t.refused)], rows, lit: 0, back: app.back, ...ZxPlay.away(app),
       ...s.pending ? { busy: ZxPlay.busy(s.pending.said) } : {} };
   }
   // A row of the trade: a ware's words, how few are left, its price; a sale's words and what it fetches; quiet and

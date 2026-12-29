@@ -87,13 +87,16 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('play held to the screen', () => {
       // shouldn't start scrolled"): the leave had been brought into view here, and the first of what is said put off
       // the top by it.
       expect(await Frame.inView(page, '.dialogue .line >> nth=0')).toBe(true);
-      // His answer goes on: asked to, and the leave is still in view.
+      // The leave is in view while there is more to ask; asked to go on, the page still does not scroll, and the talk
+      // is over with his last answer (OR-13285), nothing left on the page to put away.
+      expect(await Frame.inView(page, '.page-away')).toBe(true);
       const on = (await driver.inspect()).choices.find(c => /to go on$/.test(c.label));
       if (on) { await driver.pick(c => c.id === on.id, 'him to go on'); }
-      expect([(await MonoBrowser.metrics(page)).scroll, await Frame.inView(page, '.talk-away')])
-        .toEqual([false, true]);
+      const talking = (await driver.inspect()).mode === 'talk';
+      expect([(await MonoBrowser.metrics(page)).scroll, await page.locator('.page-away').count()])
+        .toEqual([false, talking ? 1 : 0]);
       // A book is a page of its own under the head, scrolled within itself.
-      await driver.back();
+      if (talking) { await driver.back(); }
       await driver.mode('c');
       expect([(await driver.inspect()).mode, (await MonoBrowser.metrics(page)).scroll]).toEqual(['party', false]);
       expect(errors).toEqual([]);
@@ -118,7 +121,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('play held to the screen', () => {
       return { foot: innerHeight - d.bottom < 40, said: l.scrollHeight - l.clientHeight <= 1,
         replies: shown > 0 && shown <= 3 && !!document.querySelector('.dialogue .more-talk') };
     });
-    expect([talk, await Frame.inView(page, '.talk-away')])
+    expect([talk, await Frame.inView(page, '.page-away')])
       .toEqual([{ foot: true, said: true, replies: true }, true]);
     expect(errors).toEqual([]);
     await page.close();

@@ -4,6 +4,7 @@ import type { Menu } from '../../src/frame/menu-model';
 import { QuestionMenu } from '../../src/frame/question-menu';
 import { TalkQuestion, type Question } from '../../src/frame/talk-question';
 import { PlaceQuestion } from '../../src/frame/place-question';
+import { WayOut } from '../../src/frame/way-out';
 import { MenuTree } from '../../src/frame/menu-tree';
 import { QuestionAsked } from '../../src/frame/question-asked';
 import { PlaySession, type SessionCheckpoint } from '../../src/session/play-session';
@@ -159,8 +160,8 @@ export class ThreeClients {
     const others = place ? PlaceQuestion.others(place).filter(r => !had.has(r.command))
       .map(r => [r.command, aspects(r.id).map(String).sort()]) : [];
     const first = four.filter(r => !own.has(r.command!)).map(r => [r.command!, aspects(r.id).map(String).sort()]);
-    // What a talk is left by where no row is it: each client's own mark, the page's in its corner (TalkQuestion.apart).
-    const away = talk && TalkQuestion.apart(talk);
+    // What a talk is left by where no row is it: each client's own mark, the page's in its corner (WayOut).
+    const away = talk && WayOut.of({ talk });
     return Object.fromEntries([...kinds, ...drawn, ...first, ...others, ...away ? [[away.command, []]] : []]);
   }
   private terminalRows(at: ReturnType<ThreeClients['terminalAsked']>): Record<string, string[]> {

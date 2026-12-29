@@ -90,7 +90,7 @@ describe('one question on the frame', () => {
     expect(QuestionMenu.drawn(frame, 'company', [], { member: 'nobody' }).page)
       .toEqual(SheetMenu.character(t.screen, books!.company[first]!.sections, {}, books!.notes)!);
     const tablet = /^(.+)#look$/.exec(resting.choices.find(c => /tablet#look$/.test(c.id))!.id)![1]!;
-    expect(Drawn.thing(frame, tablet).at(-1)?.label).toBe('Back');
+    expect(Drawn.thing(frame, tablet).at(-1)?.label).toBe('Read the strokes on the wax tablet');
     await Played.perform(t.session, `focus:talk:${t.screen.people[0]!.id}`);
     const talking = asked(t).frame;
     expect(QuestionMenu.drawn(talking, 'here', [])).toEqual(TalkQuestion.menu(talking)!);

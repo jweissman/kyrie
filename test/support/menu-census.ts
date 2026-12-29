@@ -192,15 +192,15 @@ export class MenuCensus {
     return Array.from({ length: first.page.of }, (_, n) => MenuTree.question(frame, { kind: 'place', page: n }).place)
       .flatMap((q, n) => {
         if (!q) { return []; }
-        // The way back is a row, the last of them (OR-8724; doc/design/menu-items.md rule 3: "Back is the fourth").
-        // On the company's own pages the turn on is one too, More…, just before it (rule 2).
+        // The way back is a row, the last of them, where it is a way or nothing else can be pressed (rule 3, WayOut).
+        // On the company's own pages the turn on is one too, More…, after the page's acts (rule 2).
         const own = q.page.own !== undefined && n >= q.page.own, led = presses.has(`focus:page:${n}`);
         // And on the first page a counted row turns to the ways it names (OnwardRows), to what can be done about a
         // danger here, or in the pitch dark, where no lens is drawn to hold it, to the rest; a page so turned to turns
         // on by one as well (DangerRows). What there is to do here is asked for from whichever page has room for its
         // row (GatheredRow), as how long to wait is; and so are the ways, where every row of the first page keeps its
         // place (Gathering.after).
-        const turn = q.rows.at(-2), turns = turn?.id === PlaceQuestion.more ? turn : undefined;
+        const turns = q.rows.slice(-2).find(r => r.id === PlaceQuestion.more);
         const turning = q.rows.filter((r, i) => !(r.id === q.back?.id && i === q.rows.length - 1)
           && !(!n && ([DangerRows.id, OnwardRows.id].includes(r.id) || dark && r.id === PlaceQuestion.more))
           && !(GatheredRow.is(r.id) && r.command === `focus:ask:${r.id}`)

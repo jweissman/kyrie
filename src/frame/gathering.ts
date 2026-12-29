@@ -86,7 +86,7 @@ export class Gathering {
     yield this.things(this.spared(all), folds);
     yield this.things(this.spared(this.ways(all, true)), folds);
   }
-  // How many pages the place's own rows are: the four, and three to a page beside Back. What can be done about a danger
+  // How many pages the place's own rows are: the four, and four to a page after them. What can be done about a danger
   // here is on pages of its own beside them (DangerRows).
   private static pages(page: RestingPage, at: Seats): number {
     return 1 + QuestionPages.counted(at.ways, '').length + Math.ceil(PlaceRest.count(page, at) / QuestionPages.acts);

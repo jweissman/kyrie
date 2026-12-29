@@ -37,6 +37,7 @@ import type { Screen } from '../presentation/screen-types';
 import { SceneModel } from '../presentation/scene';
 import { Focusing } from '../session/focus';
 import type { Question } from '../frame/talk-question';
+import { WayOut } from '../frame/way-out';
 import { QuestionAsked } from '../frame/question-asked';
 import { TerminalDepths } from './terminal-depths';
 import type { Glance, Lens, Successor } from '../presentation/glance-types';
@@ -312,7 +313,8 @@ export class Terminal {
       ...turn.current?.screen.surfaces ? { surfaces: turn.current.screen.surfaces } : {},
       ...turn.current ? { marks: RailMarks.of(turn.current).marks } : {},
       ...session.focus.kind === 'talk' ? { with: this.whom(turn.current?.screen, session.focus.with),
-        ...TerminalTalk.away(offered) ? { back: 'back' } : {} } : {},
+        ...TerminalTalk.away(offered) ? { back: 'back' } : {} }
+        : WayOut.of(turn.current?.question) ? { back: 'back' } : {},
       ...focus ? { focus } : {} });
     const picked = await input.pick({ ...menu, attend: attention.attend.bind(attention) });
     if (!picked) { return null; }

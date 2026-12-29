@@ -1,4 +1,5 @@
-import { TalkQuestion, type TalkAsked } from '../frame/talk-question';
+import type { TalkAsked } from '../frame/talk-question';
+import { WayOut } from '../frame/way-out';
 import type { Listed, Offered } from './terminal';
 import type { TerminalMarks } from './terminal-marks';
 
@@ -9,7 +10,7 @@ import type { TerminalMarks } from './terminal-marks';
 // and is the picker's own back.
 export class TerminalTalk {
   static offered(talk: TalkAsked, byId: Map<string, Listed>, marks: TerminalMarks): Omit<Offered, 'all'> | undefined {
-    const away = TalkQuestion.apart(talk);
+    const away = WayOut.of({ talk });
     const first = talk.rows.flatMap(r => !r.command ? [] : [{ ...byId.get(r.command) ?? { id: r.command, name: r.label,
       time: 0 }, ...marks.of(r.command), ...r.teaches ? { told: ['teaches'] } : {} } as Listed]);
     return first.length ? { first, talk: true, rest: [],

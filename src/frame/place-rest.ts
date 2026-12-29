@@ -141,9 +141,8 @@ export class PlaceRest {
     // The four, then ways, people and things, each under its heading and beginning where the last page has room (the
     // lead's call, 28 December: a page for each kind had left a third of the places' pages part empty, OR-8658).
     const before = rows.slice(0, groups[0]?.at ?? rows.length);
-    // Each page after the four keeps its fourth place for the way back (OR-8724).
     const first = [{ rows: at.four, label: '' },
-      ...QuestionPages.chunk(before, RestingPage.most - 1).map(r => ({ rows: r, label: '' }))];
+      ...QuestionPages.chunk(before, QuestionPages.acts).map(r => ({ rows: r, label: '' }))];
     return groups.reduce<Page[]>((pages, g, i) =>
       QuestionPages.onward(pages, rows.slice(g.at, groups[i + 1]?.at), g.label), first);
   }
