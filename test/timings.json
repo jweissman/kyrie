@@ -590,6 +590,7 @@
     "test/foundings.test.ts": 15489,
     "test/frame-browser.test.ts": 341,
     "test/frame-words.test.ts": 78791,
+    "test/first-scene-led.test.ts": 14000,
     "test/fresh-seeds.test.ts": 19103,
     "test/frontier-replay.test.ts": 41342,
     "test/frontier.test.ts": 125962,
