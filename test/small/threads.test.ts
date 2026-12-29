@@ -3,6 +3,8 @@ import { Atlas } from '../support/atlas';
 import { Glanced } from '../support/glanced';
 import { Threads } from '../../src/frame/threads';
 import { Fold } from '../../src/presentation/fold';
+import { MenuTree } from '../../src/frame/menu-tree';
+import type { Menu } from '../../src/frame/menu-model';
 import { TalkFocus } from '../../src/presentation/talk-focus';
 import type { Choice } from '../../src/presentation/choice-list';
 import type { Frame } from '../../src/creation/protocol';
@@ -34,6 +36,18 @@ describe('the Atlas threads', () => {
     expect(aspects(teaches)).toEqual(['knowledge']);
     expect(aspects({ ...teaches, disabled: 'It costs 50 coin, and you have 21.' })).toEqual([]);
     expect(aspects({ ...teaches, command: 'osric_ford_again', again: true })).toEqual([]);
+  });
+  // The brothers' letter, led out of the talk with whoever it is for: it pays, as the glance leads it, and teaches the
+  // way, as its row does; its first page's row had been green alone (s0's order life, 29 December: OR-13491).
+  it('draw what is led out of a talk by all its row bears, where the menu itself holds no such row', () => {
+    const give: Choice = { id: 'osric/0:Give', label: 'Give Osric the letter', tone: 'person', command: 'give_letter',
+      teaches: true };
+    const menu = { choices: [], scene: { subjects: [{ id: 'osric', choices: [give] }], near: [], far: [], you: [] } };
+    const act = { choice: give.id, command: give.command, label: give.label, aspects: ['payoff'] };
+    const frame = { leaf: { glance: { acts: [act] } }, screen: { exits: [], party: [] } } as unknown as Frame;
+    const marks = MenuTree.marks(frame, menu as unknown as Menu, menu.scene as unknown as Menu['scene']);
+    expect(Threads.colours(marks.led[give.id])).toEqual(['green', 'blue']);
+    expect(Threads.colours(marks.led[give.id])).toEqual(Threads.colours(marks.rows[give.id]));
   });
   it('put what bears a colour among a talk\'s few before what bears none', () => {
     const topic = (n: number): Choice => ({ id: `t${n}`, label: `Ask about ${n}`, tone: 'person', command: `t${n}` });
