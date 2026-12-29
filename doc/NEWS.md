@@ -688,6 +688,8 @@ unchanged: would a player willingly make a fifth expedition?
   miner's tag off its hook, so the rest are a man short, and they are digging up for another. The delver left behind
   says how they rap for him; the same three and two on the wall has it taken down from below. The healer hears it from you
   at home, for you have been tapping on her sill (OR-13546).
+- **A crypt's beast driven off, or stolen past, leaves you an aim:** only a company that had killed it was asked about the
+  village's trouble (OR-13548).
 
 ## Next to land
 

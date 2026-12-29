@@ -51,6 +51,17 @@ describe('the wrong under the village', () => {
     await t.play('To the green', 'To the church');
     expect(t.journey.latest).not.toContain('master key');
   });
+  it('is asked for as well of a company that sent the beast off and did not kill it', async () => {
+    const t = TinyWrong.set(TinyWrong.put(await TinyWrong.start(), 'v_crypt_vault'),
+      { off: ['at(v_crypt_foe, v_crypt_bones)'], on: ['quit(v_crypt_foe)', 'been(party, v_crypt_vault)'] });
+    expect(Wronged.aims(t)).toContain('v_crypt_tell');
+    await TinyWrong.put(t, 'v_crypt').play('Up to the church');
+    expect([t.journey.latest.includes('turn the springs home'), Wronged.aims(t).includes('deep_thing')]).toEqual([true, true]);
+  });
+  it('is the aim of a company that stole past the beast to the vault, who has nobody to thank it', async () => {
+    const t = TinyWrong.set(TinyWrong.put(await TinyWrong.start(), 'v_crypt_vault'), { on: ['been(party, v_crypt_vault)'] });
+    expect(Wronged.aims(t)).toContain('deep_cause');
+  });
   it('is the aim of whoever is asked: the thing, the works, and the well', async () => {
     const t = await Wronged.quiet(await TinyWrong.start());
     expect(Wronged.aims(t)).toContain('deep_thing');
@@ -105,7 +116,7 @@ describe('the wrong under the village', () => {
     expect(t.campaign.offered().map(o => o.name)).toContain('Turn the springs down the race again, and dry the well at Ley');
   });
   it('is written for a deep place whose own file has one, and no other', () => {
-    expect(DeepPurposes.order.filter(a => DeepPurposes.of(a)!.wrong)).toEqual(['bone', 'water']);
+    expect(DeepPurposes.order.filter(a => DeepPurposes.of(a)!.wrong)).toEqual(['deep', 'bone', 'water']);
     expect(DeepWrong.dress(DeepPurposes.of('stone')!, 'Ley')).toBe(DeepPurposes.of('stone')!);
   });
 });
