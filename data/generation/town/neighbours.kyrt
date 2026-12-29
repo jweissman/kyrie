@@ -86,7 +86,7 @@
     State down "The fiddle is lighter than it looks. One string has gone, and the three left are slack as wet washing. There is a little cake of rosin in its belly, rattling.".
     State tuned "You turn the pegs a hair at a time. Each one creaks and slips, then holds. Now the three strings sound against each other, and nearly agree.".
     State halting "You saw out a tune. It comes out as a goose would sing it. The cat gets up and leaves the room. An old drover at the fire laughs into his cup, not unkindly.".
-    State played "Slower, this time. The tune comes in pieces, and then whole, four bars and round again. An old drover at the fire knows it and begins to hum. The second time round you play the wrong note in the same place, and it starts to sound like yours.".
+    State played "Slower, this time. The tune comes in pieces, and then whole. An old drover at the fire knows it and begins to hum. The second time round you play the wrong note in the same place, and it starts to sound like yours.".
     Change unhang "Take the fiddle down from over the settle" from hung to down.
     Change tune "Tune the fiddle" from down to tuned.
     Change attempt "Try a tune on the fiddle" from tuned to halting.
@@ -113,7 +113,7 @@
     Time 3.
     Resolve check(actor, stealth, dc_fair).
     On success { Assert {t}_fox_seen(actor). }
-    Result "You sit so long your legs go to sleep. Then a vixen comes out of the bank, looks straight at you, and decides you are a stone. Three cubs tumble out behind her and fight over a feather. When the light goes they go in one by one, the last one looking back.".
+    Result "You sit so long your legs go to sleep. Then a vixen comes out of the bank, looks at you, and decides you are a stone. Three cubs tumble out behind her and fight over a feather. When the light goes they go in, the last one looking back.".
     Otherwise "A blackbird finds you first. It says so, loudly and over and over. Nothing comes out of the bank. Another time, perhaps.".
   }
   Observe {t}_fox_after at {t}_stones_top when {t}_fox_seen(party) "The cubs' run through the bracken is beaten flat. A grey feather lies on the path where they fought over it.".
@@ -413,7 +413,7 @@
     Resolve check(actor, insight, {t}_hands).
     On success { Assert {t}_cards_watched(actor). Increase tricksMine({t}_cards) by 1. }
     On failure { Increase tricksHers({t}_cards) by 1. }
-    Result "You watch her hands, not the cards, and see the queen come from the bottom of the pack. You put one finger on it. Morwen Ashlock lets go of it and pushes the trick to you. 'Fair,' she says, and plays the rest of the hand straight.".
+    Result "You watch her hands, not the cards, see the queen come from the bottom of the pack, and put a finger on it. Morwen Ashlock pushes the trick to you. 'Fair,' she says, and plays the rest of the hand straight.".
     Otherwise "You watch her hands so hard you lose track of your own cards. She takes the trick, and you never saw from where.".
   }
   Action {t}_cards_thumb(actor: group, site: place) "Watch her thumb on the pack this trick" {

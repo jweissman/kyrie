@@ -257,6 +257,15 @@ Module world_roles "What people are at heart" {
   Entity eye_hides: callingeye "the hides by the door have gone bad". Initially Assert eyeOf(calling_ranger, eye_hides, shop_talk).
   Entity eye_lamp: callingeye "the lamp over the altar is smoking". Initially Assert eyeOf(calling_cleric, eye_lamp, shrine_talk).
   Entity eye_hip: callingeye "you can set that hip right". Initially Assert eyeOf(calling_monk, eye_hip, shrine_talk).
+  // And what is looked at first in whoever plays, by whom they are taken for (village.kyrt's look).
+  Kind firstlook. Relation firstLook(callingkind, firstlook).
+  Entity look_boots: firstlook "your boots". Initially Assert firstLook(calling_warrior, look_boots). Initially Assert firstLook(calling_bard, look_boots).
+  Entity look_hands: firstlook "your hands". Initially Assert firstLook(calling_commoner, look_hands). Initially Assert firstLook(calling_mystic, look_hands).
+  Entity look_ink: firstlook "the ink on your fingers". Initially Assert firstLook(calling_mage, look_ink).
+  Entity look_pockets: firstlook "your hands, and then at the spoons". Initially Assert firstLook(calling_thief, look_pockets).
+  Entity look_knees: firstlook "the knees of your breeches". Initially Assert firstLook(calling_cleric, look_knees).
+  Entity look_feet: firstlook "your bare feet". Initially Assert firstLook(calling_monk, look_feet).
+  Entity look_burrs: firstlook "the burrs on your cloak". Initially Assert firstLook(calling_ranger, look_burrs).
   // Whether anybody who keeps such a house is by, asked first and from the keepers: a move to where there is none asks
   // nothing more.
   Query byKeeper(c: group) means hearsTalk(?g, ?t, ?talk) and at(?g, ?p) and at(c, ?p).

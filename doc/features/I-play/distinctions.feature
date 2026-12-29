@@ -96,3 +96,18 @@ Feature: Ancestry, upbringing, background, education, calling and variation as r
     Status: closed (27 Dec, cold13-1227): the row tells the keeper the thing itself ("Tell Ziven the hides have gone bad",
       "Tell Finnan the door-bar is rotten"), in each of the six houses. "Ask what the matter is" is OR-12770
     When: M22-beta, World
+
+  @OR-13433 @P1 @defect
+  Scenario: The village's own places tell each calling and each birth of something the others are not told of
+    Wanted: the world gate's row 13 (what the first rooms have for a life of another calling or birth, and not for the
+      common run) held at 17 and read 15 once a life began in a village, 13 on 29 December: twenty in the last town.
+      A town had told lives apart by the wares a full purse could buy in its store (3.0 of the 3.5 offers lost are one
+      aristocrat's) and by news its keepers gave by lot; the village has no such store, and the news waits till the
+      company has been below (OR-13406) | the lead, 29 December (scripts/quantity, run 52486713131)
+    Spec: test/village-sees.test.ts
+    In: the village's own places
+    Test: tell each calling of something the others are not told of, never two of its own in one place
+    Status: closed (29 Dec, first-rooms-1229): one line more at most in a room, by the skill a calling brings (noticed by)
+      or by its birth, on ground of every kind, and the healer looks at another thing in each calling before she asks
+      what brings it. The reading is 18. Nothing is a row on a keeper's page
+    When: M22-beta, World

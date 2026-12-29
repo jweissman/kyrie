@@ -562,6 +562,9 @@ unchanged: would a player willingly make a fifth expedition?
 - **The village is painted as its pages tell of it, in any sky.** In the rain it had been a town's back lane, green, smithy
   and church alike. It is a thatched village in the rain now, its church a stone under a low roof seen from within, the
   healer's house a room with a hearth and a curtained bed (OR-13432).
+- **The village shows each life something of its own.** A ranger reads the tracks on the green, a thief the bolt on the
+  trapdoor, a mage the law cut over the church door; somebody of a great house knows the crest on the healer's curtain;
+  and she looks at another thing in each of them before she asks what they have come for (OR-13433).
 
 - **Fewer pages wait for the dice.** Coming to Whitewatch, one life waited three to seven seconds while the game played
   out whether the places about it could be won; now a third of one. A flame changed, a wheel wound and a hand hired had
