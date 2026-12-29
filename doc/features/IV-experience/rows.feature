@@ -2196,3 +2196,15 @@ Feature: Rows, lenses and the frame
     Status: closed (29 Dec, book-weight-1229): the words' own width is read beside their box's (RowAside.runs), and one
       too wide by anything says its price and how many are left
     When: M22-beta, Game
+
+  @OR-13531 @P2 @defect
+  Scenario: Somebody the company was sent to has a row on the page where they stand, before an idle way
+    Wanted: Clovis named three who might come along ("For a healer, Emeny Godsell …"). At the church "Talk to Emeny
+      Godsell" was a page further, under "Something else…", with "To Aiden's house" and "To Brookland green" above it,
+      which nothing asked for; so was Joyce, so was Ziven at the gate, eleven presses of it in 150 | careful-reader-v3-17,
+      P79, P87, P140
+    How: a claim on the four places of its own among FourSeats' passes, before the ways on are counted (src/frame/four-seats):
+      who a kept word names, or the aim does, and is here and not yet spoken with since, takes the place of the last way
+      with no mark
+    Status: open (29 Dec)
+    When: M22-beta, Game
