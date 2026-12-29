@@ -784,8 +784,8 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
     Wanted: The village's dearest ware was the smith's plate at 100 coin, and the middling first purse is 128, so that a
       second return could buy a ware the first could not in 19 lives of a hundred, against a floor of 75 (nightly,
       29 December). Acceptance: a ware at the village's gate on every rung above the plate. With them the same lives
-      read 66 (scripts/quantity/earnings.ts, fresh); those still under the floor bring too little home from their
-      second trip, which is the careful reader's to mend and no longer the shelf's
+      read 66 (scripts/quantity/earnings.ts, fresh), and 78 with the careful reader mended (OR-12262 to OR-12264, 29
+      December): 25 lives of 32, one more than the floor asks
     Spec: test/small/village-trade.test.ts
     In: the trade of the village a life begins in
     Test: has five things at its gate worth saving for, told of once there is coin to think of them, each saying what it does
@@ -801,7 +801,8 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
     In: the trade of the village a life begins in
     Test: has five things at its gate worth saving for, told of once there is coin to think of them, each saying what it does
     Status: closed (29 Dec, worth-saving-1229): gauntlets of ogre power stand at the village's gate beside the ring, at
-      their worth of 400 coin, so that the rung is 700 (ReferenceSettlement.dear), and 465 is 66% of it
+      their worth of 400 coin, so that the rung is 700 (ReferenceSettlement.dear), and 465 is 66% of it. The careful
+      reader as mended the same day brings 257 home on the middling life's best trip, 37% of it
     When: M22-beta, World
 
   @OR-13294 @P2 @requirement
