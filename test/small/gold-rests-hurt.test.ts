@@ -95,6 +95,24 @@ describe('the gold at low health, the way on into somewhere not yet been', () =>
     expect(t.screen.party[0]!.hp).toBeGreaterThan(2);
     expect(t.gold.map(a => a.label)).not.toContain('Tend yourself: use a day tonic');
   }, 30000);
+  // Porthalen's warrior, hurt in the old drain with nothing known against the undercroft past it, was led three rooms
+  // up to the corn-store's straw and down again, and the hour it took had the vault's keeper fall on her (OR-13412).
+  it('leads on under a town, no longer way home put before the next place of it; and to a bed next door', async () => {
+    const under = town.replace('Passage track "the track to the barrow" is path between yard and mound.', `
+      Place cellar "the cellar" is room within town underground 1 down.
+      Place drain "the old drain" is room within town underground 1 down.
+      Passage hatch "the hatch" is stair between yard and cellar.
+      Passage run "the run" is path between cellar and drain.
+      Passage grate "the grate" is path between drain and mound.`)
+      .replace('"the barrow\'s mouth" is room outdoors', '"the undercroft" is room within town underground 1 down');
+    const t = (await Tiny.start(under, { horizon: ['services', 'needs'],
+      party: [{ name: 'Tam', raceId: 'human', classId: 'warrior' }] })).follow('delve');
+    for (const way of ['inn_door,t__inn', 'inn_door,t__yard', 'hatch,t__cellar', 'run,t__drain']) {
+      await t.perform(`go(t__${way})`);
+    }
+    Hurt.to(t, most => Math.floor(most / 2) - 1);
+    expect([t.glance.turn?.why, t.gold.map(a => a.label)]).toEqual(['hurt', ['To the undercroft']]);
+  }, 30000);
   // An heir led straight from the healer back to the barrow, Hob at one of twelve beside her, fell with him in the hall
   // of the bones (OR-11106). A friend only wounded is no stop: one blow from falling, they are.
   it('leads to a bed first for a friend one blow from falling, and names them; not for one with a wound', async () => {

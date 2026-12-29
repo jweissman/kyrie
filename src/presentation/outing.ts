@@ -23,8 +23,10 @@ export interface Turning extends Omit<Turn, 'choice'> { you?: boolean; act?: Can
 //   quarters, and a friend's under half: nobody sets out again half mended. No less than that is one: what is known of
 //   a fight ahead is said by its own row.
 // - More than they can carry, of what somebody at home would buy, is the other (Laden.home).
-// It comes before a way on into what is not yet seen, before any way of a site's, and before a journey: never before
-// what is done where the company stands, nor before a walk about places it knows, but where a bed is let there.
+// It comes before any way of a site's, or of an aim that goes on into one, and before a journey. Never before what is
+// done where the company stands; and before a step into the next place of a town, or under it, only as what mends them
+// there or a bed next door, no longer way home: from the old drain a warrior was led three rooms up to the corn-store's
+// straw and down again, with nothing known against the undercroft and a rest to be had in it (OR-13412).
 export class Outing {
   static readonly hurt = 'You are hurt: rest before you go on into what you have not seen.';
   // Whoever needs mending, the one who plays first, for the rows that mend them. Never the dead, whom no bed and no
@@ -67,10 +69,11 @@ export class Outing {
     at: { acts: Promoted[]; cands: readonly Candidate[]; sited: () => boolean }): Said | undefined {
     const act = turn?.why === 'hurt' ? turn.act : undefined, gold = at.acts.find(a => a.continues);
     const step = gold && at.cands.find(c => c.choice === gold.choice);
-    const into = step?.exit && screen.exits.find(e => e.id === step.exit);
+    const into = step?.exit ? screen.exits.find(e => e.id === step.exit) : undefined;
     if (!act || !(into || step?.kind === 'travel' || !gold)) { return undefined; }
-    const about = !!into && !!into.visited && !screen.path.some(p => p.kind === 'site') && !at.sited();
-    return about && (this.goes(act) || CompanyLodging.mends(act)) ? undefined
+    const about = !!into && !screen.path.some(p => p.kind === 'site') && !at.sited();
+    const near = !into?.visited && (!this.goes(act) || act.whys.includes('night'));
+    return about && !near && (this.goes(act) || CompanyLodging.mends(act)) ? undefined
       : AimAnswer.before(at.acts, act, turn!.said);
   }
   private static goes(c: Candidate): boolean { return !!c.exit || c.kind === 'travel'; }
