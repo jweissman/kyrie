@@ -76,7 +76,8 @@ describe('the opening, as the page leads it', () => {
   // music box found, and home to Tuck, who buys such things, to sell it: within a few coin of the debt.
   it('takes a debtor out through the hobs’ hold and home to sell what was found to the creditor', async () => {
     const { p } = await debtor();
-    const sold = () => p.log.some(l => /trades: sell_valuable/.test(l));
+    // At the creditor's counter, or by the page's own row for it at one press (OR-13283).
+    const sold = () => p.log.some(l => /trades: sell_valuable|does: Sell /.test(l));
     // A hundred and ten steps from the start, the fourteen at most to the place told of among them.
     const ok = await p.until(sold, 96); if (!ok) { console.log(p.log.slice(-40).join("\n")); }
     expect(ok).toBe(true);
