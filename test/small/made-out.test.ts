@@ -22,11 +22,12 @@ const world = (more = '') => `
   Passage way_in "the way in" is path between mouth and passage.
   Passage run "the run" is path between passage and hall.
   Observe passage_scene at passage when true "A cold passage of upright slabs runs into the mound.".
-${RegionMarvels.snare({ id: 'hall', way: 'run', trap }).join('\n')}
+${RegionMarvels.snare({ id: 'hall', way: 'run', between: ['passage', 'hall'], trap }).join('\n')}
   ${more}
   Company party "You" of 1 at mouth.
   Goal false.`;
-const sign = 'A glyph cut in the wall beside the way shimmers faintly.', known = 'The glyph cut in the wall is a word';
+const sign = 'A glyph cut in the wall beside the run between the passage and the hall shimmers faintly.';
+const known = 'The glyph cut in the wall beside the run between the passage and the hall is a word';
 const drawn = (t: Tiny, turned: 'arrive' | 'act' = 'arrive') => {
   const scene = new TerminalScene();
   scene.lines(t.screen, t.leaf, turned);
@@ -74,6 +75,30 @@ describe('a trap made out as it is come to', () => {
       expect(one).toHaveLength(1);
       expect([one[0]!.includes(known), / makes? it out\.$/.test(one[0]!), told.join(' ').includes(sign)])
         .toEqual([true, true, false]);
+    }
+  });
+});
+// "A wire runs low across the way", in a hall of four ways: the player could not tell which (OR-12469).
+describe('a trap on a way', () => {
+  const lines = (trapped: string[]) => trapped.filter(l => / State primed | Observe hall_snare_(read|knew) | Discovery /
+    .test(l));
+  it('is told by the name of its way, from either end of it', async () => {
+    const t = await start('warrior', 'Passage round "the way round" is path between mouth and hall.');
+    const told = () => t.screen.observed.map(o => o.text);
+    expect(told()).toContain(sign);
+    await t.perform('go(t__way_in,t__mouth)');
+    await t.perform('go(t__round,t__hall)');
+    expect(told()).toContain(sign);
+  });
+  it('is so told whatever the trap, and with the ends of its way only where others there have its name', () => {
+    const kinds = new Map(RegionMarvels.traps.map(([, t]) => [t.mechanism, t]));
+    expect(kinds.size).toBeGreaterThan(4);
+    for (const of of kinds.values()) {
+      const shared = lines(RegionMarvels.snare({ id: 'hall', way: 'run', trap: of, between: ['passage', 'hall'] }));
+      const own = lines(RegionMarvels.snare({ id: 'hall', way: 'run', trap: of }));
+      expect(shared.length).toBeGreaterThan(2);
+      expect(shared.filter(l => !l.includes('{run} between {passage} and {hall}'))).toEqual([]);
+      expect(own.filter(l => !l.includes('{run}') || l.includes('between {'))).toEqual([]);
     }
   });
 });

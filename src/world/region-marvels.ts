@@ -152,16 +152,20 @@ export class RegionMarvels {
   // are roots: nothing grows under a chalk mound (played in cov13's barrow). Set off from a pole's length away, it is
   // drawn, and says it went off on nothing ("a psychic scream assaults the mind" had been said, and nothing came of
   // it: the play-structure investigation's PT-34).
-  static snare(at: { id: string; way: string; trap: Trap; under?: boolean }): string[] {
-    const q = JSON.stringify, { way, trap: t } = at, site = { id: at.id }, id = `${at.id}_snare`;
+  // It is told by its way's own name, from either end ("across the way", in a hall of four ways: OR-12469). between:
+  // the ends of a way whose name others there share (a deep site's passages), told with it.
+  static snare(at: { id: string; way: string; trap: Trap; under?: boolean; between?: [string, string] }): string[] {
+    const { way, trap: t, between } = at, site = { id: at.id }, id = `${at.id}_snare`;
     const how = (snares.mechanisms as Record<string, Snare>)[t.mechanism]!;
-    const values = { id, site: site.id, way, mechanism: t.mechanism, effect: q(t.effect!), seen: q(how.seen),
-      called: q(how.called), sign: q(how.sign), counted: RegionMarvels.counted(t.name),
+    const q = JSON.stringify, on = `{${way}}${between ? ` between {${between[0]}} and {${between[1]}}` : ''}`;
+    const values = { id, site: site.id, way, mechanism: t.mechanism, effect: q(t.effect!),
+      seen: q(how.seen.replace('{way}', on)), sign: q(how.sign.replace('{way}', on)), called: q(how.called),
+      counted: RegionMarvels.counted(t.name),
       goes: q(`${at.under ? t.text.replace(/^Vines erupt/, 'Roots burst out') : t.text}.`) };
     const ways = how.ways.flatMap(w => KyrTemplates.fill(this.section('way'), { id, change: w.id, label: q(w.label),
       to: w.to, needing: w.needing }));
     return [...this.kyr('snare', values, [...this.section('snare'), ...ways, ...this.section('sprung')]),
-      ...this.knowing(id, way, how), ...this.beyond(id, way, how)];
+      ...this.knowing(id, way, { how, seen: values.seen }), ...this.beyond(id, way, how)];
   }
   // Looked at closely by a company that can take none of the ways of dealing with it: what would (snares.json's
   // beyond and needs), any one of them.
@@ -174,12 +178,11 @@ export class RegionMarvels {
       said: JSON.stringify(s.beyond.replace('{needs}', list)) });
   }
   // Whoever has a skill that both reads and deals with a mechanism knows it on sight (snares.json's reads).
-  private static knowing(id: string, way: string, how: Snare): string[] {
+  private static knowing(id: string, way: string, { how, seen }: { how: Snare; seen: string }): string[] {
     const reads = new Set((snares as { reads: string[] }).reads);
     const skills = [...new Set(how.ways.map(w => w.needing).filter(n => reads.has(n)))];
     if (!skills.length) { return []; }
-    return this.kyr('knew', { id, way, skills: skills.map(k => `capable(party, ${k})`).join(' or '),
-      seen: JSON.stringify(how.seen) });
+    return this.kyr('knew', { id, way, skills: skills.map(k => `capable(party, ${k})`).join(' or '), seen });
   }
   // The harm an effect does on an average roll (see Harm).
   static harm(effect: string): number { return Harm.average(effect); }

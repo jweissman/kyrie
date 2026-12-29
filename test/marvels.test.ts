@@ -102,11 +102,12 @@ describe('wonders and traps', () => {
     const way = s.campaign.world.one('on', snare)!, from = s.campaign.world.related('connects', way)[0]!.args[1]!;
     const name = s.campaign.module.entities.find(e => e.id === snare)!.name.replace(/^the /, '');
     const how = snares.mechanisms[name as keyof typeof snares.mechanisms];
+    const called = s.campaign.module.entities.find(e => e.id === way)!.name;
     GeneratedWorld.put(s, from.replace('region__', ''));
     await Played.leg(s, 'wait');
     const hp = Marvels.body(s).state.hp;
     expect(PlayerView.choices(s.campaign).some(c => c.choice.name === how.ways[0]!.label)).toBe(false);
-    expect(Marvels.told(await Marvels.act(s, /^Look closely at the /))).toContain(how.seen);
+    expect(Marvels.told(await Marvels.act(s, /^Look closely at the /))).toContain(how.seen.replace('{way}', called));
     const prods = () => PlayerView.choices(s.campaign).filter(c => c.choice.name === `Prod the ${name} with the pole`);
     expect(prods()).toHaveLength(1);
     const pole = how.ways.find(w => w.needing === 'pole')!;
