@@ -1426,7 +1426,7 @@ Feature: Aims and the gold thread
       as soon as it is cast | the village's walks, 28 December
     Spec: test/small/light-lit-from-the-last.test.ts
     In: a light in its last minutes
-    Test: is no reason to cast a light no longer than the one that burns
+    Test: goes out in no breath it is cast in, and is no reason to cast another no longer
     Status: closed (28 Dec, village-3): a light is led to before the one that burns goes out only where it would burn
       longer than that has left (AimRelit.longer, by the caster's level: Lights.burns). s0's thief is led to Light cast once
       at the back-stone, and on down
