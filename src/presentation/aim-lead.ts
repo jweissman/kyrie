@@ -500,21 +500,25 @@ export class AimLeading {
   // 3 December: "the quests both petered out and I'm just wandering around town with nothing to do").
   // Or, where no way it knows comes to the aim's place nor into its site, the first step it was told (told).
   static mouth(campaign: CampaignView, stand: Stand, named: ReadonlySet<string>): string | undefined {
-    const lead = this.of(campaign, stand);
-    return this.known(campaign, stand, named)
-      ?? (lead?.source === 'toward' ? this.told(campaign, stand.here, lead.next) : undefined);
+    return this.mouths(campaign, stand, named)[0];
   }
-  private static known(campaign: CampaignView, stand: Stand, named: ReadonlySet<string>): string | undefined {
+  // The places on that way, the first first, for the gold to go along it whole (AimActing.along).
+  static mouths(campaign: CampaignView, stand: Stand, named: ReadonlySet<string>): string[] {
+    const lead = this.of(campaign, stand), known = this.known(campaign, stand, named);
+    return known.length || lead?.source !== 'toward' ? known : this.told(campaign, stand.here, lead.next);
+  }
+  private static known(campaign: CampaignView, stand: Stand, named: ReadonlySet<string>): string[] {
     const byId = EntityIndex.of(campaign.module.entities).byId, here = stand.here;
     const mine = SiteOutsides.siteOf(byId, here);
     const rooms = new Set([...named].filter(id => byId.get(id)?.space?.kind === 'room'
       && !!SiteOutsides.siteOf(byId, id) && SiteOutsides.siteOf(byId, id) !== mine));
     const sites = new Set([...rooms].map(id => SiteOutsides.siteOf(byId, id)!));
-    if (!sites.size || KnownWays.first(campaign, here, id => rooms.has(id))) { return undefined; }
+    if (!sites.size || KnownWays.first(campaign, here, id => rooms.has(id))) { return []; }
     // Into it by a way the company knows (the stair's way into the barrow, seen from the stair), never by one the
     // world joins and the company has not found (a crawl from a cave not yet gone into).
-    return KnownWays.first(campaign, here, this.into.bind(this, byId, sites), { able: true })
-      ?? KnownWays.first(campaign, here, this.into.bind(this, byId, sites));
+    const way = KnownWays.way(campaign, here, this.into.bind(this, byId, sites), { able: true })
+      ?? KnownWays.way(campaign, here, this.into.bind(this, byId, sites));
+    return way?.legs.map(l => l.to) ?? [];
   }
   private static into(byId: Map<string, Entity>, sites: Set<string>, id: string): boolean {
     return sites.has(SiteOutsides.siteOf(byId, id) ?? '');
@@ -532,11 +536,11 @@ export class AimLeading {
   // barrow's back-stone, the stair under the fallen stones not yet been down, had led nowhere: at every place above
   // ground the page said that nothing bore on the aim, in five lives of twenty, about forty turns of eighty in each.
   // Told one step at a time, never the whole way (KnownWays.told), nor off the hex, which is the map's.
-  // The first step, by the ways the company knows, toward the nearest place on the way there that it has not been to;
+  // The way, by the ways the company knows, to the nearest place on the way there that it has not been to;
   // none where a way it knows goes there, or into the site it lies in (AimLeading.mouth), or in that site already.
   // Of the places themselves alone: where someone it names keeps, only their words told ("at Reedbridge"), is led
   // toward only by a journey the company knows (AimRoute.holding; the knowledge boundary, OR-880).
-  static told(campaign: CampaignView, here: string, named: readonly string[]): string | undefined {
+  static told(campaign: CampaignView, here: string, named: readonly string[]): string[] {
     const byId = EntityIndex.of(campaign.module.entities).byId, places = named.filter(id => byId.get(id)?.space);
     // Read once for each of the player's revisions (the glance, the lead and what is spent each ask it).
     return PlayerRevision.of(campaign).reading(`aim told|${here}|${places.join(',')}`, () => {
@@ -546,11 +550,11 @@ export class AimLeading {
           ? KnownWays.told(campaign, place, KeptOff.keeps({ campaign }))?.to : undefined;
         const [on, ...more] = next ? KnownWays.stand(campaign, here).ways : [];
         // By the one way out of here, where no way known goes there (OR-11798).
-        const step = next && (KnownWays.first(campaign, here, id => id === next, { able: true })
-          ?? (more.length || on?.barred ? undefined : on?.to));
-        if (step) { return step; }
+        const way = next && KnownWays.way(campaign, here, id => id === next, { able: true });
+        if (way) { return way.legs.map(l => l.to); }
+        if (next && on && !more.length && !on.barred) { return [on.to]; }
       }
-      return undefined;
+      return [];
     });
   }
   // Whether a place is one no way the company knows from here comes to, nor into the site it lies in.
