@@ -158,6 +158,16 @@ Feature: Each calling with something of its own
     Status: open (15 Dec)
     When: M22-beta, Game
 
+  Scenario: Training grants the same class features as beginning at the final level
+    Spec: test/progression.test.ts
+    In: the ten advancement paths
+    Test: offers a real choice at all three milestones and keeps every automatic grant
+
+  Scenario: A bard can sing a new song on the day the slot opens
+    Spec: test/progression.test.ts
+    In: the ten advancement paths
+    Test: readies a bard’s new song when its spell tier opens
+
   @OR-9720 @P2 @requirement
   Scenario: A calling's page carries its progression to level 20
     Wanted: A calling's page carries its progression to level 20: the experience for each level and the feats or perks
@@ -167,7 +177,7 @@ Feature: Each calling with something of its own
     In: Character › Each calling's page, a page deep
     Test: gives every calling offered its statbox, levels, definition, place among folk and ways
     Status: closed (24 Dec, books-1224): every calling's page, in the book apart, the frame and creation's book alike,
-      runs to the twentieth level (the mystic to its third, as far as its power points are built), each by the
+      runs to the twentieth level (including the mystic, DR-567), each by the
       experience the rules' table reaches it at (Advancement.threshold), its slots as a table sets them (2/2/1), what
       it brings in kind (Progression) and what is taken at it (CallingPage.takes): a perk at every level after the
       first, a spell for a calling whose ways open a tradition, and a feat at the fifths while the rules offer one
