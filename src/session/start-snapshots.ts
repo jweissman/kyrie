@@ -45,8 +45,13 @@ export class StartSnapshots {
     const kept: Snapshot = { version: this.version, ask: JSON.stringify(ask), ...session.setDown(),
       forecasts: DangerSense.written(session.campaign),
       paintings: PresentationResources.sittings().written(session.campaign) };
-    await store.write(key, JSON.stringify(kept));
+    await store.write(key, this.plain(JSON.stringify(kept)));
     return key;
+  }
+  // Every letter past ASCII written by its number, as JSON lets it be: a page holds a text with one of them in it at
+  // two bytes a letter, and for a thousand such in 16 MB was three times as long reading them out (OR-13480).
+  private static plain(json: string): string {
+    return json.replace(/[\u0080-\uffff]/g, c => `\\u${c.charCodeAt(0).toString(16).padStart(4, '0')}`);
   }
   private static parsed(text: string): Snapshot | undefined {
     try {

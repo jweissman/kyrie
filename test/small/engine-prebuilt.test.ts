@@ -4,6 +4,9 @@ import type { Grammar } from 'ohm-js';
 import { Deem } from 'deem';
 import { MercyOntologies, ModuleParser, TextHash, type Module, type ParseStorage } from 'kyr-lang';
 import fantasy from '../../data/rules/fantasy.kyr' with { type: 'text' };
+import conditions from '../../data/catalog/conditions.json';
+import stones from '../../data/generation/tables/stones.generated.json';
+import { ScriptText } from '../../src/cli/script-text';
 import { SiteBuild } from '../../src/cli/site-build';
 import { PresentationResources } from '../../src/ports/presentation-resources';
 import { AtlasRead } from '../../src/presentation/atlas-read';
@@ -57,6 +60,25 @@ describe('the engine as the site builds it', () => {
       expect(AtlasRead.of(text)).toStrictEqual(own);
       expect(read).not.toHaveBeenCalled();
     } finally { delete scope.KYRIE_ATLAS; kept.set(text, own); read.mockRestore(); }
+  });
+  // The script is read whole before anything of it is run, and a new life's first press waits on that.
+  it('gives them their data as JSON to parse, read as script only where there is little of it', async () => {
+    const built = await Bun.build({ entrypoints: [`${SiteBuild.root}/test/fixtures/uses-data.ts`], target: 'browser',
+      format: 'iife', plugins: SiteBuild.browser });
+    const text = await built.outputs[0]!.text(), scope = globalThis as unknown as { held?: unknown };
+    expect(text.split('JSON.parse(')).toHaveLength(2);
+    try {
+      (0, eval)(text);
+      expect(scope.held).toStrictEqual({ conditions, stones });
+    } finally { delete scope.held; }
+  });
+  it('writes the authored files into the engine\'s script as strings, and every letter past ASCII by its number', () => {
+    const files = JSON.stringify({ 'a.kyr': 'Place mìr "the mìr’s `end`"\n\\ 𝄞' });
+    const script = ScriptText.written('({ files: KYRIE_FILES, mark: /[’–]/.test("–"), named: { mìr: `’` } })', files);
+    expect(script).toMatch(/^[\x20-\x7e]+$/);
+    expect((0, eval)(script)).toEqual({ files: JSON.parse(files), mark: true, named: { mìr: '’' } });
+    expect(() => ScriptText.written('KYRIE_FILES + KYRIE_FILES', files)).toThrow('other than once');
+    expect(() => ScriptText.plain('String.raw`\\d’`')).toThrow('String.raw');
   });
   it('carries the catalog as the worker computes it, whole through its writing out', () => {
     const computed = Creation.computed();
