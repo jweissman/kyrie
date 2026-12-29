@@ -4,6 +4,7 @@ import { Narrator } from '../../src/presentation/narrator';
 import { EntityCard } from '../../src/ui/entity-card';
 import { LedAgain } from '../../src/presentation/led-again';
 import { LedUnchosen } from '../../src/presentation/led-unchosen';
+import { ScreenModel } from '../../src/ui/screen-model';
 
 // A reading of the page changes nothing (OR-2052's first case in the glance; DR-387): what is led again and what is
 // passed over go by the pages the player was shown. A card opened over the page, or the page read ahead while the
@@ -52,5 +53,33 @@ describe('a reading of the page', () => {
     Narrator.shown(t.campaign, other.screen);
     expect(led()).not.toEqual(was);
     expect(LedAgain.of(t.campaign).mark).toBe(0);
+  });
+  // A fight's page is drawn while the act that began it is under way, and leads with nothing of the place: the page the
+  // act was chosen from is the one remembered, or the aim is said to have stopped where the fight was (OR-13441).
+  it('is the page an act was chosen from, never one of the fight that came of it', async () => {
+    const fought = async (draws: boolean) => {
+      const t = await Tiny.start(`
+        Place hall "the hall" is room indoors. Place yard "the yard" is room outdoors.
+        Passage gate "the gate" is door between hall and yard.
+        Company party "You" of 1 at hall.
+        Person rat "the rat" at yard { Species rat. Level 1. Temperament ambush. Lair yard. }
+        Place tower "the tower" is room indoors. Passage stair "the stair" is door between yard and tower.
+        Objective climb when not been(party, tower) toward tower "Climb the tower.".
+        Goal been(party, tower).`,
+      { horizon: ['inhabitants'], party: [{ name: 'Ama', raceId: 'human', classId: 'warrior' }] });
+      t.follow('climb');
+      let pages = 0;
+      const led = JSON.stringify(t.glance.acts.map(a => a.choice));
+      await t.session.command({ key: 'go(t__gate,t__yard)', quiet: true, unsealed: true }, battle => {
+        if (draws) { Narrator.shown(t.campaign, ScreenModel.build(t.campaign)); pages++; }
+        return Promise.resolve(battle.chosen());
+      });
+      const { r } = LedAgain.of(t.campaign) as unknown as
+        { r: { stops: Map<string, unknown>; done: Map<string, Map<string, unknown>> } };
+      return { pages, kept: [led, [...r.stops], [...r.done].map(([at, by]) => [at, [...by]])] };
+    };
+    const alone = await fought(false), drawn = await fought(true);
+    expect(drawn.pages).toBeGreaterThan(0);
+    expect(drawn.kept).toEqual(alone.kept);
   });
 });

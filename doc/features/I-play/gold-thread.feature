@@ -1481,3 +1481,21 @@ Feature: Aims and the gold thread
     Test: is never looked for in the company's purse, whatever pays it by the hour
     Status: closed (28 December, suite-mends-1228): the first page of a life in debt comes in 0.2 s, where it stood twelve; what its aim waits for is looked for in nothing the company's purse holds, however many days ahead, and is asked last, where a night's level is to be taken.
     When: the page of an aim is led
+
+  @OR-13441 @P1 @defect
+  Scenario: A fight's page is no page the place led by: the aim is never said to have stopped where a fight was
+    Wanted: A thing knocked over in the choir of the old halls, and a fight come of it, "Nothing at the choir bears on your aim now: what it waits on is still to be found" was said in the next room, nothing gold, with rooms of the halls still to see | impatient-presser-v3-11, P79, 28 December
+    Spec: test/small/page-read-only.test.ts
+    In: a reading of the page
+    Test: is the page an act was chosen from, never one of the fight that came of it
+    Status: closed (29 December, blind-gold-1): each page drawn in a fight, the act that began it still under way, had been remembered in place of the page the act was chosen from, and that the aim goes no further there with it. Only a page of the place is remembered (Narrator.shown). No led life could show it: they draw no page in a fight.
+    When: A fight comes of an act, and the game is played on the page.
+
+  @OR-13442 @P1 @defect
+  Scenario: Where a room beside this one is gone by for the fight in it, the page says so
+    Wanted: The humming in the stone was "louder toward the tuning-room, the way to the singing door", and the gold went to the singing-school, back, and to the cantors' rooms, with no word in the choir of why the tuning-room was not the way | impatient-presser-v3-11, P65 to P78, 28 December
+    Spec: test/small/quiet-room-first.test.ts
+    In: the rooms of a site still to be seen
+    Test: are led to with the reason said, where one beside this holds a fight the company could fall in
+    Status: closed (29 December, blind-gold-1): "In the tuning-room is a fight you could fall in. Not yet seen: the singing-school." It had been said only where the gold turned back (SiteRest.turned); it is said where the gold goes on by such a room too (SiteRest.passed).
+    When: The gold goes on into one room of a site beside another that is feared.
