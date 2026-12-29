@@ -1,9 +1,6 @@
 import { describe, expect, it } from 'bun:test';
+import { BookRepetition } from '../../scripts/book-repetition';
 import { readFileSync } from 'node:fs';
-import { CanonVocabulary } from '../../src/canon/canon-vocabulary';
-import { CatalogContext } from '../../src/item-catalog';
-import { Handbooks } from '../../src/handbook/handbooks';
-import { HandbookPublisher } from '../../src/handbook/publish';
 import { EncyclopediaData } from '../../src/handbook/encyclopedia-data';
 import { EncyclopediaOrigins } from '../../src/handbook/encyclopedia-origins';
 import { BookEntries } from '../../src/creation/book-entries';
@@ -16,7 +13,7 @@ import { Ratchets } from '../../scripts/ratchet-ledger';
 // is held by its ratchet (ratchets.json: book-sources.untraced), which only falls. Each origin is the line of the
 // record or declaration itself, and an author's page offers the way to it, never anyone else's.
 const root = process.cwd();
-const book = HandbookPublisher.book(new Handbooks(root, CanonVocabulary.context(), CatalogContext.canon));
+const book = BookRepetition.book();
 const data = new EncyclopediaData(book, new EncyclopediaOrigins(root)).data();
 const all = (ss: readonly BookSection[]): BookEntry[] => ss.flatMap(s => [...s.entries ?? [],
   ...all(s.sections ?? [])]);

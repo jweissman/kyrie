@@ -1,11 +1,8 @@
 import { describe, expect, it } from 'bun:test';
+import { BookRepetition } from '../../scripts/book-repetition';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { Folio } from '../../src/handbook/folio';
-import { CanonVocabulary } from '../../src/canon/canon-vocabulary';
-import { CatalogContext } from '../../src/item-catalog';
-import { Handbooks } from '../../src/handbook/handbooks';
-import { HandbookPublisher } from '../../src/handbook/publish';
 import { EncyclopediaHtml } from '../../src/handbook/encyclopedia-html';
 import { HandbookStyle } from '../../src/handbook/style';
 import { EncyclopediaPlates } from '../../src/handbook/encyclopedia-plates';
@@ -17,7 +14,7 @@ import { BookPages } from '../../src/creation/book-pages';
 // engine's hint for every page of the books, the Spectrum's dress standing over it where Options sets it.
 const css = readFileSync(join(import.meta.dir, '../../web/reader/books.css'), 'utf8');
 const token = (name: string): string => new RegExp(`--${name}:\\s*([^;]+);`).exec(css)?.[1]?.trim() ?? '';
-const book = HandbookPublisher.book(new Handbooks(process.cwd(), CanonVocabulary.context(), CatalogContext.canon));
+const book = BookRepetition.book();
 // A PNG's palette (its PLTE chunk), as hex colours.
 const palette = (file: string): string[] => {
   const bytes = readFileSync(file), at = bytes.indexOf('PLTE'), n = bytes.readUInt32BE(at - 4);

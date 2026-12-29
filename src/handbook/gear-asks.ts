@@ -15,6 +15,9 @@ export class GearAsks {
   // The stories a life may never meet, apart from the country's own rules and tables.
   static readonly tales = /^(adventures|openings|campaigns|kits|goings-on)\//;
   static readonly apart = /^(catalog|paintings|sources|imbar)\/|\/specs\//;
+  // A file with none of these asks for nothing; nor a line, but it may begin the act whose line does.
+  static readonly asking = /\bneeding [a-z]|\bholding\(|\bitemKind\(\?|\bSpend /;
+  static readonly begins = /^\s*(Action|Topic|Rule|Query|Objective|Observe|Event)\b/;
   private static read?: GearAsks;
   static get all(): GearAsks { return this.read ??= new GearAsks(join(process.cwd(), 'data')); }
   private readonly asks = new Map<string, GearAsk[]>();
@@ -37,11 +40,12 @@ export class GearAsks {
   }
   private kyr(file: string, text: string) {
     if (file.startsWith('rules/')) { this.rules.set(file.slice(6), text); }
+    if (!GearAsks.asking.test(text)) { return; }
     let act: string | undefined;
-    for (const raw of text.split('\n')) {
+    for (const raw of text.split('\n').filter(l => GearAsks.begins.test(l) || GearAsks.asking.test(l))) {
       const line = raw.replace(/(^|\s)\/\/.*$/, ''), code = line.replace(/"(?:[^"\\]|\\.)*"/g, '""');
       const said = /"((?:[^"\\]|\\.)*)"/.exec(line)?.[1];
-      if (/^\s*(Action|Topic|Rule|Query|Objective|Observe|Event)\b/.test(code)) {
+      if (GearAsks.begins.test(code)) {
         act = /^\s*Action\b/.test(code) ? said : undefined;
       }
       const needing = /\bneeding ([a-z_]+(?: or [a-z_]+)*)(?:.*\bconsuming ([a-z_]+))?/.exec(code);
