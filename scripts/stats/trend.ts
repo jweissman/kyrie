@@ -54,9 +54,9 @@ export class Trend {
   }
   // The way over the stretch: its first third's middle against its last third's, so that no one night decides it.
   static word(row: readonly (number | undefined)[], m: Measure): string {
-    const read = row.filter((v): v is number => v !== undefined), third = Math.max(1, Math.floor(read.length / 3));
+    const read = row.filter((v): v is number => v !== undefined), third = this.third(read);
     if (read.length < 2) { return 'too few nights'; }
-    const was = this.middle(read.slice(0, third)), now = this.middle(read.slice(-third));
+    const { was, now } = this.ends(read);
     const by = was ? (now - was) / Math.abs(was) : now ? 1 : 0, met = m.target === undefined ? ''
       : now <= m.target ? ', met' : `, ${(now / m.target).toFixed(1)} times its target`;
     // The last night far from the nights just before it is said beside them: one night's chance, or a move just made.
@@ -64,6 +64,11 @@ export class Trend {
     const lately = Math.abs(apart) < this.apart ? '' : `; last night ${this.cell(last).trim()} for ${this.cell(before).trim()}`;
     if (Math.abs(by) < this.least) { return `no move${met}${lately}`; }
     return `${(by < 0) === (m.way === 'down') ? 'better' : 'WORSE'} by ${Math.round(Math.abs(by) * 100)}%${met}${lately}`;
+  }
+  private static third(read: readonly number[]): number { return Math.max(1, Math.floor(read.length / 3)); }
+  private static ends(read: readonly number[]): { was: number; now: number } {
+    const third = this.third(read);
+    return { was: this.middle(read.slice(0, third)), now: this.middle(read.slice(-third)) };
   }
   static said(nights: readonly NightRead[]): string {
     if (!nights.length) { return 'No nightly of main kept its readings.'; }
@@ -75,6 +80,24 @@ export class Trend {
           return `${m.label.padEnd(wide)}${row.map(v => this.cell(v)).join('')}   ${this.word(row, m)}`;
         })])].join('\n');
   }
+  // What of it moved, best and worst, a line each: what the health page opens with (`scripts/support health`).
+  static moved(nights: readonly NightRead[]): string {
+    if (nights.length < 2) { return 'What moved: too few nights read.'; }
+    const rows = this.groups.flatMap(g => g.rows);
+    const all = rows.map((m, i) => {
+      const row = this.paced(nights, m), { was, now } = this.ends(row.filter((v): v is number => v !== undefined));
+      // A part's line, read alone, names the whole it is of.
+      const whole = m.label.startsWith(' ') ? rows.slice(0, i).findLast(r => !r.label.startsWith(' ')) : undefined;
+      return { said: this.word(row, m), was, now,
+        label: whole ? `${whole.label}, ${m.label.trim().replace(/^of it, /, '')}` : m.label };
+    });
+    const by = (said: string) => Number(/by (\d+)%/.exec(said)![1]);
+    const of = (word: string) => all.filter(x => x.said.startsWith(word)).sort((x, y) => by(y.said) - by(x.said))
+      .map(x => `  ${x.label}: ${this.cell(x.was).trim()} to ${this.cell(x.now).trim()} (${x.said.replace(/^\S+ /, '')})`);
+    return [`What moved over the last ${nights.length} nights, ${nights[0]!.day} to ${nights.at(-1)!.day}`,
+      ' Better', ...of('better'), ' Worse', ...of('WORSE'),
+      `  (${all.filter(x => x.said.startsWith('no move')).length} more did not move: scripts/support trend)`].join('\n');
+  }
   private static cell(v?: number): string {
     return (v === undefined ? '·' : v >= 100 ? String(Math.round(v)) : String(+v.toFixed(1))).padStart(6);
   }
@@ -85,5 +108,10 @@ export class Trend {
 }
 if (import.meta.main) {
   const n = Number(process.argv.find(a => a.startsWith('--nights='))?.slice(9) ?? 12);
-  console.log(Trend.said(NightReads.last(n)));
+  // Beside the health page it is never what stops it: with no way to the nights, it says how to read them.
+  const brief = process.argv.includes('--moved');
+  try { console.log(brief ? Trend.moved(NightReads.last(n)) : Trend.said(NightReads.last(n))); } catch (e) {
+    if (!brief) { throw e; }
+    console.log('What moved: the nights could not be read (scripts/support trend, with gh signed in).');
+  }
 }
