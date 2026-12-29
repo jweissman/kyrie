@@ -26,4 +26,9 @@ describe('a blind session', () => {
       order: [{ text: miss }, { text: miss }, { text: 'The crocodile snaps.' }, { control: 1 }] }))
       .toBe(`${miss}  (drawn 2 times)\nThe crocodile snaps.\n  [#1] Strike  (lit)`);
   });
+  // The creation page draws an ornament no reader is told of: the session stopped at the first press on it (OR-13404).
+  it('passes over what is drawn with no words to it, as a page read aloud would', () => {
+    expect(BlindPage.said({ controls: [{ n: 1, words: 'Go on' }], order: [{ text: '' }, { control: 1 }] }))
+      .toBe('  [#1] Go on');
+  });
 });

@@ -1042,6 +1042,16 @@ Feature: Testing instruments
     Status: closed (28 Dec, forecast-1229): "(drawn 2 times)" after it (BlindPage.said)
     When: M22-beta, Instruments
 
+  @OR-13404 @P2 @defect
+  Scenario: A blind session goes on past an ornament that has no words
+    Wanted: The new creation page draws something hidden from whoever has the page read to them, and the blind player's
+      kit took it for a control it had not listed: every press on the page failed | the village looked at, 28 December
+    Spec: test/small/blind-address.test.ts
+    In: a blind session
+    Test: passes over what is drawn with no words to it, as a page read aloud would
+    Status: closed (28 December, village-7): what is drawn with no words to it is passed over (BlindPage.said)
+    When: M22-beta, Instruments
+
   @OR-13305 @P1 @requirement
   Scenario: A push is checked in about a minute, and the nightly is last night's run and no other
     Wanted: "Migrate anything to nightly that's keeping push checks running any longer than 1m or so"; "Nightly should

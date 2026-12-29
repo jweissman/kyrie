@@ -68,7 +68,7 @@ const inPage = `
       // Words drawn outside a paragraph (the Spectrum's head, its status, its console line).
       const own = [...e.childNodes].some(c => c.nodeType === 3 && c.data.trim());
       if (own && !e.querySelector(pressable) && e.getBoundingClientRect().width > 2) {
-        order.push({ text: words(e) }); return;
+        const text = words(e); if (text) { order.push({ text }); } return;
       }
       for (const c of e.children) { walk(c); }
     };
@@ -97,7 +97,8 @@ export class BlindPage {
   // that nothing came of (impatient-presser-v3-9, P45 and P146; OR-13044).
   static said(s: Seen): string {
     const byN = new Map(s.controls.map(c => [c.n, c])), out: { line: string; times: number }[] = [];
-    for (const line of s.order.map(o => {
+    // Words a reader is not told (hidden from one, as an ornament is) are no line of the page, and no control.
+    for (const line of s.order.filter(o => !!o.text || byN.has(o.control ?? 0)).map(o => {
       if (o.text) { return o.heading ? `== ${o.text}` : o.text; }
       const c = byN.get(o.control!)!;
       const signs = [c.mark, c.shut && 'not now', c.lit && 'lit'].filter(Boolean).map(w => `  (${w})`).join('');
