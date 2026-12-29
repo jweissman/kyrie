@@ -115,10 +115,11 @@ describe('a bar on the aim\'s way', () => {
     expect([t.glance.lead, t.gold.map(a => a.label)])
       .toEqual([{ aim: 't__day', source: 'means', next: ['t__nan'], kinds: ['shovel'],
         bar: { thing: 't__gap', at: 't__end' } }, ['To the Green, for a shovel']]);
-    // Whatever else she has to be asked about, and once she has been talked to as before.
+    // Whatever else she has to be asked about, and once she has been talked to as before: the thing itself, bought at
+    // one press (Served, OR-13283).
     await t.play('To the Green', 'Ask Nan about tin');
     const shovel = 'buy_item(t__nan_shovel_1,t__member_party_1)';
-    expect(t.gold.map(a => [a.label, a.for])).toEqual([['Talk to Nan about a shovel', shovel]]);
+    expect(t.gold.map(a => [a.label, a.command])).toEqual([['Buy a shovel from Nan · 3 coin', shovel]]);
     await t.perform(shovel);
     expect(t.gold.map(a => a.label)).toEqual(['To the bridge end']);
     await t.play('To the bridge end');
@@ -219,7 +220,7 @@ describe('a bar on the way to the rest of a site', () => {
         .toEqual(['means', bar, [expect.stringMatching(/gallery|mouth|yard/)]]);
       await t.play(to);
     }
-    expect(t.gold.map(a => a.label)).toEqual(['Talk to Nan about a crowbar']);
+    expect(t.gold.map(a => a.label)).toEqual(['Buy a crowbar from Nan · 2 coin']);
   });
   const lane = works.replace('nan "Nan" at yard', 'nan "Nan" at lane').replace('toward works', 'toward yard')
     .replace('of 1 at yard', 'of 1 at lane').replace('{works} is still', 'the old workings is still').replace('  Place works', `  Place lane "the lane" is room outdoors.
