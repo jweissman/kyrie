@@ -14,7 +14,7 @@ on:
       run: { description: "the lanes or readings to run, by name, space-separated", required: true, type: string }
       specs: { description: "with run=specs: the spec files, space-separated", required: false, type: string, default: "" }
 permissions: { contents: write, actions: read }
-concurrency: { group: "on-demand-${{ github.ref }}-${{ inputs.run }}-${{ inputs.specs }}", cancel-in-progress: true }
+concurrency: { group: "on-demand-${{ github.ref }}-${{ inputs.run == 'specs' && github.run_id || inputs.run }}", cancel-in-progress: true }
 defaults:
   run: { working-directory: kyrie }
 jobs:

@@ -80,8 +80,12 @@ describe('someone who means the company harm', () => {
       Calling thief. Level 1. Temperament defensive. Lair bones. Pronouns she. }`), first = rows(frame);
     expect(first.filter(r => /^Attack/.test(r)).length).toBeLessThan(2);
     expect(first).toContain('Face those who mean you harm…');
-    // Each said with whom it is struck at.
-    expect(rows(frame, 1)).toEqual(['Attack a digger', 'Attack the man with the black candle', 'More…', 'Back']);
+    // Each said with whom it is struck at, as the page draws it where no head stands over it. The other blow is first
+    // on the page faced, before any words that may fail into a fight (OR-13194).
+    const drawn = MenuTree.question(frame, { kind: 'place', page: 0 }).place!.rows.map(r => r.alone ?? r.label);
+    expect(drawn).toContain('Attack a digger');
+    expect(rows(frame, 1).slice(0, 2)).toEqual(['Attack the man with the black candle',
+      'Ask a digger to let you by · an even chance · one try']);
     const presses = MenuCensus.presses(frame);
     expect(['raiser', 'digger'].map(x => presses.get(`attack(t__${x})`)! <= 2)).toEqual([true, true]);
     expect(MenuCensus.crowded(frame)).toEqual([]);

@@ -64,11 +64,10 @@ export class Toasts {
     return c.handled === 'covered' && (c.kind === 'health' || c.kind === 'condition')
       && event.combat.some(e => e.type === 'initiative');
   }
-  private static readonly gold = /(^|__)gold$/;
   // How the coin came: found by a search, earned where a story was seen through by it, given by whoever was spoken
   // with; any other is gained.
   private static come(campaign: Parameters<typeof ToldConsequences.of>[0], units: readonly Unit[]): Coming {
-    const by = units.find(u => u.of.some(c => 'of' in c && c.kind === 'acquired' && this.gold.test(c.of)))?.event;
+    const by = units.find(u => u.of.some(c => 'of' in c && c.kind === 'acquired' && c.of === 'gold'))?.event;
     const act = by && campaign.operator(by.action);
     return act?.searchPlace ? 'find' : by?.combat.some(e => e.type === 'gain' && e.seen) ? 'earn' : act?.topic ? 'are given'
       : 'gain';
@@ -90,7 +89,7 @@ export class Toasts {
       const got = c.kind === 'acquired' ? c.quantity : 0;
       by.set(c.of, { ...was, n: was.n + (got || -c.quantity), got: was.got + got, left: c.left, of: [...was.of, c] });
     }
-    const purse = [...by].find(([id]) => this.gold.test(id))?.[1];
+    const purse = [...by].find(([id]) => id === 'gold')?.[1];
     const goods = [...by.values()].filter(x => x !== purse);
     const swapped = purse && swaps ? this.swapped(purse, goods, things) : [];
     const coin = purse && { id: 'coin', kind: 'coin' as const, of: [...purse.of, ...swapped.flatMap(x => x.of)],

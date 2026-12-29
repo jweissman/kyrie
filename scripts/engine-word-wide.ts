@@ -86,7 +86,6 @@ export class EngineWordWide {
     ['src/presentation/talk-focus.ts', /for\|to\|with/, 'shaping'],
     ['src/presentation/talk-focus.ts', /sell\|appraise/, 'act-by-spelling'],
     ['src/presentation/tending.ts', /field_spell/, 'act-by-spelling'],
-    ['src/presentation/toasts.ts', /gold\$/, 'kind-by-name'],
     ['src/presentation/told-search.ts', /rations/, 'kind-by-name'],
     ['src/presentation/typography.ts', /./, 'shaping'],
     ['src/presentation/undertakings.ts', /_sought/, 'kind-by-name'],

@@ -70,7 +70,8 @@ describe('somebody behind a band', () => {
       await t.perform(toRoad);
       expect(at(t, 't__padsb')).toBe('t__road');
       expect(said(t)).toMatch(/twenty-five coin/i);
-      expect(t.glance.offer!.primary.map(a => a.does)).toEqual(['talk_round', 'pay_tribute', 'attack', 'go']);
+      // The price before the blow, and words at a toss, which may fail into a fight, after both (OR-13194).
+      expect(t.glance.offer!.primary.map(a => a.does)).toEqual(['pay_tribute', 'attack', 'talk_round', 'go']);
     }
   }, 60000);
   it('is content once it is paid, on the road or at home, and sends nobody again', async () => {

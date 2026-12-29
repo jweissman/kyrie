@@ -218,6 +218,7 @@ export class EngineWordFamilies {
     ['src/session/travel.ts', /An\?\|The\|You/, 'articles'],
     ['src/process/acts.ts', /ModuleWriter\.call/, 'world-query'],
     ['src/process/ways.ts', /siuo/, 'agreement'],
+    ['src/presentation/toast-words.ts', /\.test\(verb\)/, 'agreement'],
     ...EngineWordWide.reads,
   ];
   // Reads whose own text says what they are wherever they stand, where no file's entry above names them: a variable's
