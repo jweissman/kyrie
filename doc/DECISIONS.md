@@ -4078,12 +4078,13 @@ The owner: "many intelligent monster races (all fey, dragons, celestials, demons
 but also just summoned and domesticated ones in particular) should have proper names (not just "Pseudodragon 1")". How it
 is read, each call to be taken back if it plays badly:
 
-- **Who has one.** Every fey, dragon, celestial and fiend, and any other creature that speaks. Of beasts, the one that is
+- **Who has one.** Every fey, dragon, celestial and demon, and any other creature that speaks but the dead, who are told
+  by what they have become. Of beasts, the one that is
   somebody's: a familiar, one summoned, one tamed or kept. A wild wolf and a rat of a crypt have none.
 - **It is theirs for good,** drawn by who they are, as anyone's name is: the same at every reading and replay, and no two
-  in one country alike.
-- **The page says the name and the kind** where they first stand ("Bracken, a badger"), and the name alone after that. Two
-  of a kind in one fight are told apart by their names and not by a number.
+  of one band alike.
+- **The place says the kind, and the fight the name:** "Two pixies are here"; then, as it opens, "They call to each
+  other: Pimpernel and Rushlight", and by name in every line after. Two of a kind are told apart so and not by a number.
 - **An author's name stands.** A creature its story names, or calls by a title of its own, is called so.
 - **The names.** Orsino's `companionName` for beasts, by kind, without those that are well-known characters of others'
   books and films (this repository is public); for those who think, names in the sound of their own tongue.

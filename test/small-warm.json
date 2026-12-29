@@ -1100,6 +1100,7 @@
     "test/small/promises.test.ts": 83,
     "test/small/promotion-obligations.test.ts": 10,
     "test/small/pronouns-along.test.ts": 52,
+    "test/small/proper-names.test.ts": 676,
     "test/small/prose-lint.test.ts": 151,
     "test/small/purchase-compare.test.ts": 2,
     "test/small/purse-shown.test.ts": 3,

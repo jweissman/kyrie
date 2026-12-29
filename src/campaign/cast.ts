@@ -1,6 +1,7 @@
 import type { ItemCatalog } from '../item-catalog';
 import { BandNoun } from '../rules/band-noun';
 import { Counted } from '../counted';
+import { ProperNames } from '../rules/proper-names';
 import { Overlays } from '../overlays';
 import { WorldConstructs, Makings, ModuleWriter, type Module, type Person } from 'kyr-lang';
 import { Content, type CreatureGenerationContext } from '../content';
@@ -94,13 +95,28 @@ export class Cast {
     const first = this.person(catalog, p, generated, conflicts);
     const count = p.count ?? (typeof generated.count === 'number' ? generated.count : 1);
     if (p.names && p.names.length !== count) { throw new Error(`${p.id}: Called names ${p.names.length} of ${count}`); }
-    if (count === 1) { return [first]; }
+    if (count === 1) { return [this.alone(catalog, p, generated, first)]; }
     return Array.from({ length: count }, (_, i) => ({ ...structuredClone(first), id: i ? `${first.id}_${i + 1}` : first.id,
       context: { ...structuredClone(first.context), name: p.names?.[i] ?? this.numbered(catalog, p, generated, i) } }));
   }
+  // One drawn for a place, called there by no more than its kind ("the drake"), has its own name where its kind thinks;
+  // one an author wrote is called as they called it.
+  private static alone(catalog: ItemCatalog, p: Person, generated: Record<string, unknown>,
+    one: CastMember): CastMember {
+    const kind = generated.raceId as string | undefined;
+    if (!kind || !ProperNames.borne(catalog, kind) || !/^(the|an?) /i.test(one.context.name ?? '')) { return one; }
+    return { ...one, context: { ...one.context, name: ProperNames.ofBand(catalog, kind, p.id, 0) } };
+  }
+  // A band's kind: what its author wrote, else what was drawn for it.
+  private static kind(p: Person, generated: Record<string, unknown>): string | undefined {
+    return p.authored?.includes('raceId') ? p.raceId : (generated.raceId as string | undefined) ?? p.raceId;
+  }
   // Members of a group no one has named are told apart by their role and number ("Cave spider 2"), or, when the
-  // role describes the whole group ("a sow bear and her grown cub"), by their kind ("Bear 2").
+  // role describes the whole group ("a sow bear and her grown cub"), by their kind ("Bear 2"). Of a kind that thinks,
+  // each by a name of its own (ProperNames).
   private static numbered(catalog: ItemCatalog, p: Person, generated: Record<string, unknown>, i: number): string {
+    const kind = this.kind(p, generated);
+    if (ProperNames.borne(catalog, kind)) { return ProperNames.ofBand(catalog, kind!, p.id, i); }
     const bare = this.one(catalog, p, generated);
     // A group its author named as someone's ("Skell's sons") is told by that name, one by one ("The second of Skell's
     // sons"), not by its kind: the barge's fight had been "Human 1", "Human 2" (CO-14).
