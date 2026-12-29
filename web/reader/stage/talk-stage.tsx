@@ -278,25 +278,29 @@ export class TalkStage {
         .join(', ')}{buys.length > 4 ? ', and more' : ''}.</p>}
       <ol className="replies trade-list" data-list {...q.list ? { 'data-list-hint': q.list.id } : {}}
         aria-label={q.list?.label ?? 'Trade'}>
-        {rows.map((c, i) => TalkStage.traded(c, i + 1, { draw, leaves: q.marks[c.id] ?? [], gilded: Guidance.shown(app) }))}</ol>
+        {rows.map((c, i) => TalkStage.traded(c, i + 1, { draw, leaves: q.marks[c.id] ?? [], gilded: Guidance.shown(app),
+          depth: q.depths?.[c.id] }))}</ol>
     </section>;
   }
   private static nothing(): void { /* a shut row does nothing */ }
   // One row of the trade: a ware with its price and how many are left (quiet beyond the purse), a shut row with why,
-  // a sale or a service as what is said is drawn.
-  private static traded(c: Choice, n: number, at: { draw: Draw; leaves: Leaf[]; gilded: boolean }): ReactNode {
-    const { draw, leaves, gilded } = at, mark = Fold.mark(leaves, gilded);
-    const p = c.priced, label = Typography.curl(c.label);
+  // a sale or a service as what is said is drawn. Where the row has no room for what a ware is for, its price and how
+  // many are left are still said, or its price (OR-12466: a phone's candle, lantern and oil had none).
+  private static traded(c: Choice, n: number, at: { draw: Draw; leaves: Leaf[]; gilded: boolean;
+    depth: Depth | undefined }): ReactNode {
+    const { draw, leaves, gilded, depth } = at, mark = Fold.mark(leaves, gilded);
+    const p = c.priced, label = Typography.curl(RowDepths.words(depth, () => c.label));
     const ware = p?.left !== undefined ? `${p.coin} coin · ${p.left > 0 ? `${p.left} left` : 'none left'}` : undefined;
     if (c.disabled && !c.command && !p?.dear) {
       return <li key={c.id}><ChoiceRow.Button shut data={{ action: 'unbought' }} onClick={TalkStage.nothing}
         label={label} aside={ware ?? Typography.curl(`${c.disabled}${p ? ` (${p.coin})` : ''}`)} /></li>;
     }
-    if (!ware) { return <TalkStage.Reply key={c.id} choice={c} draw={draw} number={n} leaves={leaves} gilded={gilded} />; }
+    if (!ware) { return <TalkStage.Reply key={c.id} choice={c} draw={draw} number={n} leaves={leaves} gilded={gilded}
+      {...depth ? { depth } : {}} />; }
     // Beyond the purse, it is quieter and says nothing more: what the company has is said once, above.
     return <li key={c.id} className={mark?.tone ? 'marked' : undefined}><ChoiceRow.Act choice={c} draw={draw}
       quiet={!!p?.dear} number={n} label={label} {...ChoiceRow.mark(mark)}
-      aside={[ware, ChoicePrice.beside(c)].filter(Boolean).join(' · ')} /></li>;
+      aside={[ware, ChoicePrice.beside(c)].filter(Boolean).join(' · ')} brief={[ware, `${p!.coin} coin`]} /></li>;
   }
   // A question already put stays to be put again, quieter, and says so; one the last answer opened is marked new.
   // What pays the company is marked green, as the likeness that has something for it is (see Owed), and said so to a
@@ -316,10 +320,13 @@ export class TalkStage {
     </>;
   }
   // Who told of what is asked, and that it was asked already, beside the row's words as any row's aside is: whole, or
-  // where the row has no room for it not at all (OR-11097: "· aske" on a phone). A row asked again says so itself.
-  private static beside(c: Pick<Choice, 'cast' | 'again'> & { note?: string | undefined }, asked?: boolean): ReactNode {
+  // where the row has no room for it not at all (OR-11097: "· aske" on a phone), but for what it stakes, which is then
+  // said in fewer words (few: RowDepths.brief). A row asked again says so itself.
+  private static beside(c: Pick<Choice, 'cast' | 'again'> & { note?: string | undefined; few?: readonly string[] | undefined },
+    asked?: boolean): ReactNode {
     const said = [c.note, asked && !c.again ? 'asked' : ''].filter(Boolean).join(' · ');
-    return said && <RowAside.View {...c.cast ? { brief: `· ${c.cast.brief}` } : {}}>{`· ${Typography.curl(said)}`}</RowAside.View>;
+    const few = c.few ?? (c.cast ? [c.cast.brief] : []);
+    return said && <RowAside.View brief={few.map(b => `· ${b}`)}>{`· ${Typography.curl(said)}`}</RowAside.View>;
   }
   // depth: its three depths as the engine's question holds them (OR-2223): its intent drawn on a phone, its title and
   // why on a second look.
@@ -337,7 +344,7 @@ export class TalkStage {
         <ChoiceRow.Act choice={c} draw={draw} number={number}
           {...bar ? { indicator } : {}} {...seen.look ? { look: seen.look } : {}} more={seen.more}
           label={<span className="said">{Typography.curl(words)}{pays && <span className="for-you sr-only">, for you</span>}</span>}
-          extra={TalkStage.beside({ ...c, note: RowDepths.beside(depth, words, c.note) }, asked)} />
+          extra={TalkStage.beside({ ...c, note: RowDepths.beside(depth, words, c.note), few: RowDepths.brief(depth, words).brief }, asked)} />
         {c.children && draw.open.has(c.id) && <ol className="opened-list">{c.children.map(k => <TalkStage.Reply key={k.id}
           choice={k} draw={draw} />)}</ol>}
       </li>

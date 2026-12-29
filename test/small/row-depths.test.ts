@@ -13,9 +13,12 @@ import type { Listed, Offered } from '../../src/cli/terminal';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { Act } from '../../web/reader/stage/act';
+import { RowAside } from '../../web/reader/stage/row-aside';
 import { TalkStage } from '../../web/reader/stage/talk-stage';
 import { Presses } from '../../src/presentation/press';
 import type { Leaf } from '../../src/presentation/fold';
+import type { Choice } from '../../src/presentation/choice-list';
+import type { TalkAsked } from '../../src/frame/talk-question';
 
 // A row's three depths (the owner, 28 November, OR-2223;
 // doc/design/direction-2026-11-28-spectrum.md (archived: docs-prune-2026-12-28)): every row the
@@ -38,6 +41,27 @@ const world = `
 const start = () => Tiny.start(world, { horizon: ['canon'], party: [{ name: 'Oswy', raceId: 'human',
   classId: 'warrior' }] });
 const framed = (t: Tiny) => MenuTree.framed({ screen: t.screen, leaf: t.leaf } as unknown as Frame);
+
+// A row's aside as RowAside.fit measures it: what is drawn of it by its marks, six pixels a character, and its room.
+class Measured {
+  readonly isConnected = true;
+  private readonly marks = new Set<string>();
+  private readonly parts: { said: string; marks: Set<string> }[];
+  constructor(said: string[], readonly clientWidth: number) {
+    this.parts = said.map(s => ({ said: s, marks: new Set() }));
+  }
+  said(): string {
+    const few = this.parts.slice(1).find(p => p.marks.has('data-said'));
+    return this.marks.has('data-dropped') ? '' : this.marks.has('data-brief') ? few!.said : this.parts[0]!.said;
+  }
+  get scrollWidth(): number { return Math.max(this.clientWidth, this.said().length * 6); }
+  setAttribute(mark: string): void { this.marks.add(mark); }
+  removeAttribute(mark: string): void { this.marks.delete(mark); }
+  private readonly few = () => this.parts.slice(1).map(({ marks }) => ({ setAttribute: (m: string) => { marks.add(m); },
+    removeAttribute: (m: string) => { marks.delete(m); }, on: marks }));
+  querySelectorAll(): unknown[] { return this.few(); }
+  querySelector(): unknown { return this.few().find(p => p.on.has('data-said')); }
+}
 
 describe('a row\'s intent', () => {
   it('is its title where that is short enough for one of the four', () => {
@@ -266,6 +290,43 @@ describe('the engine\'s question', () => {
     const depth = RowDepths.of(MenuTree.question(framed(t), { kind: 'place' })).get('attack(t__foe)')!;
     expect(depth.stake).toBe('easily won');
     expect(RowDepth.look(depth, depth.intent)).toEqual(['Danger: It is no match for you.']);
+  });
+  // At 390 the hours had been kept and the odds let go on a place's row, and in a talk and a lens neither was said.
+  it('keeps a check\'s odds on a row with no room for all it stakes, in one word at the least (OR-12463)', () => {
+    const label = 'Work out the missing wheel\'s teeth, by the ones on either side of it';
+    const depth = RowDepth.of(`${label} — 2h · an even chance · one try`, [], undefined, { spends: 120,
+      looks: 'an even chance', final: true });
+    expect([depth.intent, depth.stake]).toEqual(['Work out the missing wheel\'s teeth', '2h · an even chance · one try']);
+    const few = ['2h · an even chance', 'an even chance', 'even'];
+    expect(RowDepth.few(depth, depth.intent)).toEqual(few);
+    expect(RowDepth.few(RowDepth.of('Ask Carlin to come', [], undefined, { costs: 6, spends: 60 }), '')).toEqual(['6 coin']);
+    const app = { state: { frame: { screen: { party: [] } }, open: [] }, menu: { sections: [], choices: [] },
+      props: { query: new URLSearchParams() }, choose: () => undefined } as unknown as ReaderApp;
+    const html = renderToStaticMarkup(createElement(TalkStage.Reply, { choice: { id: 'wheel', label, tone: 'person',
+      command: 'wheel()' }, draw: Act.draw(app), depth }));
+    expect(few.filter(f => html.includes(`<span class="brief-said">· ${f}</span>`))).toEqual(few);
+    // Drawn, the first of them its room holds, and none where it holds none.
+    const drawn = (room: number) => {
+      const row = new Measured(['2h · an even chance · one try', ...few], room);
+      RowAside.fit(row as unknown as HTMLElement);
+      return row.said();
+    };
+    expect([200, 130, 100, 30, 10].map(drawn)).toEqual(['2h · an even chance · one try', ...few, '']);
+  });
+  it('keeps a ware\'s price on its row whatever more is said of it, and the odds of a haggle over it (OR-12466)', () => {
+    const lamp: Choice = { id: 'lamp', label: 'A lantern', tone: 'person', command: 'buy_item(lamp,p1)',
+      priced: { coin: 7, left: 2, use: 'a light; it burns lamp oil' }, follows: 'you have no oil' };
+    const haggle: Choice = { id: 'haggle', label: 'Haggle with Myriil · Pernel tries it · an even chance · one try',
+      tone: 'person', command: 'haggle(m)' };
+    const depths = { haggle: RowDepth.of(haggle.label, [], undefined, { looks: 'an even chance', final: true }) };
+    const app = { state: { frame: { screen: { party: [], purse: { coin: 7 } } }, open: [] },
+      menu: { sections: [], choices: [] }, props: { query: new URLSearchParams() },
+      choose: () => undefined } as unknown as ReaderApp;
+    const q = { rows: [haggle, lamp], buys: [], marks: {}, depths } as unknown as TalkAsked;
+    const html = renderToStaticMarkup(createElement(TalkStage.Trading, { app, q, draw: Act.draw(app) }));
+    expect([...html.matchAll(/class="brief-said">([^<]*)</g)].map(m => m[1])).toEqual(['· an even chance', '· even',
+      '7 coin · 2 left', '7 coin']);
+    expect(html).toContain('<span class="said">Haggle with Myriil</span>');
   });
   it('gives a coloured row its why, in the grounds\' words, and a talk\'s rows their intents', async () => {
     const t = await (await start()).play('Talk to Eamon'), frame = framed(t);

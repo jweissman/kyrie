@@ -23,7 +23,7 @@ export interface RowParts {
   // Its indicator: an opportunity's, made only of the glance's witnesses (Attest); or a plain kind; or none.
   indicator?: Attested; plain?: Plain;
   // brief: its aside in few words, where the row has no room for the whole.
-  label: ReactNode; aside?: ReactNode; brief?: string; number?: number; extra?: ReactNode;
+  label: ReactNode; aside?: ReactNode; brief?: string | readonly string[]; number?: number; extra?: ReactNode;
   // An emblem drawn in ink beside its words, right of them (a spell's school: see Glyphs), never a tone and never in
   // the label (DR-252, OR-8547).
   glyph?: string;

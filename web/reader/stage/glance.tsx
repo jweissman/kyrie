@@ -330,14 +330,18 @@ export class GlanceStage {
     // the engine's note (a camp "until morning", a rest until the hour it ends), said before it is chosen, at one press
     // (OR-185: nothing held; the hold had been the only sign of its cost).
     // Its words on one line, as the engine says (OR-8558: RowDepth.line), what it is done by beside them.
-    const words = RowDepths.words(app.state.frame?.question?.lenses?.[lens]?.depths?.[a.choice], () => a.label);
+    const depth = app.state.frame?.question?.lenses?.[lens]?.depths?.[a.choice];
+    const words = RowDepths.words(depth, () => a.label);
     const [going, how] = Words.going(words);
     const spends = lens === 'time' && c?.note && !going.toLowerCase().includes(c.note.toLowerCase()) ? c.note : '';
     // A way that takes an aim up is said by the aim, and which way it is beside it, as among the four (HeldWay).
-    const risks = [how ?? '', a.takes ? a.note : '', spends, c?.cast?.said, ...(c?.marks ?? []).map(m => Words.upper(m.said))].filter(Boolean).join(' · ');
+    // And first what it stakes that its words leave out, as the four's do: a check's odds had been said here on no phone.
+    const marks = c?.marks ?? [], drawn = [words, spends, ...marks.map(m => m.brief ?? '')].join(' ');
+    const stake = RowDepths.beside(depth, drawn), few = RowDepths.brief(depth, drawn);
+    const risks = [how ?? '', stake, a.takes ? a.note : '', spends, c?.cast?.said, ...marks.map(m => Words.upper(m.said))].filter(Boolean).join(' · ');
     if (c && draw.index.has(c.id)) {
       // What it opens (the words that can be said at a door) opened beneath it, as under the four.
-      return <><ChoiceRow.Act choice={c} draw={draw} label={Typography.curl(going)} {...mark}
+      return <><ChoiceRow.Act choice={c} draw={draw} label={Typography.curl(going)} {...mark} {...few}
         {...risks ? { aside: Typography.curl(risks) } : {}} />
         <PlaceStage.Opened choice={c} draw={draw} /></>;
     }
@@ -345,7 +349,8 @@ export class GlanceStage {
     const own = c ?? GlanceStage.made(app, a.choice, { label: a.label, command: a.command, shut: a.disabled });
     if (!own) { return null; }
     // The spell cast for it said beside it here too, by its name alone where there is no room for more (OR-11129).
-    const cast = own.cast && !a.disabled ? { aside: Typography.curl(own.cast.said), brief: own.cast.brief } : {};
+    const said = [stake, own.cast?.said].filter(Boolean).join(' · ');
+    const cast = said && !a.disabled ? { aside: Typography.curl(said), ...own.cast ? { brief: own.cast.brief } : {}, ...few } : {};
     // One that asks before it is done is drawn as every act is, saying what it asks once chosen (OR-2821).
     if (!a.disabled && !own.disabled && Act.asks(own)) {
       return <ChoiceRow.Act choice={own} draw={draw} label={Typography.curl(words)} {...mark} {...cast} />;
