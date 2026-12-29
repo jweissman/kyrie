@@ -22,6 +22,7 @@ import { SettlementWriter } from './settlement-writer';
 import { RegionUndertown } from './region-undertown';
 import { AtlasOrigins } from './origin-atlas';
 import { RegionKey } from './region-key';
+import { StoryPeople } from './story-people';
 import { DebtShapes } from './debt-shapes';
 import { OriginOpenings, type OriginOpening } from './origin-opening';
 import { OpeningAfter, type OpeningRooms } from './opening-after';
@@ -169,7 +170,7 @@ export class Origins {
     : { request: BundleRequest; start: Start; coin: number } | undefined {
     const bound = this.bind(o.manifest.binder, at.region, at.placements);
     if (!bound) { return undefined; }
-    const values = { ...bound.values, protagonist: Origins.said(at.protagonist) };
+    const values = { ...bound.values, protagonist: this.said(at.protagonist), sister: this.sister(at) };
     const prologue = ModuleSource.written(() => this.prologue(bound, at.region,
       this.meeting(at.region, o.manifest.id, at.life)));
     if (prologue) { bound.imports.inn = prologue.inn; }
@@ -191,6 +192,13 @@ export class Origins {
     return { request: { id: 'origin', bundle: `${dir}/module.json`,
       imports: { party: 'region.party', ...Object.fromEntries(names.map(n => [n, bound.imports[n]![0]])) } },
     start: bound.start, coin: o.manifest.coin ?? 10 };
+  }
+  // What a lost sister is called, by the country and the life: a name of the protagonist's own people, and nobody
+  // else's here (OR-13471: she had had none, in her own letter, on her pin or in the aim).
+  private static sister(at: { region: Region; protagonist: string; life?: CreatureGenerationContext }): string {
+    const { sister } = FamilyNames.household({ key: `${RegionKey.of(at.region)}:lost`, own: at.protagonist,
+      people: at.life?.raceId ?? 'human', roster: 'she:sister', taken: StoryPeople.country(at.region) });
+    return sister!.split(' ')[0]!;
   }
   // The origin's module as its writer's lines (OR-8067): the author's Kyr filled as Origins.fill fills it (each word in
   // as it is, and a word's own words filled once more), each of its declarations a value where it is one

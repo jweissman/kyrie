@@ -10,8 +10,8 @@ import type { Cult } from './region-faith';
 import type { Region, Settlement } from './region-writer';
 
 type Voice = Record<string, string>;
-interface Said { voices: Record<string, Voice>; asks: Record<string, Voice>; unheard: string; sold: string;
-  trader: Voice }
+interface Said { voices: Record<string, Voice>; asks: Record<string, Voice>; tells: string[]; told: Voice;
+  unheard: string; sold: string; trader: Voice }
 type Three = Record<(typeof TownStanding.people)[number], Nature>;
 // What a town's path is written for: its id and name, its shrine's faith, the keeper's pronoun, and the three as
 // drawn; and whether it has a traveller at its fire.
@@ -46,7 +46,9 @@ export class TownStanding {
       recipient: '{recipient}' };
     const values: Record<string, string> = { t, town: at.town, faith: at.faith,
       dealer: `${t}_innkeeper`, they: forms[0]!, ...this.spoken(this.said.voices[TownNatures.voice(keeper)]!, names),
-      ...this.spoken(this.said.asks[keeper.nature]!, names), unheard: this.say(this.said.unheard, names),
+      ...this.spoken(this.said.asks[keeper.nature]!, names),
+      ...this.said.tells.includes(keeper.nature) ? this.spoken(this.said.told, names) : {},
+      unheard: this.say(this.said.unheard, names),
       sold: this.say(this.said.sold, names),
       ...this.spoken(this.said.trader, names) };
     return [...this.people.flatMap(p => TownNatures.lines(`${t}_${p}`, natures[p])),

@@ -6,6 +6,7 @@
 // understanding). What the deep is was drawn for the world (FirstDeep, OR-7353): {sought} its prize and where it lies,
 // {short} its prize, {word} the prize in a word, {story} what is known of it; {shrine} what the shrine-keeper reads in the brothers' copies, and
 // {owed} what pays the debt (DeepPurpose.woods).
+:: ask "Ask {{who}} about {about}"
 --- cache
   Entity story: fact "{story}".
   Rule cache_story when carries(party, cache) and not knows(party, story) says "On the back of his paper the dead man wrote what he was after: {sought}." teaches story { }
@@ -15,19 +16,19 @@
 // thing the company had never heard of, and nobody spoke of her again (OR-12835). {deep} is what the deep is called.
 --- pin
   Entity story: fact "{story}".
-  Rule pin_story when carries(party, pin) and not knows(party, story) says "Under her mark on the pin she scratched a few words more: {short}." teaches story { }
+  Rule pin_story when carries(party, pin) and not knows(party, story) says "Under her name on the pin she scratched a few words more: {short}." teaches story { }
   Place bottom "Where it lies" is room.
-  Entity her_way: fact "Your sister went out of {deep} alive, by another way".
-  Kind her_sheet_kind "a sheet in your sister's hand" is document teaching her_way worth 0 weighing 0 described "One sheet, spotted with candle wax.".
+  Entity her_way: fact "{sister} went out of {deep} alive, by another way".
+  Kind her_sheet_kind "a sheet in {sister}'s hand" is document teaching her_way worth 0 weighing 0 described "One sheet, spotted with candle wax.".
   Item her_sheet is her_sheet_kind at bottom.
-  Objective after_her when signFound(party) until carries(party, her_sheet) or knows(party, her_way) toward bottom "Find your sister. She went down into {deep} after {short}.".
+  Objective after_her when signFound(party) until carries(party, her_sheet) or knows(party, her_way) toward bottom "Find {sister}. She went down into {deep} after {short}.".
   Rule sheet_read when carries(party, her_sheet) and not knows(party, her_way) once says "'They saw what keeps it,' she writes. 'They ran up with my rope and my lamp. I have two candles. There is a draught here, not from the way we came. I am going to follow it.'" teaches her_way { }
   Topic pin_shown with keeper "Show {keeper} your sister's pin" when carries(actor, pin) and not knows(actor, her_way) once {
     Says "'That was on her cloak,' says {keeper}. 'The two men sold me a rope and a lamp the night they came back.'".
   }
-  Entity her_word: fact "Your sister is alive, over the hills, and mending".
-  Objective word_of_her when knows(party, her_way) and not knows(party, her_word) toward keeper "Ask {keeper} for word of your sister: she went out of {deep} alive.".
-  Topic word_come with keeper "Ask {keeper} for word of your sister" when knows(actor, her_way) once {
+  Entity her_word: fact "{sister} is alive, over the hills, and mending".
+  Objective word_of_her when knows(party, her_way) and not knows(party, her_word) toward keeper "Ask {keeper} for word of {sister}: she went out of {deep} alive.".
+  Topic word_come with keeper "Ask {keeper} for word of {sister}" when knows(actor, her_way) once {
     Says "'There is word,' says {keeper}. 'She came out by a sheepfold over the hills, and the shepherd's wife has her in bed. She is mending, and wants her pin back.'".
     On discuss { Assert knows(actor, her_word). }
   }
@@ -43,6 +44,8 @@
 --- order
   Entity bane: fact "What the makers feared below".
   Rule copies_read when copied(party) and not knows(party, bane) says "The shrine-keeper reads your copy again at the door. {shrine}" teaches bane { }
+  // The letter read, the priest knows what brought the company, and does not ask.
+  Rule letter_read when delivered(party) once { Assert toldReason(party, priest). }
   Entity under: fact "The way down".
   Rule way_told when delivered(party) and not knows(party, under) says "{priest} looks at the trapdoor, and not at you. 'Through the bone-house, and past the founder. His wall is down.'" teaches under { }
 // The debt is paid from what lies with the barrow's dead under the stones. A life of the town knows the house the woods'
@@ -67,8 +70,11 @@
   Initially Assert leadsTo(heard, church). Initially Assert leadsVia(heard, indoor).
   // One aim until the work is told, which it is on the green outside, or inside at the door (Village.crypt).
   Objective work when reasonKnown(party) and not knows(party, told) and not genteel(party) toward keeper "Ask at {church} after the work in {home} that others will not do.".
-  // Told what the work is, finding it is done (the origin's meant).
-  Rule meant_done when knows(party, told) and not genteel(party) once { Retract undertakes(party, meant). }
+  // Told what the work is, finding it is done (the origin's meant), and what the company means to do is that work, until
+  // it has come to the vault.
+  Place vault "The founder's vault" is room. Entity meant_crypt: fact "clear the crypt under the church".
+  Rule meant_done when knows(party, told) and not genteel(party) once { Retract undertakes(party, meant). Assert undertakes(party, meant_crypt). }
+  Rule crypt_done when been(party, vault) and undertakes(party, meant_crypt) once { Retract undertakes(party, meant_crypt). }
 // The one who draws the maps of the country, in the reference game's first town (src/world/surveyors.ts places them),
 // found by asking after the map pinned up in Trader 2's house (surveyor_loft, surveyor_sought). They pay for word of the
 // country's sides (the bounds groups below); they sell no map, which comes with the fourth level (DR-409).
@@ -149,3 +155,164 @@
 --- bounds_lie fell
 >> half: the summer shieling
   Observe {b}_scene at {b} as fixture when true "Past the top wall is a valley with no smoke in it.".
+// Who in the village knows something of what a life has come for, and the one true thing each of them says of it
+// (src/world/asked-after.ts puts it into the origin's own module; OR-13470: a sister gone into the crypt could be asked
+// after of nobody but the healer, and the priestess told of her said that now two of them knew). A section is a person's, by the origin and who they are:
+// priest, mender (the healer), trader and smith keep a place there; the thin man (pew) and the scholar (names) are two
+// of those who would come along, in the church in their own hours; and the one on the ledge waits past the broken wall.
+// Each has one row, its colour the aim's (the fact it teaches leads to {place}), while the company still means to do it
+// ({!open}), and no two say the same (test/small/asked-after). {creditor}, {sister} and the rest are the origin's own
+// words; what is asked about is said once for each (>> about).
+// Written for each of them beside their section:
+--- asks
+  Entity {who}: group "Somebody who knows".
+  Initially Assert leadsTo({who}_word, {place}).
+// Whoever carries the news of the country (word.kyrt) keeps it until the company comes again: told of the sister, the
+// priestess had gone on in the same breath to a village that makes a King of whoever comes in off the road.
+--- asks if teller
+  Rule {who}_first when knows(party, {who}_word) once { Assert holdsNews({who}). }
+  Rule {who}_then when knows(party, {who}_word) and holdsNews({who}) and not together({who}, party) once { Retract holdsNews({who}). }
+// And whoever keeps the church, whose own question ("what troubles you") is answered by it (bond.kyrt): asked or told,
+// they say it once.
+--- asks if church
+  Initially Assert hasWord({who}, {meant}).
+  Rule {who}_told when toldReason(party, {who}) and not knows(party, {who}_word) once says {!says} said by {who} teaches {who}_word { }
+  Rule {who}_heard when knows(party, {who}_word) and not toldReason(party, {who}) { Assert toldReason(party, {who}). }
+// The sister: who saw her go, who saw the two men come back, and the one of them who is still here.
+--- asks_lost
+>> about your sister
+--- asks_lost priest
+  Entity priest_word: fact "Two men came up from the crypt without {sister}. One sleeps in the church.".
+  Topic priest_asked with priest {!ask} when {!open} once {
+    Says "'Two came up after dark and told me she had gone home,' says {priest}. 'One of them has slept in here ever since, with his boots on.'".
+    On discuss { Assert knows(actor, priest_word). }
+  }
+--- asks_lost trader
+  Entity trader_word: fact "{sister} took a rope, a lamp and six candles down.".
+  Topic trader_asked with trader {!ask} when {!open} once {
+    Says "'A rope, a lamp and six candles,' says {trader}. 'She paid. The two with her looked at the sky until she had.'".
+    On discuss { Assert knows(actor, trader_word). }
+  }
+--- asks_lost pew
+  Entity pew_word: fact "{pew} and another man ran, and left {sister} in the crypt.".
+  Topic pew_asked with pew {!ask} when {!open} once {
+    Says "'I was one of the two,' he says to his boots. 'Something came at the light, and we let go of her rope and ran. The other man has gone over the hills.'".
+    On discuss { Assert knows(actor, pew_word). }
+  }
+--- asks_lost names
+  Entity names_word: fact "No name is cut for {sister} in the church.".
+  Topic names_asked with names {!ask} when {!open} once {
+    Says "'I have read every name in here, and hers is not cut,' she says. 'They wait until there is somebody to put under it.'".
+    On discuss { Assert knows(actor, names_word). }
+  }
+--- asks_lost ledge
+  Entity ledge_word: fact "Two candles were burned below the ledge.".
+  Topic ledge_asked with ledge {!ask} when {!open} once {
+    Says "'I found two candle-ends below here,' says {ledge}. 'They were none of mine.'".
+    On discuss { Assert knows(actor, ledge_word). }
+  }
+// The dead drover's map: what he took down there, who was with him, and what he lifted.
+--- asks_map
+>> about the dead drover
+--- asks_map priest
+  Entity priest_word: fact "The drover took a spade down to the founder's vault.".
+  Topic priest_asked with priest {!ask} when {!open} once {
+    Says "'He asked to pray beside the founder, and he took a spade down with him,' says {priest}. 'I have wondered about it since.'".
+    On discuss { Assert knows(actor, priest_word). }
+  }
+--- asks_map trader
+  Entity trader_word: fact "The drover had a partner, and a week later had none.".
+  Topic trader_asked with trader {!ask} when {!open} once {
+    Says "'There were two of them when they bought my oilcloth,' says {trader}. 'A week later there was one, and he was buying the beer.'".
+    On discuss { Assert knows(actor, trader_word). }
+  }
+--- asks_map mender
+  Entity mender_word: fact "The drover hurt his hand on a door-stone.".
+  Topic mender_asked with mender {!ask} when {!open} once {
+    Says "'I bound his hand,' says {mender}. 'He had dropped a door-stone on it. He would not say what he wanted under a door.'".
+    On discuss { Assert knows(actor, mender_word). }
+  }
+// The bell the company has bet on.
+--- asks_wager
+>> about the bell
+--- asks_wager priest
+  Entity priest_word: fact "The bell is there for anybody buried alive to ring.".
+  Topic priest_asked with priest {!ask} when {!open} once {
+    Says "'It was hung there for anybody we had buried too soon,' says {priest}. 'It has rung once. That was mice.'".
+    On discuss { Assert knows(actor, priest_word). }
+  }
+--- asks_wager trader
+  Entity trader_word: fact "{trader} has two coin on your bet.".
+  Topic trader_asked with trader {!ask} when {!open} once {
+    Says "'I have two coin on you,' says {trader}. 'I won't say which way.'".
+    On discuss { Assert knows(actor, trader_word). }
+  }
+--- asks_wager smith
+  Entity smith_word: fact "The bell has been brought up for bets before.".
+  Topic smith_asked with smith {!ask} when {!open} once {
+    Says "'It hangs on my nail,' says {smith}. 'Every few years somebody brings it up for a bet, and somebody else has to hang it back.'".
+    On discuss { Assert knows(actor, smith_word). }
+  }
+// The old writing the brothers want. (Whoever keeps the church is who their letter is to, and tells the way.)
+--- asks_order
+>> about the old writing
+--- asks_order trader
+  Entity trader_word: fact "One of the brothers tried for the old writing before you.".
+  Topic trader_asked with trader {!ask} when {!open} once {
+    Says "'One of your brothers came for it before you,' says {trader}. 'He bought a bottle of ink from me, and brought it back full.'".
+    On discuss { Assert knows(actor, trader_word). }
+  }
+--- asks_order smith
+  Entity smith_word: fact "No smith of {home} cuts as finely as the old writing.".
+  Topic smith_asked with smith {!ask} when {!open} once {
+    Says "'I went to see it when I was learning to cut letters,' says {smith}. 'I came home and learned to shoe horses.'".
+    On discuss { Assert knows(actor, smith_word). }
+  }
+--- asks_order names
+  Entity names_word: fact "The old writing is older than the church.".
+  Topic names_asked with names {!ask} when {!open} once {
+    Says "'It was there before anybody here had a church to put names in,' she says. 'I would have copied it myself. I was told that your order wanted it.'".
+    On discuss { Assert knows(actor, names_word). }
+  }
+// Fifty coin. ({creditor} says what is owed and for what, and {keeper} hears what is seen in the wild: the origin's own.)
+--- asks_debt
+>> about finding fifty coin
+--- asks_debt priest
+  Entity priest_word: fact "{creditor} buys silver out of graves.".
+  Topic priest_asked with priest {!ask} when {!open} once {
+    Says "'{creditor} has bought silver off the dead before now,' says {priest}. 'It gets weighed. Nobody asks whose it was.'".
+    On discuss { Assert knows(actor, priest_word). }
+  }
+--- asks_debt smith
+  Entity smith_word: fact "{smith} pays for old blades.".
+  Topic smith_asked with smith {!ask} when {!open} once {
+    Says "'I pay for any blade that comes up out of the ground,' says {smith}. 'Bent will do.'".
+    On discuss { Assert knows(actor, smith_word). }
+  }
+// The work in the crypt, once whoever keeps the church has told it.
+--- asks_wanderer
+>> about the crypt
+--- asks_wanderer priest
+  Entity priest_word: fact "The dead under the church lay in rows.".
+  Topic priest_asked with priest {!ask} when {!open} once {
+    Says "'They were in rows when I last went down,' says {priest}. 'Mind where you put your feet. I know most of them by name.'".
+    On discuss { Assert knows(actor, priest_word). }
+  }
+--- asks_wanderer trader
+  Entity trader_word: fact "{trader} buys silver out of the crypt.".
+  Topic trader_asked with trader {!ask} when {!open} once {
+    Says "'If it is silver, I'll buy it,' says {trader}. 'If it says whose it was, bring it after dark.'".
+    On discuss { Assert knows(actor, trader_word). }
+  }
+--- asks_wanderer mender
+  Entity mender_word: fact "Two who went down into the crypt alone were carried out.".
+  Topic mender_asked with mender {!ask} when {!open} once {
+    Says "'I have had two carried in from there,' says {mender}. 'Both had gone down alone.'".
+    On discuss { Assert knows(actor, mender_word). }
+  }
+--- asks_wanderer smith
+  Entity smith_word: fact "Nobody of {home} will clear the crypt.".
+  Topic smith_asked with smith {!ask} when {!open} once {
+    Says "'My grandmother is down there,' says {smith}. 'We did not get on. Somebody else had better go.'".
+    On discuss { Assert knows(actor, smith_word). }
+  }

@@ -103,7 +103,7 @@ describe('what a life is said to have come with and to have come for', () => {
       .toEqual([[['her_letter'], ['her_letter']], [['prior_letter'], ['prior_letter']], [['sealed']]]);
     const lost = lives.find(l => l.id === 'lost')!.module;
     const words = lost.entities.find(e => e.id === Reason.first(lost, 'kindTeaches')[0]?.[1])?.name;
-    expect(words).toMatch(/^Your sister writes: '.*Mother's pin is on my cloak\./);
+    expect(words).toMatch(/^Your sister \w+ writes: '.*Mother's pin is on my cloak\./);
   });
   // She had gone into "the old workings", the aim named "the old air shaft", and her pin lay "at the door" of a shaft
   // that has none (OR-11565): over the page's seeds, the one name of the place drawn, and what that is gone into by.

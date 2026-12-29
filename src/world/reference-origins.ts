@@ -8,6 +8,7 @@ import { KyrTemplates } from './kyr-template';
 import { DeepPurposes } from './deep/deep-purposes';
 import type { OriginBound } from './origins';
 import type { Region, Settlement } from './region-writer';
+import { AskedAfter } from './asked-after';
 
 type Start = OriginBound['start'];
 // What Origins lends the reference game's lives: how a settlement is come into (its start and the approach imported)
@@ -65,9 +66,11 @@ export class ReferenceOrigins {
     // What lies in the vault, and what is gone into from it: the hole in its far wall, where the two men left her.
     const outside = { work: "the founder's vault", mouth: "the hole in the vault's wall",
       where: `the crypt under the church of ${s.name}` };
+    const asked = AskedAfter.of(why, { region, settlement: s, meant: 'meant', place: 'delving' });
     return { values: { ...by.approach(region, s), ...outside,
-      then: this.then(region, s, why), ...lost ? { ended: 'knows(party, her_word)', pinworth: '400' } : {} },
-      start, imports: { approach, ...this.under(s), story: [`region.${s.id}_ud_story`, 'fact'],
+      then: this.then(region, s, why) + asked.lines,
+      ...lost ? { ended: 'knows(party, her_word)', pinworth: '400' } : {} },
+      start, imports: { ...asked.imports, approach, ...this.under(s), story: [`region.${s.id}_ud_story`, 'fact'],
         ...lost ? { bottom: [`region.${RegionUndertown.heart(region, s)}`, 'place'] as [string, string] } : {},
         ...why !== 'map' ? { keeper: [`region.${s.id}_innkeeper`, 'group'] as [string, string] } : {} } };
   }
@@ -86,10 +89,12 @@ export class ReferenceOrigins {
     const cult = RegionFaith.cults(region)[region.settlements.indexOf(s)]!;
     // The copies shown, the shrine-keeper reads in them what the makers feared below (OR-1505), and the way there is
     // told with the letter (OR-1972): through the crypt under the church it is handed over in.
-    const then = KyrTemplates.written(this.template, 'order', this.told(region));
+    const asked = AskedAfter.of('order', { region, settlement: s, meant: 'meant', place: 'delving' });
+    const then = KyrTemplates.written(this.template, 'order', this.told(region)) + asked.lines;
     return { values: { ...by.approach(region, s), work: RegionUndertown.called(region, s), cult: cult.name,
-      where: 'the dark behind our own crypt', priestly: SettlementWriter.called(region, s), then }, start: { place: holy },
-    imports: { shrine: [`region.${holy}`, 'place'], priest: [`region.${s.id}_priest`, 'group'], delving: [`region.${s.id}_ud`, 'place'],
+      where: 'the dark behind our own crypt', priestly: SettlementWriter.called(region, s), then },
+    start: { place: holy }, imports: { ...asked.imports, shrine: [`region.${holy}`, 'place'],
+      priest: [`region.${s.id}_priest`, 'group'], delving: [`region.${s.id}_ud`, 'place'],
       named: [`region.${s.id}_ud_named`, 'fact'], found: [`region.${s.id}_crypt_through`, 'fact'],
       history: [`region.history_${makers.art}`, 'fact'], fate: [`region.history_${makers.art}_fate`, 'fact'],
       bane: [`region.${s.id}_ud_bane`, 'fact'], under: [`region.${s.id}_crypt_way`, 'fact'] } };
@@ -99,11 +104,13 @@ export class ReferenceOrigins {
   private static debt(region: Region, s: Settlement, by: Arrive): OriginBound {
     // A life of the town knows the house the woods' trade comes in at, and the way to it (OR-2036's walk of every
     // origin); between, the woods' own aims lead, to the shrine-keeper (RegionWoods).
-    const out = KyrTemplates.written(this.template, 'debt', this.told(region));
+    const asked = AskedAfter.of('debt', { region, settlement: s, meant: 'meant', place: 'near' });
+    const out = KyrTemplates.written(this.template, 'debt', this.told(region)) + asked.lines;
     return { values: { ...by.approach(region, s), merchant: s.merchant, after: '', out,
       lost: (tables.lost as Record<string, string>)[s.trade] ?? 'a cartload of goods' },
-    start: { place: `${s.id}_shop` }, imports: { shop: [`region.${s.id}_shop`, 'place'],
-      inn: [`region.${s.id}_taproom`, 'place'], keeper: [`region.${s.id}_innkeeper`, 'group'],
+    start: { place: `${s.id}_shop` }, imports: { ...asked.imports,
+      shop: [`region.${s.id}_shop`, 'place'], inn: [`region.${s.id}_taproom`, 'place'],
+      keeper: [`region.${s.id}_innkeeper`, 'group'],
       indoor: [`region.${s.id}_inn_door`, 'passage'], told: [`region.${s.id}_wood_stones_known`, 'fact'],
       near: [`region.${s.id}_ud`, 'place'], door: [`region.${s.id}_wood_door`, 'fact'],
       sent: [`region.${s.id}_wood_sent`, 'relation'],
@@ -113,11 +120,13 @@ export class ReferenceOrigins {
   // (Village.crypt), and known for the work it is.
   private static wanderer(region: Region, s: Settlement, by: Arrive): OriginBound {
     const { start, approach } = by.arriving(region, s);
-    const incident = KyrTemplates.written(this.template, 'wanderer', {}).replace(/\n$/, '');
+    const asked = AskedAfter.of('wanderer', { region, settlement: s, meant: 'meant_crypt', place: 'vault' });
+    const incident = (KyrTemplates.written(this.template, 'wanderer', {}) + asked.lines).replace(/\n$/, '');
     // Where work is heard of is said as the aim says it (OR-1688).
     const hear = ` The first village is ${s.name}. It has no inn. Ask at {church}: {keeper} has work that nobody in the village will do.`;
     return { values: { ...by.approach(region, s), incident, hear }, start,
-      imports: { approach, church: [`region.${s.id}_shrine`, 'place'], keeper: [`region.${s.id}_priest`, 'group'],
+      imports: { ...asked.imports, approach, vault: [`region.${s.id}_crypt_vault`, 'place'],
+        church: [`region.${s.id}_shrine`, 'place'], keeper: [`region.${s.id}_priest`, 'group'],
         indoor: [`region.${s.id}_shrine_door`, 'passage'], told: [`region.${s.id}_crypt_told`, 'fact'] } };
   }
 }

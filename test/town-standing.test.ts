@@ -1,5 +1,7 @@
 import { CompanyCommand } from '../src/campaign/company-command';
 import { describe, expect, it } from 'bun:test';
+import { AskedAfter } from '../src/world/asked-after';
+import { KyrTemplates } from '../src/world/kyr-template';
 import { StandingTown as S } from './support/standing-town';
 
 // The path to companionship with the first town's people (OR-2520; data/generation/town/bond.kyrt on
@@ -183,5 +185,27 @@ describe('what the shrine is short of, asked once the bell hangs again', () => {
     await t.play('?^Talk to Samwise', '^Ask Samwise how things are');
     expect(S.labels(t).some(l => /short of/.test(l))).toBe(false);
     expect(S.labels(t)).toContain('Give Samwise 5 coin for the shrine');
+  });
+});
+describe('what a company has come for, where whoever keeps the church has a word to say of it (OR-13470)', () => {
+  // Told what troubled the company, the priestess had said that now two of them knew. Where she has word of it,
+  // that is her answer; and one who has said it already does not ask what troubles anybody.
+  it('is what they answer, asked or told', async () => {
+    const who = 'oak_priest', says = `"'Two came up, and told me she had gone home.'"`;
+    const known = KyrTemplates.written(AskedAfter.template, 'asks',
+      { who, meant: 'why', place: 'oak_ud', church: who, says });
+    const reason = `Entity why: fact "find your sister". Initially Assert undertakes(party, why).
+      Entity ${who}_word: fact "Two men came up without her.". Initially Assert established(${who}_word).
+      ${known.replace(/^ *Entity .*\n/, '')}`;
+    const asked = async (lines: string) => {
+      const t = await S.start(S.nature('teacher', 'idealist'), l => `${l}\n${lines}`);
+      await S.asked(t);
+      return t;
+    };
+    const t = await asked(reason);
+    await t.play('^Tell Samwise what troubles you');
+    expect(S.told(t)).toMatch(/You tell Samwise you mean to find your sister\.\s+['‘]Two came up, and told me/);
+    const before = await asked(`${reason} Initially Assert knows(party, ${who}_word).`);
+    expect(S.labels(before).some(l => /troubles you/.test(l))).toBe(false);
   });
 });

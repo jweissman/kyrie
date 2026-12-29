@@ -32,7 +32,7 @@ describe('a sister gone under', () => {
     await Played.perform(s, choose(/^search/)!);
     const xp = () => c.readout.creatures.find(x => c.readout.partyIds.includes(x.id))!.state.experience;
     const before = xp(), taken = await Played.leg(s, choose(/origin__pin/)!);
-    expect(told(taken)).toMatch(/her mark and the day/);
+    expect(told(taken)).toMatch(/On the back you read ['‘]\w+['’], and the day she left/);
     expect(xp()).toBeGreaterThan(before);
   }, 120000);
   // The impatient presser's (OR-12835): the pin had ended the search, the aim gone on to a glass the player had never

@@ -55,10 +55,13 @@ export class Village {
     const values = { t: s.id, town: s.name, ...at, heard };
     return drawn.flatMap(x => KyrTemplates.declared(x.lines, values, 'village crypt'));
   }
-  // What of it a life's reason leads to (ReferenceOrigins.under), and the church's own door.
+  // Who waits on the ledge past its broken wall (data/generation/town/below.kyrt).
+  static ledge(s: Settlement): string { return `${s.id}_ud_waiting`; }
+  // What of it a life's reason leads to (ReferenceOrigins.under), and the church's own door; and whoever that life may
+  // ask of its reason, beside its keepers and those who would come along (AskedAfter).
   static exported(s: Settlement): string[] {
-    return [...this.places, 'crypt_vault', 'crypt_founder', 'crypt_way', 'crypt_through', 'crypt_told', 'shrine_door']
-      .map(x => `${s.id}_${x}`);
+    return [this.ledge(s), ...[...this.places, 'smith', 'crypt_vault', 'crypt_founder', 'crypt_way', 'crypt_through', 'crypt_told',
+      'shrine_door'].map(x => `${s.id}_${x}`)];
   }
   // The crypt's sections as this country draws them. The salt was chosen so that the four countries the site hands out
   // (LoopCensus.site) have no foe, prize or silver in common (test/village-crypt), as FirstDeep's are.

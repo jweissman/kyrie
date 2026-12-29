@@ -45,6 +45,10 @@ Module world_people "Company and intention" {
   // What the one who plays has come to do, in the words that finish "You mean to…": an origin's own, until it is done
   // (OR-11560: asked, every life had said it was bound under the stones).
   Relation undertakes(group, entity).
+  // Whether somebody has a word to say of what the company has come to do, which the reason's own module holds
+  // (data/origins/reference.kyrt's asks); and whether the company has told them of it, asking them or asked by them
+  // (OR-13470).
+  Relation hasWord(group, entity). Relation toldReason(group, group).
   // What someone is to the one who plays, in the words the page names them by ("your brother"), where the origin says.
   Relation kinship(group, entity).
   // Someone who would join the company, once they are willing, for their hire (which may be nothing); and whoever has
