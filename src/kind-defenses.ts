@@ -47,7 +47,8 @@ export class KindDefenses {
     const mends = defenses.find(d => d.kind === 'regeneration' || d.kind === 'fastHealing');
     const { type, word } = (fighter.variations ?? []).map(id => (Bestiary.variations as Record<string,
       { type?: string; word?: string }>)[id]).find(v => v?.type) ?? {};
-    return { ...type ? { type } : {}, ...type && word ? { varied: word } : {}, immune, blows, halved: halved.filter(k => k !== 'physical' && !physical.includes(k)),
+    return { ...type ? { type } : {}, ...type && word ? { varied: word } : {}, immune, blows,
+      halved: halved.filter(k => k !== 'physical' && !physical.includes(k)),
       worse: Object.entries(fractions).filter(([k, v]) => v < 0 && k !== 'all').map(([k]) => k),
       ...turned?.kind === 'reduction' ? { turned: { amount: turned.amount,
         unless: turned.unless ?? [], ...turned.all ? { all: true as const } : {} } } : {},
