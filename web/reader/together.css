@@ -1,13 +1,15 @@
 /* ---- The company together (DR-487; the owner, 27 December: "so that we can compose the party cleanly in combat and
    backstage scenes"): whoever goes with the player stands beside the others on one ground, in one light and at one
    distance, one picture and no row of frames. Each figure is a sitter's (scripts/sitters-figures.py: 480 by 520, the
-   crown 72 down and the face 150), drawn wider than its own place so that shoulders overlap. Someone of a people nobody
+   crown 72 down and the face 150), its shoulders two thirds of --stand across at the middling: each has a little less
+   than that for a place, so that they stand shoulder to shoulder (OR-13515) and no face is behind another, and never
+   less than a finger and a name need, where there is the width. Someone of a people nobody
    has sat for has the portrait they have, its edge let go into the ground. --stand: how high they stand together; --many:
    how many. The words are on the ground's own dark, over the pictures' faded feet, never on a face. ---- */
 .together.together { list-style: none; margin-block: 0; padding: 0; position: relative; isolation: isolate; box-sizing: border-box;
   overflow: clip; display: grid; grid-auto-rows: var(--row);
   background: linear-gradient(180deg, color-mix(in srgb, var(--ground) 30%, transparent), var(--ground) 78%);
-  --row: var(--stand); --side-cols: repeat(var(--many), minmax(0, calc(var(--stand) * 1.05))); gap: 0;
+  --row: var(--stand); --side-cols: repeat(var(--many), minmax(0, max(calc(var(--stand) * .62), 64px))); gap: 0;
   grid-template-columns: var(--side-cols); justify-content: center; }
 .together::after { content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none;
   background: linear-gradient(180deg, transparent 52%, color-mix(in srgb, var(--ground) 70%, transparent) 76%, var(--ground) 94%); }

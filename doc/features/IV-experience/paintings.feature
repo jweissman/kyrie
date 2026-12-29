@@ -455,7 +455,12 @@ Feature: Paintings and portraits
     Wanted: The company is drawn too far apart in both. They stand as a party, shoulder to shoulder, each still told
       from the next and still pressed by themselves, at 1280, 820 and 390 | the owner, 29 December
       (asks/2026-12-29-playtest.md, DR-546)
-    Status: open (29 Dec)
+    Spec: test/small/company-together.test.ts
+    In: a company standing together
+    Test: stands shoulder to shoulder, no face behind another, and each wide enough to press (OR-13515)
+    Status: closed (29 Dec, health-meter-1229): each has a little less than their shoulders' width for a place, where it
+      had been half as much again, in the fight, at its threshold, in a rehearsal and over the sheet; and on a phone
+      never less than 64 px while the page has it
     When: M22-beta, Game
 
   @OR-12750 @P3 @requirement

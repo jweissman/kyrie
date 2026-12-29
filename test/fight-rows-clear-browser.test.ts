@@ -172,8 +172,9 @@ const plates = (page: Page) => page.evaluate(() => {
     const face = card.querySelector('.face'), img = face?.querySelector('img');
     if (face && img && img.naturalWidth) {
       const f = box(face), i = box(img), st = getComputedStyle(img);
+      // One of the company is as wide as their shoulders, and has a little less for a place (OR-13515).
       const near = i.width / f.width;
-      if (st.transform !== 'none' || near < .99 || near > 1.34) {
+      if (st.transform !== 'none' || near < .99 || near > (face.matches('.together .figure') ? 2.1 : 1.34)) {
         faults.push(`${name}: the painting ${near.toFixed(2)} times its plate (${st.transform})`);
       }
       // What of the painting is in view, as a fraction of it, by its fit, where it is held and how close it stands.
