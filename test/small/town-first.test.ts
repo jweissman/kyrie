@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { HomeTown } from '../support/home-town';
-import type { Tiny } from '../support/tiny';
+import { Tiny } from '../support/tiny';
 
 // What the company needs of a town is had before its aim takes it out of there again (TownFirst, OR-13283): what it is
 // owed, the sale of what it found, then a bed, and the road after them; only what this town can meet now, by whoever
@@ -39,6 +39,33 @@ describe('a town come home to', () => {
     // Hurt, with no coin for the bed and nobody to sell to.
     const poor = await HomeTown.come(0.7, ...whole, 'Initially Set quantity(party, gold) to 0.');
     expect(four(poor)[0]).toBe('*To the old mill');
+  });
+  // Pufopude's warrior, sixteen finds on him: to the bed, back to sell them and to the bed again, twice (28 December).
+  it('has the sale before the bed, though whoever buys has a question for the company', async () => {
+    const t = await HomeTown.come(0.4, `Place mound "the barrow's mouth" is room outdoors.
+      Passage pike "the barrow road" is path between gate and mound. Relation delved(group).
+      Objective delve when not delved(party) toward mound "Go down into the barrow.".
+      Topic news with osk "Ask Osk for the news" when true once {
+      Says "'None. And how was the road?' says Osk.". }
+    Topic fair with osk "Say it was fair" answering news when true once { Says "'Good,' says Osk.". }`);
+    await t.play('^To the long house', '^To the green', '^To the gate', '^Ask Osk for the news', '^To the green',
+      '^To the gate');
+    expect(four(HomeTown.hurt(t, 0.4, 0).follow('delve')).slice(0, 2)).toEqual(['Talk to Osk', '*To the long house, for a bed']);
+  });
+  // Fowigono's mage, in the church her life began in, went down again with four finds unsold (28 December).
+  it('has the shop by its way out of doors, from a house that the company has never gone there from', async () => {
+    const t = await Tiny.start(`Place ley "Ley" is settlement. Place church "the church" is room within ley indoors.
+      Place green "the green" is room within ley outdoors. Place gate "the gate" is room within ley outdoors.
+      Place crypt "the crypt" is room within ley underground.
+      Passage door "the church door" is door between church and green.
+      Passage lane "the lane" is path between green and gate taking 2 minutes.
+      Passage stair "the stair" is path between church and crypt taking 1 minutes.
+      Person osk "Osk" at gate { Role "a trader". Ancestry human. Peaceable. Pronouns he. }
+      Initially Assert buysValuables(osk). Initially Set quantity(osk, gold) to 500. Item gem is aquamarine at church.
+      Company party "You" of 1 at church. Objective deep when not been(party, crypt) toward crypt "Go down to {crypt}.".
+      Goal false.`, { horizon: ['care', 'needs', 'services', 'belongings', 'inhabitants', 'people'] });
+    await t.follow('deep').play('aquamarine: Take');
+    expect(four(t)).toEqual(['To the green, to sell the aquamarine', '*Down to the crypt']);
   });
   it('waits on an aim that the day would take', async () => {
     const now = (await HomeTown.come(0.7)).journey.measure('watch', 'clock');

@@ -15,11 +15,12 @@ import { TalkFocus } from './talk-focus';
 // thirty that two blind players spent at home on it between one trip and the next, most. A row that says "Talk to" is
 // still a talk and pays nothing (OR-9890): this one says what it does. Whoever asks something first, or is led to for a
 // word of theirs, is talked to; their talk is under who is here as ever. A thing that could be worn is no such sale:
-// that is looked at first, in Trade.
+// that is looked at first, in Trade. And so for food, to the hungry, and for the sale that the aim itself is for.
 type Page = Pick<GlancePage, 'scene' | 'campaign' | 'screen'>;
 type Led = Pick<Aimed, 'acts' | 'continuance'>;
 export class Served {
-  private static readonly care: ReadonlySet<string> = new Set([...TalkFocus.lodging, 'work_keep', 'take_healing']);
+  private static readonly care: ReadonlySet<string> = new Set([...TalkFocus.lodging, 'work_keep', 'take_healing',
+    'buy_goods']);
   // The rows so, and the aim's own step among them still (Continuance), by the act it is now.
   static led({ acts, continuance }: Led, page: Page): Led {
     const rows = acts.map(a => this.of(a, page));
@@ -33,13 +34,16 @@ export class Served {
   }
   // The act a talk is led for, where it is one of these.
   private static act(a: Promoted, page: Page): Choice | undefined {
-    const who = a.exit ? undefined : page.scene.subjects.find(s => s.id === a.subject);
+    const asks = a.whys?.includes('answer');
+    const who = a.exit || asks ? undefined : page.scene.subjects.find(s => s.id === a.subject);
     const all = Attending.all(who?.choices ?? []);
     if (!all.some(c => c.id === a.choice && c.opens === 'talk')) { return undefined; }
     const sold = a.why === 'spoils' ? a.inside?.find(i => i.borne)?.command : undefined;
     const led = all.find(c => c.command === (sold ?? a.for) && !c.disabled);
-    const paid = a.why === 'owed' && !!led && this.pays(led, page);
-    return led && (sold ? this.sale(led, page) : paid || this.care.has(led.does ?? '')) ? led : undefined;
+    if (!led) { return undefined; }
+    const deal = !!sold || (!!a.whys?.includes('spoils') && Deals.schemas.includes(led.does ?? ''));
+    const paid = a.why === 'owed' && this.pays(led, page);
+    return (deal ? this.sale(led, page) : paid || this.care.has(led.does ?? '')) ? led : undefined;
   }
   // What they owe the company, asked for.
   private static pays(c: Choice, { screen }: Page): boolean {
