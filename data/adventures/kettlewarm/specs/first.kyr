@@ -1,0 +1,44 @@
+// The Wake at Kettlewarm, played by the labels a player sees.
+Module kettlewarm_first "The Wake at Kettlewarm, the journeys" {
+  Spec arrives "the fell road comes down into the square" seed kettlewarm {
+    Play arrive.
+    Expect at(party, square).
+  }
+
+  Spec hour "an hour at the Ribs is long enough to hear her heart" seed kettlewarm {
+    Play arrive, reeve, heard.
+    Expect knows(party, heartbeat) and knows(party, rota).
+  }
+
+  Spec stays "the buyer heard, the dale sworn, she is asked to stay" seed kettlewarm {
+    Play arrive, reeve, heard, told, rows, pact, quailknow, quail, said, dusk, "Ask her to stay".
+    Expect quailOut(party) and pact(party) and reeveKnows(party).
+    Expect reached(e_slept).
+  }
+
+  Spec rises "told she may go, she rises" seed kettlewarm {
+    Play arrive, reeve, heard, quailknow, quail, said1, dusk, "Tell her she may go".
+    Expect reached(e_rose).
+  }
+
+  Spec cut "nobody stops the crew, and at the third stroke the heart stops" seed kettlewarm {
+    Play arrive, "=until dusk3()".
+    Expect reached(e_cut).
+  }
+
+  Spec leftToHer "left to choose, with four truths she stays" seed kettlewarm {
+    Play arrive, reeve, heard, rows, quailknow, quail, said, dusk, "Say nothing, and let her choose".
+    Expect reached(e_leftToHer).
+  }
+
+  Spec knives "the knives in the dyke: no cut at dusk, and she is asked" seed c {
+    Play arrive, nightfield, ">field", "Take the flensing knives", dusk, ">ribs".
+    Expect knivesGone(party).
+    Expect not cutBegun(party).
+  }
+
+  Spec bluff "the baker, told she lives, arms himself and goes to the field (the bluff itself is a die, not walked)" seed kettlewarm {
+    Play arrive, reeve, heard, wystan, "=until crewComes()", bluff.
+    Expect wystanArmed(party).
+  }
+}

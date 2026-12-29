@@ -1,0 +1,71 @@
+Module kettlewarm "The Wake at Kettlewarm" {
+  Description "Kettlewarm lies warm in a snowed-in dale because a dragon lies across the head of it. She died five nights ago. The Hall's buyer sits the wake with everyone else, and her crew comes on the third morning.".
+  Place country "the Warm Dale" is region within imbar.
+  Place kettlewarm "Kettlewarm" is settlement within country.
+  Place road "the fell road above Kettlewarm" is room within kettlewarm outdoors.
+  Place square "Brazier Square" is room within kettlewarm outdoors.
+  Place bakery "Ullage's bakery" is building within kettlewarm.
+  Place rows "the Warm Rows" is room within kettlewarm.
+  Place ribs "the Ribs" is room within kettlewarm.
+  Place field "the flensers' field" is room within kettlewarm outdoors.
+  Passage descent "the road down into the dale" is road between road and square taking 10 minutes.
+  Passage bread_lane "Bread Lane" is path between square and bakery taking 2 minutes.
+  Passage glass_walk "the walk along the glass" is path between square and rows taking 10 minutes.
+  Passage rib_stair "the steps up under her ribs" is path between square and ribs taking 15 minutes.
+  Passage field_track "the track to the field" is path between square and field taking 10 minutes.
+
+  Observe road_scene at road when true "The fell road comes over a shoulder of snow. Below it the dale is green, and steam stands on it. Across the head of the dale lies a hill of copper scale, with lanterns along it.".
+  Observe square_scene at square when true "Lanterns hang from every eave in the square. People carry loaves up the steps under the ribs, and come down empty-handed.".
+  Observe rows_scene at rows when true "The glass of the Warm Rows is fogged to the roof. The floor is warm through your boots.".
+  Observe field_scene at field when not crewComes() "A wagon-track ends in an empty field, trodden flat for a camp. A tent stands at the edge of it, with a campstool by the flap.".
+  Observe field_crew at field when crewComes() "Six men have made camp among barrels of salt. The wagon-boards are laid out with long knives on them.".
+  Observe bakery_scene at bakery when true "The oven is lit. Loaves stand in rows on every rack, each with a thumb-mark in the crust.".
+  // The wake: three days, the cut at the third dusk. Nothing here runs on a deadline but the cut.
+  Query dusk3() means day(clock) >= 3 and hour(clock) >= 18.
+  Query crewComes() means day(clock) >= 3 or (day(clock) == 2 and hour(clock) >= 18).
+  Query deepNight() means crewComes() and (hour(clock) >= 22 or hour(clock) < 5).
+
+  // What the company has heard said to her, and who has been brought round.
+  Measure heardTruths().
+  Relation saidHettie(group). Relation saidWystan(group). Relation saidMarjory(group). Relation saidDill(group). Relation saidQuail(group).
+  Relation reeveKnows(group). Relation wystanTold(group). Relation wystanArmed(group). Relation pact(group). Relation quailOut(group).
+  Relation gaulBluffed(group). Relation knivesGone(group). Relation knivesWatched(group).
+  Relation cutBegun(group). Relation leaves(group). Relation stays(group). Relation leftToHer(group).
+  Query cutStopped() means quailOut(party) or gaulBluffed(party) or knivesGone(party).
+  Query decided() means cutBegun(party) or leaves(party) or stays(party) or leftToHer(party).
+
+  Discovery contract "Hettie Thurrow has sold the Brazier to the Apothecaries' Hall of Gaunt for three thousand crowns. The crew comes on the second evening, and the cut begins at the third dusk, when the wake ends.".
+  Discovery cooling "A dragon cools in nine days. When Brazier is cold the Warm Rows die, and four hundred and eleven people have one winter and no hearth they own.".
+  Discovery rota "The wake is kept in shifts of twenty minutes, one household at a time. Nobody has sat with her for longer.".
+  Discovery heartbeat "Brazier's heart beats. Once an hour, under the ribs, slow as a door in a wind. She is not dead.".
+  Discovery quail_rule "Odalys Quail has never cut anything that had a pulse, and says she never will.".
+  Discovery slaying_staged "The Slaying every midsummer is a play. Brazier lets Wystan win, and has done for forty-one years.".
+  Discovery flue_plan "Marjory Hartle can heat the Rows from a kiln of their own. It wants a flue, a winter's charcoal, and every house sharing the cost.".
+  Discovery dill_hint "Dill says Brazier is not dead, only quiet, and that she is cross.".
+  Discovery t_hettie "She turned in her sleep, every night, so that the warm side lay toward the school.".
+  Discovery t_wystan "Every midsummer she told him to hit her harder, so she would know he meant it.".
+  Discovery t_marjory "On Candlemas morning she breathes once over the seed-beds, long, and counts seven.".
+  Discovery t_dill "She hums. She hums the song the washerwomen sing, wrong, on purpose, so that someone will correct her.".
+  Discovery t_quail "At eleven Odalys Quail stood on the Minster steps at Gaunt and watched a dragon go over, and the bells rang for her without a rope.".
+
+  Initially Assert state(body, lying).
+
+  // As she hears true things she shows it.
+  Rule stirs_first when heardTruths() >= 2 and state(body, lying) { Assert state(body, stirring). }
+
+  // The crew comes on the third morning, and the cut begins at the third dusk unless something has stopped it.
+  Rule cut_starts when dusk3() and not cutStopped() and not decided() { Assert cutBegun(party). Assert state(body, cut). }
+
+  Objective a_reeve when not knows(party, contract) toward hettie "The Reeve of Kettlewarm sits the wake in Brazier Square. Ask her what the buyer from Gaunt is here for.".
+  Objective a_sit when knows(party, contract) and not knows(party, heartbeat) and not knows(party, rota) toward ribs "Sit with the Brazier at the Ribs. Her people take it in turns.".
+  Objective a_longsit when knows(party, rota) and not knows(party, heartbeat) toward ribs "Nobody has sat with her longer than twenty minutes. Sit an hour at the Ribs.".
+  Objective a_truths when knows(party, heartbeat) and heardTruths() < 3 and not decided() toward square "She can hear. Ask the people of Kettlewarm what is true of her, and tell it to her at the Ribs.".
+  Objective a_cut when knows(party, contract) and not cutStopped() and not decided() toward field "The cut begins at the third dusk. Stop it, with the buyer, her foreman, or her knives.".
+  Objective a_dusk when cutStopped() and not decided() until decided() toward ribs "The wake ends at the third dusk. Be at the Ribs when she makes up her mind.".
+
+  Milestone m_heard "sat an hour with a dragon and heard her heart" worth 60 when knows(party, heartbeat).
+  Milestone m_truths "said three true things over a dragon" worth 60 when heardTruths() >= 3.
+  Milestone m_quail "taught a flenser to listen" worth 90 when quailOut(party).
+  Milestone m_bluff "put the Slaying to use" worth 90 when gaulBluffed(party).
+  Milestone m_pact "got a village to swear to light its own fires" worth 90 when pact(party).
+}

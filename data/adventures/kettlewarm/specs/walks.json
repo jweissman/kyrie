@@ -1,0 +1,73 @@
+{
+  "arrive": [
+    "^To Brazier Square"
+  ],
+  "heard": [
+    ">ribs",
+    "Take a shift at her side",
+    "Stay at her side for a full hour"
+  ],
+  "reeve": [
+    ">square",
+    "Ask why a buyer from Gaunt",
+    "Ask why everyone keeps to twenty minutes",
+    "Ask Hettie what she remembers"
+  ],
+  "told": [
+    ">square",
+    "Tell Hettie that you have sat an hour"
+  ],
+  "rows": [
+    ">rows",
+    "Ask how the Rows are doing",
+    "Ask about the beans",
+    "Ask whether the Rows could be kept warm"
+  ],
+  "pact": [
+    ">square",
+    "Tell Hettie what Marjory Hartle says"
+  ],
+  "quailknow": [
+    ">field",
+    "Ask whether she has done it before",
+    "Ask why she took up the trade"
+  ],
+  "quail": [
+    "Ask Quail to come and sit an hour at the Ribs, and say why"
+  ],
+  "said": [
+    ">ribs",
+    "Say to her what Hettie told you",
+    "Say to her what Marjory told you"
+  ],
+  "dusk": [
+    "=until dusk3()"
+  ],
+  "wystan": [
+    ">bakery",
+    "Tell Wystan you sat an hour",
+    "Ask Wystan to put on his father's armour"
+  ],
+  "dillhint": [
+    ">ribs",
+    "Ask Dill whether the Brazier is really dead"
+  ],
+  "said1": [
+    ">ribs",
+    "Say to her what Hettie told you"
+  ],
+  "field2": [
+    ">field"
+  ],
+  "bluff": [
+    ">field",
+    "Tell Gaul the Slaying has begun"
+  ],
+  "knives": [
+    ">field",
+    "Take the flensing knives"
+  ],
+  "nightfield": [
+    "=until deepNight()"
+  ]
+}
