@@ -508,7 +508,7 @@
   Initially Set encounterXp({t}_wood_young) to 50.
   Rule {t}_wood_boar_days when not able({t}_wood_boar) and untilLight(clock) == 1 and {t}_wood_boarless({t}_wood) > 0 { Decrease {t}_wood_boarless({t}_wood) by 1. }
   Rule {t}_wood_boar_back when not able({t}_wood_boar) and {t}_wood_boarless({t}_wood) == 0 and at({t}_wood_young, elsewhere) and not at(party, {t}_wood_wallow) { Retract at({t}_wood_young, elsewhere). Assert at({t}_wood_young, {t}_wood_wallow). }
-  Observe {t}_wood_young_sign at {t}_wood_ride as sign when at({t}_wood_young, {t}_wood_wallow) and able({t}_wood_young) "Fresh fish-heads lie on the ledge below the path. Another has taken the conger's pool.".
+  Observe {t}_wood_young_sign at {t}_wood_ride as sign when at({t}_wood_young, {t}_wood_wallow) and able({t}_wood_young) "Fresh fish-heads lie on the ledge below the path. Another conger has the pool now.".
   Topic {t}_wood_young_news with {dealer} "Ask {{dealer}} what is out on the headland now" when at({t}_wood_young, {t}_wood_wallow) and able({t}_wood_young) once {
     Says "'There's a young conger come in where the big one lived,' says {{dealer}}. 'And the scurvy-grass is back on the cliff.'".
   }
@@ -732,7 +732,7 @@
   Initially Set encounterXp({t}_wood_young) to 50.
   Rule {t}_wood_boar_days when not able({t}_wood_boar) and untilLight(clock) == 1 and {t}_wood_boarless({t}_wood) > 0 { Decrease {t}_wood_boarless({t}_wood) by 1. }
   Rule {t}_wood_boar_back when not able({t}_wood_boar) and {t}_wood_boarless({t}_wood) == 0 and at({t}_wood_young, elsewhere) and not at(party, {t}_wood_wallow) { Retract at({t}_wood_young, elsewhere). Assert at({t}_wood_young, {t}_wood_wallow). }
-  Observe {t}_wood_young_sign at {t}_wood_ride as sign when at({t}_wood_young, {t}_wood_wallow) and able({t}_wood_young) "Fresh feathers float in the run off the causeway. Another has taken the pike's mere.".
+  Observe {t}_wood_young_sign at {t}_wood_ride as sign when at({t}_wood_young, {t}_wood_wallow) and able({t}_wood_young) "Fresh feathers float in the run off the causeway. Another pike has the mere now.".
   Topic {t}_wood_young_news with {dealer} "Ask {{dealer}} what is out in the fen now" when at({t}_wood_young, {t}_wood_wallow) and able({t}_wood_young) once {
     Says "'There's a young pike come up into the mere where the big one lived,' says {{dealer}}. 'And the bog-myrtle is back on the causeway.'".
   }
@@ -958,7 +958,7 @@
   Initially Set encounterXp({t}_wood_young) to 50.
   Rule {t}_wood_boar_days when not able({t}_wood_boar) and untilLight(clock) == 1 and {t}_wood_boarless({t}_wood) > 0 { Decrease {t}_wood_boarless({t}_wood) by 1. }
   Rule {t}_wood_boar_back when not able({t}_wood_boar) and {t}_wood_boarless({t}_wood) == 0 and at({t}_wood_young, elsewhere) and not at(party, {t}_wood_wallow) { Retract at({t}_wood_young, elsewhere). Assert at({t}_wood_young, {t}_wood_wallow). }
-  Observe {t}_wood_young_sign at {t}_wood_ride as sign when at({t}_wood_young, {t}_wood_wallow) and able({t}_wood_young) "Fresh fleece hangs torn on the wall by the trod. Another has taken the bear's cave.".
+  Observe {t}_wood_young_sign at {t}_wood_ride as sign when at({t}_wood_young, {t}_wood_wallow) and able({t}_wood_young) "Fresh fleece hangs torn on the wall by the trod. Another bear has the cave now.".
   Topic {t}_wood_young_news with {dealer} "Ask {{dealer}} what is up on the fell now" when at({t}_wood_young, {t}_wood_wallow) and able({t}_wood_young) once {
     Says "'There's a young bear come up into the cave where the big one lived,' says {{dealer}}. 'And the thyme is back on the drove-way.'".
   }

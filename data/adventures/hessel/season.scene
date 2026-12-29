@@ -10,7 +10,7 @@ PERSON ede: Colonel Ormerod Ede, at hospital
 Role "a dying colonel of foot, on the end bed, who came for the waters and has had them". Ancestry human.
 Peaceable. Pronouns he. Manner stoic.
 *A very old gentleman with a clipped white moustache lies on the end bed with his boots still on, which the ward sister has given up arguing about.*
-COLONEL (he says) (though you were not). Don't get up. Don't be told I'm dying. I'm not. I'm being slow.
+COLONEL (he says) (though you were not). Don't get up. Don't be told I'm dying. I'm not. I'm being very slow.
 ---
 EVENT fate_ede_kept when accounting() and satWithEde(party) and not spread(fate_ede)
 *Colonel Ede died on the ward in the small hours of the last night with a stranger beside him, and the ward sister, who found them at six, let the stranger sleep another hour in the chair. The Colonel had his boots on. It is said on the ward that this was the only argument she ever lost to him.*
