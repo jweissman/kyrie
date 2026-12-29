@@ -69,6 +69,12 @@
    face, a line of its own over whose turn, whose line ends in the way to the whole fight (fight-time.css). */
 .fight .turn .grind { order: 0; flex: 1 1 100%; box-sizing: border-box; margin: 0; padding: 8px 12px;
   font: italic 400 16px/1.45 var(--told); color: var(--ivory); background: var(--deep); border: 1px solid var(--edge); }
+/* What stopped it is the telling's last line, with no panel: in one, six foes against four had left the telling a line
+   of its three at 1366 by 650, and none on a tablet held upright. */
+.fight .turn .grind[data-region="halted"] { margin: 0; padding: 0; font-size: 15.5px; line-height: 1.3; background: none;
+  border: 0; }
+.fight > .slot > .turn:has(> [data-region="halted"]),
+:root .fight.layout-field > .slot > .turn:has(> [data-region="halted"]) { row-gap: 2px; }
 /* Who acts, in turn: a quiet line of names, a chevron between, the next in the page's ink; no chips, nothing filled
    (Mission 21's scenes: the order had read as a row of a web page's tabs). */
 .fight .order { list-style: none; margin: 0 0 0 auto; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 0; }
@@ -455,8 +461,16 @@
   .fight > .slot > .turn, :root .fight.layout-field > .slot > .turn { box-sizing: border-box; min-height: 36px;
     align-content: flex-end; row-gap: 6px; overflow: hidden; }
   .fight .turn .grind { max-height: 64px; overflow-y: auto; }
+  .fight .turn .grind[data-region="halted"] { padding: 0 12px; background: var(--ground); }
+}
+/* A low window has room for whose turn and the stop over it, and for nothing between them. */
+@media (min-width: 900px) and (orientation: landscape) and (max-height: 760px) {
+  .fight .turn .grind[data-region="halted"] { font-size: 14.5px; line-height: 1.2; }
+  .fight > .slot > .turn:has(> [data-region="halted"]),
+  :root .fight.layout-field > .slot > .turn:has(> [data-region="halted"]) { row-gap: 1px; }
 }
 @media (max-width: 899px), (orientation: portrait) {
+  .fight .turn .grind { flex: none; }
   /* Its 100 px (OR-8306: the hand's three rows at 390) given to the newest line whole, three lines of it (OR-8749: under
      the region's own 12 px, Fresh's 6 and its last line's margin, a blow's three lines had 55 px, its head cut, a
      scroll away): 4 px at its head, and the lines' margins between them, none after the last. */
