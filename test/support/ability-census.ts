@@ -48,7 +48,7 @@ export class AbilityCensus {
   // An ability whose harm lets an element loose where it lands, on one or many (Exposure, by the rules domain's world
   // shadow: electric harm is lightning; OR-1100).
   static exposes(a: ArenaAbility, elements: Set<string>): boolean {
-    return a.effects.some(e => e.kind === 'damage' && elements.has(EffectShadows.element(e.damageType) ?? ''));
+    return a.effects.some(e => e.kind === 'damage' && elements.has(EffectShadows.element(e.damageType, a.spell) ?? ''));
   }
   // An ability that lays a condition granting a capability (Light's lit, Knock's unbarring): what the world then lets
   // the company do.

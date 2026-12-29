@@ -342,7 +342,8 @@ export class FieldUse {
   static petition(id: string): boolean { return !!Abilities.of(id)?.spell?.petition; }
   static looses(id: string): boolean {
     const ability = AbilityIndex.find(Content.abilities, id);
-    return !!ability?.spell && ability.effects.some(e => (e.kind === 'damage' && !!EffectShadows.element(e.damageType))
+    return !!ability?.spell && ability.effects.some(e => (e.kind === 'damage'
+      && !!EffectShadows.element(e.damageType, ability.spell))
       || Exposure.tried(e) !== undefined);
   }
   // A spell let loose at a thing between fights (OR-1100): by a named caster who knows it and can cast it now, for the

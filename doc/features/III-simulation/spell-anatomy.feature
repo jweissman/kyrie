@@ -355,3 +355,18 @@ Feature: Spells and rites with targets, needs, costs, durations and consequences
     Spec: test/high-field-magic.test.ts
     In: scouting and magical writing
     Test: erases a revealed and recognised rune without forgetting its writer
+
+  Scenario: A wizard can repair a damaged construct
+    Spec: test/spell-areas.test.ts
+    In: wizard supplements
+    Test: offers repairs only for damaged constructs and restores hit points at each grade
+
+  Scenario: Lingering Flames tests each occupant anew
+    Spec: test/spell-areas.test.ts
+    In: wizard supplements
+    Test: burns the chosen rank three times with a fresh save on each exposure
+
+  Scenario: A wizard calls several lesser undead with one higher slot
+    Spec: test/summoning.test.ts
+    In: choosing a summoned kind
+    Test: calls undead in fixed groups from their own lists and pays the selected slot

@@ -1,6 +1,7 @@
 {
   "about": "Spells with clocks that do not measure an extendable duration. An instantaneous spell can leave a timed condition. Some permanent and concentration effects use a clock in combat.",
   "instantaneous": [
+    "repair_minor_damage", "repair_light_damage", "repair_moderate_damage", "repair_serious_damage", "repair_critical_damage", "jet_of_steam", "fireburst", "blast_of_flame", "blast_of_sand", "greater_fireburst",
     "chill_touch", "wall_of_stone", "wall_of_iron", "stone_shape",
     "break_enchantment",
     "flame_strike",

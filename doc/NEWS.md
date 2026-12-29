@@ -63,6 +63,10 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
   per unwilling creature. Mass Endurance counts a resisting creature against its limit. The four alignment auras
   protect the caster’s rank (DR-552).
 
+- **Wizard supplements** (DR-595). A wizard can mend a battered construct, call undead
+  in groups and burn a rank for three rounds. The wizard list report counts each available
+  spell once per level across reprints.
+
 - **Field targets and spell clocks** (DR-594). Arcane Sight follows its caster and
   sensors last a minute per level after casting. Hold a Wall of Fire with concentration.
   Attackers remember a figment they have seen through. The handbook gives the targets,

@@ -82,5 +82,7 @@ describe('eight arcane schools in the dungeon', () => {
   it('carries lore and sound into the field', () => {
     expect(FieldUse.safe('the_readers_margin')).toBe(true);
     expect(FieldUse.looses('glass_chime')).toBe(true);
+    expect(FieldUse.looses('jet_of_steam')).toBe(false);
+    expect(FieldUse.looses('blast_of_flame')).toBe(true);
   });
 });

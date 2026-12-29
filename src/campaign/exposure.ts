@@ -38,7 +38,7 @@ export class Exposure {
   static elements(ability: ArenaAbility, module: Module,
     known = new Set(module.entities.filter(x => x.type === 'element').map(x => x.id))): string[] {
     return [...new Set(ability.effects.flatMap(e => {
-      const element = e.kind === 'damage' ? EffectShadows.element(e.damageType) : undefined;
+      const element = e.kind === 'damage' ? EffectShadows.element(e.damageType, ability.spell) : undefined;
       return element && known.has(element) ? [element] : [];
     }))];
   }

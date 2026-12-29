@@ -1,4 +1,5 @@
 {
+  "water": ["jet_of_steam"],
   "air": [
     "gust_of_wind",
     "air_walk","wind_wall"],
@@ -25,6 +26,7 @@
     "wail_of_the_banshee"
   ],
   "earth": [
+    "blast_of_sand",
     "wall_of_stone", "stone_shape",
     "earthquake"
   ],
@@ -33,6 +35,7 @@
     "chain_lightning", "lightning_bolt", "shocking_grasp"
   ],
   "evil": [
+    "summon_undead_i", "summon_undead_ii", "summon_undead_iii", "summon_undead_iv", "summon_undead_v",
     "abyssal_army",
     "symbol_of_pain", "eyebite",
     "animate_dead", "blasphemy", "contagion", "magic_circle_good", "nightmare",
@@ -43,6 +46,7 @@
     "symbol_of_fear", "terror", "weird"
   ],
   "fire": [
+    "fireburst", "greater_fireburst", "lingering_flames", "blast_of_flame",
     "flaming_sphere", "wall_of_fire",
     "flame_strike",
     "orb_of_fire_lesser", "orb_of_fire",

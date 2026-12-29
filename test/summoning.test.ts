@@ -210,6 +210,23 @@ describe('random targets and many actions', () => {
 });
 
 describe('choosing a summoned kind', () => {
+  it('calls undead in fixed groups from their own lists and pays the selected slot', () => {
+    for (const [tier, kind, count] of [[1, 'kobold_zombie', 4], [2, 'owlbear/owlbear_skeleton', 4],
+      [3, 'ghoul', 4], [3, 'ogre_zombie', 4], [4, 'wyvern/wyvern_zombie', 2], [5, 'mummy', 1]] as const) {
+      const id = 'summon_undead_v', f = Field.caster(id, 11);
+      const b = Field.battle([f, ...Field.foes(1)], id);
+      Field.until(b, f.id);
+      const slots = () => b.state.combatants.find(c => c.id === f.id)!.slots![4]!;
+      const left = slots();
+      Field.cast(b, id + '__call_' + tier + '_' + kind.replaceAll('/', '__'));
+      expect(slots()).toBe(left - 1);
+      const called = b.state.combatants.filter(c => c.summoner === f.id);
+      expect(called.map(c => c.raceId)).toEqual(Array(count).fill(kind));
+      expect(called.every(c => c.summonedRounds! > 0 && c.team === f.team)).toBeTrue();
+    }
+    expect(Content.ability('summon_undead_v__call_3_lion')).toBeUndefined();
+    expect(Content.ability('summon_undead_i__call_5_mummy')).toBeUndefined();
+  });
   it('resolves each roster on both lists with the original slot and every lower tier', () => {
     const spells = Content.abilities.filter(a => a.id.startsWith('summon_monster'));
     expect(spells).toHaveLength(18);

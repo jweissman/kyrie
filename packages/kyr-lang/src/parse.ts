@@ -88,9 +88,10 @@ export interface ArenaAbility {
     field?: { delivery: string;
       duration: 'permanent' | 'instant' | number | { roundsPerLevel: number } | { levelsPerUse: number } };
     disbelief?: true; concentrate?: true; shadow?: 20 | 60 | 80; centered?: true; bargain?: true;
-    school?: string; domain?: string; subschool?: string; repeatTarget?: true; contestLevel?: true;
+    school?: string; domain?: string; domainOnly?: true; subschool?: string;
+    repeatTarget?: true; contestLevel?: true;
     sustain?: number | Amount;
-    willingAllies?: true; resistance?: boolean; ignition?: Amount;
+    creaturesOnly?: true; willingAllies?: true; resistance?: boolean; ignition?: Amount;
     onEntry?: true; lingers?: true; zoneDuration?: number | Amount };
   level?: number;
   resist?: { kind: string; difficulty: Amount };

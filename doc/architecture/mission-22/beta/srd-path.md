@@ -107,6 +107,47 @@ The five ninth-level entries use the levels in the supplied list. Each has a pla
   named demons. Summons leave at the end of battle.
 
 
+### Wizard supplements (DR-595)
+
+Run `bun scripts/wizard-list.ts` for each level or add `--json` for the matching and
+remaining identifiers. The [index](../../../design/wizard-spells.md) contains 878 supplemental
+rows. Ignore punctuation and case and count a title once at each level. That leaves 844
+entries, or 839 after merging five alternate lesser orb names. The report checks identifiers,
+school and level against the playable arcane list. It can miss unrecorded synonyms. It uses
+the SRD manifest for Core availability and proof, independently of the supplement matches.
+
+32 supplemental spells cover 50 rows. The new 16 cover 29 of those rows.
+
+- [Repair Minor through Critical Damage](https://admin.dndtools.org/spells/spell-compendium--86/repair-critical-damage--4091/)
+  mend a damaged construct on either side. Touch uses ordinary creature selection.
+- [Jet of Steam](https://new.dndtools.org/spells/jet-of-steam-825) strikes a line without lighting objects or burning webs.
+  [Blast of Flame](https://www.dndtools.org/spells/spell-compendium--86/blast-flame--3964/)
+  and [Blast of Sand](https://dndtools.net/spells/sandstorm--85/blast-of-sand--3130/)
+  use cones and bypass spell resistance. Both follow battle ranks.
+- [Fireburst](https://dndtools.net/spells/miniatures-handbook--75/fireburst--1969/) and
+  [Greater Fireburst](https://new.dndtools.org/spells/fireburst-greater-502) use the
+  Miniatures Handbook dice and share a radius of one rank. Both spare the caster.
+  [Lingering Flames](https://dndtools.net/spells/complete-mage--58/lingering-flames--827/)
+  burns on casting and at two round boundaries. Passing through between pulses is safe.
+- [Summon Undead I–V](https://dndtools.net/spells/spell-compendium--86/summon-undead-v--4282/)
+  offers six bestiary entries, one or more per tier. A lower tier gives two or four
+  creatures. The caster's usual summon limit applies. Other kinds and the separate
+  caster-level limit on each creature's Hit Dice remain open.
+
+**Next candidates.** These twelve look feasible as adaptations. Check the full entries
+for saves, clocks and exceptions before counting any of them.
+
+| Existing rule | Candidates | Next check |
+|---|---|---|
+| Group selection | Mass Darkvision, Mass Fly, Mass Resist Energy, Mass Charm Person | Check distance, group size and consent. Resist Energy needs one energy choice per cast. |
+| Hit point bands | Power Word Fatigue, Sicken, Deafen, Petrify | Match each duration to current health. Verify removal and immunity for each condition. |
+| Timed conditions | Veil of Shadow, Shadow Binding, Blinding Color Surge, Animalistic Power | Test overlapping bonuses and separate the caster's benefit from the target's save. |
+
+A second group needs shared rules. Whelm, Whelming Blast and Mass Whelm need
+nonlethal damage and recovery. Dimension Hop, Step, Jumper, Greater Jumper, Shuffle,
+Regroup and Tactical Teleportation need destination choices. The three Celerity spells
+need an interruption point and a cost on the next turn.
+
 Of 377 wizard titles, 219 have a strict match on the wizard list. A further 86 are available
 with a measured difference, conversion or proof still open. The other 72 are absent at the
 source level. Even at ninth level, with all 24 present, 14 pass the stricter check.

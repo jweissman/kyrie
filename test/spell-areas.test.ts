@@ -310,7 +310,7 @@ describe('wizard terrain', () => {
 });
 
 it('burns a web once and keeps unrelated entanglements in the other rank', () => {
-  const mage = adept(['web']), victim = foe(), archer = bow();
+  const mage = adept(['web', 'jet_of_steam']), victim = foe(), archer = bow();
   const { cast, context } = trial(mage, [victim, archer]);
   const areas = context.areas = new SpellAreas();
   archer.statuses.push({ id: 'entangled', remaining: 4 });
@@ -318,13 +318,14 @@ it('burns a web once and keeps unrelated entanglements in the other rank', () =>
   expect(victim.statuses.some(s => s.id === 'entangled')).toBeTrue();
   const strike = (type: string) => Effects.damage(victim, { amount: 1, type }, context);
   strike('cold');
+  cast('jet_of_steam', victim.id);
+  const scalded = victim.hp;
   expect(areas.any).toBeTrue();
   strike('fire');
   expect(areas.any).toBeFalse();
   expect(victim.statuses.some(s => s.id === 'entangled')).toBeFalse();
   expect(archer.statuses.some(s => s.id === 'entangled')).toBeTrue();
-  expect(298 - victim.hp).toBeGreaterThanOrEqual(2);
-  expect(298 - victim.hp).toBeLessThanOrEqual(8);
+  expect(scalded - victim.hp - 1).toBeWithin(2, 9);
   const before = victim.hp;
   strike('fire');
   expect(victim.hp).toBe(before - 1);
@@ -456,5 +457,44 @@ describe('auditing field spells and delayed saves', () => {
     effect.status = 'major_figment';
     delete illusion.spell!.disbelief;
     expect(audit().save.verdict).toBe('differs');
+  });
+});
+
+describe('wizard supplements', () => {
+  it('offers repairs only for damaged constructs and restores hit points at each grade', () => {
+    for (const [level, grade] of ['minor', 'light', 'moderate', 'serious', 'critical'].entries()) {
+      const id = 'repair_' + grade + '_damage', mage = adept([id], 20);
+      const iron = { ...ally(), hp: 100, traits: ['construct'] };
+      const whole = { ...foe('whole'), traits: ['construct'] };
+      const b = new Battle({ id, combatants: [mage, iron, whole, { ...foe(), hp: 10 }],
+        abilities: Content.abilities }, 'repair', 80);
+      const options = b.legalCommands().filter(c => c.ability === id);
+      expect(options.map(c => c.target), id).toEqual(['ally']);
+      b.step(options[0]!);
+      const gain = b.state.combatants.find(f => f.id === 'ally')!.hp - 100;
+      expect(gain).toBeGreaterThanOrEqual(level ? level * 6 : 1);
+      expect(gain).toBeLessThanOrEqual(level ? level * 13 : 1);
+    }
+  });
+  it('scalds a line, sweeps cones and spares the caster at the heart of a burst', () => {
+    for (const id of ['jet_of_steam', 'blast_of_flame', 'blast_of_sand', 'fireburst', 'greater_fireburst']) {
+      const centered = id.includes('fireburst');
+      const alone = new Battle({ id, combatants: [adept([id]), ally(), foe()], abilities: Content.abilities }, 'swamp', 80);
+      expect(alone.legalCommands().some(c => c.ability === id)).toBe(!centered);
+      const b = fight(id, centered ? [foe(), bow()] : [ally(), foe(), bow()]);
+      const expected = centered ? ['foe'] : id === 'jet_of_steam' ? ['foe', 'archer'] : ['ally', 'foe'];
+      expect(hits(b), id).toEqual(expected);
+      expect(b.record.filter(e => e.type === 'save')).toHaveLength(expected.length);
+    }
+  });
+  it('burns the chosen rank three times with a fresh save on each exposure', () => {
+    const b = fight('lingering_flames', [foe()]);
+    expect(b.state.areas?.[0]?.remaining).toBe(3);
+    advance(b);
+    advance(b);
+    advance(b);
+    expect(b.state.areas).toBeUndefined();
+    expect(hits(b)).toEqual(['foe', 'foe', 'foe']);
+    expect(b.record.filter(e => e.type === 'save')).toHaveLength(3);
   });
 });
