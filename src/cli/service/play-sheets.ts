@@ -127,7 +127,8 @@ export class PlaySheets {
   }
   static html(data: ReturnType<typeof PlaySheets.read>, revision: number): string {
     const { character: c, sheet: s } = data, b = s.battle;
-    const facts = [`HP ${[c.maxHp, Hurt.word(c)].filter(Boolean).join(', ')}`, ...b ? [`AC ${b.armour}`, `Initiative ${this.signed(b.first)}`] : [],
+    const facts = [`HP ${[c.maxHp, Hurt.word(c)].filter(Boolean).join(', ')}`,
+      ...b ? [`AC ${b.armour}`, `Initiative ${this.signed(b.first)}`] : [],
       ...c.maxMana ? [`Power ${c.mana}/${c.maxMana}`] : [], `${c.gold} coin`,
       `${c.experience} XP` + (c.next === undefined ? '' : ` / ${c.next}`)];
     const skills = s.skills.map(x => this.entry(x.name, x.text,
