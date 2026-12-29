@@ -1,6 +1,7 @@
 import { ModuleWriter } from 'kyr-lang';
 import { CombatChecks } from '../src/rules/combat-checks';
 import { ItemCatalog } from '../src/item-catalog';
+import { DoesRows } from '../src/presentation/does-rows';
 import { WornSlots } from '../src/presentation/worn-slots';
 import { describe, expect, it } from 'bun:test';
 import { Battle } from '../src/arena';
@@ -167,6 +168,25 @@ describe('One casting in many bodies', () => {
     expect(t.world.test(ModuleWriter.call('charted', 'party', 't__cave'))).toBeTrue();
     expect(t.world.test(ModuleWriter.call('been', 'party', 't__cave'))).toBeFalse();
     expect(offered(t, 'fly_ahead(')).toBeUndefined();
+  });
+  it('lists a staff’s power only while its bearer can use it', () => {
+    const book = ItemCatalog.canon, c = CombatProjection.creature(adept(['shapechange', 'celerity']));
+    c.state.inventory = [{ definition: 'staff_of_the_anchor', id: 'anchor', equipped: true }];
+    const rows = (owner: typeof c) => DoesRows.of(book, owner).does;
+    expect(rows(c).some(r => r.id === 'gravity_well')).toBeTrue();
+    expect(rows(c).find(r => r.id === 'celerity')?.does).toContain('one action');
+    expect(rows(c).find(r => r.id === 'shapechange')?.does).toContain('change once');
+    const f = CombatProjection.fighter(book, c, 'fighters');
+    const b = new Battle({ id: 'staff', combatants: [f, foe()], abilities: Content.abilities }, 'switch');
+    const pick = (ability: string) => b.legalCommands().find(cmd => cmd.ability === ability);
+    const sheet = () => rows(CombatProjection.creature(b.state.combatants[0]!, c)).map(r => r.id);
+    b.step(pick('shapechange__mouse')!);
+    for (let i = 0; i < 10 && b.acting !== f.id; i++) { b.act(); }
+    expect(sheet()).not.toContain('gravity_well');
+    expect(pick('gravity_well')).toBeUndefined();
+    b.step(pick('shapechange__become_dragon')!);
+    expect(sheet()).toContain('gravity_well');
+    expect(pick('gravity_well')).toBeDefined();
   });
   it('melds armour, shield and weapon hooks until the animal returns to its own body', () => {
     const book = ItemCatalog.canon, c = CombatProjection.creature(adept(['polymorph', 'shapechange']));

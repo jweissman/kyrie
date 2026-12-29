@@ -45,8 +45,10 @@ export class Interrupt {
     const result = AbilityUse.perform(cast, command.target, context.expressions!, context);
     CombatProjection.spend(actor, ability.id);
     if (this.paid) {
-      const debt = this.kit.get('celerity')!.effects[0]!;
-      if (debt.kind === 'apply') { Effects.condition(debt, actor, { ...context, source: undefined }); }
+      const spell = this.kit.get('celerity')!, debt = spell.effects[0]!;
+      if (debt.kind === 'apply') {
+        Effects.condition(debt, actor, { ...context, source: undefined, spellProfile: spell.spell });
+      }
     }
     const events = context.events.slice(start);
     Quarry.record(fighters, events);

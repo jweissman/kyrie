@@ -17,8 +17,10 @@ export class FormAttacks {
   // A new body under the same casting retains its clock, caster and dispel group.
   static change(ability: ArenaAbility, target: string, context: EffectContext) {
     const { actor, turn, events } = context, spell = SpellModes.change(ability.id);
-    const held = actor?.statuses.find(s => s.shapechange === spell), effect = ability.effects[0];
-    if (!spell || !actor || actor.id !== target || !held || effect?.kind !== 'apply' || actor.cooldowns[spell]) {
+    const held = actor?.statuses.find(s => s.shapechange === spell && s.remaining > 0);
+    const effect = ability.effects[0];
+    if (!spell || !actor || actor.id !== target || !held || effect?.kind !== 'apply'
+      || held.id === effect.status || actor.cooldowns[spell]) {
       throw new Error('Cannot change body now');
     }
     events.push({ type: 'action', turn, command: { actor: actor.id, ability: ability.id, target } },

@@ -70,7 +70,7 @@ export class DoesRows {
       text: `${sequence} on ${b.hits} or more against one unarmoured; ${b.first >= 0 ? `+${b.first}` : `−${-b.first}`} to act first.` };
     const most = Fighting.maxSpellLevel(f.level);
     const held = f.abilities.map(id => AbilityIndex.find(Repertoire.given.abilities(), id))
-      .filter((a): a is ArenaAbility => !!a && !f.stock?.[a.id]);
+      .filter((a): a is ArenaAbility => !!a && !f.stock?.[a.id] && !(f.stowed && f.abilitySources?.[a.id]));
     const acts = held.filter(a => !a.world).map(a => this.row(a, f, values, most));
     const order = { blow: 0, ability: 1, cantrip: 2, spell: 3 } as const;
     const does = [blow, ...acts.sort((x, y) => order[x.kind] - order[y.kind] || (x.level ?? 0) - (y.level ?? 0))];
