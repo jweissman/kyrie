@@ -25,7 +25,7 @@ export class ChecksKept {
   // The most kept: a world's declarations, a few thousand; a store over it is let go and begun again.
   static readonly most = 1 << 15;
   // The part of the table that is new, for it to be worth writing whole.
-  static readonly worth = 1 / 10;
+  private static readonly worth = 1 / 10;
   private static get key(): string | undefined {
     const store = ParseCache.store;
     return store ? `\u0003checks:${store.edition ?? ''}` : undefined;

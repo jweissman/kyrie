@@ -1,16 +1,24 @@
+import { Caches } from 'kyr-lang';
 import type { Species } from './rules/catalog-schema';
 import type { Variation } from './creature-variants';
 
-// Kept by the variations and the record it is asked of: a country's bands ask it of every kind at every draw, and it
-// had gone through every variation there is each time (OR-13306).
+interface Read { of: Record<string, Variation>; ids: readonly string[] }
+
+// The variations a kind is always made of (CreatureVariants.structurals), kept by the axis, the kind and the type they
+// are asked for: a country's bands ask it of every kind at every draw, and it had gone through every variation there
+// is each time (OR-13306).
 export class CreatureStructural {
-  private static readonly kept = new WeakMap<Record<string, Variation>, WeakMap<Species, readonly string[]>>();
+  private static readonly kept = Caches.make<string, Read>({ name: 'variations a kind is made of', layer: 'runtime',
+    scope: 'process', weigh: CreatureStructural.weight });
+  private static weight(key: string, { ids }: Read): number {
+    return [key, ...ids].reduce((all, id) => all + Caches.text(id), 0);
+  }
   static for(s: Species, variations: Record<string, Variation>): readonly string[] {
     if (s.variantOf || !s.requires) { return []; }
-    let of = this.kept.get(variations);
-    if (!of) { this.kept.set(variations, of = new WeakMap()); }
-    let ids = of.get(s);
-    if (!ids) { of.set(s, ids = this.read(s, variations)); }
+    const key = [s.requires, s.kind ?? 'animal', s.type ?? ''].join('\u0000'), had = this.kept.get(key);
+    if (had?.of === variations) { return had.ids; }
+    const ids = this.read(s, variations);
+    this.kept.set(key, { of: variations, ids });
     return ids;
   }
   private static read(s: Species, variations: Record<string, Variation>): string[] {
