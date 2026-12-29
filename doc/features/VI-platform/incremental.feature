@@ -1810,3 +1810,14 @@ Feature: Incremental computation
       faulty, and no second parse | the review of 28 December (DR-506); module-bundle.ts, ModuleShadow.text
     Status: open (28 Dec)
     When: M22-gamma, Instruments
+
+  @OR-13446 @P2 @defect
+  Scenario: The first page of a fight waits for no fight but its own
+    Wanted: As a fight begins, its first page works out what the place it is in leads to, none of which it draws: whether
+      the rooms an aim waits in can be won (HeldLead, AimAside, Guarded, DangerSense), each played out by the dice. Three
+      such pages of bakoru's thief waited 2.9, 1.3 and 4.5 s on this machine (the howe's forecourt, the water-stair, the
+      sluice-niche), 97 in 100 of the last spent in those fights; read again they take none. Wanted: a page
+      drawn while a fight waits for its turn (Campaign.fighting) has no leads of the place worked out for it | the led
+      lives' fight pages timed for OR-13444, 29 December
+    Status: open (29 Dec)
+    When: M22-beta, Instruments

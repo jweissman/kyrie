@@ -1111,3 +1111,18 @@ Feature: Testing instruments
     Test: is carried through ${c.adventure} from ${c.from} to ${c.to}
     Status: closed (28 Dec, aims-1229): HonestPlayer.step plays Promoted.for where the lead is a look
     When: M22-beta, Instruments
+
+  @OR-13444 @P2 @requirement
+  Scenario: A led life draws a fight's page, as the browser does
+    Wanted: Every game in the browser kept a fight's page in place of the page its act was chosen from, and the gold
+      stopped wherever a fight had been (OR-13441); no measure of ours could show it, for no led life drew a page while a
+      fight waited: a blind player found it | impatient-presser-v3-11, P79, 28 December
+    Spec: test/small/page-read-only.test.ts
+    In: a reading of the page
+    Test: has a fight's page among those that a led life draws, as the browser draws it
+    Status: closed (29 Dec, loop-join-1): whoever plays by the glance (Glanced, and so the honest player, the presser and
+      the loop's lives) draws each fight not foregone once, as it first waits for the company; the later turns, over the
+      same moment of the record, it does not. With OR-13441's fault put back this spec and the one beside it are red. The
+      loop's own counts are not: of five lives read so (kite's cleric draws 4 such pages, bakoru's thief 5, nuvabefu's 1,
+      two of the villages none) each came to every milestone at the same press with the fault as without
+    When: M22-beta, Instruments

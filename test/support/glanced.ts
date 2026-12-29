@@ -24,6 +24,7 @@ import { Pursuit } from '../../src/session/pursuit';
 import { Foregone } from '../../src/ui/foregone';
 import { Pressing } from '../../src/pressing';
 import { Played } from './played';
+import type { Battle } from '../../src/battle';
 
 // A game played for its glance (OWN-18, OWN-19): each command as the page does it, and the page told of it, with
 // what the glance led with and what the page draws to choose among.
@@ -53,16 +54,23 @@ export class Glanced {
   static of(s: PlaySession) { return new Glanced(s); }
   // Its fights as the page fights them: one foregone whole, engaged as it was reckoned (Foregone, Pressing.turn), any
   // other by the company's own tactics; each question held to a contract where one is kept (watching: GoldRounds).
+  // And each is drawn as it first waits for the company, as the browser draws it, the act that began it still under
+  // way: no measure had drawn one, and what a fight's page put into the page's memory was seen by a blind player alone,
+  // the gold stopped for good wherever a fight had been (OR-13441, OR-13444). Its later turns are drawn over the same
+  // moment of the record, and are not drawn here.
   watching?: (how: CombatController) => CombatController;
   fighting(command: string): CombatController {
-    const foregone = new Foregone(this.screen, command);
+    const foregone = new Foregone(this.screen, command), drawn = new WeakSet<Battle>();
     let pressing = false;
     const how: CombatController = battle => {
       pressing = foregone.through(battle, pressing);
-      return pressing ? Promise.resolve(Pressing.turn(battle)) : PlaySession.auto(battle);
+      if (pressing) { return Promise.resolve(Pressing.turn(battle)); }
+      if (!drawn.has(battle)) { drawn.add(battle); this.fought(); }
+      return PlaySession.auto(battle);
     };
     return this.watching?.(how) ?? how;
   }
+  private fought(): void { Narrator.shown(this.campaign, ScreenModel.build(this.campaign), this.told); }
   get campaign() { return this.s.campaign; }
   get glance(): View { return this.leaf.glance!; }
   // Sent with the act its choice carries where the page drew it (OR-8750), as the page sends a row's.
