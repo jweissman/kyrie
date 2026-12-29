@@ -90,7 +90,7 @@ describe('the hours those for hire keep', () => {
     expect(Day.at(t, 'ann')).toEqual(['nowhere']);
   });
   it('find one who comes by alone: somebody on the green calls to them, once in a life, and never to two', async () => {
-    const calls = "'By yourself?' says Ann, and looks past you down the road.", t = await Day.called();
+    const calls = "'By yourself?' says Ann, and looks behind you.", t = await Day.called();
     await t.play('>t__v_shop', '>t__v_green');
     expect(Day.told(t)).toEqual([calls]);
     await t.play('>t__v_shop', '>t__v_green');

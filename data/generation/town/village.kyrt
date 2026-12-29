@@ -6,7 +6,7 @@
 --- smithy
   Place {t}_smithy "the smithy" is room within {t} outdoors.
   Passage {t}_smithy_door "the path to the smithy" is path between {t}_smithy and {t}_green.
-  Observe {t}_smithy_scene at {t}_smithy as fixture when true "A forge and an anvil stand under a lean-to roof. Ploughshares wait in a row to be mended. Behind them hang a few blades and a coat of rings, oiled against the wet.".
+  Observe {t}_smithy_scene at {t}_smithy as fixture when true "A forge and an anvil stand under a lean-to roof. Ploughshares wait in a row to be mended. Behind them are a few blades and an oiled coat of rings.".
 // Ground by its heart, which the smith has for sale and puts a house up on (OR-13294; the acts are data/rules/houses.kyr's):
 // {heart} is the village's open middle. Dearer than a life sets out with, and within a first trip's silver; and said at
 // the smith's own door, since the green is where a life is told of the way down and who would come along.
@@ -36,10 +36,10 @@
   Initially Assert unlit({t}_crypt). Initially Assert unlit({t}_crypt_bones). Initially Assert unlit({t}_crypt_vault).
   Observe {t}_crypt_trap at {t}_shrine as fixture when true "A trapdoor stands open in the floor, and steps go down." teaches {t}_crypt_way.
   Observe {t}_crypt_scene at {t}_crypt as fixture when true "Low vaults on thick pillars. The names of {town}'s dead are cut in the floor, the oldest worn to nothing.".
-  Observe {t}_crypt_bones_scene at {t}_crypt_bones as fixture when not knows(party, {t}_crypt_quiet) "Skulls are stacked to the roof along both walls. Some have been pulled down and lie about the floor.".
-  Observe {t}_crypt_bones_straight at {t}_crypt_bones as fixture when knows(party, {t}_crypt_quiet) "Skulls are stacked to the roof along both walls. Those that lay about the floor have been put back in their rows.".
+  Observe {t}_crypt_bones_scene at {t}_crypt_bones as fixture when not knows(party, {t}_crypt_quiet) "Skulls rise to the roof on either side. Some have been pulled down and lie about the floor.".
+  Observe {t}_crypt_bones_straight at {t}_crypt_bones as fixture when knows(party, {t}_crypt_quiet) "Skulls rise to the roof on either side. Those that lay about the floor have been put back in their rows.".
   Observe {t}_crypt_vault_scene at {t}_crypt_vault as fixture when true "A stone man lies on a stone bed with his hands crossed. The wall at his head has been broken in from the other side.".
-  Observe {t}_crypt_draught at {t}_crypt_vault as sign when not been(party, {w}) "Cold air comes through the hole in the wall." teaches {t}_crypt_through.
+  Observe {t}_crypt_draught at {t}_crypt_vault as sign when not been(party, {w}) "A draught is coming through the broken wall." teaches {t}_crypt_through.
   Entity {t}_crypt_through: fact "The vault under the church of {town} is broken through into {site}.".
   Initially Assert leadsTo({t}_crypt_through, {w}).
   // What a life's own reason may have told it before it comes (ReferenceOrigins.under).
@@ -78,7 +78,7 @@
     Role "a rat the size of a dog, fat and bold". Species rat. Variant great. Numbers 1. Level 1. Temperament territorial. Lair {t}_crypt_bones. Guards {t}_crypt_slab.
     State {t}_crypt_held blocking "The rat lies across the founder's slab.".
     Warns "The rat sits up on a heap of skulls and shows you its teeth.".
-    Comes "The rat comes down off the skulls at you.".
+    Comes "The rat comes over the skulls at you.".
   }
   Observe {t}_crypt_bones_after at {t}_crypt_bones as fixture when dead({t}_crypt_foe) and not knows(party, {t}_crypt_quiet) "Nothing gnaws in here now. The rat had made its nest of hymn pages.".
 --- foe cat
@@ -131,7 +131,7 @@
   Person {t}_crypt_foe "the lamp-beetle of the bone-house" at {t}_crypt_bones {
     Role "a beetle with two red lamps in its head". Species beetle. Numbers 1. Level 1. Temperament territorial. Lair {t}_crypt_bones. Guards {t}_crypt_slab.
     State {t}_crypt_held blocking "The beetle stands on the founder's slab.".
-    Warns "Two red lamps turn round and look at you. There is a beetle behind them.".
+    Warns "Two red lamps are turning to look at you. There is a beetle behind them.".
     Comes "The red lamps come at you across the floor.".
   }
   Observe {t}_crypt_bones_after at {t}_crypt_bones as fixture when dead({t}_crypt_foe) and not knows(party, {t}_crypt_quiet) "The beetle's lamps have gone out.".
@@ -141,7 +141,7 @@
     Role "an owl the size of a child, with a nest among the skulls". Species owl. Numbers 1. Level 1. Temperament territorial. Lair {t}_crypt_bones. Guards {t}_crypt_slab.
     State {t}_crypt_held blocking "The owl sits over the founder's slab.".
     Warns "The owl turns its head all the way round to look at you.".
-    Comes "The owl comes off its nest at you without a sound.".
+    Comes "Without a sound, the owl is at you.".
   }
   Observe {t}_crypt_bones_after at {t}_crypt_bones as fixture when dead({t}_crypt_foe) and not knows(party, {t}_crypt_quiet) "Grey feathers lie about the floor. The priest's candle is in the owl's nest.".
 --- prize cloak
@@ -163,23 +163,23 @@
 --- silver altar
   Kind {t}_crypt_a_kind "a silver altar-cross" is treasure worth 60 weighing 12 described "A silver cross as long as an arm, on a foot of solid metal.".
   Kind {t}_crypt_b_kind "a silver alms-dish" is treasure worth 36 weighing 9 described "A dish wide as a shield, with a hunt beaten into the rim.".
-  Kind {t}_crypt_c_kind "a pair of silver lamp-stands" is treasure worth 28 weighing 10 described "Two lamp-stands, each a coiled snake, heavy enough to stand in a wind.".
+  Kind {t}_crypt_c_kind "a pair of silver lamp-stands" is treasure worth 28 weighing 10 described "Each is a coiled snake, and heavy enough to stand in a wind.".
   Kind {t}_crypt_d_kind "a lead coffin-plate" is treasure worth 8 weighing 14 described "A sheet of lead with a name and a year. Somebody would pay for the lead.".
   Item {t}_crypt_a "a silver altar-cross" is {t}_crypt_a_kind at {t}_crypt_vault.
   Item {t}_crypt_b "a silver alms-dish" is {t}_crypt_b_kind at {t}_crypt_vault.
   Item {t}_crypt_c "a pair of silver lamp-stands" is {t}_crypt_c_kind at {t}_crypt_vault.
   Item {t}_crypt_d "a lead coffin-plate" is {t}_crypt_d_kind at {t}_crypt_vault.
 --- silver bells
-  Kind {t}_crypt_a_kind "a silver sanctus-bell" is treasure worth 58 weighing 13 described "A silver bell as big as a bucket. A crack runs up one side, and it says only 'tock'.".
+  Kind {t}_crypt_a_kind "a silver sanctus-bell" is treasure worth 58 weighing 13 described "A silver bell as big as a bucket. It is cracked up the side, and says only 'tock'.".
   Kind {t}_crypt_b_kind "a rack of hand-bells" is treasure worth 38 weighing 10 described "Seven hand-bells of silver on an oak bar, from a thumb's height to a fist's. The fourth is missing.".
-  Kind {t}_crypt_c_kind "a bell-wheel's bronze rim" is treasure worth 22 weighing 12 described "Half of a bronze hoop, worn bright in the groove where the rope ran.".
+  Kind {t}_crypt_c_kind "a bell-wheel's bronze rim" is treasure worth 22 weighing 12 described "Half of a hoop, worn bright in the groove where the rope ran.".
   Kind {t}_crypt_d_kind "an iron bell-clapper" is treasure worth 7 weighing 13 described "A clapper as long as a leg. It is good iron, and it is nothing else.".
   Item {t}_crypt_a "a silver sanctus-bell" is {t}_crypt_a_kind at {t}_crypt_vault.
   Item {t}_crypt_b "a rack of hand-bells" is {t}_crypt_b_kind at {t}_crypt_vault.
   Item {t}_crypt_c "a bell-wheel's bronze rim" is {t}_crypt_c_kind at {t}_crypt_vault.
   Item {t}_crypt_d "an iron bell-clapper" is {t}_crypt_d_kind at {t}_crypt_vault.
 --- silver table
-  Kind {t}_crypt_a_kind "a silver wine-jar" is treasure worth 56 weighing 13 described "A two-handled jar, chased with vines. There is a dry red crust in the bottom of it.".
+  Kind {t}_crypt_a_kind "a silver wine-jar" is treasure worth 56 weighing 13 described "A two-handled jar, covered in vines. There is a dry red crust in the bottom of it.".
   Kind {t}_crypt_b_kind "a salt-cellar like a ship" is treasure worth 44 weighing 8 described "A silver ship on wheels, to be pushed down a long table. The salt went in the hold.".
   Kind {t}_crypt_c_kind "a pair of silver candlesticks" is treasure worth 27 weighing 10 described "Two candlesticks as tall as a child, each with three feet like a lion's.".
   Kind {t}_crypt_d_kind "a stack of pewter plates" is treasure worth 9 weighing 14 described "Two dozen pewter plates, with knife-marks on all but one.".
@@ -190,7 +190,7 @@
 --- silver arms
   Kind {t}_crypt_a_kind "a silver-faced shield" is treasure worth 62 weighing 14 described "A tall shield with a face of beaten silver. It was made to be carried behind a coffin, and would stop nothing.".
   Kind {t}_crypt_b_kind "a gilt helm-crest" is treasure worth 40 weighing 8 described "A gilded boar with its bristles up, made to stand on a helm. One tusk is gone.".
-  Kind {t}_crypt_c_kind "a set of silver harness" is treasure worth 25 weighing 10 described "Bit, bosses and bells for one horse, tied up in what is left of a blanket.".
+  Kind {t}_crypt_c_kind "a set of silver harness" is treasure worth 25 weighing 10 described "The bit, bosses and bells of a horse, in what is left of its blanket.".
   Kind {t}_crypt_d_kind "a sword rusted into its sheath" is treasure worth 8 weighing 12 described "A long sword that will never be drawn. There is some silver wire on the grip.".
   Item {t}_crypt_a "a silver-faced shield" is {t}_crypt_a_kind at {t}_crypt_vault.
   Item {t}_crypt_b "a gilt helm-crest" is {t}_crypt_b_kind at {t}_crypt_vault.
@@ -198,7 +198,7 @@
   Item {t}_crypt_d "a sword rusted into its sheath" is {t}_crypt_d_kind at {t}_crypt_vault.
 --- silver saint
   Kind {t}_crypt_a_kind "a saint's silver arm" is treasure worth 64 weighing 12 described "An arm of silver plate, hollow, with two fingers raised. A bone knocks about inside it.".
-  Kind {t}_crypt_b_kind "a silver-bound psalter" is treasure worth 35 weighing 9 described "Boards cased in silver, with a clasp like a hand. The mice have had the psalms.".
+  Kind {t}_crypt_b_kind "a silver-bound psalter" is treasure worth 35 weighing 9 described "Covered in silver, with a clasp like a hand. The mice have had the psalms.".
   Kind {t}_crypt_c_kind "a silver censer on its chains" is treasure worth 30 weighing 9 described "A censer like a little church, with smoke-holes for windows.".
   Kind {t}_crypt_d_kind "a marble head" is treasure worth 10 weighing 15 described "Some bishop's head in white marble, with a kind face and no nose.".
   Item {t}_crypt_a "a saint's silver arm" is {t}_crypt_a_kind at {t}_crypt_vault.
@@ -208,8 +208,8 @@
 --- silver tithe
   Kind {t}_crypt_a_kind "a silver corn-measure" is treasure worth 54 weighing 12 described "A silver tub to measure the tithe in. The inside is a finger smaller than it should be.".
   Kind {t}_crypt_b_kind "a sack of black pennies" is treasure worth 42 weighing 11 described "Old pennies gone black, stuck together in the shape of the sack.".
-  Kind {t}_crypt_c_kind "a nest of bronze weights" is treasure worth 24 weighing 13 described "Eight bronze weights, one inside another. The largest has been hollowed out from beneath.".
-  Kind {t}_crypt_d_kind "an iron strongbox" is treasure worth 9 weighing 15 described "An empty strongbox with three locks and one key, which fits none of them.".
+  Kind {t}_crypt_c_kind "a nest of bronze weights" is treasure worth 24 weighing 13 described "Eight of them, one inside another. The largest has been hollowed out from beneath.".
+  Kind {t}_crypt_d_kind "an iron strongbox" is treasure worth 9 weighing 15 described "An empty strongbox, with three locks and a key to none of them.".
   Item {t}_crypt_a "a silver corn-measure" is {t}_crypt_a_kind at {t}_crypt_vault.
   Item {t}_crypt_b "a sack of black pennies" is {t}_crypt_b_kind at {t}_crypt_vault.
   Item {t}_crypt_c "a nest of bronze weights" is {t}_crypt_c_kind at {t}_crypt_vault.
@@ -233,7 +233,7 @@
   Person {id} "{she}" at {from} { Role "a soldier come home, mending a fence with a shield propped against it". Ancestry human. Calling warrior. Level 1. Peaceable. Manner stoic. Pronouns she.
     Greets "'You came up again,' she says. 'Then the beans can manage until harvest. Eight coin.'" when willing({id}, party). Greets again "'You came up again,' she says. 'Then the beans can manage until harvest. Eight coin.'" when willing({id}, party). }
   Topic {id}_ask with {id} "Ask {{id}} whether she would come along" when not willing({id}, actor) and not shuns({id}, actor) once {
-    Says "'I came home from the wars to grow beans,' she says. 'Go down under the church and come up again. Then ask me.'".
+    Says "'I am home from the wars to grow beans,' she says. 'Go down under the church and come up again. Then ask me.'".
   }
   Rule {id}_minded when been(party, {t}_crypt) and together({id}, party) once { Assert willing({id}, party). }
   Initially Set hire({id}) to 8.
@@ -241,14 +241,14 @@
 --- warrior bellows 1 if smithy
 >> called the smith's striker
   Person {id} "{he}" at {from} { Role "a big man working the smith's bellows". Ancestry human. Calling warrior. Level 1. Peaceable. Manner proud. Pronouns he.
-    Greets "'{{t}_smith} says I swing like a gate,' he says. 'Six coin, and I'll swing at whatever you point to.'" when willing({id}, party) and not shuns({id}, party). }
+    Greets "'{{t}_smith} says I swing like a gate,' he says. 'Six coin, and I'll swing at anything you like.'" when willing({id}, party) and not shuns({id}, party). }
   Initially Assert willing({id}, party).
   Initially Set hire({id}) to 6.
   Entity {id}_told: fact "'For a fighter, {he}, at the smithy.'".
 --- cleric wax 1 if shrine
 >> called a lay sister
   Person {id} "{she}" at {from} { Role "a lay sister scraping candle-wax off the altar step". Ancestry human. Calling cleric. Level 1. Peaceable. Manner compassionate. Pronouns she.
-    Greets "'I can close a wound and say the words over it,' she says. 'Here there is only wax. Three coin, for the poor-box.'" when willing({id}, party) and not shuns({id}, party). }
+    Greets "'I can close a wound and say the words over it,' she says. 'Here there is only scraping. Three coin, for the poor-box.'" when willing({id}, party) and not shuns({id}, party). }
   Initially Assert willing({id}, party).
   Initially Set hire({id}) to 3.
   Entity {id}_told: fact "'For a healer, {she}, in the church.'".
@@ -302,7 +302,7 @@
 --- mage candles 1 if shop
 >> called a student
   Person {id} "{he}" at {from} { Role "a student sorting {merchant}'s candle-ends by length". Ancestry human. Calling mage. Level 1. Peaceable. Manner proud. Pronouns he.
-    Greets "'I read by them all winter, and now I owe for them,' he says. 'Six coin would clear it, and I know three spells.'" when willing({id}, party) and not shuns({id}, party). }
+    Greets "'I read by them all winter, and now I owe for them,' he says. 'Six coin would do it, and I have three spells.'" when willing({id}, party) and not shuns({id}, party). }
   Initially Assert willing({id}, party).
   Initially Set hire({id}) to 6.
   Entity {id}_told: fact "'For spells, {he}, at the gate.'".
@@ -334,7 +334,7 @@
   Initially Assert {t}_tells({id}, {id}_told).
 --- who merchant
   Topic {t}_merchant_matter with {t}_merchant "Ask {{t}_merchant} who would come along" when {t}_about() and not companyFull(actor) {
-    Says "'Whoever wants work comes by my cart first,' says {{t}_merchant}.".
+    Says "'Whoever wants work comes to me before anybody,' says {{t}_merchant}.".
     On discuss { Assert {t}_asked(actor). Assert toldMatter({t}_merchant, actor). }
   }
 --- who innkeeper
@@ -358,6 +358,6 @@
 --- calls
   // Whoever is for hire on the green, which every way into the village crosses, speaks to one who comes by alone, once in
   // a life: a journey stops there, so that nobody goes by those who would come with them and down into the ground alone.
-  Rule {t}_calls near ?h when {t}_stands(?h, {t}_green) and at(?h, {t}_green) and at(party, {t}_green) and willing(?h, party) and not severalOf(party) once says "'By yourself?' says {?h}, and looks past you down the road." { }
+  Rule {t}_calls near ?h when {t}_stands(?h, {t}_green) and at(?h, {t}_green) and at(party, {t}_green) and willing(?h, party) and not severalOf(party) once says "'By yourself?' says {?h}, and looks behind you." { }
 --- full
   Rule {t}_who_full when companyFull(party) once { Assert toldMatter({t}_merchant, party). Assert toldMatter({t}_innkeeper, party). Assert toldMatter({t}_priest, party). }

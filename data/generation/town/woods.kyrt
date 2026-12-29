@@ -20,7 +20,7 @@
   Passage {t}_wood_runs "the boar-runs through the holly" is path between {t}_wood_ride and {t}_wood_wallow taking 30 minutes hidden until {t}_wood_tracks.
   Passage {t}_wood_down "the dark slot between the fallen stones" is stair between {t}_wood_stones and {w} hidden until {t}_wood_door.
   Observe {t}_wood_edge_scene at {t}_wood_edge as fixture when not dark() "Oak and holly come down to the last field of {town}. A cart-track goes in under the trees, no wider now than a walker.".
-  Observe {t}_wood_edge_dark at {t}_wood_edge as fixture when dark() "The trees are a black wall above the field. The track is lost at the first trunk.".
+  Observe {t}_wood_edge_dark at {t}_wood_edge as fixture when dark() "The trees are a black wall above the field. The track is lost among them.".
   Observe {t}_wood_ride_scene at {t}_wood_ride as fixture when not dark() "The old ride runs straight between the oaks, grassed over. Holly closes in on both sides.".
   Observe {t}_wood_ride_dark at {t}_wood_ride as fixture when dark() "In the dark a heavy animal moves off through the holly, unhurried.".
   Observe {t}_wood_ride_mist at {t}_wood_ride as ambience when hour(clock) >= 5 and hour(clock) < 7 "Knee-deep mist lies in the ride. Three deer stand in it, watch you, and are gone.".
