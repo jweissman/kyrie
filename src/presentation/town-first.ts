@@ -1,4 +1,5 @@
 import { EntityIndex } from 'kyr-lang';
+import { Owed } from '../narrative/owed';
 import { PlaceShelter } from '../place-shelter';
 import { AimLeading } from './aim-lead';
 import { AimSought } from './aim-sought';
@@ -77,7 +78,8 @@ export class TownFirst {
   // One way is one row: food is had where the sale is, or the light the aim's gold goes for, once the company is there.
   private static rows(page: GlancePage, gold: Promoted | undefined, bed: boolean): Promoted[] {
     const { needs } = page.reading, open = page.rows.led.filter(c => !c.barred && !c.held && !c.spent);
-    const owed = open.find(c => c.leaves?.owed), sale = needs.sale && Laden.row(open, needs.sale, page.here);
+    const sale = needs.sale && Laden.row(open, needs.sale, page.here);
+    const owed = open.find(c => this.due(page, c.leaves?.owed));
     const tired = !bed && (needs.weary || needs.hurt.size > 0 || page.screen.party.some(CompanyLodging.grown));
     // What feeds a company with none in its pack is had with the coin of the sale, and by whoever buys, most often.
     const food = needs.bare ? open.find(c => c.leaves?.hungry) ?? open.find(c => c.whys.includes('hungry')) : undefined;
@@ -86,6 +88,10 @@ export class TownFirst {
       ...food && food.choice !== gold?.choice ? [this.for(food, 'hungry')] : [],
       ...abed ? [this.for(abed, 'night')] : []].map(a => Served.of(a, page))
       .filter((a, i, all) => all.findIndex(b => b.choice === a.choice) === i);
+  }
+  // Owed for something done: a job on offer, its first coin in hand, is a row like any other.
+  private static due({ campaign }: Town, act: string | undefined): boolean {
+    return !!act && Owed.due(campaign.module, act.replace(/\(.*$/, ''));
   }
   private static for(c: Candidate, why: 'owed' | 'hungry' | 'night'): Promoted {
     const act = c.leaves?.[why];
