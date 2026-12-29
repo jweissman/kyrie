@@ -225,6 +225,8 @@ Module world_services "Lodging, goods and camping" {
   Query wanting(c: group, w: want) means (answeredBy(w, healing) and healerWanted(c)) or (answeredBy(w, lodging) and weary(c)).
   Query provides(h: group, w: want) means answeredBy(w, ?k) and offers(h, ?s) and serviceOf(?s, ?k).
   Query knowsOne(c: group, w: want) means provides(?h, w) and (toldWhere(c, ?h, ?p) or (at(?h, ?q) and been(c, ?q))).
+  // Asked after in quiet: a company with an enemy before it asks nobody for a bed.
+  Query openWant(c: group, w: want) means wanting(c, w) and not knowsOne(c, w) and not threatened(c).
   Query townsfolk(h: group, g: group) means townSize(?t, ?z) and within(g, ?t) and within(h, ?t).
   Query neighbourOf(h: group, g: group) means townsfolk(h, g) or (at(g, ?here) and at(h, ?p) and connects(?way, ?here, ?p)).
   Query sentElsewhere(c: group, g: group, w: want) means pointedTo(c, ?k, w) and distinct(?k, g) and not inquiredOf(c, ?k, w).
@@ -235,8 +237,7 @@ Module world_services "Lodging, goods and camping" {
     Time 1 minute.
     Requires able(actor) and company(actor) and able(informant) and distinct(actor, informant) and at(actor, site)
       and at(informant, site) and talks(informant) and peaceable(informant) and not hostile(informant, actor)
-      and not unseen(informant, actor) and not threatened(actor)
-      and wanting(actor, wanted) and not knowsOne(actor, wanted) and not provides(informant, wanted)
+      and not unseen(informant, actor) and openWant(actor, wanted) and not provides(informant, wanted)
       and not inquiredOf(actor, informant, wanted) and not sentElsewhere(actor, informant, wanted)
       and askedVainly(actor, wanted) < day(clock).
     On success { Assert inquiredOf(actor, informant, wanted). Assert inquiring(actor, informant, wanted). }
@@ -278,8 +279,8 @@ Module world_services "Lodging, goods and camping" {
   Relation deafTo(group, group) private.
   Query hasAnswer(g: group, w: want) means provides(?h, w) and neighbourOf(?h, g).
   Query withholds(g: group, c: group, w: want) means hasAnswer(g, w) and closeMouthed(g) and not wonOver(g, c).
-  // While the company has the want and knows of nobody: answered elsewhere, the three ways go with the need.
-  Query keptFrom(g: group, c: group, w: want) means keepsBack(g, c, w) and wanting(c, w) and not knowsOne(c, w).
+  // Answered elsewhere, the three ways go with the need.
+  Query keptFrom(g: group, c: group, w: want) means keepsBack(g, c, w) and openWant(c, w).
   Rule after_kept heard near ?g when inquiring(?c, ?g, ?w) and withholds(?g, ?c, ?w)
     says "'Who is asking?' says {?g}." {
     Assert keepsBack(?g, ?c, ?w).
