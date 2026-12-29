@@ -1,6 +1,7 @@
 import { ActionTime } from '../time/action-time';
 import { CampaignTick, type Happening, type TickDecision, type TickHost } from './campaign-tick';
 import { Consequences } from './consequences';
+import { FindsSold } from './finds-sold';
 import { Engagement } from './engagement';
 import { OneStory } from './one-story';
 import { Interruption, type BrokenBy } from './interruption';
@@ -66,7 +67,7 @@ export class WatchLoop {
       CampaignTick.rules(host, happenings, host.world, { page });
       Arrivals.tell(host.world, player, present, happenings);
       Comers.speak(host, asking, happenings);
-      Consequences.strike(host, combat); Consequences.hand(host, combat); Consequences.restore(host);
+      Consequences.strike(host, combat); this.hand(host, combat, happenings); Consequences.restore(host);
       Consequences.slay(host);
       const foe = Engagement.foe(host);
       if (foe) { return { npc, happenings, interrupted: Engagement.announced(host, foe, happenings) }; }
@@ -87,7 +88,7 @@ export class WatchLoop {
         CampaignTick.rules(host, happenings, began, { page });
         present = Arrivals.tell(host.world, player, present, happenings);
         asking = Comers.speak(host, asking, happenings, began);
-        Consequences.strike(host, combat); Consequences.hand(host, combat); Consequences.restore(host);
+        Consequences.strike(host, combat); this.hand(host, combat, happenings); Consequences.restore(host);
         Consequences.slay(host);
         host.settleWatch(combat);
         // Someone falling on the company stops whatever it was doing, interruptible or not.
@@ -112,5 +113,13 @@ export class WatchLoop {
     // A warning stops what the company was doing when it was given, and nothing after.
     if (host.persistent) { Engagement.halt(host); }
     return { npc, happenings, interrupted };
+  }
+  // What changes hands, and, of a sale of all the company found, what the world's rules make of it in the same command:
+  // done after they had run, its easing of a load had been said on the next thing bought (careful-reader-v3-16, P93,
+  // P100; OR-13466).
+  private static hand(host: WatchHost, combat: CombatEvent[], happenings: Happening[]) {
+    const was = host.world, sale = FindsSold.due(was);
+    Consequences.hand(host, combat);
+    if (sale) { for (const said of CampaignTick.answer(host, was)) { happenings.push(said); } }
   }
 }

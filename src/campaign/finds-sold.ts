@@ -7,6 +7,8 @@ import type { TickHost } from './campaign-tick';
 // buyer and known for sold, and the coin for them all goes from the one purse to the other. Read as a fact the act has
 // said, done at once, and forgotten, in the command that said it (as Searches does), so that its telling is the act's.
 export class FindsSold {
+  // Whether the act just done has said one.
+  static due(world: World): boolean { return world.relates('sellsUp') && world.related('sellsUp').length > 0; }
   static done(host: TickHost): void {
     const { world, module } = host;
     if (!world.relates('sellsUp')) { return; }
