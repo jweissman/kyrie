@@ -36,6 +36,16 @@ describe('what the town does for a company, at one press', () => {
     await t.play('^To the gate');
     expect([act(t, /^sell/)?.label, act(t, /^sell/)?.note]).toEqual(['Sell an aquamarine to Osk', '125 coin']);
   });
+  it('is a ration, to a company gone hungry, from whoever here sells them', async () => {
+    const t = await HomeTown.come(1, 'Initially Assert sells(osk, rations).', 'Initially Assert hungry(party).',
+      'Initially Set goodsPrice(osk, rations) to 2.', 'Initially Set quantity(osk, rations) to 5.',
+      'Initially Set quantity(party, rations) to 0.');
+    await t.play('^To the gate');
+    const food = act(t, /^buy_goods/)!;
+    expect([food.label, food.note]).toEqual(['Buy a ration from Osk · 2 coin', undefined]);
+    await t.perform(food.command!);
+    expect(coin(t)).toBe(8);
+  });
   it('is a talk still, of whoever asks something of the company first', async () => {
     const t = await HomeTown.come(1, `Topic news with osk "Ask Osk for the news" when true once {
       Says "'None. And how was the road?' says Osk.". }

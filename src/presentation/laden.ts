@@ -1,5 +1,6 @@
 import { EntityIndex, ModuleWriter } from 'kyr-lang';
 import { Processes } from '../process';
+import { PlaceShelter } from '../place-shelter';
 import { Conditions } from '../ports/conditions';
 import { VoiceContext } from '../narrative/voice-context';
 import { AimAdvances } from './aim-advances';
@@ -81,8 +82,8 @@ export class Laden {
   }
   // The sales worth the walk (AimAdvances.worthy, a dealer giving half of what a thing is worth), each at its place in
   // the order, or where the buyer is (worth); of a thing that an aim held asks after, none.
-  private static sales({ campaign }: Town, order: string[]): { item: string; coin: number; at: number }[] {
-    return this.worth(campaign).map(s => ({ item: s.item, coin: s.coin, at: order.indexOf(s.at) }))
+  private static sales(town: Town, order: string[]): { item: string; coin: number; at: number }[] {
+    return this.worth(town.campaign).map(s => ({ item: s.item, coin: s.coin, at: this.reached(town, order, s.at) }))
       .filter(s => s.at >= 0);
   }
   private static worth(campaign: Town['campaign']): Selling[] {
@@ -95,6 +96,17 @@ export class Laden {
     }
     return worth.filter(s => !asked.has(s.item) && !asked.has(s.kind))
       .flatMap(s => { const at = this.keeps(campaign, s); return at ? [{ ...s, at }] : []; });
+  }
+  // A shop among those places; or, known of in this town and none of them, the way out of doors from the house that the
+  // company is in, which is the way to it: a life begun in a village's church, back in it from the crypt with silver
+  // and never yet out on the green, had gone down again to the aim's gold with all of it unsold.
+  private static reached({ campaign, screen }: Town, order: string[], shop: string): number {
+    if (order.includes(shop)) { return order.indexOf(shop); }
+    const { byId } = EntityIndex.of(campaign.module.entities), here = screen.place.id;
+    const [at, theirs] = [here, shop].map(id => CompanyRecall.town(byId, id));
+    if (at !== theirs || PlaceShelter.of(campaign, here) === 'outdoors') { return -1; }
+    const [out, ...more] = screen.exits.filter(e => e.local && PlaceShelter.of(campaign, e.destination.id) === 'outdoors');
+    return out && !more.length ? order.indexOf(out.destination.id) : -1;
   }
   // Where the company knows the buyer to be: a dealer in valuables by their shop's sign, in a town it has been in; one
   // who has named a price for a thing, only where it has seen them.
