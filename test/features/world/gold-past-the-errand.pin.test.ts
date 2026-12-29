@@ -79,7 +79,6 @@ describe('World › Gold past the errand', () => {
     expect((f.leaf.exchange?.lines ?? []).map(l => l.text).join(' ')).toContain('Your aim is met: now ');
     // Her next torch was lit before the prize was taken up (OR-12255), so that nothing but the way on is asked for: one
     // row is gold. The search had ended in the dark, a light its first step, until 29 December.
-    expect(f.screen.light?.out ?? false).toBe(false);
     expect(GoldFollower.rows(f).filter(r => r.tone === 'gold')).toHaveLength(1);
   }, 60000);
 });

@@ -94,7 +94,7 @@ export class AtlasCensus {
     at: { step: string; n: number; out: Walked }): Promise<Frame> {
     let frame = from;
     for (let pages = 0; pages < 5 && !this.row(frame, at.step); pages += 1) {
-      const more = this.row(frame, 'Something else…') ?? this.row(frame, 'More ways…')
+      const more = this.row(frame, 'More ways…') ?? this.row(frame, 'Something else…')
         ?? this.rows(frame).rows.find(r => r.id === PlaceQuestion.more);
       if (!more) { return frame; }
       frame = await this.press(host, more);
