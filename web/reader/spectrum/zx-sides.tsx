@@ -19,6 +19,7 @@ import { ZxPainting } from './zx-painting';
 import { FightHand } from '../../../src/frame/fight-hand';
 import { FightPlay } from '../stage/fight-play';
 import { RoundsTold } from '../../../src/ui/rounds-told';
+import { CarriedFlame } from '../../../src/ui/carried-flame';
 import { FightTold, type FightKind, type FightPart } from '../../../src/frame/fight-told';
 
 // The fight and the book in the Spectrum's templates (OR-2222). The fight, broken apart into three regions on whole
@@ -54,11 +55,12 @@ export class ZxSides {
       ...path.length ? { back: () => go(path.slice(0, -1)) } : {},
       ...s.pending ? { busy: ZxPlay.busy(s.pending.said) } : {} }} />;
   }
-  // The fight's head as the engine names it (RoundsTold.head): its emblem a UDG, its title the words, the place after.
+  // The fight's head as the engine names it (RoundsTold.head): its emblem a UDG, its title the words, the place after,
+  // without its article, for a phone's one line ("Round one · the bone-ho…").
   static head(combat: { round: number; head?: { emblem: string; title: string } }, place: string)
     : { head: string[]; emblem?: string } {
     const head = combat.head ?? RoundsTold.head(combat.round);
-    return { head: [ZxPages.plain(head.title), ZxPages.plain(place)], emblem: head.emblem };
+    return { head: [ZxPages.plain(head.title), ZxPages.plain(place.replace(/^the /i, ''))], emblem: head.emblem };
   }
   // The foes and the telling, from the engine's rows: each foe as the fight's own row of it; and the log, which
   // stands at its foot: how the fight began, each exchange as the company saw it, in order, and what the other side
@@ -127,9 +129,11 @@ export class ZxSides {
     return f.statuses.map(s => ZxPages.plain(ConditionMarks.brief(s)).toLowerCase());
   }
   // The company's own, in a line after how the fight stands, where they are in view however many the foes are: their
-  // hurt is the status line's, which has no room for more.
+  // hurt is the status line's, which has no room for more. But never whose the candle is ("Isot candlelit." had closed
+  // a fight won without a wound: OR-13462).
   private static under(company: readonly CombatantRow[]): string[] {
-    const under = company.filter(a => a.statuses.length).map(a => `${Words.short(a.name)} ${ZxField.marks(ZxSides.worn(a))}`);
+    const under = company.map(a => ({ ...a, statuses: a.statuses.filter(s => !(s.id in CarriedFlame.kinds)) }))
+      .filter(a => a.statuses.length).map(a => `${Words.short(a.name)} ${ZxField.marks(ZxSides.worn(a))}`);
     return under.length ? [`${under.join('; ')}.`] : [];
   }
   // A beast's or a monster's plate, on its parchment; any other likeness is a person's portrait.

@@ -92,7 +92,7 @@ describe('Interface › The fight in the Spectrum, broken apart', () => {
       'company left:896px;top:384px;width:320px;height:320px']);
     // No box of words besides them; the status line keeps the round and the place; the diamond its cell.
     expect(html).not.toContain('data-region="box"');
-    expect(html).toMatch(/<span class="zx-where">Round two · The stair under the fallen stones<\/span>/);
+    expect(html).toMatch(/<span class="zx-where">Round two · stair under the fallen stones<\/span>/);
     expect(html).not.toContain('class="zx-status"');
     expect([...html.matchAll(/data-action="diamond"/g)]).toHaveLength(1);
   });
@@ -118,7 +118,7 @@ describe('Interface › The fight in the Spectrum, broken apart', () => {
     // client's own "ROUND 1"; its emblem the fight's UDG; the screen's ink the place's, never the danger's red.
     const head = RoundsTold.head(1), html = Fight.html({ ...Fight.screen(), round: 1, head });
     expect(head).toEqual({ emblem: 'fight', title: 'Round one' });
-    expect(html).toContain(`<span class="zx-where">${head.title} · The stair under the fallen stones</span>`);
+    expect(html).toContain(`<span class="zx-where">${head.title} · stair under the fallen stones</span>`);
     expect(html).not.toMatch(/ROUND \d/);
     expect(ZxScreen.udg[head.emblem]).toBeDefined();
     expect(html).toContain(`<svg class="zx-emblem"`);
@@ -186,7 +186,7 @@ describe('Interface › The fight in the Spectrum, broken apart', () => {
       'You could beat them, but it could go against you, and Wenna could fall.', 'Rats come at you from the dark.',
       "Wenna's woodcraft: rats are the worse for fire.", 'Smoke: No one sees far.']);
     // Who acts next, and what they mean to do, once it is engaged.
-    expect(log({ ...combat, threshold: undefined }).slice(-1)).toEqual(['This round: You, The first rat']);
+    expect(log({ ...combat, threshold: undefined }).slice(-1)).toEqual(['This round: you, the first rat']);
     // Met before it closes: how near it is, after how it is reckoned from there.
     expect(log({ ...combat, standing: undefined, moment: 'seen', reckoned: 'It is more than you can take.' }))
       .toContain('It is more than you can take. They have not reached you yet.');
@@ -213,7 +213,7 @@ describe('Interface › The fight in the Spectrum, broken apart', () => {
     combat.foes[0]!.intent = 'Bite → Wenna'; combat.foes[0]!.harm = '1 to 4';
     combat.foes[0]!.readiness = { points: 7, full: 10, role: 'beast' };
     const field = (c: CombatScreen) => ZxSides.field(Fight.app(c).state.frame!);
-    expect(field(combat).log.at(-1)!.text).toBe('Coming up: Wenna, The first rat');
+    expect(field(combat).log.at(-1)!.text).toBe('Coming up: Wenna, the first rat');
     expect(field(combat).log.map(l => l.text).join(' ')).not.toMatch(/Beat|held|In motion|beast/);
     // On that foe's row, so that the last blows keep their room in the log; and how near it is, in eighths.
     expect(field(combat).foes.map(f => [f.next, f.at, f.harm])).toEqual([[true, 'Wenna', '1 to 4'],

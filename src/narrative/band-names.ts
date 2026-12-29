@@ -1,5 +1,6 @@
 import type { CampaignView } from '../campaign-view';
-import { EntityIndex } from 'kyr-lang';
+import { EntityIndex, ObservationText } from 'kyr-lang';
+import { Words } from '../presentation/words';
 import { Content } from '../content';
 import { BandNoun } from '../rules/band-noun';
 
@@ -10,7 +11,8 @@ import { BandNoun } from '../rules/band-noun';
 // apart, on a card, as a target, as whom a foe means to guard or strike, and in the round's order, is one "Beetle 2"
 // (CombatModel.told; the presser of 24 December, P100: "Which beetle?").
 export class BandNames {
-  static of(campaign: CampaignView): Map<string, string> {
+  // whole: one named by the place it is met in called by all of its name, for words read somewhere else (Obituary).
+  static of(campaign: CampaignView, whole = false): Map<string, string> {
     const party = new Set(campaign.readout.partyIds);
     const actors = (campaign as Partial<CampaignView>).live ?? [];
     // Each creature's band, the first that has it among its members; each band's name, by the entities' index.
@@ -27,7 +29,7 @@ export class BandNames {
       if (!band || !label || !(BandNoun.counted(label) ? band.called : /^(the|a|an) /i.test(label))) {
         return [c.id, c.name ?? c.id];
       }
-      if (band.members.length === 1) { return [c.id, label]; }
+      if (band.members.length === 1) { return [c.id, whole ? label : this.there(campaign, label)]; }
       // A band all of one kind by the kind: "the great rat", not "one of the rats under the corn-store" (Mission 19's
       // play: the band's whole name on every line of the fight); a band of kinds, each by its own.
       if (!kinds.has(band.id)) { kinds.set(band.id, this.kind(campaign.catalog, creatures, band.members)); }
@@ -38,6 +40,12 @@ export class BandNames {
         : kinds.get(band.id) ?? this.kind(campaign.catalog, creatures, [c.id]);
       return [c.id, kind ? `the ${kind}` : `one of ${label.replace(/^(a|an) /i, 'the ')}`];
     }));
+  }
+  // One named by the place the company stands in, without it: the page is headed "the bone-house", and "the dead cat of
+  // the bone-house" had stood in each of six lines of its fight, and broken the row that aims at it (OR-13462).
+  static there({ world, playerActor }: Pick<CampaignView, 'world' | 'playerActor'>, name: string): string {
+    const here = playerActor && world.one('at', playerActor);
+    return here ? name.replace(` of ${Words.definite(ObservationText.label(world, here))}`, '') : name;
   }
   private static kind(catalog: CampaignView['catalog'], creatures: Map<string, { raceId?: string }>,
     members: string[]): string | undefined {

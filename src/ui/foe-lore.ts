@@ -28,8 +28,9 @@ export class FoeLore {
       const clauses = known ? this.clauses(told) : [];
       if (!known || !clauses.length) { return []; }
       const whose = ours.length === 1 ? 'Your' : `${known.name.split(', ')[0]}'s`;
-      return [`${whose} ${Checks.named(skill!)!.toLowerCase()}: ${Counted.plural(kind.name.toLowerCase())} `
-        + `${this.list(clauses, 'and')}.`];
+      // One a variation made is told of as such: "cats are the worse for radiant" was said of a dead one (OR-13463).
+      const whom = [told.varied, Counted.plural(kind.name.toLowerCase())].filter(Boolean).join(' ');
+      return [`${whose} ${Checks.named(skill!)!.toLowerCase()}: ${whom} ${this.list(clauses, 'and')}.`];
     });
   }
   private static skill(kind: Kind): string | undefined {
@@ -48,17 +49,24 @@ export class FoeLore {
   }
   // What its kind is proof against and the worse for, in words: immune, harm halved, some of every blow turned, harm
   // doubled or more, and mending that only some harm stops.
-  static clauses(t: KindTold): string[] {
+  static clauses(told: KindTold): string[] {
+    const [immune, halved, worse] = [told.immune, told.halved, told.worse].map(l => l.map(this.harm));
+    const t = { ...told, immune: immune!, halved: halved!, worse: worse! };
     const turned = t.turned && `shrug off ${typeof t.turned.amount === 'number' ? Counted.words[t.turned.amount]
       ?? t.turned.amount : 'some'} of every blow${t.turned.unless.length ? ` but ${this.list(t.turned.unless, t.turned.all ? 'and' : 'or')}` : ''}`;
     return [
-      ...t.immune.length ? [`take no harm from ${this.list(t.immune.map(k => k === 'physical' ? 'blows' : k))}`] : [],
+      ...t.immune.length ? [`take no harm from ${this.list(t.immune)}`] : [],
       ...t.blows ? ['shrug off half of every blow'] : [], ...turned ? [turned] : [],
       ...t.halved.length ? [`take half of ${this.list(t.halved)}`] : [],
       ...t.worse.length ? [`are the worse for ${this.list(t.worse)}`] : [],
       ...t.mends ? [`mend as they fight${t.mends.stoppedBy.length ? `, unless ${this.list(t.mends.stoppedBy)} has `
         + 'hurt them' : ''}`] : [],
     ];
+  }
+  private static readonly likened = new Set(['radiant', 'necrotic', 'psychic', 'bludgeoning', 'piercing', 'slashing']);
+  // A kind of harm as a thing: "fire", and "radiant harm", whose word is only what it is like.
+  private static harm(this: void, k: string): string {
+    return k === 'physical' ? 'blows' : FoeLore.likened.has(k) ? `${k} harm` : k;
   }
   private static list(words: readonly string[], or = 'or'): string {
     return words.length < 2 ? words.join('') : `${words.slice(0, -1).join(', ')} ${or} ${words.at(-1)}`;

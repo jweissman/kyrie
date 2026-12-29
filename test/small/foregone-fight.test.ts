@@ -5,7 +5,7 @@ import { Terminal } from '../../src/cli/terminal';
 import { PlayerView } from '../../src/presentation/player-view';
 import type { Asking } from '../../src/cli/terminal-input';
 import { EngineHost } from '../../web/engine/engine-host';
-import type { Message } from '../../src/creation/protocol';
+import type { Frame, Message } from '../../src/creation/protocol';
 import { Battle } from '../../src/battle';
 import { ReadyClock } from '../../src/ready-clock';
 import { CompanyCommand } from '../../src/campaign/company-command';
@@ -15,6 +15,8 @@ import { PlainBlows } from '../../src/presentation/plain-blows';
 import { Pressing } from '../../src/pressing';
 import { RunnerFight } from '../../src/cli/runner-fight';
 import { TinyCrypt } from '../support/tiny-crypt';
+import { FightTold } from '../../src/frame/fight-told';
+import { BandNames } from '../../src/narrative/band-names';
 
 // A foregone fight is one act (the first blind playtest, 14 November: six rounds of a fight the game had called
 // easily won; BP-01). An attack the reckoning calls easily won is fought through by the company's own tactics, asking
@@ -38,18 +40,29 @@ const blooded = async () => {
 const attack = (t: Tiny) => PlayerView.choices(t.campaign).find(r => r.action.schema === 'attack')!.choice;
 // What the last command's fight was opened with, as the session keeps it.
 const opened = (t: Tiny) => t.session.transcript.steps.at(-1)?.combat?.[0]?.ability;
-// How many turns the page asks of the player in the fight a command begins, its first row taken at each.
-const turns = async (t: Tiny, command: string): Promise<number> => {
+// How many turns the page asks of the player in the fight a command begins, its first row taken at each, and what the
+// fight's pages tell.
+const fought = async (t: Tiny, command: string): Promise<{ asked: number; said: string[] }> => {
   let asked = 0;
+  const said = new Set<string>();
+  const tell = (f: Frame) => { FightTold.parts(f).forEach(p => said.add(FightTold.line(p))); };
   const host: EngineHost = new EngineHost((m: Message) => {
-    const hand = m.kind === 'frame' && !m.refresh && !m.frame.combat?.outcome && m.frame.question?.hand;
+    if (m.kind !== 'frame' || m.refresh || !m.frame.combat) { return; }
+    tell(m.frame);
+    const hand = !m.frame.combat.outcome && m.frame.question?.hand;
     if (!hand) { return; }
     const [row] = hand.levels[hand.opens ?? 'hand']![0]!.rows, choice = row!.command ?? row!.children![0]!.command!;
     asked++; void Promise.resolve().then(() => host.handle({ kind: 'fight', choice }));
   });
   host.adopt(t.session);
-  await host.handle({ kind: 'perform', command });
-  return asked;
+  tell(await host.handle({ kind: 'perform', command }) as Frame);
+  return { asked, said: [...said] };
+};
+const turns = async (t: Tiny, command: string): Promise<number> => (await fought(t, command)).asked;
+// The crypt's foe come to by the page's lit row.
+const below = async (t: Tiny): Promise<Tiny> => {
+  for (let n = 0; n < 20 && t.where() !== 't__v_crypt_bones'; n++) { await t.perform(t.glance.acts[0]!.command!); }
+  return t;
 };
 describe('a foregone fight', () => {
   it('is reckoned so for a rat, and not for an owlbear', async () => {
@@ -120,7 +133,7 @@ describe('a foregone fight', () => {
       const t = await TinyCrypt.start({ foe: 'rat' }, ['warrior'], `${TinyCrypt.errand}
         Person first "a rat" at road { Role "what is in the road". Species rat. Numbers 2. }`);
       await t.perform('attack(t__first)'); await t.play('To the green');
-      for (let n = 0; n < 20 && t.where() !== 't__v_crypt_bones'; n++) { await t.perform(t.glance.acts[0]!.command!); }
+      await below(t);
       if (!followed) { t.follow(); }
       const command = `attack(${TinyCrypt.foe})`, fight = new RunnerFight(() => t.campaign).sets(t.screen, command);
       const leg = t.session.command({ key: command }, fight.controller), at = await fight.next(leg);
@@ -128,5 +141,18 @@ describe('a foregone fight', () => {
       return 'turn' in at;
     };
     expect([await shown(true), await shown(false)]).toEqual([true, false]);
+  });
+  // The page of the cat's fight, 29 December: "the dead cat of the bone-house" in each of its lines, under a head that
+  // says the bone-house; "cats are the worse for radiant"; and "You unhurt" after a fight won without a wound.
+  it('calls a foe named by the place it is met in without it there, and says once that nobody was hurt', async () => {
+    const t = await below(await TinyCrypt.start({ foe: 'cat' }, ['warrior', 'cleric'], TinyCrypt.errand));
+    const { said } = await fought(t, `attack(${TinyCrypt.foe})`);
+    expect(said.filter(l => l.includes('of the bone-house') || l.startsWith('What it cost'))).toEqual([]);
+    expect(said).toContain('The dead cat stands against you.');
+    expect(said).toContain("Ash's rites of the dead: rotting cats are the worse for radiant harm.");
+    expect(said).toContain('The fight is won over the dead cat without a wound.');
+    // Told of somewhere else, by all of its name.
+    expect([false, true].map(whole => [...BandNames.of(t.campaign, whole).values()].find(n => n.includes('cat'))))
+      .toEqual(['the dead cat', 'the dead cat of the bone-house']);
   });
 });

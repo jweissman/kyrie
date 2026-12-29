@@ -1,4 +1,4 @@
-import { YieldTold } from './yield-told';
+import { YieldTold } from './yield-told'; import { FightEnd } from '../fight-end';
 import { FictionalTime } from '../time';
 import { PresentationResources } from '../ports/presentation-resources';
 import { Content } from '../content';
@@ -300,7 +300,7 @@ export class CombatPresenter {
       case 'react': return `${actor} answers ${target}.`;
       case 'travel': return `${actor} travels to ${event.detail}.`;
       // In the page's words, not the engine's ("Your company withdraws from the encounter": play 7).
-      case 'end': return event.outcome === 'fighters' ? YieldTold.won(event) :
+      case 'end': return event.outcome === 'fighters' ? YieldTold.won(FightEnd.over(event, state)) :
         event.outcome === 'goblins' ? event.reason === 'yielded' ? 'You are beaten, and yield.' : 'The fight is lost.' :
           event.outcome !== 'escaped' ? 'The fight ends with neither side the better.'
             : event.fled?.team === 'goblins'

@@ -9,10 +9,11 @@ import type { Fighter } from './model';
 import type { Effect } from 'kyr-lang';
 
 // What a kind is, as one who knows it would tell it (FoeLore, OR-1432): its type as it is met (one a variation makes of
-// the dead is of the dead), the harm it takes none of, takes half of, or is the worse for; whether every blow is halved
-// on it, or some of each turned (and by what not); and its mending, with what stops it.
+// the dead is of the dead), and the word that variation is told by ("rotting"); the harm it takes none of, takes half
+// of, or is the worse for; whether every blow is halved on it, or some of each turned (and by what not); and its
+// mending, with what stops it.
 export interface KindTold {
-  type?: string; immune: string[]; halved: string[]; blows: boolean; worse: string[];
+  type?: string; varied?: string; immune: string[]; halved: string[]; blows: boolean; worse: string[];
   turned?: { amount: number | string; unless: string[]; all?: true }; mends?: { stoppedBy: string[] };
 }
 // A blow as Effects.damage takes it: its amount and kind, what a critical added, and what its weapon carries.
@@ -44,9 +45,9 @@ export class KindDefenses {
     const turned = blows ? undefined : defenses.find(d => d.kind === 'reduction'
       && (d.to ?? ['physical']).some(k => k === 'physical' || physical.includes(k)));
     const mends = defenses.find(d => d.kind === 'regeneration' || d.kind === 'fastHealing');
-    const type = (fighter.variations ?? []).map(id => (Bestiary.variations as Record<string, { type?: string }>)[id]
-      ?.type).find(Boolean);
-    return { ...type ? { type } : {}, immune, blows, halved: halved.filter(k => k !== 'physical' && !physical.includes(k)),
+    const { type, word } = (fighter.variations ?? []).map(id => (Bestiary.variations as Record<string,
+      { type?: string; word?: string }>)[id]).find(v => v?.type) ?? {};
+    return { ...type ? { type } : {}, ...type && word ? { varied: word } : {}, immune, blows, halved: halved.filter(k => k !== 'physical' && !physical.includes(k)),
       worse: Object.entries(fractions).filter(([k, v]) => v < 0 && k !== 'all').map(([k]) => k),
       ...turned?.kind === 'reduction' ? { turned: { amount: turned.amount,
         unless: turned.unless ?? [], ...turned.all ? { all: true as const } : {} } } : {},
