@@ -6,7 +6,7 @@ import { Beliefs } from '../narrative/beliefs';
 import { Valuable } from '../narrative/valuable';
 import { Demands, Processes } from '../process';
 import type { CampaignView } from '../campaign-view';
-import { DeclaredReads, type Predicate, type Call, type Operator, ModuleWriter, ObservationText, PutQuestions,
+import { DeclaredReads, Guards, type Predicate, type Call, type Operator, ModuleWriter, ObservationText, PutQuestions,
   WorldReceipts, type World } from 'kyr-lang';
 import { Outcome } from './outcome';
 import { Telling, type Moved, type Since } from './telling';
@@ -231,6 +231,23 @@ export class Knowing {
       && w.number(call('quantity', who!, goods)) >= 1 && w.number(call('goodsPrice', who!, goods)) <= purse
       && !(w.relates('refusesService') && w.test(call('refusesService', who!, company))))
       .flatMap(r => w.one('at', r.args[0]!) ?? []));
+  }
+  // What brings a trader's prices down for the asking, of what can be said to them: an act whose rule has them ask less
+  // once it is done (haggledDown), and that is not a try (Haggle is one, and is a row of the trade). Read from the
+  // act's changes as they would be made in this world, never from its name. A reader had told Cedric of the bad hides
+  // after buying from him, and been thanked with prices he had no more use for (careful-reader-v3-16, P105; OR-13427).
+  static cheaper<C extends { command?: string | undefined; does?: string | undefined }>(campaign: CampaignView
+    | undefined, who: string, said: readonly C[]): C[] {
+    if (!campaign || this.so(campaign.world, this.less, who)) { return []; }
+    const able = new Set(campaign.schemaList.filter(a => !a.resolve && this.lowers(a)).map(a => a.id));
+    return said.filter(c => {
+      const act = c.command && able.has(c.does ?? '') ? campaign.operator(c.command) : undefined;
+      return !!act && this.lowers(Guards.settled(campaign.world, act), who);
+    });
+  }
+  private static readonly less = 'haggledDown';
+  private static lowers(a: Operator, who?: string): boolean {
+    return a.success.some(c => c.kind === 'assert' && c.call.name === this.less && (!who || c.call.args[0] === who));
   }
   // Whether the company is one that eats (needs.kyr's eats).
   static eats(campaign: CampaignView): boolean {

@@ -37,6 +37,7 @@ export class TradeQuestion {
   static drawn(aspects: readonly string[]): number {
     return !aspects.length ? this.plain : aspects.includes('undertaking') ? 0 : 1;
   }
+  private static readonly haggle = 'haggle_wares';
   static readonly buy = 'trade:buy';
   static readonly sell = 'trade:sell';
   static readonly more = 'trade:more';
@@ -68,13 +69,21 @@ export class TradeQuestion {
     return { rows: [...sides.map((x, n): Choice => ({ id: x.ask, label: x.turn, tone: 'person',
       command: `focus:page:${n}` })), ...back], sides: Object.fromEntries(sides.map(x => [x.ask, x.entries])) };
   }
-  // The two sides, buying first, each with what draws the eye before what does not, else as the counter has it.
+  // The two sides, buying first, each with what draws the eye before what does not, else as the counter has it. The
+  // haggle over all their wares stands before them, after the aim's own alone: a client draws a long counter four at a
+  // time, and it had been the last of five pages, past every sale it would lower (careful-reader-v3-16, P98; OR-13426).
   private static sides(q: Trading, at: { who: string; purse: number; drawn?: Drawn }): Side[] {
+    const [haggle, services] = [true, false].map(b => q.services.filter(c => (c.does === this.haggle) === b));
     return [{ id: this.buying, ask: this.buy, label: 'Their wares', turn: 'Buy…',
-      entries: this.led([...q.wares.flatMap(w => this.ware(w, at.purse)), ...q.services], at.drawn) },
+      entries: this.led([...haggle!, ...q.wares.flatMap(w => this.ware(w, at.purse)), ...services!],
+        this.early.bind(this, at.drawn)) },
     { id: this.selling, ask: this.sell, label: 'What they would buy of yours', turn: 'Sell…',
       entries: this.led([...this.allFirst(q.sales).map(c => this.sale(c)), ...q.short.map(x => this.short(x, at.who))],
         at.drawn) }];
+  }
+  private static early(drawn: Drawn | undefined, c: Choice): number {
+    const drawing = drawn?.(c) ?? this.plain;
+    return c.does === this.haggle ? Math.min(drawing, 1) : drawing;
   }
   // All that was found, sold at once, before each thing by itself (OR-13283).
   private static allFirst(sales: Choice[]): Choice[] {

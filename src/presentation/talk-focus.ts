@@ -60,8 +60,8 @@ export class TalkFocus {
     return order.filter(c => !TalkFocus.aside(c) || (stands && c === one));
   }
   static of(all: Choice[],
-    at: { led?: string; marked?: string[]; heard?: string[]; asked: string[]; weighty?: string[]; paying?: string[];
-      coloured?: string[] }) {
+    at: { led?: string; cheaper?: readonly Choice[]; marked?: string[]; heard?: string[]; asked: string[];
+      weighty?: string[]; paying?: string[]; coloured?: string[] }) {
     const replies = TalkFocus.simple(all).filter(c => !TalkFocus.orders.has(c.does ?? ''));
     const answers = replies.filter(c => c.answer);
     const services = replies.filter(c => !c.answer && TalkFocus.service(c));
@@ -79,6 +79,7 @@ export class TalkFocus {
       ...fresh.filter(c => TalkFocus.tells(c)),
       ...at.led ? fresh.filter(c => c.command === at.led || c.id === at.led
         || !!c.children?.some(k => k.command === at.led)) : [],
+      ...fresh.filter(c => !!at.cheaper?.some(x => x.id === c.id)),
     // What the glance found in them, that their likeness is drawn for (see Promoted.inside): never under the fold.
     ...fresh.filter(c => !!at.marked?.some(m => c.command === m || !!c.children?.some(k => k.command === m))),
     ...fresh.filter(c => TalkFocus.weighty(c, at.weighty))].filter((c, i, all) => all.indexOf(c) === i);

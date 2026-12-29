@@ -1,3 +1,4 @@
+import { Attending } from '../presentation/attending';
 import type { Choice } from '../presentation/choice-list';
 import { Emphasis } from '../presentation/emphasis';
 import type { Leaf } from '../presentation/fold';
@@ -8,9 +9,19 @@ interface Asks<T> { said: T[]; later: T[]; spent: boolean; trade: T[]; promised?
 export interface Shown<T> { shown: T[]; at: number; pages: number }
 // What can be said in a talk, in its order, a page at a time (TalkQuestion).
 export class TalkPages {
-  // What Trade bears a colour with stands among the few that bear one, their care first of all.
-  static fronted(salient: Choice[], care: Choice[], bearing: (c: Choice) => boolean): (Choice | 'trade')[] {
-    const [coloured, plain] = [true, false].map(b => salient.filter(c => !care.includes(c) && bearing(c) === b));
+  // The few that lead, each once: what somebody was turned to for, then the rest in their order; and what lowers a
+  // trader's prices (Knowing.cheaper) before what is sold of theirs among them.
+  static salient(few: Choice[], { sought, care, cheaper }: Record<'sought' | 'care' | 'cheaper', Choice[]>): Choice[] {
+    const sold = [...sought, ...care].some(Attending.ware);
+    const lower = sold ? few.filter(c => cheaper.some(x => x.id === c.id)) : [];
+    return [...new Set([...lower, ...sought, ...TalkFocus.told(few)])];
+  }
+  // What Trade bears a colour with stands among the few that bear one, their care first of all, and what lowers their
+  // prices before it (Knowing.cheaper).
+  static fronted(salient: Choice[], { care, cheaper }: { care: Choice[]; cheaper: Choice[] },
+    bearing: (c: Choice) => boolean): (Choice | 'trade')[] {
+    const [coloured, plain] = [true, false].map(b => salient.filter(c => !care.includes(c)
+      && (bearing(c) || cheaper.some(x => x.id === c.id)) === b));
     return [...care, ...coloured!, 'trade', ...plain!];
   }
   // The rest of an earlier answer (SpeechOwed.past): after what has not been asked, before what only says itself again.
