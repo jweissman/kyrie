@@ -44,9 +44,9 @@ it('a night is told by whose wounds it mends', async () => {
     await t.play('^Take a bed by the fire');
     told.push(t.campaign.history.findLast(e => e.action.includes('take_lodging'))!.response);
   }
-  const own = 'Your wounds are washed and bound before you eat. You sleep long under a roof.';
+  const own = 'Your wounds are washed and bound, and you sleep long.';
   expect(told).toEqual([own, own,
-    "The company's wounds are washed and bound before anyone eats. You sleep long under a roof.",
+    "The company's wounds are washed and bound, and you sleep long.",
     'You eat a hot supper and sleep long under a roof.']);
 });
 
