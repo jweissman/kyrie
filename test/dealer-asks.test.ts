@@ -3,6 +3,7 @@ import { StandingTown as S } from './support/standing-town';
 import type { Tiny } from './support/tiny';
 import { RegionWoods } from '../src/world/region-woods';
 import { SettlementArchetypes } from '../src/world/settlement-archetypes';
+import type { CreatureStore } from '../src/creature-store';
 import type { Settlement } from '../src/world/region-writer';
 
 // The first town's people start things, and remember how they came out (OR-10824; OR-149: "people who ask, interrupt,
@@ -11,14 +12,25 @@ import type { Settlement } from '../src/world/region-writer';
 // word; come back up, it is asked after her; and what was done with the bell is read by what they say next (what was
 // said of it before is test/missing-bell's). In a fragment (StandingTown), the company already bound there.
 const keeper = S.nature('provider');
-const bound = async (more = '') => {
+const bound = async (more = '', ...first: string[]) => {
   const t = await S.start(keeper, l => `${l}\nInitially Assert oak_wood_bound(party).\n${more}`);
-  await t.play('To the green', "To Finnan's house", '^Talk to Finnan');
+  await t.play('To the green', "To Finnan's house", ...first, '^Talk to Finnan');
   return t;
 };
 const answers = (t: Tiny) => S.labels(t).filter(l => /^(Say|Hold)/.test(l));
 const down = async (t: Tiny, ...there: string[]) => {
   await t.play('?^Take your leave', 'To the green', '>t__oak_ud', ...there, '>t__oak_green');
+};
+const slain = (t: Tiny, name: string) => {
+  const { creatures, readout } = t.campaign as unknown as { creatures: CreatureStore; readout: Tiny['campaign']['readout'] };
+  const lease = creatures.acquire([readout.creatures.find(c => c.name === name)!.id]);
+  try {
+    const { state } = lease.creatures[0]!;
+    state.hp = 0;
+    state.conditions.push({ id: 'slain', remaining: 1, clock: 'until-removed' });
+    lease.commit(lease.creatures);
+  } finally { lease.release(); }
+  t.campaign.refreshProjection(); t.look();
 };
 // Asked what it means to do, the life says what it has come to do, in the words of its own reason; with none, that it
 // is bound under the stones, where it is; else that nothing is settled (a cold play, 25 December: a life come for its
@@ -67,6 +79,22 @@ describe('the one who buys what the wild gives', () => {
     const said = await bound('Initially Assert willing(oak_traveller, party).');
     await said.play('^Say you know no one here');
     expect(S.told(said)).not.toContain('sitting right here');
+  });
+  // "Then come back together. I'll want to know" was a reason to come home, and nothing was said of it there; and the
+  // shrine's keeper, who had just thanked the company, spoke to it as to a stranger (returner-v3-3; OR-12253).
+  it('counts them come back, who went together as she bid', async () => {
+    const back = async (dead?: string) => {
+      const t = await bound(`Initially Assert willing(oak_mate, party).
+        Person oak_mate "Bran" at oak_taproom { Role "soldier". Ancestry human. Calling warrior. Peaceable. Pronouns he. }`,
+      '^Talk to Bran', '^Ask Bran to', '?^Take your leave');
+      await t.play('^Say you go together');
+      await down(t);
+      if (dead) { slain(t, dead); }
+      await t.play("To Finnan's house", '^Talk to Finnan');
+      return S.told(t);
+    };
+    expect(await back()).toMatch(/'All of you,' says Finnan\. .*'You went down,' says Finnan\./);
+    expect(await back('Bran')).toContain("'Not all of you,' says Finnan.");
   });
   it('asks after her when the company comes back up, and says where to look', async () => {
     const t = await bound();

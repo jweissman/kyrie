@@ -114,6 +114,12 @@
     Says {!says}.
     On discuss { Assert knows(actor, {w}_bane). }
   }
+--- stones
+  // Under the old woods the shrine's keeper tells it too: the town says it is hers to tell (OR-12253).
+  Topic {w}_stones with {priest} "Ask {{priest}} what is under the stones" when knows(actor, {w}_named) and not knows(actor, {w}_bane) once {
+    Says {!says}.
+    On discuss { Assert knows(actor, {w}_bane). }
+  }
 --- trade
   // And the merchant, in his own words. {!heard} as the rumour's; {!story}: and its story, where it has one.
   Topic {w}_rumour2 with {merchant} {!ask} when toldMatter({merchant}, actor){!heard} once {

@@ -189,7 +189,15 @@
   }
   Topic {t}_who_us with {dealer} "Say you go together" answering {t}_who when accompanied(actor) {
     Says "'Then come back together,' says {{dealer}}. 'I'll want to know.'".
+    On discuss { Assert {t}_together(actor). }
   }
+  // And they are counted when next they sit down to her: it was a reason to come home, and nobody had spoken of it
+  // (returner-v3-3, P113 and P187; OR-12253).
+  Relation {t}_together(group). Relation {t}_went(member).
+  Rule {t}_counted when {t}_together(party) and at(party, {t}_ud) and memberOf(?m, party) and not {t}_went(?m) { Assert {t}_went(?m). }
+  Query {t}_fewer() means {t}_went(?m) and (not memberOf(?m, party) or slain(?m)).
+  Rule {t}_all_back when {t}_together(party) and {t}_down_since(party) and addressed({dealer}, party) and not {t}_fewer() says "'All of you,' says {{dealer}}." said by {dealer} { Retract {t}_together(party). }
+  Rule {t}_fewer_back when {t}_together(party) and {t}_down_since(party) and addressed({dealer}, party) and {t}_fewer() says "'Not all of you,' says {{dealer}}." said by {dealer} { Retract {t}_together(party). }
   Topic {t}_saw with {dealer} "{{dealer}} asks after the last keeper" when addressed({dealer}, actor) and {t}_down_since(actor) and not {t}_shrine_bell_hung() and not holding(actor, {t}_bell_kind) once {
     Says "'You went down,' says {{dealer}}. 'Did you see anything of my mother?'".
   }
