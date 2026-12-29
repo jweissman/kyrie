@@ -529,7 +529,7 @@
   // them with a black candle in the ossuary; the churchyard, the crypt and the lodger at the inn say so to whoever
   // looks, and the dead lie down again when the candle is out, by a fight or by words (the owner, 3 November: the
   // dead had come with no hint of why, and nothing to find out).
-  Observe {t}_u_yard_scene at {t}_u_yard as fixture when true "Old stones lean in the grass. In the corner by the wall, a low stone door goes into the ground. Its iron ring is bright where someone has pulled at it lately.".
+  Observe {t}_u_yard_scene at {t}_u_yard as fixture when true "Old stones lean in the grass. In the corner by the wall, a low stone door with an iron ring in it goes into the ground.".
   Entity {t}_u_dead_robbed: fact "Someone has been opening graves in the churchyard by night, and going down into the catacombs.".
   Entity {t}_u_dead_raised: fact "The dead under the churchyard have been raised. A ring of chalk and the ends of black candles are on the crypt floor.".
   Entity {t}_u_dead_lodger: fact "A man lodging at the inn goes out after dark. He comes back before light with grave-dirt on his boots.".
