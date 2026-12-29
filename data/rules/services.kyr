@@ -215,17 +215,15 @@ Module world_services "Lodging, goods and camping" {
   // answer it, anybody it speaks with is asked after it, and answers by their own knowledge. Everybody knows the
   // people of their own town, and of next door. Those with a town's talk (discovery.kyr's hearsTalk) have heard of the
   // towns its word comes from. Anybody else sends the company to one of those. The place told is kept (toldWhere), and
-  // the page leads there (Knowing.toldAt, CompanyBed). A world's own want is an entity of this kind, with the people
-  // to answer it (answersWant) and the company in need of it (inNeedOf).
-  Kind want. Relation answeredBy(want, servicekind). Relation answersWant(group, want). Relation inNeedOf(group, want).
+  // the page leads there (Knowing.toldAt, CompanyBed).
+  Kind want. Relation answeredBy(want, servicekind).
   Entity want_healer: want "a healer". Entity want_bed: want "a bed".
   Initially Assert answeredBy(want_healer, healing). Initially Assert answeredBy(want_bed, lodging).
   Relation toldWhere(group, group, place). Relation inquiredOf(group, group, want) private.
   Relation inquiring(group, group, want) private. Relation pointedTo(group, group, want). Measure askedVainly(group, want).
   Query healerWanted(c: group) means memberOf(?m, c) and (fallen(?m) or sorelyHurt(?m)).
-  Query wanting(c: group, w: want) means (answeredBy(w, healing) and healerWanted(c)) or (answeredBy(w, lodging) and weary(c))
-    or inNeedOf(c, w).
-  Query provides(h: group, w: want) means (answeredBy(w, ?k) and offers(h, ?s) and serviceOf(?s, ?k)) or answersWant(h, w).
+  Query wanting(c: group, w: want) means (answeredBy(w, healing) and healerWanted(c)) or (answeredBy(w, lodging) and weary(c)).
+  Query provides(h: group, w: want) means answeredBy(w, ?k) and offers(h, ?s) and serviceOf(?s, ?k).
   Query knowsOne(c: group, w: want) means provides(?h, w) and (toldWhere(c, ?h, ?p) or (at(?h, ?q) and been(c, ?q))).
   Query townsfolk(h: group, g: group) means townSize(?t, ?z) and within(g, ?t) and within(h, ?t).
   Query neighbourOf(h: group, g: group) means townsfolk(h, g) or (at(g, ?here) and at(h, ?p) and connects(?way, ?here, ?p)).
