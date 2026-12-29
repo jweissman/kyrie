@@ -14,11 +14,13 @@ const cellar = `
   Initially Assert unlit(stair). Initially Assert unlit(hall).
   Relation told(group).
   Objective bottom when not been(party, hall) toward hall "Find the bottom.".
+  Item pin "your sister's cloak-pin" is cloak_pin at stair.
+  Objective prize when not carries(party, pin) toward stair "Take up the pin.".
   Objective home when been(party, stair) and not told(party) toward yard "Go up and tell them.".
   Company party "You" of 1 at yard.
   Goal false.`;
-const inside = async (kyr = cellar) => {
-  const t = (await Tiny.start(kyr, { horizon: ['belongings', 'services', 'inhabitants'] })).follow('bottom');
+const inside = async () => {
+  const t = (await Tiny.start(cellar, { horizon: ['belongings', 'services', 'inhabitants'] })).follow('bottom');
   await t.perform('go(t__steps,t__stair)');
   const torch = t.screen.items.find(i => i.kind === 'torch')!;
   await t.perform(`light_item(${torch.id})`);
@@ -31,9 +33,10 @@ const spend = async (t: Tiny, left: number) => {
 const golds = (t: Tiny) => t.gold.map(a => a.label);
 const told = (t: Tiny) => (t.leaf.exchange?.lines ?? []).map(l => l.text);
 describe('a light in its last minutes', () => {
-  it('is lit from before the gold goes on into the dark, and the page says why', async () => {
-    const t = await inside();
-    expect(golds(t)).toEqual(['To the hall']);
+  it('is lit from before the gold goes on into the dark or takes up what is here, and the page says why', async () => {
+    const t = await inside(), prize = golds(t.follow('prize')), said: string[] = [];
+    expect(prize.join()).toContain('cloak-pin');
+    expect(golds(t.follow('bottom'))).toEqual(['To the hall']);
     await spend(t, 20);
     expect(golds(t)).toEqual(['To the hall']);
     expect(told(t).join(' ')).not.toContain('burns low');
@@ -51,30 +54,18 @@ describe('a light in its last minutes', () => {
     expect([[], [beside]].map(more => Kindling.failing({ expedition: { ...expedition,
       alight: [...expedition.alight ?? [], ...more] } }))).toEqual([true, false]);
     // And left to go out where the gold goes out into the day.
-    t.follow('home');
-    expect(golds(t)).toEqual(['Up to the yard']);
-    t.follow('bottom');
-    await t.perform(t.gold[0]!.command!);
-    expect(golds(t)).toEqual(['To the hall']);
-  });
-  // An hour's torch, lit at the crypt's mouth, went out as the first prize was taken up, in three first hours of four:
-  // nothing had said that it would, and what takes a minute was led to by a light with a minute left (OR-12255).
-  it('is lit from before what is here is taken up, and goes out on no page with it', async () => {
-    const t = await inside(cellar.replace('Company party', `Item pin "your sister's cloak-pin" is cloak_pin at stair.
-      Company party`).replace(/Objective bottom[^\n]*/, 'Objective bottom when not carries(party, pin) toward stair "Take up the pin.".'));
-    const pin = t.gold.map(a => a.label);
-    await spend(t, 10);
-    expect(golds(t)).not.toEqual(pin);
-    expect(golds(t)[0]).toMatch(/^Light a /);
-    const said: string[] = [];
-    while (!t.world.test({ kind: 'call', name: 'carries', args: ['party', 't__pin'] })) {
-      expect(t.screen.dark).toBeFalsy();
+    expect(golds(t.follow('home'))).toEqual(['Up to the yard']);
+    // An hour's torch, lit at the crypt's mouth, went out as the first prize was taken up, in three first hours of
+    // four: what takes a minute was led to by a light with a minute left. It goes out on no page with the prize.
+    expect(golds(t.follow('prize'))[0]).toMatch(/^Light a /);
+    const had = () => t.world.test({ kind: 'call', name: 'carries', args: ['party', 't__pin'] });
+    for (let i = 0; i < 4 && !had(); i++) {
       await t.perform(t.gold[0]!.command!);
       said.push(told(t).join(' '));
+      expect(t.screen.dark).toBeFalsy();
     }
-    expect(said).toHaveLength(2);
-    expect(said.join(' ')).not.toContain('burns low');
-    expect(t.screen.dark).toBeFalsy();
+    expect([had(), said.length, said.join(' ').includes('burns low')]).toEqual([true, 2, false]);
+    expect(golds(t.follow('bottom'))).toEqual(['To the hall']);
   });
   // A first-level Light is ten minutes long, and is in its last minutes as soon as it is cast: a company with no other
   // was led to cast it again over each of its four, twice each, and again a room on (OR-13333).

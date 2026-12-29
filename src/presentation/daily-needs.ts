@@ -81,13 +81,14 @@ export class DailyNeeds {
     return { want, label: about ? `${c.label} about ${about}` : c.label };
   }
   // The label's need, to be kept where the label is made shorter (RowDepth): what it is led for, and the rest of it.
-  // A sale is no need: there the way keeps its name, and the sale is said beside it (OR-12757).
+  // A sale is no need: there the way keeps its name, and the sale is said beside it (OR-12757). Coin owed is kept,
+  // being all that marks the way: "Go to claim 11 coin" (OR-12256).
   static parted(title: string): { head: string; tail: string; alone?: string } | undefined {
     const m = this.tail.exec(title);
     return m ? { head: m[1]!, tail: m[2]!, ...m[3] ? { alone: `Go for ${m[3]}` }
-      : m[4] ? { alone: `Ask about ${m[4]}` } : {} } : undefined;
+      : m[4] ? { alone: `Ask about ${m[4]}` } : m[6] ? { alone: `Go ${m[6]}` } : {} } : undefined;
   }
-  private static readonly tail = (all => new RegExp(`^(.+?)(, (?:for|toward) (${all})| about (${all})|, to sell (.+)|, to claim (?:.+))$`))(
+  private static readonly tail = (all => new RegExp(`^(.+?)(, (?:for|toward) (${all})| about (${all})|, to sell (.+)|, (to claim .+))$`))(
     Object.values(DailyNeeds.words).join('|'));
   // The journey back to the town, where nothing nearer feeds the company (Itineraries.bed lays it).
   static journey(screen: Screen, needs: Needs): Candidate[] {

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'bun:test';
+import { RowDepth } from '../../src/frame/row-depth';
 import { Tiny } from '../support/tiny';
 
 // The way to whoever owes the company coin says so (Debts, OR-12256): home from under the stones with its work for the
@@ -33,6 +34,8 @@ describe('coin owed to the company', () => {
     const t = await come(town());
     expect(rows(t)[0]).toEqual({ label: 'To Ada\'s house, to claim 11 coin', aspects: 'payoff' });
     expect(t.gold.map(a => a.label)).toEqual(['To the mouth of the workings']);
+    // Kept where a row is made shorter, on a phone and on the Spectrum: "To Arannis's house" alone had stood there.
+    expect(RowDepth.intent('To Arannis\'s house, to claim 11 coin')).toBe('Go to claim 11 coin');
     await t.perform('go(t__door,t__house)');
     await t.perform(t.glance.acts[0]!.command!);
     await t.perform('go(t__door,t__green)');

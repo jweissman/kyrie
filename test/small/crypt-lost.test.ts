@@ -21,7 +21,6 @@ describe('what the beast of the crypt had of the church\'s', () => {
     expect(seen()).toContain(nest);
     await t.perform(act(take)!);
     expect(carried()).toBe(true);
-    await t.perform('wait');
     expect(seen()).not.toContain(nest);
     await t.perform('go(t__v_crypt_arch,t__v_crypt)'); await t.perform('go(t__v_crypt_stair,t__v_shrine)');
     await t.perform(act(give)!);
