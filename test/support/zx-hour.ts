@@ -108,6 +108,14 @@ export class ZxHour {
   }
   // Out of a talk: by the cross in the console line, or its row where there is nothing else to say.
   async leaves(): Promise<boolean> { return await this.walk.away() || this.take(ZxHour.leave); }
+  // Out of whatever is open (a trade, then the talk it was opened from) to the place, a page at a time by Escape, as
+  // the × is: neither has a row for it (DR-540).
+  private async out(): Promise<void> {
+    for (let i = 0; i < 4 && !await this.page.locator('.zx [data-action="person"]').count(); i++) {
+      await this.page.keyboard.press('Escape');
+      await this.page.waitForTimeout(900);
+    }
+  }
   // A row by its words, turning the pages of the list (More…) until it is found or the list comes round to a page
   // already read (OR-8748: eight turns had never come round Levan's counter, thirteen pages, from the third, where a
   // ware is bought, to the first, where the company's things are sold: sold false at every size).
@@ -118,7 +126,8 @@ export class ZxHour {
       const page = (await this.rows()).map(r => r.text).join('|');
       if (read.has(page)) { return false; }
       read.add(page);
-      if (!await this.take(/^More…|^Something else…|^Back to the first/)) { return false; }
+      // The rest of a place is folded under a row of its own (People and time ›), as a list's is under More….
+      if (!await this.take(/^More…|^Something else…|^Back to the first|›$/)) { return false; }
     }
     return false;
   }
@@ -211,8 +220,7 @@ export class ZxHour {
     const sell = /^Sell a (torch|candle|ten-foot pole)/;
     const sold = await this.find(sell) || (await this.find(/^Sell…$/) && await this.find(sell));
     await this.look('a thing sold');
-    await this.find(/^Back$/);
-    await this.leaves();
+    await this.out();
     // Yourself, a mark of the console's line, by the diamond.
     await Rail.click(this.page, '.zx [data-action="person"]', this.touch);
     await this.look('yourself');
