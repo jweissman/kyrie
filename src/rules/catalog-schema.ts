@@ -1,5 +1,5 @@
 import type { InnateSpells } from './daily-uses';
-import type { Amount, Area, Effect, PerkCondition, PerkKind, PerkTier } from 'kyr-lang';
+import type { Amount, Area, ArenaAbility, Effect, PerkCondition, PerkKind, PerkTier } from 'kyr-lang';
 import type { Modifiers } from './modifiers';
 import type { Defense } from './defenses';
 export type { Modifiers } from './modifiers';
@@ -155,7 +155,8 @@ export interface Ability {
   // secret: it is in no spellbook of its tradition (Creation.spellbook), so nothing draws, picks, prepares or learns
   // it by its level; it is had only where something gives it (a perk's grant, a lesson, a thing): a family's own.
   spell?: { tradition: 'arcane' | 'divine'; level: number; descriptors?: string[]; instantaneous?: true;
-    concentrate?: true; shadow?: 20 | 60 | 80; centered?: true; bargain?: true;
+    field?: NonNullable<ArenaAbility['spell']>['field'];
+    disbelief?: true; concentrate?: true; shadow?: 20 | 60 | 80; centered?: true; bargain?: true;
     school?: string; domain?: string; domainOnly?: true; subschool?: string;
     willingAllies?: true; resistance?: boolean;
     repeatTarget?: true; contestLevel?: true;

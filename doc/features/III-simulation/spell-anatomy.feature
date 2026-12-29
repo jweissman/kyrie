@@ -4,6 +4,21 @@
 # (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
 Feature: Spells and rites with targets, needs, costs, durations and consequences
 
+  Scenario: A caster can sustain a wall after its first targets have taken damage
+    Spec: test/spell-areas.test.ts
+    In: concentration and disbelief
+    Test: holds the wall in place without paying again and starts its tail on release
+
+  Scenario: A witness who sees through one figment must test a new one
+    Spec: test/spell-areas.test.ts
+    In: concentration and disbelief
+    Test: remembers each witness separately and resets disbelief on a fresh casting
+
+  Scenario: A sensor keeps its remaining minutes after a reload
+    Spec: test/high-field-magic.test.ts
+    In: scouting and magical writing
+    Test: scouts without a visit and moves only a mobile eye, alerting a watcher on its return
+
   Scenario: A private phase door spends a charge when the company crosses
     Spec: test/passage-spells.test.ts
     Test: spends a phase door crossing in the wizard and Travel books

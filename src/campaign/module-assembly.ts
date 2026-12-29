@@ -5,6 +5,7 @@ import { Spatial, Discovery, type DiscoveryBinding, type DiscoveryDefinition, Wo
   ModuleWriter, type Instance, type Operator, type Module, type Person, type Predicate,
   EngineOwned, PutQuestions, Transitions } from 'kyr-lang';
 import { Traits } from '../ports/traits';
+import { FieldSpells } from '../rules/field-spells';
 import { RuntimeCapabilities } from './runtime-capabilities';
 import { ItemCatalog } from '../item-catalog';
 import { FieldUse } from './field-use'; import type { PresenceRule } from './begun-rules';
@@ -349,8 +350,14 @@ export class ModuleAssembly {
       }
     }
     if (module.kinds.includes('ability')) {
+      const fields = module.measures.some(m => m.name === 'spellMinutes');
+      const occupied = new Set(module.entities.filter(e => e.type !== 'ability').map(e => e.id));
       for (const a of SpellModes.field(Content.abilities)) {
         ModuleAssembly.declare(module, declared, { id: a.id, type: 'ability', name: SpellModes.label(a) });
+        if (fields && a.spell?.field && !occupied.has(a.id)) {
+          FieldSpells.target(a.spell.field);
+          module.initial.push({ kind: 'assert', call: ModuleWriter.call(a.spell.field.delivery, a.id) });
+        }
       }
     }
   }

@@ -12,7 +12,7 @@ combination of saves, targeting and duration. Treat coverage of the Revised 3.5 
 | Creatures | 170 of 445 paired. 136 pass both structure and resolution. 44 of those have a focused identity proof. | 275 unpaired. A hydra’s bite and fast healing pass while severing and regrowing heads remain open. |
 | Opponents | The kept opening and den samples contain 29 paired source records. Three pass resolution on a sampled form. One of those has an identity proof. | Every member passes structure and resolution in 3 of 88 opening groups. The den sample has 17 passes in 541 groups. These are earlier samples. |
 | Summons | 101 source records have a form in a direct spell pool or named choice. 83 pass resolution on a callable form, including 22 with a proof. | Pools overlap sightings. Habitat governs the local draw. Named choices bypass the draw. The flooded hall warden is a separate seeded route. |
-| Spells | 394 of 605 mapped. 272 pass resolution with a focused test, including 271 that also match list level and school. | Augury and Raise Dead pass resolution without an identity grade. Barkskin, Entangle and Hold Animal use local lists. Charm turns the target against its side. Fear uses combat penalties. A proof documents the implemented behavior. |
+| Spells | 394 of 605 mapped. 292 pass resolution with a focused test, including 291 that also match list level and school. | Augury and Raise Dead pass resolution without an identity grade. Barkskin, Entangle and Hold Animal use local lists. Charm turns the target against its side. Fear uses combat penalties. A proof documents the implemented behavior. |
 | Spellbooks | 305 of 377 wizard titles and 161 of 231 cleric titles are available at source level. | A shared title can count for both books. |
 | Items | 45 rows cite 33 distinct source references across the item files. | No complete source inventory. A citation alone proves neither acquisition nor use. |
 | Feats and conditions | 35 of 110 feats have mappings. Of 38 conditions, two are faithful and ten adapted. | Feats lack a resolution grade. Twelve conditions diverge and fourteen are absent. |
@@ -107,10 +107,10 @@ The five ninth-level entries use the levels in the supplied list. Each has a pla
   named demons. Summons leave at the end of battle.
 
 
-Of 377 wizard titles, 198 have a strict match on the wizard list. A further 107 are available
+Of 377 wizard titles, 219 have a strict match on the wizard list. A further 86 are available
 with a measured difference, conversion or proof still open. The other 72 are absent at the
 source level. Even at ninth level, with all 24 present, 14 pass the stricter check.
-For clerics, 99 of the 161 available titles meet that check.
+For clerics, 103 of the 161 available titles meet that check.
 
 Run `bun scripts/srd-manifest.ts` for both tables. One title counts once even when several books
 teach it. A passing comparison can include a documented conversion. Check the behavior itself
@@ -119,8 +119,8 @@ damage and fatigue. A sleeping recipient at a distance and the next day's lost r
 
 The manifest lists converted fields and every mapped version still needing a correction, conversion
 review or proof. Its strict count requires a matching school, list level, resolution without conversions
-and a named identity test on the same version. Of 605 titles, 248 meet that bar on a version,
-219 on every mapped version. Of the 271 proved structural and resolution passes, 23 still use
+and a named identity test on the same version. Of 605 titles, 269 meet that bar on a version,
+238 on every mapped version. Of the 291 proved structural and resolution passes, 22 still use
 a conversion. These counts leave material costs and rules outside the ten fields unassessed.
 
 ### The two books and their studies (DR-570)
@@ -148,29 +148,52 @@ consequences of the proposed act remain open.
 ### Twenty more wizard titles (DR-593)
 
 The wizard list reaches 305/377 (80.9%). Flaming Sphere clears the ten measured fields.
-Its repeat costs a combat action. The other nineteen entries remain in review.
+Its repeat costs a combat action.
 
 * Hold Portal and Arcane Lock seal doors. Walls of Ice, Force, Iron and Stone bar routes
   from both sides. Passwall opens a temporary route, Phase Door spends a charge per company
   crossing and Stone Shape opens a stone partition permanently. Physical locks survive.
-  Check material, thickness, individual passage and exact durations next. A watch rounds
-  up short durations. Locate Creature gives a bearing along visible adjacent routes only.
+  Check material, thickness and individual passage next. Wall of Force rounds
+  up to whole minutes. Locate Creature gives a bearing along visible adjacent routes only.
 * Ghost Sound distracts one foe. Ventriloquism and Veil help companions pass watchers.
   Animate Rope binds one foe. Sound placement, chosen appearances and rope custody remain open.
 * Gust of Wind disperses fog. Wall of Fire burns one rank. Black Tentacles grapples that rank.
   Telekinesis trips one foe. Chill Touch harms the living and frightens undead. Add wind by
   size, crossing damage, other maneuvers and Strength injury before treating these as complete.
 
+### Field targets, delayed saves and spell clocks (DR-594)
+
+The catalog gives 28 field spells a delivery and a duration. Other books inherit these when
+they teach the same spell. The delivery admits a spell to a world action and supplies the
+handbook target. The action checks the actual route, person or place. Count a single wall as
+one target even when the spell's header limits its size. Keep a whole site distinct from a
+radius. The comparison measures shape only. A single target match cannot prove every legal
+material or the number of eyes summoned.
+
+A field deadline includes the casting time and the full duration, in minutes. Inspect the
+clock after crossing a watch boundary and after restoring the game. Arcane Sight follows a
+moving caster. Prying Eyes watches routes from the launch site until departure. Phase Door
+uses a finite pool of crossings. Its remaining uses survive a save.
+
+Each attacker checks Will once against a figment. The caster's score at casting sets the DC.
+Minor and Major Image, Wall of Fire and Veil start counting their remaining time after the
+caster releases concentration. Veil also checks resistance and Will for an unwilling subject.
+The save audit reads binding checks and shadow disbelief, including a second save on a copied
+attack. Grease and Animate Rope take their Reflex saves from the spell text.
+
+These changes take the mapped titles failing resolution from 120 to 100. The remaining
+differences overlap. Targeting occurs on 65 titles, duration on 36, saves on 28 and DC on 28.
+
 ### Wizard work remaining (DR-569)
 
-Of the 107 wizard titles under review, 78 have a targeting difference or conversion and 59 a
+Of the 86 wizard titles under review, 59 have a targeting difference or conversion and 33 a
 duration difference or conversion. The sets overlap. Measure the subjects and clocks of field
 actions from their rules. An empty combat effect list cannot establish either. Among 72 missing
 titles, the manifest assigns nine first to objects, eight to shelters, six to messages and seven
 to triggers. Follow a portable object from acquisition through enchantment and transfer first.
 
 * **See a place without visiting it.** Arcane Eye and Clairaudience/Clairvoyance chart one
-  adjacent place. The mobile sensor follows visible open routes. Both last a watch after the
+  adjacent place. The mobile sensor follows visible open routes. Both last one minute per level after the
   ritual. Detect Scrying notices a sensor here. False Vision masks occupants. Range in feet,
   listening, a chosen false scene and a check to identify the viewer are still open.
 * **Change a fight.** Fire burns the whole rank of a Web and deals 2d4 to those it held.
@@ -199,8 +222,8 @@ to triggers. Follow a portable object from acquisition through enchantment and t
   the weight of lifted objects remain open.
 * **Read a signature.** Arcane Mark persists until dismissal or Erase by another reader.
   Detect Magic reveals the writing and Read Magic keeps the reader’s recognition of the
-  signature. These three remain under target and duration review. A survey covers a site
-  for the current watch. Loose objects, pages and graded aura strength are still open.
+  signature. Detect Magic surveys a site for up to a minute per level.
+  A cone and sustained concentration remain open. Loose objects, pages and graded aura strength are still open.
 * **Enchant one weapon.** Keen Edge, Align Weapon and Disrupting Weapon share the custody
   rules of Magic Weapon and Greater Magic Weapon. Each cast targets one wielded manufactured
   weapon. Its bearer supplies Will and spell resistance. Separate item saves, loose targets
@@ -236,9 +259,9 @@ to triggers. Follow a portable object from acquisition through enchantment and t
 * **Test both outcomes of a save.** Shout, Greater Shout and Sunburst retain damage on
   a successful save. Antipathy leaves discomfort on a successful save against flight.
   Entangle still needs reduced movement on success and repeated checks.
-* **Repair the common cases first.** Of 120 mapped failures, 5 differ only on save and
-  difficulty, 20 only on target, 5 only on duration and 31 only on target and duration.
-  Eight of those thirty-one are Symbols. Each battle mark has a trigger and its own clock.
+* **Repair the common cases first.** Of 100 mapped failures, 5 differ only on save and
+  difficulty, 29 only on target, 5 only on duration and 12 only on target and duration.
+  Eight of those twelve are Symbols. Each battle mark has a trigger and its own clock.
   Area dispelling checks the mark separately from spells on each occupant. Disjunction ends
   the mark outright. A lasting injury can survive either. The next proof is a world inscription
   with a dormant state, a chosen trigger and a clock that survives leaving the site and reloading.
@@ -346,8 +369,8 @@ usefulness checks. Three or more files name 234 integrated things, 11 integrated
    recovery after a loss. Keep the old body where the replacement would make a required fight unfair.
    Refresh the encounter sample in CI and compare the exact forms and whole groups. Keep player
    observation of the warning and choice separate from automated success.
-2. **Repair mapped spells before adding more tests alone.** OR-13227. Of 101 titles failing
-   resolution, 96 differ on save, difficulty, target or duration. Of 39 differing on a save
+2. **Repair mapped spells before adding more tests alone.** OR-13227. Of 100 titles failing
+   resolution, 93 differ on save, difficulty, target or duration. Of 31 differing on a save
    or its difficulty, 3 are marked harmless in the source.
 
    Team stands in for willingness. Allies accept the spell and lower resistance for that cast.

@@ -26,6 +26,11 @@ describe('the handbooks', () => {
   });
   it('shows the attack and save of the selected branch of a spell', () => {
     const facts = (id: string) => Object.fromEntries(PlayChapters.spell(id, 9).facts!);
+    expect(facts('arcane_eye')).toMatchObject({ Target: 'One mobile sensor', Duration: 'One minute per level' });
+    expect(facts('phase_door').Duration).toBe('One use per 2 caster levels');
+    expect(facts('image')['Saving throw']).toContain('Will to disbelieve');
+    expect(facts('planar_binding')['Saving throw']).toContain('Will to resist');
+    expect(facts('wall_of_fire').Duration).toContain('Concentration');
     expect(facts('energy_drain_spell')['Touch attack']).toBe('Ranged');
     expect(facts('prismatic_spray')['Saving throw']).toContain('Reflex');
     expect(facts('warp')['Saving throw']).toContain('Stun');

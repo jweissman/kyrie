@@ -21,7 +21,7 @@ export interface Standing { fighters: Fighter[]; catalog: ItemCatalog; departed:
 // second far more often than the first (whether each blow meant still can be struck, after every act), and had worked
 // out all a creature could do each time to answer it: a quarter of a forecast's fights (OR-10391).
 export class FightOptions {
-  constructor(private readonly kit: BattleAbilities) {}
+  constructor(private readonly kit: BattleAbilities, private readonly areas?: { contains(id: string): boolean }) {}
   static control(f?: Fighter): boolean {
     if (!f) { return false; }
     const m = Effects.modifiers(f);
@@ -39,12 +39,12 @@ export class FightOptions {
     if (Targeting.ethereal(actor)) { forms.push('return_to_matter'); }
     if (ApparentTime.held(actor)) {
       return this.kit.listed(actor.id, [...actor.abilities, ...forms, 'wait']).filter(a =>
-        FightOptions.ready(actor, a, at.fighters) && ApparentTime.allows(a, actor, actor));
+        this.ready(actor, a, at.fighters) && ApparentTime.allows(a, actor, actor));
     }
     const known = [...actor.abilities, ...forms, FightOptions.armed(actor),
       ...actor.team === 'fighters' ? ['wait', 'flee', ...Parley.heard(at.catalog, at.fighters, at.departed, at.bout)
         ? [Parley.id] : []] : []];
-    const usable = this.kit.listed(actor.id, known).filter(a => FightOptions.ready(actor, a, at.fighters));
+    const usable = this.kit.listed(actor.id, known).filter(a => this.ready(actor, a, at.fighters));
     for (const s of actor.statuses) {
       const { compel } = Effects.status(s.id), only = compel ? usable.filter(a => a.id === compel) : [];
       if (only.length) { return only; }
@@ -53,8 +53,9 @@ export class FightOptions {
   }
   // Its plain blow, by the weapon in hand.
   private static armed(actor: Fighter): string { return actor.equipment?.weapon?.missile ? 'ranged' : 'melee'; }
-  private static ready(actor: Fighter, a: ArenaAbility, fighters: Fighter[]): boolean {
-    if (a.id === Spellcasting.maintain && !Spellcasting.holding(actor, fighters)) { return false; }
+  private ready(actor: Fighter, a: ArenaAbility, fighters: Fighter[]): boolean {
+    if (a.id === Spellcasting.maintain && !Spellcasting.holding(actor, fighters)
+      && !(actor.channel?.holding && this.areas?.contains(actor.channel.holding))) { return false; }
     return !a.world && !(actor.cooldowns[Metamagic.original(a.id)] ?? 0) && Spellcasting.affordable(actor, a)
       && !(actor.summoner && a.effects.some(e => e.kind === 'summon' || e.kind === 'travel'))
       // One of a band gathers a heavy blow at a time (HeavyBlow), so that there is one thing coming to answer.
@@ -122,7 +123,7 @@ export class FightOptions {
       return undefined;
     }
     const target = at.fighters.find(f => f.id === command.target);
-    if (!target || !FightOptions.ready(actor, a, at.fighters)) { return undefined; }
+    if (!target || !this.ready(actor, a, at.fighters)) { return undefined; }
     if (Positions.area(a) && !Targeting.reaches(actor, target)) { return undefined; }
     const aimable = Targeting.aimable(FightOptions.aiming(a), actor, target, at.fighters);
     return aimable !== false && FightOptions.held(a, actor, at.fighters, aimable && [target]).includes(target)

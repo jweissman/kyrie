@@ -63,6 +63,10 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
   per unwilling creature. Mass Endurance counts a resisting creature against its limit. The four alignment auras
   protect the caster’s rank (DR-552).
 
+- **Field targets and spell clocks** (DR-594). Arcane Sight follows its caster and
+  sensors last a minute per level after casting. Hold a Wall of Fire with concentration.
+  Attackers remember a figment they have seen through. The handbook gives the targets,
+  saving throws and lifetimes of these spells.
 - **Twenty more wizard spells** (DR-593). Seal a door, raise a wall across a route,
   carve a way through stone or open a private crossing. Guide a Flaming Sphere back to the
   same foe. Wizards can learn 305 of 377 source titles. Clerics gain Wall of Stone and

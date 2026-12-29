@@ -1,6 +1,7 @@
 import { Callings } from '../ports/callings';
 import { SaveProgression } from './save-progression';
-import type { Save } from 'kyr-lang';
+import { Conditions } from '../ports/conditions';
+import type { ArenaAbility, Effect, Save } from 'kyr-lang';
 import type { Expressions } from './expressions';
 import { RuleConstants } from '../ports/rule-constants';
 import type { Attribute } from './catalog-schema';
@@ -13,6 +14,19 @@ import { ModifierSet } from './modifiers';
 import { StrikeMagic } from './strike-magic';
 
 export class SavingThrows {
+  static delayed(a: { spell?: ArenaAbility['spell']; effects?: Effect[] }) {
+    const summon = a.effects?.some(e => e.kind === 'summon');
+    if (summon && a.spell?.bargain) { return 'negates'; }
+    if ((summon && a.spell?.shadow) || (a.spell?.disbelief && a.effects?.some(e =>
+      e.kind === 'apply' && Conditions.of(e.status)?.modifiers.images))) {
+      return 'disbelief';
+    }
+    return undefined;
+  }
+  // Delayed saves use the level of the spell and the caster's score at the original casting.
+  static difficulty(level: number, values: Record<string, number>): number {
+    return 10 + level + Fighting.statMod(values.castingScore!) + (values.bonusSpellDC ?? 0);
+  }
   // Named saves use the effective level. A printed monster save cancels its level in FixedStatBlock.
   // A Kyr hazard using an attribute alone has no base save.
   static base(target: Fighter, quality: string): number {

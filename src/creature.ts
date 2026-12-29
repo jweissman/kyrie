@@ -20,6 +20,7 @@ export interface ConditionInstance {
   by?: string; barrier?: number; absorbs?: Record<string, number>; tempHp?: number; images?: number;
   waits?: boolean; dispellable?: true; casterLevel?: number;
   dispelGroup?: string;
+  disbelief?: { difficulty: number; seen: string[]; pierced: string[] };
   // A physical grip depends on the continued presence of the creature named by "by".
   grapple?: true;
   // What it was laid with, its caster's throw (see ConditionAmount).

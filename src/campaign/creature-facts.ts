@@ -1,3 +1,4 @@
+import { FieldSpells } from '../rules/field-spells';
 import { SpellModes } from '../rules/spell-modes';
 import { OutsideFight } from '../rules/outside-fight';
 import { Counted } from '../counted';
@@ -45,7 +46,7 @@ export class CreatureFacts {
   // Every relation or measure `project` writes.
   static readonly written = ['capable', 'memberOf', 'companion', 'awake', 'needsCare', 'ownedItem', 'wearing', 'proficient', 'canTrain',
     'treatable', 'relieves', 'canCast', 'able', 'dead', 'quantity', 'swappable', 'company', 'improvable', 'learnable',
-    'brings', 'featOpen', 'perkOpen', 'holdsPerk', 'skillOpen', 'temperament', 'fallen', 'slain', 'sorelyHurt', 'craft', 'levelOf', 'hasCalling', 'learned', 'levelDrained',
+    'brings', 'featOpen', 'perkOpen', 'holdsPerk', 'skillOpen', 'temperament', 'fallen', 'slain', 'sorelyHurt', 'craft', 'spellUses', 'spellMinutes', 'levelOf', 'hasCalling', 'learned', 'levelDrained',
     'hasAncestry', 'earned', 'keenness', 'persona'];
   static readonly crafts = ['wild', 'roads', 'mechanisms', 'shadows', 'healing', 'faith', 'learning', 'earth', 'arms',
     'water', 'stage', 'trade', 'court', 'margins'];
@@ -307,6 +308,9 @@ export class CreatureFacts {
       && (a.spell?.level ?? a.level ?? 0) <= Fighting.maxSpellLevel(LevelDrain.level(c)));
     // Each only where the world declares it (care's: a world of the shared rules' kernel alone has neither, BX-02).
     if (has.has('treatable')) { changes.push(...this.set(scope, 'treatable', reference, useful.map(a => a.id))); }
+    if (scope.measures.has('spellMinutes')) {
+      for (const span of FieldSpells.spans(scope.field, known, reference, LevelDrain.level(c))) { changes.push(span); }
+    }
     if (has.has('canCast')) { changes.push(...this.set(scope, 'canCast', reference, usable.map(a => a.id))); }
     return changes;
   }

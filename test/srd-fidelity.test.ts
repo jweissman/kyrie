@@ -33,8 +33,7 @@ it('distinguishes held patterns from independent recovery rolls in the manifest'
 it('counts both wizard-only titles in the appropriate book and task totals', () => {
   const book = SrdManifest.wizard();
   for (const [id, level] of [['mnemonic-enhancer', 4], ['mages-lucubration', 6]] as const) {
-    const row = book[level]!;
-    expect(row.mapped).toContain(id);
+    expect(book[level]!.mapped).toContain(id);
     expect(SpellFidelity.listed(SrdManifest.spells[id]!, 'divine')).toBeUndefined();
   }
   expect(book.reduce((sum, row) => sum + row.total, 0)).toBe(377);
@@ -44,8 +43,8 @@ it('tracks every mapped version that still needs a correction, conversion or pro
   const entries = SrdManifest.entries(), rows = SpellFidelity.rows();
   expect(entries).toHaveLength(605);
   const strictTitles = entries.filter(e => e.grade === 'E3' && !e.differences?.length && !e.converted?.length);
-  expect(strictTitles.length).toBeGreaterThanOrEqual(248);
-  expect(strictTitles.filter(e => !e.pendingVariants?.length).length).toBeGreaterThanOrEqual(219);
+  expect(strictTitles.length).toBeGreaterThanOrEqual(269);
+  expect(strictTitles.filter(e => !e.pendingVariants?.length).length).toBeGreaterThanOrEqual(238);
   for (const e of entries.filter(e => e.mapped)) {
     const versions = rows.filter(r => r.srd === e.id);
     const strict = versions.filter(r => r.grades.identity === 'proved'
@@ -146,7 +145,7 @@ describe('the SRD fidelity census', () => {
   });
   it('distinguishes a missing cleric lesson from a missing spell', () => {
     const prayers = SrdManifest.book('divine');
-    expect(prayers.flatMap(r => r.strict).length).toBeGreaterThanOrEqual(99);
+    expect(prayers.flatMap(r => r.strict).length).toBeGreaterThanOrEqual(103);
     expect(prayers[3]!.mapped).toEqual(expect.arrayContaining(['contagion', 'glyph-of-warding']));
     expect(prayers[5]!.mapped).toContain('plane-shift');
     expect(prayers.flatMap(r => r.mapped).length).toBeGreaterThanOrEqual(161);
@@ -159,11 +158,12 @@ describe('the SRD fidelity census', () => {
     const byLevel = SrdManifest.wizard();
     expect(byLevel.map(r => r.total)).toEqual([19, 42, 50, 45, 41, 43, 43, 35, 35, 24]);
     expect(byLevel.flatMap(r => r.mapped).length).toBeGreaterThanOrEqual(305);
-    expect(byLevel.flatMap(r => r.strict).length).toBeGreaterThanOrEqual(198);
+    expect(byLevel.flatMap(r => r.strict).length).toBeGreaterThanOrEqual(219);
     for (const row of byLevel) {
       expect([...row.strict, ...row.review].sort()).toEqual([...row.mapped].sort());
     }
-    expect(byLevel[0]!.review).toContain('arcane-mark');
+    expect(byLevel[0]!.strict).toContain('arcane-mark');
+    expect(byLevel[0]!.review).toContain('detect-magic');
     expect(byLevel[4]!.strict).toContain('mnemonic-enhancer');
     expect(byLevel[6]!.strict).toContain('mages-lucubration');
 
