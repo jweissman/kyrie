@@ -3175,6 +3175,7 @@
     "data/adventures/smoor/specs": 32530,
     "data/adventures/kettlewarm/specs": 85850,
     "test/said-held.test.ts": 1500,
-    "test/mine-wronged.test.ts": 8500
+    "test/mine-wronged.test.ts": 8500,
+    "test/what-spreads.test.ts": 2608
   }
 }

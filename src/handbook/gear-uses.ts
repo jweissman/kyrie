@@ -74,7 +74,7 @@ export class GearUses {
   // A professional's tool.
   private static tool(i: ItemKind): GearUse[] {
     return i.tool?.length ? [{ by: `a tool of ${i.tool.join(', ')}`,
-      use: `Helps one trained in ${this.named(i.tool)} (+${Checks.toolBonus} to the check).`,
+      use: `For one trained, ${this.named(i.tool)}: +${Checks.toolBonus} to the check.`,
       limits: ['The untrained gain nothing.'], rule: 'the catalog\'s tool; PartyCapabilities.tool, Checks.bonus' }] : [];
   }
   // What it does the work of, where that is asked for by name (passages.kyr's meets); a pot by the meal's own rule.
@@ -97,7 +97,7 @@ export class GearUses {
   // A garment, by what it does for its wearer (a cloak against the cold); a thing of power says its own (item).
   private static worn(i: ItemKind): GearUse[] {
     const does = i.slot && ['gear', 'tool'].includes(i.category) ? MechanicsText.modifiers(i.modifiers ?? {}) : [];
-    return does.length ? [{ by: 'worn', use: `Worn, ${does.join(', ')}.`, limits: ['In the pack it does nothing.'],
+    return does.length ? [{ by: 'worn', use: `Worn: ${does.join(', ')}.`, limits: ['Nothing while packed.'],
       rule: 'the catalog\'s modifiers; Items.expose' }] : [];
   }
   // A map, which charts the hex it is carried in; and the glass, which sees farther from a height in clear weather.

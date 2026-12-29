@@ -18,7 +18,7 @@ export class GearWorks {
   private static words(): Record<string, [use: string, limits: string[], rule: string]> {
     const mends = this.found(/Heal \(([^)]+)\)/, this.procedure('beddedRest'));
     const fish = `catches a day's food in ${this.hours('rules/roles.kyr', /Action cast_line[^]*?Time (\d+)\./)}`;
-    const none = 'A second adds nothing.', bed = 'A bed is still better.', once = 'Once a day, and by daylight.';
+    const none = 'A second adds nothing.', bed = 'Less than a bed.', once = 'Once a day, and by daylight.';
     return {
       cooking: [`A ration cooked in it lasts the company ${this.hours('rules/needs.kyr',
         /carriesFor\(\?g, cooking\).*Increase nextMeal\(\?g\) by (\d+)/)} longer.`, [none], 'needs.kyr\'s meal, care.kyr\'s rest_meal'],

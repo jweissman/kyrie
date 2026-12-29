@@ -35,7 +35,7 @@ describe('what the encyclopedia says a piece of gear is for', () => {
   });
   it('tells the work a plain thing does by its rule', () => {
     expect(of('bedroll')[0]).toBe('Slept in at a camp, it mends 1d6 more health and gives back one more spell. One to '
-      + 'a sleeper, the worst hurt first. A bed is still better.');
+      + 'a sleeper, the worst hurt first. Less than a bed.');
     expect(of('waterskin')[0]).toStartWith('With water to drink, the company below ground eats after 3 hours');
     expect(of('whetstone')[0]).toStartWith('Carried to a rest, it gives each cutting or stabbing blade +1 damage for 4 hours');
   });
