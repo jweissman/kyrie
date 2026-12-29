@@ -1,5 +1,7 @@
+import { EntityIndex, ObservationText } from 'kyr-lang';
 import type { WayInfo } from '../process';
 import { CompanyLodging } from './company-lodging';
+import { CompanyRecall } from './company-recall';
 import { CompanySenses } from './company-senses';
 import { DailyNeeds } from './daily-needs';
 import type { GlancePage } from './glance-page';
@@ -9,8 +11,10 @@ import { HomeTown } from './home-town';
 import { Knowing } from './knowing';
 import { KnownWays } from './known-ways';
 import { Marks } from './marks';
+import { Passages } from './passages';
 import { Promotion, type Candidate } from './promotion';
 import type { Screen } from './screen-types';
+import { VisitedPlaces } from './visited-places';
 import { WayPast } from './way-past';
 
 // The way to what mends the company: its row, or what stands in it (past).
@@ -144,6 +148,19 @@ export class Homeward {
     Candidate | undefined {
     const first = this.first(campaign, town);
     return first ? cands.find(c => c.exit === `exit:${first}` && !c.barred) : undefined;
+  }
+  // From the country about a town the company has been in: the town, and the room of it the way back comes to. None
+  // where the way leaves the hex, which is the map's to take (OR-12251).
+  static about(campaign: Campaign): { to: string; town: string } | undefined {
+    const here = Knowing.here(campaign), rooms = HomeTown.rooms(campaign);
+    if (!here || rooms(here) || !this.been(campaign, rooms)) { return undefined; }
+    const legs = this.legs(campaign, here, rooms, { able: true }), to = legs.at(-1);
+    const town = to && CompanyRecall.town(EntityIndex.of(campaign.module.entities).byId, to);
+    return town && !Passages.leaves(campaign.module, here, legs)
+      ? { to, town: ObservationText.label(campaign.world, town) } : undefined;
+  }
+  private static been(campaign: Campaign, town: (id: string) => boolean): boolean {
+    return [...VisitedPlaces.of(campaign, campaign.playerActor ?? 'party')].some(town);
   }
   private static first(campaign: Campaign, town = HomeTown.rooms(campaign)): string | undefined {
     const here = Knowing.here(campaign);

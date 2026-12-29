@@ -175,7 +175,9 @@ export interface Lensed { promoted: Promoted[]; rest: LensAct[]; leaves?: Record
 // secured: a way out that sets out from a place below the company made sure, by rooms it has been in (Descents.up):
 // the climb back earned by what was done on the way in (OR-1862).
 export interface Route { to: string; name: string; ways: string[]; minutes: number; command?: string; barred?: string;
-  secured?: true }
+  secured?: true;
+  // The row that goes by it, where it is no way out of doors (the way home, from the country about the town).
+  said?: string }
 // Inside an enclosed place, the way out, the next known place worth going, and whether nothing known is left inside.
 export interface Compass { out?: Route; next?: Route; exhausted: boolean }
 // What a likeness here is to the company (see Likenesses): its aspects, or the undertaking alone where it is the

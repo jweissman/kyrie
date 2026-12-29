@@ -1,6 +1,7 @@
 import type { GlancePage } from './glance-page';
 import type { Promoted } from './glance-types';
 import { HeldActs, type Held } from './held-acts';
+import { Homeward } from './homeward';
 import { Itineraries } from './itinerary';
 import { LedUnchosen } from './led-unchosen';
 import type { Candidate } from './promotion';
@@ -17,12 +18,14 @@ import { Undertakings } from './undertakings';
 // the gold would. Where the gold would be anything else, or a way to something wanted first, which is said (the
 // smithy, to ask Nell along), the aim stays a decision of its own ("Resolve to clear the crypt"), and the ways it leads
 // by stay among the place's (HeldActs.beside).
+// Nor is the way home taken up into it, which is a row of its own from the country about the town (Compass.home): the
+// gate walked in again by had been "Set out through the broken wall of the founder's vault" (OR-12251).
 export class HeldWay {
   static folded(held: Held, page: GlancePage): Held {
     const { pull, acts } = held, aim = page.screen.aims?.find(a => a.id === pull?.aim);
     if (!pull?.choice.startsWith('follow:') || !aim || Undertakings.followed(page.campaign)) { return held; }
     const way = this.way(page, aim.id), bid = HeldActs.said(page.screen, aim);
-    if (!way) { return held; }
+    if (!way || HeldActs.to(way) === Homeward.about(page.campaign)?.to) { return held; }
     const { choice, label, marks, command, exit } = way, beside = HeldActs.beside(held, pull, page.screen);
     return { ...held, acts: acts.filter(a => a.choice !== choice && !beside.has(a.choice)),
       pull: { ...pull, choice, marks, ...command ? { command } : {}, ...exit ? { exit } : {},
