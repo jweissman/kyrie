@@ -2,7 +2,7 @@ import { NewsFold } from './news-fold'; import { Lessons } from './lessons';
 import { SecondPerson, type Operator, type Predicate } from 'kyr-lang';
 import { Presses, type Held } from '../presentation/press';
 import { PurchaseCompare } from './purchase-compare'; import { PronounWords } from './pronoun-words';
-import { ActionTime } from '../time'; import { Services } from '../record/services';
+import { ActionTime } from '../time'; import { Services } from '../record';
 import { Provocation } from '../process';
 import { ChoiceFight } from './choice-fight'; import { FindsRow } from './finds-row';
 import type { ExitActs } from '../presentation/passages';
