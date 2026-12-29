@@ -15,7 +15,7 @@ import { Processes } from '../process';
 import { SiteOutsides } from './site-outsides';
 import { SiteRest } from './site-rest';
 import { Stories } from './stories';
-import { VisitedPlaces } from './visited-places';
+import { VisitedPlaces } from './visited-places'; import { WaysOfAim } from './ways-of-aim';
 import { Passages } from './passages'; import { PlayerView } from './player-view'; import { PlayerFrame } from './player-frame';
 import { RegionIds } from '../region-ids'; import { Undertakings } from './undertakings';
 
@@ -43,24 +43,32 @@ export class HeldLead {
   // leads nowhere at all (nowhere): the Rì's commission found on the green, its dragon in a country not yet drawn,
   // "Resolve to slay Hrasc" was the page's first row, and taken up said only that nothing there bore on it. The life's
   // own errand is offered whatever stands in its way, and any is still in the Notes, to be followed there.
+  // But for a way the page has said is held by more than the company can take, and is still (halts): that errand too
+  // comes after any that can be gone on with. S0's warrior, the heifer's fine paid and Finnan's work not yet asked for,
+  // was offered his sister first of all, resolved on her, and was told of the king's hall again (28 December, DR-510).
   static pull(campaign: CampaignView, screen: Screen): Promoted | undefined {
     const aim = this.first(campaign, screen.place.id, screen.aims ?? [],
       left => HeldActs.follow({ ...screen, aims: left })?.aim);
     return aim && HeldActs.follow({ ...screen, aims: [aim] });
   }
   // The first aim picked that stands open to the company here, or is its own errand; of those picked alike, one that
-  // leads out of where it is after the rest.
+  // leads out of where it is after the rest. One that halts, if no other known to lead somewhere does not.
   private static first<A extends { id: string; own?: true }>(campaign: CampaignView, here: string, aims: A[],
     pick: (left: A[]) => string | undefined): A | undefined {
     // None to be offered now (one followed, the company engaged or in the dark): none is led, to be sorted for nothing.
     if (pick(aims) === undefined) { return undefined; }
-    for (let left = this.near(campaign, here, aims); ;) {
+    for (let left = this.near(campaign, here, aims), waits: A | undefined; ;) {
       const id = pick(left), aim = left.find(a => a.id === id);
-      if (!aim || aim.own || !(this.stands(campaign, here, aim.id) || this.nowhere(campaign, here, aim.id))) {
-        return aim;
+      if (!aim) { return waits; }
+      if (aim.own || !(this.stands(campaign, here, aim.id) || this.nowhere(campaign, here, aim.id))) {
+        if (!this.halts(campaign, here, aim.id) && !(waits && this.lost(campaign, here, aim))) { return aim; }
+        waits ??= aim;
       }
       left = left.filter(a => a !== aim);
     }
+  }
+  private static halts(campaign: CampaignView, here: string, id: string): boolean {
+    return !!WaysOfAim.halt(Undertakings.as(campaign, id), here);
   }
   // About nobody and nothing but the company and what is to be known, led to nothing else from here, and with no row
   // here that moves it on.

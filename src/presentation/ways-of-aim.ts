@@ -93,7 +93,17 @@ export class WaysOfAim {
     const through = this.through(campaign, place);
     if (through) { return through; }
     if (stop) { return stop.bar && !stop.bar.works && Shut.opened(campaign, stop.bar) ? undefined : stop; }
-    return was && !was.bar && this.still(campaign, was, place) ? was : this.had(campaign, place);
+    return was && !was.bar && this.still(campaign, was, place) ? this.anew(campaign, was, place)
+      : this.had(campaign, place);
+  }
+  // One for what is beyond the company, said as it is now, much having been done since: the night slept that they were
+  // told at the king's door to take first, s0's thief was told of it for forty pages more (28 December, DR-510). Not
+  // where whom to ask was said in it.
+  private static anew(campaign: Campaign, stop: Stop, place: string): Stop {
+    const said = !stop.held || stop.hands === 'asked' ? undefined
+      : PlayerRevision.of(campaign).reading(`stop said|${campaign.following?.id ?? ''}|${place}`,
+        () => AimAside.kept(campaign, place));
+    return said ? { ...stop, said } : stop;
   }
   // Where someone the aim's step is with, stood beside before it was followed, waits for something else first
   // (AimLeads.waiting): a stop, as if the page there had said so.
