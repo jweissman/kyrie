@@ -87,11 +87,12 @@ describe('the fights a page has no need of', () => {
   });
 });
 
-// Asked of several bands at once, a page is answered by whichever is plain the soonest (OpenQuestion, OR-13453). In the
-// order they are come to, one near a line of its odds had been played out to the last, 192 fights, before the next was
-// looked at, whom six settle; and theirs was the answer. How each fight goes is given here, by who is fought: rats lost
-// to by nobody, bears by all, and wolves won three times in five, on the very line of a fight beyond the company.
-const pit = async (...of: ('rat' | 'bear' | 'wolf')[]) => {
+// Asked of several bands at once, a page is answered by whichever is plain the soonest (OpenQuestion, OR-13453). In
+// the order they are come to, one near a line of its odds had been played out to the last, 192 fights, before the
+// next was looked at, whom six settle; and theirs was the answer. How each fight goes is given here, by who is
+// fought: rats lost to by nobody, bears by all; wolves won three times in five, on the very line of a fight beyond
+// the company, and goblins seven in ten.
+const pit = async (...of: ('rat' | 'bear' | 'wolf' | 'goblin')[]) => {
   const rooms = ['stair', 'hall', 'nook'], t = await Tiny.start(`Place green "the green" is room outdoors.
     Place pit "the pit" is site. ${rooms.map(id => `Place ${id} "the ${id}" is room within pit underground.`).join(' ')}
     Passage steps "the steps" is stair between green and stair. Passage arch "the arch" is path between stair and hall.
@@ -105,7 +106,8 @@ const pit = async (...of: ('rat' | 'bear' | 'wolf')[]) => {
   return campaign;
 };
 const fought = (_: unknown, [foe]: Creature[], { seed }: { seed: string }): Trial => {
-  const won = foe!.raceId === 'rat' || (foe!.raceId === 'wolf' && Number(seed.split(':').at(-1)) % 5 % 2 === 0);
+  const n = Number(seed.split(':').at(-1)), three = n % 5 % 2 === 0;
+  const won = { rat: true, wolf: three, goblin: three || n % 10 === 1 }[foe!.raceId] ?? false;
   return { won, lead: !won, fell: [], hurt: 0, harmed: false, blows: 1, blunted: 0, hurtBy: [] };
 };
 describe('a question of several fights', () => {
@@ -134,7 +136,9 @@ describe('a question of several fights', () => {
   it('that no few of them could answer yes plays none, and one on the line is not played to the last', async () => {
     expect(warded(await pit('bear', 'bear'))).toEqual({ said: false, fights: 0 });
     expect(warded(await pit('bear', 'bear', 'bear'))).toEqual({ said: true, fights: 18 });
-    expect(warded(await pit('wolf', 'wolf', 'wolf'))).toEqual({ said: false, fights: 72 });
+    // By the side it lies on, as it would be played to the last: neither a warning lost to it, nor one it makes.
+    expect(warded(await pit('wolf', 'wolf', 'wolf'))).toEqual({ said: true, fights: 72 });
+    expect(warded(await pit('wolf', 'goblin', 'wolf'))).toEqual({ said: false, fights: 60 });
   });
   // Whether an aim waits is one thing, and in what words another: a page passes over each aim held by the first alone.
   it('that only the words of an aim turn on is played where they are told', async () => {

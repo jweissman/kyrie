@@ -154,6 +154,7 @@ export class DangerSense {
       case 'asks': case 'coming': return ReckonSample.asks(played, line, this.bar(set));
       case 'fells': return ReckonSample.fells(played, line, this.bar(set));
       case 'doubted': return LedFight.never(played);
+      case 'outclassed': return ReckonSample.leaning(played, line);
       // As reckon would say, whose own fights these are: played to reckon's most, the reckoning is made from them.
       case 'beyond': return ReckonSample.side(played, line)
         ?? (played.length < ReckonSample.most ? undefined : DangerSense.grave.has(this.forecast(set).danger));
@@ -194,8 +195,10 @@ export class DangerSense {
   private static shunned(campaign: CampaignView): Verdict {
     return this.standing(campaign, campaign.readout.partyIds).length < 2 ? 'asks' : 'doubted';
   }
-  private static doubted(campaign: CampaignView, group: string): boolean {
-    return this.open(campaign, 'doubted', group).answer();
+  private static doubted(campaign: CampaignView, group: string) { return this.open(campaign, 'doubted', group).answer(); }
+  // As beyond, by the first two dozen of its fights at the most: weighed of every way in at once (Guarded.ward).
+  private static outclassed(campaign: CampaignView, group: string) {
+    return this.open(campaign, 'outclassed', group).answer();
   }
   static readonly grave: ReadonlySet<Danger> = new Set(['grave', 'deadly']);
   // Who would fight, the key their fights are seeded by, and where; none where either side has no one standing.

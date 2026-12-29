@@ -21,10 +21,6 @@ export class OpenQuestion {
     }
     throw new Error('A question of fights is settled by the most of them that are played');
   }
-  // The same, asked no further than so many fights: not so, where they leave it open.
-  within(most: number): OpenQuestion {
-    return new OpenQuestion(upto => this.at(Math.min(upto, most)) ?? (upto < most ? undefined : false));
-  }
   get not(): OpenQuestion {
     return new OpenQuestion(upto => {
       const said = this.at(upto);

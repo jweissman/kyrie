@@ -1,8 +1,10 @@
 // A question a page asks of a fight, by the method of DangerSense that answers it: its whole forecast, struck at first
 // (there) or as it falls on whoever comes in (falling); whether it asks before it is begun, either way (asks, coming);
-// whether the one who plays would fall in it (fells); and which side of a line its odds are (beyond, doubted).
+// whether the one who plays would fall in it (fells); and which side of a line its odds are (beyond, doubted), or lie
+// by the first few of its fights (outclassed).
 export interface Weighs {
-  readonly of: 'there' | 'falling' | 'asks' | 'coming' | 'fells' | 'beyond' | 'doubted'; readonly group: string;
+  readonly of: 'there' | 'falling' | 'asks' | 'coming' | 'fells' | 'beyond' | 'doubted' | 'outclassed';
+  readonly group: string;
 }
 
 // What a game's pages have lately asked of its fights, by band, the last asked first: what the next page will ask again
