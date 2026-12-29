@@ -159,6 +159,8 @@ export class EngineWordFamilies {
     ['src/narrative/voice.ts', /startsWith\(`\$\{kind\}\.`\)/, 'catalog-words'],
     ['src/frame/four-words.ts', /\^travel:/, 'requests'],
     ['src/frame/four-words.ts', /\^exit:/, 'shaping'],
+    ['src/frame/gathered-row.ts', /startsWith\(this\.like\)/, 'row-ids'],
+    ['src/frame/gathering.ts', /\^\\w\+\\\(/, 'command-grammar'],
     ['src/frame/health-walk.ts', /focus:page:/, 'requests'],
     ['src/frame/menu-model.ts', /advance:|prepare:|view:|follow:/, 'requests'],
     ['src/frame/mark-asked.ts', /test\(said\)/, 'shaping'],

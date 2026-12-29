@@ -542,8 +542,12 @@ unchanged: would a player willingly make a fifth expedition?
   fit one question (OR-13419).
 - **A room under the ground is two pages at most.** Near half of them had been three to six. A chest or a pack is one row,
   which asks what you take out of it or leave in it; a prize you can see is on the first page; and where there is more to
-  do than two pages hold, "Talk among yourselves…" is one row for your company and "More to do here…" names the rest
-  (OR-13261).
+  do than two pages hold, "Talk among yourselves…" is one row for your company and "More to do here…" names the rest.
+  Where several finds lie together, "Gather up what lies here" is what the page leads with (OR-13261).
+- **A door that is too much for you is left until it is not.** Told that a king's hall was held by more than they could
+  take, a company had been led home and straight down to it again. It waits now until somebody comes along or you are the
+  stronger for it, and home leads to other work (OR-13409). With an empty pack you are led to buy food before you go
+  below again (OR-13407), and a friend the dead have drained is no longer put to bed for a level (OR-13408).
 
 ## Next to land
 
