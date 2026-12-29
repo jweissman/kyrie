@@ -1,5 +1,4 @@
 import type { Choice } from '../presentation/choice-list';
-import type { Leaf } from '../presentation/fold';
 import { Typography } from '../presentation/typography';
 import { Attending } from '../presentation/attending';
 import type { Seats } from './four-seats';
@@ -61,8 +60,7 @@ export class Gathering {
   // How many pages the place's own rows are: the four, and three to a page beside Back. What can be done about a danger
   // here is on pages of its own beside them (DangerRows).
   private static pages(page: RestingPage, at: Seats): number {
-    return 1 + QuestionPages.counted(at.ways, '').length
-      + Math.ceil(PlaceRest.past(page, at).length / QuestionPages.acts);
+    return 1 + QuestionPages.counted(at.ways, '').length + Math.ceil(PlaceRest.count(page, at) / QuestionPages.acts);
   }
   // The company's own pages have one row for three acts alike, wherever it stands: what one of them could teach the
   // others had been a row for each lesson and each of them.
@@ -78,7 +76,7 @@ export class Gathering {
   }
   private near(at: Seats, places: number): Choice[] {
     const rest = PlaceRest.past(this.page, at).filter(c => at.bumped.includes(c) || at.kept.includes(c));
-    const told = this.told(at, rest).filter(t => !t.thing).map(t => t.row);
+    const told = this.told.filter(t => !t.thing && rest.includes(t.row)).map(t => t.row);
     return [...told, ...rest.filter(c => !told.includes(c))].slice(0, places);
   }
   private off(at: Seats, rows: readonly Choice[], to: (rows: readonly Choice[]) => Partial<Seats>): Seats {
@@ -139,8 +137,10 @@ export class Gathering {
       ...ways.slice(0, all ? ways.length : Math.max(0, rest.length - QuestionPages.acts))] }
       : WaysRow.laid({ four: at.four, room: page.room, rest, ways: [...this.goes(at.four), ...ways], stays,
         onward: this.onward([...at.four, ...rest]) }, all);
-    if (!laid) { return undefined; }
-    const { off, gathered } = laid, row = WaysRow.row(gathered), first = at.four.findIndex(c => off.includes(c));
+    const gathered = laid && WaysRow.near(laid.gathered, this.onward(laid.gathered),
+      (page.frame.leaf.glance?.onward?.length ?? 0) > WaysRow.most);
+    if (!laid || !gathered) { return undefined; }
+    const { off } = laid, row = WaysRow.row(gathered), first = at.four.findIndex(c => off.includes(c));
     const four = at.ways.length ? at.four.map(c => (c.id === WaysRow.id ? row : c))
       : [...at.four.filter(c => !off.includes(c)), row];
     const to = this.off({ ...at, bumped: [...off, ...at.bumped] }, gathered, () => ({ four, ways: [],
@@ -173,7 +173,7 @@ export class Gathering {
     if (!at) { return undefined; }
     const { page } = this, rest = PlaceRest.past(page, at), free = at.four.length < page.room;
     const over = Math.max(2, rest.length + (free ? 0 : 1) - QuestionPages.acts);
-    const off = new Set(this.last(at, rest, folds).slice(0, over));
+    const off = new Set(this.last(rest, folds).slice(0, over));
     if (off.size < 2) { return undefined; }
     const waits = at.kept.filter(c => TimeRow.is(c) && rest.some(r => off.has(r) && TimeRow.is(r)));
     const things = rest.filter(c => off.has(c) && !TimeRow.is(c))
@@ -194,21 +194,24 @@ export class Gathering {
   // mark, and the whole way out, which is the compass's as well; a search, which every room has; what was folded; what
   // the page has just told of; a box, whose look asks further; then what has a mark; and last, letting time pass.
   // Never what stays where it is, nor anybody.
-  private last(at: Seats, rest: readonly Choice[], folds: Folded[]): Choice[] {
+  private last(rest: readonly Choice[], folds: Folded[]): Choice[] {
     const { page } = this, may = rest.filter(c => !page.stays(c)
       && (PlaceRest.kind(c) === 'things' || TimeRow.is(c) || !!page.out && c.command === page.out
         && !this.onward([c]).length)).toReversed();
-    const told = new Set(this.told(at, rest).map(t => t.row));
+    const told = new Set(this.told.map(t => t.row));
     return may.map(c => {
       const of = folds.find(f => f.row === c)?.of, marks = Object.values(PlaceMarks.of(page.menu, of ?? [c])).flat();
       return { c, rank: TimeRow.is(c) ? 6 : marks.some(l => l.witnesses.some(w => w.aspects.length > 0)) ? 5 : of ? 2
         : ThingAsked.asks(c) ? 4 : told.has(c) ? 3 : c.does === 'search' ? 1 : 0 };
     }).sort((a, b) => a.rank - b.rank).map(x => x.c);
   }
-  private told(at: Seats, rest: readonly Choice[]): Told[] {
-    const { frame, menu } = this.page, marks: Record<string, Leaf[]> = PlaceMarks.of(menu, [...rest]);
-    return JustTold.of({ told: frame.told ?? [], subjects: menu.scene.subjects, four: at.four, rest, marks });
+  // Whom and what the page has just told of, past the four, read once however many ways the place is tried.
+  private get told(): Told[] {
+    const { page: { frame, menu }, at: { four, bumped, kept } } = this, rest = [...bumped, ...kept];
+    return this.telling ??= JustTold.of({ told: frame.told ?? [], subjects: menu.scene.subjects, four, rest,
+      marks: PlaceMarks.of(menu, rest) });
   }
+  private telling?: Told[];
   // What a client lists by commands for the rows that ask: the acts of each thing whose look has a row.
   static asked(page: Pick<RestingPage, 'menu'>, rows: readonly Choice[]): Choice[] {
     return rows.filter(c => ThingAsked.asks(c) && ThingAsked.look.test(c.id))

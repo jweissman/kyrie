@@ -7,6 +7,7 @@ import { TalkFocus } from '../../src/presentation/talk-focus';
 import { MenuTree } from '../../src/frame/menu-tree';
 import type { Question } from '../../src/frame/talk-question';
 import { PlaceQuestion } from '../../src/frame/place-question';
+import type { Choice } from '../../src/presentation/choice-list';
 import { AskedRows } from './asked-rows';
 import { HonestPlayer } from './honest-player';
 
@@ -102,12 +103,16 @@ export class Presser extends HonestPlayer {
     if (!place) { return undefined; }
     // One of several that a row asks for (how long to wait, which way): asked, then its own More… (AskedRows).
     const { at, of, own = of } = place.page, frame = this.framed(), { focus } = this.s;
+    // One further in too: what is taken out of a box that is itself behind More to do here….
+    const leads = (r: Pick<Choice, 'id' | 'label' | 'command'>) => AskedRows.all(frame, [r as Choice])
+      .some(x => x.command === command);
     if (focus.kind === 'place' && focus.asking) {
-      const on = place.others?.some(o => o.command === command) && place.rows.find(r => r.id === PlaceQuestion.more);
+      const { asking } = focus, on = place.rows.find(leads)
+        ?? (leads({ id: asking, label: '', command: `focus:ask:${asking}` })
+          ? place.rows.find(r => r.id === PlaceQuestion.more) : undefined);
       return on ? on.command : 'focus:place';
     }
-    const holds = (n: number) => MenuTree.question(frame, { kind: 'place', page: n }).place!.rows
-      .find(r => r.command === command || AskedRows.behind(frame, r).some(b => b.row.command === command));
+    const holds = (n: number) => MenuTree.question(frame, { kind: 'place', page: n }).place!.rows.find(leads);
     const to = Array.from({ length: of }, (_, n) => n).find(holds);
     if (to === undefined) { return at ? 'focus:page:0' : undefined; }
     if (to === at) { return holds(at)!.command; }

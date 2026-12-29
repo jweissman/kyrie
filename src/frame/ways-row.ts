@@ -41,6 +41,14 @@ export class WaysRow {
     for (const c of rows) { const way = c.id.split('/')[0]!; if (!ways.has(way)) { ways.set(way, c); } }
     return [...ways.values()];
   }
+  // These with the ways on not yet taken first, on the page it asks them by, so that none is further than two presses
+  // (OR-10864): three and Back, or two and More…. The others are left to the place's own pages where that is so of the
+  // three alone; undefined, where it is of none. many: more are open than two pages could have.
+  static near(gathered: readonly Choice[], onward: readonly Choice[], many: boolean): Choice[] | undefined {
+    const on = gathered.filter(c => onward.includes(c));
+    if (many || on.length < QuestionPages.acts) { return [...on, ...gathered.filter(c => !on.includes(c))]; }
+    return on.length === QuestionPages.acts ? on : undefined;
+  }
   static row(gathered: readonly Choice[]): Choice {
     return { id: this.id, label: 'More ways…', tone: 'way', command: `focus:ask:${this.id}`, note: OnwardRows.named(gathered) };
   }
