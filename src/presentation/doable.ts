@@ -116,7 +116,8 @@ export class Doable {
       ...scene.about ? { about: scene.about } : {}, ...scene.marks?.length ? { marks: scene.marks } : {},
       ...scene.cast ? { cast: scene.cast, ...scene.emblem ? { emblem: scene.emblem } : {} } : {} } : {};
     return row?.does || shut ? { id: row!.id, label: row!.called ?? row!.label, tone: 'thing', ...asks,
-      ...row!.does ? { command: row!.does } : {}, ...shut ? { disabled: shut } : {} } : undefined;
+      ...row!.does ? { command: row!.does } : {}, ...shut ? { disabled: shut } : {},
+      ...row?.note && this.read(glance, screen).at.acts.get(id)?.off ? { note: row.note } : {} } : undefined;
   }
   private static valid(glance: Offered, screen: Screen, id: string, at: { command?: string; label: string }):
     Row | undefined {
@@ -381,8 +382,9 @@ export class Doable {
     const offered = act?.command ?? at.command, journey = offered?.startsWith('travel:') ? offered : undefined;
     const does = journey ?? (c ? c.command ?? act?.command : offered ?? id);
     const short = [under?.label, does && at.packed?.get(does)].find(w => w && w !== full && full.length > w.length);
-    // Where a way that takes an aim up goes (HeldWay), before what is said beside the way itself.
-    const note = [act?.takes && at.led !== false ? act.note : undefined, c?.note].filter(Boolean).join(' · ');
+    // Where a way that takes an aim up goes (HeldWay), and which aim is put off by it (HeldActs), before what is said
+    // beside the way itself.
+    const note = [(act?.takes || act?.off) && at.led !== false ? act.note : undefined, c?.note].filter(Boolean).join(' · ');
     const base = { id, label: full, ...short ? { short } : {},
       witnesses, ...at.lens ? { lens: at.lens } : {},
       ...at.led ? { led: true as const } : {}, ...led && at.led !== false && !inner?.decides ? { for: led } : {},

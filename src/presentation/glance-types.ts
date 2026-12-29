@@ -145,6 +145,8 @@ export interface Promoted {
   afar?: true;
   // What the reason is, in words beside it: "your brother", "your aim", "the way you came", how a fight would go.
   note?: string;
+  // That its note says which aim taking this one up puts off (HeldActs.puttingOff), which every client draws beside it.
+  off?: true;
   // That its note says only that it is the aim's ("your aim", "toward your aim"): said only on the one that carries the
   // aim on, where the way is shown (Promotion.aimWords; AR-05: the page had matched the note's words).
   aimSaid?: true;
