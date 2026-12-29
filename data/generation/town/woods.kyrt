@@ -968,7 +968,7 @@
   Rule {t}_wood_boar_back when not able({t}_wood_boar) and {t}_wood_boarless({t}_wood) == 0 and at({t}_wood_young, elsewhere) and not at(party, {t}_wood_wallow) { Retract at({t}_wood_young, elsewhere). Assert at({t}_wood_young, {t}_wood_wallow). }
   Observe {t}_wood_young_sign at {t}_wood_ride as sign when at({t}_wood_young, {t}_wood_wallow) and able({t}_wood_young) "Fresh fleece hangs torn on the wall by the trod. Another bear has the cave.".
   Topic {t}_wood_young_news with {dealer} "Ask {{dealer}} what is up on the fell now" when at({t}_wood_young, {t}_wood_wallow) and able({t}_wood_young) once {
-    Says "'There's a young bear in the cave where the big one lived,' says {{dealer}}. 'And the thyme is back on the drove-way.'".
+    Says "'A young bear has moved into the big one's cave,' says {{dealer}}. 'And the thyme is back on the drove-way.'".
   }
   Observe {t}_wood_ride_rain at {t}_wood_ride as sign when {!wet} and not knows(party, {t}_wood_tracks) "The rain runs off the scree in sheets. Where it runs, a trod shows going off under the crag, trodden bare." teaches {t}_wood_tracks.
   Item {t}_wood_windfall_ring "a ring of green bronze from the fallen scree" is grave_rings at elsewhere.
