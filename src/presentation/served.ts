@@ -1,3 +1,4 @@
+import { Owed } from '../narrative/owed';
 import type { Aimed } from './aim-answer';
 import { Aspects } from './aspects';
 import { Attending } from './attending';
@@ -53,9 +54,11 @@ export class Served {
   private static bought(a: Promoted, all: Choice[], { reading: { kit } }: Page): Choice | undefined {
     return a.continues && kit ? all.find(c => kit.has(c.command ?? '') && !c.disabled) : undefined;
   }
-  // What they owe the company, asked for.
-  private static pays(c: Choice, { screen }: Page): boolean {
-    return !!screen.paying?.includes(c.command!.replace(/\(.*$/, ''));
+  // What they owe the company for a thing done, asked for. An answer that pays and is owed for nothing is theirs to
+  // hear of first: "Take her basket and go" had stood on the first page of a life, the gatherer not yet spoken to.
+  private static pays(c: Choice, { campaign, screen }: Page): boolean {
+    const topic = c.command!.replace(/\(.*$/, '');
+    return !!screen.paying?.includes(topic) && Owed.due(campaign.module, topic);
   }
   static sale(c: Choice, { campaign }: Page): boolean {
     const form = c.binds?.form;

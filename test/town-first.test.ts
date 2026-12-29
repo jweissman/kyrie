@@ -123,14 +123,14 @@ describe('a town come home to', () => {
       expect(four(t)).toEqual(['*To the green']);
       await t.play(...down);
       expect(four(t)).toEqual(['To the gate, for food', '*Down to the crypt']);
-      expect(await walked(t, 't__crypt')).toEqual(['To the gate, for food', 'Buy a ration from Osk · 2 coin',
-        'Buy a ration from Osk · 2 coin', 'To the church', 'Down to the crypt']);
+      expect(await walked(t, 't__crypt')).toEqual(['To the gate, for food', 'Buy one ration from Osk · 2 coin',
+        'Buy one ration from Osk · 2 coin', 'To the church', 'Down to the crypt']);
       expect(t.screen.purse).toMatchObject({ coin: 16, rations: 2 });
     });
     it('as far as the coin goes', async () => {
       const t = (await below(3)).follow('deep');
       await t.play(...down);
-      expect(await walked(t, 't__crypt')).toEqual(['To the gate, for food', 'Buy a ration from Osk · 2 coin',
+      expect(await walked(t, 't__crypt')).toEqual(['To the gate, for food', 'Buy one ration from Osk · 2 coin',
         'To the church', 'Down to the crypt']);
       const poor = (await below(1)).follow('deep');
       await poor.play(...down);
