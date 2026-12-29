@@ -657,48 +657,37 @@
    of the man, the woman and neither: "basically just those three as large cards"; OR-13304): the question where every
    step has it, its cards over the whole width of the page under it, each the one row held up as a card (its emblem, its
    name, its few words, in the row's own states: row.css), and one small arrow under them, which unfolds the rest of the
-   page, each part of it where every other step has it, in room kept for it, so that nothing moves as it opens. ---- */
-.composed[data-present="large"] .ask { width: auto; max-width: none; }
-.composed[data-present="large"] .composed-col { left: 10%; right: 10%; width: auto; top: calc(var(--page-top) + 112px);
-  bottom: calc(var(--safe-b) + 68px); overflow: visible; }
-.composed .composed-rows.large-cards { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr);
-  gap: clamp(12px, 1.8vw, 24px); height: 100%; min-height: 0; max-height: 440px; }
+   page, in room kept for it, so that nothing moves as it opens. One layout at every size, its lengths the window's: the
+   cards stand side by side where each has 200 px, and one over another where they have not. ---- */
+.composed[data-present="large"] .composed-step { inset: 0; padding: 0; overflow: visible; }
+.composed[data-present="large"] .stages-rail { position: absolute; left: var(--safe-l); top: var(--safe-t); padding: 0; }
+.composed[data-present="large"] .ask { position: absolute; left: var(--safe-l); top: var(--page-top); width: auto; max-width: none;
+  padding: 0; }
+.composed[data-present="large"] .composed-col { position: absolute; left: var(--safe-l); right: var(--safe-r); width: auto;
+  top: calc(var(--page-top) + clamp(68px, 14vh, 112px)); bottom: calc(var(--safe-b) + clamp(48px, 8.5vh, 68px)); padding: 0;
+  overflow: visible; }
+.composed .composed-rows.large-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+  grid-auto-rows: minmax(0, 1fr); gap: clamp(10px, 1.8vw, 24px); height: 100%; min-height: 0; max-height: 500px; }
 :root .composed .large-cards > .choice-row.choice-row { display: flex; flex-direction: column; align-items: center;
-  justify-content: center; gap: 8px; height: 100%; min-height: 0; margin: 0; padding: 16px; text-align: center;
-  border: 1px solid rgba(236, 230, 217, .2); border-radius: 12px; }
+  justify-content: center; gap: clamp(4px, 1vh, 8px); height: 100%; min-height: 0; margin: 0; padding: clamp(6px, 1.2vh, 16px);
+  text-align: center; border: 1px solid rgba(236, 230, 217, .2); border-radius: 12px; }
 :root .composed .large-cards > .choice-row.choice-row:is(:focus-visible, [data-considered]) { border-color: rgba(236, 230, 217, .6); }
 .composed .large-cards > .choice-row > .row-mark { display: none; }
-:root .composed .large-cards > .choice-row.choice-row > .row-icons { order: -1; margin: 0 0 10px; }
-:root .composed .large-cards > .choice-row.choice-row > .row-icons > .row-glyph { width: clamp(56px, 7.5vw, 96px); height: auto;
+:root .composed .large-cards > .choice-row.choice-row > .row-icons { order: -1; margin: 0 0 clamp(2px, 1vh, 10px); }
+:root .composed .large-cards > .choice-row.choice-row > .row-icons > .row-glyph { width: clamp(52px, 7.5vw, 96px); height: auto;
   aspect-ratio: 1; margin: 0; stroke-width: 1.3; }
 :root .composed .large-cards > .choice-row.choice-row > .row-label { flex: none; font: 300 clamp(24px, 2.4vw, 32px)/1.4 var(--do); }
 :root .composed .large-cards > .choice-row.choice-row > .row-aside { flex: none; margin: 0; font: italic 400 17px/1.3 var(--told);
   color: var(--dim); }
-.composed .fold-told { position: absolute; left: 0; top: -62px; }
+/* Unfolded, under the question: the sentence and how a card is taken on one line, or on two where one is too narrow. */
+.composed .fold-told { position: absolute; left: 0; right: 0; bottom: 100%; margin: 0 0 8px; display: flex; flex-wrap: wrap;
+  align-items: baseline; gap: 0 14px; }
 .composed .fold-told > :is(.consider, .composed-how) { height: auto; min-height: 0; margin: 0; }
+/* The arrow in the middle of its foot, and the words there clear of it: no life's emblems gather there yet. */
 .composed .fold-mark { all: unset; position: absolute; left: 50%; bottom: var(--safe-b); transform: translateX(-50%);
   width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; cursor: pointer; z-index: 2;
   transition: background var(--quick); }
 .composed .fold-mark > i { width: 22px; height: 13px; background: var(--sign) no-repeat 50% / contain; }
 .composed .fold-mark[aria-expanded="true"] > i { background-image: var(--sign-up); }
 .composed .fold-mark:is(:hover, :focus-visible) { background: color-mix(in oklab, var(--ivory) var(--tint-hover), transparent); }
-/* The words at its foot stand clear of the arrow in its middle: no life's emblems gather there yet. */
-@media (max-width: 1100px) { .composed[data-present="large"] .creation-edge { padding-right: var(--safe-r); } }
-/* A phone held sideways has room for the question and the cards; the sentence stands beside the question. */
-@media (max-height: 520px) and (orientation: landscape) {
-  .composed[data-present="large"] .composed-col { top: calc(var(--page-top) + 52px); bottom: calc(var(--safe-b) + 46px); }
-  :root .composed .large-cards > .choice-row.choice-row { gap: 4px; padding: 8px; }
-  :root .composed .large-cards > .choice-row.choice-row > .row-icons { margin: 0 0 4px; }
-  .composed .fold-told { left: auto; right: 0; top: -50px; text-align: right; }
-}
-/* Upright, the cards one over another, each the width of the screen. */
-@media (max-width: 760px) {
-  .composed[data-present="large"] .composed-step { display: flex; flex-direction: column; align-items: stretch;
-    padding: 48px 0 0; overflow: visible; }
-  .composed[data-present="large"] .stages-rail { position: absolute; left: 0; right: 0; top: 0; }
-  .composed[data-present="large"] .composed-col { position: relative; inset: auto; flex: 1 1 auto; min-height: 0; padding-top: 54px; }
-  .composed .composed-rows.large-cards { grid-auto-flow: row; grid-auto-rows: minmax(0, 1fr); max-height: none; }
-  :root .composed .large-cards > .choice-row.choice-row { gap: 4px; padding: 10px; }
-  :root .composed .large-cards > .choice-row.choice-row > .row-icons { margin: 0 0 6px; }
-  .composed .fold-told { left: var(--safe-l); right: var(--safe-r); top: -4px; }
-}
+.composed[data-present="large"] .creation-edge { padding-right: var(--safe-r); }
