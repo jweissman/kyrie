@@ -113,7 +113,7 @@ export class HeldActs {
   // (AimLed.inward). "To the back-stone: your aim's way, at a risk" had no row beside another errand that goes by it;
   // nor had the setting out for the barrow, the gold itself, where the keeper had just asked for the delver lost there
   // (OR-12370).
-  private static named(a: Promoted, continuance?: Continuance): boolean {
+  static named(a: Promoted, continuance?: Continuance): boolean {
     return !!continuance && ('witness' in continuance ? a.choice === continuance.witness
       : Guarded.risky(a.label, true) === continuance.said);
   }

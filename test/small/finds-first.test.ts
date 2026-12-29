@@ -1,4 +1,8 @@
 import { describe, expect, it } from 'bun:test';
+import { FindsFirst } from '../../src/presentation/finds-first';
+import type { Promoted } from '../../src/presentation/glance-types';
+import { Guarded } from '../../src/presentation/guarded';
+import type { Candidate } from '../../src/presentation/promotion';
 import { Tiny } from '../support/tiny';
 import { HonestPlayer } from '../support/honest-player';
 import type { CreatureStore } from '../../src/creature-store';
@@ -58,5 +62,18 @@ describe('what lies here for the taking', () => {
     await t.play('^To the old mill');
     await t.play('^To the cist|^Back to the cist');
     expect(t.glance.acts.slice(0, 2).map(a => a.label)).toEqual(['To the old mill', 'Look at an aquamarine']);
+  });
+  // At a haulage shaft's foot the line said "Your aim's way on is to the haulage way, at a risk", and the star-iron had
+  // put that row, the last of the four, off the page (OR-13421; test/gold-rounds-c, talirawe's warrior).
+  it('puts another off the four than the row the page\'s own line names', async () => {
+    const t = await start(torc), screen = t.screen, here = screen.place.id;
+    const row = (choice: string) => ({ choice, label: `To ${choice}`, exit: choice, why: 'toward', whys: [], facets: [],
+      tier: 2, aspects: [], marks: [] }) as unknown as Promoted;
+    const find = { choice: 'torc', label: 'torc', kind: 'study', order: 0, marks: [], whys: ['spoils'] } as Candidate;
+    const s = { threat: false, warned: false, dark: false, settled: false, open: false };
+    const led = (said?: string) => FindsFirst.led(['hall', 'stair', 'yard', 'haulage'].map(row), [find],
+      { campaign: t.campaign, here, screen, s }, said ? { kind: 'frontier', said } : undefined).map(a => a.choice);
+    expect(led()).toEqual(['torc', 'hall', 'stair', 'yard']);
+    expect(led(Guarded.risky('To haulage', true))).toEqual(['torc', 'hall', 'stair', 'haulage']);
   });
 });

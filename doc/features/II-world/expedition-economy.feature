@@ -734,3 +734,14 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
     Status: closed (28 Dec, hurt-reds): the way back is the gold step, said why, and what lies there is led to by no row
       while the warning lasts; it is on the page still, for whoever would chance it
     When: M22-beta, Game
+
+  @OR-13422 @P1 @defect
+  Scenario: Warned off on the road, a company is told to go back and is led by no journey in gold
+    Wanted: Kite's monk, stopped on the road to Joygate by two footpads beyond her, had the way back to the bridge as
+      her aim's gold step, two hours and a half of road, where nothing gold is a journey while somebody warns
+    Spec: test/small/gold-standoff.test.ts
+    In: the gold while a threat stands the company off
+    Test: is on no journey, back or round, and says to go back all the same
+    Status: closed (28 Dec, gold-reds-1228): out of doors every way on is a journey, so none is the step (AimStandoff);
+      the way back leads plain, and the page says as before that they are beyond her and to go back
+    When: M22-beta, Game
