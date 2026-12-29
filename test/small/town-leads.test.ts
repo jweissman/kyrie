@@ -149,7 +149,9 @@ describe('what the town has heard of the country round', () => {
         .toEqual([id, !!before, !!before]);
       last.set(by!, id!);
     }
-    expect(text).not.toMatch(/Objective |Topic /);
+    // No aim, but one the player chooses of what was asked after (DR-541).
+    expect(all(/Objective (\w+)_told_go when seeks\(party, \1_told\) until /g).sort()).toEqual(ids);
+    expect(text.replaceAll(/Objective \w+_told_go when seeks/g, '')).not.toMatch(/Objective |Topic /);
   });
   it('is a module whose every file is there, its declarations written as values or as their Kyr', async () => {
     const { region } = await WorldDrawings.of('s0', NodeBundleSource.shared);
