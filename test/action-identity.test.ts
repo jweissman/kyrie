@@ -36,14 +36,14 @@ describe('one action identity across clients', () => {
     expect(Identity.offer(page?.offer)).toEqual(Identity.offer(term?.offer));
     expect(term?.acts.map(a => [a.choice, a.command, a.label, a.why])).toEqual(
       page?.acts.map(a => [a.choice, a.command, a.label, a.why]));
-    const follow = term?.acts.find(a => a.choice.startsWith('follow:'));
+    const follow = term?.acts.find(a => a.why === 'held');
     if (follow) {
       const done = await host.handle({ kind: 'perform', command: follow.command! }) as Frame;
       await Played.leg(terminal, follow.command!);
       const kept = (host as unknown as { session: PlaySession }).session.campaign;
       expect(Digest.of(terminal.campaign)).toBe(Digest.of(kept));
       expect(Identity.offer(done.leaf.glance?.offer)).toEqual(Identity.offer(Identity.terminal(terminal)?.offer));
-      expect(Identity.terminal(terminal)?.acts.some(a => a.choice.startsWith('follow:'))).toBe(false);
+      expect(Identity.terminal(terminal)?.acts.some(a => a.why === 'held')).toBe(false);
     }
   }, 300000);
 });

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { EngineHost } from '../web/engine/engine-host';
 import type { Frame, Request } from '../src/creation/protocol';
+import { GoldFollower } from './support/gold-follower';
 
 // An aim taken up as the first act of play leaves the opening behind (the owner's play, 4 December, P0: on the order's
 // and the debt's openings, which hold no act of their own, taking up the first aim put the whole opening back up,
@@ -15,7 +16,7 @@ describe('an aim taken up as the first act', () => {
       const rows = frame.question.opening?.rows ?? [];
       frame = await ask({ kind: 'perform', command: rows.find(r => r.command?.startsWith('focus:'))!.command! } as Request);
     }
-    const follow = frame.question?.place?.rows.find(r => r.command?.startsWith('follow:'));
+    const follow = GoldFollower.taking(frame);
     expect(follow).toBeDefined();
     frame = await ask({ kind: 'perform', command: follow!.command! } as Request);
     expect(frame.question?.focus.kind).toBe('place');
