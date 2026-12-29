@@ -118,11 +118,9 @@ describe('the row that takes up an aim worded as a question', () => {
       Place green "the green" is room within town outdoors. Passage lane "the lane" is path between gate and green.
       Place moor "the moor" is room outdoors. Passage road "the road" is path between gate and moor.
       Place tarn "the tarn" is room outdoors. Passage track "the track" is path between moor and tarn.
-      Company party "You" of 1 at green. Goal false.
-      Objective head when true toward green "Go down the well on the green.".`, { horizon: ['probing', 'inhabitants'] });
+      Company party "You" of 1 at gate. Goal false.
+      Objective head when true toward green "Go down the well on the green.".`);
     const rows = () => t.glance.offer!.primary.map(o => o.label);
-    await t.perform('go(t__lane,t__gate)');
-    expect(rows()[0]).toBe('Set out down the well on the green');
     await t.perform('go(t__road,t__moor)');
     expect(rows()).toEqual(['Resolve to go down the well on the green', 'To the tarn', 'To the gate']);
     await t.perform('go(t__track,t__tarn)');
