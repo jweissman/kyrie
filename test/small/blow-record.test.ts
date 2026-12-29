@@ -23,7 +23,7 @@ import { BlowContract } from '../support/blow-contract';
 const company = ['warrior', 'cleric', 'mage', 'thief'];
 const scenario = (seed: string, n: number): Scenario => {
   const content = new Content(`${seed}:generation`);
-  return { id: 'blows', abilities: structuredClone(Content.abilities), combatants: [
+  return { id: 'blows', abilities: Content.abilities, combatants: [
     ...company.slice(0, 2 + n % 3).map((c, i) => content.character(c, `ours-${i}`, 'fighters')),
     ...[0, 1, 2].slice(0, 1 + n % 3).map(i => n % 2 ? content.character('warrior', `foe-${i}`, 'goblins')
       : content.character('commoner', `foe-${i}`, 'goblins', 'goblin'))] };
@@ -31,7 +31,7 @@ const scenario = (seed: string, n: number): Scenario => {
 const fight = (n: number) => {
   const seed = `blows:${n}`, s = scenario(seed, n), battle = new Battle(s, seed, 300);
   const begun = new Map(s.combatants.map(f => [f.id, f.hp]));
-  while (!battle.state.outcome) { battle.step(Tactics.choose(battle.state, battle.legalCommands())); }
+  while (battle.acting) { battle.step(Tactics.choose(battle.view, battle.offered)); }
   return { battle, begun };
 };
 const chained = BlowContract.chained.bind(BlowContract), lied = BlowContract.lied.bind(BlowContract);
@@ -91,9 +91,9 @@ describe('a long fight\'s shown telling', () => {
       const battle = new Battle(s, seed, 600);
       let shown: { n: number; text: string }[] = [], frames = 0;
       // Drawn as the page draws it, at each of the company's turns and as it ends.
-      while (!battle.state.outcome) {
-        battle.step(Tactics.choose(battle.state, battle.legalCommands()));
-        if (!battle.state.outcome && !battle.playerControls(battle.state.actor)) { continue; }
+      while (battle.acting) {
+        battle.step(Tactics.choose(battle.view, battle.offered));
+        if (battle.acting && !battle.playerControls(battle.acting)) { continue; }
         const now = CombatModel.build(battle, undefined, undefined, { quick: true }).exchanges;
         expect(now.slice(0, shown.length).map(e => [e.n, e.text])).toEqual(shown.map(e => [e.n, e.text]));
         shown = now; frames++;
