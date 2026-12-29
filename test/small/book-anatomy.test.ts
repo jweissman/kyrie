@@ -48,8 +48,8 @@ describe('the books set every entry by one anatomy', () => {
     expect(fireball).toMatch(/<p class="seen">A bead of fire/);
     // A creature's spells are named in italics where its abilities are told; a condition's name never is.
     const mummy = articles.find(([id]) => id === 'species-mummy')![1];
-    expect(mummy).toMatch(/<a class="wikilink spell" href="magic\.html\?entry=ability-[a-z_-]+">/);
-    expect(mummy).toMatch(/<a class="wikilink" href="conditions\.html\?entry=[a-z_-]+">frightened<\/a>/);
+    expect(mummy).toMatch(/<a class="wikilink spell" href="ability-[a-z-]+\.html">/);
+    expect(mummy).toMatch(/<a class="wikilink" href="condition-[a-z-]+\.html">frightened<\/a>/);
   });
   it('heads what an entry does by what it is: abilities, a use, properties, an effect', () => {
     expect(['species:x', 'ability:x', 'trait:x'].map(id => EncyclopediaEntry.rulesNamed(id)))

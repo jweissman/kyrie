@@ -108,7 +108,7 @@ describe('a trial of the books', async () => {
   });
   it('is offered by the rows and addresses the books link to, and has no aside of a game', () => {
     expect(TrialBook.address('species:owlbear/fell', 4, true)).toBe('mono.html?trial=species%3Aowlbear%2Ffell&level=4&fight');
-    expect(TrialBook.entry('species:owlbear/fell')).toBe('encyclopedia/index.html?id=species-owlbear');
+    expect(TrialBook.entry('species:owlbear/fell')).toBe('encyclopedia/species-owlbear.html');
     const app = { apart: true, state: { phase: 'play', frame: {} } } as unknown as ReaderApp;
     expect(AsideStands.of(app)).toBeUndefined();
   });

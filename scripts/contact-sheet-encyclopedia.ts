@@ -17,22 +17,22 @@ export class SheetEncyclopedia {
     ['alphabetical', 'players.html#letter-W', 'The alphabetical index of the Player’s Handbook, opened at W'],
     ['bestiary', 'bestiary.html', 'The Bestiary apart: its subjects'],
     ['referee', 'referee.html', 'The Referee\'s Guide apart: its subjects'],
-    ['calling', 'callings.html?entry=class-warrior', 'The encyclopedia: a calling\'s page'],
-    ['creature', 'creatures.html?entry=species-tyrant', 'The encyclopedia: a creature, its plate whole'],
-    ['spell', 'magic.html?entry=ability-charm', 'The encyclopedia: a spell, its facts first'],
-    ['ancestry', 'peoples.html?entry=ancestry-elf', 'The encyclopedia: an ancestry, its stat block and one account'],
+    ['calling', 'class-warrior.html', 'The encyclopedia: a calling\'s page'],
+    ['creature', 'species-tyrant.html', 'The encyclopedia: a creature, its plate whole'],
+    ['spell', 'ability-charm.html', 'The encyclopedia: a spell, its facts first'],
+    ['ancestry', 'ancestry-elf.html', 'The encyclopedia: an ancestry, its stat block and one account'],
     ['order', 'creatures.html#species-beast', 'The encyclopedia: an order of creatures by its emblem'],
     ['items', 'arms.html#wonders-kept-items-ring', 'The encyclopedia: a kind of thing of power, the rings'],
     ['weapons', 'arms.html#weapons', 'The encyclopedia: the weapons, each variant under its base'],
     ['wonders', 'wonders.html', 'The encyclopedia: the wonders, by their kinds'],
-    ['wonder', 'wonders.html?entry=wonder-celestial-observatory', 'The encyclopedia: a wonder, read on its own'],
+    ['wonder', 'wonder-celestial-observatory.html', 'The encyclopedia: a wonder, read on its own'],
     ['index-results', 'arms.html', 'The chapter index opens a named weapon'],
-    ['weapon', 'arms.html?entry=item-battleaxe', 'The encyclopedia: a weapon, read on its own'],
-    ['people', 'peoples.html?entry=species-locatah', 'The encyclopedia: a people met abroad, the Locatah'],
+    ['weapon', 'item-battleaxe.html', 'The encyclopedia: a weapon, read on its own'],
+    ['people', 'species-locatah.html', 'The encyclopedia: a people met abroad, the Locatah'],
     ['lives', 'lives.html#backgrounds', 'The encyclopedia: the kinds of life, each glyph on its name (OR-9991)'],
     ['skills', 'lives.html#skills', 'The encyclopedia: the skills as one table under SKILLS (OR-9991)'],
-    ['dragon', 'creatures.html?entry=species-dragon', 'The encyclopedia: the dragon read, never its group (OR-10101)'],
-    ['peek', 'peoples.html?entry=ancestry-elf', 'The encyclopedia: a wikilink hovered, its entry\'s head (OR-9990)']];
+    ['dragon', 'species-dragon.html', 'The encyclopedia: the dragon read, never its group (OR-10101)'],
+    ['peek', 'ancestry-elf.html', 'The encyclopedia: a wikilink hovered, its entry\'s head (OR-9990)']];
   // A step whose wikilink is hovered once the page is read, its peek shown under it (OR-9990).
   static readonly hovered: Record<string, string> = { peek: 'a.wikilink[href*="tongue-quenya"]' };
   // Each of the other article families in the printed books, including the leaves read out of reference tables.
@@ -45,7 +45,7 @@ export class SheetEncyclopedia {
   };
   private static articleShots(): [string, string, string][] {
     return Object.entries(this.specimens).flatMap(([chapter, ids]) => ids.map((id): [string, string, string] =>
-      [id, `${chapter}.html?entry=${id}`, `${EncyclopediaBooks.title(chapter)} · ${id.slice(id.indexOf('-') + 1).replaceAll('-', ' ')}`]));
+      [id, `${id}.html`, `${EncyclopediaBooks.title(chapter)} · ${id.slice(id.indexOf('-') + 1).replaceAll('-', ' ')}`]));
   }
   private static chapterShots(): [string, string, string][] {
     return EncyclopediaBooks.books.flatMap(b => b.chapters.filter(id => id !== 'wonders').map((id): [string, string, string] =>
@@ -62,7 +62,7 @@ export class SheetEncyclopedia {
       cam.broken = false;
       await cam.step(id, said, async () => {
         await page.goto(`file://${join(run.site, 'encyclopedia', href)}`);
-        if (href.includes('?entry=')) {
+        if (/^[a-z]+-[^.#]*\.html$/.test(href)) {
           await page.locator('main article h1').waitFor();
         }
         if (id === 'index-results') {

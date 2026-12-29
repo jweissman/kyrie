@@ -85,7 +85,7 @@ describe('the Encyclopedia of Imbar', () => {
     // A creature's spells linked to their entries in Magic, never told again (OR-9724).
     expect(creatures).toContain('<b class="rule-name">Spells a day.</b>');
     // (A spell's name in italics where it is spoken of: its link marked a spell's.)
-    expect(creatures).toContain('<a class="wikilink spell" href="magic.html?entry=ability-charm">Charm Person</a>');
+    expect(creatures).toContain('<a class="wikilink spell" href="ability-charm.html">Charm Person</a>');
     expect(creatures).toContain('2d6 + 2 × level radiant damage');
     expect(creatures).not.toContain('<b class="rule-name">2d6');
     const unicorn = /<article class="item entry" id="species-unicorn">[^]*?<\/article>/.exec(creatures)![0];

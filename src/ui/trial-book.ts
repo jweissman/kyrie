@@ -2,6 +2,7 @@ import type { DreamOpponent } from '../model';
 import type { Choice } from '../presentation/choice-list';
 import { RehearsalRows as R } from '../presentation/rehearsal-view';
 import { Counted } from '../counted';
+import { Books } from '../presentation/books';
 
 // What a trial of the books' says of itself (DR-507): how it opens, the rows it is watched by, what its end counts and
 // its ways on. Watched, it is paused, taken a blow at a time, hurried, or shown to its end; at the most four rows
@@ -14,7 +15,7 @@ export class TrialBook {
     return `mono.html?trial=${encodeURIComponent(entry)}&level=${level}${own ? '&fight' : ''}`;
   }
   static entry(entry: string): string {
-    return `encyclopedia/index.html?id=${entry.split('/')[0]!.replace(/[^a-zA-Z0-9]+/g, '-')}`;
+    return Books.entry(entry.split('/')[0]!.replace(/[^a-zA-Z0-9]+/g, '-'));
   }
   static readonly gathering = 'Gathering the company';
   // How many times faster than a fight's own a trial is shown, each in its turn, and what the row to it says.

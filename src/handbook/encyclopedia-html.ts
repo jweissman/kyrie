@@ -4,7 +4,7 @@ import { HandbookHtml } from './render-html';
 import { Folio } from './folio';
 import { Signs } from '../presentation/signs';
 import { Emblems } from '../presentation/emblems';
-import { EncyclopediaEntry, type EntryInks } from './encyclopedia-entry';
+import { EncyclopediaEntry, type EntryInks, type EntryParts } from './encyclopedia-entry';
 import { CallingPage } from './calling-page';
 import { EncyclopediaContents } from './encyclopedia-contents';
 import { EncyclopediaBooks, type Book } from './encyclopedia-books';
@@ -23,20 +23,21 @@ import { EncyclopediaPeeks } from './encyclopedia-peeks';
 import { EncyclopediaIndex } from './encyclopedia-index';
 import { BookBattle } from './book-battle';
 import { EncyclopediaTrials } from './encyclopedia-trials';
-import { EncyclopediaReading } from './encyclopedia-reading';
+import { EncyclopediaReading, type ReadingInks } from './encyclopedia-reading';
 
 // The Encyclopedia as pages of a book in parchment and ink (see css): a title page of chapters and a search over every
 // entry, and a page for each chapter, its contents beside it, each entry a short article with what it is, what it is
 // like, what it does in play, and where to read on.
-export class EncyclopediaHtml implements EntryInks {
+export class EncyclopediaHtml implements EntryInks, ReadingInks {
   // Opened over the game (EncyclopediaOverlay's frame): marked within, and its way back puts it away, said to the game.
   static readonly within = 'if (self !== top) { document.documentElement.classList.add(\'within\'); '
     + 'const leave = () => parent.postMessage({ kyrie: \'encyclopedia-away\' }, \'*\'); '
     + 'document.addEventListener(\'click\', e => { const a = e.target.closest && e.target.closest(\'.back-to\'); '
     + 'if (a) { e.preventDefault(); leave(); } }); '
-    + 'document.addEventListener(\'keydown\', e => { if (e.key === \'Escape\') { e.preventDefault(); leave(); } }); }'
-    // An entry asked for opens as its own article at once: the chapter it is read out of is never shown first.
-    + ' if (/[?&]entry=/.test(location.search)) { document.documentElement.classList.add(\'entry-asked\'); }';
+    + 'document.addEventListener(\'keydown\', e => { if (e.key === \'Escape\') { e.preventDefault(); leave(); } }); }';
+  // An entry asked of its chapter by an old address is taken to its own page (EncyclopediaReading.asked): the chapter
+  // is never shown first.
+  static readonly asked = 'if (/[?&]entry=/.test(location.search)) { document.documentElement.classList.add(\'entry-asked\'); }';
   private readonly where: ReturnType<Encyclopedia['where']>;
   private readonly ruleNames: Set<string>;
   private readonly contents: EncyclopediaContents;
@@ -59,7 +60,7 @@ export class EncyclopediaHtml implements EntryInks {
   words(text: string): string { return EncyclopediaWords.inline(text, this.where); }
   link(id: string): string {
     const w = this.where.get(id);
-    return w ? `<a href="${EncyclopediaWords.leaf(id, w.chapter)}">${EncyclopediaHtml.named(id, 'emblem inline')}${
+    return w ? `<a href="${EncyclopediaWords.leaf(id)}">${EncyclopediaHtml.named(id, 'emblem inline')}${
       EncyclopediaHtml.esc(w.title)}</a>` : '';
   }
   // A page of the book by its tab on the table, the open one marked as the Book's are.
@@ -67,30 +68,58 @@ export class EncyclopediaHtml implements EntryInks {
     return `<a class="sheet-key" href="${href}"${open ? ' aria-current="page"' : ''}>${EncyclopediaHtml.esc(said)}</a>`;
   }
   page(title: string, body: string, current?: string): string {
-    // The tabs of the book one is in (a book's page, or a chapter's): the way out to the question, then its subjects.
+    return this.leaf(title, body, { current, styles: `<style>${EncyclopediaHtml.styles}</style>`, early: EncyclopediaHtml.asked,
+      script: `<script>${PrintedIndex.script}${EncyclopediaIndex.script}${EncyclopediaReading.asked}${EncyclopediaHtml.script}${
+        EncyclopediaPeeks.script}</script>` });
+  }
+  // An entry read alone, on a page of its own (EncyclopediaReading): what every such page shares, its styles and its
+  // script, is a file apart (entryFiles), read once and kept by the browser, so that a press loads the entry alone.
+  entryPage(id: string): string {
+    const { title, chapter, body } = this.reading.page(id);
+    return this.leaf(`${title} · ${chapter.title} · ${EncyclopediaHtml.title}`, body, { current: chapter.id,
+      styles: `<link rel="stylesheet" href="entry.css"><style>${EncyclopediaContents.inked}</style>`,
+      script: '<script src="entry.js"></script>' });
+  }
+  static entryFiles(): Record<'entry.css' | 'entry.js', string> {
+    return { 'entry.css': EncyclopediaHtml.styles,
+      'entry.js': `${EncyclopediaHtml.rail}${EncyclopediaReading.carried}${EncyclopediaPeeks.script}` };
+  }
+  private read?: EncyclopediaReading;
+  get reading(): EncyclopediaReading { return this.read ??= new EncyclopediaReading(this.book.chapters, this); }
+  private static get styles(): string {
+    return `${Folio.book}${Folio.plates}${EncyclopediaHtml.css}${EncyclopediaShelf.css}${EncyclopediaIndex.css}${
+      EncyclopediaPeeks.css}${ManualType.css}${PrintedIndex.css}`;
+  }
+  private leaf(title: string, body: string, set: { current?: string | undefined; styles: string; script: string;
+    early?: string }): string {
+    // Its head on the table, as the Book's is: the way back to the game (said plainly, never the game's name on every
+    // page: OR-8549), then its pages; opened over the game (.within), the way back asks the game to put it away.
+    return '<!doctype html>\n<html lang="en"><head><meta charset="utf-8">'
+      + `<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="${Folio.ink.table}">`
+      + `<title>${EncyclopediaHtml.esc(title)}</title>${set.styles}<script>${EncyclopediaHtml.within}${set.early ?? ''}</script></head>`
+      + `<body>${Folio.keys}<header class="head"><a class="back-to" href="../index.html"><span class="back-sign" aria-hidden="true">${
+        Signs.whither.Out}</span>The game</a>${this.tabs(set.current)}</header>`
+      + `<div class="leaf"><div class="folio">${body}</div></div>${this.peeks.json(body)}${set.script}</body></html>\n`;
+  }
+  // The tabs of the book one is in (a book's page, or a chapter's): the way out to the question, then its subjects.
+  private readonly tabbed = new Map<string, string>();
+  private tabs(current = ''): string {
+    const kept = this.tabbed.get(current);
+    if (kept) { return kept; }
     const book = current ? EncyclopediaBooks.byId(current) ?? EncyclopediaBooks.book(current) : undefined;
     const subjects = book ? book.chapters.flatMap(id => this.book.chapters.filter(c => c.id === id)) : [];
     const home = `<a class="sheet-key book-home" href="index.html" aria-label="${Identity.books}"${current ? ''
       : ' aria-current="page"'}>${Emblems.svg('the_book')}<span>${Identity.books}</span></a>`;
     const nav = [...book ? [EncyclopediaHtml.tab(`${book.id}.html`, book.title, current === book.id)] : [],
       ...subjects.map(c => EncyclopediaHtml.tab(`${c.id}.html`, c.title, c.id === current))].join('');
-    // Its head on the table, as the Book's is: the way back to the game (said plainly, never the game's name on every
-    // page: OR-8549), then its pages; opened over the game (.within), the way back asks the game to put it away.
-    return '<!doctype html>\n<html lang="en"><head><meta charset="utf-8">'
-      + `<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="${Folio.ink.table}">`
-      + `<title>${EncyclopediaHtml.esc(title)}</title><style>${Folio.book}${Folio.plates}${EncyclopediaHtml.css}${
-        EncyclopediaShelf.css}${EncyclopediaIndex.css}${EncyclopediaPeeks.css}${ManualType.css}${PrintedIndex.css}</style>`
-      + `<script>${EncyclopediaHtml.within}</script></head><body>${Folio.keys}`
-      + `<header class="head"><a class="back-to" href="../index.html"><span class="back-sign" aria-hidden="true">${
-        Signs.whither.Out}</span>The game</a><nav class="book-rail" aria-label="Chapters">${home}${nav && `<div class="sheets">${nav}</div>`}</nav></header>`
-      + `<div class="leaf"><div class="folio">${body}</div></div>`
-      + `${this.peeks.json(body)}<script>${PrintedIndex.script}${EncyclopediaIndex.script}${EncyclopediaReading.script}${EncyclopediaHtml.script}${
-        EncyclopediaPeeks.script}</script></body></html>\n`;
+    const made = `<nav class="book-rail" aria-label="Chapters">${home}${nav && `<div class="sheets">${nav}</div>`}</nav>`;
+    this.tabbed.set(current, made);
+    return made;
   }
   // The opening page asks which book (OR-8503: EncyclopediaShelf), then holds the search over every entry, for
   // whoever would look one thing up; the books' contents are each book's own page.
   landing(): string {
-    const index = [...this.where].map(([id, w]) => [w.title, w.kind ?? '', EncyclopediaWords.leaf(id, w.chapter)]);
+    const index = [...this.where].map(([id, w]) => [w.title, w.kind ?? '', EncyclopediaWords.leaf(id)]);
     const body = `<main class="landing">${this.shelf.question()}`
       + '<input type="search" id="find-all" placeholder="Or look something up" aria-label="Look something up">'
       + '<ol id="found" hidden></ol>'
@@ -101,7 +130,7 @@ export class EncyclopediaHtml implements EntryInks {
   // An entry in its listing, its name the way to its own page, as a reference's names are (OR-8655).
   private listed(e: Entry): string {
     const href = EncyclopediaWords.leaf(e.id);
-    return this.entry(e).replace(/<h3>([\s\S]*?)<\/h3>/, (_, named: string) =>
+    return this.article(e).replace(/<h3>([\s\S]*?)<\/h3>/, (_, named: string) =>
       `<h3><a class="entry-name" href="${href}">${named}</a></h3>`);
   }
   // A listing in the manual's spreads (EncyclopediaManual.spreads, OR-9620), a long entry's run on.
@@ -147,17 +176,23 @@ export class EncyclopediaHtml implements EntryInks {
       + (s.sections ?? []).map(x => this.section(x, depth + 1)).join('') + '</section>';
   }
   private table(t: Table, subject: string): string {
-    const rows = t.rows.map((r, i) => {
+    const rows = t.rows.map((_, i) => {
       const id = t.ids?.[i], at = id ? ` id="${HandbookHtml.anchor(id)}"` : '';
-      const name = EncyclopediaHtml.esc(r[0] ?? '');
-      const label = `${EncyclopediaContents.mark(t.categories?.[i])}${
-        id ? `<a href="${EncyclopediaWords.leaf(id)}">${name}</a>` : name}`;
+      const [label, ...cells] = this.cells(t, i, true);
       const head = t.rowHeaders ? `<th scope="row">${label}</th>` : `<td>${label}</td>`;
-      return `<tr class="item"${at}>${head}` + r.slice(1).map(c => `<td>${
-        EncyclopediaWords.inline(c, this.where, 'table in the encyclopedia')}</td>`).join('') + '</tr>';
+      return `<tr class="item"${at}>${head}${cells.map(c => `<td>${c}</td>`).join('')}</tr>`;
     }).join('');
-    return `<div class="scroll" style="--tall:${EncyclopediaManual.rows(t.rows)}" tabindex="0" role="region" aria-label="${EncyclopediaHtml.esc(subject)}"><table><thead><tr>${t.head.map(h => `<th scope="col">${EncyclopediaHtml.esc(h)}</th>`).join('')}`
-      + `</tr></thead><tbody>${rows}</tbody></table></div>`;
+    return `<div class="scroll" style="--tall:${EncyclopediaManual.rows(t.rows)}" tabindex="0" role="region" aria-label="${EncyclopediaHtml.esc(subject)}"><table>${
+      this.heads(t)}<tbody>${rows}</tbody></table></div>`;
+  }
+  heads(t: Table): string {
+    return `<thead><tr>${t.head.map(h => `<th scope="col">${EncyclopediaHtml.esc(h)}</th>`).join('')}</tr></thead>`;
+  }
+  // A row's cells: its name by its emblem, the way to its own page where it is linked there, then the rest.
+  cells(t: Table, row: number, linked: boolean): string[] {
+    const r = t.rows[row]!, id = t.ids?.[row], name = EncyclopediaHtml.esc(r[0] ?? '');
+    return [`${EncyclopediaContents.mark(t.categories?.[row])}${id && linked ? `<a href="${EncyclopediaWords.leaf(id)}">${name}</a>` : name}`,
+      ...r.slice(1).map(c => EncyclopediaWords.inline(c, this.where, 'table in the encyclopedia'))];
   }
   // A people's, a calling's, a way's or a kind of life's emblem beside its name, drawn as creation and play draw it
   // (the owner, 5 November: the Encyclopedia teaches the same signs); a spell's, its school's or domain's (OR-92).
@@ -186,12 +221,15 @@ export class EncyclopediaHtml implements EntryInks {
     return drawn ? EncyclopediaContents.mark(drawn.id)
       : EncyclopediaHtml.emblem(id, className);
   }
-  // Every entry set by the one anatomy (EncyclopediaEntry), whatever it is an entry of.
+  // Every entry set by the one anatomy (EncyclopediaEntry), whatever it is an entry of; its trial under it, where it
+  // can be fought.
   private setter?: EncyclopediaEntry;
-  private entry(e: Entry): string {
-    const html = (this.setter ??= new EncyclopediaEntry(this)).html(e);
-    if (!this.trials || !BookBattle.supports(e.id)) { return html; }
-    return html.replace('</article>', () => EncyclopediaTrials.html(e.id) + '</article>');
+  private get anatomy(): EncyclopediaEntry { return this.setter ??= new EncyclopediaEntry(this); }
+  private trial(e: Entry): string { return this.trials && BookBattle.supports(e.id) ? EncyclopediaTrials.html(e.id) : ''; }
+  article(e: Entry): string { return this.anatomy.html(e).replace('</article>', () => this.trial(e) + '</article>'); }
+  parts(e: Entry): EntryParts {
+    const p = this.anatomy.parts(e);
+    return { ...p, after: p.after + this.trial(e) };
   }
   mark(id: string): string { return EncyclopediaHtml.named(id); }
   rule(text: string): string {
@@ -312,21 +350,27 @@ th { font: 700 11.5px/1.4 var(--told); letter-spacing: .07em; text-transform: up
 ${EncyclopediaManual.css}
 .entry-asked #book { display: none; }
 `;
-  // The search: on a chapter page, entries and rows hide as you type; on the title page, every entry by its name.
-  static readonly script = `
+  // The open chapter in view where the chapters run past the bar's width (a tablet's, a phone's: OR-1085), and again
+  // once the faces have come, which change the tabs' widths (a small page is read before them).
+  static readonly rail = `
 (() => {
-  // The open chapter in view where the chapters run past the bar's width (a tablet's, a phone's: OR-1085).
   const open = document.querySelector('.head .sheets a[aria-current]'), nav = open && open.parentElement;
-  if (nav && nav.scrollWidth > nav.clientWidth) {
+  const centred = () => {
+    if (!nav || nav.scrollWidth <= nav.clientWidth) { return; }
     nav.scrollLeft += open.getBoundingClientRect().left - nav.getBoundingClientRect().left - (nav.clientWidth - open.offsetWidth) / 2;
-  }
+  };
+  centred(); document.fonts.ready.then(centred);
+})();
+`;
+  // The search: on a chapter page, entries and rows hide as you type; on the title page, every entry by its name.
+  static readonly script = `${EncyclopediaHtml.rail}
+(() => {
   const contents = document.getElementById('chapter-contents');
   if (contents && matchMedia('(max-width: 1024px)').matches) { contents.open = false; }
   const find = document.getElementById('find');
   const asked = new URLSearchParams(location.search);
-  const entry = EncyclopediaReading.find(asked.get('entry') || '');
+  if (EncyclopediaReading.taken(asked)) { return; }
   document.documentElement.classList.remove('entry-asked');
-  if (entry && EncyclopediaReading.read(entry)) { return; }
   if (find) { EncyclopediaIndex.bind(find, document.getElementById('book'), asked.get('find')); }
   const all = document.getElementById('find-all'), found = document.getElementById('found');
   const noResults = document.getElementById('no-results');
@@ -345,7 +389,7 @@ ${EncyclopediaManual.css}
     });
     // Opened from the game at an entry (?id=item-lantern) or a name (?q=lantern): to the entry, or its search.
     const id = asked.get('id'), q = asked.get('q');
-    const at = id && index.find(([, , href]) => href.endsWith('?entry=' + encodeURIComponent(id)));
+    const at = id && index.find(([, , href]) => href === id + '.html');
     if (at) { location.replace(at[2]); }
     else if (q || id) { all.value = q || id.replace(/^[a-z]+-/, '').replace(/-/g, ' '); all.dispatchEvent(new Event('input'));
       all.scrollIntoView({ block: 'start' }); }

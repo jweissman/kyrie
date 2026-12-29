@@ -148,10 +148,25 @@ Feature: The Book that grows to hold skills, abilities, perks, knowledge, a comp
       do not say
     When: M22-beta, World
 
-  Scenario: asks every entry it links to (?entry=) of a page that reads it as an entry
+  Scenario: leads every link to an entry to that entry's own page, and to every entry there is one
     Spec: test/small/encyclopedia-reading.test.ts
     In: the book apart's links
-    Test: asks every entry it links to (?entry=) of a page that reads it as an entry
+    Test: leads every link to an entry to that entry's own page, and to every entry there is one
+
+  Scenario: gives a pressed link the entry alone, never its chapter
+    Spec: test/small/encyclopedia-reading.test.ts
+    In: the book apart's links
+    Test: gives a pressed link the entry alone, never its chapter
+
+  Scenario: sets an entry among those it stands among, and a weapon beside its like
+    Spec: test/small/encyclopedia-reading.test.ts
+    In: the book apart's links
+    Test: sets an entry among those it stands among, and a weapon beside its like
+
+  Scenario: takes an old address of an entry, of its chapter, to its page
+    Spec: test/small/encyclopedia-reading.test.ts
+    In: the book apart's links
+    Test: takes an old address of an entry, of its chapter, to its page
 
   @OR-11470 @P1 @requirement
   Scenario: Every entry of the books is set by one anatomy
@@ -459,6 +474,12 @@ Feature: The Book that grows to hold skills, abilities, perks, knowledge, a comp
       Next after them, the entries nobody has come to: with none sent, spells are ready on a phone in 792 ms and arms in 745;
       and the filter's first letter, which makes a row for every entry that has it. Without the words of the cards that open
       beside a link, or the drawn marks, little changed. Scrolled, no frame took over 32 ms and the middle one took 17, so
-      the page has no need to have its rows made by script as they come into view
+      the page has no need to have its rows made by script as they come into view.
+      Mended since, each read again beside the page as it was, turn about, three times each way:
+      (1) Every entry has a page of its own, written at the build (ability-fireball.html, 4 KB at the middle of them and 22 KB
+      at the most), and the styles and script such pages share are a file kept by the browser. A spell pressed in its chapter
+      sends 12 KB where it sent 155, sets out 88 elements where it read 18,732, and is ready in 32 ms where it was 142, on a
+      phone in 115 where it was 544. A thing in the pack, asked of the front door, is read on a phone in 283 ms where it was
+      807, and a name linked in a scene goes past the front door to its entry. The site is 3,144 files and 13 MB the larger
     Status: open (28 Dec)
     When: M22-beta, Game
