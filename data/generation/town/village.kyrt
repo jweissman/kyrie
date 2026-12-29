@@ -98,8 +98,23 @@
   Entity {t}_crypt_told: fact "Whoever clears the crypt under the church of {town} may keep all they can carry out of it.".
   Initially Assert leadsTo({t}_crypt_told, {t}_crypt). Initially Assert bringsUp({t}_priest, {t}_crypt_told).
   Query {t}_crypt_untold() means alert({t}_priest) and at({t}_priest, {t}_shrine) and not hostile({t}_priest, party) and not knows(party, {t}_crypt_told) and not been(party, {t}_crypt).
-  Rule {t}_crypt_called when at(party, {t}_green) and {t}_crypt_untold() says "{{t}_priest}, who keeps the church, calls you over to its door. '{heard} Clear it out and keep all you can carry: the founder was buried with his silver.'" teaches {t}_crypt_told { Assert toldBy(party, {t}_priest, {t}_crypt_told). }
-  Rule {t}_crypt_asked when at(party, {t}_shrine) and {t}_crypt_untold() says "{{t}_priest} points you to the trapdoor. '{heard} Clear it out and keep all you can carry: the founder was buried with his silver.'" teaches {t}_crypt_told { Assert toldBy(party, {t}_priest, {t}_crypt_told). }
+  // Said to somebody, by what they are: three tellers of three were given a cleric's life, and told of "a traveller"
+  // (OR-13508). A calling with no word of its own here (a house's heir) is called over without one.
+  Entity {t}_crypt_asking: fact "{heard} Clear it out and keep all you can carry: the founder was buried with his silver.".
+  Kind {t}_hail. Relation {t}_hails(callingkind, {t}_hail).
+  Entity {t}_hail_warrior: {t}_hail "A warrior! I had asked for one.". Initially Assert {t}_hails(calling_warrior, {t}_hail_warrior).
+  Entity {t}_hail_mage: {t}_hail "A mage! Do not burn anything.". Initially Assert {t}_hails(calling_mage, {t}_hail_mage).
+  Entity {t}_hail_thief: {t}_hail "A thief! For once it is allowed.". Initially Assert {t}_hails(calling_thief, {t}_hail_thief).
+  Entity {t}_hail_cleric: {t}_hail "A cleric! You will know the words.". Initially Assert {t}_hails(calling_cleric, {t}_hail_cleric).
+  Entity {t}_hail_ranger: {t}_hail "A ranger! It has not gone far.". Initially Assert {t}_hails(calling_ranger, {t}_hail_ranger).
+  Entity {t}_hail_monk: {t}_hail "A monk! Mind your feet.". Initially Assert {t}_hails(calling_monk, {t}_hail_monk).
+  Entity {t}_hail_bard: {t}_hail "A bard! Do not wake the rest.". Initially Assert {t}_hails(calling_bard, {t}_hail_bard).
+  Entity {t}_hail_mystic: {t}_hail "A mystic! You knew I would ask.". Initially Assert {t}_hails(calling_mystic, {t}_hail_mystic).
+  Entity {t}_hail_commoner: {t}_hail "You have worked for a living.". Initially Assert {t}_hails(calling_commoner, {t}_hail_commoner).
+  Query {t}_hailed(hail: {t}_hail) means memberOf(?m, party) and not companion(?m) and hasCalling(?m, ?k) and {t}_hails(?k, hail).
+  Rule {t}_crypt_hailed when at(party, {t}_green) and {t}_crypt_untold() and {t}_hailed(?hail) once says "{{t}_priest}, who keeps the church, calls you over to its door. '{?hail} {{t}_crypt_asking}'" teaches {t}_crypt_told { Assert toldBy(party, {t}_priest, {t}_crypt_told). }
+  Rule {t}_crypt_called when at(party, {t}_green) and {t}_crypt_untold() and not {t}_hailed(?hail) says "{{t}_priest} calls you over. '{{t}_crypt_asking}'" teaches {t}_crypt_told { Assert toldBy(party, {t}_priest, {t}_crypt_told). }
+  Rule {t}_crypt_asked when at(party, {t}_shrine) and {t}_crypt_untold() says "{{t}_priest} points you to the trapdoor. '{{t}_crypt_asking}'" teaches {t}_crypt_told { Assert toldBy(party, {t}_priest, {t}_crypt_told). }
   // Whoever keeps the church hears that the beast is dead, and puts the bone-house straight behind the company: what it
   // did is seen by somebody, and the room it comes back through is another than it left.
   Entity {t}_crypt_quiet: fact "The bone-house under the church of {town} is quiet again.".

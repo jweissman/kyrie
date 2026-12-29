@@ -3155,6 +3155,7 @@
     "test/small/who-hears.test.ts": 2800,
     "test/first-town-found.test.ts": 6890,
     "test/founders-bushel.test.ts": 5340,
+    "test/calling-hailed.test.ts": 4200,
     "test/somebody-behind.test.ts": 4600,
     "test/small/each-creature.test.ts": 2300,
     "test/a-keeper-out.test.ts": 3225,

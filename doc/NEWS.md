@@ -656,6 +656,8 @@ unchanged: would a player willingly make a fifth expedition?
 - **Only a great enemy fills the page.** A dragon has its whole height, and so has a bear that meets you alone; a beetle
   by itself is a card, as each of three is (OR-13519, DR-547).
 - **The company stands close together,** shoulder to shoulder, in a fight, in a rehearsal and over a sheet (OR-13515).
+- **You are greeted as what you are:** whoever keeps the village's church calls you over by your calling, before you have
+  said a word: "A mage! Do not burn anything." (OR-13508).
 
 ## Next to land
 
