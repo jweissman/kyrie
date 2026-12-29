@@ -3,6 +3,7 @@
 One line for each version of the package's public surface (exports.json, held by test/public-exports), newest first. A
 minor version took something away or changed it; a patch only added.
 
+- 0.28.0: an effect can require armour, divide duration or limit a group by Hit Dice. A successful save can still deal a separate damage roll.
 - 0.27.0: a spell group may add its chosen subject to a level allowance or take companions across ranks.
 - 0.26.7: `strongAt(giver, element, place)` is a measure worked out as it is read (`Spreading`): how strong what somebody gives off (`gives`), or what is loose in a place (`exposedTo`), is at another place, weaker by each way and twice so by a shut one; and a line may stand `beside ?w`, a way its condition finds, as it may `at ?p` or `near ?x`.
 - 0.26.6: a script's cast may say the pronoun of somebody who has no page of their own (`cast: brazier (the Brazier, she)`), who had been "they" in every line; a Rule told before it says when it holds, and a measure asked of somebody where it is nobody's, are each refused with how it is written; a script's line may be opened by the hero's own word (`[high verve]`, `[low cunning]`).

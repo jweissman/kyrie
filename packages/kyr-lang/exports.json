@@ -1,5 +1,5 @@
 {
- "version": "0.27.0",
+ "version": "0.28.0",
  "world": {
   "ActFinds": "class { static bound, static found, static of, static said, static unclear, static written }",
   "AimWords": "class { static doing, static meant, static title, static verbs }",
@@ -116,7 +116,7 @@
   "DiscoveryDefinition": "interface { deniedBy?, found?, id, knownBy?, sources, text }",
   "Earned": "class { static act, static every, static grant, static has, static lenses, static now, static of, static perks, static surfaces }",
   "Earning": "interface { learning, level?, own?, perks? }",
-  "Effect": "type EffectBody & { during?: [ number, number ]; when?: string; save?: Save; onResist?: 'half' | 'negate'; targetTrait?: string; targetWithoutTrait?: string; targetWithoutRace?: string; lowering?: Change; count?: Amount; hitDice?: number; rolledHitDice?: Amount; group?: { creaturesPerLevel: number; } | { levelsPerCreature: number; plusCaster?: true; plusPrimary?: true; } | { limit: number; } | { hitPoints: number; } | { hitDicePerLevel: number; atLeastOne?: true; } | { all: true; acrossRanks?: true; }; targetHitDice?: { min?: number; max?: number; casterMinus?: number; }; targetHp?: { min?: number; max?: number; }; targetWithoutStatus?: string; chain?: { count: Amount; ratio: number; }; touch?: 'melee' | 'ranged'; triggers?: false; }",
+  "Effect": "type EffectBody & { during?: [ number, number ]; when?: string; save?: Save; onResist?: 'half' | 'negate'; targetTrait?: string; targetArmor?: string; targetWithoutTrait?: string; targetWithoutRace?: string; lowering?: Change; count?: Amount; splitVolley?: true; hitDice?: number; rolledHitDice?: Amount; group?: { creaturesPerLevel: number; } | { levelsPerCreature: number; plusCaster?: true; plusPrimary?: true; } | { limit: number; } | { hitPoints: number; } | { hitDicePerLevel: number; atLeastOne?: true; } | { all: true; acrossRanks?: true; divideDuration?: true; }; targetHitDice?: { min?: number; max?: number; casterMinus?: number; }; targetHp?: { min?: number; max?: number; }; targetWithoutStatus?: string; chain?: { count: Amount; ratio: number; }; touch?: 'melee' | 'ranged'; triggers?: false; }",
   "EndingOrder": "class { static asks, static contest, static rank, static rivals, static shuts, static within }",
   "EndingSpec": "interface { also?, id, over?, text, title, when }",
   "Endings": "class { static actions, static also, static besides, static besidesOf, static concluded, static concludedAt, static lower, static over, static parse, static rank, static reached, static tail, static tellsBesides, static when, static words }",
@@ -241,7 +241,7 @@
   "RouteSpec": "interface { actors, id, legs, priority, span?, when? }",
   "Routes": "class { static actions, static anywhere, static company, static company_aim, static from, static head, static hour, static leg, static legs, static lower, static parse, static place, static priority, static second }",
   "Said": "interface { forms?, time, words }",
-  "Save": "type { stat?: string; kind?: string; difficulty: Amount; success?: 'negate' | 'half'; again?: true; lesser?: number; lesserStatus?: string; leaveOne?: true; }",
+  "Save": "type { stat?: string; kind?: string; difficulty: Amount; success?: 'negate' | 'half'; again?: true; lesser?: number; lesserStatus?: string; harm?: { amount: Amount; damageType: string; }; leaveOne?: true; }",
   "SceneAct": "interface { line, text }",
   "SceneCast": "class { static ancestries, static callings, static counts, static cry, static levels, static lines, static lower, static tempers, static untempered }",
   "SceneCounts": "interface { fenceLines, fences, files, inline, lines, pages }",

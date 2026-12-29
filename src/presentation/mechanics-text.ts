@@ -178,7 +178,9 @@ export class MechanicsText {
     const outcome = EffectSummary.outcome(save);
     const quality = this.quality(save.stat ?? save.kind ?? 'magic');
     const again = save.again ? ', and is made again on each turn it holds, a success ending it' : '';
-    if (actor === null) { return `the save ${outcome}${again}`; }
+    if (actor === null) {
+      return save.again ? `the save ${outcome}. Retry each turn` : `the save ${outcome}`;
+    }
     return `${this.an(quality)} save against ${this.amount(save.difficulty, actor)} ${outcome}${again}`;
   }
   // How a condition a damage type sets off is warded off (Orsino's status triggers: one save, against 15).
