@@ -4198,6 +4198,18 @@ back:
 
 Source: asks/2026-12-29-the-first-hex.md. Settles: DR-039, DR-166, DR-258. Capability: II-world/country.feature. Rows: OR-13615, OR-13616.
 
+### DR-591 · A talk's rows are with the person it is with · 2026-12-29 · active
+
+"It feels like I can select an option and suddenly I'm talking to someone else." The lead's call, which can be taken back:
+
+- **No row of a talk opens a talk with somebody else,** nor does an act of theirs, whether the aim leads to them or not.
+  They are met on the place's own page, one press of the × away, where the aim's gold is on them.
+- **The way on from a talk stays** where it is a thing to do or a way to go (OR-13285): it is plainly not said to anybody.
+- **No heading stands over the rows of a talk.** What is said above them tells whether a question was put.
+
+Source: asks/2026-12-29-your-answer.md. Adds to: DR-332, DR-008. Capability: I-play/talk-focus.feature. Rows: OR-13617,
+OR-13618, OR-13620.
+
 ## Done
 
 Met and closed; kept as one line each for the record.

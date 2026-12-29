@@ -560,3 +560,35 @@ Feature: Conversation held to its focus
     Status: closed (29 Dec, keepers-pins-1229): the aim's question is not let go while the page has a row to spare
       (Affordances), and has that row before any other colour (TalkPages.promised)
     When: M22-beta, Game
+
+  @OR-13617 @P2 @requirement
+  Scenario: A row of a talk is said to the person the talk is with
+    Wanted: a row pressed in a talk opened a talk with somebody else, whom the aim led to | the owner, 29 December: "I can
+      select an option and suddenly I'm talking to someone else"
+    Spec: test/small/talk-over.test.ts
+    In: the rows of a talk
+    Test: are never a talk with somebody else, whom the place's own page leads to
+    Status: closed (29 Dec, talk-1229): a row that opens a talk with somebody else is not lent to a talk; whom the aim led
+      to is on the place's own page, in its gold (TalkOnward, DR-591)
+    When: M22-beta, Game
+
+  @OR-13618 @P2 @requirement
+  Scenario: No heading stands over what may be said
+    Wanted: "Your answer" stood over the rows of a talk, whether or not a question had been put | the owner, 29 December:
+      "it's not always a question?"
+    Spec: test/grave-browser.test.ts
+    In: a grave act on the page
+    Test: shows the answers to a question put, as answers
+    Status: closed (29 Dec, talk-1229): "Your answer" is gone from over the rows of a talk; a question put is read in what
+      they said above the rows
+    When: M22-beta, Game
+
+  @OR-13620 @P2 @requirement
+  Scenario: The page shows plainly that a talk has ended
+    Wanted: a talk ends with the last thing said in it, and the place's own rows then stand under that last answer, so that
+      the next thing pressed is somebody else's or nobody's | the owner, 29 December: "it feels like conversation is
+      jumbled now"
+    How: keep the last answer and one row that goes back to the place, or turn the page to the place's own scene at once;
+      looked at in pictures at 1280 and 390 before it is chosen
+    Status: open (29 Dec)
+    When: M22-beta, Game

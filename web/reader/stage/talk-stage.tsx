@@ -88,10 +88,9 @@ export class TalkStage {
                     Ice's 10: three answers to Callow's question had stood among the rest, as topics). */}
                 {q.owed && <ol className="replies owed" aria-label="Hear them out"><TalkStage.Reply choice={q.owed}
                   draw={draw} number={1} /></ol>}
-                {q.answers.length > 0 && <><p className="answering">Your answer</p>
-                  <ol className="replies answers" aria-label="Your answer">{q.answers.map((c, i) => <TalkStage.Reply
-                    key={c.id} choice={c} draw={draw} number={o + i + 1} leaves={drawn(c)} gilded={gilded}
-                    depth={q.depths?.[c.id]} />)}</ol></>}
+                {q.answers.length > 0 && <ol className="replies answers" aria-label={`Say to ${name}`}>
+                  {q.answers.map((c, i) => <TalkStage.Reply key={c.id} choice={c} draw={draw} number={o + i + 1}
+                    leaves={drawn(c)} gilded={gilded} depth={q.depths?.[c.id]} />)}</ol>}
                 {/* Trade in the aim's gold where what the aim asks of them is had in trade (a sale, to the debtor home
                     with what would fetch coin: Mission 20). */}
                 <TalkStage.Topics draw={draw} name={name} shown={q.shown} first={a + 1} spent={spent} opened={opened}

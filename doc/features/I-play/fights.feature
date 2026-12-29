@@ -1788,3 +1788,14 @@ Feature: Fights that cost
     How: data/generation/town/village.kyrt; scripts/first-hour-fights.ts --village
     Status: open (29 Dec)
     When: M22-beta, Game
+
+  @OR-13619 @P2 @defect
+  Scenario: The kite under the church is a first foe like the others
+    Wanted: the kite that took the cat's place was called a hard fight to a lone warrior, and the aim's gold stopped before
+      it (pufopude, the brothers' letter) | main's whole suite, 29 December (run 52629107360)
+    Spec: test/features/world/gold-past-the-errand.pin.test.ts
+    In: World › Gold past the errand
+    Test: leads the jar of day from the shrine to the stair under the fallen stones by gold, at every place on the way
+    Status: closed (29 Dec, first-foe-1229): the kite wore hide and had its scores rolled; it has a bird's stat block as the
+      owl and the raven do, and a lone warrior is told the fight should be won, so the gold goes on past it
+    When: M22-beta, Game

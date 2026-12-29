@@ -37,6 +37,10 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 - **High, purged of the gross** (DR-589): the church's buried cat is no first foe any more, and a kite nests in the crypt
   in stolen altar-cloths; some thirty lines of rot, slime and spilled insides are written again as dread.
 - **Smoor and Kettlewarm each send a witness** to the Empty Seat, as every other province does (OR-13611).
+- **What is said in a talk is said to whoever the talk is with** (DR-591): no row of it opens a talk with somebody else,
+  and no heading stands over the rows.
+- **The kite is a fair first fight** to a hero alone (OR-13619).
+- **The paintings wanted** are counted again, the most wanted first ([the list](design/paintings-needed.md)).
 
 ## Next to land
 
