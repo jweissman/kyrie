@@ -535,6 +535,10 @@ unchanged: would a player willingly make a fifth expedition?
 - **One of the company who means to go says so first,** an hour before, and a journey stops for what they ask; the town
   speaks of them afterwards as having been with you (OR-13341 to OR-13345).
 - **Every way out of a place stands behind one row,** More ways…, but those the page leads with (OR-13415).
+  fit one question (OR-13419).
+- **A room under the ground is two pages at most.** Near half of them had been three to six. A chest or a pack is one row,
+  which asks what you take out of it or leave in it; a prize you can see is on the first page; and where there is more to
+  do than two pages hold, "More to do here…" names the rest (OR-13261).
 
 ## Next to land
 

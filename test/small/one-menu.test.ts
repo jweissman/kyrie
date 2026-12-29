@@ -5,6 +5,7 @@ import { TimeRow } from '../../src/frame/time-row';
 import { ChoiceKind } from '../../src/presentation/choice-kind';
 import { PlaceQuestion } from '../../src/frame/place-question';
 import type { Frame } from '../../src/creation/protocol';
+import { AskedRows } from '../support/asked-rows';
 import { MenuCensus } from '../support/menu-census';
 
 // One page, one menu, strict four (the owner's playtest of 27 November, OR-1490): the yard of test/small/offer-page,
@@ -63,6 +64,7 @@ describe('the place at rest', () => {
       expect(q.rows.at(-1)?.id).toBe(PlaceQuestion.back);
       expect(q.rows.slice(0, -1).filter(r => r.id.startsWith('place:kind:') || /^focus:page:/.test(r.command ?? '')))
         .toEqual([]);
+      AskedRows.whole(framed, q.rows.filter(r => r.id !== TimeRow.id)).forEach(r => seen.add(r.id));
       q.rows.forEach(r => { seen.add(r.id); labels.push(r.label); });
       headings.push(...(q.groups ?? []).map(g => g.label));
     }
