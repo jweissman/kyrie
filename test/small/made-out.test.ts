@@ -39,8 +39,7 @@ const start = async (classId: string, more?: string) => {
   await t.perform('go(t__way_in,t__passage)');
   return t;
 };
-const come = async (classId: string) => {
-  const t = await start(classId);
+const shown = (t: Tiny) => {
   const p = SceneTold.of({ screen: t.screen, leaf: t.leaf, subjects: [] }).find(x => x.kind === 'setting')!;
   return { terminal: drawn(t), page: p.lines.map(l => Typography.curl(l)),
     held: p.held.join(' ') };
@@ -48,7 +47,7 @@ const come = async (classId: string) => {
 
 describe('a trap made out as it is come to', () => {
   it('is told by what it is, and its sign kept for a look', async () => {
-    const { terminal, page, held } = await come('cleric');
+    const { terminal, page, held } = shown(await start('cleric'));
     for (const lines of [terminal, page]) {
       expect(lines.join(' ')).not.toContain(sign);
       expect(lines.filter(l => l.includes(known) && l.includes(' it out.'))).toHaveLength(1);
@@ -56,12 +55,17 @@ describe('a trap made out as it is come to', () => {
     }
     expect(held).toContain(sign);
   });
-  it('is told by its sign to whoever cannot read it', async () => {
-    const { terminal, page } = await come('warrior');
+  // "A wire runs low across the way", in a hall of four ways: the player could not tell which (OR-12469).
+  it('is told by its sign to whoever cannot read it, and by the name of its way from either end', async () => {
+    const t = await start('warrior', 'Passage round "the way round" is path between mouth and hall.');
+    const { terminal, page } = shown(t);
     for (const lines of [terminal, page]) {
       expect(lines.join(' ')).toContain(sign);
       expect(lines.join(' ')).not.toContain(known);
     }
+    await t.perform('go(t__way_in,t__mouth)');
+    await t.perform('go(t__round,t__hall)');
+    expect(t.screen.observed.map(o => o.text)).toContain(sign);
   });
   // The candle in the barrow's first passage (OR-12581): the passage, its sign, the glyph and whose lore it was had
   // been a line each, four of a screen's seven.
@@ -78,19 +82,10 @@ describe('a trap made out as it is come to', () => {
     }
   });
 });
-// "A wire runs low across the way", in a hall of four ways: the player could not tell which (OR-12469).
 describe('a trap on a way', () => {
   const lines = (trapped: string[]) => trapped.filter(l => / State primed | Observe hall_snare_(read|knew) | Discovery /
     .test(l));
-  it('is told by the name of its way, from either end of it', async () => {
-    const t = await start('warrior', 'Passage round "the way round" is path between mouth and hall.');
-    const told = () => t.screen.observed.map(o => o.text);
-    expect(told()).toContain(sign);
-    await t.perform('go(t__way_in,t__mouth)');
-    await t.perform('go(t__round,t__hall)');
-    expect(told()).toContain(sign);
-  });
-  it('is so told whatever the trap, and with the ends of its way only where others there have its name', () => {
+  it('is told by its way whatever the trap, and with the ends of its way only where others there have its name', () => {
     const kinds = new Map(RegionMarvels.traps.map(([, t]) => [t.mechanism, t]));
     expect(kinds.size).toBeGreaterThan(4);
     for (const of of kinds.values()) {
