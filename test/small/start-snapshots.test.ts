@@ -33,11 +33,14 @@ const party = [{ name: 'Wenna', raceId: 'human', classId: 'warrior' },
 const begun = () => PlaySession.start('test/fixtures/ford-road/campaign.json', 'snapshot', NodeBundleSource.shared,
   party);
 const ask = ['ford-road', party];
-// The first screen, and how a fight with each of the world's others would go.
+// The first screen, and how a fight with each of the world's others would go: told whole, and each question of it that
+// a page asks alone, by as few of its fights as settle that (OR-13480).
+const verdicts = ['asks', 'coming', 'fells', 'beyond', 'doubted', 'outclassed'] as const;
 const warned = ({ campaign }: PlaySession) => {
   const { inhabitants, partyIds } = campaign.readout;
   const others = Object.entries(inhabitants).filter(([, who]) => !partyIds.some(id => who.includes(id)));
-  return [ScreenModel.build(campaign).prose, others.map(([band]) => DangerSense.reckon(campaign, band)?.text)];
+  return [ScreenModel.build(campaign).prose, others.map(([band]) => [...verdicts.map(of =>
+    DangerSense.open(campaign, of, band).answer()), DangerSense.reckon(campaign, band)?.text])];
 };
 // A few turns played by what each offers first (its first choice not a way out), each turn's page and digest.
 async function played(session: PlaySession): Promise<string[]> {

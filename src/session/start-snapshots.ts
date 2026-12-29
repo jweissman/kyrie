@@ -13,10 +13,11 @@ export interface SnapshotStore {
 }
 // What a snapshot holds: the start it was made for (its ask, read back and compared, never only hashed) and the game as
 // it stood before its first frame was told.
-// forecasts: what is reckoned already of the fights its first frame warns of, where the maker had it told once beside
-// the game; paintings: who in it hangs in what. Both are worked out of the world alone, and had been most of a first
-// screen (OR-11262: the forecasts, fought out by trial, 0.4 s of it, and the paintings 0.2).
-interface Snapshot extends KeptCheckpoint { version: 5; ask: string; forecasts: WrittenForecast[]; paintings: Hung }
+// forecasts: every answer reckoned already of the fights its first frame warns of (ForecastScopes.written), where the
+// maker had it told once beside the game; paintings: who in it hangs in what. Both are worked out of the world alone,
+// and had been most of a first screen (OR-11262: the forecasts, fought out by trial, 0.4 s of it, and the paintings
+// 0.2).
+interface Snapshot extends KeptCheckpoint { version: 6; ask: string; forecasts: WrittenForecast[]; paintings: Hung }
 
 // A world made ahead (the snapshot start, OR-2710; the owner, 29 November: "with all these framework and language
 // improvements we should start worlds in microseconds"). A world is deterministic by its seed and what it was drawn
@@ -26,7 +27,7 @@ interface Snapshot extends KeptCheckpoint { version: 5; ask: string; forecasts: 
 // in play knows which it was. Which starts are made ahead is the maker's (scripts/start-snapshots.ts), never play's.
 export class StartSnapshots {
   static store?: SnapshotStore;
-  static readonly version = 5;
+  static readonly version = 6;
   // The key of a start: the content hash, then a hash of the ask (its words, in order, as the caller gives them).
   static key(ask: unknown, content: string): string { return `${content}-${this.hash(JSON.stringify(ask))}`; }
   // The game kept for this ask, taken up; or none, and the caller draws it.

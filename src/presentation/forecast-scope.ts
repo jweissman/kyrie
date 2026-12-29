@@ -22,8 +22,9 @@ export interface Scope { owner?: string; game?: string; reckoned: ForecastKept<R
   braced: ForecastKept<Sides>; causes: Map<string, Memo>; weighed: Weighed;
   last?: { seen: string; ours: Creature[]; foes: Creature[]; place: Place; catalog: ItemCatalog; store: CreatureStore;
     muster: Muster; sides: Pick<EncounterParticipant, 'creatureId' | 'team'>[] } }
-// A forecast written out to be kept with its game (a world made ahead: StartSnapshots), its whole key with it.
-export interface WrittenForecast { canon: string; value: Reckoning }
+// What was reckoned of a fight, written out to be kept with its game (a world made ahead: StartSnapshots), its whole
+// key with it: a forecast, or a verdict on it (of).
+export interface WrittenForecast { of: string; canon: string; value: unknown }
 // The forecasts kept for the game reckoned now, and for the last few reckoned beside it, each its own and never read in
 // another. Two games open in one process, each reckoning ahead while its player reads, had each let go what the other
 // had just played, and neither was ever done: a core at full load until the process ended (OR-11338, the specs that
@@ -57,12 +58,24 @@ export class ForecastScopes {
   // What is reckoned of the fights of the game reckoned now, to be kept with it; and given back to it, in whatever
   // process it is taken up: the same fights by the same rules, which number them for themselves (the caller answers
   // for the rules being the same: StartSnapshots, by the content its key carries).
-  written(): WrittenForecast[] { return this.now.reckoned.all(); }
+  // Every answer, whatever was asked (OR-13480): a page asks for a verdict by as few fights as settle it, seldom for
+  // the whole forecast, and with the forecasts alone kept the first page of every world made ahead fought its fights
+  // again, 84 of them, between Play and the first press answered.
+  written(): WrittenForecast[] {
+    return Object.entries(this.now).flatMap(([of, kept]) => ForecastScopes.answers(of, kept)
+      ? kept.all().map(k => ({ of, ...k })) : []);
+  }
   given(kept: readonly WrittenForecast[], rules: number): void {
-    for (const { canon, value } of kept) {
-      const key = ForecastKeys.read(canon, rules);
-      this.now.reckoned.set(ForecastKeys.id(key), ForecastKeys.canonical(key), value);
+    const now: Record<string, unknown> = { ...this.now };
+    for (const { of, canon, value } of kept) {
+      const key = ForecastKeys.read(canon, rules), at = now[of];
+      if (ForecastScopes.answers(of, at)) { at.set(ForecastKeys.id(key), ForecastKeys.canonical(key), value); }
     }
+  }
+  // What is kept for the reckoning's own use, and is no answer: each fight as it was played, and who stood in it.
+  private static readonly working: ReadonlySet<string> = new Set(['tried', 'braced']);
+  private static answers(of: string, kept: unknown): kept is ForecastKept<unknown> {
+    return kept instanceof ForecastKept && !this.working.has(of);
   }
   forget(): void { this.games.clear(); this.said.clear(); this.now = ForecastScopes.fresh(); }
   private static fresh(owner?: string): Scope {
