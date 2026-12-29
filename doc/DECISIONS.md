@@ -4210,7 +4210,7 @@ and of the close, "it would be nice to see if any perf numbers moved in particul
 Source: asks/2026-12-29-close-the-revision.md. Adds to: DR-286, DR-580. Capability: VI-platform/incremental.feature. Rows:
 OR-13586, OR-13587, OR-13588, OR-13589.
 
-### DR-588 · Lessons lead to a summit and can cross schools · 2026-12-28 · active
+### DR-596 · Lessons lead to a summit and can cross schools · 2026-12-28 · active
 
 Give every school and domain a course. Oneiromancy culminates in Greater Wish. Follow subjects
 across schools, starting with Blink and teleportation. Keep a borrowed spell's own classification.

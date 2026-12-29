@@ -17,9 +17,9 @@ describe('Conflict › Fights that cost', () => {
     // which takes from Strength as the centipede's does from Dexterity (OR-10321). Mind Blank now has a hand entry,
     // alongside the two pattern stages, Prescience and negative vigour. Four auras share a guard. Two immunities, a
     // feast and driving rain complete the nine new conditions. Eight confinements and ten other arcane conditions.
-    // Viper venom adds Constitution loss beside the centipede and spider injuries.
+    // Viper venom adds Constitution loss beside the centipede and spider injuries. An edge fresh whetted (OR-13536).
     // The weapon carries a keen edge, disruption or one of four alignments.
-    expect(locals.filter(entry => entry.catalog === 'hand')).toHaveLength(227);
+    expect(locals.filter(entry => entry.catalog === 'hand')).toHaveLength(228);
     for (const id of ['spider_form', 'wolf_form', 'eagle_form']) {
       expect(locals.find(entry => entry.catalog === 'hand' && entry.id === id))
         .toMatchObject({ source: 'arcaneSpell:polymorph' });

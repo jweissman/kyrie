@@ -123,18 +123,9 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 - **A fight without light** (DR-557). Darkness hinders both sides, including creatures called into the fight.
   Seven ancestries and the ghoul fight in the dark. An ooze can also find an invisible foe on the same plane.
 
-- **The loop, for whoever looks about:** coming home on one page, the town's page with what you have begun first, and a
-  talk that costs nothing to leave (DR-508).
-- **A first screen sooner still,** by making less of the country before it is met (OR-7850, OR-11295).
-- **Fewer words in the first hour:** what is said twice, and the longest screens.
-
 - **A season lived by the village before you come,** by the same rules it goes on by (OR-13581).
 - **Smoke, thunder and a trapdoor shut on them** (OR-13590 to OR-13592).
 - **Companions who say only what is so** (OR-13601).
-
-- **A spell a companion accepts can be resisted by a foe.** Wards, restorations and changes of size share one save
-  per unwilling creature. Mass Endurance counts a resisting creature against its limit. The four alignment auras
-  protect the caster’s rank (DR-524).
 
 ## After that
 
