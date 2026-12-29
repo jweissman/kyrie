@@ -47,12 +47,10 @@ describe('one of the four, pressed', () => {
     expect(FourAsks.after({ glance, screen: t.screen, place }, talk.command!)).toBe('t__tada');
     expect(Doable.one(glance, t.screen, talk.id, talk.command)?.called).toBe('Ask Ada Ross about the road');
     // Put after a row of the page's own (More ways… in place of one before it), it is called by its word still, and
-    // asks it (test/bounty-lead: Piers Tolley's question, unasked); on a page turned to, it is his talk alone.
-    const offer = { ...t.glance.offer!, primary: [{ ...t.glance.offer!.primary[0]!, choice: talk.id, label: talk.label,
-      command: talk.command! }] };
-    const past = (at: number) => FourAsks.after({ glance: { ...glance, offer }, screen: t.screen,
-      place: { rows: [q.rows.at(-1)!, talk], promoted: 0, page: { at } } }, talk.command!);
-    expect([past(0), past(1)]).toEqual(['t__tada', undefined]);
+    // asks it (test/bounty-lead: Piers Tolley's question, unasked); drawn as his talk alone, it asks nothing.
+    const past = (title: string) => FourAsks.after({ glance, screen: t.screen,
+      place: { rows: [q.rows.at(-1)!, talk], promoted: 0, depths: { [talk.id]: { title } } } }, talk.command!);
+    expect(['Ask Ada Ross about the road', talk.label].map(past)).toEqual(['t__tada', undefined]);
     // And the runner's rows say what they do.
     const r = new Runner(t.session), said = r.said();
     for (const o of said.offer.primary.filter(x => /#talk$/.test(x.id))) {
@@ -79,8 +77,11 @@ describe('one of the four, pressed', () => {
       Person trader "Ziven" at gate { Role "a trader". Ancestry human. Peaceable. Buys crown_kind for 20 coin. }
       Goal false.`, { horizon: ['services', 'belongings', 'inhabitants'] });
     await t.play('^Take$');
-    // Led for the sale, as an aim held that waits on it leads there.
-    const acts = t.glance.acts.map(a => a.subject === 't__trader' ? { ...a, for: a.inside![0]!.command } : a), glance = { ...t.glance, acts };
+    // The talk led for the sale, as an aim held that waits on it leads there: led for itself, the sale is its own row
+    // (OR-12946).
+    const sale = t.glance.acts[0]!, talk = t.glance.offer!.primary.find(o => o.command === 'talk_to(t__trader)')!;
+    const acts = [{ ...sale, choice: talk.choice, command: talk.command!, label: talk.label, for: sale.command! }];
+    const glance = { ...t.glance, acts };
     const q = MenuTree.question(MenuTree.framed({ screen: t.screen, leaf: { ...t.leaf, glance } } as unknown as Frame), { kind: 'place', page: 0 })!.place!;
     const row = q.rows.find(r => r.command === 'talk_to(t__trader)')!;
     expect(q.depths![row.id]).toMatchObject({ title: 'Talk to Ziven, to sell a silver sanctus-bell', intent: 'Talk to Ziven',
