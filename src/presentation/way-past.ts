@@ -45,7 +45,8 @@ export class WayPast {
   // The first place on the way to somewhere: the nearest, or, where that passes such a band, the nearest clear one.
   static first(campaign: CampaignView, here: string, to: (id: string) => boolean): string | undefined {
     const near = this.lesser(campaign, here, to);
-    const band = this.enclosed(campaign, here) && near.some(id => this.dreads(campaign, id));
+    const band = this.enclosed(campaign, here)
+      && this.avoidable(campaign, here, to, near).some(id => this.dreads(campaign, id));
     return (band ? this.round(campaign, here, to) : undefined) ?? near[0];
   }
   // The places on the nearest way, but past what one of the company could fall to before what is beyond them all,
@@ -53,8 +54,18 @@ export class WayPast {
   // feet first down the pass, among the mud elementals heard at its foot, and none of the four got up (OR-13053).
   private static lesser(campaign: CampaignView, here: string, to: (id: string) => boolean): string[] {
     const near = KnownWays.way(campaign, here, to, { able: true })?.legs.map(l => l.to) ?? [];
-    return this.enclosed(campaign, here) && OpenQuestion.some(near.map(id => Guarded.dread(campaign, id))).answer()
+    const past = this.enclosed(campaign, here) ? this.avoidable(campaign, here, to, near) : [];
+    return OpenQuestion.some(past.map(id => Guarded.dread(campaign, id))).answer()
       ? this.clear(campaign, here, to, { lesser: true }) ?? near : near;
+  }
+  // Those with a band on the way that some way open now goes round. What the others would do to the company turns
+  // nothing, for it goes out by them or not at all: they are not weighed (OR-13455: the dead at a tower's foot, near a
+  // line of their odds, had cost 120 fights a page for a way out with no other beside it).
+  private static avoidable(campaign: CampaignView, here: string, to: (id: string) => boolean, near: readonly string[]):
+    string[] {
+    const graph = KnownWays.graph(campaign), ends = new Map<string, boolean>();
+    return near.filter(id => Keepers.bands(campaign, id).length > 0
+      && !!this.nearest({ graph, here, to, ends, off: new Set([id]) }, {}));
   }
   // Somewhere to see again that the way home from does not come back by here: thorn's warrior, her lights gone, was led
   // from the stair below the vault down to the barrow's forecourt, open to the sky, and from there home by the stair,
