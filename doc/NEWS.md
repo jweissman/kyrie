@@ -667,6 +667,16 @@ unchanged: would a player willingly make a fifth expedition?
 - **The company stands close together,** shoulder to shoulder, in a fight, in a rehearsal and over a sheet (OR-13515).
 - **You are greeted as what you are:** whoever keeps the village's church calls you over by your calling, before you have
   said a word: "A mage! Do not burn anything." (OR-13508).
+- **Who you are opens what you may say.** Asked who goes with you, a hero of high verve, high empathy, low cunning or low
+  valor has an answer nobody else has, marked with the word; it is one line, beside the plain ones (OR-7330, DR-550).
+- **There is a straw man behind the village's smithy to learn to fight on,** and to rehearse against
+  ever after (OR-13516).
+- **A fight is put on a page where something is at stake in it,** and told in a line where nothing is; any beast can be
+  fed and gone by, for a day's food (OR-13520, OR-13505).
+- **Each piece of gear says what it is for and what limits it** in the encyclopedia, read from the rules (OR-13536).
+- **The count of all the words is suspended;** the length of a sentence and its sound are held as before (DR-551).
+- **What beta was for, read again:** of its seven things one holds, two mostly, four do not yet; what is left of it goes
+  to what the world can hold and do by itself (DR-580).
 
 ## Next to land
 

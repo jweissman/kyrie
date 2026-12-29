@@ -36,23 +36,17 @@ Feature: Temperament in how a person acts and speaks, never in what an act means
 
   @OR-7330 @P2 @requirement
   Scenario: A script's line opened by a person's graded word
-    Wanted: The persona core's graded words as checks in a scene script: 27 attributes in four dimensions (physical:
-      verve, brawn, cunning, agility, guile; social: wealth, sophistication, sway, worldliness; mental: acuity,
-      gravity, education, disposition, valor, presence; spiritual: wit, empathy, integrity, beauty, warmth, resolve,
-      temperament, gender, philosophy, faith, demeanor, justice), each a scale of four words (eco's, with the names
-      that collided with the SRD or the engine renamed: strength brawn, insight acuity, charm warmth, health vigor,
-      power sway, knowledge worldliness, depth gravity, spirit verve). `[naive]`, a first-column word, opens a line to
-      that tier alone; any higher word is inclusive upward (`Agree with her [contemplative]` is open to the
-      contemplative and the enlightened). The words a Mercy vocabulary in data/rules, the check a condition phrase as
-      `[if …]` is, the tier a world fact of the person drawn by their own id (middle tiers about 49% each, an extreme
-      about 1%); a check's word may not be an SRD ability's or skill's name (the lint says so). Wealth and sway are
-      read from what the world holds (gold, offices), never rolled apart from it | the owner, 3 December ("a very
-      rich starting point to design other systems around"; the persona core distinct from the SRD's projection);
-      jweissman/eco src/ecosphere/types/Person.ts
-    Status: open (3 Dec)
-    How: acceptance: a fragment's scene with a line `[contemplative]` offered to a contemplative and an enlightened
-      company member and to no naive or narrow one, and `[naive]` to the naive alone; the tiers read from the world,
-      the same on every replay
+    Wanted: A script's line opened by a person's graded word, `[high verve]` or `[low cunning]`, at either end of any of the
+      26 words; the word shown on the line as its tag; in the middle of a word, nothing; at most one such line beside the
+      plain answers | the owner, 3 December ("a very rich starting point to design other systems around") and 29
+      December ("Why yes, my dear, I do give a damn [high verve]"; DR-550); jweissman/eco src/ecosphere/types/Person.ts
+    Spec: test/own-words.test.ts
+    In: a line opened by who the hero is
+    Test: is there for a hero at that end of the word, tagged with it, and for nobody in the middle
+    Status: closed (29 Dec, land-1229-m90): a script's line is opened by the graded word its speaker has at the high end or
+      the low (`high`, `low` in data/rules/care.kyr; OwnWords), tagged with the word on its row, one such line beside the
+      plain answers and nothing in the middle; the village healer's "Who goes with you?" is the first asked so, in four
+      ways. The other people's lines are OR-13533's
     When: M22-beta, Instruments
 
   @OR-7331 @P2 @requirement
