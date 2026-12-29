@@ -3164,6 +3164,7 @@
     "test/home-with-a-find.test.ts": 9000,
     "test/keeper-topics.test.ts": 4700,
     "test/deep-makers.test.ts": 1704,
-    "test/village-sees.test.ts": 6424
+    "test/village-sees.test.ts": 6424,
+    "test/expedition-below.test.ts": 2100
   }
 }
