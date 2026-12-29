@@ -16,10 +16,9 @@
    head, so that a portrait on a light ground (107 of the 434: OR-1095) is a figure in the place and never a lit slab
    with an edge; it stands on the page's foot, as one sat there would. */
 .sitter.hung > img {
-  -webkit-mask-image: linear-gradient(90deg, transparent 2%, #000 30%, #000 70%, transparent 98%),
+  --let-go: linear-gradient(90deg, transparent 2%, #000 30%, #000 70%, transparent 98%),
     linear-gradient(180deg, transparent 1%, #000 26%);
-  mask-image: linear-gradient(90deg, transparent 2%, #000 30%, #000 70%, transparent 98%),
-    linear-gradient(180deg, transparent 1%, #000 26%);
+  -webkit-mask-image: var(--let-go); mask-image: var(--let-go);
   -webkit-mask-composite: source-in; mask-composite: intersect; }
 .sitter .credit { position: absolute; left: calc(var(--safe-x, var(--safe-l)) - 5px); bottom: 18px; z-index: 1; margin: 0;
   padding: 3px 5px; background: var(--ground); font: 400 11.5px var(--do); color: var(--ivory-78); }
@@ -134,8 +133,7 @@
   /* Hung in the band, the place at either side of them. */
   .sitter > img { top: auto; height: 100%; }
   .sitter.hung > img {
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 26%, #000 74%, transparent);
-    mask-image: linear-gradient(90deg, transparent, #000 26%, #000 74%, transparent); }
+    --let-go: linear-gradient(90deg, transparent, #000 26%, #000 74%, transparent); }
   .talk .dialogue { height: auto; max-height: calc(var(--frame-h) * .76); min-height: 0; overflow: hidden; }
   /* The band's foot darkened into the page's ground under it, the painter's credit on that. */
   .sitter::after { content: ''; position: absolute; inset: 0; pointer-events: none;

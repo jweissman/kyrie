@@ -176,6 +176,6 @@ describe('the design system, held by the stylesheets', () => {
 const LOOK_FONT_LITERALS = 5;
 // The declarations that set a word's face or size by hand, the colours written out and the widths the media queries
 // turn at, as the census of 28 December counted them.
-const FONTS_BY_HAND = 608, COLOURS_WRITTEN = 346, TURNS = 26;
+const FONTS_BY_HAND = 607, COLOURS_WRITTEN = 341, TURNS = 26;
 // The shadows under a word still written out: the place's name ringed in the ground, and a title's pale light.
 const SHADOWS_WRITTEN = 2;
