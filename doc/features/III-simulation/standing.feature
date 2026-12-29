@@ -9,6 +9,20 @@ Feature: Reputation and standing
     In: the missing bell
     Test: is answered for by its keeper on a later day: hung, a bed for nothing; kept, none until it hangs
 
+  @OR-13545 @P2 @requirement
+  Scenario: The silver bell from under the church is given for its empty frame, in one row, and hangs there cracked
+    Wanted: "No way to give the church the silver bell the game itself told me it lacks" | careful-reader-v3-17, P126,
+      29 December: she had carried it up unsold to give, and the judge calls it the cheapest gain in the run
+    How: an act of the church's own page (data/generation/town/village.kyrt, silver bells), for no coin, where the
+      trader would have paid twenty-nine; it says "tock", hangs in the frame while the church's own bell is lost
+      (bond.kyrt), and holds the door open once that is home; whoever's mother rang the old one speaks of it from the
+      green the morning after. A village whose church drew other silver has no such row
+    Spec: test/silver-bell.test.ts
+    In: the silver bell and the empty frame
+    Test: is given to whoever keeps the church in one row, for no coin, and hangs there cracked
+    Status: closed (29 Dec)
+    When: M22-beta, World
+
   Scenario: a settlement's or a person's standing changes their greeting, their prices and what they ask
     Wanted: a settlement's or a person's standing changes their greeting, their prices and what they ask
     Toward: test/features/choice/consequence.pin.test.ts (Choice & Consequence › Reputation and relationship: it.todo)

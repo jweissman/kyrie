@@ -218,59 +218,74 @@
 --- prize shoes
   Item {t}_crypt_prize "the founder's grey shoes, their soles hardly worn" is boots_of_elvenkind at {t}_crypt_vault.
 --- silver altar
+  // Each goes by its kind's name, written once.
   Kind {t}_crypt_a_kind "a silver altar-cross" is treasure worth 60 weighing 12 described "A silver cross as long as an arm, on a foot of solid metal.".
   Kind {t}_crypt_b_kind "a silver alms-dish" is treasure worth 36 weighing 9 described "A dish wide as a shield, with a hunt beaten into the rim.".
   Kind {t}_crypt_c_kind "a pair of silver lamp-stands" is treasure worth 28 weighing 10 described "Each is a coiled snake that can stand in a wind.".
   Kind {t}_crypt_d_kind "a lead coffin-plate" is treasure worth 8 weighing 14 described "A sheet of lead with a name and a year. Somebody would pay for the lead.".
-  Item {t}_crypt_a "a silver altar-cross" is {t}_crypt_a_kind at {t}_crypt_vault.
-  Item {t}_crypt_b "a silver alms-dish" is {t}_crypt_b_kind at {t}_crypt_vault.
-  Item {t}_crypt_c "a pair of silver lamp-stands" is {t}_crypt_c_kind at {t}_crypt_vault.
-  Item {t}_crypt_d "a lead coffin-plate" is {t}_crypt_d_kind at {t}_crypt_vault.
+  Item {t}_crypt_a is {t}_crypt_a_kind at {t}_crypt_vault.
+  Item {t}_crypt_b is {t}_crypt_b_kind at {t}_crypt_vault.
+  Item {t}_crypt_c is {t}_crypt_c_kind at {t}_crypt_vault.
+  Item {t}_crypt_d is {t}_crypt_d_kind at {t}_crypt_vault.
 --- silver bells
   Kind {t}_crypt_a_kind "a silver sanctus-bell" is treasure worth 58 weighing 13 described "A silver bell as big as a bucket. It is cracked up the side, and says only 'tock'.".
   Kind {t}_crypt_b_kind "a rack of hand-bells" is treasure worth 38 weighing 10 described "Hand-bells of silver on an oak bar, seven of them once. The fourth is gone.".
   Kind {t}_crypt_c_kind "a bell-wheel's bronze rim" is treasure worth 22 weighing 12 described "Half of a hoop, worn bright in the groove where the rope ran.".
   Kind {t}_crypt_d_kind "an iron bell-clapper" is treasure worth 7 weighing 13 described "A clapper as long as a leg, good iron and nothing else.".
-  Item {t}_crypt_a "a silver sanctus-bell" is {t}_crypt_a_kind at {t}_crypt_vault.
-  Item {t}_crypt_b "a rack of hand-bells" is {t}_crypt_b_kind at {t}_crypt_vault.
-  Item {t}_crypt_c "a bell-wheel's bronze rim" is {t}_crypt_c_kind at {t}_crypt_vault.
-  Item {t}_crypt_d "an iron bell-clapper" is {t}_crypt_d_kind at {t}_crypt_vault.
+  Item {t}_crypt_a is {t}_crypt_a_kind at {t}_crypt_vault.
+  Item {t}_crypt_b is {t}_crypt_b_kind at {t}_crypt_vault.
+  Item {t}_crypt_c is {t}_crypt_c_kind at {t}_crypt_vault.
+  Item {t}_crypt_d is {t}_crypt_d_kind at {t}_crypt_vault.
+  // The church has an empty bell-frame, and this came out from under it (careful-reader-v3-17, P126; OR-13545): given
+  // to whoever keeps it, it is not sold, and no coin comes of it. It hangs there as it is, cracked, until the church's
+  // own is brought home (bond.kyrt), and is heard of a morning from the green.
+  // An act of the place and no talk: a row found only by talking had been a row not found.
+  Action {t}_bell_given(actor: group, site: place) "Give {{t}_priest} the silver bell for the empty frame" {
+    Requires able(actor) and at(actor, site) and at(actor, {t}_shrine) and at({t}_priest, site) and alert({t}_priest) and not hostile({t}_priest, actor) and carries(actor, {t}_crypt_a) and not {t}_shrine_bell_hung().
+    Time 3.
+    On success { Spend {t}_crypt_a from actor. Assert {t}_shrine_tocks(). Set {t}_tock_day() to day(clock) + 1. Increase standingWith({t}_priest, actor) by 2. If esteemed({t}_priest, deed_gift), Increase standingWith({t}_priest, actor) by 1. }
+    Result "{{t}_priest} gives it a knock. 'Tock,' says the bell. 'That will do,' says {{t}_priest}, and goes for a rope.".
+  }
+  Measure {t}_tock_day().
+  Observe {t}_tock_frame at {t}_shrine as fixture when {t}_shrine_tocks() and not {t}_shrine_bell_hung() "The founder's silver bell hangs in the frame by the door, crack and all.".
+  Observe {t}_tock_door at {t}_shrine as fixture when {t}_shrine_tocks() and {t}_shrine_bell_hung() "The founder's silver bell holds the church door open.".
+  Rule {t}_tock_heard when at(party, {t}_green) and {t}_shrine_tocks() and not {t}_shrine_bell_hung() and day(clock) >= {t}_tock_day() and not dark() and alert({t}_innkeeper) and at({t}_innkeeper, {t}_taproom) and not hostile({t}_innkeeper, party) once says "The church goes 'tock'. 'My mother's bell rang,' says {{t}_innkeeper} from {their {t}_innkeeper} door. 'But I was up in time.'" { }
 --- silver table
   Kind {t}_crypt_a_kind "a silver wine-jar" is treasure worth 56 weighing 13 described "A two-handled jar, covered in vines, with a dry red crust in the bottom.".
   Kind {t}_crypt_b_kind "a salt-cellar like a ship" is treasure worth 44 weighing 8 described "A silver ship on wheels, to be pushed down a long table. The salt went in the hold.".
   Kind {t}_crypt_c_kind "a pair of silver candlesticks" is treasure worth 27 weighing 10 described "Two candlesticks as tall as a child, each with three feet like a lion's.".
   Kind {t}_crypt_d_kind "a stack of pewter plates" is treasure worth 9 weighing 14 described "Two dozen pewter plates, with knife-marks on all but one.".
-  Item {t}_crypt_a "a silver wine-jar" is {t}_crypt_a_kind at {t}_crypt_vault.
-  Item {t}_crypt_b "a salt-cellar like a ship" is {t}_crypt_b_kind at {t}_crypt_vault.
-  Item {t}_crypt_c "a pair of silver candlesticks" is {t}_crypt_c_kind at {t}_crypt_vault.
-  Item {t}_crypt_d "a stack of pewter plates" is {t}_crypt_d_kind at {t}_crypt_vault.
+  Item {t}_crypt_a is {t}_crypt_a_kind at {t}_crypt_vault.
+  Item {t}_crypt_b is {t}_crypt_b_kind at {t}_crypt_vault.
+  Item {t}_crypt_c is {t}_crypt_c_kind at {t}_crypt_vault.
+  Item {t}_crypt_d is {t}_crypt_d_kind at {t}_crypt_vault.
 --- silver arms
   Kind {t}_crypt_a_kind "a silver-faced shield" is treasure worth 62 weighing 14 described "A tall shield faced with beaten silver, made to be carried behind a coffin.".
   Kind {t}_crypt_b_kind "a gilt helm-crest" is treasure worth 40 weighing 8 described "A gilded boar with its bristles up, made to stand on a helm. One tusk is gone.".
   Kind {t}_crypt_c_kind "a set of silver harness" is treasure worth 25 weighing 10 described "The bit, bosses and bells of a horse, in what is left of its blanket.".
   Kind {t}_crypt_d_kind "a sword rusted into its sheath" is treasure worth 8 weighing 12 described "A long sword that will never be drawn. There is some silver wire on the grip.".
-  Item {t}_crypt_a "a silver-faced shield" is {t}_crypt_a_kind at {t}_crypt_vault.
-  Item {t}_crypt_b "a gilt helm-crest" is {t}_crypt_b_kind at {t}_crypt_vault.
-  Item {t}_crypt_c "a set of silver harness" is {t}_crypt_c_kind at {t}_crypt_vault.
-  Item {t}_crypt_d "a sword rusted into its sheath" is {t}_crypt_d_kind at {t}_crypt_vault.
+  Item {t}_crypt_a is {t}_crypt_a_kind at {t}_crypt_vault.
+  Item {t}_crypt_b is {t}_crypt_b_kind at {t}_crypt_vault.
+  Item {t}_crypt_c is {t}_crypt_c_kind at {t}_crypt_vault.
+  Item {t}_crypt_d is {t}_crypt_d_kind at {t}_crypt_vault.
 --- silver saint
   Kind {t}_crypt_a_kind "a saint's silver arm" is treasure worth 64 weighing 12 described "An arm of silver plate, hollow, with two fingers raised. A bone knocks about inside it.".
   Kind {t}_crypt_b_kind "a silver-bound psalter" is treasure worth 35 weighing 9 described "Covered in silver, with a clasp like a hand. The mice have had the psalms.".
   Kind {t}_crypt_c_kind "a silver censer on its chains" is treasure worth 30 weighing 9 described "A censer like a little church, with smoke-holes for windows.".
   Kind {t}_crypt_d_kind "a marble head" is treasure worth 10 weighing 15 described "Some bishop's head in white marble, with a kind face and no nose.".
-  Item {t}_crypt_a "a saint's silver arm" is {t}_crypt_a_kind at {t}_crypt_vault.
-  Item {t}_crypt_b "a silver-bound psalter" is {t}_crypt_b_kind at {t}_crypt_vault.
-  Item {t}_crypt_c "a silver censer on its chains" is {t}_crypt_c_kind at {t}_crypt_vault.
-  Item {t}_crypt_d "a marble head" is {t}_crypt_d_kind at {t}_crypt_vault.
+  Item {t}_crypt_a is {t}_crypt_a_kind at {t}_crypt_vault.
+  Item {t}_crypt_b is {t}_crypt_b_kind at {t}_crypt_vault.
+  Item {t}_crypt_c is {t}_crypt_c_kind at {t}_crypt_vault.
+  Item {t}_crypt_d is {t}_crypt_d_kind at {t}_crypt_vault.
 --- silver tithe
   Kind {t}_crypt_a_kind "a silver corn-measure" is treasure worth 54 weighing 12 described "A silver tub to measure the tithe in. The inside is a finger smaller than it should be.".
   Kind {t}_crypt_b_kind "a sack of black pennies" is treasure worth 42 weighing 11 described "Old pennies gone black, stuck together in the shape of the sack.".
   Kind {t}_crypt_c_kind "a nest of bronze weights" is treasure worth 24 weighing 13 described "Eight of them, one inside another. The largest has been hollowed out from beneath.".
   Kind {t}_crypt_d_kind "an iron strongbox" is treasure worth 9 weighing 15 described "An empty strongbox, with three locks and a key to none of them.".
-  Item {t}_crypt_a "a silver corn-measure" is {t}_crypt_a_kind at {t}_crypt_vault.
-  Item {t}_crypt_b "a sack of black pennies" is {t}_crypt_b_kind at {t}_crypt_vault.
-  Item {t}_crypt_c "a nest of bronze weights" is {t}_crypt_c_kind at {t}_crypt_vault.
-  Item {t}_crypt_d "an iron strongbox" is {t}_crypt_d_kind at {t}_crypt_vault.
+  Item {t}_crypt_a is {t}_crypt_a_kind at {t}_crypt_vault.
+  Item {t}_crypt_b is {t}_crypt_b_kind at {t}_crypt_vault.
+  Item {t}_crypt_c is {t}_crypt_c_kind at {t}_crypt_vault.
+  Item {t}_crypt_d is {t}_crypt_d_kind at {t}_crypt_vault.
 // What the village has always said of it, and what it holds (data/situations/founders-bushel): no part of the world until
 // somebody carries it up.
   Stage {t}_bushel "the founder's bushel" of founders-bushel at {t}_shrine when carries(party, {t}_crypt_a) {

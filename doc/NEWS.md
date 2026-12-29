@@ -650,6 +650,8 @@ unchanged: would a player willingly make a fifth expedition?
   word of its aim; its first row is "Set out for the founder's vault" now (OR-13528).
 - **A lamp's row at a trader's says when you have no oil for it,** and a trader buys "chapel plate for 12 coin", where
   it had been "chapel plate (12)" (OR-13529).
+- **The silver bell from under the church can be given to it:** the frame by its door is empty, and one row on its page
+  gives the bell for no coin. It is cracked, says "tock", and is heard from the green in the morning (OR-13545).
 
 - **Health is a meter in its own colour, and never "7 of 12".** It is drawn only of whoever is hurt: under their figure,
   on their card, on their sheet; where nothing can be drawn a word says it, hurt, badly hurt or near death (OR-13517).
