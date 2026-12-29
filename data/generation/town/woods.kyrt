@@ -202,7 +202,9 @@
     Result "{{dealer}} stoppers it hot, and gives it to you. 'Fresh picked, the next time.'".
   }
   Objective {t}_wood_ask when {t}_wood_due(party) and within(party, {t}) and not within(party, {w}) and not within(party, {w}_site) and not dark() and {t}_wood_up({t}_wood) and not bringsTheirs({dealer}, party) until {t}_wood_steeps(party) or holding(party, minor_healing_potion) toward {dealer} "Find a draught: ask {{dealer}}.".
-  Objective {t}_wood_fetch when {t}_wood_steeps(party) and {t}_wood_due(party) and within(party, {t}) and not within(party, {w}) and not within(party, {w}_site) and not dark() and {t}_wood_up({t}_wood) until {t}_wood_fresh(party) or holding(party, minor_healing_potion) toward {t}_wood_ride "Pick the {bunch}, for {{dealer}} to steep.".
+  // A draught had for coin takes the reason to pick away, and picks nothing: "Met: Pick the wild thyme" had been said over
+  // one bought, and the gold had led to its price (OR-13497).
+  Objective {t}_wood_fetch when {t}_wood_steeps(party) and {t}_wood_due(party) and within(party, {t}) and not within(party, {w}) and not within(party, {w}_site) and not dark() and {t}_wood_up({t}_wood) and not holding(party, minor_healing_potion) until {t}_wood_fresh(party) toward {t}_wood_ride "Pick the {bunch}, for {{dealer}} to steep.".
   // Until they are steeped, not until any draught is held: the draught had for coin besides, whatever pays was the aim's,
   // and three led lives of three claimed a bounty, let a loft, haggled, and sold the bunch for a coin (OR-12173).
   Objective {t}_wood_bring when {t}_wood_steeps(party) and {t}_wood_due(party) and {t}_wood_fresh(party) and not holding(party, minor_healing_potion) and within(party, {t}) and not within(party, {w}) and not within(party, {w}_site) until {t}_wood_steeped(party) toward {dealer} "Have your herbs steeped, by {{dealer}}.".

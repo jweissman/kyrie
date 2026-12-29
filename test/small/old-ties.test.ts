@@ -39,6 +39,9 @@ describe('somebody who knew you', () => {
       .toBe('{keeper} keeps a library you were once allowed to use.');
     expect(OldTies.toYou('{contact} and {member} kept the same altar as novices.'))
       .toBe('You and {keeper} kept the same altar as novices.');
+    // As something known already, never as what has just been done (OR-13497).
+    const known = Tie.backgrounds.map(([, o]) => OldTies.known(o.contact!.text));
+    expect(known.filter(l => !/^You (and|know) \{keeper\} /.test(l))).toEqual([]);
     expect([...new Set(Tie.backgrounds.map(([, o]) => o.kind))].sort()).toEqual(Object.keys(OldTies.wants).sort());
     // And each act is told back as done ("You mend Finnan's clock."), never as its row again.
     const acts = Object.values(OldTies.wants).map(w => w.act);
@@ -48,7 +51,7 @@ describe('somebody who knew you', () => {
   });
   it('says how they knew whoever has come, and wants one thing, by what was done before', async () => {
     const soldier = await Tie.of('soldier'), scribe = await Tie.of('scribe');
-    expect(Tie.told(soldier)).toBe('Finnan served in the same company as you. ‘Two men come for money today. They say it is for the lamps.’');
+    expect(Tie.told(soldier)).toBe('You know Finnan of old, who served in the same company as you. ‘Two men come for money today. They say it is for the lamps.’');
     expect(Tie.told(scribe)).toContain('‘This came wrapped round a cheese. Can you read it?’');
     expect([Tie.standing(soldier), Tie.row(soldier, 'tie_help(') !== '']).toEqual([0, true]);
     expect(JSON.stringify(soldier.leaf)).toMatch(/Stand in the door · [\w ]+ · one try/);

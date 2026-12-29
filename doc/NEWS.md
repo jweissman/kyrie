@@ -615,6 +615,8 @@ unchanged: would a player willingly make a fifth expedition?
 - **Safari is held to its own times each night,** on the page as the site serves it (OR-13485).
 - **A play is judged as well by the tale told of it afterwards** (DR-545), and a talk's row is next to carry the very
   question it asks (DR-544, OR-8079).
+- **A herb is picked by picking it:** a potion bought no longer counts, and the gold leads to the ride (OR-13497).
+- **Somebody you knew before the game is told as such:** "You know Alarion of old, who sold you a map" (OR-13499).
 
 ## Next to land
 

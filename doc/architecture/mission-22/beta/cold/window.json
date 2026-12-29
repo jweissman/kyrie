@@ -34,5 +34,7 @@
   "2026-12-29-careful-reader-v3-16": { "depth": "level 1", "families": [4,3], "followed": 8, "found": 7,
     "continuation": 8 },
   "2026-12-29-returner-v3-3": { "depth": "level 1", "families": [1,1,3,1,3], "followed": 7, "found": 6,
-    "continuation": 9 }
+    "continuation": 9 },
+  "2026-12-29-impatient-presser-v3-12": { "depth": "level 3", "families": [1,1,1,3,3], "followed": 7, "found": 5,
+    "continuation": 7 }
 }
