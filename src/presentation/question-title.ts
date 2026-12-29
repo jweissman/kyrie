@@ -24,7 +24,7 @@ export class QuestionTitle {
   // Whether a talk led for a question is titled by it: not where the question would not go into the room, and the row
   // says only whom it talks to (OR-12958).
   static asks(title: string, talk: string): boolean {
-    return title !== talk && !title.startsWith(`${talk}, to `) && title !== Words.upper(this.whom(talk) ?? talk);
+    return title !== talk && title !== Words.upper(this.whom(talk) ?? talk);
   }
   // A talk led for what is done in it and not said ("Sell a silver sanctus-bell", Services.done): its press opens the
   // talk, so it says that it is one, and what for, as a way to a buyer does (Laden). Called by the act alone, it had
@@ -39,9 +39,11 @@ export class QuestionTitle {
   static readonly desk = 55;
   // The name of whom it is done with, at the end of its words, said once already ("Sell the bell to Ziven").
   private static theirs(who: string): RegExp {
-    const names = [who, ...who.split(' ').filter(w => /^[A-Z]/.test(w))].map(n => n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+    const names = [who, ...this.parts(who)].map(n => n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
     return new RegExp(` (?:to|from|for|with) (?:${names.join('|')})$`);
   }
+  // Each of somebody's names ("Absalom", "Gosse").
+  private static parts(who: string): string[] { return who.split(' ').filter(w => /^[A-Z]/.test(w)); }
   // Whom a talk is to, as its row names them.
   private static whom(talk: string): string | undefined { return /^Talk to (.+)$/.exec(talk)?.[1]; }
   // full: the words the row would have; talk: the talk it is led within ("Talk to Eogan"); question: what is asked
@@ -58,7 +60,7 @@ export class QuestionTitle {
     if (!who) { return full; }
     // Asked by one of their names ("Ask Gosse what has happened", in the talk to Absalom Gosse: titled "Absalom Gosse:
     // Gosse what has happened" in a cold play, 2 December, OR-7261).
-    const names = [who, Words.bare(who), `the ${Words.bare(who)}`, ...who.split(' ').filter(w => /^[A-Z]/.test(w))];
+    const names = [who, Words.bare(who), `the ${Words.bare(who)}`, ...this.parts(who)];
     const named = names.find(n => question.startsWith(`Ask ${n} `));
     const matter = (named ? question.slice(`Ask ${named} `.length)
       : question.replace(QuestionTitle.role, '').replace(/^Ask /, '')).replace(QuestionTitle.leading, '');
