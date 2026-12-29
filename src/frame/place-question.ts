@@ -211,10 +211,11 @@ export class PlaceQuestion {
       : { ...p, rows: p.rows.flatMap(c => (asks[c.id]?.length ? asks[c.id]! : c)) }));
     const back: Choice | undefined = to ? { id: this.back, label: 'Back', tone: 'way', command: to }
       : came;
-    // By every kind it turns to, from a later page as from the first: "Ways ›" had turned to a chest to break open, a
-    // way's trap over it (impatient-presser-v3-10, P39; OR-13161).
-    const named = !n || pages[next]?.label ? QuestionPages.ahead(pages.slice(next, last + 1)) : undefined;
-    const turn: Choice | undefined = next <= last ? { id: this.more, label: named ? `${named}\u00a0›` : 'Next page', tone: 'way' as const, command: `focus:page:${next}` } : undefined;
+    // By one name at every place and every visit, as a talk's is (OR-12258), and in its note every kind it turns to,
+    // from a later page as from the first (OR-11202, OR-13161).
+    const kinds = QuestionPages.ahead(pages.slice(next, last + 1));
+    const turn: Choice | undefined = next <= last ? { id: this.more, label: n ? 'Next page' : 'Something else…',
+      ...kinds ? { note: kinds } : {}, tone: 'way' as const, command: `focus:page:${next}` } : undefined;
     const on = own ? undefined : turn, controls = on && n < end ? [on] : [], lens = controls.length ? undefined : on;
     const self: PersonLens | undefined = pages.length > chain ? { id: this.person, label: 'Yourself', tone: 'company',
       command: `focus:page:${mine ? 0 : chain}`, on: mine } : undefined;

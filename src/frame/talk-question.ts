@@ -236,7 +236,7 @@ export class TalkQuestion {
     out: Pick<TalkAsked, 'page' | 'trades' | 'asked'>; all: Choice[]; steps: boolean }):
     Pick<TalkAsked, 'rows' | 'onward'> & { beside?: Onward } {
     const { at, of } = out.page, next = of > 1 ? [{ id: this.more, tone: 'person' as const, command: `focus:page:${at + 1}`,
-      label: `${this.again(out, all) ? 'Ask again…' : 'Something else…'} (${at + 1} of ${of})` }] : [];
+      label: this.again(out, all) ? 'Ask again…' : 'Something else…' }] : [];
     const beside = asks.length + next.length > 3 ? undefined : onward?.(talk.subject.id);
     const led = !!beside?.leaves.some(l => this.aimed(l)), full = asks.length + next.length + Number(!!beside) > 3;
     const leaves = (!asks.length && !beside) || (steps && !at && !led && !full);

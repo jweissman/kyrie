@@ -26,9 +26,9 @@ export class QuestionPages {
     return this.headed([...this.chunk(rows.slice(0, before), this.acts - 1),
       ...before < rows.length ? [rows.slice(before)] : []], label);
   }
-  // The turn from the four to the pages after them, by every kind they hold, in their order ("People and things ›"): it
-  // had been called by the first of them alone, and a find among the things was not looked for behind "People ›"
-  // (OR-11202).
+  // Every kind that the pages a turn goes to hold, in their order ("People and things"), said in its note. Called by
+  // the first of them alone, "People ›" had had a find among the things looked for by nobody (OR-11202); called by
+  // them all, one turn had six names in a day, "Ways and time ›", "People, things, ways and time ›" (OR-12258).
   static ahead(pages: readonly Page[]): string {
     const kinds = [...new Set(pages.flatMap(p => (p.groups ?? []).map(g => this.short(g.label))))];
     return kinds.length ? Words.upper(Words.listed(kinds.map(k => k.toLowerCase()))) : pages[0]?.label ?? '';

@@ -136,15 +136,16 @@ world: the way out of a page (rule 3), a lens mark, the diamond, a likeness, a b
 - **A list on the Spectrum** (rule 10; OR-9020): its entries turned within the list four at a time, the rows beside it
   (the turn to the trade's other side) under every page of it, never paged away among its entries.
 - **What the turn past the four leads to first** (the lead, 27 December; DR-500): on a client that draws no lenses, and
-  wherever no lens is out, the rows past the four are turned to by one control, called by the kinds of row behind it
-  ("Ways, people, things and time ›"). The page it turns to begins with whom the page has just told of who have no row
-  among the four, and goes on by kind, the ways first.
+  wherever no lens is out, the rows past the four are turned to by one control, "Something else…" at every place and
+  every visit as in a talk, with the kinds of row behind it in its note ("Ways, people, things and time"; OR-12258). The
+  page it turns to begins with whom the page has just told of who have no row among the four, and goes on by kind, the
+  ways first. No turn of a talk is numbered: "(1 of 16)" told a player nothing to go by.
 
 ## Every More… there is today, and where it goes
 
 | Where | Today | Under this specification |
 |---|---|---|
-| A place's pages (Something else…, Ways ›) | an uncounted control turning the place's pages | gone at rest: the best four, the rest a lens away (rule 4) |
+| A place's pages (Something else…) | an uncounted control turning the place's pages | gone at rest: the best four, the rest a lens away (rule 4) |
 | A trade | three wares, More…, Back: five | the wares a list, one item (rule 10); Back the talk's own dismiss (rule 2) |
 | A lens focused | three rows, More…, Leave it for now: five, the page's own | a counted More… as the fourth only where the lens holds more (rule 6) |
 | A fight's kind of move | up to four moves, More…, Back, the page's own | at most four at every level, More… and Back counted, the engine's (rule 9) |

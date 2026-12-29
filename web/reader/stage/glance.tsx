@@ -201,7 +201,7 @@ export class GlanceStage {
     const mark = (c: Choice) => Fold.mark(marks[c.id] ?? [], gilded);
     return <li className="question-controls" data-question="controls">{controls.map(c =>
       <ChoiceRow.Act key={c.id} choice={c} draw={draw} quiet={!!c.disabled} className="led-act asked control quiet-row"
-        {...ChoiceRow.mark(mark(c))} label={Typography.curl(c.label)} />)}</li>;
+        {...ChoiceRow.mark(mark(c))} label={Typography.curl(c.label)} {...c.note ? { aside: Typography.curl(c.note) } : {}} />)}</li>;
   }
   // A row of the place's question that is not one of the four (a page's rows, Something else…): plain, its mark the
   // fold of its leaves as the question holds them, numbered by its place on the page.

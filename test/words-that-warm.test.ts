@@ -154,7 +154,7 @@ describe('a word by the way, among the rest of a talk', () => {
     expect(Yard.rows(t)).toEqual([]);
     expect(t.journey.holds('addressed', 'wat', 'party')).toBe(false);
     await t.play('Talk to Wat');
-    expect(Yard.rows(t)).toEqual(['Leave it there…', 'Something else… (1 of 2)']);
+    expect(Yard.rows(t)).toEqual(['Leave it there…', 'Something else…']);
     await t.perform('focus:page:1');
     expect(Yard.rows(t).slice(0, 2)).toEqual(['Share a jest with Wat · an even chance', 'Ask again about the mill']);
   });
