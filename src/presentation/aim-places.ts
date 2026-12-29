@@ -1,4 +1,4 @@
-import { EntityIndex, Spatial, type Objective } from 'kyr-lang';
+import { EntityIndex, Spatial, type Entity, type Objective } from 'kyr-lang';
 import { AimRoute } from './aim-route';
 import { AimWaits } from './aim-waits';
 import { AimWords } from './aim-words';
@@ -51,7 +51,7 @@ export class AimPlaces {
   static inside({ campaign, screen }: At, ids: Set<string>): Set<string> {
     const byId = EntityIndex.of(campaign.module.entities).byId, site = SiteOutsides.siteOf(byId, screen.place.id);
     if (!site || ids.has(site)) { return ids; }
-    const fronts = SiteOutsides.outside(campaign.world, byId, site);
+    const fronts = this.fronts(campaign, byId, site, screen.place.id);
     return [...ids].some(id => fronts.has(id)) ? new Set([...[...ids].filter(id => !fronts.has(id)), site]) : ids;
   }
   // The places that hold what the aim names (its town, its site), and the outside a site it names is entered from (the
@@ -59,17 +59,24 @@ export class AimPlaces {
   // Where the company knows them to be (OR-880).
   static holding({ campaign, screen }: At, named: Set<string>): Set<string> {
     const byId = EntityIndex.of(campaign.module.entities).byId;
-    const held = new Set([...named].flatMap(id => {
+    return new Set([...named].flatMap(id => {
       const at = CompanyRecall.whereabouts(campaign, screen, id);
-      return at ? Spatial.ancestry(byId, at).filter(e => !['region', 'plane'].includes(e.space?.kind ?? ''))
-        .map(e => e.id) : [];
+      const held = at ? Spatial.ancestry(byId, at).filter(e => !['region', 'plane'].includes(e.space?.kind ?? '')) : [];
+      // Only where a site is among them is the land read for its way in.
+      return held.flatMap(e => [e.id, ...e.space?.kind === 'site' ? this.fronts(campaign, byId, e.id, at!) : []]);
     }));
-    // Only where a site is among them is the land read for its way in.
-    const sites = [...held].filter(id => byId.get(id)?.space?.kind === 'site');
-    for (const site of sites) {
-      for (const door of SiteOutsides.outside(campaign.world, byId, site)) { held.add(door); }
-    }
-    return held;
+  }
+  // The places outside a site it is entered from, on the way to this one of its places: to one above the ground, none
+  // under it. The stair under the fallen stones comes up in the old woods, and with an aim at their old ride the
+  // village's gold set out for the stair, whose only known way on was back through the crypt under the church: round
+  // and round (OR-13334).
+  private static fronts(campaign: At['campaign'], byId: Map<string, Entity>, site: string, at: string): Set<string> {
+    const doors = [...SiteOutsides.outside(campaign.world, byId, site)];
+    const above = byId.get(at)?.space?.kind === 'room' && !this.under(byId, at);
+    return new Set(above ? doors.filter(door => !this.under(byId, door)) : doors);
+  }
+  private static under(byId: Map<string, Entity>, id: string): boolean {
+    return byId.get(id)?.space?.shelter === 'underground';
   }
   // Of the journeys toward what the aim names, those to its own places, where there are any, and none to the town they
   // are by: on the Maing road, bound for the turf-hut on Fenvillage Moss, a cleric was led to Fenvillage, with the

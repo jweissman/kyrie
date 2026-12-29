@@ -30,7 +30,7 @@ describe('whether the loop closes, read every night', () => {
     expect(table).toContain('| company | 10 | 600 | 4 of 4 | 600 | 1 of 1 |');
     expect(table).toContain('| down | 20 | 9.5 | 0 of 4 | 90 | 0 of 1 |');
   });
-  it('fails a night on which whoever looks about comes later to a milestone of the opening (DR-522)', () => {
+  it('fails a night on which whoever looks about comes later to a milestone of the opening (DR-529)', () => {
     const now = LoopCensus.read(Walked.lives);
     expect(LoopCensus.short(now, { ...now, 'to down': 60 })).toEqual(['to down: 90, kept 60']);
   });
