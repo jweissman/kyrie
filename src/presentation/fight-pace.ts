@@ -18,6 +18,19 @@ export class FightPace {
     ...this.on(c, !!c.time || FightThreshold.acted(c)).map(o => ({ ...o, note: this.again(c, o.note!) }))];
     return [{ id: 'pace', title: 'The fight\'s pace', tone: 'ability', glyph: '⚔', choices }];
   }
+  // What the fight's pace and the company's orders come to, said on the row: a player had pressed "Engage in active
+  // time" for being lit, seen nothing move, and had "Company, strike" spend a blow of their own they had not chosen
+  // (impatient-presser-v3-7, P48 to P51; OR-11889). An order given as a companion's turn comes is fought until the
+  // player's own, and spends none of theirs: "you too" was said of it, and one companion struck in one fight and three
+  // in the next before "Your turn" (impatient-presser-v3-11, P13, P63, P91; OR-12259).
+  static plain(id: string, company: CombatScreen['company']): string {
+    const till = company && !company.direct;
+    return ({ engage_time: 'turns come by speed; time waits for your order',
+      company_strike: till ? 'each strikes as they judge best, until it is your turn'
+        : 'you too, this turn: each strikes as they judge best',
+      company_hold: `${till ? 'no one strikes until it is your turn' : 'you too, this turn: no one strikes'}; `
+        + 'each covers the threatened, tends the hurt or stands on guard' } as Record<string, string>)[id] ?? '';
+  }
   // A company told to hold strikes again where the fight is fought on (CompanyFight.standing), and the row says so.
   private static again(c: CombatScreen, note: string): string {
     return c.company?.order === 'hold' ? `the company strikes again · ${note}` : note;

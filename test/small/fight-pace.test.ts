@@ -35,6 +35,15 @@ describe('the fight\'s pace', () => {
     expect(ChoiceList.combat(acted).find(s => s.id === 'pace')?.choices.at(-1)?.note)
       .toBe('everyone by their own tactics, you too');
   });
+  // An order given at a companion's turn had said "you too", and then the page said "Your turn" (OR-12259).
+  it('says of an order to the company whether the player\'s own turn goes with it, and until when', () => {
+    const order = (direct: boolean) => ChoiceList.combat({ ...fight(10, 10), company: { direct, order: 'strike' },
+      abilities: ['strike', 'hold'].map(x => ({ id: `company_${x}`, name: x, text: '', scope: '', targets: [] })) } as unknown as CombatScreen)
+      .find(s => s.id === 'orders')!.choices.map(c => c.note);
+    expect(order(false)).toEqual(['Current order · each strikes as they judge best, until it is your turn',
+      'no one strikes until it is your turn; each covers the threatened, tends the hurt or stands on guard']);
+    expect(order(true).map(n => n!.includes('you too, this turn: '))).toEqual([true, true]);
+  });
   // The owner, 24 December: "Why is 'flee' ever ranked above abilities?" (OR-11154): the fighter's own moves by name
   // under the blow, and the way out of a grave fight last of all.
   it('stands under the blow and a move of the fighter\'s own, the way out after them all', () => {
