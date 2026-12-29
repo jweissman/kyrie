@@ -12,9 +12,8 @@ import { WayBack } from './way-back';
 // The page's rows as the passes leave them: the four, those put off them, the rest, how many of the four stand as the
 // offer has them (Laid); what is given to a danger here, which gives its place to nothing (held), and the pages its
 // counted row turns to (danger); the ways on that More ways… turns to (ways); and, where the place has more rows than
-// two pages hold, the ways it asks for one of (gathered: WaysRow) and what More to do here… does (things: ThingsRow).
-export interface Seats extends Laid { held: Choice[]; danger: Page[]; ways: Choice[]; gathered: Choice[];
-  things: Choice[] }
+// two pages hold, by the id of each row that asks for others, the rows it asks for one of (asks: Gathering).
+export interface Seats extends Laid { held: Choice[]; danger: Page[]; ways: Choice[]; asks: Record<string, Choice[]> }
 // One rule of who sits: its name, and the seats as it leaves them, given them as the last left them.
 export interface SeatPass { readonly name: string; of(at: Seats, page: RestingPage): Seats }
 type PassName = 'came' | 'apart' | 'beside' | 'cut' | 'gilt' | 'begun' | 'next' | 'out' | 'danger' | 'prized'
@@ -35,8 +34,7 @@ export class FourSeats {
   static of(page: RestingPage): Seats {
     const four = page.led.map(r => r[0]!);
     return this.passes.reduce<Seats>((at, pass) => pass.of(at, page),
-      { four, bumped: [], kept: [], promoted: four.length, held: [], danger: [], ways: [], gathered: [],
-        things: [] });
+      { four, bumped: [], kept: [], promoted: four.length, held: [], danger: [], ways: [], asks: {} });
   }
   // The way back out of the offer, for it is the page's own last row.
   static came(at: Seats, page: RestingPage): Seats {
@@ -127,13 +125,15 @@ export class FourSeats {
       promoted: Math.min(promoted, put ? four.indexOf(put) : four.length) };
   }
   // Each open way on not yet taken has its place among them (OR-10864, OnwardRows). first: what the page leads with
-  // first (the ward to raise before the stair had been led, and stood on no first page: OR-11128).
+  // first (the ward to raise before the stair had been led, and stood on no first page: OR-11128). A prize gives its
+  // own only where a way on would else have none.
   static onward(at: Seats, page: RestingPage): Seats {
     const { frame, menu, room, came, out } = page, { four } = at;
-    const { on, ...laid } = OnwardRows.laid(at, { room, first: page.led[0]?.[0],
-      stays: four.filter(c => at.held.includes(c) || page.stays(c)), golden: four.filter(c => page.aims(c)),
+    const [held, none] = [at.held, []].map(held => OnwardRows.laid(at, { room, first: page.led[0]?.[0],
+      stays: four.filter(c => held.includes(c) || page.stays(c)), golden: four.filter(c => page.aims(c)),
       onward: four.filter(c => OnwardRows.onward(frame, c)), out: four.find(c => !!out && c.command === out),
-      page: at.danger.length + 1, ways: OnwardRows.missing(frame, menu, [...four, ...came ? [came] : []]) });
+      page: at.danger.length + 1, ways: OnwardRows.missing(frame, menu, [...four, ...came ? [came] : []]) }));
+    const { on, ...laid } = held!.four === four ? none! : held!;
     return { ...at, ...laid, ways: on };
   }
   // One of the page's own rows leaves the place (OR-11698: at Wrayford's Market Cross the printed sheet was the one

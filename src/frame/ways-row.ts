@@ -4,9 +4,10 @@ import { QuestionPages } from './question-pages';
 
 // The place as it stands before its ways are gathered: the four, how many rows the page has for acts, every row past
 // them in the order the rest has it (its one row for time among them), which of those are ways to be gone by at a
-// press, and which of the four never give way.
+// press, which of the four never give way, and which are ways on not yet taken, which the page has or names
+// (OnwardRows).
 interface Standing { four: readonly Choice[]; room: number; rest: readonly Choice[]; ways: readonly Choice[];
-  stays: readonly Choice[] }
+  stays: readonly Choice[]; onward: readonly Choice[] }
 
 // A place of more rows than two pages hold has the ways its first page does not lead with behind one row of that page,
 // More ways…, which names them and asks for one of them in place of the four (DR-510, OR-13284: the green of a
@@ -20,16 +21,18 @@ export class WaysRow {
   private static readonly fewest = 2;
   // off: the row of the four that gives its place to this one, where none is free; gathered: the ways behind it, so
   // many as make the place two pages, or every one past the four (all), where the ways alone would not (Gathering).
-  static laid({ four, room, rest, ways, stays }: Standing, all = false):
+  static laid({ four, room, rest, ways, stays, onward }: Standing, all = false):
     { off: Choice[]; gathered: Choice[] } | undefined {
     if (rest.length <= QuestionPages.acts) { return undefined; }
     const may = four.length < room ? [] : four.filter(c => !stays.includes(c));
     const off = may.findLast(c => ways.includes(c)) ?? may.at(-1);
-    const wants = Math.max(this.fewest, rest.length + (off ? 1 : 0) - QuestionPages.acts);
+    // What the first page has places for beside this row, it takes from the rest.
+    const spare = Math.max(0, room - four.length - 1);
+    const wants = Math.max(this.fewest, rest.length + (off ? 1 : 0) - spare - QuestionPages.acts);
     const past = [...off ? [off] : [], ...rest].filter(c => ways.includes(c));
     if ((four.length >= room && !off) || past.length < this.fewest) { return undefined; }
     return all ? { off: off ? [off] : [], gathered: past } : wants > this.most || past.length < wants ? undefined
-      : { off: off ? [off] : [], gathered: past.slice(0, wants) };
+      : { off: off ? [off] : [], gathered: past.filter((c, i) => i < wants || onward.includes(c)) };
   }
   static row(gathered: readonly Choice[]): Choice {
     return { id: this.id, label: 'More ways…', tone: 'way', command: `focus:ask:${this.id}`, note: OnwardRows.named(gathered) };
