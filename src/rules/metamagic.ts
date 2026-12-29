@@ -78,7 +78,8 @@ export class Metamagic {
     });
   }
   private static make(a: ArenaAbility, feat: Feat): ArenaAbility | undefined {
-    if (!a.spell || SpellModes.has(a.id) || a.world || a.uses !== undefined || a.spell.sustain || a.spell.zoneDuration
+    if (!a.spell || (SpellModes.has(a.id) && a.id !== 'polymorph') || a.world || a.uses !== undefined
+      || a.spell.sustain || a.spell.zoneDuration
       || this.form(a.id) || a.spell.level + feats[feat].extra > 9) { return; }
     // A stun or burn left behind by an instant of harm is no duration for Extend.
     if (feat === 'extend_spell' && (a.spell.concentrate || a.spell.instantaneous || Repertoire.given.extendable?.(a.id) === false

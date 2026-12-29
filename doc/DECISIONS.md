@@ -4266,6 +4266,11 @@ Keep the SRD work moving. Record the multiclass dependencies in the closeout rev
 The question leaves the single-class rule in place for now.
 Source: asks/2026-12-28-multiclassing.md.
 
+### DR-526 · Explore the uses of a borrowed body on the road · 2026-12-28 · active
+
+Try transformation at an obstacle as well as in a fight. Explore Metamorphosis as a course ending in Shapechange.
+Source: asks/2026-12-28-metamorphosis.md.
+
 ### DR-610 · The title's company is drawn by a kind, hue among them, and a company is composed by its figures wherever it stands · 2026-12-29 · active
 
 The owner: "why not have a character spread organized by atlas colors, or just in hue order?", "the transparency looks a

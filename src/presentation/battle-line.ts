@@ -37,8 +37,8 @@ export interface BestMove {
 }
 
 export class BattleLines {
-  static of(catalog: ItemCatalog, c: Creature): BattleLine {
-    const f = CombatProjection.fighter(catalog, c, 'fighters'), combatant = Effects.combatant(f), weapon = combatant.weapon;
+  static of(catalog: ItemCatalog, c: Creature, f = CombatProjection.fighter(catalog, c, 'fighters')): BattleLine {
+    const combatant = Effects.combatant(f), weapon = combatant.weapon;
     const missile = weapon.missile === true;
     const own = weapon.damageBonus ?? (weapon.lesser ? 0 : Math.max(0,
       Fighting.statMod(missile ? combatant.dexterity : combatant.strength)));

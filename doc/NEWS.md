@@ -58,6 +58,9 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 
 ## Next to land
 
+- **Eight legs down the shaft.** Polymorph lends a spider’s grip, an eagle’s wings, a wolf’s nose or a bear’s
+  strength. Choose the body in a fight or on the road. A mage can study Metamorphosis through to Shapechange.
+
 - **Hold the lights.** Maintain Concentration keeps Hypnotic Pattern and Rainbow Pattern on their original
   subjects for another action. When concentration breaks, Hypnotic Pattern lasts two more rounds and
   Rainbow Pattern lasts one more round per caster level.

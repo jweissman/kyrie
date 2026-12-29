@@ -299,6 +299,11 @@ Feature: Spellcasting
     In: minor schools
     Test: gives each specialist a title, a first lesson and a playable path to ninth level
 
+  Scenario: Metamorphosis leads from Polymorph to Shapechange
+    Spec: test/minor-schools.test.ts
+    In: minor schools
+    Test: teaches the borrowed body before the dragon form
+
   Scenario: Every spell carries its subschool
     Spec: test/minor-schools.test.ts
     In: minor schools

@@ -1,3 +1,4 @@
+import { Conditions } from '../ports/conditions';
 import { RuleConstants } from '../ports/rule-constants';
 import { Callings } from '../ports/callings';
 import { Traits } from '../ports/traits';
@@ -213,13 +214,15 @@ export class CharacterSheets {
   static keeping = true;
   private static made(catalog: ItemCatalog, c: Creature): CharacterSheet {
     const f = CombatProjection.fighter(catalog, c, 'fighters'), scores = Effects.scores(f);
+    const battle = BattleLines.of(catalog, c, f);
     return {
-      qualities: this.srd.map(id => ({ id, name: this.names[id], short: this.shorts[id],
-        score: scores[id], base: c.base[id], word: QualityWords.of(id, scores[id]),
-        said: QualityWords.of(id, scores[id]), mod: this.check(catalog, c, id),
-        fight: Fighting.statMod(scores[id]), check: this.check(catalog, c, id), rests: this.rests[id] })),
+      qualities: this.srd.map(id => {
+        const check = this.check(catalog, c, id), word = QualityWords.of(id, scores[id]);
+        return { id, name: this.names[id], short: this.shorts[id], score: scores[id], base: c.base[id],
+          word, said: word, mod: check, fight: Fighting.statMod(scores[id]), check, rests: this.rests[id] };
+      }),
       fighting: this.fighting(catalog, c), saves: this.saves(catalog, c), skills: this.skills(catalog, c),
-      battle: BattleLines.of(catalog, c), ...DoesRows.of(catalog, c),
+      battle, ...DoesRows.of(catalog, c, f, battle),
       worn: WornSlots.of(catalog, c), burden: WornSlots.load(catalog, c),
       ...this.specialty(c), ...this.born(c), ...this.apart(c), ...this.heart(c),
       ...this.perks(c) };
@@ -407,6 +410,8 @@ export class CharacterSheets {
       return perk ? 'perk' : 'sign';
     }
     if ((Callings.table()[c.classId ?? '']?.skills ?? []).includes(id)) { return 'calling'; }
+    const lends = c.state.conditions.find(s => Conditions.of(s.id)?.grants?.includes(id));
+    if (lends) { return Conditions.name(lends.id); }
     return Checks.automatic(c, id) ? 'perk' : 'gear';
   }
   private static theirs(catalog: ItemCatalog, c: Creature, id: string): boolean {

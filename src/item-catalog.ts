@@ -1,3 +1,4 @@
+import { ActorValues } from './rules/actor-values';
 import { Bestiary } from './ports/bestiary';
 import { CatalogPort, type CatalogDomain, type RuntimeItem } from './ports/catalog';
 import { Materials } from './ports/materials';
@@ -346,7 +347,7 @@ export class CatalogContext {
     const worn = this.held(creature).reduce((n, m) => n + (m.attributes?.[stat] ?? 0), 0);
     const traits = CatalogPort.domain.passives(creature.traits).modifiers
       .reduce((n, m) => n + (m.attributes?.[stat] ?? 0), 0);
-    return creature.base[stat] + worn + traits;
+    return ActorValues.body(creature.base, creature.state.conditions)[stat] + worn + traits;
   }
   // The modifiers of everything a creature has about it: what it wears, and what a charm gives carried in the pack.
   held(creature: Creature): Modifiers[] {

@@ -444,6 +444,7 @@ export class CombatModel {
     if (natural && ability.id === 'melee') { return natural.charAt(0).toUpperCase() + natural.slice(1); }
     // Something carried to use up is used: "Use alchemist's fire", "Use a healing potion".
     if (actor?.stock?.[ability.id]) { return `Use ${ItemNames.called(ability.name)}`; }
+    if (ability.id === 'polymorph') { return SpellModes.label(ability); }
     if (ability.id === 'wish') { return 'Wish · Polar Ray'; }
     if (ability.id === 'limited_wish') { return 'Limited Wish · Disintegrate'; }
     if (!weapon) { return ability.name; }

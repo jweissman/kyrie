@@ -357,6 +357,34 @@ describe('spellbook effects in combat', () => {
 });
 
 describe('the body under a spell', () => {
+  it('names the four forms in combat and offers a first-level friend only the eagle', () => {
+    const mage = adept(['polymorph']), friend = { ...adept([], 1), id: 'friend', dexterity: 1 };
+    const fight = new Battle({ id: 'forms', combatants: [mage, friend, foe()], abilities: Content.abilities }, 'forms');
+    const choices = CombatModel.build(fight).abilities.filter(a => a.id.startsWith('polymorph'));
+    expect(choices.map(a => a.name).sort()).toEqual(['Polymorph · Bear', 'Polymorph · Eagle',
+      'Polymorph · Spider', 'Polymorph · Wolf']);
+    expect(choices.filter(a => a.targets.some(t => t.id === 'friend')).map(a => a.id)).toEqual(['polymorph__eagle']);
+    const bear = lookup('polymorph').effects[0]!;
+    expect(Targeting.eligible(bear, mage, mage, 2)).toBe(false);
+    expect(Targeting.eligible(bear, mage, mage, 3)).toBe(true);
+  });
+  it('limits bodies by the subject’s Hit Dice and replaces wings when the same spell changes form', () => {
+    const mage = adept(['polymorph']), friend = { ...adept([], 1), id: 'friend' };
+    const { cast } = trial(mage, [friend]);
+    for (const id of ['polymorph', 'polymorph__wolf', 'polymorph__spider']) {
+      expect(() => cast(id, friend.id)).toThrow('No eligible');
+    }
+    expect(mage.slots![3]).toBe(2);
+    cast('polymorph__eagle', friend.id);
+    expect(Effects.scores(friend).dexterity).toBe(15);
+    expect(Effects.modifiers(friend).evasion).toBe(20);
+    friend.level = 2;
+    cast('polymorph__wolf', friend.id);
+    expect(Effects.scores(friend).strength).toBe(13);
+    expect(Effects.modifiers(friend).evasion ?? 0).toBe(0);
+    expect(friend.statuses.map(s => s.id)).toEqual(['wolf_form']);
+    expect(mage.slots![3]).toBe(0);
+  });
   it('borrows a black bear’s physical scores for self or ally and keeps wounds on return', () => {
     for (const self of [true, false]) {
       const mage = adept(['polymorph', 'bears_endurance_arcane']);
@@ -395,10 +423,10 @@ describe('the body under a spell', () => {
   });
   it('keeps the prior form on a save and sheds it on a failed hostile change', () => {
     for (const saves of [false, true]) {
-      const target = { ...foe('victim', 1, 90), level: saves ? 21 : 1 };
+      const target = { ...foe('victim', 1, 90), level: saves ? 21 : 3 };
       const caster = { ...adept(['polymorph']), team: target.team };
       trial(caster, [target]).cast('polymorph', target.id);
-      const { cast, context } = trial(adept(['baleful_polymorph', 'demorph']), [target]);
+      const { cast, context } = trial({ ...adept(['baleful_polymorph', 'demorph']), intelligence: 26 }, [target]);
       cast('baleful_polymorph', target.id);
       expect(context.events.find(e => e.type === 'save')).toMatchObject({ modifier: 2, success: saves });
       expect(target.statuses.map(s => s.id)).toEqual([saves ? 'polymorphed' : 'small_animal']);

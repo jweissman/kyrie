@@ -121,13 +121,16 @@ export class Targeting {
   // Whether a creature is of the kind an effect wants (the SRD's "one animal", "one humanoid", "undead"): a trait it
   // bears, or its body's kind or type (a wolf is an animal and a beast, though no trait says so: Orsino's Hold Animal
   // had fallen on none, srd-proving-cases.md case 48).
+  static living(traits?: readonly string[], type?: string) {
+    return !traits?.includes('undead') && !['undead', 'construct'].includes(type ?? '');
+  }
   static bears(f: Fighter, trait: string): boolean {
     if (trait.includes('|')) { return trait.split('|').some(t => Targeting.bears(f, t)); }
     const alignment = FighterBody.alignment(f);
     if (alignment === trait || alignment?.split(' ').includes(trait)) { return true; }
     const body = FighterBody.of(f);
     if (trait === 'living') {
-      return !f.traits?.includes('undead') && !['undead', 'construct'].includes(body?.type ?? '');
+      return this.living(f.traits, body?.type);
     }
     if (f.traits?.includes(trait)) { return true; }
     return !!body && (body.kind === trait || body.type === trait);
@@ -135,6 +138,9 @@ export class Targeting {
   static withinHitDice(effect: Effect, fighter: Fighter, actor?: Fighter, level?: number): boolean {
     const range = effect.targetHitDice;
     if (!range) { return true; }
+    // A borrowed body must fit both the caster's level and the recipient's Hit Dice.
+    if (range.min && actor && effect.kind === 'apply' && Conditions.of(effect.status)?.form?.breed
+      && range.min > Math.min(15, level ?? CastingLevel.of(actor, ActorValues.hitDice(actor)))) { return false; }
     const dice = ActorValues.hitDice(fighter);
     if (range.casterMinus !== undefined) {
       return !!actor && dice <= (level ?? CastingLevel.of(actor, ActorValues.hitDice(actor))) - range.casterMinus;

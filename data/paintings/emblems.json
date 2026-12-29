@@ -637,6 +637,9 @@
           "enlarged",
           "grown_tall",
           "polymorphed",
+          "spider_form",
+          "wolf_form",
+          "eagle_form",
           "small_animal",
           "sheep_form",
           "shapechanged"
