@@ -1,4 +1,4 @@
-import { type World, ModuleWriter, QueryIndex, WorldReads } from 'kyr-lang';
+import { type World, KyrObservations, type KyrSeen, ModuleWriter, QueryIndex, WorldMemo, WorldReads } from 'kyr-lang';
 
 interface Near { near: Set<string>; beside: Set<string> }
 // What stands at a place, and what is inside an open container there (see Nearby.there).
@@ -15,6 +15,13 @@ export class Nearby {
   // The setting's relation the language's reader of observations asks for (KyrObservations.read, given Nearby as its
   // ObservationSetting): whether a thing is near the company.
   static near(world: World, actor: string, thing: string): boolean { return this.of(world, actor).near.has(thing); }
+  // What the company perceives where it stands, by the language's reader: the act's own telling and the page's asked it
+  // of one world, each going through every line of the place. Read once, and kept while nothing it read of the world
+  // is written (OR-13452).
+  private static readonly lines = new WorldMemo<readonly KyrSeen[]>(true);
+  static seen(world: World, actor: string, dark: boolean): readonly KyrSeen[] {
+    return this.lines.of(world, `${actor}|${dark}`, () => KyrObservations.read(world, actor, dark, Nearby));
+  }
   // What it read is noted again where it is used again inside a reading under way (see WorldReads).
   private static readonly kept = new WeakMap<World, Map<string, ReturnType<typeof WorldReads.of<Near>>>>();
   static of(world: World, actor: string): Near {

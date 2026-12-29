@@ -16,7 +16,7 @@ export interface Reading {
   // The words of the aim followed (whether one is); the choices whose doing changes what it waits on, or leads to
   // where what it waits on is (see Glance.advances, AimLeads).
   // And for each act, the other ways of one choice with it (see Alternatives).
-  aim?: string; advances?: Set<string>; coin?: boolean; alternatives?: Map<string, string[]>;
+  aim?: string; advances?: ReadonlySet<string>; coin?: boolean; alternatives?: Map<string, string[]>;
   // Whether what it waits on is known to lie within the site here (see AimLeads.within): only then is a way further in
   // the aim's.
   within?: boolean;

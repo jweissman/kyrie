@@ -13,10 +13,10 @@ export class CharacterSheet {
     return this.development.test(c.command ?? '') || (!!c.children?.length && c.children.every(k => this.develops(k)));
   }
   // The character's page whole (OR-1492: the backstage is your character): their sheet's sections, then what they
-  // carry, each thing with what can be done with it, and the company's tending.
-  static carried(screen: Screen, member?: string): Section[] {
+  // carry, each thing with what can be done with it, and the company's tending. pack: the pack as it is laid already.
+  static carried(screen: Screen, member?: string, pack = ChoiceList.pack(screen)): Section[] {
     const m = screen.party.find(x => x.id === member) ?? screen.party[0];
-    return [...this.character(screen, member), ...ChoiceList.pack(screen)
+    return [...this.character(screen, member), ...pack
       .filter(s => s.id === `pack:${m?.id ?? ''}` || s.id === 'tend')];
   }
   static character(screen: Screen, member?: string): Section[] {

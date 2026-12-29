@@ -1,4 +1,5 @@
 import type { World } from './world';
+import { WorldMemo } from './world-memo';
 import type { Change, Module, Predicate, WorldRule } from './module';
 
 // One that goes about a place: the rule that brings it to wherever the company is, the variable that rule binds to
@@ -16,9 +17,16 @@ export class Goers {
   static readonly watch = 10;
   private static readonly read = new WeakMap<Module, Goer[]>();
   static chance(world: World, place: string, minutes: number): number {
-    const here = this.goers(world.module).filter(g => !g.night && world.test(g.ready, { [g.where]: place }));
     const watches = Math.ceil(minutes / this.watch);
-    return 1 - here.reduce((stay, g) => stay * (1 - g.chance) ** watches, 1);
+    return 1 - this.about(world, place).reduce((stay, g) => stay * (1 - g.chance) ** watches, 1);
+  }
+  // Those that would come to a place in any watch. Asked of it by each act there that takes its time, twenty a turn,
+  // and every one that goes about anywhere tried again for each: worked out once, and kept while nothing it read of
+  // the world is written (OR-13452).
+  private static readonly near = new WorldMemo<Goer[]>(true);
+  private static about(world: World, place: string): Goer[] {
+    return this.near.of(world, place, () => this.goers(world.module)
+      .filter(g => !g.night && world.test(g.ready, { [g.where]: place })));
   }
   // Whether so many minutes at a place go into the dark, with something about there that comes only by night (the
   // country's wolves, its hungry dead): a camp made in the open says so (OR-8543). Its fortune is not read: whether it

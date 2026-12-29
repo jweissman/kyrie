@@ -71,7 +71,7 @@ export class Interruption {
   }
   // The ids and words of what the company perceives where it stands, by the language's reader (KyrObservations).
   private static lines(world: World, player: string) {
-    return KyrObservations.read(world, player, false, Nearby);
+    return Nearby.seen(world, player, false);
   }
   // Whether the company is in the dark where it stands (benighted): what is seen there, or seen to happen, is not told.
   static dark(world: World, player: string | undefined): boolean {

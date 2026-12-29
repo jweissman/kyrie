@@ -44,7 +44,7 @@ export class Presence {
   static sensed({ actor, world, location, perceiving, dark, fallen }: Standing): Observations {
     if (!perceiving || !location) { return []; }
     const darkness = fallen ? { ...this.darkness, text: `${fallen} ${this.darkness.text}` } : this.darkness;
-    return [...dark ? [darkness] : [], ...KyrObservations.read(world, actor, dark, Nearby)];
+    return [...dark ? [darkness] : [], ...Nearby.seen(world, actor, dark)];
   }
   // Which of these are in view, as the whole perception has it (Knowing.inView): the company, where it is and what
   // that is within, whoever is here, its members and what they carry. Each asked alone, not everyone who could be
