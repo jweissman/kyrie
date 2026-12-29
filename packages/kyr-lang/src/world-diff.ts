@@ -57,19 +57,38 @@ export class WorldDiff {
     for (const name of new Set([...facts.keys(), ...nowFacts.keys()])) {
       const was = facts.get(name), is = nowFacts.get(name);
       if (was === is) { continue; }
-      for (const [key, call] of was ?? []) { if (!is?.has(key)) { retracted.push({ kind: 'retract', call }); } }
-      for (const [key, call] of is ?? []) { if (!was?.has(key)) { asserted.push({ kind: 'assert', call }); } }
+      for (const [, call] of this.apart(was, is, key => !is?.has(key))) { retracted.push({ kind: 'retract', call }); }
+      for (const [, call] of this.apart(is, was, key => !was?.has(key))) { asserted.push({ kind: 'assert', call }); }
     }
     for (const name of new Set([...nowMeasures.keys(), ...measures.keys()])) {
       const was = measures.get(name), is = nowMeasures.get(name);
       if (was === is) { continue; }
-      for (const [key, m] of is ?? []) {
-        if (was?.get(key)?.value !== m.value) { set.push(this.set(m.call, m.value)); }
+      for (const [, m] of this.apart(is, was, (key, held) => was?.get(key)?.value !== held.value)) {
+        set.push(this.set(m.call, m.value));
       }
       // One gone to nothing (held no longer), set to nothing: the last coin spent went untold (OR-10067).
-      for (const [key, m] of was ?? []) { if (!is?.has(key) && m.value) { set.push(this.set(m.call, 0)); } }
+      for (const [, m] of this.apart(was, is, (key, held) => !is?.has(key) && !!held.value)) {
+        set.push(this.set(m.call, 0));
+      }
     }
     return [...retracted, ...asserted, ...set];
+  }
+  // The entries of a list that another list of its name has otherwise (differs), in the order the list holds them.
+  // Read off what was written to either since their root, where the two are of one line (OR-13570: the receipt of
+  // every command had gone through where everyone is, twice, for the few who moved): first those that stand where the
+  // root has them, then those added since, in the order they were added. Of two or more that stand in the root, only
+  // the whole list tells which is first: it is then gone through, as it is where the two have no line.
+  private static apart<V>(held: ReadonlyMap<string, V> | undefined, other: ReadonlyMap<string, V> | undefined,
+    differs: (key: string, held: V) => boolean): Iterable<[string, V]> {
+    const touched = FactLineage.touched(held, other), added = FactLineage.of(held)?.added;
+    if (!held || !touched) { return [...held ?? []].filter(([key, v]) => differs(key, v)); }
+    const rooted: [string, V][] = [];
+    for (const key of touched) {
+      const v = added?.has(key) ? undefined : held.get(key);
+      if (v !== undefined && differs(key, v)) { rooted.push([key, v]); }
+    }
+    return rooted.length > 1 ? [...held].filter(([key, v]) => differs(key, v))
+      : rooted.concat([...added ?? []].filter(([key, v]) => differs(key, v)));
   }
   private static set(call: Call, value: number): Change {
     return { kind: 'set', call, value: { kind: 'number', value } };

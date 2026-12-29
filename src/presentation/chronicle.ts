@@ -32,17 +32,9 @@ export class Chronicle {
         const before = at.get(decision.actor);
         VisitedPlaces.moves(campaign.changed(decision), at);
         // What the company saw as it happened, as the runtime decided then; a game kept before that, by where the
-        // company was. An undertaking obstructed is told by what came of it, if its author said, and not as done.
+        // company was.
         const seen = decision.seen ?? (!!here && (before === here || at.get(decision.actor) === here));
-        const act = campaign.operator(decision.action), obstructed = decision.goal === 'obstructed';
-        if (!seen || (obstructed && !act?.otherwise)) { continue; }
-        // Told in its author's words or not at all: an act with none had been told by its label, the player's
-        // imperative under whoever did it ("The raiding party: Fall on You", UNT-108, NP-13); what it changed is the
-        // scene's to show.
-        const told = obstructed ? act!.otherwise : act?.seen;
-        if (!told) { continue; }
-        entries.push({ at: decision.elapsed ?? event.elapsed, kind: 'npc',
-          text: ObservationText.render(told, campaign.world), detail: [] });
+        for (const told of seen ? this.saw(campaign, event, decision) : []) { entries.push(told); }
       }
       VisitedPlaces.moves(campaign.changed(event), at);
       for (const m of deadlines.filter(m => m.deadline! > previous && m.deadline! <= event.elapsed)) {
@@ -59,6 +51,32 @@ export class Chronicle {
       previous = event.elapsed;
     }
     return entries;
+  }
+  // What the company saw others do in the hours after one and up to another, of the log's last events alone: an act's
+  // telling asks it of the act, and had the whole log told over for it at every one (OR-13571). Read of the whole where
+  // an event is of a game kept before the runtime said what was seen: only that tells where the company was.
+  static witnessed(campaign: CampaignView, { elapsed: after }: { elapsed: number },
+    { elapsed: until }: { elapsed: number }): ChronicleEntry[] {
+    const out: ChronicleEntry[][] = [];
+    for (let i = campaign.history.length - 1; i >= 0; i--) {
+      const event = campaign.history[i]!;
+      if (event.elapsed <= after) { break; }
+      if (event.npc?.some(d => d.seen === undefined)) {
+        out.splice(0, out.length, this.of(campaign, campaign.playerActor ?? 'party', new Map())); break;
+      }
+      out.unshift((event.npc ?? []).flatMap(d => d.seen ? this.saw(campaign, event, d) : []));
+    }
+    return out.flat().filter(e => e.kind === 'npc' && e.at > after && e.at <= until);
+  }
+  // What somebody was seen to do, told in its author's words or not at all: an act with none had been told by its
+  // label, the player's imperative under whoever did it ("The raiding party: Fall on You", UNT-108, NP-13); what it
+  // changed is the scene's to show. An undertaking obstructed is told by what came of it, if its author said, and not
+  // as done.
+  private static saw(campaign: CampaignView, event: CampaignEvent, decision: NonNullable<CampaignEvent['npc']>[number]):
+    ChronicleEntry[] {
+    const act = campaign.operator(decision.action), told = decision.goal === 'obstructed' ? act?.otherwise : act?.seen;
+    return told ? [{ at: decision.elapsed ?? event.elapsed, kind: 'npc',
+      text: ObservationText.render(told, campaign.world), detail: [] }] : [];
   }
   private static playerEntry(campaign: CampaignView, event: CampaignEvent, previous: number, { labels, names }: {
     labels: Names; names: Parameters<typeof CombatPresenter.format>[1]; }): ChronicleEntry {

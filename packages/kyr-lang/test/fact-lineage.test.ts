@@ -1,5 +1,6 @@
-import { describe, expect, it } from 'bun:test';
+import { describe, expect, it, spyOn } from 'bun:test';
 import { FactLineage } from '../src/fact-lineage';
+import { SharedFacts } from '../src/shared-facts';
 import { KeptReading, ModuleParser, ModuleWriter, Stamps, World, type Change } from 'kyr-lang';
 
 // A world's lists read off their lines (FactLineage) read as the whole lists do: the facts by an argument, in the
@@ -69,6 +70,24 @@ describe('a world read off its lists\' lines', () => {
         expect(lined[i]!.changes(lined[j]!)).toEqual(whole[i]!.changes(whole[j]!));
       }
     }
+  });
+  it('tells the changes that make one world another, in the order the whole lists give them', () => {
+    for (let i = 1; i < lined.length; i++) {
+      for (const j of [i - 1, Math.max(0, i - 5), Math.floor(i / 2)]) {
+        expect(lined[i]!.changesSince(lined[j]!)).toEqual(whole[i]!.changesSince(whole[j]!));
+        expect(lined[j]!.changesSince(lined[i]!)).toEqual(whole[j]!.changesSince(whole[i]!));
+      }
+    }
+  });
+  it('tells them of one thing moved without going through where every other is', () => {
+    const before = new World(m).apply(things.map(t => ({ kind: 'assert' as const, call: call('at', t, 'p0') })));
+    const after = before.apply([{ kind: 'assert', call: call('at', 't3', 'p1') }]);
+    const through = spyOn(SharedFacts.prototype, 'entries');
+    try {
+      expect(after.changesSince(before).map(c => [c.kind, World.format(c.call)]))
+        .toEqual([['retract', 'at(t3, p0)'], ['assert', 'at(t3, p1)']]);
+      expect(through).not.toHaveBeenCalled();
+    } finally { through.mockRestore(); }
   });
   it('tells the names two worlds have written differently, as comparing every name does', () => {
     // Off the names written since an earlier world's stamps (Stamps.written), for worlds one of the other's line, of
