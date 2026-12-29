@@ -74,10 +74,10 @@ describe('Interface › Routine in one act', () => {
     const now = await counter(await ask(r, { act: 'focus:trade:on' }));
     const haggles = now.filter(o => /^haggle/.test(o.does ?? ''));
     expect(haggles.map(o => o.label)).toEqual([expect.stringMatching(/^Haggle with Mabel · .* · one try$/)]);
-    // What she would buy of the company's, the one haggle, her three wares, Back, and the way out of the talk.
+    // What she would buy of the company's, the one haggle, her three wares, and the way out of the trade (OR-13456).
     const buys = now.filter(o => /^buy_item\(/.test(o.does ?? ''));
     expect(buys.length).toBe(3);
-    expect(now.length).toBe(now.filter(o => /^sell/.test(o.does ?? '')).length + 1 + buys.length + 2);
+    expect(now.length).toBe(now.filter(o => /^sell/.test(o.does ?? '')).length + 1 + buys.length + 1);
     const after = await counter(await ask(r, { act: haggles[0]!.id }));
     expect(after.filter(o => /^haggle/.test(o.does ?? ''))).toEqual([]);
     expect(after.filter(o => /^buy_item\(/.test(o.does ?? '')).length).toBe(3);
