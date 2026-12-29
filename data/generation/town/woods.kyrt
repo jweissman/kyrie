@@ -44,7 +44,7 @@
   Thing {t}_wood_doorstone "the stone lying apart" at {t}_wood_stones {
     Marvel.
     Tries listening.
-    State still "One stone lies apart from the rest, on its back, and moss will not grow on its face.".
+    State still "One stone lies apart, on its back, and moss will not grow on its face.".
   }
   Observe {t}_wood_doorstone_heard near {t}_wood_doorstone when tried({t}_wood_doorstone, listening) "Ear to the stone, you hear it hum, low, like a struck bell. A door is cut in its face, drawn shut." teaches {t}_wood_mark.
   Discovery {t}_wood_door "Between two of the fallen stones a narrow slot goes down by steps into the dark.".
@@ -478,7 +478,7 @@
   Thing {t}_wood_doorstone "the stone lying apart" at {t}_wood_stones {
     Marvel.
     Tries listening.
-    State still "One stone lies apart from the rest, on its back, and lichen will not grow on its face.".
+    State still "One stone lies apart, on its back, and lichen will not grow on its face.".
   }
   Observe {t}_wood_doorstone_heard near {t}_wood_doorstone when tried({t}_wood_doorstone, listening) "With your ear on it, the stone hums low, like a struck bell. Its face is cut with a closed eye." teaches {t}_wood_mark.
   Discovery {t}_wood_door "A stepped slot runs down into the dark between the two biggest stones on the headland.".
@@ -702,7 +702,7 @@
   Thing {t}_wood_doorstone "the stone lying apart" at {t}_wood_stones {
     Marvel.
     Tries listening.
-    State still "One stone lies apart from the rest, on its back, and the moss will not grow on its face.".
+    State still "One stone lies apart, on its back, and moss will not grow on its face.".
   }
   Observe {t}_wood_doorstone_heard near {t}_wood_doorstone when tried({t}_wood_doorstone, listening) "With your ear on it, the stone hums low, like a struck bell. Its face is cut with a closed eye." teaches {t}_wood_mark.
   Discovery {t}_wood_door "A stepped slot runs down into the dark between the two biggest stones on the island in the fen.".
@@ -928,7 +928,7 @@
   Thing {t}_wood_doorstone "the stone lying apart" at {t}_wood_stones {
     Marvel.
     Tries listening.
-    State still "One stone lies apart from the rest, on its back, and the lichen will not grow on its face.".
+    State still "One stone lies apart, on its back, and lichen will not grow on its face.".
   }
   Observe {t}_wood_doorstone_heard near {t}_wood_doorstone when tried({t}_wood_doorstone, listening) "With your ear on it, the stone hums low, like a struck bell. Its face is cut with a spiral, winding in." teaches {t}_wood_mark.
   Discovery {t}_wood_door "A stepped slot runs down into the dark between the two biggest stones on the shoulder of the fell.".

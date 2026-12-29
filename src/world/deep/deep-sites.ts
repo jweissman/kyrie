@@ -292,6 +292,10 @@ export class DeepSites {
       ask: q(`Ask {${values.keeper}} what the old folk say of ${values.name}`),
       says: q(`{${values.keeper}} lowers {their ${values.keeper}} voice. 'My grandmother used to say it.`
         + ` ${purpose.bane.fact}'`) }) : [];
+    // "Dayereth knows what is under the stones", a life was told; it had been down by the crypt, and she had nothing to
+    // say of it (returner-v3-3, P112 and P179; OR-12253).
+    const stones = saying.length && values.heard ? this.kyr('stones', { w, priest: values.priest!,
+      says: q(`'You know the way down,' says {${values.priest}}. '${purpose.bane!.fact}'`) }) : [];
     // Under the reference game's woods, told of only to a company that knows the way down (values.heard): what is
     // under the stones is the shrine-keeper's to tell first (the woods' riddle), and told before it, the gold had led
     // to a place whose way nobody had found.
@@ -301,7 +305,7 @@ export class DeepSites {
     const about = values.heard ? values.name! : purpose.hook.topic;
     return [...this.kyr('rumour', { w, keeper: values.keeper!, ask: q(`Ask {${values.keeper}} about ${about}`), heard,
       says: q(`${first} {${values.keeper}} wipes the counter. '${this.lies(values.where!)} Go in daylight, and take`
-        + ` more light than you think.'`) }), ...saying,
+        + ` more light than you think.'`) }), ...saying, ...stones,
       // What he names, the map names too (he says Lapisrecs; the mound had stayed "a great long mound with a door of
       // stone", and a cold player went to another: Mission 20's third round, D 104), though not the way there.
       ...second && trade ? this.kyr('trade', { w, merchant: values.merchant!,

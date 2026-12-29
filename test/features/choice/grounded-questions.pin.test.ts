@@ -61,6 +61,9 @@ describe('Choice › A question asked on grounds', () => {
     // Asked of whoever keeps the house, after their own matter.
     const named = /when (toldMatter\(\w+, actor\) and )?knows\(actor, \w+_named\)/;
     expect(topic(/_saying with /).filter(l => !named.test(l))).toEqual([]);
+    // And of the shrine's keeper, who the town says knows what is under the stones, by one who knows the way down.
+    expect(topic(/_ud_stones with /)).toEqual([expect.stringMatching(
+      new RegExp(` ${t}_priest .* when knows\\(actor, (\\w+)_named\\) and not knows\\(actor, \\1_bane\\) once`))]);
   });
   // Known before the life began, from what the company brings (the brothers' letter, the dead man's map, a sister's
   // letter): said so, as anything found in a source is.
