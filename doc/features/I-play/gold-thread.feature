@@ -1171,7 +1171,7 @@ Feature: Aims and the gold thread
     Wanted: s0's mage, Thea down at the stair's foot, was led in gold to bind her wounds beside the forgotten wraiths,
       "more than the company can take", and talirawe's to light a candle whose own row said that it meant the haulers'
       fight; both died of it | OR-11772, main's run 52253267251
-    Spec: test/small/back-from-a-band.test.ts
+    Spec: test/back-from-a-band.test.ts
     In: one of the company down beside a band it could not beat
     Test: is led back the way they came, and the wounds bound there
     Test: is tended where they lie with nobody there, or one they would beat, or another such band behind them

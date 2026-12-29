@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'bun:test';
-import { Tiny } from '../support/tiny';
-import type { CreatureStore } from '../../src/creature-store';
-import type { Aimed } from '../../src/presentation/aim-answer';
-import { AimRelit } from '../../src/presentation/aim-relit';
-import type { Promoted } from '../../src/presentation/glance-types';
-import type { Candidate } from '../../src/presentation/promotion';
+import { Tiny } from './support/tiny';
+import type { CreatureStore } from '../src/creature-store';
+import type { Aimed } from '../src/presentation/aim-answer';
+import { AimRelit } from '../src/presentation/aim-relit';
+import type { Promoted } from '../src/presentation/glance-types';
+import type { Candidate } from '../src/presentation/promotion';
 
 // What takes its time is not done beside a band the company could not beat, but on the way back from it (AimBack).
 const stair = (band: string, dark = false) => `
