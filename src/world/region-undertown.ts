@@ -14,6 +14,7 @@ import { RegionMarket } from './region-market';
 import { StrategicAtlas } from './strategic-atlas';
 import type { Region, Settlement, Site } from './region-writer';
 import { RegionKey } from './region-key';
+import { Histories } from './history/histories';
 import { FamilyNames } from '../canon/family-names';
 import { StoryPeople } from './story-people';
 import below from '../../data/generation/town/below.kyrt' with { type: 'text' };
@@ -204,8 +205,13 @@ export class RegionUndertown {
   }
   // The makers of what the town is built over (or the woods beside it are), as the country's history has them.
   static makers(region: Region): NonNullable<Region['history']>['makers'][number] {
-    const art = this.art(region), history = region.history!;
-    return history.makers.find(m => m.art === art) ?? history.makers[0]!;
+    return Histories.of(region.history!, this.art(region), region.world ?? RegionKey.of(region));
+  }
+  // What is known of them where the country's history has them not: told beside the woods they lie under, and the
+  // country's to give, as its own makers' is (an order's errand asks for it: ReferenceOrigins).
+  static unwritten(region: Region): { id: string; text: string }[] {
+    const makers = region.history && ReferenceSettlement.of(region) ? this.makers(region) : undefined;
+    return !makers || region.history!.makers.includes(makers) ? [] : Histories.told(makers);
   }
   // What the deep place is called: called and kinded as what it is (the Delvers' mine under a town had been "the old
   // dead", a barrow: SI-02), under the old woods where the town is the reference game's; and named as it is seen, a
@@ -283,7 +289,8 @@ export class RegionUndertown {
       // And the first way down to it, under the church of the village beside them (OR-13290).
       ...wooded ? Village.crypt(region, s, { w, site: site.name }) : [],
       // The measures every deep site declares are the country's already when it has one of its own.
-      ...deep,
+      ...deep, ...(wooded ? this.unwritten(region) : [])
+        .flatMap(f => ModuleSource.discovery({ generator: 'region-undertown', construct: 'history' }, f)),
       ...wooded ? this.mint(region, s) : [],
       ...KyrTemplates.group(this.template, 'glass', dreams, 'undertown'),
       ...wooded ? KyrTemplates.group(this.template, 'dragon', dreams, 'undertown') : [],

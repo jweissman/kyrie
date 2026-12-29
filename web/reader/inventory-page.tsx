@@ -13,7 +13,7 @@ import { Told } from './stage/told';
 // The same menu turns from the pack to one of its things. The reading space follows it on either side of that turn.
 export class InventoryPage {
   static View({ app, page, member }: { app: ReaderApp; page: SheetPage; member: MemberRow }) {
-    const frame = app.state.frame!, screen = frame.screen, exchange = SheetTold.of(frame.leaf);
+    const frame = app.state.frame!, screen = frame.screen, exchange = SheetTold.of(frame.leaf, { pack: true });
     const pack = frame.question?.books?.company[member.id]?.sections.find(s => s.id === `pack:${member.id}`);
     const item = screen.items.find(i => i.id === page.inventory?.item && i.owner === member.id);
     return <article className="character inventory" data-region="inventory" aria-label={page.ask}>

@@ -25,7 +25,11 @@ describe('the act an exchange tells', () => {
   it('is told on the page of whoever carries the thing, in lines, and an act of the place is not', () => {
     const exchange = (act: string) => ({ exchange: { act, tone: 'act', notes: [],
       lines: [{ text: 'You recover 1 HP (7 HP).', kind: 'event' }] } }) as unknown as Parameters<typeof SheetTold.lines>[0];
-    expect(SheetTold.lines(exchange('use_item'))).toEqual(['You recover 1 HP (7 HP).']);
-    expect([SheetTold.lines(exchange('go')), SheetTold.lines({})]).toEqual([[], []]);
+    const [pack, sheet] = [{ pack: true }, { pack: false }];
+    expect([pack, sheet].map(p => SheetTold.lines(exchange('use_item'), p))).toEqual([['You recover 1 HP (7 HP).'],
+      ['You recover 1 HP (7 HP).']]);
+    expect([SheetTold.lines(exchange('go'), pack), SheetTold.lines({}, pack)]).toEqual([[], []]);
+    // What a letter says, where it is read alone (OR-13437).
+    expect([pack, sheet].map(p => SheetTold.lines(exchange('read_item'), p).length)).toEqual([1, 0]);
   });
 });

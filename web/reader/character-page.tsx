@@ -20,7 +20,7 @@ import { CharacterDoes } from './character-does';
 export class CharacterPage {
   static View({ app }: { app: ReaderApp }) {
     const frame = app.state.frame!, screen = frame.screen, page = app.menu.page, of = page?.of;
-    const m = screen.party.find(x => x.id === app.state.member) ?? screen.party[0]!, exchange = SheetTold.of(frame.leaf);
+    const m = screen.party.find(x => x.id === app.state.member) ?? screen.party[0]!, exchange = SheetTold.of(frame.leaf, { pack: false });
     if (page?.rehearsal) { return <CompanyTable.View page={page} party={screen.party} />; }
     if (page?.inventory) { return <InventoryPage.View app={app} page={page} member={m} />; }
     return (

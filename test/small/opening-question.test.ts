@@ -15,6 +15,7 @@ const yard = `
   Place yard "the yard" is room.
   Person ostler "the ostler" at yard { Role "ostler, who keeps the yard". }
   Company party "You" of 1 at yard.
+  Action read_letter(actor: group) "Read your sister's letter" { Requires at(actor, yard). Result "She writes of a pin.". }
   Goal false.`;
 const asked = (t: Tiny) => {
   t.look();
@@ -62,6 +63,16 @@ describe('a new game\'s opening', () => {
     // Turned again once answered, nothing: what came of it stays up until the place is gone on to.
     await Played.perform(t.session, 'focus:opening:0');
     expect(asked(t).opening?.page).toEqual({ kind: 'after' });
+  });
+  // Her sister's letter read out of the pack, the careful reader came back to a page of the letter, and to none of the
+  // four answers to whoever was up the tree (v3-16, P46 to P52; OR-13436).
+  it('waits for its answer while a thing of the pack is seen to', async () => {
+    const { t, answer } = await opening(true);
+    await Played.perform(t.session, 'focus:opening:2');
+    await Played.perform(t.session, 't__read_letter');
+    const q = asked(t);
+    expect(q.opening?.page).toEqual({ kind: 'meeting' });
+    expect(q.opening?.rows.map(r => r.command)).toEqual([answer.command]);
   });
   it('is told only by the host that tells it apart: replayed with no opening, its commands change nothing', async () => {
     const t = await Tiny.start(yard, { pages: true, horizon: ['conflict'] });

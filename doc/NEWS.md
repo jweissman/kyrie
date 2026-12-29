@@ -583,6 +583,10 @@ unchanged: would a player willingly make a fifth expedition?
 - **The gold keeps to the way you were told.** In the old woods, sent to a track the charcoal-burners had spoken of, it
   went out to the green and back to the edge, over and over. It goes on along the ride now, a stretch at a time, to the
   place as it was told (OR-13418).
+- **Read the letter in your pack, and whoever you met on the road still waits for your answer.** The letter had taken the
+  place of the four choices (OR-13436), and was told again on the next three pages (OR-13437).
+- **What lies under the old woods was made by one people.** Halls sung out of the rock by the Stone-Singers had marks at
+  the door that told how the Water-Wardens dressed their limestone (OR-13438).
 
 ## Next to land
 

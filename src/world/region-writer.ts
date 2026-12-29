@@ -474,6 +474,7 @@ export class RegionWriter {
         ? RegionBorders.words(`${RegionBorders.room(b)}_beyond`, region.beyond?.[b.side]?.after) : []]),
     ...RegionGates.ids(region),
     ...(region.history?.makers ?? []).flatMap(m => [`history_${m.art}`, `history_${m.art}_fate`]),
+    ...RegionUndertown.unwritten(region).map(f => f.id),
     ...region.history ? ['history_successors'] : [],
     ...practitioners.map(p => p.id)];
     // A site's land is the wild country it stands in, or its own stretch of open country.

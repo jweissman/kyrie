@@ -113,6 +113,20 @@ export class Histories {
       .map(([id, art]) => [id, art.terrains[terrain]!] as const);
     return draw.weighted(entries);
   }
+  // Who made what is of an art: the country's own makers of it, or, of an art its history has not (what lies under its
+  // old woods: FirstDeep), a people named as they are, by no name its history has. Their halls had been told as made by
+  // the first of the country's makers: stone sung whole by the Stone-Singers, and dressed by the Water-Wardens on the
+  // marks at its door (the impatient presser's v3-11, P59 and P130; OR-13438).
+  static of(history: History, art: string, world: string): Makers {
+    return history.makers.find(m => m.art === art) ?? this.makers(art, new Draw(`${world}:history:${art}`),
+      [history.successors.name, ...history.makers.map(m => m.self.name), ...history.works.map(w => w.old.name)]);
+  }
+  // What a country tells of makers of its own, each a fact of its history: what they did and held, and how they ended.
+  static told({ art, epithet, craft, belief, fate }: Makers, first = false): { id: string; text: string }[] {
+    return [{ id: `history_${art}`, text: `${first ? `Before the folk came, ${epithet} held this country.`
+      : `${epithet.replace(/^t/, 'T')} made things in this country too, before the folk.`} ${craft} ${belief}` },
+    { id: `history_${art}_fate`, text: `How ${epithet} ended: ${fate}` }];
+  }
   private static makers(art: string, draw: Draw, names: string[]): Makers {
     const a = this.arts[art]!, self = this.old(draw.shuffle(a.self), names);
     return { art, epithet: a.epithet, self, craft: a.craft, belief: a.belief, fate: draw.pick(a.fates),

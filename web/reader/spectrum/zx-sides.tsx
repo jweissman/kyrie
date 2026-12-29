@@ -197,7 +197,7 @@ export class ZxSides {
   }
   // What an act done from it came to, as the engine tells it there (SheetTold), last and never out of sight.
   private static done(app: ReaderApp): ZxLine[] {
-    return app.state.view === 'company' ? SheetTold.lines(app.state.frame!.leaf)
+    return app.state.view === 'company' ? SheetTold.lines(app.state.frame!.leaf, { pack: !!app.menu.page?.inventory })
       .map(text => ({ text: ZxPages.plain(text), kind: 'event', now: true as const })) : [];
   }
   // A row of a sheet's menu as the machine draws it: its words, what is said of it in the line under the rows (what a
