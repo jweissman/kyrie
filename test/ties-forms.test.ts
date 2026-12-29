@@ -17,6 +17,7 @@ const ranger = [{ name: 'Wren', raceId: 'human', classId: 'ranger' }];
 const asks = { kin: ['s1_taproom', 'Mag Hollin', 'why the lamp is kept'], debt: ['s1_green', 'Wat Cotter', 'what they have lent'],
   custom: ['s1_shrine', 'Father Ned', 'about the bread'] } as const;
 const holds = (j: Journey, rel: string) => j.holds(`s1_${rel}`, 'party');
+const has = (j: Journey) => j.campaign.world.test(ModuleWriter.call('holding', 'party', 's1_tie_kind'));
 const offered = (j: Journey) => j.choices().map(c => c.full).join(' | ');
 // The asker's question, after what the matter is in the town: neither may be passed over.
 const ask = async (j: Journey, form: TieForm) => {
@@ -70,6 +71,7 @@ describe('the three forms of a tie', () => {
     await j.play('pouch: Take');
     j.put('party', 's1_green');
     await j.play('Put the pouch in the old woman');
+    expect(has(j)).toBe(false);
     expect(holds(j, 'tie_done')).toBe(true);
     expect(holds(j, 'tie_lost')).toBe(false);
     expect(holds(j, 'tie_nan_first')).toBe(true);
@@ -102,8 +104,13 @@ describe('the three forms of a tie', () => {
     late.put('party', 'w1');
     expect(late.seen()).toMatch(/turned over/);
     late.put('party', 's1_green');
-    await late.play('Buy the measure from the surveyor', 'Give Wat Cotter back the measure');
-    expect(holds(late, 'tie_done')).toBe(true);
+    // Bought once, and gone from the pack with the giving: a cleric had two of them of him, and sold the merchant both
+    // after she had given it back (kite, 28 December).
+    await late.play('Buy the measure from the surveyor');
+    expect(has(late)).toBe(true);
+    expect(offered(late)).not.toMatch(/the measure from the surveyor|never a gift/);
+    await late.play('Give Wat Cotter back the measure');
+    expect([holds(late, 'tie_done'), has(late)]).toEqual([true, false]);
   });
 
   it('custom: mending the cairn lets the blamed boy go, after the town has found him', async () => {
