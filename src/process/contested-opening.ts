@@ -1,3 +1,4 @@
+import { ModuleWriter } from 'kyr-lang';
 import type { ProcessSource } from './process-view';
 
 // Whether the company stands in a contested opening, not yet released into the town (StockOpenings: its rooms are
@@ -20,7 +21,7 @@ export class ContestedOpening {
     if (!w.relates('contested') || !w.relates('company')) { return undefined; }
     // Asked of the place it stands in, never by going through every room held against it (OR-13451).
     return w.related('company').map(c => w.one('at', c.args[0]!) ?? '')
-      .find(p => w.test({ kind: 'call', name: 'contested', args: [p] }));
+      .find(p => w.test(ModuleWriter.call('contested', p)));
   }
   // The opening's own title, which heads its first page in place of the origin's chapter (its rooms are the town's,
   // the opening's and their own: region__s1_oubliette_pit).
