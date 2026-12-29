@@ -1077,6 +1077,28 @@ Feature: Start-up and loading
       as now
     When: M22-beta, Instruments
 
+  @OR-13485 @P2 @requirement
+  Scenario: A life begun cold in Safari is answered in a few seconds, as the site is served
+    Wanted: The nightly's WebKit lane read 14.2 to 15.1 s from Play to the first frame, cold, where Chrome read 7.7 to
+      12.5: the page was opened from its file. Whether a player in Safari waits so on the served site | the
+      coordinator, 29 December
+    Spec: test/world-in-the-page-browser.test.ts
+    In: A new world in the page
+    Test: ahead
+    Status: closed (29 Dec, safari-1229): no. Over http, nothing cached, on CI in WebKit and in Chrome (medians of
+      four, runs 52532952475 and 52529727598): the title drawn in 1,048 ms and 710, the first page 217 ms after Play
+      and 88, and the first press on it, made at once, answered in 2,123 ms and 1,529 (3,307 on a second runner half
+      as slow again, run 52539918760); with no first page kept, 2,758 and 2,110; a world drawn in the page, 10,191 and
+      7,425 (OR-10800). A page opened from its file takes no world made ahead, so that it drew one, 14 s of it: the
+      worker, its script and the first country 3.3 s; a start made ahead for the title 5.3 s; the entry's own 5.5 s.
+      The WebKit lane now opens the page as the site is served, its times held by baselines of their own
+      (test/world-in-the-page.json, webkit)
+    Note: in those 5.3 s the worker was busy with the start made ahead while the entry pressed waited behind it. Over
+      http on a slow device it may be the same wait, where a world is drawn
+    Note: Chrome's first press is held to 1,500 ms from Play, as on CI's usual runner; Safari's is 1,651 and 1,715,
+      held by its baseline and not by that bar, which it has yet to meet (DR-286)
+    When: M22-beta, Instruments
+
   Scenario: A start's facts are written once and read back once
     Spec: test/small/start-snapshots.test.ts
     In: a start made ahead
