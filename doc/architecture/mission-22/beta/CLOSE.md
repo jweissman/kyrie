@@ -54,6 +54,10 @@ The site hands a new life a country made ahead, so what a player waits for first
 one. A drawn start under a second is not reached by trimming: the turn's profile is flat (OR-12624), and only work done
 once and kept changes it (OR-7850).
 
+A turn is read with every fight it foresees played beforehand. A reader's pause of two seconds a page takes 100 ms off
+the p95 and nothing off the median (450 ms to 349, and 120 to 116, on the owner's machine under load, 29 December):
+only six of the walk's 52 turns with no journey play a trial fight at all.
+
 ## What gamma takes over, and why
 
 **Carried because beta did not meet it.** These come first.
