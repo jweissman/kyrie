@@ -78,7 +78,7 @@ describe('the fell owlbear by the SRD\'s numbers', () => {
       const expressions = new Expressions(`fell-${level}`);
       const ctx: EffectContext = { actor, fighters: [actor, target], turn: 1, events: [], content,
         abilities: [], retreat: false, location: null, expressions };
-      AttackRoutine.strike(actor, 'melee', ctx.events, () => {
+      AttackRoutine.strike(actor, 'melee', ctx, () => {
         AbilityUse.perform(melee, target.id, expressions, ctx);
         return false;
       });
@@ -114,7 +114,7 @@ describe('the fell owlbear by the SRD\'s numbers', () => {
     const actor = content.creature('owlbear/fell', 'o', 'goblins', 2);
     const original = actor.equipment.weapon;
     const used: string[] = [];
-    AttackRoutine.strike(actor, 'melee', [], () => {
+    AttackRoutine.strike(actor, 'melee', { events: [] }, () => {
       used.push(actor.equipment.weapon.id);
       return used.length === 2;
     });

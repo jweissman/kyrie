@@ -166,8 +166,10 @@ export class CreatureFidelity {
   private static specials(f: Fighter, entry: Entry, m: SrdMonster): Cell {
     const weapons = f.equipment.routine ?? [f.equipment.weapon];
     const effects = weapons.flatMap(w => w.onHit ?? []);
+    const rends = weapons.flatMap(w => w.rend ? [w.rend] : []);
     const carried = Object.entries(entry.carries ?? {}).filter(([, id]) => id.startsWith('rider:')
       ? effects.some(e => e.kind === 'apply' && e.status === id.slice(6)) : f.abilities.includes(id)).map(([k]) => k);
+    if (rends.length >= 2 && rends.every(d => d === rends[0])) { carried.push('rend ' + rends[0]); }
     const theirs = m.specialAttacks.map(s => s.toLowerCase());
     const own = f.abilities.filter(a => !Object.values(entry.carries ?? {}).includes(a) && !this.common.includes(a));
     const ours = [...carried.map(s => s.toLowerCase()), ...own.map(a => `orsino:${a}`)].sort().join(', ');

@@ -65,7 +65,7 @@ describe('the dead keep their shapes', () => {
     const f = c.creature('chimera/chimera_skeleton', 'bones', 'goblins', 1);
     const dice = ['2d6', '1d8', '1d8', '1d6', '1d6'], blows: string[] = [];
     expect(AttackRoutine.armed(f, 'melee').map(a => a.equipment.weapon.damage)).toEqual(dice);
-    AttackRoutine.strike(f, 'melee', [], () => { blows.push(f.equipment.weapon.damage); return false; });
+    AttackRoutine.strike(f, 'melee', { events: [] }, () => { blows.push(f.equipment.weapon.damage); return false; });
     expect(blows).toEqual(dice);
     expect(f.abilities).not.toContain('fireball');
   });

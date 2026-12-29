@@ -286,6 +286,15 @@
       "stacking": "source-refresh",
       "pursuit": {"attack": 0, "damage": {"kind": "deem", "expression": "roll(2 * cappedLevel(20), 6)"}, "disintegrate": true}
     },
+    "antipathy_discomfort": {
+      "name": "Discomfort",
+      "description": "Lose four Dexterity under Antipathy.",
+      "lifetime": "encounter",
+      "modifiers": {"attributes": {"dexterity": -4}},
+      "source": {"kyr": true},
+      "begins": "{target} stiffens in discomfort.",
+      "ends": "{target} moves freely again."
+    },
     "frozen_solid": {
       "name": "Frozen solid",
       "description": "Encased in ice and unable to act.",

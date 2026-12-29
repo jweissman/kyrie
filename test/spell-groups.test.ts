@@ -28,7 +28,7 @@ describe('spells cast on a group', () => {
     expect(AttackRoutine.armed(owl, 'melee')).toHaveLength(1);
     expect(Battle.actionsOf(owl)).toBe(1);
     let blows = 0;
-    AttackRoutine.strike(owl, 'melee', [], () => { blows++; return false; });
+    AttackRoutine.strike(owl, 'melee', { events: [] }, () => { blows++; return false; });
     expect(blows).toBe(1);
     const friend = { ...adept(['haste']), team: owl.team };
     trial(friend, [owl]).cast('haste', 'owl');

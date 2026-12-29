@@ -63,6 +63,10 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
   per unwilling creature. Mass Endurance counts a resisting creature against its limit. The four alignment auras
   protect the caster’s rank (DR-552).
 
+- **Choose the ally you call** (DR-568). Wizards and clerics can name a creature at every
+  tier of Summon Monster or draw a group from a lower list. A pair of landed claws lets
+  a dire ape or girallon rend its foe. Abyssal Army opens with dretches. A foe that resists
+  Antipathy can stand its ground at a cost of four Dexterity.
 - **All ten callings through level twenty** (DR-567). Each level gained teaches a technique,
   gives a calling trait, opens a spell tier or offers a feat. Every calling can choose feats
   at five, ten and fifteen. Each has its own final gift. Bards prepare a new spell as its

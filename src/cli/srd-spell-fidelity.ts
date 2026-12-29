@@ -187,15 +187,27 @@ export class SpellFidelity {
       return this.same(sequence ? 'Will then Fortitude partial' : '', 'Will then Fortitude partial');
     }
     const m = s.save.match(/^(Fortitude|Reflex|Will) (half|negates|partial)/i);
-    const outcome = m && (m[2] === 'half' ? 'half' : 'negates');
+    const outcome = m && m[2]!.toLowerCase();
     const theirs = m ? `${Canon.rules.saveKinds[m[1]!.toLowerCase()]} ${outcome}` : '';
     const effect = a.effects?.find(e => 'save' in e && e.save) as { save?: { kind: string; success?: string } } | undefined;
     const kind = a.resist?.kind ?? effect?.save?.kind, half = a.effects?.some(e => 'onResist' in e && e.onResist === 'half')
       || effect?.save?.success === 'half';
-    const field = this.same(kind ? `${Canon.rules.saveKinds[kind]} ${half ? 'half' : 'negates'}` : '', theirs);
+    const saved = this.partial(a) ? 'partial' : half ? 'half' : 'negates';
+    const field = this.same(kind ? `${Canon.rules.saveKinds[kind]} ${saved}` : '', theirs);
     const named = kind && !a.resist && !SpellFidelity.plain.includes(kind);
-    return named && field.verdict === 'differs' && outcome === (half ? 'half' : 'negates')
+    return named && field.verdict === 'differs' && outcome === saved
       ? { verdict: 'converted', ours: `${kind} ${outcome}`, theirs } : field;
+  }
+  // A partial save leaves a consequence. Half damage alone is distinct from half damage with
+  // a condition prevented, harm even on a save, or a lesser condition in place of a stronger one.
+  private static partial(a: Ability) {
+    const effects = a.effects ?? [];
+    if (effects.some(e => e.save && ('survive' in e && e.survive || e.save.lesser
+      || e.save.lesserStatus || e.save.harm))) { return true; }
+    return effects.some(e => e.kind === 'damage' && effects.some(other =>
+      other.kind === 'apply' && other.target === e.target && (a.resist
+        ? e.onResist === 'half' && other.onResist === 'negate'
+        : !e.save && !!other.save)));
   }
   static readonly plain = ['fortitude', 'reflex', 'will', 'magic'];
   // A harmless spell can encounter spell resistance when aimed at an unwilling creature.

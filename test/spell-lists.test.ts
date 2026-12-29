@@ -332,3 +332,20 @@ it('checks Shades against each witness once at the original caster level before 
   expect(context.events.filter(e => e.type === 'save')).toHaveLength(0);
   expect(victim.hp).toBe(300);
 });
+
+describe('partial saves', () => {
+  it('leaves discomfort in place of flight on resisting Antipathy', () => {
+    const target = { ...foe('subject', 100), alignment: 'neutral evil' as const, dexterity: 14 };
+    trial(adept(['antipathy']), [target]).cast('antipathy', target.id);
+    expect(target.statuses.map(s => s.id)).toContain('antipathy_discomfort');
+    expect(target.statuses.map(s => s.id)).not.toContain('fear');
+    expect(Effects.scores(target).dexterity).toBe(10);
+  });
+  it('requires a remaining effect and a reduced consequence', () => {
+    const shout = Canon.abilities.shout!;
+    expect(SpellFidelity.row('shout', 'shout', shout).save.verdict).toBe('exact');
+    const damage = { ...shout, effects: shout.effects!.filter(e => e.kind === 'damage') };
+    expect(SpellFidelity.row('shout', 'shout', damage).save.verdict).toBe('differs');
+    expect(SpellFidelity.row('entangle', 'entangle').save.verdict).toBe('differs');
+  });
+});

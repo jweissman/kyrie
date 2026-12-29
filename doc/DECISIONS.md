@@ -4309,6 +4309,11 @@ and count the Revised SRD separately. Adds to DR-565. Source: asks/2026-12-29-ex
 Give every playable calling features through level twenty. Keep training, the next level
 and the book on the same tables. Source: asks/2026-12-29-class-paths.md. Adds to DR-553.
 
+### DR-568 · Continue the broad alignment pass · 2026-12-29 · active
+
+Work across the catalogs where one rule opens several paths through play. Keep conversion
+and evidence visible in the census. Source: asks/2026-12-29-broad-alignment.md.
+
 ## Done
 
 Met and closed; kept as one line each for the record.

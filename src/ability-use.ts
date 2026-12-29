@@ -1,3 +1,4 @@
+import { AttackRoutine } from './attack-routine';
 import { SaveOutcome } from './rules/save-outcome';
 import { Metamagic } from './rules/metamagic';
 import { StrikeMagic } from './rules/strike-magic';
@@ -335,6 +336,7 @@ export class AbilityUse {
     if (!attacker.weapon.missile) { StrikeMagic.answer(target, actor, context, attacker.weapon.disruption); }
     AbilityUse.hooks(actor, 'onAttackHit', target, context);
     AbilityUse.ride(actor, target, attacker.weapon.onHit, context);
+    if (attacker.weapon.rend) { AttackRoutine.rend(actor, target, attacker.weapon, context); }
     AbilityUse.hooks(actor, 'onAttackResolved', target, context);
     if (spillover && target.hp === 0 && damage.amount > before) {
       AbilityUse.spill(actor, damage.amount - before, attacker.weapon.type, context);

@@ -278,7 +278,7 @@ export class Battle {
     const context = this.context(actor);
     if (landing) { context.gathered = true; }
     if (actor.abilitySources?.[ability.id]) { context.source = actor.abilitySources[ability.id]; }
-    AttackRoutine.strike(actor, ability.id, this.history, () => { AbilityUse.perform(ability, command.target,
+    AttackRoutine.strike(actor, ability.id, context, () => { AbilityUse.perform(ability, command.target,
       this.expressions, context); return (this.fighters.find(f => f.id === command.target)?.hp ?? 0) <= 0; });
     CombatProjection.spend(actor, ability.id);
     for (const { foe, by } of HeavyBlow.goaded(this.fighters)) { HeavyBlow.lose(foe, this.kit, this.context(), by); }

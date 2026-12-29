@@ -172,11 +172,11 @@
     "abyssal_army": {
       "name": "Abyssal Army",
       "kind": "spell",
-      "description": "Call 2d4 lesser fiends to fight for you until the encounter ends, within your summoning limit.",
-      "effects": [{"kind": "summon", "target": "self", "creature": "fiend", "level": 3, "amount": {"kind": "deem", "expression": "2d4"}, "duration": {"kind": "deem", "expression": "600 * #castingLevel"}}],
+      "description": "Call 2d4 dretches to fight for you until the encounter ends, within your summoning limit.",
+      "effects": [{"kind": "summon", "target": "self", "creature": "fiend/dretch", "level": 2, "amount": {"kind": "deem", "expression": "2d4"}, "duration": {"kind": "deem", "expression": "600 * #castingLevel"}}],
       "cost": 1,
       "spell": {"tradition": "arcane", "level": 9, "school": "conjuration"},
-      "source": {"kyr": true, "fidelity": "adapted", "notes": "Supplement. Planar Handbook. Opening wave only. Uses local fiends in place of dretches. No later reinforcements or travel with the company."}
+      "source": {"kyr": true, "fidelity": "adapted", "notes": "Supplement. Planar Handbook. Opening wave only. No later reinforcements or travel with the company."}
     },
     "arcane_mark": {"name": "Arcane Mark", "kind": "spell", "description": "Leave an invisible signature on a surface here. It remains until you dismiss it.", "effects": [], "cost": 1, "spell": {"tradition": "arcane", "level": 0, "school": "universal", "petition": true}, "world": true, "source": {"kyr": true, "srd35": "spell:arcane-mark", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "One fixed signature per caster and site. Excludes living subjects and portable objects."}},
     "detect_magic": {"name": "Detect Magic", "kind": "spell", "description": "Survey the site for magical auras and reveal invisible signatures.", "effects": [], "cost": 1, "spell": {"tradition": "arcane", "level": 0, "school": "divination", "petition": true}, "world": true, "source": {"kyr": true, "srd35": "spell:detect-magic", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "A site survey lasts to the next watch or departure. No directional cone, rounds of study, strength or inventory scanning."}},
@@ -190,7 +190,7 @@
       "spell": {"willingAllies": true, "resistance": true, "tradition": "arcane", "level": 7, "school": "transmutation"}, "source": {"kyr": true, "srd35": "spell:statue", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "The subject changes back to act automatically. Hardness is flat reduction. No disguise, shattering or ongoing effect after the encounter."}},
     "reverse_gravity": {"name": "Reverse Gravity", "kind": "spell", "description": "Lift a rank into the air for one round per level. A Reflex save finds a handhold. Flying creatures stay free.", "effects": [{"kind": "apply", "status": "inverted", "duration": {"kind": "deem", "expression": "#castingLevel"}, "target": "enemies", "targetWithoutStatus": "flight", "save": {"kind": "reflex", "difficulty": {"kind": "deem", "expression": "17 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}], "cost": 1, "spell": {"tradition": "arcane", "level": 7, "school": "transmutation"}, "area": "burst", "source": {"kyr": true, "srd35": "spell:reverse-gravity", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Every rank has handholds. The rear represents elevation. No ceiling collision, fall damage or object movement."}},
     "repulsion": {"name": "Repulsion", "kind": "spell", "description": "Drive foes into their rear rank for one round per level. Will negates.", "effects": [{"kind": "apply", "status": "rearward", "duration": {"kind": "deem", "expression": "#castingLevel"}, "target": "enemies", "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "16 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}], "cost": 1, "spell": {"tradition": "arcane", "level": 6, "school": "abjuration", "resistance": true}, "source": {"kyr": true, "srd35": "spell:repulsion", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Rank separation substitutes for blocked approach. Affects current foes once."}},
-    "antipathy": {"name": "Antipathy", "kind": "spell", "description": "Enchant a rank for two hours per level. Evil creatures entering it must make a Will save or flee.", "effects": [{"kind": "apply", "status": "fear", "duration": {"kind": "deem", "expression": "1200 * #castingLevel"}, "target": "enemies", "targetTrait": "evil", "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "18 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}], "cost": 1, "spell": {"tradition": "arcane", "level": 8, "school": "enchantment", "onEntry": true, "zoneDuration": {"kind": "deem", "expression": "1200 * #castingLevel"}, "resistance": true}, "area": "burst", "source": {"kyr": true, "srd35": "spell:antipathy", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "The chosen alignment is evil. Fear or fascination stands for avoidance or attraction. No partial penalty or later compulsion."}},
+    "antipathy": {"name": "Antipathy", "kind": "spell", "description": "Enchant a rank for two hours per level. Evil creatures entering it flee on a failed Will save and lose four Dexterity on a success.", "effects": [{"kind": "apply", "status": "fear", "duration": {"kind": "deem", "expression": "1200 * #castingLevel"}, "target": "enemies", "targetTrait": "evil", "save": {"kind": "will", "lesserStatus": "antipathy_discomfort", "difficulty": {"kind": "deem", "expression": "18 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}], "cost": 1, "spell": {"tradition": "arcane", "level": 8, "school": "enchantment", "onEntry": true, "zoneDuration": {"kind": "deem", "expression": "1200 * #castingLevel"}, "resistance": true}, "area": "burst", "source": {"kyr": true, "srd35": "spell:antipathy", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "The chosen alignment is evil. Fear stands for avoidance. No later compulsion."}},
     "sympathy": {"name": "Sympathy", "kind": "spell", "description": "Enchant a rank for two hours per level. Evil creatures entering it must make a Will save or watch the spot until hurt.", "effects": [{"kind": "apply", "status": "fascinated", "duration": {"kind": "deem", "expression": "1200 * #castingLevel"}, "target": "enemies", "targetTrait": "evil", "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "18 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}], "cost": 1, "spell": {"tradition": "arcane", "level": 8, "school": "enchantment", "onEntry": true, "zoneDuration": {"kind": "deem", "expression": "1200 * #castingLevel"}, "resistance": true}, "area": "burst", "source": {"kyr": true, "srd35": "spell:sympathy", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "The chosen alignment is evil. Fear or fascination stands for avoidance or attraction. No partial penalty or later compulsion."}},
     "sequester": {"name": "Sequester", "kind": "spell", "description": "Hide one ally from battle in a motionless trance. A dispel releases them.", "effects": [{"kind": "apply", "status": "sheltered_sleep", "duration": {"kind": "deem", "expression": "14400 * #castingLevel"}, "target": "ally"}], "cost": 1, "spell": {"tradition": "arcane", "level": 7, "school": "abjuration"}, "source": {"kyr": true, "srd35": "spell:sequester", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Combat invisibility and suspended activity. No object or world divination. Requires another active ally in battle."}},
     "shadow_conjuration": {"name": "Shadow Conjuration", "kind": "spell", "description": "Call a shadow ally with 20% health for one round per level. A foe who sees through it takes 20% damage from its attacks.", "effects": [{"kind": "summon", "target": "self", "creature": "lion", "from": ["lion", "bear", "snake", "monkey/ape", "lizard/monitor", "centipede/huge_centipede", "snake/large_viper", "fiend/dretch"], "level": 5, "duration": {"kind": "deem", "expression": "#castingLevel"}}], "cost": 1, "spell": {"tradition": "arcane", "level": 4, "school": "illusion", "shadow": 20}, "source": {"kyr": true, "srd35": "spell:shadow-conjuration", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "A selection of summons and Acid Splash. The first hit tests disbelief once per witness. Armour and special powers of a summoned shadow are unchanged."}},
@@ -2822,33 +2822,33 @@
       "kind": "spell",
       "description": "Call a hound, badger, eagle or baboon to fight beside you for one round per caster level.",
       "effects": [
-        {"kind": "summon", "target": "self", "creature": "hound", "from": ["hound", "badger", "eagle", "monkey/baboon"], "level": 1, "duration": {"kind": "deem", "expression": "#castingLevel"}}
+        {"kind": "summon", "target": "self", "creature": "hound", "roster": ["dog/drove", "owl/barn_owl", "beetle/fire", "badger/striped_badger", "monkey/forest_monkey", "rat/dire", "raven/common_raven", "centipede/long", "hawk/red_tailed_hawk", "spider/pit", "snake/small_viper"], "from": ["hound", "badger", "eagle", "monkey/baboon"], "level": 1, "duration": {"kind": "deem", "expression": "#castingLevel"}}
       ],
       "cost": 1,
       "spell": {"tradition": "arcane", "level": 1, "school": "conjuration"},
-      "source": {"orsino": "arcaneSpell:summon_monster", "fidelity": "adapted", "srd35": "spell:summon-monster-i", "conversion": "srd35-westernesse-v1", "notes": "Uses the Sor/Wiz slot and the SRD school. The local bestiary supplies one ally for one round per caster level, at most until the fight ends."}
+      "source": {"orsino": "arcaneSpell:summon_monster", "fidelity": "adapted", "srd35": "spell:summon-monster-i", "conversion": "srd35-westernesse-v1", "notes": "Keep the local draw or choose a listed kind. Lower lists call groups of one kind. Local formations, summoning limit and encounter duration apply. Omits templates, aquatic placement and unmodelled species."}
     },
     "summon_monster_ii": {
       "name": "Summon Monster II",
       "kind": "spell",
       "description": "Call a wolf, boar, crocodile, large centipede, medium spider or medium viper to fight beside you for one round per caster level.",
       "effects": [
-        {"kind": "summon", "target": "self", "creature": "wolf", "from": ["wolf", "boar", "crocodile", "centipede/large_centipede", "spider/medium_spider", "snake/medium_viper"], "level": 3, "duration": {"kind": "deem", "expression": "#castingLevel"}}
+        {"kind": "summon", "target": "self", "creature": "wolf", "roster": ["hound/riding_hound", "eagle/golden_eagle", "wolf/grey", "centipede/large_centipede", "spider/medium_spider", "snake/medium_viper"], "from": ["wolf", "boar", "crocodile", "centipede/large_centipede", "spider/medium_spider", "snake/medium_viper"], "level": 3, "duration": {"kind": "deem", "expression": "#castingLevel"}}
       ],
       "cost": 1,
       "spell": {"tradition": "arcane", "level": 2, "school": "conjuration"},
-      "source": {"orsino": "arcaneSpell:summon_monster_ii", "fidelity": "adapted", "srd35": "spell:summon-monster-ii", "conversion": "srd35-westernesse-v1", "notes": "Uses the Sor/Wiz slot and the SRD school. The local bestiary supplies one ally for one round per caster level, at most until the fight ends. The venomous breeds use the source sizes without the fiendish template."}
+      "source": {"orsino": "arcaneSpell:summon_monster_ii", "fidelity": "adapted", "srd35": "spell:summon-monster-ii", "conversion": "srd35-westernesse-v1", "notes": "Keep the local draw or choose a listed kind. Lower lists call groups of one kind. Local formations, summoning limit and encounter duration apply. Omits templates, aquatic placement and unmodelled species."}
     },
     "summon_monster_iii": {
       "name": "Summon Monster III",
       "kind": "spell",
       "description": "Call a lion, bear, snake, ape, monitor lizard, huge centipede, large viper or dretch to fight beside you for one round per caster level.",
       "effects": [
-        {"kind": "summon", "target": "self", "creature": "lion", "from": ["lion", "bear", "snake", "monkey/ape", "lizard/monitor", "centipede/huge_centipede", "snake/large_viper", "fiend/dretch"], "level": 5, "duration": {"kind": "deem", "expression": "#castingLevel"}}
+        {"kind": "summon", "target": "self", "creature": "lion", "roster": ["bear/black_bear", "rhino/bison", "badger/dire_badger", "pegasus/hippogriff", "monkey/ape", "boar/wild", "snake/constricting_snake", "crocodile/river_crocodile", "fiend/dretch", "centipede/huge_centipede", "snake/large_viper", "elemental/small_air_elemental", "elemental/small_earth_elemental", "elemental/small_fire_elemental", "elemental/small_water_elemental"], "from": ["lion", "bear", "snake", "monkey/ape", "lizard/monitor", "centipede/huge_centipede", "snake/large_viper", "fiend/dretch"], "level": 5, "duration": {"kind": "deem", "expression": "#castingLevel"}}
       ],
       "cost": 1,
       "spell": {"tradition": "arcane", "level": 3, "school": "conjuration"},
-      "source": {"orsino": "arcaneSpell:summon_monster_iii", "fidelity": "adapted", "srd35": "spell:summon-monster-iii", "conversion": "srd35-westernesse-v1", "notes": "Uses the Sor/Wiz slot and the SRD school. The local bestiary supplies one ally for one round per caster level, at most until the fight ends. The venomous breeds use the source sizes without the fiendish template."}
+      "source": {"orsino": "arcaneSpell:summon_monster_iii", "fidelity": "adapted", "srd35": "spell:summon-monster-iii", "conversion": "srd35-westernesse-v1", "notes": "Keep the local draw or choose a listed kind. Lower lists call groups of one kind. Local formations, summoning limit and encounter duration apply. Omits templates, aquatic placement and unmodelled species."}
     },
     "summon_vermin": {
       "name": "Summon Vermin",
@@ -3024,121 +3024,121 @@
       "kind": "spell",
       "description": "Call a hound, badger, eagle or baboon to fight beside you for one round per caster level.",
       "effects": [
-        {"kind": "summon", "target": "self", "creature": "hound", "from": ["hound", "badger", "eagle", "monkey/baboon"], "level": 1, "duration": {"kind": "deem", "expression": "#castingLevel"}}
+        {"kind": "summon", "target": "self", "creature": "hound", "roster": ["dog/drove", "owl/barn_owl", "beetle/fire", "badger/striped_badger", "monkey/forest_monkey", "rat/dire", "raven/common_raven", "centipede/long", "hawk/red_tailed_hawk", "spider/pit", "snake/small_viper"], "from": ["hound", "badger", "eagle", "monkey/baboon"], "level": 1, "duration": {"kind": "deem", "expression": "#castingLevel"}}
       ],
       "cost": 1,
       "spell": {"tradition": "divine", "level": 1, "school": "conjuration", "domain": "nature"},
-      "source": {"kyr": true, "srd35": "spell:summon-monster-i", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Uses the Clr slot and the SRD school. The local bestiary supplies one ally for one round per caster level, at most until the fight ends."}
+      "source": {"kyr": true, "srd35": "spell:summon-monster-i", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Keep the local draw or choose a listed kind. Lower lists call groups of one kind. Local formations, summoning limit and encounter duration apply. Omits templates, aquatic placement and unmodelled species."}
     },
     "summon_monster_ii_divine": {
       "name": "Summon Monster II",
       "kind": "spell",
       "description": "Call a wolf, boar, crocodile, large centipede, medium spider or medium viper to fight beside you for one round per caster level.",
       "effects": [
-        {"kind": "summon", "target": "self", "creature": "wolf", "from": ["wolf", "boar", "crocodile", "centipede/large_centipede", "spider/medium_spider", "snake/medium_viper"], "level": 3, "duration": {"kind": "deem", "expression": "#castingLevel"}}
+        {"kind": "summon", "target": "self", "creature": "wolf", "roster": ["hound/riding_hound", "eagle/golden_eagle", "wolf/grey", "centipede/large_centipede", "spider/medium_spider", "snake/medium_viper"], "from": ["wolf", "boar", "crocodile", "centipede/large_centipede", "spider/medium_spider", "snake/medium_viper"], "level": 3, "duration": {"kind": "deem", "expression": "#castingLevel"}}
       ],
       "cost": 1,
       "spell": {"tradition": "divine", "level": 2, "school": "conjuration", "domain": "nature"},
-      "source": {"kyr": true, "srd35": "spell:summon-monster-ii", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Uses the Clr slot and the SRD school. The local bestiary supplies one ally for one round per caster level, at most until the fight ends. The venomous breeds use the source sizes without the fiendish template."}
+      "source": {"kyr": true, "srd35": "spell:summon-monster-ii", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Keep the local draw or choose a listed kind. Lower lists call groups of one kind. Local formations, summoning limit and encounter duration apply. Omits templates, aquatic placement and unmodelled species."}
     },
     "summon_monster_iii_divine": {
       "name": "Summon Monster III",
       "kind": "spell",
       "description": "Call a lion, bear, snake, ape, monitor lizard, huge centipede, large viper or dretch to fight beside you for one round per caster level.",
       "effects": [
-        {"kind": "summon", "target": "self", "creature": "lion", "from": ["lion", "bear", "snake", "monkey/ape", "lizard/monitor", "centipede/huge_centipede", "snake/large_viper", "fiend/dretch"], "level": 5, "duration": {"kind": "deem", "expression": "#castingLevel"}}
+        {"kind": "summon", "target": "self", "creature": "lion", "roster": ["bear/black_bear", "rhino/bison", "badger/dire_badger", "pegasus/hippogriff", "monkey/ape", "boar/wild", "snake/constricting_snake", "crocodile/river_crocodile", "fiend/dretch", "centipede/huge_centipede", "snake/large_viper", "elemental/small_air_elemental", "elemental/small_earth_elemental", "elemental/small_fire_elemental", "elemental/small_water_elemental"], "from": ["lion", "bear", "snake", "monkey/ape", "lizard/monitor", "centipede/huge_centipede", "snake/large_viper", "fiend/dretch"], "level": 5, "duration": {"kind": "deem", "expression": "#castingLevel"}}
       ],
       "cost": 1,
       "spell": {"tradition": "divine", "level": 3, "school": "conjuration", "domain": "nature"},
-      "source": {"kyr": true, "srd35": "spell:summon-monster-iii", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Uses the Clr slot and the SRD school. The local bestiary supplies one ally for one round per caster level, at most until the fight ends. The venomous breeds use the source sizes without the fiendish template."}
+      "source": {"kyr": true, "srd35": "spell:summon-monster-iii", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Keep the local draw or choose a listed kind. Lower lists call groups of one kind. Local formations, summoning limit and encounter duration apply. Omits templates, aquatic placement and unmodelled species."}
     },
     "summon_monster_iv_divine": {
       "name": "Summon Monster IV",
       "kind": "spell",
       "description": "Call a mephit or an archon to fight beside you for one round per caster level.",
       "effects": [
-        {"kind": "summon", "target": "self", "creature": "mephit", "from": ["mephit", "archon", "mephit/ooze_mephit", "mephit/water_mephit"], "level": 7, "duration": {"kind": "deem", "expression": "#castingLevel"}}
+        {"kind": "summon", "target": "self", "creature": "mephit", "roster": ["owl/giant_owl", "eagle/giant_eagle", "lion/tawny_lion", "wolf/dire_wolf", "spider/large_spider", "snake/huge_viper", "mephit/air_mephit", "mephit/dust_mephit", "mephit/earth_mephit", "mephit/fire_mephit", "mephit/ice_mephit", "mephit/magma_mephit", "mephit/ooze_mephit", "mephit/salt_mephit", "mephit/steam_mephit", "mephit/water_mephit"], "from": ["mephit", "archon", "mephit/ooze_mephit", "mephit/water_mephit"], "level": 7, "duration": {"kind": "deem", "expression": "#castingLevel"}}
       ],
       "cost": 1,
       "spell": {"tradition": "divine", "level": 4, "school": "conjuration", "domain": "law"},
-      "source": {"kyr": true, "srd35": "spell:summon-monster-iv", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Uses the Clr slot and the SRD school. The local bestiary supplies one ally for one round per caster level, at most until the fight ends."}
+      "source": {"kyr": true, "srd35": "spell:summon-monster-iv", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Keep the local draw or choose a listed kind. Lower lists call groups of one kind. Local formations, summoning limit and encounter duration apply. Omits templates, aquatic placement and unmodelled species."}
     },
     "summon_monster_v_divine": {
       "name": "Summon Monster V",
       "kind": "spell",
       "description": "Call tiger or rhino to fight beside you for one round per caster level.",
       "effects": [
-        {"kind": "summon", "target": "self", "creature": "tiger", "from": ["tiger", "rhino"], "level": 9, "duration": {"kind": "deem", "expression": "#castingLevel"}}
+        {"kind": "summon", "target": "self", "creature": "tiger", "roster": ["bear/brown_bear", "pegasus/griffon", "tyrant/deinonychus", "monkey/dire_ape", "boar/dire_boar", "crocodile/giant_crocodile", "tiger/striped_tiger", "elemental/medium_air_elemental", "elemental/medium_earth_elemental", "elemental/medium_fire_elemental", "elemental/medium_water_elemental"], "from": ["tiger", "rhino"], "level": 9, "duration": {"kind": "deem", "expression": "#castingLevel"}}
       ],
       "cost": 1,
       "spell": {"tradition": "divine", "level": 5, "school": "conjuration", "domain": "war"},
-      "source": {"kyr": true, "srd35": "spell:summon-monster-v", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Uses the Clr slot and the SRD school. The local bestiary supplies one ally for one round per caster level, at most until the fight ends."}
+      "source": {"kyr": true, "srd35": "spell:summon-monster-v", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Keep the local draw or choose a listed kind. Lower lists call groups of one kind. Local formations, summoning limit and encounter duration apply. Omits templates, aquatic placement and unmodelled species."}
     },
     "summon_monster_vi_divine": {
       "name": "Summon Monster VI",
       "kind": "spell",
       "description": "Call an elemental, wyvern, gargantuan centipede or huge spider to fight beside you for one round per caster level.",
       "effects": [
-        {"kind": "summon", "target": "self", "creature": "elemental", "from": ["elemental", "wyvern", "centipede/gargantuan_centipede", "spider/huge_spider"], "level": 11, "duration": {"kind": "deem", "expression": "#castingLevel"}}
+        {"kind": "summon", "target": "self", "creature": "elemental", "roster": ["bear/polar_bear", "lion/dire_lion", "xill", "centipede/gargantuan_centipede", "rhino/grassland_rhino", "spider/huge_spider", "snake/giant_constricting_snake", "elemental/large_air_elemental", "elemental/large_earth_elemental", "elemental/large_fire_elemental", "elemental/large_water_elemental"], "from": ["elemental", "wyvern", "centipede/gargantuan_centipede", "spider/huge_spider"], "level": 11, "duration": {"kind": "deem", "expression": "#castingLevel"}}
       ],
       "cost": 1,
       "spell": {"tradition": "divine", "level": 6, "school": "conjuration", "domain": "storm"},
-      "source": {"kyr": true, "srd35": "spell:summon-monster-vi", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Uses the Clr slot and the SRD school. The local bestiary supplies one ally for one round per caster level, at most until the fight ends. The venomous breeds use the source sizes without the fiendish template."}
+      "source": {"kyr": true, "srd35": "spell:summon-monster-vi", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Keep the local draw or choose a listed kind. Lower lists call groups of one kind. Local formations, summoning limit and encounter duration apply. Omits templates, aquatic placement and unmodelled species."}
     },
     "summon_monster_vii_divine": {
       "name": "Summon Monster VII",
       "kind": "spell",
       "description": "Call lillend or xill to fight beside you for one round per caster level.",
       "effects": [
-        {"kind": "summon", "target": "self", "creature": "lillend", "from": ["lillend", "xill"], "level": 13, "duration": {"kind": "deem", "expression": "#castingLevel"}}
+        {"kind": "summon", "target": "self", "creature": "lillend", "roster": ["elephant/savanna_elephant", "tyrant/megaraptor", "monkey/girallon", "elemental/huge_air_elemental", "elemental/huge_earth_elemental", "elemental/huge_fire_elemental", "elemental/huge_water_elemental"], "from": ["lillend", "xill"], "level": 13, "duration": {"kind": "deem", "expression": "#castingLevel"}}
       ],
       "cost": 1,
       "spell": {"tradition": "divine", "level": 7, "school": "conjuration", "domain": "travel"},
-      "source": {"kyr": true, "srd35": "spell:summon-monster-vii", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Uses the Clr slot and the SRD school. The local bestiary supplies one ally for one round per caster level, at most until the fight ends."}
+      "source": {"kyr": true, "srd35": "spell:summon-monster-vii", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Keep the local draw or choose a listed kind. Lower lists call groups of one kind. Local formations, summoning limit and encounter duration apply. Omits templates, aquatic placement and unmodelled species."}
     },
     "summon_monster_viii": {
       "name": "Summon Monster VIII",
       "kind": "spell",
       "description": "Call an elemental, ifrit, colossal centipede or gargantuan spider to fight beside you for one round per caster level.",
       "effects": [
-        {"kind": "summon", "target": "self", "creature": "elemental", "from": ["elemental", "ifrit", "centipede/colossal_centipede", "spider/gargantuan_spider"], "level": 15, "duration": {"kind": "deem", "expression": "#castingLevel"}}
+        {"kind": "summon", "target": "self", "creature": "elemental", "roster": ["bear/dire_bear", "three_horn/shield_frilled_three_horn", "lillend", "centipede/colossal_centipede", "tiger/dire_tiger", "spider/gargantuan_spider", "tyrant/thunder_tyrant", "elemental/greater_air_elemental", "elemental/greater_earth_elemental", "elemental/greater_fire_elemental", "elemental/greater_water_elemental"], "from": ["elemental", "ifrit", "centipede/colossal_centipede", "spider/gargantuan_spider"], "level": 15, "duration": {"kind": "deem", "expression": "#castingLevel"}}
       ],
       "cost": 1,
       "spell": {"tradition": "arcane", "level": 8, "school": "conjuration"},
-      "source": {"kyr": true, "srd35": "spell:summon-monster-viii", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Uses the Sor/Wiz slot and the SRD school. The local bestiary supplies one ally for one round per caster level, at most until the fight ends. The venomous breeds use the source sizes without the fiendish template."}
+      "source": {"kyr": true, "srd35": "spell:summon-monster-viii", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Keep the local draw or choose a listed kind. Lower lists call groups of one kind. Local formations, summoning limit and encounter duration apply. Omits templates, aquatic placement and unmodelled species."}
     },
     "summon_monster_viii_divine": {
       "name": "Summon Monster VIII",
       "kind": "spell",
       "description": "Call an elemental, ifrit, colossal centipede or gargantuan spider to fight beside you for one round per caster level.",
       "effects": [
-        {"kind": "summon", "target": "self", "creature": "elemental", "from": ["elemental", "ifrit", "centipede/colossal_centipede", "spider/gargantuan_spider"], "level": 15, "duration": {"kind": "deem", "expression": "#castingLevel"}}
+        {"kind": "summon", "target": "self", "creature": "elemental", "roster": ["bear/dire_bear", "three_horn/shield_frilled_three_horn", "lillend", "centipede/colossal_centipede", "tiger/dire_tiger", "spider/gargantuan_spider", "tyrant/thunder_tyrant", "elemental/greater_air_elemental", "elemental/greater_earth_elemental", "elemental/greater_fire_elemental", "elemental/greater_water_elemental"], "from": ["elemental", "ifrit", "centipede/colossal_centipede", "spider/gargantuan_spider"], "level": 15, "duration": {"kind": "deem", "expression": "#castingLevel"}}
       ],
       "cost": 1,
       "spell": {"tradition": "divine", "level": 8, "school": "conjuration", "domain": "magic"},
-      "source": {"kyr": true, "srd35": "spell:summon-monster-viii", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Uses the Clr slot and the SRD school. The local bestiary supplies one ally for one round per caster level, at most until the fight ends. The venomous breeds use the source sizes without the fiendish template."}
+      "source": {"kyr": true, "srd35": "spell:summon-monster-viii", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Keep the local draw or choose a listed kind. Lower lists call groups of one kind. Local formations, summoning limit and encounter duration apply. Omits templates, aquatic placement and unmodelled species."}
     },
     "summon_monster_ix": {
       "name": "Summon Monster IX",
       "kind": "spell",
       "description": "Call deva or titan to fight beside you for one round per caster level.",
       "effects": [
-        {"kind": "summon", "target": "self", "creature": "deva", "from": ["deva", "titan"], "level": 17, "duration": {"kind": "deem", "expression": "#castingLevel"}}
+        {"kind": "summon", "target": "self", "creature": "deva", "roster": ["eagle/roc", "spider/colossal_spider", "elemental/elder_air_elemental", "elemental/elder_earth_elemental", "elemental/elder_fire_elemental", "elemental/elder_water_elemental"], "from": ["deva", "titan"], "level": 17, "duration": {"kind": "deem", "expression": "#castingLevel"}}
       ],
       "cost": 1,
       "spell": {"tradition": "arcane", "level": 9, "school": "conjuration"},
-      "source": {"kyr": true, "srd35": "spell:summon-monster-ix", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Uses the Sor/Wiz slot and the SRD school. The local bestiary supplies one ally for one round per caster level, at most until the fight ends."}
+      "source": {"kyr": true, "srd35": "spell:summon-monster-ix", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Keep the local draw or choose a listed kind. Lower lists call groups of one kind. Local formations, summoning limit and encounter duration apply. Omits templates, aquatic placement and unmodelled species."}
     },
     "summon_monster_ix_divine": {
       "name": "Summon Monster IX",
       "kind": "spell",
       "description": "Call deva or titan to fight beside you for one round per caster level.",
       "effects": [
-        {"kind": "summon", "target": "self", "creature": "deva", "from": ["deva", "titan"], "level": 17, "duration": {"kind": "deem", "expression": "#castingLevel"}}
+        {"kind": "summon", "target": "self", "creature": "deva", "roster": ["eagle/roc", "spider/colossal_spider", "elemental/elder_air_elemental", "elemental/elder_earth_elemental", "elemental/elder_fire_elemental", "elemental/elder_water_elemental"], "from": ["deva", "titan"], "level": 17, "duration": {"kind": "deem", "expression": "#castingLevel"}}
       ],
       "cost": 1,
       "spell": {"tradition": "divine", "level": 9, "school": "conjuration", "domain": "war"},
-      "source": {"kyr": true, "srd35": "spell:summon-monster-ix", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Uses the Clr slot and the SRD school. The local bestiary supplies one ally for one round per caster level, at most until the fight ends."}
+      "source": {"kyr": true, "srd35": "spell:summon-monster-ix", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Keep the local draw or choose a listed kind. Lower lists call groups of one kind. Local formations, summoning limit and encounter duration apply. Omits templates, aquatic placement and unmodelled species."}
     },
     "hold_monster_law": {
       "name": "Hold Monster",
@@ -6320,44 +6320,44 @@
       "kind": "spell",
       "description": "Call a mephit or an archon to fight beside you for one round per caster level.",
       "effects": [
-        {"kind": "summon", "target": "self", "creature": "mephit", "from": ["mephit", "archon", "mephit/ooze_mephit", "mephit/water_mephit"], "level": 7, "duration": {"kind": "deem", "expression": "#castingLevel"}}
+        {"kind": "summon", "target": "self", "creature": "mephit", "roster": ["owl/giant_owl", "eagle/giant_eagle", "lion/tawny_lion", "wolf/dire_wolf", "spider/large_spider", "snake/huge_viper", "mephit/air_mephit", "mephit/dust_mephit", "mephit/earth_mephit", "mephit/fire_mephit", "mephit/ice_mephit", "mephit/magma_mephit", "mephit/ooze_mephit", "mephit/salt_mephit", "mephit/steam_mephit", "mephit/water_mephit"], "from": ["mephit", "archon", "mephit/ooze_mephit", "mephit/water_mephit"], "level": 7, "duration": {"kind": "deem", "expression": "#castingLevel"}}
       ],
       "cost": 1,
       "spell": {"tradition": "arcane", "level": 4, "school": "conjuration"},
-      "source": {"orsino": "arcaneSpell:summon_monster_iv", "srd35": "spell:summon-monster-iv", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Uses the Sor/Wiz slot and the SRD school. The local bestiary supplies one ally for one round per caster level, at most until the fight ends."}
+      "source": {"orsino": "arcaneSpell:summon_monster_iv", "srd35": "spell:summon-monster-iv", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Keep the local draw or choose a listed kind. Lower lists call groups of one kind. Local formations, summoning limit and encounter duration apply. Omits templates, aquatic placement and unmodelled species."}
     },
     "summon_monster_v": {
       "name": "Summon Monster V",
       "kind": "spell",
       "description": "Call tiger or rhino to fight beside you for one round per caster level.",
       "effects": [
-        {"kind": "summon", "target": "self", "creature": "tiger", "from": ["tiger", "rhino"], "level": 9, "duration": {"kind": "deem", "expression": "#castingLevel"}}
+        {"kind": "summon", "target": "self", "creature": "tiger", "roster": ["bear/brown_bear", "pegasus/griffon", "tyrant/deinonychus", "monkey/dire_ape", "boar/dire_boar", "crocodile/giant_crocodile", "tiger/striped_tiger", "elemental/medium_air_elemental", "elemental/medium_earth_elemental", "elemental/medium_fire_elemental", "elemental/medium_water_elemental"], "from": ["tiger", "rhino"], "level": 9, "duration": {"kind": "deem", "expression": "#castingLevel"}}
       ],
       "cost": 1,
       "spell": {"tradition": "arcane", "level": 5, "school": "conjuration"},
-      "source": {"orsino": "arcaneSpell:summon_monster_v", "srd35": "spell:summon-monster-v", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Uses the Sor/Wiz slot and the SRD school. The local bestiary supplies one ally for one round per caster level, at most until the fight ends."}
+      "source": {"orsino": "arcaneSpell:summon_monster_v", "srd35": "spell:summon-monster-v", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Keep the local draw or choose a listed kind. Lower lists call groups of one kind. Local formations, summoning limit and encounter duration apply. Omits templates, aquatic placement and unmodelled species."}
     },
     "summon_monster_vi": {
       "name": "Summon Monster VI",
       "kind": "spell",
       "description": "Call an elemental, wyvern, gargantuan centipede or huge spider to fight beside you for one round per caster level.",
       "effects": [
-        {"kind": "summon", "target": "self", "creature": "elemental", "from": ["elemental", "wyvern", "centipede/gargantuan_centipede", "spider/huge_spider"], "level": 11, "duration": {"kind": "deem", "expression": "#castingLevel"}}
+        {"kind": "summon", "target": "self", "creature": "elemental", "roster": ["bear/polar_bear", "lion/dire_lion", "xill", "centipede/gargantuan_centipede", "rhino/grassland_rhino", "spider/huge_spider", "snake/giant_constricting_snake", "elemental/large_air_elemental", "elemental/large_earth_elemental", "elemental/large_fire_elemental", "elemental/large_water_elemental"], "from": ["elemental", "wyvern", "centipede/gargantuan_centipede", "spider/huge_spider"], "level": 11, "duration": {"kind": "deem", "expression": "#castingLevel"}}
       ],
       "cost": 1,
       "spell": {"tradition": "arcane", "level": 6, "school": "conjuration"},
-      "source": {"orsino": "arcaneSpell:summon_monster_vi", "srd35": "spell:summon-monster-vi", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Uses the Sor/Wiz slot and the SRD school. The local bestiary supplies one ally for one round per caster level, at most until the fight ends. The venomous breeds use the source sizes without the fiendish template."}
+      "source": {"orsino": "arcaneSpell:summon_monster_vi", "srd35": "spell:summon-monster-vi", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Keep the local draw or choose a listed kind. Lower lists call groups of one kind. Local formations, summoning limit and encounter duration apply. Omits templates, aquatic placement and unmodelled species."}
     },
     "summon_monster_vii": {
       "name": "Summon Monster VII",
       "kind": "spell",
       "description": "Call lillend or xill to fight beside you for one round per caster level.",
       "effects": [
-        {"kind": "summon", "target": "self", "creature": "lillend", "from": ["lillend", "xill"], "level": 13, "duration": {"kind": "deem", "expression": "#castingLevel"}}
+        {"kind": "summon", "target": "self", "creature": "lillend", "roster": ["elephant/savanna_elephant", "tyrant/megaraptor", "monkey/girallon", "elemental/huge_air_elemental", "elemental/huge_earth_elemental", "elemental/huge_fire_elemental", "elemental/huge_water_elemental"], "from": ["lillend", "xill"], "level": 13, "duration": {"kind": "deem", "expression": "#castingLevel"}}
       ],
       "cost": 1,
       "spell": {"tradition": "arcane", "level": 7, "school": "conjuration"},
-      "source": {"orsino": "arcaneSpell:summon_monster_vii", "srd35": "spell:summon-monster-vii", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Uses the Sor/Wiz slot and the SRD school. The local bestiary supplies one ally for one round per caster level, at most until the fight ends."}
+      "source": {"orsino": "arcaneSpell:summon_monster_vii", "srd35": "spell:summon-monster-vii", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Keep the local draw or choose a listed kind. Lower lists call groups of one kind. Local formations, summoning limit and encounter duration apply. Omits templates, aquatic placement and unmodelled species."}
     },
     "true_sight": {
       "name": "True Seeing",

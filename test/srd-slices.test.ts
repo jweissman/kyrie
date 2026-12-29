@@ -28,7 +28,7 @@ describe('the barrow ghoul (SRD: 2d12, bite 1d6+1 and two claws 1d3, paralysis)'
   it('is thirteen hit points of bite, claw and claw, each paralysing as it lands, and none of the undead package', () => {
     const g = Canon.creature('ghoul/barrow');
     expect([g.statistics?.hitDice, g.statistics?.attacks, g.abilities, g.traits]).toEqual(['2d12',
-      ['bite', 'claws', 'claws'], [], ['undead']]);
+      ['bite', 'claws', 'claws'], [], ['darkvision', 'undead']]);
     expect([1, 5].map(level => new Content('barrow').createCreature(ItemCatalog.canon, `g${level}`, { raceId: 'ghoul/barrow', level })
       .base.maxHp)).toEqual([13, 13]);
     expect(Canon.creature('ghoul').statistics?.hitDice).toBeUndefined();

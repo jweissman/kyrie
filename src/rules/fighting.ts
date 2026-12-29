@@ -21,7 +21,7 @@ export interface WeaponProfile {
   // What a blow of it carries when it lands (its kind's riders: a ghoul's bite paralyses).
   onHit?: Effect[];
   // A fixed routine's individual ascending attack bonus and signed damage bonus, not added to its scores.
-  attackBonus?: number;
+  attackBonus?: number; rend?: string;
   damageBonus?: number;
 }
 // What the attack roll reads about one combatant: level, effective scores, equipment and gathered modifiers.

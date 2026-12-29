@@ -1,4 +1,5 @@
-import { armedAndRisen, provedEnhancementsAndRestoration, provedVersions, venomousBreeds } from './support/srd-proofs';
+import { armedAndRisen, summonedBreeds, provedEnhancementsAndRestoration, provedVersions,
+  venomousBreeds } from './support/srd-proofs';
 import { describe, expect, it } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { Canon } from '../src/canon/canon';
@@ -40,12 +41,11 @@ it('counts both wizard-only titles in the appropriate book and task totals', () 
 });
 
 it('tracks every mapped version that still needs a correction, conversion or proof', () => {
-  const entries = SrdManifest.entries();
-  const rows = SpellFidelity.rows();
+  const entries = SrdManifest.entries(), rows = SpellFidelity.rows();
   expect(entries).toHaveLength(605);
   const strictTitles = entries.filter(e => e.grade === 'E3' && !e.differences?.length && !e.converted?.length);
-  expect(strictTitles.length).toBeGreaterThanOrEqual(209);
-  expect(strictTitles.filter(e => !e.pendingVariants?.length).length).toBeGreaterThanOrEqual(186);
+  expect(strictTitles.length).toBeGreaterThanOrEqual(221);
+  expect(strictTitles.filter(e => !e.pendingVariants?.length).length).toBeGreaterThanOrEqual(197);
   for (const e of entries.filter(e => e.mapped)) {
     const versions = rows.filter(r => r.srd === e.id);
     const strict = versions.filter(r => r.grades.identity === 'proved'
@@ -137,8 +137,7 @@ describe('the SRD fidelity census', () => {
     expect(records.find(r => r.id === 'dispel-magic-greater')?.missing).toEqual([]);
     expect(records.find(r => r.id === 'antimagic-field')?.missing).toContain('effect.suppress');
     expect(records.find(r => r.id === 'mages-disjunction')?.missing).toContain('effect.dispel.item');
-    expect(records.find(r => r.id === 'true-resurrection'))
-      .toMatchObject({ grade: 'E3', mapped: 'true_resurrection', missing: [] });
+    expect(records.find(r => r.id === 'true-resurrection')).toMatchObject({ grade: 'E3', mapped: 'true_resurrection', missing: [] });
     expect(records.find(r => r.id === 'heal-mass')).toMatchObject({ grade: 'E3', mapped: 'mass_heal', missing: [] });
     expect(new Content('spell:fireball').generate('srd_spell_record', { id: 'fireball' }))
       .toMatchObject({ id: 'fireball', family: 'damage', mapped: 'fireball', grade: 'E3' });
@@ -147,6 +146,7 @@ describe('the SRD fidelity census', () => {
   });
   it('distinguishes a missing cleric lesson from a missing spell', () => {
     const prayers = SrdManifest.book('divine');
+    expect(prayers.flatMap(r => r.strict).length).toBeGreaterThanOrEqual(87);
     expect(prayers[3]!.mapped).toContain('contagion');
     expect(prayers[5]!.mapped).toContain('plane-shift');
     expect(prayers[9]!.mapped).toContain('miracle');
@@ -159,7 +159,7 @@ describe('the SRD fidelity census', () => {
     const byLevel = SrdManifest.wizard();
     expect(byLevel.map(r => r.total)).toEqual([19, 42, 50, 45, 41, 43, 43, 35, 35, 24]);
     expect(byLevel.flatMap(r => r.mapped).length).toBeGreaterThanOrEqual(269);
-    expect(byLevel.flatMap(r => r.strict).length).toBeGreaterThanOrEqual(168);
+    expect(byLevel.flatMap(r => r.strict).length).toBeGreaterThanOrEqual(180);
     for (const row of byLevel) {
       expect([...row.strict, ...row.review].sort()).toEqual([...row.mapped].sort());
     }
@@ -421,7 +421,7 @@ describe('SRD durations and resolution grades', () => {
     expect(rows.filter(r => r.grades.identity === 'proved').map(r => r.id).sort()).toEqual(['acid_arrow', 'acid_splash', 'armor', 'barkskin', 'bless', 'blur',
       ...['five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'].map(n => 'chimera/' + n + '_headed_hydra'),
       ...provedVersions, 'charm', 'charm_monster', 'dominate_person', 'daze_monster', 'fear_cone', 'silence_divine',
-      ...provedEnhancementsAndRestoration, ...venomousBreeds, ...armedAndRisen, 'monkey/ape', 'monkey/baboon', 'lizard/monitor',
+      ...provedEnhancementsAndRestoration, ...venomousBreeds, ...armedAndRisen, ...summonedBreeds, 'monkey/ape', 'monkey/baboon', 'lizard/monitor',
       'lesser_planar_binding', 'planar_binding', 'greater_planar_binding', 'prying_eyes',
       'greater_prying_eyes', 'arcane_sight', 'greater_arcane_sight', 'astral_projection',
       'soul_bind', 'trap_the_soul', 'statue', 'reverse_gravity',
