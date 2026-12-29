@@ -5,7 +5,7 @@ import { MillEnds } from './support/mill-ends';
 import { Wounded } from './support/wounded';
 
 // The mill bought back, slipped out of, or left with someone still bound in it (DR-390, OR-11019; its other ends:
-// test/small/mill-endings).
+// test/mill-endings).
 const { id, bound, kellTaken } = MillEnds, cellar = 'To the wheel cellar', stones = 'Up to the grinding floor';
 const yard = 'To the mill yard';
 

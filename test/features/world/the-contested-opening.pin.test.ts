@@ -36,7 +36,7 @@ const fought = async (host: EngineHost, command: string, seen?: (raw: Frame) => 
 // Morrow to the grate with his offer; Wenna's plan is a way out of the pit without him; she is won by rescue from below
 // (OR-8733: Aled's iron bar under her grating, or the water let off it); and the rope on the cellar steps wakes the
 // band, where the way round by the ladder finds the captain alone. Whole drawn lives, about thirty seconds: CI's suite
-// and the night's. Each way with Morrow is played in the mill alone (test/small/mill-endings) and in a drawn world by
+// and the night's. Each way with Morrow is played in the mill alone (test/mill-endings) and in a drawn world by
 // test/opening-players (the oubliette's knot).
 const begin = async (world: string): Promise<Journey> =>
   (await PlayTool.start(PlayTool.parse(['--world', world, '--as', 'human/warrior/Aud', '--opening', 'oubliette']))).journey;

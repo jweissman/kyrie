@@ -399,7 +399,7 @@ Feature: Openings
     Status: open (28 Dec): built (pit-1228) and played headlessly by its builder to each of its endings; it waits on a
       cold player's account of it. Eight rooms, two ways into most, tied by the water; Morrow at the grate by the second
       act, on his own talk page; his round to hide from; the roped steps and the drain; Wenna and Aled in either order.
-      Its proof: test/small/mill-morrow, mill-round, mill-water, mill-endings, mill-after, mill-colours, mill-page-words,
+      Its proof: test/mill-morrow, mill-round, mill-water, mill-endings, mill-after, mill-colours, mill-page-words,
       and every state walked, which is the night's (test/mill-dead-ends and -b). Walked whole before the walk followed
       what is said with Morrow, 3,915 states left a way out of each; as it stands it is walked only in part: the night's
       first run of it was stopped with its runner before it ended (run 51668319640), and the next is to say the rest
@@ -407,12 +407,12 @@ Feature: Openings
     When: M22-beta, Game
 
   Scenario: Morrow comes down for the light and asks who holds it, and the page is his talk (OR-11019)
-    Spec: test/small/mill-morrow.test.ts
+    Spec: test/mill-morrow.test.ts
     In: Morrow at the grate
     Test: comes down for the light, asks who holds it, and the page is his talk
 
   Scenario: Morrow's word lets the ladder down and is no victory (OR-11019)
-    Spec: test/small/mill-morrow.test.ts
+    Spec: test/mill-morrow.test.ts
     In: Morrow at the grate
     Test: gives his word, which lets the ladder down, binds Kell, and pays nothing
 
@@ -432,7 +432,7 @@ Feature: Openings
     Test: leaves a way out, and something to do, from every state, knowing nothing
 
   Scenario: Morrow told of the silver goes below the last step for it, and the bolt is shot (OR-11019)
-    Spec: test/small/mill-endings.test.ts
+    Spec: test/mill-endings.test.ts
     In: the ways the mill ends
     Test: told Kell is at the silver, he goes below the last step, and the bolt is shot
 
@@ -985,7 +985,7 @@ Feature: Openings
   @OR-8429 @P1 @requirement
   Scenario: The oubliette's contest telegraphed on its first pages, and every Atlas colour met in it
     Wanted: What is contested, by whom, and why it matters said on the opening's first pages (Morrow's hold on the mill and the noon hanging, Wenna's father), and every Atlas colour met within the opening. Split from OR-8377 (its measures closed 13 December). Acceptance: the first three pages name the contest; a census of the Atlas colours the opening's walk meets, all of them | the owner's playtest, 12 December, night (asks/2026-12-12-playtest-night-2.md (archived: docs-decisions-2026-12-28))
-    Spec: test/small/mill-colours.test.ts
+    Spec: test/mill-colours.test.ts
     In: the colours met in the mill
     Test: leaves no colour of the Atlas unmet
     Status: closed (28 Dec, pit-1228): the first three pages name the contest (in the dark, Wenna: "Morrow hangs my
