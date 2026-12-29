@@ -3,6 +3,7 @@ import { Tiny } from '../support/tiny';
 import { Pursuit } from '../../src/session/pursuit';
 import { Undertakings } from '../../src/presentation/undertakings';
 import { AimMet } from '../../src/presentation/aim-met';
+import { PlayerView } from '../../src/presentation/player-view';
 
 // An aim met is said to be met, and the aim that what it found opened is followed on into, its way gold (OR-10865). At
 // the old air shaft the sister's cloak-pin was taken up, "She went down for the heart of the vein" was read on it, and
@@ -83,6 +84,31 @@ describe('an aim met', () => {
     // Met by the same act, the two are two sentences: the one has nothing to bid.
     expect(AimMet.lines({ met: { on: 'The valley opens at six.' } })[0]!.text)
       .toBe('Your aim is met. Your aim now: The valley opens at six.');
+  });
+  // A debt's aim was to ask the village's healer about the old woods: told of the stones in them, the life was led by
+  // nothing, and the page said that no aim was followed (the gold walks of the village, 28 December).
+  it('is followed on into what the answer told of, where it was to ask, another aim arising beside it', async () => {
+    const t = (await Tiny.start(`
+      Place house "the healer's house" is room indoors.
+      Place stones "the fallen stones" is room outdoors.
+      Passage ride "the ride" is path between house and stones.
+      Company party "You" of 1 at house.
+      Person keeper "Finnan" at house { Role "the healer". Ancestry human. Peaceable. Pronouns he. }
+      Entity known: fact "The old stones lie up the ride.".
+      Relation asked(group).
+      Topic woods with keeper "Ask Finnan about the woods" when true once { Says "'Stay on the ride,' says Finnan.".
+        On discuss { Assert knows(party, known). Assert asked(party). } }
+      Objective work when not knows(party, known) toward keeper "Ask Finnan about the woods.".
+      Objective herbs when asked(party) and not at(party, stones) toward house "Fetch herbs for Finnan.".
+      Objective go when knows(party, known) and not at(party, stones) toward stones "Go up to the fallen stones.".
+      Goal false.`, { horizon: [] })).follow('work');
+    for (const name of ['Talk to Finnan', 'Ask Finnan about the woods']) {
+      const row = PlayerView.choices(t.campaign).find(c => c.choice.name.startsWith(name));
+      if (row) { await t.perform(row.choice.id); }
+    }
+    expect(Undertakings.followed(t.campaign)?.id).toBe('t__go');
+    expect(told(t)).toEqual(['Your aim is met: now go up to the fallen stones.',
+      'An aim to take up: Fetch herbs for Finnan.']);
   });
   it('is said to be met alone where it opened none, and no other is followed for the player', async () => {
     const t = await taken(shaft.replace(/ {2}Rule pin_story.*\n/, '').replace('knows(party, story) and not raised', 'carries(party, pin) and not raised'));
