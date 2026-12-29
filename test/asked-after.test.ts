@@ -102,6 +102,18 @@ describe('asking after a healer', () => {
     expect(t.gold.map(a => a.label)).toEqual(['To Tanner\'s Lane']);
     expect(t.glance.continuance?.said).toBe('Wenna is down, and nothing here mends them: carried to a healer, first.');
   });
+  // A town keeps a priest and a leech, and an inn, a shop and a shrine all hear its talk: one of them is named.
+  it('names one, where there are two to name', async () => {
+    const two = await Village.start(`${ruth}
+      Person mab "Mab Orr" at shrine { Role "a leech". Ancestry human. Peaceable. Pronouns she.
+        Offers healing "a poultice" for 1 coin. }`);
+    expect(await Village.ask(two, 'Hob Ware')).toBe('‘Ruth Coll,’ says Hob Ware. ‘At the shrine.’');
+    const talk = await Village.start(`
+      Person nell "Nell Hart" at taproom { Role "a merchant". Ancestry human. Peaceable. Pronouns she. }
+      Initially Assert hearsTalk(nell, holm, shop_talk).`);
+    expect(await Village.ask(talk, 'Hob Ware')).not.toContain('Nell Hart');
+    expect(Village.told(talk)).toEqual([['t__oswy', 't__taproom']]);
+  });
   it('is answered in the manner of the one asked', async () => {
     const glad = await Village.start(`${ruth} Initially Assert manner(hob, manner_cheerful).`);
     expect(await Village.ask(glad, 'Hob Ware')).toBe('‘Ruth Coll, at the shrine,’ says Hob Ware. ‘Say I sent you.’');
@@ -168,6 +180,11 @@ describe('an answer kept back', () => {
     shut.journey.roll('fail');
     expect(await Village.by(shut, 'press_for')).toContain('Hob Ware looks at you, and says nothing.');
     expect([Village.told(shut), Village.won(shut)]).toEqual([[], []]);
+  });
+  it('is let go when another has given it: no way is left with him of winning what the company knows', async () => {
+    const t = await Village.kept();
+    expect(await Village.ask(t, 'Ansa Pell')).toBe('‘Ruth Coll,’ says Ansa Pell. ‘At the shrine.’');
+    expect(Village.won(t)).toEqual([]);
   });
 });
 describe('a want of a world\'s own', () => {
