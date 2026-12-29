@@ -25,7 +25,7 @@ export class RegionRecruits {
   // the author's (data/generation/scenes/travellers.json).
   static readonly table = travellers as { callings: Record<string, { class: string; brings: string }>;
     near: Record<string, string[]>; passing: string; where: Record<string, string>; village: Record<string, string>;
-    hire: string; hiring: string; hiringat: string };
+    hire: string; hiring: string; hiringat: string; parted: string };
   // The people of whoever a drawn country has for hire: the one the sitters are painted of, so that whoever joins a
   // company is painted as one of them (DR-487: "a people nobody has sat for is not offered"). A town's other people
   // are of whatever people they were drawn.
@@ -107,8 +107,10 @@ export class RegionRecruits {
     // The keeper is said to be the keeper: a name alone was nobody the ear had met (OR-11198).
     const said = Foundings.fill(other ? this.table.hiringat : this.table.hiring,
       { house: inn === 'taproom' ? ', who keeps the house,' : '', where });
+    // And one who has gone from the company since is spoken of as one of it, where they are (OR-13344).
+    const parted = Foundings.fill(this.table.parted, { who: other ? '{another}' : '{traveller}' });
     return [...known, ...this.lines('hiring', { ...another ? { another: 'yes' } : {}, hiring: JSON.stringify(said),
-      ...other ? { who: 'another', where: 'whereabouts' } : { who: 'traveller', where: 'inn' } })];
+      parted: JSON.stringify(parted), ...other ? { who: 'another', where: 'whereabouts' } : { who: 'traveller', where: 'inn' } })];
   }
   // A group of the template, filled: lines of a module written whole (the arrival's).
   // A group's lines filled: its declarations as values (KyrTemplates.declared, OR-8067), the module's head and its

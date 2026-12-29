@@ -47,9 +47,11 @@ Phrase thinksOn(person: person) reads "{person} thinks it over" {
 Phrase refusedFavour(who: group, person: person) reads "{person} is refused" {
   Decrease standingWith(person, who) by 1 or to nothing. Assert hushed(person).
 }
-// One who goes with the company leaves it for a place, and is found there, theirs to be asked along again.
+// One who goes with the company leaves it for a place, and is found there, theirs to be asked along again; till they
+// are, whoever speaks of them knows that they were of it (partedFrom).
 Phrase leavesYou(who: group, person: person, place: place) reads "{person} leaves you for {place}" {
-  Retract travelsWith(person, who). Assert waitsHere(person, who). Assert at(person, place).
+  Retract travelsWith(person, who). Assert waitsHere(person, who). Assert partedFrom(person, who).
+  Set partedAt(person) to watch(clock). Assert at(person, place).
 }
 Phrase disliked(who: group, person: person) reads "{person} disliked that", "{person} did not like that" {
   Decrease standingWith(person, who) by 1 or to nothing.

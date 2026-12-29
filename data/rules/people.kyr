@@ -50,6 +50,11 @@ Module world_people "Company and intention" {
     says "{?r} will hear nothing of a hire. The company is enough." { Set hire(?r) to 0. }
   // Someone who joined and was told to wait where they are (see hold_here): theirs to be called on again, for nothing.
   Relation waitsHere(group, group).
+  // One who left the company for something of their own (scene.mercy's leavesYou), until they go with it again; and,
+  // an hour after (partedAt, a watch), that it is known where they are.
+  Relation partedFrom(group, group). Measure partedAt(group).
+  Query heardParted(who: group) means watch(clock) >= partedAt(who) + 6.
+  Rule together_again when partedFrom(?r, ?c) and travelsWith(?r, ?c) { Retract partedFrom(?r, ?c). }
   // A company of the one who plays and three companions has no room for another (the owner's ruling, 5 December):
   // kept by the engine as its members come and go (see Membership.sized).
   Relation companyFull(group).
