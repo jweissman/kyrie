@@ -68,7 +68,7 @@
   Passage {w}_far "the inner end of the passage" is passage between {w}_passage and {w}_end.
   Passage {w}_north "the mouth of the west recess" is doorway between {w}_end and {w}_left.
   Passage {w}_south "the mouth of the east recess" is doorway between {w}_end and {w}_right.
-  Observe {w}_passage_scene at {w}_passage when true "A long straight passage of standing slabs, so long the entrance is a grey square behind you. Spirals and lozenges are pecked into the slabs at shoulder height, and the floor rises as you go in, so that the sun at its rising on one morning of the year would shine straight up it.".
+  Observe {w}_passage_scene at {w}_passage when true "A straight passage of standing slabs, so long that the entrance is a grey square behind you. Spirals and lozenges are pecked into them at shoulder height. The floor rises, and on one morning of the year the rising sun would shine straight up it.".
   Observe {w}_end_scene at {w}_end when true "The passage opens into a round chamber roofed with great slabs, each laid a hand further in than the one below, until a single stone closes the top far above. On the basin-stone in the middle lies one of the dead alone, laid down last, and carefully.".
   Observe {w}_left_scene at {w}_left when true "A recess off the round chamber. Bones lie on a shelf of stone, laid out with care, the skulls together at one end.".
   Observe {w}_right_scene at {w}_right when true "A recess off the round chamber, the bones in it heaped as if swept aside. Pots stand along the wall, sealed.".

@@ -16,6 +16,7 @@ import { PlainBlows } from '../../src/presentation/plain-blows';
 import { Pressing } from '../../src/pressing';
 import { RunnerFight } from '../../src/cli/runner-fight';
 import { FightTold } from '../../src/frame/fight-told';
+import { QuestionAsked } from '../../src/frame/question-asked';
 import { BandNames } from '../../src/narrative/band-names';
 import { Fought } from '../../src/presentation/fought';
 
@@ -136,15 +137,29 @@ describe('a foregone fight', () => {
   });
   // And the page of the cat's fight, 29 December: "the dead cat of the bone-house" in each of its lines, under a head
   // that says the bone-house; "cats are the worse for radiant"; and "You unhurt" after a fight won without a wound.
-  it('has its own page where whoever holds the way of the aim followed is called as nobody else is', async () => {
-    const t = await Tiny.start(`Place bones "the bone-house" is room. Place vault "the vault" is room.
+  let church: Promise<Tiny> | undefined;
+  const bones = () => church ??= Tiny.start(`Place bones "the bone-house" is room. Place vault "the vault" is room.
   Passage slab "the slab" is path between bones and vault.
   Person cat "the dead cat of the bone-house" at bones { Role "the church cat". Species cat. Variant zombie.
-    Numbers 1. Level 1. Temperament territorial. Lair bones. } Initially Assert guards(cat, slab).
+    Numbers 1. Level 1. Temperament territorial. Lair bones.
+    State held blocking "The cat's bed is against the founder's slab.". } Initially Assert guards(cat, slab).
   Person gil "Gil" at vault { Role "a carter". Peaceable. }
   Objective bread when not been(party, vault) toward vault "Carry the bread to Gil.".
   Company party "You" of 2 at bones.`, { horizon: ['inhabitants', 'conflict', 'canon'], party: ['warrior', 'cleric']
       .map((classId, i) => ({ name: ['Wren', 'Ash'][i]!, raceId: 'human', classId })) });
+  // "The badger's bed is against the founder's slab.", in the danger's own box and again over the row that asks for a
+  // life's first blow (the first hand photographed at 390, 29 December; OR-12472).
+  it('is asked for without telling again what the danger\'s own box says it is doing', async () => {
+    const t = await bones();
+    await t.session.command({ key: 'focus:ask:t__cat#look' });
+    const { says } = QuestionAsked.drawn(t.session, { screen: t.screen, leaf: t.leaf }).question!.place!;
+    await t.session.command({ key: 'focus:place' });
+    expect(SceneModel.build(t.screen).subjects.find(x => x.id === 't__cat')!.says)
+      .toEqual(['The cat\'s bed is against the founder\'s slab.']);
+    expect(says).toMatch(/^Cat; level 1; \d+ HP; unhurt\. /);
+  });
+  it('has its own page where whoever holds the way of the aim followed is called as nobody else is', async () => {
+    const t = await bones();
     // Nor under its likeness there, which a phone had in five lines (OR-12470).
     expect(SceneModel.build(t.screen).subjects.find(x => x.id === 't__cat'))
       .toMatchObject({ name: 'the dead cat of the bone-house', called: 'the dead cat' });

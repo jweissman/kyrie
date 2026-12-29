@@ -203,7 +203,7 @@
     Requires dark() and (knows(actor, {t}_u_apprentice_swept) or knows(actor, {t}_u_apprentice_bolt) or knows(actor, {t}_u_apprentice_landing)) and not {t}_u_apprentice_caught({t}_u_apprentice_job) and not {t}_u_done({t}_u_apprentice_job).
     Time 12.
     On success { Assert {t}_u_apprentice_caught({t}_u_apprentice_job). Assert knows(actor, {t}_u_apprentice_seen). Retract at({t}_u_apprentice, {merchantat}). Assert at({t}_u_apprentice, {t}_u_cellar). Retract unlit({t}_u_cellar). }
-    Result "Late, a light comes through the hole in the far wall, and two men with empty sacks after it. Behind them, holding the lantern up, is the apprentice of {{t}_merchant}. You step out. The men are away down the drain before the lantern stops swinging. The lad stands where he is, and does not run.".
+    Result "Late, a light comes through the hole in the far wall, and two men with empty sacks after it. Behind them, holding the lantern up, is the apprentice of {{t}_merchant}. You step out. The men are away down the drain before the lantern stops swinging. The lad does not run.".
   }
   // Then a word, and what the house comes to by it: the lad marched up, or talked round and kept.
   Action {t}_u_apprentice_marched "Take the apprentice up to {{t}_merchant} by the collar" at {t}_u_cellar {

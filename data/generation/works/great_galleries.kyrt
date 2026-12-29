@@ -7,7 +7,7 @@
 @danger 3
 @great yes
 --- outside
-  Observe {w}_pit at {w} when true "A pit opens in the fellside, square, wider than a barn, going straight down. Over it on legs of black iron stands a wheel as big as a mill's, and chains as thick as a man's arm go down from it out of sight. Warm air comes up out of the pit, smelling of iron.".
+  Observe {w}_pit at {w} when true "A square pit wider than a barn goes straight down into the fellside. Over it is a wheel as big as a mill's, and the chains go down out of sight. The air that comes up is warm, and smells of iron.".
   Observe {w}_cut at {w} when true "On the iron of the great wheel's hub, cast in the old script and polished by a thousand years of wind: {oldup}." teaches {w}_named.
 --- base
   Place {w}_site "{name}" is site within {land}.

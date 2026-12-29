@@ -511,9 +511,9 @@ Feature: Companions and hirelings
   Scenario: What a danger is doing is told once on the page that asks how to meet it
     Wanted: "The badger's bed is against the founder's slab." stood in the danger's own box and again over "Attack the
       badger", on the page that asks for a life's first blow | the first eight pages photographed at 390, 29 December
-    Spec: test/small/told-once-each.test.ts
-    In: a page says a thing once
-    Test: asks how to meet a danger without telling again what its own box says it is doing
+    Spec: test/small/foregone-fight.test.ts
+    In: a foregone fight
+    Test: is asked for without telling again what the danger's own box says it is doing
     Status: closed (29 Dec, first-lines-1229): the page that asks how to meet a danger leaves out what the danger's own
       box has told of it, as it left out what the place had told (PlaceQuestion.unsaid, SceneTold.dangers); it says what
       the badger is and that it is no match for you
