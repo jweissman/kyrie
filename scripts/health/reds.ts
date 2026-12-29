@@ -102,8 +102,9 @@ export class Reds {
       stdio: ['ignore', 'pipe', 'ignore'] });
   }
   // The red jobs of a run that have ended, the one that reads them all aside; a log GitHub has none of is said lost.
-  static read(id: string): RedJob[] {
+  static read(id: string, running?: string[]): RedJob[] {
     const { jobs } = JSON.parse(this.gh('run', 'view', id, '--json', 'jobs')) as { jobs: Job[] };
+    running?.push(...jobs.filter(j => !j.conclusion && !/what was red$/.test(j.name)).map(j => j.name));
     return jobs.filter(j => ['failure', 'timed_out'].includes(j.conclusion) && !/the funnel$/.test(j.name))
       .map(j => ({ name: j.name.replace(/^(night|lanes) \/ /, ''), reds: this.of(this.log(j.databaseId)) }));
   }
@@ -120,10 +121,11 @@ export class Reds {
     const id = args.find(a => /^\d+$/.test(a));
     if (!id) { console.error('which run? bun scripts/health/reds.ts <run> [--before=<run>]'); return 1; }
     const before = args.find(a => a.startsWith('--before='))?.slice(9) ?? this.nightBefore(id);
-    const jobs = this.read(id);
+    const running: string[] = [], jobs = this.read(id, running);
     const was = before ? new Set(this.read(before).flatMap(j => j.reds.map(r => r.what))) : undefined;
     const out = [`## What was red (run ${id}${before ? `, beside ${before}` : ''})`, '',
-      ...jobs.length ? this.told(jobs, was, this.kept()) : ['Nothing.']];
+      ...jobs.length ? this.told(jobs, was, this.kept()) : ['Nothing.'],
+      ...running.length ? [`Still running: ${running.length} of its jobs.`] : []];
     console.log(out.join('\n'));
     if (process.env.GITHUB_STEP_SUMMARY) { appendFileSync(process.env.GITHUB_STEP_SUMMARY, `${out.join('\n')}\n`); }
     return 0;
