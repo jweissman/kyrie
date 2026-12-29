@@ -51,7 +51,7 @@ describe('a pack that will hold no more', () => {
     expect([Pack.buys(t, 'assert').glance.need, Pack.led(t)]).toEqual([[laden], 't__v_crypt_bones']);
     // Nor does an errand wait that is the sale (returner-v3-3, P49).
     expect(t.follow('v_crypt_sell').look().glance.need).toEqual([laden.replace(', and your errand will wait', '')]);
-    t.follow('below').look();
+    t.follow('below');
     // A lead, and no bar.
     expect(t.campaign.offered().some(o => o.id.startsWith('go(') && o.id.endsWith(',t__deep)'))).toBe(true);
     await Pack.walk(t, x => x.where() === 't__v_shop');
