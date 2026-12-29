@@ -14,11 +14,12 @@ import { Walked } from './walked';
 // creation on the reference seed (EngineHost: the world, each step, set out), the calling chosen and the rest left as
 // the making draws it, the reason for coming the world's own; then followed by the page's leads alone (HonestPlayer,
 // the gold-follower) for so many moves: through the town, up into the old woods and down under the fallen stones. What
-// is read: the steps creation asked and the callings it offered, the move at which the company first stood at the stair
-// under the fallen stones, whether it stands at the end, every row it was offered on the way (by its words), and the
+// is read: the steps creation asked and the callings it offered, the move at which the company first stood in the deep
+// (GoldFollower.down: the vault under the church that opens on it, or the stair under the fallen stones), and at that
+// stair or past it, whether it stands at the end, every row it was offered on the way (by its words), and the
 // techniques and spells the one who plays used in its fights.
 export interface Hour {
-  asked: string[]; callings: string[]; life: string[]; stair: number | null; standing: boolean;
+  asked: string[]; callings: string[]; life: string[]; deep: number | null; stair: number | null; standing: boolean;
   offered: Set<string>; used: Map<string, number>; log: string[];
   // The one who plays as the walk ends: their hit points of their most, and whether the game still runs.
   hp: [number, number]; running: boolean;
@@ -77,7 +78,7 @@ export class FirstHour {
     const offered = new Set<string>(), used = new Map<string, number>(), points: [number, number][] = [];
     const stones = c.module.entities.find(e => /_wood_stones$/.test(e.id))?.id ?? '';
     const stair = stones.replace(/_wood_stones$/, '_ud');
-    let at: number | null = null;
+    let at: number | null = null, deep: number | null = null;
     const places: string[] = [], round: string[] = [], ways = new Set<string>();
     for (let i = 0; i < moves && c.running; i++) {
       for (const r of PlayerView.choices(c)) { offered.add(r.choice.name); }
@@ -88,6 +89,7 @@ export class FirstHour {
         if (ways.has(way)) { round.push(`${here}: ${lead.label}`); }
         ways.add(way);
       }
+      if (GoldFollower.down(here)) { deep ??= i; }
       if (at === null && stair && (here === stair || here.startsWith(`${stair}_`))) { at = i; }
       const forced = failing && this.words.test(h.glanced.glance.acts[0]?.label ?? '');
       if (forced) { c.forced = 'fail'; }
@@ -104,7 +106,7 @@ export class FirstHour {
     }
     const you = c.fighters.find(f => f.id === c.readout.partyIds[0]);
     const callings = state.steps.find(x => x.id === 'calling')?.cards.map(x => x.id) ?? [];
-    return { asked: state.steps.map(x => x.id), callings, life: state.life, stair: at,
+    return { asked: state.steps.map(x => x.id), callings, life: state.life, deep, stair: at,
       standing: c.running && (you?.hp ?? 0) > 0, offered, used, log: h.log, hp: [you?.hp ?? 0, you?.maxHp ?? 0],
       running: c.running, places, round, points, end: c.world.one('at', 'party') ?? '' };
   }
