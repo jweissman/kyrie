@@ -186,6 +186,38 @@ Feature: Each calling with something of its own
     Status: open (24 Dec)
     When: M22-beta, World
 
+  @OR-13401 @P3 @direction
+  Scenario: A prestige class is taken early and gone on in, a level at a time
+    Wanted: From the third level, a level gained may be put into a prestige class that somebody has taught the life, each
+      of its levels giving something of its own; many of them, found in the big town and out in the world. Today there are
+      four (the bandit, the beaststalker, the scavenger, the scavengermaster), each one trait had whole, carried by foes
+      and offered to no life | the owner, 28 December (asks/2026-12-28-dancing-and-prestige.md)
+    How: acceptance: a life at its third level is taught one by somebody in the big town, takes two levels of it, and has
+      what each gives in its next fight; its sheet says how many levels it has of each
+    Status: open (28 Dec)
+    When: M23, Game
+
+  @OR-13402 @P3 @direction
+  Scenario: The sword-dancer: the bard's own way of fighting, by figures
+    Wanted: A martial tradition of dancing, as a prestige class for the bard. Each act in a fight is a step; one unlike the
+      last goes on with the figure, the same one twice breaks it, and three finish it, to an effect of the three. Its
+      steps are learnt from people who dance them, and a figure danced in company hides what it is. Tried first, as one
+      Friday's slice, in the fight as it stands | the owner, 28 December (asks/2026-12-28-dancing-and-prestige.md)
+    How: acceptance: over the same fights a dancer who follows the figure does better than one who repeats the best single
+      step, and no more than level with a warrior of the same level; the fight's page shows the figure so far
+    Status: open (28 Dec)
+    When: M23, Game
+
+  @OR-13403 @P3 @direction
+  Scenario: Two prestige classes make a third
+    Wanted: Levels enough in two of them have a fair chance of opening another that neither opens alone, by what the two can
+      do and not by a list of pairs; what is wanted for it is seen beforehand. The profession algebra (OR-8351) is the
+      like of it for callings | the owner, 28 December (asks/2026-12-28-dancing-and-prestige.md)
+    How: acceptance: over every pair of the classes there are, a count of those that open something, held between a third
+      and all; one crossing played through, from its two parents to its first level
+    Status: open (28 Dec)
+    When: M23, Game
+
   @OR-10792 @P3 @direction
   Scenario: A background has a chain of its own
     Wanted: Each background or profession has a perk of its own, a chain of quests that brings two or three
