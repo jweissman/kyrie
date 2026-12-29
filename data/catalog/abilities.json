@@ -23,6 +23,156 @@
     "greater_planar_binding": {"name": "Planar Binding, Greater", "kind": "spell", "description": "Call a huge fire elemental to fight for you, if it fails a Will save and an opposed Charisma check.", "effects": [{"kind": "summon", "creature": "elemental/huge_fire_elemental", "target": "self", "level": 16}], "cost": 1, "spell": {"tradition": "arcane", "level": 8, "school": "conjuration", "bargain": true}, "source": {"kyr": true, "srd35": "spell:planar-binding-greater", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "One specified elemental and one service for the encounter. Assumes the circle and preparation. No escape attempts, counteroffers or reprisals."}},
     "prying_eyes": {"name": "Prying Eyes", "kind": "spell", "description": "Send eyes to chart neighbouring places by visible, open routes.", "effects": [], "cost": 1, "spell": {"tradition": "arcane", "level": 5, "school": "divination", "petition": true}, "world": true, "source": {"kyr": true, "srd35": "spell:prying-eyes", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "One scouting trip along adjacent unbarred passages. No creature vision, distance calculation, interception or individual eye count."}},
     "greater_prying_eyes": {"name": "Prying Eyes, Greater", "kind": "spell", "description": "Send eyes to chart neighbouring places by open routes, including hidden ones.", "effects": [], "cost": 1, "spell": {"tradition": "arcane", "level": 8, "school": "divination", "petition": true}, "world": true, "source": {"kyr": true, "srd35": "spell:prying-eyes-greater", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "One scouting trip along adjacent unbarred passages. No creature vision, distance calculation, interception or individual eye count."}},
+    "orb_of_acid_lesser": {
+      "name": "Orb of Acid, Lesser",
+      "kind": "spell",
+      "description": "Make a ranged touch attack for acid damage. Roll one die plus one per two levels after first, up to 5d8.",
+      "effects": [{"kind": "damage", "target": "enemy", "damageType": "acid", "touch": "ranged", "triggers": false, "amount": {"kind": "deem", "expression": "roll(floor((cappedLevel(9) + 1) / 2), 8)"}}],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 1, "school": "conjuration"},
+      "source": {"kyr": true, "fidelity": "adapted", "notes": "Supplement. Complete Arcane orb family. Uses one attack and no spell resistance. Shares the Miniatures Handbook lesser orb name."}
+    },
+    "orb_of_acid": {
+      "name": "Orb of Acid",
+      "kind": "spell",
+      "description": "Make a ranged touch attack for acid damage. Roll one die per level, up to 15d6. On a hit, sicken for one round unless the foe passes a Fortitude save.",
+      "effects": [{"kind": "damage", "target": "enemy", "damageType": "acid", "touch": "ranged", "triggers": false, "amount": {"kind": "deem", "expression": "roll(cappedLevel(15), 6)"}}, {"kind": "apply", "target": "enemy", "status": "sickened_gaze", "duration": 1, "save": {"kind": "fortitude", "difficulty": {"kind": "deem", "expression": "14 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 4, "school": "conjuration"},
+      "source": {"kyr": true, "fidelity": "adapted", "notes": "Supplement. Complete Arcane orb family. Uses one attack and no spell resistance."}
+    },
+    "orb_of_cold_lesser": {
+      "name": "Orb of Cold, Lesser",
+      "kind": "spell",
+      "description": "Make a ranged touch attack for cold damage. Roll one die plus one per two levels after first, up to 5d8.",
+      "effects": [{"kind": "damage", "target": "enemy", "damageType": "cold", "touch": "ranged", "triggers": false, "amount": {"kind": "deem", "expression": "roll(floor((cappedLevel(9) + 1) / 2), 8)"}}],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 1, "school": "conjuration"},
+      "source": {"kyr": true, "fidelity": "adapted", "notes": "Supplement. Complete Arcane orb family. Uses one attack and no spell resistance. Shares the Miniatures Handbook lesser orb name."}
+    },
+    "orb_of_cold": {
+      "name": "Orb of Cold",
+      "kind": "spell",
+      "description": "Make a ranged touch attack for cold damage. Roll one die per level, up to 15d6. On a hit, blind for one round unless the foe passes a Fortitude save.",
+      "effects": [{"kind": "damage", "target": "enemy", "damageType": "cold", "touch": "ranged", "triggers": false, "amount": {"kind": "deem", "expression": "roll(cappedLevel(15), 6)"}}, {"kind": "apply", "target": "enemy", "status": "blinded", "duration": 1, "save": {"kind": "fortitude", "difficulty": {"kind": "deem", "expression": "14 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 4, "school": "conjuration"},
+      "source": {"kyr": true, "fidelity": "adapted", "notes": "Supplement. Complete Arcane orb family. Uses one attack and no spell resistance."}
+    },
+    "orb_of_electricity_lesser": {
+      "name": "Orb of Electricity, Lesser",
+      "kind": "spell",
+      "description": "Make a ranged touch attack for lightning damage. Roll one die plus one per two levels after first, up to 5d8.",
+      "effects": [{"kind": "damage", "target": "enemy", "damageType": "lightning", "touch": "ranged", "triggers": false, "amount": {"kind": "deem", "expression": "roll(floor((cappedLevel(9) + 1) / 2), 8)"}}],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 1, "school": "conjuration"},
+      "source": {"kyr": true, "fidelity": "adapted", "notes": "Supplement. Complete Arcane orb family. Uses one attack and no spell resistance. Shares the Miniatures Handbook lesser orb name."}
+    },
+    "orb_of_electricity": {
+      "name": "Orb of Electricity",
+      "kind": "spell",
+      "description": "Make a ranged touch attack for lightning damage. Roll one die per level, up to 15d6. On a hit, entangle a foe in metal armour for one round unless the foe passes a Fortitude save.",
+      "effects": [{"kind": "damage", "target": "enemy", "damageType": "lightning", "touch": "ranged", "triggers": false, "amount": {"kind": "deem", "expression": "roll(cappedLevel(15), 6)"}}, {"kind": "apply", "target": "enemy", "status": "entangled", "duration": 1, "save": {"kind": "fortitude", "difficulty": {"kind": "deem", "expression": "14 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}, "targetArmor": "metal"}],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 4, "school": "conjuration"},
+      "source": {"kyr": true, "fidelity": "adapted", "notes": "Supplement. Complete Arcane orb family. Uses one attack and no spell resistance."}
+    },
+    "orb_of_fire_lesser": {
+      "name": "Orb of Fire, Lesser",
+      "kind": "spell",
+      "description": "Make a ranged touch attack for fire damage. Roll one die plus one per two levels after first, up to 5d8.",
+      "effects": [{"kind": "damage", "target": "enemy", "damageType": "fire", "touch": "ranged", "triggers": false, "amount": {"kind": "deem", "expression": "roll(floor((cappedLevel(9) + 1) / 2), 8)"}}],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 1, "school": "conjuration"},
+      "source": {"kyr": true, "fidelity": "adapted", "notes": "Supplement. Complete Arcane orb family. Uses one attack and no spell resistance. Shares the Miniatures Handbook lesser orb name."}
+    },
+    "orb_of_fire": {
+      "name": "Orb of Fire",
+      "kind": "spell",
+      "description": "Make a ranged touch attack for fire damage. Roll one die per level, up to 15d6. On a hit, daze for one round unless the foe passes a Fortitude save.",
+      "effects": [{"kind": "damage", "target": "enemy", "damageType": "fire", "touch": "ranged", "triggers": false, "amount": {"kind": "deem", "expression": "roll(cappedLevel(15), 6)"}}, {"kind": "apply", "target": "enemy", "status": "dazed", "duration": 1, "save": {"kind": "fortitude", "difficulty": {"kind": "deem", "expression": "14 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 4, "school": "conjuration"},
+      "source": {"kyr": true, "fidelity": "adapted", "notes": "Supplement. Complete Arcane orb family. Uses one attack and no spell resistance."}
+    },
+    "orb_of_sound_lesser": {
+      "name": "Orb of Sound, Lesser",
+      "kind": "spell",
+      "description": "Make a ranged touch attack for sonic damage. Roll one die plus one per two levels after first, up to 5d6.",
+      "effects": [{"kind": "damage", "target": "enemy", "damageType": "sonic", "touch": "ranged", "triggers": false, "amount": {"kind": "deem", "expression": "roll(floor((cappedLevel(9) + 1) / 2), 6)"}}],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 1, "school": "conjuration"},
+      "source": {"kyr": true, "fidelity": "adapted", "notes": "Supplement. Complete Arcane orb family. Uses one attack and no spell resistance. Shares the Miniatures Handbook lesser orb name."}
+    },
+    "orb_of_sound": {
+      "name": "Orb of Sound",
+      "kind": "spell",
+      "description": "Make a ranged touch attack for sonic damage. Roll one die per level, up to 15d4. On a hit, deafen for one round unless the foe passes a Fortitude save.",
+      "effects": [{"kind": "damage", "target": "enemy", "damageType": "sonic", "touch": "ranged", "triggers": false, "amount": {"kind": "deem", "expression": "roll(cappedLevel(15), 4)"}}, {"kind": "apply", "target": "enemy", "status": "deafened", "duration": 1, "save": {"kind": "fortitude", "difficulty": {"kind": "deem", "expression": "14 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 4, "school": "conjuration"},
+      "source": {"kyr": true, "fidelity": "adapted", "notes": "Supplement. Complete Arcane orb family. Uses one attack and no spell resistance."}
+    },
+    "orb_of_force": {
+      "name": "Orb of Force",
+      "kind": "spell",
+      "description": "Make a ranged touch attack for force damage. Roll one die per level, up to 10d6.",
+      "effects": [{"kind": "damage", "target": "enemy", "damageType": "force", "touch": "ranged", "triggers": false, "amount": {"kind": "deem", "expression": "roll(cappedLevel(10), 6)"}}],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 4, "school": "conjuration"},
+      "source": {"kyr": true, "fidelity": "adapted", "notes": "Supplement. Complete Arcane orb family. Uses one attack and no spell resistance."}
+    },
+    "superior_invisibility": {
+      "name": "Superior Invisibility",
+      "kind": "spell",
+      "description": "Hide a creature from sight, hearing and blindsight for one minute per level. Attacking keeps the veil. True Seeing pierces it.",
+      "effects": [{"kind": "apply", "target": "creature", "status": "superior_invisible", "duration": {"kind": "deem", "expression": "10 * #castingLevel"}, "onResist": "negate"}],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 9, "school": "illusion", "resistance": true, "willingAllies": true},
+      "source": {"kyr": true, "fidelity": "adapted", "notes": "Supplement. Complete Arcane ninth-level listing. Creature targets only. Uses targeting and the senses available in battle."},
+      "resist": {"kind": "will", "difficulty": "19 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}
+    },
+    "prismatic_deluge": {
+      "name": "Prismatic Deluge",
+      "kind": "spell",
+      "description": "Rain colours on a rank. Blind creatures of eight Hit Dice or fewer for 2d4 rounds and roll a separate ray for each creature.",
+      "effects": [{"kind": "apply", "status": "blinded", "target": "enemies", "duration": {"kind": "deem", "expression": "2d4"}, "targetHitDice": {"max": 8}}, {"kind": "random", "target": "enemies", "effects": [{"kind": "damage", "target": "enemy", "damageType": "fire", "amount": {"kind": "deem", "expression": "20"}, "triggers": false, "save": {"kind": "reflex", "difficulty": {"kind": "deem", "expression": "19 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}, "success": "half"}}, {"kind": "damage", "target": "enemy", "damageType": "acid", "amount": {"kind": "deem", "expression": "40"}, "triggers": false, "save": {"kind": "reflex", "difficulty": {"kind": "deem", "expression": "19 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}, "success": "half"}}, {"kind": "damage", "target": "enemy", "damageType": "lightning", "amount": {"kind": "deem", "expression": "80"}, "triggers": false, "save": {"kind": "reflex", "difficulty": {"kind": "deem", "expression": "19 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}, "success": "half"}}, {"kind": "kill", "target": "enemy", "save": {"kind": "poison", "difficulty": {"kind": "deem", "expression": "19 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}, {"kind": "apply", "status": "petrified", "target": "enemy", "duration": 1000, "save": {"kind": "fortitude", "difficulty": {"kind": "deem", "expression": "19 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}, {"kind": "apply", "status": "insane", "target": "enemy", "duration": 1, "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "19 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}, "clock": "until-removed", "dispellable": false}, {"kind": "apply", "status": "mazed", "target": "enemy", "duration": 1000, "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "19 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}]}],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 9, "school": "evocation", "resistance": true},
+      "source": {"kyr": true, "fidelity": "adapted", "notes": "Supplement. Complete Mage. Uses the seven outcomes of Prismatic Spray and a burst for the cylinder. No double ray."},
+      "area": "burst"
+    },
+    "frostfell": {
+      "name": "Frostfell",
+      "kind": "spell",
+      "description": "Freeze living creatures in a rank into statues of ice. A Fortitude save leaves them free but deals 1d6 cold damage per level, up to 20d6.",
+      "effects": [{"kind": "apply", "target": "enemies", "targetTrait": "living", "status": "frozen_solid", "duration": 1, "clock": "until-removed", "dispellable": false, "save": {"kind": "fortitude", "difficulty": {"kind": "deem", "expression": "19 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}, "harm": {"damageType": "cold", "amount": {"kind": "deem", "expression": "roll(cappedLevel(20), 6)"}}}}],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 9, "school": "transmutation"},
+      "source": {"kyr": true, "fidelity": "adapted", "notes": "Supplement. Frostburn. Models the initial freezing as incapacitation through the fight. No terrain, item, thawing, climate or lasting environmental effects."},
+      "area": "burst"
+    },
+    "sphere_of_ultimate_destruction": {
+      "name": "Sphere of Ultimate Destruction",
+      "kind": "spell",
+      "description": "A sphere pursues one foe for one round per level. Each ranged touch deals 2d6 per level up to 40d6, or 5d6 on a Fortitude save.",
+      "effects": [{"kind": "apply", "target": "enemy", "status": "annihilating_sphere", "duration": {"kind": "deem", "expression": "#castingLevel"}, "amount": {"kind": "deem", "expression": "#castingScore"}}],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 9, "school": "conjuration", "resistance": true},
+      "source": {"kyr": true, "fidelity": "adapted", "notes": "Supplement. Complete Arcane. One fixed foe. Checks resistance at casting. No redirection, object destruction or disintegration of remains."}
+    },
+    "abyssal_army": {
+      "name": "Abyssal Army",
+      "kind": "spell",
+      "description": "Call 2d4 lesser fiends to fight for you until the encounter ends, within your summoning limit.",
+      "effects": [{"kind": "summon", "target": "self", "creature": "fiend", "level": 3, "amount": {"kind": "deem", "expression": "2d4"}, "duration": {"kind": "deem", "expression": "600 * #castingLevel"}}],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 9, "school": "conjuration"},
+      "source": {"kyr": true, "fidelity": "adapted", "notes": "Supplement. Planar Handbook. Opening wave only. Uses local fiends in place of dretches. No later reinforcements or travel with the company."}
+    },
+    "arcane_mark": {"name": "Arcane Mark", "kind": "spell", "description": "Leave an invisible signature on a surface here. It remains until you dismiss it.", "effects": [], "cost": 1, "spell": {"tradition": "arcane", "level": 0, "school": "universal", "petition": true}, "world": true, "source": {"kyr": true, "srd35": "spell:arcane-mark", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "One fixed signature per caster and site. Excludes living subjects and portable objects."}},
+    "detect_magic": {"name": "Detect Magic", "kind": "spell", "description": "Survey the site for magical auras and reveal invisible signatures.", "effects": [], "cost": 1, "spell": {"tradition": "arcane", "level": 0, "school": "divination", "petition": true}, "world": true, "source": {"kyr": true, "srd35": "spell:detect-magic", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "A site survey lasts to the next watch or departure. No directional cone, rounds of study, strength or inventory scanning."}},
+    "read_magic": {"name": "Read Magic", "kind": "spell", "description": "Decipher visible magical signatures for ten minutes per level. Recognise those signatures thereafter.", "effects": [], "cost": 1, "spell": {"tradition": "arcane", "level": 0, "school": "divination", "petition": true}, "world": true, "source": {"kyr": true, "srd35": "spell:read-magic", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Reads personal runes at surveyed sites. Excludes pages, scrolls and traps."}},
     "arcane_sight": {"name": "Arcane Sight", "kind": "spell", "description": "Survey this place for magical auras.", "effects": [], "cost": 1, "spell": {"tradition": "arcane", "level": 3, "school": "divination", "petition": true}, "world": true, "source": {"kyr": true, "srd35": "spell:arcane-sight", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "One survey of placed spells. No inventory scanning, schools, spellcraft checks or continued perception."}},
     "greater_arcane_sight": {"name": "Arcane Sight, Greater", "kind": "spell", "description": "Survey this place for active spells and identify each one.", "effects": [], "cost": 1, "spell": {"tradition": "arcane", "level": 7, "school": "divination", "petition": true}, "world": true, "source": {"kyr": true, "srd35": "spell:arcane-sight-greater", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "One survey of placed spells. No inventory scanning, schools, spellcraft checks or continued perception."}},
     "astral_projection": {"name": "Astral Projection", "kind": "spell", "description": "Lead the company to a known place on another plane. Follow the silver cord home without another spell. One companion per two levels.", "cost": 1, "spell": {"tradition": "arcane", "level": 9, "school": "necromancy"}, "world": true, "source": {"kyr": true, "srd35": "spell:astral-projection", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "The company travels together. No duplicate bodies, safe death, cord cutting or material cost."}, "effect": "Travel to destination."},
@@ -332,7 +482,7 @@
       "name": "See Invisibility",
       "kind": "spell",
       "description": "See invisible creatures for ten minutes per level.",
-      "effects": [{"kind": "apply", "target": "self", "status": "truesight", "duration": {"kind": "deem", "expression": "#castingLevel"}, "clock": "world-time"}],
+      "effects": [{"kind": "apply", "target": "self", "status": "lesser_sight", "duration": {"kind": "deem", "expression": "#castingLevel"}, "clock": "world-time"}],
       "cost": 1,
       "spell": {"tradition": "arcane", "level": 2, "school": "divination"},
       "source": {"kyr": true, "srd35": "spell:see-invisibility", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "No ethereal targets or distance limit."}
@@ -684,6 +834,91 @@
       "spell": {"tradition": "divine", "level": 2, "school": "transmutation", "domain": "magic"},
       "world": true,
       "source": {"kyr": true, "fidelity": "adapted", "srd35": "spell:make-whole", "conversion": "srd35-westernesse-v1", "notes": "Repairs designated objects in reach. The author chooses eligible materials and sizes. No magic is restored."}
+    },
+    "mnemonic_enhancer": {
+      "name": "Mnemonic Enhancer",
+      "kind": "spell",
+      "description": "Prepare three extra spell levels for one day. Casting a spell of third level or lower spends this reserve first.",
+      "effects": [{"kind": "apply", "target": "self", "status": "extra_preparation", "duration": 144, "clock": "world-time", "dispellable": false, "amount": {"kind": "literal", "value": 3}}],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 4, "school": "transmutation"},
+      "source": {"kyr": true, "srd35": "spell:mnemonic-enhancer", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Kyr prepares flexible levels. Cantrips are free. Omits the retain option, ten-minute delay and components."}
+    },
+    "mages_lucubration": {
+      "name": "Mage’s Lucubration",
+      "kind": "spell",
+      "description": "Recall one spell of fifth level or lower cast in the last day. Your next casting of one of those spells costs no slot.",
+      "effects": [{"kind": "apply", "target": "self", "status": "recalled_spell", "duration": 144, "clock": "world-time", "dispellable": false}],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 6, "school": "transmutation"},
+      "source": {"kyr": true, "srd35": "spell:mages-lucubration", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Choose on reuse within a day. Tracks casts while the spell is known. Excludes item powers and innate abilities."}
+    },
+    "spider_climb": {
+      "name": "Spider Climb",
+      "kind": "spell",
+      "description": "Walk on walls and ceilings for ten minutes per level. Climbing checks succeed automatically.",
+      "effects": [{"kind": "apply", "target": "creature", "status": "wall_walker", "duration": {"kind": "deem", "expression": "100 * #castingLevel"}, "onResist": "negate"}],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 2, "school": "transmutation", "willingAllies": true, "resistance": true},
+      "resist": {"kind": "will", "difficulty": "12 + floor((#castingScore - 10) / 2) + #bonusSpellDC"},
+      "source": {"kyr": true, "srd35": "spell:spider-climb", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Does not check free hands, surface or speed."}
+    },
+    "levitate": {
+      "name": "Levitate",
+      "kind": "spell",
+      "description": "Rise or descend for one minute per level. Climb without a roll and avoid ground hazards. Attacks take a penalty of one.",
+      "effects": [{"kind": "apply", "target": "ally", "status": "levitating", "duration": {"kind": "deem", "expression": "10 * #castingLevel"}}],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 2, "school": "transmutation"},
+      "source": {"kyr": true, "srd35": "spell:levitate", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "A willing creature only. Uses a flat attack penalty. Omits object weight and horizontal movement limits."}
+    },
+    "expeditious_retreat": {
+      "name": "Expeditious Retreat",
+      "kind": "spell",
+      "description": "Run faster for one minute per level. Attempt escape as if you had already tried once more.",
+      "effects": [{"kind": "apply", "target": "self", "status": "quick_stride", "duration": {"kind": "deem", "expression": "10 * #castingLevel"}}],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 1, "school": "transmutation"},
+      "source": {"kyr": true, "srd35": "spell:expeditious-retreat", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Converts the speed bonus to the next step of escape odds. No distance grid."}
+    },
+    "jump": {
+      "name": "Jump",
+      "kind": "spell",
+      "description": "Add ten to jumping checks for one minute per level. The bonus rises to twenty at fifth level and thirty at ninth.",
+      "effects": [{"kind": "apply", "target": "creature", "status": "leaping", "duration": {"kind": "deem", "expression": "10 * #castingLevel"}, "amount": {"kind": "deem", "expression": "10 * min(3, 1 + floor((#castingLevel - 1) / 4))"}, "onResist": "negate"}],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 1, "school": "transmutation", "willingAllies": true, "resistance": true},
+      "resist": {"kind": "will", "difficulty": "11 + floor((#castingScore - 10) / 2) + #bonusSpellDC"},
+      "source": {"kyr": true, "srd35": "spell:jump", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Uses jumping checks on authored obstacles. No distance grid or additional training."}
+    },
+    "gaseous_form": {
+      "name": "Gaseous Form",
+      "kind": "spell",
+      "description": "Become mist for two minutes per level. Pass through cracks, drift over obstacles and resist ten points of damage from ordinary blows. You can wait or flee in a fight.",
+      "effects": [{"kind": "apply", "target": "ally", "status": "mist_body", "duration": {"kind": "deem", "expression": "20 * #castingLevel"}}],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 3, "school": "transmutation"},
+      "source": {"kyr": true, "srd35": "spell:gaseous-form", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Limits all combat actions except waiting and fleeing. Omits wind, armour changes and critical immunity."}
+    },
+    "water_breathing": {
+      "name": "Water Breathing",
+      "kind": "spell",
+      "description": "Share two hours of underwater breathing per level among living companions. Air remains safe to breathe.",
+      "effects": [{"kind": "apply", "target": "creature", "status": "underwater_breath", "group": {"all": true, "acrossRanks": true, "divideDuration": true}, "duration": {"kind": "deem", "expression": "12 * #castingLevel"}, "targetTrait": "living", "clock": "world-time", "onResist": "negate"}],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 3, "school": "transmutation", "willingAllies": true, "resistance": true},
+      "resist": {"kind": "will", "difficulty": "13 + floor((#castingScore - 10) / 2) + #bonusSpellDC"},
+      "source": {"kyr": true, "srd35": "spell:water-breathing", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Includes living companions in reach. Divides whole watches evenly with the chosen creature first."}
+    },
+    "tongues": {
+      "name": "Tongues",
+      "kind": "spell",
+      "description": "Speak and understand any spoken language for ten minutes per level. A thinking foe can hear a parley across a language barrier.",
+      "effects": [{"kind": "apply", "target": "creature", "status": "all_tongues", "duration": {"kind": "deem", "expression": "100 * #castingLevel"}, "onResist": "negate"}],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 3, "school": "divination", "willingAllies": true},
+      "resist": {"kind": "will", "difficulty": "13 + floor((#castingScore - 10) / 2) + #bonusSpellDC"},
+      "source": {"kyr": true, "srd35": "spell:tongues", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Applies to parley. No reading, remote listeners or change of attitude."}
     },
     "keen_edge": {
       "name": "Keen Edge",

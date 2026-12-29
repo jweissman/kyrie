@@ -67,7 +67,7 @@ export interface Condition {
   fixes?: Partial<Record<Attribute, number>>; missileWard?: number; supersedes?: string; breakOnDamage?: boolean;
   // An ongoing force attacks the marked creature once each round.
   rear?: true;
-  pursuit?: { attack: number; damage?: Amount; grapple?: number; push?: number; hold?: string;
+  pursuit?: { attack: number; disintegrate?: true; damage?: Amount; grapple?: number; push?: number; hold?: string;
     stun?: { status: string; level: number }; threat?: number };
 
   strike?: { when: 'melee-hit'; damageType: string; amount: Amount };

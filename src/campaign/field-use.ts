@@ -1,3 +1,4 @@
+import { SpellMemory } from '../rules/spell-memory';
 import { SpellModes } from '../rules/spell-modes';
 import { Abilities } from '../ports/abilities';
 import { RuleConstants } from '../ports/rule-constants';
@@ -176,7 +177,7 @@ export class FieldUse {
     // record as it was: none is leased, run down and written back, and nothing is projected again for it (OR-721: the
     // warrior's torch, held through every daylit watch of every journey, had cost a lease and a commit of her record
     // each watch, and a Projection asked again, for no change).
-    if (!QuietWatches.afresh && !timed.some(c => c.state.conditions.some(s => this.ticks(s)
+    if (!QuietWatches.afresh && !timed.some(c => c.state.spellHistory || c.state.conditions.some(s => this.ticks(s)
       && (s.remaining <= 0 || !this.held(held, { id: c.id, hp: c.state.hp }, s.id))))) { return false; }
     const lease = store.acquire(timed.map(c => c.id));
     try {
@@ -193,6 +194,7 @@ export class FieldUse {
           if (s.clock || !this.ticks(s)) { continue; }
           s.clock = 'world-time'; s.remaining = Math.ceil(s.remaining / 100); delete s.waits;
         }
+        SpellMemory.advance(target);
         Effects.advance(target, 'world-time', { fighters, turn: elapsed, events, field: true,
           expressions: new Expressions(RandomStreams.key(scene?.seed ?? 'field', 'field', elapsed, target.id)),
           lapse: AbilityUse.lapse.bind(AbilityUse),
@@ -219,7 +221,8 @@ export class FieldUse {
   }
   // Those under a condition on the world's clock, each asked again only once it has been written (OR-12938: whose
   // condition runs on had been asked of everyone after any change to anyone).
-  static readonly clocked = new EachCreature(c => c.state.conditions.some(s => FieldUse.ticks(s)) ? c.id : undefined);
+  static readonly clocked = new EachCreature(c =>
+    c.state.spellHistory || c.state.conditions.some(s => FieldUse.ticks(s)) ? c.id : undefined);
   private static ticks(s: Creature['state']['conditions'][number]): boolean {
     return s.clock === 'world-time' || (!s.clock && !!s.dispelGroup && Effects.lasting(s));
   }
@@ -410,6 +413,9 @@ export class FieldUse {
       throw new Error('Unsupported company rite');
     }
     const ability = paid && rite ? { ...paid, effects: rite.effects } : paid;
+    if (ability?.effects[0]?.target === 'self' && options.caster !== options.target && !options.service) {
+      throw new Error('Personal spells require the caster');
+    }
     if (!ability || (!rite && !options.service && !this.safe(ability.id))
       || (options.service === 'reward' && ability.effects.some(e => !['learn', 'gain'].includes(e.kind)))) {
       throw new Error('Unsupported field effect');

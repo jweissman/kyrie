@@ -15,7 +15,7 @@
     "symbol_pain": {"begins": "Pain doubles {target} over.", "ends": "The pain leaves {target}.", "name": "Wracked with pain", "description": "Lose four on attacks.", "lifetime": "encounter", "modifiers": {"toHit": -4}, "source": {"kyr": true}},
     "enchanted_slumber": {"begins": "The sign draws {target} into sleep.", "ends": "{target} wakes from the spell.", "name": "Enchanted slumber", "description": "Cannot act. A blow cannot wake the sleeper.", "lifetime": "encounter", "modifiers": {"noActions": true}, "source": {"kyr": true}, "saveKind": "sleep"},
     "weakened_will": {"begins": "The fog clouds the mind of {target}.", "ends": "The mind of {target} clears.", "name": "Mind fog", "description": "Lose ten on Will saves.", "lifetime": "encounter", "modifiers": {"saves": {"will": -10}}, "source": {"kyr": true}},
-    "sickened_gaze": {"begins": "The gaze sickens {target}.", "ends": "{target} recovers from the gaze.", "name": "Sickened", "description": "Lose two on attacks, damage and saves.", "lifetime": "encounter", "modifiers": {"toHit": -2, "bonusDamage": -2, "saveVersusAll": -2}, "source": {"kyr": true}},
+    "sickened_gaze": {"begins": "{target} feels sick.", "ends": "{target} recovers.", "name": "Sickened", "description": "Lose two on attacks, damage and saves.", "lifetime": "encounter", "modifiers": {"toHit": -2, "bonusDamage": -2, "saveVersusAll": -2}, "source": {"kyr": true}},
     "small_animal": {"form": {}, "begins": "{target} shrinks to a mouse.", "ends": "{target} returns to full size.", "name": "Harmless animal", "description": "A small animal cannot attack or cast spells.", "lifetime": "encounter", "modifiers": {"noActions": true, "noSpellcasting": true}, "source": {"kyr": true}},
     "false_double": {"begins": "A double steps beside {target}.", "ends": "The double of {target} dissolves.", "name": "Illusory double", "description": "A false image can take a blow.", "lifetime": "encounter", "modifiers": {"images": "1"}, "source": {"kyr": true}},
     "lesser_negative_vigour": {"begins": "Cold strength fills {target}.", "ends": "Cold strength ebbs from {target}.", "name": "Borrowed vigour", "description": "Negative energy gives an undead ally 1d4 × 5 temporary hit points.", "lifetime": "persistent", "modifiers": {"tempHp": "5 * (1d4)"}, "source": {"kyr": true}},
@@ -257,6 +257,44 @@
       "begins": "Grasping Hand hovers over {target}.",
       "ends": "Grasping Hand fades."
     },
+    "superior_invisible": {
+      "name": "Superior Invisibility",
+      "description": "Only true sight can find you for a direct attack.",
+      "lifetime": "persistent",
+      "modifiers": {"invisible": true},
+      "source": {"kyr": true},
+      "begins": "Superior Invisibility takes hold of {target}.",
+      "ends": "Superior Invisibility ends for {target}."
+    },
+    "lesser_sight": {
+      "name": "See Invisibility",
+      "description": "See through ordinary invisibility.",
+      "lifetime": "persistent",
+      "modifiers": {"seeInvisible": true},
+      "source": {"kyr": true},
+      "begins": "See Invisibility takes hold of {target}.",
+      "ends": "See Invisibility ends for {target}."
+    },
+    "annihilating_sphere": {
+      "name": "Sphere of Ultimate Destruction",
+      "description": "A sphere of nothing follows your steps.",
+      "lifetime": "encounter",
+      "modifiers": {},
+      "source": {"kyr": true},
+      "begins": "Sphere of Ultimate Destruction takes hold of {target}.",
+      "ends": "Sphere of Ultimate Destruction ends for {target}.",
+      "stacking": "source-refresh",
+      "pursuit": {"attack": 0, "damage": {"kind": "deem", "expression": "roll(2 * cappedLevel(20), 6)"}, "disintegrate": true}
+    },
+    "frozen_solid": {
+      "name": "Frozen solid",
+      "description": "Encased in ice and unable to act.",
+      "lifetime": "encounter",
+      "modifiers": {"noActions": true},
+      "source": {"kyr": true},
+      "begins": "Frozen solid takes hold of {target}.",
+      "ends": "Frozen solid ends for {target}."
+    },
     "force_sword": {
       "name": "Mage's Sword",
       "description": "A sword attacks one foe each round for 4d6+3 force damage. It strikes twice as hard on a 19 or 20.",
@@ -298,6 +336,91 @@
       "name": "Crushing Hand", "description": "A hand of force tries to crush this foe each turn.",
       "lifetime": "encounter", "modifiers": {}, "pursuit": {"attack": 11, "grapple": 16, "damage": {"kind": "deem", "expression": "2d6 + 12"}}, "stacking": "source-refresh",
       "source": {"kyr": true}, "begins": "Great fingers reach for {target}.", "ends": "The fingers dissolve."
+    },
+    "extra_preparation": {
+      "name": "Mnemonic Enhancer",
+      "description": "Prepare three extra spell levels for one day. Casting a spell of third level or lower spends this reserve first.",
+      "lifetime": "persistent",
+      "modifiers": {},
+      "source": {"kyr": true},
+      "begins": "{target} gains Mnemonic Enhancer.",
+      "ends": "Mnemonic Enhancer ends for {target}."
+    },
+    "recalled_spell": {
+      "name": "Mage’s Lucubration",
+      "description": "Recall one spell of fifth level or lower cast in the last day. Your next casting of one of those spells costs no slot.",
+      "lifetime": "persistent",
+      "modifiers": {},
+      "source": {"kyr": true},
+      "begins": "{target} gains Mage’s Lucubration.",
+      "ends": "Mage’s Lucubration ends for {target}."
+    },
+    "wall_walker": {
+      "name": "Spider Climb",
+      "description": "Walk on walls and ceilings for ten minutes per level. Climbing checks succeed automatically.",
+      "lifetime": "persistent",
+      "modifiers": {},
+      "source": {"kyr": true},
+      "grants": ["climbing"],
+      "begins": "{target} gains Spider Climb.",
+      "ends": "Spider Climb ends for {target}."
+    },
+    "levitating": {
+      "name": "Levitate",
+      "description": "Rise or descend for one minute per level. Climb without a roll and avoid ground hazards. Attacks take a penalty of one.",
+      "lifetime": "persistent",
+      "modifiers": {"toHit": -1},
+      "source": {"kyr": true},
+      "grants": ["climbing"],
+      "begins": "{target} gains Levitate.",
+      "ends": "Levitate ends for {target}."
+    },
+    "quick_stride": {
+      "name": "Expeditious Retreat",
+      "description": "Run faster for one minute per level. Attempt escape as if you had already tried once more.",
+      "lifetime": "persistent",
+      "modifiers": {},
+      "source": {"kyr": true},
+      "begins": "{target} gains Expeditious Retreat.",
+      "ends": "Expeditious Retreat ends for {target}."
+    },
+    "leaping": {
+      "name": "Jump",
+      "description": "Add ten to jumping checks for one minute per level. The bonus rises to twenty at fifth level and thirty at ninth.",
+      "lifetime": "persistent",
+      "modifiers": {},
+      "source": {"kyr": true},
+      "begins": "{target} gains Jump.",
+      "ends": "Jump ends for {target}."
+    },
+    "mist_body": {
+      "name": "Gaseous Form",
+      "description": "Become mist for two minutes per level. Pass through cracks, drift over obstacles and resist ten points of damage from ordinary blows. You can wait or flee in a fight.",
+      "lifetime": "persistent",
+      "modifiers": {"noSpellcasting": true, "immune": ["poison"], "reduces": {"amount": 10, "unless": ["magic"]}},
+      "source": {"kyr": true},
+      "grants": ["climbing", "through_cracks"],
+      "begins": "{target} gains Gaseous Form.",
+      "ends": "Gaseous Form ends for {target}."
+    },
+    "underwater_breath": {
+      "name": "Water Breathing",
+      "description": "You can breathe both water and air.",
+      "lifetime": "persistent",
+      "modifiers": {},
+      "source": {"kyr": true},
+      "grants": ["breathe_underwater"],
+      "begins": "{target} gains Water Breathing.",
+      "ends": "Water Breathing ends for {target}."
+    },
+    "all_tongues": {
+      "name": "Tongues",
+      "description": "Speak and understand any spoken language for ten minutes per level. A thinking foe can hear a parley across a language barrier.",
+      "lifetime": "persistent",
+      "modifiers": {},
+      "source": {"kyr": true},
+      "begins": "{target} gains Tongues.",
+      "ends": "Tongues ends for {target}."
     },
     "keen_blade": {
       "name": "Keen Edge",

@@ -10,6 +10,40 @@ const restoredWorld = (t: Tiny) => Campaign.restore(JSON.parse(JSON.stringify(t.
 const watchesLeft = (t: Tiny, id: string) => t.world.number(ModuleWriter.call('spellUntil', 't__green',
   't__member_party_1', id)) - t.world.number(ModuleWriter.call('watch', 'clock'));
 
+describe('magical signatures', () => {
+  it('reveals a permanent rune and remembers its writer after dismissal and a reload', async () => {
+    const t = await road(false, 2, 13, true);
+    await prepare(t, 'arcane_mark');
+    await prepareFor(t, 't__party_2', 'detect_magic', 'read_magic');
+    const before = structuredClone(storeOf(t).get(owner).state.ready);
+    await press(t, 'sign_site(');
+    expect(restoredWorld(t).related('inscribed')).toHaveLength(1);
+    expect(offered(t, 'sign_site(')).toBeUndefined();
+    expect(offered(t, 'read_inscription(')).toBeUndefined();
+    await press(t, 'survey_magic(');
+    expect(t.world.related('readSignature')).toHaveLength(0);
+    await press(t, 'read_inscription(');
+    expect(t.world.test(ModuleWriter.call('readSignature', 't__member_party_2', 't__member_party_1'))).toBeTrue();
+    await press(t, 'dismiss_mark(');
+    const world = restoredWorld(t);
+    expect(world.related('inscribed')).toHaveLength(0);
+    expect(world.related('readSignature')).toHaveLength(1);
+    expect(storeOf(t).get(owner).state.ready).toEqual(before);
+  });
+  it('lets a cleric see a placed ward without naming it', async () => {
+    const t = await road(true, 2, 17, true);
+    await prepareFor(t, 't__party_2', 'arcane_mark');
+    await prepare(t, 'dimensional_lock_divine', 'detect_magic_divine', 'read_magic_divine');
+    await press(t, 'ward_travel(');
+    await press(t, 'sign_site(');
+    await press(t, 'survey_magic(');
+    expect(t.world.related('watchedAura')).toHaveLength(1);
+    expect(t.world.related('identifiedAura')).toHaveLength(0);
+    await press(t, 'read_inscription(');
+    expect(t.world.test(ModuleWriter.call('readSignature', 't__member_party_1', 't__member_party_2'))).toBeTrue();
+  });
+});
+
 describe('arcane passages and privacy', () => {
   it('scouts a route without visiting it and distinguishes an aura from its identity', async () => {
     for (const greater of [false, true]) {

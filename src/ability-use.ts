@@ -1,7 +1,6 @@
 import { SaveOutcome } from './rules/save-outcome';
 import { Metamagic } from './rules/metamagic';
 import { StrikeMagic } from './rules/strike-magic';
-import { WeaponMagic } from './rules/weapon-magic';
 import { SpellTargets } from './rules/spell-targets';
 import { ApparentTime } from './apparent-time';
 import { SpellSaves } from './spell-saves';
@@ -9,6 +8,7 @@ import { SpellTurning } from './spell-wards';
 import { Reactions } from './reactions';
 import { Conditions } from './ports/conditions';
 import { CompoundEffects } from './compound-effects';
+import { SpellMemory } from './rules/spell-memory';
 import { Spellcasting } from './rules/spellcasting';
 import { Effects, type EffectContext } from './effects';
 import { Targeting } from './rules/targeting';
@@ -144,6 +144,7 @@ export class AbilityUse {
     if (targetId !== chosenId) {
       context.events.push({ type: 'intercept', turn: context.turn, actor: targetId, target: chosenId });
     }
+    if (actor && ability.spell && !context.free) { SpellMemory.record(actor, ability.id, Metamagic.slot(ability)); }
     const prior = context.spellSaves;
     context.spellSaves = undefined;
     const turned = SpellTurning.resolve(ability, targetId, context, { level, effects }), whole = turned === ability;
@@ -194,7 +195,7 @@ export class AbilityUse {
       let success = !targets.length && AbilityUse.aimless.has(effect.kind);
       if (success) { Effects.apply(effect, actor!, 0, context); }
       for (const target of AbilityUse.struck(effect, targets, expressions, context)) {
-        if (strike(effect, target)) { success = true; }
+        if (strike(SpellTargets.share(effect, targets, target, context), target)) { success = true; }
       }
       // What follows a blow that missed is not done, unless it is a blow of the body's own (a bite after the blade:
       // the SRD's full attack, each blow its own roll).
@@ -284,10 +285,7 @@ export class AbilityUse {
       if (effect.save.success !== 'half') { return false; }
       amount = Math.floor(amount / 2); took = 'partial';
     }
-    const sourceBound = effect.kind === 'apply' && Effects.status(effect.status).stacking === 'source-refresh';
-    const effectContext = sourceBound && WeaponMagic.binds(effect) ? WeaponMagic.bound(context, target, effect.status)
-      : sourceBound && actor && !context.source ? { ...context,
-        source: { id: `${actor.id}:${options.ability ?? 'hook'}`, kind: 'ability' as const } } : context;
+    const effectContext = StrikeMagic.source(effect, target, context, options.ability);
     const start = context.events.length, protect = took === 'partial' && effect.save?.leaveOne;
     Effects.apply(protect ? { ...landed, leaveOne: true } : landed, target, amount, effectContext);
     ShakingOff.mark(effect, target, actor, { expressions, castingLevel: context.castingLevel });

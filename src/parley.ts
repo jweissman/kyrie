@@ -31,8 +31,11 @@ export class Parley {
     if (bout || !standing.length || !(departed > 0 || standing.length < foes.length
       || standing.every(f => f.hp <= f.maxHp / 2)) || !standing.every(f => this.thinking(catalog, f))) { return false; }
     // And in a tongue they speak: each of them shares one with someone of the company standing (Draconic, to kobolds).
-    const ours = new Set(fighters.filter(f => f.team === 'fighters' && f.hp > 0).flatMap(f => this.tongues(catalog, f)));
-    return standing.every(f => this.tongues(catalog, f).some(t => ours.has(t)));
+    const speakers = fighters.filter(f => f.team === 'fighters' && f.hp > 0);
+    const ours = new Set(speakers.flatMap(f => this.tongues(catalog, f)));
+    const any = speakers.some(this.fluent);
+    return standing.every(f => (this.fluent(f) && ours.size > 0)
+      || this.tongues(catalog, f).some(t => any || ours.has(t)));
   }
   // The tongues a fighter speaks (OR-2632): its people's or its kind's (Ancestry.tongues, Species.tongues: Common where
   // none is said), and any it has learnt (a tongue's trait: tongue_draconic). A tongue is knowledge its holder has.
@@ -40,6 +43,7 @@ export class Parley {
     const own = (Content.race(catalog, f.raceId) as { tongues?: string[] } | undefined)?.tongues ?? ['common'];
     return [...new Set([...own, ...(f.traits ?? []).flatMap(t => Traits.of(t)?.tongue ?? [])])];
   }
+  private static fluent(f: Fighter) { return f.statuses.some(s => s.id === 'all_tongues'); }
   static thinking(catalog: ItemCatalog, f: Fighter): boolean {
     const kind = Content.race(catalog, f.raceId) as { kind?: string; type?: string } | undefined;
     return Effects.scores(f).intelligence >= 6 && !['animal', 'device'].includes(kind?.kind ?? '')

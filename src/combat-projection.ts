@@ -46,6 +46,7 @@ export class CombatProjection {
         constitution: fighter.constitution, intelligence: fighter.intelligence,
         wisdom: fighter.wisdom, charisma: fighter.charisma },
       state: { hp: fighter.hp, mana: fighter.mana, gold: fighter.gold, experience: fighter.experience,
+        ...fighter.spellHistory ? { spellHistory: { ...fighter.spellHistory } } : {},
         ...(fighter.slots ? { slots: [...fighter.slots] } : {}),
         ...(fighter.prepared
           ? { prepared: structuredClone(fighter.prepared), ready: structuredClone(fighter.ready ?? []) } : {}),
@@ -103,6 +104,7 @@ export class CombatProjection {
       ...skills.size ? { skills: [...skills] } : {},
       ...creature.classId ? { classId: creature.classId } : {},
       ...structuredClone(creature.base), hp: creature.state.hp, mana: creature.state.mana,
+      ...creature.state.spellHistory ? { spellHistory: { ...creature.state.spellHistory } } : {},
       ...(creature.state.slots ? { slots: [...creature.state.slots] } : {}),
       ...(creature.state.prepared ? { prepared: structuredClone(creature.state.prepared),
         ready: structuredClone(creature.state.ready ?? []) } : {}),

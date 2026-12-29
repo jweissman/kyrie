@@ -144,8 +144,9 @@ describe('a first-level caster\'s own spells, in a first hour', () => {
   it('no mage is given for a first spell what a mage can do already', () => {
     const first = Canon.classes.mage!.specializations!.map(way => FirstSpells.picks(way, FirstSpells.own('mage')).slice(0, 3));
     expect(first.filter(hand => hand.includes('comprehend_languages'))).toEqual([]);
-    // The abjurer's, which has a blow and a ward, has one of these for its third.
-    expect(FirstSpells.picks('abjurer', FirstSpells.own('mage')).slice(0, 3)).toEqual(['siphon_life', 'armor', 'silent_image']);
+    // The abjurer has a ranged attack, a ward and an illusion.
+    expect(FirstSpells.picks('abjurer', FirstSpells.own('mage')).slice(0, 3))
+      .toEqual(['orb_of_sound_lesser', 'armor', 'silent_image']);
   });
   it('a cure does outright for one hurt by the road what a hand may well fail at, and she says the same for it', async () => {
     const t = await as('bard', undefined, undefined, road), leg = rows(t, /his leg/), cure = leg.find(r => /cast Cure/.test(r.note ?? ''))!;

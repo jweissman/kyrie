@@ -4210,89 +4210,99 @@ and of the close, "it would be nice to see if any perf numbers moved in particul
 Source: asks/2026-12-29-close-the-revision.md. Adds to: DR-286, DR-580. Capability: VI-platform/incremental.feature. Rows:
 OR-13586, OR-13587, OR-13588, OR-13589.
 
-### DR-549 · Lessons lead to a summit and can cross schools · 2026-12-28 · active
+### DR-550 · Lessons lead to a summit and can cross schools · 2026-12-28 · active
 
 Give every school and domain a course. Oneiromancy culminates in Greater Wish. Follow subjects
 across schools, starting with Blink and teleportation. Keep a borrowed spell's own classification.
 The first implementation uses the ninth-level ceiling and keeps the SRD's Wish separate.
 Source: asks/2026-12-28-spell-lessons.md. Amends: DR-325, DR-460. See [spell closeout](architecture/mission-22/beta/srd-path.md).
 
-### DR-550 · Use Polymorph to test the shared rules · 2026-12-28 · active
+### DR-551 · Use Polymorph to test the shared rules · 2026-12-28 · active
 
 Explore changes of self and of another. The first combat slice keeps identity, wounds and gear,
 and borrows a breed's physical scores. A willing transformation and a hostile change use separate
 spells. The wider transformation work stays in gamma.
 Source: asks/2026-12-28-polymorph.md. Row: OR-9878.
 
-### DR-551 · Close shared SRD gaps across spellbooks · 2026-12-28 · active
+### DR-552 · Close shared SRD gaps across spellbooks · 2026-12-28 · active
 
 Take on a sustained tranche of SRD alignment. Measure distinct titles and prove the shared
 rules in play. Begin with recipients, resistance and duration across both spellbooks.
 Source: asks/2026-12-28-srd-tranche.md. Row: OR-13227.
 
-### DR-552 · Assess multiclassing while continuing SRD closeout · 2026-12-28 · active
+### DR-553 · Assess multiclassing while continuing SRD closeout · 2026-12-28 · active
 
 Keep the SRD work moving. Record the multiclass dependencies in the closeout review.
 The question leaves the single-class rule in place for now.
 Source: asks/2026-12-28-multiclassing.md.
 
-### DR-553 · Explore the uses of a borrowed body on the road · 2026-12-28 · active
+### DR-554 · Explore the uses of a borrowed body on the road · 2026-12-28 · active
 
 Try transformation at an obstacle as well as in a fight. Explore Metamorphosis as a course ending in Shapechange.
 Source: asks/2026-12-28-metamorphosis.md.
 
-### DR-554 · Use the printed character sheet to check the rules · 2026-12-28 · active
+### DR-555 · Use the printed character sheet to check the rules · 2026-12-28 · active
 
 Keep the printed sheet faithful to play. Investigate omissions and disagreements in the engine as well as on paper.
 Source: asks/2026-12-28-character-pdf.md.
 
-### DR-555 · Continue the shared SRD work · 2026-12-28 · active
+### DR-556 · Continue the shared SRD work · 2026-12-28 · active
 
-Keep closing gaps across the rules and their uses in play. Adds to DR-551.
+Keep closing gaps across the rules and their uses in play. Adds to DR-552.
 Source: asks/2026-12-28-srd-forward.md.
 
-### DR-556 · Find shared rules behind gaps in SRD adoption · 2026-12-28 · active
+### DR-557 · Find shared rules behind gaps in SRD adoption · 2026-12-28 · active
 
-Count overlapping needs across source records and prove a shared rule in play. Adds to DR-555.
+Count overlapping needs across source records and prove a shared rule in play. Adds to DR-556.
 Source: asks/2026-12-28-srd-adoption.md.
 
-### DR-557 · Extend SRD migration through to play · 2026-12-28 · active
+### DR-558 · Extend SRD migration through to play · 2026-12-28 · active
 
 Carry the rules through fixed opponents, measured encounters and the engine's checks of their use.
-Adds to DR-556. Source: asks/2026-12-28-srd-migration.md.
+Adds to DR-557. Source: asks/2026-12-28-srd-migration.md.
 
-### DR-558 · Review every SRD spell for closer alignment · 2026-12-28 · active
+### DR-559 · Review every SRD spell for closer alignment · 2026-12-28 · active
 
 Compare the whole inventory, including conversions and other versions of each title. Prove common
 rules on the spells that use them. Source: asks/2026-12-28-srd-spell-review.md.
 
-### DR-559 · Continue spell alignment on current main · 2026-12-29 · active
+### DR-560 · Continue spell alignment on current main · 2026-12-29 · active
 
-Rebase the ongoing work on main and repeat the comparisons. Adds to DR-558.
+Rebase the ongoing work on main and repeat the comparisons. Adds to DR-559.
 Source: asks/2026-12-29-srd-main.md.
 
-### DR-560 · Pursue shared SRD capabilities in order · 2026-12-29 · active
+### DR-561 · Pursue shared SRD capabilities in order · 2026-12-29 · active
 
 Test the lifetime of a spell separately from the conditions it causes. Use the same audience
-rules for healing and harm. Continue with saves, object custody and movement. Adds to DR-559.
+rules for healing and harm. Continue with saves, object custody and movement. Adds to DR-560.
 Source: asks/2026-12-29-srd-capabilities.md.
 
-### DR-561 · Continue the SRD migration through shared rules · 2026-12-29 · active
+### DR-562 · Continue the SRD migration through shared rules · 2026-12-29 · active
 
-Continue DR-560 independently. Check each calling’s saves against the same spell in combat,
+Continue DR-561 independently. Check each calling’s saves against the same spell in combat,
 in tactical forecasts and on the sheet. Count each spell version on its own evidence.
 Source: asks/2026-12-29-srd-continuation.md.
 
-### DR-562 · Check the supplied wizard list against the migration inventory · 2026-12-29 · active
+### DR-563 · Check the supplied wizard list against the migration inventory · 2026-12-29 · active
 
 Include the wizard-only titles in the wizard book and task counts. Separate the Core rows
-from the supplements and compare availability at the printed level. Adds to DR-561.
+from the supplements and compare availability at the printed level. Adds to DR-562.
 Source: asks/2026-12-29-wizard-inventory.md.
 
-### DR-563 · Keep closing the SRD gaps · 2026-12-29 · active
+### DR-564 · Keep closing the SRD gaps · 2026-12-29 · active
 
-Continue DR-561. Carry an enchantment on the weapon through a change of hands and check the
+Continue DR-562. Carry an enchantment on the weapon through a change of hands and check the
 result against a creature’s defenses. Source: asks/2026-12-29-srd-weapon-spells.md.
+
+### DR-565 · Close the wizard list · 2026-12-29 · active
+
+Pursue every wizard title at its printed level. Check the effect in play and report the remaining
+differences separately. Adds to DR-563. Source: asks/2026-12-29-wizard-closure.md.
+
+### DR-566 · Start on the extended spell list · 2026-12-29 · active
+
+Bring over supplement spells the existing engine can play. Keep their sources and limits visible
+and count the Revised SRD separately. Adds to DR-565. Source: asks/2026-12-29-extended-spells.md.
 
 ### DR-592 · A virtue is what it inclines its bearer to, what it does as a fight begins, and an act of its own; two borne together are written as one is · 2026-12-29 · active
 

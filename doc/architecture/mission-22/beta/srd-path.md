@@ -12,8 +12,8 @@ combination of saves, targeting and duration. Treat coverage of the Revised 3.5 
 | Creatures | 162 of 445 paired. 128 pass both structure and resolution. 40 of those have a focused identity proof. | 283 unpaired. A hydra’s bite and fast healing pass while severing and regrowing heads remain open. |
 | Opponents | The kept opening and den samples contain 29 paired source records. Three pass resolution on a sampled form. One of those has an identity proof. | Every member passes structure and resolution in 3 of 88 opening groups. The den sample has 17 passes in 541 groups. These are earlier samples. |
 | Summons | 40 source records have a form in a direct spell pool. 15 pass resolution on a callable form, including 12 with a proof. | Pools overlap sightings. Habitat and the draw decide the actual ally. The flooded hall warden is a separate seeded route. |
-| Spells | 334 of 605 mapped. 234 pass resolution with a focused test, including 233 that also match list level and school. | Augury and Raise Dead pass resolution without an identity grade. Barkskin, Entangle and Hold Animal use local lists. Charm turns the target against its side. Fear uses combat penalties. A proof documents the implemented behavior. |
-| Spellbooks | 257 of 377 wizard titles and 131 of 231 cleric titles are available at source level. | A shared title can count for both books. |
+| Spells | 346 of 605 mapped. 243 pass resolution with a focused test, including 242 that also match list level and school. | Augury and Raise Dead pass resolution without an identity grade. Barkskin, Entangle and Hold Animal use local lists. Charm turns the target against its side. Fear uses combat penalties. A proof documents the implemented behavior. |
+| Spellbooks | 269 of 377 wizard titles and 135 of 231 cleric titles are available at source level. | A shared title can count for both books. |
 | Items | 45 rows cite 33 distinct source references across the item files. | No complete source inventory. A citation alone proves neither acquisition nor use. |
 | Feats and conditions | 35 of 110 feats have mappings. Of 38 conditions, two are faithful and ten adapted. | Feats lack a resolution grade. Twelve conditions diverge and fourteen are absent. |
 
@@ -77,10 +77,40 @@ The same declaration covers armour and other fixed outfits.
 ### Spell closeout by school and subschool
 
 The wizard denominator includes 375 shared Sor/Wiz entries and two Wiz entries, Mnemonic
-Enhancer and Mage’s Lucubration. The latter two need spell slot preparation or recall.
+Enhancer and Mage’s Lucubration. Both wizard-only spells now have a play test.
 The 371 Core rows in the supplied list cover all 377 after splitting Protection from and
 Magic Circle against into four alignments each. The other 878 rows come from supplements.
 Track their editions and repeated names separately from the 605-title Revised SRD inventory.
+
+### First supplement spells (DR-566)
+
+The eleven orbs share ranged touch. Damage ignores spell resistance. The five lesser spells
+also answer to their Miniatures Handbook names. Use the Complete Arcane dice for the
+[lesser orbs](https://www.mordaedil.com/dnd/?sp=4608), [sound](https://www.mordaedil.com/dnd/?sp=4616)
+and [force](https://www.mordaedil.com/dnd/?sp=4615). A hit with a full elemental orb calls
+for a separate Fortitude save against one round of affliction. [Electricity](https://admin.dndtools.org/spells/complete-arcane--55/orb-of-electricity--466/)
+needs metal armour for that effect.
+
+The five ninth-level entries use the levels in the supplied list. Each has a playable combat effect.
+
+- [Superior Invisibility](https://www.mordaedil.com/dnd/?sp=3920) conceals a creature from
+  direct attacks even with blindsight or See Invisibility. True Seeing still works. There is no
+  object target or separate simulation of scent and tracks.
+- [Sphere of Ultimate Destruction](https://www.mordaedil.com/dnd/?sp=476) attacks one foe
+  each round. Resistance applies at casting. Redirection, objects and remains need further work.
+- [Prismatic Deluge](https://www.mordaedil.com/dnd/?sp=831) uses a burst and the seven
+  Prismatic Spray outcomes. The cylinder and double rays remain open.
+- [Frostfell](https://www.mordaedil.com/dnd/?sp=1313) freezes living foes for the encounter
+  or deals cold damage on a save. Terrain, weather, possessions and thawing remain open.
+- [Abyssal Army](https://new.dndtools.org/spells/abyssal-army-2146) calls the opening wave
+  using local fiends and the encounter limit. Later waves need timed reinforcements and the
+  named demons. Summons leave at the end of battle.
+
+
+Of 377 wizard titles, 168 have a strict match on the wizard list. A further 101 are available
+with a measured difference, conversion or proof still open. The other 108 are absent at the
+source level. Even at ninth level, with all 24 present, only 12 pass the stricter check.
+For clerics, 78 of the 135 available titles meet that check.
 
 Run `bun scripts/srd-manifest.ts` for both tables. One title counts once even when several books
 teach it. A passing comparison can include a documented conversion. Check the behavior itself
@@ -89,10 +119,25 @@ damage and fatigue. A sleeping recipient at a distance and the next day's lost r
 
 The manifest lists converted fields and every mapped version still needing a correction, conversion
 review or proof. Its strict count requires a matching school, list level, resolution without conversions
-and a named identity test on the same version. Of 605 titles, 200 meet that bar on a version,
-177 on every mapped version. Of the 233 proved structural and resolution passes, 33 still use
+and a named identity test on the same version. Of 605 titles, 209 meet that bar on a version,
+186 on every mapped version. Of the 242 proved structural and resolution passes, 33 still use
 a conversion. These counts leave material costs and rules outside the ten fields unassessed.
 
+* **Prepare and recall.** Mnemonic Enhancer prepares three temporary levels for a day.
+  Kyr spends them on the next eligible spells. Its retain option, components and casting delay
+  remain open. Mage’s Lucubration records actual casts while known, excludes item and innate
+  powers and freezes the eligible names at casting. The next eligible use within a day picks
+  the spell. Cantrips already cost no slot.
+* **Use a route or make one.** Spider Climb, Levitate and Gaseous Form cross climbing
+  obstacles. Mist passes through cracks and resists ordinary blows. Jump adds to a jumping
+  check. Water Breathing divides one pool of watches among living recipients. Expeditious
+  Retreat improves escape odds. Tongues permits parley with a thinking foe across a language
+  barrier. Test these at authored obstacles. Flight speed, currents, changing armour and
+  the weight of lifted objects remain open.
+* **Read a signature.** Arcane Mark persists on a site until its writer dismisses it.
+  Detect Magic reveals the writing and Read Magic keeps the reader’s recognition of the
+  signature. These three remain under target and duration review. A survey covers a site
+  for the current watch. Loose objects, pages and graded aura strength are still open.
 * **Enchant one weapon.** Keen Edge, Align Weapon and Disrupting Weapon share the custody
   rules of Magic Weapon and Greater Magic Weapon. Each cast targets one wielded manufactured
   weapon. Its bearer supplies Will and spell resistance. Separate item saves, loose targets
@@ -120,9 +165,9 @@ a conversion. These counts leave material costs and rules outside the ten fields
   two branches visible in the audit because the source headers describe a harmless touch.
   Check the nine Summon Monster entries for legal
   placements, creature choices and recovery on dismissal.
-* **Repair the common cases first.** Of 98 mapped failures, 5 differ only on save and
-  difficulty, 18 only on target, 8 only on duration and 18 only on target and duration.
-  Eight of those eighteen are Symbols. Each battle mark has a trigger and its own clock.
+* **Repair the common cases first.** Of 101 mapped failures, 5 differ only on save and
+  difficulty, 18 only on target, 8 only on duration and 21 only on target and duration.
+  Eight of those twenty-one are Symbols. Each battle mark has a trigger and its own clock.
   Area dispelling checks the mark separately from spells on each occupant. Disjunction ends
   the mark outright. A lasting injury can survive either. The next proof is a world inscription
   with a dormant state, a chosen trigger and a clock that survives leaving the site and reloading.
@@ -133,9 +178,9 @@ a conversion. These counts leave material costs and rules outside the ten fields
   a fascinated creature frees only that creature. Rainbow Pattern still stays in one rank.
   For Scintillating Pattern, time the display independently of each victim’s rolled recovery.
   Freezing unconsciousness, stunning or confusion would extend the wrong effect.
-* **Review the 84 unmapped titles with no flagged dependency.** Read the source text for each.
-  Start with transmutation (29), evocation (17) and enchantment (13). Reject a close name when
-  the effect is wrong. For the rest of the 271, use the manifest's primary tasks. Object custody
+* **Review the 81 unmapped titles with no flagged dependency.** Read the source text for each.
+  Start with transmutation (26), evocation (17) and enchantment (13). Reject a close name when
+  the effect is wrong. For the rest of the 259, use the manifest's primary tasks. Object custody
   and equipment come first, followed by area delivery and summons.
 * **Prove one subschool end to end.** Blink is the Gatekeeper's course. Of eleven source
   teleportations, four pass with proofs. Check Dimension Door's destination, Plane Shift's
@@ -230,8 +275,8 @@ usefulness checks. Three or more files name 234 integrated things, 11 integrated
    recovery after a loss. Keep the old body where the replacement would make a required fight unfair.
    Refresh the encounter sample in CI and compare the exact forms and whole groups. Keep player
    observation of the warning and choice separate from automated success.
-2. **Repair mapped spells before adding more tests alone.** OR-13227. Of 98 titles failing
-   resolution, 95 differ on save, difficulty, target or duration. Of 42 differing on a save
+2. **Repair mapped spells before adding more tests alone.** OR-13227. Of 101 titles failing
+   resolution, 98 differ on save, difficulty, target or duration. Of 42 differing on a save
    or its difficulty, 3 are marked harmless in the source.
 
    Team stands in for willingness. Allies accept the spell and lower resistance for that cast.
@@ -245,7 +290,7 @@ usefulness checks. Three or more files name 234 integrated things, 11 integrated
    touch attacks, recalculating hit points with Constitution and targeting objects separately.
    Keep object spells on the custody path below.
 3. **Prove recall next.** OR-13228. A loose item now keeps charges, material and the unspent duration
-   of a weapon spell across a reload. The first dependency of 23 object and 12 equipment spells
+   of a weapon spell across a reload. The first dependency of 22 object and 12 equipment spells
    has a test in field-magic and small/state-kinds. Next test an attempted recall while another
    creature holds the item, then a successful one from a container. Verify a unique owner and
    the disappearance of the old location. Use the same custody rule to empty an expiring room.

@@ -21,7 +21,7 @@ export class IntentCatalogue {
   // are one capability: see `distinct`.
   static readonly table: Record<Family, string[]> = {
     perception: ['look_closely', 'look_down', 'examine', 'listen', 'read_item', 'appraise', 'appraise_beyond', 'look_over', 'ask_worth'],
-    discovery: ['survey_magic', 'send_eyes', 'scry_briefly', 'scry_person', 'locate_person', 'search', 'explore', 'prod', 'pry', 'experiment', 'guild_survey', 'guild_no_lead'],
+    discovery: ['read_inscription', 'survey_magic', 'send_eyes', 'scry_briefly', 'scry_person', 'locate_person', 'search', 'explore', 'prod', 'pry', 'experiment', 'guild_survey', 'guild_no_lead'],
     movement: ['teleport', 'cross_circle', 'break_refuge', 'shadow_walk', 'project_astral', 'end_projection',
       'go', 'arrive', 'depart', 'slip_past', 'steal_by', 'plane_shift', 'plane_shift_divine', 'greater_teleport',
       'greater_teleport_travel', 'planar_gate', 'planar_gate_divine', 'word_of_recall', 'wish_journey', 'miracle_journey'],
@@ -37,7 +37,7 @@ export class IntentCatalogue {
       'learn_skill', 'learn_spell', 'learn_reward', 'train_member', 'take_feat', 'take_perk', 'prepare_spell',
       'draw_circle', 'bind_refuge', 'hide_from_scrying',
       'gather', 'make_remedy', 'make_plain', 'make_venom', 'make_goodberry', 'name_sanctuary', 'work_keep', 'field_spell', 'bind_wounds', 'learn_card', 'learn_wick',
-      'ward_travel', 'dispel_own', 'slot_card', 'unslot_card', 'find_food', 'cast_line', 'work_trade', 'see_to_hurts', 'teach_companion', 'learn_from', 'show_quiet'],
+      'sign_site', 'dismiss_mark', 'ward_travel', 'dispel_own', 'slot_card', 'unslot_card', 'find_food', 'cast_line', 'work_trade', 'see_to_hurts', 'teach_companion', 'learn_from', 'show_quiet'],
     relationships: ['recruit', 'send_off', 'part_ways', 'pet', 'lead', 'hold_here', 'call_on', 'send_for', 'send_back'],
     conflict: ['attack', 'assail', 'face_down', 'try_art', 'office_at', 'throw_food', 'dare', 'lie_still', 'risk'],
     reflection: ['wait', 'watch_sky', 'wait_hour', 'wait_watch', 'wait_for_dark', 'wait_for_light', 'rest', 'rest_unfed', 'camp',

@@ -1,11 +1,14 @@
 {
   "acid": [
+    "orb_of_acid_lesser", "orb_of_acid",
     "acid_arrow", "acid_fog", "acid_splash"
   ],
   "chaotic": [
+    "abyssal_army",
     "cloak_of_chaos", "magic_circle_law", "protection_from_law", "protection_from_law_arcane", "word_of_chaos"
   ],
   "cold": [
+    "orb_of_cold_lesser", "orb_of_cold", "frostfell",
     "cone_of_cold", "freezing_sphere", "ice_storm", "polar_ray", "ray_of_frost"
   ],
   "darkness": [
@@ -19,9 +22,11 @@
     "earthquake"
   ],
   "electricity": [
+    "orb_of_electricity_lesser", "orb_of_electricity",
     "chain_lightning", "lightning_bolt", "shocking_grasp"
   ],
   "evil": [
+    "abyssal_army",
     "symbol_of_pain", "eyebite",
     "animate_dead", "blasphemy", "contagion", "magic_circle_good", "nightmare",
     "protection_from_good", "protection_from_good_arcane", "unholy_aura"
@@ -31,10 +36,12 @@
     "symbol_of_fear", "terror", "weird"
   ],
   "fire": [
+    "orb_of_fire_lesser", "orb_of_fire",
     "burning_hands", "delayed_blast_fireball", "fire_storm", "fireball", "incendiary_cloud",
     "meteor_swarm", "scorching_ray"
   ],
   "force": [
+    "orb_of_force",
     "forcecage", "resilient_sphere", "telekinetic_sphere",
     "armor", "blade_barrier", "clenched_fist", "crushing_hand", "force_shield",
     "forceful_hand", "grasping_hand", "interposing_hand", "mages_sword", "magic_missile"
@@ -70,6 +77,7 @@
     "terror", "touch_of_idiocy", "weird"
   ],
   "sonic": [
+    "orb_of_sound_lesser", "orb_of_sound",
     "blasphemy", "dictum", "greater_shout", "holy", "shatter",
     "shout", "sound_burst", "wail_of_the_banshee", "word_of_chaos"
   ]

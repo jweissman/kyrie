@@ -74,29 +74,37 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 
 - **A spell a companion accepts can be resisted by a foe.** Wards, restorations and changes of size share one save
   per unwilling creature. Mass Endurance counts a resisting creature against its limit. The four alignment auras
-  protect the caster’s rank (DR-551).
+  protect the caster’s rank (DR-552).
 
-- **A borrowed blade** (DR-563). Keen Edge widens its critical range. Align Weapon helps
+- **Magic beyond the SRD** (DR-566). Wizards can hurl eleven kinds of orb. Electricity can
+  entangle a foe in metal armour. Superior Invisibility hides a friend even from See Invisibility.
+  A sphere pursues a foe, a deluge rains colours on a rank, Frostfell freezes the living and
+  Abyssal Army calls its opening wave of fiends.
+- **Spell preparation and travel** (DR-565). A wizard can prepare three extra levels of magic
+  or recall a spell cast in the last day. A party can cross a cliff, pass through cracks as mist,
+  share a breath underwater and speak to a band in its own language. Arcane Mark leaves an
+  invisible signature. Detect Magic makes it glow and Read Magic reveals the writer.
+- **A borrowed blade** (DR-564). Keen Edge widens its critical range. Align Weapon helps
   a blade pass a creature’s defenses. A balor still needs cold iron as well as good.
   Disrupting Weapon keeps the priest’s power when another hand takes up the blade.
-- **Wizard spell coverage** (DR-562). The wizard checklist counts Mnemonic Enhancer
+- **Wizard spell coverage** (DR-563). The wizard checklist counts Mnemonic Enhancer
   and Mage’s Lucubration alongside the spells shared with sorcerers.
-- **Saving throws by calling** (DR-561). Warriors resist poison better than mages of the same
+- **Saving throws by calling** (DR-562). Warriors resist poison better than mages of the same
   Constitution. Mages have the edge against charms. A save against Cause Fear or Fear leaves
   the subject shaken for one round. A fourth spell can still be resisted.
-- **Clearing the mark** (DR-560). Dispel Magic can clear a rank or lift spells from one creature.
+- **Clearing the mark** (DR-561). Dispel Magic can clear a rank or lift spells from one creature.
   A spent Symbol cannot catch another entrant. Cure and Heal also harm undead foes, and a mass cure
   shares one limit between the living and the dead.
-- **Save difficulty** (DR-559). For eighteen spells, gaining caster levels no longer raises
+- **Save difficulty** (DR-560). For eighteen spells, gaining caster levels no longer raises
   the difficulty of a save. A higher casting score or an explicit bonus still helps.
-- **Spells on a chosen bearer** (DR-558). A creature can resist a ward. A circle depends on its bearer,
+- **Spells on a chosen bearer** (DR-559). A creature can resist a ward. A circle depends on its bearer,
   Mass Invisibility reaches both ranks and a priest steadies more companions with Remove Fear as they grow.
   The spell manifest now tracks conversions and outstanding versions in each book.
-- **Guards and the risen** (DR-557). Gnolls carry axes into the cisterns and singing halls.
+- **Guards and the risen** (DR-558). Gnolls carry axes into the cisterns and singing halls.
   An ogre's club and a kobold's spear can change hands. The dead turn different blows.
   A club cracks bone and a blade cuts through a zombie's hide.
 
-- **A fight without light** (DR-556). Darkness hinders both sides, including creatures called into the fight.
+- **A fight without light** (DR-557). Darkness hinders both sides, including creatures called into the fight.
   Seven ancestries and the ghoul fight in the dark. An ooze can also find an invisible foe on the same plane.
 
 - **The loop, for whoever looks about:** coming home on one page, the town's page with what you have begun first, and a

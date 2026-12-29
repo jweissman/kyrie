@@ -28,6 +28,7 @@ export interface Fighter {
   dexterity: number; intelligence: number; wisdom: number;
   constitution: number; charisma: number; mana: number; maxMana: number; maxSlots?: number[]; slots?: number[];
   // The spell prepared in each slot, by spell level, and those of them not yet cast.
+  spellHistory?: Record<string, number>;
   prepared?: string[][]; ready?: string[][];
   gold: number; experience: number;
   abilitySources?: Record<string, { id: string; kind: 'item'; name: string; use?: string; casterLevel?: number }>;

@@ -321,6 +321,9 @@ export class ModuleAssembly {
       const named = new Set(module.entities.filter(e => e.type !== 'ability').map(e => e.id));
       for (const ability of SpellModes.field(Content.abilities).filter(a => FieldUse.safe(a.id) && !named.has(a.id))) {
         module.initial.push({ kind: 'assert', call: ModuleWriter.call('fieldUsable', ability.id) });
+        if (ability.effects[0]?.target === 'self' && module.relations.some(r => r.name === 'personalSpell')) {
+          module.initial.push({ kind: 'assert', call: ModuleWriter.call('personalSpell', ability.id) });
+        }
       }
     }
     if (module.relations.some(r => r.name === 'looses')) { module.initial.push(...Exposure.looses(module)); }

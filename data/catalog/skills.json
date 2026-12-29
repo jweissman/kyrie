@@ -65,6 +65,12 @@
         "kyr": true
       }
     },
+    "jumping": {
+      "name": "Jumping",
+      "rests": "strength",
+      "description": "Leap across gaps and clear obstacles.",
+      "source": {"kyr": true}
+    },
     "climbing": {
       "name": "Climbing",
       "rests": "strength",

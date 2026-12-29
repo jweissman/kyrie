@@ -35,6 +35,8 @@ Module world_core "Bodies, places, time and the shared catalog" {
   Entity lore: capability "Lore". Entity rites: capability "Rites of the dead".
   Entity mathematics: capability "Mathematics".
   Entity structural_sense: capability "the sense of load and strain".
+  Entity breathe_underwater: capability "Breathe underwater". Entity through_cracks: capability "Pass through cracks".
+  Entity jumping: capability "Jumping".
   Entity climbing: capability "Climbing". Entity light: capability "Light". Entity flame: capability "Flame".
   Entity cooking: capability "Cooking".
   // The work of the plain things a company carries (the catalog's `serves`; OR-13536), each asked for by the rule that

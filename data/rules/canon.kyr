@@ -102,23 +102,66 @@ Module world_canon "What every world holds before any adventure is in it, and wh
     and (trusts(g, c) or willing(g, c)).
   Query seesThrough(c: group, g: group) means scrying(c, g) and watch(clock) < scryUntil(c, g)
     and consentsToView(g, c) and not screened(g).
+  // The invisible signature belongs to the surface and its writer. Seeing it and reading it are separate.
+  Relation inscribed(place, member).
+  Relation readSignature(member, member).
+  Relation readingMagic(member) private. Measure readingUntil(member) private.
+  Query detectsMagic(a: ability) means not distinct(a, detect_magic) or not distinct(a, detect_magic_divine).
+  Query readsMagic(a: ability) means not distinct(a, read_magic) or not distinct(a, read_magic_divine).
+  Query litRune(c: group, s: place, m: member) means at(c, s) and inscribed(s, m) and surveying(c, s, ?a).
+  Action sign_site(actor: group, caster: member, site: place) "Have {caster} leave an invisible mark at {site}" {
+    Time 1 minute.
+    Requires able(actor) and at(actor, site) and memberOf(caster, actor) and awake(caster)
+      and canCast(caster, arcane_mark) and not inscribed(site, caster).
+    Resolve petition(arcane_mark, caster).
+    On success { Assert inscribed(site, caster). }
+    Result "{caster} traces a rune on the surface. The last stroke disappears.".
+  }
+  Action dismiss_mark(actor: group, caster: member, site: place) "Have {caster} dismiss the mark at {site}" {
+    Time 1 minute.
+    Requires able(actor) and at(actor, site) and memberOf(caster, actor) and awake(caster) and inscribed(site, caster).
+    On success { Retract inscribed(site, caster). }
+    Result "{caster} wipes the mark away.".
+  }
+  Action read_inscription(actor: group, caster: member, technique: ability, site: place) "Use {technique} on the glowing inscription ({caster})" {
+    Time 1 minute.
+    Requires able(actor) and at(actor, site) and memberOf(caster, actor) and awake(caster)
+      and canCast(caster, technique) and readsMagic(technique)
+      and inscribed(site, ?maker) and surveying(actor, site, ?survey)
+      and not readSignature(caster, ?maker) and not readingMagic(caster).
+    Resolve petition(technique, caster).
+    On success {
+      Assert readingMagic(caster). Set readingUntil(caster) to watch(clock) + levelOf(caster).
+    }
+    Result "The strokes resolve into a signature.".
+  }
+  Rule decipher_mark heard at ?s when readingMagic(?r) and memberOf(?r, ?g) and litRune(?g, ?s, ?m)
+    and awake(?r) and not readSignature(?r, ?m) says "{?r} recognises the mark of {?m}." {
+    Assert readSignature(?r, ?m).
+  }
+  Rule reading_ends when readingMagic(?r) and watch(clock) >= readingUntil(?r) {
+    Retract readingMagic(?r). Set readingUntil(?r) to 0.
+  }
   Relation watchedAura(group, place, member, ability) private.
   Relation identifiedAura(group, place, member, ability) private.
   Relation surveying(group, place, ability) private.
   Measure surveyUntil(group, place, ability) private.
-  Query auraSight(a: ability) means not distinct(a, arcane_sight) or not distinct(a, greater_arcane_sight).
+  Query auraSight(a: ability) means detectsMagic(a) or not distinct(a, arcane_sight) or not distinct(a, greater_arcane_sight).
   Action survey_magic(actor: group, caster: member, technique: ability, site: place) "Survey {site} with {technique} ({caster})" {
     Time 1 minute.
     Requires able(actor) and at(actor, site) and memberOf(caster, actor) and awake(caster)
-      and auraSight(technique) and canCast(caster, technique) and placedSpell(site, ?m, ?a)
+      and auraSight(technique) and canCast(caster, technique)
+      and (placedSpell(site, ?m, ?a) or inscribed(site, ?maker))
       and not surveying(actor, site, technique).
     Resolve petition(technique, caster).
     On success {
       Assert surveying(actor, site, technique). Set surveyUntil(actor, site, technique) to watch(clock) + 1.
     }
-    Result "The edges of the spell shine blue.".
+    Result "Magic shines blue at {site}.".
   }
-  Rule notice_aura heard at ?s when surveying(?c, ?s, arcane_sight) and placedSpell(?s, ?m, ?a)
+  Query sensing(c: group, s: place) means surveying(c, s, arcane_sight)
+    or surveying(c, s, detect_magic) or surveying(c, s, detect_magic_divine).
+  Rule notice_aura heard at ?s when sensing(?c, ?s) and placedSpell(?s, ?m, ?a)
     and not watchedAura(?c, ?s, ?m, ?a) says "You see a magical aura at {?s}." {
     Assert watchedAura(?c, ?s, ?m, ?a).
   }
@@ -130,7 +173,7 @@ Module world_canon "What every world holds before any adventure is in it, and wh
     Retract surveying(?c, ?s, ?a). Set surveyUntil(?c, ?s, ?a) to 0.
   }
   Rule lose_aura when watchedAura(?c, ?s, ?m, ?a)
-    and (not placedSpell(?s, ?m, ?a) or not surveying(?c, ?s, arcane_sight)) {
+    and (not placedSpell(?s, ?m, ?a) or not sensing(?c, ?s)) {
     Retract watchedAura(?c, ?s, ?m, ?a).
   }
   Rule lose_name when identifiedAura(?c, ?s, ?m, ?a)

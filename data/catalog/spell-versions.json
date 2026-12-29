@@ -1,4 +1,8 @@
 {
+  "detect_magic_divine": {"from": "detect_magic", "list": "Clr", "domain": "knowledge", "level": 0},
+  "read_magic_divine": {"from": "read_magic", "list": "Clr", "domain": "knowledge", "level": 0},
+  "water_breathing_divine": {"list": "Clr", "domain": "ocean", "level": 3, "from": "water_breathing"},
+  "tongues_divine": {"list": "Clr", "domain": "knowledge", "level": 4, "from": "tongues"},
   "symbol_of_death_divine": {"from": "symbol_of_death", "list": "Clr", "level": 8, "domain": "death"},
   "greater_scrying_arcane": {"from": "greater_scrying", "list": "Sor/Wiz", "level": 7},
   "discern_location_arcane": {"from": "discern_location", "list": "Sor/Wiz", "level": 8},

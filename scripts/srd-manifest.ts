@@ -181,13 +181,19 @@ export class SrdManifest {
   // Match the book a player can learn from. A working version on a different list is
   // a candidate for review even when the title is absent from the unmapped queue.
   static book(tradition: 'arcane' | 'divine') {
+    const proved = new Set(SpellFidelity.rows().filter(r => this.strict(r)).map(r => r.id));
     const playable = new Set(Object.entries(SpellFidelity.map)
       .flatMap(([id, key]) => Creation.executable(id) ? [key] : []));
     return Array.from({ length: 10 }, (_, level) => {
-      const known = new Set(Creation.spellbook(tradition, level).map(id => SpellFidelity.map[id]));
+      const offered = Creation.spellbook(tradition, level);
+      const known = new Set(offered.map(id => SpellFidelity.map[id]));
+      // Proof on another list cannot certify the version this caster learns.
+      const exact = new Set(offered.filter(id => proved.has(id)).map(id => SpellFidelity.map[id]));
       const titles = Object.keys(this.spells).filter(k => SpellFidelity.listed(this.spells[k]!, tradition) === level);
       const gaps = titles.filter(k => !known.has(k)).sort();
-      return { level, total: titles.length, mapped: titles.filter(k => known.has(k)), gaps,
+      const mapped = titles.filter(k => known.has(k));
+      return { level, total: titles.length, mapped, gaps, strict: mapped.filter(k => exact.has(k)),
+        review: mapped.filter(k => !exact.has(k)).sort(),
         elsewhere: gaps.filter(k => playable.has(k)) };
     });
   }
@@ -196,10 +202,14 @@ export class SrdManifest {
     const name = tradition === 'arcane' ? 'Wizard' : 'Cleric';
     return ['## ' + name + ' list', '',
       ...tradition === 'arcane' ? ['Includes both shared Sor/Wiz and wizard-only Wiz titles.', ''] : [],
-      'Count each title once at its source level. The last column flags gaps with an executable',
+      'Count each title once at its source level. Strict requires the proof and all measured fields',
+      'on a version in this book, without conversion. Review lists the other available titles.',
+      'The last column flags gaps with an executable',
       'version elsewhere for review. A shared title can still need different rules.', '',
-      '| Level | In book | Total | Remaining SRD titles | Executable elsewhere |', '|---|---:|---:|---|---|',
-      ...this.book(tradition).map(r => '| ' + r.level + ' | ' + r.mapped.length + ' | ' + r.total
+      '| Level | Strict | In book | Total | Review | Remaining SRD titles | Executable elsewhere |',
+      '|---|---:|---:|---:|---|---|---|',
+      ...this.book(tradition).map(r => '| ' + r.level + ' | ' + r.strict.length + ' | ' + r.mapped.length
+        + ' | ' + r.total + ' | ' + (r.review.join(', ') || '—')
         + ' | ' + (r.gaps.join(', ') || '—') + ' | ' + (r.elsewhere.join(', ') || '—') + ' |'), ''];
   }
   private static differences(es: SrdManifestEntry[]): string[] {

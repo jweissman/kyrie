@@ -3,6 +3,7 @@ import type { ArenaAbility } from 'kyr-lang';
 import { Lasting } from './lasting';
 import { CastingLevel } from './casting-level';
 import { ActorValues } from './actor-values';
+import { SpellMemory, type Memory } from './spell-memory';
 import { SpellModes } from './spell-modes';
 import { Metamagic } from './metamagic';
 import { Creation } from './creation';
@@ -14,7 +15,7 @@ import { DailyUses, type Daily, type InnateSpells } from './daily-uses';
 
 // What a caster carries for spells: slots by spell level, the spell prepared in each, and which are still ready.
 // innate: a creature's own powers by its kind (a ghoul's paralysing touch, a vampire's drain), cast without slots.
-interface Caster { experience?: number;
+interface Caster extends Memory { experience?: number;
   slots?: number[]; mana: number; prepared?: string[][]; ready?: string[][]; innate?: string[];
   innateSpells?: InnateSpells;
   level?: number; daily?: Daily; channel?: { spell: string; remaining: number; holding?: string } }
@@ -96,6 +97,7 @@ export class Spellcasting {
   static needsSlot(ability: Spell): boolean { return Metamagic.slot(ability) > 0; }
   // The level index of the ready slot a spell would spend, if any: the lowest of its level or higher that is ready.
   static slotFor(caster: Caster, ability: Spell): number | undefined {
+    if (SpellMemory.reserve(caster, ability.id, Metamagic.slot(ability))) { return; }
     const ready = caster.ready ?? [], minimum = Math.max(0, Metamagic.slot(ability) - 1);
     for (let i = minimum; i < ready.length; i++) { if (ready[i]!.length) { return i; } }
     return undefined;
@@ -104,19 +106,27 @@ export class Spellcasting {
   static casts(caster: Caster, ability: Spell): number {
     const { channel } = caster;
     if (channel && !channel.holding && channel.spell === ability.id) { return channel.remaining; }
+    if (!SpellMemory.available(caster, ability.id)) { return 0; }
+    const reserve = SpellMemory.reserve(caster, ability.id, Metamagic.slot(ability));
+    const extra = reserve?.recalled ? 1 : Math.floor((reserve?.amount ?? 0) / Math.max(1, Metamagic.slot(ability)));
     const slots = (caster.ready ?? []).slice(Math.max(0, Metamagic.slot(ability) - 1));
     const ready = DailyUses.innate(caster, ability) ? Infinity : slots.reduce((n, r) => n + r.length, 0);
     return Math.max(0, Math.min(SpellModes.available(caster, ability.id), DailyUses.left(caster, ability) ?? Infinity,
-      ready));
+      ready + extra));
   }
   // Whether it can be used now: what it costs is there, and what it can do only so often a day is not used up (an
   // innate spell draws on its kind's spells a day: see DailyUses).
   static affordable(caster: Caster, ability: Spell): boolean {
+    if ((caster.conditions ?? caster.statuses)?.some(s => s.id === 'mist_body')
+      && !['wait', 'flee'].includes(ability.id ?? '')) { return false; }
     if (caster.channel && !caster.channel.holding && caster.channel.spell === ability.id) { return true; }
-    if (!SpellModes.available(caster, ability.id)) { return false; }
+    if (!SpellMemory.available(caster, ability.id) || !SpellModes.available(caster, ability.id)) { return false; }
     if (!DailyUses.ready(caster, ability)) { return false; }
     if (ability.spell && caster.innate?.includes(ability.id ?? '')) { return true; }
-    if (ability.spell) { return !this.needsSlot(ability) || this.slotFor(caster, ability) !== undefined; }
+    if (ability.spell) {
+      return !this.needsSlot(ability) || !!SpellMemory.reserve(caster, ability.id, Metamagic.slot(ability))
+        || this.slotFor(caster, ability) !== undefined;
+    }
     return (ability.cost ?? 0) <= caster.mana;
   }
   static readonly maintain = 'maintain_concentration';
@@ -171,6 +181,11 @@ export class Spellcasting {
     if (!SpellModes.available(caster, ability.id)) { throw new Error('Insufficient experience or caster level'); }
     if (!DailyUses.ready(caster, ability)) { throw new Error(`No daily uses for ${ability.id}`); }
     const slot = ability.spell && this.needsSlot(ability) && !DailyUses.innate(caster, ability);
+    if (!SpellMemory.available(caster, ability.id)) { throw new Error('No spell to recall'); }
+    if (slot && SpellMemory.use(caster, ability.id, Metamagic.slot(ability))) {
+      DailyUses.spend(caster, ability);
+      return;
+    }
     const i = slot ? this.slotFor(caster, ability) : undefined;
     if (slot && i === undefined) { throw new Error(`No ready slot for ${ability.id}`); }
     DailyUses.spend(caster, ability);
