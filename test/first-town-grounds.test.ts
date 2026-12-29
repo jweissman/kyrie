@@ -50,8 +50,10 @@ describe('a fresh life\'s first town', () => {
     'asks nothing unheard of of the %s life creation offers on the reference seed', async origin => {
       const { journey } = await PlayTool.start(PlayTool.parse(['--world', 's0', '--origin', origin,
         '--as', 'human/warrior/Wenna']));
+      // A debt's aim says from its first page to ask Finnan about the old woods.
+      const bid = origin === 'debt' ? 'Ask about the old woods' : undefined;
       const ungrounded = FirstQuestions.census(journey.session).flatMap(a => a.grounds
-        .filter(([label, by]) => /^Ask /.test(label) && !by && !anyone.test(label))
+        .filter(([label, by]) => /^Ask /.test(label) && label !== bid && !by && !anyone.test(label))
         .map(([label]) => `${origin} ${a.name}: ${label}`));
       expect(ungrounded).toEqual([]);
     }, 90000);

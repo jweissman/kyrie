@@ -25,10 +25,11 @@ class Drawn {
     return Village.template.sections.filter(x => groups.includes(x.group))
       .flatMap(x => KyrTemplates.fill(x.lines, values)).join('\n');
   }
-  // Every option of what lies in the crypt at once, each thing of it by a name of its own.
+  // Every option of what lies in the crypt at once, each thing of it by a name of its own; no story that is told of one
+  // (the founder's bushel's stage wants a church, and is test/founders-bushel's).
   static everything(...groups: string[]): string {
     return Village.template.sections.filter(x => groups.includes(x.group))
-      .flatMap(x => KyrTemplates.fill(x.lines, { t: this.t })
+      .flatMap(x => KyrTemplates.fill(x.lines, { t: this.t }).filter(l => /^\s*(Kind|Item) /.test(l))
         .map(l => l.replace(/_crypt_(prize|[a-d])(_kind)?\b/g, `_crypt_$1_${x.option}$2`))).join('\n');
   }
 }

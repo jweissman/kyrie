@@ -48,8 +48,8 @@ export class AtlasCensus {
   // for how things are is asked in the country's town, where the map by the door and the wizard's store are too; and a
   // way past the first page's is asked for (More ways…), the page that asks read with the others.
   static readonly steps: readonly string[] = ['Talk to Samwise', 'Leave it there', 'To Streamhold green',
-    'Take up this aim', "To Finnan's house", 'Talk to Finnan', 'Say you are going up to the old stones',
-    'Say you know no one here', 'Ask about the barrow', 'Ask what the old folk say', "Ask about the shrine's bell",
+    'Resolve to read what is written', "To Finnan's house", 'Talk to Finnan', 'Say you are going up to the old stones',
+    'Say you know no one here', 'Ask about the old woods', 'Ask what the old folk say', "Ask about the shrine's bell",
     'Ask who would come along', 'Leave it there', 'Talk to Thea', 'Ask Thea to join', 'Leave it there',
     'To Streamhold green', 'To the gate of Streamhold', 'Talk to Levan', 'Leave it there', 'To Streamhold green',
     'Into the old woods above Streamhold', 'To the old ride', 'To the fallen stones under the beeches',
