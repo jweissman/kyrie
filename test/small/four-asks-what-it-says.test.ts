@@ -46,6 +46,13 @@ describe('one of the four, pressed', () => {
     const place = { rows: [talk], promoted: 1 };
     expect(FourAsks.after({ glance, screen: t.screen, place }, talk.command!)).toBe('t__tada');
     expect(Doable.one(glance, t.screen, talk.id, talk.command)?.called).toBe('Ask Ada Ross about the road');
+    // Put after a row of the page's own (More ways… in place of one before it), it is called by its word still, and
+    // asks it (test/bounty-lead: Piers Tolley's question, unasked); on a page turned to, it is his talk alone.
+    const offer = { ...t.glance.offer!, primary: [{ ...t.glance.offer!.primary[0]!, choice: talk.id, label: talk.label,
+      command: talk.command! }] };
+    const past = (at: number) => FourAsks.after({ glance: { ...glance, offer }, screen: t.screen,
+      place: { rows: [q.rows.at(-1)!, talk], promoted: 0, page: { at } } }, talk.command!);
+    expect([past(0), past(1)]).toEqual(['t__tada', undefined]);
     // And the runner's rows say what they do.
     const r = new Runner(t.session), said = r.said();
     for (const o of said.offer.primary.filter(x => /#talk$/.test(x.id))) {
