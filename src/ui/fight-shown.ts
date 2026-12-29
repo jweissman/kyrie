@@ -5,16 +5,39 @@ import { AimLeading } from '../presentation/aim-lead';
 import { Knowing } from '../presentation/knowing';
 import { KnownWays } from '../presentation/known-ways';
 import { Words } from '../presentation/words';
-import { Keepers } from '../process';
+import { KindDefenses } from '../kind-defenses';
+import type { Danger } from '../presentation/danger-sense';
+import { Keepers, Stakes, type Stake } from '../process';
 import { Portraits } from './portraits';
 
-// The fights fought on their own page however easily they are won (DR-539; careful-reader-v3-16, P80: the church's dead
-// cat, "the best-introduced creature I have met in a while", gone at one press in one sentence, and with it the first
-// fight of a life): that first one, which is where a player learns what a fight is, and one with somebody of a name or
-// a look of their own who stands in the way of the aim followed. Every other easily won is told in a line (Foregone).
+// Which fights are put to whoever plays, on a page of their own, and which are told in a line (Foregone). Two of the
+// four things that make one worth it must stand (DR-547, OR-13520; Stakes): a single beetle, "easily won", with nothing
+// behind it, had been a page of rounds. And of those easily won, two alone (DR-539; careful-reader-v3-16, P80: the
+// church's dead cat, "the best-introduced creature I have met in a while", gone at one press in one sentence): the
+// first fight of a life, which is where a player learns what a fight is, and one with somebody of a name or a look of
+// their own who stands in the way of the aim followed.
 export class FightShown {
-  static of(campaign: CampaignView, battle: Battle): boolean {
-    return this.first(campaign, battle) || this.barring(campaign, battle);
+  static of(campaign: CampaignView, battle: Battle, danger: Danger): boolean {
+    if (!FightShown.doubtful.has(danger)) { return true; }
+    return (danger !== 'slight' || this.first(campaign, battle) || this.barring(campaign, battle))
+      && this.stakes(campaign, battle, danger).length >= Stakes.least;
+  }
+  // The reckonings a fight may be told in a line at. One that could go against the company is always the player's.
+  private static readonly doubtful: ReadonlySet<Danger> = new Set(['slight', 'fair']);
+  // Those of the four that stand. What it costs is its reckoning's: "no match for you" leaves nobody much hurt. And one
+  // of a kind that shrugs off some harm, or mends as it fights, has a way of its own to be met.
+  static stakes(campaign: CampaignView, battle: Battle, danger: Danger): Stake[] {
+    const foes = battle.state.combatants.filter(f => f.team !== 'fighters' && f.hp > 0);
+    const band = campaign.actors.find(a => a.members.some(m => foes.some(f => f.id === m)))?.id;
+    const out = new Set<Stake>(danger === 'slight' ? [] : ['cost']);
+    if (band) { Stakes.of(campaign, band, foes.length).forEach(s => out.add(s)); }
+    if (band && this.barring(campaign, battle)) { out.add('wanted'); }
+    if (foes.some(f => this.proof(f))) { out.add('way'); }
+    return [...out];
+  }
+  private static proof(f: Parameters<typeof KindDefenses.told>[0]): boolean {
+    const t = KindDefenses.told(f);
+    return !!(t.immune.length || t.halved.length || t.blows || t.turned || t.mends);
   }
   // None fought before it, in an act before this one or in this one.
   private static first({ history }: CampaignView, battle: Battle): boolean {

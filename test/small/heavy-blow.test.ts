@@ -157,7 +157,7 @@ describe('a fight that comes at you', () => {
     new Content('f0').creature(kind, 'f0', 'goblins', 1)], abilities: Content.abilities, moment: 'seen' }, 'met');
   it('is fought through and told in a line where it is easily won, no turn of it asked', async () => {
     const runner = new RunnerFight(), b = rat(10);
-    expect(Foregone.met(b)).toBe(true);
+    expect(Foregone.met(b)).toBe('slight');
     while (!b.state.outcome) { b.step(b.playerControls(b.state.actor) ? await runner.controller(b) : b.chosen()); }
     expect([b.state.outcome, runner.fighting]).toEqual(['fighters', false]);
   });
@@ -183,9 +183,9 @@ describe('a fight that comes at you', () => {
   });
   it('is asked where it could be lost, and once you have acted', () => {
     const hard = rat(1, 'owlbear'), easy = rat(10);
-    expect(Foregone.met(hard)).toBe(false);
+    expect(Foregone.met(hard)).not.toBe('slight');
     while (!easy.playerControls(easy.state.actor)) { easy.step(easy.chosen()); }
     easy.step(does(easy, 'wait')!);
-    expect(Foregone.met(easy)).toBe(false);
+    expect(Foregone.met(easy)).toBeUndefined();
   });
 });
