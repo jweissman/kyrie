@@ -6,6 +6,8 @@ import { CanonVocabulary } from '../../src/canon/canon-vocabulary';
 import { CatalogContext } from '../../src/item-catalog';
 import { Handbooks } from '../../src/handbook/handbooks';
 import { HandbookPublisher } from '../../src/handbook/publish';
+import { EncyclopediaHtml } from '../../src/handbook/encyclopedia-html';
+import { HandbookStyle } from '../../src/handbook/style';
 import { EncyclopediaPlates } from '../../src/handbook/encyclopedia-plates';
 import { BookPages } from '../../src/creation/book-pages';
 
@@ -30,6 +32,24 @@ describe('the books\' material', () => {
     const { paper, ink, dim, faint, rubric, hair } = Folio.ink;
     expect([token('folio-paper'), token('ink'), token('dim'), token('faint'), token('rubric'), token('hair')])
       .toEqual([paper, ink, dim, faint, rubric, hair]);
+  });
+  // The paper once behind the page (OR-12419): laid under its words, with a slow noise worked out by the browser, it
+  // had been most of a chapter's painting, and painted again with every part that scrolled in.
+  it('lays the paper on one layer behind the page, its slow mottle a picture, alike in every book', async () => {
+    const apart = new EncyclopediaHtml(book).page('A page', '');
+    const ground = /url\("data:image\/svg[^"]*feTurbulence[^"]*"\)/g;
+    for (const [said, sheet, laid] of [['apart', apart, 'body::before'], ['handbooks', HandbookStyle.css, 'body::before'],
+      ['in the frame', css, '[data-books][data-theme="folio"]::before']] as const) {
+      const layer = sheet.slice(sheet.indexOf(`${laid} {`)).split('}')[0]!;
+      expect([said, sheet.match(ground), layer.match(ground)]).toEqual([said, [Folio.grain], [Folio.grain]]);
+      const held = expect.stringMatching(/position: (?:fixed|absolute); inset: 0; z-index: -1;/);
+      expect([said, layer]).toEqual([said, held]);
+      const paper = said === 'in the frame' ? Folio.paper.replace('../', '') : Folio.paper;
+      expect(layer.replace(/\s+/g, ' ')).toContain(`background: ${paper}`);
+    }
+    const vellum = readFileSync(join(import.meta.dir, '../../web/reader', /paintings[^)]*/.exec(Folio.mottle)![0]));
+    expect(await new Bun.Image(new Uint8Array(vellum)).metadata()).toMatchObject({ width: 200, height: 200 });
+    expect(vellum.length).toBeLessThan(12000);
   });
   it('prints every plate the books show in the book\'s ink, one bit, its paper clear', () => {
     const plates = EncyclopediaPlates.of(book.chapters);
