@@ -5,7 +5,7 @@ import type { ItemCatalog } from '../item-catalog';
 import type { Creature } from '../creature';
 import type { Fighter } from '../model';
 
-interface Kind { name: string; kind?: string; type?: string }
+interface Kind { name: string; kind?: string; type?: string; variations?: string[] }
 
 // What a skill tells of the foe in a fight's first frame, besides how it would go (OR-1432; the economy review of 27
 // November: "a dangerous fight should say what a skill or a look tells"). Of each kind of creature faced, the one of
@@ -28,10 +28,10 @@ export class FoeLore {
       const clauses = known ? this.clauses(told) : [];
       if (!known || !clauses.length) { return []; }
       const whose = ours.length === 1 ? 'Your' : `${known.name.split(', ')[0]}'s`;
-      // One a variation made is told of as such, once: "cats are the worse for radiant" was said of a dead one
-      // (OR-13463), and a skeletal hound is called so by its kind already.
+      // One a variation made is told of as such: "cats are the worse for radiant" was said of a dead one (OR-13463). A
+      // kind named for what varies it (a skeletal hound) is called so already.
       const kinds = Counted.plural(kind.name.toLowerCase());
-      const whom = told.varied && !kinds.startsWith(`${told.varied} `) ? `${told.varied} ${kinds}` : kinds;
+      const whom = told.varied && !base.variations?.length ? `${told.varied} ${kinds}` : kinds;
       return [`${whose} ${Checks.named(skill!)!.toLowerCase()}: ${whom} ${this.list(clauses, 'and')}.`];
     });
   }
