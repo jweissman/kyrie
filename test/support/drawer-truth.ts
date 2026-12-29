@@ -13,21 +13,28 @@ import { TalkStage } from '../../web/reader/stage/talk-stage';
 // asked yet), the tones its rows and its More… carry, and the likeness the engine gives them (Glance.likenesses).
 // Both ways: the one tone the likeness is drawn in (Indicator, by its precedence) is drawn on the drawer's first page
 // or on its More…, and a tone drawn anywhere on the drawer is among the likeness's aspects (a row is drawn in one tone
-// too: one gold and blue is drawn gold). Each disagreement is said, by whom and which tones.
+// too: one gold and blue is drawn gold). An aim that asks to speak with them is kept by the talk's opening, whose press
+// has done it, and by no row of the drawer it opens (an innkeeper asked after work, a1's first inn: OR-13490). Each
+// disagreement is said, by whom and which tones.
 export class DrawerTruth {
   static of(frame: Frame): string[] {
     const out: string[] = [], scene = SceneModel.build(frame.screen), g = frame.leaf.glance;
     for (const sub of scene.subjects.filter(x => x.kind === 'person' || x.kind === 'companion')) {
       const aspects = g?.likenesses?.[sub.id]?.aspects ?? [], tone = Indicator.of({ aspects }).tone;
       const has = new Set<string>(aspects.flatMap(a => Emphasis.tones[a] ?? []));
-      const drawn = this.drawn(frame, sub.id);
-      if (!drawn) { continue; }
+      const rows = this.drawn(frame, sub.id);
+      if (!rows) { continue; }
+      const drawn = new Set([...rows, ...this.opening(frame, sub.id) ? [Emphasis.tones.undertaking!] : []]);
       const extra = [...drawn].filter(t => !has.has(t));
       if ((tone && !drawn.has(tone)) || extra.length) {
         out.push(`${sub.name}: likeness ${[...has].join('+') || 'plain'}, drawer ${[...drawn].join('+') || 'plain'}`);
       }
     }
     return out;
+  }
+  // Whether the followed aim's step with them is the talk's own opening, as the glance has it (Promoted.for).
+  private static opening(frame: Frame, id: string): boolean {
+    return !!frame.leaf.glance?.acts.some(a => a.subject === id && a.continues && !!a.for && a.for === a.command);
   }
   // The tones the drawer draws on its rows and its More…, nothing asked: none where no talk is drawn for them.
   static drawn(frame: Frame, id: string): Set<string> | undefined {
