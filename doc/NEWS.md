@@ -568,6 +568,9 @@ unchanged: would a player willingly make a fifth expedition?
   taken up to seven, and take one or less. Some pages still wait, where a fight could go either way (OR-13453 to
   OR-13455).
 
+- **A won fight always comes to its page.** In the mill at the ford, a fight with Kell could be won and the page after
+  it never come: the game asked by every way there is whether the end of an aim was your own doing (OR-13459).
+
 ## Next to land
 
 - **The loop, for whoever looks about:** coming home on one page, the town's page with what you have begun first, and a

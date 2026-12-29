@@ -7,13 +7,17 @@ import { type Call, type Change, type Module, type Predicate, type WorldDelta, t
 // down, a thing taken), and those a rule writes in answer to either. Not: a rule's writing when the hour comes.
 export class ActBrought {
   private readonly rules: readonly WorldRule[];
+  private readonly asked = new Map<WorldRule, Call[]>();
   // own: what the act itself writes, as its author has it.
   constructor(private readonly module: Module, private readonly delta: WorldDelta,
     private readonly own: readonly Change[] = []) {
     this.rules = module.rules ?? [];
   }
   // Whether any fact a condition reads was changed by the act's doing.
-  any(p: Predicate): boolean { return this.reads(p).some(c => this.did(c, new Set())); }
+  any(p: Predicate): boolean {
+    const seen = new Set<string>();
+    return this.reads(p).some(c => this.did(c, seen));
+  }
   // Every fact and measure of a condition that this act changed, its names said out; never the clock, which any act
   // moves.
   private reads(p: Predicate): Call[] {
@@ -25,11 +29,20 @@ export class ActBrought {
   private changed(c: Call): boolean {
     return this.delta.changes.some(d => d.name === c.name && ActBrought.same(d.args, c.args));
   }
-  private did(c: Call, seen: ReadonlySet<string>): boolean {
+  // Whether a chain of the rules leads back from a change to the act's own doing. seen: what the search has come to
+  // already, by whatever way, asked no second time: asked again by every way there is, the facts whose rules read one
+  // another had held a won fight in the mill for ever (OR-13459).
+  private did(c: Call, seen: Set<string>): boolean {
     if (this.own.some(w => ActBrought.writes(w, c))) { return true; }
-    const by = this.rules.filter(r => ActBrought.written(r, c)), now = new Set([...seen, ActBrought.key(c)]);
-    return !by.length || by.some(r => this.reads(r.when)
-      .some(x => !now.has(ActBrought.key(x)) && !ActBrought.written(r, x) && this.did(x, now)));
+    seen.add(ActBrought.key(c));
+    const by = this.rules.filter(r => ActBrought.written(r, c));
+    return !by.length || by.some(r => this.answers(r)
+      .some(x => !seen.has(ActBrought.key(x)) && !ActBrought.written(r, x) && this.did(x, seen)));
+  }
+  private answers(r: WorldRule): Call[] {
+    const known = this.asked.get(r) ?? this.reads(r.when);
+    this.asked.set(r, known);
+    return known;
   }
   // Whether a rule writes it, what its words teach among it.
   private static written(r: WorldRule, c: Call): boolean {
