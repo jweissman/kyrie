@@ -608,6 +608,13 @@ unchanged: would a player willingly make a fifth expedition?
   (OR-12469).
 - **"Company, strike" says how far it goes** before you press it (OR-12259), and what the badger is doing is told once
   (OR-12472).
+- **On a phone the place's name stays where it stands:** its card, once lifted out of the telling's way, no longer
+  changes its size from page to page, and the faces under it keep still (OR-12476).
+- **What you asked after stands over the aims you have already met** (OR-12475).
+- **A page draws a little sooner after an act:** a band on the way out is weighed only where it matters (OR-13455).
+- **Safari is held to its own times each night,** on the page as the site serves it (OR-13485).
+- **A play is judged as well by the tale told of it afterwards** (DR-545), and a talk's row is next to carry the very
+  question it asks (DR-544, OR-8079).
 
 ## Next to land
 

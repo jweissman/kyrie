@@ -72,5 +72,10 @@ Feature: Installed Kyr domains that say what a world holds and what may be done 
       ModuleNamespace threads the binding result into the installed definition instead of mapping people's act lists by
       name. The second consumer of OR-7968's identity, after the receipt (OR-7634) | the identity builder
       (identity-1214), 9 December
-    Status: open (9 Dec)
+    How: one led conversation first (DR-544): "talk to them" beside "ask them the named question". The offer carries the
+      question's own act and whom it is asked of, as they are bound when it is made; the session checks the offer still
+      stands and does that act, and the receipt names the same. Acceptance: its row called otherwise, or moved to
+      another page, does the same act; a talk opened spends nothing and chooses nothing that rules out another; and
+      FourAsks no longer reads a title or a place on the page to know what is asked
+    Status: open (29 Dec): next to be built, before the rest
     When: M22-beta, Instruments

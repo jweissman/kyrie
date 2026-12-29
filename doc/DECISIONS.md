@@ -3844,6 +3844,55 @@ ending takes a line off without a press.
 
 Source: returner-v3-3, P82 and P191. Capability: I-play/notes.feature. Rows: OR-12254.
 
+### DR-544 · One act known the same from the offer to its author's line, a led question first · 2026-12-29 · active
+
+A review the owner passed on, "if it might impact how we structure workflows or sequencing". It holds that the village
+has moved the critical path: from getting home to trusting what a row does, what a person says of it, and what it left.
+
+What was checked in the code the same morning, and holds:
+
+- **What a talk's row asks is found from its title and its place on the page** (FourAsks), so that words changed can
+  change the act. Two test readers did as much, counting a talk's pages from "(1 of 3)" in a row, and four of the
+  night's specs went red when those words were dropped: the same fault, on our own side.
+- **The homecoming of whoever looks about is measured by no night.**
+
+What is ruled:
+
+- **The order:** the night's reds, each with its cause; then OR-8079 on one led conversation; then OR-12477, the
+  company's one commitment through five acts, by the same builder. The reader's homecoming (OR-12478) and the engine's
+  texts apart (OR-13481) run beside them. The author's own line (OR-12942, OR-12943) follows the texts.
+- **"Mended on main" and "seen green together by a night" are two things,** and only the second closes beta.
+- **A play whose player had our instructions in view** is evidence of what to mend, and none of the three that must pass.
+- **Every play says why it went out again,** beside its marks (OR-12479).
+- **Two rooms joined by the one placement** (OR-11006) waits for beta, as the review says.
+
+Trade-off: the encyclopedia's weight and combats a day keep their builders, so the led question starts when the first of
+the five now building is done.
+
+Source: asks/2026-12-29-one-act-known-by-all.md. Adds to: DR-505, DR-508, DR-529. Rows: OR-8079, OR-12477, OR-12478,
+OR-12479.
+
+### DR-545 · A play is judged as well by the tale told of it afterwards, and the game is mended toward that tale · 2026-12-29 · active
+
+The owner: "analyze our corpus from the standpoint of _final artifacts_ (teleplays, agent glosses of play sessions) and
+try to drive changes that move those terminal artifacts _closer_ to our envisioned model for them." The model is "some
+very obvious fairy tale structure", and "it would start with a megastructure".
+
+- **The tale** is a play's record told in some 300 words, by a teller who has nothing else, to somebody who was not
+  there. It is read for eight beats: a realm and one great wrong; somebody with one quality; who asked them; one thing to
+  find; trials of different kinds, each leaving something; a turn or a price; home, changed; and what is still wrong.
+- **What a tale lacks is the game's to give, and never the teller's** (DR-153). A beat is mended by an event of the
+  world, and the next tale is its proof.
+- **It is a reading beside the others:** a play may pass its basics and leave no tale, and the reverse. No score of it
+  closes beta.
+- **The village's quiet stands** (DR-510). The great wrong is what lies under it, the deepworks, and need not be loud:
+  it must be seen early and named in what people say.
+
+Trade-off: one more thing to read of each play. It takes a teller some minutes and replaces no rung of the ladder.
+
+Source: asks/2026-12-29-the-tale-told-after.md. Adds to: DR-153, DR-396, DR-510. Capability:
+IV-experience/narration.feature. Rows: OR-13492, OR-13493, OR-13494.
+
 ## Done
 
 Met and closed; kept as one line each for the record.

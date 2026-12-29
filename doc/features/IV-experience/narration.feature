@@ -439,6 +439,33 @@ Feature: Narration
     Status: open (7 Dec)
     When: M22-beta, Game
 
+  @OR-13492 @P2 @requirement
+  Scenario: A play is retold by somebody who was not there, and the tale is read for its beats
+    Wanted: A life played by itself, by the gold or looking about, is told in some 300 words by a teller who has its record
+      alone and invents nothing, and a second reader says which of eight beats stand in the tale; from a life begun to
+      its reading in under ten minutes, so that a change to a story can be read the same hour | the owner, 29 December
+      (asks/2026-12-29-the-tale-told-after.md, DR-545)
+    How: scripts/teleplay.ts plays and writes the life; a teller's brief and a reader's stand beside the blind plays'
+      (cold/briefs), and the readings are kept as theirs are
+    Status: open (29 Dec): the first two lives are written out
+    When: M22-beta, Game
+
+  @OR-13493 @P2 @requirement
+  Scenario: The tales told of the village's first evening have the beats of a tale
+    Wanted: The tales of four lives read for the eight beats, what each lacks counted, and the beat most often lacking given
+      by an event of the world, its proof the next four tales; and no two of the four the same tale | the owner,
+      29 December (asks/2026-12-29-the-tale-told-after.md, DR-545)
+    Status: open (29 Dec)
+    When: M22-beta, Game
+
+  @OR-13494 @P3 @requirement
+  Scenario: Tethys told afterwards is a raygun radio play of the forties
+    Wanted: Each setting has a model of its own for its last artifacts; Tethys's teleplay is heard as a gothic of rayguns
+      from the wireless of the 1940s, and its tale is another than Westernesse's | the owner, 29 December
+      (asks/2026-12-29-the-tale-told-after.md, DR-545)
+    Status: open (29 Dec): after Westernesse's own
+    When: M22-gamma, World
+
   @OR-8137
   Scenario: Kyrie TV, slice 1: an autoplay life watched as an illustrated serial
     Spec: test/small/tv-heard.test.ts

@@ -406,6 +406,17 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
       sold by itself; and a sale led to within a talk is two presses, by Trade (DR-405)
     When: M22-beta, World
 
+  @OR-12478 @P2 @requirement
+  Scenario: The reader's homecoming is counted as the led one is
+    Wanted: The loop's census reads the presses from home to going down again, and the needs still unmet, only of whoever
+      follows the gold; whoever looks about spends 31 of them at the middle, read by hand, and no night holds it. Both
+      are read of the readers too, the presses of a talk they chose to have counted apart from those that turn pages or
+      go from place to place, and both are held by the night | a review the owner passed on, 29 December
+      (asks/2026-12-29-one-act-known-by-all.md, DR-544)
+    How: scripts/census/loop.ts, LoopWalk's uses; then the longest case by hand: a hurt mage with a level to take
+    Status: open (29 Dec)
+    When: M22-beta, Instruments
+
   @OR-13425 @P1 @requirement
   Scenario: As much food as a company lacks is bought at one press
     Wanted: food for two goings below, and the meal a hungry company goes without, were two and three presses of a

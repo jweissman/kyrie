@@ -34,6 +34,10 @@ that confused you, quoting the game's words. When you stop, write `report.md`:
     ## Confusions      (numbered, each with its press: "P12: …", quoting the words)
     ## Failures        (anything broken, contradictory, unfair, or a control that did nothing)
     ## What worked
+    ## Out again       (what you had learned on your first trip out; what had changed when you came home; and why you
+                       went out again, or did not: a line or two each)
+    ## The tale        (what happened, told in some 300 words to a friend who has never seen the game and was not
+                       there: a story, not a review; leave out what bored you, and make nothing up)
     ## Verdict         (a paragraph: would you go on, and why)
 
 The first two marks are apart, and one may be high where the other is low:

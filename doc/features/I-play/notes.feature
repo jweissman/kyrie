@@ -108,3 +108,14 @@ Feature: Notes, journal and recap
     Test: composes a page for each matter, person and word the company has learned, and no more
     Status: closed (27 Dec, cold13-1227): the note's title and its row on the map begin with a capital
     When: M22-beta, Game
+
+  @OR-12477 @P2 @requirement
+  Scenario: What the company means to do is said the same by its journal, by whoever it talks to and by the next row
+    Wanted: "You tell Dayereth you have settled nothing yet" stood over the aim it followed, in gold (OR-13477, mended: the
+      aim followed is kept in the world as each act begins). The rest of the way is unproved: a lead heard, asked about,
+      chosen, set aside and taken up again, and at each of the five the journal, the person spoken to and the row
+      offered next agree on what the company means to do; and what somebody says enrols it in nothing until it chooses
+      | a review the owner passed on, 29 December (asks/2026-12-29-one-act-known-by-all.md, DR-544)
+    How: a small world, one walk of five acts, after the led question carries its own act (OR-8079)
+    Status: open (29 Dec)
+    When: M22-beta, Game
