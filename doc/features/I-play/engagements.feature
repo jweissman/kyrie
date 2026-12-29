@@ -141,6 +141,19 @@ Feature: Engagements and warnings
     In: Interface › The cards in the Spectrum
     Test: gives way to a page opened from the table, and comes back under it (OR-6160)
 
+  @OR-13490 @P2 @defect
+  Scenario: The occasions the continuity census walks are engaged in, and break nothing on the way
+    Wanted: the card table's walk begins by a village with no inn since DR-510 and never sits down, so the table's
+      invariants are read of nobody at a table; and on the way it reads sixteen breaches in eight turns: the
+      wagoner's horse led teaches in no blue what it does, and what the company sets out to do is unclassified | the
+      occasions of the continuity census, 29 Dec
+    Spec: test/continuity-occasions.test.ts
+    In: the occasions the continuity census walks
+    Test: are each engaged in, and break nothing on the way (OR-13490)
+    Status: closed (29 Dec, table-1): the walk comes to a1's first inn; the horse led is the company's own record, as
+      every other answer on the road is (PL-03), nothing learned; what it has set out to do is told by its aim
+    When: M22-beta, Game
+
   Scenario: leads a threat's gentle way past only by an act that bears on it, never a talk that does not (OR-6902)
     Spec: test/small/threat-bearing.test.ts
     In: a threat's gentle way past
