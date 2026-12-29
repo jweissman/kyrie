@@ -7,6 +7,7 @@ import type { Ways } from '../process';
 import { ToldWitness, type CampaignEvent } from '../record';
 import { RegionIds } from '../region-ids';
 import { AimWords } from './aim-words';
+import { CampaignReading } from './campaign-reading';
 import { CompanyRecall } from './company-recall';
 import type { Candidate } from './promotion';
 import type { CardTable, Screen } from './screen-types';
@@ -99,6 +100,14 @@ export class CompanySenses {
     if (!w.measures('persona')) { return undefined; }
     const held = Object.fromEntries(words.map(a => [a, w.number(ModuleWriter.call('persona', member, `persona_${a}`))]));
     return Object.values(held).every(v => v > 0) ? held : undefined;
+  }
+  // Who plays (CampaignReading.player), and how high a word of theirs stands.
+  static player(campaign: CampaignView) {
+    const who = CampaignReading.player(campaign);
+    return who && { ...who, graded: this.graded.bind(this, campaign, who.you) };
+  }
+  private static graded(campaign: CampaignView, member: string, word: string): number | undefined {
+    return this.persona(campaign, member, [word])?.[word];
   }
   static capable(campaign: CampaignView, actor: string, capability: string): boolean {
     const w = campaign.world;

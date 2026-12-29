@@ -87,7 +87,7 @@ export class ScreenModel {
     const grouped = ChoiceGrouping.group(Withheld.rows(campaign, finds.rows), { present, names, prices, passageOf,
       ...finds.words(ScreenModel.tell), news: knowing.news(frame.rows), bearer,
       offTrail: knowing.offTrail.bind(knowing), ...Exposure.of(world),
-      ...view.party.length === 1 ? { solo: true } : {}, ...CampaignReading.player(campaign),
+      ...view.party.length === 1 ? { solo: true } : {}, ...CompanySenses.player(campaign),
       world, reckon: DangerSense.reckon.bind(DangerSense, campaign), asks: DangerSense.asks.bind(DangerSense, campaign),
       worn: Carriers.worn(campaign), holder: Carriers.holder.bind(Carriers, campaign),
       past: WayPast.met.bind(WayPast, campaign), odds: ChoiceWording.of.bind(ChoiceWording, campaign),

@@ -86,7 +86,9 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a generated world in the browser', 
     await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
     await SetOut.now(page);
     await page.waitForSelector('[data-mode="explore"]', { timeout: 60000 });
-    await driver.pick(c => /^To the market-place/.test(c.label), 'the market-place');
+    // Wherever this life begins: play opens on the map, and entered, on the place. It had named the market-place, which
+    // a life drawn into the country has no way to from where it stands.
+    await driver.enter();
     await Rail.open(page, 'go');
     const names: boolean[] = [];
     await LensPages.every(page, async () => {

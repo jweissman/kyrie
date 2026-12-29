@@ -44,7 +44,7 @@ Feature: Temperament in how a person acts and speaks, never in what an act means
     In: a line opened by who the hero is
     Test: is there for a hero at that end of the word, tagged with it, and for nobody in the middle
     Status: closed (29 Dec, land-1229-m90): a script's line is opened by the graded word its speaker has at the high end or
-      the low (`high`, `low` in data/rules/care.kyr; OwnWords), tagged with the word on its row, one such line beside the
+      the low (`high`, `low` in data/rules/care.kyr; HeroWord), tagged with the word on its row, one such line beside the
       plain answers and nothing in the middle; the village healer's "Who goes with you?" is the first asked so, in four
       ways. The other people's lines are OR-13533's
     When: M22-beta, Instruments

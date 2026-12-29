@@ -9,7 +9,7 @@ import { Carriers } from './carriers';
 import { ChoicePrice } from './choice-price';
 import { ItemUses } from './item-uses';
 import { OutOf } from './out-of';
-import { OwnWords } from './own-word';
+import { HeroWord } from './hero-word';
 import { ActIndex } from './act-index';
 import { Patience } from './patience';
 import { PerkText } from './perk-text';
@@ -100,8 +100,8 @@ export class ChoiceWording {
   static follows(campaign: CampaignView, action: Operator): string | undefined {
     const bought = action.resolve?.name === 'purchase' ? action.resolve.args[1]! : undefined;
     const fuel = bought && ItemUses.fuel(campaign.catalog, bought), dry = fuel && !Carriers.kinds(campaign).has(fuel);
-    // And by which word of theirs a line is the hero's to say (OwnWords), in the owner's form: "[high verve]".
-    const own = OwnWords.said(action);
+    // And by which word of theirs a line is the hero's to say (HeroWord), in the owner's form: "[high verve]".
+    const own = HeroWord.said(action);
     return [...Knowing.slows(campaign, action) ? ['heavy', 'half your pace'] : [], ...dry ? ['you have no oil'] : [],
       ...own ? [`[${own}]`] : []].join(' · ') || undefined;
   }

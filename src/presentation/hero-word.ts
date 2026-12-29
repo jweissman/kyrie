@@ -1,5 +1,4 @@
-import type { Call, Operator, Predicate, World } from 'kyr-lang';
-import { ModuleWriter } from 'kyr-lang';
+import type { Call, Operator, Predicate } from 'kyr-lang';
 
 // A line that is a hero's to say for who they are (the owner, 29 December, DR-550: "Why yes, my dear, I do give a
 // damn [high verve]"): one whose condition asks that a word of theirs be high or low (care.kyr). A skill is tried and
@@ -9,9 +8,9 @@ import { ModuleWriter } from 'kyr-lang';
 // furthest from the middle: four rows are too few for more.
 export interface OwnWord { end: 'high' | 'low'; word: string }
 interface Said { action: Operator }
-// The world, and who of the company is the one who plays (GroupingContext).
-interface Hero { world?: World; you?: string }
-export class OwnWords {
+// How high a word of the one who plays stands, of 1 to 6 (GroupingContext.graded).
+interface Hero { graded?: (word: string) => number | undefined }
+export class HeroWord {
   static of(p: Predicate): OwnWord | undefined {
     if (p.kind === 'and') { return this.of(p.left) ?? this.of(p.right); }
     return p.kind === 'call' ? this.asked(p) : undefined;
@@ -37,7 +36,7 @@ export class OwnWords {
     return opened.size < 2 ? rows : rows.filter(r => !opened.has(r) || best.get(r.action.speaker!)!.row === r);
   }
   // How far a word of the hero's own is from the middle of its scale (1 to 6).
-  private static far({ world, you }: Hero, { word }: OwnWord): number {
-    return world && you ? Math.abs(world.number(ModuleWriter.call('persona', you, `persona_${word}`)) - 3.5) : 0;
+  private static far({ graded }: Hero, { word }: OwnWord): number {
+    return Math.abs((graded?.(word) ?? 3.5) - 3.5);
   }
 }

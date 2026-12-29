@@ -59,6 +59,8 @@ export interface GroupingContext {
   solo?: boolean;
   // Who of the company is the one who plays, by their member id (RowPerson.you): "you" in a row, or left out of it.
   you?: string;
+  // How high a word of theirs stands, of 1 to 6: which of the lines their words open is most theirs (HeroWord.most).
+  graded?: (word: string) => number | undefined;
   // The world as it is, by which a choice is reckoned as long as the clock will reckon it (ActionTime): a step through
   // a door is a minute, not ten.
   world?: World;

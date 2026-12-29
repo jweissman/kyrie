@@ -10,7 +10,7 @@ import type { ExitActs } from '../presentation/passages';
 import type { Act } from '../presentation/screen-types';
 import { Exposure } from './exposure';
 import { Carriers } from '../presentation/carriers'; import { ItemUses } from '../presentation/item-uses';
-import { ActTree } from './act-tree'; import { Leaders } from './leaders'; import { OwnWords } from '../presentation/own-word';
+import { ActTree } from './act-tree'; import { Leaders } from './leaders'; import { HeroWord } from '../presentation/hero-word';
 import { ChoiceIds } from '../presentation/choice-ids';
 import { ChoiceWords } from '../presentation/choice-words';
 import { ChoiceTries } from '../presentation/choice-tries';
@@ -156,7 +156,7 @@ export class ChoiceGrouping {
     const several = new Set([...ways].filter(([, w]) => w.size > 1).map(([d]) => d));
     const struck = this.struck(rows), hands = context.carrier ? Carriers.hands(rows, context.carrier) : undefined;
     const each = { ...context, several, struck, ...hands ? { hands } : {} };
-    for (const row of OwnWords.most(Leaders.only(rows, context), context)) { this.place(out, row, each); }
+    for (const row of HeroWord.most(Leaders.only(rows, context), context)) { this.place(out, row, each); }
     NewsFold.of(out.targets, context.names, context.news?.lands, context.news?.hearsay);
     for (const acts of [...out.targets.values(), ...out.items.values(), ...out.members.values(), out.camp,
       ...[...out.exits.values()].map(e => e.acts)]) { ActTree.distinguish(acts); }
