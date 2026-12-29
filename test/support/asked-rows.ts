@@ -1,17 +1,16 @@
 import type { Frame } from '../../src/creation/protocol';
 import { MenuTree } from '../../src/frame/menu-tree';
+import { GatheredRow } from '../../src/frame/gathered-row';
 import { TimeRow } from '../../src/frame/time-row';
-import { ThingsRow } from '../../src/frame/things-row';
-import { WaysRow } from '../../src/frame/ways-row';
 import type { Choice } from '../../src/presentation/choice-list';
 
-// The place's own rows that ask for one of several in place of the four (OR-13284): how long to wait (TimeRow), which
-// of the ways to go by (WaysRow), what of the rest to do (ThingsRow). For a census that reads the whole of a page, and
-// a player who presses to it.
+// The place's own rows that ask for one of several in place of the four (OR-13284): how long to wait (TimeRow), and
+// which of the ways to go by, of the company to talk to or of the rest to do (GatheredRow). For a census that reads the
+// whole of a page, and a player who presses to it.
 export class AskedRows {
   // More ways… is a row of two kinds by one id: one that asks, and one that turns to pages of its own (OnwardRows).
   static is({ id, command }: Pick<Choice, 'id' | 'command'>): boolean {
-    return [TimeRow.id, WaysRow.id, ThingsRow.id].includes(id) && command === `focus:ask:${id}`;
+    return (id === TimeRow.id || GatheredRow.is(id)) && command === `focus:ask:${id}`;
   }
   // The rows it asks among, on every page of the asking, with the presses each is from the row (1, or more by More…).
   static behind(frame: Frame, row: Pick<Choice, 'id' | 'command'>): { row: Choice; presses: number }[] {

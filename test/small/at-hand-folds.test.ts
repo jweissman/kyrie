@@ -3,6 +3,7 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { Tiny } from '../support/tiny';
 import { Glanced } from '../support/glanced';
+import { AskedRows } from '../support/asked-rows';
 import { Drawn } from '../support/drawn';
 import { QuestionMenu } from '../../src/frame/question-menu';
 import { AtHand } from '../../web/reader/stage/at-hand';
@@ -50,9 +51,10 @@ describe('a thing at hand', () => {
     const acts = AtHand.of(page.app).find(h => h.id === pack.id)!.choices;
     expect(acts.filter(k => k.children?.length)).toEqual([]);
     expect(/<h3>(.*?)<\/h3>/.exec(page.pane())?.[1]).toBe('A rotted pack');
-    const own = Drawn.thing(page.state.frame!, pack.id);
+    // What is put in it is asked for by one row of those (BoxRow).
+    const own = AskedRows.all(page.state.frame!, Drawn.thing(page.state.frame!, pack.id));
     expect(own.filter(k => k.children?.length)).toEqual([]);
-    expect(['Put in a battleaxe', 'Prod it with the pole'].map(l => own.some(k => k.label.startsWith(l))))
+    expect(['Put a battleaxe in a rotted pack', 'Prod it with the pole'].map(l => own.some(k => k.label.startsWith(l))))
       .toEqual([true, true]);
   });
 });

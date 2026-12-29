@@ -16,8 +16,9 @@ export class ChoiceKind {
   // is watched for.
   static readonly time = new Set([...this.waits, 'rest', 'rest_unfed', 'camp', 'watch_sky']);
   // Care of the company's own, though its action binds the place it is taken at (roles.kyr's hour, OR-11095): it
-  // stands with the wounds tended one by one, not among what is done at the place.
-  static readonly care = new Set(['see_to_hurts']);
+  // stands with the wounds tended one by one, not among what is done at the place. So does a lesson of one of them to
+  // another (OR-13261), offered wherever they stood, a row of the place for each lesson and each of them.
+  static readonly care = new Set(['see_to_hurts', 'teach_companion']);
   static of(a: Act): Pick<Choice, 'does' | 'targets' | 'binds' | 'to' | 'offTrail'> {
     return { ...a.offTrail ? { offTrail: true } : {}, ...a.does ? { does: a.does } : {},
       ...a.targets ? { targets: a.targets } : {},
