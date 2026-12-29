@@ -107,7 +107,8 @@ describe('an aim that waits on what is beyond the company', () => {
     const t = await Tiny.start(beside.replace(/( {2}Objective nets .*\n)([^]*?)( {2}Objective pawl .*\n)/, '$2$3$1'),
       { horizon: ['inhabitants'], party });
     expect(t.screen.aims?.map(a => a.id)).toEqual(['t__deep', 't__pawl', 't__nets']);
-    expect(taken(t)).toEqual(['follow:t__nets']);
+    // Taken up by the way that is its step (HeldWay).
+    expect(t.glance.acts.filter(a => a.takes).map(a => [a.aim, a.choice])).toEqual([['t__nets', 'exit:t__weir']]);
   });
   it('is beside no other while its own step is to be taken', async () => {
     const t = await Tiny.start(beside, { horizon: ['inhabitants'], party });
