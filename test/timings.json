@@ -3149,6 +3149,7 @@
     "test/mill-morrow.test.ts": 5706,
     "test/mill-led.test.ts": 8500,
     "test/mill-endings.test.ts": 7200,
-    "test/mill-colours.test.ts": 8344
+    "test/mill-colours.test.ts": 8344,
+    "test/small/who-hears.test.ts": 2800
   }
 }
