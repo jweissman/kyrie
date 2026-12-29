@@ -121,9 +121,9 @@ export class ChoiceList {
   // What is done toward whoever warns (a blow, a coin, a word) is no wait to them: the spiders' Attack read "will not
   // wait for it" (play 9). The warning stands in place of the plain note, one thing said beside the act, never two
   // run out of the row half-said (M22's OR-06: "the way yo… · The rats … wil…").
-  private static marked(c: Choice, screen: Pick<Screen, 'warned' | 'exits'>): Choice {
+  private static marked(c: Choice, screen: Pick<Screen, 'warned' | 'exits' | 'people'>): Choice {
     return c.children ? { ...c, children: c.children.map(k => this.marked(k, screen)) }
-      : Patience.spends(screen, c) ? { ...c, note: Patience.note(screen.warned!.by) } : c;
+      : Patience.spends(screen, c) ? { ...c, note: Patience.note(screen, c.command) } : c;
   }
   // A caster's spells can be prepared from wherever the company is: an hour of study or prayer.
   // What a companion can do with study: spend a level gained, or prepare a different spell.

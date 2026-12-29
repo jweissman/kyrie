@@ -285,7 +285,7 @@ describe('a warning', () => {
     const screen = ScreenModel.build(s.campaign), warned = screen.warned!;
     expect(warned.by).toBe('the wolves');
     const choices = ChoiceList.all(ChoiceList.explore(screen)).filter(c => c.command);
-    const marked = choices.filter(c => c.note?.includes('The wolves will not wait for it'));
+    const marked = choices.filter(c => /^(The wolves will not wait for it|You wait for the wolves)/.test(c.note ?? ''));
     expect(marked.length).toBeGreaterThan(0);
     // What is done toward the wolves themselves (a blow) is no wait to them (play 9: the spiders' Attack was marked).
     const toward = (c: { command?: string }) => c.command!.includes(warned.id!);
@@ -299,7 +299,7 @@ describe('a warning', () => {
     // And the page says how long they will wait (the Banns at Hessel's friction 23), as beasts do: watching, then on
     // the company (round 10, S).
     expect(Narrator.leaf(s.campaign, screen).presence)
-      .toContain(`In ${warned.left} minutes the wolves will be on you.`);
+      .toContain(`Stay, and in ${warned.left} minutes the wolves will be on you.`);
   }, 60000);
 });
 
