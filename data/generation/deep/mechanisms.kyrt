@@ -47,7 +47,7 @@
     State standing blocking "{standing}".
     State broken "{broken}".
     // Broken by main force, unless the purpose says how else it opens (a door that opens to a note, for lore).
-    Change break "{breaks}" from standing to broken needing {!needs}.
+    Change break "{breaks}" from standing to broken needing {!needs}.{!answers}
     // Built back up from above, as whoever promised it would: never from below, walling the builder in.
     Change rebuild "{rebuild}" from broken to standing needing {!builds} at {a}.
   }
@@ -63,7 +63,7 @@
 // ({level}); `spread` each dawn after, a room further up the level toward its way in ({i}: from {from} to {to});
 // `loosedseen` they are met at its upper side ({!scene}); `loosedsign` and are known of at the level's way in {entry}.
 --- loosed
-  Rule {door}_loosed when state({wall}, broken) and at({band}, {from}) and able({band}) and untilLight(clock) == 1 and not (at(party, ?p) and deepLevelOf(?p, {level})) { Retract at({band}, {from}). Assert at({band}, {to}). Set deepMoved({band}) to day(clock). }
+  Rule {door}_loosed when state({wall}, broken){!held} and at({band}, {from}) and able({band}) and untilLight(clock) == 1 and not (at(party, ?p) and deepLevelOf(?p, {level})) { Retract at({band}, {from}). Assert at({band}, {to}). Set deepMoved({band}) to day(clock). }
 --- spread
   Rule {door}_spread{i} when state({wall}, broken) and at({band}, {from}) and able({band}) and deepMoved({band}) < day(clock) and untilLight(clock) == 1 and not (at(party, ?p) and deepLevelOf(?p, {level})) { Retract at({band}, {from}). Assert at({band}, {to}). Set deepMoved({band}) to day(clock). }
 --- loosedseen
@@ -140,9 +140,9 @@
   Query {t}_wronged() means state({works}, {amiss}).
   Query {w}_loose() means state({seal}, broken) and not dead({w}_keeper).
   // Seen on the green, as the company left things below.
-  Observe {t}_well_right at {t}_green as fixture when not dark() and not {t}_wronged() and state({seal}, standing) and not dead({w}_keeper) {!wellright} teaches {w}_mended.
-  Observe {t}_well_ill at {t}_green as fixture when not dark() and not {t}_wronged() and {w}_loose() {!wellill} teaches {w}_mended.
-  Observe {t}_well_healed at {t}_green as fixture when not dark() and not {t}_wronged() and dead({w}_keeper) {!wellhealed} teaches {w}_mended.
+  Observe {t}_sign_right at {t}_green as fixture when not dark() and not {t}_wronged() and state({seal}, standing) and not dead({w}_keeper) {!signright} teaches {w}_mended.
+  Observe {t}_sign_ill at {t}_green as fixture when not dark() and not {t}_wronged() and {w}_loose() {!signill} teaches {w}_mended.
+  Observe {t}_sign_healed at {t}_green as fixture when not dark() and not {t}_wronged() and dead({w}_keeper) {!signhealed} teaches {w}_mended.
   // Asked for once, by whoever keeps the church, in the thanks for its crypt; and never before.
   Relation {t}_asked().
   Rule {t}_crypt_asks when at(party, {t}_shrine) and dead({t}_crypt_foe) and alert({t}_priest) and at({t}_priest, {t}_shrine) and not hostile({t}_priest, party) and not knows(party, {t}_crypt_quiet) and {t}_wronged() says {!asked} teaches {t}_crypt_quiet { Assert {t}_asked(). Assert toldBy(party, {t}_priest, {t}_crypt_quiet). }
@@ -170,6 +170,8 @@
   Rule {w}_said_right when {w}_answered() and not {t}_wronged() and state({seal}, standing) and not dead({w}_keeper) once says {!homeright} teaches {w}_mended { }
   Rule {w}_said_ill when {w}_answered() and not {t}_wronged() and {w}_loose() once says {!homeill} teaches {w}_mended { }
   Rule {w}_said_healed when {w}_answered() and not {t}_wronged() and dead({w}_keeper) once says {!homehealed} teaches {w}_mended { }
+  // Come home from below with the wrong as it was, and without the thing wanted: said once too.
+  Rule {w}_said_still when {w}_answered() and {t}_wronged() and been(party, {spring}) and not knows(party, {w}_mended) and not carries(party, {w}_wanted) once says {!homestill} { }
   Rule {w}_said_amiss when {w}_answered() and {t}_wronged() and knows(party, {w}_mended) once says {!homeamiss} { Decrease standingWith({t}_innkeeper, party) by 1. }
 --- wrongback
   // The thing wanted opens the way home with it, whatever way the company came down to it: a great pipe had let a company
@@ -177,8 +179,43 @@
   Passage {w}_back {!back} is door between {upper} and {lower} taking 3 minutes needing {w}_wanted_kind.
 --- wrongseen
   // The first thing seen of the village, before the green's own scene.
-  Observe {t}_well_amiss at {t}_green as fixture when not dark() and {t}_wronged() {!wellamiss}.
+  Observe {t}_sign_amiss at {t}_green as fixture when not dark() and {t}_wronged() {!signamiss}.
 --- wrongcalls
   // Said on the green by whoever is for hire there to one who comes alone, in place of the village's own call
   // (village.kyrt), and written beside it (VillageFolk).
   Rule {t}_calls_wronged near ?h when {t}_stands(?h, {t}_green) and at(?h, {t}_green) and at(party, {t}_green) and willing(?h, party) and not severalOf(party) and {t}_wronged() once says {!since} { }
+--- wrongworks
+  // The works of a deep place that has none of its own to do a village wrong by: where the makers kept the thing wanted
+  // ({made}), empty until it is laid there, and turned to the wrong again by whoever takes it out.
+  Thing {works} {!made} at {spring} {
+    State empty {!madeempty}.
+    State laid {!madelaid}.
+    Change lay {!madelay} from empty to laid needing {w}_wanted_kind.
+    Change lift {!madelift} from laid to empty.
+  }
+  Place {works}_held {!made} is room within {spring}.
+  Rule {works}_laid when state({works}, laid) and carries(party, {w}_wanted) { Spend {w}_wanted from party. Assert at({w}_wanted, {works}_held). }
+  Rule {works}_lifted when state({works}, empty) and at({w}_wanted, {works}_held) { Retract at({w}_wanted, {works}_held). Assert at({w}_wanted, {spring}). }
+--- wrongtold
+  // Said by the one left behind at the stair's foot ({lost}, town/notice.kyrt), who came down with those who did it: and
+  // what the keeper cannot bear, which they went by.
+  Rule {w}_left_says when {t}_found(party) and together(party, {lost}) and able({lost}) once says {!told} said by {lost} teaches {w}_bane { }
+--- wrongheld
+  // What the keeper cannot bear, brought to the seal while it stands: those behind it go back from the door, and do not
+  // come up through it afterwards (loosed).
+  Relation {w}_held().
+  Rule {w}_holds when at(party, {sealed}) and state({seal}, standing) and holding(party, {bane}) and not benighted(party) once says {!held} { Assert {w}_held(). }
+--- wrongspared
+  // Nothing of it to whoever has the thing wanted with what the keeper cannot bear beside them, and that is seen as well.
+  Relation {w}_spared(member).
+  Rule {w}_spares when ownedItem({w}_wanted, ?m) and memberOf(?m, party) and holding(party, {bane}) and not {w}_touched(?m) once { Assert {w}_spared(?m). }
+  Rule {w}_unmarked when {w}_looks() and memberOf(?m, party) and {w}_spared(?m) and not (memberOf(?n, party) and (fallen(?n) or sorelyHurt(?n))) once says {!changedspared} { Assert {w}_looked(). }
+--- wrongchanged
+  // What the deep did to one of the company, kept in the world and seen at home by whoever was the worse for the wrong,
+  // once: one who did not come back, one sorely hurt, or whoever had the thing wanted from the deep ({w}_touched).
+  Relation {w}_touched(member). Relation {w}_looked().
+  Rule {w}_touches when ownedItem({w}_wanted, ?m) and memberOf(?m, party){!but} once { Assert {w}_touched(?m). }
+  Query {w}_looks() means {w}_answered() and not {t}_wronged() and knows(party, {w}_mended) and not {w}_looked().
+  Rule {w}_missed when {w}_looks() and memberOf(?m, party) and slain(?m) once says {!changedmissing} { Assert {w}_looked(). }
+  Rule {w}_hurt when {w}_looks() and memberOf(?m, party) and (sorelyHurt(?m) or fallen(?m)) and not slain(?m) and not (memberOf(?n, party) and slain(?n)) once says {!changedhurt} { Assert {w}_looked(). }
+  Rule {w}_marked when {w}_looks() and memberOf(?m, party) and {w}_touched(?m) and not (memberOf(?n, party) and (fallen(?n) or sorelyHurt(?n))) once says {!changedtouched} { Assert {w}_looked(). }

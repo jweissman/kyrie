@@ -84,7 +84,11 @@ export interface MechanismWords {
     rebuild: string; words: string; unread: string; read: string; readLabel: string; told: string; needs?: string;
     // Who comes up through it while it stands broken (the dwellers of the room of that role below), and how they are
     // found at its upper side (DeepLoosed).
-    loosed?: { role: string; scene: string; sign?: string } };
+    loosed?: { role: string; scene: string; sign?: string;
+      // Kept from it by what the keeper cannot bear, brought to the seal first (DeepWrong's held).
+      held?: true };
+    // Broken too by the thing its wrong wants, by those behind it (DeepWrong).
+    answers?: string };
   vent?: { found: string; sign: string; night?: string; crawl: string; rungs: string };
   // Its ways shut: flooded, to the roof; sinking, the water on its way down.
   drowned?: { flooded: string; sinking: string; deep: string; going: string; gate: string; gateShut: string;

@@ -459,9 +459,8 @@ Feature: Narration
       its sluice and the Wardens' warning are simulated already, and nobody above ground is told to care. The valley's
       water seen to be wrong in the first minutes, asked for by somebody once the crypt is quiet, named by the aim, its
       price said at the last gate, and known at the well; then the other kinds of deep place, each by lines of its own
-      file. The waterworks is done (OR-13507). A wrong for each of the others, seen on the green as plainly as a dry
-      well: the barrow, every headstone in the churchyard has turned in a night to face the mound, whose king was robbed;
-      the Delvers' mine, a crack goes across the green and is wider each morning, over a gallery that something is still
+      file. The waterworks is done (OR-13507), and the barrow (OR-13509). A wrong for each of the others, seen on
+      the green as plainly as a dry well: the Delvers' mine, a crack goes across the green and is wider each morning, over a gallery that something is still
       digging; the Stone-Singers' halls, the church bell is rung and makes no sound, and no dog barks; the mint, every
       coin in the village has gone smooth on both sides, and the trader weighs them. Each errand is to go
       by the greatest sight of its place, as the key's goes by the ledge over the hall
@@ -487,6 +486,44 @@ Feature: Narration
       down at harvest and did not come up. The well is what the sluice and the last gate make it: dry, full, full of
       something that looks up, or good water. The words are the `wrong` of the waterworks' own file, and the events
       data/generation/deep/mechanisms.kyrt's (DeepWrong), which another deep place's file can fill
+    When: M22-beta, Game
+
+  @OR-13508 @P2 @requirement
+  Scenario: Somebody in the first hour greets a life by its calling
+    Wanted: A life's calling is said to its face by somebody in the first village, unasked, before its first descent, so
+      that a record of the life says who it is of | three tellers of three (cold/tales/2026-12-29-dry-well.md), each given
+      a cleric's record, called him "a traveller": the record never says that he is a cleric
+    How: whoever keeps the village's house looks a stranger over by their calling (town/woods.kyrt, firstLook), and only
+      once addressed; whoever keeps the church of a cleric's own god says nothing of it. What a life is like otherwise is
+      the pages' and creation's (OR-13513)
+    Status: open (29 Dec)
+    When: M22-beta, Game
+
+  @OR-13509 @P2 @requirement
+  Scenario: The barrow under a village has turned its headstones, and what the deep did to a traveller is seen at home
+    Wanted: The five steps for the barrow by the door the waterworks has (OR-13507); two things met on the way down that
+      matter at the last gate; and somebody at home who sees what the deep did to one of the company, once, by how it is
+      with them | the owner, 29 December (asks/2026-12-29-the-tale-told-after.md, DR-545)
+    Spec: test/barrow-wronged.test.ts
+    In: the wrong under the village, by the barrow
+    Test: is seen on the green, and is in the world by an empty hand
+    Test: comes home to the headstones right, and is told so once
+    Test: comes home to the headstones ill, and is told so once
+    Test: comes home to the headstones healed, and is told so once
+    Test: comes home without the horn to headstones still turned, and is told so once
+    Test: is mended by the horn, which stays in the hand it is laid in
+    Test: says beforehand what taking the horn out again would cost, and it costs that
+    Test: has the one left behind say what was done, and what to carry to the last gate
+    Test: keeps the king's men behind the last gate for whoever brings the jar to it, and for nobody else
+    Test: lets the horn break the last gate, for a company with nothing else to
+    Test: has somebody at home see what the deep did to one of the company, once, and tells nobody of it below
+    Test: leaves the hair of whoever has the jar beside them as it was, and that is seen at home too
+    Test: has them see one sorely hurt, or one who did not come back, before the hair of whoever is whole
+    Status: closed (29 Dec, barrow-wrong-1229): the king's horn is gone from the stone hand that held it, and the dead of
+      the village lie awake until it is back. What a wrong's fields had lacked for it, the rest will want: works of its own
+      where the deep place has none (works.made), signs named for no one village's trouble, a thing that is laid down and
+      leaves the company, what the one left behind tells (told), what brought to the seal keeps those behind it in (held),
+      and what the thing does to whoever has it (changed)
     When: M22-beta, Game
 
   @OR-13494 @P3 @requirement

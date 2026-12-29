@@ -620,6 +620,10 @@ unchanged: would a player willingly make a fifth expedition?
 - **A village over the old cisterns has a dry well,** and you are told since when. Whoever keeps the church asks you, once
   the crypt is quiet, to find the Wardens' master key and turn the springs home. The well is afterwards as you left the
   two gates below, and the healer says so (OR-13507).
+- **A village over the king-barrow has had its headstones turned in a night,** every one to face the mound. The old king's
+  horn is gone from its stone hand. The man with the broken leg says who blew it and what to carry to the last gate, and
+  the village is told, once, how you left things. The healer looks you over as well: whoever carried the horn has come home
+  with white hair (OR-13509).
 
 - **The country's footpads are on its roads.** They had kept to the fields beside them, and a company could walk a day
   of road and meet nobody. They stand in the way now, one day in four, by daylight, and say so before they strike: turn

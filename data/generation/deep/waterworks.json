@@ -431,7 +431,7 @@
     },
     "back": "the small door in the bronze gate",
     "warned": "The plate is written across in plain white letters. 'Brann went in to it. Now it looks up out of every bucket. Leave this shut. Edda.'",
-    "well": {
+    "signs": {
       "amiss": "The well at {town} is dry. The bucket lies in cracked mud at the bottom.",
       "right": "The well is full. A pebble dropped in it makes no ripple.",
       "ill": "The well is full. Your own face looks up out of it before you look down.",
@@ -441,10 +441,14 @@
     "asked": "{priest} listens at the trapdoor to the quiet. 'Thank you. Three went on through that wall at harvest. They have locked the water away from our well. {healer} is boiling ditch-water for the sick. Find the Wardens' master key down there, and turn the springs home.'",
     "mended": "The springs run home to the well at {town}.",
     "home": {
+      "still": "'Still dry,' says {healer} from {their} door, and sets down two pails from the ditch.",
       "amiss": "'The well has stopped again,' says {healer} from {their} door. 'I am back to the ditch.'",
       "right": "'I have poured away the ditch-water,' says {healer} from {their} door. 'But that well does not ripple. I have thrown half the lane into it.'",
       "ill": "'I went to draw for the sick,' says {healer} from {their} door. 'It was looking at me before I had the bucket down.'",
       "healed": "'Every one of my sick is up and walking,' says {healer} from {their} door. 'That is good water.'"
+    },
+    "changed": {
+      "touched": "{healer} looks {?m} over by the light. 'Your hand has gone green,' {healer} says. 'Clear to the wrist, where the key lay.'"
     },
     "aims": {
       "tell": "Tell {priest} that the crypt is quiet.",
