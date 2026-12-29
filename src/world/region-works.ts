@@ -187,9 +187,7 @@ export class RegionWorks {
     const history = region.history!, first = history.makers[0]!, s = history.successors;
     const lines = [...RegionRenewal.lines()];
     // Each the field its line makes (OR-8067).
-    lines.push(...history.makers.flatMap((m, i) => [this.told(`history_${m.art}`, i ? `${m.epithet.replace(/^t/, 'T')} made things in this country too, before the folk. ${m.craft} ${m.belief}`
-      : `Before the folk came, ${m.epithet} held this country. ${m.craft} ${m.belief}`),
-    this.told(`history_${m.art}_fate`, `How ${m.epithet} ended: ${m.fate}`)]));
+    lines.push(...history.makers.flatMap((m, i) => Histories.told(m, !i).map(f => this.told(f.id, f.text))));
     // The kingdom came after all of them: cut in the Barrow-Kin's barrow, it did not follow the Water-Wardens alone.
     const before = history.makers.map(m => m.epithet).join(' and ');
     lines.push(this.told('history_successors', `After ${before} came the kingdom of ${s.name}, where the power lay with ${s.were}. It fell to ${s.fall}.`));

@@ -586,6 +586,11 @@ unchanged: would a player willingly make a fifth expedition?
 - **No page for "Wait…" alone.** A room of four rows had turned to a second page that held nothing but the wait, in
   almost every new place. The time mark on the rail asks for how long, as it did (OR-12096).
 
+- **Read the letter in your pack, and whoever you met on the road still waits for your answer.** The letter had taken the
+  place of the four choices (OR-13436), and was told again on the next three pages (OR-13437).
+- **What lies under the old woods was made by one people.** Halls sung out of the rock by the Stone-Singers had marks at
+  the door that told how the Water-Wardens dressed their limestone (OR-13438).
+
 ## Next to land
 
 - **The loop, for whoever looks about:** coming home on one page, the town's page with what you have begun first, and a

@@ -1271,3 +1271,25 @@ Feature: Openings
     Spec: test/features/world/the-hole.pin.test.ts
     In: the hole, staged
     Test: has no dog where it was told gone, and no band's parley for Hob beside his own
+
+  @OR-13436 @P1 @defect
+  Scenario: Whoever is met on the road is answered by the answers to them, and by nothing else that is done meanwhile
+    Wanted: a gatherer was up a tree with dogs under it, with four ways to help her. Her sister's letter read out of the
+      pack first, the four were gone and the letter stood in their place: any act had counted as the answer | the careful
+      reader's cold play, 29 December (v3-16, P50 to P52)
+    Spec: test/small/opening-question.test.ts
+    In: a new game's opening
+    Test: waits for its answer while a thing of the pack is seen to
+    Status: closed (29 Dec, first-rooms-1229): Focusing.after. An act that leads the company off, or a fight, ends it still
+    When: M22-beta, Game
+
+  @OR-13437 @P2 @defect
+  Scenario: What a letter says is told on the page it is read from, and not on the page of who reads it
+    Wanted: the sister's letter stood on four pages running: the pack's, the sheet's, the pack's again and the road's | the
+      careful reader's cold play, 29 December (v3-16, P46 to P49)
+    Spec: test/small/exchange-act.test.ts
+    In: the act an exchange tells
+    Test: is told on the page of whoever carries the thing, in lines, and an act of the place is not
+    Status: closed (29 Dec, first-rooms-1229): SheetTold, for the painted page and the Spectrum alike. Read in a place, it is
+      told once more as the pack is shut, as whatever was done last is
+    When: M22-beta, Game

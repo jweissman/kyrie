@@ -144,9 +144,13 @@ export class Focusing {
     led?: string; heard?: string[]; asking?: string }):
     { focus: Focus; conversation?: Conversation } {
     const { focus, conversation: was, op, event, campaign } = at, schema = op?.schema;
-    // Whoever is met on the road answered: the opening's page of what came of it (OR-2412), unless it is all over.
+    // Whoever is met on the road answered: the opening's page of what came of it (OR-2412), unless it is all over. Any
+    // other act (a letter read out of the pack) leaves its page as it was, unless it took the company from it: the
+    // answers to a gatherer up a tree had gone with her sister's letter read (OR-13436).
     if (focus.kind === 'opening') {
-      return { focus: campaign.running ? { ...this.unarmed(focus), answered: true } : this.place };
+      const own = !!focus.told.meeting?.choices.some(c => c.command === at.command);
+      return { focus: !campaign.running ? this.place : own || at.moved || at.fought
+        ? { ...this.unarmed(focus), answered: true } : this.unarmed(focus) };
     }
     if (at.moved || at.fought || !campaign.running || schema === 'take_leave') { return { focus: this.place }; }
     const comer = this.comer(op, event, campaign);
