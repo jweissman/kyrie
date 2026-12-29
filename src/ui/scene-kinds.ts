@@ -14,9 +14,11 @@ import { Commissioned } from './commissioned';
 // plain kind (a hall, a passage, a shop) gives way to its level's or site's where that has one.
 // owner: a kind its words name by whose room it is ("the necromancer's study"), not lowered as a possessor.
 // parts: how its own rooms of a kind are painted (a barrow's chamber, its passage, its stair), not as any hall's.
+// with: a word its id must hold besides (a gate that is a shop is a village's, where its trader's cart stands: a gap in
+// a paling had been a castle's broken arch, OR-13430). lands: its ground in some terrains, where that is its own.
 export interface SceneKind {
   kind: string; words: string[]; ground?: string[]; room?: string[]; plain?: boolean; owner?: boolean;
-  parts?: Record<string, string[]>;
+  parts?: Record<string, string[]>; with?: string; lands?: Record<string, string[]>;
   // Its ground was painted only by old masters (Commissioned): not painted from the open by its kind, but by what it
   // lies in (its site, its land).
   unpainted?: boolean;
@@ -71,10 +73,12 @@ export class SceneKinds {
   static named(place: PlaceRef, parent?: string): Named | undefined {
     // A name that says only a plain kind gives way to an id that says more ("Thornhaven Hall", s1_manor, is a manor).
     let plain: Named | undefined;
-    for (const words of [this.words(place.name), this.ownId(place.id, parent)]) {
+    const own = this.ownId(place.id, parent);
+    for (const words of [this.words(place.name), own]) {
       const cut = words.findIndex(w => this.prepositions.has(w)), at = cut < 0 ? words.length : cut;
       const said = words.flatMap((w, i) => {
-        const kind = this.kinds.find(k => k.words.includes(w)), plain = !!kind && this.generic.has(kind.kind);
+        const kind = this.kinds.find(k => k.words.includes(w) && (!k.with || own.includes(k.with)));
+        const plain = !!kind && this.generic.has(kind.kind);
         if (!kind || (plain && i > at)) { return []; }
         // Before the preposition the later word ranks first; after it, the earlier.
         const order = i < at ? at - i : i;
@@ -121,6 +125,6 @@ export class SceneKinds {
       .filter(([, l]) => l)) as Record<string, string[]>;
     const lost = !!k.ground?.length && !Commissioned.only(k.ground).length;
     return { ...k, ground: Commissioned.kept(k.ground), room: Commissioned.kept(k.room), ...parts ? { parts } : {},
-      ...lost ? { unpainted: true } : {} };
+      ...k.lands ? { lands: Commissioned.lists(k.lands) } : {}, ...lost ? { unpainted: true } : {} };
   }
 }

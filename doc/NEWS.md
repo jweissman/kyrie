@@ -523,7 +523,8 @@ unchanged: would a player willingly make a fifth expedition?
   (OR-13421, OR-13422).
 - **The village is left by its gate, and come home to by it.** The roads, the old roads out to the marches, the open
   country and the paths into the wild leave from beside the trader; the green keeps the ways of the village alone, which
-  fit one question (OR-13419).
+  fit one question (OR-13419). The gate is painted as a field's gate on a lane, a hamlet's track, a shore or a fen's
+  landing, by its country, where it had been the arch of a ruined keep (OR-13430).
 - **A talk is left by the × in the corner,** and by Escape: on the Spectrum a cross in the line at the foot, in the
   terminal its back. "Leave it there…" had been one of every page's four rows; a talk now has four things to say, and
   what the aim does next stands among them (OR-9744, DR-332).

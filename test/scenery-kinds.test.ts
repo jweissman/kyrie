@@ -89,6 +89,23 @@ describe('the painting of a place', () => {
     expect(['grove', 'forest', 'gale', 'herd']).not.toContain(market);
     expect(['bridge', 'idyll']).not.toContain(Scene.seen(gate));
   });
+  // OR-13430 (29 December): the gate a life's first village is left by, told as a gap in a paling with a trader's cart
+  // beside it, had been the broken arch of a ruined keep. A walled town's gate, and a castle's, are as they were.
+  it('is of a village\'s gate by the country it opens on, at every hour and season, and of no castle or keep', () => {
+    const village: PlaceRef = { id: 'region__s1', name: 'Grovewatch', kind: 'settlement' };
+    const at = Scene.of(Scene.room('region__s1_shop', 'the gate of Grovewatch'), [village]);
+    const shown = (terrain: string, season: string, weather: string, daylight: string) => Scenery.seen({ ...at, weather,
+      region: { ...at.region, terrain }, expedition: { daylight }, date: { short: '', long: `the 1st; ${season}` } } as
+      unknown as Screen) ?? 'none';
+    const drawn = (terrain: string) => new Set(['spring', 'summer', 'autumn', 'winter'].flatMap(season =>
+      ['fair', 'rain', 'fog', 'snow'].flatMap(weather => ['day', 'evening', 'night'].map(daylight =>
+        shown(terrain, season, weather, daylight)))));
+    for (const terrain of ['forest', 'mountain', 'frost', 'marsh']) {
+      expect([...drawn(terrain)].filter(p => !/-lane|hamlet|village|coast|tundra|reed|bog/.test(p))).toEqual([]);
+    }
+    expect(shown('forest', 'summer', 'fair', 'day')).toBe('scene-meadow-lane');
+    expect(Scene.seen(Scene.room('region__s4_gate', 'the gate of Orlay'))).toMatch(/gate|castle|keep/);
+  });
   it('is of what lies under a town by what it is, and of no grotto, library or well', () => {
     const cellar = Scene.seen(Scene.room('region__s2_u_cellar', 'the corn-store cellar', under));
     expect(['scene-cellar', 'scene-salt-warehouse']).toContain(cellar!);
