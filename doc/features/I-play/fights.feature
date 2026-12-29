@@ -1734,5 +1734,24 @@ Feature: Fights that cost
       them, and none ends with nothing spent | the owner, 29 December (asks/2026-12-29-playtest.md, DR-547)
     How: doc/design/asperity.md; the crypt's tables of foes first (town/village.kyrt), then the roads and the deep's
       first level
+    Spec: test/small/worth-fighting.test.ts
+    In: a fight worth having
+    Test: is one with two of the four, and one that could be the end of the company
+    Status: closed (29 Dec, asperity-1229): a fight reckoned slight or fair with fewer than two of the four is told in a
+      line (FightShown, Stakes). Every foe of the crypt, and every beast and dead thing of the roads, has a way past it but
+      a blow: a calling's own, or a day's food thrown to a beast. The deep's bands had theirs. Counted by
+      scripts/first-hour-fights.ts over the four countries of the site, a warrior's eighty moves in each: of 32 fights, 18
+      were put on a page and 14 of those had two of the four; now 17 are, and all 17 have. That none ends with nothing
+      spent is OR-13506 (DR-564)
+    When: M22-beta, Game
+
+  @OR-13506 @P2 @requirement
+  Scenario: A fight put to the player spends something
+    Wanted: Of the 17 fights put to a warrior in the site's four countries, nine ended with no wound, no spell and nothing
+      of the day's drawn on: the crypt's in all four, each over in a round. The crypt's foes are a risk to a thief, a mage
+      and a cleric alone, and cannot be stronger and still be beaten by them, so a warrior needs something else to pay
+      with: the light, the hour, a thing had only of the living beast | split from OR-13520, asperity-1229, 29 December
+      (DR-547, DR-564)
+    How: data/generation/town/village.kyrt; scripts/first-hour-fights.ts --village
     Status: open (29 Dec)
     When: M22-beta, Game
