@@ -443,7 +443,7 @@ export class ActionFeedbackView {
     const old = this.standing(event, before), now = new Set(after.choices.map(c => c.id));
     const arose = ActionFeedbackView.aims(before, after, ActionFeedbackView.errands(campaign, before, after));
     const { aims, offered, offeredIds, amended } = arose, taken = this.begun(campaign, before, arose.taken);
-    const battleResult = FightFates.ended(event.combat, before, after);
+    const battleResult = FightFates.ended(event.combat, before, after, names);
     // A try or a search that turns up nothing says so, rather than leaving the player to wonder.
     const quiet = ActionFeedbackView.probes.includes(action.schema ?? '') && action.schema !== 'search' && !learned.length && !changed.length
       && !combat.length && !RuleWords.said(event).length;

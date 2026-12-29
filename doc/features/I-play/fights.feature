@@ -1562,3 +1562,27 @@ Feature: Fights that cost
       with a lone foe of a name or a painting of their own who stands in the way of the aim followed (FightShown), as the
       page, the terminal and the runner alike have it; in fifteen lives of the village it took two to four presses
     When: M22-beta, Game
+
+  @OR-13462 @P2 @defect
+  Scenario: A fight's page calls a foe by a short name, and says a thing once
+    Wanted: "The dead cat of the bone-house" had stood in every line of its fight, under a head that says the bone-house, and
+      cut the row that aims at it on a phone; "Coming up: You, You, The dead cat of the bone-house, Giles Hale"; "You unhurt ·
+      Giles Hale unhurt" after "without a wound"; and "Isot candlelit." at the foot | the cat's fight photographed at 1280 and
+      390, 29 December (DR-539)
+    Spec: test/small/foregone-fight.test.ts
+    In: a foregone fight
+    Test: calls a foe named by the place it is met in without it there, and says once that nobody was hurt
+    Status: closed (29 Dec, first-fight-1229): one named by the place the company stands in is called without it, in its fight
+      and in what is told of it there (BandNames.there), and by the whole name elsewhere; "Coming up: you twice, the dead cat,
+      Giles Hale"; no cost where nobody was hurt; the Spectrum's line of conditions leaves out a light carried
+    When: M22-beta, Game
+
+  @OR-13463 @P3 @defect
+  Scenario: What a skill tells of the dead is not said of every creature of the kind
+    Wanted: "Giles Hale's rites of the dead: cats are the worse for radiant." | the same photographs, 29 December
+    Spec: test/small/foregone-fight.test.ts
+    In: a foregone fight
+    Test: calls a foe named by the place it is met in without it there, and says once that nobody was hurt
+    Status: closed (29 Dec, first-fight-1229): "rotting cats are the worse for radiant harm", by the word the variation is told
+      by (FoeLore, KindTold.varied)
+    When: M22-beta, Game

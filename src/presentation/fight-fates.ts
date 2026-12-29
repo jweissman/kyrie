@@ -17,12 +17,14 @@ interface Company { party: readonly { id: string; name: string; hp: number }[] }
 export class FightFates {
   // How a fight ended, and who in the company fell in it: of several in one command, the last (OR-8701: a first fight
   // won had said so of a command whose next was lost).
-  static ended(events: readonly CombatEvent[], before: Company, after: Company): string | undefined {
+  // state: its fighters, as they were called in it.
+  static ended(events: readonly CombatEvent[], before: Company, after: Company, state: BattleState):
+    string | undefined {
     const ended = events.findLast(e => e.type === 'end');
     if (ended?.type !== 'end') { return undefined; }
     const down = this.downed(events, before, after).downed;
     const said = this.told(events, before, after).fates?.told ?? (down ? Narration.downed(down) : '');
-    return `${ended.outcome === 'fighters' ? FightEnd.won(ended) : ended.outcome === 'escaped' ? ended.fled?.team === 'goblins'
+    return `${ended.outcome === 'fighters' ? FightEnd.won(FightEnd.over(ended, state)) : ended.outcome === 'escaped' ? ended.fled?.team === 'goblins'
       ? 'Your opponent flees, and the ground is yours.' : 'You are clear of the fight.'
       : ended.outcome === 'goblins' ? ended.reason === 'yielded' ? 'You are beaten, and yield.' : 'The fight is lost.'
         : 'The fight ends with neither side the better.'}${said ? ` ${said}` : ''}`;

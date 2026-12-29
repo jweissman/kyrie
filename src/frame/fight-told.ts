@@ -1,6 +1,7 @@
 import type { CombatScreen, CombatantRow, Screen } from '../presentation/screen-types';
 import type { Danger } from '../presentation/danger-sense';
 import { Words } from '../presentation/words';
+import { Counted } from '../counted';
 import { RoundsTold } from '../ui/rounds-told';
 
 // What a fight tells, in the order it is told, composed once by the engine for every dress (OR-11900: the painted page
@@ -77,7 +78,18 @@ export class FightTold {
   static order(combat: Pick<CombatScreen, 'order' | 'time' | 'outcome'>): FightPart | undefined {
     const names = combat.outcome ? [] : combat.order.map(n => Words.upper(n));
     return names.length < 2 ? undefined : { kind: 'order', label: combat.time ? 'Coming up' : 'This round',
-      text: names.slice(0, 4).join(', '), names };
+      text: this.next(names.slice(0, 4)), names };
+  }
+  // In a line of words: "Coming up: you twice, the dead cat, Giles Hale", which had read "You, You, The dead cat of the
+  // bone-house, Giles Hale" (OR-13462).
+  private static next(names: readonly string[]): string {
+    const turns = names.flatMap((n, i) => n === names[i - 1] ? [] : [{ n, many: this.run(names, i) }]);
+    return turns.map(({ n, many }) => `${n.replace(/^(?:The|You)\b/, w => w.toLowerCase())}${many < 2 ? ''
+      : many === 2 ? ' twice' : ` ${Counted.words[many]} times`}`).join(', ');
+  }
+  private static run(names: readonly string[], from: number): number {
+    const end = names.findIndex((n, i) => i > from && n !== names[from]);
+    return (end < 0 ? names.length : end) - from;
   }
   // The foe whose blow falls next on the company, in active time: said on that foe, by every dress.
   static threat({ time, outcome }: Pick<CombatScreen, 'time' | 'outcome'>): string | undefined {

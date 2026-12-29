@@ -246,7 +246,11 @@ export class CombatModel {
     // What it cost is what the command's fights cost (told: each fight's record, the one fought last among them), as
     // it ends (impatient-presser-v3-3, P100-P106: Wenna's second wind against the slump, 7 to 13, said "unhurt" at the
     // end of the blasting charge's fight that followed it; OR-10301).
-    return { ...built, after, ...built.cost ? { cost: this.cost(told, battle.state) } : {} };
+    const { cost, ...rest } = built, ended = told.findLast(e => e.type === 'end');
+    // Won "without a wound", it cost nothing, and is not said over again a name at a time (OR-13462).
+    const spent = cost && !(ended?.type === 'end' && ended.unhurt && !FightChange.wounded(told, battle.view.combatants
+      .filter(f => f.team === 'fighters').map(f => f.id)));
+    return { ...rest, after, ...spent ? { cost: this.cost(told, battle.state) } : {} };
   }
   // One fight's experience told once, though it is paid in two parts, for those who fell and for those who yielded
   // (Overcome.award): "each gain 22 experience" and "each gain 165 experience" had stood one under the other with no
