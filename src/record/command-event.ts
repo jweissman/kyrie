@@ -57,8 +57,9 @@ export interface CampaignEvent {
   // The places its telling named (ToldNames, ToldPlaces, OR-10202): the leads it gave, kept as told.
   places?: string[];
   // Of a journey's last leg as the journey returns it, never kept: what its legs before brought (see Travel.way);
-  // kept: what a leg did to the company, never held for a look.
-  way?: { text: string; kept?: true; consequences?: ActConsequence[] }[];
+  // kept: what a leg did to the company, never held for a look. taught: words that taught the company something it did
+  // not know, by what they were made from (TaughtInPassing), told whatever the room.
+  way?: { text: string; kept?: true; taught?: string; consequences?: ActConsequence[] }[];
   // Of a word said as its talk opened, at one press (FourAsks), as the session returns it, never kept: what the talk's
   // opening told, a greeting, or the question the one spoken with put (OR-10820; see Spoken.greeted).
   greeted?: Pick<CampaignEvent, 'voiced' | 'perceptions' | 'unsaid'>;

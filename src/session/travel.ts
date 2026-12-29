@@ -14,6 +14,7 @@ import { ArrivalAttention, type Attention, type AttentionReason } from '../prese
 import { ActionFeedbackView } from '../presentation/action-feedback';
 import { SeenPerceptions } from './seen-perceptions';
 import { ToldConsequences } from '../presentation/told-consequences';
+import { TaughtInPassing } from '../presentation/taught-in-passing';
 
 // A journey made: each leg as it was done (its command and what came of it), and why it stopped where it did.
 // passed: what came on a leg that asked nothing of the player and so did not stop it, in the words a stop would
@@ -28,8 +29,9 @@ export interface Journeyed {
 }
 // at: where on the way the world's words were said, for a telling of a leg passed (GR-07).
 // kept: what the leg did to the company (a light burnt out, a ration eaten), said whatever the room.
+// taught: what words that taught the company something were made from, said whatever the room (TaughtInPassing).
 // consequences: what of the leg's the line tells, so that no toast says it again (Toasts).
-export interface Brought { text: string; own?: true; at?: string; kept?: true;
+export interface Brought { text: string; own?: true; at?: string; kept?: true; taught?: string;
   consequences?: CampaignEvent['consequences'] }
 // How the company stands before a leg and after it: its hurts, and whether it is weary, hungry or out at night.
 // unlit: under the ground with no light to see by (benighted), where what lies in wait is not seen. asked: who of
@@ -132,11 +134,19 @@ export class Travel {
   // What the world said on a leg passed is said with where it was said: Gatesend's thanks, told as the journey ended on
   // the Reedbridge road, had read as if said there (GR-07, S3-0's warrior step 50).
   static way(done: Journeyed): NonNullable<CampaignEvent['way']> {
-    return done.legs.flatMap((l, i) => i < done.legs.length - 1
-      ? (l.told ?? []).map((b, n, all) => ({
-        text: b.at && b.at !== all[n - 1]?.at ? this.placed(b.at, b.text) : b.text, ...b.kept
-        ? { kept: true as const } : {}, ...b.consequences ? { consequences: b.consequences } : {} }))
+    return done.legs.flatMap((l, i) => i < done.legs.length - 1 ? this.said(l.told ?? [])
       : this.found(l).map(text => ({ text })));
+  }
+  // Of it, what a leg taught, for the page, which keeps the rest with each leg (Frame.travel).
+  static taught(campaign: Campaign, event: CampaignEvent, to: string): NonNullable<CampaignEvent['way']> {
+    const at = this.named(campaign, to);
+    return this.said(TaughtInPassing.of(campaign, event)
+      .map(l => ({ text: l.text, taught: l.source, ...at ? { at } : {} })));
+  }
+  private static said(told: readonly Brought[]): NonNullable<CampaignEvent['way']> {
+    return told.map((b, n) => ({ text: b.at && b.at !== told[n - 1]?.at ? this.placed(b.at, b.text) : b.text,
+      ...b.kept ? { kept: true as const } : {}, ...b.taught ? { taught: b.taught } : {},
+      ...b.consequences ? { consequences: b.consequences } : {} }));
   }
   // Why a journey stopped, for the line that says it (Glance.came), with the rule whose words those were.
   static why(done: Journeyed): { stopped?: string; by?: string } {
@@ -146,8 +156,9 @@ export class Travel {
   // What a leg brought that its own telling does not tell (water gone round): for a telling of every leg's own.
   static found(leg: Journeyed['legs'][number]): string[] { return (leg.told ?? []).filter(b => !b.own).map(b => b.text); }
   // Where, and what, as one sentence, and where once for all that was said there: "At the landing: Caelynn calls you
-  // over. At the landing: ‘…’" had been a log read aloud (OR-11198).
+  // over. At the landing: ‘…’" had been a log read aloud (OR-11198). Words that name the place say it themselves.
   private static placed(at: string, text: string): string {
+    if (text.toLowerCase().includes(at.toLowerCase())) { return text; }
     return `At ${at}, ${/^(?:An?|The|You|Your|It|There|In|On) /.test(text) ? text.charAt(0).toLowerCase() + text.slice(1) : text}`;
   }
   // What a leg's own telling tells that it brought: what ran out on it, then the world's words said on it, then what
@@ -155,11 +166,15 @@ export class Travel {
   // lasting), never an update of the log's. A journey told by its last leg alone had eaten two rations of three
   // without a word.
   private static brought(campaign: Campaign, event: CampaignEvent, to: string): { told?: Brought[] } {
-    const at = this.named(campaign, to);
+    const at = this.named(campaign, to), where = { own: true as const, ...at ? { at } : {} };
+    const lessons = TaughtInPassing.of(campaign, event), taught = new Set(lessons.map(l => l.source));
+    const words = RuleWords.said(event).map(p => ({ p, source: `rule:${p.id.split('@')[0]!}` }))
+      .map(({ p, source }) => ({ text: p.text, ...where, ...taught.has(source) ? { taught: source } : {} }));
     const ended = ToldConsequences.owed(event).filter(c => c.kind === 'condition' && !c.gained);
     const told = [...ActionFeedbackView.lapses(campaign, event)
       .map(text => ({ text, own: true as const, kept: true as const, consequences: ended })),
-      ...RuleWords.said(event).map(p => ({ text: p.text, own: true as const, ...at ? { at } : {} })),
+      ...words, ...lessons.filter(l => !l.source.startsWith('rule:'))
+        .map(l => ({ text: l.text, ...where, taught: l.source })),
       ...[...ToldConsequences.of(campaign, event), ...ToldConsequences.lasting(campaign, event)]
         .filter(l => !('update' in l && l.update))
         .map(l => ({ text: l.text, own: true as const, kept: true as const,

@@ -76,6 +76,11 @@ export class Spoken {
   static voiced(campaign: CampaignView, v: Voiced) {
     return v.delivery ? { text: v.text, ...this.delivery(campaign, v.actor, v.text, v.delivery) } : RuleWords.voiced(v);
   }
+  // What a journey's legs before its last brought (Travel.way): what they taught as a revelation is, never held.
+  static passed(way: ActionFeedback['way'] = []): ExchangeLine[] {
+    return way.map(({ kept, taught, ...l }) => ({ ...l, ...taught ? { source: taught, passed: true as const } : {},
+      kind: taught ? 'revelation' : kept ? 'change' : 'event' }));
+  }
   // Only the response belongs to a topic's speaker. A greeting, an interruption or a bystander's
   // words in the same exchange keep their own speaker. A repeated answer may be a narrated reminder.
   static reply(campaign: CampaignView, action: Operator | undefined, event: CampaignEvent, text: string) {
