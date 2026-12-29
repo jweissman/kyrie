@@ -6,7 +6,8 @@ import { TalkFocus } from '../presentation/talk-focus';
 import { Paging } from './paging';
 
 interface Asks<T> { said: T[]; later: T[]; spent: boolean; trade: T[]; promised?: T[] | undefined }
-export interface Shown<T> { shown: T[]; at: number; pages: number }
+interface Ordered { order: (Choice | 'trade')[]; own: Choice[] }
+export interface Shown<T> { shown: T[]; at: number; pages: number; own?: true }
 // What can be said in a talk, in its order, a page at a time (TalkQuestion).
 export class TalkPages {
   // The few that lead, each once: what somebody was turned to for, then the rest in their order; and what lowers a
@@ -18,14 +19,14 @@ export class TalkPages {
   }
   // What Trade bears a colour with stands among the few that bear one, their care first of all, and what lowers their
   // prices before it (Knowing.cheaper).
-  static fronted(salient: Choice[], { care, cheaper }: { care: Choice[]; cheaper: Choice[] },
+  private static fronted(salient: Choice[], { care, cheaper }: { care: Choice[]; cheaper: Choice[] },
     bearing: (c: Choice) => boolean): (Choice | 'trade')[] {
     const [coloured, plain] = [true, false].map(b => salient.filter(c => !care.includes(c)
       && (bearing(c) || cheaper.some(x => x.id === c.id)) === b));
     return [...care, ...coloured!, 'trade', ...plain!];
   }
   // The rest of an earlier answer (SpeechOwed.past): after what has not been asked, before what only says itself again.
-  static after(past: Choice[], asked: string[], asks: (Choice | 'trade')[]): (Choice | 'trade')[] {
+  private static after(past: Choice[], asked: string[], asks: (Choice | 'trade')[]): (Choice | 'trade')[] {
     const at = asks.findLastIndex(c => c === 'trade' || !this.spent(asked, c)) + 1;
     return [...asks.slice(0, at), ...past, ...asks.slice(at)];
   }
@@ -73,18 +74,58 @@ export class TalkPages {
       ?? free.find(c => hues(c).every(h => others[first.indexOf(c)]!.includes(h)));
     return [...first.filter(c => c !== out), 'trade', ...out ? [out] : [], ...order.slice(n).filter(c => c !== 'trade')];
   }
+  // The company's own words (TalkFocus.own) under one row where the talk has no room for them all, in the place of the
+  // last of them: after all there is to ask, and before what was asked already. A keeper's first talk had run to five
+  // pages, with a rotten door-bar and a jest between the questions (OR-13406).
+  static readonly own: Choice = { id: 'talk:own', label: 'Something of your own…', tone: 'person',
+    command: 'focus:ask:talk:own' };
+  private static folded(order: (Choice | 'trade')[], room: number, asked: string[]): Ordered {
+    const own = order.filter((c): c is Choice => TalkFocus.own(c) && !this.spent(asked, c));
+    if (own.length < 2 || order.length <= room) { return { order, own: [] }; }
+    return { order: order.flatMap(c => c === own.at(-1) ? [this.own] : own.includes(c as Choice) ? [] : [c]), own };
+  }
+  // All there is to say to them, in its order: Trade after the few where it leads, among them where it bears a colour.
+  static ordered(said: Record<'salient' | 'more' | 'past' | 'care' | 'cheaper', Choice[]>,
+    how: { asked: string[]; room: number; leads: boolean; bears: boolean; bearing: (c: Choice) => boolean }): Ordered {
+    const { salient, more, past } = said, { asked, room } = how;
+    const asks = how.leads && how.bears ? [...this.fronted(salient, said, how.bearing), ...more]
+      : [...salient, ...how.leads ? ['trade' as const] : [], ...more];
+    return this.folded(TalkFocus.unforced(this.after(past, asked, asks), room, asked), room, asked);
+  }
+  // The rows left beside the answers they wait on (room), the rest waiting with them: the care they were turned to for
+  // (sought); what a colour promised; else what the company needs of them; else what the talk leads with
+  // (TalkWeight.leading: back from below, a trader asked what the company had wanted there, and what she had kept to
+  // herself was on the second page of three). None of these, the page is the answers' own.
+  static promised(said: (Choice | 'trade')[], [sought, care]: [Choice[], Choice[]], { hues, leading = [], room }: {
+    hues: (c: Choice | 'trade') => string[]; leading?: string[] | undefined; room: number }): (Choice | 'trade')[] {
+    const led = said.filter(c => c !== 'trade' && !!c.command && leading.includes(c.command));
+    const first = [...sought, ...said.filter(c => hues(c).length), ...care, ...led];
+    return first.length ? [...new Set([...first, ...said])].slice(0, room) : [];
+  }
   // What gives its place to nothing: their care, and what pays.
   static kept(care: Choice[], paying: string[] | undefined, c: Choice | 'trade'): boolean {
     return c !== 'trade' && (care.includes(c) || TalkFocus.kept(c, paying ?? []));
   }
   // The page shown: spent, with nothing new in it (rested); or beside an answer owed (waits), what is promised alone;
   // else as many as there is room for. lead: asking them to go on stands over the first.
-  static of<T>(at: { page: number; room: number; lead: number }, asks: Asks<T>): Shown<T> {
-    if (asks.spent) { return this.rested(asks.later, at.room, at.page, asks.trade); }
+  // Beside an answer owed with nothing that leads, the rows it leaves but one are the first of what else there is to
+  // say, and the last is the turn to the rest.
+  // own: the company's own words, where the row they are under is pressed: three of them and Back, and the rest once
+  // one of those is said.
+  static of<T>(at: { page: number; room: number; lead: number }, asks: Asks<T>, own?: T[]): Shown<T> {
+    if (own?.length) { return { shown: own.slice(0, 3), at: at.page, pages: 1, own: true }; }
+    if (asks.spent) { return this.rested(asks.later, at.room, at.page, this.beside(asks, at.room)); }
     if (asks.promised) {
-      return asks.promised.length ? { shown: asks.promised, at: 0, pages: 1 } : this.rested(asks.later, 3, at.page);
+      return asks.promised.length ? { shown: asks.promised, at: 0, pages: 1 }
+        : this.rested(asks.later, 3, at.page, asks.said.slice(0, at.room - 1));
     }
     return Paging.of(asks.said, at.room + at.lead, at.page, { lead: at.lead });
+  }
+  // What stands by the leave of a talk with nothing new in it: a shopkeeper's Trade; and, where there is a row for it,
+  // what would have a last page to itself (a priestess's Trade, once she had been asked everything: OR-13406).
+  private static beside<T>({ later, trade }: Asks<T>, room: number): T[] {
+    const rest = later.filter(c => !trade.includes(c)), per = Math.max(1, room - 1);
+    return rest.length > per && rest.length % per === 1 && trade.length < room - 2 ? [...trade, rest.at(-1)!] : trade;
   }
   // A talk with nothing new in it: its first page the leave alone, what can be asked again on the pages after.
   // lead: what stands on that first page all the same, and on none after (a shopkeeper's Trade).

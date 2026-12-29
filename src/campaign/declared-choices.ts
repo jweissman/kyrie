@@ -1,6 +1,7 @@
 import { EntityIndex, type Module } from 'kyr-lang';
 import type { Creature } from '../creature';
 import { Roles } from '../ports/roles';
+import { RegionIds } from '../region-ids';
 
 // A choice a rule offers a member (a perk, a feat) by the id the module declares it by: canon__far_seeing where the
 // canon is installed beside the region, t__far_seeing in a fragment (OR-8123: perkOpen and featOpen had named the
@@ -23,5 +24,5 @@ export class DeclaredChoices {
       [...c.traits ?? [], ...[Roles.perk(c.role) ?? []].flat()].filter(id => declared.get(id)?.type === 'perk')]);
   }
   // The catalog's id of a declared one: what follows its installation's prefix.
-  static bare(id: string): string { return id.split('__').at(-1)!; }
+  static bare(id: string): string { return RegionIds.bare(id); }
 }

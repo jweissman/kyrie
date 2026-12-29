@@ -51,6 +51,8 @@ export class RegionIds {
   }
   // The adventure an aim leads on into from its door, by its installation: that of the road in (Frontier.roadOn).
   static onward(aim: string): string | undefined { return /^link(p\w+?)(?:way)?__onward$/.exec(aim)?.[1]; }
+  // What a declared thing is called in the text that declares it: what follows its installation's prefix.
+  static bare(id: string): string { return id.split('__').at(-1)!; }
   // The module installed for a province.
   static install(id: string): string { return `p${id}`; }
 }

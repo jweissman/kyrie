@@ -585,7 +585,15 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
     How: acceptance: over the site's four countries no keeper of the village has more than two pages at a first meeting;
       who would come along, where there is to go and what is bought stand on the first; the rest is had once the company
       has been below, or folds under one row
-    Status: open (28 Dec)
+    Spec: test/keeper-topics.test.ts
+    In: what a keeper of the village is asked
+    Test: is who would come along, then what is bought, till the company has been below
+    Status: closed (29 Dec, topics-1229): over the four countries, for eight lives, every keeper has one page as they are
+      first turned to, and two at the most once they have been asked things. The news, the shrine's lack and its
+      bell, how the store keeps and what the old folk say wait till the company has been below (holdsTongue), and then
+      stand on the first page of the next talk (TalkWeight.leading). A lesson, and what brings round a cold house, are had
+      under Trade; the company's own words stand under one row (Something of your own…). After a first return the smith
+      has one page, the trader two or three, the priestess three, and the healer three, or four for two lives of the eight
     When: M22-beta, Game
 
   @OR-13410 @P2 @defect

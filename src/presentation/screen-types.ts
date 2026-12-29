@@ -384,6 +384,9 @@ export interface Screen {
   // The questions a lead sent the company to ask (the notice's "ask Holgar for the key"): whoever is to be asked is led
   // for it (see TalkWeight.sought, Affordances).
   sought?: string[];
+  // The questions a talk leads with (OR-13406): what somebody kept to themselves till the company had been below, open
+  // now, and then who would come along, while the company is short of hands (TalkWeight).
+  leading?: string[];
   // Whom and what the company's aims and family name (people, places, ways): met and gone to first (see Stakes).
   aimed?: string[];
   // mealAt: the watch the next ration is eaten at (a day apart after it), for what a journey would cost of them.

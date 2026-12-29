@@ -554,6 +554,10 @@ unchanged: would a player willingly make a fifth expedition?
   if it were for sale, and a night spent hurt says that the wounds were bound. Whoever speaks to everybody first takes
   thirty-seven presses, and that is still the number to bring down (OR-13283, OR-12946, OR-12947).
 
+- **A keeper of the village is asked first for what an adventure needs:** who would come along, where there is to go, and
+  Trade, on one page as they are met, where the healer's talk had run to five. What else they know waits till you have
+  been below, and is on the first page when you are back (OR-13406).
+
 ## Next to land
 
 - **The loop, for whoever looks about:** coming home on one page, the town's page with what you have begun first, and a
