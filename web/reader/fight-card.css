@@ -88,6 +88,7 @@
 /* Several of one kind have one plate: the second faces the other way and the third stands closer, so that a band is not
    one picture three times over. (scale and not transform, which a blow moves.) */
 .fight .foes .fighter:nth-child(even) .face.whole img { scale: -1 1; }
+.fight .fighter .face.mirrored img { scale: -1 1; }
 .fight .foes .fighter:nth-child(3n) .face.whole img { scale: 1.32; transform-origin: 62% 30%; }
 .fight .foes .fighter:nth-child(6n) .face.whole img { scale: -1.32 1.32; transform-origin: 50% 30%; }
 /* A blow lands on the likeness, which is thrown back under it and comes to rest, further for a heavy one: no colour, and

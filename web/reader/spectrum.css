@@ -155,8 +155,8 @@
 /* A low card has fewer lines: whom it goes for and not what that costs, which the log says of them together, or what it
    is under. */
 .zx-foes.brief :is(.zx-foe-harm, .zx-foe-next, .zx-foe-line, .zx-foe-marks ~ .zx-foe-at) { display: none; }
-/* Several of one kind have one plate: every second one faces the other way. */
-.zx-foe:nth-child(even) .zx-sprite { transform: scaleX(-1); }
+/* Several of one kind have one plate: every second one faces the other way. So does a double, as a glass shows it. */
+:is(.zx-foe:nth-child(even), .zx-foe.mirrored) .zx-sprite { transform: scaleX(-1); }
 .zx-hit { position: absolute; left: 0; right: 0; bottom: 0; text-align: center; color: var(--zx-bright);
   background: var(--zx-paper); }
 .zx-hit[data-step="3"], .zx-hit[data-step="4"] { color: var(--zx-ink); }

@@ -39,7 +39,8 @@ class Dresses {
   static readonly fighter = (id: string, over: Partial<CombatantRow>): CombatantRow => ({ id, name: id, line: id, hp: 9,
     maxHp: 9, mana: 0, maxMana: 0, statuses: [], acting: false, down: false, ...over });
   static readonly foe = Dresses.fighter('rat', { name: 'zfoe', told: 'ztold', line: 'zline', intent: 'zbite → Wenna',
-    harm: '1 to 6', barrier: 4, statuses: [{ id: 'p', name: 'Zprone', glyph: 'ward', turns: 2, said: 'Zprone.' }] });
+    harm: '1 to 6', barrier: 4, statuses: [{ id: 'p', name: 'Zprone', glyph: 'ward', turns: 2, said: 'Zprone.' }],
+    face: { id: 'z', src: 'z.webp', medium: 'z.webp', figure: 'zcut.webp', mirrored: true } });
   static readonly ally = Dresses.fighter('wenna', { name: 'Zally', line: 'zkind', hp: 11, maxHp: 13, temporary: 5, acting: true });
   static combat(over: Partial<CombatScreen>): CombatScreen {
     return { turn: 1, actor: 'wenna', actorName: 'Zally', whose: 'Zwhose turn', ours: true, outcome: null, round: 1,
@@ -168,7 +169,9 @@ describe('what the engine tells, in both dresses', () => {
   });
   it('tells a fight whole on both pages', () => {
     const words: Words = { whose: 'Zwhose', head: 'Zhead', grind: 'zgrind',
-      halted: 'zhalted', threshold: 'zagainst', coming: 'zcoming', foes: 'ztold', allies: 'Zally', moment: 'not reached you yet',
+      // Over the rows, where the eye is as the fight stops, and never in the log alone (OR-12266).
+      halted: { painted: /class="turn"(?:(?!class="moves").)*Stopped: zhalted/s,
+        spectrum: /zx-actions-region(?:(?!zx-rows).)*Stopped: zhalted/s }, threshold: 'zagainst', coming: 'zcoming', foes: 'ztold', allies: 'Zally', moment: 'not reached you yet',
       reckoned: 'zreckoned', known: 'zknown', standing: 'zstanding', order: 'zsecond', laws: 'zrule', exchanges: 'zexchange',
       after: 'zafter', cost: 'zcost', onward: 'zonward' };
     expect(Dresses.untold(DressVerdicts.combat.both, words, fought)).toEqual([]);
@@ -180,6 +183,9 @@ describe('what the engine tells, in both dresses', () => {
       intent: 'Wenna', harm: '1 to 6', acting: { painted: /fighter acting/, spectrum: /acting/ },
       readiness: { painted: /class="readiness"/, spectrum: /class="zx-ready"/ } };
     expect(Dresses.untold(DressVerdicts.combatant.both, words, fought)).toEqual([]);
+    // A double of someone's, turned about (OR-12265).
+    expect(fought.painted).toMatch(/class="face mirrored"/);
+    expect(fought.spectrum).toMatch(/class="zx-foe[^"]* mirrored"/);
   });
   it('tells a character whole on both sheets', () => {
     const words: Words = { name: 'Zname', line: 'zmage', background: 'Once a zsage', level: { painted: /level 4/i, spectrum: /LEVEL(<[^>]*>|\s|█|░)*4\b/ },

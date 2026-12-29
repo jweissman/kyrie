@@ -15,6 +15,12 @@ export type Reckoned = NonNullable<Act['reckoned']>;
 // that talks), said so, where that fight could end a life (OR-2091: the robbers' captain's parley, at an even chance,
 // had killed a thief at one blow when it failed).
 export class ChoiceFight {
+  // The company's own doubles, in a glass (Resolve reflection): nobody of the world's, so that no band's row reckoned
+  // them, and the one fight of its evening with no red on its row was four on four (returner-v3-3, P165; OR-12265).
+  // Played out, a company against itself is always one it could lose (one, two and four of them were played), and is
+  // said so with no fight played for its row.
+  static readonly doubles: Reckoned = { danger: 'grave', mortal: true, never: true,
+    text: 'They are as strong as you are, and you may well lose. The glass takes the wounds: nobody is hurt by it.' };
   // The fight its success begins (foe) or its failure (failing), as Provocation reads them from the act.
   // And the band a way goes into that falls on whoever comes in, heard from here (arrival: Provocation.arrival): said
   // as heard, as what is drawn out is (OR-2662), however the fight would go. Said only where it could be lost, the way

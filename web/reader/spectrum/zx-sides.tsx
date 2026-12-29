@@ -35,7 +35,8 @@ import { FightTold, type FightKind, type FightPart } from '../../../src/frame/fi
 // The book: the character as a Spectrum's screen, a statbox in the 8×8 face (who and what they are; their hurt, their
 // level and how far to the next; each quality as a bar and a score; what they know), the purse in the status line,
 // and the engine's page of its menu as rows, as the painted Book has them.
-type ZxPlace = 'told' | 'stands' | 'end';
+// hand: over the rows, not in the log.
+type ZxPlace = 'told' | 'stands' | 'end' | 'hand';
 export class ZxSides {
   static Fight({ app }: { app: ReaderApp }) {
     const s = app.state, frame = s.frame!, combat = frame.combat!, [path, go] = ZxTree.usePath(frame);
@@ -51,9 +52,14 @@ export class ZxSides {
       // round in words, as the painted page has it; on a phone the head is clipped from its end.
       ...ZxSides.head(combat, frame.screen.place.name),
       ...ZxPlay.picture(frame), diamond: ZxPlay.diamond(app, frame), ...turn ? { title: ZxPages.plain(turn) } : {},
-      lines: [], rows, lit: 0, field: ZxSides.field(frame, { read, ...s.fight?.aim ? { aim: s.fight.aim } : {} }), ...ZxSides.shake(frame),
+      lines: ZxSides.over(frame), rows, lit: 0, field: ZxSides.field(frame, { read, ...s.fight?.aim ? { aim: s.fight.aim } : {} }), ...ZxSides.shake(frame),
       ...path.length ? { back: () => go(path.slice(0, -1)) } : {},
       ...s.pending ? { busy: ZxPlay.busy(s.pending.said) } : {} }} />;
+  }
+  // What of the fight's telling stands over its rows: why it was handed back, pressed on.
+  private static over(frame: Frame): ZxLine[] {
+    return FightTold.parts(frame).filter(p => ZxSides.places[p.kind].at === 'hand')
+      .map(p => ({ text: ZxPages.plain(FightTold.line(p)), kind: ZxSides.places[p.kind].as }));
   }
   // The fight's head as the engine names it (RoundsTold.head): its emblem a UDG, its title the words, the place after,
   // without its article, for a phone's one line ("Round one · the bone-ho…").
@@ -111,7 +117,7 @@ export class ZxSides {
     against: { at: 'told', as: 'stands' }, weight: { at: 'stands', as: 'stands' }, began: { at: 'told', as: 'began' }, known: { at: 'told', as: 'began' },
     law: { at: 'told', as: 'began' }, round: { at: 'told', as: 'round' }, blow: { at: 'told', as: 'blow' },
     latest: { at: 'told', as: 'latest' }, coming: { at: 'told', as: 'coming' }, reckoning: { at: 'stands', as: 'stands' },
-    moment: { at: 'stands', as: 'stands' }, grind: { at: 'stands', as: 'stands' }, halted: { at: 'stands', as: 'stands' },
+    moment: { at: 'stands', as: 'stands' }, grind: { at: 'stands', as: 'stands' }, halted: { at: 'hand', as: 'stands' },
     order: { at: 'stands', as: 'worn' }, after: { at: 'end', as: 'after' }, cost: { at: 'end', as: 'after' },
     still: { at: 'end', as: 'worn' } };
   // A heavy blow the company took in the last exchange, as the engine says it (struck, heavy): the painting shaken
@@ -149,7 +155,8 @@ export class ZxSides {
       ...line && !down ? { line: ZxPages.plain(line) } : {}, ...meant?.at && !down ? { at: ZxPages.plain(meant.at) } : {},
       ...meant?.harm && !down ? { harm: ZxPages.plain(meant.harm) } : {}, ...next && !down ? { next } : {},
       ...down ? { down } : {}, ...f.acting ? { acting: true } : {},
-      ...sprite ? { sprite } : {}, ...sprite && !ZxSides.plate.test(sprite) ? { face: f.face!.at ?? [.5, .3] } : {},
+      ...sprite ? { sprite } : {}, ...f.face?.mirrored ? { mirrored: true, ...f.face.figure ? { figure: f.face.figure } : {} } : {},
+      ...sprite && !ZxSides.plate.test(sprite) ? { face: f.face!.at ?? [.5, .3] } : {},
       ...ready ? { ready: Math.min(8, Math.floor(8 * ready.points / ready.full)) } : {}, ...struck ? { struck } : {} };
   }
   // A sheet read over the scene, its rows the page of its menu the engine gives (SheetMenu, OR-8545), the same the

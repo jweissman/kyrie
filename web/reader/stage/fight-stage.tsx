@@ -132,8 +132,8 @@ export class FightStage {
           {s.pending && <span className="working"> · {Typography.curl(Words.lastSaid(s.pending.said))}…</span>}</p>
           {/* The fight's turn (see FightTurn: OR-1971), over the rows that answer it, the way out beside the blow, while
               it holds: in the beat it had been under the round's blows, out of view on a desk and on a phone. */}
-          {combat.ours && !combat.outcome && combat.grind && <p className="grind" data-region="grind">
-            {Typography.curl(combat.grind)}</p>}</div></>}
+          {FightTold.parts({ ...frame, combat }).filter(p => p.kind === 'grind' || p.kind === 'halted').map(p =>
+            <p key={p.kind} className="grind" data-region={p.kind}>{Typography.curl(FightTold.line(p))}</p>)}</div></>}
         menu={<div className="moves" ref={moves}>
           <FightMoves.View app={app} aiming={aiming} aim={aim} panel={panel} open={open} />
         </div>} />
@@ -245,9 +245,8 @@ export class FightStage {
       case 'began': return <p className="began" data-fresh={FightTold.beginning(combat) || undefined}>{said}</p>;
       case 'moment': case 'known': case 'coming': return <p className={kind}>{said}</p>;
       case 'round': case 'blow': case 'latest': return <p className={`told ${kind}`} data-fresh={fresh || undefined}>{said}</p>;
-      case 'halted': return <p className="moment halted" data-region="halted">{said}</p>;
       case 'after': return <p className="after" data-fresh={!!combat.outcome || undefined}>{said}</p>;
-      case 'against': case 'weight': case 'law': case 'order': case 'grind': case 'cost': case 'still':
+      case 'against': case 'weight': case 'law': case 'order': case 'grind': case 'halted': case 'cost': case 'still':
         return null;
     }
   }

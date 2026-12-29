@@ -28,7 +28,8 @@ export interface ZxFoe {
   down?: boolean; acting?: boolean;
   // Its kind's painting (the engine's: CreaturePortraits, the foe's face), drawn as its sprite (ZxSprite; OR-3052);
   // face: a person's portrait, and where their face sits on it, which has no parchment to be told from.
-  sprite?: string; face?: [number, number];
+  // figure: one of the owner's sitters, alone; mirrored: turned about (a double of one of the company's).
+  sprite?: string; face?: [number, number]; figure?: string; mirrored?: boolean;
   // In active time, how near it is to acting, of eight parts.
   ready?: number;
   // Struck by the last exchange: its sprite in inverse a moment, and what it cost (ZxCost).
@@ -75,12 +76,12 @@ export class ZxField {
     const ref = useRef<HTMLLIElement>(null);
     useLayoutEffect(() => { if (aimed) { ref.current?.scrollIntoView?.({ block: 'nearest' }); } }, [aimed]);
     const hit = ZxJuice.use(foe.struck?.key, ZxJuice.ms.struck);
-    return <li ref={ref} className={`zx-foe${aimed ? ' lit' : ''}${foe.down ? ' down' : ''}${foe.acting ? ' acting' : ''}`}
+    return <li ref={ref} className={`zx-foe${aimed ? ' lit' : ''}${foe.down ? ' down' : ''}${foe.acting ? ' acting' : ''}${foe.mirrored ? ' mirrored' : ''}`}
       data-foe={foe.id} {...aimed ? { 'aria-current': true } : {}}>
       <span className="zx-foe-sprite" aria-hidden="true">
-        {foe.sprite && <ZxSprite.View src={foe.sprite} inverse={hit} {...foe.down ? { down: true } : {}}
+        {foe.sprite && <ZxSprite.View src={foe.figure ?? foe.sprite} inverse={hit} {...foe.down ? { down: true } : {}}
           size={[stand.width * ZxSprite.fine, stand.height * ZxSprite.fine]}
-          {...foe.face ? { by: 'portrait' as const, at: foe.face } : {}} />}
+          {...foe.figure ? { by: 'figure' as const, cut: ZxCompany.cut } : foe.face ? { by: 'portrait' as const, at: foe.face } : {}} />}
         <ZxCost.View struck={foe.struck} /></span>
       <span className="zx-foe-words"><span className="zx-gauge-name">{foe.name}</span>
         {foe.line && <span className="zx-foe-line">{foe.line}</span>}

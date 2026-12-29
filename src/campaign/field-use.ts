@@ -25,6 +25,7 @@ import { Exposure } from './exposure';
 import type { CreatureStore } from '../creature-store';
 import { EachCreature } from '../each-creature';
 import { DeclaredChoices } from './declared-choices';
+import type { Battle } from '../battle';
 import type { CombatEvent, Fighter } from '../model';
 import type { Attribute, Creature } from '../creature';
 import type { CompanyWords } from '../rules/trait-perks';
@@ -37,14 +38,23 @@ export class FieldUse {
   // outings and no perk was chosen in a first hour (the open-ended playthrough of 8 December). Before that it had been
   // the whole of Orsino's reward shared, and a lone character reached the fifth level in one ruin (PT-02, PT-03).
   static award(store: CreatureStore, party: string[], world: World,
-    result: { opponent: string; members: string[]; events: CombatEvent[] }) {
+    result: { opponent: string; members: string[]; events: CombatEvent[]; part?: number }) {
     const authored = world.module.measures.some(m => m.name === 'encounterXp')
       ? world.number(ModuleWriter.call('encounterXp', result.opponent)) : 0;
     const fought = this.fought(store, party, result.events);
     const level = fought.reduce((sum, id) => sum + store.get(id).base.level, 0) / Math.max(1, fought.length);
     const won = result.members.reduce(
       (sum, id) => sum + Advancement.encounter(Advancement.challenge(store.catalog, store.get(id)), level), 0);
-    this.grant(store, fought, Math.max(authored, Math.floor(won / Math.max(1, fought.length))), result.events);
+    const each = Math.floor(won * (result.part ?? 1) / Math.max(1, fought.length));
+    this.grant(store, fought, Math.max(authored, each), result.events);
+  }
+  // The company's own doubles beaten in a glass: half of what beating their like is worth, since nobody can fall by it.
+  // It had been worth nothing, and "was anything won by it?" was asked of the best scene of the game (returner-v3-3,
+  // P176; OR-12265).
+  static doubled(store: CreatureStore, party: string[], world: World,
+    { battle: { doubles, upright }, events }: { battle: Battle; events: CombatEvent[] }) {
+    const members = [...doubles ?? []].flatMap(([double, whose]) => upright.has(double) ? [whose] : []);
+    this.award(store, party, world, { opponent: '', members, events, part: 0.5 });
   }
   // Whoever took part in it and lives, down at its end or not (the SRD's; OR-13018): the one who stood in front and
   // fell had learnt nothing of it, and those behind them everything. The dead learn nothing, nor does whoever was down

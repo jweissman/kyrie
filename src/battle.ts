@@ -75,7 +75,8 @@ export class Battle {
     this.commit();
   }
   // A live encounter offers the tempo at its opening. A kept ordinary move still begins an ordinary fight.
-  offerTime = false; rights?: ReadonlySet<string>;
+  // doubles: whose double each of the other side is, in a fight with the company's own (CompanyMirror).
+  offerTime = false; rights?: ReadonlySet<string>; doubles?: ReadonlyMap<string, string>;
   get activeTime(): boolean { return !!this.active; }
   private beginTime(): CombatEvent[] {
     this.active = CompanyTactics.timed(this.kit);
@@ -362,7 +363,7 @@ export class Battle {
     this.rounds++;
     const living = this.fighters.filter(f => f.hp > 0);
     const rolls = BattleRoll.initiative(living, this.expressions, this.draws,
-      { round: this.rounds, opening: this.opening, made: !!this.active });
+      { round: this.rounds, opening: this.opening, made: this.rehearsed || !!this.active });
     this.order = rolls.map(r => r.id);
     this.cursor = 0;
     this.history.push({ type: 'initiative', turn: this.turn, order: rolls }); this.expressions.keyed(`${this.rounds}:round`);

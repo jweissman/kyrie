@@ -12,7 +12,8 @@ type ArenaAbility = Battle['repertoire'][number];
 
 // Who and what a fight is fought with, found sound before it begins (Battle's own, kept apart from its loop).
 export class BattleRoll {
-  // made: its foes were made for it alone (a standing glass's), and go by name in the order (model.ts: initiative).
+  // made: its foes may have been made for it alone (a standing glass's), and go by name in the order (model.ts:
+  // initiative).
   static initiative(living: Fighter[], expressions: Expressions, draws: BattleDraws,
     { round, opening, made }: { round: number; opening: Battle['opening']; made?: boolean }) {
     const rolls = living.map((f): { id: string; roll: number; name?: string } => {

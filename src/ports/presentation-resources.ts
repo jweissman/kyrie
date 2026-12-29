@@ -5,8 +5,10 @@ import type { LandChart, Module, World } from 'kyr-lang';
 import { Installed } from './installed';
 
 // figure: their figure alone at the company's one distance, where they are one of the owner's sitters (DR-487,
-// scripts/sitters-figures.py): any six of them stand side by side as one picture.
-export interface Face { id: string; src: string; medium: string; figure?: string; at?: [number, number] }
+// scripts/sitters-figures.py): any six of them stand side by side as one picture. mirrored: turned about, as a glass
+// shows them (a double of someone's, in a fight).
+export interface Face { id: string; src: string; medium: string; figure?: string; at?: [number, number];
+  mirrored?: true }
 // focus: where the face sits down, across: where it sits across, each a percentage of the painting's height or width.
 // card: where the thing is a card of the arcana, its face as every page draws a card (CardPictures, OR-8188).
 // cut: a sitter's figure alone, its field let through, for the place to be seen behind them.

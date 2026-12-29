@@ -188,7 +188,7 @@ export class ChoiceGrouping {
     // And one known to be there (WayPast).
     const going = (action.schema ?? action.id) === 'go';
     const read = Provocation.read(action, context), toss = !!read.failing && ChoiceFight.toss(context.odds?.(action));
-    const reckoned = context.reckon && (ChoiceFight.of(action, read, context.reckon, context.asks)
+    const reckoned = action.resolve?.name === 'reflection' ? ChoiceFight.doubles : context.reckon && (ChoiceFight.of(action, read, context.reckon, context.asks)
       ?? ChoiceFight.known(going ? b.destination : undefined, context));
     const risk = !going && !!reckoned && ChoiceFight.risky(reckoned, context.odds?.(action));
     Object.assign(leaf, reckoned && { reckoned }, risk && { risk }, toss && { toss });

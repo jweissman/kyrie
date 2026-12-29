@@ -26,13 +26,14 @@ describe('the fight\'s pace', () => {
   it('offers to fight on once the company has made its opening choice, whatever the foes have done (OR-10893)', () => {
     const told = (...actors: string[]) => ({ ...fight(10, 6), exchanges: actors.map((actor, n) => ({ n, actor, text: '' })) }) as unknown as CombatScreen;
     expect(pace(told('rat'))?.map(x => x[0])).toEqual(['fight:auto']);
-    expect(pace(told('rat', 'wynn'))?.at(-1)).toEqual(['fight:through', 'fight:through', 'Fight on']);
+    expect(pace(told('rat', 'wynn'))?.at(-1)).toEqual(['fight:through', 'fight:through', 'Fight on until something changes']);
   });
-  // Fighting on had spent the player's turn on a Cleave they had not chosen, and had not said it would (OR-13162).
+  // Fighting on had spent the player's turn on a Cleave they had not chosen, and had not said it would (OR-13162); nor
+  // how far it goes, on the row itself, beside "Press on to the end" (OR-12267).
   it('says before it is pressed that everyone fights by their own tactics, the player\'s own turn too', () => {
     const acted = { ...fight(10, 6), exchanges: [{ n: 0, actor: 'wynn', text: '' }] } as unknown as CombatScreen;
     expect(ChoiceList.combat(acted).find(s => s.id === 'pace')?.choices.at(-1)?.note)
-      .toBe('everyone by their own tactics, until something changes');
+      .toBe('everyone by their own tactics, you too');
   });
   // The owner, 24 December: "Why is 'flee' ever ranked above abilities?" (OR-11154): the fighter's own moves by name
   // under the blow, and the way out of a grave fight last of all.

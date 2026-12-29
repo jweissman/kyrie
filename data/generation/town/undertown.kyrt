@@ -1241,7 +1241,7 @@
 
 --- glass
   Discovery {t}_u_glass_spares "The glass keeps the wounds its doubles give.".
-  Discovery {t}_u_glass_lesson "The company beat its doubles in the standing glass.".
+  Discovery {t}_u_glass_lesson "The company beat its doubles in the standing glass, and can fight them again in a rehearsal.".
   Thing {t}_u_company_glass "the standing glass" at {glassat} is scenery {
     Wonder magical rare for spiritual "In the standing glass your hand rises before you lift it.".
     Tries looking.
