@@ -47,6 +47,20 @@ describe('a walled-up cache in a deep site', () => {
     expect(knows(t, `${cache}_noticed`)).toBe(false);
     expect(offered(t, /Lever the small stones|mark scratched/)).toBe(false);
   });
+  // Its cue seen by a candle that then went out, "Make out the words cut" had stood in blue beside "you can see
+  // nothing" (impatient-presser-v3-11, P77, 29 December): what is read or worked by the eye waits for the light, there
+  // to be lit, and is there again by it.
+  it('once seen, is neither read nor levered open in the dark, and is both by a light', async () => {
+    for (const [classId, act] of [['mage', /mark scratched/], ['warrior', /Lever the small stones/]] as const) {
+      const t = await start(world(false), { party: [{ name: 'Wynn', raceId: 'human', classId, gear: ['candle', 'torch'] }] as never });
+      await t.play('Light a candle', '=+1');
+      expect([knows(t, `${cache}_noticed`), offered(t, act)]).toEqual([true, true]);
+      await t.perform(t.campaign.offered().find(o => o.schema === 'douse_light')!.id);
+      expect([offered(t, act), offered(t, /Light a torch/)]).toEqual([false, true]);
+      await t.play('Light a torch');
+      expect(offered(t, act)).toBe(true);
+    }
+  });
   it('is levered open by strength once seen, in an hour, and holds what is worth keeping', async () => {
     const t = await arrived(true, 'warrior');
     expect(knows(t, `${cache}_noticed`)).toBe(true);

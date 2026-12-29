@@ -61,6 +61,17 @@ describe('an order chest in a deep site', () => {
     expect(open(t)).toBe(true);
     expect(t.world.test(ModuleWriter.call('inside', `t__${id}_gift`, `t__${id}`))).toBe(true);
   });
+  // As the casket's words are: in the dark no mark of it is pressed or made out, nor its catch felt for, nor the lid
+  // levered (impatient-presser-v3-11, P77, 29 December).
+  it('offers none of its acts in the dark', async () => {
+    const acts = (t: Tiny) => t.campaign.offered().filter(o => o.id.startsWith(`t__${id}_`)).length;
+    const dark = world.replace('Company', 'Initially Assert unlit(crypt).\n  Company');
+    for (const classId of ['mage', 'warrior', 'thief']) {
+      const at = (kyr: string) => Tiny.start(kyr, { horizon: ['belongings', 'probing'],
+        party: [{ name: 'Wynn', raceId: 'human', classId }] });
+      expect([acts(await at(world)) > 3, acts(await at(dark))], classId).toEqual([true, 0]);
+    }
+  });
   it('is read by lore, or forced in an hour at the cost of what it holds', async () => {
     const mage = await start('mage');
     expect(mage.journey.choices().some(c => /Make out the makers' marks/.test(c.label))).toBe(true);
