@@ -3,6 +3,7 @@ import type { MemberRow } from './screen-types';
 import { CharacterSheets, type CharacterSheet, type QualityRow } from './character-sheet';
 import { PresentationResources, type Face, type Paint, type Portrait } from '../ports/presentation-resources';
 import { MechanicsText } from './mechanics-text';
+import { Hurt } from './hurt';
 import { Words } from './words';
 import { Counted } from '../counted';
 
@@ -105,8 +106,8 @@ export class Heroes {
   static readonly armoured = 'Armour class: how hard they are to hit. The lower it is, the harder.';
   private static figures(who: HeroWho, sheet: CharacterSheet): HeroFact[] {
     const b = sheet.battle, { hits: label, armour, hand: held } = this.labels;
-    const hits: HeroFact = { id: 'hits', label, value: `${who.hp}`,
-      note: who.hp < who.maxHp ? `of ${who.maxHp}` : 'unhurt', said: 'Hit points: what they can take before they fall.' };
+    const hits: HeroFact = { id: 'hits', label, value: `${who.maxHp}`,
+      note: Hurt.word(who) ?? 'unhurt', said: 'Hit points: what they can take before they fall.' };
     if (!b) { return [hits]; }
     const hand = b.best.find(x => x.kind === 'weapon'), name = hand && Words.upper(hand.name.toLowerCase());
     return [hits, { id: 'armour', label: armour, value: `${b.armour}`, note: b.worn ?? 'no armour',

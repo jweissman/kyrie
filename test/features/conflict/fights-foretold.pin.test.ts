@@ -15,6 +15,7 @@ import { PlaySession } from '../../../src/session/play-session';
 import type { Battle } from '../../../src/battle';
 import { CombatModel } from '../../../src/ui/combat-model';
 import { FightChange } from '../../../src/fight-change';
+import { Hurt } from '../../../src/presentation/hurt';
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. Conflict › Fights foretold (the economy review,
 // 27 November, OR-1391: difficulty is bimodal, many trivial fights and a sudden lethal one; each dangerous class wants
@@ -179,6 +180,6 @@ it('tells a level earned in a command\'s first fight where the command is told, 
   const told = c.history.at(-1)!.combat, ours = last!.state.combatants.filter(f => f.team === 'fighters');
   const whole = FightChange.of(told, ours);
   expect(told.filter(e => e.type === 'initiative').length).toBeGreaterThanOrEqual(2);
-  expect(CombatModel.ended(last!, told).cost).toEqual(ours.map(f => FightChange.cost(whole.get(f.id)!,
+  expect(CombatModel.ended(last!, told).cost).toEqual(ours.map(f => Hurt.cost(whole.get(f.id)!,
     f.id === last!.state.you ? { ...f, name: 'You' } : f)));
 }, 60000);

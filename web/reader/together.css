@@ -42,9 +42,9 @@
 .together .fighter .who:not(:has(> .chance)) { display: none; }
 .together .fighter .chance .costs { display: none; }
 .together .fighter .state { display: contents; }
-.together .fighter .state > .hp { grid-area: bar; height: 5px; margin: 0 14%; }
-.together .fighter .state > :is(.hurt, .points) { grid-area: line; justify-self: center; min-width: 0; font: 600 12px/15px var(--do); }
-.together .fighter .who:has(> .chance) ~ .state > :is(.hurt, .points) { visibility: hidden; }
+.together .fighter :is(.state, .about) > .hp { grid-area: bar; height: 5px; margin: 0 14%; }
+.together .fighter .state > .hurt { grid-area: line; justify-self: center; min-width: 0; font: 600 12px/15px var(--do); }
+.together .fighter .who:has(> .chance) ~ .state > .hurt { visibility: hidden; }
 /* What they are under, and what stands before them, at their shoulders. */
 .together .fighter .worn { --disc: 18px; position: absolute; z-index: 1; left: 6px; bottom: calc(100% + 4px); top: auto;
   width: calc(100% - 12px); height: var(--disc); gap: 9px; max-width: none; margin: 0; justify-content: flex-start; }
@@ -56,13 +56,13 @@
 .together .fighter.target::after { position: relative; grid-area: 1 / 1; z-index: 3; }
 /* (The folio sets its paragraphs to the left.) */
 .together.together .about p { text-align: center; }
-/* Backstage: a line under the name, and each of them chosen where they stand, the whole of their place to press. */
+/* Backstage: a line under the name, the meter of whoever is hurt under it in room that is always kept, and each of them chosen where they stand, the whole of their place to press. */
 /* The words are three lines of a phone's narrow places ("human", "cleric"), as high as their shoulders: the ground's dark
    rises as high as the words do, and they stand that much higher over them (OR-12672: names on white collars). */
 .company-table .together { --row: calc(var(--stand) + 24px); }
 .company-table .together::after { background: linear-gradient(180deg, transparent min(52%, 100% - 112px),
   color-mix(in srgb, var(--ground) 80%, transparent) min(76%, 100% - 68px), var(--ground) min(94%, 100% - 34px)); }
-:is(.company-table, .roster) .together .about { grid-template: "name" auto "line" auto / minmax(0, 1fr); padding-bottom: 12px; }
+:is(.company-table, .roster) .together .about { grid-template: "name" auto "line" auto "bar" 5px / minmax(0, 1fr); padding-bottom: 10px; }
 :is(.company-table, .roster) .together .line { grid-area: line; margin: 0; font: 400 13px/17px var(--do); color: var(--dim);
   text-wrap: balance; font-variant-numeric: tabular-nums; }
 :root .roster .together > .fighter > .act.member { all: unset; grid-area: 1 / 1; position: relative; z-index: 5; box-sizing: border-box;

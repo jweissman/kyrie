@@ -17,6 +17,7 @@ import { Overlays } from '../overlays';
 import { CreatureSchema, type Attribute, type Creature } from '../creature';
 import type { CampaignView } from '../campaign-view';
 import { ModuleWriter } from 'kyr-lang';
+import { Hurt } from './hurt';
 import { MechanicsText } from './mechanics-text';
 import { PoolsTold } from './pools-told';
 import { SkyGifts } from '../rules/sky-gifts';
@@ -294,7 +295,8 @@ export class CharacterSheets {
         this.armourMade(combatant, worn ? catalog.get(worn.definition).name.toLowerCase() : undefined)})` },
       { label: 'To be struck', value: `a common foe needs ${Math.min(20, Math.max(2, Fighting.thac0(1) - ac))} or more` },
       ...this.acting(f), ...this.proof(f),
-      { label: 'Hit points', value: `${c.state.hp} of ${f.maxHp}` }, ...this.drained(catalog, c, f.level),
+      { label: 'Hit points', value: [f.maxHp, Hurt.word({ hp: c.state.hp, maxHp: f.maxHp })].filter(Boolean).join(', ') },
+      ...this.drained(catalog, c, f.level),
       // What they can carry, and what they do (Burden: ten and twice their strength; a belt, a card of Summer, a perk
       // that raises it showed nowhere on the sheet: the sheet census's capacity, OR-8179).
       { label: 'Can carry', value: `${Burden.capacity(catalog, c)}, carrying ${Burden.load(catalog, c)}` },

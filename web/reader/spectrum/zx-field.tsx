@@ -3,6 +3,7 @@ import { PageFrame } from '../page-frame';
 import { Scrolled } from '../stage/scrolled';
 import { ZxGrids, type ZxGrid, type ZxRect } from './zx-grid';
 import { ZxSprite } from './zx-sprite';
+import { ZxBar } from './zx-bar';
 import { ZxStand, type ZxStanding } from './zx-stand';
 import { ZxCompany, type ZxOurs } from './zx-company';
 import { ZxCost, type ZxStruck } from './zx-cost';
@@ -11,14 +12,15 @@ import { ZxJuice } from './zx-juice';
 // The fight broken apart into three regions on whole cells (the owner, 29 November: "the spectrum forces us to make
 // some useful decisions about placement of information ... The combat window needs to be completely broken apart
 // (enemies at top left, actions at top right, history at wide log along the bottom)"): the foes, each its figure lit
-// out of the dark (ZxSprite) as large as its band allows (ZxStand), its name, its bar and numbers, its conditions and
+// out of the dark (ZxSprite) as large as its band allows (ZxStand), its name, its bar and how hurt it is, its conditions and
 // whom it goes for, the one the lit row is aimed at lit, the one acting marked; the actions, whose turn, its rows,
 // the line that says the lit row and the keys (the frame's own, drawn in this region); and the log the whole width
 // along the foot, the fight's telling in order, the newest last, scrolling within its height by whole lines. Where
 // each region stands is the grid's (ZxGrids.field), never its words': lighting a row or telling a line moves no box.
 // The painting shows only in the cells outside them.
 export interface ZxFoe {
-  // bar: how much of it is left, none of one the company cannot see (its cells then blank, nothing moved).
+  // bar: how much of it is left, none of one who is whole or whom the company cannot see (its cells then blank, nothing
+  // moved).
   id: string; name: string; value: string; bar?: number;
   // Its conditions as the engine names them (those that hurt and those that help), in a line under its name.
   marks: string[];
@@ -71,7 +73,7 @@ export class ZxField {
     return <section className={`zx-region zx-${name}-region`} data-region={name} style={style}>
       <div className="zx-region-inner">{children}</div></section>;
   }
-  // A foe: its figure; its name, bright while it acts; its bar and how near it is to acting, its numbers and conditions;
+  // A foe: its figure; its name, bright while it acts; its bar and how near it is to acting, how hurt it is and its conditions;
   // whom it goes for. Its words lit (ink and paper swapped, nothing moved) where the lit row is aimed at it.
   private static Foe({ foe, aimed, stand }: { foe: ZxFoe; aimed: boolean; stand: ZxStanding }) {
     const ref = useRef<HTMLLIElement>(null);
@@ -86,18 +88,14 @@ export class ZxField {
         <ZxCost.View struck={foe.struck} /></span>
       <span className="zx-foe-words"><span className="zx-gauge-name">{foe.name}</span>
         {foe.line && <span className="zx-foe-line">{foe.line}</span>}
-        <span className="zx-foe-bar" aria-hidden="true">
-          {foe.bar !== undefined && <i className="zx-left" style={{ width: ZxField.eighths(8 * foe.bar) }} />}
-          {foe.ready !== undefined && !foe.down && <i className="zx-ready" style={{ width: ZxField.eighths(foe.ready) }} />}</span>
-        <span className="zx-gauge-value">{foe.value}</span>
+        <ZxBar.View part={foe.bar} ready={foe.down ? undefined : foe.ready} />
+        <span className="zx-gauge-value">{foe.value || '\u00a0'}</span>
         {foe.marks.length > 0 && <span className="zx-foe-marks">{ZxField.marks(foe.marks)}</span>}
         {foe.next && <span className="zx-foe-next">next</span>}
         {foe.at && <span className="zx-foe-at">→{'\u00a0'}{foe.at}</span>}
         {foe.harm && <span className="zx-foe-harm">{foe.harm}</span>}</span>
     </li>;
   }
-  // A bar's part in steps of an eighth, as the machine draws one by its characters.
-  private static eighths(n: number): string { return `${Math.max(0, Math.min(8, Math.round(n))) * 12.5}%`; }
   // What someone is under, in a line of words, a count never parted from the name it counts.
   static marks(marks: readonly string[]): string {
     return marks.map(m => m.replace(/ (\d+)$/, '\u00a0$1')).join(', ');

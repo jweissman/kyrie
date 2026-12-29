@@ -57,8 +57,7 @@ describe('the colour grammar', () => {
   it('draws hit points in an oxblood, never danger\'s ember nor a glaring one, and experience in white', () => {
     const drawn = ColourCensus.files().flatMap(f => [...ColourCensus.rules(css(f))]
       .filter(r => /var\(--hp\)/.test(r.body)).map(r => `${f}: ${r.selector}`));
-    expect(drawn).toEqual(['aside.css: .aside-ring .left', 'fight-card.css: .fight .fighter .hp i',
-      'reader.css: .character .gauge.health .bar i']);
+    expect(drawn).toEqual(['aside.css: .aside-ring .left', 'foundations.css: .hp > i']);
     expect(css('reader.css')).toMatch(/\.bar i\.experience \{ background: var\(--ink\); \}/);
     const hp = Oklab.token('hp'), of = (token: string) => Oklab.apart(hp, Oklab.token(token));
     const tones = ['gold', 'ember', 'verdigris', 'azure', 'violet'];

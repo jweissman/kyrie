@@ -178,9 +178,11 @@ describe('what the engine tells, in both dresses', () => {
     expect(Dresses.untold(DressVerdicts.combat.both, words, fought)).toEqual([]);
   });
   it('tells each fighter whole on both pages', () => {
-    const words: Words = { name: 'Zally', told: 'ztold', line: 'zline', hp: { painted: /\b11 of 13\b/, spectrum: /11\/13/ },
-      maxHp: { painted: /\b11 of 13\b/, spectrum: /11\/13/ }, barrier: 'guard',
-      temporary: { painted: /13 and 5/, spectrum: /13\+5/ }, statuses: 'zprone', down: 'down', yielded: 'yields',
+    const words: Words = { name: 'Zally', told: 'ztold', line: 'zline', 
+      // How hurt, and never the count of it (OR-13517): a meter, and in a word to a reader.
+      hp: { painted: /<i style="width:84\./, spectrum: /aria-label="hurt"><i class="zx-left"/ },
+      maxHp: { painted: /class="hurt hurt"/, spectrum: /aria-label="hurt"/ }, barrier: 'guard',
+      temporary: { painted: /5 temporary hit points/, spectrum: /\+5/ }, statuses: 'zprone', down: 'down', yielded: 'yields',
       intent: 'Wenna', harm: '1 to 6', acting: { painted: /fighter acting/, spectrum: /acting/ },
       readiness: { painted: /class="readiness"/, spectrum: /class="zx-ready"/ } };
     expect(Dresses.untold(DressVerdicts.combatant.both, words, fought)).toEqual([]);
@@ -190,7 +192,8 @@ describe('what the engine tells, in both dresses', () => {
   });
   it('tells a character whole on both sheets', () => {
     const words: Words = { name: 'Zname', line: 'zmage', background: 'Once a zsage', level: { painted: /level 4/i, spectrum: /LEVEL(<[^>]*>|\s|█|░)*4\b/ },
-      hp: { painted: /<b>3<\/b> of 17/, spectrum: /3\/17/ }, maxHp: { painted: /of 17/, spectrum: /\/17/ },
+      hp: { painted: /class="hp"[^>]*><i style="width:17\.6/, spectrum: /HEALTH<\/span><span[^>]*>█░+/ },
+      maxHp: { painted: /<b>17<\/b>/, spectrum: /░<\/span><span class="zx-gauge-value">17</ },
       mana: { painted: /<b>2<\/b> of 19/, spectrum: /2\/19/ }, maxMana: { painted: /of 19/, spectrum: /\/19/ },
       progress: 'zprogress', conditions: 'zweary', boons: 'zlit', fallen: 'zfallen', sheet: 'zlore', development: 'zchange',
       made: 'zmade' };
@@ -250,7 +253,7 @@ describe('A character\'s sheet, in both dresses', () => {
     expect(ZxSides.known(m, 'quality:dexterity')).toEqual([]);
   });
   it('says how they stand, what holds them and what helps them, and what follows for the fallen', () => {
-    expect(ZxSides.who(m)[0]!.text).toBe('elf mage, weary, lit by a torch');
+    expect(ZxSides.who(m)[0]!.text).toBe('elf mage, badly hurt, weary, lit by a torch');
     expect(SheetFacts.stands({ ...m, conditions: [], boons: [], fallen: 'dead by dawn' })).toBe('elf mage, dead by dawn');
   });
   it('gives an act its figures on the page of its rule, its own difficulty only where the spells\' is another', () => {

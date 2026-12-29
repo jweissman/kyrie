@@ -164,7 +164,7 @@
 .zx-foe.acting .zx-gauge-name { color: var(--zx-bright); }
 .zx-foe.down :is(.zx-gauge-name, .zx-gauge-value) { color: var(--zx-dim); }
 .zx-foe.lit .zx-foe-words > * { background-color: var(--zx-ink); color: var(--zx-paper); }
-.zx-foe.lit .zx-foe-bar i { background: var(--zx-paper); }
+:is(.zx-foe, .zx-ours).lit .zx-foe-bar i { background: var(--zx-paper); }
 /* The log by whole lines (its height rounded down to them, so that scrolled to its foot no line is cut), each told
    thing hanging from its first line. */
 .zx-log { flex: none; height: round(down, calc(var(--zx-h) - var(--zx-cell)), calc(var(--zx-font) * 1.5)); }
@@ -180,7 +180,8 @@
   height: calc(var(--figure-h) * var(--zx-cell)); }
 .zx-ours-sprite .zx-sprite { height: 100%; width: auto; }
 .zx-ours .zx-gauge-name { overflow: hidden; white-space: nowrap; }
-.zx-ours .zx-gauge-value { text-align: center; }
+.zx-ours .zx-gauge-value { display: flex; align-items: center; justify-content: center; gap: 1ch; height: 1.25em; padding-inline: 1ch; }
+.zx-ours .zx-foe-bar { flex: 1; margin: 0.25em 0 0; }
 .zx-ours.acting > .zx-gauge-name { color: var(--zx-bright); }
 .zx-ours.down > :is(.zx-gauge-name, .zx-gauge-value) { color: var(--zx-dim); }
 .zx-ours.lit > :is(.zx-gauge-name, .zx-gauge-value) { background: var(--zx-ink); color: var(--zx-paper); }

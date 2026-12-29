@@ -278,9 +278,9 @@ kbd { font: 500 10.5px/1 var(--do); color: var(--dim); border: 1px solid var(--e
 .character .gauge .label { margin: 0; }
 .character .gauge b { font: 500 20px/1 var(--told); font-variant-numeric: tabular-nums; }
 .character .gauge .of { color: var(--grey); }
+.character .gauge .hp { grid-column: 1 / -1; }
 .character .gauge .bar { grid-column: 1 / -1; height: 5px; background: var(--hair); }
 .character .gauge .bar i { display: block; height: 100%; background: var(--ink); }
-.character .gauge.health .bar i { background: var(--hp); }
 .character .gauge .bar i.mana { background: var(--blue); }
 .character .gauge .bar i.experience { background: var(--ink); }
 .character .qualities-of { grid-column: 1 / span 2; }

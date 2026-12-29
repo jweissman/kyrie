@@ -99,7 +99,7 @@ export class ColourCensus {
   static readonly rows = new RegExp(['choice-row', 'row-mark', '\\.act\\b', 'way-tile', '\\.option\\b', '\\.opener\\b',
     '\\.corner\\b', 'rail-mark', '\\bpip\\b', 'place-mark', 'place-dash', 'wf-row', 'ah-row', '\\.unfolded', 'opened-list'].join('|'));
   static readonly instruments = new RegExp(['field-land', 'atlas-key', '\\.board', '\\.fight', '\\.obs', '\\.flame',
-    '\\.gauge', 'aside-ring', '\\.strip', '\\.throw', '\\.ident', '\\.fields', '\\.campaign-sheet',
+    '\\.gauge', '\\.hp > i$', 'aside-ring', '\\.strip', '\\.throw', '\\.ident', '\\.fields', '\\.campaign-sheet',
     '\\.world-page\\.threatened', 'face(?:\\.whole| img\\.whole)', 'data-theme="folio"', '\\.sheet-key',
     // The books' own parchment and their red rubrics (the owner, 13 December, OR-8507; AGENTS.md's colour grammar):
     // their paper, never an indicator, and the one colour eased there.

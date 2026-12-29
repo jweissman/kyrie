@@ -26,19 +26,12 @@
 .fight .fighter .intent .sep { display: none; }
 /* How likely a blow lands and what it costs them, where they are aimed at: in the line of what they are, no line added. */
 .fight .fighter .chance { color: var(--ivory); font-weight: 600; white-space: nowrap; }
-/* How hurt, at the foot: a bar in quarters, and in words. One of the company's hit points in number stand in the words'
-   place to a hand over the card. */
+/* How hurt, at the foot: the meter (foundations.css, .hp) in quarters, and the word for it. */
 .fight .fighter .state { grid-area: state; display: grid; grid-template-columns: minmax(24px, 1fr) auto; column-gap: 9px;
   align-items: center; }
-.fight .fighter :is(.hurt, .points) { grid-area: 1 / 2; justify-self: end; white-space: nowrap; color: var(--ivory); }
+.fight .fighter .hurt { grid-area: 1 / 2; justify-self: end; white-space: nowrap; color: var(--ivory); }
 .fight .fighter .hurt { font: 600 12.5px/14px var(--do); min-width: 58px; text-align: right; }
 .fight .fighter .hurt:first-child { grid-area: 1 / 1; justify-self: start; text-align: left; }
-.fight .fighter .points { font: 500 12.5px/14px var(--do); font-variant-numeric: tabular-nums; opacity: 0; }
-.fight .fighter:hover .points { opacity: 1; }
-.fight .fighter:hover .hurt:has(~ .points) { opacity: 0; }
-.fight .fighter .hp { position: relative; display: block; height: 6px; background: var(--ivory-16); }
-.fight .fighter .hp.whole { background: none; }
-.fight .fighter .hp i { display: block; height: 100%; background: var(--hp); transition: width var(--settle) var(--ease); }
 .fight .fighter .hp:not(.whole)::after { content: ''; position: absolute; inset: 0; pointer-events: none;
   background: repeating-linear-gradient(90deg, transparent 0 calc(25% - 1px), var(--ground) calc(25% - 1px) 25%); }
 /* Whose turn it is: a bar of the page's ink down the card's far edge. */
@@ -247,7 +240,7 @@
   .fight .fighter .state { display: contents; }
   .fight .fighter .state > .hp { position: absolute; left: var(--plate); right: 0; bottom: 0; height: 4px; }
   .fight .fighter .hp .pool { height: 2px; }
-  .fight .fighter .state > :is(.hurt, .points) { grid-area: hurt; min-width: 0; }
+  .fight .fighter .state > .hurt { grid-area: hurt; min-width: 0; }
   .fight .fighter .shield { --wide: 22px; bottom: 0; }
   .fight .fighter .cost { font-size: 22px; }
   .fight .fighter .cost.hard { font-size: 28px; }
@@ -260,7 +253,7 @@
   .fight .fighter > * { --plate: 31cqw; }
   .fight .fighter .about { padding-right: 4px; padding-left: 8px; column-gap: 0; }
   .fight .fighter .state { margin-right: 5px; }
-  .fight .fighter :is(.intent, .who, .hurt, .points) { font-size: 12px; line-height: 16px; min-height: 16px; }
+  .fight .fighter :is(.intent, .who, .hurt) { font-size: 12px; line-height: 16px; min-height: 16px; }
   .fight .fighter .chance .costs { display: none; }
   .fight .fighter .worn { --disc: 17px; position: absolute; z-index: 1; left: 3px; bottom: 3px; width: calc(var(--plate) - 5px);
     top: auto; height: var(--disc); gap: 7px; max-width: none; margin: 0; justify-content: flex-start; }
@@ -270,7 +263,7 @@
 @container fighter (max-height: 59.9px) and (max-width: 240px) {
   .fight .fighter .about { grid-template: "name" minmax(0, 1fr) "line" auto / minmax(0, 1fr); }
   .fight .fighter .who { display: none; }
-  .fight .fighter .state > :is(.hurt, .points) { grid-area: line; justify-self: start; }
+  .fight .fighter .state > .hurt { grid-area: line; justify-self: start; }
   .fight .fighter .intent ~ .state > .hurt:not(.down, .yields) { display: none; }
 }
 @container fighter (max-height: 45.9px) {

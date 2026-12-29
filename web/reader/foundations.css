@@ -58,8 +58,7 @@
   /* Under the finger or the keys: light, not gold, which is the aim's and what is marked first (PD-10). */
   --touch: rgba(236, 230, 217, .62); --touch-glow: rgba(236, 230, 217, .07);
   --ember: #FF6B45; --ember-glow: rgba(255, 107, 69, .14); --verdigris: #5FD3B6; --azure: #79AEF7; --violet: #B49CFF;
-  /* Hit points left, on the hurt alone: the ring about a likeness, the character's bar and a fight's cards, never an opportunity's nor a
-     word's. An oxblood (the owner, 25 December: "it's red (because they're hurt) but oxblood and not confusable with
+  /* Hit points left, on the hurt alone: the ring about a likeness, the meter (.hp), never an opportunity's nor a word's. An oxblood (the owner, 25 December: "it's red (because they're hurt) but oxblood and not confusable with
      the red atlas indicator", DR-422, OR-11374): a third darker than danger's ember and without its orange, more than
      twice as far from it as the nearest two of the Atlas's colours are from one another (both at their full strength: a
      row draws danger's mark at little over half of it, and so nearer: OR-11403), and as dark as a mark may be and still
@@ -274,6 +273,11 @@ button.card-face:focus-visible { outline: var(--focus); outline-offset: var(--fo
 .card-whole-painting { display: block; max-width: 100%; max-height: calc(100dvh - 88px); object-fit: contain; }
 .card-whole-name { margin: 0; font: 500 13px/1.3 var(--do); letter-spacing: var(--track-label);
   text-transform: uppercase; color: var(--ivory); }
+/* Health, a meter of what is left of whoever is hurt, on any page (HealthMeter, OR-13517): the one colour of a hurt,
+   and never on a word. What stands before the hit points is drawn beside it, of one who is whole with no meter. */
+.hp { position: relative; display: block; height: 6px; background: var(--ivory-16); }
+.hp.whole { background: none; }
+.hp > i { display: block; height: 100%; background: var(--hp); transition: width var(--settle) var(--ease); }
 /* ---- What goes on past the edge of a column that scrolls (Scrolled: data-more, data-above). A line is shown whole or
    not at all: a band of the column's own ground (--cover), as tall as the line it would cut (--cut-foot, --cut-head),
    holds the sign that there is more, at the foot and at the head, a small chevron in the meta ink, no Atlas colour

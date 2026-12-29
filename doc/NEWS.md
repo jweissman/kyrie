@@ -641,6 +641,9 @@ unchanged: would a player willingly make a fifth expedition?
   what is said stands beside them on plain black (OR-13523, DR-548). Your own likeness stands so too, cut out on the
   page's own dark, at setting out and on your character's page (OR-13511).
 
+- **Health is a meter in its own colour, and never "7 of 12".** It is drawn only of whoever is hurt: under their figure,
+  on their card, on their sheet; where nothing can be drawn a word says it, hurt, badly hurt or near death (OR-13517).
+
 ## Next to land
 
 - **The loop, for whoever looks about:** coming home on one page, the town's page with what you have begun first, and a

@@ -6,8 +6,10 @@ import { SheetFacts, type SheetFact } from '../../src/frame/sheet-facts';
 import type { LikenessFrame } from '../../src/presentation/likeness-frame';
 import { Typography } from '../../src/presentation/typography';
 import { Told } from './stage/told';
+import { Hurt } from '../../src/presentation/hurt';
 import { Words } from '../../src/presentation/words';
 import { Surfaces } from '../../src/presentation/surfaces';
+import { HealthMeter } from './health-meter';
 import { CompanyGoals } from './company-goals';
 import { CompanyTable } from './company-table';
 import { InventoryPage } from './inventory-page';
@@ -94,17 +96,16 @@ export class CharacterPage {
       </li>
     );
   }
-  // How hurt they are and how well armoured, beside each other: the health in figures, and on one who is hurt a
-  // bar under them the column's width, 8 px, the one colour in the column (OR-11374); the power points under it, for a mystic; what is changing
+  // How hurt they are and how well armoured, beside each other: how much health they have whole, and under it on
+  // one who is hurt the meter of what is left (OR-13517), the column's width, 8 px, the one colour in the column (OR-11374); the power points under it, for a mystic; what is changing
   // them on one line beneath; the armour class large beside it, the armour's name under it (BattleLine.worn).
   static Body({ member: m }: { member: MemberRow }) {
     const b = m.sheet?.battle;
     return (
       <div className="body-of">
         <div className="gauges">
-          <p className="gauge health"><span className="label">Hit points</span><span className="of"><b>{m.hp}</b> of {m.maxHp}
-          </span>{m.hp < m.maxHp && <span className="bar" aria-hidden="true"><i
-            style={{ width: `${Math.max(0, m.hp / m.maxHp) * 100}%` }} /></span>}</p>
+          <p className="gauge health"><span className="label">Hit points</span><span className="of"><b>{m.maxHp}</b>
+          </span><HealthMeter.View left={Hurt.left(m)} /></p>
           {m.maxMana > 0 && <p className="gauge power"><span className="label">Power points</span><span className="of">
             <b>{m.mana}</b> of {m.maxMana}</span><span className="bar" aria-hidden="true"><i className="mana"
               style={{ width: `${(m.mana / m.maxMana) * 100}%` }} /></span></p>}

@@ -864,7 +864,7 @@ Feature: The Spectrum: the player descaled, a rendering option
   Scenario: In the Spectrum's fight everyone of the company is read, and the place's name whole
     Spec: test/features/interface/spectrum-fight.pin.test.ts
     In: Interface › The fight in the Spectrum, broken apart
-    Test: stands the company together, each the sitter who is them, by name and what is left of them (DR-487)
+    Test: stands the company together, each the sitter who is them, by name and, hurt, a bar of what is left (DR-487, OR-13517)
     Wanted: On a phone the head of a fight says "Roun…" and the company's hurt is cut after its second name, so a player
       cannot see who is about to fall. Acceptance: each of the company and what is left of them in view at 390 by 844 and
       from 1280 up, five of them too, no line of the log moved as one is hurt, and the place's name whole | the lead,
@@ -900,10 +900,10 @@ Feature: The Spectrum: the player descaled, a rendering option
     In: Interface › The Spectrum's creature and juice
     Test: stands a figure whole in its box, however wide or tall, its feet at the foot
 
-  Scenario: stands the company together, each the sitter who is them, by name and what is left of them (DR-487)
+  Scenario: stands the company together, each the sitter who is them, by name and, hurt, a bar of what is left (DR-487, OR-13517)
     Spec: test/features/interface/spectrum-fight.pin.test.ts
     In: Interface › The fight in the Spectrum, broken apart
-    Test: stands the company together, each the sitter who is them, by name and what is left of them (DR-487)
+    Test: stands the company together, each the sitter who is them, by name and, hurt, a bar of what is left (DR-487, OR-13517)
 
   @OR-12763 @P3 @defect
   Scenario: A key's answer goes once the page it was said of is another

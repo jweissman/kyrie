@@ -168,7 +168,7 @@ describe('the terminal\'s human mode, in the awkward world', () => {
     const titles = k.frames.map(f => f.menu.title ?? '');
     expect(titles).toContain('Aud\'s turn');
     expect(titles).toContain('Melee Attack: at whom?');
-    expect(k.said.join('\n')).toMatch(/^Aud \d+\/\d+$/m);
+    expect(k.said.join('\n')).toMatch(/^Aud$/m);
   });
   // A town's rest had been 117 acts, 36 of them journeys in one unranked list: grouped by the map's own kinds, gone
   // through a page or a group at a time, the engine's order kept within each (it ranks no journey yet).

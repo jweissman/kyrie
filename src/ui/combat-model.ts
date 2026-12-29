@@ -36,7 +36,7 @@ import { RoundsTold } from './rounds-told';
 import { ItemCatalog } from '../item-catalog';
 import type { CombatantRow, CombatScreen } from '../presentation/screen-types';
 import { PresentationResources, type Face } from '../ports/presentation-resources';
-import { FightChange } from '../fight-change';
+import { FightChange } from '../fight-change'; import { Hurt } from '../presentation/hurt';
 import { FightRecord } from './fight-record';
 import { FightThreshold } from '../presentation/fight-threshold'; import { FightFates } from '../presentation/fight-fates';
 
@@ -176,7 +176,7 @@ export class CombatModel {
   // What the fight cost each of the company, from its record (FightChange), never a client's memory of how they stood.
   static cost(events: readonly CombatEvent[], state: BattleState): string[] {
     const ours = state.combatants.filter(f => f.team === 'fighters'), changed = FightChange.of(events, ours);
-    return ours.map(f => FightChange.cost(changed.get(f.id)!, f.id === state.you ? { ...f, name: 'You' } : f));
+    return ours.map(f => Hurt.cost(changed.get(f.id)!, f.id === state.you ? { ...f, name: 'You' } : f));
   }
   // Who an exchange hurt, and whether heavily: a quarter of their health or more at a blow, or felled (OR-3052); and
   // whether it felled them.

@@ -116,7 +116,7 @@ kbd { font-family: var(--do); font-size: 11px; color: var(--faint); border: 1px 
   color: var(--grey); font-weight: 500; margin: 0 0 6px; }
 .lit .side p { margin: 0 0 6px; font-size: 17px; line-height: 1.35; }
 .lit .side .line-of { color: var(--grey); font-size: 14.5px; }
-.lit .side .hp { display: block; font-family: var(--do); font-size: 14px; }
+.lit .side .how-hurt { display: block; font-family: var(--do); font-size: 14px; }
 .lit .side .down { color: var(--grey); }
 @media (max-width: 600px) {
   .lit { padding: 18px 16px 60px; font-size: 18px; }
@@ -232,10 +232,8 @@ svg.site text { font-family: var(--do); font-size: 12px; fill: var(--ink); paint
 .sides { padding: 30px 32px; display: grid; gap: 26px; }
 .sides .fighter { margin: 0 0 14px; }
 .sides .who { margin: 0; font-size: 20px; } .sides .line-of { font-size: 15px; color: var(--grey); }
-.sides .bar { height: 6px; background: var(--hair); margin: 6px 0 4px; max-width: 320px; }
-.sides .bar span { display: block; height: 100%; background: var(--ink); }
-.sides .bar span.low { background: var(--red); }
-.sides .hp { font-family: var(--do); font-size: 13.5px; margin: 0; }
+.sides .hp { margin: 6px 0 4px; max-width: 320px; }
+.sides .how-hurt { font-family: var(--do); font-size: 13.5px; margin: 0; }
 .sides .fighter.acting .who { color: var(--blue); }
 .sides .fighter.down { color: var(--grey); }
 @media (max-width: 860px) {

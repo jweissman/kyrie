@@ -1,3 +1,4 @@
+import { Hurt } from './hurt';
 import { Words } from './words';
 
 // How a toast says what an act came to (the owner, 28 December: "the toast line should never say '+1 gold' -- always
@@ -45,6 +46,7 @@ export class ToastWords {
   }
   static health(who: string, amount: number, left: number, most: number): string {
     const n = Math.abs(amount);
-    return `${this.does(who, amount < 0 ? 'lose' : 'recover')} ${n} hit point${n === 1 ? '' : 's'} (${left} of ${most} now)`;
+    return `${this.does(who, amount < 0 ? 'lose' : 'recover')} ${n} hit point${n === 1 ? '' : 's'} (${
+      Hurt.word({ hp: left, maxHp: most }) ?? 'unhurt'} now)`;
   }
 }

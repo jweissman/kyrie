@@ -1281,7 +1281,7 @@ Feature: Fights that cost
   Scenario: The company's card in a fight is the foe's, drawn by one component
     Spec: test/small/fight-card.test.ts
     In: the one card of whoever is in a fight
-    Test: draws a friend and a foe by the same parts, a foe's with what it means to do and without its number
+    Test: draws a friend and a foe by the same parts, a foe's with what it means to do, and neither with a number
     Status: closed (25 Dec: the owner's play, "the player card should be the same component as the enemy; there should be
       symmetry", asks/2026-12-25-fight-cards.md, DR-425); FightCard draws both, of one size and face to face on a wide
       screen, and how much a card says goes by its own box, never by whose it is
@@ -1705,7 +1705,12 @@ Feature: Fights that cost
       the figures stay | the owner, 29 December (asks/2026-12-29-playtest.md, DR-546)
     How: fight-card.tsx points, sheet-rows.tsx, party-aside.ts, recruit-said.ts, blow-asked.ts, character-sheet.ts,
       tending.ts, fight-change.ts
-    Status: open (29 Dec)
+    Spec: test/small/health-is-a-meter.test.ts
+    In: health
+    Test: is drawn as a meter of the hurt alone, on each page that draws one of the company
+    Status: closed (29 Dec, health-meter-1229): one reading of a body (Hurt) gives the part left and its word, and one
+      meter draws it (HealthMeter; ZxBar on the Spectrum; block cells in the terminal), in the health colour, still,
+      and not there of whoever is whole; the word is said where nothing can be drawn. The runner's figures stay
     When: M22-beta, Game
 
   @OR-13519 @P2 @requirement

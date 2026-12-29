@@ -3,6 +3,7 @@ import type { Choice } from '../../src/presentation/choice-list';
 import type { SheetPage } from '../../src/frame/sheet-menu';
 import type { ReaderApp } from './reader-app';
 import { SheetMenu } from '../../src/frame/sheet-menu';
+import { Hurt } from '../../src/presentation/hurt';
 import { Notebook } from '../../src/frame/notebook';
 import { Typography } from '../../src/presentation/typography';
 import { Act } from './stage/act';
@@ -50,7 +51,7 @@ export class SheetRows {
   }
   // Who of the company the page is of, chosen where they stand (OR-308, the owner's playtests of 23-24 November: the
   // roster had taken some 40% of the page to choose among four; DR-487): the company together over the page, whoever is
-  // shown forward of the others, each with their name and what is left of them. It is the page's rail, always in view:
+  // shown forward of the others, each with their name and, hurt, the meter of it. It is the page's rail, always in view:
   // it had scrolled away with the sheet.
   static Roster({ app }: { app: ReaderApp }) {
     const rail = app.menu.page?.rail ?? [], party = app.state.frame?.screen.party ?? [];
@@ -58,8 +59,8 @@ export class SheetRows {
     const here = party.find(p => p.id === app.state.member) ?? party[0], draw = Act.draw(app);
     const company = rail.map(c => {
       const x = party.find(p => p.id === c.id);
-      return { c, stands: { id: c.id, name: c.label, face: x?.face, src: x?.likeness?.src, line: x && `${x.hp} / ${x.maxHp} HP` },
-        said: [c.label, c.note, x && `${x.hp} of ${x.maxHp} hit points`].filter(Boolean).join(', ') };
+      return { c, stands: { id: c.id, name: c.label, face: x?.face, src: x?.likeness?.src, ...x ? { hp: x.hp, maxHp: x.maxHp } : {} },
+        said: [c.label, c.note, x && Hurt.word(x)].filter(Boolean).join(', ') };
     });
     return <nav {...PageFrame.slot('rail')} className="members roster" aria-label="The company">
       <Together.View company={company.map(x => x.stands)} here={here?.id} pick={id => {

@@ -1,6 +1,7 @@
 import { Signs } from '../presentation/signs';
 import { ConditionMarks } from '../presentation/condition-marks';
 import type { Fighter } from '../model';
+import { Hurt, type Bodied } from '../presentation/hurt';
 import { Typography } from '../presentation/typography';
 import { TerminalColour } from './terminal-colour';
 import type { Instrument } from '../presentation/instruments';
@@ -122,11 +123,17 @@ export class TerminalMenus {
       id: a.followed ? 'unfollow' : `follow ${i + 1}`, label: Typography.plain(a.text),
       note: a.followed ? 'Followed. Choose it to let it go.' : 'Choose it to follow it.' })) };
   }
-  // The company's state in a fight, in one quiet line each: who, their hurts, what holds them.
+  static health(f: Bodied, foe = false): string {
+    const left = foe ? Hurt.seen(f) : Hurt.left(f), n = Math.ceil((left ?? 0) / 100 * TerminalMenus.cells);
+    return left === undefined ? '' : `${'█'.repeat(n)}${'░'.repeat(TerminalMenus.cells - n)} ${Hurt.word(f)!}`;
+  }
+  private static readonly cells = 8;
+  // The company's state in a fight, in one quiet line each: who, their hurts, what holds them; and, of whoever is hurt,
+  // a bar of what is left with the word for it (Hurt, OR-13517).
   static fighters(state: { combatants: { name: string; hp: number; maxHp: number; team: string;
     statuses: Fighter['statuses'] }[] }, depth: Parameters<typeof TerminalColour.dim>[1]): string[] {
     return state.combatants.map(f => {
-      const line = [`${f.name} ${f.hp}/${f.maxHp}`, ConditionMarks.of(f.statuses).map(s => ConditionMarks.signed(s)).join(', ')]
+      const line = [f.name, TerminalMenus.health(f, f.team !== 'fighters'), ConditionMarks.of(f.statuses).map(s => ConditionMarks.signed(s)).join(', ')]
         .filter(Boolean).join(' · ');
       const placed = f.team === 'fighters' ? line : `  ${line}`;
       return f.hp <= 0 ? TerminalColour.dim(placed, depth) : placed;

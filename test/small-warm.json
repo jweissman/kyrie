@@ -1549,6 +1549,7 @@
     "test/small/taught-is-told.test.ts": 239,
     "test/small/shut-in-below.test.ts": 250,
     "test/small/step-tried.test.ts": 154,
-    "test/small/led-question-bound.test.ts": 119
+    "test/small/led-question-bound.test.ts": 119,
+    "test/small/health-is-a-meter.test.ts": 46
   }
 }

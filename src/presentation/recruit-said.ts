@@ -1,4 +1,5 @@
 import type { Recruit } from './character-sheet';
+import { Hurt } from './hurt';
 import { Words } from './words';
 
 // Someone who would join the company, said as the page's talk says it and the terminal says it: what they are, how
@@ -19,7 +20,7 @@ export class RecruitSaid {
     const b = r.sheet.battle, weapon = b?.best.find(x => x.kind === 'weapon');
     return b && [`${weapon ? `${Words.upper(weapon.name)} ` : ''}${b.blow}`,
       `armour class ${b.armour} (lower is better)${b.worn ? `, ${b.worn}` : ''}`,
-      `${b.hp < b.maxHp ? `${b.hp} of ` : ''}${b.maxHp} hit points`].join(' · ');
+      [`${b.maxHp} hit points`, Hurt.word(b)].filter(Boolean).join(', ')].join(' · ');
   }
   // What they know and can do: "Knows lore, woodcraft. Can shoot, call animal companion."
   static knows(r: Recruit): string | undefined {

@@ -35,7 +35,8 @@ describe('the fight laid out as a field', () => {
     const f = await fight(), combat = f.combat!;
     expect(combat.layout).toBe('field');
     const cards = renderToStaticMarkup(createElement(FightCard.Side, { fighters: combat.allies }));
-    for (const a of combat.allies) { expect(cards).toContain(`${a.hp} of ${a.maxHp}`); }
+    for (const a of combat.allies) { expect(cards).toContain(`data-fighter="${a.id}"`); }
+    expect(cards).not.toContain(' of ');
     const app = { state: { frame: f, fight: undefined } } as unknown as ReaderApp;
     const told = renderToStaticMarkup(createElement(FightStage.Field, { app, first: true }));
     const lines = RoundsTold.lines(combat.exchanges, new Set(combat.allies.map(a => a.id)));

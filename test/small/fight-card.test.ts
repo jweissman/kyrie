@@ -9,7 +9,7 @@ import { FightCard } from '../../web/reader/stage/fight-card';
 
 // Whoever is in a fight, friend or foe, by one card (OR-11336, DR-425; the owner, 25 December: "the player card should
 // be the same component as the enemy; there should be symmetry"): the same parts in the same order, by what the engine
-// gives of each; the bar the hurt's alone, and no foe's hit points in number.
+// gives of each; the bar the hurt's alone, and nobody's hit points in number (OR-13517).
 const row = (more: Partial<CombatantRow> = {}): CombatantRow => ({ id: 'x', name: 'Wenna Hale', line: '', hp: 10, maxHp: 10,
   mana: 0, maxMana: 0, statuses: [], acting: false, down: false, ...more });
 const drawn = (more: Partial<CombatantRow>, how: { foe?: boolean; dark?: boolean } = {}) =>
@@ -18,11 +18,11 @@ const words = (html: string) => html.replace(/<[^>]+>/g, '|').replace(/[|\s\u00a
 const parts = /class="(face|about|n|intent|who|state|hp|hurt|points)\b/g;
 const shape = (html: string) => [...html.matchAll(parts)].map(m => m[1]);
 describe('the one card of whoever is in a fight', () => {
-  it('draws a friend and a foe by the same parts, a foe\'s with what it means to do and without its number', () => {
+  it('draws a friend and a foe by the same parts, a foe\'s with what it means to do, and neither with a number', () => {
     const [ours, foe] = [drawn({ hp: 4 }), drawn({ hp: 4 }, { foe: true })];
-    expect(shape(ours)).toEqual(['face', 'about', 'n', 'who', 'state', 'hp', 'hurt', 'points']);
+    expect(shape(ours)).toEqual(['face', 'about', 'n', 'who', 'state', 'hp', 'hurt']);
     expect(shape(foe)).toEqual(['face', 'about', 'n', 'intent', 'who', 'state', 'hp', 'hurt']);
-    expect([words(ours), words(foe)]).toEqual(['W Wenna Hale badly hurt 4 of 10', 'W Wenna Hale badly hurt']);
+    expect([words(ours), words(foe)]).toEqual(['W Wenna Hale badly hurt', 'W Wenna Hale badly hurt']);
     // A foe's bar goes by its hurt and not its count (the owner, 7 November).
     expect([ours, foe].map(h => /<i style="width:(\d+)%"/.exec(h)?.[1])).toEqual(['40', '45']);
   });
