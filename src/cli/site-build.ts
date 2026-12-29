@@ -1,7 +1,7 @@
 import { AssetCatalog } from './asset-catalog';
 import { BattleRoll } from '../battle-roll';
 import { Config } from '../ports/config';
-import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { cp, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import type { PluginBuilder } from 'bun';
 import { Handbooks } from '../handbook/handbooks';
@@ -14,6 +14,7 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { Ident } from '../../web/reader/ident';
 import { EngineClient } from '../../web/reader/engine-client';
+import { AuthoredTexts } from '../../web/engine/authored-texts';
 import { OpeningPages } from '../creation/opening-pages';
 import { Identity } from '../presentation/identity';
 import { WorldDoor } from './world-door';
@@ -53,10 +54,14 @@ export class SiteBuild {
   static readonly browser = [{ name: 'single-ohm', setup: SiteBuild.singleOhm },
     { name: 'web-crypto', setup: SiteBuild.webCrypto }, { name: 'deem-recipe', setup: SiteBuild.deemRecipe },
     { name: 'data-parsed', setup: ScriptText.parsed }];
+  // And the engine's, without the authored files' texts (engine, below).
+  static readonly engines = [{ name: 'files-apart', setup: ScriptText.apart }, ...SiteBuild.browser];
   // The engine runs in a worker, from a script of its own beside the page's (see EngineClient and worker()).
+  // And beside it the authored files' texts (AuthoredTexts, OR-13481), a script it names by its own stamp, so that an
+  // engine reads none but those it was built with, whichever build the site has since become.
   // A build for browser tests also carries the test fixtures, so a test can play one, and an author's preview carries
   // the campaign's own directory; the bundle on disk carries data/ alone.
-  static async engine(minify: boolean, dirs: string[] = []): Promise<string> {
+  static async engine(minify: boolean, dirs: string[] = []): Promise<{ engine: string; texts: string; at: string }> {
     // The adventures' heads, for the engine to hold: a page makes none (OR-9541).
     await HeadsMade.sure(this.root);
     await AssetCatalog.write(this.root);
@@ -66,9 +71,10 @@ export class SiteBuild {
     const files = dirs.length ? JSON.stringify(await AssetCatalog.files(this.root, ['data', ...dirs]))
       : await readFile(join(this.root, 'web/bundles.generated.json'), 'utf8');
     const result = await Bun.build({ entrypoints: [join(this.root, 'web/engine/engine-worker.ts')], target: 'browser',
-      format: 'iife', minify, plugins: [{ name: 'files-apart', setup: ScriptText.apart }, ...SiteBuild.browser],
+      format: 'iife', minify, plugins: SiteBuild.engines,
       define: { 'process.env.NODE_ENV': '"production"', KYRIE_BUILD: JSON.stringify(BuildStamp.placeholder),
         KYRIE_ENGINE_COMMIT: JSON.stringify(BuildStamp.committed),
+        KYRIE_TEXTS: JSON.stringify(SiteBuild.textsAt(BuildStamp.placeholder)),
         // The engine's and the data's content hash, which the worlds made ahead are kept by (EngineAhead, OR-2711).
         KYRIE_CONTENT: JSON.stringify(StartSnapshotFiles.hash(this.root)),
         KYRIE_ABILITIES: JSON.stringify(JSON.stringify(CanonRuntime.arena())),
@@ -79,10 +85,13 @@ export class SiteBuild {
     if (!result.success) { throw new AggregateError(result.logs, 'Engine build failed'); }
     // The build is known by the engine it built: code and data hashed together, and written in where it is asked.
     // The commit is written in after (BuildStamp.commit): the stamp is the engine's, not the commit's.
-    const text = ScriptText.written(await result.outputs[0]!.text(), files);
-    const stamp = new Bun.CryptoHasher('sha256').update(text).digest('hex').slice(0, 16);
-    return text.replaceAll(BuildStamp.placeholder, stamp).replaceAll(BuildStamp.committed, SiteBuild.commit());
+    const text = ScriptText.plain(await result.outputs[0]!.text());
+    const texts = ScriptText.plain(AuthoredTexts.script(files));
+    const stamp = new Bun.CryptoHasher('sha256').update(text).update(texts).digest('hex').slice(0, 16);
+    return { texts, at: SiteBuild.textsAt(stamp),
+      engine: text.replaceAll(BuildStamp.placeholder, stamp).replaceAll(BuildStamp.committed, SiteBuild.commit()) };
   }
+  private static textsAt(stamp: string): string { return `texts-${stamp}.js`; }
   // The catalog as the engine's worker would compute it, its setting and presentation installed as the worker's are.
   static async catalog(): Promise<string> {
     // Booted as every process here is (Kyrie.boot: the preload, or bin/kyrie), as the worker boots its own.
@@ -90,7 +99,10 @@ export class SiteBuild {
     return JSON.stringify(Creation.computed());
   }
   static async reader(out: string, minify = true, dirs: string[] = []) {
-    const engine = SiteBuild.worker(await this.engine(minify, dirs));
+    const built = await this.engine(minify, dirs), engine = SiteBuild.worker(built.engine, built.at);
+    // Not those of the build before, where one is made over another (an author's preview).
+    for (const old of (await readdir(out)).filter(f => /^texts-\w+\.js$/.test(f))) { await rm(join(out, old)); }
+    await writeFile(join(out, built.at), built.texts);
     await writeFile(join(out, 'engine.js'), engine);
     const result = await Bun.build({ entrypoints: [join(this.root, 'web/reader/reader-main.tsx')], target: 'browser',
       format: 'iife', outdir: out, naming: 'mono.js', minify, sourcemap: minify ? 'linked' : 'none',
@@ -108,17 +120,19 @@ export class SiteBuild {
     const ay = await Bun.build({ entrypoints: [join(this.root, 'web/reader/spectrum/ay-worklet.ts')], target: 'browser',
       format: 'esm', outdir: out, naming: 'ay.js', minify });
     if (!ay.success) { throw new AggregateError(ay.logs, 'Sound build failed'); }
-    return result.outputs.reduce((sum, o) => sum + o.size, engine.length);
+    return result.outputs.reduce((sum, o) => sum + o.size, engine.length + built.texts.length);
   }
   // The engine's script: run where it is a worker's (served, the worker loads it by its address); read in as a script
-  // by a page from file://, it only names its body, which the page starts a worker from (see EngineClient).
-  static worker(engine: string): string {
+  // by a page from file://, it only names its body, which the page starts a worker from, and its texts (see
+  // EngineClient).
+  static worker(engine: string, texts: string): string {
     // Its body in parentheses, so that it is compiled once as the script is read, and the bundle's own wrapping
     // function taken off inside it: a function not in parentheses is only looked over then and parsed whole again when
     // it is called, and the bundle's own, within, was parsed whole a third time (the 22 MB read three times over: the
     // worker's start 1.40 s against 1.05 s, OR-1138).
     const body = SiteBuild.unwrapped(engine);
-    return `self.kyrieEngine=(function(){${body}\n});if(typeof importScripts==="function"){self.kyrieEngine();}\n`;
+    return `self.kyrieEngine=(function(){${body}\n});self.kyrieEngine.texts=${JSON.stringify(texts)};`
+      + 'if(typeof importScripts==="function"){self.kyrieEngine();}\n';
   }
   // The body of a script the bundler wrapped in a function called at once ((() => { ... })();), else the script.
   static unwrapped(script: string): string {

@@ -11,6 +11,7 @@ import { EngineStarts } from './engine-starts';
 import { ParsePack } from './parse-pack';
 import { ParseCache } from 'kyr-lang';
 import { FlightMarks } from './flight-marks';
+import { Scenarios } from '../scenarios';
 import type { Envelope, Handed, Message } from '../../src/creation/protocol';
 
 // The engine's worker: Kyrie runs here, away from the page, so the page answers at once whatever the engine is doing.
@@ -32,7 +33,7 @@ class EngineWorker {
     const { id, request } = event.data, received = EngineWorker.now();
     // Each boundary crossed said as it is (the flight recorder's, OR-9661): a request that never comes back is known by
     // the last of them.
-    FlightMarks.received(id, request); EngineWorker.lull.heard();
+    FlightMarks.received(id, request); EngineWorker.lull.under();
     try {
       await EngineWorker.keeping;
       FlightMarks.mark('handle', id);
@@ -45,7 +46,7 @@ class EngineWorker {
       EngineWorker.post({ kind: 'reply', id, error: error instanceof Error ? error.message : String(error),
         at: [received, EngineWorker.now()] });
     }
-    FlightMarks.mark('replied', id);
+    EngineWorker.lull.answered(); FlightMarks.mark('replied', id);
   }
   // The shared clock's time (the page's performance.now() plus its own timeOrigin is the same instant).
   static now(this: void): number { return performance.timeOrigin + performance.now(); }
@@ -57,12 +58,14 @@ class EngineWorker {
   }
   // The rules are the same for every game, and are read before any is begun, while the title is up: as soon as the
   // engine starts, where a new life's world is to be drawn; where the site made worlds ahead, whose starts read none of
-  // them, once nothing is asked of it for a while.
+  // them, once nothing is asked of it for a while. And the authored texts with them; what the world about a life begun
+  // meanwhile left until they were in is begun then (EngineTakeUp).
   static readonly lull = new EngineLull();
   static async warm(this: void): Promise<void> {
     await EngineWorker.keeping;
     if ((await EngineAhead.seeds()).length) { await EngineWorker.lull.come(); }
     EngineWorker.host.warm();
+    if (!Scenarios.texts.held) { await Scenarios.texts.ready(); EngineWorker.host.saving(); }
   }
   // What this browser parsed before, read in before anything is asked of the engine (see ParseKeep).
   static readonly keeping = ParseKeep.open().then(keep => { ParseCache.store = keep; });

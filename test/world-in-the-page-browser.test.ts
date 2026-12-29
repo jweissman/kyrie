@@ -158,6 +158,8 @@ class InThePage {
 describe.skipIf(!process.env.KYRIE_BROWSER)('A new world in the page', () => {
   let site = '', browser: Browser;
   const servers = {} as Record<Case, ReturnType<typeof Bun.serve>>;
+  // How often each site was asked for the authored files' texts (AuthoredTexts, OR-13481).
+  const texts: Record<Case, number> = { ahead: 0, unkept: 0, drawn: 0 };
   beforeAll(async () => {
     site = await mkdtemp(join(tmpdir(), 'kyrie-in-the-page-'));
     await SiteBuild.site(site);
@@ -170,10 +172,13 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('A new world in the page', () => {
     // The site as built; the same with no first frame kept; and with no seed made ahead (a world drawn, its parses
     // taken).
     const without = { ...index, seeds: { [seed]: { ...index.seeds[seed]!, first: undefined } } };
-    const serving = (named: AheadIndex) => Bun.serve({ port: 0, fetch: async (request: Request) =>
-      new URL(request.url).pathname.endsWith('/snapshots/index.json') ? Response.json(named)
-        : SiteBuild.serve(site, request) });
-    servers.ahead = serving(index); servers.unkept = serving(without); servers.drawn = serving({ ...index, seeds: {} });
+    const serving = (how: Case, named: AheadIndex) => Bun.serve({ port: 0, fetch: async (request: Request) => {
+      const { pathname } = new URL(request.url);
+      if (/\/texts-\w+\.js$/.test(pathname)) { texts[how]++; }
+      return pathname.endsWith('/snapshots/index.json') ? Response.json(named) : SiteBuild.serve(site, request);
+    } });
+    servers.ahead = serving('ahead', index); servers.unkept = serving('unkept', without);
+    servers.drawn = serving('drawn', { ...index, seeds: {} });
     browser = await MonoBrowser.launch();
   }, 600000);
   afterAll(async () => {
@@ -198,6 +203,9 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('A new world in the page', () => {
       expect(p.first).toBe(how === 'ahead' ? 'same' : undefined);
     }
     expect(rs.every(r => r.setOut > 0)).toBe(true);
+    // The first press on a world made ahead answered, and the texts no part of what was waited for; a world drawn is
+    // drawn from them, fetched once a page.
+    expect(texts[how]).toBe(how === 'drawn' ? runs : 0);
     // As on a usual runner (RunnerSpeed): one half as slow again had read 2,154 ms, red, where it was 1,485.
     expect(RunnerSpeed.steadied(said.total, runner)).toBeLessThanOrEqual(baseline * (1 + InThePage.slack));
     // The first press on the kept frame, held apart: a frame drawn sooner is never read as a press answered sooner.

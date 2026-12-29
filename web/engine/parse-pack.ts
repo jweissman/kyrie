@@ -1,5 +1,6 @@
 import { ParseCache, TextHash, type Module, type ParseStorage } from 'kyr-lang';
 import type { SnapshotStore } from '../../src/session/start-snapshots';
+import { Scenarios } from '../scenarios';
 
 // The parses every new world asks for, made as the site was built (scripts/site-snapshots.ts, OR-1138): the shared
 // rules, the kits and situations as written, the shapes of their templates, which a page's engine had parsed afresh at
@@ -23,8 +24,12 @@ export class ParsePack implements ParseStorage {
   static given(store: SnapshotStore | undefined, key: Promise<string | undefined>): void {
     this.from = store && { store, key };
   }
-  // Fetched, once: before it is read, where a world is sure to be drawn (the engine's worker).
-  static fetch(): Promise<string | undefined> { return this.text ??= this.fetched(); }
+  // Fetched, once: before it is read, where a world is sure to be drawn (the engine's worker). And with it the authored
+  // texts, which are read wherever it is.
+  static fetch(): Promise<string | undefined> {
+    void Scenarios.texts.ready();
+    return this.text ??= this.fetched();
+  }
   private static async fetched(): Promise<string | undefined> {
     try {
       const key = await this.from?.key;

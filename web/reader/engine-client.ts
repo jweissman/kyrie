@@ -91,19 +91,26 @@ export class EngineClient {
   }
   // A message from the worker that could not be read, recorded (OR-9661).
   private static unread(this: void) { FlightRecorder.record({ e: 'messageerror' }); }
-  // From file://: the engine's script read in, which names its body (kyrieEngine) without running it in the page.
+  // From file://: the engine's script read in, which names its body (kyrieEngine) without running it in the page; then
+  // the authored texts it was built with (AuthoredTexts), which a worker begun so could not fetch, and is begun with.
   private readonly read = () => {
+    const scope = window as unknown as { kyrieEngine?: (() => void) & { texts: string }; kyrieTexts?: unknown };
+    this.tag(EngineClient.script, () => {
+      const body = scope.kyrieEngine;
+      if (!body) { this.unloaded('The engine did not load'); return; }
+      this.tag(body.texts, () => {
+        this.started(new Worker(URL.createObjectURL(new Blob([`self.kyrieTexts=${JSON.stringify(scope.kyrieTexts)};`,
+          `(${body.toString()})();`], { type: 'text/javascript' }))));
+        delete scope.kyrieEngine; delete scope.kyrieTexts;
+      });
+    });
+  };
+  private tag(src: string, then: () => void) {
     const tag = document.createElement('script');
-    tag.src = EngineClient.script; tag.async = true;
-    tag.onload = this.loaded.bind(this, tag);
+    tag.src = src; tag.async = true;
+    tag.addEventListener('load', () => { tag.remove(); then(); });
     tag.onerror = this.unloaded.bind(this, 'The engine could not be loaded');
     document.head.append(tag);
-  };
-  private loaded(tag: HTMLScriptElement) {
-    const scope = window as unknown as { kyrieEngine?: () => void }, body = scope.kyrieEngine;
-    if (!body) { this.unloaded('The engine did not load'); return; }
-    this.started(new Worker(URL.createObjectURL(new Blob([`(${body.toString()})();`], { type: 'text/javascript' }))));
-    delete scope.kyrieEngine; tag.remove();
   }
   private unloaded(message: string) { this.failed(new ErrorEvent('error', { message })); }
   private readonly receive = (event: MessageEvent<Message>) => {

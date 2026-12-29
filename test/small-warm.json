@@ -1542,6 +1542,7 @@
     "test/small/yard.test.ts": 719,
     "test/small/zx-depth-said.test.ts": 9,
     "test/small/zx-light.test.ts": 105,
-    "test/small/road-footpads.test.ts": 177
+    "test/small/road-footpads.test.ts": 177,
+    "test/small/texts-apart.test.ts": 37
   }
 }

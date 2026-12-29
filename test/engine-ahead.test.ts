@@ -13,16 +13,19 @@ import { Scenarios } from '../web/scenarios';
 // and once taking it up, each in a process of its own; the frame Set out now tells and the next acts' frames the same,
 // byte for byte but for their timing. The mechanism, whatever the world: test/small/start-snapshots. And a life made at
 // creation for the seed (no start kept for it), which comes into the seed's country kept beside its start (OR-7850),
-// not a country drawn and composed again: its first frame the same either way.
+// not a country drawn and composed again: its first frame the same either way. All but the first of these begin as the
+// site's engine does, with the authored files' texts not in (--apart, OR-13481): the world made ahead is taken up and
+// its first press answered with none of them asked for, and what is drawn waits for them and is the same.
 const seed = 'pufopude';
 const walk = (...args: string[]) => {
   const r = Bun.spawnSync(['bun', 'test/support/ahead-walk.ts', seed, ...args], { stderr: 'inherit' });
   expect(r.exitCode).toBe(0);
-  return JSON.parse(r.stdout.toString().trim().split('\n').at(-1)!) as { took: boolean; ms: number; frames: string[] };
+  return JSON.parse(r.stdout.toString().trim().split('\n').at(-1)!) as { took: boolean; ms: number; frames: string[];
+    asked?: number };
 };
 
 const made = (dir?: string) => {
-  const r = Bun.spawnSync(['bun', 'test/support/ahead-walk.ts', seed, '--made', ...dir ? ['--dir', dir] : []],
+  const r = Bun.spawnSync(['bun', 'test/support/ahead-walk.ts', seed, '--made', '--apart', ...dir ? ['--dir', dir] : []],
     { stderr: 'inherit' });
   expect(r.exitCode).toBe(0);
   return JSON.parse(r.stdout.toString().trim().split('\n').at(-1)!) as { kept: boolean; ms: number; frame: string };
@@ -49,10 +52,11 @@ describe('the page\'s Set out now on a world made ahead', () => {
     const index = JSON.parse(readFileSync(join(dir, `${EngineAhead.indexKey}.json`), 'utf8')) as AheadIndex;
     expect(Object.keys(index.seeds)).toEqual([seed]);
     expect(index.seeds[seed]!.countries?.some(k => k.includes('-country-'))).toBe(true);
-    const drawn = walk(), taken = walk('--dir', dir);
+    const drawn = walk(), taken = walk('--dir', dir, '--apart');
     expect([drawn.took, taken.took]).toEqual([false, true]);
     expect(taken.frames.length).toBeGreaterThan(3);
     expect(taken.frames).toEqual(drawn.frames);
+    expect(taken.asked ?? Infinity).toBeGreaterThanOrEqual(1);
   }, 180000);
   it('brings a life made at creation into the seed\'s country kept, its first frame the same', () => {
     const drawn = made(), kept = made(dir);

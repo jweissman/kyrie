@@ -150,8 +150,8 @@ describe('what the play service gives out and asks', () => {
     expect(shares.create('two', large).url).toStartWith('https://table.example/share/');
     expect(() => new PlayShares('http://other.example')).toThrow('HTTPS origin');
   });
-  it('replays offered creation choices on the same engine and refuses closed choices', () => {
-    const setting = new Creation().setting('data/campaigns/the-long-man.campaign.json');
+  it('replays offered creation choices on the same engine and refuses closed choices', async () => {
+    const setting = await new Creation().setting('data/campaigns/the-long-man.campaign.json');
     const direct = new EngineCreation(), remote = new EngineCreation();
     const at = { campaign: 'data/campaigns/the-long-man.campaign.json', seed: 'rain' };
     direct.begun(setting, at);
@@ -184,7 +184,7 @@ describe('what the play service gives out and asks', () => {
   });
 });
 it('replays a chosen weapon and swapped qualities, refusing unavailable details', async () => {
-  const setting = new Creation().setting('data/campaigns/the-long-man.campaign.json');
+  const setting = await new Creation().setting('data/campaigns/the-long-man.campaign.json');
   setting.party[0]!.rolled = { strength: 15, dexterity: 11, constitution: 12,
     intelligence: 10, wisdom: 9, charisma: 8 };
   const at = { campaign: 'data/campaigns/the-long-man.campaign.json', seed: 'rain' };

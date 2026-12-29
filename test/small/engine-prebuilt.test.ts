@@ -23,7 +23,7 @@ describe('the engine as the site builds it', () => {
     expect(SiteBuild.unwrapped('(()=>{var a=1;f(a)})();\n')).toBe('var a=1;f(a)');
     expect(SiteBuild.unwrapped('(() => {\n  var a = 1;\n})();\n')).toBe('\n  var a = 1;\n');
     expect(SiteBuild.unwrapped('var a=1;(()=>{})();')).toBe('var a=1;(()=>{})();');
-    const body = SiteBuild.worker('(()=>{self.ran=(self.ran||0)+1})();');
+    const body = SiteBuild.worker('(()=>{self.ran=(self.ran||0)+1})();', 'texts-0.js');
     expect(body.startsWith('self.kyrieEngine=(function(){self.ran=')).toBe(true);
   });
   it('gives the browser\'s scripts node:crypto as the browser has it, not the bundler\'s stand-in', async () => {
@@ -72,12 +72,11 @@ describe('the engine as the site builds it', () => {
       expect(scope.held).toStrictEqual({ conditions, stones });
     } finally { delete scope.held; }
   });
-  it('writes the authored files into the engine\'s script as strings, and every letter past ASCII by its number', () => {
+  it('writes every letter past ASCII by its number, in the engine\'s script and in the authored files\' beside it', () => {
     const files = JSON.stringify({ 'a.kyr': 'Place mìr "the mìr’s `end`"\n\\ 𝄞' });
-    const script = ScriptText.written('({ files: KYRIE_FILES, mark: /[’–]/.test("–"), named: { mìr: `’` } })', files);
+    const script = ScriptText.plain(`({ files: ${files}, mark: /[’–]/.test("–"), named: { mìr: \`’\` } })`);
     expect(script).toMatch(/^[\x20-\x7e]+$/);
     expect((0, eval)(script)).toEqual({ files: JSON.parse(files), mark: true, named: { mìr: '’' } });
-    expect(() => ScriptText.written('KYRIE_FILES + KYRIE_FILES', files)).toThrow('other than once');
     expect(() => ScriptText.plain('String.raw`\\d’`')).toThrow('String.raw');
   });
   it('carries the catalog as the worker computes it, whole through its writing out', () => {

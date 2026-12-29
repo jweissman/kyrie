@@ -27,6 +27,18 @@ describe('what waits until the engine is asked nothing', () => {
     await Bun.sleep(80);
     expect(come).toBe(true);
   });
+  it('does not come while one thing asked is still being answered, but after it', async () => {
+    EngineLull.quiet = 20;
+    const lull = new EngineLull();
+    lull.under();
+    let come = false;
+    void lull.come().then(() => { come = true; });
+    await Bun.sleep(55);
+    expect(come).toBe(false);
+    lull.answered();
+    await Bun.sleep(60);
+    expect(come).toBe(true);
+  });
   it('comes all the same where the engine is asked without a pause', async () => {
     EngineLull.quiet = 1;
     const lull = new EngineLull(), asking = setInterval(() => { lull.heard(); }, 0);

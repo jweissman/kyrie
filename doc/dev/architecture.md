@@ -493,12 +493,14 @@ is legal, known, led with, coloured or said. What each may decide:
 | **Automated players** | `src/autoplay/`, `test/support/` (`gold-follower.ts`, `golden-walk.ts`) | a policy | |
 
 **The browser's shape.** The page and the engine are separate scripts. The engine runs in a dedicated Web Worker
-(`web/engine/engine-worker.ts`), so the page stays responsive whatever the engine is doing. They talk only by
-messages: `Request` and `Frame` in `src/creation/protocol.ts`; no request (`creation`, `set-out`, `begin`, `resume`,
-`perform`, `travel`, `fight`, `attention`…) is a fact or a rule. The page's side is
+(`web/engine/engine-worker.ts`), so the page stays responsive whatever the engine is doing. The texts of the authored
+files (`data/`) are a third script, which the engine reads in when a text is first asked for, or once it has been idle
+for a while (`web/engine/authored-texts.ts`): read one through `Scenarios.source()`, which waits for them. The page
+and the engine talk only by messages: `Request` and `Frame` in `src/creation/protocol.ts`; no request (`creation`,
+`set-out`, `begin`, `resume`, `perform`, `travel`, `fight`, `attention`…) is a fact or a rule. The page's side is
 `web/reader/engine-client.ts`; it also runs a watchdog and a flight recorder for hangs. `EngineHost` holds the
-session, carries out a `perform` through `session.command`, and answers with a `Frame`. A fight pauses on each of
-the company's turns until the page sends a `fight` choice.
+session, carries out a `perform` through `session.command`, and answers with a `Frame`. A fight pauses on each of the
+company's turns until the page sends a `fight` choice.
 
 The terminal and the runner create their sessions through `DrawnWorld` or `PlaySession.start` and read
 `ScreenModel.of(done.projection())`. Every screen is an engine page, the title and creation included: creation is a
