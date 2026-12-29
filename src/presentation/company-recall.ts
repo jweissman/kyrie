@@ -366,6 +366,10 @@ export class CompanyRecall {
     return here && at.get(here)!.includes(id) ? here
       : CompanyRecall.of(campaign).sawAt(id) ?? Knowing.toldAt(campaign, id) ?? this.home(campaign, id);
   }
+  // Where what an aim is toward is to be come to: as its author says, else where the company knows it to be.
+  static toward(campaign: CampaignView, t?: { actionAt?: string; subject?: string }): string | undefined {
+    return t?.actionAt ?? (t?.subject ? this.where(campaign, t.subject) : undefined);
+  }
   // The same, of somebody to be asked along: never where they were only said to be, once the company has stood there
   // and they were not (DR-510: the hands of a village keep hours, and one told of on a life's first page, on the green,
   // is in the fields from noon; the gold had led to the green for him from every place but the green).

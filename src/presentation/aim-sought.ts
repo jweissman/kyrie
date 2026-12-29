@@ -1,7 +1,5 @@
 import { type Entity, type Module, EntityIndex, Spatial } from 'kyr-lang';
 import type { ProcessTarget } from '../process';
-import type { CampaignView } from '../campaign-view';
-import { CompanyRecall } from './company-recall';
 import { CompanySenses } from './company-senses';
 import type { Stand } from './stand';
 
@@ -16,10 +14,6 @@ export class AimSought {
     const line = Spatial.ancestry(byId, id), site = line.find(e => e.space?.kind === 'site')?.id;
     const under = byId.get(id)?.space?.shelter === 'underground' ? line[1]?.id : undefined;
     return site ?? (under && `${under}:under`);
-  }
-  // Where what an aim is toward is to be come to: as its author says, else where the company knows it to be.
-  static at(campaign: CampaignView, t?: ProcessTarget): string | undefined {
-    return t?.actionAt ?? (t?.subject ? CompanyRecall.where(campaign, t.subject) : undefined);
   }
   // Whether, at the door of these sites and in none, whoever or whatever the aim is toward is known to be somewhere
   // else (at): what a site could teach is no step then. On a village green, with work to be asked after at a house
