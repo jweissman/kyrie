@@ -34,20 +34,21 @@ const green = `
   }
   Goal false.`;
 describe('Interface › A conversation held to its focus', () => {
-  it('draws her topics alone, every one within reach over its pages, and the turn to the green on each', async () => {
+  it('draws her topics alone, every one within reach over its pages, and the turn to the green beside each', async () => {
     const t = await Tiny.start(green);
     const frame = MenuTree.framed({ title: '', screen: t.screen, entries: [], leaf: t.leaf, opening: [], chronicle: [],
       transcript: { steps: [] } } as unknown as Frame);
     const pages = TalkTruth.pages(frame, 't__tinker')!;
     expect(pages.length).toBeGreaterThan(1);
+    // (By the cross in the corner, and no row: DR-332.)
     expect(pages.every(p => p.some(a => a === TalkQuestion.away.id))).toBe(true);
-    // Seven topics, two a page: the last page has one, and the way on beside it.
-    expect(pages.map(p => p.filter(a => /lantern|mend|lane|dog/.test(a)))).toEqual([[], [], [], ['exit:t__lane']]);
+    // Seven topics, three a page: the last page has one, and the way on beside it.
+    expect(pages.map(p => p.filter(a => /lantern|mend|lane|dog/.test(a)))).toEqual([[], [], ['exit:t__lane']]);
     // What is done about her stands beside talking to her at the green, never among what is said to her (OR-8659).
     expect(pages.flat().filter(a => /ladder/.test(a))).toEqual([]);
     expect(QuestionMenu.drawn(frame, 'here', []).choices.map(c => c.label)).toContain("Steady the tinker's ladder");
-    const asked = new Set(pages.flat().filter(a => /Ask the tinker about/.test(a)));
-    expect(asked.size).toBe(7);
+    const topics = new Set(pages.flat().filter(a => /Ask the tinker about/.test(a)));
+    expect(topics.size).toBe(7);
     expect(TalkTruth.of(frame)).toEqual([]);
   });
 });

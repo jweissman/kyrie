@@ -6,17 +6,20 @@ import { Glyphs } from './creation/glyphs';
 // (ChoiceRow; the Spectrum's row is ZxRows'): always one that submits nothing, ringed where the keys stand by the
 // one ring (--focus).
 // - View draws the forms whose look is the atom's: a mark, the round glyph of a rail, named aloud since it shows no
-//   word, its glyph drawn here before what else it bears (a pip, a word); and a quiet word, a line of words pressed.
+//   word, its glyph drawn here before what else it bears (a pip, a word); a quiet word, a line of words pressed; and a
+//   corner's mark, a few lines on a round ground in the window's corner (the game's, and the × a talk is left by).
 //   The form's class first, then the place's own.
-// - Own draws a pressed thing whose look is still its component's (a card, a tile, a likeness, a map's control, the
-//   game's mark): the element and its contract are the atom's, the class the place's. Counted, and the count only
+// - Own draws a pressed thing whose look is still its component's (a card, a tile, a likeness, a map's control): the
+//   element and its contract are the atom's, the class the place's. Counted, and the count only
 //   falls as a look becomes a form (test/small/buttons-written, OR-13373).
-export type PressForm = 'mark' | 'word';
+export type PressForm = 'mark' | 'word' | 'corner';
 type Pressed = Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'type'> & Record<`data-${string}`, unknown>
   & { ref?: Ref<HTMLButtonElement>; children?: ReactNode };
-type Formed = { form: 'mark'; glyph?: string; 'aria-label': string } | { form: 'word'; glyph?: undefined };
+type Formed = { form: 'mark'; glyph?: string; 'aria-label': string } | { form: 'word'; glyph?: undefined }
+  | { form: 'corner'; glyph?: undefined; 'aria-label': string };
 export class Pressable {
-  static readonly forms: Record<PressForm, string> = { mark: 'rail-mark', word: 'quiet-word' };
+  static readonly forms: Record<PressForm, string> = { mark: 'rail-mark', word: 'quiet-word',
+    corner: 'game-mark' };
   static View({ form, glyph, className, children, ...rest }: Pressed & Formed) {
     // The class before the place's own attributes, as a button written out had it.
     return Pressable.button({ className: Pressable.classes(form, className), ...rest,

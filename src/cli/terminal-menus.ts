@@ -24,13 +24,14 @@ export interface Listing extends Marked { id: string; name: string; time: number
   journey?: Journeyed; type?: ActType; told?: string[]; intent?: string; look?: string[] }
 // What a scene's picker is made of: the few led with and every legal act, the lens looked through (or the talk), the
 // instruments that bear on the moment, and the row the focus was on.
-// with: whom the company is speaking with, by name.
+// with: whom the company is speaking with, by name; back: what leaves them, where no row does (TalkAsked.dismiss).
 // surfaces: what the company has earned (Screen.surfaces): a lens's key and the map's only once earned (OR-1241).
 // rail: the engine's rail (Glance.rail, OR-1880), where the scene has one: a lens's key where it stands on it, the
 // compass's (the places lens) from the start. marks: the rail as every client lists it (RailMarks, OR-8296), whose
 // lenses and tools are the keys where it is given, the person lens among them.
 export interface Scene {
-  first: Listing[]; all: Listing[]; lens?: Lens; with?: string; instruments?: Instrument[]; focus?: string;
+  first: Listing[]; all: Listing[]; lens?: Lens; with?: string; back?: string;
+  instruments?: Instrument[]; focus?: string;
   surfaces?: Surface[]; rail?: Rail; marks?: RailMark[];
 }
 
@@ -56,7 +57,7 @@ export class TerminalMenus {
     return { rows: s.first.map(c => this.row(c)), rest: this.grouped(s.all.filter(c => !shown.has(c.id))), fold: true,
       info: (s.instruments ?? []).filter(i => i.relevant).map(i => this.instrument(i)),
       ...s.lens ? { title: `${this.lensSaid[s.lens][0]!.toUpperCase()}${this.lensSaid[s.lens].slice(1)}`, back: 'here' }
-        : s.with ? { title: `With ${Typography.plain(s.with)}` } : {},
+        : s.with ? { title: `With ${Typography.plain(s.with)}`, ...s.back ? { back: s.back } : {} } : {},
       keys: { ...keys, o: { command: 'look', said: 'look about' }, ...map,
         p: { command: 'party', said: 'party' }, c: { command: 'character', said: 'company' }, a: { command: 'aims', said: 'aims' },
         s: { command: 'save', said: 'save' } },

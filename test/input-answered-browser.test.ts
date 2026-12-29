@@ -311,7 +311,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('every input answered at once', () =
     const talk = await Answered.gesture(page, () => Answered.press(page, '[data-act$="#talk"]', touch));
     const reply = await Answered.gesture(page, () => Answered.press(page,
       '[data-mode="talk"] [data-act]:not([data-act$="#leave"]):not([data-act="talk:leave"]):not([data-act$="#talk"])', touch));
-    await page.locator(':is([data-act$="#leave"], [data-act="talk:leave"])').first().click().catch(() => undefined);
+    await page.locator(':is([data-act$="#leave"], [data-act="talk:leave"], [data-control="talk-away"])').first().click().catch(() => undefined);
     await Answered.idle(page);
     // A journey set out on from the map (none in a1's first town, whose four lead over the country to the map, OR-159):
     // the map opened, a place further off viewed, and its Travel to pressed once.

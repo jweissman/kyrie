@@ -89,7 +89,7 @@ export class DressVerdicts {
     'spectrum only: the turn to the lenses\' rest, which the painted page has as lenses': ['lens'],
   });
   static readonly talk = new ToldFields<TalkAsked>().all({
-    both: ['talk', 'lines', 'rows', 'buys', 'refused', 'marks', 'depths', 'list'],
+    both: ['talk', 'dismiss', 'lines', 'rows', 'buys', 'refused', 'marks', 'depths', 'list'],
     'engine: the rows are made of them': ['trading', 'owed', 'asked', 'opened', 'answers', 'shown', 'page', 'trades', 'sales',
       'services', 'wares', 'short', 'opens', 'onward'],
   });

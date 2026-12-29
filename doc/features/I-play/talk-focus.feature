@@ -14,10 +14,10 @@ Feature: Conversation held to its focus
     In: Interface › Speech kept with its turn
     Test: keeps what was told by the command that caused it, the same after a save, a restore and the world gone on, with nothing told twice
 
-  Scenario: draws her topics alone, every one within reach over its pages, and the turn to the green on each
+  Scenario: draws her topics alone, every one within reach over its pages, and the turn to the green beside each
     Spec: test/features/interface/talk-focus.pin.test.ts
     In: Interface › A conversation held to its focus
-    Test: draws her topics alone, every one within reach over its pages, and the turn to the green on each
+    Test: draws her topics alone, every one within reach over its pages, and the turn to the green beside each
 
   Scenario: says three things of a long answer in the talk, and the rest as Rudd is asked to go on
     Spec: test/features/interface/speech-in-turns.pin.test.ts
@@ -262,7 +262,20 @@ Feature: Conversation held to its focus
       analogous affordances for all clients". It amends the four (Back is the fourth where there is somewhere to go
       back to) for a talk and every page that is left by dismissing it; one projection, never a client's own control |
       The owner's playtest, 24 December (asks/2026-12-17-playtest.md)
-    Status: open (24 Dec)
+    Spec: test/small/talk-over.test.ts
+    In: the rows of a talk
+    Test: are never the leave where there is anything to say, though she waits on an answer
+    Status: closed (29 December, talk-x-1228): the engine offers leaving with every page of a talk as its dismiss, and
+      each client draws its own affordance for it: the page an × at the upper right and Escape, the terminal its typed
+      back and its picker's, the Spectrum a cross in its console line, the runner a row of the rest; it is a row of the
+      four only where there is nothing else to say or do. The pages of play that go back by a row are OR-13423
+    When: M22-beta, Game
+
+  @OR-13423 @P2 @requirement
+  Scenario: A page that is gone back from is left by the same cross as a talk
+    Wanted: Every page of play that is left by dismissing it (a trade, a kind or a focus opened, aiming, the pages turned) is left by the engine's dismiss, drawn by each client as a talk's is, and Back is a row of none of them.
+    How: TalkAsked.dismiss made the question's own, for place, trade, lens and fight; each client draws it as it draws the talk's.
+    Status: open (29 Dec)
     When: M22-beta, Game
 
   Scenario: puts news of whatever they have heard last

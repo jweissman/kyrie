@@ -12,6 +12,14 @@ export class ZxWalk {
     if (this.touch) { await this.page.locator(`.zx-row[data-n="${n}"]`).first().tap(); }
     else { await this.page.keyboard.press(String(n)); }
   }
+  // Out of a talk by the cross in the console line, where no row of it is the leave (TalkAsked.dismiss, DR-332).
+  async away(): Promise<boolean> {
+    const cross = this.page.locator('[data-control="rail-mark"][data-action$="leave"]').first();
+    if (!await cross.count()) { return false; }
+    await cross.click();
+    await this.page.waitForTimeout(900);
+    return true;
+  }
   template(): Promise<string | null> { return this.page.locator('.zx').first().getAttribute('data-template'); }
   rows(): Promise<ZxWalkRow[]> {
     return this.page.locator('.zx-row').evaluateAll(els => els.map(e => ({ n: Number(e.getAttribute('data-n')),
@@ -70,6 +78,9 @@ export class ZxWalk {
       await this.hinted();
       await each?.(i, template ?? '');
       if (ZxWalk.stair(place)) { return seen; }
+      // A talk with nothing gold in it is left.
+      const led = template !== 'talk' || rows.some(r => r.gold || /leave/i.test(r.text));
+      if (!led && await this.away()) { this.walked.push(`${place}: the talk left`); continue; }
       const pick = ZxWalk.unread(rows, place, tried) ?? ZxWalk.pick(rows, place, template, tried);
       this.walked.push(`${place}: ${pick.text}`);
       await this.take(pick.n);

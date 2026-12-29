@@ -208,11 +208,10 @@ export class Runner {
   // in a talk, the question's rows alone (RunnerTalks.asked), every act of the place still to be asked for.
   private offer(screen: Screen, g: Leaf['glance'], question?: Question) {
     const made = RunnerOffer.of(screen, g, this.names(), this.with);
-    const asked = question?.talk ? RunnerTalks.asked(question, RunnerOffer.flat([...made.offer.primary,
-      ...made.offer.rest, ...made.under])) : undefined;
+    const rows = [...made.offer.primary, ...made.offer.rest, ...made.under], flat = RunnerOffer.flat(rows);
+    const asked = question?.talk ? RunnerTalks.asked(question, flat) : undefined;
     // At the place, its page of the question (OR-1494), as the page and the terminal draw it: the four and Something
     // else…, or a page after them; every other row of the scene in the rest.
-    const flat = RunnerOffer.flat([...made.offer.primary, ...made.offer.rest, ...made.under]);
     // (The first page's four are the glance's offer, the runner's primary already: test/one-projection.)
     const paged = !asked && question?.place?.page.at ? RunnerTalks.placed(question.place, flat) : undefined;
     const shown = new Set(paged?.map(o => o.id) ?? []);
@@ -222,8 +221,8 @@ export class Runner {
       made.offer.primary = [...made.offer.primary, { id: on.command, label: on.label, type: 'talk', marks: [],
         does: on.command, aspects: [] }];
     }
-    const out = asked ? { ...made, offer: { primary: asked, rest: [] }, under: [...made.offer.primary,
-      ...made.offer.rest, ...made.under] } : paged ? { ...made, offer: { ...made.offer, primary: paged,
+    const out = asked ? { ...made, offer: { primary: asked, rest: RunnerTalks.away(question!) }, under: rows }
+      : paged ? { ...made, offer: { ...made.offer, primary: paged,
       rest: [...made.offer.primary, ...made.offer.rest].filter(o => !shown.has(o.id)), ...this.paging(question) } }
       : !asked && question?.place ? { ...made, offer: { ...made.offer, ...this.paging(question) } } : made;
     this.again.keep(RunnerOffer.flat([...out.offer.primary, ...out.offer.rest, ...out.under]));

@@ -79,8 +79,8 @@ describe('a bed given', () => {
     await t.play('^To the inn');
     const frame = MenuTree.framed({ screen: t.screen, leaf: t.leaf } as Frame) as Frame;
     const said = MenuTree.question(frame, { kind: 'talk', with: 't__aiden', page: 0, trading: false }).talk!.rows;
-    expect(said.map(r => r.label)).toEqual(['Take the bed Aiden has kept for you', 'Trade', 'Leave it there…',
-      'Something else… (1 of 2)']);
+    expect(said.map(r => r.label)).toEqual(['Take the bed Aiden has kept for you', 'Trade', 'Ask what work there is',
+      'Ask about the salt']);
     await t.play('^Take the bed Aiden has kept for you');
     const again = t.session.campaign.offered().some(o => o.id.startsWith('take_lodging'));
     expect([t.screen.purse.coin, t.screen.expedition.daylight, again]).toEqual([10, 'day', false]);

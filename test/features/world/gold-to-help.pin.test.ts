@@ -37,7 +37,6 @@ describe('World › Gold to the help', () => {
       const rows = GoldFollower.rows(f), gilt = rows.filter(x => x.tone === 'gold');
       const gold = gilt.find(x => x.row.command)?.row ?? gilt.flatMap(x => x.row.children ?? []).find(c => c.command);
       const follow = GoldFollower.taking(f);
-      const leave = f.question?.talk ? rows.find(x => /^take_leave\(/.test(x.row.command ?? ''))?.row : undefined;
       const glance = f.leaf.glance;
       // Once the jar is the aim followed, the gold is never gone, in a talk or out of one.
       if (jar(f)?.followed) { walked.push(`${f.screen.place.name}: ${gold?.label ?? 'nothing gold'}`); }
@@ -49,7 +48,7 @@ describe('World › Gold to the help', () => {
         // The help is the step the glance names, as the terminal and the runner read it (Runner.going).
         if (!f.question?.talk) { expect(glance.continuance?.kind).toBe('gilded'); }
       }
-      const pick = gold ?? follow ?? leave ?? GoldFollower.fight(f);
+      const pick = gold ?? follow ?? GoldFollower.leave(f) ?? GoldFollower.fight(f);
       if (!pick?.command) { break; }
       f = await Walked.fought(host, pick.command);
     }
@@ -179,8 +178,7 @@ describe('World › One thread of gold to the help', () => {
       const rows = GoldFollower.rows(f), gilt = rows.filter(x => x.tone === 'gold');
       const gold = gilt.find(x => x.row.command && !x.row.command.startsWith('focus:page'))?.row
         ?? gilt.flatMap(x => x.row.children ?? []).find(k => k.command) ?? gilt.find(x => x.row.command)?.row;
-      const leave = f.question?.talk ? rows.find(x => x.row.label === 'Take your leave')?.row : undefined;
-      const pick = gold ?? leave;
+      const pick = gold ?? GoldFollower.leave(f);
       if (!pick?.command) { break; }
       walked.push(`${f.screen.place.name}: ${pick.label}`);
       await go(pick.command);
@@ -205,8 +203,7 @@ describe('World › One thread of gold to the help', () => {
       const rows = GoldFollower.rows(f), gilt = rows.filter(x => x.tone === 'gold');
       const gold = gilt.find(x => x.row.command && !x.row.command.startsWith('focus:page'))?.row
         ?? gilt.flatMap(x => x.row.children ?? []).find(k => k.command);
-      const leave = f.question?.talk ? rows.find(x => x.row.label === 'Take your leave')?.row : undefined;
-      const pick = gold ?? leave;
+      const pick = gold ?? GoldFollower.leave(f);
       if (!pick?.command) { break; }
       deep.push(pick.command);
       // A fight met is fought through (Walked.fought), so that one the gold led into fails here, not at the timeout.
@@ -229,7 +226,7 @@ describe('World › One thread of gold to the help', () => {
 // World › The leave carries the aim on (OR-9501). A talk the gold had led into, its topic put, had nothing gold on it:
 // the leave bore nothing, the aim's next step out at the place, and the gold-follower left only because it leaves a
 // talk with nothing gold (the oubliette's builder had made Wenna's plan an act of the pit for it). Where the place's
-// gold carries the aim on, the talk's leave bears it.
+// gold carries the aim on, the talk's page has it as a row, and the leave only where it is no one row's.
 describe('World › The leave carries the aim on', () => {
   it('leaves Hadrian at the shrine by gold, the aim followed, on pufopude', async () => {
     const talks: { who: string; gold: string[] }[] = [];
@@ -241,8 +238,8 @@ describe('World › The leave carries the aim on', () => {
     });
     expect(talks.map(t => t.who)).toContain('Hadrian');
     expect(talks.filter(t => !t.gold.length)).toEqual([]);
-    // (Its turn to the place, where the aim's next step is: OR-13285.)
-    expect(talks.find(t => t.who === 'Hadrian')!.gold).toEqual(['focus:place']);
+    // (The aim's next step itself, a row of his page: DR-332, OR-13285.)
+    expect(talks.find(t => t.who === 'Hadrian')!.gold).toEqual(['travel:region__s1_ud']);
   }, 60000);
 });
 

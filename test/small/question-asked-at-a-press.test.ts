@@ -170,8 +170,8 @@ describe('a row of the four titled by a question', () => {
     const t = await Tiny.start(porch.replace('  Goal false.', `${more}\n  Goal false.`), { horizon: [] });
     await t.perform(t.campaign.offered().find(a => a.name.startsWith('Talk to Nell'))!.id);
     const talk = () => asked(t).question.talk!, labels = () => talk().rows.map(r => r.label);
-    expect(labels()).toEqual(['Say you have come for herbs', 'Say you would rather not say', 'Take your leave',
-      'Something else… (1 of 3)']);
+    expect(labels()).toEqual(['Say you have come for herbs', 'Say you would rather not say', 'Ask about the weather',
+      'Something else… (1 of 4)']);
     const seen = new Set<string>(labels());
     for (let i = 1; i < 5; i++) {
       await t.session.command({ key: talk().rows.at(-1)!.command! });
@@ -197,8 +197,8 @@ describe('a row of the four titled by a question', () => {
     await said('Take your leave');
     expect((await said('Talk to Nell')).join(' ')).toMatch(/Nell/);
   });
-  // What bears a colour is on the page her own row's colour promised, in the turn's place (test/thread-census: Finnan's
-  // two answers had put his blue question a page on).
+  // What bears a colour is on the page her own row's colour promised (test/thread-census: Finnan's two answers had put
+  // his blue question a page on).
   it('keeps what bears a colour beside two answers, and the rest until she is answered', async () => {
     const more = `Entity well: fact "The well is dry.".
       Topic nell_bread with nell "Ask Nell about the bread" when true once { Says "'Ask me tomorrow,' says Nell.". }
@@ -208,10 +208,9 @@ describe('a row of the four titled by a question', () => {
     await t.perform(t.campaign.offered().find(a => a.name.startsWith('Talk to Nell'))!.id);
     const labels = () => asked(t).question.talk!.rows.map(r => r.label);
     expect(labels()).toEqual(['Say you have come for herbs', 'Say you would rather not say', 'Ask about the well',
-      'Take your leave']);
+      'Something else… (1 of 3)']);
     await t.perform(t.campaign.offered().find(a => a.name.startsWith('Say you would rather'))!.id);
-    expect(labels()).toEqual(expect.arrayContaining(['Ask about the well', 'Leave it there…']));
-    expect(labels()).toHaveLength(4);
+    expect(labels()).toEqual(['Ask about the weather', 'Ask about the well', 'Ask about the bread']);
   });
   // The row is the talk, marked as the talk in every client: the page's four (Question.marks.led, which
   // GlanceStage.marked reads) and the place's question (the terminal's, the runner's) bear the one mark.

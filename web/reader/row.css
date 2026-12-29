@@ -136,7 +136,7 @@
   background-color: transparent; }
 /* Taking one's leave is pressed, not said (the external critique of 3 December, OR-7502: it had read as floating
    text): the row's own ground and a fine edge, as every row the game is played by; quieter words, never dashed. */
-:root .talk .leave .choice-row.choice-row:not(.shut, [disabled], [aria-disabled="true"]) {
+:root .talk .leave > li:not(.way-on) .choice-row.choice-row:not(.shut, [disabled], [aria-disabled="true"]) {
   box-shadow: inset 0 0 0 1px var(--choice-edge-hot); }
 /* On the folio a row stands as on every page of the glass: its ground and a fine edge, the same at rest on every row
    (OR-7502: Options' Return to title had read as floating text on the parchment it had then been). */

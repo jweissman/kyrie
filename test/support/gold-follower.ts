@@ -87,9 +87,10 @@ export class GoldFollower {
     const within = inside.find(c => Fold.mark(f.question?.marks?.within[c.id] ?? [], true)?.tone === 'gold') ?? inside[0];
     const page = gold.find(x => x.row.command?.startsWith('focus:'))?.row;
     const follow = this.taking(f);
-    const leave = f.question?.talk ? rows.find(x => /^(take_leave\(|focus:place$)/.test(x.row.command ?? ''))?.row : undefined;
-    return act ?? within ?? page ?? follow ?? leave ?? this.lit(f);
+    return act ?? within ?? page ?? follow ?? this.leave(f) ?? this.lit(f);
   }
+  // What a talk is left by, a row of it or not (TalkAsked.dismiss, DR-332).
+  static leave(f: Frame): Choice | undefined { return f.question?.talk?.dismiss; }
   private static lit(f: Frame): Choice | undefined {
     const at = f.leaf.glance?.continuance, place = f.question?.place;
     const waits = at && 'said' in at && at.said === AimContinuity.unfollowed;

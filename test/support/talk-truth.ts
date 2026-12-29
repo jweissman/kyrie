@@ -10,9 +10,10 @@ import { TalkStage } from '../../web/reader/stage/talk-stage';
 // A conversation held to the focus contract (OR-212; BRIEF §5B: the census extended to the rendered talk drawer, its
 // paging and its focus): each person's talk drawer rendered as the page renders it (TalkStage.View, opened on them,
 // nothing asked), every page of it as More… turns them. On every page the way out of it is drawn (the turn to the
-// place's own rows, or their leave where they wait on an answer: leaving is plain), nothing is drawn that is not an act
-// of theirs the engine offers (the place's other acts recede) but the one way on from it (TalkOnward), and every topic
-// the engine offers with them is drawn on one page or another (their topics together, none out of reach). What is sold
+// place's own rows, or their leave where they wait on an answer, by the corner's cross or a row: DR-332), nothing is
+// drawn that is not an act of theirs the engine offers (the place's other acts recede) but the one way on from it
+// (TalkOnward), and every topic the engine offers with them is drawn on one page or another (their topics together,
+// none out of reach). What is sold
 // is drawn under Trade, not among the topics. Each breach is said, by whom and what.
 export class TalkTruth {
   static of(frame: Frame): string[] {
@@ -38,7 +39,8 @@ export class TalkTruth {
   static onward(frame: Frame, id: string, page: number): string | undefined {
     return MenuTree.question(frame, { kind: 'talk', with: id, page, trading: false }).talk?.onward?.id;
   }
-  // The acts each page of their drawer draws, by the page's own ids; none where no talk is drawn for them.
+  // The acts each page of their drawer draws, by the page's own ids, the cross that leaves it (TalkAway) among them;
+  // none where no talk is drawn for them.
   static pages(frame: Frame, id: string): string[][] | undefined {
     const menu = QuestionMenu.drawn(MenuTree.framed(frame, { kind: 'talk', with: id, page: 0, trading: false }), 'here', []);
     if (!menu.talk) { return undefined; }
@@ -47,7 +49,8 @@ export class TalkTruth {
     const html = (at: number) => renderToStaticMarkup(createElement(TalkStage.View, { app, talk: menu.talk!, at }));
     const first = html(0), of = Number(/more-talk[\s\S]*?\d+ of (\d+)/.exec(first)?.[1] ?? 1);
     return Array.from({ length: of }, (_, at) => at ? html(at) : first)
-      .map(h => [...h.matchAll(/data-act="([^"]*)"/g)].map(m => this.text(m[1]!)));
+      .map(h => [...h.matchAll(/data-act="([^"]*)"|data-control="talk-away"[^>]*data-action="([^"]*)"/g)]
+        .map(m => this.text(m[1] ?? m[2]!)));
   }
   // An attribute's text as written in the markup.
   private static text(html: string): string {

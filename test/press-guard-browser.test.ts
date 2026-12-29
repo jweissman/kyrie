@@ -52,7 +52,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a press is taken once, on its own s
   // Gamel, who stays: whoever may be hired is first on the page now, and the talk with one who joins ends with it
   // (OR-12987).
   const talk = ':is([data-act="howe__clerk#talk"], [data-act^="talk_to(howe__clerk"])',
-    leave = ':is([data-act$="#leave"], [data-act="talk:leave"])';
+    leave = ':is([data-act$="#leave"], [data-act="talk:leave"], [data-control="talk-away"])';
   beforeAll(async () => {
     site = await mkdtemp(join(tmpdir(), 'kyrie-press-'));
     await SiteBuild.site(site);

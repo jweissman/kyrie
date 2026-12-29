@@ -31,9 +31,9 @@ describe('a question put to the player', () => {
     const t = await Tiny.start(world, { horizon: [], pages: true });
     t.follow('door');
     await t.play('Talk to Mother Ash', 'what lies under the fallen stones');
-    // Of the four, the two answers drawn first and the rest under Something else…, which the recall gilds.
-    expect(gilded(t)).toEqual({ 'Say a sun, rising': false, 'Say a door, drawn shut': false, 'Take your leave': false,
-      'Something else… (1 of 2)': true });
+    // All four on the one page, and what may be tried the one in gold.
+    expect(gilded(t)).toEqual({ 'Say a sun, rising': false, 'Say a door, drawn shut': false, 'Say an open hand': false,
+      'Think what is told of the makers\' doors': true });
     const led = t.look().glance.acts.flatMap(a => a.inside?.map(i => i.command) ?? []);
     expect(led).toEqual(['t__rite_recall']);
   });

@@ -147,7 +147,8 @@ describe('a need, answered on the page', () => {
     await t.play('^Ask Samwise about the road');
     const said = MenuTree.question(frame(t), { kind: 'talk', page: 0, with: t.screen.people.find(p => /priest/.test(p.id))!.id,
       trading: false }).talk!.rows.map(r => r.label);
-    expect(said).toEqual(['Tell', 'Say you would rather not say', 'Work for Samwise for your keep', 'Take your leave']);
+    expect(said).toEqual(['Tell', 'Say you would rather not say', 'Work for Samwise for your keep',
+      'Something else… (1 of 4)']);
   });
   it('is a talk on the page, which pays nothing, and the act itself in the runner, called so', async () => {
     const t = await start(weary);

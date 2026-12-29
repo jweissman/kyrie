@@ -43,7 +43,7 @@ export class AtlasCensus {
   // A talk the four lead for a word says it as it opens, at one press (Samwise's letter), no step of its own (OR-2324);
   // told the company is bound for the stones, Finnan asks who goes with it, and is answered (OR-10824); the church's
   // empty frame seen, he can be asked about its bell, and the witness's word, told as told, is held to its grounds with
-  // the rest (DR-416); and a talk is turned from by a row that does nothing, no leave taken (OR-13285).
+  // the rest (DR-416); and a talk is turned from with nothing done, no leave taken (OR-13285, OR-9744).
   // Re-premised 28 December (village-3, DR-510): the life begins in the village. Finnan is asked who would come along,
   // for how things are is asked in the country's town, where the map by the door and the wizard's store are too; and a
   // way past the first page's is asked for (More ways…), the page that asks read with the others.
@@ -78,7 +78,11 @@ export class AtlasCensus {
       return out;
     } finally { Grounds.mode = was; }
   }
-  private static row(f: Frame, step: string) { return this.rows(f).rows.find(r => r.label.startsWith(step)); }
+  // Or what a talk is left by, which its page draws apart from its rows (TalkAsked.dismiss).
+  private static row(f: Frame, step: string): Choice | undefined {
+    const away = f.question?.talk?.dismiss;
+    return [...this.rows(f).rows, ...away ? [away] : []].find(r => r.label.startsWith(step));
+  }
   private static async press(host: EngineHost, row: Choice): Promise<Frame> {
     const command = row.command ?? row.id;
     return await host.handle(command.startsWith('travel:') ? { kind: 'travel', destination: command.slice(7) }

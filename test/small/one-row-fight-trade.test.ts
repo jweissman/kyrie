@@ -60,6 +60,8 @@ class Pages {
   // The buttons of a page that a player chooses a row by: each that names an engine's row or an act.
   static chosen(html: string): { cls: string; id: string }[] {
     return [...html.matchAll(/<button\b([^>]*)>/g)].map(m => m[1]!).filter(a => /\sdata-(choice|act|control)="/.test(a))
+      // What a talk is left by is a mark of the page's corner, beside the game's own, and no row (TalkAway, DR-332).
+      .filter(a => !/\sdata-control="talk-away"/.test(a))
       .map(a => ({ cls: /\sclass="([^"]*)"/.exec(a)?.[1] ?? '',
         id: /\sdata-(?:choice|act)="([^"]*)"/.exec(a)?.[1] ?? `(${/\sdata-action="([^"]*)"/.exec(a)?.[1] ?? ''})` }));
   }
@@ -80,11 +82,11 @@ describe('the one row', () => {
     }
     expect(rows.length).toBeGreaterThan(20);
   }, 20000);
-  // (The way on from the talk and the turn to the place's rows stand in it, no leave: OR-13285.)
+  // (The way on from the talk stands in it, and no leave: OR-13285, OR-9744.)
   it('is every row of a trader: the ware bought and the turn to trade in the talk, the things sold at the counter', async () => {
     const pages = await Pages.trade(), rows = pages.flatMap(Pages.chosen);
     expect(pages.flatMap(Pages.apart)).toEqual([]);
-    expect(rows.map(r => r.id)).toEqual(['t__levan/0:Buy', '(trade)', 'company/0:Search here', 'talk:leave',
+    expect(rows.map(r => r.id)).toEqual(['t__levan/0:Buy', '(trade)', 'company/0:Search here',
       't__levan/0:Sell a torch — 1 coin', 't__levan/0:Sell a ten-foot pole — 1 coin', 't__levan/0:Sell a candle — 1 coin', '(trade-back)']);
   }, 20000);
   it('is not a tile in a class of its own, though it carries the act\'s mark', () => {

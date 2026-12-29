@@ -54,10 +54,12 @@ describe('World › Gold to the deep', () => {
     let f = await host.handle({ kind: 'begin', ...ZxHour.life } as never) as Frame;
     const c = () => host.played!.campaign, tried = new Set<string>(), walked: string[] = [];
     // The rows as the Spectrum draws them from the engine's: each with its words, its gold and the command it takes.
-    const rows = (f: Frame) => GoldFollower.rows(f).flatMap(x => {
+    // What a talk is left by after them, a cross in the console line (ZxWalk.away).
+    const rows = (f: Frame) => [...GoldFollower.rows(f).flatMap(x => {
       const command = x.row.command ?? x.row.children?.find(r => r.command)?.command;
       return command ? [{ text: x.row.label, gold: x.tone === 'gold', command }] : [];
-    });
+    }), ...[GoldFollower.leave(f)].flatMap(l =>
+      l?.command ? [{ text: l.label, gold: false, command: l.command }] : [])];
     let stair: number | undefined;
     for (let i = 0; i < 32 && stair === undefined; i++) {
       if (ZxWalk.stair(f.screen.place.name)) { stair = i; break; }
