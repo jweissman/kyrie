@@ -55,8 +55,8 @@ describe('World › Gold to the help', () => {
     expect(walked.filter(w => w.endsWith('nothing gold'))).toEqual([]);
     // One is named the whole way, the one who then goes along.
     expect(f.screen.party.map(m => m.name)).toEqual(['Wenna', ...asked]);
-    expect(helped).toEqual(expect.arrayContaining(['Down to the crypt', 'To the stair under the fallen stones',
-      `Talk to ${[...asked][0]}`]));
+    // By one walk down through the crypt, whose rooms she has been in (29 December, OR-13449), gone on with there.
+    expect(helped).toEqual(expect.arrayContaining(['To the stair under the fallen stones', `Talk to ${[...asked][0]}`]));
   }, 120000);
   // OR-7363: the lost sister's warrior on pufopude, down to the cisterns' doorway, where the gate-hall's band is beyond
   // one alone and nothing more of the cisterns is open to her: the need had been said for eleven acts with nothing

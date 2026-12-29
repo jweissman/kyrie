@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { Pursuit } from '../../src/session/pursuit';
+import { MenuModel } from '../../src/frame/menu-model';
 
 // Under a town, gone through, the way up is led, marked, by a way the company can take (OR-411). On thorn's
 // gold-follower, the dead laid and the priest to be told, the way toward the churchyard had gone by the crypt's stair
@@ -44,6 +45,9 @@ describe('under a town, gone through', () => {
     }
     Pursuit.follow(t.campaign, 't__tell');
     t.look();
+    // The page's own row of the walk says what the engine's offer, the terminal and the compass say of it (OR-13483).
+    const out = t.glance.acts[0]!;
+    expect(MenuModel.around(t.screen).find(c => c.id === out.choice)?.label).toBe(out.label);
     const walked: string[] = [];
     for (let step = 0; step < 6 && t.where() !== 't__green'; step++) {
       const way = t.glance.acts[0];

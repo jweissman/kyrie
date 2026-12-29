@@ -13,6 +13,7 @@ import { SheetApart } from './sheet-apart';
 import { MenuTree, type Told } from './menu-tree';
 import { Surfaces } from '../presentation/surfaces';
 import { MapWays } from '../presentation/map-ways';
+import { WalkRows } from '../presentation/walk-rows';
 import { RowPerson } from '../presentation/row-person';
 import { RehearsalRows } from '../presentation/rehearsal-view';
 import type { SheetPage } from './sheet-menu';
@@ -199,7 +200,7 @@ export class MenuModel {
   // four of them, joined by "and", and no time (OR-11653).
   static around(screen: Frame['screen']): Choice[] {
     return (screen.around ?? []).map(d => ({ id: `travel:${d.id}`,
-      label: `${d.descent ? 'Down to' : 'To'} ${d.name.replace(/^The /, 'the ')}`,
+      label: `${WalkRows.towards(d)} ${d.name.replace(/^The /, 'the ')}`,
       tone: 'way' as const, command: `travel:${d.id}`, minutes: d.minutes,
       // A way down the company made sure, by that way ("by the rope in the dead-shaft"), not every room above it.
       note: [d.minutes > 10 ? ChoiceList.minutes(d.minutes) : '', d.descent ? `by ${d.legs.at(-1)?.way ?? ''}`

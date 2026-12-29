@@ -1571,3 +1571,26 @@ Feature: Aims and the gold thread
       walks for the gold alone (SiteWalks.under), and the gold goes by a way made sure too (AimStride). They are no more
       rows of a page
     When: M22-beta, Game
+
+  @OR-13482 @P1 @defect
+  Scenario: The journey set out on is gold where it is the step that the aim asks
+    Wanted: On her way down to ask Orabel along, stopped in the dark of the crypt and her candle lit, Wenna had a page
+      with nothing gold on it: the walk to the stair was the aim's step, and the journey held, which is the same walk,
+      stood plain in its place | the named specs of 29 December, on pufopude
+    Spec: test/small/one-way-one-row.test.ts
+    In: a journey held
+    Test: is gold where it is itself the step that the aim asks, and says why
+    Status: closed (29 Dec, whole-walk-1): a journey held is plain beside the aim's step here, and gold where it is that
+      step (Glance.held)
+    When: M22-beta, Game
+
+  @OR-13483 @P2 @defect
+  Scenario: The way out from under a town is said in the same words on every page
+    Wanted: In the cellar under a corn-store the page said "To the camp" of the walk that its compass and the terminal
+      call "Out to the camp" | the interior walk in the browser, 29 December
+    Spec: test/small/under-the-town-led-up.test.ts
+    In: under a town, gone through
+    Test: leads up by the way open, marked, never into the crypt to listen at a barred stair
+    Status: closed (29 Dec, whole-walk-1): the page's rows of walks take their word from the engine's
+      (WalkRows.towards)
+    When: M22-beta, Game
