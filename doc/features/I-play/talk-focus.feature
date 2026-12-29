@@ -375,8 +375,8 @@ Feature: Conversation held to its focus
     Spec: test/small/four-asks-what-it-says.test.ts
     In: one of the four, pressed
     Test: asks the question its label says, and only that
-    Status: closed (29 Dec, loop-join-1): one of the four put after a row of the page's own asks as it did (FourAsks), as
-      it kept its title (RowDepths); on a page turned to, its row is the talk alone
+    Status: closed (29 Dec, loop-join-1): it asks as it is titled, wherever the page has put it (OR-13385: FourAsks.after
+      reads the title drawn, RowDepths); drawn as the talk alone, its press opens the talk
     When: M22-beta, Game
 
   @OR-13310 @P1 @defect

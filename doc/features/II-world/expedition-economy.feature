@@ -496,13 +496,16 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
     Wanted: A thief home at the Merry Lantern was led first to the chandler who would buy the jeweled box, and had that
       row behind More ways…; the notice they were led to read was behind More to do here…; six pages of fifty-three had
       so hidden their first row, and one or two of most lives | the loop walked on the branch loop-join-1 (bakoru's
-      thief, kite's cleric, nuvabefu's thief, pufopude's mage)
+      thief, kite's cleric, nuvabefu's thief, pufopude's mage). And at the landing of iscoed's port, of twelve ways, the
+      way to an aim held (To the customs-house) was behind More ways…, the place five pages still
     Spec: test/small/place-rows-gathered.test.ts
     In: what a page leads with first
     Test: is on the first page of the place as itself, whatever its other rows are gathered behind
     Status: closed (29 December, loop-join-1): the first of what the engine leads with gives its place to no row that
-      gathers others, neither the ways nor what there is to do here nor acts alike (Gathering.stays); OR-13431 had held
-      it for the ways alone
+      gathers others, neither the ways nor what there is to do here (Gathering.stays); OR-13431 had held it for the ways
+      alone. What the company is about or needs gives its place only where that makes the place two pages; where nothing
+      does, all that is led for a reason keeps its own and More ways… is on the page after (Gathering.of): iscoed's
+      landing has its four as main draws them, in six pages where they were nine laid flat
     When: M22-beta, World
 
   @OR-13260 @P2 @requirement
