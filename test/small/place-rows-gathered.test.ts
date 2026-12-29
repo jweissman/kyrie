@@ -104,6 +104,18 @@ describe('the ways of a place of more rows than two pages hold', () => {
     expect(new Pages(t).all[0]!.rows.map(r => /cards_\d/.exec(r.command!)?.[0]).toSorted())
       .toEqual([0, 1, 2, 3].map(i => `cards_${i}`));
   });
+  // At the village's gate the set-out for an aim was the one way among the four, and was put behind More ways… with the
+  // rest: the row the page leads with, on no first page (OR-13431).
+  it('are never the row the page leads with, which keeps its place', async () => {
+    const folk = ['ann', 'bea', 'cob'].map(n => `Person ${n} "${n}" at green { Role "a carter". Ancestry human.
+      Calling warrior. Peaceable. } Initially Assert willing(${n}, party). Initially Set hire(${n}) to 0.`).join('\n');
+    const errand = 'Objective errand when not been(party, lane0) toward lane0 "Take the word to {lane0}.".';
+    const first = async (ways: number, things: number) => new Pages(await Tiny.start(green(ways, things)
+      .replace('Company party', `${folk} ${errand} Company party`), { horizon: ['probing', 'inhabitants'] })).rows[0]!;
+    const led = ['Set out to take the word to Wain Row', 'Talk to ann', 'Talk to bea'];
+    expect(await first(2, 2)).toEqual([...led, 'Pry the chest open']);
+    expect(await first(4, 1)).toEqual([...led, 'More ways…']);
+  });
   it('stay rows of their own where two pages hold them, and where gathering them would not make it two', async () => {
     for (const [ways, things] of [[4, 0], [2, 6]] as const) {
       const pages = new Pages(await start(green(ways, things)));

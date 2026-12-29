@@ -439,6 +439,18 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
       pufopude, and the rules by test/small/place-rows-gathered
     When: M22-beta, World
 
+  @OR-13431 @P1 @defect
+  Scenario: The row a page leads with keeps its place when its ways are gathered
+    Wanted: Home at the village's gate with the silver sold, a cleric's page led to "Set out to tell Samwise", and had it
+      behind More ways…, on no row of its own: the one way among the four gives its place to the row that gathers the
+      ways, whatever it is | the loop walked for OR-13419 (s0's cleric, press 23)
+    Spec: test/small/place-rows-gathered.test.ts
+    In: the ways of a place of more rows than two pages hold
+    Test: are never the row the page leads with, which keeps its place
+    Status: closed (29 December, gate-way-1228): what the page leads with first is one of those that give their place to
+      nothing (FourSeats.gathered)
+    When: M22-beta, Game
+
   @OR-13260 @P2 @requirement
   Scenario: The big town's pages are two at most as the village's are
     Wanted: Every place of the town the village's road leads to opens on two pages at most, no fold within a fold, what
