@@ -482,7 +482,6 @@ unchanged: would a player willingly make a fifth expedition?
 - **Whoever sent you to a ruin hears what became of it.** A traveller at an inn who told you of a tower is who you take
   word of it to; and where whoever told you is dead, or has come along with you, the healer at home sits down to hear
   it, and knows of the next (OR-13330).
-
 - **Magic and beasts nearer the SRD** (DR-512 to DR-520). A scroll or a wand casts at the strength it was written with,
   whoever reads it. A bite's venom works twice, and a summoned viper's as a wild one's. Darkvision is a spell, and
   beasts that have it fight in the dark. Hydras of five heads to twelve heal as they bite, and one may keep the hoard in
@@ -555,7 +554,6 @@ unchanged: would a player willingly make a fifth expedition?
   thirty-seven presses, and that is still the number to bring down (OR-13283, OR-12946, OR-12947).
 - **A page you turn to is left by the ×** too (More ways…, Wait…, a thing looked at), and has room for four things to do
   where it had three and Back (OR-13457).
-
 - **A keeper of the village is asked first for what an adventure needs:** who would come along, where there is to go, and
   Trade, on one page as they are met, where the healer's talk had run to five. What else they know waits till you have
   been below, and is on the first page when you are back (OR-13406).
@@ -565,17 +563,14 @@ unchanged: would a player willingly make a fifth expedition?
 - **The village shows each life something of its own.** A ranger reads the tracks on the green, a thief the bolt on the
   trapdoor, a mage the law cut over the church door; somebody of a great house knows the crest on the healer's curtain;
   and she looks at another thing in each of them before she asks what they have come for (OR-13433).
-
 - **Fewer pages wait for the dice.** Coming to Whitewatch, one life waited three to seven seconds while the game played
   out whether the places about it could be won; now a third of one. A flame changed, a wheel wound and a hand hired had
   taken up to seven, and take one or less. Some pages still wait, where a fight could go either way (OR-13453 to
   OR-13455).
-
 - **A won fight always comes to its page.** In the mill at the ford, a fight with Kell could be won and the page after
   it never come: the game asked by every way there is whether the end of an aim was your own doing (OR-13459).
 - **The first press of a new life is answered sooner,** by about a quarter: 1.6 seconds from Play where it was 2.1, on
   one busy machine (OR-13480).
-
 - **Whoever has something to ask you asks it, whatever you said to them first.** Asked about the crypt, Finnan told of two
   carried in from there and never asked what brought you to the woods, nor about the herb you had brought him. He answers
   now, and then asks; and where the gold led you to him for a question, it is on his page beside your answers (OR-13434,
@@ -585,12 +580,10 @@ unchanged: would a player willingly make a fifth expedition?
   place as it was told (OR-13418).
 - **No page for "Wait…" alone.** A room of four rows had turned to a second page that held nothing but the wait, in
   almost every new place. The time mark on the rail asks for how long, as it did (OR-12096).
-
 - **Read the letter in your pack, and whoever you met on the road still waits for your answer.** The letter had taken the
   place of the four choices (OR-13436), and was told again on the next three pages (OR-13437).
 - **What lies under the old woods was made by one people.** Halls sung out of the rock by the Stone-Singers had marks at
   the door that told how the Water-Wardens dressed their limestone (OR-13438).
-
 - **The page says and shows what the place is.** The old toll road under the trees is painted beneath their roots; a
   farmer's son has a young man's face; the priestess says nothing of a roof that leaks; and no row's note begins in the
   middle of a phrase (OR-13439).
