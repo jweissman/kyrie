@@ -3151,6 +3151,7 @@
     "test/mill-endings.test.ts": 7200,
     "test/mill-colours.test.ts": 8344,
     "test/small/who-hears.test.ts": 2800,
-    "test/small/first-town-found.test.ts": 6890
+    "test/small/first-town-found.test.ts": 6890,
+    "test/site-rooms.test.ts": 45000
   }
 }
