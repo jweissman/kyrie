@@ -115,12 +115,12 @@ describe('World › The tally-board', () => {
     await to('shop');
     await act('^(Talk to|Ask) '); await act('^Buy a torch'); await maybe('^Buy a torch');
     await to('green'); await to('taproom');
-    // The board, by the door, as the keeper says the first time: the deep named from the town.
-    expect(told()).toMatch(/The jobs on the tally-board pay better, all of them under the woods/);
     // Someone at the fire who would come along, as the loop takes them on.
     await act('^(Talk to .*come along|.*: whether .* would come along)'); await act('to join the company');
     // Who would come along, asked first: a stranger asks after work once the keeper has been asked it (OR-423, DR-510).
+    // The board's work is an aim to take up from then (28 December, DR-510; said on coming in, until then).
     await act('who would come along');
+    expect(told()).toMatch(/what work is chalked on the board/);
     await answered();
     // The first job: whatever the board has chalked first, its kind as drawn for s0.
     const done: string[] = [];
