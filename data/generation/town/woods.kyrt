@@ -8,6 +8,8 @@
 // playtest of 27 November, OR-1501: the dungeon had been hard to find, circled for; its mouth is a named, seen place,
 // never found by circling). What is under it, and what the old ones cut there, is still found out by asking. Every way in the woods takes time,
 // and the woods are dark at night; there is a beast in them that will fight for its ground. Nothing here is an errand.
+:: hums "With your ear on it, the stone hums low, like a struck bell. Its face is cut with a closed eye."
+:: bench "An oil lamp lies under the hut's bench. Scratched above it are a row of stones and a closed eye."
 :: second "There is a second way into {site}, by {top}."
 :: friend "Ask {{t}_traveller} where the friend lies"
 :: seenit "{{t}_priest} lets out a breath. 'Then you've seen it: a stair goes down between the stones, into {site}. Take plenty of light.'"
@@ -479,13 +481,13 @@
     Tries listening.
     State still "One stone lies apart, on its back, and lichen will not grow on its face.".
   }
-  Observe {t}_wood_doorstone_heard near {t}_wood_doorstone when tried({t}_wood_doorstone, listening) "With your ear on it, the stone hums low, like a struck bell. Its face is cut with a closed eye." teaches {t}_wood_mark.
+  Observe {t}_wood_doorstone_heard near {t}_wood_doorstone when tried({t}_wood_doorstone, listening) {!hums} teaches {t}_wood_mark.
   Discovery {t}_wood_door "A stepped slot runs down into the dark between the two biggest stones on the headland.".
   // The salt-boilers' hut: what they left, found by searching, or told by the net-maker once trusted.
   Item {t}_wood_lamp "a salt-boiler's old lamp" is lantern at {t}_wood_burners hidden until {t}_wood_hut.
   Item {t}_wood_oil "the salt-boiler's lamp-oil, in a stoppered flask" is lamp_oil at {t}_wood_burners hidden until {t}_wood_hut.
   Discovery {t}_wood_hut "A lamp lies under the turf bench in the salt-boilers' hut. Above it, an eye is scratched, closed." {
-    Found by searching {t}_wood_burners "An oil lamp lies under the hut's bench. Scratched above it are a row of stones and a closed eye.".
+    Found by searching {t}_wood_burners {!bench}.
   }
   Discovery {t}_wood_wort "Scurvy-grass grows along the cliff path where the gulls nest." {
     Found by searching {t}_wood_ride "Scurvy-grass grows thick on a ledge under the path, among the gulls' old nests.".
@@ -702,13 +704,13 @@
     Tries listening.
     State still "One stone lies apart, on its back, and moss will not grow on its face.".
   }
-  Observe {t}_wood_doorstone_heard near {t}_wood_doorstone when tried({t}_wood_doorstone, listening) "With your ear on it, the stone hums low, like a struck bell. Its face is cut with a closed eye." teaches {t}_wood_mark.
+  Observe {t}_wood_doorstone_heard near {t}_wood_doorstone when tried({t}_wood_doorstone, listening) {!hums} teaches {t}_wood_mark.
   Discovery {t}_wood_door "A stepped slot runs down into the dark between the two biggest stones on the island in the fen.".
   // The reed-cutters' hut: what they left, found by searching, or told by the reed-cutter once trusted.
   Item {t}_wood_lamp "a reed-cutter's old lamp" is lantern at {t}_wood_burners hidden until {t}_wood_hut.
   Item {t}_wood_oil "the reed-cutter's lamp-oil, in a stoppered flask" is lamp_oil at {t}_wood_burners hidden until {t}_wood_hut.
   Discovery {t}_wood_hut "A lamp lies under the bench in the reed-cutters' hut. Above it, an eye is scratched, closed." {
-    Found by searching {t}_wood_burners "An oil lamp lies under the hut's bench. Scratched above it are a row of stones and a closed eye.".
+    Found by searching {t}_wood_burners {!bench}.
   }
   Discovery {t}_wood_wort "Bog-myrtle grows along the causeway where the stones are sunk." {
     Found by searching {t}_wood_ride "Bog-myrtle grows thick where the causeway's stones have sunk, sweet when you crush it.".
