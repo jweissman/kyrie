@@ -36,7 +36,7 @@ export class AimOrder {
   ];
   // With none of them the step, what the lead makes of the rows; the last always answers.
   static readonly led: readonly AimRule[] = this.of(AimLed, 'deeper', 'unseeing', 'safe', 'grave', 'within', 'ended',
-    'retry', 'owed', 'stands');
+    'retry', 'owed', 'held', 'stands');
   // Whatever they answer, hurt, what mends the company comes before a way on, or where there is none (Outing): s0's
   // warrior, at six of fourteen at the foot of the stair, her aim's way beyond her, was led on into the hall of the
   // bones, and all three fell. Not before these, which are of its care themselves, or which will not wait.
