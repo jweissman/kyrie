@@ -68,18 +68,18 @@ describe('the encyclopedia gives every part of Imbar a useful account', () => {
   it('links each article in Wonders to its own reading view', () => {
     const chapter = book.chapters.find(c => c.id === 'wonders')!;
     const markup = new EncyclopediaHtml(book).chapter(chapter);
-    const links = [...markup.matchAll(/<h3><a class="entry-name" href="\?entry=([^"]+)"/g)].map(match => match[1]);
+    const links = [...markup.matchAll(/<h3><a class="entry-name" href="([^"]+)\.html"/g)].map(match => match[1]);
     expect(links).toEqual(entries('wonders').map(e => e.id.replace(/[^a-zA-Z0-9]+/g, '-')));
   });
   it('gives every indexed entry a linked destination, including the rows in tables', () => {
     const html = new EncyclopediaHtml(book);
     const routes = new Map(book.chapters.map(c => [c.id,
-      new Set([...html.chapter(c).matchAll(/href="(\?entry=[^"]+)"/g)].map(m => m[1]))]));
+      new Set([...html.chapter(c).matchAll(/href="([^"]+-[^"]+\.html)"/g)].map(m => m[1]))]));
     const indexed = [...book.where()];
     expect(indexed.filter(([id, where]) => !routes.get(where.chapter)?.has(EncyclopediaWords.leaf(id)))).toEqual([]);
     const arms = html.chapter(book.chapters.find(c => c.id === 'arms')!);
-    expect(arms).toMatch(/<tr class="item" id="item-battleaxe"><td>.*href="\?entry=item-battleaxe"/);
-    expect(html.landing()).toContain('"arms.html?entry=item-battleaxe"');
+    expect(arms).toMatch(/<tr class="item" id="item-battleaxe"><td>.*href="item-battleaxe\.html"/);
+    expect(html.landing()).toContain('"item-battleaxe.html"');
   });
   it('opens Magic on linked spells by calling and level, with slots later', () => {
     const chapter = book.chapters.find(c => c.id === 'magic')!;
@@ -87,14 +87,14 @@ describe('the encyclopedia gives every part of Imbar a useful account', () => {
     const grid = /<section id="spells-by-calling"[^]*?<\/section>/.exec(page)?.[0] ?? '';
     expect(grid).toContain('<th scope="col">Mage</th><th scope="col">Cleric</th><th scope="col">Bard</th>');
     const cantrips = /<th scope="row">Cantrips<\/th>([^]*?)<\/tr>/.exec(grid)?.[1] ?? '';
-    expect(cantrips).toContain('magic.html?entry=ability-cure-minor');
+    expect(cantrips).toContain('"ability-cure-minor.html"');
     const first = /<th scope="row">1<\/th><td>([^]*?)<\/td><td>([^]*?)<\/td><td>([^]*?)<\/td>/.exec(grid);
-    expect(first?.[1]).toContain('magic.html?entry=ability-firebolt');
-    expect(first?.[2]).toContain('magic.html?entry=ability-cure');
-    expect([...(first?.[3] ?? '').matchAll(/\?entry=([^"]+)/g)].map(match => match[1]))
+    expect(first?.[1]).toContain('"ability-firebolt.html"');
+    expect(first?.[2]).toContain('"ability-cure.html"');
+    expect([...(first?.[3] ?? '').matchAll(/href="([^"]+)\.html"/g)].map(match => match[1]))
       .toEqual(['ability-charm', 'ability-cure', 'ability-detect-secret-doors', 'ability-silent-image']);
     const cells = [...grid.matchAll(/<td>([^]*?)<\/td>/g)].map(cell =>
-      [...cell[0].matchAll(/href="magic\.html\?entry=([^"]+)"/g)].map(link => link[1]));
+      [...cell[0].matchAll(/href="([^"]+)\.html"/g)].map(link => link[1]));
     expect(new Set(cells.flat()).size).toBeGreaterThan(10);
     for (const cell of cells) {
       expect(cell).toHaveLength(new Set(cell).size);

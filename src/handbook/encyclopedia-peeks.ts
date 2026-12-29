@@ -21,10 +21,9 @@ export class EncyclopediaPeeks {
   }
   // The heads of the entries a page's links name, for its script to show.
   json(body: string): string {
-    const links = /<a class="wikilink(?: spell)?" href="[^"]*\?entry=([^"&#]+)"|<p class="see">[\s\S]*?<\/p>/g;
+    const links = /<a class="wikilink(?: spell)?" href="([^"]+)\.html"|<p class="see">[\s\S]*?<\/p>/g;
     const named = new Set([...body.matchAll(links)]
-      .flatMap(m => m[1] ? [m[1]] : [...m[0].matchAll(/\?entry=([^"&#]+)"/g)].map(x => x[1]!))
-      .map(x => decodeURIComponent(x)));
+      .flatMap(m => m[1] ? [m[1]] : [...m[0].matchAll(/href="([^"]+)\.html"/g)].map(x => x[1]!)));
     const heads = Object.fromEntries([...named].flatMap(id => {
       const e = this.entries.get(id), h = e && BookPeek.of(e);
       return h ? [[id, [h.title, h.kind ?? '', h.line ?? '', h.does ?? '']]] : [];
@@ -56,8 +55,7 @@ a.wikilink, .see a { -webkit-touch-callout: none; }
   document.body.append(card);
   let timer = 0, held = null, shown = null;
   const linkOf = t => t && t.closest ? t.closest('a.wikilink, .see a') : null;
-  const idOf = a => { const m = /[?&]entry=([^&#]+)/.exec(a.getAttribute('href') || '');
-    return m ? decodeURIComponent(m[1]) : ''; };
+  const idOf = a => { const m = /^([^?#]+)\\.html/.exec(a.getAttribute('href') || ''); return m ? m[1] : ''; };
   const line = (tag, cls, text) => { const el = document.createElement(tag); if (cls) { el.className = cls; }
     el.textContent = text; card.append(el); };
   const show = a => {

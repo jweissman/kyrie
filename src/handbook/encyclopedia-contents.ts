@@ -91,9 +91,11 @@ export class EncyclopediaContents {
       + `<span class="sep" aria-hidden="true"> · </span><a href="${b.id}.html#${EncyclopediaBooks.anchor(b, p)}">${
         this.mark(p.emblem, 'mark')}${this.esc(p.title)}</a></p>` : '';
   }
+  // The emblems' ink, a filter of the page's own (Folio.keys), so said on the page and not in a file apart.
+  static readonly inked = 'img.mark, .card-emblem { filter: url(#emblem-ink); }';
   static readonly css = `
 /* The emblems: ink on nothing at the text's size (OR-7171), multiplied into the paper so that they are its ink. */
-img.mark, .card-emblem { filter: url(#emblem-ink); }
+${EncyclopediaContents.inked}
 img.mark { display: inline-block; width: 1.45em; height: 1.45em; margin: 0 .35em 0 0; vertical-align: -.38em; }
 .part-of a { color: var(--dim); }
 .part-of img.mark { width: 26px; height: 26px; }

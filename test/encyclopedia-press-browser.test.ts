@@ -56,7 +56,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the title\'s book', () => {
       .filter(([key]) => !key.startsWith('kyrie.flight')).sort()));
     await Book.pressed(page, 'ready', false);
     const before = await kept(), frame = page.frames().find(f => f !== page.mainFrame())!;
-    await frame.goto(`file://${join(site, 'encyclopedia', 'creatures.html')}?entry=species-owlbear`);
+    await frame.goto(`file://${join(site, 'encyclopedia', 'species-owlbear.html')}`);
     await frame.click('.trial a >> nth=0');
     // In the game's own dress, which is the Spectrum's where none is chosen.
     const row = (move: string) => `[data-row="trial:${move}"]`;
@@ -66,7 +66,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the title\'s book', () => {
     expect([rows, errors, await kept()]).toEqual([['go', 'next', 'again', 'book'].map(m => `trial:${m}`), [], before]);
     await frame.click(row('book'));
     await frame.waitForSelector('#species-owlbear', { timeout: 10000 });
-    expect(frame.url()).toContain('entry=species-owlbear');
+    expect(frame.url()).toEndWith('/species-owlbear.html');
     await page.close();
   }, 120000);
 });

@@ -29,7 +29,7 @@ describe('the books\' peeks', () => {
     const heads = JSON.parse(/<script type="application\/json" id="peeks">(.*?)<\/script>/.exec(peoples)![1]!) as
       Record<string, [string, string, string]>;
     expect(heads['tongue-quenya']![0]).toBe('Quenya');
-    const linked = new Set([...peoples.matchAll(/class="wikilink" href="[^"]*\?entry=([^"]+)"/g)].map(m => m[1]!));
+    const linked = new Set([...peoples.matchAll(/class="wikilink" href="([^"]+)\.html"/g)].map(m => m[1]!));
     expect([...linked].filter(id => !heads[id])).toEqual([]);
     expect(peoples).toContain(EncyclopediaPeeks.script.trim().slice(0, 40));
   });

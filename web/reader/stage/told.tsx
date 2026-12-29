@@ -8,6 +8,7 @@ import { WhereTold } from '../../../src/frame/where-told';
 import { Typography } from '../../../src/presentation/typography';
 import { ToldLines } from '../../../src/presentation/told-lines';
 import { Words } from '../../../src/presentation/words';
+import { Books } from '../../../src/presentation/books';
 import { Noted, type Note } from '../../../src/presentation/noted';
 import { AimNear } from '../../../src/presentation/aim-near';
 import { MenuModel } from '../../../src/frame/menu-model';
@@ -90,8 +91,7 @@ export class Told {
   // One that begins with # is the page's own (AimSaid.link): the aside, at the aim it tells of.
   static Link({ id, label }: { id: string; label: string }) {
     if (id.startsWith('#')) { return <a className="wikilink" href={id}>{label}</a>; }
-    return <a className="wikilink" href={`encyclopedia/index.html?id=${encodeURIComponent(id)}`} target="_blank"
-      rel="noopener">{label}</a>;
+    return <a className="wikilink" href={Books.entry(id)} target="_blank" rel="noopener">{label}</a>;
   }
   // The chapter a place opens (a country come into, a story's chapter), the place's name, and where and when.
   static Heading({ frame, app }: { frame: Frame; app?: ReaderApp }) {

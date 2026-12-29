@@ -89,13 +89,13 @@ describe('wikilinks in told words', () => {
     expect(Typography.plain(said)).toBe('The fair folk keep the old wood.');
     expect(Typography.curl(said)).not.toContain('[[');
     expect(renderToStaticMarkup(createElement(Told.Said, { text: said }))).toBe('The <a class="wikilink" '
-      + 'href="encyclopedia/index.html?id=species-dryad" target="_blank" rel="noopener">fair folk</a> keep the '
+      + 'href="encyclopedia/species-dryad.html" target="_blank" rel="noopener">fair folk</a> keep the '
       + '<em>old</em> wood.');
     expect(Wikilinks.plain('[[Aengus]] and [[the god|Aine]]')).toBe('Aengus and the god');
   });
   it('resolves the book\'s own wikilinks into its entries as it is built', () => {
     const gods = new EncyclopediaHtml(book).chapter(book.chapters.find(c => c.id === 'gods')!);
-    const prayer = /Prayed to through <a class="wikilink" href="gods\.html\?entry=deity-[a-z-]+">[A-Z][a-z]+<\/a>/;
+    const prayer = /Prayed to through <a class="wikilink" href="deity-[a-z-]+\.html">[A-Z][a-z]+<\/a>/;
     expect(gods).toMatch(prayer);
     expect(gods).not.toContain('[[');
   });

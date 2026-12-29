@@ -45,6 +45,6 @@ describe('the books\' heads', () => {
   it('centres a name\'s glyph on its name, the link holding both (OR-9991)', () => {
     expect(EncyclopediaHtml.css).toContain('.entry h3 > a.entry-name { display: inline-flex; align-items: center;');
     const page = new EncyclopediaHtml(book).chapter(lives);
-    expect(page).toMatch(/<h3><a class="entry-name" href="\?entry=background-kind-wild"><svg class="emblem"/);
+    expect(page).toMatch(/<h3><a class="entry-name" href="background-kind-wild\.html"><svg class="emblem"/);
   });
 });

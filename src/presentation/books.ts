@@ -91,6 +91,9 @@ export class Books {
   static subject(chapter: string): Subject | undefined { return this.subjects[chapter]; }
   static title(chapter: string): string { return this.subjects[chapter]?.title ?? chapter; }
   static book(chapter: string): Book | undefined { return this.books.find(b => b.chapters.includes(chapter)); }
+  // An entry's own page in the book apart, from the game (EncyclopediaReading), of an id known to be in the book (a
+  // wikilink's, a trial's); one that may not be (a thing in the pack) is asked of the front door (?id=), which looks.
+  static entry(id: string): string { return `encyclopedia/${encodeURIComponent(id)}.html`; }
   static byId(id: string): Book | undefined { return this.books.find(b => b.id === id); }
   // The books a reader may open: all three once a life has gone past its first few scenes, else all but the kept one.
   static open(seasoned: boolean): Book[] { return this.books.filter(b => seasoned || b.id !== this.kept); }

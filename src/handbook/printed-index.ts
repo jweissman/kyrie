@@ -30,7 +30,7 @@ export class PrintedIndex {
     return sections.flatMap(s => {
       const named = [...(s.entries ?? []).map(e => [e.id, e.title] as const),
         ...(s.table?.ids ?? []).map((id, i) => [id, s.table!.rows[i]![0]!] as const)];
-      return [...named.map(([id, title]) => ({ title, chapter: c.title, href: EncyclopediaWords.leaf(id, c.id) })),
+      return [...named.map(([id, title]) => ({ title, chapter: c.title, href: EncyclopediaWords.leaf(id) })),
         ...this.entries(c, s.sections ?? [])];
     });
   }

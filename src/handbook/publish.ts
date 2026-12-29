@@ -9,6 +9,7 @@ import { Encyclopedia, type Land, type Tongue } from './encyclopedia';
 import { EncyclopediaHtml } from './encyclopedia-html';
 import { EncyclopediaBooks } from './encyclopedia-books';
 import { EncyclopediaData } from './encyclopedia-data';
+import { EncyclopediaWords } from './encyclopedia-words';
 import { EncyclopediaOrigins } from './encyclopedia-origins';
 
 // Writes the books: HTML pages and coverage.json for the site, Markdown and coverage.json for the repository.
@@ -28,7 +29,7 @@ export class HandbookPublisher {
       Encyclopedia.canon(handbooks.root, handbooks.vocabulary), HandbookPublisher.tongues());
   }
   // The names a wikilink in a scene script is resolved against (SceneModules.namesPath): each entry's name,
-  // lower-cased, to the id a page opens it at (its anchor: encyclopedia/index.html?id=), the first of each name kept.
+  // lower-cased, to the id a page opens it at (its anchor: Books.entry), the first of each name kept.
   static names(book: Encyclopedia): string {
     const names: Record<string, string> = {};
     for (const [id, w] of book.where()) { names[w.title.toLowerCase()] ??= HandbookHtml.anchor(id); }
@@ -43,6 +44,10 @@ export class HandbookPublisher {
     const html = new EncyclopediaHtml(HandbookPublisher.book(handbooks), trials);
     for (const c of html.book.chapters) { await writeFile(join(out, `${c.id}.html`), html.chapter(c)); }
     for (const b of EncyclopediaBooks.books) { await writeFile(join(out, `${b.id}.html`), html.bookPage(b)); }
+    // Each entry on a page of its own (OR-12419), and the styles and script those pages share.
+    const files = [...Object.entries(EncyclopediaHtml.entryFiles()),
+      ...html.reading.ids.map(id => [EncyclopediaWords.leaf(id), html.entryPage(id)] as const)];
+    await Promise.all(files.map(([name, text]) => writeFile(join(out, name), text)));
     // The same content for the book in the frame, every entry a page of its own (OR-8504): a script setting it, so that
     // a page opened from its file (the contact sheets', a reader's own copy) reads it as a page served does.
     await writeFile(join(out, 'book.js'), `self.kyrieBook=${JSON.stringify(new EncyclopediaData(html.book,

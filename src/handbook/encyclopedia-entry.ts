@@ -9,6 +9,9 @@ import { BookFeats } from '../presentation/book-feats';
 // kind line, the mark by its name, and one of its rules.
 export interface EntryInks { words(text: string): string; link(id: string): string; kind(e: Entry): string;
   mark(id: string): string; rule(text: string): string }
+// An entry's parts as they are set, in their order: its name with its mark, its kind and what is seen of it, its
+// plate, its figures, and all that is told after them.
+export interface EntryParts { name: string; over: string; plate: string; figures: string; after: string }
 
 // One anatomy for every entry of the books (the owner, 25 December: "no common structure to an entry (sometimes the
 // stat box is above the text, sometimes below …)"), whatever it is an entry of, in this order and no other:
@@ -31,15 +34,19 @@ export class EncyclopediaEntry {
   }
   constructor(private readonly inks: EntryInks) {}
   html(e: Entry): string {
-    const see = this.see(e);
     if (e.levels) {
-      const own = { see, anchor: HandbookHtml.anchor(e.id), kind: this.inks.kind(e) };
+      const own = { see: this.see(e), anchor: HandbookHtml.anchor(e.id), kind: this.inks.kind(e) };
       return CallingPage.html(e, t => this.inks.words(t), own);
     }
-    return `<article class="item entry" id="${HandbookHtml.anchor(e.id)}"><h3>${this.inks.mark(e.id)}${
-      HandbookHtml.esc(e.title)}</h3>${this.inks.kind(e)}${this.paragraphs(e.seen, 'seen')}${EncyclopediaEntry.plate(e)}${
-      StatBlock.html(e, t => this.inks.words(t)) ?? ''}${this.paragraphs(e.text, 'text')}${this.parts(e)}${
-      this.rules(e)}${see}</article>`;
+    const p = this.parts(e);
+    return `<article class="item entry" id="${HandbookHtml.anchor(e.id)}"><h3>${p.name}</h3>${p.over}${p.plate}${
+      p.figures}${p.after}</article>`;
+  }
+  parts(e: Entry): EntryParts {
+    return { name: `${this.inks.mark(e.id)}${HandbookHtml.esc(e.title)}`,
+      over: `${this.inks.kind(e)}${this.paragraphs(e.seen, 'seen')}`, plate: EncyclopediaEntry.plate(e),
+      figures: StatBlock.html(e, t => this.inks.words(t)) ?? '',
+      after: `${this.paragraphs(e.text, 'text')}${this.more(e)}${this.rules(e)}${this.see(e)}` };
   }
   // Its plate printed in the book's ink (OR-8507: EncyclopediaPlates).
   private static plate(e: Entry): string {
@@ -50,7 +57,7 @@ export class EncyclopediaEntry {
     return (told ?? []).map(p => `<p class="${set}">${this.inks.words(p)}</p>`).join('');
   }
   // What more is told of it, each part's head run in to its paragraph (OR-1801).
-  private parts(e: Entry): string {
+  private more(e: Entry): string {
     return (e.parts ?? []).map(([h, p]) => `<p class="text part"><b class="run-in">${HandbookHtml.esc(h)}.</b> ${
       this.inks.words(p)}</p>`).join('');
   }
