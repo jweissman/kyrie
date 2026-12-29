@@ -3168,6 +3168,7 @@
     "test/expedition-below.test.ts": 2500,
     "test/village-wronged.test.ts": 7500,
     "test/barrow-wronged.test.ts": 8500,
-    "test/silver-bell.test.ts": 5300
+    "test/silver-bell.test.ts": 5300,
+    "test/calling-hailed.test.ts": 4200
   }
 }

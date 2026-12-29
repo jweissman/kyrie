@@ -497,7 +497,15 @@ Feature: Narration
     How: whoever keeps the village's house looks a stranger over by their calling (town/woods.kyrt, firstLook), and only
       once addressed; whoever keeps the church of a cleric's own god says nothing of it. What a life is like otherwise is
       the pages' and creation's (OR-13513)
-    Status: open (29 Dec)
+    Spec: test/calling-hailed.test.ts
+    In: a life greeted by its calling
+    Test: is called over by whoever keeps the church as what it is, each calling in words of its own
+    Test: is called over once, of two who set out together
+    Test: is called over without it, of a calling nobody here has a word for
+    Status: closed (29 Dec, greeted-1229): the priest's first call, which every life hears on the green, begins with what
+      they are ("A cleric! You will know the words."). A cleric's life at Streamvillage,
+      played and told blind again, begins "A cleric came over the hills". A house's heir is called over without a word
+      for it, and who a life is besides its calling is still OR-13513's
     When: M22-beta, Game
 
   @OR-13509 @P2 @requirement
