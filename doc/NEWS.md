@@ -577,6 +577,9 @@ unchanged: would a player willingly make a fifth expedition?
   carried in from there and never asked what brought you to the woods, nor about the herb you had brought him. He answers
   now, and then asks; and where the gold led you to him for a question, it is on his page beside your answers (OR-13434,
   OR-13435).
+- **The gold keeps to the way you were told.** In the old woods, sent to a track the charcoal-burners had spoken of, it
+  went out to the green and back to the edge, over and over. It goes on along the ride now, a stretch at a time, to the
+  place as it was told (OR-13418).
 
 ## Next to land
 
