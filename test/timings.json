@@ -566,7 +566,7 @@
     "test/first-kept.test.ts": 174869,
     "test/first-quarter.test.ts": 24072,
     "test/first-questions.test.ts": 66572,
-    "test/first-scene-aims.test.ts": 64484,
+    "test/first-scene-aims.test.ts": 78500,
     "test/first-scene-plates.test.ts": 20351,
     "test/first-spells-chosen.test.ts": 1967,
     "test/first-spells.test.ts": 2074,
@@ -3167,7 +3167,6 @@
     "test/village-sees.test.ts": 6424,
     "test/expedition-below.test.ts": 2500,
     "test/village-wronged.test.ts": 7500,
-    "test/barrow-wronged.test.ts": 8500,
-    "test/first-scene-led.test.ts": 14000
+    "test/barrow-wronged.test.ts": 8500
   }
 }
