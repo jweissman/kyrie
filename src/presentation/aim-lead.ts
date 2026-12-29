@@ -417,6 +417,9 @@ export class AimLeading {
     near: { source: string; p: string; way: string[] }): AimLead | undefined {
     const { here, ways } = stand, recall = CompanyRecall.of(campaign), way = this.way(campaign, here, near.p);
     if (near.source !== 'beyond' || (way.length && !Stranded.shuns(campaign, way))) { return undefined; }
+    // Out of doors, by the way it was told of the place, before any nearer room that lies off that way (OR-13418).
+    const told = way.length ? undefined : AimTold.stretch({ campaign }, here, near.p);
+    if (told) { return { aim: def.id, source: 'toward', next: [told] }; }
     const rest = this.unfinished(campaign, stand, def.id, true);
     return rest && ((way.length ? !way.some(p => Guarded.keeper(campaign, p))
       : near.way.slice(1).some((to, i) => Stranded.refused(campaign, near.way[i]!, to)))

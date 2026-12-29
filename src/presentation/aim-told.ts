@@ -2,9 +2,11 @@ import { type Entity, EntityIndex } from 'kyr-lang';
 import type { AimLead } from './aim-lead';
 import type { Stand } from './stand';
 import { CompanyRecall } from './company-recall';
+import { KeptOff } from './kept-off';
 import { KnownWays } from './known-ways';
 import type { PlayerRevision } from './player-revision';
 import { SiteOutsides } from './site-outsides';
+import { Stranded } from './stranded';
 
 // An aim whose place is gone to from one the company has been told of, in the site it stands in: that one, though
 // nobody has yet found the way on from it. joins: where each place's ways go (AimLeading.joins).
@@ -36,6 +38,23 @@ export class AimTold {
       .filter(id => !recall.been(id) && SiteOutsides.siteOf(byId, id) === site));
     const legs = from.size ? KnownWays.way(campaign, stand.here, id => from.has(id))?.legs : undefined;
     return legs && this.stays({ campaign }, site!, legs) ? { aim, source: 'toward', next: [legs.at(-1)!.to] } : undefined;
+  }
+  // In the open in a site, toward a place of it that the company was told of and that no way it knows comes to: the way
+  // there as it was told, a stretch at a time (KnownWays.told). At the edge of the old woods, sent to the track that
+  // leaves the charcoal-burners' clearing for the Corrow, the gold had gone out to the green and back to the edge, over
+  // and over, the old ride to the clearing open beside it; and in other lives first to a field that nobody had named
+  // (OR-13418). Never indoors or under the ground, where a room is come upon and is not told.
+  static stretch({ campaign }: Read, here: string, place: string): string | undefined {
+    const { byId } = EntityIndex.of(campaign.module.entities), site = this.wood(byId, here);
+    const to = site && this.wood(byId, place) === site
+      ? KnownWays.told(campaign, place, KeptOff.keeps({ campaign }))?.to : undefined;
+    const legs = to && this.wood(byId, to) === site
+      ? KnownWays.way(campaign, here, id => id === to, { able: true })?.legs : undefined;
+    return legs && !Stranded.shuns(campaign, [here, ...legs.map(l => l.to)]) ? to : undefined;
+  }
+  // The site a place in the open lies in, as a wood is.
+  private static wood(byId: Map<string, Entity>, id: string): string | undefined {
+    return byId.get(id)?.space?.shelter === 'outdoors' ? SiteOutsides.siteOf(byId, id) : undefined;
   }
   // Whether a way stays in a site until it comes where it goes, or leaves it going down out of the open air: the stair
   // under the fallen stones is declared within the town, not the woods, yet the way down to it is no way back out (the
