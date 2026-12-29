@@ -19,6 +19,7 @@ import { Overlays } from './overlays';
 import { Creation } from './rules/creation';
 import { LoadoutGear } from './loadout-gear';
 import { Perks } from './rules/perks';
+import { ProperNames } from './rules/proper-names';
 import { RandomStreams } from './rules/random-streams';
 import { Fighting } from './rules/fighting';
 import type { Fighter } from './model';
@@ -241,7 +242,7 @@ export class Content {
       ?? stream('class').pick(ancestry!.classes.filter(c => Callings.of(c)?.adventuring !== false
         && Callings.of(c)?.drawn !== false)));
     if (ancestry && !ancestry.classes.includes(classId!)) { throw new Error(`${id}: ${Creation.a(raceId)} cannot be ${Creation.a(classId!)}`); }
-    const kind = ancestry?.nameGroup ?? (Object.hasOwn(Content.groups('forename'), raceId) ? raceId : 'hero');
+    const kind = ancestry?.nameGroup ?? ProperNames.group(catalog, raceId) ?? 'hero';
     const generated = { ...stream('attributes').generate('attributes'),
       name: String(stream('name').generate('creature_name', { kind }).name) };
     const person = species ? undefined : this.person(random, context, { raceId, kind, classId }, generated.name);
