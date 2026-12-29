@@ -579,7 +579,7 @@
     "test/small/found-roles.test.ts": 1389,
     "test/small/foundings-own-trades.test.ts": 2,
     "test/small/four-apart.test.ts": 1,
-    "test/small/four-asks-what-it-says.test.ts": 285,
+    "test/small/four-asks-what-it-says.test.ts": 289,
     "test/small/four-seats.test.ts": 250,
     "test/small/frame-marks.test.ts": 25,
     "test/small/frame-rows.test.ts": 142,
@@ -1548,6 +1548,7 @@
     "test/small/set-aside-waits.test.ts": 218,
     "test/small/taught-is-told.test.ts": 239,
     "test/small/shut-in-below.test.ts": 250,
-    "test/small/step-tried.test.ts": 154
+    "test/small/step-tried.test.ts": 154,
+    "test/small/led-question-bound.test.ts": 119
   }
 }
