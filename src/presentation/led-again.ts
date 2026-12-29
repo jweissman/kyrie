@@ -254,6 +254,8 @@ export class LedAgain {
       return at.slice(0, i) === this.aim && (stop.held || stop.bar) ? [at.slice(i + 1)] : [];
     }));
   }
+  // Whether it was stopped anywhere by what is beyond the company, then or now.
+  get holds(): boolean { return [...this.r.stops].some(([at, s]) => s.held && at.startsWith(`${this.aim}|`)); }
   // The aim's journey back to a place the company was led away from for nothing of the aim's, nothing having happened
   // since: the aim had nothing to do there then, and would have nothing now (the town's encounters of 6 December: a
   // commoner led from the store out toward the flattened barley, and the aim's way straight back, over and over).

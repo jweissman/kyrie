@@ -6,7 +6,7 @@ import { AimAdvances } from './aim-advances';
 import { AimChain } from './aim-chain'; import { AimClears, type Cleared } from './aim-clears'; import { SupplySought } from './supply-sought';
 import { Undertakings } from './undertakings';
 import { CompanyRecall } from './company-recall'; import { KeptOff } from './kept-off';
-import { KnownWays } from './known-ways'; import { Knowing } from './knowing';
+import { KnownWays } from './known-ways'; import { WaysInto } from './ways-into'; import { Knowing } from './knowing';
 import { AimMeans } from './aim-means';
 import { AimWords } from './aim-words';
 import { CompanySenses } from './company-senses';
@@ -487,14 +487,9 @@ export class AimLeading {
     const round = legs?.some(l => SiteRest.sealed({ campaign }, l)) && SiteRest.clear({ campaign }, from, site!);
     return legs ? [from, ...round || legs.map(l => l.to)] : [];
   }
-  // Where each place's ways go, read once for each world (PlayerRevision.once).
-  private static joins(campaign: CampaignView): Map<string, string[]> {
-    const w = campaign.world;
-    return PlayerRevision.once({ campaign }, 'joins', () => {
-      const next = new Map<string, string[]>();
-      for (const l of w.related('connects')) { next.set(l.args[1]!, [...next.get(l.args[1]!) ?? [], l.args[2]!]); }
-      return next;
-    });
+  // Where each place's ways go, kept while no way is written (WaysInto.onward).
+  private static joins(campaign: CampaignView): ReadonlyMap<string, readonly string[]> {
+    return WaysInto.onward(campaign.world.related('connects'));
   }
   static between(campaign: CampaignView, from: string, to: string): Set<string> {
     return new Set(this.way(campaign, from, to));

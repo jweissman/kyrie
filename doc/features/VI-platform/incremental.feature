@@ -2116,7 +2116,11 @@ Feature: Incremental computation
   Scenario: The gold's next step costs a still turn little
     Wanted: Of a wait in which nothing changes, 66 ms on this machine where the same took 42 at the revision's start, some 20 are the gold's: the aim's chain, the way held and what goes before (Glance.led, HeldLead.first, HeldWay.folded, AimLead.step). They were built in this revision and are worked out again each turn | two profiles of one act in one place, sixty times, 29 December
     How: what they read kept as the page's other readings are (WorldMemo), so that a turn that writes nothing they read asks nothing again
-    Status: open (29 Dec)
+    Status: open (29 Dec): a part is done (quicker-1229): the view of an aim not followed is kept while the world stands, and
+      takes the rows and the sight of the campaign's own (test/as-if-followed.test.ts); the parts of a rule are asked whom
+      they name before whether they are so; and no way is laid to look for a stop where none was ever shown. A wait in s0
+      is a tenth quicker by it, 52 ms to 47, against 35 at the revision's start. The larger half left is the second page
+      worked out for the aim offered (HeldWay.way, some 15 ms) and the lead's own chain
     When: M22-gamma, Instruments
 
   @OR-13589 @P2 @requirement

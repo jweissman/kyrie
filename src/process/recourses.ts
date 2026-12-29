@@ -126,10 +126,10 @@ export class Recourses {
     return ProcessMemo.carried(from, `recourse|${JSON.stringify(now)}`, () => now);
   }
   private static grounds(from: From, aim: Objective): Grounds {
-    const many = from.readout.partyIds.length > 1;
+    const many = from.partyIds.length > 1;
     return ProcessMemo.carried(from, `${aim.id}|${from.playerActor}|${many}|recourse`, () => {
       const cores = new Process(from, aim).openIncidents.filter(i => i.core).flatMap(i => i.of);
-      return { bands: this.bands(from, aim), cores, alone: !many && this.alone(from) };
+      return { bands: this.bands(from, aim), cores, alone: !many && this.single(from) };
     });
   }
   // The first thing that stands there: a fight, before a site; a site, before its keepers.
@@ -179,8 +179,14 @@ export class Recourses {
       && w.test(ModuleWriter.call('able', id)) && !w.test(ModuleWriter.call('letsBe', id, actor)));
   }
   // Whether the one who plays goes alone: no one of the company, nor travelling with it, besides.
-  static alone({ world: w, readout }: Pick<From, 'world' | 'readout'>): boolean {
-    return readout.partyIds.length <= 1 && !(w.relates('travelsWith') && w.related('travelsWith').length);
+  static alone({ world, readout: { partyIds } }: Pick<From, 'world' | 'readout'>): boolean {
+    return this.single({ world, partyIds });
+  }
+  // The same asked of who the company is alone, not of the whole readout, which reads everything: only by a reading
+  // with that in its key (grounds). What an aim's recourses stand on had been worked out again every turn, and never
+  // once kept (OR-13587).
+  private static single({ world: w, partyIds }: Pick<From, 'world' | 'partyIds'>): boolean {
+    return partyIds.length <= 1 && !(w.relates('travelsWith') && w.related('travelsWith').length);
   }
   private static here({ world, playerActor }: From): string | undefined {
     return world.one('at', playerActor ?? 'party');

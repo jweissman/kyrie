@@ -6,11 +6,12 @@ import { type Call, type EntityIndex } from 'kyr-lang';
 // of every place of the country, which had been worked out whole for them, each way walked up from both its ends.
 export class WaysInto {
   private static readonly kept = new WeakMap<readonly Call[], { index?: EntityIndex; into: Map<string, string[]>;
-    ends?: Map<string, Call[]> }>();
+    ends?: Map<string, Call[]>; onward?: Map<string, string[]> }>();
   static of(connects: readonly Call[], index: EntityIndex, place: string): readonly string[] {
     let kept = this.kept.get(connects);
     if (kept?.index !== index) {
-      kept = { index, into: new Map(), ...kept?.ends ? { ends: kept.ends } : {} };
+      kept = { index, into: new Map(), ...kept?.ends ? { ends: kept.ends } : {},
+        ...kept?.onward ? { onward: kept.onward } : {} };
       this.kept.set(connects, kept);
     }
     let into = kept.into.get(place);
@@ -33,6 +34,21 @@ export class WaysInto {
       }
     }
     return kept.ends;
+  }
+  // Where the ways out of each place go, in the order the world holds them: gone through once for a world's ways. The
+  // aim's lead had gone through them all again for every world, and the map's land for every map, each list of places
+  // copied for every way added to it, on turns that wrote no way (OR-13587).
+  static onward(connects: readonly Call[]): ReadonlyMap<string, readonly string[]> {
+    let kept = this.kept.get(connects);
+    if (!kept) { this.kept.set(connects, kept = { into: new Map() }); }
+    if (!kept.onward) {
+      kept.onward = new Map();
+      for (const c of connects) {
+        const those = kept.onward.get(c.args[1]!);
+        if (those) { those.push(c.args[2]!); } else { kept.onward.set(c.args[1]!, [c.args[2]!]); }
+      }
+    }
+    return kept.onward;
   }
   private static read(connects: readonly Call[], held: ReadonlySet<string>): string[] {
     return connects.filter(c => held.has(c.args[2]!) && !held.has(c.args[1]!)).map(c => c.args[0]!);

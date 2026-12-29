@@ -1,7 +1,7 @@
 import type { CampaignView } from '../campaign-view';
 import type { Screen } from './screen-types';
 import { type Entity, type Objective, type Operator, Delta, EntityIndex, ModuleWriter, Spatial, ObservationText,
-  Chapters } from 'kyr-lang';
+  Chapters, type World } from 'kyr-lang';
 import { AimAdvances } from './aim-advances'; import { AimNamed } from './aim-named';
 import { Stakes } from './stakes';
 import { FictionalTime } from '../time';
@@ -52,8 +52,36 @@ export class Undertakings {
   // The campaign read as if an aim it holds were the one followed: a view of it, by which nothing is written, with
   // readings of its own (each is kept by its view). What stands in the way of an aim not followed is asked so
   // (AimAside.open), by the one reading that says it of the aim that is.
+  // One view an aim for as long as the world stands: made anew for each asking, every reading of it was worked out
+  // again, some half dozen times a page (OR-13587). A world written lets them all go, and the world they held.
   static as(campaign: CampaignView, id: string): CampaignView {
-    return Object.create(campaign, { following: { value: { id, chosen: true } } }) as CampaignView;
+    const { world } = campaign, kept = this.views.get(campaign), at = kept?.world === world ? kept
+      : { world, by: new Map<string, CampaignView>() };
+    if (at !== kept) { this.views.set(campaign, at); }
+    const view = at.by.get(id)
+      ?? Object.create(campaign, { following: { value: { id, chosen: true } } }) as CampaignView;
+    at.by.set(id, view);
+    this.seenAs.set(view, campaign);
+    return view;
+  }
+  // The campaign such a view is of; none, for one that is itself.
+  static under(view: CampaignView): CampaignView | undefined { return this.seenAs.get(view); }
+  private static readonly seenAs = new WeakMap<CampaignView, CampaignView>();
+  private static readonly views = new WeakMap<CampaignView, { world: World; by: Map<string, CampaignView> }>();
+  // Your own errand before what the country holds (the page's aim had wandered to whatever was heard of last: the lone
+  // tower, then the cisterns, while the brothers' errand was under way: play 7).
+  static listed(campaign: CampaignView): { id: string; text: string }[] {
+    return this.held(campaign).toSorted((a, b) => this.later(a) - this.later(b))
+      .map(o => ({ id: o.id, text: AimWords.render(campaign.world, o) }));
+  }
+  private static later(o: Objective): number { return InstalledBy.of(o) === InstalledBy.origin ? 0 : 1; }
+  // Whether its aims are told where it stands: seen by, or a contested opening's, held in its dark too, whose first
+  // step is the light (ContestedOpening); and which is followed there.
+  static aiming(campaign: CampaignView, perceiving: boolean): boolean {
+    return perceiving || ContestedOpening.holds(campaign);
+  }
+  static told(campaign: CampaignView, perceiving: boolean): string | undefined {
+    return this.aiming(campaign, perceiving) ? this.followed(campaign)?.id : undefined;
   }
   // The company's own errand: the aim its origin sets (see Stakes.own); in an adventure with no origin, any it holds.
   static errand(campaign: CampaignView, o: Objective): boolean {
