@@ -30,26 +30,31 @@ export class GearAudit {
     return ItemPipeline.read().filter(r => this.files.includes(r.file)).flatMap(r => {
       const i = items.definition(r.id);
       if (!i) { return []; }
-      const uses = GearUses.of(r.id, i, items), entry = told.get(`item-${r.id.replaceAll('_', '-')}`) ?? [];
+      const uses = GearUses.of(r.id, i, items);
+      const entry = told.get(`item-${r.id.replaceAll('_', '-')}`) ?? [];
       if (!this.whole.has(r.file) && !uses.length && !i.hooks) { return []; }
-      return [{ id: r.id, file: r.file, name: i.name, uses, ...i.idle ? { idle: i.idle } : {}, from: this.from(r, shops),
-        entry, ...this.said(uses, i, entry.join(' ')) }];
+      return [{ id: r.id, file: r.file, name: i.name, uses, ...i.idle ? { idle: i.idle } : {},
+        from: this.from(r, shops), entry, ...this.said(uses, i, entry.join(' ')) }];
     }).sort((a, b) => this.files.indexOf(a.file) - this.files.indexOf(b.file) || a.name.localeCompare(b.name));
   }
   // Whether the entry tells every use there is, and every limit of each; a kind kept for no use, its reason.
   private static said(uses: GearUse[], i: ItemKind, entry: string): { says: boolean; bounds: boolean } {
-    const has = (words: string) => entry.includes(words);
-    if (!uses.length) { return { says: !!i.idle && has(i.idle), bounds: !!i.idle && has(i.idle) }; }
-    return { says: uses.every(u => has(u.use)), bounds: uses.every(u => u.limits.every(has)) };
+    const why = !!i.idle && entry.includes(i.idle);
+    if (!uses.length) { return { says: why, bounds: why }; }
+    return { says: uses.every(u => entry.includes(u.use)),
+      bounds: uses.every(u => u.limits.every(l => entry.includes(l))) };
   }
   // Each entry's rules, from the book as it is set: the fullest telling, where two chapters have the thing.
   private static told(): Map<string, string[]> {
     const out = new Map<string, string[]>();
-    const walk = (sections: readonly BookSection[]) => {
-      for (const s of sections) { (s.entries ?? []).forEach(e => this.fuller(out, e)); walk(s.sections ?? []); }
-    };
-    BookRepetition.data().chapters.forEach(c => walk(c.sections));
+    for (const c of BookRepetition.data().chapters) { this.gather(out, c.sections); }
     return out;
+  }
+  private static gather(out: Map<string, string[]>, sections: readonly BookSection[]) {
+    for (const s of sections) {
+      for (const e of s.entries ?? []) { this.fuller(out, e); }
+      this.gather(out, s.sections ?? []);
+    }
   }
   private static fuller(out: Map<string, string[]>, e: BookEntry) {
     if ((e.rules ?? []).length > (out.get(e.id) ?? []).length) { out.set(e.id, e.rules!); }
@@ -73,9 +78,11 @@ export class GearAudit {
       ...r.tiers.length ? [`loot (${r.tiers.join(', ')})`] : [], ...tales ? [`${tales} story file${tales > 1 ? 's' : ''}`] : []];
   }
   static counts(readings: GearReading[]) {
-    const n = (of: (r: GearReading) => boolean) => readings.filter(of).length;
-    return { kinds: readings.length, use: n(r => !!r.uses.length), limit: n(r => r.uses.some(u => u.limits.length > 0)),
-      idle: n(r => !r.uses.length && !!r.idle), none: n(r => !r.uses.length && !r.idle), both: n(r => r.says && r.bounds) };
+    const used = readings.filter(r => r.uses.length), bare = readings.filter(r => !r.uses.length);
+    return { kinds: readings.length, use: used.length,
+      limit: used.filter(r => r.uses.some(u => u.limits.length)).length,
+      idle: bare.filter(r => r.idle).length, none: bare.filter(r => !r.idle).length,
+      both: readings.filter(r => r.says && r.bounds).length };
   }
   static summary(readings: GearReading[]): string {
     const head = ['| | kinds | a use | a limit | kept for no use, with why | no use | the entry says both |',
@@ -86,13 +93,19 @@ export class GearAudit {
     })].join('\n');
   }
   private static cell(lines: string[]): string { return lines.join('<br>').replaceAll('|', '\\|') || 'nothing'; }
+  private static row(r: GearReading): string {
+    const says = r.uses.length && r.says && r.bounds ? 'its use and its limits' : this.cell(r.entry);
+    const does = r.uses.length ? this.cell(r.uses.map(u => u.use)) : r.idle ?? '**nothing**';
+    return `| ${[`${r.name} \`${r.id}\``, does,
+      this.cell(r.uses.map(u => u.limits.join(' '))), this.cell(r.uses.map(u => u.rule)),
+      this.cell([r.from.join('; ')]), says].join(' | ')} |`;
+  }
   static tables(readings: GearReading[]): string {
-    return this.files.map(f => [`## ${f.charAt(0).toUpperCase()}${f.slice(1)}`, '',
+    const head = [
       '| Kind | What a player does with it | What limits it | What does it | Come by | What its entry says |',
-      '|---|---|---|---|---|---|', ...readings.filter(r => r.file === f).map(r => `| ${[`${r.name} \`${r.id}\``,
-        r.uses.length ? this.cell(r.uses.map(u => u.use)) : r.idle ?? '**nothing**', this.cell(r.uses.map(u => u.limits.join(' '))),
-        this.cell(r.uses.map(u => u.rule)), this.cell([r.from.join('; ')]), r.uses.length && r.says && r.bounds
-          ? 'its use and its limits' : this.cell(r.entry)].join(' | ')} |`)].join('\n')).join('\n\n');
+      '|---|---|---|---|---|---|'];
+    return this.files.map(f => [`## ${f.charAt(0).toUpperCase()}${f.slice(1)}`, '', ...head,
+      ...readings.filter(r => r.file === f).map(r => this.row(r))].join('\n')).join('\n\n');
   }
 }
 

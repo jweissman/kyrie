@@ -1,5 +1,6 @@
 import { parseAbility, type ArenaAbility } from 'kyr-lang';
 import { Canon } from '../canon/canon';
+import { Conditions } from '../ports/conditions';
 import { EffectShadows } from '../ports/effects';
 import { MechanicsText } from '../presentation/mechanics-text';
 import type { ItemKind } from '../rules/catalog-schema';
@@ -40,7 +41,7 @@ export class GearUses {
   }
   // How long a light laid by a use burns, if it lays one; read from the condition, which brings light.
   private static light(used: ArenaAbility | undefined): string | undefined {
-    const e = used?.effects.find(e => e.kind === 'apply' && !!Canon.conditions[e.status]?.grants?.includes('light'));
+    const e = used?.effects.find(e => e.kind === 'apply' && !!Conditions.of(e.status)?.grants?.includes('light'));
     return e?.kind === 'apply' ? MechanicsText.duration(e.duration, e.clock) : undefined;
   }
   // A light burned by itself (a torch, a candle), or in a lamp (oil: what some kind's `fuel` names).
@@ -130,20 +131,21 @@ export class GearUses {
   private static asked(id: string): GearUse[] {
     const all = GearAsks.all.of(id), here = all.filter(a => !a.tale), told = all.some(a => a.tale);
     const ways = here.filter(a => a.by === 'way'), done = here.filter(a => a.by === 'change' || (a.by === 'act' && a.as));
-    const files = (of: GearAsk[]) => [...new Set(of.map(a => a.file))].slice(0, 3).join(', ');
     return [...ways.length ? [{ by: 'a way', use: `${this.kinds(ways)} for one.`, limits: ['It is kept.'],
-      rule: files(ways) }] : [],
-    ...done.length ? [{ by: 'a change', use: this.changes(id, done), rule: files(done),
+      rule: this.files(ways) }] : [],
+    ...done.length ? [{ by: 'a change', use: this.changes(id, done), rule: this.files(done),
       limits: [done.some(a => a.spent) ? 'It is spent there.' : 'It is kept.'] }] : [],
     ...told && !here.length ? [{ by: 'a story', use: 'Some tales want one.', limits: ['Nothing else does.'],
-      rule: files(all) }] : []];
+      rule: this.files(all) }] : []];
   }
+  private static files(of: GearAsk[]): string { return [...new Set(of.map(a => a.file))].slice(0, 3).join(', '); }
   // One of the changes or acts that want it, in its own words, with no name in them to be filled: one that says the
   // thing's own name before one that does not, and then the shortest.
   private static changes(id: string, of: GearAsk[]): string {
-    const names = (a: string) => a.toLowerCase().includes(id.split('_').pop()!.replace(/s$/, '')) ? 0 : 1;
-    const said = [...new Set(of.map(a => a.as!))].filter(a => !/[{}]/.test(a))
-      .sort((a, b) => names(a) - names(b) || a.length - b.length || a.localeCompare(b))[0];
+    const name = id.split('_').pop()!.replace(/s$/, '');
+    const whole = [...new Set(of.map(a => a.as!))].filter(a => !/[{}]/.test(a))
+      .sort((a, b) => a.length - b.length || a.localeCompare(b));
+    const said = whole.find(a => a.toLowerCase().includes(name)) ?? whole[0];
     return said ? `Some things want one: ‘${said}’.` : 'Some things want one.';
   }
   // The ways that want it, by the two kinds most often met: "Some climbs and shafts ask".

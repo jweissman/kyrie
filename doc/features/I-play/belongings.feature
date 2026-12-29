@@ -659,6 +659,12 @@ Feature: Belongings with a history
     In: Character › The Major Arcana
     Test: the Fool: keeps a perilous place, and one the company was told of
 
+  Scenario: A piece of gear's entry says its use and what limits it, read from the rules that do it
+    Spec: test/small/gear-entries.test.ts
+    In: what the encyclopedia says a piece of gear is for
+    Test: names a use and its limits for every kind, but those on a list that only gets shorter
+    Sources: OR-13536 (the owner, 29 December: "spelled out and readable in the encyclopedia")
+
   @OR-13536 @P1 @requirement
   Scenario: Every piece of gear says in the encyclopedia what it is for, and what limits it
     Wanted: "take a pass through the gear as well -- they should each have some use in the game, and some rules or
@@ -668,5 +674,6 @@ Feature: Belongings with a history
       entry cannot say more than the game does. A kind with no use is given one or shelved with its reason (OR-9862)
       | the owner, 29 December (asks/2026-12-29-who-you-are-opens-words.md)
     How: an audit first, a table of every kind by use, rule, limit and what its entry says today
-    Status: open (29 Dec)
+    Status: open (29 Dec); the audit is doc/design/2026-12-29-gear-audit.md, written by scripts/census/gear-audit.ts;
+      every kind with a use says it and its limits; the kinds with none are the spec's list, which only gets shorter
     When: M22-gamma, Game

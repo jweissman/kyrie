@@ -4,6 +4,7 @@ import { StatBlock } from './stat-block';
 import { CallingPage } from './calling-page';
 import { EncyclopediaPlates } from './encyclopedia-plates';
 import { BookFeats } from '../presentation/book-feats';
+import { GearUses } from './gear-uses';
 
 // What an entry's setting asks of the page it is set on: its words with their links, a link to another entry, its
 // kind line, the mark by its name, and one of its rules.
@@ -30,7 +31,7 @@ export class EncyclopediaEntry {
   static rulesNamed(id: string, rules: readonly string[] = ['Used: ']): string {
     if (id.startsWith('species:')) { return 'Special abilities'; }
     if (!id.startsWith('item:')) { return 'Effect'; }
-    return rules.some(r => /^(Used|Lets its bearer use)\b/.test(r)) ? 'Use' : 'Properties';
+    return rules.some(r => /^Lets its bearer use\b/.test(r) || GearUses.said.test(r)) ? 'Use' : 'Properties';
   }
   constructor(private readonly inks: EntryInks) {}
   html(e: Entry): string {
