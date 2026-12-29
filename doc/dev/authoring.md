@@ -727,7 +727,8 @@ owner's sitters (`assets/sittings`) are chosen before the old masters for whoeve
    the most (a child sits only for somebody whose words say a number between them). One painted from further off than
    the rest has `near`, the part of the picture that brings it to their distance.
 2. `bun scripts/bg-import.ts`, then `bun scripts/paintings.ts assets/portraits`.
-3. Cut it out with `python3 scripts/sitters-cut.py` and look at the copy whole, over light and dark. One on a lit ground
+3. Cut it out with `python3 scripts/sitters-cut.py`, which measures where its paint is too (`data/paintings/paint.json`:
+   a page sets a figure by that), and look at the copy whole, over light and dark. One on a lit ground
    wants a matte in `assets/mattes`: the script's header says how those were made.
 4. Where it could be of a company, write its callings in `data/paintings/company.json` and make its figure with
    `python3 scripts/sitters-figures.py`, which sets every head level and of one size. Name it there under `heroes` if it

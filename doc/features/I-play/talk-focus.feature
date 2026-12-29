@@ -288,7 +288,16 @@ Feature: Conversation held to its focus
     How: DR-548; the paint's bounds and cut sides measured from the cut-outs (scripts/sitters-cut.py); two or three
       compositions of a dozen sitters on one sheet at 1280, 1600 and 1920, one chosen; the setting-out page and the
       character's page (OR-13511) draw their figure by the same measure
-    Status: open (29 Dec)
+    Spec: test/small/sitters.test.ts
+    In: a sitter for whoever they fit
+    Test: has its edges measured, for every one, and a side cut straight never left in the open unsaid
+    Status: closed (29 Dec, talk-figure-1229): each sitter's edges, the crown of the head and the sides cut straight are
+      measured once from the cut-out (data/paintings/paint.json), and the page sets the figure by them: 94 hundredths of
+      the page's height, or as wide as leaves the whole of them to be seen; measured in the browser at 1280 and 1600 by
+      test/talk-composed-browser and looked at at 1280, 1366 by 650, 1600, 1920, 820 and 390. Three compositions of
+      twelve sitters are kept in /var/tmp/kyrie/sheets-talk-figure-1229. The other reading of the owner's words, the
+      figure on black at the page's far right with the words left of it and the place left out, is its sheets
+      3-figure-on-black, should it be asked for
     When: M22-beta, Game
 
   @OR-9744 @P1 @requirement

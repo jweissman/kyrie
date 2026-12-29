@@ -12,7 +12,8 @@
 .hero-page:not(:has(> .slot > .sitter)) { grid-template-columns: minmax(0, 1fr); }
 /* In play it stands on the room's own ground: the place's painting is the place's, and shone through under the band. */
 .hero-page:not(.composed) { background: var(--ground); }
-.hero-page .sitter { grid-column: 1; grid-row: 1; }
+.hero-page .sitter { grid-column: 1; grid-row: 1; position: relative; min-width: 0; }
+.hero-page .sitter:not(.in-place) > img { inset: 0; width: 100%; height: 100%; object-fit: cover; }
 /* In the making its ground goes out into the sky behind the page (OR-13303), no edge between the two. */
 .composed.hero-page .sitter { background: none; mask-image: linear-gradient(to right, #000 70%, transparent); }
 /* The head and the rows stand whole; what is between gives way and scrolls where the page is short. */

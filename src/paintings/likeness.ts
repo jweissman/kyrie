@@ -2,6 +2,8 @@ import type { World } from 'kyr-lang';
 import likeness from '../../data/paintings/likeness.json';
 import unfit from '../../data/paintings/unfit.json';
 import pcs from '../../data/paintings/pcs.json';
+import painted from '../../data/paintings/paint.json';
+import type { Paint, Portrait } from '../ports/presentation-resources';
 import { PaintingConcepts } from './painting-concepts';
 import { LikenessWords, type Said } from './likeness-words';
 
@@ -284,11 +286,22 @@ export class Likeness {
   static src(id: string): string { return this.pcs.get(id)?.file ?? `paintings/${id}.webp`; }
   // A painting as the page shows someone by it: small and large copies, where the face sits, and its credit.
   // A sitter of the talk page is cut out of the black they were painted on too, to be set in the place they are met in.
-  static portrait(id: string): { src: string; large: string; cut?: string; focus: number; across: number;
-    credit?: string } {
-    const credit = this.credits[id];
+  static portrait(id: string): Portrait & { across: number } {
+    const credit = this.credits[id], paint = this.paint(id);
     return { src: this.src(id), large: this.large(id), ...this.sittings[id] ? { cut: `paintings/cut/${id}.webp` } : {},
+      ...paint ? { paint } : {},
       focus: this.focus(id), across: this.across(id), ...credit ? { credit } : {} };
+  }
+  // Where the paint is in a sitter's cut-out, as measured (scripts/sitters-cut.py --measure), and the side they stand
+  // to. A sliver of a side, under a fiftieth of it, is no cut anybody sees.
+  static readonly sliver = 20;
+  static paint(id: string): Paint | undefined {
+    const at = (painted.paint as Record<string, number[]>)[id];
+    if (!at) { return undefined; }
+    const [left, crown, right, foot, wide] = at.map(v => v / 1000) as [number, number, number, number, number];
+    const [l, r] = at.slice(5).map(v => v >= this.sliver) as [boolean, boolean];
+    return { left, crown, right, foot, wide, ...l || r ? { cut: l && r ? 'both' : l ? 'left' : 'right' } : {},
+      side: l && at[5]! > at[6]! ? 'left' : 'right' };
   }
   static large(id: string): string { return this.pcs.get(id)?.medium ?? `paintings/large/${id}.webp`; }
   // Where to hold a painting when it is cropped: at the face, as a percentage of its height.

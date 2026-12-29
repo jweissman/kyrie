@@ -78,7 +78,7 @@ Feature: Voices and dialogue
   Scenario: Who is speaking is told beside the talk, not in it
     Spec: test/small/talk-settles.test.ts
     In: whoever is spoken with
-    Test: is named on a card of their own, by their name and what they are
+    Test: is named on a line of their own, by their name and what they are
     Wanted: "we could explore different layouts so that the header/title isn't in the reading area (maybe literally on the
       gutter line/margin we could have a tiny station ID/quick persona card...?)" Two or three are drawn, photographed at
       1280 and 390, and one is chosen | the owner's play, 25 December (asks/2026-12-25-friday-playtest.md; DR-422)
@@ -99,12 +99,13 @@ Feature: Voices and dialogue
       with the individual interlocutor sitting presented against the normal scene background" | the owner, 28
       December (asks/2026-12-28-narratology.md); DR-527
     Spec: test/small/talk-settles.test.ts
-    In: a talk drawn in the place
-    Test: has the place over the whole page, and no column of the likeness beside what is said
+    In: a talk drawn beside the place
+    Test: draws no card or rule on the line between the likeness and what is said
     Status: closed (28 Dec, narratology-1228): the place's painting over the whole page, whoever is spoken with in it
       (a sitter cut out, or an old painting with its sides let go into the place), their name where the place's stands
       on its own page, and what is said in the column of the place's telling; looked at in photographs at 1280, 1366
-      by 650, 820 and 390, and measured there by test/talk-composed-browser. Upright, the place is behind the likeness in its band and no rule is drawn under their
+      by 650, 820 and 390, and measured there by test/talk-composed-browser. At a desk the words stand on black beside
+      the place since DR-548 (OR-13523), still with no rule between. Upright, the place is behind the likeness in its band and no rule is drawn under their
       name; the name at the place's corner there is OR-13315
     When: M22-beta, Game
 
