@@ -1,0 +1,45 @@
+import { describe, expect, it } from 'bun:test';
+import { Tiny } from '../support/tiny';
+
+// The way to whoever owes the company coin says so (Debts, OR-12256): home from under the stones with its work for the
+// healer done, a company had stood on the green with the way to her house bare among the ways, eleven coin waiting.
+const town = (owed = 'Objective owed when lit(lamp) and not paid(lamp) toward ada "Tell Ada at the board: 11 coin are owed.".') => `
+  Place town "Holm" is settlement.
+  Place green "the green" is room within town outdoors.
+  Place house "Ada's house" is room within town indoors.
+  Place smithy "the smithy" is room within town indoors.
+  Place mouth "the mouth of the workings" is room underground 1 down.
+  Place hall "the long hall" is room underground 1 down.
+  Passage door "the door" is door between green and house.
+  Passage forge "the forge door" is door between green and smithy.
+  Passage steps "the steps" is stair between green and mouth.
+  Passage arch "the arch" is path between mouth and hall.
+  Person ada "Ada" at house { Profession priest. Peaceable. }
+  Entity lamp: fact "The lamp on the ledge is out.". Relation lit(entity). Relation paid(entity).
+  Initially Assert lit(lamp).
+  Objective deep when not been(party, hall) toward hall "Find the bottom of the workings.".
+  ${owed}
+  Topic claim with ada "Tell Ada the lamp is lit" when lit(lamp) and not paid(lamp) once {
+    Says "'Eleven coin.'".
+    On discuss { Increase quantity(actor, gold) by 11. Assert paid(lamp). }
+  }
+  Company party "You" of 1 at green. Goal false.`;
+const come = async (kyr: string) =>
+  (await Tiny.start(kyr, { horizon: ['services', 'needs', 'inhabitants', 'probing', 'belongings'] })).follow('deep');
+const rows = (t: Tiny) => t.glance.acts.map(a => ({ label: a.label, aspects: [...a.aspects].join() }));
+
+describe('coin owed to the company', () => {
+  it('is marked on the way to whoever pays it, before the aim goes out, and no more once it is had', async () => {
+    const t = await come(town());
+    expect(rows(t)[0]).toEqual({ label: 'To Ada\'s house, to claim 11 coin', aspects: 'payoff' });
+    expect(t.gold.map(a => a.label)).toEqual(['To the mouth of the workings']);
+    await t.perform('go(t__door,t__house)');
+    await t.perform(t.glance.acts[0]!.command!);
+    await t.perform('go(t__door,t__green)');
+    expect(rows(t).map(r => r.label).join()).not.toContain('claim');
+  });
+  // What the company holds no aim of is nothing it knows: thanks are not told before they are given.
+  it('is said of nothing the company does not know', async () => {
+    expect(rows(await come(town(''))).map(r => r.label).join()).not.toContain('claim');
+  });
+});

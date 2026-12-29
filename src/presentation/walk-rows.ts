@@ -11,7 +11,7 @@ type Walk = NonNullable<Screen['around']>[number];
 // the way out of it whole (SiteWalks), each with why it would be taken.
 export class WalkRows {
   // Why a walk by way of a place that has it itself (round) is a row all the same: the aim goes by it, or a need does.
-  private static readonly led = new Set<Why>(['named', 'toward', 'help', 'night', 'hungry', 'spoils', 'leads']);
+  private static readonly led = new Set<Why>(['named', 'toward', 'help', 'night', 'hungry', 'spoils', 'owed', 'leads']);
   // held: the words for an aim only held.
   static of(screen: Screen, r: Reading, held: string): Candidate[] {
     const visited = new Set(screen.map.filter(p => p.visited).map(p => p.id));

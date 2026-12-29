@@ -149,6 +149,10 @@ export class GroundRules {
       return { source: 'inference', signal: 'inferred', said: `${name ?? (c.exit || c.choice.startsWith('travel:')
         ? 'someone there' : 'they')} would buy what you carry` };
     }
+    // An aim the company holds that says it is owed coin (Debts): known, at the end of the way.
+    if (whys.includes('owed') && !who) {
+      return { source: 'memory', signal: 'inferred', said: `${c.note ?? 'coin'} owed to you there` };
+    }
     if (whys.includes('means')) {
       return { source: 'perception', signal: 'inferred', said: `${name ?? 'they'} would teach, for coin` };
     }

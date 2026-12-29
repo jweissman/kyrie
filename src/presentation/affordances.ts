@@ -3,7 +3,7 @@ import { ThreatBearing } from './threat-bearing'; import { Attending } from './a
 import type { Choice } from './choice-list'; import type { ExitRow, Screen } from './screen-types';
 import { Anew, type News } from './anew'; import { AimRoute } from './aim-route'; import { AimPlaces } from './aim-places';
 import { Leaves } from './leaves'; import { Keeper } from './keeper'; import { Home, type HomeReading } from './home';
-import type { Candidate, Kind } from './promotion'; import { Marks } from './marks'; import { LedFight } from './led-fight'; import { DailyNeeds } from './daily-needs'; import { Obligations } from './obligations'; import type { Sale } from './laden';
+import type { Candidate, Kind } from './promotion'; import { Marks } from './marks'; import { LedFight } from './led-fight'; import { DailyNeeds } from './daily-needs'; import { Obligations } from './obligations'; import type { Sale } from './laden'; import type { Debt } from './debts';
 import type { Asking } from '../process'; import { ChoicePrice } from './choice-price'; import { Deals } from './deals'; import { CompanyLodging } from './company-lodging';
 import { WalkRows } from './walk-rows'; import { TalkFocus } from './talk-focus';
 import { SceneModel, type Scene, type SceneSubject } from './scene';
@@ -75,7 +75,8 @@ export interface Reading {
     // Where in the settlement a bed is to be had, a step from here, when there is none here (home: the company's own);
     // and for a hungry company, where it is fed, when nothing here feeds it (DailyNeeds).
     // bare, lots: its pack wants food (TownFirst). cold: who lets a bed here, but not to them. sale: who buys (Laden).
-    bed?: string; home?: true; food?: string; bare?: true; lots?: true; cold?: string; sale?: Sale;
+    // debt: who pays what the company is owed (Debts).
+    bed?: string; home?: true; food?: string; bare?: true; lots?: true; cold?: string; sale?: Sale; debt?: Debt;
     // When the company carries nothing to make light by: the kinds of thing that light, any of them worth buying.
     unlit?: ReadonlySet<string>;
     // With nothing to see by, the ways from here into somewhere unlit, and who sells a light (see CompanyLight).
