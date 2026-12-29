@@ -1243,3 +1243,14 @@ Feature: Narration
     Test: leads the page, and the rest of what was said before it, with a row left for what else can be asked
     Status: closed (28 December, village-4): the page holds asking them to go on, the answers and the leave, and what else can be asked comes once the answer is given.
     When: A speaker asks a question before they have said all they had to.
+
+  @OR-13465 @P3 @defect
+  Scenario: A roll says whose it was, and whoever asked for the hour has a word at the end of it
+    Wanted: "Go over the wall with Giles Hale: missed, perception 7 against 12" named no roller, and Giles, whose hour it was,
+      said nothing | careful-reader-v3-16, P81, 29 December
+    Spec: test/small/toasts.test.ts
+    In: what an act came to
+    Test: says whose a check was where the one who plays is not alone (OR-13465)
+    Status: closed (29 Dec, first-fight-1229): "missed, your perception 7 against 12" in a company (Toasts.maker), and the
+      hares in the wall, missed, end on a line of theirs
+    When: M22-beta, Game

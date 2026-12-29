@@ -236,7 +236,10 @@ export class Toasts {
     return named && Words.upper(named.split(' · ')[0]!.replace(/[.!?]$/, ''));
   }
   private static maker(campaign: Parameters<typeof Toasts.of>[0], who: string, you: string | undefined): string {
-    const name = who === you ? undefined : EntityIndex.of(campaign.module.entities).bodied(who)?.name.split(', ')[0];
+    // The one who plays too, where they are not alone: "missed, perception 7 against 12", of an hour gone over with
+    // somebody else, was anybody's (careful-reader-v3-16, P81; OR-13465).
+    if (who === you) { return campaign.readout.partyIds.length > 1 ? 'your ' : ''; }
+    const name = EntityIndex.of(campaign.module.entities).bodied(who)?.name.split(', ')[0];
     return name ? `${name}'s ` : '';
   }
   // The line a client says them in, where there are any.

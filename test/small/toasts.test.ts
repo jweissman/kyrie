@@ -136,6 +136,13 @@ describe('what an act came to', () => {
         'parted:bryn: Bryn leaves the company',
         'check:0:1:persuasion: Haggle with Ama: made, persuasion 22 against 13']);
   });
+  it('says whose a check was where the one who plays is not alone (OR-13465)', () => {
+    const over = { combat: [{ type: 'check', turn: 0, actor: 'tam', skill: 'perception', rolled: 7, die: 3, difficulty: 12,
+      success: false }] } as Partial<CampaignEvent>;
+    expect([['tam'], ['tam', 'ama']].flatMap(ids => of(part([], over), ids, asked('Go over the wall with Ama · likely'))))
+      .toEqual(['check:0:0:perception: Go over the wall with Ama: missed, perception 7 against 12',
+        'check:0:0:perception: Go over the wall with Ama: missed, your perception 7 against 12']);
+  });
   // A coin for a pallet at the shrine, and what a friend gave in the morning: "−1 coin for a dagger" (OR-12446).
   it('never says a bed\'s coin was paid for what the night brought besides', () => {
     const night = [{ kind: 'spent', of: 'gold', name: 'coin', quantity: 1, left: 5, ...engine },
