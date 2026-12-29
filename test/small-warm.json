@@ -797,7 +797,7 @@
     "test/small/knowledge-door.test.ts": 86,
     "test/small/knowledge-noninterference.test.ts": 520,
     "test/small/knowledge.test.ts": 155,
-    "test/small/known-on-return.test.ts": 338,
+    "test/small/known-on-return.test.ts": 435,
     "test/small/kyr-corpus-census.test.ts": 30,
     "test/small/kyr-coverage.test.ts": 293,
     "test/small/kyr-lint-help.test.ts": 10,
