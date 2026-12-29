@@ -4210,6 +4210,25 @@ Source: asks/2026-12-29-the-first-hex.md. Settles: DR-039, DR-166, DR-258. Capab
 Source: asks/2026-12-29-your-answer.md. Adds to: DR-332, DR-008. Capability: I-play/talk-focus.feature. Rows: OR-13617,
 OR-13618, OR-13620.
 
+### DR-593 · A story asks for somebody who is there before it brings its own · 2026-12-29 · active
+
+"Condensation, distillation, conservation of detail ... superposition and overlaying certain characters, having more of
+them able to operate on the _same_ characters or just pick things out of existing worlds." The lead's call, which can be
+taken back:
+
+- **Six people in seven belong to one story alone** (190 of 221 named in s0). Each must be introduced, so the page spends
+  its words on introductions, and what they do matters to nobody else.
+- **A story says whom it needs by what they are** (a smith, somebody widowed, whoever is owed), and is given somebody who
+  lives there and fits. It brings its own only where nobody does, or where who they are is the story.
+- **One person may stand in several stories at once.** What they went through in one is known in the others: this is where
+  the interest lies, and it must be read from the world and never written for each pair.
+- **What cannot be laid over them:** a death, a leaving or a disgrace that another story still needs them for. The world
+  refuses that casting, and says why.
+- **Named true uniques stay as they are** (DR-197).
+
+Source: asks/2026-12-29-conservation-of-detail.md. Adds to: DR-282, DR-580. Capability: II-world/adventures.feature.
+Rows: OR-13621, OR-13622, OR-13623.
+
 ## Done
 
 Met and closed; kept as one line each for the record.

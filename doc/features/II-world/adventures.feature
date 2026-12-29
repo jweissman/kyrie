@@ -2861,3 +2861,31 @@ Feature: Adventures and their endings
       and the three of them brought together to call. It rains at the thirtieth press; which way the Widow goes is the
       player's to say, and she has been seen close by then
     When: M22-beta, World
+
+  @OR-13621 @P2 @requirement
+  Scenario: How many of a world's people belong to more than one story is counted
+    Wanted: of the named people of a new world, how many are named by the acts, rules, tellings or aims of a story that did
+      not bring them, held so that it only rises | the owner, 29 December: "conservation of detail"
+    How: a census beside the others (scripts/census), over the world gate's worlds; by hand it was 31 of 221 in s0 and 28 of
+      173 in pufopude
+    Status: open (29 Dec)
+    When: M22-beta, Instruments
+
+  @OR-13622 @P2 @requirement
+  Scenario: An adventure asks for somebody by what they are, and is given one who lives there
+    Wanted: an adventure can have a town's innkeeper, trader or priest and nobody else, and so brings its own people; it
+      should ask for a smith, or somebody widowed, or whoever is owed money, and be given one who is there | the owner, 29
+      December: "pick things out of existing worlds more effectively"
+    How: a part in the adventure's cast with what it asks of them, met when the country is made from those within reach, the
+      same person given to several stories unless one would end or remove them; its own written person where nobody fits
+    Status: open (29 Dec)
+    When: M22-beta, Game
+
+  @OR-13623 @P2 @requirement
+  Scenario: Three stories of the first village share their people
+    Wanted: three adventures that begin in the first village laid over one set of people, read side by side with the same
+      three as they are: words spent on introductions, people met, and whether a player remembers them | the owner, 29
+      December: "superposition and overlaying certain characters"
+    How: by hand first, with one blind play of each, before OR-13622 is built for all
+    Status: open (29 Dec)
+    When: M22-beta, Game

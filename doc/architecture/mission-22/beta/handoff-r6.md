@@ -37,6 +37,7 @@ wanted](../../../design/paintings-needed.md) counted again. The owner finds talk
 2. **What a life meets.** Errands and walking 73%, fights an hour 3.0, adventures entered 7.5 of what were 9: the world
    grew by two thirds and a life met less of it. Start from the world gate's five outings (OR-13588 first, so that they
    are read at the right door).
+   Then fewer people who matter more (DR-593): three village stories laid over one set of people, by hand (OR-13623).
 3. **The simulation, by its three mechanisms** (DR-580): the season played before you come (OR-13581, whose design's last
    part has its four steps); the rest of what spreads; a shop and a band that want things (OR-9258). Each must bring down
    the count of sentences nothing holds (`bun scripts/census/said-held.ts`, 118).
