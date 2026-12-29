@@ -65,12 +65,12 @@
   Entity {t}_crypt_told: fact "Whoever clears the crypt under the church of {town} may keep all they can carry out of it.".
   Initially Assert leadsTo({t}_crypt_told, {t}_crypt). Initially Assert bringsUp({t}_priest, {t}_crypt_told).
   Query {t}_crypt_untold() means alert({t}_priest) and at({t}_priest, {t}_shrine) and not hostile({t}_priest, party) and not knows(party, {t}_crypt_told) and not been(party, {t}_crypt).
-  Rule {t}_crypt_called when at(party, {t}_green) and {t}_crypt_untold() says "{{t}_priest}, who keeps the church, calls you over to its door. '{heard} Clear it out, and all you can carry is yours. The founder was buried with his silver.'" teaches {t}_crypt_told { Assert toldBy(party, {t}_priest, {t}_crypt_told). }
-  Rule {t}_crypt_asked when at(party, {t}_shrine) and {t}_crypt_untold() says "{{t}_priest} points you to the trapdoor. '{heard} Clear it out, and all you can carry is yours. The founder was buried with his silver.'" teaches {t}_crypt_told { Assert toldBy(party, {t}_priest, {t}_crypt_told). }
+  Rule {t}_crypt_called when at(party, {t}_green) and {t}_crypt_untold() says "{{t}_priest}, who keeps the church, calls you over to its door. '{heard} Clear it out and keep all you can carry: the founder was buried with his silver.'" teaches {t}_crypt_told { Assert toldBy(party, {t}_priest, {t}_crypt_told). }
+  Rule {t}_crypt_asked when at(party, {t}_shrine) and {t}_crypt_untold() says "{{t}_priest} points you to the trapdoor. '{heard} Clear it out and keep all you can carry: the founder was buried with his silver.'" teaches {t}_crypt_told { Assert toldBy(party, {t}_priest, {t}_crypt_told). }
   // Whoever keeps the church hears that the beast is dead, and puts the bone-house straight behind the company: what it
   // did is seen by somebody, and the room it comes back through is another than it left.
   Entity {t}_crypt_quiet: fact "The bone-house under the church of {town} is quiet again.".
-  Rule {t}_crypt_thanked when at(party, {t}_shrine) and dead({t}_crypt_foe) and alert({t}_priest) and at({t}_priest, {t}_shrine) and not hostile({t}_priest, party) and not knows(party, {t}_crypt_quiet) says "{{t}_priest} listens at the trapdoor and hears nothing. 'Then I can go down and put my dead back in their rows. Thank you.'" teaches {t}_crypt_quiet { Assert toldBy(party, {t}_priest, {t}_crypt_quiet). }
+  Rule {t}_crypt_thanked when at(party, {t}_shrine) and dead({t}_crypt_foe) and alert({t}_priest) and at({t}_priest, {t}_shrine) and not hostile({t}_priest, party) and not knows(party, {t}_crypt_quiet) says "{{t}_priest} hears nothing at the trapdoor. 'Thank you. I can put my dead back in their rows.'" teaches {t}_crypt_quiet { Assert toldBy(party, {t}_priest, {t}_crypt_quiet). }
   Objective {t}_crypt_go when knows(party, {t}_crypt_told) and not been(party, {t}_crypt_vault) toward {t}_crypt_vault by {t}_crypt "Clear the crypt under the church of {town}.".
   Query {t}_crypt_silver() means carries(party, {t}_crypt_a) or carries(party, {t}_crypt_b) or carries(party, {t}_crypt_c) or carries(party, {t}_crypt_d).
   Query {t}_crypt_sold() means realized({t}_crypt_a) or realized({t}_crypt_b) or realized({t}_crypt_c) or realized({t}_crypt_d).
@@ -113,7 +113,7 @@
   }
   Observe {t}_crypt_bones_after at {t}_crypt_bones as fixture when dead({t}_crypt_foe) and not knows(party, {t}_crypt_quiet) "The skulls have stopped rattling.".
 --- foe badger
->> heard Something has dug its way into my crypt, and it snores all through the sermon.
+>> heard Something in my crypt snores through the sermon.
   Person {t}_crypt_foe "the badger of the bone-house" at {t}_crypt_bones {
     Role "an old badger, bedded down in a heap of ribs". Species badger. Numbers 1. Level 1. Temperament territorial. Lair {t}_crypt_bones. Guards {t}_crypt_slab.
     State {t}_crypt_held blocking "The badger's bed is against the founder's slab.".
