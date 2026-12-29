@@ -996,3 +996,15 @@ Feature: The Spectrum: the player descaled, a rendering option
     Status: closed (29 Dec, fight-hand-1229): what is said beside a row gives way first, going under its words where the line
       does not hold both, and never the words; and a fight's rows are as wide as their region
     When: M22-beta, Game
+
+  @OR-12464 @P2 @defect
+  Scenario: A page of the Spectrum opens lit on a row that can be taken, and a refusal is said once
+    Wanted: The elders' trade opened with its shut row lit, and said "The elders will not serve you." over the rows and again on
+      the row | the cold plays of 28 and 29 December, looked at again on 29 December
+    Spec: test/small/zx-light.test.ts
+    In: the row the Spectrum lights as a screen comes
+    Test: is one that can be taken while there is one, and why they will not deal is said once (OR-12464)
+    Status: closed (29 Dec, beside-fight-1229): the row lit is the one the page or the engine asks for, and the first that is
+      not shut instead of one that is (ZxRows.lights), on every page of the Spectrum; and where a whole counter is refused,
+      each of its rows says "Refused" and the reason stands once, over them (TradeQuestion.unsaid)
+    When: M22-beta, Game
