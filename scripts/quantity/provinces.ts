@@ -51,14 +51,14 @@ export class QuantityProvinces {
     return s.campaign.world.test({ kind: 'call', name: 'able', args: ['party'] });
   }
   // The lead seen and not yet asked: its province, and whom it is asked of, by the topic the town holds for it.
-  private static seen(s: PlaySession): { country: string; who: string } | undefined {
+  private static seen(s: PlaySession): { country: string; who: string; ask: string } | undefined {
     const w = s.campaign.world;
     for (const c of Countries.provinces.filter(x => x.lead)) {
       const id = `region__${Provinces.room(c.id)}_lead`;
       if (!w.test({ kind: 'call', name: 'knows', args: ['party', `${id}_seen`] })
         || w.test({ kind: 'call', name: `${id}_led`, args: ['party'] })) { continue; }
       const topic = s.campaign.module.actions.find(a => a.id === `${id}_ask`);
-      if (topic?.speaker) { return { country: c.id, who: topic.speaker }; }
+      if (topic?.speaker) { return { country: c.id, who: topic.speaker, ask: topic.id }; }
     }
     return undefined;
   }
@@ -72,9 +72,8 @@ export class QuantityProvinces {
     const lead = this.seen(s);
     if (!lead) { return undefined; }
     said = await this.go(r, said, s.campaign.world.one('at', lead.who)!);
-    const about = Countries.provinces.find(c => c.id === lead.country)!.lead!.about;
-    const first = await this.asked(r, said, about);
-    const way = first.o ? first : await this.asked(r, await this.answered(r, first.said, lead.who), about);
+    const first = await this.asked(r, said, lead.ask);
+    const way = first.o ? first : await this.asked(r, await this.answered(r, first.said, lead.who), lead.ask);
     if (!way.o) { return undefined; }
     said = await this.act(r, way.said, way.o);
     const aim = `region__${Provinces.room(lead.country)}_lead_aim`;
@@ -94,8 +93,10 @@ export class QuantityProvinces {
     }
     return ways.includes(this.at(s)) ? lead.country : undefined;
   }
-  private static asked(r: Runner, said: Said, about: string): Promise<{ said: Said; o?: Offered }> {
-    return TalkWay.find(r, said, o => this.plain(o.label).endsWith(`about ${about}`));
+  // The row that asks it, by its act: told in a talk's own words it is "Garret: the coach-guard's axle", and by the end
+  // of "Ask Garret about ..." it was not found, so that no life was led to the Sallowfield (29 December).
+  private static asked(r: Runner, said: Said, ask: string): Promise<{ said: Said; o?: Offered }> {
+    return TalkWay.find(r, said, o => (o.does ?? o.id) === ask);
   }
   // Whoever has a question of their own to put first offers nothing but its answers: answered, by the first of them, as
   // a player would before asking anything (s0's Levan, spoken to for the first time since the company went under the
@@ -108,7 +109,6 @@ export class QuantityProvinces {
     return 'error' in talk || !answer ? said : this.act(r, talk, answer);
   }
   private static at(s: PlaySession): string { return s.campaign.world.one('at', 'party') ?? ''; }
-  private static plain(text: string): string { return text.replace(/[‘’]/g, "'"); }
   private static async go(r: Runner, said: Said, place: string): Promise<Said> {
     if (r.session.campaign.world.one('at', 'party') === place) { return said; }
     const went = await r.ask(JSON.stringify({ act: `exit:${place}` }));
