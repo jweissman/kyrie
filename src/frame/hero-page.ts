@@ -1,6 +1,7 @@
 import type { Choice } from '../presentation/choice-list';
 import type { MemberRow, Screen } from '../presentation/screen-types';
 import type { View } from './menu-model';
+import { RowDepth } from './row-depth';
 import { SheetApart } from './sheet-apart';
 import { Heroes, type HeroShown } from '../presentation/hero-shown';
 
@@ -28,9 +29,11 @@ export class HeroPage {
         label: this.rehearse, tone: 'company' as const, command: `view:company:${m.id}#${SheetApart.page(SheetApart.rehearsal)}` }] : [],
       { id: this.back, label: 'Back', tone: 'company', command: 'view:here' }] };
   }
-  private static others(screen: Pick<Screen, 'party'>, shown: MemberRow): Choice[] {
-    return screen.party.filter(p => p.id !== shown.id).map(p => ({ id: p.id, label: p.name, note: p.line, tone: 'company',
-      command: `view:hero:${p.id}` }));
+  // Each by the one name there is room for at their feet, but where two of them share it.
+  private static others({ party }: Pick<Screen, 'party'>, shown: MemberRow): Choice[] {
+    const all = party.map(p => RowDepth.given(p.name));
+    return party.map((p, i): Choice => ({ id: p.id, note: p.line, tone: 'company', command: `view:hero:${p.id}`,
+      label: all.some((name, k) => k !== i && name === all[i]) ? p.name : all[i]! })).filter(c => c.id !== shown.id);
   }
   // Where a level's development waits to be spent, said beside the row that opens the page it is spent on.
   private static changing(m: MemberRow): Choice {

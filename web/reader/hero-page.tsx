@@ -43,7 +43,7 @@ export class HeroPage {
       })} pick={id => {
         const c = rail.find(x => x.id === id)!, p = of.get(id);
         return <Act.View choice={c} draw={draw} variant="glyph" className="member"
-          said={[c.label, c.note, p && Hurt.word(p)].filter(Boolean).join(', ')}><span aria-hidden="true" /></Act.View>;
+          said={[p?.name ?? c.label, c.note, p && Hurt.word(p)].filter(Boolean).join(', ')}><span aria-hidden="true" /></Act.View>;
       }} /></nav>;
   }
   // The page's likeness, head and telling, for whichever page shows them. over: what stands above the name.

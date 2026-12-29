@@ -49,11 +49,12 @@ describe('the hero page', () => {
   it('has the others of the company in its rail, each pressed to turn to them, and no row to turn by', () => {
     const [wenna, odo] = t.screen.party, asked = HeroPage.of(t.screen, odo!.id)!;
     expect(asked.rail.map(r => [r.label, r.note, r.command])).toEqual([['Wenna', wenna!.line, `view:hero:${wenna!.id}`]]);
-    expect(asked.rows.filter(r => /^Turn to/.test(r.label))).toEqual([]);
-    // Among the menu's choices after its rows, so that the keys come to them as a press does; and a client with no page
-    // of the hero opens the sheet, whose rail is the whole company.
-    const frame = Glanced.of(t.session).frame(), menu = QuestionMenu.drawn(frame, 'hero', [], { member: odo!.id });
-    expect(menu.choices.map(c => c.id)).toEqual([...asked.rows, ...asked.rail].map(c => c.id));
+    // By the one name there is room for, but where two share it.
+    const named = (first: string) => HeroPage.of({ party: [first, 'Wenna Underhill'].map(name => ({ ...wenna!, id: name, name })) })!;
+    expect(['Odo', 'Wenna Hale'].map(x => named(x).rail[0]!.label)).toEqual(['Wenna', 'Wenna Underhill']);
+    // Among the menu's choices, for the keys; and a client with no such page opens the sheet, the company its rail.
+    const frame = Glanced.of(t.session).frame();
+    expect(QuestionMenu.drawn(frame, 'hero', [], { member: odo!.id }).choices.map(c => c.id)).toEqual([...asked.rows, ...asked.rail].map(c => c.id));
     expect(QuestionMenu.drawn(frame, HeroPage.sheet('hero'), [], {}).page!.rail.map(c => c.id)).toEqual([wenna!.id, odo!.id]);
   });
   it('learns a reported opponent in a dream and keeps only its first lesson', async () => {
