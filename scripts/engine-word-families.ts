@@ -165,6 +165,7 @@ export class EngineWordFamilies {
     ['src/frame/menu-model.ts', /\(Ask\|Tell|\\w\+\( \\w\+\)\?/, 'shaping'],
     ['src/frame/menu-tree.ts', /travel:/, 'requests'],
     ['src/frame/notebook.ts', /includes\(', '\)/, 'shaping'],
+    ['src/frame/asked-aloud.ts', /endsWith\(','\)/, 'shaping'],
     ['src/frame/place-question.ts', /view:/, 'requests'],
     ['src/frame/place-rest.ts', /startsWith\(`\$\{of\}\/`\)/, 'row-ids'],
     ['src/frame/place-ways.ts', /travel:/, 'requests'],

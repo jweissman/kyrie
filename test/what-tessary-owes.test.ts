@@ -308,9 +308,9 @@ describe('What Tessary Owes: more than one key', () => {
 
   it('the Drum hears of each night before it comes, and the Treasurer can be met at the head of the Swatch Stair', async () => {
     const g = await Tessary.start();
-    await g.play('To the Landgate', 'To the Withies', 'Into the Muffled Drum', '=300', 'Ask Hannelore what they are saying');
+    await g.play('To the Landgate', 'To the Withies', 'Into the Muffled Drum', '=300', 'Ask Hannelore for the Drum');
     expect(g.page).toMatch(/off the Factor.s press/);
-    await g.play('=1300', 'Ask Hannelore what they are saying');
+    await g.play('=1300', 'Ask Hannelore for the Drum');
     expect(g.page).toMatch(/head of the Swatch Stair before dawn/);
     await g.play('Out to the Withies', 'To the Watersteps', 'To the head of the Swatch', '=1410');
     expect(g.at('quire')).toBe(t('throat_head'));

@@ -33,6 +33,13 @@ export class WaysRow {
     return (four.length >= room && !off) || wants > this.most || past.length < wants ? undefined
       : { off: off ? [off] : [], gathered: past.length <= this.all ? past : past.slice(0, wants) };
   }
+  // Each way once, by its first row: one gone by at a risk is a row for each who could go first, and the roof-garden
+  // named three times over had put Mistress Hollin's attic a page further off (tazegoze's cleric, OR-13415).
+  static once(rows: readonly Choice[]): Choice[] {
+    const ways = new Map<string, Choice>();
+    for (const c of rows) { const way = c.id.split('/')[0]!; if (!ways.has(way)) { ways.set(way, c); } }
+    return [...ways.values()];
+  }
   static row(gathered: readonly Choice[]): Choice {
     return { id: this.id, label: 'More ways…', tone: 'way', command: `focus:ask:${this.id}`, note: OnwardRows.named(gathered) };
   }

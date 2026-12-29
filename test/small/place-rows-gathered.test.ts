@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'bun:test';
+import type { Choice } from '../../src/presentation/choice-list';
 import { MenuTree } from '../../src/frame/menu-tree';
 import type { PlaceAsked } from '../../src/frame/place-question';
 import { TimeRow } from '../../src/frame/time-row';
@@ -103,6 +104,17 @@ describe('the ways of a place of more rows than two pages hold', () => {
       past.push(behind.size);
     }
     expect(Math.max(...past)).toBeGreaterThanOrEqual(6);
+  });
+  // A way gone by at a risk is a row for each who could go first, where it would hurt one of them worse than another
+  // (goes-first): the roof-garden had been named three times over, and an attic was a page further for it (the life
+  // it was seen in: gold-rounds-c's tazegoze).
+  it('are each there once, though any of the company could go first at one of them', () => {
+    const row = (id: string, label: string): Choice => ({ id, label, tone: 'way', command: `go(${id})` });
+    const goers = ['Randal', 'Averne', 'Wymond'].map(who =>
+      row(`exit:garden/0:Risk the Gap — ${who} goes first`, `To the roof-garden — risk the Gap — ${who} goes first`));
+    const attic = row('exit:attic', 'To the attic'), once = WaysRow.once([...goers, attic, row('exit:attic/1:Listen', 'Listen')]);
+    expect(once).toEqual([goers[0]!, attic]);
+    expect(WaysRow.row(once).note).toBe('the roof-garden, the attic');
   });
   // (Under a riddle chalked on a shed door, the third answer to it had been a page off.)
   it('give the four to the moves of what the company is engaged in, every one of them', async () => {

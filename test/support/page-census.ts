@@ -202,11 +202,14 @@ export class PageCensus {
   static tally(pages: Page[]): Record<Kind, Tally> {
     const out = Object.fromEntries(this.kinds.map(k => [k, { pages: 0, over: 0, phantoms: 0, repeats: 0, lists: 0,
       most: 0, examples: [] as string[], allowed: [] as string[] }])) as Record<Kind, Tally>;
+    const excused = new Set<string>();
     for (const p of pages) {
       const t = out[p.kind];
       t.pages++; t.over += p.over; t.phantoms += p.phantoms.length; t.repeats += p.repeats.length;
       t.lists += p.list && p.kind !== 'trade' ? 1 : 0; t.most = Math.max(t.most, p.items.length);
-      if (p.allowed?.length) { t.allowed.push(p.allowed.join(', ')); }
+      // A page of the same rows drawn again a step later is the one page.
+      const same = p.items.map(i => i.id).join('\u0000');
+      if (p.allowed?.length && !excused.has(same)) { excused.add(same); t.allowed.push(p.allowed.join(', ')); }
       const why = [p.over ? `${p.items.length} items` : '', p.phantoms.length
         ? `phantoms ${p.phantoms.map(x => `${x.id} «${x.label}»`).join(', ')}` : '',
       p.repeats.length ? `repeated ${p.repeats.join(', ')}` : ''].filter(Boolean).join('; ');

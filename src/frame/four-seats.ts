@@ -142,7 +142,8 @@ export class FourSeats {
       return at;
     }
     const rest = PlaceRest.past(page, at), laid = WaysRow.laid({ four: at.four, room: page.room, rest,
-      ways: [...at.four, ...rest].filter(c => PlaceRest.kind(c) === 'ways' && !!c.command && !c.children?.length),
+      ways: WaysRow.once([...at.four, ...rest]
+        .filter(c => PlaceRest.kind(c) === 'ways' && !!c.command && !c.children?.length)),
       stays: at.four.filter(c => page.stays(c) || c === page.led[0]?.[0]) });
     if (!laid) { return at; }
     const { off, gathered } = laid, four = at.four.filter(c => !off.includes(c));

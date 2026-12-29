@@ -888,7 +888,7 @@ These improvements reduce the work of answering the query and the number of unre
 
 ### Acceptance
 
-Expand [story-ends](../../../../../test/small/story-ends.test.ts) and [command-lineage](../../../../../test/small/command-lineage.test.ts) coverage to include:
+Expand [story-ends](../../../../../test/story-ends.test.ts) and [command-lineage](../../../../../test/small/command-lineage.test.ts) coverage to include:
 
 - Equivalent factored and expanded predicates.
 - Conjunctions with outstanding prerequisites.

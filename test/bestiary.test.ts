@@ -11,7 +11,7 @@ import { Draw } from '../src/world/land/draw';
 import { RegionGrowth } from '../src/world/region-growth';
 import { WorldAssembler } from '../src/world/world-assembler';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
-import { ModuleSource } from 'kyr-lang';
+import { Caches, ModuleSource } from 'kyr-lang';
 import { PlaySession } from '../src/session/play-session';
 import { CreatureVariants } from '../src/creature-variants';
 import { BestiaryTool } from '../src/cli/bestiary-tool';
@@ -141,7 +141,11 @@ describe('the bestiary', () => {
     try {
       expect(Parties.eligible(['cave']).map(([id]) => id)).toContain('elemental/moss_element');
       expect(Canon.creature('elemental/moss_element').name).toBe('Moss elemental');
-    } finally { delete (CreatureVariants.variations as Record<string, unknown>).moss_element; }
+    } finally {
+      // And what was read of the table with it in (CreatureStructural keeps the elements a kind is made of).
+      delete (CreatureVariants.variations as Record<string, unknown>).moss_element;
+      Caches.clear('process');
+    }
   });
   it('takes a kind written into monsters.json alone into a generated deep site (the hollow-stalker)', async () => {
     // Its record says it lives in caves, how common it is, and how it fights; nothing else names it.

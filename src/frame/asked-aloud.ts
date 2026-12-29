@@ -5,6 +5,7 @@ import { Processes } from '../process';
 import type { CampaignEvent } from '../record';
 import { FictionalTime } from '../time';
 import { Typography } from '../presentation/typography';
+import { Undertakings } from '../presentation/undertakings';
 
 // What one who goes with the company asked of it, in their own words, as they are turned to while they wait for an
 // answer. Giles had asked for an hour at a wall; at the choir, two hours on, his talk opened on two answers and what he
@@ -24,7 +25,7 @@ export class AskedAloud {
   }
   // The first speech of theirs that the company heard in an event, if any.
   private static said(story: string, event: CampaignEvent): string | undefined {
-    return (event.perceptions ?? []).filter(p => p.id.startsWith(`${story}__`))
+    return (event.perceptions ?? []).filter(p => Undertakings.story(p.id) === story)
       .map(p => this.spoken(p.text)).find(t => t);
   }
   // The speech of a telling: "'From my brother,' she says. 'Two years ago.'" as "From my brother. Two years ago."
