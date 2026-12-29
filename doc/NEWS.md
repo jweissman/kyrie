@@ -653,6 +653,9 @@ unchanged: would a player willingly make a fifth expedition?
 - **The silver bell from under the church can be given to it:** the frame by its door is empty, and one row on its page
   gives the bell for no coin. It is cracked, says "tock", and is heard from the green in the morning (OR-13545).
 
+- **Your character's page, and setting out, explain themselves:** no line of hints changes under the hand. Each figure
+  has a few words of its own, and the perk a life began with is told on its sheet (OR-13511).
+
 - **Health is a meter in its own colour, and never "7 of 12".** It is drawn only of whoever is hurt: under their figure,
   on their card, on their sheet; where nothing can be drawn a word says it, hurt, badly hurt or near death (OR-13517).
 - **Only a great enemy fills the page.** A dragon has its whole height, and so has a bear that meets you alone; a beetle

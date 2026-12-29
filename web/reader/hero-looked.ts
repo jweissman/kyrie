@@ -1,7 +1,6 @@
-// Which part of someone shown is looked at now (the hand on it, a touch, a reader's focus), by its id. Kept apart from
-// the page, since the page's bars stand in its head and the line that says them in its telling, two slots of the one
-// frame. The id alone is kept, never the words: turned to the next of the company with the hand still on a bar, the
-// line says theirs. No line left to say it, nothing is looked at.
+// Which part of someone shown is looked at now (the hand on it, a touch, a reader's focus), by its id: of a fight's
+// cards, what they are under (FightWorn). Kept apart from the page, since the part and the line that says it stand in
+// two places of it. The id alone is kept, never the words. No line left to say it, nothing is looked at.
 export class HeroLooked {
   private at?: string;
   private readonly heard = new Set<() => void>();

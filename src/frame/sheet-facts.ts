@@ -10,7 +10,7 @@ import { Words } from '../presentation/words';
 // what their perks and their sign let them do, or what a development would change).
 // head: the words a dress may set apart ("Born under the Fox.").
 export type FactKind = 'told' | 'background' | 'armour' | 'skills' | 'means' | 'saves' | 'fighting' | 'dc'
-  | 'slots' | 'yet' | 'perk' | 'specialty' | 'born' | 'heart';
+  | 'slots' | 'yet' | 'perk' | 'specialty' | 'born' | 'apart' | 'heart';
 export interface SheetFact { kind: FactKind; head: string; text: string }
 export class SheetFacts {
   // How they are now, after what they are: what holds them, what helps them; and, fallen, what follows for them.
@@ -30,7 +30,7 @@ export class SheetFacts {
       ...this.said('saves', 'Saves:', s.saves.length > 0 && `${s.saves.map(x => this.save(x)).join('; ')}.`),
       ...this.fighting(s).map(x => ({ kind: 'fighting' as const, head: `${x.label}:`, text: `${x.value}.` })),
       ...this.spells(s), ...(s.perks ?? []).map(p => ({ kind: 'perk' as const, head: `${p.name}.`, text: p.lets })),
-      ...[this.specialty(m.name, s), this.born(s), this.heart(s)].filter(f => !!f),
+      ...[this.specialty(m.name, s), this.born(s), this.apart(s), this.heart(s)].filter(f => !!f),
       ...this.said('background', '', this.background(m)), ...this.said('told', '', s.persona?.told)];
   }
   private static said(kind: FactKind, head: string, text?: string | false): SheetFact[] {
@@ -66,6 +66,10 @@ export class SheetFacts {
   // The sign they were born under and all its gifts: "Born under the Fox. Hard to pin: … Sly: …" (OR-117).
   static born({ born: b }: Pick<CharacterSheet, 'born'>): SheetFact | undefined {
     return b && { kind: 'born', head: `Born under ${b.sign.replace(/^The /, 'the ')}.`, text: b.gifts.join(' ') };
+  }
+  // The perk their life began with, and what it says: told nowhere else once they have set out (OR-13511).
+  static apart({ apart: a }: Pick<CharacterSheet, 'apart'>): SheetFact | undefined {
+    return a && { kind: 'apart', head: `${a.name}.`, text: a.line };
   }
   // What they are at heart, and what it lets them do, of whoever's page it is: "A provider at heart. Can find …".
   static heart({ heart: h }: Pick<CharacterSheet, 'heart'>): SheetFact | undefined {

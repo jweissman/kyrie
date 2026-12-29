@@ -48,7 +48,7 @@ export class CharacterPage {
           <div className="profile-details"><section className="condition" aria-label="Condition">
             <CharacterPage.Body member={m} />
             {!!m.sheet?.qualities.length && <ul className="hero-bars" aria-label="Attributes">{m.sheet.qualities.map(q =>
-              <HeroPage.Bar key={q.id} bar={Heroes.bar(q)} passive />)}</ul>}
+              <HeroPage.Bar key={q.id} bar={Heroes.bar(q)} />)}</ul>}
               {m.sheet?.persona?.like && <p className="portrait-words">{Typography.curl(m.sheet.persona.like)}</p>}
             <CharacterPage.Stands app={app} screen={screen} />
           </section><CharacterPage.Build member={m} /></div>
@@ -117,13 +117,13 @@ export class CharacterPage {
     );
   }
   // The build, as far as the sheet holds it now: how far the next level is (a measure) and what it will bring, the sign
-  // they were born under with its gifts, and what they are at heart. Its later parts (three levels ahead, perks, legends, the book's open
-  // places) are the design's later slices.
+  // they were born under with its gifts, the perk their life began with, and what they are at heart. Its later parts
+  // (three levels ahead, perks, legends, the book's open places) are the design's later slices.
   static Build({ member: m }: { member: MemberRow }) {
     const [got, of] = m.toward && !m.toward.ready ? [m.toward.have, m.toward.need] : [m.experience, 0];
     const brings = m.toward && !m.toward.ready ? m.next?.length ? `Level ${m.toward.level} brings ${m.next.join(', ')}.`
       : undefined : m.progress && !m.development ? `${m.progress}.` : undefined;
-    if (!of && !brings && !m.sheet?.born && !m.sheet?.heart) { return null; }
+    if (!of && !brings && !m.sheet?.born && !m.sheet?.apart && !m.sheet?.heart) { return null; }
     return (
       <section className="build" aria-label="The build">
         {of > 0 && <p className="gauge"><span className="label">To level {m.level + 1}</span><span className="of">
@@ -131,6 +131,7 @@ export class CharacterPage {
             style={{ width: `${Math.min(100, (got / of) * 100)}%` }} /></span></p>}
         {brings && <p className="progress">{Typography.curl(brings)}</p>}
         {m.sheet && <><CharacterPage.Fact fact={SheetFacts.born(m.sheet)} className="born" />
+          <CharacterPage.Fact fact={SheetFacts.apart(m.sheet)} className="born" />
           <CharacterPage.Fact fact={SheetFacts.heart(m.sheet)} className="born" /></>}
       </section>
     );

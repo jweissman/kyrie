@@ -4,6 +4,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { Creation } from '../../../web/engine/creation';
 import { EngineCreation } from '../../../web/engine/engine-creation';
 import { StagesRail } from '../../../web/reader/stages-rail';
+import { Typography } from '../../../src/presentation/typography';
 import { HeroPage } from '../../../web/reader/hero-page';
 import type { Setting } from '../../../src/creation/protocol';
 import making from '../../../data/origins/making.json';
@@ -58,7 +59,7 @@ describe('Interface › Creation\'s stages and the life made', () => {
     const html = renderToStaticMarkup(createElement(Fragment, {}, parts.background, parts.header, parts.narrative));
     expect(html.match(/class="hero-bar"/g)).toHaveLength(6);
     expect(html).toContain(`<h1 class="hero-name">${hero.name}</h1>`);
-    // What is looked at is said in the one line kept for it; at rest, their best and their least.
-    expect(html).toContain(`<p class="hero-said" aria-hidden="true">${hero.rests}</p>`);
+    // The six say what their best and their least are for, there whatever the hand is over (OR-13511).
+    expect(html).toContain(`<p class="hero-said">${Typography.curl(hero.rests)}</p>`);
   });
 });

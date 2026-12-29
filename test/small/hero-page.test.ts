@@ -1,6 +1,8 @@
 import { ModuleWriter } from 'kyr-lang';
 import { beforeAll, describe, expect, it } from 'bun:test';
-import { createElement } from 'react';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { createElement, Fragment } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { Campaign } from '../../src/campaign/campaign';
 import { DreamOpponents } from '../../src/campaign/dream-opponents';
@@ -16,7 +18,7 @@ import { HeroPage } from '../../src/frame/hero-page';
 import { Heroes } from '../../src/presentation/hero-shown';
 import { CharacterSheets } from '../../src/presentation/character-sheet';
 import { HeroPage as Page } from '../../web/reader/hero-page';
-import { HeroLooked } from '../../web/reader/hero-looked';
+import { Typography } from '../../src/presentation/typography';
 
 // Someone of the company shown, and nothing changed (DR-377; the owner, 28 December: "a really stripped down version of
 // the character page … stripped down, just the core"): the page's words and rows are the engine's (HeroPage, Heroes),
@@ -144,39 +146,37 @@ describe('the hero page', () => {
     expect(hero.bars.filter(b => b.high <= 0 || b.high > 1 || !/^[+−]\d+$/.test(b.mod))).toEqual([]);
     expect(hero.figures.map(f => f.id)).toEqual(['hits', 'armour', 'hand']);
     expect(hero.made[0]?.value).toMatch(/^Once a /);
-    // Everything looked at has its words, which the page says in the one line it keeps for them.
-    expect([...hero.bars, ...hero.figures].filter(x => !x.said)).toEqual([]);
+    // A bar has its words for whoever hears the page, and a figure its own under it.
+    expect([...hero.bars.map(b => b.said), ...hero.figures.map(f => f.is)].filter(x => !x.trim())).toEqual([]);
   });
-  it('says what they are at heart among what made them, and looked at, what that lets them do and where', async () => {
-    const made = async (role: string) => HeroPage.of((await Tiny.start(yard.replace('of 2', 'of 1'), { horizon: [],
+  it('says what they are at heart among what made them, and what that lets them do and where', async () => {
+    const shown = async (role: string) => HeroPage.of((await Tiny.start(yard.replace('of 2', 'of 1'), { horizon: [],
       party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior', backgroundId: 'soldier',
-        role }] })).screen)!.hero.made.at(-1)!;
-    expect(await made('provider')).toEqual({ id: 'heart', value: 'a provider at heart',
-      said: 'Provider. You can find the company a day\'s food outside a town, once a day.' });
+        role }] })).screen)!.hero;
+    const provider = await shown('provider'), persuader = await shown('persuader');
+    expect([provider.made.at(-1), provider.can]).toEqual([{ id: 'heart', value: 'a provider at heart' },
+      'You can find the company a day\'s food outside a town, once a day.']);
     // One whose role lets them do nothing yet (OR-11025) is still told by it.
-    expect(await made('persuader')).toEqual({ id: 'heart', value: 'a persuader at heart' });
+    expect([persuader.made.at(-1), persuader.can]).toEqual([{ id: 'heart', value: 'a persuader at heart' }, undefined]);
   });
-  it('has the six bars in its head beside the name, and says what is looked at of whoever is shown (DR-389)', () => {
-    const [wenna, odo] = t.screen.party.map(m => HeroPage.of(t.screen, m.id)!.hero);
-    const head = renderToStaticMarkup(createElement(Page.Head, { hero: wenna! }));
-    const told = (hero = wenna!) => renderToStaticMarkup(createElement(Page.Told, { hero }));
-    expect([head, told()].map(h => h.match(/class="hero-bar"/g)?.length)).toEqual([6, undefined]);
-    expect(told()).toContain(`aria-hidden="true">${wenna!.rests}</p>`);
-    // Turned to the next of them with the hand still on a bar, the line says theirs.
-    Page.looked.look('strength');
-    try {
-      expect([told(), told(odo!)].map(h => /class="hero-said"[^>]*>(\w+ \d+)/.exec(h)?.[1]))
-        .toEqual([wenna!, odo!].map(h => h.bars[0]!.said.split(',')[0]!));
-    } finally { Page.looked.look(); }
+  it('has the six bars in its head beside the name (DR-389)', () => {
+    const { hero } = HeroPage.of(t.screen)!, head = renderToStaticMarkup(createElement(Page.Head, { hero }));
+    const told = renderToStaticMarkup(createElement(Page.Told, { hero }));
+    expect([head, told].map(h => h.match(/class="hero-bar"/g)?.length)).toEqual([6, undefined]);
   });
-  it('looks at nothing once the page is put away', () => {
-    const looked = new HeroLooked();
-    let heard = 0;
-    const away = looked.subscribe(() => { heard++; });
-    looked.look('strength'); looked.look('strength');
-    expect([looked.now(), heard]).toEqual(['strength', 1]);
-    away();
-    expect(looked.now()).toBeUndefined();
+  // The owner, 29 December: "there shouldn't be a changing text area with hints on what you're hovering over … ideally
+  // the page is _self-explanatory_ without the need for hover-text/info boxes" (DR-546, OR-13511).
+  it('explains itself at rest: every figure with its own words under it, and nothing kept for a hand', () => {
+    for (const m of t.screen.party) {
+      const { hero } = HeroPage.of(t.screen, m.id)!, parts = Page.parts(hero);
+      const html = renderToStaticMarkup(createElement(Fragment, {}, parts.header, parts.narrative));
+      const plain = Typography.curl([hero.can ?? '', hero.rests, ...hero.figures.map(f => f.is)].join('|')).split('|');
+      expect(plain.filter(words => !html.includes(words))).toEqual([]);
+      expect(hero.rests).toMatch(/^Best in \w+ \([\w-]+\): .+\. Least in \w+ \([\w-]+\): .+\.$/);
+      expect(html).not.toMatch(/tabindex|aria-hidden="true">[^<]*[a-z]{4}/i);
+    }
+    const css = readFileSync(join(import.meta.dir, '../../web/reader/hero.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+    expect(css).not.toMatch(/:hover/);
   });
   it('marks what a score was born at only where it is changed now', () => {
     const m = t.screen.party[0]!, [first, ...rest] = m.sheet!.qualities;

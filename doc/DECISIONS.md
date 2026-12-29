@@ -3901,6 +3901,10 @@ The owner's playtesting notes, "nothing urgent". What is ruled of them:
   bring a card of the books, in dark glass, over a word that is linked; it is never the only way to know a thing.
 - **Setting out has no line of hints that changes under the hand.** The likeness is whole, cut out, on the page's own
   dark, there and on the character's page, which are one composition.
+  Each figure has its own words under it, a few of them; the histogram keeps its short names, and a sentence says
+  what the best and the least of the six are for. What a sign, a perk or a spell does is read on the sheet, a row on.
+  (Trade-offs: the middle four attributes go unexplained there; and a small window leaves out what they are like, or
+  what they can do at heart, before it cuts a figure of a fight or a face.)
 - **Health is a meter in its own colour, drawn of whoever is hurt and of nobody else,** never "x of y", on every page
   and in every client that can draw one.
 - **The party is one group wherever it is drawn:** in the aside's circle, in a fight, in a rehearsal, close together. On

@@ -47,10 +47,9 @@ export class DressVerdicts {
   });
   static readonly sheet = new ToldFields<CharacterSheet>().all({
     both: ['qualities', 'fighting', 'saves', 'skills', 'battle', 'does', 'spellcasting', 'burden', 'specialty', 'born',
-      'heart', 'perks', 'persona'],
+      'apart', 'heart', 'perks', 'persona'],
     'painted only: the hero\'s page of spells known, which are the acts here': ['known'],
     'painted only: the body plan\'s empty places; what is worn says so on its own row in both': ['worn'],
-    'neither: it is one of the perks': ['apart'],
   });
   static readonly act = new ToldFields<DoesRow>().all({
     both: ['name', 'kind', 'level', 'yet', 'dice', 'average', 'cost', 'left', 'needs', 'dc', 'text'],
