@@ -18,6 +18,7 @@ import { AtomicFile } from '../src/cli/atomic-file';
 type Grade = 'E0' | 'E1' | 'E2' | 'E3';
 export interface SrdManifestEntry {
   id: string; name: string; levels: string; school: string; family: string; needs: string[];
+  converted?: string[]; pendingVariants?: string[];
   differences?: string[]; missing: string[]; mapped?: string; grade: Grade; path?: string }
 
 export class SrdManifest {
@@ -106,8 +107,13 @@ export class SrdManifest {
         route.set(id, path.id);
       }
     }
-    const rows = new Map<string, SpellRow>();
+    const rows = new Map<string, SpellRow>(), pending = new Map<string, string[]>();
     for (const row of SpellFidelity.rows()) {
+      if (!this.strict(row)) {
+        const variants = pending.get(row.srd) ?? [];
+        variants.push(row.id);
+        pending.set(row.srd, variants);
+      }
       const previous = rows.get(row.srd);
       if (!previous || this.rank(row) > this.rank(previous)) { rows.set(row.srd, row); }
     }
@@ -119,16 +125,25 @@ export class SrdManifest {
       const passes = row?.grades.resolution === 'pass';
       const grade: Grade = !row ? 'E0' : passes && row.grades.identity === 'proved' ? 'E3' : passes ? 'E2' : 'E1';
       return { id, name: s.name, school: s.school, family, needs, missing, grade,
-        ...row ? { differences: [...SpellFidelity.structural, ...SpellFidelity.resolution]
-          .filter(k => row[k].verdict === 'differs') } : {},
+        ...row ? { converted: this.converted(row), pendingVariants: pending.get(id) ?? [],
+          differences: [...SpellFidelity.structural, ...SpellFidelity.resolution]
+            .filter(k => row[k].verdict === 'differs') } : {},
         ...!row && route.has(id) ? { path: route.get(id)! } : {},
         levels: Object.entries(s.levels).map(([list, n]) => `${list} ${n}`).join(', '), ...ours ? { mapped: ours } : {} };
     }).sort((a, b) => a.id.localeCompare(b.id));
   }
+  static converted(row: SpellRow) {
+    return [...SpellFidelity.structural, ...SpellFidelity.resolution].filter(k => row[k].verdict === 'converted');
+  }
+  // A strict match covers only the measured fields and the identity scenario in the concordance.
+  static strict(row: SpellRow): boolean {
+    return row.grades.identity === 'proved' && row.grades.structural === 'pass'
+      && row.grades.resolution === 'pass' && !this.converted(row).length;
+  }
   static rank(row: SpellRow): number {
     // Prefer a matching list and school when two implementations have the same execution grade.
     const grade = row.grades.resolution !== 'pass' ? 1 : row.grades.identity === 'proved' ? 3 : 2;
-    return 2 * grade + Number(row.grades.structural === 'pass');
+    return 4 * grade + 2 * Number(row.grades.structural === 'pass') + Number(this.strict(row));
   }
   private static counter(es: SrdManifestEntry[]): (f: (e: SrdManifestEntry) => boolean) => number {
     return SrdManifest.tally.bind(undefined, es);
@@ -193,7 +208,13 @@ export class SrdManifest {
     const harmless = saves.filter(e => /harmless/i.test(this.spells[e.id]!.save));
     const passed = es.filter(e => e.grade === 'E2' || e.grade === 'E3');
     const structural = passed.filter(e => e.differences?.length);
+    const strict = es.filter(e => e.grade === 'E3' && !e.differences?.length && !e.converted?.length);
+    const partial = strict.filter(e => e.pendingVariants?.length);
     return ['## Differences on mapped titles', '',
+      `Of ${es.length} titles, ${strict.length} have a proved version passing all measured fields without conversion.`,
+      `For ${strict.length - partial.length} every mapped version meets that bar. Unmapped list entries remain in the book tables.`,
+      'These checks omit rules outside the measured fields, including material costs and many world effects.',
+      ...partial.map(e => `- ${e.id} still needs review on ${e.pendingVariants!.join(', ')}.`), '',
       'Each title uses the local spell selected for its grade. Fields overlap. A focused test proves only its scenario.',
       `Of ${passed.length} resolution passes, ${passed.length - structural.length} also pass structure.`,
       ...structural.length ? [`Check list level or school on ${structural.map(e => e.id).join(', ')}.`] : [],

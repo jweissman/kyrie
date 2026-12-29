@@ -46,6 +46,13 @@ export class SpellTurning {
     if (tags?.includes('fear') && Effects.immune(target, 'fear')) { return 'Fear immunity'; }
     return;
   }
+  // An emanation needs its chosen bearer. A failed cast leaves no ward on bystanders.
+  static bearer(a: ArenaAbility, id: string, context: EffectContext, resisted: Set<string>) {
+    const bearer = context.fighters.find(f => f.id === id);
+    if (bearer && (resisted.has(id) || context.resisting?.get(id) === false || this.ward(a, context.actor, bearer))) {
+      for (const f of context.fighters) { resisted.add(f.id); }
+    }
+  }
   static admitted(cast: ArenaAbility, target: Fighter, context: EffectContext, blocked: Set<string>) {
     if (blocked.has(target.id)) { return false; }
     const ward = this.ward(cast, context.actor, target);

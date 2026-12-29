@@ -206,7 +206,7 @@ export class AbilityUse {
     if (ability.resist && actor) {
       const dc = expressions.amount(ability.resist.difficulty, Effects.context(actor, context.castingLevel));
       const touched = new Set(effects.flatMap(e => AbilityUse.targets(e, targetId, expressions, context)));
-      for (const target of [...touched].filter(t => area || t.team !== actor.team)) {
+      for (const target of [...touched].filter(t => t.team !== actor.team || (area && !ability.spell?.willingAllies))) {
         if (SpellTurning.ward(ability, actor, target) || !SpellResistance.overcomes(target, context)) { continue; }
         if (context.spellSaves?.get(ability.resist) ?? Effects.save(target, ability.resist.kind, dc, context)) {
           resisted.add(target.id);
@@ -214,6 +214,7 @@ export class AbilityUse {
         }
       }
     }
+    if (area && ability.spell?.willingAllies) { SpellTurning.bearer(ability, targetId, context, resisted); }
     return resisted;
   }
   // Whom an effect strikes, of those it falls on: as many as the Hit Dice thrown for it hold, each once; or a volley's.

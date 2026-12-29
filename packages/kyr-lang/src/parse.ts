@@ -71,8 +71,9 @@ export type Effect = EffectBody & { during?: [number, number]; when?: string; sa
   targetWithoutTrait?: string; targetWithoutRace?: string; lowering?: Change;
   count?: Amount; hitDice?: number; rolledHitDice?: Amount;
   // Choose the first creature and fill the remaining places in its zone. An area supplies its own group.
-  group?: { creaturesPerLevel: number } | { levelsPerCreature: number; plusCaster?: true } | { limit: number }
-    | { hitPoints: number } | { hitDicePerLevel: number; atLeastOne?: true } | { all: true };
+  group?: { creaturesPerLevel: number } | { levelsPerCreature: number; plusCaster?: true; plusPrimary?: true }
+    | { limit: number }
+    | { hitPoints: number } | { hitDicePerLevel: number; atLeastOne?: true } | { all: true; acrossRanks?: true };
   targetHitDice?: { min?: number; max?: number; casterMinus?: number };
   targetHp?: { min?: number; max?: number }; targetWithoutStatus?: string;
   chain?: { count: Amount; ratio: number }; touch?: 'melee' | 'ranged';

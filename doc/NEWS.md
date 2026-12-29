@@ -74,13 +74,16 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 
 - **A spell a companion accepts can be resisted by a foe.** Wards, restorations and changes of size share one save
   per unwilling creature. Mass Endurance counts a resisting creature against its limit. The four alignment auras
-  protect the caster’s rank (DR-540).
+  protect the caster’s rank (DR-544).
 
-- **Guards and the risen** (DR-546). Gnolls carry axes into the cisterns and singing halls.
+- **Spells on a chosen bearer** (DR-551). A creature can resist a ward. A circle depends on its bearer,
+  Mass Invisibility reaches both ranks and a priest steadies more companions with Remove Fear as they grow.
+  The spell manifest now tracks conversions and outstanding versions in each book.
+- **Guards and the risen** (DR-550). Gnolls carry axes into the cisterns and singing halls.
   An ogre's club and a kobold's spear can change hands. The dead turn different blows.
   A club cracks bone and a blade cuts through a zombie's hide.
 
-- **A fight without light** (DR-545). Darkness hinders both sides, including creatures called into the fight.
+- **A fight without light** (DR-549). Darkness hinders both sides, including creatures called into the fight.
   Seven ancestries and the ghoul fight in the dark. An ooze can also find an invisible foe on the same plane.
 
 - **The loop, for whoever looks about:** coming home on one page, the town's page with what you have begun first, and a

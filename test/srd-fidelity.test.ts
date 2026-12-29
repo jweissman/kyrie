@@ -46,6 +46,23 @@ it('distinguishes held patterns from independent recovery rolls in the manifest'
   expect(records.find(r => r.id === 'scintillating-pattern')!.missing).toContain('duration.concentration');
 });
 
+it('tracks every mapped version that still needs a correction, conversion or proof', () => {
+  const entries = SrdManifest.entries();
+  const rows = SpellFidelity.rows();
+  expect(entries).toHaveLength(605);
+  const strictTitles = entries.filter(e => e.grade === 'E3' && !e.differences?.length && !e.converted?.length);
+  expect(strictTitles.length).toBeGreaterThanOrEqual(184);
+  expect(strictTitles.filter(e => !e.pendingVariants?.length).length).toBeGreaterThanOrEqual(149);
+  for (const e of entries.filter(e => e.mapped)) {
+    const versions = rows.filter(r => r.srd === e.id);
+    const strict = versions.filter(r => r.grades.identity === 'proved'
+      && [...SpellFidelity.structural, ...SpellFidelity.resolution].every(k =>
+        r[k].verdict === 'exact' || r[k].verdict === 'n/a'));
+    expect(e.pendingVariants).toEqual(versions.filter(r => !strict.includes(r)).map(r => r.id));
+    if (strict.length) { expect(strict.map(r => r.id)).toContain(e.mapped!); }
+  }
+});
+
 describe('the SRD fidelity census', () => {
   it('counts travellers together and reads a limit on object size as one target', () => {
     for (const [id, key] of [['word_of_recall', 'word-of-recall'], ['greater_teleport', 'teleport-greater']] as const) {
@@ -423,7 +440,7 @@ describe('SRD durations and resolution grades', () => {
       'enlarge_person', 'entangle', 'entropic_shield', 'fireball', 'flesh_to_stone', 'haste', 'hold_animal', 'hold_person', 'horrid_wilting',
       'horrid_wilting_ocean', 'inflict_critical_wounds', 'inflict_critical_wounds_mass', 'inflict_light_wounds',
       'inflict_light_wounds_mass', 'inflict_minor_wounds', 'inflict_moderate_wounds', 'inflict_moderate_wounds_mass',
-      'inflict_serious_wounds', 'inflict_serious_wounds_mass', 'invisibility_greater', 'life_drain', 'lightning_bolt', 'magic_circle_chaos', 'magic_missile', 'mass_curse', 'mirror_image', 'obscuring_mist_divine', 'paralyzing_touch', 'polar_ray', 'protection_from_chaos', 'protection_from_chaos_arcane', 'protection_from_evil', 'protection_from_evil_arcane', 'protection_from_good', 'protection_from_good_arcane', 'protection_from_law', 'protection_from_law_arcane', 'rat/cellar', 'rat/great', 'rat/midden', 'ray_of_frost', 'remove_blindness_deafness', 'remove_fear', 'resist_fire',
+      'inflict_serious_wounds', 'inflict_serious_wounds_mass', 'invisibility', 'invisibility_divine', 'invisibility_greater', 'life_drain', 'lightning_bolt', 'magic_circle_chaos', 'magic_missile', 'mass_curse', 'mirror_image', 'obscuring_mist_divine', 'paralyzing_touch', 'polar_ray', 'protection_from_chaos', 'protection_from_chaos_arcane', 'protection_from_evil', 'protection_from_evil_arcane', 'protection_from_good', 'protection_from_good_arcane', 'protection_from_law', 'protection_from_law_arcane', 'rat/cellar', 'rat/great', 'rat/midden', 'ray_of_frost', 'remove_blindness_deafness', 'remove_fear', 'resist_fire',
       'scorching_ray', 'shield', 'shocking_grasp', 'silent_image', 'sleep', 'sound_burst', 'terror', 'true_resurrection', 'true_strike', 'wail_of_the_banshee',
       'wail_of_the_banshee_death', 'weakness',
       'hold_monster', 'hold_monster_law', 'hold_monster_mass', 'hold_person_arcane',

@@ -9,7 +9,7 @@ import type { Fighter } from '../src/model';
 
 // Remove Disease by the SRD's resolution
 // (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28), case 42), Orsino's Cure
-// Disease: third level, conjuration beside Life, on the caster or one ally, every disease on them ended (every
+// Disease: third level, conjuration beside Life, on a creature, every disease on them ended (every
 // condition whose harm is disease: the Diseased, the Infected that the dead's claws leave) and nothing else, in a
 // fight or out of one. Its play-identity test.
 const c = new Content('remove-disease');
@@ -20,10 +20,11 @@ const hardy = (f: Fighter): Fighter => ({ ...f, level: 5, hp: 300, maxHp: 300 })
 const cleric = (): Fighter => ({ ...hardy(c.character('cleric', 'cleric', 'fighters')), abilities: ['cure_disease'],
   maxSlots: [0, 0, 1], slots: [0, 0, 1], prepared: [[], [], ['cure_disease']], ready: [[], [], ['cure_disease']] });
 describe('Remove Disease, by the SRD\'s resolution', () => {
-  it('is a third-level conjuration of Life on the caster or one ally', () => {
-    expect(spell.spell).toEqual({ subschool: 'healing', instantaneous: true,
+  it('is a third-level conjuration of Life on a creature', () => {
+    expect(spell.spell).toEqual({ willingAllies: true, resistance: true,
+      subschool: 'healing', instantaneous: true,
       tradition: 'divine', level: 3, domain: 'life', school: 'conjuration' });
-    expect(spell.effects.map(e => [e.kind, e.target])).toEqual([['remove', 'ally']]);
+    expect(spell.effects.map(e => [e.kind, e.target])).toEqual([['remove', 'creature']]);
   });
   it('ends every disease on a companion in a fight, the Diseased and the Infected, and nothing else', () => {
     const warrior = { ...hardy(c.character('warrior', 'warrior', 'fighters')), statuses: sick.map(s => ({ ...s })) };

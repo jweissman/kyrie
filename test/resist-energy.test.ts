@@ -21,11 +21,12 @@ const cleric = (): Fighter => ({ ...hardy(c.character('cleric', 'cleric', 'fight
 const fire = (amount: number, statuses: string[]) => Defenses.mitigate({ amount, bonus: 0, type: 'fire', physical },
   ModifierSet.sum(statuses.map(s => Canon.conditions[s]!.modifiers ?? {}))).amount;
 describe('Resist Energy against fire, by the SRD\'s resolution', () => {
-  it('is a second-level abjuration of Life, on the caster or one ally, for ten minutes a level', () => {
-    expect(resist.spell).toEqual({ subschool: 'warding', tradition: 'divine', level: 2, domain: 'life', school: 'abjuration' });
+  it('is a second-level abjuration of Life, on a creature, for ten minutes a level', () => {
+    expect(resist.spell).toEqual({ willingAllies: true, resistance: true,
+      subschool: 'warding', tradition: 'divine', level: 2, domain: 'life', school: 'abjuration' });
     expect(resist.effects).toEqual([{ kind: 'apply', status: 'fire_resistant',
       amount: expect.objectContaining({ kind: 'deem' }),
-      duration: { kind: 'deem', expression: '100 * #castingLevel' }, target: 'ally' }]);
+      duration: { kind: 'deem', expression: '100 * #castingLevel' }, target: 'creature', onResist: 'negate' }]);
   });
   it('uses the caster level for the fire ward in either spellbook', () => {
     for (const [level, amount] of [[3, 10], [6, 10], [7, 20], [10, 20], [11, 30], [20, 30]] as const) {
@@ -69,7 +70,7 @@ describe('Resist Energy against fire, by the SRD\'s resolution', () => {
       b.step(b.legalCommands().find(x => x.ability === 'wait') ?? b.chosen());
     }
     expect(b.legalCommands().filter(x => x.ability === 'resist_fire').map(x => x.target).sort())
-      .toEqual(['cleric', 'warrior']);
+      .toEqual(['cleric', 'g1', 'warrior']);
     b.step(b.legalCommands().find(x => x.ability === 'resist_fire' && x.target === 'warrior')!);
     const warrior = b.state.combatants.find(f => f.id === 'warrior')!;
     expect(warrior.statuses.find(s => s.id === 'fire_resistant')?.remaining).toBe(300);

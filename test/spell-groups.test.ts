@@ -118,7 +118,8 @@ describe('accepting or resisting a spell', () => {
     for (const { id, spell, effects } of gifts) {
       const source = SpellFidelity.spells[SpellFidelity.map[id]!]!;
       const caster = spell!.tradition === 'divine' ? priest(id) : adept([id]);
-      const subject = foe('subject', 80, 80);
+      const subject = effects[0]?.targetTrait === 'animal'
+        ? { ...content.creature('wolf', 'subject', 'goblins', 1), constitution: 80 } : foe('subject', 80, 80);
       const { cast, context } = trial(caster, [subject]);
       cast(id, subject.id);
       expect(context.events.filter(e => e.type === 'save'), id).toMatchObject([{
@@ -126,6 +127,57 @@ describe('accepting or resisting a spell', () => {
       }]);
       expect(!!spell!.resistance, id).toBe(source.sr.startsWith('Yes'));
       expect(effects.every(e => e.onResist === 'negate'), id).toBeTrue();
+    }
+  });
+  it('hides a willing bearer across both books and allows an unwilling one to resist', () => {
+    for (const id of ['invisibility', 'invisibility_divine', 'invisibility_greater']) {
+      const caster = id.endsWith('divine') ? priest(id) : adept([id]);
+      const ally = { ...foe('ally'), team: caster.team }, other = foe('other');
+      ally.statuses.push(ward());
+      other.statuses.push(ward());
+      const { cast, context } = trial(caster, [ally, other]);
+      cast(id, ally.id);
+      cast(id, other.id);
+      expect(Effects.modifiers(ally).invisible).toBeTrue();
+      expect(Effects.modifiers(other).invisible).toBeFalsy();
+      expect(context.events.filter(e => e.type === 'resist' || e.type === 'save'))
+        .toMatchObject([{ type: 'resist', target: 'other' }]);
+    }
+  });
+  it('loses the entire emanation when the bearer saves or resists', () => {
+    for (const id of ['magic_circle_law', 'magic_circle_good', 'magic_circle_evil', 'magic_circle_chaos_arcane',
+      'invisibility_sphere']) {
+      const caster = adept([id]), other = foe('other', 80), ally = { ...foe('ally'), team: caster.team };
+      other.statuses.push(ward());
+      const { cast, context } = trial(caster, [ally, other]);
+      cast(id, other.id);
+      expect(context.events.filter(e => e.type === 'save' || e.type === 'resist'))
+        .toMatchObject([{ type: id === 'invisibility_sphere' ? 'resist' : 'save', target: 'other' }]);
+      expect(ally.statuses).toHaveLength(0);
+      expect(other.statuses).toHaveLength(1);
+    }
+  });
+  it('keeps a sphere in one rank while mass invisibility reaches both', () => {
+    for (const id of ['mass_invisibility', 'invisibility_sphere']) {
+      const caster = adept([id]), front = { ...foe('front'), team: caster.team };
+      const { cast, context } = trial(caster, [front, foe()]);
+      cast(id, front.id);
+      expect(!!Effects.modifiers(caster).invisible).toBe(id === 'mass_invisibility');
+      expect(Effects.modifiers(front).invisible).toBeTrue();
+      expect(context.events.some(e => e.type === 'save')).toBeFalse();
+    }
+  });
+  it('adds one subject per four full levels to both parts of Remove Fear', () => {
+    for (const level of [3, 4, 7, 8]) {
+      const caster = priest('remove_fear');
+      const group = ['first', 'second', 'last'].map(id => ({ ...foe(id), team: caster.team,
+        statuses: [{ id: 'fear', remaining: 2 }] }));
+      const { cast, context } = trial(caster, group);
+      context.castingLevel = level;
+      context.fighters = [...group, caster];
+      cast('remove_fear', 'last');
+      expect(group.map(f => f.statuses.map(s => s.id))).toEqual([
+        [level >= 4 ? 'heartened' : 'fear'], [level >= 8 ? 'heartened' : 'fear'], ['heartened']]);
     }
   });
   it('counts a resisting primary against Mass Endurance and fills spare places with willing allies only', () => {
@@ -224,4 +276,25 @@ describe('caster-centred protections', () => {
       expect(SpellFidelity.row(id, SpellFidelity.map[id]!).target.verdict).toBe('exact');
     }
   });
+});
+
+it('starts counting down Rage only after concentration ends', () => {
+  const caster = adept(['rage'], 6), ally = { ...foe('ally'), team: caster.team };
+  const b = new Battle({ id: 'rage', combatants: [caster, ally, foe()], abilities: Content.abilities }, 'hall', 100);
+  const act = (id: string) => {
+    const command = b.legalCommands().find(c => c.ability === id && (id !== 'rage' || c.target === ally.id));
+    expect(command?.actor, id).toBe(caster.id);
+    b.step(command!);
+    for (let i = 0; i < 3 && b.state.actor !== caster.id; i++) {
+      b.step(b.legalCommands().find(c => c.ability === 'wait')!);
+    }
+  };
+  const remaining = () => b.state.combatants.find(f => f.id === ally.id)!.statuses
+    .find(s => s.id === 'battle_rage')?.remaining;
+  act('rage');
+  expect(remaining()).toBe(6);
+  act('maintain_concentration');
+  expect(remaining()).toBe(6);
+  act('wait');
+  expect(remaining()).toBe(5);
 });
