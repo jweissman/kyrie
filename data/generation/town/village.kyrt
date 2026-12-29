@@ -388,8 +388,8 @@
   Relation {t}_stands(group, place). Measure {t}_from(group). Measure {t}_until(group). Relation {t}_tells(group, fact).
   Query {t}_inHours(h: group) means (hour(clock) >= {t}_from(h) and hour(clock) < {t}_until(h)) or hour(clock) + 24 < {t}_until(h).
   Query {t}_about() means {t}_stands(?h, ?p) and at(?h, ?p).
-  Rule {t}_comes near ?h when {t}_stands(?h, ?p) and at(?h, elsewhere) and {t}_inHours(?h) and able(?h) says "{?h} comes in from the fields." { Assert at(?h, ?p). }
-  Rule {t}_goes near ?h when {t}_stands(?h, ?p) and at(?h, ?p) and not {t}_inHours(?h) and able(?h) and not addressed(?h, party) and not following(?h, party) and not waitsHere(?h, party) says "{?h} goes off to the fields." { Assert at(?h, elsewhere). }
+  Rule {t}_comes near ?h when {t}_stands(?h, ?p) and at(?h, elsewhere) and {t}_inHours(?h) and able(?h) says "{?h} comes by." { Assert at(?h, ?p). }
+  Rule {t}_goes near ?h when {t}_stands(?h, ?p) and at(?h, ?p) and not {t}_inHours(?h) and able(?h) and not addressed(?h, party) and not following(?h, party) and not waitsHere(?h, party) says "{?h} goes off home." { Assert at(?h, elsewhere). }
 --- for_hire
   Initially Assert {t}_stands({id}, {at}). Initially Set {t}_from({id}) to {comes}. Initially Set {t}_until({id}) to {goes}.
   Initially Assert {t}_tells({id}, {id}_told).

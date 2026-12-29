@@ -124,7 +124,7 @@ describe('a king-barrow from the same generator as the mine', () => {
     Barrow.set(s, [{ kind: 'retract', call: ModuleWriter.call('unlit', lair) },
       { kind: 'assert', call: ModuleWriter.call('at', 'party', lair) }]);
     const said = await Barrow.take(s, /^Wait a while$/);
-    expect(said).toMatch(/captain watches you impatiently/);
+    expect(said).toMatch(/captain watches you, and will not have you past/);
     const captain = ScreenModel.build(s.campaign).people.find(p => p.name.startsWith('the robbers\' captain'))!;
     expect(captain.reckoning?.text).toMatch(/^(A fight with the|The|You may well lose to the) robbers' captain\b/);
     expect(captain.reckoning?.text).not.toMatch(/\bit\b|\bcompany\b/);

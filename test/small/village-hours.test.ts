@@ -49,20 +49,20 @@ class Day {
     return told;
   }
 }
-const goes = 'Ann goes off to the fields.', comes = 'Bet comes in from the fields.';
+const goes = 'Ann goes off home.', comes = 'Bet comes by.';
 describe('the hours those for hire keep', () => {
   // Each of them had broken off a wait until dark, which a company in a village pressed three times (OR-13339).
   it('are told of as a wait goes on, and break off none but one kept watch in', async () => {
     const t = await Day.begun();
     await t.play('^Wait until dark');
-    expect(Day.told(t).filter(x => x.includes('the fields')).sort())
-      .toEqual([goes, comes, 'Bet goes off to the fields.']);
+    expect(Day.told(t).filter(x => / goes off home| comes by/.test(x)).sort())
+      .toEqual([goes, comes, 'Bet goes off home.']);
     expect(t.journey.choices().some(c => c.label.endsWith('Wait until dark'))).toBe(false);
     const kept = await Day.begun();
     await kept.play('^Wait and watch, until something changes');
     expect(Day.told(kept).sort()).toEqual([goes, comes]);
   });
-  it('bring one in from the fields as another goes, both told of where the company stands', async () => {
+  it('bring one by as another goes home, both told of where the company stands', async () => {
     const t = await Day.begun();
     expect((await Day.until(t, 12)).sort()).toEqual([goes, comes]);
     expect(Day.at(t, 'ann', 'bet')).toEqual(['elsewhere', 'v_green']);
