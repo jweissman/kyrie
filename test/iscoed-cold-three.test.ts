@@ -59,7 +59,7 @@ describe('the first reference-loop cold round', () => {
     j.roll('pass'); await j.play('after the same thing'); j.roll();
     // OR-7532: at the board, the standing bounty on bands put down, said so.
     j.put('party', 'region__s1_taproom');
-    expect(j.choices().map(c => c.label)).toContain('Claim from Finnan the bounty on the bands you put down');
+    expect(j.choices().map(c => c.label)).toContain('Claim from Finnan the bounty on the beetles');
     // OR-7531: the captain falls on the company a night later, and the break is told with its cause.
     j.put('party', 'region__s1_shrine');
     // (The priest calls the company over in the first wait.)

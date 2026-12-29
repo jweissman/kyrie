@@ -127,6 +127,8 @@ describe('the row that takes up an aim worded as a question', () => {
     expect(rows()).toEqual(['Resolve to go down the well on the green', 'To the tarn', 'To the gate']);
     await t.perform('go(t__track,t__tarn)');
     expect(rows()).toEqual(['Set out down the well on the green', 'Back to Grovewatch']);
+    await t.perform(t.glance.offer!.primary[1]!.command!);
+    expect([t.where(), t.screen.aims?.find(x => x.followed)?.id]).toEqual(['t__gate', undefined]);
   });
 });
 

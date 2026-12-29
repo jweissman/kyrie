@@ -66,11 +66,11 @@ describe('the tally-board', () => {
   });
   it('names the coin actually paid for the standing bounty, including the warden’s double share', async () => {
     for (const [rank, pay] of [[1, 4], [3, 8]] as const) {
-      const t = await T.start(T.quiet, 61, ['Initially Set oak_owed(party) to 4.',
+      const t = await T.start(T.quiet, 61, ['Initially Set oak_owed(party) to 4. Initially Assert oak_putdown(oak_rats).',
         `Initially Set rankIn(party, oak_co) to ${rank}.`]);
-      await t.play('?^Claim from Finnan');
+      await t.play('^Claim from Finnan the bounty on the rats$');
       expect(T.n(t, 'quantity', 'party', 'gold')).toBe(61 + pay);
-      const receipt = `Finnan counts ${pay} coin out of the Company's box.`;
+      const receipt = `Finnan rubs the rats off the board, and counts ${pay} coin out of the Company's box.`;
       expect(t.campaign.history.at(-1)?.response).toBe(receipt);
       expect(T.told(t)).toContain(`${pay} coin`);
       expect(T.n(t, 't__oak_owed', 'party')).toBe(0);
@@ -207,5 +207,13 @@ describe('the standing bounty', () => {
     expect([await owed('^To the green', '^To the shrine'), await owed('^To the green', '^To the shrine')]).toEqual([7, 7]);
     expect(T.holds(t, 'dead', 't__oak_ghouls')).toBe(true);
     expect(['rats', 'ghouls', 'wyrm'].map(b => T.n(t, 't__oak_worth', `t__oak_${b}`))).toEqual([0, 0, 10]);
+    // And the claim says for whom it is made: "the bands you put down" had been one grey render, and the goblins the
+    // company had let be (returner-v3-3, P190; OR-13479).
+    const claims = () => T.labels(t).filter(l => l.startsWith('Claim from Finnan'));
+    await t.play('^To the green', '^To Finnan');
+    expect(claims()).toEqual(['Claim from Finnan the bounty on the ghouls and one more']);
+    expect(t.screen.paying).toEqual(['t__oak_bounty_claim']);
+    await t.play('^Claim from Finnan');
+    expect(claims()).toEqual([]);
   });
 });

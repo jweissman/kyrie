@@ -121,8 +121,12 @@
   // One rule for all of them, which names none: what each is worth is said of it by the deep, where it is placed
   // (sites.kyrt's worth), and is nothing once it is owed (OR-11180: a rule had been written here for each).
   Measure {t}_worth(group).
+  // The last of them is what the claim is made by, with how many more there are: two coin for one grey render had been
+  // paid "on the bands you put down", to a company that had let the goblins be (OR-13479).
+  Relation {t}_putdown(group) exclusive. Measure {t}_more(group).
   Rule {t}_tally when {t}_worth(?b) > 0 and (dead(?b) or routed(?b)) {
-    Increase {t}_owed(party) by {t}_worth(?b). Set {t}_worth(?b) to 0. }
+    If {t}_owed(party) > 0, Increase {t}_more(party) by 1.
+    Increase {t}_owed(party) by {t}_worth(?b). Set {t}_worth(?b) to 0. Assert {t}_putdown(?b). }
   // Asked when nothing is chalked, the keeper says so: the board is never empty.
   Topic {t}_bounty_ask with {keeper} {!work} when {t}_heard(actor) {!open}and not ({t}_posted(?j) and not {t}_taken(?j)) and not {t}_co_shirked(actor) and not lowly(actor) {
     Says "'Nothing chalked. {coup} pays for every band put down in {site}. {bounty}.'".
@@ -134,9 +138,12 @@
   Topic {t}_shirked_ask with {keeper} {!work} when {t}_heard(actor) and {t}_co_shirked(actor) {
     Says "'Not while the duty you left stands on the board,' says {{keeper}}.".
   }
-  Topic {t}_bounty_claim with {keeper} "Claim from {{keeper}} the bounty on the bands you put down" when {t}_owed(actor) > 0 and not lowly(actor) {
-    Says "{{keeper}} counts {{t}_last_bounty(party)} coin out of the Company's box.".
-    On discuss { Set {t}_last_bounty(actor) to {t}_owed(actor). If rankIn(actor, {t}_co) >= 3, Increase {t}_last_bounty(actor) by {t}_owed(actor). Increase quantity(actor, gold) by {t}_last_bounty(actor). Set {t}_owed(actor) to 0. }
+  Action {t}_bounty_claim(actor: group, band: group, site: place) "Claim from {{keeper}} the bounty on {band}" {
+    Speaker {keeper}.
+    Called "Claim from {{keeper}} the bounty on {band} and {{t}_more(actor) in words} more" when {t}_more(actor) > 0.
+    Requires able(actor) and at(actor, site) and at({keeper}, site) and {t}_putdown(band) and {t}_owed(actor) > 0 and not lowly(actor).
+    Result "{{keeper}} rubs {band} off the board, and counts {{t}_last_bounty(party)} coin out of the Company's box.".
+    On success { Set {t}_more(actor) to 0. Set {t}_last_bounty(actor) to {t}_owed(actor). If rankIn(actor, {t}_co) >= 3, Increase {t}_last_bounty(actor) by {t}_owed(actor). Increase quantity(actor, gold) by {t}_last_bounty(actor). Set {t}_owed(actor) to 0. }
   }
 --- job
   Entity {j}: fact "{fact}".
