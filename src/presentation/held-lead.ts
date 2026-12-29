@@ -52,6 +52,8 @@ export class HeldLead {
   // leads out of where it is after the rest.
   private static first<A extends { id: string; own?: true }>(campaign: CampaignView, here: string, aims: A[],
     pick: (left: A[]) => string | undefined): A | undefined {
+    // None to be offered now (one followed, the company engaged or in the dark): none is led, to be sorted for nothing.
+    if (pick(aims) === undefined) { return undefined; }
     for (let left = this.near(campaign, here, aims); ;) {
       const id = pick(left), aim = left.find(a => a.id === id);
       if (!aim || aim.own || !(this.stands(campaign, here, aim.id) || this.nowhere(campaign, here, aim.id))) {

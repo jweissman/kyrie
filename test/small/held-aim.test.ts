@@ -1,9 +1,10 @@
-import { describe, expect, it } from 'bun:test';
+import { describe, expect, it, spyOn } from 'bun:test';
 import { PlayTool } from '../../src/cli/play-tool';
 import { ScreenModel } from '../../src/ui/screen-model';
 import { Narrator } from '../../src/presentation/narrator';
 import { Pursuit } from '../../src/session/pursuit';
 import { HeldActs } from '../../src/presentation/held-acts';
+import { AimLeading } from '../../src/presentation/aim-lead';
 import { SiteOutsides } from '../../src/presentation/site-outsides';
 import { RegionIds } from '../../src/region-ids';
 import { Tiny } from '../support/tiny';
@@ -110,5 +111,34 @@ describe('an aim set aside for one that waits', () => {
     }
     expect(pages.map(p => p.length > 0)).toEqual(pages.map(() => true));
     expect(pages.map(p => p.includes('follow:t__high'))).toEqual([true, false, true, false, true]);
+  });
+});
+
+// Which of the aims held is offered to be taken up is chosen by where each leads, and none is offered while one is
+// followed: every one of them had been led all the same on every page of a followed life, to be put in an order that
+// nothing asked for, half of what leading cost a turn (OR-12624).
+describe('the aims held beside one followed', () => {
+  const yard = `
+    Place yard "the yard" is room outdoors.
+    Place mill "the mill" is room outdoors.
+    Place ford "the ford" is room outdoors.
+    Passage lane "the lane" is path between yard and mill.
+    Passage track "the track" is path between mill and ford.
+    Company party "You" of 1 at yard.
+    Objective walk when not been(party, mill) toward mill "Go to {mill}.".
+    Objective wade when not been(party, ford) toward ford "Go to {ford}.".
+    Goal false.`;
+  it('are led nowhere, and led again as soon as none is followed', async () => {
+    const t = await Tiny.start(yard, { horizon: [] }), lead = spyOn(AimLeading, 'lead');
+    const led = async () => {
+      lead.mockClear(); await t.perform('wait'); t.look();
+      return [...new Set(lead.mock.calls.map(([, , def]) => def.id))].sort();
+    };
+    try {
+      expect(await led()).toEqual(['t__wade', 't__walk']);
+      expect(t.leaf.glance!.acts.some(a => a.aim === 't__walk')).toBe(true);
+      t.follow('walk');
+      expect(await led()).toEqual(['t__walk']);
+    } finally { lead.mockRestore(); }
   });
 });
