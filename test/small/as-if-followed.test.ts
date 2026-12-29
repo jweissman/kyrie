@@ -14,7 +14,7 @@ describe('a campaign read as if another aim were followed', () => {
     Person osric "Osric" at lane { Role "a carter". Peaceable. Pronouns he. }
     Relation asked(group). Relation paid(group).
     Objective cart when not asked(party) toward osric "Ask Osric about the cart.".
-    Objective candle when not paid(party) toward mabel "Pay Mabel for the candle.". Goal false.`);
+    Objective candle when not paid(party) toward mabel "Pay Mabel for the candle.". Goal false.`, { horizon: [] });
   const whole = (campaign: CampaignView, id: string): CampaignView =>
     Object.create(campaign, { following: { value: { id, chosen: true } } }) as CampaignView;
   it('has the rows and the sight of the campaign itself, and its own aim', async () => {
