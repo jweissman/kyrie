@@ -113,7 +113,7 @@ export class Itineraries {
   // Once a world, and what it read noted wherever it is asked again (see WorldMemo).
   private static readonly reached = new WorldMemo<Set<string>>();
   private static reach(campaign: CampaignView, here: string): Set<string> {
-    const world = campaign.world, key = `${campaign.playerActor}:${campaign.history.length}:${here}`;
+    const world = campaign.world, key = `${campaign.playerActor}:${VisitedPlaces.upTo(campaign)}:${here}`;
     return LaidOnce.of(`reach|${here}`, () => this.reached.of(world, key, () => {
       const tree = KnownWays.tree(campaign, here), byId = this.byId(campaign), told = this.country(campaign).told;
       return new Set([...tree.order, ...told].flatMap(id => Spatial.ancestry(byId, id).map(e => e.id)));

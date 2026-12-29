@@ -10,12 +10,16 @@ import { Membership } from './membership';
 // changes nothing of the campaign's: its world is another of the same line, never committed, and what is open there is
 // worked out on a grounding of its own, by the campaign's operators, so that the campaign's own list is kept. What is
 // kept of its readings is kept by what each read of the world (KeptReading), and holds at the step where none of that
-// has been written since, as from any world of the line to another.
+// has been written since, as from any world of the line to another. It has been there, as it will have (supposed,
+// VisitedPlaces): the country's chart, the ways known and each search of them are kept by where it has been, and were
+// all worked out again behind the first step to a place (OR-13486).
 export class Supposed implements CampaignView {
   readonly world: World;
   private readonly grounding: CampaignGrounding;
   private open?: readonly Operator[];
+  readonly supposed: string;
   constructor(private readonly of: Campaign, place: string) {
+    this.supposed = place;
     const actor = of.playerActor, here = actor && of.world.one('at', actor);
     this.world = !here || here === place ? of.world
       : of.world.apply([{ kind: 'retract', call: ModuleWriter.call('at', actor, here) },
