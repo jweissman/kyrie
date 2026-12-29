@@ -301,3 +301,8 @@ Feature: Jobs, debts and payoffs
     Status: closed (28 Dec, untils-1229): worth 0, as the drover's tally is; oil and chalk given for a job stay wares, a coin
       or two to buy again
     When: M22-beta, Game
+
+  Scenario: pays by one rule that names no band, each once, what it is said to be worth
+    Spec: test/tally-board.test.ts
+    In: the standing bounty
+    Test: pays by one rule that names no band, each once, what it is said to be worth

@@ -922,3 +922,23 @@ Feature: Character creation
     Status: closed (28 Dec): the question and three cards, and the rest under one arrow, Set out now among it, on this
       page alone. By touch, pointer and keys at both sizes: test/presenting-cards-browser.test.ts
     When: M22-beta, Game
+
+  Scenario: hints the one sky for every page of the making, and the stars to read where the sky is asked
+    Spec: test/features/interface/creation-sky.pin.test.ts
+    In: Interface › Creation under its sky
+    Test: hints the one sky for every page of the making, and the stars to read where the sky is asked
+
+  Scenario: stands where the instrument read through it left it, until it is turned again
+    Spec: test/features/interface/creation-sky.pin.test.ts
+    In: Interface › Creation under its sky
+    Test: stands where the instrument read through it left it, until it is turned again
+
+  Scenario: asks for three large cards, each with its emblem, and the rest folded, on that page alone
+    Spec: test/features/interface/creation-sky.pin.test.ts
+    In: Interface › How one presents, by three large cards
+    Test: asks for three large cards, each with its emblem, and the rest folded, on that page alone
+
+  Scenario: shows the question and one small arrow; unfolded, the stages, the sentence, how it is made and the ways out
+    Spec: test/features/interface/creation-sky.pin.test.ts
+    In: Interface › How one presents, by three large cards
+    Test: shows the question and one small arrow; unfolded, the stages, the sentence, how it is made and the ways out
