@@ -1,9 +1,10 @@
-import { appendFileSync, readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { Ratchets } from '../ratchet-ledger';
 import type { RatchetLedger } from '../ratchet-merge';
 import type { HeldLife, HeldTo } from './held';
 import { Met } from './met';
 import { MetNight } from './met-night';
+import { Shortfall } from './shortfall';
 
 // What becomes of what is undertaken, read every night (OR-11282): scripts/census/held.ts over the sixteen lives of
 // the met census, a country to a process, held by ratchets (ratchets.json: held.<reading>), and every thread lost
@@ -76,11 +77,8 @@ export class HeldNight {
     if (!from) { writeFileSync('held.jsonl', text); }
     const lives = text.split('\n').filter(l => l.startsWith('{')).map(l => JSON.parse(l) as HeldLife);
     const now = this.read(lives), kept = Ratchets.group('held'), short = this.short(now, kept), said = this.table(lives, now, kept);
-    console.log(said);
-    if (process.env.GITHUB_STEP_SUMMARY) { appendFileSync(process.env.GITHUB_STEP_SUMMARY, said); }
-    if (args.includes('--update')) { Ratchets.update(this.ledger(now)); return 0; }
-    if (short.length) { console.error(`What is undertaken comes to less than it did:\n  ${short.join('\n  ')}`); }
-    return short.length ? 1 : 0;
+    if (args.includes('--update')) { Ratchets.update(this.ledger(now)); return Shortfall.told(said, '', []); }
+    return Shortfall.told(said, 'What is undertaken comes to less than it did', short);
   }
 }
 if (import.meta.main) { process.exit(await HeldNight.main(process.argv.slice(2))); }

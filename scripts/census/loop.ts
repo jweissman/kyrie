@@ -1,10 +1,11 @@
-import { appendFileSync, readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { Ratchets } from '../ratchet-ledger';
 import type { RatchetLedger } from '../ratchet-merge';
 import { FirstHour } from '../../test/support/first-hour';
 import { LoopWalk, type Round } from '../../test/support/loop-walk';
 import { Met } from './met';
 import { MetNight } from './met-night';
+import { Shortfall } from './shortfall';
 
 // Whether the bare loop closes (DR-508, OR-13280, OR-13281): a new life goes down into a ruin, comes home, uses the
 // town and goes down again (LoopWalk), counted in presses of the page. led: by the page's lit row alone, in the four
@@ -125,11 +126,8 @@ export class LoopCensus {
     if (!from) { writeFileSync('loop.jsonl', text); }
     const lives = text.split('\n').filter(l => l.startsWith('{')).map(l => JSON.parse(l) as LoopLife);
     const now = this.read(lives), kept = Ratchets.group('loop'), short = this.short(now, kept), said = this.table(lives, now, kept);
-    console.log(said);
-    if (process.env.GITHUB_STEP_SUMMARY) { appendFileSync(process.env.GITHUB_STEP_SUMMARY, said); }
-    if (args.includes('--update')) { Ratchets.update(this.ledger(now)); return 0; }
-    if (short.length) { console.error(`The loop closes less than it did:\n  ${short.join('\n  ')}`); }
-    return short.length ? 1 : 0;
+    if (args.includes('--update')) { Ratchets.update(this.ledger(now)); return Shortfall.told(said, '', []); }
+    return Shortfall.told(said, 'The loop closes less than it did', short);
   }
 }
 if (import.meta.main) { process.exit(await LoopCensus.main(process.argv.slice(2))); }
