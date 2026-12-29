@@ -152,7 +152,7 @@ describe('what a person is at heart', () => {
     const t = await den('fieldmarshal');
     expect(act(t, 'rouse')).toBeDefined();
     // Said of the place, which the page names: "Rouse the band next door" was of a band nobody had told of (OR-11648).
-    expect(t.screen.camp.map(c => c.alone)).toContain('Draw out what is in the barn');
+    expect(t.screen.camp.map(c => c.alone)).toContain('Draw them out of the barn');
   });
 });
 describe('what a person is at heart, with somebody beside them', () => {
