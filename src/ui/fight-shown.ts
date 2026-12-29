@@ -2,6 +2,7 @@ import { EntityIndex } from 'kyr-lang';
 import type { Battle } from '../battle';
 import type { CampaignView } from '../campaign-view';
 import { AimLeading } from '../presentation/aim-lead';
+import { Knowing } from '../presentation/knowing';
 import { KnownWays } from '../presentation/known-ways';
 import { Words } from '../presentation/words';
 import { Keepers } from '../process';
@@ -30,7 +31,7 @@ export class FightShown {
       && this.stands(campaign, band);
   }
   private static stands(campaign: CampaignView, band: string): boolean {
-    const here = campaign.playerActor && campaign.world.one('at', campaign.playerActor);
+    const here = Knowing.here(campaign);
     const lead = here && AimLeading.at(campaign, { place: { id: here } });
     if (!here || !lead) { return false; }
     const way = KnownWays.way(campaign, here, id => lead.next.includes(id))?.legs[0]?.to;

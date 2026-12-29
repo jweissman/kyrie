@@ -24,7 +24,7 @@ import { Battle } from '../battle';
 import { ActionTime } from '../time/action-time';
 import type { BattleState, Command } from '../model';
 import { Tactics } from '../tactics'; import { Foregone } from '../ui/foregone'; import { Pressing } from '../pressing';
-import { BandNames } from '../narrative/band-names';
+import { FoesCalled } from '../presentation/foes-called';
 import { CombatTelling } from '../ui/combat-telling';
 import { PlaySession } from '../session/play-session';
 import { RepeatGuard } from '../session/repeat-guard';
@@ -438,10 +438,10 @@ export class Terminal {
       // What was perceived before it and after it, and what came of it, are the command's own telling (OR-9503).
       const done = turn.commanded = await session.command({ key: choice.id }, async battle => {
         const press = pressed.next(battle, pressing = foregone.through(battle, pressing),
-          BandNames.of(session.campaign));
+          FoesCalled.of(session.campaign));
         if (press.command) { return press.command; }
         if (press.halted) { console.log(`${FightStopped.why(pressed, battle)} Choose again.`); pressing = false; }
-        const called = BandNames.of(session.campaign);
+        const called = FoesCalled.of(session.campaign);
         TerminalFight.told(battle, { told, rounds, called });
         const command = await Terminal.command(battle.state, battle.legalCommands(), input, () => {
           pressing = true;

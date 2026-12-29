@@ -1,7 +1,7 @@
 import type { CampaignView } from '../campaign-view'; import type { CampaignEvent } from '../record';
 import type { BattleState, CombatEvent } from '../model';
 import { Conditions } from '../ports/conditions';
-import { BandNames } from '../narrative/band-names';
+import { FoesCalled } from './foes-called';
 import { CombatPresenter } from './combat-presenter';
 
 // What a fight opens on, one rule for the page and the runner: what was seen and said in the moment the company was
@@ -30,7 +30,7 @@ export class FightBegun {
     // A fight the company began by its own Attack opens on that ("You fall on the footpads."), where it had opened on
     // a line of hit points (OR-749: the footpads at the fen of Addermoss, the ossuary's adders).
     const fell = doing && /^(?:Attack|Fight) (.+)$/.exec(doing)?.[1];
-    if (fell) { return [`You fall on ${BandNames.there(campaign, fell.replace(/^(?:a|an) /, 'the '))}.`]; }
+    if (fell) { return [`You fall on ${FoesCalled.there(campaign, fell.replace(/^(?:a|an) /, 'the '))}.`]; }
     return doing && !/^(Attack|Fight)\b/.test(doing) ? [`You ${doing.charAt(0).toLowerCase()}${doing.slice(1)}.`] : [];
   }
   // A line said within another is said once, in the other: a band drawn out came "at you without a sound" as the

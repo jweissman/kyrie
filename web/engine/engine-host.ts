@@ -28,7 +28,7 @@ import { Narrator, type Told } from '../../src/presentation/narrator';
 import { Prologue } from '../../src/presentation/prologue';
 import { FightBegun } from '../../src/presentation/fight-begun'; import { FightFates } from '../../src/presentation/fight-fates';
 import { Obituary } from '../../src/narrative/obituary';
-import { BandNames } from '../../src/narrative/band-names';
+import { FoesCalled } from '../../src/presentation/foes-called';
 import { Itineraries } from '../../src/presentation/itinerary';
 import { BuildStamp } from '../../src/session/build-stamp';
 import { Oracle, type OracleAct } from '../../src/presentation/oracle';
@@ -386,7 +386,7 @@ export class EngineHost {
       this.opening = FightBegun.opening(this.session?.campaign, this.began, this.doing); this.screen = undefined;
     }
     this.pressing = this.foregone.through(battle, this.pressing);
-    const pressed = this.pressed.next(battle, this.pressing, this.session && BandNames.of(this.session.campaign));
+    const pressed = this.pressed.next(battle, this.pressing, this.session && FoesCalled.of(this.session.campaign));
     if (pressed.command && (pressed.whole || !battle.activeTime)) { resolve(pressed.command); return; }
     this.pressing = this.flow.next(battle, pressed.command, c => this.fight(c));
     this.turn = { battle, resolve }; this.fought = battle; this.post({ kind: 'frame', frame: this.frame() });

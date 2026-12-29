@@ -134,7 +134,7 @@ export class Obituary {
     return event.prelude.perceptions?.find(p => p.warningSpent)?.warningSpent;
   }
   // Who each creature is, as the company knew them (see BandNames).
-  private static names(campaign: CampaignView): Map<string, string> { return BandNames.of(campaign, true); }
+  private static names(campaign: CampaignView): Map<string, string> { return BandNames.of(campaign); }
   // A wound that struck it by its condition's name ("Bleeding"), not its id: Orsino's bleed had been told as "Bleed".
   private static thing(campaign: CampaignView, id: string): string {
     const bare = id.replace(/^.*?:/, '');
