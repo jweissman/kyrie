@@ -503,5 +503,8 @@ Feature: The Book that grows to hold skills, abilities, perks, knowledge, a comp
       screens of the spells scrolled, 112 and 779, 154 and 536; of arms, 123 and 506, 175 and 477. The machine was busy: nine
       more readings of the spells at 1280 gave 158 where the old gave 333, the best of them 109 and 236. The game's own pages
       of the book, 125 and 498 at 1280, 39 and 342 at 390. With a flat paper the spells took 105: the rest is the words
+      Left: seven more readings of the spells at 1280 gave 134 where the old gave 283, so 120 is not yet surely met, and what
+      is over it is the words and the fine grain; two pages are over 500 KB, the spells 1,110 and lives 540, for the entries
+      nobody has come to; and a trial still sends 7.2 MB
     Status: open (28 Dec)
     When: M22-beta, Game
