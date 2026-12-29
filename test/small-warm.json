@@ -1243,7 +1243,7 @@
     "test/small/script-binding.test.ts": 777,
     "test/small/script-kyr.test.ts": 51,
     "test/small/search-told.test.ts": 303,
-    "test/small/searched-in-hand.test.ts": 2,
+    "test/small/searched-in-hand.test.ts": 8,
     "test/small/searched-when-taken.test.ts": 121,
     "test/small/second-assault.test.ts": 848,
     "test/small/second-outing-words.test.ts": 2,
@@ -1556,6 +1556,7 @@
     "test/small/writers.test.ts": 101,
     "test/small/yard.test.ts": 719,
     "test/small/zx-depth-said.test.ts": 9,
-    "test/small/zx-light.test.ts": 105
+    "test/small/zx-light.test.ts": 105,
+    "test/small/said-held.test.ts": 19
   }
 }
