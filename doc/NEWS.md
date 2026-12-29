@@ -501,6 +501,9 @@ unchanged: would a player willingly make a fifth expedition?
   the 37th. The night fails if any of them comes later (DR-529).
 - **Two walks of the night that proved what others prove are gone,** some fourteen minutes of a runner, and specs can be
   run by name in one job of their own (OR-13306).
+- **The village speaks of itself as it is.** Its healer had promised to tell your tale in a taproom, its trader had a
+  glass case by the door, and a wager had been made before a full inn: there is none of these in it, and each now says
+  what is there (OR-13295).
 
 ## Next to land
 
