@@ -70,7 +70,7 @@ describe('the tally-board', () => {
         `Initially Set rankIn(party, oak_co) to ${rank}.`]);
       await t.play('^Claim from Finnan the bounty on the rats$');
       expect(T.n(t, 'quantity', 'party', 'gold')).toBe(61 + pay);
-      const receipt = `Finnan rubs the rats off the board, and counts ${pay} coin out of the Company's box.`;
+      const receipt = `Finnan counts ${pay} coin out of the Company's box.`;
       expect(t.campaign.history.at(-1)?.response).toBe(receipt);
       expect(T.told(t)).toContain(`${pay} coin`);
       expect(T.n(t, 't__oak_owed', 'party')).toBe(0);

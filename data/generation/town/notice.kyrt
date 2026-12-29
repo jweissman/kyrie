@@ -106,7 +106,7 @@
   // level. Found (their chalk at {room}), it is a deed; left past two days, a shirking the board shows until paid off.
   Rule {t}_duty_call heard at {house} when rankIn(party, {t}_co) >= 2 and watch(clock) >= {t}_co_since(party) + 144 and not {t}_duty(party) says "'A party of ours is two days overdue in {levelname},' says {{keeper}}. 'Go down to {roomname} and see.'" said by {keeper} { Assert {t}_duty(party). Set {t}_duty_by(party) to watch(clock) + 288. }
   Objective {t}_duty_aim when {t}_duty(party) and not {t}_co_shirked(party) until {t}_duty_met(party) toward {room} "Go down to {{room}} in {levelname}, for the party overdue.".
-  Rule {t}_duty_found when {t}_duty(party) and at(party, {room}) and not {t}_duty_met(party) says "Fresh chalk on the wall: the overdue party's mark, and an arrow up the way out." { Assert {t}_duty_met(party). }
+  Rule {t}_duty_found when {t}_duty(party) and at(party, {room}) and not {t}_duty_met(party) says "Fresh chalk: the overdue party's mark, and an arrow up." { Assert {t}_duty_met(party). }
   Topic {t}_duty_report with {keeper} "Tell {{keeper}} the overdue party came up another way" when {t}_duty_met(actor) and not {t}_duty_told(actor) once {
     Says "'Then they owe you a drink,' says {{keeper}}, and chalks a mark by your name.".
     On discuss { Assert {t}_duty_told(actor). Increase deedsFor(actor, {t}_co) by 1. Retract {t}_co_shirked(actor). }
@@ -142,7 +142,7 @@
     Speaker {keeper}.
     Called "Claim from {{keeper}} the bounty on {band} and {{t}_more(actor) in words} more" when {t}_more(actor) > 0.
     Requires able(actor) and at(actor, site) and at({keeper}, site) and {t}_putdown(band) and {t}_owed(actor) > 0 and not lowly(actor).
-    Result "{{keeper}} rubs {band} off the board, and counts {{t}_last_bounty(party)} coin out of the Company's box.".
+    Result "{{keeper}} counts {{t}_last_bounty(party)} coin out of the Company's box.".
     On success { Set {t}_more(actor) to 0. Set {t}_last_bounty(actor) to {t}_owed(actor). If rankIn(actor, {t}_co) >= 3, Increase {t}_last_bounty(actor) by {t}_owed(actor). Increase quantity(actor, gold) by {t}_last_bounty(actor). Set {t}_owed(actor) to 0. }
   }
 --- job
@@ -157,7 +157,7 @@
 --- closed
   // Said of a job that asks a rank alone: the first three are open to anyone.
   Topic {j}_closed with {keeper} {!work} when {t}_heard(actor) and {t}_posted({j}) and not {t}_taken({j}) and not {t}_ranked(actor, {j}) and not {t}_co_shirked(actor) {
-    Says "'The work on the board is for {co}'s own,' says {{keeper}}. '{closed}'".
+    Says "'The board is for {co}'s own,' says {{keeper}}. '{closed}'".
   }
 --- unfit
   // And of one that asks a station (heroic, menial).
