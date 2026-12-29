@@ -19,28 +19,40 @@ const start = async (origin: string) => {
   return new HonestPlayer(Glanced.following(await PlaySession.start(w.path, 'kahitude', w.source)));
 };
 const held = (p: HonestPlayer, id: string) => Undertakings.held(p.s.campaign).some(o => o.id.endsWith(id));
+// Each life is begun once and walked on from case to case (OR-13306: two cases of the four had been the beginnings of
+// the other two, walked again): the son to his errand done, the debtor to the place told of; and a later case goes on.
+const once = <T>(walk: () => Promise<T>) => {
+  let walked: Promise<T> | undefined;
+  return () => walked ??= walk();
+};
+const son = once(async () => {
+  const p = await start('kin');
+  return { p, found: await p.until(() => held(p, 'tell_kin'), 12), told: await p.until(() => !held(p, 'tell_kin'), 16) };
+});
+const debtor = once(async () => {
+  const p = await start('debt');
+  return { p, asked: await p.until(() => held(p, 'owing_out'), 10),
+    // Out by the map's journey to the nearest place told of, and there.
+    out: await p.until(() => /journey: arrived/.test(p.log.join('\n')), 4) };
+});
 describe('the opening, as the page leads it', () => {
   it('takes a son home to his father’s fate: the ruts found, the brother and the mother told, the aim done', async () => {
-    const p = await start('kin');
-    expect(await p.until(() => held(p, 'tell_kin'), 12)).toBe(true);
-    expect(await p.until(() => !held(p, 'tell_kin'), 16)).toBe(true);
+    const { p, found, told } = await son();
+    expect([found, told]).toEqual([true, true]);
     expect(p.log.join('\n')).toMatch(/says: Tell your mother what you found/);
   }, 180000);
   it('takes a debtor from the shop to the inn, and out to the place told of there, kept over a save', async () => {
-    const p = await start('debt'), c = p.s.campaign;
-    expect(await p.until(() => held(p, 'owing_out'), 10)).toBe(true);
+    const { p, asked, out } = await debtor(), c = p.s.campaign;
+    expect([asked, out]).toEqual([true, true]);
     expect(p.log.join('\n')).toMatch(/says: Ask about the country round/);
-    // Out by the map's journey to the nearest place told of, and there.
-    expect(await p.until(() => /journey: arrived/.test(p.log.join('\n')), 4)).toBe(true);
     const restored = PlaySession.resume(JSON.parse(JSON.stringify(p.s.checkpoint())));
     expect(restored.campaign.world.one('at', 'party')).toBe(c.world.one('at', 'party'));
     expect(new HonestPlayer(restored).aim()).toBe(p.aim());
   }, 240000);
   // Its errand done, the son goes where the page leads: a fight won and something found there, by its leads alone.
   it('leads a son with his errand done to a fight won and something found', async () => {
-    const p = await start('kin'), c = p.s.campaign;
-    expect(await p.until(() => held(p, 'tell_kin'), 12)).toBe(true);
-    expect(await p.until(() => !held(p, 'tell_kin'), 16)).toBe(true);
+    const { p, told } = await son(), c = p.s.campaign;
+    expect(told).toBe(true);
     const carried = () => p.glanced.screen.items.map(i => i.id), before = new Set(carried());
     // A fight the company's side won (its side is the fighters).
     const won = () => c.history.some(e => e.combat.some(x => x.type === 'end' && 'outcome' in x
@@ -63,9 +75,10 @@ describe('the opening, as the page leads it', () => {
   // stolen bell rung to send the hobs running, the boy untied, the hold walked through and left, the toll-house's
   // music box found, and home to Tuck, who buys such things, to sell it: within a few coin of the debt.
   it('takes a debtor out through the hobs’ hold and home to sell what was found to the creditor', async () => {
-    const p = await start('debt');
+    const { p } = await debtor();
     const sold = () => p.log.some(l => /trades: sell_valuable/.test(l));
-    const ok = await p.until(sold, 110); if (!ok) { console.log(p.log.slice(-40).join("\n")); }
+    // A hundred and ten steps from the start, the fourteen at most to the place told of among them.
+    const ok = await p.until(sold, 96); if (!ok) { console.log(p.log.slice(-40).join("\n")); }
     expect(ok).toBe(true);
     expect(p.log.join('\n')).toMatch(/Ring the bell[\s\S]*Untie/);
     expect(p.glanced.screen.party.every(m => m.hp > 0)).toBe(true);
