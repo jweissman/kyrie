@@ -41,4 +41,13 @@ describe('a journey just made', () => {
     expect(Glance.came({} as View, thanks, { situation: [], changed: [], exchange: { lines, notes: [], tone: 'act' } }).came)
       .toBe('You stopped short of the guest-hall of Gatesend.');
   });
+  // "You stopped short of Aiden's house." had stood alone over four paragraphs, the last of them what it had stopped
+  // for (impatient-presser-v3-11, P146; OR-13390).
+  it('says that it stopped to listen, or to look, where the page tells what for further down', () => {
+    const by = 'rule:called', short = { ...travel, arrived: false, stopped: 'A wave is chalked on each', by };
+    const came = (kind: 'event' | 'speech') => Glance.came({} as View, short, { situation: [], changed: [],
+      exchange: { lines: [{ kind, text: 'They wave you over.', source: by }], notes: [], tone: 'act' } }).came;
+    expect([came('speech'), came('event')]).toEqual(['You stopped short of the guest-hall of Gatesend to listen.',
+      'You stopped short of the guest-hall of Gatesend to look.']);
+  });
 });

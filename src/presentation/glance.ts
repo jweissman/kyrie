@@ -154,11 +154,15 @@ export class Glance {
     const told = [...leaf?.situation ?? [], ...leaf?.changed ?? [], ...leaf?.exchange?.lines.map(l => l.text) ?? []].join(' ');
     // Under a warning it is said to be that, whose words follow: "You stopped short of the doorway." alone, and then
     // "The eels would still have you gone", had read as no reason (impatient-presser-v3-9, P117; OR-13059).
-    const why = by ? leaf?.exchange?.lines.find(l => l.source === by) : undefined;
+    // And what else it stopped for is said to be heard or seen: "You stopped short of Aiden's house." and no more, over
+    // four paragraphs, had read as stopped for nothing (impatient-presser-v3-11, P146; OR-13390).
+    const said = by ? leaf?.exchange?.lines.filter(l => l.source === by) ?? [] : [];
+    const why = !said.length ? '' : said.some(l => l.halts) ? ', warned off'
+      : said.some(l => l.kind === 'speech') ? ' to listen' : ' to look';
     const via = [...new Set(travel.legs.slice(0, -1).map(l => l.place))].slice(-2);
     // The hour ends with its own stop ("1:32 p.m."), and is not given a second ("1:32 p.m..").
     const at = last.at.replace(/\.$/, ''), came = travel.arrived ? `${via.length ? `By ${via.join(' and ')}, to` : 'To'} ${to}: ${at}.`
-      : stopped ? `You stopped short of ${to}${why?.halts ? ', warned off' : ''}.${why || told.includes(stopped) ? '' : ` ${stopped}.`}` : `On the way to ${to}: ${at}.`;
+      : stopped ? `You stopped short of ${to}${why}.${why || told.includes(stopped) ? '' : ` ${stopped}.`}` : `On the way to ${to}: ${at}.`;
     return { ...glance, came };
   }
   // The company's state, said only when something is wrong: who is low or down, in words and never as a count (the

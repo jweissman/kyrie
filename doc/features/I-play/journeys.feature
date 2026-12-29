@@ -167,3 +167,15 @@ Feature: Journeys over known ways
     Status: closed (29 Dec, played-pages-1229): whoever says each part of a rule's words is read, and not only the one
       an Event is near (Travel.speakers); a question put to the player stops the journey still
     When: M22-beta, Game
+
+  @OR-13390 @P3 @defect
+  Scenario: A journey stopped by what is said or happens on the way says so in its own line
+    Wanted: "You stopped short of Aiden's house to listen." It had said no more than that it stopped, over four
+      paragraphs, the last of them the reason | the impatient presser's cold play of the live village, 28 December
+      (v3-11, P146)
+    Spec: test/small/came-legs.test.ts
+    In: a journey just made
+    Test: says that it stopped to listen, or to look, where the page tells what for further down
+    Status: closed (29 Dec, played-pages-1229): the line says "to listen" of words somebody speaks and "to look" of
+      anything else told on the page, as it says "warned off" of a warning (Glance.came)
+    When: M22-beta, Game
