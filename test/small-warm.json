@@ -512,7 +512,7 @@
     "test/small/fight-pace.test.ts": 2,
     "test/small/fight-page-alone.test.ts": 469,
     "test/small/fight-portraits.test.ts": 141,
-    "test/small/fight-reckoned-after.test.ts": 1046,
+    "test/small/fight-reckoned-after.test.ts": 915,
     "test/small/fight-record-kept.test.ts": 1,
     "test/small/fight-refresh.test.ts": 155,
     "test/small/fight-rounds-told.test.ts": 188,
@@ -566,11 +566,11 @@
     "test/small/forecast-asks.test.ts": 1401,
     "test/small/forecast-calibrated.test.ts": 1363,
     "test/small/forecast-cause.test.ts": 26,
-    "test/small/forecast-keyed.test.ts": 1695,
+    "test/small/forecast-keyed.test.ts": 1301,
     "test/small/forecast-memory.test.ts": 5,
-    "test/small/forecast-order.test.ts": 647,
+    "test/small/forecast-order.test.ts": 460,
     "test/small/forecast-says-doubt.test.ts": 9,
-    "test/small/forecast-time.test.ts": 658,
+    "test/small/forecast-time.test.ts": 327,
     "test/small/foregone-fight.test.ts": 691,
     "test/small/foregone-page.test.ts": 9,
     "test/small/foregone-told.test.ts": 75,
@@ -1543,6 +1543,9 @@
     "test/small/writers.test.ts": 101,
     "test/small/yard.test.ts": 719,
     "test/small/zx-depth-said.test.ts": 9,
-    "test/small/zx-light.test.ts": 105
+    "test/small/zx-light.test.ts": 105,
+    "test/small/one-aim-one-word.test.ts": 123,
+    "test/small/set-aside-waits.test.ts": 218,
+    "test/small/taught-is-told.test.ts": 239
   }
 }
