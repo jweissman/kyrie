@@ -474,6 +474,9 @@ unchanged: would a player willingly make a fifth expedition?
   The carters bring word of how each one ended, and whoever hears it from you has something to say to it (OR-13245).
 - **People keep their hours on the night you come.** Whoever in a story goes about by the hour had stood still until the
   next morning; in Harrowgill you can now hear Tamsen over the yard wall on your first night there (OR-13255).
+- **Whoever sent you to a ruin hears what became of it.** A traveller at an inn who told you of a tower is who you take
+  word of it to; and where whoever told you is dead, or has come along with you, the healer at home sits down to hear
+  it, and knows of the next (OR-13330).
 
 - **Magic and beasts nearer the SRD** (DR-512 to DR-520). A scroll or a wand casts at the strength it was written with,
   whoever reads it. A bite's venom works twice, and a summoned viper's as a wild one's. Darkvision is a spell, and
