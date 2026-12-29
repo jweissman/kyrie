@@ -137,7 +137,7 @@
   Observe {t}_tie_hooves at {site} as sign noticed by woodcraft when state({t}_tie_cairn, fallen) "Round the cairn, in the wet ground, a score of cloven prints, a day or two old, cross the old way in a line: cattle driven through, the nearest stepping square into the stones." teaches {t}_tie_cattle.
   Person {t}_tie_boy "a drover's boy" at {t}_green {
     Role "fourteen, seen on the hill the morning after the herd crossed it". Ancestry human. Peaceable. Manner acerbic. Pronouns he.
-    Greets "A boy of fourteen or so sits on the well-curb with his bundle between his feet, done with arguing. 'I was after the cattle,' he says. 'Nobody asks what I was after.'".
+    Greets "A boy of fourteen or so sits on the well-curb with his bundle between his feet, done with arguing. 'Ask me what I was doing up there,' he says.".
   }
   Topic {t}_tie_ask with {t}_priest "Ask {{t}_priest} about the bread that is carried out of {town}" when toldMatter({t}_priest, actor) and not knows(actor, {site}_named) once {
     Says "'Every spring the children of {town} leave a heel of bread on a heap of stones at {sitename}, in {where},' says {{t}_priest}. 'It has been kicked over, and if it is not mended by the second night, the town will find someone to have done it. A drover's boy was seen on that hill.'".
