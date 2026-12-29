@@ -21,13 +21,14 @@ export class SeenThrough {
   // The aims that have ended, the latest first, as the acts' own records have them (AimsConcluded): met, or past doing.
   // Kept on the page of what the company means to do, which had dropped each without a word: a prince's deed done on
   // the first stair, and the shrine-keeper's question, taken up at her word, were on no page after
-  // (careful-reader-v3-15, P124 to P128; OR-13015). One led on to its next part is that part, and is held.
+  // (careful-reader-v3-15, P124 to P128; OR-13015). One led on to its next part is that part, and is held;
+  // and one put off is to come back to.
   static readonly shown = 3;
   static aims(campaign: CampaignView, view: Pick<PlayerSnapshot, 'objectives'>): EndedAim[] {
     const held = new Set((view.objectives ?? []).map(o => o.id)), out = new Map<string, EndedAim>();
     for (let i = campaign.history.length - 1; i >= 0 && out.size < this.shown; i--) {
       for (const c of campaign.history[i]!.consequences ?? []) {
-        if (c.kind !== 'aim' || c.ended === 'led-on' || held.has(c.aim) || out.has(c.aim)) { continue; }
+        if (c.kind !== 'aim' || c.ended === 'led-on' || c.ended === 'put-off' || held.has(c.aim) || out.has(c.aim)) { continue; }
         const o = campaign.module.objectives?.find(x => x.id === c.aim);
         if (o) { out.set(c.aim, { id: c.aim, how: c.ended === 'met' ? 'met' : 'past',
           text: FictionalTime.prose(PlayerView.aim(campaign, o)) }); }

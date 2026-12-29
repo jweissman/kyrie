@@ -55,8 +55,9 @@ export class Laden {
     if (!full) { return undefined; }
     const [who, where] = [full.buyer, full.at].map(id => CompanySenses.label(campaign, id));
     const act = cands.find(c => !c.barred && this.goes(c)) ?? Homeward.toward(campaign, cands);
-    return { why: 'full', ...act ? { act } : {},
-      said: `You can carry no more: ${who} at ${where} buys such things, and your errand will wait.` };
+    // The aim followed waits, but where it is the sale itself (OR-13478).
+    const waits = Undertakings.followed(campaign)?.toward?.includes(full.buyer) ? '' : ', and your errand will wait';
+    return { why: 'full', ...act ? { act } : {}, said: `You can carry no more: ${who} at ${where} buys such things${waits}.` };
   }
   // The best sale from here: of each thing the most that anyone would give for it, here before elsewhere, where the aim
   // goes before where it does not, then the nearest; and of the things, what sells here, then what brings most.

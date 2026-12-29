@@ -57,7 +57,7 @@ export type ActConsequence = (
   | { kind: 'learned'; who: string; what: string; name?: string; owner?: string }
   | { kind: 'moved'; to: string }
   | { kind: 'fight-ended'; outcome: string }
-  | { kind: 'aim'; aim: string; ended: 'met' | 'lapsed' | 'led-on'; by: string }
+  | { kind: 'aim'; aim: string; ended: 'met' | 'lapsed' | 'put-off' | 'led-on'; by: string }
   | { kind: 'experience' | 'mana'; who: string; name: string; amount: number; left: number }
   | { kind: 'health'; who: string; name: string; amount: number; left: number; most: number }
   | { kind: 'level-ready' | 'level'; who: string; name: string; level: number; hp?: { gained: number; most: number } }

@@ -54,6 +54,20 @@ describe('the crypt under the village\'s church', () => {
     const ended = (t.campaign.history.at(-1)!.consequences ?? []).flatMap(c => c.kind === 'aim' ? [[c.aim, c.ended]] : []);
     expect(ended).toEqual([['t__v_crypt_sell', 'met']]);
   });
+  // The way on past the vault waits for its silver, and is the aim again once the first of it is sold: it had been past
+  // doing at the first, and followed by nobody after (OR-13478).
+  it('goes on through the broken wall once the first of the silver is sold', async () => {
+    const t = await TinyCrypt.start({ foe: 'rat' }, ['warrior'], TinyCrypt.errand);
+    await t.play('To the green');
+    await walk(t, x => x.where() === 't__v_crypt_vault');
+    const followed = () => t.screen.aims?.find(a => a.followed)?.id;
+    t.follow('v_crypt_on').look();
+    await t.perform(t.campaign.offered().find(o => o.schema === 'take_pile')!.id);
+    expect(followed()).toBe('t__v_crypt_sell');
+    await walk(t, x => x.where() === 't__v_shop');
+    await t.perform(t.campaign.offered().find(o => o.schema === 'sell_valuable' && o.id.includes('crypt_a'))!.id);
+    expect(followed()).toBe('t__v_crypt_on');
+  });
   // The way there is told with the place, under the ground as it is: a lost sister's life had been told in the church
   // that the vault she went to was still to be found.
   it('has the way to its vault known to whoever has been told of the founder', async () => {

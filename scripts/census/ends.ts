@@ -11,7 +11,7 @@ import { HonestPlayer } from '../../test/support/honest-player';
 // is over", and the pages of what the company means to do drop it. Of each unsaid: the move, the acts, the aim with its
 // condition, and followed, where it was the one followed.
 //   bun scripts/census/ends.ts [--moves=80] [--from=0] [--lives=16]   (a life to a line, as JSON; then the sums)
-export type How = 'met' | 'lapsed' | 'led-on' | 'unsaid';
+export type How = 'met' | 'lapsed' | 'put-off' | 'led-on' | 'unsaid';
 export interface Ended { move: number; aim: string; how: How; acts: string[]; when: string; followed?: true }
 export interface Ends { life: string; moves: number; ended: Ended[]; stopped?: string }
 export class AimEnds {
@@ -41,7 +41,7 @@ export class AimEnds {
     return { life: name, moves: move, ended, ...stopped ? { stopped } : {} };
   }
   static sums(lives: readonly Ends[]): Record<How, number> {
-    const sums = { met: 0, lapsed: 0, 'led-on': 0, unsaid: 0 };
+    const sums = { met: 0, lapsed: 0, 'put-off': 0, 'led-on': 0, unsaid: 0 };
     for (const e of lives.flatMap(l => l.ended)) { sums[e.how]++; }
     return sums;
   }
