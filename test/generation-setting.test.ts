@@ -2,12 +2,12 @@ import { describe, expect, it } from 'bun:test';
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { GenerationStones } from '../../scripts/generation-stones';
+import { GenerationStones } from '../scripts/generation-stones';
 
 // The generation setting as the Deem CLI reads it (`deem browse`, `deem lint`): the tables the engine reads, every
 // template drawn alone without failing, and the persona core (the owner, 3 December; OR-7330, OR-7331): eco's graded
 // words, the names that met the SRD's or the engine's renamed, and the six a projection of three terms of 1 to 6.
-const root = join(import.meta.dir, '../..');
+const root = join(import.meta.dir, '..');
 const deem = (...args: string[]) => execFileSync(join(root, 'node_modules/.bin/deem'),
   [...args, '--settingDir', root, '--scenario', 'generation'], { cwd: root, encoding: 'utf8' });
 const words = (JSON.parse(readFileSync(join(root, 'data/generation/tables/persona.json'), 'utf8')) as {

@@ -3,7 +3,7 @@ import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import type { Page } from 'playwright-core';
-import { SheetCamera } from '../../scripts/contact-sheet-camera';
+import { SheetCamera } from '../scripts/contact-sheet-camera';
 
 // A step a walk could not take is the camera's miss, never the player's (OR-9802: the rail walk's picture at 1920x1440,
 // captioned "'A page after the four: Back the fourth row' could not be reached", was read by an outside review as a

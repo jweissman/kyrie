@@ -191,7 +191,7 @@ row by its id, a scenario by its proof or its id). A re-run over the register as
 rows filed since. After a rebase that brings new rows into the record, run
 `bun scripts/features.ts migrate --apply`. `scripts/landing/rebase-register.sh` runs it and commits what it moved.
 
-test/small/registers-migration holds that no row is lost. Every id the manifest moved is a row of the buglist or
+test/registers-migration holds that no row is lost. Every id the manifest moved is a row of the buglist or
 the record, or a scenario of a feature file. The buglist's moved count equals the live defects the record held. The
 record holds no live row: a row filed there since is a failure that names the migration.
 

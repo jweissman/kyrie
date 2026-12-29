@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test';
 import { ModuleWriter } from 'kyr-lang';
-import { KyrTemplates } from '../../src/world/kyr-template';
-import { RegionBehind } from '../../src/world/region-behind';
-import { RegionRovers } from '../../src/world/region-rovers';
-import { Tiny } from '../support/tiny';
+import { KyrTemplates } from '../src/world/kyr-template';
+import { RegionBehind } from '../src/world/region-behind';
+import { RegionRovers } from '../src/world/region-rovers';
+import { Tiny } from './support/tiny';
 
 // Whom a band on the road answered to (DR-485, OR-12576; data/generation/wild/roving.kyrt), as the owner asked: "a
 // group that you defeated turns out to have a larger institution around it and they come to attack you". Told by what

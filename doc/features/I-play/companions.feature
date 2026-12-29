@@ -15,7 +15,7 @@ Feature: Companions and hirelings
     Test: walks the shrine-keeper of s0 from first meeting to companion, and Levan to a coin off
 
   Scenario: offers no companionship before trust, and at six she comes for nothing, who keeps the fire said
-    Spec: test/small/town-standing.test.ts
+    Spec: test/town-standing.test.ts
     In: the path to companionship with the first town
     Test: offers no companionship before trust, and at six she comes for nothing, who keeps the fire said
 

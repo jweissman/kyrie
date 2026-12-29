@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test';
-import '../../src/campaign/node-bundle-source';
-import { WorldAssembler } from '../../src/world/world-assembler';
-import { RegionWriter } from '../../src/world/region-writer';
+import '../src/campaign/node-bundle-source';
+import { WorldAssembler } from '../src/world/world-assembler';
+import { RegionWriter } from '../src/world/region-writer';
 import { ModuleParser, DeclarationParses, ParseCache, type Declared } from 'kyr-lang';
-import { Content } from '../../src/content';
+import { Content } from '../src/content';
 
 // A drawn country's texts read a declaration at a time are what their whole parse makes. Two countries drawn, each of
 // their texts read split with nothing kept by its text, its values declared where their lines were: the module each

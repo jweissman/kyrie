@@ -5,7 +5,7 @@
 Feature: The Book that grows to hold skills, abilities, perks, knowledge, a company and distinctions
 
   Scenario: holds each bond in the book's bonds, the screen's rows every client draws on the character's page
-    Spec: test/small/town-standing.test.ts
+    Spec: test/town-standing.test.ts
     In: the path to companionship with the first town
     Test: holds each bond in the book's bonds, the screen's rows every client draws on the character's page
 

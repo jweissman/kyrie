@@ -1,18 +1,18 @@
 import { describe, expect, it } from 'bun:test';
-import { Tiny } from '../support/tiny';
-import { Played } from '../support/played';
-import { Runner } from '../../src/cli/runner';
-import { Itineraries } from '../../src/presentation/itinerary';
-import { KyrTemplates } from '../../src/world/kyr-template';
-import { ModuleSource } from '../../src/world/kyr-values';
-import { ReferenceSettlement } from '../../src/world/reference-settlement';
-import { RegionExplore } from '../../src/world/region-explore';
-import { RegionKey } from '../../src/world/region-key';
-import { RegionMeetings } from '../../src/world/region-meetings';
-import { RegionRovers } from '../../src/world/region-rovers';
-import { RegionWoods } from '../../src/world/region-woods';
-import type { Settlement } from '../../src/world/region-writer';
-import { WorldAssembler } from '../../src/world/world-assembler';
+import { Tiny } from './support/tiny';
+import { Played } from './support/played';
+import { Runner } from '../src/cli/runner';
+import { Itineraries } from '../src/presentation/itinerary';
+import { KyrTemplates } from '../src/world/kyr-template';
+import { ModuleSource } from '../src/world/kyr-values';
+import { ReferenceSettlement } from '../src/world/reference-settlement';
+import { RegionExplore } from '../src/world/region-explore';
+import { RegionKey } from '../src/world/region-key';
+import { RegionMeetings } from '../src/world/region-meetings';
+import { RegionRovers } from '../src/world/region-rovers';
+import { RegionWoods } from '../src/world/region-woods';
+import type { Settlement } from '../src/world/region-writer';
+import { WorldAssembler } from '../src/world/world-assembler';
 
 // Explore (OR-8560, DR-381; data/rules/exploring.kyr): an hour off the tracks from the open, and something come of it
 // each time, a place not yet known or someone who goes about there, in the turns the country was written with; then no

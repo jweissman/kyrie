@@ -5,6 +5,6 @@
 Feature: Discoveries that overturn an explanation without changing what happened
 
   Scenario: The bell itself overturns what was told of it, and the telling is kept as it was made
-    Spec: test/small/missing-bell.test.ts
+    Spec: test/missing-bell.test.ts
     In: the missing bell
     Test: looked at closely, overturns what was told of it, and the telling is kept as it was made

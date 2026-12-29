@@ -5,32 +5,32 @@
 Feature: Religion and devotion
 
   Scenario: carries the coin of a gift whole to the shrine's purse, and of a repair to its fabric
-    Spec: test/small/town-standing.test.ts
+    Spec: test/town-standing.test.ts
     In: the path to companionship with the first town
     Test: carries the coin of a gift whole to the shrine's purse, and of a repair to its fabric
 
   Scenario: mends the thatch a few hours after it is paid for, as anyone at the shrine sees
-    Spec: test/small/town-standing.test.ts
+    Spec: test/town-standing.test.ts
     In: the path to companionship with the first town
     Test: mends the thatch a few hours after it is paid for, as anyone at the shrine sees
 
   Scenario: lights the lamp with oil given, which a provider esteems
-    Spec: test/small/town-standing.test.ts
+    Spec: test/town-standing.test.ts
     In: the path to companionship with the first town
     Test: lights the lamp with oil given, which a provider esteems
 
   Scenario: raises her once for the observance kept at the shrine's own altar
-    Spec: test/small/town-standing.test.ts
+    Spec: test/town-standing.test.ts
     In: the path to companionship with the first town
     Test: raises her once for the observance kept at the shrine's own altar
 
   Scenario: finds the bell under the stones, and hangs it again given back, a cause taken up
-    Spec: test/small/town-standing.test.ts
+    Spec: test/town-standing.test.ts
     In: the path to companionship with the first town
     Test: finds the bell under the stones, and hangs it again given back, a cause taken up
 
   Scenario: rings the bell over a member once it hangs and she is warm, the god's favour asked for nothing
-    Spec: test/small/town-standing.test.ts
+    Spec: test/town-standing.test.ts
     In: the path to companionship with the first town
     Test: rings the bell over a member once it hangs and she is warm, the god's favour asked for nothing
 

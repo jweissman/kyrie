@@ -20,12 +20,12 @@ Feature: Dungeons and sites
     Test: joins no two authored places whose depths differ by more than one
 
   Scenario: A floor below the makers' works is drawn as a shape by Deem, gone into by one way and home by another (OR-10951)
-    Spec: test/small/deep-shapes.test.ts
+    Spec: test/deep-shapes.test.ts
     In: a floor below the makers' works
     Test: is gone into by one way and home by another, with no dead end, and is never shaped as the floor above
 
   Scenario: Something is told of each way through such a floor before one is taken, and its end is shown where it begins (OR-10951)
-    Spec: test/small/deep-shapes.test.ts
+    Spec: test/deep-shapes.test.ts
     In: the ways through a floor below the makers' works, on ten seeds
     Test: part before its way down, something told of each before one is taken, and its end shown where it begins
 

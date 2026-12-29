@@ -59,7 +59,7 @@ export class IntentCatalogue {
   // The proof a family has, a spec in which the player meets, recognizes, does and is told the result of its intent
   // (an authoritative fixture or a real walk); none, and the family is named as unproven, not claimed. (15 November)
   static readonly pins: Record<Family, string | undefined> = {
-    perception: 'test/small/look-in-place.test.ts', discovery: 'test/small/exploring.test.ts', movement: 'test/follow-offered-browser.test.ts',
+    perception: 'test/small/look-in-place.test.ts', discovery: 'test/exploring.test.ts', movement: 'test/follow-offered-browser.test.ts',
     social: 'test/news-asked.test.ts', manipulation: 'test/small/given-remedy.test.ts',
     practice: 'test/gathered-plates.test.ts', relationships: 'test/small/commander.test.ts',
     conflict: 'test/small/mage-casts.test.ts', reflection: 'test/small/quiet-wait.test.ts',

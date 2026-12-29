@@ -285,7 +285,7 @@
     "test/second-expedition": "undertakings",
     "test/small/aim-lead": "undertakings",
     "test/small/frontier": "travel",
-    "test/small/held-ways": "travel",
+    "test/held-ways": "travel",
     "test/small/bearing-signs": "travel"
    }
   },

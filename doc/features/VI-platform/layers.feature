@@ -888,7 +888,7 @@ Feature: Architecture and layers
       origin's sites, which now name their generator, not a line and column. Left: the text writer and its parse and
       cache path deleted, and the fresh start measured again
     Note: the close (15 Dec, lang-1215): the declaration shapes deleted (DeclarationShapes, its store key, fresh-start's
-      --shapes; test/small/declaration-shapes is test/small/country-split, a country split equal to its whole parse).
+      --shapes; test/small/declaration-shapes is test/country-split, a country split equal to its whole parse).
       The start measured on three trees, interleaved, the machine's load 1.3 to 1.5: slice 3 (cd6b8d215), slice 5
       (8a7e6bffa) and the deletion (21a9dde7f). start-stages --runs 3, two rounds, p50 to the first act: 3 760 and
       3 804 ms; 3 886 and 3 768; 3 830 and 3 845 (start 3 220, 3 229 and 3 286; install 940, 882 and 930). warm-start,

@@ -790,7 +790,7 @@ Feature: Aims and the gold thread
     Sources: OR-12948; DR-510
 
   Scenario: A journey stopped short is gone on with after what the aim asks first where the company stands, which alone is gold
-    Spec: test/small/village-crypt.test.ts
+    Spec: test/village-crypt.test.ts
     In: the crypt under the village's church
     Test: is gone on to, a journey stopped short of it, after what the aim asks first: somebody at hand, a light lit
     Sources: OR-12949; DR-510

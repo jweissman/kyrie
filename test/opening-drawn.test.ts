@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'bun:test';
 import { readFileSync } from 'node:fs';
-import { Creation } from '../../web/engine/creation';
-import { EngineCreation } from '../../web/engine/engine-creation';
-import { NodeBundleSource } from '../../src/campaign/node-bundle-source';
-import { Origins } from '../../src/world/origins';
-import { OriginPrologue } from '../../src/world/origin-prologue';
-import { WorldAssembler } from '../../src/world/world-assembler';
-import type { Setting } from '../../src/creation/protocol';
+import { Creation } from '../web/engine/creation';
+import { EngineCreation } from '../web/engine/engine-creation';
+import { NodeBundleSource } from '../src/campaign/node-bundle-source';
+import { Origins } from '../src/world/origins';
+import { OriginPrologue } from '../src/world/origin-prologue';
+import { WorldAssembler } from '../src/world/world-assembler';
+import type { Setting } from '../src/creation/protocol';
 import ratchet from './opening-drawn.baseline.json';
 
 // The opening drawn (the owner, 30 November: "I'm bored to tears with the opening (copying the writing) and we really
@@ -103,6 +103,6 @@ describe('the opening, drawn', () => {
 
 describe('the opening\'s ratchet', () => {
   it('is kept as it reads', () => {
-    expect(JSON.parse(readFileSync('test/small/opening-drawn.baseline.json', 'utf8')).scenes).toBe(ratchet.scenes);
+    expect(JSON.parse(readFileSync('test/opening-drawn.baseline.json', 'utf8')).scenes).toBe(ratchet.scenes);
   });
 });

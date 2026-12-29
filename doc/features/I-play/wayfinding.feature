@@ -296,7 +296,7 @@ Feature: Wayfinding and bearings
       that bears on m22's exit: §11.4 asks for real danger met and a world that gestures beyond its valley without
       story rails. A wander between the places known, and one find or fight by it, would serve it; the exit's criteria
       do not name this row, and the filled countryside and the sparser town wait for after
-    Spec: test/small/exploring.test.ts
+    Spec: test/exploring.test.ts
     In: the wild beside the first town
     Test: has something come of the first three explorings in every kind of country
     Status: closed (28 Dec, loops-1228): Explore from the first town's green and anywhere in its wild, an hour, dealt

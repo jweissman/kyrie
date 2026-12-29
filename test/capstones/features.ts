@@ -17,7 +17,7 @@ export class Features {
       proof: ['test/creation-flow.test.ts', 'test/composed-creation-browser.test.ts'],
       gap: 'why, ancestry, sign, calling, before-life, how one presents and a name are chosen; no starting trait, stats by calling' },
     { id: 'hybrid', section: 1, name: 'Hybrid input', priority: 'P0', claim: 'partial',
-      proof: ['test/small/terminal-awkward.test.ts', 'test/interaction-contract-browser.test.ts'],
+      proof: ['test/terminal-awkward.test.ts', 'test/interaction-contract-browser.test.ts'],
       gap: 'numbered and clickable choices, and typed ids or the words as printed; no free verbs (go north, use key)' },
     { id: 'scene', section: 1, name: 'Scene exploration', priority: 'P0', claim: 'present',
       proof: ['test/small/read-notice.test.ts', 'test/glance-browser.test.ts'] },
@@ -93,7 +93,7 @@ export class Features {
       proof: ['test/small/rest-unfed.test.ts'] },
     // 5. UX and accessibility
     { id: 'help', section: 5, name: 'Command help and autocomplete', priority: 'P0', claim: 'partial',
-      proof: ['test/small/terminal-awkward.test.ts'], gap: 'help and the words as printed; no autocomplete and no aliases' },
+      proof: ['test/terminal-awkward.test.ts'], gap: 'help and the words as printed; no autocomplete and no aliases' },
     { id: 'keywords', section: 5, name: 'Clickable keywords', priority: 'P0', claim: 'partial',
       proof: ['test/interaction-contract-browser.test.ts'],
       gap: 'every act is a row to press; names in the prose are not shortcuts' },

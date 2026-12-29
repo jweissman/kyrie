@@ -5,7 +5,7 @@
 Feature: Markets and prices
 
   Scenario: lets Trader 1 take a coin off every ware at two
-    Spec: test/small/town-standing.test.ts
+    Spec: test/town-standing.test.ts
     In: the path to companionship with the first town
     Test: lets Trader 1 take a coin off every ware at two
 

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { readFileSync } from 'node:fs';
-import { Tiny } from '../support/tiny';
-import { SceneTexts } from '../../src/cli/scene-texts';
+import { Tiny } from './support/tiny';
+import { SceneTexts } from '../src/cli/scene-texts';
 
 const source = readFileSync('data/goings-on/theemptyseat/siege.kyr', 'utf8');
 const site = readFileSync('data/goings-on/theemptyseat/site.kyr', 'utf8');

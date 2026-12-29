@@ -20,7 +20,7 @@ Feature: Temperament in how a person acts and speaks, never in what an act means
     Test: speak in a voice of their own, droll or grim, each line within the speech rules
 
   Scenario: asks a question of the company unasked, by the keeper's nature, once she knows its face
-    Spec: test/small/town-standing.test.ts
+    Spec: test/town-standing.test.ts
     In: the path to companionship with the first town
     Test: asks a question of the company unasked, by the keeper's nature, once she knows its face
 
@@ -63,7 +63,7 @@ Feature: Temperament in how a person acts and speaks, never in what an act means
       verve, resolve. INT: acuity, education, the higher of gravity and cunning. WIS: worldliness, philosophy,
       empathy. CHA: the average of verve and cunning (rounded down), the lower of presence and warmth, the higher of
       beauty and sway | the owner, 3 December (ruled)
-    Spec: test/small/generation-setting.test.ts
+    Spec: test/generation-setting.test.ts
     In: the persona core, drawn
     Test: derives each of the six from its three terms, each word saying its value
     Status: closed (24 Dec, triage-1224): the Deem template `persona` (data/generation) draws a person's 26 graded

@@ -571,7 +571,7 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
     Wanted: A door in the church's floor goes down to a crypt of a few rooms: a fight near the stair that two can win, a
       prize placed further in, heavy silver past it, and a broken wall through to the deep under the woods. Acceptance:
       in twenty drawn countries the crypt is reached from the church in one press, and the deep from the crypt
-    Spec: test/small/village-crypt.test.ts
+    Spec: test/village-crypt.test.ts
     In: the crypt under the village's church
     Test: is told of on the green, unasked, and is what the lit row leads to before the errand a life came on
     Status: closed (28 Dec, crypt-2): the priest calls to whoever comes on the green, and the aim he gives is taken up
@@ -585,7 +585,7 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
   Scenario: The bone-house shows that its beast was beaten, and is another room again once the priest has heard
     Wanted: Gone down into a second time, the bone-house read as it did before the badger there was killed, and nobody in
       the village said a word of it: the wanderer's second trip was the first over again (the repetition census)
-    Spec: test/small/village-crypt.test.ts
+    Spec: test/village-crypt.test.ts
     In: the crypt under the village's church
     Test: is another room once its beast is beaten, and another once the priest has heard and put it straight
     Status: closed (28 December, village-6): each of the eight beasts leaves the bone-house showing that it was beaten;

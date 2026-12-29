@@ -5,7 +5,7 @@
 Feature: Reputation and standing
 
   Scenario: What was done with the shrine's bell decides what its keeper asks for a bed, or whether she has one
-    Spec: test/small/missing-bell.test.ts
+    Spec: test/missing-bell.test.ts
     In: the missing bell
     Test: is answered for by its keeper on a later day: hung, a bed for nothing; kept, none until it hangs
 

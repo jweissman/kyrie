@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'bun:test';
-import { Glance } from '../../src/presentation/glance';
-import { HeldActs } from '../../src/presentation/held-acts';
-import { KnownWays } from '../../src/presentation/known-ways';
-import { Village } from '../../src/world/village';
-import { WorldAssembler } from '../../src/world/world-assembler';
-import { LoopCensus } from '../../scripts/census/loop';
-import { Milestones } from '../support/milestones';
-import { TinyCrypt } from '../support/tiny-crypt';
-import type { Tiny } from '../support/tiny';
+import { Glance } from '../src/presentation/glance';
+import { HeldActs } from '../src/presentation/held-acts';
+import { KnownWays } from '../src/presentation/known-ways';
+import { Village } from '../src/world/village';
+import { WorldAssembler } from '../src/world/world-assembler';
+import { LoopCensus } from '../scripts/census/loop';
+import { Milestones } from './support/milestones';
+import { TinyCrypt } from './support/tiny-crypt';
+import type { Tiny } from './support/tiny';
 
 // Under the village's church is the first way down (DR-510, OR-13290): one foe near the stair, one prize past it, and
 // silver too heavy to carry all of, each drawn from a table of data/generation/town/village.kyrt.
