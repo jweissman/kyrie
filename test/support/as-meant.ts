@@ -19,6 +19,8 @@ import { LeavesWalked } from './leaves-walked';
 //   OR-11135), is a wait of an hour: a watch goes by, as it did.
 // - a leave taken of somebody whose talk was over with the last thing said in it, or with what was done since
 //   (OR-13285), is passed over: the page is as it stands.
+// - a fight pressed through that was told in a line as it was begun, reckoned easily won and not the life's first
+//   (DR-539), has nothing left to press: the page is as it stands.
 // Nothing else is changed: a line refused for any other reason is refused, as the play's own log kept it.
 export class AsMeant {
   static async ask(r: Runner, line: string): Promise<Said | { error: string }> {
@@ -33,6 +35,7 @@ export class AsMeant {
       }
     }
     if (typeof act !== 'string') { return said; }
+    if (act === RunnerFight.through) { return r.said('look'); }
     const left = /^take_leave\(([^,)]+)/.exec(act)?.[1];
     const passed = left && await LeavesWalked.passed(r, who => who === left);
     if (passed) { return passed; }
