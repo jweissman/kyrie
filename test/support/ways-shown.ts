@@ -40,13 +40,16 @@ export class WaysShown {
   private static names(note: string, place: string, row: string): boolean {
     return note.includes(place.replace(/^the /, '')) || note.split(', ').includes(row.replace(/^To /, '').split(' — ')[0]!);
   }
-  // Asked in place of the four (WaysRow, OR-13284), or turned to.
   private static turned(at: { screen: Screen; leaf: Leaf }, by: Choice, further: boolean): Choice[] {
-    if (AskedRows.is(by)) {
-      return AskedRows.behind(this.framed(at), by).filter(b => further || b.presses === 1).map(b => b.row);
-    }
-    const { rows } = this.page(at, Number(by.command!.replace('focus:page:', '')))!;
-    const next = further ? rows.find(r => r.id === PlaceQuestion.more) : undefined;
-    return [...rows, ...next ? this.turned(at, next, further) : []];
+    return this.on(at, by).slice(0, further ? undefined : 1).flatMap(p => p.rows);
+  }
+  // The pages that More ways… turns to by counted rows, or, where the room has more rows than two pages hold, asks for
+  // one of its ways on in place of the four (WaysRow).
+  static on(at: { screen: Screen; leaf: Leaf }, by: Choice): PlaceAsked[] {
+    const asked = (page: number) => MenuTree.question(this.framed(at), { kind: 'place', asking: by.id, page })?.place;
+    if (AskedRows.is(by)) { return Array.from({ length: asked(0)!.page.of - 1 }, (_, n) => asked(n)!); }
+    const page = this.page(at, Number(by.command!.replace('focus:page:', '')))!;
+    const next = page.rows.find(r => r.id === PlaceQuestion.more);
+    return [page, ...next ? this.on(at, next) : []];
   }
 }
