@@ -184,7 +184,7 @@
     Role "a great white-headed bird, nesting in stolen linen". Species bone_kite. Numbers 1. Level 1. Temperament territorial. Lair {t}_crypt_bones. Guards {t}_crypt_slab.
     State {t}_crypt_held blocking "The kite has built its nest on the founder's slab.".
     Warns "The kite rises in its nest and opens its wings.".
-    Comes "The kite comes at you, claws first.".
+    Comes "The kite comes at you, beak first.".
   }
   Observe {t}_crypt_bones_after at {t}_crypt_bones as fixture when dead({t}_crypt_foe) and not knows(party, {t}_crypt_quiet) "There is nothing in the kite's nest but linen.".
   Observe {t}_crypt_bones_lost at {t}_crypt_bones as fixture when at({t}_crypt_lost, {t}_crypt_bones) "One altar-cloth in the nest is still whole.".

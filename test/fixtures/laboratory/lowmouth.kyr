@@ -159,7 +159,7 @@ Module lab "The undercroft at Lowmouth" {
   }
   Observe low_u_rats_run_seen at low_u_warren as sign when not knows(party, low_u_rats_source) "A path is worn in the dirt along the back wall of the runs. It goes down through the old brickwork, toward the smell of the drain." teaches low_u_rats_source.
   Observe low_u_rats_run_heard at low_u_warren as sound when benighted(party) and not knows(party, low_u_rats_source) "In the dark you hear the rats scrabble along the back wall of the runs. The sound goes down through the brickwork, toward the smell of the drain." teaches low_u_rats_source.
-  Observe low_u_nest_scene at low_u_nest as fixture when true "A dry shelf above the drain water, heaped with chewed sacking, straw and grain-husks over bones. The stink is enough to make the eyes run.".
+  Observe low_u_nest_scene at low_u_nest as fixture when true "A dry shelf above the drain water, heaped with chewed sacking, straw and grain-husks over bones. The air in here is hard to breathe.".
   Action low_u_nest_burned(actor: group, site: place) "Throw an oil firebomb into the nest" {
     Requires able(actor) and company(actor) and at(actor, site) and (at(actor, low_u_warren) or at(actor, low_u_drain)) and holding(actor, oil_firebomb) and able(low_u_buck).
     Time 1 minutes.
@@ -509,7 +509,7 @@ Module lab "The undercroft at Lowmouth" {
   }
   Item low_u_drain_purse "a mouldy purse" is steel_coin at low_u_drain hidden until low_u_drain_cache_found.
   Thing low_u_culvert_air "the air in the culvert" on low_u_drain_way {
-    State foul dangerous "The culvert breathes out a stink of old water and rot that catches in the throat.".
+    State foul dangerous "The culvert breathes out bad air that catches in the throat.".
     State clear "Air moves down the culvert now, from the cellar above.".
     Hurts with low_u_drain_foul when foul then foul.
     Change prop "Prop the trapdoor open above and let the air down the culvert" from foul to clear needing brawn.
