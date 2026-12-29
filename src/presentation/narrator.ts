@@ -1,5 +1,5 @@
 import { ContestedOpening } from '../process';
-import { Delta } from 'kyr-lang';
+import { EntityIndex, Delta } from 'kyr-lang';
 import { Undertakings } from './undertakings';
 import { NarratorWords } from './narrator-words';
 import { FightSeen } from './fight-seen';
@@ -565,7 +565,7 @@ export class Narrator {
     return { ...told, lines: told.lines.flatMap(l => ScreenEconomy.parted(l)) };
   }
   private static nameOf(campaign: CampaignView, id: string): string {
-    return this.short(campaign.module.entities.find(e => e.id === id)?.name ?? id);
+    return this.short(EntityIndex.of(campaign.module.entities).byId.get(id)?.name ?? id);
   }
   // "A drover went out and did not come home. His dog did." told by Eamon is
   // "‘A drover went out and did not come home,’ says Eamon. ‘His dog did.’"

@@ -13,7 +13,7 @@ import { Fought } from './fought';
 import { Outmatched } from './outmatched';
 import { Stories } from './stories';
 import { FictionalTime } from '../time';
-import { type Operator, type Predicate, ObservationText, Delta } from 'kyr-lang';
+import { EntityIndex, LineIndex, type Operator, type Predicate, ObservationText, Delta } from 'kyr-lang';
 import { Itineraries } from './itinerary';
 import { Telling } from '../narrative/telling'; import { Days } from '../narrative/days'; import { Answers } from '../narrative/answers';
 import { RuleWords } from '../narrative/rule-words'; import { Spoken, type Greeted } from './spoken'; import { AimMet } from './aim-met'; import { LitPlace } from './lit-place'; import { ToldConsequences } from './told-consequences';
@@ -256,10 +256,10 @@ export class ActionFeedbackView {
   // again by the name it goes by once learned.
   private static shown(campaign: CampaignView, taught: { id: string; text: string }[]):
     Map<string, string | undefined> {
-    const entities = campaign.module.entities;
+    const { byId } = EntityIndex.of(campaign.module.entities);
     return new Map(taught.flatMap(t => {
       const o = this.observation(campaign, t.id);
-      const fact = o?.teaches ? entities.find(e => e.id === o.teaches) : undefined;
+      const fact = o?.teaches ? byId.get(o.teaches) : undefined;
       return o && fact ? [[fact.id, fact.name === o.text ? t.text : undefined] as const] : [];
     }));
   }
@@ -390,7 +390,7 @@ export class ActionFeedbackView {
   // fact's own text is the journal's (the page read the fact before the rule's words: the register's NAR-10).
   private static spoken(campaign: CampaignView, event: CampaignEvent): Set<string> {
     const heard = new Set((event.perceptions ?? []).filter(p => p.kind === 'event').map(p => p.id.split('@')[0]!));
-    return new Set((campaign.module.rules ?? []).filter(r => r.teaches && heard.has(r.id)).map(r => r.teaches!));
+    return new Set(LineIndex.of(campaign.module.rules).picked(heard).flatMap(r => r.teaches ?? []));
   }
   private static session(event: CampaignEvent, after: PlayerSnapshot, before: PlayerSnapshot): ActionFeedback {
     return { attempt: event.response ?? event.action, result: event.response ?? '', resources: [], time: '',

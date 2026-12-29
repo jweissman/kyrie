@@ -18,8 +18,9 @@ export class ContestedOpening {
   static room(campaign: Pick<ProcessSource, 'world'>): string | undefined {
     const w = campaign.world;
     if (!w.relates('contested') || !w.relates('company')) { return undefined; }
-    const rooms = this.rooms(campaign);
-    return w.related('company').map(c => w.one('at', c.args[0]!) ?? '').find(p => rooms.has(p));
+    // Asked of the place it stands in, never by going through every room held against it (OR-13451).
+    return w.related('company').map(c => w.one('at', c.args[0]!) ?? '')
+      .find(p => w.test({ kind: 'call', name: 'contested', args: [p] }));
   }
   // The opening's own title, which heads its first page in place of the origin's chapter (its rooms are the town's,
   // the opening's and their own: region__s1_oubliette_pit).

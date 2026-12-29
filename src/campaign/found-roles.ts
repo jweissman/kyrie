@@ -1,6 +1,6 @@
 import type { Campaign } from './campaign';
 import type { BundleRequest } from './module-bundle';
-import { ModuleWriter } from 'kyr-lang';
+import { QueryIndex, ModuleWriter } from 'kyr-lang';
 import { Expressions } from '../rules/expressions';
 import { RandomStreams } from '../rules/random-streams';
 import { ModuleInstallations } from './module-installations';
@@ -21,12 +21,16 @@ export class FoundRoles {
     const roles = Object.keys(found ?? {}), named = this.named(campaign, request, roles);
     const asked = ModuleWriter.call(request.awaits!, ...named.map(r => `?${r}`));
     if (!found) { return world.test(asked) ? request : undefined; }
+    // Who may take a part is worked out only where somebody answers: what waits is asked after every act, and mostly
+    // nobody does.
+    const answers = [...world.solve(asked, {})];
+    if (!answers.length) { return undefined; }
     const fits = new Map<string, string[]>(), { current, definition: { installations = [] } } = campaign.tickState;
     const who = { taken: this.taken(campaign, request), along: this.along(campaign, request, roles),
       others: new Set(Object.keys(current.enlisted ?? {})
         .filter(id => RandomStreams.owner(installations, id)?.id !== request.stagedBy)),
       joined: new Set(Object.keys(current.enlisted ?? {})) };
-    for (const b of world.solve(asked, {})) {
+    for (const b of answers) {
       const ids = roles.map(role => b[`?${role}`]!);
       const fit = ids.every((id, i) => !this.barred(id, roles[i]!, who) && ids.indexOf(id) === i
         && this.typed(campaign, id, found[roles[i]!]!)) && RoleRequirements.met(world, meets,
@@ -56,14 +60,14 @@ export class FoundRoles {
   // those left to be found: one drawn from a table has its roles in an order of its own, and none, it may be, for
   // something its condition finds (the town's favour, whose green had been taken for whoever asks: OR-11135).
   private static named({ world: { module } }: Campaign, request: BundleRequest, roles: string[]): string[] {
-    return (module.queries.find(q => q.name === request.awaits)?.parameters ?? []).map(p => {
+    return (QueryIndex.of(module, request.awaits!)?.parameters ?? []).map(p => {
       const role = p.name.replace(/^found_/, '');
       return role === 'at' ? roles[0]! : role;
     });
   }
   // Which of the roles the condition asks for among those who go with the company.
   private static along(campaign: Campaign, request: BundleRequest, roles: string[]): Set<string> {
-    const query = campaign.world.module.queries.find(q => q.name === request.awaits), asked = new Set<string>();
+    const query = QueryIndex.of(campaign.world.module, request.awaits!), asked = new Set<string>();
     if (!query) { return asked; }
     ModuleWriter.conditionCalls(query.body, c => {
       if (c.name === 'travelsWith') { asked.add(c.args[0]!); }

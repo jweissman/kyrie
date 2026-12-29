@@ -2,7 +2,7 @@ import type { CampaignView } from '../campaign-view';
 import type { CampaignEvent } from '../record';
 import { FictionalTime } from '../time';
 import type { Voiced } from './telling';
-import { EntityIndex, type Module, type WorldRule } from 'kyr-lang';
+import { LineIndex, EntityIndex, type Module, type WorldRule } from 'kyr-lang';
 
 // source: what the line was made from, a rule's words (rule:<id>) or an observation's (observation:<id>), as the
 // relevance policy names its witnesses (ConsequencePolicy), so that a change it covers is known told by what was drawn
@@ -24,8 +24,9 @@ type QuestionLine = Omit<Line, 'kind'> & { kind: 'speech'; by: string; asks?: tr
 export class RuleWords {
   static readonly rested = 3 * 24 * 60 / FictionalTime.minutesPerTick;
   static tell(campaign: CampaignView, event: CampaignEvent): { told: Voiced[]; unsaid: string[] } {
-    const rules = new Map((campaign.module.rules ?? []).filter(r => r.say && !r.again).map(r => [r.id, r]));
-    const heard = (event.perceptions ?? []).filter(p => p.kind === 'event' && rules.has(p.id.split('@')[0]!));
+    const rules = LineIndex.of(campaign.module.rules);
+    const heard = (event.perceptions ?? []).filter(p => p.kind === 'event'
+      && rules.picked([p.id.split('@')[0]!]).some(r => r.say && !r.again));
     if (!heard.length) { return { told: [], unsaid: [] }; }
     const told: Voiced[] = [], unsaid: string[] = [];
     for (const p of heard) {
@@ -98,7 +99,7 @@ export class RuleWords {
   }
   // Who puts the question a rule puts, by its id; none of any other rule.
   private static question(module: Module, id: string): string | undefined {
-    const rule = id.endsWith('_put') ? module.rules?.find(r => r.id === id) : undefined;
+    const rule = id.endsWith('_put') ? LineIndex.of(module.rules).get(id) : undefined;
     const q = rule && module.actions.find(a => a.id === id.slice(0, -'_put'.length));
     return q?.topic && q.speaker && q.speaker === rule!.place ? q.speaker : undefined;
   }

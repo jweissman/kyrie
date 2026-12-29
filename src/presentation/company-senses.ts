@@ -1,6 +1,6 @@
 import { Beginnings } from './beginnings';
 import type { CampaignView } from '../campaign-view';
-import { ModuleWriter, ObservationText, type Entity, type Objective,
+import { LineIndex, ModuleWriter, ObservationText, type Entity, type Objective,
   type Observation, type World } from 'kyr-lang';
 import { PlaceShelter } from '../place-shelter';
 import type { Ways } from '../process';
@@ -216,7 +216,7 @@ export class CompanySenses {
     return ToldWitness.whose(world, told);
   }
   // A rule as its author wrote it, for what its words told of (WentBy).
-  static rule({ module }: CampaignView, id: string) { return module.rules?.find(r => r.id === id); }
+  static rule({ module }: CampaignView, id: string) { return LineIndex.of(module.rules).get(id); }
   // Whose words a rule's are: whoever says them, and whoever they are heard near (bound: whom it stood near).
   private static whose(rule?: { by?: string; anchor?: string; place?: string }, bound?: string): string[] {
     return [...rule?.by ? [rule.by] : [], ...rule?.anchor === 'near' ? [bound ?? rule.place ?? ''] : []];

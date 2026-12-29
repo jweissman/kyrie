@@ -1,8 +1,8 @@
 import { BindingPlan, type JoinStep } from './binding-plan';
 import { ActionSchemas } from './action-schemas';
 import { Config } from '../ports/config';
-import { ActFinds, ComputedRelations, type Call, type Module, type Operator, type Predicate, type World, Candidates,
-  EntityIndex, QueryIndex, QueryProposals, WorldMemo } from 'kyr-lang';
+import { LineIndex, ActFinds, ComputedRelations, type Call, type Module, type Operator, type Predicate, type World,
+  Candidates, EntityIndex, QueryIndex, QueryProposals, WorldMemo } from 'kyr-lang';
 import type { CampaignActor } from './definition';
 import { PresenceGate } from './presence-gate';
 import { KeptGroundings, type Asking } from './kept-groundings';
@@ -98,7 +98,8 @@ export class Operators {
       this.performing.set(key, all);
       if (this.performing.size > 16) { this.performing.delete(this.performing.keys().next().value!); }
     }
-    return only ? all.filter(s => only.has(s.id)) : all;
+    // Those few looked up by their ids: four readers a page ask for a few dozen, and each had gone through them all.
+    return only ? LineIndex.of(all).picked(only) : all;
   }
   private readonly performing = new Map<string, Operator[]>();
   private performs(actor: string | undefined): Operator[] {

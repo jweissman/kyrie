@@ -1,6 +1,6 @@
 import { Nearby } from './nearby';
-import { EntityIndex, ObservationText, ModuleWriter, type Module, type World, KyrObservations, Delta, type Changed,
-  type Entity, type WorldDelta, type Observation, type WorldRule } from 'kyr-lang';
+import { LineIndex, EntityIndex, ObservationText, ModuleWriter, type Module, type World, KyrObservations, Delta,
+  type Changed, type Entity, type WorldDelta, type Observation, type WorldRule } from 'kyr-lang';
 import type { CampaignEvent } from '../record/command-event';
 import { CampaignTick, type Happening, type TickHost } from './campaign-tick';
 
@@ -14,8 +14,8 @@ export class Perceptions {
     // One near a variable is seen as an instance (glow@iron_lamp): it teaches what its declaration does (audit, F5).
     const ids = new Set(seen.filter(p => p.kind === 'observation').map(p => p.id.split('@')[0]!));
     const heard = new Set(seen.filter(p => p.kind === 'event').map(p => p.id.split('@')[0]!));
-    const observed = (module.observations ?? []).filter(o => o.teaches && ids.has(o.id)),
-      said = (module.rules ?? []).filter(r => r.teaches && heard.has(r.id));
+    const observed = LineIndex.of(module.observations).picked(ids).filter(o => o.teaches),
+      said = LineIndex.of(module.rules).picked(heard).filter(r => r.teaches);
     const [news, told] = [this.unknown(world, player, observed), this.unknown(world, player, said)];
     const facts = [...new Set([...news, ...told].map(o => o.teaches!))];
     const how = this.how(module, news, told);
@@ -53,8 +53,9 @@ export class Perceptions {
   }
   // Whether somebody has told the company something unasked (word.kyrt's rumours) among what it perceived.
   private static newsIn(module: Module, perceived: CampaignEvent['perceptions']): boolean {
-    const heard = new Set((module.observations ?? []).filter(o => o.aspect === 'hearsay' && o.anchor === 'near').map(o => o.id));
-    return !!perceived?.some(p => p.kind === 'observation' && heard.has(p.id.split('@')[0]!));
+    const told = LineIndex.of(module.observations);
+    return !!perceived?.some(p => p.kind === 'observation' && told.picked([p.id.split('@')[0]!])
+      .some(o => o.aspect === 'hearsay' && o.anchor === 'near'));
   }
   // Whether what a rule says is somebody's word: said by them, or written by the rule itself as told.
   private static voiced(r: WorldRule): boolean {

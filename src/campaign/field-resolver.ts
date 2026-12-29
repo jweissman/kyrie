@@ -3,7 +3,7 @@ import { FictionalTime } from '../time/fictional-time';
 import type { Recovery } from '../rules/daily-uses';
 import type { CampaignActor } from './definition';
 import type { CreatureStore } from '../creature-store';
-import { type Operator, type Call, type Module, type World, ModuleWriter, ObservationText } from 'kyr-lang';
+import { EntityIndex, type Operator, type Call, type Module, type World, ModuleWriter, ObservationText } from 'kyr-lang';
 import type { CombatEvent } from '../model';
 import { FieldUse } from './field-use';
 import { Items } from './items';
@@ -39,7 +39,7 @@ export class FieldResolver {
   }
   static resolve(action: Operator, host: FieldHost): CombatEvent[] {
     const call = structuredClone(action.resolve!), { creatures, seed } = host;
-    call.args = call.args.map(id => host.module.entities.find(e => e.id === id)?.creatureId ?? id);
+    call.args = call.args.map(id => EntityIndex.of(host.module.entities).byId.get(id)?.creatureId ?? id);
     if (call.name === 'recover' || call.name === 'rough') {
       const actor = host.actors.find(a => a.id === call.args[0])!;
       // Whoever can still tend the others: up, and not dead.
