@@ -16,7 +16,7 @@
     "enchanted_slumber": {"begins": "The sign draws {target} into sleep.", "ends": "{target} wakes from the spell.", "name": "Enchanted slumber", "description": "Cannot act. A blow cannot wake the sleeper.", "lifetime": "encounter", "modifiers": {"noActions": true}, "source": {"kyr": true}, "saveKind": "sleep"},
     "weakened_will": {"begins": "The fog clouds the mind of {target}.", "ends": "The mind of {target} clears.", "name": "Mind fog", "description": "Lose ten on Will saves.", "lifetime": "encounter", "modifiers": {"saves": {"will": -10}}, "source": {"kyr": true}},
     "sickened_gaze": {"begins": "The gaze sickens {target}.", "ends": "{target} recovers from the gaze.", "name": "Sickened", "description": "Lose two on attacks, damage and saves.", "lifetime": "encounter", "modifiers": {"toHit": -2, "bonusDamage": -2, "saveVersusAll": -2}, "source": {"kyr": true}},
-    "small_animal": {"begins": "{target} shrinks to a mouse.", "ends": "{target} returns to full size.", "name": "Harmless animal", "description": "A small animal cannot attack or cast spells.", "lifetime": "encounter", "modifiers": {"noActions": true, "noSpellcasting": true}, "source": {"kyr": true}},
+    "small_animal": {"form": {}, "begins": "{target} shrinks to a mouse.", "ends": "{target} returns to full size.", "name": "Harmless animal", "description": "A small animal cannot attack or cast spells.", "lifetime": "encounter", "modifiers": {"noActions": true, "noSpellcasting": true}, "source": {"kyr": true}},
     "false_double": {"begins": "A double steps beside {target}.", "ends": "The double of {target} dissolves.", "name": "Illusory double", "description": "A false image can take a blow.", "lifetime": "encounter", "modifiers": {"images": "1"}, "source": {"kyr": true}},
     "lesser_negative_vigour": {"begins": "Cold strength fills {target}.", "ends": "Cold strength ebbs from {target}.", "name": "Borrowed vigour", "description": "Negative energy gives an undead ally 1d4 × 5 temporary hit points.", "lifetime": "persistent", "modifiers": {"tempHp": "5 * (1d4)"}, "source": {"kyr": true}},
     "spell_immunity": {"name": "Spell Immunity", "description": "Block one spell per four caster levels in order from Fireball, Lightning Bolt, Magic Missile, Scorching Ray and Slow.", "lifetime": "persistent", "modifiers": {}, "source": {"kyr": true}, "begins": "A ward settles over {target}.", "ends": "The ward on {target} fades.", "stopsSpell": ["fireball", "lightning_bolt", "magic_missile", "scorching_ray", "slow"], "namedLimit": true, "supersedes": "greater_spell_immunity"},
@@ -498,15 +498,17 @@
       "source": {"kyr": true}
     },
     "polymorphed": {
+      "form": {"breed": "black_bear"},
       "name": "Bear Form",
       "description": "A bear’s shoulders push through the mail. Thick fur covers the skin.",
       "lifetime": "encounter",
-      "modifiers": {"attributes": {"strength": 8, "constitution": 4}, "hide": 4},
+      "modifiers": {"hide": 4},
       "source": {"orsino": "arcaneSpell:polymorph", "fidelity": "adapted", "srd35": "spell:polymorph", "conversion": "srd35-westernesse-v1", "notes": "A bounded physical form retains hit points and learned abilities."},
       "begins": "{target} takes the shape of a bear.",
       "ends": "{target} sheds the bear’s shape."
     },
     "sheep_form": {
+      "form": {},
       "name": "Sheep Form",
       "description": "A sheep can only wait for the change to pass.",
       "lifetime": "encounter",
@@ -540,6 +542,7 @@
       "privateTime": true
     },
     "shapechanged": {
+      "form": {"movement": "flight"},
       "name": "Dragon Form",
       "description": "A dragon’s hide turns blows and fire. Wings carry you aloft.",
       "lifetime": "encounter",

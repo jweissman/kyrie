@@ -3843,12 +3843,6 @@ Trade-off: a list that grows with every question asked could become a chore. Bei
 ending takes a line off without a press.
 
 Source: returner-v3-3, P82 and P191. Capability: I-play/notes.feature. Rows: OR-12254.
-### DR-522 · Lessons lead to a summit and can cross schools · 2026-12-28 · active
-
-Give every school and domain a course. Oneiromancy culminates in Greater Wish. Follow subjects
-across schools, starting with Blink and teleportation. Keep a borrowed spell's own classification.
-The first implementation uses the ninth-level ceiling and keeps the SRD's Wish separate.
-Source: asks/2026-12-28-spell-lessons.md. Amends: DR-325, DR-460. See [spell closeout](architecture/mission-22/beta/srd-path.md).
 
 ### DR-544 · One act known the same from the offer to its author's line, a led question first · 2026-12-29 · active
 
@@ -3998,6 +3992,19 @@ Trade-off: a line beside the row in the one case where a commitment changes, and
 
 Source: asks/2026-12-29-one-act-known-by-all.md. Adds to: DR-544. Capability: I-play/notes.feature. Rows: OR-12477,
 OR-13500, OR-13501, OR-13503.
+### DR-522 · Lessons lead to a summit and can cross schools · 2026-12-28 · active
+
+Give every school and domain a course. Oneiromancy culminates in Greater Wish. Follow subjects
+across schools, starting with Blink and teleportation. Keep a borrowed spell's own classification.
+The first implementation uses the ninth-level ceiling and keeps the SRD's Wish separate.
+Source: asks/2026-12-28-spell-lessons.md. Amends: DR-325, DR-460. See [spell closeout](architecture/mission-22/beta/srd-path.md).
+
+### DR-523 · Use Polymorph to test the shared rules · 2026-12-28 · active
+
+Explore changes of self and of another. The first combat slice keeps identity, wounds and gear,
+and borrows a breed's physical scores. A willing transformation and a hostile change use separate
+spells. The wider transformation work stays in gamma.
+Source: asks/2026-12-28-polymorph.md. Row: OR-9878.
 
 ### DR-550 · Who somebody is opens what they may say, at either end of a word; and a role is something to live up to · 2026-12-29 · active
 

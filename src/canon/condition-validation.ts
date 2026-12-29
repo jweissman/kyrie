@@ -23,6 +23,8 @@ export class ConditionValidation {
       !c.confined || c.modifiers.noActions && c.modifiers.untargetable ? '' : 'invalid confinement',
       c.blocksDescriptor === undefined || Object.values(Canon.abilities).some(a =>
         a.spell?.descriptors?.includes(c.blocksDescriptor!)) ? '' : 'unknown spell descriptor',
+      !c.form?.breed || Canon.variations[c.form.breed]?.scores ? '' : 'form needs a breed with scores',
+      !c.form?.movement || Canon.conditions[c.form.movement] ? '' : 'unknown form movement',
       this.exclusion(c.stopsSpell) ? '' : 'invalid spell exclusion',
       !c.supersedes || Canon.conditions[c.supersedes] ? '' : 'unknown lesser condition',
       c.missileWard === undefined || (Number.isInteger(c.missileWard) && c.missileWard > 0) ? '' : 'invalid missile ward',

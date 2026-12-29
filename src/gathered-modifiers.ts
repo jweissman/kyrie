@@ -72,9 +72,16 @@ export class GatheredModifiers {
     return true;
   }
   private static gather(fighter: Fighter): Modifiers {
-    const ids = [...new Set(fighter.statuses.map(s => s.id))];
+    // Wings end with the form. A separate flight spell keeps its own clock and contributes only once.
+    const held = new Set<string>(), statuses = Content.statuses;
+    for (const s of fighter.statuses) {
+      held.add(s.id);
+      const movement = statuses[s.id]?.form?.movement;
+      if (movement) { held.add(movement); }
+    }
+    const ids = [...held];
     const conditions = ids.map(id => {
-      const statuses = Content.statuses, condition = statuses[id];
+      const condition = statuses[id];
       if (!condition || !Object.hasOwn(statuses, id)) { throw new Error(`Unknown status ${id}`); }
       const reduction = condition.modifiers.reduces;
       // What is left of one that stops so many points is the most it can stop; one spent by the harm stops as it did.
