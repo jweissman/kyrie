@@ -471,8 +471,8 @@ export class Narrator {
     // A question someone puts as they are greeted is told after the greeting, as they would say it (RuleWords.askers),
     // and what came to the purse with the world's words is a change, said whatever the room (OR-696).
     // And what the talk's opening told, where this was said as it opened (Spoken.greeted).
-    const [put, events] = RuleWords.parted(campaign.module, feedback.events,
-      { besides: chapter?.text, paid: feedback.paid }), { before = [], asks = [] } = feedback.greeted ?? {};
+    const [put, events] = RuleWords.parted(campaign.module, feedback.events, { besides: chapter?.text,
+      paid: feedback.paid, by: telling.length ? '' : event.speaker }), { before = [], asks = [] } = feedback.greeted ?? {};
     // A thing changed is told by what came of it (the water going down) before how it is now (the well dry); a wait,
     // by how the place has become (night on the crest) before what broke it off (the Mower come up onto it).
     const changing = /^change_thing/.test(action?.schema ?? ''), waiting = /^wait/.test(action?.schema ?? '');
