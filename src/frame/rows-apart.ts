@@ -32,10 +32,10 @@ export class RowsApart {
   // What each says that the others do not, whole from the word that leads to it: nothing, of one whose words all the
   // others begin with (a favour asked for whoever asks it).
   private static own(titles: readonly string[][]): ({ lead: string; what: string } | undefined)[] | undefined {
-    const first = titles[0]!, least = Math.min(...titles.map(t => t.length));
+    const first = titles[0]!;
     let head = 0, foot = 0;
-    while (head < least && titles.every(t => t[head] === first[head])) { head++; }
-    while (foot < least - head && titles.every(t => t.at(-1 - foot) === first.at(-1 - foot))) { foot++; }
+    while (head < first.length && titles.every(t => t[head] === first[head])) { head++; }
+    while (titles.every(t => t.length - foot > head && t.at(-1 - foot) === first.at(-1 - foot))) { foot++; }
     const more = titles.filter(t => t.length > head), leads = more.every(t => this.leads.has(t[head]!));
     const lead = leads ? head : first.slice(0, head).findLastIndex(w => this.leads.has(w));
     if (lead < 0 || head - lead > this.reach) { return undefined; }
