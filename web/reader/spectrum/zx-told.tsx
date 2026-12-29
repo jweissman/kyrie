@@ -4,6 +4,8 @@ import { Scrolled } from '../stage/scrolled';
 import type { ZxGrid } from './zx-grid';
 import type { ZxLine, ZxParts } from './zx-screen';
 
+// A line as it is drawn, the answer's own among them.
+type Drawn = Omit<ZxLine, 'now'> & { now?: boolean | undefined };
 // The words told in the box, and which of them the last press was answered by (ZxLine.now; OR-11203, the careful
 // reader's run of 24 December on a phone: Myriil's answer of six lines laid out under the rows and drawn nowhere, the
 // older lines of the talk standing whole over its place). The box holds the answer whole: the older lines go first, up
@@ -31,15 +33,21 @@ export class ZxTold {
   }
   // The lines in order, those of the answer held together: all of them where none is marked, a place come to and only
   // told of being the whole of what the press came to, read from its own first line.
-  // Where a grave act chosen once asks before it is done, that is the answer, last of all (OR-11206).
   static Lines({ parts }: { parts: Pick<ZxParts, 'kind' | 'lines' | 'asked'> }) {
-    const lines = parts.asked ? [...parts.lines.map(l => ({ ...l, now: undefined })),
-      { text: parts.asked, kind: 'asked', now: true }] : parts.lines, marked = lines.some(l => l.now);
+    const lines = ZxTold.asking(parts.asked ? [...parts.lines, { text: parts.asked, kind: 'asked' }] : parts.lines);
+    const marked = lines.some(l => l.now);
     if (!marked && !ZxTold.kinds.has(parts.kind)) { return <>{lines.map(ZxTold.line)}</>; }
     const from = marked ? lines.findIndex(l => l.now) : 0, to = marked ? lines.findLastIndex(l => l.now) + 1 : lines.length;
     return <>{lines.slice(0, from).map(ZxTold.line)}
       <div className="zx-now">{lines.slice(from, to).map(ZxTold.line)}</div>
       {lines.slice(to).map(ZxTold.line)}</>;
+  }
+  // Where the page asks something, that alone is held whole in the box, as the painted page holds it (Scrolled.end): a
+  // grave act chosen once, asking before it is done (OR-11206); a level's perks, whose rows had stood bare under the
+  // first half of a night's telling, what they were and why they were there below its foot (impatient-presser-v3-11,
+  // P119; OR-13393).
+  static asking(lines: readonly ZxLine[]): readonly Drawn[] {
+    return lines.some(l => l.kind === 'asked') ? lines.map(l => ({ ...l, now: l.kind === 'asked' || undefined })) : lines;
   }
   private static line(this: void, l: Omit<ZxLine, 'now'>, i: number) {
     return <p key={i} className={`zx-line${l.kind ? ` zx-k-${l.kind}` : ''}`}>
