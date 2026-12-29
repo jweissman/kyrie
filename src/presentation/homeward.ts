@@ -17,27 +17,32 @@ import { WayPast } from './way-past';
 export interface Way { bed?: Candidate; past?: string }
 type Snare = Pick<WayInfo, 'snare'>;
 type Campaign = GlancePage['campaign'];
+type Goal = 'care' | 'bed' | 'town';
 // The one search for the row a company goes home by (OR-13282): to a healer, a bed, or toward the town, from wherever
 // it stands. It had been five, in as many files, and what one had learned of a death the others had not: the hurt were
 // kept from a rest beside a danger, and led to one by the way home (OR-13287).
 export class Homeward {
-  // The way toward a healer or a bed (step), else the first toward the town. cures: whether a healer will do, or a bed
-  // alone (a level is taken by a night, AimGrown).
+  // The way toward a healer or a bed (step), else the first toward the town. to: care, a healer or a bed; a bed alone
+  // (a level is taken by a night, AimGrown); or the first town itself, for work, for word or for somebody there,
+  // wherever the nearest bed is: whole, and told of a man at Brookwatch who might come along, a debtor was led for him
+  // into Silverford's inn, which was nearer and had a bed (OR-13411).
   // Never past a band that would fall on the company in a fight it could lose (OR-10022), read a room out too, or the
   // gold goes round a room further off: Aled down and bound in the mill's cellar, the way to a healer went up into the
   // yard to Captain Morrow, and back, and up again. Another way toward the town is, else what stands is said.
   // Nor by a way at a risk (a trap risked, a way with no coming back), which the gold never carries (impatient-
   // presser-v3-3, P73: Wenna down and Tam at four, it had been gold on "Risk the humming thing … it could kill").
-  static way(campaign: Campaign, screen: Screen, cands: Candidate[], cures = true): Way {
-    const near = this.nearest(campaign, cures), town = near ?? HomeTown.rooms(campaign);
-    const healer = this.step(campaign, screen, cands, { cures, near });
+  static way(campaign: Campaign, screen: Screen, cands: Candidate[], to: Goal = 'care'): Way {
+    const near = to === 'town' ? undefined : this.nearest(campaign, to === 'care');
+    const town = near ?? HomeTown.rooms(campaign);
+    const healer = (to === 'town' ? undefined : this.step(campaign, screen, cands, { cures: to === 'care', near }))
+      ?? this.journeyed(campaign, screen, cands);
     const bed = healer ?? this.toward(campaign, cands, town), risky = !!bed && this.risky(bed);
-    const to = bed && screen.exits.find(e => e.id === bed.exit)?.destination;
-    const past = risky ? `${to?.name ?? bed.label.split(' — ')[0]}, at a risk`
+    const next = bed && screen.exits.find(e => e.id === bed.exit)?.destination;
+    const past = risky ? `${next?.name ?? bed.label.split(' — ')[0]}, at a risk`
       // With no way that stands open known, the way the company knows, shut while such a band holds a room of it (the
       // ford road, below Morrow's yard), is never said to be unknown. A healer's own room is the way's end.
       : this.band(campaign, !bed ? this.legs(campaign, Knowing.here(campaign), town, { barred: true })
-        : to ? [to.id, ...healer || town(to.id) ? [] : this.legs(campaign, to.id, town, { able: true })] : []);
+        : next ? [next.id, ...healer || town(next.id) ? [] : this.legs(campaign, next.id, town, { able: true })] : []);
     const round = past && (!healer || risky) ? this.round(campaign, screen, cands)
       : !healer && this.snared(campaign, town) ? this.round(campaign, screen, cands, this.snares) : undefined;
     return round ? { bed: round } : past ? { past } : bed ? { bed } : {};
@@ -72,19 +77,20 @@ export class Homeward {
   }
   // A healer's dressing (services.kyr's take_healing, asked within the talk with them, as for one hurt), or a host's
   // bed, through whose night the fallen are tended as well (DR-366), or one worked for, by a company with no coin (s0's
-  // Wenna, down at the shrine, had no bed known to her there); else a way or journey to where a healer is; else the
-  // journey into the first town, the scene's own where it lays one (Itineraries.aimed lays it while one is down),
-  // though no reason of the aim's makes it a candidate (Affordances.journeys: only to where the aim names).
+  // Wenna, down at the shrine, had no bed known to her there); else a way or journey to where a healer is.
   private static step(campaign: Campaign, screen: Screen, cands: Candidate[],
     { cures, near }: { cures: boolean; near: ((id: string) => boolean) | undefined }): Candidate | undefined {
-    const open = cands.filter(c => !c.barred), home = HomeTown.of(campaign);
-    const ways = new Map(screen.exits.map(e => [e.id, e.destination.id]));
-    const laid = home ? (screen.destinations ?? []).find(d => d.id === home) : undefined;
+    const open = cands.filter(c => !c.barred), ways = new Map(screen.exits.map(e => [e.id, e.destination.id]));
     return (cures ? this.had(open, /^take_healing\(/) : undefined)
       ?? this.had(open, /^take_lodging(_guest|_on_word|_owed)?\(/) ?? this.had(open, /^work_keep\(/)
       ?? open.find(c => near?.(ways.get(c.exit ?? '') ?? this.journey(c) ?? ''))
-      ?? (cures ? this.told(campaign, open, ways) : undefined)
-      ?? open.find(c => c.kind === 'travel' && !!home && this.journey(c) === home)
+      ?? (cures ? this.told(campaign, open, ways) : undefined);
+  }
+  // The journey into the first town, the scene's own where it lays one (Itineraries.aimed lays it while one is down),
+  // though no reason of the aim's makes it a candidate (Affordances.journeys: only to where the aim names).
+  private static journeyed(campaign: Campaign, screen: Screen, cands: Candidate[]): Candidate | undefined {
+    const home = HomeTown.of(campaign), laid = home && (screen.destinations ?? []).find(d => d.id === home);
+    return cands.find(c => !c.barred && c.kind === 'travel' && !!home && this.journey(c) === home)
       ?? (laid ? { choice: `travel:${laid.id}`, command: `travel:${laid.id}`, kind: 'travel', order: 0,
         label: `Set out for ${laid.name}`, minutes: laid.minutes, marks: [], whys: [] } : undefined);
   }

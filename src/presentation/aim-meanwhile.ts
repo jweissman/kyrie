@@ -323,7 +323,7 @@ export class AimMeanwhile {
   private static home({ campaign, screen, open }: AimCase): { step: Candidate; name: string } | undefined {
     const inTown = HomeTown.rooms(campaign), town = inTown(screen.place.id) ? undefined : HomeTown.of(campaign);
     // Its first step; else, every step of it past a band or a snare already come by, the journey as the page offers it.
-    const step = town ? Homeward.way(campaign, screen, open, false).bed
+    const step = town ? Homeward.way(campaign, screen, open, 'town').bed
       ?? open.find(c => c.kind === 'travel' && !c.barred && !c.marks.some(m => !!m.ask)
         && inTown(c.choice.replace(/^travel:/, ''))) : undefined;
     return step && { step, name: CompanySenses.label(campaign, town!) };

@@ -343,3 +343,28 @@ describe('the hurt in their own room', () => {
     expect(led?.choice).toBe('company/0:Sleep in your own room');
   });
 });
+
+// Told of a man at Brookwatch who might come along, a debtor of kahitude, whole, was led for him into Silverford's inn,
+// the nearer bed (OR-13411). What the way home is wanted for is asked with it.
+describe('the way home, a bed on the road nearer than the town', () => {
+  const road = `
+    Place holm "Holm" is settlement.
+    Place yard "the yard" is room within holm outdoors.
+    Place ford "the ford" is room outdoors.
+    Place wayside "the wayside inn" is room indoors.
+    Passage lane "the lane" is path between yard and ford.
+    Passage door "the door" is door between ford and wayside.
+    Person keeper "Branwen" at wayside { Profession innkeeper. Peaceable. Offers lodging "a pallet by the fire" for 1 coin. }
+    Company party "You" of 1 at yard. Initially Set quantity(party, gold) to 5.
+    Goal false.`;
+  it('goes to the bed for a bed, and to the town for the town', async () => {
+    const t = await Tiny.start(road, { horizon: ['services', 'needs'],
+      party: [{ name: 'Tam', raceId: 'human', classId: 'warrior' }] });
+    for (const way of ['lane,t__ford', 'door,t__wayside', 'door,t__ford']) { await t.perform(`go(t__${way})`); }
+    const to = new Map(t.screen.exits.map(e => [e.id, e.destination.id]));
+    const ways = t.screen.exits.map(e => ({ choice: e.id, kind: 'way', exit: e.id, whys: [], label: e.id, marks: [] }));
+    const goes = (want: 'bed' | 'town') =>
+      to.get(Homeward.way(t.campaign, t.screen, ways as never, want).bed?.exit ?? '');
+    expect([goes('bed'), goes('town')]).toEqual(['t__wayside', 't__yard']);
+  }, 30000);
+});

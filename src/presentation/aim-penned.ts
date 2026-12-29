@@ -42,7 +42,7 @@ export class AimPenned {
     const here = screen.place.id, { byId } = EntityIndex.of(campaign.module.entities);
     const site = SiteOutsides.siteOf(byId, here);
     if (!site || HomeTown.rooms(campaign)(here)) { return false; }
-    const { bed, past } = Homeward.way(campaign, screen, cands.filter(c => !c.held), false);
+    const { bed, past } = Homeward.way(campaign, screen, cands.filter(c => !c.held), 'bed');
     return !bed && !past
       && !KnownWays.way(campaign, here, id => SiteOutsides.siteOf(byId, id) !== site, { barred: true });
   }
