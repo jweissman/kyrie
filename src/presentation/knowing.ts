@@ -254,6 +254,18 @@ export class Knowing {
         ? [{ item, kind, buyer, coin, named: price >= 1 }] : [];
     }));
   }
+  // Whether someone of the company carries more than they can (the rules' laden); whether nobody would without these.
+  static laden(campaign: CampaignView): boolean {
+    const w = campaign.world;
+    return w.module.queries.some(q => q.name === 'laden')
+      && w.test(ModuleWriter.call('laden', campaign.playerActor ?? 'party'));
+  }
+  static eased(campaign: CampaignView, without: ReadonlySet<string>): boolean {
+    const w = campaign.world, company = campaign.playerActor ?? 'party';
+    return w.relatedTo('memberOf', company).map(m => m.args[0]!).every(m => w.relatedTo('ownedItem', m)
+        .map(r => r.args[0]!).filter(i => without.has(i)).reduce((n, i) => n - this.much(w, 'mass', this.kindIn(w, i)!),
+          this.much(w, 'carried', m)) <= this.much(w, 'capacity', m));
+  }
   // Whether somebody goes along to be taken home (Processes.homes).
   static escorts(campaign: CampaignView): boolean {
     return Processes.homes(campaign.world, campaign.playerActor ?? 'party').length > 0;

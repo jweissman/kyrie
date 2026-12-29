@@ -1,5 +1,4 @@
 import { EntityIndex, ModuleWriter } from 'kyr-lang';
-import type { CampaignView } from '../campaign-view';
 import { Processes } from '../process';
 import { Conditions } from '../ports/conditions';
 import { VoiceContext } from '../narrative/voice-context';
@@ -41,18 +40,13 @@ export class Laden {
   // after their own errand, room after room, home at the hundredth press to the two hundred and fortieth, where the
   // others were at the fortieth (DR-510; OR-13282). A lead and no bar: whoever goes on goes on. One laden with what
   // nobody would buy is sent nowhere, and an aim that will not wait comes first (presses).
-  static full(campaign: CampaignView): Selling | undefined {
-    const w = campaign.world, company = campaign.playerActor ?? 'party', call = ModuleWriter.call.bind(ModuleWriter);
-    const laden = w.module.queries.some(q => q.name === 'laden') && w.test(call('laden', company));
-    if (!laden || this.presses({ campaign })) { return undefined; }
+  static full(campaign: Town['campaign']): Selling | undefined {
+    if (!Knowing.laden(campaign) || this.presses({ campaign })) { return undefined; }
     const town = HomeTown.rooms(campaign), sold = this.worth(campaign).filter(s => town(s.at));
-    const off = new Map(sold.map(s => [s.item, w.number(call('mass', s.kind))]));
-    const eased = w.relatedTo('memberOf', company).map(m => m.args[0]!).every(m =>
-      w.number(call('carried', m)) - w.relatedTo('ownedItem', m).reduce((n, o) => n + (off.get(o.args[0]!) ?? 0), 0)
-        <= w.number(call('capacity', m)));
-    return eased ? sold.toSorted((a, b) => b.coin - a.coin)[0] : undefined;
+    return Knowing.eased(campaign, new Set(sold.map(s => s.item))) ? sold.toSorted((a, b) => b.coin - a.coin)[0]
+      : undefined;
   }
-  private static turning(campaign: CampaignView, { buyer, at }: Selling): string {
+  private static turning(campaign: Town['campaign'], { buyer, at }: Selling): string {
     const [who, where] = [buyer, at].map(id => CompanySenses.label(campaign, id));
     return `You can carry no more: ${who} at ${where} buys such things, and your errand will wait.`;
   }
@@ -85,7 +79,7 @@ export class Laden {
     return this.worth(campaign).map(s => ({ item: s.item, coin: s.coin, at: order.indexOf(s.at) }))
       .filter(s => s.at >= 0);
   }
-  private static worth(campaign: CampaignView): Selling[] {
+  private static worth(campaign: Town['campaign']): Selling[] {
     const worth = Knowing.sales(campaign).filter(s => 2 * s.coin >= AimAdvances.worthy);
     if (!worth.length) { return []; }
     const asked = new Set<string>();
