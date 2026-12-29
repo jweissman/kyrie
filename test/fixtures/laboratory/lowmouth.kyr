@@ -243,7 +243,7 @@ Module lab "The undercroft at Lowmouth" {
     Says "{low_merchant} turns the empty box over and laughs. 'The old corn-factor's, who went off owing half the town. Keep what was in it.'".
     On discuss { Increase quantity(actor, gold) by 2. }
   }
-  Observe low_u_yard_scene at low_u_yard as fixture when true "Old stones lean in the grass. In the corner by the wall, a low stone door goes into the ground. Its iron ring is bright where someone has pulled at it lately.".
+  Observe low_u_yard_scene at low_u_yard as fixture when true "Old stones lean in the grass. In the corner by the wall, a low stone door with an iron ring in it goes into the ground.".
   Entity low_u_dead_robbed: fact "Someone has been opening graves in the churchyard by night, and going down into the catacombs.".
   Entity low_u_dead_raised: fact "The dead under the churchyard have been raised. A ring of chalk and the ends of black candles are on the crypt floor.".
   Entity low_u_dead_lodger: fact "A man lodging at the inn goes out after dark. He comes back before light with grave-dirt on his boots.".
