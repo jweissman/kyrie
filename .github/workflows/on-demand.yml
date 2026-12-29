@@ -52,6 +52,11 @@ jobs:
           read -ra files <<< "$SPECS"
           test "${#files[@]}" -gt 0 || { echo "name the specs: -f specs=\"test/a.test.ts test/b.test.ts\""; exit 1; }
           for f in "${files[@]}"; do test -f "$f" || { echo "no spec $f"; exit 1; }; done
+          # A browser spec skips itself where no browser is asked for: seven had come back green with nothing run.
+          if [[ "$SPECS" == *-browser.test.ts* ]]; then
+            bunx playwright-core install --with-deps chromium; export KYRIE_BROWSER=1
+            bun test --timeout=30000 --reporter=junit --reporter-outfile=junit.xml "${files[@]/#/./}"; exit
+          fi
           bun test --parallel --timeout=30000 --reporter=junit --reporter-outfile=junit.xml "${files[@]/#/./}"
       - if: always()
         run: bun scripts/test-summary.ts junit.xml --title "The specs named"

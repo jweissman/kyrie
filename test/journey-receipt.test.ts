@@ -70,7 +70,10 @@ class Both {
     // adventure placed adds a way in, and had moved which place every eleventh was (integrate3-1201).
     const offered = [...screen.roads ?? [], ...screen.destinations ?? [], ...screen.mapped ?? []]
       .filter(p => !p.id.startsWith('region__gate_')).sort((x, y) => x.id < y.id ? -1 : x.id > y.id ? 1 : 0);
-    return frame.bound?.id ?? offered[(n * 11) % Math.max(1, offered.length)]?.id;
+    // From within a site the map sets out for nowhere until its way out is walked: the walks about the town, then (the
+    // journeys had ended on top of the old stones, 29 legs in).
+    const from = offered.length ? offered : screen.around ?? [];
+    return frame.bound?.id ?? from[(n * 11) % Math.max(1, from.length)]?.id;
   }
 }
 
