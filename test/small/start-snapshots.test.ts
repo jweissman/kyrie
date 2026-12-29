@@ -168,6 +168,15 @@ describe('a start made ahead', () => {
       expect(whole).toHaveBeenCalledTimes(1);
     } finally { EngineAhead.store = previous; whole.mockRestore(); strings.mockRestore(); }
   }, 30000);
+  // OR-13480: a page holds a text with one letter past ASCII in it at two bytes a letter, and is as long again in
+  // reading it.
+  it('is written in ASCII alone, and read back with every letter it had', async () => {
+    const store = new Memory(), made = await begun(), named = ['ford-road', 'Mìrlan’s “ford”'];
+    const text = store.kept.get((await StartSnapshots.keep(named, made, store))!)!;
+    expect(/^[\x20-\x7e]+$/.test(text)).toBe(true);
+    expect((JSON.parse(text) as { ask: string }).ask).toBe(JSON.stringify(named));
+    expect(await StartSnapshots.take(named, store)).toBeDefined();
+  }, 30000);
   it('is no start for other content, another ask, or a snapshot that will not read', async () => {
     const store = new Memory(), made = await begun();
     const key = (await StartSnapshots.keep(ask, made, store))!;

@@ -8,6 +8,7 @@ import { Handbooks } from '../handbook/handbooks';
 import { HandbookPublisher } from '../handbook/publish';
 import { BuildStamp } from '../session/build-stamp';
 import { HeadsMade } from './heads-made';
+import { ScriptText } from './script-text';
 import { StartSnapshotFiles } from './start-snapshot-files';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
@@ -50,7 +51,8 @@ export class SiteBuild {
   }
   // What every script for the browser is built with.
   static readonly browser = [{ name: 'single-ohm', setup: SiteBuild.singleOhm },
-    { name: 'web-crypto', setup: SiteBuild.webCrypto }, { name: 'deem-recipe', setup: SiteBuild.deemRecipe }];
+    { name: 'web-crypto', setup: SiteBuild.webCrypto }, { name: 'deem-recipe', setup: SiteBuild.deemRecipe },
+    { name: 'data-parsed', setup: ScriptText.parsed }];
   // The engine runs in a worker, from a script of its own beside the page's (see EngineClient and worker()).
   // A build for browser tests also carries the test fixtures, so a test can play one, and an author's preview carries
   // the campaign's own directory; the bundle on disk carries data/ alone.
@@ -61,10 +63,10 @@ export class SiteBuild {
     // Its catalog's abilities each lowered and found sound here, once, and not by each page (CanonRuntime.built,
     // BattleRoll.built).
     BattleRoll.whole();
-    const files = dirs.length ? await AssetCatalog.files(this.root, ['data', ...dirs]) : undefined;
+    const files = dirs.length ? JSON.stringify(await AssetCatalog.files(this.root, ['data', ...dirs]))
+      : await readFile(join(this.root, 'web/bundles.generated.json'), 'utf8');
     const result = await Bun.build({ entrypoints: [join(this.root, 'web/engine/engine-worker.ts')], target: 'browser',
-      format: 'iife', minify, plugins: [...SiteBuild.browser,
-        ...files ? [{ name: 'fixtures', setup: SiteBuild.fixtures.bind(SiteBuild, files) }] : []],
+      format: 'iife', minify, plugins: [{ name: 'files-apart', setup: ScriptText.apart }, ...SiteBuild.browser],
       define: { 'process.env.NODE_ENV': '"production"', KYRIE_BUILD: JSON.stringify(BuildStamp.placeholder),
         KYRIE_ENGINE_COMMIT: JSON.stringify(BuildStamp.committed),
         // The engine's and the data's content hash, which the worlds made ahead are kept by (EngineAhead, OR-2711).
@@ -77,7 +79,7 @@ export class SiteBuild {
     if (!result.success) { throw new AggregateError(result.logs, 'Engine build failed'); }
     // The build is known by the engine it built: code and data hashed together, and written in where it is asked.
     // The commit is written in after (BuildStamp.commit): the stamp is the engine's, not the commit's.
-    const text = await result.outputs[0]!.text();
+    const text = ScriptText.written(await result.outputs[0]!.text(), files);
     const stamp = new Bun.CryptoHasher('sha256').update(text).digest('hex').slice(0, 16);
     return text.replaceAll(BuildStamp.placeholder, stamp).replaceAll(BuildStamp.committed, SiteBuild.commit());
   }
@@ -86,9 +88,6 @@ export class SiteBuild {
     // Booted as every process here is (Kyrie.boot: the preload, or bin/kyrie), as the worker boots its own.
     const { Creation } = await import('../../web/engine/creation');
     return JSON.stringify(Creation.computed());
-  }
-  static fixtures(files: Record<string, string>, build: PluginBuilder) {
-    build.onLoad({ filter: /bundles\.generated\.json$/ }, () => ({ contents: JSON.stringify(files), loader: 'json' }));
   }
   static async reader(out: string, minify = true, dirs: string[] = []) {
     const engine = SiteBuild.worker(await this.engine(minify, dirs));
