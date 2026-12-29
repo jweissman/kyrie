@@ -55,10 +55,10 @@ class PaintingsTool {
       sitters: Object.fromEntries(entries.filter(e => e.seen.form === 'portrait')
         .map(e => [e.id, [e.seen.sex, e.seen.age ?? '', e.seen.station ?? '', e.seen.era, e.seen.face ?? 25,
           ...e.seen.years ? [e.seen.years.join('-')] : []].join('|')])),
-      // The sitters painted for the talk page: the callings each sits for, what each shows, and their people where they
-      // are not human (Sitters, CompanySitters).
+      // The sitters painted for the talk page: the callings each sits for, what each shows, where they look, and their
+      // people where they are not human (Sitters, CompanySitters).
       sittings: Object.fromEntries(entries.filter(e => e.seen.callings)
-        .map(e => [e.id, { callings: e.seen.callings, shows: e.seen.shows,
+        .map(e => [e.id, { callings: e.seen.callings, shows: e.seen.shows, gaze: e.seen.gaze,
           ...e.seen.people ? { people: e.seen.people } : {} }])),
       // The station of whoever a painting shows, portrait or not (the farmer's field hand is labouring).
       stations: Object.fromEntries(entries.filter(e => e.seen.station).map(e => [e.id, e.seen.station])),

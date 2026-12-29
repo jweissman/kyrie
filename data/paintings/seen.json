@@ -9878,6 +9878,7 @@
    "age": "adult",
    "station": "learned",
    "face": 25,
+   "gaze": "viewer",
    "callings": "advocate lawyer attorney notary jurist judge magistrate clerk secretary bailiff steward treasurer registrar assessor auctioneer emissary envoy diplomat ambassador legate minister politician statesman official governor toll-reeve alnager accountant reckoner teller agent tax-collector writing-master writer poet playwright orator"
   },
   "sitting-almsman": {
@@ -9888,6 +9889,7 @@
    "age": "old",
    "station": "labouring",
    "face": 29,
+   "gaze": "viewer",
    "callings": "almsman beggar pauper mendicant vagabond drifter outcast exile refugee wretch nobody prisoner sexton gravedigger hermit collier charcoal-burner ragpicker digger salvager scavenger fisher fisherman eel-catcher boatman peat-cutter witness bystander drunkard penitent pilgrim soldier veteran man"
   },
   "sitting-apothecary": {
@@ -9898,6 +9900,7 @@
    "age": "adult",
    "station": "middling",
    "face": 30,
+   "gaze": "viewer",
    "callings": "apothecary herbalist herb-wife herbwife midwife nurse healer chandler alchemist chemist pharmacist physician surgeon doctor medic keeper hospitaller beekeeper bee-wife honey-woman salter candle-maker candlemaker housekeeper convalescent dyer brewer alewife widow warden"
   },
   "sitting-artist": {
@@ -9908,6 +9911,7 @@
    "age": "young",
    "station": "artist",
    "face": 29,
+   "gaze": "viewer",
    "callings": "artist painter limner portraitist miniaturist muralist illuminator illustrator engraver draughtswoman actress player performer dancer singer entertainer poet storyteller fortune-teller sibyl seer jeweller embroiderer florist prompter minstrel musician bard weaver potter charm-seller courtesan sylph lady"
   },
   "sitting-contemplative": {
@@ -9918,6 +9922,7 @@
    "age": "adult",
    "station": "learned",
    "face": 34,
+   "gaze": "right",
    "callings": "contemplative philosopher scholar scribe clerk notary lawyer physician astronomer mathematician teacher schoolmaster tutor librarian archivist chronicler historian poet playwright theologian student investigator inquirer examiner surveyor architect mapmaker cartographer engineer steward bookkeeper book-keeper alchemist translator secretary man"
   },
   "sitting-drover": {
@@ -9928,6 +9933,7 @@
    "age": "adult",
    "station": "labouring",
    "face": 27,
+   "gaze": "right",
    "callings": "drover shepherd herdsman cowherd carter carrier wagoner hedger pedlar peddler tinker ferryman ferry-keeper farmer woodcutter trapper gamekeeper reed-cutter peat-cutter hunter forester woodsman warden bounds-keeper foreman quarrier houndsman honey-hunter wayfarer nomad digger laborer labourer peasant fisher fisherman eel-catcher boatman pilgrim guide footpad poacher brigand"
   },
   "sitting-earl": {
@@ -9938,6 +9944,7 @@
    "age": "adult",
    "station": "high",
    "face": 37,
+   "gaze": "right",
    "callings": "earl lord baron count duke prince nobleman knight castellan governor magnate patron heir claimant landowner squire gentleman courtier chancellor ambassador envoy marshal regent warden burgrave alderman mayor guildmaster merchant banker owner master widower brother"
   },
   "sitting-elder": {
@@ -9948,6 +9955,7 @@
    "age": "old",
    "station": "middling",
    "face": 28,
+   "gaze": "right",
    "callings": "elder reeve farmer miller alderman speaks sexton deacon beadle keeper steward priest prior abbot friar monk innkeeper villager grandfather father man weaver beekeeper cobbler vintner orchardist brewer carpenter stonemason mason guest-master"
   },
   "sitting-explorer": {
@@ -9958,6 +9966,7 @@
    "age": "old",
    "station": "middling",
    "face": 31,
+   "gaze": "right",
    "callings": "explorer traveller traveler wanderer cartographer mapmaker surveyor navigator pilot guide pathfinder antiquary antiquarian archaeologist geologist naturalist astronomer adventurer pilgrim caravaner delver captain shipowner harpooner whaler sailor boatwright shipwright prospector miner collector hunter furrier"
   },
   "sitting-factor": {
@@ -9968,6 +9977,7 @@
    "age": "young",
    "station": "middling",
    "face": 29,
+   "gaze": "right",
    "callings": "factor merchant trader dealer broker agent shopkeeper clothier draper weaver seamstress needleworker salter chandler bookkeeper book-keeper accountant reckoner tally-hand jeweller jeweler glassblower silk-gatherer candle-maker candlemaker vintner banker appraiser money-changer innkeeper messenger carter surveyor"
   },
   "sitting-gentleman": {
@@ -9978,6 +9988,7 @@
    "age": "young",
    "station": "high",
    "face": 31,
+   "gaze": "viewer",
    "callings": "gentleman courtier squire aristocrat baronet heir lord noble knight gambler cardsharp swashbuckler duellist fencing-master dancing-master libertine viscount spy courier actor player tragedian actor-manager proprietor troubadour con-artist charm-seller naturalist manager"
   },
   "sitting-girl": {
@@ -9988,6 +9999,7 @@
    "age": "young",
    "station": "middling",
    "face": 29,
+   "gaze": "viewer",
    "callings": "girl lass maid maiden daughter sister niece granddaughter apprentice ring-girl goose-girl gooseherd milkmaid dairymaid weaver spinner florist picker gleaner servant acolyte pupil student ward prompter runner gardener fruit-seller seamstress messenger farmer shepherd fiddler woman"
   },
   "sitting-governess": {
@@ -9998,6 +10010,7 @@
    "age": "adult",
    "station": "middling",
    "face": 27,
+   "gaze": "right",
    "callings": "governess teacher schoolmistress tutor housekeeper chaperone matron nurse companion steward chatelaine warden librarian clerk bookkeeper book-keeper abbess prioress nun sister superintendent mistress keeper reeve bailiff official officer envoy messenger courier captain widow aunt lady woman"
   },
   "sitting-healer": {
@@ -10008,6 +10021,7 @@
    "age": "old",
    "station": "middling",
    "face": 36,
+   "gaze": "right",
    "callings": "healer grandmother midwife herb-wife herbwife nurse crone witch weaver spinner seer fortune-teller sibyl oracle soothsayer augur medium storyteller goodwife gammer woman mother widow farmer priestess keeper pauper boatwoman herbalist beekeeper walker pilgrim"
   },
   "sitting-herald": {
@@ -10018,6 +10032,7 @@
    "age": "young",
    "station": "middling",
    "face": 29,
+   "gaze": "viewer",
    "callings": "herald messenger crier town-crier courier envoy emissary runner rider page squire footman steward sergeant ensign standard-bearer standard player tumbler juggler acrobat trumpeter fifer drummer minstrel performer entertainer bill-poster hiring-man soldier sellsword adventurer trader"
   },
   "sitting-herbwife": {
@@ -10028,6 +10043,7 @@
    "age": "old",
    "station": "middling",
    "face": 31,
+   "gaze": "viewer",
    "callings": "herb-wife herbwife herbalist housekeeper goodwife innkeeper landlady hostess alewife brewer baker cook matron mistress dame steward proprietress mother grandmother midwife nurse shopkeeper chandler clothier weaver woman governess teacher reeve farmer miller salter"
   },
   "sitting-homilist": {
@@ -10038,6 +10054,7 @@
    "age": "young",
    "station": "middling",
    "face": 38,
+   "gaze": "right",
    "callings": "homilist preacher acolyte novice postulant deaconess lay-sister reader seamstress ribbon-maker milliner lacemaker embroiderer dressmaker weaver spinner haberdasher bride betrothed sweetheart daughter sister wife maid mourner ward girl maiden student gleaner dyer"
   },
   "sitting-lady": {
@@ -10048,6 +10065,7 @@
    "age": "adult",
    "station": "middling",
    "face": 29,
+   "gaze": "left",
    "callings": "lady landlady innkeeper hostess clothier merchant shopkeeper dealer jeweller jeweler vintner baker brewer alewife cook tavernkeeper alehouse-keeper singer minstrel lutenist actress dancer storyteller goodwife wife sister courtesan fruit-seller salter chandler miller warden"
   },
   "sitting-listener": {
@@ -10058,6 +10076,7 @@
    "age": "young",
    "station": "middling",
    "face": 30,
+   "gaze": "left",
    "callings": "listener confidante companion novice acolyte postulant lay-sister nurse almoner wife bride sister daughter niece maid housemaid chambermaid seamstress embroiderer lacemaker spinner weaver dyer glover baker chandler shopkeeper innkeeper servant scribe letter-writer pilgrim ward pupil student neighbour neighbor woman maiden goodwife"
   },
   "sitting-merchant": {
@@ -10068,6 +10087,7 @@
    "age": "adult",
    "station": "middling",
    "face": 31,
+   "gaze": "viewer",
    "callings": "merchant dealer trader broker shopkeeper shipowner vintner clothier banker factor financier auctioneer chandler salter jeweller jeweler bookseller fishmonger ironmonger furrier miller reeve warden treasurer steward alderman mayor castellan governor patron proprietor foreman principal bailiff magistrate"
   },
   "sitting-miscreant": {
@@ -10078,6 +10098,7 @@
    "age": "young",
    "station": "labouring",
    "face": 29,
+   "gaze": "viewer",
    "callings": "miscreant rogue thief robber smuggler poacher outlaw gambler cutpurse pickpocket burglar bandit cardsharp con-artist criminal tumbler juggler acrobat clown jester comedian player grave-robber vagabond fiddler minstrel entertainer pedlar peddler charm-seller fixer informant sailor pirate libertine tinker groom hunter trapper footpad brigand highwayman cutthroat ruffian raider bully lookout"
   },
   "sitting-noblewoman": {
@@ -10088,6 +10109,7 @@
    "age": "adult",
    "station": "high",
    "face": 30,
+   "gaze": "viewer",
    "callings": "noblewoman lady noble aristocrat courtier countess duchess archduchess marquesa condesa dowager castellan heiress patron benefactor foundress ambassadress governor madame prima-donna collector enchantress sorceress"
   },
   "sitting-partner": {
@@ -10098,6 +10120,7 @@
    "age": "adult",
    "station": "middling",
    "face": 33,
+   "gaze": "right",
    "callings": "partner husband widower father brother shopkeeper goldsmith silversmith jeweller jeweler ring-maker pawnbroker moneylender money-changer banker merchant vintner innkeeper host landlord dyer draper mercer glover chandler brewer baker bookkeeper book-keeper factor broker agent steward burgher householder debtor creditor neighbour neighbor man goodman"
   },
   "sitting-persuader": {
@@ -10108,6 +10131,7 @@
    "age": "old",
    "station": "high",
    "face": 29,
+   "gaze": "right",
    "callings": "persuader dowager matriarch matron abbess prioress mother grandmother aunt widow advocate pleader envoy ambassador emissary diplomat negotiator go-between matchmaker counsellor councillor alderman alderwoman speaker elder patron patroness benefactress guildmistress merchant noblewoman lady mistress landlady governess teacher magistrate judge"
   },
   "sitting-physician": {
@@ -10118,6 +10142,7 @@
    "age": "adult",
    "station": "learned",
    "face": 31,
+   "gaze": "viewer",
    "callings": "physician doctor surgeon medic apothecary barber alchemist chemist healer pharmacist herbalist alienist psychologist psychoanalyst scientist scholar scribe copyist schoolmaster teacher luthier engraver printer astronomer mathematician philosopher necromancer mystic preacher priest chaplain curate missionary inquisitor esotericist scrivener"
   },
   "sitting-plaintiff": {
@@ -10128,6 +10153,7 @@
    "age": "old",
    "station": "middling",
    "face": 30,
+   "gaze": "right",
    "callings": "plaintiff petitioner witness claimant complainant pilgrim traveller traveler wayfarer farmer drover grazier shepherd herdsman carter elder patriarch grandfather father freeholder tenant miller fisherman ferryman boatman hermit prophet preacher beggar veteran juror ploughman man"
   },
   "sitting-professor": {
@@ -10138,6 +10164,7 @@
    "age": "old",
    "station": "learned",
    "face": 33,
+   "gaze": "viewer",
    "callings": "professor teacher schoolmaster tutor naturalist botanist zoologist geologist scholarch academician toymaker brewer vintner innkeeper bookseller beekeeper gardener orchardist nurseryman miller cook chocolatier chef storyteller baker grandfather father guest-master inventor engineer mathematician"
   },
   "sitting-reader": {
@@ -10148,6 +10175,7 @@
    "age": "young",
    "station": "middling",
    "face": 37,
+   "gaze": "right",
    "callings": "reader messenger courier letter-carrier runner page student scholar clerk scribe copyist secretary poet lutenist minstrel player actor singer suitor lover bridegroom apprentice printer bookseller bookbinder herald journeyman factor broker gambler squire nephew cousin brother son lad"
   },
   "sitting-rhetorician": {
@@ -10158,6 +10186,7 @@
    "age": "young",
    "station": "learned",
    "face": 32,
+   "gaze": "right",
    "callings": "rhetorician orator advocate lawyer pleader speaker debater preacher teacher tutor philosopher student scholar diplomat envoy negotiator agent organiser organizer agitator pamphleteer playwright actor storyteller herald auctioneer salesman merchant trader broker clerk notary interpreter"
   },
   "sitting-rogue": {
@@ -10168,6 +10197,7 @@
    "age": "young",
    "station": "middling",
    "face": 32,
+   "gaze": "viewer",
    "callings": "rogue thief spy smuggler robber outlaw gambler scout courier messenger adventurer explorer guide hunter huntress trapper ranger gamekeeper falconer rider groom horse-keeper captain grave-robber informant pathfinder sellsword swashbuckler tinker pedlar peddler wanderer traveller traveler carter carrier warden surveyor delver honey-hunter forester woodcutter archer pilot footpad brigand highwaywoman cutthroat raider lookout"
   },
   "sitting-scholar": {
@@ -10178,6 +10208,7 @@
    "age": "old",
    "station": "learned",
    "face": 31,
+   "gaze": "right",
    "callings": "scholar sage historian archivist librarian scribe copyist antiquary antiquarian philosopher reader annalist translator linguist philologist theologian rhetorician logician lector researcher judge magistrate priest bishop abbot prior chancellor advisor encyclopedist bibliophile mathematician writer scrivener deacon"
   },
   "sitting-scullion": {
@@ -10188,6 +10219,7 @@
    "age": "young",
    "station": "labouring",
    "face": 27,
+   "gaze": "viewer",
    "callings": "scullion kitchenmaid cook servant maid laundress baker dairymaid milkmaid goose-girl cowherd farmer fisher eel-catcher peasant harvester gleaner gatherer picker reed-cutter net-maker charcoal-burner collier waterbearer nourisher butcher potter tripe-dresser brewer alewife weaver carpenter smelter smith miller peat-cutter salt-boiler thatcher"
   },
   "sitting-skeptic": {
@@ -10198,6 +10230,7 @@
    "age": "adult",
    "station": "middling",
    "face": 29,
+   "gaze": "viewer",
    "callings": "skeptic widow dowager housekeeper steward governess judge magistrate matron warden castellan bookkeeper book-keeper teacher reeve ebb-reeve bailiff collector accountant proprietress mistress alnager auctioneer mother jailer official prompter seamstress clerk assessor surveyor captain"
   },
   "sitting-smith": {
@@ -10208,6 +10241,7 @@
    "age": "adult",
    "station": "labouring",
    "face": 26,
+   "gaze": "viewer",
    "callings": "smith blacksmith farrier armourer ironmonger locksmith coppersmith smelter founder cooper tanner butcher carpenter wheelwright woodwright woodworker boatwright shipwright miner mason stonemason quarrier salt-boiler baker brewer miller thatcher foreman builder laborer labourer"
   },
   "sitting-soldier": {
@@ -10218,6 +10252,7 @@
    "age": "adult",
    "station": "martial",
    "face": 29,
+   "gaze": "viewer",
    "callings": "soldier guard guardsman sergeant corporal captain marshal commander mercenary sellsword spearman halberdier watchman warden knight champion warrior fighter deserter gatekeeper jailer defender lieutenant officer ensign master-at-arms drill-master brigand raider levyman lancer lookout bailiff-man bully"
   },
   "sitting-tailor": {
@@ -10228,6 +10263,7 @@
    "age": "old",
    "station": "middling",
    "face": 29,
+   "gaze": "right",
    "callings": "tailor clothier draper weaver cobbler shoemaker hatter furrier saddler glover craftsman artisan carpenter luthier toymaker tinker candle-maker candlemaker locksmith bookbinder wardrobe-master net-maker stonemason jeweller jeweler printer barber engraver thatcher potter porter caretaker gardener fiddler minstrel"
   },
   "sitting-thinker": {
@@ -10238,6 +10274,7 @@
    "age": "old",
    "station": "learned",
    "face": 32,
+   "gaze": "right",
    "callings": "thinker philosopher hermit sage astrologer mystic monk theologian ascetic oneiromancer diviner prophet seer oracle augur soothsayer druid priest penitent pilgrim magus wizard necromancer kabbalist esotericist hermeticist metaphysician preacher mendicant homilist reader keeper convert"
   },
   "sitting-tinker": {
@@ -10248,6 +10285,7 @@
    "age": "old",
    "station": "labouring",
    "face": 41,
+   "gaze": "right",
    "callings": "tinker mender peddler pedlar rag-man ragman cobbler tailor clockmaker locksmith toymaker knife-grinder glover saddler harness-maker basket-maker net-maker carpenter joiner turner potter chandler bookbinder instrument-maker caretaker sexton gravedigger watchman porter widower grandfather uncle hermit"
   },
   "sitting-trader": {
@@ -10258,6 +10296,7 @@
    "age": "young",
    "station": "middling",
    "face": 30,
+   "gaze": "viewer",
    "callings": "trader sailor boatman merchant pedlar peddler courier factor apprentice carrier hiring-man ferryman ferry-keeper shopkeeper fisherman fisher eel-catcher navigator adventurer guide messenger broker clerk harpooner whaler caravaner cartographer weaver guard pilot teller net-maker delver surveyor digger miner tumbler lookout wrecker"
   },
   "sitting-uncle": {
@@ -10268,6 +10307,7 @@
    "age": "adult",
    "station": "middling",
    "face": 31,
+   "gaze": "viewer",
    "callings": "uncle innkeeper landlord host publican alehouse-keeper tavernkeeper cook chef baker brewer vintner proprietor manager alderman mayor reeve guest-master bandmaster gamemaster fool jester clown comedian butler steward auctioneer chocolatier merchant miller fishmonger dealer master"
   },
   "sitting-woman": {
@@ -10278,6 +10318,7 @@
    "age": "adult",
    "station": "labouring",
    "face": 36,
+   "gaze": "right",
    "callings": "woman mother wife widow aunt goodwife farmer fisher weaver spinner shepherd pedlar peddler tinker carter carrier herb-wife gatherer charcoal-burner collier ferry-keeper beekeeper honey-woman foreman pilgrim wanderer traveller traveler hedger eel-catcher keeper gardener bounds-keeper storyteller fortune-teller hermit woodcutter reed-cutter miner net-maker salter walker speaks"
   },
   "sitting-youth": {
@@ -10288,6 +10329,7 @@
    "age": "young",
    "station": "middling",
    "face": 33,
+   "gaze": "viewer",
    "callings": "youth lad son brother nephew apprentice acolyte novice clerk page student pupil servant groom copyist scribe reader messenger footman porter printer farmer shepherd deacon curate digger researcher convert fiddler scholar man"
   },
   "sitting-apollo": {
@@ -10298,6 +10340,7 @@
    "age": "young",
    "station": "high",
    "face": 34,
+   "gaze": "right",
    "callings": "poet laureate singer musician harper lutenist actor player tragedian dancer performer entertainer archer champion athlete wrestler runner oracle augur seer model priest acolyte celebrant votary artist sculptor"
   },
   "sitting-ariadne": {
@@ -10308,17 +10351,19 @@
    "age": "young",
    "station": "middling",
    "face": 36,
+   "gaze": "right",
    "callings": "spinner weaver dyer knitter embroiderer lacemaker needleworker seamstress mercer wool-merchant wool-woman silk-gatherer guide pathfinder delver mapmaker cartographer navigator daughter sister bride betrothed sweetheart princess abandoned lover priestess"
   },
   "sitting-beatrice": {
    "form": "portrait",
-   "shows": "young woman with dark hair under a long white veil, in a red bodice and skirt with olive sleeves, standing, one hand over the other, looking up",
+   "shows": "young woman with red-brown hair in a rust-red gown and a plum shawl, seated, a hand lifted as if to turn a word aside, looking out with a smile",
    "era": "early",
    "sex": "woman",
    "age": "young",
-   "station": "middling",
-   "face": 33,
-   "callings": "bride betrothed wife novice nun postulant deaconess lay-sister acolyte votary almoner pilgrim penitent saint contemplative theologian cantor singer chorister lady gentlewoman noblewoman niece daughter sister muse guide mourner princess"
+   "station": "high",
+   "face": 32,
+   "gaze": "viewer",
+   "callings": "gentlewoman lady noblewoman niece companion heiress hostess debater critic governess wit courtier lady-in-waiting cousin duellist playwright correspondent"
   },
   "sitting-child": {
    "form": "portrait",
@@ -10332,6 +10377,7 @@
     5,
     9
    ],
+   "gaze": "right",
    "callings": "child girl lass daughter sister niece granddaughter ward orphan foundling goose-girl gooseherd urchin pupil gleaner scullion runner twin"
   },
   "sitting-circe": {
@@ -10342,6 +10388,7 @@
    "age": "adult",
    "station": "high",
    "face": 36,
+   "gaze": "right",
    "callings": "enchantress sorceress witch wizard magus diviner oracle sibyl soothsayer alchemist apothecary poisoner herbalist herb-wife healer physician vintner cupbearer hostess innkeeper lady noblewoman countess courtesan mistress priestess queen spell-merchant charm-seller"
   },
   "sitting-duke": {
@@ -10352,6 +10399,7 @@
    "age": "adult",
    "station": "high",
    "face": 30,
+   "gaze": "right",
    "callings": "duke count viscount lord baron marquis nobleman noble prince regent governor castellan ambassador envoy chancellor treasurer marshal admiral commander captain knight courtier aristocrat patron collector landowner magnate banker shipowner alderman mayor"
   },
   "sitting-elegist": {
@@ -10362,6 +10410,7 @@
    "age": "adult",
    "station": "labouring",
    "face": 38,
+   "gaze": "right",
    "callings": "elegist mourner keener widow storyteller singer poet chronicler layer-out sexton gravedigger wise-woman midwife nurse healer herb-wife herbwife aunt mother grandmother goodwife neighbour neighbor woman witness ferrywoman ferry-keeper keeper pilgrim beekeeper farmer weaver laundress salter"
   },
   "sitting-king": {
@@ -10372,6 +10421,7 @@
    "age": "old",
    "station": "high",
    "face": 32,
+   "gaze": "right",
    "callings": "king monarch sovereign emperor overlord"
   },
   "sitting-narcissus": {
@@ -10382,6 +10432,7 @@
    "age": "young",
    "station": "middling",
    "face": 38,
+   "gaze": "right",
    "callings": "model actor player dancer suitor lover sweetheart barber perfumer mirror-maker glassmaker glassblower goldsmith jeweller jeweler aristocrat dandy libertine heir gambler page diviner convalescent artist painter sculptor poet"
   },
   "sitting-orpheus": {
@@ -10392,6 +10443,7 @@
    "age": "young",
    "station": "middling",
    "face": 37,
+   "gaze": "right",
    "callings": "harper musician minstrel bard singer lutenist troubadour poet fiddler piper entertainer performer player instrument-maker luthier storyteller mourner widower wanderer pilgrim cantor chorister songwriter"
   },
   "sitting-penelope": {
@@ -10402,6 +10454,7 @@
    "age": "adult",
    "station": "middling",
    "face": 38,
+   "gaze": "right",
    "callings": "weaver seamstress needlewoman needleworker embroiderer dressmaker mender tailor clothier draper lacemaker spinner sail-maker sailmaker net-maker ropemaker quilter housewife goodwife wife mother widow innkeeper hostess housekeeper mistress steward neighbour neighbor woman"
   },
   "sitting-prince": {
@@ -10412,6 +10465,7 @@
    "age": "young",
    "station": "high",
    "face": 34,
+   "gaze": "right",
    "callings": "prince heir lord noble nobleman aristocrat courtier knight squire gentleman envoy ambassador emissary diplomat captain cavalier duellist swashbuckler fencing-master adventurer shipowner officer ensign suitor bridegroom count marquis"
   },
   "sitting-prospero": {
@@ -10422,6 +10476,7 @@
    "age": "old",
    "station": "learned",
    "face": 35,
+   "gaze": "right",
    "callings": "magus wizard sorcerer mage conjurer enchanter astrologer alchemist hermeticist esotericist kabbalist necromancer scholar sage bookseller librarian bibliophile archivist antiquary philosopher theologian magister professor tutor exile duke abbot chancellor advisor counsellor"
   },
   "sitting-psyche": {
@@ -10432,6 +10487,7 @@
    "age": "young",
    "station": "middling",
    "face": 35,
+   "gaze": "right",
    "callings": "naturalist gardener florist beekeeper silk-gatherer moth-keeper dreamer oneiromancer medium mystic fortune-teller seer dancer actress model bride betrothed sweetheart wife lover daughter sister novice apprentice maid maiden woman"
   },
   "sitting-satirist": {
@@ -10442,6 +10498,7 @@
    "age": "adult",
    "station": "labouring",
    "face": 32,
+   "gaze": "right",
    "callings": "satirist jester fool clown comedian balladeer ballad-singer pamphleteer playwright storyteller fixer informant gossip busker beggar vagabond vagrant tinker pedlar peddler rag-man ragman ferryman boatman carter hedger poacher cobbler labourer laborer sailor fisherman prompter showman puppeteer"
   },
   "sitting-artemis": {
@@ -10452,6 +10509,7 @@
    "age": "young",
    "station": "labouring",
    "face": 29,
+   "gaze": "right",
    "callings": "huntress hunter trapper gamekeeper ranger forester woodcutter falconer houndsman tracker scout guide pathfinder honey-hunter shepherd goatherd herdsman cowherd horse-keeper groom rider hedger gatherer reed-cutter peat-cutter turf-cutter walker wayfarer wanderer runner apprentice chain-man arborist birdkeeper carrier"
   },
   "sitting-atalanta": {
@@ -10462,6 +10520,7 @@
    "age": "young",
    "station": "labouring",
    "face": 30,
+   "gaze": "right",
    "callings": "archer hunter huntress ranger scout guard soldier sellsword mercenary forester gamekeeper woodcutter trapper adventurer explorer courier runner champion athlete lookout warden watchman bounds-keeper brigand raider poacher outlaw"
   },
   "sitting-athena": {
@@ -10472,6 +10531,7 @@
    "age": "adult",
    "station": "learned",
    "face": 29,
+   "gaze": "right",
    "callings": "captain commander marshal officer lieutenant pilot navigator harbour-master shipowner strategist chancellor counsellor councillor advisor governor mayor magistrate mathematician astronomer architect engineer surveyor prior-surveyor cartographer mapmaker philosopher scholar historian professor teacher examiner bailiff steward castellan warden founder master"
   },
   "sitting-bradamante": {
@@ -10482,16 +10542,18 @@
    "age": "young",
    "station": "martial",
    "face": 32,
+   "gaze": "left",
    "callings": "soldier knight guard guardsman guardswoman sellsword mercenary captain sergeant corporal lieutenant champion duellist paladin templar crusader cavalier lancer warrior fighter defender squire man-at-arms master-at-arms halberdier watchman ensign avenger fencing-master"
   },
   "sitting-cassandra": {
    "form": "portrait",
-   "shows": "woman with loose dark curls in a plum cap wound with gauze, a grey gown and dark red velvet sleeves, seated, a hand raised, troubled, looking off to the right",
+   "shows": "woman with long loose dark curls in a cream gown and a teal cloak, seated, a hand raised, troubled, looking off to the right",
    "era": "early",
    "sex": "woman",
    "age": "adult",
    "station": "middling",
-   "face": 29,
+   "face": 38,
+   "gaze": "right",
    "callings": "seer sibyl oracle prophetess prophet soothsayer fortune-teller diviner augur medium mystic dreamer oneiromancer priestess visionary tragedian actress actor player poet singer mourner witness petitioner claimant exile refugee conspirator convalescent storyteller widow"
   },
   "sitting-charity": {
@@ -10502,6 +10564,7 @@
    "age": "adult",
    "station": "middling",
    "face": 24,
+   "gaze": "right",
    "callings": "innkeeper landlady hostess tavernkeeper alehouse-keeper alewife publican cook baker butcher tripe-dresser fishmonger miller dairywoman housekeeper almoner almoneress hospitaller nurse midwife goodwife mother aunt neighbour neighbor matron shopkeeper grocer fruit-seller chandler brewer proprietress honey-woman"
   },
   "sitting-chastity": {
@@ -10512,6 +10575,7 @@
    "age": "adult",
    "station": "religious",
    "face": 26,
+   "gaze": "right",
    "callings": "nun sister prioress abbess lay-sister novice almoner votary chaplain curate priest priestess deacon deaconess vicar cantor pilgrim penitent anchoress teacher schoolmistress copyist scribe illuminator"
   },
   "sitting-courtier": {
@@ -10522,6 +10586,7 @@
    "age": "adult",
    "station": "high",
    "face": 31,
+   "gaze": "right",
    "callings": "courtier lady noblewoman noble aristocrat countess duchess baroness marquise dowager castellan chatelaine ambassador ambassadress envoy diplomat governor governess chancellor regent patron patroness benefactress heiress councillor magnate treasurer spymaster proprietress margravine"
   },
   "sitting-demeter": {
@@ -10532,6 +10597,7 @@
    "age": "adult",
    "station": "labouring",
    "face": 31,
+   "gaze": "right",
    "callings": "farmer mother widow wife goodwife woman cowherd shepherd herdsman goatherd drover harvester gleaner thresher ploughman peasant laborer labourer orchardist gardener beekeeper bee-wife honey-woman miller baker salter salt-boiler dairywoman reeve ebb-reeve foreman cook hedger thatcher"
   },
   "sitting-elaine": {
@@ -10542,6 +10608,7 @@
    "age": "young",
    "station": "middling",
    "face": 34,
+   "gaze": "right",
    "callings": "letter-writer reader maiden niece sister betrothed bride sweetheart lover companion confidante correspondent secretary clerk copyist scribe student ward embroiderer lacemaker poet mourner convalescent gentlewoman bookseller post-mistress messenger"
   },
   "sitting-faith": {
@@ -10552,6 +10619,7 @@
    "age": "young",
    "station": "learned",
    "face": 24,
+   "gaze": "right",
    "callings": "scholar student pupil acolyte novice postulant curate chaplain priest priestess deacon preacher lector cantor chorister theologian astronomer mathematician translator scribe clerk copyist archivist librarian apprentice pilgrim votary convert researcher physician"
   },
   "sitting-fortitude": {
@@ -10562,6 +10630,7 @@
    "age": "adult",
    "station": "labouring",
    "face": 22,
+   "gaze": "viewer",
    "callings": "foreman smith blacksmith armourer bell-founder founder carpenter joiner cooper wheelwright boatwright shipwright mason stonemason stonecutter quarrier miner butcher tripe-dresser carter carrier wagoner drover animal-dealer bailiff gatekeeper jailer warden web-warden mate bosun boatwoman ferrywoman publican builder strongwoman mistress master"
   },
   "sitting-grace": {
@@ -10572,6 +10641,7 @@
    "age": "young",
    "station": "middling",
    "face": 25,
+   "gaze": "viewer",
    "callings": "maid housemaid chambermaid servant barmaid tavern-maid hostess innkeeper milliner dressmaker seamstress florist flower-seller confectioner glover shopkeeper dancer singer performer cupbearer daughter sister wife sweetheart neighbour neighbor girl dairymaid milkmaid apprentice sylph"
   },
   "sitting-guinevere": {
@@ -10582,6 +10652,7 @@
    "age": "adult",
    "station": "high",
    "face": 30,
+   "gaze": "right",
    "callings": "queen empress consort regent archduchess duchess countess monarch sovereign margravine"
   },
   "sitting-hope": {
@@ -10592,6 +10663,7 @@
    "age": "young",
    "station": "labouring",
    "face": 26,
+   "gaze": "right",
    "callings": "traveller traveler pilgrim wayfarer wanderer settler carrier pedlar peddler farmer milkmaid baker cook brewer spinner weaver dyer laundress washerwoman gardener fruit-seller fisher fishwife boatwoman sailor net-maker cowherd gleaner picker walker maid wife convert dreamer woman daughter"
   },
   "sitting-humility": {
@@ -10602,6 +10674,7 @@
    "age": "adult",
    "station": "labouring",
    "face": 28,
+   "gaze": "right",
    "callings": "servant laundress washerwoman housekeeper cook cleaner caretaker porter nurse midwife seamstress mender potter basket-maker candle-maker candlemaker chandler gardener gravedigger sexton lay-sister almswoman pilgrim fisher gatherer herb-wife herbwife charcoal-burner collier woodcutter weaver woman goodwife wife widow"
   },
   "sitting-innocence": {
@@ -10616,6 +10689,7 @@
     10,
     13
    ],
+   "gaze": "left",
    "callings": "child girl lass maiden daughter sister niece granddaughter ward orphan foundling pupil student apprentice goose-girl gooseherd shepherd runner scullion acolyte twin"
   },
   "sitting-iseult": {
@@ -10626,6 +10700,7 @@
    "age": "young",
    "station": "high",
    "face": 35,
+   "gaze": "right",
    "callings": "princess lady noblewoman noble heiress gentlewoman betrothed bride lover countess viscountess baroness aristocrat"
   },
   "sitting-justice": {
@@ -10636,6 +10711,7 @@
    "age": "adult",
    "station": "learned",
    "face": 24,
+   "gaze": "viewer",
    "callings": "judge magistrate jurist lawyer advocate notary attorney clerk assessor examiner inspector official officer collector tax-collector tally-hand tally-clerk registrar secretary alderman alderwoman councillor mayor reeve ebb-reeve bailiff constable sheriff warden web-warden surveyor bookkeeper book-keeper accountant treasurer steward banker"
   },
   "sitting-lady-in-waiting": {
@@ -10646,6 +10722,7 @@
    "age": "adult",
    "station": "high",
    "face": 30,
+   "gaze": "right",
    "callings": "lady-in-waiting courtier gentlewoman lady noblewoman companion chaperone chatelaine castellan baroness confidante singer soprano prima-donna actress tragedian performer actor-manager impresario proprietress"
   },
   "sitting-lady-of-the-lake": {
@@ -10656,6 +10733,7 @@
    "age": "adult",
    "station": "high",
    "face": 31,
+   "gaze": "viewer",
    "callings": "enchantress sorceress sorcerer wizard mage magus witch wise-woman conjurer illusionist druid spell-merchant diviner augur oracle dowager lady patroness foundress collector"
   },
   "sitting-lover": {
@@ -10666,6 +10744,7 @@
    "age": "young",
    "station": "middling",
    "face": 30,
+   "gaze": "right",
    "callings": "lover sweetheart betrothed bride wife singer poet perfumer dressmaker milliner embroiderer glover confectioner baker shopkeeper bookseller hostess barmaid innkeeper silk-gatherer florist gardener daughter sister neighbour neighbor storyteller artist painter glassblower woman"
   },
   "sitting-morgan": {
@@ -10676,6 +10755,7 @@
    "age": "adult",
    "station": "learned",
    "face": 32,
+   "gaze": "right",
    "callings": "witch sorceress necromancer alchemist apothecary physician surgeon scholar librarian historian archivist antiquary bookseller astrologer astronomer theologian philosopher professor chronicler writer author playwright poisoner collector dowager abbess bibliophile translator reader examiner seer"
   },
   "sitting-music": {
@@ -10686,6 +10766,7 @@
    "age": "young",
    "station": "player",
    "face": 30,
+   "gaze": "right",
    "callings": "musician lutenist minstrel bard troubadour songwriter composer balladeer ballad-singer entertainer performer player busker singer"
   },
   "sitting-patience": {
@@ -10696,6 +10777,7 @@
    "age": "old",
    "station": "middling",
    "face": 28,
+   "gaze": "right",
    "callings": "grandmother mother widow aunt nurse midwife warden keeper caretaker prompter reader boatwoman hand weaver spinner seamstress mender quilter wardrobe-mistress herb-wife herbwife healer goodwife woman housekeeper governess teacher schoolmistress farmer shopkeeper book-keeper beekeeper surveyor laundress neighbour"
   },
   "sitting-persephone": {
@@ -10706,6 +10788,7 @@
    "age": "young",
    "station": "middling",
    "face": 29,
+   "gaze": "right",
    "callings": "gardener florist fruit-seller orchardist nurserywoman vintner dyer herbalist apothecary seamstress embroiderer priestess medium companion housekeeper steward tutor governess tally-hand clerk book-keeper bookkeeper messenger daughter wife maid actress grave-keeper undertaker furrier"
   },
   "sitting-princess": {
@@ -10716,6 +10799,7 @@
    "age": "young",
    "station": "high",
    "face": 31,
+   "gaze": "right",
    "callings": "princess heiress noblewoman lady noble infanta aristocrat countess duchess archduchess viscountess gentlewoman"
   },
   "sitting-time": {
@@ -10726,6 +10810,7 @@
    "age": "old",
    "station": "labouring",
    "face": 30,
+   "gaze": "right",
    "callings": "grandmother great-grandmother crone sibyl seer oracle soothsayer fortune-teller augur medium keeper warden midwife nurse woman mother widow wise-woman storyteller spinner keener layer-out gammer pauper beggar almswoman pilgrim hermit healer witch lamp-keeper reader boatwoman hand"
   },
   "sitting-arthur": {
@@ -10736,6 +10821,7 @@
    "age": "old",
    "station": "high",
    "face": 32,
+   "gaze": "left",
    "callings": "king monarch sovereign emperor overlord high-king"
   },
   "sitting-daedalus": {
@@ -10746,6 +10832,7 @@
    "age": "old",
    "station": "middling",
    "face": 30,
+   "gaze": "right",
    "callings": "architect engineer inventor builder craftsman artificer artisan carpenter joiner boatwright shipwright wheelwright millwright cooper mason stonemason stave-master master draughtsman surveyor mechanic clockmaker instrument-maker pinwright wardrobe-master mathematician foreman sculptor harbour-master delver digger toymaker keeper man"
   },
   "sitting-dionysus": {
@@ -10756,6 +10843,7 @@
    "age": "adult",
    "station": "middling",
    "face": 30,
+   "gaze": "viewer",
    "callings": "vintner innkeeper landlord host publican tavernkeeper alehouse-keeper brewer cellarer butler cook proprietor manager showman bandmaster gamemaster actor-manager actor player tragedian entertainer singer musician poet gambler libertine reveller dealer animal-dealer chalk-seller salesman"
   },
   "sitting-galahad": {
@@ -10766,6 +10854,7 @@
    "age": "young",
    "station": "martial",
    "face": 28,
+   "gaze": "right",
    "callings": "knight templar paladin crusader hospitaller squire champion cavalier"
   },
   "sitting-gawain": {
@@ -10776,6 +10865,7 @@
    "age": "young",
    "station": "martial",
    "face": 34,
+   "gaze": "right",
    "callings": "knight paladin templar crusader champion cavalier"
   },
   "sitting-green-knight": {
@@ -10786,6 +10876,7 @@
    "age": "adult",
    "station": "high",
    "face": 28,
+   "gaze": "viewer",
    "callings": "lord baron earl count landowner landlord squire gentleman nobleman knight castellan governor burgrave mayor alderman magistrate guildmaster gamemaster huntsman host patron marshal king-of-arms ambassador baronet"
   },
   "sitting-hades": {
@@ -10796,16 +10887,23 @@
    "age": "old",
    "station": "learned",
    "face": 32,
+   "gaze": "viewer",
    "callings": "judge magistrate physician surgeon undertaker necromancer alchemist notary lawyer banker moneylender pawnbroker miser actor-manager proprietor marshal harbour-master chancellor inquisitor examiner astrologer philosopher playwright tragedian clockmaker antiquary creditor widower steward keeper"
   },
   "sitting-hector": {
    "form": "portrait",
-   "shows": "dark-skinned man with black curls and a black beard in a steel breastplate and shoulder armour edged in gold over dark red and olive breeches, seated, a hand on his knee, looking down to the right",
+   "shows": "dark-bearded man in a coat of bronze scales, a grey tunic and an olive cloak, standing, seen from behind, a spear in one hand and a round shield in the other, looking back over his shoulder",
    "era": "early",
    "sex": "man",
    "age": "adult",
    "station": "martial",
-   "face": 32,
+   "face": 28,
+   "gaze": "viewer",
+   "near": [
+    28,
+    0,
+    69
+   ],
    "callings": "soldier guard guardsman sergeant corporal commander champion knight marshal lieutenant officer mercenary sellsword warrior fighter defender gladiator man-at-arms master-at-arms halberdier warden watchman door-ward gatekeeper lookout veteran"
   },
   "sitting-hephaestus": {
@@ -10816,6 +10914,7 @@
    "age": "adult",
    "station": "labouring",
    "face": 28,
+   "gaze": "viewer",
    "callings": "smith blacksmith armourer founder bell-founder foundryman locksmith coppersmith farrier ironmonger craftsman artificer engineer mechanic cooper wheelwright shipwright boatwright stave-master pinwright foreman master guildmaster miner quarrier builder glassblower potter tanner"
   },
   "sitting-hermes": {
@@ -10826,6 +10925,7 @@
    "age": "adult",
    "station": "middling",
    "face": 28,
+   "gaze": "right",
    "callings": "messenger courier carrier herald crier letter-carrier forerider envoy traveller traveler guide interpreter broker agent factor merchant trader pedlar peddler salesman auctioneer hiring-man bill-poster canvasman groom rider thief smuggler spy scout salvager mate digger man"
   },
   "sitting-lancelot": {
@@ -10836,6 +10936,7 @@
    "age": "adult",
    "station": "martial",
    "face": 35,
+   "gaze": "left",
    "callings": "knight soldier champion duellist fencing-master cavalier commander lieutenant officer guard guardsman mercenary sellsword sergeant corporal marshal master-at-arms man-at-arms deserter swordsman"
   },
   "sitting-lyrist": {
@@ -10846,6 +10947,7 @@
    "age": "old",
    "station": "player",
    "face": 32,
+   "gaze": "right",
    "callings": "lyrist musician bandmaster harper bard minstrel singer composer songwriter poet laureate troubadour balladeer ballad-singer storyteller performer entertainer player actor actor-manager tragedian"
   },
   "sitting-melancholy": {
@@ -10856,6 +10958,7 @@
    "age": "young",
    "station": "learned",
    "face": 33,
+   "gaze": "left",
    "callings": "student poet scholar clerk copyist scribe secretary writer author playwright philosopher notary tutor teller tally-clerk accountant bookkeeper book-keeper reader nephew brother son lover suitor contemplative translator astronomer mathematician curate acolyte apprentice exile convalescent undertaker"
   },
   "sitting-mercy": {
@@ -10866,6 +10969,7 @@
    "age": "adult",
    "station": "labouring",
    "face": 27,
+   "gaze": "right",
    "callings": "healer barber almoner hospitaller innkeeper ferryman ferry-keeper porter carrier carter wagoner baker cook farmer shepherd fishmonger eel-catcher fisherman fisher boatman salvager hedger gardener orchardist cobbler hiring-man groom caretaker sexton neighbour neighbor father man"
   },
   "sitting-merlin": {
@@ -10876,6 +10980,7 @@
    "age": "old",
    "station": "learned",
    "face": 34,
+   "gaze": "viewer",
    "callings": "wizard magus mage sorcerer enchanter conjurer illusionist druid sage seer diviner prophet astrologer mystic hermit storyteller teller chronicler historian philosopher counsellor advisor teacher schoolmaster naturalist alchemist reader grandfather showman clown jester entertainer actor-manager"
   },
   "sitting-nobleman": {
@@ -10886,6 +10991,7 @@
    "age": "young",
    "station": "high",
    "face": 23,
+   "gaze": "right",
    "callings": "nobleman noble lord viscount heir squire gentleman courtier aristocrat marquis count baron cavalier bridegroom suitor dandy prince baronet"
   },
   "sitting-odysseus": {
@@ -10896,6 +11002,7 @@
    "age": "adult",
    "station": "middling",
    "face": 30,
+   "gaze": "right",
    "callings": "sailor mariner navigator pilot mate bosun steersman helmsman shipowner harbour-master boatman ferryman fisherman fisher harpooner whaler salvager wrecker smuggler castaway traveller traveler wanderer explorer adventurer merchant trader guide exile storyteller caravaner widower husband"
   },
   "sitting-percival": {
@@ -10906,6 +11013,7 @@
    "age": "young",
    "station": "labouring",
    "face": 29,
+   "gaze": "right",
    "callings": "squire page lad boy son nephew brother youth apprentice farmer shepherd herdsman hunter archer guard soldier forester ranger gamekeeper woodcutter hedger digger chain-man footman groom porter runner pilgrim adventurer traveller traveler"
   },
   "sitting-poverty": {
@@ -10916,6 +11024,7 @@
    "age": "old",
    "station": "labouring",
    "face": 26,
+   "gaze": "right",
    "callings": "beggar pauper almsman vagabond vagrant drifter hermit labourer laborer hedger digger sexton gravedigger ragpicker rag-man tinker mender cobbler pedlar peddler woodcutter charcoal-burner peat-cutter reed-cutter watchman debtor miser exile herdsman fisherman canvasman teller man"
   },
   "sitting-prudence": {
@@ -10926,6 +11035,7 @@
    "age": "adult",
    "station": "middling",
    "face": 26,
+   "gaze": "right",
    "callings": "merchant banker broker factor agent steward lawyer notary clerk accountant bookkeeper book-keeper treasurer bailiff reeve collector tax-collector tally-clerk moneylender money-changer inspector examiner surveyor bookseller printer spy informant conspirator proprietor dealer councillor alderman horse-dealer"
   },
   "sitting-temperance": {
@@ -10936,6 +11046,7 @@
    "age": "adult",
    "station": "learned",
    "face": 27,
+   "gaze": "left",
    "callings": "physician surgeon apothecary barber teacher schoolmaster tutor chaplain curate deacon parson vicar priest prior scholar librarian archivist clerk copyist scribe bookbinder mathematician astronomer steward clockmaker instrument-maker tailor weaver secretary reader"
   },
   "sitting-tristan": {
@@ -10946,6 +11057,7 @@
    "age": "young",
    "station": "middling",
    "face": 32,
+   "gaze": "right",
    "callings": "courier envoy herald crier adventurer traveller traveler sailor mariner mate boatman lover suitor sweetheart bridegroom poet troubadour singer actor player tragedian tumbler gallant swashbuckler gambler huntsman hunter falconer brother nephew son apprentice brewer dyer"
   },
   "sitting-wisdom": {
@@ -10956,7 +11068,1512 @@
    "age": "old",
    "station": "learned",
    "face": 28,
+   "gaze": "viewer",
    "callings": "sage scholar philosopher judge magistrate librarian archivist historian teacher professor elder councillor counsellor advisor chancellor treasurer banker notary theologian abbot prior bishop priest mathematician astronomer physician bookseller reader reeve marshal"
+  },
+  "sitting-achilles": {
+   "form": "portrait",
+   "shows": "proud young man with tawny hair in a bronze breastplate and a red cloak, seated, a bronze helmet in his hand, looking up to the right",
+   "era": "early",
+   "sex": "man",
+   "age": "young",
+   "station": "martial",
+   "face": 28,
+   "gaze": "right",
+   "callings": "champion warrior fighter gladiator athlete captain commander knight hero crusader swordsman swashbuckler duellist deserter mercenary sellsword soldier lieutenant avenger wrestler"
+  },
+  "sitting-agamemnon": {
+   "form": "portrait",
+   "shows": "dark-bearded man in a gold circlet, a bronze breastplate and a purple cloak, standing, a tall staff in his hand, looking off to the left",
+   "era": "early",
+   "sex": "man",
+   "age": "adult",
+   "station": "high",
+   "face": 30,
+   "gaze": "left",
+   "near": [
+    28,
+    2,
+    69
+   ],
+   "callings": "commander overlord lord regent governor marshal general castellan burgrave duke warden captain admiral chief sovereign monarch king"
+  },
+  "sitting-aglaea": {
+   "form": "portrait",
+   "shows": "dark-haired young woman in white satin and a gold mantle, standing, looking back over her shoulder to the left",
+   "era": "early",
+   "sex": "woman",
+   "age": "young",
+   "station": "high",
+   "face": 31,
+   "gaze": "left",
+   "near": [
+    33,
+    0,
+    62
+   ],
+   "callings": "bride maiden muse model betrothed lady noblewoman heiress heir dancer sweetheart daughter actress enchantress courtesan"
+  },
+  "sitting-ajax": {
+   "form": "portrait",
+   "shows": "big dark-bearded man in a bronze breastplate over a red tunic and a grey cloak, seated, his arm on a tall shield, looking off to the left",
+   "era": "early",
+   "sex": "man",
+   "age": "adult",
+   "station": "martial",
+   "face": 30,
+   "gaze": "left",
+   "near": [
+    23,
+    7,
+    69
+   ],
+   "callings": "warrior champion fighter gladiator wrestler guard guardsman defender door-ward veteran sergeant bully soldier man-at-arms gatekeeper warden mercenary spearman"
+  },
+  "sitting-alazon": {
+   "form": "portrait",
+   "shows": "dark-skinned man with black curls and a black beard in a steel breastplate and shoulder armour edged in gold over dark red and olive breeches, seated, a hand on his knee, looking down to the right",
+   "era": "early",
+   "sex": "man",
+   "age": "adult",
+   "station": "martial",
+   "face": 33,
+   "gaze": "right",
+   "callings": "soldier guard guardsman sergeant corporal commander champion knight marshal lieutenant officer mercenary sellsword warrior fighter defender gladiator man-at-arms master-at-arms halberdier warden watchman door-ward gatekeeper lookout veteran captain swashbuckler duellist gambler adventurer"
+  },
+  "sitting-alecto": {
+   "form": "portrait",
+   "shows": "wild-haired woman in a torn brown dress and a red mantle, standing, her fists closed, looking back to the right",
+   "era": "early",
+   "sex": "woman",
+   "age": "adult",
+   "station": "labouring",
+   "face": 31,
+   "gaze": "right",
+   "near": [
+    5,
+    5,
+    62
+   ],
+   "callings": "avenger outcast exile beggar vagabond vagrant agitator brigand bandit robber outlaw witch wretch fugitive refugee highwaywoman"
+  },
+  "sitting-andromache": {
+   "form": "portrait",
+   "shows": "dark-haired woman in a pale veil, an ochre bodice and an olive cloak, seated, her hands together, looking down to the left",
+   "era": "early",
+   "sex": "woman",
+   "age": "adult",
+   "station": "middling",
+   "face": 42,
+   "gaze": "left",
+   "callings": "widow mother wife matron mourner petitioner sister exile refugee lady gentlewoman companion nurse housekeeper weaver seamstress almoneress lay-sister woman"
+  },
+  "sitting-antigone": {
+   "form": "portrait",
+   "shows": "young dark-haired woman in a grey-blue cloak over a pale gown, seated, a hand at her breast, looking up to the left",
+   "era": "early",
+   "sex": "woman",
+   "age": "young",
+   "station": "religious",
+   "face": 34,
+   "gaze": "left",
+   "callings": "novice sister acolyte pilgrim penitent votary convert mourner daughter niece maiden claimant petitioner defender deaconess lay-sister nun postulant"
+  },
+  "sitting-archer": {
+   "form": "portrait",
+   "shows": "young dark-skinned man with black curls in a green tunic and a leather strap, seated, a longbow in one hand and an arrow in the other, looking off to the left",
+   "era": "early",
+   "sex": "man",
+   "age": "young",
+   "station": "martial",
+   "face": 39,
+   "gaze": "left",
+   "callings": "archer hunter huntsman ranger tracker trapper forester gamekeeper poacher lookout scout pathfinder guide woodsman soldier guard outlaw"
+  },
+  "sitting-armorer": {
+   "form": "portrait",
+   "shows": "sturdy woman with greying hair in a blue work shirt and a leather apron, seated, a hammer in her hand and a steel shoulder on her knee, looking out",
+   "era": "early",
+   "sex": "woman",
+   "age": "adult",
+   "station": "labouring",
+   "face": 31,
+   "gaze": "viewer",
+   "callings": "armourer smith blacksmith farrier ironmonger locksmith coppersmith smelter founder harness-maker cooper artificer mechanic knife-grinder wheelwright foreman stonecutter silversmith artisan"
+  },
+  "sitting-atropos": {
+   "form": "portrait",
+   "shows": "old white-haired woman in a brown veil, a black gown and a dark red cloak, seated, a thread in one hand and shears in the other, looking down to the left",
+   "era": "early",
+   "sex": "woman",
+   "age": "old",
+   "station": "religious",
+   "face": 36,
+   "gaze": "left",
+   "callings": "spinner seamstress needlewoman crone wise-woman seer sibyl oracle layer-out grave-keeper undertaker witch tailor weaver soothsayer dressmaker mender grandmother"
+  },
+  "sitting-beauty": {
+   "form": "portrait",
+   "shows": "young woman with loosely tied brown hair in a dark red velvet gown, a rose in her hand, looking down at it",
+   "era": "early",
+   "sex": "woman",
+   "age": "young",
+   "station": "high",
+   "face": 24,
+   "gaze": "right",
+   "callings": "lady noblewoman maiden bride betrothed sweetheart lover heiress heir countess viscountess gentlewoman florist flower-seller courtesan muse model perfumer debtor daughter"
+  },
+  "sitting-calliope": {
+   "form": "portrait",
+   "shows": "greying woman in a wine-red mantle over a grey gown, seated, an open book on her knee and an arm held out, looking up to the left",
+   "era": "early",
+   "sex": "woman",
+   "age": "adult",
+   "station": "artist",
+   "face": 29,
+   "gaze": "left",
+   "near": [
+    3,
+    10,
+    78
+   ],
+   "callings": "poet orator storyteller speaker laureate songwriter playwright rhetorician chronicler prima-donna tragedian writer author teacher philosopher prophetess"
+  },
+  "sitting-captain": {
+   "form": "portrait",
+   "shows": "dark-skinned man with a greying beard in a steel gorget, a red coat and a grey cloak, seated, a gloved hand held out, smiling",
+   "era": "early",
+   "sex": "man",
+   "age": "adult",
+   "station": "martial",
+   "face": 44,
+   "gaze": "viewer",
+   "callings": "captain commander officer lieutenant marshal castellan admiral ensign master-at-arms drill-master sergeant harbour-master constable sheriff negotiator caravaner veteran guildmaster"
+  },
+  "sitting-cavalryman": {
+   "form": "portrait",
+   "shows": "brown-haired man with a short beard in a steel breastplate, a pale scarf and a dark blue cloak, seated, reins in his hand, looking off to the left",
+   "era": "early",
+   "sex": "man",
+   "age": "adult",
+   "station": "martial",
+   "face": 34,
+   "gaze": "left",
+   "callings": "cavalier rider lancer knight horse-dealer horse-keeper courier messenger officer lieutenant captain soldier groom gallant swordsman crusader adventurer"
+  },
+  "sitting-clio": {
+   "form": "portrait",
+   "shows": "old brown-skinned woman with short grey hair in a russet gown and an olive shawl, seated, writing on a scroll, looking down at it",
+   "era": "early",
+   "sex": "woman",
+   "age": "old",
+   "station": "learned",
+   "face": 34,
+   "gaze": "left",
+   "callings": "historian chronicler annalist archivist scribe copyist librarian antiquary antiquarian writer author scholar registrar clerk secretary notary encyclopedist translator letter-writer"
+  },
+  "sitting-clotho": {
+   "form": "portrait",
+   "shows": "dark-haired young woman in a pale shift and a rust shawl, seated barefoot, spinning, looking up at the thread",
+   "era": "early",
+   "sex": "woman",
+   "age": "young",
+   "station": "labouring",
+   "face": 29,
+   "gaze": "right",
+   "near": [
+    3,
+    12,
+    78
+   ],
+   "callings": "spinner weaver knitter maid daughter maiden dyer wool-woman servant goose-girl villager lacemaker silk-gatherer apprentice needleworker embroiderer"
+  },
+  "sitting-clytemnestra": {
+   "form": "portrait",
+   "shows": "woman with red hair in a gold fillet, a cream gown and a purple cloak edged in gold, seated, her hands in her lap, looking out hard",
+   "era": "early",
+   "sex": "woman",
+   "age": "adult",
+   "station": "high",
+   "face": 41,
+   "gaze": "viewer",
+   "callings": "queen regent duchess countess margravine baroness dowager sovereign lady chatelaine empress consort overlord matriarch conspirator poisoner patroness widow"
+  },
+  "sitting-courage": {
+   "form": "portrait",
+   "shows": "young woman with auburn hair in a laced brown leather jerkin and rolled linen sleeves, standing, a hand on the sword at her hip, looking up to the right",
+   "era": "early",
+   "sex": "woman",
+   "age": "young",
+   "station": "martial",
+   "face": 10,
+   "gaze": "right",
+   "callings": "adventurer swashbuckler fighter duellist swordsman mercenary sellsword rider scout explorer champion caravaner guard guardswoman highwaywoman pirate outlaw defender"
+  },
+  "sitting-courier": {
+   "form": "portrait",
+   "shows": "young man with dark curls in a rust-red hooded cape, seated, a satchel on his shoulder and a sealed letter in his hand, looking warily to the left",
+   "era": "early",
+   "sex": "man",
+   "age": "young",
+   "station": "middling",
+   "face": 41,
+   "gaze": "left",
+   "callings": "courier messenger runner letter-carrier envoy emissary go-between footman page carrier smuggler spy informant fixer cutpurse thief student traveller traveler"
+  },
+  "sitting-crossbowwoman": {
+   "form": "portrait",
+   "shows": "greying woman in a grey headcloth, an ochre quilted coat and a green cloak, seated, a crossbow across her lap, looking down to the right",
+   "era": "early",
+   "sex": "woman",
+   "age": "adult",
+   "station": "martial",
+   "face": 42,
+   "gaze": "right",
+   "callings": "archer guard guardswoman watchman lookout huntress hunter gamekeeper trapper soldier veteran mercenary sellsword sergeant caravaner gatekeeper raider defender"
+  },
+  "sitting-dike": {
+   "form": "portrait",
+   "shows": "dark-haired young woman in a black gown and a brown sash, standing, a pair of scales in her hand, looking out",
+   "era": "early",
+   "sex": "woman",
+   "age": "young",
+   "station": "learned",
+   "face": 30,
+   "gaze": "viewer",
+   "near": [
+    17,
+    2,
+    66
+   ],
+   "callings": "judge magistrate jurist lawyer assessor examiner advocate money-changer tally-clerk tally-hand alnager inspector juror appraiser investigator inquisitor"
+  },
+  "sitting-diomedes": {
+   "form": "portrait",
+   "shows": "dark-bearded man in a coat of bronze scales, a red tunic and a grey cloak, standing, a helmet in his hand and a sword at his side, looking down to the left",
+   "era": "early",
+   "sex": "man",
+   "age": "adult",
+   "station": "martial",
+   "face": 30,
+   "gaze": "left",
+   "near": [
+    21,
+    3,
+    69
+   ],
+   "callings": "warrior champion soldier commander fighter captain guard man-at-arms raider crusader swordsman gladiator officer lieutenant sergeant avenger spearman"
+  },
+  "sitting-drummer": {
+   "form": "portrait",
+   "shows": "smiling young brown-skinned woman with short curls in a red coat, seated, a drum in her lap and the sticks in her hand, looking up to the right",
+   "era": "early",
+   "sex": "woman",
+   "age": "young",
+   "station": "player",
+   "face": 37,
+   "gaze": "right",
+   "callings": "drummer player entertainer performer musician bandmaster busker juggler tumbler acrobat trumpeter fifer town-crier crier reveller comedian apprentice ensign"
+  },
+  "sitting-eirene": {
+   "form": "portrait",
+   "shows": "young woman in a pale veil and a rose gown, seated, a sleeping child in her arms and an olive branch in her hand, looking down at the child",
+   "era": "early",
+   "sex": "woman",
+   "age": "young",
+   "station": "middling",
+   "face": 38,
+   "gaze": "left",
+   "callings": "mother nurse wife goodwife midwife nourisher matron villager sister aunt"
+  },
+  "sitting-electra": {
+   "form": "portrait",
+   "shows": "young woman with loose dark red hair in a dull purple cloak over a grey gown, seated, a cloth held tight in her hands, looking out hard",
+   "era": "early",
+   "sex": "woman",
+   "age": "young",
+   "station": "middling",
+   "face": 42,
+   "gaze": "viewer",
+   "callings": "avenger daughter sister mourner orphan claimant conspirator agitator exile ward niece foundling complainant servant maid witness runner"
+  },
+  "sitting-engineer": {
+   "form": "portrait",
+   "shows": "greying man with a short beard in a blue work coat and a leather apron, seated, dividers in his hand and a plan on his knee, looking down at it",
+   "era": "early",
+   "sex": "man",
+   "age": "adult",
+   "station": "learned",
+   "face": 47,
+   "gaze": "right",
+   "callings": "engineer architect surveyor prior-surveyor mapmaker cartographer builder mason millwright mechanic inventor artificer clockmaker shipwright mathematician instrument-maker geologist foreman draughtsman"
+  },
+  "sitting-erato": {
+   "form": "portrait",
+   "shows": "dark-haired young woman in a pale gown and a plum mantle, seated, a lyre on her knee, looking down at it",
+   "era": "early",
+   "sex": "woman",
+   "age": "young",
+   "station": "artist",
+   "face": 31,
+   "gaze": "right",
+   "near": [
+    0,
+    19,
+    72
+   ],
+   "callings": "lyrist harper singer poet minstrel musician songwriter lover muse troubadour balladeer lutenist"
+  },
+  "sitting-eunomia": {
+   "form": "portrait",
+   "shows": "old brown-skinned woman with grey hair gathered up in a grey gown and an ochre mantle, seated, setting papers in order, looking down at them",
+   "era": "early",
+   "sex": "woman",
+   "age": "old",
+   "station": "learned",
+   "face": 39,
+   "gaze": "right",
+   "callings": "archivist registrar clerk book-keeper bookkeeper secretary magistrate steward councillor alderwoman accountant treasurer librarian lawyer teacher administrator schoolmistress abbess"
+  },
+  "sitting-euphrosyne": {
+   "form": "portrait",
+   "shows": "laughing young brown-skinned woman with dark curls in a rust gown with rolled sleeves, seated, a hand held out, looking off to the right",
+   "era": "early",
+   "sex": "woman",
+   "age": "young",
+   "station": "player",
+   "face": 29,
+   "gaze": "right",
+   "near": [
+    5,
+    3,
+    78
+   ],
+   "callings": "entertainer hostess reveller barmaid innkeeper alewife landlady tavern-maid comedian companion gossip matchmaker cook player storyteller"
+  },
+  "sitting-euterpe": {
+   "form": "portrait",
+   "shows": "young woman with red hair in a green gown and a russet sash, standing, playing a pipe, looking down along it",
+   "era": "early",
+   "sex": "woman",
+   "age": "young",
+   "station": "player",
+   "face": 30,
+   "gaze": "right",
+   "near": [
+    1,
+    11,
+    66
+   ],
+   "callings": "piper fifer musician player minstrel shepherd goatherd performer busker instrument-maker apprentice"
+  },
+  "sitting-follower": {
+   "form": "portrait",
+   "shows": "smiling brown-skinned woman in a grey headcloth, a patched shawl and an apron, seated, sewing, looking aside to the right",
+   "era": "early",
+   "sex": "woman",
+   "age": "adult",
+   "station": "labouring",
+   "face": 40,
+   "gaze": "right",
+   "callings": "seamstress laundress washerwoman needlewoman mender cook goodwife wife mother nurse servant quilter knitter housewife neighbour neighbor pedlar peddler cleaner villager"
+  },
+  "sitting-general": {
+   "form": "portrait",
+   "shows": "old brown-skinned woman with grey braids gathered up in a steel gorget, a dark blue coat and a wine-red cloak, seated, a tied book in her hand, looking out hard",
+   "era": "early",
+   "sex": "woman",
+   "age": "old",
+   "station": "martial",
+   "face": 32,
+   "gaze": "viewer",
+   "callings": "general commander marshal strategist admiral castellan regent governor captain officer veteran magistrate mayor chancellor counsellor warden matriarch sheriff"
+  },
+  "sitting-guard": {
+   "form": "portrait",
+   "shows": "broad man with a red beard in a steel helmet, an ochre quilted coat and a green cloak, seated, a round shield on his arm, looking off to the right",
+   "era": "early",
+   "sex": "man",
+   "age": "adult",
+   "station": "martial",
+   "face": 40,
+   "gaze": "right",
+   "callings": "guard guardsman watchman gatekeeper door-ward jailer sergeant soldier warden bailiff-man constable halberdier levyman veteran defender beadle porter man-at-arms"
+  },
+  "sitting-hecuba": {
+   "form": "portrait",
+   "shows": "old grey-haired woman in a pale veil and a dark blue cloak edged in wine, seated, a hand at her breast, looking off to the left",
+   "era": "early",
+   "sex": "woman",
+   "age": "old",
+   "station": "high",
+   "face": 35,
+   "gaze": "left",
+   "callings": "dowager matriarch queen widow grandmother mourner great-grandmother exile lady noblewoman seer abbess anchoress matron keener prophetess prioress"
+  },
+  "sitting-helen": {
+   "form": "portrait",
+   "shows": "auburn-haired young woman in a pale veil, a rose gown and a wine-red cloak, seated, a hand at her cloak, looking out coolly",
+   "era": "early",
+   "sex": "woman",
+   "age": "young",
+   "station": "high",
+   "face": 29,
+   "gaze": "viewer",
+   "callings": "lady noblewoman consort princess duchess countess marquise bride betrothed heiress courtesan enchantress gentlewoman queen wife lover viscountess lady-in-waiting"
+  },
+  "sitting-ismene": {
+   "form": "portrait",
+   "shows": "young brown-haired woman in a cream veil, an ochre gown and an olive cloak, seated, her hands crossed on her knee, looking down sadly to the left",
+   "era": "early",
+   "sex": "woman",
+   "age": "young",
+   "station": "middling",
+   "face": 42,
+   "gaze": "left",
+   "callings": "sister daughter mourner novice companion maid lay-sister niece ward seamstress maiden convalescent penitent pilgrim nurse servant refugee"
+  },
+  "sitting-knight": {
+   "form": "portrait",
+   "shows": "woman with dark red hair in plate armour and a dark blue cloak, seated, her hand on the helmet at her knee, looking out",
+   "era": "early",
+   "sex": "woman",
+   "age": "adult",
+   "station": "martial",
+   "face": 35,
+   "gaze": "viewer",
+   "callings": "knight paladin champion crusader templar commander captain officer defender warrior castellan warden marshal baroness master-at-arms guardswoman lieutenant"
+  },
+  "sitting-lachesis": {
+   "form": "portrait",
+   "shows": "grey-haired woman in a blue-grey gown and mantle, standing, a thread drawn out between her hands, looking along it to the right",
+   "era": "early",
+   "sex": "woman",
+   "age": "adult",
+   "station": "labouring",
+   "face": 24,
+   "gaze": "right",
+   "near": [
+    6,
+    0,
+    72
+   ],
+   "callings": "spinner weaver surveyor chain-man draper clothier ropemaker lacemaker seamstress alnager wool-woman dressmaker seer"
+  },
+  "sitting-love": {
+   "form": "portrait",
+   "shows": "man with grey hair and a grey beard in a red cloak, a hand laid on his breast, looking down to the left",
+   "era": "early",
+   "sex": "man",
+   "age": "adult",
+   "station": "religious",
+   "face": 20,
+   "gaze": "left",
+   "callings": "friar monk priest almoner hermit penitent chaplain confessor missionary preacher hospitaller ascetic pilgrim father widower mystic contemplative patriarch"
+  },
+  "sitting-megaera": {
+   "form": "portrait",
+   "shows": "wild-haired dark young woman in an olive gown, seated, drawn in on herself, looking warily to the left",
+   "era": "early",
+   "sex": "woman",
+   "age": "young",
+   "station": "labouring",
+   "face": 35,
+   "gaze": "left",
+   "callings": "outcast fugitive thief beggar prisoner conspirator vagrant spy cutpurse witch poisoner runaway refugee wretch exile orphan"
+  },
+  "sitting-melpomene": {
+   "form": "portrait",
+   "shows": "old white-haired woman in a black veil, a black gown and a dark red mantle, seated, a mask in her hand, looking down to the left",
+   "era": "early",
+   "sex": "woman",
+   "age": "old",
+   "station": "artist",
+   "face": 42,
+   "gaze": "left",
+   "callings": "tragedian mourner keener actress widow medium crone wardrobe-mistress prophetess layer-out grandmother visionary soothsayer"
+  },
+  "sitting-menelaus": {
+   "form": "portrait",
+   "shows": "man with red hair and a red beard in a bronze breastplate and a red cloak banded in gold, seated, his hands crossed on his knee, looking out hard",
+   "era": "early",
+   "sex": "man",
+   "age": "adult",
+   "station": "high",
+   "face": 30,
+   "gaze": "viewer",
+   "callings": "lord commander baron regent governor captain warrior champion knight warden castellan marshal baronet overlord husband landowner earl"
+  },
+  "sitting-mentor": {
+   "form": "portrait",
+   "shows": "man with a grey beard in a grey tunic and an ochre mantle, seated, a hand held out as he speaks, looking off to the right",
+   "era": "early",
+   "sex": "man",
+   "age": "adult",
+   "station": "learned",
+   "face": 34,
+   "gaze": "right",
+   "callings": "teacher tutor philosopher counsellor advisor sage master schoolmaster orator speaker elder priest monk judge mystic guide rhetorician debater"
+  },
+  "sitting-mercenary": {
+   "form": "portrait",
+   "shows": "weathered man with a short greying beard in studded leather plates and a dark cloak, seated, a coin in his hand, looking sidelong",
+   "era": "early",
+   "sex": "man",
+   "age": "adult",
+   "station": "martial",
+   "face": 41,
+   "gaze": "viewer",
+   "callings": "mercenary sellsword veteran deserter guard soldier raider brigand bandit gambler caravaner bully cutthroat ruffian fighter corporal fixer debtor"
+  },
+  "sitting-nestor": {
+   "form": "portrait",
+   "shows": "old man with a long white beard in a dark blue cloak over an ochre tunic, seated, his hands on his staff, looking out",
+   "era": "early",
+   "sex": "man",
+   "age": "old",
+   "station": "learned",
+   "face": 34,
+   "gaze": "viewer",
+   "callings": "elder patriarch sage counsellor councillor grandfather advisor druid hermit philosopher storyteller magus prophet seer pilgrim keeper wizard veteran"
+  },
+  "sitting-nobility": {
+   "form": "portrait",
+   "shows": "dark-skinned man with a short greying beard in dark blue velvet and a gold chain, seated, a hand on his knee, looking down to the left",
+   "era": "early",
+   "sex": "man",
+   "age": "adult",
+   "station": "high",
+   "face": 17,
+   "gaze": "left",
+   "callings": "lord nobleman noble aristocrat count baron marquis viscount earl gentleman magnate banker financier patron benefactor statesman councillor landowner minister castellan"
+  },
+  "sitting-orestes": {
+   "form": "portrait",
+   "shows": "young man with red-brown curls and a short beard in a cream tunic and a dark blue cloak, seated, his arms held close, looking back to the right",
+   "era": "early",
+   "sex": "man",
+   "age": "young",
+   "station": "middling",
+   "face": 41,
+   "gaze": "right",
+   "callings": "exile fugitive outcast refugee wanderer avenger prisoner deserter penitent pilgrim runaway son brother conspirator witness convalescent thief vagabond"
+  },
+  "sitting-paris": {
+   "form": "portrait",
+   "shows": "smiling young man with dark curls in a teal cloak and a pale tunic, seated, a bow in his hand, looking aside to the left",
+   "era": "early",
+   "sex": "man",
+   "age": "young",
+   "station": "high",
+   "face": 30,
+   "gaze": "left",
+   "callings": "gallant lover archer hunter suitor falconer dandy shepherd huntsman courtier adventurer sweetheart gambler herdsman bard libertine"
+  },
+  "sitting-patroclus": {
+   "form": "portrait",
+   "shows": "young man with thick red-brown curls and a short beard in a linen tunic and a wine-red cloak, seated, a bandage in his hands, looking down to the right",
+   "era": "early",
+   "sex": "man",
+   "age": "young",
+   "station": "middling",
+   "face": 36,
+   "gaze": "right",
+   "callings": "companion medic healer surgeon physician brother squire nurse soldier acolyte deacon partner barber hospitaller"
+  },
+  "sitting-pikeman": {
+   "form": "portrait",
+   "shows": "ruddy young man in a steel hat, an ochre quilted coat and a brown cloak, seated, a pike in his hand, looking off to the right",
+   "era": "early",
+   "sex": "man",
+   "age": "young",
+   "station": "martial",
+   "face": 45,
+   "gaze": "right",
+   "callings": "spearman halberdier levyman soldier guard watchman gatekeeper sentry corporal lookout guardsman recruit farmer deserter lad man-at-arms"
+  },
+  "sitting-polyhymnia": {
+   "form": "portrait",
+   "shows": "old white-haired woman in a grey veil and mantle, standing, a hand at her chin, looking down to the left",
+   "era": "early",
+   "sex": "woman",
+   "age": "old",
+   "station": "religious",
+   "face": 31,
+   "gaze": "left",
+   "near": [
+    37,
+    14,
+    62
+   ],
+   "callings": "contemplative nun abbess prioress anchoress mystic priestess philosopher sister sage deaconess mourner ascetic"
+  },
+  "sitting-priam": {
+   "form": "portrait",
+   "shows": "old man with a white beard in a gold fillet, a dark red robe and an ochre mantle, seated, a hand held out and a staff in the other, looking up to the right",
+   "era": "early",
+   "sex": "man",
+   "age": "old",
+   "station": "high",
+   "face": 38,
+   "gaze": "right",
+   "callings": "patriarch lord petitioner monarch sovereign elder king regent father exile nobleman counsellor grandfather high-king duke"
+  },
+  "sitting-quartermaster": {
+   "form": "portrait",
+   "shows": "smiling dark-skinned woman with greying braids gathered up in an ochre bodice and an olive shawl, seated, writing in a ledger, looking aside to the left",
+   "era": "early",
+   "sex": "woman",
+   "age": "adult",
+   "station": "middling",
+   "face": 40,
+   "gaze": "left",
+   "callings": "steward factor book-keeper bookkeeper merchant shopkeeper accountant treasurer trader agent clerk chandler innkeeper caravaner wool-merchant grocer broker teller manager reckoner guildmistress"
+  },
+  "sitting-scout": {
+   "form": "portrait",
+   "shows": "freckled young woman with untidy brown hair in an olive hooded cloak, seated, a map in her hand and a satchel at her side, looking off to the right",
+   "era": "early",
+   "sex": "woman",
+   "age": "young",
+   "station": "martial",
+   "face": 45,
+   "gaze": "right",
+   "callings": "scout guide pathfinder tracker ranger explorer lookout huntress hunter forester runner messenger wanderer traveller traveler cartographer prospector mapmaker poacher"
+  },
+  "sitting-spy": {
+   "form": "portrait",
+   "shows": "dark-haired woman in a dark hooded cloak and a green shirt, seated, a folded paper in her hand, looking warily to the right",
+   "era": "early",
+   "sex": "woman",
+   "age": "adult",
+   "station": "middling",
+   "face": 43,
+   "gaze": "right",
+   "callings": "spy spymaster informant agent thief smuggler investigator go-between fixer conspirator inquirer cutpurse burglar emissary pickpocket courier fence deserter"
+  },
+  "sitting-squire": {
+   "form": "portrait",
+   "shows": "young man with brown hair in a blue quilted jacket and a red cloak, seated, polishing a steel gauntlet, looking up to the right",
+   "era": "early",
+   "sex": "man",
+   "age": "young",
+   "station": "martial",
+   "face": 34,
+   "gaze": "right",
+   "callings": "squire page groom apprentice ensign lad knight son armourer servant youth cavalier recruit student brother nephew cupbearer"
+  },
+  "sitting-storyteller": {
+   "form": "portrait",
+   "shows": "old dark-skinned woman with grey braids in a blue headcloth, a blue mantle and ochre sleeves, seated, her hands shaping a tale, looking off to the right",
+   "era": "early",
+   "sex": "woman",
+   "age": "old",
+   "station": "player",
+   "face": 38,
+   "gaze": "right",
+   "callings": "storyteller grandmother elder chronicler wise-woman nurse midwife balladeer sage matriarch gossip crone seer teacher villager"
+  },
+  "sitting-surgeon": {
+   "form": "portrait",
+   "shows": "man with dark curls and a short beard in a wine-red coat and a linen apron, seated, a bandage in one hand and a leather case in the other, looking off to the left",
+   "era": "early",
+   "sex": "man",
+   "age": "adult",
+   "station": "learned",
+   "face": 37,
+   "gaze": "left",
+   "callings": "surgeon physician doctor medic healer barber apothecary pharmacist hospitaller veteran butcher tailor chemist cook"
+  },
+  "sitting-swordswoman": {
+   "form": "portrait",
+   "shows": "woman with greying black hair in a teal coat and a leather collar, seated, wiping the hilt of a sword in its sheath, looking down to the right",
+   "era": "early",
+   "sex": "woman",
+   "age": "adult",
+   "station": "martial",
+   "face": 43,
+   "gaze": "right",
+   "callings": "swordsman fencing-master master-at-arms duellist guardswoman champion warrior veteran monk captain drill-master mercenary sellsword knight ascetic officer"
+  },
+  "sitting-telemachus": {
+   "form": "portrait",
+   "shows": "dark-haired young man in a pale tunic and a blue-grey cloak, standing, a staff in his hand and a bag at his side, looking off to the right",
+   "era": "early",
+   "sex": "man",
+   "age": "young",
+   "station": "middling",
+   "face": 31,
+   "gaze": "right",
+   "near": [
+    4,
+    7,
+    59
+   ],
+   "callings": "wanderer traveller traveler wayfarer pilgrim son explorer heir shepherd messenger student guide vagabond exile claimant"
+  },
+  "sitting-terpsichore": {
+   "form": "portrait",
+   "shows": "smiling young woman with dark curls in a pale blue gown and an ochre sash, dancing, looking back over her shoulder",
+   "era": "early",
+   "sex": "woman",
+   "age": "young",
+   "station": "player",
+   "face": 31,
+   "gaze": "right",
+   "near": [
+    6,
+    16,
+    59
+   ],
+   "callings": "dancer acrobat performer tumbler entertainer dancing-master actress reveller ring-girl player"
+  },
+  "sitting-thaleia": {
+   "form": "portrait",
+   "shows": "smiling dark-haired woman in a red headcloth, an ochre gown and a red mantle, seated, her cheek on her hand and a mask on her knee, looking off to the left",
+   "era": "early",
+   "sex": "woman",
+   "age": "adult",
+   "station": "player",
+   "face": 32,
+   "gaze": "left",
+   "callings": "comedian actress player jester puppeteer clown entertainer wardrobe-mistress fool showman performer barmaid gossip playwright"
+  },
+  "sitting-thalia": {
+   "form": "portrait",
+   "shows": "smiling young woman with red hair in a green gown and an ochre sash, kneeling, a sprig of white flowers in her hand, looking down to the left",
+   "era": "early",
+   "sex": "woman",
+   "age": "young",
+   "station": "labouring",
+   "face": 31,
+   "gaze": "left",
+   "callings": "gardener flower-seller florist gatherer herbalist nurserywoman milkmaid dairymaid shepherd goose-girl orchardist picker maiden sweetheart druid villager"
+  },
+  "sitting-thespian": {
+   "form": "portrait",
+   "shows": "young man with brown curls in a gold mantle, seen from behind, holding up a wreath of laurel, looking up at it",
+   "era": "early",
+   "sex": "man",
+   "age": "young",
+   "station": "player",
+   "face": 16,
+   "gaze": "right",
+   "callings": "actor tragedian player actor-manager performer orator impresario athlete poet playwright showman laureate dreamer"
+  },
+  "sitting-tisiphone": {
+   "form": "portrait",
+   "shows": "stern grey-haired woman in a dark violet mantle, standing, one arm stretched out to point, a cord in her hand, looking out",
+   "era": "early",
+   "sex": "woman",
+   "age": "old",
+   "station": "high",
+   "face": 30,
+   "gaze": "viewer",
+   "near": [
+    14,
+    1,
+    69
+   ],
+   "callings": "judge inquisitor avenger jailer prophetess matriarch magistrate overlord witch schoolmistress sibyl regent"
+  },
+  "sitting-truth": {
+   "form": "portrait",
+   "shows": "brown-haired woman in a brown cloak over a pale gown, seated, a round mirror in her hand, looking out",
+   "era": "early",
+   "sex": "woman",
+   "age": "adult",
+   "station": "learned",
+   "face": 20,
+   "gaze": "viewer",
+   "callings": "philosopher seer oracle witness investigator scholar mirror-maker teacher judge prophetess inquirer diviner historian mystic mage priestess medium"
+  },
+  "sitting-urania": {
+   "form": "portrait",
+   "shows": "dark-haired young woman in a blue gown and a grey sash, standing, one arm held up, looking up to the right",
+   "era": "early",
+   "sex": "woman",
+   "age": "young",
+   "station": "learned",
+   "face": 30,
+   "gaze": "right",
+   "near": [
+    13,
+    13,
+    47
+   ],
+   "callings": "astronomer astrologer mathematician navigator geologist student scholar mapmaker philosopher"
+  },
+  "sitting-warrior": {
+   "form": "portrait",
+   "shows": "dark-bearded man in a leather jerkin over mail and a patched grey cloak, seated, a steel hat in his lap, looking up to the right",
+   "era": "early",
+   "sex": "man",
+   "age": "adult",
+   "station": "martial",
+   "face": 40,
+   "gaze": "right",
+   "callings": "warrior veteran soldier mercenary sellsword fighter deserter guard raider caravaner brigand levyman guardsman sergeant adventurer wayfarer widower"
+  },
+  "sitting-balladeer": {
+   "form": "portrait",
+   "shows": "young woman with brown curls in a cream headcloth, a wine-red gown and an ochre shawl, seated, playing a lute and singing, looking off to the right",
+   "era": "early",
+   "sex": "woman",
+   "age": "young",
+   "station": "player",
+   "face": 35,
+   "gaze": "right",
+   "callings": "balladeer singer songwriter musician minstrel lutenist player performer entertainer troubadour busker barmaid innkeeper poet muse chorister"
+  },
+  "sitting-bannerman": {
+   "form": "portrait",
+   "shows": "dark-haired woman in a dark green coat over mail and a red cloak, seated, a folded banner of blue and ochre in her lap, looking off to the left",
+   "era": "early",
+   "sex": "woman",
+   "age": "adult",
+   "station": "martial",
+   "face": 33,
+   "gaze": "left",
+   "callings": "standard-bearer ensign soldier guardswoman officer lieutenant guard knight squire veteran crusader defender herald warden ranger captain"
+  },
+  "sitting-bard": {
+   "form": "portrait",
+   "shows": "old dark-skinned man with short white hair and a white beard in a brown cloak over an olive tunic, seated, a harp on his knee, looking out",
+   "era": "early",
+   "sex": "man",
+   "age": "old",
+   "station": "artist",
+   "face": 32,
+   "gaze": "viewer",
+   "callings": "bard harper poet storyteller singer musician songwriter balladeer elder chronicler minstrel laureate sage composer grandfather orator"
+  },
+  "sitting-cleopatra": {
+   "form": "portrait",
+   "shows": "dark-haired woman in a gold fillet and gold earrings, a teal gown and an ochre mantle, seated, looking coolly aside to the left",
+   "era": "early",
+   "sex": "woman",
+   "age": "adult",
+   "station": "high",
+   "face": 34,
+   "gaze": "left",
+   "callings": "queen empress monarch sovereign regent consort duchess enchantress countess marquise princess lady courtesan noblewoman overlord patroness"
+  },
+  "sitting-comedienne": {
+   "form": "portrait",
+   "shows": "laughing old woman in a cream headcloth, an ochre shawl and a wine-red gown, seated, a hand thrown out, looking off to the right",
+   "era": "early",
+   "sex": "woman",
+   "age": "old",
+   "station": "player",
+   "face": 41,
+   "gaze": "right",
+   "callings": "comedian player actress entertainer landlady innkeeper alewife gossip matchmaker hostess fool grandmother aunt fishwife bawd wardrobe-mistress goodwife"
+  },
+  "sitting-commander": {
+   "form": "portrait",
+   "shows": "greying man with his hair tied back in a steel breastplate and a dark blue cloak, seated, a rolled order in his hand and his chin on the other, looking off to the left",
+   "era": "early",
+   "sex": "man",
+   "age": "adult",
+   "station": "martial",
+   "face": 40,
+   "gaze": "left",
+   "callings": "commander strategist general marshal officer captain governor admiral castellan warden veteran master-at-arms lieutenant tactician counsellor constable"
+  },
+  "sitting-cook": {
+   "form": "portrait",
+   "shows": "stout man with greying curls and a beard in a rust-red apron and rolled sleeves, seated, a wooden spoon in his hand, looking out kindly",
+   "era": "early",
+   "sex": "man",
+   "age": "adult",
+   "station": "labouring",
+   "face": 35,
+   "gaze": "viewer",
+   "callings": "cook baker innkeeper butcher landlord brewer publican tavern-keeper cook-shop-keeper miller confectioner grocer cheesemonger host steward pieman"
+  },
+  "sitting-cordelia": {
+   "form": "portrait",
+   "shows": "fair-haired young woman with a long braid in a grey-green gown and a violet shawl, seated, a hand open on her knee, looking out quietly",
+   "era": "early",
+   "sex": "woman",
+   "age": "young",
+   "station": "high",
+   "face": 34,
+   "gaze": "viewer",
+   "callings": "daughter princess lady noblewoman heiress exile maiden bride gentlewoman nurse niece queen ward betrothed penitent pilgrim"
+  },
+  "sitting-dancer": {
+   "form": "portrait",
+   "shows": "dark-skinned young woman with her curls pinned up in a white blouse, a red skirt and a violet sash, dancing, an arm raised, looking down to the left",
+   "era": "early",
+   "sex": "woman",
+   "age": "young",
+   "station": "player",
+   "face": 42,
+   "gaze": "left",
+   "callings": "dancer performer acrobat entertainer tumbler dancing-master player ring-girl reveller actress juggler courtesan barmaid busker muse"
+  },
+  "sitting-dramaturg": {
+   "form": "portrait",
+   "shows": "old man with long grey hair in a brown cloak and a grey tunic, seated, his chin on his hand and pages on his knee, looking aside to the right",
+   "era": "early",
+   "sex": "man",
+   "age": "old",
+   "station": "artist",
+   "face": 42,
+   "gaze": "right",
+   "callings": "playwright writer author critic editor poet dramatist scholar philosopher translator teacher novelist impresario librettist reader censor"
+  },
+  "sitting-eiron": {
+   "form": "portrait",
+   "shows": "wry man with short greying hair and a beard in a grey tunic and a blue-green mantle, seated, a hand raised as if to disclaim, looking out",
+   "era": "early",
+   "sex": "man",
+   "age": "adult",
+   "station": "learned",
+   "face": 38,
+   "gaze": "viewer",
+   "callings": "philosopher skeptic rhetorician debater teacher comedian advocate satirist tutor critic witness heretic advisor gossip lodger barber"
+  },
+  "sitting-gertrude": {
+   "form": "portrait",
+   "shows": "woman with fair greying hair in a wine-red gown and a rust shawl, seated, a hand at her cloak, looking down to the left",
+   "era": "early",
+   "sex": "woman",
+   "age": "adult",
+   "station": "high",
+   "face": 38,
+   "gaze": "left",
+   "callings": "queen widow dowager mother lady noblewoman matron duchess countess consort chatelaine mourner wife aunt matriarch"
+  },
+  "sitting-halberdier": {
+   "form": "portrait",
+   "shows": "dark-bearded man in a steel hat and a breastplate over an ochre quilted coat, seated, a halberd in his hand, looking out",
+   "era": "early",
+   "sex": "man",
+   "age": "adult",
+   "station": "martial",
+   "face": 40,
+   "gaze": "viewer",
+   "callings": "halberdier guard guardsman watchman gatekeeper sergeant soldier door-ward man-at-arms jailer constable levyman corporal defender porter castellan"
+  },
+  "sitting-helena": {
+   "form": "portrait",
+   "shows": "young woman with a long fair braid in a blue-grey gown and a violet shawl, standing, a hand held out open, looking up to the right",
+   "era": "early",
+   "sex": "woman",
+   "age": "young",
+   "station": "middling",
+   "face": 32,
+   "gaze": "right",
+   "callings": "lover maiden petitioner sweetheart daughter suitor companion orphan ward lady friend student dreamer votary betrothed"
+  },
+  "sitting-hermia": {
+   "form": "portrait",
+   "shows": "young woman with dark curls in a red gown and a green cloak, seated, her arms folded, looking out in defiance",
+   "era": "early",
+   "sex": "woman",
+   "age": "young",
+   "station": "middling",
+   "face": 35,
+   "gaze": "viewer",
+   "callings": "lover daughter maiden runaway sweetheart barmaid niece bride betrothed adventurer gambler fishwife market-woman seamstress gentlewoman"
+  },
+  "sitting-hermione": {
+   "form": "portrait",
+   "shows": "woman with dark hair greying at the temple in a cream gown and a blue mantle, standing, a hand held open, looking out steadily",
+   "era": "early",
+   "sex": "woman",
+   "age": "adult",
+   "station": "high",
+   "face": 33,
+   "gaze": "viewer",
+   "callings": "queen matron lady noblewoman priestess abbess wife mother magistrate consort widow judge patroness prioress penitent"
+  },
+  "sitting-imogen": {
+   "form": "portrait",
+   "shows": "young woman with short chestnut curls in a russet jacket and a blue cloak, seated, an arm on her knee, looking out",
+   "era": "early",
+   "sex": "woman",
+   "age": "young",
+   "station": "middling",
+   "face": 39,
+   "gaze": "viewer",
+   "callings": "page traveller traveler wanderer runaway exile adventurer ranger guide squire student smuggler heir lad minstrel vagabond ostler"
+  },
+  "sitting-isabella": {
+   "form": "portrait",
+   "shows": "young dark-skinned woman in a dark veil and a grey gown, seated, a hand held out as she pleads, looking out",
+   "era": "early",
+   "sex": "woman",
+   "age": "young",
+   "station": "religious",
+   "face": 39,
+   "gaze": "viewer",
+   "callings": "novice nun sister petitioner advocate deaconess almoneress postulant votary lay-sister prioress anchoress pilgrim penitent claimant"
+  },
+  "sitting-jester": {
+   "form": "portrait",
+   "shows": "young man with black curls in a red and olive cap with bells and motley, seated, a bauble in his hand and his cheek on the other, looking out",
+   "era": "early",
+   "sex": "man",
+   "age": "young",
+   "station": "player",
+   "face": 40,
+   "gaze": "viewer",
+   "callings": "jester fool clown comedian juggler tumbler entertainer player puppeteer showman joker reveller satirist mimic"
+  },
+  "sitting-juliet": {
+   "form": "portrait",
+   "shows": "young woman with loose red-brown hair in a rose gown and a plum mantle, seated, her hands crossed on her knee, looking up to the right",
+   "era": "early",
+   "sex": "woman",
+   "age": "young",
+   "station": "high",
+   "face": 27,
+   "gaze": "right",
+   "callings": "maiden betrothed bride lover sweetheart daughter heiress noblewoman lady dreamer niece princess ward muse"
+  },
+  "sitting-katherine": {
+   "form": "portrait",
+   "shows": "brown-skinned young woman with dark curls in an ochre gown and a rose shawl, seated, a hand on her hip, looking out hard",
+   "era": "early",
+   "sex": "woman",
+   "age": "young",
+   "station": "middling",
+   "face": 34,
+   "gaze": "viewer",
+   "callings": "shrew landlady innkeeper wife heiress daughter hostess merchant shopkeeper fishwife market-woman bride horse-dealer brewer alewife gentlewoman"
+  },
+  "sitting-lady-macbeth": {
+   "form": "portrait",
+   "shows": "woman with red hair pinned up in a dark red gown and a black shawl, seated, her hands wrung together, looking down to the left",
+   "era": "early",
+   "sex": "woman",
+   "age": "adult",
+   "station": "high",
+   "face": 42,
+   "gaze": "left",
+   "callings": "conspirator lady poisoner noblewoman chatelaine duchess baroness countess queen consort sleepwalker widow witch mourner usurper"
+  },
+  "sitting-lancer": {
+   "form": "portrait",
+   "shows": "brown-skinned young woman with short dark hair in a steel breastplate, a blue quilted coat and an ochre cape, seated, a lance in her hand, looking off to the left",
+   "era": "early",
+   "sex": "woman",
+   "age": "young",
+   "station": "martial",
+   "face": 32,
+   "gaze": "left",
+   "callings": "lancer spearman knight cavalier soldier guardswoman champion squire crusader officer lieutenant defender guard warrior captain"
+  },
+  "sitting-marshal": {
+   "form": "portrait",
+   "shows": "old woman with short white hair in a steel breastplate, a grey cloak and a wine-red sash, standing, a baton in her hand, looking out",
+   "era": "early",
+   "sex": "woman",
+   "age": "old",
+   "station": "martial",
+   "face": 28,
+   "gaze": "viewer",
+   "callings": "marshal general commander castellan constable governor warden captain admiral officer sheriff regent veteran matriarch master-at-arms drill-master"
+  },
+  "sitting-mime": {
+   "form": "portrait",
+   "shows": "young woman with short black hair in a cream shirt and a plum vest, seated, both hands held out open, looking up to the right",
+   "era": "early",
+   "sex": "woman",
+   "age": "young",
+   "station": "player",
+   "face": 39,
+   "gaze": "right",
+   "callings": "mime performer player acrobat dancer actress entertainer tumbler juggler puppeteer clown apprentice busker student"
+  },
+  "sitting-minstrel": {
+   "form": "portrait",
+   "shows": "ruddy balding man with a short beard in an olive coat and a rust cloak, seated, a fiddle in his hands, looking out with a smile",
+   "era": "early",
+   "sex": "man",
+   "age": "adult",
+   "station": "player",
+   "face": 41,
+   "gaze": "viewer",
+   "callings": "minstrel fiddler musician balladeer player busker singer entertainer bandmaster songwriter innkeeper performer storyteller piper reveller"
+  },
+  "sitting-miranda": {
+   "form": "portrait",
+   "shows": "young brown-skinned woman with dark curls in a cream gown and a green mantle, seated, a hand at her breast, looking up to the right in wonder",
+   "era": "early",
+   "sex": "woman",
+   "age": "young",
+   "station": "middling",
+   "face": 36,
+   "gaze": "right",
+   "callings": "maiden daughter apprentice student mage enchantress dreamer mystic islander castaway muse ward sorceress naturalist princess"
+  },
+  "sitting-nurse": {
+   "form": "portrait",
+   "shows": "young woman with dark hair under a long white veil, in a red bodice and skirt with olive sleeves, standing, one hand over the other, looking up",
+   "era": "early",
+   "sex": "woman",
+   "age": "young",
+   "station": "middling",
+   "face": 33,
+   "gaze": "right",
+   "callings": "nurse midwife governess wet-nurse bride betrothed wife novice nun postulant deaconess lay-sister acolyte votary almoner pilgrim penitent saint contemplative theologian cantor singer chorister lady gentlewoman noblewoman niece daughter sister muse guide mourner princess"
+  },
+  "sitting-ophelia": {
+   "form": "portrait",
+   "shows": "pale young woman with long loose hair in a white shift and a grey-blue shawl, seated, small white flowers in her hand, looking down to the left",
+   "era": "early",
+   "sex": "woman",
+   "age": "young",
+   "station": "middling",
+   "face": 38,
+   "gaze": "left",
+   "callings": "maiden daughter mourner herbalist orphan dreamer sister gatherer medium mystic penitent sweetheart flower-seller convalescent ward"
+  },
+  "sitting-perdita": {
+   "form": "portrait",
+   "shows": "smiling young woman with red curls in a cream headcloth, a green bodice and an ochre shawl, seated, lavender and marigolds in her hands, looking aside to the right",
+   "era": "early",
+   "sex": "woman",
+   "age": "young",
+   "station": "labouring",
+   "face": 38,
+   "gaze": "right",
+   "callings": "shepherd florist flower-seller gardener goose-girl milkmaid dairymaid herbalist gatherer villager sweetheart foundling maiden farmer orchardist"
+  },
+  "sitting-portia": {
+   "form": "portrait",
+   "shows": "dark-haired woman in an olive gown and a russet mantle, seated, a letter in one hand and the other raised as she speaks, looking out",
+   "era": "early",
+   "sex": "woman",
+   "age": "adult",
+   "station": "learned",
+   "face": 28,
+   "gaze": "viewer",
+   "callings": "advocate lawyer jurist judge magistrate heiress scholar notary negotiator gentlewoman diplomat assessor counsellor debater teacher"
+  },
+  "sitting-pretender": {
+   "form": "portrait",
+   "shows": "young man with red curls and a thin moustache in an ochre doublet and a blue cloak, standing, a hand thrown out, looking out boldly",
+   "era": "early",
+   "sex": "man",
+   "age": "young",
+   "station": "high",
+   "face": 36,
+   "gaze": "viewer",
+   "callings": "pretender claimant gallant impostor gambler charlatan courtier dandy heir libertine adventurer swashbuckler duellist actor suitor swindler"
+  },
+  "sitting-priest": {
+   "form": "portrait",
+   "shows": "man with cropped hair and a short beard in a dark blue robe, a steel gorget and a pale stole, seated, beads in one hand and a book on his knee, looking down at it",
+   "era": "early",
+   "sex": "man",
+   "age": "adult",
+   "station": "religious",
+   "face": 38,
+   "gaze": "right",
+   "callings": "priest chaplain deacon confessor friar monk crusader templar inquisitor hospitaller almoner preacher missionary canon exorcist penitent"
+  },
+  "sitting-puppeteer": {
+   "form": "portrait",
+   "shows": "greying man with his hair tied back in an olive vest and white sleeves, seated, working a puppet on its strings, looking down at it",
+   "era": "early",
+   "sex": "man",
+   "age": "adult",
+   "station": "player",
+   "face": 38,
+   "gaze": "left",
+   "callings": "puppeteer showman toymaker entertainer performer woodcarver storyteller player artificer juggler impresario fool carver uncle"
+  },
+  "sitting-reciter": {
+   "form": "portrait",
+   "shows": "man with greying curls in a blue-grey tunic and a red mantle, seated, a page in one hand and the other raised, looking off to the left",
+   "era": "early",
+   "sex": "man",
+   "age": "adult",
+   "station": "player",
+   "face": 41,
+   "gaze": "left",
+   "callings": "reciter actor poet orator player tragedian rhetorician speaker storyteller laureate performer herald teacher playwright preacher"
+  },
+  "sitting-rosalind": {
+   "form": "portrait",
+   "shows": "laughing young woman with short dark curls in an olive doublet and an ochre cloak, seated, a hand held out, looking out",
+   "era": "early",
+   "sex": "woman",
+   "age": "young",
+   "station": "high",
+   "face": 31,
+   "gaze": "viewer",
+   "callings": "heiress adventurer gallant courtier page lover ranger forester swashbuckler exile player noblewoman poet duellist wit"
+  },
+  "sitting-sapper": {
+   "form": "portrait",
+   "shows": "man with red hair and a greying beard in a leather apron and an olive cape, seated, a spade at his knee and gloves in his hand, looking out",
+   "era": "early",
+   "sex": "man",
+   "age": "adult",
+   "station": "labouring",
+   "face": 37,
+   "gaze": "viewer",
+   "callings": "sapper miner digger grave-digger mason soldier engineer quarryman labourer tunneller builder navvy ditcher foreman farmer"
+  },
+  "sitting-sentry": {
+   "form": "portrait",
+   "shows": "young man with dark curls in a dark green quilted coat, standing, a spear in the crook of his arm and a steel hat under the other, looking off to the left",
+   "era": "early",
+   "sex": "man",
+   "age": "young",
+   "station": "martial",
+   "face": 33,
+   "gaze": "left",
+   "callings": "sentry guard watchman gatekeeper lookout soldier guardsman levyman spearman recruit scout squire door-ward warden ranger"
+  },
+  "sitting-sergeant": {
+   "form": "portrait",
+   "shows": "woman with greying brown hair in a red coat over mail and a grey cloak, seated, a hand raised as she speaks, looking off to the right",
+   "era": "early",
+   "sex": "woman",
+   "age": "adult",
+   "station": "martial",
+   "face": 41,
+   "gaze": "right",
+   "callings": "sergeant veteran corporal drill-master soldier guardswoman officer captain mercenary guard master-at-arms constable commander sellsword warden"
+  },
+  "sitting-speaker": {
+   "form": "portrait",
+   "shows": "dark-haired young woman in a plum coif, a violet gown and dark red velvet sleeves, seated, a hand held out as she speaks, looking off to the right",
+   "era": "early",
+   "sex": "woman",
+   "age": "young",
+   "station": "player",
+   "face": 28,
+   "gaze": "right",
+   "callings": "storyteller balladeer singer actress player poet entertainer minstrel innkeeper hostess orator songwriter speaker performer troubadour chronicler companion governess"
+  },
+  "sitting-thisbe": {
+   "form": "portrait",
+   "shows": "young woman with a long dark braid in a wine-red gown and an ochre veil, standing, a hand at her veil, looking up to the left",
+   "era": "early",
+   "sex": "woman",
+   "age": "young",
+   "station": "middling",
+   "face": 37,
+   "gaze": "left",
+   "callings": "lover maiden daughter sweetheart mourner runaway weaver betrothed votary actress pilgrim petitioner dreamer novice"
+  },
+  "sitting-titania": {
+   "form": "portrait",
+   "shows": "brown-skinned young woman with flowers in her dark hair in a green gown and a violet mantle, seated, a hand raised, looking aside to the right",
+   "era": "early",
+   "sex": "woman",
+   "age": "young",
+   "station": "high",
+   "face": 38,
+   "gaze": "right",
+   "callings": "enchantress queen druid muse princess sorceress priestess nymph lady consort witch herbalist sovereign dreamer"
+  },
+  "sitting-tragedian": {
+   "form": "portrait",
+   "shows": "woman with loose dark hair greying at the brow in a dark gown and a wine-red mantle, seated, a hand at her throat, looking down to the left",
+   "era": "early",
+   "sex": "woman",
+   "age": "adult",
+   "station": "artist",
+   "face": 36,
+   "gaze": "left",
+   "callings": "tragedian actress prima-donna player mourner widow singer performer conspirator dowager poet exile wife noblewoman"
+  },
+  "sitting-troubadour": {
+   "form": "portrait",
+   "shows": "woman with long greying dark hair in a plum gown and a blue cloak, seated, a lute across her lap, looking up to the right",
+   "era": "early",
+   "sex": "woman",
+   "age": "adult",
+   "station": "artist",
+   "face": 39,
+   "gaze": "right",
+   "callings": "troubadour lutenist songwriter musician singer poet composer minstrel balladeer harper teacher player performer traveller traveler"
+  },
+  "sitting-trumpeter": {
+   "form": "portrait",
+   "shows": "smiling dark-haired young man in a red coat and a blue cape, seated, a brass trumpet across his knee, looking aside to the left",
+   "era": "early",
+   "sex": "man",
+   "age": "young",
+   "station": "player",
+   "face": 37,
+   "gaze": "left",
+   "callings": "trumpeter herald fifer bandmaster musician messenger town-crier crier ensign soldier player page courier squire apprentice"
+  },
+  "sitting-veteran": {
+   "form": "portrait",
+   "shows": "old man with cropped white hair and a beard in a torn red cloak and a brown coat, seated, his hands on a stick, looking out",
+   "era": "early",
+   "sex": "man",
+   "age": "old",
+   "station": "martial",
+   "face": 38,
+   "gaze": "viewer",
+   "callings": "veteran soldier pensioner beggar sergeant grandfather guard watchman wanderer vagabond wayfarer elder deserter widower innkeeper"
+  },
+  "sitting-viola": {
+   "form": "portrait",
+   "shows": "brown-skinned young woman with short dark curls in a slate-blue coat and a grey cloak, seated, a hand at her collar, looking warily to the left",
+   "era": "early",
+   "sex": "woman",
+   "age": "young",
+   "station": "middling",
+   "face": 32,
+   "gaze": "left",
+   "callings": "page messenger traveller traveler castaway go-between envoy sister exile adventurer spy student squire minstrel courier runaway"
+  },
+  "sitting-bianca": {
+   "form": "portrait",
+   "shows": "young woman with dark hair gathered up in a grey-green gown and an ochre shawl, seated, a ribbon in her fingers, looking out with half a smile",
+   "era": "early",
+   "sex": "woman",
+   "age": "young",
+   "station": "high",
+   "face": 40,
+   "gaze": "viewer",
+   "callings": "daughter heiress maiden student sister sweetheart lady betrothed companion gentlewoman niece bride seamstress weaver"
+  },
+  "sitting-celia": {
+   "form": "portrait",
+   "shows": "young woman with red-brown hair in a white shift, a rose shawl and an ochre skirt, seated, leaning forward, looking off to the right with a smile",
+   "era": "early",
+   "sex": "woman",
+   "age": "young",
+   "station": "middling",
+   "face": 39,
+   "gaze": "right",
+   "callings": "companion cousin shepherd friend sister milkmaid lady villager gossip neighbour neighbor farmer niece barmaid student"
+  },
+  "sitting-cressida": {
+   "form": "portrait",
+   "shows": "dark-skinned young woman in a violet hood, a plum gown and a rose shawl, seated, a hand holding her hood close, looking down to the right",
+   "era": "early",
+   "sex": "woman",
+   "age": "young",
+   "station": "middling",
+   "face": 39,
+   "gaze": "right",
+   "callings": "exile refugee lover go-between hostage captive informant mourner widow runaway fugitive spy daughter niece petitioner"
+  },
+  "sitting-diotima": {
+   "form": "portrait",
+   "shows": "brown-skinned old woman with white curls in a cream robe and a dark green mantle, standing, a hand lifted as she speaks, looking out",
+   "era": "early",
+   "sex": "woman",
+   "age": "old",
+   "station": "learned",
+   "face": 30,
+   "gaze": "viewer",
+   "callings": "philosopher seer teacher prophetess sage priestess oracle rhetorician orator scholar advisor counsellor mystic wise-woman"
+  },
+  "sitting-emilia": {
+   "form": "portrait",
+   "shows": "woman with greying dark hair in a blue gown and a rust mantle, seated, a hand held open, looking out hard",
+   "era": "early",
+   "sex": "woman",
+   "age": "adult",
+   "station": "middling",
+   "face": 37,
+   "gaze": "viewer",
+   "callings": "companion housekeeper witness wife lady-in-waiting landlady matron maid petitioner innkeeper servant claimant widow goodwife"
+  },
+  "sitting-hero": {
+   "form": "portrait",
+   "shows": "young woman with dark curls in a cream gown and a rose mantle, seated, her hands together, looking out gently",
+   "era": "early",
+   "sex": "woman",
+   "age": "young",
+   "station": "high",
+   "face": 39,
+   "gaze": "viewer",
+   "callings": "bride betrothed daughter maiden heiress lady sweetheart niece gentlewoman noblewoman companion novice cousin"
+  },
+  "sitting-jessica": {
+   "form": "portrait",
+   "shows": "young woman with long dark hair in a cream headcloth, a teal gown and an ochre cloak, seated, a letter in her hand, looking back over her shoulder",
+   "era": "early",
+   "sex": "woman",
+   "age": "young",
+   "station": "middling",
+   "face": 32,
+   "gaze": "viewer",
+   "callings": "runaway daughter messenger courier thief lover go-between convert smuggler traveller traveler fugitive maiden student exile"
+  },
+  "sitting-nerissa": {
+   "form": "portrait",
+   "shows": "smiling brown-skinned young woman with dark curls in a rust gown and a grey-green shawl, seated, a finger raised, looking aside to the right",
+   "era": "early",
+   "sex": "woman",
+   "age": "young",
+   "station": "middling",
+   "face": 39,
+   "gaze": "right",
+   "callings": "companion lady-in-waiting clerk maid notary hostess gossip matchmaker secretary gentlewoman barmaid storyteller shopkeeper servant"
+  },
+  "sitting-olivia": {
+   "form": "portrait",
+   "shows": "dark-haired young woman in a black veil and a plum gown, seated, a hand at her veil, looking off to the left",
+   "era": "early",
+   "sex": "woman",
+   "age": "young",
+   "station": "high",
+   "face": 32,
+   "gaze": "left",
+   "callings": "countess lady noblewoman mourner heiress viscountess widow gentlewoman chatelaine landowner margravine baroness patroness sister"
+  },
+  "sitting-paulina": {
+   "form": "portrait",
+   "shows": "old dark-skinned woman with grey curls in a dark red gown and an olive shawl, seated, a hand at her breast, looking out sternly",
+   "era": "early",
+   "sex": "woman",
+   "age": "old",
+   "station": "middling",
+   "face": 39,
+   "gaze": "viewer",
+   "callings": "matron advocate midwife counsellor governess witness housekeeper almoneress deaconess grandmother matriarch widow nurse alderwoman"
+  },
+  "sitting-regan": {
+   "form": "portrait",
+   "shows": "woman with long dark curls in an olive gown and an ochre shawl, seated, a hand lifted, looking out coolly",
+   "era": "early",
+   "sex": "woman",
+   "age": "adult",
+   "station": "high",
+   "face": 31,
+   "gaze": "viewer",
+   "callings": "duchess lady noblewoman conspirator regent countess baroness chatelaine heiress overlord consort poisoner queen enchantress"
+  },
+  "sitting-sappho": {
+   "form": "portrait",
+   "shows": "young woman with short dark curls in a dark red robe and a violet mantle, seated, a lyre in her arms, looking up to the right",
+   "era": "early",
+   "sex": "woman",
+   "age": "young",
+   "station": "artist",
+   "face": 36,
+   "gaze": "right",
+   "callings": "poet lyrist harper singer songwriter musician muse lover composer minstrel balladeer troubadour teacher laureate"
+  },
+  "sitting-volumnia": {
+   "form": "portrait",
+   "shows": "old dark-skinned woman with white hair in a cream robe and a dark blue mantle, standing, a hand held out, looking out sternly",
+   "era": "early",
+   "sex": "woman",
+   "age": "old",
+   "station": "high",
+   "face": 28,
+   "gaze": "viewer",
+   "callings": "matriarch mother dowager matron noblewoman regent magistrate stateswoman petitioner counsellor grandmother negotiator patroness senator"
   }
  }
 }

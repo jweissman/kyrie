@@ -14,9 +14,9 @@ export interface Asked { own?: string; background?: string; profession?: string;
 // years: a child's, the fewest and the most they could be, since a girl of six and one of twelve are two pictures.
 export interface Sitter { sex: 'man' | 'woman'; age?: string; station?: string; era: string; face: number;
   years?: [number, number] }
-// A sitter painted for the talk page: the callings they sit for, a space between, and what the painting shows; and
-// their people, unsaid where they are human (Likeness.people).
-export interface Sitting { callings: string; shows: string; people?: string }
+// A sitter painted for the talk page: the callings they sit for, a space between, and what the painting shows; where
+// they look, as whoever looks at the picture sees it; and their people, unsaid where they are human (Likeness.people).
+export interface Sitting { callings: string; shows: string; gaze: 'left' | 'viewer' | 'right'; people?: string }
 // Whom a painting is wanted for: as much as the world knows of them.
 export interface Wanted { sex?: 'man' | 'woman'; age?: string; stations?: string[]; concept?: string; mourning?: boolean;
   homely?: boolean;

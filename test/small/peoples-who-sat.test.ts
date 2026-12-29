@@ -20,7 +20,7 @@ const flow = (people: string) => new CreationFlow({ title: 'Streamtown', generat
 const asked = (f: CreationFlow) => f.steps().find(s => s.id === 'you')?.cards.map(c => c.id);
 
 describe('the peoples a life may be of', () => {
-  const sat = Likeness.sittings['sitting-hector']!;
+  const sat = Likeness.sittings['sitting-alazon']!;
   afterEach(() => { delete sat.people; });
   it('are those somebody has sat for, and are not asked where there is one', () => {
     expect([...CompanySitters.peoples]).toEqual(['human']);
@@ -33,8 +33,8 @@ describe('the peoples a life may be of', () => {
     expect(flow('dwarf').member.raceId).toBe('dwarf');
     const face = (raceId: string, n: number) => CompanyPortraits.member({ id: `m${n}`, name: `Kin ${n}`, raceId, classId: 'warrior' },
       { pronoun: n % 2 ? 'pron_she' : 'pron_he' })!.id;
-    expect([face('dwarf', 0), face('dwarf', 1)]).toEqual(['sitting-hector', 'sitting-hector']);
-    for (let n = 0; n < 60; n++) { expect(face('human', n)).not.toBe('sitting-hector'); }
+    expect([face('dwarf', 0), face('dwarf', 1)]).toEqual(['sitting-alazon', 'sitting-alazon']);
+    for (let n = 0; n < 60; n++) { expect(face('human', n)).not.toBe('sitting-alazon'); }
   });
   // An authored life of another people plays on in the portrait of its own people (play --as, a kept game, the play
   // service's character), and a child who comes along stays the child they were met as.
