@@ -417,6 +417,18 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
     Status: closed (29 Dec, homecoming-1229): services.kyr's buy_lot; only of rations, the one good a company runs out of
     When: M22-beta, World
 
+  @OR-13428 @P2 @defect
+  Scenario: A company does not set out under the open sky at night from a town with a bed it can pay for
+    Wanted: a thief with 204 coin was led out to the woods at midnight, past a bed the same page offered; of the
+      fifty-seven goings out of sixteen led lives, two were from such a page. At night the bed is led first, then the
+      road by day; never for what lies under the town, nor while something presses, nor where no bed can be paid for.
+      One who leaves in the evening may still arrive after dark | loop-needs-1231, 29 December
+    Spec: test/town-first.test.ts
+    In: a town come home to
+    Test: is not left by the road at night, while it has a bed the company can pay for
+    Status: closed (29 Dec, homecoming-1229): TownFirst; the aim's gold stands after it, as after a sale
+    When: M22-beta, World
+
   @OR-13188 @P1 @requirement
   Scenario: All that was found is sold to whoever here buys, in one press that says how many things and the coin
     Wanted: nine finds of 91 coin were nine presses of a warrior's homecoming (talirawe, led by the page), and a warrior
