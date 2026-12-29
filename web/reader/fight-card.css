@@ -52,7 +52,7 @@
   align-items: center; height: calc(var(--disc) + 4px); }
 .fight .fighter .worn li { position: relative; flex: none; box-sizing: border-box; width: var(--disc); height: var(--disc);
   border-radius: 50%; display: grid; place-items: center; color: var(--ground); background: var(--ivory);
-  box-shadow: 0 0 0 1.5px var(--ground); user-select: none; -webkit-touch-callout: none; cursor: help; }
+  box-shadow: 0 0 0 1.5px var(--ground); user-select: none; -webkit-touch-callout: none; cursor: pointer; }
 .fight .fighter .worn :is(.helps, .more) { color: var(--ivory); background: var(--ground); border: 1.5px solid var(--ivory); }
 .fight .fighter .worn .more { border: 0; font: 600 12.5px/1 var(--do); }
 .fight .fighter .worn-glyph { width: 78%; height: 78%; fill: none; stroke: currentColor; stroke-width: 1.6;

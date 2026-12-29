@@ -654,6 +654,8 @@ unchanged: would a player willingly make a fifth expedition?
   has a few words of its own, and the perk a life began with is told on its sheet (OR-13511).
 - **On your character's page the others of the company stand beside them, smaller:** a press on one turns the page to
   them, and the row that said "Turn to" is gone (OR-13514). Whoever is hurt has the meter there as well (OR-13517).
+- **Nothing blinks while the game works, and less waits for a hand to go over it:** a condition's words in a fight come at
+  a press, and the diamond and the faces keep still. What is left is counted, each with why (OR-13518).
 
 - **Health is a meter in its own colour, and never "7 of 12".** It is drawn only of whoever is hurt: under their figure,
   on their card, on their sheet; where nothing can be drawn a word says it, hurt, badly hurt or near death (OR-13517).

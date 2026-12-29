@@ -91,8 +91,6 @@
 .happened .notes .more-in-book { color: var(--dim); font-style: italic; }
 .scene .happened:not(.working) { padding-bottom: 18px; border-bottom: 1px solid var(--edge); }
 .working .you::after { content: ' …'; }
-.working { animation: breathe 1.4s var(--ease) infinite; }
-@keyframes breathe { 50% { opacity: .55; } }
 /* Something seen through, or a level gained: a moment set apart by the room about it, not a box (M22: the bordered card
    had been cut through by the conversation's edge), and no spotlight (the owner, 29 November: "No wavey
    lights/spotlights/etc"; OR-2510: it had come up in a pool of light). */
@@ -166,7 +164,6 @@
 .prologue-page .answers kbd { margin-left: auto; }
 .prologue-page .said { margin: 0 0 14px; font: var(--type-control); letter-spacing: .04em; color: var(--dim); }
 .prologue-page .said::before { content: '\25C6'; margin-right: 10px; color: var(--faint); font-size: 9px; vertical-align: 2px; }
-.prologue-page .said.waiting { animation: breathe 1.6s var(--ease) infinite; }
 .prologue-page .beat.outcome { margin-bottom: 18px; }
 /* A roll is told as play tells it, small, beside the words it decided. */
 .prologue-page .beat.outcome.roll { font: var(--type-note); color: var(--dim); text-shadow: none; }

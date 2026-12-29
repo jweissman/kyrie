@@ -68,7 +68,7 @@ export class LoadingPage {
   // What the engine is doing while the company sets out, step by step as it reports each beginning (M19-49): no
   // share of the whole is guessed at.
   static readonly steps = ['Drawing the world', 'Placing its people', 'Telling where you are'];
-  // The step under way breathes, so that the page is plainly alive while the engine works apart from it, and where
+  // The step under way is lit, those done are ticked as the engine reports each, and nothing blinks (OR-13518); where
   // the engine says how far through it is (so many parts of the world of so many), a thin line fills: a twenty-second
   // wait on an iPad had looked like a page that had stopped (the owner, 11 November).
   static Steps({ stage, step }: { stage: string; step?: [number, number] }) {

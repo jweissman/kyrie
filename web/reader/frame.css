@@ -255,14 +255,6 @@ html, body { overflow: hidden; }
 .creation .how { text-align: center; font: 400 14.5px/1.5 var(--do); color: var(--dim); max-width: 46em; margin: 0 auto 14px; }
 
 .creation .card:is(:hover, :focus-visible) { outline: none; }
-.creation .card:is(:hover, :focus-visible, :active)::before { display: block; }
-
-/* Chosen is the strong edge on an unchanged ground, its words and emblem at full strength; the others recede in their
-   words and emblems, never in the ground, and come back under the hand. Lit by the hand is a wash beneath the words and a
-   hair of edge, never a lighter card (the owner, 15 November: the card chosen had been the paler one, hard to read, and
-   selection felt inverted). */
-.creation .cards:has(.chosen) .card:not(.chosen) :is(.card-name, .card-line, .glyph) { opacity: .6; transition: opacity var(--quick); }
-.creation .cards:has(.chosen) .card:not(.chosen):is(:hover, :focus-visible) :is(.card-name, .card-line, .glyph) { opacity: 1; }
 
 .card .glyph { width: 48px; height: 48px; flex: none; fill: none; stroke: var(--ivory); stroke-width: 1.6;
   stroke-linecap: round; stroke-linejoin: round; transition: stroke var(--quick); }
@@ -319,7 +311,7 @@ html, body { overflow: hidden; }
 .frame > .opening:not(.title-page) > main { max-width: 62rem; margin: 0 auto; }
 .frame > .opening.loading { display: grid; place-items: center; text-align: center; }
 .loading h1 { font: 300 clamp(30px, 4vw, 48px)/1.1 var(--do); }
-.loading .stage { height: auto; color: var(--dim); font: italic 400 18px/1.5 var(--told); animation: breathe 1.6s var(--ease) infinite; }
+.loading .stage { height: auto; color: var(--dim); font: italic 400 18px/1.5 var(--told); }
 /* What a page that waits says of it (OpeningPages.waits, OR-2104), quiet, in no colour, still. */
 .loading .waits { margin: 14px 0 0; font: var(--type-note); color: var(--dim); }
 /* Under the opening's first page, the words and the row waiting come after the page's words, as its way on does; that
@@ -343,9 +335,8 @@ html, body { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { .loading.leaving .steps { animation-duration: 1ms; } }
 .loading .steps li.done { color: var(--ivory-55); }
 .loading .steps li.done::before { content: '✓ '; }
-.loading .steps li.now { color: var(--ivory); position: relative; animation: breathe 2.4s ease-in-out infinite; }
-/* The step under way breathes (opacity alone, on the compositor), and how far through it the engine is fills a line. */
-@keyframes breathe { 50% { opacity: .55; } }
+.loading .steps li.now { color: var(--ivory); position: relative; }
+/* The step under way is lit and still (OR-13518), and how far through it the engine is fills a line. */
 .loading .steps .step-of { position: absolute; left: 0; right: 0; bottom: -8px; height: 1px; background: var(--edge); }
 .loading .steps .step-of i { position: absolute; inset: 0 auto 0 0; width: var(--of); background: var(--accent);
   transition: width .6s var(--ease); }

@@ -331,7 +331,6 @@ export class ZxScreen {
     const d = parts.diamond;
     return <Pressable.View form="mark" className={`zx-diamond${d?.tone ? ` tone-${d.tone}` : ' dim'}`} data-action="diamond"
       aria-label={d?.words.length ? `What stands out here: ${d.words.join('; ')}` : 'Nothing stands out here'}
-      onPointerEnter={() => say(ZxKeys.held(parts))} onPointerLeave={() => say(undefined)}
       {...d?.tone ? {} : { 'aria-hidden': true, tabIndex: -1 }} onClick={() => say(ZxKeys.held(parts))}>{d?.tone ? '◆' : ''}</Pressable.View>;
   }
   // The keys, each whole (a key and what it does never parted at a line's end): as many lines as the box's width

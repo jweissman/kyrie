@@ -40,14 +40,12 @@ kbd { font: 500 10.5px/1 var(--do); color: var(--dim); border: 1px solid var(--e
   var(--raised); border: 1px solid var(--edge); border-radius: var(--radius); -webkit-tap-highlight-color: transparent;
   user-select: none; transition: background-size var(--settle) var(--ease), border-color var(--quick), color var(--quick); }
 .act::before { content: ''; position: absolute; left: 14px; top: 50%; width: 7px; height: 7px; margin-top: -4px;
-  border: 1.5px solid var(--dim); transform: rotate(45deg); transition: background var(--quick), border-color var(--quick),
-  transform var(--settle) var(--ease); }
+  border: 1.5px solid var(--dim); transform: rotate(45deg); transition: background var(--quick), border-color var(--quick); }
 /* A glyph (a rail mark, a likeness, a way tile, the fight's reticle) keeps its own face: the row's diamond is a row's
    alone, and had stood as a small square behind the rail's glyphs (the owner's playtest, 13 December, OR-8421). */
 .act.act-glyph::before { content: none; }
 .act:hover, .act.sel, .act:focus-visible { background-size: 100% 100%, auto; border-color: var(--touch); outline: none; }
-.act:hover::before, .act.sel::before, .act:focus-visible::before { background: var(--ivory); border-color: var(--ivory);
-  transform: rotate(135deg); }
+.act:hover::before, .act.sel::before, .act:focus-visible::before { background: var(--ivory); border-color: var(--ivory); }
 .act.sel, .act:focus-visible { box-shadow: inset 2px 0 0 var(--ivory); }
 .act:active { background: var(--accent-glow); transform: translateY(1px); transition-duration: 40ms; }
 /* A row pressed and its answer awaited: held as chosen, steadily, as a selected row is drawn (OR-145's committed

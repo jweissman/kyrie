@@ -224,8 +224,6 @@
 @media (min-width: 1024px) and (orientation: landscape) {
   .talk .dialogue { scroll-padding: 22px 0 14px; }
 }
-.mode-talk .corner { opacity: .16; transition: opacity .5s var(--ease); }
-.mode-talk .corner:hover, .mode-talk .corner:focus-visible { opacity: 1; }
 /* In a desk's low window (a laptop's 1366 by 650), the words begin nearer the top and stand closer, so that a greeting
    of a few lines and the four rows under it are seen whole: a net-maker's had put the leave 40 px under the foot
    (OR-11786). What is longer still opens at its first words and is scrolled to, as upright (DR-422). */

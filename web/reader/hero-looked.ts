@@ -1,4 +1,4 @@
-// Which part of someone shown is looked at now (the hand on it, a touch, a reader's focus), by its id: of a fight's
+// Which part of someone shown is looked at now (pressed, by a hand or the keys), by its id: of a fight's
 // cards, what they are under (FightWorn). Kept apart from the page, since the part and the line that says it stand in
 // two places of it. The id alone is kept, never the words. No line left to say it, nothing is looked at.
 export class HeroLooked {
