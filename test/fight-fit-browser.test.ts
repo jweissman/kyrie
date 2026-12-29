@@ -32,8 +32,9 @@ const wide = [[1366, 650], [1536, 730], [1744, 887], [1920, 960], [1920, 1440], 
 // and at 768 by 1024 the hand's last row under the page's foot (27 December).
 const upright = [[820, 1180], [768, 1024], [390, 844]] as const;
 
-// The least part of the screen's height a figure stands, by how many there are, at a desk and on a phone.
-const least: Record<number, readonly [number, number]> = { 1: [0.3, 0.2], 3: [0.13, 0.1], 6: [0.08, 0.08] };
+// The least part of the screen's height a figure stands, by how many there are, at a desk and on a phone; one alone,
+// where it is no great one, as large as one of two (DR-547).
+const least: Record<number, readonly [number, number]> = { 1: [0.18, 0.14], 3: [0.13, 0.1], 6: [0.08, 0.08] };
 // Read in a browser only (KYRIE_BROWSER): each case says nothing where there is none.
 const asked = !!process.env.KYRIE_BROWSER;
 describe('a fight that fits its window', () => {

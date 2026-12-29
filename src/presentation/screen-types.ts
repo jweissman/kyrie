@@ -609,6 +609,9 @@ export interface CombatantRow extends Stands {
   statuses: ConditionMark[]; acting: boolean; down: boolean;
   // Beaten in a bout and yielded: a little life left, beaten all the same (Morale.yielded).
   yielded?: true;
+  // A foe that could end the company by itself, or that any country tells of (GreatFoe, DR-547): the engine's hint that
+  // it is drawn as large as the page allows, where every other is a card, however few they are.
+  great?: true;
   // For a foe: what it means to do this round, and what that will cost whom it is meant for where it lands, in words
   // ("1 to 6": FightStakes.harm); and the damage it shrugs off or fears.
   intent?: string; harm?: string; defenses?: string;

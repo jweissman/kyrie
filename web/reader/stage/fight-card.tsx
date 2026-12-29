@@ -21,16 +21,20 @@ import { FightWorn } from './fight-worn';
 // of its own making.
 // What it shows it shows of either side alike, by what the engine gives of them: how hurt, in a word and by a meter
 // (HealthMeter), a foe's of four bands (Hurt.seen), and in the dark only whether it stands; one of the company's is
-// their own. No number of either's (OR-13517), and nobody unhurt has a meter (DR-422). How much of it is said goes by its own box (fight-card.css), never by whose it is.
+// their own. No number of either's (OR-13517), and nobody unhurt has a meter (DR-422). How much of it is said goes
+// by its own box (fight-card.css), never by whose it is.
 // next: the foe whose blow falls next, said on its card (FightTold.threat).
 export interface CardParts { fighter: CombatantRow; foe?: boolean; dark?: boolean; beat?: Beat | undefined;
   app?: ReaderApp; target?: Choice | undefined; next?: string | undefined }
 export class FightCard {
   // A side of the fight, each of it a card, over its name to a reader. The company stands together, one picture with
-  // each of them in their place in it, their words at their feet (DR-487, together.css).
+  // each of them in their place in it, their words at their feet (DR-487, together.css). The foes are cards, as tall
+  // as they are many, but for a great one (CombatantRow.great, DR-547), who has what height the rest leave: led, by
+  // the one of them who is.
   static Side({ fighters, foe, aiming, ...with_ }: Pick<CardParts, 'foe' | 'dark' | 'beat' | 'app' | 'next'> & {
     fighters: readonly CombatantRow[]; aiming?: Aiming | undefined }) {
-    return <ul className={foe ? 'side foes' : 'side ours together'}
+    const great = foe ? fighters.filter(f => f.great).length : 0;
+    return <ul className={foe ? `side foes${great ? ' greats' : ''}${great === 1 ? ' led' : ''}` : 'side ours together'}
       style={foe ? undefined : { '--many': String(fighters.length) } as CSSProperties}
       aria-label={foe ? 'Against you' : 'The company'} data-region={foe ? undefined : 'company'}>
       {fighters.map(f => <FightCard.View key={f.id} fighter={f} foe={!!foe} {...with_} target={aiming?.targets.get(f.id)} />)}
@@ -40,7 +44,7 @@ export class FightCard {
   static View({ fighter: f, foe, dark, beat, app, target, next }: CardParts) {
     const out = FightCard.out(f), hurt = FightCard.hurt(f, foe && dark);
     const marks = [out ? ' down' : '', f.acting ? ' acting' : '', FightPlay.marks(beat, f.id),
-      target ? ' target' : ''];
+      target ? ' target' : '', f.great ? ' great' : ''];
     return <li className={`fighter${marks.join('')}`} data-fighter={f.id} aria-current={f.acting || undefined}>
       <Together.Face name={f.name} face={f.face} />
       <FightPlay.Cost beat={beat} id={f.id} />
