@@ -13,6 +13,8 @@ interface Standing { four: readonly Choice[]; room: number; rest: readonly Choic
 // village, seven ways from it, had been four pages, the last of them turned to for the smithy). So every row of the
 // place is one press from its first page, and no fold is inside another. Only where that does make it two: a place of
 // more yet keeps its flat pages (OR-7989).
+// Every one of them where they fit, never some behind it and the rest on the second page: with the gate and the smithy
+// behind More ways…, the road out had been under "Ways and time ›", the row below it (OR-13415).
 export class WaysRow {
   static readonly id = OnwardRows.id;
   // Asked for on two pages at most: two and More…, then three.
@@ -26,7 +28,7 @@ export class WaysRow {
     const wants = Math.max(this.fewest, rest.length + (off ? 1 : 0) - QuestionPages.acts);
     const past = [...off ? [off] : [], ...rest].filter(c => ways.includes(c));
     return (four.length >= room && !off) || wants > this.most || past.length < wants ? undefined
-      : { off: off ? [off] : [], gathered: past.slice(0, wants) };
+      : { off: off ? [off] : [], gathered: past.length <= this.most ? past : past.slice(0, wants) };
   }
   static row(gathered: readonly Choice[]): Choice {
     return { id: this.id, label: 'More ways…', tone: 'way', command: `focus:ask:${this.id}`, note: OnwardRows.named(gathered) };

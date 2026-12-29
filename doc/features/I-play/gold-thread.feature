@@ -1511,3 +1511,14 @@ Feature: Aims and the gold thread
     Test: are led to with the reason said, where one beside this holds a fight the company could fall in
     Status: closed (29 December, blind-gold-1): "In the tuning-room is a fight you could fall in. Not yet seen: the singing-school." It had been said only where the gold turned back (SiteRest.turned); it is said where the gold goes on by such a room too (SiteRest.passed).
     When: The gold goes on into one room of a site beside another that is feared.
+
+  @OR-13415 @P2 @defect
+  Scenario: The ways out of a place stand behind one row, never two
+    Wanted: On the village's green at phone size, "More ways…" stood over "Ways and time ›": the gate and the smithy were
+      behind the first, and the road out was on the page the second turns to | the village looked at, 28 December
+    Spec: test/small/place-rows-gathered.test.ts
+    In: the ways of a place of more rows than two pages hold
+    Test: are every one of them behind that row or before it, and none on the page after
+    Status: closed (28 Dec, ways-row-1228): More ways… has every way that its page does not lead with, where the two
+      pages it asks on hold them; else as few as bring the place to two pages, as before
+    When: M22-beta, Game
