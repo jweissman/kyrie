@@ -35,7 +35,7 @@ describe('the yard behind the smithy', () => {
     await t.perform(StrawYard.row(t)!.id);
     const { hp, experience } = StrawYard.you(t), told = t.leaf.exchange!.lines.map(l => l.text).join(' ');
     expect([hp, experience > 0 && experience < 50]).toEqual([was, true]);
-    expect(told).toContain('hit it as if it owed you money');
+    expect(told).toContain('Some of the straw man is on the roof');
     // What a bout did is nobody's loss: "It cost you 5 HP (5 left)", it had said, of one unhurt.
     expect(told).not.toContain('It cost');
     expect(t.journey.holds('knows', 'party', 't__v_straw_known')).toBe(true);
