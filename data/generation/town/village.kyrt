@@ -171,7 +171,7 @@
 --- silver altar
   Kind {t}_crypt_a_kind "a silver altar-cross" is treasure worth 60 weighing 12 described "A silver cross as long as an arm, on a foot of solid metal.".
   Kind {t}_crypt_b_kind "a silver alms-dish" is treasure worth 36 weighing 9 described "A dish wide as a shield, with a hunt beaten into the rim.".
-  Kind {t}_crypt_c_kind "a pair of silver lamp-stands" is treasure worth 28 weighing 10 described "Each is a coiled snake, heavy enough to stand in wind.".
+  Kind {t}_crypt_c_kind "a pair of silver lamp-stands" is treasure worth 28 weighing 10 described "Each is a coiled snake that can stand in a wind.".
   Kind {t}_crypt_d_kind "a lead coffin-plate" is treasure worth 8 weighing 14 described "A sheet of lead with a name and a year. Somebody would pay for the lead.".
   Item {t}_crypt_a "a silver altar-cross" is {t}_crypt_a_kind at {t}_crypt_vault.
   Item {t}_crypt_b "a silver alms-dish" is {t}_crypt_b_kind at {t}_crypt_vault.
