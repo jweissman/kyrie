@@ -413,7 +413,7 @@
     },
     "mist_body": {
       "name": "Gaseous Form",
-      "description": "Become mist for two minutes per level. Pass through cracks, drift over obstacles and resist ten points of damage from ordinary blows. You can wait or flee in a fight.",
+      "description": "Mist slips through cracks and over obstacles. Ordinary blows lose ten points of damage. In battle, wait or flee.",
       "lifetime": "persistent",
       "modifiers": {"noSpellcasting": true, "immune": ["poison"], "reduces": {"amount": 10, "unless": ["magic"]}},
       "source": {"kyr": true},
@@ -433,7 +433,7 @@
     },
     "all_tongues": {
       "name": "Tongues",
-      "description": "Speak and understand any spoken language for ten minutes per level. A thinking foe can hear a parley across a language barrier.",
+      "description": "You understand any spoken language and can parley with a thinking foe.",
       "lifetime": "persistent",
       "modifiers": {},
       "source": {"kyr": true},
@@ -453,7 +453,7 @@
     },
     "aligned_good": {
       "name": "Align Weapon · Good",
-      "description": "Give a weapon the power of good to overcome damage reduction for one minute per level. Choose one alignment per weapon.",
+      "description": "Give a weapon the power of good to overcome damage reduction for one minute per level. One alignment per weapon.",
       "lifetime": "persistent",
       "stacking": "source-refresh",
       "weaponEnhancement": "good",
@@ -464,7 +464,7 @@
     },
     "aligned_evil": {
       "name": "Align Weapon · Evil",
-      "description": "Give a weapon the power of evil to overcome damage reduction for one minute per level. Choose one alignment per weapon.",
+      "description": "Give a weapon the power of evil to overcome damage reduction for one minute per level. One alignment per weapon.",
       "lifetime": "persistent",
       "stacking": "source-refresh",
       "weaponEnhancement": "evil",
@@ -475,7 +475,7 @@
     },
     "aligned_lawful": {
       "name": "Align Weapon · Lawful",
-      "description": "Give a weapon the power of lawful to overcome damage reduction for one minute per level. Choose one alignment per weapon.",
+      "description": "Give a weapon the power of lawful to overcome damage reduction for one minute per level. One alignment per weapon.",
       "lifetime": "persistent",
       "stacking": "source-refresh",
       "weaponEnhancement": "lawful",
@@ -486,7 +486,7 @@
     },
     "aligned_chaotic": {
       "name": "Align Weapon · Chaotic",
-      "description": "Give a weapon the power of chaotic to overcome damage reduction for one minute per level. Choose one alignment per weapon.",
+      "description": "Give a weapon the power of chaotic to overcome damage reduction for one minute per level. One alignment per weapon.",
       "lifetime": "persistent",
       "stacking": "source-refresh",
       "weaponEnhancement": "chaotic",

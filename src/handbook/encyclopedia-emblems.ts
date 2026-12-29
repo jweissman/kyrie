@@ -44,6 +44,11 @@ export class EncyclopediaEmblems {
     [/buried|stasis|sphere|cage|prison|soul.bound/i, 'move'], [/slumber/i, 'sleep'], [/immunity/i, 'ward'],
     [/ethereal|double|prescient/i, 'sight'], [/feast/i, 'heal'], [/\brain\b/i, 'frost'],
     // What a body is, said of its kind (a creature's traits): its covering a ward, its stuff a made thing's.
+    [/polymorph|animal.growth|(?:wolf|spider|eagle|sheep).form/i, 'orders:beast'],
+    [/agile|stride|levitat|wall.walk|fleeing|slipped|held.fast|timewalk|timestop/i, 'move'],
+    [/guided.hand|keen.blade|enchanted.weapon|force.sword|pure.strike|riposte|bloodfrenzy/i, 'harm'],
+    [/braced|interposed|overwatch|enduring/i, 'ward'], [/tended|lent.vitality|vital.boost/i, 'heal'],
+    [/clair|clarity|meditat|keensense|lettered|all.tongues|focus|forewarn/i, 'sight'],
     [/shell|scale|hide|plated/i, 'ward'], [/metal|wood|brittle|clay|bone/i, 'craft']];
   // The drawn emblem of what a thing of no category of its own is a kind of, by its section.
   private static readonly kinds: [RegExp, string][] = [[/^devices$/, 'orders:construct'],

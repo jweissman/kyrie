@@ -81,11 +81,11 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
   entangle a foe in metal armour. Superior Invisibility hides a friend even from See Invisibility.
   A sphere pursues a foe, a deluge rains colours on a rank, Frostfell freezes the living and
   Abyssal Army calls its opening wave of fiends.
-- **Spell preparation and travel** (DR-565). A wizard can prepare three extra levels of magic
+- **Spell preparation and travel** (DR-591). A wizard can prepare three extra levels of magic
   or recall a spell cast in the last day. A party can cross a cliff, pass through cracks as mist,
   share a breath underwater and speak to a band in its own language. Arcane Mark leaves an
   invisible signature. Detect Magic makes it glow and Read Magic reveals the writer.
-- **A borrowed blade** (DR-564). Keen Edge widens its critical range. Align Weapon helps
+- **A borrowed blade** (DR-590). Keen Edge widens its critical range. Align Weapon helps
   a blade pass a creature’s defenses. A balor still needs cold iron as well as good.
   Disrupting Weapon keeps the priest’s power when another hand takes up the blade.
 - **Wizard spell coverage** (DR-563). The wizard checklist counts Mnemonic Enhancer

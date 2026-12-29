@@ -4210,14 +4210,14 @@ and of the close, "it would be nice to see if any perf numbers moved in particul
 Source: asks/2026-12-29-close-the-revision.md. Adds to: DR-286, DR-580. Capability: VI-platform/incremental.feature. Rows:
 OR-13586, OR-13587, OR-13588, OR-13589.
 
-### DR-550 · Lessons lead to a summit and can cross schools · 2026-12-28 · active
+### DR-588 · Lessons lead to a summit and can cross schools · 2026-12-28 · active
 
 Give every school and domain a course. Oneiromancy culminates in Greater Wish. Follow subjects
 across schools, starting with Blink and teleportation. Keep a borrowed spell's own classification.
 The first implementation uses the ninth-level ceiling and keeps the SRD's Wish separate.
 Source: asks/2026-12-28-spell-lessons.md. Amends: DR-325, DR-460. See [spell closeout](architecture/mission-22/beta/srd-path.md).
 
-### DR-551 · Use Polymorph to test the shared rules · 2026-12-28 · active
+### DR-589 · Use Polymorph to test the shared rules · 2026-12-28 · active
 
 Explore changes of self and of another. The first combat slice keeps identity, wounds and gear,
 and borrows a breed's physical scores. A willing transformation and a hostile change use separate
@@ -4289,12 +4289,12 @@ Include the wizard-only titles in the wizard book and task counts. Separate the 
 from the supplements and compare availability at the printed level. Adds to DR-562.
 Source: asks/2026-12-29-wizard-inventory.md.
 
-### DR-564 · Keep closing the SRD gaps · 2026-12-29 · active
+### DR-590 · Keep closing the SRD gaps · 2026-12-29 · active
 
 Continue DR-562. Carry an enchantment on the weapon through a change of hands and check the
 result against a creature’s defenses. Source: asks/2026-12-29-srd-weapon-spells.md.
 
-### DR-565 · Close the wizard list · 2026-12-29 · active
+### DR-591 · Close the wizard list · 2026-12-29 · active
 
 Pursue every wizard title at its printed level. Check the effect in play and report the remaining
 differences separately. Adds to DR-563. Source: asks/2026-12-29-wizard-closure.md.
@@ -4302,7 +4302,7 @@ differences separately. Adds to DR-563. Source: asks/2026-12-29-wizard-closure.m
 ### DR-566 · Start on the extended spell list · 2026-12-29 · active
 
 Bring over supplement spells the existing engine can play. Keep their sources and limits visible
-and count the Revised SRD separately. Adds to DR-565. Source: asks/2026-12-29-extended-spells.md.
+and count the Revised SRD separately. Adds to DR-591. Source: asks/2026-12-29-extended-spells.md.
 
 ### DR-567 · Fill the advancement paths of every playable calling · 2026-12-29 · active
 

@@ -94,7 +94,9 @@ export class CompanyChapters {
       ...t.spellAccess?.electives ? [['Electives', t.spellAccess.electives.map(a => HandbookText.ability(a))
         .join(', ')] as [string, string]] : [],
       ...t.grants?.abilities?.length ? [['Brings', t.grants.abilities.map(a => HandbookText.ability(a)).join(', ')] as [string, string]] : []];
-    return { id: `trait:${id}`, title, status: HandbookStatus.of(t), kind, facts, rules: HandbookText.trait(id),
+    // The calling's own description already gives its bonuses, including checks the modifier line omits.
+    const described = t.category === 'calling' && t.description && t.source?.kyr && !t.perks?.length;
+    return { id: `trait:${id}`, title, status: HandbookStatus.of(t), kind, facts, rules: described ? [] : HandbookText.trait(id),
       ...t.description ? { seen: [t.description] } : {}, notes: HandbookStatus.notes(t),
       refs: [...t.grants?.abilities ?? [], ...lessons ?? [], ...t.spellAccess?.electives ?? []].map(a => `ability:${a}`) };
   }
