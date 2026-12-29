@@ -3,7 +3,6 @@ import type { CampaignView } from '../campaign-view';
 import { Keepers, Processes, type WayInfo } from '../process';
 import type { Continuance } from './aim-answer';
 import { CompanyLight } from './company-light';
-import { CompanyLodging } from './company-lodging';
 import { CompanyRecall } from './company-recall';
 import type { Promoted, Why } from './glance-types';
 import { Guarded } from './guarded';
@@ -11,7 +10,7 @@ import { HomeTown } from './home-town';
 import { Knowing } from './knowing';
 import { KnownWays } from './known-ways';
 import { LedAgain } from './led-again';
-import { Marks } from './marks';
+import { Outing, type Turning } from './outing';
 import { PlayerRevision } from './player-revision';
 import { Promotion, type Candidate } from './promotion';
 import type { Screen } from './screen-types';
@@ -23,7 +22,8 @@ import { CompanySenses } from './company-senses';
 // The one way there passes a band: where it goes to, its first place from here, the band's own place and who they are,
 // whether they were last seen there, and the place after theirs (on).
 export interface Past { whither: string; first: string; place: string; band: string; seen: boolean; on?: string }
-type Led = { acts: Promoted[]; continuance?: Continuance | undefined };
+// turn: why the company should turn back, and what mends it here (Outing).
+type Led = { acts: Promoted[]; continuance?: Continuance | undefined; turn?: Turning | undefined };
 // What a way round is asked by: see WayPast.clear. And one search for it: ends, whether a place is where it goes to.
 interface Clear { avoid?: ReadonlySet<string>; risky?: boolean; lesser?: boolean;
   shuns?: (leg: { from: string; to: string; oneWay: boolean }) => boolean }
@@ -176,7 +176,7 @@ export class WayPast {
   // The four, where they lead by such a way or have nothing to lead by but ways already taken: that way first, after
   // what would better the going. cands: every candidate, those held too, for a way in among them is (Marks.dreaded).
   // moot: what the page says that the aim waits on is no use to a company held in here.
-  static led(campaign: CampaignView, screen: Screen, at: Led & { cands: readonly Candidate[]; dying?: unknown;
+  static led(campaign: CampaignView, screen: Screen, at: Led & { cands: readonly Candidate[];
     moot?: boolean }): Led & { said?: string } {
     const { acts, continuance } = at, waits = continuance?.kind === 'frontier';
     const ways = campaign.fighting ? [] : this.of(campaign, screen.place.id, waits);
@@ -206,7 +206,7 @@ export class WayPast {
       return { ...this.undropped(campaign, screen, at, drop.id), said };
     }
     const row = door || idle ? Promotion.ledFor(slip ?? way, 'out') : acts[0]!;
-    const better = this.better(campaign, screen, at), rest = idle ? [] : acts.slice(1);
+    const better = this.better(campaign, at), rest = idle ? [] : acts.slice(1);
     const four = [...better ? [Promotion.ledFor(better, 'hurt')] : [], row,
       ...rest.filter(a => a.choice !== better?.choice)].slice(0, Promotion.all);
     const only = gold ? door || idle : slip || at.moot;
@@ -216,10 +216,10 @@ export class WayPast {
   // The four but the way out down a drop there is no coming back by, in among what is beyond the company: that is the
   // player's to take, never led (OR-13053). Where nothing else is, another way from here into nothing beyond them.
   private static undropped(campaign: CampaignView, screen: Screen,
-    at: Led & { cands: readonly Candidate[]; dying?: unknown }, drop: string): Led {
+    at: Led & { cands: readonly Candidate[] }, drop: string): Led {
     const open = new Set(screen.exits.filter(e => !e.oneWay && !Guarded.dreaded(campaign, e.destination.id))
       .map(e => e.id));
-    const better = this.better(campaign, screen, at), acts = at.acts.filter(a => a.exit !== drop);
+    const better = this.better(campaign, at), acts = at.acts.filter(a => a.exit !== drop);
     const back = acts.length ? undefined : at.cands.find(c => c.kind === 'way' && !c.barred && c.does === 'go'
       && open.has(c.exit ?? '') && !this.again(campaign, screen, c));
     return { ...at, acts: [...better ? [Promotion.ledFor(better, 'hurt')] : [],
@@ -228,15 +228,10 @@ export class WayPast {
   private static again(campaign: CampaignView, screen: Screen, { command, whys }: Candidate): boolean {
     return !!command && LedAgain.of(campaign).again(screen.place.id, command, whys);
   }
-  // A hurt tended, or a rest that rests where any is hurt: once, never the same again at once, for what it did not mend
-  // it will not. And neither beside a danger, as for the hurt elsewhere (AimHurt.tended, CompanyLodging.resting).
-  private static better(campaign: CampaignView, screen: Screen, at: { cands: readonly Candidate[]; dying?: unknown }):
-    Candidate | undefined {
-    const hurt = screen.party.some(m => m.hp > 0 && m.hp < m.maxHp) && !screen.people.some(p => Marks.threat(p));
-    const last = campaign.history.at(-1)?.action;
-    const open = hurt ? at.cands.filter(c => !c.barred && !c.held && !!c.command && c.command !== last) : [];
-    return open.find(c => c.kind === 'tend' && c.whys.includes('hurt'))
-      ?? (at.dying ? undefined : open.find(c => CompanyLodging.mends(c)));
+  // What mends the hurt here: once, never the same again at once, for what it did not mend it will not.
+  private static better(campaign: CampaignView, { turn }: Pick<Led, 'turn'>): Candidate | undefined {
+    const act = Outing.here(turn);
+    return act && act.command !== campaign.history.at(-1)?.action ? act : undefined;
   }
   private static outside(campaign: CampaignView, id: string): boolean { return !this.enclosed(campaign, id); }
   // In a site, or under the ground.

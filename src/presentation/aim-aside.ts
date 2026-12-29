@@ -25,7 +25,7 @@ import { CompanySenses } from './company-senses';
 import { VisitedPlaces } from './visited-places';
 import { Itineraries } from './itinerary';
 import { SupplySought } from './supply-sought'; import { WaysRound } from './ways-round';
-import { AimRecourses } from './aim-recourses'; import { AimHurt } from './aim-hurt';
+import { AimRecourses } from './aim-recourses';
 import { AimStand, type Standing } from './aim-stand'; import { WaysOfAim } from './ways-of-aim';
 import { Processes, type Recourse } from '../process'; import { FictionalTime } from '../time';
 
@@ -253,7 +253,6 @@ export class AimAside {
       case 'across': return this.across(campaign, stand, lead);
       case 'lies': return AimLeading.lies(campaign, stand);
       case 'within': return this.within(campaign, stand, lead);
-      case 'braces': return this.braces(campaign, stand, lead);
       case 'deeper': return this.deeper(campaign, stand, lead);
       default: return this.helped(campaign, stand);
     }
@@ -360,18 +359,6 @@ export class AimAside {
     const out = SiteOutsides.of(this.world(campaign), byId).get(next), mine = SiteOutsides.siteOf(byId, stand.here);
     const site = SiteOutsides.siteOf(byId, next) ?? (out !== mine ? out : undefined);
     return site && SiteRest.goneInto({ campaign }, site) ? site : undefined;
-  }
-  // Whether what is left of that site lies only past a fight the one who plays could fall in (SiteRest.risked).
-  static braces(campaign: CampaignView, stand: Stand, lead: AimLead): boolean {
-    const site = this.into(campaign, stand, lead);
-    return !!site && SiteRest.risked({ campaign }, stand.here, site);
-  }
-  // Who of the company needs mending (AimHurt.needing), the aim's own way read for the one who plays.
-  static hurt(campaign: CampaignView, screen: Screen): Set<string> {
-    return AimHurt.needing(campaign.playerActor, screen, () => {
-      const lead = Undertakings.followed(campaign) && AimLeading.at(campaign, screen);
-      return !!lead && this.standing(campaign, screen, lead).braces;
-    });
   }
   // A candidate with the set-aside aim's reasons taken off it, and no reason at all to go into the keeper's room
   // (the son at Windtower's door had been led in again by the door itself, a way not yet tired of). Nor to set out for

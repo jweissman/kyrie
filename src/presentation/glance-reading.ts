@@ -3,7 +3,6 @@ import { TalkWeight } from './talk-weight';
 import { AimActing } from './aim-acting';
 import { Acquainted } from './acquainted';
 import type { Reading } from './affordances';
-import { AimAside } from './aim-aside';
 import { AimLeads } from './aim-leads';
 import { AimMeans } from './aim-means';
 import { AimPlaces } from './aim-places';
@@ -25,6 +24,7 @@ import { Leaves } from './leaves';
 import { LightSought } from './light-sought';
 import { Perception } from './perception';
 import { PlayerFrame } from './player-frame';
+import { Outing } from './outing';
 import { PlayerRevision } from './player-revision';
 import { RowSets } from './row-sets';
 import type { Act, Screen } from './screen-types';
@@ -114,7 +114,7 @@ export class GlanceReading {
     named: ReadonlySet<string>) {
     const { expedition: e, party } = screen, night = e.daylight === 'night', weary = !!e.weary;
     const emptied = EmptyBelow.until(PlayerRevision.of(campaign), screen, schema);
-    const hurt = AimAside.hurt(campaign, screen);
+    const hurt = new Set(Outing.needing(campaign.playerActor, screen).map(m => m.id));
     const needed = hurt.size > 0 || emptied === 'bed' || party.some(CompanyLodging.grown);
     const sale = Laden.of({ campaign, screen }, { named, hurt: hurt.size > 0 });
     return { hungry: e.hungry, rations: screen.purse.rations, weary, hurt, abed: night || weary || needed,

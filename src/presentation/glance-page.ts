@@ -11,9 +11,10 @@ import { GlanceLines } from './glance-lines';
 import { GlanceReading } from './glance-reading';
 import { GlanceRows, type Rows } from './glance-rows';
 import { GlanceSituation } from './glance-situation';
-import type { Arrival, Sensed } from './glance-types';
+import type { Arrival, Glance, Sensed } from './glance-types';
 import type { Reading } from './affordances';
 import type { Told } from './narrator';
+import { Outing, type Turning } from './outing';
 import { Perception } from './perception';
 import type { Situation } from './promotion';
 import { SceneModel, type Scene } from './scene';
@@ -63,6 +64,13 @@ export class GlancePage {
   // that the rows, the gold, the need, the reasons and the frame are all given; and whoever is to be asked along.
   get recourses(): readonly Recourse[] {
     return this.once('recourses', () => AimRecourses.all(this.campaign, this.here));
+  }
+  // Why the company should turn back, and the row that is next for it: the one record of it (Outing).
+  get turning(): Turning | undefined { return this.once('turning', () => Outing.turning(this)); }
+  // The records of both, as the reasons and every client are given them.
+  get records(): Pick<Glance, 'recourses' | 'turn'> {
+    return { ...this.recourses.length ? { recourses: this.recourses } : {},
+      ...this.turning ? { turn: Outing.drawn(this.turning) } : {} };
   }
   get hand(): Recourse['hand'] { return Outmatched.recourse(this.campaign, this.here)?.hand; }
   // Help at hand for it, as the world has it (OR-8741), never by whether a row leads to it.

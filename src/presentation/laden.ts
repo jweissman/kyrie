@@ -15,6 +15,7 @@ import type { Promoted, Why } from './glance-types';
 import { HomeTown } from './home-town';
 import { Homeward } from './homeward';
 import { Knowing } from './knowing';
+import type { Turning } from './outing';
 import { Promotion, type Candidate } from './promotion';
 import { Undertakings } from './undertakings';
 import { Words } from './words';
@@ -46,9 +47,14 @@ export class Laden {
     return Knowing.eased(campaign, new Set(sold.map(s => s.item))) ? sold.toSorted((a, b) => b.coin - a.coin)[0]
       : undefined;
   }
-  private static turning(campaign: Town['campaign'], { buyer, at }: Selling): string {
-    const [who, where] = [buyer, at].map(id => CompanySenses.label(campaign, id));
-    return `You can carry no more: ${who} at ${where} buys such things, and your errand will wait.`;
+  // The way home for it, and there the way to who buys; and that it is so, said.
+  static home(campaign: Town['campaign'], cands: readonly Candidate[]): Turning | undefined {
+    const full = this.full(campaign);
+    if (!full) { return undefined; }
+    const [who, where] = [full.buyer, full.at].map(id => CompanySenses.label(campaign, id));
+    const act = cands.find(c => !c.barred && this.goes(c)) ?? Homeward.toward(campaign, cands);
+    return { why: 'full', ...act ? { act } : {},
+      said: `You can carry no more: ${who} at ${where} buys such things, and your errand will wait.` };
   }
   // The best sale from here: of each thing the most that anyone would give for it, here before elsewhere, where the aim
   // goes before where it does not, then the nearest; and of the things, what sells here, then what brings most.
@@ -121,12 +127,6 @@ export class Laden {
   static step(c: AimCase): Answer | undefined {
     const row = Undertakings.waits(c.campaign).short ? c.eligible.find(x => this.goes(x)) : undefined;
     return row && AimAnswer.gold(c.acts, row);
-  }
-  // Carrying more than the company can, the way home comes before the aim's, and there the way to who buys.
-  static back(c: AimCase): Answer | undefined {
-    const full = this.full(c.campaign);
-    const row = full && (c.eligible.find(x => this.goes(x)) ?? Homeward.toward(c.campaign, c.open));
-    return row && AimAnswer.before(c.acts, row, this.turning(c.campaign, full));
   }
   // What stands here to be dealt with before anything is sold; the way back from it is no more than one more way.
   private static readonly first: ReadonlySet<Why> = new Set(['helpless', 'dark', 'answer', 'danger', 'warned']);

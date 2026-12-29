@@ -362,7 +362,10 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
       by presses, else the bed. Acceptance: no other file of src/presentation decides why the company should go home or
       by which row, held by a small spec, and there are fewer lines than before. In order: the one search, and no more
       unless it comes out smaller; then the reasons; then what is owed at home (OR-13283)
-    Status: open (28 Dec): decided in 9 places and searched for in 5, about 650 lines that would go
+    Status: open (28 Dec): decided in 9 places and searched for in 5, about 650 lines that would go. Landed: the one
+      search (Homeward), and one reading of two reasons, hurt and a full pack (Outing, a record a page:
+      OR-13331), with AimHurt and the four other measures of a hurt deleted. Left: down, weary, hungry, a level
+      earned, and what is owed at home (OR-13283)
     When: M22-beta, World
 
   @OR-13340 @P1 @requirement
@@ -610,7 +613,12 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
       to recover may change the advice; a thing nobody knows never does. Acceptance: one spec of the whole sequence,
       with both changes | the review of 28 December
     How: with OR-13282's first case; test/small/one-recourse holds the same of help sought against a stronger band
-    Status: open (28 Dec)
+    Spec: test/small/one-turning.test.ts
+    In: that the company should turn back
+    Test: is one record, whoever reads it: the gold, the need, the reasons, the client; and what is pressed is it
+    Status: closed (28 Dec, hurt-1): one record a page says why, whose hurt and which act is next; the lit row, the
+      need, the reasons and the client read it. Followed from the hurt to the bed and out again to the aim. A companion
+      mended in sight ends it; a healer gone unseen changes nothing until somebody looks
     When: M22-beta, Game
 
   @OR-13294 @P2 @requirement
