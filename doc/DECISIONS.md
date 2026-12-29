@@ -3844,6 +3844,31 @@ ending takes a line off without a press.
 
 Source: returner-v3-3, P82 and P191. Capability: I-play/notes.feature. Rows: OR-12254.
 
+### DR-543 · A wandering player is measured over several lives, with the slack its draws take · 2026-12-29 · active
+
+The lead's ruling, and one that can be taken back. The repetition census held the lines told again and the trips
+repeated over five walks to the line. One of them is a wanderer, who goes where its draws take it. On one build
+thirty-two of its lives were told a line again from 16 to 65 times in a hundred turns. So whatever moved a row of its
+four moved the count by more than most mends do.
+
+- **The four walks whose picks no draw makes are held to the line,** as before: lines told again and trips repeated.
+- **The wanderer has a measure of its own,** over four lives, the first by name, held on the mean life. The mean of four
+  lives moved less between two readings of one build than the middling life did (6.4 against 6.8). For the trips the
+  middling life is blind: most lives repeat none.
+- **It may rise by no more than its draws alone move it,** nineteen times in twenty: 13 told again in a hundred turns,
+  two trips in the four lives. It lowers its ratchet only by falling further than that.
+- **The other three counts are read over the five walks,** as before.
+
+On the one build, caff0e6444: the old rule read 23 told again (106 of 452 turns) and no trip repeated. The four walks
+read 21 and none, and the bar falls to 21. The wanderer's four lives read 33 and one.
+
+Trade-off: four lives catch only a great change in what a wanderer meets. A smaller one is asked of some thirty lives,
+once on both builds, the lives and the test fixed before they are read. The first asked so was whether a room seen and
+empty should leave the four (OR-12474): sixteen lives had seemed to say so, and thirty-two fresh ones did not.
+
+Source: the lead, 29 December; On demand 52526196318, 52543524711. Capability: IV-experience/narration.feature. Rows:
+OR-13487, OR-12474.
+
 ## Done
 
 Met and closed; kept as one line each for the record.

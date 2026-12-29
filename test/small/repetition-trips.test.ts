@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import type { Said } from '../../src/cli/runner';
-import { RepetitionCensus, type Turn } from '../../scripts/repetition-census';
+import { RepetitionCensus, type Player, type Turn, type Walked } from '../../scripts/repetition-census';
+import { Wanderers } from '../../scripts/wanderers';
 
 // The repetition census's trips (OR-6903): a trip below reads the same as the last by its rooms, foes and finds and
 // what the world presented in each room, as the world's facts (the bands standing there, what was perceived, by id),
@@ -95,5 +96,24 @@ describe('the gold follower without a lead', () => {
     expect(RepetitionCensus.gold(said, tried, 'hall')).toBe('search');
     expect(RepetitionCensus.gold({ ...said, led: [way.does] }, tried, 'hall')).toBe(way.does);
     expect(RepetitionCensus.gold(said, tried, 'lane')).toBe(way.id);
+  });
+});
+
+// The wanderer goes where its draws take it, so one life of it moved the count more than a mend does (DR-543).
+describe('lines told again', () => {
+  const life = (player: Player, turns: number, again: number): Walked => ({ walk: player, player, trips: [],
+    turns: Array.from({ length: turns }, (_, i) => turn(i, 'mouth', { told: [i <= again ? 'It is dark.' : `Line ${i}.`] })) });
+  it('are held to the line over the walks no draw steers, the wanderer left out', () => {
+    expect(RepetitionCensus.held([life('gold', 100, 20), life('wander', 100, 60)])).toMatchObject({ told: 20 });
+  });
+  it('are the mean life\'s of the wanderer\'s: a short life counts as one', () => {
+    expect(Wanderers.held([life('wander', 100, 60), life('wander', 20, 4)]).told).toBe(40);
+  });
+  it('have risen only past what the draw alone moves them, and lower the ratchet only as far', () => {
+    const was = { told: 34, same: 1 }, { told, same } = Wanderers.slack;
+    expect(Wanderers.over({ told: 34 + told, same: 1 + same }, was)).toEqual([]);
+    expect(Wanderers.over({ told: 35 + told, same: 2 + same }, was)).toHaveLength(2);
+    expect(Wanderers.lowered({ told: 34 - told, same: 0 }, was)).toEqual(was);
+    expect(Wanderers.lowered({ told: 33 - told, same: 0 }, was)).toEqual({ told: 33 - told, same: 1 });
   });
 });

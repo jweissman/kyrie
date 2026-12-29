@@ -2158,3 +2158,15 @@ Feature: Rows, lenses and the frame
     Status: closed (29 Dec, beside-fight-1229): a ware's few words are its price and how many are left, then its price
       (TalkStage.traded); and a counter's other rows have the depths the engine gives them, as the talk's own rows do
     When: M22-beta, Game
+
+  @OR-12474 @P3 @requirement
+  Scenario: A room seen and empty leaves its place among the four to the way out
+    Wanted: A room seen and empty stands among the four before the way out | the repetition census's wanderer under the
+      village's church, 29 December
+    Status: open (29 Dec): tried, and not shown to help. With such rooms left to the rest wherever the way out is one
+      walk, thirty-two lives of the wanderer stood in 16.8 places each against 16.3, a difference that chance alone
+      gives about one time in two; trips repeated 10 against 8, lines told again 37 against 39 in a hundred turns (On
+      demand 52543524711). Sixteen lives read before had seemed to show two places more
+    How: another mend than leaving them to the rest (the branch emptied-rooms-1), read on lives and by a test fixed
+      beforehand (DR-543)
+    When: M22-beta, Game
