@@ -21,9 +21,9 @@ const known = (b: Battle) => CombatModel.build(b).known ?? [];
 describe('what a skill tells of the foe', () => {
   it('is told at the start by one who knows the kind: the dead by their rites', () => {
     expect(known(fight('cleric', 'revenant'))).toEqual(
-      ['Your rites of the dead: revenants shrug off half of every blow and are the worse for radiant or fire.']);
+      ['Your rites of the dead: revenants shrug off half of every blow and are the worse for radiant harm or fire.']);
     expect(known(fight('cleric', 'hound/skeletal'))).toEqual(['Your rites of the dead: skeletal hounds take no harm '
-      + 'from cold, shrug off five of every blow but bludgeoning and are the worse for radiant.']);
+      + 'from cold, shrug off five of every blow but bludgeoning and are the worse for radiant harm.']);
     expect(known(fight('mage', 'automaton')))
       .toEqual(['Your lore: automatons shrug off half of every blow and are the worse for lightning.']);
   });

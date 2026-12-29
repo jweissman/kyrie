@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { TinyCrypt } from '../support/tiny-crypt';
 import type { Tiny } from '../support/tiny';
+import { ModuleWriter } from 'kyr-lang';
 
 // A company with more on it than it can carry, that somebody at home would buy, is led home to sell it, wherever its
 // aim goes on to, and back to that aim once it has (OR-13282; DR-510, the seventieth press). Four lives of eight that
@@ -11,8 +12,8 @@ const below = `Objective below when not been(party, deep) toward deep "Look for 
 const laden = 'You can carry no more: Osgar at the gate buys such things, and your errand will wait.';
 class Pack {
   // In the vault, all of it taken up, the aim below followed.
-  static async full(more = below): Promise<Tiny> {
-    const t = (await TinyCrypt.start({ foe: 'rat' }, ['warrior'], more)).follow('below');
+  static async full(): Promise<Tiny> {
+    const t = (await TinyCrypt.start({ foe: 'rat' }, ['warrior'], below)).follow('below');
     await t.play('To the green');
     await this.walk(t, x => x.where() === 't__v_crypt_vault');
     for (const find of ['a', 'b', 'c', 'd']) {
@@ -28,12 +29,24 @@ class Pack {
     }
     return rows;
   }
+  // Whether the trader at the gate buys such things, from now on.
+  static buys(t: Tiny, kind: 'assert' | 'retract'): Tiny {
+    t.campaign.commitWorld(t.world.apply([{ kind, call: ModuleWriter.call('buysValuables', 't__v_merchant') }]));
+    return t.look();
+  }
+  // Where the first way the page leads by goes.
+  static led(t: Tiny): string | undefined {
+    return t.glance.acts.flatMap(a => /^go\(.*,(.+)\)$/.exec(a.command ?? '')?.[1] ?? [])[0];
+  }
   static followed(t: Tiny): string | undefined { return t.screen.aims?.find(a => a.followed)?.id; }
 }
 describe('a pack that will hold no more', () => {
   it('is a reason to turn back, said with who buys, the errand kept and led to again once it is sold', async () => {
     const t = await Pack.full();
     expect(t.glance.need).toEqual([laden]);
+    // Nobody is sent home with what nobody there would buy.
+    expect([Pack.buys(t, 'retract').glance.need ?? [], Pack.led(t)]).toEqual([[], 't__deep']);
+    expect([Pack.buys(t, 'assert').glance.need, Pack.led(t)]).toEqual([[laden], 't__v_crypt_bones']);
     // A lead, and no bar.
     expect(t.campaign.offered().some(o => o.id.startsWith('go(') && o.id.endsWith(',t__deep)'))).toBe(true);
     await Pack.walk(t, x => x.where() === 't__v_shop');
@@ -44,11 +57,5 @@ describe('a pack that will hold no more', () => {
     expect(t.campaign.history.at(-1)!.perceptions?.map(p => p.text)).toContain('You go easier for what you have set down.');
     await Pack.walk(t, x => x.where() === 't__v_crypt');
     expect([t.where(), Pack.followed(t)]).toEqual(['t__v_crypt', 't__below']);
-  });
-  it('sends nobody home with what nobody there would buy', async () => {
-    const t = await Pack.full(`${below} Initially Retract buysValuables(v_merchant).`);
-    expect(t.glance.need ?? []).toEqual([]);
-    await Pack.walk(t, x => x.where() !== 't__v_crypt_vault');
-    expect(t.where()).toBe('t__deep');
   });
 });
