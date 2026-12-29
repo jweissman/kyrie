@@ -81,8 +81,9 @@ describe('a need, answered on the page', () => {
     await t.play('^To the mill');
     expect(gold()).toEqual(['To Levan\'s store, for food']);
     await t.perform(t.gold[0]!.choice);
-    expect(gold()).toEqual([expect.stringMatching(/Levan|ration/)]);
-    await t.perform(had(t, /merchant/).command!);
+    // Bought at one press (Served, 28 December): the talk, its Trade and the ration's row, until then.
+    expect(gold()).toEqual([expect.stringMatching(/^Buy a ration from Levan/)]);
+    await t.perform(t.gold[0]!.command!);
     expect([gold(), t.screen.expedition.hungry]).toEqual([['To the green'], false]);
   });
   // An act the aim wants done here is no setting out, and stands.
@@ -113,18 +114,18 @@ describe('a need, answered on the page', () => {
     expect(t.gold.map(a => a.label)).toEqual([]);
     expect(t.glance.continuance?.said).toBe('Your aim waits until 7:00 p.m., 5 hours from now.');
   });
-  it('is food for a hungry company: the way to it, then whoever sells it, then the ration, eaten as it is bought', async () => {
+  it('is food for a hungry company: the way to it, then the ration, eaten as it is bought', async () => {
     const t = await hungry();
     expect(t.glance.need).toEqual(['Hungry']);
     expect(rows(t)[0]).toBe('To Levan\'s store, for food');
     // The need is said once: no "you are hungry" beside "for food".
     expect(t.glance.acts.find(a => a.label === 'To Levan\'s store, for food')).not.toHaveProperty('note');
     await t.play('^To Levan\'s store');
-    expect(rows(t)[0]).toBe('Talk to Levan about food');
-    expect(had(t, /merchant/).label).toBe('Buy a ration');
+    const [ration] = t.glance.acts;
+    expect(ration!.label).toBe('Buy a ration from Levan · 2 coin');
     // Among many wares it is the act still, never the counter's own row for it ("A ration").
     expect(TradeUse.bought({ list: 'Buy' }, { id: 'r', label: 'A ration', tone: 'thing' }).label).toBe('Buy a ration');
-    await t.perform(had(t, /merchant/).command!);
+    await t.perform(ration!.command!);
     expect(JSON.stringify(t.leaf)).toContain('You are no longer hungry.');
     expect(rows(t).filter(r => needs.test(r))).toEqual([]);
   });
