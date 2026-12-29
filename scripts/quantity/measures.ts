@@ -291,8 +291,9 @@ export class QuantityMeasures {
       why: 'even off the Gladiator start and not led along the core loop, a combat a day of game time at least (the '
         + 'owner, 1 December, who had said one or two; ten times the fights since the 28th: DR-397): the census walks\' fights over their game time, pooled (a fight too rare to read a '
         + 'rate from one walk\'s hours), off the first dungeon, the core loop\'s own, where the page\'s gold now leads '
-        + 'every new life (OR-1501; OR-7128: a1\'s two hours below had read as 15 fights a day); each walk\'s, its time '
-        + 'below, and the five-expedition lives\', said beside it', read: 'daily' },
+        + 'every new life (OR-1501; OR-7128: a1\'s two hours below had read as 15 fights a day), and off the nights slept '
+        + 'in the town for the fights there (OR-12097); each walk\'s, its time below, those nights and the '
+        + 'five-expedition lives\', said beside it', read: 'daily' },
     { id: 'exposure', label: '5. Atlas colours both offered and taken, walked (median, of 5)', kind: 'report',
       why: 'a life meets every kind of opportunity and takes some of each (the owner, 1 December: "exposure to the '
         + 'different Atlas colours"); each colour\'s rows offered and taken said; a floor where one is clearly too low',

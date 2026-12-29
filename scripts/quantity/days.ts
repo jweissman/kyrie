@@ -18,8 +18,8 @@ export interface Lived {
   // before, at each press.
   presses: number; offered: Record<string, number>; taken: Record<string, number>; fresh: number[];
 }
-interface Walk { name: string; minutes: number; fights: number; days?: Lived;
-  grounds?: { below?: { minutes: number; fights: number } } }
+interface Below { minutes: number; fights: number; nights?: number }
+interface Walk { name: string; minutes: number; fights: number; days?: Lived; grounds?: { below?: Below } }
 interface Life { name: string; minutes: number; fights: number }
 
 export class QuantityDays {
@@ -102,7 +102,9 @@ export class QuantityDays {
   // Off the first dungeon (QuantityPlaces.below): since the page's gold leads a new life to its mouth (OR-1501), the
   // gold-followers go down into it within their first hours, and a1's and thorn's every fight was there (the rats'
   // warren, the buck, the bear, the keeper), the core loop's own; read with them, a1's two hours below had made it 15
-  // fights a day and held the census at 2.48 (OR-7128). Each walk's time and fights below are said beside it.
+  // fights a day and held the census at 2.48 (OR-7128). With those fights go the nights slept in the town for them
+  // (QuantityPlaces.night, OR-12097), as sleep is no hour among the fights of a combat place (OR-12497). Each walk's
+  // time and fights below, and those nights, are said beside it.
   static daily(r: Readings): Reading {
     const ws = this.walks(r).map(w => this.off(w)).filter(w => w.minutes > 0);
     const lives = this.lives(r).filter(l => l.minutes > 0);
@@ -110,14 +112,16 @@ export class QuantityDays {
     const fights = ws.reduce((n, w) => n + w.fights, 0), minutes = ws.reduce((n, w) => n + w.minutes, 0);
     return { value: this.perDay(fights, minutes), note: `${fights} in ${Math.round(minutes / 144) / 10} days off the `
       + `first dungeon: ${ws.map(w => `${this.said(w)}${w.below ? `, below ${w.below.fights} in `
-        + `${Math.round(w.below.minutes / 6) / 10} h` : ''}`).join(', ')}${lives.length
+        + `${this.hours(w.below.minutes)}${w.below.nights ? ` and ${this.hours(w.below.nights)} asleep for them` : ''}`
+        : ''}`).join(', ')}${lives.length
         ? `; on the core loop, five expeditions: ${lives.map(l => this.said(l)).join(', ')}` : ''}` };
   }
+  private static hours(minutes: number): string { return `${Math.round(minutes / 6) / 10} h`; }
   // A walk's time and fights off the first dungeon, and what it had below.
-  static off(w: Walk): Walk & { below?: { minutes: number; fights: number } } {
+  static off(w: Walk): Walk & { below?: Below } {
     const below = w.grounds?.below;
     if (!below?.minutes && !below?.fights) { return w; }
-    return { ...w, minutes: w.minutes - below.minutes, fights: w.fights - below.fights, below };
+    return { ...w, minutes: w.minutes - below.minutes - (below.nights ?? 0), fights: w.fights - below.fights, below };
   }
   // Of the Atlas's colours, how many each walk was both offered and took; every colour's offers and takes summed.
   static exposure(r: Readings): Reading {
