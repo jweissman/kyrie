@@ -41,7 +41,10 @@ export class QuantityLeads {
   static readonly origins = ['order', 'debt', 'wanderer', 'map', 'lost'];
   // The first hour: so many of the page's steps (each a choice the player makes, about a minute of play).
   static readonly steps = 60;
-  static readonly mouth = 'region__s1_ud';
+  // The first dungeons' own ground: the crypt under the village's church, where a life goes down first (DR-510), and
+  // the older barrow in the woods. Read of the barrow alone, the way down was 28 moves long the night a life led by
+  // the page was in the crypt at its third press.
+  static readonly mouths = ['region__s1_crypt', 'region__s1_ud'];
   static async run(callings = this.callings, origins = this.origins): Promise<Led[]> {
     const out: Led[] = [];
     for (const calling of callings) {
@@ -182,7 +185,10 @@ export class QuantityLeads {
     for (const y of Object.values(o)) { this.known(y, out); }
   }
   private static here(s: PlaySession): string { return s.campaign.world.one('at', 'party') ?? ''; }
-  private static below(s: PlaySession): boolean { return this.here(s).startsWith(this.mouth); }
+  private static below(s: PlaySession): boolean {
+    const here = this.here(s);
+    return this.mouths.some(m => here.startsWith(m));
+  }
 }
 
 if (import.meta.main) {
