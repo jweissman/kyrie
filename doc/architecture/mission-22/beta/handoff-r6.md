@@ -25,6 +25,11 @@ write them down (DR-359). Only the lead lands.
 | `spreads-smoke-1229` | thunder, smoke and a church's trapdoor (OR-13590 to OR-13593) | staying in smoke must cost something; the lit row must not lead straight back in |
 | `words-1229` | the priest asks after the crypt's stolen things (OR-13533 in part) | kept times, a news line |
 
+**After the close, the same evening:** the buried cat gone and the tone ruled (DR-589), what a hex is and what the first one
+holds (DR-590), a talk's rows kept to whoever the talk is with (DR-591), [the paintings
+wanted](../../../design/paintings-needed.md) counted again. The owner finds talk "jumbled now": look first at how one ends
+(OR-13620).
+
 ## In what order
 
 1. **Main green at night.** Read the last nightly first (`bun scripts/health/reds.ts <run>`), mend, then take it in
@@ -35,7 +40,8 @@ write them down (DR-359). Only the lead lands.
 3. **The simulation, by its three mechanisms** (DR-580): the season played before you come (OR-13581, whose design's last
    part has its four steps); the rest of what spreads; a shop and a band that want things (OR-9258). Each must bring down
    the count of sentences nothing holds (`bun scripts/census/said-held.ts`, 118).
-4. **Speed, in this order:** the same act timed every night (OR-13589); the gold's next step kept (OR-13587); the near
+4. **Speed, in this order:** the same act timed every night (OR-13589); the gold's next step kept (OR-13587, a part
+   done; its row says what is left); the near
    country alone written (OR-7850).
 5. **Blind plays**, one after each batch, the worst cause mended first, until three in a row pass (OR-9867). How to run one
    is in [the briefs](cold/briefs).

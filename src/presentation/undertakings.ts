@@ -70,11 +70,12 @@ export class Undertakings {
   private static readonly views = new WeakMap<CampaignView, { world: World; by: Map<string, CampaignView> }>();
   // Your own errand before what the country holds (the page's aim had wandered to whatever was heard of last: the lone
   // tower, then the cisterns, while the brothers' errand was under way: play 7).
-  static listed(campaign: CampaignView): { id: string; text: string }[] {
-    return this.held(campaign).toSorted((a, b) => this.later(a) - this.later(b))
+  static listed(campaign: CampaignView, perceiving: boolean): { id: string; text: string }[] {
+    if (!this.aiming(campaign, perceiving)) { return []; }
+    return this.held(campaign).toSorted((a, b) => this.heard(a) - this.heard(b))
       .map(o => ({ id: o.id, text: AimWords.render(campaign.world, o) }));
   }
-  private static later(o: Objective): number { return InstalledBy.of(o) === InstalledBy.origin ? 0 : 1; }
+  private static heard(o: Objective): number { return InstalledBy.of(o) === InstalledBy.origin ? 0 : 1; }
   // Whether its aims are told where it stands: seen by, or a contested opening's, held in its dark too, whose first
   // step is the light (ContestedOpening); and which is followed there.
   static aiming(campaign: CampaignView, perceiving: boolean): boolean {

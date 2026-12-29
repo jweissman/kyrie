@@ -39,6 +39,7 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 - **Smoor and Kettlewarm each send a witness** to the Empty Seat, as every other province does (OR-13611).
 - **What is said in a talk is said to whoever the talk is with** (DR-591): no row of it opens a talk with somebody else,
   and no heading stands over the rows.
+- **A turn in which nothing happens is a tenth quicker** (OR-13587, in part), and still a third slower than when r5 began.
 - **The kite is a fair first fight** to a hero alone (OR-13619).
 - **The paintings wanted** are counted again, the most wanted first ([the list](design/paintings-needed.md)).
 
