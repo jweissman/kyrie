@@ -46,7 +46,10 @@ export class ZxTrade {
     const p = c.priced;
     if (!p) { return base; }
     const rest = ZxTrade.unsaid(base), price = p.fetches ? `+${p.coin}` : String(p.coin);
-    const left = p.left !== undefined && p.left <= ZxTrade.few ? { aside: p.left > 0 ? `${p.left} left` : 'none left' }
+    // What follows from buying it (a lamp, and no oil for it) stands on its row whether lit or not: taken by its number,
+    // its line under the rows is never read (careful-reader-v3-17).
+    const left = !p.fetches && !c.disabled && c.follows ? { aside: c.follows }
+      : p.left !== undefined && p.left <= ZxTrade.few ? { aside: p.left > 0 ? `${p.left} left` : 'none left' }
       : c.disabled && !p.dear ? { aside: base.shut! } : {};
     // How it compares with what its buyer has on (OR-11908), else what it is for, in the line under the rows.
     const of = ChoicePrice.beside(c);
@@ -71,7 +74,6 @@ export class ZxTrade {
   // answer the box holds whole (ZxTold), since it is said nowhere else: at 1280 it had stood under the box's foot.
   static said(buys: { name: string; price: number }[], refused?: string): ZxLine[] {
     if (refused) { return [{ text: ZxPages.plain(refused), kind: 'buys', now: true }]; }
-    return buys.length ? [{ text: `Buys ${buys.slice(0, 4).map(b => `${b.name.toLowerCase()} (${b.price})`).join(', ')}${buys.length > 4
-      ? ', and more' : ''}.`, kind: 'buys' }] : [];
+    return buys.length ? [{ text: ChoicePrice.buys(buys), kind: 'buys' }] : [];
   }
 }

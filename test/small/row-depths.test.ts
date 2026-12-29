@@ -207,6 +207,9 @@ describe('a row\'s second look (OR-2270)', () => {
     source: 'heard', signal: 'speech' }] }] }] as unknown as Leaf[];
   it('is said to be had only where there is more than the row\'s words: what its title says beyond its intent, or a '
     + 'why', () => {
+    expect(RowDepth.beyond("Collect the founder's blue mantle",
+      "Collect the founder's blue mantle, with not a moth-hole in it for Giles Marsh"))
+      .toBe('For Giles Marsh, with not a moth-hole in it');
     expect(RowDepth.of('Go down').more).toBeUndefined();
     expect(RowDepth.of('Pay the toll', []).more).toBeUndefined();
     expect(RowDepth.of('Ask Eamon for news of the beeches beyond the mill-race').more).toBe('beside');

@@ -147,7 +147,7 @@ export class GroundRules {
     }
     if (whys.includes('spoils')) {
       return { source: 'inference', signal: 'inferred', said: `${name ?? (c.exit || c.choice.startsWith('travel:')
-        ? 'someone there' : 'they')} would buy what you carry` };
+        ? 'someone there' : 'somebody here')} would buy what you carry` };
     }
     // An aim the company holds that says it is owed coin (Debts): known, at the end of the way.
     if (whys.includes('owed') && !who) {

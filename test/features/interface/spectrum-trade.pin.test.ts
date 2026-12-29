@@ -67,6 +67,13 @@ class Store {
 }
 
 describe('Interface › Trade in the Spectrum', () => {
+  // A blind player bought a lantern by its number, and read that it burns oil once it was theirs (OR-13529).
+  it('says on a lamp\'s row, lit or not, that the company has no oil for it', () => {
+    const lamp = Store.row('Buy/0:A lantern', 'A lantern', { priced: { coin: 5, left: 2 }, follows: 'you have no oil' });
+    expect(ZxTrade.row({ id: 'l', label: 'A lantern', go: () => undefined }, lamp).aside).toBe('you have no oil');
+    expect(ZxTrade.said([{ name: 'Chapel plate', price: 12 }, { name: 'Grave rings', price: 8 }])[0]!.text)
+      .toBe('Buys chapel plate for 12 coin, grave rings for 8.');
+  });
   it('is a template of its own, its rows the engine\'s trade question\'s page in its order, the engine\'s pages', () => {
     const parts = ZxTrade.parts(Store.app()), engine = Store.rows().rows.map(r => r.id);
     expect(parts.kind).toBe('trade');
@@ -130,7 +137,7 @@ describe('Interface › Trade in the Spectrum', () => {
   });
   it('says what the trader buys in a line, and draws what cannot be had today as the question\'s shut rows', () => {
     const parts = ZxTrade.parts(Store.app()), lines = parts.lines.map(l => l.text), rows = Store.every();
-    expect(lines).toContain('Buys chapel plate (12), grave rings (8).');
+    expect(lines).toContain('Buys chapel plate for 12 coin, grave rings for 8.');
     expect(lines.slice(0, 2)).toEqual(['> Buy a lantern', 'Levan is paid.']);
     expect(rows.find(r => r.label === 'Sell a string of rings')).toMatchObject({ price: '+30',
       shut: 'Levan has not the coin for it today' });

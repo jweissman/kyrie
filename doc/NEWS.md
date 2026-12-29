@@ -632,8 +632,8 @@ unchanged: would a player willingly make a fifth expedition?
 - **A keeper sizes up a stranger, and never somebody whose errand they know** (OR-13526).
 - **A row that takes up another aim says which it puts off,** and the reply says it is kept. An aim put off that waits on
   something, the light or an hour, is said to, and for what (OR-12477, OR-13500, OR-13501, DR-549).
-- **The gold no longer paces between three rooms of the deep:** a gate that would shut a company in below can be heaved up
-  from below by anybody, in time, and no room of any deep place shuts in a company with no gear (OR-13496).
+- **The gold no longer paces between three rooms of the deep:** a gate that would shut a company in below can be heaved
+  up from below by anybody, in time, and no room of any deep place shuts in a company with no gear (OR-13496).
 - **A light cast lasts its ten minutes,** where it had gone out as it was cast (OR-13495).
 - **A far place taken up as you near it changes nothing where you stand:** two footpads come to the end of your road had
   spoken an hour early.
@@ -644,6 +644,8 @@ unchanged: would a player willingly make a fifth expedition?
   way and says so, where you had been "watched impatiently".
 - **A life come on a wager begins with its way lit:** one new life in four had opened on "To Ridgeland green", with no
   word of its aim; its first row is "Set out for the founder's vault" now (OR-13528).
+- **A lamp's row at a trader's says when you have no oil for it,** and a trader buys "chapel plate for 12 coin", where
+  it had been "chapel plate (12)" (OR-13529).
 
 ## Next to land
 

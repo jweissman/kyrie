@@ -137,7 +137,10 @@ export class RowDepth {
     const lie = intent.startsWith('Lie to ') && this.lie.exec(title)?.[2];
     if (lie) { return this.upper(lie); }
     if (intent === title || !title.startsWith(intent)) { return undefined; }
-    const rest = title.slice(intent.length).replace(/^[\s,;:·—–-]+/, '').trim();
+    // Whom an act is for is said before words set apart of its thing: "With not a moth-hole in it for Giles Marsh".
+    const rest = title.slice(intent.length)
+      .replace(/^, ([^,·]+) (for (?:[A-Z][\w'’-]*(?: (?=[A-Z])|$))+)$/, '$2, $1')
+      .replace(/^[\s,;:·—–-]+/, '').trim();
     if (!rest || this.repeats(intent, rest)) { return undefined; }
     // What says which thing is meant is said with the thing: "Of Arawn after the work in Grovewatch" had stood alone
     // under "Ask at the church" (returner-v3-3, P22).

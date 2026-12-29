@@ -22,6 +22,12 @@ export class ChoicePrice {
   static beside(c: Choice): string | undefined {
     return [c.priced?.versus ?? c.priced?.use, c.follows].filter(Boolean).join(' · ') || undefined;
   }
+  // What a trader buys, at the head of the trade: "Buys chapel plate for 12 coin, grave rings for 8." had been
+  // "chapel plate (12), grave rings (8)", which said neither how many nor how much.
+  static buys(all: readonly { name: string; price: number }[]): string {
+    return `Buys ${all.slice(0, 4).map((b, i) => `${b.name.toLowerCase()} for ${b.price}${i ? '' : ' coin'}`).join(', ')}${
+      all.length > 4 ? ', and more' : ''}.`;
+  }
   static fee(c: Choice): string {
     const fee = this.coin(c);
     return fee ? `, ${fee}` : '';
