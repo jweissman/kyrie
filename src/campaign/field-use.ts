@@ -16,6 +16,7 @@ import { CombatProjection } from '../combat-projection';
 import { Effects } from '../effects';
 import { Fighting } from '../rules/fighting';
 import { AbilityUse } from '../ability-use';
+import { AbilityIndex } from '../rules/ability-index';
 import { Expressions } from '../rules/expressions';
 import { OutsideFight } from '../rules/outside-fight';
 import { RandomStreams } from '../rules/random-streams';
@@ -320,7 +321,7 @@ export class FieldUse {
   static rite(id: string): string | undefined { return Abilities.of(id)?.spell?.rite; }
   static petition(id: string): boolean { return !!Abilities.of(id)?.spell?.petition; }
   static looses(id: string): boolean {
-    const ability = Content.abilities.find(a => a.id === id);
+    const ability = AbilityIndex.find(Content.abilities, id);
     return !!ability?.spell && ability.effects.some(e => (e.kind === 'damage' && !!EffectShadows.element(e.damageType))
       || Exposure.tried(e) !== undefined);
   }
@@ -348,7 +349,7 @@ export class FieldUse {
   // A spell that carries its caster's company and does nothing else (Plane Shift: "Travel to plane"): the company's
   // to cast outside a fight, to the place its act names (GT-02).
   static carries(id: string): boolean {
-    const ability = Content.abilities.find(a => a.id === id);
+    const ability = AbilityIndex.find(Content.abilities, id);
     return !!ability?.spell && !!ability.effects.length && ability.effects.every(e => e.kind === 'travel');
   }
   // Cast for the slot it costs in a fight; its travel event says where the company went (see Campaign.carry).

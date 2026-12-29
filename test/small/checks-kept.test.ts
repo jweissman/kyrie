@@ -27,7 +27,7 @@ const checked = (m: Module, capabilities = RuntimeCapabilities.signatures) => {
   try { new ModuleCompiler(capabilities, false).validate(m); return 'held'; }
   catch (e) { return (e as Error).message; }
 };
-const was = ParseCache.store;
+const was = ParseCache.store, { rest } = ChecksKept;
 // One process checks the module and writes its checks; the next begins with nothing but the store.
 const begun = (n: number) => {
   const kept = new Map<string, Module>();
@@ -43,7 +43,8 @@ const counted = (m: Module, capabilities = RuntimeCapabilities.signatures) => {
   const before = { ...CheckedActions.counts }, said = checked(m, capabilities);
   return [said, CheckedActions.counts.alike - before.alike, CheckedActions.counts.fresh - before.fresh];
 };
-afterEach(() => { CheckedActions.oracle = false; ParseCache.store = was; ChecksKept.forget(); });
+afterEach(() => { CheckedActions.oracle = false; ParseCache.store = was; ChecksKept.forget();
+  Reflect.set(ChecksKept, 'rest', rest); });
 describe('a declaration checked in an earlier process', () => {
   it('is passed on the check kept in the store, its capabilities the same by content', () => {
     const n = Math.random();
@@ -62,5 +63,22 @@ describe('a declaration checked in an earlier process', () => {
     CheckedActions.oracle = true;
     expect(said).toBe(checked(lost(read(n))));
     expect(said).toContain('rope');
+  });
+  // Written whole each time, a few checks beside many had cost the whole table's writing after every small world
+  // (OR-13306): written once a tenth of it is new.
+  it('is written with the rest once a tenth of the table is new, and not for a few beside many', async () => {
+    const wrote: number[] = [], rested = () => Bun.sleep(12);
+    Reflect.set(ChecksKept, 'rest', 2);
+    ParseCache.store = { get: () => undefined, edition: 'spec-worth',
+      set: (_, v) => { wrote.push((v as unknown as { rows: unknown[] }).rows.length); } };
+    ChecksKept.forget();
+    const add = (from: number, n: number) => {
+      for (let i = from; i < from + n; i++) { ChecksKept.add(`check ${i}`, { joined: false, cap: '', noted: [] }); }
+    };
+    add(0, 40); await rested();
+    add(40, 3); await rested();
+    expect(wrote).toEqual([40]);
+    add(43, 2); await rested();
+    expect(wrote).toEqual([40, 45]);
   });
 });
