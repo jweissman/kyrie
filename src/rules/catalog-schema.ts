@@ -353,7 +353,7 @@ export interface CallingFeature { level: number; abilities?: string[]; traits?: 
 export interface Background {
   name: string; use: 'background' | 'profession'; attributes: Partial<Record<Attribute, number>>; gold: number;
   requiredClass?: string; skills?: string[]; gear?: string[]; offers?: { kind: string; text: string; fee: number }[];
-  routine?: string; contact?: { channel: 'tavern' | 'temple' | 'market' | 'road'; text: string }; source: Source;
+  routine?: string; contact?: { channel: 'tavern' | 'temple' | 'market' | 'road'; text: string; alone?: true }; source: Source;
   // The kind of background it is (wild country, the roads, a trade), and Orsino gear Kyr does not have.
   kind?: string; omits?: Omissions;
 }
