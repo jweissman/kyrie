@@ -401,14 +401,14 @@
           "A notebook, swollen with damp. 'We have turned the springs down the old race. That will empty the deep cistern. {town} can do without its well for a day. The wheel by the stair is green with verdigris. A bar would start it, Ebbe says, or there is the great pipe, feet first.'",
           "A notebook, the last pages written small. 'Once we had pinned the rods to the great wheel, the deep cistern began to go down. Its gate is sealed, and none of us liked the words round it. Ebbe has found a well with rungs that goes round behind. I have left the master key on the sill, for going home.'",
           "A notebook, the last page hardly legible. 'There is an archive past the drowned hall, and steps down the wall to a shore. Brann went down the steps. The water did not move when he went in. I am going up to pull the pin out of the rods, and let the cistern fill again.'",
-          "A notebook with one line in it, written by someone lying down: 'it is reading me'."
+          "A notebook with one line in it, that runs off the page: 'it is reading me'."
         ]
       },
       "mechanisms": {
         "drowned": {
           "begun": "open",
           "flowing": "Cold clear water runs out from under the sill and away to {town}.",
-          "diverted": "The channel under the sill is dry. Somewhere inside, a great deal of water is going down.",
+          "diverted": "The channel under the sill is dry. Inside the hill a great deal of water is going down.",
           "gateShut": "The master sluice-gate stands across the race, and the springs run out by the old channel to {town}.",
           "gateOpen": "The master sluice-gate is locked across the old channel. The springs go roaring past it down the race, into the dark. Its keyhole is as wide as a hand.",
           "open": "Turn the springs down the race again, and dry the well at {town}",
@@ -428,11 +428,11 @@
       "seen": "A bronze key as long as a forearm lies on the sill."
     },
     "back": "the small door in the bronze gate",
-    "warned": "Somebody has written across the bronze plate in chalk, in plain letters. 'Brann went in to it. Now it looks up out of every bucket. Leave this shut. Edda.'",
+    "warned": "The bronze plate is written across in chalk, in plain letters. 'Brann went in to it. Now it looks up out of every bucket. Leave this shut. Edda.'",
     "well": {
       "amiss": "The well at {town} is dry. The bucket lies in cracked mud at the bottom.",
       "right": "The well is full. A pebble dropped in it makes no ripple.",
-      "ill": "The well is full. Something looks up out of it before you look down.",
+      "ill": "The well is full. Your own face looks up out of it before you look down.",
       "healed": "The well is full. A pebble dropped in it sends its ripples out to the stones."
     },
     "since": "'By yourself?' says {?h}. 'The well has been dry since harvest.'",
