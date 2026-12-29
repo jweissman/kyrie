@@ -221,6 +221,12 @@ export class HeldActs {
     const going = /^Go (?:out )?(.+)/.exec(act)?.[1];
     return `Set out ${going ?? `to ${act.charAt(0).toLowerCase()}${act.slice(1)}`}`;
   }
+  // The same of an aim whose words bid nothing (a wager's), by where it leads; no name known for that, the way itself,
+  // the aim's words beside it as they were.
+  static settingOn(screen: Pick<Screen, 'map'>, aim: { places?: string[] }, way: string): { label: string; note?: string } {
+    const there = this.there(screen, aim);
+    return there ? { label: `Set out for ${there}`, note: way } : { label: way };
+  }
   // Its telling when pressed (PlaySession.follow): that an aim is taken up, never the deed done ("You set your mind to
   // it" had read as doing it, OR-8003), and which: "You make it your aim." had left the player to ask what (the owner,
   // 28 December: "make _what_ your aim? How would I confirm that"), the row that said it gone from the page by then.

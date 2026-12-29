@@ -82,6 +82,10 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the gold on the deployed page, from
     await page.click('[data-action="set-out-now"]');
     await MonoBrowser.entered(page, ['explore', 'prologue'], 180000);
     await GoldOnThePage.opened(d);
+    // The life drawn, so that it can be played again without a browser (SetOut.begin; test/support/first-scenes).
+    const drawn = await d.inspect();
+    console.log(`The life drawn: seed ${drawn.seed}, ${drawn.party?.map(m => m.name).join(', ')}, `
+      + `aims ${drawn.aims?.map(a => a.id).join(', ') || 'none'}`);
     const places: string[] = [], marks: number[] = [], seen = new Map<string, number>(), by: string[] = [];
     let stopped: string | undefined;
     for (let n = 0; n < GoldOnThePage.moves; n++) {

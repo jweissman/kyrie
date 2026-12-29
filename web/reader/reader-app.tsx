@@ -683,7 +683,7 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
       : Stage.prologue(this) ? 'prologue' : frame && Held.page(frame, s.view) === 'combat' ? 'combat' : s.view === 'here' && this.attention.kind !== 'place'
         ? 'talk' : { here: 'explore', hero: 'hero', company: 'party', pack: 'pack',
           journal: 'journal', map: 'map', story: 'story' }[s.view];
-    return { mode, observed: this.observed(), place: frame?.screen.place, path: frame?.screen.path,
+    return { mode, seed: s.seed, observed: this.observed(), place: frame?.screen.place, path: frame?.screen.path,
       attention: this.attention, talk: frame?.question?.talk?.lines ?? [],
       sections: menu.sections.map(sec => ({ id: sec.id, title: sec.title, choices: sec.choices.map(MenuModel.shape) })),
       choices: menu.choices.map(MenuModel.shape), selected: s.keyed ? menu.choices[s.cursor]?.id : undefined, trail: s.open,

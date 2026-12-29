@@ -29,6 +29,16 @@ describe('the row that takes an aim up', () => {
     await t.perform(take!.command!);
     expect([t.where(), t.screen.aims?.find(a => a.followed)?.id]).toEqual(['t__stones', 't__gone']);
   });
+  // A wager's words are a taunt, and bid nothing: its row had been the way to the green, no word on it of the wager,
+  // and a life come on one had no aim to take up on its first page (OR-13528).
+  it('is said by where the aim leads where its words bid nothing, and takes it up as it goes', async () => {
+    const t = await Tiny.start(world('Twelve coin says you will not go down into the fallen stones.'),
+      { horizon: ['probing', 'inhabitants'] });
+    const take = t.glance.acts.find(a => a.aim === 't__gone');
+    expect(take).toMatchObject({ label: 'Set out for the fallen stones', note: 'To the fallen stones', takes: true });
+    await t.perform(take!.command!);
+    expect([t.where(), t.screen.aims?.find(a => a.followed)?.id]).toEqual(['t__stones', 't__gone']);
+  });
   // Bought a torch of Holgar with the rats' job in hand, a life had gone to the shrine by the market street, the first
   // way of the rats' as well, and followed the rats.
   it('takes nothing up by a journey elsewhere, whose first way out of here is the aim\'s', async () => {

@@ -13,7 +13,10 @@ import { Undertakings } from './undertakings';
 // the other on the first page of a life, two rows and two presses for one intention, and the first of them did nothing
 // that could be seen; so had "Resolve to look for your sister" and "Set out for the founder's vault", one after the
 // other. The row says both: the aim, by what it bids, and beside it the way ("Set out to look for your sister": To
-// Grovewatch green). An aim whose words bid nothing is said by the way, its words beside it.
+// Grovewatch green). An aim whose words bid nothing is set out on by the place it leads to, by its name, or else said
+// by the way, its words beside it. By the way alone, a life come on a wager ("Twelve coin says you will not go down …")
+// began with a row to the green like any other, no aim on the page to take up: 16 of 60 lives set out with at once, and
+// every wager's among them (OR-13528).
 // Which way that is, is read as the page would be with the aim followed (GlancePage.following), so that it goes where
 // the gold would. Where the gold would be anything else, or a way to something wanted first, which is said (the
 // smithy, to ask Nell along), the aim stays a decision of its own ("Resolve to clear the crypt"), and the ways it leads
@@ -29,7 +32,8 @@ export class HeldWay {
     const { choice, label, marks, command, exit } = way, beside = HeldActs.beside(held, pull, page.screen);
     return { ...held, acts: acts.filter(a => a.choice !== choice && !beside.has(a.choice)),
       pull: { ...pull, choice, marks, ...command ? { command } : {}, ...exit ? { exit } : {},
-        ...bid ? { label: HeldActs.settingOut(bid), note: label, takes: true } : { label } } };
+        ...bid ? { label: HeldActs.settingOut(bid), note: label } : HeldActs.settingOn(page.screen, aim, label),
+        takes: true } };
   }
   // The way out of here the aim would have gone by, open: the gold itself, or the first leg of the journey it is.
   private static way(page: GlancePage, aim: string): Promoted | Candidate | undefined {
