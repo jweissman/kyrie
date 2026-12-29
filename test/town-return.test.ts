@@ -32,7 +32,7 @@ class Back {
 
 describe('back in town with what was won', () => {
   it('leads with whoever buys a treasure the company carries, and what it fetches', async () => {
-    expect((await Back.at('region__s1_shop', { rings: true }))[0]).toBe('spoils: Talk to Falkor — sell a cord of grave rings, 7 coin');
+    expect((await Back.at('region__s1_shop', { rings: true }))[0]).toBe('spoils: Sell a cord of grave rings to Falkor — 7 coin');
   }, 120000);
   // Kite's warrior takes an aquamarine out of the spring-head on her first day, and a dealer of her first town gives a
   // hundred and twenty-five coin for it. Following the page she had come home with it four times and gone out with it
