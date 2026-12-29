@@ -61,6 +61,8 @@
 .hero-page dt { font: 500 11.5px/1.4 var(--do); letter-spacing: .08em; color: var(--dim); }
 .hero-page dd { margin: 1px 0 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px;
   font: 500 20px/1.25 var(--do); color: var(--ivory); }
+/* How much is left of whoever is hurt, under the figure and its word, the column across. */
+.hero-page dd > .hp { flex: 1 0 100%; margin: 3px 0; }
 .hero-page .hero-figures { margin-top: 12px; padding: 10px 0 0; border-top: 1px solid var(--edge); }
 :is(.hero-note, .hero-page .hero-is) { font: 400 13.5px/1.4 var(--do); color: var(--dim); }
 .hero-page .hero-menu { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: var(--row-gap); }
@@ -70,8 +72,7 @@
 .hero-page:has(.hero-others) { --others: clamp(92px, 16vh, 148px); }
 .hero-others { position: relative; z-index: 3; grid-column: -2; grid-row: 1; align-self: end; min-width: 0;
   padding: 0 var(--safe-r) 0 clamp(24px, 4vw, 56px); }
-.hero-page .hero-others .together { --stand: var(--others); --side-cols: repeat(var(--many), minmax(0, max(calc(var(--stand) * .62), 64px)));
-  background: none; justify-content: start; }
+.hero-page .hero-others .together { --stand: var(--others); background: none; justify-content: start; }
 .hero-page:has(.hero-others) .hero-col { padding-bottom: calc(var(--others) + 12px); }
 
 /* Setting out (ComposedGo): the making's stages over the name, its two acts under what was made, and its edge (Back)
@@ -93,7 +94,7 @@
   .composed.hero-page .hero-like, .hero-can, .composed.hero-page:has(.hero-known) .hero-said { display: none; }
   .hero-page:has(.composed-how) { --edge-h: 0px; --how-h: 44px; --how: 0 0 0 48px; }
   .hero-page:has(.composed-how) .hero-col { justify-content: flex-end; }
-  .hero-page:has(.composed-how, .hero-others) .hero-col { padding-top: 20px; }
+  .hero-page .hero-col { padding-top: 20px; }
   .hero-page .hero-figures { margin-top: 6px; }
 }
 

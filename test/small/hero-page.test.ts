@@ -205,3 +205,16 @@ describe('the hero page', () => {
     expect(begun.figures.map(f => f.label)).toEqual(hero.figures.map(f => f.label));
   });
 });
+describe('the hit points of whoever is shown', () => {
+  it('draws what is left of whoever is hurt as a meter under their hit points, and nothing of one who is whole', () => {
+    const m = t.screen.party[0]!, told = (hp: number) => {
+      const hero = Heroes.member({ ...m, hp })!;
+      return [hero.figures[0]!.note, renderToStaticMarkup(createElement(Page.Told, { hero }))] as const;
+    };
+    const [whole, hurt] = [told(m.maxHp), told(m.maxHp / 2)];
+    expect([whole[0], whole[1].includes('class="hp')]).toEqual(['unhurt', false]);
+    expect(hurt[0]).toMatch(/hurt|near death/);
+    expect(hurt[1]).toContain('<span class="hp" aria-hidden="true"><i style="width:50%"></i></span>');
+    expect(hurt[1]).not.toMatch(/\d of \d/);
+  });
+});
