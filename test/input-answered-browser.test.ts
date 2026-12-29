@@ -375,7 +375,9 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('every input answered at once', () =
     return played.get(key)!;
   }
   const sizes = [[1280, 800, false], [390, 844, true]] as const;
-  it.each(sizes)('at %ix%i (touch: %p): an act, a talk and its reply at once, and a journey at one press, once',
+  // Its sizes written out, for the row it proves names each case (OR-13486; scripts/features/coverage).
+  it.each([[1280, 800, false], [390, 844, true]] as const)(
+    'at %ix%i: an act, a talk and its reply at once, and a journey at one press, once',
     async (width, height, touch) => {
       const { act, talk, reply, journey, errors, felt } = await measured(width, height, touch);
       // Each row drawn taken within the budget of its press; and over the ways taken after, at their p95.
