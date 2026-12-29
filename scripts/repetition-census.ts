@@ -228,13 +228,15 @@ export class RepetitionCensus {
   // The stretches below ground, each with its rooms, foes (a fight in a room) and finds (things gained below), and
   // how much of it the stretch before had. Each from the town and back, as it is defined above: come up into the woods
   // and down again, the company is on the same trip (s0's wanderer, in and out by the stair three times with the
-  // charcoal-burners' clearing between, had made three of one).
+  // charcoal-burners' clearing between, had made three of one). A look in at the first room below and out again, with
+  // no fight and nothing gained, is no trip: the crypt under the village's church is a press from its green (DR-510),
+  // and the wanderer's four looks into it had read as four expeditions, three of them the same.
   static trips(turns: Turn[]): Trip[] {
     const out: Trip[] = [];
     let cur: Trip | undefined, items = 0;
     for (const t of turns) {
       if (t.below && !cur) { cur = { from: t.n, to: t.n, rooms: [], foes: [], finds: [], shown: [] }; }
-      if (!t.below && (t.home ?? true) && cur) { out.push(cur); cur = undefined; }
+      if (!t.below && (t.home ?? true) && cur) { if (this.went(cur)) { out.push(cur); } cur = undefined; }
       if (cur && t.below) {
         cur.to = t.n;
         if (!cur.rooms.includes(t.at)) { cur.rooms.push(t.at); }
@@ -254,6 +256,7 @@ export class RepetitionCensus {
     }
     return out;
   }
+  private static went(x: Trip): boolean { return x.rooms.length > 1 || x.foes.length > 0 || x.finds.length > 0; }
   // What a trip had: its rooms, foes and finds, and what the world presented in each room.
   private static had(x: Trip): string[] {
     return [...x.rooms, ...x.foes.map(f => `foe:${f}`), ...x.finds.map(f => `find:${f}`),
