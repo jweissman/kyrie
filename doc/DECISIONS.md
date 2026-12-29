@@ -4285,6 +4285,12 @@ Continue DR-557 independently. Check each calling’s saves against the same spe
 in tactical forecasts and on the sheet. Count each spell version on its own evidence.
 Source: asks/2026-12-29-srd-continuation.md.
 
+### DR-559 · Check the supplied wizard list against the migration inventory · 2026-12-29 · active
+
+Include the wizard-only titles in the wizard book and task counts. Separate the Core rows
+from the supplements and compare availability at the printed level. Adds to DR-558.
+Source: asks/2026-12-29-wizard-inventory.md.
+
 ### DR-592 · A virtue is what it inclines its bearer to, what it does as a fight begins, and an act of its own; two borne together are written as one is · 2026-12-29 · active
 
 "Demonstrate that these influence actual combat decisions, not just passive numerical bonuses." The lead's calls, which can be taken back:

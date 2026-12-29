@@ -29,6 +29,16 @@ it('distinguishes held patterns from independent recovery rolls in the manifest'
   expect(records.find(r => r.id === 'scintillating-pattern')!.missing).toContain('duration.concentration');
 });
 
+it('counts both wizard-only titles in the appropriate book and task totals', () => {
+  const book = SrdManifest.wizard();
+  for (const [id, level] of [['mnemonic-enhancer', 4], ['mages-lucubration', 6]] as const) {
+    const row = book[level]!;
+    expect([...row.mapped, ...row.gaps]).toContain(id);
+    expect(SpellFidelity.listed(SrdManifest.spells[id]!, 'divine')).toBeUndefined();
+  }
+  expect(book.reduce((sum, row) => sum + row.total, 0)).toBe(377);
+});
+
 it('tracks every mapped version that still needs a correction, conversion or proof', () => {
   const entries = SrdManifest.entries();
   const rows = SpellFidelity.rows();
@@ -148,18 +158,19 @@ describe('the SRD fidelity census', () => {
   it('gives each unmapped SRD title one primary task and counts each list overlap once', () => {
     const entries = SrdManifest.entries(), work = SrdManifest.work(entries);
     const byLevel = SrdManifest.wizard();
-    expect(byLevel.map(r => r.total)).toEqual([19, 42, 50, 45, 40, 43, 42, 35, 35, 24]);
-    expect(byLevel.flatMap(r => r.mapped).length).toBeGreaterThanOrEqual(189);
+    expect(byLevel.map(r => r.total)).toEqual([19, 42, 50, 45, 41, 43, 43, 35, 35, 24]);
+    expect(byLevel.flatMap(r => r.mapped).length).toBeGreaterThanOrEqual(256);
+
     expect(byLevel[3]!.mapped).toContain('vampiric-touch');
     expect(SpellFidelity.row('scare', 'scare').target).toMatchObject({ ours: 'several', theirs: 'several' });
     expect(byLevel.flatMap(r => r.gaps).every(k => !byLevel.some(r => r.mapped.includes(k)))).toBe(true);
     const gaps = entries.filter(r => r.grade === 'E0').map(r => r.id);
     expect(work.flatMap(r => r.spells).sort()).toEqual(gaps.sort());
-    const wizard = gaps.filter(id => 'Sor/Wiz' in SrdManifest.spells[id]!.levels);
+    const wizard = gaps.filter(id => ['Sor/Wiz', 'Wiz'].some(k => k in SrdManifest.spells[id]!.levels));
     const cleric = gaps.filter(id => 'Clr' in SrdManifest.spells[id]!.levels);
     expect(work.reduce((n, r) => n + r.core, 0)).toBe(new Set([...wizard, ...cleric]).size);
     expect(work.reduce((n, r) => n + r.high, 0)).toBe(gaps.filter(id => Object.entries(SrdManifest.spells[id]!.levels)
-      .some(([list, level]) => ['Sor/Wiz', 'Clr'].includes(list) && level >= 7)).length);
+      .some(([list, level]) => ['Sor/Wiz', 'Wiz', 'Clr'].includes(list) && level >= 7)).length);
     expect(entries.filter(r => r.grade !== 'E0' && r.path)).toEqual([]);
     expect(entries.find(r => r.id === 'acid-fog')).toMatchObject({ grade: 'E3', missing: [] });
     expect(entries.find(r => r.id === 'stinking-cloud')?.missing).not.toContain('area.exposure');
@@ -355,7 +366,7 @@ describe('SRD durations and resolution grades', () => {
     expect(cloudkill.level).toEqual({ verdict: 'differs', ours: '5', theirs: 'not on Clr list' });
     expect(cloudkill.dc).toEqual({ verdict: 'differs', ours: '18', theirs: 'not on Clr list' });
     expect(SpellFidelity.row('augury', 'augury').level)
-      .toEqual({ verdict: 'differs', ours: '2', theirs: 'not on Sor/Wiz list' });
+      .toEqual({ verdict: 'differs', ours: '2', theirs: 'not on wizard list' });
     expect(SpellFidelity.row('life_drain', 'vampiric-touch').level)
       .toEqual({ verdict: 'differs', ours: '3', theirs: 'not on Clr list' });
     expect(SpellFidelity.row('barkskin', 'barkskin').level)

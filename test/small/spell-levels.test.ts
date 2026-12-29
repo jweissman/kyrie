@@ -50,7 +50,7 @@ describe('Kyr spells beside their SRD peers', () => {
       if (!direct) { continue; }
       const single = effects.some(e => e.kind === 'damage' && e.target === 'enemy');
       const peer = srd[level === 9 && single ? 'disintegrate' : exemplars[level]!]!;
-      expect(Math.min(peer.levels['Sor/Wiz'] ?? 10, peer.levels.Clr ?? 10), id).toBeLessThanOrEqual(level);
+      expect(Math.min(SpellFidelity.listed(peer, 'arcane') ?? 10, peer.levels.Clr ?? 10), id).toBeLessThanOrEqual(level);
       expect(direct, id).toBeLessThanOrEqual(Number(SpellFidelity.srdMean(peer.damage!, caster)));
     }
   });
