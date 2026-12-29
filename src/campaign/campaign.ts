@@ -302,8 +302,7 @@ export class Campaign implements WatchHost {
     this.executing = true; let battle: Battle | undefined;
     try {
       if (action.resolve?.name === 'reflection') {
-        const glass = CompanyMirror.of(this, this.randomSeed(action, 'reflection'));
-        battle = glass.battle; battle.rights = glass.rights;
+        battle = CompanyMirror.rehearsed(this, undefined, this.randomSeed(action, 'reflection'));
       } else if (action.resolve?.name === 'combat') { battle = this.encounterBattle(id); }
       if (battle) { yield battle; }
       const result = new CommandResult(this.record, CommandStages.carried(this, action, checkpoint, battle));
@@ -357,7 +356,13 @@ export class Campaign implements WatchHost {
   // command resolves (other than a fight or a rest) happens now.
   // A spell cast for the act (SpellActs) is cast before any of it is done, and what it lends is the company's by then.
   settle(action: Operator, battle: Battle | undefined, combat: CombatEvent[]) {
-    if (action.resolve?.name === 'reflection') { return; }
+    if (action.resolve?.name === 'reflection') {
+      if (battle?.state.outcome === 'fighters') {
+        FieldUse.doubled(this.creatures, this.current.partyIds, this.world, { battle, events: combat });
+        this.refresh();
+      }
+      return;
+    }
     const cast = SpellActs.casting(action, this.world); if (cast) { this.field(cast, combat); this.refresh(); }
     const won = battle?.state.outcome === 'fighters' || combat.some(e => e.type === 'end' && e.fled?.team === 'goblins');
     const taken = battle?.state.outcome === 'goblins' && Mercy.spare(this.world, this.creatures,

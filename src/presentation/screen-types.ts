@@ -586,8 +586,9 @@ export interface CombatScreen {
   // A fight that has ended: how it ended, and what was gained by it, held on its page until the player goes on.
   after?: string[];
   // And what it cost each of the company, from the fight's own record (FightChange): how they stand, the harm taken
-  // and the mending had, every client drawing these words (OR-10181).
-  cost?: string[];
+  // and the mending had, every client drawing these words (OR-10181). rehearsed: it was fought by copies of them (a
+  // rehearsal, a glass's doubles), so that nobody bears it afterwards, and it is told as what it would have cost.
+  cost?: string[]; rehearsed?: true;
   // The ways on from it, where they are more than going on at the place it was fought in (a rehearsal's).
   onward?: Choice[];
 }

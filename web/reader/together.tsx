@@ -18,12 +18,13 @@ export class Together {
   }
   // Someone's likeness: one of the owner's sitters by their figure alone, all at one distance; else a portrait held
   // by its face, a beast's or a monster's plate whole; else the first letter of their name. src: a likeness with no
-  // face said of it.
+  // face said of it. A double of someone's by their portrait, turned about.
   static Face({ name, face, src }: { name: string; face?: Face | undefined; src?: string | undefined }) {
-    const [failed, fail] = useState(false), from = face?.figure ?? face?.medium ?? src, painted = !!from && !failed;
+    const [failed, fail] = useState(false), figure = face?.mirrored ? undefined : face?.figure;
+    const from = figure ?? face?.medium ?? src, painted = !!from && !failed;
     const whole = !!face && painted && /(^|\/)(animals|monsters)\//.test(face.medium);
-    const held = face?.at && !whole && !face.figure ? { objectPosition: `${Math.round(face.at[0] * 100)}% 0%` } : undefined;
-    return <span className={`face${painted ? whole ? ' whole' : face?.figure ? ' figure' : '' : ' plate'}`} aria-hidden="true">
+    const held = face?.at && !whole && !figure ? { objectPosition: `${Math.round(face.at[0] * 100)}% 0%` } : undefined;
+    return <span className={`face${painted ? `${whole ? ' whole' : figure ? ' figure' : ''}${face?.mirrored ? ' mirrored' : ''}` : ' plate'}`} aria-hidden="true">
       {painted ? <img src={from} alt="" decoding="async" onError={() => fail(true)} style={held} />
         : <b>{name.replace(/^(the|an?) /i, '').charAt(0).toUpperCase()}</b>}</span>;
   }

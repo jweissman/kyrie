@@ -59,12 +59,11 @@ export class CombatModel {
     const moment = battle.opening && !battle.state.outcome
       ? quick && battle.activeTime ? DangerSense.known(battle).reckoning : DangerSense.of(battle) : undefined;
     const state = this.called(battle.state, called), actor = state.combatants.find(f => f.id === state.actor);
-    const ours = !!actor && battle.playerControls(actor.id), portraits = PresentationResources.creaturePortraits();
+    const ours = !!actor && battle.playerControls(actor.id);
     const choices = ours && !state.outcome ? CombatChoices.actions(battle.legalCommands(), battle.repertoire) : [];
     const told = CombatModel.told(battle, state), yielded = CombatModel.yielded(battle);
     const rows = state.combatants.map(f => [f.team, this.row(battle.catalog, f, state, { told,
-      face: faces?.get(f.id) ?? portraits.face(battle.catalog, f.raceId) ?? this.stranger(f, faces),
-      yielded: yielded.has(f.id) })] as const);
+      face: this.face(battle, f, faces), yielded: yielded.has(f.id) })] as const);
     const side = Map.groupBy(rows, ([team]) => team === 'fighters'), foes = (side.get(false) ?? []).map(([, row]) => row);
     const known = actor && new Reckoned(actor);
     const answers = new Map(choices.map(c => [c.ability.id, FightAnswers.of(state, actor!, c.ability)]));
@@ -105,7 +104,8 @@ export class CombatModel {
       log: battle.events.map(e => this.line(e, state)).filter(line => !!line).slice(-40),
       round: RoundsTold.reached(battle), head: RoundsTold.head(RoundsTold.reached(battle)),
       exchanges: this.exchanged(battle, called, said),
-      ...state.outcome ? { cost: this.cost(battle.events, state) } : {},
+      ...state.outcome ? { cost: this.cost(battle.events, state),
+        ...battle.rehearsed ? { rehearsed: true as const } : {} } : {},
     };
     return this.engaged(battle, state, screen, { moving, told });
   }
@@ -144,6 +144,14 @@ export class CombatModel {
     return { beat: state.clock!.tick, full: state.clock!.full, move: name,
       ...target && target.id !== state.actor ? { mark: target.id === state.you ? 'you' : told.get(target.id) ?? target.name } : {},
       ...threat ? { threat: threat.id } : {} };
+  }
+  // The face of whoever is in it: their own; of one of the company's doubles, whose double they are, turned about as a
+  // glass shows them (in "the one where I know exactly what their faces should be" they had been empty boxes:
+  // returner-v3-3, P167; OR-12265); a creature's, its kind's; else a stranger's.
+  private static face({ catalog, doubles }: Battle, f: Fighter, faces?: ReadonlyMap<string, Face>): Face | undefined {
+    const own = faces?.get(f.id), whose = faces?.get(doubles?.get(f.id) ?? '');
+    return own ?? (whose ? { ...whose, mirrored: true }
+      : PresentationResources.creaturePortraits().face(catalog, f.raceId) ?? this.stranger(f, faces));
   }
   // The face of one of a people who came at a foe's call (Summoning.calls), whom the world holds nowhere: of their
   // people and calling, as the company's own are, and nobody's here already; none where nobody here has one.

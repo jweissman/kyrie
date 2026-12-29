@@ -14,10 +14,10 @@ import { RoundsTold } from '../ui/rounds-told';
 // began: how it came to this; reckoning: how it is reckoned, as it stands now; moment: how near what came at them is,
 // before the first act, and how the fight is reckoned from there; known: what the company's skills tell of the kinds it
 // faces; law: a law of the place, by its name; round, blow, latest: the rounds (RoundsTold); coming: what the other
-// side means to do; grind, halted: the fight's turn, and why a fight pressed on was handed back; after, cost, still:
-// how it ended, what it cost, and the aim still to do; order: who has yet to act. The clock of a fight in active time
-// is no part of the telling (DR-482): who acts is said over the rows, how near the rest are is drawn on them, and whose
-// blow falls next is said on that foe (threat).
+// side means to do; grind: the fight's turn; halted: why a fight pressed on was handed back, said by every dress over
+// the rows, where the eye is as it stops (OR-12266); after, cost, still: how it ended, what it cost, and the aim still
+// to do; order: who has yet to act. The clock of a fight in active time is no part of the telling (DR-482): who acts is
+// said over the rows, how near the rest are is drawn on them, and whose blow falls next is said on that foe (threat).
 export type FightKind = 'against' | 'weight' | 'began' | 'reckoning' | 'moment' | 'known' | 'law' | 'round' | 'blow' | 'latest'
   | 'coming' | 'grind' | 'halted' | 'after' | 'cost' | 'still' | 'order';
 // label: what the words are, said before them; danger: how grave the reckoning is; names: the order's, each by itself.
@@ -43,8 +43,8 @@ export class FightTold {
       ...(c.laws ?? []).map(l => ({ kind: 'law' as const, label: l.name, text: l.text })),
       ...RoundsTold.lines(c.exchanges, new Set(c.allies.map(a => a.id))).map(({ kind, text }) => ({ kind, text })),
       ...c.ours && !over ? this.lines('coming', c.coming) : [],
-      ...c.ours && !over ? this.lines('grind', c.grind && [c.grind]) : [],
-      ...c.halted && c.halted !== c.grind && !over ? this.lines('halted', [c.halted]) : [],
+      ...c.ours && !over && c.grind !== c.halted ? this.lines('grind', c.grind && [c.grind]) : [],
+      ...c.halted && !over ? [{ kind: 'halted' as const, label: 'Stopped', text: c.halted }] : [],
       ...order ? [order] : [],
       ...this.lines('after', c.after), ...over ? this.end(c, screen, seen.aim) : []];
   }
@@ -54,9 +54,9 @@ export class FightTold {
   // What the fight cost the company, each by how they stood as it began, in the fight's own record's words
   // (FightChange, OR-10181); and what is still to do (PD-13), only as it stood when the fight began: an aim come of
   // what followed is told with its cause on the page after, never here before it (OR-10122).
-  static end(combat: Pick<CombatScreen, 'cost'>, screen: Pick<Screen, 'aims'>, began?: string): FightPart[] {
+  static end(combat: Pick<CombatScreen, 'cost' | 'rehearsed'>, screen: Pick<Screen, 'aims'>, began?: string): FightPart[] {
     const now = screen.aims?.find(a => a.followed)?.text;
-    return [...combat.cost?.length ? [{ kind: 'cost' as const, label: 'What it cost',
+    return [...combat.cost?.length ? [{ kind: 'cost' as const, label: combat.rehearsed ? 'What it would have cost' : 'What it cost',
       text: combat.cost.join(' · ') }] : [],
       ...now && now === began ? [{ kind: 'still' as const, label: 'Still to do', text: now }] : []];
   }

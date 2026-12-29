@@ -12,19 +12,15 @@ export class CompanyMirror {
     while (used.has(id)) { id += '_'; }
     used.add(id); return id;
   }
-  // The standing glass in the world: the company against its doubles, in active time from the first.
-  static of(campaign: Campaign, seed: string) {
-    const { store, sides } = this.sides(campaign);
-    const battle = Battle.encounter(store, sides, { seed, rehearsed: true, activeTime: true, maxTurns: 96 });
-    battle.you = campaign.partyIds[0];
-    return { battle, rights: CompanyCommand.of(campaign) };
-  }
-  // A foe brought to mind, fought as a fight in the world is (Campaign.encounterBattle; DR-482): its threshold, the
-  // choice of active time or rounds, and whose hands are the player's.
-  static rehearsed(campaign: Campaign, foe: DreamOpponent, seed: string): Battle {
-    const { store, sides } = this.sides(campaign, foe);
+  // A foe brought to mind, or none, the company's own doubles (the standing glass in the world), fought as a fight in
+  // the world is (Campaign.encounterBattle; DR-482): its threshold, the choice of active time or rounds, and whose
+  // hands are the player's. The glass had gone straight to round one, in active time, with no Engage or Flee and no
+  // word of the odds (returner-v3-3, P166; OR-12265).
+  static rehearsed(campaign: Campaign, foe: DreamOpponent | undefined, seed: string): Battle {
+    const { store, sides, doubles } = this.sides(campaign, foe);
     const battle = Battle.encounter(store, sides, { seed, rehearsed: true });
     battle.you = campaign.partyIds[0]; battle.offerTime = true; battle.rights = CompanyCommand.of(campaign);
+    battle.doubles = doubles;
     return battle;
   }
   // The books' heroes, who are nobody's company: the four of them the player's to command, by rehearsal's terms; or
@@ -44,13 +40,21 @@ export class CompanyMirror {
     const ids = new Set(ours.map(c => c.id));
     const items = new Set(ours.flatMap(c => (c.state.inventory ?? []).map(i => i.id)));
     const remembered = foe?.cast ?? (foe?.body ? [{ ...foe.body, name: foe.called ?? foe.name }] : []);
-    const dreamed = new Content('dream:' + (foe?.id ?? 'mirror'));
-    const doubles = remembered.length ? remembered.map((f, i) => dreamed.createCreature(campaign.catalog,
+    const dreamed = new Content('dream:' + (foe?.id ?? 'mirror')), whose = new Map<string, string>();
+    const foes = remembered.length ? remembered.map((f, i) => dreamed.createCreature(campaign.catalog,
       this.fresh('dream_opponent_' + i, ids), { ...f, prepared: true })) : ours.map(c => {
-      const other = structuredClone(c); other.id = this.fresh(`double_${c.id}`, ids); other.name = `${c.name}’s double`;
+      const other = structuredClone(c); other.id = this.fresh(`double_${c.id}`, ids);
+      other.name = `${this.called(c.name, ours)}’s double`; whose.set(other.id, c.id);
       for (const item of other.state.inventory ?? []) { item.id = this.fresh(`double_${item.id}`, items); }
       return other;
     });
-    return { store: new CreatureStore(campaign.catalog, [...ours, ...doubles]), sides: Muster.opposed(ours, doubles) };
+    return { store: new CreatureStore(campaign.catalog, [...ours, ...foes]), sides: Muster.opposed(ours, foes),
+      doubles: whose };
+  }
+  // By the first of their names, where no one else of the company has it: "Pernel Pike's double" had taken three lines
+  // of a card, and the number under it was cut (returner-v3-3, photo 023; OR-12265).
+  private static called(name: string, ours: readonly { name: string }[]): string {
+    const first = name.split(' ')[0]!;
+    return ours.filter(o => o.name.split(' ')[0] === first).length > 1 || /^(the|an?)$/i.test(first) ? name : first;
   }
 }
