@@ -81,6 +81,6 @@ export class Village {
     return this.said(drawn).lost ? [...drawn, ...this.template.sections.filter(x => x.group === 'lost')] : drawn;
   }
   static said(drawn: KyrSection[]): Record<string, string> {
-    return Object.fromEntries(['heard', 'lost'].flatMap(w => KyrTemplates.said(drawn, w).map(l => [w, l])));
+    return Object.fromEntries(['heard', 'sound', 'lost'].flatMap(w => KyrTemplates.said(drawn, w).map(l => [w, l])));
   }
 }

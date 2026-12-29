@@ -78,11 +78,14 @@ export class Provocation {
       && this.holds(world, 'temperament', band, 'temper_ambush') && !this.holds(world, 'capable', actor, 'perception')
       && !this.holds(world, 'warned', band, actor));
   }
-  // Whether the band is told of where the company stands: a sound or a sign there while the band is where it is
-  // (DeepSounds' heard, or an author's own; OR-9547: never known by the observation's name).
-  // Or told of anywhere, where no place is given.
+  // Whether the band is told of where the company stands: what it gives off is come there (gives, strongAt: a sound, a
+  // smell), or there is a sound or a sign there while the band is where it is (what lies in wait, or an author's own;
+  // OR-9547: never known by the observation's name). Or told of anywhere, where no place is given.
   private static heard(world: World, band: string, here?: string): boolean {
-    const told = world.module.observations;
+    const told = world.module.observations, given = DeclaredReads.optional(world, 'gives', band).map(f => f.args[1]!);
+    if (given.some(e => !here || world.number({ kind: 'call', name: 'strongAt', args: [band, e, here] }) >= 1)) {
+      return true;
+    }
     return (here ? LineIndex.of(told).placed(here) : told ?? []).some(o => (o.aspect === 'sound' || o.aspect === 'sign')
       && Conjuncts.asks(o.when, 'at', band) && world.test(o.when));
   }

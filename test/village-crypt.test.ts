@@ -122,8 +122,9 @@ describe('the crypt under the village\'s church', () => {
     await t.play('To the green'); await t.perform('go(t__v_shrine_door,t__v_shrine)');
     const come = async (way: string, room: string) => {
       await t.perform(`go(t__v_crypt_${way},t__v_crypt${room})`);
-      expect(t.leaf.situation).toEqual([t.glance.sight!.text]);
-      return t.leaf.situation;
+      const [sight, ...heard] = t.leaf.situation!;
+      expect([sight, heard]).toEqual([t.glance.sight!.text, room ? [] : ['From the bone-house comes a low, steady gnawing.']]);
+      return [sight];
     };
     const told = [...await come('stair', ''), ...await come('arch', '_bones'), ...await come('arch', '')];
     expect(told).toEqual([Presence.darkness.text, 'Your hand meets bone, row on row, as high as you can reach.',
