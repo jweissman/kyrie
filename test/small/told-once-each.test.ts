@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { Glanced } from '../support/glanced';
 import { Tiny } from '../support/tiny';
+import { SceneModel } from '../../src/presentation/scene';
 import { QuestionAsked } from '../../src/frame/question-asked';
 import { RowDepth } from '../../src/frame/row-depth';
 import { QuietPeople } from '../../src/presentation/quiet-people';
@@ -32,6 +33,18 @@ describe('a page says a thing once', () => {
     // One told of by its look alone is still named; and somebody who is no danger, with what they are.
     expect(setting('A long, many-legged centipede.', 'The great centipede is here.').roll).toBe('The great centipede is here.');
     expect(setting('Bask is here, whistling.', 'Bask, a corn-factor, is here.', false).roll).toBe('Bask, a corn-factor, is here.');
+  });
+  // "The badger's bed is against the founder's slab.", in the danger's own box and again over the row that asks for a
+  // life's first blow (the first hand photographed at 390, 29 December; OR-12472).
+  it('asks how to meet a danger without telling again what its own box says it is doing', async () => {
+    const t = await Tiny.start(`Place bones "the bone-house" is room.
+      Person badger "the badger" at bones { Role "an old badger". Species badger. Numbers 1. Level 1.
+        Temperament territorial. State held blocking "The badger's bed is against the founder's slab.". }
+      Company party "You" of 1 at bones. Goal false.`, { horizon: ['inhabitants', 'conflict', 'canon'] });
+    await t.session.command({ key: 'focus:ask:t__badger#look' });
+    const asked = QuestionAsked.drawn(t.session, { screen: t.screen, leaf: t.leaf }).question!.place!;
+    expect(SceneModel.build(t.screen).subjects.find(x => x.id === 't__badger')!.says).toEqual(["The badger's bed is against the founder's slab."]);
+    expect(asked.says).toMatch(/^Badger; level 1; \d+ HP; unhurt\. /);
   });
   it('tells a thing of the place once, where somebody here is told by it', async () => {
     const t = await start(), scarf = 'A red scarf hangs on a nail by the door.';

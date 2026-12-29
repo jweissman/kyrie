@@ -507,6 +507,18 @@ Feature: Companions and hirelings
       risk as well; one that has not said it still does (Act.View, the class foretold)
     When: M22-beta, Game
 
+  @OR-12472 @P3 @defect
+  Scenario: What a danger is doing is told once on the page that asks how to meet it
+    Wanted: "The badger's bed is against the founder's slab." stood in the danger's own box and again over "Attack the
+      badger", on the page that asks for a life's first blow | the first eight pages photographed at 390, 29 December
+    Spec: test/small/told-once-each.test.ts
+    In: a page says a thing once
+    Test: asks how to meet a danger without telling again what its own box says it is doing
+    Status: closed (29 Dec, first-lines-1229): the page that asks how to meet a danger leaves out what the danger's own
+      box has told of it, as it left out what the place had told (PlaceQuestion.unsaid, SceneTold.dangers); it says what
+      the badger is and that it is no match for you
+    When: M22-beta, Game
+
   @HP-04 @P2 @requirement
   Scenario: One companion is written the whole way
     Wanted: Companion mechanics before companionship: Edda answered two misses with the same "Damn it". The repeat fixed (15 Nov): the terminal and the runner told each turn's events as a fight of their own, so the barks began afresh and the never-twice-in-a-fight rule was lost. A turn is now the whole fight told, from where the last turn ended (CombatTelling.since). test/small/fight-barked-once: six fights told turn by turn equal the fight told whole, no line twice; fails against the sliced telling. Open: author one companion longitudinally (an observation, a practice, a want, a disagreement that changes conduct, a response on return), and silence where no authored line fits

@@ -1,6 +1,7 @@
 import type { Choice } from '../presentation/choice-list';
 import type { Frame } from '../creation/protocol';
 import type { Leaf } from '../presentation/fold';
+import type { SceneSubject } from '../presentation/scene';
 import { Attending } from '../presentation/attending';
 import { Sentences } from '../presentation/sentences';
 import { Typography } from '../presentation/typography';
@@ -15,6 +16,7 @@ import { PlaceRest } from './place-rest';
 import { QuestionPages, type Group, type Page } from './question-pages';
 import { RestingPage, type Seen } from './resting-page';
 import { RowLit } from './row-lit';
+import { SceneTold } from './scene-told';
 import { WayBack } from './way-back';
 import { SpeechOwed } from '../presentation/speech-owed';
 import { ThingAsked } from './thing-asked';
@@ -132,7 +134,7 @@ export class PlaceQuestion {
       rows: [...asked.rows, { ...turn, label: this.further }] } : asked;
     const on = { ...counted.page, at: counted.page.at + 1, of: counted.page.of + 1 };
     return RowLit.on(this.greyed(frame, { ...counted, page: on,
-      ...says ? { says: this.unsaid(frame, says) } : {} }));
+      ...says ? { says: this.unsaid(frame, says, scene.subjects) } : {} }));
   }
   // Why nothing can be done with a thing looked at, where nothing can: the marks on a lintel in the old script were
   // looked at and said again, with only Back, and no word that lore would read them (OR-11650).
@@ -156,11 +158,13 @@ export class PlaceQuestion {
   }
   // What a focus reads out, less the sentences the scene has just told (the speaking door's "A door of one grey stone
   // fills the way in", said by the place and again at the head of its riddle): the riddle begins where the scene
-  // leaves off, at the words cut across it. Whole where the scene told none of it.
-  private static unsaid(frame: Pick<Frame, 'leaf'>, says: string): string {
+  // leaves off, at the words cut across it; and less what a danger's own box says it is doing ("The badger's bed is
+  // against the founder's slab.", twice on the page asking for a life's first blow: OR-12472). Whole where all is told.
+  private static unsaid(frame: Pick<Frame, 'leaf'>, says: string, subjects: readonly SceneSubject[]): string {
     const l = frame.leaf;
     const told = new Set([...l.situation ?? [], ...l.presence ?? [], ...l.glanced?.situation ?? [],
-      ...l.glanced?.presence ?? []].flatMap(t => Sentences.split(t)).map(t => this.plain(t)));
+      ...l.glanced?.presence ?? [], ...SceneTold.dangers(subjects)]
+      .flatMap(t => Sentences.split(t)).map(t => this.plain(t)));
     const left = Sentences.split(says).filter(x => !told.has(this.plain(x)));
     return left.length ? left.join(' ') : says;
   }
