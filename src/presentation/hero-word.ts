@@ -1,4 +1,5 @@
 import type { Call, Operator, Predicate } from 'kyr-lang';
+import { Persona } from '../ports/persona';
 
 // A line that is a hero's to say for who they are (the owner, 29 December, DR-550: "Why yes, my dear, I do give a
 // damn [high verve]"): one whose condition asks that a word of theirs be high or low (care.kyr). A skill is tried and
@@ -16,7 +17,7 @@ export class HeroWord {
     return p.kind === 'call' ? this.asked(p) : undefined;
   }
   private static asked({ name, args }: Call): OwnWord | undefined {
-    const word = /^persona_(\w+)$/.exec(args[1] ?? '')?.[1];
+    const word = Persona.order.find(w => args[1] === `persona_${w}`);
     return word && (name === 'isHigh' || name === 'isLow') ? { end: name === 'isHigh' ? 'high' : 'low', word } : undefined;
   }
   static said(action: Operator): string | undefined {
