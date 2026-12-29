@@ -42,12 +42,14 @@ const town = `
   }
   Company party "You" of 1 at square.
   Goal false.`;
-// More ways than the four hold, then things over two pages, then the waits: a later page turns to more than one kind.
+// More dogs than two pages hold, then what there is to do and the waits: a later page turns to more than one kind.
 const cellar = `
   Place cellar "the cellar" is room indoors.
-  ${['stair', 'arch', 'hatch', 'crack', 'drain', 'ladder'].map(w => `Place past_${w} "the ${w} room" is room indoors.
+  ${['stair', 'arch'].map(w => `Place past_${w} "the ${w} room" is room indoors.
   Passage ${w} "the ${w}" is path between cellar and past_${w}.`).join('\n')}
-  ${['chest', 'crate', 'barrel', 'trunk', 'basket', 'coffer'].map(x => `Thing ${x} "a ${x}" at cellar {
+  ${['Ash', 'Bess', 'Cob', 'Dash', 'Elf', 'Fly', 'Gyp', 'Hob'].map(n => `Person ${n.toLowerCase()} "${n}" at cellar {
+    Role "a hound". Species dog. Peaceable. }`).join('\n')}
+  ${['chest', 'crate', 'barrel'].map(x => `Thing ${x} "a ${x}" at cellar {
     State shut "A shut ${x}.". State open "An open ${x}.". Change pry "Pry the ${x} open" from shut to open. }`).join('\n')}
   Company party "You" of 1 at cellar.
   Goal false.`;
@@ -101,7 +103,7 @@ describe('the rest past the four', () => {
   });
   // "Ways ›" had turned to a chest to break open, a way's trap over it (impatient-presser-v3-10, P39; OR-13161).
   it('turns on from a later page by every kind the pages after it hold', async () => {
-    const t = await Tiny.start(cellar, { pages: true, horizon: ['probing'] });
+    const t = await Tiny.start(cellar, { pages: true, horizon: ['probing', 'inhabitants'] });
     const all = Array.from({ length: page(t, 0).page.of }, (_, i) => page(t, i));
     expect(all[1]!.groups?.[0]).toEqual({ label: 'Ways from here', at: 0 });
     const turn = (p?: (typeof all)[number]) => [...p?.controls ?? [], ...p?.rows ?? []]
