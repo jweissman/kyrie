@@ -6,7 +6,7 @@
    drawn between the likeness and the words. ---- */
 .talk { position: relative; height: var(--frame-h); overflow: hidden;
   --likeness-w: calc(100% - var(--menu-w) - var(--safe-x, var(--safe-r))); }
-/* The place, and whoever is spoken with in it. Nothing is set over the likeness but nothing: its painter's credit
+/* The place, and whoever is spoken with in it. Nothing is set over the likeness: its painter's credit
    stands at the page's foot on the page's ground, as a likeness's name does on the resting page (OR-10338). */
 .sitter { position: absolute; inset: 0; overflow: hidden; background: var(--deep); }
 /* The likeness under the head's foot, so that their name is never over their face (a wagoner's cap had gone under it). */
