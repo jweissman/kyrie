@@ -32,9 +32,11 @@ describe('an aim across the hex', () => {
 // And on past setting out, into the tower (OR-8980; the same play: "there is _not_ a tower there"). On pufopude the
 // work is Cloudtower, its broken stair to the door wanting climbing or a coil of rope; before, its foot said "Nothing
 // here bears on your aim now" and the gold wandered the fells. What keeps it is far beyond one alone: that is said
-// before the journey is led, and what the town and the country have to do leads first (OR-10761). In at move 73 of 160
-// (25 December), by a warrior of the fourth level, who climbs the stair. (A commoner's life, given the map at the
-// first level, had been led back to the town's store for iron spikes, and in at move 136 of 160.)
+// before the journey is led, and what the town and the country have to do leads first (OR-10761). In at move 13 of 160
+// (28 December), by a warrior of the fourth level: a life begins in the village (DR-510), whose one hand to hire comes
+// along, and which leads on to its own crypt; one who keeps to the tower sets out for it from there. (From the first
+// town it had been move 73; a commoner's life, given the map at the first level, had been led back to the town's store
+// for iron spikes, and in at move 136.)
 describe('an aim at a tower whose way in wants climbing', () => {
   it('is led to and on in, what keeps it told of first (pufopude)', async () => {
     // With one of the town's hires met at the wood's edge along (OR-12618), what keeps it is not beyond the company.
