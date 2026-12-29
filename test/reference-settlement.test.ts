@@ -100,6 +100,10 @@ describe('the reference game\'s settlement', () => {
       ...ReferenceSettlement.remedies, ...ReferenceSettlement.dear].map(([, fee]) => fee);
     const held = QuantityLadder.rungs.filter(r => village.some(fee => fee >= r.floor && fee <= r.ceiling));
     expect(held).toHaveLength(QuantityLadder.rungs.length);
+    // Nor does one good trip buy the whole of a rung: 465 coin, the middling life's best of eleven, had bought the
+    // second's one ring and half as much again (the world gate, 29 December; OR-13488).
+    const second = QuantityLadder.rungs[2]!, on2 = village.filter(fee => fee >= second.floor && fee <= second.ceiling);
+    expect(on2.reduce((sum, fee) => sum + fee, 0)).toBeGreaterThan(465);
     for (const [what, fee] of ReferenceSettlement.dear) {
       expect(person(`${t}_merchant`)).toContain(`Sells ${what} for ${fee} coin from 1.`);
       expect(Canon.items[what]?.value).toBe(fee);
