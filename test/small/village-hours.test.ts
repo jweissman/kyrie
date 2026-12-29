@@ -10,7 +10,7 @@ import { Tiny } from '../support/tiny';
 // one who is hired keeps no hours; and whoever keeps a place says who is about now. The village's own rules, on a
 // green, a gate and two for hire who share a day.
 const { template } = Village, filled = (lines: string[], more: Record<string, string> = {}) =>
-  ModuleSource.text(KyrTemplates.declared(lines, { t: 'v', ...more }, 'spec'));
+  ModuleSource.text(KyrTemplates.declared(lines, { t: 'v', unwronged: '', ...more }, 'spec'));
 const group = (name: string, more?: Record<string, string>) =>
   filled(template.sections.filter(s => s.group === name && (name !== 'who' || s.option === 'merchant')).flatMap(s => s.lines), more);
 const hand = (id: string, name: string, hours: number, from: string) => {

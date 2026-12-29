@@ -8,7 +8,7 @@ import { ModuleWriter, type Change } from 'kyr-lang';
 import { TinyCrypt } from './tiny-crypt';
 import type { Tiny } from './tiny';
 
-// TinyCrypt's village with the wrong of what lies under it (data/generation/deep/wrong.kyrt, filled from the
+// TinyCrypt's village with the wrong of what lies under it (data/generation/deep/mechanisms.kyrt, filled from the
 // waterworks' own file), and as few of the deep's rooms as the wrong is made, mended and paid for in.
 export class TinyWrong {
   static readonly town = { id: 'v', name: 'Ley' } as Settlement;

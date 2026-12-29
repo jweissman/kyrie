@@ -1,14 +1,14 @@
-import text from '../../../data/generation/deep/wrong.kyrt' with { type: 'text' };
 import { KyrTemplates } from '../kyr-template';
 import type { Region, Settlement } from '../region-writer';
 import { SettlementArchetypes } from '../settlement-archetypes';
 import type { DeepLayout } from './deep-layout';
+import { DeepMechanisms } from './deep-mechanisms';
 import { DeepPlans } from './deep-plan';
 import { DeepPurposes, type DeepPurpose } from './deep-purposes';
 import { FirstDeep } from './first-deep';
 
 // The wrong a deep place does to the village over it (OR-13493, DR-545): a few fields of that place's own file, the
-// words of data/generation/deep/wrong.kyrt filled from them.
+// words of data/generation/deep/mechanisms.kyrt filled from them.
 // over: what of the deep place's own file is otherwise where it does a village wrong ({town}, the village).
 // works: the thing down there that does it: its room's role, the end of its id, and the state it does it in.
 // thing: what is wanted to mend it: the role of the room it lies in, and how it is told. back: the door it opens beside
@@ -26,7 +26,6 @@ export interface Wrong {
 type Left = 'amiss' | 'right' | 'ill' | 'healed';
 
 export class DeepWrong {
-  static readonly template = KyrTemplates.parse(text);
   // The wrong done to a country's village by what lies under its woods, or none.
   static of(region: Region): Wrong | undefined {
     return region.history && DeepPurposes.of(FirstDeep.of(region))?.wrong;
@@ -36,7 +35,7 @@ export class DeepWrong {
   // What the village's own folk say of it, written with them; and what they ask of the country for it.
   static calls(region: Region, s: Settlement): string[] {
     const wrong = this.of(region);
-    return wrong ? KyrTemplates.group(this.template, 'calls', { t: s.id, since: JSON.stringify(wrong.since) }, 'deep wrong')
+    return wrong ? KyrTemplates.group(DeepMechanisms.template, 'wrongcalls', { t: s.id, since: JSON.stringify(wrong.since) }, 'deep wrong')
       : [];
   }
   static exported(region: Region, s: Settlement): string[] { return this.of(region) ? [`${s.id}_wronged`] : []; }
@@ -52,10 +51,10 @@ export class DeepWrong {
     const seal = links.find(l => l.mechanism === 'seal'), gear = links.find(l => l.mechanism === 'winch');
     if (!wrong || !seal) { return []; }
     const spring = this.room(at, wrong.works.role), place = this.room(at, wrong.thing.role);
-    return [...KyrTemplates.group(this.template, 'wrong', { t: s.id, w: at.w, last: at.last, spring, place,
+    return [...KyrTemplates.group(DeepMechanisms.template, 'wrong', { t: s.id, w: at.w, last: at.last, spring, place,
       works: `${spring}_${wrong.works.thing}`, amiss: wrong.works.amiss, heart: DeepPlans.kept(layout).heart.id,
       seal: `${seal.id}_wall`, sealed: seal.a, ...this.words(wrong, s, at.site) }, 'deep wrong'),
-    ...gear ? KyrTemplates.group(this.template, 'back', { w: at.w, upper: gear.a, lower: gear.b,
+    ...gear ? KyrTemplates.group(DeepMechanisms.template, 'wrongback', { w: at.w, upper: gear.a, lower: gear.b,
       back: JSON.stringify(wrong.back) }, 'deep wrong') : []];
   }
   private static room({ w, layout }: { w: string; layout: DeepLayout }, role: string): string {
@@ -66,7 +65,7 @@ export class DeepWrong {
   // The first thing seen of the village: written before its green's own scene, so that the page tells it in its place.
   static seen(region: Region, s: Settlement): string[] {
     const well = this.of(region)?.well.amiss.replaceAll('{town}', s.name);
-    return well ? KyrTemplates.group(this.template, 'seen', { t: s.id, wellamiss: JSON.stringify(well) }, 'deep wrong')
+    return well ? KyrTemplates.group(DeepMechanisms.template, 'wrongseen', { t: s.id, wellamiss: JSON.stringify(well) }, 'deep wrong')
       : [];
   }
   // Its words, each as a Kyr string under the name the template has it by: a list's by the list's name and their own.

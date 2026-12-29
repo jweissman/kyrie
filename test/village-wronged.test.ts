@@ -7,7 +7,7 @@ import type { Tiny } from './support/tiny';
 
 // The wrong the Water-Wardens' cisterns do to the village over them (OR-13493, DR-545): the first tale told of a life
 // had no trouble in it that anybody could see, and nobody who asked for the thing it went down for. Each of its steps
-// on a small world, by data/generation/deep/wrong.kyrt and the `wrong` of the waterworks' own file.
+// on a small world, by data/generation/deep/mechanisms.kyrt and the `wrong` of the waterworks' own file.
 class Wronged {
   // The aims of the crypt and of the deep that are held, by their ids.
   static aims(t: Tiny): string[] {
@@ -63,7 +63,7 @@ describe('the wrong under the village', () => {
     const t = await TinyWrong.start();
     expect(Wronged.aims(TinyWrong.put(t, 'deep'))).toEqual(['deep_cause']);
     await t.play('To the race head');
-    expect([t.journey.latest.includes('The springs go roaring past it'), Wronged.aims(t)]).toEqual([true, ['deep_thing']]);
+    expect([t.journey.latest.includes('The water goes roaring away past it'), Wronged.aims(t)]).toEqual([true, ['deep_thing']]);
   });
   it('is turned back by the key and nothing else, which also opens the way up', async () => {
     const t = await TinyWrong.start(), able = (what: string) => t.campaign.offered().some(o => o.id.includes(what));
