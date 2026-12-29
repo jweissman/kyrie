@@ -311,7 +311,9 @@ describe('Pleasure › A lead to the waterside', () => {
     s = await RunnerFind.act(r, s, /^To Finnan's house/);
     expect(s.offer.primary.some(o => /girl with the eels/.test(o.label))).toBe(false);
     // Asked first who would come along, as every keeper of the village is, and then of what was seen.
+    // He puts his own question at the same press (OR-13434), and is answered first.
     s = await RunnerFind.act(r, s, /^(Ask Finnan|Finnan:) who would come along/);
+    s = await RunnerFind.act(r, s, /^Say you are going up to the old stones/);
     s = await RunnerFind.act(r, s, /^Ask Finnan where the girl with the eels comes from/);
     expect(text(s)).toMatch(/^'Brookfast,' says Finnan\. '\w+ keeps the boats there/);
     expect(knows('region__s1_ws_heard')).toBe(true);

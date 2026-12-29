@@ -46,4 +46,11 @@ describe('a journey held', () => {
     expect(led('t__store')).toEqual(['To the corn-store']);
     expect(led('t__street')).toContain('Go on to the corn-store');
   });
+  it('is gold where it is itself the step that the aim asks, and says why', async () => {
+    const t = (await Tiny.start(street, { horizon: [] })).follow('rats'), choice = 'travel:t__store';
+    const bound = { id: 't__store', name: 'the corn-store', minutes: 2 }, way = t.glance.acts[0]!;
+    const held = Glance.held({ ...t.glance, acts: [{ ...way, exit: undefined, choice, command: choice }],
+      continuance: { kind: 'gilded', witness: choice, said: 'Ask Hob, at the corn-store.', need: true } }, { bound }, t.screen);
+    expect(held.acts.map(a => [a.choice, a.aspects, !!a.continues])).toEqual([[choice, ['undertaking'], true]]);
+  });
 });

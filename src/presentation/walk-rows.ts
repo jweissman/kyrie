@@ -19,14 +19,16 @@ export class WalkRows {
     return (screen.around ?? []).map(d => {
       const whys = [...d.site ? [] : this.whys(d.id, r, visited.has(d.id)),
         ...r.on?.has(`travel:${d.id}`) ? ['leads' as const] : []];
-      return { choice: `travel:${d.id}`, command: `travel:${d.id}`, label: this.label(d), kind: 'travel' as const,
+      return { choice: `travel:${d.id}`, command: `travel:${d.id}`, label: `${this.towards(d)} ${d.name}`, kind: 'travel' as const,
         order: 0, marks: d.minutes > 10 ? Marks.late(screen.elapsed, d.minutes) : [], minutes: d.minutes,
         visited: visited.has(d.id), pointed: r.pointed.has(d.id), whys,
         notes: { ...notes, leads: r.on?.get(`travel:${d.id}`) ?? '', ...DailyNeeds.notes(d.id, r.needs) },
         ...d.round && !whys.some(w => this.led.has(w)) ? { passed: true as const } : {} };
     });
   }
-  private static label(d: Walk): string { return `${d.descent ? 'Down to' : d.out ? 'Out to' : 'To'} ${d.name}`; }
+  // One word for it on every client's page: the page had said "To the church" of the walk out of a cellar that its
+  // compass and the terminal said "Out to" of (OR-13483).
+  static towards(d: Pick<Walk, 'descent' | 'out'>): string { return d.descent ? 'Down to' : d.out ? 'Out to' : 'To'; }
   // Why a walk about the town would be taken. One within a site has no reason of its own but that it leads on to the
   // unseen (LeadsOn): it carries the gold further along a way it goes already (AimStride). The way out had been the
   // aim's wherever the aim named a place outside, and led a mage back to a road just found to have nothing for it.

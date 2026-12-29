@@ -146,7 +146,9 @@ export class Glance {
     // And where its end is a step off and led to by nothing else, it is gone on to by that way itself, one row and not
     // two: "Go on to Aiden's house" had stood over "To Aiden's house" (impatient-presser-v3-11, P146; OR-13391).
     const bound = at && (Engaged.holds(at) || led) ? undefined : held && Offers.nextDoor(glance.offer, held, next);
-    const asked = this.asked(glance), on = bound && asked ? AimBesides.plain(bound) : bound;
+    // Where the journey held is that very step, it is the gold: on the way down to whoever would go along, the walk
+    // there the aim's step and said, the crypt's page had nothing gold on it (OR-13482).
+    const asked = this.asked(glance), on = bound && asked && asked !== bound.choice ? AimBesides.plain(bound) : bound;
     const acts = on ? this.first(glance.acts, on, asked) : glance.acts;
     const offer = on && glance.offer ? Offers.headed(glance.offer, on, asked) : undefined;
     return { ...glance, ...host.resumed ? { arrival: 'resume' as const } : {}, acts,
