@@ -2,6 +2,7 @@ import type { Battle } from '../battle';
 import type { Creature } from '../creature';
 import { Effects } from '../effects';
 import type { CombatEvent } from '../model';
+import { Muster } from '../muster';
 import { Conditions as ConditionSense } from '../ports/conditions';
 
 // What a fight played out to be reckoned came to (DangerSense's trials).
@@ -19,8 +20,11 @@ export class Rehearsed {
     const lead = (side.find(f => f.id === ours[0]?.id)?.hp ?? 0) === 0, mended = this.mended(battle, foes);
     if (!Rehearsed.won(battle)) { return { won: false, fell: [], hurt: 1, lead, ...bite, ...mended }; }
     return { won: true, fell: side.filter(f => f.hp === 0).map(f => f.id), lead, ...mended,
-      // Hurt past its end alone: what ends with the fight (a bite's bleeding) is no harm come out of it.
-      harmed: side.some(f => f.statuses.some(c => Effects.lasting(c) && ConditionSense.tone(c.id) === 'hurt')),
+      // Hurt past its end alone: what ends with the fight (a bite's bleeding) is no harm come out of it, nor what the
+      // place laid on them as it began (Muster.held): in the dark, every fight had been "though not unhurt", a beetle's
+      // that 38 warriors in 40 win unhurt among them (OR-13505).
+      harmed: side.some(f => f.statuses.some(c => c.source !== Muster.held && Effects.lasting(c)
+        && ConditionSense.tone(c.id) === 'hurt')),
       hurt: 1 - side.reduce((sum, f) => sum + f.hp, 0) / ours.reduce((sum, c) => sum + c.state.hp, 0),
       ...this.held(battle.record, new Set(foes.map(f => f.id))), ...bite };
   }
