@@ -92,17 +92,21 @@ world: a lens mark, the diamond, a likeness, a book, a row's second look, a key.
 - **A place is two pages where that can be** (28 December; OR-13284, DR-510): of a place with more rows than two pages
   hold, the ways the first page does not lead with are behind one row of that page, More ways…, which names them and
   asks which, in place of the four (WaysRow). So a row of the place is one press from its first page, and no fold is
-  within another. Where that would not make it two, the rest gathers too, the least first (OR-13261, Gathering): the acts
-  of a thing that nothing leads fold to its one look, before the ways do; and as little as does it of what else there is
-  to do is behind More to do here…, which names it (ThingsRow): what has no mark, then the search, then what was just
-  told of or has a mark; never a person, the aim's gold or a danger. That row stands on the first page where the four
-  leave a place, else on the page after beside Wait…, for a way or a prize on the first is worth more than it is. Where
-  nothing makes it two, or a danger stands there, the pages stay as they were.
+  within another. Where that would not make it two, the rest gathers too, the least first (OR-13261, Gathering). Any
+  place the four leave empty is filled. Whoever goes with the company is one row, Talk among yourselves…, with what is
+  said to one of them. The acts of a thing that nothing leads fold to its one look, and acts that differ only in for whom
+  they are done to one row of the words they share. Then the ways; and as little as does it of what else there is to do
+  is behind More to do here…, which names it (GatheredRow): what has no mark, then the search, then what was just told of
+  or has a mark, and last of all letting time pass; never anybody else to talk to, the aim's gold or a danger. That row
+  stands on the first page where the four leave a place, else on the page after, for a way or a prize on the first is
+  worth more than it is. An open way not yet taken is always on the first page or named by its More ways…. Where nothing
+  makes it two the fewest pages stand; what can be done about a danger is on pages of its own beside them.
 - **A box is one row** (28 December; OR-13261): its look, which asks what is taken out of it, what else is done to it, and
   by one row, Leave something here…, what is put in it. Only a find in it that has a mark, or that the place leads with,
   has a row of its own beside it (BoxRow).
-- **A prize in a room of a site** (28 December; OR-13261) has a place on the first page that no way on takes, a way
-  giving it up where there is another to leave by (FourSeats.prized). In a town the pages are as they were.
+- **A prize in a room of a site** (28 December; OR-13261) has a place on the first page, a way giving it up where
+  there is another to leave by; it gives its own only where an open way would else have none (FourSeats.prized). In a
+  town the pages are as they were.
 - **A village's house gives its way out** (28 December; OR-13284, DR-510): where every house is a step from one green, a
   walk by way of the green is no row of a house, but where the aim or a need goes by it. The green has them all. A town
   with lanes keeps its walks.
