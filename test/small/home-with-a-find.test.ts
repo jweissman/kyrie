@@ -153,6 +153,14 @@ describe('a sale is not led', () => {
     await t.play('^(To|Back to) the green');
     expect(four(t)[0]).toBe("To Mabel's shop, to sell the aquamarine");
   });
+  it('of what a story asks for by name, but to whoever has named a price for it', async () => {
+    const hook = `Topic hook with hob "Give Hob the stone for his altar" when holding(party, aquamarine) and not paid(party) once {
+      Says "'So blue,' says Hob.". On discuss { Assert paid(party). } }`;
+    await none(await home('far', hook));
+    const t = await home('far', hook, 'Initially Set pays(mabel, aquamarine) to 90.');
+    await t.play("^To Mabel's shop", '^To the green');
+    expect(sale(t)?.note).toBe('90 coin');
+  });
   it('of what an aim held asks after, nor of somebody\'s own, nor to one who has not the coin or will not deal', async () => {
     await none(await home('far', 'Objective back when carries(party, gem) and not raised(party) toward hob "Give {hob} the stone.".'));
     await none(await home('far', 'Initially Assert owns(hob, gem).'));
