@@ -128,7 +128,8 @@ export class ChoiceGrouping {
     // review's H5 found it told and kept as six hours' rest).
     rest_unfed: { slot: 'camp', path: ['Try to rest, with nothing to eat'] },
     // What a role lets the company do of itself, and with a find it carries (roles.kyr).
-    find_food: { slot: 'camp', path: ['{choice}'] }, see_to_hurts: { slot: 'camp', path: ['{choice}'] },
+    find_food: { slot: 'camp', path: ['{choice}'] },
+    cast_line: { slot: 'camp', path: ['{choice}'] }, see_to_hurts: { slot: 'camp', path: ['{choice}'] },
     send_for: { slot: 'camp', path: ['{choice}'] }, send_back: { slot: 'camp', path: ['{choice}'] },
     // Never beside the way in, as a place's own is (draw_out): the way stays a way, led to as for anybody else. By
     // the place, for the company knows no more of it: "the band next door" was of nobody told of (OR-11648). In the

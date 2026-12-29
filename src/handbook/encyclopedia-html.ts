@@ -200,6 +200,7 @@ export class EncyclopediaHtml implements EntryInks, ReadingInks {
     const of = EncyclopediaEmblems.glyph(id);
     return of ? Emblems.svg(of, className) : '';
   }
+  private static readonly plain: ReadonlySet<string> = new Set(['gear', 'tool', 'equipment', 'consumable']);
   // An entry's kind line: its category's emblem and word, a link to the group it heads, then what the book says it is
   // ("[beast] Beast · large"; OR-7171).
   kind(e: Entry): string {
@@ -209,6 +210,9 @@ export class EncyclopediaHtml implements EntryInks, ReadingInks {
       const mark = EncyclopediaHtml.named(e.id) ? '' : EncyclopediaContents.mark(e.category);
       return e.kind || mark ? `<p class="kind">${mark}${EncyclopediaHtml.esc(e.kind ?? '')}</p>` : '';
     }
+    // A bedroll is no wonder, though it is filed among the things: a plain thing's own kind is its word (OR-13536).
+    const plain = !!e.kind && e.id.startsWith('item:') && EncyclopediaHtml.plain.has(e.kind);
+    if (plain) { return `<p class="kind">${EncyclopediaContents.mark(d.id)}${EncyclopediaHtml.esc(e.kind!)}</p>`; }
     const word = `${EncyclopediaContents.mark(d.id)}${EncyclopediaHtml.esc(d.word)}`;
     const said = e.kind && e.kind.toLowerCase() !== d.word.toLowerCase() ? ` · ${EncyclopediaHtml.esc(e.kind)}` : '';
     return `<p class="kind">${href ? `<a href="${href}">${word}</a>` : word}${said}</p>`;

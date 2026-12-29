@@ -1,3 +1,4 @@
+import { GearWork } from '../rules/gear-work';
 import type { ItemCatalog, ItemDefinition } from '../item-catalog';
 import { Abilities } from '../ports/abilities';
 import { Conditions as ConditionSense } from '../ports/conditions';
@@ -20,12 +21,13 @@ export class ItemKnown {
     if (item.tool?.length) { return `a tool of ${item.tool.join(' and ')}`; }
     if (item.aids?.length) { return `for ${item.aids.join(' and ')}`; }
     // What it does the work of (flint and steel: "serves for flame"), by that thing's name where it is one.
+    const work = item.serves?.find(s => GearWork.known(s)), used = this.used(catalog, kind);
+    if (work) { return `${GearWork.said[work]}${used ? `; ${used}` : ''}`; }
     if (item.serves?.length) {
       return `serves for ${item.serves.map(s => catalog.find(s)?.name.toLowerCase() ?? s).join(' and ')}`;
     }
     // What lets its bearer carry more (a backpack, a mule's panniers), by how much.
     if (item.carries) { return `carries ${item.carries} more`; }
-    const used = this.used(catalog, kind);
     if (used) { return used; }
     if (item.slot && (item.modifiers || item.hooks || item.capability || item.ability || item.charm)) {
       return this.worn(item);

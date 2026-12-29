@@ -27,6 +27,7 @@
   Initially Assert landform({land}, land_{form}).
 --- ford
   // A ford is crossed knee-deep; when the river is up it can be risked, and whoever goes first may be swept off it.
+  Initially Assert fishable({w}).
   Hazard {w}_swept "Swept off the ford" means "Deal (1d6) physical damage to ally unless strength save against (12).".
   Thing {w}_water "the {river}" on {on} is scenery {
     State low "The {river} runs knee-deep and clear over the ford stones.".
@@ -38,5 +39,6 @@
   Hazard {w}_cold "The cold on the {pass}" means "Deal (1d4) cold damage to ally unless constitution save against (12).".
   Relation {w}_chilled(group).
   Initially Assert unsheltered({w}, {w}_cold).
-  Rule {w}_night when at(party, {w}) and dark() and not {w}_chilled(party) says "Night comes down on the {pass}, and the cold with it. There is no shelter, and nothing to burn." { Assert strikes({w}_cold, party). Assert {w}_chilled(party). }
+  Rule {w}_night when at(party, {w}) and dark() and not {w}_chilled(party) and not underCanvas(party) and not byFire(party) says "Night comes down on the {pass}, and the cold with it. There is no shelter, and nothing to burn." { Assert strikes({w}_cold, party). Assert {w}_chilled(party). }
+  Rule {w}_fire when at(party, {w}) and dark() and not {w}_chilled(party) and byFire(party) and servesAs(?k, camp_fuel) and holding(party, ?k) says "You burn the firewood you carried up, and it keeps the cold of the {pass} off till morning." { Spend ?k from party. Assert {w}_chilled(party). }
   Rule {w}_dawn when {w}_chilled(party) and not dark() { Retract {w}_chilled(party). }

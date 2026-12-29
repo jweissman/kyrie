@@ -780,6 +780,16 @@
         "notes": "A candle burns about two hours."
       }
     },
+    "whetted": {
+      "name": "Whetted",
+      "description": "A blade fresh from the stone: one more damage in close fighting.",
+      "lifetime": "persistent",
+      "modifiers": {"bonusMeleeDamage": "1"},
+      "stacking": "source-refresh",
+      "source": {"kyr": true},
+      "begins": "{target} has a fresh edge.",
+      "ends": "{target}'s blade has lost its edge."
+    },
     "torchlit": {
       "name": "Torchlit",
       "description": "Carrying a burning torch: light against the dark, and fire to hand.",

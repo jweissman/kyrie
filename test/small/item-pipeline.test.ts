@@ -34,9 +34,11 @@ describe('the things of the catalog, defined to integrated', () => {
   });
   it("reads the owner's examples as they stand", () => {
     // Sold and named, and nothing in the rules does anything with them.
-    for (const id of ['manacles', 'waterskin', 'boots', 'gloves']) {
+    for (const id of ['manacles', 'tunic', 'soap']) {
       expect(of(id)).toEqual(['defined', 'placed']);
     }
+    // A waterskin, boots and gloves have their uses now (OR-13536).
+    for (const id of ['waterskin', 'boots', 'gloves']) { expect(of(id)).toContain('useful'); }
     // A cloak is worn, and turns a point of cold (test/small/gear-worn).
     expect(of('cloak')).toContain('useful');
     // Flint and steel strikes the flame a change asks for (its `serves`: test/small/gear-serves).
