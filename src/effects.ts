@@ -240,8 +240,9 @@ export class Effects {
   static advance(target: Fighter, clock: 'world-time' | 'owner-turn', context: EffectContext,
     held?: (id: string) => boolean) {
     for (const active of target.statuses.filter(s => s.clock === clock && !held?.(s.id))) {
-      Effects.periodic(target, active.id, active.source, context);
-      active.remaining--;
+      // Not in the watch a spell laid it in.
+      if (active.waits) { delete active.waits; continue; }
+      Effects.periodic(target, active.id, active.source, context); active.remaining--;
     }
     Effects.expire(target, s => s.clock === clock, context);
   }
@@ -429,7 +430,9 @@ export class Effects {
     const caster = context.aim?.caught ? undefined : context.actor;
     const longer = Perks.duration(context, !!status.grants?.includes('flame'), effect.clock === 'world-time');
     target.statuses.push({ id: effect.status, remaining: rounds + longer, ...effect.clock ? { clock: effect.clock }: {},
-      ...!effect.clock && caster && caster.id !== target.id ? { waits: true } : {},
+      // And one a spell lays on the world's clock lasts its whole watches, whatever is left of the one
+      // it is cast in: a cleric's Light of ten minutes, cast as a watch ended, went out in the same breath (OR-13495).
+      ...(effect.clock ? effect.clock === 'world-time' && context.spell : caster && caster.id !== target.id) ? { waits: true } : {},
       ...context.source ? { source: context.source.id } : {}, ...context.actor ? { by: context.actor.id } : {},
       ...effect.contest?.skill === 'grapple' && { grapple: true as const },
       ...Dispel.metadata(effect, context), ...effect.escape ? { escape: effect.escape } : {},
