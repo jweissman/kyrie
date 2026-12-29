@@ -58,7 +58,7 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 
 - **A spell a companion accepts can be resisted by a foe.** Wards, restorations and changes of size share one save
   per unwilling creature. Mass Endurance counts a resisting creature against its limit. The four alignment auras
-  protect the caster’s rank (DR-524).
+  protect the caster’s rank (DR-540).
 
 - **The loop, for whoever looks about:** coming home on one page, the town's page with what you have begun first, and a
   talk that costs nothing to leave (DR-508).

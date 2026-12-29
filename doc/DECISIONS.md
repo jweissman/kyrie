@@ -3992,14 +3992,15 @@ Trade-off: a line beside the row in the one case where a commitment changes, and
 
 Source: asks/2026-12-29-one-act-known-by-all.md. Adds to: DR-544. Capability: I-play/notes.feature. Rows: OR-12477,
 OR-13500, OR-13501, OR-13503.
-### DR-522 · Lessons lead to a summit and can cross schools · 2026-12-28 · active
+
+### DR-538 · Lessons lead to a summit and can cross schools · 2026-12-28 · active
 
 Give every school and domain a course. Oneiromancy culminates in Greater Wish. Follow subjects
 across schools, starting with Blink and teleportation. Keep a borrowed spell's own classification.
 The first implementation uses the ninth-level ceiling and keeps the SRD's Wish separate.
 Source: asks/2026-12-28-spell-lessons.md. Amends: DR-325, DR-460. See [spell closeout](architecture/mission-22/beta/srd-path.md).
 
-### DR-523 · Use Polymorph to test the shared rules · 2026-12-28 · active
+### DR-539 · Use Polymorph to test the shared rules · 2026-12-28 · active
 
 Explore changes of self and of another. The first combat slice keeps identity, wounds and gear,
 and borrows a breed's physical scores. A willing transformation and a hostile change use separate
@@ -4211,6 +4212,28 @@ back:
 
 Source: asks/2026-12-29-the-first-hex.md. Settles: DR-039, DR-166, DR-258. Capability: II-world/country.feature. Rows: OR-13615, OR-13616.
 
+### DR-540 · Close shared SRD gaps across spellbooks · 2026-12-28 · active
+
+Take on a sustained tranche of SRD alignment. Measure distinct titles and prove the shared
+rules in play. Begin with recipients, resistance and duration across both spellbooks.
+Source: asks/2026-12-28-srd-tranche.md. Row: OR-13227.
+
+### DR-541 · Assess multiclassing while continuing SRD closeout · 2026-12-28 · active
+
+Keep the SRD work moving. Record the multiclass dependencies in the closeout review.
+The question leaves the single-class rule in place for now.
+Source: asks/2026-12-28-multiclassing.md.
+
+### DR-542 · Explore the uses of a borrowed body on the road · 2026-12-28 · active
+
+Try transformation at an obstacle as well as in a fight. Explore Metamorphosis as a course ending in Shapechange.
+Source: asks/2026-12-28-metamorphosis.md.
+
+### DR-543 · Use the printed character sheet to check the rules · 2026-12-28 · active
+
+Keep the printed sheet faithful to play. Investigate omissions and disagreements in the engine as well as on paper.
+Source: asks/2026-12-28-character-pdf.md.
+
 ### DR-591 · A talk's rows are with the person it is with · 2026-12-29 · active
 
 "It feels like I can select an option and suddenly I'm talking to someone else." The lead's call, which can be taken back:
@@ -4222,28 +4245,6 @@ Source: asks/2026-12-29-the-first-hex.md. Settles: DR-039, DR-166, DR-258. Capab
 
 Source: asks/2026-12-29-your-answer.md. Adds to: DR-332, DR-008. Capability: I-play/talk-focus.feature. Rows: OR-13617,
 OR-13618, OR-13620.
-
-### DR-524 · Close shared SRD gaps across spellbooks · 2026-12-28 · active
-
-Take on a sustained tranche of SRD alignment. Measure distinct titles and prove the shared
-rules in play. Begin with recipients, resistance and duration across both spellbooks.
-Source: asks/2026-12-28-srd-tranche.md. Row: OR-13227.
-
-### DR-525 · Assess multiclassing while continuing SRD closeout · 2026-12-28 · active
-
-Keep the SRD work moving. Record the multiclass dependencies in the closeout review.
-The question leaves the single-class rule in place for now.
-Source: asks/2026-12-28-multiclassing.md.
-
-### DR-526 · Explore the uses of a borrowed body on the road · 2026-12-28 · active
-
-Try transformation at an obstacle as well as in a fight. Explore Metamorphosis as a course ending in Shapechange.
-Source: asks/2026-12-28-metamorphosis.md.
-
-### DR-527 · Use the printed character sheet to check the rules · 2026-12-28 · active
-
-Keep the printed sheet faithful to play. Investigate omissions and disagreements in the engine as well as on paper.
-Source: asks/2026-12-28-character-pdf.md.
 
 ## Done
 
