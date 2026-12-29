@@ -1,3 +1,4 @@
+import type { BundleSource } from '../../src/campaign/bundle-source';
 import { KyrTemplates, type KyrSection } from '../../src/world/kyr-template';
 import { Village } from '../../src/world/village';
 import { DangerSense } from '../../src/presentation/danger-sense';
@@ -13,8 +14,8 @@ export class TinyCrypt {
   Initially Assert willing(hob, party).`;
   static sections(group: string): KyrSection[] { return Village.template.sections.filter(x => x.group === group); }
   static options(group: string): string[] { return this.sections(group).map(x => x.option); }
-  static start(drawn: { foe: string; prize?: string; silver?: string }, callings = ['warrior'], more = '')
-    : Promise<Tiny> {
+  static start(drawn: { foe: string; prize?: string; silver?: string }, callings = ['warrior'], more = '',
+    base?: BundleSource): Promise<Tiny> {
     const of = { crypt: 'crypt', prize: this.options('prize')[0]!, silver: this.options('silver')[0]!, ...drawn };
     const sections = Object.entries(of).map(([group, option]) => this.sections(group).find(x => x.option === option)!);
     const values = { t: 'v', town: 'Ley', w: 'deep', site: 'the old workings',
@@ -33,7 +34,7 @@ export class TinyCrypt {
   Initially Assert holdsTongue(v_priest).
   ${KyrTemplates.fill(sections.flatMap(x => x.lines), values).join('\n  ')}
   ${more}
-  Company party "You" of ${callings.length} at road.`, { horizon: ['bonds', 'inhabitants', 'belongings', 'conflict', 'probing'], seed: 'crypt',
+  Company party "You" of ${callings.length} at road.`, { horizon: ['bonds', 'inhabitants', 'belongings', 'conflict', 'probing'], seed: 'crypt', ...base ? { base } : {},
       party: callings.map((classId, i) => ({ name: ['Wren', 'Ash', 'Bryn', 'Cole'][i]!, raceId: 'human', classId })) });
   }
   static readonly foe = 't__v_crypt_foe';

@@ -504,6 +504,9 @@ unchanged: would a player willingly make a fifth expedition?
 - **The village speaks of itself as it is.** Its healer had promised to tell your tale in a taproom, its trader had a
   glass case by the door, and a wager had been made before a full inn: there is none of these in it, and each now says
   what is there (OR-13295).
+- **The founder's silver bushel is a hand short, and nobody in the village knows it.** Where the tithe's silver lies under
+  the church, the priest will tell you what the founder gave with it; the trader will show you what it holds; and she
+  will not believe you, until a farm woman comes in with a sack. Or say it is good silver, and leave it (OR-13257).
 
 ## Next to land
 

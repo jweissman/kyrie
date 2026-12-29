@@ -25,6 +25,8 @@ const script = ['---', 'id: cell', 'cast: moll (Moll)', 'things: lamp (the lamp)
   '* Strike a match [woodcraft against the draught 25; a match spent either way]', '    *It flares.* -> the hall',
   '* Force the door [brawn against the door 15, or 10 when Moll is free; 1 minute]', '    *It gives.* (Moll is free) -> back',
   '---', 'SCENE THE HALL at hall after the cell', '*A long hall.*', '* Wait [1 minute]', '    *Nothing.* -> back',
+  // Waited until night, by a phrase that says what breaks it off.
+  '* Sit until night', '    *It gets dark.* (wait until nine at night) (Moll is free)',
   // And the pages' own (OR-8390): a talk's beat, a predicament played once.
   '---', 'SCENE moll-talk at cell with moll', 'MOLL. Who are you?', 'PROTAGONIST. A friend.', 'MOLL. Prove it. (learn the_ring)',
   '---', 'SITUATION the-bars at cell once', 'The bars are loose.', '> Pull them: they give. -> the hall',
@@ -57,7 +59,7 @@ describe('the scene lowering\'s head, as values', () => {
     const values = lowered(false), text = lowered(true);
     const head = values.split('\n').filter(l => DeclaredLines.is(l.trimStart()));
     expect(head.map(l => DeclaredLines.kyr(DeclaredLines.read(l.trimStart())).split(/[ (:]/)[0]).sort()).toEqual([
-      'Action', 'Action', 'Action', 'Action', 'Action', 'Action', 'Action', 'Action', 'Action', 'Action', 'Action',
+      'Action', 'Action', 'Action', 'Action', 'Action', 'Action', 'Action', 'Action', 'Action', 'Action', 'Action', 'Action',
       'Entity', 'Entity', 'Entity', 'Entity', 'Event', 'Initially', 'Initially', 'Initially', 'Initially',
       'Initially', 'Initially', 'Measure', 'Measure', 'Measure', 'Observe', 'Observe', 'Observe', 'Observe',
       'Observe', 'Person', 'Place', 'Place', 'Query', 'Relation', 'Relation', 'Relation', 'Relation', 'Rule', 'Rule',

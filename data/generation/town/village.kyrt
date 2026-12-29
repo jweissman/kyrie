@@ -200,6 +200,11 @@
   Item {t}_crypt_b "a sack of black pennies" is {t}_crypt_b_kind at {t}_crypt_vault.
   Item {t}_crypt_c "a nest of bronze weights" is {t}_crypt_c_kind at {t}_crypt_vault.
   Item {t}_crypt_d "an iron strongbox" is {t}_crypt_d_kind at {t}_crypt_vault.
+// What the village has always said of it, and what it holds (data/situations/founders-bushel): no part of the world until
+// somebody carries it up.
+  Stage {t}_bushel "the founder's bushel" of founders-bushel at {t}_shrine when carries(party, {t}_crypt_a) {
+    shop bound to {t}_shop. keeper bound to {t}_priest. trader bound to {t}_merchant. bushel bound to {t}_crypt_a.
+  }
 // ---- Those who would come along (OR-13291): each of the four basic callings three times over, each of the three at a
 // place and in a part of the day of their own (src/world/village-folk.ts chooses which), and otherwise elsewhere, at work or asleep.
 // "if green" is where a section is written for; ">> called" how one who names them speaks of them. {id} is theirs, {he} or

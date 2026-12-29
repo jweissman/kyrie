@@ -211,6 +211,9 @@ export class SceneValues {
     // Until an hour of the clock, or of a day (`Time until hour 22.`), as the parser reads it (ActionParts.at).
     const until = /^Time until (?:day ([1-9]\d*) )?hour (\d|1\d|2[0-3])\.$/.exec(text);
     if (until) { return ['until', { hour: Number(until[2]), ...until[1] ? { day: Number(until[1]) } : {} }]; }
+    // What breaks it off (`Interrupted when threatened(actor).`), as the parser reads it.
+    const broken = /^Interrupted when (.+)\.$/.exec(text)?.[1];
+    if (broken) { return ['interrupt', this.condition(broken)]; }
     const resolve = /^Resolve (\w+)\(([\w, ]*)\)\.$/.exec(text);
     return resolve ? ['resolve', { kind: 'call', name: resolve[1]!, args: resolve[2]!.split(',').map(x => x.trim())
       .filter(Boolean) }] : undefined;

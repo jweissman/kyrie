@@ -4,7 +4,8 @@
     "discriminator": "stakes",
     "groups": {
       "livelihood": ["false-tokens", "toll-dish"],
-      "legitimacy": ["false-tokens", "open-lock"]
+      "legitimacy": ["false-tokens", "open-lock"],
+      "possession": ["pound-heifer"]
     }
   },
   "complication": {
@@ -33,12 +34,14 @@
         { "brick": "wedding-barley", "on": ["pastime"] }
       ],
       "livelihood": [
+        "founders-bushel",
         { "brick": "tin-bird", "on": ["road"] },
         { "brick": "first-loaf", "on": ["pastime"] },
         { "brick": "red-cow", "on": ["pastime"] }
       ],
       "truth": [
         "missing-bell",
+        "founders-bushel",
         { "brick": "hares-in-the-wall", "on": ["indoors"] },
         { "brick": "unread-letter", "on": ["town"] }
       ],
