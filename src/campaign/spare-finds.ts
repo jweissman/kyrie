@@ -1,4 +1,4 @@
-import { Caches, EntityIndex, ModuleWriter, Spatial, type Module, type World } from 'kyr-lang';
+import { Caches, EntityIndex, ModuleWriter, Spatial, type Call, type Module, type Predicate, type World } from 'kyr-lang';
 
 // A thing found that a buyer will take, and what they give for it.
 export interface Find { item: string; kind: string; coin: number }
@@ -45,16 +45,25 @@ export class SpareFinds {
   // Each thing and kind that an act asks for by name (a chain to be hung again in its shrine, a spoon somebody would
   // know): whatever a story still has a use for, whether or not an aim says so. Kept for the module last asked of, and
   // no hold on it: going through a country's two thousand acts is five milliseconds, and a buyer's page asks each time.
+  // Not what it asks to be in somebody's keeping already, which is there once it is sold: where the rest of the
+  // star-iron went is asked of a merchant who has had a lump of it, and a thief had sold him five one at a time.
   static storied(module: Module): ReadonlySet<string> {
     const kept = this.kept.get('last');
     if (kept?.of.deref() === module) { return kept.things; }
     const { byId } = EntityIndex.of(module.entities), named = new Set<string>();
     for (const a of module.actions) {
-      ModuleWriter.conditionCalls(a.requires, c => { c.args.forEach(x => named.add(x)); return c; });
+      const calls = this.calls(a.requires), had = new Set(calls.filter(c => c.name === 'keeps').map(c => c.args[1]));
+      calls.filter(c => c.name !== 'keeps' && !(c.name === 'itemKind' && had.has(c.args[0])))
+        .forEach(c => c.args.forEach(x => named.add(x)));
     }
     const things = new Set([...named].filter(x => ['item', 'itemkind'].includes(byId.get(x)?.type ?? '')));
     this.kept.set('last', { of: new WeakRef(module), things });
     return things;
+  }
+  private static calls(p: Predicate): Call[] {
+    const calls: Call[] = [];
+    ModuleWriter.conditionCalls(p, c => { calls.push(c); return c; });
+    return calls;
   }
   private static weighed(this: void, _: string, { things }: Named): number { return 64 * things.size; }
   private static readonly kept = Caches.make<string, Named>({ name: 'things an act asks for by name', layer: 'runtime',
