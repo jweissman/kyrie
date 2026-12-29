@@ -352,6 +352,7 @@
         "mass_curse"
       ],
       "traits": [
+        "darkvision",
         "fiendish"
       ],
       "alone": true,
@@ -523,6 +524,7 @@
         "lightning_bolt"
       ],
       "traits": [
+        "darkvision",
         "wild"
       ],
       "habitats": [
@@ -682,6 +684,7 @@
         "inspire"
       ],
       "traits": [
+        "darkvision",
         "celestial",
         "formidable"
       ],
@@ -951,6 +954,7 @@
         "defend"
       ],
       "traits": [
+        "darkvision",
         "elemental"
       ],
       "worth": {
@@ -1052,6 +1056,7 @@
         "paralyzing_touch"
       ],
       "traits": [
+        "darkvision",
         "undead",
         "regeneration"
       ],
@@ -1102,6 +1107,7 @@
         }
       },
       "traits": [
+        "darkvision",
         "construct"
       ],
       "resistances": {
@@ -1265,6 +1271,7 @@
         "rapid_strike"
       ],
       "traits": [
+        "darkvision",
         "fiendish"
       ],
       "alone": true,
@@ -1319,6 +1326,7 @@
         "defend"
       ],
       "traits": [
+        "darkvision",
         "elemental"
       ],
       "worth": {
@@ -1429,6 +1437,7 @@
         "acid_spray"
       ],
       "traits": [
+        "darkvision",
         "outsider",
         "regeneration"
       ],
@@ -1486,6 +1495,7 @@
         "reckless_attack"
       ],
       "traits": [
+        "darkvision",
         "undead",
         "regeneration"
       ],
@@ -1548,6 +1558,7 @@
         "fear"
       ],
       "traits": [
+        "darkvision",
         "wild"
       ],
       "alone": true,
@@ -1654,6 +1665,7 @@
         "engulf"
       ],
       "traits": [
+        "blindsight",
         "outsider"
       ],
       "habitats": [
@@ -1916,6 +1928,7 @@
         "rally"
       ],
       "traits": [
+        "darkvision",
         "celestial",
         "formidable"
       ],
@@ -2087,6 +2100,7 @@
         "earthquake"
       ],
       "traits": [
+        "darkvision",
         "huge",
         "formidable"
       ],
@@ -2256,6 +2270,7 @@
         "energy_drain"
       ],
       "traits": [
+        "darkvision",
         "undead",
         "incorporeal"
       ],
@@ -2359,6 +2374,7 @@
         "maul"
       ],
       "traits": [
+        "darkvision",
         "formidable",
         "flying"
       ],
@@ -2417,6 +2433,7 @@
         "armor": "cloth"
       },
       "traits": [
+        "darkvision",
         "undead"
       ],
       "abilities": [
@@ -2489,7 +2506,7 @@
       "abilities": [
         "maul"
       ],
-      "traits": [],
+      "traits": ["darkvision"],
       "worth": {
         "base": 200,
         "perLevel": 75
@@ -2517,7 +2534,7 @@
       "abilities": [
         "charm"
       ],
-      "traits": [],
+      "traits": ["darkvision"],
       "worth": {
         "base": 150,
         "perLevel": 50
@@ -2573,7 +2590,7 @@
       "abilities": [
         "charge"
       ],
-      "traits": [],
+      "traits": ["darkvision"],
       "worth": {
         "base": 100,
         "perLevel": 50
@@ -2614,7 +2631,7 @@
         "charge",
         "heal"
       ],
-      "traits": [],
+      "traits": ["darkvision"],
       "defenses": [
         {
           "kind": "immunity",
@@ -2669,7 +2686,7 @@
         "armor": "chitin"
       },
       "abilities": [ "falling_blow"],
-      "traits": [],
+      "traits": ["darkvision"],
       "worth": {
         "base": 120,
         "perLevel": 40
@@ -2700,7 +2717,7 @@
         "armor": "scale"
       },
       "abilities": [],
-      "traits": ["sound_sighted"],
+      "traits": ["sound_sighted", "blindsight"],
       "worth": {
         "base": 150,
         "perLevel": 50

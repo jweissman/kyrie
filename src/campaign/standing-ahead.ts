@@ -31,7 +31,7 @@ export class StandingAhead {
       seen.add(mark);
     }
     // One in the dark, with a light lit: the first thing it is led to there.
-    if (you && Environment.dark(world, you, [you]).dark) {
+    if (you && Environment.dark(world, you).dark) {
       yield this.standing(campaign, [], campaign.partyIds, world.apply([{ kind: 'assert', call: this.light(you) }]));
     }
   }

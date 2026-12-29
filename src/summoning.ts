@@ -100,6 +100,9 @@ export class Summoning {
       const made = Summoning.made(species, id, owner, { context, level: effect.level });
       const creature = { ...made, ...kept ? { name: kept.name } : {}, summoner: owner.id,
         ...rounds ? { summonedRounds: rounds } : {} };
+      // The called creature shares the darkness of the ground, with its own senses.
+      const dark = owner.statuses.find(s => s.id === 'in_the_dark' && s.source === 'encounter');
+      if (dark) { creature.statuses.push({ ...dark }); }
       const spell = context.spellProfile;
       if (spell?.bargain && !this.agrees(owner, creature, context)) { continue; }
       if (spell?.shadow) {

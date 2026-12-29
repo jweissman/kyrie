@@ -155,7 +155,7 @@
         "defend",
         "flee"
       ],
-      "traits": ["shelled"],
+      "traits": ["darkvision", "shelled"],
       "habitats": [
         "wood",
         "cave"
@@ -331,7 +331,7 @@
         "flee",
         "venomous_bite"
       ],
-      "traits": [],
+      "traits": ["darkvision"],
       "habitats": [
         "wood",
         "cave"
@@ -1501,7 +1501,7 @@
         "defend",
         "flee"
       ],
-      "traits": [],
+      "traits": ["darkvision"],
       "habitats": [
         "wood",
         "heights"
@@ -1779,6 +1779,7 @@
       }
     },
     "spider": {
+      "traits": ["darkvision"],
       "name": "Spider",
       "type": "beast",
       "kind": "animal",
@@ -2368,6 +2369,7 @@
     },
     "dolphin": {
       "name": "Dolphin",
+      "traits": ["blindsight"],
       "type": "beast",
       "kind": "animal",
       "water": true,
@@ -2399,6 +2401,7 @@
     },
     "whale": {
       "name": "Whale",
+      "traits": ["blindsight"],
       "type": "beast",
       "kind": "animal",
       "water": true,

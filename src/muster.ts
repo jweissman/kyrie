@@ -13,7 +13,7 @@ import { Metamagic } from './rules/metamagic';
 import { ShakingOff } from './rules/shaking-off';
 
 // Where a fight is fought, and in what state its company comes to it, as far as either is held by those who fight.
-export interface Mustered { environment?: string; laws?: string[]; weary?: string[]; ready?: string[]; dark?: string[];
+export interface Mustered { environment?: string; laws?: string[]; weary?: string[]; ready?: string[]; dark?: boolean;
   ground?: string }
 // Those who fight, made ready: each creature as a fight has it (CombatProjection), what the place and the company's
 // state lay on them, and all it is fought with. Made for one fight, or once for a reckoning's, which plays the same
@@ -38,12 +38,13 @@ export class Muster {
     participants: readonly Pick<EncounterParticipant, 'creatureId' | 'team'>[],
     { abilities = Content.abilities, ...at }: Mustered & { abilities?: ArenaAbility[] }) {
     // The laws of the place hold for everyone in the fight, for as long as it lasts.
-    const laws = (at.laws ?? []).filter(id => Conditions.exact(id)).map(id => Muster.holding(id));
+    const place = new Set(at.laws);
+    if (at.dark) { place.add('in_the_dark'); }
+    const laws = [...place].filter(id => Conditions.exact(id)).map(id => Muster.holding(id));
     this.fighters = participants.map((p, i) => {
       const f = CombatProjection.fighter(catalog, creatures[i]!, p.team);
       // Those too long without sleep fight weary; those who drew it out and waited for it meet it ready.
-      // And those with no light fight in the dark.
-      const held = ([['weary', at.weary], ['ready', at.ready], ['in_the_dark', at.dark]] as const)
+      const held = ([['weary', at.weary], ['ready', at.ready]] as const)
         .filter(([id, who]) => who?.includes(p.creatureId) && Conditions.exact(id))
         .map(([id]) => Muster.holding(id));
       // Each once: one carrying it already (a fighter set upon after a fight of its own) does not carry it twice.

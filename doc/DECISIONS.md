@@ -4251,6 +4251,11 @@ Source: asks/2026-12-28-character-pdf.md.
 Keep closing gaps across the rules and their uses in play. Adds to DR-540.
 Source: asks/2026-12-28-srd-forward.md.
 
+### DR-545 · Find shared rules behind gaps in SRD adoption · 2026-12-28 · active
+
+Count overlapping needs across source records and prove a shared rule in play. Adds to DR-544.
+Source: asks/2026-12-28-srd-adoption.md.
+
 ### DR-592 · A virtue is what it inclines its bearer to, what it does as a fight begins, and an act of its own; two borne together are written as one is · 2026-12-29 · active
 
 "Demonstrate that these influence actual combat decisions, not just passive numerical bonuses." The lead's calls, which can be taken back:

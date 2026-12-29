@@ -10,12 +10,12 @@ export class Environment {
   // What a fight where an actor stands is fought under: the ground (Orsino's environment), the place's laws,
   // whether the members fighting are weary, or ready for what they fight, and what it is for (see Terms).
   static encounter(world: World, actor: string | undefined, members: string[] = [], against?: string):
-    { environment?: string; laws: string[]; weary?: string[]; ready?: string[]; dark?: string[]; terms?: Terms;
+    { environment?: string; laws: string[]; weary?: string[]; ready?: string[]; dark?: boolean; terms?: Terms;
       ground?: string } {
     const environment = Environment.of(world, actor), terms = Environment.terms(world, against);
     return { ...environment ? { environment } : {}, laws: Environment.laws(world, actor),
       ...Environment.weary(world, actor, members), ...Environment.ready(world, { actor, against }, members),
-      ...Environment.dark(world, actor, members), ...Environment.ground(world, actor),
+      ...Environment.dark(world, actor), ...Environment.ground(world, actor),
       ...terms ? { terms } : {} };
   }
   // The height of where an actor stands, a fight's one bit of ground to take (the owner, 29 November, night: the
@@ -62,8 +62,8 @@ export class Environment {
     const there = other && actor ? world.one('at', other) : undefined;
     return there ? world.apply([{ kind: 'assert', call: ModuleWriter.call('at', actor!, there) }]) : world;
   }
-  static dark(world: World, actor: string | undefined, members: string[]): { dark?: string[] } {
-    return actor && world.declares('benighted') && world.test(ModuleWriter.call('benighted', actor)) ? { dark: members } : {};
+  static dark(world: World, actor: string | undefined): { dark?: boolean } {
+    return actor && world.declares('benighted') && world.test(ModuleWriter.call('benighted', actor)) ? { dark: true } : {};
   }
   // One whose night awake has not told on them yet (needs.kyr's upTheNight, an iron gut's) is not weary for want of
   // sleep with the rest; hunger spares nobody.

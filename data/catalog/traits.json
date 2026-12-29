@@ -312,6 +312,13 @@
       "modifiers": {"resistances": {"psychic": -0.5}},
       "source": {"kyr": true, "notes": "A hazard of the Mind Destroyer’s constant reach into other minds."}
     },
+    "blindsight": {
+      "name": "Blindsight",
+      "category": "nature",
+      "description": "It senses concealed and invisible foes on its own plane and fights without light.",
+      "modifiers": {"blindsight": true, "darkvision": true, "ignoreConcealment": true},
+      "source": {"kyr": true, "notes": "Within a fight. Distance and the medium carrying the signal remain abstract."}
+    },
     "darkvision": {
       "name": "Darkvision",
       "category": "nature",

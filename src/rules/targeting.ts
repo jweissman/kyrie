@@ -54,7 +54,8 @@ export class Targeting {
     const its = Effecting.given.modifiers(f);
     if (friend && this.confined(f)) { return true; }
     return !its.untargetable && !((target === 'enemy' || target === 'creature' && !friend)
-      && !own.seeInvisible && its.invisible);
+      && its.invisible && !own.seeInvisible
+      && !(own.blindsight && this.ethereal(actor) === this.ethereal(f)));
   }
   private static readonly hostile: ReadonlySet<Target> = new Set(['enemy', 'enemies', 'random enemy', 'random enemies']);
   // Negative energy can hurt a living foe or mend an undead ally. Either audience suffices.
