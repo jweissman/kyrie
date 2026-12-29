@@ -51,6 +51,9 @@ class GoldOnThePage {
   static async offered(d: MonoDriver, s: MonoInspection): Promise<string | undefined> {
     const taken = s.glance?.acts.find(a => a.takes)?.choice;
     const row = d.page.locator(`.intentions [data-choice${taken ? `="${taken}"` : '^="follow:"'}] >> visible=true`).first();
+    // Waited for as a gold row is: on CI's Safari the first page had not drawn it, and the walk had ended there, at one
+    // place, both nights (28 and 29 December).
+    if (taken) { await row.waitFor({ timeout: 8000 }).catch(() => undefined); }
     return await row.count() ? await row.getAttribute('data-choice') ?? undefined : undefined;
   }
   // A stop said with what the engine led and what the page drew in its place.
