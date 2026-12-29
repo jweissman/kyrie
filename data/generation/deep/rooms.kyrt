@@ -340,11 +340,18 @@
   Observe mint_writ at mint_stone as sign when mint_looked() and mint_claim(mint_8_guard, {patron}) "{trace}".
   Topic mint_secret with {patron} "{question} · {boss}" when mint_looked() and mint_claim(mint_8_guard, {patron}) once {
     Says "{reply}".
-    On discuss { Assert mint_aided(). }
+    On discuss { Assert mint_aided(). Give mint_pledge to actor. }
   }
-  Passage mint_private "{link}" is stair between mint_1 and mint_{node} taking 10 minutes opening when mint_aided() "It goes down to {room}, and {person} in {town} can open it.".
+  // Whom the answer named is asked after of whoever named her, and what it said to use is in the company's hands: "press
+  // my half seal into the mud" had been said with no seal given, and nobody to ask who Thess was (OR-12252).
+  Topic mint_boss with {patron} "{who}" when mint_aided() and mint_claim(mint_8_guard, {patron}) once {
+    Says "{told}".
+  }
+  Kind mint_pledge_kind "{pledge}" like signal_whistle described "{lent}".
+  Item mint_pledge "{pledge}" is mint_pledge_kind nowhere.
+  Passage mint_private "{link}" is stair between mint_1 and mint_{node} taking 10 minutes opening when mint_aided() "{person} can open it.".
   Action mint_counterseal "{work}" at mint_{node} {
-    Requires mint_aided() and mint_{node}_solved() and mint_claim(mint_8_guard, {patron}) and at(mint_{column}, mint_{post}) and able(mint_{column}) and not routed(mint_{column}).
+    Requires carries(actor, mint_pledge) and mint_{node}_solved() and mint_claim(mint_8_guard, {patron}) and at(mint_{column}, mint_{post}) and able(mint_{column}) and not routed(mint_{column}).
     Time 1.
     On success { Assert mint_bound(mint_{column}). Retract mint_claim(mint_8_guard, {patron}). Assert grateful({patron}, actor). Assert at(mint_token, mint_{node}). }
     Result "{effect}".
