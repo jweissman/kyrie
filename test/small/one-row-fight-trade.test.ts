@@ -31,16 +31,14 @@ class Pages {
     }
     return posts.at(-1)!;
   }
-  // The fight's page at its threshold and at the hand's first rows, then each page of each kind of move as the hand
-  // draws a kind opened.
+  // The fight's page at its threshold and at the hand's first rows, then each page of each kind of move.
   static hand(frame: Frame): string[] {
     const hand = frame.question!.hand!, own = [FightHand.top, FightHand.threshold];
-    const kinds = Object.entries(hand.levels).filter(([node]) => !own.includes(node)).flatMap(([, pages]) => pages);
+    const kinds = Object.entries(hand.levels).filter(([node]) => !own.includes(node))
+      .flatMap(([node, pages]) => pages.map((_, page) => ({ node, page })));
     const first = { ...frame, question: { ...frame.question!, hand: { levels: hand.levels } } } as Frame;
-    const idle = () => undefined;
-    return [PageCensus.html(frame), PageCensus.html(first), ...kinds.map(level =>
-      renderToStaticMarkup(createElement(FightMoves.Kind, { level, take: idle, go: idle, more: idle, note: () => ({}),
-        room: FightHand.room, said: null })))];
+    return [PageCensus.html(frame), PageCensus.html(first), ...kinds.map(step => renderToStaticMarkup(
+      createElement(FightMoves.View, { app: PageCensus.app(frame), path: [step], go: () => undefined })))];
   }
   static async trade(): Promise<string[]> {
     const t = await Tiny.start(`
@@ -60,7 +58,7 @@ class Pages {
   // The buttons of a page that a player chooses a row by: each that names an engine's row or an act.
   static chosen(html: string): { cls: string; id: string }[] {
     return [...html.matchAll(/<button\b([^>]*)>/g)].map(m => m[1]!).filter(a => /\sdata-(choice|act|control)="/.test(a))
-      // What a talk is left by is a mark of the page's corner, beside the game's own, and no row (PageAway, DR-332).
+      // What a page is left by is a mark of the window's corner, beside the game's own, and no row (PageAway, DR-332).
       .filter(a => !/\sdata-control="page-away"/.test(a))
       .map(a => ({ cls: /\sclass="([^"]*)"/.exec(a)?.[1] ?? '',
         id: /\sdata-(?:choice|act)="([^"]*)"/.exec(a)?.[1] ?? `(${/\sdata-action="([^"]*)"/.exec(a)?.[1] ?? ''})` }));
@@ -77,7 +75,7 @@ describe('the one row', () => {
     // Every row the engine asks at any level of the hand is among those drawn, and each sort of them is seen.
     const asked = new Set(Object.values(frame.question!.hand!.levels).flat().flatMap(l => l.rows.map(r => r.id)));
     expect([...asked].filter(id => !rows.some(r => r.id === id))).toEqual([]);
-    for (const sort of ['move main', 'move kind', 'move quiet', 'move unusable', 'quiet-row']) {
+    for (const sort of ['move main', 'move kind', 'move unusable', 'quiet-row']) {
       expect(rows.some(r => r.cls.includes(sort))).toBe(true);
     }
     expect(rows.length).toBeGreaterThan(20);

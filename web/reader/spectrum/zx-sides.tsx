@@ -17,6 +17,7 @@ import { ZxPages } from './zx-pages';
 import { ZxPlay } from './zx-play';
 import { ZxPainting } from './zx-painting';
 import { FightHand } from '../../../src/frame/fight-hand';
+import { HandWalk } from '../../../src/frame/hand-walk';
 import { FightPlay } from '../stage/fight-play';
 import { RoundsTold } from '../../../src/ui/rounds-told';
 import { CarriedFlame } from '../../../src/ui/carried-flame';
@@ -27,8 +28,8 @@ import { FightTold, type FightKind, type FightPart } from '../../../src/frame/fi
 // ZxField): the place's painting behind them; the round and where in the status line, with the company's state (each
 // of them and their hurt). The foes at the top left, each a name and its numbers over its bar and its conditions, the
 // one acting marked, the one the lit row is aimed at lit. The actions at the top right:
-// whose turn, then what the one whose turn it is can do, the kinds and whom to aim at walked one level at a time
-// (ZxTree), a grave one said first and taken when chosen again, the act just done held to be done again, as the
+// whose turn, then what the one whose turn it is can do, the kinds and whom to aim at walked one page at a time
+// (ZxTree), each left by the console line's cross, a grave one said first and taken when chosen again, the act just done held to be done again, as the
 // engine asks. The log the whole width along the foot: how the fight began, each exchange in order, the newest last,
 // each round said where it begins and what came since the company last acted bright (RoundsTold, one grammar),
 // how the fight stands where the engine says it, and how it ended.
@@ -43,18 +44,16 @@ export class ZxSides {
     // A fight ended has no turn to name (its outcome is the winning side's id, "fighters", never words to show: the
     // painted page names none either), and the log says how it ended; nor has its threshold.
     const turn = combat.threshold && !path.length ? '' : combat.whose ?? '';
-    const rows = s.pending ? [] : combat.outcome || combat.time?.running ? ZxTree.rows(app, app.menu.sections, { path, go })
-      : ZxTree.hand(app, FightHand.asked(frame, app.menu.sections), { path, go });
+    const hand = FightHand.asked(frame, app.menu.sections), rows = s.pending ? [] : ZxTree.hand(app, hand, { path, go });
     // Past the threshold, what was reckoned and known there is not told again: it had filled the log round after round.
     const read = !!combat.time || path.length > 0;
-    return <ZxScreen.View parts={{ kind: 'fight', id: FightPlay.page(combat) ?? `fight:${combat.turn}:${combat.exchanges.length}:${path.join('/')}`,
+    return <ZxScreen.View parts={{ kind: 'fight', id: FightPlay.page(combat) ?? `fight:${combat.turn}:${combat.exchanges.length}:${HandWalk.key(path)}`,
       // The engine's head first (CombatScreen.head, OR-7457): its sword in a cell of the machine's graphics and the
       // round in words, as the painted page has it; on a phone the head is clipped from its end.
       ...ZxSides.head(combat, frame.screen.place.name),
       ...ZxPlay.picture(frame), diamond: ZxPlay.diamond(app, frame), ...turn ? { title: ZxPages.plain(turn) } : {},
       lines: ZxSides.over(frame), rows, lit: 0, field: ZxSides.field(frame, { read, ...s.fight?.aim ? { aim: s.fight.aim } : {} }), ...ZxSides.shake(frame),
-      ...path.length ? { back: () => go(path.slice(0, -1)) } : {},
-      ...s.pending ? { busy: ZxPlay.busy(s.pending.said) } : {} }} />;
+      ...ZxTree.away(hand, { path, go }), ...s.pending ? { busy: ZxPlay.busy(s.pending.said) } : {} }} />;
   }
   // What of the fight's telling stands over its rows: why it was handed back, pressed on.
   private static over(frame: Frame): ZxLine[] {

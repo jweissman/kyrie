@@ -101,8 +101,8 @@ export class PageCensus {
     // A fight's kinds of move (its sections) are the engine's too, each a level of its question (rule 9).
     // The end of a life is the engine's page (EndingPage, OR-2416), its rows the engine's, whatever else is asked.
     if (!frame.combat && !frame.screen.running) { return EndingPage.of(frame).rows.map(r => ({ id: r.id, label: r.label, tone: 'company' })); }
-    // A fight's hand is the engine's at every level (Question.hand: FightHand, rule 9), its kinds, More… and Back among
-    // its rows; whom each move is aimed at, within its move.
+    // A fight's hand is the engine's at every level (Question.hand: FightHand, rule 9), its kinds and More… among its
+    // rows; whom each move is aimed at, within its move.
     return frame.combat ? [...Attending.all([...q?.fight?.choices ?? [], ...Object.values(q?.hand?.levels ?? {})
       .flatMap(ps => ps.flatMap(p => p.rows))])]
       : q?.opening ? q.opening.rows : q?.talk ? Attending.all(q.talk.rows)
@@ -177,7 +177,7 @@ export class PageCensus {
     });
   }
   // Every level of a fight's hand past its first rows and every page of each (Question.hand: FightHand, rule 9), the
-  // hand drawn as the page draws it at that level (FightMoves.View, its panel the level's node): its items counted
+  // hand drawn as the page draws it at that page (FightMoves.View, the hand walked to it): its items counted
   // against the hand's rows. The whole page is counted at the hand's first rows (PageCensus.page).
   static handPages(frame: Frame): Page[] {
     const levels = frame.question?.hand?.levels ?? {};
@@ -187,8 +187,8 @@ export class PageCensus {
         RowWords.strict = false;
         let html: string;
         try {
-          html = renderToStaticMarkup(createElement(FightMoves.View, { app, aim: () => undefined, open: () => undefined,
-            ...node === FightHand.top ? {} : { panel: node }, leafAt: at }));
+          html = renderToStaticMarkup(createElement(FightMoves.View, { app, path: [{ node, page: at }],
+            go: () => undefined }));
         } finally { RowWords.strict = strict; }
         const items = this.items(html), phantoms = items.filter(i => !this.engine(frame, i));
         return { kind: 'fight' as const, items, over: Math.max(0, items.length - 4), phantoms, repeats: [],

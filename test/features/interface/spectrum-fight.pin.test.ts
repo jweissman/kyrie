@@ -12,6 +12,7 @@ import { ZxTree } from '../../../web/reader/spectrum/zx-tree';
 import { ZxScreen } from '../../../web/reader/spectrum/zx-screen';
 import { ZxColour } from '../../../web/reader/spectrum/zx-colour';
 import { FightHand } from '../../../src/frame/fight-hand';
+import type { HandPath } from '../../../src/frame/hand-walk';
 import { RoundsTold } from '../../../src/ui/rounds-told';
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. Interface › The fight in the Spectrum, broken apart
@@ -236,9 +237,11 @@ describe('Interface › The fight in the Spectrum, broken apart', () => {
     const hand = FightHand.asked(app.state.frame, app.menu.sections);
     const top = ZxTree.hand(app, hand, { path: [], go: () => undefined });
     expect(top.map(r => r.label)).toContain('Strike…');
-    const whom = ZxTree.hand(app, hand, { path: [top.find(r => r.label === 'Strike…')!.id], go: () => undefined });
-    expect(whom.map(r => [r.label, r.aims])).toEqual([['the first rat', 'rat1'], ['the second rat', 'rat2'],
-      ['Back', undefined]]);
+    const walk = { path: [{ aim: top.find(r => r.label === 'Strike…')!.id, page: 0 }], go: () => undefined };
+    const whom = ZxTree.hand(app, hand, walk);
+    expect(whom.map(r => [r.label, r.aims])).toEqual([['the first rat', 'rat1'], ['the second rat', 'rat2']]);
+    // Left by the console line's cross, and no row (OR-13469).
+    expect(ZxTree.away(hand, walk).rail?.map(m => [m.label, m.glyph])).toEqual([['Not now', 'away']]);
     // The first row lit as the screen comes: aimed at the first rat, which is lit; the others not.
     const parts = { kind: 'fight', id: 'f', lines: [], rows: whom, lit: 0, field: ZxSides.field(app.state.frame!) };
     const html = renderToStaticMarkup(createElement(ZxScreen.View, { parts }));
@@ -256,19 +259,23 @@ describe('Interface › What a fight asks in the Spectrum', () => {
     combat.abilities = [...combat.abilities, move('cleave', 'Cleave', 9), move('taunt', 'Taunt', 2), move('flee', 'Flee', 0),
       move('engage_time', 'Engage in active time', 0)] as typeof combat.abilities;
     const app = Fight.app(combat), hand = FightHand.asked(app.state.frame, app.menu.sections);
-    let path: string[] = [];
-    const rows = () => ZxTree.hand(app, hand, { path, go: p => { path = p; } });
+    let path: HandPath = [];
+    const walk = () => ({ path, go: (p: HandPath) => { path = p; } }), rows = () => ZxTree.hand(app, hand, walk());
+    const cross = () => ZxTree.away(hand, walk()).rail?.[0];
     const press = (label: string) => { rows().find(r => r.label === label)!.go!(); };
     expect(rows().map(r => r.label)).toEqual(['Engage', 'Flee', 'Fight by rounds…']);
     expect(rows()[0]!.say).toBe('turns come by speed; time waits for your order');
     press('Fight by rounds…');
     expect(rows().map(r => r.label).slice(0, 2)).toEqual(['Strike…', 'Cleave']);
     press('Strike…');
-    expect(rows().map(r => r.label)).toEqual(['the first rat', 'the second rat', 'Back']);
-    press('Back');
+    expect(rows().map(r => r.label)).toEqual(['the first rat', 'the second rat']);
+    // Each page turned to left by the console line's cross and Escape, and no row of it; the hand's first rows by none:
+    // the way out of a fight is a row (OR-13469).
+    cross()!.go();
+    expect(cross()).toBeUndefined();
     press('More…');
-    expect(rows().map(r => r.label)).toContain('Back');
-    press('Back');
+    expect(rows().map(r => r.label)).not.toContain('Back');
+    ZxTree.away(hand, walk()).back!();
     expect(rows().map(r => r.label)[0]).toBe('Strike…');
     // And what the pace and an order come to is said on their rows.
     const timed = { ...combat, threshold: undefined, time: { beat: 0, full: 100, move: 'Strike' }, abilities: [...combat.abilities,

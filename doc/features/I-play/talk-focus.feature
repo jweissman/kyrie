@@ -323,10 +323,25 @@ Feature: Conversation held to its focus
       nothing else can be pressed, and such a page has four things to do
     When: M22-beta, Game
 
+  @OR-13469 @P2 @requirement
+  Scenario: A page of a fight's hand turned to is left by the same cross as a talk
+    Wanted: A kind of move opened, what More… holds and whom a move is aimed at are left by the engine's own way out, drawn by
+      each client in its place, and never by a row of the page, but where nothing on it can be pressed. The way out of the
+      fight itself is a row, Flee | OR-13423's third part, split from it; the owner, 17 December
+      (asks/2026-12-17-playtest.md); DR-540
+    Spec: test/small/lens-question.test.ts
+    In: a fight's hand
+    Test: is four at most on every level, More… the fourth where a page follows, the way back no row of it (OR-13469)
+    Status: closed (29 December, fight-hand-1229): WayOut.hand answers for each page of the hand, drawn as the × in the page's
+      corner and the Spectrum's cross, with Escape; the two walk the hand by one path (HandWalk), a page at a time, so that a
+      kind opened from More… goes back to More…; such a page has four rows, all of them in the one menu, where Back, Not now
+      and the turn to the next page had stood apart from it on the painted page
+    When: M22-beta, Game
+
   @OR-13423 @P2 @requirement
   Scenario: A page that is gone back from is left by the same cross as a talk
-    Wanted: A lens focused and a fight's hand (a kind of move opened, aiming) are left as a talk, a trade (OR-13456) and a page of a place (OR-13457) are, by the engine's own way out drawn by each client in its place, and Back is a row of neither.
-    How: WayOut answers for a lens's page (LensLevel.back) and a fight's hand (FightHand.back) as it does for a talk and a place; their pages get the fourth row.
+    Wanted: A lens focused is left as a talk, a trade (OR-13456), a page of a place (OR-13457) and a page of a fight's hand (OR-13469) are, by the engine's own way out drawn by each client in its place, and Back is no row of it; and so is a step of creation, if its Back is judged one of these.
+    How: WayOut answers for a lens's page (LensLevel.back) as it does for a talk and a place; its page gets the fourth row.
     Status: open (29 Dec)
     When: M22-beta, Game
 

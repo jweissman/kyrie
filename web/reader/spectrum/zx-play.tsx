@@ -21,6 +21,7 @@ import { WayOut } from '../../../src/frame/way-out';
 import { RailMarks } from '../../../src/frame/rail-marks';
 import { MarkAsked } from '../../../src/frame/mark-asked';
 import { ZxPages } from './zx-pages';
+import { ZxTree } from './zx-tree';
 import { ZxPainting } from './zx-painting';
 import { ZxTold } from './zx-told';
 import { ToldLines } from '../../../src/presentation/told-lines';
@@ -193,7 +194,7 @@ export class ZxPlay {
   // What the page is gone back from by, a row of it or not (WayOut: DR-332, DR-540): a cross in the console line.
   static away(app: ReaderApp): Pick<ZxParts, 'rail'> {
     const away = WayOut.back(app.state.frame?.question);
-    return away ? { rail: [{ id: away.id, label: ZxPages.plain(away.label), glyph: 'away', go: () => app.choose(away) }] } : {};
+    return away ? { rail: [ZxTree.cross(away, () => app.choose(away))] } : {};
   }
   static readonly heard = 6;
   // The exchange's last lines, those since the company last spoke its answer.

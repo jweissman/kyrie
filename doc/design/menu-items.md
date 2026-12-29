@@ -28,8 +28,10 @@ world: the way out of a page (rule 3), a lens mark, the diamond, a likeness, a b
    of a place turned to, and out of what is asked in place of the four. It is the engine's (WayOut), and each client
    draws it apart, always in view: the page an × in the corner and Escape, the Spectrum a cross in its console line, the
    terminal its back, the runner its page.back. It is a row only where the page has nothing else to press, or where the
-   aim's gold is where it goes. The way the company came into an enclosed site is a way, and a row, the last. A lens, a
-   fight's hand and a step of creation still have Back as their fourth row (OR-13423). None of these is ever on the rail.
+   aim's gold is where it goes. The way the company came into an enclosed site is a way, and a row, the last. A page of a
+   fight's hand turned to (a kind of move, whom) is left so too, a page at a time (OR-13469); the way out of the fight is
+   a row, Flee. A lens and a step of creation still have Back as their fourth row (OR-13423). None of these is ever on
+   the rail.
 4. **The four are the top-weighted.** In the default view the rows are the engine's offer: the urgent first, then the
    aim's next step, then the rest by weight. The default view has no More…: everything else is reached through a lens.
 5. **The four are four different things to do** (the owner, 15 December: "each … a different intention category, or a
@@ -48,7 +50,7 @@ world: the way out of a page (rule 3), a lens mark, the diamond, a likeness, a b
 8. **Flat outside a fight.** No row unfolds rows under it. A row that opens something asks its own page in place of
    the four, and that page keeps rules 2 and 3.
 9. **Fights** are the only unfolding menus, and every level of one (the hand, a kind of move, whom) is at most four,
-   its Back and More… counted, and is the engine's question, not the page's state.
+   its More… counted, and is the engine's question, not the page's state.
 10. **More than four, only where the engine hints a list** (the owner, 15 December: "In certain cases (as with the birth
    sign select in creation) it may be appropriate to show more than the four. But this should be very sparing and
    again only if the engine hints it. But shopkeepers are an obvious example"). A page may show a long list only when

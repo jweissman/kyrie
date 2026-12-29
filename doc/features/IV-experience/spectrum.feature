@@ -985,3 +985,14 @@ Feature: The Spectrum: the player descaled, a rendering option
       is (ZxTold.asking), as the painted page has held it; it had been so for a grave act alone. The telling before it
       is above, under the sign that there is more
     When: M22-beta, Game
+
+  @OR-13467 @P2 @defect
+  Scenario: A row's words are whole before anything said beside them
+    Wanted: "Shoot with the shortbow: the dead cat" broke one letter over its row in a fight at 1280, and "easily won" wrapped
+      down the edge of a long row on a phone | the cat's fight photographed at 1280 and 390, 29 December (DR-539)
+    Spec: test/small/spectrum-said.test.ts
+    In: what a press costs, risks or asks, in the Spectrum
+    Test: stands beside a row's words where their line holds both, and under them where it does not
+    Status: closed (29 Dec, fight-hand-1229): what is said beside a row gives way first, going under its words where the line
+      does not hold both, and never the words; and a fight's rows are as wide as their region
+    When: M22-beta, Game

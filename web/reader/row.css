@@ -26,7 +26,7 @@
    the states below, which it must never outweigh: as one rule of the same weight after them, it had held every row at
    its rest ground lit, pressed and taken alike (OR-4854: the keys' row and a press had shown in the words alone). */
 :root :is(.shell, .aside, .world-page, .talk, .fight, .field-map, .composed, .enc-overlay)
-  .choice-row.choice-row:not(.shut, [disabled], [aria-disabled="true"], .quiet-row, .move.quiet) {
+  .choice-row.choice-row:not(.shut, [disabled], [aria-disabled="true"], .quiet-row) {
   background-color: color-mix(in oklab, var(--row-tone) 4%, transparent); }
 /* Under the hand: its ground a little deeper in its own tone (a row's colour is never replaced as the hand passes over
    it: the owner, 18 November), its mark untouched (OR-8093). Never while the hand is still on a page that came under
