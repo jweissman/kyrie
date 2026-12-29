@@ -1,5 +1,5 @@
 {
- "about": "The acts and topics of every authored adventure that change nothing anything else asks after (AU-56, test/small/inert-acts): none may be added; mend one and take it out. 0 acts, 1241 topics. Questions opening another act count; their own recall does not; nor does the memory the language gives every topic of its speaker (acquainted).",
+ "about": "The acts and topics of every authored adventure that change nothing anything else asks after (AU-56, test/small/inert-acts): none may be added; mend one and take it out. 0 acts, 1245 topics. Questions opening another act count; their own recall does not; nor does the memory the language gives every topic of its speaker (acquainted).",
  "works": {
   "a-winter-in-carth": [
    "topic words gaunt__annis_kept",
@@ -347,6 +347,21 @@
    "topic words corrow__wenna_herself",
    "topic words corrow__wenna_who",
    "topic words corrow__wil_measuring"
+  ],
+  "lotforty": [
+   "topic words lotforty__a_mother",
+   "topic words lotforty__d_mother",
+   "topic words lotforty__d_pot",
+   "topic words lotforty__g_bid",
+   "topic words lotforty__g_wait",
+   "topic words lotforty__g_why",
+   "topic words lotforty__n_buys",
+   "topic words lotforty__n_marks",
+   "topic words lotforty__s_who",
+   "topic words lotforty__t_letgo",
+   "topic words lotforty__t_sale",
+   "topic words lotforty__t_thorn",
+   "topic words lotforty__w_cellar"
   ],
   "low-water": [
    "topic words lowwater__abel_arch",
