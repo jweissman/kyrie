@@ -44,9 +44,14 @@ export class TalkTruth {
   static pages(frame: Frame, id: string): string[][] | undefined {
     const menu = QuestionMenu.drawn(MenuTree.framed(frame, { kind: 'talk', with: id, page: 0, trading: false }), 'here', []);
     if (!menu.talk) { return undefined; }
-    const app = { state: { frame, asked: [], talk: [], open: [], keyed: false }, menu,
-      props: { query: new URLSearchParams() }, trade: () => undefined } as never;
-    const html = (at: number) => renderToStaticMarkup(createElement(TalkStage.View, { app, talk: menu.talk!, at }));
+    // The frame as the engine asks it at each page: what the page is gone back from by is its question's (WayOut).
+    const asked = (page: number) => MenuTree.question(frame, { kind: 'talk', with: id, page, trading: false });
+    const state = (page: number) => ({ frame: { ...frame, question: asked(page) }, asked: [], talk: [], open: [],
+      keyed: false });
+    const app = (page: number) => ({ state: state(page), menu, props: { query: new URLSearchParams() },
+      trade: () => undefined }) as never;
+    const html = (at: number) => renderToStaticMarkup(createElement(TalkStage.View,
+      { app: app(at), talk: menu.talk!, at }));
     const first = html(0), of = Number(/more-talk[\s\S]*?\d+ of (\d+)/.exec(first)?.[1] ?? 1);
     return Array.from({ length: of }, (_, at) => at ? html(at) : first)
       .map(h => [...h.matchAll(/data-act="([^"]*)"|data-control="page-away"[^>]*data-action="([^"]*)"/g)]

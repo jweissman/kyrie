@@ -87,8 +87,8 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('play held to the screen', () => {
       // shouldn't start scrolled"): the leave had been brought into view here, and the first of what is said put off
       // the top by it.
       expect(await Frame.inView(page, '.dialogue .line >> nth=0')).toBe(true);
-      // The leave is in view while there is more to ask; asked to go on, the page still does not scroll, and the talk
-      // is over with his last answer (OR-13285), nothing left on the page to put away.
+      // The way out of the talk is in view, a row below the fold or not (OR-13457); asked to go on, the page still does
+      // not scroll, and the talk is over with his last answer (OR-13285), nothing left on the page to put away.
       expect(await Frame.inView(page, '.page-away')).toBe(true);
       const on = (await driver.inspect()).choices.find(c => /to go on$/.test(c.label));
       if (on) { await driver.pick(c => c.id === on.id, 'him to go on'); }

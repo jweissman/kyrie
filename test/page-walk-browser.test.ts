@@ -96,19 +96,16 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the page cold play\'s driver', () =
         expect(turn.by).toBeUndefined();
         return turn;
       };
-      const { primary, rest } = (await runner.said()).offer as { primary: { id: string }[]; rest: { id: string }[] };
-      // A thing's own acts stand among the rows, nothing looked at first (OR-11130): elm's among the four, pine's
-      // after More.
+      const { primary } = (await runner.said()).offer as { primary: { id: string }[] };
+      // A thing's own acts stand among the rows, nothing looked at first (OR-11130), and all three lids among the four,
+      // no row of the page's being a way back from it (OR-13457).
       const lid = (wood: string) => `t__${wood}/0:Lift the ${wood} lid`;
-      for (const wood of ['elm', 'ash']) { expect(primary.map(r => r.id)).toContain(lid(wood)); }
-      expect(primary.map(r => r.id)).not.toContain(lid('pine'));
-      expect(rest.map(r => r.id)).toContain('t__pine#look');
-      await driver.click('[data-choice="place:more"]');
+      for (const wood of ['pine', 'elm', 'ash']) { expect(primary.map(r => r.id)).toContain(lid(wood)); }
       for (const wood of ['pine', 'elm', 'ash']) {
         await move(lid(wood));
         expect(t.world.one('state', `t__${wood}`)).toBe('t__up');
       }
-      expect(pressed).toEqual(['place:more', lid('pine'), lid('elm'), lid('ash')]);
+      expect(pressed).toEqual([lid('pine'), lid('elm'), lid('ash')]);
     } finally { await page.close(); }
   }, 30000);
   it('follows an aim, searches and walks the town, by a player\'s controls', async () => {

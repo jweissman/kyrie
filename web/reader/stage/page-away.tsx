@@ -7,10 +7,11 @@ import type { ReaderApp } from '../reader-app';
 // to be an 'x' in the upper-right corner during conversation … it should always be available in the play environment
 // ('back', 'take your leave') without needing a menu item"): a × in the window's corner, beside the game's own mark,
 // the engine's own way out (WayOut) of a talk, of its trade, of a page of a place turned to and of what is asked in
-// place of the four. Escape does the same. Not drawn where that is one of the page's rows already.
+// place of the four. Escape does the same. It stands where that is a row of the page too: a brother's talk had its
+// "Leave it there…", in the gold, below the fold of the page, and no × (OR-13457).
 export class PageAway {
   static View({ app }: { app: ReaderApp }) {
-    const away = WayOut.of(app.state.frame?.question);
+    const away = WayOut.back(app.state.frame?.question);
     return away && <Pressable.View form="corner" className="page-away" data-control="page-away" data-action={away.id}
       aria-label={away.label} {...PressGuard.once(() => app.choose(away))}>
       <svg className="game-mark-lines" viewBox="0 0 18 18" aria-hidden="true" focusable="false">

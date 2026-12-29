@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'bun:test';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
 import type { Choice } from '../../src/presentation/choice-list';
 import type { PlaceAsked } from '../../src/frame/place-question';
 import type { TalkAsked } from '../../src/frame/talk-question';
@@ -9,6 +11,7 @@ import { PageCensus } from '../support/page-census';
 import { TerminalPlace } from '../../src/cli/terminal-place';
 import { ZxPlay } from '../../web/reader/spectrum/zx-play';
 import { ReaderApp } from '../../web/reader/reader-app';
+import { PageAway } from '../../web/reader/stage/page-away';
 import type { Frame } from '../../src/creation/protocol';
 import { Tiny } from '../support/tiny';
 
@@ -47,6 +50,11 @@ describe('the way out of a page', () => {
     expect(MenuCensus.html(frame)).toMatch(/data-control="page-away" data-action="place:back" aria-label="Back"/);
     expect(ZxPlay.scene(PageCensus.app(frame)).rail!.map(r => [r.label, r.glyph])).toContainEqual(['Back', 'away']);
     expect(TerminalPlace.offered(asked, new Map(), { all: [], shown: [] })?.back?.command).toBe('focus:place');
+    // It stands there where it is a row of the page too: a brother's talk had its leave, in the aim's gold, below the
+    // fold of the page, and no ×.
+    const rowed = { ...frame, question: { place: { ...asked, rows: [...asked.rows.slice(1), asked.back!] } } } as Frame;
+    expect(ZxPlay.away(PageCensus.app(rowed)).rail?.map(r => r.glyph)).toEqual(['away']);
+    expect(renderToStaticMarkup(createElement(PageAway.View, { app: PageCensus.app(rowed) }))).toContain('aria-label="Back"');
     // And Escape, on the page and the Spectrum alike.
     const chosen: string[] = [], app = PageCensus.app(frame);
     ReaderApp.backOf(Object.assign(app, { choose: (c: Choice) => { chosen.push(c.command!); } }));

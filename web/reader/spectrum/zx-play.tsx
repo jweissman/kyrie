@@ -188,9 +188,9 @@ export class ZxPlay {
       lines, rows, paged: true, lit: ZxRows.first(rows), back: app.back, ...ZxPlay.away(app),
       ...s.pending ? { busy: ZxPlay.busy(s.pending.said) } : {} };
   }
-  // What the page is gone back from by, where no row is it (WayOut: DR-332, DR-540): a cross in the console line.
+  // What the page is gone back from by, a row of it or not (WayOut: DR-332, DR-540): a cross in the console line.
   static away(app: ReaderApp): Pick<ZxParts, 'rail'> {
-    const away = WayOut.of(app.state.frame?.question);
+    const away = WayOut.back(app.state.frame?.question);
     return away ? { rail: [{ id: away.id, label: ZxPages.plain(away.label), glyph: 'away', go: () => app.choose(away) }] } : {};
   }
   static readonly heard = 6;
