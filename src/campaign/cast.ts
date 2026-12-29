@@ -104,7 +104,8 @@ export class Cast {
   private static alone(catalog: ItemCatalog, p: Person, generated: Record<string, unknown>,
     one: CastMember): CastMember {
     const kind = generated.raceId as string | undefined;
-    if (!kind || !ProperNames.borne(catalog, kind) || !/^(the|an?) /i.test(one.context.name ?? '')) { return one; }
+    if (!kind || !ProperNames.borne(catalog, kind)) { return one; }
+    if (!ProperNames.unnamed(catalog, kind, one.context.name)) { return one; }
     return { ...one, context: { ...one.context, name: ProperNames.ofBand(catalog, kind, p.id, 0) } };
   }
   // A band's kind: what its author wrote, else what was drawn for it.

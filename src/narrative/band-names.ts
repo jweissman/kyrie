@@ -29,9 +29,7 @@ export class BandNames {
       if (!band || !label || !(BandNoun.counted(label) ? band.called : /^(the|a|an) /i.test(label))) {
         return [c.id, c.name ?? c.id];
       }
-      if (c.name && !/^(the|an?) /i.test(c.name) && ProperNames.borne(campaign.catalog, c.raceId)) {
-        return [c.id, c.name];
-      }
+      if (ProperNames.own(campaign.catalog, c)) { return [c.id, c.name!]; }
       if (band.members.length === 1) { return [c.id, label]; }
       // A band all of one kind by the kind: "the great rat", not "one of the rats under the corn-store" (Mission 19's
       // play: the band's whole name on every line of the fight); a band of kinds, each by its own.
