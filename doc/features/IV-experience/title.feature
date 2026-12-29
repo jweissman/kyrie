@@ -646,7 +646,7 @@ Feature: The title and Play
 
   @OR-13383 @P3 @requirement
   Scenario: A company stands across the title, their gazes going round whoever looks
-    Spec: test/small/title-company.test.ts
+    Spec: test/small/title-ways.test.ts
     In: the company across the title
     Test: is drawn once a visit, and begins at the left with somebody who looks left
     Wanted: "Try the party/character spread (ie as in combat, the aside, backstage etc) on the homepage ... left-to-right

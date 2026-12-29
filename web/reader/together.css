@@ -82,7 +82,7 @@
   --stand: min(calc(var(--head) * 1.36), calc((var(--title-name) * 1.1 + var(--title-gap)) / .34), 300vw / var(--many), 86vw);
   --side-cols: repeat(var(--many), minmax(0, calc(var(--stand) * .8))); position: absolute; left: 0; right: 0;
   top: calc(var(--head) - var(--stand) * .72); padding-inline: calc(var(--stand) * .1); background: none;
-  mask-image: linear-gradient(180deg, transparent, #000 5%, #000 53%, transparent 98%); }
+  mask-image: linear-gradient(180deg, transparent, var(--ground) 5% 53%, transparent 98%); }
 .title-company .together::after { display: none; }
 /* Each picture whole from its top, where the tallest hat is and a pike runs out of it (the edge let go by the mask). */
 .title-company .together .fighter .face img { top: 0; }
