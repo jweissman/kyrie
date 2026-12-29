@@ -34,17 +34,17 @@ const start = async (kyr: string, asked: { weighty?: string[]; paying?: string[]
   return { t, rows, press };
 };
 describe('a shopkeeper\'s talk', () => {
-  it('has Trade on its first page, after what there is to say, and every page counted', async () => {
+  it('has Trade on its first page, after what there is to say, and one name for the turn on every page', async () => {
     const { rows, press } = await start(store());
-    expect(rows()).toEqual(['Ask about the halls', 'Ask how things are', 'Trade', 'Something else… (1 of 2)']);
+    expect(rows()).toEqual(['Ask about the halls', 'Ask how things are', 'Trade', 'Something else…']);
     expect(await press('Something else…')).toEqual(['Ask how the store keeps', 'Ask about the rain',
-      'Something else… (2 of 2)']);
+      'Something else…']);
     expect((await press('Something else…'))[2]).toBe('Trade');
   });
   it('has it there after an answer cut short, asked to go on with on the first page alone', async () => {
     const { rows, press } = await start(store());
     expect(await press('Ask about the halls')).toEqual(['Ask Ziven to go on', 'Ask how things are', 'Trade',
-      'Something else… (1 of 2)']);
+      'Something else…']);
     expect((await press('Something else…')).slice(0, 2)).toEqual(['Ask how the store keeps', 'Ask about the rain']);
     expect(rows()).toHaveLength(4);
   });

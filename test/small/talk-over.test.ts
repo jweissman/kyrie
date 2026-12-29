@@ -77,7 +77,7 @@ describe('the rows of a talk', () => {
     expect(Talk.rows(two)).toEqual(['Ask about the well', 'Ask about the road', on.label]);
     expect(Talk.rows(three)).toEqual(['Ask about the well', 'Ask about the road', 'Ask about the mill', on.label]);
     const five = await Talk.with(`${road} ${third} ${more('fair')} ${more('ford')}`);
-    expect([0, 1].map(p => Talk.rows(five, p).at(-1))).toEqual([1, 2].map(n => `Something else… (${n} of 2)`));
+    expect([0, 1].map(p => Talk.rows(five, p).at(-1))).toEqual(['Something else…', 'Something else…']);
     expect(Talk.rows(five)).toHaveLength(4);
     // What it is left by is offered on every page, and is a row of none of them (DR-332).
     const pages = [Talk.question(two), Talk.question(five), Talk.question(five, 1)].map(q => q.talk!);

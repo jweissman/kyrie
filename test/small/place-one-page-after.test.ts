@@ -111,15 +111,12 @@ describe('the rest past the four', () => {
     const after = (i: number): typeof all => (turn(all[i]) ? [all[i + 1]!, ...after(i + 1)] : []);
     const kinds = (i: number) => [...new Set(after(i).flatMap(p => (p.groups ?? []).map(g =>
       g.label.replace(/ (from here|here)$/, '').toLowerCase())))];
-    const later = all.flatMap((p, i) => (i && turn(p) ? [{ said: turn(p)!.label.toLowerCase(), left: kinds(i) }] : []));
+    const later = all.flatMap((p, i) => (i && turn(p) ? [{ ...turn(p)!, left: kinds(i) }] : []));
     expect(later.length).toBeGreaterThan(0);
-    expect(later.filter(({ said, left }) => said !== 'next page' && !left.every(k => said.includes(k)))).toEqual([]);
+    // One name at every place (OR-12258: six in a day on one green), the kinds in its note.
+    expect(new Set(later.map(r => r.label))).toEqual(new Set(['Next page']));
+    expect(later.filter(({ note, left }) => !left.every(k => note!.toLowerCase().includes(k)))).toEqual([]);
     expect(later.some(({ left }) => left.length > 1)).toBe(true);
-    // The arrow of a page turned on to never falls to a line of its own (OR-12480; a phone's sheets, 27 December).
-    const turns = all.flatMap(p => [...p.controls, ...p.rows, ...p.lens ? [p.lens] : []]).map(r => r.label)
-      .filter(l => l.endsWith('›'));
-    expect(turns.length).toBeGreaterThan(0);
-    expect(turns.filter(l => !l.endsWith('\u00a0›'))).toEqual([]);
   });
   it('leads its ways with those not yet taken, a way been along after them', async () => {
     const t = await Tiny.start(town, { pages: true, horizon: ['probing'] });

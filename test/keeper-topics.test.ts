@@ -142,7 +142,7 @@ describe('what a keeper of the village is asked', () => {
     const t = await Asked.start(house(), ['roles', 'station'], 'thief');
     await t.to('finnan');
     expect([await t.press('Something else'), t.pages]).toEqual([
-      ['Ask about the rain', 'Something of your own…', 'Something else… (2 of 2)'], 2]);
+      ['Ask about the rain', 'Something of your own…', 'Something else…'], 2]);
     expect(await t.press('Something of your own')).toEqual(['Open the cellar wall',
       'Tell Finnan the lock has been picked at']);
     // Back is no row of theirs: the page is left as any other is (DR-540).
