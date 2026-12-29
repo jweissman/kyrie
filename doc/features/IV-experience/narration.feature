@@ -1254,3 +1254,14 @@ Feature: Narration
     Status: closed (29 Dec, first-fight-1229): "missed, your perception 7 against 12" in a company (Toasts.maker), and the
       hares in the wall, missed, end on a line of theirs
     When: M22-beta, Game
+
+  @OR-13466 @P3 @defect
+  Scenario: A load eased by a sale is said of the sale
+    Wanted: "You go easier for what you have set down" had come on buying a lantern, and the sale that lightened her said
+      nothing | careful-reader-v3-16, P93, P100, 29 December
+    Spec: test/small/full-pack.test.ts
+    In: a pack that will hold no more
+    Test: is a reason to turn back, said with who buys, the errand kept and led to again once it is sold
+    Status: closed (29 Dec, first-fight-1229): what changes hands in a sale of all that was found is answered by the world's
+      rules in the same command (WatchLoop.hand)
+    When: M22-beta, Game

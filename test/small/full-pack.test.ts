@@ -42,6 +42,8 @@ describe('a pack that will hold no more', () => {
     expect([t.where(), Pack.followed(t)]).toEqual(['t__v_shop', 't__below']);
     await t.perform(t.campaign.offered().find(o => o.schema === 'sell_finds')!.id);
     expect(t.glance.need ?? []).toEqual([]);
+    // Said of the sale that eased them, and not of the next thing bought (careful-reader-v3-16, P100; OR-13466).
+    expect(t.campaign.history.at(-1)!.perceptions?.map(p => p.text)).toContain('You go easier for what you have set down.');
     await Pack.walk(t, x => x.where() === 't__v_crypt');
     expect([t.where(), Pack.followed(t)]).toEqual(['t__v_crypt', 't__below']);
   });
