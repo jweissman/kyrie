@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test';
-import { GoldBreach } from '../support/gold-breach';
-import { HomeTown } from '../support/home-town';
-import { LevelEarned } from '../support/level-earned';
-import { Tiny } from '../support/tiny';
+import { GoldBreach } from './support/gold-breach';
+import { HomeTown } from './support/home-town';
+import { LevelEarned } from './support/level-earned';
+import { Tiny } from './support/tiny';
 
 // What the company needs of a town is had before its aim takes it out of there again (TownFirst, OR-13283): what it is
 // owed, the sale of what it found, then a bed, and the road after them; only what this town can meet now, by whoever
