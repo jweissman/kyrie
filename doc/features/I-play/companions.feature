@@ -460,6 +460,18 @@ Feature: Companions and hirelings
       they would, has come, waits where the company left them, or shuns it
     When: M22-beta, World
 
+  @OR-13388 @P2 @defect
+  Scenario: A row that asks somebody to join says whom, and what they ask for it
+    Wanted: "Ask Averne to join the company", 3 coin, on the narrowest page as on the widest. It had read "To join the
+      company", of nobody, and her name and her price came after the press | the impatient presser's cold play of the
+      live village, 28 December (v3-11, P122 and P127)
+    Spec: test/small/join-beside-a-warning.test.ts
+    In: a row titled for asking someone to join
+    Test: says whom, and what they ask for it, before it is pressed
+    Status: closed (29 Dec, played-pages-1229): a title that bids somebody do something keeps whom in its short words
+      (RowDepth.bidden), and a row titled by a word stakes what the word costs (RowStakes)
+    When: M22-beta, Game
+
   @HP-04 @P2 @requirement
   Scenario: One companion is written the whole way
     Wanted: Companion mechanics before companionship: Edda answered two misses with the same "Damn it". The repeat fixed (15 Nov): the terminal and the runner told each turn's events as a fight of their own, so the barks began afresh and the never-twice-in-a-fight rule was lost. A turn is now the whole fight told, from where the last turn ended (CombatTelling.since). test/small/fight-barked-once: six fights told turn by turn equal the fight told whole, no line twice; fails against the sliced telling. Open: author one companion longitudinally (an observation, a practice, a want, a disagreement that changes conduct, a response on return), and silence where no authored line fits

@@ -130,6 +130,9 @@ describe('a row\'s intent', () => {
     + 'verb (OR-2271: the golden walk\'s three wide intents)', () => {
     const cases: [string, string][] = [
       ['Ask Dai Probert to join the company', 'Ask Dai to join the company'],
+      // OR-13388: "To join the company", of nobody.
+      ['Averne Fennick: to join the company', 'Ask Averne to join the company'],
+      ['Brother Thurstan: to join the company', 'Ask Thurstan to join the company'],
       ['Holgar: how things are in Porthalen', 'Ask how things are in Porthalen'],
       ['Sukey Bell: how things are in Cotter\'s Cross', 'Ask how things are'],
       ['Tell Holgar the fuel boat is at the quay', 'Tell Holgar of the fuel boat']];
