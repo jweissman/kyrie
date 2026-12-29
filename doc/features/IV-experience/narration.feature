@@ -464,7 +464,8 @@ Feature: Narration
       digging; the Stone-Singers' halls, the church bell is rung and makes no sound, and no dog barks; the mint, every
       coin in the village has gone smooth on both sides, and the trader weighs them. Each errand is to go
       by the greatest sight of its place, as the key's goes by the ledge over the hall
-    Status: open (29 Dec): the waterworks' tales are told again (cold/tales/2026-12-29-dry-well.md)
+    Status: open (29 Dec): the waterworks' tales are told again (cold/tales/2026-12-29-dry-well.md), and the
+      barrow's (cold/tales/2026-12-29-headstones-s0.md): four beats of eight, and six once two speeches were reworded
     When: M22-beta, Game
 
   @OR-13507 @P2 @requirement
