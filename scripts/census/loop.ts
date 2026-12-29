@@ -96,8 +96,13 @@ export class LoopCensus {
       ...Object.entries(now).map(([k, n]) => `| ${k} | ${n} | ${kept[k] ?? 'none'} |`), '',
       `| Life | ${stages.join(' | ')} | Turned | Talk left | Still wanted | Ended |`, `|---|${'---|'.repeat(stages.length + 4)}`,
       ...lives.map(l => `| ${l.life}${l.read ? ', reading' : ''} | ${stages.map(k => l.stages[k] ?? '').join(' | ')} | ${
-        l.uses.turns} | ${l.uses.leaves} | ${l.needs?.unmet.join(', ') ?? ''} | ${l.ended ?? ''} |`), '',
+        l.uses.turns} | ${l.uses.leaves} | ${this.wanted(l)} | ${l.ended ?? ''} |`), '',
       ...this.opened(lives)].join('\n');
+  }
+  // What a life went down again still wanting, and beside it what would have paid it and is counted as no debt
+  // (TownNeeds), by name: a debt taken for an offer is seen here.
+  private static wanted({ needs }: LoopLife): string {
+    return [...needs?.unmet ?? [], ...needs?.offers?.length ? [`(on offer: ${needs.offers.join(', ')})`] : []].join(', ');
   }
   private static async walked(most: string): Promise<string> {
     const said: string[] = [], seeds = [...this.site, ...this.others];
