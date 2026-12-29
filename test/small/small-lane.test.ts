@@ -33,6 +33,13 @@ describe('the small suite within a budget', () => {
       .toEqual({ ...warm, [water]: 450, [fresh]: 200 });
     expect(SmallLane.kept({}, xml, specs)[a]).toBe(200);
   });
+  it('times a new spec after thirty of those timed, of all its costs, none too quick to tell a pace by', () => {
+    const many = Array.from({ length: 95 }, (_, i) => `test/small/n${i}.test.ts`);
+    const costs = Object.fromEntries(many.map((s, i) => [s, i < 5 ? 40 : 100 + i * 10]));
+    const beside = SmallLane.among([...many, fresh], costs), dear = beside.map(s => costs[s]!);
+    expect([beside.length, Math.min(...dear) >= 100, Math.max(...dear) > 1000]).toEqual([30, true, true]);
+    expect(beside).not.toContain(fresh);
+  });
 });
 describe('the ledger the budget is spent by', () => {
   // Kept again from CI's reports when this fails: gh run download <run> -p 'junit-small-*' -D <dir>, then
