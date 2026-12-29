@@ -212,7 +212,7 @@ export class HeldActs {
     if (!off) { return acts; }
     const said = `putting off ${this.aimNamed({ map }, off)}`;
     return acts.map(a => a.aim !== off.id && (a.takes || a.choice.startsWith('follow:'))
-      ? { ...a, note: a.note && a.note !== HeldActs.resolves ? `${a.note}, ${said}` : said } : a);
+      ? { ...a, note: a.note && a.note !== HeldActs.resolves ? `${a.note}, ${said}` : said, off: true } : a);
   }
   // The row that takes up an aim said by what it bids: a decision, never the deed; or, where it goes there too
   // (HeldWay), the setting out.

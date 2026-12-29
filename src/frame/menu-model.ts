@@ -271,7 +271,8 @@ export class MenuModel {
   // An aim held and none followed, offered to be followed as any act is (the glance leads with it: Glance.held).
   static following(frame: Told): Choice[] {
     const pull = frame.leaf.glance?.acts.find(a => a.choice.startsWith('follow:'));
-    return pull ? [{ id: pull.choice, label: pull.label, tone: 'company', command: pull.choice }] : [];
+    return pull ? [{ id: pull.choice, label: pull.label, tone: 'company', command: pull.choice,
+      ...pull.off && pull.note ? { note: pull.note } : {} }] : [];
   }
   static onward(bound: Frame['bound']): Choice[] {
     if (!bound) { return []; }

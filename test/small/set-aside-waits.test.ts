@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { SceneTold } from '../../src/frame/scene-told';
+import { MenuTree } from '../../src/frame/menu-tree';
+import type { Frame } from '../../src/creation/protocol';
 import { AimSaid } from '../../src/presentation/aim-said';
 import { Undertakings } from '../../src/presentation/undertakings';
 import { Tiny } from '../support/tiny';
@@ -48,7 +50,13 @@ describe('an aim set aside, the other met', () => {
   Place mill "the mill" is room outdoors. Passage lane "the lane" is path between mouth and mill.
   Company party`);
     const t = await Tiny.start(more, { horizon: ['needs', 'inhabitants', 'conflict'] });
-    const row = () => t.glance.acts.find(a => a.command?.startsWith('follow:'))?.note;
+    // As the page draws it and as the engine offers it.
+    const row = () => {
+      const q = MenuTree.question(MenuTree.framed({ screen: t.screen, leaf: t.leaf } as unknown as Frame), { kind: 'place', page: 0 })!;
+      const [act, drawn] = [t.glance.acts, q.place!.rows].map(rows => rows.find(a => a.command?.startsWith('follow:')));
+      expect(drawn?.note).toBe(act?.note);
+      return drawn?.note;
+    };
     await t.perform('go(t__track,t__mouth)');
     expect(row()).toBeUndefined();
     t.follow('delve');
