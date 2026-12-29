@@ -24,7 +24,23 @@ export class QuestionTitle {
   // Whether a talk led for a question is titled by it: not where the question would not go into the room, and the row
   // says only whom it talks to (OR-12958).
   static asks(title: string, talk: string): boolean {
-    return title !== talk && title !== Words.upper(this.whom(talk) ?? talk);
+    return title !== talk && !title.startsWith(`${talk}, to `) && title !== Words.upper(this.whom(talk) ?? talk);
+  }
+  // A talk led for what is done in it and not said ("Sell a silver sanctus-bell", Services.done): its press opens the
+  // talk, so it says that it is one, and what for, as a way to a buyer does (Laden). Called by the act alone, it had
+  // opened a page whose first row was the same words, lit (OR-13385). Alone where the two are too long for a line.
+  static toward(talk: string, act: string): string {
+    const who = this.whom(talk), matter = who ? act.replace(this.theirs(who), '') : act;
+    const title = `${talk}, to ${matter.charAt(0).toLowerCase()}${matter.slice(1)}`;
+    return who && title.length <= this.desk ? title : talk;
+  }
+  // The characters a row holds where there is room for its title (RowDepth.desk): narrower, its talk is drawn, and
+  // what it is for beside it.
+  static readonly desk = 55;
+  // The name of whom it is done with, at the end of its words, said once already ("Sell the bell to Ziven").
+  private static theirs(who: string): RegExp {
+    const names = [who, ...who.split(' ').filter(w => /^[A-Z]/.test(w))].map(n => n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+    return new RegExp(` (?:to|from|for|with) (?:${names.join('|')})$`);
   }
   // Whom a talk is to, as its row names them.
   private static whom(talk: string): string | undefined { return /^Talk to (.+)$/.exec(talk)?.[1]; }

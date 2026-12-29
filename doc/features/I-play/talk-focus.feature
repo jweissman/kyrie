@@ -118,6 +118,20 @@ Feature: Conversation held to its focus
       the conversation keeps what it was opened for till that is had (Conversation.led, TradeUse.called)
     When: M22-beta, Game
 
+  @OR-13385 @P1 @defect
+  Scenario: A row says its word at its press, or says that it is a talk
+    Wanted: "Ask Godwin Sallow to come with you" asks him at the press, under the ground as in the town; "Sell a silver
+      sanctus-bell" is "Talk to Ziven, to sell a silver sanctus-bell", for a talk opened sells nothing (OR-9890). Each
+      had opened a page whose first row was the same words, lit | the impatient presser's cold play of the live
+      village, 28 December (v3-11, P23 and P141)
+    Spec: test/small/four-asks-what-it-says.test.ts
+    In: one of the four, pressed
+    Test: says that it is a talk, and what for, where what it is led for is done and not said
+    Status: closed (29 Dec, played-pages-1229): a word is said by the row titled by it, wherever the page puts the row
+      (FourAsks, which had counted from the top of the offer's four, none of them on a site's page); what is done with
+      somebody and not said to them (Services.done) names their talk, and what for (QuestionTitle.toward)
+    When: M22-beta, Game
+
   Scenario: is counted where an act says it outside their talk, and the rules' own outside it each say why
     Spec: test/small/speech-in-talk.test.ts
     In: what is said to someone

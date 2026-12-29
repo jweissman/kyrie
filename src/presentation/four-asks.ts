@@ -11,15 +11,22 @@ import { QuestionTitle } from './question-title';
 // (OR-2324: it had only opened the talk, which offered the same question again, gold, so that every led talk took two
 // presses). The row stays the talk (its id, its command, its marks, the same in every client); the session says the
 // word once the talk it opened is open (PlaySession: the word after).
-// asked: the place's question as it was asked of the frame the row was pressed on (its rows, how many are the four).
-export interface FourAsked { glance?: Glance; screen: Screen; place?: { rows: Choice[]; promoted: number } }
+// asked: the place's question as it was asked of the frame the row was pressed on (its rows, how many are the four, and
+// each row's title as it was drawn: RowDepths).
+export interface FourAsked { glance?: Glance; screen: Screen;
+  place?: { rows: Choice[]; promoted: number; depths?: Record<string, { title: string }> } }
 export class FourAsks {
   // The word one of the four pressed by its command says after it opens the talk, or none: a talk led for a word within
   // it that the talk holds now.
   static after(asked: FourAsked, command: string): string | undefined {
     const { glance: g, place } = asked;
     const i = place?.rows.findIndex(r => r.command === command && r.opens === 'talk') ?? -1;
-    const row = i >= 0 && i < place!.promoted ? place!.rows[i] : undefined;
+    // Whichever row is titled by its word, wherever the page has put it: past the four that stood where the offer had
+    // them (promoted), as on every page of a site, "Ask Godwin Sallow to come with you" had opened a talk whose one
+    // row was the same words again (OR-13385).
+    const at = place?.rows[i], title = at && place!.depths?.[at.id]?.title;
+    const says = at && (title === undefined ? i < place!.promoted : QuestionTitle.asks(title, at.label));
+    const row = says ? at : undefined;
     const a = row && (g?.acts.find(x => x.choice === row.id) ?? g?.offer?.primary.find(o => o.choice === row.id));
     // The word the row is called by, and none other (OR-8201): a talk among the four the engine titles "Talk to Bran
     // Ross" (one the offer fills the four with, not one the glance leads for a word) had asked his question at its
