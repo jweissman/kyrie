@@ -81,7 +81,12 @@ describe('the rest past the four', () => {
     expect(after.controls.map(c => c.id)).not.toContain(PlaceQuestion.back);
     expect(all.flatMap(p => p.rows.slice(0, -1)).filter(r => r.id.startsWith('place:kind:')
       || /^focus:page:/.test(r.command ?? ''))).toEqual([]);
-    expect(after.groups?.[0]).toEqual({ label: 'Ways from here', at: 0 });
+    // The ways first, every one the four do not lead with behind the row More ways… (28 December, DR-510, OR-13415),
+    // the other kinds on the page after; the cellar below, whose ways are too many for that, leads that page with them.
+    const behind = AskedRows.whole(framed(t), first.rows.filter(r => r.id === WaysRow.id));
+    expect(behind.length).toBeGreaterThan(0);
+    expect(waysPast(t).map(r => r.id)).toEqual(behind.filter(r => r.tone === 'way').map(r => r.id));
+    expect(after.groups?.[0]).toEqual({ label: 'Time', at: 0 });
     // Every way of the square's own is on a page, or named by More ways… on the first; the back yard, two steps off by
     // the lane, is on none.
     const drawn = new Set(AskedRows.whole(framed(t), [...first.rows, ...all.flatMap(p => p.rows)])
@@ -98,6 +103,7 @@ describe('the rest past the four', () => {
   it('turns on from a later page by every kind the pages after it hold', async () => {
     const t = await Tiny.start(cellar, { pages: true, horizon: ['probing'] });
     const all = Array.from({ length: page(t, 0).page.of }, (_, i) => page(t, i));
+    expect(all[1]!.groups?.[0]).toEqual({ label: 'Ways from here', at: 0 });
     const turn = (p?: (typeof all)[number]) => [...p?.controls ?? [], ...p?.rows ?? []]
       .find(r => r.id === PlaceQuestion.more);
     // The pages after one, to the end of its own run: each turned to from the one before.
