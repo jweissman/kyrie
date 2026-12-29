@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'bun:test';
 import { ModuleWriter } from 'kyr-lang';
-import { NodeBundleSource } from '../../src/campaign/node-bundle-source';
-import { OverlayBundleSource } from '../../src/campaign/overlay-bundle-source';
-import { StagedSituations } from '../../src/campaign/staged-situations';
-import type { Tiny } from '../support/tiny';
-import { TinyCrypt } from '../support/tiny-crypt';
+import { NodeBundleSource } from '../src/campaign/node-bundle-source';
+import { OverlayBundleSource } from '../src/campaign/overlay-bundle-source';
+import { StagedSituations } from '../src/campaign/staged-situations';
+import type { Tiny } from './support/tiny';
+import { TinyCrypt } from './support/tiny-crypt';
 
 // The silver tub from under the village's church (OR-8158; data/situations/founders-bushel, staged by the village's own
 // Kyr where that silver is drawn): one person tells what everybody has told of it; another finds it short, and is
