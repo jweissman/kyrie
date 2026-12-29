@@ -13,12 +13,14 @@ export class AskedRows {
     return (id === TimeRow.id || GatheredRow.is(id)) && command === `focus:ask:${id}`;
   }
   // The rows it asks among, on every page of the asking, with the presses each is from the row (1, or more by More…).
+  // The look at a thing is one of them.
   static behind(frame: Frame, row: Pick<Choice, 'id' | 'command'>): { row: Choice; presses: number }[] {
     const page = (n: number) => MenuTree.question(frame, { kind: 'place', asking: row.id, page: n }).place;
     if (!this.is(row)) { return []; }
     // The asking is a page further than the one it was asked from (PlaceQuestion.asking).
     return Array.from({ length: (page(0)?.page.of ?? 1) - 1 }, (_, n) => (page(n)?.rows ?? [])
-      .filter(r => !!r.command && !/^focus:/.test(r.command)).map(r => ({ row: r, presses: n + 1 }))).flat();
+      .filter(r => !!r.command && !/^focus:(place|page)/.test(r.command)).map(r => ({ row: r, presses: n + 1 })))
+      .flat();
   }
   // A page's rows, each such row given as those it asks among.
   static whole(frame: Frame, rows: readonly Choice[]): Choice[] {
