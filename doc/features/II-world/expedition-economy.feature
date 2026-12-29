@@ -434,7 +434,8 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
     In: what the town does for a company, at one press
     Test: is a bed at its price and until when, slept in as it is pressed
     Status: closed (28 Dec, loop-needs-1229): by role, whoever here lets a bed, tends a wound or buys; a thing that could
-      be worn is looked at first, in Trade; a sale of several things says each and its coin on a second look
+      be worn is looked at first, in Trade; a sale of several things says each and its coin on a second look. So is what
+      the aim's way wants, a crowbar or a light, bought where the gold goes for it (loop-needs-1231)
     When: M22-beta, World
 
   @OR-12947 @P1 @requirement

@@ -15,8 +15,10 @@ import { TalkFocus } from './talk-focus';
 // thirty that two blind players spent at home on it between one trip and the next, most. A row that says "Talk to" is
 // still a talk and pays nothing (OR-9890): this one says what it does. Whoever asks something first, or is led to for a
 // word of theirs, is talked to; their talk is under who is here as ever. A thing that could be worn is no such sale:
-// that is looked at first, in Trade. And so for food, to the hungry, and for the sale that the aim itself is for.
-type Page = Pick<GlancePage, 'scene' | 'campaign' | 'screen'>;
+// that is looked at first, in Trade. And so for food, to the hungry, and for the sale that the aim itself is for. And
+// for what is bought to go on with: a light, and what opens the aim's way (Reading.kit). In two lives sent home for a
+// crowbar, "Talk to Cedric about a crowbar" had opened twice on a word of his about something else.
+type Page = Pick<GlancePage, 'scene' | 'campaign' | 'screen' | 'reading'>;
 type Led = Pick<Aimed, 'acts' | 'continuance'>;
 export class Served {
   private static readonly care: ReadonlySet<string> = new Set([...TalkFocus.lodging, 'work_keep', 'take_healing',
@@ -39,11 +41,16 @@ export class Served {
     const all = Attending.all(who?.choices ?? []);
     if (!all.some(c => c.id === a.choice && c.opens === 'talk')) { return undefined; }
     const sold = a.why === 'spoils' ? a.inside?.find(i => i.borne)?.command : undefined;
-    const led = all.find(c => c.command === (sold ?? a.for) && !c.disabled);
+    const led = this.bought(a, all, page) ?? all.find(c => c.command === (sold ?? a.for) && !c.disabled);
     if (!led) { return undefined; }
     const deal = !!sold || (!!a.whys?.includes('spoils') && Deals.schemas.includes(led.does ?? ''));
     const paid = a.why === 'owed' && this.pays(led, page);
-    return (deal ? this.sale(led, page) : paid || this.care.has(led.does ?? '')) ? led : undefined;
+    const ware = led.does === 'buy_item' && (!!a.continues || a.why === 'dark');
+    return (deal ? this.sale(led, page) : paid || ware || this.care.has(led.does ?? '')) ? led : undefined;
+  }
+  // What the aim's way wants, where the aim's step is whoever sells it.
+  private static bought(a: Promoted, all: Choice[], { reading: { kit } }: Page): Choice | undefined {
+    return a.continues && kit ? all.find(c => kit.has(c.command ?? '') && !c.disabled) : undefined;
   }
   // What they owe the company, asked for.
   private static pays(c: Choice, { screen }: Page): boolean {
