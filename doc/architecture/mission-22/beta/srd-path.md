@@ -17,6 +17,47 @@ combination of saves, targeting and duration. Treat coverage of the Revised 3.5 
 | Items | 45 rows cite 33 distinct source references across the item files. | No complete source inventory. A citation alone proves neither acquisition nor use. |
 | Feats and conditions | 35 of 110 feats have mappings. Of 38 conditions, two are faithful and ten adapted. | Feats lack a resolution grade. Twelve conditions diverge and fourteen are absent. |
 
+### Shared senses and adoption
+
+Run `bun scripts/srd-adoption.ts`. Count each source once per quality, including the ettin skeleton
+whose block lists darkvision twice. The attack columns overlap and cover only unpaired records.
+
+| Quality | Paired | Unpaired | No special attack listed | Improved grab | Spell-like abilities | Poison |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Darkvision 60 ft. | 83 | 198 | 36 | 33 | 40 | 29 |
+| Low-light vision | 77 | 103 | 15 | 14 | 12 | 5 |
+| Scent | 57 | 72 | 12 | 9 | 5 | 2 |
+| Tremorsense | 7 | 20 | 4 | 10 | 1 | 11 |
+| Blindsight | 6 | 8 | 1 | 5 | 0 | 0 |
+| Alternate form | 0 | 26 | 7 | 2 | 4 | 2 |
+
+A single source can have several playable forms. Of the 101 listed forms paired to 60-foot darkvision,
+24 fought without a light before this pass and all 101 now do. All eight forms paired to blindsight can
+target invisible foes on their own plane and ignore visual concealment. The audit builds rank-one
+fighters. The fight tests cover the difference between those senses, summons and both sides of a fight.
+The spell tests cover gaining and losing sight. These checks leave the grades above unchanged.
+
+Seven ancestries also carry darkvision into a fight. The dwarf and kobold use the first-level
+warrior entries. The goblin, gnoll, minotaur, ogre and troll use their namesake entries. These
+characters can already enter play through a calling. They count separately from fixed monster
+blocks. A gnoll with a battleaxe or a goblin with a morningstar would test the remaining gap
+between a generated character and a specific printed opponent.
+
+The company’s light determines illumination for the encounter. Each combatant supplies its own senses.
+This approximation omits distances, colour, the medium carrying a signal, sensory organ failure and
+lights carried by the opposing side. Exploration still uses the company’s light for reading and searching.
+
+1. Prove adoption with one of the 36 unpaired darkvision records without a listed special attack.
+   Check a habitat, a reachable fight and a change in the odds from bringing light. A blank attack
+   list still leaves defences, ability scores and equipment to check.
+2. Separate detecting a presence, locating a foe and seeing a target. Scent can warn the company
+   before an ambush. Tremorsense needs shared ground and should lose a flying target. Low-light
+   vision needs dim light. None of these alone should let the player read a scroll in total darkness.
+3. Reuse those distinctions for hiding, targeting spells, invisibility and gear. Keep a borrowed
+   body’s movement separate from special senses. All 26 alternate-form records remain unpaired.
+4. Pair the next batches with limited innate casting and holds that can be broken. Together with
+   darkvision these address common combinations. Count a new arrival only after proving a route to it.
+
 ### Spell closeout by school and subschool
 
 Run `bun scripts/srd-manifest.ts` for both tables. One title counts once even when several books

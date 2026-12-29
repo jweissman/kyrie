@@ -63,6 +63,9 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
   per unwilling creature. Mass Endurance counts a resisting creature against its limit. The four alignment auras
   protect the caster’s rank (DR-540).
 
+- **A fight without light** (DR-545). Darkness hinders both sides, including creatures called into the fight.
+  Seven ancestries and the ghoul fight in the dark. An ooze can also find an invisible foe on the same plane.
+
 - **The loop, for whoever looks about:** coming home on one page, the town's page with what you have begun first, and a
   talk that costs nothing to leave (DR-508).
 - **A first screen sooner still,** by making less of the country before it is met (OR-7850, OR-11295).

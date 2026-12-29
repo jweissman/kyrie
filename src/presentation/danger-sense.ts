@@ -221,7 +221,7 @@ export class DangerSense {
     // of what nobody could see. A band elsewhere is not reckoned by the light here, which is not the light there.
     const actor = campaign.playerActor, w = Environment.where(campaign.world, actor, group);
     const together = !!actor && w.one('at', group) === w.one('at', actor);
-    const dark = together ? Environment.dark(w, actor, read.partyIds) : {};
+    const dark = together ? Environment.dark(w, actor) : {};
     // (The key seeds the trials: a fight in the light is keyed, and so reckoned, as it was before darkness counted.
     // Nor does it name the light: by a torch, a candle or none, where the place is lit, it is one fight, OR-11623.)
     const seed = JSON.stringify([group, ...dark.dark ? ['dark'] : [], ...[...ours, ...foes].map(c => [c.id, c.state.hp,

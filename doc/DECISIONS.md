@@ -4251,6 +4251,11 @@ Source: asks/2026-12-28-character-pdf.md.
 Keep closing gaps across the rules and their uses in play. Adds to DR-540.
 Source: asks/2026-12-28-srd-forward.md.
 
+### DR-545 · Find shared rules behind gaps in SRD adoption · 2026-12-28 · active
+
+Count overlapping needs across source records and prove a shared rule in play. Adds to DR-544.
+Source: asks/2026-12-28-srd-adoption.md.
+
 ## Done
 
 Met and closed; kept as one line each for the record.

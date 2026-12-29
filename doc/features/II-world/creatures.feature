@@ -16,6 +16,14 @@ Feature: Creatures with lore
     Spec: test/long-centipede.test.ts
     Test: darkvision spares its bearer alone when the company has no light
 
+  Scenario: Foes and summons fight in the same darkness as the company
+    Spec: test/long-centipede.test.ts
+    Test: darkness reaches both sides and creatures called into the fight
+
+  Scenario: An ooze can find an invisible foe on its own plane
+    Spec: test/long-centipede.test.ts
+    Test: blindsight finds invisible foes on the same plane and bypasses visual concealment
+
   Scenario: A venomous bite calls for separate saves on injury and one watch later
     Spec: test/long-centipede.test.ts
     In: venomous breeds

@@ -1,3 +1,5 @@
+import { Targeting } from '../src/rules/targeting';
+import { Summoning } from '../src/summoning';
 import { Muster } from '../src/muster';
 import { ItemCatalog } from '../src/item-catalog';
 import { describe, expect, it } from 'bun:test';
@@ -46,13 +48,61 @@ const bite = (seed: string): Fighter | undefined => {
 it('darkvision spares its bearer alone when the company has no light', () => {
   const party = ['centipede/long', 'beetle/fire', 'bat', 'human'].map(raceId =>
     c.createCreature(ItemCatalog.canon, raceId.replace('/', '_'), { raceId }));
-  const fight = (dark: string[]) => new Muster(ItemCatalog.canon, party,
+  const fight = (dark: boolean) => new Muster(ItemCatalog.canon, party,
     party.map(k => ({ creatureId: k.id, team: 'fighters' })), { dark }).fighters;
-  const lit = fight([]), dark = fight(party.map(k => k.id));
+  const lit = fight(false), dark = fight(true);
   expect(dark.every(f => f.statuses.some(s => s.id === 'in_the_dark'))).toBeTrue();
   expect(dark.map(f => !!Effects.modifiers(f).darkvision)).toEqual([true, true, true, false]);
   expect(dark.map((f, i) => Fighting.toHit(Effects.combatant(f)) - Fighting.toHit(Effects.combatant(lit[i]!))))
     .toEqual([0, 0, 0, -2]);
+});
+
+it('carries darkvision from ancestry into a fight on either side', () => {
+  for (const race of ['dwarf', 'goblin', 'gnoll', 'kobold', 'minotaur', 'ogre', 'troll', 'human']) {
+    for (const team of ['fighters', 'goblins'] as const) {
+      const f = c.character('commoner', race, team, race);
+      const lit = Fighting.toHit(Effects.combatant(f));
+      f.statuses.push({ id: 'in_the_dark', remaining: 1, clock: 'until-removed' });
+      expect(Fighting.toHit(Effects.combatant(f)) - lit).toBe(race === 'human' ? -2 : 0);
+    }
+  }
+});
+
+it('darkness reaches both sides and creatures called into the fight', () => {
+  const make = (raceId: string) => c.createCreature(ItemCatalog.canon, raceId, { raceId });
+  const ours = [make('human')], foes = [make('hound'), make('ghoul')];
+  const fight = (dark: boolean) => new Muster(ItemCatalog.canon, [...ours, ...foes], Muster.opposed(ours, foes),
+    { dark }).fighters;
+  const hit = (f: Fighter) => Fighting.toHit(Effects.combatant(f));
+  const lit = fight(false), dark = fight(true);
+  expect(dark.map((f, i) => hit(f) - hit(lit[i]!))).toEqual([-2, -2, 0]);
+  expect(Effects.modifiers(dark[2]!).seeInvisible).toBeFalsy();
+  const context = field(dark[2]!, 'night');
+  Summoning.call({ kind: 'summon', creature: 'hound', target: 'self' }, dark[2]!, context);
+  const called = context.fighters[1]!;
+  expect(called.statuses.filter(s => s.id === 'in_the_dark')).toHaveLength(1);
+  const before = hit(called);
+  called.statuses = [];
+  expect(hit(called)).toBe(before + 2);
+  expect(dark[2]!.statuses.some(s => s.id === 'in_the_dark')).toBeTrue();
+});
+
+it('blindsight finds invisible foes on the same plane and bypasses visual concealment', () => {
+  const foe = bitten(), ghoul = c.creature('ghoul', 'ghoul', 'goblins', 1);
+  foe.statuses.push({ id: 'greater_invisible', remaining: 3 });
+  const hidden = { ...Effects.combatant(foe), modifiers: { concealment: 50 } };
+  expect(Targeting.candidates('enemy', ghoul, [foe])).toEqual([]);
+  expect(Fighting.concealment(Effects.combatant(ghoul), hidden)).toBe(50);
+  for (const id of ['ooze', 'yrthak', 'dolphin/porpoise', 'whale/killer_whale']) {
+    const hunter = c.creature(id, 'hunter', 'goblins', 1);
+    expect(Targeting.candidates('enemy', hunter, [foe])).toEqual([foe]);
+    expect(Fighting.concealment(Effects.combatant(hunter), hidden)).toBe(0);
+    foe.statuses.push({ id: 'ethereal', remaining: 2 });
+    expect(Targeting.candidates('enemy', hunter, [foe])).toEqual([]);
+    expect(Targeting.reaches(hunter, foe, { kind: 'damage', target: 'enemy',
+      amount: { kind: 'literal', value: 1 }, damageType: 'force' })).toBeFalse();
+    foe.statuses.pop();
+  }
 });
 
 describe('the long centipede by the SRD\'s numbers', () => {

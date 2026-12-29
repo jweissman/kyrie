@@ -68,17 +68,20 @@
       "orsino": "arcaneSpell:polymorph",
       "kyr": [
         "ability:polymorph",
-        "condition:polymorphed"
+        "condition:polymorphed",
+        "condition:spider_form",
+        "condition:eagle_form",
+        "condition:wolf_form"
       ],
       "support": "executable",
       "fidelity": "adapted",
-      "note": "Uses the SRD willing target and duration. A fixed bear form changes physical attributes and hide. Hit points and equipment stay with the subject. Heteraeos retains the hostile transformation.",
+      "note": "Uses the SRD willing target and duration. Bear, wolf, spider and eagle forms lend physical scores and natural attacks. The subject keeps hit points and stows its weapon. Heteraeos retains the hostile transformation.",
       "adapts": {
         "effect:recalculateHp": "Use the SRD hit point rule. The total stays with the subject across changes of shape.",
-        "modifier:attackDie": "Bear strength alters weapon blows. The hostile sheep form cannot attack.",
-        "modifier:effectiveStats": "Bear form lends physical scores and natural armour. Sheep form compels waiting.",
+        "modifier:attackDie": "Each form supplies its own attack routine. The hostile sheep form cannot attack.",
+        "modifier:effectiveStats": "The chosen form supplies physical scores. Bear form adds hide. Sheep form compels waiting.",
         "modifier:effectiveAbilities": "The willing form keeps its training. The hostile form can only wait.",
-        "modifier:mayUseItems": "The willing subject keeps its equipment. The sheep loses its choice of actions."
+        "modifier:mayUseItems": "The willing subject stows its weapon until the form ends. The sheep loses its choice of actions."
       }
     },
     {
