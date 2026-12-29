@@ -71,6 +71,7 @@ export class FightOptions {
   }
   private ready(actor: Fighter, a: ArenaAbility, fighters: Fighter[], immediate = false): boolean {
     const id = Metamagic.original(a.id);
+    if (actor.stowed && actor.abilitySources?.[id]) { return false; }
     if (!immediate && id === 'celerity') { return false; }
     if (a.id === Spellcasting.maintain && !Spellcasting.holding(actor, fighters)
       && !(actor.channel?.holding && this.areas?.contains(actor.channel.holding))) { return false; }

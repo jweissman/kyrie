@@ -4383,6 +4383,14 @@ A broken blow or a target beyond reach costs the attacker the blow.
 
 Source: asks/2026-12-29-celerity.md. Adds to DR-601. Capability: I-play/fights.feature.
 
+### DR-604 · Keep the casting as the body changes · 2026-12-29 · active
+
+Shapechange lets its caster choose another body once on each later turn, keeping the
+original expiry and dispel group. An animal melds the wearer’s gear until the form ends.
+A winged scout can chart a neighbouring place for the company without marking a visit.
+
+Source: asks/2026-12-29-more-bodies.md. Adds to DR-602. Capability: III-simulation/spell-anatomy.feature. Rows: OR-9878.
+
 ## Done
 
 Met and closed; kept as one line each for the record.

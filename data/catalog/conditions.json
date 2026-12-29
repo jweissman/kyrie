@@ -742,7 +742,7 @@
       "description": "From above, the folds of the land show the road ahead.",
       "lifetime": "persistent",
       "modifiers": {},
-      "grants": ["wayfinding"],
+      "grants": ["wayfinding", "aerial_scouting"],
       "source": {"orsino": "arcaneSpell:polymorph", "fidelity": "adapted", "srd35": "spell:polymorph", "conversion": "srd35-westernesse-v1", "notes": "A bounded physical form retains hit points and learned abilities."},
       "begins": "{target} takes the shape of an eagle.",
       "ends": "{target} sheds the eagle’s shape."
@@ -797,7 +797,7 @@
       "name": "Dragon Form",
       "description": "A dragon’s hide turns blows and fire. Wings carry you aloft.",
       "lifetime": "persistent",
-      "grants": ["wayfinding"],
+      "grants": ["wayfinding", "aerial_scouting"],
       "modifiers": {"hide": 8, "attributes": {"strength": 12, "constitution": 4}, "resistances": {"fire": 1}, "bonusMeleeDamage": "1d8"},
       "source": {"orsino": "arcaneSpell:shapechange", "fidelity": "adapted", "notes": "A dragon’s hide turns blows and fire. Wings carry you aloft."}
     },

@@ -63,6 +63,10 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
   per unwilling creature. Mass Endurance counts a resisting creature against its limit. The four alignment auras
   protect the caster’s rank (DR-552).
 
+- **One casting, many bodies** (DR-604). Shapechange can carry you over a ridge as
+  an eagle and underwater as a shark. Change again on a later turn and keep the
+  turn’s action. A winged scout can chart a nearby route for companions on the ground.
+  Worn armour, shields and their gifts return when the animal shape ends.
 - **Celerity** (DR-603). A wizard can act just before a heavy blow strikes.
   Raise a guard, break the attack or slip into the Ethereal Plane. The spell
   costs a slot and the next turn.

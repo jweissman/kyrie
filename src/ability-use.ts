@@ -1,3 +1,4 @@
+import { FormAttacks } from './form-attacks'; import { SpellModes } from './rules/spell-modes';
 import { AttackRoutine } from './attack-routine';
 import { SaveOutcome } from './rules/save-outcome';
 import { Metamagic } from './rules/metamagic';
@@ -116,6 +117,14 @@ export class AbilityUse {
   // the first effect that succeeds on no target ends the ability (a missed attack, a saved debuff).
   static perform(ability: ArenaAbility, chosenId: string, expressions: Expressions, context: EffectContext) {
     AbilityUse.validate(ability, context);
+    if (SpellModes.change(ability.id)) { return FormAttacks.change(ability, chosenId, context); }
+    const result = this.use(ability, chosenId, expressions, context);
+    if (result.outcome === 'success' && ability.spell) {
+      FormAttacks.source(context.actor, Metamagic.original(ability.id));
+    }
+    return result;
+  }
+  private static use(ability: ArenaAbility, chosenId: string, expressions: Expressions, context: EffectContext) {
     const power = !context.free && context.actor?.innateSpells?.[ability.id];
     if (power) { context = { ...context, castingLevel: power.castingLevel }; }
     // Split audiences share a single spell and slot. A touch selects one branch. A mass casting has one
