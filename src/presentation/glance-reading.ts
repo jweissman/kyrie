@@ -29,6 +29,7 @@ import { PlayerRevision } from './player-revision';
 import { RowSets } from './row-sets';
 import type { Act, Screen } from './screen-types';
 import { TalkingWith } from './talking-with';
+import { TownFirst } from './town-first';
 import { Undertakings } from './undertakings';
 import { WayPast } from './way-past';
 import { WaysLed, type Aims } from './ways-led'; import { WaysOfAim } from './ways-of-aim';
@@ -120,7 +121,8 @@ export class GlanceReading {
     return { hungry: e.hungry, rations: screen.purse.rations, weary, hurt, abed: night || weary || needed,
       ...emptied ? { emptied } : {}, ...sale ? { sale } : {}, night, settled: screen.path.some(p => ['settlement', 'site'].includes(p.kind)),
       open: screen.exits.some(x => !!x.bearing), alone: party.length === 1,
-      ...CompanyLodging.needs(campaign, screen, { schema, args, needed }), ...CompanyLodging.cold(campaign) };
+      ...CompanyLodging.needs(campaign, screen, { schema, args, needed }), ...TownFirst.stores({ campaign, screen }),
+      ...CompanyLodging.cold(campaign) };
   }
   // What the company has done here: not the aim's step only tried and not come off, whose fresh try is still the step
   // (OR-241; see CompanyRecall.missed).

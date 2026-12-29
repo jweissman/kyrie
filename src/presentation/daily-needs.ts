@@ -13,7 +13,7 @@ import { Laden, type Sale } from './laden';
 // said in the same way, whoever would buy what the company carries (Laden); light: something to see by, sold there
 // (LightSought); errand: a thing the aim wants first, sold where the gold goes, whose words AimErrand gives.
 export type Want = 'bed' | 'food' | 'board' | 'home' | 'sale' | 'light' | 'errand';
-interface Needs { hungry: boolean; weary: boolean; bed?: string; food?: string; home?: true; sale?: Sale }
+interface Needs { hungry: boolean; weary: boolean; bed?: string; food?: string; bare?: true; home?: true; sale?: Sale }
 export class DailyNeeds {
   private static readonly words: Record<Exclude<Want, 'sale' | 'errand'>, string> = { bed: 'a bed', food: 'food',
     board: 'a bed and supper', home: 'your own bed', light: 'a light' };
@@ -32,10 +32,11 @@ export class DailyNeeds {
     return [...place === needs.bed ? ['night' as const] : [], ...place === needs.food ? ['hungry' as const] : [],
       ...place === needs.sale?.at ? ['spoils' as const] : []];
   }
-  static notes(place: string, needs: Parameters<typeof CompanyLodging.toBed>[0] & Pick<Needs, 'bed' | 'sale'>):
+  static notes(place: string, needs: Parameters<typeof CompanyLodging.toBed>[0] & Pick<Needs, 'bed' | 'bare' | 'sale'>):
     Partial<Record<Why, string>> {
     const night = CompanyLodging.toBed(needs), coin = place === needs.sale?.at && Laden.said(needs.sale);
-    return { night, hungry: place === needs.bed ? night : 'you are hungry', ...coin ? { spoils: coin, advance: coin } : {} };
+    return { night, hungry: place === needs.bed ? night
+      : needs.bare ? 'you have none with you' : 'you are hungry', ...coin ? { spoils: coin, advance: coin } : {} };
   }
   // Whether a row led for a need meets one that is real (hungry, or weary), or is the company's own bed, in its own
   // room: owed a place among the four (Obligations), and never for the night alone, which is no want.
