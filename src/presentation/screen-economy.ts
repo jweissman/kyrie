@@ -45,7 +45,8 @@ export class ScreenEconomy {
   }
   // A ring that sounds, never "a ring of green bronze", the thing worn (OR-9440: the census had heard the oak's ring
   // taken from its roots, and sold). Whoever is told to be here is seen; a snore, a breath and a whistle are heard; and
-  // a load is felt by how the company goes under it (OR-13524: all four had been read as reaching nobody).
+  // a load is felt by how the company goes under it (OR-13524: all four had been read as reaching nobody). A hand of
+  // stone, or a beetle "as big as a hand", is seen (29 December: twelve sentences of the barrow had been read as felt).
   private static readonly lexicon: Record<Sense, RegExp> = {
     sight: new RegExp(String.raw`\b(see|sees|seen|saw|look|looks|looking|watch|watches|watching|light|lit|torch|`
       + String.raw`candle|lamp|glint|gleam|gleams|shine|shines|shining|glow|glows|bright|dim|shadow|shadows|`
@@ -57,7 +58,7 @@ export class ScreenEconomy {
       + String.raw`hisses|growl|growls|bark|barks|barking|snoring|breathing|whistle|whistles|without a sound|hums to herself)\b`, 'i'),
     smell: /\b(smell|smells|smelt|reek|reeks|stink|stinks|scent|odour|odor|whiff|smoke-sweet|musty)\b/i,
     touch: new RegExp(String.raw`\b(feel|feels|felt|cold|warm|wet|damp|draught|draft|wind|underfoot|rough|smooth|`
-      + String.raw`touch|touches|hand|cheek|under your|brushes|chill|heat|grip|weight|heavy|drags at you|go easier)\b`, 'i'),
+      + String.raw`touch|touches|(?<!\b(?:stone|a) )hand|cheek|under your|brushes|chill|heat|grip|weight|heavy|drags at you|go easier)\b`, 'i'),
     taste: /\b(taste|tastes|tasted|tongue|bitter|sweet|salt on your lips)\b/i,
   };
   // Each sentence of a line, with the senses read in it. What is said is heard to the end of the speech, not its first

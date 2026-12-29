@@ -11,6 +11,7 @@
 #   scripts/support cache-seed in|out <worktree>            seed a worktree's caches, or keep a warm one's as the seed
 #   scripts/support red                                     is main's last push run red? (exit 0 if it is)
 #   scripts/support health [--detail | --readings | --gate <id> | --full | --sources]  the gates (instant; --detail their criteria; --readings the sentences)
+#   scripts/support trend [--nights=12]                      what moved, night by night: speed, memory, the page's words, what a life meets
 #   scripts/support stats [--fetch] | metrics               every instrument's last reading and the project's counts
 #   scripts/support status                                  where the work stands (doc/NEWS.md) and what is left to burn down
 #   scripts/support today                                   the day to write, by the clock (scripts/calendar.ts)
@@ -32,6 +33,7 @@ case "$cmd" in
   # old meter, computed (seconds), behind its flags.
   health) case " $* " in *" --full "*|*" --sources "*) exec bun "$D/planning-instruments.ts" health --no-record "$@" ;;
     *) exec bun --config=/dev/null "$D/health/page.ts" "$@" ;; esac ;;
+  trend) exec bun --config=/dev/null "$D/stats/trend.ts" "$@" ;;
   stats|metrics) exec bun "$D/stats/stats.ts" "$@" ;;
   status) exec bun --config=/dev/null "$D/health/status.ts" ;;
   today) exec bun --config=/dev/null "$D/calendar.ts" today ;;

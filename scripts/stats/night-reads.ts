@@ -1,0 +1,36 @@
+import { execSync } from 'node:child_process';
+import { existsSync, mkdirSync, readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { Recorded } from './recorded';
+
+// The nightlies' kept readings, each run's downloaded once into the cache beside the stats' own.
+export interface NightRead { day: string; run: number; values: Record<string, number> }
+export class NightReads {
+  static readonly dir = join(Recorded.root, 'node_modules/.cache/kyrie-stats/nights');
+  static last(n: number): NightRead[] {
+    const runs = JSON.parse(this.gh(`run list --workflow nightly.yml --branch main --event schedule --status completed `
+      + `--limit ${n} --json databaseId,createdAt`)) as { databaseId: number; createdAt: string }[];
+    return runs.reverse()
+      .map(r => ({ day: r.createdAt.slice(0, 10), run: r.databaseId, values: this.of(r.databaseId) }))
+      .filter(r => Object.keys(r.values).length);
+  }
+  private static of(run: number): Record<string, number> {
+    const at = join(this.dir, String(run));
+    if (!existsSync(at)) {
+      mkdirSync(at, { recursive: true });
+      try { this.gh(`run download ${run} --pattern *-readings-* --dir ${at}`); } catch { return {}; }
+    }
+    const out: Record<string, number> = {};
+    for (const f of readdirSync(at, { recursive: true }).map(String).filter(f => f.endsWith('.json')).sort()) {
+      const kept = JSON.parse(readFileSync(join(at, f), 'utf8')) as Record<string, number | null>
+        | { rows: { id: string; value: number | null }[] };
+      const pairs = Array.isArray(kept.rows) ? kept.rows.map(r => [r.id, r.value] as const) : Object.entries(kept);
+      for (const [k, v] of pairs) { if (typeof v === 'number') { out[k] = v; } }
+    }
+    return out;
+  }
+  private static gh(args: string): string {
+    return execSync(`gh ${args.replace(/\*\S*/, "'$&'")}`, { cwd: Recorded.root, stdio: ['ignore', 'pipe', 'ignore'],
+      timeout: 60000 }).toString();
+  }
+}
