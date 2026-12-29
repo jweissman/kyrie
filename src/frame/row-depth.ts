@@ -22,10 +22,10 @@ import { MarkAsked, type Asked } from './mark-asked';
 //   night: "We should use subtitles to unpack what the action item is, not to mostly repeat its text"): what its cut
 //   phrases say ("Down the cut to Porthalen · likely · one try" under "Pole Ianto's fuel boat"; "Wenna goes first").
 // - stake: what the press takes from the purse, the hours of a long way or of a try that may fail, that there is one
-//   try, and its odds, where the intent drops them: from the act's own fields (Choice.costs, Choice.spends,
-//   Choice.final, Choice.looks), the one that weighs most first, drawn on the row by every client, lit or not
-//   (OR-11567: "Sit down across from Morwen" had taken a coin, said only in the line under the rows, and only of the
-//   row lit).
+//   try, its odds, and how a fight it begins would go, where the intent drops them: from the act's own fields
+//   (Choice.costs, Choice.spends, Choice.final, Choice.looks, its fight's mark), the one that weighs most first, drawn
+//   on the row by every client, lit or not (OR-11567: "Sit down across from Morwen" had taken a coin, said only in
+//   the line under the rows, and only of the row lit).
 // - more: whether a second look at it says anything (what it says beyond its intent, or a why), and how a hand that
 //   cannot hover reaches it (OR-2270; the owner, 28 November: a tap reads, a long press commits): 'press', the row's
 //   own press, where the engine says the row is held (Press, OR-1975: a press reads it and a hold takes it); 'beside',
@@ -37,7 +37,7 @@ export type More = 'press' | 'beside';
 export interface Depth { intent: string; title: string; says?: string; stake?: string; why?: Why[]; more?: More;
   asked?: Asked[] }
 // What a row stakes, as its act says it.
-export type Staked = Pick<Choice, 'costs' | 'final' | 'spends' | 'looks' | 'disabled'>;
+export type Staked = Pick<Choice, 'costs' | 'final' | 'spends' | 'looks' | 'disabled'> & { fight?: string };
 // What of a depth a second look is said from.
 type Colour = Pick<Why, 'aspect' | 'said'> & Partial<Pick<Why, 'means'>>;
 interface Weighed { title: string; says: string; why: readonly Colour[] }
@@ -58,17 +58,23 @@ export class RowDepth {
   }
   // press: how the row is taken, where the engine says (Press); none, a press takes it.
   static of(title: string, leaves: readonly Leaf[] = [], press?: Press, staked: Staked = {}): Depth {
-    const why = this.why(leaves), intent = this.intent(title), stakes = this.stakes(intent, staked);
+    const intent = this.intent(title), stakes = this.stakes(intent, staked);
+    const why = this.fought(this.why(leaves), staked);
     // What stands on the row itself is not said again beneath it.
     const says = this.beyond(intent, title.split(' · ').filter(s => !stakes.includes(s)).join(' · '));
     const more = !!says || why.length > 0, stake = stakes.join(' · '), asked = MarkAsked.of(leaves);
     return { intent, title, ...says ? { says } : {}, ...stake ? { stake } : {}, ...why.length ? { why } : {},
       ...asked.length ? { asked } : {}, ...more ? { more: Presses.held(press) ? 'press' as const : 'beside' as const } : {} };
   }
+  // A danger's why without how its fight would go, where the row says that ("Danger: easily won: It is no match for
+  // you." under "Attack the dead cat · easily won").
+  private static fought(why: Why[], { fight }: Staked): Why[] {
+    return fight ? why.map(w => w.aspect === 'danger' ? { ...w, said: w.said.replace(`${fight}: `, '') } : w) : why;
+  }
   // In the order a title says them ("Heave · unlikely · one try"). One that cannot be done says why instead.
   private static stakes(intent: string, c: Staked): string[] {
     const said = c.disabled ? [] : [c.costs && !ChoicePrice.says(intent, c.costs) ? `${c.costs} coin` : '',
-      c.spends ? ChoiceList.minutes(c.spends) : '', c.looks ?? '', c.final ? 'one try' : ''];
+      c.spends ? ChoiceList.minutes(c.spends) : '', c.looks ?? '', c.final ? 'one try' : '', c.fight ?? ''];
     return said.filter(s => s && !intent.includes(s));
   }
   // What of it the words drawn leave out: a title drawn whole says its coin, its one try and its odds, never a way's
