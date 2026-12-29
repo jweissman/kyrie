@@ -36,7 +36,7 @@ export class EmptyBelow {
       tried.add(level.id);
       const been = [...VisitedPlaces.of(campaign, party)].filter(id => SiteOutsides.siteOf(byId, id) === site);
       if (been.some(id => Spatial.ancestry(byId, id).some(e => e.id === level.id))
-        && !SiteRest.way({ campaign }, been[0]!, site) && !been.some(id => this.taken({ campaign }, id))) {
+        && !SiteRest.any({ campaign }, been[0]!, site) && !been.some(id => this.taken({ campaign }, id))) {
         return { level, site, beyond: from };
       }
     }

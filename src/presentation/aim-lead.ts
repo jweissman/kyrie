@@ -259,13 +259,14 @@ export class AimLeading {
     // Nothing it waits on is known to lie within, so the rooms are exploration, never gold (the lead's ruling of 13
     // November, PL-23: the debt's gold had walked the hobs' hold into an empty spy-crack); the lead says so, a frontier
     // the page names (AimContinuity), its next the way in, or what bars it (Ironkeep's portcullis).
-    const into = this.weighed(campaign, stand, inward).find(e => !e.barred || this.slipped(campaign, stand, e));
+    const into = this.soundest(campaign, stand, inward);
     const bar = inward.find(e => e.barred)?.bars;
     // What bars the only way in is the step, as any bar is (AT-14: a winch's wheel had been a 'deeper' lead, and the
     // gold went on elsewhere).
     // Tried, and wanting what the company has not got or has not learnt, the rest of the site first (OR-12554): the
     // rods of a lock pushed and listened at, their order unknown, the page had stood at it, a vault open two rooms off.
-    if (!into && bar) {
+    if (!into) {
+      if (!bar) { return this.unfinished(campaign, stand, aim); }
       const spent = AimMeans.spent(campaign, { thing: bar, at: stand.here });
       return (spent ? this.unfinished(campaign, stand, aim) : undefined) ?? Shut.step(campaign, stand.here, aim, bar);
     }
@@ -274,16 +275,18 @@ export class AimLeading {
     // led down to the bone hounds with two rooms of the barrow over them unseen; and s4's warrior down the ore pass
     // feet first to his death, the wheel of the cage's shaft beside it not yet looked at (OR-11102; what readies a
     // company, DR-397).
-    const held = into && Stranded.dreading(campaign, stand.here, into.to);
+    // Asked only where the rest of it is led otherwise than by that way in: 60 fights and more of a page else, to lead
+    // the one room whichever way they came out (OR-13133).
+    const lead: AimLead = { aim, source: 'deeper', next: [into.to] }, rest = this.unfinished(campaign, stand, aim, true);
+    if (!rest || (rest.source === 'deeper' && !rest.clears && rest.next[0] === into.to)) { return lead; }
     // Nor from within to the way out of it while a room that is none is still to be gone to (OR-12830).
-    const out = !!into && SiteRest.door({ campaign }, stand.here, into.to);
+    const out = SiteRest.door({ campaign }, stand.here, into.to);
     // Nor to a room beside this one before one that comes first from wherever in the site it stands (OR-13052); yet
     // past whoever holds a way that it can go by unseen (OR-12515). Shut here by a bar the company can work at, that
     // work is the step: a barricade at an adit's crossing left for the room beside it, a mage had been turned back for
     // what lay behind it from there, and led out and in again, till she fell (OR-13142).
-    const other = !!into && !into.barred && SiteRest.before({ campaign }, stand.here, into.to, inward.map(w => w.to));
-    return (!into || held || out || other ? this.unfinished(campaign, stand, aim, !!held || out || other) : undefined)
-      ?? (into ? { aim, source: 'deeper', next: [into.to] } : undefined);
+    const other = !into.barred && SiteRest.before({ campaign }, stand.here, into.to, inward.map(w => w.to));
+    return out || other || Stranded.dreading(campaign, stand.here, into.to) ? rest : lead;
   }
   // Whether whoever holds a way is one the company can go by unseen, and that could not end it: that way is open to it,
   // before a room it would turn back for (OR-12515).
@@ -296,11 +299,12 @@ export class AimLeading {
   // December on the adit's crossing: the gold had said the quieting words over the air shaft among the goblins, where
   // the old stope led on to the pump-room unfought). Where none is open, the way at a risk is still the lead's.
   // And last of all one into a room whose dwellers it reckons could end it (Guarded.hostile).
-  private static weighed(campaign: CampaignView, stand: Stand, open: readonly WayOn[]): readonly WayOn[] {
-    const held = new Set(open.length > 1 ? open.flatMap(e => Guarded.hostile(campaign, e.to) ? [e.to] : []) : []);
-    const ways = held.size ? open.toSorted((a, b) => Number(held.has(a.to)) - Number(held.has(b.to))) : open;
-    if (!ways.some(e => e.risk) || !Guarded.fallOn(campaign, stand.here)) { return ways; }
-    return ways.toSorted((a, b) => Number(!!a.risk) - Number(!!b.risk));
+  // Of the ways that can be gone by the first is led, so that no band is weighed past the first way that will do.
+  private static soundest(campaign: CampaignView, stand: Stand, open: readonly WayOn[]): WayOn | undefined {
+    const ways = open.filter(e => !e.barred || this.slipped(campaign, stand, e));
+    const sure = ways.some(e => e.risk) && Guarded.fallOn(campaign, stand.here) ? ways.filter(e => !e.risk) : [];
+    const first = sure.length ? sure : ways;
+    return (first.length > 1 ? first.find(e => !Guarded.hostile(campaign, e.to)) : undefined) ?? first[0];
   }
   // Within a site, every way on from here been along, and a room of it still to be gone to past them (rest): its first
   // step there, back through rooms been to, as from anywhere in the site (OR-7363: the robbers' camp a dead end, back
@@ -436,13 +440,12 @@ export class AimLeading {
   // (OR-12837).
   private static further(campaign: CampaignView, stand: Stand, def: Objective,
     near: { source: string; p: string; way: string[] }): AimLead | undefined {
-    const { here } = stand, recall = CompanyRecall.of(campaign), way = this.way(campaign, here, near.p);
+    const { here, ways } = stand, recall = CompanyRecall.of(campaign), way = this.way(campaign, here, near.p);
     if (near.source !== 'beyond' || (way.length && !Stranded.shuns(campaign, way))) { return undefined; }
-    const unmet = way.length > 0 && !way.some(p => Guarded.keeper(campaign, p));
-    const risk = !way.length && near.way.slice(1).some((to, i) => Stranded.refused(campaign, near.way[i]!, to));
-    return unmet || risk
-      || stand.ways.every(w => w.barred || recall.been(w.to) || Stranded.refused(campaign, here, w.to))
-      ? this.unfinished(campaign, stand, def.id, true) : undefined;
+    const rest = this.unfinished(campaign, stand, def.id, true);
+    return rest && ((way.length ? !way.some(p => Guarded.keeper(campaign, p))
+      : near.way.slice(1).some((to, i) => Stranded.refused(campaign, near.way[i]!, to)))
+      || ways.every(w => w.barred || recall.been(w.to) || Stranded.refused(campaign, here, w.to))) ? rest : undefined;
   }
   // The places on the quickest way from one place to another (the first first), or none: by the ways the company
   // knows (KnownWays), with those something bars (what bars the first is the step), never through a room it has not

@@ -23,7 +23,8 @@ export class ChoiceFight {
   // the aim keeps from: marked as one, the adit's old wolves had turned talirawe's gold round at its mouth.
   static of(action: Operator, at: { foe?: string; failing?: { band: string; now: boolean }; arrival?: string;
     signed?: boolean },
-    reckon: (group: string, assault?: boolean) => Reckoned | undefined): Reckoned | undefined {
+    reckon: (group: string, assault?: boolean) => Reckoned | undefined,
+    could?: (group: string, coming?: boolean) => boolean): Reckoned | undefined {
     const { foe, failing, arrival } = at, drawn = Provocation.draws.has(action.schema ?? action.id);
     const begun = foe ? reckon(foe) : undefined;
     // Whose fight it is goes with it, so that another band's in the same room is not read as this one's odds changed
@@ -37,7 +38,11 @@ export class ChoiceFight {
     }
     // A failure that comes to a fight is the band falling on the company, reckoned as it would (assault): the row's
     // attack is the other question, the page's "A fight:" (OR-10211).
-    const after = failing && ChoiceFight.fallen(failing.band, reckon);
+    // Nothing is said of one that no reckoning of asks of the company, and that is asked first, by fewer fights
+    // (could: DangerSense.asks): a man on the road, a hard fight that nobody would fall in, had been played out
+    // whole both ways, 384 fights, for a row with no word of him on it (OR-13133).
+    const after = failing && (!could || could(failing.band, true) || could(failing.band))
+      && ChoiceFight.fallen(failing.band, reckon);
     if (!after || !ChoiceFight.asks(after)) { return undefined; }
     // Said as the other fight it is, beside the attack's: theirs, begun by them on the company (impatient-presser-v3-3,
     // P92: "Should be won" on the attack and "A hard fight … you could fall" on the word, read as one fight reckoned
@@ -60,6 +65,12 @@ export class ChoiceFight {
     | undefined): Reckoned | undefined {
     const met = reckon(band, true);
     return met && { ...met, band, text: who ? `${who} in there. ${met.text}` : ChoiceFight.hear(met) };
+  }
+  // The same of the place a way goes to, where anybody is known there.
+  static known(to: string | undefined, { past, reckon }: { past?: (place: string) => { band: string; who?: string }
+    | undefined; reckon?: (group: string, assault?: boolean) => Reckoned | undefined }): Reckoned | undefined {
+    const met = to && reckon && past?.(to);
+    return met ? this.past(met, reckon) : undefined;
   }
   // Whether the row is a risk, as an attack is, and so never the danger's lead (Affordances.gentle): a fight it begins,
   // and words whose failure could end a life unless the page says they are likely or sure to come off (odds: the

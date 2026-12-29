@@ -3133,6 +3133,7 @@
     "data/adventures/lotforty/specs": 15100,
     "test/small/read-when-idle.test.ts": 1200,
     "test/features/interface/creation-sky.pin.test.ts": 2155,
-    "test/presenting-cards-browser.test.ts": 40000
+    "test/presenting-cards-browser.test.ts": 40000,
+    "test/small/least-weighed.test.ts": 5000
   }
 }
