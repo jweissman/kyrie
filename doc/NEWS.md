@@ -76,6 +76,9 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
   per unwilling creature. Mass Endurance counts a resisting creature against its limit. The four alignment auras
   protect the caster’s rank (DR-552).
 
+- **Nineteen more wizard spells** (DR-597). Pull friends out of a burst with Regroup,
+  knock a foe unconscious with Whelm, or ward the travelling company against one energy.
+  Four Power Words read the victim's current health. The wizard list now has 51 supplemental titles.
 - **Wizard supplements** (DR-595). A wizard can mend a battered construct, call undead
   in groups and burn a rank for three rounds. The wizard list report counts each available
   spell once per level across reprints.

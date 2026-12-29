@@ -164,6 +164,7 @@ export class SpellLines {
       case 'attack': return `a weapon blow at ${to}`;
       case 'kill': return `slays ${to}`;
       case 'defend': return 'guards you until your next turn';
+      case 'shift': return 'changes battle ranks';
       case 'flee': case 'travel': return 'takes you out of the fight';
       case 'try': return this.tries[e.verb] ?? MechanicsText.effect(e, this.actor);
       default: return MechanicsText.effect(e, this.actor).replace(/ \([^()]*\)/g, '');

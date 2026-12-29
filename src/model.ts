@@ -42,6 +42,9 @@ export interface Fighter {
   // The wielded (or natural) weapon, worn armour's ac, and equipped items' modifiers and hooks.
   equipment: Equipment;
   stowed?: Equipment;
+  // A battle move lasts until another move or the end of the encounter.
+  rank?: 'press' | 'rear';
+  nonlethal?: number;
   // Training and equipment at muster. A condition grants its skills only while held.
   skills?: string[];
   statuses: ConditionInstance[];
@@ -113,7 +116,7 @@ export type Outcome = Team | 'draw' | 'escaped';
 export type CombatEvent = (
   | { type: 'action'; turn: number; command: Command; source?: { id: string; kind: 'ability' | 'trap' | 'item' | 'shrine'; name?: string } }
   | { type: 'damage' | 'heal'; turn: number; actor: string; target: string;
-    rolled: number; amount: number; hp: number; damageType?: string;
+    rolled: number; amount: number; hp: number; nonlethal?: number; damageType?: string;
     modifiers?: { bonus: number; resistance: number; reduction: number;
       // What each thing before its hit points took of it (see Pools).
       kept?: Kept;
@@ -165,7 +168,7 @@ export type CombatEvent = (
   // seen: of experience gained for something seen through, what it was, by its name (Progression.resolutions): the
   // company's record of what it saw through (SeenThrough) reads it, never the detail's words (AR-05). had: of any
   // other experience but a fight's, what it was had for, as its line says it ("found Ironkeep": Toasts).
-  | { type: 'status' | 'remove' | 'revive' | 'gain' | 'learn' | 'summon' | 'dismiss' | 'travel' | 'expire';
+  | { type: 'status' | 'remove' | 'revive' | 'gain' | 'learn' | 'summon' | 'dismiss' | 'shift' | 'travel' | 'expire';
     turn: number; actor: string; target: string; detail: string; amount?: number; seen?: string; had?: string;
     // laid: what a condition put before its holder's hit points as it was laid (Pools).
     laid?: Stands;

@@ -44,6 +44,9 @@ export class OutsideFight {
     }
     return a;
   }
+  static group(id: string): boolean {
+    return !!this.of(id)?.effects.some(e => e.kind === 'apply' && e.group && (e.target === 'ally' || e.target === 'creature'));
+  }
   // A healing, a cleansing, a lasting ward; or a raising of the dead as themselves (Raise Dead, Resurrection: not one
   // that raises them as something else, animate_dead's undead).
   static safe(id: string): boolean {
@@ -72,6 +75,8 @@ export class OutsideFight {
   static hostile(id: string): boolean {
     const ability = OutsideFight.of(id);
     return !!ability?.spell && !!ability.effects.length && ability.effects.every(e => e.kind === 'apply'
-      && /enem/.test(e.target) && !!Repertoire.given.statuses()[e.status] && Conditions.skips(e.status));
+      // The field selects a band. Reserve permanent HP-limited effects for an explicit choice of victim.
+      && !(e.targetHp && e.clock === 'until-removed') && /enem/.test(e.target)
+      && !!Repertoire.given.statuses()[e.status] && Conditions.skips(e.status));
   }
 }

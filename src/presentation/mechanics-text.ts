@@ -1,7 +1,6 @@
 import { Metamagic } from '../rules/metamagic'; import { Expressions } from '../rules/expressions';
 import { RuleConstants } from '../ports/rule-constants';
-import { Traits } from '../ports/traits';
-import { Abilities } from '../ports/abilities';
+import { Traits } from '../ports/traits'; import { Abilities } from '../ports/abilities';
 import { Bodies } from '../ports/bodies';
 import { Lasting, type Duration } from '../rules/lasting';
 import { Conditions } from '../ports/conditions';
@@ -132,6 +131,7 @@ export class MechanicsText {
           + (e.stun ? ' and stun for one round' : '') : `slay ${to}`;
         case 'gain': return `give ${to} ${amount} ${e.resource}`;
         case 'learn': return `teach ${to} ${Abilities.of(e.ability)?.name ?? e.ability}`;
+        case 'shift': return 'teleport ' + to + ' to ' + (e.destination === 'caster' ? 'your rank' : 'the ' + e.destination);
         case 'dismiss': return `send ${to} back to its plane`;
         case 'summon': return MechanicsText.summon(e, actor);
         case 'travel': return 'leave the fight';
@@ -142,7 +142,7 @@ export class MechanicsText {
       e.targetTrait ? `only ${e.targetTrait} creatures` : '', e.targetWithoutTrait ? `except ${e.targetWithoutTrait} creatures` : '',
       e.targetWithoutStatus ? `not those ${this.conditionName(e.targetWithoutStatus)}` : '',
       e.hitDice !== undefined ? `${e.hitDice} Hit Dice of them, the fewest first, and none of more` : '',
-      e.targetHp ? `only at ${e.targetHp.min ?? 1} to ${e.targetHp.max ?? 'any number of'} hit points` : '',
+      e.targetHp ? `at ${e.targetHp.min ?? 1}–${e.targetHp.max ?? '∞'} HP` : '',
       e.targetHitDice ? `only creatures with ${e.targetHitDice.min && e.targetHitDice.max
         ? `${e.targetHitDice.min} to ${e.targetHitDice.max}` : e.targetHitDice.max
           ? `at most ${e.targetHitDice.max}` : `at least ${e.targetHitDice.min}`} Hit Dice` : '',

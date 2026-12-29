@@ -20,6 +20,8 @@ const variants: Readonly<Record<string, string[]>> = {
   magic_missile: ['split'], scorching_ray: ['split'],
   dispel_magic: ['area'], dispel_magic_divine: ['area'],
   greater_dispel_magic: ['area'], greater_dispel_magic_divine: ['area'],
+  resist_energy_mass: ['acid', 'cold', 'electric', 'sonic'],
+  dimension_hop: ['rear'], dimension_step: ['rear'],
   align_weapon: ['evil', 'lawful', 'chaotic'],
   polymorph: Object.keys(bodies),
   shadow_evocation: evocations,
@@ -36,11 +38,11 @@ const forms = Object.fromEntries(Object.entries(variants).flatMap(([id, options]
   [id + '__' + option, { id, option }] as const)));
 
 export class SpellModes {
-  // Body and weapon choices travel into the field. They are tactics, never separate lessons.
+  private static readonly fieldModes = ['polymorph', 'align_weapon', 'resist_energy_mass'];
   static field(all: readonly ArenaAbility[]): readonly ArenaAbility[] {
     const index = AbilityIndex.of(all);
     if (index.field) { return index.field; }
-    const extra = this.choices(['polymorph', 'align_weapon']).flatMap(id => this.find(all, id) ?? []);
+    const extra = this.choices(this.fieldModes).flatMap(id => this.find(all, id) ?? []);
     const list = extra.length ? [...all, ...extra] : all;
     index.field = list;
     return list;
@@ -53,15 +55,17 @@ export class SpellModes {
       + 'The form cannot exceed your caster level or the subject’s Hit Dice. ' + options.join(' · ') + '.';
   }
   static label(a: Pick<ArenaAbility, 'id' | 'name'>) {
+    if (a.id === 'resist_energy_mass') { return a.name + ' · Fire'; }
+    if (a.id === 'dimension_hop' || a.id === 'dimension_step') { return a.name + ' · Press'; }
     if (a.id === 'align_weapon') { return a.name + ' · Good'; }
     return a.id === 'polymorph' ? a.name + ' · Bear' : a.name;
   }
   static fieldChoices(known: string[]) {
-    return this.choices(known.filter(id => id === 'polymorph' || id === 'align_weapon'));
+    return this.choices(known.filter(id => this.fieldModes.includes(id)));
   }
   static fieldBase(id: string) {
     const base = this.base(id);
-    return base === 'polymorph' || base === 'align_weapon' ? base : id;
+    return base && this.fieldModes.includes(base) ? base : id;
   }
   static has(id: string) { return Object.hasOwn(variants, id) || SummonChoices.has(id); }
   static choices(known: string[]): string[] {
@@ -78,7 +82,8 @@ export class SpellModes {
   }
   static copied(id: string) {
     const form = forms[id];
-    return form && form.id !== 'align_weapon' && form.option !== 'area' && form.option !== 'split'
+    return form && !['align_weapon', 'resist_energy_mass', 'dimension_hop', 'dimension_step'].includes(form.id)
+      && form.option !== 'area' && form.option !== 'split'
       && !bodies[form.option] && !calls[form.option] ? form.option : undefined;
   }
   static base(id: string) { return forms[id]?.id ?? SummonChoices.base(id); }
@@ -117,6 +122,25 @@ export class SpellModes {
       description: 'Alternate shots between the chosen foe and the first other visible foe.',
       effects: [{ ...shot, splitVolley: true }] };
   }
+  private static choice(base: ArenaAbility, id: string, mode: { id: string; option: string }):
+    ArenaAbility | undefined {
+    if (mode.option === 'rear') {
+      return { ...base, id, name: base.name + ' · Rear',
+        effects: base.effects.map(e => e.kind === 'shift' ? { ...e, destination: 'rear' } : e) };
+    }
+    if (mode.id === 'resist_energy_mass') {
+      const kind = mode.option === 'electric' ? 'electricity' : mode.option;
+      return { ...base, id, name: base.name + ' · ' + kind[0]!.toUpperCase() + kind.slice(1),
+        description: base.description?.replace('fire damage', kind + ' damage'),
+        effects: base.effects.map(e => e.kind === 'apply' ? { ...e, status: 'ward_' + mode.option } : e) };
+    }
+    if (mode.id === 'align_weapon') {
+      const name = mode.option.charAt(0).toUpperCase() + mode.option.slice(1);
+      return { ...base, id, name: base.name + ' · ' + name,
+        description: base.description?.replace('good', mode.option),
+        effects: base.effects.map(e => e.kind === 'apply' ? { ...e, status: 'aligned_' + mode.option } : e) };
+    }
+  }
   static find(all: readonly ArenaAbility[], id: string): ArenaAbility | undefined {
     const original = SummonChoices.base(id);
     if (original) { return SummonChoices.find(all, id, original); }
@@ -125,12 +149,8 @@ export class SpellModes {
     const base = AbilityIndex.find(all, mode.id);
     if (!base?.spell) { return; }
     if (mode.option === 'split') { return this.split(base, id); }
-    if (mode.id === 'align_weapon') {
-      const name = mode.option.charAt(0).toUpperCase() + mode.option.slice(1);
-      return { ...base, id, name: base.name + ' · ' + name,
-        description: base.description?.replace('good', mode.option),
-        effects: base.effects.map(e => e.kind === 'apply' ? { ...e, status: 'aligned_' + mode.option } : e) };
-    }
+    const choice = this.choice(base, id, mode);
+    if (choice) { return choice; }
     if (mode.option === 'area') {
       const effect = base.effects[0];
       if (effect?.kind !== 'remove' || !effect.dispel) { return; }

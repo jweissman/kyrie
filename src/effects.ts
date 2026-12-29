@@ -1,4 +1,5 @@
-import { FormAttacks } from './form-attacks';
+import { Nonlethal } from './rules/nonlethal';
+import { Positions } from './rules/positions'; import { FormAttacks } from './form-attacks';
 import { StrikeMagic } from './rules/strike-magic'; import { RuleConstants } from './ports/rule-constants';
 import { Flight } from './rules/flight'; import { Conditions } from './ports/conditions'; import { Traits } from './ports/traits';
 import { CombatChecks } from './rules/combat-checks';
@@ -52,12 +53,12 @@ export class Effects {
   static skips(id: string): boolean { return Conditions.skips(id); }
   // Orsino's gatherEffects (see GatheredModifiers).
   static modifiers(fighter: Fighter): Modifiers { return GatheredModifiers.of(fighter); }
-  static hooks(fighter: Fighter, key: HookKey): readonly Effect[] {
+  static hooks(fighter: Fighter, key: HookKey, except?: string): readonly Effect[] {
     const { statuses } = fighter, worn = fighter.equipment?.hooks?.[key] ?? [];
     const perks = key === 'onCombatStart' ? Perks.triggers(fighter.traits, key) : [];
     if (!perks.length && !statuses.some(s => Effects.status(s.id).hooks?.[key])) { return worn; }
-    const held = [...new Set(statuses.map(s => s.id))].flatMap(id => Effects.status(id).hooks?.[key] ?? []);
-    return [...held, ...worn, ...perks];
+    const held = new Set(statuses.filter(s => !except || s.dispelGroup !== except).map(s => s.id));
+    return [...[...held].flatMap(id => Effects.status(id).hooks?.[key] ?? []), ...worn, ...perks];
   }
   // Orsino's effectiveStats: scores with attribute modifiers added.
   static scores(fighter: Fighter): Record<Attribute, number> {
@@ -80,7 +81,7 @@ export class Effects {
   }
   static validate(effect: Effect, abilities: string[]) {
     if (!['attack', 'damage', 'heal', 'drain', 'enervate', 'revive', 'defend', 'flee', 'apply', 'remove', 'kill', 'gain',
-      'learn', 'summon', 'dismiss', 'travel', 'random', 'cycle', 'cast', 'try'].includes(effect.kind)) { throw new Error('Unknown typed effect'); }
+      'learn', 'summon', 'dismiss', 'shift', 'travel', 'random', 'cycle', 'cast', 'try'].includes(effect.kind)) { throw new Error('Unknown typed effect'); }
     if (effect.kind === 'random' || effect.kind === 'cycle') { effect.effects.forEach(e => Effects.validate(e, abilities)); }
     if (!['enemy', 'ally', 'self', 'dead ally', 'dead enemy', 'enemies', 'allies', 'party', 'all', 'random enemy', 'random enemies', 'it',
       'creature', 'here'].includes(effect.target)) { throw new Error('Unknown effect target'); }
@@ -133,17 +134,15 @@ export class Effects {
       { healing?: boolean; type?: string; death?: true; untyped?: number; leaveOne?: boolean } = {}
   ): { applied: number; kept: Kept } {
     const kept = healing || death ? {} : Pools.take(target.statuses, amount, type, untyped);
-    const limit = healing ? target.maxHp - target.hp : Math.max(0, target.hp - Number(leaveOne));
-    const applied = Math.min(amount - Pools.total(kept), limit);
-    target.hp += healing ? applied : -applied;
+    const result = Nonlethal.change(target, amount - Pools.total(kept), { type, healing, leaveOne });
     context.events.push({ type: healing ? 'heal' : 'damage', turn: context.turn,
-      actor: Effects.sourceId(context), target: target.id, rolled: amount, amount: applied, hp: target.hp });
+      actor: Effects.sourceId(context), target: target.id, rolled: amount, ...result });
     if (!healing && target.hp === 0) { delete target.channel; context.events.push({ type: 'death', turn: context.turn, actor: target.id }); }
     if (kept.absorption) {
       for (const s of target.statuses) { if (Pools.full(s)) { s.remaining = 0; } }
       Effects.expire(target, s => Pools.full(s), context);
     }
-    return { applied, kept };
+    return { applied: result.amount, kept };
   }
   private static detail(context: EffectContext, target: Fighter, data: {
     type: 'status' | 'remove' | 'revive' | 'gain' | 'learn' | 'summon' | 'dismiss' | 'travel'; detail: string; amount?: number;
@@ -326,7 +325,7 @@ export class Effects {
         break;
       }
       case 'heal':
-        if (target.hp > 0 && target.hp < target.maxHp) {
+        if (target.hp > 0 && (target.hp < target.maxHp || target.nonlethal)) {
           const heal = actor && !context.storedSpell ? Effects.modifiers(actor).bonusHealing : undefined;
           Effects.hp(target, Math.max(1, rolled + Effects.dice(heal, context, actor)), context, { healing: true });
         }
@@ -359,6 +358,7 @@ export class Effects {
       }
       case 'gain': Effects.gain(effect, target, rolled, context); break;
       case 'learn': Effects.learn(effect, target, context); break;
+      case 'shift': Positions.shift(effect, target, context); break;
       case 'dismiss': Summoning.dismiss(target, context); break;
       case 'summon':
         if (!actor) { throw new Error('Summoning requires a creature actor'); }
