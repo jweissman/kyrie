@@ -553,6 +553,10 @@ unchanged: would a player willingly make a fifth expedition?
   before the aim's way out of the town. A job on offer is not led as if it were pay, nor a thing that a story asks for as
   if it were for sale, and a night spent hurt says that the wounds were bound. Whoever speaks to everybody first takes
   thirty-seven presses, and that is still the number to bring down (OR-13283, OR-12946, OR-12947).
+- **Fewer pages wait for the dice.** Coming to Whitewatch, one life waited three to seven seconds while the game played
+  out whether the places about it could be won; now a third of one. A flame changed, a wheel wound and a hand hired had
+  taken up to seven, and take one or less. Some pages still wait, where a fight could go either way (OR-13453 to
+  OR-13455).
 
 ## Next to land
 
