@@ -45,8 +45,8 @@ export class Frames {
           party: [creation.member], campaign: 'generated' };
       }) },
     { id: 'title', kind: 'frame', title: 'The title',
-      about: 'The title: the embers on darkness and nothing else (no light behind it), the engine\'s rows, the product '
-        + 'small at the hard right.',
+      about: 'The title: the game\'s name and the ways in, the engine\'s rows, a company behind the name once it has '
+        + 'come (a dozen draws are on a page of their own), and the embers on darkness.',
       draw: Frames.page(() => ({ phase: 'title' })) },
     { id: 'options', kind: 'frame', title: 'Options (the folio)',
       about: 'A page of the backstage: the dark table, the head a quiet line on it, one parchment leaf.',

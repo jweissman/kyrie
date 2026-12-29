@@ -646,6 +646,9 @@ Feature: The title and Play
 
   @OR-13383 @P3 @requirement
   Scenario: A company stands across the title, their gazes going round whoever looks
+    Spec: test/small/title-company.test.ts
+    In: the company across the title
+    Test: is drawn once a visit, and begins at the left with somebody who looks left
     Wanted: "Try the party/character spread (ie as in combat, the aside, backstage etc) on the homepage ... left-to-right
       with their gazes going in a circle around the viewer". Acceptance: each sitter's gaze is
       written down; a circuit is drawn at each visit, those who look left at the left and those who look right at the
@@ -654,5 +657,10 @@ Feature: The title and Play
       later | the owner, 28 December (asks/2026-12-28-the-company-on-the-title.md, DR-537)
     How: the company's own drawing, as a fight and the fire have it; each sitter's gaze (left, at the viewer, right)
       written beside what they show
-    Status: open (28 Dec)
+    Status: closed (28 Dec, title-company-1228): a company stands behind the game's name (the lead's ruling on the
+      photographs), drawn by Together from a circuit of heroes (Circuit), one a visit; fetched after the name and New
+      Game are drawn, faded in once when all of it has come, and never there where one likeness fails. The lookbook
+      keeps a dozen draws of it (lookbook/company.html). The Spectrum's title and the terminal's are as they were:
+      their page is the name and the ways in, with no pictures. Wanted of the owner's next plates, looking left: a mage,
+      a monk, a man who is a thief, a woman who is a commoner, a man of the nobility
     When: M22-beta, Game

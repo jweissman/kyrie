@@ -5,6 +5,8 @@ import { createRoot } from 'react-dom/client';
 import type { LookbookRowSet } from './lookbook-app';
 import { EmberLoop } from '../reader/ember-loop';
 import type { WayId } from '../reader/ember-way';
+import { TitleCompany } from '../reader/title-company';
+import { CompanyPage } from './company-page';
 import { EmbersInstrument } from './embers-instrument';
 import { Hands } from './hands';
 import { Specimens } from './specimens';
@@ -31,6 +33,7 @@ class SpecimenMain {
     Hands.dress(document.documentElement, at.hand);
     if (at.exchanged) { document.documentElement.dataset.sides = 'exchanged'; }
     if (at.motion) { SpecimenMain.move(at.motion); }
+    if (at.company) { TitleCompany.visit = CompanyPage.faces(at.company); }
     const draw = s?.draw[at.dress];
     if (!s || !draw) { el.textContent = s?.apart?.[at.dress] ?? 'No such specimen.'; return; }
     const node = draw(rows as unknown as LookbookRowSet, { ...at.variant ? { variant: at.variant } : {},

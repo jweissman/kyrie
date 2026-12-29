@@ -3142,6 +3142,8 @@
     "test/asked-after.test.ts": 3680,
     "test/words-that-warm.test.ts": 2030,
     "test/trial.test.ts": 1580,
-    "test/found-by-known-name.test.ts": 2030
+    "test/found-by-known-name.test.ts": 2030,
+    "test/small/circuit.test.ts": 750,
+    "test/small/title-company.test.ts": 800
   }
 }

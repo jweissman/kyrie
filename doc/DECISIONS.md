@@ -3725,6 +3725,12 @@ each of which can be taken back:
   name and the ways in (DR-484): the company may stand under or behind them only if the name and New Game are still what
   is seen first, and it is drawn by what draws the company in a fight and at the fire, never by a second drawing.
 
+- **It stands behind the name** (the lead, on the photographs, the same evening). Their faces are over the name, which lies
+  across the dark they fade into; under New Game they had stood behind the rail's marks. DR-484 is kept: the company is
+  a picture, says nothing and takes no press. The title is drawn first and whole, the likenesses are fetched after it,
+  and it is as it was wherever one does not come. One company a visit. The Spectrum's title and the terminal's have
+  none.
+
 Trade-off: a company across the title is more to paint before the first press, where the first frame is already slow
 (4.5 s against 1). It is to be measured, and may not hold the name or New Game back.
 

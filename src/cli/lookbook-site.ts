@@ -7,6 +7,7 @@ import { SiteBuild } from './site-build';
 import { FrameCensus } from './frame-census';
 import { LookbookColours } from './lookbook-colours';
 import { ColoursPage } from '../../web/lookbook/colours-page';
+import { CompanyPage } from '../../web/lookbook/company-page';
 import { SidesPage } from '../../web/lookbook/sides-page';
 import { LookbookPage, type LookbookFacts } from '../../web/lookbook/lookbook-page';
 import { Specimens } from '../../web/lookbook/specimens';
@@ -84,6 +85,11 @@ export class LookbookSite {
     return LookbookSite.document(renderToStaticMarkup(createElement(SidesPage.View, { commit: SiteBuild.commit() })),
       { title: 'The sides exchanged', base: '../', script: LookbookSite.sizing });
   }
+  // The company across the title, a dozen draws of it (OR-13383).
+  static company(): string {
+    return LookbookSite.document(renderToStaticMarkup(createElement(CompanyPage.View, { commit: SiteBuild.commit() })),
+      { title: 'The company across the title', base: '../', script: LookbookSite.sizing });
+  }
   // The one template, measured (DR-531): drawn in the browser by the specimens' own script, from the pages as they are.
   static template(): string {
     return LookbookSite.document('<div id="template" class="lookbook colours template"></div>',
@@ -115,6 +121,7 @@ export class LookbookSite {
     await writeFile(join(out, 'index.html'), LookbookSite.page(LookbookSite.facts()));
     await writeFile(join(out, 'colours.html'), LookbookSite.colours());
     await writeFile(join(out, 'sides.html'), LookbookSite.sides());
+    await writeFile(join(out, 'company.html'), LookbookSite.company());
     await writeFile(join(out, 'template.html'), LookbookSite.template());
     await writeFile(join(out, 'specimen.html'), LookbookSite.document('<div id="specimen"></div>',
       { title: 'A specimen', base: '../', script: '<script src="lookbook/lookbook.js"></script>' }));
