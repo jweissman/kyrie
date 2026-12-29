@@ -14,6 +14,7 @@ import { AsMeant } from '../test/support/as-meant';
 import { GoldenWalk } from '../test/support/golden-walk';
 import { ContinuityCensus } from './continuity-census';
 import { Ratchets } from './ratchet-ledger';
+import { TurnNews } from './turn-news';
 
 // The repetition census of the reference loop (the owner, 1 December, morning: boredom and the economy first; the
 // question is the fifth expedition: what makes a return the same). Walked as every client plays it, by the runner's
@@ -37,9 +38,11 @@ import { Ratchets } from './ratchet-ledger';
 //             a blow offered at them): what was shown is the trip as much as where the dice took it. Read as the
 //             world's facts, never the words told, which vary with the dice and the wording: a trip that truly
 //             repeats reads the same however it was told (test/small/repetition-trips)
-//   empty     a turn with nothing new: no fact learned, no thing gained, no place first stood in, no fight, no move
-//             in an occasion the company is engaged in (Engagement: a hand of cards, a riddle put). A fight's turns
-//             were counted as something happening from the first; an occasion's are its like, the activity the engine
+//   empty     a turn with nothing new: no fact learned, no thing gained, no place first stood in, no fight, nobody new
+//             in the company, no aim over with, nothing changed by it that it had not changed before (TurnNews: a trap
+//             set off with a pole, a stone levered free, till 29 December counted as nothing: OR-11250), no move in an
+//             occasion the company is engaged in (Engagement: a hand of cards, a riddle put). A fight's turns were
+//             counted as something happening from the first; an occasion's are its like, the activity the engine
 //             begins by the act and holds the company in (OR-173). Since OR-6160 a hand of cards is played from the
 //             four, its moves led, and the gold-follower plays it out at Morwen Ashlock's table: three turns of a game
 //             that were read as nothing new, as the turns of a fight never were (OR-7000).
@@ -159,7 +162,7 @@ export class RepetitionCensus {
   static async walk(w: Walk): Promise<Walked> {
     const r = await this.start(w), s = r.session, turns: Turn[] = [], tried = new Map<string, number>();
     const lines = w.lines ? ContinuityCensus.lines(w.lines) : [], d = new Draw(w.seed ?? w.name);
-    const known = new Set(this.known(s)), held = new Set(this.things(s)), been = new Set<string>();
+    const been = new Set<string>(), news = new TurnNews(s, this);
     let said: Said = r.said('look');
     for (let n = 0; n < (w.lines ? lines.length : w.steps) && !said.end; n++) {
       const since = s.campaign.history.length, bands = this.bands(s);
@@ -200,18 +203,15 @@ export class RepetitionCensus {
       if (!chose) { continue; }
       const foes = this.fought(s.campaign.history, since, bands);
       fight ||= !!foes;
-      const now = said.at ?? at, learned = this.known(s).filter(k => !known.has(k)),
-        gained = this.things(s).filter(t => !held.has(t));
-      for (const k of learned) { known.add(k); }
-      for (const t of gained) { held.add(t); }
+      const now = said.at ?? at;
       const played = engaged || this.engaged(s);
-      const fresh = learned.length > 0 || gained.length > 0 || !been.has(now) || fight || played;
+      const fresh = news.any() || !been.has(now) || fight || played;
       const shown = this.shown(s, now, since);
       turns.push({ n, at: now, four, ...aimed.length ? { aimed } : {}, chose, told, fresh,
         ...shown.length ? { shown } : {}, ...foes?.length ? { foes } : {},
         ...played ? { engaged: true } : {}, coin: this.coin(s),
         rations: said.purse?.rations ?? 0,
-        items: held.size, below: this.below(s, now), home: this.home(s, now), fight });
+        items: news.held.size, below: this.below(s, now), home: this.home(s, now), fight });
     }
     return { walk: w.name, player: w.player, turns, trips: this.trips(turns) };
   }
