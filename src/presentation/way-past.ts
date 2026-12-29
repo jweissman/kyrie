@@ -28,6 +28,8 @@ type Led = { acts: Promoted[]; continuance?: Continuance | undefined; turn?: Tur
 // What a way round is asked by: see WayPast.clear. And one search for it: ends, whether a place is where it goes to.
 interface Clear { avoid?: ReadonlySet<string>; risky?: boolean; lesser?: boolean;
   shuns?: (leg: { from: string; to: string; oneWay: boolean }) => boolean }
+// What a way is found bare by: the rooms been to, where each way from here goes, and whether a band is at the way out.
+interface Bare { recall: CompanyRecall; to: ReadonlyMap<string, string>; between: boolean }
 interface Search { graph: ReadonlyMap<string, readonly WayInfo[]>; here: string; to: (id: string) => boolean;
   ends: Map<string, boolean>; off: ReadonlySet<string | WayInfo> }
 
@@ -123,14 +125,36 @@ export class WayPast {
   static of(campaign: CampaignView, here = Knowing.here(campaign), waits = false): Past[] {
     if (!here || !this.enclosed(campaign, here)) { return []; }
     const by = `ways past|${Undertakings.followed(campaign)?.id ?? ''}|${here}|${waits}`;
-    return PlayerRevision.of(campaign).reading(by, () => {
-      const town = HomeTown.rooms(campaign);
-      const home = KnownWays.way(campaign, here, town, { able: true }) ? town : this.outside.bind(this, campaign);
-      const lit = CompanyLight.wanted(campaign, here);
-      return [...lit ? [this.to(campaign, here, this.lighter(campaign, here, lit),
-        { whither: 'The way to a light' })] : [],
-        this.to(campaign, here, home, { whither: 'The way out', waits })].filter(p => !!p);
-    });
+    return PlayerRevision.of(campaign).reading(by, () => this.whither(campaign, here)
+      .map(({ to, light }) => this.to(campaign, here, to, light ? { whither: 'The way to a light' }
+        : { whither: 'The way out', waits })).filter(p => !!p));
+  }
+  // Where those go to: a light, in the dark with none; and home.
+  private static whither(campaign: CampaignView, here: string): { to: (id: string) => boolean; light?: true }[] {
+    const town = HomeTown.rooms(campaign), lit = CompanyLight.wanted(campaign, here);
+    const home = KnownWays.way(campaign, here, town, { able: true }) ? town : this.outside.bind(this, campaign);
+    return [...lit ? [{ to: this.lighter(campaign, here, lit), light: true as const }] : [], { to: home }];
+  }
+  // Nothing to lead by but bare ways into rooms already been to, a band here warning the company off or not (one not
+  // yet tried still leads as it did), or what lies on past a room come away from (turned). With a band at the way out
+  // itself (between), neither is stepping back in a way out: none goes round (OR-11106: hounds at the stair's foot,
+  // robbers at the back-stone, and a company with one down led round the rooms behind for good).
+  private static idle(acts: readonly Promoted[], at: Bare & { turned?: string | undefined }): boolean {
+    return acts.every(a => this.bare(a, at)
+      || (!!at.turned && (a.continues ? at.to.get(a.exit ?? '') === at.turned : this.further.has(a.why))));
+  }
+  private static bare({ continues, why, exit = '' }: Promoted, { recall, to, between }: Bare): boolean {
+    return !continues && (why === 'way' || (between && why === 'retreat')) && recall.been(to.get(exit) ?? '');
+  }
+  // Whether one of those could begin by a place next to here, whoever is on the way: read of the ways alone, with
+  // nobody on them weighed.
+  private static begins(campaign: CampaignView, here: string, by: string): boolean {
+    if (!this.enclosed(campaign, here)) { return false; }
+    const graph = KnownWays.graph(campaign);
+    const avoid = new Set((graph.get(here) ?? []).map(w => w.to).filter(id => id !== by));
+    return this.whither(campaign, here).some(({ to }) =>
+      KnownWays.way(campaign, here, to, { able: true })?.legs[0]?.to === by
+        || !!this.nearest({ graph, here, to, ends: new Map(), off: new Set() }, { avoid }));
   }
   private static to(campaign: CampaignView, here: string, to: (id: string) => boolean,
     { whither, waits = false }: { whither: string; waits?: boolean }): Past | undefined {
@@ -152,6 +176,8 @@ export class WayPast {
   // somebody there would have it so, who is there still, and the aim followed is not about it: no reason, then, to put
   // off the way out (OR-13190).
   private static turned(campaign: CampaignView, here: string): string | undefined {
+    // Nobody has: then what is left of the site is not looked for, nor those in the way of it weighed.
+    if (!Keepers.turned(campaign)) { return undefined; }
     const { byId } = EntityIndex.of(campaign.module.entities), site = SiteOutsides.siteOf(byId, here);
     const on = site ? SiteRest.way({ campaign }, here, site) : undefined, aim = Undertakings.followed(campaign);
     const about = aim && Processes.of(campaign, aim).about;
@@ -191,18 +217,16 @@ export class WayPast {
   // moot: what the page says that the aim waits on is no use to a company held in here.
   static led(campaign: CampaignView, screen: Screen, at: Led & { cands: readonly Candidate[];
     moot?: boolean }): Led & { said?: string } {
-    const { acts, continuance } = at, waits = continuance?.kind === 'frontier';
-    const ways = campaign.fighting ? [] : this.of(campaign, screen.place.id, waits);
+    const { acts, continuance } = at, waits = continuance?.kind === 'frontier', here = screen.place.id;
     const to = new Map(screen.exits.map(e => [e.id, e.destination.id])), lead = to.get(acts[0]?.exit ?? '');
-    // Nothing to lead by but bare ways into rooms already been to, a band here warning the company off or not: one not
-    // yet tried still leads as it did. With a band at the way out itself, neither is stepping back in a way out: none
-    // goes round (OR-11106: hounds at the stair's foot, robbers at the back-stone, and a company with one down led
-    // round the rooms behind for good).
-    const recall = CompanyRecall.of(campaign), on = ways.at(-1), between = !!screen.warned && on?.first === on?.place;
-    const turned = on && this.turned(campaign, screen.place.id);
-    const idle = acts.every(a => (!a.continues && (a.why === 'way' || (between && a.why === 'retreat'))
-      && recall.been(to.get(a.exit ?? '') ?? ''))
-      || (!!turned && (a.continues ? to.get(a.exit ?? '') === turned : this.further.has(a.why))));
+    const recall = CompanyRecall.of(campaign), warned = !!screen.warned, by = { recall, to, between: true };
+    const turned = campaign.fighting || acts.every(a => this.bare(a, by)) ? undefined : this.turned(campaign, here);
+    // Weighed only where the page would lead by such a way, or has nothing else to: a company led on into a keep had
+    // fought the dead at a tower's foot, on its way out, 192 times over, and was told nothing of it (OR-13455).
+    const ways = campaign.fighting || !(this.idle(acts, { ...by, between: warned, turned })
+      || (lead && this.begins(campaign, here, lead))) ? [] : this.of(campaign, here, waits);
+    const on = ways.at(-1), idle = !!on
+      && this.idle(acts, { ...by, between: warned && on.first === on.place, turned });
     const past = ways.find(p => p.first === lead) ?? (idle ? on : undefined);
     const way = past && at.cands.find(c => c.kind === 'way' && !c.barred && c.does === 'go'
       && to.get(c.exit ?? '') === past.first);

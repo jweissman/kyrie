@@ -1949,5 +1949,27 @@ Feature: Incremental computation
       near the line is settled by 96; what a fight costs, 5 to 27 ms, by who is in it; and leaving the ground out of a
       fight's key where nobody in it reads it. Wanted: no page of a led life plays more than 60, and the verdicts that
       move are listed | OR-13453, 29 December
+    Status: closed (29 Dec, nearline-1229): what a page weighs is fewer; where each stops is kept. WayPast weighs a
+      band on the way out only where another way goes round it, and whoever is on the way out only of a company the
+      page could lead out by them: over the four lives and 392 pages the acts wait on 3,432 fights, where they had
+      3,804, and every page is the same. A looser stop was measured over the forty starts and the led lives (3,918
+      fights led, 17,316 of the forty), a verdict that names death or the company's end left exact. Settled by 96, it
+      saves 192 and 204, and three verdicts move (1 led, 2 of the forty); a no said sooner alone (z 1.28), 306 and
+      540, and none moves; a yes so too, 408 and 876, and two move. Yet what a page asks of a fight then
+      parts from what the same page says of it (test/small/forecast-asks: 2.3 in a thousand where one is held), so the
+      stop is as it was. What is still played near a line is OR-13498
+    Spec: test/small/least-weighed.test.ts
+    In: a question of several fights
+    Test: that no way goes round is not asked, and is once another way is open
+    Test: that the way out goes by is not asked of a company led the other way
+    When: M22-beta, Instruments
+
+  @OR-13498 @P3 @defect
+  Scenario: The words told of a fight near a line of its odds cost a page no wait
+    Wanted: A row that tells how a fight would go plays up to 192 of it where its odds lie near a line of its words, 5
+      to 28 ms each by who is in it: kite's cleric waits on 192 at the pillared hall. To stop sooner saves a tenth and
+      parts what the page asks from what it says (OR-13455). To weigh: a fight itself made cheaper, the ground left
+      out of a fight's key where nobody in it reads it, and the words told in two readings, the odds first and the
+      line once it is known. Wanted: no page of a led life waits on more than 60 | OR-13455, 29 December
     Status: open (29 Dec)
     When: M22-beta, Instruments

@@ -7,6 +7,7 @@ import type { Trial } from '../../src/presentation/rehearsed';
 import { Keepers, type WayInfo } from '../../src/process';
 import { ChoiceFight } from '../../src/ui/choice-fight';
 import { AimAside } from '../../src/presentation/aim-aside';
+import { CompanyRecall } from '../../src/presentation/company-recall';
 import { DangerSense } from '../../src/presentation/danger-sense';
 import { Guarded } from '../../src/presentation/guarded';
 import { KnownWays } from '../../src/presentation/known-ways';
@@ -16,6 +17,9 @@ import { SiteOutsides } from '../../src/presentation/site-outsides';
 import { SiteRest } from '../../src/presentation/site-rest';
 import { Stranded } from '../../src/presentation/stranded';
 import { WayPast } from '../../src/presentation/way-past';
+import type { Promoted } from '../../src/presentation/glance-types';
+import type { Candidate } from '../../src/presentation/promotion';
+import type { Screen } from '../../src/presentation/screen-types';
 
 // A page plays out the fights that something on it turns on, and no others (OR-13133). Every band on the way to eight
 // rooms of a site was weighed by each question before the quiet room that the page led to; every room on the way out,
@@ -152,6 +156,23 @@ describe('a question of several fights', () => {
     expect(out()).toEqual({ said: 't__hall', fights: 0 });
     ways(leg('t__nook', 't__hall', 't__shaft'), leg('t__shaft', 't__green'));
     expect(out()).toEqual({ said: 't__shaft', fights: 36 });
+  });
+  // Led further in, nothing the page says turns on who is on the way out; led out by them, it does.
+  it('that the way out goes by is not asked of a company led the other way', async () => {
+    const campaign = await pit('rat', 'wolf'), ends = ['t__hall', 't__stair', 't__green'];
+    const leg = (from: string, ...to: string[]) => [from, to.map(id => ({ from, to: id, status: 'open' }))] as const;
+    spyOn(KnownWays, 'graph').mockReturnValue(new Map([leg('t__nook', 't__hall', 't__deep'), leg('t__hall', 't__stair'),
+      leg('t__stair', 't__green')]) as never);
+    spyOn(KnownWays, 'way').mockReturnValue({ legs: ends.map(to => ({ to })) } as never);
+    spyOn(CompanyRecall, 'of').mockReturnValue({ been: () => true, sawAt: () => undefined } as never);
+    const screen = { place: { id: 't__nook' }, exits: ['t__hall', 't__deep'].map(id => ({ id: `to ${id}`,
+      destination: { id } })) } as unknown as Screen;
+    const led = (to: string) => played(() => WayPast.led(campaign, screen, { acts: [{ choice: to, exit: `to ${to}`,
+      why: 'leads', continues: true }] as unknown as Promoted[], cands: [{ choice: to, exit: `to ${to}`, kind: 'way',
+      does: 'go', whys: [], marks: [] }] as unknown as Candidate[], continuance: { kind: 'frontier', said: '' } }).said);
+    expect(led('t__deep')).toEqual({ said: undefined, fights: 0 });
+    const out = led('t__hall');
+    expect([out.said, out.fights > 0]).toEqual([expect.stringMatching(/^The way out is by the hall/), true]);
   });
   // Whether an aim waits is one thing, and in what words another: a page passes over each aim held by the first alone.
   it('that only the words of an aim turn on is played where they are told', async () => {
