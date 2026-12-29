@@ -83,7 +83,7 @@ export class AimLeading {
   static route(campaign: CampaignView, stand: Stand): AimLead | undefined {
     const def = Undertakings.followed(campaign), t = def && Processes.of(campaign, def).target;
     return t?.routeTo && t.routeTo !== t.actionAt && !this.there(campaign, stand, t)
-      && !CompanyRecall.of(campaign).been(AimSought.at(campaign, t) ?? '')
+      && !CompanyRecall.of(campaign).been(CompanyRecall.toward(campaign, t) ?? '')
       ? { aim: def!.id, source: 'route', next: [t.routeTo] } : undefined;
   }
   // Unkept: the aim's lead from a Stand given (the oracle's, scripts/aim-stand-oracle.ts); where a bar is all that is
@@ -135,7 +135,8 @@ export class AimLeading {
       ?? this.unreached(campaign, stand, def) ?? SupplySought.lead({ campaign }, stand, def)
       // No room is explored for what only a day will bring (AimWaits.dated), nor past whoever its author says it is
       // toward, come to at last (Garret in the ninth vault's light, whom the gold had gone back out from: OR-11775).
-      ?? (AimWaits.dated(campaign, def) || AimSought.found(stand, target, AimSought.at(campaign, target)) ? undefined
+      ?? (AimWaits.dated(campaign, def)
+        || AimSought.found(stand, target, CompanyRecall.toward(campaign, target)) ? undefined
         : (among ? undefined : this.toldOf(campaign, stand, named, aim)) ?? this.deeper(campaign, stand, named, aim))
       ?? AimMeans.lead(campaign, def, named)
       ?? { aim, source: 'here', next: [stand.here] };
@@ -357,14 +358,14 @@ export class AimLeading {
   // from the one to the other; or gone in by it (AimSought.comeTo).
   static there(campaign: CampaignView, stand: Stand, t: ProcessTarget): boolean {
     const byId = EntityIndex.of(campaign.module.entities).byId, line = Spatial.ancestry(byId, stand.here);
-    const at = AimSought.at(campaign, t);
+    const at = CompanyRecall.toward(campaign, t);
     if (AimSought.comeTo(campaign.module, stand, t, at)
       || (at && AimSought.within(byId, stand.here, at, t.routeTo))) { return true; }
     return line.some(e => e.id === t.routeTo || e.id === at) || (!!at && this.between(campaign, t.routeTo!, at)
       .has(stand.here));
   }
   private static sought(campaign: CampaignView, stand: Stand, def: Objective): AimLead | undefined {
-    const { target } = Processes.of(campaign, def), known = AimSought.at(campaign, target);
+    const { target } = Processes.of(campaign, def), known = CompanyRecall.toward(campaign, target);
     const site = AimSought.comeTo(campaign.module, stand, target, known);
     return site ? this.deeper(campaign, stand, new Set([site]), def.id) ?? this.beneath(campaign, stand, site, def.id)
       : undefined;
@@ -401,7 +402,7 @@ export class AimLeading {
   private static within(campaign: CampaignView, stand: Stand, def: Objective): AimLead | undefined {
     const byId = EntityIndex.of(campaign.module.entities).byId, here = stand.here;
     const sites = new Set([here, ...stand.ways.map(e => e.to)].flatMap(id => AimSought.site(byId, id) ?? []));
-    const at = AimSought.at(campaign, Processes.of(campaign, def).target);
+    const at = CompanyRecall.toward(campaign, Processes.of(campaign, def).target);
     const apart = AimSought.elsewhere(byId, { here, at, sites });
     const found = [...Undertakings.waits(campaign).searched.map(p => ['hidden', p] as const),
       ...(apart ? [] : AimAdvances.taughtAt(campaign)).map(p => ['taught', p] as const),
