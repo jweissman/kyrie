@@ -223,7 +223,7 @@ export class DangerSense {
     // (The key seeds the trials: a fight in the light is keyed, and so reckoned, as it was before darkness counted.
     // Nor does it name the light: by a torch, a candle or none, where the place is lit, it is one fight, OR-11623.)
     const seed = JSON.stringify([group, ...dark.dark ? ['dark'] : [], ...[...ours, ...foes].map(c => [c.id, c.state.hp,
-      c.state.mana, LevelDrain.level(c), c.state.conditions.map(s => s.id).filter(id => !Flames.light(id)),
+      c.state.mana, LevelDrain.level(c), c.state.conditions.map(s => s.id).filter(id => !Flames.idle(id)),
       (c.state.inventory ?? []).filter(i => i.equipped).map(i => i.definition), c.state.daily ?? {}])]);
     // A bout is reckoned as it will be fought, and said to be one: the odds of a sparring bout had read as a killing
     // (the Quiet in the Sky's QIS-04).
@@ -323,7 +323,7 @@ export class DangerSense {
   private static joined(battle: Battle): string {
     const standing = battle.state.combatants.filter(f => f.hp > 0);
     return JSON.stringify(['joined', battle.opening ?? '', ...standing.map(f => [f.id, f.hp, f.mana, f.level,
-      f.statuses.map(s => s.id).filter(id => !Flames.light(id)), f.equipment.weapon.name, f.equipment.armorAc])]);
+      f.statuses.map(s => s.id).filter(id => !Flames.idle(id)), f.equipment.weapon.name, f.equipment.armorAc])]);
   }
   // Those still standing in a fight, each side, as the creatures they came into it as, less what they have spent.
   static fighters(battle: Battle): { ours: Creature[]; foes: Creature[] } {
