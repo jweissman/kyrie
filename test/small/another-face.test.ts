@@ -5,6 +5,8 @@ import { Likeness } from '../../src/paintings/likeness';
 import { CreationDefaults } from '../../src/creation/creation-defaults';
 import { CreationFlow } from '../../src/creation/creation-flow';
 import { CreationPortrait } from '../../src/creation/creation-portrait';
+import { StandingCallings } from '../../src/creation/standing-callings';
+import { LifeOffers } from '../../src/world/life-offers';
 import { Creation } from '../../web/engine/creation';
 import type { Setting } from '../../src/creation/protocol';
 
@@ -17,8 +19,9 @@ const setting: Setting = { title: 'Marshfen', generated: true, pitch: { heading:
   party: [Creation.protagonist('human', 'another-face', names)] };
 
 describe('another face for a life', () => {
+  const catalog = Creation.catalog();
   const made = (calling: string, as: string) => {
-    const flow = new CreationFlow(setting, Creation.catalog());
+    const flow = new CreationFlow(setting, catalog);
     flow.choose('calling', calling); flow.choose('presenting', as);
     return flow;
   };
@@ -35,6 +38,33 @@ describe('another face for a life', () => {
       CreationPortrait.next(flow);
       expect(shown(flow)).toBe(own);
     }
+  });
+  // Every face a life could be given, over every birth, calling and way of presenting creation offers (OR-13382).
+  it('is a hero\'s, of the calling it follows, and of the standing it was born to where one is left', () => {
+    const { heroes, standing, stands } = CompanySitters, { callings, standings } = LifeOffers.reference();
+    const { low, middling, high } = standing, drawn = new Set<string>(), wrong: unknown[] = [];
+    const suits: Record<string, string[]> = { commoner: [...low], hero: [...low, ...middling], aristocrat: [...high],
+      prince: [...high] };
+    for (const birth of standings) {
+      const own = StandingCallings.own(catalog, birth);
+      for (const [calling, as] of (own ? [own] : callings).flatMap(c => [[c, 'she'], [c, 'he']] as const)) {
+        const flow = made(calling, as), sex = as === 'she' ? 'woman' : 'man';
+        flow.choose('standing', birth);
+        const fit = [...heroes].filter(id => stands[id]!.includes(calling) && Likeness.sitter(id)!.sex === sex);
+        const theirs = fit.filter(id => suits[birth]!.includes(id)), all = CreationPortrait.faces(flow);
+        expect([birth, calling, as, all.toSorted()]).toEqual([birth, calling, as, fit.toSorted()]);
+        expect(all.slice(0, theirs.length).toSorted()).toEqual(theirs.toSorted());
+        if (birth === 'hero' && theirs.length < 4) { wrong.push([calling, as, 'too few', theirs]); }
+        for (const name of ['Alma', 'Bet', 'Corin', 'Dag', 'Ebb', 'Fen']) {
+          flow.choose('name', name);
+          const face = shown(flow);
+          drawn.add(face);
+          if (!(theirs.length ? theirs : fit).includes(face)) { wrong.push([birth, calling, as, name, face]); }
+        }
+      }
+    }
+    expect(wrong).toEqual([]);
+    expect(drawn.size).toBeGreaterThan(50);
   });
   it('is let go when the life becomes one it does not fit, and kept while it fits', () => {
     const flow = made('warrior', 'she');
