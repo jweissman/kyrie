@@ -41,6 +41,23 @@
     On success { Assert state({gear}, turning). }
     Result {!lifted}.
   }
+// A way between levels that wants a climber or a rope both ways: what stops whoever is at its foot with neither, and
+// the hours in which anybody makes a way up by it. A company whose climber had died below, or whose rope was lost, had
+// been shut in for good (OR-13530). Known once its foot is stood at, so that nothing of it shows from above before.
+--- holds
+  Discovery {id}_foot "{told}".
+  Thing {id}_face "{thing}" at {b} {
+    State smooth "{smooth}".
+    State cut "{cut}".
+  }
+  Observe {id}_foot_seen at {b} when not knows(party, {id}_foot) "{told}" teaches {id}_foot.
+  Passage {id}_holds "{way}" is climb between {a} and {b} hidden until {id}_foot taking 15 minutes opening when state({id}_face, cut) "{shut}".
+  Action {id}_cut {!make} at {b} {
+    Requires state({id}_face, smooth).
+    Time 180 minutes.
+    On success { Assert state({id}_face, cut). }
+    Result {!made}.
+  }
 --- seal
   Passage {id} "{name}" is {!kind} between {a} and {b} taking {!minutes} minutes.
   Thing {wall} "{thing}" on {id} {
