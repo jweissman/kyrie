@@ -58,6 +58,10 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 
 ## Next to land
 
+- **A character on paper.** The printable sheet gives base and current scores together, the source of a skill,
+  effects and time left, open equipment slots, training and spells. A spider’s body now counts on the road
+  when checking a skill or lifting a load.
+
 - **Eight legs down the shaft.** Polymorph lends a spider’s grip, an eagle’s wings, a wolf’s nose or a bear’s
   strength. Choose the body in a fight or on the road. A mage can study Metamorphosis through to Shapechange.
 
