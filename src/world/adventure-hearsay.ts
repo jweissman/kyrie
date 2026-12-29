@@ -16,7 +16,9 @@ import { ScenarioWord } from './scenario-word';
 // What it gives is a place to go: the way in within the town's own hex, on the map as heard of, and the way there from
 // the green (RegionGates.course), so that a company may go and see; it comes to the adventure itself there, as by the
 // town's own lead (Frontier.province). It gives no aim: six in a day would be six errands, where the town leads to one
-// at a time. Which come first, and to whom, is the world's own.
+// at a time. But one the company asked for is kept, under "What you asked after" and below what it means to do, and is
+// an aim once the player chooses it (DR-541; AskedKept): the champion's dog in the dale, asked for and looked for in
+// the notes, was nowhere to be found. Which come first, and to whom, is the world's own.
 interface Telling { country: Country; id: string; who: string; way: string; gate: string; course: string[];
   host: string }
 export class AdventureHearsay {
@@ -76,7 +78,8 @@ export class AdventureHearsay {
     const fact = `${t.id}_told`, topic = `${t.id}_word`, of = { fact, topic, carrier: t.who }, q = JSON.stringify;
     return [...ScenarioWord.word('heard', { ...of, said: q(said), local: t.course.at(-1)! }),
       ...ScenarioWord.word('told', { ...of, said: q(t.country.name), room: 'square', ...day > 1 ? { late: 'late' } : {} }),
-      ...ScenarioWord.word('leads', { fact, place: t.way }),
+      ...ScenarioWord.word('leads', { fact, place: t.way, until: `been(party, ${t.way}) or been(party, ${t.gate})`,
+        go: q(`Go to ${t.country.name}, by the ${t.country.side} track off {${t.host}}.`) }),
       // Old news once the company has stood at either way in, however it came there (OR-10720): told by nobody.
       ...ScenarioWord.word('visited', { fact, place: t.way, gate: t.gate }),
       ...t.course.slice(0, -1).flatMap(local => ScenarioWord.word('via', { fact, local })),

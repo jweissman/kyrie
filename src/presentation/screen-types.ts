@@ -373,11 +373,15 @@ export interface Screen {
   // parts: what it is made of, each done or not (see ProcessView.parts).
   // linked, names: of the aim followed, its words with whom and where they name linked, and who and where those are, by
   // the names the company has for them (AimNamed, OR-11378).
-  aims?: { id: string; text: string; followed?: true; follow?: string; chosen?: true; own?: true;
+  // unasked: of something of the country only told the company unasked, and not chosen since (AskedKept.unasked).
+  aims?: { id: string; text: string; followed?: true; unasked?: true; follow?: string; chosen?: true; own?: true;
     near?: 'here' | 'told'; places?: string[];
     who?: string[]; story?: { id: string; title: string };
     about?: string[]; folds?: string[]; parts?: { text: string; done: boolean }[];
     linked?: string; names?: Named[] }[];
+  // What the company asked after and has not been to see (AskedKept), the last asked first: the aim it is once chosen,
+  // by its id and words; who told it, and what they said; and the action that chooses it, where it can be yet.
+  askedAfter?: { id: string; text: string; told: string; follow?: string; places?: string[] }[];
   // The leads, apart from the aims (US-07): what the company knows of work to be had and who to ask of it (a notice, a
   // cold chimney), not held until the one named is asked (see Undertakings.leads).
   leads?: { id: string; text: string; ask: string[] }[];

@@ -1,55 +1,53 @@
 import { describe, expect, it } from 'bun:test';
-import { ModuleParser, ModuleSource } from 'kyr-lang';
-import { NodeBundleSource } from '../../src/campaign/node-bundle-source';
-import { CanonVocabulary } from '../../src/canon/canon-vocabulary';
-import { AskedAfter } from '../../src/world/asked-after';
-import { Origins } from '../../src/world/origins';
-import { RegionWriter } from '../../src/world/region-writer';
-import { WorldAssembler } from '../../src/world/world-assembler';
+import { Notebook } from '../../src/frame/notebook';
+import { SheetMenu } from '../../src/frame/sheet-menu';
+import { Tiny } from '../support/tiny';
 
-// What a life has come to the village for can be asked about there (OR-13470; the careful reader's second play of it:
-// come for a sister gone into the crypt, nobody she met could be asked the one question she came with). Every reason a
-// life may begin in it with is known something of by three people at least, each with one row, each with a true thing
-// of their own; and a sister looked for has a name (OR-13471).
-class Asked {
-  static readonly region = WorldAssembler.region('s0', [0, 0]);
-  static async written(protagonist = 'Nest', only?: string) {
-    return (await Origins.load(NodeBundleSource.shared)).filter(o => !only || o.manifest.id === only).flatMap(o => {
-      const files: Record<string, string> = {};
-      const made = Origins.write(o, { region: this.region, placements: [], protagonist, root: 'x', files });
-      if (!made) { return []; }
-      const ir = files['x/origin/origin.kyr.ir.json'];
-      const text = ModuleSource.whole(files['x/origin/origin.kyr']!, ir ? JSON.parse(ir) : undefined);
-      return [{ id: o.manifest.id, text, request: made.request,
-        module: ModuleParser.parseWithin(CanonVocabulary.context(), text) }];
-    });
+// What the company asked after is kept, under a heading of its own below what it means to do, and is an aim only once
+// it is chosen (DR-541; OR-12254). The champion's dog asked after at the shrine was nowhere among a ranger's aims, and
+// a mill nobody had asked about stood first (returner-v3-3, P82 and P191).
+const sights = ['dog', 'fair', 'ford', 'kiln', 'weir'];
+const town = `
+  Place ley "Ley" is settlement. Place green "the green" is room within ley outdoors.
+  Place road "the road" is room outdoors. Place wood "the wood" is site within ley. Place mill "the mill" is room within wood outdoors.
+  Passage lane "the lane" is path between green and road taking 5 minutes.
+  Passage beck "the beck path" is path between road and mill taking 5 minutes.
+  Person ned "Ned, who keeps the shrine" at green { Role "a priest". Ancestry human. Peaceable. Pronouns he. }
+  ${sights.map(s => `Place ${s} "the ${s}" is room outdoors. Passage to_${s} "the ${s} path" is path between road and ${s} taking 5 minutes.
+  Entity ${s}_told: fact "They say there is a ${s}.". Initially Assert leadsTo(${s}_told, ${s}).
+  Topic ${s}_word with ned "Ask Ned about the ${s}" when not knows(actor, ${s}_told) once {
+    Says "'They say there is a ${s},' says Ned.". On discuss { Assert knows(actor, ${s}_told). Assert toldBy(actor, ned, ${s}_told). }
   }
-}
-describe('what a life has come to the village for', () => {
-  it('can be asked about of three people there at least, a row each, no two of them saying the same', async () => {
-    const all = await Asked.written();
-    expect(all.map(o => o.id).sort()).toEqual(['debt', 'lost', 'map', 'order', 'wager', 'wanderer']);
-    // Whoever would come along is the company's part of the country's own (RegionWriter.partManifest).
-    const there = (at: string) => at.replace('region.', '') in RegionWriter.manifest(Asked.region).exports || /_hire_/.test(at);
-    for (const { id, module, text, request } of all) {
-      const rows = module.actions.filter(a => !a.recalls
-        && /^(Ask|Give) .*(about|letter|what you owe|where a person)/.test(a.name));
-      const who = AskedAfter.sections(id).map(x => x.option);
-      expect(new Set(rows.map(r => r.speaker)).size, id).toBeGreaterThanOrEqual(3);
-      for (const w of who) {
-        expect(rows.filter(r => r.speaker === w).map(r => r.name)).toEqual([`Ask {${w}} about ${AskedAfter.about(id)}`]);
-        expect(there(request.imports![w]!), `${id} ${w}`).toBe(true);
-      }
-      const says = who.map(w => new RegExp(`Topic ${w}_asked [^]*?Says ("[^\n]*")`).exec(text)![1]!);
-      expect(new Set(says).size, id).toBe(who.length);
-    }
-  });
-  it('is a sister with a name, in her letter, on her pin and in the aim', async () => {
-    const lost = async (as?: string) => (await Asked.written(as, 'lost'))[0]!;
-    const { text } = await lost(), name = /Look for your sister ([A-Z]\w+) in /.exec(text)![1]!;
-    expect(text).toMatch(new RegExp(`Your sister ${name} writes: `));
-    expect(text).toMatch(new RegExp(`On the back you read '${name}'`));
-    // Never the protagonist's own.
-    expect(/Look for your sister (\w+) in /.exec((await lost(name)).text)![1]).not.toBe(name);
+  Objective ${s}_go when seeks(party, ${s}_told) until been(party, ${s}) toward ${s} "Go to the ${s}.".`).join('\n')}
+  Entity mill_told: fact "Nobody grinds at the mill.". Initially Assert leadsTo(mill_told, mill).
+  Initially Assert bringsUp(ned, mill_told).
+  Rule mill_said when bringingUp(?who, mill_told) says "'Nobody grinds at the mill,' says {?who}." teaches mill_told {
+    Assert toldBy(party, ?who, mill_told). Retract bringingUp(?who, mill_told). }
+  Objective mill_go when knows(party, mill_told) and not been(party, mill) toward mill "Go to the mill.".
+  Company party "You" of 1 at road.`;
+const page = (t: Tiny, of: string = SheetMenu.aims) =>
+  SheetMenu.character(t.screen, [], { member: t.screen.party[0]!.id, page: of }, Notebook.of(t.screen));
+const told = (s: string) => `Ned told you: They say there is a ${s}.`;
+
+describe('what the company asked after', () => {
+  it('is kept below its aims, the last first, four to a page, till it is chosen or been to; nothing told unasked', async () => {
+    const t = await Tiny.start(town, { horizon: ['bonds'] });
+    await t.play('>t__green');
+    // The mill, brought up unasked, is on the page as it is told, and never among the aims for it.
+    expect(t.screen.aims?.map(a => [a.id, a.unasked])).toEqual([['t__mill_go', true]]);
+    expect(page(t)?.id).not.toBe(SheetMenu.aims);
+    for (const s of sights) { await t.perform(`t__${s}_word`); }
+    expect([page(t)?.ask, page(t)?.says, page(t)?.asked])
+      .toEqual(['What you mean to do', [], ['weir', 'kiln', 'ford', 'fair'].map(told)]);
+    expect(page(t)?.rows.map(r => r.label)).toEqual([...['weir', 'kiln', 'ford', 'fair']
+      .map(s => `Make it your aim to go to the ${s}`), 'More of what you asked after…', 'Back']);
+    expect(page(t, 'asked')?.asked).toEqual([told('dog')]);
+    // Chosen, it is an aim as any other is, and stays one when another is followed.
+    t.follow('dog_go').follow('kiln_go');
+    expect(page(t)?.says).toEqual(['Followed: Go to the kiln.', 'An aim: Go to the dog.']);
+    expect(page(t)?.asked).toEqual(['weir', 'ford', 'fair'].map(told));
+    // Been to, it is off the list with no press.
+    await t.play('>t__road', '>t__weir');
+    expect(page(t)?.asked).toEqual(['ford', 'fair'].map(told));
   });
 });

@@ -344,9 +344,13 @@
   }
   // Whom the answer named is asked after of whoever named her, and what it said to use is in the company's hands: "press
   // my half seal into the mud" had been said with no seal given, and nobody to ask who Thess was (OR-12252).
+  // And whoever asked after her may choose to go and find her (seeks, DR-541).
+  Entity mint_sought: fact "{boss} keeps {house}, under the hill.".
   Topic mint_boss with {patron} "{who}" when mint_aided() and mint_claim(mint_8_guard, {patron}) once {
     Says "{told}".
+    On discuss { Assert knows(actor, mint_sought). }
   }
+  Objective mint_seek when seeks(party, mint_sought) and mint_claim(mint_8_guard, {patron}) until been(party, mint_8) toward mint_8 "Go down to {boss}, in {house}.".
   Kind mint_pledge_kind "{pledge}" like signal_whistle described "{lent}".
   Item mint_pledge "{pledge}" is mint_pledge_kind nowhere.
   Passage mint_private "{link}" is stair between mint_1 and mint_{node} taking 10 minutes opening when mint_aided() "{person} can open it.".

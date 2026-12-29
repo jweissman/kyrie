@@ -4,6 +4,7 @@ import type { Tiny } from './support/tiny';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { OverlayBundleSource } from '../src/campaign/overlay-bundle-source';
 import { StagedSituations } from '../src/campaign/staged-situations';
+import { Pursuit } from '../src/session/pursuit';
 import { ModuleWriter } from 'kyr-lang';
 
 // The missing bell (DR-416; data/situations/missing-bell, a brick staged by data/generation/town/bond.kyrt): what is
@@ -41,6 +42,12 @@ describe('the missing bell', () => {
       await t.play('To the green');
       expect(await Bell.said(t, ...Bell.told)).toMatch(/'A tinker,' says Finnan\. 'He went by with a sack/);
       expect(Bell.note(t, 'A tinker went by')).toEqual(['reported', 'Finnan, herb-wife, told you']);
+      // And of a tinker asked after, whom to ask is kept, and is an aim once it is chosen (OR-12254).
+      const ask = 'Ask Levan, keeper of the store at Oakhythe, about the tinker.';
+      expect(t.screen.askedAfter?.map(a => [a.text, a.told.split(':')[0]])).toEqual([[ask, 'Finnan told you']]);
+      Pursuit.follow(t.campaign, t.screen.askedAfter![0]!.id); t.look();
+      expect(t.screen.askedAfter).toBeUndefined();
+      expect(t.screen.aims?.find(a => a.followed)?.text).toBe(ask);
       await t.play('?^Take your leave', 'To the green', "To Levan's store");
       expect(t.journey.choices().find(c => /Ask Levan about the tinker/.test(c.label))).toBeDefined();
       expect(await Bell.said(t, '^Ask Levan about the tinker')).toMatch(/'He never offered me a bell\.'/);

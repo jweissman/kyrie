@@ -44,6 +44,10 @@ Module discovery_rules "Reliable discovery and trusted reports" {
   // A lead and who to ask of it (a notice on a post, a cold chimney): known, it is a lead in the Notes and not an aim;
   // asked, the one asked gives the aim, and the lead's knowing is let go (HP-01, US-07: see Undertakings.leads).
   Relation askedOf(fact, group).
+  // What the company asked after and has since set out to see about, chosen from what it asked (AskedKept; DR-541): the
+  // aim toward where the fact leads is held from then, and never for having only been told (`Objective … when
+  // seeks(party, fact) until been(party, place)`). Written by the engine, as the player chooses it.
+  Relation seeks(group, fact).
   // A clue and the thread it is one of (a scene script's `(+1 Clue [The Wayworn Cult])`, OR-5630): the thread is a fact
   // too, and its clues are what is known on it.
   Relation clueOn(fact, fact).

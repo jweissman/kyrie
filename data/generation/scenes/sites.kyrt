@@ -3,7 +3,8 @@
 // in as Kyr strings ({!told}, {!scene}, {!says}...). For each site {id}: `zone` its place in its wild country {zone}
 // and its track from {from}, or `wild` its own stretch of country {land} (known by {!country} until the town {town}
 // is seen) and its track from {from}, {!taking}; {!hidden} where the track is not seen until it is found. `named` what
-// knowing its name is, and the life of the place ({!ambience} for a work's); `known` the place known for what it is
+// knowing its name is, the aim it is once chosen of what was asked after (seeks, DR-541), and the life of the place
+// ({!ambience} for a work's); `known` the place known for what it is
 // called; `asked` the innkeeper {keeper} asked of it, and asked again, {!also} where the telling teaches the way too;
 // `leads` and `via` (once a way, {way}) where its way goes; `found` the way to it, or `hiddenway` that way found by
 // searching {room}; `hint` what is noticed there before anyone searches; `letters` a name cut over its door; `old`
@@ -18,6 +19,7 @@
 --- named
   Discovery {id}_named {!told}.
   Initially Assert leadsTo({id}_named, {id}).
+  Objective {id}_go when seeks(party, {id}_named) until been(party, {id}) toward {id} "Go to {{id}}.".
   Observe {id}_scene at {id}{!ambience} when true {!scene}.
 --- known
   Observe {id}_known at {id} as feature when knows(party, {id}_named) {!told}.

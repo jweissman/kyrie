@@ -40,22 +40,44 @@ export class Processes {
   // The aims the company would hold by learning any one of these facts: each waits on that, and on nothing else that is
   // not so already (OR-11795).
   static opened(campaign: ProcessSource, facts: readonly string[]): readonly Objective[] {
-    const w = campaign.world, by = this.waiting(campaign);
+    const w = campaign.world, by = this.waiting(campaign, 'knows');
     return LeadAims.yielded(campaign, this.near(campaign, facts.flatMap(f => by.get(f) ?? [])
       .filter(x => !w.test(x.aim.when) && x.rest.every(p => w.test(p))).map(x => x.aim)), this.aims(campaign));
   }
-  // Every aim by each fact it waits on the company knowing, with all else it asks.
-  private static waiting({ module }: ProcessSource): ReadonlyMap<string, { aim: Objective; rest: Predicate[] }[]> {
-    return ProcessMemo.of(module, 'aims by what is known', () => {
-      const by = new Map<string, { aim: Objective; rest: Predicate[] }[]>();
+  // The aims the company may choose of what it knows, each by the fact (seeks: DR-541): held once it does, and never
+  // for having been told. near: whether it could be held as things stand (BeyondEdge).
+  static sought(campaign: ProcessSource): { fact: string; aim: Objective; near: boolean }[] {
+    const w = campaign.world, by = this.waiting(campaign, 'seeks');
+    const open = !by.size ? [] : w.related('knows', campaign.playerActor ?? 'party').map(r => r.args[1]!)
+      .flatMap(fact => (by.get(fact) ?? []).filter(x => !w.test(x.aim.when) && x.rest.every(p => w.test(p)))
+        .map(({ aim }) => ({ fact, aim })));
+    const near = new Set(this.near(campaign, open.map(x => x.aim)));
+    return open.map(x => ({ ...x, near: near.has(x.aim) }));
+  }
+  // The troubles of the country an aim rests on, brought up unasked, and gone to see about by nobody since.
+  static unsought(campaign: ProcessSource, aim: Objective): string[] { return Troubles.unsought(campaign, aim); }
+  // The world once an aim is chosen of those that may be, or of a trouble brought up: what it is of is gone to see
+  // about from then (seeks). None, for any other aim: nothing is changed by choosing it.
+  static choose(campaign: ProcessSource, id: string): World | undefined {
+    const asked = this.sought(campaign).filter(s => s.aim.id === id && s.near).map(s => s.fact);
+    const held = asked.length ? undefined : this.aims(campaign).find(o => o.id === id);
+    const facts = held ? this.unsought(campaign, held) : asked;
+    return !facts.length ? undefined : campaign.world.apply(facts.map(f => ({ kind: 'assert' as const,
+      call: ModuleWriter.call('seeks', campaign.playerActor ?? 'party', f) })));
+  }
+  // Every aim by each fact it waits on the company knowing, or going to see about, with all else it asks.
+  private static waiting({ module }: ProcessSource, by: 'knows' | 'seeks'):
+    ReadonlyMap<string, { aim: Objective; rest: Predicate[] }[]> {
+    return ProcessMemo.of(module, `aims by what the company ${by}`, () => {
+      const aims = new Map<string, { aim: Objective; rest: Predicate[] }[]>();
       for (const aim of module.objectives ?? []) {
         const parts = ProcessNeeds.parts(module, aim.when);
         for (const p of parts) {
-          if (p.kind !== 'call' || p.name !== 'knows' || p.args[0] !== 'party') { continue; }
-          by.set(p.args[1]!, [...by.get(p.args[1]!) ?? [], { aim, rest: parts.filter(x => x !== p) }]);
+          if (p.kind !== 'call' || p.name !== by || p.args[0] !== 'party') { continue; }
+          aims.set(p.args[1]!, [...aims.get(p.args[1]!) ?? [], { aim, rest: parts.filter(x => x !== p) }]);
         }
       }
-      return by;
+      return aims;
     });
   }
   // The aims told of and not held for lying wholly past the edge of the hex (BeyondEdge): none once the map is had.

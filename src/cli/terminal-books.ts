@@ -1,5 +1,6 @@
 import { ScreenModel } from '../ui/screen-model';
 import { LandCrossing } from '../presentation/land-crossing';
+import { Notebook } from '../frame/notebook';
 import { Itineraries } from '../presentation/itinerary';
 import type { PlaySession } from '../session/play-session';
 import { Typography } from '../presentation/typography';
@@ -91,8 +92,8 @@ export class TerminalBooks {
   }
   // The aims held, as the Notes list them, and the one followed; `follow <n>` chooses one, as Follow this does.
   static async aims(session: PlaySession, answer: string) {
-    const aims = ScreenModel.build(session.campaign).aims ?? [];
-    const n = Number(answer.slice(6).trim()) - 1;
+    const { aims: all = [], askedAfter = [] } = ScreenModel.build(session.campaign), held = all.filter(a => !a.unasked);
+    const aims = [...held, ...askedAfter.filter(a => a.follow)], n = Number(answer.slice(6).trim()) - 1;
     if (answer.startsWith('follow')) {
       if (!aims[n]) { console.log('Follow which? (see aims)'); return; }
       await session.command({ key: `follow:${aims[n].id}`, quiet: true });
@@ -100,11 +101,14 @@ export class TerminalBooks {
     }
     if (answer === 'unfollow') { await session.command({ key: 'follow:', quiet: true }); return; }
     // Under the story each is part of, then the rest (see Stories), numbered as they are followed by.
-    aims.forEach((a, i) => {
-      const under = a.story?.title ?? 'Besides', was = aims[i - 1]?.story?.title ?? (i ? 'Besides' : undefined);
+    held.forEach((a, i) => {
+      const under = a.story?.title ?? 'Besides', was = held[i - 1]?.story?.title ?? (i ? 'Besides' : undefined);
       if (under !== was) { console.log(Typography.plain(under)); }
       console.log(`  ${i + 1}. ${a.followed ? '(followed) ' : ''}${Typography.plain(a.text)}`);
     });
-    if (!aims.length) { console.log('No aim is held.'); }
+    if (!held.length) { console.log('No aim is held.'); }
+    // What was asked after, numbered on from them, each an aim once it is followed (DR-541).
+    if (askedAfter.length) { console.log(Notebook.titles.asked); }
+    for (const a of askedAfter) { console.log(`  ${a.follow ? `${aims.indexOf(a) + 1}. ` : ''}${Typography.plain(a.told)}`); }
   }
 }

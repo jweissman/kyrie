@@ -8,6 +8,7 @@ import { ChartModel } from '../presentation/chart-model';
 import { Itineraries } from '../presentation/itinerary';
 import { Quarters } from '../presentation/quarters';
 import { Undertakings } from '../presentation/undertakings';
+import { AskedKept } from '../presentation/asked-kept';
 import { Owed } from '../narrative/owed';
 import { TalkWeight } from '../presentation/talk-weight';
 import { Deeds } from '../presentation/deeds';
@@ -32,10 +33,11 @@ export class ScreenBeside {
   // of talk; the chart; its journeys and quarters.
   static of(at: BesideAt) {
     const { campaign, view, frame, world, entities, names, here, visited } = at;
+    const aims = Undertakings.shown(campaign, view.objectives ?? [], here);
     const charted = ChartModel.kept(world, view.actor, entities, { visited, here });
     return [{ purse: ScreenPurse.of(campaign, view.resources), knowledge: at.knowledge(view, world, names),
       ...Deeds.seen(campaign, view), ...BondsShown.shown(campaign) }, { formations: at.formations(campaign),
-      ...Undertakings.shown(campaign, view.objectives ?? [], here), ...Owed.shown(campaign),
+      ...aims, ...AskedKept.shown(campaign, aims.aims), ...Owed.shown(campaign),
       ...TalkWeight.shown(campaign, frame) }, charted,
     { ...Itineraries.shown(campaign, entities, charted.region), ...Quarters.shown(world, entities, here) }];
   }
@@ -44,7 +46,7 @@ export class ScreenBeside {
     return TownPlan.of(screen, at.entities, at.world, { visited: at.visited, recall: CompanyRecall.of(at.campaign) });
   }
   static readonly keys: readonly (keyof Screen)[] = ['purse', 'knowledge', 'formations', 'done', 'deeds', 'bonds',
-    'objectives', 'aims', 'leads', 'paying', 'weighty', 'sought', 'leading', 'region', 'destinations', 'roads', 'around',
+    'objectives', 'aims', 'askedAfter', 'leads', 'paying', 'weighty', 'sought', 'leading', 'region', 'destinations', 'roads', 'around',
     'overland', 'quarters', 'plan', 'chart', 'mapped'];
   // A screen of its rows alone, each part beside them a field that throws when read, a copy of it (spread) included.
   static unbuilt(screen: Screen): Screen {
