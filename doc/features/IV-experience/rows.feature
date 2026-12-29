@@ -1989,7 +1989,7 @@ Feature: Rows, lenses and the frame
     In: the rest past the four
     Test: turns on from a later page by every kind the pages after it hold
     Status: closed (28 Dec, cold15-1229): "Things and time ›" (PlaceQuestion.pager), as the turn from the four has been
-      since OR-11202
+      since OR-11202. Since 29 Dec (OR-12258) the kinds are the turn's note, and its name is one at every visit
     When: M22-beta, Game
 
   @OR-13181 @P2 @defect
