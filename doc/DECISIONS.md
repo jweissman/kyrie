@@ -4366,6 +4366,14 @@ fight under both initiative clocks. Charge a lost turn on the holder's clock, in
 spent dazed. Leave Celerity open until a choice can spend its slot and resume the pending act.
 Source: asks/2026-12-29-interrupts.md. Adds to DR-597.
 
+### DR-602 · A borrowed bite carries its special attack · 2026-12-29 · active
+
+Read the bite from the same creature as the scores and attack routine. Resolve a trip, hold or
+venom only on a hit. A body may also grant a narrow field ability. When the mouse turns back,
+the bolt it drew stays open.
+
+Source: asks/2026-12-29-metamorphosis.md. Capability: III-simulation/spell-anatomy.feature. Rows: OR-9878.
+
 ### DR-592 · A virtue is what it inclines its bearer to, what it does as a fight begins, and an act of its own; two borne together are written as one is · 2026-12-29 · active
 
 "Demonstrate that these influence actual combat decisions, not just passive numerical bonuses." The lead's calls, which can be taken back:

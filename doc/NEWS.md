@@ -76,6 +76,9 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
   per unwilling creature. Mass Endurance counts a resisting creature against its limit. The four alignment auras
   protect the caster’s rank (DR-552).
 
+- **Metamorphosis** (DR-602). A mouse can slip under the rent office door in Quittance
+  and draw the bolt. A reef shark breathes underwater. Wolf, spider and constrictor bites
+  can trip, poison and hold. Shapechange offers all seven animals alongside the dragon.
 - **Turn clocks** (DR-601). A condition measured in its holder's turns now runs down
   even on a turn lost to daze. A rehearsal checks a last-instant guard before a heavy blow.
 - **Elemental wards** (DR-598). Choose the energy to resist or absorb in either spellbook.

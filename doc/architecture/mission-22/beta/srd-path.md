@@ -9,7 +9,7 @@ combination of saves, targeting and duration. Treat coverage of the Revised 3.5 
 
 | Unit | Current evidence | Limit |
 | --- | --- | --- |
-| Creatures | 170 of 445 paired. 136 pass both structure and resolution. 50 of those have a focused identity proof. | 275 unpaired. A hydra’s bite and fast healing pass while severing and regrowing heads remain open. |
+| Creatures | 171 of 445 paired. 137 pass both structure and resolution. 50 of those have a focused identity proof. | 274 unpaired. A hydra’s bite and fast healing pass while severing and regrowing heads remain open. |
 | Opponents | The kept opening and den samples contain 29 paired source records. Three pass resolution on a sampled form. One of those has an identity proof. | Every member passes structure and resolution in 3 of 88 opening groups. The den sample has 17 passes in 541 groups. These are earlier samples. |
 | Summons | 107 source records have a form in a direct spell pool or named choice. 87 pass resolution on a callable form, including 32 with a proof. | Pools overlap sightings. Habitat governs the local draw. Named choices bypass the draw. The flooded hall warden is a separate seeded route. |
 | Spells | 394 of 605 mapped. 292 pass resolution with a focused test, including 291 that also match list level and school. | Augury and Raise Dead pass resolution without an identity grade. Barkskin, Entangle and Hold Animal use local lists. Charm turns the target against its side. Fear uses combat penalties. A proof documents the implemented behavior. |
@@ -402,32 +402,29 @@ credits Spider Form for climbing. Keep comparing the record with an action a pla
 
 ### One transformation through the five shared rules (OR-9878)
 
-1. **Choose the recipient.** Fourth-level Polymorph accepts the caster or a living ally.
-   Heteraeos turns a humanoid foe into a sheep on a failed Will save. Baleful Polymorph
-   uses Fortitude. A successful save preserves the current form. Explicit consent remains open.
-2. **Borrow a body.** Polymorph reads physical scores from the bestiary. A black bear takes
-   3 Hit Dice, a wolf or spider 2 and an eagle 1. The spell costs one slot for the chosen form.
-   The bear and eagle strike three times in a melee action. The wolf and spider bite once.
-   The subject keeps its attack progression. Secondary bites have −5 to hit and half the positive
-   Strength bonus. Forecast and execution use the same sequence. Poison and trip remain open.
-3. **Keep custody.** The weapon stays with the subject. Its enhancement stays on that instance,
-   keeps running during the change and returns for the remaining duration. Extend this to armour,
-   shields and the use of items that require hands.
-4. **Resolve the new body's actions.** A bear should be able to maintain or escape a hold.
-   A mouse should have a way to flee. Check limbs, speech and movement before offering an action.
-   Today hostile sheep and mouse forms lose their actions. Dragon and bear bonuses cannot stack.
-5. **Cross the encounter boundary.** Polymorph survives a save and a fight projection. The road
-   spends the remaining rounds on the watch clock. A spider can fix a rope before the spell ends
-   (test/field-magic.test.ts). Dragon flight ends with Shapechange while an independent flight
-   spell keeps its own duration. Still to check are footing at expiry, death and revival.
+Metamorphosis has ten lessons from Mending through Polymorph to Shapechange.
+The [Polymorph rule](https://www.d20srd.org/srd/spells/polymorph.htm) grants extraordinary
+special attacks. Kyr also gives each animal a field use (DR-602).
 
-Metamorphosis follows the transformation subschool from Mending through Polymorph to Shapechange.
-The first four bodies use the company's existing skills. A spider answers climbing, including the old
-wall in Quittance. An eagle grants wayfinding and flies in combat. A wolf grants woodcraft and a bear
-grants brawn. These skills are broad adaptations. A mouse under a locked door needs a narrower rule.
-Check the aperture against the individual body, keep companions on their side, then let the scout
-open the door from within. Likewise a view from the air should reveal a route without transporting
-the company. Both need a place for a scout away from the company.
+1. **Choose a body.** Fourth-level Polymorph offers a living subject a mouse or eagle at
+   1 HD, wolf or spider at 2, bear, constrictor or reef shark at 3. The mouse uses rat scores
+   and a one-die floor. Shapechange offers all seven plus the dragon to the caster.
+   Changing again during the same casting remains open.
+2. **Borrow attacks.** The subject keeps its attack progression. Bear and eagle strike
+   three times. A wolf can trip, a spider can poison and a constrictor can seize its prey.
+   Damage from squeezing a held creature remains open.
+3. **Keep custody.** An animal's weapon returns with any remaining enchantment.
+   Armour, shields, worn effects and actions requiring hands still need anatomy checks.
+4. **Use the body.** Bear strength, wolf woodcraft, spider and snake climbing and eagle
+   wayfinding use company skills. At the Quittance rent office a mouse can slip under
+   the door and pull the bolt. A reef shark grants underwater breathing. Separate scout
+   locations, shark movement on land and footing at expiry remain open.
+5. **Keep the consequences.** Polymorph lasts a minute per caster level and Shapechange ten.
+   Both persist on the road. A rope fixed by a spider and a bolt drawn by a mouse stay put
+   after expiry (test/field-magic.test.ts and test/metamorphosis.test.ts). Death and revival
+   still need proof.
+
+The Kyr corpus digest now records the doorway facts for doors and gates introduced by DR-593.
 
 ### From a catalog to play
 

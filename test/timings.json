@@ -3180,6 +3180,7 @@
     "test/what-spreads.test.ts": 2608,
     "test/passage-spells.test.ts": 9120,
     "test/wizard-list.test.ts": 2300,
-    "test/wizard-supplements.test.ts": 1990
+    "test/wizard-supplements.test.ts": 1990,
+    "test/metamorphosis.test.ts": 3330
   }
 }

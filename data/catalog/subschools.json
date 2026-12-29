@@ -1,8 +1,10 @@
 {
   "acid": [
+    "orb_of_acid_lesser", "orb_of_acid",
     "acid_spray", "dissolving_touch", "toxic_spray"
   ],
   "animation": [
+    "animate_rope",
     "command_undead",
     "animate_animal", "animate_dead", "control_undead"
   ],
@@ -54,6 +56,7 @@
     "hex", "pain", "scourge"
   ],
   "death": [
+    "slay_living",
     "symbol_of_death",
     "soul_bind",
     "circle_of_death", "undeath_to_death",
@@ -64,6 +67,7 @@
     "turn_undead"
   ],
   "detection": [
+    "locate_creature", "detect_magic", "detect_scrying",
     "discern_location",
     "prying_eyes", "greater_prying_eyes", "arcane_sight", "greater_arcane_sight",
     "see_invisibility",
@@ -71,12 +75,14 @@
     "true_sight"
   ],
   "dispelling": [
+    "break_enchantment", "erase",
     "banishment",
     "dismissal",
     "remove_curse", "mages_disjunction",
     "demorph", "dispel_magic", "disruption", "greater_dispel_magic", "magebane"
   ],
   "drain": [
+    "chill_touch",
     "symbol_of_weakness",
     "enervation",
     "touch_of_fatigue", "ray_of_exhaustion",
@@ -89,11 +95,14 @@
     "the_last_heartbeat", "the_red_rehearsal", "whim"
   ],
   "earth": [
+    "stone_shape",
     "earthquake", "spike_growth"
   ],
   "enhancement": [
+    "guidance", "virtue", "righteous_might", "keen_edge", "align_weapon", "disrupting_weapon",
     "magic_weapon", "greater_magic_weapon",
     "battle_cry", "bears_endurance", "bears_endurance_mass", "bulls_strength", "bulls_strength_mass",
+    "animalistic_power", "animalistic_power_mass", "darkvision_mass",
     "cats_grace", "cats_grace_mass", "darkvision", "divine_champion", "divine_favor", "eagles_splendor",
     "eagles_splendor_mass", "foxs_cunning", "foxs_cunning_mass", "holy_wrath", "judgment",
     "owls_wisdom", "owls_wisdom_mass", "pure_strike", "rally", "sanctify",
@@ -109,12 +118,14 @@
     "image", "minor_image", "mirror_image", "silent_image"
   ],
   "fire": [
+    "fireburst", "greater_fireburst", "lingering_flames", "flaming_sphere", "wall_of_fire", "flame_strike", "orb_of_fire_lesser", "orb_of_fire",
     "fire_shield",
     "burning_hands", "cold_fire", "delayed_blast_fireball", "fire_storm", "fireball",
     "firebolt", "kindle", "meteor_swarm", "scald", "scorching_ray",
     "shadowfire", "spark"
   ],
   "force": [
+    "telekinesis", "wall_of_force", "orb_of_force", "sphere_of_ultimate_destruction",
     "forcecage", "resilient_sphere", "telekinetic_sphere",
     "force_shield", "forceful_hand", "grasping_hand", "mages_sword", "clenched_fist",
     "crushing_hand", "interposing_hand",
@@ -122,16 +133,19 @@
     "magic_missile"
   ],
   "foresight": [
+    "augury_divine",
     "moment_of_prescience",
     "augury", "count_the_teeth", "foresight", "foretelling", "greater_augury",
     "minor_foretelling", "scent_of_iron", "the_readers_margin", "true_strike"
   ],
   "frost": [
+    "wall_of_ice", "frostfell", "orb_of_cold_lesser", "orb_of_cold",
     "chill_blood", "cold_embrace", "coldsnap", "cone_of_cold", "freezing_sphere",
     "frostbite", "heat_drain", "ice_bolt", "ice_shard", "ice_storm",
     "polar_ray", "ray_of_frost", "winter_toll"
   ],
   "glamer": [
+    "superior_invisibility",
     "blinding_color_surge",
     "sequester",
     "mislead", "screen",
@@ -147,6 +161,7 @@
     "restoration", "resurrect", "true_resurrection"
   ],
   "light": [
+    "searing_light", "prismatic_deluge",
     "candle_edge", "conjure_light", "dancing_lights", "dawn_beneath_the_earth", "daylight",
     "daylight_arcane", "first_light", "flare", "light_divine", "light_in_the_window",
     "luminous_blade", "luminous_touch", "portrait_gallery", "prismatic_spray", "procession_of_candles",
@@ -155,25 +170,30 @@
     "the_illuminated_page", "the_red_thread", "the_suns_census", "the_white_beacon", "white_noon"
   ],
   "lightning": [
+    "orb_of_electricity_lesser", "orb_of_electricity",
     "bolt", "chain_lightning", "electric_arc", "electrostatic_field", "ion_burst",
     "ion_shield", "lightning_bolt", "shock_pulse", "shocking_grasp", "static_shock",
     "thors_fury", "thunderstorm"
   ],
   "lore": [
+    "arcane_mark", "read_magic", "mnemonic_enhancer", "mages_lucubration", "tongues",
     "comprehend_languages", "comprehend_languages_divine"
   ],
   "motion": [
+    "air_walk", "spider_climb", "levitate", "expeditious_retreat", "jump",
     "reverse_gravity",
     "blink", "overland_flight",
-    "flight", "the_long_stride", "zephyrwild"
+    "fly_mass", "flight", "the_long_stride", "zephyrwild"
   ],
   "opening": [
+    "passwall",
     "knock"
   ],
   "pattern": [
     "color_spray"
   ],
   "pestilence": [
+    "blight",
     "contagion", "greater_contagion", "inflict_disease", "pestilence", "plague_wave"
   ],
   "phantasm": [
@@ -189,9 +209,10 @@
     "shadow_binding",
     "shadow_conjuration", "greater_shadow_conjuration", "shades", "shadow_evocation", "greater_shadow_evocation", "project_image", "shadow_walk",
     "create_darkness", "darkbolt", "gloom", "knotted_shadow", "shadow_bind",
-    "shadow_cloak", "shadow_form", "shadow_mote", "soot_cloud"
+    "veil_of_shadow", "shadow_cloak", "shadow_form", "shadow_mote", "soot_cloud"
   ],
   "sound": [
+    "orb_of_sound_lesser", "orb_of_sound",
     "ashen_syllable", "bell_of_brass", "bell_wax", "bellbane", "blasphemy",
     "borrowed_jeers", "break_the_looking_glass", "dictum", "discordant_wave", "forked_tongue",
     "glass_chime", "greater_shout", "holy", "judgment_of_the_peaks", "last_confession",
@@ -201,10 +222,12 @@
     "wail_of_the_banshee", "wax_choir", "whistle_down_the_king", "word_of_chaos"
   ],
   "storm": [
+    "gust_of_wind", "wind_wall",
     "cloudburst", "gust", "sandstorm", "storm_wind", "stormsurge",
     "tempest"
   ],
   "summoning": [
+    "abyssal_army",
     "summon_undead_i", "summon_undead_ii", "summon_undead_iii", "summon_undead_iv", "summon_undead_v",
     "storm_of_vengeance",
     "trap_the_soul",
@@ -227,6 +250,7 @@
     "haste", "quicksilver_soles", "slow", "the_stolen_minute", "time_stop"
   ],
   "transformation": [
+    "repair_minor_damage", "repair_light_damage", "repair_moderate_damage", "repair_serious_damage", "repair_critical_damage", "gaseous_form",
     "limited_wish", "wish", "miracle", "ethereal_jaunt", "etherealness",
     "statue",
     "baleful_polymorph", "polymorph_any_object",
@@ -239,6 +263,7 @@
     "warp"
   ],
   "venom": [
+    "poison_divine",
     "create_poison", "death_fog", "greater_toxicity", "poison_cloud", "toxicity",
     "venom_burst", "venomous_bite"
   ],
@@ -246,6 +271,7 @@
     "borrowed_pulse", "false_life", "major_false_life", "vital_boost"
   ],
   "warding": [
+    "hold_portal", "arcane_lock", "freedom_of_movement",
     "spell_immunity", "greater_spell_immunity", "holy_aura", "unholy_aura", "shield_of_law", "cloak_of_chaos",
     "dimensional_lock",
     "repulsion",
@@ -256,10 +282,11 @@
     "mass_mind_blank", "mind_blank", "minor_ward", "neptunes_blessing", "protection_from_chaos",
     "protection_from_chaos_arcane", "protection_from_darkness", "protection_from_evil", "protection_from_evil_arcane", "protection_from_fire",
     "protection_from_good", "protection_from_good_arcane", "protection_from_law", "protection_from_law_arcane", "psi_shield",
-    "resist_fire", "resistance", "resistance_divine", "shield", "spell_resistance",
+    "resist_energy_mass", "resist_fire", "resistance", "resistance_divine", "shield", "spell_resistance",
     "ward"
   ],
   "water": [
+    "jet_of_steam", "water_breathing",
     "aqua_bolt", "drench", "flood", "maelstrom", "oceans_wrath",
     "salt_spray", "tidal_wave"
   ]

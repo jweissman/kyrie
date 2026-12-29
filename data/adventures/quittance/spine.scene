@@ -74,6 +74,7 @@ THING skelter_door: the rent-office door, on market_skelter
 Tries listening.
 LOCKED (blocking). The rent-office door is shut, and a bolt shoots home on the other side when anyone leans on it.
 OPEN. The rent-office door stands open on the hatch and the grating.
+Change unbolt "Slip beneath the door and tug the loop on the bolt" from locked to open needing through_cracks.
 Change pick "Pick the rent-office lock" from locked to open needing lockwork.
 Change force "Put a shoulder to the rent-office door" from locked to open needing brawn.
 ---
