@@ -24,7 +24,7 @@ export class References {
   static Company({ screen }: { screen: Screen }) {
     return <div className="company">{screen.party.map(m => <section key={m.id}>
       <h3>{m.name} <span className="line-of">{m.line}, level {m.level}</span></h3>
-      <p><span className={m.hp <= m.maxHp / 3 ? 'hurt' : ''}>{Words.hurt(m.hp, m.maxHp)}</span> · {m.hp} of {m.maxHp}
+      <p><span className={m.hp <= m.maxHp / 3 ? 'hurt' : ''}>{Words.hurt(m.hp, m.maxHp)}</span>
         {m.conditions.length > 0 && <span className="hurt"> · {m.conditions.join(', ')}</span>}
         {(m.boons ?? []).length > 0 && <span> · {m.boons!.join(', ')}</span>}</p>
       <p className="abilities">{m.abilities.map(a => <span key={a.id}><b>{a.name}.</b> {a.text} </span>)}</p>

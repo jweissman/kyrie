@@ -5,6 +5,7 @@ import type { ToldLine } from './told-consequences';
 import { LastingTold } from './lasting-told';
 import { SecondPerson } from 'kyr-lang';
 import { Counted } from '../counted';
+import { Hurt } from './hurt';
 import { Words } from './words';
 
 type Level = Extract<ActConsequence, { kind: 'level-ready' | 'level' }>;
@@ -65,15 +66,16 @@ export class ToldBodies {
     return `${you ? `you ${verb}` : `${c.name} ${verb}s`} ${n} ${c.kind}${c.amount < 0 ? ` (${c.left} left)` : ''}`;
   }
   // One lifted from nothing by no heal of the part's (a company taken, not killed: Mercy), told after what took them
-  // (ToldConsequences.lasting): "You come round, with 1 hit point (1 of 12)."
+  // (ToldConsequences.lasting): "You come round, with 1 hit point."
   static round(c: Health): boolean { return c.amount > 0 && c.left === c.amount; }
   static came(party: readonly string[], c: Health): string {
     return `${this.you(party, c.who) ? 'You come' : `${c.name} comes`} round, with ${c.left} hit point${
-      c.left === 1 ? '' : 's'} (${c.left} of ${c.most}).`;
+      c.left === 1 ? '' : 's'}.`;
   }
   private static health(c: Health, you: boolean): string {
     const verb = c.amount > 0 ? 'recover' : 'lose', n = Math.abs(c.amount);
-    return `${you ? `you ${verb}` : `${c.name} ${verb}s`} ${n} hit point${n === 1 ? '' : 's'} (${c.left} of ${c.most})`;
+    return `${you ? `you ${verb}` : `${c.name} ${verb}s`} ${n} hit point${n === 1 ? '' : 's'} (${
+      Hurt.word({ hp: c.left, maxHp: c.most }) ?? 'unhurt'} now)`;
   }
   // The one the player is (the company's first), or the only one.
   private static you(party: readonly string[], who: string): boolean { return party.length === 1 || who === party[0]; }

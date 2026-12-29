@@ -111,7 +111,7 @@ describe('the party\'s aside', () => {
     const hurt = PartyAside.of(changed(members((m, i) => i ? { hp: 0, fallen: 'Dying: 2 rounds left.' }
       : { hp: 1, conditions: ['Poisoned', 'poisoned', 'weary'] })));
     const [ilse, odo] = hurt.members as [AsideMember, AsideMember];
-    expect([ilse.said, ilse.ails]).toEqual([`1 of ${ilse.maxHp} hit points`, ['poisoned', 'weary']]);
+    expect([ilse.said, ilse.ails]).toEqual(['badly hurt', ['poisoned', 'weary']]);
     expect([odo.said, odo.down]).toEqual(['Down', 'Dying: 2 rounds left.']);
   });
   it('has each as the fight has them in a fight, only to be read, and no row of the place\'s', () => {
@@ -119,7 +119,7 @@ describe('the party\'s aside', () => {
     const combat = { allies: [{ id: ilse.id, hp: 2, maxHp: ilse.maxHp, statuses: [prone] },
       { id: odo.id, hp: 0, maxHp: odo.maxHp, statuses: [], down: true }] } as unknown as CombatScreen;
     const a = PartyAside.of(changed({}, { combat }));
-    expect(a.members.map(m => [m.said, m.ails, m.opens])).toEqual([[`2 of ${ilse.maxHp} hit points`, ['prone'], undefined],
+    expect(a.members.map(m => [m.said, m.ails, m.opens])).toEqual([['hurt', ['prone'], undefined],
       ['Down', [], undefined]]);
     expect(a.foot.map(r => r.id)).toEqual(['options', 'anew']);
   });
@@ -160,7 +160,7 @@ describe('the party\'s aside', () => {
     fighting.show('hero', odo.id);
     expect(set).toHaveLength(had);
   });
-  it('draws hit points on the hurt alone, by the ring, its figures for a reader; in words what ails them, and one down', () => {
+  it('draws hit points on the hurt alone, by the ring, its word for a reader; in words what ails them, and one down', () => {
     const whole = drawn();
     // No ring about one who is whole (OR-11374), and what they are still said to a reader.
     expect(whole).not.toContain('aside-ring');
@@ -171,7 +171,7 @@ describe('the party\'s aside', () => {
     const html = drawn({ frame: changed({ party: [{ ...ilse, hp: 2, conditions: ['Poisoned'] },
       { ...odo, hp: 0, fallen: 'Dying: 2 rounds left.' }] }) as Frame });
     expect(words(html)).not.toMatch(/\d+ of \d+/);
-    expect(html).toMatch(new RegExp(`role="img" aria-label="2 of ${ilse.maxHp} hit points"`));
+    expect(html).toContain('role="img" aria-label="hurt"');
     expect(html.match(/class="aside-ring"/g)).toHaveLength(2);
     for (const said of ['poisoned', 'Down', 'Dying: 2 rounds left.']) { expect(words(html)).toContain(said); }
     // Of one down it is a passage under their row, and not a column beside it (OR-13045).

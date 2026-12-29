@@ -68,7 +68,7 @@ describe('the fight page\'s head, one line (OR-8024)', () => {
     for (const a of frame.combat!.allies) {
       const m = field.slice(field.indexOf(`data-fighter="${a.id}"`)).split('</li>')[0]!;
       expect(m).toMatch(/^[^>]*>\s*<span class="face/);
-      expect(words(m.slice(m.indexOf('>') + 1))).toContain(`${a.hp} of ${a.maxHp}`);
+      expect(words(m.slice(m.indexOf('>') + 1))).toContain(a.name);
     }
     // The one acting by a bar at the card's far edge, never an underline.
     expect(cards).toContain('.fight .fighter.acting { box-shadow: inset -3px 0 0 var(--ivory); }');

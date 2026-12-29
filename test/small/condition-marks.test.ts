@@ -64,6 +64,6 @@ describe('what someone in a fight is under', () => {
   it('is written by the terminal with the same names and counts, each after its sign', () => {
     const line = TerminalMenus.fighters({ combatants: [{ name: 'Wenna', hp: 4, maxHp: 10, team: 'fighters',
       statuses: [{ id: 'bleed', remaining: 3 }, { id: 'blessed', remaining: 10 }] }] }, 0 as never)[0]!;
-    expect(line).toBe('Wenna 4/10 · ♦ Bleeding 3, ☼ Blessed 10');
+    expect(line).toBe('Wenna · ████░░░░ badly hurt · ♦ Bleeding 3, ☼ Blessed 10');
   });
 });

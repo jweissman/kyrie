@@ -11,6 +11,7 @@ import { RoundsTold } from '../ui/rounds-told';
 import { FoeIntents } from '../foe-intents';
 import { FightAnswers, type Answers } from '../ui/fight-answers';
 import { FightStakes } from '../presentation/fight-stakes';
+import { Hurt } from '../presentation/hurt';
 import { ConditionMarks } from '../presentation/condition-marks';
 
 // A fight in the terminal, on the company's turn: its moves in one order from turn to turn, a strike first and the
@@ -52,7 +53,7 @@ export class TerminalFight {
     const choices = this.choices(state, legal);
     if (TerminalInput.picks(input)) { return this.picked(state, legal, input, onward); }
     // By name, never by id ("region__s2_u_rats_person_2" had stood in the table: the headless review, 12 November).
-    console.table(state.combatants.map(f => ({ name: f.name, hp: `${f.hp}/${f.maxHp}`,
+    console.table(state.combatants.map(f => ({ name: f.name, health: TerminalMenus.health(f, f.team !== 'fighters'),
       mana: f.mana, statuses: ConditionMarks.of(f.statuses).map(s => ConditionMarks.signed(s)).join(', ') })));
     // Whose turn, as every client says it ("Wenna's turn"): the turn's count had read as a round's ("Turn 5").
     console.log(`${state.combatants.find(f => f.id === state.actor)!.name}'s turn`);
@@ -125,12 +126,12 @@ export class TerminalFight {
     const named = choice.commands.map(command => state.combatants.find(f => f.id === command.target)!);
     if (TerminalInput.picks(input)) {
       const picked = await input.pick({ title: `${choice.ability.name}: at whom?`, back: 'back',
-        rows: named.map((t, i) => ({ id: String(i), label: t.name, icon: '◎', note: `${t.hp}/${t.maxHp}` })) });
+        rows: named.map((t, i) => ({ id: String(i), label: t.name, icon: '◎', note: Hurt.word(t) ?? '' })) });
       if (!picked) { return null; }
       return 'command' in picked ? 'back' : CombatChoices.target(choice, choice.commands[Number(picked.choice)]!.target);
     }
     console.log(`${choice.ability.name} — choose a target:`);
-    named.forEach((target, index) => console.log(`${index + 1}. ${target.name} (${target.hp}/${target.maxHp})`));
+    named.forEach((target, index) => console.log(`${index + 1}. ${[target.name, Hurt.word(target)].filter(Boolean).join(', ')}`));
     for (;;) {
       const answer = await input.ask('Target number, b to go back, or q: ');
       if (answer === null || answer === 'q') { return null; }

@@ -651,6 +651,9 @@ unchanged: would a player willingly make a fifth expedition?
 - **A lamp's row at a trader's says when you have no oil for it,** and a trader buys "chapel plate for 12 coin", where
   it had been "chapel plate (12)" (OR-13529).
 
+- **Health is a meter in its own colour, and never "7 of 12".** It is drawn only of whoever is hurt: under their figure,
+  on their card, on their sheet; where nothing can be drawn a word says it, hurt, badly hurt or near death (OR-13517).
+
 ## Next to land
 
 - **The loop, for whoever looks about:** coming home on one page, the town's page with what you have begun first, and a

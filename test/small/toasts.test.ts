@@ -133,7 +133,7 @@ describe('what an act came to', () => {
         success: true }] } as Partial<CampaignEvent>), ['tam'], asked('Haggle with Ama · likely · one try')))
       .toEqual(['coin: You pay 6 coin for a lantern', 'experience: You gain 22 experience: found Ironkeep',
         'level:tam: You reach level 2', 'condition:tam:poisoned: The poison passes out of you',
-        'health:tam: You lose 3 hit points (5 of 8 now)', 'joined:ama: Ama joins the company',
+        'health:tam: You lose 3 hit points (hurt now)', 'joined:ama: Ama joins the company',
         'parted:bryn: Bryn leaves the company',
         'check:0:1:persuasion: Haggle with Ama: made, persuasion 22 against 13']);
   });

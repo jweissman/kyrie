@@ -2,6 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { ForecastCause, type ForecastFacts, type Memo } from '../../src/presentation/forecast-cause';
 import type { Creature } from '../../src/creature';
 import { FightChange } from '../../src/fight-change';
+import { Hurt } from '../../src/presentation/hurt';
 
 // A forecast that changes says why, from what it stands on (OR-10211; impatient-presser-v3-2, P46/P78/P121, P76/P77),
 // and a fight's cost adds up (careful-reader-v3-6, P76). The goblins' and the charge's own cases are walked in
@@ -72,7 +73,7 @@ describe('what a fight cost', () => {
     const changed = FightChange.of([
       { type: 'damage', target: 'sibyl', amount: 5, hp: 7 }, { type: 'damage', target: 'sibyl', amount: 7, hp: 0 },
     ] as never, [{ id: 'sibyl', hp: 1 }]);
-    expect(FightChange.cost(changed.get('sibyl')!, { name: 'Sibyl', hp: 1, maxHp: 12 }))
-      .toBe('Sibyl 1 of 12, 12 taken, felled, and came round');
+    expect(Hurt.cost(changed.get('sibyl')!, { name: 'Sibyl', hp: 1, maxHp: 12 }))
+      .toBe('Sibyl near death, 12 taken, felled, and came round');
   });
 });

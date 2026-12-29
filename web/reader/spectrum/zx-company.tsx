@@ -1,15 +1,17 @@
 import type { CSSProperties } from 'react';
 import { ZxCost, type ZxStruck } from './zx-cost';
+import { ZxBar } from './zx-bar';
 import type { ZxRect } from './zx-grid';
 import { ZxJuice } from './zx-juice';
 import { ZxSprite } from './zx-sprite';
 
 // The company in a fight, standing together (DR-487; the owner, 27 December: "so that we can compose the party cleanly in
 // combat and backstage scenes"): each of them the sitter who is them, lit out of the one dark, shoulder to shoulder, whoever
-// acts before the rest; under them their names and what is left of them. The Spectrum had shown a company as a line of
+// acts before the rest; under them their names and a bar of whoever is hurt. The Spectrum had shown a company as a line of
 // numbers alone.
 export interface ZxOurs {
-  id: string; name: string; value: string; down?: boolean; acting?: boolean;
+  // bar: how much of them is left, of one, drawn of the hurt alone; hurt: the word for it, to a reader.
+  id: string; name: string; value: string; bar?: number; hurt?: string; down?: boolean; acting?: boolean;
   // The sitter's figure alone (Face.figure), else a portrait held at its face, on whole half cells as the filter asks.
   figure?: string; portrait?: { src: string; at: [number, number] };
   struck?: ZxStruck;
@@ -49,6 +51,8 @@ export class ZxCompany {
           : o.portrait && <ZxSprite.View src={o.portrait.src} by="portrait" at={o.portrait.at} inverse={hit}
             size={[Math.round(tall * 1.5) / 2 * fine, tall * fine]} {...down} />}
         <ZxCost.View struck={o.struck} /></span>}
-      <span className="zx-gauge-name">{ZxCompany.called(o.name, letters)}</span><span className="zx-gauge-value">{o.value}</span></li>;
+      <span className="zx-gauge-name">{ZxCompany.called(o.name, letters)}</span><span className="zx-gauge-value">
+        {o.bar !== undefined && <ZxBar.View part={o.bar} said={o.hurt} />}
+        {o.value || (o.bar === undefined && '\u00a0')}</span></li>;
   }
 }

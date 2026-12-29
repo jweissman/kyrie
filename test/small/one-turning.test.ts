@@ -107,12 +107,13 @@ describe('that the company should turn back', () => {
     expect(turn!.choice).toBe('travel:t__yard');
   }, 60000);
   // Its two halves are read where they are made and nowhere else: whose hurt is one, and the search for what mends it.
-  // (The glance's own share of hit points is how a friend looks, and the fight's are its foes'.)
+  // (The glance's own share of hit points is how a friend looks, the fight's are its foes', and a meter's is what is
+  // drawn of anyone.)
   it('is decided in one file', () => {
     const at = 'src/presentation/', share = /\b\w+\.hp \* \d|\d \* \w+\.hp|\.hp [<>]=? \w+\.maxHp \//;
     const files = readdirSync(at).filter(f => f.endsWith('.ts')).map(f => [f, readFileSync(`${at}${f}`, 'utf8')] as const);
     const reads = (what: RegExp) => files.filter(([, text]) => what.test(text)).map(([f]) => f).sort();
-    expect(reads(share)).toEqual(['choice-list.ts', 'fight-pace.ts', 'glance.ts', 'outing.ts']);
+    expect(reads(share)).toEqual(['choice-list.ts', 'fight-pace.ts', 'glance.ts', 'hurt.ts', 'outing.ts']);
     expect(reads(/Homeward\.mend\(/)).toEqual(['outing.ts']);
     expect(reads(/Laden\.home\(/)).toEqual(['outing.ts']);
   });

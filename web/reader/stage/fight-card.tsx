@@ -5,8 +5,10 @@ import type { Beat } from '../../../src/ui/round-beats';
 import type { ReaderApp } from '../reader-app';
 import type { Aiming } from './fight-moves';
 import { Typography } from '../../../src/presentation/typography';
+import { Hurt } from '../../../src/presentation/hurt';
 import { Words } from '../../../src/presentation/words';
 import { FightTold } from '../../../src/frame/fight-told';
+import { HealthMeter } from '../health-meter';
 import { Together } from '../together';
 import { Act } from './act';
 import { FightPlay } from './fight-play';
@@ -17,10 +19,9 @@ import { FightWorn } from './fight-worn';
 // left; their name, what a foe means to do, and what they are where it is known; and at its foot what they are under
 // (FightWorn) and how hurt they are. The company had been a line of small round faces over green bars, and a foe a row
 // of its own making.
-// What it shows it shows of either side alike, by what the engine gives of them: a foe's hurt in words and by a bar of
-// four bands, never its hit points (the owner, 7 November: what one can see, not what one counts), and in the dark only
-// whether it stands; one of the company's is their own, its number said where they are pointed at. Nobody unhurt has a
-// bar (DR-422). How much of it is said goes by its own box (fight-card.css), never by whose it is.
+// What it shows it shows of either side alike, by what the engine gives of them: how hurt, in a word and by a meter
+// (HealthMeter), a foe's of four bands (Hurt.seen), and in the dark only whether it stands; one of the company's is
+// their own. No number of either's (OR-13517), and nobody unhurt has a meter (DR-422). How much of it is said goes by its own box (fight-card.css), never by whose it is.
 // next: the foe whose blow falls next, said on its card (FightTold.threat).
 export interface CardParts { fighter: CombatantRow; foe?: boolean; dark?: boolean; beat?: Beat | undefined;
   app?: ReaderApp; target?: Choice | undefined; next?: string | undefined }
@@ -54,7 +55,6 @@ export class FightCard {
         <div className="state">
           <FightCard.Bars fighter={f} left={FightCard.left(f, { foe: !!foe, dark: !!dark })} />
           {hurt && <span className={`hurt ${hurt.replace(' ', '-')}`} data-region="hurt">{hurt}</span>}
-          {!foe && !out && <span className="points">{FightCard.points(f)}</span>}
         </div>
       </div>
       {f.readiness && <span className="readiness" role="meter" aria-label={`${f.name} readiness`}
@@ -74,31 +74,22 @@ export class FightCard {
   private static named(f: CombatantRow, foe?: boolean): string { return foe ? Words.upper(f.told ?? f.name) : Words.short(f.name); }
   // How hurt, in words: nothing of one unhurt; of a foe in the dark, only whether it stands.
   private static hurt(f: CombatantRow, unseen?: boolean): string | undefined {
-    return FightTold.out(f) ?? FightTold.unseen(f, unseen) ?? (f.hp < f.maxHp ? Words.hurt(f.hp, f.maxHp) : undefined);
-  }
-  // One of the company's hit points in number, to a hand over them and to a reader: how many are left is the bar's to
-  // show (the owner, 28 December: "I still don't like this "1 of 2" style we have for presenting HP").
-  private static points(f: CombatantRow): string {
-    return `${f.hp} of ${f.maxHp}${f.temporary ? ` and ${f.temporary}` : ''}`;
+    return FightTold.out(f) ?? FightTold.unseen(f, unseen) ?? Hurt.word(f);
   }
   // How much of their bar is left, of a hundred: a foe's by its hurt and not its count; none of one unhurt, unseen or
   // out of the fight.
   private static left(f: CombatantRow, { foe, dark }: { foe: boolean; dark: boolean }): number | undefined {
-    if (FightCard.out(f) || f.hp >= f.maxHp || foe && dark) { return undefined; }
-    return foe ? FightCard.bands[Words.hurt(f.hp, f.maxHp)] ?? 100 : (f.hp / f.maxHp) * 100;
+    return FightCard.out(f) || foe && dark ? undefined : foe ? Hurt.seen(f) : Hurt.left(f);
   }
-  private static readonly bands: Record<string, number> = { hurt: 75, 'badly hurt': 45, 'near death': 15 };
   // How much is left of someone, and before it what stands to be spent first, each a bar of its own beside it on the one
   // scale (Pools, OR-11149; the owner, 24 December: "a very visible shield that absorbs damage … carefully
   // differentiate temp hp from barrier"): a barrier over the hit points' bar, temporary hit points under it. They
   // stand in the line's own margins, so that nothing moves as one comes or goes.
   private static Bars({ fighter: f, left }: { fighter: CombatantRow; left: number | undefined }) {
     const wide = (n: number): CSSProperties => ({ width: `${Math.min(100, (n / Math.max(1, f.maxHp)) * 100)}%` });
-    if (left === undefined && !f.barrier && !f.temporary) { return null; }
-    return <span className={`hp${left === undefined ? ' whole' : ''}`} aria-hidden="true">
-      {left !== undefined && <i style={{ width: `${left}%` }} />}
+    return <HealthMeter.View left={left} said={f.temporary ? `${f.temporary} temporary hit points` : undefined}>{f.barrier || f.temporary ? <>
       {!!f.barrier && <span className="pool barrier" style={wide(f.barrier)} />}
-      {!!f.temporary && <span className="pool temporary" style={wide(f.temporary)} />}</span>;
+      {!!f.temporary && <span className="pool temporary" style={wide(f.temporary)} />}</> : undefined}</HealthMeter.View>;
   }
   // A barrier as a shield over the foot of whoever's picture it is, what it will still take on it. Met by a blow, or put
   // up, it starts once (keyed by its number: fight-card.css), and no colour changes.

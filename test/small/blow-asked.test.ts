@@ -37,10 +37,13 @@ describe('a blow at one of several called alike', () => {
   it('says who is hurt, and whom each goes for where they go for more than one', () => {
     const [a, b, c] = three.foes.map(({ intent: _, ...f }) => f);
     const foes = [{ ...a!, hp: 2 }, { ...b!, intent: 'Bite → Wenna' }, { ...c!, intent: 'Bite → you' }];
-    expect(rows(order({ ...three, foes }))).toEqual(['Rat 1, hurt, 2 of 4', 'Rat 2, going for Wenna',
+    expect(rows(order({ ...three, foes }))).toEqual(['Rat 1, badly hurt', 'Rat 2, going for Wenna',
       'Rat 3, going for you']);
     const stout = [{ ...a!, hp: 6, maxHp: 6 }, b!, c!];
-    expect(rows(order({ ...three, foes: stout }))).toEqual(['Rat 1, 6 of 6', 'Rat 2, 4 of 4']);
+    expect(rows(order({ ...three, foes: stout }))).toEqual(['Rat 1, a stout one', 'Rat 2']);
+    // By the word its card has and no count (OR-13517), and of two it is said of, the one with less left.
+    const hurt = [{ ...a!, hp: 5, maxHp: 20 }, { ...b!, hp: 3, maxHp: 20 }, c!];
+    expect(rows(order({ ...three, foes: hurt }))).toEqual(['Rat 1, near death', 'Rat 2, near death, the worst of them', 'Rat 3']);
     expect(rows(order({ ...three, foes: foes.map(f => ({ ...f, hp: 4, intent: 'Bite → you' })) }))).toBeUndefined();
   });
   it('leaves apart those the blow finds differently, and those called by names of their own', () => {

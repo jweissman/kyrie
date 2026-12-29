@@ -1,6 +1,7 @@
 import type { Act, MemberRow } from '../presentation/screen-types';
 import type { Bearing, CharacterSheet, DevelopmentOption, SkillRow } from '../presentation/character-sheet';
 import type { DoesRow } from '../presentation/does-rows';
+import { Hurt } from '../presentation/hurt';
 import { Words } from '../presentation/words';
 
 // A character's sheet in words, worked out once from its own fields for every dress that tells it (OR-11909: the
@@ -13,8 +14,9 @@ export type FactKind = 'told' | 'background' | 'armour' | 'skills' | 'means' | '
 export interface SheetFact { kind: FactKind; head: string; text: string }
 export class SheetFacts {
   // How they are now, after what they are: what holds them, what helps them; and, fallen, what follows for them.
-  static stands(m: Pick<MemberRow, 'line' | 'conditions' | 'boons' | 'fallen'>): string {
-    return [m.line, ...m.conditions, ...m.boons ?? [], ...m.fallen ? [m.fallen] : []].join(', ');
+  static stands(m: Pick<MemberRow, 'line' | 'hp' | 'maxHp' | 'conditions' | 'boons' | 'fallen'>): string {
+    const hurt = m.fallen ? undefined : Hurt.word(m);
+    return [m.line, ...hurt ? [hurt] : [], ...m.conditions, ...m.boons ?? [], ...m.fallen ? [m.fallen] : []].join(', ');
   }
   // What is to be read of them besides the acts and the qualities that are rows of the same page: what a choice rests
   // on first, who they are last, the box of a page having room for the half of it.

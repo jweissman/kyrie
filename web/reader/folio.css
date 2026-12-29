@@ -188,6 +188,7 @@
 :root [data-theme="folio"] .character .gauge .label { margin: 0; }
 :root [data-theme="folio"] .character .gauge .of { justify-self: end; letter-spacing: 0; text-transform: none; font-size: var(--fs-caption); color: var(--dim); }
 :root [data-theme="folio"] .character .gauge b { font: 500 var(--fs-body)/1 var(--told); letter-spacing: 0; color: var(--ink); font-variant-numeric: tabular-nums; }
+:root [data-theme="folio"] .character .gauge .hp { height: 8px; margin-top: 4px; }
 :root [data-theme="folio"] .character .gauge .bar { grid-column: 1 / -1; height: 8px; margin-top: 4px; background: var(--hair); }
 :root [data-theme="folio"] .character .body-of .gauge .bar i.mana { background: var(--dim); }
 :root [data-theme="folio"] .character .body-of .standing { margin: 0; font: 500 var(--fs-body)/1.4 var(--do); color: var(--ink); white-space: normal; }
@@ -303,7 +304,6 @@
   :root [data-theme="folio"] .character :is(.head-of, .member-profile .head-of) .likeness { width: 72px; }
   :root [data-theme="folio"] > .members.roster { padding-right: var(--safe-r); }
   :root [data-theme="folio"] > .members.roster .together { --stand: clamp(92px, 14.5vh, 150px); width: auto; }
-  .roster .together .line { font-size: var(--fs-caption); }
   :root [data-theme="folio"] .character .values { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 

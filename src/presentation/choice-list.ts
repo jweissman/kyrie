@@ -10,7 +10,7 @@ import { ChoiceWords } from './choice-words'; import type { CastSaid } from './s
 import { ChoiceTries } from './choice-tries';
 import { TradeModel } from './trade-model';
 import { WayNames } from './way-names'; import { PackAlight } from './pack-alight'; import { ChoiceIds } from './choice-ids'; import { Wards } from './wards';
-import { RowPerson } from './row-person'; import { BlowAsked } from './blow-asked';
+import { RowPerson } from './row-person'; import { BlowAsked } from './blow-asked'; import { Hurt } from './hurt';
 
 type Move = CombatScreen['abilities'][number];
 export type Tone = 'way' | 'person' | 'creature' | 'thing' | 'company' | 'item' | 'member' | 'ability' | 'spell';
@@ -466,8 +466,8 @@ export class ChoiceList {
   // Whom a move is aimed at, a row: by name, and what tells them from others called alike (ToldApart).
   private static target(c: CombatScreen, a: Move, t: Move['targets'][number], tells = ''): Choice {
     const f = [...c.foes, ...c.allies].find(x => x.id === t.id), ahead = FightStakes.ahead(t);
-    const under = (f?.statuses ?? []).filter(s => !s.helps).map(s => s.name), hp = f && `${f.hp}/${f.maxHp}`;
-    const note = [...FightStakes.noted(ahead), FightStakes.breaks(t), hp, ...under, t.against].filter(Boolean).join(' · ');
+    const under = (f?.statuses ?? []).filter(s => !s.helps).map(s => s.name), hurt = f && Hurt.word(f);
+    const note = [...FightStakes.noted(ahead), FightStakes.breaks(t), hurt, ...under, t.against].filter(Boolean).join(' · ');
     return { id: `ability:${a.id}/${t.id}`, label: [this.aimed(c, t), tells].filter(Boolean).join(', '),
       tone: a.spell ? 'spell' : 'ability', command: `${a.id}>${t.id}`, targets: [t.id], ...note ? { note } : {}, ...ahead,
       ...t.breaks ? { stake: FightStakes.breaks(t) } : {} };

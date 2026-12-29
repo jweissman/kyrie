@@ -316,13 +316,13 @@ export class ZxScreen {
     const bar = gauges.some(g => g.bar !== undefined) ? ZxScreen.bar(false) + 1 : 0;
     return longest(g => g.name) + bar + 1 + longest(g => g.value) > ZxGrids.column(grid) * 2 - 2;
   }
-  // Names and bars in columns: a fighter's hurt, a quality's score.
+  // Names and bars in columns: a fighter's hurt, a quality's score; one with no bar keeps its place.
   private static Gauges({ gauges, grid }: { gauges: ZxGauge[]; grid: ZxGrid }) {
-    const short = ZxScreen.short(gauges, grid);
+    const short = ZxScreen.short(gauges, grid), barred = gauges.some(g => g.bar !== undefined);
     return <div className="zx-gauges" data-region="gauges">{gauges.map(g => <p key={g.id}
       className={`zx-gauge${g.kind ? ` zx-g-${g.kind}` : ''}`} data-gauge={g.id}>
       <span className="zx-gauge-name">{ZxScreen.named(g, short)}</span>
-      {g.bar !== undefined && <span className="zx-gauge-bar" aria-hidden="true">{ZxField.bar(g.bar, ZxScreen.bar(short))}</span>}
+      {barred && <span className="zx-gauge-bar" aria-hidden="true">{ZxField.bar(g.bar, ZxScreen.bar(short))}</span>}
       <span className="zx-gauge-value">{g.value}</span></p>)}</div>;
   }
   // The diamond: one character cell at the bottom right, its ink the first colour of what the folded lenses hold as

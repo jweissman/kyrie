@@ -1,4 +1,5 @@
 import { Content } from '../content';
+import { Hurt } from './hurt';
 import { ItemUses } from './item-uses';
 import { RowPerson } from './row-person';
 import type { Choice } from './choice-list';
@@ -51,9 +52,9 @@ export class Tending {
     }
     return whom ? `Tend ${whom}: ${what}${late}` : by ? `Let ${by} tend you: ${what}` : `Tend yourself: ${what}`;
   }
-  // How they are: their hit points against their whole, and what is on them.
+  // How they are: how hurt, in a word, and what is on them.
   private static state(m: Screen['party'][number]): string {
-    return [m.hp < m.maxHp ? `${m.hp} of ${m.maxHp}` : '', ...m.conditions.map(c => c.toLowerCase())]
+    return [Hurt.word(m), ...m.conditions.map(c => c.toLowerCase())]
       .filter(Boolean).join(' · ');
   }
   private static leaves(acts: Act[]): Act[] {

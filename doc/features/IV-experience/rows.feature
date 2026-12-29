@@ -1899,7 +1899,7 @@ Feature: Rows, lenses and the frame
       P155, 28 December
     Spec: test/small/party-aside.test.ts
     In: the party's aside
-    Test: draws hit points on the hurt alone, by the ring, its figures for a reader; in words what ails them, and one down
+    Test: draws hit points on the hurt alone, by the ring, its word for a reader; in words what ails them, and one down
     Status: closed (28 Dec, forecast-1229): a passage under the row, six lines in the Spectrum and three on the painted page
     When: M22-beta, Game
 
