@@ -219,6 +219,7 @@ export class QuantityExpeditions {
       if (!s.campaign.running || !this.standing(s)) { trip.approach.turned = 'fell'; return; }
       if (QuantityCaution.fallen(s, stood)) { trip.approach.turned = 'fallen'; return; }
       if (QuantityCare.hurt(s, 0.6) && !await QuantityCaution.mend(s, id => this.act(s, id))) { trip.approach.turned = 'hurt'; return; }
+      if (QuantityCaution.blind(s, this.ids(s))) { trip.approach.turned = 'dark'; return; }
       const here = this.here(s);
       been.add(here);
       trip.approach.deepest = Math.max(trip.approach.deepest, this.depth(s, here));
@@ -250,8 +251,7 @@ export class QuantityExpeditions {
     if (fight) { return fight; }
     // In the dark, a light lit before anything else: what lies in a dark room is not seen, and a company that lit a
     // torch only once it had nowhere else to go had walked past the halls' newcomers' things where they fell.
-    const light = c.world.test({ kind: 'call', name: 'benighted', args: ['party'] })
-      ? ids.find(id => id.startsWith('light_item(')) : undefined;
+    const light = QuantityCaution.light(s, ids);
     if (light) { return light; }
     const words = this.policy.grammar ? this.words(Journey.of(s).choices(), at.tried, g => QuantityCaution.mortal(s, g))
       : undefined;
