@@ -18,7 +18,7 @@
 --- country
   // Where each rover goes about.
   Relation roams(group, place). Relation roverDone(entity).
-  // The marches a road's band keeps to, where the country's roads go out, far from any town (OR-9580).
+  // The roads a road's band goes up and down (OR-12097), and the marches, where they go out, far from any town (OR-9580).
   Relation haunts(group, place).
   // The day the road's band last came on the company: it may come again on another (OR-9580).
   Measure rovedDay(group).
@@ -78,10 +78,11 @@
 --- road footpads
   // On a long road, now and then, footpads (the owner, 24 November: "I'm fine with roads having a little more danger;
   // the world is starved for genuine danger as it is"). One such band to a country, going up and down a stretch of its
-  // roads; met by day, on the die of a leg there, as a rover is; and they keep to the marches, where the country's
-  // roads go out far from any town, and are met there one day in four. They come again on another day while they stand
-  // (OR-9580: met once a life over a few stretches, they had left thorn's 36 hours of road without a fight). They warn
-  // first: walked on past, they let you go; stood up to, waited out, or turned on, they fight.
+  // roads; met by day, on the die of a leg in the country beside them, as a rover is; and on those roads themselves,
+  // where a company that walks one is (OR-12097), and at the marches, where the roads go out far from any town, one day
+  // in four. They come again on another day while they stand (OR-9580: met once a life over a few stretches, they had
+  // left thorn's 36 hours of road without a fight). They warn first: walked on past, they let you go; stood up to,
+  // waited out, or turned on, they fight.
   Person {r} "two footpads" at {home} {
     Role "two hard-faced men with cudgels, who live off the road between the farms". Carries club. Ancestry {folk}. Numbers 2. Level 1. Temperament territorial. Lair {home}.
     Warns "Two men with cudgels step out of the hedge ahead and stand in the road.", "'Far enough,' says one. 'Turn about, or come on and see.'" said by {r}.

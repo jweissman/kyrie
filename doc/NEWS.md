@@ -608,6 +608,9 @@ unchanged: would a player willingly make a fifth expedition?
   (OR-12469).
 - **"Company, strike" says how far it goes** before you press it (OR-12259), and what the badger is doing is told once
   (OR-12472).
+- **The country's footpads are on its roads.** They had kept to the fields beside them, and a company could walk a day
+  of road and meet nobody. They stand in the way now, one day in four, by daylight, and say so before they strike: turn
+  about and they let you go (OR-12097).
 
 ## Next to land
 

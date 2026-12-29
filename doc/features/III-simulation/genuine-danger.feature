@@ -10,3 +10,17 @@ Feature: Danger that stays real: not every challenge scaled to the company
     Test: is reckoned on "Stand your ground" as on an attack on it, and asked before it is pressed
     Sources: OR-8041 (cold play wanderer-1, 8 Dec: the lights in the dome above Porthalen)
     Note: also › by day, those seen only after dark neither warn nor fall on the company
+
+  @OR-12097 @P1 @defect
+  Scenario: The footpads of a country's roads stand on the roads they go up and down, and warn before they fight
+    Wanted: the world gate's combats a game day off the core loop read 0.97 against its floor of 1 on 29 December (run
+      52520257956), and its two walks that take a road spent 25.7 hours on roads and met nobody. The one band a country has
+      for its roads went over the hexes beside a road and the marches, never the road's own place, where whoever walks
+      a road is | the lead, 29 December
+    Spec: test/small/night-rovers.test.ts
+    In: the road's band
+    Test: stands on ${seed}'s own roads, each it goes over and no other, and never on a new life's first
+    Note: also test/small/road-footpads.test.ts › warn a traveller alone at her first level, and let her turn back unhurt
+    Status: open (29 Dec, roads-fight-1229): on the roads one day in four, as at the marches, by day (RegionRovers.road).
+      The golden walk meets them on its second day, on the bridge over the Whitewater, and fights as its page leads
+    When: M22-beta, World

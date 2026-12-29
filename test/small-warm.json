@@ -917,7 +917,7 @@
     "test/small/needs-answered.test.ts": 1477,
     "test/small/needs-given.test.ts": 161,
     "test/small/never-thrown.test.ts": 118,
-    "test/small/night-rovers.test.ts": 332,
+    "test/small/night-rovers.test.ts": 256,
     "test/small/no-climb-out.test.ts": 600,
     "test/small/no-flash.test.ts": 252,
     "test/small/no-hover-text.test.ts": 9,
@@ -1541,6 +1541,7 @@
     "test/small/writers.test.ts": 101,
     "test/small/yard.test.ts": 719,
     "test/small/zx-depth-said.test.ts": 9,
-    "test/small/zx-light.test.ts": 105
+    "test/small/zx-light.test.ts": 105,
+    "test/small/road-footpads.test.ts": 170
   }
 }
