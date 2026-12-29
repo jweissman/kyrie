@@ -21,6 +21,7 @@
     "test/arithmetic.test.ts": 32,
     "test/templated-predicates.test.ts": 25,
     "test/language-alone.test.ts": 17,
+    "test/line-index.test.ts": 12,
     "test/action-once.test.ts": 16,
     "test/parse-diagnostics.test.ts": 16,
     "test/counts.test.ts": 13,
