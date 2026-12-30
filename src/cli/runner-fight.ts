@@ -15,6 +15,7 @@ import { CombatTelling, type Telling } from '../ui/combat-telling';
 import { FightAnswers, type Answers } from '../ui/fight-answers';
 import { FightStakes } from '../presentation/fight-stakes';
 import { FightPace } from '../presentation/fight-pace';
+import { ConditionMarks } from '../presentation/condition-marks';
 import { RowPerson } from '../presentation/row-person';
 import { FightStopped } from '../ui/fight-stopped';
 import type { ActType } from '../presentation/offer';
@@ -109,8 +110,7 @@ export class RunnerFight {
     // company).
     const who = `${RunnerFight.side(b, true)} | against you: ${RunnerFight.side(b, false)}`;
     // What is coming before the company's turn comes round again (see FoeIntents).
-    const halted = this.halted ? [`${this.halted} Choose again.`] : [], coming = [...FoeIntents.lines(b),
-      ...Figures.lines(b.view)];
+    const halted = this.halted ? [`${this.halted} Choose again.`] : [], coming = FoeIntents.lines(b);
     // A fight the company's blows barely bite, said once as it is seen (see FightTurn), and not again where pressing
     // on stopped for it.
     const grind = this.ground ? undefined : FightStopped.turn(b);
@@ -174,8 +174,8 @@ export class RunnerFight {
     return FightAnswers.of(state, state.combatants.find(f => f.id === state.actor)!, ability);
   }
   private static side(b: Battle, ours: boolean): string {
-    return b.state.combatants.filter(f => (f.team === 'fighters') === ours).map(f => `${f.name} ${f.hp}/${f.maxHp}`)
-      .join(' · ');
+    return b.state.combatants.filter(f => (f.team === 'fighters') === ours).map(f => [`${f.name} ${f.hp}/${f.maxHp}`,
+      ...f.statuses.flatMap(s => ConditionMarks.steps(s) ?? [])].join(', ')).join(' · ');
   }
   private static name(b: Battle, id: string): string { return b.state.combatants.find(f => f.id === id)?.name ?? id; }
   // Why a fight act asked for is not offered: it is another's turn (cold play 3, CL-21: Prepare Charge refused, it

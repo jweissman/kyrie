@@ -36,7 +36,7 @@ describe('the Encyclopedia of Imbar', () => {
     expect(callings).toContain('A sword-dancer of level 5 faces the bear: <a href="../'
       + `${HandbookHtml.esc(TrialBook.address(dancer, 5, true))}">fight it yourself</a>.`);
     expect(callings).not.toContain(HandbookHtml.esc(TrialBook.address(dancer, 5)) + '"');
-    expect(callings).toContain('the dance as a fight begins, until it ends.');
+    expect(callings).toContain('Effect</span> The dance begins as a fight does, and lasts until it ends.</p>');
     expect(BookBattle.supports('item:dagger')).toBeFalse();
     const trial = BookBattle.run('species:owlbear');
     expect(trial.reference).toContain('CR 4');

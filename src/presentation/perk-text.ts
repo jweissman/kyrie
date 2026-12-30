@@ -8,11 +8,17 @@ import { MechanicsText } from './mechanics-text';
 export class PerkText {
   static readonly places: Record<string, string> = { urban: 'in a town', forest: 'in forest', cave: 'in the dark',
     mountain: 'in the mountains', hills: 'in the hills', marsh: 'in fen country', desert: 'in desert', frost: 'in the frozen north' };
+  // One that is the condition a fight begins with, by the same name, is said once, in a sentence ("The dance begins as
+  // a fight does, and lasts until it ends.").
   static of(perk: Perk): string {
     const parts = [...MechanicsText.modifiers(perk.modifiers), ...this.bonuses(perk), ...this.triggers(perk)];
     const where = [perk.environment ? this.places[perk.environment] ?? `in ${perk.environment}` : '',
       perk.weapon ? this.weapon(perk.weapon) : '']
       .filter(Boolean).join(', ');
+    const [first] = perk.triggers?.onCombatStart ?? [];
+    if (parts.length === 1 && first?.kind === 'apply' && MechanicsText.conditionName(first.status) === perk.name.toLowerCase()) {
+      return `${perk.name} begins as a fight does, and lasts ${this.lasting(first)}.`;
+    }
     return `${perk.name}: ${parts.join(', ') || 'no effect Kyr plays'}${where ? `, ${where}` : ''}.`;
   }
   // What taking a trait up changes, in one plain clause, read from all it holds: "Charisma +1", "+1 to hit with a
@@ -105,8 +111,9 @@ export class PerkText {
   // fight begins, them is hidden" had stood on First blood's page), and anything else as any hook says it.
   private static begins(e: NonNullable<Triggers['onCombatStart']>[number]): string[] {
     if (e.kind !== 'apply' || e.target !== 'self') { return MechanicsText.hooks({ onCombatStart: [e] }, 'them'); }
-    const n = typeof e.duration === 'number' ? e.duration : 1;
-    return [`${MechanicsText.conditionName(e.status)} as a fight begins, ${n >= 99 ? 'until it ends'
-      : `for ${n} turn${n === 1 ? '' : 's'}`}`];
+    return [`${MechanicsText.conditionName(e.status)} as a fight begins, ${this.lasting(e)}`];
+  }
+  private static lasting({ duration: n }: { duration?: unknown }): string {
+    return typeof n === 'number' && n >= 99 ? 'until it ends' : typeof n !== 'number' || n === 1 ? 'for 1 turn' : `for ${n} turns`;
   }
 }

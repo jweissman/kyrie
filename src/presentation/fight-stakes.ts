@@ -18,10 +18,14 @@ export class FightStakes {
   // Of one who fights by figures, what it would do to the figure stands first (Figures).
   static row(a: Move): { stake?: string; stakeBrief?: string } {
     const stake = this.of(a), best = this.likeliest(a), { step } = a;
-    const brief = !stake ? '' : a.turns ? 'turns it aside' : `${Odds.said(best!.breaks!.odds)} breaks it`;
+    // How likely it breaks the heavy blow is then for the line under the row: "breaks the figure, 1 in 3 breaks it" had
+    // said two things in one word, on four of a phone's lines.
+    const brief = !stake ? '' : a.turns ? 'turns it aside' : step ? '' : `${Odds.said(best!.breaks!.odds)} breaks it`;
     return !stake && !step ? {} : { stake: [step?.said, stake].filter(Boolean).join(' · '),
-      stakeBrief: [step?.brief, brief].filter(Boolean).join(', ') };
+      stakeBrief: [a.turns && step ? this.beside[step.does] ?? step.brief : step?.brief, brief].filter(Boolean).join(', ') };
   }
+  // A step's fewest words, for the row of a guard that turns a blow too, which says both on one of a phone's lines.
+  private static readonly beside: Partial<Record<string, string>> = { begins: 'begins', goes: 'goes on' };
   // The same for a step aimed at one alone, whose odds and harm its row would say but for the figure.
   static aimed(a: Move, ahead: { odds?: string; harm?: string; stake?: string }): { stake?: string } {
     const { stake } = this.row(a);

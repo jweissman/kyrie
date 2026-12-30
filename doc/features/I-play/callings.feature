@@ -234,10 +234,23 @@ Feature: Each calling with something of its own
       as the dancer, and the page says the figure so far; no life in the game has the dance
     Spec: test/dancer.test.ts
     In: the encyclopedia's trial of the dance (OR-13702)
-    Test: is a sword-dancer alone against the bear, in the reader's own hands, the figure said from the first turn
+    Test: is a sword-dancer alone against the bear, in the reader's own hands, her dance on her own card from the first turn
     Status: closed (30 Dec, dancer-1230): the Sword-dancer's entry, under Callings, ends with its trial: one alone, since
       among four its figures are hardly seen, against a bear that beats one who only strikes: over 200 fights blows won
-      33 in 100, the same steps with nothing in them 49, and the figures 70. It is fought and not watched (OR-13704)
+      33 in 100, the same steps with nothing in them 49, and the figures 70. It is fought and not watched (OR-13704).
+      The figure so far stands with the dancer, under her name or on her mark, and the line under a row says first where
+      its step leads
+    When: M23, Game
+
+  @OR-13705 @P3 @requirement
+  Scenario: The first row of a painted phone's fight says what its blow would do to the figure
+    Wanted: At 390 in the painted dress "Strike with the shortsword: the bear" fills its row, and what the step would do
+      ("breaks the figure", "makes the Reaping") has no room and is not drawn; every other row says its own, and the
+      Spectrum says it on all of them (FightMoves.stake). The figure so far stands on the dancer's mark, by which a player
+      can tell it | dancer-1230, 30 December
+    How: acceptance: at 390, painted, the first row of the dancer's trial says what its step would do, no row grown taller
+      nor its words cut; its spec a case of the fight's rows at that size
+    Status: open (30 Dec): found as the trial was played at 390 (OR-13702)
     When: M23, Game
 
   @OR-13703 @P3 @direction

@@ -51,6 +51,16 @@ describe('what someone in a fight is under', () => {
     }
     expect(card([])).not.toContain('worn');
   });
+  it('has a dance last, with the steps of its figure so far, in words where a count would stand (OR-13702)', () => {
+    const danced = (...steps: string[]) => ConditionMarks.of([{ id: 'sword_dance', remaining: 999, steps }, { id: 'bleed', remaining: 3 }]);
+    const marks = danced('flourish', 'guard');
+    expect(marks.map(m => m.steps)).toEqual([undefined, ['a flourish', 'a guard']]);
+    expect(ConditionMarks.brief(marks[1]!)).toBe('The dance: a flourish, a guard');
+    expect(marks[1]!.said).toStartWith('The dance, so far a flourish, then a guard: ');
+    expect(card(marks)).toContain('<b aria-hidden="true" class="pip figure">a flourish, a guard</b>');
+    // One not begun has its glyph alone.
+    expect(card(danced())).not.toContain('pip figure');
+  });
   it('is said where it is looked at, and nothing is said where nothing is', () => {
     const fighters = [row(laid(['bleed', 3], ['blinded', 2]))];
     const said = () => renderToStaticMarkup(createElement(FightWorn.Said, { fighters }));

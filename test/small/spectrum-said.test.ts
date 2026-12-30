@@ -105,6 +105,9 @@ describe('what a press costs, risks or asks, in the Spectrum', () => {
     // The words whole before what is said beside them, which goes to a line of its own; a ware's price does not.
     expect(Said.css).toContain('.zx-row:has(.zx-price.stake) { display: flex; flex-wrap: wrap; padding-left: 2ch; }');
     expect(Said.css).toContain('.zx-row:has(.zx-price.stake) > .zx-words { flex: 1 1 auto; max-width: 100%; }');
+    // On a phone, where a row runs to the glass, it ends where the page's words do (OR-13702: "turns it aside" had
+    // touched the edge).
+    expect(Said.css).toContain('.zx.phone .zx-price.stake { margin-right: 2ch; }');
     expect(['+30', '100', '1h'].map(p => ZxRows.stakes(p))).toEqual([false, false, true]);
   });
   // "Go down the stair between two of the fallen stones…": its two lines had run into each other (OR-12892).

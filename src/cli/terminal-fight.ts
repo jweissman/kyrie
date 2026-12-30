@@ -30,7 +30,7 @@ export class TerminalFight {
     if (earlier && at.told.has(earlier) && !at.told.has(battle)) { this.since(earlier, at); }
     if (!at.told.has(battle)) { for (const line of battle.previous?.onset ?? []) { console.log(line); } }
     this.since(battle, at, at.told.get(battle) ?? events.length);
-    [...FoeIntents.lines(battle, at.called), ...Figures.lines(battle.view)].forEach(l => console.log(l));
+    FoeIntents.lines(battle, at.called).forEach(l => console.log(l));
   }
   // A fight's exchanges since from (where it was last told), each round said where it begins.
   private static since(battle: Battle, at: { told: Map<Battle, number>; rounds: Map<Battle, number> },
