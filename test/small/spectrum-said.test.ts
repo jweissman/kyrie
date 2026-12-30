@@ -114,9 +114,11 @@ describe('what a press costs, risks or asks, in the Spectrum', () => {
   it('stands under a name with room between its lines, one of a line where it always stood', () => {
     const rule = /\.zx-title \{([^}]*)\}/.exec(Said.css)![1]!;
     const line = Number(/line-height: ([\d.]+);/.exec(rule)?.[1]);
-    const [, above, below] = /margin: (-?[\d.]+)em 0 ([\d.]+)em;/.exec(rule)!;
+    // Over and under it alike, and the box's own gap after it.
+    const about = Number(/margin: (-?[\d.]+)em 0;/.exec(rule)![1]);
+    const gap = Number(/\.zx-inner \{[^}]*gap: (\d+)em/.exec(Said.css)![1]);
     expect(line).toBeGreaterThanOrEqual(1.25);
-    expect(line + Number(above) + Number(below)).toBe(2);
+    expect(line + 2 * about + gap).toBe(2);
   });
   // "Read Senn’s notice" had been drawn "Senn˜s": the 8×8 face has its curled quotes as accents (OR-12276).
   it('is said, as its row\'s own words are, in the quotes the machine\'s face has', () => {

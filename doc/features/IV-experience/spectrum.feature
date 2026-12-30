@@ -74,10 +74,10 @@ Feature: The Spectrum: the player descaled, a rendering option
     In: Interface › Trade in the Spectrum
     Test: is a template of its own, its rows the engine's trade question's page in its order, the engine's pages
 
-  Scenario: puts the purse in the status line, each ware's price at its right and a sale's takings, from the row's price
+  Scenario: puts the purse beside the trader's name, each ware's price at its right and a sale's takings, from the row's price
     Spec: test/features/interface/spectrum-trade.pin.test.ts
     In: Interface › Trade in the Spectrum
-    Test: puts the purse in the status line, each ware's price at its right and a sale's takings, from the row's price
+    Test: puts the purse beside the trader's name, each ware's price at its right and a sale's takings, from the row's price
 
   Scenario: says what the trader buys in a line, and draws what cannot be had today as the question's shut rows
     Spec: test/features/interface/spectrum-trade.pin.test.ts
@@ -787,10 +787,10 @@ Feature: The Spectrum: the player descaled, a rendering option
     In: Interface › The Spectrum draws its own map
     Test: draws the wild country raised as the map, its journeys rows and the map put away
 
-  Scenario: heads the fight with the engine's head, its sword a cell of the machine's graphics, and no red (OR-7457)
+  Scenario: heads the fight with whose turn it is and the round, in the engine's words, or the place at its threshold, and no red (OR-7457)
     Spec: test/features/interface/spectrum-fight.pin.test.ts
     In: Interface › The fight in the Spectrum, broken apart
-    Test: heads the fight with the engine's head, its sword a cell of the machine's graphics, and no red (OR-7457)
+    Test: heads the fight with whose turn it is and the round, in the engine's words, or the place at its threshold, and no red (OR-7457)
 
   Scenario: says each quality short at a desk whose box is too narrow for the names whole
     Spec: test/features/interface/spectrum-statbox.pin.test.ts
@@ -1027,7 +1027,7 @@ Feature: The Spectrum: the player descaled, a rendering option
     Test: says every word the aside holds and opens every page it opens, by rows alone from the place
     Status: closed (30 Dec, spectrum-rows-1230): the engine's page, "How you stand" (StandingPage), from the same words as
       the aside's (PartyAside.of), so what is added there and not here fails the spec; the row to it at the end of the
-      place's own (StandingRow), in no act's place; Escape at rest and a press anywhere on the bar open it, the cross puts it
+      place's own (StandingRow), in no act's place; Escape at rest and a press on the heading open it, the cross puts it
       away; and a new life is under Options. The aside, its mark and the drawn hex are gone from the Spectrum
     When: M22-beta, Game
 
@@ -1052,9 +1052,18 @@ Feature: The Spectrum: the player descaled, a rendering option
       of the words (a phone's bar cut it short: "The foot of the stair · Dun…"), and what a template kept there, the purse
       in a trade and the round in a fight, is said among its words | the owner, 30 December
       (asks/2026-12-30-spectrum-without-aside.md; DR-630)
-    How: after OR-13795
-    Status: open (30 Dec)
+    Spec: test/features/interface/spectrum-frame.pin.test.ts
+    In: Interface › The Spectrum's frame
+    Test: has no bar across the top of any template: the painting from the top edge, and its heading among the words
+    Status: closed (30 Dec, spectrum-rows-1230): the heading (ZxScreen.heading) is whole at the head of the words, and in
+      play it is the press that opens "How you stand"; the purse is beside the trader's name, a fight's round beside whose
+      turn it is, and the map and the sheet head their own pages
     When: M22-beta, Game
+
+  Scenario: Where one is stands whole at the head of the Spectrum's words
+    Spec: test/small/spectrum-busy-place.test.ts
+    In: the Spectrum while a press is answered
+    Test: says where one is whole at the head of the words, on as many lines as it takes and never scrolled away
 
   @OR-13799 @P2 @requirement
   Scenario: The Spectrum's foes are small silhouettes

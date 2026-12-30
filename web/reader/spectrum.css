@@ -3,8 +3,7 @@
    dress where Options sets it (the engine's theme hint, applied by the frame: Spectrum.View). One frame for its
    templates (ZxScreen): the screen a grid of character cells, centred in the window with no border about it (the
    owner, 1 December): the painting in black and white to the grid and a cell past it each side, bleeding to the window's edges,
-   shown by whole device pixels, and the status and console lines reaching across the window; a status line in inverse video across its
-   top; one solid box of words standing on whole cells of the painting; the rows with a one-cell bar in the colour of
+   shown by whole device pixels to the window's top, and the console line reaching across its foot; one solid box of words standing on whole cells of the painting; the rows with a one-cell bar in the colour of
    what each is, a plain row none, and no digits; the diamond in the cell at the bottom right. In an 8×8 face (Unscii,
    public domain: fonts/PD-Unscii.txt). Nothing a Spectrum could not draw (the owner, 29 November: "No transparency or
    any effects that couldn't be made on ZX spectrum"): no alpha, no blur, no gradient, no shadow, no rounding, no
@@ -37,23 +36,6 @@
 /* A heavy blow taken (OR-3057): the painting alone shaken, a quarter of a cell and less each way, a whole step at a
    time (ZxJuice.shake, set on the canvas by the client: the Spectrum's sheet animates nothing); the boxes of words
    stand still over it. Never under reduced motion. */
-/* The status line: the top row of cells, ink for paper. */
-.zx-head { position: absolute; left: calc(-1 * var(--zx-sx)); top: calc(-1 * var(--zx-sy)); right: calc(-1 * var(--zx-sx));
-  height: calc(var(--zx-cell) + var(--zx-sy)); display: flex; align-items: center; justify-content: space-between;
-  gap: 2ch; padding: var(--zx-sy) calc(1ch + var(--zx-sx)) 0; box-sizing: border-box; background: var(--zx-ink);
-  color: var(--zx-paper); }
-/* A place's name longer than the line ends in an ellipsis, never cut mid-word (OR-7268: "The stair under the fallen s"
-   on a phone). */
-.zx-where, .zx-status { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.zx-where { min-width: 0; flex: 1 1 auto; }
-/* In play it is pressed for how the company stands, and the whole bar takes the press (DR-630). */
-button.zx-where { appearance: none; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit;
-  letter-spacing: inherit; text-align: left; cursor: pointer; }
-button.zx-where::after { content: ''; position: absolute; inset: 0; }
-button.zx-where:focus-visible { outline: none; text-decoration: underline; }
-/* The head's emblem (the fight's sword): one character cell, in the words' white ink. */
-.zx-emblem { flex: none; width: var(--zx-font); height: var(--zx-font); fill: currentColor; margin-right: 1ch; }
-.zx-status { flex: none; max-width: 60%; }
 /* The box of words: solid paper on whole cells (its place and height the frame's, ZxGrids.place). */
 .zx-box { position: absolute; background: var(--zx-paper); overflow: hidden; }
 /* On a phone the box stands the screen's whole width, and so reaches the window's sides (no border, no painting
@@ -64,15 +46,24 @@ button.zx-where:focus-visible { outline: none; text-decoration: underline; }
 .zx-text { flex: 0 1 auto; min-height: 0; overflow-y: auto; scrollbar-width: none; }
 .zx-text::-webkit-scrollbar { display: none; }
 /* A name of two lines has room between them, and one of a line stands where it did (OR-12892). */
-.zx-title { font: inherit; line-height: 1.25; color: var(--zx-bright); margin: -.125em 0 .875em;
-  text-transform: uppercase; }
+.zx-title { flex: none; font: inherit; line-height: 1.25; color: var(--zx-bright); margin: -.125em 0;
+  text-transform: uppercase; overflow-wrap: anywhere; }
+/* The heading: what stands after its first words (where the place is, the purse at a counter) in the dim ink, as it is
+   written. In play it is pressed for how the company stands (DR-630), by the whole of its box's head. */
+.zx-rest { color: var(--zx-dim); text-transform: none; }
+.zx-where { appearance: none; display: block; position: relative; width: 100%; margin: 0; padding: 0; border: 0;
+  background: none; color: inherit; font: inherit; text-align: left; text-transform: inherit; cursor: pointer; }
+.zx-where::after { content: ''; position: absolute; inset: calc(var(--zx-cell) / -2) -1ch -.5em; }
+.zx-where:focus-visible { outline: none; text-decoration: underline; }
+/* The words, where there are none, take no room between the heading and the rows. */
+.zx-text:empty { display: none; }
 /* A page that is its name and its ways in (ZxParts.named, the title; OR-12571): the name in the machine's letters a
    whole number of times their size, on the screen's middle, the rows under it as wide as their words; the console
    line its marks alone. */
 .zx.named .zx-box { overflow: visible; }
 .zx.named .zx-inner { gap: calc(var(--zx-cell) * 1.5); }
 .zx.named .zx-text { overflow: visible; text-align: center; }
-.zx.named .zx-title { margin: 0; font-size: calc(var(--zx-font) * var(--zx-name)); line-height: 1; white-space: nowrap; }
+.zx.named .zx-title { margin: 0; text-align: center; font-size: calc(var(--zx-font) * var(--zx-name)); line-height: 1; white-space: nowrap; }
 .zx.named .zx-rows { width: 18ch; margin-inline: auto !important; gap: .5em; }
 .zx.named .zx-console-line { visibility: hidden; }
 .zx-line { margin: 0 0 1em; line-height: 1.25; overflow-wrap: anywhere; }
@@ -117,9 +108,10 @@ button.zx-where:focus-visible { outline: none; text-decoration: underline; }
 .zx-gauges { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; column-gap: 1ch; row-gap: 0.5em;
   margin: 1em 0; }
 /* A character's first page at a desk: its lines set closer, so that every quality stands whole over four rows (OR-9801). */
-.zx-book:not(.phone) .zx-text:has(.zx-gauges) :is(.zx-title, .zx-line) { margin-bottom: .5em; }
+.zx-book:not(.phone) .zx-text:has(.zx-gauges) .zx-line { margin-bottom: .5em; }
+.zx-book:not(.phone) .zx-inner:has(.zx-gauges) .zx-title { margin-bottom: -.5em; }
 .zx-book:not(.phone) .zx-gauges { row-gap: .25em; margin: .5em 0 0; }
-.zx-gauges:first-child, .zx-title + .zx-gauges { margin-top: 0; }
+.zx-gauges:first-child { margin-top: 0; }
 .zx-gauge { display: contents; }
 .zx-gauge-name { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: clip; }
 .zx-gauge-value { text-align: right; color: var(--zx-bright); }
@@ -194,7 +186,6 @@ button.zx-where:focus-visible { outline: none; text-decoration: underline; }
 .zx-ours.lit > :is(.zx-gauge-name, .zx-gauge-value) { background: var(--zx-ink); color: var(--zx-paper); }
 .zx-log .zx-line { margin: 0; line-height: 1.5; padding-left: 1ch; text-indent: -1ch; }
 .zx-foes-region .zx-line { margin: 0; line-height: 1.25; }
-.zx-region .zx-title { margin-bottom: 0; }
 .zx-line.zx-k-began, .zx-line.zx-k-coming, .zx-line.zx-k-worn { color: var(--zx-dim); }
 .zx-line.zx-k-latest, .zx-line.zx-k-after, .zx-line.zx-k-stands { color: var(--zx-bright); }
 .zx-rows { flex: none; list-style: none; margin: 0; padding: 0; display: grid; gap: 0.25em; }
@@ -339,8 +330,7 @@ button.zx-where:focus-visible { outline: none; text-decoration: underline; }
   color: var(--zx-dim); white-space: nowrap; overflow: hidden; }
 .zx-app[data-pulse] .zx-console { background: var(--zx-bright); color: var(--zx-paper); }
 /* The embers (OR-4490), the engine's backdrop hint in the machine's dress: a canvas of its pixels, each spark a fleck
-   in its cell in red or yellow ink on the black paper (ZxEmbers); under the box of words, the status line and the
-   console line. */
+   in its cell in red or yellow ink on the black paper (ZxEmbers); under the box of words and the console line. */
 .zx-embers { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; pointer-events: none;
   image-rendering: pixelated; image-rendering: crisp-edges; }
 .zx-console-line { min-width: 0; flex: 1 1 auto; overflow: hidden; text-overflow: ellipsis; }

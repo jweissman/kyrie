@@ -14,9 +14,9 @@ export class HowStands {
     await page.waitForFunction(is => ((window as unknown as { kyrieMono: { inspect(): { mode: string } } })
       .kyrieMono.inspect().mode === 'standing') === is, up);
   }
-  // Pressed at the bar's far end, where nothing is written: the whole of it is the name's.
+  // Pressed at the heading's far end, where nothing is written: the whole of its line is the name's.
   static async open(page: Page): Promise<void> {
-    const box = (await page.locator('.zx-head').boundingBox())!;
+    const box = (await page.locator('.zx-title').boundingBox())!;
     await page.mouse.click(box.x + box.width - 12, box.y + box.height / 2);
     await HowStands.up(page, true);
   }

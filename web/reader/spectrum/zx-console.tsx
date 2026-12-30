@@ -8,13 +8,13 @@ import { ZxSky } from './zx-sky';
 // Sinclair's: its maker's name and its ROM's line (Options' foot). It no longer boots before the title: the studio's
 // stab, the prismatic wizard, is the one stab of both clients (the owner, 30 November, night; OR-4851). No border
 // stands about its screen (the owner, 1 December: the mood's border had taken from the painting, "thought we were
-// getting rid of it"); and its bottom row is its status line: the machine, the page, the hour.
+// getting rid of it"); and its bottom row is its status line: the page, the hour.
 export class ZxConsole {
   static readonly maker = 'KYR STUDIOS';
   static readonly rom = '© 2026 KYR STUDIOS';
   // The status line's words for the screen drawn under it (Spectrum.View provides them).
   static readonly Line = createContext('');
-  // What a press on where one is, at the screen's head, comes to (Spectrum.named, DR-630).
+  // What a press on where one is, at the head of the words, comes to (Spectrum.named, DR-630).
   static readonly Named = createContext<(() => void) | undefined>(undefined);
   // The game no longer kept, in the painted notice's words, and its one control (Notices.Unkept, OR-11910): this dress
   // had said nothing of it, and a player lost the life they thought was saved. Said in the box, over the rows, and in

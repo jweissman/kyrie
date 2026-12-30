@@ -68,7 +68,7 @@ describe('Interface › The way out of play', () => {
     const zx = (go?: () => void) => renderToStaticMarkup(createElement(ZxConsole.Named.Provider,
       { value: go }, createElement(ZxScreen.View, { parts })));
     expect(zx(() => undefined)).toMatch(/<button[^>]*data-control="where"[^>]*>The yard<\/button>/);
-    expect(zx(undefined)).toContain('<span class="zx-where">The yard</span>');
+    expect(zx(undefined)).toContain('<h1 class="zx-title" data-slot="header">The yard</h1>');
     expect(zx(() => undefined)).not.toContain('game-mark');
   });
   it('lets Escape pass in the Spectrum where its screen has no way back of its own, to the page\'s', () => {

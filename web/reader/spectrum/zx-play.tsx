@@ -74,9 +74,11 @@ export class ZxPlay {
   }
   // Where: the place, how deep, and the town, the site or the country it is in (WhereTold, OR-11913).
   static head(app: ReaderApp, frame: Frame): Pick<ZxParts, 'head' | 'diamond'> {
+    return { head: ZxPlay.where(frame), diamond: ZxPlay.diamond(app, frame) };
+  }
+  static where(frame: Frame): string[] {
     const place = frame.screen.place;
-    return { head: [Words.upper(place.name), Depth.where(place) ?? '', WhereTold.within(frame) ?? ''].filter(Boolean)
-      .map(s => ZxPages.plain(s)), diamond: ZxPlay.diamond(app, frame) };
+    return [Words.upper(place.name), Depth.where(place) ?? '', WhereTold.within(frame) ?? ''].filter(Boolean).map(ZxPages.plain);
   }
   // The diamond: the pips of the lenses it folds, as the engine says them (RailMarks.diamond, OR-9215), one ink.
   static diamond(app: ReaderApp, frame: Frame): NonNullable<ZxParts['diamond']> {
@@ -126,12 +128,13 @@ export class ZxPlay {
     return armed ? Math.max(0, listed.findIndex(c => c.command === armed.command))
       : id ? Math.max(0, listed.findIndex(c => c.id === id)) : ZxRows.first(listed.map(c => ({ spent: !!c.spent, shut: c.disabled })));
   }
-  // The person lens (RailMarks), the one lens the Spectrum turns to by a mark: the others' acts are the diamond's to say.
+  // The one mark of the console line (DR-631): the cross, on a page gone back from; else the person lens (RailMarks),
+  // the one lens the Spectrum turns to by a mark: the others' acts are the diamond's to say.
   static rail(app: ReaderApp, frame: Frame): Pick<ZxParts, 'rail'> {
     const m = RailMarks.of(frame).marks.find(x => x.part === 'person'), act = m?.act;
-    const away = ZxPlay.away(app).rail ?? [];
-    return m && act ? { rail: [...away, { id: m.part, label: ZxPages.plain(m.label), said: ZxPages.plain(m.label), glyph: m.glyph,
-      ...m.on ? { on: true } : {}, go: () => app.choose(act) }] } : { rail: away };
+    const away = ZxPlay.away(app).rail;
+    return away ? { rail: away } : m && act ? { rail: [{ id: m.part, label: ZxPages.plain(m.label), said: ZxPages.plain(m.label), glyph: m.glyph,
+      ...m.on ? { on: true } : {}, go: () => app.choose(act) }] } : {};
   }
   static busy(said: string): string { return `${ZxPages.plain(Words.echo(Words.lastSaid(said)))}…`; }
   // What the scene tells, as the engine composes it (Question.told: SceneTold, OR-2413), each part a line or a few, in
@@ -141,7 +144,9 @@ export class ZxPlay {
   static told(app: ReaderApp, frame: Frame): ZxLine[] {
     const error = ZxPlay.now(app.state.error ? [{ text: app.state.error, kind: 'error' }] : []);
     const asked = frame.question?.armed?.said, opens = WhereTold.heading(frame.leaf);
-    const told = [...opens ? ZxPlay.lines('heading', [opens]) : [], ...(frame.question?.told ?? [])
+    // The country or the chapter come into, but where the heading has just said it (OR-13796).
+    const headed = !!opens && ZxPlay.where(frame).some(w => w.toLowerCase() === opens.toLowerCase());
+    const told = [...opens && !headed ? ZxPlay.lines('heading', [opens]) : [], ...(frame.question?.told ?? [])
       .filter(p => p.kind !== 'asked' || p.text !== asked).flatMap(p => ZxPlay.part(p))];
     return [...error, ...SceneTold.fresh(frame.leaf.glance) ? ZxPlay.now(told) : told];
   }
@@ -192,7 +197,7 @@ export class ZxPlay {
     const lines = [...ZxPlay.lines('who', subject.note ? [Words.role(subject.note)] : []),
       ...ZxPlay.said(t.lines, ZxPlay.heard, frame.screen), ...ZxPlay.lines('line', [joins, ware].filter((l): l is string => !!l))];
     return { kind: 'talk', id: `talk:${subject.id}:${frame.screen.elapsed}:${t.page.at}:${t.trading}:${t.lines.length}`,
-      ...ZxPlay.head(app, frame), ...ZxPlay.toast(frame), ...ZxPlay.asked(frame), title: ZxPages.plain(subject.name),
+      ...ZxPlay.head(app, frame), head: ZxPlay.where(frame).slice(0, 1), ...ZxPlay.toast(frame), ...ZxPlay.asked(frame), title: ZxPages.plain(subject.name),
       ...face ? { picture: ZxPainting.sitter(ZxPainting.sitting(subject.id, face.large, s.seed), face) } : ZxPlay.picture(frame),
       lines, rows, paged: true, lit: ZxRows.first(rows), back: app.back, ...ZxPlay.away(app),
       ...s.pending ? { busy: ZxPlay.busy(s.pending.said) } : {} };

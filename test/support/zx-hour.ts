@@ -40,7 +40,8 @@ export class ZxHour {
     const read = await this.page.evaluate(() => {
       const zx = document.querySelector<HTMLElement>('.zx'), box = zx?.getBoundingClientRect();
       const d = document.querySelector('.zx-diamond')?.getBoundingClientRect();
-      const words = (document.querySelector('.zx-text')?.textContent ?? '').trim();
+      // The heading is a word of the page: a page that waits is that alone ("Drawing a region…").
+      const words = [...document.querySelectorAll('.zx-title, .zx-text')].map(e => e.textContent ?? '').join('').trim();
       const rows = document.querySelectorAll('.zx-row').length;
       const wide = box ? [...document.querySelectorAll<HTMLElement>('.zx-row, .zx-line, .zx-gauge-name, .zx-title')]
         .filter(e => {
@@ -82,7 +83,7 @@ export class ZxHour {
         const middle = (box.left + told.left) / 2;
         return Math.abs(x - middle) <= (told.left - box.left) * 0.15 ? 'held' : `off centre: ${Math.round(x)} for ${Math.round(middle)}`;
       })();
-      return { ...face ? { face } : {}, template: zx?.dataset.template ?? null, where: document.querySelector('.zx-where')?.textContent ?? '', fallback: !zx || !!document.querySelector('.shell'),
+      return { ...face ? { face } : {}, template: zx?.dataset.template ?? null, where: document.querySelector('.zx-title')?.textContent ?? '', fallback: !zx || !!document.querySelector('.shell'),
         blank: !zx || (!words && !rows && !zx.getAttribute('aria-busy')), rows,
         diamond: !!(box && d && Math.abs(d.right - box.right) < 1 && Math.abs(d.bottom - box.bottom) < 1),
         overflow: [...wide, ...cut, ...squeezed, ...outside, ...mores > 1 ? [`${mores} More… rows`] : [],

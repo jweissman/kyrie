@@ -228,7 +228,7 @@ describe('the Spectrum with no aside', () => {
     ReaderApp.backOf(a);
     expect(a.state.standing).toBe('first');
     const page = drawn(a);
-    expect(page).toContain(`<h1 class="zx-title">${StandingPage.named}</h1>`);
+    expect(page).toContain(`<h1 class="zx-title" data-slot="header">${StandingPage.named}</h1>`);
     expect(page).toMatch(/data-control="rail-mark" data-action="back"/);
     expect(page).not.toContain('data-control="where"');
     PageActs.send(a, { kind: 'standing', at: 'company' });

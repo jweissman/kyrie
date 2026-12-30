@@ -11,9 +11,10 @@ import { Notebook } from '../../../src/frame/notebook';
 import { SheetTold } from '../../../src/frame/sheet-told';
 import { SheetFacts } from '../../../src/frame/sheet-facts';
 import { StoryTold, type StoryKind, type StoryPart } from '../../../src/frame/story-told';
-import { ZxScreen, type ZxGauge, type ZxLine } from './zx-screen';
+import { ZxScreen, type ZxGauge, type ZxLine, type ZxParts } from './zx-screen';
 import type { ZxOurs } from './zx-company';
 import { ZxField, type ZxFieldParts, type ZxFoe } from './zx-field';
+import { ZxTrade } from './zx-trade';
 import { ZxTree } from './zx-tree';
 import { ZxPages } from './zx-pages';
 import { ZxPlay } from './zx-play';
@@ -27,17 +28,16 @@ import { FightTold, type FightKind, type FightPart } from '../../../src/frame/fi
 
 // The fight and the book in the Spectrum's templates (OR-2222). The fight, broken apart into three regions on whole
 // cells (the owner, 29 November: "enemies at top left, actions at top right, history at wide log along the bottom";
-// ZxField): the place's painting behind them; the round and where in the status line, with the company's state (each
-// of them and their hurt). The foes at the top left, each a name and how hurt it is under its bar and its conditions, the
+// ZxField): the place's painting behind them; the heading of the actions whose turn it is and the round. The foes at the top left, each a name and how hurt it is under its bar and its conditions, the
 // one acting marked, the one the lit row is aimed at lit. The actions at the top right:
-// whose turn, then what the one whose turn it is can do, the kinds and whom to aim at walked one page at a time
+// what the one whose turn it is can do, the kinds and whom to aim at walked one page at a time
 // (ZxTree), each left by the console line's cross, a grave one said first and taken when chosen again, the act just done held to be done again, as the
 // engine asks. The log the whole width along the foot: how the fight began, each exchange in order, the newest last,
 // each round said where it begins and what came since the company last acted bright (RoundsTold, one grammar),
 // how the fight stands where the engine says it, and how it ended.
 // The book: the character as a Spectrum's screen, a statbox in the 8×8 face (who and what they are; their hurt, their
-// level and how far to the next; each quality as a bar and a score; what they know), the purse in the status line,
-// and the engine's page of its menu as rows, as the painted Book has them.
+// level and how far to the next; each quality as a bar and a score; what they know), the purse beside the heading of
+// what they carry, and the engine's page of its menu as rows, as the painted Book has them.
 // hand: over the rows, not in the log.
 type ZxPlace = 'told' | 'stands' | 'end' | 'hand';
 export class ZxSides {
@@ -50,10 +50,8 @@ export class ZxSides {
     // Past the threshold, what was reckoned and known there is not told again: it had filled the log round after round.
     const read = !!combat.time || path.length > 0;
     return <ZxScreen.View parts={{ kind: 'fight', id: FightPlay.page(combat) ?? `fight:${combat.turn}:${combat.exchanges.length}:${HandWalk.key(path)}`,
-      // The engine's head first (CombatScreen.head, OR-7457): its sword in a cell of the machine's graphics and the
-      // round in words, as the painted page has it; on a phone the head is clipped from its end.
-      ...ZxSides.head(combat, frame.screen.place.name),
-      ...ZxPlay.picture(frame), diamond: ZxPlay.diamond(app, frame), ...turn ? { title: ZxPages.plain(turn) } : {},
+      ...ZxSides.head(combat, frame.screen.place.name, turn),
+      ...ZxPlay.picture(frame), diamond: ZxPlay.diamond(app, frame),
       lines: ZxSides.over(frame), rows, lit: 0, field: ZxSides.field(frame, { read, ...s.fight?.aim ? { aim: s.fight.aim } : {} }), ...ZxSides.shake(frame),
       ...ZxTree.away(hand, { path, go }), ...s.pending ? { busy: ZxPlay.busy(s.pending.said) } : {} }} />;
   }
@@ -62,12 +60,13 @@ export class ZxSides {
     return FightTold.parts(frame).filter(p => ZxSides.places[p.kind].at === 'hand')
       .map(p => ({ text: ZxPages.plain(FightTold.line(p)), kind: ZxSides.places[p.kind].as }));
   }
-  // The fight's head as the engine names it (RoundsTold.head): its emblem a UDG, its title the words, the place after,
-  // without its article, for a phone's one line ("Round one · the bone-ho…").
-  static head(combat: { round: number; head?: { emblem: string; title: string } }, place: string)
-    : { head: string[]; emblem?: string } {
+  // The fight's heading, one line on a phone: whose turn it is and the round, as the engine names it (RoundsTold.head);
+  // else, at the threshold and once it has ended, the place, without its article.
+  static head(combat: { round: number; head?: { emblem: string; title: string } }, place: string, turn = '')
+    : Pick<ZxParts, 'title' | 'head'> {
     const head = combat.head ?? RoundsTold.head(combat.round);
-    return { head: [ZxPages.plain(head.title), ZxPages.plain(place.replace(/^the /i, ''))], emblem: head.emblem };
+    return turn ? { title: ZxPages.plain(turn), head: [ZxPages.plain(head.title)] }
+      : { title: ZxPages.plain(place.replace(/^the /i, '')) };
   }
   // The foes and the telling, from the engine's rows: each foe as the fight's own row of it; and the log, which
   // stands at its foot: how the fight began, each exchange as the company saw it, in order, and what the other side
@@ -164,26 +163,25 @@ export class ZxSides {
   }
   // A sheet read over the scene, its rows the page of its menu the engine gives (SheetMenu, OR-8545), the same the
   // painted page draws: the character's first page over the statbox, any other page of it, a note's among them, under
-  // what the engine says of it; a list the engine hints turned by the frame, what is beside it under every page. The
-  // rest of the company, whose page it is chosen there, in the console line (the page's rail).
+  // what the engine says of it; a list the engine hints turned by the frame, what is beside it under every page. Another
+  // of the company is come to from how they stand, by the heading (StandingPage): their names were marks in the console
+  // line, one for each (DR-631).
   static Book({ app }: { app: ReaderApp }) {
     const s = app.state, frame = s.frame!, page = app.menu.page, first = !page?.id && s.view === 'company';
     const m = frame.screen.party.find(x => x.id === s.member) ?? frame.screen.party[0], p = frame.screen.purse;
     const rows = (page?.rows ?? []).map(c => ZxSides.row(app, c)), fixed = page?.list ? rows.length - page.list : 0;
-    const rail = (page?.rail ?? []).filter(c => c.id !== m?.id).map(c => ({ id: `member:${c.id}`, label: ZxPages.plain(Words.short(c.label)),
-      said: `${c.label}, ${c.note ?? ''}`, go: () => app.choose(c) }));
     return <ZxScreen.View parts={{ kind: 'book', id: `book:${s.view}:${s.member}:${page?.id ?? ''}:${frame.screen.elapsed}`,
-      head: [page?.rehearsal ? 'REHEARSAL' : page?.inventory ? 'INVENTORY' : page?.study?.toUpperCase() ?? ZxSides.named[s.view] ?? 'YOUR CHARACTER'], status: `${p.coin} ${(p.currency ?? 'coin').toUpperCase()}  ${p.rations} ${p.rations === 1 ? 'RATION' : 'RATIONS'}`,
+      head: page?.rehearsal ? ['Rehearsal'] : page?.inventory && !page.inventory.item
+        ? [ZxTrade.purse(p), `${p.rations} ${p.rations === 1 ? 'ration' : 'rations'}`] : [],
       ...page?.rehearsal ? { company: frame.screen.party.map(x => ZxSides.stands(x, '', x)) }
         : m?.portrait ? { picture: ZxPainting.sitter(m.portrait.large, m.portrait) } : m?.face ? { picture: ZxPainting.faced(m.face) } : ZxPlay.picture(frame),
       diamond: ZxPlay.diamond(app, frame), title: ZxPages.plain(page?.ask ?? m?.name ?? ''),
       lines: [...first && m ? [...ZxSides.who(m), ...ZxSides.read(app, undefined), ...ZxSides.bonds(frame.screen)]
         : ZxSides.read(app, s.view === 'company' ? m : undefined), ...ZxSides.done(app)],
-      gauges: first && m ? ZxSides.stats(m) : [], rows, ...fixed ? { fixed } : {}, lit: 0, ...rail.length ? { rail } : {},
+      gauges: first && m ? ZxSides.stats(m) : [], rows, ...fixed ? { fixed } : {}, lit: 0,
       ...s.view === 'story' ? { newest: true as const } : {}, ...ZxPlay.asked(frame), back: app.back,
       ...s.pending ? { busy: ZxPlay.busy(s.pending.said) } : {} }} />;
   }
-  private static readonly named: Record<string, string> = { journal: 'YOUR NOTES', story: 'THE LOG' };
   // The log whole (StoryTold), its newest at the foot where it is read from (ZxParts.newest); what the company did and
   // where in the words' own order, none cut to the last few (OR-11917).
   static log(app: ReaderApp): ZxLine[] {

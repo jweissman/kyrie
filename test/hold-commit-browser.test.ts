@@ -50,7 +50,7 @@ class Holding {
       !document.querySelector('.zx-row.armed') && !/\((?!1 of)\d+ of/.test((document.querySelector('.zx-rows') as HTMLElement).innerText)));
     const met: [string, boolean, boolean][] = [];
     // The first step's by one press; each after it, till the life is made (setting out alone is left).
-    await page.waitForSelector(zx ? '.zx-where:text("Step 1 of")' : '.composed-rows [data-option]', { timeout: 60000 });
+    await page.waitForSelector(zx ? '.zx-title:has-text("Step 1 of")' : '.composed-rows [data-option]', { timeout: 60000 });
     await page.locator(zx ? '.zx-row' : '.composed-rows [data-option]').first().click();
     await page.waitForSelector(row);
     for (let i = 0; i < 12 && await page.locator(row).count(); i++) {

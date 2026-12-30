@@ -4,6 +4,7 @@ import { ChoicePrice } from '../../../src/presentation/choice-price';
 import { Words } from '../../../src/presentation/words';
 import type { ZxLine, ZxParts } from './zx-screen';
 import type { ZxRow, Depths } from './zx-rows';
+import type { Frame } from '../../../src/creation/protocol';
 import { ZxPages } from './zx-pages';
 import { ZxPlay } from './zx-play';
 import { ZxPainting } from './zx-painting';
@@ -12,8 +13,8 @@ import { ZxPainting } from './zx-painting';
 // the engine's trade question (TalkQuestion, trading; TradeQuestion, OR-2551: one side of it at a time, buying first,
 // its entries the list the engine hints, then the turn to the other side), the list turned by the screen's
 // frame four rows at a time, every row as the engine gives it and taken as it is; each ware's row with its price at the
-// right, how many are left under it, and quiet where the purse will not reach it (the purse said once, in the status
-// line); a sale's row with what it fetches; all read from the row's own price (Choice.priced), never from its words.
+// right, how many are left under it, and quiet where the purse will not reach it (the purse said once, beside the
+// heading); a sale's row with what it fetches; all read from the row's own price (Choice.priced), never from its words.
 // Over them, what was said last, and what the trader buys.
 export class ZxTrade {
   static readonly heard = 3;
@@ -32,14 +33,15 @@ export class ZxTrade {
     return { kind: 'trade', paged: !t.list, ...fixed ? { fixed, keeps: `trade:${who.id}:${t.page.at}` } : {},
       // Its first page, where to buy or to sell is asked, a screen apart from the side come to: each lights its own row.
       id: `trade:${who.id}:${frame.screen.elapsed}:${t.lines.length}:${t.page.at}:${t.list?.id ?? ''}`,
-      diamond: ZxPlay.diamond(app, frame), head: ['TRADE', ZxPages.plain(Words.upper(frame.screen.place.name))],
-      status: purse.uncounted ? 'PURSE NOT COUNTED' : `${purse.coin} ${(purse.currency ?? 'coin').toUpperCase()}`, title: ZxPages.plain(who.name),
+      diamond: ZxPlay.diamond(app, frame), head: [ZxTrade.purse(purse)], title: ZxPages.plain(who.name),
       ...ZxPlay.toast(frame), ...ZxPlay.asked(frame),
       ...who.portrait ? { picture: ZxPainting.sitter(ZxPainting.sitting(who.id, who.portrait.large, s.seed), who.portrait) }
         : ZxPlay.picture(frame),
       lines: [...t.refused ? heard.map(ZxTrade.before) : heard, ...ZxTrade.said(t.buys, t.refused)], rows, lit: 0, back: app.back, ...ZxPlay.away(app),
       ...s.pending ? { busy: ZxPlay.busy(s.pending.said) } : {} };
   }
+  // The purse, beside the heading at a counter and at a table where it is staked.
+  static purse(p: Frame['screen']['purse']): string { return p.uncounted ? 'purse not counted' : `${p.coin} ${p.currency ?? 'coin'}`; }
   // A row of the trade: a ware's words, how few are left, its price; a sale's words and what it fetches; quiet and
   // shut where the purse will not reach, shut with why where it cannot be had.
   static row(base: ZxRow, c: Choice): ZxRow {

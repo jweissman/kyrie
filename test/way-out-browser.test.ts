@@ -6,8 +6,8 @@
 // foot) within two presses, and play is where it was; its mark unfolds it and puts it away, stands inside the window at
 // Options' Larger and has no word on it; beside the scene on a desk, its rows still pressed, and over it on a phone;
 // A new life, held, begins a new life with no reload of the page. The Spectrum has no aside (DR-630): Escape, a press
-// on the bar that says where one is, and the last of the place's own rows each come to a page of rows that has all of
-// it.
+// on the heading that says where one is, and the last of the place's own rows each come to a page of rows that
+// has all of it.
 // The headless pins are test/features/interface/way-out.pin. Opt in with KYRIE_BROWSER=1.
 import { afterAll, beforeAll, describe, expect, it } from 'bun:test';
 import { mkdtemp, rm } from 'node:fs/promises';
@@ -124,7 +124,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the way out of play', () => {
   }
   // By the hand alone after the first Escape: a phone's player has no key (OR-13795).
   for (const size of sizes) {
-    it(`is a page of rows in the Spectrum, by Escape, the bar and the place's last row, at ${size.width}`, async () => {
+    it(`is a page of rows in the Spectrum, by Escape, the heading and the place's last row, at ${size.width}`, async () => {
       const { page, errors } = await MonoBrowser.page(browser, size, { site, query: '?world=a1&origin=wanderer&render=spectrum' });
       page.setDefaultTimeout(60000);
       await WayOut.begun(page, true);

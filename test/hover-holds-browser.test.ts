@@ -141,7 +141,7 @@ describe('the frame holds its rows, and says its words first', () => {
     await page.waitForTimeout(800);
     moved.push(...await Holds.still(page, dress, 'how a new game begins'));
     await page.click(row('build'));
-    await page.waitForSelector(dress === 'spectrum' ? '.zx-head:has-text("Step 1 of")' : '.composed [data-slot="menu"] button',
+    await page.waitForSelector(dress === 'spectrum' ? '.zx-title:has-text("Step 1 of")' : '.composed [data-slot="menu"] button',
       { timeout: 120000 });
     await page.waitForTimeout(800);
     moved.push(...await Holds.still(page, dress, 'the first step of a life'));

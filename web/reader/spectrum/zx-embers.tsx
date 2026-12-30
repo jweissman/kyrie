@@ -30,9 +30,9 @@ export class ZxEmbers {
     h = Math.imul(h ^ (h >>> 13), 1274126177);
     return (h ^ (h >>> 16)) >>> 0;
   }
-  // Every spark at a tick: each rises from the row above the console line to the row under the status line, a cell a
+  // Every spark at a tick: each rises from the row above the console line to the second row, a cell a
   // tick, then waits its turn below and rises again from another column; a drift of a column now and then, as the air
-  // moves it. Only the rows between the status line and the console line.
+  // moves it. Never the console line.
   // low: they go out at two fifths of the way up, under a page that is its name and its rows (ZxParts.named).
   static at(grid: Pick<ZxGrid, 'cols' | 'rows'>, tick: number, low = false): ZxSpark[] {
     const top = low ? Math.ceil(grid.rows * .62) : 1, bottom = grid.rows - 2, rise = bottom - top + 1, sparks: ZxSpark[] = [];
