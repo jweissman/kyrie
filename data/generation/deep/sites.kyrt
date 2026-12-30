@@ -155,7 +155,7 @@
   // The keeper of the inn told, once, by the company itself, that it has been below the first level. The answer names no
   // way down: a company that went by the ladders had been met with "Down the cage?", unasked and untold
   // (impatient-presser-v3-4, P104; OR-10874).
-  Topic {w}_below_told with {keeper} "Tell {{keeper}} you have been below the first level" when been(actor, {below}) and at(actor, {at}) once {
+  Topic {w}_below_told with {keeper} "Tell {{keeper}} you have been below the first floor" when been(actor, {below}) and at(actor, {at}) once {
     Says {!said}.
     On discuss { Assert onTheHouse({keeper}, actor). }
   }

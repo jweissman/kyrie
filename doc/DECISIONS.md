@@ -4598,6 +4598,26 @@ Met and closed; kept as one line each for the record.
 - DR-256 · Every encyclopedia entry has its own page beside the combined listing · 2026-12-15: "we should still have the combined listing, but you should be able to go to an individual page"; on 21 December: "make sure there's an individual entity/article at-once view". Source: asks/2026-12-15-pages-creatures-compactification.md (archived: docs-decisions-2026-12-28); asks/2026-12-16-imbarion.md.
 - DR-342 · Close r4 against beta's goals, not the cold-play loop · 2026-12-26: "let's not get too obsessed with the cold play loop I think!" Source: asks/2026-12-18-close-r4.md.
 
+### DR-618 · A floor is called a floor, and what is known of it is one row · 2026-12-30 · active
+
+How DR-628's "a floor is said as a floor" is kept (OR-13788).
+
+- **The word is floor,** in the page's head, the news of going down, the Book and the plan. Level is a character's.
+  How far down a cellar is stays "1 level down": it is no dungeon.
+- **One row for each floor come to** (`Screen.floors`): its number and name; its leader, cache and way down, each by what the
+  company knows. Every client draws that row, in the aside, the Book and the character's page, and the
+  Spectrum on its plan of the floor.
+- **What is not known is said by the same words on every floor.** "Not met yet" says neither who it is nor how many. A way
+  down is "not found yet" on the last floor too, so that nobody is told it is the last.
+- **A leader is met** when seen, stood beside, or beaten in the dark. **A cache is found** by the fact of finding it, by
+  coming to the room it lies in, or by taking it from whoever kept it.
+- **Who leads and what tells of the cache are declared** (`leadsFloor`, `floorCache`, in passages.kyr), by the generator for a
+  drawn deep and by the author for any other place laid out in floors.
+
+Trade-off: the Book's note had told on arrival who holds the way down and where another is. That helped a company choose, and
+gave away the unmet; what is heard from the next room still warns of who is there. Can be taken back by one line of
+known.kyrt. Carries out: DR-628. Rows: OR-13788.
+
 ### DR-628 · The first dungeon is deep, says its floors, and stories are drawn with what they bring · 2026-12-30 · active
 
 The owner, 30 December: "the starting dungeon needs to be much deeper, with much clearer indication of floors, end bosses,

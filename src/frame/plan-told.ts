@@ -1,3 +1,4 @@
+import { Floors } from '../presentation/floors';
 import type { Screen } from '../presentation/screen-types';
 import { Words } from '../presentation/words';
 
@@ -10,7 +11,8 @@ export class PlanTold {
     return !!screen.place.underground && !!screen.chart?.places.some(p => !p.external);
   }
   static level(screen: Screen): string {
-    return Words.upper(screen.chart?.level ?? screen.path.at(-1)?.name ?? screen.place.name);
+    return Floors.here(screen)?.title
+      ?? Words.upper(screen.chart?.level ?? screen.path.at(-1)?.name ?? screen.place.name);
   }
   static lines(screen: Screen): string[] {
     const chart = screen.chart;
@@ -18,10 +20,11 @@ export class PlanTold {
     const named = new Map(chart.places.map(p => [p.id, p.name]));
     const rooms = chart.places.filter(p => !p.external && !p.here);
     const on = [...new Set(chart.edges.filter(e => !e.explored).map(e => `${named.get(e.from)} to ${named.get(e.to)}`))];
-    const levels = (chart.levels ?? []).filter(l => !l.here).map(l => l.name);
+    const levels = (chart.levels ?? []).filter(l => !l.here).map(l => l.name), here = Floors.here(screen);
     return [`${PlanTold.level(screen)}. You are at ${screen.place.name}.`,
       ...rooms.length ? [`You know ${Words.listed(rooms.map(p => p.name))}.`] : [],
       ...on.length ? [`Not yet gone: ${on.join('; ')}.`] : [],
+      ...here ? here.facts.map(([k, v]) => `${k}: ${v}.`) : [],
       ...levels.length ? [`You have been on ${Words.listed(levels)}.`] : []];
   }
 }

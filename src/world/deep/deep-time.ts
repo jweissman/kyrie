@@ -110,7 +110,7 @@ export class DeepTime {
       kind: kind ?? 'humanoid', depth: level.index })];
   }
   static readonly said = {
-    sign: 'The dust at the way onto this level is trodden fresh, and not by you. New dwellers have come in since you were'
+    sign: 'The dust at the way onto this floor is trodden fresh, and not by you. New dwellers have come in since you were'
       + ' last down.',
     routed: 'Those you drove off have not come back. Something else has moved in since.',
     settled: 'The newcomers have made this place their own. They have heaped the old bones at the door, and they do not'

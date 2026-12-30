@@ -49,7 +49,7 @@ describe('what a level of a deep site says of itself', () => {
         for (const at of level.index ? feet : [level.rooms[0]!.id, ...feet]) {
           expect(lines.some(l => l.includes(`_told_${at} at ${at} as sign`) && l.includes(`teaches ${level.id}_known`))).toBe(true);
         }
-        expect(lines.filter(l => l.includes(`Discovery ${level.id}_known "Level ${level.index + 1}, `))).toHaveLength(1);
+        expect(lines.filter(l => l.includes(`Discovery ${level.id}_known "Floor ${level.index + 1}, `))).toHaveLength(1);
       }
     }
   });

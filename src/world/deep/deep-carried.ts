@@ -51,6 +51,11 @@ export class DeepCarried {
     const purse = roll.coin > 0 && at.kind !== 'hoard' ? this.section('purse', { id, x: `${id}_coins` }) : [];
     return things.length ? [...lines, ...purse, ...this.dropped(at, things)] : lines;
   }
+  // Whether a roll comes to anything: a thing that can be named, or coin.
+  static any(at: { key: string; kind: string; depth: number }): boolean {
+    const roll = this.roll(at.key, at.kind, at.depth);
+    return roll.coin > 0 || roll.things.some(t => !LootTables.unnamable.has(t.key));
+  }
   // Stones alone, each Orsino's gemstone of its own, drawn one by one until together they come to so much (each by what
   // it comes to: its worth, or a part of it, as a dealer pays half): waiting beyond, and set down where the band falls
   // (a first dungeon's boss's cache, DeepGuarded). A stone that would bring them past so much and over is passed over

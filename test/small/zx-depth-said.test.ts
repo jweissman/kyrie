@@ -14,6 +14,6 @@ describe('the Spectrum\'s head', () => {
     expect(at(4)).toEqual(['The stair', Depth.said(4)]);
     expect(at(1)).toEqual(['The stair', '1 level down']);
     expect(at()).toEqual(['The stair']);
-    expect(at(3, 2)).toEqual(['The stair', 'Dungeon, level 2']);
+    expect(at(3, 2)).toEqual(['The stair', 'Dungeon, floor 2']);
   });
 });

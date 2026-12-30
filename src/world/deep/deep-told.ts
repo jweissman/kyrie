@@ -2,37 +2,25 @@ import text from '../../../data/generation/deep/known.kyrt' with { type: 'text' 
 import { KyrTemplates } from '../kyr-template';
 import { DeepGates } from './deep-gates';
 import type { DeepLayout, DeepLevel, MeantLevel } from './deep-layout';
-import { DeepParley } from './deep-parley';
 import type { DeepPlan } from './deep-plan';
 
 // Each level says what it is (OR-11171; the owner, 24 December: "it doesn't seem to really have clear levels or some
 // internal topology that's comprehensible"), from the level's own record (MeantLevel). On first coming to it the
-// company is told what it was for and the one thing to be seen there, which the Book keeps with what bars the way
-// down; and where the ways part on a level the makers laid out, their people's sign (`deeper`, with {to}) shows which
-// way goes deeper (OR-11172). The levels drawn as shapes tell theirs by what is heard down each way (DeepForks).
+// company is told what it was for and the one thing to be seen there, which the Book keeps; and where the ways part on
+// a level the makers laid out, their people's sign (`deeper`, with {to}) shows which way goes deeper (OR-11172). The
+// levels drawn as shapes tell theirs by what is heard down each way (DeepForks). Who leads on it, where its cache is
+// and its way down are said as the company comes to them (Floors).
 export class DeepTold {
   static readonly template = KyrTemplates.parse(text);
   static lines(plan: DeepPlan): string[] {
     const { layout, purpose } = plan;
     return layout.levels.flatMap(level =>
-      [...this.level(plan, level), ...level.shape ? [] : this.signs(layout, level, purpose.deeper)]);
+      [...this.level(layout, level), ...level.shape ? [] : this.signs(layout, level, purpose.deeper)]);
   }
-  private static level(plan: DeepPlan, level: MeantLevel): string[] {
+  private static level(layout: DeepLayout, level: MeantLevel): string[] {
     const said = `${level.purpose} ${level.landmark.seen}`;
-    return [...this.kyr('known', { level: level.id, n: String(level.index + 1), name: level.name, said,
-      way: this.way(plan, level) }),
-      ...this.arrivals(plan.layout, level).flatMap(at => this.kyr('told', { level: level.id, at, said }))];
-  }
-  // What the Book says of the way down: what bars it, who holds it, and a way round them, where the level has another
-  // that nobody has to tell the company of.
-  private static way({ layout, content, bands }: DeepPlan, level: MeantLevel): string {
-    const [gate, ...more] = DeepGates.downs(layout, level);
-    const hidden = new Set(DeepParley.ways(layout, content).map(l => l.id));
-    if (!gate) { return ''; }
-    const holder = bands.find(b => b.keeps && b.room === gate.a);
-    const round = more.find(l => !hidden.has(l.id) && l.a !== gate.a);
-    const held = holder ? `, and ${holder.name} ${holder.count > 1 ? 'hold' : 'holds'} it` : '';
-    return ` The way down: ${level.gate}${held}.${round ? ` Another way down: ${round.name}.` : ''}`;
+    return [...this.kyr('known', { level: level.id, n: String(level.index + 1), name: level.name, said }),
+      ...this.arrivals(layout, level).flatMap(at => this.kyr('told', { level: level.id, at, said }))];
   }
   // Where a company first stands on a level: at the foot of each way down to it, and at each way in from outside.
   static arrivals(layout: DeepLayout, level: DeepLevel): string[] {

@@ -4,7 +4,7 @@ import { Draw } from '../land/draw';
 import { DeepHistory } from './deep-history';
 import { DeepRooms } from './deep-rooms';
 import { Stones } from './stones';
-import type { DeepLayout } from './deep-layout';
+import type { DeepLayout, DeepRoom } from './deep-layout';
 import type { DeepPurpose } from './deep-purposes';
 
 // The words a purpose gives its walled-up cache (data/generation/deep/<art>.json, cache): the room it is off, what
@@ -18,12 +18,20 @@ export type CacheWords = Record<string, string> & { role: string };
 // by tier alone, so that it is worth keeping and not only selling.
 export class DeepCache {
   static readonly q = JSON.stringify;
+  // The level it is on, by its index; and the room it is off, where the level has it.
+  static readonly level = 1;
+  static room(layout: DeepLayout, purpose: DeepPurpose): DeepRoom | undefined {
+    const words = this.words(purpose);
+    return words && layout.levels[this.level]?.rooms.find(r => r.role === words.role);
+  }
+  private static words(purpose: DeepPurpose): CacheWords | undefined {
+    return (purpose as DeepPurpose & { cache?: CacheWords }).cache;
+  }
   static lines(layout: DeepLayout, purpose: DeepPurpose,
     at: { values: Record<string, string>; key: string }): string[] {
-    const words = (purpose as DeepPurpose & { cache?: CacheWords }).cache;
-    const room = words && layout.levels[1]?.rooms.find(r => r.role === words.role);
+    const words = this.words(purpose), room = this.room(layout, purpose);
     if (!words || !room) { return []; }
-    const level = layout.levels[1]!, id = `${room.id}_cache`;
+    const level = layout.levels[this.level]!, id = `${room.id}_cache`;
     const filled = Object.fromEntries(Object.entries(words).map(([k, v]) => [k, DeepHistory.fill(v, at.values)]));
     return [...DeepRooms.section('cache', { ...filled, id, room: room.id, level: level.id }),
       ...this.kept(purpose, `${at.key}:cache`).map((kind, n) =>

@@ -145,7 +145,7 @@ describe('the page\'s reads of words', () => {
     const read = ['src/presentation/screen-economy.ts', 'src/presentation/narrator.ts', 'src/ui/combat-telling.ts']
       .map(f => readFileSync(join(root, f), 'utf8')).join('\n');
     for (const gone of ['static readonly updates', 'static update(text', 'Sentences.split(line.text)',
-      'reaches level \\d+', 'You know this level now\\b', 'damage\\b/.test(line.text)']) {
+      'reaches level \\d+', 'You know this floor now\\b', 'damage\\b/.test(line.text)']) {
       expect(read).not.toContain(gone);
     }
   });

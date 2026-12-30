@@ -15,6 +15,10 @@ Module world_passages "Passages, obstacles and the condition of things" {
   // From a place where the ways part, the place beside it that is nearer the way down, as the makers' own sign there
   // says (the deep sites': DeepTold): the way's row says so, to whoever has light to see the sign by.
   Relation leadsDeeper(place, place).
+  // A floor of a place laid out in floors (a level of a site): whoever leads there, and what is laid by there, its
+  // cache, by what tells that it is found: somebody who keeps it until they fall, a fact of its finding, or the room it
+  // lies in. The page says of each floor come to whether they are met or beaten and it is found (Floors, OR-13788).
+  Relation leadsFloor(group, place). Relation floorCache(entity, place).
   Relation connects(passage, place, place).
   Kind element.
   // What is let loose goes along the ways of the place, and dies away (OR-13580, DR-581). An author says how far an

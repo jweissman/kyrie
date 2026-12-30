@@ -6,6 +6,7 @@ import type { Note, Notes } from './notebook';
 import { Notebook } from './notebook';
 import { SheetApart } from './sheet-apart';
 import { SheetFacts } from './sheet-facts';
+import { Floors } from '../presentation/floors';
 import { Surfaces } from '../presentation/surfaces';
 import { Words } from '../presentation/words';
 
@@ -19,7 +20,8 @@ import { Words } from '../presentation/words';
 // asked after (DR-541); ended: under that, the aims met or past doing, which had stood over it, two pages of the
 // Spectrum down to what is still to do (OR-12475).
 export interface SheetPage {
-  id: string; ask: string; says: string[]; rows: Choice[]; list?: number; asked?: string[]; ended?: string[];
+  id: string; ask: string; says: string[]; rows: Choice[]; list?: number; asked?: string[]; floors?: string[];
+  ended?: string[];
   of?: string; back?: string;
   // The inventory and the particular thing in hand, inherited by its pages of acts.
   inventory?: { item?: string };
@@ -34,9 +36,9 @@ export interface SheetPage {
 export interface SheetAt { member?: string; page?: string; dream?: SheetPage['rehearsal'] }
 
 // A page before its rows are laid: what it asks, and the choices on it, those with others under them each a page.
-interface SheetAsk extends Pick<SheetPage, 'inventory' | 'study' | 'asked' | 'ended'> { ask: string; choices: Door[]; of?: string; says?: string[]; list?: number }
+interface SheetAsk extends Pick<SheetPage, 'inventory' | 'study' | 'asked' | 'floors' | 'ended'> { ask: string; choices: Door[]; of?: string; says?: string[]; list?: number }
 // A choice on a page, and what the page it opens tells, where that is more than its own note and about.
-type Door = Choice & Pick<SheetPage, 'inventory' | 'study' | 'asked' | 'ended'> & { says?: string[] };
+type Door = Choice & Pick<SheetPage, 'inventory' | 'study' | 'asked' | 'floors' | 'ended'> & { says?: string[] };
 
 // The menus of the sheets that are read over the scene (the character, the notes, the log), worked out for every
 // client: a client holds only which page of one is shown, and turns to another by its row (SheetMenu.turned). Options
@@ -136,6 +138,7 @@ export class SheetMenu {
     const asked = kept ? Notebook.all(notes).filter(n => n.kind === 'asked') : [];
     // And those ended, so that none goes from the page without a word (SeenThrough.aims).
     const ended = kept ? (screen.ended ?? []).map(e => `${e.how === 'met' ? 'Met' : 'Past doing'}: ${e.text}`) : [];
+    const floors = kept ? (screen.floors ?? []).toReversed().map(f => Floors.line(f)) : [];
     return [...deciding.slice(0, 1),
       ...m.sheet || things.length ? [{ id: 'carries', inventory: {}, label: `What ${m.name} carries`,
         tone: 'item' as const, children: things }] : [],
@@ -143,9 +146,9 @@ export class SheetMenu {
       ...m.sheet ? [{ id: 'read', study: 'abilities' as const, label: 'Abilities and qualities', tone: 'member' as const, children: this.read(m) }] : [],
       ...m.sheet && screen.party.some(p => p.hp > 0) ? [{ id: 'rehearsal', label: HeroPage.rehearse,
         tone: 'company' as const, children: [] }] : [],
-      ...aims.length || ended.length || asked.length ? [{ id: this.aims, label: Notebook.titles.matter,
+      ...aims.length || ended.length || asked.length || floors.length ? [{ id: this.aims, label: Notebook.titles.matter,
         tone: 'company' as const, says: aims.flatMap(n => this.aimed(n)), ...ended.length ? { ended } : {},
-        ...this.after(asked, aims.flatMap(n => this.noted(n))) }] : []];
+        ...floors.length ? { floors } : {}, ...this.after(asked, aims.flatMap(n => this.noted(n))) }] : []];
   }
   // What the company asked after, under the aims and by a heading of its own: four at most, the last asked first, and
   // the rest a page on (DR-541). over: the rows that stand before theirs.
@@ -203,7 +206,7 @@ export class SheetMenu {
     const list = p.list ?? (pack || rows.length > this.most ? rows.length : 0);
     pages.set(id, { id, ask: p.ask, says: p.says ?? [], ...p.of && { of: p.of },
       ...p.inventory && { inventory: p.inventory }, ...p.study && { study: p.study }, ...p.asked && { asked: p.asked },
-      ...p.ended && { ended: p.ended },
+      ...p.floors && { floors: p.floors }, ...p.ended && { ended: p.ended },
       ...back === undefined ? {} : { back }, ...list ? { list } : {},
       rows: [...rows, back === undefined ? this.scene : { ...this.scene, label: 'Back', command: `sheet:${back}` }] });
     for (const c of p.choices.filter(x => x.children)) {
@@ -213,7 +216,8 @@ export class SheetMenu {
   // What the page a choice opens asks, and the choices on it; over: the page it is on.
   private static opened(c: Door, over?: SheetAsk): SheetAsk {
     return { inventory: c.inventory ?? over?.inventory, study: c.study ?? over?.study,
-      ask: c.label.replace(/…$/, ''), of: c.id, choices: c.children!, ...c.asked && { asked: c.asked }, ...c.ended && { ended: c.ended },
+      ask: c.label.replace(/…$/, ''), of: c.id, choices: c.children!, ...c.asked && { asked: c.asked }, ...c.floors && { floors: c.floors },
+      ...c.ended && { ended: c.ended },
       says: c.says ?? [c.note, c.about].flatMap(s => s ? [Words.upper(s)] : []) };
   }
   // The page of a choice on a page: the way to it from the first.
@@ -223,7 +227,7 @@ export class SheetMenu {
     if (!c.children) { return c; }
     const row: Door = { ...c, command: `sheet:${page}` };
     delete row.children; delete row.about; delete row.says; delete row.inventory; delete row.study; delete row.asked;
-    delete row.ended;
+    delete row.ended; delete row.floors;
     return row;
   }
   // The page asked for, a door by its name alone wherever it is folded (Something else…); one no longer there (the

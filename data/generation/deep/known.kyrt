@@ -1,11 +1,17 @@
 # known: a level of a deep site told on first coming to it, its way deeper marked, and known as one way once walked.
 // A Kyr template (see src/world/kyr-template.ts). `known`, `told` and `deeper` are written by
 // src/world/deep/deep-told.ts from the level's own purpose, landmark and gate (data/generation/deep): {level} is the
-// level, {n} its number, {at} a room of it, {next} the room beside it that is nearer the way down; {name}, {said} and
-// {way} are its words, and {!sign} the makers' sign, quoted, naming rooms as Kyr does.
+// level, {n} its number, {at} a room of it, {next} the room beside it that is nearer the way down; {name} and {said}
+// are its words, {who} a leader there and {by} what tells that its cache is found (DeepFloors),
+// and {!sign} the makers' sign, quoted, naming rooms as Kyr does.
 --- known
-  // Kept in the Book, with what bars the way down.
-  Discovery {level}_known "Level {n}, {name}. {said}{way}".
+  // Kept in the Book. Who holds it and where the way down is are not told here: the floor's own row says so once the
+  // company has met them and found it (OR-13788).
+  Discovery {level}_known "Floor {n}, {name}. {said}".
+--- leads
+  Initially Assert leadsFloor({who}, {level}).
+--- cached
+  Initially Assert floorCache({by}, {level}).
 --- told
   // Told once, by the light the company first sees the level in, wherever it comes in from above or from outside.
   Observe {level}_told_{at} at {at} as sign when not benighted(party) and not knows(party, {level}_known) "{said}" teaches {level}_known.

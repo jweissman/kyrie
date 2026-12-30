@@ -48,7 +48,7 @@ export class ScreenCensus {
   // oracle).
   static readonly updates: readonly RegExp[] = [
     /\b(gains?|each gain) \d+ experience\b/, /\breaches level \d+\b/, /^[A-Z][\w’' -]* gains \d+ [^.]+\.$/,
-    /[−-]\d+ coin\b/, /\+\d+ coin\b/, /\bcoin \(\d+ now\)/, /^You know this level now\b/,
+    /[−-]\d+ coin\b/, /\+\d+ coin\b/, /\bcoin \(\d+ now\)/, /^You know this floor now\b/,
   ];
   static update(text: string): boolean { return this.updates.some(r => r.test(text)); }
   // A screen past these is crowded (the owner: "a screen shouldn't give you that much at once").

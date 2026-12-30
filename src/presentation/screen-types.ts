@@ -6,6 +6,7 @@ import type { QuarterRow } from './quarters';
 import type { Surface } from 'kyr-lang';
 import type { Counter } from './trade-model';
 import type { Danger } from './danger-sense';
+import type { FloorRow } from './floors';
 import type { CharacterSheet, Development, Recruit } from './character-sheet';
 import type { Face, Portrait } from '../ports/presentation-resources';
 import type { CardPicture } from '../ports/card-picture';
@@ -380,6 +381,8 @@ export interface Screen {
   // What the company asked after and has not been to see (Undertakings), the last asked first: the aim it is once
   // chosen, by its id and words; who told it, and what they said; and the action that chooses it, where it can be yet.
   askedAfter?: { id: string; text: string; told: string; follow?: string; places?: string[] }[];
+  // The floors of the dungeons come to, from the top, and what is known of each (Floors).
+  floors?: FloorRow[];
   // The leads, apart from the aims (US-07): what the company knows of work to be had and who to ask of it (a notice, a
   // cold chimney), not held until the one named is asked (see Undertakings.leads).
   leads?: { id: string; text: string; ask: string[] }[];

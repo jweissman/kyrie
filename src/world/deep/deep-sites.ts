@@ -21,6 +21,7 @@ import { DeepSounds } from './deep-sounds';
 import { DeepCache } from './deep-cache';
 import { DeepOrder } from './deep-order';
 import { DeepBelow } from './deep-below';
+import { DeepFloors } from './deep-floors';
 import { DeepForks } from './deep-forks';
 import { DeepTold } from './deep-told';
 import { DeepGuarded } from './deep-guarded';
@@ -88,6 +89,7 @@ export class DeepSites {
       ...this.keeper(purpose, layout), ...this.kept(purpose, layout),
       ...at.wooded ? DeepBelow.lines(purpose, layout, key) : [],
       ...DeepForks.lines(layout, content), ...DeepTold.lines(plan),
+      ...DeepFloors.lines(plan, { buried: !!at.wooded || !!at.buried }),
       ...at.tally ? this.priced(plan, at.tally) : [],
       // The first dungeon's two levels of serious resistance, each boss keeping a cache (OR-8900).
       ...at.wooded || at.buried ? DeepGuarded.lines(layout, content, { purpose, key }) : [],

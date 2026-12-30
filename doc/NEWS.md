@@ -139,6 +139,9 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
   almost nothing, and the dear things do little.
 - **The owner's ask of martial traditions for the monk** is ruled on (DR-629) and [proposed](design/2026-12-30-monk-traditions.md):
   a virtue as a beast's way of fighting, three to be tried in the laboratory first. None is built.
+- **A floor of the dungeon is said as a floor** (OR-13788, DR-618): the page's head has its number and name, and the aside
+  who leads there (not met yet, standing, or beaten), whether its cache is found, and where the way down is. The Book lists
+  every floor come to. It no longer names who holds the way down before they are met.
 
 ## Next to land
 

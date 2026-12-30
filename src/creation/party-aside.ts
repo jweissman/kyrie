@@ -5,6 +5,7 @@ import { LikenessFrames, type LikenessFrame } from '../presentation/likeness-fra
 import { AimSaid } from '../presentation/aim-said';
 import { Surfaces } from '../presentation/surfaces';
 import { Words } from '../presentation/words'; import { Hurt } from '../presentation/hurt';
+import { Floors, type FloorRow } from '../presentation/floors';
 import { FictionalTime } from '../time';
 import { Notebook } from '../frame/notebook';
 import type { Framed } from '../frame/rail-marks';
@@ -54,7 +55,9 @@ export interface AsideAim { label: string; text: string; linked?: string; opens?
 export interface AsideHex { drawn: HexDrawn; name: string; said: string; opens?: Choice }
 export interface AsideShown {
   id: 'aside'; name: string; when?: { hour: string; day: string };
-  members: AsideMember[]; followers: AsideFollower[]; facts: AsideFact[]; aim?: AsideAim; hex?: AsideHex;
+  // floor: in a dungeon, the floor they stand on and what they know of it (OR-13788).
+  members: AsideMember[]; followers: AsideFollower[]; facts: AsideFact[]; floor?: FloorRow; aim?: AsideAim;
+  hex?: AsideHex;
   foot: PageRow[];
 }
 // What the aside is made of: a frame of play, and its fight where there is one.
@@ -66,10 +69,10 @@ export class PartyAside {
     const foot = OpeningPages.foot(!!frame && !frame.ending, !!frame);
     if (!frame) { return { id: 'aside', name: this.named, members: [], followers: [], facts: [], foot }; }
     const screen = frame.screen, fight = frame.combat?.outcome ? undefined : frame.combat;
-    const shut = this.shut(frame), aim = this.aim(screen, shut);
+    const shut = this.shut(frame), aim = this.aim(screen, shut), floor = Floors.here(screen);
     return { id: 'aside', name: this.named, when: this.when(screen),
       members: screen.party.map(m => this.member(m, shut, fight)), followers: this.followers(screen),
-      facts: this.facts(screen),
+      facts: this.facts(screen), ...floor ? { floor } : {},
       ...aim ? { aim } : {}, ...screen.hex ? { hex: this.hex(screen, screen.hex, shut) } : {}, foot };
   }
   // The map of the land is opened from the hex it holds, and opening it changes no row of the page (DR-409).
@@ -148,6 +151,7 @@ export class PartyAside {
         + `${m.down ? `. ${m.down}` : ''}`),
       ...a.followers.map(f => `${f.name}, ${f.said}`),
       ...a.facts.map(f => `${f.label}: ${f.value}${f.note ? `, ${f.note}` : ''}`),
+      ...a.floor ? [Floors.line(a.floor)] : [],
       ...a.aim ? [`${a.aim.label}: ${a.aim.text}`] : [], ...a.hex?.said ? [a.hex.said] : []];
   }
   // The hex in a line: the places known in it, the nearest the middle first, and of each whether the company is there

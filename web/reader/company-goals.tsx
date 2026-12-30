@@ -1,3 +1,4 @@
+import { FloorView } from './floor-view';
 import type { Frame } from '../../src/creation/protocol';
 import { Notebook } from '../../src/frame/notebook';
 import { SheetMenu } from '../../src/frame/sheet-menu';
@@ -13,6 +14,7 @@ export class CompanyGoals {
     const screen = frame.screen, deeds = screen.deeds ?? [];
     const groups = frame.question?.books?.notes.groups ?? [], matters = groups.find(g => g.kind === 'matter')?.notes ?? [];
     const asked = groups.find(g => g.kind === 'asked')?.notes.slice(0, SheetMenu.told) ?? [];
+    const floors = (screen.floors ?? []).toReversed();
     return (
       <section className="company-goals" data-region="goals" aria-label="Goals and deeds">
         <section className="notes-aims"><h3>{Notebook.titles.matter}</h3>
@@ -23,6 +25,8 @@ export class CompanyGoals {
         {asked.length > 0 && <section className="notes-aims"><h3>{Notebook.titles.asked}</h3>
           <ul className="aims">{asked.map(n => <li key={n.id} className="aim-card">{Typography.curl(n.facts[0]!.text)}</li>)}</ul>
         </section>}
+        {floors.length > 0 && <section className="notes-aims" data-region="floors"><h3>{Notebook.titles.floor}</h3>
+          {floors.map(f => <FloorView.View key={f.id} floor={f} />)}</section>}
         {screen.ended && <section className="notes-aims"><ul className="aims ended">{screen.ended.map(e =>
           <li key={e.id} className="aim-card">{`${e.how === 'met' ? 'Met' : 'Past doing'}: `}{Typography.curl(e.text)}</li>)}</ul></section>}
         {deeds.length > 0 && <section className="deeds" data-region="deeds"><h3>Deeds</h3>

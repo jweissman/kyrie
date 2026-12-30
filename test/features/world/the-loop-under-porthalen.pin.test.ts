@@ -253,9 +253,9 @@ describe('the reference journey under Porthalen', () => {
       await walk.play(['~Up to the shaft head|To the shaft head', '~Out to the churchyard', '~landing at Porthalen',
         '~^Into the Stone Horn']);
       // Told by the company, and in words that name no way it may not have gone by (OR-10874).
-      expect(walk.said()).not.toMatch(/Below the first level\?/);
-      await walk.play(['~you have been below the first level']);
-      expect(walk.said()).toMatch(/Below the first level\?.* says Kynes/);
+      expect(walk.said()).not.toMatch(/Below the first floor\?/);
+      await walk.play(['~you have been below the first floor']);
+      expect(walk.said()).toMatch(/Below the first floor\?.* says Kynes/);
       expect(walk.holds('onTheHouse', 'region__s1_innkeeper', 'party')).toBe(true);
       // And with the spiders gone, the Hobb boy is let out to the quarry again.
       expect(walk.session.campaign.world.one('at', 'region__s1_u_hobb')).toBe('region__s1_u_pit');

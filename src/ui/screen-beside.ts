@@ -6,6 +6,9 @@ import type { KnownNames } from '../presentation/known-names';
 import { ChartModel } from '../presentation/chart-model';
 import { Itineraries } from '../presentation/itinerary';
 import { Quarters } from '../presentation/quarters';
+import { CampaignReading } from '../presentation/campaign-reading';
+import { Floors, type FloorsKnown } from '../presentation/floors';
+import { KnownWays } from '../presentation/known-ways';
 import { Undertakings } from '../presentation/undertakings';
 import { PlayerView, type PlayerSnapshot } from '../presentation/player-view';
 import { Owed } from '../narrative/owed';
@@ -35,10 +38,16 @@ export class ScreenBeside {
     const aims = Undertakings.shown(campaign, view.objectives ?? [], here);
     const charted = ChartModel.kept(world, view.actor, entities, { visited, here });
     return [{ purse: ScreenPurse.of(campaign, view.resources), knowledge: at.knowledge(view, world, names),
-      ...Deeds.seen(campaign, view), ...BondsShown.shown(campaign) }, { formations: at.formations(campaign),
+      ...Deeds.seen(campaign, view), ...BondsShown.shown(campaign),
+      ...Floors.shown(campaign.module, { here, visited, present: view.present,
+        read: ScreenBeside.floors.bind(ScreenBeside, campaign) }) }, { formations: at.formations(campaign),
       ...aims, ...Undertakings.askedAfter(campaign, aims.aims, o => PlayerView.aim(campaign, o)),
       ...Owed.shown(campaign), ...TalkWeight.shown(campaign, frame) }, charted,
     { ...Itineraries.shown(campaign, entities, charted.region), ...Quarters.shown(world, entities, here) }];
+  }
+  // What the floors come to are told from, read only where there are any.
+  private static floors(campaign: CampaignView): ReturnType<FloorsKnown['read']> {
+    return { ...CampaignReading.floors(campaign), ways: KnownWays.every(campaign), recall: CompanyRecall.of(campaign) };
   }
   // The town's plan, of the screen as it is laid (TownPlan reads its place, its ways and what is around it).
   static plan(screen: Screen, at: Pick<BesideAt, 'campaign' | 'entities' | 'world' | 'visited'>): Pick<Screen, 'plan'> {
@@ -46,7 +55,7 @@ export class ScreenBeside {
   }
   static readonly keys: readonly (keyof Screen)[] = ['purse', 'knowledge', 'formations', 'done', 'deeds', 'bonds',
     'objectives', 'aims', 'askedAfter', 'leads', 'paying', 'weighty', 'sought', 'leading', 'region', 'destinations', 'roads', 'around',
-    'overland', 'quarters', 'plan', 'chart', 'mapped'];
+    'overland', 'quarters', 'plan', 'chart', 'mapped', 'floors'];
   // A screen of its rows alone, each part beside them a field that throws when read, a copy of it (spread) included.
   static unbuilt(screen: Screen): Screen {
     const fields = Object.fromEntries(ScreenBeside.keys.map(k => [k, { enumerable: true, get: ScreenBeside.thrown }]));

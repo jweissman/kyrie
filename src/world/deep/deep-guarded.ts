@@ -2,7 +2,7 @@ import { Canon } from '../../canon/canon';
 import { KyrTemplates } from '../kyr-template';
 import { DeepBelow } from './deep-below';
 import { DeepCarried } from './deep-carried';
-import type { DeepLayout } from './deep-layout';
+import type { DeepLayout, DeepLevel } from './deep-layout';
 import type { DeepContent } from './deep-pacing';
 import type { DeepPurpose } from './deep-purposes';
 
@@ -57,11 +57,14 @@ export class DeepGuarded {
     const worth = own.get(kind) ?? (Canon.items[kind]?.category === 'treasure' ? Canon.items[kind]?.value ?? 0 : 0);
     return worth ? this.pays(worth) : 0;
   }
+  // How far one of the first two levels' own treasure falls short of a cache; nothing on any other.
+  static short(level: DeepLevel, contents: readonly DeepContent[], purpose: DeepPurpose): number {
+    return level.index < this.levels ? Math.max(0, this.cache - this.worth(contents, level.index, purpose)) : 0;
+  }
   static lines(layout: DeepLayout, contents: readonly DeepContent[], at: { purpose: DeepPurpose; key: string }):
     string[] {
-    return layout.levels.slice(0, this.levels).flatMap(level => {
-      const c = this.boss(contents, level.index), short = this.cache - this.worth(contents, level.index,
-        at.purpose);
+    return layout.levels.flatMap(level => {
+      const c = this.boss(contents, level.index), short = this.short(level, contents, at.purpose);
       if (!c || short <= 0) { return []; }
       const id = c.dwellers!.id, hoard = `${id}_hoard`;
       return [...KyrTemplates.group(DeepBelow.template, 'guarded', { id, room: c.room.id, hoard, within: level.id },
