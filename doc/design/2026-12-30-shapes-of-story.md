@@ -1,6 +1,7 @@
 # The shapes of story we have, and a table to draw them from
 
-A reading and a proposal of 30 December, for DR-628 (OR-13789 to OR-13791). The late draw, the value and the reason kept are built, with *The name asked for* as the first row; the other shapes are not.
+A reading and a proposal of 30 December, for DR-628 (OR-13789 to OR-13791). The late draw, the value and the reason kept are built, with the three rows of the slice: *The name
+asked for*, *Too late* (`came-after`) and *The year not cut* (`year-uncut`). The other shapes are not.
 
 **In short.** `data/situations` holds 70 situations of 17 shapes, and half of them are two shapes: the small pleasure and
 the companion's favour. A led life last night acted in one situation at the median. None is a betrayal, a night held

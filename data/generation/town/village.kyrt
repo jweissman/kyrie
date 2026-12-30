@@ -98,13 +98,14 @@
 // (data/situations/bricks.json, by the vault's ground), drawn as the company stands on its steps, by the world as it
 // stands; and one more after a second homecoming. {leader} is whoever keeps the way down from the deep's first floor and
 // {below} from its second, since of six led lives of a night that came to it a third time four had beaten the first by
-// then; {called} and {other} are two of the village.
+// then; {called} and {other} are two of the village; {thread} is
+// the smith's promise and whom it lies between, where the village has it (promise).
 --- under
   Stage {t}_under "what waits under the church" of any situation at {t}_crypt_vault when {t}_homes(party) >= 1 and at(party, {t}_crypt) {
-    floor bound to {t}_crypt. leader bound to {leader}. neighbour bound to {called}.
+    floor bound to {t}_crypt. leader bound to {leader}. neighbour bound to {called}.{!thread}
   }
   Stage {t}_under_again "what waits there after" of any situation at {t}_crypt_vault when {t}_homes(party) >= 2 and at(party, {t}_crypt) {
-    floor bound to {t}_crypt. leader bound to {below}. neighbour bound to {other}.
+    floor bound to {t}_crypt. leader bound to {below}. neighbour bound to {other}.{!thread}
   }
 // ---- Under the church: a few rooms, a fight near the stair, a prize past it, silver too heavy to carry all of, and a
 // broken wall into the deep under the woods ({w}). Each country draws one foe, one prize and one lot of silver from the

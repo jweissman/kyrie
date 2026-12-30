@@ -4,7 +4,7 @@
     "discriminator": "stakes",
     "groups": {
       "livelihood": ["false-tokens", "toll-dish"],
-      "legitimacy": ["false-tokens", "open-lock"],
+      "legitimacy": ["false-tokens", "open-lock", { "brick": "year-uncut", "on": ["grave"] }],
       "possession": ["pound-heifer"],
       "safety": [{ "brick": "name-asked", "on": ["grave"] }],
       "belonging": [{ "brick": "came-after", "on": ["grave"] }]

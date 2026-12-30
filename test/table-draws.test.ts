@@ -4,6 +4,7 @@ import { Bricks } from '../src/campaign/bricks';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { OverlayBundleSource } from '../src/campaign/overlay-bundle-source';
 import { ScenarioValues, type ScenarioValue } from '../src/campaign/scenario-values';
+import { StagedSituations } from '../src/campaign/staged-situations';
 import { TableDraws } from '../src/campaign/table-draws';
 import { WhyDraw } from '../src/cli/why-draw';
 import { Tiny } from './support/tiny';
@@ -148,6 +149,17 @@ describe('a situation drawn from a table', () => {
     expect(before.match(/would be drawn/g)).toHaveLength(1);
     await v.t.play('Ring for the sexton');
     expect(await told()).toContain('not bell: the company has not met the thread it carries on (word)');
+  });
+  it('carries on, in the library\'s own table, a role that is a fact, where its manifest says it carries one', async () => {
+    const read = async (path: string) => JSON.parse(await NodeBundleSource.shared.read(path)) as unknown;
+    type Table = { groups: Record<string, (string | { brick: string })[]> };
+    const { situation } = await read(Bricks.table) as { situation: Table };
+    const rows = [...new Set(Object.values(situation.groups).flat().map(r => typeof r === 'string' ? r : r.brick))];
+    type Told = { carries?: string; roles: Record<string, { type: string }> };
+    const carried = (await Promise.all(rows.map(id => StagedSituations.manifest(id, NodeBundleSource.shared))))
+      .map(m => m!.manifest as unknown as Told).filter(m => m.carries);
+    expect(carried.map(m => m.roles[m.carries!]?.type)).toEqual(carried.map(() => 'fact'));
+    expect(carried.length).toBeGreaterThan(0);
   });
   it('is refused at its line where no row of its table could stand there', async () => {
     await expect(Vault.start({ on: ' on sky' })).rejects.toThrow(/:\d+: Stage deep asks for any situation on sky, and none fits/);

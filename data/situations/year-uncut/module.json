@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "about": "The year not cut (OR-13790, DR-628, DR-650): two in the right, over a promise. Whoever was promised (owed) stands in the vault (home) before her mother's name, cut with no year. She has always known that her mother went alone without waking whoever gave their word (giver). To cut the year is to say that her mother is dead, and lets them off; to leave it open keeps the word owed, and somebody to wait for; or the company takes the word on itself, to go to where the mother went (far) after dark with a light, within three nights, and is held to it. The wall says how it was left. It carries on the world's own promise (word), and is drawn only where the company knows of it and it is still owed.",
+  "source": "situation.kyr",
+  "rules": ["core", "bonds"],
+  "globals": ["party"],
+  "imports": ["party", "home", "far", "giver", "owed", "word"],
+  "at": "home",
+  "order": "situation",
+  "stakes": ["legitimacy"],
+  "carries": "word",
+  "roles": {
+    "party": { "type": "group" },
+    "home": { "type": "place" },
+    "far": { "type": "place" },
+    "giver": { "type": "group", "conditions": ["able(giver)"] },
+    "owed": { "type": "group", "conditions": ["able(owed)", "not travelsWith(owed, party)"] },
+    "word": { "type": "fact", "conditions": ["stillOwed(word)", "doneBy(word, giver)", "doneTo(word, owed)"] }
+  }
+}
