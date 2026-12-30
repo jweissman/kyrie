@@ -4668,11 +4668,15 @@ _do without_ the hamburger or aside menu entirely". The lead's calls, which can 
 - **Neither is drawn in the Spectrum,** before play or in it, on a phone or at a desk. The screen has its whole width again.
 - **One page of the engine's has what they held,** in the machine's own rows: how the company stands (the hour, light, food,
   coin, the floor, the aim) as its words, and its four rows the company, the aims, the map where it is had, and Options.
-  It is come to from the page's own rows, and by Escape where nothing nearer is open. A new life is Options' there.
+  It is come to by Escape from a place at rest, by a press on the place's name, and by a row at the end of the place's own,
+  for whoever has no keys and has not thought to press a name. A new life is Options' there.
+- **The bar across the top goes too:** "ideally I'd like to get rid of that zone entirely and just take up the whole screen
+  real estate". The painting has the screen to its top edge, and where one is stands at the head of the words. Whatever a
+  template kept in the bar (the purse, a fight's round) goes to its words, or is shown to be said there already.
 - **Nothing is lost by it.** A spec goes through every row and fact of the aside (PartyAside) and comes to each by rows
   alone, so that what is added to the aside later is found missing here.
 - **The painted page keeps its aside** (DR-382). It is a shortcut there, and this is the proof of it.
 
 Trade-off: Options is a press further off in the Spectrum than it was. [The
 ask](architecture/mission-22/beta/asks/2026-12-30-spectrum-without-aside.md). Supersedes, in the Spectrum: DR-273, DR-382.
-Adds to: DR-006, DR-007, DR-105. Capability: IV-experience/spectrum.feature. Rows: OR-13795.
+Adds to: DR-006, DR-007, DR-105. Capability: IV-experience/spectrum.feature. Rows: OR-13795, OR-13796.
