@@ -1,4 +1,5 @@
 import { Kyrie } from '../../src/Kyrie';
+import { FantasyLives } from '../../src/campaign/fantasy-lives';
 import { HeadDrafts } from '../../src/campaign/head-drafts';
 import { Composition } from '../../src/world/compose/composition';
 import { ScreenReadings } from '../../src/world/screen-readings';
@@ -12,5 +13,6 @@ import { WorkerHeads } from './worker-heads';
 // and the catalog's abilities as its build lowered them (WorkerAbilities).
 HeadDrafts.built = new WorkerHeads();
 WorkerAbilities.given();
-Kyrie.boot({ realiser: Composition.realiser, readings: ScreenReadings.given, store: false });
+Kyrie.boot({ realiser: Composition.realiser, readings: ScreenReadings.given, lives: FantasyLives.domain,
+  store: false });
 BuiltAtlas.given();

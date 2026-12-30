@@ -1,5 +1,5 @@
 import type { CardPicture } from './card-picture';
-import type { CreatureStore } from '../creature-store';
+import type { Creature } from '../creature';
 import type { ItemCatalog } from '../item-catalog';
 import type { LandChart, Module, World } from 'kyr-lang';
 import { Installed } from './installed';
@@ -72,7 +72,7 @@ export interface Peopled {
   readonly canonless: boolean;
   readonly playerActor: string | undefined;
   readonly readout: { readonly seed: string; readonly inhabitants: Readonly<Record<string, readonly string[]>>;
-    readonly creatures: CreatureStore['live'] };
+    readonly creatures: readonly Creature[] };
   // The placements that may wait, each with its modules (PendingPlacements).
   readonly waits: readonly { id: string; modules: string[] }[] | undefined;
 }

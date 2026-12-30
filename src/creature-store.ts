@@ -1,12 +1,9 @@
 import { LooseItems, type LooseItem } from './loose-items';
 import { ItemOwners } from './item-owners';
-import { Creation } from './rules/creation';
-import { Traits } from './ports/traits';
-import { Spellcasting } from './rules/spellcasting';
-import { CreatureSchema, type Creature } from './creature';
+import { Lives, type LifeChange } from './ports/lives';
+import type { Creature } from './creature';
 import { CreatureLease } from './creature-lease';
 import { Equality } from './equality';
-import { SkyGifts } from './rules/sky-gifts';
 import { ItemCatalog } from './item-catalog';
 import { PlainCopy, type KindsMade } from 'kyr-lang';
 import { Config } from './ports/config';
@@ -63,10 +60,9 @@ export class CreatureStore {
     this.loose = new LooseItems(catalog, loose);
     for (const creature of creatures) { this.insert(creature); }
   }
-  // One kept from before every gift of a sign was given holds them all (SkyGifts.borne).
+  // Taken in as the lives installed have it (src/ports/lives.ts): sound, or refused.
   insert(creature: Creature) {
-    creature = SkyGifts.borne(Spellcasting.equip(PlainCopy.of(creature)));
-    CreatureSchema.validate(creature, this.catalog);
+    creature = Lives.domain.taken(PlainCopy.of(creature), this.catalog);
     if (this.records.has(creature.id)) { throw new Error(`Duplicate creature ${creature.id}`); }
     const owned = this.owned();
     if (creature.state.inventory?.some(i => owned.has(i.id) || this.loose.has(i.id))) { throw new Error('Item has multiple owners'); }
@@ -136,28 +132,16 @@ export class CreatureStore {
     this.leases.set(lease, [...ids]);
     return lease;
   }
-  // Advancement may change a creature's level, maximum health, spell slots and power points, raise its qualities by
-  // the points it spends (and by what a Manual endows, beside them), and add the feats it spends a feat on with the
-  // abilities they grant; nothing else may alter what was generated. A thing is of the kind it was, but for those whose
-  // state says they are now another (remade, StateKinds': OR-10601).
+  // What an act may make of a record is the lives' to say (LivesDomain.allowed). A thing is of the kind it was, but for
+  // those whose state says they are now another (remade, StateKinds': OR-10601).
   commit(lease: CreatureLease, next: Creature[],
-    options: { advancement?: boolean; endowed?: number; bestowed?: number;
-      remade?: ReadonlyMap<string, string> } = {}) {
+    options: LifeChange & { remade?: ReadonlyMap<string, string> } = {}) {
     const ids = this.leases.get(lease);
     if (!ids) { throw new Error('Encounter lease is closed'); }
     if (next.length !== ids.length || new Set(next.map(c => c.id)).size !== ids.length
       || next.some(c => !ids.includes(c.id))) { throw new Error('Encounter changed creature identities'); }
-    next.forEach(c => {
-      CreatureSchema.validate(c, this.catalog);
-      const previous = this.records.get(c.id)!;
-      if (!Equality.deep(CreatureStore.kept(c.base, options), CreatureStore.kept(previous.base, options))
-        || c.base.level < previous.base.level
-        || c.name !== previous.name || c.classId !== previous.classId || c.raceId !== previous.raceId
-        || c.backgroundId !== previous.backgroundId
-        || (options.advancement && !CreatureStore.spent(previous, c, options.endowed ?? 0, options.bestowed ?? 0))) {
-        throw new Error('Combat cannot replace generated characteristics');
-      }
-    });
+    const { domain } = Lives;
+    next.forEach(c => { domain.allowed(c, this.records.get(c.id)!, this.catalog, options); });
     this.owned().check(next, this.loose, options.remade);
     // A record the commit leaves as it was stays where it lies, and so does the revision: a watch's lease of everyone
     // under a lasting condition had written every record again, changed or not, and every group's facts were then
@@ -167,33 +151,6 @@ export class CreatureStore {
     this.owned().replace(changed.map(c => this.records.get(c.id)!), changed);
     changed.forEach(c => { this.write(structuredClone(c)); });
     this.revision++;
-  }
-  private static kept(base: Creature['base'], options: { advancement?: boolean }) {
-    if (!options.advancement) { return base; }
-    const qualities = Object.fromEntries(CreatureSchema.attributes.map(k => [k, 0]));
-    // A psion's power points are its spell slots (Spellcasting.points): a level gives more (a mystic resting at the
-    // shrine into its second level threw here, and every rest and lodging after it: OR-7367).
-    return { ...base, level: 0, maxHp: 0, maxSlots: [], maxMana: 0, abilities: [], ...qualities };
-  }
-  // Qualities only rise, and by no more than the points of advance spent; feats and perks are only added, one for
-  // each feat or perk spent (or a perk given for a deed: bestowed); abilities and traits only by what those feats
-  // grant and the calling brings at the levels gained.
-  private static spent(previous: Creature, next: Creature, endowed = 0, bestowed = 0): boolean {
-    const raised = CreatureSchema.attributes.map(k => next.base[k] - previous.base[k]);
-    const points = (previous.state.advances?.qualities ?? 0) - (next.state.advances?.qualities ?? 0);
-    const features = Creation.features(next.classId, previous.base.level, next.base.level);
-    const taken = (next.traits ?? []).filter(t => !(previous.traits ?? []).includes(t) && !features.traits.includes(t));
-    const feats = (previous.state.advances?.feats ?? 0) - (next.state.advances?.feats ?? 0);
-    const perks = (previous.state.advances?.perks ?? 0) - (next.state.advances?.perks ?? 0);
-    const takenFeats = taken.filter(t => Traits.of(t)?.category === 'feat');
-    const granted = new Set([...previous.base.abilities, ...features.abilities,
-      ...taken.flatMap(t => Traits.of(t)?.grants?.abilities ?? [])]);
-    return raised.every(n => n >= 0) && raised.reduce((a, b) => a + b, 0) <= Math.max(0, points) + endowed
-      && (previous.traits ?? []).every(t => next.traits?.includes(t)) && takenFeats.length <= Math.max(0, feats)
-      && taken.length - takenFeats.length <= Math.max(0, perks) + bestowed
-      && taken.every(t => ['feat', 'perk'].includes(Traits.of(t)?.category ?? ''))
-      && previous.base.abilities.every(a => next.base.abilities.includes(a))
-      && next.base.abilities.every(a => granted.has(a));
   }
   release(lease: CreatureLease) {
     const ids = this.leases.get(lease);

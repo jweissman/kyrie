@@ -1,7 +1,7 @@
-import { CreatureFacts } from './creature-facts';
+import { Lives, type Joined } from '../ports/lives';
 import { Environment } from './environment';
 import { QuietWatches } from './quiet-watches';
-import { Redeclared, type Joined } from './redeclared';
+import { Redeclared } from './redeclared';
 import { JoinedLives } from './joined-lives';
 import type { CampaignActor } from './definition';
 import type { Creature } from '../creature';
@@ -33,7 +33,7 @@ export class Projection {
     const dirty = this.dirty(world, actors, store), player = dirty.find(a => this.partly.has(a));
     const partly = player && { actor: player, ...this.partly.get(player)! };
     const relieved = this.relieved.size ? new Set(this.relieved) : undefined;
-    const projected = dirty.length ? CreatureFacts.project(world, dirty, store, { ...partly ? { partly } : {},
+    const projected = dirty.length ? Lives.domain.told(world, dirty, store, { ...partly ? { partly } : {},
       ...relieved ? { relieved } : {} }) : world;
     if (joined && Projection.oracle) { Projection.whole(world, projected, actors, store); }
     this.partly.clear(); this.relieved.clear();
@@ -66,7 +66,7 @@ export class Projection {
   static restored(world: World, actors: readonly CampaignActor[], store: CreatureStore,
     handed: { trusted?: boolean; settled?: boolean; projected?: readonly string[] }): Projection | 'stale' {
     if (handed.settled && handed.trusted) { return Projection.settled(world, actors, store, handed.projected); }
-    return CreatureFacts.saved(world, [...actors], store) === 'stale' ? 'stale' : Projection.settled(world, actors, store);
+    return Lives.domain.saved(world, [...actors], store) === 'stale' ? 'stale' : Projection.settled(world, actors, store);
   }
   // Whether each of these has the facts its creatures project, in this world as it stands: every one has been read,
   // and what has changed since, read now as the next refresh would read it, changes no fact.
@@ -91,14 +91,14 @@ export class Projection {
     // A module joined (an installation) reads again only those whose projection reads what it declares otherwise
     // (Redeclared); the facts it writes are found as any others are, by what differs.
     const joined = seen && seen.module !== world.module && seen.sameLine(world) && !QuietWatches.afresh
-      && !Projection.afresh ? Redeclared.between(seen.module, world.module, store.catalog) : undefined;
+      && !Projection.afresh ? Lives.domain.redeclared(seen.module, world.module, store.catalog) : undefined;
     const all = !seen || !seen.sameLine(world) || (seen.module !== world.module && (!joined || joined.all));
-    const touched = new Set((all ? [] : world.differing(seen, CreatureFacts.reads)).flatMap(c => c.args));
+    const touched = new Set((all ? [] : world.differing(seen, Lives.domain.reads)).flatMap(c => c.args));
     const moves = all ? [] : world.differing(seen, Projection.places), moved = new Set(moves.map(c => c.args[0]));
     // A place gone dark or lit, or its ground said, may be anyone's environment.
     const places = all || moves.some(c => c.name !== 'at');
     const records = store !== this.store || store.version !== this.revision;
-    const references = CreatureFacts.declared(world.module).references, dirty: CampaignActor[] = [];
+    const references = Lives.domain.bound(world.module), dirty: CampaignActor[] = [];
     const scan = { world, store, records, places, all, touched, moved, references, joined };
     // Where only facts were written (the actors, their records and every place's darkness and ground as they were),
     // only the actors those facts name, or who moved, are read again: of the country's hundreds of actors, a watch on
@@ -123,14 +123,14 @@ export class Projection {
   // what it would hold that the world does not, what the world holds that it would not, and none at all (same).
   static against(world: World, actors: readonly CampaignActor[], store: CreatureStore)
     : { missing: string[]; extra: string[]; same: boolean } {
-    const whole = CreatureFacts.project(world, [...actors], store), has = new Set(world.describe());
+    const whole = Lives.domain.told(world, [...actors], store), has = new Set(world.describe());
     const had = new Set(whole.describe());
     return { missing: [...had].filter(f => !has.has(f)), extra: [...has].filter(f => !had.has(f)),
       same: whole === world };
   }
   static afresh = false;
   private static whole(world: World, projected: World, actors: readonly CampaignActor[], store: CreatureStore) {
-    const whole = CreatureFacts.project(world, [...actors], store);
+    const whole = Lives.domain.told(world, [...actors], store);
     if (JSON.stringify(whole.view) !== JSON.stringify(projected.view)) {
       const was = new Set(projected.describe()), missed = whole.describe().filter(f => !was.has(f));
       throw new Error(`Projection: a module joined left ${missed.slice(0, 5).join('; ') || 'the order'} otherwise`);

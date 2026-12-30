@@ -1,5 +1,6 @@
 import type { Instance } from 'kyr-lang';
 import { Overlays } from '../overlays';
+import { Lives } from '../ports/lives';
 import { LookAnswers } from './look-answers';
 import { HerbRecipes } from './herb-recipes';
 import type { ItemCatalog } from '../item-catalog';
@@ -9,7 +10,7 @@ import type { ItemCatalog } from '../item-catalog';
 export class EngineDeclarations {
   // Among its campaign's kinds (kinds: the campaign's before it, none for the first).
   static declare(draft: { instance: Instance; imports: readonly string[] }, catalog: ItemCatalog) {
-    Overlays.declareGear(draft.instance, catalog); Overlays.declareWorth(draft.instance, catalog);
+    Lives.domain.outfits(draft.instance, catalog); Overlays.declareWorth(draft.instance, catalog);
     LookAnswers.declare(draft); HerbRecipes.declare(draft.instance, catalog);
   }
 }

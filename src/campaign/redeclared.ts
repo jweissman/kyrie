@@ -1,10 +1,11 @@
-import type { ArenaAbility, Module, World } from 'kyr-lang';
+import type { Module, World } from 'kyr-lang';
 import { CreatureFacts } from './creature-facts';
 import type { CampaignActor } from './definition';
 import type { Creature } from '../creature';
 import type { ItemCatalog } from '../item-catalog';
 import { PartyCapabilities } from '../rules/party-capabilities';
 import { DeclaredJoined } from './declared-joined';
+import type { Joined } from '../ports/lives';
 type Entity = Module['entities'][number];
 
 // What a module joined to the world's (an installation) changes of what a creature's projection reads of the module
@@ -21,10 +22,6 @@ type Entity = Module['entities'][number];
 //   - one who has, is granted, brings or could take up a capability it adds (the stars, for one who reads them);
 //   - one whose things, calling, people or binding to the world it declares otherwise.
 // Its own newcomers are projected anyway, never having been.
-export interface Joined {
-  all: boolean; company: boolean; remedies: ArenaAbility[]; capabilities: string[]; items: Set<string>;
-  callings: Set<string>; ancestries: Set<string>; references: Set<string>;
-}
 // Where an actor stands, as its projection reads it (see CreatureFacts.capabilities).
 interface Standing { world: World; catalog: ItemCatalog; environment?: string }
 export class Redeclared {

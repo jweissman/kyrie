@@ -3,6 +3,7 @@ import { SettingInstall } from './canon/setting-install';
 import { PresentationInstall } from './paintings/presentation-install';
 import { Config, type KyrieConfig } from './ports/config';
 import { Installed, type Carrier } from './ports/installed';
+import type { LivesDomain } from './ports/lives';
 import { Realiser, type RealiserDomain } from './ports/realiser';
 import { PresentationResources, type WorldReadings } from './ports/presentation-resources';
 
@@ -20,6 +21,8 @@ import { PresentationResources, type WorldReadings } from './ports/presentation-
 //   runtime's root reaching each other: the roots' boots give it, src/boot/node-boot.ts, web's worker and pages);
 //   what the screen reads of the world's own making, where the root gives it (ScreenReadings, OR-8590), for the same
 //   reason;
+//   the lives of the d20 game (src/ports/lives.ts: how somebody is made and what the world is told of them), where the
+//   root gives them (FantasyLives, DR-642), for the same reason; none, and no campaign of the fantasy rules begins;
 //   the installation carried through awaits, where the process has a carrier (Node's and Bun's AsyncLocalStorage);
 //   the parse store kept on disk, where the process has one.
 // A second boot returns the Kyrie booted. A root leaves out what it has none of: the browser has no carrier and keeps
@@ -34,10 +37,12 @@ export interface KyrieBoot {
   realiser?: RealiserDomain;
   // What the screen reads of the world's own making (ScreenReadings.given); none, the screen's plain readings.
   readings?: WorldReadings;
+  // The lives of whoever is in a world (FantasyLives.domain).
+  lives?: LivesDomain;
   // The parse store, opened once the configuration is read (it says whether one is kept); false, none.
   store?: false | (() => ParseStorage | undefined);
 }
-export type BootPart = 'config' | 'setting' | 'paintings' | 'realiser' | 'readings' | 'carrier' | 'store';
+export type BootPart = 'config' | 'setting' | 'paintings' | 'realiser' | 'readings' | 'lives' | 'carrier' | 'store';
 export class Kyrie {
   private static done = false;
   // What the boot did, in its order: once, however many times it is asked.
@@ -53,6 +58,7 @@ export class Kyrie {
     PresentationInstall.install(); this.parts.push('paintings');
     if (o.realiser) { Realiser.provide(o.realiser); this.parts.push('realiser'); }
     if (o.readings) { PresentationResources.provide({ readings: o.readings }); this.parts.push('readings'); }
+    if (o.lives) { Installed.provide('lives', o.lives); this.parts.push('lives'); }
     if (o.carrier) { Installed.carriedBy(o.carrier); this.parts.push('carrier'); }
     if (o.store) { ParseCache.store ??= o.store(); this.parts.push('store'); }
     return this;

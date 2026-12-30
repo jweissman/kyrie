@@ -88,7 +88,6 @@ wrap(ModuleNamespace.prototype, 'draft', 'ModuleNamespace.draft');
 wrap(ModuleInstallations, 'prepare', 'ModuleInstallations.prepare (join)');
 wrap(ModuleInstallations, 'populate', 'ModuleInstallations.populate');
 wrap(ModuleInstallations, 'check', 'ModuleInstallations.check (whole)');
-wrap(ModuleInstallations, 'creature', 'ModuleInstallations.creature');
 wrap(CreatureFacts, 'project', 'CreatureFacts.project');
 wrap(CreatureFacts, 'initialize', 'CreatureFacts.initialize');
 wrap(Projection.prototype, 'refresh', 'Projection.refresh');

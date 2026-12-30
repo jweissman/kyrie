@@ -1,7 +1,8 @@
 # A world with no fantasy rules, on the runtime as it is
 
 A reading of 30 December, for OR-13893 (DR-636): what the runtime's knot with the creature is, what of it a world with no
-hit points still needs, and the smallest cut. Nothing here is built.
+hit points still needs, and the smallest cut. The cut was then built the same day (DR-642): the last part says how it
+came out, and the rest stands as it was read.
 
 **In short.** A world of two rooms, a lane and a lamp, on a kernel of 22 lines with no hit point, class or spell in it, is
 begun, walked, saved, restored and replayed the same by today's `src/campaign`. No file of it was changed for the trial:
@@ -85,8 +86,19 @@ fourteen makers go behind the port, which I have not worked out file by file.
 **What it will not do.** It takes no time or memory from the type check. A campaign that names no rules is worth having for
 what can be built on it, and the check is mended by other means (OR-13822).
 
-## For the lead
+## As built
 
-- Is the port and the spec wanted now, as one piece? I would build those two, steps 1 to 3, and stop.
-- The eleven files of what an act does to a body are neither the runtime nor a rules package that knows no campaign. They
-  are the join of the two, and stay Kyrie's. If that is wrong, the roster needs a third name.
+- **The port is `src/ports/lives.ts`.** It names no type of the campaign's (OR-13892). Each root's
+  boot gives it the d20 game's answers (`src/campaign/fantasy-lives.ts`); with none given, somebody is plain
+  (`src/ports/plain-lives.ts`).
+- **It is not asked whether one lives.** Nothing but the d20 facts asked that apart from what the world is told, so the
+  world is told, and that is all.
+- **The tiny world needs less than the trial did.** Nothing is replaced, and no gold, sky or `slain` is declared. Two ports
+  answer it, for the vocabulary and an empty catalog of things; the callings, the rule constants and the tables a person is
+  made by are not asked.
+- **It still reads four words its kernel has not:** `following`, `strikes`, `terrain`, `unlit`. The spec keeps the list.
+- **The counts:** 55 files of the campaign name the rules, for 68, and 31 by value, for 43. Twelve of each were the plain
+  helpers', now counted as the runtime's. The rules reach seven files fewer, the creature store among them: one type in
+  one port had brought them in.
+- **The record still has the d20 game's shape.** A plain somebody has six scores of nought, because the runtime's types
+  know no other record.

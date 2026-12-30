@@ -66,7 +66,7 @@ Three things in this table surprise newcomers:
 - **The composition root is a client.** `src/Kyrie.ts` is the one composition root. `Kyrie.boot()` gives, once and
   in order, the configuration, the setting's parts (`src/canon/setting-install.ts`), the paintings
   (`src/paintings/presentation-install.ts`), the realiser, what the screen reads of the world's making
-  (`ScreenReadings`), the async installation carrier and the parse store. The roots that call it are
+  (`ScreenReadings`), the d20 game's lives (`FantasyLives`), the async installation carrier and the parse store. The roots that call it are
   `src/boot/node-boot.ts` (terminal, scripts, and specs through `src/boot/preload.ts` and `bunfig.toml`),
   `web/engine/worker-boot.ts` and `web/page-boot.ts`. Shared code never imports `Kyrie`
   (`test/small/kyrie-boot.test.ts`).

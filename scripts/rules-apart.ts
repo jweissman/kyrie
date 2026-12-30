@@ -14,6 +14,10 @@ export interface Import { to: string; type: boolean }
 export class RulesApart {
   static readonly home = 'src/rules/';
   static readonly runtime = 'src/campaign/';
+  // Plain helpers the rules use too, the runtime's own: draws by key, expressions, the cost tally, the configuration,
+  // the installation. The runtime names them with no rule named.
+  static readonly helpers: ReadonlySet<string> = new Set(['costs', 'equality', 'frozen', 'ports/config', 'ports/installed',
+    'rules/expressions', 'rules/random-streams'].map(f => `src/${f}`));
   private static readonly named =
     /(?:^|[;\n}])\s*(?:import|export)\s+(type\s)?((?:[^'";]|\/\/[^\n]*\n)*?)from\s*'(\.[^']+)'/g;
   // What a file's text imports: a type where the whole import is one, or each name in it, or it is import('…').Name.
@@ -53,7 +57,7 @@ export class RulesApart {
   static beside(set = this.set()): string[] { return [...set].filter(f => !f.startsWith(this.home)).sort(); }
   // The campaign's files that name the rules, each with what it uses of them by more than a type.
   static census(set = this.set()): Record<string, string[]> {
-    const modules = new Set([...set].map(f => f.replace(/(\/index)?\.tsx?$/, '')));
+    const modules = new Set([...set].map(f => f.replace(/(\/index)?\.tsx?$/, '')).filter(m => !this.helpers.has(m)));
     return Object.fromEntries(this.files(this.runtime).flatMap(file => {
       const of = this.imports(file, this.read(file)).filter(i => modules.has(i.to.replace(/\/index$/, '')));
       return of.length ? [[file, [...new Set(of.filter(i => !i.type).map(i => i.to))].sort()] as const] : [];

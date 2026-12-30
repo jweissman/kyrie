@@ -4,12 +4,13 @@
 // install loads them (ModuleBundle.load). Each module's seed is RandomStreams.key(world seed, 'module', <the Kyr
 // module's own id>, request.randomIdentity ?? ''); every drawn country's Kyr module is `Module region …`, and no
 // request sets randomIdentity, so the seeds come out equal. Then the people both countries hold by the same local id
-// are made as an install makes them (ModuleInstallations.creature, from entry.seed) and their bodies compared.
+// are made as an install makes them (Lives' maker, from entry.seed) and their bodies compared.
 //   bun scripts/review-2026-11/seeds.ts [seed=a1]
 import { ItemCatalog } from '../../src/item-catalog';
 import { NodeBundleSource } from '../../src/campaign/node-bundle-source';
 import { ModuleBundle } from '../../src/campaign/module-bundle';
-import { ModuleInstallations } from '../../src/campaign/module-installations';
+import { Lives } from '../../src/ports/lives';
+import type { Creature } from '../../src/creature';
 import { WorldAssembler } from '../../src/world/world-assembler';
 import type { InstalledModule } from '../../src/campaign/definition';
 import { CanonVocabulary } from '../../src/canon/canon-vocabulary';
@@ -31,7 +32,7 @@ console.log(`${b.rid} (${b.name}) seed ${b.draft.seed}`);
 console.log(`module seeds equal: ${a.draft.seed === b.draft.seed}`);
 class Seeds {
   static local(id: string, rid: string): string { return id.slice(rid.length + 2); }
-  static body(c: ReturnType<typeof ModuleInstallations.creature>): string {
+  static body(c: Creature): string {
     return JSON.stringify({ str: c.base.strength, dex: c.base.dexterity, con: c.base.constitution,
       int: c.base.intelligence, wis: c.base.wisdom, cha: c.base.charisma, hp: c.state.hp });
   }
@@ -47,8 +48,8 @@ for (const mine of a.draft.instance.campaign!.creatures) {
   if (!other) { continue; }
   compared++;
   if (mine.seed!.replace(a.rid, '') === other.seed!.replace(b.rid, '')) { same++; }
-  const ca = ModuleInstallations.creature(ItemCatalog.canon, mine),
-    cb = ModuleInstallations.creature(ItemCatalog.canon, other);
+  const ca = Lives.domain.maker().make(ItemCatalog.canon, mine),
+    cb = Lives.domain.maker().make(ItemCatalog.canon, other);
   const sameContext = mine.context.raceId === other.context.raceId && mine.context.classId === other.context.classId;
   if (sameContext && body(ca) === body(cb)) {
     alike++;

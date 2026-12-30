@@ -4622,6 +4622,21 @@ can be taken back:
 Source: [the ask](architecture/mission-22/beta/asks/2026-12-30-packages-further.md). Adds to: DR-521, DR-636, DR-640.
 Capability: VI-platform/testing.feature. Rows: OR-13822, OR-13820, OR-13891, OR-13893.
 
+### DR-642 · The runtime asks for lives by one port, and what an act does to a body stays Kyrie's · 2026-12-30 · active
+
+- **One port for lives** (`src/ports/lives.ts`): how somebody is made, whether their record is sound, and what the world
+  is told of them. The runtime keeps the record, and what is in it is the domain's. With none installed, somebody is a
+  name, alive and able to act.
+- **The d20 game's answers are what they were,** given by each root's boot beside the realiser. An installation that makes
+  creatures and gives no lives is refused, since its people would be unchecked.
+- **What an act does to a body is neither package's.** The eleven files that join the runtime to the rules (spells in the
+  field, items used, a plane's laws, the facts of a creature) stay in Kyrie. The roster gets no third name for them.
+- **A world with no rules is a spec** (`test/world-with-no-rules`): whatever new thing the runtime asks of a body
+  turns it red.
+
+Source: [the reading](design/2026-12-30-a-world-with-no-rules.md), and the lead's answer to it. Adds to: DR-636.
+Capability: VI-platform/layers.feature. Rows: OR-13893, OR-13892.
+
 ### DR-645 · A fight left to the company drinks the potion it carries, once one of them is badly hurt · 2026-12-30 · active
 
 A turn fought for the company used up nothing that it carried, and neither did the fights its reckoning plays. So a

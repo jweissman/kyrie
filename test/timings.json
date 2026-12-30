@@ -3202,6 +3202,7 @@
     "test/floor-plans.test.ts": 3600,
     "test/came-after.test.ts": 4500,
     "test/year-uncut.test.ts": 6000,
-    "test/typecheck.test.ts": 6000
+    "test/typecheck.test.ts": 6000,
+    "test/world-with-no-rules.test.ts": 1500
   }
 }

@@ -28,8 +28,9 @@ class Asked {
       'catalog', 'abilities', 'traits', 'callings', 'effects'] as const;
     const domain: Record<string, unknown> = { id };
     for (const part of parts) { domain[part] = this.spied(id, part, Installed.current()[part] as object); }
-    // The rule constants are numbers, not questions: given as they are.
+    // The rule constants are numbers, not questions, and the lives ask the parts above: given as they are.
     domain.ruleConstants = FantasyRules.ruleConstants;
+    domain.lives = Installed.current().lives;
     if (greySleep) {
       const own = domain.conditions as { condition(id: string): Condition | undefined };
       const asked = own.condition.bind(own);

@@ -6,17 +6,13 @@ import { ModuleWriter, type Instance, type Module, type Signature, World,
 import { ModuleNamespace, type ModuleDraft } from './module-namespace';
 import type { CampaignActor, CampaignDefinition, CampaignInstance, InstalledModule } from './definition';
 import { CreatureStore } from '../creature-store';
-import type { ItemCatalog } from '../item-catalog';
 import { Membership } from './membership';
 import { ClockShift } from './clock-shift';
-import { CreatureFacts } from './creature-facts';
-import { Content } from '../content';
+import { Lives } from '../ports/lives';
 import { InstalledInstance } from './installed-instance';
-import type { Creature } from '../creature';
 import { VenturingSurveys } from './venturing-surveys';
 import { ModuleExtension } from './module-extension';
 import { CompanyFirst } from './company-first';
-import { CompanyChoices } from './company-choices';
 import { EngineDeclarations } from './engine-declarations';
 import type { CreatureGenerationContext } from '../content';
 import { JoinedCheck } from './joined-check';
@@ -65,14 +61,14 @@ export class ModuleInstallations {
     const actors = next.campaign!.actors.filter(a => !had.has(a.id));
     const added = next.campaign!.creatures.filter(c => !held.has(c.id));
     const catalog = CreatureStore.catalogOf(next.module.catalog);
-    const store = creatures.with(catalog, added.map(entry => this.creature(catalog, entry)),
+    const store = creatures.with(catalog, added.map(entry => Lives.domain.maker().make(catalog, entry)),
       part ? next.campaign!.creatures.map(c => c.id) : undefined);
     const world = next.live;
     // And, for the whole of a head (ModuleExtension), the head's people whose purse the whole's own first facts give
     // (an Initially the head did not hold): taken in as a newcomer's is.
     const whole = draft?.whole ? ModuleExtension.purses(draft) : undefined;
     const purses = whole ? next.campaign!.actors.filter(a => had.has(a.id) && whole.has(a.id)) : [];
-    CreatureFacts.initialize(world, [...actors, ...purses], store);
+    Lives.domain.endowed(world, [...actors, ...purses], store);
     const outcomes = new Set(prior?.outcomes ?? []), goals = new Set(prior?.actors.flatMap(a => a.goals) ?? []);
     for (const o of next.campaign!.outcomes) { if (!outcomes.has(o)) { world.test(o.predicate); } }
     for (const actor of next.campaign!.actors) {
@@ -82,13 +78,6 @@ export class ModuleInstallations {
       }
     }
     return { actors, store, world };
-  }
-  // A creature a campaign's definition declares, made from its own seed (or, with none, the campaign's), with its gold.
-  static creature(catalog: ItemCatalog, entry: CampaignDefinition['creatures'][number], content?: Content): Creature {
-    const maker = entry.seed ? new Content(entry.seed) : content ?? new Content(entry.seed!);
-    const creature = maker.createCreature(catalog, entry.id, entry.context, entry.seed ? 'self' : entry.id);
-    creature.state.gold += entry.gold;
-    return creature;
   }
   // What two installations both declare is kept once. Definitions are never changed after they are joined, so the
   // result shares them rather than copying. Shared definitions all come from one edition of the rules, and a module's
@@ -158,7 +147,7 @@ export class ModuleInstallations {
     if (draft.heads) { return; }
     const catalog = CreatureStore.catalogAmong(kinds, draft.instance.module.catalog);
     if (at.party && draft.instance.campaign!.actors.some(a => a.player)) {
-      CompanyChoices.apply(draft, at.party, at.canonless, catalog);
+      Lives.domain.chosen(draft, at.party, at.canonless, catalog);
     }
     EngineDeclarations.declare(draft, catalog);
   }
@@ -300,9 +289,9 @@ export class ModuleInstallations {
     const joining = base?.live ? base.live.withModule(module) : new World(module, base?.world);
     if (base?.live) { RuleWakes.joined(base.live.module, module); }
     RoleRequirements.validate(draft.roles ?? [], module, joining, id => this.entity(module, id));
-    if (!module.entities.some(e => e.id === 'gold' && e.type === 'good')
-      || !module.entities.some(e => e.id === 'clock' && e.type === 'clock')) {
-      throw new Error('Campaign rules require shared gold and clock entities');
+    const needs = [...Lives.domain.needs, { id: 'clock', type: 'clock' }];
+    if (!needs.every(n => module.entities.some(e => e.id === n.id && e.type === n.type))) {
+      throw new Error(`Campaign rules require shared ${needs.map(n => n.id).join(' and ')} entities`);
     }
     const installed = VenturingSurveys.add(module, joining.apply(incoming.module.initial, true));
     if (checked) { this.check(module, installed); }

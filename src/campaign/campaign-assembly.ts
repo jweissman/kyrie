@@ -2,7 +2,7 @@ import { HeadDrafts } from './head-drafts';
 import type { BundleSource } from './bundle-source';
 import { Campaign } from './campaign';
 import { CanonInstall } from './canon-install';
-import { CompanyChoices } from './company-choices';
+import { Lives } from '../ports/lives';
 import { EngineDeclarations } from './engine-declarations';
 import type { Assembly } from './load-cache';
 import { ModuleBundle, type BundleRequest, type CampaignManifest } from './module-bundle';
@@ -163,7 +163,7 @@ export class CampaignAssembly {
     at: { party?: CreatureGenerationContext[]; canonless: boolean }): InstalledInstance {
     const catalog = ModuleInstallations.catalogAmong(base?.module.catalog, draft.instance.module.catalog);
     if (at.party && draft.instance.campaign!.actors.some(a => a.player)) {
-      CompanyChoices.apply(draft, at.party, at.canonless, catalog);
+      Lives.domain.chosen(draft, at.party, at.canonless, catalog);
     }
     EngineDeclarations.declare(draft, catalog);
     return ModuleInstallations.prepare(base, draft, 0, false);
