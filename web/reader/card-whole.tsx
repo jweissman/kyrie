@@ -9,7 +9,7 @@ import { Typography } from '../../src/presentation/typography';
 // as a cell chosen on the map is: nothing is done in the world and the engine is asked nothing. It is put away by the
 // frame's ordinary ways back: Escape (or Backspace), or a press anywhere on it. Nothing moves in or out of it.
 export class CardWhole {
-  private static shown: { picture: CardPicture; name: string } | undefined;
+  static shown: { picture: CardPicture; name: string } | undefined;
   private static readonly heard = new Set<() => void>();
   static open(picture: CardPicture, name: string): void { CardWhole.shown = { picture, name }; CardWhole.told(); }
   static close(): void { CardWhole.shown = undefined; CardWhole.told(); }

@@ -152,7 +152,7 @@ export class PlayerView {
     if (!campaign.running) { return []; }
     return campaign.within(() => this.list(campaign, campaign.offeredOf(schemas) ?? []));
   }
-  private static list(campaign: CampaignView, offered: readonly Operator[]) {
+  static list(campaign: CampaignView, offered: readonly Operator[]) {
     const world = campaign.world, unnamed = Masked.unnamed(world), actor = campaign.playerActor ?? '';
     const here = ChoiceWording.here(campaign), who = CampaignReading.player(campaign);
     // Nothing can be done to someone the company does not see.

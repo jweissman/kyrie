@@ -9,7 +9,7 @@ import { Tiny } from '../support/tiny';
 // What an act and its page ask is read of what the act touched, never of everything there is (OR-13572 to OR-13575):
 // counted here by what is gone through, never by the milliseconds. A boy waits for word of his dog, and there are
 // a dozen aims that the company does not hold.
-type Rows = Parameters<(typeof TalkWeight)['aiming']>[1];
+type Rows = Parameters<typeof TalkWeight.aiming>[1];
 const world = `Place yard "the yard" is room outdoors. Place barn "the barn" is room.
   Passage gate "the gate" is path between yard and barn.
   Relation found(group). Relation told(group). ${Array.from({ length: 12 }, (_, i) =>
@@ -52,7 +52,7 @@ describe('what an act and its page ask', () => {
   it('tries no aim for a question that changes nothing, and for another only as far as the aim it gives', () => {
     const when = new Set((t.campaign.module.objectives ?? []).map(o => o.when)), tried = spyOn(World.prototype, 'test');
     const row = (success: Change[]) => [{ choice: { id: 'asked' }, action: { success } }] as unknown as Rows;
-    const given = (rows: Rows) => TalkWeight['aiming'](t.campaign, rows).length;
+    const given = (rows: Rows) => TalkWeight.aiming(t.campaign, rows).length;
     const tries = () => tried.mock.calls.filter(([p]) => when.has(p)).length;
     expect([given(row([])), tries()]).toEqual([0, 0]);
     const lost = (t.campaign.module.objectives ?? []).find(o => o.id.endsWith('o3'))!.when as Change['call'];
@@ -60,7 +60,7 @@ describe('what an act and its page ask', () => {
     expect(tries()).toBeLessThan(6);
   });
   it('goes through no creature written to when none was since the copy was taken', () => {
-    const creatures = t.campaign['creatures'], copy = creatures.held(), asked = spyOn(Map.prototype, 'get');
+    const creatures = t.campaign.creatureStore, copy = creatures.held(), asked = spyOn(Map.prototype, 'get');
     const moved = creatures.moved(copy), gone = asked.mock.calls.length;
     asked.mockRestore();
     expect([moved, gone]).toEqual([[], 0]);

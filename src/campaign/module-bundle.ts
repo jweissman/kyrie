@@ -412,7 +412,7 @@ export class ModuleBundle {
   static load(...a: Parameters<typeof ModuleBundle.loading>): Promise<ModuleDraft> {
     return Costs.timed('install', () => ModuleBundle.loading(...a), { id: a[0].id });
   }
-  private static async loading(request: BundleRequest, options: {
+  static async loading(request: BundleRequest, options: {
     seed: string; installed?: InstalledModule[]; elapsed?: number; names?: readonly string[]; party?: number;
     canonless?: boolean; kinds?: Module['catalog']; vocabulary: VocabularyContext;
     // The campaign's module as it stands, for a part of one installed (request.under) to be compiled against.

@@ -1583,6 +1583,8 @@
     "test/small/place-ids.test.ts": 77,
     "test/small/kept-time.test.ts": 27,
     "packages/kyr-cartographer/test/plan-holds.test.ts": 61,
-    "test/small/place-print.test.ts": 117
+    "test/small/place-print.test.ts": 117,
+    "test/small/hidden-types.test.ts": 19,
+    "test/small/rules-apart.test.ts": 48
   }
 }

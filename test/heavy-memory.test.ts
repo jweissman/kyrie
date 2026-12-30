@@ -30,6 +30,7 @@ describe('a heavy run where the memory is gone', () => {
     available(3);
     expect(await child.exited).toBe(0);
     expect(ran()).toEqual(['waited']);
+    expect(readFileSync(join(dir, 'heavy.log'), 'utf8')).toMatch(/^\S+T\S+ [2-9] \S+ sh -c echo waited/);
     expect(await said).toMatch(/waiting: 1024 MB of memory available, and this run may take 2048 MB\n/);
     expect(await said).toMatch(/waiting still: [^\n]*What holds the most:\n +\d+ MB +\d+ \S/);
   }, 20000);
@@ -55,6 +56,6 @@ describe('a heavy run where the memory is gone', () => {
 describe('the whole tree\'s typecheck and lint', () => {
   it('take a slot by themselves', () => {
     const { scripts } = JSON.parse(readFileSync('package.json', 'utf8')) as { scripts: Record<string, string> };
-    expect(['typecheck', 'lint', 'lint:fix'].filter(s => !scripts[s]!.startsWith('scripts/machine/heavy.sh '))).toEqual([]);
+    expect(['typecheck', 'lint', 'lint:fix'].filter(s => !/^(KYRIE_HEAVY_MAX=3G )?scripts\/machine\/heavy\.sh /.test(scripts[s]!))).toEqual([]);
   });
 });

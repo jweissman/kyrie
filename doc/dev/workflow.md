@@ -87,7 +87,8 @@ own, in `~/.config/kyrie/play-server.json`, never in the repository:
 
 | Command | What it runs | About |
 |---|---|---|
-| `bun run check:fast` | under heavy.sh, the root's typecheck and then at once the rest: `bun scripts/haystack.ts verify` (section 6), the page's typecheck, `lint:fast` (eslint over the files changed against origin/main), and the ultrafast specs. The typechecks are of what changed since the last ([typecheck-fast.ts](../../scripts/typecheck-fast.ts)) | 7 to 15 s, 2.2 GB; a declaration many files read changed, or a tree with nothing kept, 20 to 30 s and 3.4 to 4 GB |
+| `bun run check:fast` | under heavy.sh, the typecheck and then at once the rest: `bun scripts/haystack.ts verify` (section 6), `lint:fast` (eslint over the files changed against origin/main), and the ultrafast specs | 7 to 15 s, 2.2 GB; a declaration many files read changed, or a tree with nothing kept, 20 to 30 s more |
+| `bun run typecheck` | the whole tree by its parts, by tsgo, in a slot ([typecheck.ts](../../scripts/typecheck.ts), OR-13822): each package, the sources with the page, the tools, the specs, each reading those beneath it by their declarations and checked again only where a change reaches it. `bun scripts/typecheck.ts packages/kyr-lang` checks a package alone. The night's is `typecheck:tsc` | a second or two after an edit, 0.8 GB; with nothing kept 22 to 27 s, 2.5 GB |
 | `scripts/machine/heavy.sh bun run test:small` | a budget's worth of `test/small/` and `packages/*/test/`: the cheapest by their warm times ([small-warm.json](../../test/small-warm.json)) until 50 s of a CI runner's time are spent, with every one changed since main or not yet timed, in three `--no-isolate` processes ([small-lane.ts](../../scripts/small-lane.ts), DR-412); its last line counts what it left to CI | a minute, beside two other heavy runs |
 | `scripts/machine/heavy.sh bun run test:small:all` | every one, minus the quarantine, as CI runs them in two parts; here only to chase a red | 9 min |
 | `bun test test/small/gold-contract.test.ts` | one spec | seconds |
@@ -166,7 +167,7 @@ It runs on a push to main (except a push touching `assets/bg/**` alone), on a pu
 
 | Job | What it runs |
 |---|---|
-| lint and types | `scripts/check-fast.ts` over the whole tree: ESLint with its cache kept between runs, both typechecks by tsgo, the ultrafast specs, the register |
+| lint and types | `scripts/check-fast.ts` over the whole tree: ESLint with its cache kept between runs, the typecheck by tsgo, the ultrafast specs, the register |
 | the small worlds | `test:small`: the cheapest of test/small and the packages' specs, within its budget |
 | the page boots | Chromium, `frame-browser` at 820 × 1180 |
 
@@ -187,7 +188,7 @@ the cheapest spec that shows it; `bun scripts/health/reds.ts <run>` says it here
 
 | Stage | Jobs |
 |---|---|
-| 1 | `suite`: the `all` lane in 16 shards; `small` (every small world in two parts, and the player contracts: `test:intent`, `test:honest`); `language` (`test:lang`, `test:lang:corpus`, the whole tree's lint and `typecheck` by tsc); `images` (a full checkout, `KYRIE_IMAGES=1`) |
+| 1 | `suite`: the `all` lane in 16 shards; `small` (every small world in two parts, and the player contracts: `test:intent`, `test:honest`); `language` (`test:lang`, `test:lang:corpus`, the whole tree's lint and `typecheck:tsc`); `images` (a full checkout, `KYRIE_IMAGES=1`) |
 | 2 | `quality` (the experience gate); `quantity` (the world gate); `paintings`, `starts` and `earnings` (quantity groups of their own); `met` (the census of led lives, below); `held` (the same lives, each aim and job held to until it is over, and each thread lost named: [held-night.ts](../../scripts/census/held-night.ts)); `honesty` (every mark led with, pressed and held to its promise, in three parts); `kyr-lint` over every campaign and three drawn worlds, and the reference interpreter beside the runtime |
 | 3 (evidence) | `play`: autoplay and the experiential matrix |
 | 4 | `long` (long descents); `browser` (the browser lane in 6 shards); `webkit` (the first hour in WebKit); `tour` (the reference hour, evidence) |

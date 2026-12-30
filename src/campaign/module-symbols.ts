@@ -56,7 +56,7 @@ export class ModuleSymbols {
   static bind(at: Parameters<typeof ModuleSymbols.bound>[0]): InstalledSymbols {
     return Costs.time('bind', () => this.bound(at), { id: at.id });
   }
-  private static bound(at: { id: string; context: VocabularyContext; own: SymbolSource[]; shared: SymbolSource[];
+  static bound(at: { id: string; context: VocabularyContext; own: SymbolSource[]; shared: SymbolSource[];
     imports: Record<string, string>; requested: Record<string, string> | undefined;
     exports: Record<string, ExportEntry> | undefined; installed: InstalledModule[] | undefined }): InstalledSymbols {
     const imports: Record<string, SymbolImport> = {};

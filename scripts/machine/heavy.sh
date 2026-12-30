@@ -10,6 +10,8 @@
 # with three slots free and the memory gone, and the page's host with them), and says that it waits, and for what; after
 # ten minutes, and every ten, it says what holds the memory too, and waits on. A gate waiting so keeps its turn. Two that
 # look in the same moment may still both begin: what a run has not taken yet is not held for it.
+# What each run waited, in seconds, is written to heavy.log beside the locks, so that a slow check can be told from a
+# long queue: awk '{ n++; w += $2 } END { print n, "runs,", w / n, "s waited each" }' /var/tmp/kyrie/heavy.log
 #   scripts/machine/heavy.sh bun run test:small
 # KYRIE_HEAVY_MAX overrides the ceiling; KYRIE_HEAVY_LOCKS the lock directory (default /var/tmp/kyrie). For its spec:
 # KYRIE_HEAVY_MEMINFO is read for /proc/meminfo, and KYRIE_HEAVY_PATIENCE is the seconds before the holders are said.
@@ -49,6 +51,7 @@ while :; do
   sleep 5
 done
 exec 9>&-
+echo "$(date +%FT%T) $SECONDS $(basename "$PWD") $(printf '%s ' "$@" | tr '\n' ' ' | cut -c1-100)" >> "$locks/heavy.log"
 export KYRIE_HEAVY_HELD=1
 # No user session (WSL restarted with no login: /run/user/$UID absent), so no bus for the ceiling: the lock still
 # holds the machine one heavy run at a time, and the run goes on without its ceiling, said once on stderr.

@@ -154,7 +154,7 @@ export class ReaderKeys {
   // has been shown a moment (see PrologueStage.next), and never by a key held down; a digit answers whoever is met on
   // the road; Esc goes straight on. Nothing reaches the place's choices under it, unseen.
   private prologue(key: string, held: boolean): boolean { return PrologueStage.key(this.app, key, held); }
-  private letter(key: string): boolean {
+  letter(key: string): boolean {
     const app = this.app;
     if (key === 't' && app.state.frame?.combat) { app.auto(); return true; }
     // In the Spectrum a letter is what its page of keys says it is, and any other does nothing (OR-11918): M is its
