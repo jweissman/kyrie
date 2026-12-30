@@ -44,11 +44,11 @@ export class Leaves {
   static aside(schema = ''): boolean {
     return /^(buy|sell)_/.test(schema) || TalkFocus.asides.has(schema) || schema === 'ask_after';
   }
-  // A light to buy: the first there is.
-  static light(leaves: readonly Choice[], { needs: { unlit }, schema, args }: Reading): Choice | undefined {
+  // A light to buy: the lamp or the oil that comes first (Lights.best), or the first there is.
+  static light(leaves: readonly Choice[], { needs: { unlit, lamp }, schema, args }: Reading): Choice | undefined {
     const wares = unlit ? leaves.filter(c => schema.get(c.command!) === 'buy_item')
       .map(choice => ({ choice, kind: args.get(choice.command!)?.[1] ?? '' })) : [];
-    return wares.find(w => unlit!.has(w.kind))?.choice;
+    return (wares.find(w => w.kind === lamp) ?? wares.find(w => unlit!.has(w.kind)))?.choice;
   }
   // The sale worth most, or what brings round whoever would buy and will not deal with them yet (Laden.shut).
   static sale(leaves: readonly Choice[], r: Reading): { why: Why; note: string; choice: Choice }[] {

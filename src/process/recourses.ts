@@ -15,8 +15,9 @@ type From = Pick<CampaignView, 'world' | 'module' | 'installations' | 'playerAct
 // the way to them, where the company stands elsewhere and knows one; near: they are here, one way off, or at the end
 // of a journey it can set out on; or any way off, where the undertaking's own way goes on from there, away from them,
 // to a fight beyond one alone. act: what is on offer that has them along: the asking, or the way toward them.
+// kind: of a seller here, what is to be bought of them first (Lights.best).
 export interface Hand { readonly who: string; readonly at: string; readonly paid?: true; readonly by?: string;
-  readonly near?: true; readonly act?: string }
+  readonly near?: true; readonly act?: string; readonly kind?: string }
 // What stands between the company and an undertaking (what: its id), and what would get it past.
 // - What more hands would: a band beyond it, or one that it would beat and that would go better with somebody along; a
 //   site with nothing more of it open to one alone; the way into one, gone into alone; or the keeper of a place on the
@@ -109,8 +110,13 @@ export class Recourses {
   private static sold(from: From, kinds: ReadonlySet<string>, known: Acquainted): Sold | undefined {
     const wares = Lights.sold(from, kinds);
     const { known: all, may, dear } = Sellers.of(from, wares, known);
-    const hands = [...new Map(may.map(({ seller, at }) => [seller, at]))].map(([who, at]) => ({ who, at,
-      ...this.toward(from, { who, at }, known, () => Lights.bought(from.offered(), who, kinds)) }));
+    const hands = [...new Map(may.map(({ seller, at }) => [seller, at]))].map(([who, at]) => {
+      const kind = at === this.here(from)
+        ? Lights.best(from, ware => known.dealing({ seller: who, kind: ware })?.price) : undefined;
+      const had = kind && Lights.bought(from.offered(), who, new Set([kind]));
+      return { who, at, ...had ? { kind } : {},
+        ...this.toward(from, { who, at }, known, () => had ?? Lights.bought(from.offered(), who, kinds)) };
+    });
     const hand = hands.find(h => h.near) ?? hands[0], others = hands.filter(h => h !== hand);
     return hand ? { why: 'ahead', hand, ...others.length ? { others } : {} }
       : all.length ? { why: 'dear', ...dear ? { asks: dear } : {} } : undefined;

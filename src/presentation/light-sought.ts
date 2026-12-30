@@ -26,9 +26,12 @@ type Campaign = Knowing['campaign'];
 // in that wants something): two shops had been led to by turns, and neither asked (OR-12551).
 export class LightSought {
   // For the reading of a place's rows (GlanceReading): whoever it is to be had of, and their shops.
-  static of(campaign: Campaign, screen: { place: { id: string } }): { sellers?: Set<string>; shops?: Set<string> } {
+  static of(campaign: Campaign, screen: { place: { id: string } }):
+    { sellers?: Set<string>; shops?: Set<string>; lamp?: string } {
     const hands = this.hands(AimRecourses.light(campaign, screen.place.id));
-    return hands.length ? { sellers: new Set(hands.map(h => h.who)), shops: new Set(hands.map(h => h.at)) } : {};
+    const lamp = hands.find(h => h.kind)?.kind;
+    return hands.length ? { sellers: new Set(hands.map(h => h.who)), shops: new Set(hands.map(h => h.at)),
+      ...lamp ? { lamp } : {} } : {};
   }
   private static hands(at: Recourse | undefined): Hand[] {
     return at?.hand ? [at.hand, ...at.others ?? []] : [];

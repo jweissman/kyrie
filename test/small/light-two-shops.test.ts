@@ -7,7 +7,8 @@ import { Tiny } from '../support/tiny';
 // s7's cleric, no light and no coin, was led out of the ship-store to the shop for one, and out of the shop to the
 // ship-store, by turns, nine presses at a time: from each the other was where a light is sold, neither was asked, and
 // nothing on the page said that a light was what was sought.
-const town = (coin: number, more: string) => `
+const candles = 'Sells candle for 2 coin from 9.';
+const town = (coin: number, more: string, nell = candles) => `
   Place town "Lowmouth" is settlement.
   Place green "the landing" is room within town outdoors.
   Place shop "the chandler's" is room within town indoors.
@@ -20,7 +21,7 @@ const town = (coin: number, more: string) => `
   Passage track "the track" is path between green and mouth.
   Passage timber "the timbers" is passage between mouth and adit.
   Initially Assert unlit(adit).
-  Person nell "Nell" at shop { Role "a chandler". Ancestry human. Peaceable. Pronouns she. Sells candle for 2 coin from 9. }
+  Person nell "Nell" at shop { Role "a chandler". Ancestry human. Peaceable. Pronouns she. ${nell} }
   Person mik "Mik" at store { Role "a storekeeper". Ancestry human. Peaceable. Pronouns he. Sells torch for 3 coin from 9. }
   Person hob "Hob" at adit { Role "a miner". Ancestry human. Peaceable. Pronouns he. }
   Company party "You" of 1 at green. Initially Set quantity(party, gold) to ${coin}.
@@ -35,8 +36,8 @@ const dear = `${dark}: Nell, a chandler, sells a candle at 2 coin, more than the
 
 class Shops {
   // Been in the workings and out again to the green, the aim taken up, with so much coin in the purse.
-  static async home(coin: number, more = '', packages: string[] = []): Promise<Tiny> {
-    const t = await Tiny.start(town(coin, more), { horizon: ['services', 'exploring', ...packages],
+  static async home(coin: number, more = '', packages: string[] = [], nell = candles): Promise<Tiny> {
+    const t = await Tiny.start(town(coin, more, nell), { horizon: ['services', 'exploring', ...packages],
       party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior', outfit: 'own' }] });
     for (const way of ['track,t__mouth', 'timber,t__adit', 'timber,t__mouth', 'track,t__green']) {
       // The page is asked for once, at home: drawn at each step and again with the aim let go, it was most of the time.
@@ -63,6 +64,21 @@ describe('a light sought in a town of two shops', () => {
     expect((await Shops.led(t, 5)).slice(0, 4))
       .toEqual(['To the chandler\'s, for a light', 'Buy a candle from Nell · 2 coin', 'To the landing', 'To the mouth']);
     expect(t.where('party')).toBe('t__adit');
+  });
+  // A warrior with two hundred coin was led to one torch before each trip, an hour's light, and turned home for want of
+  // another with nothing found (OR-13802). A lamp's oil burns six.
+  it('is a lantern and its oil where the two are a small part of the purse, and then oil alone', async () => {
+    const lamps = `${candles} Sells lantern for 7 coin from 2. Sells lamp_oil for 1 coin from 6.`;
+    const t = await Shops.home(32, '', [], lamps);
+    expect((await Shops.led(t, 4)).slice(1)).toEqual(['Buy a lantern from Nell · 7 coin',
+      'Buy a flask of lamp oil from Nell · 1 coin', 'To the landing']);
+    // With less it is the candle; and so at a counter that has the lantern and no oil.
+    for (const [coin, nell] of [[31, lamps], [200, `${candles} Sells lantern for 7 coin from 2.`]] as const) {
+      expect((await Shops.led(await Shops.home(coin, '', [], nell), 2))[1]).toBe('Buy a candle from Nell · 2 coin');
+    }
+    const lit = await Shops.home(9, 'Item lamp is lantern at green.', [], lamps);
+    await lit.play('lantern: Take');
+    expect((await Shops.led(lit, 2))[1]).toBe('Buy a flask of lamp oil from Nell · 1 coin');
   });
   it('is asked after once in each where the first wants too much, and then the price is said', async () => {
     const t = await Shops.home(1);

@@ -81,7 +81,8 @@ export interface Reading {
     // When the company carries nothing to make light by: the kinds of thing that light, any of them worth buying.
     unlit?: ReadonlySet<string>;
     // With nothing to see by, the ways from here into somewhere unlit, and who sells a light (see CompanyLight).
-    dark?: Set<string>; sellers?: Set<string>; shops?: Set<string>;
+    // lamp: of what the seller here has, what is to be had first, a lamp or the oil for one (Lights.best).
+    dark?: Set<string>; sellers?: Set<string>; shops?: Set<string>; lamp?: string;
     // In the dark with nothing to see by, the next place on the known way toward the nearest light (see CompanyLight).
     lit?: string;
     // Whether the company is one alone, for whom someone who would join is help.
