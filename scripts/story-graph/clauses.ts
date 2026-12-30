@@ -30,10 +30,14 @@ export class Clauses {
       ...(module.rules ?? []).flatMap(r => this.rule(module, r, player)),
       ...(module.observations ?? []).filter(o => o.teaches).map(o => this.line(module, o, player))];
   }
+  // What an act is called as somebody's.
+  static named(a: Operator, doer: string): string {
+    return doer === 'party' || !a.parameters ? a.id : `${a.id}@${doer}`;
+  }
   private static act(a: Operator, doer: string): Clause[] {
     const names = new Map((a.parameters ?? []).map(p => [p.name, p.name === 'actor' ? doer
       : this.found.has(p.type) || p.type.includes('__') ? `?${p.name}` : `*${p.type}`]));
-    return this.changes({ id: doer === 'party' || !a.parameters ? a.id : `${a.id}@${doer}`, of: a.id,
+    return this.changes({ id: this.named(a, doer), of: a.id,
       kind: a.topic ? 'topic' : 'act', when: Solver.renamed(a.requires, x => names.get(x) ?? x) },
     // What holds while its time passes (asleep, exploring), which the watches within it read.
     [...a.success, ...a.failure, ...(a.meanwhile ?? []).map(call => ({ kind: 'assert' as const, call }))], names);

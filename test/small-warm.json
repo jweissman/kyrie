@@ -1575,6 +1575,7 @@
     "test/small/yard.test.ts": 719,
     "test/small/zx-depth-said.test.ts": 9,
     "test/small/zx-light.test.ts": 105,
-    "test/small/light-on-the-way.test.ts": 687
+    "test/small/light-on-the-way.test.ts": 687,
+    "test/small/story-graph-lives.test.ts": 11
   }
 }

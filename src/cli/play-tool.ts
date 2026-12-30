@@ -41,7 +41,6 @@ import { PlayParts } from './play-parts';
 import { PlaySpecialization } from './play-specialization';
 import { Earned } from 'kyr-lang';
 import { Traces, type Came } from './traces';
-import type { Happened } from './happened';
 
 type Asked = ReturnType<typeof PlayTool.parse> & { countries?: CountryCache };
 export class PlayTool {
@@ -219,8 +218,8 @@ export class PlayTool {
     return flow.circumstance();
   }
   // A kept play's command played again, to where it comes (see Traces).
-  // seen: what happened in it is added to (see Happened).
-  static async again(args: string[], seen?: Happened): Promise<Came> {
+  // seen: shown the play at its end (Happened, which adds what happened in it; the story graph's KeptLives).
+  static async again(args: string[], seen?: { add(j: Journey): unknown }): Promise<Came> {
     const o = this.parse(args), { journey: j, lead } = await this.start(o);
     j.roll(o.roll);
     for (const step of [...lead, ...await this.steps(o.file), ...o.steps]) { await j.step(step); }
