@@ -239,7 +239,6 @@ describe('a favour asked, and its answers', () => {
     ['warm-egg', 'an egg the size of a loaf', 'Have Hob Ware set the egg down for its mother', 5, 'folds the blanket very small'],
     ['warm-egg', 'I would like to keep it', 'Let Hob Ware keep the egg', 4, 'A claw clicks on stone behind you'],
     ['warm-egg', 'I would like to keep it', 'Let Hob Ware keep the egg', 6, 'and eats buttons'],
-    ['hares-in-the-wall', 'My father cut hares on everything', 'Tell Hob Ware the wall will keep', 6, 'goes'],
     ['white-horse', 'A white horse will be the end of me', 'Walk in front of Hob Ware, to meet the white horse', 6, 'nine coins and an apple'],
     ['white-horse', 'It is today', 'Tell Hob Ware the fortune was a waste of a penny', 6, 'goes into the ditch'],
     ['left-wedding', 'That is my wedding', 'Hurry Hob Ware away from the wedding', 4, 'They put a pair of good shoes down'],
@@ -354,6 +353,15 @@ describe('where and by whom a favour is answered', () => {
     expect(t.journey.latest).not.toContain(carter);
     await t.play('To the moor');
     expect(t.journey.latest).toContain(carter);
+  }, 20_000);
+  // Giles Hale, told that it would keep, came on, and five hours later put everything down and went (OR-13902).
+  it('takes whoever asked it away where it is let be, and never where it was answered', async () => {
+    const goes = 'going back to look at that wall', t = await Country.asked('hares-in-the-wall');
+    await t.play('Tell Hob Ware the wall will keep', ...Country.hours(6));
+    expect([Country.along(t), t.journey.latest.includes(goes)]).toEqual([true, false]);
+    const left = await Country.asked('hares-in-the-wall');
+    await left.play(...Country.hours(6));
+    expect([Country.along(left), left.journey.latest.includes(goes)]).toEqual([false, true]);
   }, 20_000);
   it('is not answered by, nor comes back on, whoever lies senseless, until they wake', async () => {
     const t = await Country.asked('hares-in-the-wall'), keep = 'Tell Hob Ware the wall will keep';
