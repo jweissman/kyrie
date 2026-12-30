@@ -2033,3 +2033,29 @@ Feature: Architecture and layers
     Wanted: Test support imports the page (split from AR-22, its engine half closed 25 Nov): test/support/glanced.ts (MenuModel), signals.ts (TalkFocus), honest-player.ts, talk-truth.ts, drawer-truth.ts, mark-truth.ts and map-card.ts import web/reader, so the engine's specs carry the page's model; wanted, what they read moved to src/presentation (or the page object kept in a client-side support of its own), and the edge held by the layers' ratchet | AR-22 (threads.md §9); doc/architecture/defects-by-cause-2026-11-25.md (archived: docs-prune-2026-12-28) §4
     Status: open (25 Nov)
     When: M22, architecture
+
+  @OR-13890 @P1 @requirement
+  Scenario: The cartographer is a package that imports nothing of the game's
+    Wanted: packages/kyr-cartographer: rooms, ways and hints in, a laid-out plan and its drawing out | the owner, 30 December
+      (asks/2026-12-30-packages-further.md; DR-636)
+    How: acceptance: checked by itself in under ten seconds; a lint refuses an import of src, of the language or of Deem in it
+    Status: open (30 Dec)
+    When: M22-gamma, Instruments
+
+  @OR-13891 @P1 @requirement
+  Scenario: The rules, and what they stand on, are a package the rest reads by its declarations
+    Wanted: The rules and all they reach are 138 files and 12,000 lines, and look back at no campaign and no world; with the record, the
+      topology and the clock they are the floor of the game, and nothing holds them to it | the owner, 30 December
+      (asks/2026-12-30-packages-further.md; DR-636)
+    How: the lint first, so that no import back can be added; then the move, in one landing; the whole check's time and memory
+      before and after
+    Status: open (30 Dec)
+    When: M22-gamma, Instruments
+
+  @OR-13892 @P2 @requirement
+  Scenario: The ports name no type of the campaign's
+    Wanted: A few files of src/ports name the campaign's types, and through them the ports reach 159 of its files | the owner, 30 December
+      (asks/2026-12-30-packages-further.md; DR-636)
+    How: after OR-13891: those types said in the port, or the port moved to the campaign
+    Status: open (30 Dec)
+    When: M22-gamma, Instruments

@@ -4762,6 +4762,8 @@ on a big grid and present it to the player". The lead's calls, which can be take
 - **It is a page of its own,** come to by the map, and adds nothing to the page at rest (DR-631). Its rooms are pressed as
   the rows are, and it offers nothing the rows do not.
 - **Floors first,** then a whole deep with its floors side by side, then towns and keeps.
+- **The carving and the ink are a package, `kyr-cartographer`** (DR-636): it is given plain rooms, ways and hints, gives back
+  a plan and its drawing, and imports nothing of Kyrie's.
 
 This takes the layout and the drawing out of DR-434's plugin, which waited for the packages: the plugin's terminal walk and
 its country scales stay held, and would read this same value.
@@ -4785,3 +4787,24 @@ Trade-off: the story of the smith's promise can come no sooner than the third go
 homecomings; six of twelve led lives came to that within a hundred moves (Nightly 52708380356, `met`).
 
 [The reading](design/2026-12-30-shapes-of-story.md). Adds to: DR-013, DR-396, DR-628. Rows: OR-13789, OR-13790.
+
+### DR-636 · What looks back at nothing may be a package now; the gate is for the runtime and the player · 2026-12-30 · active
+
+The owner, 30 December: "Ideally we could bring it over in some isolated fashion though, `kyr-cartographer` so there's a
+boundary for typechecking. In general it would be nice to round the package-extraction flow out further (I just keep
+thinking `tsc` should take tens of seconds, not minutes)". The lead's calls, which can be taken back:
+
+- **The gate (DR-247) stands for the runtime and the player,** whose contracts are still being settled. A part that reaches
+  neither, however far its imports are followed, waits for nothing.
+- **In this order:** `kyr-cartographer`, new and with no import of Kyrie's; then `kyrie-rules`, the floor the game stands on
+  already (the rules and what they reach, 138 files, with the record, the topology and the clock); then whatever the next
+  count shows to stand apart. Each is a landing of its own.
+- **A package is read by its declarations,** by the game, the specs and the scripts alike (OR-13822, first, since without it a
+  package saves nothing), and is checked by itself.
+- **What it is for is measured, before and after:** the whole check with nothing kept in 30 seconds and 2.5 GB, a package by
+  itself in 10 seconds, on this machine with a slot free. A package that moves neither is not made for the checker's sake.
+- **It never stops the streams:** files move in one mechanical landing, when no helper's branch is open over them.
+
+Changes: DR-012, DR-247, DR-640's second point. [The ask, and the
+count](architecture/mission-22/beta/asks/2026-12-30-packages-further.md). Capability: VI-platform/layers.feature. Rows:
+OR-13822, OR-13890 to OR-13892.

@@ -165,6 +165,8 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
   (OR-13803, OR-13804, DR-645): neither was ever used before. Plate was worth its price already. What each dear thing is worth
   [is measured](design/2026-12-30-why-coin-poses-no-choice.md): a first companion is worth more than all of them.
 - **A hurt friend's bed comes before a walk to sell one string of beads** (OR-13805).
+- **Packages go further** (DR-636, OR-13890 to OR-13892), asked for by the owner: what looks back at neither the campaign nor
+  the world may be a package now. `kyr-cartographer` is first, and the rules after it. None is made yet.
 
 ## Next to land
 
