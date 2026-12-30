@@ -208,6 +208,16 @@ Feature: Spells and rites with targets, needs, costs, durations and consequences
     In: Metamorphosis
     Test: borrows a wolf trip, a constrictor hold and spider venom only on landed bites
 
+  Scenario: The companion with hands takes the lock
+    Spec: test/melded-gear.test.ts
+    In: Melded gear
+    Test: keeps tools and training through a change and leaves the lock to another companion
+
+  Scenario: The staff stays with the mouse
+    Spec: test/melded-gear.test.ts
+    In: Melded gear
+    Test: keeps a staff in the pack without letting a mouse put it down
+
   Scenario: A melded staff lends no spell
     Spec: test/metamorphosis.test.ts
     In: One casting in many bodies
@@ -246,7 +256,8 @@ Feature: Spells and rites with targets, needs, costs, durations and consequences
       statistics while it lasts, the three brought over by it | spells-1224 (spells-orsino.md)
     Note: Seven animals lend their bodies in combat and on the road. Shapechange also offers a dragon.
       A bite can trip, hold or poison. Animal forms meld worn equipment. Shapechange permits
-      repeated changes. Health rules, speech and actions requiring hands remain open.
+      repeated changes. Animals cannot handle ordinary tools or work locks. Health rules,
+      speech and the anatomy of other bodies remain open.
     Status: open (29 Dec)
     When: M22-gamma, Game
 

@@ -21,7 +21,7 @@ Module world_making "What a company can make of what it carries" {
   Initially Assert makes(oil_and_rag, oil_firebomb).
   Action make_remedy(actor: group, mk_maker: member, mk_recipe: recipe, mk_first: item, mk_first_kind: itemkind, mk_second: item, mk_second_kind: itemkind, mk_made: itemkind) "{mk_maker}: make {mk_made} of {mk_first} and {mk_second}" {
     Description "One dose that does more than both: a mender's work, and it can spoil.".
-    Requires able(actor) and memberOf(mk_maker, actor) and awake(mk_maker) and not benighted(actor)
+    Requires able(actor) and memberOf(mk_maker, actor) and canHandle(mk_maker) and not benighted(actor)
       and (not undiscovered(mk_recipe) or knowsRecipe(actor, mk_recipe))
       and remedy(mk_recipe) and takes(mk_recipe, mk_first_kind) and takesWith(mk_recipe, mk_second_kind) and makes(mk_recipe, mk_made)
       and ownedItem(mk_first, mk_maker) and itemKind(mk_first, mk_first_kind) and ownedItem(mk_second, mk_maker) and itemKind(mk_second, mk_second_kind)
@@ -35,7 +35,7 @@ Module world_making "What a company can make of what it carries" {
   }
   Action make_plain(actor: group, mk_maker: member, mk_recipe: recipe, mk_first: item, mk_first_kind: itemkind, mk_second: item, mk_second_kind: itemkind, mk_made: itemkind) "{mk_maker}: make {mk_made} of {mk_first} and {mk_second}" {
     Description "Plain work, quickly done.".
-    Requires able(actor) and memberOf(mk_maker, actor) and awake(mk_maker) and not benighted(actor)
+    Requires able(actor) and memberOf(mk_maker, actor) and canHandle(mk_maker) and not benighted(actor)
       and (not undiscovered(mk_recipe) or knowsRecipe(actor, mk_recipe))
       and not remedy(mk_recipe) and takes(mk_recipe, mk_first_kind) and takesWith(mk_recipe, mk_second_kind) and makes(mk_recipe, mk_made)
       and ownedItem(mk_first, mk_maker) and itemKind(mk_first, mk_first_kind) and ownedItem(mk_second, mk_maker) and itemKind(mk_second, mk_second_kind)
@@ -46,7 +46,7 @@ Module world_making "What a company can make of what it carries" {
   }
   Action experiment(actor: group, mk_maker: member, mk_recipe: recipe, mk_first: item, mk_first_kind: itemkind, mk_second: item, mk_second_kind: itemkind) "{mk_maker}: try {mk_first} with {mk_second}" {
     Description "Two things put together to see what they do: the way, if there is one, is learned.".
-    Requires able(actor) and memberOf(mk_maker, actor) and awake(mk_maker) and not benighted(actor)
+    Requires able(actor) and memberOf(mk_maker, actor) and canHandle(mk_maker) and not benighted(actor)
       and undiscovered(mk_recipe) and not knowsRecipe(actor, mk_recipe) and takes(mk_recipe, mk_first_kind) and takesWith(mk_recipe, mk_second_kind)
       and ownedItem(mk_first, mk_maker) and itemKind(mk_first, mk_first_kind) and ownedItem(mk_second, mk_maker) and itemKind(mk_second, mk_second_kind)
       and distinct(mk_first, mk_second).

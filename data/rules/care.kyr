@@ -62,6 +62,7 @@ Module care "Rest, mending and lessons" {
     Time 1.
     Description "Binding saves their life. Healing must wait until they wake at rest.".
     Requires able(actor) and memberOf(fallen_one, actor) and fallen(fallen_one) and not slain(fallen_one)
+      and memberOf(?binder, actor) and canHandle(?binder)
       and not woundsBound(fallen_one) and not bindingTried(fallen_one) and not benighted(actor).
     Resolve check(actor, mending, dc_easy).
     On success { Assert woundsBound(fallen_one). }

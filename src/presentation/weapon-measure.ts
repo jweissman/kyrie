@@ -19,6 +19,7 @@ export class WeaponMeasure {
     const limits = [m.noActions && 'cannot act', m.noSpellcasting && 'cannot cast spells',
       m.noMissiles && 'missiles cannot land'].filter(Boolean);
     return [...m.missChance ? [{ label: 'Unsteady aim', value: `${m.missChance} in a hundred blows go astray` }] : [],
+      ...m.allRolls ? [{ label: 'Combat rolls', value: (m.allRolls > 0 ? '+' : '') + m.allRolls + ' on the d20' }] : [],
       ...m.rangedConcealment ? [{ label: 'Missile cover', value: `${m.rangedConcealment}% miss chance` }] : [],
       ...m.seeInvisible ? [{ label: 'Sight', value: 'can see invisible creatures' }] : [],
       ...m.darkvision ? [{ label: 'In the dark', value: 'fights as well as in the light' }] : [],

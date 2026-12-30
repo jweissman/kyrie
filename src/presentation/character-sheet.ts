@@ -399,7 +399,7 @@ export class CharacterSheets {
   // The skills the member brings, where each comes from, and what a check on it adds.
   static skills(catalog: ItemCatalog, c: Creature): SkillRow[] {
     return Object.entries(CharacterFacts.given.skills())
-      .filter(([id]) => this.theirs(catalog, c, id) || this.raised(c, id))
+      .filter(([id]) => PartyCapabilities.canAttempt(c, id) && (this.theirs(catalog, c, id) || this.raised(c, id)))
       .map(([id, s]) => ({ id, name: s.name, text: s.description,
         from: this.theirs(catalog, c, id) ? this.from(c, id) : 'untrained',
         ...s.means ? { means: true } : {}, ...Checks.automatic(c, id) ? { sure: true as const } : {},

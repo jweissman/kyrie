@@ -25,6 +25,10 @@ describe('the sheet census', () => {
       expect(hidden).not.toContain('mod:' + key);
     }
   });
+  it('shows the penalty a stun gives to combat rolls', () => {
+    const stunned = SheetCensus.vary(SheetCensus.subject(), { kind: 'condition', id: 'stun' });
+    expect(SheetCensus.rows(stunned)['fighting:Combat rolls']).toBe('-2 on the d20');
+  });
   it('shows lost actions and lost spellcasting on the sheet', () => {
     const hidden = census.hidden.filter(h => h.readings.some(r => ['mod:noActions', 'mod:noSpellcasting'].includes(r)));
     expect(hidden).toEqual([]);
