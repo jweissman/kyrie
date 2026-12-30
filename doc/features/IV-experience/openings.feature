@@ -1293,3 +1293,15 @@ Feature: Openings
     Status: closed (29 Dec, first-rooms-1229): SheetTold, for the painted page and the Spectrum alike. Read in a place, it is
       told once more as the pack is shut, as whatever was done last is
     When: M22-beta, Game
+
+  @OR-13783 @P1 @direction
+  Scenario: An opening is a scene of people who want things
+    Wanted: A small set of openings begun in the middle of
+      something: what has just happened, what is at stake, people who speak because they want something, disagree or
+      hide something, and a demand at once upon who the player is. The talk carries what must be known; the narrator
+      claims nothing of anybody's mind | the owner, 30 December (asks/2026-12-30-beta-to-gamma.md, DR-627)
+    How: acceptance: three, by the scripts and assembly there are, each played by two callings that are asked for different
+      things, and each leaving a consequence, a tie or a debt that later play reads; what the scripts could not say is
+      filed as what is missing
+    Status: open (30 Dec)
+    When: M22-beta, World

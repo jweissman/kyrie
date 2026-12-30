@@ -377,3 +377,14 @@ Feature: Player, author and procedural agent meeting one authoritative fiction
     Wanted: A set of attempts a table would really make, each with what should come of it: the innkeeper asked to leave the inn and come along, a guard bribed to look away, a wall brought down, a rumour started, a dead man's name taken, a wish. Acceptance: each is ruled in a room and has the consequence it should, or is refused in words that say why; the nightly holds how many of them are ruled; and every ruling's kind is counted, so that whatever is asked for most is made an act of the engine's next | the owner, 28 December (asks/2026-12-28-six-things-to-investigate.md, DR-511)
     Status: open (28 Dec)
     When: M22-gamma, Game
+
+  @OR-13784 @P1 @direction
+  Scenario: A line seen in play is edited at its source and seen again in the same circumstances
+    Wanted: A rendered line
+      says where it is written; the source is edited; the same circumstances are played again; and the change is shown.
+      The diagnostics there are for prose stand at the spans they speak of, an error told apart from a matter of taste.
+      A scene can be read through as its talk alone | the owner, 30 December (asks/2026-12-30-beta-to-gamma.md, DR-627)
+    How: acceptance: one command from a line on a page to its file and line, and one that plays the kept moment again after
+      an edit and shows the two tellings side by side; no editing from the page back to the source
+    Status: open (30 Dec)
+    When: M22-beta, Instruments

@@ -915,3 +915,24 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
     Status: closed (28 Dec, gold-reds-1228): out of doors every way on is a journey, so none is the step (AimStandoff);
       the way back leads plain, and the page says as before that they are beyond her and to go back
     When: M22-beta, Game
+
+  @OR-13780 @P1 @direction
+  Scenario: One adventuring circuit gone round three times, each a new frontier
+    Wanted: A situation understood, companions
+      taken on and equipped, a dungeon known when seen, home with something, mended and bettered, and down again to
+      ground or a foe that the last trip could not have | the owner, 30 December (asks/2026-12-30-beta-to-gamma.md, DR-627)
+    How: acceptance: four builds over three seeds, three expeditions each: every return names what the last trip made
+      possible, by a thing bought, learnt, joined or opened, and used on the next. Where a trip only repeats, it is
+      said which of the seven steps gave nothing
+    Status: open (30 Dec)
+    When: M22-beta, Game
+
+  @OR-13781 @P1 @requirement
+  Scenario: Coin brought home poses a choice
+    Wanted: Why wealth now makes no interesting decision, found out by what a
+      company could buy at each return, what it did buy, and what that changed on the next trip; then equipment, training,
+      hire, healing and undertakings within reach of what is earned | the owner, 30 December (asks/2026-12-30-beta-to-gamma.md, DR-627)
+    How: acceptance: at each of the first three returns, two things worth having and not coin for both, in most of the lives
+      read; and each, bought, changes something done on the next trip
+    Status: open (30 Dec)
+    When: M22-beta, Game

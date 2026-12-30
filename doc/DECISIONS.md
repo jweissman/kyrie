@@ -4523,6 +4523,34 @@ it cheaply and correctly, and does a player care enough about the consequence to
 [The ask](architecture/mission-22/beta/asks/2026-12-30-critical-path.md). Adds to: DR-580, DR-593, DR-612. Rows:
 OR-13683, OR-13690, OR-13623, OR-13581, OR-13587.
 
+### DR-627 · A thing is judged by whether it alters play, and beta closes on a circuit worth going round again · 2026-12-30 · active
+
+The owner, 30 December: "Do not mistake the accumulation of content, the existence of mechanics, passing individual effect
+tests, or successful autoplay traces for resolution of these problems." The problems: adventures that do not join, coin
+with nothing to decide, shallow situations, places and people too alike, and too little reason to go on.
+
+- **Evidence:** a passing spec closes its row, and never one of those five. They are answered by successive expeditions
+  read as a player meets them, over several builds and seeds.
+- **Beta** is not added to. Its own work goes on, and beside it one circuit is made exemplary: a situation understood,
+  companions and gear, a dungeon known when seen, home with something, bought, mended, and back to a new frontier.
+- **Topology is a value** in the JSON theme templates there are (paths, branches, cycles, enclosures, thresholds, complexes
+  within complexes), with real consequences for the way. No second map, and no other language to write in. What stands and
+  works in a place is kept apart from what happens there.
+- **Gamma is saturation,** and not more prose: the rules and catalogues filled, joined to the simulation, the stories there
+  are taken apart and bettered, deep tables, and dramatic situations made on purpose. A capability counts where the world
+  gives a circumstance in which using it changes something.
+- **An opening is a scene:** something has happened, people who want things are talking, and it asks something of who you
+  are. The talk carries what must be known. One consequence, tie or debt outlasts it.
+- **Not every chance is a quest.** A meeting may be only that; beasts are met by the same dispositions and ties as people.
+- **An author's loop first:** a line, its source, the edit, the same circumstances again. Editing from both ends waits.
+- **Three ways of seeing one world:** the player's page, play through MCP, and the talk alone. What the engine made is
+  told apart from what a mediating agent made up, and what a player meant and could not do is kept.
+
+Trade-off: the circuit and the scenes take builders from the row count, which will fall more slowly.
+
+[The ask](architecture/mission-22/beta/asks/2026-12-30-beta-to-gamma.md). Adds to: DR-347, DR-593, DR-626. Rows: OR-13780 to
+OR-13785, OR-9689, OR-7960, OR-10550.
+
 ## Done
 
 Met and closed; kept as one line each for the record.
