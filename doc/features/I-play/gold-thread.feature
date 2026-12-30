@@ -1631,3 +1631,8 @@ Feature: Aims and the gold thread
       judges the way to an aim barred judges the way home barred too; and a band that lets a company pass is a way through,
       at a risk, once there is no other
     When: M22-beta, Game
+
+  Scenario: leaves no life short of its way in
+    Spec: test/features/world/the-town-leads-on.pin.test.ts
+    In: the gold followed from the first town into every province
+    Test: leaves no life short of its way in
