@@ -150,6 +150,12 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
   night's sixteen, so far. Two holes were found on the way: the census of the gold excuses every act it reads (OR-13829), and
   the scan that no act throws does not try the provinces' own (OR-13830).
 - **The Spectrum is to lose its aside and its top bar** (DR-630, OR-13795, OR-13796): asked for by the owner, being built.
+- **A page has a strict budget of things to look at** (DR-631, OR-13797 to OR-13799), the owner finding the Spectrum faster
+  and more direct: in the same room it tells more words than the painted page and has one box where that has five. The
+  Spectrum's foes go back to small silhouettes. None is built yet.
+- **A large place can be written as smaller ones joined** (OR-13782): a path, a split, a hub, a hidden room, a way down, a way
+  back; and a floor drawn against its own rules (a room with no way up, a key behind its own door) is refused and drawn
+  again. No floor of the game is drawn so yet.
 
 ## Next to land
 
