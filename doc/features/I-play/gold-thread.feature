@@ -1636,3 +1636,8 @@ Feature: Aims and the gold thread
     Spec: test/features/world/the-town-leads-on.pin.test.ts
     In: the gold followed from the first town into every province
     Test: leaves no life short of its way in
+
+  Scenario: judged the gold on every walk, and on the way home
+    Spec: test/features/world/the-town-leads-on.pin.test.ts
+    In: the gold followed from the first town into every province
+    Test: judged the gold on every walk, and on the way home
