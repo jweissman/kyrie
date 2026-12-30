@@ -2151,7 +2151,9 @@ Feature: Incremental computation
       (CampaignReading.reading, Campaign.readout: OR-7850). And a life taken up from the site's making (start-troubles-1229): its first
       frame had come 27% later than at the revision's start and its first act 25%, and come 20% and 14% later now, the troubles
       near the company asked for only as an aim is put by them (Troubles.near), and what each act asks of a skill carried as a
-      place joins (SkillAsks)
+      place joins (SkillAsks). Those two are a bare process's, which reads what the site has baked, and are no player's wait:
+      by the browser lane's own timings the first page and the first press are no slower than on 20 December, and the one that
+      was, setting out on a life drawn ahead, is OR-13681's
     When: M22-gamma, Instruments
 
   @OR-13589 @P2 @requirement

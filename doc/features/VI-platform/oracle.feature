@@ -49,8 +49,8 @@ Feature: The oracle: what is seen, for a developer
       by some place or act before it, so that the Atlas has grounds to point to it in its colour; no aim that cannot be
       finished, and nothing taught that nothing asks for | the owner, 30 December (asks/2026-12-30-story-graph.md)
     Spec: test/small/story-graph.test.ts
-      In: the graph of a story, read and not played
-      Test: says what is never come to, what waits on itself, and what nothing teaches
+    In: the graph of a story, read and not played
+    Test: says what is never come to, what waits on itself, and what nothing teaches
     Status: closed (30 Dec, nights-1230): bun scripts/story-graph.ts <world>: the places, ways, acts, facts, aims and
       wonders of a composed world as one graph, read from its declarations alone and checked with no session begun;
       everything reached from where a life begins, by a fixpoint that takes back no fact; every wonder, piece of knowledge

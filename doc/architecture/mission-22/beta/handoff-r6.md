@@ -1,4 +1,4 @@
-# The hand-over to r6, 29 December 2026
+# The hand-over to r6, 30 December 2026
 
 For a lead starting with nothing in mind. It takes the place of every hand-over before it. Read, in order:
 [the bible](../../../BIBLE.md), [AGENTS.md](../../../../AGENTS.md), [STATUS](../../../STATUS.md), then
@@ -33,7 +33,10 @@ which makes a mage's page in a fight slower (OR-13660). The thirteenth impatient
 ([its findings](cold/results/2026-12-29-impatient-presser-v3-13/findings.md)): its five
 failures are mended but the last, a first press that did nothing (OR-13626, OR-13627, OR-13637, OR-13638).
 Batches 107 to 109: a press in a fight no longer waits on the reckoning of it (OR-13663), and the gold's three lost
-threads mended (OR-13637, OR-13664, OR-13665).
+threads mended (OR-13637, OR-13664, OR-13665). Batches 110 to 112: the night of the 30th's reds mended, setting out made
+quick again (OR-13681), and a world's structure read as one graph (`bun scripts/story-graph.ts <world>`, OR-13668), whose
+next steps are OR-13672 (deep wonders told of before their rooms), OR-13674 (violet on the way to a wonder told of) and
+OR-13683 (its word held to a played life).
 
 ## In what order
 
@@ -46,10 +49,12 @@ threads mended (OR-13637, OR-13664, OR-13665).
 3. **The simulation, by its three mechanisms** (DR-580): the season played before you come (OR-13581, whose design's last
    part has its four steps); the rest of what spreads; a shop and a band that want things (OR-9258). Each must bring down
    the count of sentences nothing holds (`bun scripts/census/said-held.ts`, 118).
-4. **Speed, in this order:** read each morning how far the same acts stand from 20 December, which the nightly now says
-   (OR-13589); the gold's next step kept (OR-13587, a part done: a wait is still about a third slower than then; what is
-   left is the second page worked out for the aim offered, and small trims no longer move the clock); the near country
-   alone written (OR-7850).
+4. **Speed: measure what a player waits for first,** which the browser lane prints each night (`PLAY AHEAD`, `PLAY … warm`,
+   `PLAY … cold`), and never a bare bun script, which parses what the site has baked. By those, Play to the first page is
+   60 to 80 ms (2,185 on 20 December); the first press answered 1.2 to 1.6 seconds, no worse for the revision; setting out on
+   a life drawn ahead had slipped from 183 ms to 742 and is mended (OR-13681); a world drawn from nothing is still 7 to 10
+   seconds, the longest wait there is (OR-7850). A turn with no aim followed is some 10 ms slower than then (OR-13587), a
+   mage's fight page an eighth (OR-13660).
 5. **Blind plays**, one after each batch, the worst cause mended first, until three in a row pass (OR-9867). How to run one
    is in [the briefs](cold/briefs).
 
@@ -64,11 +69,10 @@ Then the dancer alone, the owner's Friday slice of 1 January (OR-13402), and a l
   browser"`, beside the landing.
 - **For anything that changes the gold,** ask for `suite held met` as well: on 30 December the suite alone caught a lead
   in and straight back, and "what is undertaken" is read best one lost life at a time (OR-13664, OR-13665).
-- **Reds that are known, on 30 December:** the reads census (598 beside 586, a longer golden walk; the owner's to allow),
-  a reference band's cost (OR-13662), lives whose second return buys something new, 66% of 75 (OR-13666), and towns and
-  sites met, 2 of 3 (one village and one dungeon, as the owner asked). The nightly of the 30th had nothing else once
-  OR-13667's batch was in. And test/new-world-warm draws its worlds by the clock: 71 to 80 new texts for fewer than 80,
-  so that it fails now and then with nothing wrong.
+- **The one red that is known, on 30 December:** towns and sites met, 2.5 of 3, in the lane of what led lives meet. Read
+  life by life, nothing in them is broken: village, dungeon, home to sell and to sleep, and deeper in, some of them for the
+  whole of their hundred moves, as a small first country gives (DR-037, DR-510). Raise it by a reason to go out to the wood
+  after the second time home (item 2 of the order above), or rule that the floor is wrong; it was not lowered to pass.
 - **Never edit a tree while a suite, a census or the lint runs in it.** Half the false reds of the last week were that.
 - **Never search every branch.** There are more than two thousand local ones; give a search its range.
 - **A helper gets a range of row numbers and of ruling numbers,** or two of them take the same.
