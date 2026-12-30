@@ -151,7 +151,7 @@ describe('a word by the way, among the rest of a talk', () => {
     expect(Yard.rows(t)).toEqual(['Ask about the mill']);
     // The last thing asked, the talk is over (OR-13285): a word left to say is nothing it goes on for.
     await t.play('Ask Wat about the mill');
-    expect(Yard.rows(t)).toEqual([]);
+    expect(Yard.rows(t)).toEqual(['Leave it there…', 'Ask again…']);
     expect(t.journey.holds('addressed', 'wat', 'party')).toBe(false);
     await t.play('Talk to Wat');
     expect(Yard.rows(t)).toEqual(['Leave it there…', 'Something else…']);
@@ -163,7 +163,7 @@ describe('a word by the way, among the rest of a talk', () => {
     await t.play('Talk to Nan');
     expect(Yard.rows(t)).toEqual(['Ask about the geese', 'Share a jest with Nan · likely']);
     await t.play('Ask Nan about the geese');
-    expect(Yard.rows(t)).toEqual([]);
+    expect(Yard.rows(t)).toEqual(['Leave it there…', 'Ask again…']);
   });
   it('stands by itself, and makes no fold, where there is nothing to ask and nothing asked', async () => {
     const t = await Yard.start();

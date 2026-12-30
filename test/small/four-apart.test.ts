@@ -33,4 +33,11 @@ describe('the four, apart', () => {
     expect(of([push, ear, on], [out])).toEqual([push.id, on.id, out.id, ear.id]);
     expect(of([push, other, on], [out])).toEqual([push.id, other.id, on.id]);
   });
+  it('count a spell of light as a light, and a spell that heals as another thing to do', () => {
+    const torch = row('torch#light', 'light_item(me,torch)');
+    const cast = (id: string, technique: string) => ({ ...row(id, `field_spell(mage,${technique},mage)`), binds: { technique } });
+    const light = cast('light', 'conjure_light'), cure = cast('cure', 'cure');
+    expect(of([torch, light, on], [out])).toEqual([torch.id, on.id, out.id, light.id]);
+    expect(of([light, cure, on], [out])).toEqual([light.id, cure.id, on.id]);
+  });
 });

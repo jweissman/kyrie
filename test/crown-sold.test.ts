@@ -41,7 +41,8 @@ describe('the crown of the first king, sold', () => {
     expect(said(await take(r, /^Sell the crown of the first king to the Guldríce agent/)).scene.lines.join(' '))
       .toContain('pays you 380 coin');
     expect(c.world.test(ModuleWriter.call('won', 'region__w8_rivals'))).toBe(true);
-    // With nothing left to be had of him his talk is over (OR-13285), and a while is waited.
+    // With nothing left to be had of him his talk is over (OR-13285): his page is left, and a while is waited.
+    await take(r, /^Leave it there/);
     await take(r, /^Wait a while/);
     expect((await asks(r)).filter(l => /about the king-barrow/.test(l))).toEqual([]);
     const again = PlaySession.resume(JSON.parse(JSON.stringify(journey.session.checkpoint())));

@@ -1,4 +1,5 @@
 import type { Choice } from '../presentation/choice-list';
+import { Lights } from '../process';
 
 // The four are four different things to do (doc/design/menu-items.md, rule 5): of two rows of one intention, one gives
 // its place where something of another intention has a reason to be offered. At the adit's mouth the orrery's gear and
@@ -7,10 +8,13 @@ export class ApartRows {
   // What a row intends: the act its command is of, whoever and whatever it is done to. A way, a person talked with or
   // asked to come are each their own (two ways to two places are two things to do), as is a thing's own change (reading
   // a tablet, shouldering a trapdoor), and a journey or a page turned, which are no act; lighting is one, by whatever
-  // light.
-  static intention(c: Pick<Choice, 'id' | 'command'>): string {
+  // light, a spell of light among them.
+  static intention(c: Pick<Choice, 'id' | 'command' | 'binds'>): string {
     const said = c.command ?? c.id, act = /^(\w+)\(/.exec(said)?.[1];
-    return !act || this.own.has(act) ? said : this.lights.has(act) ? 'light' : act;
+    return !act || this.own.has(act) ? said : this.lights.has(act) || this.shines(c) ? 'light' : act;
+  }
+  private static shines(c: Pick<Choice, 'binds'>): boolean {
+    return !!c.binds?.technique && Lights.shines(c.binds.technique);
   }
   // Two rows are one intention where they are one act, or two tries on one thing: "push and pull at the padlock on the
   // adit gate" and "listen at the gated adit" had been two of the four, beside the way through it (OR-12909).

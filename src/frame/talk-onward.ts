@@ -11,11 +11,13 @@ import { RowLit } from './row-lit';
 
 // The way on from a talk (OR-13285), where its page has a row to spare: the row the place's page would light were the
 // talk over, and its marks there. To do it ends the talk (TalkOver), so that the company goes on at one press, where it
-// had taken its leave first. None where the place has nothing safe to light but what is theirs, a page to turn, or an
-// hour to wait that no aim asks for: the talk is then left for the place's own rows alone (TalkQuestion.away). None,
-// too, where that row is with somebody else: among what is said to one person it had read as one more thing to say, and
-// the next page was another's (the owner, 29 December: "I can select an option and suddenly I'm talking to someone
-// else"; OR-13617). They are met on the place's page, a press of the × away.
+// had taken its leave first. The aim's setting out across the country is one, though it is the map that takes it: a
+// widow's price taken, her page had held "Leave it there…" alone, in the gold of the way to the mound (DR-611). None
+// where the place has nothing safe to light but what is theirs, a page to turn, or an hour to wait that no aim asks
+// for: the talk is then left for the place's own rows alone (TalkQuestion.away). None, too, where that row is with
+// somebody else: among what is said to one person it had read as one more thing to say, and the next page was another's
+// (the owner, 29 December: "I can select an option and suddenly I'm talking to someone else"; OR-13617). They are met
+// on the place's page, a press of the × away.
 export interface Onward { row: Choice; leaves: Leaf[] }
 export class TalkOnward {
   static of(frame: Pick<Frame, 'screen' | 'leaf'>, menu: MenuNode, who: string): { place: PlaceAsked; row: string } | undefined {
@@ -23,7 +25,8 @@ export class TalkOnward {
     if (!place) { return undefined; }
     const theirs = new Set(Attending.all(menu.scene.subjects.find(s => s.id === who)?.choices ?? [])
       .flatMap(c => [c.id, ...c.command ? [c.command] : []]));
-    const rows = place.rows.filter(r => !!r.command && !/^(?:view|focus:(?!talk:))/.test(r.command)
+    const rows = place.rows.filter(r => !!r.command && (!/^(?:view|focus:(?!talk:))/.test(r.command)
+      || (r.command.startsWith('view:map:') && RowLit.bears(place, r, 'undertaking')))
       && !theirs.has(r.id) && !theirs.has(r.command)
       && (!ChoiceKind.waits.has(r.does ?? '') || RowLit.bears(place, r, 'undertaking')));
     const row = RowLit.safest({ ...place, rows });

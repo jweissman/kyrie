@@ -863,11 +863,11 @@
       "grants": [
         "lore"
       ],
-      "begins": "The old letters will read plainly to {target} for the next hour.",
+      "begins": "The old letters will read plainly to {target} for a little while.",
       "ends": "The old letters are strange to {target} again.",
       "source": {
         "kyr": true,
-        "notes": "The effect of Comprehend Languages: for an hour its bearer reads what lore reads."
+        "notes": "The effect of Comprehend Languages: while it lasts its bearer reads what lore reads."
       }
     },
     "unbarring": {
@@ -878,11 +878,11 @@
       "grants": [
         "lockwork"
       ],
-      "begins": "Locks will open at {target}'s touch for the next hour.",
+      "begins": "Locks will open at {target}'s touch for a little while.",
       "ends": "The unbarring on {target}'s hands is spent.",
       "source": {
         "kyr": true,
-        "notes": "The effect of Knock: for an hour its bearer opens what lockwork opens."
+        "notes": "The effect of Knock: while it lasts its bearer opens what lockwork opens."
       }
     },
     "guarded": {

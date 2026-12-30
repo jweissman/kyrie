@@ -350,7 +350,7 @@
   "memo-census.player": {"direction":"min","value":73},
   "memo-census.runtime": {"direction":"min","value":53},
   "memo-census.setting": {"direction":"min","value":29},
-  "menu-exceptions.repeats": {"direction":"min","value":2},
+  "menu-exceptions.repeats": {"direction":"min","value":1},
   "menu-pages.mage": {"direction":"min","value":6.1},
   "menu-pages.warrior": {"direction":"min","value":6.9},
   "met.aimless": {"direction":"min","value":24.5},

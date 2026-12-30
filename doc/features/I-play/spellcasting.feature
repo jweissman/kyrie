@@ -1439,3 +1439,14 @@ Feature: Spellcasting
     Spec: test/fight-carried.test.ts
     In: a thing that casts a spell
     Test: draws the wand’s nine wonders across seeds, up to five per charge
+
+  @OR-13627 @P2 @defect
+  Scenario: A spell that reads old letters promises no hour it does not last
+    Wanted: "The old letters will read plainly to Giles Hale for the next hour", and eleven minutes later they were
+      strange to him again: the spell lasts by its caster's level | impatient-presser-v3-13, 29 December
+    Spec: test/small/spells-promise-no-hour.test.ts
+    In: what a condition says as it begins
+    Test: names no length of time, which the spell that lays it decides
+    Status: closed (29 Dec, talk-ends-2-1229): the old letters read plainly for a little while, and no condition names
+      an hour as it begins, the spell or the thing used deciding how long
+    When: M22-beta, Game

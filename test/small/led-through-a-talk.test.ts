@@ -31,6 +31,8 @@ describe('a way led beside a talk', () => {
     // Each step as the page draws it after, the place's glance worked out at every turn (LedUnchosen.led).
     for (const step of ['Talk to Dayereth', ...Array.from({ length: LedUnchosen.after + 2 },
       (_, n) => `Ask Dayereth of thing ${n + 1}`), 'Take your leave']) { await t.play(step); }
+    // Her last answer is read on her page (DR-611), and the place turned back to.
+    await t.session.command({ key: 'focus:place' });
     expect(t.campaign.history.filter(e => e.speaker).length).toBeGreaterThan(LedUnchosen.after);
     expect(four()).toContain('To the store');
   });

@@ -174,8 +174,14 @@ export class FightFit {
         ? [`a row under the hand's fold by ${Math.round(r.bottom - foot)}: ${(e.textContent ?? '').trim().slice(0, 30)}`] : [];
     }));
   }
-  // The cards' sizes, one box for all of a side (the owner, 29 November, had asked for one for both; since 27 December
-  // the foes are the picture of the page and stand larger, DR-482).
+  // The cards' sizes, one box for all of the foes (the owner, 29 November, had asked for one for both sides; since 27
+  // December the foes are the picture of the page and stand larger, DR-482). The company stands as one picture, each in
+  // so much of its width as their own figure takes (DR-610): of one height, and nobody's place under three fifths of
+  // another's.
+  static uneven(sizes: readonly string[]): boolean {
+    const [wide, high] = [0, 1].map(i => sizes.map(s => Number(s.split('x')[i])));
+    return Math.max(...high!) - Math.min(...high!) > 1 || Math.min(...wide!) < Math.max(...wide!) * 3 / 5;
+  }
   static async sizes(page: Page, side: 'foes' | 'ours'): Promise<string[]> {
     return page.evaluate(of => {
       const all = [...document.querySelectorAll(`.fight .${of} .fighter`)].map(f => f.getBoundingClientRect());

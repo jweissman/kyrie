@@ -29,3 +29,14 @@ Feature: Orders, troupes and companies
       rules say it is not found for it (FoundRoles, RoleRequirements.met). Every favour's words and every hire's line
       are held to it
     When: M22-beta, World
+
+  @OR-13626 @P2 @defect
+  Scenario: A lamp nobody lit is not asked for once the night has gone, and word comes of the man it was for
+    Wanted: Joyce asked for a ladder to be held, for an uncle due over the hill that night; the ladder was still
+      offered in gold at ten to eight the next morning, and nobody spoke of the uncle again | impatient-presser-v3-13, 29 December
+    Spec: test/favours.test.ts
+    In: a favour wanted by a night
+    Test: is not asked once the night has gone, and word comes by day to whoever slept indoors
+    Status: closed (29 Dec, talk-ends-2-1229): the lamp nobody lit is asked for until the night has gone, and word of
+      the man comes by day to a company that slept indoors
+    When: M22-beta, World
