@@ -34,6 +34,15 @@ describe('a town come home to', () => {
     expect(t.screen.party.every(m => m.hp === m.maxHp)).toBe(true);
     expect(t.screen.purse.coin).toBe(169);
   });
+  // Talirawe's mage, a friend hurt beside her and the church's bed before her, was led out to the gate with one string
+  // of beads and back over the green to the bed, at each of two homecomings (OR-13805).
+  it('has the bed made where the company stands before the walk to a sale, and the sale on its way out', async () => {
+    const t = await HomeTown.come(0.7);
+    await t.play('^To the long house');
+    expect(four(t).slice(0, 2)).toEqual(['*Take a bed by the fire · 1 coin', expect.stringMatching(/, to sell the aquamarine$/)]);
+    expect(await walked(t)).toEqual(['Take a bed by the fire · 1 coin', 'To the gate, to sell the aquamarine',
+      'Sell Osk the 2 things you found · 155 coin', 'To the green', 'To the old mill']);
+  });
   it('has the aim\'s gold after what is needed, among four rows at most', async () => {
     // Under three quarters, the bed is what the gold leads to (Outing); over, the aim's own step.
     expect(four(await HomeTown.come(0.7, HomeTown.owed)))
