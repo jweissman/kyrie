@@ -113,8 +113,8 @@ export class Itineraries {
     return VisitedPlaces.areas(this.byId(campaign), destination).some(id => reach.has(id));
   }
   // Every place a known way comes to from here, or someone has told of, and what each lies within.
-  // Once a world, and what it read noted wherever it is asked again (see WorldMemo).
-  private static readonly reached = new WorldMemo<Set<string>>();
+  // Once while nothing it read is written, and what it read noted wherever it is asked again (see WorldMemo).
+  private static readonly reached = new WorldMemo<Set<string>>(true);
   private static reach(campaign: CampaignView, here: string): Set<string> {
     const world = campaign.world, key = `${campaign.playerActor}:${VisitedPlaces.upTo(campaign)}:${here}`;
     return LaidOnce.of(`reach|${here}`, () => this.reached.of(world, key, () => {

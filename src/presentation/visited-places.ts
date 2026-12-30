@@ -13,7 +13,10 @@ export class VisitedPlaces {
   // reading stopped (and from the start again if the log was cut back or its last entry rewritten).
   private static readonly travels = new WeakMap<readonly CampaignEvent[],
     { actor: string; read: number; last?: CampaignEvent; at: Map<string, string>; visited: Set<string>;
-      came: number; told: Map<string, string | undefined>; entered: { of: number; areas: Set<string> } }>();
+      came: number; told: Map<string, string | undefined>; entered: { of: number; areas: Set<string> };
+      version: number }>();
+  // Each state of any company's travels, by a number no other has had.
+  private static versions = 0;
   static of(campaign: CampaignView, actor: string): Set<string> {
     return new Set(this.account(campaign, actor).visited);
   }
@@ -46,17 +49,22 @@ export class VisitedPlaces {
     return !at || t.visited.has(at) ? t
       : { told: t.told, visited: new Set([...t.visited, at]), entered: { of: 0, areas: new Set() } };
   }
-  // What a reading is kept by, where it turns on where the company has been: how much is done, and where it is
-  // supposed to have come since.
-  static upTo({ history, supposed }: CampaignView): string { return `${history.length}${supposed ? `+${supposed}` : ''}`; }
-  private static logged(campaign: CampaignView, actor: string): Account {
+  // What a reading is kept by, where it turns on where the company has been: another as soon as it has been somewhere
+  // new or been told of somewhere, and where it is supposed to have come since. By how much was done, as it was, every
+  // hour waited in one place had the country's ways and its map read again (OR-13587).
+  static upTo(campaign: CampaignView): string {
+    const { version } = this.logged(campaign, campaign.playerActor!), { supposed } = campaign;
+    return `${version}${supposed ? `+${supposed}` : ''}`;
+  }
+  private static logged(campaign: CampaignView, actor: string): Account & { version: number } {
     const log = campaign.history;
     let t = PlayerRevision.keeping ? this.travels.get(log) : undefined;
     if (!t || t.actor !== actor || log.length < t.read || (t.read > 0 && log[t.read - 1] !== t.last)) {
       t = { actor, read: 0, at: new Map(), visited: new Set(), came: 0, told: new Map(),
-        entered: { of: 0, areas: new Set() } };
+        entered: { of: 0, areas: new Set() }, version: ++this.versions };
       if (PlayerRevision.keeping) { this.travels.set(log, t); }
     }
+    const known = t.visited.size + t.told.size;
     // Where everything starts, so that a ship that has not yet moved is somewhere (see aboard).
     if (Beginnings.into(t.at, campaign.module).includes(actor)) { t.visited.add(t.at.get(actor)!); }
     const decks = this.decks(campaign);
@@ -74,6 +82,8 @@ export class VisitedPlaces {
       if (vessel && t.at.has(vessel)) { t.visited.add(t.at.get(vessel)!); }
     }
     t.last = log[t.read - 1];
+    // (Both only grow.)
+    if (t.visited.size + t.told.size !== known) { t.version = ++this.versions; }
     return t;
   }
   // A ship's decks (decks(vessel, place)): while the company stands on them, wherever she goes it has been (the
