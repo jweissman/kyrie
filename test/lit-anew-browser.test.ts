@@ -9,7 +9,9 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import type { Page } from 'playwright-core';
 import { SiteBuild } from '../src/cli/site-build';
+import { HowStands } from './support/how-stands';
 import { MonoBrowser } from './support/mono-browser';
+import { Rail } from './support/rail';
 
 interface Now { mode: string; pending: boolean; lit?: string; armed?: string }
 class Light {
@@ -78,9 +80,9 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the light on a page that stands whi
   // so that nothing came of it (impatient-presser-v3-9, P71, P73; OR-12676).
   it('is what Enter takes on a page the aside opened', async () => {
     const { page, errors } = await MonoBrowser.page(browser, { width: 1280, height: 800 },
-      { site, query: '?world=pufopude&render=spectrum' });
+      { site, query: '?world=pufopude&render=painted' });
     await MonoBrowser.scripted(page, 'pufopude', 'map');
-    if (!await page.locator('.aside').count()) { await page.click('[data-action="aside"]'); }
+    await Rail.aside(page, true);
     await page.click('.aside >> text=See your aims'); await Light.idle(page);
     expect((await Light.now(page)).mode).not.toBe('explore');
     // Its last row is the way back.
@@ -93,6 +95,20 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the light on a page that stands whi
     const was = await down();
     await Light.gone(page); await page.waitForTimeout(400);
     expect([was > 40, await down()]).toEqual([true, 0]);
+    expect(errors).toEqual([]);
+    await page.close();
+  }, 300000);
+  // The Spectrum has no aside (DR-630): the same page opened by the hand from how the company stands.
+  it('is what Enter takes on a page opened from how the company stands, in the Spectrum', async () => {
+    const { page, errors } = await MonoBrowser.page(browser, { width: 1280, height: 800 },
+      { site, query: '?world=pufopude&render=spectrum' });
+    await MonoBrowser.scripted(page, 'pufopude', 'map');
+    await HowStands.open(page);
+    await page.click(HowStands.row('aims')); await HowStands.up(page, false); await Light.idle(page);
+    expect((await Light.now(page)).mode).not.toBe('explore');
+    await page.keyboard.press('ArrowUp'); await page.keyboard.press('Enter');
+    await page.waitForFunction(() => (window as unknown as { kyrieMono: { inspect(): Now } }).kyrieMono.inspect()
+      .mode === 'explore', null, { timeout: 2000 });
     expect(errors).toEqual([]);
     await page.close();
   }, 300000);

@@ -476,11 +476,12 @@ Feature: Wayfinding and bearings
   Scenario: The pennant over the aim flies whole in the Spectrum's hex, whatever stands beside it
     Wanted: At the fallen stones, and on the stair, the pennant over the way below was a blot: each sign clears its own
       ground, and one drawn after the pennant's had taken its staff | the sheets of cold13-1227, 27 December
-    Spec: test/small/hex-glance.test.ts
-    In: the hex at a glance
-    Test: flies the pennant over every sign, on the side of the aim that has room for it
-    Status: closed (27 Dec, cold13-1227): the pennant is drawn after every sign, to the right of the aim's own, or to its
-      left where another stands in the way there
+    Spec: test/small/how-you-stand.test.ts
+    In: the Spectrum with no aside
+    Test: draws neither the aside nor its mark, before play or in it, which the painted page keeps
+    Status: closed (27 Dec, cold13-1227): the pennant was drawn after every sign, to the right of the aim's own, or to
+      its left where another stood in the way there; and since 30 December the Spectrum has no aside to draw the hex in
+      (DR-630), and says its places in words
     When: M22-beta, Game
 
   @OR-12961 @P3 @defect

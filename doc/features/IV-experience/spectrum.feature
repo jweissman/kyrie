@@ -1022,8 +1022,29 @@ Feature: The Spectrum: the player descaled, a rendering option
       the place's name, and by a row at the end of the place's own; and each row and fact of the painted page's aside is come to
       by rows alone, on a phone, with no key pressed | the owner, 30 December
       (asks/2026-12-30-spectrum-without-aside.md; DR-630)
-    Status: open (30 Dec)
+    Spec: test/small/how-you-stand.test.ts
+    In: how you stand, in the Spectrum
+    Test: says every word the aside holds and opens every page it opens, by rows alone from the place
+    Status: closed (30 Dec, spectrum-rows-1230): the engine's page, "How you stand" (StandingPage), from the same words as
+      the aside's (PartyAside.of), so what is added there and not here fails the spec; the row to it at the end of the
+      place's own (StandingRow), never a fifth; Escape at rest and a press anywhere on the bar open it, the cross puts it
+      away; and a new life is under Options. The aside, its mark and the drawn hex are gone from the Spectrum
     When: M22-beta, Game
+
+  Scenario: The way to how the company stands is a row at the end of the place's own, and no page gives up an act for it
+    Spec: test/small/how-you-stand.test.ts
+    In: the quiet row to it
+    Test: stands on the last of the place's own pages alone, and no page gives up an act for it or has a fifth
+
+  Scenario: In the pitch dark the way to how the company stands comes after the last of the place's pages, never a second turn on one
+    Spec: test/small/how-you-stand.test.ts
+    In: the quiet row to it
+    Test: comes after the last of them in the pitch dark, whose own row turns the page, and is never a second turn
+
+  Scenario: How the company stands is opened by Escape from a place at rest and by a press on where one is
+    Spec: test/small/how-you-stand.test.ts
+    In: the Spectrum with no aside
+    Test: is opened by Escape from a place at rest and by a press on where one is, and put away by each way back
 
   @OR-13796 @P2 @requirement
   Scenario: The Spectrum's painting has the whole screen, with no bar across its top

@@ -37,6 +37,8 @@ export class PageActs {
       case 'wait': return;
       // The party's aside, unfolded beside play or put away (PartyAside, DR-382).
       case 'aside': app.aside(); return;
+      case 'standing': app.setState({ standing: act.at === 'away' ? undefined : act.at, help: false }); return;
+      case 'opens': app.choose({ id: act.command, label: '', tone: 'company', command: act.command }); return;
       case 'ball': PageBall.open(app); return;
       case 'copy': PageBall.copy(app); return;
       case 'record': PageBall.record(app); return;

@@ -1934,7 +1934,8 @@ Feature: Rows, lenses and the frame
     In: the light on a page that stands while acts are done
     Test: is what Enter takes on a page the aside opened
     Status: closed (28 Dec, join-1229): the side panel's row pressed by the hand keeps no focus, so that Enter takes the
-      lit row of the aims' page; it had pressed the panel's own row again, and nothing came of it
+      lit row of the aims' page; it had pressed the panel's own row again, and nothing came of it. Since 30 December
+      the Spectrum has no panel, and the same is held of the page opened from how the company stands (DR-630)
     When: M22-beta, Game
 
   @OR-12268 @P3 @defect

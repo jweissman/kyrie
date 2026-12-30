@@ -36,9 +36,9 @@ describe('the Spectrum while a press is answered', () => {
   });
   // OR-8694: at 390 the console line ran into the way out ("8:00 A.M. GAME"): the line ends in an ellipsis, never a
   // glyph cut at the mark, and the mark stands as far from it as the line's own halves stand apart (two spaces).
-  it('keeps the console line and the way out apart at every width', () => {
+  it('keeps the console line and its marks apart at every width', () => {
     expect(Busy.css).toMatch(/\.zx-console-line \{[^}]*text-overflow: ellipsis/);
-    expect(Busy.css).toMatch(/\.zx-game \{[^}]*margin-left: 2ch/);
+    expect(Busy.css).toMatch(/\.zx-mark\[data-action="person"\] \{[^}]*margin-left: 2ch/);
   });
   // OR-8694: a label too long for its row wraps within the row. Its words are one cell of the row's grid, a cell that
   // may shrink below its words and breaks them anywhere, so the row grows downward and nothing of it is set after the

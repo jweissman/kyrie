@@ -1,8 +1,6 @@
 import { useEffect } from 'react';
 import type { ReaderApp } from '../reader-app';
 import { OpeningPages } from '../../../src/creation/opening-pages';
-import { AsideStands } from '../aside-stands';
-import { GameMark } from '../game-mark';
 import { Stage } from '../stage/stage';
 import { Notices } from '../notices';
 import { Toast } from '../toast';
@@ -18,11 +16,11 @@ import { ZxPainting } from './zx-painting';
 import { ZxTrade } from './zx-trade';
 import { ZxSound } from './zx-sound';
 import { ZxTemplates } from './zx-templates';
-import { ZxConsole, type ZxAsideMark } from './zx-console';
+import { ZxConsole } from './zx-console';
+import { ZxStanding } from './zx-standing';
 import { ZxSky } from './zx-sky';
 import { ZxColour } from './zx-colour';
 import { ZxJuice } from './zx-juice';
-import { PageActs } from '../page-acts';
 import { TitlePage } from '../title-page';
 import type { Atmosphere } from '../../../src/presentation/atmosphere';
 // Templates of their own, each registering itself (ZxTemplates): imported here.
@@ -62,9 +60,9 @@ export class Spectrum {
     return <div className="zx-app" data-render="spectrum" data-template={template} data-pulse={pulse || undefined}
       data-weather={air?.weather} data-light={air?.light} data-colour={mode}>
       <ZxConsole.Line.Provider value={line}><ZxSky.Air.Provider value={air}>
-        <ZxConsole.Aside.Provider value={Spectrum.mark(app)}><ZxConsole.Unkept.Provider value={unkept}>
+        <ZxConsole.Named.Provider value={Spectrum.named(app)}><ZxConsole.Unkept.Provider value={unkept}>
           <ZxColour.Asked.Provider value={air ? colour : undefined}><Spectrum.Page app={app} /></ZxColour.Asked.Provider>
-        </ZxConsole.Unkept.Provider></ZxConsole.Aside.Provider>
+        </ZxConsole.Unkept.Provider></ZxConsole.Named.Provider>
       </ZxSky.Air.Provider></ZxConsole.Line.Provider><Toast.View app={app} /></div>;
   }
   // The stab drawn by the page before its script, put away as it ends (what is left of it by its own clock:
@@ -80,12 +78,11 @@ export class Spectrum {
       return () => { clearTimeout(timer); removeEventListener('keydown', key); };
     }, []);
   }
-  // The way to the party's aside, as the engine marks it (OpeningPages.mark, DR-382): on every page of play, sending its
-  // act; none while the aside is unfolded, which has it at its own head.
-  static mark(app: ReaderApp): ZxAsideMark | undefined {
-    if (!GameMark.shown(app) || AsideStands.open(app)) { return undefined; }
-    const row = GameMark.row(app);
-    return { said: row.said ?? row.label, go: PageActs.take(app, row) };
+  // What a press on where one is does: the page of how the company stands (StandingPage, DR-630), over any page of play
+  // but itself; nothing before play, nor on a page with no game of its own (ReaderApp.apart).
+  static named(app: ReaderApp): (() => void) | undefined {
+    const s = app.state;
+    return s.phase === 'play' && s.frame && !s.standing && !app.apart ? app.standAt.bind(app, 'first') : undefined;
   }
   // That the game can no longer be kept, on every page of play, and the save to take instead (OR-11910).
   static unkept(app: ReaderApp): { said: string; go: () => void } | undefined {
@@ -102,7 +99,7 @@ export class Spectrum {
   static template(app: ReaderApp): string {
     const s = app.state;
     if (s.phase !== 'play' && s.phase !== 'loading') { return 'page'; }
-    if (!s.frame || Stage.prologue(app)) { return 'page'; }
+    if (!s.frame || s.standing || Stage.prologue(app)) { return 'page'; }
     const registered = ZxTemplates.for(app);
     if (registered) { return registered.id; }
     if (ZxMap.raised(app)) { return 'map'; }
@@ -125,8 +122,9 @@ export class Spectrum {
   }
   private static Play({ app }: { app: ReaderApp }) {
     if (!app.state.frame) { return <ZxScreen.View parts={ZxPages.loading(app)} />; }
-    if (Stage.prologue(app)) { return <ZxScreen.View parts={ZxOpening.parts(app)} />; }
     if (app.state.help) { return <ZxScreen.View parts={ZxPages.keys(app)} />; }
+    if (app.state.standing) { return <ZxStanding.View app={app} />; }
+    if (Stage.prologue(app)) { return <ZxScreen.View parts={ZxOpening.parts(app)} />; }
     const registered = ZxTemplates.for(app);
     if (registered) { return <registered.View app={app} />; }
     if (ZxMap.raised(app)) { return <ZxScreen.View parts={ZxMap.parts(app)} />; }

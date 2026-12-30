@@ -9,34 +9,32 @@ import type { SheetCamera } from './contact-sheet-camera';
 import { SheetWalks, type SheetRun } from './contact-sheet-walks';
 import { SetOut } from '../test/support/set-out';
 
-// The party's aside (DR-382), in both dresses: a place with the mark alone, and with the aside unfolded over it or
-// beside it, for companies of one, three (hurt and held by conditions) and five; beside it, what the page is while it
-// is left open (their display page, the character's sheet, the map); a fight at its threshold and engaged with it
-// open; and the game's rows before play, as a life is made. The hex at a glance (HexGlance) is waited for wherever it
-// is drawn, and seen before the map of the land is had and after.
+// The party's aside (DR-382), in the painted dress, which alone has one (the Spectrum's page of the same:
+// SheetStanding): a place with the mark alone, and with the aside unfolded over it or beside it, for companies of one,
+// three (hurt and held by conditions) and five; beside it, what the page is while it is left open (their display page,
+// the character's sheet, the map); a fight at its threshold and engaged with it open; and the game's rows before play,
+// as a life is made. The hex at a glance (HexGlance) is waited for wherever it is drawn, and seen before the map of the
+// land is had and after.
 //   bun scripts/contact-sheets.ts --walks aside --sizes 1280x800,390x844
 export class SheetAside {
   static async walk(run: SheetRun): Promise<void> {
-    for (const render of ['painted', 'spectrum'] as const) {
-      for (const company of CharacterCompanies.all) {
-        await SheetAside.on(run, { render, name: company.id, save: await CharacterCompanies.save(company) },
-          (cam, page, d) => SheetAside.place(cam, page, d, { said: `${render}, ${company.caption}`,
-            all: company.id === 'one' && render === 'painted' }));
-      }
-      await SheetAside.on(run, { render, name: 'fight', save: await FightSave.text(2, 3) }, SheetAside.fight);
-      await SheetAside.on(run, { render, name: 'before' }, SheetAside.before);
+    for (const company of CharacterCompanies.all) {
+      await SheetAside.on(run, { name: company.id, save: await CharacterCompanies.save(company) },
+        (cam, page, d) => SheetAside.place(cam, page, d, { said: company.caption, all: company.id === 'one' }));
     }
+    await SheetAside.on(run, { name: 'fight', save: await FightSave.text(2, 3) }, SheetAside.fight);
+    await SheetAside.on(run, { name: 'before' }, SheetAside.before);
   }
-  private static async on(run: SheetRun, { render, name, save }: { render: string; name: string; save?: string },
+  private static async on(run: SheetRun, { name, save }: { name: string; save?: string },
     walked: (cam: SheetCamera, page: Page, d: MonoDriver) => Promise<void>): Promise<void> {
     const { page, driver: d } = await MonoBrowser.page(run.browser, run.size, { site: run.site, reduced: run.reduced,
-      query: `?render=${render}${save ? '' : '&world=a1&origin=wanderer'}` });
+      query: `?render=painted${save ? '' : '&world=a1&origin=wanderer'}` });
     page.setDefaultTimeout(30000);
     await page.waitForFunction(() => 'kyrieMono' in window);
     if (save) { await page.evaluate(`window.kyrieMono.resume(${JSON.stringify(save)})`); }
     await page.waitForSelector(Rail.mark, { timeout: 120000 });
     await d.settle(); await page.waitForTimeout(1500);
-    await walked(SheetWalks.camera(run, page, `aside-${render}-${name}`, d), page, d);
+    await walked(SheetWalks.camera(run, page, `aside-${name}`, d), page, d);
     await page.close();
   }
   private static async place(cam: SheetCamera, page: Page, d: MonoDriver,
@@ -78,18 +76,17 @@ export class SheetAside {
     await cam.step('fight', 'A fight, the mark', async () => {
       // A candle lit, and the band attacked where it does not come on at once.
       for (const words of [/light a candle/i, /^\s*Attack/]) {
-        const row = page.locator('[data-choice], .zx [data-row]', { hasText: words }).first();
-        if (await page.locator('.fight, .zx-fight').count() || !await row.count()) { continue; }
+        const row = page.locator('[data-choice]', { hasText: words }).first();
+        if (await page.locator('.fight').count() || !await row.count()) { continue; }
         await row.click(); await d.settle(); await page.waitForTimeout(2000);
       }
-      await page.waitForSelector('.fight, .zx-fight', { timeout: 30000 }); await d.settle();
+      await page.waitForSelector('.fight', { timeout: 30000 }); await d.settle();
     });
     await cam.step('fight-open', 'A fight, the aside unfolded', async () => {
       await SheetAside.unfold(page);
     });
     await cam.step('fight-engaged', 'A fight engaged, the aside open or put away', async () => {
       if (await page.locator('[data-aside="over"]').count()) { await Rail.aside(page, false); }
-      // The Spectrum's fight has no threshold (OR-10899): its hand is there already.
       const engage = page.locator('button', { hasText: /^\s*Engage/ }).first();
       if (await engage.count()) { await engage.click(); }
       await page.waitForTimeout(1500);
@@ -103,13 +100,11 @@ export class SheetAside {
     });
     await Rail.aside(page, false);
     await cam.step('set-out', 'Set out into a town, the aside unfolded', async () => {
-      if (await page.locator('.zx').count()) {
-        await page.locator('.zx :is([data-row], .zx-mark)', { hasText: /set out/i }).first().click();
-      } else { await SetOut.now(page); }
-      await page.waitForSelector('[data-mode="explore"], [data-mode="prologue"], .zx[data-template="scene"]');
+      await SetOut.now(page);
+      await page.waitForSelector('[data-mode="explore"], [data-mode="prologue"]');
       await d.settle(); await SheetAside.unfold(page);
     });
-    const talk = page.locator('[data-choice$="#talk"]:visible, .zx [data-row$="#talk"]').first();
+    const talk = page.locator('[data-choice$="#talk"]:visible').first();
     if (await page.locator('[data-aside="beside"]').count() && await talk.count()) {
       await cam.step('talk', 'A conversation beside the aside', async () => {
         await talk.click(); await d.settle(); await page.waitForTimeout(1000);

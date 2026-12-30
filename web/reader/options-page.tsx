@@ -7,6 +7,7 @@ import { Build } from './build';
 import { OpeningPages, type EnginePage, type PageRow } from '../../src/creation/opening-pages';
 import { Surfaces } from '../../src/presentation/surfaces';
 import { PageActs } from './page-acts';
+import { Spectrum } from './spectrum/spectrum';
 
 // Options, from the title: the size of the page's letters, whether the dice behind what happens are told ("Wenna
 // makes the persuasion check (d20 16 …)") or only what came of them, and a game saved elsewhere opened from its file;
@@ -28,6 +29,8 @@ export class OptionsPage {
   static page(app: ReaderApp): EnginePage {
     const frame = app.state.frame, at = app.state.optionsAt;
     return OpeningPages.options(app.state.options, { ...at ? { at } : {}, paused: !!frame,
+      // With no aside to hold it, a new life is a row here (DR-630).
+      ...frame && Spectrum.dressed(app) ? { alive: !frame.ending } : {},
       over: !!app.state.over, read: !!frame && Surfaces.has(frame.screen, 'the_encyclopedia'), local: !!app.state.authoring });
   }
   // Its rows in one list, four at most; the page draws them and keeps nothing of its own but the hidden field a save

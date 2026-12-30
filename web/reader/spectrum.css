@@ -46,6 +46,11 @@
    on a phone). */
 .zx-where, .zx-status { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .zx-where { min-width: 0; flex: 1 1 auto; }
+/* In play it is pressed for how the company stands, and the whole bar takes the press (DR-630). */
+button.zx-where { appearance: none; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit;
+  letter-spacing: inherit; text-align: left; cursor: pointer; }
+button.zx-where::after { content: ''; position: absolute; inset: 0; }
+button.zx-where:focus-visible { outline: none; text-decoration: underline; }
 /* The head's emblem (the fight's sword): one character cell, in the words' white ink. */
 .zx-emblem { flex: none; width: var(--zx-font); height: var(--zx-font); fill: currentColor; margin-right: 1ch; }
 .zx-status { flex: none; max-width: 60%; }
@@ -223,7 +228,9 @@
 .zx-row:has(.zx-price.stake) > .zx-words { flex: 1 1 auto; max-width: 100%; }
 .zx-row:has(.zx-price.stake) .zx-aside { width: 0; min-width: 100%; }
 .zx-price.stake { flex: 0 1 auto; white-space: normal; text-align: left; }
-/* On a phone a row runs to the glass on either side (ZxGrids.outset): what it stakes ends where the page's words do. */
+/* On a phone a row runs to the glass on either side (ZxGrids.outset): what it stakes ends where the page's words do, and
+   so does HOLD. */
+.zx.phone .zx-hold { margin-right: 2ch; }
 .zx.phone .zx-price.stake { margin-right: 2ch; }
 /* A phone's fight has nine cells for its rows and the line under them: what a move stakes stands at the end of its words'
    last line where that holds it, whichever line it is, and only else on one of its own. */
@@ -334,8 +341,6 @@
 .zx-embers { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; pointer-events: none;
   image-rendering: pixelated; image-rendering: crisp-edges; }
 .zx-console-line { min-width: 0; flex: 1 1 auto; overflow: hidden; text-overflow: ellipsis; }
-/* The way to the party's aside (DR-382): three lines in a cell of the console line's right, by the diamond's, in its dim
-   ink (.zx-mark), two spaces from the line; the person lens before it, bright while its page is shown. */
-.zx-game { margin-left: 2ch; }
+/* The person lens, bright while its page is shown. */
 .zx-mark[data-action="person"] { margin-left: 2ch; }
 .zx-mark[aria-pressed="true"] { color: var(--zx-bright); }
