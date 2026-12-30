@@ -52,6 +52,27 @@ describe('what a company knows, come back to', () => {
     const { situation, presence, changed } = t.look().leaf;
     expect([...situation, ...presence, ...changed].join(' ')).toContain('The tripwire is made safe.');
   });
+  // Till 30 December only for that day: a third expedition read the second's rooms over, word for word (OR-13698).
+  it('is known well from then on, another day as on that one', async () => {
+    const t = await Tiny.start(`
+      Place yard "the yard" is room outdoors.
+      Place barn "the barn" is room indoors.
+      Passage gate "the gate" is path between yard and barn.
+      Observe yard_scene at yard when true "A muddy yard.".
+      Observe barn_scene at barn when true "A barn with half a roof. Swallows go in and out by the gable.".
+      Company party "You" of 1 at yard.
+      Goal false.`, { horizon: ['needs', 'inhabitants'], party: [{ name: 'Tam', raceId: 'human', classId: 'thief' }] });
+    const told = async () => {
+      await t.perform('go(t__gate,t__barn)');
+      const said = t.leaf.situation.join(' ');
+      await t.perform('go(t__gate,t__yard)');
+      return said;
+    };
+    const first = await told(), again = [await told(), await told()];
+    await t.play('Wait until dark', 'Wait until first light');
+    expect([first, ...again, await told()]).toEqual(['A barn with half a roof. Swallows go in and out by the gable.',
+      'A barn with half a roof.', 'Swallows go in and out by the gable.', '']);
+  });
   // One band moving at the stair foot had been told anew in each of the three rooms beside it (OR-11250).
   it('is not told a sound again that day in the next place it is heard from', async () => {
     const sound = 'Something is moving in the barn. It stops when you stop.';

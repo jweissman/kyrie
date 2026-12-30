@@ -253,7 +253,7 @@ export class Narrator {
     return opening ? lines.filter(l => !opening.apart.has(l.id)) : lines;
   }
   // A place come back to, where everything it says that lasts was told before, is recalled by its first sentence, or
-  // once each of its sentences has been so that day by none (GlanceLines.wellKnown), with its sky and passing life as
+  // once each of its sentences has been so by none (GlanceLines.wellKnown), with its sky and passing life as
   // they are now, and what has changed since told under it (What Tessary Owes' W2 and Low Water's 10: every return told
   // as if for the first time). Anything else in it not told before, and it is told in full.
   private static recalled<T extends { id: string; text: string }>(campaign: CampaignView, lines: T[],
@@ -262,7 +262,7 @@ export class Narrator {
     const lasting = lines.filter(l => !this.passing(Narrator.def(defs, l.id)));
     if (!lasting.length || lasting.some(l => !before.has(l.text))) { return undefined; }
     const recall = CompanyRecall.of(campaign), [{ id, text }] = lasting as [T], said = FictionalTime.prose(text);
-    return [...GlanceLines.wellKnown(said, recall.recalledToday(id, campaign.elapsed)) ? []
+    return [...GlanceLines.wellKnown(said, recall.recalledSince(id)) ? []
       : [{ ...lasting[0]!, text: GlanceLines.recalled(said, recall.seenOnArrival(id)) }],
       ...lines.filter(l => this.passing(Narrator.def(defs, l.id)))];
   }

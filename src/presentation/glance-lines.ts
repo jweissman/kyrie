@@ -222,7 +222,7 @@ export class GlanceLines {
     if (!line) { return undefined; }
     const text = Typography.curl(FictionalTime.prose(line.text));
     const recalled = at.back && !dark && at.recall.saw(line.id);
-    if (recalled && this.wellKnown(text, at.recall.recalledToday(line.id, screen.elapsed))) { return undefined; }
+    if (recalled && this.wellKnown(text, at.recall.recalledSince(line.id))) { return undefined; }
     return { id: line.id, text: recalled ? this.recalled(text, at.recall.seenOnArrival(line.id)) : this.trim(text) };
   }
   // Of a place with no such line of its own, what it is told by: a part of it worth a closer look, or whatever stands
@@ -251,9 +251,10 @@ export class GlanceLines {
     return this.sentences(text)
       .flatMap((x, i) => i === 0 || !this.leaning.test(x) && !this.beside.test(x) ? [i] : []);
   }
-  // Whether each of them has been recalled already since the day began: then the place is known well, and is told by
-  // its name and what is new in it, till the next day. The stair foot of the barrow's halls had been told by one
-  // sentence at each of five comings (the repetition census, 29 December; OR-11250).
+  // Whether each of them has been recalled already: then the place is known well, and is told from then on by its name
+  // and what is new in it. The stair foot of the barrow's halls had been told by one sentence at each of five comings
+  // (the repetition census, 29 December; OR-11250); and till 30 December only for that day, so that a third expedition
+  // read the second's rooms over again word for word (OR-13698).
   static wellKnown(text: string, times: number): boolean { return times >= this.alone(text).length; }
   private static readonly leaning = new RegExp('^(It|Its|It’s|They|Them|Their|He|She|His|Her|This|That|These|Those|Here'
     + '|Beyond|Below|Above|Behind|Inside|Under|Over|Past|Then|And|But|Or|Each|One|Both)\\b');

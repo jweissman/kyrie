@@ -343,12 +343,8 @@ export class CompanyRecall {
   saw(id: string): boolean { return this.r.seen.has(id); }
   // How many times a line was seen as the company came somewhere (which of its sentences a return recalls).
   seenOnArrival(id: string): number { return this.r.recalled.get(id) ?? 0; }
-  // And how many times it has recalled it since the day began (elapsed: now): every coming of the day before this one,
-  // but the first there ever was.
-  recalledToday(id: string, elapsed: number): number {
-    const today = this.today(id, elapsed);
-    return today && today === this.seenOnArrival(id) ? today - 1 : today;
-  }
+  // And how many times it has recalled it: every coming but the first there ever was.
+  recalledSince(id: string): number { return Math.max(0, this.seenOnArrival(id) - 1); }
   // Whether it was told these words that day before it came where it is, there or elsewhere.
   toldToday(text: string, elapsed: number): boolean { return this.today(text, elapsed) > 0; }
   private today(key: string, elapsed: number): number {

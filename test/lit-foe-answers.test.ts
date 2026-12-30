@@ -1,18 +1,18 @@
 import { describe, expect, it } from 'bun:test';
-import { Tiny } from '../support/tiny';
-import { Played } from '../support/played';
-import { EngineHost } from '../../web/engine/engine-host';
-import { FightFlow } from '../../web/engine/fight-flow';
-import { FightFrame } from '../../web/engine/fight-frame';
-import type { Frame } from '../../src/creation/protocol';
-import type { Battle } from '../../src/battle';
-import type { Command } from '../../src/model';
-import { RunnerFight } from '../../src/cli/runner-fight';
-import { Peril } from '../../src/peril';
-import { ChoiceList, type Choice } from '../../src/presentation/choice-list';
-import type { CombatScreen } from '../../src/presentation/screen-types';
-import type { PlaySession } from '../../src/session/play-session';
-import { Pressing } from '../../src/pressing';
+import { Tiny } from './support/tiny';
+import { Played } from './support/played';
+import { EngineHost } from '../web/engine/engine-host';
+import { FightFlow } from '../web/engine/fight-flow';
+import { FightFrame } from '../web/engine/fight-frame';
+import type { Frame } from '../src/creation/protocol';
+import type { Battle } from '../src/battle';
+import type { Command } from '../src/model';
+import { RunnerFight } from '../src/cli/runner-fight';
+import { Peril } from '../src/peril';
+import { ChoiceList, type Choice } from '../src/presentation/choice-list';
+import type { CombatScreen } from '../src/presentation/screen-types';
+import type { PlaySession } from '../src/session/play-session';
+import { Pressing } from '../src/pressing';
 
 // Whom a blow is lit at, first of the foes it could fall on, where the page has warned of one of them (OR-13690;
 // impatient-presser-v3-14, P110: "You could fall to Eel 2's next blow", and the row lit was Eel 1). The first answers
