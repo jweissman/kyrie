@@ -4659,3 +4659,20 @@ connected somehow to the virtues". The lead's calls, which can be taken back:
 [The ask](architecture/mission-22/beta/asks/2026-12-30-monk-traditions.md);
 [the design](design/2026-12-30-monk-traditions.md). Adds to: DR-438, DR-538, DR-592. Capability: I-play/callings.feature.
 Rows: OR-13792 to OR-13794, OR-10670.
+
+### DR-630 · The Spectrum has no aside and no hamburger: what they held is a page of the engine's rows · 2026-12-30 · active
+
+The owner, 30 December: "the aside _really_ doesn't work with Tethys -- it destroys the illusion of the spectrum … we just
+_do without_ the hamburger or aside menu entirely". The lead's calls, which can be taken back:
+
+- **Neither is drawn in the Spectrum,** before play or in it, on a phone or at a desk. The screen has its whole width again.
+- **One page of the engine's has what they held,** in the machine's own rows: how the company stands (the hour, light, food,
+  coin, the floor, the aim) as its words, and its four rows the company, the aims, the map where it is had, and Options.
+  It is come to from the page's own rows, and by Escape where nothing nearer is open. A new life is Options' there.
+- **Nothing is lost by it.** A spec goes through every row and fact of the aside (PartyAside) and comes to each by rows
+  alone, so that what is added to the aside later is found missing here.
+- **The painted page keeps its aside** (DR-382). It is a shortcut there, and this is the proof of it.
+
+Trade-off: Options is a press further off in the Spectrum than it was. [The
+ask](architecture/mission-22/beta/asks/2026-12-30-spectrum-without-aside.md). Supersedes, in the Spectrum: DR-273, DR-382.
+Adds to: DR-006, DR-007, DR-105. Capability: IV-experience/spectrum.feature. Rows: OR-13795.
