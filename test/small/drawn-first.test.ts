@@ -26,6 +26,12 @@ describe('two bands to draw out of one room', () => {
     expect(offered.map(x => x.choice.name)).toEqual(['Draw out what is in the haulage, and wait for it here']);
     expect(offered[0]!.action.id).toContain('t__pumpers');
   });
+  // Four wraiths and the kobold dead beside them, both of a kind that comes to a noise, in s0's drowned shallows.
+  it('is one act where a band and the one beside it would both come', async () => {
+    const t = await Tiny.start(world.replace('deepHeld(newcomers, haulage)', 'beside(newcomers, pumpers)'), {
+      horizon: ['inhabitants', 'canon'], party: [{ name: 'Odile', raceId: 'human', classId: 'warrior' }] });
+    expect(draws(t).map(x => x.action.id.includes('t__pumpers'))).toEqual([true]);
+  });
 });
 
 // Whoever stands beside one drawn out comes with it (OR-12305): on s0 the burned man had come into the cross-chamber

@@ -23,7 +23,7 @@ export class SpellMemory {
     if (!Object.keys(past).length) { delete actor.spellHistory; }
   }
   static available(actor: Memory, id?: string) {
-    return !id?.endsWith('mages_lucubration')
+    return !id || Metamagic.original(id) !== 'mages_lucubration'
       || !!Object.keys(actor.spellHistory ?? {}).length;
   }
   // Pick the recalled spell at its next use. Later castings cannot change this set.

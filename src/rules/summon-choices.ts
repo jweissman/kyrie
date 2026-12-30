@@ -12,14 +12,14 @@ const tiers = ['', '', '_ii', '_iii', '_iv', '_v', '_vi', '_vii', '_viii', '_ix'
 export class SummonChoices {
   private static readonly family = /^summon_monster(?:_i{2,3}|_iv|_vi{0,3}|_ix)?(?:_divine)?$/;
   private static readonly undead = /^summon_undead_(?:i{1,3}|iv|v)$/;
-  static has(id: string) { return id.startsWith('summon_') && (this.family.test(id) || this.undead.test(id)); }
+  static has(id: string) { return this.family.test(id) || this.undead.test(id); }
   static base(id: string) {
     const at = id.indexOf('__call_');
     if (at > 0 && this.has(id.slice(0, at))) { return id.slice(0, at); }
   }
   private static list(base: string, tier: number) {
     if (this.undead.test(base)) { return 'summon_undead' + (tier === 1 ? '_i' : tiers[tier]); }
-    return 'summon_monster' + tiers[tier] + (base.endsWith('_divine') ? '_divine' : '');
+    return 'summon_monster' + tiers[tier] + (Abilities.of(base)?.spell?.tradition === 'divine' ? '_divine' : '');
   }
   private static key(id: string, tier: number, creature: string) {
     return id + '__call_' + tier + '_' + creature.replaceAll('/', '__');

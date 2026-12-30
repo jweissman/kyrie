@@ -150,6 +150,8 @@ export class EngineWordWide {
     ['src/rules/checks.ts', /__/, 'kind-by-name'],
     ['src/rules/harm.ts', /dice/, 'catalog-words'],
     ['src/rules/outside-fight.ts', /enem/, 'catalog-words'],
+    // Which of a caster's figures a count is written in, in the catalog's own amount.
+    ['src/rules/volley.ts', /castingLevel/, 'catalog-words'],
     ['src/rules/random-streams.ts', /__/, 'kind-by-name'],
     ['src/session/checkpoint-store.ts', /\.prefix/, 'typed-in'],
     ['src/session/focus.ts', /this\.prefix|\\d\+/, 'requests'],

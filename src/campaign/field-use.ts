@@ -342,7 +342,7 @@ export class FieldUse {
   static petition(id: string): boolean { return !!Abilities.of(id)?.spell?.petition; }
   static looses(id: string): boolean {
     const ability = AbilityIndex.find(Content.abilities, id);
-    return !!ability?.spell && ability.effects.some(e => (e.kind === 'damage'
+    return !!ability?.spell && ability.effects.some(e => (e.kind === 'damage' && e.targetTrait !== 'undead'
       && !!EffectShadows.element(e.damageType, ability.spell))
       || Exposure.tried(e) !== undefined);
   }

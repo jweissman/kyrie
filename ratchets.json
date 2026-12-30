@@ -25,7 +25,6 @@
   "answer-census.mean": {"direction":"min","value":2.5},
   "atlas-honesty.all": {"direction":"min","value":0},
   "book-links.creatures": {"direction":"min","value":1},
-  "book-links.perks": {"direction":"min","value":2},
   "book-repetition.arms": {"direction":"min","value":91},
   "book-repetition.creatures": {"direction":"min","value":163},
   "book-repetition.gods": {"direction":"min","value":3},

@@ -214,6 +214,8 @@ export class EngineWordFamilies {
     ['src/presentation/mechanics-text.ts', /test\(d\.expression\)/, 'catalog-words'],
     ['src/rules/amounts.ts', /\\d\+\$/, 'typed-in'],
     ['src/rules/positions.ts', /this\.line\.indexOf/, 'id-lists'],
+    // Who has looked through the images already.
+    ['src/rules/images.ts', /check\.seen\.includes/, 'id-lists'],
     ['src/session/checkpoint-store.ts', /test\(name\)/, 'typed-in'],
     ['src/session/journey.ts', /re\.test|who\.test|what\.test|pattern\.test/, 'script-steps'],
     ['src/session/journey.ts', /this\.named/, 'world-query'],

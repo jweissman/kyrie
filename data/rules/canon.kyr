@@ -392,9 +392,8 @@ Module world_canon "What every world holds before any adventure is in it, and wh
     Retract sensor(?m, ?a, ?s). Set sensorUntil(?m, ?a) to 0.
   }
   Relation glimpsedBy(member, group, place) private.
-  Query maskedSite(s: place) means placedSpell(s, ?caster, false_vision) or placedSpell(s, ?caster, screen)
-    or placedSpell(s, ?caster, false_vision_divine) or placedSpell(s, ?caster, screen_divine)
-    or placedSpell(s, ?caster, mages_private_sanctum).
+  // By what a spell does, never by its name: a module's own screen, a painted one, is no spell (test/thing-nowhere).
+  Query maskedSite(s: place) means placedSpell(s, ?caster, ?a) and (falseImage(?a) or privacySpell(?a)).
   Rule sensor_sighting heard at ?here when sensor(?m, ?a, ?s) and memberOf(?m, ?c) and at(?c, ?here)
     and at(?g, ?s) and distinct(?c, ?g) and not maskedSite(?s) and not glimpsedBy(?m, ?g, ?s)
     says "{?m} spots {?g} at {?s}." {

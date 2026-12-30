@@ -7,6 +7,7 @@ import { Fighting } from '../rules/fighting';
 import { Spellcasting } from '../rules/spellcasting';
 import { Repertoire } from '../rules/repertoire';
 import { MechanicsText } from './mechanics-text';
+import { SpellKinds } from './spell-kinds';
 import { SpellLines } from './spell-lines';
 
 // A member's fight in figures, at the head of their page (the owner, 9 December: "We need to frontload some clear
@@ -75,7 +76,10 @@ export class BattleLines {
   private static withBlow(a: ArenaAbility, own: number | undefined, blow: number): number | undefined {
     return own !== undefined && a.effects.some(e => e.kind === 'attack') ? own + blow : own;
   }
-  private static harmful(a: ArenaAbility): boolean { return a.effects.some(e => e.kind === 'damage'); }
+  // A cure, whose touch is harm to the undead alone, is no blow of theirs.
+  private static harmful(a: ArenaAbility): boolean {
+    return SpellKinds.of(a) !== 'heal' && a.effects.some(e => e.kind === 'damage');
+  }
   private static harmOf(a: ArenaAbility): number | undefined {
     const first = a.effects.find(e => e.kind === 'damage') as { amount?: Amount } | undefined;
     if (!first?.amount) { return undefined; }
