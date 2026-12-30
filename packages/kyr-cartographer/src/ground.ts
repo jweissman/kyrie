@@ -1,4 +1,4 @@
-import type { Box, Side } from './plan-types';
+import type { Box, Point, Side } from './plan-types';
 
 // The squares a plan is laid on, and what stands on each: rock (nothing), or a room by its number from 1.
 export class Ground {
@@ -8,13 +8,16 @@ export class Ground {
   readonly room: Int16Array;
   // The number of the one room a square is beside, itself among them; or several, which is -1.
   readonly beside: Int16Array;
-  constructor(readonly width: number, readonly height: number) {
+  // from: the corner everything is told from, which stays where it is as more is laid about it.
+  constructor(readonly width: number, readonly height: number, readonly from: Point = [0, 0]) {
     this.room = new Int16Array(width * height);
     this.beside = new Int16Array(width * height);
   }
   square(x: number, y: number): number { return y * this.width + x; }
   x(square: number): number { return square % this.width; }
   y(square: number): number { return Math.floor(square / this.width); }
+  // A square by where it stands from the corner that stays, for a question asked of it.
+  told(square: number): string { return `${this.x(square) - this.from[0]} ${this.y(square) - this.from[1]}`; }
   // The next square on a side, or -1 past the edge.
   next(square: number, side: Side): number {
     const x = this.x(square) + Ground.dx[side], y = this.y(square) + Ground.dy[side];

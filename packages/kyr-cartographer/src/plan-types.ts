@@ -26,14 +26,15 @@ export interface AskedPlace {
   use?: RoomUse; shape?: RoomShape; age?: Degree; wet?: Degree;
   // What the world has standing in it, drawn before anything else is.
   has?: readonly { id: string; kind: FixtureKind }[];
-  // Found only later: set in what room the others leave it, so that nothing about them tells of it.
-  later?: boolean;
+  // Not there from the first, and how late: 1 for what was hidden, more for what has been added since. What is later is
+  // laid about all that is sooner, which is laid as if it were not there: so nothing tells of it, and nothing moves.
+  later?: number;
 }
 export type Degree = 0 | 1 | 2 | 3;
-export interface AskedWay { id: string; a: string; b: string; kind: WayKind; shut?: Shut; later?: boolean }
+export interface AskedWay { id: string; a: string; b: string; kind: WayKind; shut?: Shut; later?: number }
 // A way off the plan: up or down, or out by a passage.
 export interface AskedLeaving {
-  id: string; from: string; goes: 'up' | 'down' | 'out'; by: 'stair' | 'ladder' | 'passage';
+  id: string; from: string; goes: 'up' | 'down' | 'out'; by: 'stair' | 'ladder' | 'passage'; later?: number;
 }
 export interface PlanAsked {
   // Whatever stays the same of it for ever: the same seed draws the same plan.
@@ -49,7 +50,9 @@ export interface PlanRoom {
   outline: Point[]; head: Side;
 }
 // The squares a way goes over, the first in one room and the last in the other; and those where it goes over another.
-export interface PlanWay { id: string; a: string; b: string; kind: WayKind; squares: number[]; over: number[] }
+// open: which side it goes on to, where what it comes to is not known and it is drawn no farther (PlanKnown).
+export interface PlanWay { id: string; a: string; b: string; kind: WayKind; squares: number[]; over: number[];
+  open?: Side }
 // A door stands on the edge of a square, on the side it is said to be.
 export interface PlanDoor { way: string; kind: 'arch' | 'door' | 'gate'; shut?: Shut; square: number; side: Side }
 // A stair, or the mouth of a passage, off a room on a side; or, inside, a hole in its floor.
@@ -63,5 +66,7 @@ export interface FloorPlan {
   rooms: PlanRoom[]; ways: PlanWay[]; doors: PlanDoor[]; leaving: PlanLeaving[]; fixtures: PlanFixture[];
   // How the floor lies on each square (Lying), nothing where it is rock.
   floor: Lying[];
+  // The corner of the plan that stays where it is, whatever is added to it: every square is told from it.
+  from: Point;
 }
 export type Lying = '' | 'whole' | 'worn' | 'cracked' | 'missing' | 'water';

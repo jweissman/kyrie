@@ -12,10 +12,11 @@ export class PlanTurn {
   private turned(plan: FloorPlan): FloorPlan {
     const { w, h } = this, floor = [...plan.floor];
     for (const [s, lying] of plan.floor.entries()) { floor[this.square(s)] = lying; }
-    return { width: h, height: w, made: plan.made, floor,
+    return { width: h, height: w, made: plan.made, floor, from: [h - plan.from[1], plan.from[0]],
       rooms: plan.rooms.map(r => ({ ...r, at: this.box(r.at), squares: this.all(r.squares), head: this.side(r.head),
         outline: r.outline.map(([x, y]): Point => [Math.round((h - y) * 100) / 100, x]) })),
-      ways: plan.ways.map(way => ({ ...way, squares: this.all(way.squares), over: this.all(way.over) })),
+      ways: plan.ways.map(way => ({ ...way, squares: this.all(way.squares), over: this.all(way.over),
+        ...way.open === undefined ? {} : { open: this.side(way.open) } })),
       doors: plan.doors.map(d => ({ ...d, square: this.square(d.square), side: this.side(d.side) })),
       leaving: plan.leaving.map(l => ({ ...l, at: this.box(l.at), side: this.side(l.side) })),
       fixtures: plan.fixtures.map(f => ({ ...f, at: this.box(f.at), facing: this.side(f.facing) })) };

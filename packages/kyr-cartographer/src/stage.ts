@@ -40,7 +40,7 @@ export class Stage {
     for (const pair of this.spots(piece)) {
       // Both of a pair, or neither: one alone looks a mistake.
       const boxes = pair.map(spot => ({ at: this.box(spot), facing: this.turned(spot.facing) }));
-      if (boxes.every(b => this.fits(b.at)) && this.passes(boxes.flatMap(b => this.squares(b.at)))) {
+      if (boxes.every(b => this.fits(b.at)) && this.passes(boxes.map(b => b.at))) {
         for (const b of boxes) { this.put(piece.kind, b.at, b.facing); }
       }
     }
@@ -78,9 +78,9 @@ export class Stage {
     for (let i = 0; i < n; i++) {
       const spots = this.room.squares.flatMap(s => this.lying(s, how === 'walls', [across, along]))
         .filter(b => this.fits(b.at));
-      const order = spots.map(b => ({ b, by: this.chance.of(`${this.room.id} ${kind} ${i} ${b.at.join()} ${b.facing}`) }))
+      const order = spots.map(b => ({ b, by: this.chance.of(`${this.room.id} ${kind} ${i} ${this.ground.told(this.ground.square(b.at[0], b.at[1]))} ${b.facing}`) }))
         .sort((p, q) => p.by - q.by);
-      const free = order.find(({ b }) => this.passes(this.squares(b.at)));
+      const free = order.find(({ b }) => this.passes([b.at]));
       if (free) { this.put(kind, free.b.at, free.b.facing); }
     }
   }
@@ -98,17 +98,23 @@ export class Stage {
   private squares(at: Box): number[] { return this.ground.squares(at); }
   private fits(at: Box): boolean { return this.squares(at).every(s => this.own.has(s) && !this.held.has(s)); }
   // Whether every door can still be come to from every other, and most of the floor is still floor.
-  private passes(more: readonly number[]): boolean {
-    const shut = new Set([...more, ...this.fixtures.flatMap(f => this.squares(f.at))]);
-    if (shut.size > this.own.size * 0.45) { return false; }
-    const reached = new Set(this.doors.slice(0, 1));
+  private passes(more: readonly Box[]): boolean {
+    const all = [...this.fixtures.map(f => f.at), ...more];
+    return new Set(all.flatMap(at => this.squares(at))).size <= this.own.size * 0.45
+      && Stage.crossed({ doors: this.doors, own: this.own, ground: this.ground }, all);
+  }
+  // Whether every door of a room can be come to from every other, about what stands in it.
+  static crossed(room: { doors: readonly number[]; own: ReadonlySet<number>; ground: Ground },
+    things: readonly Box[]): boolean {
+    const { doors, own, ground } = room, full = new Set(things.flatMap(at => ground.squares(at)));
+    const reached = new Set(doors.slice(0, 1));
     for (const s of reached) {
       for (const d of Ground.sides) {
-        const next = this.ground.next(s, d);
-        if (this.own.has(next) && !shut.has(next)) { reached.add(next); }
+        const n = ground.next(s, d);
+        if (own.has(n) && !full.has(n)) { reached.add(n); }
       }
     }
-    return this.doors.every(d => reached.has(d));
+    return doors.every(d => reached.has(d));
   }
   // From how the room is seen from its head to how the plan is.
   private box({ across, down, wide, deep }: Spot): Box {

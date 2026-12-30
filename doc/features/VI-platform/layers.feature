@@ -2038,9 +2038,11 @@ Feature: Architecture and layers
   Scenario: The cartographer is a package that imports nothing of the game's
     Wanted: packages/kyr-cartographer: rooms, ways and hints in, a laid-out plan and its drawing out | the owner, 30 December
       (asks/2026-12-30-packages-further.md; DR-636)
-    How: acceptance: checked by itself in under ten seconds; a lint refuses an import of src, of the language or of Deem in it
-    Status: open (30 Dec, plans-1230): rooms, ways and hints in and a laid-out plan out, checked by itself in a second;
-      test/small/layers refuses any import from outside it. Left: the drawing, once a look is chosen (OR-13875)
+    Spec: test/small/layers.test.ts
+    In: the layers
+    Test: leave the cartographer alone: rooms, ways and hints in, a plan out, and nothing of the game or the language
+    Status: closed (30 Dec, plans-1230): rooms, ways and hints in, a laid-out plan and its drawing out (PlanInk), checked by
+      itself in seconds; test/small/layers refuses any import from outside it
     When: M22-gamma, Instruments
 
   @OR-13891 @P1 @requirement

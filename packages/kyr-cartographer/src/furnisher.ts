@@ -1,28 +1,42 @@
-import type { Chance } from './chance';
+import type { FloorLaying } from './floor-laying';
 import { Ground } from './ground';
-import type { PlanAsked, PlanFixture, PlanLeaving, PlanRoom, PlanWay, Side } from './plan-types';
+import type { PlanFixture, PlanLeaving, PlanRoom, PlanWay, Side } from './plan-types';
 import { RoomUses } from './room-uses';
 import { Stage } from './stage';
 
 // Each room furnished: what the world has in it, then what it was for, then what has come of it since.
 export class Furnisher {
-  static of(asked: PlanAsked, laid: { ground: Ground; rooms: readonly PlanRoom[]; ways: readonly PlanWay[];
-    leaving: readonly PlanLeaving[]; wet: ReadonlySet<number>; chance: Chance }): PlanFixture[] {
-    const places = new Map(asked.places.map(p => [p.id, p]));
-    return laid.rooms.flatMap(room => {
-      const doors = this.doors(room, laid), place = places.get(room.id)!;
-      if (room.shape !== 'apse') { room.head = this.head(room, doors, laid.ground); }
-      const stage = new Stage(laid.ground, room, doors, laid.chance);
-      const holes = laid.leaving.filter(l => l.inside && l.room === room.id);
-      stage.hold(holes.map(l => laid.ground.square(l.at[0], l.at[1])));
+  static of(laying: FloorLaying, rooms: readonly PlanRoom[]): PlanFixture[] {
+    const { asked, ground, chance } = laying, places = new Map(asked.places.map(p => [p.id, p]));
+    return rooms.flatMap(room => {
+      const doors = this.doors(room, laying), place = places.get(room.id)!;
+      if (room.shape !== 'apse') { room.head = this.head(room, doors, ground); }
+      const stage = new Stage(ground, room, doors, chance);
+      const holes = laying.leaving.filter(l => l.inside && l.room === room.id);
+      stage.hold(holes.map(l => ground.square(l.at[0], l.at[1])));
       for (const { id, kind } of place.has ?? []) { stage.stand(id, kind); }
-      stage.hold(room.squares.filter(s => laid.wet.has(s)));
+      stage.hold(room.squares.filter(s => laying.wet.has(s)));
       const age = place.age ?? asked.age, wet = place.wet ?? asked.wet;
       for (const piece of [...RoomUses.all[room.use].pieces, ...RoomUses.left(asked.made, age, wet)]) {
         const rough = asked.made === 'cave' ? RoomUses.rough[piece.kind] : undefined;
         stage.set(rough ? { ...piece, kind: rough, across: 1, along: 1 } : piece);
       }
       return stage.fixtures;
+    });
+  }
+  // What stands in the rooms already, once a way has been cut into them: all of it but what is in that way, which has
+  // been carried off.
+  static cleared(laying: FloorLaying, fixtures: readonly PlanFixture[]): PlanFixture[] {
+    return laying.rooms.flatMap(room => {
+      const doors = this.doors(room, laying), { ground } = laying, own = new Set(room.squares);
+      const stand = fixtures.filter(f => f.room === room.id);
+      let left = stand.filter(f => f.of !== undefined || !ground.squares(f.at).some(s => doors.includes(s)));
+      while (!Stage.crossed({ doors, own, ground }, left.map(f => f.at))) {
+        const last = left.findLast(f => f.of === undefined);
+        if (!last) { break; }
+        left = left.filter(f => f !== last);
+      }
+      return left;
     });
   }
   // The squares of a room its ways and its stairs come into.

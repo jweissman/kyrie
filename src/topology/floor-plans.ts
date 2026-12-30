@@ -8,6 +8,9 @@ import { PlanLayout, type Cell } from './plan-layout';
 export interface FloorHints {
   made?: Made; age?: AskedPlace['age']; wet?: AskedPlace['wet'];
   rooms?: ReadonlyMap<string, Pick<AskedPlace, 'use' | 'shape' | 'age' | 'wet' | 'has'>>;
+  // Which of its places and ways have been added since the floor was first there, and how late each: 2 and more, for a
+  // hidden one is 1 of itself.
+  later?: ReadonlyMap<string, number>;
 }
 // seed: the floor's own name in its world. floor: its places, of all the graph has. cells: where they stand, as the
 // plan of the whole sets them (PlanPlaces) or as they were laid when they were drawn (PlaceTemplates); worked out from
@@ -21,17 +24,23 @@ export interface FloorAsked extends FloorHints {
 // the same for every client: no rule, no way's length and no fact of the world is read from it.
 export class FloorPlans {
   static of(graph: PlaceGraph, asked: FloorAsked): FloorPlan { return FloorPlanner.plan(this.asked(graph, asked)); }
-  static asked(graph: PlaceGraph, { seed, floor, cells, rooms, made = 'cut', age = 1, wet = 0 }: FloorAsked): PlanAsked {
+  static asked(graph: PlaceGraph, asked: FloorAsked): PlanAsked {
+    const { seed, floor, cells, rooms, later, made = 'cut', age = 1, wet = 0 } = asked;
     const on = new Set(floor), places = this.first(graph, on), all = graph.ways.filter(w => w.a !== w.b);
     const ways = all.filter(w => on.has(w.a) && on.has(w.b)), first = this.open(places.map(p => p.id), ways);
     const at = cells ?? PlanLayout.of(places.map(p => p.id), ways.map(({ a, b }) => ({ a, b })));
+    const late = new Map(places.map(p => [p.id, Math.max(first.has(p.id) ? 0 : 1, later?.get(p.id) ?? 0)]));
+    const since = new Map(all.map(w => [w.id, this.since(Math.max(late.get(w.a) ?? 0, late.get(w.b) ?? 0,
+      w.opens === 'found' ? 1 : 0, later?.get(w.id) ?? 0))]));
     return { seed, made, age, wet,
       places: places.map(p => ({ id: p.id, at: at.get(p.id)!, use: this.use(p.role), ...this.kept(p),
-        ...rooms?.get(p.id), ...first.has(p.id) ? {} : { later: true } })),
+        ...rooms?.get(p.id), ...this.since(late.get(p.id)!) })),
       ways: ways.map(w => ({ id: w.id, a: w.a, b: w.b, kind: this.kinds[w.kind] ?? 'passage', ...this.shut(w),
-        ...first.has(w.a) && first.has(w.b) && w.opens !== 'found' ? {} : { later: true } })),
-      leaving: all.filter(w => on.has(w.a) !== on.has(w.b)).map(w => this.leaving(graph, w, on)) };
+        ...since.get(w.id) })),
+      leaving: all.filter(w => on.has(w.a) !== on.has(w.b)).map(w =>
+        ({ ...this.leaving(graph, w, on), ...since.get(w.id) })) };
   }
+  private static since(later: number): { later?: number } { return later ? { later } : {}; }
   // The floor's places, the one it is come in by before the others: the graph's entry, or the first a way comes to from
   // off it.
   private static first(graph: PlaceGraph, on: ReadonlySet<string>): GraphPlace[] {
@@ -65,7 +74,7 @@ export class FloorPlans {
     chapel: 'chapel', shrine: 'chapel', tomb: 'tomb', crypt: 'tomb', cell: 'cell', recess: 'cell', store: 'store',
     cache: 'cache', treasury: 'cache', leader: 'leader', guard: 'guard', camp: 'camp', forge: 'work', work: 'work',
     library: 'books', archive: 'books', pool: 'pool', cistern: 'pool', den: 'den', court: 'hall', cloister: 'gallery' };
-  private static use(role?: string): RoomUse { return this.uses[role ?? ''] ?? 'plain'; }
+  static use(role?: string): RoomUse { return this.uses[role ?? ''] ?? 'plain'; }
   // A chest is drawn where there is a cache, and nowhere else.
   private static kept({ id, role }: GraphPlace): { has?: { id: string; kind: FixtureKind }[] } {
     return role === 'cache' ? { has: [{ id, kind: 'chest' }] } : {};

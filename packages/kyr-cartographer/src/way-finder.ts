@@ -24,16 +24,29 @@ export class WayFinder {
   // The next square on each side of each; and what each costs of itself.
   private readonly next: Int32Array;
   private readonly alone: Float32Array;
+  // The squares no corridor may take: a stair cut there. And those of a room something stands on.
+  private readonly shut: Uint8Array;
+  private furnished: ReadonlySet<number> = new Set();
   private count = 0;
   // stray: how far a corridor wanders of itself.
   constructor(private readonly ground: Ground, private readonly rooms: readonly PlanRoom[],
     chance: Chance, stray: number) {
     const size = ground.width * ground.height;
     this.used = new Int16Array(size); this.runs = new Uint8Array(size); this.crowd = new Uint8Array(size);
+    this.shut = new Uint8Array(size);
     this.next = new Int32Array(size * 4).map((_, state) => ground.next(state >> 2, state % 4 as Side));
-    this.alone = new Float32Array(size).map((_, s) => stray ? 1 + stray * chance.at(ground.x(s), ground.y(s), 40) : 1);
+    this.alone = new Float32Array(size).map((_, s) => stray
+      ? 1 + stray * chance.at(ground.x(s) - ground.from[0], ground.y(s) - ground.from[1], 40) : 1);
   }
-  isUsed(square: number): boolean { return this.used[square] !== 0 || this.crowd[square] !== 0; }
+  isUsed(square: number): boolean {
+    return this.used[square] !== 0 || this.crowd[square] !== 0 || this.shut[square] !== 0;
+  }
+  // A stair's own squares, and the one of the room it is come to from.
+  close(squares: readonly number[], door: number): void {
+    for (const s of squares) { this.shut[s] = 1; }
+    this.doors.add(door);
+  }
+  furnish(squares: readonly number[]): void { this.furnished = new Set(squares); }
   isDoor(square: number): boolean { return this.doors.has(square); }
   // Between two rooms by their numbers.
   lead(from: number, to: number): Found {
@@ -106,6 +119,7 @@ export class WayFinder {
   }
   private step(s: Search, square: number, side: Side): number {
     const { price } = WayFinder, beside = this.ground.beside[square]!;
+    if (this.shut[square]) { return Infinity; }
     let cost = this.alone[square]!;
     if (beside) { cost += beside === s.from || beside === s.to ? price.own : price.other; }
     if (this.used[square]) {
@@ -125,6 +139,7 @@ export class WayFinder {
     const off = side % 2 ? this.ground.x(square) + 0.5 - x - w / 2 : this.ground.y(square) + 0.5 - y - h / 2;
     const near = this.ground.round(square).some(s => this.doors.has(s));
     return Math.abs(off) * price.aside + (near ? price.door : 0)
-      + (shape === 'apse' && side === head ? price.head * 3 : 0);
+      + (shape === 'apse' && side === head ? price.head * 3 : 0)
+      + (this.furnished.has(square) ? price.over : 0);
   }
 }

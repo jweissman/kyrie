@@ -18,9 +18,13 @@ export class RoomUses {
   private static readonly great: Pick<Use, 'long' | 'short'> = { long: [8, 10], short: [6, 7] };
   static readonly all: Record<RoomUse, Use> = {
     plain: { ...this.middling, shapes: this.shapes(['square', 'ell', 'cut'], ['square', 'ell', 'cave']),
-      pieces: [{ kind: 'crate', how: 'walls', n: 1, odds: 0.4 }, { kind: 'stool', how: 'strewn', n: 1, odds: 0.3 }] },
+      pieces: [{ kind: 'pillar', how: 'corners', odds: 0.25 }, { kind: 'shelf', how: 'walls', across: 2, n: 1, odds: 0.25 },
+        { kind: 'bench', how: 'walls', across: 2, n: 1, odds: 0.35 }, { kind: 'crate', how: 'walls', n: 2, odds: 0.4 },
+        { kind: 'barrel', how: 'walls', n: 1, odds: 0.3 }, { kind: 'urn', how: 'walls', n: 1, odds: 0.3 },
+        { kind: 'stool', how: 'strewn', n: 1, odds: 0.3 }] },
     stair: { long: [5, 6], short: [4, 5], shapes: this.shapes(['square', 'square', 'cut']),
-      pieces: [{ kind: 'brazier', how: 'corners', odds: 0.6 }] },
+      pieces: [{ kind: 'pillar', how: 'corners', odds: 0.4 }, { kind: 'brazier', how: 'corners', odds: 0.4 },
+        { kind: 'statue', how: 'ranks', n: 2, odds: 0.3 }, { kind: 'bench', how: 'walls', across: 2, n: 1, odds: 0.4 }] },
     hall: { ...this.great, shapes: this.shapes(['square', 'cross', 'square'], ['square', 'cut']),
       pieces: [{ kind: 'pillar', how: 'rows' }, { kind: 'table', how: 'middle', across: 1, along: 4 },
         { kind: 'hearth', how: 'head', across: 2 }, { kind: 'bench', how: 'ranks', across: 2, odds: 0.5 }] },

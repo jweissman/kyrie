@@ -9,10 +9,13 @@ interface Mouth { at: Box; side: Side; squares: number[]; door: number }
 export class WayEnds {
   constructor(private readonly asked: PlanAsked, private readonly laid: { ground: Ground; rooms: readonly PlanRoom[];
     finder: WayFinder; chance: Chance }) {}
+  // How many ways in each room is, from where the plan is come in by: as it was told when the room was laid.
+  private readonly steps = new Map<string, number>();
+  private readonly taken = new Set<number>();
   // A way has one door. One that is shut is met with from the nearer room, and hangs there; any other opens into the
   // farther. A passage dug or grown has none.
   doors(ways: readonly PlanWay[]): PlanDoor[] {
-    const steps = this.steps(), asked = new Map(this.asked.ways.map(w => [w.id, w]));
+    const steps = this.stepped(ways), asked = new Map(this.asked.ways.map(w => [w.id, w]));
     return ways.flatMap(way => {
       const { kind, shut } = asked.get(way.id)!, s = way.squares, n = s.length;
       const hung = kind === 'door' || kind === 'gate' || kind === 'arch' ? kind : shut ? 'door' as const : undefined;
@@ -22,25 +25,26 @@ export class WayEnds {
       return [{ way: way.id, kind: hung, ...shut ? { shut } : {}, square, side: this.laid.ground.side(square, next) }];
     });
   }
-  // How many ways in each room is, from where the plan is come in by.
-  private steps(): Map<string, number> {
-    const first = this.asked.places[0]!.id, steps = new Map([[first, 0]]);
+  private stepped(ways: readonly PlanWay[]): ReadonlyMap<string, number> {
+    const { steps } = this;
+    if (!steps.size) { steps.set(this.asked.places[0]!.id, 0); }
     for (const [id, n] of steps) {
-      for (const w of this.asked.ways) {
+      for (const w of ways) {
         const next = w.a === id ? w.b : w.b === id ? w.a : undefined;
         if (next !== undefined && !steps.has(next)) { steps.set(next, n + 1); }
       }
     }
-    for (const p of this.asked.places) { if (!steps.has(p.id)) { steps.set(p.id, Infinity); } }
+    for (const r of this.laid.rooms) { if (!steps.has(r.id)) { steps.set(r.id, Infinity); } }
     return steps;
   }
-  leaving(): PlanLeaving[] {
-    const taken = new Set<number>();
-    return this.asked.leaving.map(l => {
+  leaving(later: number): PlanLeaving[] {
+    const { taken } = this;
+    return this.asked.leaving.filter(l => (l.later ?? 0) === later).map(l => {
       const number = this.laid.rooms.findIndex(r => r.id === l.from) + 1, room = this.laid.rooms[number - 1]!;
       const sizes = l.by === 'ladder' ? [] : l.goes === 'out' ? [[1, 3], [1, 2]] : [[2, 3], [2, 2], [1, 3], [1, 2]];
       const mouth = this.mouth(l, number, sizes as [number, number][], taken) ?? this.hole(l, room, taken);
       for (const s of [...mouth.squares, mouth.door]) { for (const n of this.laid.ground.round(s)) { taken.add(n); } }
+      this.laid.finder.close(mouth.squares, mouth.door);
       return { id: l.id, room: l.from, goes: l.goes, by: l.by, at: mouth.at, side: mouth.side,
         ...mouth.squares.length ? {} : { inside: true as const } };
     });
@@ -60,7 +64,7 @@ export class WayEnds {
     return undefined;
   }
   private worth(l: AskedLeaving, { side, door }: Mouth): number {
-    return this.laid.chance.of(`${l.id} ${side}`) + this.laid.chance.of(`${l.id} ${door}`) / 4;
+    return this.laid.chance.of(`${l.id} ${side}`) + this.laid.chance.of(`${l.id} ${this.laid.ground.told(door)}`) / 4;
   }
   private cut(square: number, side: Side, [wide, deep]: [number, number]): Mouth | undefined {
     const { ground } = this.laid, along = (side + 1) % 4 as Side, squares: number[] = [];
