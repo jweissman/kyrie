@@ -199,6 +199,10 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
   sources by parts, each package a part, and only what changed is read again (a second or two). The night keeps `tsc`.
 - **A world with no hit points runs on today's campaign** (doc/design/2026-12-30-a-world-with-no-rules.md): what
   `kyr-runtime` still wants is one port for what it asks of somebody's life.
+- **The Spectrum's painting has the whole screen** (OR-13796, DR-630): no bar across its top. Where one is stands whole at
+  the head of the words, and a press on it opens how the company stands.
+- **Three ways gone on from one homecoming** (OR-13781; doc/design/2026-12-30-why-coin-poses-no-choice.md): a second hand
+  wins fights that were lost, plate keeps its wearer up, and the first purse buys both. No price was moved for it.
 
 ## Next to land
 
