@@ -10,7 +10,7 @@ class Walked {
       if (seen.has(room)) { continue; }
       seen.add(room);
       const ways = asked.ways.filter(w => seen.has(w.a) || seen.has(w.b));
-      next.push(...ways.filter(w => w.a === room || w.b === room).map(w => w.a === room ? w.b : w.a));
+      for (const w of ways) { if (w.a === room || w.b === room) { next.push(w.a === room ? w.b : w.a); } }
       out.push({ rooms: new Set(seen), ways: new Set(ways.map(w => w.id)),
         leaving: new Set(asked.leaving.filter(l => seen.has(l.from)).map(l => l.id)) });
     }

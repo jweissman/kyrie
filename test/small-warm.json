@@ -1586,6 +1586,7 @@
     "test/small/place-print.test.ts": 117,
     "test/small/how-you-stand.test.ts": 136,
     "test/small/hidden-types.test.ts": 19,
-    "test/small/rules-apart.test.ts": 48
+    "test/small/rules-apart.test.ts": 48,
+    "packages/kyr-cartographer/test/plan-known.test.ts": 248
   }
 }

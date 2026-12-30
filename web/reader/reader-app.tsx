@@ -1,3 +1,4 @@
+import { PlanTold } from '../../src/frame/plan-told';
 import { RehearsalRows } from '../../src/presentation/rehearsal-view';
 import { Followed } from './followed';
 import type { BookData } from '../../src/presentation/books';
@@ -624,7 +625,8 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
     if (view === 'map' && s.outdoors && s.frame && !WorldStage.wild(s.frame.screen)) {
       this.outdoor(false); this.setState({ charted: undefined }); return;
     }
-    if (view === 'map' && this.state.frame?.screen.region?.land) {
+    // Under the ground it is the plan of the floor they are on, and the country a touch from it (BookStage, OR-13725).
+    if (view === 'map' && screen?.region?.land && !PlanTold.inside(screen)) {
       // Opened for the aim followed, the map has it chosen, its way and set-out on the card (the owner, 8 November: the
       // map lit for the road the father went out by, and opened on where the company stood).
       this.outdoor(true, on => this.state.charted?.at === on.place.id ? undefined : MapView.aimed(this, on)); return;
@@ -658,7 +660,7 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
     return k?.kind === 'frontier' && k.said ? { frontier: k.said } : k?.risk && k.witness ? { risked: k.witness } : {};
   }
   static earned(view: View, screen?: Screen): View | undefined {
-    if (view === 'map') { return Surfaces.has(screen, 'the_map') ? view : undefined; }
+    if (view === 'map') { return Surfaces.has(screen, 'the_map') || (screen && PlanTold.inside(screen)) ? view : undefined; }
     return ['journal', 'story'].includes(view) && !Surfaces.has(screen, 'the_journal') ? 'company' : view;
   }
   readonly hover = (id?: string) => { if (id !== this.state.hovered) { this.setState({ hovered: id }); } };

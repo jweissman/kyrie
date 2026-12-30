@@ -6,9 +6,11 @@ import type { ReaderApp } from '../reader-app';
 import { Sheet } from '../sheet';
 import { SheetRows } from '../sheet-rows';
 import { MapView } from '../map-view';
+import { PlanTold } from '../../../src/frame/plan-told';
 import { PlanView } from '../plan-view';
 import { Typography } from '../../../src/presentation/typography';
 import { Signs } from '../../../src/presentation/signs';
+import { Surfaces } from '../../../src/presentation/surfaces';
 import { Stage } from './stage';
 import { Act } from './act';
 import { ChoiceRow } from './choice-row';
@@ -25,7 +27,7 @@ export class BookStage {
   // the country's map is a touch from it, the site standing on it where the company is.
   static View({ app }: { app: ReaderApp }) {
     const frame = app.state.frame!, map = app.state.view === 'map', [country, toCountry] = useState(false);
-    const plan = map && !country && PlanView.inside(frame.screen);
+    const plan = map && !country && PlanTold.inside(frame.screen);
     // Every page of the Book but the map is the backstage's folio, as the engine's question hints it (Books.theme,
     // OR-5142), applied as the frame applies it to an engine page (PageFrame.leaf): the paper over the whole window,
     // the head a quiet line on it.
@@ -48,14 +50,14 @@ export class BookStage {
             <PlaceMark.Dash app={app} />{Typography.curl(frame.screen.place.name)}</Pressable.View>
             : <p className="quiet-word at-place"><PlaceMark.Dash app={app} />{Typography.curl(frame.screen.place.name)}</p>}
           {!map && <Act.Sheets app={app} />}
-          {plan && <nav {...PageFrame.slot('rail')} aria-label="The map"><Pressable.Own className="option to-country"
-            data-action="country" onClick={() => toCountry(true)}>The country</Pressable.Own></nav>}
+          {plan && Surfaces.has(frame.screen, 'the_map') && <nav {...PageFrame.slot('rail')} aria-label="The map"><Pressable.Own className="option to-country"
+            data-action="country" onClick={() => { if (frame.screen.region?.land) { app.outdoor(true); } else { toCountry(true); } }}>The country</Pressable.Own></nav>}
         </header>
         {!map && <SheetRows.Roster app={app} />}
         {!pack && <div key={reading} ref={read} className={folio ? 'book folio-leaf' : 'book'} {...PageFrame.slot('narrative')}>
           <div className={map ? 'book-page map-page' : 'book-page folio-sheet'}>
             {!map ? <Sheet.View app={app} /> : plan
-              ? <PlanView.View screen={frame.screen} /> : <MapView.View app={app} screen={frame.screen} />}
+              ? <PlanView.View app={app} frame={frame} /> : <MapView.View app={app} screen={frame.screen} />}
           </div>
         </div>}
         {!map && <SheetRows.View app={app} {...cards ? { over: <Sheet.Cards app={app} frame={frame} /> } : {}} />}

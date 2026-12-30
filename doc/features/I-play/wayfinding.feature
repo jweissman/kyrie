@@ -455,9 +455,12 @@ Feature: Wayfinding and bearings
       (web/reader/plan-view.tsx). In a country with land the map's key raises the
       board of the land wherever the company is (ReaderApp.show), so nobody in the main world comes to it; the Spectrum
       tells it on its map | first-deep-1230, 30 December, looking at OR-13788's pages in 1280
-    How: acceptance: under the ground the map opens on the plan of the floor, the country a touch from it, as BookStage
-      says it does; looked at in 390 and 1280
-    Status: open (30 Dec)
+    Spec: test/plan-browser.test.ts
+    In: the plan of a floor
+    Test: opens by its mark under the ground at 390, its rooms pressed as rows, and nothing on it moves
+    Status: closed (30 Dec, plans-1230): under the ground the map's mark and its key open the plan of the floor, once more
+      than one room of it is known and there is light to see by, before the country's map is earned too; the country is a
+      touch from it once it is
     When: M22-beta, World
 
   @OR-12766 @P3 @defect
@@ -539,13 +542,16 @@ Feature: Wayfinding and bearings
     Test: is so of every floor written by hand, its ways between rooms that are not neighbours led round the others
 
   @OR-13871 @P1 @requirement
-  Scenario: The plan of a floor is drawn in ink on the painted page, and its rooms are pressed as its rows are
+  Scenario: The plan of a floor is drawn on the painted page, and its rooms are pressed as its rows are
     Wanted: The page's plan of a floor is dots and curves: it is to look like a plan of a place, walls and doors and all, with where
       the company stands | the owner, 30 December
       (asks/2026-12-30-structures-drawn.md; DR-632)
-    How: on the page the map opens under the ground (OR-13725); looked at in 390 and 1280; the rooms pressed offer what the rows
-      offer and nothing else
-    Status: open (30 Dec)
+    Spec: test/plan-browser.test.ts
+    In: the plan of a floor
+    Test: opens by its mark under the ground at 390, its rooms pressed as rows, and nothing on it moves
+    Status: closed (30 Dec, plans-1230): drawn cut away (packages/kyr-cartographer's PlanInk), the company's room lit by
+      its lantern, gold on the way the page leads and nowhere else; a room, a stair or a way on that has a row does as the
+      row does, and one that has none is not pressed; a row with a risk in it is shown and not taken
     When: gamma, Instruments
 
   @OR-13872 @P1 @requirement
@@ -553,9 +559,12 @@ Feature: Wayfinding and bearings
     Wanted: A room not seen is not on the plan, a hidden door is wall until it is found, and nothing is dressed as a find, a way or
       a foe that is not there; and the rooms already drawn stand where they stood | the owner, 30 December
       (asks/2026-12-30-structures-drawn.md; DR-632)
-    How: acceptance: a floor walked room by room, its plan drawn at each step: every step's plan is the one before with something
-      added
-    Status: open (30 Dec)
+    Spec: test/floor-sheet.test.ts
+    In: a floor as the company knows it
+    Test: has on it what they have come to and no more, and nothing on it moves as they find more
+    Status: closed (30 Dec, plans-1230): the whole floor is laid out once and what is not known is left off it
+      (src/presentation/floor-sheet); every floor under the ground written by hand is walked room by room; what is found,
+      made or installed later is laid after all the rest
     When: gamma, Instruments
 
   @OR-13873 @P2 @requirement
@@ -582,5 +591,8 @@ Feature: Wayfinding and bearings
       (asks/2026-12-30-structures-drawn.md; DR-632)
     How: three looks of the same four floors, side by side at 390 and 1280, before one is chosen; then a room's hints
       given by the tables that draw it
-    Status: open (30 Dec)
+    Status: open · progress (30 Dec, plans-1230): the third look, cut away, is chosen and on the page; a room is dressed by
+      the facts its world already states (src/topology/floor-told: its ground, a cache, a leader's room, a lair, a camp).
+      Remains: the tables that draw a deep state what each room is for, and whose, how old and how wet it is; of 642 rooms
+      under the ground in two worlds, 416 say nothing of themselves
     When: gamma, Instruments

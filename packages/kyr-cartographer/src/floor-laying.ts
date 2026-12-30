@@ -35,9 +35,9 @@ export class FloorLaying {
   // The rest of a time, once its corridors are led.
   finish(later: number): void {
     const rooms = this.rooms.filter(r => this.asked.places.some(p => p.id === r.id && (p.later ?? 0) === later));
-    this.doors.push(...this.ends.doors(this.ways.filter(w => this.time(w.id) === later)));
+    for (const d of this.ends.doors(this.ways.filter(w => this.time(w.id) === later))) { this.doors.push(d); }
     const leaving = this.ends.leaving(later);
-    this.leaving.push(...leaving);
+    for (const l of leaving) { this.leaving.push(l); }
     for (const s of FloorWear.wet(this, rooms)) { this.wet.add(s); }
     for (const s of FloorWear.trodden(this, rooms)) { this.trodden.add(s); }
     this.fixtures = [...Furnisher.cleared(this, this.fixtures), ...Furnisher.of(this, rooms)];

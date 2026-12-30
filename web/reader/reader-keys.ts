@@ -2,6 +2,7 @@ import type { ReaderApp } from './reader-app';
 import { OptionsPage } from './options-page';
 import { PageActs } from './page-acts';
 import { OpeningPages } from '../../src/creation/opening-pages';
+import { PlanTold } from '../../src/frame/plan-told';
 import type { View } from '../../src/frame/menu-model';
 import { Stage } from './stage/stage';
 import { PrologueStage } from './stage/prologue-stage';
@@ -62,7 +63,7 @@ export class ReaderKeys {
     const app = this.app, menu = app.menu, s = app.state;
     // The map open over the page: its buttons pressed and its land moved over by these keys, not the place's choices
     // hidden under it done unseen. Esc still closes it, and the letters open the books.
-    if (Stage.mapped(app) && /^(ArrowUp|ArrowDown|Enter| |[1-9])$/.test(key)) { return false; }
+    if ((Stage.mapped(app) || s.view === 'map') && /^(ArrowUp|ArrowDown|Enter| |[1-9])$/.test(key)) { return false; }
     // What is opened over a place at rest has the keys while it is up (see Explorer).
     if (s.exploring && Stage.mode(app) === 'explore' && Explorer.key(app, key)) { return true; }
     // The backstage's tabs, one navigation instrument (OR-306): left and right go to the page before and after, round
@@ -171,9 +172,10 @@ export class ReaderKeys {
       if (key !== '?' && !ZxPages.passed.has(key.toUpperCase())) { return false; }
     }
     // M is the compass, as its mark is (SceneRail.Compass, OR-1880), inside an enclosed place or before the world map
-    // is earned; else the map. Nothing, where no way on is open (its mark shut: OR-211), never an empty lens.
+    // is earned, but under the ground, where the map is the plan of the floor (OR-13725); else the map. Nothing, where
+    // no way on is open (its mark shut: OR-211), never an empty lens.
     const screen = app.state.frame?.screen;
-    if (key === 'm' && app.state.frame?.leaf.glance && Stage.mode(app) === 'explore'
+    if (key === 'm' && app.state.frame?.leaf.glance && Stage.mode(app) === 'explore' && !PlanTold.floor(screen!)
       && (CompassStage.of(app) || !Surfaces.has(screen, 'the_map'))) {
       if (!SceneRail.noWayOn(app)) { Explorer.open(app, app.state.exploring === 'go' ? undefined : 'go'); }
       return true;

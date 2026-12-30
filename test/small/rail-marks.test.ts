@@ -35,6 +35,14 @@ describe('the rail as one list', () => {
     expect(RailMarks.listed(framed(['look'], { back, self })).rail?.map(m => [m.part, m.kind, m.command ?? '']))
       .toEqual([['look', 'lens', ''], ['person', 'lens', 'focus:page:2'], ['compass', 'tool', '']]);
   });
+  // The country's map is earned (DR-409); the plan of a floor is of what they have walked themselves (OR-13725).
+  it('has the plan of the floor under the ground, before any map is earned, once two of its rooms are known and lit', () => {
+    const under = (rooms: number, dark = false): Framed => ({ ...framed([]), screen: { surfaces: [], dark,
+      place: { underground: true }, chart: { places: Array.from({ length: rooms }, (_, i) => ({ id: `r${i}` })) },
+    } as unknown as Framed['screen'] });
+    expect([under(1), under(2), under(2, true)].map(f => RailMarks.of(f).marks.find(m => m.part === 'map')?.label))
+      .toEqual([undefined, 'The plan of this floor', undefined]);
+  });
   // The key lens says what it marks (OR-8537; the owner, 13 December: "at the least a hover names the kind of thing it
   // marks"): every mark its kind, in the engine's words; the terminal's keys and the runner's list say the same.
   it('names the kind of thing each mark marks, for a hover, a key and a reader of the turn', () => {

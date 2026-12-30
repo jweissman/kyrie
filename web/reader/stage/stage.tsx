@@ -8,7 +8,7 @@ import { Typography } from '../../../src/presentation/typography';
 import { Words } from '../../../src/presentation/words';
 import { ToastLine } from './toast-line';
 import { WhereTold } from '../../../src/frame/where-told';
-import { PlanView } from '../plan-view';
+import { PlanTold } from '../../../src/frame/plan-told';
 import { WorldStage } from './world-stage';
 import { TalkStage } from './talk-stage';
 import { FightStage } from './fight-stage';
@@ -76,7 +76,7 @@ export class Stage {
   // what would be said over the page is said over the map.
   static mapped(app: ReaderApp): boolean {
     return app.state.view === 'map' && !!app.state.frame && Stage.mode(app) === 'book'
-      && !PlanView.inside(app.state.frame.screen);
+      && !PlanTold.inside(app.state.frame.screen);
   }
   // What automation knows the stage as: a book is what it holds.
   private static inspected(app: ReaderApp, mode: Mode): string {

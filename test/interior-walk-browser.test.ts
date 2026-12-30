@@ -13,8 +13,9 @@ import { SetOut } from './support/set-out';
 
 // The interior walk in the browser (the owner, 14 November: CN-08, the half of the acceptance the page shows; the
 // headless half is test/interior-walk). In a1's undertown at Fenkeep, under the corn-store: the salter talked to in
-// the town first, then in, where the rail's map has given way to the compass and the column has the way on and the
-// way out; a light; the lenses switched, each the scene's own and nothing done by it; the next place by the compass;
+// the town first, then in, where the rail's map is the plan of the floor (OR-13725), beside the compass, and the column
+// has the way on and the way out; a light; the lenses switched, each the scene's own and nothing done by it; the next
+// place by the compass;
 // a thing looked at; the rats fought with the target changed from one turn to the next; the place as it was after the
 // fight; the way out by the compass, and the town again, where the map is back. At a laptop's 1280 by 800, and the
 // rail and the column at each stop at an iPad upright too (the fight's hand at a tablet's size is
@@ -40,7 +41,8 @@ class Interior {
   async to(place: string) {
     await LensPages.way(this.page, s => this.d.click(s), place);
   }
-  // Inside: the compass where the map was; the way out a row of the engine's offer like any other, its indicator at
+  // Inside: the compass, and the plan of the floor where the country's map was; the way out a row of the engine's offer
+  // like any other, its indicator at
   // its left (OR-188: it had been a row of the page's own, an arrow where the indicator stands); nothing across the
   // country offered.
   out() { return this.page.locator('.glance .choice-row', { hasText: /^\s*Out to / }); }
@@ -64,7 +66,7 @@ class Interior {
     return out;
   }
   static readonly sizes = [[1280, 800], [820, 1180]] as const;
-  static readonly within = { compass: 1, map: 0, out: 1, marked: 1 };
+  static readonly within = { compass: 1, map: 1, out: 1, marked: 1 };
   async told() { return (await this.d.inspect()).log.length; }
   async place() { return (await this.d.inspect()).place?.id; }
   // A fight fought to its end by the company's own tactics (T), and gone on from; none where it was foregone.
@@ -106,7 +108,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the interior walk, in the browser',
     await w.shot('01-talked'); steps.push('talked');
     await d.away();
     // In, under the corn-store, a light made (in the dark the company has no tools: Surfaces, the compass shut with
-    // no way on, OR-211): the compass, not the map.
+    // no way on, OR-211): the compass, and the plan of the floor for a map, two of its rooms known.
     await w.to('region__s2_u_store'); await w.to('region__s2_u_cellar');
     await d.pick(c => /light|Light/.test(c.label), 'a light');
     expect(await w.sizes(() => w.inside())).toEqual(Interior.sizes.map(() => Interior.within));

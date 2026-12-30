@@ -8,7 +8,11 @@ import { Words } from '../presentation/words';
 export class PlanTold {
   // Whether there is a plan to show: below ground, with rooms known there.
   static inside(screen: Screen): boolean {
-    return !!screen.place.underground && !!screen.chart?.places.some(p => !p.external);
+    return !!screen.chart?.places.some(p => !p.external) && !!screen.place.underground;
+  }
+  // Whether the plan of it is worth its mark on the rail: two rooms of it known at least, and light to see by.
+  static floor(screen: Screen): boolean {
+    return PlanTold.inside(screen) && !screen.dark && screen.chart!.places.filter(p => !p.external).length > 1;
   }
   static level(screen: Screen): string {
     return Floors.here(screen)?.title

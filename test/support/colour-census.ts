@@ -92,13 +92,14 @@ export class ColourCensus {
   // any colour of its own (its words, ground, border, shadow, fill or stroke), or a left border in any colour not
   // neutral, whose selector is not an action row's nor an instrument's. The rows: a choice row and its mark, the
   // glance's acts and tiles, a way, a plate, a chip, an opener, a lens's corner key. The instruments, which draw what
-  // they show and are no Atlas: the map and its board, a fight's field and its cards, the observatory of creation, the
-  // light and the hour, a gauge's bar, the journey's strip, the dice, the studio's mark, a field's focus, creation's
-  // recommended card. Narration, feedback, the notes, the glance's told lines, a conversation's words and the Book
+  // they show and are no Atlas: the map and its board, the plan of a floor, a fight's field and its cards, the
+  // observatory of creation, the light and the hour, a gauge's bar, the journey's strip, the dice, the studio's mark, a
+  // field's focus, creation's recommended card. Narration, feedback, the notes, the glance's told lines, a
+  // conversation's words and the Book
   // are text: none.
   static readonly rows = new RegExp(['choice-row', 'row-mark', '\\.act\\b', 'way-tile', '\\.option\\b', '\\.opener\\b',
     '\\.corner\\b', 'rail-mark', '\\bpip\\b', 'place-mark', 'place-dash', 'wf-row', 'ah-row', '\\.unfolded', 'opened-list'].join('|'));
-  static readonly instruments = new RegExp(['field-land', 'atlas-key', '\\.board', '\\.fight', '\\.obs', '\\.flame',
+  static readonly instruments = new RegExp(['field-land', 'atlas-key', '\\.board', '\\.plan-over', '\\.fight', '\\.obs', '\\.flame',
     '\\.gauge', '\\.hp > i$', 'aside-ring', '\\.strip', '\\.throw', '\\.ident', '\\.fields', '\\.campaign-sheet',
     '\\.world-page\\.threatened', 'face(?:\\.whole| img\\.whole)', 'data-theme="folio"', '\\.sheet-key',
     // The books' own parchment and their red rubrics (the owner, 13 December, OR-8507; AGENTS.md's colour grammar):
@@ -160,7 +161,9 @@ export class ColourCensus {
   // diamond; and the studio's stab, which is the Atlas's indicator itself, in heroic size (OR-507). Any other rule
   // drawing an Atlas tone (a tone, a shade, gold, or a tone set inline at run time) is a finding.
   static readonly marks = new RegExp(['sure-mark', 'row-mark', 'rail-mark', '\\bpip\\b', 'pip-', 'place-mark',
-    'place-dash', 'lenses-mark', '\\.glint\\b', 'prism', '\\.corner\\b', '\\.ident \\.indicator\\b', 'board-town', 'board-sign'].join('|'));
+    'place-dash', 'lenses-mark', '\\.glint\\b', 'prism', '\\.corner\\b', '\\.ident \\.indicator\\b', 'board-town', 'board-sign',
+    // The way the page leads by, on the plan of a floor (OR-13871), as the map's pennant is over where you are bound.
+    '\\.plan-over \\.led'].join('|'));
   static atlasOff(): string[] {
     const out: string[] = [], atlas = new RegExp(`var\\(--(tone-|shade-|gold\\b|gold\\)|${[...this.inline()].join('|')})`);
     for (const f of this.files()) {

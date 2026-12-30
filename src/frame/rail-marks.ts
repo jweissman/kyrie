@@ -1,3 +1,4 @@
+import { PlanTold } from './plan-told';
 import type { Screen } from '../presentation/screen-types';
 import type { Glance } from '../presentation/glance-types';
 import type { Question } from './talk-question';
@@ -74,6 +75,10 @@ export class RailMarks {
     if (at.onMap || (Surfaces.has(frame.screen, 'the_map') && !frame.leaf.glance?.enclosed)) {
       marks.push({ part: 'map', kind: 'tool', label: at.onMap ? 'The map: back to where you are' : 'The map',
         glyph: 'the_map', ...at.onMap ? { on: true } : {} });
+    } else if (PlanTold.floor(frame.screen)) {
+      // Under the ground the map is the plan of the floor they are on (OR-13725), drawn from what they have walked: it
+      // waits for no map of the country to be earned.
+      marks.push({ part: 'map', kind: 'tool', label: 'The plan of this floor', glyph: 'the_map' });
     }
     return marks;
   }

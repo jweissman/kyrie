@@ -77,8 +77,10 @@ Three things in this table surprise newcomers:
   `"canon": false` and one adventure, `data/adventures/tethys-halcyon`. It runs on the same runtime and shared
   catalogs; only the canon is left out.
 
-**Packages.** Only one package exists: `packages/kyr-lang`, imported everywhere by its name `kyr-lang`, never by a path
-into it (`test/small/lang-entry.test.ts`). A part that reaches neither the runtime nor the player may be one (DR-636);
+**Packages.** `packages/kyr-lang` is imported everywhere by its name `kyr-lang`, never by a path into it
+(`test/small/lang-entry.test.ts`). `packages/kyr-cartographer` lays out a floor and draws it from plain values, and
+imports nothing of the game or the language (`test/small/layers.test.ts`); `src/topology/floor-plans.ts` and
+`floor-told.ts` tell it of the world. A part that reaches neither the runtime nor the player may be one (DR-636);
 those two stay behind the extraction gate (DR-247). A package is found and typechecked by being there: a folder under
 `packages/` with a `package.json` naming the packages it needs, a `tsconfig.json`, and `src/`, its export the plain
 `./src/index.ts`. The rest of the tree reads it by the declarations `scripts/typecheck.ts` makes, and it can import

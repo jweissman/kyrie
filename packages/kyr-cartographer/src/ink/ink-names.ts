@@ -52,7 +52,7 @@ export class InkNames {
     for (const lines of ways) {
       const [wide, tall] = this.across(lines), under = y + h + 1.28 * unit, over = y - 0.6 * unit - tall, middle = y
         + h / 2 - tall / 2;
-      const steps = [0, -0.25, 0.25, -0.5, 0.5].map(q => x + w / 2 - wide / 2 + q * Math.max(w, wide));
+      const steps = [0, -0.25, 0.25, -0.375, 0.375, -0.5, 0.5].map(q => x + w / 2 - wide / 2 + q * Math.max(w, wide));
       const at: Point[] = [...steps.map((left): Point => [left, under]), ...steps.map((left): Point => [left, over]),
         [x + w + 0.75 * unit, middle], [x - 0.75 * unit - wide, middle]];
       const free = at.find(([left, top]) => this.free([left, top, wide, tall]));
