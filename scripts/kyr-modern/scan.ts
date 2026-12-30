@@ -20,21 +20,15 @@ export interface Declared {
 }
 export class KyrScan {
   static readonly ident = /[A-Za-z0-9_]/;
-  // The text with comments and the words of strings blanked, and placeholders made names, offset for offset.
+  // The text with comments and the words of strings blanked, and placeholders made names, offset for offset. Taken from
+  // one such to the next, what lies between them never read a letter at a time (half a second of the census's three).
   static masked(text: string): string {
-    let out = '', i = 0;
-    while (i < text.length) {
-      const c = text[i]!;
-      if (c === '"') {
-        const end = text.indexOf('"', i + 1), stop = end < 0 ? text.length : end;
-        out += '"' + text.slice(i + 1, stop).replace(/[^\n]/g, ' ') + (end < 0 ? '' : '"');
-        i = stop + 1;
-      } else if (c === '/' && text[i + 1] === '/') {
-        const end = text.indexOf('\n', i), stop = end < 0 ? text.length : end;
-        out += ' '.repeat(stop - i); i = stop;
-      } else { out += c; i++; }
-    }
-    return out.replace(/\{(\w+)\}/g, (_m, w: string) => `_${w}_`);
+    return text.replace(/"[^"]*"?|\/\/[^\n]*|\{(\w+)\}/g, (all, name?: string) => {
+      if (name !== undefined) { return `_${name}_`; }
+      if (all.startsWith('/')) { return ' '.repeat(all.length); }
+      const closed = all.length > 1 && all.endsWith('"'), words = all.slice(1, closed ? -1 : undefined);
+      return `"${words.split('\n').map(line => ' '.repeat(line.length)).join('\n')}${closed ? '"' : ''}`;
+    });
   }
   // The offset of the bracket closing the one at `open`, in masked text.
   static closing(m: string, open: number): number {
