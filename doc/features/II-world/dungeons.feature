@@ -860,7 +860,8 @@ Feature: Dungeons and sites
     How: acceptance: in twenty drawn countries the first deep has at least five floors below the crypt, no two alike in
       what they were for, who holds them and the shape of their ways; each has a leader, a cache and a way down; a led
       life over three outings comes deeper on each, and still meets as many towns and adventures as now
-    Status: open (30 Dec)
+    Status: open (30 Dec): planned floor by floor in doc/design/2026-12-30-first-dungeon-by-floors.md; six or seven floors stand
+      already, too much alike, and are not come to
     When: M22-beta, World
 
   @OR-13788 @P1 @requirement
