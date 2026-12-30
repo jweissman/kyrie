@@ -49,5 +49,8 @@ describe('the graph of a story, read and not played', () => {
     const touched = 'Action t__touch "Touch it" { Requires at(party, t__yard) and state(t__idol, still). }';
     expect(found(read()).has('unmet t__idol')).toBe(true);
     expect(found(read(touched)).has('unmet t__idol')).toBe(false);
+    const looked = 'Initially Assert suits(t__idol, looking).';
+    expect(found(read(looked)).has('unmet t__idol')).toBe(true);
+    expect(found(read(`${looked} Initially Assert answers(t__idol, looking).`)).has('unmet t__idol')).toBe(false);
   });
 });

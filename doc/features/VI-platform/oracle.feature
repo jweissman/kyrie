@@ -48,10 +48,31 @@ Feature: The oracle: what is seen, for a developer
       alone, and checked: everything reached from where a life begins; every wonder, piece of knowledge and aim spoken of
       by some place or act before it, so that the Atlas has grounds to point to it in its colour; no aim that cannot be
       finished, and nothing taught that nothing asks for | the owner, 30 December (asks/2026-12-30-story-graph.md)
-    How: src/topology's graph of places and ways joined to each act's needs and changes; reached by a fixpoint that takes
-      back no fact and grants what only play decides, so that what it calls unreached is so. Beside OR-8154
+    Spec: test/small/story-graph.test.ts
+      In: the graph of a story, read and not played
+      Test: says what is never come to, what waits on itself, and what nothing teaches
+    Status: closed (30 Dec, nights-1230): bun scripts/story-graph.ts <world>: the places, ways, acts, facts, aims and
+      wonders of a composed world as one graph, read from its declarations alone and checked with no session begun;
+      everything reached from where a life begins, by a fixpoint that takes back no fact; every wonder, piece of knowledge
+      and aim spoken of before it; no aim that cannot be finished
+    When: M22-beta, Instruments
+
+  @OR-13683 @P2 @requirement
+  Scenario: The graph's word is held to a played life
+    Wanted: Every place a kept trace comes to, every act it takes and every fact it learns is reached in its world's graph
+    How: the traces of data already replayed by the suite, each step looked up in StoryGraph.reached
     Status: open (30 Dec)
     When: M22-beta, Instruments
+
+  @OR-13674 @P2 @requirement
+  Scenario: A wonder told of draws its violet on the way toward it
+    Wanted: Once a sign or an answer has told of a wonder, the ways that lead to it bear its violet from the places before
+      it, until it is met; the graph then checks that every wonder has such a place | the owner, 30 December
+      (asks/2026-12-30-story-graph.md)
+    How: the fact that tells of it leads to it or its room (leadsTo), and the way is drawn as an errand's is, violet in
+      place of gold; never before it is told, as a pip has a witness (DR-010)
+    Status: open (30 Dec)
+    When: M22-beta, Game
 
   @OR-8154 @P2 @requirement
   Scenario: A bounded model checker over a fragment's reachable worlds

@@ -38,4 +38,6 @@ Module lowlight "Act Three at Lowlight" {
     says "A low sound, like a cart a long way off on a stone bridge, coming on without any hurry." { }
   Rule sea_hums_in at playhouse when boreAt() > 0 and watch(clock) >= boreAt() - 2 and watch(clock) < boreAt() once
     says "Under the boards, and under the pit, and under your feet: a low sound, like a cart on a stone bridge, coming on." { }
+  // ── The floor of stars ───────────────────────────────────────────────────────────────
+  Observe seabed_looked near seabed when tried(seabed, looking) "You crouch, and each star is a pool no wider than your hand, left in the ribs of the sand with its own piece of the sky in it. A shrimp goes across one, clear as glass, and for a moment the star is out.".
 }

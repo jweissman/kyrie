@@ -23,13 +23,14 @@ export class WonderChecks {
         ...this.told(id, at) ? [] : [{ check: 'unsigned' as const, id, why: `no line, word or aim before ${at} is of it` }]];
     });
   }
-  // Whether something other than a look meets it (Leaves.meets): a change of its own that may come about, a probe it
-  // is suited to, or an act that names it.
+  // Whether something meets it (Leaves.marvel): a change of its own that may come about, a probe it is suited to (a
+  // look only where something answers it: LookAnswers), or an act that names it.
   private met(id: string): boolean {
     const r = this.graph.reaching;
     const changes = new Set(this.graph.initially('changeOf').filter(([, of]) => of === id).map(([c]) => c!));
     return this.graph.initially('changeTo').some(([c, to]) => changes.has(c!) && r.may(ModuleWriter.call('state', id, to!)))
-      || this.graph.initially('suits').some(([of, how]) => of === id && how !== 'looking')
+      || this.graph.initially('suits').some(([of, how]) => of === id && (!/looking$/.test(how!)
+        || this.graph.initially('answers').some(([one, by]) => one === id && by === how)))
       || r.clauses.some(c => c.kind === 'act' && r.fired.has(c) && WonderChecks.names(c.when, id));
   }
   private static names(p: Predicate, id: string): boolean {

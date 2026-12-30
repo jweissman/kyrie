@@ -37,6 +37,17 @@ const drift = `
   }
   Observe seam_seen at drift when state(seam, dull) "A seam of pale ore runs through the rock.".
   Goal false.`;
+// One that offers nothing but a look (Tries looking.), as five of the authored are: OR-13671.
+const sky = `
+  Place flats "the flats" is room outdoors.
+  Company party "You" of 1 at flats.
+  Thing stars "a floor of stars" at flats is scenery {
+    Marvel.
+    Tries looking.
+    State open "The sea-floor lies open to the sky, and is full of stars.".
+  }
+  Observe stars_looked near stars when tried(stars, looking) "Each star is a pool no wider than your hand.".
+  Goal false.`;
 
 describe('a wonder', () => {
   it('is led with its violet aspect, until it is met', async () => {
@@ -64,5 +75,12 @@ describe('a wonder', () => {
     expect(mark?.witnesses.map(w => [w.id, w.aspects])).toEqual([['change_thing(t__seam_kindle)', ['wonder']]]);
     expect(place.marks[strike]!.flatMap(m => m.witnesses)).toEqual([]);
     expect(Fold.mark(place.marks[strike]!, true)).toBeUndefined();
+  });
+  // Nothing it offered but a look, no act met it and it was never violet (the story graph, 30 December: OR-13671).
+  it('that offers only a look is violet until it is looked at', async () => {
+    const t = await start(sky, { horizon: ['probing'] }), led = () => t.leaf.glance?.acts.find(a => a.subject === 't__stars')?.aspects ?? [];
+    expect(led()).toContain('wonder');
+    await t.perform('look_closely(t__stars)');
+    expect(led()).not.toContain('wonder');
   });
 });
