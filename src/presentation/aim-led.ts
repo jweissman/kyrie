@@ -22,6 +22,7 @@ import { Guarded } from './guarded';
 import { KnownWays } from './known-ways';
 import { PlayerFrame } from './player-frame';
 import { Promotion, type Candidate } from './promotion';
+import { SiteLooked } from './site-looked';
 import { SiteOutsides } from './site-outsides';
 import { SiteRest } from './site-rest';
 import { SnareRound } from './snare-round';
@@ -174,8 +175,10 @@ export class AimLed {
     const into = back ? [] : c.eligible.filter(x => !!x.exit && x.kind === 'way' && !to.get(x.exit)?.visited
       && x.whys.includes('deeper') && !c.dark(x) && !AimAnswer.risky(x) && !this.outward(c, c.to(x), next))
       .sort((a, b) => Number(c.to(b) === next) - Number(c.to(a) === next));
-    const way = into[0] ?? SnareRound.safe({ eligible: c.eligible, cands: c.cands },
-      { to, grave: AimAnswer.grave, next, ...unlit ? { unlit } : {} }) ?? this.past(c, next) ?? this.onward(c, next);
+    const safe = SnareRound.safe({ eligible: c.eligible, cands: c.cands },
+      { to, grave: AimAnswer.grave, next, ...unlit ? { unlit } : {} });
+    const way = (safe && this.signed(c, safe, next) ? safe : into[0] ?? safe) ?? this.past(c, next)
+      ?? this.onward(c, next);
     if (way) {
       const { campaign, here } = c, to = c.to(way) ?? '', past = SiteRest.across({ campaign }, here, to);
       const by = past ? undefined : SiteRest.passed({ campaign }, here, to);
@@ -194,6 +197,13 @@ export class AimLed {
     const told = AimAnswer.stands(by ? AimAside.led(c.acts, Promotion.ledFor(by, 'deeper')).acts : c.acts, risky ?? said,
       { stop: { held: !!risky, ...risks } });
     return !risky && AimAside.held(c.campaign, c.lead) ? AimInstead.grown(c, told) : told;
+  }
+  // What is safely done at the snare on the lead's own way, before any other room beside this one, where the makers'
+  // signs show that way: the pole in the pack, a player had been led to three dead ends and back, and only from the
+  // last of them to the glyph and the switch across the way that the bronze line ran by (impatient-presser-v3-13, P77
+  // to P124; OR-13637). Not among dwellers who would fall on whoever lingers (AimLead.soundest).
+  private static signed(c: AimCase, safe: Candidate, next: string | undefined): boolean {
+    return !!next && c.to(safe) === next && SiteLooked.shown(c.campaign, next) && !Guarded.fallOn(c.campaign, c.here);
   }
   // The way out of the site from within it, where the lead goes on elsewhere (AimLeading.deeper). Beside a switch that
   // struck whoever went on by it, the gold had gone out to the doorway first, since that way was at no risk, and

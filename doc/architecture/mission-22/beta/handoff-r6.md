@@ -30,8 +30,8 @@ what the first one holds (DR-590); a talk kept to whoever it is with, and ended 
 answer (DR-591, DR-611); the title's company drawn as one (DR-610); [the paintings
 wanted](../../../design/paintings-needed.md) counted again; and the owner's SRD branch joined whole (DR-552 to DR-609),
 which makes a mage's page in a fight slower (OR-13660). The thirteenth impatient play failed
-([its findings](cold/results/2026-12-29-impatient-presser-v3-13/findings.md)): what is open of it is whether the gold goes
-first to a dead end with something living in it, or by the way the makers' line shows (OR-13637).
+([its findings](cold/results/2026-12-29-impatient-presser-v3-13/findings.md)): its five
+failures are mended but the last, a first press that did nothing (OR-13626, OR-13627, OR-13637, OR-13638).
 
 ## In what order
 

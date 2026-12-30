@@ -43,6 +43,8 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
   mage's by about an eighth (OR-13660).
 - **A press in a fight no longer waits on the reckoning of it** (OR-13663): the danger is played out again a step at a
   time, so that a press waits a thirtieth of a second at most, where a mage of the eleventh level had waited one to three.
+- **The gold sees to a snare on the way the signs show before it looks into the rooms beside it** (OR-13637): the last
+  blind player was led to three dead ends and back with the pole for the snare in the pack.
 - **What is bought to be worn is said to be in the pack, not yet put on** (OR-13639).
 - **High, purged of the gross** (DR-589): the church's buried cat is no first foe any more, and a kite nests in the crypt
   in stolen altar-cloths; some thirty lines of rot, slime and spilled insides are written again as dread.

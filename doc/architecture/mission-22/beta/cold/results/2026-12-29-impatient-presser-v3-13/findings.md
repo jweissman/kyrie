@@ -17,9 +17,12 @@ stopped trusting on the first level, and now two promises about time that the wo
    an hour whatever cast it. It names none now (OR-13627).
 2. **A lamp wanted for one night, still asked for the next morning,** and the uncle it was for never heard of again. The
    favour lapses with its night now, and word of him comes by day (OR-13626).
-3. **The gold went out to three side rooms and straight back** (OR-13637, open).
+3. **The gold went out to three side rooms and straight back.** The way the bronze line showed ran by a glyph and by a
+   hidden switch. The company had a pole for both, and the gold went to every other room before the pole's work. That
+   work is the gold first now (OR-13637).
 4. **The gold stopped two pages after an aim was taken.** It was on tending Joyce, near death, and the page drew that act
    as "Giles Hale: cast Cure Minor Wounds", without her name and without the mark. It has both now (OR-13638).
 5. **New Game did nothing at its first press.** Not seen again, and it may owe something to the pace of the presses: no row.
 
-And, though no failure of the basics: boots bought for two hundred coin are not worn, and nothing says so (OR-13639, open).
+And, though no failure of the basics: boots bought for two hundred coin are not worn, and nothing said so. The sale does now
+(OR-13639).

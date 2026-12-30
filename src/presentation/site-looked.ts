@@ -6,6 +6,7 @@ import { KnownWays } from './known-ways';
 import type { PlayerRevision } from './player-revision';
 import type { Screen } from './screen-types';
 import { SiteOutsides } from './site-outsides';
+import { VisitedPlaces } from './visited-places';
 
 type Read = Pick<PlayerRevision, 'campaign'>;
 // spent: the levels whose quiet rooms are left for last. down: whether this is the head of a stair not yet gone down.
@@ -21,6 +22,10 @@ export class SiteLooked {
   static marked({ campaign: { world, module } }: Read, been: ReadonlySet<string>, site: string): ReadonlySet<string> {
     const { byId } = EntityIndex.of(module.entities);
     return new Set(Ways.shownDeeper(world, been).filter(to => SiteOutsides.siteOf(byId, to) === site));
+  }
+  // Whether a sign that the company has stood before shows a room as the way deeper.
+  static shown(campaign: Read['campaign'], room: string): boolean {
+    return Ways.shownDeeper(campaign.world, VisitedPlaces.of(campaign, campaign.playerActor ?? 'party')).includes(room);
   }
   // Whether a way goes to a room left for last, no sign showing it. A quiet one of a level where a sign shows the way
   // deeper, or where a room that goes nowhere has been looked into; and, at the head of a stair not yet gone down, any

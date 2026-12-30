@@ -1131,7 +1131,7 @@
     "test/small/question-title.test.ts": 60,
     "test/small/quick-match.test.ts": 258,
     "test/small/quiet-people-why.test.ts": 348,
-    "test/small/quiet-room-first.test.ts": 417,
+    "test/small/quiet-room-first.test.ts": 1059,
     "test/small/quiet-torch.test.ts": 159,
     "test/small/quiet-wait.test.ts": 371,
     "test/small/rail-marks.test.ts": 2,
