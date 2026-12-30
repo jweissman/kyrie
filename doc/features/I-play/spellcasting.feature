@@ -1483,3 +1483,21 @@ Feature: Spellcasting
     Spec: test/srd-scroll-protection-from-evil.test.ts
     In: the SRD scroll of Protection from Evil
     Test: reads six protective scrolls at their own level and spends each once
+
+  @OR-13660 @P2 @requirement
+  Scenario: A mage's page in a fight is as quick with the SRD's wider lists as before them
+    Wanted: A level-1 mage's forecasts take 286 microseconds an act for 253, once a summoner has been met in the same
+      sitting; a level-11 mage's page takes about 1.2 seconds for 0.9 to 1.0, playing out a third more acts, each a sixth
+      dearer | the SRD's joining, measured in alternated rounds, 29 December
+    How: first which of a summoner's choices every later forecast pays for (SummonChoices), then forecasting fewer of a
+      long list's acts before they are asked for
+    Status: open (29 Dec)
+    When: M22-beta, Game
+
+  @OR-13661 @P3 @requirement
+  Scenario: What a spell does is read of the catalog, and no code asks after one by its name
+    Wanted: The engine compares ids with particular names in 76 places, for 59 before the SRD's joining: Celerity, Quick
+      Stride and Mist Body among them | the SRD's joining, 29 December
+    How: a property of the ability in data/catalog for each kind of question asked, the names left out one kind at a time
+    Status: open (29 Dec)
+    When: M22-gamma, Game

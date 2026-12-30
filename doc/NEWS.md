@@ -34,6 +34,13 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 
 ## On main since r5 closed
 
+- **The SRD's rules, a great deal further in** (DR-552 to DR-609): all ten callings go to the twentieth level, with their
+  own saving throws. A druid's or a mage's changed shape has the form's attacks, and what they carried goes with them. A
+  summoner chooses who comes. The dark hinders both sides of a fight. What lives in the dungeons is the SRD's, armed as
+  it would be. Some hundred and twenty more spells of wizards and clerics are in, a good few of them cast out of a fight:
+  a sealed door, a wall, a way through stone. A spell cast in more than two ways is one row that opens. The innkeeper
+  sells scrolls of protection, and a character's sheet can be printed. A mage's page in a fight is slower for it, a level-1
+  mage's by about an eighth (OR-13660).
 - **High, purged of the gross** (DR-589): the church's buried cat is no first foe any more, and a kite nests in the crypt
   in stolen altar-cloths; some thirty lines of rot, slime and spilled insides are written again as dread.
 - **Smoor and Kettlewarm each send a witness** to the Empty Seat, as every other province does (OR-13611).
