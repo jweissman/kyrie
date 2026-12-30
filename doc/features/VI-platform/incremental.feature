@@ -2126,7 +2126,13 @@ Feature: Incremental computation
       worth it. Then the country's ways and its map were kept while the company goes nowhere new
       (test/small/travels-key.test.ts), and the second page was handed what turns on no aim (quicker-3-1229): Iscoed's wait 79
       ms to 71, the others' by one or two. It is still 27 to 39% slower than at the revision's start, and what is left is the
-      rest of that second page and the lead's own chain
+      rest of that second page and the lead's own chain. Then a list with one fact put back in it was compared by what
+      was written since, and no longer whole (shared-page-1229; FactLineage.moved): some 3 ms of a wait with an aim followed. By
+      five rounds of the three versions in turn, 29 December, that wait is level with the revision's start (s0 42 ms beside 44,
+      Merefast 40 beside 38), and s0's walks are (Merefast's are not, 59 beside 53); a wait before any aim is chosen is not (40 beside 33, 42 beside
+      29). What is left there is the second page, 8 ms of it: to hand it more of the first page's rows would save 1.5, and
+      its answer cannot be kept from turn to turn while it reads the campaign's whole readout, in some dozens of places
+      (CampaignReading.reading, Campaign.readout: OR-7850)
     When: M22-gamma, Instruments
 
   @OR-13589 @P2 @requirement

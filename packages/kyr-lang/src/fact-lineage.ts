@@ -10,8 +10,11 @@
 // root's order, then those added since, in the order they were added (an entry is always taken away before it is
 // written again: World.change).
 export interface Line<V> {
-  root: ReadonlyMap<string, V>; added: Map<string, V>; removed: Map<string, V>; gone: Set<V>
+  root: ReadonlyMap<string, V>; added: Map<string, V>; removed: Map<string, V>; gone: Set<V>; order: Order
 }
+// Where a root lists each of its entries, found once for every line of it, as it is first asked (a root is never
+// written again).
+interface Order { keys?: string[]; at?: Map<string, number> }
 type Facts = ReadonlyMap<string, unknown>;
 export class FactLineage {
   static readonly most = 48;
@@ -27,8 +30,9 @@ export class FactLineage {
     if (this.afresh) { return; }
     const was = this.of(from);
     const line: Line<V> = was && was.added.size + was.removed.size < this.most
-      ? { root: was.root, added: new Map(was.added), removed: new Map(was.removed), gone: new Set(was.gone) }
-      : { root: from ?? this.empty, added: new Map(), removed: new Map(), gone: new Set() };
+      ? { root: was.root, added: new Map(was.added), removed: new Map(was.removed), gone: new Set(was.gone),
+        order: was.order }
+      : { root: from ?? this.empty, added: new Map(), removed: new Map(), gone: new Set(), order: {} };
     if (from && was && line.root !== was.root) { this.lines.delete(from); }
     this.lines.set(to, line);
   }
@@ -60,6 +64,33 @@ export class FactLineage {
     const keys = this.keys(of);
     for (const k of this.keys(on)) { keys.add(k); }
     return keys;
+  }
+  // The keys two lists of one line hold alike but may list in another order: those off a run that both list in the same
+  // order, as KeptReading.moved finds one by going through both whole. Here the run is the root's entries neither has
+  // taken away, then of those written since in the later list, whichever stood after the run's last in the earlier: a
+  // fact put back last where it had been last has not moved. None said (undefined) where they are not of one line.
+  static moved(was: Facts | undefined, is: Facts | undefined): string[] | undefined {
+    const a = was ?? this.empty, b = is ?? this.empty, of = this.of(a), on = this.of(b);
+    const root = on?.root === a ? a : of?.root === b ? b : of && on && of.root === on.root ? of.root : undefined;
+    if (!root) { return undefined; }
+    const early = root === a ? undefined : of!, late = root === b ? undefined : on!;
+    const places = this.placed(root, (late ?? early)!.order);
+    const out: string[] = [], since = new Map<string, number>();
+    for (const key of early?.added.keys() ?? []) { since.set(key, places.keys.length + since.size); }
+    // Put back in the earlier alone: it stands last there, and in its own place in the later.
+    for (const key of since.keys()) { if (places.at.has(key) && !late?.removed.has(key)) { out.push(key); } }
+    let last = places.keys.length - 1;
+    while (last >= 0 && (early?.removed.has(places.keys[last]!) || late?.removed.has(places.keys[last]!))) { last--; }
+    for (const key of late?.added.keys() ?? []) {
+      const at = since.get(key) ?? (early?.removed.has(key) ? undefined : places.at.get(key));
+      if (at === undefined) { continue; }
+      if (at > last) { last = at; } else { out.push(key); }
+    }
+    return out;
+  }
+  private static placed(root: Facts, order: Order): { keys: string[]; at: Map<string, number> } {
+    const keys = order.keys ??= [...root.keys()];
+    return { keys, at: order.at ??= new Map(keys.map((key, i) => [key, i])) };
   }
   private static keys(line: Line<unknown>): Set<string> {
     const keys = new Set(line.added.keys());

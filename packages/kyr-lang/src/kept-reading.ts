@@ -104,19 +104,20 @@ export class KeptReading {
   // fact either holds but those is the root's, in the root's order, or one both had from the line they share, in its
   // order, so that only those written since can differ (a screen compared its kept readings of where everyone is by
   // going through all 1,500 facts of it three times, for each world a person walked in). A fact held in both and put
-  // back in one (another object under its key) is compared whole, as before: whether it has moved is its place among
-  // all of them (see moved), and taken for moved wherever it was put back, the projection's capable facts, written
-  // again each time and last already, had made some four hundred kept readings of a walk stale.
+  // back in one has moved only where the line lists it in another place (FactLineage.moved): taken for moved wherever
+  // it was put back, the projection's capable facts, written again each time and last already, had made some four
+  // hundred kept readings of a walk stale.
   private static lined([wasFacts, wasValues]: Held, [isFacts, isValues]: Held): string[] | undefined {
     const facts = wasFacts === isFacts ? [] : FactLineage.touched(wasFacts, isFacts);
     const values = wasValues === isValues ? [] : FactLineage.touched(wasValues, isValues);
-    if (!facts || !values) { return undefined; }
+    const moved = wasFacts === isFacts ? [] : FactLineage.moved(wasFacts, isFacts);
+    if (!facts || !values || !moved) { return undefined; }
     const out: string[] = [];
     for (const key of facts) {
       const a = wasFacts?.get(key), b = isFacts?.get(key);
-      if (a && b && a !== b) { return undefined; }
-      if (a !== b) { this.picks(key, (a ?? b)!.args, out); }
+      if (!a || !b) { if (a ?? b) { this.picks(key, (a ?? b)!.args, out); } }
     }
+    for (const key of moved) { this.picks(key, isFacts!.get(key)!.args, out); }
     for (const key of values) {
       if (wasValues?.get(key)?.value !== isValues?.get(key)?.value) { out.push(WorldReads.pick(2, key)); }
     }

@@ -109,6 +109,20 @@ describe('a world\'s lines, kept and rooted again', () => {
     expect(new Set(a.stamping.written(b.stamping, true))).toEqual(new Set(['at', 'lit']));
     expect(a.stamping.written(b.stamping)).toEqual(['at']);
   });
+  it('tells which facts were put back in another place, the rest listed in one order in both', () => {
+    let told = 0;
+    for (let i = 1; i < lined.length; i++) {
+      for (const j of [i - 1, Math.max(0, i - 5), Math.floor(i / 2)]) {
+        const [was, is] = [lined[j]!.held('at')[0], lined[i]!.held('at')[0]], moved = FactLineage.moved(was, is);
+        if (!moved) { continue; }
+        const [early, late] = [[was, is], [is, was]].map(([a, b]) => [...a?.keys() ?? []]
+          .filter(k => b?.has(k) && !moved.includes(k)));
+        expect(early).toEqual(late);
+        told += moved.length;
+      }
+    }
+    expect(told).toBeGreaterThan(20);
+  });
   it('keeps a reading only while what it picked is as it was', () => {
     // Readings that pick a few facts of where everyone is (who is at a place among them, in the order the list holds
     // them, which a fact put back changes), kept from world to world along each one's line: each kept value is what

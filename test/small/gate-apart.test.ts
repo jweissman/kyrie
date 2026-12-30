@@ -1,13 +1,20 @@
 import { afterEach, beforeEach, describe, expect, it, spyOn } from 'bun:test';
 import { Quality } from '../../scripts/quality/quality';
 import { QualityBands } from '../../scripts/quality/bands';
+import { HeadsMade } from '../../src/cli/heads-made';
 
 // The gate's censuses are read in a process apart from what it times (OR-13624): held in one, the lives of both had
 // come to eight GB, and the heap's snapshot, taken last, brought the engine down before a reading was printed.
 describe('the gate\'s censuses, read apart', () => {
   let spawned: ReturnType<typeof spyOn<typeof Bun, 'spawnSync'>>;
-  beforeEach(() => { spawned = spyOn(Bun, 'spawnSync'); });
-  afterEach(() => { spawned.mockRestore(); });
+  // The adventures' heads are not made here, though the engine's source has changed since they were (they had been, at
+  // ten seconds and more, and the spec ran out of time in any tree with an edit of it).
+  let heads: ReturnType<typeof spyOn<typeof HeadsMade, 'sure'>>;
+  beforeEach(() => {
+    spawned = spyOn(Bun, 'spawnSync');
+    heads = spyOn(HeadsMade, 'sure').mockImplementation(() => Promise.resolve());
+  });
+  afterEach(() => { spawned.mockRestore(); heads.mockRestore(); });
   const answers = (text: string, exitCode = 0) => {
     spawned.mockImplementation((() => ({ exitCode, stdout: Buffer.from(text) })) as unknown as typeof Bun.spawnSync);
   };
