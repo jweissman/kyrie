@@ -1473,9 +1473,88 @@ Feature: Fights that cost
       nothing else: harm given and kept off, guards used, targets chosen and what was spent | the owner, 26 December (asks/2026-12-26-virtue-tournament.md; DR-438)
     Status: open (26 Dec)
     How: scripts/balance/virtue-borne.ts reads the first instance, one red virtue on a warrior and on a mage at levels 1, 5
-      and 9, each against its own twin (test/virtue-borne); wanted still, the other callings and levels, and more
-      foes than one, so that targets are chosen
+      and 9, each against its own twin (test/virtue-borne); scripts/balance/virtue-company.ts reads two virtues of five on
+      a warrior and on a cleric at the same levels, in a company of three, so that targets are chosen (OR-13630); wanted
+      still, the other callings and levels
     When: M22-gamma, Instruments
+
+  @OR-13630 @P2 @direction
+  Scenario: The same character, bearing other virtues, strikes others, stands between or mends
+    Wanted: Sword, Tree, Sun, Eye and Moon, two to a character, the same twice the stronger and two together a manner of
+      their own; the same people on the same seeds, a warrior and a cleric alike, and what changes is whom they strike,
+      whether they stand before another and when they mend, not their figures alone | the owner, 29 December
+      (asks/2026-12-29-virtues-experiment.md; DR-592)
+    Spec: test/virtue-company.test.ts
+    In: the same character, and a warrior and a cleric alike, fights otherwise by what is borne
+    Test: by Tree and Tree, stands before others for a great part of the fight, and takes their blows
+    Status: closed (29 Dec, virtues-1229): bun scripts/balance/virtue-company.ts; every virtue is written in
+      scripts/balance/virtues.json and none is named in the engine. The figures, and the virtues that did little, are in
+      doc/design/2026-12-29-virtues-in-combat.md
+    When: M22-gamma, Instruments
+
+  @OR-13631 @P2 @direction
+  Scenario: A condition inclines its holder toward a kind of act, by whom it is aimed at
+    Wanted: The general form under a virtue's choosing: an authored weight on harm, mending, standing between, bracing or
+      hindering, by the life left to either, whether the one aimed at is pressed or can mend, and what it is under; and
+      the moment of harm done with no blow, so that a spell marks its foe as a blow does | the owner, 29 December
+      (asks/2026-12-29-virtues-experiment.md; DR-592)
+    Spec: test/small/leanings.test.ts
+    In: what a condition inclines its holder to
+    Test: is weighed by the one an act is aimed at: its life, its trade, and what it is under
+    Status: closed (29 Dec, virtues-1229): Condition.leans, read by Leanings where the tactics choose, and Hooks.onHarm. No
+      content says either, and four hundred seeded fights came out the same before and after, event for event
+    When: M22-gamma, Instruments
+
+  @OR-13632 @P3 @direction
+  Scenario: Three ways of fighting answer one another at every level
+    Wanted: Force spent early beats a guard that takes time to rise; reading a foe and unbalancing it beats one who lives by
+      mending; and enduring and mending outlast the force once it is spent: for a warrior and a cleric, from the first
+      level to the ninth, with no bonus of one against another | the owner, 29 December
+      (asks/2026-12-29-virtues-experiment.md; DR-592)
+    How: scripts/balance/virtue-company.ts --read=ring. All three hold at level 9 for both callings; at level 5 one link is
+      even for each; at level 1 a fight is over before anything has had time (doc/design/2026-12-29-virtues-in-combat.md)
+    Status: open (29 Dec)
+    When: M22-gamma, Instruments
+
+  @OR-13633 @P2 @defect
+  Scenario: A guard nobody can see does not stop the fight
+    Wanted: a blow aimed at one who is guarded goes to the guard, and where the guard was unseen it could be aimed at nobody,
+      so that the fight broke off with an error ("No eligible ability target") | the laboratory of virtues, 29 December:
+      a warrior made invisible while he stood before a mage
+    Spec: test/small/leanings.test.ts
+    In: a guard who cannot be seen
+    Test: stands in no blow's way: it goes on to the one it is aimed at, and is not refused
+    Status: closed (29 Dec, virtues-1229): the blow goes on to the one it was aimed at, unless its striker sees the unseen
+    When: M22-beta, Game
+
+  @OR-13634 @P3 @direction
+  Scenario: A foe's mending of its own can be answered as it is done
+    Wanted: A reaction to what a foe does for its own side (a cure broken in on), beside those to what it does to yours. The
+      key is there (onEnemyHeal) and never sounds: a reaction is asked for only where an act falls on the other side
+      (Reactions.provoke, in AbilityUse.effectOn), and no more than that is missing. So a virtue of reading spoils a
+      mending beforehand and cannot break in on it | the laboratory of virtues, 29 December (DR-592)
+    Status: open (29 Dec)
+    When: M22-gamma, Instruments
+
+  @OR-13635 @P3 @direction
+  Scenario: What a virtue inclines its bearer to is as good for them as it is like them
+    Wanted: A virtue's choosing wins as many fights as the same virtue with its choosing taken away, or more. The weights
+      are fixed, and are blind to how the fight goes: a Tree stands between when a blow would have ended it. To be tried: a
+      leaning that reads whether the act is worth it (the harm that is meant, and what one's own blow would take) | the
+      laboratory of virtues, 29 December (DR-592)
+    How: scripts/balance/virtue-company.ts --read=deaf reads the same without it
+    Status: open (29 Dec)
+    When: M22-gamma, Instruments
+
+  @OR-13636 @P3 @direction
+  Scenario: A virtue is a trait, set in one of a character's two places
+    Wanted: Where the laboratory's gift is a condition laid on as a fight begins, a character's would be a trait it holds,
+      granting what a trait grants already (abilities, and what is done as a fight begins), and leaning its holder from
+      there; two places to a character, the first filled by the role until something is chosen. Shown only once a rule of
+      the game is written for it, and no colour before then | the owner, 29 December
+      (asks/2026-12-29-virtues-experiment.md; DR-592)
+    Status: open (29 Dec)
+    When: M22-gamma, Game
 
   @OR-11942 @P3 @direction
   Scenario: Two virtues of one colour win by different means
