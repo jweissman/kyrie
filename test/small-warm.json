@@ -1576,6 +1576,7 @@
     "test/small/zx-depth-said.test.ts": 9,
     "test/small/zx-light.test.ts": 105,
     "test/small/lit-foe-answers.test.ts": 738,
-    "test/small/light-on-the-way.test.ts": 687
+    "test/small/light-on-the-way.test.ts": 687,
+    "test/small/story-graph-lives.test.ts": 11
   }
 }

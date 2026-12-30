@@ -2,6 +2,9 @@ import { describe, expect, it } from 'bun:test';
 import { Journey } from '../src/session/journey';
 import { Endings } from 'kyr-lang';
 import { KyrLint } from '../src/cli/kyr-lint';
+import { Campaign } from '../src/campaign/campaign';
+import { NodeBundleSource } from '../src/campaign/node-bundle-source';
+import { KeptLives } from '../scripts/story-graph/kept-lives';
 import steps from './fixtures/cleave/journey.json';
 
 // The Cradle Across the Cleave, played by the labels a player sees. The company starts at eight on the first morning;
@@ -37,6 +40,9 @@ describe('The Cradle Across the Cleave', () => {
     await j.play('=until state(span, spun)');
     await j.play(...farm, 'Stand back and let Hesper work');
     expect(title(j)).toBe('The Grey Road');
+    // And all it came to on the way is in the graph of its world (OR-13683).
+    expect(j.campaign.history.length).toBeGreaterThan(20);
+    expect(KeptLives.missed(await Campaign.load(campaign, 'cleave', NodeBundleSource.shared), j.campaign)).toEqual([]);
   }, 120000);
 
   it('Cassia will not let Hesper near the egg-case until she has been told who has come', async () => {

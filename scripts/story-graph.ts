@@ -3,8 +3,10 @@
 // turn is played. What it names unreachable no play reaches, but for what scripts/story-graph/reaching.ts leaves out;
 // what it does not name is only not shown to be wrong.
 //   bun scripts/story-graph.ts [--json] <world>…     s0 and the like are countries' seeds; tallow, an adventure's name
+//   bun scripts/story-graph.ts --lived [<trace>…]   kept traces (test/fixtures/traces) held to their worlds' graphs
 // What waits only on how a world was made, or on what a module not in it may bring, is counted, and named by --json.
 import { ComposedWorlds, type ComposedWorld } from './story-graph/composed-worlds';
+import { LivedReport } from './story-graph/lived-report';
 import { SourceFinder } from './story-graph/source-finder';
 import { StoryChecks } from './story-graph/story-checks';
 import { StoryGraph } from './story-graph/story-graph';
@@ -15,8 +17,9 @@ class StoryGraphReport {
   private readonly worlds: object[] = [];
   static async main(args: readonly string[]): Promise<void> {
     const names = args.filter(a => !a.startsWith('--')), report = new this();
+    if (args.includes('--lived')) { process.exitCode = await LivedReport.main(names); return; }
     if (!names.length) {
-      console.error('Usage: bun scripts/story-graph.ts [--json] <world>…');
+      console.error('Usage: bun scripts/story-graph.ts [--json] <world>… | --lived [<trace>…]');
       process.exitCode = 2; return;
     }
     for (const name of names) { report.read(await ComposedWorlds.of(name)); }

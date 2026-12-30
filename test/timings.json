@@ -2423,7 +2423,7 @@
     "test/town-plan.test.ts": 20421,
     "test/town-needs.test.ts": 3500,
     "test/town-return.test.ts": 69394,
-    "test/traces.test.ts": 33004,
+    "test/traces.test.ts": 83430,
     "test/trade-forms.test.ts": 810,
     "test/trade-prices.test.ts": 736,
     "test/trade-sales-first.test.ts": 526,

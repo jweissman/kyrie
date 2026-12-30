@@ -1,8 +1,6 @@
 import { describe, expect, it } from 'bun:test';
-import { readdirSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
-import { PlayTool } from '../src/cli/play-tool';
-import { Traces, type Kept } from '../src/cli/traces';
+import { KeptLives, type KeptLife } from '../scripts/story-graph/kept-lives';
+import { LivedChecks } from '../scripts/story-graph/lived-checks';
 
 // Play kept as regression tests (brief X): each trace of test/fixtures/traces, kept by `kyrie play … --keep <name>`
 // or `kyrie keep <transcript.json> <name>`, played again, and held to where it came to when it was kept.
@@ -50,13 +48,20 @@ import { Traces, type Kept } from '../src/cli/traces';
 // From 22 December (OR-9561) the landing gate re-pins a trace whose checksums moved on either side of a rebase
 // (scripts/landing/traces-repin.sh), only where it comes where it came, and says so in its own commit; a re-pin by hand
 // needs no line here.
+// Each held too to its world's graph, read from its declarations alone (OR-13683): what a life came to, no graph of its
+// world may say none can.
 describe('kept traces', () => {
-  const kept = readdirSync(Traces.dir).filter(f => f.endsWith('.json') && !f.endsWith('.transcript.json'));
-  for (const file of kept) {
-    it(`come to what they came to: ${Traces.named(file)}`, async () => {
-      const k = JSON.parse(readFileSync(join(Traces.dir, file), 'utf8')) as Kept;
-      const came = k.play ? await PlayTool.again(k.play) : await Traces.transcript(join(Traces.dir, k.transcript!));
-      expect(came).toEqual({ at: k.at, watch: k.watch, told: k.told });
+  for (const name of KeptLives.names()) {
+    let life: Promise<KeptLife> | undefined;
+    const lived = () => life ??= KeptLives.of(name);
+    it(`come to what they came to: ${name}`, async () => {
+      const { came, kept } = await lived();
+      expect(came).toEqual(kept);
+    }, 120000);
+    it(`come to nothing the graph of their world says none can: ${name}`, async () => {
+      const { graph, life: of } = await lived();
+      expect(new LivedChecks(graph).misses(of)).toEqual([]);
+      expect(of.acts.size).toBeGreaterThan(0);
     }, 120000);
   }
 });

@@ -44,11 +44,12 @@ export class Traces {
     await writeFile(join(root, this.dir, copy), `${JSON.stringify(t.drawn ? { ...t, scenario: basename(t.scenario) } : t, null, 1)}\n`);
     return this.keep(name, { transcript: copy, ...came }, root);
   }
-  // A transcript's commands played again, as `kyrie replay` plays them, to where they come.
-  static async transcript(file: string): Promise<Came> {
+  // A transcript's commands played again, as `kyrie replay` plays them, to where they come. seen: shown the session.
+  static async transcript(file: string, seen?: { add(s: PlaySession): unknown }): Promise<Came> {
     const t = KeptRecord.read(await readFile(file, 'utf8'));
     const s = await this.begun(t);
     await s.replay(t.steps);
+    seen?.add(s);
     return this.came(s);
   }
   // Where a session has come to: the company's place, the watch, and what the page told at its last step.

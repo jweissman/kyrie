@@ -61,7 +61,15 @@ Feature: The oracle: what is seen, for a developer
   Scenario: The graph's word is held to a played life
     Wanted: Every place a kept trace comes to, every act it takes and every fact it learns is reached in its world's graph
     How: the traces of data already replayed by the suite, each step looked up in StoryGraph.reached
-    Status: open (30 Dec)
+    Spec: test/traces.test.ts
+    In: kept traces
+    Test: come to nothing the graph of their world says none can: warmwall-door
+    Status: closed (30 Dec, instruments-1230): each kept trace, as it is played again, is held to its world's graph, made
+      of the world begun and not played: every place stood in, every act, of the things it was taken of (its Requires so
+      bound), every fact learnt; none is missed of the five. An adventure played to its end is held at once
+      (test/cleave); that a miss is named, with why, is test/small/story-graph-lives. bun scripts/story-graph.ts --lived
+      tells each, and of its world three counts side by side, never one for another: what is possible, what is told of
+      before it is come to, what was met
     When: M22-beta, Instruments
 
   @OR-13674 @P2 @requirement
