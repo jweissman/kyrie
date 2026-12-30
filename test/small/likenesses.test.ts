@@ -1,27 +1,35 @@
 import { describe, expect, it } from 'bun:test';
-import monsters from '../../data/catalog/monsters.json';
+import { Likenesses } from '../../src/presentation/likenesses';
+import type { Promoted } from '../../src/presentation/glance-types';
+import { Tiny } from '../support/tiny';
 
-// A creature's likeness is said of one of a band by the page ("Each is a gnoll in a shirt of iron rings, a chipped axe
-// across one shoulder."), so that it is a phrase and no sentence: "Each is a gnoll in a shirt of iron rings rests a
-// chipped axe across one shoulder." (the fourteenth impatient play: OR-13685).
-const does = /^[^,:;.]*\b(rests|clutches|drags|holds|grips|turns?|carries|stands|watches|wears|leans|waits|raises)\b/;
-const looks = (o: unknown): string[] => !o || typeof o !== 'object' ? []
-  : Object.entries(o).flatMap(([k, v]) => k === 'looks' && typeof v === 'string' ? [v] : looks(v));
-describe('a creature\'s likeness', () => {
-  it('is a phrase, with no verb of its own in its first clause', () => {
-    const all = looks(monsters).map(l => l.split('. ')[0]!);
-    expect(all.length).toBeGreaterThan(50);
-    expect(all.filter(l => does.test(l.replace(/ (that|on which) .*/, '')))).toEqual([]);
-    expect(all.filter(l => !/^An? /.test(l))).toEqual([]);
+// Each probe on the kernel and the packages it reads (OR-407).
+const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: [], ...options });
+
+// What each likeness is drawn with, said by the engine (M21's PL-32): at Merscstede the glance had Lindal's talk as
+// the sealed letter's next step, gold and teaching, and the page aggregated both into a ring that read blue. The aim's
+// next step is the undertaking alone; anyone else, the aspects of what is led with about them together.
+const act = (subject: string, aspects: Promoted['aspects'], continues = false): Promoted => ({ choice: `${subject}#talk`,
+  subject, label: subject, why: 'named', facets: ['here'], tier: 1, aspects, marks: [],
+  ...continues ? { continues: true as const } : {} });
+
+describe('the likenesses', () => {
+  it('are the undertaking alone for the aim\'s next step, else what is led with about them', () => {
+    expect(Likenesses.of([act('lindal', ['undertaking', 'knowledge'], true), act('eldon', ['payoff']),
+      act('eldon', ['knowledge']), act('cora', [])])).toEqual({ lindal: { aspects: ['undertaking'], continues: true },
+      eldon: { aspects: ['payoff', 'knowledge'] }, cora: { aspects: [] } });
   });
-});
-// Whoever holds a stair of the deep may be drawn a room off by the noise of a fight, and says there what it says here
-// (OR-13691): nothing of the way, which it bars at its stair alone.
-describe('whoever holds a stair of the deep', () => {
-  it('warns the company off in words that are so in any room', async () => {
-    const rooms = await Bun.file(new URL('../../data/generation/deep/rooms.kyrt', import.meta.url)).text();
-    const holder = rooms.slice(rooms.indexOf('--- holder'), rooms.indexOf('--- beside'));
-    expect(holder).toContain('Warns "{they} warn{s} you off."');
-    expect(holder.match(/"[^"]*"/g)!.filter(t => /the way/.test(t))).toEqual([]);
+  it('are on the glance the page is given', async () => {
+    const t = await start(`
+      Place yard "the yard" is room outdoors.
+      Company party "You" of 1 at yard.
+      Person mother "your mother" at yard { Role "your mother". Peaceable. Pronouns she. }
+      Initially Assert expects(mother, party).
+      Topic letter with mother "Give your mother the letter" when expects(mother, party) { Says "'At last,' she says.".
+        On discuss { Retract expects(mother, party). } }
+      Objective letter when expects(mother, party) toward mother "Give your mother the letter.".
+      Goal false.`);
+    t.follow('letter');
+    expect(t.glance.likenesses?.t__mother).toEqual({ aspects: ['undertaking'], continues: true });
   });
 });

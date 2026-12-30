@@ -37,8 +37,8 @@ threads mended (OR-13637, OR-13664, OR-13665). Batches 110 to 112: the night of 
 quick again (OR-13681), and a world's structure read as one graph (`bun scripts/story-graph.ts <world>`, OR-13668), whose
 next steps are OR-13672 (deep wonders told of before their rooms), OR-13674 (violet on the way to a wonder told of) and
 OR-13683 (its word held to a played life). Batches 113 and 114: the fourteenth impatient play failed by three faults
-([its findings](cold/results/2026-12-30-impatient-presser-v3-14/findings.md)), all three mended; what it leaves open is
-OR-13687, healing below ground, first of all, then OR-13688 to OR-13690.
+([its findings](cold/results/2026-12-30-impatient-presser-v3-14/findings.md)), all three mended, and healing
+below ground with them (OR-13687); what it leaves open is OR-13688 to OR-13690.
 
 ## In what order
 

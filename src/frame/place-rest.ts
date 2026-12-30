@@ -74,7 +74,15 @@ export class PlaceRest {
     const apart = asks && QuestionPages.full(done) ? left : [];
     const rested = apart.length ? done : QuestionPages.onward(done, left, 'Time');
     const { pages, counted } = DangerRows.paged(frame, rested, runs, came);
-    return { pages: [...pages, ...QuestionPages.counted(mine!.rows, 'Yourself')], chain: pages.length, counted, apart };
+    return { pages: [...pages, ...QuestionPages.counted(this.mending(mine!.rows), 'Yourself')], chain: pages.length, counted, apart };
+  }
+  // The company's own with what mends whoever is hurt before the rest, the first of it before all: hurt below ground, a
+  // player went fourteen presses for a poultice, through the pack's three pages, the row for it standing past the
+  // asking of each companion to stay behind (impatient-presser-v3-14, P131; OR-13687).
+  private static mending(rows: Choice[]): Choice[] {
+    const mends = rows.filter(c => c.id.startsWith('mend:')), [first, ...more] = mends;
+    const sheet = rows.filter(c => c.id === this.yourself.id);
+    return first ? [first, ...sheet, ...more, ...rows.filter(c => !mends.includes(c) && !sheet.includes(c))] : rows;
   }
   // The place's rows past the four but its waits; late: those of the four put off, which come first.
   private static behind({ came }: RestingPage, { bumped, kept }: Pick<Seats, 'bumped' | 'kept'>):

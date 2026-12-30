@@ -95,6 +95,8 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
   gives up (OR-13686). All three are the fourteenth impatient play's, which failed
   ([its findings](architecture/mission-22/beta/cold/results/2026-12-30-impatient-presser-v3-14/findings.md)) by three
   faults, where the thirteenth had five.
+- **What mends you is the first row under Yourself** while you are hurt (OR-13687): the same player went fourteen presses for
+  a poultice in the pack.
 
 ## Next to land
 

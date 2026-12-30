@@ -23,7 +23,7 @@ page's account of the aim, and healing below ground.
    aside once the eels were dead, for what stood further in, and an errand never taken on led in its place. It is followed
    again as soon as what it was put by for is beaten (OR-13684).
 
-And, though no failures of the basics: fourteen presses to use a poultice below ground (OR-13687, open, the dearest of
-them); an errand never taken on led as an aim held (OR-13688, open); a walk broken off when the light goes out (OR-13689,
+And, though no failures of the basics: fourteen presses to use a poultice below ground, which are two now, its row first on the
+person lens (OR-13687, mended); an errand never taken on led as an aim held (OR-13688, open); a walk broken off when the light goes out (OR-13689,
 open); the orders lighting one foe while the page warns of another (OR-13690, open); and a creature's likeness that was no
 phrase (OR-13685, mended).
