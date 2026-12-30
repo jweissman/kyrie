@@ -2189,7 +2189,8 @@ Feature: Incremental computation
     In: the outings' way over ground they know
     Test: is the page's own walks, and a step only where it has none
     Status: closed (30 Dec, r6-1230): the outings go by the furthest walk the page has along their way (QuantityWay.known).
-      It mends the reading and not the game: a player meets no less walking than before
+      It mends the reading and not the game: a player meets no less walking than before. The share kept, 76, is taken
+      again for it at 66, the highest of the three lives read (58, 64 and 66)
     When: M22-beta, Instruments
 
   @OR-13588 @P3 @requirement

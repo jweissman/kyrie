@@ -487,7 +487,7 @@
   "quantity.mouth": {"direction":"min","value":15},
   "quantity.nowhere": {"direction":"min","value":20},
   "quantity.recurrence": {"direction":"min","value":0},
-  "quantity.routine": {"direction":"min","value":76},
+  "quantity.routine": {"direction":"min","value":66},
   "quantity.rung2": {"direction":"min","value":8},
   "quantity.sites": {"direction":"max","value":8},
   "quantity.staged": {"direction":"max","value":20},
