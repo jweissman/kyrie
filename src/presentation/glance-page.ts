@@ -88,9 +88,13 @@ export class GlancePage {
   // The page as it would be with one of the aims held followed: worked out beside this one, and shown to nobody.
   following(id: string): GlancePage {
     const aims = this.screen.aims?.map(a => a.id === id ? { ...a, followed: true as const } : a);
-    return new GlancePage(Undertakings.as(this.campaign, id), { ...this.screen, ...aims ? { aims } : {} }, this.told,
-      this.telling);
+    const page = new GlancePage(Undertakings.as(this.campaign, id), { ...this.screen, ...aims ? { aims } : {} },
+      this.told, this.telling);
+    // What the place is and what is told of it turn on no aim: handed on as this page has them.
+    for (const part of GlancePage.unaimed) { page.kept.set(part, this[part]); }
+    return page;
   }
+  private static readonly unaimed = ['recall', 'lines', 'scene', 'sensed'] as const;
   // What is made, taken through each pass in turn.
   through<T>(passes: readonly GlancePass<T>[], start: T): T {
     return passes.reduce((made, pass) => pass.of(made, this), start);

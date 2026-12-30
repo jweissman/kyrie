@@ -15,7 +15,8 @@ export class Troubles {
   private constructor(readonly places: ReadonlySet<string>, private readonly open: ReadonlySet<string>,
     private readonly told: ReadonlyMap<string, 'told' | 'known'>) {}
   static at(campaign: ProcessSource, here: string, situations: readonly ProcessView[]): Troubles {
-    const open = situations.filter(s => s.places.includes(here) && !['left', 'done', 'before'].includes(s.phase));
+    // Its phase is a look at the world; its places want what it waits on worked out: asked of those open alone.
+    const open = situations.filter(s => !['left', 'done', 'before'].includes(s.phase) && s.places.includes(here));
     return new Troubles(new Set(open.flatMap(s => s.places)), new Set(open.flatMap(s => s.installation ?? [])),
       this.broughtUp(campaign, here));
   }

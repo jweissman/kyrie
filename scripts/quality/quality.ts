@@ -83,6 +83,7 @@ import { LastReading } from '../last-reading';
 import { QualityBands } from './bands';
 import { type Reading, type Walked, WalkTimings } from './walk-timings';
 import { type Cased, CaseTimings } from './case-timings';
+import { type Same, SameActs } from './same-acts';
 import { WordsRead } from './words-read';
 import { ScreenCensus } from './screen-census';
 import { SimplicityCensus } from './simplicity-census';
@@ -95,8 +96,8 @@ import { QualityBaseline } from './baseline';
 import { HeadsMade } from '../../src/cli/heads-made';
 import { Ratchets } from '../ratchet-ledger';
 
-type Measure = 'slice' | Walked | Cased | Fought | Journeyed | Worded | Screened | Held | 'breaches' | 'tabled' | 'told' | 'ci' | 'text' | 'staged'
-  | 'startSteady' | 'wordsOnly';
+type Measure = 'slice' | Walked | Cased | Same | Fought | Journeyed | Worded | Screened | Held | 'breaches' | 'tabled' | 'told' | 'ci' | 'text' | 'staged'
+  | 'startSteady' | 'aheadSteady' | 'wordsOnly';
 type Worded = 'words' | 'answer';
 type Screened = typeof ScreenCensus.measures[number];
 type Held = typeof SimplicityCensus.measures[number];
@@ -108,6 +109,7 @@ export class Quality {
   static readonly slack = QualityBands.slack;
   static readonly walked: Walked[] = [...QualityBands.walked];
   static readonly cased: Cased[] = ['case', 'case80'];
+  static readonly same: Same[] = [...QualityBands.same];
   static readonly worded: Worded[] = ['words', 'answer'];
   static readonly fought: Fought[] = ['fight', 'duel'];
   static readonly journeyed: Journeyed[] = [...QualityBands.journeyed];
@@ -188,6 +190,10 @@ export class Quality {
       const cased = await CaseTimings.played();
       for (const m of this.cased.filter(c => this.want(only, c))) { read[m] = cased[m]; }
     }
+    if (this.same.some(m => this.want(only, m))) {
+      const same = await SameActs.played();
+      for (const m of this.same.filter(c => this.want(only, c))) { read[m] = same[m]; }
+    }
     if (this.fought.some(m => this.want(only, m))) {
       const fought = await FightTimings.played();
       for (const m of this.fought.filter(f => this.want(only, f))) { read[m] = fought[m]; }
@@ -214,6 +220,7 @@ export class Quality {
       read.told = await this.told();
     }
     if (read.start) { read.startSteady = this.ratio(read.start, SteadyReckoning.read()); }
+    if (read.ahead) { read.aheadSteady = this.ratio(read.ahead, SteadyReckoning.read()); }
     if (this.want(only, 'ci')) { read.ci = this.ci(); }
     if (this.want(only, 'text')) { read.text = await GeneratedText.read(); }
     if (this.want(only, 'staged')) { read.staged = await StagedInstalls.read(); }

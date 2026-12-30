@@ -2122,14 +2122,26 @@ Feature: Incremental computation
       is a tenth quicker by it, 52 ms to 47, against 35 at the revision's start. The larger half left is the second page
       worked out for the aim offered (HeldWay.way, some 15 ms) and the lead's own chain. Then four small wastes were taken
       out (quicker-2-1229), a tenth of the profile's samples between them, and the clock did not move: 48 ms beside 47 by the
-      middle of six rounds of each. To trim more is not worth it; the second page is
+      middle of six rounds of each. To trim more is not
+      worth it. Then the country's ways and its map were kept while the company goes nowhere new
+      (test/small/travels-key.test.ts), and the second page was handed what turns on no aim (quicker-3-1229): Iscoed's wait 79
+      ms to 71, the others' by one or two. It is still 27 to 39% slower than at the revision's start, and what is left is the
+      rest of that second page and the lead's own chain
     When: M22-gamma, Instruments
 
   @OR-13589 @P2 @requirement
   Scenario: The night times the same act in the same place, whatever the walk has become
     Wanted: The gate times the turns of a golden walk, and the walk changes as the world does: it said a turn was a tenth quicker over a stretch in which one act in one place grew a third to a half slower. Wanted: one act in one place of one kept world, timed beside the walk, so that a night is read against another | the close of the revision, 29 December
-    Status: open (29 Dec)
-    When: M22-gamma, Instruments
+    Spec: test/small/same-acts.test.ts
+    In: the same acts timed every night
+    Test: holds the gate on a creep of a quarter, which no other band of a turn would
+    Status: closed (29 Dec, quicker-3-1229): the gate times the same few acts in the same place of the nightly's town (a while
+      waited with no aim, the same with one followed, a step between the green and the next place: SameActs), each over the
+      fixed reckoning beside it, with a fifth of slack; and beside each reading the night is told how far it stands from the
+      revision's first commit, read once by this file in that tree and never taken again. The slip was not told because the
+      golden walk had changed as the world did, because its limits had been taken again when it changed, and because its
+      milliseconds may grow by half before the gate stops. A start from a world made ahead is held the same way
+    When: M22-beta, Instruments
 
   @OR-13588 @P3 @requirement
   Scenario: The world gate's five outings go where a life of the village goes

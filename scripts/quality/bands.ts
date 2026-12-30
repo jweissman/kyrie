@@ -28,13 +28,18 @@ export class QualityBands {
   // none more than its milliseconds had, a half or twice, which were the runner's too. CI's baselines begin at the
   // middle of the last seven nights' over the reckoning read as each job ended, for none had read it beside a turn yet:
   // so held, a turn of 5.0 times on a runner that reads it in 17.65 ms, where 99 ms had been let by, 5.6 times.
+  // The same few acts in the same place (SameActs, OR-13589), and a start from a world made ahead, over the reckoning:
+  // a fifth. Three runs of one tree read within a thirtieth of each other on a quiet machine, and within a seventh with
+  // three helpers' suites beside them (29 December). They are what says a slow creep: over the revision of December an
+  // act waited grew by a quarter to a half, and every band above was too wide to say so, or had been taken again.
   // A journey's parts (OR-8443) are a leg's, so its slack; the microsecond readings (move, commitment) twice, a
   // median of thousands of runs that a collection moves.
   static readonly slack: Readonly<Record<string, number>> = { legMove: 2, legRules: 2, legSchedule: 2, legWorld: 2,
     legDerived: 2, headless: 2, move: 2, commitment: 2, start: 1.75, atOnce: 1.75, ahead: 1.75, aheadFirst: 1.75,
     leg: 2, still95: 2, decision95: 2, leg95: 2, page: 2, page95: 2, begun: 1.1, plateau: 1.1, compile: 1.75, bind: 2,
     country: 1.75, compose: 1.75, startSteady: 1.15, turnSteady: 1.25, stillSteady: 1.25, still95Steady: 1.25,
-    decisionSteady: 1.4, decision95Steady: 2, legSteady: 1.75, leg95Steady: 1.6 };
+    decisionSteady: 1.4, decision95Steady: 2, legSteady: 1.75, leg95Steady: 1.6, aheadSteady: 1.2, sameWait: 1.2,
+    sameAimed: 1.2, sameWalk: 1.2 };
   static readonly slackOf = 1.5;
   // The walk's times held over the reckoning read beside each turn, by the milliseconds they are read from, which are
   // reported (reported, below).
@@ -52,6 +57,7 @@ export class QualityBands {
   static readonly walked = ['start', 'first', 'ahead', 'aheadFirst', 'turn', 'still', 'still95', 'decision', 'decision95', 'leg', 'leg95',
     'page', 'page95', 'heap', 'code', 'wide', 'begun', 'plateau', 'toFight', 'compile', 'bind', 'country', 'compose', 'readings',
     'packless', 'packlessFirst', 'atOnce', ...Object.values(QualityBands.steady)] as const;
+  static readonly same = ['sameWait', 'sameAimed', 'sameWalk'] as const;
   static readonly journeyed = ['legMove', 'legRules', 'legSchedule', 'legWorld', 'legDerived', 'headless', 'move',
     'commitment'] as const;
   // What each measure is, as the gate's table says it.
@@ -61,6 +67,10 @@ export class QualityBands {
     packlessFirst: 'New life to first act, no parses shipped or kept (headless ms; reported, never a gate)',
     startSteady: 'New life to first frame, over a fixed reckoning read beside it (times)', first: 'New life to first act answered (headless ms)',
     atOnce: 'New life to first act pressed at once, what was held through the first frame taken up first (headless ms)',
+    aheadSteady: 'New life to first frame, its world made ahead, over a fixed reckoning read beside it (times)',
+    sameWait: 'A while waited where a life begins, no aim followed, over a fixed reckoning read beside each (times)',
+    sameAimed: 'The same, an aim followed, over a fixed reckoning read beside each (times)',
+    sameWalk: 'A step between the green and the next place, over a fixed reckoning read beside each (times)',
     ahead: 'New life to first frame, its world made ahead (headless ms)',
     aheadFirst: 'New life to first act, its world made ahead (headless ms)',
     turn: 'Median turn, warrior walk (headless ms)', still: 'Median turn setting out on no journey (headless ms)',
@@ -119,7 +129,7 @@ export class QualityBands {
   // still turn asks of the world (OR-8587), which may not rise.
   static readonly counted: ReadonlySet<string> = new Set<string>(['wide', 'readings']);
   static readonly timed: ReadonlySet<string> = new Set<string>([...this.walked.filter(m => !this.counted.has(m)),
-    ...this.journeyed, 'case', 'case80', 'fight', 'duel', 'ci', 'startSteady']);
+    ...this.journeyed, ...this.same, 'case', 'case80', 'fight', 'duel', 'ci', 'startSteady', 'aheadSteady']);
   // Readings reported beside the gate and never held by it, nor kept in its baseline: the start with no parses shipped
   // or kept, which no player's start is (scripts/quality/shipped-parses.ts says why); and the words a first hour reads,
   // which no longer stop a change from adding to it (the owner, 21 December: "I'm not sure the ratchet should prevent

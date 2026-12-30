@@ -41,9 +41,10 @@ wanted](../../../design/paintings-needed.md) counted again. The owner finds talk
 3. **The simulation, by its three mechanisms** (DR-580): the season played before you come (OR-13581, whose design's last
    part has its four steps); the rest of what spreads; a shop and a band that want things (OR-9258). Each must bring down
    the count of sentences nothing holds (`bun scripts/census/said-held.ts`, 118).
-4. **Speed, in this order:** the same act timed every night (OR-13589); the gold's next step kept (OR-13587, a part
-   done; what is left is the second page worked out for the aim offered, and small trims no longer move the clock); the
-   near country alone written (OR-7850).
+4. **Speed, in this order:** read each morning how far the same acts stand from 20 December, which the nightly now says
+   (OR-13589); the gold's next step kept (OR-13587, a part done: a wait is still about a third slower than then; what is
+   left is the second page worked out for the aim offered, and small trims no longer move the clock); the near country
+   alone written (OR-7850).
 5. **Blind plays**, one after each batch, the worst cause mended first, until three in a row pass (OR-9867). How to run one
    is in [the briefs](cold/briefs).
 

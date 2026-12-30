@@ -39,7 +39,9 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 - **Smoor and Kettlewarm each send a witness** to the Empty Seat, as every other province does (OR-13611).
 - **What is said in a talk is said to whoever the talk is with** (DR-591): no row of it opens a talk with somebody else,
   and no heading stands over the rows.
-- **A turn in which nothing happens is a tenth quicker** (OR-13587, in part), and still a third slower than when r5 began.
+- **A turn in which nothing happens is quicker by a tenth or so** (OR-13587, in part), and still about a third slower than
+  when r5 began. The nightly now times the same few acts in the same place, and says how far they stand from that day
+  (OR-13589).
 - **The kite is a fair first fight** to a hero alone (OR-13619).
 - **Five virtues, tried in the laboratory** (DR-592): two to a character change whom they strike, whom they shield and when
   they mend; [what it showed](design/2026-12-29-virtues-in-combat.md). Nothing of it is in the game. A guard nobody can see

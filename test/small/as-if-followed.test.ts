@@ -2,6 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { PlayerView } from '../../src/presentation/player-view';
 import { Undertakings } from '../../src/presentation/undertakings';
+import { GlancePage } from '../../src/presentation/glance-page';
 import type { CampaignView } from '../../src/campaign-view';
 
 // A campaign read as if another aim were followed (Undertakings.as) takes its rows and what is perceived from the
@@ -40,5 +41,18 @@ describe('a campaign read as if another aim were followed', () => {
     expect(Undertakings.under(campaign)).toBeUndefined();
     await t.perform('go(t__door,t__lane)');
     expect(Undertakings.as(campaign, aim!.id)).not.toBe(before);
+  });
+  it('has the page the campaign would have, though handed what turns on no aim', async () => {
+    const t = await start(), telling = { kept: [], known: false, changed: [] };
+    for (const act of [undefined, 'go(t__door,t__lane)']) {
+      if (act) { await t.perform(act); }
+      const { campaign, screen } = t, page = new GlancePage(campaign, screen, undefined, telling);
+      for (const { id } of Undertakings.held(campaign)) {
+        const aims = screen.aims?.map(a => a.id === id ? { ...a, followed: true as const } : a);
+        const own = new GlancePage(whole(campaign, id), { ...screen, ...aims ? { aims } : {} }, undefined, telling);
+        const { rows, leads, s, lines } = page.following(id);
+        expect({ rows, leads, s, lines }).toEqual({ rows: own.rows, leads: own.leads, s: own.s, lines: own.lines });
+      }
+    }
   });
 });
