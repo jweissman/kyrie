@@ -2,7 +2,6 @@ import { Journey } from '../../src/session/journey';
 import { StepPage, type StoredStep } from '../../src/session/step-page';
 import { PlaySession, type SessionCheckpoint } from '../../src/session/play-session';
 import { DrawnWorld } from '../../src/composition/drawn-world';
-import { Frontier } from '../../src/world/frontier';
 import { NodeBundleSource } from '../../src/campaign/node-bundle-source';
 
 type Drawn = Parameters<typeof DrawnWorld.start>[1];
@@ -150,9 +149,7 @@ export class Kept {
     this.hits++;
     // A drawn world's frontier (what it held back, drawn when the company goes there) is the world's again, as a
     // save resumed in the terminal has it (Kyrie.resume).
-    const session = PlaySession.resume(kept.checkpoint, handed), drawn = session.transcript.drawn;
-    if (drawn) { session.extend(new Frontier(session.seed, NodeBundleSource.shared, DrawnWorld.options(drawn))); }
-    const journey = Journey.of(session);
+    const journey = Journey.of(DrawnWorld.again(PlaySession.resume(kept.checkpoint, handed), NodeBundleSource.shared));
     journey.taken.push(...StepPage.restored(structuredClone(kept.taken)));
     return journey;
   }

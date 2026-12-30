@@ -10,6 +10,8 @@ import { EngineStarts } from '../web/engine/engine-starts';
 import { FirstKept } from '../web/engine/first-kept';
 import { FirstWalk } from './support/first-walk';
 import { PlaySession, type SessionCheckpoint } from '../src/session/play-session';
+import { DrawnWorld } from '../src/composition/drawn-world';
+import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 
 // The game kept at a receipt (MT-24, command-receipt.md's second step): the page's host keeps a game once for each
 // command committed (its receipt written), and once as it begins, never again for a message that commits nothing (a
@@ -94,8 +96,8 @@ describe('the first press of a new life', () => {
   afterAll(() => { EngineHost.keeps = keeps; EngineTakeUp.grace = grace; });
   const begun = () => {
     const saved: Saved[] = [], host = new EngineHost(m => { if (m.kind === 'saved') { saved.push(m); } });
-    const first = host.adopt(PlaySession.resume(JSON.parse(start) as SessionCheckpoint,
-      { owned: true, trusted: true, settled: true }));
+    const first = host.adopt(DrawnWorld.again(PlaySession.resume(JSON.parse(start) as SessionCheckpoint,
+      { owned: true, trusted: true, settled: true }), NodeBundleSource.shared));
     return { host, saved, first, press: FirstWalk.press(first) };
   };
   // The life begun, and its first press made when it is said to be; then its game, once kept.

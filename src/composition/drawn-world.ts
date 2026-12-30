@@ -3,6 +3,7 @@ import { Stopwatch } from '../stopwatch';
 import { PlaySession, type Drawn } from '../session/play-session';
 import { WorldAssembler } from '../world/world-assembler';
 import { Frontier } from '../world/frontier';
+import { AwaitedStagings } from '../campaign/awaited-stagings';
 import { CountryDesigns } from '../world/country-design';
 import type { CountryCache } from '../campaign/country-cache';
 
@@ -15,6 +16,13 @@ export class DrawnWorld {
       ...drawn.origin ? { origin: drawn.origin } : {}, ...drawn.memorial ? { memorial: drawn.memorial } : {},
       ...drawn.standing ? { standing: drawn.standing } : {}, ...drawn.chain ? { chain: drawn.chain } : {},
       ...drawn.opening ? { opening: drawn.opening } : {} };
+  }
+  // A kept game taken up again, given what its world is read on from: a drawn country's frontier, widening as it went,
+  // or the source its held placements are in. A game that holds something and has neither is not played on (TakingUp).
+  static again(session: PlaySession, source: BundleSource): PlaySession {
+    const { drawn } = session.transcript;
+    return session.extend(drawn && Frontier.generated(session.scenario)
+      ? new Frontier(session.seed, source, this.options(drawn)) : new AwaitedStagings(source));
   }
   // A watch, where one is kept, times each phase (see Stopwatch: the terminal says them as they begin).
   static async start(seed: string, drawn: Drawn, source: BundleSource, watch?: Stopwatch): Promise<PlaySession> {

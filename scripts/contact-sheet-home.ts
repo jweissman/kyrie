@@ -1,6 +1,8 @@
 /// <reference lib="dom" />
 import { EngineHost } from '../web/engine/engine-host';
 import { PlaySession } from '../src/session/play-session';
+import { DrawnWorld } from '../src/composition/drawn-world';
+import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { CreatureFacts } from '../src/campaign/creature-facts';
 import { CreatureStore } from '../src/creature-store';
 import { ItemCatalog } from '../src/item-catalog';
@@ -48,7 +50,8 @@ export class SheetHome {
       { kind: 'set', call: ModuleWriter.call(`${t}_rent_until`, 'party'), value: ModuleWriter.number(1000000) }]);
     save.state.world = CreatureFacts.project(world, save.definition!.actors,
       new CreatureStore(ItemCatalog.of(save.module.catalog), save.creatures)).snapshot;
-    held.session = PlaySession.resume(JSON.parse(JSON.stringify(kept)) as typeof kept);
+    held.session = DrawnWorld.again(PlaySession.resume(JSON.parse(JSON.stringify(kept)) as typeof kept),
+      NodeBundleSource.shared);
     // A find set on the shelf over the bed, as a player sets it, so that the shelf shows its keeping.
     const w = held.session.campaign.world;
     const owned = w.related('ownedItem').filter(r => w.test(ModuleWriter.call('memberOf', r.args[1]!, 'party')))

@@ -189,6 +189,12 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 - **An author sees the places a template draws** (OR-13782): `bin/kyrie deem place <file>` prints a few of them as floors, and
   what 200 keys come to. The king's grave is the example; the ring and the gauntlet are written in the same words now.
 - **The play server's log is read by one command** (OR-13912): `bin/kyrie play-server logs`, with `--tail` to follow it.
+- **Two more stories of the first village's crypt** (OR-13789, OR-13790): *Too late*, a man past mending who may be stayed
+  with, carried up, left a light or gone by; and *The year not cut*, two in the right over the smith's promise.
+- **The Spectrum has no hamburger and no aside** (OR-13795, DR-630): how the company stands is a page of the engine's, come
+  to by its row, by Escape at rest, or by a press on the place's name.
+- **A kept game is taken up again by one call** (`DrawnWorld.again`, OR-13894), in the terminal, the service and the specs:
+  it gives the game what its own world is read on from. Three specs had opened games without it, and were refused.
 
 ## Next to land
 

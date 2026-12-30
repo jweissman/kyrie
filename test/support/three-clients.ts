@@ -8,6 +8,8 @@ import { WayOut } from '../../src/frame/way-out';
 import { MenuTree } from '../../src/frame/menu-tree';
 import { QuestionAsked } from '../../src/frame/question-asked';
 import { PlaySession, type SessionCheckpoint } from '../../src/session/play-session';
+import { DrawnWorld } from '../../src/composition/drawn-world';
+import { NodeBundleSource } from '../../src/campaign/node-bundle-source';
 import { Runner, type Said } from '../../src/cli/runner';
 import { Terminal } from '../../src/cli/terminal';
 import { TerminalScene } from '../../src/cli/terminal-scene';
@@ -44,8 +46,8 @@ export class ThreeClients {
     const party = [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }];
     const frame = await host.handle({ kind: 'begin', campaign: Creation.generated, seed, party, origin: 'wanderer' }) as Frame;
     const kept = JSON.parse(await host.handle({ kind: 'checkpoint' }) as string) as { checkpoint: SessionCheckpoint };
-    const three = new ThreeClients(host, PlaySession.resume(kept.checkpoint),
-      new Runner(PlaySession.resume(kept.checkpoint)));
+    const again = () => DrawnWorld.again(PlaySession.resume(kept.checkpoint), NodeBundleSource.shared);
+    const three = new ThreeClients(host, again(), new Runner(again()));
     three.page.frame = frame;
     three.said = three.runner.said();
     return three;

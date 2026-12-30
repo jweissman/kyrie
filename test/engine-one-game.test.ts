@@ -3,6 +3,8 @@ import { afterAll, beforeAll, describe, expect, it } from 'bun:test';
 import { EngineHost } from '../web/engine/engine-host';
 import type { Frame, Message } from '../src/creation/protocol';
 import { PlaySession } from '../src/session/play-session';
+import { DrawnWorld } from '../src/composition/drawn-world';
+import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { PlayerView } from '../src/presentation/player-view';
 import { ModuleWriter, World } from 'kyr-lang';
 import { CreatureFacts } from '../src/campaign/creature-facts';
@@ -30,7 +32,7 @@ class Host {
       new CreatureStore(ItemCatalog.of(save.module.catalog),
       save.creatures))
       .snapshot;
-    held.session = PlaySession.resume(checkpoint);
+    held.session = DrawnWorld.again(PlaySession.resume(checkpoint), NodeBundleSource.shared);
     return { host, held, frames: () => frames };
   }
 }

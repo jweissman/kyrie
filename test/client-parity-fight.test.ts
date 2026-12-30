@@ -3,6 +3,8 @@ import { describe, expect, it } from 'bun:test';
 import { EngineHost } from '../web/engine/engine-host';
 import type { Frame, Message } from '../src/creation/protocol';
 import { PlaySession, type SessionCheckpoint } from '../src/session/play-session';
+import { DrawnWorld } from '../src/composition/drawn-world';
+import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { PlayerView } from '../src/presentation/player-view';
 import { ModuleWriter, World } from 'kyr-lang';
 import { CreatureFacts } from '../src/campaign/creature-facts';
@@ -37,8 +39,9 @@ class Pair {
       save.creatures))
       .snapshot;
     const copy = (): SessionCheckpoint => JSON.parse(JSON.stringify(kept)) as SessionCheckpoint;
-    held.session = PlaySession.resume(copy());
-    return { host, page: held, terminal: PlaySession.resume(copy()), turns: () => turns };
+    const again = () => DrawnWorld.again(PlaySession.resume(copy()), NodeBundleSource.shared);
+    held.session = again();
+    return { host, page: held, terminal: again(), turns: () => turns };
   }
 }
 describe('the browser and the terminal, through a fight', () => {
