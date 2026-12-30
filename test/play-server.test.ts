@@ -1,4 +1,4 @@
-import { afterAll, beforeAll, expect, test } from 'bun:test';
+import { afterAll, beforeAll, describe, expect, it } from 'bun:test';
 import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -44,35 +44,37 @@ afterAll(async () => {
   rmSync(dir, { recursive: true, force: true });
 });
 
-test('it is begun, brought to the newest main with its rooms copied, and ended', async () => {
-  expect(await server().status()).toBe(1);
-  expect(await server().start(file)).toBe(0);
-  expect(await version()).toBe('first');
-  writeFileSync(join(config.sessions, 'room.json'), 'a life');
-  const second = landed(serves('second'));
-  expect(await server().restart(file)).toBe(0);
-  expect([await version(), at()]).toEqual(['second', second]);
-  expect(readFileSync(`${config.sessions}.before/room.json`, 'utf8')).toBe('a life');
-  expect(existsSync(join(config.sessions, 'room.json'))).toBe(true);
-  expect(await server().stop()).toBe(0);
-  expect(await version()).toBe('down');
-}, 30_000);
+describe('a small server in a tree of its own', () => {
+  it('is begun, brought to the newest main with its rooms copied, and ended', async () => {
+    expect(await server().status()).toBe(1);
+    expect(await server().start(file)).toBe(0);
+    expect(await version()).toBe('first');
+    writeFileSync(join(config.sessions, 'room.json'), 'a life');
+    const second = landed(serves('second'));
+    expect(await server().restart(file)).toBe(0);
+    expect([await version(), at()]).toEqual(['second', second]);
+    expect(readFileSync(`${config.sessions}.before/room.json`, 'utf8')).toBe('a life');
+    expect(existsSync(join(config.sessions, 'room.json'))).toBe(true);
+    expect(await server().stop()).toBe(0);
+    expect(await version()).toBe('down');
+  }, 30_000);
 
-test('a main that does not come up is left for the version before it', async () => {
-  const good = at();
-  expect(await server().start(file)).toBe(0);
-  landed('process.exit(1);');
-  expect(await server().restart(file)).toBe(1);
-  expect([await version(), at()]).toEqual(['second', good]);
-}, 30_000);
+  it('a main that does not come up is left for the version before it', async () => {
+    const good = at();
+    expect(await server().start(file)).toBe(0);
+    landed('process.exit(1);');
+    expect(await server().restart(file)).toBe(1);
+    expect([await version(), at()]).toEqual(['second', good]);
+  }, 30_000);
 
-test('a tree with changes of its own, and a port another program holds, are left alone', async () => {
-  writeFileSync(join(tree, 'package.json'), '{"name":"mine"}');
-  expect(await server().restart(file)).toBe(1);
-  expect(await version()).toBe('second');
-  expect(await server().stop()).toBe(0);
-  const other = Bun.serve({ port: config.port, hostname: '127.0.0.1', fetch: () => new Response('other') });
-  await expect(server().stop()).rejects.toThrow('held by another program');
-  expect(await version()).toBe('other');
-  await other.stop(true);
-}, 30_000);
+  it('a tree with changes of its own, and a port another program holds, are left alone', async () => {
+    writeFileSync(join(tree, 'package.json'), '{"name":"mine"}');
+    expect(await server().restart(file)).toBe(1);
+    expect(await version()).toBe('second');
+    expect(await server().stop()).toBe(0);
+    const other = Bun.serve({ port: config.port, hostname: '127.0.0.1', fetch: () => new Response('other') });
+    await expect(server().stop()).rejects.toThrow('held by another program');
+    expect(await version()).toBe('other');
+    await other.stop(true);
+  }, 30_000);
+});

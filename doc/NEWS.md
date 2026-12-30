@@ -116,15 +116,17 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
   follow the company from room to room.
 - **A room known well is known well from then on** (OR-13698), not only for that day: lines told again fell from 17 in a
   hundred turns to 14.
-- **Three stories of the first village share the smith,** and a promise she did not keep (OR-13720, DR-616;
-  [what it saved and what it did not](design/2026-12-30-three-stories-one-cast.md)). The second time the company comes home
-  she asks it to take a lantern out to the stones. Whether anybody remembers her better waits on two blind plays (OR-13623).
 - **The graph of the world agrees with lives played** (OR-13683): of five kept lives' places, acts and facts it lacks none.
+- **`bin/kyrie play-server restart`** brings the hosted play server up to date (OR-13786), its rooms kept, and goes back to
+  the version before if the new one does not come up.
 - **A finding of the graph, or a row on the page, names the file and line its author edits** (OR-13740), for 95 acts in a
   hundred of the reference country.
 
 ## Next to land
 
+- **Three stories of the first village over one cast,** the smith's (OR-13623), built and held back: with them in, nine of
+  sixteen led lives never left the village and what lies under it, and none on one country came to any adventure further
+  off. They land once they lead the company out.
 - **The dancer, alone,** the Friday slice of 1 January (OR-13402).
 - **The first press after a new life opens, sooner** (OR-7850): it waits 1.3 to 2.5 seconds on what is taken up behind the
   page. A way to make a wait with no aim some 5 ms quicker was built and left out (OR-13587): it asked a thousand lines

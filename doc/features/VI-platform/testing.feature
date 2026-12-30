@@ -1166,5 +1166,5 @@ Feature: Testing instruments
       the newest main, and goes back to the version before where that does not come up
     Spec: test/play-server.test.ts
     In: a small server in a tree of its own
-    Test: it is begun, brought to the newest main with its rooms copied, and ended
+    Test: is begun, brought to the newest main with its rooms copied, and ended
     When: M22-beta, Instruments
