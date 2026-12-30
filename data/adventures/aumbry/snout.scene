@@ -1,0 +1,22 @@
+---
+id: aumbry
+title: Post for Aumbry
+---
+// ── The ice gives the post back one bag a morning ─────────────────────────────────────────────────────────────
+SCENE the-snout at snout
+* Drag the first mailbag out of the stream [id haul1; once; 1 hour]
+    *It is oilcloth over canvas, black with age, and as heavy as a sleeping child. The strap has a brass plate on it: GAUNT AND HARROW MAIL, and a number. You drag it up the scree, and the ice above you ticks like a clock.*
+    (Assert hauled1(party).)
+* Cut the guard's bag out of the boot of the coach [id haul2; once; 2 hours; when day2()]
+    *The coach's boot has come away in the night and lies on its side in the ice-water. Inside it, strapped to the floor, is a smaller bag with a lock. Hester's hatchet gets the strap off. The brass on the bag says GUARD, and under it, scratched with a knife: OPEN AT AUMBRY.*
+    (Assert hauled2(party).)
+* Climb up and look into the coach [id see_coach; once; 30 minutes; when day3()]
+    *The driver sits on the box with his hands on the lines. The reins go twice round his waist and are knotted behind him into the seat-rail. Whoever tied them did it for a long job, and then did the job.*
+    *Inside, five people sit on the benches with their coats buttoned and their heads together. A rope runs from one belt to the next to the next, round all of them, and a man in a doctor's black coat has the end of it wound twice round his own wrist. Nobody is lying down. A frost like fur has grown over their faces and nothing on them has moved in a hundred and forty winters.*
+    *On the near step someone has set down a horn, mouth to the ice, as you set down a cup.*
+    (learn coach_tied) (Assert coachSeen(party).)
+---
+SCENE the-snout-ice at snout when day3() and not decided()
+* Put your palm on the ice and listen [id listen_ice; once; 5 minutes]
+    *Under your hand it is not still. A long slow noise goes down the Grindle from the top, like furniture being moved in a house very far off. Hester said a yard a day. It does not feel like a yard a day. It feels like something that has decided.*
+---

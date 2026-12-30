@@ -1,0 +1,76 @@
+Module aumbry "Post for Aumbry" {
+  Description "Aumbry cuts ice at the foot of the Grindle, and on Candlemas it sings the Ride of Ivo Hallowmere, who died bringing physic through a storm. The Gaunt coach has begun to come out of the ice, with the post it carried.".
+  Place country "the Grindle valley" is region within imbar.
+  Place aumbry "Aumbry" is settlement within country.
+  Place road "the valley road above Aumbry" is room within aumbry outdoors.
+  Place green "Candlemas Green" is room within aumbry outdoors.
+  Place yard "the Estry yard" is room within aumbry outdoors.
+  Place longhouse "the Long House" is building within aumbry.
+  Place hut "the Warden's hut" is building within aumbry.
+  Place snout "the Snout" is room within aumbry outdoors.
+  Passage lane "the lane down to the green" is road between road and green taking 10 minutes.
+  Passage yard_gate "the Estry gate" is path between green and yard taking 3 minutes.
+  Passage long_door "the Long House door" is path between green and longhouse taking 3 minutes.
+  Passage ice_track "the track to the Warden's hut" is path between green and hut taking 20 minutes.
+  Passage ice_path "the path over the moraine to the Snout" is path between hut and snout taking 25 minutes.
+
+  Observe road_scene at road when not lost() "The road comes over a shoulder of scree. Below it Aumbry lies along a stream, with a wall of grey ice above it, and a thread of smoke on the ice.".
+  Observe green_scene at green when not decided() "Trestles stand in a ring on the green, and children in paper hats walk up and down it, being horses. A stone with a coach carved on it stands at the head of the green, with a wreath on the stone.".
+  Observe green_supper at green when supperLit() "Lanterns hang on a line from the Long House to the stone. The trestles are laid with cloth, and the whole village stands at them with its hands folded.".
+  Observe green_after at green when decided() and not storming() "The trestles are put away. The wreath on the coach stone has been taken off, and has not been put back.".
+  Observe yard_scene at yard when true "A carter's yard, swept. An ice-wagon stands in it with the shafts down, and a girl's slate leans on a wheel.".
+  Observe longhouse_scene at longhouse when true "A long room with a timber roof, raised by the Hallowmeres. At the far end hangs a portrait of a man in a doctor's black coat, with a bag in one hand and the other held out.".
+  Observe hut_scene at hut when true "One room, with a stove, a rack of stakes and a long drying line strung from wall to wall. Clothes-pegs stand in a jar.".
+  Observe snout_scene at snout when not day3() "The Grindle ends in a cliff of ice the height of a church, with the stream running out of a black arch at its foot. The ice ticks and creaks. At the edge of the stream lie scraps of black board and a strap.".
+  Observe snout_coach at snout when day3() "The cliff has cracked open in the night. A coach stands in the ice up to its axles, tilted, with its roof clear and its lamps still on their brackets.".
+  Observe snout_gone at snout when storming() "The face has gone. A fan of broken ice lies across the stream, and the water has come up round it brown.".
+
+  Relation came(group). Measure cameDay(group). Measure postDraw().
+  Initially Set postDraw() to (1d3).
+  Rule came_down when within(party, country) and not came(party) { Assert came(party). Set cameDay(party) to day(clock). }
+  Query day2() means came(party) and day(clock) >= cameDay(party) + 1.
+  Query day3() means came(party) and day(clock) >= cameDay(party) + 2.
+  Query supperLit() means day3() and hour(clock) >= 17 and not decided() and not storming().
+  Query storming() means day3() and hour(clock) >= 22 and not ended(party).
+
+  Relation hauled1(group). Relation hauled2(group). Relation sorted1(group). Relation sorted2(group). Relation coachSeen(group).
+  Relation gaveOdile(group). Relation gaveBirds(group). Relation gaveOrdinary(group). Relation gaveJory(group). Relation gaveReeve(group).
+  Relation gaveSong(group). Relation reeveSaw(group). Relation reeveRead(group). Relation verseEstry(group). Relation verseIvo(group). Relation verseAll(group).
+  Relation joryAsked(group). Relation nanPlays(group). Relation rafeTold(group). Relation burned(group).
+  Relation ended(group).
+  Relation fireBegun(group).
+  Relation endVerse(group). Relation endReading(group). Relation endCold(group). Relation endRide(group).
+  Rule supper_gathers when day3() and hour(clock) >= 17 and not decided() and not fireBegun(party) {
+    Assert fireBegun(party).
+    Assert at(garland, green). Assert at(odile, green). Assert at(jory, green). Assert at(nan, green). Assert at(rafe, green). Assert at(linnet, green). Assert at(hester, green).
+  }
+  Query linnetHas() means gaveSong(party).
+  Query verseDone() means verseEstry(party) or verseIvo(party) or verseAll(party).
+  Query reeveWill() means reeveRead(party) and reeveSaw(party).
+  Query decided() means ended(party).
+  Query lost() means ended(party).
+
+  Discovery coach_lost "A hundred and forty winters ago the Gaunt coach went up the valley on the eve of Candlemas with the post and did not arrive. The Grindle has begun to give it back.".
+  Discovery saga "In Aumbry they say Ivo Hallowmere, the physician, drove the coach through the storm to bring the fever-draught to his daughter, and died at the Grindle. They sing it on Candlemas as the Ride.".
+  Discovery estrys_drive "Estry's drive is what Aumbry calls a thing done drunk and wrong. The coach's driver was an Estry, and the saga says he was in drink.".
+  Discovery foehn "A south wind comes down the Grindle on the third dusk, warm as a breath, and a face that has been loosened comes away whole.".
+  Discovery teodor_yes "Teodor Lisle's letter to Ysmay Rimmin says yes. He would be at Aumbry for Candlemas, if she would have him.".
+  Discovery ordinary_hester "The first Warden of the Snout, Alder Brunt, asked an instrument-maker for a stake-measure, and added that the ice moves, and nobody should be told.".
+  Discovery ordinary_reeve "Doctor Pell of the Gaunt Infirmary wrote to Aubrey Hallowmere that his son Ivo had refused the chair of physic, to come home to Aumbry at Candlemas and stay.".
+  Discovery ordinary_jory "Haldane Estry sent for a pair of boots, for a girl of six, to be paid on delivery. They were red.".
+  Discovery school_birds "Nine painted wooden birds were ordered for the Candlemas school, one for each pupil. There are nine on the school roll now.".
+  Discovery ivo_letter "Ivo Hallowmere wrote to Lettice from the coach that Estry refused him three times, and that he made Estry go. He asks that it be written that Estry said no.".
+  Discovery estry_letter "Haldane Estry wrote to Annet, his wife, from the coach. He says he said no three times, and drove because a man was begging.".
+  Discovery cadell_song "Cadell Marl, a journeyman of the Bards' Hall, was a passenger. He wrote a song of the coach on the Grindle as it happened, and it stops before the last verse.".
+  Discovery mab_lived "Mab Hallowmere, the daughter Ivo was hurrying to, lived to ninety-one. The fever broke by itself that winter, they say, without him.".
+  Discovery coach_tied "Haldane Estry is on the box, tied to it by the reins round his waist, with both hands still on the horses' lines. The five in the coach are roped together.".
+  Discovery lettice_kept "Lettice Hallowmere made the saga herself, in the first year. She told her daughter what to say of Ivo, and never said his name again.".
+  Discovery nan_plays "Every Candlemas the Estry child plays the drunk driver in the children's Ride. Nan Estry has played him four years.".
+
+  Milestone m_teodor "brought a hundred-and-forty-year-old yes to a kitchen" worth 60 when gaveOdile(party).
+  Milestone m_birds "gave a school its birds" worth 60 when gaveBirds(party).
+  Milestone m_estry "put a driver's own letter in his daughter's house" worth 90 when gaveJory(party).
+  Milestone m_coach "stood by the coach and read the driver's hands" worth 90 when coachSeen(party).
+  Milestone m_reeve "put a confession in the hands of the man it was about" worth 90 when reeveRead(party).
+  Milestone m_verse "helped a bard finish a dead man's song" worth 90 when verseDone().
+}

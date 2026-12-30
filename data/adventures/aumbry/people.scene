@@ -1,0 +1,291 @@
+---
+id: aumbry
+title: Post for Aumbry
+cast: ivo (Ivo Hallowmere, he)
+---
+// ── Hester Brunt, Warden of the Snout ─────────────────────────────────────────────────────────────────────────
+PERSON hester: Hester Brunt, at hut
+Role "Warden of the Snout". Ancestry human. Calling commoner. Level 3. Peaceable. Manner acerbic. Pronouns she. Likeness "official".
+*A woman of seventy in a sheepskin stands at the stove with a pipe in her teeth, writing numbers on the wall in chalk. There are a great many numbers. The oldest are under the newest.*
+HESTER. Boots off at the door or the floor will tell. You'll be the one who walks in with the Post's news on your coat. Sit.
+Greets again "'Bag's on the line,' says Hester. 'Don't touch the corners. They are not paper any more, they are an opinion of paper.'" when hauled1(party) and not sorted1(party).
+Greets again "Hester has chalked a new number. It is a long one. 'Eleven inches since dawn,' she says, 'and it should have been four.'" when day2() and not day3().
+Greets again "'It is moving faster,' says Hester. 'Don't tell the Reeve it is the south wind. He has had enough this week.'" when day3().
+AGAIN:
+*Hester puffs at a pipe that has been out since breakfast, and looks at the wall.*
+---
+SCENE hester-talk with hester
+> [id hs_coach] [once] Ask what has come out of the ice
+HESTER. A strap on the first morning. A bag on the second. I have kept the stakes forty-one years and my grandmother kept them before me, and I have never had the Grindle give me a thing I could read.
+*She taps the wall.*
+HESTER. It brought down a wagon-wheel once, in my father's time. We were pleased about the wheel for a month.
+(learn coach_lost)
+> [id hs_pace] [once] Ask how fast the ice moves
+HESTER. A yard a day at the Snout, in a good week. It carries what falls into it. A coach that went into a crevasse high up in the dark of a winter will come out at the bottom as slow as the ice is, and in order. First what was last in. Boot, then bag, then the box and what rode on it.
+*She makes a small gesture, both hands, one over the other.*
+HESTER. It is the most orderly thing I know. It has no opinions.
+> [id hs_law] [once] [if you know coach_lost] Ask whose the post is
+HESTER. The addressee's. If the addressee is dead, their heir's. If the heir is a hundred and forty years off, whoever lives in the house. The Post had one law, and a good one: a letter is for the person on it. You read to find who. You read no further.
+*She looks at you over the pipe.*
+HESTER. I have taken a good many strangers up that path and watched them go through other people's pockets. I did not say you were one.
+> [id hs_wind] [once] [if you know coach_lost] Ask her what she makes of the weather
+HESTER. My knees say a south wind on the third dusk. The old wardens put it in the book: loosened ice and a warm wind, and the face comes away whole. That is when the coach comes down.
+*She says it as someone says the name of an uncle she did not much like.*
+HESTER. Don't be standing under it.
+(learn foehn)
+---
+SCENE hester-gift with hester when knows(party, ordinary_hester) and not gaveOrdinary(party)
+* Give Hester the thin letter from the clerk's hand [id give_hester; once; 5 minutes]
+    *She turns it over twice. She sets her pipe down on the stove, which you have also not seen her do, and opens it with a thumbnail.*
+    HESTER (reading). 'Sir, I have the stake-measure you asked for, brass, four feet, in the carrier's care. I should be glad to know what you mean to measure.' And under it, in a different hand, a copy of the answer that went back: 'The ice. It moves. Tell nobody, they will want it to stop.'
+    *She reads it again with her lips moving. Then she goes to the wall and finds a place among the chalk that has no number in it, and writes: 1 yard. 140 winters. Same as ever.*
+    HESTER. Alder Brunt. My mother's mother's mother. She is a name on a stake. I had not known she had a voice.
+    *She gives you the whole of a smoked trout from the rafters, wrapped in a cloth, without comment.*
+    (Assert gaveOrdinary(party).) (+2 rations)
+---
+// ── Garland Hallowmere, Reeve ─────────────────────────────────────────────────────────────────────────────────
+PERSON garland: Garland Hallowmere, at longhouse
+Role "Reeve of Aumbry". Ancestry human. Calling commoner. Level 3. Peaceable. Manner proud. Pronouns he. Likeness "official".
+*A broad grey man in a carpenter's apron stands under the portrait with a chisel, cutting a new wreath-hook into the beam. He has the look of someone who does his own work so that nobody will say he did not.*
+GARLAND. You are the stranger the Warden has been feeding. Good. We keep Candlemas here, and everyone who comes in off the road at Candlemas is a guest of the Hallowmeres. It is the oldest thing we do.
+Greets again "Garland is polishing the frame of the portrait with his sleeve. 'He has his hand out,' he says, 'because he is giving you something. My grandmother said it was physic. I think it was his hat.'" when not gaveReeve(party) and not decided().
+Greets again "Garland has put the chisel away. He has not put the apron away, and is holding it by the strings." when gaveReeve(party) and not reeveSaw(party) and not decided().
+Greets again "Garland stands very straight beside the portrait, and does not look up at it." when reeveSaw(party) and not decided().
+AGAIN:
+*Garland sights along the beam with one eye shut.*
+---
+SCENE garland-talk with garland when not decided()
+> [id g_ride] [once] Ask about the Ride
+GARLAND. Ivo Hallowmere was my father's great-grandfather. A physician of Gaunt, a good one. His daughter Mab was ten and had the lung-fever, and the Aumbry doctor was dead of it. He took the Candlemas coach with the draught in his bag, and drove it, they say, himself, through a storm no sane man drove in. He got as far as the Grindle bridge.
+*His voice has the evenness of a thing said a great many times at the same place in a year.*
+GARLAND. We sing it every Candlemas and we have since. It is the whole of us, if you ask me. A man goes out in the dark to the one he loves. The rest of the valley learned to do the same.
+(learn saga)
+> [id g_stone] [once] [if you know saga] Ask about the stone on the green
+GARLAND. I cut it. My father cut the one before, and it wore. There is the coach on it, and under the coach a line of the song. It has been to the Bards' Hall at Dun Rì in a rubbing, and been written down there. I paid for a journeywoman to come to us this year, to put a new tune to it, and she is a very nice girl, and I would be glad if she did not make it clever.
+> [id g_drive] [once] [if you know saga] Ask about 'Estry's drive'
+GARLAND. It is a saying. It means doing a thing blind, and wrong, for want of sense. It is not about the Estrys now. It is about the first one, who had the lines, and was drunk, if the story is right, and the story has had a hundred and forty years to be wrong in.
+*He turns the chisel over in his hand.*
+GARLAND. I have never said it of Jory. I would not.
+(learn estrys_drive)
+> [id g_who] [once] [if you know ordinary_reeve] Give him Doctor Pell's letter to Aubrey Hallowmere
+*It is a thin sheet gone the colour of tea. He holds it a long time before he reads it. He reads it standing.*
+GARLAND. 'Refused the chair of physic, to come home at Candlemas and stay.' Stay.
+*He folds it very exactly along the old folds.*
+GARLAND. Nobody said he was coming to stay. It is always told that he came to save. It is a different journey.
+(Assert gaveOrdinary(party).)
+---
+SCENE garland-letter with garland when knows(party, ivo_letter) and not gaveReeve(party) and not burned(party) and not decided()
+* Give Garland the letter to Lettice, and say nothing [id give_quiet; once; 15 minutes]
+    *He sees the name on it, and says 'That is my great-great-grandmother's name,' and takes it into the next room. You wait. The chisel is on the bench. A long time later he comes back and holds the letter in both hands.*
+    GARLAND. Burn it. Or give it to me. I do not know which I am asking.
+    *He does not ask again. He sits down on the bench.*
+    (Assert gaveReeve(party).) (Assert reeveRead(party).)
+* Tell Garland what the letter says, and give it to him [id give_told; once; 15 minutes]
+    *You say it in the order it is written. He listens with the apron in his hands. When you reach 'I made him' he turns round, and puts one hand flat on the beam, and does not move.*
+    GARLAND. My family has sung that he was brave. He was brave. It does not say he was not brave.
+    GARLAND. It says there was a driver, and nobody asked him.
+    *He takes the letter. His hand is perfectly steady and it takes him two tries to get it into his apron.*
+    (Assert gaveReeve(party).) (Assert reeveRead(party).)
+---
+SCENE garland-coach with garland when reeveRead(party) and day3() and not reeveSaw(party) and not decided()
+* Ask Garland to come up to the ice, and see the driver for himself [id take_reeve; once; 2 hours]
+    *You go up the moraine together without a word. He is sixty and does not slow for the scree. At the coach he takes off his hat. He looks at the reins twice round a man's waist for a long time, and goes round to the other side, and looks at the rope on the doctor's wrist.*
+    GARLAND. He tied himself. For the lines.
+    GARLAND. And he tied them. All of them. Five people, so none of them went off in the dark alone.
+    *He puts his palm on the glass of the coach door, over the doctor's hand, for the length of a breath.*
+    GARLAND. I will not read it out. I would stand wrong. Let somebody who sings stand up and do it, and I will stand beside her, and say it was true.
+    (Assert reeveSaw(party).)
+---
+SCENE garland-after with garland when reeveWill() and not decided()
+> [id g_stand] [once] Ask how he means to say it at the supper
+GARLAND. I will say it is Lettice's letter and that it is mine to give. I will say I have heard it. After that I think the village can do what it likes.
+*He almost smiles.*
+GARLAND. It will, you know. I have been Reeve nineteen years. It does not like to be told.
+---
+// ── Rafe Hallowmere, marshal of the day ───────────────────────────────────────────────────────────────────────
+PERSON rafe: Rafe Hallowmere, at green
+Role "marshal of Hallowmere Day". Ancestry human. Calling commoner. Level 2. Peaceable. Manner jovial. Pronouns he. Likeness "farmer".
+*A big young man in a paper hat stands on a trestle with a speaking-trumpet, conducting nine children in the shape of a coach. One child is down on her hands and knees at the front, being the near horse, and is not pleased.*
+RAFE. Stranger! Stand there. You are the weather. No, there. Whistle.
+Greets again "'The weather again!' says Rafe, and claps you on the shoulder. 'Whistle us a storm!'" when not decided().
+AGAIN:
+*Rafe blows through the trumpet, and the children turn like a flock.*
+---
+SCENE rafe-talk with rafe when not decided()
+> [id r_day] [once] Ask what the pageant is
+RAFE. Hallowmere Day! The Ride, in nine parts. Horse, horse, horse, horse, Guard, Passenger, Bard, Doctor, and the Driver. The Driver is always the best part. He has to fall off the box in the third scene, drunk, and be carried home. They scream. It is the one bit you can hear from the bridge.
+> [id r_nan] [once] [if you know estrys_drive] Ask why the Estry girl always plays the driver
+RAFE. Because she is the Estry girl. There has to be an Estry. It is how it has always been. And she is good at it, you ought to hear the hiccup. It is her best thing.
+*He is not smiling quite as much.*
+RAFE. It is only a part.
+(learn nan_plays)
+---
+SCENE rafe-ask with rafe when knows(party, nan_plays) and not nanPlays(party) and not decided()
+* Ask him to give Nan a different part this year [id r_ask; once; persuasion against his pride in the day 14; 10 minutes]
+    success: *'A different part,' says Rafe. He looks across the green at the girl on her hands and knees, who is watching him with a face that is trying not to ask. 'She could lead the horses,' he says. 'Somebody has to. I suppose a horse has to know where the road goes.' He blows the trumpet, quite quietly, and calls her name.* RAFE. Nan Estry! Come off your knees. You're the Lead. (Assert nanPlays(party).)
+    failure: *'It is not mine to change,' says Rafe. 'My father cut the stone. If the Driver is a girl who isn't an Estry, then it isn't the Ride. It is a play about a coach.' He raises the trumpet, and then does not blow it.*
+---
+// ── Jory Estry, carter ────────────────────────────────────────────────────────────────────────────────────────
+PERSON jory: Jory Estry, at yard
+Role "carter, of the ice-wagon". Ancestry human. Calling commoner. Level 3. Peaceable. Manner cheerful. Pronouns he. Likeness "farmer".
+*A big soft-spoken man in a leather apron sits on the shaft of a wagon, mending a trace by feel, with his eyes on the road.*
+JORY. Mind the dog, she bites the Warden and nobody else. Come in. Nan's at her lessons. You are the one who has been up at the ice. I have the wagon to load. If you want to talk, you can hold this.
+Greets again "'Still on the ice?' says Jory. 'Hold the other end.'" when not gaveJory(party) and not decided().
+Greets again "Jory has stopped mending the trace. He is sitting with both hands round the shaft, and looks as if he is learning something from it." when gaveJory(party) and not decided().
+AGAIN:
+*Jory pulls a knot tight with his teeth and looks at it critically.*
+---
+SCENE jory-talk with jory when not decided()
+> [id j_name] [once] Ask about the Estry name
+JORY. We carry the ice down to Gaunt, and have since the first Estry. Four generations and not one wagon lost on the Harrow road. I have said so in the market. They say, 'There goes Estry's drive,' and laugh. It is a good laugh, as laughs go. It does nobody harm.
+*He draws the trace through his hands.*
+JORY. It is not for me. It is that there is a girl who has to go to school.
+(learn estrys_drive)
+> [id j_drink] [once] [if you know estrys_drive] Ask whether the Estrys drink
+JORY. Water. Every Estry I have known. My father said we were all dry as a kiln on that account, and that the first one must have been the only one in the family who took a drop, and it killed him, which made the rest of us careful. I think that is why we are all so good with horses. We are afraid of ourselves.
+*He laughs. It is a short one.*
+> [id j_nan] [once] [if you know nan_plays] Ask about the girl playing the driver
+JORY. She is ten. She says Rafe says she does it best. She does. She has practised the fall on the hay-bales with my wife's apron stuffed down her coat. I watched her do it a whole summer afternoon. I could not say a word.
+*He puts the trace down.*
+JORY. What can I say? It is a part. A child wants a part.
+---
+SCENE jory-gift with jory when knows(party, ordinary_jory) and not gaveOrdinary(party) and not decided()
+* Give Jory the bootmaker's note [id give_jory_boots; once; 5 minutes]
+    *He reads it with his lips moving. Then he turns it over to the picture on the flap, and holds it up against the light, and turns it back.*
+    JORY. Red boots. For a girl of six. H. Estry, carter.
+    JORY. The first Estry, and he sent for red boots. I have a mind to think he was not the only one who ever laughed in this family.
+    *He sets the paper on the shaft of the wagon where the sun can get it, and stands looking at it, and does not say anything else.*
+    (Assert gaveOrdinary(party).)
+---
+SCENE jory-letter with jory when knows(party, estry_letter) and not gaveJory(party) and not decided()
+* Give Jory the letter to Annet Estry [id give_jory; once; 15 minutes]
+    *You say whose it is. He wipes his hands, which do not need it, and takes it. He reads it by the wheel with his back to the house.*
+    *He reaches the cup of water. He reads it again.*
+    JORY. 'If anyone says I was drunk, give them a cup of water and ask them to say it again.'
+    *He makes a noise that is half a laugh. He puts the back of his wrist to his mouth. When he lowers it his face is quite wet and he does not seem to know it.*
+    JORY. My father used to say. When someone said it. He would hand them a mug of water, and say, 'Say it again.' I thought it was his idea. It was in the family. It was the first Estry's, and it was passed down, and nobody knew where it was from.
+    (Assert gaveJory(party).)
+---
+SCENE jory-asked with jory when gaveJory(party) and not joryAsked(party) and not decided()
+> [id j_want] [once] Ask whether he wants it said, at the supper
+JORY. Said. Yes. Not for him. Not against the Hallowmeres either; he was a man with a child, and who of us would not. For her.
+*He nods at the gate, where Nan is coming in with a slate under her arm.*
+JORY. Say it kindly. If it is said as a quarrel, it is a quarrel and they will take sides in it, and she will be the girl whose father started a quarrel. Say it as a song. A song nobody can take a side in.
+(Assert joryAsked(party).)
+---
+// ── Nan Estry ─────────────────────────────────────────────────────────────────────────────────────────────────
+PERSON nan: Nan Estry, at yard
+Role "a schoolgirl". Ancestry human. Calling commoner. Level 1. Peaceable. Manner stoic. Pronouns she. Likeness "child".
+*A girl of ten in her father's old coat sits on an upturned bucket with a slate on her knees, drawing a horse with extremely accurate hooves.*
+NAN. If you are going to say it is a lovely day, it isn't. It is a day. Do you want to see my horse?
+Greets again "'Rafe made me Lead,' says Nan. She says it as if it were a medal and she were not yet sure it was real." when nanPlays(party) and not decided().
+Greets again "Nan has a wooden bird on each knee and is explaining something to both of them." when gaveBirds(party) and not decided().
+AGAIN:
+*Nan holds the slate at arm's length, and rubs out a hoof.*
+---
+SCENE nan-talk with nan when not decided()
+> [id n_part] [once] Ask what she is in the Ride
+NAN. The Driver. I fall off the box in the third scene, drunk. I have a bottle. It has tea in it. I do the hiccup. Everybody laughs, and then there is a quiet bit, and they stop.
+*She rubs the slate with her sleeve.*
+NAN. The quiet bit is when I am carried off and I am supposed to be dead. I like the quiet bit. I think they are sorry for me for about a minute.
+(learn nan_plays)
+> [id n_why] [once] [if you know nan_plays] Ask whether she minds
+NAN. I mind. Not the being drunk. It is the being drunk and wrong. I would not mind being drunk and right.
+*She looks at you straight.*
+NAN. Dad says a man who was drunk couldn't hold a coach on that road for the first hour. It is thirty miles of ice. He says the Estrys never could have been drunk and drive it. Nobody asks him, because he is the Estry.
+---
+SCENE nan-birds with nan when knows(party, school_birds) and sorted1(party) and not gaveBirds(party) and not decided()
+* Give Nan the parcel marked HANDLE LIKE EGGS [id give_birds; once; 10 minutes]
+    *She unwraps it on the bucket, and the paper comes off in sheets as stiff as bark. Inside, in straw that crumbles to dust, nine small wooden birds stand in a row: blue, red, a yellow one with a ribbon. Each has a pin in its foot, so it may be set on a hat.*
+    NAN. Nine.
+    *She counts them again, with her finger.*
+    NAN. There are nine in the school.
+    *She picks the red one and puts it in her hair. She picks the blue one and sets it on the slate. She sets the yellow one on the toe of your boot.*
+    NAN. For the stranger. For the post. You have to be given one.
+    (Assert gaveBirds(party).)
+---
+// ── Odile Rimmin ──────────────────────────────────────────────────────────────────────────────────────────────
+PERSON odile: Odile Rimmin, at longhouse
+Role "cook of the Candlemas supper". Ancestry human. Calling commoner. Level 2. Peaceable. Manner acerbic. Pronouns she. Likeness "innkeeper".
+*A woman of fifty-seven with flour to the elbow is turning thirty loaves out of their tins onto the long table, one by one, and counting under her breath. She does not stop for you. She has a trick of looking at your boots to see what you want.*
+ODILE. I'm cooking for two hundred and eleven. If you're one more, you can carry.
+Greets again "'Carrying,' says Odile, and nods at the loaves, and looks at your boots. 'Good.'" when not decided().
+AGAIN:
+*Odile cuts a loaf in two, looks at the crumb, and sets it with the others.*
+---
+SCENE odile-talk with odile when not decided()
+> [id o_ysmay] [once] Ask about her family
+ODILE. The Rimmins. My great-grandmother was Ysmay, who kept the inn that was here. She was seventeen the winter of the coach. There was a young man in Gaunt. She waited a year for him and then she married a Rimmin, and they say she was a good wife and never smiled at the Candlemas post. They say she looked at the coach-road every Thursday till she died.
+*She rolls a loaf's crust between finger and thumb.*
+ODILE. She told my grandmother he did not write. I have never been sure a woman of seventeen should have been so sure.
+> [id o_mab] [once] [if you know saga] Ask whether Mab Hallowmere lived
+ODILE. Ninety-one! She was a terror. She taught half the valley its letters and never once said her father's name, not even at the Ride. People said it was grief. I always thought it was a rule.
+*She wipes her hands.*
+ODILE. And she was never ill again in her life. Whatever she had, it broke without him. I don't say that at the supper.
+(learn mab_lived)
+> [id o_lettice] [once] [if you know mab_lived] Ask about Mab's mother
+ODILE. Lettice. She made the Ride. Did you know? It is not an old song. It is a song of the first winter, written by a widow in a hurry. She told Mab what to say, and Mab said it all her life, and it grew. My grandmother heard it from Lettice herself. 'He went out in the storm to bring her the physic.' It was always that. It was always very exactly that.
+*She looks at the portrait.*
+ODILE. Nobody lies so exactly, my grandmother said, unless they have to. 
+(learn lettice_kept)
+---
+SCENE odile-gift with odile when knows(party, teodor_yes) and sorted1(party) and not gaveOdile(party) and not decided()
+* Give Odile the letter from Teodor Lisle [id give_odile; once; 10 minutes]
+    *She takes it with her floury hand and then sees the floury hand and wipes it twice. She holds the letter at arm's length, and reads her great-grandmother's name, and then, in the long room, in front of her loaves, she reads it.*
+    ODILE (reading). 'Dearest Ysmay. Yes. I should have said yes at the Harrow fair, and I was afraid of your father. I shall come at Candlemas on the coach, and he can hit me if he likes.'
+    *She puts the letter on the table, and sits down on a flour sack, and laughs, with her whole back, and stops, and laughs again.*
+    ODILE. A hundred and forty years! She watched that road for him until she died. He was on it!
+    ODILE. Take two loaves. Take three. I have never been so sorry for anyone, and I do not know which of them.
+    (Assert gaveOdile(party).) (+3 rations)
+---
+// ── Linnet Fairlie, journeywoman of the Bards' Hall ───────────────────────────────────────────────────────────
+PERSON linnet: Linnet Fairlie, at green
+Role "journeywoman of the Bards' Hall". Ancestry human. Calling commoner. Level 2. Peaceable. Manner cheerful. Pronouns she. Likeness "minstrel".
+*A woman in her twenties sits on the foot of the coach stone with a small harp across her knees, trying the same four bars over and over, with her tongue between her teeth. A hand-copy of the Ride is weighted on the stone with a shoe.*
+LINNET. Do not tell me it is flat. I know it is flat. It was flat in Dun Rì and it has got worse in the cold.
+Greets again "'Still here,' says Linnet cheerfully. 'The Reeve says I may stay until it is perfect. I told him that is a long contract.'" when not gaveSong(party) and not decided().
+Greets again "Linnet has the song in her lap, and has not touched the harp. She has read it, you can see, a number of times." when gaveSong(party) and not verseDone() and not decided().
+Greets again "'Third verse,' says Linnet, softly. 'I keep trying it in my head, and it is a thing nobody has to hear, and I can hear it.'" when verseDone() and not decided().
+AGAIN:
+*Linnet plucks a string and winces at it.*
+---
+SCENE linnet-talk with linnet when not decided()
+> [id l_job] [once] Ask what she is doing here
+LINNET. Putting a new tune to the Ride. The Reeve paid the Hall eleven crowns and the Hall sent me. I have never written a tune for a thing people already love, and it is very much harder than writing for a thing they do not. They will want it as it was.
+> [id l_hall] [once] Ask what the Bards' Hall wants of a song
+LINNET. Two things, and they are a quarrel. A song must be true, and a song must be sung. The Hall keeps what was done, and it keeps what was sung of it, side by side, in two long rooms. The scandal of my profession is how rarely the rooms agree.
+*She grins, ruefully.*
+LINNET. I have been told that a journeywoman who finds the rooms disagree should write quietly to her master. Mine is called Orrel. He has a lovely hand, and he has never once answered.
+> [id l_ride] [once] [if you know saga] Ask what the song is like
+LINNET. It is two verses. It says he went, and it says he did not come. The rest is tune, and a lot of 'O, the storm.' I was told that is its charm. It is the sort of song that a hundred and forty years of people have put their weight on, and they will notice if I take a stick out.
+---
+SCENE linnet-song with linnet when knows(party, cadell_song) and not gaveSong(party) and not decided()
+* Give Linnet the four sheets with the staves on them [id give_song; once; 20 minutes]
+    *She takes them in both hands, because they are ruled in a hand she knows. Not the person. The hand. The way the staves are drawn with one pull of the ruler, and the quarter-notes with their tails down. It is the Hall's hand.*
+    LINNET. This is Orrel's pen-pattern. It is an old Hall pen-pattern. It is how we were taught, a hundred and forty years back.
+    *She turns the sheets to the light. She reads the first verse under her breath, and the second. At the third she stops, where the ink stops.*
+    LINNET. Cadell Marl. A journeyman. It is on the head: Cadell Marl, of the Hall, passenger. He was going to Aumbry for the Candlemas. He wrote it in the coach.
+    *She reads the last line he finished, aloud, very quietly, in the mother-tongue, to the grass.*
+    LINNET. He was writing it as it happened, and the last verse is not here. The ink stops in the middle of a rest.
+    (Assert gaveSong(party).)
+---
+SCENE linnet-hers with linnet when gaveSong(party) and not decided()
+> [id l_hers] [once] Ask what she will do with it
+LINNET. I do not know! It is the first true song of the Hall I have ever held in my hand, and it is not mine, and it is a hundred and forty years old, and it tells on every person in this valley that I like.
+*She laughs. It is not a happy one.*
+LINNET. If I sing the Ride, I am a liar. If I sing this, I am a vandal. If I sing nothing, I have wasted eleven crowns of a man who has been kind to me. I shall need a verse. He did not finish it.
+---
+SCENE linnet-verse with linnet when gaveSong(party) and not verseDone() and not decided()
+* Help Linnet make the last verse about Estry, who said no [id verse_estry; once; 30 minutes]
+    *You say what you saw: a man who said no three times and went anyway, and tied himself to the box to hold the lines straight. Linnet writes it as you speak, on her knee, and strikes out half of it, and lets you keep two lines.*
+    LINNET. 'Sing him who said No three times over, and drove with his own two hands, anyway.' It scans. It is nearly his own metre, which is the dreadful part. It's as if he left the door open.
+    (Assert verseEstry(party).)
+* Help Linnet make the last verse about the doctor, who begged [id verse_ivo; once; 30 minutes]
+    *You say what is in the letter: a man with a child at the end of the road who made another man go. Linnet writes slowly. She does not strike anything out.*
+    LINNET. 'Sing him who begged with a child at the end of it. Sing it kindly. Who would not?' It is the verse I would sing at my own door.
+    (Assert verseIvo(party).)
+* Help Linnet make the last verse about all six, in the dark [id verse_all; once; 30 minutes]
+    *You say what the coach looked like: the rope from belt to belt, round all of them, and no one lying down. Linnet puts down the pen for a while and sits with her hand on her mouth.*
+    LINNET. 'Sing the six who sat in the dark and wrote. Sing who is left to say whose they were.' That is the Hall's whole business, in two lines. Whoever left it to us is entitled to know we got it.
+    (Assert verseAll(party).)
+---

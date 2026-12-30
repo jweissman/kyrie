@@ -1,0 +1,25 @@
+---
+id: aumbry
+title: Post for Aumbry
+---
+SCENE the-supper at green when supperLit()
+*The whole of Aumbry stands at the trestles with its paper hats off. Odile has set out the loaves. Hester stands at the back with her pipe in her fist, facing the ice. High up on the Grindle, something lets go with a sound like a door, and nobody turns round. The south wind has come, and it is warm.*
+*Garland stands by the coach stone with the wreath. Linnet is beside him with the harp. They both look at you, because everybody has noticed that they do.*
+* Ask Linnet to sing Cadell's song, with Garland beside her [id sing_ready; once; 30 minutes; when linnetHas() and verseDone() and reeveWill()]
+    *Linnet tunes the harp, which takes a long time, and nobody minds. Then she says, 'This is not the Ride. It is the song of the coach, and it was made in the coach, by a man named Cadell Marl of the Bards' Hall, who was on it.' She sings the first verse he finished and the second. Then she sings the third, which is hers.*
+    *Garland puts the wreath down on the stone. He says, 'It is true. I have the letter. It is my family's, and I give it to the valley,' and then stands there with his hands open, like the man in the portrait.*
+    (Assert endVerse(party).) (Assert ended(party).)
+* Ask Garland to read Lettice's letter, as he said he would [id read_garland; once; 20 minutes; when reeveWill()]
+    *He reads it without the harp. His voice does not alter on any line. At 'I made him' he waits, as if the valley might wish to say something, and then goes on. At 'Estry said no' he looks across the trestles at Jory, and stops, and reads it again, only that line.*
+    (Assert endReading(party).) (Assert ended(party).)
+* Ask Linnet to sing Cadell's song [id sing_cold; once; 30 minutes; when linnetHas() and not (verseDone() and reeveWill())]
+    *Linnet looks at Garland. He does not know. She looks at you. She sings it as she has it, and it is a good song, and it says at the second verse that the driver said No.*
+    *A chair goes over. Rafe is on his feet. Somebody says 'Sit down,' and somebody else says 'Let her finish.' She finishes. Nobody claps. In the quiet the ice goes on talking.*
+    (Assert endCold(party).) (Assert ended(party).)
+* Read Lettice's letter out yourself [id read_self; once; 15 minutes; when knows(party, ivo_letter) and not burned(party) and not reeveWill()]
+    *You stand on the foot of the coach stone with a letter that is not yours. You read it all, in a voice that is too loud for the green, and when you reach the end nobody has moved. Then Rafe says, 'Who is this?' in a voice that is a good deal smaller than his trumpet, and the green begins to talk.*
+    (Assert endCold(party).) (Assert ended(party).)
+* Say nothing. Let them sing the Ride as it was [id keep_ride; once; 20 minutes]
+    *Linnet sings the Ride, to the old tune. She is flat on the long note, and nobody minds. The children in paper hats do the coach, and Nan falls off the box in the third scene, with the bottle, and the village laughs. Then there is the quiet bit, and in it you hear, behind you, the ice going down the valley in the warm wind.*
+    (Assert endRide(party).) (Assert ended(party).)
+---

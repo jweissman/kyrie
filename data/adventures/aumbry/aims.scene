@@ -1,0 +1,17 @@
+---
+id: aumbry
+title: Post for Aumbry
+---
+## Glossary
+the coach is out: day3()
+the guard's bag is open: sorted2(party)
+---
+## Aims
+a_haul: A strap lies by the stream at the Snout. The ice gave back a mailbag this morning. Drag it out.; when not hauled1(party); until hauled1(party); toward snout
+a_dry: Take the mailbag to the Warden's hut and dry it, a letter at a time.; after a_haul; when hauled1(party) and not sorted1(party); until sorted1(party); toward hut
+a_deliver: The first letters are for people who are alive. Take them to the houses on the green.; after a_dry; when sorted1(party) and not day2() and not (gaveOdile(party) and gaveBirds(party)); until day2() or (gaveOdile(party) and gaveBirds(party)); toward odile by green
+a_guard: The ice gives back one thing a morning. Cut the guard's bag out of the coach's boot.; when day2() and not hauled2(party); until hauled2(party); toward snout
+a_guard_dry: Open the guard's bag at the Warden's stove.; after a_guard; when hauled2(party) and not sorted2(party); until sorted2(party); toward hut
+a_decide: Six letters were meant for Aumbry. Decide who is to have each, and how.; when sorted2(party) and not decided(); until decided(); toward longhouse
+a_dusk: The south wind comes on the third dusk. The village will be on the green.; when day3() and not decided(); until decided(); toward green
+---

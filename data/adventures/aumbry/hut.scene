@@ -1,0 +1,27 @@
+---
+id: aumbry
+title: Post for Aumbry
+---
+SCENE the-hut at hut
+* Hang the first bag's post on the line, a letter at a time [id sort1a; once; 1 hour; when hauled1(party) and postDraw() == 1]
+    *Hester shows you how. You peel each letter with a bone folder and peg it by one corner, and the stove does the rest, and the ink stays where it was put. Most of it is the post of a market town in winter: bills, a dun, two proposals, a recipe for quince cheese in the margin of a bill of lading. You read only as far as the address. The Post's law, says Hester, is that a reader's tongue stays in its head.*
+    *Four letters are for people whose names are still on doors in Aumbry. Teodor Lisle to Ysmay Rimmin, and a parcel marked SCHOOL, CANDLEMAS, HANDLE LIKE EGGS. And a thin one in a clerk's hand to the first Warden of the Snout.*
+    (learn teodor_yes) (learn school_birds) (learn ordinary_hester) (Assert sorted1(party).)
+* Hang the first bag's post on the line, a letter at a time [id sort1b; once; 1 hour; when hauled1(party) and postDraw() == 2]
+    *Hester shows you how. You peel each letter with a bone folder and peg it by one corner, and the stove does the rest, and the ink stays where it was put. Most of it is the post of a market town in winter: bills, a dun, two proposals, a recipe for quince cheese in the margin of a bill of lading. You read only as far as the address. The Post's law, says Hester, is that a reader's tongue stays in its head.*
+    *Four letters are for people whose names are still on doors in Aumbry. Teodor Lisle to Ysmay Rimmin, and a parcel marked SCHOOL, CANDLEMAS, HANDLE LIKE EGGS. And a heavy one, sealed twice, from the Infirmary at Gaunt, to Aubrey Hallowmere at the Long House.*
+    (learn teodor_yes) (learn school_birds) (learn ordinary_reeve) (Assert sorted1(party).)
+* Hang the first bag's post on the line, a letter at a time [id sort1c; once; 1 hour; when hauled1(party) and postDraw() == 3]
+    *Hester shows you how. You peel each letter with a bone folder and peg it by one corner, and the stove does the rest, and the ink stays where it was put. Most of it is the post of a market town in winter: bills, a dun, two proposals, a recipe for quince cheese in the margin of a bill of lading. You read only as far as the address. The Post's law, says Hester, is that a reader's tongue stays in its head.*
+    *Four letters are for people whose names are still on doors in Aumbry. Teodor Lisle to Ysmay Rimmin, and a parcel marked SCHOOL, CANDLEMAS, HANDLE LIKE EGGS. And a small stiff one from a Gaunt bootmaker, with a pair of red boots drawn on the flap, to H. Estry, carter.*
+    (learn teodor_yes) (learn school_birds) (learn ordinary_jory) (Assert sorted1(party).)
+* Open the guard's bag by the stove [id sort2; once; 1 hour; when hauled2(party)]
+    *Hester makes you wait till the oilcloth has stopped steaming. Inside there are six letters, folded small, and not in the Post's hand. They were written on whatever there was: a waybill, the back of a bill-poster, a page torn out of a hymnal. Each has a name on it, and the same words under the name, in the same careful pencil: TO BE GIVEN AT AUMBRY.*
+    *One is to Lettice Hallowmere. One is to Annet Estry. One is to a Master Orrel of the Bards' Hall, and it is not a letter at all but four sheets of ruled paper, with staves drawn on them by hand, and words.*
+    *Hester takes her pipe out of her mouth. You have never seen her do it before.*
+    (learn ivo_letter) (learn estry_letter) (learn cadell_song) (Assert sorted2(party).)
+* Put Ivo Hallowmere's letter in the stove [id burn_letter; once; 5 minutes; when knows(party, ivo_letter) and not gaveReeve(party) and not burned(party)]
+    *The oilcloth is dry, and the letter is dry, and the stove is open, because Hester is at the door with her back to the room. You do not need to read it again. It lights at one corner and goes quickly, and the pencil lasts longest, a grey line that holds its shape for a moment after the paper has gone.*
+    *Hester comes in and shuts the door. She looks at the stove and does not ask.*
+    (Assert burned(party).)
+---

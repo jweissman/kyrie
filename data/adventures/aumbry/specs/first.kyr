@@ -1,0 +1,66 @@
+// Post for Aumbry, played by the labels a player sees.
+Module aumbry_first "Post for Aumbry, the journeys" {
+  Spec arrives "the road comes down to the green" seed aumbry {
+    Play arrive.
+    Expect at(party, green).
+  }
+
+  Spec verse "told gently, seen, and sung: the third verse" seed aumbry {
+    Play arrive, day1, day2, letters, day3, supper, "Ask Linnet to sing Cadell's song, with Garland beside her".
+    Expect reeveWill() and gaveJory(party) and joryAsked(party) and verseIvo(party).
+    Expect reached(e_verse).
+  }
+
+  Spec reading "Garland reads it himself" seed aumbry {
+    Play arrive, day1, day2, letters, day3, supper, "Ask Garland to read Lettice's letter".
+    Expect reached(e_reading).
+  }
+
+  Spec cold "the letter read out by a stranger, Garland told by nobody" seed aumbry {
+    Play arrive, day1, day2, ">green", "==day 3 17:00", "Read Lettice's letter out yourself".
+    Expect reached(e_cold) and not reeveRead(party).
+  }
+
+  Spec ride "nothing said, the Ride is sung as it was" seed aumbry {
+    Play arrive, day1, day2, "==day 3 17:00", ">green", "Say nothing. Let them sing the Ride as it was".
+    Expect endRide(party).
+    Expect reached(e_ride).
+  }
+
+  Spec burned "the letter goes in the stove, and cannot be read" seed aumbry {
+    Play arrive, day1, day2, "Put Ivo Hallowmere's letter in the stove".
+    Expect burned(party).
+    Expect not gaveReeve(party).
+  }
+
+  Spec storm "nobody is on the green, and the ice takes it all" seed aumbry {
+    Play arrive, "==day 3 23:00".
+    Expect reached(e_storm).
+  }
+  Spec sung_cold "sung to a Reeve who was told nothing" seed aumbry {
+    Play arrive, day1, day2, ">green", "Give Linnet the four sheets", "==day 3 17:00", ">green", "Ask Linnet to sing Cadell's song".
+    Expect reached(e_cold).
+  }
+
+  Spec rafe "Rafe gives Nan the lead, when asked well" seed aumbry {
+    Play arrive, ">yard", "Ask about the Estry name", "Ask what she is in the Ride", ">green".
+    Roll pass.
+    Play "Ask him to give Nan a different part".
+    Expect nanPlays(party).
+  }
+
+  Spec drawn_hester "the first bag holds a letter for the Warden, on one seed" seed one {
+    Play arrive, ">snout", "Drag the first mailbag", ">hut", "Hang the first bag's post", "Give Hester the thin letter".
+    Expect gaveOrdinary(party).
+  }
+
+  Spec drawn_reeve "and for the Reeve, on another" seed q {
+    Play arrive, ">snout", "Drag the first mailbag", ">hut", "Hang the first bag's post", ">longhouse", "Give him Doctor Pell's letter".
+    Expect gaveOrdinary(party).
+  }
+
+  Spec drawn_jory "and for the carter, on a third" seed f {
+    Play arrive, ">snout", "Drag the first mailbag", ">hut", "Hang the first bag's post", ">yard", "Give Jory the bootmaker's note".
+    Expect gaveOrdinary(party).
+  }
+}

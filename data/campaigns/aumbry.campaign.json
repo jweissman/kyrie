@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "name": "Post for Aumbry",
+  "pitch": {
+    "heading": "Post for Aumbry",
+    "text": "A hundred and forty winters ago the Gaunt coach went into the Grindle with the Candlemas post. The ice gives it back a bag a morning, and on the third dusk the south wind brings down the face. Aumbry will sing the Ride that night, and five people in the coach would like a word."
+  },
+  "modules": [
+    {
+      "id": "aumbry",
+      "bundle": "../adventures/aumbry/module.json"
+    }
+  ],
+  "party": [
+    {
+      "name": "Tester",
+      "raceId": "elf",
+      "classId": "ranger",
+      "backgroundId": "hunter"
+    }
+  ]
+}

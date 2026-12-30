@@ -1,0 +1,41 @@
+{
+ "arrive": [
+  "^To Candlemas Green"
+ ],
+ "day1": [
+  ">snout",
+  "Drag the first mailbag",
+  ">hut",
+  "Hang the first bag's post",
+  ">longhouse",
+  "Give Odile the letter",
+  ">yard",
+  "Give Nan the parcel"
+ ],
+ "day2": [
+  "==day 2 08:00",
+  ">snout",
+  "Cut the guard's bag",
+  ">hut",
+  "Open the guard's bag"
+ ],
+ "letters": [
+  ">longhouse",
+  "Give Garland the letter to Lettice, and say nothing",
+  ">yard",
+  "Give Jory the letter to Annet",
+  "Ask whether he wants it said",
+  ">green",
+  "Give Linnet the four sheets",
+  "Help Linnet make the last verse about the doctor"
+ ],
+ "day3": [
+  "==day 3 08:00",
+  ">longhouse",
+  "Ask Garland to come up"
+ ],
+ "supper": [
+  "==day 3 17:00",
+  ">green"
+ ]
+}

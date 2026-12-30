@@ -1,0 +1,36 @@
+---
+id: aumbry
+title: Post for Aumbry
+---
+ENDING e_verse: The Third Verse when endVerse(party)
+*The song ends on a rest, as Cadell left it, and then, because it is a song and not a ruling, the whole valley sits a moment inside the silence. Jory Estry takes his daughter's hand. Nobody says anything about water.*
+*In the night the face of the Grindle comes away, whole, as the wardens always said. The coach goes down into the stream. They get the five out first, on the bridge, by lantern, and take them to the Long House, and set them down in the long room under the portrait, side by side, with the rope still round them, because nobody will cut it.*
+[when verseEstry(party)] *The Ride is sung every Candlemas after, in three verses. The last begins with a man saying No. The children's part is the Refuser, and the child who plays him is chosen by lot, and does not fall off.*
+[when verseIvo(party)] *The Ride is sung every Candlemas after, in three verses. The last asks the valley to be kind to a man who begged. Garland Hallowmere stands for it every year, and the Estrys stand beside him.*
+[when verseAll(party)] *The Ride is sung every Candlemas after, in three verses, and the third has six names in it. They are carved under the coach on the stone, in the order the ice gave them back.*
+[when nanPlays(party)] *Nan Estry leads the horses. She does it with her chin up, and you can hear the red bird on her hat from the bridge.*
+[when joryAsked(party)] *Jory carries water to the supper. He does not say what for. It is a cup, and it stands on the end of the long table, and nobody drinks from it, and it is always full.*
+---
+ENDING e_reading: Garland Reads when endReading(party)
+*Nobody sings. It is not a song that wants a tune. Garland folds the letter and gives it to Jory Estry, who has not moved, and says, 'It is the Estrys' as well.' Jory says, 'I know. It's in my pocket.'*
+*In the morning the wreath is off the stone. In its place there is a cup of water, and no one will say who put it there.*
+[when verseDone()] *Linnet sings Cadell's last verse alone in the empty hall that night, without the harp. Garland comes and listens to it from the door.*
+---
+ENDING e_cold: Sung Cold when endCold(party)
+*The valley does not break. It would have been easier if it had. People go home from the green in twos and threes, and nobody says anything that anybody can answer. Garland Hallowmere stays at the coach stone until the lanterns are out.*
+*The wind brings down the face at midnight. By morning the five are in the stream below the bridge, and the village goes down at dawn to get them, all of it, Estrys and Hallowmeres in one line passing a rope.*
+[when reeveRead(party)] *He knew. He says so, in the dark, to the stone: that he had heard it first, and had not said, and that this is also his. It is the first thing he says that night that Rafe does not argue with.*
+[when not reeveRead(party)] *He had not been told. He hears it with the whole valley, and it is a long time before he understands that it was not done to him.*
+[when joryAsked(party)] *Jory had asked for a song. It was said, and it was true, and it was not what he asked for. He carries the doctor's end of the stretcher anyway.*
+---
+ENDING e_ride: The Ride, As Written when endRide(party)
+*The song is sung to the end, and the green sings the last line with it, with a force you can feel through the boards.*
+*Before dawn the Grindle lets go of the coach and it goes down into the stream, and the village finds five people in the ice-water at first light and buries them in the churchyard without a word said of who drove. The rope is cut. Nobody asks why it was there.*
+[when knows(party, ivo_letter) and not burned(party)] *The letter is in your pack. You could still carry it to somebody. A Candlemas is a long year.*
+[when burned(party)] *The letter went in the stove. It is the one thing that is in no one's keeping now but yours.*
+[when gaveJory(party)] *Jory Estry stood for the Ride with his daughter on his shoulders, and when the driver fell off the box he did not look away. He said afterwards that he had been given a thing to hold, and he held it.*
+---
+ENDING e_storm: What the Ice Kept when storming()
+*Nobody sings. The south wind comes down at ten, warm, and the Grindle lets go of its face in one piece, with a noise that makes the whole valley sit down. The coach goes into the stream. It does not come out.*
+*By morning the post of a hundred and forty winters is a brown fan of paper on the bar below the bridge. Hester Brunt stands in the water to her knees and picks out what she can. She writes the number on her wall: one yard. And under it, in a hand that is not steady, the first thing she has ever added: Was not read.*
+---
