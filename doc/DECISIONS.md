@@ -4724,3 +4724,27 @@ be beautiful. The lead's calls, which can be taken back:
 [The ask, with the two pages side by side](architecture/mission-22/beta/asks/2026-12-30-learn-from-the-spectrum.md). Adds
 to: DR-005, DR-018, DR-233, DR-267. Supersedes, in the Spectrum: DR-482's first point. Capability:
 IV-experience/rows.feature, IV-experience/spectrum.feature. Rows: OR-13797 to OR-13799.
+
+### DR-632 · A floor is drawn as a plan of its rooms and walls, laid out once and painted by every dress · 2026-12-30 · active
+
+The owner, 30 December: "draw proper visualizations (not just diagrams) of complex structures -- ie lay everything out flat
+on a big grid and present it to the player". The lead's calls, which can be taken back:
+
+- **Laid out once, in the engine:** the places and ways the world has, then a cell for each room (PlanLayout), then a plan
+  on squares: each room's floor, the walls, the corridors, the doors by their kind, the stairs. One value, the same for the
+  same floor always; every dress paints it (DR-005): in ink on the painted page, in its own few colours on the Spectrum, in
+  characters in a terminal.
+- **It is a drawing.** No rule, no length of a way and no fact of the world is read from it, and no author writes a
+  coordinate (DR-315).
+- **It draws only what there is and what is known.** A room not yet seen is not there, a hidden door is wall until it is
+  found, and what stands in a room is drawn only where the world has it there. Nothing is furnished for looks.
+- **It keeps still.** What is drawn already never moves when more comes to be known.
+- **It is a page of its own,** come to by the map, and adds nothing to the page at rest (DR-631). Its rooms are pressed as
+  the rows are, and it offers nothing the rows do not.
+- **Floors first,** then a whole deep with its floors side by side, then towns and keeps.
+
+This takes the layout and the drawing out of DR-434's plugin, which waited for the packages: the plugin's terminal walk and
+its country scales stay held, and would read this same value.
+
+[The ask, and the trial of it](architecture/mission-22/beta/asks/2026-12-30-structures-drawn.md). Changes: DR-434. Adds to:
+DR-005, DR-008, DR-315, DR-631. Capability: I-play/wayfinding.feature. Rows: OR-13870 to OR-13874, OR-13725, OR-11672.

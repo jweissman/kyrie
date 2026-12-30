@@ -2002,7 +2002,7 @@ Feature: Architecture and layers
     Wanted: From the same layout as the terminal's (OR-11671), an architect's plan in SVG, whose places and ways are pressed
       as the page's rows are | the owner, 25 December
       (asks/2026-12-25-spatial-plugin.md; DR-434)
-    Status: open (25 Dec): after OR-11671
+    Status: open (25 Dec): the layout and the drawing are the game's own now, and wait for no plugin (DR-632, OR-13870, OR-13871)
     When: later, Instruments
 
   @OR-11673 @P3 @direction

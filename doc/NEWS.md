@@ -156,13 +156,22 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 - **A large place can be written as smaller ones joined** (OR-13782): a path, a split, a hub, a hidden room, a way down, a way
   back; and a floor drawn against its own rules (a room with no way up, a key behind its own door) is refused and drawn
   again. No floor of the game is drawn so yet.
+- **A floor is to be drawn as a plan, with walls, corridors and doors** (DR-632, OR-13870 to OR-13874), where the page has
+  dots and curves. Tried outside the tree on 196 drawn floors, and every one could be laid out. None is in the game yet.
+- **A story can wait undrawn until it is wanted** (OR-13789, DR-650), and is then drawn by the world as it stands: under a
+  village's church one waits after the first homecoming and one more after the second. The first of the new ones is *The name
+  asked for*: a voice behind a broken wall wants the name of somebody living, and whoever is named is met again.
+- **A fight left to the company drinks its potion** once one of them is badly hurt, and a wand is weighed as its spell
+  (OR-13803, OR-13804, DR-645): neither was ever used before. Plate was worth its price already. What each dear thing is worth
+  [is measured](design/2026-12-30-why-coin-poses-no-choice.md): a first companion is worth more than all of them.
+- **A hurt friend's bed comes before a walk to sell one string of beads** (OR-13805).
 
 ## Next to land
 
 - **A trader who turns a company away is won round and sold to** (OR-13800), and a lantern bought before torches. Held: with
   them in, led lives meet 2.5 towns and sites in their hundred moves, and 3 is the floor. The one life that tips it can sell
-  what it finds now, and stays with the dungeon, going deeper, where it had left for the mill and the wood. How deep lives
-  come is to be read beside how many places they meet.
+  what it finds now, and stays with the dungeon, going deeper. It had left for the mill and the wood only because foes met by
+  the hour it went down stood in the way of its aim: the town offers neither while an aim is open.
 - **The first press after a new life opens, sooner** (OR-7850): it waits 1.3 to 2.5 seconds on what is taken up behind the
   page. A way to make a wait with no aim some 5 ms quicker was built and left out (OR-13587): it asked a thousand lines
   for what nobody would feel.
