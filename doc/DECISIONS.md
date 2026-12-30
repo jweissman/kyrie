@@ -4622,3 +4622,20 @@ Trade-off: the first press after a new life opens (OR-7850) waits, its helper's 
 [The ask](architecture/mission-22/beta/asks/2026-12-30-deeper-and-more-kinds.md). Adds to: DR-510, DR-626, DR-627. Rows:
 OR-13787 to OR-13791, OR-9689.
 
+### DR-629 · For a monk a virtue is a beast's way of fighting, told apart first by how its harm comes · 2026-12-30 · active
+
+The owner, 30 December: "the monk needs lots of abilities like _singing-bell spinning-strike_ and so on, maybe even
+connected somehow to the virtues". The lead's calls, which can be taken back:
+
+- **The virtue is general and the beast is the monk's.** A virtue leans whoever bears it (DR-592); for a monk it also opens
+  a tradition's moves. Sword is the Tiger, Moon the Serpent, Sun the Crane, Tree the Ox, Eye the Mantis.
+- **Harm at once or harm that gathers** is the first difference between two traditions; how each stays alive is the second.
+- **Moves work on one another.** One leaves something, another wants it, and when to spend it is the choice. A move that is
+  only more blows is not added.
+- **Two virtues together have a move neither has alone,** written where it is a new choice and not to fill a table.
+- **Three in the laboratory first** (Tiger, Serpent, Crane), then played by hand, then one in the game with somebody to
+  teach it. Nothing reaches a player before that (DR-234, DR-438).
+
+[The ask](architecture/mission-22/beta/asks/2026-12-30-monk-traditions.md);
+[the design](design/2026-12-30-monk-traditions.md). Adds to: DR-438, DR-538, DR-592. Capability: I-play/callings.feature.
+Rows: OR-13792 to OR-13794, OR-10670.

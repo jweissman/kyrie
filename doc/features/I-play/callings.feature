@@ -141,6 +141,34 @@ Feature: Each calling with something of its own
       the second level, proved by a player who takes it and meets its first gift | the owner, 10 December (asks/2026-12-10-wizard-paths.md (archived: docs-decisions-2026-12-28))
     Status: open (10 Dec)
 
+  @OR-13792 @P2 @direction
+  Scenario: Three monks of three traditions fight in ways that can be told apart
+    Wanted: Tiger, Serpent and Crane, each opened by the virtue its monk bears, each with an opening, a move that wants what
+      the opening left and one that is a risk; told apart by when their harm falls and by whom they mend; none winning more
+      than 60 or fewer than 40 in 100 against the other two or a warrior, at levels 1, 5 and 9 | the owner, 30 December
+      (asks/2026-12-30-monk-traditions.md; DR-629)
+    How: in the laboratory of virtues (scripts/balance), as data; doc/design/2026-12-30-monk-traditions.md
+    Status: open (30 Dec)
+    When: M22-gamma, Game
+
+  @OR-13793 @P3 @direction
+  Scenario: Two virtues borne together give a monk a move neither gives alone
+    Wanted: The Singing-Bell Spinning-Strike first, of Sword and Moon: every foe it touches rings, takes a little from each
+      blow whoever strikes, and a heavy blow stops the note and takes what is left at once | the owner, 30 December
+      (asks/2026-12-30-monk-traditions.md; DR-629)
+    How: after OR-13792
+    Status: open (30 Dec)
+    When: M22-gamma, Game
+
+  @OR-13794 @P3 @direction
+  Scenario: A tradition is learned from somebody who keeps it
+    Wanted: A life meets a teacher of a tradition, sees what it is before choosing it, and leaves with its moves; one beast
+      first, once it has held in the laboratory and by hand | the owner, 30 December
+      (asks/2026-12-30-monk-traditions.md; DR-629)
+    How: after OR-13792; a teacher as the dancer's is (OR-13402)
+    Status: open (30 Dec)
+    When: M22-gamma, World
+
   @OR-8169 @P3 @direction
   Scenario: The Master, the Teacher's epic form, after every path's build feats and the monk's paragon quest
     Wanted: An epic monk's form (the owner, 10 December): open to a monk who has gathered all the monk's paths' build
