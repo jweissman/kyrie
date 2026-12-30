@@ -109,12 +109,26 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 - **What is undertaken is read every night again** (OR-13695): each life in a process of its own, where four at once had
   come to more memory than the runner has. An aim the page says is waiting is no longer counted as lost (OR-13696).
 
+- **The foe the page warns of is the foe the lit row strikes** (OR-13690). Where another blow does more to keep somebody on
+  their feet, that one is lit, and its row says why. The page had warned of one eel and lit the other.
+- **A light gone out on a journey is followed by the next one carried,** and the journey goes on (OR-13689).
+- **What the company was only told of is no aim it holds** (OR-13688): its row stands where it is first offered, and does not
+  follow the company from room to room.
+- **A room known well is known well from then on** (OR-13698), not only for that day: lines told again fell from 17 in a
+  hundred turns to 14.
+- **Three stories of the first village share the smith,** and a promise she did not keep (OR-13720, DR-616;
+  [what it saved and what it did not](design/2026-12-30-three-stories-one-cast.md)). The second time the company comes home
+  she asks it to take a lantern out to the stones. Whether anybody remembers her better waits on two blind plays (OR-13623).
+- **The graph of the world agrees with lives played** (OR-13683): of five kept lives' places, acts and facts it lacks none.
+- **A finding of the graph, or a row on the page, names the file and line its author edits** (OR-13740), for 95 acts in a
+  hundred of the reference country.
+
 ## Next to land
 
-- **The foe the page warns of is the foe the lit row strikes** (OR-13690).
-- **Three stories of the village that share its people,** and one event between them (OR-13623).
-- **What the graph of the world says, held against what play does** (OR-13683).
-- **A wait with no aim chosen, quicker** (OR-13587).
+- **The dancer, alone,** the Friday slice of 1 January (OR-13402).
+- **The first press after a new life opens, sooner** (OR-7850): it waits 1.3 to 2.5 seconds on what is taken up behind the
+  page. A way to make a wait with no aim some 5 ms quicker was built and left out (OR-13587): it asked a thousand lines
+  for what nobody would feel.
 
 ## After that
 

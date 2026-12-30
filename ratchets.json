@@ -507,7 +507,7 @@
   "repetition-census.empty": {"direction":"min","value":53},
   "repetition-census.longest": {"direction":"min","value":7},
   "repetition-census.same": {"direction":"min","value":0},
-  "repetition-census.told": {"direction":"min","value":17},
+  "repetition-census.told": {"direction":"min","value":14},
   "repetition-census.unchosen": {"direction":"min","value":0},
   "said-held.here": {"direction":"min","value":65},
   "said-held.self": {"direction":"min","value":43},
