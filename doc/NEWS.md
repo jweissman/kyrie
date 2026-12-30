@@ -178,6 +178,10 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
   themselves. The machine went down on 30 December for want of this.
 - **The suite's hours only fall** (OR-13828): 15.3 are kept, held by the half hour. Of them, 63 in a hundred are of specs that
   no feature names.
+- **Two games in one process keep to their own worlds** (OR-13894): one resumed or copied could take up the people of whichever
+  world was begun last. Found by a review the owner passed on, and mended the same evening.
+- **The order of what comes next** is DR-637, from two reviews: a homecoming that is a choice, the first four presses, and
+  the stories already written met by those who play.
 
 ## Next to land
 

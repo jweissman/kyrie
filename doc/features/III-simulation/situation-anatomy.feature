@@ -293,3 +293,13 @@ Feature: Situations of participants, circumstances, interests, tensions and ways
       that a story taken up by another row is not counted: that is to be mended first
     Status: open (30 Dec)
     When: M22-beta, World
+
+  @OR-13899 @P2 @defect
+  Scenario: One of two promises between the same two people is let go, and the other stands
+    Wanted: `letsOff` is said of two people and not of a promise (data/rules/bonds.kyr), so that whoever is let off once is let off
+      everything they owe that person, and all they come to owe after | a review the owner passed on, 30 December
+      (asks/2026-12-30-two-reviews.md; DR-637)
+    How: the debt let go by name, and a quarrel made up as it is now. Acceptance: two promises between the smith and one other,
+      one let go: the other is still owed
+    Status: open (30 Dec)
+    When: M22-gamma, World

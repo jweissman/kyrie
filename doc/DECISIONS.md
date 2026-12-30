@@ -4818,3 +4818,29 @@ thinking `tsc` should take tens of seconds, not minutes)". The lead's calls, whi
 Changes: DR-012, DR-247, DR-640's second point. [The ask, and the
 count](architecture/mission-22/beta/asks/2026-12-30-packages-further.md). Capability: VI-platform/layers.feature. Rows:
 OR-13822, OR-13890 to OR-13893.
+
+### DR-637 · The next review is to be shown a company that chose otherwise because of its last trip, and an engine that answered at once · 2026-12-30 · active
+
+The owner, 30 December, with two reviews of main: "Some more arch crit if it helps sequencing". The lead's calls, which can be
+taken back:
+
+- **A game reads its own world and no other's.** Mended the same evening (OR-13894), before anything else.
+- **First, one homecoming that is a choice** (OR-13781): the saved warrior's, gone on from three ways, a second companion, or
+  armour, or the coin kept, by the same draws after it. What each could then reach or live through is said on the page. No
+  price moves in the whole economy before that one is a choice. With it, that a town offers its other work while an aim is
+  open, which is what holds OR-13800 and OR-13802; the floor of three places stands.
+- **Beside it, one place for the first four presses** (OR-13897), read together, on s0 and kite, with the record the same: what
+  is settled ahead comes to include the kinds of things declared (OR-13896), then a page's readings are kept over a module
+  that joins and touches none of them (OR-13895). A first press made quicker by a fourth made slower is no gain.
+- **The stories already written are met before more shapes are made** (OR-13850, its census first). The tables go on as far
+  as the two that are begun.
+- **The deeper dungeon goes on,** as the owner asked, and is judged by how deep lives come and what they bring home.
+- **Then a world composed without a game begun** (OR-13898), with two callers waiting: the story graph and the campaign. No
+  package is decided by it.
+- **An instrument is shown to fail** on one breach of what it promises before its word is taken, as the gold's was today.
+- **Not now:** another store for the world, components in place of the creatures' store, rooms of a dungeon made one by one,
+  menus played ahead, and a service for each package. Each waits for the reading the second review asks of it.
+
+[The two reviews](architecture/mission-22/beta/asks/2026-12-30-two-reviews.md). Adds to: DR-626, DR-627, DR-628, DR-636.
+Capability: VI-platform/startup.feature, II-world/expedition-economy.feature. Rows: OR-13894 to OR-13900, OR-13781, OR-13780,
+OR-13850, OR-7850.

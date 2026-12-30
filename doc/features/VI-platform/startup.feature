@@ -1595,3 +1595,56 @@ Feature: Start-up and loading
       with why the company came; so says the page shown while the world is made, and of a life set out with from a step of
       creation before its name; a life made step by step, whose name was just given, is not told it
     When: M22-beta, Game
+
+  @OR-13894 @P1 @defect
+  Scenario: Two games in one process each take up what their own world held back
+    Wanted: The source that held placements are read from was one for the whole process, set by the world assembled last. A
+      game resumed or copied with none of its own took up the other's: Alice's town had Betty ringing its bell | a review the
+      owner passed on, 30 December (asks/2026-12-30-two-reviews.md; DR-637)
+    Spec: test/two-worlds-apart.test.ts
+    In: two games in one process
+    Test: each take up their own world, whichever was begun last
+    Status: closed (30 Dec, r6-batch12): each session has its source (AwaitedStagings, Frontier), a copy its first's, and a
+      game that holds something back and has nowhere to take it from is refused in words. The play service had never met it:
+      its drawn worlds have a frontier each, and its written ones hold nothing back
+    When: M22-beta, Instruments
+
+  @OR-13895 @P1 @requirement
+  Scenario: A module that joins leaves standing what the page had read of all it does not touch
+    Wanted: Every reading a page keeps is let go when the world's module changes (ReadoutReads, KeptParts, PresenterNode, WorldMemo),
+      so that a story that comes in far off costs the whole page again: of 488 ms going into s0's inn, 69 were the install and
+      more than half the frame after it. Rules and creatures already carry what they know over (RuleWakes, DeclaredJoined) | a
+      review the owner passed on, 30 December (asks/2026-12-30-two-reviews.md; DR-637)
+    How: one narrow family first (the company's gear, or the ways of a place known), by what the join declares beside what it
+      changes; held to a reading made afresh; a merchant come in still changes the shop. Acceptance: the frame after a
+      join a third less, no more memory kept
+    Status: open (30 Dec)
+    When: M22-gamma, Instruments
+
+  @OR-13896 @P1 @requirement
+  Scenario: What a world holds back has settled the kinds of things it will declare
+    Wanted: Placements taken up by what a press needs came to another record than the whole world's: a creature's remedies are listed
+      by the kinds of thing declared, and fewer were declared yet (OR-7850's branch) | a review the owner passed on, 30 December
+      (asks/2026-12-30-two-reviews.md; DR-637)
+    How: LazyUnit.settles says facts now (OR-11295); it comes to say kinds too. Acceptance: test/lazy-placements-s0 the same, byte
+      for byte, with only what a press needs taken up; and what asks for none, or how many, or all, is looked at apart
+    Status: open (30 Dec)
+    When: M22-gamma, Instruments
+
+  @OR-13897 @P1 @requirement
+  Scenario: The first four presses of a new life are answered at once, and the same as in a world made whole
+    Wanted: Read as one sequence, on s0 and on kite: 344 ms for 1,025 at s0's first press was had by 930 for 225 at kite's fourth
+      | a review the owner passed on, 30 December (asks/2026-12-30-two-reviews.md; DR-637)
+    How: after OR-13896; acceptance: each of the four no slower than now on either seed, their sum a third less, and the rows
+      offered and the record the same as with all of it in
+    Status: open (30 Dec)
+    When: M22-gamma, Instruments
+
+  @OR-13900 @P2 @requirement
+  Scenario: A page's readings are kept by the game they are of
+    Wanted: ReadoutReads is one store for the process and lets everything go at another module: eight waits of two games in turn
+      worked out all sixteen readings afresh, where one game and then the other kept twelve | a review the owner passed on,
+      30 December (asks/2026-12-30-two-reviews.md; DR-637)
+    How: what it costs a server of several rooms is measured first; the store by session, its budget still the one process has
+    Status: open (30 Dec)
+    When: M22-gamma, Instruments
