@@ -122,7 +122,7 @@
     "test/small/ambush-marked.test.ts": 736,
     "test/small/ambush-told-once.test.ts": 531,
     "test/small/amounts-once.test.ts": 17,
-    "test/small/another-face.test.ts": 620,
+    "test/small/another-face.test.ts": 453,
     "test/small/answer-length.test.ts": 84,
     "test/small/answers-again.test.ts": 1420,
     "test/small/antique-books.test.ts": 494,
@@ -304,7 +304,7 @@
     "test/small/company-past-a-band.test.ts": 2292,
     "test/small/company-pursuit.test.ts": 31,
     "test/small/company-sitters.test.ts": 68,
-    "test/small/company-together.test.ts": 12,
+    "test/small/company-together.test.ts": 25,
     "test/small/compass-way-out.test.ts": 2,
     "test/small/compass-where-a-way-is.test.ts": 60,
     "test/small/compass.test.ts": 343,
@@ -1027,7 +1027,7 @@
     "test/small/parse-store-opened.test.ts": 9,
     "test/small/part-asked-alone.test.ts": 140,
     "test/small/parts-asked-names.test.ts": 6,
-    "test/small/party-aside.test.ts": 97,
+    "test/small/party-aside.test.ts": 111,
     "test/small/pastimes-dealt.test.ts": 1219,
     "test/small/payoff.test.ts": 223,
     "test/small/pedlar-hurt.test.ts": 454,
@@ -1569,6 +1569,6 @@
     "test/small/yard.test.ts": 719,
     "test/small/zx-depth-said.test.ts": 9,
     "test/small/zx-light.test.ts": 105,
-    "test/small/spell-forms.test.ts": 2811
+    "test/small/spell-forms.test.ts": 8
   }
 }
