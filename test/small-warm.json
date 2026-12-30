@@ -808,7 +808,7 @@
     "test/small/kyr-corpus-census.test.ts": 30,
     "test/small/kyr-coverage.test.ts": 293,
     "test/small/kyr-lint-help.test.ts": 10,
-    "test/small/kyr-modern.test.ts": 2416,
+    "test/small/kyr-modern.test.ts": 1900,
     "test/small/kyr-observations.test.ts": 106,
     "test/small/kyr-quick.test.ts": 911,
     "test/small/kyr-reference.test.ts": 483,
