@@ -186,6 +186,9 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
   which knows nothing of the game: 200 drawn floors and all 206 written by hand that have two rooms or more, each walkable
   from room to room. Three looks were drawn, and the floor cut away, with its walls and pillars standing, is chosen. The
   page still draws dots and curves.
+- **An author sees the places a template draws** (OR-13782): `bin/kyrie deem place <file>` prints a few of them as floors, and
+  what 200 keys come to. The king's grave is the example; the ring and the gauntlet are written in the same words now.
+- **The play server's log is read by one command** (OR-13912): `bin/kyrie play-server logs`, with `--tail` to follow it.
 
 ## Next to land
 
