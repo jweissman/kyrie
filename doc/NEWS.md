@@ -195,6 +195,10 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
   to by its row, by Escape at rest, or by a press on the place's name.
 - **A kept game is taken up again by one call** (`DrawnWorld.again`, OR-13894), in the terminal, the service and the specs:
   it gives the game what its own world is read on from. Three specs had opened games without it, and were refused.
+- **The whole typecheck takes under half a minute** (OR-13822, DR-641), where it took over three: `bun run typecheck` reads the
+  sources by parts, each package a part, and only what changed is read again (a second or two). The night keeps `tsc`.
+- **A world with no hit points runs on today's campaign** (doc/design/2026-12-30-a-world-with-no-rules.md): what
+  `kyr-runtime` still wants is one port for what it asks of somebody's life.
 
 ## Next to land
 
