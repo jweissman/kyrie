@@ -1,0 +1,13 @@
+{
+  "cameAfterWho": {
+    "about": "Who came down after the company, by the name the village has for him.",
+    "discriminator": "of",
+    "groups": { "all": ["Wilkin", "Perrin", "Dickon", "Hal", "Simkin", "Colin", "Jory", "Bevis"] }
+  },
+  "cameAfterUnfinished": {
+    "about": "What he had still to do, and talks of.",
+    "discriminator": "of",
+    "groups": { "all": ["a gate that he had promised to hang", "a wall that he had half built", "a roof that let in the rain over his bed",
+      "a boat that he was making out of a door", "an apple tree that he had moved and that might not take", "a whistle that would not hold its note"] }
+  }
+}

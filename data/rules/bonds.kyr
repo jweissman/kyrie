@@ -64,7 +64,9 @@ Module world_bonds "Standing with people, and what each of them values" {
   Measure wordHeard(group) private. Relation wordWeighed(group) private.
   // Offered once it is weighed for them (word_ready): somebody who speaks to the company as a watch ends, by a rule after
   // these, is weighed in the next, and a word to them pressed at once had had no difficulty at all.
-  Query takesWord(p: group, c: group) means addressed(p, c) and wordWeighed(p) and wordHeard(p) < day(clock) and standingWith(p, c) < 3
+  // Nobody is praised or jested with whose author says that it is no time for it: one who is dying, or no living person.
+  Relation noWords(group).
+  Query takesWord(p: group, c: group) means addressed(p, c) and not noWords(p) and wordWeighed(p) and wordHeard(p) < day(clock) and standingWith(p, c) < 3
     and peaceable(p) and not hostile(p, c) and not threatened(c).
   Rule word_weighed when addressed(?p, ?c) and company(?c) and heardBy(?d, ?f) and toBeat(?d) != 16 - grade(?p, ?f)
     + 3 * min(grade(?p, ?f), 1) - 2 * count(natureOf(?p, ?n) and takesTo(?n, ?d)) {

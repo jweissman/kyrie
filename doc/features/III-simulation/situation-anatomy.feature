@@ -262,6 +262,11 @@ Feature: Situations of participants, circumstances, interests, tensions and ways
     In: what waits under the church
     Test: is nothing on the first going-down, and one story of the table's after a homecoming
 
+  Scenario: A rescue may come too late, and then the choice is who he dies with and what is told of him (OR-13789)
+    Spec: test/came-after.test.ts
+    In: somebody who came after the company
+    Test: is past mending, and said to be so at the first sight of him; nothing the page offers is a rescue
+
   @OR-13790 @P1 @direction
   Scenario: A scenario is drawn among those that fit the place, or carry on a thread the world holds
     Wanted: "this way the assembler can maybe even narrow down the table to thematically relevant things or things that
