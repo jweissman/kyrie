@@ -28,7 +28,7 @@
         "manner": "compassionate",
         "side": "company"
       },
-      "text": "{Actor} swears under {their} breath and sets {their} feet again."
+      "text": "{Actor} [swear|swears] under {their} breath and [set|sets] {their} feet again."
     },
     {
       "id": "miss.kyr.stoic.1",
@@ -44,7 +44,7 @@
         "manner": "grim",
         "side": "company"
       },
-      "text": "{Actor} takes it, and grunts, and keeps coming."
+      "text": "{Actor} [take|takes] it, and [grunt|grunts], and [keep|keeps] coming."
     },
     {
       "id": "hurt.kyr.cheerful.1",
@@ -129,14 +129,14 @@
     },
     {
       "id": "revived.orsino.generic.onResurrect.0",
-      "text": "{Actor} gasps and returns to the fight!",
+      "text": "{Actor} [gasp|gasps] and [return|returns] to the fight!",
       "source": {
         "orsino": "barks:generic.onResurrect"
       }
     },
     {
       "id": "revived.orsino.generic.onResurrect.1",
-      "text": "{Actor} shakes off death and stands once more!",
+      "text": "{Actor} [shake|shakes] off death and [stand|stands] once more!",
       "source": {
         "orsino": "barks:generic.onResurrect"
       }
@@ -157,7 +157,7 @@
     },
     {
       "id": "flee.orsino.generic.onFlee.0",
-      "text": "{Actor} turns and runs away!",
+      "text": "{Actor} [turn|turns] and [run|runs] away!",
       "source": {
         "orsino": "barks:generic.onFlee"
       }
