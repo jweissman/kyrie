@@ -46,9 +46,11 @@ export class Served {
     const led = this.bought(a, all, page) ?? all.find(c => c.command === (sold ?? a.for) && !c.disabled);
     if (!led) { return undefined; }
     const deal = !!sold || (!!a.whys?.includes('spoils') && Deals.schemas.includes(led.does ?? ''));
+    // Or what brings round a buyer who will not deal with them yet (Laden.shut).
+    const round = !!sold && !!page.reading.needs.shut;
     const paid = a.why === 'owed' && this.pays(led, page);
     const ware = led.does === 'buy_item' && (!!a.continues || a.why === 'dark');
-    return (deal ? this.sale(led, page) : paid || ware || this.care.has(led.does ?? '')) ? led : undefined;
+    return round || (deal ? this.sale(led, page) : paid || ware || this.care.has(led.does ?? '')) ? led : undefined;
   }
   // What the aim's way wants, where the aim's step is whoever sells it.
   private static bought(a: Promoted, all: Choice[], { reading: { kit } }: Page): Choice | undefined {

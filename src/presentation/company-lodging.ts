@@ -175,9 +175,11 @@ export class CompanyLodging {
   // coin, then work. The page had led kite's warrior in from the green of Brookfast for a bed nine times over, and,
   // no bed being let her there, out again each time (OR-11777).
   static had(leaves: readonly Choice[], at: Offered & { needs: { cold?: string } }): Choice | undefined {
-    const { cold } = at.needs;
-    return this.first(leaves, at, [...TalkFocus.lodging, 'work_keep']) ?? (cold
-      ? this.first(leaves.filter(c => !!at.args.get(c.command ?? '')?.includes(cold)), at, this.rounds) : undefined);
+    return this.first(leaves, at, [...TalkFocus.lodging, 'work_keep']) ?? this.round(leaves, at, at.needs.cold);
+  }
+  static round(leaves: readonly Choice[], at: Offered, cold: string | undefined): Choice | undefined {
+    return cold ? this.first(leaves.filter(c => !!at.args.get(c.command ?? '')?.includes(cold)), at, this.rounds)
+      : undefined;
   }
   private static readonly rounds = ['show_wrong', 'miracle_welcome', 'limited_wish_welcome', 'wish_welcome', 'pay_last', 'carry_water'];
   private static first(leaves: readonly Choice[], { schema }: Offered, kinds: readonly string[]): Choice | undefined {

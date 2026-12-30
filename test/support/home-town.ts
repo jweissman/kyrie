@@ -34,8 +34,10 @@ export class HomeTown {
     await t.play('aquamarine: Take', 'garnet: Take', '^To the green|^To Ley|^Enter Ley');
     return this.hurt(t, share).follow('far');
   }
+  // With what brings somebody round (roles) where one of them is cold to the company.
   private static start(world: string): Promise<Tiny> {
-    return Tiny.start(world, { horizon: ['care', 'needs', 'services', 'belongings', 'inhabitants', 'people'],
+    return Tiny.start(world, { horizon: ['care', 'needs', 'services', 'belongings', 'inhabitants', 'people',
+      ...world.includes('soured(') ? ['roles'] : []],
       party: ['Wenna', 'Thea'].map(name => ({ name, raceId: 'human', classId: 'warrior' })) });
   }
   // On the green at this hour, whole and fed, with nothing to sell and so much coin; about to go to the mill, to a wood

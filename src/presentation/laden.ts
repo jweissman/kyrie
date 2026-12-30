@@ -91,8 +91,18 @@ export class Laden {
     return this.worth(town.campaign).map(s => ({ item: s.item, coin: s.coin, at: this.reached(town, order, s.at) }))
       .filter(s => s.at >= 0);
   }
-  static worth(campaign: Town['campaign']): Selling[] {
-    const worth = Knowing.sales(campaign).filter(s => 2 * s.coin >= AimAdvances.worthy);
+  // Whoever here would buy such things, will not deal with the company for what it is, and can be brought round, where
+  // no other sale is to be had in the town (OR-13800). Sent to the gate to sell a dead man's box, talirawe's mage was
+  // told "Not you", and led straight back down: goods worth 144 coin went unsold through four homecomings, and the
+  // two ways to mend it stood only inside his talk.
+  static shut(town: Town, sale: Sale | undefined): { shut?: string } {
+    const { campaign, screen } = town;
+    if (sale || this.stopped(town) || this.presses(town)) { return {}; }
+    const cold = this.worth(campaign, true).find(s => s.at === screen.place.id);
+    return cold ? { shut: cold.buyer } : {};
+  }
+  static worth(campaign: Town['campaign'], cold = false): Selling[] {
+    const worth = Knowing.sales(campaign, cold).filter(s => 2 * s.coin >= AimAdvances.worthy);
     if (!worth.length) { return []; }
     const asked = new Set<string>();
     for (const o of Undertakings.held(campaign)) {
