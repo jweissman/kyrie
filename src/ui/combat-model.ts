@@ -30,7 +30,7 @@ import { CombatTelling } from './combat-telling';
 import { Tactics } from '../tactics';
 import { Positions } from '../rules/positions';
 import { DangerSense } from '../presentation/danger-sense'; import { FightStakes } from '../presentation/fight-stakes';
-import { FoeLore } from './foe-lore';
+import { Figures } from '../figures'; import { FoeLore } from './foe-lore';
 import { KindDefenses } from '../kind-defenses';
 import { RoundsTold } from './rounds-told';
 import { ItemCatalog } from '../item-catalog';
@@ -78,7 +78,7 @@ export class CombatModel {
         ...this.words(c.ability, actor), cost: c.ability.cost ?? 0,
         cooldown: c.ability.cooldown ?? 0, scope: c.scope,
         ...this.gist(c.ability, actor),
-        ...FightAnswers.said(answers.get(c.ability.id)!),
+        ...FightAnswers.said(answers.get(c.ability.id)!), ...Figures.row(state, actor!, c),
         rank: Math.max(...c.commands.map(command => Tactics.score(state, command))),
         ...(c.ability.spell ? { spell: { level: Metamagic.slot(c.ability),
           ready: actor ? Spellcasting.casts(actor, c.ability) : 0 } } : {}),

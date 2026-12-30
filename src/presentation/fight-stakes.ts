@@ -15,9 +15,17 @@ export class FightStakes {
   }
   // As its row carries it: whole, and in few words for a row with no room for the whole ("Fist → the revenant" on a
   // phone, which had said nothing of the blow; its card names it).
+  // Of one who fights by figures, what it would do to the figure stands first (Figures).
   static row(a: Move): { stake?: string; stakeBrief?: string } {
-    const stake = this.of(a), best = this.likeliest(a);
-    return !stake ? {} : { stake, stakeBrief: a.turns ? 'turns it aside' : `${Odds.said(best!.breaks!.odds)} breaks it` };
+    const stake = this.of(a), best = this.likeliest(a), { step } = a;
+    const brief = !stake ? '' : a.turns ? 'turns it aside' : `${Odds.said(best!.breaks!.odds)} breaks it`;
+    return !stake && !step ? {} : { stake: [step?.said, stake].filter(Boolean).join(' · '),
+      stakeBrief: [step?.brief, brief].filter(Boolean).join(', ') };
+  }
+  // The same for a step aimed at one alone, whose odds and harm its row would say but for the figure.
+  static aimed(a: Move, ahead: { odds?: string; harm?: string; stake?: string }): { stake?: string } {
+    const { stake } = this.row(a);
+    return a.step && stake ? { stake: [stake, ...this.noted(ahead)].filter(Boolean).join(', ') } : {};
   }
   // The odds first: a phone's row cuts its end. And of one put before another there is more to fear from, why
   // (OR-13690).
@@ -39,9 +47,13 @@ export class FightStakes {
     return [stake, odds, harm && `for ${harm}`];
   }
   // The guard, where it is aimed at the one acting; else the one the tactics would soonest take of those that may break
-  // it. Never the plain blow, which stands first already.
+  // it. Never the plain blow, which stands first already. Where nothing is gathered, the step that would do most for
+  // the figure of one who fights by them: what finishes it, then what goes on with it.
   static risen(moves: readonly Move[]): string | undefined {
-    return moves.filter(a => !['melee', 'ranged'].includes(a.id) && this.of(a))
-      .sort((a, b) => Number(!!b.turns) - Number(!!a.turns) || (b.rank ?? 0) - (a.rank ?? 0))[0]?.id;
+    const own = moves.filter(a => !['melee', 'ranged'].includes(a.id));
+    return (own.filter(a => this.of(a)).sort((a, b) => Number(!!b.turns) - Number(!!a.turns) || this.most(a, b))[0]
+      ?? own.filter(a => a.step && ['goes', 'finishes'].includes(a.step.does)).sort((a, b) =>
+        Number(b.step!.does === 'finishes') - Number(a.step!.does === 'finishes') || this.most(a, b))[0])?.id;
   }
+  private static most(a: Move, b: Move): number { return (b.rank ?? 0) - (a.rank ?? 0); }
 }

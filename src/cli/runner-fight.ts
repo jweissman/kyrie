@@ -6,6 +6,7 @@ import type { Command } from '../model';
 import { Tactics } from '../tactics';
 import { Pressing } from '../pressing';
 import { Foregone } from '../ui/foregone';
+import { Figures } from '../figures';
 import { FoeIntents } from '../foe-intents';
 import { ItemCatalog } from '../item-catalog';
 import { ItemNames, type ArenaAbility } from 'kyr-lang';
@@ -108,7 +109,8 @@ export class RunnerFight {
     // company).
     const who = `${RunnerFight.side(b, true)} | against you: ${RunnerFight.side(b, false)}`;
     // What is coming before the company's turn comes round again (see FoeIntents).
-    const halted = this.halted ? [`${this.halted} Choose again.`] : [], coming = FoeIntents.lines(b);
+    const halted = this.halted ? [`${this.halted} Choose again.`] : [], coming = [...FoeIntents.lines(b),
+      ...Figures.lines(b.view)];
     // A fight the company's blows barely bite, said once as it is seen (see FightTurn), and not again where pressing
     // on stopped for it.
     const grind = this.ground ? undefined : FightStopped.turn(b);
@@ -163,7 +165,9 @@ export class RunnerFight {
   private static stake(b: Battle, { ability, why }: ActionChoice, target: string): string {
     const a = RunnerFight.answers(b, ability), broken = FightAnswers.broken(a, target, why);
     const said = FightAnswers.said(a).turns ?? FightStakes.breaks({ id: target, name: target, ...broken });
-    return said ? ` (${said})` : '';
+    const step = Figures.would(b.view, b.view.combatants.find(f => f.id === b.view.actor)!, ability, { target });
+    const all = [step?.said, said].filter(Boolean).join('; ');
+    return all ? ` (${all})` : '';
   }
   private static answers(b: Battle, ability: ArenaAbility): Answers {
     const state = b.view;

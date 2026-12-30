@@ -13,7 +13,7 @@ export class Leanings {
   private static readonly harms: ReadonlySet<string> = new Set(['attack', 'damage', 'drain']);
   private static readonly foes: ReadonlySet<string> = new Set(['enemy', 'enemies', 'random enemy', 'random enemies']);
   // shield: standing in front of another, never of oneself.
-  private static does(ability: ArenaAbility, to: Leaning['to'], alone: boolean): boolean {
+  static does(ability: ArenaAbility, to: Leaning['to'], alone: boolean): boolean {
     return ability.effects.some(e => {
       switch (to) {
         case 'harm': return Leanings.harms.has(e.kind);

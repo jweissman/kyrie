@@ -1,5 +1,6 @@
 import type { Battle } from '../battle';
 import { FightTurn } from '../fight-turn';
+import { Figures } from '../figures';
 import { FoeIntents } from '../foe-intents';
 import { DangerSense } from '../presentation/danger-sense';
 import type { CombatScreen } from '../presentation/screen-types';
@@ -17,10 +18,12 @@ export class FightStopped {
   static why(pressed: Pressing, battle: Battle): string | undefined {
     return pressed.turned ? this.turn(battle) : pressed.halted;
   }
-  // A page's fight as it waits on the player: why it stopped, and what is coming.
+  // A page's fight as it waits on the player: why it stopped, what is coming, and the figure so far of one who
+  // fights by them (Figures).
   static waits(combat: CombatScreen, battle: Battle, pressed: Pressing,
     called?: ReadonlyMap<string, string>): CombatScreen {
     const halted = pressed.turned ? combat.grind : pressed.halted;
-    return { ...combat, ...halted ? { halted } : {}, coming: FoeIntents.lines(battle, called) };
+    return { ...combat, ...halted ? { halted } : {}, coming: [...FoeIntents.lines(battle, called),
+      ...Figures.lines(battle.view)] };
   }
 }

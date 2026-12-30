@@ -450,7 +450,7 @@ export class ChoiceList {
     const ends = ({ flee: 'ends the fight for all', demand: 'ends the fight if they yield' } as Record<string, string>)[a.id];
     const scope = ends ? `${a.odds === undefined ? '' : a.odds >= 1 ? 'sure, now · ' : `${this.odds(a.odds)} · `}${ends}` : a.targets.length ? ''
       : ({ party: 'the whole company', allies: 'every ally', enemies: 'every foe', all: 'everyone' } as Record<string, string>)[a.scope] ?? '';
-    const note = [a.id === `company_${c.company?.order}` ? 'Current order' : '', FightPace.plain(a.id, c.company), a.turns, cost, a.gist, scope].filter(Boolean).join(' · ');
+    const note = [a.id === `company_${c.company?.order}` ? 'Current order' : '', FightPace.plain(a.id, c.company), a.step?.said, a.turns, cost, a.gist, scope].filter(Boolean).join(' · ');
     const base = { id: `ability:${a.id}`, ...FightStakes.row(a), ...a.rank === undefined ? {} : { rank: a.rank }, label: a.name, tone, about: a.id === 'flee' && c.grind ? `${c.grind} ${a.text}` : a.text,
       ...(note ? { note } : {}), ...SpellSchools.field([Metamagic.original(a.id)]) };
     if (!a.targets.length) { return { ...base, command: `${a.id}>` }; }
@@ -460,7 +460,7 @@ export class ChoiceList {
     if (apart.length === 1) {
       const t = apart[0]!.t, ahead = FightStakes.ahead(t);
       const joined = [...FightStakes.noted(ahead), base.note, t.against, FightStakes.breaks(t)].filter(Boolean).join(' · ');
-      return { ...base, ...ahead, label: `${a.name}: ${RowPerson.aimed(c, t.id) ?? t.name}`, command: `${a.id}>${t.id}`, targets: [t.id], ...joined ? { note: joined } : {} };
+      return { ...base, ...ahead, ...FightStakes.aimed(a, ahead), label: `${a.name}: ${RowPerson.aimed(c, t.id) ?? t.name}`, command: `${a.id}>${t.id}`, targets: [t.id], ...joined ? { note: joined } : {} };
     }
     return { ...base, children: apart.map(({ t, tells, alike }) => ({ ...this.target(c, a, t, tells),
       ...alike.length ? { alike: alike.map(o => this.target(c, a, o)) } : {} })) };

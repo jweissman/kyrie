@@ -27,6 +27,8 @@ export interface ConditionInstance {
   grapple?: true;
   // What it was laid with, its caster's throw (see ConditionAmount).
   amount?: number;
+  // The steps danced so far of a figure not yet finished, by their kinds, in order (Figures).
+  steps?: readonly string[];
   recalled?: string[];
   // The save its holder makes again on each turn it loses to it, a success ending it (see ShakingOff).
   again?: { kind: string; difficulty: number };
