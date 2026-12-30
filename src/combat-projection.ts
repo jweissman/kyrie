@@ -1,3 +1,4 @@
+import { FormAttacks } from './form-attacks';
 import { CreatureVariants } from './creature-variants';
 import type { ItemCatalog } from './item-catalog';
 import { PartyCapabilities } from './rules/party-capabilities';
@@ -45,6 +46,7 @@ export class CombatProjection {
         constitution: fighter.constitution, intelligence: fighter.intelligence,
         wisdom: fighter.wisdom, charisma: fighter.charisma },
       state: { hp: fighter.hp, mana: fighter.mana, gold: fighter.gold, experience: fighter.experience,
+        ...fighter.spellHistory ? { spellHistory: { ...fighter.spellHistory } } : {},
         ...(fighter.slots ? { slots: [...fighter.slots] } : {}),
         ...(fighter.prepared
           ? { prepared: structuredClone(fighter.prepared), ready: structuredClone(fighter.ready ?? []) } : {}),
@@ -86,6 +88,7 @@ export class CombatProjection {
     const fighter = CombatProjection.made(catalog, creature, team),
       drained = LevelDrain.levels(creature.state.conditions);
     if (drained) { LevelDrain.lower(fighter, drained); }
+    if (fighter.statuses.length) { FormAttacks.refresh(fighter, catalog); }
     return fighter;
   }
   private static made(catalog: ItemCatalog, creature: Creature, team: Team): Fighter {
@@ -94,13 +97,16 @@ export class CombatProjection {
         name: catalog.get(id.slice(5)).name, use: catalog.get(id.slice(5)).use!,
         ...catalog.get(id.slice(5)).casterLevel !== undefined
           ? { casterLevel: catalog.get(id.slice(5)).casterLevel } : {} }])) };
-    const skills = PartyCapabilities.training(catalog, creature);
+    // Worn skill grants travel on the equipment so they can vanish and return during a fight.
+    const inventory = creature.state.inventory?.filter(i => !i.equipped);
+    const skills = PartyCapabilities.training(catalog, { ...creature, state: { ...creature.state, inventory } });
     const alignment = creature.alignment ?? catalog.bodyOf(creature.raceId)?.alignment;
     return { id: creature.id, name: creature.name, raceId: creature.raceId,
       ...alignment ? { alignment } : {},
       ...skills.size ? { skills: [...skills] } : {},
       ...creature.classId ? { classId: creature.classId } : {},
       ...structuredClone(creature.base), hp: creature.state.hp, mana: creature.state.mana,
+      ...creature.state.spellHistory ? { spellHistory: { ...creature.state.spellHistory } } : {},
       ...(creature.state.slots ? { slots: [...creature.state.slots] } : {}),
       ...(creature.state.prepared ? { prepared: structuredClone(creature.state.prepared),
         ready: structuredClone(creature.state.ready ?? []) } : {}),

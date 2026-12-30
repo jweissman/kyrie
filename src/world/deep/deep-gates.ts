@@ -25,7 +25,8 @@ export class DeepGates {
     const room = this.gate(layout, level), group = this.holder(purpose, level.index, key);
     if (!group || !room) { return undefined; }
     const ways = this.downs(layout, level).filter(l => l.a === room)
-      .flatMap(l => [l.id, ...l.mechanism === 'winch' ? [`${l.id}_chain`] : []]);
+      .flatMap(l => [l.id, ...l.mechanism === 'winch' ? [`${l.id}_chain`] : [],
+        ...l.needs && purpose.mechanisms?.holds ? [`${l.id}_holds`] : []]);
     return { room, dwellers: { id: `${room}_dwellers`, level: this.rank(group, level.index), group, elite: true,
       holds: ways } };
   }

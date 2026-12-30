@@ -33,7 +33,7 @@ export class EncyclopediaLinks {
     'Born with': ['trait:'], Gifts: ['trait:'], 'May not take': ['trait:'], 'Rules out': ['trait:'],
     Skills: ['skill:'], 'Can learn': ['skill:'], Brings: ['skill:', 'item:', 'ability:'], Compels: ['ability:'],
     Tongue: ['tongue:'], Tongues: ['tongue:'], Languages: ['tongue:'], Wears: ['item:'], Carries: ['item:'],
-    Weapons: ['item:'], 'Tools of the trade': ['item:'], Trades: ['background:'] };
+    Weapons: ['item:'], 'Tools of the trade': ['item:'], Trades: ['background:'], 'Taught by': ['domain:'] };
   // Families whose one-word names are common nouns in running words, a title rather than the trade (the Reeve, the
   // Warden of the Dark) or a thing rather than its entry (Time runs here): linked there only where the entry names
   // them.
@@ -182,6 +182,9 @@ export class EncyclopediaLinks {
     // of the spell that lays it (Slow): the technique's, the spell's.
     const techniques = of.filter(id => id.startsWith('ability:'));
     const gifts = of.filter(id => id.startsWith('trait:') || id.startsWith('condition:'));
+    // A gift helps with a skill (Confessor: "+2 on Insight and Persuasion checks") sooner than with its namesakes.
+    const skills = unit.self?.startsWith('trait:') ? of.filter(id => id.startsWith('skill:')) : [];
+    if (skills.length === 1 && of.length > 1) { return skills[0]!; }
     const one = techniques.length && techniques.length + gifts.length === of.length ? techniques : of;
     return one.length === 1 ? one[0]! : EncyclopediaLinks.sameSpell(one);
   }

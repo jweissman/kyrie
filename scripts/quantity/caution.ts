@@ -144,9 +144,10 @@ export class QuantityCaution {
     return ids.find(id => id.startsWith('field_spell(') && id.endsWith(`member_${member})`)
       && this.heals(id.split(/[(,]/)[2]!));
   }
+  // The SRD's cures harm the undead by a touch, and its inflicting spells mend them: which a spell is for the living
+  // is said by whom its healing is for.
   private static heals(spell: string): boolean {
-    const does = Content.abilities.find(a => a.id === spell)?.effects.map(e => e.kind) ?? [];
-    return does.includes('heal') && !does.includes('damage');
+    return !!Content.abilities.find(a => a.id === spell)?.effects.some(e => e.kind === 'heal' && e.targetTrait !== 'undead');
   }
   // What strength the company has, all told.
   private static strength({ campaign: { readout } }: PlaySession): number {

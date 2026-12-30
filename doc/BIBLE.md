@@ -17,6 +17,9 @@ is corrected. This page changes when what we are building changes, not when the 
   engine. If it cannot, the language is what is missing, and it is the language that grows.
 - **The promise that holds both up:** what the game says is what happened. A consequence told is a consequence in the
   world, a mark on a row is a promise the row keeps, and an act either happens whole or not at all.
+- **The tone:** deep fantasy, high and purged of the gross. There is melancholy in it, and tragedy, dread and violence;
+  there is no wallowing. Its majesty is in the long sight of the world, and most of all in small moments between people,
+  which an old story behind them makes deep.
 - **The question over all of it:** would a player willingly make a fifth expedition? No count, gate or score outranks
   the answer.
 

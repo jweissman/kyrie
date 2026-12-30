@@ -1,5 +1,5 @@
 import type { Module, VerbDeclaration } from './module';
-import type { SymbolNamespace, SiteSpan } from './declaration-sites';
+import type { SymbolNamespace, SiteSpan, Authored } from './declaration-sites';
 import type { VocabularyContext } from './vocabulary';
 import { SymbolReferences, type SymbolOccurrence, type SymbolRole, type SymbolSought } from './symbol-references';
 import { ComputedRelations } from './computed-relations';
@@ -10,8 +10,9 @@ import type { ActionIdentity } from './action-identity';
 // lowered: where the file is a script's lowering (a .scene, a .persona: SceneLowering), the script's line for each of
 // its Kyr's lines, so that each name it declares or reads keeps the authored line that made it (its provenance).
 export interface SymbolSource { module: Module; file: string; lowered?: readonly { line: number }[] }
-// The authored line a lowered declaration or reference came of: the script's file and line (OR-700's provenance).
-export interface SymbolAuthored { file: string; line: number }
+// The authored line a lowered declaration or reference came of: the script's file and line (OR-700's provenance), or
+// the template's a generator filled it from, where that was kept (SiteSpan.authored).
+export type SymbolAuthored = Authored;
 // What a table is built of: the shared rules an installation is read with, and each module installed in it, by its
 // installed id, of its files.
 export interface SymbolImport {
@@ -230,8 +231,9 @@ export class SymbolTable {
     const same = this.named.get(name);
     if (same) { same.push(d); } else { this.named.set(name, [d]); }
   }
-  // The script line a lowered file's span came of, where the file is a script's lowering.
+  // The script line a lowered file's span came of, where the file is a script's lowering; the template's, where kept.
   private static authored(source: SymbolSource, span?: SiteSpan): { authored?: SymbolAuthored } {
+    if (span?.authored) { return { authored: span.authored }; }
     const line = span?.line && source.lowered?.[span.line - 1]?.line;
     return line ? { authored: { file: source.file, line } } : {};
   }

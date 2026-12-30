@@ -1,4 +1,5 @@
 import type { Modifiers } from './modifiers';
+import { Bestiary } from '../ports/bestiary';
 import { Conditions } from '../ports/conditions';
 import { CharacterFacts } from './character-facts';
 import { Identities } from './identities';
@@ -26,9 +27,18 @@ export class ActorValues {
   // four words fall where step's do.
   static graded(score: number): number { return Math.min(6, Math.max(1, Math.floor((score - 10) / 2) + 2)); }
   static hitDice(actor: Fighter): number { return CharacterFacts.given.hitDice(actor); }
+  static body(base: Record<Attribute, number>, conditions: readonly { id: string }[]) {
+    const breed = Conditions.breed(conditions);
+    if (!breed) { return base; }
+    const { strength, dexterity, constitution } = Bestiary.variations[breed]!.scores!;
+    return { strength, dexterity, constitution, intelligence: base.intelligence, wisdom: base.wisdom,
+      charisma: base.charisma };
+  }
   static scores(fighter: Fighter, m: Partial<Record<Attribute, number>> = {}): Record<Attribute, number> {
-    const out = {} as Record<Attribute, number>;
-    for (const a of ActorValues.attributes) { out[a] = Math.max(1, fighter[a] + (m[a] ?? 0)); }
+    const out = {} as Record<Attribute, number>, body = this.body(fighter, fighter.statuses);
+    for (const a of ActorValues.attributes) {
+      out[a] = Math.max(1, body[a] + (m[a] ?? 0));
+    }
     for (const s of fighter.statuses) {
       const fixed = Conditions.of(s.id)?.fixes;
       if (fixed) { Object.assign(out, fixed); }
@@ -40,8 +50,9 @@ export class ActorValues {
     // A temporary enhancement or a fixed score affects spell saves without rewriting the base scores.
     const castingScore = modifiers.attributes?.[key] || actor.statuses.some(s => Conditions.of(s.id)?.fixes?.[key])
       ? this.scores(actor, modifiers.attributes)[key] : actor[key];
-    return { strength: actor.strength, dexterity: actor.dexterity, intelligence: actor.intelligence,
-      wisdom: actor.wisdom, constitution: actor.constitution, charisma: actor.charisma, hp: actor.hp,
+    const body = this.body(actor, actor.statuses);
+    return { strength: body.strength, dexterity: body.dexterity, intelligence: actor.intelligence,
+      wisdom: actor.wisdom, constitution: body.constitution, charisma: actor.charisma, hp: actor.hp,
       maxHp: actor.maxHp, mana: actor.mana, level: actor.level, hitDice, castingLevel: CastingLevel.of(actor, hitDice),
       castingScore, bonusSpellDC: modifiers.bonusSpellDC ?? 0, shield: actor.equipment?.shield ?? 0 };
   }

@@ -159,6 +159,15 @@ and `party` shortcuts remain available; they are not the guided creation flow an
 
 `character_sheet` reads a party member's actual engine sheet; send `sessionId` and `memberId` (required for a
 company of more than one). A DM can call `share_sheet` with the same arguments to produce a printable snapshot.
+Open the snapshot and choose Print, then Save as PDF. The browser handles pagination. The shared page needs
+no scripts, fonts from the network or further calls. It records the selected member and revision. A link keeps
+that revision even after a spell expires or an item changes hands. Generate another snapshot after play.
+
+The sheet lists a spell's rule once. A prepared slot still names its spell and counts ready and spent copies
+separately. Known spells that only work in the field also appear. “Base” is the recorded ability, “Now” the
+score projected for combat. Check and fight modifiers follow their own rules. The sheet uses Kyrie's armour
+class and saves. It is unsuitable for transferring a character directly to a tabletop ruleset.
+
 The host must first set `KYRIE_SHARE_BASE_URL` to the reachable HTTPS origin of this server (or
 `http://127.0.0.1:3000` for a local test) and restart it. For example:
 

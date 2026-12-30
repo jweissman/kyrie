@@ -24,9 +24,9 @@ export class Overland {
   static get ordinary(): number { return PresentationResources.openGround(); }
   static readonly way = 'the way across country';
   static readonly unknown = 'country not yet seen';
-  private static readonly read = new WorldMemo<Reckoned | undefined>();
-  // The company's country, read once for each state of the world and of where the company has been (and what it read
-  // noted wherever it is asked again: see WorldMemo).
+  private static readonly read = new WorldMemo<Reckoned | undefined>(true);
+  // The company's country, read once for each state of where the company has been, while nothing it read of the world
+  // is written (and what it read noted wherever it is asked again: see WorldMemo).
   static of(campaign: CampaignView): Reckoned | undefined {
     const at = `${campaign.playerActor!}:${VisitedPlaces.upTo(campaign)}`;
     return this.read.of(campaign.world, at, () => this.reckon(campaign));

@@ -76,4 +76,12 @@ describe('what a red night says of itself (OR-13332)', () => {
       '- **suite 3/16**: the job itself: The runner has received a shutdown signal. New tonight.',
       '- **lost**: the job itself: no log was kept: its runner was lost. New tonight.']);
   });
+  it('is the file that does not load, by its name and what it threw', () => {
+    const log = clock(['##[group]test/traces.test.ts:', '(pass) kept traces > come where they came [7.00ms]', '##[endgroup]',
+      '##[group]test/witnesses.test.ts:', '# Unhandled error between tests', '-------------------------------',
+      '27 |   if (!found) { throw new Error(`No witness in ${name}`); }', 'error: No witness in the Smoor country',
+      '      at map (1:11)', '##[error]', ' 1 fail', ' 1 error', '##[error]Process completed with exit code 1.']);
+    expect(Reds.of(log)).toEqual([{ what: 'witnesses does not load', file: 'test/witnesses.test.ts',
+      said: 'No witness in the Smoor country' }]);
+  });
 });

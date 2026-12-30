@@ -113,6 +113,8 @@ describe('the widow\'s price on iscoed', () => {
     // Oswy hired, as the cold round hired him: the gold still leads on.
     // Turned to, he is asked where his drove went as his talk opens: the four lead his talk for it, and a row titled
     // by a question asks it at one press (OR-2324), where it had taken a second press here.
+    // Her last word is read on her page (DR-611), and the place turned back to.
+    f = await act('focus:place');
     f = await act(offered(f, 'region__s1_u_hand#talk'));
     expect(host.played!.transcript.steps.slice(-2).map(x => x.command))
       .toEqual(['talk_to(region__s1_u_hand)', 'region__s1_u_hand_ask']);

@@ -89,7 +89,8 @@ export class DeepTime {
     return [...this.band(w, beyond),
     ...second ? [...this.band(second, beyond), ...this.kyr('second', { id: second.id, by: id, beyond })] : [],
     // Newcomers of a people, who talk, would rather bargain than fight a company that outmatches them (OR-8103).
-    ...group.bargains ?? !!group.ancestry ? this.kyr('bargain', { id, label: group.label, beyond }) : [],
+    ...group.bargains ?? !!group.ancestry ? this.kyr('bargain', { id, label: group.label, beyond,
+      weapon: this.arm(group) }) : [],
     ...DeepParley.spoken(id, group),
     ...this.seen({ id, beyond, level: level.id, entry: DeepKnown.entry(layout, level)?.id,
       temperament: group.temperament }),
@@ -116,6 +117,11 @@ export class DeepTime {
       + ' wait to warn.',
     picked: 'The dead you left here have been dragged into a corner and picked over. Something else has moved in since.',
   };
+  private static arm(group: DeepGroup): string {
+    const outfit = group.species && Canon.creature(group.species).outfit;
+    const name = outfit && Canon.item(outfit.weapon)?.name;
+    return name ? `${/^[aeiou]/i.test(name) ? 'an' : 'a'} ${name}` : 'a spear';
+  }
   private static band({ id, group, rank }: Pick<Wave, 'id' | 'group' | 'rank'>, beyond: string): string[] {
     return this.kyr('band', { id, label: group.label, beyond, role: group.role, count: String(group.count),
       who: DeepRooms.who(group) + DeepRooms.varied(group.variations), rank: String(rank),

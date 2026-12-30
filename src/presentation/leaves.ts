@@ -201,10 +201,12 @@ export class Leaves {
   // marvel could be violet (the atlas study: AT-01).
   // Not once meeting it again would give nothing more (meets, OR-2431, DR-369). And the act that meets it, which bears
   // its violet: the opener had been drawn uncanny and every row inside it plain, so that led by its one act it showed
-  // no colour at all (OR-11084).
+  // no colour at all (OR-11084). One that offers nothing but a look is met by the first look at it (OR-13671).
   static marvel(id: string, at: { person: boolean; leaves: Choice[]; r: Reading }):
     { whys: Why[]; leaves: Candidate['leaves'] } {
-    const met = !at.person && at.r.marvels?.has(id) ? at.leaves.find(c => this.meets(c, at.r))?.command : undefined;
+    const own = !at.person && at.r.marvels?.has(id) ? at.leaves.filter(c => c.command) : [];
+    const met = (own.every(c => c.does === 'look_closely') ? own.find(c => !c.disabled && !at.r.done.has(c.command!))
+      : own.find(c => this.meets(c, at.r)))?.command;
     return met ? { whys: ['wonder'], leaves: { wonder: met } } : { whys: [], leaves: {} };
   }
   // Where one of them asks before it is done (a word pressed, a riddle's answer), what else is tried at it is led only

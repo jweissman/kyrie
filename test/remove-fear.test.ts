@@ -22,11 +22,12 @@ const battle = () => {
   return b;
 };
 describe('Remove Fear, by the SRD\'s numbers', () => {
-  it('is a first-level abjuration of Life, on the caster or a companion, never a foe', () => {
+  it('is a first-level abjuration of Life, on a chosen creature who can resist', () => {
     const b = battle(), spell = Content.abilities.find(a => a.id === 'remove_fear')!;
     expect(b.legalCommands().filter(x => x.ability === 'remove_fear').map(x => x.target).sort())
-      .toEqual(['cleric', 'warrior']);
-    expect(spell.spell).toEqual({ subschool: 'healing', tradition: 'divine', level: 1, domain: 'life', school: 'abjuration' });
+      .toEqual(['cleric', 'g1', 'warrior']);
+    expect(spell.spell).toEqual({ subschool: 'healing', willingAllies: true, resistance: true,
+      tradition: 'divine', level: 1, domain: 'life', school: 'abjuration' });
   });
   it('ends the fear on the companion and leaves them +4 against fear for a hundred rounds, the slot spent once', () => {
     const b = battle(), warrior = () => b.state.combatants.find(f => f.id === 'warrior')!;

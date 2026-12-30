@@ -26,10 +26,18 @@ export class Membership {
   }
   // The state as a command's checkpoint keeps it, apart from its world: copied, but for the lists of who is in each
   // group, which are replaced whenever who is in it changes (as here), never changed where they lie, so only their
-  // record is copied. Copied whole, they were most of a checkpoint, some 0.26 ms an act (OR-9142).
-  static kept<T extends { inhabitants: Record<string, string[]>; world?: unknown }>(current: T): T {
-    const copy = structuredClone({ ...current, world: undefined, inhabitants: {} }) as T;
+  // record is copied. Copied whole, they were most of a checkpoint, some 0.26 ms an act (OR-9142). So with what the
+  // country holds back and what waits to be staged (PendingPlacements, AwaitedStagings): each a list put in place of
+  // the last, of entries nobody changes, 330,000 letters of them in a new life, copied for every act (OR-13587).
+  static kept<T extends {
+    inhabitants: Record<string, string[]>; world?: unknown; held?: readonly unknown[]; awaited?: readonly unknown[];
+  }>(current: T): T {
+    const { held, awaited } = current;
+    const copy = structuredClone({ ...current, world: undefined, inhabitants: {}, ...held ? { held: [] } : {},
+      ...awaited ? { awaited: [] } : {} }) as T;
     copy.inhabitants = { ...current.inhabitants };
+    if (held) { copy.held = held; }
+    if (awaited) { copy.awaited = awaited; }
     return copy;
   }
   static live(base: CampaignActor[], current: Current,

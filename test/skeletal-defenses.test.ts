@@ -1,3 +1,7 @@
+import { AttackRoutine } from '../src/attack-routine';
+import { CreatureFidelity } from '../src/cli/srd-creature-fidelity';
+import { Effects } from '../src/effects';
+import { Targeting } from '../src/rules/targeting';
 import { ItemCatalog } from '../src/item-catalog';
 import { describe, expect, it } from 'bun:test';
 import { Content } from '../src/content';
@@ -34,5 +38,35 @@ describe('a first den\'s skeletal pair, held', () => {
     expect([struck('bone_hound_held', 'slashing'), struck('bone_hound_held', 'cold')]).toEqual([9, 9]);
     expect(CreatureVariants.templates).toContain('skeletal');
     expect(CreatureVariants.templates).not.toContain('skeletal_held');
+  });
+});
+
+describe('the dead keep their shapes', () => {
+  const bones = ['wolf/wolf_skeleton', 'owlbear/owlbear_skeleton', 'chimera/chimera_skeleton'];
+  const corpses = ['kobold_zombie', 'ogre_zombie', 'wyvern/wyvern_zombie', 'grey_render/gray_render_zombie'];
+  it('uses the printed defences and attacks and leaves the living behind', () => {
+    for (const kind of [...bones, ...corpses]) {
+      const f = c.creature(kind, 'dead', 'goblins', 12);
+      expect(CreatureFidelity.row(kind, f).grades).toMatchObject({ structural: 'pass', resolution: 'pass' });
+      expect(Targeting.bears(f, 'living|humanoid|animal')).toBeFalse();
+      expect(Targeting.bears(f, 'undead')).toBeTrue();
+      expect(Effects.immune(f, 'drain')).toBeTrue();
+      expect(Effects.immune(f, 'poison')).toBeTrue();
+      expect(Effects.modifiers(f).darkvision).toBeTrue();
+      expect([struck(kind, 'cold'), struck(kind, 'slashing'), struck(kind, 'bludgeoning')])
+        .toEqual(bones.includes(kind) ? [0, 4, 9] : [9, 9, 4]);
+      if (corpses.includes(kind)) { expect(AttackRoutine.armed(f, 'melee')).toHaveLength(1); }
+    }
+    const wolf = c.creature('wolf', 'living', 'goblins', 1);
+    expect(Targeting.bears(wolf, 'animal')).toBeTrue();
+    expect(Effects.immune(wolf, 'drain')).toBeFalse();
+  });
+  it('keeps the two jaws of a chimera distinct in the forecast and on the blow', () => {
+    const f = c.creature('chimera/chimera_skeleton', 'bones', 'goblins', 1);
+    const dice = ['2d6', '1d8', '1d8', '1d6', '1d6'], blows: string[] = [];
+    expect(AttackRoutine.armed(f, 'melee').map(a => a.equipment.weapon.damage)).toEqual(dice);
+    AttackRoutine.strike(f, 'melee', { events: [] }, () => { blows.push(f.equipment.weapon.damage); return false; });
+    expect(blows).toEqual(dice);
+    expect(f.abilities).not.toContain('fireball');
   });
 });

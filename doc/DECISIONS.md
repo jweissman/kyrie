@@ -4072,24 +4072,484 @@ Trade-off: no aim leads there, so a player who never looks in on the smith never
 
 Source: asks/2026-12-29-playtest.md. Adds to: DR-546, DR-547. Capability: I-play/fights.feature. Rows: OR-13516.
 
+### DR-584 · What is said and not held is counted by the words' own conditions, as a floor · 2026-12-29 · active
+
+- **A claim** is that somebody did a thing, is somewhere, has or owes something, always does it, or that a thing is
+  gone or shut. A room's look and a gesture made now are none: they are the fact.
+- **Held** is a condition or a write in the world. Who is present, awake or willing, the hour, and whether it was said
+  before only say when it can be heard. **The Book alone** is counted apart: a fact taught is the same words again.
+- **Told as told** is left out (DR-045): hearsay, a letter or an inscription, the doings of those long dead, a question.
+- **By whom it is said of,** three ratchets: the company, others there, and the speaker's own life. The first is what a
+  player can catch out at once; the last costs least, and comes last.
+- **The trade-off:** it is read from the source with no compiler, in a second and a half, so a condition on something else
+  passes for a ground, and of what it does count about one in five is held after all. A count that needed a world drawn would be truer and dearer.
+
+Source: asks/2026-12-29-what-beta-was-for.md. Adds to: DR-045, DR-580. Rows: OR-13583. Capability: III-simulation/truth-and-knowledge.feature.
+
+### DR-585 · An act of the past that is kept is a fact, and a season is played by a table as the town is drawn · 2026-12-29 · active
+
+- **Kept as a fact,** whose words are what was done, with `doneBy`, `doneTo` and `doneAgo` (days before the life began);
+  whoever saw it has `witnessed` it. So all that can be done with a fact can be done with an act: told, asked after,
+  noised abroad. Its words are written once, and those who say it say the fact.
+- **An act nobody saw** is told by nobody but the two it lies between.
+- **A season is played by one table of the kinds of act,** as the town is drawn, and the same rows are written as the
+  rules the village goes on by. The engine does not play it: that is thirteen seconds, and the table some two
+  milliseconds. At most twenty-four acts are kept in a village; the rest is in the standings and debts they left.
+- **The trade-off:** a season drawn so has days and no hours, and nobody walks anywhere in it. And the first slice's act,
+  the old acquaintance's, is asserted and not yet played.
+
+Source: asks/2026-12-29-what-beta-was-for.md; doc/design/2026-12-29-a-played-past.md. Adds to: DR-013, DR-045, DR-580, DR-584. Rows: OR-13581, OR-13600, OR-13601. Capability: III-simulation/lives-elsewhere.feature.
+
+### DR-581 · What spreads is one measure the engine works out, and no fact is written where it has come · 2026-12-29 · active
+
+- **An author says three things:** how far an element goes in ways (`goesFar`), who or what gives it off (`gives`), and what
+  it does where it comes, by an ordinary rule or line. The engine says how strong it is at a place (`strongAt`): one
+  weaker for each way, two for a shut one, none past a way of over half an hour.
+- **Nothing is kept where it has come,** so a door shut or a beast gone is so in the next reading, a save holds only who
+  gives it off, and a world where nothing is loose does no work for it.
+- **No grammar was added for it.** Sound comes first, in the crypt and in the deep; smoke, thunder, light and an alarm are
+  rows of their own. What fills a place and stays there (water) is a store and not a strength, and is not this.
+- **A line may stand `beside ?w`,** a way its condition finds, as it may `at ?p`: one line for whoever makes a sound, at
+  whichever way it is heard by, where one had been written for each band at each door of its room.
+- **A shut way keeps sound in.** Nearly a quarter of the ways to a band of the deep are shut until somebody opens them,
+  and nothing is heard through those now: it is heard as the way is opened, before anybody goes in (the foreboding of
+  OR-1854 is kept).
+
+Trade-off: whatever reads it asks who gives it off first, so a rule cannot ask of a place "is anything here" without
+naming an element or a giver. The lead's builder's call, and can be taken back.
+
+Source: doc/design/2026-12-29-what-spreads.md. Adds to: DR-580. Capability: III-simulation/elements-spread.feature.
+Rows: OR-13580.
+
 ### DR-587 · Whoever would have a name has one: the kinds that think, and a beast that is somebody's · 2026-12-29
 
 The owner: "many intelligent monster races (all fey, dragons, celestials, demons etc) at least _some_ beasts (familiars,
 but also just summoned and domesticated ones in particular) should have proper names (not just "Pseudodragon 1")". How it
 is read, each call to be taken back if it plays badly:
 
-- **Who has one.** Every fey, dragon, celestial and fiend, and any other creature that speaks. Of beasts, the one that is
+- **Who has one.** Every fey, dragon, celestial and demon, and any other creature that speaks but the dead, who are told
+  by what they have become. Of beasts, the one that is
   somebody's: a familiar, one summoned, one tamed or kept. A wild wolf and a rat of a crypt have none.
 - **It is theirs for good,** drawn by who they are, as anyone's name is: the same at every reading and replay, and no two
-  in one country alike.
-- **The page says the name and the kind** where they first stand ("Bracken, a badger"), and the name alone after that. Two
-  of a kind in one fight are told apart by their names and not by a number.
+  of one band alike.
+- **The place says the kind, and the fight the name:** "Two pixies are here"; then, as it opens, "They call to each
+  other: Pimpernel and Rushlight", and by name in every line after. Two of a kind are told apart so and not by a number.
 - **An author's name stands.** A creature its story names, or calls by a title of its own, is called so.
 - **The names.** Orsino's `companionName` for beasts, by kind, without those that are well-known characters of others'
   books and films (this repository is public); for those who think, names in the sound of their own tongue.
 
 Source: asks/2026-12-29-names-for-beasts.md. Adds to: DR-009. Capability: III-simulation/temperament.feature. Rows:
 OR-13584.
+
+### DR-588 · r5 is closed by an evaluation, and the next lead starts from one page · 2026-12-29 · active
+
+The owner: "it might be time to close r4 and spin up r5 with a fresh context … Try to get things as stable as you can",
+and of the close, "it would be nice to see if any perf numbers moved in particular but try to evaluate other things;
+`scripts/support health` really hasn't been very revelatory for me lately". (The revision is r5 by our count.)
+
+- **No new stream is begun for the close.** What is built is landed or named; main is made as steady as it can be.
+- **One evaluation, one hand-over.** The retro says what moved and what did not, in numbers; one page says where to
+  start, and the hand-overs before it say at their head that it takes their place.
+- **Health opens with what moved** over the last twelve nights, better and worse, and only then says how the gates stand
+  (`scripts/support health`; every night beside the others, `scripts/support trend`).
+- **A speed is claimed only of the same act in the same world,** in two builds timed by turns. The nightly's walk changes
+  as the world does, and had hidden an act grown slower.
+- **Beta itself is not closed by this.** Its readings are [CLOSE.md](architecture/mission-22/beta/CLOSE.md)'s.
+
+Source: asks/2026-12-29-close-the-revision.md. Adds to: DR-286, DR-580. Capability: VI-platform/incremental.feature. Rows:
+OR-13586, OR-13587, OR-13588, OR-13589.
+
+### DR-589 · High, purged of the gross · 2026-12-29 · active
+
+"This is deep fantasy in the vein of the legendarium: 'high, purged of the gross' ... there can be melancholic elements,
+even tragic ones ... there can be genre horror and violence ... but there should be some majesty in the sweeping vision,
+maybe especially in small moments of connection between characters, since it is granted an illusion of depth by
+mythological background."
+
+- **Horror is dread, never disgust.** What is terrible is told by what it was, what it wants, or what is silent where it
+  passes; not by rot, slime, spilled insides or stink. A wound is a wound, said once.
+- **The dead are people first.** They keep a duty, a seat or a name. A dead pet is no foe, and decay is no joke. Barrow
+  hounds of clean bone stay.
+- **The homely is not the gross.** Dung on a drove road, a rotten rung, fish on a slab and a filthy temper are the world's
+  own, and stay.
+- **Majesty is mostly small:** one person kind to another, with something old behind it that is not explained.
+- The words are kept back in data/editorial/reserved-words.json; the tone stands in the bible and the author's guide.
+
+Source: asks/2026-12-29-no-dead-cat.md. Adds to: DR-017, DR-227, DR-525. Capability: I-play/fights.feature. Rows:
+OR-13612, OR-13613, OR-13614.
+
+### DR-591 · A talk's rows are with the person it is with · 2026-12-29 · active
+
+"It feels like I can select an option and suddenly I'm talking to someone else." The lead's call, which can be taken back:
+
+- **No row of a talk opens a talk with somebody else,** nor does an act of theirs, whether the aim leads to them or not.
+  They are met on the place's own page, one press of the × away, where the aim's gold is on them.
+- **The way on from a talk stays** where it is a thing to do or a way to go (OR-13285): it is plainly not said to anybody.
+- **No heading stands over the rows of a talk.** What is said above them tells whether a question was put.
+
+Source: asks/2026-12-29-your-answer.md. Adds to: DR-332, DR-008. Capability: I-play/talk-focus.feature. Rows: OR-13617,
+OR-13618, OR-13620.
+
+### DR-590 · Every adventure in the first hex; the capital outside it, and nothing before the map needs it · 2026-12-29 · active
+
+"Are all the adventures in the first hex? I feel like we've been waffling about this ... some quest lines need the
+metropolis (I guess under compactification that should be in the starting hex too?)" The lead's call, which can be taken
+back:
+
+- **A hex is one hex of the world map,** about an hour's walk across, with many places in it. It has never meant a
+  country (the owner, the same evening); a country is twenty hexes by fourteen.
+- **Compactification is done, and stands:** in every new game each authored adventure has a way in within the first
+  town's own hex, a track half an hour off its woods, found and not shown (DR-166, DR-281). What DR-258 lifted was the
+  bound on the world, not that. Each has a second way in, its gate out in the country, which is the map's.
+- **The capital stays out of it,** in the next country north. A great city beside the first village would take the first
+  hour from the village (DR-036, DR-510), and the way there is what the map of the land is first for.
+- **Nothing that can be finished before the map asks for the capital.** The map comes at level 4, and nobody leaves the
+  hex before. A line may begin in the first hex and end at the capital, as the Empty Seat, the College and the dragon's
+  price do; it says so when it is heard. What the first levels need of the capital comes to them: a notice, a messenger,
+  a company of its folk on the road.
+
+Source: asks/2026-12-29-the-first-hex.md. Settles: DR-039, DR-166, DR-258. Capability: II-world/country.feature. Rows: OR-13615, OR-13616.
+
+### DR-596 · Lessons lead to a summit and can cross schools · 2026-12-28 · active
+
+Give every school and domain a course. Oneiromancy culminates in Greater Wish. Follow subjects
+across schools, starting with Blink and teleportation. Keep a borrowed spell's own classification.
+The first implementation uses the ninth-level ceiling and keeps the SRD's Wish separate.
+Source: asks/2026-12-28-spell-lessons.md. Amends: DR-325, DR-460. See [spell closeout](architecture/mission-22/beta/srd-path.md).
+
+### DR-599 · Use Polymorph to test the shared rules · 2026-12-28 · active
+
+Explore changes of self and of another. The first combat slice keeps identity, wounds and gear,
+and borrows a breed's physical scores. A willing transformation and a hostile change use separate
+spells. The wider transformation work stays in gamma.
+Source: asks/2026-12-28-polymorph.md. Row: OR-9878.
+
+### DR-552 · Close shared SRD gaps across spellbooks · 2026-12-28 · active
+
+Take on a sustained tranche of SRD alignment. Measure distinct titles and prove the shared
+rules in play. Begin with recipients, resistance and duration across both spellbooks.
+Source: asks/2026-12-28-srd-tranche.md. Row: OR-13227.
+
+### DR-553 · Assess multiclassing while continuing SRD closeout · 2026-12-28 · active
+
+Keep the SRD work moving. Record the multiclass dependencies in the closeout review.
+The question leaves the single-class rule in place for now.
+Source: asks/2026-12-28-multiclassing.md.
+
+### DR-554 · Explore the uses of a borrowed body on the road · 2026-12-28 · active
+
+Try transformation at an obstacle as well as in a fight. Explore Metamorphosis as a course ending in Shapechange.
+Source: asks/2026-12-28-metamorphosis.md.
+
+### DR-555 · Use the printed character sheet to check the rules · 2026-12-28 · active
+
+Keep the printed sheet faithful to play. Investigate omissions and disagreements in the engine as well as on paper.
+Source: asks/2026-12-28-character-pdf.md.
+
+### DR-556 · Continue the shared SRD work · 2026-12-28 · active
+
+Keep closing gaps across the rules and their uses in play. Adds to DR-552.
+Source: asks/2026-12-28-srd-forward.md.
+
+### DR-557 · Find shared rules behind gaps in SRD adoption · 2026-12-28 · active
+
+Count overlapping needs across source records and prove a shared rule in play. Adds to DR-556.
+Source: asks/2026-12-28-srd-adoption.md.
+
+### DR-558 · Extend SRD migration through to play · 2026-12-28 · active
+
+Carry the rules through fixed opponents, measured encounters and the engine's checks of their use.
+Adds to DR-557. Source: asks/2026-12-28-srd-migration.md.
+
+### DR-559 · Review every SRD spell for closer alignment · 2026-12-28 · active
+
+Compare the whole inventory, including conversions and other versions of each title. Prove common
+rules on the spells that use them. Source: asks/2026-12-28-srd-spell-review.md.
+
+### DR-560 · Continue spell alignment on current main · 2026-12-29 · active
+
+Rebase the ongoing work on main and repeat the comparisons. Adds to DR-559.
+Source: asks/2026-12-29-srd-main.md.
+
+### DR-561 · Pursue shared SRD capabilities in order · 2026-12-29 · active
+
+Test the lifetime of a spell separately from the conditions it causes. Use the same audience
+rules for healing and harm. Continue with saves, object custody and movement. Adds to DR-560.
+Source: asks/2026-12-29-srd-capabilities.md.
+
+### DR-562 · Continue the SRD migration through shared rules · 2026-12-29 · active
+
+Continue DR-561 independently. Check each calling’s saves against the same spell in combat,
+in tactical forecasts and on the sheet. Count each spell version on its own evidence.
+Source: asks/2026-12-29-srd-continuation.md.
+
+### DR-563 · Check the supplied wizard list against the migration inventory · 2026-12-29 · active
+
+Include the wizard-only titles in the wizard book and task counts. Separate the Core rows
+from the supplements and compare availability at the printed level. Adds to DR-562.
+Source: asks/2026-12-29-wizard-inventory.md.
+
+### DR-600 · Keep closing the SRD gaps · 2026-12-29 · active
+
+Continue DR-562. Carry an enchantment on the weapon through a change of hands and check the
+result against a creature’s defenses. Source: asks/2026-12-29-srd-weapon-spells.md.
+
+### DR-605 · Close the wizard list · 2026-12-29 · active
+
+Pursue every wizard title at its printed level. Check the effect in play and report the remaining
+differences separately. Adds to DR-563. Source: asks/2026-12-29-wizard-closure.md.
+
+### DR-566 · Start on the extended spell list · 2026-12-29 · active
+
+Bring over supplement spells the existing engine can play. Keep their sources and limits visible
+and count the Revised SRD separately. Adds to DR-605. Source: asks/2026-12-29-extended-spells.md.
+
+### DR-567 · Fill the advancement paths of every playable calling · 2026-12-29 · active
+
+Give every playable calling features through level twenty. Keep training, the next level
+and the book on the same tables. Source: asks/2026-12-29-class-paths.md. Adds to DR-553.
+
+### DR-568 · Continue the broad alignment pass · 2026-12-29 · active
+
+Work across the catalogs where one rule opens several paths through play. Keep conversion
+and evidence visible in the census. Source: asks/2026-12-29-broad-alignment.md.
+
+### DR-569 · Revisit the wizard spellbook · 2026-12-29 · active
+
+Track every wizard title through availability, measured resolution and proof in play.
+Source: asks/2026-12-29-wizard-closeout.md.
+
+### DR-570 · Arcane and divine spellbooks · 2026-12-29 · active
+
+Check the wizard and cleric books at class level and the corresponding domains at their own levels.
+Source: asks/2026-12-29-spellbooks.md.
+
+### DR-608 · Check the spellbooks through play · 2026-12-29 · active
+
+Check spell availability through creation and advancement, and compare spell previews to the rules in battle.
+Source: asks/2026-12-29-srd-review.md. Adds to DR-570.
+
+### DR-609 · Bring the wizard book to eighty percent · 2026-12-29 · active
+
+Add fifteen to twenty wizard titles. Count availability at source level and stricter mechanical
+matches separately. Adds to DR-608. Source: asks/2026-12-29-wizard-eighty.md.
+
+### DR-594 · Represent targets, saves and duration across spells · 2026-12-29 · active
+
+Use shared rules to close gaps in targeting, saving throws and duration. Read the field action
+and delayed checks alongside combat effects. Adds to DR-609. Source: asks/2026-12-29-spell-fields.md.
+
+### DR-595 · Check the supplied wizard list against the spellbook · 2026-12-29 · active
+
+Keep supplemental availability separate from Core fidelity. Count the spells the wizard can
+learn at the listed level and school, with alternate names counted once. Adds to DR-566.
+Source: asks/2026-12-29-wizard-supplements.md.
+
+### DR-597 · Give tactical magic a destination and track nonlethal damage · 2026-12-29 · active
+
+Use the existing ranks for short teleports. Track nonlethal damage beside hit points in a fight.
+Keep spells requiring a voluntary interruption open until the player can answer a pending act.
+Adds to DR-595.
+Source: asks/2026-12-29-wizard-investments.md.
+
+### DR-598 · Follow one energy through creatures, gear, spells and the planes · 2026-12-29 · active
+
+Both spellbooks choose the energy of a ward at casting. Electric and lightning share
+defenses. Apply the minor energy plane rules in combat and retain the travel rate per watch.
+Give each fire elemental a size-dependent ignition save and prove the six forms separately.
+Source: asks/2026-12-29-srd-content.md.
+
+### DR-601 · Rehearse one voluntary interrupt before a heavy blow · 2026-12-29 · active
+
+Identify the exact declared command before the blow lands. Passing preserves the ordinary
+fight under both initiative clocks. Charge a lost turn on the holder's clock, including a turn
+spent dazed. Leave Celerity open until a choice can spend its slot and resume the pending act.
+Source: asks/2026-12-29-interrupts.md. Adds to DR-597.
+
+### DR-602 · A borrowed bite carries its special attack · 2026-12-29 · active
+
+Read the bite from the same creature as the scores and attack routine. Resolve a trip, hold or
+venom only on a hit. A body may also grant a narrow field ability. When the mouse turns back,
+the bolt it drew stays open.
+
+Source: asks/2026-12-29-metamorphosis.md. Capability: III-simulation/spell-anatomy.feature. Rows: OR-9878.
+
+### DR-603 · Celerity can answer a heavy blow · 2026-12-29 · active
+
+Before a gathered blow falls, its target can spend Celerity to take one combat action.
+Keep the attack and initiative in place. Passing preserves the original roll. After the
+borrowed action, daze the caster through their next turn and check the attack again.
+A broken blow or a target beyond reach costs the attacker the blow.
+
+Source: asks/2026-12-29-celerity.md. Adds to DR-601. Capability: I-play/fights.feature.
+
+### DR-604 · Keep the casting as the body changes · 2026-12-29 · active
+
+Shapechange lets its caster choose another body once on each later turn, keeping the
+original expiry and dispel group. An animal melds the wearer’s gear until the form ends.
+A winged scout can chart a neighbouring place for the company without marking a visit.
+
+Source: asks/2026-12-29-more-bodies.md. Adds to DR-602. Capability: III-simulation/spell-anatomy.feature. Rows: OR-9878.
+
+### DR-606 · Review the SRD work in play · 2026-12-29 · active
+
+Check spell previews, borrowed actions and borrowed bodies together. Celerity costs the
+next turn even when a trait lengthens spells. A melded staff lends no act on the sheet
+or in the fight.
+
+Source: asks/2026-12-29-srd-roundout.md. Adds to DR-603 and DR-604. Capability: I-play/fights.feature.
+
+### DR-607 · A borrowed body keeps its gear · 2026-12-29 · active
+
+The seven animal bodies keep their packs and training. Until they have hands again,
+another companion must work the lock, handle tools or dress a wound. They can receive
+care and keep their natural gifts. Dragon form retains the use of gear.
+
+Source: asks/2026-12-29-srd-hands.md. Adds to DR-604. Capability: III-simulation/spell-anatomy.feature. Rows: OR-9878.
+
+### DR-592 · A virtue is what it inclines its bearer to, what it does as a fight begins, and an act of its own; two borne together are written as one is · 2026-12-29 · active
+
+"Demonstrate that these influence actual combat decisions, not just passive numerical bonuses." The lead's calls, which can be taken back:
+
+- **One form for all of it:** a gift names the virtues it is of, and is had by whoever bears each as often as it is named. One virtue, the same twice and two together are three gifts of one shape (`scripts/balance/virtues.json`), and nothing in the engine knows a virtue's name or a pair's.
+- **What a virtue makes one do is a leaning** (`Condition.leans`): so many of the tactics' points toward harm, mending, standing between, bracing or hindering, by whom the act is aimed at. It is added to the choice the tactics make already. It never forbids an act and never replaces the tactics.
+- **An advantage is of time and technique.** Force spent early, a veil some rounds in rising, a foe who once struck mends badly: no colour, no bonus against a named virtue, no table of winners (DR-438 stands).
+- **No virtue has a colour yet,** and the five names are for trying.
+- **It stays in the laboratory** (DR-234, DR-438). No content of the game leans anyone.
+
+Source: asks/2026-12-29-virtues-experiment.md. Adds to: DR-438. Capability: I-play/fights.feature. Rows: OR-13630 to OR-13636.
+
+### DR-593 · A story asks for somebody who is there before it brings its own · 2026-12-29 · active
+
+"Condensation, distillation, conservation of detail ... superposition and overlaying certain characters, having more of
+them able to operate on the _same_ characters or just pick things out of existing worlds." The lead's call, which can be
+taken back:
+
+- **Six people in seven belong to one story alone** (190 of 221 named in s0). Each must be introduced, so the page spends
+  its words on introductions, and what they do matters to nobody else.
+- **A story says whom it needs by what they are** (a smith, somebody widowed, whoever is owed), and is given somebody who
+  lives there and fits. It brings its own only where nobody does, or where who they are is the story.
+- **One person may stand in several stories at once.** What they went through in one is known in the others: this is where
+  the interest lies, and it must be read from the world and never written for each pair.
+- **What cannot be laid over them:** a death, a leaving or a disgrace that another story still needs them for. The world
+  refuses that casting, and says why.
+- **Named true uniques stay as they are** (DR-197).
+
+Source: asks/2026-12-29-conservation-of-detail.md. Adds to: DR-282, DR-580. Capability: II-world/adventures.feature.
+Rows: OR-13621, OR-13622, OR-13623.
+
+### DR-610 · The title's company is drawn by a kind, hue among them, and a company is composed by its figures wherever it stands · 2026-12-29 · active
+
+The owner: "why not have a character spread organized by atlas colors, or just in hue order?", "the transparency looks a
+_bit_ messy sometimes", and "if we can't get the whole party _even more closely_ together, not just in the title but in
+any places they show up". The calls, each of which can be taken back:
+
+- **A spread has a kind,** drawn by the visit's own key: by the glances alone, as it was; by hue, a figure to a colour
+  round the wheel from red to violet; or by a theme (the divinities, people of story, the archetypes). The glances still go
+  round whoever looks, in every kind, and both men and women stand there. Hue has two chances to each other's one.
+- **The Atlas's colours are the hue spread.** Without its russet it is the Atlas's five, round the wheel; the russet stands
+  in for the gold or the green the rest of the time, so that more people come. The Atlas's own order (gold, red, green,
+  blue, violet) was tried and laid aside: nobody who plainly wears gold looks left, so it had one face to begin with.
+- **A kind is drawn only when three sitters could begin it.** The virtues begin with Temperance alone, and showed her
+  first every time. They stay in the lookbook, and come into the title by themselves once two more are painted looking
+  left.
+- **A colour is measured from the picture,** at the breast, the painter's warm light taken off, and written into the
+  registry's data by a script; a page works out nothing. Whoever wears no plain colour is in no spread by colour.
+- **Themes are few and broad,** and every sitting has one at the least: divinity, virtue, fiction, archetype.
+- **Nobody is seen through.** Figures overlap as people do who stand together. One whose picture is cut on a side stands
+  with a neighbour before the cut, and never at that end; one cut on both sides, or whose shaft runs out of the top, is
+  not in the line. The only fade left is downward, behind the name.
+- **One composition everywhere.** A place is as wide as that figure is painted, never as its frame is, and no page has a
+  number of its own: the title, a fight and its threshold, a rehearsal, the company's page and the character's. Whoever
+  acts is marked by the line at their foot and stands a little larger, and no longer steps before a neighbour's face.
+- **The aside shows two or more together** where its large round was (OR-12534, asked for three times): each pressed for
+  their page, the names in a line under them, how much is left of whoever is hurt, and what ails anybody under all of it.
+  One who goes alone keeps the round and its ring. The Spectrum's aside is as it was.
+- **The faces seen across the title are likelier for the life made after it:** about twice as likely as another who fits
+  as well, and never before one who fits better. The life keeps the face, so it is the same on replay. Nobody else is
+  weighted. The people of a world are painted when it is made, and the worlds the site ships are made before any title is
+  seen: weighting them would have made one world two. A life drawn whole ("Set out now") is not weighted either, since
+  its start is made ahead by its face.
+
+Trade-off: the composition is measured from today's pictures, so a new sitter must be measured before it can stand well
+(`sitters-figures.py` does it as it makes the figure, and `--check` refuses a stale one).
+
+Source: asks/2026-12-29-the-title-spread.md. Adds to: DR-487, DR-537, DR-484. Capability: IV-experience/title.feature,
+IV-experience/paintings.feature. Rows: OR-13640 to OR-13647,
+OR-12534.
+
+### DR-611 · A talk ends under the face of whoever gave the last answer · 2026-12-29 · active
+
+The owner, 29 December: "it feels like conversation is jumbled now -- it feels like I can select an option and suddenly
+I'm talking to someone else". The last thing there was to say had brought the place's own page with its answer: the face
+was gone as the words came, and the next row was a talk with somebody else.
+
+- The last answer is read on the page of whoever gave it, their face still there. Under it stand the way on from the
+  talk, where the place has one that is nobody else's, and what can be asked again; the × turns back to the place.
+- The world holds the talk to be over all the same, with the last thing said (OR-13285): nothing need be done to leave.
+- Whoever joins the company with nothing more to say is met on the place's page at once: they are of the company now.
+- Where nothing else is left on it, the page has the one row back to the place.
+
+OR-13620.
+
+### DR-612 · The structure of a world is checked on its graph, not by walking it · 2026-12-30 · active
+
+The owner, 30 December: "construct the big graph … make sure all wonders have violet pointing to them from the nodes
+preceding them, same for knowledge/aims/etc … It seems like we shouldn't even have to spin up a proper play environment
+just to validate structure."
+
+- A composed world's places, ways, acts, facts, aims and wonders are one graph, read from what its modules declare: an act
+  needs facts and gives them. No campaign is begun to build it.
+- What it finds is structure: something nothing leads to, a wonder no place before it speaks of, an aim that cannot be
+  finished, knowledge nothing asks for. What cannot be decided without playing (a roll, an hour, a purse) is taken as
+  possible, so that "nothing reaches this" can be trusted, and "this is reached" is said only as "not shown otherwise".
+- The censuses that walk stay, for what only a page can show: which marks are drawn, in what order, and whether an act
+  keeps what its mark promised.
+
+[The ask](architecture/mission-22/beta/asks/2026-12-30-story-graph.md). OR-13668.
+
+### DR-626 · r6 is ordered by whether the next outing is worth choosing, and whether the page's account of it can be trusted · 2026-12-30 · active
+
+The owner, 30 December, sending a review of main: "Some thoughts on critical path if it helps sequencing or giving tasks
+to World/Game/Instruments subagents". Its test for the whole: "can a writer change a fact once, can the engine propagate
+it cheaply and correctly, and does a player care enough about the consequence to come back?"
+
+- First, side by side: main green at night; one fight's warning and its lit order made to agree; three village stories
+  that share their people and one loan or promise; the story graph held to played lives; the wait with no aim followed.
+- Then where a declaration came from, told by a map and not guessed; then the season before you come, a loan at a time.
+- A global casting system, a package for the world and identity for every row each wait until one of these shows the need.
+- What a graph finds possible, what is told of before it is come to and what is met in play are three counts, kept apart.
+
+[The ask](architecture/mission-22/beta/asks/2026-12-30-critical-path.md). Adds to: DR-580, DR-593, DR-612. Rows:
+OR-13683, OR-13690, OR-13623, OR-13581, OR-13587.
+
+### DR-627 · A thing is judged by whether it alters play, and beta closes on a circuit worth going round again · 2026-12-30 · active
+
+The owner, 30 December: "Do not mistake the accumulation of content, the existence of mechanics, passing individual effect
+tests, or successful autoplay traces for resolution of these problems." The problems: adventures that do not join, coin
+with nothing to decide, shallow situations, places and people too alike, and too little reason to go on.
+
+- **Evidence:** a passing spec closes its row, and never one of those five. They are answered by successive expeditions
+  read as a player meets them, over several builds and seeds.
+- **Beta** is not added to. Its own work goes on, and beside it one circuit is made exemplary: a situation understood,
+  companions and gear, a dungeon known when seen, home with something, bought, mended, and back to a new frontier.
+- **Topology is a value** in the JSON theme templates there are (paths, branches, cycles, enclosures, thresholds, complexes
+  within complexes), with real consequences for the way. No second map, and no other language to write in. What stands and
+  works in a place is kept apart from what happens there.
+- **Gamma is saturation,** and not more prose: the rules and catalogues filled, joined to the simulation, the stories there
+  are taken apart and bettered, deep tables, and dramatic situations made on purpose. A capability counts where the world
+  gives a circumstance in which using it changes something.
+- **An opening is a scene:** something has happened, people who want things are talking, and it asks something of who you
+  are. The talk carries what must be known. One consequence, tie or debt outlasts it.
+- **Not every chance is a quest.** A meeting may be only that; beasts are met by the same dispositions and ties as people.
+- **An author's loop first:** a line, its source, the edit, the same circumstances again. Editing from both ends waits.
+- **Three ways of seeing one world:** the player's page, play through MCP, and the talk alone. What the engine made is
+  told apart from what a mediating agent made up, and what a player meant and could not do is kept.
+
+Trade-off: the circuit and the scenes take builders from the row count, which will fall more slowly.
+
+[The ask](architecture/mission-22/beta/asks/2026-12-30-beta-to-gamma.md). Adds to: DR-347, DR-593, DR-626. Rows: OR-13780 to
+OR-13785, OR-9689, OR-7960, OR-10550.
 
 ## Done
 

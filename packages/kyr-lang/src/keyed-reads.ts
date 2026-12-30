@@ -54,7 +54,7 @@ export class KeyedReads {
       default: return part.kind === 'count' && this.asks(module, part.of, who);
     }
   }
-  private static readonly drawn = new Set(['dice', 'fortune', 'within']);
+  private static readonly drawn = new Set(['dice', 'fortune', 'within', 'strongAt']);
   private static keys(module: WorldDefinition, part: Part, keys: Set<string>) {
     if (part.kind === 'call' && this.stored(module, part.name)) {
       const [first, second] = part.args;

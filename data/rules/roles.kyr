@@ -48,6 +48,15 @@ Module world_roles "What people are at heart" {
     On success { Set foodFound(actor) to watch(clock) + 144. Increase quantity(actor, rations) by 1. }
     Result "An hour finds you a day's food.".
   }
+  // Where there is fish to be had (a ford, a town's waterside), a company with a net, or with a hook and a line, has a
+  // day's food of it by day, once a day with whatever else it finds (OR-13536).
+  Action cast_line(actor: group, site: place) "Fish for your supper" {
+    Requires byFish(actor) and able(actor) and at(actor, site) and fishable(site) and watch(clock) >= foodFound(actor) and not dark()
+      and (carriesFor(actor, fish_catching) or (carriesFor(actor, fish_hooking) and carriesFor(actor, fish_lining))).
+    Time 12. Interrupted when threatened(actor).
+    On success { Set foodFound(actor) to watch(clock) + 144. Increase quantity(actor, rations) by 1. }
+    Result "Two hours at the water, and you have a day's food in fish.".
+  }
   // What a keeper is at heart they do for a company they are warm to, for nothing and once a day (OR-11095): one who
   // provides puts food by for it, and a healer sees to its hurts.
   Measure keptFood(group, group). Measure keptCare(group, group).
@@ -131,7 +140,7 @@ Module world_roles "What people are at heart" {
   Relation lookedOver(item).
   Action look_over(actor: group, ware: item, form: itemkind, carrier: member) "Look {ware} over" {
     Time 2 minutes.
-    Requires able(actor) and companyHolds(actor, born_inspector) and memberOf(carrier, actor) and awake(carrier)
+    Requires able(actor) and companyHolds(actor, born_inspector) and memberOf(carrier, actor) and canHandle(carrier)
       and ownedItem(ware, carrier) and itemKind(ware, form) and valuable(form) and worth(form) >= 1
       and not lookedOver(ware) and not benighted(actor).
     On success { Assert lookedOver(ware). }
@@ -142,7 +151,7 @@ Module world_roles "What people are at heart" {
     Time 2 minutes.
     Requires able(actor) and at(actor, site) and at(townkeeper, site) and roleOf(townkeeper, role_inspector)
       and warmTo(townkeeper, actor) and able(townkeeper) and distinct(actor, townkeeper) and memberOf(carrier, actor)
-      and awake(carrier) and ownedItem(ware, carrier) and itemKind(ware, form) and valuable(form)
+      and canHandle(carrier) and ownedItem(ware, carrier) and itemKind(ware, form) and valuable(form)
       and worth(form) >= 1 and not lookedOver(ware).
     On success { Assert lookedOver(ware). }
     Result "'{worth(form)} coin,' says {townkeeper}. 'A dealer will give you {dealerPays(form)}.'".

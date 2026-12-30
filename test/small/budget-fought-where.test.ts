@@ -20,7 +20,7 @@ describe('a band read for what it costs', () => {
       Company party "You" of 1 at cell.
       Goal false.`, { horizon: ['inhabitants'] });
     const here = Environment.encounter(t.world, 'party', ['a'], 't__wolf');
-    expect([here.ground, here.dark]).toEqual(['stair', ['a']]);
+    expect([here.ground, here.dark]).toEqual(['stair', true]);
     const there = NoviceFights.placed(t.world, 'party', ['a'], 't__wolf');
     expect([there.ground, 'dark' in there]).toEqual([undefined, false]);
   });

@@ -84,8 +84,9 @@ export class SpellLines {
       return ['A Will save dispels the vision. Only a failed save calls for Fortitude.'];
     }
     const save = spell.effects.find(e => e.save)?.save ?? spell.resist;
+    const willing = spell.spell?.willingAllies ? ' Allies accept the spell freely.' : '';
     return [...laid.map(id => MechanicsText.condition(id, this.actor)).filter((c): c is string => !!c),
-      ...save ? [`${this.upper(MechanicsText.save(save, this.actor))}.`] : []];
+      ...save ? [`${this.upper(MechanicsText.save(save, this.actor))}.${willing}`] : []];
   }
   // "1d4 fire to one foe", "1d2 necrotic, psychic and cold to one foe", "drains 1d6 life from one foe"; and what more
   // falls on some ("3d4 more if undead").
@@ -93,7 +94,7 @@ export class SpellLines {
     const first = harms[0]!, to = this.who(first), plain = harms.filter(e => !e.targetTrait || e === first);
     named.add(first.target);
     if (first.kind === 'drain') { return `drains ${this.amount(first)} life from ${to}`; }
-    const amounts = plain.map(e => this.amount(e)), types = plain.map(e => (e as { damageType?: string }).damageType);
+    const amounts = plain.map(e => this.amount(e)), types = plain.map(e => EffectSummary.damageType(e));
     const same = amounts.every(a => a === amounts[0]);
     const what = same ? `${amounts[0]} ${this.list(types.filter(Boolean) as string[])}`
       : this.list(plain.map((_, i) => `${amounts[i]} ${types[i]}`));
@@ -163,6 +164,7 @@ export class SpellLines {
       case 'attack': return `a weapon blow at ${to}`;
       case 'kill': return `slays ${to}`;
       case 'defend': return 'guards you until your next turn';
+      case 'shift': return 'changes battle ranks';
       case 'flee': case 'travel': return 'takes you out of the fight';
       case 'try': return this.tries[e.verb] ?? MechanicsText.effect(e, this.actor);
       default: return MechanicsText.effect(e, this.actor).replace(/ \([^()]*\)/g, '');

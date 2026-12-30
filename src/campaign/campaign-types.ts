@@ -46,11 +46,11 @@ export interface CampaignState {
   pending?: Record<string, PendingAction>;
   // The placements its world holds back until the company nears them, in the world's order, and each taken up since,
   // with the watch it was taken up at (see PendingPlacements): kept with the game, as its world is.
-  held?: import('./pending-placements').PendingPlacement[]; neared?: { id: string; at: number }[];
+  held?: readonly import('./pending-placements').PendingPlacement[]; neared?: { id: string; at: number }[];
   // The placements that may wait, whether held back or not, by id and their modules (PendingPlacements.mayWait).
   waits?: { id: string; modules: string[] }[];
   // The stories staged and not begun, each until what brings it into the world is so (AwaitedStagings).
-  awaited?: import('./module-bundle').BundleRequest[];
+  awaited?: readonly import('./module-bundle').BundleRequest[];
   // Who found no way to a goal after a long look, and the watch they try again at (see Agency.plan).
   waiting?: Record<string, number>;
   // The aim the player follows, by its id, and whether they chose it; and the aims they set aside for it, the latest
@@ -61,9 +61,11 @@ export interface CampaignState {
   resume?: SetAside;
 }
 // Aims set aside, the latest last; and of each that waited then on more than the company was, where that was reckoned
-// from, how many the company were, and whether whoever would go along asked more than they had; or the act of its own
-// that had failed there until it was worth no other try, by its id and its row's words (AimAgain).
-export interface Waited { from: string; hands: number; dear?: true; tried?: { act: string; label: string } }
+// from, how many the company were, whether whoever would go along asked more than they had, and the room whose keeper
+// held it, where one did; or the act of its own that had failed there until it was worth no other try, by its id and
+// its row's words (AimAgain).
+export interface Waited { from: string; hands: number; dear?: true; room?: string;
+  tried?: { act: string; label: string } }
 export interface SetAside { aside?: string[]; waited?: Record<string, Waited> }
 export interface CampaignSave {
   actionFormat?: 'schemas';

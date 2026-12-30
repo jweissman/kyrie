@@ -99,13 +99,13 @@ export class EngineHost {
     const beside = this.aside.hears(request); if (beside !== undefined) { return beside; }
     this.danger.stop();
     switch (request.kind) {
-      case 'catalog': return Creation.catalog(); case 'setting': return this.creation.setting(request.campaign);
+      case 'catalog': return Creation.catalog(); case 'seen': this.made.seen = request.sitters; return null;
+      case 'setting': return this.creation.setting(request.campaign); case 'idle': await this.idle(); return null;
       case 'world': case 'ahead': case 'seed': return this.foresight.asked(request);
       // New Game makes a life in this world alone: a world of its own is chosen at the door before any world (the
       // owner, 17 December, OR-8691: "'Another World' should not be an option in Creation").
       case 'beginning': return FirstChoice.step({ ...request.kept ? { kept: request.kept } : {},
         offers: LifeOffers.reference() });
-      case 'idle': await this.idle(); return null; case 'serial': return Serials.of(request.id) ?? null;
       case 'creation': return request.step ? this.chosen(request.step, request.value ?? '') : this.made.state();
       // Set out now (rolled): the life drawn whole from the flow's defaults, as the start made ahead was (OR-120).
       case 'set-out': return this.begin({ ...this.made.setting(request.origin, request.rolled, request.memorial),
@@ -125,7 +125,7 @@ export class EngineHost {
       case 'plan': this.sought = request.destination; this.ahead();
         return Itineraries.plan(this.session!.campaign, request.destination)?.legs.map(l => l.to) ?? null;
       // A journey given up: it is no longer held, nor shown.
-      case 'unbind': this.bound = undefined; return this.frame();
+      case 'unbind': this.bound = undefined; return this.frame(); case 'serial': return Serials.of(request.id) ?? null;
       case 'kept': this.worlds.acknowledged(request.key, request.ok); return null;
       // The page's download waits for the command under way (the independent review's A2).
       // With the story so far, so that a game opened from the file has its Story page (the review's A24).
@@ -396,8 +396,9 @@ export class EngineHost {
   // The companion's choice, as one of the commands the fight allows them now; none, and they fight on their own.
   // Whatever was armed in the turn is let go by it.
   private fight(choice?: string | Command) {
-    const turn = this.turn; if (!turn) { return; }
-    const chosen = typeof choice === 'object' ? choice : FightFlow.choice(turn.battle, choice);
+    const turn = this.turn; if (!turn) { return; } const chosen = typeof choice === 'object' ? choice : FightFlow.choice(turn.battle, choice);
+    // An offer the fight has moved on from is answered with the turn as it stands, and nobody is struck.
+    if (!chosen) { this.post({ kind: 'frame', frame: this.frame() }); return; }
     this.turn = undefined; this.danger.stop(); this.rehearsal.arming?.arm(undefined); turn.resolve(chosen);
   }
   // An act and its frame, one (ActWhole): where the frame cannot be built, the act is taken back whole. A journey's

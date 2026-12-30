@@ -69,7 +69,7 @@ HETTIE. She turned over every night so the school was warm. I keep thinking who'
 HETTIE. It's all there. I counted it for them, house by house, and nobody would hold out a hand. I put it on the sills.
 *She takes a small purse out of her coat.*
 HETTIE. This was over. I'll not have it in the house. You were civil to me, take it on down the road.
-(+15 gold)
+(15 gold more)
 ---
 // ── Sir Wystan Ullage, who has slain her forty-one times ──────────────────────────────────────────────────────
 PERSON wystan: Wystan Ullage, at bakery
@@ -110,6 +110,13 @@ WYSTAN. If the aim is to look as if I could slay a dragon, I believe we have it.
 *He clanks to the door and stops there.*
 WYSTAN. I shall go ahead to the field and stand about. It is a thing I do well.
 (Assert at(wystan, field).) (wystanArmed)
+---
+SCENE wystan-after with wystan when decided()
+> [id seat_reflection] [once] [if you know t_wystan] Ask Wystan what forty-one Slayings teach a king
+WYSTAN. She could have had me any year of the forty-one. She fell over instead, and the children went home brave.
+*He bows, to show how it was done, and is some time getting up.*
+WYSTAN. Tell them that at Dun Rì. The biggest on the field should know how to fall.
+(learn seat_witness)
 ---
 // ── Marjory Hartle, of the Warm Rows ─────────────────────────────────────────────────────────────────────────────
 PERSON marjory: Marjory Hartle, at rows

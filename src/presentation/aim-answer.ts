@@ -14,8 +14,10 @@ import { Promotion, type Candidate, type Situation } from './promotion';
 //             had), never a silent nothing; need: said with the needs too (a keeper beyond the way: Guarded).
 // need: said with the needs as well, where what stands is the company's own need (AimWaits: a bed, weary).
 // risk: what is led with is the aim's way on, at a risk (AimAside.led).
-export type Continuance = { kind: 'step' | 'gilded' | 'led'; witness: string; said?: string; need?: true; risk?: true }
-  | { kind: 'frontier'; said: string; need?: true };
+// was: what the page said before what is asked of the company was said after it (AimAsked): its row is known by that
+// (OR-13680).
+export type Continuance = { kind: 'step' | 'gilded' | 'led'; witness: string; said?: string; need?: true; risk?: true;
+  was?: string } | { kind: 'frontier'; said: string; need?: true; was?: string };
 
 // What stands where the aim's way comes to a stop further on, said from here; hands: that more of them would do;
 // through: that all of its site has been seen (Stop).

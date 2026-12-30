@@ -1,3 +1,4 @@
+import { FieldSpells } from '../rules/field-spells'; import { SpellModes } from '../rules/spell-modes';
 import { OutsideFight } from '../rules/outside-fight';
 import { Counted } from '../counted';
 import { ModuleLine } from 'kyr-lang';
@@ -44,8 +45,8 @@ export class CreatureFacts {
   // Every relation or measure `project` writes.
   static readonly written = ['capable', 'memberOf', 'companion', 'awake', 'needsCare', 'ownedItem', 'wearing', 'proficient', 'canTrain',
     'treatable', 'relieves', 'canCast', 'able', 'dead', 'quantity', 'swappable', 'company', 'improvable', 'learnable',
-    'brings', 'featOpen', 'perkOpen', 'holdsPerk', 'skillOpen', 'temperament', 'fallen', 'slain', 'sorelyHurt', 'craft', 'levelOf', 'hasCalling', 'learned', 'levelDrained',
-    'hasAncestry', 'earned', 'keenness', 'persona'];
+    'brings', 'featOpen', 'perkOpen', 'holdsPerk', 'skillOpen', 'temperament', 'fallen', 'slain', 'sorelyHurt', 'craft', 'spellUses', 'spellMinutes', 'levelOf', 'hasCalling', 'learned', 'levelDrained',
+    'hasAncestry', 'earned', 'keenness', 'persona', 'gearMelded'];
   static readonly crafts = ['wild', 'roads', 'mechanisms', 'shadows', 'healing', 'faith', 'learning', 'earth', 'arms',
     'water', 'stage', 'trade', 'court', 'margins'];
   // Every relation or measure a projection writes or reads besides the creatures (see Projection).
@@ -65,9 +66,9 @@ export class CreatureFacts {
   // So too what everyone outside the company could wield, which is no longer said (Mission 21).
   // So too the surfaces a company has earned (Earned), which a save from before them never said.
   // So too who each of the company is (PersonaFacts), which a save from before the persona never said, and the perks
-  // they hold.
+  // they hold. And what a stranger could be treated with, wards no longer among it.
   static readonly revised: ReadonlySet<string> = new Set(['needsCare', 'sorelyHurt', 'proficient', 'earned', 'keenness', 'persona',
-    'holdsPerk']);
+    'holdsPerk', 'treatable']);
   // A saved world's creature facts as the creatures project them: the same, or stale; anything else is refused.
   static saved(world: World, actors: CampaignActor[], store: CreatureStore): 'same' | 'stale' {
     const different = this.changes(world, actors, store);
@@ -170,7 +171,7 @@ export class CreatureFacts {
   }
   static { DeclaredJoined.abilities = CreatureFacts.abilitiesAmong.bind(CreatureFacts); }
   private static abilitiesAmong(ids: ReadonlySet<string>): ArenaAbility[] {
-    return Content.abilities.filter(a => ids.has(a.id));
+    return SpellModes.field(Content.abilities).filter(a => ids.has(a.id));
   }
   // Read whole, never carried from a module joined from (see declared): the oracle's (test/small/declared-joined).
   static afresh = false;
@@ -245,7 +246,7 @@ export class CreatureFacts {
       // company with nothing wrong but a lit torch: M21's playability list, PL-09).
       ['needsCare', hp < max || conditions.some(k => !ConditionSense.helps(k.id))],
       // And sorely hurt: what is worth an hour of somebody's care wherever they stand (roles.kyr).
-      ['sorelyHurt', hp > 0 && ConditionSense.sorely(hp, max)], ['fallen', hp === 0],
+      ['sorelyHurt', hp > 0 && ConditionSense.sorely(hp, max)], ['fallen', hp === 0], ['gearMelded', !!ConditionSense.breed(conditions)],
       // Wounds bound, or a try at binding them, hold only while they lie there (care.kyr's bind_wounds).
       ...hp > 0 ? [['woundsBound', false], ['bindingTried', false]] as [string, boolean][] : [],
       ['levelDrained', !!LevelDrain.levels(conditions)], ['slain', hp === 0 && conditions.some(s => s.id === 'slain')]];
@@ -284,14 +285,18 @@ export class CreatureFacts {
       // A spell only by one who casts spells of its tradition: a ranger is not taught a wizard's bolt.
       const tradition = Advancement.specialist(c)?.spellAccess?.tradition;
       changes.push(...this.set(scope, 'canTrain', reference, ready && c.state.experience >= 20
-        ? scope.declared.filter(a => !learned.includes(a.id) && (!a.spell || a.spell.tradition === tradition))
+        ? scope.declared.filter(a => !SpellModes.base(a.id) && !learned.includes(a.id)
+          && (!a.spell || a.spell.tradition === tradition))
           .map(a => a.id) : []));
     }
     for (const item of c.state.inventory ?? []) { scope.catalog.get(item.definition); }
     changes.push(...this.burden(scope, reference, c));
     changes.push(...this.calling(c, reference, scope, learned));
-    const known = new Set([...learned, ...Object.keys(scope.catalog.abilities(c))]);
-    const useful = scope.field.filter(a => CreatureFacts.helps(a, c, scope.catalog) && !Tended.blocks(a, c));
+    const worn = ConditionSense.breed(c.state.conditions) ? [] : Object.keys(scope.catalog.abilities(c));
+    const known = new Set([...learned, ...worn]);
+    for (const id of SpellModes.fieldChoices(learned)) { known.add(id); }
+    const useful = scope.field.filter(a => OutsideFight.wants(a, company, known)
+      && CreatureFacts.helps(a, c, scope.catalog) && !Tended.blocks(a, c));
     if (has.has('relieves')) {
       changes.push(...this.set(scope, 'relieves', reference, this.relievers(scope)
         .filter(r => !r.remedy || this.helps(r.remedy, c, scope.catalog)).map(r => r.id)));
@@ -304,6 +309,9 @@ export class CreatureFacts {
       && (a.spell?.level ?? a.level ?? 0) <= Fighting.maxSpellLevel(LevelDrain.level(c)));
     // Each only where the world declares it (care's: a world of the shared rules' kernel alone has neither, BX-02).
     if (has.has('treatable')) { changes.push(...this.set(scope, 'treatable', reference, useful.map(a => a.id))); }
+    if (scope.measures.has('spellMinutes')) {
+      for (const span of FieldSpells.spans(scope.field, known, reference, LevelDrain.level(c))) { changes.push(span); }
+    }
     if (has.has('canCast')) { changes.push(...this.set(scope, 'canCast', reference, usable.map(a => a.id))); }
     return changes;
   }

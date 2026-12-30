@@ -35,8 +35,10 @@ class Frames {
       const stood = [...document.querySelectorAll('.roster .fighter')], places = stood.map(e => {
         const r = box(e), img = e.querySelector<HTMLImageElement>('.face > img'), i = img ? box(img) : r;
         const name = e.querySelector('.n b')!, n = box(name);
+        // Where the face is meant to stand from the middle of its place, by who is on either side (Stances, DR-610).
+        const aside = img?.closest('.face.figure') ? Number(getComputedStyle(img).getPropertyValue('--aside') || 0) * i.width : 0;
         return { where: `${at}: ${name.textContent}`, tall: img?.closest('.face.figure') && !e.matches('.forward') ? Math.round(i.height) : 0,
-          wrong: say([[!!img?.naturalWidth, 'no picture'], [Math.abs((i.left + i.right) / 2 - (r.left + r.right) / 2) <= 1, 'off its middle'],
+          wrong: say([[!!img?.naturalWidth, 'no picture'], [Math.abs((i.left + i.right) / 2 - aside - (r.left + r.right) / 2) <= 1, 'off its place'],
             [name.scrollWidth <= name.clientWidth + 1, 'its name cut'], [n.left >= r.left - 0.5 && n.right <= r.right + 0.5, 'its name out of its place'],
             [n.top > r.top + r.height * 0.5, 'its name over its face']]) };
       });

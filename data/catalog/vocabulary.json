@@ -9,6 +9,7 @@
     "charisma"
   ],
   "damageTypes": [
+    "nonlethal",
     "physical",
     "poison",
     "fire",
@@ -76,6 +77,16 @@
       "name": "A night in the open",
       "effect": "Heal (1d6 + 2) health to party. Grant (1) slots to party. Grant (2) mana to party. Grant (1) uses to party. Remove bleeding from party. Remove tended from party.",
       "description": "A cold night on hard ground: some rest, no more."
+    },
+    "bedded_rest": {
+      "name": "A camp with bedding",
+      "effect": "Heal (1d6) health to party. Grant (1) slots to party. Grant (2) mana to party. Grant (1) uses to party.",
+      "description": "What a bedroll, a blanket or a tent adds to a night in the open: a better sleep, and still no bed."
+    },
+    "whetted_blades": {
+      "name": "Blades whetted",
+      "effect": "Apply whetted to party for 4 hours.",
+      "description": "An edge put on the company's blades while it rests."
     },
     "hour_of_care": {
       "name": "An hour's care",
@@ -172,6 +183,8 @@
       "slain": "slain",
       "raising": "raise_dead",
       "roughRest": "rough_rest",
+      "beddedRest": "bedded_rest",
+      "whetted": "whetted_blades",
       "shelteredRest": "camp_recovery",
       "care": "hour_of_care",
       "drained": "drained"
@@ -182,7 +195,7 @@
     },
     "defenses": {
       "about": "What a creature's typed defenses read and say (the SRD adaptation briefing, section 3). The tags an attack can carry, beside its damage type, which a reduction's unless names: what it is made of (silver, cold iron, adamantine), whether it is magic, a natural body's or a made weapon, a spell. And how the telling says what a defense did: kept a blow off, turned part of it, or was passed by a tag, and a regeneration stopped by harm of the kind it cannot mend.",
-      "attackTags": ["silver", "cold_iron", "adamantine", "magic", "natural", "manufactured", "spell"],
+      "attackTags": ["good", "evil", "lawful", "chaotic", "silver", "cold_iron", "adamantine", "magic", "natural", "manufactured", "spell"],
       "told": {
         "immune": "no {type} harms {target}",
         "resisted": "{target} turns {amount} of the {type}",

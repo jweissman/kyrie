@@ -59,8 +59,19 @@ export class WaysOfAim {
   // Where along its way from here, or here, the page has said that the aim is held, and it stands so: from afar, into
   // the site its step is in too (further).
   static halt(campaign: Campaign, here: string): string | undefined {
+    if (!this.mayHalt(campaign)) { return undefined; }
     const on = this.onward(campaign, here), within = on.length ? this.onward(campaign, on.at(-1)!) : [];
     return [here, ...on, ...within].find(place => this.stopped(campaign, place)?.held);
+  }
+  // Whether anything could hold the aim anywhere: a stop it was shown somewhere as held, or a site it names whole that
+  // the company has been in (through). Else its way is not laid to look for one: each aim held is asked on every page.
+  private static mayHalt(campaign: Campaign): boolean {
+    if (LedAgain.of(campaign).holds) { return true; }
+    const def = Undertakings.followed(campaign), about = def ? Processes.of(campaign, def).about : undefined;
+    if (!about?.size) { return false; }
+    const { byId } = EntityIndex.of(campaign.module.entities);
+    return [...VisitedPlaces.account(campaign, campaign.playerActor ?? 'party').visited]
+      .some(place => about.has(SiteOutsides.siteOf(byId, place) ?? ''));
   }
   private static waits(campaign: Campaign): string | undefined {
     const def = Undertakings.followed(campaign);

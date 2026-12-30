@@ -11,6 +11,7 @@ import type { BattleState, CombatEvent, Command, Fighter } from './model';
 import { FightTurn } from './fight-turn';
 import { HeavyBlow } from './heavy-blow';
 import { Holding } from './holding';
+import { Leanings } from './leanings';
 import { Quarry } from './quarry';
 import { Reckoned } from './reckoned';
 import { Summoning } from './summoning';
@@ -43,7 +44,7 @@ export class Tactics {
   // radiance loose in the press at three glass men and burned the warrior beside them to death. But a burst that
   // holds three glass men still while it scorches two hale warriors is a trade a company makes.
   private static friendly(ability: ArenaAbility, known: Reckoned, ours: Fighter[]): number {
-    if (!ours.length) { return 0; }
+    if (!ours.length || ability.spell?.willingAllies || ability.effects.every(e => e.target === 'ally')) { return 0; }
     const worst = Tactics.worst(ability, known.actor, known);
     return ours.reduce((n, f) => n - (f.hp <= worst ? 100 : 15), 0);
   }
@@ -74,10 +75,8 @@ export class Tactics {
     // Words (Parley) are no blow, and score nothing.
     const ability = known.ability(command.ability) ?? ItemCatalog.fought(actor, command.ability);
     if (!ability) { return 0; }
-    const area = Positions.area(ability), group = ability.effects.find(e => e.group);
-    const caught = group ? SpellTargets.pick(group, actor, command.target, {
-      fighters: state.combatants, area, level: actor.innateSpells?.[ability.id]?.castingLevel })
-      : area ? Positions.caught(actor, command.target, area, state.combatants) : undefined;
+    if (ability.spell?.willingAllies && aimed.team !== actor.team) { return -1000; }
+    const { group, caught } = Tactics.caught(ability, actor, command.target, state.combatants);
     const target = group ? caught?.find(f => f.team !== actor.team) ?? aimed : aimed;
     const ours = caught?.filter(f => f.team === actor.team) ?? [], friends = ours.length;
     let score = Tactics.friendly(ability, known, ours), kept = false;
@@ -106,7 +105,7 @@ export class Tactics {
           if (effect.group && caught) { score += 15 * (caught.length - friends) - 85 * friends; }
           break;
         case 'enervate': score += target.team !== actor.team ? 15 : 0; break;
-        case 'heal': score += Math.min(target.maxHp - target.hp, known.mean(effect.amount), 10) * 3; break;
+        case 'heal': score += Tactics.healing(target, known.mean(effect.amount)); break;
         case 'dismiss': score += 30 * (caught?.length ?? 1); break;
         case 'revive': score += 40; break;
         case 'remove': score += target.statuses.some(s => s.id === effect.status) ? 20 : 0; break;
@@ -132,6 +131,18 @@ export class Tactics {
     return score + Tactics.surer(ability, known, target) + HeavyBlow.answers(state, command, ability, known)
       - (ability.cost ?? 0);
   }
+  // Keep the urgency of the first ten points. Break ties by the actual wound the spell can close.
+  private static healing(target: Fighter, amount: number) {
+    const healed = Math.min(target.maxHp - target.hp, amount);
+    return Math.min(healed, 10) * 3 + healed / target.maxHp;
+  }
+  private static caught(ability: ArenaAbility, actor: Fighter, target: string, fighters: Fighter[]) {
+    const area = Positions.area(ability), group = ability.effects.find(e => e.group);
+    const caught = group ? SpellTargets.pick(group, actor, target, { fighters, area,
+      level: actor.innateSpells?.[ability.id]?.castingLevel })
+      : area ? Positions.caught(actor, target, area, fighters) : undefined;
+    return { group, caught };
+  }
   // A condition that one of the actor's own techniques waits for is taken before a blow: a thief had hidden and struck
   // from hiding in none of its fights, since hiding alone does no harm (OR-10499). So is one laid on the enemy that
   // serves instead (the thief's Dirty Trick, which blinds: OR-10606), where the technique cannot be used already.
@@ -155,12 +166,17 @@ export class Tactics {
     if (!harm.length || ability.effects.some(e => e.kind === 'attack')) { return 0; }
     const power = Math.min(1, harm.reduce((n, e) => n + Tactics.fells(ability, e, known, target.hp)
       * AbilityUse.touchChance(e, actor, target), 0));
+    // A cure burns the undead at a touch (the SRD's), and is laid on them only where it does more than the blow: a
+    // cleric under the first town had touched two ghouls for one point apiece, turn after turn, her mace in her hand.
+    if (power <= known.blow(target) && harm.every(e => e.targetTrait === 'undead')
+      && ability.effects.some(e => e.kind === 'heal')) { return -20; }
     return Math.max(0, Math.floor(10 * (power - known.blow(target))));
   }
   // How much of what one has left a power's harm takes on the average, its save weighed in.
   private static fells(ability: ArenaAbility, e: ArenaAbility['effects'][number], known: Reckoned, hp: number): number {
     const mean = 'amount' in e && e.amount ? known.mean(e.amount) : 0;
     const of = Math.min(1, mean / hp), half = Math.min(1, mean / 2 / hp), saved = !!ability.resist;
+    if (e.save) { return e.save.success === 'half' ? (of + half) / 2 : of / 2; }
     return e.onResist === 'half' && saved ? (of + half) / 2 : e.onResist === 'negate' && saved ? of / 2 : of;
   }
   // An act's place among the actor's own, as it holds them; then its weapon. Running is the last of what it might do,
@@ -198,10 +214,11 @@ export class Tactics {
     const legal = powers.length ? powers : fought.length ? fought : all;
     // A creature's own powers (a ghoul's paralysing touch, a vampire's charm) are what makes it what it is: used when
     // they are ready, before a plain blow; their rest keeps them from every turn (see AbilityUse).
-    const known = new Reckoned(actor);
+    const known = new Reckoned(actor), leans = Leanings.of(actor);
     let best: Command | undefined, most = 0;
     for (const command of legal) {
-      const score = Tactics.score(state, command, known) + Tactics.own(known, command);
+      const score = Tactics.score(state, command, known) + Tactics.own(known, command)
+        + (leans.length ? Leanings.weigh(leans, state, command, known) : 0);
       if (!best || (score - most || Tactics.first(actor, best, command)) > 0) { best = command; most = score; }
     }
     if (!best) { throw new Error('No legal tactical command'); }

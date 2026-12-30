@@ -1,3 +1,4 @@
+import { Holding } from '../src/holding';
 import { Fighting } from '../src/rules/fighting';
 import { Targeting } from '../src/rules/targeting';
 import { Creation } from '../src/rules/creation';
@@ -98,6 +99,7 @@ describe('arcane spells in the field and the press', () => {
     const dead = { ...foe('dead'), team: mage.team, traits: ['undead'] };
     const { cast } = trial(mage, [dead]);
     cast('enlarge');
+    expect(mage.statuses).toMatchObject([{ id: 'grown_tall', remaining: 170 }]);
     cast('enlarge_person');
     expect(mage.statuses.map(s => s.id)).toEqual(['grown_tall']);
     expect(() => cast('polymorph', 'dead')).toThrow('No eligible');
@@ -146,6 +148,49 @@ describe('arcane spells in the field and the press', () => {
     expect(() => trial(mage, [bull]).cast('maze', 'bull')).toThrow('No eligible');
   });
 
+});
+
+describe('class saves against spells', () => {
+  it('rolls all three base saves for every calling through level twenty', () => {
+    const good = [2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 10, 11, 11, 12];
+    const poor = [0, 0, 1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 4, 5, 5, 5, 6, 6, 6];
+    const tables = { warrior: [good, poor, poor], thief: [poor, good, poor], mage: [poor, poor, good],
+      cleric: [good, poor, good], bard: [poor, good, good], ranger: [good, good, poor], monk: [good, good, good],
+      mystic: [poor, poor, good], commoner: [poor, poor, poor], noble: [poor, poor, good] };
+    const target = { ...foe(), constitution: 10, wisdom: 10, dexterity: 10 };
+    target.equipment = { ...target.equipment, modifiers: {} };
+    const { context } = trial(adept([]), [target]);
+    context.expressions = new Expressions('progression');
+    context.expressions.number = () => 10;
+    for (const [classId, rows] of Object.entries(tables)) {
+      const f = { ...target, classId };
+      for (const [i, kind] of ['fortitude', 'reflex', 'will'].entries()) {
+        for (const [index, base] of rows[i]!.entries()) {
+          f.level = index + 1;
+          Effects.save(f, kind, 15, context);
+          expect(context.events.at(-1), `${classId} ${f.level} ${kind}`).toMatchObject({
+            kind, base, rolled: 10 + base, success: base >= 5 });
+        }
+      }
+    }
+  });
+  it('forecasts the same chance of blindness as the twenty Fortitude rolls', () => {
+    const spell = lookup('cause_blindness'), effect = spell.effects[0]!, caster = adept([spell.id]);
+    if (effect.kind !== 'apply' || !effect.save) { throw new Error('Blindness requires a save'); }
+    for (const classId of ['warrior', 'mage']) {
+      const f = { ...foe(), classId, constitution: 10, level: 20 };
+      f.equipment = { ...f.equipment, modifiers: {} };
+      const { context } = trial(caster, [f]), dice = new Expressions('odds');
+      context.spell = true;
+      let failures = 0;
+      for (let face = 1; face <= 20; face++) {
+        dice.number = () => face;
+        if (!AbilityUse.save({ save: effect.save, target: f, difficulty: 18 }, dice, context)) { failures++; }
+      }
+      expect(failures).toBe(classId === 'warrior' ? 5 : 11);
+      expect(Holding.takes(spell, effect, new Reckoned(caster), f)).toBeCloseTo(failures / 20);
+    }
+  });
 });
 
 describe('high arcane spells', () => {
@@ -352,6 +397,110 @@ describe('spellbook effects in combat', () => {
         expect(Effects.modifiers(victim).noSpellcasting).toBe(true);
         expect(victim.statuses.find(s => s.id === 'silence')?.remaining).toBe(170);
       }
+    }
+  });
+});
+
+describe('the body under a spell', () => {
+  it('uses the bear routine for one action and keeps the caster’s attack progression', () => {
+    const mage = adept(['polymorph']), target = { ...foe(), dexterity: 1 };
+    trial(mage, [target]).cast('polymorph');
+    expect(mage.equipment.routine?.map(w => [w.id, w.damage, w.attackBonus])).toEqual([
+      ['claws', '1d4', undefined], ['claws', '1d4', undefined], ['bite', '1d6', undefined]]);
+    const bite = Effects.combatant({ ...mage, equipment: { ...mage.equipment, weapon: mage.equipment.routine![2]! } });
+    expect(Fighting.toHit(bite)).toBe(Fighting.toHit(Effects.combatant(mage)) - 5);
+    expect(Fighting.weaponDamage(bite, 4, false).amount).toBe(6);
+    expect(HarmAhead.of(lookup('melee'), new Reckoned(mage), target)).toEqual([3, 24]);
+    const fight = new Battle({ id: 'bear', combatants: [mage, target], abilities: Content.abilities }, 'bear');
+    const command = fight.legalCommands().find(c => c.actor === mage.id && c.ability === 'melee')!;
+    expect(command).toBeDefined();
+    const events = fight.step(command);
+    expect(events.filter(e => e.type === 'action' && e.command.actor === mage.id)).toHaveLength(1);
+    expect(events.flatMap(e => e.type === 'attack' && e.actor === mage.id ? [e.weapon] : []))
+      .toEqual(['claws', 'claws', 'bite']);
+  });
+  it('names seven forms and offers a first-level friend the mouse and eagle', () => {
+    const mage = adept(['polymorph']), friend = { ...adept([], 1), id: 'friend', dexterity: 1 };
+    const fight = new Battle({ id: 'forms', combatants: [mage, friend, foe()], abilities: Content.abilities }, 'forms');
+    const choices = CombatModel.build(fight).abilities.filter(a => a.id.startsWith('polymorph'));
+    expect(choices.map(a => a.name).sort()).toEqual(['Polymorph · Bear', 'Polymorph · Constrictor',
+      'Polymorph · Eagle', 'Polymorph · Mouse', 'Polymorph · Shark',
+      'Polymorph · Spider', 'Polymorph · Wolf']);
+    expect(choices.filter(a => a.targets.some(t => t.id === 'friend')).map(a => a.id)).toEqual(['polymorph__eagle', 'polymorph__mouse']);
+    const bear = lookup('polymorph').effects[0]!;
+    expect(Targeting.eligible(bear, mage, mage, 2)).toBe(false);
+    expect(Targeting.eligible(bear, mage, mage, 3)).toBe(true);
+  });
+  it('limits bodies by the subject’s Hit Dice and replaces wings when the same spell changes form', () => {
+    const mage = adept(['polymorph']), friend = { ...adept([], 1), id: 'friend' };
+    const { cast } = trial(mage, [friend]);
+    for (const id of ['polymorph', 'polymorph__wolf', 'polymorph__spider']) {
+      expect(() => cast(id, friend.id)).toThrow('No eligible');
+    }
+    expect(mage.slots![3]).toBe(2);
+    cast('polymorph__eagle', friend.id);
+    expect(Effects.scores(friend).dexterity).toBe(15);
+    expect(Effects.modifiers(friend).evasion).toBe(20);
+    friend.level = 2;
+    cast('polymorph__wolf', friend.id);
+    expect(Effects.scores(friend).strength).toBe(13);
+    expect(Effects.modifiers(friend).evasion ?? 0).toBe(0);
+    expect(friend.statuses.map(s => s.id)).toEqual(['wolf_form']);
+    expect(friend.equipment.weapon.id).toBe('bite');
+    expect(friend.equipment.routine).toHaveLength(1);
+    expect(friend.equipment.weapon.onHit).toMatchObject([{ status: 'prone', contest: { skill: 'trip' } }]);
+    expect(mage.slots![3]).toBe(0);
+  });
+  it('borrows a black bear’s physical scores for self or ally and keeps wounds on return', () => {
+    for (const self of [true, false]) {
+      const mage = adept(['polymorph', 'bears_endurance_arcane']);
+      const ally = { ...adept([]), id: 'friend', strength: 30 };
+      const subject = self ? mage : ally, before = Effects.scores(subject);
+      const { cast, context } = trial(mage, [ally, foe()]);
+      const gear = structuredClone(subject.equipment);
+      cast('polymorph', subject.id);
+      expect(mage.slots![3]).toBe(1);
+      expect(Effects.scores(subject)).toEqual({ ...before, strength: 19, dexterity: 13, constitution: 15 });
+      expect(Effects.combatant(subject).strength).toBe(19);
+      expect(Effects.context(subject)).toMatchObject({ strength: 19, dexterity: 13, constitution: 15 });
+      cast('bears_endurance_arcane', subject.id);
+      expect(Effects.scores(subject).constitution).toBe(19);
+      subject.hp -= 11;
+      subject.statuses.find(s => s.id === 'polymorphed')!.remaining = 0;
+      Effects.expire(subject, () => true, context);
+      expect(Effects.scores(subject)).toEqual({ ...before, constitution: before.constitution + 4 });
+      expect([subject.hp, subject.maxHp]).toEqual([189, 200]);
+      expect(subject.equipment).toEqual(gear);
+    }
+  });
+  it('loses dragon wings with the form while a separate flight keeps its own clock', () => {
+    for (const flying of [true, false]) {
+      const mage = adept(['flight', 'shapechange', 'polymorph']);
+      const { cast } = trial(mage, [foe()]);
+      if (flying) { cast('flight'); }
+      cast('shapechange');
+      expect(Effects.modifiers(mage).evasion).toBe(20);
+      cast('polymorph');
+      expect(mage.statuses.some(s => s.id === 'shapechanged')).toBe(false);
+      expect(Effects.modifiers(mage).hide).toBe(4);
+      expect(Effects.modifiers(mage).evasion ?? 0).toBe(flying ? 20 : 0);
+      expect(mage.statuses.find(s => s.id === 'flight')?.remaining).toBe(flying ? 170 : undefined);
+    }
+  });
+  it('keeps the prior form on a save and sheds it on a failed hostile change', () => {
+    for (const saves of [false, true]) {
+      const target = { ...foe('victim', 1, 90), level: saves ? 21 : 3 };
+      const weapon = structuredClone(target.equipment.weapon);
+      const caster = { ...adept(['polymorph']), team: target.team };
+      trial(caster, [target]).cast('polymorph', target.id);
+      const { cast, context } = trial({ ...adept(['baleful_polymorph', 'demorph']), intelligence: 26 }, [target]);
+      cast('baleful_polymorph', target.id);
+      expect(context.events.find(e => e.type === 'save')).toMatchObject({ modifier: 2, success: saves });
+      expect(target.statuses.map(s => s.id)).toEqual([saves ? 'polymorphed' : 'small_animal']);
+      cast('demorph', target.id);
+      expect(target.statuses).toEqual([]);
+      expect(target.equipment.weapon).toEqual(weapon);
+      expect(target.stowed).toBeUndefined();
     }
   });
 });

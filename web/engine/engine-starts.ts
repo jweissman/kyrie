@@ -1,5 +1,9 @@
 import { PlaySession } from '../../src/session/play-session';
 import { Creation } from './creation';
+import { Itineraries } from '../../src/presentation/itinerary';
+import { MenuTree } from '../../src/frame/menu-tree';
+import { Narrator } from '../../src/presentation/narrator';
+import { ScreenViews } from '../../src/presentation/screen-views';
 import { ScreenModel } from '../../src/ui/screen-model';
 import { StockOpenings } from '../../src/world/stock-openings';
 import type { Message, Request } from '../../src/creation/protocol';
@@ -188,7 +192,7 @@ export class EngineStarts {
       : undefined;
     if (kept) {
       this.phases = {};
-      if (!asked) { ScreenModel.build(kept.campaign); }
+      if (!asked) { await this.looked(key, kept); }
       return kept;
     }
     if (asked) { this.said('Drawing the world'); }
@@ -207,9 +211,25 @@ export class EngineStarts {
     this.phases = { draw: Math.round(drawn - began), place: Math.round(performance.now() - drawn) };
     // One made ready looks once at where it begins, as the first page will: the first look at a world is 0.4 s, a
     // second 0.05 s, and looking changes nothing of the game (test/set-out-ready: the checkpoint is a cold start's).
-    if (!asked) { ScreenModel.build(session.campaign); }
+    if (!asked) { await this.looked(key, session); }
     // A generated world keeps what it was drawn for, so that its transcript can be replayed (see DrawnWorld).
     return lazy ? session.drawnFor({ party: r.party, ...at, lazy }) : session;
+  }
+  // The first page of a game told once before it is asked for, as the page's host will tell it: its screen, the ways to
+  // where it could set out for, its lead and its rows. A page only reads the game (Narrator.leaf), so nothing of it is
+  // changed, and what was worked out of the world is kept for the page itself (KeptParts, WorldMemo). By a screen alone
+  // the country's ways were left to be searched from nothing as Set out now was pressed, once a village had somewhere
+  // to set out for: half of what a player then waited (OR-13681).
+  static look({ campaign }: PlaySession): void {
+    const screen = ScreenViews.paged(campaign, Itineraries.framed(campaign, ScreenModel.build(campaign)));
+    MenuTree.of({ screen, leaf: Narrator.leaf(campaign, screen) });
+  }
+  // One made ready: the screen first, then, a turn of the worker's loop later so that a press made meanwhile is heard,
+  // the rest of the page, unless it has been asked for or given up.
+  private async looked(key: string, session: PlaySession): Promise<void> {
+    ScreenModel.build(session.campaign);
+    await new Promise(resolve => setTimeout(resolve, 0));
+    if (this.ready?.key === key) { EngineStarts.look(session); }
   }
   // Each part of the world taken in: said while it is waited for; given up if made ready for choices since changed.
   // It yields first, a turn of the worker's own loop, so that a Begin asked meanwhile is heard (an await alone does not

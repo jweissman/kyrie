@@ -703,6 +703,22 @@ Feature: Dungeons and sites
       to 327, median 51
     When: M22-beta, World
 
+  @OR-13666 @P3 @requirement
+  Scenario: The singing halls' first level pays whoever fights through it
+    Wanted: On nuvabefu four of the six bands of the halls' first level stand over nothing, and in the cisterns of
+      pufopude all four stand over something, so that a monk's second expedition fought five times and came home with
+      less coin than it had set out with, and 66% of lives can buy something new on their second return where the world
+      gate asks for 75 | the purse over the first expeditions, 30 December
+    Spec: test/small/deep-fights.test.ts
+    In: the deep's fights
+    Test: holds dwellers in most rooms not the keeper's, and no more treasure drawn for it (${art})
+    Status: closed (30 Dec, nights-1230): bands stand over nothing no longer: the coin was drawn for every room, and lay
+      only where the room had been drawn for a hoard, a leader or a mob, so that a band in a trap's room or a riddle's had
+      its coin dropped. It lies now wherever a band stands (DeepPlacement.coin), nothing more being drawn. The monk's
+      second expedition comes home with more coin than it set out with, and 84% of lives (27 of 32) can buy something new
+      on their second return, by the world gate's own reading of the purse
+    When: M22-beta, World
+
   @OR-8901 @P3 @requirement
   Scenario: The first dungeon's second level led by more than its kind's two
     Spec: test/deep-country.test.ts

@@ -19,9 +19,11 @@ export class FightStakes {
     const stake = this.of(a), best = this.likeliest(a);
     return !stake ? {} : { stake, stakeBrief: a.turns ? 'turns it aside' : `${Odds.said(best!.breaks!.odds)} breaks it` };
   }
-  // The odds first: a phone's row cuts its end.
+  // The odds first: a phone's row cuts its end. And of one put before another there is more to fear from, why
+  // (OR-13690).
   static breaks(t: Move['targets'][number]): string {
-    return t.breaks ? `${Odds.said(t.breaks.odds)} breaks its ${t.breaks.blow}` : '';
+    return t.breaks ? `${Odds.said(t.breaks.odds)} breaks its ${t.breaks.blow}`
+      : t.stops === undefined ? '' : `${Odds.said(t.stops)} stops it before it strikes`;
   }
   // What a blow costs whom it falls on, where it lands (HarmAhead): "2 to 9", which a client says as "for 2 to 9".
   // What stands before their hit points is drawn beside them, and not taken off it.

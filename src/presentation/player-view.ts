@@ -5,7 +5,7 @@ import { PresentedNames } from './presented-names';
 import { ReadoutReads } from '../campaign/readout-reads';
 import { Crossing } from '../campaign/crossing';
 import { SpellActs } from '../record';
-import { ContestedOpening, Ways } from '../process';
+import { Ways } from '../process';
 import { OwnWords } from './own-words';
 import { type Operator, Spatial, type Call, type Entity, type MovementMode, ModuleWriter, World, ObservationText,
   EntityIndex, KyrObservations, WorldReads, Delta, type Objective } from 'kyr-lang';
@@ -27,7 +27,6 @@ import { PlayerFrame, type FrameRows } from './player-frame';
 import { PlayerRevision, type SessionHolder } from './player-revision';
 import { Presence } from './presence';
 import { PerceivedParts } from './perceived-parts';
-import { InstalledBy } from '../installed-by';
 
 export interface SpatialScene {
   ancestry: { id: string; name: string; kind: string }[];
@@ -121,7 +120,10 @@ export class PlayerView {
   // The session whose view of a campaign its player's revision reads (PlayerRevision.attend), registered by the session
   // through the projection it reads already.
   static attend(campaign: CampaignView, holder: SessionHolder): void { PlayerRevision.attend(campaign, holder); }
+  // Those of a campaign read as if another aim were followed are its own: what is on offer turns on no aim (OR-13587).
   static frameRows(campaign: CampaignView): ChoiceRows {
+    const under = Undertakings.under(campaign);
+    if (under) { return this.frameRows(under); }
     const revision = PlayerRevision.of(campaign);
     return revision.reading('frameRows', () => campaign.within(() => campaign.readWorld(revision.offered, () => {
       const rows = Costs.time('rows', () => this.list(campaign, revision.offered));
@@ -271,6 +273,11 @@ export class PlayerView {
   // every act (OR-91).
   static observe(campaign: CampaignView): PlayerSnapshot {
     return this.kept(campaign).snapshot ??= Costs.time('observe', () => {
+      // Read as if another aim were followed, it is what the campaign's own is but for which that is: held to what
+      // is perceived worked out whole by test/as-if-followed.
+      const under = Undertakings.under(campaign);
+      if (under) { return Frozen.deep({ ...this.observe(under),
+        followed: Undertakings.told(campaign, Presence.stand(campaign, this.actor(campaign)).perceiving) }); }
       const parts = this.perceive(campaign);
       if (PerceivedParts.oracle) { PerceivedParts.whole(parts, () => this.perceive(campaign)); }
       return Frozen.deep(parts);
@@ -319,8 +326,6 @@ export class PlayerView {
     const party = ReadoutReads.creatures(campaign).filter(c => ids.includes(c.id)), entities = campaign.module.entities;
     const from = PerceivedParts.records(campaign.catalog, campaign.installations.length, ids, party);
     const standing = Presence.stand(campaign, actor), { location, perceiving, dark } = standing;
-    // A contested opening's aim is held in its dark too: its first step is the light (ContestedOpening).
-    const aiming = perceiving || ContestedOpening.holds(campaign);
     // Not an adventure whose head alone is here (AdventureHeads): it is not come to, and is not said to be.
     const situations = campaign.installations.length ?
       campaign.installations.filter(m => !m.head).map(m => ({ name: m.name, description: m.description ?? '' })) :
@@ -341,11 +346,9 @@ export class PlayerView {
       knowledge: CompanyKnowledge.of(campaign, actor, labels),
       deadlines: campaign.installations.filter(m => m.deadline !== undefined).flatMap(m => m.pressures.map(id => ({
         situation: m.name, pressure: labels.get(id) ?? id, at: m.deadline!, passed: elapsed >= m.deadline! }))),
-      choices: publicChoices.map(c => c.choice), followed: aiming ? Undertakings.followed(campaign)?.id : undefined,
+      choices: publicChoices.map(c => c.choice), followed: Undertakings.told(campaign, perceiving),
       // The aims held by the one test every client counts by (Undertakings.held), each in its words.
-      ...(campaign.module.objectives?.length ? { objectives: aiming ? Undertakings.held(campaign)
-        .toSorted((a, b) => PlayerView.own(a) - PlayerView.own(b))
-        .map(o => ({ id: o.id, text: this.aim(campaign, o) })) : [] } : {}),
+      ...Undertakings.listed(campaign, perceiving, o => this.aim(campaign, o)),
       map: CompanyMap.of(campaign, actor, publicChoices.filter(c => c.choice.category === 'travel').map(c => c.action)) };
   }
   // What the company holds and is, by the world's measures and facts of it, each said by the names it labels by. Not
@@ -369,9 +372,6 @@ export class PlayerView {
   }
   // An aim in its words, for the list of those held and for the session, which tells the one just taken up.
   static aim(campaign: CampaignView, o: Objective): string { return AimWords.render(campaign.world, o); }
-  // Your own errand before what the country holds (the page's aim had wandered to whatever was heard of last: the lone
-  // tower, then the cisterns, while the brothers' errand was under way: play 7).
-  private static own(o: Objective): number { return InstalledBy.of(o) === InstalledBy.origin ? 0 : 1; }
   private static holds(level: number, c?: Creature): { holds?: number } {
     return c && c.base.level > level ? { holds: c.base.level } : {};
   }

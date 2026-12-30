@@ -47,6 +47,10 @@ class Newcomers {
 }
 // A night's rest, as the shrine offers it; and whether any of the company has less than such a part of its hit points.
 const rest = '^Work for .* keep|^Rest six hours';
+// A night at the shrine, and a second for one it has only half mended (Thea, down before the king's groom).
+const nights = async (c: Campaign, sleep: () => Promise<void>, maybe: (words: string) => Promise<boolean>) => {
+  for (let n = 0; !n || (n < 2 && under(c, 2 / 3)); n++) { await sleep(); await maybe('^Take a pallet'); }
+};
 const under = (c: Campaign, part: number) => ScreenModel.build(c).party.some(m => m.hp < m.maxHp * part);
 describe('World › The reference loop', () => {
   it('trades with both traders, finds the way down in the old woods, descends, retreats, recovers, sells and descends again', async () => {
@@ -258,7 +262,7 @@ describe('World › The reference loop', () => {
     if (under(c, 1 / 2)) {
       // What they fled comes after them, and stops the way out where it does: gone on with, not fought.
       for (let i = 0; i < 4 && at() !== P('green'); i++) { await act(`^Out to ${heart}`); }
-      await maybe('^Bind .* wounds'); await to('shrine'); await act(rest); await maybe('^Take a pallet'); await to('green'); await to('wood_edge'); await to('wood_ride'); await to('wood_burners'); await to('wood_stones');
+      await maybe('^Bind .* wounds'); await to('shrine'); await nights(c, () => act(rest), maybe); await to('green'); await to('wood_edge'); await to('wood_ride'); await to('wood_burners'); await to('wood_stones');
       await act('^Light a ');
       // The journey stops where someone has moved in since the night before: dealt with, and on room by room.
       await say(`travel:${P('ud_halls_stair_foot')}`); await lit();

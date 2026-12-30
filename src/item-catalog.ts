@@ -1,3 +1,5 @@
+import { ActorValues } from './rules/actor-values';
+import { Conditions } from './ports/conditions';
 import { Bestiary } from './ports/bestiary';
 import { CatalogPort, type CatalogDomain, type RuntimeItem } from './ports/catalog';
 import { Materials } from './ports/materials';
@@ -26,6 +28,8 @@ export interface BodyStatistics {
   defenses?: Defense[];
 }
 export interface Equipment {
+  carried?: Modifiers;
+  skills?: string[];
   modifiers: Modifiers; hooks: Hooks; weapon: WeaponProfile; armorAc: number;
   // The worn armour's type (metal, leather, cloth), for a perk that holds only in it (a guard: data/rules/perks.mercy).
   armor?: { type?: string };
@@ -346,13 +350,13 @@ export class CatalogContext {
     const worn = this.held(creature).reduce((n, m) => n + (m.attributes?.[stat] ?? 0), 0);
     const traits = CatalogPort.domain.passives(creature.traits).modifiers
       .reduce((n, m) => n + (m.attributes?.[stat] ?? 0), 0);
-    return creature.base[stat] + worn + traits;
+    return ActorValues.body(creature.base, creature.state.conditions)[stat] + worn + traits;
   }
   // The modifiers of everything a creature has about it: what it wears, and what a charm gives carried in the pack.
-  held(creature: Creature): Modifiers[] {
+  held(creature: Creature, merged = !!Conditions.breed(creature.state.conditions)): Modifiers[] {
     return (creature.state.inventory ?? []).flatMap(i => {
       const d = this.get(i.definition);
-      return i.equipped ? [d.modifiers ?? {}] : d.charm ? [d.charm.carried] : [];
+      return i.equipped ? merged ? [] : [d.modifiers ?? {}] : d.charm ? [d.charm.carried] : [];
     });
   }
   weapon(id: string, name?: string, worked?: string): WeaponProfile {
@@ -377,6 +381,9 @@ export class CatalogContext {
     const species = this.isBody(creature.raceId) ? this.creature(creature.raceId) : undefined;
     const natural = species?.statistics;
     const wielded = equipped.find(i => this.get(i.definition).weapon);
+    const kit = species?.outfit;
+    const strike = kit && wielded?.definition === kit.weapon ? { attackBonus: kit.attackBonus,
+      damageBonus: kit.damageBonus, ...kit.damage ? { damage: kit.damage } : {} } : {};
     // Of two armours worn (a coat, and bracers that guard as one), the better: they do not add (the SRD's armor bonus).
     const worn = equipped.filter(i => this.get(i.definition).armor)
       .sort((a, b) => this.get(b.definition).armor!.ac - this.get(a.definition).armor!.ac)[0];
@@ -391,8 +398,16 @@ export class CatalogContext {
     }
 
     // A body's own blows carry its kind's riders (see Statistics.riders); a weapon in hand carries none of them.
-    return { modifiers: ModifierSet.sum(this.held(creature)), hooks,
-      weapon: wielded ? { ...this.weapon(wielded.definition, undefined, wielded.material), instance: wielded.id }
+    const skills = equipped.flatMap(i => {
+      const item = this.get(i.definition);
+      return [...item.capability ? [item.capability] : [], ...item.charm?.gives ?? []];
+    });
+    const carried = (creature.state.inventory ?? []).some(i => !i.equipped && this.get(i.definition).charm)
+      ? ModifierSet.sum(this.held(creature, true)) : undefined;
+    return { modifiers: ModifierSet.sum(this.held(creature, false)), hooks, ...carried ? { carried } : {},
+      ...skills.length ? { skills } : {},
+      weapon: wielded ? { ...this.weapon(wielded.definition, undefined, wielded.material),
+        ...strike, instance: wielded.id }
         : natural?.strikes ? routine![0]! : this.body(CreatureVariants.weapon(creature, natural?.weapon) ?? 'fist', natural),
       armorAc: worn ? this.get(worn.definition).armor!.ac : natural?.armor ? this.get(natural.armor).armor!.ac
         + StatExpressions.armor(natural.armorBonus, { level: creature.base.level }) : 0,

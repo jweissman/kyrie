@@ -2,6 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { Content } from '../../src/content';
 import type { CreatureStore } from '../../src/creature-store';
+import { FieldUse } from '../../src/campaign/field-use';
 import { DeepMechanisms } from '../../src/world/deep/deep-mechanisms';
 import { DeepPurposes } from '../../src/world/deep/deep-purposes';
 import { DeepRooms } from '../../src/world/deep/deep-rooms';
@@ -37,12 +38,14 @@ const company = async (classId: string, spell?: string, kyr = vault) => {
   return t.perform('wait');
 };
 const sonic = ['bell_of_brass', 'break_the_looking_glass', 'glass_chime', 'greater_shout', 'judgment_of_the_peaks',
-  'shatter', 'shatter_divine', 'shout', 'sound_burst', 'sound_lance', 'the_iron_choir', 'thunderclap', 'thunderstorm', 'whistle_down_the_king'];
+  'orb_of_sound', 'orb_of_sound_lesser', 'shatter', 'shatter_divine', 'shout', 'sonic_orb_lesser', 'sound_burst', 'sound_lance', 'the_iron_choir', 'thunderclap', 'thunderstorm', 'whistle_down_the_king'];
 describe('sound breaks what is brittle', () => {
   it('offers every sonic spell of the catalog at a thing that suits the try, by one rule', async () => {
     const t = await company('warrior');
     const looses = t.world.related('looses').filter(r => r.args[1] === 'shattering').map(r => r.args[0]!).sort();
     expect(looses).toEqual(sonic);
+    // And what burns the undead alone lets no light loose at a thing: a cure is cast at nobody's casket.
+    expect(['cure', 'cure_minor', 'heal'].filter(id => FieldUse.looses(id))).toEqual([]);
   });
   it('breaks a sealed glass case by Thunderclap cast at it, from its own row', async () => {
     const t = await company('mage', 'thunderclap');

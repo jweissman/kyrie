@@ -1,3 +1,4 @@
+import { SaveProgression } from '../rules/save-progression';
 import { BackgroundCatalog } from '../rules/background-catalog';
 import type { Catalog, Member } from './protocol';
 
@@ -32,7 +33,7 @@ export class CreationRules {
       : []).join(', ');
   }
   // What a quality does at a score, line by line, for someone of a calling. A save is the die, the quality's fighting
-  // measure and the level (one, at creation), as the sheet's saves are; a sheet, which says its saves exactly with
+  // measure and the first-level base save, as the sheet's saves are; a sheet, which says its saves exactly with
   // what is worn counted, asks for the lines without them (play 7 read "Against madness: −1" over "+0 and the die").
   static quality(id: string, score: number, calling?: Calling, saves = true): string[] {
     return this.does(id, score, calling).map(l => saves ? l : l.replace(/ ?(Against|Getting out of the way)[^.:]*: [^.]*\./g, ''))
@@ -41,7 +42,7 @@ export class CreationRules {
   private static does(id: string, score: number, calling?: Calling): string[] {
     const mod = this.modifier(score), f = this.signed(mod), harm = this.signed(Math.max(0, mod));
     const spells = calling?.casts === id ? [this.casting(calling)] : [];
-    const save = `${this.signed(mod + 1)} and the die`;
+    const save = `${this.signed(mod + SaveProgression.base(calling?.goodSaves, 1, id))} and the die`;
     switch (id) {
       case 'strength': return [`A blow with a weapon in the hand: ${f} to hit, ${harm} to the harm it does.`,
         `Climbing, and lifting or forcing what is stuck: ${f} to the roll. Against paralysis: ${save}.`];

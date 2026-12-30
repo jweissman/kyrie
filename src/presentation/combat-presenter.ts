@@ -1,3 +1,4 @@
+import { Nonlethal } from '../rules/nonlethal';
 import { YieldTold } from './yield-told'; import { FightEnd } from '../fight-end';
 import { FictionalTime } from '../time';
 import { PresentationResources } from '../ports/presentation-resources';
@@ -50,12 +51,12 @@ export class CombatPresenter {
     const spent = event.type === 'damage' && event.hp === 0 && event.amount < event.rolled + (m?.bonus ?? 0)
       && !m?.resistance && !m?.reduction && !m?.kept;
     const calculation = [`roll ${event.rolled}`, ...parts, ...spent ? [`${event.amount} was all it had left`] : []].join(', ');
-    return `${target} takes ${event.amount} ${event.damageType === 'true' ? '' : event.damageType ?? ''} damage (${foe ? '' : `${event.hp} HP; `}${calculation}).`;
+    return `${target} takes ${event.amount} ${event.damageType === 'true' ? '' : event.damageType ?? ''} damage (${foe ? '' : `${event.hp} HP; `}${calculation})${Nonlethal.state(event.hp, event.nonlethal)}.`;
   }
   // A mending, or a regeneration stopped (the fire that stopped it, said as what it is).
   private static healed(event: Extract<CombatEvent, { type: 'damage' | 'heal' }>, target: string, foe: boolean): string {
     if (event.stoppedBy) { return `${target}: ${DefenseTelling.detail(event).join(', ')}.`; }
-    return `${target} recovers ${event.amount} HP${foe ? '' : ` (${event.hp} HP)`}.`;
+    return `${target} recovers ${event.amount} HP${foe ? '' : ` (${event.hp} HP)`}${Nonlethal.state(event.hp, event.nonlethal)}.`;
   }
   // Two or more of a thing given are said as many ("2 flasks of lamp oil"), a thing's name being capitalised as the
   // catalog has it; a count of something else (experience, spell slots) as it is.
@@ -146,6 +147,7 @@ export class CombatPresenter {
       return `${target} ${event.success ? 'passes' : 'fails'} the ${event.kind ?? event.stat ?? ''} save.`;
     }
     const terms = event.die === undefined ? `${event.rolled}` : [`d20 ${event.die}`, `${event.stat} ${event.modifier}`,
+      ...event.base !== undefined ? [`base ${event.base}`] : [],
       ...event.level !== undefined ? [`level ${event.level}`] : [], ...event.bonus ? [`bonus ${event.bonus}`] : []]
       .join(' + ') + ` = ${event.rolled}`;
     return `${target} ${event.success ? 'passes' : 'fails'} the ${event.kind ?? event.stat ?? ''} save (${terms} `
@@ -254,13 +256,12 @@ export class CombatPresenter {
     const target = 'target' in event ? this.called(state, event.target) : '';
     switch (event.type) {
       case 'action': {
-        const name = this.called(state, event.command.actor);
         const ability = Content.ability(event.command.ability)?.name ?? event.command.ability;
         if (event.source?.kind === 'trap') { return `${event.source.name ?? ability} triggers.`; }
         // A blow is told by its hit or miss, not as "uses Melee Attack" before it (register M19-121).
         if (!event.source && this.untold(event.command.ability)) { return ''; }
         const carried = event.source?.kind === 'item' && ItemCatalog.carried(event.command.ability);
-        return `${name} uses ${carried ? ItemNames.called(event.source!.name ?? ability)
+        return `${this.called(state, event.command.actor)} uses ${carried ? ItemNames.called(event.source!.name ?? ability)
           : event.source?.kind === 'item' ? event.source.name ?? ability : ability}.`;
       }
       case 'damage': return this.damage(event, target, this.foe(event, state));
@@ -297,6 +298,7 @@ export class CombatPresenter {
       case 'gain': return this.gained(event, target);
       case 'learn': return this.learnt([event], state);
       case 'summon': return this.answered(event.detail, actor, this.foe(event, state));
+      case 'shift': return target + (event.detail === 'press' ? ' appears in the press.' : ' appears in the rear.');
       case 'dismiss': return `${event.detail} goes back whence it came.`;
       case 'react': return `${actor} answers ${target}.`;
       case 'travel': return `${actor} travels to ${event.detail}.`;

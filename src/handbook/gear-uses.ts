@@ -9,6 +9,7 @@ import { OutsideFight } from '../rules/outside-fight';
 import { RegionSights } from '../world/region-sights';
 import type { CanonItemReader } from './catalog';
 import { GearAsks, type GearAsk } from './gear-asks';
+import { GearWorks } from './gear-works';
 import { HandbookText } from './text';
 
 // One use of a kind of thing: what a player does with it, what limits it, and what does it (a field of its record and
@@ -25,7 +26,7 @@ export class GearUses {
   // How a line of a use begins, none of which is a bare property (a pack's six more): what heads an entry's rules as
   // its use (EncyclopediaEntry.rulesNamed).
   static readonly said = new RegExp('^(?:Used|Lit|Filled|Burns|Enough for|Helps|Strikes|Serves|A ration|With it|Some|One'
-    + '|Eaten|From a height|Carried, it shows)\\b');
+    + `|Eaten|From a height|Carried, it shows|.*Good only to sell|${GearWorks.begins})\\b`);
   static of(id: string, i: ItemKind, items: CanonItemReader): GearUse[] {
     const used = this.effect(i);
     return [...this.lit(id, i, used, items), ...this.burns(i, items), ...this.aids(id, i), ...this.tool(i),
@@ -73,7 +74,7 @@ export class GearUses {
   // A professional's tool.
   private static tool(i: ItemKind): GearUse[] {
     return i.tool?.length ? [{ by: `a tool of ${i.tool.join(', ')}`,
-      use: `Helps one trained in ${this.named(i.tool)} (+${Checks.toolBonus} to the check).`,
+      use: `For one trained, ${this.named(i.tool)}: +${Checks.toolBonus} to the check.`,
       limits: ['The untrained gain nothing.'], rule: 'the catalog\'s tool; PartyCapabilities.tool, Checks.bonus' }] : [];
   }
   // What it does the work of, where that is asked for by name (passages.kyr's meets); a pot by the meal's own rule.
@@ -81,10 +82,8 @@ export class GearUses {
     return (i.serves ?? []).map(need => this.service(need, items.definition(need)));
   }
   private static service(need: string, kind: ItemKind | undefined): GearUse {
-    if (need === 'cooking') {
-      return { by: 'cooking', use: `A ration cooked in it lasts the company ${GearAsks.all.cooked} hours longer.`,
-        limits: ['A second adds nothing.'], rule: 'needs.kyr\'s meal, care.kyr\'s rest_meal' };
-    }
+    const work = GearWorks.of(need);
+    if (work) { return work; }
     const rule = 'the catalog\'s serves; passages.kyr\'s meets';
     return kind ? { by: `serves as ${need}`, use: `Serves wherever ${MechanicsText.an(kind.name.toLowerCase().replace(/s$/, ''))} is asked for.`,
       limits: ['It is kept.'], rule }
@@ -98,7 +97,7 @@ export class GearUses {
   // A garment, by what it does for its wearer (a cloak against the cold); a thing of power says its own (item).
   private static worn(i: ItemKind): GearUse[] {
     const does = i.slot && ['gear', 'tool'].includes(i.category) ? MechanicsText.modifiers(i.modifiers ?? {}) : [];
-    return does.length ? [{ by: 'worn', use: `Worn, ${does.join(', ')}.`, limits: ['In the pack it does nothing.'],
+    return does.length ? [{ by: 'worn', use: `Worn: ${does.join(', ')}.`, limits: ['Nothing while packed.'],
       rule: 'the catalog\'s modifiers; Items.expose' }] : [];
   }
   // A map, which charts the hex it is carried in; and the glass, which sees farther from a height in clear weather.

@@ -35,10 +35,16 @@ export class ProcessLinks {
     return new ProcessChain(ends, links.wants);
   }
   private others(open: readonly Wanted[]): boolean {
-    const { module } = this.from, { byId } = EntityIndex.of(module.entities);
+    const { module } = this.from;
+    // Whom a part names is read off it, and asked first; whether it is so is the world's, solved afresh for each, and
+    // had been asked of every part of every rule before it (some 25 ms, each time anybody walked: OR-13587).
     return Bringing.rules(module, open).some(([at]) => ProcessNeeds.parts(module, module.rules![at]!.when)
-      .filter(p => !this.so(p)).flatMap(p => ProcessNeeds.reads(p))
-      .some(c => !ProcessLinks.ours(c.name) && c.args.some(x => x !== this.who && byId.get(x)?.type === 'group')));
+      .some(p => this.theirs(p) && !this.so(p)));
+  }
+  private theirs(p: Predicate): boolean {
+    const { byId } = EntityIndex.of(this.from.module.entities);
+    return ProcessNeeds.reads(p).some(c => !ProcessLinks.ours(c.name)
+      && c.args.some(x => x !== this.who && byId.get(x)?.type === 'group'));
   }
   private get who(): string { return this.from.playerActor ?? 'party'; }
   private wanting(w: Wanted): boolean {

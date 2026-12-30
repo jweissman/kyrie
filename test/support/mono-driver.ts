@@ -21,10 +21,11 @@ export interface MonoInspection {
   talk?: { kind: string; text: string }[];
   // At a place: what its glance leads with and rows, and which sheet draws each other choice (see Raised).
   // frontier: what the glance says stands where nothing is led (the aim's frontier), as a gold walk reads a stop.
+  // risked: the row it says is the aim's way at a risk, never drawn gold.
   // continues: the act that carries the followed aim on (the gold); takes: the one that takes an aim up (HeldWay).
   glance?: { arrival: string; sight?: string;
     acts: { choice: string; why: string; marks: string[]; continues?: true; takes?: true }[]; ways: string[];
-    frontier?: string };
+    frontier?: string; risked?: string };
   sheets?: { look: string[]; ways: string[]; more: string[] };
   armed?: string;
   // Every id the page can do now (the engine's offer as the page holds it), and the aims as the journal draws them.

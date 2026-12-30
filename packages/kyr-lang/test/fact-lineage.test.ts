@@ -1,5 +1,6 @@
-import { describe, expect, it } from 'bun:test';
+import { describe, expect, it, spyOn } from 'bun:test';
 import { FactLineage } from '../src/fact-lineage';
+import { SharedFacts } from '../src/shared-facts';
 import { KeptReading, ModuleParser, ModuleWriter, Stamps, World, type Change } from 'kyr-lang';
 
 // A world's lists read off their lines (FactLineage) read as the whole lists do: the facts by an argument, in the
@@ -70,6 +71,24 @@ describe('a world read off its lists\' lines', () => {
       }
     }
   });
+  it('tells the changes that make one world another, in the order the whole lists give them', () => {
+    for (let i = 1; i < lined.length; i++) {
+      for (const j of [i - 1, Math.max(0, i - 5), Math.floor(i / 2)]) {
+        expect(lined[i]!.changesSince(lined[j]!)).toEqual(whole[i]!.changesSince(whole[j]!));
+        expect(lined[j]!.changesSince(lined[i]!)).toEqual(whole[j]!.changesSince(whole[i]!));
+      }
+    }
+  });
+  it('tells them of one thing moved without going through where every other is', () => {
+    const before = new World(m).apply(things.map(t => ({ kind: 'assert' as const, call: call('at', t, 'p0') })));
+    const after = before.apply([{ kind: 'assert', call: call('at', 't3', 'p1') }]);
+    const through = spyOn(SharedFacts.prototype, 'entries');
+    try {
+      expect(after.changesSince(before).map(c => [c.kind, World.format(c.call)]))
+        .toEqual([['retract', 'at(t3, p0)'], ['assert', 'at(t3, p1)']]);
+      expect(through).not.toHaveBeenCalled();
+    } finally { through.mockRestore(); }
+  });
   it('tells the names two worlds have written differently, as comparing every name does', () => {
     // Off the names written since an earlier world's stamps (Stamps.written), for worlds one of the other's line, of
     // one earlier world, and of neither (branched long before).
@@ -89,6 +108,20 @@ describe('a world\'s lines, kept and rooted again', () => {
     const b = w.apply([{ kind: 'assert', call: call('lit', 't1') }]);
     expect(new Set(a.stamping.written(b.stamping, true))).toEqual(new Set(['at', 'lit']));
     expect(a.stamping.written(b.stamping)).toEqual(['at']);
+  });
+  it('tells which facts were put back in another place, the rest listed in one order in both', () => {
+    let told = 0;
+    for (let i = 1; i < lined.length; i++) {
+      for (const j of [i - 1, Math.max(0, i - 5), Math.floor(i / 2)]) {
+        const [was, is] = [lined[j]!.held('at')[0], lined[i]!.held('at')[0]], moved = FactLineage.moved(was, is);
+        if (!moved) { continue; }
+        const [early, late] = [[was, is], [is, was]].map(([a, b]) => [...a?.keys() ?? []]
+          .filter(k => b?.has(k) && !moved.includes(k)));
+        expect(early).toEqual(late);
+        told += moved.length;
+      }
+    }
+    expect(told).toBeGreaterThan(20);
   });
   it('keeps a reading only while what it picked is as it was', () => {
     // Readings that pick a few facts of where everyone is (who is at a place among them, in the order the list holds

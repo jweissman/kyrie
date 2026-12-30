@@ -1,6 +1,8 @@
 import { afterEach, describe, expect, it, mock, spyOn } from 'bun:test';
 import { EngineHost } from '../web/engine/engine-host';
 import { PlaySession } from '../src/session/play-session';
+import { KeptParts } from '../src/presentation/kept-parts';
+import { FirstKept } from '../web/engine/first-kept';
 import { Digest } from '../src/session/digest';
 import type { CreationChoice } from '../src/creation/creation-flow';
 import type { Frame, Message } from '../src/creation/protocol';
@@ -39,10 +41,15 @@ class Making {
     }
     return made;
   }
+  // told: the parts of the page worked out only now, by their keys (KeptParts); frame: what it shows, but how long it
+  // took.
   static async setOut(host: EngineHost) {
-    await host.handle({ kind: 'set-out' });
+    const told: string[] = [];
+    KeptParts.told = key => { told.push(key); };
+    const frame = FirstKept.said(await host.handle({ kind: 'set-out' }) as Frame);
+    KeptParts.told = undefined;
     const session = host.played!;
-    return { checkpoint: JSON.stringify(session.checkpoint()), digest: Digest.of(session.campaign) };
+    return { told, frame, checkpoint: JSON.stringify(session.checkpoint()), digest: Digest.of(session.campaign) };
   }
   static readonly first: [CreationChoice, string][] = [['presenting', 'he'], ['calling', 'mage']];
   static readonly last: [CreationChoice, string][] = [['calling', 'warrior'], ['presenting', 'she'], ['name', 'Ysolde']];
@@ -63,6 +70,7 @@ describe('a life made by the engine, set out on', () => {
     await Making.choose(ready.host, Making.last);
     await Making.whole(ready.host);
     await Making.until(started, 2);
+    await ready.host.handle({ kind: 'idle' });
     const prepared = await Making.setOut(ready.host);
     expect(started.mock.calls.length).toBe(2);
     expect(ready.said[0]).toBe('Placing its people');
@@ -76,6 +84,11 @@ describe('a life made by the engine, set out on', () => {
     expect(started.mock.calls.length).toBe(3);
     expect(prepared.digest).toBe(fresh.digest);
     expect(prepared.checkpoint === fresh.checkpoint).toBe(true);
+    // The page it opens on was told as it was made ready, so that none of it is worked out as Set out is pressed: the
+    // ways to where the life could set out for had been searched from nothing (OR-13681).
+    expect(prepared.frame === fresh.frame).toBe(true);
+    expect(fresh.told.length).toBeGreaterThan(5);
+    expect(prepared.told).toEqual([]);
   }, 240000);
   it('sets out with the weapon its name page shows in hand, the one struck best with', async () => {
     const { host } = Making.host();

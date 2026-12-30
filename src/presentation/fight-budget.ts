@@ -1,6 +1,11 @@
 // What a step of a reckoning may take (DangerSense.step): so many fights not yet played, and no more of them once its
 // time is gone, but one at least, so that every step gets on.
 export class FightBudget {
+  // What a step may take, all that an input which comes meanwhile waits: a few fights, no more of them once this is
+  // gone. Three fights whatever they took had been a step: 102 ms for a process's first, and 55 to 78 where a band is
+  // first met (OR-12075: a way pressed on a life's second page waited 100 ms behind one).
+  static readonly slice = 8;
+  static step(): FightBudget { return new FightBudget(3, this.slice); }
   private played = 0;
   private readonly until: number;
   constructor(private readonly most: number, ms: number, private readonly apart = false) {

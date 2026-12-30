@@ -2123,6 +2123,19 @@ Feature: Adventures and their endings
       dark, and Mossop's lantern has oil
     When: M22-beta, World
 
+  @OR-13611 @P2 @defect
+  Scenario: Smoor and Kettlewarm each send a witness to the Empty Seat
+    Wanted: Smoor and Kettlewarm stood in the world with no witness for the Empty Seat, where every other province has
+      one, and the spec that holds it failed as it loaded, which the night called only "the job itself" | the whole
+      suite, 29 December
+    Spec: test/succession-witnesses.test.ts
+    In: the returning succession witnesses
+    Test: gives every area an evidence-gated local voice, a durable twist and a role in the siege
+    Status: closed (29 Dec, witnesses-1229): Pim Skerry of Smoor and Wystan Ullage of Kettlewarm are each a witness for
+      the Empty Seat once their own tale is done, as every other province has one; and a spec that failed as it loaded
+      is named by the night with what it threw (test/small/last-night.test.ts), no longer "the job itself"
+    When: M22-beta, World
+
   @OR-13554 @P3 @requirement
   Scenario: The Common Fire's thin parts: nothing in a hearth is of the seed's drawing, and Pim is carried up in one act
     Wanted: the author wished for a find in each house's flue, another in each world (a ring, a nest, a boot), and built
@@ -2848,3 +2861,31 @@ Feature: Adventures and their endings
       and the three of them brought together to call. It rains at the thirtieth press; which way the Widow goes is the
       player's to say, and she has been seen close by then
     When: M22-beta, World
+
+  @OR-13621 @P2 @requirement
+  Scenario: How many of a world's people belong to more than one story is counted
+    Wanted: of the named people of a new world, how many are named by the acts, rules, tellings or aims of a story that did
+      not bring them, held so that it only rises | the owner, 29 December: "conservation of detail"
+    How: a census beside the others (scripts/census), over the world gate's worlds; by hand it was 31 of 221 in s0 and 28 of
+      173 in pufopude
+    Status: open (29 Dec)
+    When: M22-beta, Instruments
+
+  @OR-13622 @P2 @requirement
+  Scenario: An adventure asks for somebody by what they are, and is given one who lives there
+    Wanted: an adventure can have a town's innkeeper, trader or priest and nobody else, and so brings its own people; it
+      should ask for a smith, or somebody widowed, or whoever is owed money, and be given one who is there | the owner, 29
+      December: "pick things out of existing worlds more effectively"
+    How: a part in the adventure's cast with what it asks of them, met when the country is made from those within reach, the
+      same person given to several stories unless one would end or remove them; its own written person where nobody fits
+    Status: open (29 Dec)
+    When: M22-beta, Game
+
+  @OR-13623 @P2 @requirement
+  Scenario: Three stories of the first village share their people
+    Wanted: three adventures that begin in the first village laid over one set of people, read side by side with the same
+      three as they are: words spent on introductions, people met, and whether a player remembers them | the owner, 29
+      December: "superposition and overlaying certain characters"
+    How: by hand first, with one blind play of each, before OR-13622 is built for all
+    Status: open (29 Dec)
+    When: M22-beta, Game

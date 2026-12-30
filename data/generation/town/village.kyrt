@@ -91,7 +91,10 @@
   Initially Assert bandSort({t}_crypt_foe, sort_beast).
   Initially Assert unlit({t}_crypt). Initially Assert unlit({t}_crypt_bones). Initially Assert unlit({t}_crypt_vault).
   Observe {t}_crypt_trap at {t}_shrine as fixture when true "A trapdoor stands open in the floor, and steps go down." teaches {t}_crypt_way.
-  Observe {t}_crypt_scene at {t}_crypt as fixture when true "Low vaults on thick pillars. The names of {town}'s dead are cut in the floor, the oldest worn to nothing.".
+  Observe {t}_crypt_scene at {t}_crypt as fixture when true "Low vaults on thick pillars. The names of {town}'s dead are cut in the floor.".
+  // The beast is heard from the crypt before it is met (data/rules/inhabitants.kyr's comesBeside).
+  Entity {t}_crypt_sound: element "{sound}". Initially Assert gives({t}_crypt_foe, {t}_crypt_sound).
+  Observe {t}_crypt_foe_heard beside ?w as sound when comesBeside(?w, ?q, {t}_crypt_sound) "From {?q} comes {sound}.".
   Observe {t}_crypt_bones_scene at {t}_crypt_bones as fixture when not knows(party, {t}_crypt_quiet) "Skulls rise to the roof on either side. Some have been pulled down and lie about the floor.".
   Observe {t}_crypt_bones_straight at {t}_crypt_bones as fixture when knows(party, {t}_crypt_quiet) "Skulls rise to the roof on either side. Every skull is back in its row.".
   Observe {t}_crypt_vault_scene at {t}_crypt_vault as fixture when true "A stone man lies on a stone bed with his hands crossed. The wall at his head has been broken in from the other side.".
@@ -143,7 +146,7 @@
   // The beast killed, or sent off by a calling's own way with it (quit). One only fed is there still: whoever keeps the
   // church says so, once, to a company come up from the vault past it.
   Query {t}_crypt_empty() means dead({t}_crypt_foe) or quit({t}_crypt_foe).
-  Observe {t}_crypt_bones_gone at {t}_crypt_bones as fixture when quit({t}_crypt_foe) and not knows(party, {t}_crypt_quiet) "There is a bed scraped out among the bones, and nothing in it.".
+  Observe {t}_crypt_bones_gone at {t}_crypt_bones as fixture when quit({t}_crypt_foe) and not knows(party, {t}_crypt_quiet) "There is a bed among the bones, and nobody in it.".
   Rule {t}_crypt_heard_still when at(party, {t}_shrine) and been(party, {t}_crypt_vault) and tolerates({t}_crypt_foe, party) and not {t}_crypt_empty() and alert({t}_priest) and at({t}_priest, {t}_shrine) and not hostile({t}_priest, party) once says "{{t}_priest} listens at the trapdoor. 'You have your silver, and I still have my lodger.'" { }
   // Whoever keeps the church hears that the beast is dead, and puts the bone-house straight behind the company: what it
   // did is seen by somebody, and the room it comes back through is another than it left.
@@ -165,6 +168,7 @@
   }
 --- foe rat
 >> heard Something gnaws down in my crypt all night, and by day it has stopped hiding.
+>> sound a low, steady gnawing
   Person {t}_crypt_foe "the great rat of the bone-house" at {t}_crypt_bones {
     Role "a rat the size of a dog, fat and bold". Species rat. Variant great. Numbers 1. Level 1. Temperament territorial. Lair {t}_crypt_bones. Guards {t}_crypt_slab.
     State {t}_crypt_held blocking "The rat lies across the founder's slab.".
@@ -172,22 +176,23 @@
     Comes "The rat comes over the skulls at you.".
   }
   Observe {t}_crypt_bones_after at {t}_crypt_bones as fixture when dead({t}_crypt_foe) and not knows(party, {t}_crypt_quiet) "Nothing gnaws in here now. The rat had made its nest of hymn pages.".
---- foe cat
->> heard We buried the church cat at harvest. Something is down in my crypt, and it mews.
->> lost the cat's bell
-  Initially Assert bandSort({t}_crypt_foe, sort_dead).
-  Person {t}_crypt_foe "the dead cat of the bone-house" at {t}_crypt_bones {
-    Role "the church cat, some months buried, still at its rounds". Species cat. Variant zombie. Numbers 1. Level 1. Temperament territorial. Lair {t}_crypt_bones. Guards {t}_crypt_slab.
-    State {t}_crypt_held blocking "The cat sits on the founder's slab.".
-    Warns "The cat gets up, one end at a time, and arches its back at you.".
-    Comes "The cat comes for you. Its tail stays behind.".
+--- foe kite
+>> heard Something takes my altar-cloths off the line, and carries them down into the crypt.
+>> sound wings, and linen tearing
+>> lost the altar-cloth
+  Person {t}_crypt_foe "the kite of the bone-house" at {t}_crypt_bones {
+    Role "a great white-headed bird, nesting in stolen linen". Species bone_kite. Numbers 1. Level 1. Temperament territorial. Lair {t}_crypt_bones. Guards {t}_crypt_slab.
+    State {t}_crypt_held blocking "The kite has built its nest on the founder's slab.".
+    Warns "The kite rises in its nest and opens its wings.".
+    Comes "The kite comes at you, beak first.".
   }
-  Observe {t}_crypt_bones_after at {t}_crypt_bones as fixture when dead({t}_crypt_foe) and not knows(party, {t}_crypt_quiet) "The dead cat lies still.".
-  Observe {t}_crypt_bones_lost at {t}_crypt_bones as fixture when at({t}_crypt_lost, {t}_crypt_bones) "There is a bell on its ribbon, with no tongue in it.".
-  Kind {t}_crypt_lost_kind "the church cat's bell" is gear worth 1 weighing 0 described "A cat's bell on a ribbon.".
-  Item {t}_crypt_lost "the church cat's bell" is {t}_crypt_lost_kind nowhere.
+  Observe {t}_crypt_bones_after at {t}_crypt_bones as fixture when dead({t}_crypt_foe) and not knows(party, {t}_crypt_quiet) "There is nothing in the kite's nest but linen.".
+  Observe {t}_crypt_bones_lost at {t}_crypt_bones as fixture when at({t}_crypt_lost, {t}_crypt_bones) "One altar-cloth in the nest is still whole.".
+  Kind {t}_crypt_lost_kind "the church's altar-cloth" is gear worth 1 weighing 0 described "White linen, with a claw-hole in one corner.".
+  Item {t}_crypt_lost "the church's altar-cloth" is {t}_crypt_lost_kind nowhere.
 --- foe spider
 >> heard There is a web across my crypt steps, and I cannot find the choirboy's hat.
+>> sound a dry scratching
 >> lost the choirboy's hat
   Person {t}_crypt_foe "the spider of the bone-house" at {t}_crypt_bones {
     Role "a pit spider as big as a cat, with a web strung from skull to skull". Species spider. Variant pit. Variant young. Variant stiff. Numbers 1. Level 1. Temperament territorial. Lair {t}_crypt_bones. Guards {t}_crypt_slab.
@@ -201,6 +206,7 @@
   Item {t}_crypt_lost "a choirboy's hat" is {t}_crypt_lost_kind nowhere.
 --- foe centipede
 >> heard There are feet under my floor at prayers. A great many, and all in step.
+>> sound the tick of a great many feet
   Person {t}_crypt_foe "the centipede of the bone-house" at {t}_crypt_bones {
     Role "a centipede as long as an arm, wound in and out of the skulls". Species centipede. Numbers 1. Level 1. Temperament territorial. Lair {t}_crypt_bones. Guards {t}_crypt_slab.
     State {t}_crypt_held blocking "The centipede lies in coils on the founder's slab.".
@@ -210,6 +216,7 @@
   Observe {t}_crypt_bones_after at {t}_crypt_bones as fixture when dead({t}_crypt_foe) and not knows(party, {t}_crypt_quiet) "The skulls have stopped rattling.".
 --- foe badger
 >> heard Something in my crypt snores through the sermon.
+>> sound a slow snoring
   Person {t}_crypt_foe "the badger of the bone-house" at {t}_crypt_bones {
     Role "an old badger, bedded down in a heap of ribs". Species badger. Numbers 1. Level 1. Temperament territorial. Lair {t}_crypt_bones. Guards {t}_crypt_slab.
     State {t}_crypt_held blocking "The badger's bed is against the founder's slab.".
@@ -219,6 +226,7 @@
   Observe {t}_crypt_bones_after at {t}_crypt_bones as fixture when dead({t}_crypt_foe) and not knows(party, {t}_crypt_quiet) "The badger's bed of ribs is kicked all over the floor.".
 --- foe adder
 >> heard I found a cast skin on the crypt steps, as long as my leg. Whoever left it is still down there.
+>> sound a long, dry slither
   Person {t}_crypt_foe "the adder of the bone-house" at {t}_crypt_bones {
     Role "an old adder, coiled in a skull too small for it". Species snake. Numbers 1. Level 1. Temperament territorial. Lair {t}_crypt_bones. Guards {t}_crypt_slab.
     State {t}_crypt_held blocking "The adder lies along the founder's slab.".
@@ -228,6 +236,7 @@
   Observe {t}_crypt_bones_after at {t}_crypt_bones as fixture when dead({t}_crypt_foe) and not knows(party, {t}_crypt_quiet) "The skull the adder had for a house is empty.".
 --- foe beetle
 >> heard A red light goes round my crypt after dark, and nobody is carrying it.
+>> sound a steady clicking
   Person {t}_crypt_foe "the lamp-beetle of the bone-house" at {t}_crypt_bones {
     Role "a beetle with two red lamps in its head". Species beetle. Numbers 1. Level 1. Temperament territorial. Lair {t}_crypt_bones. Guards {t}_crypt_slab.
     State {t}_crypt_held blocking "The beetle stands on the founder's slab.".
@@ -237,6 +246,7 @@
   Observe {t}_crypt_bones_after at {t}_crypt_bones as fixture when dead({t}_crypt_foe) and not knows(party, {t}_crypt_quiet) "The beetle's lamps have gone out.".
 --- foe owl
 >> heard Something flew up my crypt steps at me without a sound, and took the candle.
+>> sound the click of a beak
 >> lost the candle
   Person {t}_crypt_foe "the owl of the bone-house" at {t}_crypt_bones {
     Role "an owl the size of a child, with a nest among the skulls". Species owl. Numbers 1. Level 1. Temperament territorial. Lair {t}_crypt_bones. Guards {t}_crypt_slab.
@@ -360,7 +370,7 @@
   }
   Rule {id}_minded when been(party, {t}_crypt) and together({id}, party) once { Assert willing({id}, party). }
   Initially Set hire({id}) to 8.
-  Entity {id}_told: fact "'For a fighter, {she}, at the wood's edge.'".
+  Entity {id}_told: fact "'For a fighter, {she}, at the wood's edge, once you have been down there.'".
 --- warrior bellows 1 if smithy
 >> called the smith's striker
   Person {id} "{he}" at {from} { Role "a big man working the smith's bellows". Ancestry human. Calling warrior. Level 1. Peaceable. Manner proud. Pronouns he.
@@ -391,7 +401,7 @@
   }
   Rule {id}_minded when been(party, {t}_crypt) and together({id}, party) once { Assert willing({id}, party). }
   Initially Set hire({id}) to 0.
-  Entity {id}_told: fact "'For a healer, {she}, at the gate.'".
+  Entity {id}_told: fact "'For a healer, {she}, at the gate, once you have been down there.'".
 --- thief eggs 1 if shop
 >> called a juggler
   Person {id} "{she}" at {from} { Role "a young woman juggling three of {merchant}'s eggs". Ancestry human. Calling thief. Level 1. Peaceable. Manner cheerful. Pronouns she.
@@ -438,7 +448,7 @@
   }
   Rule {id}_minded when been(party, {t}_crypt) and together({id}, party) once { Assert willing({id}, party). }
   Initially Set hire({id}) to 0.
-  Entity {id}_told: fact "'For spells, {she}, in the church.'".
+  Entity {id}_told: fact "'For spells, {she}, in the church, once you have been down there.'".
 // Their hours (OR-13291): each has a place, and the hours from which and until which they stand there; the rest of the day
 // they are elsewhere. Somebody spoken to, following or told to wait stays, and one hired is in no place and so keeps
 // no hours. The night's go on past midnight, to the 29th hour. And whoever keeps a place says who is about: the four

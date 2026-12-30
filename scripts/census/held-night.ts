@@ -7,7 +7,7 @@ import { MetNight } from './met-night';
 import { Shortfall } from './shortfall';
 
 // What becomes of what is undertaken, read every night (OR-11282): scripts/census/held.ts over the sixteen lives of
-// the met census, a country to a process, held by ratchets (ratchets.json: held.<reading>), and every thread lost
+// the met census, a life to a process, held by ratchets (ratchets.json: held.<reading>), and every thread lost
 // named with the press it was lost at. A reading may stand a tenth short of the one kept, as the met census's may.
 //   bun scripts/census/held-night.ts [--moves=140] [--from=held.jsonl] [--update]
 export class HeldNight {
@@ -64,16 +64,10 @@ export class HeldNight {
       '#### An aim followed, with neither its gold nor a word why', '',
       ...lives.flatMap(l => (l.silent ?? []).map(x => `- ${l.life}, ${x}`)), ''].join('\n');
   }
-  private static async walked(moves: string): Promise<string> {
-    const runs = MetNight.seeds.map(seed => Bun.spawn(['bun', 'scripts/census/held.ts', `--moves=${moves}`, seed],
-      { stdout: 'pipe', stderr: 'inherit' }));
-    const said = await Promise.all(runs.map(r => new Response(r.stdout).text()));
-    const failed = await Promise.all(runs.map(r => r.exited));
-    if (failed.some(code => code)) { throw new Error(`A country's lives were not read: exits ${failed.join(', ')}`); }
-    return said.join('');
-  }
   static async main(args: string[]): Promise<number> {
-    const from = Met.asked(args, 'from'), text = from ? readFileSync(from, 'utf8') : await this.walked(Met.asked(args, 'moves') ?? '140');
+    const from = Met.asked(args, 'from');
+    const text = from ? readFileSync(from, 'utf8')
+      : await MetNight.walked('scripts/census/held.ts', Met.asked(args, 'moves') ?? '140');
     if (!from) { writeFileSync('held.jsonl', text); }
     const lives = text.split('\n').filter(l => l.startsWith('{')).map(l => JSON.parse(l) as HeldLife);
     const now = this.read(lives), kept = Ratchets.group('held'), short = this.short(now, kept), said = this.table(lives, now, kept);

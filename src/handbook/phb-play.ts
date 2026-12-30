@@ -3,8 +3,13 @@ import { Canon } from '../canon/canon';
 import { CanonRuntime } from '../canon/canon-runtime';
 import { Content } from '../content';
 import { Fighting } from '../rules/fighting';
+import { Callings } from '../ports/callings';
+import { Traits } from '../ports/traits';
+import { SpellSelection } from '../rules/spell-selection';
 import { Advancement } from '../rules/advancement';
 import { MechanicsText } from '../presentation/mechanics-text';
+import { FieldSpells } from '../rules/field-spells';
+import { SavingThrows } from '../rules/saving-throws';
 import { Lasting, type Duration } from '../rules/lasting';
 import { Conditions } from '../ports/conditions';
 import { HandbookStatus, type Entry, type Section, type Status } from './model';
@@ -76,6 +81,24 @@ export class PlayChapters {
   private static casts(effects: Effect[]): string[] {
     return effects.flatMap(PlayChapters.branches).flatMap(e => e.kind === 'cast' ? [`ability:${e.ability}`] : []);
   }
+  private static teachers(id: string): string {
+    return (Callings.of('cleric')?.specializations ?? []).flatMap(way => {
+      const domain = Traits.of(way)?.spellAccess?.domain;
+      return domain && SpellSelection.taught(id, domain) ? [HandbookText.capital(domain)] : [];
+    }).join(', ');
+  }
+  private static fieldTime(field: Parameters<typeof FieldSpells.minutes>[0]) {
+    if (typeof field.duration === 'string') { return field.duration === 'instant' ? 'Instantaneous' : 'Permanent'; }
+    if (typeof field.duration === 'object' && 'levelsPerUse' in field.duration) {
+      return 'One use per ' + field.duration.levelsPerUse + ' caster levels';
+    }
+    const minutes = FieldSpells.minutes(field, 1);
+    if (typeof field.duration === 'number') { return minutes % 60 ? minutes + ' minutes' : minutes / 60 + ' hours'; }
+    if (field.duration.roundsPerLevel === 1) { return 'One round per level, rounded up to whole minutes'; }
+    if (minutes === 1440) { return 'One day per level'; }
+    if (minutes === 60) { return 'One hour per level'; }
+    return minutes === 1 ? 'One minute per level' : minutes + ' minutes per level';
+  }
   static spell(id: string, reach: number): Entry {
     const a = Canon.abilities[id]!, level = a.spell!.level;
     const playable = HandbookStatus.of(a);
@@ -85,20 +108,29 @@ export class PlayChapters {
       effects = runtime?.effects.flatMap(PlayChapters.branches) ?? [];
     const saves = new Set(effects.flatMap(effect => effect.save
       ? [this.saveLine(effect.save.stat ?? effect.save.kind, effect.save.difficulty)] : []));
-    if (!saves.size && runtime?.resist) {
-      saves.add(this.saveLine(runtime.resist.kind, runtime.resist.difficulty));
+    const delayed = runtime && SavingThrows.delayed(runtime);
+    if (delayed) {
+      const purpose = delayed === 'disbelief' ? 'to disbelieve on first interaction' : 'to resist the binding';
+      saves.add(`Will ${purpose} (DC ${10 + level} + casting modifier + spell bonuses)`);
+    }
+    if (runtime?.resist && (!saves.size || runtime.spell?.shadow)) {
+      const line = this.saveLine(runtime.resist.kind, runtime.resist.difficulty);
+      saves.add(line + (runtime.spell?.willingAllies ? ' (foes)' : runtime.spell?.shadow ? ' to disbelieve' : ''));
     }
     const touches = [...new Set(effects.flatMap(effect => effect.touch
       ? [effect.touch === 'melee' ? 'Melee' : 'Ranged'] : []))];
-    const zone = runtime?.spell?.zoneDuration;
-    const durations = zone ? [MechanicsText.duration(zone)] : [...new Set(effects.flatMap(effect => effect.kind === 'apply'
+    const zone = runtime?.spell?.zoneDuration, field = runtime?.spell?.field;
+    const durations = field ? [this.fieldTime(field)] : zone ? [MechanicsText.duration(zone)] : [...new Set(effects.flatMap(effect => effect.kind === 'apply'
       ? [this.lasting(effect.status, effect.duration, effect.clock)] : []))];
     const facts: [string, string][] = [
+      ...a.spell!.domainOnly ? [['Taught by', this.teachers(id)] as [string, string]] : [],
+      ...field ? [['Target', FieldSpells.subject(field)] as [string, string]] : [],
       ['Saving throw', saves.size ? [...saves].join('; ') : 'None'],
-      ['Spell resistance', (runtime?.spell?.resistance ?? a.spell!.resistance) ? 'Yes' : 'No'],
+      ['Spell resistance', (runtime?.spell?.resistance ?? a.spell!.resistance)
+        ? runtime?.spell?.willingAllies ? 'Foes only' : 'Yes' : 'No'],
       ...touches.length ? [['Touch attack', touches.join(' or ')] as [string, string]] : [],
       ...runtime?.area ? [['Area', HandbookText.capital(runtime.area)] as [string, string]] : [],
-      ...durations.length ? [['Duration', durations.join('; ')] as [string, string]] : [],
+      ...durations.length ? [['Duration', (runtime?.spell?.concentrate ? 'Concentration + ' : '') + durations.join('; ')] as [string, string]] : [],
     ];
     return { id: `ability:${id}`, title: a.name, status, facts,
       kind: `${level ? `level ${level}` : 'cantrip'} ${a.spell!.tradition} spell${a.spell!.school ? `, ${a.spell!.school}` : ''}`

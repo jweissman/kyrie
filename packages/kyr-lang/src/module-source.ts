@@ -10,6 +10,7 @@ import type { Field } from './module-made';
 import { PersonParser } from './person-parser';
 import { PersonParts, type PersonPart } from './person-parts';
 import { KyrText } from './kyr-text';
+import type { Authored } from './declaration-sites';
 
 // What a generator declares as typed values rather than Kyr text (AX-04;
 // doc/architecture/mission-22/generated-ir.md (archived: docs-prune-2026-12-28),
@@ -22,8 +23,9 @@ import { KyrText } from './kyr-text';
 // RegionTracts, each stretch's Passage and Observe (the next by bytes, an eighth of a country between them). Then, by
 // the declarations the grammar still matched on a fresh world (scripts/performance/fresh-start.ts --shapes: Initially
 // Assert 1 683, Observe 1 126 on s0), the facts a country begins with (Initially, the design's second construct).
-// provenance: which generator made it, of which construct (diagnostics name it where no source line does).
-export interface Provenance { generator: string; construct: string }
+// provenance: which generator made it, of which construct (diagnostics name it where no source line does); authored:
+// the template's file and line it was filled from, only where an author's tool asks for them (never in play).
+export interface Provenance { generator: string; construct: string; authored?: Authored }
 // at: where its line was in the file's text, by the character (see parted); a passage is the parser's own field for
 // it, declared as the line would be, an observation and a topic the Module elements their lines make.
 // An initial, the Change its Initially line makes (a fact a generator asserts with no Kyr of its own: its Kyr, kyr,
@@ -89,17 +91,19 @@ export class ModuleSource {
   // Lines a generator filled from a template (filled: KyrTemplates.fill's, line for line), each declaration in them
   // made as the field its text parses to, from the template's own Kyr read once with its placeholders as holes
   // (TemplateShapes; OR-1900), where it is one; the rest as their text.
-  static filled(lines: readonly string[], values: Record<string, string>, filled: string[], provenance: Provenance):
-    string[] {
+  // provenance: of them all, or of each by the line it begins on (where its author's place is asked for).
+  static filled(lines: readonly string[], values: Record<string, string>, filled: string[],
+    provenance: Provenance | ((line: number) => Provenance)): string[] {
     const held = ModuleSource.asText || !ModuleSource.writing ? undefined : TemplateShapes.declared(lines, values);
     if (!held) { return filled; }
-    const family = provenance.generator.split(' ')[0]!, made = held.filter(h => h.field).length;
+    const each = typeof provenance === 'function', family = (each ? provenance(0) : provenance).generator.split(' ')[0]!, made = held.filter(h => h.field).length;
     ModuleSource.templated.set(family, (ModuleSource.templated.get(family) ?? 0) + made);
     // Declarations that share a line (TemplateShapes) are its one line: its values where each is one, else its text.
     return TemplateShapes.grouped(held).flatMap(group => {
       const from = group[0]!.from, to = Math.max(...group.map(h => h.to)), kyr = filled.slice(from, to + 1);
+      const by = each ? provenance(from) : provenance;
       return group.every(h => h.field) ? [DeclaredLines.several(group.map((h, i) => ({ field: h.field!,
-        kyr: i ? '' : kyr.join('\n'), provenance, ...i ? { joined: true as const } : {} })))] : kyr;
+        kyr: i ? '' : kyr.join('\n'), provenance: by, ...i ? { joined: true as const } : {} })))] : kyr;
     });
   }
   // `Initially Assert <name>(<args>).`, made as the fact its line asserts.

@@ -727,6 +727,17 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
       taken on by the 10th press is OR-13289's
     When: M22-beta, World
 
+  @OR-13625 @P2 @defect
+  Scenario: Whoever says who would come along says of whom it is only once the company has been down
+    Wanted: Clovis named a healer at the gate, twenty minutes there and back, and the healer said to go down under the
+      church first and then ask; "she might have said they come only after" | careful-reader-v3-17, 29 December
+    Spec: test/village-folk.test.ts
+    In: the people of the village a life begins in
+    Test: who keep a place are asked who would come along, for news and to trade, and say where one of each calling is
+    Status: closed (29 Dec, told-true-1229): a healer, a fighter and a scholar who come only once the company has been
+      down are named so by whoever says who would come along
+    When: M22-beta, World
+
   @OR-13292 @P2 @requirement
   Scenario: The trader at the gate buys whatever was found
     Wanted: One buyer at the village gate takes every kind of find, all of it in one press with the count and the coin on the
@@ -903,4 +914,25 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
     Test: is on no journey, back or round, and says to go back all the same
     Status: closed (28 Dec, gold-reds-1228): out of doors every way on is a journey, so none is the step (AimStandoff);
       the way back leads plain, and the page says as before that they are beyond her and to go back
+    When: M22-beta, Game
+
+  @OR-13780 @P1 @direction
+  Scenario: One adventuring circuit gone round three times, each a new frontier
+    Wanted: A situation understood, companions
+      taken on and equipped, a dungeon known when seen, home with something, mended and bettered, and down again to
+      ground or a foe that the last trip could not have | the owner, 30 December (asks/2026-12-30-beta-to-gamma.md, DR-627)
+    How: acceptance: four builds over three seeds, three expeditions each: every return names what the last trip made
+      possible, by a thing bought, learnt, joined or opened, and used on the next. Where a trip only repeats, it is
+      said which of the seven steps gave nothing
+    Status: open (30 Dec)
+    When: M22-beta, Game
+
+  @OR-13781 @P1 @requirement
+  Scenario: Coin brought home poses a choice
+    Wanted: Why wealth now makes no interesting decision, found out by what a
+      company could buy at each return, what it did buy, and what that changed on the next trip; then equipment, training,
+      hire, healing and undertakings within reach of what is earned | the owner, 30 December (asks/2026-12-30-beta-to-gamma.md, DR-627)
+    How: acceptance: at each of the first three returns, two things worth having and not coin for both, in most of the lives
+      read; and each, bought, changes something done on the next trip
+    Status: open (30 Dec)
     When: M22-beta, Game

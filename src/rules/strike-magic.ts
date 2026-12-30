@@ -1,12 +1,13 @@
 import type { Effect } from 'kyr-lang';
 import { ActorValues } from './actor-values';
+import { Touch } from './touch';
 import { Targeting } from './targeting';
 import type { Condition } from './catalog-schema';
 import type { Fighter } from '../model';
 import type { EffectContext } from '../effect-context';
 import { Conditions } from '../ports/conditions';
 import { RuleConstants } from '../ports/rule-constants';
-import { Fighting, type Combatant } from './fighting';
+import { Fighting, type Combatant, type WeaponProfile } from './fighting';
 import { Effecting } from './effecting';
 import { WeaponMagic } from './weapon-magic';
 import { FighterBody } from './fighter-body';
@@ -17,6 +18,12 @@ type Pursuit = NonNullable<Condition['pursuit']>;
 type Attempt = { caster: Fighter; foe: Fighter; bonus: number; context: EffectContext };
 // Wards that depend on the two people in a blow. A hand follows the chosen enemy. Only its caster has cover.
 export class StrikeMagic {
+  static source(effect: Effect, target: Fighter, context: EffectContext, ability?: string): EffectContext {
+    if (effect.kind !== 'apply' || Conditions.of(effect.status)?.stacking !== 'source-refresh') { return context; }
+    if (WeaponMagic.binds(effect)) { return WeaponMagic.bound(context, target, effect.status); }
+    if (!context.actor || context.source) { return context; }
+    return { ...context, source: { id: `${context.actor.id}:${ability ?? 'hook'}`, kind: 'ability' } };
+  }
   static saveBonus(target: Fighter, context: Pick<EffectContext, 'spell'>): number {
     if (!context.spell) { return 0; }
     return target.statuses.reduce((best, s) => Math.max(best, Conditions.of(s.id)?.spellSave ?? 0), 0);
@@ -24,6 +31,9 @@ export class StrikeMagic {
 
   static combatant(fighter: Fighter): Combatant {
     const engine = Effecting.given, scores = engine.scores(fighter), fixedToHit = FixedStatBlock.toHit(fighter, scores);
+    const weapon = WeaponMagic.profile(fighter, fighter.equipment?.weapon ?? RuleConstants.combat.fist);
+    const modifiers = engine.modifiers(fighter);
+    const strength = weapon.secondary ? Fighting.statMod(scores.strength) : 0;
     let shieldedFromMe: string[] | undefined;
     for (const s of fighter.statuses) {
       if (s.by && Conditions.of(s.id)?.interposes) { (shieldedFromMe ??= []).push(s.by); }
@@ -31,11 +41,19 @@ export class StrikeMagic {
     return { id: fighter.id, shieldedFromMe, level: fighter.level,
       strength: scores.strength, dexterity: scores.dexterity,
       armorAc: fighter.equipment?.armorAc ?? 0, hide: fighter.equipment?.hide ?? 0,
-      weapon: WeaponMagic.profile(fighter, fighter.equipment?.weapon ?? RuleConstants.combat.fist),
-      modifiers: engine.modifiers(fighter), ...fixedToHit !== undefined ? { fixedToHit } : {} };
+      weapon: weapon.secondary ? { ...weapon, damageBonus: Math.min(strength, Math.floor(strength / 2)) } : weapon,
+      modifiers: weapon.keen ? { ...modifiers,
+        criticalRangeIncrease: Math.max(1, modifiers.criticalRangeIncrease ?? 0) } : modifiers,
+      ...fixedToHit !== undefined ? { fixedToHit } : {} };
   }
   // Only a landed melee blow answers the shield. Heat is damage, so two shields cannot set each other off.
-  static answer(holder: Fighter, attacker: Fighter, context: EffectContext) {
+  static answer(holder: Fighter, attacker: Fighter, context: EffectContext, power?: WeaponProfile['disruption']) {
+    if (power && holder.hp && Targeting.bears(holder, 'undead') && ActorValues.hitDice(holder) <= power.level) {
+      const cast = { ...context, actor: attacker, spell: true, castingLevel: power.level };
+      if (!Effecting.given.save(holder, 'will', power.difficulty, cast)) {
+        Effecting.given.apply({ kind: 'kill', target: 'enemy' }, holder, 0, cast);
+      }
+    }
     if (!context.expressions || holder === attacker || !attacker.hp) { return; }
     for (const s of holder.statuses) {
       const ward = Conditions.of(s.id), strike = ward?.strike, aura = ward?.aura;
@@ -67,9 +85,23 @@ export class StrikeMagic {
       const cast = { ...context, actor: caster, castingLevel: s.casterLevel, spell: true,
         source: { kind: 'ability' as const, id: s.id } };
       const attempt = { caster, foe, bonus, context: cast };
+      if (force.disintegrate && force.damage) {
+        this.sphere(attempt, force.damage);
+        continue;
+      }
       const hit = this.contact(attempt, force, rule.name);
       if (hit) { this.lands(attempt, force, hit === 'critical'); }
     }
+  }
+  private static sphere({ caster, foe, bonus, context }: Attempt, amount: NonNullable<Pursuit['damage']>) {
+    const engine = Effecting.given, dice = context.expressions!;
+    const effect: Effect = { kind: 'damage', target: 'enemy', damageType: 'untyped', amount,
+      touch: 'ranged', triggers: false };
+    if (!Touch.lands(effect, caster, foe, context)) { return; }
+    const dc = 19 + bonus - (context.castingLevel ?? caster.level) + (engine.modifiers(caster).bonusSpellDC ?? 0);
+    const harm = engine.save(foe, 'fortitude', dc, context) ? dice.number('5d6')
+      : dice.harm(amount, engine.context(caster, context.castingLevel));
+    engine.apply(effect, foe, harm, context);
   }
   private static contact(at: Attempt, force: Pursuit, name: string) {
     const { caster, foe, bonus, context } = at, dice = context.expressions!;
@@ -90,8 +122,15 @@ export class StrikeMagic {
     context: EffectContext, resisted?: boolean) {
     if (effect.save && resisted) { return false; }
     const { contest } = effect, caster = context.actor;
-    return !contest || !!caster?.hp && Targeting.eligible(effect, foe, caster)
-      && StrikeMagic.contest({ caster, foe, context }, contest.modifier, contest.skill, 'strength');
+    if (!contest) { return true; }
+    if (!caster?.hp || !Targeting.eligible(effect, foe, caster)) { return false; }
+    let bonus = contest.modifier;
+    if (context.spellProfile?.contestLevel) {
+      const values = Effecting.given.context(caster, context.castingLevel);
+      bonus += values.castingLevel ?? caster.level;
+      if (contest.skill === 'trip') { bonus += Fighting.statMod(values.castingScore ?? 10); }
+    }
+    return StrikeMagic.contest({ caster, foe, context }, bonus, contest.skill, 'strength');
   }
   // Natural weapons and spell hands can both start a hold. Trip resists with the better physical score.
   static contest({ caster, foe, context }: Omit<Attempt, 'bonus'>, modifier: number,

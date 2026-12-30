@@ -6,8 +6,8 @@ import { LikenessWords, type Said, type Years } from './likeness-words';
 // Someone of a company, or who may come to be: their calling, or the life they were born to; how they present, where
 // anything says; what is said of them; a key that is theirs alone; and their people, a human where it is unsaid.
 // born: of one who is played alone, the standing they were born to (data/standing/standings.json), a hero's where it is
-// unsaid.
-export interface Joining extends Said { classId?: string; backgroundId?: string; sex?: 'man' | 'woman'; key: string;
+// unsaid. seen: of a life being made, whoever stood across the title before it (DR-610).
+export interface Joining extends Said { seen?: readonly string[] | undefined; classId?: string; backgroundId?: string; sex?: 'man' | 'woman'; key: string;
   raceId?: string; born?: string }
 type Standing = 'low' | 'middling' | 'high';
 
@@ -58,16 +58,19 @@ export class CompanySitters {
   // Whoever is played: one who could be a hero, before anything else; of these, those who could follow their calling,
   // then of the standing they were born to, then of their years (a life begins young, where nothing says otherwise).
   // Whether it is a sitter's first calling or another counts for nothing here: with it, every man who began as a mage
-  // was the same physician.
+  // was the same physician. One of those seen across the title is about twice as likely as any other as good, and never
+  // before one who is better: the owner's "ranked slightly higher so you're more likely to see them" (DR-610).
   private static played(who: Joining, all: [string, readonly string[]][],
     { calling, years }: { calling: string; years: Years | undefined }): string[] {
     const heroes = all.filter(([id]) => this.heroes.has(id)), births = this.births[who.born!] ?? this.births.hero!;
     return (heroes.length ? heroes : all).map(([id, callings]) => {
       const { age } = Likeness.sitter(id)!, born = births.findIndex(of => of.some(s => this.standing[s].has(id)));
       return { id, far: (callings.includes(calling) ? 0 : 16) + (born < 0 ? births.length : born) * 4
-        + ((years ? age !== years : age === 'old') ? 2 : 0) + Likeness.hash(`${who.key}:${id}`) / 2 ** 32 };
+        + ((years ? age !== years : age === 'old') ? 2 : 0)
+        + Likeness.hash(`${who.key}:${id}`) / 2 ** 32 * (who.seen?.includes(id) ? this.liked : 1) };
     }).sort((a, b) => a.far - b.far).map(f => f.id);
   }
+  static readonly liked = .5;
   static of(who: Joining, taken?: ReadonlySet<string>): string | undefined { return this.fitting(who, taken)[0]; }
   // Those of their calling and nobody else, for a life to be given another of them (OR-12619).
   static ofCalling(who: Joining): string[] {

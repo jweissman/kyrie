@@ -14,27 +14,34 @@ export class SkillAsks {
   // would), by the schema.
   readonly refused: ReadonlyMap<string, ReadonlySet<string>>;
   private readonly length: number;
+  // What each act asks for, of skills: carried to the next reading, which is of the same acts and those of a place
+  // joined to them.
+  private readonly each: ReadonlyMap<Operator, Asked[]>;
   // Read once for a module's actions, and again where they grow; was: what was read before.
   static of(actions: readonly Operator[], was?: SkillAsks): SkillAsks {
-    return was?.actions === actions && was.length === actions.length ? was : new SkillAsks(actions);
+    return was?.actions === actions && was.length === actions.length ? was : new SkillAsks(actions, was?.each);
   }
-  private constructor(private readonly actions: readonly Operator[]) {
+  private constructor(private readonly actions: readonly Operator[], was?: ReadonlyMap<Operator, Asked[]>) {
     const named = new Map<string, Set<string>>(), needing = new Set<string>(), checked = new Map<string, Set<string>>();
-    const refused = new Map<string, Set<string>>();
+    const refused = new Map<string, Set<string>>(), each = new Map<Operator, Asked[]>();
     for (const a of actions) {
       if (a.resolve?.name === 'check' && a.resolve.args[1]) { SkillAsks.put(checked, a.resolve.args[1], a.id); }
+      const asked = was?.get(a) ?? SkillAsks.calls(a.requires).filter(c => SkillAsks.skilled.has(c.name));
+      each.set(a, asked);
+      if (!asked.length) { continue; }
       const params = new Set((a.parameters ?? []).map(p => p.name));
-      for (const c of SkillAsks.calls(a.requires)) {
+      for (const c of asked) {
         if (c.name === 'capable' && c.args[1] && !params.has(c.args[1])) {
           SkillAsks.put(named, c.args[1], a.id);
         }
         if (c.name === 'capable' && c.args[1] && c.refused) { SkillAsks.put(refused, a.id, c.args[1]); }
-        if (['equippedFor', 'meets'].includes(c.name) && a.id !== 'go') { needing.add(a.id); }
+        if (c.name !== 'capable' && a.id !== 'go') { needing.add(a.id); }
       }
     }
-    this.named = named; this.needing = needing; this.checked = checked; this.refused = refused;
+    this.each = each; this.named = named; this.needing = needing; this.checked = checked; this.refused = refused;
     this.length = actions.length;
   }
+  private static readonly skilled: ReadonlySet<string> = new Set(['capable', 'equippedFor', 'meets']);
   private static put(of: Map<string, Set<string>>, key: string, id: string) {
     (of.get(key) ?? of.set(key, new Set()).get(key)!).add(id);
   }

@@ -1,5 +1,5 @@
 import { Installed } from './installed';
-import type { Change, Effect, VerbResolver, World } from 'kyr-lang';
+import type { ArenaAbility, Change, Effect, VerbResolver, World } from 'kyr-lang';
 
 // What an ability's effects mean for the world they land in, through the rules domain a setting installs (the world
 // shadow: doc/design/research-abilities-and-the-world-2026-11-26.md (archived: docs-prune-2026-12-28) §3.1, §3.4;
@@ -16,7 +16,8 @@ export interface EffectDomain {
   verb?: VerbResolver;
 }
 export class EffectShadows {
-  static element(damageType: string): string | undefined {
+  static element(damageType: string, spell?: ArenaAbility['spell']): string | undefined {
+    if (spell?.creaturesOnly) { return undefined; }
     return Installed.current().effects?.element(damageType);
   }
   static lower(ability: string, at: { world: World; actor: string; target: string }): Change[] {

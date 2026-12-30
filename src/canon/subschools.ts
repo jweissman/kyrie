@@ -1,7 +1,13 @@
+import studies from '../../data/catalog/spell-studies.json';
 import subschools from '../../data/catalog/subschools.json';
 import type { Trait, Ability } from '../rules/catalog-schema';
 
 export class Subschools {
+  static study(way: string, level: number) { return (studies as Record<string, string[][]>)[way]?.[level] ?? []; }
+  static lessons(access: Trait['spellAccess']) {
+    const way = access?.school ?? access?.domain;
+    return access?.lessons ?? (way ? (studies as Record<string, string[][]>)[way]?.map(rank => rank[0]!) : undefined);
+  }
   // Annotate a copy of the merged entry. Neither the generator nor a campaign can change another list.
   static classified(all: Record<string, Ability>) {
     for (const [subschool, ids] of Object.entries(subschools)) {
@@ -21,6 +27,10 @@ export class Subschools {
   }
   private static valid(s: NonNullable<Trait['spellAccess']>, abilities: Record<string, Ability>): boolean {
     return s.tradition === 'arcane' && !s.school && !s.domain && !!s.focus && s.lessons?.length === 10
+      && (s.electives ?? []).every(id => {
+        const a = abilities[id];
+        return a?.spell?.tradition === s.tradition && !a.unsupported && !a.spell.secret;
+      })
       && s.lessons.some(id => abilities[id]?.spell?.subschool === s.subschool)
       && s.lessons.every((id, level) => {
         const a = abilities[id];

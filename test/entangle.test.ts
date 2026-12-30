@@ -12,7 +12,7 @@ import type { CombatEvent, Fighter } from '../src/model';
 
 // Entangle, the SRD's (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28), case 31):
 // grass and roots rise in a burst,
-// on friend and foe, a Reflex save at case 7's difficulty for a first-level spell, and whoever fails is held fast,
+// on friend and foe, a Reflex save at the spell’s difficulty for a first-level spell, and whoever fails is held fast,
 // striking and dodging badly, for a minute a casting level (case 46), where Orsino's held three against 15
 // and the caster's whole level. This spec is its play-identity test.
 const c = new Content('entangle');
@@ -65,14 +65,14 @@ describe('Entangle, by the SRD\'s numbers', () => {
     expect(context.events.at(-1)).toMatchObject({ type: 'check', difficulty: 24, success: false });
     expect([actor.slots![8], actor.channel, mark.hp]).toEqual([1, undefined, 300]);
   });
-  it('is a first-level transmutation of Nature, a burst saved against with Reflex at case 7\'s difficulty', () => {
+  it('is a first-level transmutation of Nature, a burst saved against with Reflex at the spell’s difficulty', () => {
     const e = vines.effects[0]!;
     expect([vines.spell!.level, vines.spell!.school, vines.spell!.domain, Positions.area(vines), e.save?.kind])
       .toEqual([1, 'transmutation', 'nature', 'burst', 'reflex']);
-    // Wisdom 16 and the third level: 11, 3 and 1; the warrior beside the foes is caught too.
+    // Wisdom 16 and the third level: 11 plus 3; the warrior beside the foes is caught too.
     const rolls = saves(battle('a').step({ actor: 'cleric', ability: 'entangle', target: 'g1' }));
     expect(rolls.map(r => r.type === 'save' && [r.target, r.difficulty]))
-      .toEqual([['warrior', 15], ['g1', 15], ['g2', 15]]);
+      .toEqual([['warrior', 14], ['g1', 14], ['g2', 14]]);
   });
   it('holds whoever fails for a minute a level (thirty rounds at the third), two worse to hit, and not whoever saves', () => {
     const seen = new Set<boolean>();

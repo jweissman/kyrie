@@ -24,7 +24,7 @@ describe('the crypt under the village\'s church', () => {
   // A thief and a mage, the weakest alone of the four basic callings.
   for (const foe of TinyCrypt.options('foe')) {
     it(`has a foe that anyone can beat alone more often than not, and two can nearly always: the ${foe}`, async () => {
-      const t = await TinyCrypt.start({ foe }, ['thief', 'mage']), { alone, together } = TinyCrypt.odds(t, 20);
+      const t = await TinyCrypt.start({ foe }, ['thief', 'mage']), { alone, together } = TinyCrypt.odds(t, 60);
       expect([Math.min(...alone) > 0.6, together > 0.9]).toEqual([true, true]);
       // And one with something in it to lose or to win: two of the four, before any reckoning (DR-547, OR-13520).
       expect(Stakes.of(t.campaign, TinyCrypt.foe, 1).length).toBeGreaterThanOrEqual(Stakes.least);
@@ -122,8 +122,9 @@ describe('the crypt under the village\'s church', () => {
     await t.play('To the green'); await t.perform('go(t__v_shrine_door,t__v_shrine)');
     const come = async (way: string, room: string) => {
       await t.perform(`go(t__v_crypt_${way},t__v_crypt${room})`);
-      expect(t.leaf.situation).toEqual([t.glance.sight!.text]);
-      return t.leaf.situation;
+      const [sight, ...heard] = t.leaf.situation!;
+      expect([sight, heard]).toEqual([t.glance.sight!.text, room ? [] : ['From the bone-house comes a low, steady gnawing.']]);
+      return [sight];
     };
     const told = [...await come('stair', ''), ...await come('arch', '_bones'), ...await come('arch', '')];
     expect(told).toEqual([Presence.darkness.text, 'Your hand meets bone, row on row, as high as you can reach.',

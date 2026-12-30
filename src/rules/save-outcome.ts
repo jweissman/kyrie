@@ -1,3 +1,4 @@
+import { RuleConstants } from '../ports/rule-constants';
 import { Conditions } from '../ports/conditions';
 import type { Fighter } from '../model';
 import type { Effect } from 'kyr-lang';
@@ -17,7 +18,12 @@ export class SaveOutcome {
     return { ...effect, duration: effect.save?.lesser ?? effect.duration, status: lesser ?? effect.status };
   }
   static validate(effect: Effect) {
-    for (const amount of [...('amount' in effect ? [effect.amount] : []),
+    const harm = effect.save?.harm;
+    if (harm && (effect.kind !== 'apply' || effect.save?.success || effect.save?.lesser || effect.save?.lesserStatus
+      || !RuleConstants.damageTypes.includes(harm.damageType))) {
+      throw new Error('Invalid damage on a successful save');
+    }
+    for (const amount of [...harm ? [harm.amount] : [], ...('amount' in effect ? [effect.amount] : []),
       ...(effect.kind === 'damage' && effect.against ? [effect.against.amount] : []),
       ...('survive' in effect ? [effect.survive] : []), ...(effect.save ? [effect.save.difficulty] : [])]) {
       if (!amount || (amount.kind !== 'literal' && amount.kind !== 'deem')
@@ -38,7 +44,7 @@ export class SaveOutcome {
       throw new Error('Invalid lesser condition');
     }
     if (effect.onResist && !harms
-      && effect.kind !== 'apply' && !((effect.kind === 'remove' || effect.kind === 'kill') && effect.onResist === 'negate')) {
+      && effect.kind !== 'apply' && !(['remove', 'heal', 'kill', 'shift'].includes(effect.kind) && effect.onResist === 'negate')) {
       throw new Error('Only damage or duration halves on a resisted spell');
     }
     const save = effect.save;

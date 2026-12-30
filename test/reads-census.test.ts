@@ -231,6 +231,11 @@ import kept from '../ratchets.json';
 // three ways with an answer kept back and the four ways at Honoria's table fit in what was kept: 2,447 and 1,899. The
 // want, that nobody is known for it and that no enemy is near are one query (services.kyr's openWant), so that a
 // company in want of nothing is not asked again whether it is threatened at each step of a fight.
+// night-1230 (30 December): the walk is three turns longer, 63 where it was 60, for the footpads its second day meets
+// on the bridge (OR-12097): held 586 -> 598, rules 3,400 -> 3,446, groundings 2,447 -> 2,604, nothing 1,899 -> 2,033
+// and whole 680 -> 717. A turn asks about what it did (rules 56.7 -> 54.7, groundings 40.8 -> 41.3). Some 40 of the
+// groundings and 20 of the rules are the coin that lies now by each band of the deep (OR-13666). The owner allowed the
+// five for the longer walk.
 describe('the rules and groundings asked again over the golden walk', () => {
   it('ask again no more than they did, and the same rules hold', async () => {
     ReadsCensus.install();

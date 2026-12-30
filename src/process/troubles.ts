@@ -8,23 +8,35 @@ import type { ProcessSource, ProcessView } from './process-view';
 // adventures' own places there are none: what is theirs comes first there.
 // here: an open story's own; told: brought up in the town the company is in still; known: brought up elsewhere.
 export type TroubleNear = 'here' | 'told' | 'known';
+// Each is worked out as it is asked of, and only for whom: a story's places want all it waits on, and that an index of
+// every rule and act of the module, fifty of a first frame's milliseconds, made for a company that held no aim to put
+// in order (OR-13587).
 export class Troubles {
-  static readonly none = new Troubles(new Set(), new Set(), new Map());
-  // Of the stories open here (a Situation about this place, come to and not over), the places each is about, and what
-  // installed it; and where the troubles told of are, by whether it is in this town they were.
-  private constructor(readonly places: ReadonlySet<string>, private readonly open: ReadonlySet<string>,
-    private readonly told: ReadonlyMap<string, 'told' | 'known'>) {}
+  static readonly none = new Troubles('', []);
+  // Where the troubles told of are, by whether it is in this town they were: read as the first aim asks.
+  private told?: ReadonlyMap<string, 'told' | 'known'>;
+  private constructor(private readonly here: string, private readonly situations: readonly ProcessView[],
+    private readonly campaign?: ProcessSource) {}
   static at(campaign: ProcessSource, here: string, situations: readonly ProcessView[]): Troubles {
-    const open = situations.filter(s => s.places.includes(here) && !['left', 'done', 'before'].includes(s.phase));
-    return new Troubles(new Set(open.flatMap(s => s.places)), new Set(open.flatMap(s => s.installation ?? [])),
-      this.broughtUp(campaign, here));
+    return new Troubles(here, situations, campaign);
+  }
+  // Whether a story is open here: come to and not over, and about this place. Its phase, a look at the world, first.
+  private open(story: ProcessView): boolean {
+    return !['left', 'done', 'before'].includes(story.phase) && story.places.includes(this.here);
+  }
+  // The places each story open here is about.
+  get places(): ReadonlySet<string> {
+    return new Set(this.situations.filter(s => this.open(s)).flatMap(s => s.places));
   }
   // Which an aim is of, if any: an open story's own (here), or toward where a trouble brought up is. Somebody has just
   // said what ails them to a company come to their door, or somebody of the town has as it came in: that comes before
   // its own errand, until it goes from the town: with the own errand offered first, led lives had gone by it.
   near(aim: Objective | undefined): TroubleNear | undefined {
-    return !aim ? undefined : this.open.has(InstalledBy.of(aim) ?? '') ? 'here'
-      : aim.toward?.map(p => this.told.get(p)).find(t => !!t);
+    if (!aim) { return undefined; }
+    const by = InstalledBy.of(aim);
+    if (this.campaign) { this.told ??= Troubles.broughtUp(this.campaign, this.here); }
+    return by && this.situations.some(s => s.installation === by && this.open(s)) ? 'here'
+      : aim.toward?.map(p => this.told?.get(p)).find(t => !!t);
   }
   private static broughtUp({ world: w, module }: ProcessSource, here: string): Map<string, 'told' | 'known'> {
     const byId = EntityIndex.of(module.entities).byId, out = new Map<string, 'told' | 'known'>();

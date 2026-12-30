@@ -38,7 +38,9 @@ export class Creation {
       const s = catalog.creature(raceId), st = s.statistics!;
       // A kind with Hit Dice is a fixed stat block: met at any level, its qualities and hit points are its own.
       const grow = st.growth && !st.hitDice ? Math.round(level / 8) : 0;
-      return { hitDie: st.hitDie ?? 0, attributes: {}, abilities: s.abilities ?? [], traits: s.traits ?? [],
+      const size = s.outfit && catalog.ancestry(s.outfit.ancestry)?.size;
+      return { hitDie: st.hitDie ?? 0, attributes: {}, abilities: s.abilities ?? [],
+        traits: size ? [...s.traits ?? [], size] : s.traits ?? [],
         weapons: [st.weapon], armor: st.armor ? [st.armor] : [],
         ...typeof st.attributes === 'object' ? { fixed: Object.fromEntries(Object.entries(st.attributes)
           .map(([k, v]) => [k, v + grow])) as Record<Attribute, number> } : {},
@@ -86,10 +88,17 @@ export class Creation {
   static executable(id: string): boolean { return !!Abilities.of(id) && Repertoire.given.playable(id); }
   // The spells of a tradition at one level that Kyr can execute, optionally within a school or domain. Never a secret
   // one (a family's own, had by a grant: Whim).
+  // Read of the whole catalog once a book: every caster made had read it a dozen times over. What is secret is asked at
+  // each reading.
   static spellbook(tradition: string, level: number, restriction?: string, native = false): string[] {
+    const key = `${tradition} ${level} ${restriction ?? ''} ${native}`;
+    return Abilities.book(key, () => this.listed(tradition, level, restriction, native))
+      .filter(id => !Abilities.of(id)?.spell?.secret);
+  }
+  private static listed(tradition: string, level: number, restriction: string | undefined, native: boolean): string[] {
     const additional = native ? [] : Abilities.study(restriction, level);
     return Abilities.all().filter(([id, a]) => a.spell?.tradition === tradition
-      && a.spell.level === level && !a.spell.secret
+      && a.spell.level === level
       && this.executable(id) && (!restriction || (!native && a.spell.school === 'universal')
         || a.spell.school === restriction || a.spell.domain === restriction
         || additional.includes(id)))

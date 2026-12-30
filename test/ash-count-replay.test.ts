@@ -26,7 +26,7 @@ const cases: Case[] = [
       'Throw Jago’s pie to the Cawse hounds',
       'Keep Jory Bracken from claiming the shipwrecked']],
   ['skerrow', 'skerrow', 'skerrow', 'lamp_room', 'shore_road', 'lined(actor)',
-    '91f2cf3f47fe5c5a', [
+    '704bc7447baec19d', [
       'Lift the brass-edged tile under the lamp-room mat',
       'Offer the old coin as the keeper’s due',
       'Show the company’s place on the Ash board',
@@ -43,7 +43,7 @@ const cases: Case[] = [
       'Hold the sill against the deserters']],
   ['the-dorothea', 'the-dorothea', 'dorothea', 'pharos_lamp', 'road_end',
     'booked(actor) and holding(actor, dorothea_netting)',
-    '59947daa822c2b53', [
+    'f8a4dd6579c93bb6', [
       'Prise out the freshly puttied pane',
       'Offer the old coin as passage through the road books',
       'Show the company’s place on the Ash board',
@@ -246,6 +246,9 @@ async function digest(c: Case): Promise<string> {
 // three rows alone, the waits of an hour, until dark and until something changes, gone while the count bars the way.
 // Re-pinned 28 December (OR-13238, an owner of two names keeps them), compared line by line against main: wetdrusilla's
 // moved by one name alone, "Alfie Wenlow's bucket" where it had said "an alfie wenlow's bucket".
+// Re-pinned 29 December (DR-608, the SRD's spell lists), compared path by path against main: skerrow's moved by the
+// rows of the first level's spells its cleric has to cast from the pack and to prepare alone (Heat Drain and
+// Candlelight, where Tangling Vines had stood); the-dorothea's by the last blow of its lost fight alone.
 describe('the Ash\'s count, staged in thirteen ways in, plays as it did', () => {
   for (const c of cases) {
     it(`${c[0]}: every way through its count, as the player has it, as before`, async () => {

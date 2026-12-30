@@ -7,11 +7,12 @@ import { PlayerFrame } from '../presentation/player-frame';
 import type { Leg } from '../presentation/itinerary';
 import { JourneyLaid } from '../presentation/journey-laid';
 import { KnownWays } from '../presentation/known-ways';
-import { Processes, Ways } from '../process';
+import { Lights, Processes, Ways } from '../process';
 import { Overland } from '../presentation/overland';
 import { RuleWords } from '../narrative/rule-words';
 import { ArrivalAttention, type Attention, type AttentionReason } from '../presentation/arrival-attention';
 import { ActionFeedbackView } from '../presentation/action-feedback';
+import { LightOnTheWay } from './light-on-the-way';
 import { SeenPerceptions } from './seen-perceptions';
 import { ToldConsequences } from '../presentation/told-consequences';
 import { TaughtInPassing } from '../presentation/taught-in-passing';
@@ -78,7 +79,9 @@ export class Travel {
         break;
       }
       if (plan) { legs = [...plan.legs]; }
-      const why = await this.step(t, { ...legs.shift()!, inward: this.under(t.campaign, destination) }, done);
+      const lit = Lights.burning(t.campaign), leg = legs.shift()!;
+      let why = await this.step(t, { ...leg, inward: this.under(t.campaign, destination) }, done);
+      if (lit && !this.at(t.campaign, destination, 'comeTo')) { why = await this.relit(t, leg.to, { why, done }); }
       if (this.at(t.campaign, destination, 'comeTo')) { done.arrived = true; break; }
       if (why) { done.stopped = why; break; }
       // Water seen across the way ahead: where a way round is known, it is taken, said in passing on the leg; only
@@ -97,6 +100,22 @@ export class Travel {
     }
     return done;
   }
+  // The light it went by gone out on the leg, somewhere dark, the next is lit from what it carries and the journey goes
+  // on (LightOnTheWay): told as the leg's, unless something else has stopped it there, or comes of the lighting.
+  private static async relit(t: Traveller, here: string, { why, done }: { why: string | undefined; done: Journeyed }):
+    Promise<string | undefined> {
+    if (why && why !== this.lightless || Lights.burning(t.campaign) || !this.unlit(t.campaign)) {
+      return why;
+    }
+    const next = LightOnTheWay.next(t.campaign);
+    if (!next) { return why; }
+    const before = this.condition(t.campaign), { command, said } = next;
+    const event = await t.perform(command, said, next.act, here);
+    const made = { command, said, event, told: LightOnTheWay.told(event) };
+    done.legs.push(made);
+    return this.interrupted(t.campaign, event, before, { leg: { to: here, way: '' }, made });
+  }
+  private static readonly lightless = 'It is dark here, and no light burns';
   // One leg, as the page would take it: why the journey stops there, if it does.
   // Its way, and whether the company is held where it lies, are all a leg asks of what is on offer: those two alone are
   // grounded and worded, not the whole frame (which had been built on every leg only to find the way in it).
@@ -293,7 +312,7 @@ export class Travel {
   // Why a journey stops after a leg, if it does: in the words the page will show under where it stopped; and what came
   // on the leg and asked nothing, kept as passed on it and told with it.
   private static interrupted(campaign: Campaign, event: CampaignEvent, before: Condition,
-    { leg, made }: { leg: Leg & { inward?: boolean }; made: Journeyed['legs'][number] }): string | undefined {
+    { leg, made }: { leg: Pick<Leg, 'to' | 'way'> & { inward?: boolean }; made: Journeyed['legs'][number] }): string | undefined {
     const attention = this.attention(campaign, event, before, leg);
     if (attention.passed) { made.passed = attention.passed; }
     if (attention.by) { made.by = attention.by; }
@@ -342,7 +361,7 @@ export class Travel {
   private static after(now: Condition, before: Condition, inward: boolean):
     { reason: AttentionReason; stop: string } | undefined {
     if (now.dark && !before.dark) { return { reason: 'dark', stop: 'Night has come on' }; }
-    if (inward && now.unlit && !before.unlit) { return { reason: 'dark', stop: 'It is dark here, and no light burns' }; }
+    if (inward && now.unlit && !before.unlit) { return { reason: 'dark', stop: this.lightless }; }
     if (now.weary && !before.weary) { return { reason: 'weary', stop: 'You are weary' }; }
     if (now.hungry && !before.hungry) { return { reason: 'hungry', stop: 'You are hungry' }; }
     return undefined;

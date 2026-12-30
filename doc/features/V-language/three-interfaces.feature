@@ -313,7 +313,11 @@ Feature: Player, author and procedural agent meeting one authoritative fiction
       search of the folder; `kyrie inspect "<row>"` says where none is written | OR-8136's exercise, 28 December
     How: LintSource.at says the script's own line and column already; WhySources.declared looks for a keyword before the
       id, which a scene does not write
-    Status: open (28 Dec)
+    Spec: test/inspect-tool.test.ts
+    In: kyrie inspect
+    Test: says where an act of a scene is written
+    Status: closed (30 Dec, instruments-1230): ask_loan is said to be at story.scene:38 by
+      `inspect "<row>"` and by `inspect --why command` alike (InstalledPlaces)
     When: M22-beta, Instruments
 
   @OR-12943 @P2 @defect
@@ -322,7 +326,42 @@ Feature: Player, author and procedural agent meeting one authoritative fiction
       world-s0/origin/origin.kyr:79, which is on no disk; its author's line is data/origins/prologue.kyrt:92 | OR-8136's
       exercise, 28 December
     How: a template's lines keep the file and line they were filled from, as a scene's do (SceneMap)
-    Status: open (28 Dec)
+    Spec: test/installed-places.test.ts
+    In: where an installed declaration is written
+    Test: is said of a row on the page, in the module that is meant where three have its name
+    Status: closed (30 Dec, instruments-1230): s0's wagoner is said to be asked at
+      data/origins/prologue.kyrt:94, by a map of the template's lines (TemplatePlaces); what a generator writes in
+      src has no such line yet: OR-13741
+    When: M22-beta, Instruments
+
+  @OR-13740 @P2 @requirement
+  Scenario: An installed declaration is known by the file and line its author edits, by a map and not a likeness
+    Wanted: The story graph and the inspector are told where an installed declaration was written, by its identity (its
+      installation and its name), from a map carried through a script's lowering, a template's filling and the naming of
+      installations: the scene's line, the template's, in the module that is meant where two have one local name; a play
+      with no map asked for writes the same declarations, byte for byte
+    How: a value filled from a template carries its line where a tool asks (TemplatePlaces); a file's declaration sites
+      and SceneMap's lines are read by SymbolTable, keyed as an act's identity is; SourceFinder and WhyWriter guess only
+      where it is silent, and say so. A question of a scene and one of a template first
+    Spec: test/installed-places.test.ts
+    In: where an installed declaration is written
+    Test: is said of a row on the page, in the module that is meant where three have its name
+    Status: closed (30 Dec, instruments-1230): a script's question and a template's, of three modules that all name
+      theirs ask_wagoner, are each given their own file and line, from a row on the page and from a finding of the
+      graph; what is written for a play is what is written with the map, less the lines, byte for byte (the same spec),
+      and s0 as drawn before and after is one world, file for file. The map is made as a tool draws a world
+      (TemplatePlaces.during) and read by InstalledPlaces; a guess is said to be likely. Of s0's acts that have a
+      module, nineteen in twenty are known so; the rest: OR-13741
+    When: M22-beta, Instruments
+
+  @OR-13741 @P3 @requirement
+  Scenario: What a generator writes itself, or of lines it joins itself, is known by its source too
+    Wanted: Of s0, 3570 of 3751 acts with a module have an exact line and 181 have none (the mint's 41, the debt
+      origin's thirteen), nor have 1357 of the country's 3183 observations, the most by far of scenes and skies: a
+      finding of one is given a likeness, or no source | OR-13740, 30 December
+    How: what is written in src names its generator, which Provenance.generator says already, in place of a likeness; a
+      generator that joins a template's sections itself takes KyrTemplates.lines, as the prologue does
+    Status: open (30 Dec)
     When: M22-beta, Instruments
 
   @OR-12944 @P3 @defect
@@ -338,3 +377,14 @@ Feature: Player, author and procedural agent meeting one authoritative fiction
     Wanted: A set of attempts a table would really make, each with what should come of it: the innkeeper asked to leave the inn and come along, a guard bribed to look away, a wall brought down, a rumour started, a dead man's name taken, a wish. Acceptance: each is ruled in a room and has the consequence it should, or is refused in words that say why; the nightly holds how many of them are ruled; and every ruling's kind is counted, so that whatever is asked for most is made an act of the engine's next | the owner, 28 December (asks/2026-12-28-six-things-to-investigate.md, DR-511)
     Status: open (28 Dec)
     When: M22-gamma, Game
+
+  @OR-13784 @P1 @direction
+  Scenario: A line seen in play is edited at its source and seen again in the same circumstances
+    Wanted: A rendered line
+      says where it is written; the source is edited; the same circumstances are played again; and the change is shown.
+      The diagnostics there are for prose stand at the spans they speak of, an error told apart from a matter of taste.
+      A scene can be read through as its talk alone | the owner, 30 December (asks/2026-12-30-beta-to-gamma.md, DR-627)
+    How: acceptance: one command from a line on a page to its file and line, and one that plays the kept moment again after
+      an edit and shows the two tellings side by side; no editing from the page back to the source
+    Status: open (30 Dec)
+    When: M22-beta, Instruments

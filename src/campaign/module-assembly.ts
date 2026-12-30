@@ -1,9 +1,11 @@
+import { SpellModes } from '../rules/spell-modes';
 import { WorldMade } from 'kyr-lang';
 import { ModuleKinds } from '../rules/module-kinds';
 import { Spatial, Discovery, type DiscoveryBinding, type DiscoveryDefinition, World, ModuleParser, ModuleCompiler,
   ModuleWriter, type Instance, type Operator, type Module, type Person, type Predicate,
   EngineOwned, PutQuestions, Transitions } from 'kyr-lang';
 import { Traits } from '../ports/traits';
+import { FieldSpells } from '../rules/field-spells';
 import { RuntimeCapabilities } from './runtime-capabilities';
 import { ItemCatalog } from '../item-catalog';
 import { FieldUse } from './field-use'; import type { PresenceRule } from './begun-rules';
@@ -59,7 +61,7 @@ export class ModuleAssembly {
     const seen = (situation.people ?? []).filter(p => p.seen);
     if (seen.length) { module.seen = Object.fromEntries(seen.map(p => [p.id, p.seen!])); }
     delete module.people;
-    if (module.initial.some(c => ['memberOf', 'awake', 'needsCare', 'sorelyHurt', 'canCast', 'treatable', 'relieves', 'ownedItem', 'wearing', 'canTrain', 'proficient'].includes(c.call.name))) {
+    if (module.initial.some(c => ['memberOf', 'awake', 'gearMelded', 'needsCare', 'sorelyHurt', 'canCast', 'treatable', 'relieves', 'ownedItem', 'wearing', 'canTrain', 'proficient'].includes(c.call.name))) {
       throw new Error('Member state is inferred from the canonical cast; do not initialize it manually');
     }
     this.generatedItems(module, manifest.items ?? {}, catalog);
@@ -318,8 +320,11 @@ export class ModuleAssembly {
     // the spell is then not one a companion is treated with there, as it is not declared below.
     if (module.relations.some(r => r.name === 'fieldUsable')) {
       const named = new Set(module.entities.filter(e => e.type !== 'ability').map(e => e.id));
-      for (const ability of Content.abilities.filter(a => FieldUse.safe(a.id) && !named.has(a.id))) {
+      for (const ability of SpellModes.field(Content.abilities).filter(a => FieldUse.safe(a.id) && !named.has(a.id))) {
         module.initial.push({ kind: 'assert', call: ModuleWriter.call('fieldUsable', ability.id) });
+        if (ability.effects[0]?.target === 'self' && module.relations.some(r => r.name === 'personalSpell')) {
+          module.initial.push({ kind: 'assert', call: ModuleWriter.call('personalSpell', ability.id) });
+        }
       }
     }
     if (module.relations.some(r => r.name === 'looses')) { module.initial.push(...Exposure.looses(module)); }
@@ -345,7 +350,15 @@ export class ModuleAssembly {
       }
     }
     if (module.kinds.includes('ability')) {
-      for (const a of Content.abilities) { ModuleAssembly.declare(module, declared, { id: a.id, type: 'ability', name: a.name }); }
+      const fields = module.measures.some(m => m.name === 'spellMinutes');
+      const occupied = new Set(module.entities.filter(e => e.type !== 'ability').map(e => e.id));
+      for (const a of SpellModes.field(Content.abilities)) {
+        ModuleAssembly.declare(module, declared, { id: a.id, type: 'ability', name: SpellModes.label(a) });
+        if (fields && a.spell?.field && !occupied.has(a.id)) {
+          FieldSpells.target(a.spell.field);
+          module.initial.push({ kind: 'assert', call: ModuleWriter.call(a.spell.field.delivery, a.id) });
+        }
+      }
     }
   }
   private static declare(module: Module, declared: Set<string>, e: Module['entities'][number]) {

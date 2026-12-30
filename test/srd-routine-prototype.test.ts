@@ -98,7 +98,7 @@ describe('staged SRD routines, not installed creatures', () => {
           weapon: { id: 'fist', name: 'fist', damage: '1d3', type: 'bludgeoning' } } };
       const expressions = new Expressions(seed), context: EffectContext = { actor, fighters: [actor, target],
         turn: 1, events: [], content, abilities: [], retreat: false, location: null, expressions };
-      AttackRoutine.strike(actor, 'melee', context.events, () => {
+      AttackRoutine.strike(actor, 'melee', context, () => {
         AbilityUse.perform(melee, target.id, expressions, context);
         return target.hp === 0;
       });

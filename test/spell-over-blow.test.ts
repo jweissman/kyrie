@@ -48,6 +48,14 @@ describe('a spell that fells, over a blow that might miss', () => {
     const cast = { actor: 'mage', ability: 'siphon_life', target: 'r1' };
     expect(Tactics.score(state, cast)).toBeGreaterThan(Tactics.score(state, spray));
   });
+  // The SRD's cures burn the undead at a touch: one point of Cure Minor Wounds had been laid on two ghouls turn after
+  // turn, the mace in the cleric's hand, and the company under the first town won 69 fights in 100 where it had won 84.
+  it('strikes the dead with the mace, not with a cure that does them a point', () => {
+    const cleric = Rats.content.character('cleric', 'cleric', 'fighters'), ghoul = Rats.content.creature('ghoul', 'g', 'goblins', 1);
+    const b = new Battle({ id: 'dead', combatants: [cleric, ghoul], abilities: Content.abilities }, 'dead');
+    const [swing, cure] = ['melee', 'cure_minor'].map(ability => ({ actor: 'cleric', ability, target: 'g' }));
+    expect(Tactics.choose({ ...b.state, actor: 'cleric' }, [cure!, swing!]).ability).toBe('melee');
+  });
   it('keeps the slot against a foe the spell would only scratch', () => {
     const b = new Battle({ id: 'big', combatants: [Rats.mage(), ...Rats.rats(30)], abilities: Content.abilities }, 'big');
     const state = { ...b.state, actor: 'mage' };

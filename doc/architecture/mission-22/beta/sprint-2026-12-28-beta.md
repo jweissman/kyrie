@@ -83,4 +83,19 @@ in the window the median 39, none above 60 (exit.md).
 
 ## The close-out
 
-Written on 30 December: each condition met or not, on what evidence; what did not land and why; and gamma's scope.
+Written on 29 December, a day early, with the revision's own close (DR-588).
+
+| Condition | Met | On what evidence |
+|---|---|---|
+| 1. No P0 or blocking P1 in the first fifteen minutes | as far as is known | none is live in the supported hour (11 at the open); no scheduled nightly has been green, so it is not read as proved |
+| 3. Responsive play | no, and said to be | the budgets met are a press's answer, an ordinary act's settling and a life made ahead; a drawn start, a turn and a leg are two to three times theirs ([CLOSE.md](CLOSE.md)) |
+| 4. Played quality | no | no blind run that counts has passed; failures of the basics fell from about eight a play to between none and five |
+| 7. Independent acceptance | no | the same |
+
+**So beta is not called closed.** Of the rows, two never came in: OR-9867 (three blind runs in a row) and OR-8125, whose
+adventures a led life enters less often than it did.
+
+**Why:** the sprint's second half went to the village (DR-510), to coming home (DR-508) and to what the world holds
+(DR-580), each on the owner's word and each nearer to the question than the rows it displaced.
+
+**Gamma's scope** is as [CLOSE.md](CLOSE.md) says: beta's unmet readings first.

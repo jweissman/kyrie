@@ -107,7 +107,7 @@ export class GoldBreach {
     // Nor a way the page names as the aim's, at a risk, with no row to take it by (OR-12370).
     // Among those led with, and among the first four of the offer as well, where the way out had taken its place
     // (OR-12531); but where the four ask a perk, whose page it is until one is taken.
-    const risks = (a: Promoted) => [true, false].some(goes => Guarded.risky(a.label, goes) === k?.said)
+    const risks = (a: Promoted) => [true, false].some(goes => Guarded.risky(a.label, goes) === (k?.was ?? k?.said))
       && (!g.offer || PerkAsked.asking(g.offer.primary) || g.offer.primary.some(o => o.choice === a.choice));
     if (k?.said?.startsWith(Guarded.on) && !g.acts.some(risks)) {
       return `a way at a risk with no row: ${k.said}`;

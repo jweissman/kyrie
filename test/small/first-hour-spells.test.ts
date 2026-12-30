@@ -76,11 +76,16 @@ describe('a first-level caster\'s own spells, in a first hour', () => {
     const led = Object.values(t.glance.lenses).flatMap(l => [...l.promoted, ...l.rest])
       .find(l => /Read the letters|standing stone/i.test(l.label))!;
     expect(Doable.choice(t.glance, t.screen, led.choice, led)).toMatchObject({ cast: { brief: 'Comprehend Languages' } });
-    // The divine version of Detect Secret Doors can find the catch.
     expect(live(t, /^Heave the block/)).toEqual([]);
-    expect(live(t, /feel along the lid/i)).toEqual(['you cast Detect Secret Doors · 1st-level slot']);
+    expect(live(t, /feel along the lid/i)).toEqual([]);
     await t.perform(rows(t, /^Steal by/).find(r => r.does)!.does!);
     expect(t.world.related('t__gone')).toHaveLength(1);
+  });
+  it('a cleric of Knowledge finds the catch with a domain prayer', async () => {
+    const t = await as('cleric', 'temple_scribe');
+    expect(live(t, /feel along the lid/i)).toEqual(['you cast Detect Secret Doors · 1st-level slot']);
+    await t.perform(rows(t, /feel along the lid/i).find(r => r.does)!.does!);
+    expect(t.world.one('state', 't__casket')).toBe('t__open');
   });
   it('a cleric\'s slots are named for the prayers that are hers before the two that every cleric has', async () => {
     const t = await as('cleric', 'oceanist');
@@ -144,8 +149,9 @@ describe('a first-level caster\'s own spells, in a first hour', () => {
   it('no mage is given for a first spell what a mage can do already', () => {
     const first = Canon.classes.mage!.specializations!.map(way => FirstSpells.picks(way, FirstSpells.own('mage')).slice(0, 3));
     expect(first.filter(hand => hand.includes('comprehend_languages'))).toEqual([]);
-    // The abjurer's, which has a blow and a ward, has one of these for its third.
-    expect(FirstSpells.picks('abjurer', FirstSpells.own('mage')).slice(0, 3)).toEqual(['siphon_life', 'armor', 'silent_image']);
+    // The abjurer has a ranged attack, a ward and an illusion.
+    expect(FirstSpells.picks('abjurer', FirstSpells.own('mage')).slice(0, 3))
+      .toEqual(['orb_of_sound_lesser', 'armor', 'silent_image']);
   });
   it('a cure does outright for one hurt by the road what a hand may well fail at, and she says the same for it', async () => {
     const t = await as('bard', undefined, undefined, road), leg = rows(t, /his leg/), cure = leg.find(r => /cast Cure/.test(r.note ?? ''))!;

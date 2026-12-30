@@ -30,10 +30,11 @@ describe('Morrow\'s yard bout, held to the fights it forecasts', () => {
   const yards = [Yard.of('talirawe-ranger-yard.json'), Yard.of('talirawe-sibyl-yard.json')];
   // Engaged in active time, as the page's first row begins it (OR-13041), each company beats him nine times in ten and
   // nobody is down at its end: it had been "would likely beat … but someone could fall", of the yard fought by rounds.
-  it('counts the whole company, and says it should win, though it could go against them', () => {
+  // Either way of saying what nine fights in ten come to: Gytha's stands at the line between the two (DR-608).
+  it('counts the whole company, and says it should win, though not for nothing', () => {
     for (const yard of yards) {
       expect(yard.encounter.participants.filter(x => x.team === 'fighters').length).toBe(3);
-      expect(yard.reckoning.text).toMatch(/should beat Captain Morrow, though it could go against you\./);
+      expect(yard.reckoning.text).toMatch(/should beat Captain Morrow, though (it could go against you|not unhurt)\./);
     }
   });
   // Each company and each way to play it by itself, two hundred fights to each: all six in one had come within a few

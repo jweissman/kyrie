@@ -1,9 +1,9 @@
 import { Conditions } from '../ports/conditions';
-import { AbilityIndex } from './ability-index';
-import { Repertoire } from './repertoire';
+import { AbilityShape } from './ability-shape';
 import { Formations } from './formations';
 import { Targeting } from './targeting';
 import type { Area, ArenaAbility, Effect } from 'kyr-lang';
+import type { EffectContext } from '../effect-context';
 import type { Fighter, Team } from '../model';
 
 // Where each side's fighters stand: the press, where the two sides' fronts meet hand to hand, mixed together; or a
@@ -29,24 +29,36 @@ export class Positions {
   static readonly line: readonly Zone[] = ['fighters', 'press', 'goblins'];
   static zone(f: Fighter, fighters: readonly Fighter[]): Zone {
     if (f.statuses.some(s => Conditions.of(s.id)?.rear)) { return f.team; }
+    if (f.rank) { return f.rank === 'rear' ? f.team : 'press'; }
     if (!Formations.rear(f)) { return 'press'; }
-    return fighters.some(o => o.team === f.team && o.hp > 0 && !Formations.rear(o)) ? f.team : 'press';
+    return fighters.some(o => o.team === f.team && o.hp > 0 && (o.rank ? o.rank === 'press' : !Formations.rear(o)))
+      ? f.team : 'press';
+  }
+  static canShift(e: Extract<Effect, { kind: 'shift' }>, actor: Fighter, target: Fighter, fighters: readonly Fighter[]) {
+    const to = e.destination === 'caster' ? this.zone(actor, fighters)
+      : e.destination === 'rear' ? target.team : 'press';
+    return this.zone(target, fighters) !== to && !target.statuses.some(s => Conditions.of(s.id)?.rear);
+  }
+  static shift(e: Extract<Effect, { kind: 'shift' }>, target: Fighter, context: EffectContext) {
+    const actor = context.actor!;
+    // Calling away the last frontliner would otherwise collapse a natural rear onto the press.
+    if (e.destination === 'caster') {
+      actor.rank = this.zone(actor, context.fighters) === 'press' ? 'press' : 'rear';
+      target.rank = actor.rank;
+    } else { target.rank = e.destination; }
+    context.events.push({ type: 'shift', actor: actor.id, target: target.id, detail: target.rank, turn: context.turn });
   }
   // Its shape, if it is an area: its own (see CanonRuntime.ability), or that of the area it casts (a scroll of
   // fireball).
   static area(ability: Pick<ArenaAbility, 'id' | 'effects' | 'area'>): Area | undefined {
-    if (ability.area) { return ability.area; }
-    const cast = ability.effects.find(e => e.kind === 'cast');
-    const inner = cast?.kind === 'cast' && cast.ability !== ability.id
-      ? AbilityIndex.find(Repertoire.given.abilities(), cast.ability) : undefined;
-    return inner ? this.area(inner) : undefined;
+    return AbilityShape.of(ability).area;
   }
   // A place in words, as one who stands on a side sees it.
   static where(zone: Zone, viewer: Fighter): string {
     return zone === 'press' ? 'the press' : zone === viewer.team ? 'your own rear' : 'their rear';
   }
   // Whether an effect falls on whoever the area catches, rather than on whom it names (the one it aims at, itself).
-  static spread(effect: Effect): boolean { return ['enemies', 'random enemies', 'all'].includes(effect.target); }
+  static spread(effect: Effect): boolean { return AbilityShape.spread(effect); }
   // The places an area aimed from one place at another covers.
   static covered(area: Area, from: Zone, aim: Zone): Zone[] {
     if (area === 'burst' || from === aim) { return [aim]; }
@@ -81,11 +93,18 @@ export class Positions {
   // user.
   static aims(actor: Fighter, fighters: readonly Fighter[], ability: Pick<ArenaAbility, 'id' | 'effects' | 'area' | 'spell'>):
     Fighter[] {
-    if (!this.area(ability) || ability.spell?.centered) { return [actor]; }
+    const area = this.area(ability);
+    if (!area) { return [actor]; }
+    if (ability.spell?.centered) {
+      if (ability.effects.every(e => e.kind === 'damage') && !ability.spell.zoneDuration
+        && !this.caught(actor, actor.id, area, fighters).some(f => Targeting.reaches(actor, f))) { return []; }
+      return [actor];
+    }
     const foes = Targeting.candidates('enemy', actor, [...fighters]).filter(f => Targeting.reaches(actor, f));
     const seen = new Set<Zone>();
     if (ability.effects.some(e => e.group && 'hitPoints' in e.group) || this.area(ability) === 'line') { return foes; }
-    if (ability.spell?.zoneDuration && ability.effects.every(e => e.target === 'all')) {
+    if ((ability.spell?.zoneDuration && ability.effects.every(e => e.target === 'all'))
+      || ability.effects.some(e => e.kind === 'remove' && e.dispel)) {
       for (const ally of Targeting.candidates('ally', actor, [...fighters])) {
         if (ally.id !== actor.id && Targeting.reaches(actor, ally)) { foes.push(ally); }
       }

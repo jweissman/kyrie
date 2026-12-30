@@ -37,10 +37,16 @@ export class QueryModes {
   }
   // Whether it names a variable (?x) anywhere outside a comparison: a closed predicate is tested directly, not solved.
   private static readonly open = new WeakMap<object, boolean>();
+  // A call is looked through each time, by its arguments' first letters: nearly every one asked of is made for the
+  // asking, and to keep what was found of it cost more than to find it (OR-13587).
   static variables(p: Predicate): boolean {
+    if (p.kind === 'call') {
+      for (const a of p.args) { if (a.charCodeAt(0) === 63) { return true; } }
+      return false;
+    }
     const cached = this.open.get(p);
     if (cached !== undefined) { return cached; }
-    const result = p.kind === 'call' ? p.args.some(a => a.startsWith('?')) : p.kind === 'not' ? this.variables(p.value)
+    const result = p.kind === 'not' ? this.variables(p.value)
       : p.kind === 'and' || p.kind === 'or' ? this.variables(p.left) || this.variables(p.right) : false;
     this.open.set(p, result);
     return result;

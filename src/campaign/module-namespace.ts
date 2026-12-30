@@ -156,6 +156,7 @@ export class ModuleNamespace {
     // largest copy of an install (compile-once-plan.md step 3).
     return CheckedActions.derived({ ...action, id: shared ? action.id : `${this.bindings.id}__${action.id}`,
       identity: this.identity(action, shared), name: this.text(action.name, bound),
+      ...(action.description ? { description: this.text(action.description, bound) } : {}),
       ...(action.report ? { report: this.text(action.report, bound) } : {}),
       ...(action.otherwise ? { otherwise: this.text(action.otherwise, bound) } : {}),
       ...(action.told ? { told: action.told.map(t => ({ ...t, text: this.text(t.text, bound),
@@ -211,7 +212,11 @@ export class ModuleNamespace {
   // A thing to notice, its place, words and what it teaches in the installation's own names, and whose it is.
   private observation(o: NonNullable<Module['observations']>[number]): NonNullable<Module['observations']>[number]
     & Declared {
-    return CheckedActions.derived({ ...o, id: `${this.bindings.id}__${o.id}`, installation: this.bindings.id,
+    // One of the shared rules' (what is heard from the next room) is the world's, as a rule of theirs is: named for
+    // each module, there had been as many of each as there are modules, all asked every turn (OR-13586).
+    const shared = this.rules.observations?.some(s => s.id === o.id);
+    return CheckedActions.derived({ ...o,
+      ...shared ? {} : { id: `${this.bindings.id}__${o.id}`, installation: this.bindings.id },
       place: o.place.startsWith('?') ? o.place : this.entities[o.place]!, when: this.predicate(o.when),
       ...o.from ? { from: this.entities[o.from] ?? o.from } : {},
       text: this.text(o.text), ...(o.teaches ? { teaches: this.entities[o.teaches]! } : {}),

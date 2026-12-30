@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
+import { KeptParts } from '../../src/presentation/kept-parts';
 import { Itineraries } from '../../src/presentation/itinerary';
 
 // Each probe on the kernel and the packages it reads (OR-407).
@@ -28,5 +29,19 @@ describe('journeys', () => {
     };
     expect(await order(false)).toEqual(['the near barrow', 'the far tower']);
     expect(await order(true)).toEqual(['the far tower', 'the near barrow']);
+  });
+  // Where the company knows somebody to be is read from its whole memory: an aim about someone who was not here had the
+  // journeys worked out again on every page (OR-13682).
+  it('are kept from page to page, though an aim is about somebody who is not here', async () => {
+    const t = await start(`${country(false)}
+      Person widow "Aud" at far_door { Role "a widow". Ancestry human. Peaceable. }
+      Objective aud when not at(party, far_door) toward widow "Ask Aud about her tower.".
+      Action hum(actor: group) "Hum" { Requires able(actor). On success { Assert hummed(actor). } }
+      Relation hummed(group).`);
+    const told: string[] = [];
+    KeptParts.told = key => { told.push(key); };
+    try { await t.perform('t__hum'); } finally { KeptParts.told = undefined; }
+    expect(t.screen.destinations!.map(d => d.name)).toEqual(['the far tower', 'the near barrow']);
+    expect(told.filter(key => key === 'itineraries:party')).toEqual([]);
   });
 });

@@ -18,6 +18,7 @@ import { AtomicFile } from '../src/cli/atomic-file';
 type Grade = 'E0' | 'E1' | 'E2' | 'E3';
 export interface SrdManifestEntry {
   id: string; name: string; levels: string; school: string; family: string; needs: string[];
+  converted?: string[]; pendingVariants?: string[];
   differences?: string[]; missing: string[]; mapped?: string; grade: Grade; path?: string }
 
 export class SrdManifest {
@@ -106,27 +107,43 @@ export class SrdManifest {
         route.set(id, path.id);
       }
     }
-    const rows = new Map<string, SpellRow>();
+    const rows = new Map<string, SpellRow>(), pending = new Map<string, string[]>();
     for (const row of SpellFidelity.rows()) {
+      if (!this.strict(row)) {
+        const variants = pending.get(row.srd) ?? [];
+        variants.push(row.id);
+        pending.set(row.srd, variants);
+      }
       const previous = rows.get(row.srd);
       if (!previous || this.rank(row) > this.rank(previous)) { rows.set(row.srd, row); }
     }
     return Object.entries(this.spells).map(([id, s]) => {
       const family = this.family(s), needs = this.needs(s, family);
-      const missing = needs.filter(n => !this.present.has(n)), row = rows.get(id), ours = row?.id;
+      const row = rows.get(id), ours = row?.id;
+      const held = row?.duration.verdict === 'exact' && row.duration.ours.startsWith('concentration + ');
+      const missing = needs.filter(n => !this.present.has(n) && !(held && n === 'duration.concentration'));
       const passes = row?.grades.resolution === 'pass';
       const grade: Grade = !row ? 'E0' : passes && row.grades.identity === 'proved' ? 'E3' : passes ? 'E2' : 'E1';
       return { id, name: s.name, school: s.school, family, needs, missing, grade,
-        ...row ? { differences: [...SpellFidelity.structural, ...SpellFidelity.resolution]
-          .filter(k => row[k].verdict === 'differs') } : {},
+        ...row ? { converted: this.converted(row), pendingVariants: pending.get(id) ?? [],
+          differences: [...SpellFidelity.structural, ...SpellFidelity.resolution]
+            .filter(k => row[k].verdict === 'differs') } : {},
         ...!row && route.has(id) ? { path: route.get(id)! } : {},
         levels: Object.entries(s.levels).map(([list, n]) => `${list} ${n}`).join(', '), ...ours ? { mapped: ours } : {} };
     }).sort((a, b) => a.id.localeCompare(b.id));
   }
+  static converted(row: SpellRow) {
+    return [...SpellFidelity.structural, ...SpellFidelity.resolution].filter(k => row[k].verdict === 'converted');
+  }
+  // A strict match covers only the measured fields and the identity scenario in the concordance.
+  static strict(row: SpellRow): boolean {
+    return row.grades.identity === 'proved' && row.grades.structural === 'pass'
+      && row.grades.resolution === 'pass' && !this.converted(row).length;
+  }
   static rank(row: SpellRow): number {
     // Prefer a matching list and school when two implementations have the same execution grade.
     const grade = row.grades.resolution !== 'pass' ? 1 : row.grades.identity === 'proved' ? 3 : 2;
-    return 2 * grade + Number(row.grades.structural === 'pass');
+    return 4 * grade + 2 * Number(row.grades.structural === 'pass') + Number(this.strict(row));
   }
   private static counter(es: SrdManifestEntry[]): (f: (e: SrdManifestEntry) => boolean) => number {
     return SrdManifest.tally.bind(undefined, es);
@@ -141,8 +158,8 @@ export class SrdManifest {
     return paths.map(path => {
       const ids = gaps.filter(e => e.path === path.id).map(e => e.id);
       const ranks = ids.map(id => {
-        const levels = this.spells[id]!.levels;
-        return Math.max(levels['Sor/Wiz'] ?? -1, levels.Clr ?? -1);
+        const spell = this.spells[id]!;
+        return Math.max(SpellFidelity.listed(spell, 'arcane') ?? -1, SpellFidelity.listed(spell, 'divine') ?? -1);
       });
       return { ...path, spells: ids, core: ranks.filter(n => n >= 0).length, high: ranks.filter(n => n >= 7).length };
     }).filter(p => p.spells.length)
@@ -164,13 +181,19 @@ export class SrdManifest {
   // Match the book a player can learn from. A working version on a different list is
   // a candidate for review even when the title is absent from the unmapped queue.
   static book(tradition: 'arcane' | 'divine') {
+    const proved = new Set(SpellFidelity.rows().filter(r => this.strict(r)).map(r => r.id));
     const playable = new Set(Object.entries(SpellFidelity.map)
       .flatMap(([id, key]) => Creation.executable(id) ? [key] : []));
     return Array.from({ length: 10 }, (_, level) => {
-      const known = new Set(Creation.spellbook(tradition, level).map(id => SpellFidelity.map[id]));
+      const offered = Creation.spellbook(tradition, level);
+      const known = new Set(offered.map(id => SpellFidelity.map[id]));
+      // Proof on another list cannot certify the version this caster learns.
+      const exact = new Set(offered.filter(id => proved.has(id)).map(id => SpellFidelity.map[id]));
       const titles = Object.keys(this.spells).filter(k => SpellFidelity.listed(this.spells[k]!, tradition) === level);
       const gaps = titles.filter(k => !known.has(k)).sort();
-      return { level, total: titles.length, mapped: titles.filter(k => known.has(k)), gaps,
+      const mapped = titles.filter(k => known.has(k));
+      return { level, total: titles.length, mapped, gaps, strict: mapped.filter(k => exact.has(k)),
+        review: mapped.filter(k => !exact.has(k)).sort(),
         elsewhere: gaps.filter(k => playable.has(k)) };
     });
   }
@@ -178,10 +201,15 @@ export class SrdManifest {
   private static bookReport(tradition: 'arcane' | 'divine'): string[] {
     const name = tradition === 'arcane' ? 'Wizard' : 'Cleric';
     return ['## ' + name + ' list', '',
-      'Count each title once at its source level. The last column flags gaps with an executable',
+      ...tradition === 'arcane' ? ['Includes both shared Sor/Wiz and wizard-only Wiz titles.', ''] : [],
+      'Count each title once at its source level. Strict requires the proof and all measured fields',
+      'on a version in this book, without conversion. Review lists the other available titles.',
+      'The last column flags gaps with an executable',
       'version elsewhere for review. A shared title can still need different rules.', '',
-      '| Level | In book | Total | Remaining SRD titles | Executable elsewhere |', '|---|---:|---:|---|---|',
-      ...this.book(tradition).map(r => '| ' + r.level + ' | ' + r.mapped.length + ' | ' + r.total
+      '| Level | Strict | In book | Total | Review | Remaining SRD titles | Executable elsewhere |',
+      '|---|---:|---:|---:|---|---|---|',
+      ...this.book(tradition).map(r => '| ' + r.level + ' | ' + r.strict.length + ' | ' + r.mapped.length
+        + ' | ' + r.total + ' | ' + (r.review.join(', ') || '—')
         + ' | ' + (r.gaps.join(', ') || '—') + ' | ' + (r.elsewhere.join(', ') || '—') + ' |'), ''];
   }
   private static differences(es: SrdManifestEntry[]): string[] {
@@ -191,7 +219,13 @@ export class SrdManifest {
     const harmless = saves.filter(e => /harmless/i.test(this.spells[e.id]!.save));
     const passed = es.filter(e => e.grade === 'E2' || e.grade === 'E3');
     const structural = passed.filter(e => e.differences?.length);
+    const strict = es.filter(e => e.grade === 'E3' && !e.differences?.length && !e.converted?.length);
+    const partial = strict.filter(e => e.pendingVariants?.length);
     return ['## Differences on mapped titles', '',
+      `Of ${es.length} titles, ${strict.length} have a proved version passing all measured fields without conversion.`,
+      `For ${strict.length - partial.length} every mapped version meets that bar. Unmapped list entries remain in the book tables.`,
+      'These checks omit rules outside the measured fields, including material costs and many world effects.',
+      ...partial.map(e => `- ${e.id} still needs review on ${e.pendingVariants!.join(', ')}.`), '',
       'Each title uses the local spell selected for its grade. Fields overlap. A focused test proves only its scenario.',
       `Of ${passed.length} resolution passes, ${passed.length - structural.length} also pass structure.`,
       ...structural.length ? [`Check list level or school on ${structural.map(e => e.id).join(', ')}.`] : [],
@@ -199,6 +233,30 @@ export class SrdManifest {
       '', '| Field | Titles | Only differing field |', '|---|---:|---:|',
       ...rows.map(r => `| ${r.field} | ${r.entries.length} | ${r.entries.filter(e => e.differences?.length === 1).length} |`),
       ''];
+  }
+
+  // Group source titles before counting. A second book or a borrowed lesson adds no title.
+  static schools(es: SrdManifestEntry[], axis: 'school' | 'subschool') {
+    const groups = new Map<string, SrdManifestEntry[]>();
+    for (const entry of es) {
+      const name = this.spells[entry.id]![axis];
+      if (!name) { continue; }
+      if (!groups.has(name)) { groups.set(name, []); }
+      groups.get(name)!.push(entry);
+    }
+    return [...groups].sort(([a], [b]) => a.localeCompare(b)).map(([name, group]) => {
+      const count = this.counter(group);
+      return { name, total: group.length, missing: count(e => e.grade === 'E0'), repair: count(e => e.grade === 'E1'),
+        proof: count(e => e.grade === 'E2'), proved: count(e => e.grade === 'E3'),
+        aligned: count(e => e.grade === 'E3' && e.differences?.length === 0) };
+    });
+  }
+  private static schoolReport(es: SrdManifestEntry[], axis: 'school' | 'subschool') {
+    return ['## By source ' + axis, '', 'Only named source groups count. The last column also requires level and school.',
+      'Conversions count as passes. Each proof covers its tested scenario.', '',
+      '| Name | Titles | Unmapped | Repair | Needs proof | Proved | Proved with structure |',
+      '|---|---:|---:|---:|---:|---:|---:|',
+      ...this.schools(es, axis).map(r => `| ${r.name} | ${r.total} | ${r.missing} | ${r.repair} | ${r.proof} | ${r.proved} | ${r.aligned} |`), ''];
   }
 
   static report(es: SrdManifestEntry[]): string {
@@ -215,7 +273,8 @@ export class SrdManifest {
       'resolution passes, E1 mapped and castable, E0 unmapped. Do not edit by hand.', '',
       `**${es.length} records**, every one visible: ${grades.map(g => `${g} ${count(e => e.grade === g)}`).join(', ')}.`,
       `Unmapped titles with no gap flagged by the field scan (manual review still needed): ${count(e => e.grade === 'E0' && !e.missing.length)}.`,
-      '', ...this.differences(es), ...this.bookReport('arcane'), ...this.bookReport('divine'), ...this.priorities(es), '## By family', '', '| Family | Records | Mapped (E1+) | E0 unflagged | E0 flagged |', '|---|---:|---:|---:|---:|',
+      '', ...this.differences(es), ...this.schoolReport(es, 'school'), ...this.schoolReport(es, 'subschool'),
+      ...this.bookReport('arcane'), ...this.bookReport('divine'), ...this.priorities(es), '## By family', '', '| Family | Records | Mapped (E1+) | E0 unflagged | E0 flagged |', '|---|---:|---:|---:|---:|',
       ...families.map(f => `| ${f} | ${count(e => e.family === f)} | ${count(e => e.family === f && e.grade !== 'E0')} | ${count(e => e.family === f && e.grade === 'E0' && !e.missing.length)} | ${count(e => e.family === f && e.grade === 'E0' && e.missing.length > 0)} |`),
       '', '## Field scan', '', 'Flags overlap. A sole flag may still conceal other dependencies in the spell text.',
       '', '| Capability | Flagged | Sole flag |', '|---|---:|---:|',

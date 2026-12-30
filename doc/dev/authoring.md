@@ -369,7 +369,7 @@ one part's forms; `data/openings/oubliette/opening.scene` is the fullest example
    you)`, `(+30 gold)`, `(pay Widow Arkle 6 gold)`. A choice is named by its label, so other words make it another act:
    one that something reads (`done(<act>)`) says its own name, `[id slip_out; once; …]`, and is refused until it does.
    A check asks one of these: astronomy, brawn, climbing, concentration, deception, digging, insight, intimidation,
-   lockwork, lore, mathematics, mending, perception, performance, persuasion, rites, stealth, trapwork, tumbling,
+   jumping, lockwork, lore, mathematics, mending, perception, performance, persuasion, rites, stealth, trapwork, tumbling,
    wayfinding, woodcraft (or a capability of your module's own).
    A difficulty has one number in all the module's pages: `against his pride 14` in one choice and `against his pride 15`
    in another is refused, and the second wants words of its own (`against his temper 15`).
@@ -690,6 +690,9 @@ The rules, in short ([plain-prose.md](../authoring/plain-prose.md)):
   who acts, on whom or on which thing, and the result. No simile or wry aside on an ordinary event; no invented detail
   to sound particular; a plain line met twice is not a fault.
 - Remarkable moments keep remarkable sentences: a wonder, a climax, a named character's own speech.
+- High, purged of the gross (DR-589). Make a horror dreadful by what it was, wants or has silenced, never by rot, slime,
+  insides or stink. A wound is said once. Dung on a drove road is the world's own, and stays. Let small kindnesses have
+  something old behind them, and do not explain it.
 - Empty words are an obstacle. Avoid "X, and Y, and Z" chains, "someone/something", and the "as if" tic.
 - A turn says at most three things: an act, a speech, one sensed event.
 - Read it aloud. `bun scripts/teleplay.ts` and `bun scripts/radio.ts` turn a play into a script and audio.
@@ -731,6 +734,9 @@ owner's sitters (`assets/sittings`) are chosen before the old masters for whoeve
 4. Where it could be of a company, write its callings in `data/paintings/company.json` and make its figure with
    `python3 scripts/sitters-figures.py`, which sets every head level and of one size. Name it there under `heroes` if it
    could be the hero of a life, and under `standing` as low, middling or high: whoever is played is painted by these.
+   The script measures the figure as it makes it (`data/paintings/figures.json`: how far it reaches, where the painting's
+   edge cuts it, what colour it wears), by which a company is composed; name it under a theme or more in
+   `data/paintings/themes.json` (divinity, virtue, fiction, archetype), and look at it in the lookbook's title spreads.
 5. Count what goes against people's words with `bun scripts/likeness-census.ts`.
 
 `bin/kyrie suggest paintings [--terrain t]` lists painted places no place uses yet.

@@ -172,9 +172,10 @@ const plates = (page: Page) => page.evaluate(() => {
     const face = card.querySelector('.face'), img = face?.querySelector('img');
     if (face && img && img.naturalWidth) {
       const f = box(face), i = box(img), st = getComputedStyle(img);
-      // One of the company is as wide as their shoulders, and has a little less for a place (OR-13515).
-      const near = i.width / f.width;
-      if (st.transform !== 'none' || near < .99 || near > (face.matches('.together .figure') ? 2.1 : 1.34)) {
+      // One of the company has for a place what their figure takes of its picture, a neighbour's shoulder before or
+      // behind it (Stances, DR-610): a fifth of the picture at the least, and their face always in it.
+      const near = i.width / f.width, together = face.matches('.together .figure'), edge = together ? .42 : .35;
+      if (st.transform !== 'none' || near < .99 || near > (together ? 5 : 1.34)) {
         faults.push(`${name}: the painting ${near.toFixed(2)} times its plate (${st.transform})`);
       }
       // What of the painting is in view, as a fraction of it, by its fit, where it is held and how close it stands.
@@ -184,7 +185,7 @@ const plates = (page: Page) => page.evaluate(() => {
       const left = i.left + (i.width - w * k) * px!, top = i.top + (i.height - h * k) * py!;
       const seen = { l: (f.left - left) / (w * k), r: (f.right - left) / (w * k),
         t: (f.top - top) / (h * k), b: (f.bottom - top) / (h * k) };
-      if (seen.l > .35 || seen.r < .65 || seen.t > (near > 1.01 ? .2 : .12) || seen.b < .45) {
+      if (seen.l > edge || seen.r < 1 - edge || seen.t > (near > 1.01 ? .2 : .12) || seen.b < .45) {
         faults.push(`${name}: the painting's middle cut (${['l', 'r', 't', 'b'].map(e => seen[e as 'l'].toFixed(2)).join(' ')})`);
       }
     }

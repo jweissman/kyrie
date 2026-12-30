@@ -152,25 +152,33 @@ export class Attest {
     // What an opener is led for, inside it, whether the four lead with it or a lens does (AT-07: an opener of the
     // things lens lit, its acts plain): of every act inside an opener, in their order (gathered once for a glance),
     // those that are this choice or one under it.
-    const these = new Set([c.command, ...c.children?.map(k => k.command) ?? []]);
-    const inside = [...new Set((g ? this.insides(g) : []).filter(x => these.has(x)).flatMap(x => index.get(x) ?? []))];
-    const next = acts.filter(a => a.continues && Emphasis.is(c, a.for))
+    // (Looked up by its own few commands: every row drawn had gone through all there are, OR-13587.)
+    const order = g ? this.insides(g) : undefined;
+    const these = [...new Set([c.command, ...c.children?.map(k => k.command) ?? []])]
+      .flatMap(x => x !== undefined && order?.has(x) ? [x] : []).sort((x, y) => order!.get(x)! - order!.get(y)!);
+    const inside = [...new Set(these.flatMap(x => index.get(x) ?? []))];
+    // Or that does what it leads with for somebody hurt, one of the several things that would (OR-13638).
+    const next = acts.filter(a => a.continues && a.choice !== c.id && Emphasis.is(c, this.does(a)))
       .map(a => this.make(a.choice, ['undertaking'], 'now', { grounds: index.get(a.choice)?.grounds }));
     return [...own.map(w => acts.some(a => a.choice === c.id && a.continues) ? w : this.less(w, 'undertaking')!), ...inside, ...next];
+  }
+  private static does(a: Pick<Promoted, 'choice' | 'command' | 'for'>): string | undefined {
+    return a.for ?? (a.choice.startsWith('mend:') ? a.command : undefined);
   }
   // The acts inside every opener of a glance, each once, in the order the openers give them: the led, the lenses', then
   // the offer's, the four's among them (a row that filled the four had none of what its act bears: OR-13095). Gathered
   // for each row drawn, they had been gone through again for every one.
-  private static insides(g: Projected): readonly string[] {
+  private static insides(g: Projected): ReadonlyMap<string, number> {
     const kept = this.inside.get(g);
     if (kept) { return kept; }
     const openers = [...g.acts ?? [], ...Object.values(g.lenses ?? {}).flatMap(l => l.promoted),
       ...g.offer?.primary ?? [], ...g.offer?.rest ?? []];
-    const all = [...new Set(openers.flatMap(a => (a.inside ?? []).flatMap(x => x.command ? [x.command] : [])))];
+    const all = new Map([...new Set(openers.flatMap(a => (a.inside ?? []).flatMap(x => x.command ? [x.command] : [])))]
+      .map((x, i) => [x, i] as const));
     this.inside.set(g, all);
     return all;
   }
-  private static readonly inside = new WeakMap<object, readonly string[]>();
+  private static readonly inside = new WeakMap<object, ReadonlyMap<string, number>>();
   // A reply in a conversation, as it stands now (never as the talk was led with when it was turned to: that had kept
   // a promise after it was spent): what the glance finds in it (within), that it teaches something (the choice's own
   // flag, which the engine sets), and that it pays the company (Owed, the screen's paying).

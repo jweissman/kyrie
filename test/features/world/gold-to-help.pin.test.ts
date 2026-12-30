@@ -127,10 +127,15 @@ describe('World › Gold past the snare', () => {
       'change_thing(region__s1_ud_porch_stair_head__s1_ud_choir_stair_foot_wheel_free)',
       'go(region__s1_ud_porch_stair_head__s1_ud_choir_stair_foot,region__s1_ud_choir_stair_foot)']) {
       f = await Walked.fought(host, c);
+      // The passage round fallen in before the company has seen it: what kept the tuning-room is gone from it since the
+      // bestiary's draw grew (DR-608), and the gold goes round by it, past no snare at all.
+      if (c.includes('_wheel_free')) {
+        const g = host.played!.campaign, [foot, round] = ['region__s1_ud_choir_stair_foot', 'region__s1_ud_choir_tuning'];
+        g.commitWorld(g.world.apply([[foot, round], [round, foot]].map(([a, b]) => ({ kind: 'retract' as const,
+          call: ModuleWriter.call('connects', `${foot}__s1_ud_choir_tuning`, a!, b!) }))));
+      }
     }
     expect(f.screen.place.name).toBe('the foot of the stair');
-    // The passage round behind the choir (OR-10610) leaves the stair's foot too, with no snare on it: something can be
-    // heard on it now, and the look leads first.
     const gold = () => GoldFollower.rows(f).filter(x => x.tone === 'gold').map(x => x.row.command ?? '');
     expect(gold()).toEqual([expect.stringMatching(/^look_closely\(region__s1_ud_choir_choir_hall_snare/)]);
   }, 120000);
@@ -196,6 +201,10 @@ describe('World › One thread of gold to the help', () => {
     // unfought, the way on to the crossing behind its hidden switch had been nothing gold (the aim set aside for the
     // keeper of the room the company stood in): the switch's safe handling is the step, never the risk.
     // Until the page says that what is left of the way is past more than the two can take.
+    // (The bear that keeps the chute's foot here since the bestiary's draw grew (DR-608) is let be elsewhere:
+    // with it between them and the stair, nobody at the stair is led back to, and that is another pin's.)
+    c.commitWorld(c.world.apply([{ kind: 'retract', call: ModuleWriter.call('at', 'region__s1_ud_haulage_chute_foot_dwellers',
+      'region__s1_ud_haulage_chute_foot') }]));
     const deep: string[] = [], job = f.screen.aims!.find(a => a.followed)!.places![0]!;
     const waits = () => { const at = f.leaf.glance?.continuance; return at && 'said' in at && at.need ? at.said : undefined; };
     expect(job).toMatch(/^region__s1_ud_haulage_/);
@@ -240,8 +249,9 @@ describe('World › The leave carries the aim on', () => {
     expect(talks.filter(t => !t.gold.length)).toEqual([]);
     // (The aim's next step itself, a row of his page: DR-332, OR-13285.) Beside him in the church stands the one who
     // copies its names, likeliest to know of the writing the aim is for: she is asked after it first, and her page has
-    // the way down (OR-13470, 29 December; his own had it, until then: DR-510).
-    expect(talks.find(t => t.who === 'Hadrian')!.gold).toEqual(['talk_to(region__s1_hire_mage)']);
+    // the way down (OR-13470, 29 December; his own had it, until then: DR-510). She is somebody else, so she is met on
+    // the church's page, and the gold is the leaving of his talk (DR-591, the same day; her row stood in it till then).
+    expect(talks.find(t => t.who === 'Hadrian')!.gold).toEqual(['focus:place']);
     expect(talks.at(-1)!.gold).toEqual(['travel:region__s1_ud']);
   }, 60000);
 });

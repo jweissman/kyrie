@@ -26,8 +26,9 @@ describe('a life set out from Play', () => {
   // The brothers' errand at the bridge-foot, as the page plays it, headless (OR-8415: frame-browser's 1440 and 390
   // cases had looked for "Ask what he means to do" among the rows after turning to him, where turning asks it). Turned
   // to from the place, he is asked the word its four led him for at that press (FourAsks.after, OR-2324): the talk
-  // opens on his answer, his own words to go on with, and the turn to the place's own rows (OR-13285).
-  it('asks your brother what he means to do as the talk opens, and turns back to the place', async () => {
+  // opens on his answer, his own words to go on with, and the way on that the place would light, here the road to your
+  // father (OR-13285, DR-611).
+  it('asks your brother what he means to do as the talk opens, and has the road to your father for its way on', async () => {
     const host = new EngineHost(() => undefined);
     await host.handle({ kind: 'world', seed: 'kite' });
     await host.handle({ kind: 'creation' });
@@ -43,7 +44,7 @@ describe('a life set out from Play', () => {
     f = await host.handle({ kind: 'perform', command: turn!.command! }) as Frame;
     const lines = (f.question as { talk?: { lines: { kind: string; text: string }[] } }).talk?.lines ?? [];
     expect(lines.filter(l => l.kind === 'you').map(l => l.text)).toEqual([expect.stringMatching(/what he means to do/)]);
-    expect(rows(f).map(c => c.command)).toContain('focus:place');
+    expect(rows(f).map(c => c.command)).toContainEqual(expect.stringMatching(/^view:map:/));
     expect(rows(f).some(c => /what he means to do/.test(c.label))).toBe(false);
   }, 60000);
   // The row a client lights is the session's attention (OR-8430): what the host is told is what it answers; an offer

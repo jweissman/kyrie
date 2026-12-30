@@ -1,3 +1,4 @@
+import { Nonlethal } from './nonlethal';
 import { WeaponMagic } from './weapon-magic';
 import type { Fighter } from '../model';
 import type { ArenaAbility, Effect, Target } from 'kyr-lang';
@@ -22,6 +23,7 @@ export class Targeting {
   }
   static bound(f: Fighter) { return f.statuses.some(s => Conditions.of(s.id)?.bindsSoul); }
   // A sealed prisoner cannot keep the battle going alone. An ally can still lift the seal.
+  static standing(f: Fighter) { return f.hp > 0 && !Nonlethal.out(f) && !this.confined(f); }
   static confined(f: Fighter) { return f.statuses.some(s => Conditions.of(s.id)?.confined); }
   static reachable(effect: Effect, f: Fighter, actor?: Fighter) {
     if (this.confined(f) && effect.kind !== 'remove') { return false; }
@@ -53,13 +55,32 @@ export class Targeting {
     if (itself) { return true; }
     const its = Effecting.given.modifiers(f);
     if (friend && this.confined(f)) { return true; }
-    return !its.untargetable && !(target === 'enemy' && !own.seeInvisible && its.invisible);
+    if (its.untargetable) { return false; }
+    if (!its.invisible || !(target === 'enemy' || target === 'creature' && !friend)) { return true; }
+    if (f.statuses.some(s => s.id === 'superior_invisible')) {
+      return actor.statuses.some(s => s.id === 'truesight');
+    }
+    return !!own.seeInvisible || !!own.blindsight && this.ethereal(actor) === this.ethereal(f);
   }
   private static readonly hostile: ReadonlySet<Target> = new Set(['enemy', 'enemies', 'random enemy', 'random enemies']);
-  // Negative energy can hurt a living foe or mend an undead ally. Either audience suffices.
+  // Positive energy mends living allies and harms undead foes. Heal also cleanses its living recipients.
+  static positive(effects: readonly Effect[]): boolean {
+    const heal = effects[0], harm = effects.at(-1);
+    if (heal?.kind !== 'heal' || heal.targetTrait !== 'living' || harm?.kind !== 'damage'
+      || harm.damageType !== 'radiant' || harm.targetTrait !== 'undead') { return false; }
+    const clean = effects[1];
+    return (effects.length === 2 || (effects.length === 3 && clean?.kind === 'remove'
+      && clean.target === heal.target && clean.targetTrait === 'living'))
+      && ((heal.target === 'ally' && harm.target === 'enemy')
+        || (heal.target === 'allies' && harm.target === 'enemies'));
+  }
   static wounds(effects: readonly Effect[]): boolean {
+    if (this.positive(effects)) { return true; }
     const [harm, cure] = effects;
     if (effects.length !== 2 || harm?.targetTrait !== 'living' || cure?.targetTrait !== 'undead') { return false; }
+    if (harm.kind === 'damage' && harm.damageType === 'necrotic' && cure.kind === 'apply') {
+      return harm.target === 'enemy' && cure.target === 'enemy' && harm.touch === 'melee' && cure.touch === 'melee';
+    }
     if (harm.kind === 'enervate' && cure.kind === 'apply') {
       return harm.target === 'enemy' && cure.target === 'ally';
     }
@@ -71,7 +92,7 @@ export class Targeting {
   // dead, a weapon spell on one with a weapon in hand).
   private static kinds(effects: Effects): boolean {
     return effects.every(e => e.kind === 'dismiss' || e.targetTrait || e.targetWithoutTrait
-      || e.targetWithoutRace || WeaponMagic.binds(e));
+      || e.targetWithoutRace || e.targetArmor || WeaponMagic.binds(e));
   }
   // Whom an ability can be aimed at: each its aimed effects could all fall on, of the kind they need when the whole
   // ability needs one; none if any of its effects reaches no one, when the ability is not offered at all. undefined
@@ -120,20 +141,28 @@ export class Targeting {
   // Whether a creature is of the kind an effect wants (the SRD's "one animal", "one humanoid", "undead"): a trait it
   // bears, or its body's kind or type (a wolf is an animal and a beast, though no trait says so: Orsino's Hold Animal
   // had fallen on none, srd-proving-cases.md case 48).
+  static living(traits?: readonly string[], type?: string) {
+    return !traits?.includes('undead') && !traits?.includes('construct') && !['undead', 'construct'].includes(type ?? '');
+  }
   static bears(f: Fighter, trait: string): boolean {
     if (trait.includes('|')) { return trait.split('|').some(t => Targeting.bears(f, t)); }
     const alignment = FighterBody.alignment(f);
     if (alignment === trait || alignment?.split(' ').includes(trait)) { return true; }
     const body = FighterBody.of(f);
     if (trait === 'living') {
-      return !f.traits?.includes('undead') && !['undead', 'construct'].includes(body?.type ?? '');
+      return this.living(f.traits, body?.type);
     }
+    // A skeleton keeps its shape, but Hold Animal and Hold Person need a living subject.
+    if (['animal', 'beast', 'humanoid'].includes(trait) && !this.living(f.traits, body?.type)) { return false; }
     if (f.traits?.includes(trait)) { return true; }
     return !!body && (body.kind === trait || body.type === trait);
   }
   static withinHitDice(effect: Effect, fighter: Fighter, actor?: Fighter, level?: number): boolean {
     const range = effect.targetHitDice;
     if (!range) { return true; }
+    // A borrowed body must fit both the caster's level and the recipient's Hit Dice.
+    if (range.min && actor && effect.kind === 'apply' && Conditions.of(effect.status)?.form?.breed
+      && range.min > Math.min(15, level ?? CastingLevel.of(actor, ActorValues.hitDice(actor)))) { return false; }
     const dice = ActorValues.hitDice(fighter);
     if (range.casterMinus !== undefined) {
       return !!actor && dice <= (level ?? CastingLevel.of(actor, ActorValues.hitDice(actor))) - range.casterMinus;
@@ -141,11 +170,15 @@ export class Targeting {
     return dice >= (range.min ?? 0) && dice <= (range.max ?? Infinity);
   }
   private static matches(effect: Effect, fighter: Fighter): boolean {
+    if (effect.targetArmor && fighter.equipment?.armor?.type !== effect.targetArmor) { return false; }
     if (this.confined(fighter) && effect.kind !== 'remove') { return false; }
     if (effect.kind === 'dismiss' && (!fighter.summoner || fighter.summonedRounds === undefined)) { return false; }
-    if (WeaponMagic.binds(effect) && !WeaponMagic.eligible(fighter.equipment?.weapon)) { return false; }
-    // A mass infliction reserves its limited places for creatures it can help or hurt.
-    if (effect.kind === 'heal' && effect.targetTrait === 'undead' && fighter.hp >= fighter.maxHp) { return false; }
+    if (effect.kind === 'apply' && WeaponMagic.binds(effect)
+      && !WeaponMagic.eligible(fighter.equipment?.weapon, effect.status, fighter.statuses)) { return false; }
+    // Reserve limited places in mass cures and inflictions for creatures they can help or hurt.
+    if (effect.kind === 'heal' && !fighter.nonlethal && fighter.hp >= fighter.maxHp && (effect.targetTrait === 'construct'
+      || effect.targetTrait === 'undead'
+      || (effect.targetTrait === 'living' && effect.target === 'allies'))) { return false; }
     if (effect.targetWithoutRace && effect.targetWithoutRace === fighter.raceId) { return false; }
     return (!effect.targetTrait || this.bears(fighter, effect.targetTrait))
       && (!effect.targetWithoutTrait || !this.bears(fighter, effect.targetWithoutTrait));
@@ -157,6 +190,7 @@ export class Targeting {
     return this.matches(effect, fighter) && this.withinHitDice(effect, fighter, actor, level)
       && (!effect.targetWithoutStatus || !fighter.statuses.some(status =>
         Conditions.resolve(status.id) === Conditions.resolve(effect.targetWithoutStatus!)
+        || (effect.targetWithoutStatus === 'flight' && ['levitating', 'mist_body'].includes(status.id))
         || Conditions.of(status.id)?.supersedes === effect.targetWithoutStatus));
   }
   static validate(effect: Effect) {

@@ -39,6 +39,8 @@
       "shore": true
     },
     "fen": {
+      "encounters": ["crocodile/river_crocodile", "crocodile/giant_crocodile", "snake/large_viper",
+        "snake/constricting_snake", "snake/giant_constricting_snake"],
       "name": "Fen",
       "orsino": "swamp",
       "covers": [
@@ -101,6 +103,9 @@
       ]
     },
     "cave": {
+      "encounters": ["spider/pit", "beetle/fire", "centipede/long", "rat/dire",
+        "spider/medium_spider", "spider/large_spider", "spider/huge_spider", "bat/dire_bat",
+        "centipede/large_centipede", "centipede/huge_centipede", "snake/medium_viper", "bear/black_bear"],
       "name": "Cave",
       "orsino": "cave",
       "sites": [
@@ -110,6 +115,8 @@
       ]
     },
     "barrow": {
+      "encounters": ["wolf/wolf_skeleton", "owlbear/owlbear_skeleton", "chimera/chimera_skeleton",
+        "grey_render/gray_render_zombie", "wyvern/wyvern_zombie", "ghoul/barrow", "zombie/mound"],
       "name": "Barrow",
       "sites": [
         "barrow"

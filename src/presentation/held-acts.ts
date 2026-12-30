@@ -89,11 +89,13 @@ export class HeldActs {
   // had led over the way on, and a commoner the town had sent to each turned back at its door (OR-8125).
   // its: whether a place is the adventure's own.
   static within(acts: Promoted[], its: (place: string) => boolean): Promoted[] {
-    const away = acts.filter(a => a.why === 'held' && !!HeldActs.to(a) && !its(HeldActs.to(a)!));
+    const away = this.led(acts).filter(a => !its(HeldActs.to(a)!));
     if (!away.length) { return acts; }
     const own = acts.filter(a => !away.includes(a)), at = own.findIndex(a => this.bare.has(a.why));
     return at < 0 ? [...own, ...away] : [...own.slice(0, at), ...away, ...own.slice(at)];
   }
+  // The ways led for an aim held.
+  static led(acts: Promoted[]): Promoted[] { return acts.filter(a => a.why === 'held' && !!HeldActs.to(a)); }
   // Of the acts led, the ways the aim to take up leads by (by choice): left out of the four, and never filled back in
   // (Offers.scene), the way led for the aim known only here (Promoted.aim; a candidate has none).
   static beside({ acts, continuance }: Pick<Held, 'acts' | 'continuance'>, pull?: Promoted, screen?: Pick<Screen, 'aims'>):
@@ -115,7 +117,7 @@ export class HeldActs {
   // (OR-12370).
   static named(a: Promoted, continuance?: Continuance): boolean {
     return !!continuance && ('witness' in continuance ? a.choice === continuance.witness
-      : Guarded.risky(a.label, true) === continuance.said);
+      : Guarded.risky(a.label, true) === (continuance.was ?? continuance.said));
   }
   // Whether every act led is a way the aim to take up leads by.
   private static leading(acts: readonly Promoted[], pull: Promoted, screen?: Pick<Screen, 'aims'>): boolean {

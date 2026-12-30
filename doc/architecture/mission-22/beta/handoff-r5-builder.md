@@ -1,5 +1,7 @@
 # Hand-off to the r5 builder (28 December, evening)
 
+*Kept as history. [handoff-r6.md](handoff-r6.md) takes its place (29 December).*
+
 For a fresh builder taking r5, written by the lead who held it before. You own the engine work and the content stream;
 the earlier r5-track builder is paused (the owner, 28 December).
 

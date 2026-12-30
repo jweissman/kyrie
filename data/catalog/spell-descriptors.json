@@ -1,27 +1,43 @@
 {
+  "water": ["jet_of_steam"],
+  "air": [
+    "gust_of_wind",
+    "air_walk","wind_wall"],
   "acid": [
+    "orb_of_acid_lesser", "orb_of_acid",
     "acid_arrow", "acid_fog", "acid_splash"
   ],
   "chaotic": [
+    "abyssal_army",
     "cloak_of_chaos", "magic_circle_law", "protection_from_law", "protection_from_law_arcane", "word_of_chaos"
   ],
   "cold": [
+    "wall_of_ice",
+    "sleet_storm",
+    "orb_of_cold_lesser", "orb_of_cold", "frostfell",
     "cone_of_cold", "freezing_sphere", "ice_storm", "polar_ray", "ray_of_frost"
   ],
   "darkness": [
+    "veil_of_shadow",
     "create_darkness"
   ],
   "death": [
+    "slay_living",
     "circle_of_death", "death", "destruction", "finger_of_death", "symbol_of_death",
     "wail_of_the_banshee"
   ],
   "earth": [
+    "blast_of_sand",
+    "wall_of_stone", "stone_shape",
     "earthquake"
   ],
   "electricity": [
+    "orb_of_electricity_lesser", "orb_of_electricity",
     "chain_lightning", "lightning_bolt", "shocking_grasp"
   ],
   "evil": [
+    "summon_undead_i", "summon_undead_ii", "summon_undead_iii", "summon_undead_iv", "summon_undead_v",
+    "abyssal_army",
     "symbol_of_pain", "eyebite",
     "animate_dead", "blasphemy", "contagion", "magic_circle_good", "nightmare",
     "protection_from_good", "protection_from_good_arcane", "unholy_aura"
@@ -31,10 +47,16 @@
     "symbol_of_fear", "terror", "weird"
   ],
   "fire": [
+    "fireburst", "greater_fireburst", "lingering_flames", "blast_of_flame",
+    "flaming_sphere", "wall_of_fire",
+    "flame_strike",
+    "orb_of_fire_lesser", "orb_of_fire",
     "burning_hands", "delayed_blast_fireball", "fire_storm", "fireball", "incendiary_cloud",
     "meteor_swarm", "scorching_ray"
   ],
   "force": [
+    "wall_of_force",
+    "orb_of_force",
     "forcecage", "resilient_sphere", "telekinetic_sphere",
     "armor", "blade_barrier", "clenched_fist", "crushing_hand", "force_shield",
     "forceful_hand", "grasping_hand", "interposing_hand", "mages_sword", "magic_missile"
@@ -44,6 +66,7 @@
     "protection_from_evil_arcane"
   ],
   "language-dependent": [
+    "greater_command",
     "suggestion", "mass_suggestion",
     "command"
   ],
@@ -55,6 +78,10 @@
     "light_divine", "sunburst"
   ],
   "mind-affecting": [
+    "whelm", "whelming_blast", "whelm_mass",
+    "power_word_fatigue", "power_word_sicken", "power_word_deafen", "power_word_petrify", "charm_person_mass",
+    "greater_command",
+    "hypnotism",
     "antipathy", "sympathy",
     "binding", "symbol_of_sleep", "mind_fog", "suggestion", "mass_suggestion",
     "aid", "bless", "calm_emotions", "charm", "charm_monster",
@@ -70,6 +97,7 @@
     "terror", "touch_of_idiocy", "weird"
   ],
   "sonic": [
+    "orb_of_sound_lesser", "orb_of_sound",
     "blasphemy", "dictum", "greater_shout", "holy", "shatter",
     "shout", "sound_burst", "wail_of_the_banshee", "word_of_chaos"
   ]

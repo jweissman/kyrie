@@ -1,6 +1,7 @@
-import { describe, expect, it } from 'bun:test';
+import { describe, expect, it, spyOn } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { PlayerView } from '../../src/presentation/player-view';
+import { Chronicle } from '../../src/presentation/chronicle';
 
 // Each probe on the kernel and the packages it reads (OR-407).
 const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: ['conflict'], ...options });
@@ -25,9 +26,15 @@ const told = (t: Tiny) => PlayerView.chronicle(t.campaign).filter(e => e.kind ==
 describe('what others are seen to do', () => {
   it('is told in the words of the act: the raiding party closes to attack, not "Fall on You"', async () => {
     const t = await start(yard('Pursuit hunt for raiders "hunting" priority 10 when true seeks assails(raiders, party) using assail.'));
-    await t.perform('wait(party)');
+    const whole = spyOn(Chronicle, 'of');
+    await t.perform('wait(party)'); t.look();
+    const { campaign: c } = t, asked = whole.mock.calls.length;
+    whole.mockRestore();
     expect(t.campaign.events[0]!.npc?.map(n => n.action)).toEqual(['assail(t__raiders,party,t__yard)']);
     expect(told(t)).toEqual(['The raiding party closes to attack.']);
+    // By its telling from the act alone, as the whole log has it, which is not read for it (OR-13571).
+    expect([asked, Chronicle.witnessed(c, { elapsed: 0 }, c)])
+      .toEqual([0, PlayerView.chronicle(c).filter(e => e.kind === 'npc')]);
   });
   it('is not told by its label where its author gave it no words', async () => {
     const t = await start(yard('Pursuit sign for raiders "marking" priority 10 when true seeks marked(yard) using mark.'));

@@ -25,6 +25,13 @@ describe('the battle line', () => {
     expect(line.average).toBeGreaterThanOrEqual(1);
   });
 
+  it('names no cure among a cleric\'s harms, though its touch burns the undead', () => {
+    CharacterSheets.keeping = false;
+    try {
+      expect(CharacterSheets.sheet(catalog, made('cleric')).battle!.best.filter(h => h.name.startsWith('Cure'))).toEqual([]);
+    } finally { CharacterSheets.keeping = true; }
+  });
+
   it('reads a roll\'s average from its words', () => {
     expect(BattleLines.average('2d6+1')).toBe(8);
     expect(BattleLines.average('1d8+2+1d4')).toBe(9);

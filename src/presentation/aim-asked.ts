@@ -52,7 +52,7 @@ export class AimAsked {
     const rest = led.acts.filter(a => a !== first && !late.some(c => c.choice === a.choice)), was = led.continuance;
     return { ...led, acts: [first, ...answers, ...rest].slice(0, Promotion.all),
       continuance: { ...was ?? { kind: 'led', witness: first.choice }, need: true,
-        said: was?.said ? `${was.said} ${said}` : said } };
+        ...was?.said ? { was: was.said, said: `${was.said} ${said}` } : { said } } };
   }
   // Whose each asking is, by name, for the page to say: "What is asked of you" had named nobody, two hours after they
   // asked (OR-12507).

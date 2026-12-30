@@ -1,6 +1,14 @@
 {
   "about": "Former identifiers kept so that older modules, saves and transcripts still resolve. An alias may never equal a canonical identifier of its family. fighter and magic_user are Kyr's old names for Orsino's warrior and mage, and resolve to their mechanics.",
-  "abilities": {},
+  "abilities": {
+    "acid_orb_lesser": "orb_of_acid_lesser",
+    "cold_orb_lesser": "orb_of_cold_lesser",
+    "electric_orb_lesser": "orb_of_electricity_lesser",
+    "lesser_electric_orb": "orb_of_electricity_lesser",
+    "electric_orb": "orb_of_electricity",
+    "fire_orb_lesser": "orb_of_fire_lesser",
+    "sonic_orb_lesser": "orb_of_sound_lesser"
+  },
   "conditions": {
     "stunned": "stun"
   },

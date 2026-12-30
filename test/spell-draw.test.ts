@@ -1,3 +1,4 @@
+import { Caches } from 'kyr-lang';
 import { ItemCatalog } from '../src/item-catalog';
 import { afterEach, describe, expect, it } from 'bun:test';
 import { Canon } from '../src/canon/canon';
@@ -16,8 +17,10 @@ const dummy = (level: number, school = 'evocation', tradition = 'arcane'): Abili
   description: 'A spell that is only there to be drawn.', cost: 1, spell: { tradition, level, school },
   effects: [{ kind: 'damage', amount: { kind: 'literal', value: 1 }, damageType: 'fire', target: 'enemy' }] } as Ability);
 const added: string[] = [];
-const add = (id: string, a: Ability) => { Canon.abilities[id] = a; added.push(id); };
-afterEach(() => { for (const id of added.splice(0)) { delete Canon.abilities[id]; } });
+// A spellbook is read of the catalog once (Creation.spellbook), and nothing but a spec adds to a catalog in place: the
+// books read before are let go.
+const add = (id: string, a: Ability) => { Canon.abilities[id] = a; added.push(id); Caches.clear('process'); };
+afterEach(() => { for (const id of added.splice(0)) { delete Canon.abilities[id]; } Caches.clear('process'); });
 // Who moved, of casters made before and after: each must differ by the one spell exactly, gained.
 const moved = (before: Set<string>[], after: Set<string>[], id: string) => before.flatMap((b, i) => {
   const a = after[i]!, lost = [...b].filter(s => !a.has(s)), gained = [...a].filter(s => !b.has(s));

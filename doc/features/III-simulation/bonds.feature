@@ -19,3 +19,14 @@ Feature: Bonds kept and come back to
       by a witness's word later, nor news heard late for being away
     Sources: BRF-33, UNT-240
     When: M21, playability
+
+  @OR-13614 @P2 @requirement
+  Scenario: A small kindness between two people has something old behind it
+    Wanted: "there should be some majesty in the sweeping vision, maybe especially in small moments of connection between
+      characters, since it is granted an illusion of depth by mythological background" | the owner, 29 December (DR-589)
+    How: ten moments between two of the company, or one of them and somebody of a town, each written whole and met once in a
+      life, at a hearth, a grave, a height or a gate; each touches one thing older than both of them, a song, a king, a
+      star, a burying, that the world holds somewhere and the moment does not explain. The cat's bell
+      (data/situations/cats-bell) and the hares in the wall are the measure. Read aloud before any more are made
+    Status: open (29 Dec)
+    When: M22-beta, World

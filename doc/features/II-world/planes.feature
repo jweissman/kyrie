@@ -55,3 +55,8 @@ Feature: The planes
     Wanted: Tethys reconceived as Westernesse's fast counterpoint: in medias res, clipped dialogue, almost no narration; autocombat steered by squad-wide orders and enhanced abilities; missions on enemy outposts; the hero's path (a Sprinter-class scanship, the ultrawave, a companion aboard, an anomaly, a call back to HQ) worked backwards from the teleplay | the owner, 21 December (asks/2026-12-16-tethys-counterpoint.md)
     Status: open (21 Dec): direction; a design document first, the teleplay first
     When: M22-beta, World
+
+  Scenario: Negative energy spares the dead and constructs
+    Spec: test/small/planar-laws.test.ts
+    In: the planes' laws and Plane Shift
+    Test: drains living bodies alone and gives two points back in positive combat

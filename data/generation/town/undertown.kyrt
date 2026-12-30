@@ -416,7 +416,7 @@
   // up into the runs in the dark, killed the rats there, and been led to and fro for where they got in, the path in the
   // dirt unseen (OR-423's seed c3).
   Observe {t}_u_rats_run_heard at {t}_u_warren as sound when benighted(party) and not knows(party, {t}_u_rats_source) "In the dark you hear the rats scrabble along the back wall of the runs. The sound goes down through the brickwork, toward the smell of the drain." teaches {t}_u_rats_source.
-  Observe {t}_u_nest_scene at {t}_u_nest as fixture when true "A dry shelf above the drain water, heaped with chewed sacking, straw and grain-husks over bones. The stink is enough to make the eyes run.".
+  Observe {t}_u_nest_scene at {t}_u_nest as fixture when true "A dry shelf above the drain water, heaped with chewed sacking, straw and grain-husks over bones. The air in here is hard to breathe.".
   // Nothing done to the nest from far off: the buck rat is too old for bait, but not for fire.
   Action {t}_u_nest_burned(actor: group, site: place) "Throw an oil firebomb into the nest" {
     Requires able(actor) and company(actor) and at(actor, site) and (at(actor, {t}_u_warren) or at(actor, {t}_u_drain)) and holding(actor, oil_firebomb) and able({t}_u_buck).
@@ -529,7 +529,7 @@
   // them with a black candle in the ossuary; the churchyard, the crypt and the lodger at the inn say so to whoever
   // looks, and the dead lie down again when the candle is out, by a fight or by words (the owner, 3 November: the
   // dead had come with no hint of why, and nothing to find out).
-  Observe {t}_u_yard_scene at {t}_u_yard as fixture when true "Old stones lean in the grass. In the corner by the wall, a low stone door goes into the ground. Its iron ring is bright where someone has pulled at it lately.".
+  Observe {t}_u_yard_scene at {t}_u_yard as fixture when true "Old stones lean in the grass. In the corner by the wall, a low stone door with an iron ring in it goes into the ground.".
   Entity {t}_u_dead_robbed: fact "Someone has been opening graves in the churchyard by night, and going down into the catacombs.".
   Entity {t}_u_dead_raised: fact "The dead under the churchyard have been raised. A ring of chalk and the ends of black candles are on the crypt floor.".
   Entity {t}_u_dead_lodger: fact "A man lodging at the inn goes out after dark. He comes back before light with grave-dirt on his boots.".
@@ -893,7 +893,7 @@
   Observe {t}_u_pit_scene at {t}_u_pit as fixture when true "A bowl of grey stone cut out of the hill long ago, ivy over its faces. At the bottom an adit goes in behind a barred gate. Claw-marks score the gate's bars at the height of a man's chest.".
   Observe {t}_u_gallery_scene at {t}_u_gallery as fixture when true "A gallery wider than it is high, where the stone was taken out in blocks. The floor is trodden to dust, and there are bones in the corners.".
   Passage {t}_u_brood_way "a crack at the back of the gallery, smelling of animal" is crawl between {t}_u_gallery and {t}_u_brood taking 2 minutes.
-  Observe {t}_u_den_scene at {t}_u_brood as fixture when true "A low cave at the back of the workings, bedded deep with bracken dragged in from the hill. It is warm, and it stinks.".
+  Observe {t}_u_den_scene at {t}_u_brood as fixture when true "A low cave at the back of the workings, bedded deep with bracken dragged in from the hill. It is warm, and smells of wolf.".
   Person {t}_u_dogs "{wolves} in the old workings" at {t}_u_gallery {
     Role "{wolfrole} the bear for what she leaves". Species wolf. Numbers {brood}. Level 1. Temperament territorial. Lair {t}_u_gallery.
   }
@@ -1028,7 +1028,7 @@
   // The culvert down from the runs breathes out the drain's foul air, until the cellar's trapdoor is propped open and
   // the air moves (the owner, 19 November: the dungeons "deathly dull … almost no content or combat").
   Thing {t}_u_culvert_air "the air in the culvert" on {t}_u_drain_way {
-    State foul dangerous "The culvert breathes out a stink of old water and rot that catches in the throat.".
+    State foul dangerous "The culvert breathes out bad air that catches in the throat.".
     State clear "Air moves down the culvert now, from the cellar above.".
     Hurts with {t}_u_drain_foul when foul then foul.
     Change prop "Prop the trapdoor open above and let the air down the culvert" from foul to clear needing brawn.

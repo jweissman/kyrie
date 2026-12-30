@@ -4,6 +4,8 @@ import type { BattleState, Fighter } from './model';
 import type { EffectContext } from './effect-context';
 import { Effects } from './effects';
 import { SpellTurning } from './spell-wards';
+import { Dispel } from './rules/dispel';
+import { Amounts } from './rules/amounts';
 import { Lasting } from './rules/lasting';
 import { Positions, type Zone } from './rules/positions';
 import { SpellTargets } from './rules/spell-targets';
@@ -14,7 +16,7 @@ interface Trigger extends Pick<EffectContext, 'resisting' | 'spellCastId' | 'sto
   origin: Fighter; inside: Set<string>; left: number;
 }
 interface ActiveArea {
-  entry?: Trigger; ethereal: boolean;
+  entry?: Trigger; pulse?: Trigger; ethereal: boolean; identity: string;
   ability: ArenaAbility; zone: Zone; caster: string; turn: number; remaining: number; values: Record<string, number>;
 }
 
@@ -22,10 +24,15 @@ interface ActiveArea {
 // Later rounds take their occupants afresh, even after the original target or caster has fallen.
 export class SpellAreas {
   private active: ActiveArea[] = [];
+  contains(identity: string): boolean { return this.active.some(a => a.identity === identity); }
   get any(): boolean { return this.active.length > 0; }
 
   static validate(a: ArenaAbility) {
     const d = a.spell?.zoneDuration;
+    if (a.spell?.ignition && (!a.spell.onEntry || a.effects.length !== 1
+      || a.effects[0]?.kind !== 'apply' || !Amounts.valid(Amounts.text(a.spell.ignition)))) {
+      throw new Error('Ignition needs one entry condition and a damage roll');
+    }
     if (a.spell?.onEntry) {
       if (!d || Lasting.problem(d) || a.area !== 'burst' || a.spell.sustain || a.resist || !a.effects.length
         || a.effects.some(e => e.target !== 'enemies' || !e.save || !['kill', 'apply', 'damage'].includes(e.kind)
@@ -35,7 +42,7 @@ export class SpellAreas {
       return;
     }
     if (d === undefined) { return; }
-    if (!d || Lasting.problem(d) || a.area !== 'burst' || a.spell?.sustain || a.spell?.resistance || a.resist
+    if (!d || Lasting.problem(d) || a.area !== 'burst' || a.spell?.sustain || a.resist
       || !a.effects.length || !a.effects.every(e => this.repeatable(e))) {
       throw new Error('A lingering burst needs a duration and direct area effects with individual saves');
     }
@@ -52,7 +59,67 @@ export class SpellAreas {
     return this.active.map(({ ability, zone, remaining }) =>
       ({ spell: ability.id, name: ability.name, zone, remaining }));
   }
-  place(ability: ArenaAbility, caster: Fighter, context: EffectContext) {
+  // Resolve the place once per paid casting, even if every occupant is immune.
+  cast(ability: ArenaAbility, caster: Fighter, context: EffectContext) {
+    if (ability.spell?.zoneDuration) { this.place(ability, caster, context); return; }
+    if (!this.any) { return; }
+    const effect = ability.effects.find(e => e.kind === 'remove' && e.dispel);
+    const gust = ability.id === 'gust_of_wind';
+    const dispel = effect?.kind === 'remove' && effect.dispel;
+    if (!gust && !dispel) { return; }
+    const cap = dispel === 'all' ? 'all' : dispel === 'greater' ? 20 : 10;
+    const at = context.fighters.find(f => f.id === context.aim?.at);
+    if (!at) { return; }
+    const zone = Positions.zone(at, context.fighters), plane = Targeting.ethereal(caster);
+    const ended = this.active.filter(a => {
+      if (a.zone !== zone || a.ethereal !== plane) { return false; }
+      if (gust) {
+        return a.ability.effects.some(e => e.kind === 'apply' && ['fogged', 'thick_fog', 'in_sleet'].includes(e.status));
+      }
+      if (cap === 'all') { return true; }
+      if (['prismatic_wall', 'prismatic_sphere', 'prismatic_sphere_divine'].includes(a.ability.id)) { return false; }
+      return Dispel.check({ identity: a.identity, caster: a.caster, level: a.values.castingLevel! }, context, cap);
+    });
+    this.active = this.active.filter(a => !ended.includes(a));
+    for (const a of ended) { this.uncover(a, context); }
+  }
+  // Fire consumes the strands in the struck rank. Release only those held by that casting.
+  // Remove the area first so its own fire cannot light it twice.
+  ignite(target: Fighter, context: EffectContext) {
+    if (context.spellProfile?.creaturesOnly || !context.expressions
+      || !this.active.some(a => a.ability.spell?.ignition)) { return; }
+    const zone = Positions.zone(target, context.fighters), plane = Targeting.ethereal(target);
+    const burning = this.active.filter(a => a.zone === zone && a.ethereal === plane && a.ability.spell?.ignition);
+    this.active = this.active.filter(a => !burning.includes(a));
+    for (const area of burning) {
+      this.release(area, context);
+    }
+  }
+  private release(area: ActiveArea, context: EffectContext) {
+    for (const f of context.fighters) {
+      const held = f.statuses.find(s => s.dispelGroup === area.identity);
+      if (!held) { continue; }
+      held.remaining = 0;
+      Effects.expire(f, s => s === held, context);
+      const amount = context.expressions!.numberAt('burn:' + area.identity + ':' + f.id,
+        Amounts.text(area.ability.spell!.ignition!), area.values);
+      Effects.damage(f, { amount, type: 'fire', triggers: false },
+        { ...context, actor: area.entry!.origin, storedSpell: true, areas: undefined });
+    }
+  }
+  // Cover vanishes with its last source. Exposures with recovery rolls run on their own clocks.
+  private uncover(a: ActiveArea, context: EffectContext) {
+    const { zone, ethereal } = a;
+    for (const effect of a.ability.effects) {
+      if (effect.kind !== 'apply' || effect.duration !== 1 || effect.save) { continue; }
+      const others = this.active.filter(b => b.zone === zone && b.ethereal === ethereal
+        && b.ability.effects.some(e => e.kind === 'apply' && e.status === effect.status));
+      for (const f of this.occupants(zone, a.caster, context.fighters, ethereal)) {
+        if (!others.some(b => b.caster !== f.id)) { Dispel.counter(effect.status, f, context); }
+      }
+    }
+  }
+  private place(ability: ArenaAbility, caster: Fighter, context: EffectContext) {
     const aim = context.aim, at = context.fighters.find(f => f.id === aim?.at);
     if (!aim || !at) { return; }
     const values = Effects.context(caster, context.castingLevel);
@@ -62,7 +129,10 @@ export class SpellAreas {
     aim.caught = this.occupants(zone, caster.id, context.fighters, Targeting.ethereal(caster));
     const entry = ability.spell?.onEntry ? this.trigger(ability, caster, aim.caught, context) : undefined;
     if (remaining > 0 && (!entry || entry.left > 0)) {
-      this.active.push({ ability, caster: caster.id, turn: context.turn, zone, remaining, values,
+      const pulse = !entry && (ability.spell?.resistance || ability.spell?.contestLevel)
+        ? this.trigger(ability, caster, aim.caught, context) : undefined;
+      this.active.push({ ability, pulse, identity: context.spellCastId!, caster: caster.id, turn: context.turn,
+        zone, remaining, values,
         ethereal: Targeting.ethereal(caster), ...entry && { entry } });
     }
   }
@@ -90,14 +160,19 @@ export class SpellAreas {
   }
   // Grant the coming round just before the ordinary decrement. Spent wards expire before the next pulse.
   renew(living: Fighter[]) {
-    this.active = this.active.filter(area => --area.remaining > 0);
+    this.active = this.active.filter(area =>
+      living.some(f => f.channel?.holding === area.identity) || --area.remaining > 0);
+    // Overlapping clouds hold one recovery clock. Grant at most one extra round to each condition.
+    const renewed = new Set<Fighter['statuses'][number]>();
     for (const { ability, zone, caster, entry, ethereal } of this.active) {
       if (entry && !ability.spell?.lingers) { continue; }
       for (const e of ability.effects) {
         if (e.kind !== 'apply' || (e.save && e.duration === 1)) { continue; }
         for (const f of this.occupants(zone, caster, living, ethereal)) {
           const held = f.statuses.find(s => s.id === e.status && (!entry || s.dispelGroup === entry.spellCastId));
-          if (!held || SpellTurning.ward(ability, undefined, f) || !Targeting.eligible(e, f)) { continue; }
+          if (!held || renewed.has(held) || SpellTurning.ward(ability, undefined, f)
+            || !Targeting.eligible(e, f)) { continue; }
+          renewed.add(held);
           // A lasting exposure rolls its recovery once. The countdown starts on leaving the area.
           if (e.save) { held.remaining++; } else { held.remaining = Math.max(2, held.remaining); }
         }
@@ -107,18 +182,19 @@ export class SpellAreas {
   // A new round is neither another cast nor another action. Roll the original DC against present defences.
   // An area has its own stream for each occupant, independent of initiative and of the other occupants.
   advance(context: EffectContext, round: number, draws: BattleDraws, apply: typeof AbilityUse.effectOn) {
-    for (const { ability, zone, caster, turn, values, entry, ethereal } of this.active) {
+    for (const { ability, zone, caster, turn, values, entry, pulse, ethereal } of this.active) {
+      const source = entry ?? pulse;
       const present = this.occupants(zone, caster, context.fighters, ethereal);
       const occupants = entry ? this.arrivals(entry, present, ability.effects[0]!) : present;
       const tick = { ...context, spell: true, spellProfile: ability.spell, values, castingLevel: values.castingLevel!,
-        ...entry && { actor: entry.origin, hooking: true, storedSpell: entry.storedSpell,
-          resisting: entry.resisting, spellCastId: entry.spellCastId },
+        ...source && { actor: source.origin, hooking: true, storedSpell: source.storedSpell,
+          resisting: source.resisting, spellCastId: source.spellCastId },
         source: { id: ability.id, kind: 'ability' as const } };
       for (const f of occupants) {
         const key = `${round}:area:${turn}:${draws.of(caster)}:${ability.id}:${draws.of(f.id)}`;
         const expressions = context.expressions!.keyed(key);
         for (const e of ability.effects) {
-          if (!f.hp || SpellTurning.ward(ability, entry?.origin, f) || !Targeting.eligible(e, f)) { continue; }
+          if (!f.hp || SpellTurning.ward(ability, source?.origin, f) || !Targeting.eligible(e, f)) { continue; }
           // Continuous cover does not lift and descend again at every round boundary.
           const held = e.kind === 'apply' && (!e.save || e.duration !== 1)
             && f.statuses.some(s => s.id === e.status);

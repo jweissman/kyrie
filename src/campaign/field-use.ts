@@ -1,3 +1,5 @@
+import { SpellMemory } from '../rules/spell-memory';
+import { SpellModes } from '../rules/spell-modes';
 import { Abilities } from '../ports/abilities';
 import { RuleConstants } from '../ports/rule-constants';
 import type { Recovery } from '../rules/daily-uses';
@@ -175,7 +177,7 @@ export class FieldUse {
     // record as it was: none is leased, run down and written back, and nothing is projected again for it (OR-721: the
     // warrior's torch, held through every daylit watch of every journey, had cost a lease and a commit of her record
     // each watch, and a Projection asked again, for no change).
-    if (!QuietWatches.afresh && !timed.some(c => c.state.conditions.some(s => this.ticks(s)
+    if (!QuietWatches.afresh && !timed.some(c => c.state.spellHistory || c.state.conditions.some(s => this.ticks(s)
       && (s.remaining <= 0 || !this.held(held, { id: c.id, hp: c.state.hp }, s.id))))) { return false; }
     const lease = store.acquire(timed.map(c => c.id));
     try {
@@ -192,6 +194,7 @@ export class FieldUse {
           if (s.clock || !this.ticks(s)) { continue; }
           s.clock = 'world-time'; s.remaining = Math.ceil(s.remaining / 100); delete s.waits;
         }
+        SpellMemory.advance(target);
         Effects.advance(target, 'world-time', { fighters, turn: elapsed, events, field: true,
           expressions: new Expressions(RandomStreams.key(scene?.seed ?? 'field', 'field', elapsed, target.id)),
           lapse: AbilityUse.lapse.bind(AbilityUse),
@@ -218,7 +221,8 @@ export class FieldUse {
   }
   // Those under a condition on the world's clock, each asked again only once it has been written (OR-12938: whose
   // condition runs on had been asked of everyone after any change to anyone).
-  static readonly clocked = new EachCreature(c => c.state.conditions.some(s => FieldUse.ticks(s)) ? c.id : undefined);
+  static readonly clocked = new EachCreature(c =>
+    c.state.spellHistory || c.state.conditions.some(s => FieldUse.ticks(s)) ? c.id : undefined);
   private static ticks(s: Creature['state']['conditions'][number]): boolean {
     return s.clock === 'world-time' || (!s.clock && !!s.dispelGroup && Effects.lasting(s));
   }
@@ -338,7 +342,8 @@ export class FieldUse {
   static petition(id: string): boolean { return !!Abilities.of(id)?.spell?.petition; }
   static looses(id: string): boolean {
     const ability = AbilityIndex.find(Content.abilities, id);
-    return !!ability?.spell && ability.effects.some(e => (e.kind === 'damage' && !!EffectShadows.element(e.damageType))
+    return !!ability?.spell && ability.effects.some(e => (e.kind === 'damage' && e.targetTrait !== 'undead'
+      && !!EffectShadows.element(e.damageType, ability.spell))
       || Exposure.tried(e) !== undefined);
   }
   // A spell let loose at a thing between fights (OR-1100): by a named caster who knows it and can cast it now, for the
@@ -394,7 +399,7 @@ export class FieldUse {
   private static caster(fighters: Fighter[], id: string, ability: ArenaAbility, service?: string): Fighter {
     const actor = fighters.find(f => f.id === id);
     if (!actor || actor.hp === 0 || actor.statuses.some(s => Effects.skips(s.id))
-      || (!service && !actor.abilities.includes(ability.id))
+      || (!service && !actor.abilities.includes(SpellModes.fieldBase(ability.id)))
       || (ability.spell?.level ?? ability.level ?? 0) > Fighting.maxSpellLevel(actor.level)
       || (ability.spell && Effects.modifiers(actor).noSpellcasting)) { throw new Error('Caster cannot use this ability'); }
     return actor;
@@ -403,12 +408,15 @@ export class FieldUse {
     ability: string; caster: string; target: string; seed: string; service?: 'recover' | 'reward';
     recovery?: Recovery; rite?: true; late?: boolean;
   }): CombatEvent[] {
-    const paid = Content.abilities.find(a => a.id === options.ability);
+    const paid = SpellModes.field(Content.abilities).find(a => a.id === options.ability);
     const id = options.rite && this.rite(options.ability), rite = id && Content.abilities.find(a => a.id === id);
     if (options.rite && (!rite || !rite.world || !rite.effects.every(e => e.target === 'party'))) {
       throw new Error('Unsupported company rite');
     }
     const ability = paid && rite ? { ...paid, effects: rite.effects } : paid;
+    if (ability?.effects[0]?.target === 'self' && options.caster !== options.target && !options.service) {
+      throw new Error('Personal spells require the caster');
+    }
     if (!ability || (!rite && !options.service && !this.safe(ability.id))
       || (options.service === 'reward' && ability.effects.some(e => !['learn', 'gain'].includes(e.kind)))) {
       throw new Error('Unsupported field effect');
@@ -424,7 +432,10 @@ export class FieldUse {
         content: new Content(`${options.seed}:content`), abilities: Content.abilities.map(a => a.id),
         retreat: false, location: null, late: !!options.late,
         ...options.recovery ? { recovery: options.recovery } : {} };
-      AbilityUse.perform(ability, options.target, new Expressions(options.seed), context);
+      // Companions travelling together share a rank until a fight arranges them.
+      if (OutsideFight.group(ability.id)) { for (const f of fighters) { f.rank = 'press'; } }
+      const aim = ability.spell?.centered ? options.caster : options.target;
+      AbilityUse.perform(ability, aim, new Expressions(options.seed), context);
       const committed = lease.creatures.map(c => CombatProjection.creature(fighters.find(f => f.id === c.id)!, c));
       // Mended in the field by a healing cantrip, they are tended until the company rests (see Tended).
       if (!options.service && Tended.cantripHeal(ability)) {

@@ -299,6 +299,11 @@ Feature: Spellcasting
     In: minor schools
     Test: gives each specialist a title, a first lesson and a playable path to ninth level
 
+  Scenario: Metamorphosis leads from Polymorph to Shapechange
+    Spec: test/minor-schools.test.ts
+    In: minor schools
+    Test: teaches the borrowed body before the dragon form
+
   Scenario: Every spell carries its subschool
     Spec: test/minor-schools.test.ts
     In: minor schools
@@ -524,6 +529,11 @@ Feature: Spellcasting
     In: high arcane spells
     Test: bursts four times at the chosen foe and allows a save only against a missed shot or collateral fire
 
+  Scenario: Concentration keeps a pattern on its original subjects for one slot
+    Spec: test/arcane-migration.test.ts
+    In: concentration after a burst
+    Test: holds the original audience for an action each round and counts down only after release
+
   Scenario: A shared pool of Hit Dice governs every stage of Scintillating Pattern
     Spec: test/high-magic.test.ts
     In: high magic of the two spellbooks
@@ -599,14 +609,27 @@ Feature: Spellcasting
     In: SRD alignment and signature spells
     Test: pins a grouped summon as side-owned high-level creatures
 
+  Scenario: Bear’s Endurance costs a slot even when a foe resists
+    Spec: test/minor-schools.test.ts
+    In: lessons shared across spellbooks
+    Test: waives the Endurance save for allies and spends one slot even when a foe saves
+
+  Scenario: A resisting creature still takes a place in a group spell
+    Spec: test/spell-groups.test.ts
+    In: accepting or resisting a spell
+    Test: counts a resisting primary against Mass Endurance and fills spare places with willing allies only
+
+  Scenario: An alignment aura reaches the caster’s rank until its last tick
+    Spec: test/spell-groups.test.ts
+    In: caster-centred protections
+    Test: wards the caster’s rank for exactly one round per level, counting the caster first
+
   @OR-13227 @P2 @requirement
-  Scenario: A willing friend takes a kind spell without a save
-    Wanted: Of 159 spells that do not pass beside their SRD record, 154 differ in save, difficulty, target or duration
-      (scripts/srd-manifest.ts, "Differences on mapped titles"). Of 80 that differ on a save, the record marks 39
-      harmless, and 30 differ in nothing else. First Bear's Endurance: a willing friend waives the save, one who is not
-      willing may resist, and each casting spends one slot. After it the 23 that differ on their target alone and the 20
-      on their duration alone, by the target left out and the last tick | the SRD branch's closeout, as it was brought in
-      (28 December)
+  Scenario: A friend can decline a spell
+    Wanted: Let a companion resist a spell from a friend. Check resistance before one save for
+      the whole spell and spend one slot even if every recipient resists.
+    Note: Team currently stands for willingness. Mass Endurance can include a resisting foe
+      and willing allies. Selecting several unwilling subjects remains open.
     Status: open (28 Dec)
     When: M22-beta, World
 
@@ -1251,10 +1274,15 @@ Feature: Spellcasting
     In: the families of spells
     Test: say each playable spell's family or none, and most stand in none
 
-  Scenario: Oneiromancy's written ladder is the map's, a row a rung from its cantrip to Wish
+  Scenario: Greater Wish offers a choice of ninth-level spells
+    Spec: test/minor-schools.test.ts
+    In: lessons shared across spellbooks
+    Test: spends one ninth-level slot and spare experience on each Greater Wish outcome
+
+  Scenario: Oneiromancy's written ladder is the map's, a row a rung from its cantrip to Greater Wish
     Spec: test/small/families.test.ts
     In: the families of spells
-    Test: hold oneiromancy's written ladder to the map, a row a rung from its cantrip to Wish
+    Test: hold oneiromancy's written ladder to the map, a row a rung from its cantrip to Greater Wish
 
   Scenario: Whim casts on a foe a cantrip its caster never learned, drawn by the cast
     Spec: test/small/whim.test.ts
@@ -1439,3 +1467,50 @@ Feature: Spellcasting
     Spec: test/fight-carried.test.ts
     In: a thing that casts a spell
     Test: draws the wand’s nine wonders across seeds, up to five per charge
+
+  @OR-13627 @P2 @defect
+  Scenario: A spell that reads old letters promises no hour it does not last
+    Wanted: "The old letters will read plainly to Giles Hale for the next hour", and eleven minutes later they were
+      strange to him again: the spell lasts by its caster's level | impatient-presser-v3-13, 29 December
+    Spec: test/small/spells-promise-no-hour.test.ts
+    In: what a condition says as it begins
+    Test: names no length of time, which the spell that lays it decides
+    Status: closed (29 Dec, talk-ends-2-1229): the old letters read plainly for a little while, and no condition names
+      an hour as it begins, the spell or the thing used deciding how long
+    When: M22-beta, Game
+
+  Scenario: Six protective scrolls carry their own power
+    Spec: test/srd-scroll-protection-from-evil.test.ts
+    In: the SRD scroll of Protection from Evil
+    Test: reads six protective scrolls at their own level and spends each once
+
+  @OR-13660 @P2 @requirement
+  Scenario: A mage's page in a fight is as quick with the SRD's wider lists as before them
+    Wanted: A level-1 mage's forecasts take 286 microseconds an act for 253, once a summoner has been met in the same
+      sitting; a level-11 mage's page takes about 1.2 seconds for 0.9 to 1.0, playing out a third more acts, each a sixth
+      dearer | the SRD's joining, measured in alternated rounds, 29 December
+    How: first which of a summoner's choices every later forecast pays for (SummonChoices), then forecasting fewer of a
+      long list's acts before they are asked for
+    Status: open (29 Dec)
+    When: M22-beta, Game
+
+  @OR-13663 @P2 @defect
+  Scenario: A press made while a fight's standing is reckoned waits for a step of it, not the whole
+    Wanted: The danger of a fight under way is played out again after each turn, and a press made meanwhile waited for
+      the whole reckoning: 1.2 seconds at the median and 3.3 at the worst for a mage of the eleventh level against three
+      wolves | the SRD's joining, measured 29 December
+    Spec: test/small/danger-later.test.ts
+    In: a fight reckoned later
+    Test: is reckoned a step at a time, and gives way to a press between them
+    Status: closed (29 Dec, steps-1229): the danger is reckoned three fights a step, as what is reckoned ahead is, and a
+      press made meanwhile waits for one step: 28 milliseconds at the median, 47 at the worst, for the same mage of the
+      eleventh level; the whole reckoning takes as long as it did
+    When: M22-beta, Game
+
+  @OR-13661 @P3 @requirement
+  Scenario: What a spell does is read of the catalog, and no code asks after one by its name
+    Wanted: The engine compares ids with particular names in 76 places, for 59 before the SRD's joining: Celerity, Quick
+      Stride and Mist Body among them | the SRD's joining, 29 December
+    How: a property of the ability in data/catalog for each kind of question asked, the names left out one kind at a time
+    Status: open (29 Dec)
+    When: M22-gamma, Game

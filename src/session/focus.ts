@@ -127,6 +127,11 @@ export class Focusing {
     return campaign.changed(event).changes.flatMap(c => c.sign === '+' && c.name === 'addressed' && c.args[1] === player
       ? [c.args[0]!] : []).find(who => !this.theirs(op, who) && this.there(campaign, who));
   }
+  // Whether somebody came into the company by this act: with nothing more to say, they are met
+  // on its own page from then on.
+  private static joined(campaign: CampaignView, person: string, event: CampaignEvent): boolean {
+    return campaign.changed(event).changes.some(c => c.sign === '+' && c.name === 'travelsWith' && c.args[0] === person);
+  }
   private static turnedTo(person: string, elapsed: number, { turned, led }: Pick<Conversation, 'turned' | 'led'>):
     { focus: Focus; conversation: Conversation } {
     return { focus: { kind: 'talk', with: person, page: 0, trading: false }, conversation: { with: person,
@@ -135,10 +140,11 @@ export class Focusing {
   }
   // The focus after an act of the world, by its kind (Choice.does: the act's schema, never its words): talking to
   // someone opens a conversation with them, or goes on with the one under way with them; taking leave, going anywhere,
-  // a fight, the end, the long silence, or the last thing there was to say to them (CampaignEvent.parted: TalkOver)
-  // closes it; an act that is the one talked with's goes on with it (asked); an act done aside (from the pack, the
-  // company's page) returns to the place. asking: what was asked in place of the four and asks still
-  // (SessionFocus.asks): a wrong word pressed on the speaking door leaves the company at the door.
+  // a fight, the end or the long silence closes it; the last thing there was to say to them (CampaignEvent.parted:
+  // TalkOver) leaves its page up until something else is done; an act that is the one talked with's goes on with it
+  // (asked); an act done aside (from the pack, the company's page) returns to the place. asking: what was asked
+  // in place of the four and asks still (SessionFocus.asks): a wrong word pressed on the speaking door leaves the
+  // company at the door.
   static after(at: { focus: Focus; conversation?: Conversation; op?: Operator; command: string; event: CampaignEvent;
     moved: boolean; fought: boolean; campaign: CampaignView; asked?: string; before: number; turned: string[];
     led?: string; heard?: string[]; asking?: string }):
@@ -168,15 +174,20 @@ export class Focusing {
         ? { ...to, conversation: { ...was, at: event.elapsed, untold: { opening: false, exchange: true } } } : to;
     }
     if (at.asking) { return { focus: { kind: 'place', asking: at.asking } }; }
+    const over = focus.kind === 'talk' && !!event.parted?.includes(focus.with);
     if (focus.kind !== 'talk' || !was || event.elapsed - at.before >= this.night || !this.theirs(op, focus.with)
-      || event.parted?.includes(focus.with) || !this.there(campaign, focus.with)) {
+      || !this.there(campaign, focus.with) || (over && this.joined(campaign, focus.with, event))) {
       return { focus: this.place };
     }
     const asked = [...was.asked, at.asked ?? at.command];
     // Trading, the trade's page stays where it was (a thing bought on its third page, the third page again).
-    const page = focus.trading ? focus.page : 0;
-    return { focus: { ...this.unarmed(focus), page }, conversation: { ...was, at: event.elapsed, asked,
-      ...at.heard ? { heard: at.heard } : {}, untold: { opening: !!was.untold?.opening, exchange: true } } };
+    // The last thing there was to say to them, their answer to it is read under their face still, with the way on from
+    // it or the turn back to the place (TalkQuestion.leading): the place's own page had come with it, and the next row
+    // there was somebody else's (the owner, 29 December: "conversation is jumbled now"; OR-13620).
+    const page = focus.trading && !over ? focus.page : 0;
+    return { focus: { ...this.unarmed(focus), page, ...over ? { trading: false } : {} },
+      conversation: { ...was, at: event.elapsed, asked, ...at.heard ? { heard: at.heard } : {},
+        untold: { opening: !!was.untold?.opening, exchange: true } } };
   }
   // The focus after a command of its own: turned to someone (no time), back to the place, a page of the talk, the
   // wares open or shut. A talk with someone not here, or a page or the wares outside a talk, is refused.

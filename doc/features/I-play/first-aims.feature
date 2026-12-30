@@ -92,3 +92,8 @@ Feature: First Aims, nested and optional
       way through its first level found, each said as the deed that wins it; the first step onto the stair under the stones
       wins nothing, and creation says which deeds do, so no blind life comes eighty presses for a disappointment
     When: M22-beta, World
+
+  Scenario: What the company was only told of unasked is no aim it holds, and is offered no more once gone by (OR-13688)
+    Spec: test/small/trouble-brought-up.test.ts
+    In: a trouble somebody knows of
+    Test: is no aim held till it is taken up: not said as one, nor offered again once gone by

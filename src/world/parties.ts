@@ -34,9 +34,16 @@ export class Parties {
   // common as any): none tame, none a device, none met only with what it requires (an elemental, but not the
   // elemental bare).
   static eligible(habitats: readonly string[]): Living {
-    return this.kinds().map(id => [id, Canon.creature(id)] as const)
+    const kinds = this.kinds().map(id => [id, Canon.creature(id)] as const)
       .filter(([id, s]) => s.habitats?.some(h => habitats.includes(h)) && Canon.temperament(id) !== 'tame')
-      .map(([id, s]) => [id, this.common(id, s.abundance)]);
+      .map(([id, s]) => [id, this.common(id, s.abundance)] as const);
+    // A named breed has its own measured challenge. Never use the base's fallback for an unmeasured form.
+    const named = new Set(habitats.flatMap(h => Canon.habitats[h]?.encounters ?? []));
+    for (const [id] of kinds) { named.delete(id); }
+    for (const id of named) {
+      if (Challenge.measured(id) && Canon.temperament(id) !== 'tame') { kinds.push([id, 1]); }
+    }
+    return kinds;
   }
   // How common a kind is: its own record's say, or a composed kind's variation's; else its base's, shared among all it
   // can be of (a golem is no commoner for having eleven materials).
@@ -98,14 +105,18 @@ export class Parties {
     // One of a kind of which five can come to half of it, each as its share allows, leads: a smaller one drawn (three
     // bats had been a level's worst) comes beside such a one, or gives way to it.
     const worth = within.filter(([id]) => Challenge.of(id, Math.max(1, Math.ceil(budget / 5))) * 5 >= budget / 2);
-    const leads = worth.filter(([id]) => Challenge.of(id) <= budget * 2 / 3), small = draw.weighted(within);
-    const led = worth.length > 0 && worth.every(([id]) => id !== small);
-    if (led && leads.length && Challenge.of(small) <= budget / 3) {
+    const small = draw.weighted(within), led = worth.length > 0 && worth.every(([id]) => id !== small);
+    const smallKind = this.kind({ species: small });
+    const leads = led ? worth.filter(([species]) => Challenge.of(species) <= budget * 2 / 3
+      && this.kind({ species }) !== smallKind) : [];
+    if (leads.length && Challenge.of(small) <= budget / 3) {
       return { members: [this.group(draw.weighted(leads), budget * 2 / 3, at),
         this.group(small, budget / 3, { ...at, most: 3 })] };
     }
     const first = led ? draw.weighted(worth) : small;
-    const others = within.filter(([id]) => id !== first && Challenge.of(id) <= budget / 3);
+    const firstKind = first === small ? smallKind : this.kind({ species: first });
+    const others = within.filter(([species]) => Challenge.of(species) <= budget / 3
+      && this.kind({ species }) !== firstKind);
     // A second kind only beside a first that fits its two thirds (a glass golem takes the whole of a small budget).
     if (others.length && Challenge.of(first) <= budget * 2 / 3 && draw.chance(this.beside)) {
       const second = draw.weighted(others);
@@ -127,9 +138,11 @@ export class Parties {
   static member(kind: string, count: number, level: number): Member {
     const [species, ...variations] = kind.split('/'), made = Canon.creature(kind), name = made.name.toLowerCase();
     const role = `${/^[aeiou]/.test(name) ? 'an' : 'a'} ${name}`;
-    return { species: species!, count, level, label: `the ${count > 1 ? Counted.plural(name) : name}`, role,
+    // Keep fixed bodies intact: splitting a skeletal wolf here would make the room read it as a living wolf.
+    const fixed = variations.some(v => CreatureVariants.stated(v));
+    return { species: fixed ? kind : species!, count, level, label: `the ${count > 1 ? Counted.plural(name) : name}`, role,
       // One with no temper of its own defends where it lives; three beasts or more lose heart at the first to fall.
       temperament: Canon.temperament(kind) ?? (this.swarm({ species: species!, count }) ? 'wary' : 'defensive'),
-      ...variations.length ? { variations } : {} };
+      ...!fixed && variations.length ? { variations } : {} };
   }
 }

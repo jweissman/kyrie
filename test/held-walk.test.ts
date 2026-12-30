@@ -2,6 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { ModuleWriter } from 'kyr-lang';
 import { TownTally, type TallyKind } from '../src/world/town-tally';
 import { PlayerView } from '../src/presentation/player-view';
+import { AimKindle } from '../src/presentation/aim-kindle';
 import { Pursuit } from '../src/session/pursuit';
 import { Crossings } from './support/crossings';
 import { HeldWalk } from './support/held-walk';
@@ -55,6 +56,57 @@ describe('an undertaking held to from the page', () => {
     expect(walk.lost).toMatchObject({ n: 0, place: 't__oak_green', follows: 't__vigil',
       by: 'held, in the Notes alone; the page follows t__vigil' });
     expect(walk.lost!.rows).toContain('*To the shrine');
+  }, 20_000);
+  // Sent on an errand while what they chose is beyond them, and the errand done: nothing is followed, and the page
+  // names the one that waits (OR-13501). Written lost, for the census read no more than the aim followed (OR-13696).
+  it('is barred, and not lost, where nothing is followed and the page says that it waits', async () => {
+    const t = (await Tiny.start(`Place yard "the yard" is room outdoors. Place barrow "the barrow" is site.
+      Place mouth "the barrow's mouth" is room within barrow outdoors. Place den "the den" is room within barrow indoors.
+      Passage track "the track" is path between yard and mouth. Passage crack "the crack" is path between mouth and den.
+      Person dead "the restless dead" at den { Role "bones, and awake". Species wolf. Numbers 6. Level 5. Lair den. }
+      Relation delved(group). Relation told(group).
+      Rule telling when at(party, yard) and been(party, mouth) and not told(party) { Assert told(party). }
+      Objective delve when not delved(party) toward barrow "Bring the ring up out of {barrow}.".
+      Objective tell when not told(party) toward yard "Take word of the dead home to {yard}.".
+      Company party "You" of 1 at yard.`, { horizon: ['needs', 'inhabitants', 'conflict'] })).follow('delve');
+    const glanced = () => new HonestPlayer(t.session).glanced, delve = Undertaken.now(glanced())!;
+    await t.perform('go(t__track,t__mouth)');
+    t.follow('tell');
+    await t.perform('go(t__track,t__yard)');
+    expect(t.campaign.following).toBeUndefined();
+    expect(delve.given(glanced())).toMatchObject({ kept: 'bar',
+      by: expect.stringMatching(/^An aim you set aside waits: Bring the ring up out of the barrow\./) });
+    // Another nobody set aside, held and named by no line, is lost still.
+    Pursuit.follow(t.campaign, 't__delve');
+    Pursuit.follow(t.campaign);
+    expect(delve.given(glanced()).kept).toBe('nothing');
+  }, 20_000);
+  // The dark and the wounded come before any undertaking, followed or not, and the page says so over the row it leads
+  // with: three of five threads written lost were under these words (OR-13697).
+  it('is barred, and not lost, where a light or the wounded come first and nothing is followed', async () => {
+    const t = (await Tiny.start(`Place scarp "the scarp" is wilderness. Place foot "the foot" is room within scarp outdoors.
+      Place ledge "the ledge" is room within scarp outdoors. Place barrow "the barrow" is site.
+      Place den "the den" is room within barrow underground 1 down. Initially Assert unlit(den).
+      Passage climb "the wet climb" is path between foot and ledge. Passage crack "the crack" is path between foot and den.
+      Hazard ice_fall "the ice" means "Deal (8) bludgeoning damage to party.".
+      Thing ice "ice on the links" on climb {
+        State icy dangerous "Ice glazes the links of the climb.". State broken "The ice on the links is broken.".
+        Hurts with ice_fall when icy then broken.
+      }
+      Relation delved(group). Relation paid(group). Objective toll when not paid(party) toward ledge "Pay the toll at {ledge}.".
+      Objective delve when not delved(party) toward barrow "Bring the ring up out of {barrow}.".
+      Company party "You" of 2 at foot. Goal false.`, { horizon: ['needs', 'probing', 'services', 'belongings'], party: [
+      { name: 'Hild', raceId: 'human', classId: 'warrior' },
+      { name: 'Aud', raceId: 'human', classId: 'mage' }] as never })).follow('delve');
+    const glanced = () => new HonestPlayer(t.session).glanced, delve = Undertaken.now(glanced())!;
+    Pursuit.follow(t.campaign);
+    await t.perform('go(t__crack,t__den)');
+    expect(glanced().glance.continuance?.said).toBe(AimKindle.said);
+    expect(delve.given(glanced())).toEqual({ kept: 'bar', by: 'first: Light a torch' });
+    await t.play('Light a torch', 'To the foot');
+    await t.perform('risk(t__ice,t__member_party_2)');
+    expect(glanced().glance.continuance?.said).toContain('Aud is down');
+    expect(delve.given(glanced())).toMatchObject({ kept: 'bar', by: expect.stringMatching(/^first: .*Aud/) });
   }, 20_000);
   // The first level's far side reached, and the bottom still to find: the one aim is met, as the page says, and the
   // page goes on to the other, which is held to in its turn. It had been written left short of its end, and so had the

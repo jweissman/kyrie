@@ -1,3 +1,4 @@
+import { OutsideFight } from '../rules/outside-fight';
 import { RuleConstants } from '../ports/rule-constants';
 import { ActionTime } from '../time/action-time';
 import { FictionalTime } from '../time/fictional-time';
@@ -10,9 +11,12 @@ import { FieldUse } from './field-use';
 import { Items } from './items';
 import { Environment } from './environment';
 import { Checks } from '../rules/checks';
+import { GearWork } from '../rules/gear-work';
 import { PersonaFacts } from './persona-facts';
 import type { CompanyWords } from '../rules/trait-perks';
 
+// Whom a rest is the better for, by the procedure that betters it.
+type Helped = [ability: string, ids: string[]][];
 interface FieldHost {
   module: Module; creatures: CreatureStore; actors: CampaignActor[]; world: World; seed: string;
   // A check made to come out so, for a test (see Checks.make).
@@ -40,6 +44,20 @@ export class FieldResolver {
     return members.find(id => creatures.get(id).state.hp > 0
       && !creatures.get(id).state.conditions.some(s => s.id === RuleConstants.combat.ids.slain));
   }
+  // Whom a rest is the better for by what the company carries (GearWork), as they lie down to it: a night in the
+  // open, for whoever has something to sleep in, never as much as a bed; and any rest, for whoever's blade it can whet.
+  private static helped(rough: boolean, members: string[], { creatures }: FieldHost): Helped {
+    const company = members.map(id => creatures.peek(id)), { beddedRest, whetted } = RuleConstants.combat.ids;
+    return [[beddedRest, rough ? GearWork.bedded(creatures.catalog, company).map(c => c.id) : []],
+      [whetted, GearWork.bladed(creatures.catalog, company).map(c => c.id)]];
+  }
+  private static further(helped: Helped, { creatures, seed }: FieldHost): CombatEvent[] {
+    return helped.flatMap(([ability, ids]) => {
+      const caster = this.tender(ids, creatures);
+      return caster ? FieldUse.perform(creatures, ids, { ability, caster, target: caster, seed: `${seed}:${ability}`,
+        service: 'recover' }) : [];
+    });
+  }
   static resolve(action: Operator, host: FieldHost): CombatEvent[] {
     const call = structuredClone(action.resolve!), { creatures, seed } = host;
     call.args = call.args.map(id => EntityIndex.of(host.module.entities).byId.get(id)?.creatureId ?? id);
@@ -48,6 +66,7 @@ export class FieldResolver {
       // Whoever can still tend the others: up, and not dead.
       const caster = this.tender(actor.members, creatures)!;
       const { roughRest, shelteredRest } = RuleConstants.combat.ids;
+      const helped = this.helped(call.name === 'rough', actor.members, host);
       const rested = FieldUse.perform(creatures, actor.members, { ability: call.name === 'rough' ? roughRest
         : shelteredRest, caster, target: caster, seed, service: 'recover', recovery: FieldResolver.recovery(action, host) });
       // Whoever has fallen comes round, or does not; a night under a roof is also when a companion takes in what
@@ -55,7 +74,8 @@ export class FieldResolver {
       // Where somebody gives it as their service, a healer's dressing or a host's bed (services.kyr), whoever lies
       // senseless is tended through it, and comes round as if bound (OR-6020; OR-8846, DR-366).
       const bound = action.bindings?.service ? new Set(actor.members) : this.woundsBound(host);
-      const shocked = [...rested, ...FieldUse.shock(creatures, actor.members, seed, bound)];
+      const shocked = [...rested, ...this.further(helped, host),
+        ...FieldUse.shock(creatures, actor.members, seed, bound)];
       return call.name === 'recover' ? [...shocked, ...FieldUse.train(creatures, actor.members, seed)] : shocked;
     }
     // An hour's care, which mends a hurt and is no rest: whoever lies senseless is not brought round by it.
@@ -108,8 +128,10 @@ export class FieldResolver {
       if (band) {
         return FieldUse.cast(creatures, { ability: call.args[0]!, caster: call.args[1]!, foes: band.members, seed });
       }
-      return FieldUse.perform(creatures, [call.args[1]!, call.args[2]!],
-        { ability: call.args[0]!, caster: call.args[1]!, target: call.args[2]!, seed, late });
+      const ability = call.args[0]!, caster = call.args[1]!, target = call.args[2]!;
+      const company = OutsideFight.group(ability)
+        ? host.actors.find(a => a.members.includes(caster) && a.members.includes(target)) : undefined;
+      return FieldUse.perform(creatures, company?.members ?? [caster, target], { ability, caster, target, seed, late });
     }
     throw new Error('Unknown spell resolution');
   }

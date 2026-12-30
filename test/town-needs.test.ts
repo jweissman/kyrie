@@ -60,14 +60,14 @@ describe('what a company come home is owed', () => {
       gives: 'Assert foreman_hired(actor). Increase quantity(actor, gold) by 4.' }))
       .toEqual({ met: [], unmet: [], offers: ['t__pays'] });
   });
-  it('is owed no more once whoever looks about has asked for it, the room left at the next press', async () => {
+  it('is owed no more once whoever looks about has asked for it, and gone on from his page', async () => {
     const t = await start('Relation cleared(). Relation paid(). Initially Assert cleared().',
       topic({ when: 'cleared() and not paid()', gives: 'Increase quantity(actor, gold) by 2. Assert paid().' }),
       'Objective word when not paid() toward hob "Tell Hob the den is clear.".',
       'Objective back when paid() toward den_in "Go back for the bones.".', 'Company party "You" of 1 at den_in.');
-    // So many presses as bring them home, to Hob, and down again.
-    const { needs, stages } = await new LoopWalk(t.session, true).round(9);
-    expect([t.journey.holds('paid'), stages.home, t.where()]).toEqual([true, 5, 't__den_mouth']);
+    // So many presses as bring them home, to Hob, and from his last word, which has the way on under it, down again.
+    const { needs, stages } = await new LoopWalk(t.session, true).round(7);
+    expect([t.journey.holds('paid'), stages.home, t.where()]).toEqual([true, 5, 't__den_in']);
     expect(needs).toEqual({ met: ['owed'], unmet: [] });
   });
 });

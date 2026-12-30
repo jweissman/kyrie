@@ -54,7 +54,7 @@ export class CreationPortrait {
     const name = CreationDefaults.named(m, flow.setting);
     return { who: { id: name, name, raceId: m.raceId, classId: m.classId,
       ...m.backgroundId ? { backgroundId: m.backgroundId } : {}, ...m.standing ? { standing: m.standing } : {} },
-      said: m.pronouns ? { pronoun: `pron_${m.pronouns}` } : {} };
+      said: { ...m.pronouns ? { pronoun: `pron_${m.pronouns}` } : {}, ...flow.seen ? { seen: flow.seen } : {} } };
   }
   // The making's stages: its phases, each a few of the steps asked (CreationPortrait.phases), and setting out; each
   // done, here, or ahead, and its steps so; a phase begun gone back to at its first step. Only the steps the engine

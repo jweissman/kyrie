@@ -4,6 +4,21 @@
 # (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
 Feature: Creatures with lore
 
+  Scenario: A guard loses its printed weapon attack when disarmed
+    Spec: test/fell-owlbear.test.ts
+    In: armed opponents of a people
+    Test: keeps the printed strike on the carried weapon through a save and lets it go when disarmed
+
+  Scenario: A gnoll can offer terms in the room its band occupied
+    Spec: test/fell-owlbear.test.ts
+    In: armed opponents of a people
+    Test: puts axe-bearing gnolls into emptied cisterns and singing halls with their offer to bargain
+
+  Scenario: The jaws of a chimera skeleton deal different damage
+    Spec: test/skeletal-defenses.test.ts
+    In: the dead keep their shapes
+    Test: keeps the two jaws of a chimera distinct in the forecast and on the blow
+
   Scenario: The terrain selects a new ally from either spellbook
     Spec: test/summoning.test.ts
     Test: calls baboons, apes and monitor lizards with their own attacks from both books
@@ -15,6 +30,14 @@ Feature: Creatures with lore
   Scenario: A companion can fight in darkness while the rest still need light
     Spec: test/long-centipede.test.ts
     Test: darkvision spares its bearer alone when the company has no light
+
+  Scenario: Foes and summons fight in the same darkness as the company
+    Spec: test/long-centipede.test.ts
+    Test: darkness reaches both sides and creatures called into the fight
+
+  Scenario: An ooze can find an invisible foe on its own plane
+    Spec: test/long-centipede.test.ts
+    Test: blindsight finds invisible foes on the same plane and bypasses visual concealment
 
   Scenario: A venomous bite calls for separate saves on injury and one watch later
     Spec: test/long-centipede.test.ts
@@ -416,3 +439,13 @@ Feature: Creatures with lore
     Spec: test/fell-owlbear.test.ts
     In: a departing grappler
     Test: releases only its own physical holds on flight, expiry, dismissal or replacement
+
+  Scenario: Two yielding guards leave two axes the company can take
+    Spec: test/deep-leaves.test.ts
+    In: what a band of the deep leaves where it was
+    Test: leaves a recoverable battleaxe for each yielding gnoll guard
+
+  Scenario: Fire elementals ignite foes according to size
+    Spec: test/srd-slices.test.ts
+    In: the SRD golems and elementals
+    Test: checks the size of a fire elemental for each slam that can set a foe alight

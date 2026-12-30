@@ -17,6 +17,11 @@ describe('the small suite within a budget', () => {
   it('runs a spec changed since main, and one not yet measured, whatever they cost', () => {
     expect(SmallLane.choose(specs, warm, new Set([b]), 0).run).toEqual([b, fresh]);
   });
+  it('names as run each time only specs there are, for less than two seconds of the ledger', () => {
+    const all = new Set(SmallLane.specs()), warm = TestFor.warm();
+    expect(SmallLane.watchers.filter(s => !all.has(s))).toEqual([]);
+    expect(SmallLane.watchers.reduce((n, s) => n + warm[s]!, 0)).toBeLessThan(2000);
+  });
   it('keeps a family in one process, and gives every spec to one', () => {
     const shares = SmallLane.dealt(specs, warm, 3), all = SmallLane.specs();
     expect(shares.find(x => x.includes(round))).toContain(water);

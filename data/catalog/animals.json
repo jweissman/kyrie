@@ -155,7 +155,7 @@
         "defend",
         "flee"
       ],
-      "traits": ["shelled"],
+      "traits": ["darkvision", "shelled"],
       "habitats": [
         "wood",
         "cave"
@@ -331,7 +331,7 @@
         "flee",
         "venomous_bite"
       ],
-      "traits": [],
+      "traits": ["darkvision"],
       "habitats": [
         "wood",
         "cave"
@@ -1501,7 +1501,7 @@
         "defend",
         "flee"
       ],
-      "traits": [],
+      "traits": ["darkvision"],
       "habitats": [
         "wood",
         "heights"
@@ -1779,6 +1779,7 @@
       }
     },
     "spider": {
+      "traits": ["darkvision"],
       "name": "Spider",
       "type": "beast",
       "kind": "animal",
@@ -2368,6 +2369,7 @@
     },
     "dolphin": {
       "name": "Dolphin",
+      "traits": ["blindsight"],
       "type": "beast",
       "kind": "animal",
       "water": true,
@@ -2399,6 +2401,7 @@
     },
     "whale": {
       "name": "Whale",
+      "traits": ["blindsight"],
       "type": "beast",
       "kind": "animal",
       "water": true,
@@ -2765,11 +2768,23 @@
       "description": "A rust-and-white carrion raptor that nests in the arches of the old viaduct and circles over what is about to fall.",
       "looks": "A broad-winged bird with a forked tail, a white head, a hooked yellow bill and a rust-red back, hanging on the updraught without a wingbeat, its shadow the size of a door.",
       "statistics": {
-        "attributes": "rolled",
-        "hitDie": 4,
-        "primary": "dexterity",
+        "attributes": {
+          "strength": 5,
+          "dexterity": 7,
+          "constitution": 5,
+          "intelligence": 5,
+          "wisdom": 6,
+          "charisma": 5
+        },
         "weapon": "beak",
-        "armor": "hide_armor"
+        "armor": "feathers",
+        "primary": "strength",
+        "growth": {
+          "hitPoints": {
+            "base": 4,
+            "perLevel": 1
+          }
+        }
       },
       "abilities": [
         "flee"

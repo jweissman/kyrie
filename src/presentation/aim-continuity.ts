@@ -19,6 +19,7 @@ import { Means } from './means';
 import { Outing } from './outing';
 import type { Screen } from './screen-types';
 import type { Shut } from './shut';
+import { SiteLooked } from './site-looked';
 import { SnareRound } from './snare-round';
 import { Undertakings } from './undertakings';
 
@@ -51,7 +52,8 @@ export class AimContinuity {
     if (!Undertakings.followed(campaign) || !lead) { return this.unaimed(campaign, screen, at); }
     const rest = this.aimed.bind(this, campaign, screen);
     const answer = AimOrder.answer(new AimCase(campaign, screen, at, { lead, rest }));
-    return 'again' in answer ? this.of(campaign, screen, answer.again) : answer;
+    return 'again' in answer ? this.of(campaign, screen, answer.again)
+      : lead.source === 'deeper' ? SiteLooked.noted(screen, answer) : answer;
   }
   // With no aim followed, one of the company down is cared for all the same, and the care is gold (AimCare:
   // their wounds bound, a rest that rests, else the way to a healer or a bed): the gold never lies with one of the

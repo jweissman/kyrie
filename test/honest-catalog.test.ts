@@ -68,7 +68,15 @@ describe('the ratchet', () => {
     // Each has a field act in the shared rules, including loose_at for object spells (field-magic.test.ts).
     expect(Content.abilities.filter(a => a.world).map(a => a.id).sort())
       .toEqual(['create_poison', 'detect_thoughts_divine', 'dimensional_lock', 'dimensional_lock_divine',
+        'hold_portal', 'arcane_lock', 'wall_of_ice', 'wall_of_force',
+        'wall_of_stone', 'wall_of_iron', 'passwall', 'stone_shape',
+        'phase_door', 'locate_creature', 'stone_shape_divine', 'wall_of_stone_divine',
+        'phase_door_travel',
         'empathy', 'goodberry', 'greater_teleport',
+        'arcane_eye', 'arcane_mark', 'clairaudience_clairvoyance', 'detect_magic', 'detect_magic_divine',
+        'detect_scrying', 'erase', 'false_vision', 'read_magic', 'read_magic_divine', 'augury_divine',
+        'astral_projection_divine', 'clairaudience_clairvoyance_divine', 'false_vision_divine',
+        'refuge_token_divine', 'screen_divine', 'scrying_divine', 'teleport_travel',
         'greater_teleport_travel', 'make_whole', 'mend_object', 'mend_object_divine', 'mind_reading',
         'planar_gate', 'planar_gate_divine', 'word_of_recall', 'teleport', 'shadow_walk',
         'discern_location', 'discern_location_arcane', 'greater_scrying', 'greater_scrying_arcane', 'heroes_feast',

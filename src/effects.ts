@@ -1,8 +1,10 @@
+import { Nonlethal } from './rules/nonlethal'; import { Positions } from './rules/positions'; import { FormAttacks } from './form-attacks';
 import { StrikeMagic } from './rules/strike-magic'; import { RuleConstants } from './ports/rule-constants';
 import { Flight } from './rules/flight'; import { Conditions } from './ports/conditions'; import { Traits } from './ports/traits';
 import { CombatChecks } from './rules/combat-checks';
 import { SavingThrows } from './rules/saving-throws';
-import { ActorValues } from './rules/actor-values'; import { Spellcasting } from './rules/spellcasting';
+import { ActorValues } from './rules/actor-values'; import { SpellMemory } from './rules/spell-memory';
+import { Spellcasting } from './rules/spellcasting';
 import { DailyUses } from './rules/daily-uses';
 import { Lesson, type Effect } from 'kyr-lang';
 import { LevelDrain } from './rules/level-drain'; import { Flames } from './rules/flames';
@@ -50,20 +52,18 @@ export class Effects {
   static skips(id: string): boolean { return Conditions.skips(id); }
   // Orsino's gatherEffects (see GatheredModifiers).
   static modifiers(fighter: Fighter): Modifiers { return GatheredModifiers.of(fighter); }
-  static hooks(fighter: Fighter, key: HookKey): readonly Effect[] {
+  static hooks(fighter: Fighter, key: HookKey, except?: string): readonly Effect[] {
     const { statuses } = fighter, worn = fighter.equipment?.hooks?.[key] ?? [];
     const perks = key === 'onCombatStart' ? Perks.triggers(fighter.traits, key) : [];
     if (!perks.length && !statuses.some(s => Effects.status(s.id).hooks?.[key])) { return worn; }
-    const held = [...new Set(statuses.map(s => s.id))].flatMap(id => Effects.status(id).hooks?.[key] ?? []);
-    return [...held, ...worn, ...perks];
+    const held = new Set(statuses.filter(s => !except || s.dispelGroup !== except).map(s => s.id));
+    return [...[...held].flatMap(id => Effects.status(id).hooks?.[key] ?? []), ...worn, ...perks];
   }
   // Orsino's effectiveStats: scores with attribute modifiers added.
   static scores(fighter: Fighter): Record<Attribute, number> {
     return ActorValues.scores(fighter, Effects.modifiers(fighter).attributes);
   }
-  static combatant(fighter: Fighter): Combatant {
-    return StrikeMagic.combatant(fighter);
-  }
+  static combatant(fighter: Fighter): Combatant { return StrikeMagic.combatant(fighter); }
   static saveModifier(fighter: Fighter, kind?: string): number {
     return SavingThrows.saveModifier(fighter, kind);
   }
@@ -80,7 +80,7 @@ export class Effects {
   }
   static validate(effect: Effect, abilities: string[]) {
     if (!['attack', 'damage', 'heal', 'drain', 'enervate', 'revive', 'defend', 'flee', 'apply', 'remove', 'kill', 'gain',
-      'learn', 'summon', 'dismiss', 'travel', 'random', 'cycle', 'cast', 'try'].includes(effect.kind)) { throw new Error('Unknown typed effect'); }
+      'learn', 'summon', 'dismiss', 'shift', 'travel', 'random', 'cycle', 'cast', 'try'].includes(effect.kind)) { throw new Error('Unknown typed effect'); }
     if (effect.kind === 'random' || effect.kind === 'cycle') { effect.effects.forEach(e => Effects.validate(e, abilities)); }
     if (!['enemy', 'ally', 'self', 'dead ally', 'dead enemy', 'enemies', 'allies', 'party', 'all', 'random enemy', 'random enemies', 'it',
       'creature', 'here'].includes(effect.target)) { throw new Error('Unknown effect target'); }
@@ -122,25 +122,26 @@ export class Effects {
     if (effect.kind === 'revive' && effect.percent !== undefined && !(effect.percent > 0 && effect.percent <= 100)) {
       throw new Error('A raising restores between 1 and 100 percent of health');
     }
-    if (effect.kind === 'summon' && [effect.creature, ...effect.from ?? [], ...Object.values(effect.byAncestry ?? {}).flat()]
+    if (effect.kind === 'summon' && [effect.creature, ...effect.from ?? [], ...effect.roster ?? [],
+      ...Object.values(effect.byAncestry ?? {}).flat()]
       .some(s => s !== Summoning.kin && !Bodies.isCreature(s))) { throw new Error('Unknown summoned creature'); }
   }
   // Harm that reaches a creature meets first what stands before its hit points, by its kind (Pools); a death dealt is
   // no harm, and nothing stands before it.
-  static hp(target: Fighter, amount: number, context: EffectContext, { healing = false, type, death, leaveOne = false }:
-    { healing?: boolean; type?: string; death?: true; leaveOne?: boolean } = {}): { applied: number; kept: Kept } {
-    const kept = healing || death ? {} : Pools.take(target.statuses, amount, type);
-    const limit = healing ? target.maxHp - target.hp : Math.max(0, target.hp - Number(leaveOne));
-    const applied = Math.min(amount - Pools.total(kept), limit);
-    target.hp += healing ? applied : -applied;
+  static hp(target: Fighter, amount: number, context: EffectContext,
+    { healing = false, type, death, untyped, leaveOne = false }:
+      { healing?: boolean; type?: string; death?: true; untyped?: number; leaveOne?: boolean } = {}
+  ): { applied: number; kept: Kept } {
+    const kept = healing || death ? {} : Pools.take(target.statuses, amount, type, untyped);
+    const result = Nonlethal.change(target, amount - Pools.total(kept), { type, healing, leaveOne });
     context.events.push({ type: healing ? 'heal' : 'damage', turn: context.turn,
-      actor: Effects.sourceId(context), target: target.id, rolled: amount, amount: applied, hp: target.hp });
+      actor: Effects.sourceId(context), target: target.id, rolled: amount, ...result });
     if (!healing && target.hp === 0) { delete target.channel; context.events.push({ type: 'death', turn: context.turn, actor: target.id }); }
     if (kept.absorption) {
       for (const s of target.statuses) { if (Pools.full(s)) { s.remaining = 0; } }
       Effects.expire(target, s => Pools.full(s), context);
     }
-    return { applied, kept };
+    return { applied: result.amount, kept };
   }
   private static detail(context: EffectContext, target: Fighter, data: {
     type: 'status' | 'remove' | 'revive' | 'gain' | 'learn' | 'summon' | 'dismiss' | 'travel'; detail: string; amount?: number;
@@ -163,13 +164,8 @@ export class Effects {
     if (rolled === undefined) { return 0; }
     if (actor?.shadow) { bonus = 0; }
     const mitigated = KindDefenses.mitigate(target, { ...hit, amount: rolled, bonus }, context);
-    // Orsino's reflect: a share of the blow goes back on whoever dealt it, through its own defences, and the holder
-    // takes the rest; never true damage, nor a blow itself reflected.
-    const share = actor && actor.id !== target.id && type !== 'true' && !context.reflected
-      ? Effects.modifiers(target).reflectDamagePercent ?? 0 : 0;
-    const back = Math.floor(mitigated.amount * share);
-    const through = KindDefenses.braced(target, Math.floor(mitigated.amount * (1 - share)), context);
-    const { applied, kept } = Effects.hp(target, through, context, { type, leaveOne: !!hit.leaveOne });
+    const { back, through, untyped } = KindDefenses.shares(target, type, mitigated, context);
+    const { applied, kept } = Effects.hp(target, through, context, { type, untyped, leaveOne: !!hit.leaveOne });
     const event = context.events.findLast(e => e.type === 'damage');
     if (event?.type === 'damage') {
       event.rolled = rolled; event.damageType = type;
@@ -181,9 +177,10 @@ export class Effects {
       Dispel.breakOnDamage(target, context);
       if (target.channel) { Effects.concentrate(target, applied, context); }
     }
+    if (type === 'fire' && rolled > (hit.divine ?? 0)) { context.areas?.ignite(target, context); }
     Effects.aftermath(target, type, context, applied > 0 && hit.triggers !== false);
     if (!target.hp) { ShakingOff.release(target, context); }
-    if (back > 0) { Effects.damage(actor!, { amount: back, type }, { ...context, actor: target, reflected: true }); }
+    if (back) { Effects.damage(actor!, back, { ...context, actor: target, reflected: true }); }
     return applied;
   }
   // A wound while sustaining a spell calls for a Concentration check. A skill check has
@@ -251,6 +248,7 @@ export class Effects {
   static expire(target: Fighter, ticking: (s: Fighter['statuses'][number]) => boolean, context: EffectContext) {
     const ended = target.statuses.filter(s => s.remaining <= 0 && ticking(s)); if (!ended.length) { return; }
     target.statuses = target.statuses.filter(s => !ended.includes(s));
+    if (target.stowed && Conditions.breed(ended)) { FormAttacks.refresh(target); }
     for (const s of ended) {
       if (!target.statuses.some(x => x.id === s.id) && ended.find(x => x.id === s.id) === s) {
         context.events.push({ type: 'expire', turn: context.turn, actor: s.source ?? s.id, target: target.id, detail: s.id });
@@ -285,8 +283,9 @@ export class Effects {
   static periodicOf(target: Fighter, ticks: NonNullable<Modifiers['onTurnEnd']>, source: string, context: EffectContext) {
     for (const p of ticks) {
       if (target.hp === 0) { return; }
-      const amount = /^\d+$/.test(p.amount) ? Number(p.amount)
-        : context.expressions!.number(p.amount, () => Effects.context(target));
+      if (p.targetTrait && !Targeting.bears(target, p.targetTrait)) { continue; }
+      const roll = context.field ? p.watchAmount ?? p.amount : p.amount;
+      const amount = /^\d+$/.test(roll) ? +roll : context.expressions!.number(roll, () => Effects.context(target));
       const tick = { ...context, actor: undefined, source: { id: source, kind: 'ability' as const } };
       if (p.kind === 'damage') { Effects.damage(target, { amount, type: p.damageType!, triggers: p.triggers }, tick); }
       else { Effects.hp(target, amount, tick, { healing: true }); }
@@ -316,14 +315,7 @@ export class Effects {
       // each try that fails (three in four the second time, sure the third), and gets away for certain in the moment
       // before a fight that came at it closes: flight failed again and again (PT-24), and a fragile company was killed
       // by what it had no turn to back away from (PT-10).
-      case 'flee': {
-        const odds = Flight.roll(context.tries ?? 0);
-        const dice = !effect.certain && !context.sure && odds ? context.expressions : undefined;
-        const away = !dice || dice.number(odds!.die) <= odds!.atMost;
-        context.retreat = away;
-        context.events.push({ type: 'flee', turn: context.turn, actor: Effects.sourceId(context), success: away });
-        break;
-      }
+      case 'flee': Flight.attempt(context, Effects.sourceId(context), effect.certain); break;
       case 'damage': Effects.damage(target, KindDefenses.blow(effect, rolled), context); break;
       case 'drain': {
         const dealt = Effects.damage(target, KindDefenses.blow(effect, rolled, 'necrotic'), context);
@@ -333,7 +325,7 @@ export class Effects {
         break;
       }
       case 'heal':
-        if (target.hp > 0 && target.hp < target.maxHp) {
+        if (target.hp > 0 && (target.hp < target.maxHp || target.nonlethal)) {
           const heal = actor && !context.storedSpell ? Effects.modifiers(actor).bonusHealing : undefined;
           Effects.hp(target, Math.max(1, rolled + Effects.dice(heal, context, actor)), context, { healing: true });
         }
@@ -360,11 +352,13 @@ export class Effects {
           effect.dispel === 'all' ? 'all' : effect.dispel === 'greater' ? 20 : 10)
           : target.statuses.filter(s => Effects.removes(effect, s.id));
         LevelDrain.without(target, removed);
+        if (target.stowed && Conditions.breed(removed)) { FormAttacks.refresh(target); }
         for (const s of removed) { Effects.detail(context, target, { type: 'remove', detail: s.id }); }
         break;
       }
       case 'gain': Effects.gain(effect, target, rolled, context); break;
       case 'learn': Effects.learn(effect, target, context); break;
+      case 'shift': Positions.shift(effect, target, context); break;
       case 'dismiss': Summoning.dismiss(target, context); break;
       case 'summon':
         if (!actor) { throw new Error('Summoning requires a creature actor'); }
@@ -407,6 +401,7 @@ export class Effects {
     if (target.hp === 0 && effect.target !== 'dead enemy') { return; }
     // A hold already on is not lengthened: a creature that loses its turns to it is not held a whole fight by the
     // same spell cast again each round (a red dragon frozen throughout by a first-level mage's frostbite).
+    if (target.statuses.some(s => Conditions.of(s.id)?.prevents?.includes(effect.status))) { return; }
     if (Effects.skips(effect.status) && target.statuses.some(s => s.id === effect.status)) { return; }
     // How long it lasts, by its caster's values as it is laid (see Lasting): one that comes to no turns lays nothing.
     const by = context.actor ?? target, { castingLevel, expressions } = context;
@@ -414,7 +409,7 @@ export class Effects {
     if (rounds < 1) { return; }
     const status = Effects.status(effect.status);
     if (Dispel.counter(status.counters, target, context)) { return; }
-    Dispel.counter(status.supersedes, target, context);
+    Dispel.supersede(effect.status, status, target, context);
     if (context.field && !effect.clock && status.lifetime === 'persistent' && typeof effect.duration !== 'number') {
       return Effects.condition({ ...effect, duration: Math.ceil(rounds / 100), clock: 'world-time' }, target, context);
     }
@@ -434,7 +429,9 @@ export class Effects {
       ...context.source ? { source: context.source.id } : {}, ...context.actor ? { by: context.actor.id } : {},
       ...effect.contest?.skill === 'grapple' && { grapple: true as const },
       ...Dispel.metadata(effect, context), ...effect.escape ? { escape: effect.escape } : {},
-      ...pools, ...images ? { images } : {}, ...ConditionAmount.held(amount, prior) });
+      ...SpellMemory.held(target, effect.status),
+      ...pools, ...images ? Images.capture(images, context) : {}, ...ConditionAmount.held(amount, prior) });
+    if (status.form?.breed) { FormAttacks.refresh(target); }
     const laid = Pools.drawn(pools);
     Effects.detail(context, target, { type: 'status', detail: effect.status, amount: rounds,
       ...effect.clock ? { clock: effect.clock } : {}, ...laid ? { laid } : {} });

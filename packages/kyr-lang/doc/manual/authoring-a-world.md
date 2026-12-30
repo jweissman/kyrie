@@ -1862,6 +1862,24 @@ sold by a person in any of the module's files. Only the named rules (`world`, `e
 between modules; what a module does not export is its own (the architecture review's A7: a module's rules file had
 declared another module's private relation, and written it).
 
+### What spreads
+
+A sound, a smoke or a smell goes along the ways of a place, weaker by each. Say what it is, how far it goes in ways, and
+who or what gives it off; the engine works out how strong it is anywhere (`Spreading`), and keeps nothing where it has
+come:
+
+```
+Entity smoke: element "smoke". Initially Set goesFar(smoke) to 3.
+Rule kiln_lit when tried(kiln, burning) and not gives(kiln, smoke) { Assert gives(kiln, smoke). }
+Observe loft_smoky at loft when strongAt(kiln, smoke, loft) >= 1 "There is smoke in here.".
+```
+
+A way that is shut (`barred`) counts two, so a door shut on it is felt at once; nothing goes by a way of over half
+an hour. `givesFrom(kiln, smoke)` is the watch from which it goes beyond its own room, one way a watch, and
+`givesUntil(kiln, smoke)` the watch at which it is spent. Begin a rule by asking who gives it off (`gives(?x, smoke)`):
+such a rule sleeps while nobody does. What is given off in the next rooms is told a line for each way, by a line beside a
+way its condition finds: `Observe hum_beside beside ?w as sound when comesBeside(?w, ?q, hum) "From {?q} comes a hum.".` No module writes `strongAt`.
+
 ### The order things happen in
 
 A command takes minutes (`Time 2 minutes.`), watches (`Time 1.`, ten minutes each) or hours (`Time 3 hours.`, as a

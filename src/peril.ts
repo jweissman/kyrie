@@ -76,6 +76,12 @@ export class Peril {
         'random enemy'].includes(e.target)));
     });
   }
+  // Of those, the one whose own blow is likeliest to bring it down, whom a warning names: none where none of them could
+  // alone.
+  static likeliest(battle: Battle, target: Readonly<Fighter>): Readonly<Fighter> | undefined {
+    return Peril.aimed(battle, target).map(foe => ({ foe, chance: Peril.chance(battle, target, [foe]) }))
+      .filter(x => x.chance > 0).sort((a, b) => b.chance - a.chance)[0]?.foe;
+  }
   // What a foe means to do before the company's turn comes round: a blow wound up, or one declared and still to come.
   private static meant(battle: Battle, foe: Readonly<Fighter>) {
     const state = battle.view;
@@ -100,7 +106,7 @@ export class Peril {
   private static blow(armed: Fighter, target: Fighter): Spread {
     const dice = Effects.combatant(armed).weapon.damage, hits = AbilityUse.odds(armed, target, 0).lands;
     const least = Peril.roll(armed, dice, n => n), most = Peril.roll(armed, dice, (n, d) => n * d);
-    const crits = Math.min(hits, (1 + (Effects.modifiers(armed).criticalRangeIncrease ?? 0)) / 20);
+    const crits = Math.min(hits, (1 + (Effects.combatant(armed).modifiers.criticalRangeIncrease ?? 0)) / 20);
     const spread: Spread = [1 - hits], plain = (hits - crits) / Math.max(1, most - least + 1);
     for (let r = least; r <= most; r++) { Spreads.put(spread, AbilityUse.odds(armed, target, r).harm, plain); }
     Spreads.put(spread, AbilityUse.heaviest(armed, most), crits);

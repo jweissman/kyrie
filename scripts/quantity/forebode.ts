@@ -21,8 +21,17 @@ export class QuantityForebode {
     const unsigned = bands.filter(band => {
       const room = w.one('at', band)!;
       const next = ways.flatMap(r => r.args[1] === room ? [r.args[2]!] : r.args[2] === room ? [r.args[1]!] : []);
-      return next.some(n => observations.filter(o => o.place === n && o.id.startsWith(`${band}_`)).length < this.signs);
+      const told = this.givenOff(c, band);
+      return next.some(n => told + observations.filter(o => o.place === n && o.id.startsWith(`${band}_`)).length
+        < this.signs);
     });
     return { bands, unsigned };
+  }
+  // How many things a band gives off that some line tells of in the next room, by whichever way lies open there
+  // (gives, and inhabitants.kyr's comesBeside, OR-13580): its sound and its smell, whose line stands beside the way
+  // and names no band. Behind a shut door it is told as the door is opened, before anyone goes in.
+  private static givenOff(c: Campaign, band: string): number {
+    const lines = JSON.stringify((c.module.observations ?? []).filter(o => o.when !== undefined).map(o => o.when));
+    return c.world.related('gives').filter(r => r.args[0] === band && lines.includes(`"${r.args[1]}"`)).length;
   }
 }

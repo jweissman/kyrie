@@ -9,7 +9,7 @@ bound:
   green: the green, a place
   asker: somebody who goes with you
 cast: uncle (the old man with the pack)
-flags: lit, refused, come, thanked
+flags: lit, refused, come, thanked, night
 facts:
   lamp lit: The old lamp on {green} burns at night again.
 ---
@@ -17,15 +17,16 @@ facts:
 // wicks goes with the company, and the lamplighter is out on the hill.
 ## Glossary
 it is new: not askedFavour(asker)
-nobody has answered: not lit(asker) and not refused(asker) and not come(uncle) and not pastAnswering(asker)
-it is nearly past: favourPresses(asker, you) and not lit(asker) and not refused(asker) and not come(uncle)
+a night has come: night(asker)
+nobody has answered: not lit(asker) and not refused(asker) and not come(uncle) and not pastAnswering(asker) and not (night(asker) and not dark())
+it is nearly past: favourPresses(asker, you) and not lit(asker) and not refused(asker) and not come(uncle) and not (night(asker) and not dark())
 you are by the green: at(you, home) or at(you, green) or (at(you, ?p) and connects(?way, ?p, green))
 you are gone on: not at(you, home) and not at(you, green) and not (at(you, ?p) and connects(?way, ?p, green))
 the lamp is lit: lit(asker)
 the lamp stays dark: refused(asker)
 the post is dark: not lit(asker) and not come(uncle)
-he is in: lit(asker) and not come(uncle) and favourDue(asker) and dark()
-he is not in: travelsWith(asker, you) and not lit(asker) and not come(uncle) and favourDue(asker) and dark() and at(you, ?p) and not indoors(?p)
+he is in: lit(asker) and not come(uncle) and favourDue(asker) and night(asker)
+he is not in: travelsWith(asker, you) and not lit(asker) and not come(uncle) and favourDue(asker) and night(asker) and at(you, ?p) and not indoors(?p)
 word can reach you: lit(asker) and come(uncle) and travelsWith(asker, you) and not thanked(you) and at(you, ?p) and not indoors(?p)
 it is over: come(uncle)
 the lamp burns late: come(uncle) and not lit(asker)
@@ -66,6 +67,9 @@ ASKER. He lit every lamp in this town once. He still looks up at each one as he 
 ---
 EVENT heard when it is new
 ({asker} wants it within 8 hours)
+---
+EVENT bed when askedFavour(asker) and dark() and not night(asker)
+(a night has come)
 ---
 EVENT again when it is nearly past
 *{asker} looks up at the sky, and then at you. 'He will be on the quarry path within the hour,' {they asker} says, 'and that lamp is dark. If he falls, I go home to bury him.'*

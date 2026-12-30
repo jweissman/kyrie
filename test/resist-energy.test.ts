@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'bun:test';
 import { adept, trial } from './support/spell-trial';
+import { FieldUse } from '../src/campaign/field-use';
+import { CreatureStore } from '../src/creature-store';
+import { ItemCatalog } from '../src/item-catalog';
 import { Battle } from '../src/arena';
 import { Canon } from '../src/canon/canon';
 import { Content } from '../src/content';
@@ -21,11 +24,61 @@ const cleric = (): Fighter => ({ ...hardy(c.character('cleric', 'cleric', 'fight
 const fire = (amount: number, statuses: string[]) => Defenses.mitigate({ amount, bonus: 0, type: 'fire', physical },
   ModifierSet.sum(statuses.map(s => Canon.conditions[s]!.modifiers ?? {}))).amount;
 describe('Resist Energy against fire, by the SRD\'s resolution', () => {
-  it('is a second-level abjuration of Life, on the caster or one ally, for ten minutes a level', () => {
-    expect(resist.spell).toEqual({ subschool: 'warding', tradition: 'divine', level: 2, domain: 'life', school: 'abjuration' });
+  it('is a second-level abjuration of Life, on a creature, for ten minutes a level', () => {
+    expect(resist.spell).toEqual({ willingAllies: true, resistance: true,
+      subschool: 'warding', tradition: 'divine', level: 2, domain: 'life', school: 'abjuration' });
     expect(resist.effects).toEqual([{ kind: 'apply', status: 'fire_resistant',
       amount: expect.objectContaining({ kind: 'deem' }),
-      duration: { kind: 'deem', expression: '100 * #castingLevel' }, target: 'ally' }]);
+      duration: { kind: 'deem', expression: '100 * #castingLevel' }, target: 'creature', onResist: 'negate' }]);
+  });
+  it('spends the matching reserve before resistance on every energy in both books', () => {
+    for (const [ward, shield] of [['resist_fire_arcane', 'protection_from_energy_arcane'],
+      ['resist_fire', 'protection_from_fire']] as const) {
+      for (const type of ['acid', 'cold', 'electric', 'fire', 'sonic']) {
+        const suffix = type === 'fire' ? '' : '__' + type;
+        const caster = adept([ward, shield], 5);
+        if (ward === 'resist_fire') { caster.classId = 'cleric'; caster.wisdom = 20; }
+        const { cast, context } = trial(caster, []);
+        cast(ward + suffix);
+        cast(shield + suffix);
+        const hit = (amount: number, kind = type) =>
+          Effects.damage(caster, { amount, type: kind, triggers: false }, context);
+        expect(hit(5, type === 'fire' ? 'cold' : 'fire')).toBe(5);
+        expect(hit(40, type === 'electric' ? 'lightning' : type)).toBe(0);
+        expect(hit(30)).toBe(10);
+        expect(hit(30, type === 'electric' ? 'lightning' : type)).toBe(20);
+        expect(caster.slots!.slice(1, 3)).toEqual([1, 1]);
+      }
+    }
+  });
+  it('carries a chosen energy into a fight after preparing the base spells', () => {
+    const catalog = ItemCatalog.canon, spells = ['resist_fire_arcane', 'protection_from_energy_arcane'];
+    const mage = c.createCreature(catalog, 'mage', { raceId: 'human', classId: 'mage', level: 5 });
+    mage.base.abilities.push(...spells);
+    for (const [i, spell] of spells.entries()) {
+      mage.state.prepared![i + 1] = [spell];
+      mage.state.ready![i + 1] = [spell];
+      mage.state.slots![i + 1] = 1;
+    }
+    const store = new CreatureStore(catalog, [mage]);
+    for (const spell of spells) {
+      const ability = spell + '__cold';
+      expect(FieldUse.safe(ability)).toBeTrue();
+      FieldUse.perform(store, ['mage'], { ability, caster: 'mage', target: 'mage', seed: 'winter' });
+    }
+    const state = store.get('mage').state;
+    expect(state.conditions.map(s => s.id)).toEqual(['ward_cold', 'protected_from_cold']);
+    expect(state.conditions[1]?.absorbs).toEqual({ cold: 60 });
+    expect(state.slots!.slice(1, 3)).toEqual([0, 0]);
+  });
+  it('uses the same lightning ring against both names for electricity', () => {
+    for (const [grade, amount] of [['', 10], ['major_', 20], ['greater_', 30]] as const) {
+      const ring = Canon.items['ring_of_' + grade + 'lightning_resistance']!;
+      for (const type of ['electric', 'lightning', 'cold']) {
+        expect(Defenses.mitigate({ type, amount: 40, bonus: 0, physical }, ring.modifiers!).amount)
+          .toBe(type === 'cold' ? 40 : 40 - amount);
+      }
+    }
   });
   it('uses the caster level for the fire ward in either spellbook', () => {
     for (const [level, amount] of [[3, 10], [6, 10], [7, 20], [10, 20], [11, 30], [20, 30]] as const) {
@@ -69,7 +122,7 @@ describe('Resist Energy against fire, by the SRD\'s resolution', () => {
       b.step(b.legalCommands().find(x => x.ability === 'wait') ?? b.chosen());
     }
     expect(b.legalCommands().filter(x => x.ability === 'resist_fire').map(x => x.target).sort())
-      .toEqual(['cleric', 'warrior']);
+      .toEqual(['cleric', 'g1', 'warrior']);
     b.step(b.legalCommands().find(x => x.ability === 'resist_fire' && x.target === 'warrior')!);
     const warrior = b.state.combatants.find(f => f.id === 'warrior')!;
     expect(warrior.statuses.find(s => s.id === 'fire_resistant')?.remaining).toBe(300);

@@ -1649,6 +1649,22 @@ Feature: Incremental computation
     Status: open (28 Dec)
     When: M22-beta, Game
 
+  @OR-13667 @P2 @defect
+  Scenario: A band that the hour brings a step from the company is weighed before that hour
+    Wanted: The turn that searched the gatehouse of the Iscoed gate took 271 ms, 190 of them 102 fights with the conger,
+      which the world's own rule puts in the well below from nine at night: the host foresaw how the hour would leave the
+      company, and not whom it would bring. With the SRD's bodies that fight sits near a line, where thirty fights had
+      settled it, and the slowest turn in twenty stood at 12.8 times the fixed reckoning for a limit of 9.77 | the
+      nightly of 30 December
+    Status: closed (30 Dec, nightly-1230): the company foreseen after an hour has whoever the world's rules bring or
+      take by that hour, the conger among them, and ReckonedAhead.about weighs a band newly a step from it; the search
+      takes under 150 ms, and the slowest turn in twenty is 171 ms for 271, 8.15 times the fixed reckoning for 13.12
+      by the same machine. Whom a night's dice bring is OR-13224's still
+    Spec: test/small/standing-led.test.ts
+    In: the bands about a company, once the time of an act has left it otherwise
+    Test: are weighed before the hour that brings one of them a step from the company, where the page offers to wait it
+    When: M22-beta, Instruments
+
   Scenario: The bands about a company that a friend joins are weighed before he does
     Spec: test/small/standing-ahead.test.ts
     In: the bands about a company, once an act has left it otherwise
@@ -2045,3 +2061,147 @@ Feature: Incremental computation
     Test: has the height of its bar told to those who stand by it, and never to the page
     Sources: OR-13486; firstway4-1229, 29 Dec. The first three ways at 390 styled 334, 414 and 483 elements to be drawn,
       and with this and the row's focus let go, 219, 206 and 226
+
+  Scenario: What a command wrote is told from the entries that differ, the world's lists not gone through
+    Spec: packages/kyr-lang/test/fact-lineage.test.ts
+    In: a world read off its lists' lines
+    Test: tells the changes that make one world another, in the order the whole lists give them
+    Test: tells them of one thing moved without going through where every other is
+    Sources: OR-13570; turn-time-1229, 29 Dec
+    Note: the gain of OR-13570 to OR-13575 together is not proven. On CI, one run each side on runners of one speed and
+      with other landings between, the still turn's median read 81 then 72 ms and its p95 177 then 187; but a nightly
+      without them had read 73, and five rounds in turn on a busy machine showed none. By the profile they are about a
+      twentieth of a still turn, under what the readings wander by. What is held is the work: this spec holds that a
+      command's receipt goes through no whole list where one thing moved
+
+  Scenario: An act tells what others were seen to do from what it added to the log
+    Spec: test/small/npc-told.test.ts
+    In: what others are seen to do
+    Test: is told in the words of the act: the raiding party closes to attack, not "Fall on You"
+    Sources: OR-13571; turn-time-1229, 29 Dec
+    Note: held: the whole log is told over at no act's telling (the gain unproven: OR-13570's note)
+
+  Scenario: What an aim promises, and who names a thing, are read once of all the acts there are
+    Spec: test/small/asked-of-less.test.ts
+    In: what an act and its page ask
+    Test: reads what an aim promises, and who names a thing, once of all the acts there are
+    Sources: OR-13572, OR-13573; turn-time-1229, 29 Dec
+    Note: held: the acts are read once for each, however often asked (the gain unproven: OR-13570's note)
+
+  Scenario: No aim is tried for a question that changes nothing
+    Spec: test/small/asked-of-less.test.ts
+    In: what an act and its page ask
+    Test: tries no aim for a question that changes nothing, and for another only as far as the aim it gives
+    Sources: OR-13574; turn-time-1229, 29 Dec
+    Note: held: how many aims are tried (the gain unproven: OR-13570's note)
+
+  Scenario: Creatures not written to since a copy was taken are not gone through to say so
+    Spec: test/small/asked-of-less.test.ts
+    In: what an act and its page ask
+    Test: goes through no creature written to when none was since the copy was taken
+    Sources: OR-13575; turn-time-1229, 29 Dec
+    Note: held: no version is looked up (the gain unproven: OR-13570's note)
+
+  @OR-13576 @P3 @requirement
+  Scenario: The act a page leads with is done ahead, and kept for the press
+    Wanted: While the player reads, each row that the page leads with (four at most) carried out, its page read, and all
+      of it undone; and where one of them is pressed with the campaign as it was, what was done is taken up and not
+      done again. Dropped at any change of the campaign; no fight, and no journey | split from OR-7850's turn, 29
+      December (turn-time-1229)
+    Status: open (29 Dec), put off by the lead: the still turn, 72 ms on CI against a target of 30, is under what a hand
+      notices at a desk; the background's work doubles on a phone's battery; and a second path through a command is a
+      lasting risk
+    Evidence: on the golden walk, on a busy machine, the page after an act takes 127 ms the first time and 7 once the act
+      is undone and put back; with only the log's last entry another, 78, so that the whole command must be foreseen,
+      its telling too. Of 54 still turns some 33 take a row that the page already leads with, so that the median could
+      come under 30 and the p95 could not: reckoned, not built. An act tried ahead and thrown away saves nothing
+    How: PlaySession.mark and retract take a command back whole; what is wanting is to put it back. The quality walk
+      does the same between its turns as the page would, or the gate does not see it
+    When: M22-gamma, Instruments
+
+  @OR-13586 @P1 @defect
+  Scenario: A line to notice of the shared rules is the world's, once
+    Wanted: What is heard from the next room was written in the shared rules, and each module that reads them brought its own copy of every line. A drawn world had 273 such lines for nine, each asked every turn. An hour's waiting at Porthalen took 125 ms, where it had taken 60 at the revision's start. Wanted: each line of the shared rules declared once in the world, as a rule of theirs is | the revision's first commit timed beside its last, 29 December
+    Status: closed (29 Dec, land-1229-m91): each such line is named by the shared rules (ModuleNamespace.observation) and declared once as modules are joined (ModuleInstallations.noticed); the same waiting takes 82 ms. It never reached main
+    Spec: test/calling-copies.test.ts
+    In: a calling in a campaign of several modules
+    Test: hears what the shared rules give to hear by one line of each, however many modules read them
+    When: M22-beta, Instruments
+
+  @OR-13587 @P3 @requirement
+  Scenario: The gold's next step costs a still turn little
+    Wanted: Of a wait in which nothing changes, 66 ms on this machine where the same took 42 at the revision's start, some 20 are the gold's: the aim's chain, the way held and what goes before (Glance.led, HeldLead.first, HeldWay.folded, AimLead.step). They were built in this revision and are worked out again each turn | two profiles of one act in one place, sixty times, 29 December
+    How: what they read kept as the page's other readings are (WorldMemo), so that a turn that writes nothing they read asks nothing again
+    Status: open (29 Dec): a part is done (quicker-1229): the view of an aim not followed is kept while the world stands, and
+      takes the rows and the sight of the campaign's own (test/small/as-if-followed.test.ts); the parts of a rule are asked whom
+      they name before whether they are so; and no way is laid to look for a stop where none was ever shown. A wait in s0
+      is a tenth quicker by it, 52 ms to 47, against 35 at the revision's start. The larger half left is the second page
+      worked out for the aim offered (HeldWay.way, some 15 ms) and the lead's own chain. Then four small wastes were taken
+      out (quicker-2-1229), a tenth of the profile's samples between them, and the clock did not move: 48 ms beside 47 by the
+      middle of six rounds of each. To trim more is not
+      worth it. Then the country's ways and its map were kept while the company goes nowhere new
+      (test/small/travels-key.test.ts), and the second page was handed what turns on no aim (quicker-3-1229): Iscoed's wait 79
+      ms to 71, the others' by one or two. It is still 27 to 39% slower than at the revision's start, and what is left is the
+      rest of that second page and the lead's own chain. Then a list with one fact put back in it was compared by what
+      was written since, and no longer whole (shared-page-1229; FactLineage.moved): some 3 ms of a wait with an aim followed. By
+      five rounds of the three versions in turn, 29 December, that wait is level with the revision's start (s0 42 ms beside 44,
+      Merefast 40 beside 38), and s0's walks are (Merefast's are not, 59 beside 53); a wait before any aim is chosen is not (40 beside 33, 42 beside
+      29). What is left there is the second page, 8 ms of it: to hand it more of the first page's rows would save 1.5, and
+      its answer cannot be kept from turn to turn while it reads the campaign's whole readout, in some dozens of places
+      (CampaignReading.reading, Campaign.readout: OR-7850). And a life taken up from the site's making (start-troubles-1229): its first
+      frame had come 27% later than at the revision's start and its first act 25%, and come 20% and 14% later now, the troubles
+      near the company asked for only as an aim is put by them (Troubles.near), and what each act asks of a skill carried as a
+      place joins (SkillAsks). Those two are a bare process's, which reads what the site has baked, and are no player's wait:
+      by the browser lane's own timings the first page and the first press are no slower than on 20 December, and the one that
+      was, setting out on a life drawn ahead, is OR-13681's. Then the second page's answer was kept, by every question it
+      asks (speed-1230, 30 December): some 5 ms of 45 on a still turn, for a thousand lines and 2 to 3 ms more on others. It
+      was sound, and was left out (the lead): nobody would feel it. No more is spent here unless a wait is felt; what is felt
+      is the first press of a new life (OR-7850)
+    When: M22-gamma, Instruments
+
+  @OR-13589 @P2 @requirement
+  Scenario: The night times the same act in the same place, whatever the walk has become
+    Wanted: The gate times the turns of a golden walk, and the walk changes as the world does: it said a turn was a tenth quicker over a stretch in which one act in one place grew a third to a half slower. Wanted: one act in one place of one kept world, timed beside the walk, so that a night is read against another | the close of the revision, 29 December
+    Spec: test/small/same-acts.test.ts
+    In: the same acts timed every night
+    Test: holds the gate on a creep of a quarter, which no other band of a turn would
+    Status: closed (29 Dec, quicker-3-1229): the gate times the same few acts in the same place of the nightly's town (a while
+      waited with no aim, the same with one followed, a step between the green and the next place: SameActs), each over the
+      fixed reckoning beside it, with a fifth of slack; and beside each reading the night is told how far it stands from the
+      revision's first commit, read once by this file in that tree and never taken again. The slip was not told because the
+      golden walk had changed as the world did, because its limits had been taken again when it changed, and because its
+      milliseconds may grow by half before the gate stops. A start from a world made ahead is held the same way
+    When: M22-beta, Instruments
+
+  @OR-13624 @P2 @defect
+  Scenario: A night's readings are printed whatever the censuses weigh
+    Wanted: The experience gate kept the lives of its walks and of its censuses in one process, some eight GB, and the snapshot of the heap taken last brought the engine down before a reading was printed, so that a night timed nothing anybody could read | runs 52390427492 and 52653106393, 28 and 29 December
+    Spec: test/small/gate-apart.test.ts
+    In: the gate's censuses, read apart
+    Test: asks one process for those wanted, and takes what it read
+    Status: closed (29 Dec, gate-apart-1229): the gate reads its censuses, which count and time nothing, in a process of their own,
+      whose lives go with it; the snapshot of the heap is taken with the walks alone standing, and a census that fails says so
+    When: M22-beta, Instruments
+
+  @OR-13694 @P2 @defect
+  Scenario: The world gate's outings walk known ground as the page has it walked
+    Wanted: Since OR-13449 known ground is one walk of the page's, and the five outings still went over it a press to a
+      room, the crypt down and up on every trip: of s4's later moves 73 in a hundred were errands and walking, and 64 by
+      the page's walks, its fights and its coin the same | two lives' outings taken apart by kind of move, 30 December
+    Spec: test/small/outings-walk.test.ts
+    In: the outings' way over ground they know
+    Test: is the page's own walks, and a step only where it has none
+    Status: closed (30 Dec, r6-1230): the outings go by the furthest walk the page has along their way (QuantityWay.known).
+      It mends the reading and not the game: a player meets no less walking than before. The share kept, 76, is taken
+      again for it at 66, the highest of the three lives read (58, 64 and 66)
+    When: M22-beta, Instruments
+
+  @OR-13588 @P3 @requirement
+  Scenario: The world gate's five outings go where a life of the village goes
+    Wanted: Five outings, the veteran's staging and the fights off the dungeon are read at the town's old way down (region__s1_ud), where the village's lives go first to the crypt under its church (region__s1_crypt), so that several of the gate's numbers are of a dungeon met second | the close of the revision, 29 December
+    Spec: test/small/outings-walk.test.ts
+    In: the outings' way over ground they know
+    Test: counts the crypt under the church as below, and the church above
+    Status: closed (30 Dec, r6-1230): the outings clear the crypt first (OR-12263), and what is done there is counted as
+      done below (QuantityPlaces.side)
+    When: M22-gamma, Instruments

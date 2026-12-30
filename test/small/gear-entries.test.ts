@@ -8,17 +8,17 @@ import { Canon } from '../../src/canon/canon';
 // entry says no more than the game does; a kind kept for no use says why (the catalog's `idle`).
 const readings = GearAudit.read(false).filter(r => GearAudit.whole.has(r.file));
 const of = (id: string) => readings.find(r => r.id === id)!.entry;
-// The kinds with neither: this list only gets shorter (OR-9862).
-const mute = ['alms_bowl', 'barrel', 'bedroll', 'blanket', 'boots', 'box', 'bracers', 'canvas', 'chain', 'cloak_pin',
-  'dead_mans_map', 'dice', 'doublet', 'firewood', 'fish_hook', 'flask', 'gloves', 'gown', 'hammer', 'hose', 'lock',
-  'manacles', 'mirror', 'needle_and_thread', 'quill', 'quiver', 'robe', 'sandbag', 'shoes', 'signal_whistle', 'skillet',
-  'soap', 'tent', 'tunic', 'twine', 'vellum', 'whetstone', 'wind_chime', 'yoke'];
+// The kinds kept for no use, each with its reason: this list only gets shorter (OR-9862).
+const idle = ['alms_bowl', 'barrel', 'box', 'bracers', 'canvas', 'cloak_pin', 'dead_mans_map', 'dice', 'doublet', 'gown',
+  'hammer', 'hose', 'manacles', 'mirror', 'quill', 'quiver', 'robe', 'sandbag', 'shoes', 'soap', 'tunic', 'vellum',
+  'wind_chime', 'yoke'];
 
 describe('what the encyclopedia says a piece of gear is for', () => {
   it('names a use and its limits for every kind, but those on a list that only gets shorter', () => {
     expect(readings.length).toBeGreaterThanOrEqual(118);
-    expect(readings.filter(r => !r.uses.length && !r.idle).map(r => r.id).sort()).toEqual(mute);
-    expect(readings.filter(r => !mute.includes(r.id) && !(r.says && r.bounds)).map(r => r.id)).toEqual([]);
+    expect(readings.filter(r => !r.uses.length).map(r => r.id).sort()).toEqual(idle);
+    expect(readings.filter(r => !r.uses.length && !r.idle).map(r => r.id)).toEqual([]);
+    expect(readings.filter(r => !idle.includes(r.id) && !(r.says && r.bounds)).map(r => r.id)).toEqual([]);
     expect(readings.filter(r => r.uses.some(u => !u.limits.length)).map(r => r.id)).toEqual([]);
   });
   it('keeps no reason for having no use beside a use', () => {
@@ -32,6 +32,12 @@ describe('what the encyclopedia says a piece of gear is for', () => {
     expect(of('backpack')[0]).toStartWith(`Its bearer carries ${Canon.items.backpack!.carries} more`);
     expect(of('pot')[0]).toStartWith('A ration cooked in it lasts the company 4 hours longer.');
     expect(of('caltrops')[0]).toEndWith('Only in a fight. Spent in one use.');
+  });
+  it('tells the work a plain thing does by its rule', () => {
+    expect(of('bedroll')[0]).toBe('Slept in at a camp, it mends 1d6 more health and gives back one more spell. One to '
+      + 'a sleeper, the worst hurt first. Less than a bed.');
+    expect(of('waterskin')[0]).toStartWith('With water to drink, the company below ground eats after 3 hours');
+    expect(of('whetstone')[0]).toStartWith('Carried to a rest, it gives each cutting or stabbing blade +1 damage for 4 hours');
   });
   it('tells the tries a thing is wanted for by their own acts, and the ways and the things that ask for it by name', () => {
     expect(of('crowbar')[0]).toBe('With it you can pry at a thing. Once to each, never in the dark.');

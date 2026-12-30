@@ -122,7 +122,8 @@ describe('what it takes, as the page tells it', () => {
     expect(heard()).toContain('From the ossuary comes the sound of a large body moving');
     // What falls on whoever comes in is heard as what it is: the dead of the mourners' hall are no breathing beast
     // (the follow-up review met a banshee with breathing for its warning).
-    expect(heard()).toContain('Cold air comes out of the mourners\' hall');
+    // A hollow-stalker has a1's hall since the bestiary's draw grew (DR-608): it lies in wait, and is told by that.
+    expect(heard()).toMatch(/Cold air comes out of the mourners' hall|The way to the mourners' hall is too quiet/);
     expect(heard()).not.toContain('breathing, or something like it');
   }, 60000);
   // The follow-up review met a banshee as a fight the moment its room was entered, with no say in how.

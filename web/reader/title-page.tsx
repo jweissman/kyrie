@@ -52,7 +52,7 @@ export class TitlePage {
       body="title-main" hidden={beat === 'ident'}
       backdrop={beat !== 'ident' ? asked.hints.backdrop : undefined}
       background={beat === 'ident' ? !TitlePage.early() && <Ident.View game={named.game} studio={named.studio} />
-        : !over && <TitleCompany.View />}
+        : !over && <TitleCompany.View app={app} />}
       // The game's name, and the ways in under it, in words: nothing else (the owner, 27 December: "a very simple layout,
       // it's currently too noisy and chaotic"; OR-12571). How a new game begins asks in its place (BeginMenu), the name
       // not kept over it.

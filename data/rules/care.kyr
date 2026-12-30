@@ -33,6 +33,7 @@ Module care "Rest, mending and lessons" {
   Query isLow(g: group, w: personaword) means memberOf(?m, g) and not companion(?m) and persona(?m, w) >= 1
     and persona(?m, w) <= 2.
   Relation fieldUsable(ability).
+  Relation personalSpell(ability).
   // One who falls lies senseless (fallen) until a rest, when they come round or die where they fell (slain).
   Relation fallen(member). Relation levelDrained(member). Relation needsCare(member). Relation sorelyHurt(member). Relation canCast(member, ability). Relation treatable(member, ability).
   // Whoever a rule or an act makes whole (Restore x): every hit point, no condition, risen if fallen or dead; the
@@ -48,7 +49,7 @@ Module care "Rest, mending and lessons" {
     Description "Heal, cleanse, ward or raise at the usual cost.".
     Requires able(actor) and at(actor, site) and memberOf(caster, actor) and memberOf(recipient, actor)
       and fieldUsable(technique) and awake(caster) and (awake(recipient) or slain(recipient)) and canCast(caster, technique)
-      and treatable(recipient, technique).
+      and treatable(recipient, technique) and (not personalSpell(technique) or not distinct(caster, recipient)).
     Resolve invoke(technique, caster, recipient).
     Result "{caster} uses {technique} on {recipient}.".
   }
@@ -61,6 +62,7 @@ Module care "Rest, mending and lessons" {
     Time 1.
     Description "Binding saves their life. Healing must wait until they wake at rest.".
     Requires able(actor) and memberOf(fallen_one, actor) and fallen(fallen_one) and not slain(fallen_one)
+      and memberOf(?binder, actor) and canHandle(?binder)
       and not woundsBound(fallen_one) and not bindingTried(fallen_one) and not benighted(actor).
     Resolve check(actor, mending, dc_easy).
     On success { Assert woundsBound(fallen_one). }
@@ -129,7 +131,7 @@ Module care "Rest, mending and lessons" {
   Relation rested(group). Measure restedAt(group).
   Rule rest_meal when rested(?g) and nextMeal(?g) < restedAt(?g) + 108 and quantity(?g, rations) >= 1 {
     Decrease quantity(?g, rations) by 1. Set nextMeal(?g) to watch(clock) + 144. Retract hungry(?g). Retract rested(?g).
-    If servesAs(?k, cooking) and holding(?g, ?k), Increase nextMeal(?g) by 24.
+    If carriesFor(?g, cooking), Increase nextMeal(?g) by 24.
   }
   Rule rest_fed when rested(?g) and (nextMeal(?g) >= restedAt(?g) + 108 or quantity(?g, rations) < 1) {
     Retract rested(?g).

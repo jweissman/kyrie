@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'bun:test';
+import { Advancement } from '../src/rules/advancement';
+import { ItemCatalog } from '../src/item-catalog';
 import { Effects } from '../src/effects';
 import { Battle } from '../src/arena';
 import { SpellModes } from '../src/rules/spell-modes';
@@ -40,6 +42,39 @@ const slots = (t: Tiny) => t.campaign.readout.creatures.find(c => c.id === t.cam
   .state.slots!.reduce((a, b) => a + b, 0);
 
 describe('the same spell on different lists', () => {
+  it('can teach every counted title at its printed level to a playable specialist', () => {
+    const content = new Content('book-audit');
+    for (const [classId, tradition] of [['mage', 'arcane'], ['cleric', 'divine']] as const) {
+      const reachable = new Set<string>();
+      for (const way of Canon.classes[classId]!.specializations!) {
+        const student = content.createCreature(ItemCatalog.canon, way, {
+          raceId: 'human', classId, traits: [way], level: 17 });
+        student.state.advances = { spells: 1, qualities: 0 };
+        const known = [...student.base.abilities, ...student.state.learnedAbilities];
+        for (const id of [...known, ...Advancement.learnable(student)]) {
+          const spell = Canon.abilities[id]?.spell;
+          if (spell?.tradition === tradition) { reachable.add(spell.level + '/' + SpellFidelity.map[id]); }
+        }
+      }
+      // Derive the promised titles independently of the manifest, using the actual class list and slot.
+      for (let level = 0; level <= 9; level++) {
+        const missing = Creation.spellbook(tradition, level).filter(id => {
+          const title = SpellFidelity.map[id];
+          return title && SpellFidelity.listed(SpellFidelity.spells[title]!, tradition) === level
+            && !reachable.has(level + '/' + title);
+        });
+        expect(missing, classId + ' ' + level).toEqual([]);
+      }
+    }
+  });
+  it('distinguishes class prayers from versions borrowed at another level or from another list', () => {
+    for (const [id, key] of Object.entries(SpellFidelity.map)) {
+      const spell = Canon.abilities[id]?.spell;
+      if (!spell) { continue; }
+      const borrowed = spell.tradition === 'divine' && SpellFidelity.spells[key]!.levels.Clr !== spell.level;
+      expect(!!spell.domainOnly, id).toBe(borrowed);
+    }
+  });
   it('uses each list’s level and keeps the spell’s effects and subschool', () => {
     for (const [id, v] of Object.entries(versions)) {
       const master = Content.ability(v.from)!, spell = Content.ability(id)!, line = spell.spell!;
@@ -331,4 +366,88 @@ it('checks Shades against each witness once at the original caster level before 
   ]);
   expect(context.events.filter(e => e.type === 'save')).toHaveLength(0);
   expect(victim.hp).toBe(300);
+});
+
+describe('partial saves', () => {
+  it('leaves discomfort in place of flight on resisting Antipathy', () => {
+    const target = { ...foe('subject', 100), alignment: 'neutral evil' as const, dexterity: 14 };
+    trial(adept(['antipathy']), [target]).cast('antipathy', target.id);
+    expect(target.statuses.map(s => s.id)).toContain('antipathy_discomfort');
+    expect(target.statuses.map(s => s.id)).not.toContain('fear');
+    expect(Effects.scores(target).dexterity).toBe(10);
+  });
+  it('requires a remaining effect and a reduced consequence', () => {
+    const shout = Canon.abilities.shout!;
+    expect(SpellFidelity.row('shout', 'shout', shout).save.verdict).toBe('exact');
+    const damage = { ...shout, effects: shout.effects!.filter(e => e.kind === 'damage') };
+    expect(SpellFidelity.row('shout', 'shout', damage).save.verdict).toBe('differs');
+    expect(SpellFidelity.row('entangle', 'entangle').save.verdict).toBe('differs');
+  });
+});
+
+describe('permanent magic', () => {
+  it('keeps a permanent effect through both clocks until removed', () => {
+    for (const id of ['baleful_polymorph', 'temporal_stasis', 'trap_the_soul', 'permanent_image', 'soul_bind']) {
+      const mage = { ...adept([id]), strength: 90 }, victim = foe();
+      if (id === 'soul_bind') { victim.hp = 0; }
+      const target = id === 'permanent_image' ? mage : victim;
+      const { cast, context } = trial(mage, [victim]);
+      cast(id, target.id);
+      const held = target.statuses.find(s => s.clock === 'until-removed');
+      expect(held, id).toBeDefined();
+      Effects.advance(target, 'owner-turn', context);
+      Effects.advance(target, 'world-time', context);
+      expect(target.statuses).toContain(held!);
+      Dispel.counter(held!.id, target, context);
+      expect(target.statuses).not.toContain(held!);
+    }
+  });
+});
+
+it('lets an unwilling subject resist a glamer before rolling Will', () => {
+  const target = foe();
+  target.statuses.push({ id: 'resistant_to_spells', remaining: 3, amount: 90 });
+  const { cast, context } = trial(adept(['seeming']), [target]);
+  cast('seeming', target.id);
+  expect(target.statuses.some(s => s.id === 'veiled_face')).toBeFalse();
+  expect(context.events.some(e => e.type === 'save' && e.target === target.id)).toBeFalse();
+});
+
+describe('prayers from shared lists', () => {
+  it('uses Wisdom and the cleric tier for the two repulsions and the marks', () => {
+    for (const [id, dc, status] of [['dismissal_divine', 20, ''], ['repulsion_divine', 23, 'rearward'],
+      ['symbol_of_pain_divine', 21, 'symbol_pain'], ['symbol_of_sleep_divine', 21, 'enchanted_slumber'],
+      ['soul_bind_divine', 25, 'soul_bound']] as const) {
+      const priest = { ...adept([id]), classId: 'cleric', wisdom: 22, intelligence: 10 };
+      const target = { ...foe(), ...!status && { summonedRounds: 8, summoner: 'other' } };
+      if (status === 'soul_bound') { target.hp = 0; }
+      const { cast, context } = trial(priest, [target]);
+      cast(id, target.id);
+      expect(context.events.find(e => e.type === 'save'), id).toMatchObject({ difficulty: dc });
+      if (status) { expect(target.statuses.map(s => s.id), id).toContain(status); }
+      else { expect(context.events.some(e => e.type === 'dismiss')).toBeTrue(); }
+      expect(priest.slots![dc - 17]).toBe(1);
+    }
+  });
+  it('spends the printed domain slot for each borrowed battle spell', () => {
+    for (const id of ['disguise_self_divine', 'wind_wall_air', 'gaseous_form_divine', 'fire_shield_divine',
+      'mislead_divine', 'protection_from_spells_divine', 'polymorph_any_object_divine', 'mages_disjunction_divine',
+      'prismatic_sphere_divine']) {
+      const priest = { ...adept([id]), classId: 'cleric', wisdom: 22 }, enemy = foe();
+      const slot = Canon.abilities[id]!.spell!.level - 1;
+      const before = priest.slots![slot]!;
+      trial(priest, [enemy]).cast(id, id === 'polymorph_any_object_divine' ? enemy.id : priest.id);
+      if (id === 'gaseous_form_divine') { expect(priest.statuses.map(s => s.id)).toContain('mist_body'); }
+      expect(priest.slots![slot], id).toBe(before - 1);
+    }
+  });
+  it('carries the cleric glyph and shelters a rank from arrows', () => {
+    const priest = { ...adept(['glyph_of_warding_divine', 'wind_wall_divine']), classId: 'cleric', wisdom: 22 };
+    const target = foe(), { cast } = trial(priest, [target]);
+    cast('glyph_of_warding_divine');
+    expect(priest.statuses.map(s => s.id)).toContain('warding_glyph');
+    cast('wind_wall_divine', target.id);
+    expect(Effects.modifiers(target).noMissiles).toBeTrue();
+    expect(priest.slots![2]).toBe(0);
+  });
 });

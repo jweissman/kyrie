@@ -69,7 +69,11 @@ export class GlanceLines {
     // Each sound that the life heard is told in, by itself: joined there with those like it (HeardAlike).
     const heard = new Set(life?.sounds ? this.sounds(at.kept, defs, back ? at.recall : undefined)
       .map(l => FictionalTime.prose(l.text)) : []);
-    const left = news.filter(t => !heard.has(t)
+    // Nor a sound told already since the day began, from whichever room: one band moving at the stair foot had been
+    // told anew in each of the three rooms beside it (OR-11250).
+    const old = new Set(screen.observed.filter(o => this.def(defs, o.id)?.aspect === 'sound'
+      && at.recall.toldToday(o.text, screen.elapsed)).map(o => FictionalTime.prose(o.text)));
+    const left = news.filter(t => !heard.has(t) && !old.has(t)
       && ![Typography.curl(t)].some(c => c === sight?.text || passing.has(c) || life?.text.includes(c)));
     const changed = HeardAlike.texts(left, screen.observed, defs).map(t => Typography.curl(t)).slice(0, 2);
     // What the lines told now name, of someone here or of the place (the taproom a dog lies at the door of).
@@ -218,6 +222,7 @@ export class GlanceLines {
     if (!line) { return undefined; }
     const text = Typography.curl(FictionalTime.prose(line.text));
     const recalled = at.back && !dark && at.recall.saw(line.id);
+    if (recalled && this.wellKnown(text, at.recall.recalledSince(line.id))) { return undefined; }
     return { id: line.id, text: recalled ? this.recalled(text, at.recall.seenOnArrival(line.id)) : this.trim(text) };
   }
   // Of a place with no such line of its own, what it is told by: a part of it worth a closer look, or whatever stands
@@ -238,10 +243,19 @@ export class GlanceLines {
   // not; nor "Offerings of salt lie before it", which had stood with no altar told of: OR-12609), by how many times the
   // company has seen the line as it came; so that every client recalls the same.
   static recalled(text: string, times: number): string {
-    const alone = this.sentences(text)
-      .flatMap((x, i) => i === 0 || !this.leaning.test(x) && !this.beside.test(x) ? [i] : []);
+    const alone = this.alone(text);
     return SpeechTurns.part(text, alone[Math.max(0, times - 1) % Math.max(1, alone.length)] ?? 0);
   }
+  // The places in it of those sentences.
+  private static alone(text: string): number[] {
+    return this.sentences(text)
+      .flatMap((x, i) => i === 0 || !this.leaning.test(x) && !this.beside.test(x) ? [i] : []);
+  }
+  // Whether each of them has been recalled already: then the place is known well, and is told from then on by its name
+  // and what is new in it. The stair foot of the barrow's halls had been told by one sentence at each of five comings
+  // (the repetition census, 29 December; OR-11250); and till 30 December only for that day, so that a third expedition
+  // read the second's rooms over again word for word (OR-13698).
+  static wellKnown(text: string, times: number): boolean { return times >= this.alone(text).length; }
   private static readonly leaning = new RegExp('^(It|Its|It’s|They|Them|Their|He|She|His|Her|This|That|These|Those|Here'
     + '|Beyond|Below|Above|Behind|Inside|Under|Over|Past|Then|And|But|Or|Each|One|Both)\\b');
   // One that says "it" or "them" in its first clause, of a thing it does not name ("The town climbs behind it";
@@ -292,13 +306,15 @@ export class GlanceLines {
     const threat = people.find(p => p.reckoning);
     if (threat) {
       // Its looks the first time it is met; after that it is known, and is only said to be here.
-      const met = at.arrival !== 'opening' && !!at.recall.sawAt(threat.id);
-      const here = this.here(threat, { warned: at.warned.has(threat.id), met });
+      const met = new Set(people.filter(p => at.arrival !== 'opening' && at.recall.sawAt(p.id)).map(p => p.id));
+      const known = met.has(threat.id), says = threat.says?.find(l => !known || !at.recall.read(l));
+      const here = this.here(threat, { warned: at.warned.has(threat.id), met: known, known });
       // And whatever else here could be fought is said to be here: the frogs of pufopude's sluice were the first row's
       // to attack, and only the eels come in after the company were told of (OR-12448).
-      const besides = people.filter(p => p.reckoning && p !== threat).map(p => this.here(p, { met: true }).text);
-      return { text: this.curl([threat.says?.[0] ?? here.text, ...besides].join(' ')), subject: threat.id, danger: true,
-        ...here.bare && !threat.says?.length && !besides.length ? { bare: true as const } : {} };
+      const besides = people.filter(p => p.reckoning && p !== threat).map(p => ({ subject: p.id,
+        text: this.curl(this.here(p, { met: true, known: met.has(p.id) }).text) }));
+      return { text: [this.curl(says ?? here.text), ...besides.map(b => b.text)].join(' '), subject: threat.id,
+        danger: true, ...here.bare && !says ? { bare: true as const, ...besides.length ? { besides } : {} } : {} };
     }
     const warner = screen.warned && people.find(p => p.id === screen.warned!.id);
     if (warner) {
@@ -311,8 +327,10 @@ export class GlanceLines {
     // look, the north recess marked heard and nothing heard in the prose (cold play 4, CL-48).
     // Every one heard, not the first alone: from s7's long gallery the ossuary's band moving about had been told, and
     // the embalmers' mummy beside it ("a sound you do not like at all") never was, and was drawn out unseen (OR-1951).
-    // Those alike told in one (HeardAlike).
-    const sounds = this.sounds(at.kept, at.defs, first ? undefined : at.recall);
+    // Those alike told in one (HeardAlike). None told already that day from another room, as on a return (OR-11250):
+    // what moves in Redkeep's bailey had been told in the same words from each of four places beside it (OR-13669).
+    const sounds = this.sounds(at.kept, at.defs, first ? undefined : at.recall)
+      .filter(l => !at.recall.toldToday(l.text, screen.elapsed));
     if (sounds.length) { return { id: sounds[0]!.id, sounds: true,
       text: HeardAlike.joined(sounds, at.defs).map(l => this.curl(l.text)).join(' ') }; }
     const stake = people.find(p => p.stake && p.says?.some(fresh));
@@ -347,12 +365,14 @@ export class GlanceLines {
   // here: a mummy.": CL-44).
   // met: seen before, its looks known: "Each is a decaying body with vacant eyes and stiff movements." had followed
   // the mound's dead into every room they were met in.
-  private static here(row: TargetRow, { warned = false, met = false }: { warned?: boolean; met?: boolean } = {}):
-    { text: string; bare?: true } {
+  // known: and so what kind of thing it is: "The corpse-lights are here: wisps. The dead man is here: a zombie." had
+  // been told at each of five comings to one stair foot (the repetition census, 29 December; OR-11250).
+  private static here(row: TargetRow, { warned = false, met = false, known = false }:
+    { warned?: boolean; met?: boolean; known?: boolean } = {}): { text: string; bare?: true } {
     const name = row.name.split(', ')[0]!, kind = row.kind === 'person' ? undefined : row.entry?.name.toLowerCase();
     // By the kind's last word, one or many of it ("the wolves" says wolf, and is not told "wolfs").
     const last = kind?.split(' ').at(-1), lower = name.toLowerCase();
-    const named = !kind || lower.includes(last!.replace(/s$/, '')) || lower.includes(Words.plural(last!));
+    const named = known || !kind || lower.includes(last!.replace(/s$/, '')) || lower.includes(Words.plural(last!));
     const what = named ? '' : `: ${row.many ? Words.plural(kind) : `${/^[aeiou]/.test(kind) ? 'an' : 'a'} ${kind}`}`;
     const called = `${name.charAt(0).toUpperCase()}${name.slice(1)} ${row.many ? 'are' : 'is'} here`;
     // Its looks by their first clause (the owner, 29 November: "a screen shouldn't give you that much at once"; "each

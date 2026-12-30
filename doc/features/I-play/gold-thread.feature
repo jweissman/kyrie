@@ -1171,7 +1171,7 @@ Feature: Aims and the gold thread
     Wanted: s0's mage, Thea down at the stair's foot, was led in gold to bind her wounds beside the forgotten wraiths,
       "more than the company can take", and talirawe's to light a candle whose own row said that it meant the haulers'
       fight; both died of it | OR-11772, main's run 52253267251
-    Spec: test/small/back-from-a-band.test.ts
+    Spec: test/back-from-a-band.test.ts
     In: one of the company down beside a band it could not beat
     Test: is led back the way they came, and the wounds bound there
     Test: is tended where they lie with nobody there, or one they would beat, or another such band behind them
@@ -1572,6 +1572,18 @@ Feature: Aims and the gold thread
       rows of a page
     When: M22-beta, Game
 
+  @OR-13693 @P2 @defect
+  Scenario: Home in a town, other work in hand is led to before the unseen rooms of a place beyond the company
+    Wanted: Talirawe's mage and thief, home with their finds, were led from the shop and the church straight back under
+      the beeches for a room unseen, three times between them, and in a hundred moves saw the village, its deep and
+      nothing else | the met reading of sixteen led lives, 30 December (towns and sites, 2.5 of 3)
+    Spec: test/gold-meanwhile.test.ts
+    In: an aim beyond the company as it stands
+    Test: leads to other work before the rooms unseen once the company is home, and to those where there is none
+    Status: closed (30 Dec, r6-1230): once the company is home, other work in hand comes before the rooms unseen
+      wherever the stop is told, there or on the way to it (AimMeanwhile.homework)
+    When: M22-beta, Game
+
   @OR-13482 @P1 @defect
   Scenario: The journey set out on is gold where it is the step that the aim asks
     Wanted: On her way down to ask Orabel along, stopped in the dark of the crypt and her candle lit, Wenna had a page
@@ -1606,4 +1618,16 @@ Feature: Aims and the gold thread
     Test: goes whole toward a site by the ground it knows, the way into the site only told
     Status: closed (29 Dec, walk-home-1): the way toward such a site is read whole (AimLeading.mouths,
       AimActing.along), where only its first step had been
+    When: M22-beta, Game
+
+  @OR-13547 @P2 @requirement
+  Scenario: The gold lays the thing wanted where it is wanted when the company stands there with it
+    Wanted: a company with the dead miner's tag in hand was sent home through the very hall it hangs in, and past its hook:
+      another aim was followed by then, the tag's having been put off for a fight on the way back that the road home went
+      through all the same. And at Merefast (`s4`) the gold will not enter that hall while a bear is in it, which lets a
+      company pass for seven minutes, and leads round every other room of two levels | two lives, 29 December
+    Status: open (29 Dec)
+    How: at a place where an aim's own act stands and can be done, it comes before the way on to another; a fight that
+      judges the way to an aim barred judges the way home barred too; and a band that lets a company pass is a way through,
+      at a risk, once there is no other
     When: M22-beta, Game

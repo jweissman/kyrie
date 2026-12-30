@@ -7,8 +7,44 @@ import { offered } from './support/mint';
 import { adept, foe, lookup, trial } from './support/spell-trial';
 
 const restoredWorld = (t: Tiny) => Campaign.restore(JSON.parse(JSON.stringify(t.campaign.save()))).world;
-const watchesLeft = (t: Tiny, id: string) => t.world.number(ModuleWriter.call('spellUntil', 't__green',
-  't__member_party_1', id)) - t.world.number(ModuleWriter.call('watch', 'clock'));
+const now = (t: Tiny) => t.world.number(ModuleWriter.call('watch', 'clock')) * 10
+  + t.world.number(ModuleWriter.call('minuteHand', 'clock'));
+const watchesLeft = (t: Tiny, id: string) => (t.world.number(ModuleWriter.call('spellUntil', 't__green',
+  't__member_party_1', id)) - now(t)) / 10;
+
+describe('magical signatures', () => {
+  it('reveals a permanent rune and remembers its writer after dismissal and a reload', async () => {
+    const t = await road(false, 2, 13, true);
+    await prepare(t, 'arcane_mark');
+    await prepareFor(t, 't__party_2', 'detect_magic', 'read_magic');
+    const before = structuredClone(storeOf(t).get(owner).state.ready);
+    await press(t, 'sign_site(');
+    expect(restoredWorld(t).related('inscribed')).toHaveLength(1);
+    expect(offered(t, 'sign_site(')).toBeUndefined();
+    expect(offered(t, 'read_inscription(')).toBeUndefined();
+    await press(t, 'survey_magic(');
+    expect(t.world.related('readSignature')).toHaveLength(0);
+    await press(t, 'read_inscription(');
+    expect(t.world.test(ModuleWriter.call('readSignature', 't__member_party_2', 't__member_party_1'))).toBeTrue();
+    await press(t, 'dismiss_mark(');
+    const world = restoredWorld(t);
+    expect(world.related('inscribed')).toHaveLength(0);
+    expect(world.related('readSignature')).toHaveLength(1);
+    expect(storeOf(t).get(owner).state.ready).toEqual(before);
+  });
+  it('lets a cleric see a placed ward without naming it', async () => {
+    const t = await road(true, 2, 17, true);
+    await prepareFor(t, 't__party_2', 'arcane_mark');
+    await prepare(t, 'dimensional_lock_divine', 'detect_magic_divine', 'read_magic_divine');
+    await press(t, 'ward_travel(');
+    await press(t, 'sign_site(');
+    await press(t, 'survey_magic(');
+    expect(t.world.related('watchedAura')).toHaveLength(1);
+    expect(t.world.related('identifiedAura')).toHaveLength(0);
+    await press(t, 'read_inscription(');
+    expect(t.world.test(ModuleWriter.call('readSignature', 't__member_party_1', 't__member_party_2'))).toBeTrue();
+  });
+});
 
 describe('arcane passages and privacy', () => {
   it('scouts a route without visiting it and distinguishes an aura from its identity', async () => {
@@ -23,6 +59,11 @@ describe('arcane passages and privacy', () => {
       await press(t, 'survey_magic(');
       expect(t.world.related(greater ? 'identifiedAura' : 'watchedAura')).toHaveLength(1);
       expect(t.world.related('identifiedAura')).toHaveLength(greater ? 1 : 0);
+      await press(t, 'go(t__path');
+      const sight = ModuleWriter.call('surveying', 'party', 't__cave', prefix + 'arcane_sight');
+      expect(t.world.test(sight)).toBeTrue();
+      await t.perform('wait');
+      expect(t.world.test(sight)).toBeFalse();
     }
   });
   it('follows a silver cord home across planes without a second slot', async () => {
@@ -72,14 +113,14 @@ describe('arcane passages and privacy', () => {
     expect(t.where()).toBe('t__green');
   });
   it('shuts the view when a friend enters a warded place', async () => {
-    for (const id of ['screen', 'mages_private_sanctum']) {
-      const t = await road(false, 1, 17);
-      await prepare(t, id, 'scrying');
+    for (const id of ['screen', 'screen_divine', 'mages_private_sanctum']) {
+      const t = await road(id === 'screen_divine', 1, 17);
+      await prepare(t, id, id === 'screen_divine' ? 'scrying_divine' : 'scrying');
       await press(t, 'hide_from_scrying(');
       expect(watchesLeft(t, id)).toBe(144);
       await press(t, 'scry_briefly(');
       expect(t.world.number(ModuleWriter.call('scryUntil', 'party', 't__nell'))
-        - t.world.number(ModuleWriter.call('watch', 'clock'))).toBe(1);
+        - now(t)).toBe(17);
       t.campaign.commitWorld(t.world.apply([{ kind: 'assert', call: ModuleWriter.call('at', 't__nell', 't__green') }]));
       expect(t.world.test(ModuleWriter.call('seesThrough', 'party', 't__nell'))).toBeFalse();
     }
@@ -239,7 +280,7 @@ describe('watching from afar', () => {
       const chart = (place: string) => t.world.test(ModuleWriter.call('chart', 'party', 't__' + place));
       expect(chart('terrace')).toBeFalse();
       await press(t, 'scry_person(');
-      expect(t.world.number(until)).toBe(start + 102);
+      expect(t.world.number(until) - now(t)).toBe(17 * 60);
       expect(chart('terrace')).toBeTrue();
       expect(storeOf(t).get(owner).state.ready![6]).toEqual([]);
       t.campaign.commitWorld(t.world.apply([{ kind: 'assert', call: ModuleWriter.call('at', 't__nell', 't__summit') }]));
@@ -296,10 +337,9 @@ describe('travel by a prepared spell', () => {
       if (divine) { await press(t, 'name_sanctuary('); }
       const stale = offered(t, gate + '(');
       expect(stale).toBeDefined();
-      const clock = ModuleWriter.call('watch', 'clock'), start = t.world.number(clock);
       const until = ModuleWriter.call('spellUntil', 't__green', 't__member_party_1', lock);
       await press(t, 'ward_travel(');
-      expect(t.world.number(until)).toBe(start + 17 * 144);
+      expect(t.world.number(until) - now(t)).toBe(17 * 1440);
       expect(storeOf(t).get(owner).state.ready![7]).toEqual([]);
       expect(offered(t, gate + '(')).toBeUndefined();
       expect(offered(t, travel + '(')).toBeUndefined();
@@ -313,7 +353,7 @@ describe('travel by a prepared spell', () => {
       expect(destinations().some(id => id.includes('t__green'))).toBeFalse();
       if (!divine) { expect(destinations().some(id => id.includes('t__square'))).toBeTrue(); }
       // Bring the deadline forward to exercise the actual expiry tick without simulating seventeen days.
-      t.campaign.commitWorld(t.world.apply([{ kind: 'set', call: until, value: ModuleWriter.number(t.world.number(clock) + 1) }]));
+      t.campaign.commitWorld(t.world.apply([{ kind: 'set', call: until, value: ModuleWriter.number(now(t) + 10) }]));
       await t.perform('wait');
       expect(t.world.related('placedSpell')).toHaveLength(0);
       const back = destinations().find(id => id.includes('t__green'));
@@ -359,5 +399,89 @@ describe('travel by a prepared spell', () => {
         .toMatchObject([{ actor: owner, detail: 't__hillside' }]);
       expect(offered(t, id + '(')).toBeUndefined();
     }
+  });
+});
+
+describe('scouting and magical writing', () => {
+  it('erases a revealed and recognised rune without forgetting its writer', async () => {
+    const t = await road(false, 2, 13, true);
+    await prepare(t, 'arcane_mark');
+    await prepareFor(t, 't__party_2', 'detect_magic', 'read_magic', 'erase');
+    await press(t, 'sign_site(');
+    await press(t, 'survey_magic(');
+    expect(offered(t, 'erase_rune(')).toBeUndefined();
+    await press(t, 'read_inscription(');
+    await press(t, 'erase_rune(');
+    const world = restoredWorld(t);
+    expect(world.related('inscribed')).toHaveLength(0);
+    expect(world.related('readSignature')).toHaveLength(1);
+    expect(storeOf(t).get('t__party_2').state.ready![0]).toEqual([]);
+  });
+  it('scouts without a visit and moves only a mobile eye, alerting a watcher on its return', async () => {
+    for (const id of ['arcane_eye', 'clairaudience_clairvoyance', 'clairaudience_clairvoyance_divine']) {
+      const t = await road(id.endsWith('_divine'), 2, 13, true);
+      await prepareFor(t, 't__party_2', 'detect_scrying');
+      await prepare(t, id);
+      await press(t, 'detect_sensors(');
+      await press(t, 'look_beyond(');
+      expect(t.where()).toBe('t__green');
+      expect(t.world.test(ModuleWriter.call('charted', 'party', 't__cave'))).toBeTrue();
+      expect(t.world.test(ModuleWriter.call('been', 'party', 't__cave'))).toBeFalse();
+      const restored = restoredWorld(t);
+      expect(restored.related('sensor')).toHaveLength(1);
+      t.campaign.commitWorld(restored);
+      expect(t.world.number(ModuleWriter.call('sensorUntil', 't__member_party_1', id)) - now(t)).toBe(13);
+      expect(t.world.related('noticedSensor')).toHaveLength(0);
+      if (id === 'arcane_eye') {
+        await press(t, 'guide_eye(');
+        expect(t.world.related('noticedSensor')).toHaveLength(1);
+      } else { expect(offered(t, 'guide_eye(')).toBeUndefined(); }
+      await t.perform('wait');
+      expect(t.world.related('sensor')).toHaveLength(1);
+      if (id === 'arcane_eye') {
+        await press(t, 'guide_eye(');
+        expect(t.world.related('sensor')).toHaveLength(1);
+        await press(t, 'guide_eye(');
+      } else { await t.perform('wait'); }
+      expect(t.world.related('sensor')).toHaveLength(0);
+      expect(t.world.related('noticedSensor')).toHaveLength(0);
+    }
+  });
+  it.each(['false_vision', 'false_vision_divine'])('hides the people in %s from a remote friend', async id => {
+    const divine = id.endsWith('_divine'), t = await road(divine, 1, 17);
+    await prepare(t, id, divine ? 'scrying_divine' : 'scrying');
+    await press(t, 'mask_site(');
+    expect(watchesLeft(t, id)).toBe(102);
+    await press(t, 'scry_briefly(');
+    expect(t.world.test(ModuleWriter.call('seesThrough', 'party', 't__nell'))).toBeTrue();
+    t.campaign.commitWorld(t.world.apply([{ kind: 'assert', call: ModuleWriter.call('at', 't__nell', 't__green') }]));
+    expect(t.world.test(ModuleWriter.call('seesThrough', 'party', 't__nell'))).toBeFalse();
+  });
+});
+
+describe('cleric field versions', () => {
+  it('pays the cleric slots for a vision, a token and a silver cord', async () => {
+    const t = await road(true, 1, 17);
+    await prepare(t, 'scrying_divine', 'refuge_token_divine', 'astral_projection_divine');
+    await press(t, 'scry_briefly(');
+    expect(t.world.related('glimpse')).toHaveLength(1);
+    await press(t, 'bind_refuge(');
+    expect(t.world.related('returnToken')).toHaveLength(1);
+    await press(t, 'project_astral(');
+    expect(t.where()).toBe('t__hillside');
+    expect(restoredWorld(t).related('silverCord')).toHaveLength(1);
+    for (const level of [5, 7, 9]) { expect(storeOf(t).get(owner).state.ready![level - 1]).toEqual([]); }
+    await press(t, 'end_projection(');
+    expect(t.where()).toBe('t__green');
+  });
+  it('keeps the omen for half an hour without visiting the next place', async () => {
+    const t = await road(true, 1, 7);
+    await prepare(t, 'augury_divine');
+    await press(t, 'seek_omen(');
+    expect(restoredWorld(t).related('quietOmen')).toHaveLength(1);
+    expect(t.where()).toBe('t__green');
+    expect(storeOf(t).get(owner).state.ready![1]).toEqual([]);
+    for (let i = 0; i < 3; i++) { await t.perform('wait'); }
+    expect(t.world.related('quietOmen')).toHaveLength(0);
   });
 });

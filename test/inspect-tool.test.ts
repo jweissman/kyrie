@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'bun:test';
+import { readFileSync } from 'node:fs';
 import { InspectTool } from '../src/cli/inspect-tool';
 import { PlayTool } from '../src/cli/play-tool';
 import { PlaySession } from '../src/session/play-session';
@@ -30,6 +31,14 @@ describe('kyrie inspect', () => {
         + ' result=p__wound_up)',
       '    fails: state(p__sluice, p__wound_down); instead state(p__sluice, p__wound_up)']);
     expect((await Tool.run(InspectTool, probe, 'Dance a jig')).slice(1)).toEqual(['Nothing in the rules is called /Dance a jig/.']);
+  }, 60000);
+  // The line its author edits, of an act a scene declares (OR-12942): test/installed-places holds which module's.
+  it('says where an act of a scene is written', async () => {
+    const at = 'test/fixtures/probes/asked-in-a-scene', file = `${at}/talk.scene`;
+    const out = await Tool.run(InspectTool, `${at}/probe.campaign.json`, 'Ask how the water stands');
+    const lines = readFileSync(file, 'utf8').split('\n');
+    const line = lines.findIndex(l => l.includes('[id ask_water]'));
+    expect(out.at(-1)).toBe(`written: ${file}:${line + 1}: ${lines[line]!}`);
   }, 60000);
   // In a generated world, what is left in the turf hut is not to be taken until it has been seen there.
   it('says what part of a query fails, in a generated world', async () => {

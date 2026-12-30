@@ -49,6 +49,7 @@ export class SchemaFamilies {
   on(campaign: CampaignView, ids: readonly string[]): Set<string> {
     const types = EntityIndex.of(this.module.entities).byId, out = new Set<string>();
     if (ids.includes(campaign.playerActor ?? '')) { return new Set(this.module.actions.map(a => a.id)); }
+    this.name(ids.filter(x => x));
     for (const id of ids.filter(x => x)) {
       for (const s of this.named(id)) { out.add(s); }
       const type = types.get(id)?.type ?? '';
@@ -66,8 +67,7 @@ export class SchemaFamilies {
   // What it files of every act, and what names these (the world's marvels, asked at every telling leg), filed while
   // the player reads (AttentionReads.ready), not at the first telling leg.
   ready(ids: readonly string[] = []): void {
-    this.typed(); void this.searching;
-    for (const id of ids) { this.named(id); }
+    this.typed(); void this.searching; this.name(ids);
   }
   // Those that search a place (Operator.searchPlace).
   get searching(): ReadonlySet<string> {
@@ -85,13 +85,21 @@ export class SchemaFamilies {
     }
     return out;
   }
-  private named(id: string): readonly string[] {
-    let kept = this.naming.get(id);
-    if (!kept) {
-      kept = this.namedIn(this.module.actions, id);
-      this.naming.set(id, kept);
+  private named(id: string): readonly string[] { return this.naming.get(id) ?? []; }
+  // Those that name each of these, for all of them not asked of before at one reading of the acts (OR-13573: a leg that
+  // came among ten marvels and beasts had gone through every act of the world ten times).
+  private name(ids: readonly string[]) {
+    const fresh = new Map(ids.filter(id => !this.naming.has(id)).map(id => [id, [] as string[]]));
+    if (!fresh.size) { return; }
+    for (const a of this.module.actions) {
+      this.file(fresh, a, a.speaker);
+      for (const c of a.success ?? []) { for (const id of c.call?.args ?? []) { this.file(fresh, a, id); } }
     }
-    return kept;
+    for (const [id, acts] of fresh) { this.naming.set(id, acts); }
+  }
+  private file(by: ReadonlyMap<string, string[]>, a: Operator, id: string | undefined) {
+    const named = id === undefined ? undefined : by.get(id);
+    if (named && named.at(-1) !== a.id) { named.push(a.id); }
   }
   // Those of these acts said by one, or changing something of one by name.
   private namedIn(acts: readonly Operator[], id: string): string[] {

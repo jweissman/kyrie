@@ -58,7 +58,8 @@ describe('what stands before anyone\'s hit points', () => {
     Effects.damage(who, { amount: 20, type: 'fire' }, context);
     expect([who.hp, who.statuses[0]?.absorbs]).toEqual([50, { fire: 4 }]);
     Effects.damage(who, { amount: 20, type: 'fire' }, context);
-    expect([who.hp, who.statuses]).toEqual([34, []]);
+    expect(who.hp).toBe(34);
+    expect(who.statuses.map(s => s.id)).toEqual(['burning']);
     expect(context.events.some(e => e.type === 'expire' && e.detail === 'protected_from_fire')).toBe(true);
   });
   it('takes ten from each blow of a weapon under Stoneskin, but adamantine\'s, and nothing from fire', () => {

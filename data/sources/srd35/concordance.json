@@ -1,6 +1,16 @@
 {
  "about": "Which Revised 3.5 SRD entry each catalog creature and spell answers to (data/sources/srd35), for the fidelity census (scripts/srd-fidelity.ts). A creature entry may say which SRD special attacks its conversion carries, and as what. Identities name the focused test that proves an entry's play identity (proof-slices.md). Conversions name the rule a field departs from the SRD by, which the census then reads as converted.",
  "creatures": {
+  "ogre_zombie": {"srd": "ogre-zombie"},
+  "kobold_zombie": {"srd": "kobold-zombie"},
+  "wyvern/wyvern_zombie": {"srd": "wyvern-zombie"},
+  "grey_render/gray_render_zombie": {"srd": "gray-render-zombie"},
+  "chimera/chimera_skeleton": {"srd": "chimera-skeleton"},
+  "owlbear/owlbear_skeleton": {"srd": "owlbear-skeleton"},
+  "wolf/wolf_skeleton": {"srd": "wolf-skeleton"},
+  "ogre_guard": {"srd": "ogre"},
+  "kobold_guard": {"srd": "kobold-1st-level-warrior"},
+  "gnoll_guard": {"srd": "gnoll"},
   "centipede/tiny_centipede": {"srd": "monstrous-centipede-tiny", "carries": {"poison": "rider:numbed"}},
   "centipede/small_centipede": {"srd": "monstrous-centipede-small", "carries": {"poison": "rider:numbed"}},
   "centipede/large_centipede": {"srd": "monstrous-centipede-large", "carries": {"poison": "rider:numbed"}},
@@ -406,11 +416,20 @@
    },
    "notes": "Improved grab on a hit, opposed by level and Strength, holding for one turn. Omitted attacks: pounce, rake 1d3+1."
   },
+  "pegasus/hippogriff": {"srd": "hippogriff", "notes": "Fixed scores, saves and full attack routine. Uses local formation and movement. Scent and low-light vision omitted."},
+  "pegasus/griffon": {"srd": "griffon", "notes": "Fixed scores, saves and full attack routine. Uses local formation and movement. Scent and low-light vision omitted. Omitted: Pounce, rake 1d6+2."},
+  "eagle/roc": {"srd": "roc", "notes": "Fixed scores, saves and full attack routine. Uses local formation and movement. Scent and low-light vision omitted."},
+  "monkey/dire_ape": {"srd": "dire-ape", "notes": "Fixed scores, saves and full attack routine. Uses local formation and movement. Scent and low-light vision omitted. Two or more claw hits against one foe rend once per routine."},
+  "monkey/girallon": {"srd": "girallon", "notes": "Fixed scores, saves and full attack routine. Uses local formation and movement. Scent and low-light vision omitted. Two or more claw hits against one foe rend once per routine."},
+  "tyrant/deinonychus": {"srd": "deinonychus", "notes": "Fixed scores, saves and full attack routine. Uses local formation and movement. Scent and low-light vision omitted. Omitted: Pounce."},
+  "tyrant/megaraptor": {"srd": "megaraptor", "notes": "Fixed scores, saves and full attack routine. Uses local formation and movement. Scent and low-light vision omitted. Omitted: Pounce."},
+  "rhino/bison": {"srd": "bison", "notes": "Fixed scores, saves and full attack routine. Uses local formation and movement. Scent and low-light vision omitted. Omitted: Stampede."},
   "monkey/ape": {"srd": "ape"},
   "monkey/baboon": {"srd": "baboon"},
   "lizard/monitor": {"srd": "lizard-monitor"},
   "pony/mule": {"srd": "mule"},
   "pony/donkey": {"srd": "donkey"},
+  "pike/reef_shark": {"srd": "shark-medium", "notes": "Bite and aquatic body. Blindsense and keen scent omitted."},
   "dolphin/porpoise": {"srd": "porpoise"},
   "monkey/forest_monkey": {
    "srd": "monkey"
@@ -580,27 +599,33 @@
   },
   "elemental/small_fire_elemental": {
    "srd": "fire-elemental-small",
-   "notes": "Terrain, movement and mastery rules omitted. Unmodelled specials: Burn. Contact fire on its slams only. No lingering ignition or retaliation."
+   "carries": {"burn": "rider:burning"},
+   "notes": "Slam fire and ignition on a failed Reflex save. Local Burning deals 1d3 fire per turn. Retaliation, extinguishing by movement and terrain rules remain open."
   },
   "elemental/medium_fire_elemental": {
    "srd": "fire-elemental-medium",
-   "notes": "Terrain, movement and mastery rules omitted. Unmodelled specials: Burn. Contact fire on its slams only. No lingering ignition or retaliation."
+   "carries": {"burn": "rider:burning"},
+   "notes": "Slam fire and ignition on a failed Reflex save. Local Burning deals 1d3 fire per turn. Retaliation, extinguishing by movement and terrain rules remain open."
   },
   "elemental/large_fire_elemental": {
    "srd": "fire-elemental-large",
-   "notes": "Terrain, movement and mastery rules omitted. Unmodelled specials: Burn. Contact fire on its slams only. No lingering ignition or retaliation."
+   "carries": {"burn": "rider:burning"},
+   "notes": "Slam fire and ignition on a failed Reflex save. Local Burning deals 1d3 fire per turn. Retaliation, extinguishing by movement and terrain rules remain open."
   },
   "elemental/huge_fire_elemental": {
    "srd": "fire-elemental-huge",
-   "notes": "Terrain, movement and mastery rules omitted. Unmodelled specials: Burn. Contact fire on its slams only. No lingering ignition or retaliation."
+   "carries": {"burn": "rider:burning"},
+   "notes": "Slam fire and ignition on a failed Reflex save. Local Burning deals 1d3 fire per turn. Retaliation, extinguishing by movement and terrain rules remain open."
   },
   "elemental/greater_fire_elemental": {
    "srd": "fire-elemental-greater",
-   "notes": "Terrain, movement and mastery rules omitted. Unmodelled specials: Burn. Contact fire on its slams only. No lingering ignition or retaliation."
+   "carries": {"burn": "rider:burning"},
+   "notes": "Slam fire and ignition on a failed Reflex save. Local Burning deals 1d3 fire per turn. Retaliation, extinguishing by movement and terrain rules remain open."
   },
   "elemental/elder_fire_elemental": {
    "srd": "fire-elemental-elder",
-   "notes": "Terrain, movement and mastery rules omitted. Unmodelled specials: Burn. Contact fire on its slams only. No lingering ignition or retaliation."
+   "carries": {"burn": "rider:burning"},
+   "notes": "Slam fire and ignition on a failed Reflex save. Local Burning deals 1d3 fire per turn. Retaliation, extinguishing by movement and terrain rules remain open."
   },
   "elemental/small_water_elemental": {
    "srd": "water-elemental-small",
@@ -696,8 +721,80 @@
   "lesser_planar_binding": "planar-binding-lesser",
   "planar_binding": "planar-binding",
   "greater_planar_binding": "planar-binding-greater",
+  "erase": "erase",
+  "arcane_eye": "arcane-eye",
+  "clairaudience_clairvoyance": "clairaudience-clairvoyance",
+  "false_vision": "false-vision",
+  "detect_scrying": "detect-scrying",
+  "blight": "blight",
   "prying_eyes": "prying-eyes",
   "greater_prying_eyes": "prying-eyes-greater",
+  "arcane_mark": "arcane-mark",
+  "detect_magic": "detect-magic",
+  "glyph_of_warding_divine": "glyph-of-warding",
+  "wind_wall_divine": "wind-wall",
+  "dismissal_divine": "dismissal",
+  "repulsion_divine": "repulsion",
+  "symbol_of_sleep_divine": "symbol-of-sleep",
+  "symbol_of_pain_divine": "symbol-of-pain",
+  "soul_bind_divine": "soul-bind",
+  "refuge_token_divine": "refuge",
+  "astral_projection_divine": "astral-projection",
+  "scrying_divine": "scrying",
+  "augury_divine": "augury",
+  "ghost_sound": "ghost-sound",
+  "ventriloquism": "ventriloquism",
+  "animate_rope": "animate-rope",
+  "chill_touch": "chill-touch",
+  "flaming_sphere": "flaming-sphere",
+  "gust_of_wind": "gust-of-wind",
+  "black_tentacles": "black-tentacles",
+  "wall_of_fire": "wall-of-fire",
+  "telekinesis": "telekinesis",
+  "veil": "veil",
+  "hold_portal": "hold-portal",
+  "arcane_lock": "arcane-lock",
+  "wall_of_ice": "wall-of-ice",
+  "wall_of_force": "wall-of-force",
+  "wall_of_stone": "wall-of-stone",
+  "wall_of_iron": "wall-of-iron",
+  "passwall": "passwall",
+  "stone_shape": "stone-shape",
+  "phase_door": "phase-door",
+  "locate_creature": "locate-creature",
+  "stone_shape_divine": "stone-shape",
+  "wall_of_stone_divine": "wall-of-stone",
+  "phase_door_travel": "phase-door",
+  "guidance": "guidance",
+  "virtue": "virtue",
+  "remove_paralysis": "remove-paralysis",
+  "searing_light": "searing-light",
+  "freedom_of_movement": "freedom-of-movement",
+  "neutralize_poison": "neutralize-poison",
+  "poison_divine": "poison",
+  "air_walk": "air-walk",
+  "greater_command": "command-greater",
+  "slay_living": "slay-living",
+  "flame_strike": "flame-strike",
+  "righteous_might": "righteous-might",
+  "break_enchantment": "break-enchantment",
+  "break_enchantment_arcane": "break-enchantment",
+  "fire_shield_divine": "fire-shield",
+  "prismatic_sphere_divine": "prismatic-sphere",
+  "wind_wall_air": "wind-wall",
+  "gaseous_form_divine": "gaseous-form",
+  "clairaudience_clairvoyance_divine": "clairaudience-clairvoyance",
+  "protection_from_spells_divine": "protection-from-spells",
+  "mages_disjunction_divine": "mages-disjunction",
+  "disguise_self_divine": "disguise-self",
+  "false_vision_divine": "false-vision",
+  "mislead_divine": "mislead",
+  "screen_divine": "screen",
+  "polymorph_any_object_divine": "polymorph-any-object",
+  "teleport_travel": "teleport",
+  "detect_magic_divine": "detect-magic",
+  "read_magic": "read-magic",
+  "read_magic_divine": "read-magic",
   "arcane_sight": "arcane-sight",
   "greater_arcane_sight": "arcane-sight-greater",
   "astral_projection": "astral-projection",
@@ -790,6 +887,15 @@
   "rage": "rage",
   "scintillating_pattern": "scintillating-pattern",
   "moment_of_prescience": "moment-of-prescience",
+  "hypnotism": "hypnotism",
+  "disguise_self": "disguise-self",
+  "seeming": "seeming",
+  "sleet_storm": "sleet-storm",
+  "wind_wall": "wind-wall",
+  "web": "web",
+  "grease": "grease",
+  "mount": "mount",
+  "phantom_steed": "phantom-steed",
   "hypnotic_pattern": "hypnotic-pattern",
   "rainbow_pattern": "rainbow-pattern",
   "solid_fog": "solid-fog",
@@ -845,6 +951,20 @@
   "mend_object": "mending",
   "mend_object_divine": "mending",
   "make_whole": "make-whole",
+  "mnemonic_enhancer": "mnemonic-enhancer",
+  "mages_lucubration": "mages-lucubration",
+  "spider_climb": "spider-climb",
+  "levitate": "levitate",
+  "expeditious_retreat": "expeditious-retreat",
+  "jump": "jump",
+  "gaseous_form": "gaseous-form",
+  "water_breathing": "water-breathing",
+  "tongues": "tongues",
+  "water_breathing_divine": "water-breathing",
+  "tongues_divine": "tongues",
+  "keen_edge": "keen-edge",
+  "align_weapon": "align-weapon",
+  "disrupting_weapon": "disrupting-weapon",
   "magic_weapon": "magic-weapon",
   "magic_weapon_divine": "magic-weapon",
   "greater_magic_weapon": "magic-weapon-greater",
@@ -1122,6 +1242,14 @@
   "fog_cloud_ocean": "fog-cloud"
  },
  "identities": {
+  "wolf/wolf_skeleton": "test/skeletal-defenses.test.ts",
+  "owlbear/owlbear_skeleton": "test/skeletal-defenses.test.ts",
+  "chimera/chimera_skeleton": "test/skeletal-defenses.test.ts",
+  "kobold_zombie": "test/skeletal-defenses.test.ts",
+  "ogre_zombie": "test/skeletal-defenses.test.ts",
+  "wyvern/wyvern_zombie": "test/skeletal-defenses.test.ts",
+  "grey_render/gray_render_zombie": "test/skeletal-defenses.test.ts",
+  "gnoll_guard": "test/fell-owlbear.test.ts",
   "aid": "test/arcane-corrections.test.ts",
   "false_life": "test/arcane-corrections.test.ts",
   "charm": "test/arcane-corrections.test.ts",
@@ -1144,6 +1272,12 @@
   "cure_critical_mass": "test/effects.test.ts",
   "dispel_magic": "test/effects.test.ts",
   "divine_power": "test/small/divine-power.test.ts",
+  "elemental/small_fire_elemental": "test/srd-slices.test.ts",
+  "elemental/medium_fire_elemental": "test/srd-slices.test.ts",
+  "elemental/large_fire_elemental": "test/srd-slices.test.ts",
+  "elemental/huge_fire_elemental": "test/srd-slices.test.ts",
+  "elemental/greater_fire_elemental": "test/srd-slices.test.ts",
+  "elemental/elder_fire_elemental": "test/srd-slices.test.ts",
   "chimera/five_headed_hydra": "test/srd-defenses.test.ts",
   "chimera/six_headed_hydra": "test/srd-defenses.test.ts",
   "chimera/seven_headed_hydra": "test/srd-defenses.test.ts",
@@ -1152,6 +1286,14 @@
   "chimera/ten_headed_hydra": "test/srd-defenses.test.ts",
   "chimera/eleven_headed_hydra": "test/srd-defenses.test.ts",
   "chimera/twelve_headed_hydra": "test/srd-defenses.test.ts",
+  "pegasus/hippogriff": "test/summoning.test.ts",
+  "pegasus/griffon": "test/summoning.test.ts",
+  "eagle/roc": "test/summoning.test.ts",
+  "monkey/dire_ape": "test/summoning.test.ts",
+  "monkey/girallon": "test/summoning.test.ts",
+  "tyrant/deinonychus": "test/summoning.test.ts",
+  "tyrant/megaraptor": "test/summoning.test.ts",
+  "rhino/bison": "test/summoning.test.ts",
   "monkey/ape": "test/summoning.test.ts",
   "monkey/baboon": "test/summoning.test.ts",
   "lizard/monitor": "test/summoning.test.ts",
@@ -1175,10 +1317,82 @@
   "lesser_planar_binding": "test/spell-lists.test.ts",
   "planar_binding": "test/spell-lists.test.ts",
   "greater_planar_binding": "test/spell-lists.test.ts",
-  "prying_eyes": "test/field-magic.test.ts",
-  "greater_prying_eyes": "test/field-magic.test.ts",
-  "arcane_sight": "test/field-magic.test.ts",
-  "greater_arcane_sight": "test/field-magic.test.ts",
+  "erase": "test/high-field-magic.test.ts",
+  "arcane_eye": "test/high-field-magic.test.ts",
+  "clairaudience_clairvoyance": "test/high-field-magic.test.ts",
+  "false_vision": "test/high-field-magic.test.ts",
+  "detect_scrying": "test/high-field-magic.test.ts",
+  "blight": "test/arcane-migration.test.ts",
+  "prying_eyes": "test/high-field-magic.test.ts",
+  "greater_prying_eyes": "test/high-field-magic.test.ts",
+  "arcane_mark": "test/high-field-magic.test.ts",
+  "detect_magic": "test/high-field-magic.test.ts",
+  "glyph_of_warding_divine": "test/spell-lists.test.ts",
+  "wind_wall_divine": "test/spell-lists.test.ts",
+  "dismissal_divine": "test/spell-lists.test.ts",
+  "repulsion_divine": "test/spell-lists.test.ts",
+  "symbol_of_sleep_divine": "test/spell-lists.test.ts",
+  "symbol_of_pain_divine": "test/spell-lists.test.ts",
+  "soul_bind_divine": "test/spell-lists.test.ts",
+  "refuge_token_divine": "test/high-field-magic.test.ts",
+  "astral_projection_divine": "test/high-field-magic.test.ts",
+  "scrying_divine": "test/high-field-magic.test.ts",
+  "augury_divine": "test/high-field-magic.test.ts",
+  "ghost_sound": "test/spell-areas.test.ts",
+  "ventriloquism": "test/spell-areas.test.ts",
+  "animate_rope": "test/spell-areas.test.ts",
+  "chill_touch": "test/spell-areas.test.ts",
+  "flaming_sphere": "test/spell-areas.test.ts",
+  "gust_of_wind": "test/spell-areas.test.ts",
+  "black_tentacles": "test/spell-areas.test.ts",
+  "wall_of_fire": "test/spell-areas.test.ts",
+  "telekinesis": "test/spell-areas.test.ts",
+  "veil": "test/spell-areas.test.ts",
+  "hold_portal": "test/passage-spells.test.ts",
+  "arcane_lock": "test/passage-spells.test.ts",
+  "wall_of_ice": "test/passage-spells.test.ts",
+  "wall_of_force": "test/passage-spells.test.ts",
+  "wall_of_stone": "test/passage-spells.test.ts",
+  "wall_of_iron": "test/passage-spells.test.ts",
+  "passwall": "test/passage-spells.test.ts",
+  "stone_shape": "test/passage-spells.test.ts",
+  "phase_door": "test/passage-spells.test.ts",
+  "locate_creature": "test/passage-spells.test.ts",
+  "stone_shape_divine": "test/passage-spells.test.ts",
+  "wall_of_stone_divine": "test/passage-spells.test.ts",
+  "phase_door_travel": "test/passage-spells.test.ts",
+  "guidance": "test/divine-corrections.test.ts",
+  "virtue": "test/divine-corrections.test.ts",
+  "remove_paralysis": "test/divine-corrections.test.ts",
+  "searing_light": "test/divine-corrections.test.ts",
+  "freedom_of_movement": "test/divine-corrections.test.ts",
+  "neutralize_poison": "test/divine-corrections.test.ts",
+  "poison_divine": "test/divine-corrections.test.ts",
+  "air_walk": "test/divine-corrections.test.ts",
+  "greater_command": "test/divine-corrections.test.ts",
+  "slay_living": "test/divine-corrections.test.ts",
+  "flame_strike": "test/divine-corrections.test.ts",
+  "righteous_might": "test/divine-corrections.test.ts",
+  "break_enchantment": "test/divine-corrections.test.ts",
+  "break_enchantment_arcane": "test/divine-corrections.test.ts",
+  "fire_shield_divine": "test/spell-lists.test.ts",
+  "prismatic_sphere_divine": "test/spell-lists.test.ts",
+  "wind_wall_air": "test/spell-lists.test.ts",
+  "gaseous_form_divine": "test/spell-lists.test.ts",
+  "clairaudience_clairvoyance_divine": "test/high-field-magic.test.ts",
+  "protection_from_spells_divine": "test/spell-lists.test.ts",
+  "mages_disjunction_divine": "test/spell-lists.test.ts",
+  "disguise_self_divine": "test/spell-lists.test.ts",
+  "false_vision_divine": "test/high-field-magic.test.ts",
+  "mislead_divine": "test/spell-lists.test.ts",
+  "screen_divine": "test/high-field-magic.test.ts",
+  "polymorph_any_object_divine": "test/spell-lists.test.ts",
+  "teleport_travel": "test/field-magic.test.ts",
+  "detect_magic_divine": "test/high-field-magic.test.ts",
+  "read_magic": "test/high-field-magic.test.ts",
+  "read_magic_divine": "test/high-field-magic.test.ts",
+  "arcane_sight": "test/high-field-magic.test.ts",
+  "greater_arcane_sight": "test/high-field-magic.test.ts",
   "astral_projection": "test/field-magic.test.ts",
   "soul_bind": "test/spell-lists.test.ts",
   "trap_the_soul": "test/spell-lists.test.ts",
@@ -1216,18 +1430,18 @@
   "enervation": "test/spell-lists.test.ts",
   "dismissal": "test/spell-lists.test.ts",
   "refuge_token": "test/field-magic.test.ts",
-  "teleportation_circle": "test/field-magic.test.ts",
-  "screen": "test/field-magic.test.ts",
-  "mages_private_sanctum": "test/field-magic.test.ts",
-  "scrying": "test/field-magic.test.ts",
+  "teleportation_circle": "test/high-field-magic.test.ts",
+  "screen": "test/high-field-magic.test.ts",
+  "mages_private_sanctum": "test/high-field-magic.test.ts",
+  "scrying": "test/high-field-magic.test.ts",
   "teleport": "test/field-magic.test.ts",
   "shadow_walk": "test/field-magic.test.ts",
-  "greater_scrying": "test/field-magic.test.ts",
-  "greater_scrying_arcane": "test/field-magic.test.ts",
+  "greater_scrying": "test/high-field-magic.test.ts",
+  "greater_scrying_arcane": "test/high-field-magic.test.ts",
   "spell_immunity": "test/spell-lists.test.ts",
   "greater_spell_immunity": "test/spell-lists.test.ts",
-  "discern_location": "test/field-magic.test.ts",
-  "discern_location_arcane": "test/field-magic.test.ts",
+  "discern_location": "test/high-field-magic.test.ts",
+  "discern_location_arcane": "test/high-field-magic.test.ts",
   "holy_aura": "test/high-magic.test.ts",
   "unholy_aura": "test/high-magic.test.ts",
   "shield_of_law": "test/high-magic.test.ts",
@@ -1260,20 +1474,31 @@
   "plane_shift_divine": "test/field-magic.test.ts",
   "miracle": "test/high-magic.test.ts",
   "plane_shift": "test/small/planar-laws.test.ts",
+  "invisibility": "test/spell-groups.test.ts",
+  "invisibility_divine": "test/spell-groups.test.ts",
   "mass_invisibility": "test/high-magic.test.ts",
   "mind_blank": "test/high-magic.test.ts",
   "mind_blank_divine": "test/high-magic.test.ts",
   "insanity": "test/high-magic.test.ts",
   "symbol_of_insanity": "test/high-magic.test.ts",
   "symbol_of_insanity_divine": "test/high-magic.test.ts",
-  "dimensional_lock": "test/field-magic.test.ts",
-  "dimensional_lock_divine": "test/field-magic.test.ts",
+  "dimensional_lock": "test/high-field-magic.test.ts",
+  "dimensional_lock_divine": "test/high-field-magic.test.ts",
   "planar_gate": "test/field-magic.test.ts",
   "planar_gate_divine": "test/field-magic.test.ts",
   "banishment": "test/high-magic.test.ts",
   "banishment_divine": "test/high-magic.test.ts",
   "animal_growth": "test/arcane-migration.test.ts",
   "rage": "test/arcane-migration.test.ts",
+  "hypnotism": "test/arcane-migration.test.ts",
+  "disguise_self": "test/arcane-migration.test.ts",
+  "seeming": "test/arcane-migration.test.ts",
+  "sleet_storm": "test/arcane-migration.test.ts",
+  "wind_wall": "test/arcane-migration.test.ts",
+  "web": "test/arcane-migration.test.ts",
+  "grease": "test/arcane-migration.test.ts",
+  "mount": "test/arcane-migration.test.ts",
+  "phantom_steed": "test/arcane-migration.test.ts",
   "hypnotic_pattern": "test/arcane-migration.test.ts",
   "rainbow_pattern": "test/arcane-migration.test.ts",
   "solid_fog": "test/arcane-migration.test.ts",
@@ -1335,6 +1560,20 @@
   "mend_object": "test/field-magic.test.ts",
   "mend_object_divine": "test/field-magic.test.ts",
   "make_whole": "test/field-magic.test.ts",
+  "mnemonic_enhancer": "test/field-magic.test.ts",
+  "mages_lucubration": "test/field-magic.test.ts",
+  "spider_climb": "test/field-magic.test.ts",
+  "levitate": "test/field-magic.test.ts",
+  "expeditious_retreat": "test/field-magic.test.ts",
+  "jump": "test/field-magic.test.ts",
+  "gaseous_form": "test/field-magic.test.ts",
+  "water_breathing": "test/field-magic.test.ts",
+  "tongues": "test/field-magic.test.ts",
+  "water_breathing_divine": "test/field-magic.test.ts",
+  "tongues_divine": "test/field-magic.test.ts",
+  "keen_edge": "test/field-magic.test.ts",
+  "align_weapon": "test/field-magic.test.ts",
+  "disrupting_weapon": "test/field-magic.test.ts",
   "magic_weapon": "test/field-magic.test.ts",
   "magic_weapon_divine": "test/field-magic.test.ts",
   "greater_magic_weapon": "test/field-magic.test.ts",
@@ -1478,6 +1717,16 @@
   "ice_storm": "test/spell-studies.test.ts",
   "maze": "test/spell-studies.test.ts",
   "slow": "test/spell-groups.test.ts",
+  "death_ward": "test/spell-groups.test.ts",
+  "heroism": "test/spell-groups.test.ts",
+  "greater_heroism": "test/spell-groups.test.ts",
+  "protection_from_fire": "test/spell-groups.test.ts",
+  "resistance": "test/spell-groups.test.ts",
+  "restoration": "test/spell-groups.test.ts",
+  "major_restoration": "test/spell-groups.test.ts",
+  "minor_restoration": "test/spell-groups.test.ts",
+  "stoneskin_arcane": "test/spell-groups.test.ts",
+  "true_sight": "test/spell-groups.test.ts",
   "control_undead": "test/spell-groups.test.ts",
   "mass_charm": "test/spell-groups.test.ts",
   "confusion": "test/arcane-corrections.test.ts",
@@ -1509,6 +1758,8 @@
   "destruction": "test/high-magic.test.ts",
   "greater_dispel_magic": "test/high-magic.test.ts",
   "freezing_sphere": "test/high-magic.test.ts",
+  "nightmare_arcane": "test/minor-schools.test.ts",
+  "bears_endurance": "test/minor-schools.test.ts",
   "bears_endurance_arcane": "test/high-magic.test.ts",
   "bears_endurance_mass_arcane": "test/high-magic.test.ts",
   "iron_body": "test/high-magic.test.ts",
@@ -1521,15 +1772,24 @@
   "fog_cloud": "test/spell-areas.test.ts",
   "incendiary_cloud": "test/spell-areas.test.ts",
   "acid_fog_ocean": "test/spell-areas.test.ts",
+  "cause_fear_arcane": "test/cause-fear.test.ts",
+  "curse": "test/divine-corrections.test.ts",
+  "cause_blindness": "test/divine-corrections.test.ts",
+  "light_divine": "test/divine-corrections.test.ts",
+  "bulls_strength_mass_arcane": "test/divine-corrections.test.ts",
+  "owls_wisdom_mass_arcane": "test/divine-corrections.test.ts",
+  "eagles_splendor_mass_arcane": "test/divine-corrections.test.ts",
+  "bears_endurance_mass": "test/spell-groups.test.ts",
+  "resistance_divine": "test/spell-groups.test.ts",
+  "true_seeing_divine": "test/spell-groups.test.ts",
+  "protection_from_energy_arcane": "test/spell-groups.test.ts",
+  "dispel_magic_divine": "test/spell-areas.test.ts",
+  "greater_dispel_magic_divine": "test/spell-areas.test.ts",
+  "enlarge": "test/arcane-corrections.test.ts",
   "fog_cloud_ocean": "test/spell-areas.test.ts"
  },
  "conversions": {
-  "darkvision": {
-   "save": "The creature touched accepts the spell. Only allies can receive it.",
-   "dc": "A willing subject waives the harmless Will save."
-  },
   "sound_burst": {
-   "dc": "The SRD's difficulty plus half the casting level, matching Kyr's saves that add the saver's level.",
    "duration": "The instantaneous burst leaves a one-round stun on a hearing creature that fails its save."
   },
   "color_spray": {
@@ -1538,41 +1798,11 @@
   "flare": {
    "duration": "The SRD header's instantaneous light leaves its target dazzled for one minute; Kyr records those ten rounds on the applied condition."
   },
-  "haste": {
-   "save": "the harmless Fortitude save is omitted because Kyr targets a willing ally",
-   "dc": "the harmless save's difficulty is omitted with the save"
-  },
-  "magic_circle_chaos": {
-   "save": "the harmless save is omitted because Kyr targets a willing ally",
-   "dc": "the harmless save's difficulty is omitted with the save",
-   "target": "the 10-foot emanation and its range collapse to the ally touched"
-  },
-  "displacement": {
-   "save": "the harmless save is omitted because Kyr targets a willing ally",
-   "dc": "the harmless save's difficulty is omitted with the save"
-  },
   "delayed_blast_fireball": {
-   "dc": "Kyr's Reflex save DC adds half caster level (the proof conversion, case 7)",
    "duration": "the optional one-to-five round delay is omitted; Kyr bursts immediately"
   },
-  "magic_missile": {
-   "target": "every missile on the one foe chosen, passing on as it falls (rules/magic-missile.md)"
-  },
   "flesh_to_stone": {
-   "dc": "the SRD's and half the casting level, a Westernesse save adding the saver's whole level (srd-proving-cases.md, case 7)",
    "duration": "instantaneous, the stone lasting: Kyr's petrified lasts the fight it is laid in, its lifetime (srd-proving-cases.md, case 55)"
-  },
-  "cone_of_cold": {
-   "dc": "the SRD's and half the casting level, a Westernesse save adding the saver's whole level (srd-proving-cases.md, case 7)"
-  },
-  "lightning_bolt": {
-   "dc": "the SRD's and half the casting level, a Westernesse save adding the saver's whole level (srd-proving-cases.md, case 7)"
-  },
-  "burning_hands": {
-   "dc": "the SRD's and half the casting level, a Westernesse save adding the saver's whole level (srd-proving-cases.md, case 7)"
-  },
-  "fireball": {
-   "dc": "the SRD's and half the casting level, a Westernesse save adding the saver's whole level (srd-proving-cases.md, case 7)"
   },
   "inflict_light_wounds_mass": {
    "target": "Kyr takes living foes and undead allies in encounter order within the caster level cap. There is no thirty-foot spacing check."
@@ -1587,145 +1817,41 @@
    "target": "Kyr takes living foes and undead allies in encounter order within the caster level cap. There is no thirty-foot spacing check."
   },
   "cure": {
-   "save": "harmless: Kyr's cure mends the living alone, whom the SRD's save does not touch; the save is an undead's against its harm, omitted (srd-proving-cases.md, case 16)",
-   "dc": "harmless: none is made by the living (srd-proving-cases.md, case 16)"
+   "attack": "The healing touch is automatic. A hostile touch against undead rolls to hit."
   },
   "cure_moderate": {
-   "save": "harmless: Kyr's cure mends the living alone, whom the SRD's save does not touch; the save is an undead's against its harm, omitted (srd-proving-cases.md, case 16)",
-   "dc": "harmless: none is made by the living (srd-proving-cases.md, case 16)"
+   "attack": "The healing touch is automatic. A hostile touch against undead rolls to hit."
   },
   "cure_serious": {
-   "save": "harmless: Kyr's cure mends the living alone, whom the SRD's save does not touch; the save is an undead's against its harm, omitted (srd-proving-cases.md, case 16)",
-   "dc": "harmless: none is made by the living (srd-proving-cases.md, case 16)"
+   "attack": "The healing touch is automatic. A hostile touch against undead rolls to hit."
   },
   "cure_critical": {
-   "save": "harmless: Kyr's cure mends the living alone, whom the SRD's save does not touch; the save is an undead's against its harm, omitted (srd-proving-cases.md, case 16)",
-   "dc": "harmless: none is made by the living (srd-proving-cases.md, case 16)"
+   "attack": "The healing touch is automatic. A hostile touch against undead rolls to hit."
   },
   "cure_light_mass": {
-   "target": "the SRD's one creature per caster level within close range; Kyr heals every ally in the encounter without a range or count limit",
-   "save": "harmless: Kyr heals willing allies; undead-specific harm and its save are omitted",
-   "dc": "harmless: none is made by willing allies"
+   "target": "One shared caster-level limit in encounter order across ranks."
   },
   "cure_moderate_mass": {
-   "target": "the SRD's one creature per caster level; Kyr heals every ally in the encounter without a range or count limit",
-   "save": "Willing allies accept the cure. Damage to undead is omitted.",
-   "dc": "Willing allies make no save."
+   "target": "One shared caster-level limit in encounter order across ranks."
   },
   "cure_serious_mass": {
-   "target": "the SRD's one creature per caster level; Kyr heals every ally in the encounter without a range or count limit",
-   "save": "Willing allies accept the cure. Damage to undead is omitted.",
-   "dc": "Willing allies make no save."
+   "target": "One shared caster-level limit in encounter order across ranks."
   },
   "cure_critical_mass": {
-   "target": "the SRD's one creature per caster level; Kyr heals every ally in the encounter without a range or count limit",
-   "save": "Willing allies accept the cure. Damage to undead is omitted.",
-   "dc": "Willing allies make no save."
+   "target": "One shared caster-level limit in encounter order across ranks."
   },
   "mass_heal": {
-   "target": "the SRD's one or more creatures within close range; Kyr heals every ally in the encounter",
-   "save": "harmless: Kyr applies the cure to willing company members; undead-specific harm is omitted",
-   "dc": "harmless: none is made by willing allies"
-  },
-  "armor": {
-   "school": "Orsino's abjuration, kept by the owner's word: the SRD's conjuration would move abjurers' and conjurers' draws (srd-proving-cases.md, case 22)",
-   "save": "harmless: made by none who takes it willingly (srd-proving-cases.md, case 21)",
-   "dc": "harmless: none is made (srd-proving-cases.md, case 21)"
+   "target": "All eligible creatures across ranks.",
+   "save": "The living accept healing. Undead save against the harmful branch as for Harm."
   },
   "bless": {
    "target": "the whole company, the caster among them: Kyr's field has no distances (srd-proving-cases.md, case 17)"
   },
-  "bulls_strength": {
-   "save": "harmless: the SRD's Will save is made only by one unwilling to accept the spell; Kyr offers it to an ally",
-   "dc": "harmless: none is made by a willing ally"
-  },
-  "bulls_strength_mass": {
-   "save": "harmless: the SRD's Will save is made only by one unwilling to accept the spell; Kyr offers it to allies",
-   "dc": "harmless: none is made by willing allies"
-  },
-  "cats_grace": {
-   "save": "harmless: the SRD's Will save is made only by one unwilling to accept the spell; Kyr offers it to an ally",
-   "dc": "harmless: none is made by a willing ally"
-  },
-  "cats_grace_mass": {
-   "save": "harmless: the SRD's Will save is made only by one unwilling to accept the spell; Kyr offers it to allies",
-   "dc": "harmless: none is made by willing allies"
-  },
-  "eagles_splendor": {
-   "save": "harmless: the SRD's Will save is made only by one unwilling to accept the spell; Kyr offers it to an ally",
-   "dc": "harmless: none is made by a willing ally"
-  },
-  "eagles_splendor_mass": {
-   "save": "harmless: the SRD's Will save is made only by one unwilling to accept the spell; Kyr offers it to allies",
-   "dc": "harmless: none is made by willing allies"
-  },
-  "foxs_cunning": {
-   "save": "harmless: the SRD's Will save is made only by one unwilling to accept the spell; Kyr offers it to an ally",
-   "dc": "harmless: none is made by a willing ally"
-  },
-  "foxs_cunning_mass": {
-   "save": "harmless: the SRD's Will save is made only by one unwilling to accept the spell; Kyr offers it to allies",
-   "dc": "harmless: none is made by willing allies"
-  },
-  "owls_wisdom": {
-   "save": "harmless: the SRD's Will save is made only by one unwilling to accept the spell; Kyr offers it to an ally",
-   "dc": "harmless: none is made by a willing ally"
-  },
-  "owls_wisdom_mass": {
-   "save": "harmless: the SRD's Will save is made only by one unwilling to accept the spell; Kyr offers it to allies",
-   "dc": "harmless: none is made by willing allies"
-  },
-  "cure_disease": {
-   "save": "harmless: made by none who takes it willingly, and Kyr's caster lays it only on themselves or a companion (srd-proving-cases.md, case 42)",
-   "dc": "harmless: none is made (srd-proving-cases.md, case 42)"
-  },
   "mass_curse": {
    "target": "every foe: the SRD's are the foes within fifty feet, and Kyr's field has no distances (srd-proving-cases.md, cases 17 and 39)"
   },
-  "resist_fire": {
-   "save": "harmless: made by none who takes it willingly, and Kyr's caster lays it only on themselves or a companion (srd-proving-cases.md, case 38)",
-   "dc": "harmless: none is made (srd-proving-cases.md, case 38)"
-  },
-  "hold_person": {
-   "dc": "the SRD's and half the casting level, a Westernesse save adding the saver's whole level (srd-proving-cases.md, case 7)"
-  },
   "calm_emotions": {
-   "dc": "the SRD's and half the casting level, a Westernesse save adding the saver's whole level (srd-proving-cases.md, case 7)",
    "duration": "One round per caster level. A blow breaks the calm. Concentration is automatic."
-  },
-  "remove_fear": {
-   "save": "harmless: made by none who takes it willingly (srd-proving-cases.md, case 21)",
-   "dc": "harmless: none is made (srd-proving-cases.md, case 21)"
-  },
-  "shield": {
-   "save": "harmless: made by none who takes it willingly, and Kyr's caster lays it only on themselves or a companion (srd-proving-cases.md, case 19)",
-   "dc": "harmless: none is made (srd-proving-cases.md, case 19)"
-  },
-  "chain_lightning": {
-   "dc": "the SRD's and half the casting level, a Westernesse save adding the saver's whole level (srd-proving-cases.md, case 7)"
-  },
-  "command": {
-   "dc": "the SRD's and half the casting level, a Westernesse save adding the saver's whole level (srd-proving-cases.md, case 7)"
-  },
-  "protection_from_evil": {
-   "save": "harmless: made by none who takes it willingly, and Kyr's caster lays it only on themselves or a companion (srd-proving-cases.md, case 32)",
-   "dc": "harmless: none is made (srd-proving-cases.md, case 32)"
-  },
-  "entangle": {
-   "dc": "the SRD's and half the casting level, a Westernesse save adding the saver's whole level (srd-proving-cases.md, case 7)"
-  },
-  "sleep": {
-   "dc": "the SRD's and half the casting level, a Westernesse save adding the saver's whole level (srd-proving-cases.md, case 7)"
-  },
-  "deep_slumber": {
-   "dc": "the SRD's and half the casting level, a Westernesse save adding the saver's whole level (srd-proving-cases.md, case 7)"
-  },
-  "hold_animal": {
-   "dc": "the SRD's and half the casting level, a Westernesse save adding the saver's whole level (srd-proving-cases.md, case 7)"
-  },
-  "blur": {
-   "save": "harmless: made by none who takes it willingly, and Kyr's caster lays it only on themselves or a companion (srd-proving-cases.md, case 49)",
-   "dc": "harmless: none is made (srd-proving-cases.md, case 49)"
   },
   "comprehend_languages": {
    "target": "laid on a companion too, not only the caster, so that it is cast between fights as a ward is"
@@ -1740,68 +1866,9 @@
    "dc": "none is made: what it shows is that nobody is there, and nobody comes up to it",
    "duration": "ten minutes on the world's clock, its shortest measure, where the SRD's lasts while its caster minds it"
   },
-  "enlarge_person": {
-   "save": "harmless: made by none who takes it willingly, and Kyr's caster lays it only on themselves or a companion",
-   "dc": "harmless: none is made",
-   "resist": "harmless: nobody resists what they take willingly"
-  },
   "detect_secret_doors": {
    "target": "the thing it is cast for, where the SRD's is whatever stands in a cone",
    "duration": "at once, for the ten minutes and less the SRD's is minded"
-  },
-  "summon_monster": {
-   "target": "One ally appears at the caster. Kyr uses its local bestiary and has no placement grid."
-  },
-  "summon_monster_divine": {
-   "target": "One ally appears at the caster. Kyr uses its local bestiary and has no placement grid."
-  },
-  "summon_monster_ii": {
-   "target": "One ally appears at the caster. Kyr uses its local bestiary and has no placement grid."
-  },
-  "summon_monster_ii_divine": {
-   "target": "One ally appears at the caster. Kyr uses its local bestiary and has no placement grid."
-  },
-  "summon_monster_iii": {
-   "target": "One ally appears at the caster. Kyr uses its local bestiary and has no placement grid."
-  },
-  "summon_monster_iii_divine": {
-   "target": "One ally appears at the caster. Kyr uses its local bestiary and has no placement grid."
-  },
-  "summon_monster_iv": {
-   "target": "One ally appears at the caster. Kyr uses its local bestiary and has no placement grid."
-  },
-  "summon_monster_iv_divine": {
-   "target": "One ally appears at the caster. Kyr uses its local bestiary and has no placement grid."
-  },
-  "summon_monster_v": {
-   "target": "One ally appears at the caster. Kyr uses its local bestiary and has no placement grid."
-  },
-  "summon_monster_v_divine": {
-   "target": "One ally appears at the caster. Kyr uses its local bestiary and has no placement grid."
-  },
-  "summon_monster_vi": {
-   "target": "One ally appears at the caster. Kyr uses its local bestiary and has no placement grid."
-  },
-  "summon_monster_vi_divine": {
-   "target": "One ally appears at the caster. Kyr uses its local bestiary and has no placement grid."
-  },
-  "summon_monster_vii": {
-   "target": "One ally appears at the caster. Kyr uses its local bestiary and has no placement grid."
-  },
-  "summon_monster_vii_divine": {
-   "target": "One ally appears at the caster. Kyr uses its local bestiary and has no placement grid."
-  },
-  "summon_monster_viii": {
-   "target": "One ally appears at the caster. Kyr uses its local bestiary and has no placement grid."
-  },
-  "summon_monster_viii_divine": {
-   "target": "One ally appears at the caster. Kyr uses its local bestiary and has no placement grid."
-  },
-  "summon_monster_ix": {
-   "target": "One ally appears at the caster. Kyr uses its local bestiary and has no placement grid."
-  },
-  "summon_monster_ix_divine": {
-   "target": "One ally appears at the caster. Kyr uses its local bestiary and has no placement grid."
   },
   "implosion": {
    "target": "One new corporeal enemy each round. A save still spends the attempt."
@@ -1817,11 +1884,25 @@
    "dc": "the SRD's and half the casting level, a Westernesse save adding the saver's whole level (srd-proving-cases.md, case 7)"
   },
   "heal": {
-   "save": "Harmless cure on a willing ally. Offensive use against undead is omitted.",
-   "dc": "A willing ally makes no save."
+   "attack": "The healing touch is automatic. A hostile touch against undead rolls to hit.",
+   "save": "The living accept healing. Undead save against the harmful branch as for Harm."
   }
  },
  "lists": {
+  "fire_shield_divine": "Sun",
+  "prismatic_sphere_divine": "Sun",
+  "wind_wall_air": "Air",
+  "gaseous_form_divine": "Air",
+  "clairaudience_clairvoyance_divine": "Knowledge",
+  "protection_from_spells_divine": "Magic",
+  "mages_disjunction_divine": "Magic",
+  "disguise_self_divine": "Trickery",
+  "false_vision_divine": "Trickery",
+  "mislead_divine": "Trickery",
+  "screen_divine": "Trickery",
+  "polymorph_any_object_divine": "Trickery",
+  "teleport_travel": "Travel",
+  "phase_door_travel": "Travel",
   "greater_teleport_travel": "Travel",
   "augury": "Clr",
   "barkskin": "Plant",

@@ -1,4 +1,7 @@
 import { describe, expect, it } from 'bun:test';
+import { join } from 'node:path';
+import { tmpdir } from 'node:os';
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { Met, type Life } from '../scripts/census/met';
 import { MetNight } from '../scripts/census/met-night';
 import { PageLacks } from '../scripts/census/page-lacks';
@@ -125,4 +128,19 @@ describe('what led lives meet, read every night', () => {
     expect(Met.beside(t.campaign, t.screen.people.map(p => p.id)).sort()).toEqual(['deer', 'deer', 'rhino']);
     expect(Met.beside(t.campaign, [])).toEqual([]);
   });
+});
+describe('the lives of a night', () => {
+  // Four of a country in one process, and four such at once, were more than a runner holds (OR-13695).
+  it('are read each in a process of its own, in their order, and none is left out unsaid', async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'kyrie-lives-')), script = join(dir, 'life.ts');
+    try {
+      writeFileSync(script, `const [moves, callings, seed] = process.argv.slice(2);
+        console.log(JSON.stringify({ life: seed + ' ' + callings.split('=')[1], moves, pid: process.pid }));`);
+      const lives = MetNight.lives(await MetNight.walked(script, '7')) as unknown as { life: string; pid: number }[];
+      expect(lives.map(l => l.life)).toEqual(MetNight.seeds.flatMap(seed => Met.callings.map(c => `${seed} ${c}`)));
+      expect(new Set(lives.map(l => l.pid)).size).toBe(lives.length);
+      writeFileSync(script, 'process.exit(process.argv[4] === \'kite\' ? 1 : (console.log(\'{}\'), 0));');
+      expect(await MetNight.walked(script, '7').then(() => 'read', String)).toMatch(/^Error: kite \w+'s life was not read/);
+    } finally { rmSync(dir, { recursive: true, force: true }); }
+  }, 30_000);
 });

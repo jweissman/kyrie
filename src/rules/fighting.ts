@@ -3,6 +3,7 @@ import type { Effect } from 'kyr-lang';
 import { Defenses, type Defense, type Mitigated } from './defenses';
 
 export interface WeaponProfile {
+  keen?: true; disruption?: { level: number; difficulty: number };
   instance?: string; enhancement?: number;
   id: string; name: string; damage: string; type: string; missile?: boolean; intercept?: boolean; natural?: boolean;
   // Light, medium or heavy: what a perk for a kind of weapon (a knight's heavy hand) reads; and what kind of weapon it
@@ -11,6 +12,8 @@ export interface WeaponProfile {
   // A lesser blow of a kind's routine (a dragon's claws beside its bite): its own dice, without the strength behind
   // the kind's own weapon, as the old games give a dragon's claws a die and its bite the weight.
   lesser?: boolean;
+  // A secondary natural attack made at the subject's own base attack bonus.
+  secondary?: true;
   // What its blow carries beside its damage type (silver, magic), for a defense it passes.
   tags?: string[];
   // false: its blow sets off nothing by its damage type (WeaponStats.triggers: an unarmed strike's).
@@ -18,7 +21,7 @@ export interface WeaponProfile {
   // What a blow of it carries when it lands (its kind's riders: a ghoul's bite paralyses).
   onHit?: Effect[];
   // A fixed routine's individual ascending attack bonus and signed damage bonus, not added to its scores.
-  attackBonus?: number;
+  attackBonus?: number; rend?: string;
   damageBonus?: number;
 }
 // What the attack roll reads about one combatant: level, effective scores, equipment and gathered modifiers.
@@ -82,7 +85,7 @@ export class Fighting {
     const fixed = attacker.weapon.attackBonus;
     return (fixed === undefined ? attacker.fixedToHit ?? this.statMod(missile ? attacker.dexterity : attacker.strength)
       : this.thac0(attacker.level) - 20 + fixed)
-      + (attacker.modifiers.toHit ?? 0) + (attacker.weapon.enhancement ?? 0);
+      + (attacker.modifiers.toHit ?? 0) + (attacker.weapon.enhancement ?? 0) - (attacker.weapon.secondary ? 5 : 0);
   }
   // What the die must reach. A block's to-hit is worked out against a person's armour class, 20 less the SRD's; a
   // beast's or monster's own is written 21 less it (FixedStatBlock), so a block's blow at a block needs one more.
@@ -185,7 +188,7 @@ export class Fighting {
   }
   private static touching(attacker: Combatant, defender: Combatant, ranged: boolean): [Combatant, Combatant] {
     return [{ ...attacker, weapon: { ...attacker.weapon, missile: ranged,
-      attackBonus: undefined, damageBonus: undefined, enhancement: undefined } },
+      attackBonus: undefined, secondary: undefined, damageBonus: undefined, enhancement: undefined } },
       { ...defender, armorAc: 0, hide: 0, modifiers: { ...defender.modifiers, force: 0, hide: 0 } }];
   }
   // Weapon damage after the die: a critical adds max(1, round(damage × 0.2 × max(1, ⌊level / 5⌋))), then the positive

@@ -100,7 +100,7 @@ describe('the SRD\'s feats, taken as perks', () => {
       ['wary_fighter', 'combat_expertise', 'fighting_warily']] as const) {
       const f = fight(feat), [traded, plain] = [f.act(ability), f.act('melee')];
       expect({ feat, laid: traded.laid, less: plain.toHit! - traded.toHit! })
-        .toEqual({ feat, laid: [`${stance} on wren`], less: 2 });
+        .toEqual({ feat, laid: [`${stance} on wren`, ...feat === 'hard_hitter' ? ['shred on foe'] : []], less: 2 });
     }
     expect([Content.statuses.swinging_hard!.modifiers, Content.statuses.fighting_warily!.modifiers])
       .toEqual([{ toHit: -2, bonusMeleeDamage: '2' }, { toHit: -2, ac: -2 }]);

@@ -1,6 +1,9 @@
+import { SavingThrows } from '../rules/saving-throws';
+import { FieldSpells } from '../rules/field-spells';
 import srd from '../../data/sources/srd35/spells.json';
 import concordance from '../../data/sources/srd35/concordance.json';
 import { Conditions } from '../ports/conditions';
+import { Targeting } from '../rules/targeting';
 import { Volley } from '../rules/volley';
 import { Amounts } from '../rules/amounts';
 import { Lasting } from '../rules/lasting';
@@ -52,15 +55,22 @@ export class SpellFidelity {
       ability = { ...ability, effects: CanonRuntime.ability(id, ability).effects };
     }
     const s = this.spells[key]!, level = this.listed(s, ability.spell!.tradition), r = SpellResolution;
-    const difficulty = r.dc(ability, s, level ?? ability.spell!.level);
+    // The flash is in front of one creature. The immediate globe bursts in a ten-foot radius.
+    // Both subjects are explicit in the body of the spell, beyond the Effect header.
+    const aim = s.name === 'Flare' ? { ...s, targets: 'One creature' }
+      : s.name === 'Freezing Sphere' ? { ...s, targets: '10-foot-radius burst' } : s;
+    // Grease's surface and Animate Rope's entanglement require Reflex in the body of the spell.
+    const resolution = ['Grease', 'Animate Rope'].includes(s.name) ? { ...s, save: 'Reflex negates' } : s;
+    const difficulty = r.dc(ability, resolution, level ?? ability.spell!.level);
     const fields = { level: this.level(ability, s), school: this.same(ability.spell!.school ?? '', s.school),
-      dice: this.dice(ability, s), type: this.type(ability, s), save: this.save(ability, s),
+      dice: this.dice(ability, s), type: this.type(ability, s), save: this.save(ability, resolution),
       dc: level === undefined && (difficulty.ours || difficulty.theirs)
         ? { verdict: 'differs' as const, ours: difficulty.ours, theirs: this.missingList(ability.spell!.tradition) }
         : this.measured(difficulty), attack: this.measured(r.attack(ability, s)),
       resist: this.resist(ability, s),
-      target: this.measured(r.target(id, ability, s)), duration: this.same(this.lasts(ability), this.theirs(s)) };
+      target: this.measured(r.target(id, ability, aim)), duration: this.same(this.lasts(ability), this.theirs(s)) };
     // These source headers defer to tables or combine an impact with a second damage roll.
+    if (s.name === 'True Strike') { fields.duration = this.nextAttack(ability); }
     if (s.name === 'Meteor Swarm') { this.meteors(ability, fields); }
     if (s.name === 'Power Word Stun' || s.name === 'Power Word Blind') {
       fields.duration = this.words(ability, s.name);
@@ -70,6 +80,13 @@ export class SpellFidelity {
       if (f?.verdict === 'differs') { fields[field as keyof typeof fields] = { verdict: 'converted', ours: rule, theirs: f.theirs }; }
     }
     return { id, srd: key, ...fields, grades: this.graded(id, ability, fields) };
+  }
+  // True Strike runs through the end of the next round or the first attack roll, whichever comes first.
+  private static nextAttack(a: Ability) {
+    const e = a.effects?.[0], clock = this.lasts(a);
+    const consumed = e?.kind === 'apply' && Conditions.of(e.status)?.hooks?.onAttackResolved?.some(h =>
+      h.kind === 'remove' && h.target === 'self' && h.status === e.status);
+    return this.same(consumed ? 'next attack or ' + clock : clock, 'next attack or 2/2/2/2 rounds');
   }
   // SRD 3.5, Power Word Blind and Power Word Stun. Compare all ranges including the last eligible HP.
   private static words(a: Ability, name: string) {
@@ -114,10 +131,10 @@ export class SpellFidelity {
   // The comparison list for the current spell-selection callings: the sorcerer's and wizard's, or the cleric's.
   // No other class or domain supplies a level to a list on which the spell does not appear.
   static listed(s: SrdSpell, tradition: 'arcane' | 'divine'): number | undefined {
-    return tradition === 'arcane' ? s.levels['Sor/Wiz'] : s.levels.Clr;
+    return tradition === 'arcane' ? s.levels['Sor/Wiz'] ?? s.levels.Wiz : s.levels.Clr;
   }
   private static missingList(tradition: 'arcane' | 'divine'): string {
-    return tradition === 'arcane' ? 'not on Sor/Wiz list' : 'not on Clr list';
+    return tradition === 'arcane' ? 'not on wizard list' : 'not on Clr list';
   }
   private static level(a: Ability, s: SrdSpell): Field {
     const listed = this.listed(s, a.spell!.tradition);
@@ -127,6 +144,9 @@ export class SpellFidelity {
   private static harm(a: Ability): Effect | undefined {
     const direct = a.effects?.find(e => ['damage', 'drain'].includes(e.kind)) ?? a.effects?.find(e => e.kind === 'heal');
     if (direct) { return direct; }
+    if (a.spell?.ignition && a.spell.onEntry && a.spell.zoneDuration) {
+      return { kind: 'damage', target: 'enemies', damageType: 'fire', amount: a.spell.ignition };
+    }
     // A reactive strike is measured per successful hit, like a ray. Its trigger needs separate play evidence.
     for (const e of a.effects ?? []) {
       if (e.kind !== 'apply') { continue; }
@@ -143,7 +163,8 @@ export class SpellFidelity {
     const partial = a.effects?.find(e => e.kind === 'kill' && e.survive);
     const e = this.harm(a) ?? (partial?.kind === 'kill' && partial.survive
       ? { kind: 'damage' as const, damageType: 'untyped', amount: partial.survive, target: partial.target } : undefined);
-    const theirs = s.damage ?? s.heal;
+    // Slay Living adds one per caster level to the damage left by a save (SRD, spells S).
+    const theirs = s.name === 'Slay Living' && s.damage ? { ...s.damage, plus: 'level' } : s.damage ?? s.heal;
     const ours = e && 'amount' in e ? this.levels.map(l => this.mean(e, l)).join('/') : '';
     return this.same(ours, theirs ? this.levels.map(l => this.srdMean(theirs, l)).join('/') : '');
   }
@@ -185,32 +206,69 @@ export class SpellFidelity {
         && death.save?.kind === 'fortitude';
       return this.same(sequence ? 'Will then Fortitude partial' : '', 'Will then Fortitude partial');
     }
+    const delayed = SavingThrows.delayed(a);
+    if (/^Will disbelief/i.test(s.save)) {
+      const disbelief = delayed === 'disbelief' || a.spell?.shadow && a.resist?.kind === 'will';
+      return this.same(disbelief ? 'will disbelief' : a.effects?.find(e => e.save)?.save?.kind ?? '', 'will disbelief');
+    }
     const m = s.save.match(/^(Fortitude|Reflex|Will) (half|negates|partial)/i);
-    const outcome = m && (m[2] === 'half' ? 'half' : 'negates');
+    const outcome = m && m[2]!.toLowerCase();
     const theirs = m ? `${Canon.rules.saveKinds[m[1]!.toLowerCase()]} ${outcome}` : '';
     const effect = a.effects?.find(e => 'save' in e && e.save) as { save?: { kind: string; success?: string } } | undefined;
-    const kind = a.resist?.kind ?? effect?.save?.kind, half = a.effects?.some(e => 'onResist' in e && e.onResist === 'half')
+    const kind = delayed === 'negates' ? 'will' : a.resist?.kind ?? effect?.save?.kind;
+    const half = a.effects?.some(e => 'onResist' in e && e.onResist === 'half')
       || effect?.save?.success === 'half';
-    const field = this.same(kind ? `${Canon.rules.saveKinds[kind]} ${half ? 'half' : 'negates'}` : '', theirs);
+    const saved = this.partial(a) ? 'partial' : half ? 'half' : 'negates';
+    const field = this.same(kind ? `${Canon.rules.saveKinds[kind]} ${saved}` : '', theirs);
     const named = kind && !a.resist && !SpellFidelity.plain.includes(kind);
-    return named && field.verdict === 'differs' && outcome === (half ? 'half' : 'negates')
+    return named && field.verdict === 'differs' && outcome === saved
       ? { verdict: 'converted', ours: `${kind} ${outcome}`, theirs } : field;
   }
+  // A partial save leaves a consequence. Half damage alone is distinct from half damage with
+  // a condition prevented, harm even on a save, or a lesser condition in place of a stronger one.
+  private static partial(a: Ability) {
+    const effects = a.effects ?? [];
+    if (effects.some(e => e.save && ('survive' in e && e.survive || e.save.lesser
+      || e.save.lesserStatus || e.save.harm))) { return true; }
+    return effects.some(e => e.kind === 'damage' && effects.some(other =>
+      other.kind === 'apply' && other.target === e.target && (a.resist
+        ? e.onResist === 'half' && other.onResist === 'negate'
+        : !e.save && !!other.save)));
+  }
   static readonly plain = ['fortitude', 'reflex', 'will', 'magic'];
-  // Whether it allows spell resistance (see SpellResistance): the SRD's "Yes" where the first thing it says is not
-  // harmless nor of objects only (Kyr's fight holds no objects), against the spell's own `resistance`.
+  // A harmless spell can encounter spell resistance when aimed at an unwilling creature.
   private static resist(a: Ability, s: SrdSpell): Field {
-    const theirs = /^yes\s*(;|$)/i.test(s.sr.trim()) ? 'yes' : '';
+    if (/^yes or no; see text/i.test(s.sr)) {
+      const conditional = a.spell?.willingAllies && a.spell.resistance && a.effects?.some(e => e.target === 'creature');
+      return this.same(conditional ? 'unwilling' : '', 'unwilling');
+    }
+    const optional = /^yes\s*\(harmless(?:, object)?\)/i.test(s.sr.trim()) && (a.effects?.some(e => e.target === 'creature')
+      || Targeting.positive(a.effects ?? []));
+    const theirs = optional || /^yes\s*(;|$)/i.test(s.sr.trim()) ? 'yes' : '';
     return this.same(a.spell?.resistance ? 'yes' : '', theirs);
   }
   // How long what it lays lasts, at the same four casting levels as harm. The former census called every duration
   // of twenty rounds or more `long`, falsely making a minute, ten minutes and an hour the same spell duration.
   private static lasts(a: Ability): string {
+    const field = a.world && a.spell?.field;
+    if (field) {
+      if (typeof field.duration === 'string') { return field.duration; }
+      if (FieldSpells.uses(field, 1) !== undefined) {
+        return this.levels.map(level => FieldSpells.uses(field, level)).join('/') + ' uses';
+      }
+      return this.duration(this.levels.map(level => 10 * FieldSpells.minutes(field, level)));
+    }
     const zone = a.spell?.zoneDuration;
-    if (zone) { return this.duration(this.levels.map(level => Lasting.at(zone, level))); }
+    if (zone) {
+      const rounds = this.duration(this.levels.map(level => Lasting.at(zone, level)));
+      return a.spell?.concentrate ? 'concentration + ' + rounds : rounds;
+    }
     const sustain = a.spell?.sustain;
     if (typeof sustain === 'object') { return this.duration(this.levels.map(level => Lasting.at(sustain, level))); }
     if (sustain) { return `concentration (up to ${sustain} rounds)`; }
+    // An instantaneous cast can leave a condition with its own clock. Dispel and Extend
+    // already distinguish the two. Keep an explicitly dispellable effect under review.
+    if (a.spell?.instantaneous && !a.effects?.some(e => e.kind === 'apply' && e.dispellable)) { return 'instant'; }
     // The ray drains immediately. Its alternate gift to an undead ally has its own clock.
     if (a.effects?.[0]?.kind === 'enervate') { return 'instant'; }
     const laid = a.effects?.find(e => e.kind === 'apply' || e.kind === 'summon' && e.duration !== undefined);
@@ -228,12 +286,21 @@ export class SpellFidelity {
     // Acid Arrow deals its first round on impact. Only the following rounds live on the target.
     const impact = laid.kind === 'apply' && laid.status === 'acid_clinging'
       && a.effects?.some(e => e.kind === 'damage' && e.damageType === 'acid') ? 1 : 0;
-    return this.duration(this.levels.map(level => impact + each * Lasting.at(duration, level)));
+    const rounds = this.duration(this.levels.map(level => impact + each * Lasting.at(duration, level)));
+    return a.spell?.concentrate ? 'concentration + ' + rounds : rounds;
   }
   private static theirs(s: SrdSpell): string {
     const d = s.duration.toLowerCase().replace(/^until expended or /, '');
+    const tail = /^concentration\s*\+\s*(\d+) (rounds?|hours?)(\/\s*level)?(?: \(d\))?$/.exec(d);
+    if (tail) {
+      const rounds = Number(tail[1]) * (tail[2]!.startsWith('hour') ? 600 : 1);
+      return 'concentration + ' + this.duration(this.levels.map(level => rounds * (tail[3] ? level : 1)));
+    }
     // The duration table defers to the body of Maze (SRD 3.5, spells-m-o, Maze).
     if (s.name === 'Maze' && d === 'see text') { return 'up to 100 rounds, intelligence DC 20 each turn'; }
+    if (d === 'one usage per two levels') {
+      return this.levels.map(level => Math.floor(level / 2)).join('/') + ' uses';
+    }
     const rolled = /^(\d+d\d+(?:\+\d+)?) rounds/.exec(d);
     if (rolled) { return rolled[1] + ' rounds'; }
     if (d.startsWith('instantaneous')) { return 'instant'; }

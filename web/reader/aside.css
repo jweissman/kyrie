@@ -73,6 +73,24 @@
 .aside-how > * { display: block; }
 .aside-how b { font-weight: 600; color: var(--ivory); }
 
+/* Two or more, together in the round's place (AsideView.Party): as wide as the aside is, and gone into its own dark over
+   their words: the names in one line, how much is left of whoever is hurt, and what they are. */
+.aside .aside-party .together { --stand: clamp(150px, 25 * var(--vh) / 100, 230px); --feet: calc(var(--stand) * .84);
+  --least: 66px; --row: calc(var(--feet) + 82px); --room: calc(var(--aside-w) - 8px); --ground: #0F1014; margin: 0 -24px;
+  background: none; }
+:root[data-aside="over"] .aside .aside-party .together { --room: calc(min(var(--vw), 420px) - 8px); }
+.aside .aside-party .together::after { inset: 0 0 auto; height: calc(var(--stand) * 1.2);
+  background: linear-gradient(180deg, transparent 38%, color-mix(in srgb, var(--ground) 75%, transparent) 58%,
+    var(--ground) 70%); }
+.aside .aside-party .together .fighter > .about { align-self: start; margin-top: var(--feet);
+  grid-template: "name" auto "bar" 5px "line" auto / minmax(0, 1fr); }
+.aside .aside-party .fighter > .aside-who { grid-area: 1 / 1; position: relative; z-index: 5; }
+.aside .aside-party .fighter > button.aside-who:focus-visible { box-shadow: inset 0 0 0 2px var(--ivory); }
+.aside-party .fighter:has(> button.aside-who:hover) .n b { text-decoration: underline; text-underline-offset: 3px; }
+.aside-party .fighter.down > .face img { filter: grayscale(1) brightness(.5); }
+.aside-ill { display: flex; flex-wrap: wrap; gap: 0 10px; margin-top: 8px; font: var(--type-note); }
+.aside-ill b { font-weight: 600; }
+
 /* The rest of them, a row each, their likeness small: the same ring, what they are under their name, and how they are at
    the right. */
 .aside-company { display: grid; gap: 10px; margin-top: 16px !important; }

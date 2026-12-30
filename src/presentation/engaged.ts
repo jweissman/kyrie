@@ -59,7 +59,10 @@ export class Engaged {
       ...fight ? {} : { things: screen.things.map(t => threats.has(t.id) ? t : { ...t, acts: this.acts(t.acts, at) }),
         exits: screen.exits.map(e => ({ ...e, acts: e.acts.filter(a => this.going(a) || this.names(a, at)) })) },
       items: screen.items.map(i => ({ ...i, acts: i.acts.filter(a => (fight && this.light(a)) || this.names(a, at)) })),
-      party: screen.party.map(m => ({ ...m, acts: this.acts(m.acts, at) })),
+      // A spell of light is a light as a torch is: in the dark of the haulage hall, warned off, a company whose mage
+      // had Light to cast had been told that it had none, and nothing led on (OR-13664).
+      party: screen.party.map(m => ({ ...m, acts: [...fight ? m.acts.filter(a => a.light) : [],
+        ...this.acts(fight ? m.acts.filter(a => !a.light) : m.acts, at)] })),
       unplaced: this.acts(screen.unplaced, at),
       ...screen.aims ? { aims: screen.aims.map(({ follow: _f, ...a }) => a) } : {},
       destinations: [], roads: [], around: [], mapped: [], quarters: [] };

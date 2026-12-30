@@ -1261,6 +1261,7 @@
   "sitting-atalanta",
   "sitting-athena",
   "sitting-atropos",
+  "sitting-badb",
   "sitting-balladeer",
   "sitting-bannerman",
   "sitting-bard",
@@ -1268,6 +1269,7 @@
   "sitting-beauty",
   "sitting-bianca",
   "sitting-bradamante",
+  "sitting-brigid",
   "sitting-calliope",
   "sitting-captain",
   "sitting-cassandra",
@@ -1293,6 +1295,7 @@
   "sitting-crossbowwoman",
   "sitting-daedalus",
   "sitting-dancer",
+  "sitting-danu",
   "sitting-demeter",
   "sitting-dike",
   "sitting-diomedes",
@@ -1312,12 +1315,14 @@
   "sitting-emilia",
   "sitting-engineer",
   "sitting-erato",
+  "sitting-eris",
   "sitting-eunomia",
   "sitting-euphrosyne",
   "sitting-euterpe",
   "sitting-explorer",
   "sitting-factor",
   "sitting-faith",
+  "sitting-fand",
   "sitting-follower",
   "sitting-fortitude",
   "sitting-galahad",
@@ -1334,6 +1339,7 @@
   "sitting-hades",
   "sitting-halberdier",
   "sitting-healer",
+  "sitting-hecate",
   "sitting-hector",
   "sitting-hecuba",
   "sitting-helen",
@@ -1348,6 +1354,7 @@
   "sitting-homilist",
   "sitting-hope",
   "sitting-humility",
+  "sitting-huntress",
   "sitting-imogen",
   "sitting-innocence",
   "sitting-isabella",
@@ -1371,6 +1378,7 @@
   "sitting-love",
   "sitting-lover",
   "sitting-lyrist",
+  "sitting-macha",
   "sitting-marshal",
   "sitting-megaera",
   "sitting-melancholy",
@@ -1388,6 +1396,7 @@
   "sitting-morgan",
   "sitting-music",
   "sitting-narcissus",
+  "sitting-nemain",
   "sitting-nerissa",
   "sitting-nestor",
   "sitting-nobility",
@@ -2030,6 +2039,7 @@
   "sitting-atalanta",
   "sitting-athena",
   "sitting-atropos",
+  "sitting-badb",
   "sitting-balladeer",
   "sitting-bannerman",
   "sitting-bard",
@@ -2037,6 +2047,7 @@
   "sitting-beauty",
   "sitting-bianca",
   "sitting-bradamante",
+  "sitting-brigid",
   "sitting-calliope",
   "sitting-captain",
   "sitting-cassandra",
@@ -2062,6 +2073,7 @@
   "sitting-crossbowwoman",
   "sitting-daedalus",
   "sitting-dancer",
+  "sitting-danu",
   "sitting-demeter",
   "sitting-dike",
   "sitting-diomedes",
@@ -2081,12 +2093,14 @@
   "sitting-emilia",
   "sitting-engineer",
   "sitting-erato",
+  "sitting-eris",
   "sitting-eunomia",
   "sitting-euphrosyne",
   "sitting-euterpe",
   "sitting-explorer",
   "sitting-factor",
   "sitting-faith",
+  "sitting-fand",
   "sitting-follower",
   "sitting-fortitude",
   "sitting-galahad",
@@ -2103,6 +2117,7 @@
   "sitting-hades",
   "sitting-halberdier",
   "sitting-healer",
+  "sitting-hecate",
   "sitting-hector",
   "sitting-hecuba",
   "sitting-helen",
@@ -2117,6 +2132,7 @@
   "sitting-homilist",
   "sitting-hope",
   "sitting-humility",
+  "sitting-huntress",
   "sitting-imogen",
   "sitting-innocence",
   "sitting-isabella",
@@ -2140,6 +2156,7 @@
   "sitting-love",
   "sitting-lover",
   "sitting-lyrist",
+  "sitting-macha",
   "sitting-marshal",
   "sitting-megaera",
   "sitting-melancholy",
@@ -2157,6 +2174,7 @@
   "sitting-morgan",
   "sitting-music",
   "sitting-narcissus",
+  "sitting-nemain",
   "sitting-nerissa",
   "sitting-nestor",
   "sitting-nobility",
@@ -2890,6 +2908,7 @@
   "sitting-atalanta": "woman|young|labouring|early|30",
   "sitting-athena": "woman|adult|learned|early|29",
   "sitting-atropos": "woman|old|religious|early|36",
+  "sitting-badb": "woman|old|religious|early|37",
   "sitting-balladeer": "woman|young|player|early|35",
   "sitting-bannerman": "woman|adult|martial|early|33",
   "sitting-bard": "man|old|artist|early|32",
@@ -2897,6 +2916,7 @@
   "sitting-beauty": "woman|young|high|early|24",
   "sitting-bianca": "woman|young|high|early|40",
   "sitting-bradamante": "woman|young|martial|early|32",
+  "sitting-brigid": "woman|adult|religious|early|33",
   "sitting-calliope": "woman|adult|artist|early|29",
   "sitting-captain": "man|adult|martial|early|44",
   "sitting-cassandra": "woman|adult|middling|early|38",
@@ -2922,6 +2942,7 @@
   "sitting-crossbowwoman": "woman|adult|martial|early|42",
   "sitting-daedalus": "man|old|middling|early|30",
   "sitting-dancer": "woman|young|player|early|42",
+  "sitting-danu": "woman|old|high|early|34",
   "sitting-demeter": "woman|adult|labouring|early|31",
   "sitting-dike": "woman|young|learned|early|30",
   "sitting-diomedes": "man|adult|martial|early|30",
@@ -2941,12 +2962,14 @@
   "sitting-emilia": "woman|adult|middling|early|37",
   "sitting-engineer": "man|adult|learned|early|47",
   "sitting-erato": "woman|young|artist|early|31",
+  "sitting-eris": "woman|young|player|early|35",
   "sitting-eunomia": "woman|old|learned|early|39",
   "sitting-euphrosyne": "woman|young|player|early|29",
   "sitting-euterpe": "woman|young|player|early|30",
   "sitting-explorer": "man|old|middling|early|31",
   "sitting-factor": "woman|young|middling|early|29",
   "sitting-faith": "woman|young|learned|early|24",
+  "sitting-fand": "woman|young|high|early|31",
   "sitting-follower": "woman|adult|labouring|early|40",
   "sitting-fortitude": "woman|adult|labouring|early|22",
   "sitting-galahad": "man|young|martial|early|28",
@@ -2963,6 +2986,7 @@
   "sitting-hades": "man|old|learned|early|32",
   "sitting-halberdier": "man|adult|martial|early|40",
   "sitting-healer": "woman|old|middling|early|36",
+  "sitting-hecate": "woman|old|religious|early|37",
   "sitting-hector": "man|adult|martial|early|28",
   "sitting-hecuba": "woman|old|high|early|35",
   "sitting-helen": "woman|young|high|early|29",
@@ -2977,6 +3001,7 @@
   "sitting-homilist": "woman|young|middling|early|38",
   "sitting-hope": "woman|young|labouring|early|26",
   "sitting-humility": "woman|adult|labouring|early|28",
+  "sitting-huntress": "woman|young|labouring|early|32",
   "sitting-imogen": "woman|young|middling|early|39",
   "sitting-innocence": "woman|child|middling|early|29|10-13",
   "sitting-isabella": "woman|young|religious|early|39",
@@ -3000,6 +3025,7 @@
   "sitting-love": "man|adult|religious|early|20",
   "sitting-lover": "woman|young|middling|early|30",
   "sitting-lyrist": "man|old|player|early|32",
+  "sitting-macha": "woman|adult|martial|early|29",
   "sitting-marshal": "woman|old|martial|early|28",
   "sitting-megaera": "woman|young|labouring|early|35",
   "sitting-melancholy": "man|young|learned|early|33",
@@ -3017,6 +3043,7 @@
   "sitting-morgan": "woman|adult|learned|early|32",
   "sitting-music": "woman|young|player|early|30",
   "sitting-narcissus": "man|young|middling|early|38",
+  "sitting-nemain": "woman|young|religious|early|38",
   "sitting-nerissa": "woman|young|middling|early|39",
   "sitting-nestor": "man|old|learned|early|34",
   "sitting-nobility": "man|adult|high|early|17",
@@ -3267,6 +3294,11 @@
    "shows": "old white-haired woman in a brown veil, a black gown and a dark red cloak, seated, a thread in one hand and shears in the other, looking down to the left",
    "gaze": "left"
   },
+  "sitting-badb": {
+   "callings": "seer soothsayer wise-woman crone witch oracle sibyl diviner layer-out grave-keeper mourner birdkeeper hedge-witch herb-wife storyteller grandmother widow beggar",
+   "shows": "old grey-haired woman, her loose hair under a dark blue hood, in a plum gown and a dark blue cloak, seated, a crow at her wrist, looking straight out",
+   "gaze": "viewer"
+  },
   "sitting-balladeer": {
    "callings": "balladeer singer songwriter musician minstrel lutenist player performer entertainer troubadour busker barmaid innkeeper poet muse chorister",
    "shows": "young woman with brown curls in a cream headcloth, a wine-red gown and an ochre shawl, seated, playing a lute and singing, looking off to the right",
@@ -3301,6 +3333,11 @@
    "callings": "soldier knight guard guardsman guardswoman sellsword mercenary captain sergeant corporal lieutenant champion duellist paladin templar crusader cavalier lancer warrior fighter defender squire man-at-arms master-at-arms halberdier watchman ensign avenger fencing-master",
    "shows": "young woman with dark hair in a white headcloth and a gold band, a dark red gown with steel armour at the shoulder, the arm and the hip, standing, her face side on, looking to the left",
    "gaze": "left"
+  },
+  "sitting-brigid": {
+   "callings": "priestess healer midwife poet bard smith brewer lamp-lighter lamplighter abbess nurse teacher hostess innkeeper alewife baker potter herbalist keeper",
+   "shows": "red-haired woman in a white gown, a green girdle and a red mantle, seated, a small brass lamp in her hand, looking out with a faint smile",
+   "gaze": "viewer"
   },
   "sitting-calliope": {
    "callings": "poet orator storyteller speaker laureate songwriter playwright rhetorician chronicler prima-donna tragedian writer author teacher philosopher prophetess",
@@ -3427,6 +3464,11 @@
    "shows": "dark-skinned young woman with her curls pinned up in a white blouse, a red skirt and a violet sash, dancing, an arm raised, looking down to the left",
    "gaze": "left"
   },
+  "sitting-danu": {
+   "callings": "queen matriarch elder grandmother mother priestess abbess midwife councillor alderwoman judge landlady goodwife farmer founder lady healer wise-woman",
+   "shows": "old brown-skinned woman with grey curls under an olive mantle, in a white gown, seated, her hands laid one over the other, looking straight out",
+   "gaze": "viewer"
+  },
   "sitting-demeter": {
    "callings": "farmer mother widow wife goodwife woman cowherd shepherd herdsman goatherd drover harvester gleaner thresher ploughman peasant laborer labourer orchardist gardener beekeeper bee-wife honey-woman miller baker salter salt-boiler dairywoman reeve ebb-reeve foreman cook hedger thatcher",
    "shows": "dark-haired woman going grey, in a white headcloth and collar, a plum jacket and a brown skirt, seated, her hands on her knees, looking down heavily",
@@ -3522,6 +3564,11 @@
    "shows": "dark-haired young woman in a pale gown and a plum mantle, seated, a lyre on her knee, looking down at it",
    "gaze": "right"
   },
+  "sitting-eris": {
+   "callings": "actress player gambler thief spy courtesan fruit-seller adventuress enchantress trickster swindler smuggler fortune-teller charm-seller orchardist mistress",
+   "shows": "red-haired young woman in a dark red gown, bare at the shoulders, and a brown shawl, seated, a golden apple held out, looking out over her shoulder with a slight smile",
+   "gaze": "viewer"
+  },
   "sitting-eunomia": {
    "callings": "archivist registrar clerk book-keeper bookkeeper secretary magistrate steward councillor alderwoman accountant treasurer librarian lawyer teacher administrator schoolmistress abbess",
    "shows": "old brown-skinned woman with grey hair gathered up in a grey gown and an ochre mantle, seated, setting papers in order, looking down at them",
@@ -3550,6 +3597,11 @@
   "sitting-faith": {
    "callings": "scholar student pupil acolyte novice postulant curate chaplain priest priestess deacon preacher lector cantor chorister theologian astronomer mathematician translator scribe clerk copyist archivist librarian apprentice pilgrim votary convert researcher physician",
    "shows": "young brown-skinned woman with black curls in a dark blue velvet cap edged in white, a white collar, a dark blue gown and a rose skirt, seated, a hand at her collar, looking up",
+   "gaze": "right"
+  },
+  "sitting-fand": {
+   "callings": "lady noblewoman enchantress boatwoman fisher wanderer singer mystic seer dreamer pilgrim novice priestess lover widow maid diviner ferrywoman",
+   "shows": "pale dark-haired young woman in a grey-blue gown and a grey violet shawl, standing, one hand held out, looking up to the right",
    "gaze": "right"
   },
   "sitting-follower": {
@@ -3632,6 +3684,11 @@
    "shows": "old grey-haired woman in a white headcloth and a plum gown, a brown shawl over one shoulder, seated, looking down to the right",
    "gaze": "right"
   },
+  "sitting-hecate": {
+   "callings": "witch sorceress enchantress oracle gatekeeper gate-keeper key-keeper keykeeper keeper doorkeeper porter warden housekeeper jailer priestess seer diviner midwife apothecary herbalist crossroads-keeper",
+   "shows": "brown-skinned woman going grey, her braided hair under a dark blue veil, in a plum gown and a blue mantle, seated, a key in her hand, looking down to the right",
+   "gaze": "right"
+  },
   "sitting-hector": {
    "callings": "soldier guard guardsman sergeant corporal commander champion knight marshal lieutenant officer mercenary sellsword warrior fighter defender gladiator man-at-arms master-at-arms halberdier warden watchman door-ward gatekeeper lookout veteran",
    "shows": "dark-bearded man in a coat of bronze scales, a grey tunic and an olive cloak, standing, seen from behind, a spear in one hand and a round shield in the other, looking back over his shoulder",
@@ -3700,6 +3757,11 @@
   "sitting-humility": {
    "callings": "servant laundress washerwoman housekeeper cook cleaner caretaker porter nurse midwife seamstress mender potter basket-maker candle-maker candlemaker chandler gardener gravedigger sexton lay-sister almswoman pilgrim fisher gatherer herb-wife herbwife charcoal-burner collier woodcutter weaver woman goodwife wife widow",
    "shows": "brown-skinned woman with dark curls in a grey-white cap banded in blue, a broad white collar, a plum bodice with dark brown sleeves and a brown skirt, standing, her fingers in her open palm, looking down",
+   "gaze": "right"
+  },
+  "sitting-huntress": {
+   "callings": "huntress hunter archer bowwoman ranger scout trapper tracker forester gamekeeper guide pathfinder bowyer fletcher falconer runner woodcutter",
+   "shows": "young woman with dark hair gathered up, in a green tunic, a leather belt and a cream mantle, standing, a bow in her hand, looking off to the right",
    "gaze": "right"
   },
   "sitting-imogen": {
@@ -3817,6 +3879,11 @@
    "shows": "old man with grey curls and a grey beard in a red cap, a dark blue coat with an ochre collar and worked cuffs and a dark red robe, seated, a small lyre on his knee, looking down at it",
    "gaze": "right"
   },
+  "sitting-macha": {
+   "callings": "horse-keeper horsewoman groom rider horse-trader horse-breeder ostler captain warrior chieftain war-leader fighter soldier drover farmer reeve charioteer carter mother",
+   "shows": "red-haired woman, her hair in a long braid, in a green gown and an ochre mantle pinned with a brooch, standing, a rein in her hand, looking off to the right",
+   "gaze": "right"
+  },
   "sitting-marshal": {
    "callings": "marshal general commander castellan constable governor warden captain admiral officer sheriff regent veteran matriarch master-at-arms drill-master",
    "shows": "old woman with short white hair in a steel breastplate, a grey cloak and a wine-red sash, standing, a baton in her hand, looking out",
@@ -3901,6 +3968,11 @@
    "callings": "model actor player dancer suitor lover sweetheart barber perfumer mirror-maker glassmaker glassblower goldsmith jeweller jeweler aristocrat dandy libertine heir gambler page diviner convalescent artist painter sculptor poet",
    "shows": "young man with dark curls in a white shirt with a gold hem, a grey-green cloak and a red-brown skirt of cloth, seated, a round brass mirror in his hand, looking down into it",
    "gaze": "right"
+  },
+  "sitting-nemain": {
+   "callings": "seer prophetess mystic diviner oracle witch outcast exile refugee fugitive mourner widow wanderer singer medium dreamer",
+   "shows": "pale young woman with loose black hair, in a dark red gown and a brown mantle, seated, a hand lifted, looking back to the left",
+   "gaze": "left"
   },
   "sitting-nerissa": {
    "callings": "companion lady-in-waiting clerk maid notary hostess gossip matchmaker secretary gentlewoman barmaid storyteller shopkeeper servant",
@@ -4817,6 +4889,7 @@
   "sitting-atalanta": "labouring",
   "sitting-athena": "learned",
   "sitting-atropos": "religious",
+  "sitting-badb": "religious",
   "sitting-balladeer": "player",
   "sitting-bannerman": "martial",
   "sitting-bard": "artist",
@@ -4824,6 +4897,7 @@
   "sitting-beauty": "high",
   "sitting-bianca": "high",
   "sitting-bradamante": "martial",
+  "sitting-brigid": "religious",
   "sitting-calliope": "artist",
   "sitting-captain": "martial",
   "sitting-cassandra": "middling",
@@ -4849,6 +4923,7 @@
   "sitting-crossbowwoman": "martial",
   "sitting-daedalus": "middling",
   "sitting-dancer": "player",
+  "sitting-danu": "high",
   "sitting-demeter": "labouring",
   "sitting-dike": "learned",
   "sitting-diomedes": "martial",
@@ -4868,12 +4943,14 @@
   "sitting-emilia": "middling",
   "sitting-engineer": "learned",
   "sitting-erato": "artist",
+  "sitting-eris": "player",
   "sitting-eunomia": "learned",
   "sitting-euphrosyne": "player",
   "sitting-euterpe": "player",
   "sitting-explorer": "middling",
   "sitting-factor": "middling",
   "sitting-faith": "learned",
+  "sitting-fand": "high",
   "sitting-follower": "labouring",
   "sitting-fortitude": "labouring",
   "sitting-galahad": "martial",
@@ -4890,6 +4967,7 @@
   "sitting-hades": "learned",
   "sitting-halberdier": "martial",
   "sitting-healer": "middling",
+  "sitting-hecate": "religious",
   "sitting-hector": "martial",
   "sitting-hecuba": "high",
   "sitting-helen": "high",
@@ -4904,6 +4982,7 @@
   "sitting-homilist": "middling",
   "sitting-hope": "labouring",
   "sitting-humility": "labouring",
+  "sitting-huntress": "labouring",
   "sitting-imogen": "middling",
   "sitting-innocence": "middling",
   "sitting-isabella": "religious",
@@ -4927,6 +5006,7 @@
   "sitting-love": "religious",
   "sitting-lover": "middling",
   "sitting-lyrist": "player",
+  "sitting-macha": "martial",
   "sitting-marshal": "martial",
   "sitting-megaera": "labouring",
   "sitting-melancholy": "learned",
@@ -4944,6 +5024,7 @@
   "sitting-morgan": "learned",
   "sitting-music": "player",
   "sitting-narcissus": "middling",
+  "sitting-nemain": "religious",
   "sitting-nerissa": "middling",
   "sitting-nestor": "learned",
   "sitting-nobility": "high",

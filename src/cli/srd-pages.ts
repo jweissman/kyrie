@@ -179,6 +179,10 @@ export class SrdPages {
         duration: SrdPages.said(ps, 'Duration'), save: SrdPages.said(ps, 'Saving Throw'),
         sr: SrdPages.said(ps, 'Spell Resistance'), attack: 'none' };
       Object.assign(spell, this.harm(body, spell.descriptors), { attack: SrdPages.aimed(body, spell) });
+      // A list of weaker creatures in the spell body overrides a single arrival inherited from the first spell.
+      if (!spell.targets && /1d[34](?:\+1)? creatures of the same kind/i.test(body)) {
+        spell.targets = 'One or more summoned creatures';
+      }
       const cap = body.match(/maximum number of hit points restored to each creature is (\d+)/i);
       if (cap) { spell.healingLimit = cap[1]!; }
       const like = body.match(/(?:functions|works) like ([a-z’' ]+?)(?:,| except|\.)/i)?.[1];
@@ -233,13 +237,18 @@ export class SrdPages {
   // How it is aimed: by the sentences that say a touch attack is made (not one that hits an opening a burst is sent
   // through, as Fireball's bead may), by being a ray, or by being a touch that harms (the SRD's touch spells in
   // combat). Touch range alone is no attack: a cure, harmless, is touched, not struck.
-  static aimed(body: string, spell: Pick<Spell, 'targets' | 'range' | 'save'>): Spell['attack'] {
+  static aimed(body: string, spell: Pick<Spell, 'targets' | 'range' | 'save'> & { sr?: string }): Spell['attack'] {
     const said = body.split(/(?<=\.)\s+/)
       .filter(t => /touch attack/i.test(t) && !/opening|passage|arrow slit/i.test(t));
     if (/\bray/i.test(spell.targets) || said.some(t => /ranged touch attack/i.test(t))) { return 'ranged touch'; }
-    const harms = /^touch/i.test(spell.range) && !/harmless/i.test(spell.save)
-      && !/^object touched$/i.test(spell.targets) && /damage|negative energy|penalty to Armor Class/i.test(body);
-    return harms || said.some(t => /melee touch attack/i.test(t)) ? 'melee touch' : 'none';
+    if (said.some(t => /melee touch attack/i.test(t))) { return 'melee touch'; }
+    if (!/^touch/i.test(spell.range) || /harmless/i.test(spell.save) || /harmless/i.test(spell.sr ?? '')
+      || /^(willing |dead |object touched$)/i.test(spell.targets)) { return 'none'; }
+    // A hostile touch can impose a curse or a disease without dealing damage. Sanctuary's save
+    // belongs to a later attacker, so require resistance on the touched creature as well.
+    const hostile = /^(living )?creature touched$/i.test(spell.targets) && spell.sr === 'Yes'
+      && /^(Fortitude|Will) negates/i.test(spell.save);
+    return hostile || /damage|negative energy|penalty to Armor Class/i.test(body) ? 'melee touch' : 'none';
   }
   static said(ps: string[], label: string): string {
     return ps.find(p => p.startsWith(`${label}:`))?.slice(label.length + 1).trim() ?? '';

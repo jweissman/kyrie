@@ -77,9 +77,9 @@ export class AimMeanwhile {
     if (!home) { return undefined; }
     return this.sent(aim, told, home.step, this.look(said, home.name));
   }
-  // The hands, or the rooms unseen.
+  // The hands; home in a town, other work in hand (homework); or the rooms unseen.
   private static sooner(aim: AimCase, told: Aimed, said: string): Said | undefined {
-    return this.hands(aim, told, { said }) ?? this.unseen(aim, told, said);
+    return this.hands(aim, told, { said }) ?? this.homework(aim, told, said) ?? this.unseen(aim, told, said);
   }
   // What of these is worth doing before a fight led into last of all (AimInstead.first): with none, that is led.
   static before(aim: AimCase, told: Said): Said | undefined {
@@ -164,7 +164,7 @@ export class AimMeanwhile {
     return (at.hands ? this.hands(aim, told, at) ?? this.homework(aim, told, at.said) ?? this.unseen(aim, told, at.said)
       : at.through && this.nowhere(aim, told, true)) || told;
   }
-  private static homework({ campaign, screen }: AimCase, told: Said, said: string): Said | undefined {
+  private static homework({ campaign, screen }: AimCase, told: Aimed, said: string): Said | undefined {
     const home = screen.path.some(p => p.kind === 'settlement') && !screen.path.some(p => p.kind === 'site');
     const other = home ? HeldLead.instead(campaign, screen) : undefined;
     return other && { ...told, ...this.taking(other, told, said) };

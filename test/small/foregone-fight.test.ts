@@ -177,7 +177,7 @@ describe('a foregone fight', () => {
     expect(asked).toBeWithin(1, 6);
     expect(said.filter(l => l.includes('of the bone-house') || l.startsWith('What it cost'))).toEqual([]);
     expect(said).toContain('The dead cat stands against you.');
-    expect(said).toContain("Ash's rites of the dead: rotting cats are the worse for radiant harm.");
+    expect(said).toContain("Ash's rites of the dead: risen cats are the worse for radiant harm.");
     expect(said).toContain('The fight is won over the dead cat without a wound.');
     // Told of somewhere else, by all of its name.
     expect([Fought.called(t.campaign), BandNames.of(t.campaign)].map(m => [...m.values()].find(n => n.includes('cat'))))

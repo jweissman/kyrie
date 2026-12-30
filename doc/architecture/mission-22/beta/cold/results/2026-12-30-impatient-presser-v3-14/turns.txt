@@ -1,0 +1,168 @@
+> look
+> shot
+> press #1
+> press #1
+> press #2
+> press #1
+> press #1
+> press #1
+> look
+> press #1
+> press #1
+> press #1
+> press #1
+> press #1
+> press #1
+> press #1
+> shot
+> press #1
+> press #1
+> press #1
+> press #1
+> press #1
+> press #1
+> press #1
+> press #1
+> press #1
+> press #1
+> press Something else
+> press #1
+> press #1
+> press Out to the church
+> press Ask about your sister
+> press To the gate of Brookhold
+> shot
+> press #1
+> press #2
+> press #2
+> press Trade
+> press #1
+> press A torch
+> press A torch
+> press More
+> press A coil of rope
+> press More
+> press More
+> press Bandages
+> press More
+> press More
+> press Back to talking
+> press To the founder's vault
+> press #1
+> press To the founder's vault
+> press #1
+> press Talk to Avice
+> press Ask about your sister
+> press Into the old cisterns
+> press Collect a lantern
+> press To the gate-hall
+> press To the reading-room
+> press gather up the coins
+> press Attack the bats
+> press Engage
+> press Company, strike
+> shot
+> press Strike with the battleaxe
+> press Company, strike
+> press Go on
+> press Something else
+> press Tend yourself
+> press #1
+> press Gather up the coins
+> press Look closely
+> press Down to the foot
+> press Engage
+> press Company, strike
+> press Strike with
+> press Strike with
+> press Company, strike
+> press Go on
+> press Something else
+> press Talk to Tibb
+> press Ask him to come
+> press Out to the church
+> press Light a torch
+> press Back to the gate-hall
+> press Back to the doorway
+> press Out to the church
+> press Giles: whether
+> press Ask about your sister
+> press Ask Giles Reeve to go on
+> press Ask Giles Reeve to go on
+> press Ask Giles to join
+> press Resolve to bring
+> press To Alarion's house
+> press To Alarion's house
+> shot
+> press Something else
+> press Claim from Alarion
+> press Talk to Alarion
+> press Something else
+> press Trade
+> press More
+> press A minor potion
+> press A prepared yarrow
+> press Back to talking
+> press Ask what the old folk
+> press Ask Alarion to go on
+> press Leave it there
+> press To the church of Lugh, for a bed
+> press Take a pallet
+> press Read Giles Reeve the letter as it stands
+> press Down to the head of the stair
+> press Goda Crane: light a candle
+> press Go on to the head
+> press Attack the eels
+> press Engage
+> press Company, strike
+> press Strike with the battleaxe
+> press Eel 2
+> press Company, strike
+> press Go on
+> press Collect a tiny
+> press The coffer
+> press Go on to the head
+> press Write a word
+> press Write a word
+> press Engage
+> press Company, strike
+> press Company, strike
+> press Strike with the battleaxe
+> press #2
+> press Company, strike
+> press Strike with the battleaxe
+> press Go on
+> press Something else
+> press Talk to the gnolls
+> press Ask the gnolls to go
+> press Gather up the coins
+> press Something else
+> press More to do here
+> press Back
+> press Yourself
+> press Your character
+> press What Agnes carries
+> press More
+> press A letter from your sister
+> press Read
+> press Back
+> press More
+> press More
+> press A prepared yarrow
+> press Use on yourself
+> press Back
+> press Back to the scene
+> press Go on to the head
+> shot
+> press Ask the gate-fishers
+> press Ask the gate-fishers
+> press Attack the gate-fishers
+> press Attack the gate-fishers
+> press Engage
+> press Company, strike
+> press Fight on
+> press Company, strike
+> press Fight on
+> look
+> press Go on
+> press Something else

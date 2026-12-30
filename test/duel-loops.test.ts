@@ -8,9 +8,10 @@ import { Callings } from '../src/ports/callings';
 // The loops among who beats whom (the owner, 28 December: "can we have longer, ideally 5-node graphs of rps-like
 // loops"; OR-10499): no calling's path is the best of all, since each of these five is beaten by another of them. The
 // instrument is scripts/balance/duels.ts; here only the links of the kept loop are fought, not the whole table. These
-// five since a body is the SRD's and a thief strikes the blind as from hiding (OR-1396, OR-10606): over 200 fights each
-// beats the next 71, 64, 83, 62 and 55 times in 100. So a thief alone beats a mage who beats a cleric who beats a
-// warrior.
+// five since the callings' own powers go to the twentieth level and a cure burns the undead (DR-608): over 200 fights
+// each beats the next 58, 75, 71, 73 and 63 times in 100. The five before (lightbringer, strong_willed, wildcaller,
+// thief, conjurer) keep a loop of three: the lightbringer beats the strong-willed, who beats the wildcaller, who beats
+// the lightbringer (55, 79, 69); the conjurer beats none of the other four since.
 const unbeaten = (level: number, loop: string[], school?: string) => {
   const by = new Map(Duels.contenders('paths', level, 'warrior').map(c => [c.id, c]));
   if (school) { by.get(school)!.asked!.spells = FirstSpells.picks(school, FirstSpells.own('mage')); }
@@ -21,7 +22,7 @@ const unbeaten = (level: number, loop: string[], school?: string) => {
 };
 describe('a loop of five paths at the sixth level', () => {
   it('has each beat the next more often than not', () => {
-    expect(unbeaten(6, ['lightbringer', 'strong_willed', 'wildcaller', 'thief', 'conjurer'])).toEqual([]);
+    expect(unbeaten(6, ['brave', 'toughness', 'wildcaller', 'discipline', 'oceanist'])).toEqual([]);
   });
 });
 // Give the illusionist the book offered at creation. Over two hundred fights per pair the tough warrior
@@ -53,8 +54,8 @@ describe('great staves', () => {
   };
   it('are each the best for somebody: the Long Hour for a mage, the Closed Circle for a cleric, Power for a mystic', () => {
     expect(beats('mage', 6, ['staff_of_the_long_hour', 'staff_of_power'])).toBeGreaterThan(0.5);
-    // Read over a hundred: the two are near for a cleric (54 in the hundred), and twenty-four came to a tie.
-    expect(beats('cleric', 3, ['staff_of_the_closed_circle', 'staff_of_power'], 100)).toBeGreaterThan(0.5);
+    // Read over four hundred: the two are near for a cleric (206 of them), and a hundred came to a tie.
+    expect(beats('cleric', 3, ['staff_of_the_closed_circle', 'staff_of_power'], 400)).toBeGreaterThan(0.5);
     expect(beats('mystic', 6, ['staff_of_power', 'staff_of_the_long_hour'])).toBeGreaterThan(0.5);
   });
 });

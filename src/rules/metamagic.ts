@@ -1,5 +1,6 @@
+import { SummonChoices } from './summon-choices';
 import { SpellModes } from './spell-modes';
-import type { Amount, ArenaAbility, Effect } from 'kyr-lang';
+import { Caches, type Amount, type ArenaAbility, type Effect } from 'kyr-lang';
 import type { Creature } from '../creature';
 import type { Fighter } from '../model';
 import { AbilityIndex } from './ability-index';
@@ -21,12 +22,20 @@ type Bearer = Pick<Fighter, 'traits' | 'abilities' | 'innate' | 'stock' | 'abili
 export class Metamagic {
   static readonly feats: readonly string[] = Object.keys(feats);
   private static feat(id: string): id is Feat { return Object.hasOwn(feats, id); }
-  static form(id?: string): Form | undefined {
-    const at = id?.indexOf('__') ?? -1;
-    if (at <= 0) { return; }
-    const feat = id!.slice(0, at);
-    if (this.feat(feat)) { return { feat, original: id!.slice(at + 2) }; }
+  // What a form's id says, asked several times of everything one could do at every look at it: it never changes.
+  private static weigh(id: string): number { return 2 * Caches.text(id) + 64; }
+  private static readonly read = Caches.make<string, { form?: Form; original: string }>({ name: 'forms of spells read',
+    layer: 'runtime', scope: 'process', weigh: Metamagic.weigh, most: 4096 });
+  private static of(id: string): { form?: Form; original: string } {
+    let had = this.read.peek(id);
+    if (!had) {
+      const at = id.indexOf('__'), feat = id.slice(0, at);
+      const form = at > 0 && this.feat(feat) ? { feat, original: id.slice(at + 2) } : undefined;
+      this.read.set(id, had = { form, original: form?.original ?? SpellModes.base(id) ?? id });
+    }
+    return had;
   }
+  static form(id?: string): Form | undefined { return id && id.indexOf('__') > 0 ? this.of(id).form : undefined; }
   static verify(id: string, actor?: Bearer, free?: boolean) {
     if ((this.form(id) || SpellModes.base(id)) && (!actor || free || !this.choices(actor).includes(id))) {
       throw new Error('Only a learned spell and a held feat can be combined');
@@ -36,7 +45,7 @@ export class Metamagic {
     const form = a.spell && this.form(a.id);
     return (a.spell?.level ?? 0) + (form ? feats[form.feat].extra : 0);
   }
-  static original(id: string): string { return this.form(id)?.original ?? SpellModes.base(id) ?? id; }
+  static original(id: string): string { return this.of(id).original; }
   // Only one's own spells. Books and creatures never learn a second copy, even after a fight.
   static choices(f: Bearer): string[] {
     const ids = SpellModes.choices(f.abilities).filter(id => {
@@ -53,20 +62,33 @@ export class Metamagic {
   }
   static repertoire(base: ArenaAbility[], fighters: readonly Fighter[]): ArenaAbility[] {
     if (!fighters.some(f => f.traits?.some(t => this.feat(t)) || f.abilities.some(SpellModes.has))) { return base; }
+    const wanted = new Set(fighters.flatMap(f => this.choices(f))), key = [...wanted].join(' ');
+    const kept = AbilityIndex.of(base).repertoires, had = kept.get(key);
+    if (had) { return had; }
     const forms: ArenaAbility[] = [];
-    for (const id of new Set(fighters.flatMap(f => this.choices(f)))) {
+    for (const id of wanted) {
       const cast = this.find(base, id);
       if (cast && !AbilityIndex.find(base, id)) { forms.push(cast); }
     }
-    return forms.length ? [...base, ...forms] : base;
+    const list = forms.length ? [...base, ...forms] : base;
+    if (kept.size >= this.most) { kept.clear(); }
+    kept.set(key, list); AbilityIndex.of(list).shared = true;
+    return list;
   }
+  private static readonly most = 64;
   static find(all: readonly ArenaAbility[], id: string): ArenaAbility | undefined {
-    const form = this.form(id);
-    if (!form) { return SpellModes.find(all, id); }
-    const index = AbilityIndex.of(all), a = index.byId.get(form.original)?.a;
+    const form = this.form(id), index = AbilityIndex.of(all);
+    if (index.castings.has(id)) { return index.castings.get(id); }
+    if (!form) {
+      const mode = SpellModes.find(all, id);
+      if (mode) { index.castings.set(id, mode); }
+      return mode;
+    }
+    const a = index.byId.get(form.original)?.a;
     if (!a?.spell) { return; }
-    if (!index.castings.has(id)) { index.castings.set(id, this.make(a, form.feat)); }
-    return index.castings.get(id);
+    const cast = this.make(a, form.feat);
+    index.castings.set(id, cast);
+    return cast;
   }
   // A level's choice may come when the slots are spent. Count those ready after rest.
   static offers(id: string, c: Creature): boolean {
@@ -78,10 +100,13 @@ export class Metamagic {
     });
   }
   private static make(a: ArenaAbility, feat: Feat): ArenaAbility | undefined {
-    if (!a.spell || SpellModes.has(a.id) || a.world || a.uses !== undefined || a.spell.sustain || a.spell.zoneDuration
+    if (!a.spell || a.world || a.uses !== undefined
+      || (SpellModes.has(a.id) && a.id !== 'polymorph' && !SummonChoices.has(a.id)
+        && !a.effects.some(e => e.count && e.target === 'enemy'))
+      || a.spell.sustain || a.spell.zoneDuration
       || this.form(a.id) || a.spell.level + feats[feat].extra > 9) { return; }
     // A stun or burn left behind by an instant of harm is no duration for Extend.
-    if (feat === 'extend_spell' && (a.spell.instantaneous || Repertoire.given.extendable?.(a.id) === false
+    if (feat === 'extend_spell' && (a.spell.concentrate || a.spell.instantaneous || Repertoire.given.extendable?.(a.id) === false
       || a.effects.some(e => !['apply', 'remove', 'summon'].includes(e.kind)))) { return; }
     const effects = a.effects.map(e => this.changed(e, feat));
     if (effects.every((e, i) => a.effects[i] === e)) { return; }

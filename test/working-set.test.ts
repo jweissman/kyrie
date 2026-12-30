@@ -10,11 +10,13 @@ import { ScaleCosts } from '../scripts/scale-costs';
 describe('the working set', () => {
   it('starts in time near the world it holds, and looks and acts in a room at a cost near the room', async () => {
     await ScaleCosts.one(10);
-    // About fifty times the facts, the better of two rounds: a look in a room costs some tens of milliseconds, and a
-    // shared lane's load moves it by more than that; what grew with the world stood far above it (×7 at 25 times).
+    // About forty times the facts (every world holds some two hundred and forty more of the catalog's spells since
+    // DR-608, so the large one is larger by as much), the better of two rounds: a look in a room costs some tens of
+    // milliseconds, and a shared lane's load moves it by more than that; what grew with the world stood far above it
+    // (×7 at 25 times).
     type Measured = Awaited<ReturnType<typeof ScaleCosts.one>>;
     const rounds: (readonly [Measured, Measured])[] = [];
-    for (let i = 0; i < 2; i++) { rounds.push([await ScaleCosts.one(100), await ScaleCosts.one(6400)] as const); }
+    for (let i = 0; i < 2; i++) { rounds.push([await ScaleCosts.one(100), await ScaleCosts.one(7400)] as const); }
     const ratio = (name: string) => Math.min(...rounds.map(([small, large]) =>
       (large.ms[name] ?? 0) / Math.max(small.ms[name] ?? 0, 1)));
     const grown = rounds[0]![1].facts / rounds[0]![0].facts;

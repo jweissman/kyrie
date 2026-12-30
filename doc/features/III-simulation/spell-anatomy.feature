@@ -4,10 +4,64 @@
 # (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
 Feature: Spells and rites with targets, needs, costs, durations and consequences
 
+  Scenario: A caster can sustain a wall after its first targets have taken damage
+    Spec: test/spell-areas.test.ts
+    In: concentration and disbelief
+    Test: holds the wall in place without paying again and starts its tail on release
+
+  Scenario: A witness who sees through one figment must test a new one
+    Spec: test/spell-areas.test.ts
+    In: concentration and disbelief
+    Test: remembers each witness separately and resets disbelief on a fresh casting
+
+  Scenario: A sensor keeps its remaining minutes after a reload
+    Spec: test/high-field-magic.test.ts
+    In: scouting and magical writing
+    Test: scouts without a visit and moves only a mobile eye, alerting a watcher on its return
+
+  Scenario: A private phase door spends a charge when the company crosses
+    Spec: test/passage-spells.test.ts
+    Test: spends a phase door crossing in the wizard and Travel books
+
+  Scenario: A moving sphere can strike the same foe on successive rounds
+    Spec: test/spell-areas.test.ts
+    In: magic of sound, force and flame
+    Test: sustains against the same target for one slot
+
+  Scenario: A caster can actually learn each spell counted in the migration
+    Spec: test/spell-lists.test.ts
+    In: the same spell on different lists
+    Test: can teach every counted title at its printed level to a playable specialist
+
+  Scenario: A ward cannot absorb the divine share of Flame Strike
+    Spec: test/divine-corrections.test.ts
+    In: the broader cleric book
+    Test: keeps divine damage out of fire absorption, including on an odd roll
+
+  Scenario: Fire resistance spares the divine part of Flame Strike
+    Spec: test/divine-corrections.test.ts
+    In: the broader cleric book
+    Test: keeps the divine share of one Flame Strike through fire resistance
+
+  Scenario: A borrowed domain prayer spends its own slot
+    Spec: test/spell-lists.test.ts
+    In: prayers from shared lists
+    Test: spends the printed domain slot for each borrowed battle spell
+
+  Scenario: Each calling defends against spells at its own rate
+    Spec: test/arcane-corrections.test.ts
+    In: class saves against spells
+    Test: rolls all three base saves for every calling through level twenty
+
+  Scenario: Tactics forecast the chance of a failed save
+    Spec: test/arcane-corrections.test.ts
+    In: class saves against spells
+    Test: forecasts the same chance of blindness as the twenty Fortitude rolls
+
   Scenario: Sleep as the SRD has it: a burst, a save, a difficulty
     Spec: test/sleep.test.ts
     In: Sleep, by the SRD's numbers
-    Test: is a first-level burst, saved against at the SRD's difficulty and half the casting level
+    Test: is a first-level burst, saved against at the SRD's difficulty
 
   @OR-9692 @P2 @direction
   Scenario: A compositional spell catalogue: medium, form and operation apart, the dimensions as coverage instruments
@@ -94,13 +148,117 @@ Feature: Spells and rites with targets, needs, costs, durations and consequences
     Status: open (24 Dec)
     When: M22-beta, Game
 
+  Scenario: A borrowed body leaves the same wounded person
+    Spec: test/arcane-corrections.test.ts
+    In: the body under a spell
+    Test: borrows a black bear’s physical scores for self or ally and keeps wounds on return
+
+  Scenario: A choice of bodies for the recipient
+    Spec: test/arcane-corrections.test.ts
+    In: the body under a spell
+    Test: names seven forms and offers a first-level friend the mouse and eagle
+
+  Scenario: A spider can leave a rope for the return climb
+    Spec: test/field-magic.test.ts
+    In: a borrowed body on the road
+    Test: descends a shaft with one casting at the obstacle and keeps the route open after expiry
+
+  Scenario: The bear rolls three attacks for one action
+    Spec: test/arcane-corrections.test.ts
+    In: the body under a spell
+    Test: uses the bear routine for one action and keeps the caster’s attack progression
+
+  Scenario: An enchanted blade waits for its owner to return to human shape
+    Spec: test/field-magic.test.ts
+    In: magic on a particular weapon
+    Test: keeps the same enchanted blade through eagle form, a reload and expiry
+
+  Scenario: A weapon carries the priest’s spell to another hand
+    Spec: test/field-magic.test.ts
+    In: the effects of magic on a particular weapon
+    Test: retains the priest’s disruption save and Hit Dice limit after a handoff and reload
+
+  Scenario: A wizard recalls an actual casting after a reload
+    Spec: test/field-magic.test.ts
+    In: wizard preparation and travel
+    Test: recalls a real cast through a reload and excludes spells learned or cast later
+
+  Scenario: The reader remembers the writer after the rune disappears
+    Spec: test/high-field-magic.test.ts
+    In: magical signatures
+    Test: reveals a permanent rune and remembers its writer after dismissal and a reload
+
+  Scenario: Metal armour catches an electric orb
+    Spec: test/arcane-migration.test.ts
+    In: supplement spells
+    Test: ties the electric orb rider to a hit, metal armour and a failed save
+
+  Scenario: The mouse can leave a door open
+    Spec: test/metamorphosis.test.ts
+    In: Metamorphosis
+    Test: slips under a door as a mouse and leaves the bolt open when the form ends
+
+  Scenario: The shark breathes beneath the water
+    Spec: test/metamorphosis.test.ts
+    In: Metamorphosis
+    Test: takes shark form on the road at either spell duration and breathes underwater until expiry
+
+  Scenario: The bite carries the creature’s special attack
+    Spec: test/metamorphosis.test.ts
+    In: Metamorphosis
+    Test: borrows a wolf trip, a constrictor hold and spider venom only on landed bites
+
+  Scenario: The companion with hands takes the lock
+    Spec: test/melded-gear.test.ts
+    In: Melded gear
+    Test: keeps tools and training through a change and leaves the lock to another companion
+
+  Scenario: The staff stays with the mouse
+    Spec: test/melded-gear.test.ts
+    In: Melded gear
+    Test: keeps a staff in the pack without letting a mouse put it down
+
+  Scenario: A melded staff lends no spell
+    Spec: test/metamorphosis.test.ts
+    In: One casting in many bodies
+    Test: lists a staff’s power only while its bearer can use it
+
+  Scenario: Shapechange includes the earlier forms
+    Spec: test/metamorphosis.test.ts
+    In: Metamorphosis
+    Test: offers seven animal shapes and the dragon at the summit of both books
+
+  Scenario: A free change on each later turn
+    Spec: test/metamorphosis.test.ts
+    In: One casting in many bodies
+    Test: switches once on later turns in both books without losing the ordinary action
+
+  Scenario: The saved spell can still change bodies
+    Spec: test/metamorphosis.test.ts
+    In: One casting in many bodies
+    Test: changes on the road with an empty slot and keeps the original expiry across a reload
+
+  Scenario: A scout charts a route without a visit
+    Spec: test/metamorphosis.test.ts
+    In: One casting in many bodies
+    Test: charts a path by air while the company stays behind
+
+  Scenario: Worn gear returns intact
+    Spec: test/metamorphosis.test.ts
+    In: One casting in many bodies
+    Test: melds armour, shield and weapon hooks until the animal returns to its own body
+
   @OR-9878 @P2 @requirement
   Scenario: A creature in another form
     Wanted: Polymorph (arcane 5), Heteraeos (divine 6, which casts Polymorph Other) and Shapechange (arcane 9) replace a
       creature's statistics, blows and hit points with a form's (Orsino's effectiveStats, effectiveWeapon,
       recalculateHp); Kyr's conditions only add to them. Wanted: a form as a condition that stands in for the body's
       statistics while it lasts, the three brought over by it | spells-1224 (spells-orsino.md)
-    Status: open (24 Dec)
+    Note: Seven animals lend their bodies in combat and on the road. Shapechange also offers a dragon.
+      A bite can trip, hold or poison. Animal forms meld worn equipment. Shapechange permits
+      repeated changes. Animals cannot handle ordinary tools or work locks. Health rules,
+      speech and the anatomy of other bodies remain open.
+    Status: open (29 Dec)
     When: M22-gamma, Game
 
   @OR-9879 @P2 @requirement
@@ -202,3 +360,93 @@ Feature: Spells and rites with targets, needs, costs, durations and consequences
     In: Polar Ray
     Test: strikes by ranged touch for one cold die per caster level up to twenty-five, without a save
     Sources: OR-9887, spell:polar-ray
+
+  Scenario: A protective circle needs a bearer
+    Spec: test/spell-groups.test.ts
+    In: accepting or resisting a spell
+    Test: loses the entire emanation when the bearer saves or resists
+
+  Scenario: A priest steadies another companion every four levels
+    Spec: test/spell-groups.test.ts
+    In: accepting or resisting a spell
+    Test: adds one subject per four full levels to both parts of Remove Fear
+
+  Scenario: Learning a stronger spell and growing in level affect saves differently
+    Spec: test/srd-spell-structure.test.ts
+    In: spell save difficulty
+    Test: uses the spell tier and casting score at every caster level, including explicit bonuses
+
+  Scenario: Removing a mark and treating its victim are separate acts
+    Spec: test/spell-areas.test.ts
+    In: area dispelling
+    Test: leaves a trigger after targeted removal and checks the mark separately on an area cast
+
+  Scenario: One casting can heal a friend and burn the dead
+    Spec: test/divine-corrections.test.ts
+    In: positive energy
+    Test: shares one allowance across both sides before resistance and ignores constructs
+
+  Scenario: The higher spell pays for a group of one lower kind
+    Spec: test/summoning.test.ts
+    In: choosing a summoned kind
+    Test: calls one chosen kind in a group and spends one higher slot
+
+  Scenario: A successful save can leave a lesser affliction
+    Spec: test/spell-lists.test.ts
+    In: partial saves
+    Test: leaves discomfort in place of flight on resisting Antipathy
+
+  Scenario: Split missiles and rays share the original slot
+    Spec: test/magic-missile.test.ts
+    In: dividing a volley
+    Test: alternates the same shots between two visible foes for one slot
+
+  Scenario: A spell can scout a place without taking the company there
+    Spec: test/high-field-magic.test.ts
+    In: scouting and magical writing
+    Test: scouts without a visit and moves only a mobile eye, alerting a watcher on its return
+
+  Scenario: A reader can remove another wizard’s signature
+    Spec: test/high-field-magic.test.ts
+    In: scouting and magical writing
+    Test: erases a revealed and recognised rune without forgetting its writer
+
+  Scenario: A wizard can repair a damaged construct
+    Spec: test/spell-areas.test.ts
+    In: wizard supplements
+    Test: offers repairs only for damaged constructs and restores hit points at each grade
+
+  Scenario: Lingering Flames tests each occupant anew
+    Spec: test/spell-areas.test.ts
+    In: wizard supplements
+    Test: burns the chosen rank three times with a fresh save on each exposure
+
+  Scenario: A wizard calls several lesser undead with one higher slot
+    Spec: test/summoning.test.ts
+    In: choosing a summoned kind
+    Test: calls undead in fixed groups from their own lists and pays the selected slot
+
+  Scenario: A wizard uses current health to choose one power word clock and never offers an immune body
+    Spec: test/wizard-supplements.test.ts
+    In: wizard supplements in battle
+    Test: uses current health to choose one power word clock and never offers an immune body
+
+  Scenario: A wizard wards a travelling company at one cost even with a companion named first
+    Spec: test/wizard-supplements.test.ts
+    In: wizard supplements in battle
+    Test: wards a travelling company at one cost even with a companion named first
+
+  Scenario: A wizard changes the occupants of a burst without leaving the fight or spending a second slot
+    Spec: test/wizard-supplements.test.ts
+    In: tactical teleportation
+    Test: changes the occupants of a burst without leaving the fight or spending a second slot
+
+  Scenario: A wizard wins a fight with Whelm while leaving the fallen foe alive
+    Spec: test/wizard-supplements.test.ts
+    In: nonlethal damage
+    Test: wins a fight with Whelm while leaving the fallen foe alive
+
+  Scenario: Absorption precedes resistance for all five energies
+    Spec: test/resist-energy.test.ts
+    In: Resist Energy against fire, by the SRD's resolution
+    Test: spends the matching reserve before resistance on every energy in both books

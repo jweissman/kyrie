@@ -68,7 +68,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a grave act on the page', () => {
     await page.waitForSelector('[data-mode="explore"]', { timeout: 60000 });
     await driver.pick(c => /#talk$/.test(c.id) && /Callow/.test(c.label), 'Callow');
     await driver.pick(c => /Ask Callow what he wants/.test(c.label), 'the question');
-    expect(await page.locator('.dialogue .answering').innerText()).toMatch(/your answer/i);
+    expect(await page.locator('.dialogue').innerText()).not.toMatch(/your answer/i);
     expect(await page.locator('.dialogue .replies.answers li').allInnerTexts())
       .toEqual([expect.stringContaining('Say that you are'), expect.stringContaining('Say that none of you is')]);
     expect(errors).toEqual([]);

@@ -1,3 +1,4 @@
+import { Lights } from '../../src/process';
 import { RowDepths } from '../../src/frame/row-depths';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
@@ -126,7 +127,8 @@ export class PageCensus {
   // intention whatever is lit and by what (rule 5's own example: a candle, a torch or the Light spell).
   static intention(c: Pick<Choice, 'id' | 'command'>): string {
     const cmd = c.command ?? c.id, op = /^([a-z_:]+?)\(/.exec(cmd)?.[1];
-    if (op && /^light_/.test(op)) { return 'light'; }
+    const spell = op === 'field_spell' ? /^field_spell\([^,]+,([^,]+),/.exec(cmd)?.[1] : undefined;
+    if ((op && /^light_/.test(op)) || (spell && Lights.shines(spell))) { return 'light'; }
     return !op || /^(go|travel|talk_to|recruit|focus|view|follow|change_thing)$/.test(op)
       || /^(exit|travel|focus|view):/.test(cmd) ? cmd : op;
   }
@@ -135,7 +137,9 @@ export class PageCensus {
     const items = this.items(this.html(frame, patch));
     const phantoms = kind === 'lens' ? items.filter(i => !this.lensed(frame, i))
       : items.filter(i => !i.list && !this.engine(frame, i));
-    const four = kind === 'rest' ? (frame.question?.place?.rows ?? []).slice(0, 4) : [];
+    // The four are the place's first page: those turned to after it hold what is left, by kind, two lights among it.
+    const place = frame.question?.place;
+    const four = kind === 'rest' && !place?.page?.at ? (place?.rows ?? []).slice(0, 4) : [];
     const seen = new Set<string>(), again = four.flatMap(c => {
       const i = this.intention(c);
       return seen.has(i) || !seen.add(i) ? [`${i} (${c.label})`] : [];

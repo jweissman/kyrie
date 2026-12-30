@@ -109,5 +109,6 @@ describe('arena', () => {
     expect(stats.wins.draw).toBe(0);
     expect(stats.meanTurns).toBeGreaterThan(0);
     expect(batch(5, 'small')).toEqual(batch(5, 'small'));
-  }, 60000);
+  // Some 25 seconds here and 37 on the usual runner; the slowest seen took 91.
+  }, 150000);
 });

@@ -38,19 +38,27 @@ export interface LikenessResources {
 }
 export interface CompanyPortraitResources {
   said(world: World, ref: string): string | undefined;
-  // standing: what a life being made is born to; one in play has the likeness its making gave it.
+  // standing: what a life being made is born to; one in play has the likeness its making gave it. seen: of a life being
+  // made, who stood across the title before it, a little likelier to be theirs (CompanySitters.played).
   member(member: { id: string; name: string; raceId: string; classId?: string; backgroundId?: string;
     standing?: string },
-    said: { pronoun?: string; likeness?: string }, taken?: Set<string>): Face | undefined;
+    said: { pronoun?: string; likeness?: string; seen?: readonly string[] }, taken?: Set<string>): Face | undefined;
   // The likenesses a member could have instead of the one they are given, theirs first; none where there is no choice.
   faces(member: Parameters<CompanyPortraitResources['member']>[0],
-    said: { pronoun?: string }): string[];
+    said: { pronoun?: string; seen?: readonly string[] }): string[];
   // The face of one who is of no company and nobody the world holds (one who came at a foe's call).
   stranger(member: { id: string; raceId: string; classId?: string }, taken: ReadonlySet<string>): Face | undefined;
-  // A company to stand together with nobody named, from left to right, the same for the same key (Circuit); none where
+  // A company to stand together with nobody named, from left to right, the same for the same key (Spread); none where
   // nobody has sat for one.
-  circuit(key: string): Face[];
+  spread(key: string): TitleSpread;
+  // How a company stands as one picture, each by their figure's id, or by nothing where they have none (Stances).
+  together(ids: readonly (string | undefined)[]): Standing[];
 }
+// The company a title drew: what it was drawn by, in a word or two, who they are, and what their pictures are called.
+export interface TitleSpread { by: string; company: Face[]; called: string[] }
+// Somebody's place in a company standing together, in parts of their figure's width: how wide, and how far their face
+// is from the middle of it to the right; and how many stand before them, as a negative number, nobody nought.
+export interface Standing { wide: number; aside: number; depth: number }
 export interface CreaturePortraitResources {
   // varied: the variations of the one shown, besides their kind's own.
   face(catalog: ItemCatalog, raceId: string, varied?: readonly string[]): Face | undefined;
@@ -136,7 +144,10 @@ export class PresentationResources {
   private static noMember(): Face | undefined { return undefined; }
   private static noFaces(): string[] { return []; }
   private static noFace(): Face | undefined { return undefined; }
-  private static noCompany(): Face[] { return []; }
+  private static noSpread(): TitleSpread { return { by: '', company: [], called: [] }; }
+  private static evenly(ids: readonly unknown[]): Standing[] {
+    return ids.map(() => ({ wide: .4, aside: 0, depth: 0 }));
+  }
   private static noCreature(): Portrait | undefined { return undefined; }
   private static unpainted(): boolean { return false; }
   // No one is painted.
@@ -178,7 +189,7 @@ export class PresentationResources {
       paintingFit: { rules: [], paintings: {} },
       likeness: { ids: this.ids, src: this.noSrc, portrait: this.noPortrait },
       companyPortraits: { said: this.noSaid, member: this.noMember, stranger: this.noMember, faces: this.noFaces,
-        circuit: this.noCompany },
+        spread: this.noSpread, together: this.evenly },
       creaturePortraits: { face: this.noFace, of: this.noCreature },
       sittings: { painted: this.unpainted, of: this.noSitting, band: this.noBand, ready: this.unready,
         written: this.noneHung, given: this.unhung },

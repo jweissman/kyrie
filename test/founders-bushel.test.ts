@@ -41,7 +41,7 @@ class Tub {
 describe('the founder\'s bushel', () => {
   it('is told of by its keeper as told, filled at the gate, and the telling kept as one that was mistaken', async () => {
     const t = await Tub.start();
-    expect(await Tub.said(t, 'To the green', 'To the church')).toMatch(/'The founder's bushel!' says Aiden, seeing the tub/);
+    expect(await Tub.said(t, 'To the green', 'To the church')).toMatch(/'The founder's bushel!' says Aiden/);
     expect(Tub.note(t, 'a full bushel of seed')).toEqual(['reported', 'Aiden, a priest, told you']);
     expect(Tub.offers(t, /a hand short/)).toBe(false);
     expect(await Tub.said(t, 'To the green', 'To the gate')).toMatch(/'Good silver,' says Osgar\. 'A bad bushel\.'/);

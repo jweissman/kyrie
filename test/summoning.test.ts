@@ -10,6 +10,8 @@ import { Advancement } from '../src/rules/advancement';
 import type { Fighter } from '../src/model';
 import type { EffectContext } from '../src/effects';
 import { Expressions } from '../src/rules/expressions';
+import { SpellModes } from '../src/rules/spell-modes';
+import { CreatureFidelity } from '../src/handbook/srd-creature-fidelity';
 import { Summoning } from '../src/summoning';
 import { CanonRuntime } from '../src/canon/canon-runtime';
 import orsino from '../data/catalog/orsino/abilities.json';
@@ -145,7 +147,7 @@ describe('summoning', () => {
         const victim = Field.foes(1)[0]!;
         context.fighters.push(victim);
         context.actor = called;
-        AttackRoutine.strike(called, 'melee', context.events, () => {
+        AttackRoutine.strike(called, 'melee', context, () => {
           AbilityUse.perform(Content.ability('melee')!, victim.id, context.expressions!, context);
           return false;
         });
@@ -204,5 +206,107 @@ describe('random targets and many actions', () => {
     // A plain blow (its maul is wound up, and takes the turn).
     battle.step({ actor: 'owlbear', ability: 'melee', target: 'w-0' });
     expect(battle.state.actor).toBe('owlbear');
+  });
+});
+
+describe('choosing a summoned kind', () => {
+  it('calls undead in fixed groups from their own lists and pays the selected slot', () => {
+    for (const [tier, kind, count] of [[1, 'kobold_zombie', 4], [2, 'owlbear/owlbear_skeleton', 4],
+      [3, 'ghoul', 4], [3, 'ogre_zombie', 4], [4, 'wyvern/wyvern_zombie', 2], [5, 'mummy', 1]] as const) {
+      const id = 'summon_undead_v', f = Field.caster(id, 11);
+      const b = Field.battle([f, ...Field.foes(1)], id);
+      Field.until(b, f.id);
+      const slots = () => b.state.combatants.find(c => c.id === f.id)!.slots![4]!;
+      const left = slots();
+      Field.cast(b, id + '__call_' + tier + '_' + kind.replaceAll('/', '__'));
+      expect(slots()).toBe(left - 1);
+      const called = b.state.combatants.filter(c => c.summoner === f.id);
+      expect(called.map(c => c.raceId)).toEqual(Array(count).fill(kind));
+      expect(called.every(c => c.summonedRounds! > 0 && c.team === f.team)).toBeTrue();
+    }
+    expect(Content.ability('summon_undead_v__call_3_lion')).toBeUndefined();
+    expect(Content.ability('summon_undead_i__call_5_mummy')).toBeUndefined();
+  });
+  it('resolves each roster on both lists with the original slot and every lower tier', () => {
+    const spells = Content.abilities.filter(a => a.id.startsWith('summon_monster'));
+    expect(spells).toHaveLength(18);
+    for (const a of spells) {
+      const tiers = new Set<number>(), choices = SpellModes.choices([a.id]);
+      expect(new Set(choices.map(id => Content.ability(id)?.name)).size).toBe(choices.length);
+      if (a.spell!.level === 9) { expect(choices.length).toBeGreaterThanOrEqual(94); }
+      for (const id of choices) {
+        const mode = Content.ability(id);
+        expect(mode?.spell, id).toEqual(a.spell);
+        expect(SpellModes.base(id)).toBe(a.id);
+        const e = mode!.effects[0]!;
+        if (e.kind !== 'summon') { throw new Error(id); }
+        expect(e.from).toBeUndefined();
+        const level = (e.level! + 1) / 2;
+        tiers.add(level);
+        const gap = a.spell!.level - level;
+        expect(e.amount).toEqual(gap ? { kind: 'deem', expression: gap === 1 ? '1d3' : '1d4+1' }
+          : { kind: 'literal', value: 1 });
+      }
+      expect(tiers.size, a.id).toBe(a.spell!.level);
+    }
+    expect(Content.ability('summon_monster__call_9_eagle__roc')).toBeUndefined();
+    expect(Content.ability('summon_monster_iii__call_2_balor')).toBeUndefined();
+  });
+  it('calls one chosen kind in a group and spends one higher slot', () => {
+    for (const divine of [false, true]) {
+      const spell = 'summon_monster_v' + (divine ? '_divine' : '');
+      const f = Field.caster(spell, 9, 'human', divine ? 'cleric' : 'mage');
+      const b = Field.battle([f, ...Field.foes(1)], spell);
+      Field.until(b, f.id);
+      const caster = b.state.combatants.find(c => c.id === f.id)!;
+      const left = caster.slots![4]!;
+      Field.cast(b, spell + '__call_3_pegasus__hippogriff');
+      expect(b.state.combatants.find(c => c.id === f.id)!.slots![4]).toBe(left - 1);
+      const allies = b.state.combatants.filter(c => c.summoner === f.id);
+      expect(allies.length).toBeGreaterThanOrEqual(2);
+      expect(allies.length).toBeLessThanOrEqual(5);
+      for (const ally of allies) {
+        expect(ally).toMatchObject({ raceId: 'pegasus/hippogriff', team: f.team, level: 5 });
+        expect(ally.summonedRounds).toBeGreaterThan(0);
+      }
+    }
+  });
+  it('keeps eight full routines, saves, attack bonuses and defences at the called rank', () => {
+    for (const [level, species] of [[3, 'pegasus/hippogriff'], [3, 'rhino/bison'], [5, 'pegasus/griffon'],
+      [5, 'tyrant/deinonychus'], [5, 'monkey/dire_ape'], [7, 'tyrant/megaraptor'], [7, 'monkey/girallon'],
+      [9, 'eagle/roc']] as const) {
+      const base = 'summon_monster_' + ['', '', '', 'iii', '', 'v', '', 'vii', '', 'ix'][level];
+      const caster = Field.caster(base, 2 * level - 1);
+      const b = Field.battle([caster, ...Field.foes(1)], species);
+      Field.until(b, caster.id);
+      Field.cast(b, base + '__call_' + level + '_' + species.replace('/', '__'));
+      const called = b.state.combatants.find(f => f.summoner === caster.id)!;
+      expect(called.raceId).toBe(species);
+      const row = CreatureFidelity.row(species, called);
+      expect(CreatureFidelity.faithful(row), JSON.stringify(row)).toBeTrue();
+    }
+  });
+  it('rends once after two claw hits and never carries a hit into another routine', () => {
+    for (const species of ['monkey/girallon', 'monkey/dire_ape']) {
+      const content = new Content('rend'), actor = content.creature(species, 'ape', 'fighters', 7);
+      const target = { ...Field.foes(1)[0]!, hp: 900, maxHp: 900 };
+      for (const successes of [1, 1, 2, 4]) {
+        const dice = new Expressions('claws'), rolls: string[] = [];
+        const events: EffectContext['events'] = [];
+        dice.number = text => {
+          if (text === '1d20') { return events.filter(e => e.type === 'attack').length < successes ? 19 : 1; }
+          rolls.push(text);
+          return 2;
+        };
+        const context: EffectContext = { actor, fighters: [actor, target], turn: 1, expressions: dice,
+          events, content, abilities: [], retreat: false, location: null };
+        AttackRoutine.strike(actor, 'melee', context, () => {
+          AbilityUse.attack(actor, target, context);
+          return false;
+        });
+        expect(rolls.filter(s => s === (species === 'monkey/girallon' ? '2d4+9' : '2d6+9')))
+          .toHaveLength(successes >= 2 ? 1 : 0);
+      }
+    }
   });
 });

@@ -93,7 +93,6 @@
 /* What the aim followed asks of them, in the aim's gold (see TalkStage.Reply). */
 /* Green, as the likeness marked as having something for you: what pays you to say (see Owed). */
 .replies.answers { margin: 0 0 14px; }
-.answering { font: 500 11px/1.3 var(--do); letter-spacing: .2em; text-transform: uppercase; color: var(--accent); margin: 0 0 8px; }
 /* Taking your leave is always there to be done, so it is drawn whole and quieter, never dashed: a dashed edge is what
    cannot be done (reader.css), and a jeweller's "Take your leave", the only thing to do there, had read as shut (the
    owner, 7 November). Where it is all there is to say, it is said as plainly as any answer. */
@@ -219,7 +218,6 @@
 .talk .replies .row-label { font: 400 18px/1.45 var(--told); color: var(--ivory); }
 .talk .replies .choice-row:hover .row-label, .talk .replies .choice-row:focus-visible .row-label { color: var(--accent); }
 .talk .replies .asked .row-label, .talk .replies .choice-row.shut.shut .row-label, .talk .leave > li:not(.way-on) .row-label { color: var(--dim); }
-.talk .answering { color: var(--dim); }
 .talk .replies.answers { border-left: 0; padding-left: 0; }
 @media (min-width: 1024px) and (orientation: landscape) {
   .talk .dialogue { scroll-padding: 22px 0 14px; }

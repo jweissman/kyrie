@@ -5,7 +5,7 @@ import type { CombatEvent, Fighter } from '../src/model';
 
 // Flesh to Stone by the SRD's numbers
 // (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28), case 55): sixth level,
-// transmutation, one foe, a Fortitude save to negate at case 7's difficulty, spell resistance answering it; the stone
+// transmutation, one foe, a Fortitude save to negate at the spell’s difficulty, spell resistance applies. The stone
 // lasts the fight (Kyr's petrified), where Orsino's held ten rounds against 18 and the caster's whole level.
 const c = new Content('flesh-to-stone');
 const spell = Content.abilities.find(a => a.id === 'flesh_to_stone')!;
@@ -27,7 +27,7 @@ describe('Flesh to Stone, by the SRD\'s numbers', () => {
     expect([spell.spell!.level, spell.spell!.school, spell.spell!.resistance, e.target, e.save?.kind])
       .toEqual([6, 'transmutation', true, 'enemy', 'fortitude']);
     expect(e.save?.difficulty).toEqual({ kind: 'deem',
-      expression: '16 + floor((#castingScore - 10) / 2) + floor(#castingLevel / 2) + #bonusSpellDC' });
+      expression: '16 + floor((#castingScore - 10) / 2) + #bonusSpellDC' });
   });
   it('turns a foe who fails the save to stone for the fight, and leaves one who makes it', () => {
     let stoned = 0;

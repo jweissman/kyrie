@@ -1,24 +1,28 @@
 import { type World, ObservationText, ModuleWriter } from 'kyr-lang';
 import { Waylaid } from './waylaid';
 
+interface Exposed { exposed?: Map<string, string>; covered?: boolean; waylaid?: Map<string, string>; night?: boolean }
 // Where a night in the open costs something (the cold on a pass, after dark): the place, and what comes there. It is
 // said on the camp before it is made, and, once it is dark, on the way there: a mage of four hit points lost one to a
 // night on a pass, unwarned (the play-structure investigation's PT-41), and the autoplay laboratory's mage at two
 // walked onto one after dark and died of it.
 export class Exposure {
   // And where a band lies in wait after dark (see Waylaid).
-  static of(world: World): { exposed?: Map<string, string>; waylaid?: Map<string, string>; night?: boolean } {
+  static of(world: World): Exposed {
     const waylaid = Waylaid.of(world), cold = world.relates('unsheltered');
     if (!cold && !waylaid.size) { return {}; }
     return {
       ...cold ? { exposed: new Map(world.related('unsheltered').map(r => [r.args[0]!, ObservationText.label(world, r.args[1]!)])) } : {},
+      // A tent, or firewood to burn, keeps the cold off a camp (services.kyr's hasCover): it is not warned of
+      // (OR-13536).
+      ...cold && world.test(ModuleWriter.call('hasCover', 'party')) ? { covered: true } : {},
       ...waylaid.size ? { waylaid } : {},
-      ...world.relates('dark') && world.test(ModuleWriter.call('dark')) ? { night: true } : {} };
+      ...world.test(ModuleWriter.call('dark')) ? { night: true } : {} };
   }
   // What a camp at a site, or a way onto a place, risks: the cold, and a band lying in wait there after dark.
-  static risked(at: { exposed?: Map<string, string>; waylaid?: Map<string, string>; night?: boolean }, camp: boolean,
-    site: string, onto: string): string | undefined {
-    const lying = camp ? at.waylaid?.get(site) : undefined, cold = camp ? at.exposed?.get(site) : undefined;
+  static risked(at: Exposed, camp: boolean, site: string, onto: string): string | undefined {
+    const lying = camp ? at.waylaid?.get(site) : undefined;
+    const cold = camp && !at.covered ? at.exposed?.get(site) : undefined;
     const ahead = at.night ? at.waylaid?.get(onto) : undefined, bitter = at.night ? at.exposed?.get(onto) : undefined;
     const said = [cold && this.grave(cold), lying && Waylaid.camp(lying), bitter && this.going(bitter),
       ahead && Waylaid.going(ahead)].filter(Boolean);

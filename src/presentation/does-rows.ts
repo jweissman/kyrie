@@ -2,6 +2,8 @@ import type { Amount, ArenaAbility } from 'kyr-lang';
 import type { ItemCatalog } from '../item-catalog';
 import type { Creature } from '../creature';
 import type { Fighter } from '../model';
+import { AbilityIndex } from '../rules/ability-index';
+import { SpellModes } from '../rules/spell-modes';
 import { CombatProjection } from '../combat-projection';
 import { Effects } from '../effects';
 import { Callings } from '../ports/callings';
@@ -56,15 +58,19 @@ export interface SpellSlots {
 export interface KnownSpell { id: string; name: string; does: string }
 
 export class DoesRows {
-  static of(catalog: ItemCatalog, c: Creature): { does: DoesRow[]; known: KnownSpell[]; spellcasting?: SpellSlots } {
-    const f = CombatProjection.fighter(catalog, c, 'fighters'), values = Effects.context(f);
-    const b = BattleLines.of(catalog, c), weapon = Effects.combatant(f).weapon;
+  static of(catalog: ItemCatalog, c: Creature, f = CombatProjection.fighter(catalog, c, 'fighters'),
+    b = BattleLines.of(catalog, c, f)): { does: DoesRow[]; known: KnownSpell[]; spellcasting?: SpellSlots } {
+    const values = Effects.context(f), weapon = Effects.combatant(f).weapon;
+    const routine = f.stowed && f.equipment.routine;
+    const sequence = routine && routine.length > 1
+      ? 'Strike in order with ' + routine.map(w => w.name + ' (' + w.damage + ')').join(', ') + '. The first blow hits'
+      : 'Hits';
     const blow: DoesRow = { id: weapon.missile ? 'ranged' : 'melee', name: weapon.name, kind: 'blow', dice: b.blow,
       average: b.average, hits: b.hits, first: b.first, from: 'weapon',
-      text: `Hits on ${b.hits} or more against one unarmoured; ${b.first >= 0 ? `+${b.first}` : `−${-b.first}`} to act first.` };
+      text: `${sequence} on ${b.hits} or more against one unarmoured; ${b.first >= 0 ? `+${b.first}` : `−${-b.first}`} to act first.` };
     const most = Fighting.maxSpellLevel(f.level);
-    const held = f.abilities.map(id => Repertoire.given.abilities().find(a => a.id === id))
-      .filter((a): a is ArenaAbility => !!a && !f.stock?.[a.id]);
+    const held = f.abilities.map(id => AbilityIndex.find(Repertoire.given.abilities(), id))
+      .filter((a): a is ArenaAbility => !!a && !f.stock?.[a.id] && !(f.stowed && f.abilitySources?.[a.id]));
     const acts = held.filter(a => !a.world).map(a => this.row(a, f, values, most));
     const order = { blow: 0, ability: 1, cantrip: 2, spell: 3 } as const;
     const does = [blow, ...acts.sort((x, y) => order[x.kind] - order[y.kind] || (x.level ?? 0) - (y.level ?? 0))];
@@ -92,7 +98,7 @@ export class DoesRows {
       ...thrown ?? { does: this.short(SpellLines.of(a)) }, ...cost && kind === 'ability' ? { cost } : {},
       ...left !== undefined ? { left } : {}, ...dc !== undefined ? { dc } : {}, ...this.needs(a, f),
       from: power ? 'innate' : f.abilitySources?.[a.id] ? 'gear' : a.spell ? a.spell.tradition === 'divine' ? 'sign' : 'book' : 'calling',
-      text: MechanicsText.full(a, values), ...SpellSchools.field([a.id]) };
+      text: SpellModes.bodies(a.id) ?? MechanicsText.full(a, values), ...SpellSchools.field([a.id]) };
   }
   // What it waits on, as the fight's hand reads it (Battle.usable: a condition held or not, a weapon that sets
   // against a charge), where the member does not have it now.
@@ -146,7 +152,7 @@ export class DoesRows {
       const slots = ids.map(id => {
         const at = left.indexOf(id);
         if (at >= 0) { left.splice(at, 1); }
-        return { id, name: Repertoire.given.abilities().find(a => a.id === id)?.name ?? id, ready: at >= 0 };
+        return { id, name: AbilityIndex.find(Repertoire.given.abilities(), id)?.name ?? id, ready: at >= 0 };
       });
       const n = slots.filter(s => s.ready).length;
       return { level: i + 1, ready: n, spent: slots.length - n, slots };

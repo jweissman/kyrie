@@ -2469,6 +2469,10 @@
    "path": "assets/sittings/atropos.png",
    "sha1": "8f41276b329c0093faad916625811afd264a7427"
   },
+  "sitting-badb": {
+   "path": "assets/sittings/badb.png",
+   "sha1": "1b1ac1aa7cbae21f6a72a7affce3f382c4235615"
+  },
   "sitting-balladeer": {
    "path": "assets/sittings/balladeer.png",
    "sha1": "a9a94897d917175e61f4e79c3234ac7d731420e4"
@@ -2496,6 +2500,10 @@
   "sitting-bradamante": {
    "path": "assets/sittings/bradamante.png",
    "sha1": "0546eca3ca4d68d04b36337670ea42125806319b"
+  },
+  "sitting-brigid": {
+   "path": "assets/sittings/brigid.png",
+   "sha1": "5d0674a24fb18e2d930782b2c09dba969932f994"
   },
   "sitting-calliope": {
    "path": "assets/sittings/calliope.png",
@@ -2597,6 +2605,10 @@
    "path": "assets/sittings/dancer.png",
    "sha1": "29c6146f4dbabed19161ab08e65bdc150e612435"
   },
+  "sitting-danu": {
+   "path": "assets/sittings/danu.png",
+   "sha1": "20e72ef5bb32e23629e575d8ec9eae66880b957c"
+  },
   "sitting-demeter": {
    "path": "assets/sittings/demeter.png",
    "sha1": "119f84e453f419f240246bce04298fc1d5af35bf"
@@ -2673,6 +2685,10 @@
    "path": "assets/sittings/erato.png",
    "sha1": "4cd8ad9bfc9fa0e4362dbf4650701bab6c884328"
   },
+  "sitting-eris": {
+   "path": "assets/sittings/eris.png",
+   "sha1": "a10d6fb68ecf94b6c53e5e7ba1438e7a211bdf65"
+  },
   "sitting-eunomia": {
    "path": "assets/sittings/eunomia.png",
    "sha1": "3daa82a79afa9f6b6b2d3f3cbba6501693277093"
@@ -2696,6 +2712,10 @@
   "sitting-faith": {
    "path": "assets/sittings/faith.png",
    "sha1": "15cca287fc657c8191ff02d907bdb593f887a4b7"
+  },
+  "sitting-fand": {
+   "path": "assets/sittings/fand.png",
+   "sha1": "9de14ceb73a9b9493a022173867e927e3bd94f72"
   },
   "sitting-follower": {
    "path": "assets/sittings/follower.png",
@@ -2761,6 +2781,10 @@
    "path": "assets/sittings/healer.png",
    "sha1": "15375db38a590cb06b6d8fcc435733cdb3af95bc"
   },
+  "sitting-hecate": {
+   "path": "assets/sittings/hecate.png",
+   "sha1": "9f08d065aa80688077c272debf15f5966e002c5f"
+  },
   "sitting-hector": {
    "path": "assets/sittings/hector.png",
    "sha1": "4d900e2be7e65c8e85686c1e5b2addaee3da4a46"
@@ -2816,6 +2840,10 @@
   "sitting-humility": {
    "path": "assets/sittings/humility.png",
    "sha1": "e4aa143b6f22ba2e11bf42b4f2ab20c3c6539bb7"
+  },
+  "sitting-huntress": {
+   "path": "assets/sittings/huntress.png",
+   "sha1": "d9c98397021e13445be4c22f25dee5ece69e3be0"
   },
   "sitting-imogen": {
    "path": "assets/sittings/imogen.png",
@@ -2909,6 +2937,10 @@
    "path": "assets/sittings/lyrist.png",
    "sha1": "7459a2dab1b34605621fd5d2a114f06ce0ed18a3"
   },
+  "sitting-macha": {
+   "path": "assets/sittings/macha.png",
+   "sha1": "17e8791ae882d8814096a7f94e2fb33b112824b6"
+  },
   "sitting-marshal": {
    "path": "assets/sittings/marshal.png",
    "sha1": "49de21536f72a06b909ddcf863dd029812809327"
@@ -2976,6 +3008,10 @@
   "sitting-narcissus": {
    "path": "assets/sittings/narcissus.png",
    "sha1": "a94aa2f72e2e5cc080a3227a3747fe38f25157ad"
+  },
+  "sitting-nemain": {
+   "path": "assets/sittings/nemain.png",
+   "sha1": "e5b1623f5c0fd5bad5d09c97d323407045d862d8"
   },
   "sitting-nerissa": {
    "path": "assets/sittings/nerissa.png",

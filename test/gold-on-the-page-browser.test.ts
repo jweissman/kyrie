@@ -101,6 +101,9 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the gold on the deployed page, from
       if (!gold && (s.mode === 'talk' || s.asking)) { await d.away(); s = await d.inspect(); gold = await GoldOnThePage.gold(d, s); }
       // No aim followed yet, and one offered to take up (a new life's first row): taken up, the gold is that aim's.
       if (!gold && !(s.aims ?? []).some(a => a.followed)) { gold = await GoldOnThePage.offered(d, s); }
+      // The aim's way at a risk, which the page says and never gilds: gone by, as the page reads (mediweni's head of
+      // the stair, with a hand hired, had been called a stop without a word: the night of 30 December).
+      gold ??= s.glance?.risked;
       const mark = GoldOnThePage.mark(s);
       if (!seen.has(mark)) { seen.set(mark, seen.size); }
       places.push(s.place?.id ?? s.mode); marks.push(seen.get(mark)!);

@@ -1,7 +1,7 @@
-import { SaveOutcome } from './rules/save-outcome';
+import { FormAttacks } from './form-attacks'; import { SpellModes } from './rules/spell-modes';
+import { AttackRoutine } from './attack-routine'; import { SaveOutcome } from './rules/save-outcome';
 import { Metamagic } from './rules/metamagic';
 import { StrikeMagic } from './rules/strike-magic';
-import { WeaponMagic } from './rules/weapon-magic';
 import { SpellTargets } from './rules/spell-targets';
 import { ApparentTime } from './apparent-time';
 import { SpellSaves } from './spell-saves';
@@ -9,6 +9,7 @@ import { SpellTurning } from './spell-wards';
 import { Reactions } from './reactions';
 import { Conditions } from './ports/conditions';
 import { CompoundEffects } from './compound-effects';
+import { SpellMemory } from './rules/spell-memory';
 import { Spellcasting } from './rules/spellcasting';
 import { Effects, type EffectContext } from './effects';
 import { Targeting } from './rules/targeting';
@@ -95,8 +96,11 @@ export class AbilityUse {
       ? `${context.spellCastId ?? context.turn}:${actor?.id ?? context.source?.id ?? 'source'}:${ability.id}:${context.events.length}`
       : undefined;
     context.resisting = ability.spell?.resistance ? new Map(Object.entries(checks ?? {})) : undefined;
-    if (actor && ability.spell?.zoneDuration && (!check || check.success)) {
-      context.areas?.place(ability, actor, context);
+    if (actor && context.resisting && Targeting.wounds(ability.effects)) {
+      for (const f of Targeting.candidates('ally', actor, context.fighters)) { context.resisting.set(f.id, true); }
+    }
+    if (actor && context.aim && (!check || check.success)) {
+      context.areas?.cast(ability, actor, context);
     }
     context.events.push({ type: 'action', turn: context.turn,
       command: { actor: actor?.id ?? Effects.sourceId(context), ability: ability.id, target: chosenId },
@@ -112,6 +116,14 @@ export class AbilityUse {
   // the first effect that succeeds on no target ends the ability (a missed attack, a saved debuff).
   static perform(ability: ArenaAbility, chosenId: string, expressions: Expressions, context: EffectContext) {
     AbilityUse.validate(ability, context);
+    if (SpellModes.change(ability.id)) { return FormAttacks.change(ability, chosenId, context); }
+    const result = this.use(ability, chosenId, expressions, context);
+    if (result.outcome === 'success' && ability.spell) {
+      FormAttacks.source(context.actor, Metamagic.original(ability.id));
+    }
+    return result;
+  }
+  private static use(ability: ArenaAbility, chosenId: string, expressions: Expressions, context: EffectContext) {
     const power = !context.free && context.actor?.innateSpells?.[ability.id];
     if (power) { context = { ...context, castingLevel: power.castingLevel }; }
     // Split audiences share a single spell and slot. A touch selects one branch. A mass casting has one
@@ -141,6 +153,7 @@ export class AbilityUse {
     if (targetId !== chosenId) {
       context.events.push({ type: 'intercept', turn: context.turn, actor: targetId, target: chosenId });
     }
+    if (actor && ability.spell && !context.free) { SpellMemory.record(actor, ability.id, Metamagic.slot(ability)); }
     const prior = context.spellSaves;
     context.spellSaves = undefined;
     const turned = SpellTurning.resolve(ability, targetId, context, { level, effects }), whole = turned === ability;
@@ -158,14 +171,14 @@ export class AbilityUse {
       return !!took;
     });
     context.spellSaves = prior;
-    if (!context.free && actor?.channel?.spell === ability.id && context.resisting) {
-      actor.channel.resistance = Object.fromEntries(context.resisting);
-    }
+    Spellcasting.channel(ability, context);
     if (applied) { PerkTriggers.after(ability, actor, alive, context); }
+    const completed = context.spellCastId;
     Object.assign(context, { spell, spellCastId, spellProfile });
-    if (!actor || !ApparentTime.held(actor)) { Reactions.cast(ability, actor, context); }
+    if (!actor || !ApparentTime.held(actor)) { Reactions.cast(ability, actor, context, completed); }
     context.drawn = outer; context.aim = aimed; context.applies = laid; context.resisting = resisting;
-    return { outcome: applied ? failed ? 'partial' as const : 'success' as const : 'failure' as const,
+    // These spells give control back to the battle after a successful casting check.
+    return { outcome: applied || ability.id === Spellcasting.maintain || ability.id === 'celerity' ? failed ? 'partial' as const : 'success' as const : 'failure' as const,
       actor: actor?.id, source: context.source?.id ?? actor!.id, targets: [...touched], mana: ability.cost ?? 0 };
   }
   private static resolve({ landed, first, whole, targetId, expressions, context, actor, split }: {
@@ -183,7 +196,7 @@ export class AbilityUse {
       let success = !targets.length && AbilityUse.aimless.has(effect.kind);
       if (success) { Effects.apply(effect, actor!, 0, context); }
       for (const target of AbilityUse.struck(effect, targets, expressions, context)) {
-        if (strike(effect, target)) { success = true; }
+        if (strike(SpellTargets.share(effect, targets, target, context), target)) { success = true; }
       }
       // What follows a blow that missed is not done, unless it is a blow of the body's own (a bite after the blade:
       // the SRD's full attack, each blow its own roll).
@@ -198,14 +211,15 @@ export class AbilityUse {
     if (ability.resist && actor) {
       const dc = expressions.amount(ability.resist.difficulty, Effects.context(actor, context.castingLevel));
       const touched = new Set(effects.flatMap(e => AbilityUse.targets(e, targetId, expressions, context)));
-      for (const target of [...touched].filter(t => area || t.team !== actor.team)) {
+      for (const target of [...touched].filter(t => t.team !== actor.team || (area && !ability.spell?.willingAllies))) {
         if (SpellTurning.ward(ability, actor, target) || !SpellResistance.overcomes(target, context)) { continue; }
-        if (context.spellSaves?.get(ability.resist) ?? Effects.save(target, ability.resist.kind, dc, context)) {
+        if (context.spellSaves?.get(ability.resist) ?? SavingThrows.direct(target, ability.resist.kind, dc, context)) {
           resisted.add(target.id);
           if (!Effects.immune(target, ability.resist.kind)) { SpellSaves.saved(target, context); }
         }
       }
     }
+    if (area && ability.spell?.willingAllies) { SpellTurning.bearer(ability, targetId, context, resisted); }
     return resisted;
   }
   // Whom an effect strikes, of those it falls on: as many as the Hit Dice thrown for it hold, each once; or a volley's.
@@ -215,7 +229,7 @@ export class AbilityUse {
   }
   // A blow aimed at one enemy who is guarded strikes the guard instead, while the guard stands and can act: who, if
   // anyone, stands in its way. What cannot touch the guard goes by them (a ray that harms the dead alone, past a living
-  // guard, to the corpse behind).
+  // guard, to the corpse behind), as does a blow whose striker cannot see them (OR-13633).
   static guard(ability: ArenaAbility, actor: Fighter, targetId: string, fighters: readonly Fighter[]):
     Fighter | undefined {
     if (Volley.burst(ability.effects, ability.area)) { return; }
@@ -225,7 +239,7 @@ export class AbilityUse {
     return target.statuses.filter(s => s.by && Conditions.of(s.id)?.guard)
       .map(s => fighters.find(f => f.id === s.by))
       .find(g => g && g.id !== target.id && g.hp > 0 && g.team === target.team
-        && !g.statuses.some(s => Effects.skips(s.id))
+        && !g.statuses.some(s => Effects.skips(s.id)) && Targeting.candidates('enemy', actor, [g]).length > 0
         && ability.effects.some(e => e.target === 'enemy' && Targeting.eligible(e, g)));
   }
   // One effect on one target (Ability.handleSingleEffect): whether it took hold fully, partly (halved by a save or a
@@ -272,15 +286,13 @@ export class AbilityUse {
       if (effect.save.success !== 'half') { return false; }
       amount = Math.floor(amount / 2); took = 'partial';
     }
-    const sourceBound = effect.kind === 'apply' && Effects.status(effect.status).stacking === 'source-refresh';
-    const effectContext = WeaponMagic.binds(effect) ? WeaponMagic.bound(context, target)
-      : sourceBound && actor && !context.source ? { ...context,
-        source: { id: `${actor.id}:${options.ability ?? 'hook'}`, kind: 'ability' as const } } : context;
+    const effectContext = StrikeMagic.source(effect, target, context, options.ability);
     const start = context.events.length, protect = took === 'partial' && effect.save?.leaveOne;
     Effects.apply(protect ? { ...landed, leaveOne: true } : landed, target, amount, effectContext);
     ShakingOff.mark(effect, target, actor, { expressions, castingLevel: context.castingLevel });
     // Orsino's onHeal: the healer's own statuses answer its healing (a healer marked for judgment burns).
     if (effect.kind === 'heal' && actor) { AbilityUse.hooks(actor, 'onHeal', target, context); }
+    if (harms && actor) { AbilityUse.hooks(actor, 'onHarm', target, context); }
     if (took === 'partial' && harms) {
       const hit = context.events.slice(start).find(e => e.type === 'damage');
       if (hit?.type === 'damage' && hit.modifiers) { hit.modifiers.halfSave = true; hit.rolled = rolled; }
@@ -322,9 +334,10 @@ export class AbilityUse {
       ...attacker.weapon.damageBonus !== undefined ? { least: true } : {},
       ...attacker.weapon.triggers === false ? { triggers: false as const } : {} },
       { ...context, actor, applies: AbilityUse.lays(attacker.weapon.onHit ?? []) });
-    if (!attacker.weapon.missile) { StrikeMagic.answer(target, actor, context); }
+    if (!attacker.weapon.missile) { StrikeMagic.answer(target, actor, context, attacker.weapon.disruption); }
     AbilityUse.hooks(actor, 'onAttackHit', target, context);
     AbilityUse.ride(actor, target, attacker.weapon.onHit, context);
+    if (attacker.weapon.rend) { AttackRoutine.rend(actor, target, attacker.weapon, context); }
     AbilityUse.hooks(actor, 'onAttackResolved', target, context);
     if (spillover && target.hp === 0 && damage.amount > before) {
       AbilityUse.spill(actor, damage.amount - before, attacker.weapon.type, context);
@@ -398,8 +411,8 @@ export class AbilityUse {
   }
   // A status or item hook: each effect touches the holder (target self) or the hook's subject (the creature hit, the
   // attacker who missed, or the holder itself for onAttack). Hooks do not trigger further hooks.
-  static hooks(holder: Fighter, key: HookKey, subject: Fighter, context: EffectContext) {
-    const effects = context.hooking ? [] : Effects.hooks(holder, key);
+  static hooks(holder: Fighter, key: HookKey, subject: Fighter, context: EffectContext & { exceptGroup?: string }) {
+    const effects = context.hooking ? [] : Effects.hooks(holder, key, context.exceptGroup);
     if (!effects.length) { return; }
     const inner: EffectContext = { ...context, actor: holder, hooking: true };
     for (const effect of effects) {

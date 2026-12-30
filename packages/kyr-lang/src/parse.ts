@@ -15,7 +15,7 @@ type EffectBody =
   // with: struck with one of its body's own weapons instead (a lizardfolk's bite), at toHit more or less.
   | { kind: 'attack'; target: Target; spillover?: true; with?: string; toHit?: number; unguarded?: true }
   | { kind: 'damage'; amount: Amount; damageType: string; target: Target; survive?: Amount;
-    against?: { kinds: string[]; amount: Amount } }
+    divineHalf?: true; against?: { kinds: string[]; amount: Amount } }
   | { kind: 'heal'; amount: Amount; target: Target }
   // Orsino's resurrect: a fallen ally back with a share of its health (percent) or the amount, and any traits it
   // comes back with (animate dead's undead).
@@ -38,13 +38,14 @@ type EffectBody =
     escape?: { stat: string; difficulty: number } }
   // pattern: Orsino's removeStatus, a case-insensitive pattern over condition names ("hidden|invisible", ".*").
   | { kind: 'remove'; status: string; target: Target; pattern?: string; dispel?: true | 'greater' | 'all' }
+  | { kind: 'shift'; target: Target; destination: 'press' | 'rear' | 'caster' }
   | { kind: 'dismiss'; target: Target }
   | { kind: 'kill'; target: Target; survive?: Amount; stun?: string }
   | { kind: 'gain'; amount: Amount; resource: Resource; target: Target }
   | { kind: 'learn'; ability: string; target: Target }
   // Orsino's summon: amount creatures (one when unstated) of the named species, or drawn from those `from` names, or
   // from the summoner's ancestry's companions; made at a level (first when unstated). The summoner owns them.
-  | { kind: 'summon'; creature: string; target: Target; from?: string[]; byAncestry?: Record<string, string[]>;
+  | { kind: 'summon'; creature: string; target: Target; from?: string[]; roster?: string[]; byAncestry?: Record<string, string[]>;
     amount?: Amount; level?: number; duration?: number | Amount }
   | { kind: 'travel'; location: string; target: 'self' }
   // A verb of the kernel's (data/rules/probing.kyr: burning, opening, lighting…) tried on what it is aimed at, or on
@@ -55,7 +56,7 @@ type EffectBody =
 // again: what it lays is saved against again on each turn its holder loses to it (see ShakingOff). lesser: a success
 // lays what it lays all the same, for so many rounds (the SRD's partial: Cause Fear's one round shaken).
 export type Save = { stat?: string; kind?: string; difficulty: Amount; success?: 'negate' | 'half'; again?: true;
-  lesser?: number; lesserStatus?: string; leaveOne?: true };
+  lesser?: number; lesserStatus?: string; harm?: { amount: Amount; damageType: string }; leaveOne?: true };
 // onResist: what a resisted spell save does to this damage. targetTrait: the effect only touches creatures with that
 // trait. targetWithoutTrait spares those bearing the trait. count: distinct living enemies drawn by
 // 'random enemies' (Orsino's randomEnemies), all of them if there are fewer. hitDice: how many Hit Dice
@@ -68,11 +69,13 @@ export type Save = { stat?: string; kind?: string; difficulty: Amount; success?:
 // lowering: the world change a declared verb lowers to (OR-1332), its target still the role word it was aimed at
 // (`tried(it, opening)`), which each reader binds in its own context: what the forecast and the world read of it.
 export type Effect = EffectBody & { during?: [number, number]; when?: string; save?: Save; onResist?: 'half' | 'negate'; targetTrait?: string;
-  targetWithoutTrait?: string; targetWithoutRace?: string; lowering?: Change;
-  count?: Amount; hitDice?: number; rolledHitDice?: Amount;
+  targetArmor?: string; targetWithoutTrait?: string; targetWithoutRace?: string; lowering?: Change;
+  count?: Amount; splitVolley?: true; hitDice?: number; rolledHitDice?: Amount;
   // Choose the first creature and fill the remaining places in its zone. An area supplies its own group.
-  group?: { creaturesPerLevel: number } | { levelsPerCreature: number; plusCaster?: true } | { limit: number }
-    | { hitPoints: number } | { hitDicePerLevel: number; atLeastOne?: true } | { all: true };
+  group?: { creaturesPerLevel: number } | { levelsPerCreature: number; plusCaster?: true; plusPrimary?: true }
+    | { limit: number }
+    | { hitPoints: number } | { hitDicePerLevel: number; atLeastOne?: true }
+    | { all: true; acrossRanks?: true; divideDuration?: true };
   targetHitDice?: { min?: number; max?: number; casterMinus?: number };
   targetHp?: { min?: number; max?: number }; targetWithoutStatus?: string;
   chain?: { count: Amount; ratio: number }; touch?: 'melee' | 'ranged';
@@ -81,11 +84,16 @@ export interface ArenaAbility {
   id: string; name: string; effects: Effect[]; cost?: number; cooldown?: number;
   description?: string;
   // A spell spends a slot and is gated by its level; a technique with a level is gated the same way.
-  // resistance: it allows spell resistance (the SRD's "Spell Resistance: Yes", not harmless: see SpellResistance).
+  // Allies willingly accept a beneficial spell. Other creatures can still save and use spell resistance.
   spell?: { tradition: 'arcane' | 'divine'; level: number; descriptors?: string[]; instantaneous?: true;
-    shadow?: 20 | 60 | 80; centered?: true; bargain?: true;
-    school?: string; domain?: string; subschool?: string; sustain?: number | Amount;
-    resistance?: boolean; onEntry?: true; lingers?: true; zoneDuration?: number | Amount };
+    field?: { delivery: string;
+      duration: 'permanent' | 'instant' | number | { roundsPerLevel: number } | { levelsPerUse: number } };
+    disbelief?: true; concentrate?: true; shadow?: 20 | 60 | 80; centered?: true; bargain?: true;
+    school?: string; domain?: string; domainOnly?: true; subschool?: string;
+    repeatTarget?: true; contestLevel?: true;
+    sustain?: number | Amount;
+    creaturesOnly?: true; willingAllies?: true; resistance?: boolean; ignition?: Amount;
+    onEntry?: true; lingers?: true; zoneDuration?: number | Amount };
   level?: number;
   resist?: { kind: string; difficulty: Amount };
   // orEnemy: conditions of the one aimed at, any of which serves as well as the user's own status does.

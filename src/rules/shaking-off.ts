@@ -12,6 +12,19 @@ import type { Fighter } from '../model';
 // the effect"): a condition laid by a save marked `again` keeps the save and its difficulty, and its holder, on each
 // turn it loses to it, saves again; a success ends it, and the turn is spent on the effort.
 export class ShakingOff {
+  // A pattern holds only the conditions laid by this casting. Each other clock keeps running.
+  static round(living: Fighter[], context: EffectContext) {
+    const held = new Set<string>();
+    for (const f of living) { if (f.channel?.holding) { held.add(f.channel.holding); } }
+    for (const f of living) {
+      for (const s of f.statuses) {
+        if (s.clock || s.waits || Conditions.of(s.id)?.braces) { continue; }
+        if (s.dispelGroup && held.has(s.dispelGroup)) { continue; }
+        s.remaining--;
+      }
+      Effecting.given.expire(f, s => !s.clock, context);
+    }
+  }
   // A rout can name both a summoner and a creature already removed with its owner.
   static depart(actor: Fighter, context: EffectContext): boolean {
     const at = context.fighters.indexOf(actor);

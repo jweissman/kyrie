@@ -127,7 +127,7 @@ Module bound_howe "The Bound Howe" {
   Initially Assert serves(sworn, king).
   Person household "the household of the king" at gallery {
     Role "the king's dead household". Species ghoul. Numbers 4. Level 4. Temperament obedient. Lair gallery.
-    Warns "Along the gallery the seated dead turn their heads toward you, one after another, all the way to the end. The nearest rises from its niche with a sound like a sack of knuckles.".
+    Warns "Along the gallery the seated dead turn their heads toward you, one after another, all the way to the end. The nearest rises from its niche with a sound like a door that has not been opened in a thousand years.".
   }
   Initially Set encounterXp(household) to 240.
   Initially Assert serves(household, king).
@@ -542,7 +542,7 @@ Module bound_howe "The Bound Howe" {
   // ---- Under the howe: the shaft foot, the dig-camp, the foul drift, the sump, the older chamber, the well.
   Observe shaft_foot_scene at shaft_foot when true "The shaft lets you down into a rough-cut chamber where the robbers' work gave out: a round of dressed stone broken through with picks, a heap of spoil, and a winch-rope that swings from above and does not quite reach the floor.".
   Observe foot_cage at shaft_foot as sign when true "A wicker cage hangs from a hook in the wall, and in it a jay lies on its back with its feet in the air.".
-  Observe dig_scene at dig when true "The robbers' lower works: a low chamber blasted out of the rock, with props, a rickety table, a lantern-hook, and the stink of damp men. A plan has been nailed to a post. Two dozen picks lie where they were dropped.".
+  Observe dig_scene at dig when true "The robbers' lower works: a low chamber blasted out of the rock, with props, a rickety table, a lantern-hook, and the smell of damp wool. A plan has been nailed to a post. Two dozen picks lie where they were dropped.".
   Observe dig_dead at dig as sign when true "Against the far wall lie the dead of the Spade-Company, laid in a row, with their picks across their chests. Somebody tended them. Somebody, afterwards, did not come back.".
   Observe dig_hole at dig as feature when true "A hole as wide as a door has been broken upward through the roof, into a room above.".
   Observe drift_scene at dig as sign when state(drift_air, foul) "The drift that goes on from here is low and dry and breathes out a sweetness like old fruit. A candle flame stands up in it blue, and dies.".
@@ -558,7 +558,7 @@ Module bound_howe "The Bound Howe" {
   Thing flood "the black water in the flooded passage" on sump_way {
     State deep dangerous "Black water fills the passage to within a hand of its roof. Whoever goes through goes under, in the dark, for as long as it takes.".
     State lined "A line runs through the black water from end to end, fixed to ring-bolts in the roof. Anyone can haul through on it now, holding their breath.".
-    State drained "The passage is drained to a mud floor, slick and stinking.".
+    State drained "The passage is drained to a mud floor, slick and black.".
     Hurts with black_water when deep then lined.
     Change haul "Make fast the robbers' line and haul through" from deep to lined needing rope.
     Change drain_it "Open the old sluice and let the passage drain" from deep to drained after learning sluice_known.

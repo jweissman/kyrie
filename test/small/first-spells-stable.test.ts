@@ -16,7 +16,8 @@ import type { Trait } from '../../src/rules/catalog-schema';
 // design; its first level is then the old with the new spell in place of one). The spell added
 // is a first-level divination of no catalog's, what Detect Secret Doors does under another name, so that its kind
 // is read as any other's (what Comprehend Languages lends a mage has already, and no mage is given it: OR-11120).
-const added = 'synthetic_scrying';
+// This duplicate wins the diviner's tie with Detect Secret Doors, exercising a real substitution.
+const added = 'synthetic_scry';
 const original = Creation.spellbook.bind(Creation);
 const ways = Object.keys(Canon.traits).filter(id => Canon.traits[id]?.spellAccess?.tradition === 'arcane');
 const keys = Array.from({ length: 120 }, (_, i) => `region__party_${i}:spells`);

@@ -63,8 +63,8 @@ export interface Reached {
   name: (id: string) => string; leaves: (to: string[]) => boolean; placed: (id: string) => boolean;
 }
 export class KnownWays {
-  // Read once a world (and what they read noted wherever they are asked again: see WorldMemo).
-  private static readonly read = new WorldMemo<WayInfo[]>();
+  // Read once while nothing they read is written (and what they read noted wherever they are asked again: WorldMemo).
+  private static readonly read = new WorldMemo<WayInfo[]>(true);
   // The known ways from each place (see Itineraries.graph).
   static graph(campaign: CampaignView, clear = false, roam = false, barred = false): Map<string, WayInfo[]> {
     return this.grouped(this.known(campaign, roam), this.flags(campaign.module, { clear, roam, barred }));

@@ -13,6 +13,7 @@ import { Advancement } from '../src/rules/advancement';
 import { Creation } from '../src/rules/creation';
 import { SpellFidelity } from '../src/cli/srd-spell-fidelity';
 import { Summoning } from '../src/summoning';
+import { CompanyChapters } from '../src/handbook/phb-company';
 import studies from '../data/catalog/spell-studies.json';
 
 describe('shared cleric lessons', () => {
@@ -108,7 +109,7 @@ describe('the remaining Orsino spells and SRD words', () => {
     const victim = foe(), beam = trial(adept(['disintegrate'], 12), [victim]);
     beam.cast('disintegrate', victim.id);
     expect(beam.context.events.find(e => e.type === 'save')).toMatchObject({
-      kind: 'fortitude', die: 20, rolled: 16, success: true, difficulty: 22 });
+      kind: 'fortitude', die: 20, base: 2, rolled: 17, success: true, difficulty: 22 });
     expect(300 - victim.hp).toBeGreaterThanOrEqual(5);
     expect(300 - victim.hp).toBeLessThanOrEqual(30);
   });
@@ -151,7 +152,7 @@ describe('the remaining Orsino spells and SRD words', () => {
     const { cast } = trial(adept(['polymorph', 'heteraeos']), [friend, victim]);
     cast('polymorph', 'friend');
     expect(friend.statuses.find(s => s.id === 'polymorphed')?.remaining).toBe(170);
-    expect(Effects.modifiers(friend).attributes?.strength).toBe(8);
+    expect(Effects.scores(friend)).toMatchObject({ strength: 19, dexterity: 13, constitution: 15 });
     cast('heteraeos', 'foe');
     expect(victim.statuses.some(s => s.id === 'sheep_form')).toBe(true);
     for (const f of [friend, victim]) {
@@ -203,6 +204,23 @@ describe('the remaining Orsino spells and SRD words', () => {
 });
 
 describe('specialist studies', () => {
+  it('includes the printed domain spell in the three studies at every playable tier', () => {
+    const domains = { life: 'Healing', death: 'Death', chaos: 'Chaos', law: 'Law', light: 'Sun', nature: 'Animal',
+      war: 'War', storm: 'Air', ocean: 'Water', knowledge: 'Knowledge', magic: 'Magic', trickery: 'Trickery',
+      travel: 'Travel', hospitality: 'Protection' };
+    const mapped = new Set(Object.values(SpellFidelity.map));
+    let covered = 0;
+    for (const [key, domain] of Object.entries(domains)) {
+      for (const [title, source] of Object.entries(SpellFidelity.spells)) {
+        const level = source.levels[domain];
+        if (!level || !mapped.has(title)) { continue; }
+        const tier = studies[key as keyof typeof studies][level]!;
+        expect(tier.map(id => SpellFidelity.map[id]), domain + ' ' + level).toContain(title);
+        covered++;
+      }
+    }
+    expect(covered).toBeGreaterThanOrEqual(85);
+  });
   it('teaches three playable source spells per rank in every school and domain', () => {
     const seen = new Set<string>();
     for (const calling of ['mage', 'cleric']) {
@@ -211,6 +229,12 @@ describe('specialist studies', () => {
         if (access.subschool || key === 'all') { continue; }
         const tiers = studies[key as keyof typeof studies];
         expect(tiers, way).toHaveLength(10);
+        const entry = CompanyChapters.trait(way, way, 'specialization');
+        const lessons = entry.facts!.find(([label]) => label === 'Lessons')![1];
+        for (const [level, ids] of tiers.entries()) {
+          expect(lessons).toContain(level + ' · ' + Canon.abilities[ids[0]!]!.name);
+          expect(entry.refs).toContain('ability:' + ids[0]);
+        }
         seen.add(key);
         const student = content.createCreature(ItemCatalog.canon, way, {
           raceId: 'human', classId: calling, traits: [way], level: 17 });
@@ -225,7 +249,12 @@ describe('specialist studies', () => {
             const a = Canon.abilities[id]!;
             expect(book, key).toContain(id);
             expect(available.has(id), way + ' ' + id).toBe(true);
-            expect(!!(a.source?.orsino || SpellFidelity.map[id]) && lookup(id).effects.length > 0, id).toBe(true);
+            expect(!!(a.source?.orsino || SpellFidelity.map[id]), id).toBe(true);
+            if (!lookup(id).effects.length) {
+              expect(a.world, id).toBeTrue();
+              expect(ids[0]).not.toBe(id);
+              expect(SpellFidelity.identities[id], id).toBeDefined();
+            }
           }
         }
       }
@@ -417,7 +446,8 @@ describe('high magic and its lesser forms', () => {
     expect(Effects.scores(mage).strength).toBe(strength + 12);
     expect(Effects.modifiers(mage).hide).toBe(8);
     expect(Effects.modifiers(mage).resistances?.fire).toBe(1);
-    expect(mage.statuses.find(s => s.id === 'flight')!.remaining).toBe(1700);
+    expect(mage.statuses.find(s => s.id === 'shapechanged')!.remaining).toBe(1700);
+    expect(Effects.modifiers(mage).evasion).toBe(20);
   });
   it('calls one bounded ally on both lists and dismisses it after the last full round', () => {
     const spells = Object.entries(SpellFidelity.map).filter(([, k]) => k.startsWith('summon-monster-'));

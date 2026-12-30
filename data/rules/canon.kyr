@@ -18,14 +18,159 @@ Module world_canon "What every world holds before any adventure is in it, and wh
   Relation befell(fact).
   // Where a plane's travellers arrive from elsewhere: its threshold (data/imbar names each plane's).
   Relation thresholdOf(place, place).
+  // Deadlines count minutes from the end of casting. The catalog supplies each delivery and span.
+  Measure minuteHand(clock) private. Measure spellMinutes(member, ability) private.
+  Relation doorSeal(ability) private. Relation castWall(ability) private.
+  Relation stoneWall(ability) private. Relation shapesStone(ability) private.
+  Relation tunnelSpell(ability) private. Relation runeSpell(ability) private.
+  Relation readsMagic(ability) private. Relation auraVision(ability) private.
+  Relation detectsMagic(ability) private. Relation distantSensor(ability) private.
+  Relation movingSensor(ability) private. Relation briefSight(ability) private.
+  Relation longSight(ability) private. Relation falseImage(ability) private.
+  Relation privacySpell(ability) private. Relation travelWard(ability) private.
+  Relation eyeSpell(ability) private. Relation detectsSensor(ability) private.
+  Relation tracksPerson(ability) private. Relation locatesPerson(ability) private.
+  Relation circleSpell(ability) private. Relation phaseSpell(ability) private.
+  Measure spellUses(member, ability) private.
   Relation placedSpell(place, member, ability).
   Measure spellUntil(place, member, ability).
-  Rule spell_expires heard at ?p when placedSpell(?p, ?m, ?a) and watch(clock) >= spellUntil(?p, ?m, ?a)
+  Rule spell_expires heard at ?p when placedSpell(?p, ?m, ?a) and watch(clock) * 10 + minuteHand(clock) >= spellUntil(?p, ?m, ?a)
     says "{?m}’s {?a} fades." {
     Retract placedSpell(?p, ?m, ?a). Set spellUntil(?p, ?m, ?a) to 0.
   }
-  Query travelWard(a: ability) means not distinct(a, dimensional_lock) or not distinct(a, dimensional_lock_divine).
   Query lockedAgainstTravel(p: place) means placedSpell(p, ?m, ?a) and travelWard(?a).
+  // A partition belongs to the route, so both approaches see the same wall.
+  Relation partition(passage, member, ability) private.
+  Measure barrierUntil(passage) private.
+  Measure openingUntil(passage) private.
+  Query barrierSpell(a: ability, w: passage) means stoneWall(a) or castWall(a) or (doorway(w) and doorSeal(a)).
+  Query besideWay(c: group, w: passage) means at(c, ?p) and connects(w, ?p, ?d) and visibleTo(w, c).
+  Action seal_way(actor: group, caster: member, technique: ability, way: passage) "Have {caster} cast {technique} across {way}" {
+    Time 1 minute.
+    Requires able(actor) and memberOf(caster, actor) and awake(caster) and canCast(caster, technique)
+      and at(actor, ?s) and connects(way, ?s, ?d) and visibleTo(way, actor) and barrierSpell(technique, way)
+      and not sealedWay(way) and not throughWay(way).
+    Resolve petition(technique, caster).
+    On success {
+      Assert sealedWay(way). Assert partition(way, caster, technique).
+      If not distinct(technique, arcane_lock), Assert sealKey(actor, way).
+      Set barrierUntil(way) to 0.
+      If spellMinutes(caster, technique) > 0, Set barrierUntil(way) to watch(clock) * 10 + minuteHand(clock) + 1 + spellMinutes(caster, technique).
+    }
+    Result "{caster} seals {way}.".
+  }
+  Rule barrier_melts heard at ?s when sealedWay(?w) and barrierUntil(?w) > 0 and watch(clock) * 10 + minuteHand(clock) >= barrierUntil(?w) and connects(?w, ?s, ?d)
+    says "The spell sealing {?w} fades." {
+    Retract sealedWay(?w).
+  }
+  Rule barrier_gone when partition(?w, ?m, ?a) and not sealedWay(?w) {
+    Retract partition(?w, ?m, ?a). Set barrierUntil(?w) to 0.
+  }
+  Rule key_gone when sealKey(?c, ?w) and not sealedWay(?w) { Retract sealKey(?c, ?w). }
+  Action dismiss_barrier(actor: group, caster: member, technique: ability, way: passage) "Have {caster} dismiss {technique} at {way}" {
+    Time 1 minute.
+    Requires able(actor) and partition(way, caster, technique) and memberOf(caster, actor) and awake(caster)
+      and besideWay(actor, way) and (not distinct(technique, hold_portal) or not distinct(technique, wall_of_force)).
+    On success { Retract sealedWay(way). }
+    Result "{way} is free of the spell.".
+  }
+  Action unseal_lock(actor: group, caster: member, technique: ability, way: passage, site: place) "Have {caster} dispel the arcane lock on {way} with {technique}" {
+    Time 1 minute.
+    Requires able(actor) and at(actor, site) and partition(way, caster, arcane_lock) and memberOf(caster, actor)
+      and awake(caster) and besideWay(actor, way) and canCast(caster, technique) and dispelsSpell(technique).
+    Resolve invoke(technique, caster, site).
+    On success { Retract sealedWay(way). }
+    Result "The arcane lock falls away.".
+  }
+  Action breach_wall(actor: group, way: passage, technique: ability) "Break through {technique} at {way}" {
+    Time 1 hour.
+    Requires able(actor) and partition(way, ?m, technique) and besideWay(actor, way)
+      and stoneWall(technique).
+    On success { Retract sealedWay(way). }
+    Result "The last slab falls.".
+  }
+  Action break_ice(actor: group, way: passage) "Break the ice at {way}" {
+    Time 1 minute.
+    Requires able(actor) and partition(way, ?m, wall_of_ice) and besideWay(actor, way).
+    On success { Retract sealedWay(way). }
+    Result "The ice shatters.".
+  }
+  Action cut_iron(actor: group, way: passage) "Cut through the iron wall at {way}" {
+    Time 2 hours.
+    Requires able(actor) and partition(way, ?m, wall_of_iron) and besideWay(actor, way).
+    On success { Retract sealedWay(way). }
+    Result "A sheet of iron falls away.".
+  }
+  Action shape_stone(actor: group, caster: member, technique: ability, way: passage) "Have {caster} open {way} with {technique}" {
+    Time 1 minute.
+    Requires able(actor) and memberOf(caster, actor) and awake(caster) and canCast(caster, technique)
+      and shapesStone(technique)
+      and partition(way, ?m, ?a) and stoneWall(?a) and besideWay(actor, way).
+    Resolve petition(technique, caster).
+    On success { Retract sealedWay(way). }
+    Result "An arch opens in the stone.".
+  }
+  Query solidWay(w: passage) means (blockedWay(w) and not sealedWay(w)) or (partition(w, ?m, ?a) and stoneWall(?a)).
+  Action open_tunnel(actor: group, caster: member, way: passage) "Have {caster} cast Passwall at {way}" {
+    Time 1 minute.
+    Requires able(actor) and memberOf(caster, actor) and awake(caster) and canCast(caster, passwall) and tunnelSpell(passwall)
+      and at(actor, ?s) and connects(way, ?s, ?d) and visibleTo(way, actor) and solidWay(way) and not throughWay(way).
+    Resolve petition(passwall, caster).
+    On success { Assert throughWay(way). Set openingUntil(way) to watch(clock) * 10 + minuteHand(clock) + 1 + spellMinutes(caster, passwall). }
+    Result "A tunnel opens through the barrier.".
+  }
+  Rule tunnel_closes heard at ?s when throughWay(?w) and watch(clock) * 10 + minuteHand(clock) >= openingUntil(?w) and connects(?w, ?s, ?d)
+    says "The tunnel through {?w} closes." {
+    Retract throughWay(?w). Set openingUntil(?w) to 0.
+  }
+  Measure phasePower(group, passage) private.
+  Relation phasedWay(group, passage).
+  Action open_phase(actor: group, caster: member, technique: ability, way: passage) "Have {caster} cast {technique} at {way}" {
+    Time 1 minute.
+    Requires able(actor) and memberOf(caster, actor) and awake(caster) and canCast(caster, technique)
+      and phaseSpell(technique) and spellUses(caster, technique) > 0
+      and at(actor, ?s) and connects(way, ?s, ?d) and visibleTo(way, actor) and solidWay(way)
+      and not throughWay(way) and not phasedWay(actor, way).
+    Resolve petition(technique, caster).
+    On success { Assert phasedWay(actor, way). Set phasePower(actor, way) to spellUses(caster, technique). }
+    Result "A private door opens at {way}.".
+  }
+  Action use_phase(actor: group, way: passage, origin: place, destination: place) "Take the phase door through {way} to {destination}" {
+    Requires able(actor) and phasedWay(actor, way) and phasePower(actor, way) >= 1 and at(actor, origin)
+      and connects(way, origin, destination) and solidWay(way) and not throughWay(way) and safeRoute(way, actor)
+      and equippedInto(actor, way, destination) and mobile(actor).
+    Time travelTime(way).
+    On success {
+      Assert at(actor, destination). Assert tookWay(actor, way). If needs(way, climbing), Assert climbed(actor, way).
+      Set phasePower(actor, way) to phasePower(actor, way) - 1.
+    }
+    Result "The company passes through the wall.".
+  }
+  Rule phase_spent heard near ?c when phasedWay(?c, ?w) and phasePower(?c, ?w) < 1
+    says "The phase door closes behind you." {
+    Retract phasedWay(?c, ?w). Set phasePower(?c, ?w) to 0.
+  }
+  Relation trackingPerson(group, group). Measure trailUntil(group, group) private.
+  Relation creatureBearing(group, group, passage) private.
+  Action sense_person(actor: group, caster: member, person: group) "Have {caster} find the direction of {person} with Locate Creature" {
+    Time 1 minute.
+    Requires able(actor) and memberOf(caster, actor) and awake(caster) and canCast(caster, locate_creature) and tracksPerson(locate_creature)
+      and acquainted(person, actor) and distinct(actor, person) and not dead(person) and not trackingPerson(actor, person).
+    Resolve petition(locate_creature, caster).
+    On success { Assert trackingPerson(actor, person). Set trailUntil(actor, person) to watch(clock) * 10 + minuteHand(clock) + 1 + spellMinutes(caster, locate_creature). }
+    Result "{caster} listens for a familiar footfall.".
+  }
+  Query inDirection(c: group, g: group, w: passage) means trackingPerson(c, g) and at(c, ?s) and at(g, ?d)
+    and connects(w, ?s, ?d) and visibleTo(w, c) and not dead(g) and not maskedSite(?d).
+  Rule direction_found heard at ?s when trackingPerson(?c, ?g) and at(?c, ?s) and connects(?w, ?s, ?d)
+    and inDirection(?c, ?g, ?w) and not creatureBearing(?c, ?g, ?w) says "You sense {?g} along {?w}." {
+    Assert creatureBearing(?c, ?g, ?w).
+  }
+  Rule direction_lost when creatureBearing(?c, ?g, ?w) and not inDirection(?c, ?g, ?w) { Retract creatureBearing(?c, ?g, ?w). }
+  Rule trail_ends heard near ?c when trackingPerson(?c, ?g) and watch(clock) * 10 + minuteHand(clock) >= trailUntil(?c, ?g)
+    says "You lose the trail of {?g}." {
+    Retract trackingPerson(?c, ?g). Set trailUntil(?c, ?g) to 0.
+  }
   Action ward_travel(actor: group, caster: member, placedMagic: ability, site: place) "Have {caster} cast {placedMagic} on {site}" {
     Time 1 minute.
     Description "Block magical journeys to and from this place for one day per level.".
@@ -34,7 +179,7 @@ Module world_canon "What every world holds before any adventure is in it, and wh
     Resolve invoke(placedMagic, caster, site).
     On success {
       Assert placedSpell(site, caster, placedMagic).
-      Set spellUntil(site, caster, placedMagic) to watch(clock) + levelOf(caster) * 144.
+      Set spellUntil(site, caster, placedMagic) to watch(clock) * 10 + minuteHand(clock) + 1 + spellMinutes(caster, placedMagic).
     }
     Result "An emerald shimmer settles over {site}.".
   }
@@ -83,7 +228,7 @@ Module world_canon "What every world holds before any adventure is in it, and wh
     says "{?g} is at {?p}." {
     Retract seekingPlace(?c, ?g). Assert charted(?c, ?p).
   }
-  Query locateWith(a: ability) means not distinct(a, discern_location) or not distinct(a, discern_location_arcane)
+  Query locateWith(a: ability) means locatesPerson(a)
     or not distinct(a, miracle) or not distinct(a, wish).
   Action locate_person(actor: group, caster: member, technique: ability, person: group) "Locate {person} with {technique} ({caster})" {
     Description "Learn their present location for future journeys. Wish costs 5000 XP.".
@@ -100,25 +245,87 @@ Module world_canon "What every world holds before any adventure is in it, and wh
   Relation glimpse(group, group, place) private.
   Query consentsToView(g: group, c: group) means acquainted(g, c) and not hostile(g, c) and able(g)
     and (trusts(g, c) or willing(g, c)).
-  Query seesThrough(c: group, g: group) means scrying(c, g) and watch(clock) < scryUntil(c, g)
+  Query seesThrough(c: group, g: group) means scrying(c, g) and watch(clock) * 10 + minuteHand(clock) < scryUntil(c, g)
     and consentsToView(g, c) and not screened(g).
+  // The invisible signature belongs to the surface and its writer. Seeing it and reading it are separate.
+  Relation inscribed(place, member).
+  Relation readSignature(member, member).
+  Relation readingMagic(member) private. Measure readingUntil(member) private.
+  Query litRune(c: group, s: place, m: member) means at(c, s) and inscribed(s, m) and surveying(c, s, ?a) and auraSight(?a).
+  Action sign_site(actor: group, caster: member, site: place) "Have {caster} leave an invisible mark at {site}" {
+    Time 1 minute.
+    Requires able(actor) and at(actor, site) and memberOf(caster, actor) and awake(caster)
+      and canCast(caster, arcane_mark) and runeSpell(arcane_mark) and not inscribed(site, caster).
+    Resolve petition(arcane_mark, caster).
+    On success { Assert inscribed(site, caster). }
+    Result "{caster} traces a rune on the surface. The last stroke disappears.".
+  }
+  Action erase_rune(actor: group, caster: member, site: place, writer: member) "Erase the glowing rune of {writer} ({caster})" {
+    Time 1 minute.
+    Requires able(actor) and memberOf(caster, actor) and awake(caster) and at(actor, site)
+      and canCast(caster, erase) and inscribed(site, writer) and litRune(actor, site, writer)
+      and readSignature(caster, writer) and distinct(caster, writer).
+    Resolve petition(erase, caster).
+    On success { Retract inscribed(site, writer). }
+    Result "The strokes fade to bare stone.".
+  }
+  Action dismiss_mark(actor: group, caster: member, site: place) "Have {caster} dismiss the mark at {site}" {
+    Time 1 minute.
+    Requires able(actor) and at(actor, site) and memberOf(caster, actor) and awake(caster) and inscribed(site, caster).
+    On success { Retract inscribed(site, caster). }
+    Result "{caster} wipes the mark away.".
+  }
+  Action read_inscription(actor: group, caster: member, technique: ability, site: place) "Use {technique} on the glowing inscription ({caster})" {
+    Time 1 minute.
+    Requires able(actor) and at(actor, site) and memberOf(caster, actor) and awake(caster)
+      and canCast(caster, technique) and readsMagic(technique)
+      and inscribed(site, ?maker) and surveying(actor, site, ?survey) and auraSight(?survey)
+      and not readSignature(caster, ?maker) and not readingMagic(caster).
+    Resolve petition(technique, caster).
+    On success {
+      Assert readingMagic(caster). Set readingUntil(caster) to watch(clock) * 10 + minuteHand(clock) + 1 + spellMinutes(caster, technique).
+    }
+    Result "The strokes resolve into a signature.".
+  }
+  Rule decipher_mark heard at ?s when readingMagic(?r) and memberOf(?r, ?g) and litRune(?g, ?s, ?m)
+    and awake(?r) and not readSignature(?r, ?m) says "{?r} recognises the mark of {?m}." {
+    Assert readSignature(?r, ?m).
+  }
+  Rule reading_ends when readingMagic(?r) and watch(clock) * 10 + minuteHand(clock) >= readingUntil(?r) {
+    Retract readingMagic(?r). Set readingUntil(?r) to 0.
+  }
   Relation watchedAura(group, place, member, ability) private.
   Relation identifiedAura(group, place, member, ability) private.
   Relation surveying(group, place, ability) private.
+  Relation sightActive(member, ability) private.
+  Measure sightUntil(member, ability) private.
+  Query seeingAuras(c: group, a: ability) means memberOf(?m, c) and awake(?m) and sightActive(?m, a).
+  Rule sight_fades when sightActive(?m, ?a) and watch(clock) * 10 + minuteHand(clock) >= sightUntil(?m, ?a) {
+    Retract sightActive(?m, ?a). Set sightUntil(?m, ?a) to 0.
+  }
+  Rule sight_follows when sightActive(?m, ?a) and memberOf(?m, ?c) and awake(?m) and at(?c, ?s)
+    and not surveying(?c, ?s, ?a) {
+    Assert surveying(?c, ?s, ?a).
+  }
   Measure surveyUntil(group, place, ability) private.
-  Query auraSight(a: ability) means not distinct(a, arcane_sight) or not distinct(a, greater_arcane_sight).
+  Query auraSight(a: ability) means detectsMagic(a) or auraVision(a).
   Action survey_magic(actor: group, caster: member, technique: ability, site: place) "Survey {site} with {technique} ({caster})" {
     Time 1 minute.
     Requires able(actor) and at(actor, site) and memberOf(caster, actor) and awake(caster)
-      and auraSight(technique) and canCast(caster, technique) and placedSpell(site, ?m, ?a)
+      and auraSight(technique) and canCast(caster, technique)
+      and (auraVision(technique) or placedSpell(site, ?m, ?a) or inscribed(site, ?maker))
       and not surveying(actor, site, technique).
     Resolve petition(technique, caster).
     On success {
-      Assert surveying(actor, site, technique). Set surveyUntil(actor, site, technique) to watch(clock) + 1.
+      If auraVision(technique), Assert sightActive(caster, technique).
+      If auraVision(technique), Set sightUntil(caster, technique) to watch(clock) * 10 + minuteHand(clock) + 1 + spellMinutes(caster, technique).
+      Assert surveying(actor, site, technique). Set surveyUntil(actor, site, technique) to watch(clock) * 10 + minuteHand(clock) + 1 + spellMinutes(caster, technique).
     }
-    Result "The edges of the spell shine blue.".
+    Result "Magic shines blue at {site}.".
   }
-  Rule notice_aura heard at ?s when surveying(?c, ?s, arcane_sight) and placedSpell(?s, ?m, ?a)
+  Query sensing(c: group, s: place) means surveying(c, s, arcane_sight)
+    or surveying(c, s, detect_magic) or surveying(c, s, detect_magic_divine).
+  Rule notice_aura heard at ?s when sensing(?c, ?s) and placedSpell(?s, ?m, ?a)
     and not watchedAura(?c, ?s, ?m, ?a) says "You see a magical aura at {?s}." {
     Assert watchedAura(?c, ?s, ?m, ?a).
   }
@@ -126,18 +333,142 @@ Module world_canon "What every world holds before any adventure is in it, and wh
     and not identifiedAura(?c, ?s, ?m, ?a) says "You recognise {?a} at {?s}." {
     Assert identifiedAura(?c, ?s, ?m, ?a).
   }
-  Rule leave_survey when surveying(?c, ?s, ?a) and (not at(?c, ?s) or watch(clock) >= surveyUntil(?c, ?s, ?a)) {
+  Rule leave_survey when surveying(?c, ?s, ?a) and (not at(?c, ?s)
+    or (auraVision(?a) and not seeingAuras(?c, ?a))
+    or (not auraVision(?a) and watch(clock) * 10 + minuteHand(clock) >= surveyUntil(?c, ?s, ?a))) {
     Retract surveying(?c, ?s, ?a). Set surveyUntil(?c, ?s, ?a) to 0.
   }
   Rule lose_aura when watchedAura(?c, ?s, ?m, ?a)
-    and (not placedSpell(?s, ?m, ?a) or not surveying(?c, ?s, arcane_sight)) {
+    and (not placedSpell(?s, ?m, ?a) or not sensing(?c, ?s)) {
     Retract watchedAura(?c, ?s, ?m, ?a).
   }
   Rule lose_name when identifiedAura(?c, ?s, ?m, ?a)
     and (not placedSpell(?s, ?m, ?a) or not surveying(?c, ?s, greater_arcane_sight)) {
     Retract identifiedAura(?c, ?s, ?m, ?a).
   }
-  Query eyeSpell(a: ability) means not distinct(a, prying_eyes) or not distinct(a, greater_prying_eyes).
+  // A winged scout makes one circuit and returns. The company has a chart but has not visited.
+  Action fly_ahead(actor: group, flier: member, site: place, destination: place) "Scout the way to {destination} from the air ({flier})" {
+    Time 1 minute.
+    Requires able(actor) and at(actor, site) and memberOf(flier, actor) and awake(flier)
+      and brings(flier, aerial_scouting) and not indoors(site) and connects(?way, site, destination)
+      and visibleTo(?way, actor) and not barredFor(?way, actor) and not closed(destination)
+      and not indoors(destination) and samePlane(site, destination) and not chart(actor, destination).
+    On success { Assert charted(actor, destination). }
+    Result "{flier} circles back. You can trace the way to {destination}.".
+  }
+  // A sensor charts a place without bringing the company there. Only the eye can go on.
+  Relation sensor(member, ability, place).
+  Measure sensorUntil(member, ability) private.
+  Query remoteSight(a: ability) means movingSensor(a) or distantSensor(a).
+  Query sensorPath(g: group, s: place, d: place, a: ability) means connects(?w, s, d)
+    and visibleTo(?w, g) and not closed(d) and samePlane(s, d)
+    and (distantSensor(a) or not barredFor(?w, g)).
+  // Check the route only after finding a caster and a connected destination.
+  Query blocksSensor(g: group, s: place, d: place, a: ability) means not sensorPath(g, s, d, a).
+  Action look_beyond(actor: group, caster: member, technique: ability, site: place, destination: place) "View {destination} with {technique} ({caster})" {
+    Time 10 minutes.
+    Requires able(actor) and at(actor, site) and memberOf(caster, actor) and awake(caster)
+      and canCast(caster, technique) and remoteSight(technique) and not sensor(caster, technique, ?here)
+      and connects(?route, site, destination) and not blocksSensor(actor, site, destination, technique).
+    Resolve petition(technique, caster).
+    On success {
+      Assert sensor(caster, technique, destination). Assert charted(actor, destination).
+      Set sensorUntil(caster, technique) to watch(clock) * 10 + minuteHand(clock) + 10 + spellMinutes(caster, technique).
+    }
+    Result "{destination} comes into view.".
+  }
+  Action guide_eye(actor: group, caster: member, origin: place, destination: place) "Guide the eye from {origin} to {destination} ({caster})" {
+    Time 1 minute.
+    Requires able(actor) and memberOf(caster, actor) and awake(caster)
+      and sensor(caster, arcane_eye, origin) and sensorPath(actor, origin, destination, arcane_eye).
+    On success {
+      Retract sensor(caster, arcane_eye, origin). Assert sensor(caster, arcane_eye, destination).
+      Assert charted(actor, destination).
+    }
+    Result "The eye drifts into {destination}.".
+  }
+  Rule sensor_fades when sensor(?m, ?a, ?s) and watch(clock) * 10 + minuteHand(clock) >= sensorUntil(?m, ?a)
+    says "The view through {?m}’s sensor fades." {
+    Retract sensor(?m, ?a, ?s). Set sensorUntil(?m, ?a) to 0.
+  }
+  Relation glimpsedBy(member, group, place) private.
+  // By what a spell does, never by its name: a module's own screen, a painted one, is no spell (test/thing-nowhere).
+  Query maskedSite(s: place) means placedSpell(s, ?caster, ?a) and (falseImage(?a) or privacySpell(?a)).
+  Rule sensor_sighting heard at ?here when sensor(?m, ?a, ?s) and memberOf(?m, ?c) and at(?c, ?here)
+    and at(?g, ?s) and distinct(?c, ?g) and not maskedSite(?s) and not glimpsedBy(?m, ?g, ?s)
+    says "{?m} spots {?g} at {?s}." {
+    Assert glimpsedBy(?m, ?g, ?s).
+  }
+  Rule sensor_lost when glimpsedBy(?m, ?g, ?s) and (not sensor(?m, ?a, ?s) or not at(?g, ?s) or maskedSite(?s)) {
+    Retract glimpsedBy(?m, ?g, ?s).
+  }
+  Action mask_site(actor: group, caster: member, site: place, technique: ability) "Hide everyone at {site} with False Vision ({caster})" {
+    Time 1 minute.
+    Requires able(actor) and memberOf(caster, actor) and at(actor, site) and awake(caster)
+      and falseImage(technique) and canCast(caster, technique) and not maskedSite(site).
+    Resolve petition(technique, caster).
+    On success {
+      Assert placedSpell(site, caster, technique).
+      Set spellUntil(site, caster, technique) to watch(clock) * 10 + minuteHand(clock) + 1 + spellMinutes(caster, technique).
+    }
+    Result "A watcher now sees an empty place.".
+  }
+  Relation watchingSensors(member).
+  Measure watchSensorsUntil(member) private.
+  Action detect_sensors(actor: group, caster: member) "Watch for scrying with Detect Scrying ({caster})" {
+    Time 1 minute.
+    Requires able(actor) and memberOf(caster, actor) and awake(caster)
+      and canCast(caster, detect_scrying) and detectsSensor(detect_scrying) and not watchingSensors(caster).
+    Resolve petition(detect_scrying, caster).
+    On success {
+      Assert watchingSensors(caster). Set watchSensorsUntil(caster) to watch(clock) * 10 + minuteHand(clock) + 1 + spellMinutes(caster, detect_scrying).
+    }
+    Result "{caster} keeps watch for magical eyes.".
+  }
+  Relation noticedSensor(member, place) private.
+  Query sensorHere(s: place) means sensor(?m, ?a, s) or (scrying(?c, ?g) and at(?g, s)).
+  Rule watcher_alert heard at ?s when watchingSensors(?m) and memberOf(?m, ?g) and at(?g, ?s)
+    and sensorHere(?s) and not noticedSensor(?m, ?s) says "{?m} senses a magical eye here." {
+    Assert noticedSensor(?m, ?s).
+  }
+  Query watcherAt(m: member, s: place) means memberOf(m, ?g) and at(?g, s).
+  Rule watcher_clear when noticedSensor(?m, ?s) and (not watchingSensors(?m) or not sensorHere(?s)
+    or not watcherAt(?m, ?s)) {
+    Retract noticedSensor(?m, ?s).
+  }
+  Rule watcher_ends when watchingSensors(?m) and watch(clock) * 10 + minuteHand(clock) >= watchSensorsUntil(?m)
+    says "{?m} can no longer sense scrying." {
+    Retract watchingSensors(?m). Set watchSensorsUntil(?m) to 0.
+  }
+  Relation askedOmen(group, passage, place) private.
+  Relation illOmen(group, passage, place) private.
+  Relation quietOmen(group, passage, place) private.
+  Measure omenUntil(group, passage, place) private.
+  Query perilAhead(c: group, w: passage, d: place) means barredFor(w, c) or closed(d)
+    or (at(?g, d) and hostile(?g, c) and able(?g)).
+  Action seek_omen(actor: group, caster: member, site: place, way: passage, destination: place) "Read an omen for {way} ({caster})" {
+    Time 1 minute.
+    Requires able(actor) and at(actor, site) and memberOf(caster, actor) and awake(caster)
+      and canCast(caster, augury_divine) and connects(way, site, destination) and visibleTo(way, actor)
+      and not askedOmen(actor, way, destination).
+    Resolve petition(augury_divine, caster).
+    On success {
+      Assert askedOmen(actor, way, destination). Set omenUntil(actor, way, destination) to watch(clock) + 3.
+    }
+    Result "{caster} casts the bones.".
+  }
+  Rule bones_warn heard at ?s when askedOmen(?c, ?w, ?d) and at(?c, ?s) and perilAhead(?c, ?w, ?d)
+    and not illOmen(?c, ?w, ?d) and not quietOmen(?c, ?w, ?d) says "Woe on {?w}. The bones lie crossed." {
+    Assert illOmen(?c, ?w, ?d).
+  }
+  Rule bones_quiet heard at ?s when askedOmen(?c, ?w, ?d) and at(?c, ?s) and not perilAhead(?c, ?w, ?d)
+    and not illOmen(?c, ?w, ?d) and not quietOmen(?c, ?w, ?d) says "The bones show no danger on {?w}." {
+    Assert quietOmen(?c, ?w, ?d).
+  }
+  Rule omen_fades when askedOmen(?c, ?w, ?d) and watch(clock) >= omenUntil(?c, ?w, ?d) {
+    Retract askedOmen(?c, ?w, ?d). Retract illOmen(?c, ?w, ?d). Retract quietOmen(?c, ?w, ?d).
+    Set omenUntil(?c, ?w, ?d) to 0.
+  }
   Query eyeRoute(c: group, s: place, w: passage, d: place, a: ability) means connects(w, s, d)
     and not barredFor(w, c) and not closed(d) and not chart(c, d)
     and (visibleTo(w, c) or not distinct(a, greater_prying_eyes)).
@@ -149,7 +480,7 @@ Module world_canon "What every world holds before any adventure is in it, and wh
       and eyeSpell(technique) and canCast(caster, technique) and not nothingToScout(actor, site, technique).
     Resolve petition(technique, caster).
     On success {
-      Assert surveying(actor, site, technique). Set surveyUntil(actor, site, technique) to watch(clock) + 1.
+      Assert surveying(actor, site, technique). Set surveyUntil(actor, site, technique) to watch(clock) * 10 + minuteHand(clock) + 1 + spellMinutes(caster, technique).
     }
     Result "The eyes fan out.".
   }
@@ -157,8 +488,7 @@ Module world_canon "What every world holds before any adventure is in it, and wh
     and eyeRoute(?c, ?s, ?w, ?d, ?a) says "A returning eye shows you {?d}." {
     Assert charted(?c, ?d).
   }
-  Query privacySpell(a: ability) means not distinct(a, screen) or not distinct(a, mages_private_sanctum).
-  Query screened(g: group) means at(g, ?p) and placedSpell(?p, ?m, ?a) and privacySpell(?a).
+  Query screened(g: group) means at(g, ?p) and maskedSite(?p).
   Action hide_from_scrying(actor: group, caster: member, technique: ability, site: place) "Shield {site} with {technique} ({caster})" {
     Time 10 minutes.
     Description "Prevent remote viewers from watching anyone here for one day.".
@@ -167,23 +497,23 @@ Module world_canon "What every world holds before any adventure is in it, and wh
     Resolve petition(technique, caster).
     On success {
       Assert placedSpell(site, caster, technique).
-      Set spellUntil(site, caster, technique) to watch(clock) + 1 + 144.
+      Set spellUntil(site, caster, technique) to watch(clock) * 10 + minuteHand(clock) + 10 + spellMinutes(caster, technique).
     }
     Result "The air over {site} shimmers like glass.".
   }
-  Action scry_briefly(actor: group, caster: member, person: group) "Scry on {person} ({caster})" {
+  Action scry_briefly(actor: group, caster: member, person: group, technique: ability) "Scry on {person} ({caster})" {
     Time 1 hour.
-    Description "Watch a willing friend for one watch after the ritual.".
-    Requires able(actor) and memberOf(caster, actor) and awake(caster) and canCast(caster, scrying)
+    Description "Watch a willing friend for one minute per level after the ritual.".
+    Requires able(actor) and memberOf(caster, actor) and awake(caster) and canCast(caster, technique) and briefSight(technique)
       and consentsToView(person, actor) and distinct(actor, person) and not screened(person)
       and at(person, ?p) and not together(actor, person) and not scrying(actor, person).
-    Resolve petition(scrying, caster).
+    Resolve petition(technique, caster).
     On success {
-      Assert scrying(actor, person). Set scryUntil(actor, person) to watch(clock) + 7.
+      Assert scrying(actor, person). Set scryUntil(actor, person) to watch(clock) * 10 + minuteHand(clock) + 60 + spellMinutes(caster, technique).
     }
     Result "You catch a glimpse of {person}.".
   }
-  Query scryWith(a: ability) means not distinct(a, greater_scrying) or not distinct(a, greater_scrying_arcane)
+  Query scryWith(a: ability) means longSight(a)
     or not distinct(a, miracle) or not distinct(a, wish).
   Action scry_person(actor: group, caster: member, technique: ability, person: group) "Watch over {person} with {technique} ({caster})" {
     Description "See their location for an hour per level. Wish costs 5000 XP.".
@@ -193,7 +523,8 @@ Module world_canon "What every world holds before any adventure is in it, and wh
       and at(person, ?p) and not together(actor, person) and not scrying(actor, person).
     Resolve petition(technique, caster).
     On success {
-      Assert scrying(actor, person). Set scryUntil(actor, person) to watch(clock) + levelOf(caster) * 6.
+      Assert scrying(actor, person). Set scryUntil(actor, person) to watch(clock) * 10 + minuteHand(clock) + 1 + levelOf(caster) * 60.
+      If longSight(technique), Set scryUntil(actor, person) to watch(clock) * 10 + minuteHand(clock) + 1 + spellMinutes(caster, technique).
     }
     Result "A window opens on {person}.".
   }
@@ -253,14 +584,15 @@ Module world_canon "What every world holds before any adventure is in it, and wh
     Result "The last of the company steps through. The gate shuts behind you.".
   }
   Relation silverCord(group, place) exclusive.
-  Action project_astral(actor: group, caster: member, site: place, arrival: place) "Project to {arrival} on a silver cord ({caster})" {
+  Query projects(a: ability) means not distinct(a, astral_projection) or not distinct(a, astral_projection_divine).
+  Action project_astral(actor: group, caster: member, site: place, arrival: place, technique: ability) "Project to {arrival} on a silver cord ({caster})" {
     Time 30 minutes.
     Description "Visit another plane with one companion per two levels. Return along the cord without a second spell.".
-    Requires able(actor) and memberOf(caster, actor) and awake(caster) and canCast(caster, astral_projection)
+    Requires able(actor) and memberOf(caster, actor) and awake(caster) and canCast(caster, technique) and projects(technique)
       and gateArrival(actor, site, arrival) and not silverCord(actor, ?origin)
       and levelOf(caster) + 2 >= count(memberOf(?passenger, actor)) * 2
       and not lockedAgainstTravel(site) and not lockedAgainstTravel(arrival).
-    Resolve invoke(astral_projection, caster, arrival).
+    Resolve invoke(technique, caster, arrival).
     On success { Assert silverCord(actor, site). }
     Result "A silver cord stretches back to {site}.".
   }
@@ -272,13 +604,14 @@ Module world_canon "What every world holds before any adventure is in it, and wh
     Result "The cord draws you back to {arrival} and vanishes.".
   }
   Relation returnToken(member, place) exclusive.
-  Action bind_refuge(actor: group, caster: member, site: place) "Bind a Refuge token to {site} ({caster})" {
+  Query bindsRefuge(a: ability) means not distinct(a, refuge_token) or not distinct(a, refuge_token_divine).
+  Action bind_refuge(actor: group, caster: member, site: place, technique: ability) "Bind a Refuge token to {site} ({caster})" {
     Time 1 minute.
     Description "Store one return journey for the company, replacing any earlier token.".
     Requires able(actor) and at(actor, site) and memberOf(caster, actor) and awake(caster)
-      and canCast(caster, refuge_token) and settled(site) and not closed(site) and not lockedAgainstTravel(site)
+      and canCast(caster, technique) and bindsRefuge(technique) and settled(site) and not closed(site) and not lockedAgainstTravel(site)
       and not returnToken(caster, site).
-    Resolve petition(refuge_token, caster).
+    Resolve petition(technique, caster).
     On success { Assert returnToken(caster, site). }
     Result "{caster} binds a token to {site}.".
   }
@@ -299,12 +632,12 @@ Module world_canon "What every world holds before any adventure is in it, and wh
     Time 10 minutes.
     Description "Open a one-way passage for ten minutes per level.".
     Requires able(actor) and memberOf(caster, actor) and awake(caster) and knownArrival(actor, site, arrival)
-      and canCast(caster, teleportation_circle) and not placedSpell(site, caster, teleportation_circle)
+      and canCast(caster, teleportation_circle) and circleSpell(teleportation_circle) and not placedSpell(site, caster, teleportation_circle)
       and not lockedAgainstTravel(site) and not lockedAgainstTravel(arrival).
     Resolve petition(teleportation_circle, caster).
     On success {
       Assert placedSpell(site, caster, teleportation_circle). Assert circleExit(caster, site, arrival).
-      Set spellUntil(site, caster, teleportation_circle) to watch(clock) + levelOf(caster) + 1.
+      Set spellUntil(site, caster, teleportation_circle) to watch(clock) * 10 + minuteHand(clock) + 10 + spellMinutes(caster, teleportation_circle).
     }
     Result "A circle of silver dust opens onto {arrival}.".
   }
@@ -323,6 +656,15 @@ Module world_canon "What every world holds before any adventure is in it, and wh
       and canCast(caster, teleport) and canCarryCompany(actor, caster, site) and knownArrival(actor, site, arrival)
       and been(actor, arrival) and not lockedAgainstTravel(site) and not lockedAgainstTravel(arrival).
     Resolve invoke(teleport, caster, arrival).
+    Result "You reach {arrival}.".
+  }
+  Action teleport_travel(actor: group, caster: member, arrival: place, site: place) "Pray for Teleport to {arrival} ({caster})" {
+    Time 1 minute.
+    Description "Return to a visited square. One companion per three levels.".
+    Requires able(actor) and memberOf(caster, actor) and awake(caster)
+      and canCast(caster, teleport_travel) and canCarryCompany(actor, caster, site) and knownArrival(actor, site, arrival)
+      and been(actor, arrival) and not lockedAgainstTravel(site) and not lockedAgainstTravel(arrival).
+    Resolve invoke(teleport_travel, caster, arrival).
     Result "You reach {arrival}.".
   }
   Action shadow_walk(actor: group, caster: member, arrival: place, site: place) "Walk the shadows to {arrival} ({caster})" {

@@ -50,7 +50,8 @@ export class DeepParley {
   static sort(g: DeepGroup): 'folk' | 'dead' | 'beast' | undefined {
     if (g.ancestry) { return 'folk'; }
     const { type, kind } = Canon.creature(g.species!) as { type?: string; kind?: string };
-    return type === 'undead' ? 'dead' : kind === 'animal' ? 'beast' : undefined;
+    if (type === 'undead') { return 'dead'; }
+    return Canon.creature(g.species!).outfit ? 'folk' : kind === 'animal' ? 'beast' : undefined;
   }
   static lines(layout: DeepLayout, content: DeepContent[]): string[] {
     return content.flatMap(c => [...c.dwellers ? this.spoken(c.dwellers.id, c.dwellers.group) : [],

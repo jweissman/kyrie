@@ -18,7 +18,8 @@ export class DeepMechanisms {
   static readonly q = JSON.stringify;
   static lines(layout: DeepLayout, words: Words, said: MechanismWords): string[] {
     return [...layout.links.flatMap(l => l.mechanism === 'winch' && said.winch ? this.winch(l, said.winch)
-      : l.mechanism === 'seal' && said.seal ? this.seal(l, words, said.seal, layout) : []),
+      : l.mechanism === 'seal' && said.seal ? this.seal(l, words, said.seal, layout)
+        : l.between && l.needs && said.holds ? this.holds(l, said.holds) : []),
     ...said.drowned ? layout.levels.filter(l => l.flooded).flatMap(l => this.drowned(layout, l, said.drowned!)) : [],
     ...said.vent ? this.vent(layout, said.vent) : [],
     ...said.kindling ? this.kindling(layout, said.kindling, words.taught) : [],
@@ -56,6 +57,10 @@ export class DeepMechanisms {
       turning: w.turning, free: w.free, shut: w.shut, climb: w.climb }),
     ...lift && lifted ? this.kyr('winchbelow', { id: l.id, b: l.b, gear,
       lift: this.q(lift), lifted: this.q(lifted) }) : []];
+  }
+  // Of a climb between levels, never handled here: a second way beside it, made from its foot.
+  private static holds({ id, a, b }: DeepLink, w: NonNullable<MechanismWords['holds']>): string[] {
+    return this.kyr('holds', { ...w, id, a, b, make: this.q(w.make), made: this.q(w.made) });
   }
   private static seal(l: DeepLink, words: Words, w: NonNullable<MechanismWords['seal']>, layout: DeepLayout): string[] {
     const cut = `${l.id}_cut`;

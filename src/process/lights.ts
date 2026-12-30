@@ -23,6 +23,11 @@ export class Lights {
     }
     return new Set(w.related('lightsUp').map(r => r.args[0]!));
   }
+  // Whether any of a company has a light going.
+  static burning({ world: w, playerActor: party }: Pick<From, 'world' | 'playerActor'>): boolean {
+    return !!party && w.relates('brings')
+      && w.relatedTo('memberOf', party).some(m => w.test(ModuleWriter.call('brings', m.args[0]!, 'light')));
+  }
   static unlit(w: World, place: string): boolean { return w.test(ModuleWriter.call('unlit', place)); }
   // Everyone who sells one of those kinds. (A kind of the catalog is kept on a shelf; a good of the module's own,
   // sold.)

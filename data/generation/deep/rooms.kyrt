@@ -196,10 +196,11 @@
   Person {id} {!label} at {room} { Role {!role}. {!who} Numbers {count}. Level {level}. Temperament {temperament}.{!aspect}{!varied} Lair {room}. }
 --- holder
   // Whoever holds a level's way down (DeepGates): nobody goes by them on it ({!guards}) while they stand. One whose
-  // state is written has no words but its own (CreatureFacts.temperament): its temper's, here.
+  // state is written has no words but its own (CreatureFacts.temperament): its temper's, here. True wherever they stand:
+  // drawn a room off by the noise of a fight, they had barred the way there, and barred nothing (OR-13691).
   Person {id} {!label} at {room} { Role {!role}. {!who} Numbers {count}. Level {level}. Temperament {temperament}.{!varied} Lair {room}.{!guards}
-    State {id}_holding blocking "{they} stand{s} across the way.".
-    Warns "{they} bar{s} the way.".
+    State {id}_holding blocking "{they} will not have you go down.".
+    Warns "{they} warn{s} you off.".
     Comes "{they} come{s} at you.".
   }
   // Against whoever would go down: a company come up from below is let into the room, as into any band's.
@@ -495,7 +496,7 @@
   }
   Observe mint_ruse at mint_19 when mint_orders() and not mint_bound(mint_reserve) and at(mint_reserve, mint_37) "The winter widows’ orders are sealed here. You could forge one to call them off the test die, with the hour from the tide ledger and these bellows working.".
   Observe mint_ruse_seen at mint_27 when mint_forged() "Four trails of footprints lead out of the orchard to the press. None come back.".
-  Observe mint_authority at mint_37 when mint_orders() "An order from {boss}: ‘Take ten gold off every merchant. Come back without it and be flayed.’".
+  Observe mint_authority at mint_37 when mint_orders() "An order from {boss}: ‘Take ten gold off every merchant. Without it, do not come back.’".
 --- mint_assay
   Place mint_office "the false pay office" is room within mint_level0 underground.
   Passage mint_pay_stair "the stair behind the drain" is stair between mint_2 and mint_office taking 5 minutes opening when mint_2_solved() "Water covers the steps.".
@@ -659,7 +660,7 @@
   Relation mint_pinned(place).
   Place mint_zoo "the menagerie" is room within mint_under underground.
   Passage mint_zoo_gate "the iron jaws" is door between mint_grate and mint_zoo taking 5 minutes.
-  Observe mint_collars at mint_grate as sign when true "Spiked collars hang by the iron jaws of a gate. A severed hand still grips the latch.".
+  Observe mint_collars at mint_grate as sign when true "Spiked collars hang by the iron jaws of a gate. An empty gauntlet still grips the latch.".
   Thing mint_cat "the gold lion" at mint_zoo {
     Marvel.
     State mint_still_lion "A gold lion hangs head down. Three chains run from its jaw to the gates of three pens. They twitch.".

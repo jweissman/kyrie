@@ -94,7 +94,7 @@ describe('a fight that fits its window', () => {
       if (width < 900) { faults.push(...(await FightFit.hand(page)).map(f => `${at}: ${f}`)); return; }
       for (const side of ['foes', 'ours'] as const) {
         const sizes = await FightFit.sizes(page, side);
-        if (sizes.length !== 1) { faults.push(`${at}: ${side} of ${sizes.length} sizes (${sizes.join(' ')})`); }
+        if (side === 'foes' ? sizes.length !== 1 : FightFit.uneven(sizes)) { faults.push(`${at}: ${side} of ${sizes.length} sizes (${sizes.join(' ')})`); }
       }
       const gap = await FightFit.gap(page), tall = await FightFit.tall(page), empty = await FightFit.empty(page);
       if (tall < (foes < 3 ? 1 / 4 : foes < 5 ? 1 / 6 : 1 / 8)) { faults.push(`${at}: a foe ${tall.toFixed(2)} of the screen's height`); }

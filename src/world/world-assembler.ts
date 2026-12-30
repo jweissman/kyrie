@@ -301,7 +301,7 @@ export class WorldAssembler {
       const town = region.settlements[new Expressions(RandomStreams.key(seed, 'world', 'contact', name)).number(`1d${n}`) - 1]!;
       const carrier = `${town.id}_${this.speakers[tie.channel]}`;
       return [{ member: name, background: member.backgroundId!, channel: tie.channel, carrier, room: SettlementWriter.standing(region, town, this.speakers[tie.channel] as 'innkeeper'),
-        text: `${tie.text.replaceAll('{contact}', `{${carrier}}`).replaceAll('{member}', name)} ${this.heard[tie.channel]}` }];
+        text: `${tie.text.replaceAll('{contact}', `{${carrier}}`).replaceAll('{member}', name)}. ${this.heard[tie.channel]}` }];
     });
   }
   // The heralds of the countries a first region lies beside (see Countries.heralds), kept out of the library's draw,

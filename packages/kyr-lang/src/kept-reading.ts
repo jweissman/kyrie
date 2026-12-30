@@ -45,12 +45,17 @@ export class KeptReading {
   static holds<T>(world: World, kept: Kept<T>): boolean {
     if (!world.agrees(kept.reads, kept.stamped)) {
       if (!kept.picks || !kept.was || !world.agrees([], kept.stamped)) { return false; }
-      const moved = kept.reads.filter((name, i) => world.stamp(name) !== kept.stamped[i + 1]);
-      const picks = kept.picks, was = kept.was;
-      if (moved.some(name => !picks.has(name) || this.touched(was.get(name)!, world, name, picks.get(name)!))) {
-        return false;
+      const { picks, was, reads, stamped } = kept, moved: number[] = [];
+      for (let i = 0; i < reads.length; i++) {
+        const name = reads[i]!;
+        if (world.stamp(name) === stamped[i + 1]) { continue; }
+        const picked = picks.get(name);
+        if (!picked || this.touched(was.get(name)!, world, name, picked)) { return false; }
+        moved.push(i);
       }
-      kept.stamped = world.stamped(kept.reads); kept.was = this.held(world, kept.picks);
+      // Only what was written is brought up to this world: a name whose stamp stands is held as it was. All of them had
+      // been, for each reading kept, each time the clock moved (OR-13587).
+      for (const i of moved) { stamped[i + 1] = world.stamp(reads[i]!); was.set(reads[i]!, world.held(reads[i]!)); }
     }
     WorldReads.note(kept.reads, kept.picks);
     return true;
@@ -99,19 +104,20 @@ export class KeptReading {
   // fact either holds but those is the root's, in the root's order, or one both had from the line they share, in its
   // order, so that only those written since can differ (a screen compared its kept readings of where everyone is by
   // going through all 1,500 facts of it three times, for each world a person walked in). A fact held in both and put
-  // back in one (another object under its key) is compared whole, as before: whether it has moved is its place among
-  // all of them (see moved), and taken for moved wherever it was put back, the projection's capable facts, written
-  // again each time and last already, had made some four hundred kept readings of a walk stale.
+  // back in one has moved only where the line lists it in another place (FactLineage.moved): taken for moved wherever
+  // it was put back, the projection's capable facts, written again each time and last already, had made some four
+  // hundred kept readings of a walk stale.
   private static lined([wasFacts, wasValues]: Held, [isFacts, isValues]: Held): string[] | undefined {
     const facts = wasFacts === isFacts ? [] : FactLineage.touched(wasFacts, isFacts);
     const values = wasValues === isValues ? [] : FactLineage.touched(wasValues, isValues);
-    if (!facts || !values) { return undefined; }
+    const moved = wasFacts === isFacts ? [] : FactLineage.moved(wasFacts, isFacts);
+    if (!facts || !values || !moved) { return undefined; }
     const out: string[] = [];
     for (const key of facts) {
       const a = wasFacts?.get(key), b = isFacts?.get(key);
-      if (a && b && a !== b) { return undefined; }
-      if (a !== b) { this.picks(key, (a ?? b)!.args, out); }
+      if (!a || !b) { if (a ?? b) { this.picks(key, (a ?? b)!.args, out); } }
     }
+    for (const key of moved) { this.picks(key, isFacts!.get(key)!.args, out); }
     for (const key of values) {
       if (wasValues?.get(key)?.value !== isValues?.get(key)?.value) { out.push(WorldReads.pick(2, key)); }
     }

@@ -8,10 +8,19 @@ export class AbilityIndex {
   private static readonly kept = new WeakMap<readonly ArenaAbility[], AbilityIndex>();
   readonly byId: ReadonlyMap<string, { a: ArenaAbility; at: number }>;
   readonly ids: string[];
+  field?: readonly ArenaAbility[];
+  // These with what a fight alone offers (BattleAbilities.standard).
+  standard?: ArenaAbility[];
   // At most one form per spell and feat in this repertoire. Released with the encounter or catalog that owns it.
   readonly castings = new Map<string, ArenaAbility | undefined>();
   // The abilities of those known, by who knows what (BattleAbilities.listed).
   readonly lists = new Map<string, readonly ArenaAbility[]>();
+  // These with the forms some fighters can cast, by which forms (Metamagic.repertoire): one list for all who can cast
+  // alike, whichever fight asks, so that one known spell with a choice in it (Magic Missile, Dispel Magic) has not the
+  // whole catalog indexed and looked over again for each fight and each trial of a reckoning.
+  readonly repertoires = new Map<string, ArenaAbility[]>();
+  // Whether this list is itself one of those.
+  shared = false;
   private constructor(all: readonly ArenaAbility[]) {
     const byId = new Map<string, { a: ArenaAbility; at: number }>();
     this.ids = all.map(a => a.id);

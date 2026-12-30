@@ -68,7 +68,7 @@ export class Tending {
     const [, kind, args = ''] = /^(field_spell|use_item)\((.*)\)$/.exec(act.command!) ?? [];
     const parts = args.split(','), recipient = parts.at(-1), spell = kind === 'field_spell';
     const item = spell ? undefined : screen.items.find(i => i.id === parts[0]);
-    const spelt = spell ? Content.abilities.find(a => a.id === parts[1]) : undefined;
+    const spelt = spell ? Content.ability(parts[1]!) : undefined;
     const mends = spell ? ItemUses.mends(spelt) : !!item?.mends;
     if (!kind || !recipient || !mends) { return undefined; }
     const by = spell ? screen.party.find(m => m.ref === parts[0]) : { id: item!.owner, name: item!.ownerName };
@@ -97,8 +97,9 @@ export class Tending {
   // A lasting ward (see Wards), by its name: a technique whose every effect lays on an ally, unsaved, a condition that
   // lasts beyond a fight (as FieldUse.safe has it) and makes its bearer harder to hit.
   static ward(id: string): string | undefined {
-    const ability = Content.abilities.find(a => a.id === id);
-    return ability?.effects.length && ability.effects.every(e => e.kind === 'apply' && e.target === 'ally' && !e.save
+    const ability = Content.ability(id);
+    return ability?.effects.length && ability.effects.every(e => e.kind === 'apply' && !e.save
+      && (e.target === 'ally' || e.target === 'creature' && ability.spell?.willingAllies)
       && this.turns(e.status)) ? ability.name : undefined;
   }
   // The conditions a lasting ward lays.

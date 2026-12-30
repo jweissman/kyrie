@@ -28,6 +28,7 @@ export interface Fighter {
   dexterity: number; intelligence: number; wisdom: number;
   constitution: number; charisma: number; mana: number; maxMana: number; maxSlots?: number[]; slots?: number[];
   // The spell prepared in each slot, by spell level, and those of them not yet cast.
+  spellHistory?: Record<string, number>;
   prepared?: string[][]; ready?: string[][];
   gold: number; experience: number;
   abilitySources?: Record<string, { id: string; kind: 'item'; name: string; use?: string; casterLevel?: number }>;
@@ -40,6 +41,10 @@ export interface Fighter {
   charges?: Record<string, number>;
   // The wielded (or natural) weapon, worn armour's ac, and equipped items' modifiers and hooks.
   equipment: Equipment;
+  stowed?: Equipment;
+  // A battle move lasts until another move or the end of the encounter.
+  rank?: 'press' | 'rear';
+  nonlethal?: number;
   // Training and equipment at muster. A condition grants its skills only while held.
   skills?: string[];
   statuses: ConditionInstance[];
@@ -66,7 +71,7 @@ export interface Fighter {
   // Successful saves in Orsino's limited categories. Fortitude, Reflex and Will never spend these.
   saved?: Record<string, number>;
   // Successive turns share resistance rolls. A channel can also exclude previous targets.
-  channel?: { spell: string; level: number; targets: string[]; remaining: number;
+  channel?: { spell: string; level: number; targets: string[]; remaining: number; holding?: string;
     resistance?: Record<string, boolean> };
   cooldowns: Record<string, number>;
   // A big blow this creature is winding up, to land on its next turn unless it is interrupted; and the harm it has
@@ -111,7 +116,7 @@ export type Outcome = Team | 'draw' | 'escaped';
 export type CombatEvent = (
   | { type: 'action'; turn: number; command: Command; source?: { id: string; kind: 'ability' | 'trap' | 'item' | 'shrine'; name?: string } }
   | { type: 'damage' | 'heal'; turn: number; actor: string; target: string;
-    rolled: number; amount: number; hp: number; damageType?: string;
+    rolled: number; amount: number; hp: number; nonlethal?: number; damageType?: string;
     modifiers?: { bonus: number; resistance: number; reduction: number;
       // What each thing before its hit points took of it (see Pools).
       kept?: Kept;
@@ -135,7 +140,7 @@ export type CombatEvent = (
   | { type: 'initiative'; turn: number; order: { id: string; roll: number; name?: string }[] }
   | { type: 'flee'; turn: number; actor: string; success: boolean }
   | { type: 'save'; turn: number; actor: string; target: string; rolled: number; difficulty: number; success: boolean;
-    stat?: string; die?: number; modifier?: number; kind?: string; level?: number; bonus?: number;
+    stat?: string; die?: number; modifier?: number; kind?: string; level?: number; base?: number; bonus?: number;
     immune?: boolean; limit?: boolean;
     // The condition a blow would have left, when the save is against one (a slash's shred, a stab's bleeding).
     against?: string }
@@ -163,7 +168,7 @@ export type CombatEvent = (
   // seen: of experience gained for something seen through, what it was, by its name (Progression.resolutions): the
   // company's record of what it saw through (SeenThrough) reads it, never the detail's words (AR-05). had: of any
   // other experience but a fight's, what it was had for, as its line says it ("found Ironkeep": Toasts).
-  | { type: 'status' | 'remove' | 'revive' | 'gain' | 'learn' | 'summon' | 'dismiss' | 'travel' | 'expire';
+  | { type: 'status' | 'remove' | 'revive' | 'gain' | 'learn' | 'summon' | 'dismiss' | 'shift' | 'travel' | 'expire';
     turn: number; actor: string; target: string; detail: string; amount?: number; seen?: string; had?: string;
     // laid: what a condition put before its holder's hit points as it was laid (Pools).
     laid?: Stands;

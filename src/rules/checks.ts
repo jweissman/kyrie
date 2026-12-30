@@ -70,7 +70,9 @@ export class Checks {
   // catalog's skills on theirs, anything else on wisdom.
   static bonus(catalog: ItemCatalog, c: Creature, skill: string, rests?: Attribute): { modifier: number;
     stat: Attribute; trained: number; tool: number; racial: number; using?: string; usingName?: string } {
-    const stat = this.qualities[skill] ?? rests ?? 'wisdom', modifier = Math.floor((catalog.quality(c, stat) - 10) / 2);
+    const stat = this.qualities[skill] ?? rests ?? 'wisdom';
+    const leap = skill === 'jumping' ? c.state.conditions.find(s => s.id === 'leaping')?.amount ?? 0 : 0;
+    const modifier = Math.floor((catalog.quality(c, stat) - 10) / 2) + leap;
     const trained = PartyCapabilities.skilled(catalog, skill, c) ? this.proficiency(c.base.level) : 0;
     const using = PartyCapabilities.tool(catalog, skill, c);
     const racial = this.racial(c, skill);
@@ -95,7 +97,8 @@ export class Checks {
   static maker(catalog: ItemCatalog, creatures: readonly Creature[], skill: string,
     at?: Attribute | { rests?: Attribute; difficulty?: number })
     : Creature | undefined {
-    const able = creatures.filter(c => c.state.hp > 0 && !c.state.conditions.some(s => Conditions.skips(s.id)));
+    const able = creatures.filter(c => c.state.hp > 0 && PartyCapabilities.canAttempt(c, skill)
+      && !c.state.conditions.some(s => Conditions.skips(s.id)));
     const proof = able.find(c => this.automatic(c, skill));
     if (proof) { return proof; }
     const basis = typeof at === 'string' ? { rests: at, difficulty: 30 } : { difficulty: 30, ...at };
@@ -111,7 +114,9 @@ export class Checks {
     return (c.traits ?? []).some(t => !!Traits.of(t)?.modifiers?.rerollNaturalOnes);
   }
   // Whether a check of a skill never fails them (a perk that proves it: Trait.automaticChecks).
-  static automatic(c: Pick<Creature, 'traits'>, skill: string): boolean {
+  static automatic(c: Pick<Creature, 'traits'> & Partial<Pick<Creature, 'state'>>, skill: string): boolean {
+    if (skill === 'climbing' && c.state?.conditions.some(s =>
+      ['wall_walker', 'levitating', 'mist_body'].includes(s.id))) { return true; }
     return (c.traits ?? []).some(t => Traits.of(t)?.automaticChecks?.includes(skill));
   }
   private static threshold(skill: string, difficulty: number, trained: boolean): number {

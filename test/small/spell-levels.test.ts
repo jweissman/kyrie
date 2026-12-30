@@ -29,7 +29,8 @@ describe('Kyr spells beside their SRD peers', () => {
     for (const [id, a] of Object.entries(Canon.abilities)) {
       if (!spells.includes(id)) { known.add(a.name.toLowerCase()); }
     }
-    const lessons = Object.values(Canon.traits).flatMap(t => t.spellAccess?.lessons ?? []);
+    const lessons = Object.values(Canon.traits).flatMap(t =>
+      [...t.spellAccess?.lessons ?? [], ...t.spellAccess?.electives ?? []]);
     const exceptions = ['borrowed_pulse', 'knotted_shadow', 'spellcatchers_knot', 'the_widows_bell', 'the_funeral_levy'];
     expect(spells).toHaveLength(55);
     for (const id of spells) {
@@ -49,7 +50,7 @@ describe('Kyr spells beside their SRD peers', () => {
       if (!direct) { continue; }
       const single = effects.some(e => e.kind === 'damage' && e.target === 'enemy');
       const peer = srd[level === 9 && single ? 'disintegrate' : exemplars[level]!]!;
-      expect(Math.min(peer.levels['Sor/Wiz'] ?? 10, peer.levels.Clr ?? 10), id).toBeLessThanOrEqual(level);
+      expect(Math.min(SpellFidelity.listed(peer, 'arcane') ?? 10, peer.levels.Clr ?? 10), id).toBeLessThanOrEqual(level);
       expect(direct, id).toBeLessThanOrEqual(Number(SpellFidelity.srdMean(peer.damage!, caster)));
     }
   });

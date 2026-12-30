@@ -6,8 +6,9 @@ import type { Creature } from '../creature';
 import type { ItemCatalog } from '../item-catalog';
 import { Conditions } from '../ports/conditions';
 import { EffectShadows } from '../ports/effects';
-import { AbilityIndex } from '../rules/ability-index';
 import { Checks, type Odds } from '../rules/checks';
+import { Targeting } from '../rules/targeting';
+import { SpellModes } from '../rules/spell-modes';
 import { Spellcasting } from '../rules/spellcasting';
 import { CreatureFacts } from './creature-facts';
 import type { CampaignActor } from './definition';
@@ -22,7 +23,7 @@ interface Company { world: World; creatures: Pick<CreatureStore, 'peek'>; catalo
 interface Asking { world: World; actor: string; operators: Operators; bodies: Bodies }
 interface After { world: World; company: readonly Creature[] }
 // on: whom a healing is for, whose hurt the act it answers must mend.
-interface Answer { cast: Cast; spent: number; on?: readonly string[] }
+interface Answer { cast: Cast; spent: number; minimum: number; on?: readonly string[] }
 
 // The acts here that ask for a skill nobody of the company has, and that a spell one of them has ready answers
 // (OR-11101, OR-11100; DR-395): one rule, no line a spell and no author's edit at the place. What a spell answers is
@@ -116,7 +117,7 @@ export class SpellAnswers {
       .sort((a, b) => (index.at(a) ?? 0) - (index.at(b) ?? 0));
     for (const caster of members) {
       for (const id of world.related('canCast', caster).map(r => r.args[1]!).sort()) {
-        const ability = AbilityIndex.find(Content.abilities, id);
+        const ability = Content.ability(id);
         if (!ability || !this.answers(ability)) { continue; }
         const on = this.heals(ability) ? { on: this.hurt({ world, actor, here }, ability) } : {};
         for (const cast of this.casts({ world, actor, here }, ability, caster)) {
@@ -124,18 +125,21 @@ export class SpellAnswers {
           WorldReads.all();
           const body = bodies.creatureStore.peek(index.byId.get(caster)?.creatureId ?? caster);
           const spent = Spellcasting.needsSlot(ability) ? (Spellcasting.slotFor(body.state, ability) ?? 0) + 1 : 0;
-          out.set(cast.skill, [...out.get(cast.skill) ?? [], { cast, spent, ...on }]);
+          const minimum = ability.effects[0]?.targetHitDice?.min ?? 0;
+          out.set(cast.skill, [...out.get(cast.skill) ?? [], { cast, spent, minimum, ...on }]);
         }
       }
     }
-    for (const list of out.values()) { list.sort((a, b) => a.spent - b.spent); }
+    for (const list of out.values()) { list.sort((a, b) => a.spent - b.spent || a.minimum - b.minimum); }
     return out;
   }
   // The skills a spell known would answer here, whether or not it can be cast now (SkillReading's word of one not
   // ready): those the company lacks, but for one it renounces, which no spell gives it.
   static skills(at: { world: World; actor: string; here: string }, id: string, caster: string): string[] {
-    const ability = AbilityIndex.find(Content.abilities, id);
-    return ability && this.answers(ability) ? this.casts(at, ability, caster).map(c => c.skill) : [];
+    return [id, ...SpellModes.fieldChoices([id])].flatMap(choice => {
+      const ability = Content.ability(choice);
+      return ability && this.answers(ability) ? this.casts(at, ability, caster).map(c => c.skill) : [];
+    });
   }
   private static casts({ world, actor, here }: { world: World; actor: string; here: string }, ability: ArenaAbility,
     caster: string): Cast[] {
@@ -162,14 +166,17 @@ export class SpellAnswers {
   // Whether an ability could answer a skill anywhere, by its effects alone: used outside a fight, sure to take (none of
   // it turns on a save or a condition), it lays a condition that brings one, or tries a verb.
   private static answers(ability: ArenaAbility): boolean {
-    if (ability.effects.some(e => e.when ?? e.save)) { return false; }
     if (this.heals(ability)) { return !!ability.spell; }
+    if (ability.effects.some(e => e.when ?? e.save)) { return false; }
     return this.tries(ability) ? FieldUse.looses(ability.id) : FieldUse.safe(ability.id)
       && ability.effects.some(e => e.kind === 'apply' && !!Conditions.of(e.status)?.grants?.length);
   }
   private static tries(ability: ArenaAbility): boolean { return ability.effects.some(e => !!Exposure.tried(e)); }
   private static heals(ability: ArenaAbility): boolean {
-    return ability.effects.length > 0 && ability.effects.every(e => e.kind === 'heal' && e.target === 'ally');
+    // The save on a cure belongs to the attack on undead. A living patient receives the healing branch.
+    return Targeting.positive(ability.effects) && ability.effects[0]?.target === 'ally'
+      || ability.effects.length > 0 && ability.effects.every(e =>
+        e.kind === 'heal' && e.target === 'ally' && !e.save && !e.when);
   }
   // Whoever is here that a healing would do something for (suits(brother, treating)).
   private static hurt({ world, actor, here }: { world: World; actor: string; here: string },

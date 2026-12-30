@@ -6,7 +6,7 @@ import { Spellcasting } from '../src/rules/spellcasting';
 import { Progression } from '../src/handbook/progression';
 import { CombatProjection } from '../src/combat-projection';
 import { CreatureStore } from '../src/creature-store';
-import { Arena } from '../src/arena';
+import { Arena, Battle } from '../src/arena';
 import { Tactics } from '../src/tactics';
 import { Canon } from '../src/canon/canon';
 import type { Creature } from '../src/creature';
@@ -32,10 +32,18 @@ class Party {
 }
 
 describe('progression to twentieth level', () => {
-  it('brings every calling something in kind at least every three levels', () => {
+  it('brings every playable calling a new feature, spell tier or feat at every level', () => {
     expect(Progression.problems()).toEqual([]);
-    const warrior = Progression.levels('warrior').filter(l => l.gains.length).map(l => l.level);
-    expect(warrior).toEqual([2, 3, 4, 5, 6, 7, 9, 10, 13, 17]);
+    for (const [id, c] of Object.entries(Canon.classes).filter(([, c]) => c.playable)) {
+      const path = Progression.levels(id);
+      expect(path, id).toHaveLength(20);
+      for (const row of path.slice(1)) {
+        expect(row.gains.length, id + row.level).toBeGreaterThan(0);
+        expect(Advancement.next(id, row.level - 1).length, id + row.level).toBeGreaterThan(0);
+      }
+      expect(c.features?.at(-1)?.level, id).toBe(20);
+      expect(Advancement.next(id, 20)).toEqual([]);
+    }
     expect(Progression.levels('mage').at(16)!.gains).toEqual(['level 9 spells']);
   });
   it('gives a caster of seventeenth level ninth-level slots, and never offers a spell it has no slot for', () => {
@@ -66,7 +74,8 @@ describe('progression to twentieth level', () => {
     next.state.experience = Advancement.threshold(13);
     const events = Advancement.train(next, 'seed');
     expect(events.filter(e => e.type === 'learn').map(e => 'detail' in e && e.detail))
-      .toEqual(['taunt', 'set_spear', 'dig_in', 'sweep', 'vigor_up', 'prepare_charge', 'charge', 'rapid_strike', 'Weapon master', 'Veteran']);
+      .toEqual(['taunt', 'set_spear', 'dig_in', 'sweep', 'vigor_up', 'prepare_charge', 'charge', 'rapid_strike',
+        'stand_between', 'Weapon master', 'take_high_ground', 'Hold the line', 'Veteran']);
     lease.commit([next], { advancement: true });
     lease.release();
     expect(store.get('bran').traits).toContain('veteran');
@@ -81,4 +90,83 @@ describe('progression to twentieth level', () => {
     expect(wins(1)).toBe(0);
     expect(wins(15)).toBeGreaterThanOrEqual(4);
   }, 60000);
+});
+
+describe('the ten advancement paths', () => {
+  const paths = Object.entries(Canon.classes).filter(([, c]) => c.playable);
+  const make = (classId: string, level = 1) => new Content('school').createCreature(ItemCatalog.canon, classId,
+    { raceId: 'human', classId, level });
+  it('offers a real choice at all three milestones and keeps every automatic grant', () => {
+    expect(paths).toHaveLength(10);
+    for (const [id, c] of paths) {
+      const pupil = make(id), master = make(id, 20);
+      for (let level = 2; level <= 20; level++) {
+        pupil.state.experience = Advancement.threshold(level);
+        Advancement.train(pupil, 'school');
+        const choices = Advancement.feats(pupil);
+        if ([5, 10, 15].includes(level)) {
+          expect(choices.length, id + level).toBeGreaterThanOrEqual(2);
+          const pick = choices[0]!;
+          Advancement.feat(pupil, pick);
+          expect(pupil.traits).toContain(pick);
+          expect(() => Advancement.feat(pupil, pick)).toThrow();
+        } else { expect(choices, id + level).toEqual([]); }
+        for (const f of c.features ?? []) {
+          for (const a of f.abilities ?? []) {
+            expect(master.base.abilities, id).toContain(a);
+            expect(pupil.base.abilities.includes(a), id + a).toBe(level >= f.level);
+          }
+          for (const t of f.traits ?? []) {
+            expect(master.traits, id).toContain(t);
+            expect(pupil.traits?.includes(t) ?? false, id + t).toBe(level >= f.level);
+          }
+        }
+      }
+      expect(Advancement.train(pupil, 'school')).toEqual([]);
+    }
+  });
+  it('keeps alternatives open after each possible pair of feat choices', () => {
+    for (const [id] of paths) {
+      const first = Advancement.options(id, 5);
+      expect(first.length, id).toBeGreaterThanOrEqual(2);
+      for (const one of first) {
+        const second = Advancement.options(id, 10, [one]);
+        expect(second.length, id).toBeGreaterThanOrEqual(2);
+        for (const two of second) {
+          const third = Advancement.options(id, 15, [one, two]);
+          expect(third.length, id + one + two).toBeGreaterThanOrEqual(2);
+          expect(third).not.toContain(one);
+          expect(third).not.toContain(two);
+        }
+      }
+    }
+  });
+  it('readies a bard’s new song when its spell tier opens', () => {
+    const bard = make('bard');
+    bard.state.experience = Advancement.threshold(20);
+    Advancement.train(bard, 'school');
+    for (const singer of [bard, make('bard', 20)]) {
+      for (const [i, id] of ['invisibility', 'haste', 'confusion', 'persistent_image',
+        'mass_suggestion', 'mass_invisibility'].entries()) {
+        expect(singer.state.ready?.[i + 1], id).toContain(id);
+      }
+    }
+  });
+  it('grows the mystic pool through twenty and pays for the highest power in battle', () => {
+    const mystic = make('mystic'), bonus = mystic.base.maxMana! - 2;
+    for (const [level, points] of [[4, 17], [10, 88], [20, 343]] as const) {
+      mystic.state.experience = Advancement.threshold(level);
+      Advancement.train(mystic, 'school');
+      expect(mystic.state.mana).toBe(points + bonus);
+    }
+    const actor = CombatProjection.fighter(ItemCatalog.canon, mystic, 'fighters');
+    const foe = { ...new Content('defender').character('warrior', 'foe', 'goblins'), abilities: ['wait'] };
+    const b = new Battle({ id: 'mind', combatants: [actor, foe], abilities: Content.abilities }, 'mind');
+    if (b.state.actor !== actor.id) { b.step(b.legalCommands()[0]!); }
+    const cast = b.legalCommands().find(c => c.ability === 'mind_rupture')!;
+    expect(cast).toBeDefined();
+    b.step(cast);
+    expect(b.state.combatants.find(f => f.id === actor.id)?.mana).toBe(343 + bonus - 17);
+    expect(b.events.some(e => e.type === 'save' && e.target === foe.id)).toBeTrue();
+  });
 });

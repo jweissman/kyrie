@@ -7,6 +7,7 @@ import { Stakes } from './stakes';
 import { FictionalTime } from '../time';
 import { AimWords } from './aim-words'; import { SiteOutsides } from './site-outsides';
 import type { Promoted } from './glance-types'; import { Outcome } from './outcome';
+import { PlayerRevision } from './player-revision';
 import { Stories } from './stories';
 import { CompanyRecall } from './company-recall'; import { CompanyKnowledge } from './company-knowledge';
 import { CompanySenses } from './company-senses'; import { Typography } from './typography';
@@ -52,12 +53,42 @@ export class Undertakings {
   // The campaign read as if an aim it holds were the one followed: a view of it, by which nothing is written, with
   // readings of its own (each is kept by its view). What stands in the way of an aim not followed is asked so
   // (AimAside.open), by the one reading that says it of the aim that is.
+  // One view an aim for as long as the company's revision stands: made anew for each asking, every reading of it was
+  // worked out again, some half dozen times a page (OR-13587).
   static as(campaign: CampaignView, id: string): CampaignView {
-    return Object.create(campaign, { following: { value: { id, chosen: true } } }) as CampaignView;
+    return PlayerRevision.of(campaign).reading(`as if|${id}`, () =>
+      Object.create(campaign, { following: { value: { id, chosen: true } },
+        seenAs: { value: campaign } }) as CampaignView);
+  }
+  // The campaign such a view is of; none, for one that is itself.
+  static under(view: CampaignView): CampaignView | undefined { return view.seenAs; }
+  // Your own errand before what the country holds (the page's aim had wandered to whatever was heard of last: the lone
+  // tower, then the cisterns, while the brothers' errand was under way: play 7).
+  // Each in its words (say); none where they are not told, and nothing in an adventure that has none.
+  static listed(campaign: CampaignView, perceiving: boolean, say: (o: Objective) => string):
+    { objectives?: { id: string; text: string }[] } {
+    if (!campaign.module.objectives?.length) { return {}; }
+    const held = this.aiming(campaign, perceiving) ? this.held(campaign) : [];
+    return { objectives: held.toSorted((a, b) => this.heard(a) - this.heard(b))
+      .map(o => ({ id: o.id, text: say(o) })) };
+  }
+  private static heard(o: Objective): number { return InstalledBy.of(o) === InstalledBy.origin ? 0 : 1; }
+  // Whether its aims are told where it stands: seen by, or a contested opening's, held in its dark too, whose first
+  // step is the light (ContestedOpening); and which is followed there.
+  static aiming(campaign: CampaignView, perceiving: boolean): boolean {
+    return perceiving || ContestedOpening.holds(campaign);
+  }
+  static told(campaign: CampaignView, perceiving: boolean): string | undefined {
+    return this.aiming(campaign, perceiving) ? this.followed(campaign)?.id : undefined;
   }
   // The company's own errand: the aim its origin sets (see Stakes.own); in an adventure with no origin, any it holds.
   static errand(campaign: CampaignView, o: Objective): boolean {
     return Stakes.own(o) || !this.originated(campaign);
+  }
+  // All of those there are, whether held or not: asked once whether it has an origin, and not of each aim there is.
+  static errands(campaign: CampaignView): readonly Objective[] {
+    const all = campaign.module.objectives ?? [];
+    return this.originated(campaign) ? all.filter(o => Stakes.own(o)) : all;
   }
   // The errand the life itself sets, in the background of whatever it takes on: its origin's or its kin's (Stakes.own),
   // or its standing's (Earn your living: data/standing).

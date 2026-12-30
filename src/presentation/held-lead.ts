@@ -53,8 +53,9 @@ export class HeldLead {
   }
   // The first aim picked that stands open to the company here, or is its own errand; of those picked alike, one that
   // leads out of where it is after the rest. One that halts, if no other known to lead somewhere does not.
-  private static first<A extends { id: string; own?: true }>(campaign: CampaignView, here: string, aims: A[],
-    pick: (left: A[]) => string | undefined): A | undefined {
+  private static first<A extends { id: string; own?: true; unasked?: true }>(campaign: CampaignView, here: string,
+    all: A[], pick: (left: A[]) => string | undefined): A | undefined {
+    const aims = this.still(campaign, here, all);
     // None to be offered now (one followed, the company engaged or in the dark): none is led, to be sorted for nothing.
     if (pick(aims) === undefined) { return undefined; }
     for (let left = this.near(campaign, here, aims), waits: A | undefined; ;) {
@@ -66,6 +67,15 @@ export class HeldLead {
       }
       left = left.filter(a => a !== aim);
     }
+  }
+  // Those to be offered still: not a trouble of the country the company was only told of unasked, once it has gone on
+  // from where the row to take it up stood, while it has any other aim (DR-541). Called to from a door about a green
+  // lamp, a company with a sister to find had "Resolve to go out to Randal about the green lamp" in every room for
+  // fifty presses, down to the stair she was lost beyond (impatient-presser-v3-14, P88 to P158; OR-13688).
+  private static still<A extends { id: string; unasked?: true }>(campaign: CampaignView, here: string, aims: A[]): A[] {
+    const left = aims.filter(a => !(a.unasked && !campaign.setAside.includes(a.id)
+      && LedUnchosen.goneBy(campaign, here, a.id)));
+    return left.length ? left : aims;
   }
   private static halts(campaign: CampaignView, here: string, id: string): boolean {
     return !!WaysOfAim.halt(Undertakings.as(campaign, id), here);
@@ -300,7 +310,9 @@ export class HeldLead {
     const story = Stories.at(campaign, screen.place.id), of = pull?.aim && Undertakings.story(pull.aim);
     // So too at an open story of the country's own (Processes.troubles): come out to somebody about their trouble, a
     // life had been led off from their door to the town's next errand, and nobody spoken to (OR-11113).
-    const { places: open } = Processes.troubles(campaign, screen.place.id, story);
+    // Asked only where it could put one row before another: they are worked out of every rule there is.
+    const open = pull || HeldActs.led(at.acts).length ? Processes.troubles(campaign, screen.place.id, story).places
+      : new Set<string>();
     const acts = story ? HeldActs.within(at.acts, to => Stories.at(campaign, to) === story)
       : open.size ? HeldActs.within(at.acts, to => open.has(to)) : at.acts;
     const elsewhere = story ? !!of && of !== story

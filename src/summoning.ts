@@ -1,9 +1,11 @@
 import { ShakingOff } from './rules/shaking-off';
 import { SpellResistance } from './rules/spell-resistance';
+import { SavingThrows } from './rules/saving-throws';
 import { Fighting } from './rules/fighting';
 import { Lasting } from './rules/lasting';
 import { Effecting } from './rules/effecting';
 import { ItemCatalog } from './item-catalog';
+import { ProperNames } from './rules/proper-names';
 import { Bestiary } from './ports/bestiary';
 import { RuleConstants } from './ports/rule-constants';
 import type { ArenaAbility, Effect } from 'kyr-lang';
@@ -62,7 +64,7 @@ export class Summoning {
   }
   private static difficulty(owner: Fighter, context: EffectContext) {
     const values = Effecting.given.context(owner, context.castingLevel);
-    return 10 + context.spellProfile!.level + Fighting.statMod(values.castingScore!) + (values.bonusSpellDC ?? 0);
+    return SavingThrows.difficulty(context.spellProfile!.level, values);
   }
   // One service, fighting alongside the caller. Refusal spends the spell without adding a combatant.
   private static agrees(owner: Fighter, called: Fighter, context: EffectContext) {
@@ -99,6 +101,9 @@ export class Summoning {
       const made = Summoning.made(species, id, owner, { context, level: effect.level });
       const creature = { ...made, ...kept ? { name: kept.name } : {}, summoner: owner.id,
         ...rounds ? { summonedRounds: rounds } : {} };
+      // The called creature shares the darkness of the ground, with its own senses.
+      const dark = owner.statuses.find(s => s.id === 'in_the_dark' && s.source === 'encounter');
+      if (dark) { creature.statuses.push({ ...dark }); }
       const spell = context.spellProfile;
       if (spell?.bargain && !this.agrees(owner, creature, context)) { continue; }
       if (spell?.shadow) {
@@ -113,8 +118,8 @@ export class Summoning {
     }
     Summoning.trim(owner, context);
   }
-  // One called. What a foe calls is known by its kind as the rest of its band is, never by a name of its own; one of a
-  // people, by what it was set to do, for whoever leads them.
+  // One called. What a foe calls is known by its kind as the rest of its band is, by a name of its own only where all
+  // of its kind have one (ProperNames); one of a people, by what it was set to do, for whoever leads them.
   private static made(species: string, id: string, owner: Fighter,
     { context, level }: { context: EffectContext; level: number | undefined }): Fighter {
     const kind = species === Summoning.kin ? owner.raceId : species, foe = owner.team !== 'fighters';
@@ -123,7 +128,7 @@ export class Summoning {
       return { ...context.content.character(calling, id, owner.team, kind as Fighter['raceId']), name: 'the lookout' };
     }
     const made = context.content.creature(kind, id, owner.team, level);
-    return foe ? { ...made, name: `the ${Bestiary.creature(kind).name.toLowerCase()}` } : made;
+    return foe && !ProperNames.bears(Bestiary.creature(kind)) ? { ...made, name: `the ${Bestiary.creature(kind).name.toLowerCase()}` } : made;
   }
   // What answers a call where the fight is (the owner, 6 November: a ranger calls the animals of the country): of those
   // it could call, the ones that live there; a call of animals any of the catalog's wild animals that live there (an

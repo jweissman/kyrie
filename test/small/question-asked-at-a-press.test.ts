@@ -132,6 +132,7 @@ describe('a row of the four titled by a question', () => {
     // Asked, with nothing more of his that bears on it, it is led for no longer.
     await t.perform('talk_to(t__captain)');
     await t.perform('t__captain_ship');
+    await t.perform('focus:place');
     expect(gold('place')).toEqual([]);
   });
   // Left unanswered, it is theirs still (OR-10821): remarked on as the company goes, and asked again as it comes back,

@@ -55,7 +55,8 @@ export class SrdCreatureManifest {
   private static mapping(row: CreatureRow): Mapping {
     const seen = !!this.encounters.dens[row.id] || this.encounters.a1.some(g => g.kinds.includes(row.id));
     const calls = Object.entries(Canon.abilities).filter(([, a]) => a.spell && a.effects?.some(e =>
-      e.kind === 'summon' && (e.from ?? [e.creature]).includes(row.id))).map(([id]) => id).sort();
+      e.kind === 'summon' && ((e.from ?? [e.creature]).includes(row.id) || e.roster?.includes(row.id))))
+      .map(([id]) => id).sort();
     return { id: row.id, seen, calls, structural: row.grades.structural === 'pass',
       resolution: row.grades.resolution === 'pass',
       identity: row.grades.identity === 'proved' };
@@ -131,7 +132,7 @@ export class SrdCreatureManifest {
       '', `**${es.length} records**, every one visible: ${grades.map(g => `${g} ${this.count(es, e => e.grade === g)}`).join(', ')}.`,
       `${placed.length} records have a mapped counterpart met in a1 or the kept generated dens; `
         + `${resolved} pass resolution on a body actually met. Of those, ${proven} have a named play proof.`,
-      `${called} records appear in direct spell summon pools. Pools can overlap sightings and depend on habitat.`,
+      `${called} records appear in direct spell pools or choices. Local draws depend on habitat.`,
       '', ...this.placementTable(es), '## Evidence by local form', '',
       '| Form | SRD id | Sampled | Summon spells | Structure | Resolution | Identity |',
       '|---|---|---|---|---|---|---|',

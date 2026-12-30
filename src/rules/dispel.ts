@@ -1,5 +1,6 @@
 import { ActorValues } from './actor-values';
 import { CastingLevel } from './casting-level';
+import type { Condition } from './catalog-schema';
 import { Conditions } from '../ports/conditions';
 import type { Fighter } from '../model';
 import { Effecting } from './effecting';
@@ -10,6 +11,14 @@ export class Dispel {
   static breakOnDamage(target: Fighter, context: EffectContext) {
     for (const s of target.statuses) {
       if (Conditions.of(s.id)?.breakOnDamage) { this.counter(s.id, target, context); }
+    }
+  }
+  // Replace the current form only after the new one lands. A failed attempt leaves the body intact.
+  static supersede(id: string, status: Condition, target: Fighter, context: EffectContext) {
+    this.counter(status.supersedes, target, context);
+    if (!status.form) { return; }
+    for (const s of target.statuses) {
+      if (s.id !== id && Conditions.of(s.id)?.form) { this.counter(s.id, target, context); }
     }
   }
   // Slow and Haste each spend the cast lifting the other.
@@ -38,14 +47,22 @@ export class Dispel {
         : `condition:${status.id}:${status.by ?? ''}:${status.source ?? ''}`;
       groups.set(key, [...groups.get(key) ?? [], status]);
     }
-    return [...groups.values()].flatMap(group => this.condition(group[0]!, context, cap) ? group : []);
+    const casts = [...groups.values()];
+    if (context.aim?.area === 'burst') {
+      casts.sort((a, b) => (b[0]!.casterLevel ?? 1) - (a[0]!.casterLevel ?? 1));
+      return casts.find(group => this.condition(group[0]!, context, cap)) ?? [];
+    }
+    return casts.flatMap(group => this.condition(group[0]!, context, cap) ? group : []);
   }
   static condition(status: ConditionInstance, context: EffectContext, cap: 10 | 20 = 10): boolean {
     if (!status.dispellable) { return false; }
-    if (status.by && status.by === context.actor?.id) { return true; }
+    const identity = status.dispelGroup ?? `condition:${status.id}:${status.by ?? ''}:${status.source ?? ''}`;
+    return this.check({ identity, caster: status.by, level: status.casterLevel ?? 1 }, context, cap);
+  }
+  static check(spell: { identity: string; caster?: string; level: number }, context: EffectContext, cap: 10 | 20) {
+    if (spell.caster && spell.caster === context.actor?.id) { return true; }
     if (!context.expressions) { throw new Error('Dispel requires seeded expressions'); }
     const level = Math.min(cap, this.level(context));
-    const identity = status.dispelGroup ?? `condition:${status.id}:${status.by ?? ''}:${status.source ?? ''}`;
-    return context.expressions.numberAt(`dispel:${identity}`, '1d20') + level >= 11 + (status.casterLevel ?? 1);
+    return context.expressions.numberAt(`dispel:${spell.identity}`, '1d20') + level >= 11 + spell.level;
   }
 }

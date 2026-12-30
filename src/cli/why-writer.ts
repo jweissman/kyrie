@@ -9,7 +9,8 @@ import { KyrTemplates } from '../world/kyr-template';
 // 'shop' ? 'shop' : 'green'}`) and not only where its result was written. Each template literal of src that writes
 // Kyr, and each line of a Kyr template of data (.kyrt), is matched against the line from its start: its blanks fill
 // with anything, its own words must be there, and it must have twelve letters of its own at least (a template all
-// blanks matches everything).
+// blanks matches everything). A likeness, asked only of a line nothing knows the place of: a declaration of a script or
+// of a template is known by its own file and line (WhySources.declared, by InstalledPlaces), and is never guessed at.
 export class WhyWriter {
   private static templates?: { file: string; line: number; re: RegExp }[];
   // The templates that could have written the line, the one whose own words say most of what it matched first: of

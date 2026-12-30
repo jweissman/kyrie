@@ -112,7 +112,7 @@
   .hero-page:has(.hero-others) { --others: clamp(80px, 11vh, 124px); }
   .hero-page:has(.hero-others) .hero-col { padding-bottom: var(--safe-b); }
   .hero-others { grid-column: 1; justify-self: end; padding: 0 var(--safe-r) 0 0; }
-  .hero-page .hero-others .together { --side-cols: repeat(var(--many), minmax(0, max(calc(var(--stand) * .5), 48px))); }
+  .hero-page .hero-others .together { --least: 48px; --room: calc(var(--vw) * .52); }
   .hero-page .hero-others .fighter > .about { padding-inline: 0; }
   /* They go out at either side, past the last of their names: whoever is shown stands behind them. */
   .hero-page .hero-others .together { --out: 16px; padding-inline: var(--out); margin-inline: calc(var(--out) * -1);

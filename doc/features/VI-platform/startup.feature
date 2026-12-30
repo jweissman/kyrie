@@ -690,6 +690,15 @@ Feature: Start-up and loading
     Note: the country is written once and its count again (RegionUntold, 3 December), not twice whole: timed at the
       terminal on 28 December for s0, s4 and kite, on a busy machine, 2.3, 1.7 and 1.1 s and then 0.34, 0.34 and 0.57. Since
       26 December it is written once (OR-11296)
+    Note: read by part, nothing mended (29 Dec, turn-time-1229): the golden walk's start as the gate takes it, with the
+      page's parses, a process each, five runs on the owner's machine; each part's own time, its median in ms. Whole,
+      3698 (3608 to 4441), and 2112 the second to fourth time in one process, so that some two parts in five are code
+      met for the first time. The country drawn 1230 (written 761, laid out 243, the region 101, its kits 77, the rest
+      48). Modules installed 934: three are 686 of it (the region 318, who comes into it 200, the canon 168), and the
+      other nine 248 together, so that holding more stories back has little left to give. The campaign made of them 940
+      (made 295, its 355 creatures 170, joined 148, the rest). The first frame 509, 281 of it the screen. In a profile some
+      320 is checking declarations, within installs and the making, which the page puts off till its first frame has
+      gone (OR-12320) and the gate's start does not: the gate reads the start as so much longer than a player's
     How: the first writing, by its largest parts; its people placed as they are come to; then what is left of the second
     When: M22-beta, Instruments
 
@@ -1025,6 +1034,15 @@ Feature: Start-up and loading
     In: the start a kept first frame is of
     Test: is read by the worker from what it was handed, and fetched there only where that did not come
     Sources: OR-13225
+    When: M22-beta, Instruments
+
+  @OR-13681 @P2 @requirement
+  Scenario: A start made ready has its first page told before it is asked for
+    Wanted: Set out on once the country had been drawn while the title was read, a life came to its first page in 0.35 s on the night's runner until 28 December and in 0.7 s after it: a village now has places to set out for on that page, and the ways to them were searched from nothing at the press | the browser lane's own timings read over the revision (PLAY … warm), 30 December
+    Spec: test/set-out-ready.test.ts
+    In: a life made by the engine, set out on
+    Test: is the very game a cold set-out with the same choices makes, though made ready while it was chosen
+    Status: closed (30 Dec, nights-1230): the first page of a start made ready is told once before it is asked for, while the title or creation is read (EngineStarts.look), its ways and places to set out for with it, and none of its parts is worked out at the press; the game and the page are a cold start's to the letter. On this machine the engine's answer to Set out now took 310 ms before, 160 on 28 December and 44 now, by three rounds in turn
     When: M22-beta, Instruments
 
   @OR-13480 @P1 @requirement

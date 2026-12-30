@@ -35,7 +35,7 @@ const run = (who: 'rats' | 'dead') => `
 const enchanter: CreatureGenerationContext = { name: 'Ysabel', raceId: 'human', classId: 'mage', level: 5,
   traits: ['enchanter'], spells: ['magic_missile', 'sleep', 'charm', 'psionic_blast', 'blur', 'deep_slumber'] };
 const evoker: CreatureGenerationContext = { name: 'Aud', raceId: 'human', classId: 'mage', level: 5 };
-// The SRD's Sleep (case 14) is saved against at 11 + the casting score's modifier + half the casting level: on the
+// The SRD's Sleep (case 14) is saved against at 11 + the casting score's modifier: on the
 // seed 'lull' all three rats fail it (test/sleep holds a save that succeeds, and the four Hit Dice).
 const names = (t: Tiny) => PlayerView.choices(t.campaign).map(r => r.choice.name);
 const band = (t: Tiny) => t.campaign.readout.creatures.filter(c => /^t__band_person/.test(c.id));
@@ -54,7 +54,8 @@ describe('Sleep cast over a band outside a fight', () => {
     for (const [seed, saves, words] of [
       ['a', [true, false], 'Some rats still move.'],
       ['e', [true, true], 'Some rats still move.'],
-      ['f', [false, false], 'The remaining rats lie still.']
+      ['f', [false, true], 'Some rats still move.'],
+      ['t', [false, false], 'The remaining rats lie still.']
     ] as const) {
       it(`tells the outcome of the rats' saves (${seed})`, async () => {
         const t = await Tiny.start(Laboratory.text(), { party: [enchanter], seed });

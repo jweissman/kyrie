@@ -6,6 +6,8 @@
 //   bin/kyrie inspect --world <seed> [--origin o] [--as race/calling/Name] "<pattern>" [step ...]
 // --why first asks instead why a fact holds or a placement won (see WhyTool).
 import { PlayTool } from './play-tool';
+import { TemplatePlaces } from './template-places';
+import { WhySources } from './why-sources';
 import { WhyTool } from './why-tool';
 import { ActionSchemas } from '../campaign/action-schemas';
 import { ActFinds, ModuleWriter, World, type Operator, type Predicate, type Query, type Value } from 'kyr-lang';
@@ -27,34 +29,46 @@ export class InspectTool {
       print('usage: kyrie inspect <campaign.json> | --world <seed> "<pattern>" [--seed s] [--steps steps.json] [step ...]');
       return 1;
     }
-    const { journey: j, lead } = await PlayTool.start(o);
+    const { journey: j, lead, source } = await TemplatePlaces.during(() => PlayTool.start(o));
     for (const step of [...lead, ...await PlayTool.steps(o.file), ...steps]) {
       try { await j.step(step); } catch (e) { print(`! ${(e as Error).message}`); return 1; }
     }
     print(PlayTool.stands(j));
-    const lines = this.report(j.campaign, pattern);
+    const { lines, acts } = this.found(j.campaign, pattern);
     for (const line of lines.length ? lines : [`Nothing in the rules is called /${pattern}/.`]) { print(line); }
+    const sources = source && new WhySources(j.session.scenario, source, j.session.seed);
+    // Where each act told of is written, by the file and line its author edits; of the shared rules' own (go, look
+    // closely) nothing, as what they are done to is what was asked.
+    for (const id of sources ? acts.filter(a => a.includes('__')) : []) {
+      const at = await sources!.declared(id, 'Action|Topic');
+      if (at) { print(`written: ${WhySources.said(at)}`); }
+    }
     return lines.length ? 0 : 1;
   }
   // What is to be said of the actions of the rules the pattern names: each on offer, and how the page shows it; or,
   // when none is, the bindings nearest to being offered of any of them (by the name they would have, if that is
   // what the pattern names), and which of their conditions fail.
-  static report(campaign: Campaign, pattern: string): string[] {
+  static report(campaign: Campaign, pattern: string): string[] { return this.found(campaign, pattern).lines; }
+  // The same, with the acts it tells of, each once.
+  private static found(campaign: Campaign, pattern: string): { lines: string[]; acts: string[] } {
     const re = new RegExp(pattern, 'i'), page = PlayerFrame.of(campaign).rows, labels = ActionSchemas.labels(campaign.module);
     const schemas = new Map(campaign.module.actions.map(x => [x.id, x]));
     const open = campaign.offered().filter(a => re.test(a.name) || this.named(schemas.get(a.schema ?? a.id) ?? a, re));
-    if (open.length) { return open.map(a => this.shown(page, a)); }
+    if (open.length) {
+      return { lines: open.map(a => this.shown(page, a)), acts: [...new Set(open.map(a => a.schema ?? a.id))] };
+    }
     const near = campaign.module.actions.filter(schema => this.named(schema, re) || this.may(schema.name, pattern))
       .flatMap(schema => this.nearest(campaign, schema, labels).map(n => ({ ...n, schema })));
     const meant = near.filter(n => re.test(n.name));
     const all = meant.length ? meant : near.filter(n => this.named(n.schema, re));
-    if (!all.length) { return []; }
+    if (!all.length) { return { lines: [], acts: [] }; }
     const exact = all.filter(n => n.name.toLowerCase() === pattern.toLowerCase()), ranked = exact.length ? exact : all;
     const fewest = Math.min(...ranked.map(n => n.failing.length));
     const best = ranked.filter(n => n.failing.length === fewest).slice(0, 3);
-    return best.flatMap((n, i) => [...best.findIndex(m => m.schema === n.schema) === i
+    const acts = [...new Set(best.map(n => n.schema.id))];
+    return { acts, lines: best.flatMap((n, i) => [...best.findIndex(m => m.schema === n.schema) === i
       ? [`${n.schema.id} ${JSON.stringify(n.schema.name)}: not offered`] : [], ...this.told(campaign, n),
-    ...n.failing.length ? [] : this.unpaid(campaign, n.schema, n.binding, labels)]);
+    ...n.failing.length ? [] : this.unpaid(campaign, n.schema, n.binding, labels)]) };
   }
   private static named(schema: Operator, re: RegExp): boolean { return re.test(schema.id) || re.test(schema.name); }
   // An action on offer, and how the page shows it: as a choice of its own, as one with another alike, or not at all

@@ -21,3 +21,14 @@ Feature: Tracks, spoor, sounds and droppings to read
     Spec: test/small/foreboding.test.ts
     In: a band that falls on whoever comes in, foreboded
     Test: is heard from the stair, its spoor seen on a look, and the way in says it may come at you
+
+  @OR-13628 @P2 @defect
+  Scenario: The world gate counts a band's sound wherever the rules tell it
+    Wanted: Twenty-one bands of three first dungeons were read as unwarned of on the day their sounds came to be told by
+      one line of the rules', beside a way and naming no band; every one had its sound and its spoor | the world gate, 29 December
+    Spec: test/foreboding-counted.test.ts
+    In: a band that falls on whoever comes in
+    Test: is counted by the world gate, sound and spoor, and found out where one of them is wanting
+    Status: closed (29 Dec, world-gate-1229): a band's sound and its smell are counted where the rules tell them beside a
+      way, and its spoor where it is written; none of the three dungeons has a band unwarned of
+    When: M22-beta, Instruments

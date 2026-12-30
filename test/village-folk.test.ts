@@ -47,6 +47,8 @@ class Met {
   }
   hire(who: string): number { return this.world.number(call('hire', who)); }
   willing(who: string): boolean { return this.world.test(call('willing', who, 'party')); }
+  // Whether they come only with a company that has been down to the crypt (OR-13625).
+  after(who: string): boolean { return this.s.campaign.module.rules!.some(r => r.id === `${who}_minded`); }
   // What somebody here can be asked: each question of their own, and the news of the country round as one. Not what the
   // life came to ask them (the lost sister's), which is its origin's.
   asks(who: string): string[] {
@@ -83,7 +85,8 @@ describe('the people of the village a life begins in', () => {
       expect([who, m.asks(`${t}_${who}`).filter(x => x !== 'news')]).toEqual([who, [`Ask ${m.name(`${t}_${who}`)} who would come along`]]);
       const said = Met.told(await m.act(row.id));
       for (const x of about) {
-        expect([who, x.id, said.includes(`${m.name(x.id)}, ${where[x.at.slice(t.length + 1)]}.`)]).toEqual([who, x.id, true]);
+        const place = where[x.at.slice(t.length + 1)], then = m.after(x.id) ? ', once you have been down there' : '';
+        expect([who, x.id, said.includes(`${m.name(x.id)}, ${place}${then}.`)]).toEqual([who, x.id, true]);
       }
     }
   }, 60000);

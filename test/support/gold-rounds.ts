@@ -6,6 +6,7 @@ import { GoldSaid } from '../../src/presentation/gold-said';
 import type { Glance } from '../../src/presentation/glance-types';
 import type { Screen } from '../../src/presentation/screen-types';
 import { GoldBreach } from './gold-breach';
+import { GoldPeeks, type Peek } from './gold-peeks';
 import { Earned, ModuleWriter } from 'kyr-lang';
 import { Undertakings } from '../../src/presentation/undertakings';
 import { Passages } from '../../src/presentation/passages';
@@ -33,12 +34,14 @@ import { GeneratedWorld } from './generated';
 // the walker's own choice (risked).
 // lost: each open way on not yet taken that a page had by no name (WaysShown, OR-10864), once a place and way.
 // turned: each way the gold led by to a place whose gold was the way straight back, the story unmoved (OR-10863).
+// peeks: each room of a site the gold led into and straight back out of (GoldPeeks, OR-13521).
 // told: each breach of the telling's contract (ToldContract, OR-10066), by the move it came at: reported, held by the
 // experience gate's ratchet over a few lives (Quality's told), not by the gold's specs.
 export interface Rounds {
   life: string; day: number; places: string[]; rounds: string[]; stopped?: string; installed: string[];
   breaches: string[];
-  lost: string[]; turned: string[]; ended: boolean; told: { move: number; kind: ToldKind; said: string }[] }
+  lost: string[]; turned: string[]; peeks: Peek[]; ended: boolean;
+  told: { move: number; kind: ToldKind; said: string }[] }
 // opening: the stock opening asked for, where a life the owner played began in one its seed no longer draws (owner10's
 // oubliette, since the hole is drawn beside it: OR-7913).
 // origin: the origin it was given at its first page, where the owner's life had one (OR-8551: tazegoze's map), begun
@@ -67,12 +70,14 @@ export class GoldRounds {
     { seed: 's2', standing: 'prince', calling: 'warrior' }, { seed: 's7', standing: 'hero', calling: 'warrior' },
     { seed: 's0', standing: 'hero', calling: 'ranger', presenting: 'they' }, { seed: 's0', standing: 'hero', calling: 'monk' },
     { seed: 's9', standing: 'aristocrat', calling: '' }, { seed: 'kite', standing: 'commoner', calling: '' }];
-  // Four of the sample, from the one given, followed for eighty moves: every round, silent stop and breach of theirs.
+  // Four of the sample, from the one given, followed for eighty moves: every round, silent stop and breach of theirs,
+  // and every second room of a site looked into and left past an open way deeper (GoldPeeks, OR-13521).
   static async four(from: number): Promise<string[]> {
     const found: string[] = [];
     for (const life of this.sample.slice(from, from + 4)) {
       const r = await this.walk(life, 80);
-      found.push(...[...r.rounds, ...r.stopped ? [r.stopped] : [], ...r.breaches].map(x => `${r.life}: ${x}`));
+      found.push(...[...r.rounds, ...r.stopped ? [r.stopped] : [], ...r.breaches, ...GoldPeeks.twice(r.peeks)]
+        .map(x => `${r.life}: ${x}`));
     }
     return found;
   }
@@ -112,11 +117,12 @@ export class GoldRounds {
     h.glanced.watching = how => TurnContract.held(c, how, said => {
       if (told.at(-1)?.said !== said) { told.push({ move: places.length - 1, kind: 'untold', said }); }
     });
-    const lost = new Set<string>(), turned: string[] = [];
+    const lost = new Set<string>(), turned: string[] = [], peeks = new GoldPeeks();
     let past = given.past ?? 0;
     for (let n = 0; n < moves && c.running; n++) {
       places.push(c.world.one('at', 'party') ?? ''); marks.push(LedAgain.of(c).mark);
       const from = c.history.length, snapshot = PlayerView.observe(c);
+      peeks.turn(c, h.glanced);
       contract.before(h.glanced.screen);
       const k = h.glanced.glance.continuance;
       risked = k?.kind !== 'gilded' && !!h.glanced.glance.acts[0]?.marks?.some(m => m.kind === 'fight'
@@ -147,7 +153,7 @@ export class GoldRounds {
     return { life, places, day: FictionalTime.day(c.elapsed), rounds: this.rounds(places, marks),
       ...stopped ? { stopped } : {},
       installed: c.installed, breaches: [...breaches, ...this.stalls(frontiers, marks)], lost: [...lost], turned,
-      ended: !c.running && !risked, told };
+      peeks: peeks.found, ended: !c.running && !risked, told };
   }
   // One life followed until it stands somewhere the walk is for (in an adventure: OR-8125), or its moves are done, or
   // the page leads with nothing: where it came, after how many moves; and how far toward an adventure it had come at

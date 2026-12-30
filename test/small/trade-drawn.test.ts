@@ -57,11 +57,13 @@ describe('the counters here, drawn by a talk', () => {
     const news = first.rows.find(r => r.command?.endsWith('__yard_news'))!;
     // The news was all there was: the talk is over with it (OR-13285), and turned to again he has only the old.
     await Played.perform(t.session, news.command!);
-    expect(t.session.focus.kind).toBe('place');
+    expect([t.session.focus.kind, t.journey.holds('addressed', dace, 'party')]).toEqual(['talk', false]);
+    await Played.perform(t.session, 'focus:place');
     await Played.perform(t.session, `talk_to(${dace})`);
+    // Nobody else's talk is offered in his (DR-591): the way on is to leave it.
     const done = asked(t).question.talk!;
     expect(done.trades).toBe(true);
-    expect(done.rows.slice(0, 2).map(r => r.command)).toEqual([done.onward!.command, 'focus:page:1']);
+    expect(done.rows.slice(0, 2).map(r => r.command)).toEqual(['focus:place', 'focus:page:1']);
     const commands = [];
     for (let n = 1; n < done.page.of; n++) {
       await Played.perform(t.session, `focus:page:${n}`);

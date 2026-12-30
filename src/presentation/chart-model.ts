@@ -390,16 +390,16 @@ export class ChartModel {
   }
   // The ways it has been to both ends of, for the land along them (LandModel.known); a stretch is lit as stood in.
   private walked(visited: Set<string>): Walked[] {
-    return !this.connected() ? [] : this.connects()
+    if (!this.connected()) { return []; }
+    // Of the ways at the places it has been to alone, in the order the world holds them: every way of the country had
+    // been gone through for each map.
+    const all = this.connects(), at = WaysInto.ends(all), near = new Set([...visited].flatMap(id => at.get(id) ?? []));
+    return all.filter(c => near.has(c))
       .filter(({ args: [, ...ends] }) => ends.every(id => visited.has(id) && !LandModel.tract.test(id)))
       .map(c => ({ passage: c.args[0]!, from: c.args[1]!, to: c.args[2]! }));
   }
   // The places each is joined to by a way, for where a place with no cell of its own stands (see LandModel.stands).
-  private joined(): Map<string, string[]> {
-    const out = new Map<string, string[]>();
-    for (const c of this.connects()) { out.set(c.args[1]!, [...out.get(c.args[1]!) ?? [], c.args[2]!]); }
-    return out;
-  }
+  private joined(): ReadonlyMap<string, readonly string[]> { return WaysInto.onward(this.connects()); }
   // A name is glossed (Westron for "battle gate") once the company knows the place by it: a ruin seen from a tower,
   // known only by its look, is not explained by a name it has not learned.
   // Which of them are learnt, a node of its own (OR-10280): every fact learnt had drawn the region again, though no

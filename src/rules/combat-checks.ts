@@ -12,7 +12,7 @@ export class CombatChecks {
   static bonus(actor: Fighter, skill: string, stat: Attribute = Checks.qualities[skill]!) {
     if (!stat) { throw new Error(`No ability for combat skill ${skill}`); }
     const modifier = Fighting.statMod(Effecting.given.scores(actor)[stat]);
-    const known = actor.skills?.includes(skill)
+    const known = actor.skills?.includes(skill) || actor.equipment?.skills?.includes(skill)
       || actor.statuses.some(s => Conditions.of(s.id)?.grants?.includes(skill));
     const trained = known ? Checks.proficiency(actor.level) : 0;
     const racial = Checks.racial(actor, skill);

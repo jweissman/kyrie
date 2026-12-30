@@ -1,6 +1,22 @@
 {
   "about": "Conditions: states applied to a creature for a while (or until removed). modifiers use the Orsino vocabulary (see src/rules/modifiers.ts); onTurnEnd damage or healing happens at the end of the holder's turn, or on each tick of a world-time clock. Orsino statuses are generated into data/catalog/orsino/conditions.json; this file holds Kyr's own conditions and deliberate adaptations of Orsino ones.",
   "conditions": {
+    "animal_power": {"name": "Animal vigour", "description": "Gain two Strength, Dexterity and Constitution. A stronger enhancement wins for each score.", "lifetime": "encounter", "modifiers": {"attributes": {"strength": 2, "dexterity": 2, "constitution": 2}}, "begins": "A wild strength fills {target}.", "ends": "The wild strength leaves {target}.", "source": {"kyr": true}},
+    "ward_acid": {"name": "Acid ward", "description": "Reduce acid damage by 10, 20 or 30 on each hit.", "lifetime": "persistent", "modifiers": {}, "perAmount": {"resist": {"acid": 10}}, "begins": "{target} gains protection against acid harm.", "ends": "The acid ward on {target} fades.", "source": {"kyr": true}},
+    "ward_cold": {"name": "Cold ward", "description": "Reduce cold damage by 10, 20 or 30 on each hit.", "lifetime": "persistent", "modifiers": {}, "perAmount": {"resist": {"cold": 10}}, "begins": "{target} gains protection against cold harm.", "ends": "The cold ward on {target} fades.", "source": {"kyr": true}},
+    "ward_electric": {"name": "Electricity ward", "description": "Reduce electric damage by 10, 20 or 30 on each hit.", "lifetime": "persistent", "modifiers": {}, "perAmount": {"resist": {"electric": 10}}, "begins": "{target} gains protection against electric harm.", "ends": "The electric ward on {target} fades.", "source": {"kyr": true}},
+    "ward_sonic": {"name": "Sound ward", "description": "Reduce sonic damage by 10, 20 or 30 on each hit.", "lifetime": "persistent", "modifiers": {}, "perAmount": {"resist": {"sonic": 10}}, "begins": "{target} gains protection against sonic harm.", "ends": "The sonic ward on {target} fades.", "source": {"kyr": true}},
+    "thrown_voice": {"name": "Thrown voice", "description": "A distant voice draws attention away from your footsteps.", "grants": ["stealth"], "lifetime": "persistent", "modifiers": {}, "begins": "{target} speaks from a distance.", "ends": "The voice returns to {target}.", "source": {"kyr": true}},
+    "tentacle_grip": {"name": "Gripped by tentacles", "description": "The coils crush you and hamper attacks.", "lifetime": "encounter", "modifiers": {"toHit": -4, "onTurnEnd": [{"kind": "damage", "damageType": "bludgeoning", "amount": "1d6 + 4", "triggers": false}]}, "begins": "Tentacles close around {target}.", "ends": "The coils release {target}.", "source": {"kyr": true}},
+    "guided_hand": {"name": "Guided hand", "description": "Gain one on the next attack roll.", "begins": "A steady hand guides {target}.", "ends": "The guiding hand leaves {target}.", "lifetime": "encounter", "modifiers": {"toHit": 1}, "source": {"kyr": true}, "hooks": {"onAttackResolved": [{"kind": "remove", "status": "guided_hand", "target": "self"}]}},
+    "lent_vitality": {"name": "Virtue", "description": "Gain one temporary hit point.", "begins": "A pulse of warmth reaches {target}.", "ends": "The warmth leaves {target}.", "lifetime": "encounter", "modifiers": {"tempHp": "1"}, "source": {"kyr": true}},
+    "free_movement": {"name": "Free movement", "description": "Paralysis, slow, grapples and entanglement cannot hold you.", "begins": "{target} moves without hindrance.", "ends": "The freedom of {target} fades.", "lifetime": "persistent", "modifiers": {"immune": ["paralyze"]}, "source": {"kyr": true}, "prevents": ["paralyzed", "srd_slowed", "held_fast", "entangled"]},
+    "venom_ward": {"name": "Protected from poison", "description": "Resist poison damage and automatically pass poison saves.", "begins": "The venom stops working in {target}.", "ends": "The protection from poison leaves {target}.", "lifetime": "persistent", "modifiers": {"immune": ["poison"], "resistances": {"poison": 1}}, "source": {"kyr": true}},
+    "holy_might": {"name": "Righteous Might", "description": "Gain four Strength, two Constitution and two natural armour, but lose two Dexterity.", "begins": "{target} towers over the field.", "ends": "{target} returns to ordinary stature.", "lifetime": "encounter", "modifiers": {"attributes": {"strength": 4, "constitution": 2, "dexterity": -2}, "ac": -2}, "source": {"kyr": true}},
+    "veiled_face": {"name": "Disguised", "description": "An unfamiliar face helps you pass unnoticed.", "lifetime": "persistent", "modifiers": {}, "source": {"kyr": true}, "begins": "A new face settles over {target}.", "ends": "The familiar face of {target} returns.", "grants": ["stealth"]},
+    "slipped": {"name": "Slipped", "description": "Lose four on attacks and defence.", "lifetime": "encounter", "modifiers": {"toHit": -4, "evasion": -4}, "source": {"kyr": true}, "begins": "{target} slips in the grease.", "ends": "{target} regains firm footing."},
+    "in_sleet": {"name": "In the sleet", "description": "Attacks against you miss half the time.", "lifetime": "encounter", "modifiers": {"concealment": 50}, "source": {"kyr": true}, "begins": "Sleet hides {target}.", "ends": "The sleet clears around {target}."},
+    "wind_shelter": {"name": "Behind a wind wall", "description": "Missiles cannot reach you. You cannot shoot out.", "lifetime": "encounter", "modifiers": {"rangedConcealment": 100, "noMissiles": true}, "source": {"kyr": true}, "begins": "Wind rises around {target}.", "ends": "The wind around {target} dies down."},
     "soul_bound": {"begins": "A gem closes on the soul of {target}.", "ends": "The gem gives up the soul of {target}.", "name": "Soul bound", "description": "Cannot be raised during this fight.", "lifetime": "encounter", "modifiers": {}, "source": {"kyr": true}, "bindsSoul": true},
     "gem_prison": {"begins": "The gem draws {target} inside.", "ends": "{target} steps out of the gem.", "name": "Gem prison", "description": "Trapped alive until freed or the fight ends.", "lifetime": "encounter", "modifiers": {"noActions": true, "untargetable": true}, "source": {"kyr": true}, "confined": true},
     "stone_hide": {"begins": "Stone covers {target}.", "ends": "The stone falls away from {target}.", "name": "Stone shell", "description": "Hardness eight against incoming damage.", "lifetime": "encounter", "modifiers": {"reduces": {"amount": 8, "to": ["all"]}}, "source": {"kyr": true}},
@@ -15,8 +31,8 @@
     "symbol_pain": {"begins": "Pain doubles {target} over.", "ends": "The pain leaves {target}.", "name": "Wracked with pain", "description": "Lose four on attacks.", "lifetime": "encounter", "modifiers": {"toHit": -4}, "source": {"kyr": true}},
     "enchanted_slumber": {"begins": "The sign draws {target} into sleep.", "ends": "{target} wakes from the spell.", "name": "Enchanted slumber", "description": "Cannot act. A blow cannot wake the sleeper.", "lifetime": "encounter", "modifiers": {"noActions": true}, "source": {"kyr": true}, "saveKind": "sleep"},
     "weakened_will": {"begins": "The fog clouds the mind of {target}.", "ends": "The mind of {target} clears.", "name": "Mind fog", "description": "Lose ten on Will saves.", "lifetime": "encounter", "modifiers": {"saves": {"will": -10}}, "source": {"kyr": true}},
-    "sickened_gaze": {"begins": "The gaze sickens {target}.", "ends": "{target} recovers from the gaze.", "name": "Sickened", "description": "Lose two on attacks, damage and saves.", "lifetime": "encounter", "modifiers": {"toHit": -2, "bonusDamage": -2, "saveVersusAll": -2}, "source": {"kyr": true}},
-    "small_animal": {"begins": "{target} shrinks to a mouse.", "ends": "{target} returns to full size.", "name": "Harmless animal", "description": "A small animal cannot attack or cast spells.", "lifetime": "encounter", "modifiers": {"noActions": true, "noSpellcasting": true}, "source": {"kyr": true}},
+    "sickened_gaze": {"begins": "{target} feels sick.", "ends": "{target} recovers.", "name": "Sickened", "description": "Lose two on attacks, damage and saves.", "lifetime": "encounter", "modifiers": {"toHit": -2, "bonusDamage": -2, "saveVersusAll": -2}, "source": {"kyr": true}},
+    "small_animal": {"form": {}, "begins": "{target} shrinks to a mouse.", "ends": "{target} returns to full size.", "name": "Harmless animal", "description": "A small animal cannot attack or cast spells.", "lifetime": "encounter", "modifiers": {"noActions": true, "noSpellcasting": true}, "source": {"kyr": true}},
     "false_double": {"begins": "A double steps beside {target}.", "ends": "The double of {target} dissolves.", "name": "Illusory double", "description": "A false image can take a blow.", "lifetime": "encounter", "modifiers": {"images": "1"}, "source": {"kyr": true}},
     "lesser_negative_vigour": {"begins": "Cold strength fills {target}.", "ends": "Cold strength ebbs from {target}.", "name": "Borrowed vigour", "description": "Negative energy gives an undead ally 1d4 × 5 temporary hit points.", "lifetime": "persistent", "modifiers": {"tempHp": "5 * (1d4)"}, "source": {"kyr": true}},
     "spell_immunity": {"name": "Spell Immunity", "description": "Block one spell per four caster levels in order from Fireball, Lightning Bolt, Magic Missile, Scorching Ray and Slow.", "lifetime": "persistent", "modifiers": {}, "source": {"kyr": true}, "begins": "A ward settles over {target}.", "ends": "The ward on {target} fades.", "stopsSpell": ["fireball", "lightning_bolt", "magic_missile", "scorching_ray", "slow"], "namedLimit": true, "supersedes": "greater_spell_immunity"},
@@ -77,7 +93,7 @@
       "lifetime": "encounter",
       "modifiers": {"noActions": true},
       "source": {"kyr": true},
-      "begins": "{target} doubles over, retching.",
+      "begins": "{target} doubles over, sick and shaking.",
       "ends": "{target} can breathe again."
     },
     "thick_fog": {
@@ -257,6 +273,53 @@
       "begins": "Grasping Hand hovers over {target}.",
       "ends": "Grasping Hand fades."
     },
+    "superior_invisible": {
+      "name": "Superior Invisibility",
+      "description": "Only true sight can find you for a direct attack.",
+      "lifetime": "persistent",
+      "modifiers": {"invisible": true},
+      "source": {"kyr": true},
+      "begins": "Superior Invisibility takes hold of {target}.",
+      "ends": "Superior Invisibility ends for {target}."
+    },
+    "lesser_sight": {
+      "name": "See Invisibility",
+      "description": "See through ordinary invisibility.",
+      "lifetime": "persistent",
+      "modifiers": {"seeInvisible": true},
+      "source": {"kyr": true},
+      "begins": "See Invisibility takes hold of {target}.",
+      "ends": "See Invisibility ends for {target}."
+    },
+    "annihilating_sphere": {
+      "name": "Sphere of Ultimate Destruction",
+      "description": "A sphere of nothing follows your steps.",
+      "lifetime": "encounter",
+      "modifiers": {},
+      "source": {"kyr": true},
+      "begins": "Sphere of Ultimate Destruction takes hold of {target}.",
+      "ends": "Sphere of Ultimate Destruction ends for {target}.",
+      "stacking": "source-refresh",
+      "pursuit": {"attack": 0, "damage": {"kind": "deem", "expression": "roll(2 * cappedLevel(20), 6)"}, "disintegrate": true}
+    },
+    "antipathy_discomfort": {
+      "name": "Discomfort",
+      "description": "Lose four Dexterity under Antipathy.",
+      "lifetime": "encounter",
+      "modifiers": {"attributes": {"dexterity": -4}},
+      "source": {"kyr": true},
+      "begins": "{target} stiffens in discomfort.",
+      "ends": "{target} moves freely again."
+    },
+    "frozen_solid": {
+      "name": "Frozen solid",
+      "description": "Encased in ice and unable to act.",
+      "lifetime": "encounter",
+      "modifiers": {"noActions": true},
+      "source": {"kyr": true},
+      "begins": "Frozen solid takes hold of {target}.",
+      "ends": "Frozen solid ends for {target}."
+    },
     "force_sword": {
       "name": "Mage's Sword",
       "description": "A sword attacks one foe each round for 4d6+3 force damage. It strikes twice as hard on a 19 or 20.",
@@ -298,6 +361,157 @@
       "name": "Crushing Hand", "description": "A hand of force tries to crush this foe each turn.",
       "lifetime": "encounter", "modifiers": {}, "pursuit": {"attack": 11, "grapple": 16, "damage": {"kind": "deem", "expression": "2d6 + 12"}}, "stacking": "source-refresh",
       "source": {"kyr": true}, "begins": "Great fingers reach for {target}.", "ends": "The fingers dissolve."
+    },
+    "extra_preparation": {
+      "name": "Mnemonic Enhancer",
+      "description": "Prepare three extra spell levels for one day. Casting a spell of third level or lower spends this reserve first.",
+      "lifetime": "persistent",
+      "modifiers": {},
+      "source": {"kyr": true},
+      "begins": "{target} gains Mnemonic Enhancer.",
+      "ends": "Mnemonic Enhancer ends for {target}."
+    },
+    "recalled_spell": {
+      "name": "Mage’s Lucubration",
+      "description": "Recall one spell of fifth level or lower cast in the last day. Your next casting of one of those spells costs no slot.",
+      "lifetime": "persistent",
+      "modifiers": {},
+      "source": {"kyr": true},
+      "begins": "{target} gains Mage’s Lucubration.",
+      "ends": "Mage’s Lucubration ends for {target}."
+    },
+    "wall_walker": {
+      "name": "Spider Climb",
+      "description": "Walk on walls and ceilings for ten minutes per level. Climbing checks succeed automatically.",
+      "lifetime": "persistent",
+      "modifiers": {},
+      "source": {"kyr": true},
+      "grants": ["climbing"],
+      "begins": "{target} gains Spider Climb.",
+      "ends": "Spider Climb ends for {target}."
+    },
+    "levitating": {
+      "name": "Levitate",
+      "description": "Rise or descend for one minute per level. Climb without a roll and avoid ground hazards. Attacks take a penalty of one.",
+      "lifetime": "persistent",
+      "modifiers": {"toHit": -1},
+      "source": {"kyr": true},
+      "grants": ["climbing"],
+      "begins": "{target} gains Levitate.",
+      "ends": "Levitate ends for {target}."
+    },
+    "quick_stride": {
+      "name": "Expeditious Retreat",
+      "description": "Run faster for one minute per level. Attempt escape as if you had already tried once more.",
+      "lifetime": "persistent",
+      "modifiers": {},
+      "source": {"kyr": true},
+      "begins": "{target} gains Expeditious Retreat.",
+      "ends": "Expeditious Retreat ends for {target}."
+    },
+    "leaping": {
+      "name": "Jump",
+      "description": "Add ten to jumping checks for one minute per level. The bonus rises to twenty at fifth level and thirty at ninth.",
+      "lifetime": "persistent",
+      "modifiers": {},
+      "source": {"kyr": true},
+      "begins": "{target} gains Jump.",
+      "ends": "Jump ends for {target}."
+    },
+    "mist_body": {
+      "name": "Gaseous Form",
+      "description": "Mist slips through cracks and over obstacles. Ordinary blows lose ten points of damage. In battle, wait or flee.",
+      "lifetime": "persistent",
+      "modifiers": {"noSpellcasting": true, "immune": ["poison"], "reduces": {"amount": 10, "unless": ["magic"]}},
+      "source": {"kyr": true},
+      "grants": ["climbing", "through_cracks"],
+      "begins": "{target} gains Gaseous Form.",
+      "ends": "Gaseous Form ends for {target}."
+    },
+    "underwater_breath": {
+      "name": "Water Breathing",
+      "description": "You can breathe both water and air.",
+      "lifetime": "persistent",
+      "modifiers": {},
+      "source": {"kyr": true},
+      "grants": ["breathe_underwater"],
+      "begins": "{target} gains Water Breathing.",
+      "ends": "Water Breathing ends for {target}."
+    },
+    "all_tongues": {
+      "name": "Tongues",
+      "description": "You understand any spoken language and can parley with a thinking foe.",
+      "lifetime": "persistent",
+      "modifiers": {},
+      "source": {"kyr": true},
+      "begins": "{target} gains Tongues.",
+      "ends": "Tongues ends for {target}."
+    },
+    "keen_blade": {
+      "name": "Keen Edge",
+      "description": "A slashing or piercing weapon threatens a critical hit on 19 or 20 for ten minutes per level. Improved Critical gives the same benefit.",
+      "lifetime": "persistent",
+      "stacking": "source-refresh",
+      "weaponEnhancement": "keen",
+      "modifiers": {},
+      "source": {"kyr": true},
+      "begins": "A rune shines on {target}’s weapon.",
+      "ends": "A rune fades from a weapon carried by {target}."
+    },
+    "aligned_good": {
+      "name": "Align Weapon · Good",
+      "description": "Give a weapon the power of good to overcome damage reduction for one minute per level. One alignment per weapon.",
+      "lifetime": "persistent",
+      "stacking": "source-refresh",
+      "weaponEnhancement": "good",
+      "modifiers": {},
+      "source": {"kyr": true},
+      "begins": "A rune shines on {target}’s weapon.",
+      "ends": "A rune fades from a weapon carried by {target}."
+    },
+    "aligned_evil": {
+      "name": "Align Weapon · Evil",
+      "description": "Give a weapon the power of evil to overcome damage reduction for one minute per level. One alignment per weapon.",
+      "lifetime": "persistent",
+      "stacking": "source-refresh",
+      "weaponEnhancement": "evil",
+      "modifiers": {},
+      "source": {"kyr": true},
+      "begins": "A rune shines on {target}’s weapon.",
+      "ends": "A rune fades from a weapon carried by {target}."
+    },
+    "aligned_lawful": {
+      "name": "Align Weapon · Lawful",
+      "description": "Give a weapon the power of lawful to overcome damage reduction for one minute per level. One alignment per weapon.",
+      "lifetime": "persistent",
+      "stacking": "source-refresh",
+      "weaponEnhancement": "lawful",
+      "modifiers": {},
+      "source": {"kyr": true},
+      "begins": "A rune shines on {target}’s weapon.",
+      "ends": "A rune fades from a weapon carried by {target}."
+    },
+    "aligned_chaotic": {
+      "name": "Align Weapon · Chaotic",
+      "description": "Give a weapon the power of chaotic to overcome damage reduction for one minute per level. One alignment per weapon.",
+      "lifetime": "persistent",
+      "stacking": "source-refresh",
+      "weaponEnhancement": "chaotic",
+      "modifiers": {},
+      "source": {"kyr": true},
+      "begins": "A rune shines on {target}’s weapon.",
+      "ends": "A rune fades from a weapon carried by {target}."
+    },
+    "disrupting_blade": {
+      "name": "Disrupting Weapon",
+      "description": "For one round per level, each melee hit destroys undead with no more Hit Dice than your caster level unless they pass a Will save.",
+      "lifetime": "persistent",
+      "stacking": "source-refresh",
+      "weaponEnhancement": "disrupt",
+      "modifiers": {},
+      "source": {"kyr": true},
+      "begins": "A rune shines on {target}’s weapon.",
+      "ends": "A rune fades from a weapon carried by {target}."
     },
     "enchanted_weapon": {
       "name": "Magic Weapon",
@@ -498,15 +712,54 @@
       "source": {"kyr": true}
     },
     "polymorphed": {
+      "form": {"breed": "black_bear"},
       "name": "Bear Form",
       "description": "A bear’s shoulders push through the mail. Thick fur covers the skin.",
-      "lifetime": "encounter",
-      "modifiers": {"attributes": {"strength": 8, "constitution": 4}, "hide": 4},
+      "lifetime": "persistent",
+      "grants": ["brawn"],
+      "modifiers": {"hide": 4},
       "source": {"orsino": "arcaneSpell:polymorph", "fidelity": "adapted", "srd35": "spell:polymorph", "conversion": "srd35-westernesse-v1", "notes": "A bounded physical form retains hit points and learned abilities."},
       "begins": "{target} takes the shape of a bear.",
       "ends": "{target} sheds the bear’s shape."
     },
+    "mouse_form": {"form": {"breed": "house_mouse"}, "name": "Mouse Form", "description": "A whisker tests the gap beneath the door. A mouse can slip through.", "lifetime": "persistent", "modifiers": {}, "grants": ["through_cracks"], "source": {"kyr": true, "fidelity": "adapted", "srd35": "spell:polymorph", "conversion": "srd35-westernesse-v1", "notes": "Borrow physical scores and natural attacks. Keep training, hit points and learned abilities."}, "begins": "{target} takes the shape of a mouse.", "ends": "{target} sheds the mouse’s shape."},
+    "shark_form": {"form": {"breed": "reef_shark"}, "name": "Shark Form", "description": "Water passes over your gills. You can breathe beneath the surface.", "lifetime": "persistent", "modifiers": {}, "grants": ["breathe_underwater"], "source": {"kyr": true, "fidelity": "adapted", "srd35": "spell:polymorph", "conversion": "srd35-westernesse-v1", "notes": "Borrow physical scores and natural attacks. Keep training, hit points and learned abilities."}, "begins": "{target} takes the shape of a shark.", "ends": "{target} sheds the shark’s shape."},
+    "constrictor_form": {"form": {"breed": "constricting_snake"}, "name": "Constrictor Form", "description": "Your coils anchor you to a branch. A bite can catch a foe in a hold.", "lifetime": "persistent", "modifiers": {}, "grants": ["climbing"], "source": {"kyr": true, "fidelity": "adapted", "srd35": "spell:polymorph", "conversion": "srd35-westernesse-v1", "notes": "Borrow physical scores and natural attacks. Keep training, hit points and learned abilities."}, "begins": "{target} takes the shape of a constrictor.", "ends": "{target} sheds the constrictor’s shape."},
+    "spider_form": {
+      "form": {"breed": "medium_spider"},
+      "name": "Spider Form",
+      "description": "Eight hooked feet find purchase on the wall.",
+      "lifetime": "persistent",
+      "modifiers": {},
+      "grants": ["climbing"],
+      "source": {"orsino": "arcaneSpell:polymorph", "fidelity": "adapted", "srd35": "spell:polymorph", "conversion": "srd35-westernesse-v1", "notes": "A bounded physical form retains hit points and learned abilities."},
+      "begins": "{target} takes the shape of a spider.",
+      "ends": "{target} sheds the spider’s shape."
+    },
+    "eagle_form": {
+      "form": {"breed": "golden_eagle", "movement": "flight"},
+      "name": "Eagle Form",
+      "description": "From above, the folds of the land show the road ahead.",
+      "lifetime": "persistent",
+      "modifiers": {},
+      "grants": ["wayfinding", "aerial_scouting"],
+      "source": {"orsino": "arcaneSpell:polymorph", "fidelity": "adapted", "srd35": "spell:polymorph", "conversion": "srd35-westernesse-v1", "notes": "A bounded physical form retains hit points and learned abilities."},
+      "begins": "{target} takes the shape of an eagle.",
+      "ends": "{target} sheds the eagle’s shape."
+    },
+    "wolf_form": {
+      "form": {"breed": "grey"},
+      "name": "Wolf Form",
+      "description": "Each track carries the scent of the creature that left it.",
+      "lifetime": "persistent",
+      "modifiers": {},
+      "grants": ["woodcraft"],
+      "source": {"orsino": "arcaneSpell:polymorph", "fidelity": "adapted", "srd35": "spell:polymorph", "conversion": "srd35-westernesse-v1", "notes": "A bounded physical form retains hit points and learned abilities."},
+      "begins": "{target} takes the shape of a wolf.",
+      "ends": "{target} sheds the wolf’s shape."
+    },
     "sheep_form": {
+      "form": {},
       "name": "Sheep Form",
       "description": "A sheep can only wait for the change to pass.",
       "lifetime": "encounter",
@@ -540,9 +793,11 @@
       "privateTime": true
     },
     "shapechanged": {
+      "form": {"movement": "flight"},
       "name": "Dragon Form",
       "description": "A dragon’s hide turns blows and fire. Wings carry you aloft.",
-      "lifetime": "encounter",
+      "lifetime": "persistent",
+      "grants": ["wayfinding", "aerial_scouting"],
       "modifiers": {"hide": 8, "attributes": {"strength": 12, "constitution": 4}, "resistances": {"fire": 1}, "bonusMeleeDamage": "1d8"},
       "source": {"orsino": "arcaneSpell:shapechange", "fidelity": "adapted", "notes": "A dragon’s hide turns blows and fire. Wings carry you aloft."}
     },
@@ -780,6 +1035,16 @@
         "notes": "A candle burns about two hours."
       }
     },
+    "whetted": {
+      "name": "Whetted",
+      "description": "A blade fresh from the stone: one more damage in close fighting.",
+      "lifetime": "persistent",
+      "modifiers": {"bonusMeleeDamage": "1"},
+      "stacking": "source-refresh",
+      "source": {"kyr": true},
+      "begins": "{target} has a fresh edge.",
+      "ends": "{target}'s blade has lost its edge."
+    },
     "torchlit": {
       "name": "Torchlit",
       "description": "Carrying a burning torch: light against the dark, and fire to hand.",
@@ -853,11 +1118,11 @@
       "grants": [
         "lore"
       ],
-      "begins": "The old letters will read plainly to {target} for the next hour.",
+      "begins": "The old letters will read plainly to {target} for a little while.",
       "ends": "The old letters are strange to {target} again.",
       "source": {
         "kyr": true,
-        "notes": "The effect of Comprehend Languages: for an hour its bearer reads what lore reads."
+        "notes": "The effect of Comprehend Languages: while it lasts its bearer reads what lore reads."
       }
     },
     "unbarring": {
@@ -868,11 +1133,11 @@
       "grants": [
         "lockwork"
       ],
-      "begins": "Locks will open at {target}'s touch for the next hour.",
+      "begins": "Locks will open at {target}'s touch for a little while.",
       "ends": "The unbarring on {target}'s hands is spent.",
       "source": {
         "kyr": true,
-        "notes": "The effect of Knock: for an hour its bearer opens what lockwork opens."
+        "notes": "The effect of Knock: while it lasts its bearer opens what lockwork opens."
       }
     },
     "guarded": {
@@ -1106,32 +1371,35 @@
         "onTurnEnd": [
           {
             "kind": "heal",
-            "amount": "1"
+            "amount": "2",
+            "watchAmount": "1"
           }
         ]
       },
       "source": {
         "kyr": true,
-        "notes": "An inner plane's law (law(inner_positive, plane_positive)): it mends (1 health) at the end of each turn in a fight and each watch out of one (GT-01). Not done: the SRD's overload (hit points past the most, then bursting)."
+        "notes": "Minor positive dominance restores two HP per combat turn. Travel uses one HP per watch. Major dominance and overload remain open."
       },
       "law": true
     },
     "plane_negative": {
       "name": "the Negative",
-      "description": "The law of the Negative Energy Plane: a cold dark that draws the life out of whoever stands in it.",
+      "description": "The law of the Negative Energy Plane: a cold dark that drains living creatures.",
       "lifetime": "persistent",
       "modifiers": {
         "onTurnEnd": [
           {
             "kind": "damage",
-            "amount": "1",
+            "amount": "1d6",
+            "watchAmount": "1",
+            "targetTrait": "living",
             "damageType": "necrotic"
           }
         ]
       },
       "source": {
         "kyr": true,
-        "notes": "An inner plane's law (law(inner_negative, plane_negative)): it drains (1 necrotic) at the end of each turn in a fight and each watch out of one (GT-01), stopped by a ward against the dark (darkproof, protected). Adapted: the SRD's Negative takes levels, stopped by death ward; here it takes health."
+        "notes": "Minor negative dominance drains 1d6 HP from living creatures each combat turn. Travel uses one point per watch. Major dominance and level drain remain open."
       },
       "law": true
     },
@@ -1521,6 +1789,10 @@
         "notes": "Greater Invisibility remains after attacks. Kyr's invisibility prevents individual enemy targeting unless the enemy sees invisible; it does not model locating an unseen creature or the SRD's attack bonuses."
       }
     },
+    "protected_from_acid": {"name": "Protected from Acid", "description": "Absorb up to twelve points of acid damage per caster level, to a maximum of 120.", "lifetime": "persistent", "modifiers": {"absorbs": {"acid": "min(120, 12 * #castingLevel)"}}, "stacking": "source-refresh", "begins": "A ward against acid surrounds {target}.", "ends": "The ward against acid around {target} fades.", "source": {"kyr": true, "srd35": "spell:protection-from-energy", "conversion": "srd35-westernesse-v1", "notes": "One energy per casting. Matching resistance waits until this reserve runs out."}},
+    "protected_from_cold": {"name": "Protected from Cold", "description": "Absorb up to twelve points of cold damage per caster level, to a maximum of 120.", "lifetime": "persistent", "modifiers": {"absorbs": {"cold": "min(120, 12 * #castingLevel)"}}, "stacking": "source-refresh", "begins": "A ward against cold surrounds {target}.", "ends": "The ward against cold around {target} fades.", "source": {"kyr": true, "srd35": "spell:protection-from-energy", "conversion": "srd35-westernesse-v1", "notes": "One energy per casting. Matching resistance waits until this reserve runs out."}},
+    "protected_from_electric": {"name": "Protected from Electricity", "description": "Absorb up to twelve points of electric damage per caster level, to a maximum of 120.", "lifetime": "persistent", "modifiers": {"absorbs": {"electric": "min(120, 12 * #castingLevel)"}}, "stacking": "source-refresh", "begins": "A ward against electricity surrounds {target}.", "ends": "The ward against electricity around {target} fades.", "source": {"kyr": true, "srd35": "spell:protection-from-energy", "conversion": "srd35-westernesse-v1", "notes": "One energy per casting. Matching resistance waits until this reserve runs out."}},
+    "protected_from_sonic": {"name": "Protected from Sonic", "description": "Absorb up to twelve points of sonic damage per caster level, to a maximum of 120.", "lifetime": "persistent", "modifiers": {"absorbs": {"sonic": "min(120, 12 * #castingLevel)"}}, "stacking": "source-refresh", "begins": "A ward against sonic surrounds {target}.", "ends": "The ward against sonic around {target} fades.", "source": {"kyr": true, "srd35": "spell:protection-from-energy", "conversion": "srd35-westernesse-v1", "notes": "One energy per casting. Matching resistance waits until this reserve runs out."}},
     "protected_from_fire": {
       "name": "Protected from Fire",
       "description": "Fire is kept off until the ward has taken all it can hold.",

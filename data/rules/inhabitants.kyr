@@ -562,7 +562,7 @@ Module inhabitants "How creatures that live somewhere answer those who come into
   // Any beast would sooner have a dinner than a fight (asperity.md: "by a crust of bread and a sack"): whoever has the
   // food throws it past them, and is let be. No die is thrown: the price is the way by, and it is a rest the company
   // will not have. It lives, and whoever wanted it gone still does (OR-13520).
-  Action throw_food(actor: group, hearers: group, site: place) "Throw {hearers} a day's food" before hearers {
+  Action throw_food(actor: group, hearers: group, site: place) "Feed {hearers} a day's food" before hearers {
     Time 2 minutes.
     Description "It goes after the food, and you are let be. It costs you a ration.".
     Requires bandSort(hearers, sort_beast) and able(hearers) and not tolerates(hearers, actor)
@@ -636,6 +636,29 @@ Module inhabitants "How creatures that live somewhere answer those who come into
     }
     Result "You pay {lord}, and are let be.".
   }
+  // What is given off in a next room comes to the company by the way between, while it is strong enough to reach it
+  // (gives, strongAt: passages.kyr; OR-13580). Whoever makes a sound or smells makes it where they now are, while they
+  // are able: a band that has moved is heard from where it went, and one behind a shut door is not heard.
+  Query comesFrom(q: place, p: place, e: element) means gives(?x, e) and at(?x, q) and able(?x) and strongAt(?x, e, p) >= 1.
+  Query comesBeside(w: passage, q: place, e: element) means company(?c) and at(?c, ?p) and connects(w, ?p, q)
+    and comesFrom(q, ?p, e).
+  // The sounds a band makes, each with its line: one line for every band that makes it, however many ways lead there.
+  // Of what falls on whoever comes in, what kind of thing it is can be told from the sound of it.
+  Entity snd_breathing: element "breathing". Entity snd_cold_breath: element "a breath that is never drawn in".
+  Entity snd_weather: element "air that moves like weather". Entity snd_wet: element "a slow, wet sound".
+  Entity snd_grinding: element "stone grinding on stone". Entity snd_moving: element "something moving".
+  Entity snd_large: element "a large body moving". Entity snd_whetstone: element "a whetstone on steel".
+  Observe heard_breathing beside ?w as sound when comesBeside(?w, ?q, snd_breathing) "You hear breathing in {?q}. It stops when you stop.".
+  Observe heard_cold_breath beside ?w as sound when comesBeside(?w, ?q, snd_cold_breath) "Cold air comes out of {?q}. Something in there breathes out and never breathes in.".
+  Observe heard_weather beside ?w as sound when comesBeside(?w, ?q, snd_weather) "In {?q} the air moves like weather, and stops when you stop.".
+  Observe heard_wet beside ?w as sound when comesBeside(?w, ?q, snd_wet) "You hear a slow, wet sound in {?q}. It stops when you stop.".
+  Observe heard_grinding beside ?w as sound when comesBeside(?w, ?q, snd_grinding) "From {?q} comes stone grinding on stone, once.".
+  Observe heard_moving beside ?w as sound when comesBeside(?w, ?q, snd_moving) "Something is moving in {?q}. It stops when you stop.".
+  Observe heard_large beside ?w as sound when comesBeside(?w, ?q, snd_large) "From {?q} comes the sound of a large body moving, in no hurry.".
+  Observe heard_whetstone beside ?w as sound when comesBeside(?w, ?q, snd_whetstone) "From {?q} comes the slow scrape of a whetstone on steel.".
+  // What it smells of there, light or no light (OR-11702).
+  Entity rank_smell: element "the rank smell of a lair".
+  Observe smelt_rank beside ?w by smell when comesBeside(?w, ?q, rank_smell) "The air on the way to {?q} has the rank smell of a lair.".
   // What can be heard from the next room can be drawn out of it, and met where the company waits for it, ready: the
   // first blow is the company's (see Environment). The follow-up review met a banshee as a fight the moment its room
   // was entered, with no say in how. A place says which of its dwellers will come (drawable). Only by a way the company
@@ -651,8 +674,11 @@ Module inhabitants "How creatures that live somewhere answer those who come into
   // beside a band that was there before them, the one there before comes first. Two bands to draw out of one room had
   // been two acts of the same words, and the engine refused to draw the page at all ("Ambiguous public command"): s4's
   // haulage, its pump's dwellers and the newcomers come in where the cave hounds fell (OR-1950).
-  Query drawnFirst(lurker: group, whence: place) means not deepHeld(lurker, whence)
-    or not (drawable(?o) and able(?o) and not routed(?o) and at(?o, whence) and not deepHeld(?o, whence)).
+  // So is one that stands beside another who would be drawn: it comes along with them (drawn_with). Four wraiths and the
+  // two dead beside them, in s0's drowned shallows, had been two acts of the same words.
+  Query drawnFirst(lurker: group, whence: place) means (not deepHeld(lurker, whence)
+    or not (drawable(?o) and able(?o) and not routed(?o) and at(?o, whence) and not deepHeld(?o, whence)))
+    and not (beside(lurker, ?b) and drawable(?b) and able(?b) and not routed(?b) and at(?b, whence)).
   // Whoever stands beside one drawn out comes with it, whichever of the party is the one drawn, and is waited for too
   // (OR-12305): s0's burned man had come out alone and been beaten, the two rats that stand with him left where they
   // were. What lives in the water keeps to it, and one that is beaten, or lets the company be, stays.
@@ -683,12 +709,14 @@ Module inhabitants "How creatures that live somewhere answer those who come into
   // What lives in the water never comes out of it (an eel, a pike), whatever noise is made at its door (OR-11660).
   Relation keepsWater(group).
   Relation comesOut(temperament). Initially Assert comesOut(temper_savage). Initially Assert comesOut(temper_territorial).
+  // Anybody with a whistle can draw it out of a room they have been in; a born field marshal needs neither (OR-13536).
   Action rouse(actor: group, lurker: group, whence: place, way: passage, site: place) "Draw them from {whence}" {
-    Requires able(actor) and company(actor) and at(actor, site) and companyHolds(actor, born_fieldmarshal)
+    Requires able(actor) and company(actor) and at(actor, site) and (companyHolds(actor, born_fieldmarshal) or carriesFor(actor, loud_call))
       and temperament(lurker, ?t) and comesOut(?t) and able(lurker) and not routed(lurker) and not tolerates(lurker, actor)
       and not keepsWater(lurker)
       and at(lurker, whence) and not anotherThere(lurker, whence) and connects(way, whence, site)
-      and visibleTo(way, actor) and goesIn(way, site, whence) and passable(way, lurker).
+      and visibleTo(way, actor) and goesIn(way, site, whence) and passable(way, lurker)
+      and (companyHolds(actor, born_fieldmarshal) or been(actor, whence)).
     Time 5 minutes.
     On success { Assert at(lurker, site). Assert awaits(actor, lurker). }
     Result "You make a noise, and wait. Something comes.".

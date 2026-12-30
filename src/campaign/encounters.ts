@@ -11,7 +11,7 @@ import type { Campaign } from './campaign';
 // forecast is held to is the very fight the act would begin, never a model of it.
 export interface Encounter {
   seed: string; group: string; participants: Pick<EncounterParticipant, 'creatureId' | 'team'>[];
-  options: { environment?: string; laws: string[]; weary?: string[]; ready?: string[]; dark?: string[];
+  options: { environment?: string; laws: string[]; weary?: string[]; ready?: string[]; dark?: boolean;
     terms?: Terms; ground?: string; moment?: Moment };
 }
 export interface EncounterAsked { group: string; members: readonly string[]; seed: string; assault: boolean }

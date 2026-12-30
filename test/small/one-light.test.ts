@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { FourWhys } from '../../src/presentation/four-why';
 import { PlayerFrame } from '../../src/presentation/player-frame';
+import { Played } from '../support/played';
 import { Sent } from '../support/sent';
 import { Tiny } from '../support/tiny';
 
@@ -36,7 +37,7 @@ const gold = (t: Tiny) => t.gold.map(a => PlayerFrame.of(t.campaign).row(a.for ?
 const begun = async (...ways: string[]) => {
   const t = await Tiny.start(row, { horizon: ['services', 'exploring'],
     party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior', outfit: 'own' }] });
-  for (const way of ways) { await t.perform(`go(t__${way})`); }
+  for (const way of ways) { await Played.leg(t.session, `go(t__${way})`); }
   return t.follow('see');
 };
 const back = ['track,t__mouth', 'timber,t__adit', 'timber,t__mouth', 'track,t__green'];

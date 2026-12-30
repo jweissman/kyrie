@@ -32,7 +32,17 @@ describe('every catalog ability as an effect sentence', () => {
     // Thirty-nine wizard titles and seven more shared with other lists.
     // 1000 with the high wards, the symbols, the images, the shadow castings, the confinements and the planar bargains.
     // 1002 with the SRD's Darkvision and the Wand of Wonder's draw (DR-512 to DR-520).
-    expect(census.total).toBe(1002);
+    // Greater Wish is a separate Kyr spell.
+    // Keen Edge, Align Weapon and Disrupting Weapon add three spells.
+    // Nine more wizard spells and two cleric versions.
+    // Three cantrips and two orisons for magical inscriptions.
+    // Eleven orbs and five ninth-level supplement spells.
+    // Eight powers beyond the first discipline.
+    // Fifteen more wizard spells for combat and exploration.
+    // Eleven cleric list gaps, thirteen new prayers and the arcane Break Enchantment.
+    // Twenty wizard spells, two shared prayers and a Travel lesson.
+    // Celerity answers a heavy blow (DR-603).
+    expect(census.total).toBe(1158);
     expect(census.equal).toBeGreaterThanOrEqual(329);
   });
   it('never prints a sentence that fails to parse or comes back different', () => {

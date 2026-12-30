@@ -1,3 +1,4 @@
+import { Defenses } from './defenses';
 import type { ConditionInstance } from '../creature';
 import type { Values } from './draws';
 import type { Expressions } from './expressions';
@@ -39,11 +40,13 @@ export class Pools {
   }
   // A harm of a kind meets them in order, and what each took of it. All of a kind run down together, so that the
   // lesser, where it lasts longer, is what is left of it when the better has gone.
-  static take(statuses: Held, amount: number, type?: string): Kept {
+  static take(statuses: Held, amount: number, type?: string, untyped = 0): Kept {
     const kept: Kept = {};
     let left = amount;
     for (const kind of this.order) {
-      const took = Math.min(left, this.standing(statuses, kind, type));
+      // A barrier meets the whole strike. An elemental ward can take only its matching share.
+      const available = kind === 'absorption' ? Math.min(left, amount - untyped) : left;
+      const took = Math.min(available, this.standing(statuses, kind, type));
       if (took <= 0) { continue; }
       for (const s of statuses) { this.spend(s, kind, took, type); }
       kept[kind] = took; left -= took;
@@ -61,13 +64,13 @@ export class Pools {
     return !!s.absorbs && Object.values(s.absorbs).every(n => n <= 0);
   }
   private static of(s: ConditionInstance, kind: PoolKind, type?: string): number {
-    return (kind === 'barrier' ? s.barrier : kind === 'temporary' ? s.tempHp : type ? s.absorbs?.[type] : 0) ?? 0;
+    return (kind === 'barrier' ? s.barrier : kind === 'temporary' ? s.tempHp : type ? s.absorbs?.[Defenses.key(s.absorbs, type)] : 0) ?? 0;
   }
   private static spend(s: ConditionInstance, kind: PoolKind, took: number, type?: string): void {
     const left = this.of(s, kind, type) - took;
     if (left + took <= 0) { return; }
     if (kind === 'barrier') { s.barrier = Math.max(0, left); }
     else if (kind === 'temporary') { s.tempHp = Math.max(0, left); }
-    else { s.absorbs![type!] = Math.max(0, left); }
+    else { s.absorbs![Defenses.key(s.absorbs, type!)] = Math.max(0, left); }
   }
 }

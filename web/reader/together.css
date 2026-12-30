@@ -1,36 +1,41 @@
 /* ---- The company together (DR-487; the owner, 27 December: "so that we can compose the party cleanly in combat and
    backstage scenes"): whoever goes with the player stands beside the others on one ground, in one light and at one
    distance, one picture and no row of frames. Each figure is a sitter's (scripts/sitters-figures.py: 480 by 520, the
-   crown 72 down and the face 150), its shoulders two thirds of --stand across at the middling: each has a little less
-   than that for a place, so that they stand shoulder to shoulder (OR-13515) and no face is behind another, and never
-   less than a finger and a name need, where there is the width. Someone of a people nobody
-   has sat for has the portrait they have, its edge let go into the ground. --stand: how high they stand together; --many:
-   how many. The words are on the ground's own dark, over the pictures' faded feet, never on a face. ---- */
+   crown 72 down and the face 150). Each has for a place as much of its width as that figure takes, shoulder to shoulder
+   (OR-13515), and stands before or behind the next as the pictures' edges ask (Together.composed, Stances, DR-610): no
+   face is behind another; and never less than a finger and a name need (--least), where there is the width. Someone of a
+   people nobody has sat for has the portrait they have, its edge let go into the ground. --stand: how high they stand
+   together; --room: the width there is for them; --fig: how wide each picture is drawn, as large as those two allow, and
+   larger where they stand so low that the least place would part them; --span: the width all of them take, in pictures.
+   The words are on the ground's own dark, over the pictures' faded feet, never on a face. ---- */
 .together.together { list-style: none; margin-block: 0; padding: 0; position: relative; isolation: isolate; box-sizing: border-box;
   overflow: clip; display: grid; grid-auto-rows: var(--row);
   background: linear-gradient(180deg, color-mix(in srgb, var(--ground) 30%, transparent), var(--ground) 78%);
-  --row: var(--stand); --side-cols: repeat(var(--many), minmax(0, max(calc(var(--stand) * .62), 64px))); gap: 0;
+  --row: var(--stand); --least: 72px; gap: 0;
+  --room: calc(var(--vw) - var(--safe-l) - var(--safe-r));
+  --fig: min(calc(var(--room) / (var(--span) + .2)),
+    max(calc(var(--stand) * 1.14), min(calc(var(--least) / .34), calc((var(--stand) - 44px) * 3.1))));
   grid-template-columns: var(--side-cols); justify-content: center; }
 .together::after { content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none;
   background: linear-gradient(180deg, transparent 52%, color-mix(in srgb, var(--ground) 70%, transparent) 76%, var(--ground) 94%); }
 .together > .fighter.fighter { container: none; position: static; background: none; box-shadow: none; display: grid;
   grid-template: minmax(0, 1fr) / minmax(0, 1fr); --plate: 100%; --back: 7%; }
 .together > .fighter > * { grid-area: 1 / 1; }
-.together .fighter > :is(.face, .cost) { position: relative; inset: auto; width: auto; height: auto; z-index: 0; overflow: visible; }
+.together .fighter > :is(.face, .cost) { position: relative; inset: auto; width: auto; height: auto; z-index: var(--depth, 0); overflow: visible; }
 .together .fighter > .cost { z-index: 4; align-self: start; height: calc(var(--stand) * .7); }
 /* The figure about the middle of its place, its crown a little under the ground's head. */
-.together .fighter .face img { position: absolute; left: 50%; top: calc(var(--stand) * -.1); width: calc(var(--stand) * 1.14);
-  height: calc(var(--stand) * 1.235); margin-left: calc(var(--stand) * -.57); max-width: none; object-fit: cover;
+.together .fighter .face img { position: absolute; left: 50%; top: calc(var(--fig) * -.09); width: var(--fig);
+  height: calc(var(--fig) * 1.0833); margin-left: calc(var(--fig) * (var(--aside, 0) - .5)); max-width: none; object-fit: cover;
   transform-origin: 50% 60%; scale: 1; transition: scale var(--settle) var(--ease); }
 /* A portrait is all face: it keeps to its own place, however high the others stand. */
 .together .fighter .face:not(.figure) { container-type: inline-size; }
 .together .fighter .face:not(.figure) img { --own: min(var(--stand), 128cqw); top: calc((var(--stand) - var(--own)) * .3);
   width: var(--own); height: var(--own); margin-left: calc(var(--own) * -.5); object-position: 50% 20%;
-  mask-image: radial-gradient(ellipse 46% 60% at 50% 42%, #000 58%, transparent); }
+  --let-go: radial-gradient(ellipse 46% 60% at 50% 42%, #000 58%, transparent); mask-image: var(--let-go); }
 .together .fighter .face.plate { background: none; padding-bottom: calc(var(--stand) * .3); }
-/* Whose turn it is, or whose page, stands forward of the others, and has the page's ink along their foot. */
-:is(.fight:not(.threshold) .together .fighter.acting, .together > .fighter.forward) > .face { z-index: 1; }
-:is(.fight:not(.threshold) .together .fighter.acting, .together > .fighter.forward) > .face img { scale: 1.1; }
+/* Whose turn it is, or whose page, stands a little larger where they are, over nobody's face, and has the page's ink along
+   their foot. */
+:is(.fight:not(.threshold) .together .fighter.acting, .together > .fighter.forward) > .face img { scale: 1.06; }
 :is(.fight:not(.threshold) .together .fighter.acting, .together > .fighter.forward)::before { content: ''; grid-area: 1 / 1 / -1 / -1; z-index: 4; align-self: end; height: 3px;
   background: var(--ivory); }
 /* Their words at their feet: how hurt they are, or how likely what is aimed at them lands; the name, which never moves;
@@ -64,30 +69,31 @@
 .company-table .together { --row: calc(var(--stand) + 24px); }
 .company-table .together::after { background: linear-gradient(180deg, transparent min(52%, 100% - 112px),
   color-mix(in srgb, var(--ground) 80%, transparent) min(76%, 100% - 68px), var(--ground) min(94%, 100% - 34px)); }
-:is(.company-table, .roster) .together .about { grid-template: "name" auto "line" auto "bar" 5px / minmax(0, 1fr); padding-bottom: 10px; }
-:is(.company-table, .roster) .together .line { grid-area: line; margin: 0; font: 400 13px/17px var(--do); color: var(--dim);
+:is(.company-table, .roster, .aside-party) .together .about { grid-template: "name" auto "line" auto "bar" 5px / minmax(0, 1fr); padding-bottom: 10px; }
+:is(.company-table, .roster, .aside-party) .together .line { grid-area: line; margin: 0; font: 400 13px/17px var(--do); color: var(--dim);
   text-wrap: balance; font-variant-numeric: tabular-nums; }
 :root .roster .together > .fighter > .act.member { all: unset; grid-area: 1 / 1; position: relative; z-index: 5; box-sizing: border-box;
   cursor: pointer; }
 :root .roster .together > .fighter > .act.member:is(::before, ::after) { display: none; }
 .roster .fighter:has(> .act:is(:hover, .sel)) .n b { text-decoration: underline; text-underline-offset: 3px; }
 :root .roster .together > .fighter > .act.member:focus-visible { box-shadow: inset 0 0 0 2px var(--ivory); }
-/* ---- The company across the title (TitleCompany; DR-537, OR-13383): behind the game's name, their faces over it and
-   their feet let go into the page's own dark, no ground laid under them. --head: where the name begins, as frame.css
-   sets it over two ways in. They stand on it, and take their height from it, from the room between it and the first
-   way in, and from the page's width: the name and the ways in never give way to them, their feet are gone before New
-   Game begins, and there is dark above every head. ---- */
+/* ---- The company across the title (TitleCompany; DR-537, OR-13383, DR-610): behind the game's name, their faces over it
+   and their feet let go into the page's own dark, no ground laid under them. --head: where the name begins, as frame.css
+   sets it over two ways in. They stand on it, at the breast, as large as the room over it has for the highest head with
+   dark above it, and as the page is wide for all of them (--span); their feet are gone before New Game begins, and
+   where the name is they are dim enough to be read over; gone by the foot of the picture itself, which on a phone ends
+   before the name does. Nobody is let go at a side: who stands at an end is whole there
+   (Spread), and where a picture is cut a neighbour stands before it (Stances). ---- */
 .title-company { --half: calc((var(--title-name) * 1.1 + var(--title-gap) + var(--title-way) * 2) / 2);
   --head: calc(50vh - var(--half)); position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
 .title-company.coming { animation: fade-in 1200ms var(--ease) both; }
-.title-company .together { --row: calc(var(--stand) * 1.06);
-  --stand: min(calc(var(--head) * 1.36), calc((var(--title-name) * 1.1 + var(--title-gap)) / .34), 300vw / var(--many), 86vw);
-  --side-cols: repeat(var(--many), minmax(0, calc(var(--stand) * .8))); position: absolute; left: 0; right: 0;
-  top: calc(var(--head) - var(--stand) * .72); padding-inline: calc(var(--stand) * .1); background: none;
-  mask-image: linear-gradient(180deg, transparent, var(--ground) 5% 53%, transparent 98%); }
+.title-company .together { --least: 0px; --fig: min(calc(var(--head) * 1.56), calc(100vw / (var(--span) + .22)));
+  --breast: calc(var(--fig) * .72); --row: calc(var(--breast) + var(--title-name) * 1.1 + var(--title-gap) * .8);
+  position: absolute; left: 0; right: 0; top: calc(var(--head) - var(--breast)); overflow: visible; background: none;
+  --let-go: linear-gradient(180deg, transparent, #000 5%, #000 calc(var(--fig) * .58), rgb(0 0 0 / .68) var(--breast),
+    rgb(0 0 0 / .26) min(calc(var(--breast) + var(--title-name) * .6), calc(var(--fig) * .92)),
+    transparent min(100%, calc(var(--fig) * 1.07)));
+  mask-image: var(--let-go); }
 .title-company .together::after { display: none; }
-/* Each picture whole from its top, where the tallest hat is and a pike runs out of it (the edge let go by the mask). */
+/* Each picture whole from its top, where the tallest hat is. */
 .title-company .together .fighter .face img { top: 0; }
-/* The middle stands foremost: whoever looks away from it is never covered on the side they look to. */
-.title-company .fighter:nth-child(n+2):nth-last-child(n+2) > .face { z-index: 1; }
-.title-company .fighter:nth-child(n+3):nth-last-child(n+3) > .face { z-index: 2; }

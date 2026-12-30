@@ -262,11 +262,11 @@ describe('SRD school and domain spells', () => {
     }
     const one = (id: string) => battle.state.combatants.find(f => f.id === id)!;
     const ward = Content.abilities.find(ability => ability.id === 'magic_circle_chaos')!;
-    expect(ward.spell).toEqual({ subschool: 'warding',
+    expect(ward.spell).toEqual({ subschool: 'warding', willingAllies: true,
       descriptors: ['lawful'],
       tradition: 'divine', level: 3, domain: 'law', school: 'abjuration' });
     expect(battle.legalCommands().filter(command => command.ability === 'magic_circle_chaos')
-      .map(command => command.target).sort()).toEqual(['bran', 'dori']);
+      .map(command => command.target).sort()).toEqual(['bran', 'dori', 'g1']);
     const beforeAC = Fighting.armorClass(Effects.combatant(one('bran')));
     const saves = ['fortitude', 'reflex', 'will'];
     const beforeSaves = saves.map(kind => Effects.saveModifier(one('bran'), kind));
@@ -297,9 +297,10 @@ describe('SRD school and domain spells', () => {
     }
     const one = (id: string) => battle.state.combatants.find(f => f.id === id)!;
     const spell = Content.abilities.find(ability => ability.id === 'haste')!;
-    expect(spell.spell).toEqual({ subschool: 'time', tradition: 'arcane', level: 3, school: 'transmutation' });
+    expect(spell.spell).toEqual({ willingAllies: true, resistance: true,
+      subschool: 'time', tradition: 'arcane', level: 3, school: 'transmutation' });
     expect(battle.legalCommands().filter(command => command.ability === 'haste')
-      .map(command => command.target).sort()).toEqual(['bran', 'merlin']);
+      .map(command => command.target).sort()).toEqual(['bran', 'g1', 'merlin']);
     const before = Effects.modifiers(one('bran'));
 
     battle.step({ actor: 'merlin', ability: 'haste', target: 'bran' });
@@ -393,13 +394,13 @@ describe('SRD high-level necromancy', () => {
     expect(wilting.spell).toEqual({ subschool: 'drain', instantaneous: true,
       tradition: 'arcane', level: 8, school: 'necromancy', resistance: true });
     expect(oceanWilting.spell).toEqual({ subschool: 'drain', instantaneous: true,
-      tradition: 'divine', level: 8, school: 'necromancy', domain: 'ocean', resistance: true });
+      tradition: 'divine', level: 8, school: 'necromancy', domain: 'ocean', domainOnly: true, resistance: true });
     expect(wail.spell).toEqual({ subschool: 'sound',
       descriptors: ['death', 'sonic'], instantaneous: true,
       tradition: 'arcane', level: 9, school: 'necromancy', resistance: true });
     expect(deathWail.spell).toEqual({ subschool: 'sound',
       descriptors: ['death', 'sonic'], instantaneous: true,
-      tradition: 'divine', level: 9, school: 'necromancy', domain: 'death', resistance: true });
+      tradition: 'divine', level: 9, school: 'necromancy', domain: 'death', domainOnly: true, resistance: true });
     expect(Creation.spellbook('arcane', 8, 'necromancy')).toContain('horrid_wilting');
     expect(Creation.spellbook('divine', 8, 'ocean')).toContain('horrid_wilting_ocean');
     expect(Creation.spellbook('arcane', 9, 'necromancy')).toContain('wail_of_the_banshee');

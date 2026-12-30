@@ -437,8 +437,13 @@ Feature: Paintings and portraits
 
   @OR-12534 @P2 @requirement
   Scenario: The side panel's company stands together
+    Spec: test/small/party-aside.test.ts
+    In: the party's aside
+    Test: is drawn beside play, the company together or one alone large, with the mark that puts it away and no word "game" on that mark
     Wanted: The panel beside play has each of the company in a row of their own, one large and the rest small, where a fight and the company's page have them standing together, cut out of their ground (DR-487). Acceptance: the panel shows the company as the one picture, each still pressed for their own page, hit points shown on the hurt alone, at 1280 and 390; and everywhere the company is drawn, its figures stand close, each a little over the next | the lead, on DR-487 (asks/2026-12-27-the-company-from-the-sitters.md)
-    Status: open (27 Dec; asked for again 28 Dec, DR-511, and brought into beta)
+    Status: closed (29 Dec, title-spread-1229): two or more stand together where the round was, as wide as the panel, by the
+      one composition every page has (DR-610); each is pressed for their own page, how much is left of whoever is hurt is the
+      meter under their name, and what ails them is said under all of them. One who goes alone keeps the round
     Note: 29 December, the owner again: the grouped portraits "should go in the main circle there" (asks/2026-12-29-playtest.md, DR-546)
     When: M22-beta, Game
 
@@ -666,6 +671,58 @@ Feature: Paintings and portraits
       Woman in her shawl as often. Every calling has a man and a woman, and every calling creation offers at least four
       of each for a hero's birth. Short of a standing, and so wanted of the owner's next plates: a thief who is a woman
       of high birth, a monk of high birth of either sex, and men whose first calling is the commoner's
+    When: M22-beta, Game
+
+  @OR-13641 @P3 @requirement
+  Scenario: Every sitting is tagged by its theme
+    Spec: test/small/title-spread.test.ts
+    In: a spread of sitters
+    Test: is of its theme alone where a theme drew it, and every sitting has one
+    Wanted: "Tag the sittings by broad 'theme' (divinities, virtues, characters from fiction, archetypes) and try to
+      perform drawings from those" |
+      the owner, 29 December (asks/2026-12-29-the-title-spread.md, DR-610)
+    Status: closed (29 Dec, title-spread-1229): data/paintings/themes.json, four themes, more than one to a sitter
+      who is of more; the title draws by three of them (OR-13640)
+    When: M22-beta, Game
+
+  @OR-13643 @P2 @requirement
+  Scenario: A company is composed by its figures wherever it stands
+    Spec: test/small/title-spread.test.ts
+    In: a company composed
+    Test: hides nobody's face, and leaves no two of them apart
+    Wanted: "See if we can't get the whole party _even more closely_ together, not just in the title but in any
+      places they show up they should be more tightly composed and read as a unit ie in aside, combat etc". Acceptance:
+      one composition for every page, by what is painted of each figure and never by its frame; every face clear and every name read, at 1280 and 390 |
+      the owner, 29 December (asks/2026-12-29-the-title-spread.md, DR-610)
+    Status: closed (29 Dec, title-spread-1229): Stances measures and Together.composed places, for the title, a fight,
+      its threshold, a rehearsal, the company's page, the character's, the others beside a hero and the aside (OR-12534); the number each page
+      had of its own is gone. The Spectrum's company stands on its character cells, and is as it was
+    When: M22-beta, Game
+
+  @OR-13645 @P3 @requirement
+  Scenario: A life made after the title is a little likelier to have the face of somebody seen there
+    Spec: test/small/another-face.test.ts
+    In: another face for a life
+    Test: is a little oftener one seen across the title, never before one who fits better, and as ever where none was
+    Wanted: "Maybe we could even have those portraits be ranked slightly higher so you're more likely to see them?"
+      Acceptance: a small keyed weight that never puts one who fits worse before one who fits better; no title seen, no
+      weight; a life and its replay the same |
+      the owner, 29 December (asks/2026-12-29-the-title-spread.md, DR-610)
+    Status: closed (29 Dec, title-spread-1229): the page tells the engine who came, and a life made by choices draws
+      its face with one of them about twice as likely as another as good; the face is kept with the life. The people of a
+      world are not weighted: they are painted when it is made, and a world made ahead would differ from the same world
+      made after a title
+    When: M22-beta, Game
+
+  @OR-13647 @P3 @requirement
+  Scenario: Nine sitters more of the owner's: Badb, Brigid, Danu, Eris, Fand, Hecate, the Huntress, Macha and Nemain
+    Spec: test/small/sitters.test.ts
+    In: a sitter for whoever they fit
+    Test: has every sitter looked at, with a sex, an age and callings, served in both sizes and cut out
+    Wanted: The owner's own pictures of 29 December, checked in byte for byte, cut, described and given their gaze |
+      the owner, 29 December (asks/2026-12-29-the-title-spread.md, DR-610)
+    Status: closed (29 Dec, title-spread-1229): each sits for a company, six of them for a hero; 246 sittings, 221
+      of them figures
     When: M22-beta, Game
 
   @OR-13430 @P2 @defect

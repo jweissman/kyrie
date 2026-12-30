@@ -92,7 +92,10 @@ describe('the old resistances, translated to defenses as the canon loads', () =>
       && !written[id]!.defenses)) {
       const f = content.creature(id, id, 'goblins'), m = Effects.modifiers(f), defenses = KindDefenses.of(f);
       // Its summed fractions are what they were: its kind's, translated, are its record's (above).
-      const old = m.resistances ?? {};
+      // Compare the legacy oracle on the same element, including both spellings of electricity.
+      const old = { ...m.resistances };
+      if (old.lightning !== undefined) { old.electric ??= old.lightning; }
+      if (old.electric !== undefined) { old.lightning ??= old.electric; }
       for (const type of types) {
         for (const [amount, bonus] of [[0, 0], [1, 0], [7, 2], [15, 0], [40, -3]] as const) {
           const now = Fighting.mitigate(amount, type, { bonus, defender: m, physical, defenses }).amount;

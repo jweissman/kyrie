@@ -29,17 +29,15 @@ describe('the families of spells', () => {
     expect(lines[0]).toStartWith('Sound (sound): summit Wail of the Banshee; ');
     expect(lines.some(l => l.startsWith('  0  GAP The SRD\'s Ghost Sound') && l.endsWith('(spell:ghost-sound)'))).toBe(true);
     expect(lines).toEqual(expect.arrayContaining(['  4  Shout', '  8  Greater Shout']));
-    expect(Families.ladder('oneiromancy', map.oneiromancy!)[0]).toContain('summit not written');
+    expect(Families.ladder('oneiromancy', map.oneiromancy!)[0]).toContain('summit Greater Wish');
   });
-  // Oneiromancy written down as the lights were (OR-9691: "its ladder from cantrip to Wish"): the page's table is the
-  // map's ladder, a row a rung, in order, each at its level with its step and its spell's name; and it ends on Wish.
-  it('hold oneiromancy\'s written ladder to the map, a row a rung from its cantrip to Wish', () => {
+  it('hold oneiromancy\'s written ladder to the map, a row a rung from its cantrip to Greater Wish', () => {
     const page = readFileSync('doc/design/oneiromancy-2026-12-25.md', 'utf8');
     const rows = page.split('\n').filter(l => /^\| \d \|/.test(l)).map(l => l.split('|').map(c => c.trim()));
     const rungs = map.oneiromancy!.rungs;
     expect(rows.map(r => [Number(r[1]), r[3]])).toEqual(rungs.map(r => [r.level, r.step!]));
     rungs.forEach((r, i) => { if (r.spell) { expect(rows[i]![2]).toContain(Canon.abilities[r.spell]!.name); } });
-    expect([rows[0]![1], rows.at(-1)![1], rows.at(-1)![2]]).toEqual(['0', '9', 'Wish (the SRD\'s)']);
+    expect([rows[0]![1], rows.at(-1)![1], rows.at(-1)![2]]).toEqual(['0', '9', 'Greater Wish']);
   });
   it('see a fault put in: a spell there is not, a wrong level, a spell twice, a hole unexplained, a ladder that falls', () => {
     expect(broken(m => { m.lights!.rungs[0]!.spell = 'no_such_light'; })).toEqual(['lights: no_such_light is no playable spell of the catalog']);

@@ -29,9 +29,10 @@ interface Row { for?: string; command?: string; choice: string }
 // before: the page an aim was taken up from at the same place in the log (aim: the one followed on this page): chosen
 // from the four as a command is, though it is none (OR-10853: "Resolve to ask at Finnan's house about the unravelled
 // cloth" taken up at the shrine, and the way to the woods in the four an eighth turn).
+// offers: the aim the four had a row to take up (HeldWay.led).
 // way: the way out the page had for an aim to take up (HeldWay.led), which going by it takes up.
 interface Drawn { here: string; shown: Set<string>; led: Set<string>; drawn: Set<string>; owed: Set<string>;
-  talks: Set<string>;
+  talks: Set<string>; offers?: string;
   aim?: string | undefined; before?: Drawn | undefined; way?: { command: string; aim: string } }
 export class LedUnchosen {
   static readonly after = 6;
@@ -126,6 +127,11 @@ export class LedUnchosen {
   static left(campaign: Pick<CampaignView, 'history'>, here: string, row: Row): boolean {
     const key = this.key(row), pages = [...this.logs.get(campaign.history)?.values() ?? []];
     return pages.some((at, i) => at.here === here && [...at.shown][0] === key && (pages[i + 1]?.here ?? here) !== here);
+  }
+  // Whether the row to take an aim up has stood on a page the company went on from to somewhere else: gone by.
+  static goneBy(campaign: Pick<CampaignView, 'history'>, here: string, aim: string): boolean {
+    const pages = [...this.logs.get(campaign.history)?.values() ?? []];
+    return pages.some((at, i) => at.offers === aim && (pages[i + 1]?.here ?? here) !== at.here);
   }
   // Nor from place to place for ever: passed over by as many decisions running on the way through several places, it
   // rests for as many, wherever they are made ("Resolve to get Lambert Pendle up", thirteen turns running about another

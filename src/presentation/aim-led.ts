@@ -16,12 +16,14 @@ import { AimMeanwhile } from './aim-meanwhile';
 import { AimStride } from './aim-stride';
 import { AimWaits } from './aim-waits';
 import { CompanyLodging } from './company-lodging';
+import { CompanyLight } from './company-light';
 import { CompanyRecall } from './company-recall';
 import { CompanySenses } from './company-senses';
 import { Guarded } from './guarded';
 import { KnownWays } from './known-ways';
 import { PlayerFrame } from './player-frame';
 import { Promotion, type Candidate } from './promotion';
+import { SiteLooked } from './site-looked';
 import { SiteOutsides } from './site-outsides';
 import { SiteRest } from './site-rest';
 import { SnareRound } from './snare-round';
@@ -143,6 +145,8 @@ export class AimLed {
     return other === told ? AimMeanwhile.until(c, told) : other;
   }
   private static nothing(c: AimCase): Said {
+    const { source, bar: at } = c.lead;
+    if (source !== 'barred' && !at && CompanyLight.wanted(c.campaign, c.here)) { return this.unlit(c); }
     // Something can be done to the bar, but none of it is the step yet (the speaking door's words, a guess until its
     // letters are read): never "nothing here opens it".
     const tried = PlayerFrame.of(c.campaign).rows.some(r => Object.entries(r.action.bindings ?? {})
@@ -174,15 +178,20 @@ export class AimLed {
     const into = back ? [] : c.eligible.filter(x => !!x.exit && x.kind === 'way' && !to.get(x.exit)?.visited
       && x.whys.includes('deeper') && !c.dark(x) && !AimAnswer.risky(x) && !this.outward(c, c.to(x), next))
       .sort((a, b) => Number(c.to(b) === next) - Number(c.to(a) === next));
-    const way = into[0] ?? SnareRound.safe({ eligible: c.eligible, cands: c.cands },
-      { to, grave: AimAnswer.grave, next, ...unlit ? { unlit } : {} }) ?? this.past(c, next) ?? this.onward(c, next);
+    const safe = SnareRound.safe({ eligible: c.eligible, cands: c.cands },
+      { to, grave: AimAnswer.grave, next, ...unlit ? { unlit } : {} });
+    const way = (safe && this.signed(c, safe, next) ? safe : into[0] ?? safe) ?? this.past(c, next)
+      ?? this.onward(c, next);
     if (way) {
       const { campaign, here } = c, to = c.to(way) ?? '', past = SiteRest.across({ campaign }, here, to);
       const by = past ? undefined : SiteRest.passed({ campaign }, here, to);
       const on = AimAnswer.gold(AimAnswer.plain(c.acts), way, past ?? by ?? said, this.walk(c, way));
       return this.back(c, way) ?? (by ? AimAnswer.needed(on) : on);
     }
-    if (unlit && !!next && unlit.has(next)) { return this.unlit(c); }
+    // Or stood in the dark already with nothing to see by: in the haulage hall of the old workings, three rooms not
+    // seen beside it, a life had been told only that the workings were still to be explored (OR-13664).
+    const blind = !!next && unlit?.has(next) || CompanyLight.wanted(c.campaign, c.here);
+    if (blind) { return this.unlit(c); }
     // Its row is drawn, plain, with what it risks: at the gate-hall "Down to the pipe gallery by the great pipe: your
     // aim's way, at a risk" had been said for three pages with no row to go down by (OR-12370).
     const by = AimAside.risked(c.cands, AimAnswer.grave, x => c.to(x) === next), kept = by && AimKept.of(c, by);
@@ -194,6 +203,15 @@ export class AimLed {
     const told = AimAnswer.stands(by ? AimAside.led(c.acts, Promotion.ledFor(by, 'deeper')).acts : c.acts, risky ?? said,
       { stop: { held: !!risky, ...risks } });
     return !risky && AimAside.held(c.campaign, c.lead) ? AimInstead.grown(c, told) : told;
+  }
+  // What is safely done at the snare on the lead's own way, before any other room beside this one, where the makers'
+  // signs show that way: the pole in the pack, a player had been led to three dead ends and back, and only from the
+  // last of them to the glyph and the switch across the way that the bronze line ran by (impatient-presser-v3-13, P77
+  // to P124; OR-13637). Not among dwellers who would fall on whoever lingers (AimLead.soundest).
+  private static signed(c: AimCase, safe: Candidate, next: string | undefined): boolean {
+    const { campaign, here } = c;
+    return !!next && c.to(safe) === next && SiteLooked.shown({ campaign }, here, next)
+      && !Guarded.fallOn(campaign, here);
   }
   // The way out of the site from within it, where the lead goes on elsewhere (AimLeading.deeper). Beside a switch that
   // struck whoever went on by it, the gold had gone out to the doorway first, since that way was at no risk, and

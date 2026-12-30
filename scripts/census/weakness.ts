@@ -36,8 +36,9 @@ export interface SpellRead {
   best?: { kind: string; spell: number; weapon: number; fist: number };
 }
 export class WeaknessCensus {
-  // Harm that is no kind of its own: a blow's three, their common name, and what no defense is keyed by.
-  static readonly plain = ['physical', 'piercing', 'slashing', 'bludgeoning', 'untyped', 'true', 'bleed'];
+  // Harm that is no kind of its own: a blow's three, their common name, and what no defense is keyed by (a blow that
+  // stuns and does not wound among them: the SRD gives nobody a weakness to nonlethal harm).
+  static readonly plain = ['physical', 'piercing', 'slashing', 'bludgeoning', 'untyped', 'true', 'bleed', 'nonlethal'];
   static readonly firstDungeons = ['barrow', 'deep', 'singing', 'waterworks'];
   // The calling whose plain weapon a tradition's spell is set beside.
   static readonly callings: Record<string, string> = { arcane: 'mage', divine: 'cleric' };

@@ -1,11 +1,12 @@
 import scenery from '../../data/paintings/scenery.json';
 import { PresentationResources, type SceneryTable } from '../ports/presentation-resources';
-import { Circuit } from './circuit';
 import { CompanyPortraits } from './company-portraits';
 import { CreaturePortraits } from './creature-portraits';
 import { ItemPlates } from './item-plates';
 import { Likeness } from './likeness';
 import { Sittings } from './sittings';
+import { Spread } from './spread';
+import { Stances } from './stances';
 
 // The painting side of the installed Westernesse presentation, given by the composition root's boot (Kyrie.boot,
 // OR-8326). This module lives with the providers so the setting's canon installer does not gain an import cycle
@@ -16,7 +17,7 @@ export class PresentationInstall {
       likeness: { ids: PresentationInstall.ids, src: PresentationInstall.src, portrait: PresentationInstall.portrait },
       companyPortraits: { said: PresentationInstall.said, member: PresentationInstall.member,
         stranger: PresentationInstall.stranger, faces: PresentationInstall.faces,
-        circuit: PresentationInstall.circuit },
+        spread: PresentationInstall.spread, together: PresentationInstall.together },
       creaturePortraits: { face: PresentationInstall.face, of: PresentationInstall.creature },
       sittings: { painted: PresentationInstall.painted, of: PresentationInstall.sitting,
         band: PresentationInstall.band, ready: PresentationInstall.cast,
@@ -33,7 +34,11 @@ export class PresentationInstall {
   static member(...args: Parameters<typeof CompanyPortraits.member>) { return CompanyPortraits.member(...args); }
   static stranger(...args: Parameters<typeof CompanyPortraits.stranger>) { return CompanyPortraits.stranger(...args); }
   static faces(...args: Parameters<typeof CompanyPortraits.faces>) { return CompanyPortraits.faces(...args); }
-  static circuit(key: string) { return Circuit.drawn(key).map(id => CompanyPortraits.sat(id)); }
+  static spread(key: string) {
+    const { by, ids } = Spread.drawn(key);
+    return { by, company: ids.map(id => CompanyPortraits.sat(id)), called: ids.map(id => Spread.called(id)) };
+  }
+  static together(ids: readonly (string | undefined)[]) { return Stances.together(ids); }
   static face(...args: Parameters<typeof CreaturePortraits.face>) { return CreaturePortraits.face(...args); }
   static creature(...args: Parameters<typeof CreaturePortraits.of>) { return CreaturePortraits.of(...args); }
   static painted(...args: Parameters<typeof Sittings.painted>) { return Sittings.painted(...args); }

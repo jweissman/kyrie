@@ -21,8 +21,11 @@ export class ConditionValidation {
       !c.namedLimit || (Array.isArray(c.stopsSpell) && c.stopsSpell.every(id =>
         Canon.abilities[id]?.spell?.resistance)) ? '' : 'named immunities require resistible spells',
       !c.confined || c.modifiers.noActions && c.modifiers.untargetable ? '' : 'invalid confinement',
+      !c.prevents || c.prevents.every(id => Canon.conditions[id]) ? '' : 'unknown prevented condition',
       c.blocksDescriptor === undefined || Object.values(Canon.abilities).some(a =>
         a.spell?.descriptors?.includes(c.blocksDescriptor!)) ? '' : 'unknown spell descriptor',
+      !c.form?.breed || Canon.variations[c.form.breed]?.scores ? '' : 'form needs a breed with scores',
+      !c.form?.movement || Canon.conditions[c.form.movement] ? '' : 'unknown form movement',
       this.exclusion(c.stopsSpell) ? '' : 'invalid spell exclusion',
       !c.supersedes || Canon.conditions[c.supersedes] ? '' : 'unknown lesser condition',
       c.missileWard === undefined || (Number.isInteger(c.missileWard) && c.missileWard > 0) ? '' : 'invalid missile ward',
@@ -38,7 +41,8 @@ export class ConditionValidation {
         && Amounts.valid(Amounts.text(c.strike.amount))) ? '' : 'invalid strike',
       !c.interposes || c.stacking === 'source-refresh' ? ''
         : 'a force hand needs a separate source per caster',
-      !c.weaponEnhancement || (c.lifetime === 'persistent' && c.stacking === 'source-refresh') ? ''
+      c.weaponEnhancement === undefined || ([true, 'keen', 'disrupt', 'good', 'evil', 'lawful', 'chaotic']
+        .includes(c.weaponEnhancement) && c.lifetime === 'persistent' && c.stacking === 'source-refresh') ? ''
         : 'a weapon enhancement must be persistent and refresh by source',
       !c.trigger || Canon.rules.damageTypes.includes(c.trigger) ? '' : `unknown trigger ${c.trigger}`,
       !c.turnedBy || (c.trigger && armours.includes(c.turnedBy)) ? ''

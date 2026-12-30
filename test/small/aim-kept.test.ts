@@ -78,6 +78,9 @@ describe('an aim held and not followed', () => {
     const pull = (offered?: string[]) => Succession.of(t.campaign, t.screen,
       { feedback: { closed: 't__signal', ...offered ? { offered } : {} }, event: { action: '' } } as never)?.aim;
     expect([pull(), pull(['Count the ships that answer.'])]).toEqual(['t__wolf', undefined]);
+    // Nor is the one set aside said so, which the page says waits (OR-13688).
+    const aside = Object.create(t.campaign, { setAside: { value: ['t__wolf'] } }) as typeof t.campaign;
+    expect(Succession.of(aside, t.screen, { feedback: { closed: 't__signal' }, event: { action: '' } } as never)).toBeUndefined();
   });
   // The candle's foot had read "Your aim: Kill the hollow's wolf", under the very town, of a wolf in the woods.
   it('is the ground of a row that serves it, as one held, the one about this place first', async () => {

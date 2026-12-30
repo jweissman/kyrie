@@ -1,5 +1,5 @@
 import { Draw } from './land/draw';
-import { ModuleSource } from './kyr-values';
+import { ModuleSource, type Authored } from './kyr-values';
 
 // A template of Kyr in data (data/generation/…/*.kyrt), for content that a generator places but an author writes:
 // a heading ("# id: what it is"), comments ("//"), then sections. A section is "--- group" (always written) or
@@ -15,8 +15,23 @@ import { ModuleSource } from './kyr-values';
 export interface KyrSection { group: string; option: string; weight: number; lines: string[]; said: string[];
   when?: string; unless?: string }
 export interface KyrTemplate { id: string; about: string; sections: KyrSection[] }
+// Where the lines of templates were written, for an author's tool (src/cli/template-places.ts): at, a line's file and
+// line, by the list it is in; joined, a list made of several.
+export interface TemplateLines {
+  at(lines: readonly string[], line: number): Authored | undefined;
+  joined(lines: readonly string[], parts: readonly (readonly string[])[]): void;
+}
 
 export class KyrTemplates {
+  // Set by the tool that asks where things were written, and in no play: what is declared then carries its template's
+  // file and line (Provenance.authored), which it otherwise holds nothing of.
+  static places?: TemplateLines;
+  // The lines of several sections, as one's.
+  static lines(sections: readonly KyrSection[]): string[] {
+    const lines = sections.flatMap(s => s.lines);
+    this.places?.joined(lines, sections.map(s => s.lines));
+    return lines;
+  }
   // The text with what is written once above its sections put in wherever it is said, line for line.
   static whole(text: string): string {
     const once = new Map([...text.matchAll(/^:: ([a-z]+) (".*")$/gm)].map(m => [`{!${m[1]!}}`, m[2]!]));
@@ -62,7 +77,7 @@ export class KyrTemplates {
   // person, with what they say at a place only some countries have: "--- keeper", "--- keeper if station").
   private static joined(all: readonly KyrSection[]): KyrSection {
     const [first, more] = all;
-    return more ? { ...first!, lines: all.flatMap(s => s.lines), said: all.flatMap(s => s.said) } : first!;
+    return more ? { ...first!, lines: this.lines(all), said: all.flatMap(s => s.said) } : first!;
   }
   // What some sections say of themselves under one word (">> comes ranger": comes), each with the word taken off.
   static said(sections: readonly KyrSection[], word: string): string[] {
@@ -78,8 +93,17 @@ export class KyrTemplates {
   // The same lines as the country's declarations: each made as a value, filled from the template's own Kyr read once
   // with its placeholders as holes (ModuleSource.filled; OR-1900), where it can be; its text where not. For lines that
   // go into a region's files as they are (RegionWriter.files), never for lines read again as text.
-  static declared(lines: string[], values: Record<string, string>, generator: string): string[] {
-    return ModuleSource.filled(lines, values, this.fill(lines, values), { generator, construct: 'template' });
+  // of: the list they are a run of, and where in it they begin, where they are not the whole of one (places).
+  static declared(lines: string[], values: Record<string, string>, generator: string,
+    of: { lines: readonly string[]; from: number } = { lines, from: 0 }): string[] {
+    const by = { generator, construct: 'template' };
+    return ModuleSource.filled(lines, values, this.fill(lines, values),
+      this.places ? this.authored.bind(this, by, of) : by);
+  }
+  private static authored(by: { generator: string; construct: string }, of: { lines: readonly string[]; from: number },
+    line: number): { generator: string; construct: string; authored?: Authored } {
+    const authored = this.places?.at(of.lines, of.from + line);
+    return authored ? { ...by, authored } : by;
   }
   // Lines declared so in runs (an author's whole module: an origin's, its prologue's): each run of declarations
   // declared, the comments and blank lines between them kept as they are, so that every line keeps its number.
@@ -89,13 +113,18 @@ export class KyrTemplates {
       const last = runs.at(-1);
       if (last && this.apart(last[0]!) === this.apart(l)) { last.push(l); } else { runs.push([l]); }
     }
-    return runs.flatMap(run => this.apart(run[0]!) ? this.fill(run, values) : this.declared(run, values, generator));
+    let next = 0;
+    return runs.flatMap(run => {
+      const from = next;
+      next += run.length;
+      return this.apart(run[0]!) ? this.fill(run, values) : this.declared(run, values, generator, { lines, from });
+    });
   }
   private static apart(line: string): boolean { return /^\s*(\/\/.*)?$/.test(line); }
   // A group's lines in the order written, of the sections whose condition the values meet.
   static met(template: KyrTemplate, group: string, values: Record<string, string>): string[] {
-    return template.sections.filter(s => s.group === group && (!s.when || values[s.when])
-      && (!s.unless || !values[s.unless])).flatMap(s => s.lines);
+    return this.lines(template.sections.filter(s => s.group === group && (!s.when || values[s.when])
+      && (!s.unless || !values[s.unless])));
   }
   // Those lines as a module's own (or a part of one: its head, its rooms), for a file it is written in whole
   // (WrittenModule): declared as a generator's are, but the line that opens it and the brace that closes it, which
@@ -103,7 +132,8 @@ export class KyrTemplates {
   static module(template: KyrTemplate, group: string, values: Record<string, string>, generator: string): string[] {
     const lines = this.met(template, group, values);
     const head = /^Module /.test(lines[0] ?? '') ? 1 : 0, end = lines.length - (lines.at(-1)?.trim() === '}' ? 1 : 0);
-    return [...this.fill(lines.slice(0, head), values), ...this.declared(lines.slice(head, end), values, generator),
+    return [...this.fill(lines.slice(0, head), values),
+      ...this.declared(lines.slice(head, end), values, generator, { lines, from: head }),
       ...lines.slice(end)];
   }
   // Those lines filled, as text to be read or put into another's (an origin's pieces: DebtShapes).
@@ -117,7 +147,7 @@ export class KyrTemplates {
   }
   // A group's sections of a template, all of them, declared so (a generator's Kyr moved into data: OR-2155).
   static group(template: KyrTemplate, group: string, values: Record<string, string>, generator: string): string[] {
-    return this.declared(template.sections.filter(s => s.group === group).flatMap(s => s.lines), values,
+    return this.declared(this.lines(template.sections.filter(s => s.group === group)), values,
       `${generator} ${group}`);
   }
 }

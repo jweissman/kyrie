@@ -44,9 +44,11 @@ describe('World › Gold past the errand', () => {
     expect(walked.filter(w => w.endsWith('nothing gold'))).toEqual([]);
     expect(there(f)).toBe(true);
     // One walk from the shrine, the rooms between gone through before (29 December, OR-13449; each of the crypt's rooms
-    // a row until then); a light in the crypt is all that comes between.
-    expect(new Set(walked.filter(w => !/: Light /.test(w)).map(w => w.split(': ')[1])))
-      .toEqual(new Set(['To the stair under the fallen stones']));
+    // a row until then); a light in the crypt is all that comes between. First the one beside the shrine-keeper who
+    // copies the names is asked, met on the church's page since a talk holds nobody else's rows (DR-591, 29 December).
+    const [first, ...on] = walked.filter(w => !/: Light /.test(w)).map(w => w.split(': ')[1]!);
+    expect(first).toMatch(/^Talk to /);
+    expect(new Set(on)).toEqual(new Set(['To the stair under the fallen stones']));
   }, 120000);
   // The errand seen through (OR-9649): the gold on the deployed page, a life come with the lost sister's letter, had
   // found her cloak-pin at the wood's top and stood there with nothing gold and nothing said, the old stones held and

@@ -16,7 +16,7 @@ export interface Overlay {
   role: 'background' | 'profession'; name: string;
   attributes: Partial<Record<Attribute, number>>; gold: number; requiredClass?: string;
   skills?: string[]; gear?: string[]; offers?: { kind: string; text: string; fee: number }[]; routine?: string;
-  contact?: { channel: 'tavern' | 'temple' | 'market' | 'road'; text: string };
+  contact?: { channel: 'tavern' | 'temple' | 'market' | 'road'; text: string; alone?: true };
   // The kind of life a background is one of (data/catalog/backgrounds.json).
   kind: string;
 }
@@ -130,6 +130,12 @@ export class Overlays {
     return [...new Set([...klass?.startingGear ?? [], ...light])].map(k => ItemCatalog.wielded(c.raceId, k))
       .filter(k => catalog.has(k));
   }
+  // Declare the same things creation puts in the pack so surrender and death can leave them in the world.
+  static speciesGear(catalog: ItemCatalog, c: { raceId?: string; outfit?: 'own' }): string[] {
+    if (!c.raceId || c.outfit === 'own' || !catalog.isBody(c.raceId)) { return []; }
+    const kit = catalog.creature(c.raceId).outfit;
+    return kit ? [kit.weapon, ...kit.armor ? [kit.armor] : []] : [];
+  }
   // The weapons and armour a person might start with: Orsino draws them from the class's tables during creation, so
   // every candidate is declared and only the drawn ones are ever owned.
   static startingCandidates(
@@ -203,7 +209,8 @@ export class Overlays {
       // began with could be neither taken up, put off, used nor given, each one's page offering only "Back" (OR-12494).
       const lot = Loadouts.of(c.context.perk).filter(k => catalog.has(k));
       const gear = c.context.outfit === 'own' ? [carried, lot] : [...this.of(c.context).map(([, o]) => o.gear ?? []),
-        carried, lot, this.startingCandidates(catalog, c.context), this.classGear(catalog, c.context)];
+        carried, lot, this.speciesGear(catalog, c.context),
+        this.startingCandidates(catalog, c.context), this.classGear(catalog, c.context)];
       for (const kinds of gear) {
         for (const kind of kinds) {
           const id = this.gearId(c.id, kind);

@@ -39,7 +39,7 @@ export interface Variation {
   forgoes?: { abilities?: string[]; traits?: string[]; resistances?: string[] }; unplaced?: true; actions?: number;
   riders?: Record<string, Effect[]>; damage?: Record<string, string>; armorBonus?: string;
   saves?: { fortitude: number; reflex: number; will: number }; attackBonus?: number; scores?: Record<string, number>;
-  strikes?: { attackBonus: number; damageBonus: number }[];
+  strikes?: NonNullable<Species['statistics']>['strikes'];
   // Its own painting, or none where its base's would contradict it (see Variation in the canon's schema).
   portrait?: string | null;
 }
@@ -53,10 +53,10 @@ export class CreatureVariants {
   static get table(): Variants { return Creatures.variants; }
   static readonly weights: Record<string, number> = { common: 50, uncommon: 25, rare: 15, epic: 7, legendary: 3 };
   static aspect(id: string): Variant | undefined { return this.table.aspects[id]; }
-  // Orsino's undead templates are variations of their own axis (undeath: skeletal, spectral, vampiric, rotting).
+  // Orsino's undead templates are variations of their own axis (undeath: skeletal, spectral, vampiric, risen).
   static template(id: string): Variation | undefined {
     const v = this.variations[id];
-    return v?.axis === 'undeath' ? v : undefined;
+    return v?.axis === 'undeath' && !v.hitDice ? v : undefined;
   }
   // Those drawn for the dead of a den: never one met only where it is named (skeletal_held, a first den's).
   static get templates(): string[] {

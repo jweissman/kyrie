@@ -1,4 +1,5 @@
 import { describe, expect, it, spyOn } from 'bun:test';
+import { road, prepare, owner } from './support/field-magic';
 import { PlayService } from '../src/cli/service/play-service';
 import { MemorySessionRepository } from '../src/cli/service/memory-session-repository';
 import { PlaySession } from '../src/session/play-session';
@@ -11,6 +12,36 @@ import { PlayCreation } from '../src/cli/service/play-creation';
 import { EngineCreation } from '../web/engine/engine-creation';
 
 describe('the common play service', () => {
+  it('prints a live sheet with one rule per action, extra field spells and the actual resources', async () => {
+    const t = await road(false, 1);
+    await prepare(t, 'polymorph', 'greater_teleport');
+    const store = t.campaign.creatureStore, lease = store.acquire([owner]);
+    try {
+      const { state } = lease.creatures[0]!;
+      state.conditions.push({ id: 'spider_form', remaining: 2, clock: 'world-time' });
+      state.experience = 1234;
+      state.advances = { qualities: 1, spells: 0 };
+      lease.commit(lease.creatures);
+    } finally { lease.release(); }
+    const raw = PlaySheets.read(t.campaign), html = PlaySheets.html(raw, 37);
+    expect(raw.character).toMatchObject({ experience: 1234, level: 13 });
+    expect(raw.sheet.does[0]).toMatchObject({ kind: 'blow', dice: '1d6 piercing' });
+    expect(html).toContain('stowed during transformation');
+    expect(raw.conditions).toContainEqual(expect.objectContaining({ name: 'Spider Form', left: '2 watches left' }));
+    for (const bit of ['Revision 37', '1234 XP', 'Developments · 1', '2 watches left', 'Spider (2 HD, climbing)',
+      'Greater Teleport', 'Free slots', 'Initiative', 'Base', 'Check', 'Fight', 'break-inside:avoid', '@page']) {
+      expect(html).toContain(bit);
+    }
+    expect(html.match(/<strong>Polymorph<\/strong>/g)).toHaveLength(1);
+    expect(html).not.toContain('undefined');
+    expect(html).not.toContain('Infinity');
+    const hostile = PlaySheets.html({ ...raw, inventory: [{ name: '<img onerror="bad">', equipped: true,
+      charges: 0, slot: 'wand' }],
+      traits: [{ name: 'A&B', category: 'feat', description: '<script>bad</script>' }] }, 1);
+    expect(hostile).toContain('0 charges');
+    expect(hostile).toContain('A&amp;B');
+    expect(hostile).not.toMatch(/<img|<script/);
+  });
   it('distinguishes catalog campaigns from generated-world seeds before assembly', async () => {
     const service = new PlayService(new MemorySessionRepository());
     const { campaign } = await service.call({ operation: 'draw_situation', input: {

@@ -35,6 +35,12 @@ export class HeavyBlow {
   static need(foe: Pick<Fighter, 'hp' | 'maxHp' | 'windup'>): number {
     return Math.min(foe.hp, Math.max(1, Math.ceil(foe.maxHp / HeavyBlow.share) - (foe.windup?.taken ?? 0)));
   }
+  // A new target means a new windup, even when the attack has the same name.
+  static lands(actor: Fighter, command: Command): boolean {
+    const held = actor.windup;
+    return !!held && actor.id === command.actor && held.actor === command.actor
+      && held.ability === command.ability && held.target === command.target;
+  }
   static braced(f: Fighter): boolean { return f.statuses.some(s => Effects.status(s.id).braces); }
   // Those of the other side with a blow gathered.
   static gathering(fighters: readonly Fighter[], against: Team): Fighter[] {
@@ -111,7 +117,7 @@ export class HeavyBlow {
   // What a foe could do, less the heavy blows it has not gathered.
   static without(legal: readonly Command[], actor: Fighter | undefined, kit: Kit): readonly Command[] {
     const rest = !actor || actor.team === 'fighters' ? legal
-      : legal.filter(c => !kit.get(c.ability)?.windup || actor.windup?.ability === c.ability);
+      : legal.filter(c => !kit.get(c.ability)?.windup || this.lands(actor, c));
     return rest.length ? rest : legal;
   }
   // The harm an act of the actor's would do one foe, as its dice fall.
@@ -136,11 +142,20 @@ export class HeavyBlow {
   }
   // The chance an act of the actor's breaks the blow a foe has gathered.
   static breaks(ability: ArenaAbility, known: Reckoned, foe: Fighter): number {
+    return HeavyBlow.undone(ability, known, foe, HeavyBlow.need(foe));
+  }
+  // And the chance it stops whatever blow a foe means: a gathered one broken, any other by felling its striker, or by
+  // costing them their turn.
+  static stops(ability: ArenaAbility, known: Reckoned, foe: Fighter): number {
+    return foe.windup ? HeavyBlow.breaks(ability, known, foe) : HeavyBlow.undone(ability, known, foe, foe.hp);
+  }
+  // need: the harm that undoes it. One goaded loses only what it has gathered: another blow goes for whoever goads it.
+  private static undone(ability: ArenaAbility, known: Reckoned, foe: Fighter, need: number): number {
     const spread = HeavyBlow.harms(ability, known, foe);
-    const held = ability.effects.reduce((p, e) => e.kind === 'apply' && e.target !== 'self'
-      && (Effects.skips(e.status) || (Effects.status(e.status).forceTarget && foe.windup?.target !== known.actor.id))
+    const held = ability.effects.reduce((p, e) => e.kind === 'apply' && e.target !== 'self' && (Effects.skips(e.status)
+      || (!!foe.windup && Effects.status(e.status).forceTarget && foe.windup.target !== known.actor.id))
       ? Math.max(p, Holding.takes(ability, e, known, foe)) : p, 0);
-    return 1 - (1 - Spreads.atLeast(spread, HeavyBlow.need(foe))) * (1 - held);
+    return 1 - (1 - Spreads.atLeast(spread, need)) * (1 - held);
   }
   private static blow(known: Reckoned, foe: Fighter): Spread {
     const { actor } = known, dice = { kind: 'deem' as const, expression: Effects.combatant(actor).weapon.damage };

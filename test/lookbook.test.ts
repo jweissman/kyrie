@@ -6,6 +6,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { LookbookSite } from '../src/cli/lookbook-site';
 import { FrameCensus } from '../src/cli/frame-census';
+import { Spread } from '../src/paintings/spread';
 import { CompanyPage } from '../web/lookbook/company-page';
 import { Specimens } from '../web/lookbook/specimens';
 import { Elements } from '../web/lookbook/elements';
@@ -164,17 +165,17 @@ describe('the lookbook', () => {
     expect(game.length).toBeGreaterThan(100);
     expect(game.filter(f => /data-sides|dataset\.sides/.test(read(f)))).toEqual([]);
   });
-  // The company across the title (OR-13383, DR-537), the game's own page, the owner's five among a dozen draws.
-  it('shows a dozen draws of the title\'s company, each named by who looks where', () => {
+  // The company across the title (OR-13383, DR-537), the game's own page, the owner's five among draws of every kind.
+  it('shows draws of the title\'s company of every kind, each named by who looks where', () => {
     const page = LookbookSite.company(), title = Specimens.find('title')!;
-    expect(CompanyPage.draws.length).toBe(12);
+    expect(CompanyPage.draws.length).toBe(4 + Spread.every.length * CompanyPage.each);
     for (const { id, company } of CompanyPage.draws) {
       const at = Specimens.accompanied(title, id);
       expect(page.split(`src="${at}"`).length - 1).toBe(CompanyPage.sizes.length);
       expect(Specimens.read(at.split('#')[1]!)).toMatchObject({ id: 'title', dress: 'mono', company: id });
-      expect(CompanyPage.faces(id)!.map(f => f.id)).toEqual([...company]);
+      expect(CompanyPage.faces(id)!.company.map(f => f.id)).toEqual([...company]);
     }
-    expect(page).toContain('andromache (left), general (viewer), green knight (viewer), courage (right), atalanta (right)');
+    expect(page).toContain('Andromache (left), General (viewer), Green Knight (viewer), Courage (right), Atalanta (right)');
   });
   it('counts what does not go through the one frame, and the count only falls', () => {
     const found = FrameCensus.divergences(), kept = FrameCensus.kept();

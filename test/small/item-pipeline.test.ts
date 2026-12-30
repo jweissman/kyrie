@@ -21,7 +21,9 @@ describe('the things of the catalog, defined to integrated', () => {
     expect(staff.tiers).toEqual(['legendary']);
     expect(staff.stages).toContain('useful');
     expect(staff.stages).not.toContain('integrated');
-    for (const id of ['scroll_of_dispel_magic', 'wand_of_lightning', 'ring_of_fire_resistance']) {
+    for (const id of ['scroll_of_dispel_magic', 'wand_of_lightning', 'ring_of_fire_resistance',
+      'scroll_of_resist_energy', 'scroll_of_protection_from_energy', 'scroll_of_water_breathing',
+      'scroll_of_darkvision', 'scroll_of_death_ward', 'scroll_of_freedom_of_movement']) {
       expect(readings.find(r => r.id === id)!.named).toContain('generation/town/chest.json');
       expect(of(id)).toContain('useful');
     }
@@ -34,9 +36,11 @@ describe('the things of the catalog, defined to integrated', () => {
   });
   it("reads the owner's examples as they stand", () => {
     // Sold and named, and nothing in the rules does anything with them.
-    for (const id of ['manacles', 'waterskin', 'boots', 'gloves']) {
+    for (const id of ['manacles', 'tunic', 'soap']) {
       expect(of(id)).toEqual(['defined', 'placed']);
     }
+    // A waterskin, boots and gloves have their uses now (OR-13536).
+    for (const id of ['waterskin', 'boots', 'gloves']) { expect(of(id)).toContain('useful'); }
     // A cloak is worn, and turns a point of cold (test/small/gear-worn).
     expect(of('cloak')).toContain('useful');
     // Flint and steel strikes the flame a change asks for (its `serves`: test/small/gear-serves).

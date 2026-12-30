@@ -34,7 +34,7 @@
     },
     {
      "when": "at(party, {t}_green) and {t}_roadwood_shared(party)",
-     "ask": "Wystan Hale stops at the well-curb. 'I have not spoken to Aldous Fenn in six years about anything but oak. He will be at the sheds. What would you say to him, if you were me? I find I want an answer more than I want to go.'",
+     "ask": "Wystan Hale stops at the well-curb. 'I have not spoken to Aldous Fenn in seven years about anything but oak. He will be at the sheds. What would you say to him, if you were me? I find I want an answer more than I want to go.'",
      "answers": [
       {
        "label": "'Tell him the plain truth: you stood at the chain because you were told to, and you were wrong to.'",

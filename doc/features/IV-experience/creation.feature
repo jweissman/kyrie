@@ -297,16 +297,19 @@ Feature: Character creation
       pair of eyes), pinned on a fragment
     When: M22-beta, Game
 
+  Scenario: The mystic spends power points at twentieth level
+    Spec: test/progression.test.ts
+    In: the ten advancement paths
+    Test: grows the mystic pool through twenty and pays for the highest power in battle
+
   @OR-2445 @P3 @requirement
-  Scenario: The mystic past the third level is not the SRD's
-    Wanted: The mystic past the third level is not the SRD's: its points keep the third level's 11 (the SRD's table
-      runs to 343), it knows no more powers than at the first, has no power of the second level or above, and the
-      calling traits it takes at the fifth, ninth, thirteenth and seventeenth (fleet, diamond_body, slippery, veteran)
-      only stand for the psion's higher powers | OR-2440's remainder, 29 November
-    Status: open (29 Nov)
-    How: acceptance: the SRD's power points and powers known by level to twenty in the game's rules, powers of the
-      second level and above built as acts at their cost, the placeholder traits replaced, the handbook's progression
-      and test/progression holding
+  Scenario: The mystic learns the full range of psion powers
+    Wanted: Match the Revised SRD psion's powers known at each level and offer powers by discipline.
+      The point table now reaches 343 and the calling has a fixed selection of higher powers.
+      Replace the substitute calling traits as their powers come into play. | OR-2440's remainder, 29 November
+    Status: open (29 Dec, DR-567)
+    How: Check powers known at each step against https://www.d20srd.org/srd/psionic/classes/psion.htm
+      and exercise each choice in play at its cost.
     When: M22-beta, Game
 
   @OR-2446 @P3 @requirement

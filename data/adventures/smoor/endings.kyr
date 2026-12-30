@@ -3,8 +3,7 @@ Module smoor "The Common Fire" {
   Query fatesDone() means fatedCressy(party) and fatedMossop(party) and fatedTegan(party) and fatedPim(party).
   Relation fatedCressy(group). Relation fatedMossop(group). Relation fatedTegan(group). Relation fatedPim(group).
 
-  Rule bell_tolls within smoor when bellOn() and not alight() once says "The bell in the Hall tower strikes six over a town with nothing to light. The square goes quiet, and then someone laughs, badly, and somebody else tells him to stop." {
-  }
+  Rule bell_tolls within smoor when bellOn() and not alight() once says "The bell in the Hall tower strikes six over a town with nothing to light. The square goes quiet, and then someone laughs, badly, and somebody else tells him to stop." { }
   Observe hob_glowing at seam as sign when state(ember, glowing) and not emberFed(party) "Pim holds the pot in her lap with her coat round it. The scuttle is empty. The lace of her left boot is missing, and she has not mentioned it.".
   Observe hob_fed at seam as sign when state(ember, glowing) and emberFed(party) "The ember is steady now. Pim sits with her hands in her lap, which is the first time she has let go of the pot.".
   Observe hob_cold at seam as sign when state(ember, cold) "Pim has the pot against her chest with both arms round it, as though it were still warm. She is looking at the wall.".

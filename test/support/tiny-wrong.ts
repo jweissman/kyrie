@@ -37,6 +37,14 @@ export class TinyWrong {
       'Person v_overdue "Herward" at deep_stair_foot { Role "a delver". Peaceable. Pronouns he. }',
       'Relation deepLevelOf(place, place). Measure deepMoved(group). Initially Assert deepLevelOf(deep_kings_door, deep_halls).',
       'Place deep_halls "the halls" is room underground 2 down.'] };
+  static readonly mine: Small = { art: 'deep', world: 's6',
+    rooms: { adit: ['crossing', 'shaft_head'], haulage: ['shaft_bottom', 'hall', 'seal'],
+      drowned: ['stair_foot', 'strongroom', 'heart'] },
+    between: [['shaft_head', 'shaft_bottom', 'winch'], ['seal', 'stair_foot', 'seal']],
+    kyr: ['Item deep_jar "a jar of noonlight" is noonlight at deep_strongroom.',
+      'Entity deep_bane: fact "What was walled in cannot bear the noon.".',
+      'Relation v_found(group). Initially Assert v_found(party).',
+      'Person v_overdue "Herward" at deep_shaft_bottom { Role "a delver". Peaceable. Pronouns he. }'] };
   static purpose(of: Small): DeepPurpose { return DeepWrong.dress(DeepPurposes.of(of.art)!, 'Ley'); }
   static layout(of: Small): DeepLayout {
     const rooms = Object.entries(of.rooms);
@@ -70,6 +78,18 @@ export class TinyWrong {
   static start(of = this.cisterns, callings = ['warrior']): Promise<Tiny> {
     return TinyCrypt.start({ foe: 'rat' }, callings, this.kyr(of),
       { unwronged: ' and not v_wronged()', beyond: ['roles'] });
+  }
+  // Home to the green from the church, and the page it is told on.
+  static async home(t: Tiny): Promise<string> {
+    await this.put(t, 'v_shrine').play('To the green');
+    return t.journey.latest;
+  }
+  // Which way a village is told to be: its sign as it is seen, and the healer's word for it.
+  static told(of: Small, page: string): { seen: string[]; said: string[] } {
+    const { signs, home } = DeepPurposes.of(of.art)!.wrong!, wild = DeepWrong.wild(this.region(of));
+    const line = (x: string) => x.replaceAll('{town}', 'Ley').replaceAll('{wild}', wild);
+    return { seen: Object.entries(signs).filter(([, x]) => page.includes(line(x))).map(([k]) => k),
+      said: Object.entries(home).filter(([, x]) => page.includes(x.split(' says')[0]!)).map(([k]) => k) };
   }
   // The world moved on without the play between, by calls as Kyr has them (`at(party, deep)`).
   static set(t: Tiny, change: { off?: string[]; on?: string[] }): Tiny {

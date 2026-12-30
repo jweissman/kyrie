@@ -41,11 +41,17 @@ class Talk {
   static open(t: Tiny): boolean { return t.journey.holds('addressed', 'mabel', 'party'); }
 }
 describe('a talk is over', () => {
-  it('with the last thing said in it, the place\'s own rows under her words', async () => {
+  // Her last answer is read under her face, with the way on from it and nothing of anybody else's (OR-13620): the place
+  // had come with the answer, and the next row on its page was another's.
+  it('with the last thing said in it, her page still up with her words and the way back', async () => {
     const t = await Talk.with();
     expect(Talk.open(t)).toBe(true);
     await t.perform('t__well');
-    expect([Talk.open(t), t.session.focus]).toEqual([false, { kind: 'place' }]);
+    expect([Talk.open(t), t.session.focus.kind]).toEqual([false, 'talk']);
+    const { rows, dismiss } = Talk.question(t).talk!;
+    expect([rows.map(r => r.label), dismiss.command]).toEqual([['Knock on the crate', 'Ask again…'], 'focus:place']);
+    await t.session.command({ key: 'focus:place' });
+    expect(t.session.focus.kind).toBe('place');
     expect(t.leaf.exchange?.lines.map(l => l.text).join(' ')).toContain('Dry');
   });
   it('with anything done that is not hers, and not with what is refused', async () => {
@@ -89,6 +95,22 @@ describe('the rows of a talk', () => {
     expect([two.session.focus.kind, Talk.open(two), two.campaign.history.length]).toEqual(['place', true, done]);
     two.look();
     expect(Talk.question(two).place!.rows.map(r => r.command)).toContain(on.command);
+  });
+  // Somebody else's talk among what is said to her had read as one more thing to say (the owner, 29 December: "I can
+  // select an option and suddenly I'm talking to someone else"; OR-13617).
+  it('are never a talk with somebody else, whom the place\'s own page leads to', async () => {
+    const t = await Tiny.start(shop(`${road} Person osric "Osric" at shop { Role "a carter". Peaceable. Pronouns he. }
+      Topic sold with osric "Ask Osric about the cart" when true once { Says "'Sold,' says Osric.". }
+      Topic horse with osric "Ask Osric about the horse" when true once { Says "'Lame,' says Osric.". }
+      Relation asked(group). Objective cart when not asked(party) toward osric "Ask Osric about the cart.".`));
+    t.follow('cart');
+    await t.perform('talk_to(party,t__mabel,t__shop)');
+    const { onward, rows } = Talk.question(t).talk!;
+    expect([onward, rows.filter(r => /Osric/.test(r.label))]).toEqual([undefined, []]);
+    await t.session.command({ key: 'focus:place' });
+    t.look();
+    const { lit, rows: here } = Talk.question(t).place!;
+    expect(here.find(r => r.id === lit)?.label).toMatch(/Osric/);
   });
   it('are turned to again by one row, on the page as in the engine, though one question is left', async () => {
     const t = await Talk.with();

@@ -562,7 +562,7 @@ Feature: Testing instruments
   Scenario: A conversation's leave kept in view at a desktop's and a phone's size, as the turn asks its question
     Spec: test/set-out-origin.test.ts
     In: a life set out from Play
-    Test: asks your brother what he means to do as the talk opens, and turns back to the place
+    Test: asks your brother what he means to do as the talk opens, and has the road to your father for its way on
     Sources: OR-8425 (frame-browser's 1440 by 900 and 390 by 844 red on main, at d8b1b99ff as well; CI's push runs only
       820 by 1180, the night's browser lane all three, red there unread)
     Status: closed (10 Dec, library-1210): not a topic lost: since OR-2324 (cec62b641) turning to your brother from the
@@ -1146,4 +1146,25 @@ Feature: Testing instruments
     Status: closed (29 Dec, loop-join-3): TownNeeds counts what is due by the page's rule (Owed.due), reads the room after
       every act of looking about, and names in the table whatever pays and is left out, so that a debt taken for an
       offer is seen there. Its cases are written by hand: the hounds and the wager are owed, the digger's advance is not
+    When: M22-beta, Instruments
+
+  @OR-13785 @P2 @direction
+  Scenario: One world seen by the page, through MCP and by its talk alone
+    Wanted: Several experiences aimed at and worked back
+      from, each played three ways over several builds and seeds; what the engine made told apart from what a mediating
+      agent made up; and what a player meant to do and could not, kept as what is missing | the owner, 30 December (asks/2026-12-30-beta-to-gamma.md, DR-627)
+    How: acceptance: the circuit of OR-13780 played all three ways, its reading saying for each line whose it was, and its
+      unmet intentions counted by kind beside OR-13301's
+    Status: open (30 Dec)
+    When: M22-gamma, Instruments
+
+  @OR-13786 @P2 @requirement
+  Scenario: The hosted play server is begun and brought up to date by one command
+    Wanted: "could you make a `kyrie` command to start/restart the play server?" Eight steps were typed by hand, and
+      the server stood 167 commits behind main | the owner, 30 December
+    Status: closed (30 Dec): `bin/kyrie play-server status | start | restart | stop`; a restart keeps its rooms, takes
+      the newest main, and goes back to the version before where that does not come up
+    Spec: test/play-server.test.ts
+    In: a small server in a tree of its own
+    Test: is begun, brought to the newest main with its rooms copied, and ended
     When: M22-beta, Instruments

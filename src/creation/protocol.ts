@@ -127,6 +127,7 @@ export interface Catalog {
     qualities: Record<string, number>;
     // Its hit die, the armour it may wear and the skills it brings, in words; the quality its spells rest on, if it
     // casts; and the level at which it learns to brace a weapon against a charge (Set Spear).
+    goodSaves?: import('../rules/catalog-schema').CharacterClass['goodSaves'];
     hitDie: number; armour: string; skills: string[]; casts?: string; braces?: number; entry?: CatalogEntry;
     // Its small figure, where the setting draws one (Figure); and its emblem, the owner's picture of it (a path among
     // the paintings), where there is one.
@@ -319,6 +320,9 @@ export type Request =
   | { kind: 'kept'; key: string; ok: boolean }
   // What a developer needs to reproduce what is seen (the oracle, OR-1151): an OracleReport.
   | { kind: 'about' }
+  // Who stood across the title, once they have come there (TitleCompany, DR-610): by their pictures' ids. A life made
+  // after it is a little likelier to have the face of one of them (EngineCreation.seen); nothing else asks.
+  | { kind: 'seen'; sitters: readonly string[] }
   // What is true of this build as it runs (/health: health.html): its stamp and commit, and what the engine caught,
   // pruned and told apart since it began (PlayCensus): an EngineHealth.
   | { kind: 'health' }

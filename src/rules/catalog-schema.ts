@@ -1,5 +1,5 @@
 import type { InnateSpells } from './daily-uses';
-import type { Amount, Area, Effect, PerkCondition, PerkKind, PerkTier } from 'kyr-lang';
+import type { Amount, Area, ArenaAbility, Effect, PerkCondition, PerkKind, PerkTier } from 'kyr-lang';
 import type { Modifiers } from './modifiers';
 import type { Defense } from './defenses';
 export type { Modifiers } from './modifiers';
@@ -22,12 +22,19 @@ export interface Hooks {
   onAttacked?: Effect[]; onMissReceived?: Effect[];
   // The holder's own moments: the fight beginning, this condition lapsing, its casting of an offensive spell.
   onCombatStart?: Effect[]; onExpire?: Effect[]; onOffensiveCasting?: Effect[]; onHeal?: Effect[];
+  // Its holder's harm done with no blow (a spell's, a technique's), to whoever took it, as onAttackHit is a blow's.
+  onHarm?: Effect[];
   // Answers to what a creature on the other side does, by Orsino's key (onEnemyMelee, onEnemyAttack, onEnemyCasting).
   reactions?: Record<string, Effect[]>;
 }
 export type HookKey = Exclude<keyof Hooks, 'reactions'>;
+// How a condition inclines its holder in choosing for itself (Leanings): toward an act of a kind, by so many of the
+// tactics' points (a plain blow is about ten), where the one it is aimed at is under a condition, or a Deem condition
+// holds of the two of them ("#theirLife <= 50").
+export interface Leaning { to: 'harm' | 'mend' | 'shield' | 'brace' | 'hinder'; by: number; under?: string; when?: string }
 export interface Condition {
   name: string; description: string; lifetime: 'persistent' | 'encounter'; modifiers: Modifiers; hooks?: Hooks;
+  leans?: readonly Leaning[];
   // Orsino's trigger: non-lethal damage of this kind makes the target save (DC 15) or gain the condition.
   trigger?: string;
   // The armour that turns it from its wearer, by what it is made of (metal turns a point, padding a bludgeon's shock):
@@ -51,18 +58,22 @@ export interface Condition {
   interposes?: true;
   // Against a particular spell, or spells through a given level. Other saves are unchanged.
   confined?: true; bindsSoul?: true;
+  prevents?: string[];
   blocksDescriptor?: string; namedLimit?: true; stopsSpell?: string | string[] | number; spellSave?: number;
   // Base difficulty of concentrating to cast while held. The spell level adds to it.
   castingDC?: number | 'amount';
   aura?: { against: string; resistance: number; save: string; effect: Extract<Effect, { kind: 'apply' }> };
+  // One assumed body at a time. Its breed lends physical scores, its movement lends modifiers.
+  form?: { breed?: string; movement?: string };
   fixes?: Partial<Record<Attribute, number>>; missileWard?: number; supersedes?: string; breakOnDamage?: boolean;
   // An ongoing force attacks the marked creature once each round.
   rear?: true;
-  pursuit?: { attack: number; damage?: Amount; grapple?: number; push?: number; hold?: string;
+  pursuit?: { attack: number; disintegrate?: true; damage?: Amount; grapple?: number; push?: number; hold?: string;
     stun?: { status: string; level: number }; threat?: number };
 
   strike?: { when: 'melee-hit'; damageType: string; amount: Amount };
-  privateTime?: true; turnSpells?: true; weaponEnhancement?: true; spellResistance?: true;
+  privateTime?: true; turnSpells?: true; weaponEnhancement?: true | 'keen' | 'disrupt'
+    | 'good' | 'evil' | 'lawful' | 'chaotic'; spellResistance?: true;
   singleAction?: true; seesImages?: true; counters?: string;
   // What each point of the amount it was laid with adds (see ConditionAmount: Ray of Enfeeblement's Strength −1).
   perAmount?: Modifiers;
@@ -115,7 +126,7 @@ export interface Trait {
   // Traits a creature holding this one may not also take (Orsino's incompatibleWith: a knight is no barbarian).
   excludes?: string[];
   spellAccess?: { tradition: 'arcane' | 'divine'; school?: string; domain?: string;
-    subschool?: string; focus?: string; lessons?: string[] };
+    subschool?: string; focus?: string; lessons?: string[]; electives?: string[] };
   // The mind's art a psion's way is of (the seer's clairsentience, the telepath's telepathy), as a school is a mage's.
   discipline?: string;
   grants?: { abilities?: string[] }; omits?: Omissions; unsupported?: Omissions; source: Source;
@@ -145,15 +156,18 @@ export interface Ability {
   cost?: number; recharge?: number;
   // A big blow a creature must wind up for a turn first ("rears up on its hind legs"); stun it and it is lost.
   windup?: string;
-  // resistance: it allows spell resistance (the SRD's "Spell Resistance: Yes", not harmless: see SpellResistance).
+  // willingAllies lets companions accept the spell without a save or a spell resistance check.
   // like: the spell this one is but another naming of (Protection from Law, of Protection from Evil): a first hand is
   // offered the one (FirstSpells.plan).
   // secret: it is in no spellbook of its tradition (Creation.spellbook), so nothing draws, picks, prepares or learns
   // it by its level; it is had only where something gives it (a perk's grant, a lesson, a thing): a family's own.
   spell?: { tradition: 'arcane' | 'divine'; level: number; descriptors?: string[]; instantaneous?: true;
-    shadow?: 20 | 60 | 80; centered?: true; bargain?: true;
-    school?: string; domain?: string; subschool?: string;
-    resistance?: boolean; sustain?: number | Amount; onEntry?: true; lingers?: true; zoneDuration?: number | Amount;
+    field?: NonNullable<ArenaAbility['spell']>['field'];
+    disbelief?: true; concentrate?: true; shadow?: 20 | 60 | 80; centered?: true; bargain?: true;
+    school?: string; domain?: string; domainOnly?: true; subschool?: string;
+    creaturesOnly?: true; willingAllies?: true; resistance?: boolean;
+    repeatTarget?: true; contestLevel?: true;
+    sustain?: number | Amount; ignition?: Amount; onEntry?: true; lingers?: true; zoneDuration?: number | Amount;
     like?: string; secret?: true; petition?: true; convey?: true; rite?: string };
   // Orsino's ability level gate for a technique (a level-2 skill such as Meditate).
   level?: number;
@@ -217,7 +231,8 @@ export interface Statistics {
   // its plain blow is all of them, a roll each, as one action. Its weapon alone when unstated.
   attacks?: string[];
   // Fixed ascending attack and signed damage bonuses, one for each natural attack in order.
-  strikes?: { attackBonus: number; damageBonus: number }[];
+  // Two bites in the same routine may use different dice.
+  strikes?: { attackBonus: number; damageBonus: number; damage?: string; rend?: string }[];
   // Orsino's template growth for a creature made above first level: every fixed attribute rises by round(level / 8),
   // and a monster's hit points are base + Constitution modifier + perLevel × level (an animal's stay fixed).
   growth?: { hitPoints?: { base: number; perLevel: number } };
@@ -288,6 +303,9 @@ export interface Species {
   // not (a lich, a vampire).
   least?: number;
   statistics?: Statistics; abilities?: string[]; traits?: string[];
+  // A printed opponent of a people. The armament is real gear. Its bonuses belong to that weapon alone.
+  outfit?: { ancestry: string; weapon: string; armor?: string;
+    attackBonus: number; damageBonus: number; damage?: string };
   // Its typed defenses (see Defenses): immunity, resistance flat or fractional, reduction unless an attack's tag
   // passes it, regeneration unless harm of a kind stops it. The old resistance map (Orsino's fractions) is still
   // read, and becomes fraction defenses as the canon loads (Canon.defended), so nothing reads it after.
@@ -317,6 +335,7 @@ export interface CharacterClass {
   // Its page in the encyclopedia (OR-2513): what it is, defined; who becomes one; how folk see them, what they are
   // trusted and feared for; where they gather; and what they are paid. Each a short paragraph in the setting's voice.
   defined?: string; becomes?: string; regard?: string; gather?: string; paid?: string;
+  goodSaves?: ('fortitude' | 'reflex' | 'will')[];
   name: string; description: string; hitDie: number; attributes: Partial<Record<Attribute, number>>; gold: number;
   abilities: string[]; playable?: boolean; adventuring?: false; skills?: string[];
   // The standing a calling is born to, and taken by alone (the aristocrat's noble): never a heroic calling.
@@ -353,7 +372,7 @@ export interface CallingFeature { level: number; abilities?: string[]; traits?: 
 export interface Background {
   name: string; use: 'background' | 'profession'; attributes: Partial<Record<Attribute, number>>; gold: number;
   requiredClass?: string; skills?: string[]; gear?: string[]; offers?: { kind: string; text: string; fee: number }[];
-  routine?: string; contact?: { channel: 'tavern' | 'temple' | 'market' | 'road'; text: string }; source: Source;
+  routine?: string; contact?: { channel: 'tavern' | 'temple' | 'market' | 'road'; text: string; alone?: true }; source: Source;
   // The kind of background it is (wild country, the roads, a trade), and Orsino gear Kyr does not have.
   kind?: string; omits?: Omissions;
 }
@@ -477,6 +496,8 @@ export interface Plant {
 // A kind of country (data/catalog/habitats.json): what it is on the land — the land covers, region terrains, kinds of
 // site and road forms that are it, and whether it is the ground beside water — and Orsino's terrain.
 export interface Habitat {
+  // Fixed forms named for this habitat alone, alongside the base kinds that live there.
+  encounters?: string[];
   name: string; orsino?: string; covers?: string[]; terrains?: string[]; sites?: string[]; forms?: string[];
   water?: boolean;
   // A habitat of the ground beside the sea (what lives in the sea is seen from its shore).
@@ -491,7 +512,8 @@ export interface Combat {
   // a camp), for an ability that recharges only by night or by day (Ability.recharges).
   recharge: { technique: number; free: string[]; nights: string[] };
   fist: { id: string; name: string; damage: string; type: string; natural: boolean; triggers?: false };
-  ids: { slain: string; raising: string; roughRest: string; shelteredRest: string; care: string; drained: string };
+  ids: { slain: string; raising: string; roughRest: string; beddedRest: string; shelteredRest: string; care: string;
+    drained: string; whetted: string };
   // Orsino's spells a day for a creature with no calling (Combat.maxSpellSlotsForLevel: 2 + level), which its own
   // powers draw on; and the shapes of the areas the catalog's abilities name none for.
   castings: { base: number; perLevel: number }; areas: Record<Area, string[]>;

@@ -6,6 +6,10 @@ import { SceneModel } from '../src/presentation/scene';
 import type { CreatureStore } from '../src/creature-store';
 import companies from '../data/campaigns/companies.json';
 import type { CreatureGenerationContext } from '../src/content';
+import type { Frame } from '../src/creation/protocol';
+import { Runner } from '../src/cli/runner';
+import { MenuTree } from '../src/frame/menu-tree';
+import { PlaceMarks } from '../src/frame/place-marks';
 import { Played } from './support/played';
 
 // A hurt companion is tended where the company stands, by whatever of the company would mend them (play 9: the bard
@@ -43,5 +47,23 @@ describe('a hurt companion', () => {
     const after = ScreenModel.build(s.campaign).party.find(m => m.name === 'Elen')!;
     expect(after.hp).toBeGreaterThan(3);
     expect(Hurt.tending(s)[0]?.note ?? 'mended').not.toBe('badly hurt');
+  }, 60000);
+  // "Giles Hale: cast Cure Minor Wounds" said nothing of Joyce, near death, and no row of the page had the gold that
+  // was on tending her (impatient-presser-v3-13, P149 to P151; OR-13638).
+  it('is one row by their name, what mends them best said under it, with the gold of the aim that waits on it', async () => {
+    const s = await Hurt.start(), who = ScreenModel.build(s.campaign).party.find(m => m.name === 'Elen')!;
+    Hurt.wound(s, who.id, 1);
+    await Played.leg(s, 'wait');
+    const r = new Runner(s);
+    r.said();
+    const row = (waits: boolean) => {
+      const leaf = structuredClone(r.leaf!), tend = leaf.glance!.acts.find(a => a.choice.startsWith('mend:'))!;
+      if (waits) { Object.assign(tend, { continues: true, aspects: ['undertaking'] }); }
+      const frame = { screen: ScreenModel.build(s.campaign), leaf } as Frame;
+      const c = MenuTree.question(frame, { kind: 'place' }).place!.rows.find(x => x.id === tend.choice)!;
+      return [c.label, c.note, c.command === tend.command, PlaceMarks.tone(MenuTree.kept(frame), c)];
+    };
+    expect(row(false)).toEqual(['Tend yourself', 'Dori: cast Cure Light Wounds', true, undefined]);
+    expect(row(true)).toEqual(['Tend yourself', 'Dori: cast Cure Light Wounds', true, 'gold']);
   }, 60000);
 });

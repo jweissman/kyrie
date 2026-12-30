@@ -112,7 +112,8 @@ learned (`learn`):
   to two either way by the line's own id: missed below it, told at it, sure at five or more over;
 - `noticed by` a capability, only by a company `capable` of it;
 - `at` its place (from one end only, where it says `from`), `within` an area anywhere inside it, `beside` a way from
-  either end; at a variable place (`at ?r`), once for each place its condition binds that the company is at;
+  either end; at a variable place (`at ?r`, `beside ?w`), once for each its condition binds that the company is
+  at or beside;
 - `near` a thing, where the thing is near the company, and only while the thing is noticed. What is near is a relation
   the setting declares and the reader asks for (`ObservationSetting`: carried, guarding a way, inside an open box,
   travelling with someone); a reading given none leaves a near line unread;

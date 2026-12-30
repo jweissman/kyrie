@@ -9,7 +9,7 @@ import { Arrivals } from './arrivals';
 import { Comers } from './comers';
 import { Journey, type Leg } from './journey';
 import { QuietWatches } from './quiet-watches';
-import { type Operator, type World, Transitions } from 'kyr-lang';
+import { type Operator, type World, ModuleWriter, Transitions } from 'kyr-lang';
 import type { CombatEvent } from '../model';
 
 interface Passing { before: World; combat: CombatEvent[]; journey?: { leg: Leg; arrive: () => void }; page?: OneStory }
@@ -28,6 +28,10 @@ export class WatchLoop {
   private static spend(host: WatchHost, minutes: number): number {
     const current = host.tickState.current, spent = (current.minutes ?? 0) + minutes;
     current.minutes = spent % 10;
+    if (host.persistent && minutes % 10 && host.world.module.measures.some(m => m.name === 'minuteHand')) {
+      host.commitWorld(host.world.apply([{ kind: 'set', call: ModuleWriter.call('minuteHand', 'clock'),
+        value: ModuleWriter.number(current.minutes) }]));
+    }
     return Math.floor(spent / 10);
   }
   // A company fallen as the time passed is read for the endings once more, so that a module can say what comes after

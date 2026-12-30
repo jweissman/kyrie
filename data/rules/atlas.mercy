@@ -58,11 +58,13 @@ Keeps gain_moved aspect payoff by "swayed".
 // Something learned is known; or a try at a thing shows how it works.
 Keeps lesson_known aspect knowledge by "learned".
 Keeps lesson_tried aspect knowledge by "tried".
-// The uncanny answers: the marvel itself changed, its power let loose, or what it had to tell or to give.
+// The uncanny answers: the marvel itself changed, its power let loose, or what it had to tell or to give; and one that offers
+// nothing but a look is met by it (OR-13671).
 Keeps marvel_changed aspect wonder by "answered".
 Keeps marvel_struck aspect wonder by "struck".
 Keeps marvel_told aspect wonder by "learned".
 Keeps marvel_gave aspect wonder by "acquired".
+Keeps marvel_looked aspect wonder by "tried".
 Keeps comrade_joined aspect companionship by "joined".
 Keeps comrade_willing aspect companionship by "willing".
 // Somewhere it had not been is come to; or, further off, come nearer (a witness's legs: src/cli/runner-fidelity.ts).

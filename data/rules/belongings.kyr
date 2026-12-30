@@ -111,7 +111,7 @@ Module belongings "What the company carries" {
   Action take_item(actor: group, find: item, form: itemkind, recipient: member, site: place) "Collect {find} for {recipient}" {
     Time 1 minute.
     Requires able(actor) and at(actor, site) and at(find, site) and not forSale(find) and not benighted(actor)
-      and itemKind(find, form) and memberOf(recipient, actor) and awake(recipient) and noticed(find, actor).
+      and itemKind(find, form) and memberOf(recipient, actor) and canHandle(recipient) and noticed(find, actor).
     Resolve acquire(find, form, recipient).
     On success { Retract at(find, site). Assert recovered(find). }
     Result "{recipient} takes {find}.".
@@ -128,12 +128,12 @@ Module belongings "What the company carries" {
   Query keptBy(site: place, actor: group) means lair(?keeper, site) and able(?keeper) and not tolerates(?keeper, actor).
   Query lying(actor: group, site: place) means loose(?find, actor, site).
   Query pile(actor: group, site: place) means loose(?a, actor, site) and loose(?b, actor, site) and distinct(?a, ?b).
-  Query leadAwake(actor: group) means memberOf(?m, actor) and awake(?m) and not companion(?m).
+  Query leadAwake(actor: group) means memberOf(?m, actor) and canHandle(?m) and not companion(?m).
   Relation pileGathered(group, place).
   Action take_pile(actor: group, recipient: member, site: place) "Gather up what lies here, for {recipient}" {
     Time 2 minutes.
     Requires able(actor) and at(actor, site) and not benighted(actor) and pile(actor, site)
-      and memberOf(recipient, actor) and awake(recipient) and (not companion(recipient) or not leadAwake(actor)).
+      and memberOf(recipient, actor) and canHandle(recipient) and (not companion(recipient) or not leadAwake(actor)).
     Resolve gather_pile(actor, recipient, site).
     On success { Assert pileGathered(actor, site). }
     Result "{recipient} gathers up what lies here.".
@@ -147,7 +147,7 @@ Module belongings "What the company carries" {
     Time 1 minute.
     Requires able(actor) and at(actor, site) and at(box, site) and inside(find, box) and not shut(box)
       and noticed(box, actor) and noticed(find, actor) and not benighted(actor)
-      and itemKind(find, form) and memberOf(recipient, actor) and awake(recipient).
+      and itemKind(find, form) and memberOf(recipient, actor) and canHandle(recipient).
     Resolve acquire(find, form, recipient).
     On success { Retract inside(find, box). Assert recovered(find). }
     Result "{recipient} takes {find} from {box}.".
@@ -157,7 +157,7 @@ Module belongings "What the company carries" {
     Description "It stays there until someone takes it out.".
     Requires able(actor) and at(actor, site) and at(box, site) and receptacle(box) and not shut(box)
       and noticed(box, actor) and not benighted(actor)
-      and memberOf(carrier, actor) and awake(carrier) and ownedItem(cargo, carrier).
+      and memberOf(carrier, actor) and canHandle(carrier) and ownedItem(cargo, carrier).
     Resolve drop(cargo, carrier).
     On success { Assert inside(cargo, box). }
     // On a shelf, not in it (OR-7861: "Aud puts a broken dagger in the shelf over the bed"), and its row said so
@@ -169,18 +169,21 @@ Module belongings "What the company carries" {
   Action buy_item(actor: group, find: item, form: itemkind, recipient: member, merchant: group, site: place) "Buy {find} for {recipient}" {
     Time 3 minutes.
     Requires able(actor) and at(actor, site) and at(find, site) and forSale(find) and itemKind(find, form)
-      and memberOf(recipient, actor) and awake(recipient) and soldBy(find, merchant)
+      and memberOf(recipient, actor) and canHandle(recipient) and soldBy(find, merchant)
       and able(merchant) and not refusesService(merchant, actor) and at(merchant, site) and distinct(actor, merchant) and quantity(actor, gold) >= price(find).
     Resolve purchase(find, form, recipient, actor, merchant).
     On success { Retract at(find, site). Retract forSale(find). Decrease shelf(merchant, form) by 1. }
     // A lamp sold with nothing to burn in it says so (CL-62: a lantern bought before the gate-well was never offered
     // as a light, and neither the sale nor the pack said it wanted oil).
     Result "{merchant} is paid, and {recipient} takes {find}. It burns oil, and none of you carries any." when burns(form, ?oil) and not holding(actor, ?oil).
+    // Nor is what can be worn put on by being bought (OR-13639: two hundred coin for a pair of boots, found in the pack
+    // ten presses later).
+    Result "{merchant} is paid, and {recipient} takes {find}. It goes into the pack, not yet worn or in hand." when wearable(form).
     Result "{merchant} is paid, and {recipient} takes {find}.".
   }
   Action equip_item(actor: group, tool: item, form: itemkind, wearer: member) "Equip {tool} on {wearer}" {
     Time 2 minutes.
-    Requires able(actor) and memberOf(wearer, actor) and awake(wearer) and ownedItem(tool, wearer)
+    Requires able(actor) and memberOf(wearer, actor) and canHandle(wearer) and ownedItem(tool, wearer)
       and itemKind(tool, form) and wearable(form) and proficient(wearer, form) and not wearing(tool, wearer).
     Resolve equip(tool, wearer).
     Result "{wearer} readies {tool}.".
@@ -188,7 +191,7 @@ Module belongings "What the company carries" {
   // What is worn taken off, back into the pack (OR-8578: it came off only by being given away or set down).
   Action unequip_item(actor: group, tool: item, form: itemkind, wearer: member) "Remove {tool}" {
     Time 1 minute.
-    Requires able(actor) and memberOf(wearer, actor) and awake(wearer) and ownedItem(tool, wearer)
+    Requires able(actor) and memberOf(wearer, actor) and canHandle(wearer) and ownedItem(tool, wearer)
       and itemKind(tool, form) and wearing(tool, wearer).
     Resolve unequip(tool, wearer).
     Result "{wearer} takes off {tool}.".
@@ -198,13 +201,13 @@ Module belongings "What the company carries" {
   Relation kindTeaches(itemkind, fact).
   Action read_item(actor: group, page: item, form: itemkind, carrier: member, statement: fact) "Read {page}" {
     Time 2 minutes.
-    Requires able(actor) and memberOf(carrier, actor) and awake(carrier) and ownedItem(page, carrier)
+    Requires able(actor) and memberOf(carrier, actor) and canHandle(carrier) and ownedItem(page, carrier)
       and itemKind(page, form) and kindTeaches(form, statement) and not knows(actor, statement) and not benighted(actor).
     On success { Assert knows(actor, statement). Assert readIn(actor, statement). Assert writtenIn(statement, page). }
   }
   Action use_item(actor: group, dose: item, form: itemkind, carrier: member, recipient: member) "Use {dose} on {recipient}" {
     Time 2 minutes.
-    Requires able(actor) and memberOf(carrier, actor) and memberOf(recipient, actor) and awake(carrier)
+    Requires able(actor) and memberOf(carrier, actor) and memberOf(recipient, actor) and canHandle(carrier)
       and awake(recipient) and ownedItem(dose, carrier) and itemKind(dose, form) and consumable(form) and not lightsUp(form)
       and not fuel(form) and not food(form) and relieves(recipient, form).
     Resolve consume(dose, carrier, recipient).
@@ -215,14 +218,14 @@ Module belongings "What the company carries" {
   Action eat_item(actor: group, dose: item, form: itemkind, eater: member) "Eat {dose}" {
     Description "The company's meal: hunger lifts, and no ration is eaten for a day. It mends no wound.".
     Time 5 minutes.
-    Requires able(actor) and memberOf(eater, actor) and awake(eater) and ownedItem(dose, eater) and itemKind(dose, form)
+    Requires able(actor) and memberOf(eater, actor) and canHandle(eater) and ownedItem(dose, eater) and itemKind(dose, form)
       and food(form).
     Resolve consume(dose, eater, eater).
     On success { Set nextMeal(actor) to watch(clock) + 144. Retract hungry(actor). }
   }
   Action light_item(actor: group, dose: item, form: itemkind, carrier: member) "Light {dose}" {
     Time 1 minute.
-    Requires able(actor) and memberOf(carrier, actor) and awake(carrier) and ownedItem(dose, carrier)
+    Requires able(actor) and memberOf(carrier, actor) and canHandle(carrier) and ownedItem(dose, carrier)
       and itemKind(dose, form) and lightsUp(form) and relieves(carrier, form).
     Resolve consume(dose, carrier, carrier).
     Result "{carrier} lights {dose}.".
@@ -236,7 +239,7 @@ Module belongings "What the company carries" {
   Action douse_light(actor: group, carrier: member) "Put out {carrier}'s light for good" {
     Description "Putting it out spends the remaining candle, torch or oil.".
     Time 1 minute.
-    Requires able(actor) and memberOf(carrier, actor) and awake(carrier) and brings(carrier, flame).
+    Requires able(actor) and memberOf(carrier, actor) and canHandle(carrier) and brings(carrier, flame).
     Resolve douse(carrier).
     Result "{carrier} puts the light out, and what was left of it is spent.".
   }
@@ -245,8 +248,8 @@ Module belongings "What the company carries" {
   // offered to be lit, the dearest thing bought wasted (OR-685, cold plays 1, 3 and 4).
   Action light_lamp(actor: group, dose: item, form: itemkind, vessel: item, shape: itemkind, carrier: member, holder: member) "Fill {vessel} from {dose} and light it" {
     Time 2 minutes.
-    Requires able(actor) and memberOf(carrier, actor) and awake(carrier) and ownedItem(vessel, carrier)
-      and itemKind(vessel, shape) and burns(shape, form) and memberOf(holder, actor) and awake(holder)
+    Requires able(actor) and memberOf(carrier, actor) and canHandle(carrier) and ownedItem(vessel, carrier)
+      and itemKind(vessel, shape) and burns(shape, form) and memberOf(holder, actor) and canHandle(holder)
       and ownedItem(dose, holder) and itemKind(dose, form) and relieves(carrier, form).
     Resolve consume(dose, holder, carrier).
     Result "{carrier} fills {vessel} and tests its wick. Ready for the dark." when at(actor, ?here) and not unlit(?here).
@@ -254,16 +257,16 @@ Module belongings "What the company carries" {
   }
   Action transfer_item(actor: group, cargo: item, carrier: member, recipient: member) "Give {cargo} to {recipient}" {
     Time 1 minute.
-    Requires able(actor) and memberOf(carrier, actor) and memberOf(recipient, actor) and awake(carrier)
-      and not ownedItem(cargo, recipient) and awake(recipient) and ownedItem(cargo, carrier).
+    Requires able(actor) and memberOf(carrier, actor) and memberOf(recipient, actor) and canHandle(carrier)
+      and not ownedItem(cargo, recipient) and canHandle(recipient) and ownedItem(cargo, carrier).
     Resolve transfer_item(cargo, carrier, recipient).
     Result "{carrier} hands {cargo} to {recipient}.".
   }
   // What a companion who has fallen, or cannot stir, was carrying, the others can take.
   Action take_from(actor: group, cargo: item, carrier: member, recipient: member) "Take {cargo} from {carrier} for {recipient}" {
     Time 1 minute.
-    Requires able(actor) and memberOf(carrier, actor) and memberOf(recipient, actor) and not awake(carrier)
-      and awake(recipient) and ownedItem(cargo, carrier).
+    Requires able(actor) and memberOf(carrier, actor) and memberOf(recipient, actor) and not awake(carrier) and not gearMelded(carrier)
+      and canHandle(recipient) and ownedItem(cargo, carrier).
     Resolve transfer_item(cargo, carrier, recipient).
     Result "{recipient} takes {cargo} from {carrier}.".
   }
@@ -271,7 +274,7 @@ Module belongings "What the company carries" {
     Time 1 minute.
     Description "What they do with it is theirs to decide.".
     Requires able(actor) and at(actor, site) and able(recipient) and at(recipient, site) and distinct(actor, recipient)
-      and memberOf(carrier, actor) and awake(carrier) and ownedItem(gift, carrier) and itemKind(gift, form)
+      and memberOf(carrier, actor) and canHandle(carrier) and ownedItem(gift, carrier) and itemKind(gift, form)
       and wants(recipient, form) and not valuable(form).
     Resolve drop(gift, carrier).
     On success { Assert keeps(recipient, gift). }
@@ -284,7 +287,7 @@ Module belongings "What the company carries" {
     Description "What they do with it is theirs to decide.".
     Grave "Once it is given it is theirs, and you will not have it back.".
     Requires able(actor) and at(actor, site) and able(recipient) and at(recipient, site) and distinct(actor, recipient)
-      and memberOf(carrier, actor) and awake(carrier) and ownedItem(gift, carrier) and itemKind(gift, form)
+      and memberOf(carrier, actor) and canHandle(carrier) and ownedItem(gift, carrier) and itemKind(gift, form)
       and wants(recipient, form) and valuable(form).
     Resolve drop(gift, carrier).
     On success { Assert keeps(recipient, gift). }
@@ -295,7 +298,7 @@ Module belongings "What the company carries" {
     Time 1 minute.
     Description "They will remember it was taken; they need not fight you for it.".
     Requires able(actor) and at(actor, site) and able(owner) and at(owner, site) and memberOf(carrier, actor)
-      and awake(carrier) and ownedItem(gift, carrier) and owns(owner, gift) and objected(owner, gift).
+      and canHandle(carrier) and ownedItem(gift, carrier) and owns(owner, gift) and objected(owner, gift).
     Resolve drop(gift, carrier).
     On success { Assert keeps(owner, gift). Retract hostile(owner, actor). }
     Result "{carrier} holds out {gift}, and {owner} takes it back without a word.".
@@ -304,7 +307,7 @@ Module belongings "What the company carries" {
     Time 3 minutes.
     Description "As much as they said they would pay, if they have the coin.".
     Requires able(actor) and at(actor, site) and able(buyer) and at(buyer, site) and distinct(actor, buyer)
-      and memberOf(carrier, actor) and awake(carrier) and ownedItem(ware, carrier) and itemKind(ware, form)
+      and memberOf(carrier, actor) and canHandle(carrier) and ownedItem(ware, carrier) and itemKind(ware, form)
       and pays(buyer, form) >= 1 and quantity(buyer, gold) >= pays(buyer, form) and not refusesService(buyer, actor)
       and not wontBuy(buyer, ware).
     Resolve realize(ware, carrier, actor).
@@ -316,7 +319,7 @@ Module belongings "What the company carries" {
     Time 3 minutes.
     Description "Half its worth, if they have the coin.".
     Requires able(actor) and at(actor, site) and able(buyer) and at(buyer, site) and distinct(actor, buyer)
-      and memberOf(carrier, actor) and awake(carrier) and ownedItem(ware, carrier) and itemKind(ware, form)
+      and memberOf(carrier, actor) and canHandle(carrier) and ownedItem(ware, carrier) and itemKind(ware, form)
       and buysValuables(buyer) and valuable(form) and dealerPays(form) >= 1 and pays(buyer, form) < 1
       and quantity(buyer, gold) >= dealerPays(form) and not refusesService(buyer, actor)
       and not wontBuy(buyer, ware).
@@ -329,7 +332,7 @@ Module belongings "What the company carries" {
     Time 3 minutes.
     Description "Half its worth, if they have the coin.".
     Requires able(actor) and at(actor, site) and able(buyer) and at(buyer, site) and distinct(actor, buyer)
-      and memberOf(carrier, actor) and awake(carrier) and ownedItem(ware, carrier) and itemKind(ware, form)
+      and memberOf(carrier, actor) and canHandle(carrier) and ownedItem(ware, carrier) and itemKind(ware, form)
       and dealsIn(buyer, trade) and tradeOf(form, trade) and not valuable(form) and dealerPays(form) >= 1
       and pays(buyer, form) < 1 and quantity(buyer, gold) >= dealerPays(form) and not refusesService(buyer, actor)
       and not wontBuy(buyer, ware).
@@ -350,7 +353,7 @@ Module belongings "What the company carries" {
   // What of it is no use to the company is asked of the company alone, whoever buys (findsHeld), so that no place come to
   // asks after a buyer for a company with nothing to sell.
   Query findHeld(ware: item, actor: group) means recovered(ware) and ownedItem(ware, ?m) and memberOf(?m, actor)
-    and awake(?m) and not wearing(ware, ?m) and not keepsake(ware) and itemKind(ware, ?form) and not wearable(?form)
+    and canHandle(?m) and not wearing(ware, ?m) and not keepsake(ware) and itemKind(ware, ?form) and not wearable(?form)
     and not consumable(?form) and not lightsUp(?form) and (valuable(?form) or not tradeOf(?form, ?trade)).
   Query findsHeld(actor: group) means findHeld(?a, actor) and findHeld(?b, actor) and distinct(?a, ?b).
   Query foundSpare(ware: item, actor: group, buyer: group) means findHeld(ware, actor) and not wontBuy(buyer, ware)
@@ -368,7 +371,7 @@ Module belongings "What the company carries" {
     Time 2 minutes.
     Description "What it is worth, though they have not the coin for it.".
     Requires able(actor) and at(actor, site) and able(buyer) and at(buyer, site) and distinct(actor, buyer)
-      and memberOf(carrier, actor) and awake(carrier) and ownedItem(ware, carrier) and itemKind(ware, form)
+      and memberOf(carrier, actor) and canHandle(carrier) and ownedItem(ware, carrier) and itemKind(ware, form)
       and buysValuables(buyer) and valuable(form) and worth(form) >= 1 and pays(buyer, form) < 1
       and quantity(buyer, gold) < worth(form) and purse(buyer) >= worth(form) and not appraised(ware, buyer)
       and not refusesService(buyer, actor).
@@ -379,7 +382,7 @@ Module belongings "What the company carries" {
     Time 2 minutes.
     Description "What it is worth, from one who deals in valuables.".
     Requires able(actor) and at(actor, site) and able(buyer) and at(buyer, site) and distinct(actor, buyer)
-      and memberOf(carrier, actor) and awake(carrier) and ownedItem(ware, carrier) and itemKind(ware, form)
+      and memberOf(carrier, actor) and canHandle(carrier) and ownedItem(ware, carrier) and itemKind(ware, form)
       and buysValuables(buyer) and valuable(form) and worth(form) >= 1 and pays(buyer, form) < 1
       and purse(buyer) < worth(form) and not appraised(ware, buyer) and not refusesService(buyer, actor).
     On success { Assert appraised(ware, buyer). }
@@ -387,7 +390,7 @@ Module belongings "What the company carries" {
   }
   Action put_item(actor: group, cargo: item, carrier: member, site: place) "Set down {cargo}" {
     Time 1 minute.
-    Requires able(actor) and at(actor, site) and memberOf(carrier, actor) and awake(carrier) and ownedItem(cargo, carrier).
+    Requires able(actor) and at(actor, site) and memberOf(carrier, actor) and canHandle(carrier) and ownedItem(cargo, carrier).
     Resolve drop(cargo, carrier).
     On success { Assert at(cargo, site). }
     Result "{carrier} sets {cargo} down.".

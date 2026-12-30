@@ -4,7 +4,7 @@ import { Metamagic } from '../rules/metamagic'; import { ChoiceKind } from './ch
 import type { Act, CombatScreen, ExitRow, ItemRow, Screen, TargetRow, Transition } from './screen-types';
 import { Patience } from './patience'; import { Tending } from './tending'; import { Kindling } from './kindling'; import { Marks } from './marks';
 import type { Press } from './press'; import { Counted } from '../counted'; import { OutOf } from './out-of';
-import { SpellSchools } from './spell-schools'; import { ChoicePrice } from './choice-price';
+import { SpellSchools } from './spell-schools'; import { SpellForms } from './spell-forms'; import { ChoicePrice } from './choice-price';
 import type { Mark } from './glance-types';
 import { ChoiceWords } from './choice-words'; import type { CastSaid } from './spell-words';
 import { ChoiceTries } from './choice-tries';
@@ -397,6 +397,9 @@ export class ChoiceList {
     if (c.outcome) { return [{ id: 'onward', title: '', tone: 'way', glyph: '→', choices: c.onward ?? [this.onward] }]; }
     if (c.watched) { return [{ id: 'clock', title: '', tone: 'ability', glyph: '▶', choices: c.watched.rows }]; }
     if (!c.ours || c.time?.running) { return c.time?.running ? FightPace.held() : []; }
+    if (c.abilities.some(a => a.id === 'celerity')) {
+      return FightPace.interrupt(c.abilities.map(a => this.ability(a, c)));
+    }
     const risen = FightStakes.risen(c.abilities);
     const titles: Record<string, string> = { tempo: 'Engage', orders: 'Company orders', strike: 'Strike', answer: 'Answer it', out: 'Get out', away: 'Get away', hurt: 'Get away', abilities: 'Abilities', spells: 'Spells',
       carried: 'What you carry', words: 'Words', other: 'Defend, wait or withdraw' };
@@ -423,13 +426,12 @@ export class ChoiceList {
   // A long list of abilities or spells shows the three that would do most good now, in their usual order, and folds
   // the rest under one choice, a tap away.
   private static fold(list: CombatScreen['abilities'], id: string, c: CombatScreen): Choice[] {
-    if (list.length <= 4) { return list.map(a => this.ability(a, c)); }
-    const best = new Set([...list].sort((a, b) => (b.rank ?? 0) - (a.rank ?? 0)).slice(0, 3));
-    const rest = list.filter(a => !best.has(a));
-    const tone: Tone = id === 'spells' ? 'spell' : 'ability';
-    return [...list.filter(a => best.has(a)).map(a => this.ability(a, c)),
-      { id: `${ChoiceIds.fold}${id}`, label: id === 'spells' ? 'Other spells' : 'Other abilities', tone,
-        note: `${rest.length} more`, children: rest.map(a => this.ability(a, c)) }];
+    const rows = SpellForms.rows(list, a => this.ability(a, c));
+    if (rows.length <= 4) { return rows; }
+    const best = new Set([...rows].sort((a, b) => (b.rank ?? 0) - (a.rank ?? 0)).slice(0, 3));
+    const rest = rows.filter(a => !best.has(a)), tone: Tone = id === 'spells' ? 'spell' : 'ability';
+    return [...rows.filter(a => best.has(a)), { id: `${ChoiceIds.fold}${id}`, tone, note: `${rest.length} more`,
+      label: id === 'spells' ? 'Other spells' : 'Other abilities', children: rest }];
   }
   private static readonly last = ['defend', 'wait', 'flee'];
   private static readonly kinds: Record<string, string> = { melee: 'strike', ranged: 'strike', demand: 'words',
@@ -470,7 +472,7 @@ export class ChoiceList {
     const note = [...FightStakes.noted(ahead), FightStakes.breaks(t), hurt, ...under, t.against].filter(Boolean).join(' · ');
     return { id: `ability:${a.id}/${t.id}`, label: [this.aimed(c, t), tells].filter(Boolean).join(', '),
       tone: a.spell ? 'spell' : 'ability', command: `${a.id}>${t.id}`, targets: [t.id], ...note ? { note } : {}, ...ahead,
-      ...t.breaks ? { stake: FightStakes.breaks(t) } : {} };
+      ...t.breaks || t.stops ? { stake: FightStakes.breaks(t) } : {} };
   }
   private static aimed(c: CombatScreen, t: { id: string; name: string }): string {
     const you = RowPerson.aimed(c, t.id);

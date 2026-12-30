@@ -28,7 +28,7 @@ describe('the barrow ghoul (SRD: 2d12, bite 1d6+1 and two claws 1d3, paralysis)'
   it('is thirteen hit points of bite, claw and claw, each paralysing as it lands, and none of the undead package', () => {
     const g = Canon.creature('ghoul/barrow');
     expect([g.statistics?.hitDice, g.statistics?.attacks, g.abilities, g.traits]).toEqual(['2d12',
-      ['bite', 'claws', 'claws'], [], ['undead']]);
+      ['bite', 'claws', 'claws'], [], ['darkvision', 'undead']]);
     expect([1, 5].map(level => new Content('barrow').createCreature(ItemCatalog.canon, `g${level}`, { raceId: 'ghoul/barrow', level })
       .base.maxHp)).toEqual([13, 13]);
     expect(Canon.creature('ghoul').statistics?.hitDice).toBeUndefined();
@@ -80,6 +80,36 @@ describe('the SRD golems and elementals', () => {
       expect(Defenses.mitigate(blow, {}, defenses).amount).toBe(tags.length === 2 ? 16 : 6);
       expect(Defenses.mitigate(blow, {}, [{ kind: 'reduction', amount: 10, unless: ['adamantine', 'bludgeoning'] }])
         .amount).toBe(tags.length ? 16 : 6);
+    }
+  });
+  it('checks the size of a fire elemental for each slam that can set a foe alight', () => {
+    const content = new Content('ignite');
+    const dcs = { small: 11, medium: 14, large: 17, huge: 22, greater: 24, elder: 26 };
+    for (const [size, difficulty] of Object.entries(dcs)) {
+      const actor = content.creature('elemental/' + size + '_fire_elemental', 'fire', 'goblins', 4);
+      const target = content.character('warrior', 'hero', 'fighters');
+      target.hp = target.maxHp = 2000;
+      target.dexterity = 1;
+      const dice = new Expressions(size);
+      const ctx: EffectContext = { actor, fighters: [actor, target], turn: 1, events: [], content,
+        abilities: [], retreat: false, location: null, expressions: dice };
+      const melee = Content.abilities.find(a => a.id === 'melee')!;
+      for (let i = 0; i < 30 && !target.statuses.some(s => s.id === 'burning'); i++) {
+        AbilityUse.perform(melee, target.id, dice, ctx);
+      }
+      const saves = ctx.events.filter(e => e.type === 'save' && e.kind === 'reflex');
+      expect(saves.length).toBeGreaterThan(0);
+      for (const e of saves) { expect(e).toMatchObject({ kind: 'reflex', difficulty }); }
+      expect([1, 2, 3, 4]).toContain(target.statuses.find(s => s.id === 'burning')!.remaining);
+      expect(ctx.events.some(e => e.type === 'damage' && e.damageType === 'fire')).toBeTrue();
+      const hp = actor.hp;
+      Effects.damage(actor, { type: 'fire', amount: 4 }, { ...ctx, actor: target });
+      expect(actor.hp).toBe(hp);
+      Effects.damage(actor, { type: 'cold', amount: 4 }, { ...ctx, actor: target });
+      expect(actor.hp).toBe(hp - 6);
+      const before = target.hp;
+      Effects.turnEnd(target, ctx);
+      expect(target.hp).toBeLessThan(before);
     }
   });
   it('deals fire separately on a landed slam and takes extra cold', () => {

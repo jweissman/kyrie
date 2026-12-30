@@ -1,9 +1,7 @@
 import { Metamagic } from '../rules/metamagic'; import { Expressions } from '../rules/expressions';
 import { RuleConstants } from '../ports/rule-constants';
-import { Traits } from '../ports/traits';
-import { Abilities } from '../ports/abilities';
-import { Bodies } from '../ports/bodies';
-import { Lasting, type Duration } from '../rules/lasting';
+import { Traits } from '../ports/traits'; import { Abilities } from '../ports/abilities';
+import { Bodies } from '../ports/bodies'; import { Lasting, type Duration } from '../rules/lasting';
 import { Conditions } from '../ports/conditions';
 import { Spellcasting } from '../rules/spellcasting';
 import { Content } from '../content';
@@ -112,7 +110,7 @@ export class MechanicsText {
       switch (e.kind) {
         case 'attack': return `weapon attack${e.toHit ? ` at ${e.toHit < 0 ? '−' : '+'}${Math.abs(e.toHit)}` : ''} against ${to}${
           e.unguarded ? ', who has no Dexterity to turn it' : ''}${e.spillover ? ', carrying a killing blow on to another' : ''}`;
-        case 'damage': return `${amount} ${e.damageType} damage to ${to}`;
+        case 'damage': return `${amount} ${EffectSummary.damageType(e)} damage to ${to}`;
         case 'heal': return `heal ${to} for ${amount}`;
         case 'revive': return `raise ${to} with ${e.percent ? `${e.percent}% of their health` : `${amount} health`}`
           + `${e.traits?.length ? `, ${e.traits.map(t => Traits.table()[t]?.name.toLowerCase() ?? t).join(' and ')} now` : ''}`;
@@ -132,6 +130,7 @@ export class MechanicsText {
           + (e.stun ? ' and stun for one round' : '') : `slay ${to}`;
         case 'gain': return `give ${to} ${amount} ${e.resource}`;
         case 'learn': return `teach ${to} ${Abilities.of(e.ability)?.name ?? e.ability}`;
+        case 'shift': return 'teleport ' + to + ' to ' + (e.destination === 'caster' ? 'your rank' : 'the ' + e.destination);
         case 'dismiss': return `send ${to} back to its plane`;
         case 'summon': return MechanicsText.summon(e, actor);
         case 'travel': return 'leave the fight';
@@ -142,7 +141,7 @@ export class MechanicsText {
       e.targetTrait ? `only ${e.targetTrait} creatures` : '', e.targetWithoutTrait ? `except ${e.targetWithoutTrait} creatures` : '',
       e.targetWithoutStatus ? `not those ${this.conditionName(e.targetWithoutStatus)}` : '',
       e.hitDice !== undefined ? `${e.hitDice} Hit Dice of them, the fewest first, and none of more` : '',
-      e.targetHp ? `only at ${e.targetHp.min ?? 1} to ${e.targetHp.max ?? 'any number of'} hit points` : '',
+      e.targetHp ? `at ${e.targetHp.min ?? 1}–${e.targetHp.max ?? '∞'} HP` : '',
       e.targetHitDice ? `only creatures with ${e.targetHitDice.min && e.targetHitDice.max
         ? `${e.targetHitDice.min} to ${e.targetHitDice.max}` : e.targetHitDice.max
           ? `at most ${e.targetHitDice.max}` : `at least ${e.targetHitDice.min}`} Hit Dice` : '',
@@ -175,11 +174,12 @@ export class MechanicsText {
   // A save by the quality it rests on, as the character sheet says it: "a Wisdom save against 19 avoids it".
   // With null for the actor, the save its page's stat line names, which says which and against what.
   static save(save: Save, actor?: Record<string, number> | null): string {
-    const outcome = save.leaveOne ? 'halves damage and leaves at least one hit point' : save.success === 'half' ? 'halves it' : save.lesser
-      ? `shortens it to ${save.lesser === 1 ? 'a round' : `${save.lesser} rounds`}` : 'avoids it';
+    const outcome = EffectSummary.outcome(save);
     const quality = this.quality(save.stat ?? save.kind ?? 'magic');
     const again = save.again ? ', and is made again on each turn it holds, a success ending it' : '';
-    if (actor === null) { return `the save ${outcome}${again}`; }
+    if (actor === null) {
+      return save.again ? `the save ${outcome}. Retry each turn` : `the save ${outcome}`;
+    }
     return `${this.an(quality)} save against ${this.amount(save.difficulty, actor)} ${outcome}${again}`;
   }
   // How a condition a damage type sets off is warded off (Orsino's status triggers: one save, against 15).
@@ -242,12 +242,13 @@ export class MechanicsText {
     onAttackResolved: 'after an attack',
     onAttacked: 'when attacked', onMissReceived: 'when a blow misses them', onExpire: 'when it ends',
     onOffensiveCasting: 'on casting against an enemy', onHeal: 'when healed', onCombatStart: 'as a fight begins',
+    onHarm: 'on doing harm with no blow',
     onEnemyMelee: 'against an enemy who strikes in reach', onEnemyAttack: 'against an enemy who attacks',
     onEnemyCharge: 'against an enemy who charges', onEnemyCasting: 'against an enemy who casts',
     onEnemyOffensiveCasting: 'against an enemy who casts against them' };
   // Who "the enemy" of a moment is: the one struck, the attacker, the enemy that charged.
   static readonly others: Record<string, string> = { onAttackHit: 'the one struck', onAttack: 'the one attacked',
-    onAttacked: 'the attacker', onMissReceived: 'the attacker', onOffensiveCasting: 'the enemy' };
+    onHarm: 'the one harmed', onAttacked: 'the attacker', onMissReceived: 'the attacker', onOffensiveCasting: 'the enemy' };
   // The holder is whoever has the condition, or whoever bears the thing (an item's hooks, as the Staff of Power's); as
   // a fight begins there is no other yet, and whatever a thing does falls on its holder (Battle's setting out).
   static hooks(hooks: Hooks = {}, holder = 'whoever has it', actor?: Record<string, number>, told?: Told): string[] {

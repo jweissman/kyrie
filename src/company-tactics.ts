@@ -13,7 +13,8 @@ export class CompanyTactics {
     return { tactics, clock: new ReadyClock(f => tactics.role(f)) };
   }
   private static mends(a: ArenaAbility): boolean {
-    return a.effects.some(e => e.kind === 'heal' && (e.target === 'ally' || e.target === 'allies'));
+    return a.effects.some(e => e.kind === 'heal' && (e.target === 'ally' || e.target === 'allies'
+      || e.target === 'creature' && a.spell?.willingAllies));
   }
   role(f: Fighter): CombatRole {
     const known = this.kit.listed(`${f.id}:role`, f.abilities.filter(id => !f.stock?.[id]));
@@ -21,20 +22,25 @@ export class CompanyTactics {
     if (known.some(a => HeavyBlow.screens(a))) { return 'protector'; }
     return f.equipment.weapon?.missile ? 'skirmisher' : 'fighter';
   }
-  private attacks(command: Command): boolean {
-    return !!this.kit.get(command.ability)?.effects.some(e => ['attack', 'damage', 'drain'].includes(e.kind));
+  // What harms a foe, laid on one of its own side, is no attack: a cure's touch burns the undead (the SRD's), and a
+  // cleric told to strike had spent her slot on a friend.
+  private attacks(command: Command, state: BattleState): boolean {
+    const [actor, target] = [command.actor, command.target].map(id => state.combatants.find(f => f.id === id));
+    const ours = !!target && target.team === actor?.team;
+    return !!this.kit.get(command.ability)?.effects.some(e => ['attack', 'damage', 'drain'].includes(e.kind)
+      && !(ours && e.target === 'enemy'));
   }
   // One told to hold, with nobody to cover or tend, stands on guard and strikes no blow: "Company, hold" had been
   // answered with "Aelric strikes at the white crocodile and misses." (impatient-presser-v3-8, P125; OR-12801).
   private still(state: BattleState, legal: readonly Command[]): Command {
-    const own = legal.filter(c => c.target === state.actor && c.ability !== 'flee' && !this.attacks(c));
+    const own = legal.filter(c => c.target === state.actor && c.ability !== 'flee' && !this.attacks(c, state));
     const guard = own.filter(c => HeavyBlow.guards(this.kit.get(c.ability)!)), wait = own.filter(c => c.ability === 'wait');
     return Tactics.choose(state, [guard, wait, own, legal].find(some => some.length)!);
   }
   choose(state: BattleState, legal: readonly Command[], order: CompanyOrder): Command {
     const actor = state.combatants.find(f => f.id === state.actor)!, role = this.role(actor);
     const friends = state.combatants.filter(f => f.team === actor.team && f.hp > 0);
-    const incoming = Object.values(state.intents ?? {}).filter(c => this.attacks(c));
+    const incoming = Object.values(state.intents ?? {}).filter(c => this.attacks(c, state));
     const threatened = friends.filter(f => incoming.some(c => HeavyBlow.falls(this.kit.get(c.ability)!, c, f)));
     const heal = legal.filter(c => {
       const a = this.kit.get(c.ability), target = friends.find(f => f.id === c.target);
@@ -50,7 +56,7 @@ export class CompanyTactics {
       if (guard.length) { return Tactics.choose(state, guard); }
       return this.still(state, legal);
     }
-    const strikes = legal.filter(c => this.attacks(c));
+    const strikes = legal.filter(c => this.attacks(c, state));
     if (strikes.length) {
       const foes = state.combatants.filter(f => strikes.some(c => c.target === f.id) && f.team !== actor.team);
       const weakest = foes.sort((a, b) => a.hp - b.hp || Tactics.order(a.id, b.id))[0];

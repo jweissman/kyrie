@@ -10,7 +10,7 @@ import consumablePaintings from '../../data/paintings/consumables.json';
 import pcPaintings from '../../data/paintings/pcs.json';
 import geology from '../../data/catalog/geology.json';
 import weather from '../../data/generation/tables/weather.json';
-import { Canon } from './canon'; import { ConditionValidation } from './condition-validation'; import { CastingLevel } from '../rules/casting-level';
+import { Canon } from './canon'; import { ConditionValidation } from './condition-validation'; import { CastingLevel } from '../rules/casting-level'; import { GearWork } from '../rules/gear-work';
 import type { Modifiers, Species } from '../rules/catalog-schema';
 import { Amounts } from '../rules/amounts';
 import { StatExpressions } from '../rules/stat-expressions';
@@ -128,6 +128,7 @@ export class CanonValidation {
       if (!s.type || !types.includes(s.type)) { this.fail(where, `has unknown type ${s.type}`); }
       if (!Canon.items[s.statistics.weapon]?.weapon) { this.fail(where, `natural weapon ${s.statistics.weapon} is not a weapon`); }
       if (s.statistics.armor && !Canon.items[s.statistics.armor]?.armor) { this.fail(where, `natural armour ${s.statistics.armor} is not armour`); }
+      for (const problem of StatBlockCheck.outfit(s, Canon)) { this.fail(where, problem); }
       this.hitDice(where, s.statistics); this.expressions(where, s.statistics);
       this.riders(where, s.statistics.riders);
       (s.abilities ?? []).forEach(a => this.ability(where, a, ['natural', 'technique', 'spell']));
@@ -140,8 +141,6 @@ export class CanonValidation {
       this.defenses(where, s.defenses);
     }
   }
-  // A variation's kinds and types are kinds and types, its weapon a weapon, its material a material, and what it adds
-  // abilities and traits there are.
   private variations() {
     for (const [id, v] of Object.entries(CanonValidation.variationTable)) {
       const where = `variation ${id}`;
@@ -184,8 +183,8 @@ export class CanonValidation {
   // its natural armour's bonus, reading only what its making binds, and no dice.
   private expressions(where: string, st: { damage?: Record<string, string>; armorBonus?: string; saves?: object;
     attackBonus?: number; hitDice?: string; scores?: object; attributes?: object | string;
-    attacks?: string[]; strikes?: { attackBonus: number; damageBonus: number }[] }) {
-    this.fixed(where, st);
+    attacks?: string[]; strikes?: NonNullable<Species['statistics']>['strikes'] }) {
+    for (const problem of StatBlockCheck.refused(st)) { this.fail(where, problem); }
     for (const [weapon, text] of Object.entries(st.damage ?? {})) {
       if (!Canon.items[weapon]?.weapon?.natural) { this.fail(where, `damage for ${weapon}, which is no natural weapon`); }
       const refused = StatExpressions.refused(text, StatExpressions.blow);
@@ -197,11 +196,6 @@ export class CanonValidation {
       this.fail(where, `armour bonus ${refused ?? `${st.armorBonus} throws dice`}`);
     }
   }
-  // A fixed stat block's saves, attack bonus and scores (StatBlockCheck.refused).
-  private fixed(where: string, st: Parameters<typeof StatBlockCheck.refused>[0]) {
-    for (const problem of StatBlockCheck.refused(st)) { this.fail(where, problem); }
-  }
-  // What a blow carries (see Statistics.riders) is carried by a natural weapon, and lands on what it struck.
   private riders(where: string, riders: Record<string, { target: string }[]> | undefined) {
     for (const [weapon, effects] of Object.entries(riders ?? {})) {
       if (!Canon.items[weapon]?.weapon?.natural) { this.fail(where, `rides on ${weapon}, which is no natural weapon`); }
@@ -224,6 +218,8 @@ export class CanonValidation {
   private classes() {
     for (const [id, c] of Object.entries(Canon.classes)) {
       const where = `class ${id}`;
+      if (!Array.isArray(c.goodSaves) || new Set(c.goodSaves).size !== c.goodSaves.length
+        || c.goodSaves.some(k => !ModifierSet.broadSaves.includes(k))) { this.fail(where, 'invalid save progression'); }
       c.abilities.forEach(a => this.ability(where, a, ['technique', 'spell']));
       this.features(where, c.features ?? []);
       for (const s of (c.skills ?? []).filter(s => !Canon.skills[s])) { this.fail(where, `grants unknown skill ${s}`); }
@@ -299,8 +295,8 @@ export class CanonValidation {
         this.fail(where, `is a tool of unknown skill ${s}`);
       }
       // It serves for what can be asked: a kind of thing, a skill, what a condition brings while it lasts (flame), or a
-      // meal cooked in it, which the shared rules ask of a thing in hand (servesAs: needs.kyr, care.kyr).
-      for (const s of (i.serves ?? []).filter(s => s === id || !(Canon.items[s] || Canon.skills[s] || s === 'cooking'
+      // work the shared rules ask of a thing in hand (GearWork: a meal cooked in it, a camp slept in it).
+      for (const s of (i.serves ?? []).filter(s => s === id || !(Canon.items[s] || Canon.skills[s] || GearWork.known(s)
         || Object.values(Canon.conditions).some(c => c.grants?.includes(s))))) { this.fail(where, `serves for unknown ${s}`); }
       // A use Kyr cannot run yet is said (unsupported.use), never left out.
       if (i.category === 'consumable' && !i.use && !i.unsupported?.use) { this.fail(where, 'a consumable needs a use'); }

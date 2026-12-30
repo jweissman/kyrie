@@ -4,6 +4,8 @@ import { CombatModel } from '../src/ui/combat-model';
 import { SpellAreas } from '../src/spell-areas';
 import { BattleDraws } from '../src/battle-draws';
 import { AbilityUse } from '../src/ability-use';
+import { Expressions } from '../src/rules/expressions';
+import { Targeting } from '../src/rules/targeting';
 import { StrikeMagic } from '../src/rules/strike-magic';
 import { describe, expect, it } from 'bun:test';
 import { Effects } from '../src/effects';
@@ -220,7 +222,7 @@ describe('arcane conditions', () => {
     cast('overland_flight');
     cast('see_invisibility');
     expect(holds(mage, 'flight')).toMatchObject({ clock: 'world-time', remaining: 60 });
-    expect(holds(mage, 'truesight')).toMatchObject({ clock: 'world-time', remaining: 10 });
+    expect(holds(mage, 'lesser_sight')).toMatchObject({ clock: 'world-time', remaining: 10 });
   });
   it('strips concealment on a successful save and blinds a second foe', () => {
     const mage = adept(['glitterdust']), first = foe('first', 100), other = foe();
@@ -334,4 +336,171 @@ describe('spells across a rank', () => {
     expect([saves(victim.id).length, saves(hardy.id).length]).toEqual([1, 3]);
     expect(area.any).toBe(false);
   });
+});
+
+describe('concentration after a burst', () => {
+  it('holds the original audience for an action each round and counts down only after release', () => {
+    for (const [id, tail] of [['hypnotic_pattern', 2], ['rainbow_pattern', 8]] as const) {
+      const mage = { ...adept([id], 8), intelligence: 60 }, victim = foe();
+      const tier = lookup(id).spell!.level - 1;
+      mage.slots = mage.slots!.map((_, i) => Number(i === tier));
+      mage.ready = mage.slots.map(n => n ? [id] : []);
+      mage.prepared = structuredClone(mage.ready);
+      const b = new Battle({ id, combatants: [mage, victim], abilities: Content.abilities }, 'hall', 100);
+      const act = (ability: string) => b.step(b.legalCommands().find(c => c.ability === ability)!);
+      const held = () => holds(b.state.combatants.find(f => f.id === victim.id)!, 'fascinated');
+      const slots = () => b.state.combatants.find(f => f.id === mage.id)!.slots;
+      expect(b.legalCommands().some(c => c.ability === 'maintain_concentration')).toBeFalse();
+      expect(act(id).filter(e => e.type === 'save')).toHaveLength(1);
+      const cast = held()!.dispelGroup, paid = [...slots()!];
+      expect(cast).toBeDefined();
+      expect(paid[tier]).toBe(0);
+      expect(b.legalCommands().some(c => c.ability === id)).toBeFalse();
+      for (let round = 0; round < 3; round++) {
+        expect(CombatModel.build(b, undefined, undefined, { quick: true }).abilities.map(a => a.name)).toContain('Maintain Concentration');
+        expect(act('maintain_concentration').filter(e => e.type === 'save' || e.type === 'resist')).toEqual([]);
+        expect(held()).toMatchObject({ dispelGroup: cast, remaining: tail });
+        expect(slots()).toEqual(paid);
+      }
+      for (let left = tail - 1; left >= 0; left--) {
+        act('wait');
+        expect(held()?.remaining ?? 0).toBe(left);
+        expect(b.legalCommands().some(c => c.ability === 'maintain_concentration')).toBeFalse();
+      }
+      expect(held()).toBeUndefined();
+    }
+  });
+
+  it('loses concentration to injury and never borrows another caster’s fascination', () => {
+    const id = 'hypnotic_pattern', mage = adept([id]), victim = foe();
+    const { cast, context } = trial(mage, [victim]);
+    cast(id, victim.id);
+    expect(mage.channel?.holding).toBe(holds(victim, 'fascinated')!.dispelGroup);
+    const other = { ...adept([id]), id: 'second' };
+    trial(other, [victim]).cast(id, victim.id);
+    expect(other.channel).toBeUndefined();
+    Effects.damage(mage, { type: 'true', amount: 100, triggers: false }, context);
+    expect(context.events).toContainEqual(expect.objectContaining({ type: 'check', success: false }));
+    expect(mage.channel).toBeUndefined();
+    expect(holds(victim, 'fascinated')?.remaining).toBe(2);
+  });
+});
+
+describe('supplement spells', () => {
+  function roll(id: string, face: number, metal = false) {
+    const mage = adept([id]), target = foe(), dice = new Expressions('orb');
+    target.equipment = { ...target.equipment, armor: { type: metal ? 'metal' : 'leather' } };
+    const { context } = trial(mage, [target]);
+    dice.number = () => face;
+    AbilityUse.perform(lookup(id), target.id, dice, context);
+    return { target, context, dice };
+  }
+  it('ties the electric orb rider to a hit, metal armour and a failed save', () => {
+    const id = 'orb_of_electricity', miss = roll(id, 1, true), hit = roll(id, 10, true);
+    expect(miss.target.hp).toBe(300);
+    expect(holds(miss.target, 'entangled')).toBeUndefined();
+    expect(hit.target.hp).toBeLessThan(300);
+    expect(holds(hit.target, 'entangled')?.remaining).toBe(1);
+    const saved = roll(id, 20, true), bare = roll(id, 10);
+    for (const { target } of [saved, bare]) {
+      expect(target.hp).toBeLessThan(300);
+      expect(holds(target, 'entangled')).toBeUndefined();
+    }
+  });
+  it('casts all eleven orbs with a single ranged touch apiece', () => {
+    const ids = Content.abilities.map(a => a.id).filter(id => id.startsWith('orb_of_'));
+    expect(ids).toHaveLength(11);
+    expect(lookup('electric_orb_lesser')).toBe(lookup('orb_of_electricity_lesser'));
+    expect(lookup('electric_orb')).toBe(lookup('orb_of_electricity'));
+    for (const id of ids) {
+      const { target, context } = roll(id, 10);
+      expect(target.hp).toBeLessThan(300);
+      expect(context.events.filter(e => e.type === 'attack' && e.touch === 'ranged')).toHaveLength(1);
+    }
+  });
+  it('lets True Seeing pierce Superior Invisibility while See Invisibility fails', () => {
+    const mage = adept(['superior_invisibility']), eye = { ...adept(['see_invisibility', 'true_sight']), id: 'eye', team: 'goblins' as const };
+    trial(mage, [eye]).cast('superior_invisibility');
+    const { cast } = trial(eye, [mage]);
+    cast('see_invisibility', eye.id);
+    expect(Targeting.candidates('enemy', eye, [eye, mage])).toHaveLength(0);
+    cast('true_sight', eye.id);
+    expect(Targeting.candidates('enemy', eye, [eye, mage])).toEqual([mage]);
+  });
+  it('freezes on a failed save and deals cold damage on success', () => {
+    const failed = roll('frostfell', 1), saved = roll('frostfell', 20);
+    expect(holds(failed.target, 'frozen_solid')).toBeDefined();
+    expect(failed.target.hp).toBe(300);
+    expect(holds(saved.target, 'frozen_solid')).toBeUndefined();
+    expect(saved.target.hp).toBeLessThan(300);
+  });
+  it('rolls a fresh touch for the sphere on each pursuit', () => {
+    const { context, target, dice } = roll('sphere_of_ultimate_destruction', 1);
+    context.expressions = dice;
+    StrikeMagic.pursue(target, context);
+    expect(target.hp).toBe(300);
+    dice.number = () => 10;
+    StrikeMagic.pursue(target, context);
+    expect(target.hp).toBeLessThan(300);
+    expect(context.events.filter(e => e.type === 'attack')).toHaveLength(2);
+  });
+  it('calls the first wave of the army', () => {
+    const mage = adept(['abyssal_army']), { cast, context } = trial(mage, [foe()]);
+    cast('abyssal_army');
+    for (const ally of context.fighters.filter(f => f.summoner === mage.id)) {
+      expect(ally).toMatchObject({ raceId: 'fiend/dretch', level: 2 });
+    }
+    expect(context.fighters.filter(f => f.summoner === mage.id)).toHaveLength(context.fighters.length - 2);
+    expect(context.fighters.length).toBeGreaterThanOrEqual(4);
+  });
+  it('blinds only low Hit Dice foes caught in the deluge', () => {
+    const low = foe(), high = { ...foe('high'), level: 9 };
+    trial(adept(['prismatic_deluge']), [low, high]).cast('prismatic_deluge', low.id);
+    expect(holds(low, 'blinded')).toBeDefined();
+    expect(holds(high, 'blinded')).toBeUndefined();
+  });
+});
+
+describe('wizard field spells and enchantments', () => {
+  it('gives a disguise a watch clock and covers only the allotted companions', () => {
+    const mage = adept(['disguise_self', 'seeming'], 9);
+    const party = Array.from({ length: 5 }, (_, i) => ({ ...ally(), id: 'friend' + i }));
+    const { cast } = trial(mage, party);
+    cast('disguise_self');
+    expect(holds(mage, 'veiled_face')).toMatchObject({ clock: 'world-time', remaining: 9 });
+    party[4]!.statuses.push({ id: 'resistant_to_spells', remaining: 10, amount: 90 });
+    cast('seeming', party[4]!.id);
+    expect(holds(party[4]!, 'veiled_face')?.remaining).toBe(72);
+    expect([mage, ...party].filter(f => holds(f, 'veiled_face')?.remaining === 72)).toHaveLength(4);
+  });
+  it('hypnotises the weakest living foes within one roll of Hit Dice', () => {
+    const weak = foe(), high = { ...foe('giant'), level: 10 }, bone = dead('bone');
+    trial(adept(['hypnotism']), [bone, high, weak]).cast('hypnotism', weak.id);
+    expect(holds(weak, 'fascinated')?.remaining).toBeGreaterThanOrEqual(2);
+    expect(holds(weak, 'fascinated')?.remaining).toBeLessThanOrEqual(8);
+    expect(holds(high, 'fascinated')).toBeUndefined();
+    expect(holds(bone, 'fascinated')).toBeUndefined();
+  });
+  it('calls one horse for the correct service at each tier', () => {
+    for (const [id, rounds] of [['mount', 6000], ['phantom_steed', 3000]] as const) {
+      const mage = adept([id], 5), { cast, context } = trial(mage, [foe()]);
+      cast(id);
+      expect(context.fighters.filter(f => f.summoner === mage.id)).toMatchObject([
+        { raceId: 'horse/light_horse', summonedRounds: rounds }]);
+    }
+  });
+});
+
+it('blights only a plant body and allows a Fortitude save for half', () => {
+  const tree = foe('tree'), human = foe();
+  tree.equipment.body = { ...tree.equipment.body, type: 'plant' };
+  const mage = { ...adept(['blight']), strength: 90 };
+  const { context, cast } = trial(mage, [tree, human]);
+  expect(() => cast('blight', human.id)).toThrow('No eligible ability target');
+  cast('blight', tree.id);
+  expect(context.events.some(e => e.type === 'attack' && e.target === tree.id)).toBeTrue();
+  expect(context.events.find(e => e.type === 'save')).toMatchObject({ target: 'tree', difficulty: 21 });
+  expect(tree.hp).toBeLessThan(300);
+  expect(tree.hp).toBeGreaterThanOrEqual(210);
+  expect(human.hp).toBe(300);
 });

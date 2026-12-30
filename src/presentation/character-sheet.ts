@@ -1,3 +1,4 @@
+import { Conditions } from '../ports/conditions';
 import { RuleConstants } from '../ports/rule-constants';
 import { Callings } from '../ports/callings';
 import { Traits } from '../ports/traits';
@@ -9,6 +10,8 @@ import { Content } from '../content';
 import { CombatProjection } from '../combat-projection';
 import { Effects } from '../effects';
 import { Burden } from '../rules/burden';
+import { SaveProgression } from '../rules/save-progression';
+import { SavingThrows } from '../rules/saving-throws';
 import { Fighting } from '../rules/fighting';
 import { Checks } from '../rules/checks';
 import { Searching } from '../rules/searching';
@@ -153,7 +156,7 @@ export class CharacterSheets {
   static told(catalog: ItemCatalog, c: Creature, held: Record<string, number>,
     who: { pronouns?: string | undefined; name?: string; apart?: ReadonlySet<string> }): PersonaShown {
     const trade = CharacterFacts.given.backgrounds()[c.backgroundId ?? ''], { worn } = this.sheet(catalog, c);
-    const [armour, hand] = ['body', 'weapon'].map(s => worn.find(w => w.slot === s)?.item?.name.toLowerCase());
+    const [armour, hand] = ['body', 'weapon'].map(s => worn.find(w => w.slot === s && !w.item?.stowed)?.item?.name.toLowerCase());
     // A human of no calling is as most people are: nothing to tell.
     const kind = this.kind(catalog, c).replace(/ ?commoner$/, '');
     return PersonaStory.of(who.name ?? c.name, who.pronouns, held, { ...kind !== 'human' ? { kind } : {},
@@ -213,13 +216,15 @@ export class CharacterSheets {
   static keeping = true;
   private static made(catalog: ItemCatalog, c: Creature): CharacterSheet {
     const f = CombatProjection.fighter(catalog, c, 'fighters'), scores = Effects.scores(f);
+    const battle = BattleLines.of(catalog, c, f);
     return {
-      qualities: this.srd.map(id => ({ id, name: this.names[id], short: this.shorts[id],
-        score: scores[id], base: c.base[id], word: QualityWords.of(id, scores[id]),
-        said: QualityWords.of(id, scores[id]), mod: this.check(catalog, c, id),
-        fight: Fighting.statMod(scores[id]), check: this.check(catalog, c, id), rests: this.rests[id] })),
+      qualities: this.srd.map(id => {
+        const check = this.check(catalog, c, id), word = QualityWords.of(id, scores[id]);
+        return { id, name: this.names[id], short: this.shorts[id], score: scores[id], base: c.base[id],
+          word, said: word, mod: check, fight: Fighting.statMod(scores[id]), check, rests: this.rests[id] };
+      }),
       fighting: this.fighting(catalog, c), saves: this.saves(catalog, c), skills: this.skills(catalog, c),
-      battle: BattleLines.of(catalog, c), ...DoesRows.of(catalog, c),
+      battle, ...DoesRows.of(catalog, c, f, battle),
       worn: WornSlots.of(catalog, c), burden: WornSlots.load(catalog, c),
       ...this.specialty(c), ...this.born(c), ...this.apart(c), ...this.heart(c),
       ...this.perks(c) };
@@ -313,7 +318,7 @@ export class CharacterSheets {
   // What harms them less, or not at all, and what harms them more: their kind's, their traits', what they wear and
   // what they are under (the sheet census: a cold-proof ring had been nowhere on the sheet).
   private static proof(f: ReturnType<typeof CombatProjection.fighter>): Bearing[] {
-    const m = Effects.modifiers(f), r = Object.entries(m.resistances ?? {});
+    const m = Effects.combatant(f).modifiers, r = Object.entries(m.resistances ?? {});
     const less = r.filter(([, v]) => v > 0).map(([k, v]) => this.share(k, v));
     const more = r.filter(([, v]) => v < 0).map(([k, v]) => this.share(k, v));
     return [...less.length ? [{ label: 'Hurt less by', value: this.list(less.sort()) }] : [],
@@ -345,7 +350,7 @@ export class CharacterSheets {
     return `${this.harm(kind)} (${Math.round(Math.abs(by) * 100)}%)`;
   }
   private static harm(kind: string): string { return kind === 'all' ? 'every kind of harm' : kind; }
-  // The saves, by the quality each rests on: the die, and the quality's modifier and the member's level added; and
+  // The saves, by the quality each rests on: the die, and the quality's modifier and the base save added; and
   // where a kind of save among them has more (a perk's +2 against charms), that kind's said beside it.
   static saves(catalog: ItemCatalog, c: Creature): Bearing[] {
     const f = CombatProjection.fighter(catalog, c, 'fighters'), scores = Effects.scores(f);
@@ -354,10 +359,11 @@ export class CharacterSheets {
       const word = this.harms[kind];
       if (word) { by.set(quality, [...by.get(quality) ?? [], word]); }
     }
-    const all = Effects.saveModifier(f);
     // In the SRD's order (CharacterSheets.srd), each quality a save rests on.
     return this.srd.filter(q => by.has(q)).map(quality => {
-      const list = by.get(quality)!, n = Fighting.statMod(scores[quality]) + f.level + all;
+      const broad = SaveProgression.kinds.find(k => kinds[k] === quality);
+      const all = Effects.saveModifier(f, broad);
+      const list = by.get(quality)!, n = Fighting.statMod(scores[quality]) + SavingThrows.base(f, quality) + all;
       const more = Object.entries(kinds).filter(([k, q]) => q === quality && this.harms[k])
         .map(([k]) => ({ word: this.harms[k]!, more: Effects.saveModifier(f, k) - all })).filter(x => x.more)
         .map(x => ` · ${x.word} ${this.signed(n + x.more)}`).join('');
@@ -393,7 +399,7 @@ export class CharacterSheets {
   // The skills the member brings, where each comes from, and what a check on it adds.
   static skills(catalog: ItemCatalog, c: Creature): SkillRow[] {
     return Object.entries(CharacterFacts.given.skills())
-      .filter(([id]) => this.theirs(catalog, c, id) || this.raised(c, id))
+      .filter(([id]) => PartyCapabilities.canAttempt(c, id) && (this.theirs(catalog, c, id) || this.raised(c, id)))
       .map(([id, s]) => ({ id, name: s.name, text: s.description,
         from: this.theirs(catalog, c, id) ? this.from(c, id) : 'untrained',
         ...s.means ? { means: true } : {}, ...Checks.automatic(c, id) ? { sure: true as const } : {},
@@ -407,6 +413,8 @@ export class CharacterSheets {
       return perk ? 'perk' : 'sign';
     }
     if ((Callings.table()[c.classId ?? '']?.skills ?? []).includes(id)) { return 'calling'; }
+    const lends = c.state.conditions.find(s => Conditions.of(s.id)?.grants?.includes(id));
+    if (lends) { return Conditions.name(lends.id); }
     return Checks.automatic(c, id) ? 'perk' : 'gear';
   }
   private static theirs(catalog: ItemCatalog, c: Creature, id: string): boolean {

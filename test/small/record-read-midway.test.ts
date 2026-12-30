@@ -40,9 +40,12 @@ class Readings {
         ? Object.fromEntries(Object.entries(v).sort(([a], [b]) => a < b ? -1 : 1)) : v);
   }
   static of(c: Campaign): Record<string, string> {
-    const actor = c.playerActor!, all = { perceived: PlayerView.observe(c), chronicle: PlayerView.chronicle(c),
+    // The number a state of its travels is known by is no part of what they are: no two companies' are ever one
+    // (VisitedPlaces.upTo).
+    const actor = c.playerActor!, visited = { ...VisitedPlaces.account(c, actor), version: undefined };
+    const all = { perceived: PlayerView.observe(c), chronicle: PlayerView.chronicle(c),
       screen: ScreenModel.build(c), recall: CompanyRecall.of(c), again: LedAgain.of(c), spent: Spent.here(c, c.elapsed),
-      visited: VisitedPlaces.account(c, actor), seen: SeenPerceptions.of(c), ways: KnownWays.graph(c),
+      visited, seen: SeenPerceptions.of(c), ways: KnownWays.graph(c),
       plan: Itineraries.plan(c, 't__flutes') };
     return Object.fromEntries(Object.entries(all).map(([k, v]) => [k, this.said(v)]));
   }

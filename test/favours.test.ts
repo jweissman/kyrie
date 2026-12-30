@@ -19,7 +19,7 @@ class Country {
   // The lines a generated country stages its favours by (data/generation/scenes/fellows.kyrt), as they are written.
   static readonly drawn = KyrTemplates.group(RegionFellows.template, 'favours', {}, 'fellows').join('\n');
   static start(stages: string, seed = 'a', packages: string[] = []): Promise<Tiny> {
-    return Tiny.start(`Place inn "the inn" is room. Place green "the green" is room outdoors.
+    return Tiny.start(`Place inn "the inn" is room indoors. Place green "the green" is room outdoors.
   Place moor "the moor" is room outdoors. Place mine "the mine" is room.
   Passage door "the door" is path between inn and green taking 1 minute.
   Passage lane "the lane" is path between green and moor taking 10 minutes.
@@ -385,4 +385,18 @@ describe('what is asked, below, where something goes about', () => {
     expect(rows(led(cand('rest', 360, 'roused'), cand('stay', 120, 'roused'), cand('leave', 0)))[0])
       .toEqual(['stay', true]);
   });
+});
+describe('a favour wanted by a night', () => {
+  // The ladder was offered at ten to eight the next morning, for an uncle due over the hill the night before, and
+  // nothing more was heard of him (OR-13626).
+  it('is not asked once the night has gone, and word comes by day to whoever slept indoors', async () => {
+    const t = await Country.asked('dark-lamp'), ladder = 'Go out and hold the ladder for Hob Ware';
+    await t.play('To the green', 'To the inn');
+    expect(t.journey.offers(ladder)).toBe(true);
+    await t.play(...Country.hours(24));
+    expect(t.journey.latest).not.toContain('goes home to bury him');
+    expect(t.journey.offers(ladder)).toBe(false);
+    await t.play('To the green');
+    expect(t.journey.latest).toContain('goes home to bury him');
+  }, 30_000);
 });

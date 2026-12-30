@@ -28,7 +28,7 @@ describe('what the beast of the crypt had of the church\'s', () => {
   });
   it('is a thing that lies there, wherever the page says that one does', () => {
     const had = TinyCrypt.sections('foe').filter(x => KyrTemplates.said([x], 'lost').length);
-    expect(had.map(x => x.option)).toEqual(['cat', 'spider', 'owl']);
+    expect(had.map(x => x.option)).toEqual(['kite', 'spider', 'owl']);
     for (const { lines } of had) {
       for (const made of ['Item {t}_crypt_lost ', 'Observe {t}_crypt_bones_lost ']) {
         expect(lines.filter(l => l.includes(made)).length).toBe(1);

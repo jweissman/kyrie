@@ -1,3 +1,5 @@
+import { armedAndRisen, fireElementals, summonedBreeds, provedEnhancementsAndRestoration, provedVersions,
+  venomousBreeds } from './support/srd-proofs';
 import { describe, expect, it } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { Canon } from '../src/canon/canon';
@@ -17,21 +19,42 @@ import { SrdSchool } from '../scripts/srd-school';
 // The SRD fidelity census (doc/architecture/mission-21/rules/srd-fidelity.md) read from the catalog alone: the page is
 // what scripts/srd-fidelity.ts writes from it (regenerate it after a catalog edit), its verdicts are the catalog's,
 // and the concordance names only what there is. The encounters are kept (scripts/srd-fidelity.ts --encounters).
-const provedEnhancementsAndRestoration = [
-  'bulls_strength', 'cats_grace', 'cats_grace_mass', 'eagles_splendor',
-  'foxs_cunning', 'foxs_cunning_mass', 'owls_wisdom', 'cure_light_mass',
-  'cure_moderate_mass', 'cure_serious_mass', 'cure_critical_mass', 'dispel_magic',
-  'divine_power', 'resurrect',
-];
-const venomousBreeds = [
-  'centipede/tiny_centipede', 'centipede/small_centipede', 'centipede/large_centipede',
-  'centipede/huge_centipede', 'centipede/gargantuan_centipede', 'centipede/colossal_centipede',
-  'spider/tiny_spider', 'spider/medium_spider', 'spider/large_spider',
-  'spider/huge_spider', 'spider/gargantuan_spider', 'spider/colossal_spider',
-  'snake/tiny_viper', 'snake/small_viper', 'snake/medium_viper',
-  'snake/large_viper', 'snake/huge_viper',
-];
 const kept = JSON.parse(readFileSync('data/sources/srd35/encounters.json', 'utf8')) as Encounters;
+it('distinguishes held patterns from independent recovery rolls in the manifest', () => {
+  const records = SrdManifest.entries();
+  for (const id of ['hypnotic-pattern', 'rainbow-pattern']) {
+    const pattern = records.find(r => r.id === id)!;
+    expect(pattern.grade).toBe('E3');
+    expect(pattern.missing).not.toContain('duration.concentration');
+  }
+  expect(records.find(r => r.id === 'scintillating-pattern')!.missing).toContain('duration.concentration');
+});
+
+it('counts both wizard-only titles in the appropriate book and task totals', () => {
+  const book = SrdManifest.wizard();
+  for (const [id, level] of [['mnemonic-enhancer', 4], ['mages-lucubration', 6]] as const) {
+    expect(book[level]!.mapped).toContain(id);
+    expect(SpellFidelity.listed(SrdManifest.spells[id]!, 'divine')).toBeUndefined();
+  }
+  expect(book.reduce((sum, row) => sum + row.total, 0)).toBe(377);
+});
+
+it('tracks every mapped version that still needs a correction, conversion or proof', () => {
+  const entries = SrdManifest.entries(), rows = SpellFidelity.rows();
+  expect(entries).toHaveLength(605);
+  const strictTitles = entries.filter(e => e.grade === 'E3' && !e.differences?.length && !e.converted?.length);
+  expect(strictTitles.length).toBeGreaterThanOrEqual(269);
+  expect(strictTitles.filter(e => !e.pendingVariants?.length).length).toBeGreaterThanOrEqual(238);
+  for (const e of entries.filter(e => e.mapped)) {
+    const versions = rows.filter(r => r.srd === e.id);
+    const strict = versions.filter(r => r.grades.identity === 'proved'
+      && [...SpellFidelity.structural, ...SpellFidelity.resolution].every(k =>
+        r[k].verdict === 'exact' || r[k].verdict === 'n/a'));
+    expect(e.pendingVariants).toEqual(versions.filter(r => !strict.includes(r)).map(r => r.id));
+    if (strict.length) { expect(strict.map(r => r.id)).toContain(e.mapped!); }
+  }
+});
+
 describe('the SRD fidelity census', () => {
   it('counts travellers together and reads a limit on object size as one target', () => {
     for (const [id, key] of [['word_of_recall', 'word-of-recall'], ['greater_teleport', 'teleport-greater']] as const) {
@@ -47,8 +70,8 @@ describe('the SRD fidelity census', () => {
     expect(report.total).toBe(81);
     expect(Object.values(report.counts).reduce((sum, count) => sum + count, 0)).toBe(report.total);
     expect(report.entries.find(entry => entry.id === 'sound-burst')).toMatchObject({ grade: 'E3' });
-    expect(report.entries.find(entry => entry.id === 'scorching-ray')).toMatchObject({ grade: 'E1',
-      variants: [{ id: 'scorching_ray', executable: true, differences: [{ field: 'target' }] }] });
+    expect(report.entries.find(entry => entry.id === 'scorching-ray')).toMatchObject({ grade: 'E3',
+      variants: [{ id: 'scorching_ray', executable: true, differences: [] }] });
     expect(report.entries.find(entry => entry.id === 'wall-of-force')?.missing).toContain('effect.create');
     expect(() => SrdSchool.report('not-a-school')).toThrow('Unknown or empty SRD school');
   });
@@ -99,23 +122,22 @@ describe('the SRD fidelity census', () => {
     expect(records.find(r => r.id === 'power-word-kill')).toMatchObject({ mapped: 'power_word_kill', differences: [] });
     expect(records.find(r => r.id === 'aid')).toMatchObject({ grade: 'E3', differences: [] });
     expect(records.find(r => r.id === 'barkskin')).toMatchObject({ grade: 'E3', differences: ['level'] });
-    expect(records.find(r => r.id === 'bears-endurance')).toMatchObject({
-      grade: 'E1', differences: expect.arrayContaining(['save', 'dc']) });
+    expect(records.find(r => r.id === 'bears-endurance')).toMatchObject({ grade: 'E3', differences: [] });
+    expect(records.find(r => r.id === 'bears-endurance-mass')).toMatchObject({
+      grade: 'E3', differences: [] });
     expect(records.find(r => r.id === 'dispel-magic'))
       .toMatchObject({ grade: 'E3', mapped: 'dispel_magic', missing: [] });
     expect(records.find(r => r.id === 'protection-from-evil'))
       .toMatchObject({ grade: 'E3', mapped: 'protection_from_evil' });
     expect(records.find(r => r.id === 'color-spray'))
       .toMatchObject({ grade: 'E3', mapped: 'color_spray', missing: [] });
-    expect(records.find(r => r.id === 'scorching-ray')).toMatchObject({ grade: 'E1', mapped: 'scorching_ray' });
+    expect(records.find(r => r.id === 'scorching-ray')).toMatchObject({ grade: 'E3', mapped: 'scorching_ray' });
     expect(records.find(r => r.id === 'sound-burst')).toMatchObject({ grade: 'E3', mapped: 'sound_burst' });
     expect(records.find(r => r.id === 'dispel-magic-greater')?.missing).toEqual([]);
     expect(records.find(r => r.id === 'antimagic-field')?.missing).toContain('effect.suppress');
     expect(records.find(r => r.id === 'mages-disjunction')?.missing).toContain('effect.dispel.item');
-    expect(records.find(r => r.id === 'true-resurrection'))
-      .toMatchObject({ grade: 'E3', mapped: 'true_resurrection', missing: [] });
-    expect(records.find(r => r.id === 'heal-mass'))
-      .toMatchObject({ grade: 'E3', mapped: 'mass_heal', missing: [] });
+    expect(records.find(r => r.id === 'true-resurrection')).toMatchObject({ grade: 'E3', mapped: 'true_resurrection', missing: [] });
+    expect(records.find(r => r.id === 'heal-mass')).toMatchObject({ grade: 'E3', mapped: 'mass_heal', missing: [] });
     expect(new Content('spell:fireball').generate('srd_spell_record', { id: 'fireball' }))
       .toMatchObject({ id: 'fireball', family: 'damage', mapped: 'fireball', grade: 'E3' });
     expect(new Content('spell:local-fireball').generate('local_spell_record', { id: 'fireball' }))
@@ -123,28 +145,38 @@ describe('the SRD fidelity census', () => {
   });
   it('distinguishes a missing cleric lesson from a missing spell', () => {
     const prayers = SrdManifest.book('divine');
-    expect(prayers[3]!.mapped).toContain('contagion');
+    expect(prayers.flatMap(r => r.strict).length).toBeGreaterThanOrEqual(103);
+    expect(prayers[3]!.mapped).toEqual(expect.arrayContaining(['contagion', 'glyph-of-warding']));
     expect(prayers[5]!.mapped).toContain('plane-shift');
-    expect(prayers[9]!.mapped).toContain('miracle');
-    expect(prayers[3]!.elsewhere).toContain('glyph-of-warding');
-    expect(prayers.flatMap(r => r.elsewhere).every(id => prayers.some(r => r.gaps.includes(id)))).toBe(true);
+    expect(prayers.flatMap(r => r.mapped).length).toBeGreaterThanOrEqual(161);
+    expect(prayers[9]).toMatchObject({ mapped: expect.arrayContaining(['miracle']), gaps: [] });
+    expect(prayers.flatMap(r => r.elsewhere)).toEqual([]);
     expect(SrdManifest.wizard()[9]!.mapped).not.toContain('miracle');
   });
   it('gives each unmapped SRD title one primary task and counts each list overlap once', () => {
     const entries = SrdManifest.entries(), work = SrdManifest.work(entries);
     const byLevel = SrdManifest.wizard();
-    expect(byLevel.map(r => r.total)).toEqual([19, 42, 50, 45, 40, 43, 42, 35, 35, 24]);
-    expect(byLevel.flatMap(r => r.mapped).length).toBeGreaterThanOrEqual(189);
+    expect(byLevel.map(r => r.total)).toEqual([19, 42, 50, 45, 41, 43, 43, 35, 35, 24]);
+    expect(byLevel.flatMap(r => r.mapped).length).toBeGreaterThanOrEqual(305);
+    expect(byLevel.flatMap(r => r.strict).length).toBeGreaterThanOrEqual(219);
+    for (const row of byLevel) {
+      expect([...row.strict, ...row.review].sort()).toEqual([...row.mapped].sort());
+    }
+    expect(byLevel[0]!.strict).toContain('arcane-mark');
+    expect(byLevel[0]!.review).toContain('detect-magic');
+    expect(byLevel[4]!.strict).toContain('mnemonic-enhancer');
+    expect(byLevel[6]!.strict).toContain('mages-lucubration');
+
     expect(byLevel[3]!.mapped).toContain('vampiric-touch');
     expect(SpellFidelity.row('scare', 'scare').target).toMatchObject({ ours: 'several', theirs: 'several' });
     expect(byLevel.flatMap(r => r.gaps).every(k => !byLevel.some(r => r.mapped.includes(k)))).toBe(true);
     const gaps = entries.filter(r => r.grade === 'E0').map(r => r.id);
     expect(work.flatMap(r => r.spells).sort()).toEqual(gaps.sort());
-    const wizard = gaps.filter(id => 'Sor/Wiz' in SrdManifest.spells[id]!.levels);
+    const wizard = gaps.filter(id => ['Sor/Wiz', 'Wiz'].some(k => k in SrdManifest.spells[id]!.levels));
     const cleric = gaps.filter(id => 'Clr' in SrdManifest.spells[id]!.levels);
     expect(work.reduce((n, r) => n + r.core, 0)).toBe(new Set([...wizard, ...cleric]).size);
     expect(work.reduce((n, r) => n + r.high, 0)).toBe(gaps.filter(id => Object.entries(SrdManifest.spells[id]!.levels)
-      .some(([list, level]) => ['Sor/Wiz', 'Clr'].includes(list) && level >= 7)).length);
+      .some(([list, level]) => ['Sor/Wiz', 'Wiz', 'Clr'].includes(list) && level >= 7)).length);
     expect(entries.filter(r => r.grade !== 'E0' && r.path)).toEqual([]);
     expect(entries.find(r => r.id === 'acid-fog')).toMatchObject({ grade: 'E3', missing: [] });
     expect(entries.find(r => r.id === 'stinking-cloud')?.missing).not.toContain('area.exposure');
@@ -153,6 +185,9 @@ describe('the SRD fidelity census', () => {
     expect(SrdManifest.work(entries.map(e => e === next ? { ...e, grade: 'E1' } : e))
       .flatMap(r => r.spells)).not.toContain(next.id);
   });
+});
+
+describe('SRD fidelity reports', () => {
   it('grades all four mapped mass cures through existing effects', () => {
     expect(SrdManifest.main([])).toBe(0);
     const records = JSON.parse(readFileSync('doc/architecture/mission-21/rules/srd-manifest.json', 'utf8')) as {
@@ -274,6 +309,25 @@ describe('SRD fidelity rows', () => {
 });
 
 describe('multi-part SRD spell resolution', () => {
+  it('counts each source title once across lessons and versions', () => {
+    const entries = SrdManifest.entries(), schools = SrdManifest.schools(entries, 'school');
+    expect(schools.reduce((n, r) => n + r.total, 0)).toBe(entries.length);
+    for (const row of schools) {
+      expect(row.missing + row.repair + row.proof + row.proved).toBe(row.total);
+      expect(row.aligned).toBeLessThanOrEqual(row.proved);
+    }
+    const travel = SrdManifest.schools(entries, 'subschool').find(r => r.name === 'teleportation')!;
+    expect(travel.total).toBe(11);
+    expect(travel.proved).toBeGreaterThanOrEqual(4);
+  });
+  it('separates an instantaneous cast from the lasting condition it leaves', () => {
+    for (const id of ['insanity', 'feeblemind', 'waves_of_fatigue', 'holy', 'greater_shout']) {
+      const a = Canon.abilities[id]!, key = SpellFidelity.map[id]!;
+      expect(SpellFidelity.row(id, key).duration).toEqual({ verdict: 'exact', ours: 'instant', theirs: 'instant' });
+      const lasting = { ...a, spell: { ...a.spell!, instantaneous: undefined } };
+      expect(SpellFidelity.row(id, key, lasting).duration.verdict).toBe('differs');
+    }
+  });
   it('rejects a lost meteor, a weaker explosion and a gap in the power word table', () => {
     const swarm = structuredClone(Canon.abilities.meteor_swarm!);
     const read = () => SpellFidelity.row('meteor_swarm', 'meteor-swarm', swarm);
@@ -321,7 +375,7 @@ describe('SRD durations and resolution grades', () => {
     expect(cloudkill.level).toEqual({ verdict: 'differs', ours: '5', theirs: 'not on Clr list' });
     expect(cloudkill.dc).toEqual({ verdict: 'differs', ours: '18', theirs: 'not on Clr list' });
     expect(SpellFidelity.row('augury', 'augury').level)
-      .toEqual({ verdict: 'differs', ours: '2', theirs: 'not on Sor/Wiz list' });
+      .toEqual({ verdict: 'differs', ours: '2', theirs: 'not on wizard list' });
     expect(SpellFidelity.row('life_drain', 'vampiric-touch').level)
       .toEqual({ verdict: 'differs', ours: '3', theirs: 'not on Clr list' });
     expect(SpellFidelity.row('barkskin', 'barkskin').level)
@@ -366,8 +420,8 @@ describe('SRD durations and resolution grades', () => {
     // 42, 44, 45, 48 to 50, 52, 55 and 58, and the Inflict Wounds family.
     expect(rows.filter(r => r.grades.identity === 'proved').map(r => r.id).sort()).toEqual(['acid_arrow', 'acid_splash', 'armor', 'barkskin', 'bless', 'blur',
       ...['five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'].map(n => 'chimera/' + n + '_headed_hydra'),
-      'aid', 'false_life', 'charm', 'charm_monster', 'dominate_person', 'daze_monster', 'fear_cone', 'silence_divine',
-      ...provedEnhancementsAndRestoration, ...venomousBreeds, 'monkey/ape', 'monkey/baboon', 'lizard/monitor',
+      ...provedVersions, 'charm', 'charm_monster', 'dominate_person', 'daze_monster', 'fear_cone', 'silence_divine',
+      ...provedEnhancementsAndRestoration, ...venomousBreeds, ...armedAndRisen, ...summonedBreeds, ...fireElementals, 'monkey/ape', 'monkey/baboon', 'lizard/monitor',
       'lesser_planar_binding', 'planar_binding', 'greater_planar_binding', 'prying_eyes',
       'greater_prying_eyes', 'arcane_sight', 'greater_arcane_sight', 'astral_projection',
       'soul_bind', 'trap_the_soul', 'statue', 'reverse_gravity',
@@ -389,7 +443,7 @@ describe('SRD durations and resolution grades', () => {
       'enlarge_person', 'entangle', 'entropic_shield', 'fireball', 'flesh_to_stone', 'haste', 'hold_animal', 'hold_person', 'horrid_wilting',
       'horrid_wilting_ocean', 'inflict_critical_wounds', 'inflict_critical_wounds_mass', 'inflict_light_wounds',
       'inflict_light_wounds_mass', 'inflict_minor_wounds', 'inflict_moderate_wounds', 'inflict_moderate_wounds_mass',
-      'inflict_serious_wounds', 'inflict_serious_wounds_mass', 'invisibility_greater', 'life_drain', 'lightning_bolt', 'magic_circle_chaos', 'magic_missile', 'mass_curse', 'mirror_image', 'obscuring_mist_divine', 'paralyzing_touch', 'polar_ray', 'protection_from_chaos', 'protection_from_chaos_arcane', 'protection_from_evil', 'protection_from_evil_arcane', 'protection_from_good', 'protection_from_good_arcane', 'protection_from_law', 'protection_from_law_arcane', 'rat/cellar', 'rat/great', 'rat/midden', 'ray_of_frost', 'remove_blindness_deafness', 'remove_fear', 'resist_fire',
+      'inflict_serious_wounds', 'inflict_serious_wounds_mass', 'invisibility', 'invisibility_divine', 'invisibility_greater', 'life_drain', 'lightning_bolt', 'magic_circle_chaos', 'magic_missile', 'mass_curse', 'mirror_image', 'obscuring_mist_divine', 'paralyzing_touch', 'polar_ray', 'protection_from_chaos', 'protection_from_chaos_arcane', 'protection_from_evil', 'protection_from_evil_arcane', 'protection_from_good', 'protection_from_good_arcane', 'protection_from_law', 'protection_from_law_arcane', 'rat/cellar', 'rat/great', 'rat/midden', 'ray_of_frost', 'remove_blindness_deafness', 'remove_fear', 'resist_fire',
       'scorching_ray', 'shield', 'shocking_grasp', 'silent_image', 'sleep', 'sound_burst', 'terror', 'true_resurrection', 'true_strike', 'wail_of_the_banshee',
       'wail_of_the_banshee_death', 'weakness',
       'hold_monster', 'hold_monster_law', 'hold_monster_mass', 'hold_person_arcane',
@@ -409,9 +463,9 @@ describe('SRD durations and resolution grades', () => {
       'summon_monster_vi', 'summon_monster_vi_divine', 'summon_monster_vii', 'summon_monster_vii_divine',
       'blasphemy', 'dictum', 'holy', 'word_of_chaos',
       'energy_drain_spell', 'energy_drain_divine', 'destruction', 'greater_dispel_magic',
-      'freezing_sphere', 'bears_endurance_arcane', 'bears_endurance_mass_arcane', 'iron_body',
+      'freezing_sphere', 'nightmare_arcane', 'bears_endurance', 'bears_endurance_arcane', 'bears_endurance_mass_arcane', 'iron_body',
       'irresistible_dance', 'freedom', 'waves_of_fatigue', 'waves_of_exhaustion',
-      'regenerate',
+      'regenerate', 'death_ward', 'heroism', 'greater_heroism', 'protection_from_fire', 'resistance',
       'earthquake', 'earthquake_divine', 'sunburst_arcane', 'fire_shield', 'interposing_hand', 'crushing_hand',
       'shatter', 'conjure_light', 'create_darkness_arcane',
       'blink', 'bulls_strength_arcane', 'circle_of_death',

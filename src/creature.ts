@@ -20,10 +20,14 @@ export interface ConditionInstance {
   by?: string; barrier?: number; absorbs?: Record<string, number>; tempHp?: number; images?: number;
   waits?: boolean; dispellable?: true; casterLevel?: number;
   dispelGroup?: string;
+  // The spell that lets its caster keep choosing a body until this very condition ends.
+  shapechange?: string;
+  disbelief?: { difficulty: number; seen: string[]; pierced: string[] };
   // A physical grip depends on the continued presence of the creature named by "by".
   grapple?: true;
   // What it was laid with, its caster's throw (see ConditionAmount).
   amount?: number;
+  recalled?: string[];
   // The save its holder makes again on each turn it loses to it, a success ending it (see ShakingOff).
   again?: { kind: string; difficulty: number };
   // An ability check spends the turn and has neither save bonuses nor a limit on successes.
@@ -62,6 +66,7 @@ export interface Creature {
   state: {
     hp: number; mana: number; gold: number; experience: number; slots?: number[];
     // The spell prepared in each slot, by spell level, and those of them not yet cast (see Spellcasting).
+    spellHistory?: Record<string, number>;
     prepared?: string[][]; ready?: string[][];
     // What levels gained have still to be spent: developments (a point of a quality, or a skill), spells to learn,
     // feats to take. A development is counted as `qualities`, the name it had when a point was all it could be.

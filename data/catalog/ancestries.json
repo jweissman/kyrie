@@ -118,13 +118,14 @@
       },
       "traits": [
         "humanoid",
+        "darkvision",
         "sturdy",
         "tough"
       ],
       "source": {
         "orsino": "ancestry:dwarf",
         "fidelity": "adapted",
-        "notes": "Orsino occupation options and forbidden traits; its racial traits and humanoid are given at birth, as in the pc template. Kyr adds the commoner, which is open to every ancestry. Its attributes are the SRD 5.1 dwarf, its hill dwarf: +2 Constitution, +1 Wisdom (28 November: SRD-accurate, the peoples' wheel, doc/design/direction-2026-11-28-peoples.md (archived: docs-prune-2026-12-28))."
+        "notes": "Darkvision in combat from srd35/monsters.json (dwarf-1st-level-warrior). Orsino occupation options and forbidden traits; its racial traits and humanoid are given at birth, as in the pc template. Kyr adds the commoner, which is open to every ancestry. Its attributes are the SRD 5.1 dwarf, its hill dwarf: +2 Constitution, +1 Wisdom (28 November: SRD-accurate, the peoples' wheel, doc/design/direction-2026-11-28-peoples.md (archived: docs-prune-2026-12-28))."
       }
     },
     "goblin": {
@@ -156,12 +157,13 @@
         "charisma": -2
       },
       "traits": [
-        "humanoid"
+        "humanoid",
+        "darkvision"
       ],
       "source": {
         "orsino": "ancestry:goblin",
-        "fidelity": "faithful",
-        "notes": "Orsino racialModifier attributes, occupation options and forbidden traits; its racial traits and humanoid are given at birth, as in the pc template. Kyr adds the commoner, which is open to every ancestry. Orsino marks goblins evil and not a player race."
+        "fidelity": "adapted",
+        "notes": "Darkvision in combat from srd35/monsters.json (goblin). Orsino racialModifier attributes, occupation options and forbidden traits; its racial traits and humanoid are given at birth, as in the pc template. Kyr adds the commoner, which is open to every ancestry. Orsino marks goblins evil and not a player race."
       }
     },
     "gnoll": {
@@ -195,13 +197,14 @@
       },
       "traits": [
         "humanoid",
+        "darkvision",
         "tough",
         "resilient"
       ],
       "source": {
         "orsino": "ancestry:gnoll",
-        "fidelity": "faithful",
-        "notes": "Orsino racialModifier attributes, occupation options and racial traits (tough, resilient); humanoid is given at birth, as in the pc template. Kyr adds the commoner, which is open to every ancestry. Gnolls are people with varied lives; some raiding packs move into a first dungeon's way in once its first dwellers are dealt with (OR-1236)."
+        "fidelity": "adapted",
+        "notes": "Darkvision in combat from srd35/monsters.json (gnoll). Orsino racialModifier attributes, occupation options and racial traits (tough, resilient); humanoid is given at birth, as in the pc template. Kyr adds the commoner, which is open to every ancestry. Gnolls are people with varied lives; some raiding packs move into a first dungeon's way in once its first dwellers are dealt with (OR-1236)."
       }
     },
     "glimmerkin": {
@@ -686,6 +689,7 @@
       },
       "traits": [
         "humanoid",
+        "darkvision",
         "tough",
         "fierce"
       ],
@@ -694,7 +698,7 @@
         "srd35": "monster:minotaur",
         "fidelity": "adapted",
         "conversion": "srd35-westernesse-v1",
-        "notes": "Kyr's keepers of difficult ways, met in the long campaign's hall of angles. The SRD minotaur's +8 Strength, +4 Constitution, -4 Intelligence and -2 Charisma, halved to this scale; its charge is the warrior's. A people rather than a catalogued monster until a minotaur is painted (every monster is painted by its own picture). Not a player ancestry."
+        "notes": "Darkvision in combat from srd35/monsters.json (minotaur). Kyr's keepers of difficult ways, met in the long campaign's hall of angles. The SRD minotaur's +8 Strength, +4 Constitution, -4 Intelligence and -2 Charisma, halved to this scale; its charge is the warrior's. A people rather than a catalogued monster until a minotaur is painted (every monster is painted by its own picture). Not a player ancestry."
       }
     },
     "ogre": {
@@ -729,6 +733,7 @@
       },
       "traits": [
         "humanoid",
+        "darkvision",
         "tough",
         "fierce"
       ],
@@ -737,7 +742,7 @@
         "srd35": "monster:ogre",
         "fidelity": "adapted",
         "conversion": "srd35-westernesse-v1",
-        "notes": "Its hide is the SRD's +5 natural armour halved and rounded down to +2 (srd35-westernesse-v1). The SRD ogre's +10 Strength, +4 Constitution, -4 Intelligence and -4 Charisma, halved to this scale, without its -2 Dexterity: the owner, 28 November, 'swift, vengeful, and deadly'. Not a player ancestry. Its homeland is the waste (the peoples' wheel, doc/design/direction-2026-11-28-peoples.md (archived: docs-prune-2026-12-28))."
+        "notes": "Darkvision in combat from srd35/monsters.json (ogre). Its hide is the SRD's +5 natural armour halved and rounded down to +2 (srd35-westernesse-v1). The SRD ogre's +10 Strength, +4 Constitution, -4 Intelligence and -4 Charisma, halved to this scale, without its -2 Dexterity: the owner, 28 November, 'swift, vengeful, and deadly'. Not a player ancestry. Its homeland is the waste (the peoples' wheel, doc/design/direction-2026-11-28-peoples.md (archived: docs-prune-2026-12-28))."
       }
     },
     "merfolk": {
@@ -855,6 +860,7 @@
       },
       "traits": [
         "humanoid",
+        "darkvision",
         "inventive"
       ],
       "source": {
@@ -862,7 +868,7 @@
         "srd35": "monster:kobold",
         "fidelity": "adapted",
         "conversion": "srd35-westernesse-v1",
-        "notes": "The SRD kobold's -4 Strength, +2 Dexterity and -2 Constitution, halved to this scale; its trapmaking is the inventive lineage. Not a player ancestry. Its homeland is the desert, its own the Sand kobolds (the peoples' wheel, doc/design/direction-2026-11-28-peoples.md (archived: docs-prune-2026-12-28))."
+        "notes": "Darkvision in combat from srd35/monsters.json (kobold-1st-level-warrior). The SRD kobold's -4 Strength, +2 Dexterity and -2 Constitution, halved to this scale; its trapmaking is the inventive lineage. Not a player ancestry. Its homeland is the desert, its own the Sand kobolds (the peoples' wheel, doc/design/direction-2026-11-28-peoples.md (archived: docs-prune-2026-12-28))."
       }
     },
     "troll": {
@@ -896,6 +902,7 @@
       },
       "traits": [
         "humanoid",
+        "darkvision",
         "tough",
         "rises_again"
       ],
@@ -904,7 +911,7 @@
         "srd35": "monster:troll",
         "fidelity": "adapted",
         "conversion": "srd35-westernesse-v1",
-        "notes": "Its hide is the SRD's +5 natural armour halved and rounded down to +2 (srd35-westernesse-v1). The SRD troll's +12 Strength, +4 Dexterity, +12 Constitution, -4 Intelligence, -2 Wisdom and -4 Charisma, halved to this scale; its regeneration is Rises Again until fire and acid are modelled. Not a player ancestry. Its homeland is the woodland, its own the Wood trolls (the peoples' wheel, doc/design/direction-2026-11-28-peoples.md (archived: docs-prune-2026-12-28))."
+        "notes": "Darkvision in combat from srd35/monsters.json (troll). Its hide is the SRD's +5 natural armour halved and rounded down to +2 (srd35-westernesse-v1). The SRD troll's +12 Strength, +4 Dexterity, +12 Constitution, -4 Intelligence, -2 Wisdom and -4 Charisma, halved to this scale; its regeneration is Rises Again until fire and acid are modelled. Not a player ancestry. Its homeland is the woodland, its own the Wood trolls (the peoples' wheel, doc/design/direction-2026-11-28-peoples.md (archived: docs-prune-2026-12-28))."
       }
     }
   }

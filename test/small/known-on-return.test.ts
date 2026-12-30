@@ -24,6 +24,7 @@ const world = `
   Observe yard_scene at yard when true "A muddy yard, and a gate in the hedge.".
   Observe shed_scene at shed when true "A shed of tarred planks.".
   Person pack "the wolves" at shed { Role "a pair of wolves". Species wolf. Numbers 2. Level 1. Temperament territorial. Lair shed. }
+  Person still_one "the still one" at shed { Role "a dead man". Species zombie. Level 1. Temperament territorial. Lair shed. }
   Goal false.`;
 describe('what a company knows, come back to', () => {
   it('is not said again: a trap it made safe, nor how a creature it has met looks', async () => {
@@ -33,16 +34,72 @@ describe('what a company knows, come back to', () => {
     await t.perform('go(t__gate,t__shed)');
     // Nor told with the first room beyond, as if it had been done in there (OR-12989).
     expect([...t.leaf.situation, ...t.leaf.presence].join(' ')).not.toContain('tripwire');
-    expect(t.glance.life?.text).toMatch(/^The wolves are here, each /);
+    expect(t.glance.life?.text).toMatch(/^The wolves are here, each .*The still one is here: a zombie\.$/);
     await t.perform('go(t__gate,t__yard)');
     expect(t.glance.changed).toEqual([]);
     await t.perform('go(t__gate,t__shed)');
+    expect(t.glance.sight?.text).toBe('A shed of tarred planks.');
     // Known, they are only said to be there, by the warning they give (Introduced.warned), told once on the page.
     expect(t.glance.life).toMatchObject({ danger: true });
-    expect(t.glance.life!.text).toMatch(/^The wolves [^,]*\. Stay, and in .* they will be on you\.$/);
+    expect(t.glance.life!.text).toBe('The wolves would still have you gone.');
     expect(t.leaf.glanced?.unsaid).toContain(t.glance.life!.text);
+    expect(t.leaf.exchange!.lines.at(-1)!.text)
+      .toMatch(/^The still one [^,]*\. Stay, and in .* they will be on you\.$/);
+    // Come back to again that day, each sentence of it recalled already, the place is told by what is there (OR-11250).
+    await t.perform('go(t__gate,t__yard)'); await t.perform('go(t__gate,t__shed)');
+    expect(t.glance.sight).toBeUndefined();
+    expect(t.leaf.situation).toEqual([]);
     const { situation, presence, changed } = t.look().leaf;
     expect([...situation, ...presence, ...changed].join(' ')).toContain('The tripwire is made safe.');
+  });
+  // Till 30 December only for that day: a third expedition read the second's rooms over, word for word (OR-13698).
+  it('is known well from then on, another day as on that one', async () => {
+    const t = await Tiny.start(`
+      Place yard "the yard" is room outdoors.
+      Place barn "the barn" is room indoors.
+      Passage gate "the gate" is path between yard and barn.
+      Observe yard_scene at yard when true "A muddy yard.".
+      Observe barn_scene at barn when true "A barn with half a roof. Swallows go in and out by the gable.".
+      Company party "You" of 1 at yard.
+      Goal false.`, { horizon: ['needs', 'inhabitants'], party: [{ name: 'Tam', raceId: 'human', classId: 'thief' }] });
+    const told = async () => {
+      await t.perform('go(t__gate,t__barn)');
+      const said = t.leaf.situation.join(' ');
+      await t.perform('go(t__gate,t__yard)');
+      return said;
+    };
+    const first = await told(), again = [await told(), await told()];
+    await t.play('Wait until dark', 'Wait until first light');
+    expect([first, ...again, await told()]).toEqual(['A barn with half a roof. Swallows go in and out by the gable.',
+      'A barn with half a roof.', 'Swallows go in and out by the gable.', '']);
+  });
+  // One band moving at the stair foot had been told anew in each of the three rooms beside it (OR-11250).
+  it('is not told a sound again that day in the next place it is heard from', async () => {
+    const sound = 'Something is moving in the barn. It stops when you stop.';
+    const t = await Tiny.start(`
+      Place lane "the lane" is room outdoors.
+      Place yard "the yard" is room outdoors.
+      Passage gate "the gate" is path between lane and yard.
+      Place loft "the loft" is room outdoors.
+      Passage steps "the steps" is path between lane and loft.
+      Company party "You" of 1 at lane.
+      Entity stir: fact "something is moving".
+      Observe lane_scene at lane when true "A lane between hedges.".
+      Observe yard_scene at yard when true "A muddy yard.".
+      Observe lane_stir at lane as sound when established(stir) "${sound}".
+      Observe yard_stir at yard as sound when established(stir) "${sound}".
+      Observe loft_stir at loft as sound when established(stir) "${sound}".
+      Goal false.`, { horizon: ['inhabitants'], party: [{ name: 'Tam', raceId: 'human', classId: 'thief' }] });
+    await t.perform('go(t__gate,t__yard)'); await t.perform('go(t__gate,t__lane)');
+    t.campaign.commitWorld(t.world.apply([{ kind: 'assert', call: ModuleWriter.call('established', 't__stir') }]));
+    const told = async (to: string, by = 'gate') => {
+      await t.perform(`go(t__${by},t__${to})`);
+      return [t.glance.life?.text, ...t.glance.changed].filter(x => x === sound).length;
+    };
+    expect([await told('yard'), await told('lane'), await told('yard')]).toEqual([1, 0, 0]);
+    // Nor in one never come to before (OR-13669).
+    await told('lane');
+    expect(await told('loft', 'steps')).toBe(0);
   });
   // The keeper's news, his word of who is not up from below and the card on the ladder had been nineteen clauses on one
   // return to Finnan's house: the card can wait, the news not.

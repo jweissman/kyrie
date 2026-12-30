@@ -4,4 +4,4 @@
 // the generators' folder may not import without closing a cycle (test/small/cycles).
 export { FileValues, ModuleSource, type PersonPart } from 'kyr-lang';
 export { ModuleWriter } from 'kyr-lang';
-export type { Change, Entity, Observation, ObservationView, Predicate } from 'kyr-lang';
+export type { Authored, Change, Entity, Observation, ObservationView, Predicate } from 'kyr-lang';

@@ -27,7 +27,7 @@ export class FirstHand {
   static serves(id: string): SpellUse[] {
     const a = Content.ability(id);
     if (!a) { return []; }
-    const guards = a.effects.some(e => FirstHand.guards(e));
+    const guards = a.effects.some(e => FirstHand.guards(e, a.spell?.willingAllies));
     return [...FirstHand.harm(a) > 0 ? ['attack' as const] : [], ...guards ? ['defence' as const] : [],
       ...!guards && (FirstHand.kept(id) || OutsideFight.hostile(id)) ? ['abroad' as const] : []];
   }
@@ -35,7 +35,16 @@ export class FirstHand {
   private static kept(id: string): boolean {
     // A weapon spell can be cast before a battle, but its benefit is confined to the fight.
     const effects = Content.ability(id)?.effects ?? [];
+    // A field ritual needs its own opportunity, such as a door to seal.
+    if (!effects.length) { return false; }
     return (OutsideFight.safe(id) && !effects.some(WeaponMagic.binds)) || effects.some(e => e.kind === 'try');
+  }
+  // Prefer a school spell opening an obstacle to a bonus on a check the company can already try.
+  private static field(id: string, school: string[]): number {
+    if (!this.kept(id)) { return 0; }
+    if (!school.includes(id)) { return 1; }
+    return Content.ability(id)?.effects.some(e => e.kind === 'apply' && Content.statuses[e.status]?.grants?.length)
+      ? 3 : 2;
   }
   // Whether it lends nothing but skills its caster has already (Comprehend Languages, to a mage, who knows the old
   // letters: the third of every abjurer's hand, and never once of use in it; OR-11120).
@@ -54,7 +63,7 @@ export class FirstHand {
     // loses if a spell of the school is available. Keep the original order for ties.
     const read = new Map([...from.open, ...known].map(id => [id, {
       uses: FirstHand.idle(id, from.skills ?? []) ? 0 : FirstHand.bits(id), blow: FirstHand.blow(id),
-      own: from.school.includes(id) ? 1 : 0, safe: FirstHand.kept(id) ? from.school.includes(id) ? 2 : 1 : 0,
+      own: from.school.includes(id) ? 1 : 0, safe: FirstHand.field(id, from.school),
       drawn: Expressions.seed(`${id}:${key}`) % 1000 }]));
     const has = known.reduce((n, id) => n | read.get(id)!.uses, 0);
     let best: string[] = [], most = -Infinity;
@@ -92,8 +101,9 @@ export class FirstHand {
       ? Amounts.mean(e.amount, FirstHand.first) : 0), 0);
   }
   private static readonly first = { level: 1, castingLevel: 1, castingScore: 12, bonusSpellDC: 0 };
-  private static guards(e: Effect): boolean {
-    if (e.kind !== 'apply' || !['self', 'ally', 'allies', 'party'].includes(e.target)) { return false; }
+  private static guards(e: Effect, willing = false): boolean {
+    if (e.kind !== 'apply' || !(willing && e.target === 'creature')
+      && !['self', 'ally', 'allies', 'party'].includes(e.target)) { return false; }
     const m = Content.statuses[e.status]?.modifiers;
     return !!m && ((m.ac ?? 0) < 0 || (m.force ?? 0) > 0 || (m.evasion ?? 0) > 0 || !!m.tempHp
       || !!m.concealment || !!m.barrier || !!m.absorbs || !!m.reduces);

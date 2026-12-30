@@ -1,10 +1,12 @@
+import { Volley } from './rules/volley';
 import { Metamagic } from './rules/metamagic';
+import { AbilityShape } from './rules/ability-shape';
 import { ApparentTime } from './apparent-time';
 import type { ArenaAbility } from 'kyr-lang';
 import type { ItemCatalog } from './item-catalog';
 import type { Command, Fighter } from './model';
 import type { BattleAbilities } from './battle-abilities';
-import { Effects } from './effects';
+import { Effects, type EffectContext } from './effects';
 import { Parley } from './parley';
 import { Summoning } from './summoning';
 import { HitDicePool } from './rules/hit-dice-pool';
@@ -20,7 +22,19 @@ export interface Standing { fighters: Fighter[]; catalog: ItemCatalog; departed:
 // second far more often than the first (whether each blow meant still can be struck, after every act), and had worked
 // out all a creature could do each time to answer it: a quarter of a forecast's fights (OR-10391).
 export class FightOptions {
-  constructor(private readonly kit: BattleAbilities) {}
+  // A creature acting at random (Orsino's randomActions) falls on one of the things it could do: never on getting away,
+  // which a mind gone astray does not happen into (a confused pike had fled the company that was killing it).
+  static impulse(actor: Fighter, commands: () => readonly Command[],
+    plain: (list: readonly Command[]) => readonly Command[], context: EffectContext) {
+    if (!Effects.modifiers(actor).randomActions) { return; }
+    const legal = commands().filter((c, _, all) => c.ability !== 'flee' || all.every(x => x.ability === 'flee'));
+    if (!legal.length) { return; }
+    const own = plain(legal);
+    const chosen = own[context.expressions!.number(`1d${own.length}`) - 1]!;
+    context.events.push({ type: 'random', turn: context.turn, actor: actor.id });
+    return chosen;
+  }
+  constructor(private readonly kit: BattleAbilities, private readonly areas?: { contains(id: string): boolean }) {}
   static control(f?: Fighter): boolean {
     if (!f) { return false; }
     const m = Effects.modifiers(f);
@@ -34,15 +48,24 @@ export class FightOptions {
   usable(actor: Fighter, at: Standing): ArenaAbility[] {
     // Orsino's pcTurn also offers every player-side combatant Wait and Flee.
     const forms = Metamagic.choices(actor);
+    if (actor.channel?.holding) { forms.push(Spellcasting.maintain); }
     if (Targeting.ethereal(actor)) { forms.push('return_to_matter'); }
     if (ApparentTime.held(actor)) {
       return this.kit.listed(actor.id, [...actor.abilities, ...forms, 'wait']).filter(a =>
-        FightOptions.ready(actor, a, at.fighters) && ApparentTime.allows(a, actor, actor));
+        this.ready(actor, a, at.fighters) && ApparentTime.allows(a, actor, actor));
     }
     const known = [...actor.abilities, ...forms, FightOptions.armed(actor),
       ...actor.team === 'fighters' ? ['wait', 'flee', ...Parley.heard(at.catalog, at.fighters, at.departed, at.bout)
         ? [Parley.id] : []] : []];
-    const usable = this.kit.listed(actor.id, known).filter(a => FightOptions.ready(actor, a, at.fighters));
+    // A summons that cannot be cast now can call none of its sixty kinds: asked once of the spell, which stands before
+    // them.
+    const listed = this.kit.listed(actor.id, known), shut = forms.length ? new Set<string>() : undefined;
+    const usable: ArenaAbility[] = [];
+    for (const a of listed) {
+      const { of } = AbilityShape.of(a);
+      if (of && shut?.has(of)) { continue; }
+      if (this.ready(actor, a, at.fighters)) { usable.push(a); } else { shut?.add(a.id); }
+    }
     for (const s of actor.statuses) {
       const { compel } = Effects.status(s.id), only = compel ? usable.filter(a => a.id === compel) : [];
       if (only.length) { return only; }
@@ -51,12 +74,21 @@ export class FightOptions {
   }
   // Its plain blow, by the weapon in hand.
   private static armed(actor: Fighter): string { return actor.equipment?.weapon?.missile ? 'ranged' : 'melee'; }
-  private static ready(actor: Fighter, a: ArenaAbility, fighters: Fighter[]): boolean {
-    return !a.world && !(actor.cooldowns[Metamagic.original(a.id)] ?? 0) && Spellcasting.affordable(actor, a)
-      && !(actor.summoner && a.effects.some(e => e.kind === 'summon' || e.kind === 'travel'))
+  immediate(actor: Fighter, fighters: Fighter[]): boolean {
+    const a = this.kit.get('celerity');
+    return !!a && actor.abilities.includes(a.id) && this.ready(actor, a, fighters, true);
+  }
+  private ready(actor: Fighter, a: ArenaAbility, fighters: Fighter[], immediate = false): boolean {
+    const id = Metamagic.original(a.id);
+    if (actor.stowed && actor.abilitySources?.[id]) { return false; }
+    if (!immediate && id === 'celerity') { return false; }
+    if (a.id === Spellcasting.maintain && !Spellcasting.holding(actor, fighters)
+      && !(actor.channel?.holding && this.areas?.contains(actor.channel.holding))) { return false; }
+    return !a.world && !(actor.cooldowns[id] ?? 0) && Spellcasting.affordable(actor, a)
+      && !(actor.summoner && AbilityShape.of(a).brings)
       // One of a band gathers a heavy blow at a time (HeavyBlow), so that there is one thing coming to answer.
       && !(a.windup && !actor.windup && fighters.some(f => f.windup && f.hp > 0 && f.team === actor.team))
-      && (!Summoning.calls(a) || Summoning.mayCall(actor, fighters))
+      && (!AbilityShape.of(a).calls || Summoning.mayCall(actor, fighters))
       && Spellcasting.withinLevel(actor, a)
       && !(a.spell && Effects.modifiers(actor).noSpellcasting)
       && (FightOptions.placed(actor, a)
@@ -89,18 +121,20 @@ export class FightOptions {
   }
   // The effects that say whom an ability can be aimed at. In a burst the first harm may reach more creatures than what
   // rides on it: it is aimed at a place, and who stands there is asked below (HitDicePool.aims).
-  private static aiming(ability: ArenaAbility): ArenaAbility['effects'] {
-    return Positions.area(ability) && ability.effects.every(e => Positions.spread(e)) ? [] : ability.effects;
-  }
+  private static aiming(ability: ArenaAbility): ArenaAbility['effects'] { return AbilityShape.of(ability).aiming; }
   // Where an ability can be aimed, of those its effects reach (Targeting.aimed). An area is aimed at a place a foe
   // stands in, by the first foe there (see Positions).
   private static held(ability: ArenaAbility, actor: Fighter, fighters: Fighter[],
     aimed: readonly Fighter[] = Positions.aims(actor, fighters, ability)): readonly Fighter[] {
-    if (ability.effects.some(e => e.kind === 'apply' && e.target === 'ally' && Effects.status(e.status).confined)
+    const shot = ability.effects[0];
+    if (shot?.splitVolley && !Volley.canSplit(shot, actor, fighters)) { return []; }
+    if (AbilityShape.of(ability).lays.some(id => Effects.status(id).confined)
       && !fighters.some(f => f !== actor && f.team === actor.team && f.hp > 0 && !Targeting.confined(f))) { return []; }
     if (ApparentTime.held(actor)) { return aimed.filter(t => ApparentTime.allows(ability, actor, t)); }
     const { channel } = actor;
-    if (channel?.spell === ability.id) { return aimed.filter(t => !channel.targets.includes(t.id)); }
+    if (channel?.spell === ability.id && !channel.holding) {
+      return aimed.filter(t => !channel.targets.includes(t.id));
+    }
     return HitDicePool.aims(ability, actor, FightOptions.placed(actor, ability) ? aimed
       : aimed.filter(t => FightOptions.open(t, ability)), fighters);
   }
@@ -114,7 +148,7 @@ export class FightOptions {
       return undefined;
     }
     const target = at.fighters.find(f => f.id === command.target);
-    if (!target || !FightOptions.ready(actor, a, at.fighters)) { return undefined; }
+    if (!target || !this.ready(actor, a, at.fighters)) { return undefined; }
     if (Positions.area(a) && !Targeting.reaches(actor, target)) { return undefined; }
     const aimable = Targeting.aimable(FightOptions.aiming(a), actor, target, at.fighters);
     return aimable !== false && FightOptions.held(a, actor, at.fighters, aimable && [target]).includes(target)

@@ -1,5 +1,6 @@
 import type { CampaignView, Foresight, LedAhead } from '../campaign-view';
 import { DangerSense } from './danger-sense';
+import { FightBudget } from './fight-budget';
 import { JourneyLaid } from './journey-laid';
 import { Knowing } from './knowing';
 import { LedUnchosen } from './led-unchosen';
@@ -15,10 +16,6 @@ import type { Weighs } from './weighed';
 // robbers in the next room at the step, a second of the player's time: OR-10391). The same fights, keyed and in their
 // order, whenever they are played: what is told is the same whether they were reckoned ahead or at the act.
 export class ReckonedAhead {
-  // What a step may take, all that an input which comes meanwhile waits: a few fights, no more of them once this is
-  // gone. Three fights whatever they took had been a step: 102 ms for a process's first, and 55 to 78 where a band is
-  // first met (OR-12075: a way pressed on a life's second page waited 100 ms behind one).
-  static readonly slice = 8;
   // Those left to a caller that takes them one by one, until there is nothing left to reckon (nothing done between:
   // they are one rest's). Who would fight, and where, is a step of its own: as long as a fight, for a band first met.
   // after: the company as an act here would leave it, for a caller that has that read too (StandingAhead).
@@ -67,15 +64,17 @@ export class ReckonedAhead {
     for (const at of DangerSense.askedLately(campaign)) { yield* this.weighed(after, at); }
   }
   // And of the bands a step on from another place it would come to, whether the page there may lead in among them: it
-  // asks that first of all, of bands no page before it need have asked of (OR-13454).
+  // asks that first of all, of bands no page before it need have asked of (OR-13454). Of the same place, whoever will
+  // have come a step from it by then: their whole reckoning, which its screen tells as they are heard there.
   private static *about(campaign: CampaignView, after: CampaignView): Generator<void> {
-    if (Knowing.here(after) === Knowing.here(campaign)) { return; }
+    const stays = Knowing.here(after) === Knowing.here(campaign), were = new Set(DangerSense.near(campaign));
     for (const group of DangerSense.near(after)) {
+      if (stays) { if (!were.has(group)) { yield* this.weighed(after, group); } continue; }
       yield* this.weighed(after, { of: 'doubted', group }); yield* this.weighed(after, { of: 'asks', group });
     }
   }
   private static *weighed(campaign: CampaignView, at: string | Weighs): Generator<void> {
     yield;
-    for (let fights = 0; !DangerSense.step(campaign, at, fights, this.slice); fights = 3) { yield; }
+    for (let fights = 0; !DangerSense.step(campaign, at, fights, FightBudget.slice); fights = 3) { yield; }
   }
 }

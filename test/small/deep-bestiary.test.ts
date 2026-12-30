@@ -2,6 +2,9 @@ import { describe, expect, it } from 'bun:test';
 import { Canon } from '../../src/canon/canon';
 import { Challenge } from '../../src/world/challenge';
 import { QuantityBestiary } from '../../scripts/quantity/bestiary';
+import { Parties } from '../../src/world/parties';
+import { DeepParley } from '../../src/world/deep/deep-parley';
+import { Draw } from '../../src/world/land/draw';
 import { DeepPurposes } from '../../src/world/deep/deep-purposes';
 
 // The bestiary deployment census (OR-1230; the owner, 26 November: "make sure we're deploying as much of our bestiary
@@ -48,4 +51,23 @@ describe('the bestiary the world fields', () => {
       }
     }
   });
+});
+
+it('draws measured forms in their own habitat and charges the full cost of each form', () => {
+  for (const [habitat, place] of Object.entries(Canon.habitats)) {
+    const named = place.encounters ?? [];
+    if (!named.length) { continue; }
+    const pool = Parties.eligible([habitat, habitat]);
+    for (const id of named) {
+      expect(Challenge.measured(id), id).toBeTrue();
+      expect(pool.filter(([kind]) => kind === id)).toHaveLength(1);
+      const draw = new Draw(id), cost = Challenge.of(id), living = pool.filter(([k]) => k === id);
+      const at = { draw, habitats: [habitat], living };
+      expect(Parties.compose({ ...at, challenge: cost / 10 })).toBeUndefined();
+      const group = Parties.compose({ ...at, challenge: cost / 2 })?.members[0];
+      expect(group).toMatchObject({ species: id, count: 1 });
+      if (Canon.creature(id).type === 'undead') { expect(DeepParley.sort(group!)).toBe('dead'); }
+    }
+  }
+  expect(Parties.eligible(['cave']).map(([id]) => id)).not.toContain('wolf/wolf_skeleton');
 });

@@ -1,20 +1,40 @@
+import { SpellModes } from '../rules/spell-modes';
 import { Volley } from '../rules/volley';
 import { Conditions } from '../ports/conditions';
 import { WeaponMagic } from '../rules/weapon-magic';
-import type { Area, ArenaAbility, Effect } from 'kyr-lang';
+import type { Area, ArenaAbility, Effect, Save } from 'kyr-lang';
 import { Positions } from '../rules/positions';
 import { Targeting } from '../rules/targeting';
 
 // The targets and saves of an ability belong to the whole sequence of effects.
 export class EffectSummary {
-  // Told whole on its row too: its targets are not the template's one word.
+  static damageType(e: Effect) {
+    if (e.kind === 'damage' && e.divineHalf) { return `half ${e.damageType}, half divine`; }
+    return e.kind === 'damage' || e.kind === 'drain' ? e.damageType : undefined;
+  }
+  static outcome(save: Save): string {
+    if (save.lesserStatus && save.lesser === 1) {
+      const name = Conditions.exact(save.lesserStatus)?.name ?? save.lesserStatus;
+      return `leaves the target ${name.toLowerCase()} for one round`;
+    }
+    if (save.leaveOne) { return 'halves damage and leaves at least one hit point'; }
+    if (save.success === 'half') { return 'halves it'; }
+    if (save.lesser) { return `shortens it to ${save.lesser === 1 ? 'a round' : `${save.lesser} rounds`}`; }
+    return 'avoids it';
+  }
+  // The condition alone omits the borrowed action or the choice of bodies.
+  private static special(id: string) {
+    return SpellModes.change(id) || SpellModes.summit(id) || id === 'celerity';
+  }
   static detailed(ability: ArenaAbility) {
+    if (this.special(ability.id)) { return true; }
     return Targeting.wounds(ability.effects) || !!Volley.burst(ability.effects, ability.area)
       || ability.effects.some(e => e.kind === 'dismiss' || e.rolledHitDice || e.targetHp);
   }
   // The short effect template cannot express a group limit, alternate harm, a conditional escape or what seeing
   // through a shadow leaves of it.
   static complex(ability: ArenaAbility): boolean {
+    if (this.special(ability.id)) { return true; }
     return !!Volley.burst(ability.effects, ability.area) || !!(ability.world && ability.spell)
       || (ability.effects[0]?.kind === 'enervate' && Targeting.wounds(ability.effects))
       || !!ability.spell?.sustain || !!ability.spell?.zoneDuration || !!ability.spell?.shadow
@@ -48,8 +68,10 @@ export class EffectSummary {
   static of(ability: ArenaAbility, render: (effect: Effect, target: boolean | string) => string): string {
     // Enemies drawn at random are drawn once: a later effect falls on the same ones; one enemy or ally, named once, is
     // "it" after.
+    if (Targeting.positive(ability.effects)) { return ability.description ?? ability.name; }
     if (Targeting.wounds(ability.effects)) {
       const [harm, cure] = ability.effects, mass = harm!.target === 'enemies';
+      if (cure?.target === 'enemy') { return ability.description ?? 'Harm a living foe or frighten an undead foe'; }
       if (harm?.kind === 'enervate') { return ability.description ?? 'Drain levels or fortify an undead ally'; }
       const hurt = render({ ...harm!, targetTrait: undefined, touch: undefined },
         mass ? 'living enemies' : 'a living enemy on a melee touch');

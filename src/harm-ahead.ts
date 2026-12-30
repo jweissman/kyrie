@@ -94,7 +94,7 @@ export class HarmAhead {
     });
     const burst = Volley.burst(this.ability.effects, this.ability.area);
     const times = burst ? this.known.highest(burst.count) : Volley.of(e) ? this.known.highest(e.count!) : 1;
-    return Array.from({ length: times }, () => ({ harm, sure }));
+    return Array.from({ length: e.splitVolley ? Math.ceil(times / 2) : times }, () => ({ harm, sure }));
   }
   private ends(of: (end: End) => number): Harm { return [of('least'), of('highest')]; }
   // Through the foe's defenses (Effects.damage): the striker's own bonus added, a guard's dice at their most for the

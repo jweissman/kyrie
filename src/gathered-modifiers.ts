@@ -1,3 +1,4 @@
+import { Defenses } from './rules/defenses';
 import type { Fighter } from './model';
 import { ModifierSet, type Modifiers } from './rules/modifiers';
 import { CatalogPort } from './ports/catalog';
@@ -71,10 +72,20 @@ export class GatheredModifiers {
     for (let i = 0; i < now.length; i++) { if (kept[i] !== GatheredModifiers.held(now[i]!)) { return false; } }
     return true;
   }
+  private static supplement(fighter: Fighter, id: string) {
+    return Math.max(0, 2 - fighter.statuses.filter(s => s.id === id).reduce((sum, s) => sum + (s.amount ?? 0), 0));
+  }
   private static gather(fighter: Fighter): Modifiers {
-    const ids = [...new Set(fighter.statuses.map(s => s.id))];
+    // Wings end with the form. A separate flight spell keeps its own clock and contributes only once.
+    const held = new Set<string>(), statuses = Content.statuses;
+    for (const s of fighter.statuses) {
+      held.add(s.id);
+      const movement = statuses[s.id]?.form?.movement;
+      if (movement) { held.add(movement); }
+    }
+    const ids = [...held];
     const conditions = ids.map(id => {
-      const statuses = Content.statuses, condition = statuses[id];
+      const condition = statuses[id];
       if (!condition || !Object.hasOwn(statuses, id)) { throw new Error(`Unknown status ${id}`); }
       const reduction = condition.modifiers.reduces;
       // What is left of one that stops so many points is the most it can stop; one spent by the harm stops as it did.
@@ -85,6 +96,13 @@ export class GatheredModifiers {
     // What a condition laid with an amount adds for it (see ConditionAmount).
     const counted = fighter.statuses.filter(s => s.amount)
       .map(s => ConditionAmount.added(Content.statuses[s.id]?.perAmount, s));
+    // Animalistic Power fills only the difference below a two-point enhancement on each score.
+    const animal = ids.indexOf('animal_power');
+    if (animal >= 0) {
+      conditions[animal] = { attributes: {
+        strength: this.supplement(fighter, 'strengthened'), dexterity: this.supplement(fighter, 'srd_agile'),
+        constitution: held.has('srd_enduring') ? 0 : 2 } };
+    }
     const at = { ...fighter.environment ? { environment: fighter.environment } : {},
       ...fighter.equipment?.weapon ? { weapon: fighter.equipment.weapon } : {},
       ...fighter.equipment?.armor ? { armor: fighter.equipment.armor } : {} };
@@ -94,12 +112,18 @@ export class GatheredModifiers {
     if (fighter.statuses.some(s => s.absorbs)) {
       for (const [i, ward] of wards.entries()) {
         if (!ward.resist) { continue; }
-        const free = Object.entries(ward.resist).filter(([type]) => !fighter.statuses.some(s => s.absorbs?.[type]));
+        const free = Object.entries(ward.resist).filter(([type]) =>
+          !fighter.statuses.some(s => s.absorbs?.[Defenses.key(s.absorbs, type)]));
         wards[i] = { ...ward, resist: Object.fromEntries(free) };
       }
     }
     const list: Modifiers[] = [...wards, ...CatalogPort.domain.passives(fighter.traits, at).modifiers,
       fighter.equipment?.modifiers ?? {}, ...KindDefenses.fractions(fighter)];
+    // Energy drain takes a living creature's levels. Animation can change its nature during the fight.
+    if (fighter.traits?.some(t => t === 'undead' || t === 'construct')
+      || ['undead', 'construct'].includes(FighterBody.of(fighter)?.type ?? '')) {
+      list.push({ immune: ['drain'] });
+    }
     // Poison immunity also stops the wound's ability damage and delayed dose.
     if (FighterBody.of(fighter)?.defenses?.some(d => d.kind === 'immunity' && d.to.includes('poison'))) {
       list.push({ immune: ['poison'] });

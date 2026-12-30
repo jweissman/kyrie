@@ -11,7 +11,7 @@ import { Stranded } from './stranded';
 // An aim whose place is gone to from one the company has been told of, in the site it stands in: that one, though
 // nobody has yet found the way on from it. joins: where each place's ways go (AimLeading.joins).
 type Read = Pick<PlayerRevision, 'campaign'>;
-interface From { stand: Stand; joins: ReadonlyMap<string, string[]> }
+interface From { stand: Stand; joins: ReadonlyMap<string, readonly string[]> }
 export class AimTold {
   // The same place of the site (of) before a way known that goes back out of it and is the longer: on the old ride,
   // the fallen stones half an hour up the slope, the gold had turned back to the church, whose crypt comes to the

@@ -1,3 +1,4 @@
+import { SaveProgression } from '../rules/save-progression';
 import type { CharacterClass } from '../rules/catalog-schema';
 import { Canon } from '../canon/canon';
 import { Advancement } from '../rules/advancement';
@@ -24,7 +25,7 @@ export interface CallingWay { id: string; name: string; line: string }
 // saves as those qualities make them, its armour and weapons, what it carries (nothing of coin: a calling brings
 // none, and a line saying so on every calling was a non-fact, the owner, 25 December; OR-11473), what it casts with,
 // the skills it brings and those it can take up; its levels from the
-// first to the twentieth (OR-9720; or as far as it is built: the mystic's three), what each brings and what is taken;
+// first to the twentieth (OR-9720), what each brings and what is taken;
 // its definition and its place among folk, each written for it (data/catalog/classes.json); and its ways. What every
 // calling has alike (Defend; a hit die and a quality point at every level; a save as a d20 and its quality) is not
 // said again on each.
@@ -32,10 +33,7 @@ export class CallingPage {
   // To the twentieth (the owner, 24 December: "Classes need feats/xp details going up to lvl 20"; OR-9720).
   static readonly top = Progression.top;
   static readonly six = ['strength', 'dexterity', 'constitution', 'intelligence', 'wisdom', 'charisma'] as const;
-  // The save each quality is read by, as the rules group them (FixedStatBlock.families).
-  static readonly saves: Readonly<Record<string, string>> = { strength: 'Fortitude', constitution: 'Fortitude',
-    dexterity: 'Reflex', intelligence: 'Will', wisdom: 'Will', charisma: 'Will' };
-  // How far its levels are built: twenty, or as many as its power points are given for (the mystic's three, OR-2440).
+  // How far its levels are built: twenty, or as many as its power points are given for.
   static levelled(c: CharacterClass): number {
     return Math.min(CallingPage.top, c.powers?.points.length ?? CallingPage.top);
   }
@@ -46,17 +44,11 @@ export class CallingPage {
     const most = Math.max(...Object.values(c.attributes).map(v => v ?? 0));
     return CallingPage.six.filter(k => (c.attributes[k] ?? 0) === most);
   }
-  // Its saves as its qualities make them: the best and the worst of the three, by the mean of what it adds to the
-  // qualities each is read by.
   static save(c: CharacterClass): string {
-    const by = new Map<string, number[]>();
-    for (const k of CallingPage.six) {
-      const save = CallingPage.saves[k]!;
-      by.set(save, [...by.get(save) ?? [], c.attributes[k] ?? 0]);
-    }
-    const ranked = [...by].map(([s, xs]) => [s, xs.reduce((a, b) => a + b, 0) / xs.length] as const)
-      .sort((a, b) => b[1] - a[1]);
-    return `${ranked[0]![0]} best, ${ranked.at(-1)![0]} worst`;
+    return ['constitution', 'dexterity', 'wisdom'].map(q => {
+      const first = SaveProgression.base(c.goodSaves, 1, q), last = SaveProgression.base(c.goodSaves, 20, q);
+      return `${HandbookText.capital(SaveProgression.families[q]!)} +${first} to +${last}`;
+    }).join(', ') + ' (base at levels 1 and 20)';
   }
   // c: the calling as the catalog has it (one read of it, by the book that sets the page).
   static statbox(c: CharacterClass, items: CanonItemReader): [string, string][] {
@@ -125,10 +117,9 @@ export class CallingPage {
   // of the twentieth, one of the calling's feats of that level or below that does something, while one is left after
   // those taken at the fifths before; said with every feat it may be.
   static feat(id: string, level: number, taken: number): string | undefined {
-    if (level % 5 !== 0 || level >= Progression.top) { return undefined; }
-    const open = Object.values(CallingPage.traits).filter(t => t.category === 'feat' && !t.unsupported
-      && !Advancement.inert(t) && t.requires?.class === id && (t.requires?.level ?? 1) <= level)
-      .map(t => t.name).sort((a, b) => a.localeCompare(b));
+    if (!Advancement.featLevel(level)) { return undefined; }
+    const open = Advancement.options(id, level).map(key => CallingPage.traits[key]!.name)
+      .sort((a, b) => a.localeCompare(b));
     return open.length > taken ? `a feat: ${CallingPage.either(open)}` : undefined;
   }
   // What it begins knowing, by name: its own techniques, and the arts that come with its way (Defend is every

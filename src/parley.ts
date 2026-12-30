@@ -1,3 +1,5 @@
+import type { EffectContext } from './effect-context';
+import { ShakingOff } from './rules/shaking-off';
 import type { Battle } from './battle';
 import { Content } from './content';
 import { Effects } from './effects';
@@ -21,6 +23,24 @@ type ArenaAbility = Battle['repertoire'][number];
 // is routed (Aftermath), as a band beaten in a bout is, so that its temper begs, gives ground and comes back another
 // day (inhabitants.kyr); refused, the turn is spent.
 export class Parley {
+  // Combat.round: a foe that has turned to flight leaves before anyone rolls, and what it summoned goes with it; and
+  // a band that breaks, broken (see Morale).
+  static rout(context: EffectContext, departed: Fighter[], at: Parameters<typeof Parley.shaken>[2]) {
+    const broken = at.terms.breaks ? Morale.broken(context.fighters, departed)
+      : this.shaken(context.fighters, departed, at);
+    for (const f of new Set([...context.fighters.filter(x => x.hp > 0 && x.team !== 'fighters' && Effects.modifiers(x).flee),
+      ...broken])) {
+      this.depart(f, context, departed);
+      context.events.push({ type: 'flee', turn: context.turn, actor: f.id, success: true });
+    }
+    return !!broken.length;
+  }
+  static depart(f: Fighter, context: EffectContext, departed: Fighter[]) {
+    for (const g of [f, ...context.fighters.filter(s => s.summoner === f.id)]) {
+      if (!ShakingOff.depart(g, context)) { continue; }
+      if (!g.summoner) { departed.push(g); }
+    }
+  }
   static readonly id = 'demand';
   // The act, a fight's own as waiting is: it uses nothing, and is resolved by Battle, not by AbilityUse.
   static readonly ability: ArenaAbility = { id: Parley.id, name: 'Call on them to yield', effects: [],
@@ -31,8 +51,11 @@ export class Parley {
     if (bout || !standing.length || !(departed > 0 || standing.length < foes.length
       || standing.every(f => f.hp <= f.maxHp / 2)) || !standing.every(f => this.thinking(catalog, f))) { return false; }
     // And in a tongue they speak: each of them shares one with someone of the company standing (Draconic, to kobolds).
-    const ours = new Set(fighters.filter(f => f.team === 'fighters' && f.hp > 0).flatMap(f => this.tongues(catalog, f)));
-    return standing.every(f => this.tongues(catalog, f).some(t => ours.has(t)));
+    const speakers = fighters.filter(f => f.team === 'fighters' && f.hp > 0);
+    const ours = new Set(speakers.flatMap(f => this.tongues(catalog, f)));
+    const any = speakers.some(this.fluent);
+    return standing.every(f => (this.fluent(f) && ours.size > 0)
+      || this.tongues(catalog, f).some(t => any || ours.has(t)));
   }
   // The tongues a fighter speaks (OR-2632): its people's or its kind's (Ancestry.tongues, Species.tongues: Common where
   // none is said), and any it has learnt (a tongue's trait: tongue_draconic). A tongue is knowledge its holder has.
@@ -40,6 +63,7 @@ export class Parley {
     const own = (Content.race(catalog, f.raceId) as { tongues?: string[] } | undefined)?.tongues ?? ['common'];
     return [...new Set([...own, ...(f.traits ?? []).flatMap(t => Traits.of(t)?.tongue ?? [])])];
   }
+  private static fluent(f: Fighter) { return f.statuses.some(s => s.id === 'all_tongues'); }
   static thinking(catalog: ItemCatalog, f: Fighter): boolean {
     const kind = Content.race(catalog, f.raceId) as { kind?: string; type?: string } | undefined;
     return Effects.scores(f).intelligence >= 6 && !['animal', 'device'].includes(kind?.kind ?? '')
@@ -89,13 +113,5 @@ export class Parley {
     Extract<CombatEvent, { type: 'check' }> {
     return CombatChecks.made(actor, 'intimidation', { turn: at.turn, die: at.die, stat: this.stat(actor),
       difficulty: this.difficulty(fighters, at.refused) });
-  }
-  // A fight's abilities with words added, once for each list (so that the catalog's is found sound once).
-  private static readonly words = new WeakMap<ArenaAbility[], ArenaAbility[]>();
-  static worded(base: ArenaAbility[]): ArenaAbility[] {
-    if (base.some(a => a.id === Parley.id)) { return base; }
-    const kept = Parley.words.get(base) ?? [...base, Parley.ability];
-    Parley.words.set(base, kept);
-    return kept;
   }
 }

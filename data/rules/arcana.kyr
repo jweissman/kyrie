@@ -28,7 +28,7 @@ Module world_arcana "The arcana: cards that are charms" {
   Initially Assert blackCard(aphrodite). Initially Assert blackCard(winter).
   // A company's leader at any table (doc/design/arcana-2026-11-29.md (archived: docs-prune-2026-12-28)): the card it wears in the charm slot, in play
   // from the first card dealt, shaping the whole game; what the others carry only shortens the odds.
-  Query leads(c: group, k: itemkind) means memberOf(?m, c) and ownedItem(?i, ?m) and wearing(?i, ?m) and itemKind(?i, k)
+  Query leads(c: group, k: itemkind) means memberOf(?m, c) and ownedItem(?i, ?m) and wearing(?i, ?m) and not gearMelded(?m) and itemKind(?i, k)
     and arcanum(k).
   // A table a card game is dealt at (data/generation/town/neighbours.kyrt's table): the tricks each side has taken of the hand
   // dealt, and the dealer's own leader, one of the major arcana (data/arcana/faces.json), for every client to draw
@@ -101,7 +101,7 @@ Module world_arcana "The arcana: cards that are charms" {
   Query ripe(c: group, k: itemkind) means heldSince(c, k) >= 1 and watch(clock) >= heldSince(c, k) + 431.
   Action learn_card(actor: group, bearer: member, card: item, form: itemkind, quality: quality) "Take to heart what {card} has taught {bearer}" {
     Description "Carried three days, a card's truth is learnt: what it raises is raised for good, by one.".
-    Requires able(actor) and holdsAny(actor) and memberOf(bearer, actor) and awake(bearer) and ownedItem(card, bearer)
+    Requires able(actor) and holdsAny(actor) and memberOf(bearer, actor) and canHandle(bearer) and ownedItem(card, bearer)
       and itemKind(card, form) and teachesQuality(form, quality) and ripe(actor, form) and not learntFrom(bearer, form).
     Time 1.
     Resolve endow(bearer, quality, by_one).
@@ -125,7 +125,7 @@ Module world_arcana "The arcana: cards that are charms" {
     or (naming(t) and tierGives(k, tier_skills, ?b)).
   Action slot_card(actor: group, card: item, form: itemkind, bearer: member, tier: booktier) "Set {card} in {bearer}'s {tier}" {
     Description "In skills or abilities a card lends one of its own. In spells and effects its price waits. In legend it makes you a name. In bonds it cannot be lost at cards.".
-    Requires able(actor) and holdsAny(actor) and memberOf(bearer, actor) and awake(bearer) and ownedItem(card, bearer)
+    Requires able(actor) and holdsAny(actor) and memberOf(bearer, actor) and canHandle(bearer) and ownedItem(card, bearer)
       and itemKind(card, form) and arcanum(form) and cardBears(form, tier) and not cardSet(card) and not tierTaken(bearer, tier).
     Time 1.
     On success { Assert slotted(card, bearer, tier). Assert setIn(actor, form, tier). }
@@ -320,7 +320,7 @@ Module world_arcana "The arcana: cards that are charms" {
   // asks). Its light three times as long, and its radiance doubled on the undead by night, wait on OR-7885 and OR-7886.
   Action learn_wick(actor: group, bearer: member, card: item) "Learn augury by the light of {card}" {
     Description "Carried three days, the Wick's lesson is learnt: augury, kept for good.".
-    Requires able(actor) and memberOf(bearer, actor) and awake(bearer) and ownedItem(card, bearer)
+    Requires able(actor) and memberOf(bearer, actor) and canHandle(bearer) and ownedItem(card, bearer)
       and itemKind(card, the_wick) and ripe(actor, the_wick) and canTrain(bearer, augury).
     Time 1.
     Resolve train(augury, bearer).

@@ -12,7 +12,7 @@ export { ChecksKept, type Stored } from './checks-kept';
 export { ComputedRelations } from './computed-relations';
 export { Consequence, type Inert, type Inertia, type Scope } from './consequence';
 export { DeclarationParses, type Chunk, type Parts } from './declaration-parses';
-export { DeclarationSites, type DeclaredSite, type SiteSpan, type Sites, type SymbolNamespace
+export { DeclarationSites, type Authored, type DeclaredSite, type SiteSpan, type Sites, type SymbolNamespace
 } from './declaration-sites';
 export { DeclaredReads } from './declared-reads';
 export { Diagnostics, type SourceFile } from './diagnostics';
@@ -69,6 +69,7 @@ export { SemanticInputs, type SemanticInput } from './semantic-input';
 export { Stagings, type StagingSpec } from './stagings';
 export { Situations, type IncidentSpec, type SituationSpec } from './situations';
 export { Spatial } from './spatial';
+export { Spreading } from './spreading';
 export { StatementParser } from './statement-parser';
 export { Superseded } from './superseded';
 export { WayLaws, type LawSpec } from './way-laws';

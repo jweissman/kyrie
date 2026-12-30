@@ -9,7 +9,7 @@ import type { Fighter } from './model';
 import type { Effect } from 'kyr-lang';
 
 // What a kind is, as one who knows it would tell it (FoeLore, OR-1432): its type as it is met (one a variation makes of
-// the dead is of the dead), and the word that variation is told by ("rotting"); the harm it takes none of, takes half
+// the dead is of the dead), and the word that variation is told by ("risen"); the harm it takes none of, takes half
 // of, or is the worse for; whether every blow is halved on it, or some of each turned (and by what not); and its
 // mending, with what stops it.
 export interface KindTold {
@@ -18,8 +18,10 @@ export interface KindTold {
 }
 // A blow as Effects.damage takes it: its amount and kind, what a critical added, and what its weapon carries.
 // triggers: false, its kind sets off none of the conditions it triggers (the SRD's harm: see Effect's).
+type ResolvedHit = Mitigated & { divine?: number };
 export interface Hit {
-  amount: number; type: string; critical?: number; tags?: string[]; triggers?: false; least?: true; leaveOne?: true }
+  amount: number; type: string; critical?: number; tags?: string[]; divineHalf?: true; divine?: number;
+  triggers?: false; least?: true; leaveOne?: true }
 
 // A fighter's kind's typed defenses as a fight meets them (the SRD adaptation briefing, §3): what a blow carries to
 // them, and its kind's regeneration at the end of its turn. Its kind's fractions are summed into its modifiers with
@@ -57,7 +59,21 @@ export class KindDefenses {
   // A harm's blow: its amount and kind, and whether its kind sets off what it triggers (see Effect's triggers).
   static blow(e: Extract<Effect, { kind: 'damage' | 'drain' }> & { leaveOne?: true },
     amount: number, otherwise = 'physical'): Hit {
-    return { amount, type: e.damageType ?? otherwise, triggers: e.triggers, leaveOne: e.leaveOne };
+    return { amount, type: e.damageType ?? otherwise,
+      ...e.kind === 'damage' && e.divineHalf ? { divineHalf: true as const } : {}, triggers: e.triggers, leaveOne: e.leaveOne };
+  }
+  static shares(target: Fighter, type: string, mitigated: ResolvedHit, context: EffectContext) {
+    const actor = context.actor;
+    // Orsino's reflect: a share of the blow goes back on whoever dealt it, through its own defences, and the holder
+    // takes the rest; never true damage, nor a blow itself reflected.
+    const share = actor && actor.id !== target.id && type !== 'true' && !context.reflected
+      ? Effects.modifiers(target).reflectDamagePercent ?? 0 : 0;
+    const back = Math.floor(mitigated.amount * share);
+    const through = KindDefenses.braced(target, Math.floor(mitigated.amount * (1 - share)), context);
+    // Reflect each share in proportion to the harm that passed the target's defenses.
+    const divine = mitigated.divine ?? 0, returned = back ? Math.floor(back * divine / mitigated.amount) : 0;
+    return { through, untyped: Math.min(through, divine - returned),
+      back: back > 0 ? { amount: back, type, divine: returned } : undefined };
   }
   // A heavy blow met by a guard is turned (HeavyBlow).
   static braced(target: Fighter, amount: number, context: EffectContext): number {
@@ -75,10 +91,11 @@ export class KindDefenses {
   // A blow, after the attacker's bonus, through the defender's defenses: it carries its damage type, the weapon's
   // tags, and a spell's (spell, magic). Harm of a kind its regeneration cannot mend stops it at the turn's end.
   static mitigate(target: Fighter, hit: Hit & { bonus: number },
-    context: EffectContext): Mitigated {
+    context: EffectContext): ResolvedHit {
     const expressions = context.expressions, type = KindDefenses.met(hit.type);
     const mitigated = KindDefenses.through(target, hit, !!context.spell, expressions?.number.bind(expressions));
-    if (mitigated.amount > 0 && Defenses.stops(KindDefenses.of(target), type, RuleConstants.physicalDamage)) {
+    if (mitigated.amount > (mitigated.divine ?? 0)
+      && Defenses.stops(KindDefenses.of(target), type, RuleConstants.physicalDamage)) {
       target.unmended = type;
     }
     if (mitigated.guarded) { this.spendReduction(target, hit, mitigated, context); }
@@ -118,7 +135,17 @@ export class KindDefenses {
   }
   // The same reckoned alone, nothing written on whoever it is aimed at (HarmAhead asks it of a blow not yet struck).
   static through(target: Fighter, hit: Hit & { bonus: number }, spell: boolean,
-    evaluate?: (amount: string) => number): Mitigated {
+    evaluate?: (amount: string) => number): ResolvedHit {
+    // One roll and one save precede the split. Only the fire share meets fire defences.
+    if (hit.divineHalf || hit.divine) {
+      const total = Math.max(0, hit.amount + hit.bonus), divine = hit.divine ?? Math.floor(total / 2);
+      const base = { amount: divine, type: 'untyped', bonus: 0 };
+      const holy = this.through(target, base, spell, evaluate);
+      const fire = this.through(target, { ...base, amount: total - divine, type: hit.type }, spell, evaluate);
+      return { ...fire, bonus: hit.bonus, divine: holy.amount, amount: holy.amount + fire.amount,
+        reduction: holy.reduction + fire.reduction,
+        ...holy.guarded ? { guarded: [...fire.guarded ?? [], ...holy.guarded] } : {} };
+    }
     // Met as the kind every defense names it by (electric as lightning: KindDefenses.met), struck or only reckoned.
     const type = KindDefenses.met(hit.type);
     return Fighting.mitigate(hit.amount, type, { bonus: hit.bonus, defender: Effects.modifiers(target),

@@ -3,7 +3,7 @@ import type { Module } from './module'; import { Arithmetic } from './arithmetic
 import { Asking } from './asking'; import { QueryModes } from './query-modes'; import { Counts } from './counts';
 import { Displaced } from './displaced'; import { FactLineage } from './fact-lineage'; import { Stamps } from './stamps'; import { WorldReads } from './world-reads'; import { DeclaredReads } from './declared-reads';
 import { WorldDiff } from './world-diff'; import type { WorldDelta } from './world-delta'; import { ForkedMap } from './forked-map';
-import { SharedFacts } from './shared-facts'; import { Introduced } from './introduced'; import { WorldMade } from './world-made'; import { EntityIndex } from './entity-index'; import { WorldPlacing, type Placing, type WorldNamed } from './world-placing';
+import { SharedFacts } from './shared-facts'; import { Introduced } from './introduced'; import { WorldMade } from './world-made'; import { EntityIndex } from './entity-index'; import { WorldPlacing, type Placing, type WorldNamed } from './world-placing'; import { Spreading } from './spreading';
 
 // Name lookups for a module's signatures. Modules are assembled before execution; a changed signature list
 // (by identity or length) rebuilds the index.
@@ -27,13 +27,12 @@ export class World<D extends WorldDefinition = Module> {
   // A globally unique stamp per write to each relation or measure name, so views derived from some names can tell
   // whether those names changed between two worlds.
   private stamps = new Stamps();
-  // Which line of worlds this one is of: a world built from state starts one, and the worlds forked from it are of
-  // it; only between worlds of one line do stamps say what changed.
+  // The line of worlds it is of: a world built from state starts one, and those forked from it are of it; only between
+  // worlds of one line do stamps say what changed.
   private static lines = 0; private lineage = ++World.lines;
   // The world's content as two order-free sums of each fact's and measure's hash, kept as they are written, so that
   // telling two worlds apart (a planner's visited states) never sorts every fact (see key).
-  private sums: [number, number] = [0, 0];
-  private memoSnapshot?: WorldState;
+  private sums: [number, number] = [0, 0]; private memoSnapshot?: WorldState;
   // Who and what came into this line of worlds as itself, in the order they came (introduce), apart from what an
   // installation declares (withModule).
   private came: readonly Entity[] = [];
@@ -156,7 +155,8 @@ export class World<D extends WorldDefinition = Module> {
     World.signatures.set(module, built); return built;
   }
   private bind(call: Call, bindings: Record<string, string>): Call {
-    return { ...call, args: call.args.map(arg => World.value(arg, bindings)) };
+    const args = call.args.map(arg => World.value(arg, bindings));
+    return args.every((arg, i) => arg === call.args[i]) ? call : { ...call, args };
   }
   // What a name stands for. Within a query's body a parameter stands for the body's own variable for it, which may
   // since have been bound: asking a query of it then asks of what it was bound to, not of it as if it were open (a
@@ -179,7 +179,7 @@ export class World<D extends WorldDefinition = Module> {
     const call = this.bind(value, bindings), changed = counts?.now(World.key(call));
     if (changed !== undefined) { return changed; }
     if (call.name === 'dice' && call.args[0] !== 'clock') { return this.die(call.args[0]!); }
-    if (call.name === 'fortune') { return this.fortune(call.args); }
+    if (call.name === 'fortune') { return this.fortune(call.args); } if (call.name === Spreading.measure) { return Spreading.at(this, call.args); }
     return this.measure(call)?.value ?? this.module.reckoned?.(call) ?? 0;
   }
   // Each thing's own die for the watch, 1 to 100 (dice(?room)): drawn from the watch's die and the thing's name, so

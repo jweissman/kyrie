@@ -1,6 +1,6 @@
 # Closing the Revised 3.5 gaps
 
-## Closeout review · 28 December 2026
+## Closeout review · 29 December 2026
 
 The branch is strongest at individual combat rules. The largest measured gap for players is the
 choice of creatures in the world. The largest shared gap for spells already in the catalog is the
@@ -9,34 +9,448 @@ combination of saves, targeting and duration. Treat coverage of the Revised 3.5 
 
 | Unit | Current evidence | Limit |
 | --- | --- | --- |
-| Creatures | 153 of 445 paired. 118 pass both structure and resolution. 32 of those have a focused identity proof. | 292 unpaired. A hydra’s bite and fast healing pass while severing and regrowing heads remain open. |
+| Creatures | 171 of 445 paired. 137 pass both structure and resolution. 50 of those have a focused identity proof. | 274 unpaired. A hydra’s bite and fast healing pass while severing and regrowing heads remain open. |
 | Opponents | The kept opening and den samples contain 29 paired source records. Three pass resolution on a sampled form. One of those has an identity proof. | Every member passes structure and resolution in 3 of 88 opening groups. The den sample has 17 passes in 541 groups. These are earlier samples. |
-| Summons | 40 source records have a form in a direct spell pool. 15 pass resolution on a callable form, including 12 with a proof. | Pools overlap sightings. Habitat and the draw decide the actual ally. The flooded hall warden is a separate seeded route. |
-| Spells | 331 of 605 mapped. 172 pass resolution with a focused test, including 169 that also match list level and school. | Barkskin, Entangle and Hold Animal use local lists. Charm turns the target against its side. Fear uses combat penalties. A proof documents the implemented behavior. |
-| Spellbooks | 256 of 375 wizard titles and 129 of 231 cleric titles are available at source level. | A shared title can count for both books. |
-| Items | 45 rows cite 33 distinct source references across the item files. | No complete source inventory. A citation alone proves neither acquisition nor use. |
+| Summons | 107 source records have a form in a direct spell pool or named choice. 87 pass resolution on a callable form, including 32 with a proof. | Pools overlap sightings. Habitat governs the local draw. Named choices bypass the draw. The flooded hall warden is a separate seeded route. |
+| Spells | 394 of 605 mapped. 292 pass resolution with a focused test, including 291 that also match list level and school. | Augury and Raise Dead pass resolution without an identity grade. Barkskin, Entangle and Hold Animal use local lists. Charm turns the target against its side. Fear uses combat penalties. A proof documents the implemented behavior. |
+| Spellbooks | 305 of 377 wizard titles and 161 of 231 cleric titles are available at source level. | A shared title can count for both books. |
+| Items | 51 rows cite 39 distinct source references across the item files. | No complete source inventory. A citation alone proves neither acquisition nor use. |
 | Feats and conditions | 35 of 110 feats have mappings. Of 38 conditions, two are faithful and ten adapted. | Feats lack a resolution grade. Twelve conditions diverge and fourteen are absent. |
+
+### One energy across the catalog (DR-598)
+
+* The six [fire elementals](https://www.d20srd.org/srd/monsters/elemental.htm)
+  now check Reflex after a landed slam. The size sets the difficulty from 11 to 26.
+  A failed save gives 1d4 rounds of local Burning (1d3 fire each turn). The proof
+  checks contact fire, ignition, immunity and cold vulnerability. Retaliation against
+  natural attacks and spending a move to extinguish the flames remain open.
+* [Resist Energy](https://www.d20srd.org/srd/spells/resistEnergy.htm) and Protection from Energy
+  offer five choices in each book. The old fire ids remain the preparation keys.
+  Matching spell resistance to damage waits for the absorption pool to empty.
+  [Lightning rings](https://www.d20srd.org/srd/magicItems/rings.htm) cover electric attacks too.
+* The six [scrolls](https://www.d20srd.org/srd/magicItems/scrolls.htm) use their own caster
+  levels. The two energy scrolls fix fire at creation. Water Breathing divides its ten hours
+  among living companions. Darkvision, Death Ward and Freedom of Movement use the same
+  rules as their spells. Any reader can activate these adaptations.
+* The [minor planar traits](https://www.d20srd.org/srd/planes.htm) apply at turn end.
+  Positive restores two HP. Negative deals 1d6 necrotic damage to living creatures.
+  Death Ward stops it. Travel retains one point per watch. Major dominance, overload
+  and draining levels on the Negative Plane remain open.
+* A personal [spell save](https://www.d20srd.org/srd/magicOverview/spellDescriptions.htm)
+  uses spell level and the relevant ability. The tests for Fireball now distinguish
+  the ifrit's penetration check from its save DC and keep the scroll at DC 14.
+
+### Shared senses and adoption
+
+Run `bun scripts/srd-adoption.ts`. Count each source once per quality, including the ettin skeleton
+whose block lists darkvision twice. The attack columns overlap and cover only unpaired records.
+
+| Quality | Paired | Unpaired | No special attack listed | Improved grab | Spell-like abilities | Poison |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Darkvision 60 ft. | 95 | 186 | 26 | 33 | 40 | 29 |
+| Low-light vision | 86 | 94 | 12 | 14 | 12 | 5 |
+| Scent | 64 | 65 | 11 | 9 | 5 | 2 |
+| Tremorsense | 7 | 20 | 4 | 10 | 1 | 11 |
+| Blindsight | 6 | 8 | 1 | 5 | 0 | 0 |
+| Alternate form | 0 | 26 | 7 | 2 | 4 | 2 |
+
+A single source can have several playable forms. Of the original 101 forms paired to 60-foot darkvision,
+24 fought without light. The first pass brought that to 111. All eight forms paired to blindsight can
+target invisible foes on their own plane and ignore visual concealment. The audit builds rank-one
+fighters. The fight tests cover the difference between those senses, summons and both sides of a fight.
+The spell tests cover gaining and losing sight. These checks leave the grades above unchanged.
+
+Seven ancestries also carry darkvision into a fight. The dwarf and kobold use the first-level
+warrior entries. The goblin, gnoll, minotaur, ogre and troll use their namesake entries. These
+characters can already enter play through a calling. They count separately from fixed monster
+blocks. A gnoll guard now has its own fixed record. A generated gnoll commoner still uses its calling.
+
+The company’s light determines illumination for the encounter. Each combatant supplies its own senses.
+This approximation omits distances, colour, the medium carrying a signal, sensory organ failure and
+lights carried by the opposing side. Exploration still uses the company’s light for reading and searching.
+
+### Fixed opponents in generated dungeons
+
+The adoption script counts starting groups across four dungeon purposes and 24 seeds each.
+The control used this same build with each habitat’s optional `encounters` list removed in memory.
+A different choice changes subsequent groups, so totals differ.
+
+| Habitat lists | Groups | Paired | Both grades | Distinct source monsters | Sources with a passing form |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Base | 3,061 | 1,781 | 406 (13.3%) | 43 | 14 |
+| With named forms | 3,022 | 1,831 | 628 (20.8%) | 54 | 30 |
+
+These are grades for the species id on the plan. The audit excludes later waves and does not check
+the final fighter after other variations or count encounters reached by a player. Eight of the ten
+new forms appeared. The chimera skeleton and wyvern zombie still need sightings in a larger sample.
+
+The gnoll guard’s battleaxe passes from creation through combat equipment and into the world.
+In `test/deep-leaves.test.ts` two guards yield and the company picks up both distinct axes.
+The same declaration covers armour and other fixed outfits.
+
+1. Model absent ability scores. Undead still use Constitution 10 and mindless forms Intelligence 1.
+2. Separate detecting a presence, locating a foe and seeing a target. Scent can warn the company
+   before an ambush. Tremorsense needs shared ground and should lose a flying target. Low-light
+   vision needs dim light. None of these alone should let the player read a scroll in total darkness.
+3. Reuse those distinctions for hiding, targeting spells, invisibility and gear. Keep a borrowed
+   body’s movement separate from special senses. All 26 alternate-form records remain unpaired.
+4. Pair the next batches with limited innate casting and holds that can be broken. Together with
+   darkvision these address common combinations. Count a new arrival only after proving a route to it.
+
+### Spell closeout by school and subschool
+
+The wizard denominator includes 375 shared Sor/Wiz entries and two Wiz entries, Mnemonic
+Enhancer and Mage’s Lucubration. Both wizard-only spells now have a play test.
+The 371 Core rows in the supplied list cover all 377 after splitting Protection from and
+Magic Circle against into four alignments each. The other 878 rows come from supplements.
+Track their editions and repeated names separately from the 605-title Revised SRD inventory.
+
+### First supplement spells (DR-566)
+
+The eleven orbs share ranged touch. Damage ignores spell resistance. The five lesser spells
+also answer to their Miniatures Handbook names. Use the Complete Arcane dice for the
+[lesser orbs](https://www.mordaedil.com/dnd/?sp=4608), [sound](https://www.mordaedil.com/dnd/?sp=4616)
+and [force](https://www.mordaedil.com/dnd/?sp=4615). A hit with a full elemental orb calls
+for a separate Fortitude save against one round of affliction. [Electricity](https://admin.dndtools.org/spells/complete-arcane--55/orb-of-electricity--466/)
+needs metal armour for that effect.
+
+The five ninth-level entries use the levels in the supplied list. Each has a playable combat effect.
+
+- [Superior Invisibility](https://www.mordaedil.com/dnd/?sp=3920) conceals a creature from
+  direct attacks even with blindsight or See Invisibility. True Seeing still works. There is no
+  object target or separate simulation of scent and tracks.
+- [Sphere of Ultimate Destruction](https://www.mordaedil.com/dnd/?sp=476) attacks one foe
+  each round. Resistance applies at casting. Redirection, objects and remains need further work.
+- [Prismatic Deluge](https://www.mordaedil.com/dnd/?sp=831) uses a burst and the seven
+  Prismatic Spray outcomes. The cylinder and double rays remain open.
+- [Frostfell](https://www.mordaedil.com/dnd/?sp=1313) freezes living foes for the encounter
+  or deals cold damage on a save. Terrain, weather, possessions and thawing remain open.
+- [Abyssal Army](https://new.dndtools.org/spells/abyssal-army-2146) calls the opening wave
+  using dretches and the encounter limit. Later waves need timed reinforcements and the
+  named demons. Summons leave at the end of battle.
+
+
+### Wizard supplements (DR-595)
+
+Run `bun scripts/wizard-list.ts` for each level or add `--json` for the matching and
+remaining identifiers. The [index](../../../design/wizard-spells.md) contains 878 supplemental
+rows. Ignore punctuation and case and count a title once at each level. That leaves 844
+entries, or 839 after merging five alternate lesser orb names. The report checks identifiers,
+school and level against the playable arcane list. It can miss unrecorded synonyms. It uses
+the SRD manifest for Core availability and proof, independently of the supplement matches.
+
+52 supplemental spells cover 70 rows. The 16 added in DR-595 cover 29 of those rows.
+
+- [Repair Minor through Critical Damage](https://admin.dndtools.org/spells/spell-compendium--86/repair-critical-damage--4091/)
+  mend a damaged construct on either side. Touch uses ordinary creature selection.
+- [Jet of Steam](https://new.dndtools.org/spells/jet-of-steam-825) strikes a line without lighting objects or burning webs.
+  [Blast of Flame](https://www.dndtools.org/spells/spell-compendium--86/blast-flame--3964/)
+  and [Blast of Sand](https://dndtools.net/spells/sandstorm--85/blast-of-sand--3130/)
+  use cones and bypass spell resistance. Both follow battle ranks.
+- [Fireburst](https://dndtools.net/spells/miniatures-handbook--75/fireburst--1969/) and
+  [Greater Fireburst](https://new.dndtools.org/spells/fireburst-greater-502) use the
+  Miniatures Handbook dice and share a radius of one rank. Both spare the caster.
+  [Lingering Flames](https://dndtools.net/spells/complete-mage--58/lingering-flames--827/)
+  burns on casting and at two round boundaries. Passing through between pulses is safe.
+- [Summon Undead I–V](https://dndtools.net/spells/spell-compendium--86/summon-undead-v--4282/)
+  offers six bestiary entries, one or more per tier. A lower tier gives two or four
+  creatures. The caster's usual summon limit applies. Other kinds and the separate
+  caster-level limit on each creature's Hit Dice remain open.
+
+**Twelve candidates and seven more (DR-597).** All nineteen are adaptations. Each
+matches one supplemental row. See test/wizard-supplements.test.ts for the combat and field proofs.
+
+- Mass Darkvision, Mass Fly and [Mass Resist Energy](https://new.dndtools.org/spells/resist-energy-mass-4096)
+  use battle ranks. Travellers share one rank for sight and energy wards. One choice of
+  energy covers the group. [Mass Charm Person](https://new.dndtools.org/spells/charm-person-mass-3039)
+  takes the named humanoid first, then the lightest others within twice the caster level in Hit Dice.
+- Power Word Fatigue, [Sicken](https://new.dndtools.org/spells/power-word-sicken-3092),
+  Deafen and Petrify use current hit points up to 100. Timed effects use the encounter
+  clock. Petrification needs a named victim in combat and lasts until removed.
+- Animalistic Power and its mass version use the strongest enhancement to each score.
+  [Blinding Color Surge](https://new.dndtools.org/spells/blinding-color-surge-2983)
+  hides the caster even on a successful save. Shadow Binding shares a save for dazing
+  and entangling. Its separate escape check and daylight cancelling Veil of Shadow remain open.
+- [Dimension Hop](https://new.dndtools.org/spells/dimension-hop-2921), Dimension Step
+  and Regroup change the occupants of later bursts. Group members share a destination.
+  Per-creature destinations would support Shuffle and Tactical Teleportation. Jumper
+  and Greater Jumper need repeated moves during the spell. Ranks omit distances in feet.
+- [Whelm](https://dndtools.net/spells/players-handbook-ii--80/whelm--2957/), Whelming
+  Blast and Mass Whelm use [nonlethal damage](https://www.d20srd.org/srd/combat/injuryandDeath.htm#nonlethalDamage).
+  Matching current HP limits actions. Exceeding HP knocks the creature out. Healing
+  reduces the tally even at full HP. The tally ends with the encounter. Carrying it
+  into the world needs hourly recovery and a ruling on custody of unconscious opponents.
+
+**Interrupt rehearsal (DR-601).** Battle.pendingBlow identifies the foe's selected
+command before Battle.done keys its draws. HeavyBlow.lands requires the same striker,
+attack and target. The test in test/small/heavy-blow.test.ts reads the command repeatedly,
+changes a returned copy and lets the original proceed. The ordinary and active clocks
+each reproduce their own uninterrupted events and states. On a detached copy, Defend
+can still brace the target and leave the attacker open. The live fight stays untouched.
+An owner-turn condition now ticks at turn end even if it prevented the turn. A one-turn
+daze skips exactly one action window, including under active time.
+
+**Celerity (DR-603).** The fourth-level spell can interrupt a gathered heavy blow
+aimed at its caster. The player can pass for free or spend the slot and choose a single
+action. A second spell costs its own slot. A natural attack takes one swing. A windup,
+escape, call to yield, timed sequence or Time Stop cannot take this action. The caster
+is dazed through their next turn. A guard meets the blow. Enough damage breaks it.
+Ethereal Jaunt can put the target beyond reach. The attacker gets no replacement attack.
+The command transcript replays both choices under either clock (test/celerity.test.ts).
+
+Other threats and protecting a companion need a broader trigger and a policy for
+ordering multiple responders. Lesser and Greater Celerity need move and full-round
+action costs. A campaign save during the decision still needs a round-trip proof.
+These supplemental spells have no bearing on the core SRD score.
+
+Of 377 wizard titles, 219 have a strict match on the wizard list. A further 86 are available
+with a measured difference, conversion or proof still open. The other 72 are absent at the
+source level. Even at ninth level, with all 24 present, 14 pass the stricter check.
+For clerics, 103 of the 161 available titles meet that check.
+
+Run `bun scripts/srd-manifest.ts` for both tables. One title counts once even when several books
+teach it. A passing comparison can include a documented conversion. Check the behavior itself
+before claiming full alignment. Nightmare, for example, has a test for a waking foe's save,
+damage and fatigue. A sleeping recipient at a distance and the next day's lost recovery remain open.
+
+The manifest lists converted fields and every mapped version still needing a correction, conversion
+review or proof. Its strict count requires a matching school, list level, resolution without conversions
+and a named identity test on the same version. Of 605 titles, 269 meet that bar on a version,
+238 on every mapped version. Of the 291 proved structural and resolution passes, 22 still use
+a conversion. These counts leave material costs and rules outside the ten fields unassessed.
+
+### The two books and their studies (DR-570)
+
+Both books teach every title on their source list already playable in another tradition.
+All eleven ninth-level cleric spells are available. Five pass the strict check.
+The fourteen corresponding domains have 85 of 126 printed lessons available at the
+published rank. Keep the local lead lesson and offer a shared spell among the three.
+Wind Wall costs a second-level slot in Air and a third-level slot on the ordinary cleric
+list. The class comparison still flags the difference. Borrowed prayers are open to
+their own domain and any other domain with an explicit lesson at that rank. For example,
+Light and Hospitality both teach Prismatic Sphere. There is no separate daily domain slot.
+
+The play check in test/spell-lists.test.ts builds a level seventeen character in each
+specialization. Each counted title must be known or offered for a lesson at its printed
+level in at least one of those books. A wizard can learn universal cantrips after creation.
+Opponents draw battle spells without spending a pick on a field-only ritual.
+
+Flame Strike keeps the divine half through fire resistance. Guidance helps attacks,
+Greater Command orders a fall and Remove Paralysis frees one creature. Poison deals its
+first injury only. Break Enchantment clears selected conditions without a caster check.
+Augury reads immediate dangers along adjacent routes. Its uncertainty and the longer
+consequences of the proposed act remain open.
+
+### Twenty more wizard titles (DR-609)
+
+The wizard list reaches 305/377 (80.9%). Flaming Sphere clears the ten measured fields.
+Its repeat costs a combat action.
+
+* Hold Portal and Arcane Lock seal doors. Walls of Ice, Force, Iron and Stone bar routes
+  from both sides. Passwall opens a temporary route, Phase Door spends a charge per company
+  crossing and Stone Shape opens a stone partition permanently. Physical locks survive.
+  Check material, thickness and individual passage next. Wall of Force rounds
+  up to whole minutes. Locate Creature gives a bearing along visible adjacent routes only.
+* Ghost Sound distracts one foe. Ventriloquism and Veil help companions pass watchers.
+  Animate Rope binds one foe. Sound placement, chosen appearances and rope custody remain open.
+* Gust of Wind disperses fog. Wall of Fire burns one rank. Black Tentacles grapples that rank.
+  Telekinesis trips one foe. Chill Touch harms the living and frightens undead. Add wind by
+  size, crossing damage, other maneuvers and Strength injury before treating these as complete.
+
+### Field targets, delayed saves and spell clocks (DR-594)
+
+The catalog gives 28 field spells a delivery and a duration. Other books inherit these when
+they teach the same spell. The delivery admits a spell to a world action and supplies the
+handbook target. The action checks the actual route, person or place. Count a single wall as
+one target even when the spell's header limits its size. Keep a whole site distinct from a
+radius. The comparison measures shape only. A single target match cannot prove every legal
+material or the number of eyes summoned.
+
+A field deadline includes the casting time and the full duration, in minutes. Inspect the
+clock after crossing a watch boundary and after restoring the game. Arcane Sight follows a
+moving caster. Prying Eyes watches routes from the launch site until departure. Phase Door
+uses a finite pool of crossings. Its remaining uses survive a save.
+
+Each attacker checks Will once against a figment. The caster's score at casting sets the DC.
+Minor and Major Image, Wall of Fire and Veil start counting their remaining time after the
+caster releases concentration. Veil also checks resistance and Will for an unwilling subject.
+The save audit reads binding checks and shadow disbelief, including a second save on a copied
+attack. Grease and Animate Rope take their Reflex saves from the spell text.
+
+These changes take the mapped titles failing resolution from 120 to 100. The remaining
+differences overlap. Targeting occurs on 65 titles, duration on 36, saves on 28 and DC on 28.
+
+### Wizard work remaining (DR-569)
+
+Of the 86 wizard titles under review, 59 have a targeting difference or conversion and 33 a
+duration difference or conversion. The sets overlap. Measure the subjects and clocks of field
+actions from their rules. An empty combat effect list cannot establish either. Among 72 missing
+titles, the manifest assigns nine first to objects, eight to shelters, six to messages and seven
+to triggers. Follow a portable object from acquisition through enchantment and transfer first.
+
+* **See a place without visiting it.** Arcane Eye and Clairaudience/Clairvoyance chart one
+  adjacent place. The mobile sensor follows visible open routes. Both last one minute per level after the
+  ritual. Detect Scrying notices a sensor here. False Vision masks occupants. Range in feet,
+  listening, a chosen false scene and a check to identify the viewer are still open.
+* **Change a fight.** Fire burns the whole rank of a Web and deals 2d4 to those it held.
+  Grease repeats a Reflex save with a combat penalty for falling. Sleet Storm hides a rank
+  and Wind Wall stops missiles. Check footing, walls between ranks and wind next. Blight
+  needs a plant body. Its test supplies one. Hypnotism uses living Hit Dice and a separate
+  duration roll. Disguise Self and Seeming grant stealth without a chosen identity. Mount
+  and Phantom Steed use the light horse in combat. Riding and travel still need a mount.
+* **Divide a volley.** One slot buys the usual missiles or rays. Split alternates them
+  between the chosen foe and the first other visible foe. Arbitrary allocations remain open.
+  Flare affects one subject and the direct Freezing Sphere bursts. The latter still lacks the
+  delayed globe. True Strike ends on the next attack or at the end of the next round.
+* **Keep a permanent change.** Soul Bind, Temporal Stasis, Baleful Polymorph, Permanent
+  Image and Trap the Soul use the removal clock. A condition needs a continuing subject.
+  A discarded encounter body still has no independent prison, gem or place in the world.
+* **Prepare and recall.** Mnemonic Enhancer prepares three temporary levels for a day.
+  Kyr spends them on the next eligible spells. Its retain option, components and casting delay
+  remain open. Mage’s Lucubration records actual casts while known, excludes item and innate
+  powers and freezes the eligible names at casting. The next eligible use within a day picks
+  the spell. Cantrips already cost no slot.
+* **Use a route or make one.** Spider Climb, Levitate and Gaseous Form cross climbing
+  obstacles. Mist passes through cracks and resists ordinary blows. Jump adds to a jumping
+  check. Water Breathing divides one pool of watches among living recipients. Expeditious
+  Retreat improves escape odds. Tongues permits parley with a thinking foe across a language
+  barrier. Test these at authored obstacles. Flight speed, currents, changing armour and
+  the weight of lifted objects remain open.
+* **Read a signature.** Arcane Mark persists until dismissal or Erase by another reader.
+  Detect Magic reveals the writing and Read Magic keeps the reader’s recognition of the
+  signature. Detect Magic surveys a site for up to a minute per level.
+  A cone and sustained concentration remain open. Loose objects, pages and graded aura strength are still open.
+* **Enchant one weapon.** Keen Edge, Align Weapon and Disrupting Weapon share the custody
+  rules of Magic Weapon and Greater Magic Weapon. Each cast targets one wielded manufactured
+  weapon. Its bearer supplies Will and spell resistance. Separate item saves, loose targets
+  and groups of projectiles remain open. Keen Edge uses the game’s base threat of 20.
+  A second blade gets no benefit. A handoff preserves the priest’s original save difficulty
+  and caster level. Against a balor or marilith, good alone still leaves the cold iron requirement.
+* **Follow the bearer.** Four circles and Invisibility Sphere use the chosen creature’s rank.
+  A successful save or blocked cast prevents the entire ward. Recipients are selected at casting.
+  Movement, separation, objects, inward binding diagrams and perception inside a sphere remain open.
+  Mass Invisibility reaches both ranks. Remove Fear counts one extra ally per four levels and ends
+  fear outright. Rage keeps its duration until concentration ends. Animal Growth still lacks reach.
+* **Resolve the remaining conversions in batches.** Eighteen spells now use spell level and the casting
+  score modifier plus any explicit bonus. The audit retests a match at caster level twenty.
+  Entangle and Hold Animal use local cleric lists, so their source DC comparison stays open.
+  The ten callings now use base save tables at the current effective level. A direct spell save
+  against a named harm such as fear or disease keeps its immunity and can succeed every time.
+  The catalog uses fighter for warrior, wizard for mage, rogue for thief, psion for mystic and
+  aristocrat for noble. Classless bodies without printed saves still add level. Check racial
+  Hit Dice next. Multiclass base saves will need the levels of each calling separately.
+  The touch check now distinguishes willing and dead recipients from a resisted curse. Raise
+  Dead still restores half health and lacks the source costs. Keep its identity grade open.
+  Cure and Heal mend living allies or harm undead foes. The four mass cures share a count
+  between both sides. Mass Heal can cleanse every living ally and harm every undead foe.
+  Encounter order and allegiance decide recipients. Choice and spacing remain open. Keep the
+  two branches visible in the audit because the source headers describe a harmless touch.
+* **Name an ally.** Both books share 94 entries across the nine Summon Monster lists.
+  Choose one ally at the spell’s tier, 1d3 of one kind a tier below or 1d4+1 of one kind
+  from a still lower tier. The lower list supplies the encounter level. The higher spell
+  pays the slot and sets the duration. The plain command keeps the local draw. The encounter
+  limit still applies. Check aquatic forms, templates, arrival time, placement and dismissal
+  next. The new beasts have their attack routines. Two claw hits can rend the same victim
+  once per routine. Pounce, rake and stampede remain open.
+* **Test both outcomes of a save.** Shout, Greater Shout and Sunburst retain damage on
+  a successful save. Antipathy leaves discomfort on a successful save against flight.
+  Entangle still needs reduced movement on success and repeated checks.
+* **Repair the common cases first.** Of 100 mapped failures, 5 differ only on save and
+  difficulty, 29 only on target, 5 only on duration and 12 only on target and duration.
+  Eight of those twelve are Symbols. Each battle mark has a trigger and its own clock.
+  Area dispelling checks the mark separately from spells on each occupant. Disjunction ends
+  the mark outright. A lasting injury can survive either. The next proof is a world inscription
+  with a dormant state, a chosen trigger and a clock that survives leaving the site and reloading.
+  The current rank and battle clock do not meet that requirement.
+  The four alignment auras now count their casters first and skip allies in another rank.
+  Hypnotic Pattern and Rainbow Pattern keep the original cast on its subjects while the
+  caster spends actions concentrating. A failed injury check releases the spell. Damage to
+  a fascinated creature frees only that creature. Rainbow Pattern still stays in one rank.
+  For Scintillating Pattern, time the display independently of each victim’s rolled recovery.
+  Freezing unconsciousness, stunning or confusion would extend the wrong effect.
+* **Review the 62 unmapped titles with no flagged dependency.** Read the source text for each.
+  Start with transmutation (23), evocation (12) and enchantment (11). Reject a close name when
+  the effect is wrong. For the rest of the 211, use the manifest's primary tasks. Object custody
+  and equipment come first, followed by area delivery and summons.
+* **Prove one subschool end to end.** Blink is the Gatekeeper's course. Of eleven source
+  teleportations, four pass with proofs. Check Dimension Door's destination, Plane Shift's
+  unwilling target, Refuge's token and Teleportation Circle's trigger and lifetime. Then use
+  the object work for Teleport Object. Tree Stride and Transport via Plants need real trees,
+  a legal exit and a failed journey that leaves the party in place.
+* **Keep lessons distinct from source classifications.** A first study leads each school or
+  domain rank. A minor school also offers other eligible spells of its subject. Blink itself is
+  motion. It bridges third level without changing its classification. For Light, test the same
+  hidden target before illumination, under a revealing light and after darkness returns. For
+  Sound, test the same cast in a quiet room, through a door and under Silence. For Dreams, connect
+  the sleeper to the next rest. Greater Wish is a local ninth-level summit outside the 605.
+
+### Read a character back from paper
+
+The first printed spider had Dexterity 17, a check bonus of +1 from the original 13, and climbing attributed
+to gear. The field check and carrying capacity now read the same physical body as combat. The character sheet
+credits Spider Form for climbing. Keep comparing the record with an action a player can take.
+
+1. **Equipment and attacks.** The spider now bites and the sheet shows its dagger stowed. Next suppress
+   incompatible armour and worn item effects at the source so a hidden blade's passive gifts and hooks
+   cannot affect a bite. Compare burden, armour class and a triggered effect before and after dispelling.
+2. **Durations and sources.** The record can say a form has 134 rounds left or two watches remaining.
+   Field time rounds up when the first watch passes. Preserve the unspent fraction when moving between
+   clocks. Show each change of score with its source, bonus type and suppressed alternatives.
+3. **Scouting and movement.** Distinguish a spider's climb from a trained climber's equipment and an
+   eagle's view from ordinary wayfinding. Print movement modes and prove them at an obstacle.
+4. **Spellbooks.** Rows carry the prepared names and per-spell DC. Include the caster level and actual
+   duration at that level beside the scaling rule. Multiple callings will need separate sources of slots.
+
+### One transformation through the five shared rules (OR-9878)
+
+Metamorphosis has ten lessons from Mending through Polymorph to Shapechange.
+The [Polymorph rule](https://www.d20srd.org/srd/spells/polymorph.htm) grants extraordinary
+special attacks. Kyr also gives each animal a field use (DR-602).
+
+1. **Choose a body.** Fourth-level Polymorph offers a living subject a mouse or eagle at
+   1 HD, wolf or spider at 2, bear, constrictor or reef shark at 3. The mouse uses rat scores
+   and a one-die floor. Shapechange offers all seven plus the dragon to the caster.
+   On each later combat turn the caster can switch once for free. Field changes use the
+   ordinary two-minute field action. Both keep the original duration, caster level and
+   dispel group. The condition carries the choice across saves (DR-604). The animal
+   variants read their minimum Hit Dice from the same breeds that supply their attacks.
+   Eligible breeds are still selected by hand.
+2. **Borrow attacks.** The subject keeps its attack progression. Bear and eagle strike
+   three times. A wolf can trip, a spider can poison and a constrictor can seize its prey.
+   Damage from squeezing a held creature remains open.
+3. **Keep custody.** An animal's weapon returns with any remaining enchantment.
+   Animal forms suspend worn armour, shields, hooks and item skills. The dragon
+   keeps equipment. Speech, tools and actions requiring hands still need anatomy checks.
+4. **Use the body.** Bear strength, wolf woodcraft, spider and snake climbing and eagle
+   wayfinding use company skills. At the Quittance rent office a mouse can slip under
+   the door and pull the bolt. A reef shark grants underwater breathing. Eagles and
+   dragons can chart a visible, unbarred route to a neighbouring outdoor place on the
+   same plane. The scout returns within the action. Separate scout locations, shark
+   movement on land and footing at expiry remain open.
+5. **Keep the consequences.** Polymorph lasts a minute per caster level and Shapechange ten.
+   Both persist on the road. A rope fixed by a spider and a bolt drawn by a mouse stay put
+   after expiry (test/field-magic.test.ts and test/metamorphosis.test.ts). Death and revival
+   still need proof.
+
+The Kyr corpus digest now records the doorway facts for doors and gates introduced by DR-609.
 
 ### From a catalog to play
 
 Run `bun scripts/census/srd-content.ts` for the room and item samples and
-`bun scripts/census/content-flow.ts` for the whole local catalog. The latter counts 521 things,
+`bun scripts/census/content-flow.ts` for the whole local catalog. The earlier sample counted 521 things,
 655 spell entries and 137 base creature kinds. Of those, 486 things and 299 spells pass its
 usefulness checks. Three or more files name 234 integrated things, 11 integrated spells and
 52 integrated creature kinds. A mention in several files remains a proxy for integration.
 
-* Of 4,493 resident groups in 160 seeded dungeon plans, 4,372 name a species. The planned
-  species and variation string matches a mapping in 2,507 groups. Only 263 match a form that
-  passes resolution, including 185 with an identity proof. Companions count separately. This
-  excludes later waves, keepers added outside rooms and changes during play. Check bat (211),
-  bear (172), spider (154) and xill (137) first. All four mapped forms fail resolution. Compare
-  the delivered attacks and defences at room rank and check escape routes before replacing them.
-  Another 241 groups use hollow_stalker. Leave local designs outside the SRD target unless a
-  source correspondence can be demonstrated.
-* All 45 cited items can be drawn in loot. All 45 meet the local usefulness check,
-  28 lack a named placement in the data and four meet the integration threshold. The reference
-  town now stocks five cited kinds on fixed shelves including Dispel Magic and Lightning Bolt.
-  Its chest is a data table read by the same census as other placements.
+* The DR-598 census found 4,434 resident groups in 160 plans. Of these, 4,314
+  name a species, 2,664 match a mapped form, 968 pass resolution and 706 also have
+  a focused proof. These are planned groups, separate from the kept encounter sample
+  above. The most frequent mapped gaps include bat (177), xill (137) and bear (105).
+  Compare warnings, defences and ways around the fight before changing placements.
+  Leave the 157 hollow_stalker groups outside the SRD target pending a source match.
+* All 51 cited items have a loot tier and pass the local usefulness check. Of these,
+  27 lack a named placement and four meet the integration threshold. The town's innkeeper
+  now sells the six protective scrolls alongside the earlier stock.
 * The Ring of Spell Turning follows the owner's targeted save rule. Its additional die and
   natural twenty are separate from the Revised 3.5 ward's finite reserve. The Ring of Reprisal
   keeps Orsino's percentage and damage rules. The Wand of Wonder uses Orsino's nine spells
@@ -44,7 +458,7 @@ usefulness checks. Three or more files name 234 integrated things, 11 integrated
 
 ### Recommended order and finish lines
 
-1. **Put proven forms in front of players.** The creature manifest now lists 19 sampled source
+1. **Put proven forms in front of players.** OR-13226. The creature manifest now lists 19 sampled source
    records with a passing alternative and no sampled resolution pass. Start with zombie versus
    zombie/mound (12 opening groups, 34 den groups), spider/great/cave versus spider/medium_spider
    (3 and 35), then rat versus rat/cellar (5 and 29). Compare each pair against the same low-level
@@ -52,21 +466,27 @@ usefulness checks. Three or more files name 234 integrated things, 11 integrated
    recovery after a loss. Keep the old body where the replacement would make a required fight unfair.
    Refresh the encounter sample in CI and compare the exact forms and whole groups. Keep player
    observation of the warning and choice separate from automated success.
-2. **Repair mapped spells before adding more tests alone.** Of 159 titles failing resolution,
-   131 already have a named test. 154 differ on at least one of save, difficulty, target or duration.
-   These counts overlap. Of 80 with save or difficulty differences, 39 are marked harmless in the
-   source. For 30 of those the only differences are save and difficulty. Start with Bear’s Endurance.
-   Prove a willing recipient can waive a save, an unwilling one can resist and each cast spends
-   exactly one resource. Keep exceptions visible until the rules and the comparison agree.
-   Another 23 titles differ only on targeting and 20 only on duration. Test the excluded target
-   or the last tick as well as success. The spell manifest records each selected form’s differences.
-3. **Prove recall next.** A loose item now keeps charges, material and the unspent duration
-   of a weapon spell across a reload. The first dependency of 23 object and 15 equipment spells
+2. **Repair mapped spells before adding more tests alone.** OR-13227. Of 100 titles failing
+   resolution, 93 differ on save, difficulty, target or duration. Of 31 differing on a save
+   or its difficulty, 3 are marked harmless in the source.
+
+   Team stands in for willingness. Allies accept the spell and lower resistance for that cast.
+   A chosen foe checks spell resistance first where applicable and gets one save for the whole
+   cast. In a group the primary costs a place even on success. Spare places go to allies in
+   the same rank in encounter order. See `test/spell-groups.test.ts` for both Mass Endurance
+   versions, Regenerate, the restorations and the four alignment auras. Enlarge Person still
+   lends brawn in the field. Wish copies use the paying slot for their save difficulty.
+
+   Open limits include declining an ally’s spell, choosing several unwilling targets, hostile
+   touch attacks, recalculating hit points with Constitution and targeting objects separately.
+   Keep object spells on the custody path below.
+3. **Prove recall next.** OR-13228. A loose item now keeps charges, material and the unspent duration
+   of a weapon spell across a reload. The first dependency of 21 object and 12 equipment spells
    has a test in field-magic and small/state-kinds. Next test an attempted recall while another
    creature holds the item, then a successful one from a container. Verify a unique owner and
    the disappearance of the old location. Use the same custody rule to empty an expiring room.
    Pin the source item inventory and grade acquisition, activation, depletion and transfer separately.
-4. **Expand the bestiary by mechanic.** Starting at 153, the 55 remaining records without special
+4. **Expand the bestiary by mechanic.** OR-13229. Starting at 153, the 55 remaining records without special
    attacks, 51 with spell-like abilities and 45 with improved grab would bring the ceiling to 304.
    Each record counts in its first matching group only. A further 21 list poison. These are
    opportunities, not migration estimates. Seventy unpaired records lack an ability score and 198
@@ -224,3 +644,17 @@ a temporary room.
 The next sweep should distinguish hourly powers from daily ones and check conditional fast healing
 on the mephits. The dretch still lacks a good weapon bypass, telepathy and demon summoning.
 Keep direct spell calls, observed encounters and player preference separate in the results.
+
+
+### Multiclassing and the spell path
+
+Keep total character level for experience and track the class taken at each advance. Advancement
+currently reads one class for hit dice, features and slots. Level drain needs the same history
+to remove and restore the right benefits. The first useful test is a fighter 2 / wizard 1 who
+casts a one-round-per-level spell for one round. Repeat after rest, reload and level loss.
+
+For two casting classes, identify the book on each preparation and cast. A wizard / cleric
+must spend the selected book’s slot and use its attribute and caster level even if both books
+teach the spell. Verify the forecast, actual save, duration and dispel level together.
+Offer the class at advancement and distinguish books only where the command is ambiguous.
+This is a design direction. Existing characters still have one class.

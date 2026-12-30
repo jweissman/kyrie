@@ -929,6 +929,21 @@ Feature: Fights that cost
     How: a direction; the call made and written down, then the budget read again by calling
     When: M22-beta, Game
 
+  @OR-13662 @P2 @requirement
+  Scenario: A fight of its own level costs a first-level company a fair share of its day, in any country drawn
+    Wanted: A reference band costs a first-level company a median 12% of its hit points where the world gate asks for 15
+      to 60: the longer bestiary drew two bands of the one country read anew, and one draw tips the reading under its
+      floor | the world gate and the fight budget, 29 December
+    Spec: test/small/fight-cost.test.ts
+    In: what a fight costs a first-level company
+    Test: counts what the company mended in the fight, and nothing a foe did
+    Status: closed (30 Dec, nights-1230): the reading was short by what a company mends in a fight with a second wind, had
+      once until a rest: s0's captain dealt 27 hit points, 14 of them mended, and had read as costing nothing. With that
+      counted, the Company's own hands left out (they stand in the deep to be hired, and were read as its bands) and the
+      world gate reading five countries for one (s0 and the four the page begins in), a reference band costs a first-level
+      company a median 25%, by country 12 to 52. No fight was changed. That a warrior's costs the least is OR-10326's
+    When: M22-beta, Game
+
   @OR-10377 @P2 @requirement
   Scenario: A fight met after another opens on what the company reckons of it, with the way back beside it
     Wanted: Bands come at the company one after another in the command that began a fight (Engagement.next, up to four):
@@ -1473,9 +1488,88 @@ Feature: Fights that cost
       nothing else: harm given and kept off, guards used, targets chosen and what was spent | the owner, 26 December (asks/2026-12-26-virtue-tournament.md; DR-438)
     Status: open (26 Dec)
     How: scripts/balance/virtue-borne.ts reads the first instance, one red virtue on a warrior and on a mage at levels 1, 5
-      and 9, each against its own twin (test/virtue-borne); wanted still, the other callings and levels, and more
-      foes than one, so that targets are chosen
+      and 9, each against its own twin (test/virtue-borne); scripts/balance/virtue-company.ts reads two virtues of five on
+      a warrior and on a cleric at the same levels, in a company of three, so that targets are chosen (OR-13630); wanted
+      still, the other callings and levels
     When: M22-gamma, Instruments
+
+  @OR-13630 @P2 @direction
+  Scenario: The same character, bearing other virtues, strikes others, stands between or mends
+    Wanted: Sword, Tree, Sun, Eye and Moon, two to a character, the same twice the stronger and two together a manner of
+      their own; the same people on the same seeds, a warrior and a cleric alike, and what changes is whom they strike,
+      whether they stand before another and when they mend, not their figures alone | the owner, 29 December
+      (asks/2026-12-29-virtues-experiment.md; DR-592)
+    Spec: test/virtue-company.test.ts
+    In: the same character, and a warrior and a cleric alike, fights otherwise by what is borne
+    Test: by Tree and Tree, stands before others for a great part of the fight, and takes their blows
+    Status: closed (29 Dec, virtues-1229): bun scripts/balance/virtue-company.ts; every virtue is written in
+      scripts/balance/virtues.json and none is named in the engine. The figures, and the virtues that did little, are in
+      doc/design/2026-12-29-virtues-in-combat.md
+    When: M22-gamma, Instruments
+
+  @OR-13631 @P2 @direction
+  Scenario: A condition inclines its holder toward a kind of act, by whom it is aimed at
+    Wanted: The general form under a virtue's choosing: an authored weight on harm, mending, standing between, bracing or
+      hindering, by the life left to either, whether the one aimed at is pressed or can mend, and what it is under; and
+      the moment of harm done with no blow, so that a spell marks its foe as a blow does | the owner, 29 December
+      (asks/2026-12-29-virtues-experiment.md; DR-592)
+    Spec: test/small/leanings.test.ts
+    In: what a condition inclines its holder to
+    Test: is weighed by the one an act is aimed at: its life, its trade, and what it is under
+    Status: closed (29 Dec, virtues-1229): Condition.leans, read by Leanings where the tactics choose, and Hooks.onHarm. No
+      content says either, and four hundred seeded fights came out the same before and after, event for event
+    When: M22-gamma, Instruments
+
+  @OR-13632 @P3 @direction
+  Scenario: Three ways of fighting answer one another at every level
+    Wanted: Force spent early beats a guard that takes time to rise; reading a foe and unbalancing it beats one who lives by
+      mending; and enduring and mending outlast the force once it is spent: for a warrior and a cleric, from the first
+      level to the ninth, with no bonus of one against another | the owner, 29 December
+      (asks/2026-12-29-virtues-experiment.md; DR-592)
+    How: scripts/balance/virtue-company.ts --read=ring. All three hold at level 9 for both callings; at level 5 one link is
+      even for each; at level 1 a fight is over before anything has had time (doc/design/2026-12-29-virtues-in-combat.md)
+    Status: open (29 Dec)
+    When: M22-gamma, Instruments
+
+  @OR-13633 @P2 @defect
+  Scenario: A guard nobody can see does not stop the fight
+    Wanted: a blow aimed at one who is guarded goes to the guard, and where the guard was unseen it could be aimed at nobody,
+      so that the fight broke off with an error ("No eligible ability target") | the laboratory of virtues, 29 December:
+      a warrior made invisible while he stood before a mage
+    Spec: test/small/leanings.test.ts
+    In: a guard who cannot be seen
+    Test: stands in no blow's way: it goes on to the one it is aimed at, and is not refused
+    Status: closed (29 Dec, virtues-1229): the blow goes on to the one it was aimed at, unless its striker sees the unseen
+    When: M22-beta, Game
+
+  @OR-13634 @P3 @direction
+  Scenario: A foe's mending of its own can be answered as it is done
+    Wanted: A reaction to what a foe does for its own side (a cure broken in on), beside those to what it does to yours. The
+      key is there (onEnemyHeal) and never sounds: a reaction is asked for only where an act falls on the other side
+      (Reactions.provoke, in AbilityUse.effectOn), and no more than that is missing. So a virtue of reading spoils a
+      mending beforehand and cannot break in on it | the laboratory of virtues, 29 December (DR-592)
+    Status: open (29 Dec)
+    When: M22-gamma, Instruments
+
+  @OR-13635 @P3 @direction
+  Scenario: What a virtue inclines its bearer to is as good for them as it is like them
+    Wanted: A virtue's choosing wins as many fights as the same virtue with its choosing taken away, or more. The weights
+      are fixed, and are blind to how the fight goes: a Tree stands between when a blow would have ended it. To be tried: a
+      leaning that reads whether the act is worth it (the harm that is meant, and what one's own blow would take) | the
+      laboratory of virtues, 29 December (DR-592)
+    How: scripts/balance/virtue-company.ts --read=deaf reads the same without it
+    Status: open (29 Dec)
+    When: M22-gamma, Instruments
+
+  @OR-13636 @P3 @direction
+  Scenario: A virtue is a trait, set in one of a character's two places
+    Wanted: Where the laboratory's gift is a condition laid on as a fight begins, a character's would be a trait it holds,
+      granting what a trait grants already (abilities, and what is done as a fight begins), and leaning its holder from
+      there; two places to a character, the first filled by the role until something is chosen. Shown only once a rule of
+      the game is written for it, and no colour before then | the owner, 29 December
+      (asks/2026-12-29-virtues-experiment.md; DR-592)
+    Status: open (29 Dec)
+    When: M22-gamma, Game
 
   @OR-11942 @P3 @direction
   Scenario: Two virtues of one colour win by different means
@@ -1733,6 +1827,32 @@ Feature: Fights that cost
       challenge twelve on; it has what height the others leave it, and one other alone is a card as each of three is
     When: M22-beta, Game
 
+  @OR-13612 @P2 @requirement
+  Scenario: The first foe of a life is nobody's dead pet
+    Wanted: the church's cat, some months buried, was one of the eight foes a life first meets, and came at the company
+      with its tail left behind | the owner, 29 December: "Why are we fighting a dead cat? This is kind of gross"
+    Spec: test/small/crypt-lost.test.ts
+    In: what the beast of the crypt had of the church's
+    Test: is a thing that lies there, wherever the page says that one does
+    Status: closed (29 Dec, no-dead-cat-1229): the church's cat is no foe of a life any more. A kite nests in the crypt in
+      altar-cloths it has stolen, one of them whole and to be given back; it is beaten alone more often than not, as the
+      other seven are, by sixty fights and no longer twenty (test/village-crypt.test.ts)
+    When: M22-beta, Game
+
+  @OR-13613 @P2 @requirement
+  Scenario: What is terrible is told by dread and not by disgust
+    Wanted: the risen dead were "dead flesh walking, slow and stinking, falling apart as it comes", a mouther was "a heap of
+      flesh and mouths", a hand hung severed from a latch in the Mint | the owner, 29 December: "high, purged of the
+      gross"
+    Spec: test/small/foregone-fight.test.ts
+    In: a foregone fight
+    Test: has its own page where whoever holds the way of the aim followed is called as nobody else is
+    Status: closed (29 Dec, no-dead-cat-1229): every line the game says was read for rot, slime, insides and stench, and how
+      every foe is introduced; thirty were written again. The risen dead are up and walking with nobody left behind the
+      eyes, a mouther whispers at the edge of the water, an empty gauntlet hangs from the latch in the Mint. Nine more words
+      are kept back (data/editorial/reserved-words.json)
+    When: M22-beta, World
+
   @OR-13520 @P2 @requirement
   Scenario: A foe is put as a fight only where there is something in it to lose or to win
     Wanted: A single beetle, "easily won", is a page of a fight with nothing at stake. Of the four things a fight
@@ -1762,3 +1882,74 @@ Feature: Fights that cost
     How: data/generation/town/village.kyrt; scripts/first-hour-fights.ts --village
     Status: open (29 Dec)
     When: M22-beta, Game
+
+  @OR-13619 @P2 @defect
+  Scenario: The kite under the church is a first foe like the others
+    Wanted: the kite that took the cat's place was called a hard fight to a lone warrior, and the aim's gold stopped before
+      it (pufopude, the brothers' letter) | main's whole suite, 29 December (run 52629107360)
+    Spec: test/features/world/gold-past-the-errand.pin.test.ts
+    In: World › Gold past the errand
+    Test: leads the jar of day from the shrine to the stair under the fallen stones by gold, at every place on the way
+    Status: closed (29 Dec, first-foe-1229): the kite wore hide and had its scores rolled; it has a bird's stat block as the
+      owl and the raven do, and a lone warrior is told the fight should be won, so the gold goes on past it
+    When: M22-beta, Game
+
+  Scenario: Reading a pending strike preserves replay
+    Spec: test/small/heavy-blow.test.ts
+    In: before a heavy blow lands
+    Test: can pause at a declared blow and pass without changing either clock or the draws
+
+  Scenario: A turn lost to daze still counts
+    Spec: test/small/heavy-blow.test.ts
+    In: before a heavy blow lands
+    Test: charges exactly one lost turn for an owner-turn daze under either clock
+
+  Scenario: A guard can meet the strike in rehearsal
+    Spec: test/small/heavy-blow.test.ts
+    In: before a heavy blow lands
+    Test: rehearses a last instant guard against the declared target on a detached state
+
+  Scenario: The threatened wizard can choose to act before the blow
+    Spec: test/celerity.test.ts
+    In: Celerity
+    Test: offers two answers in the hand and replays both choices through the controller
+
+  Scenario: Passing preserves the original attack
+    Spec: test/celerity.test.ts
+    In: Celerity
+    Test: passes for free without shifting either clock or the striker’s dice
+
+  Scenario: Defending costs the caster the next turn
+    Spec: test/celerity.test.ts
+    In: Celerity
+    Test: pays once, guards before the blow and loses exactly the next turn
+
+  Scenario: A borrowed shape never extends the daze
+    Spec: test/celerity.test.ts
+    In: Celerity
+    Test: borrows a body but loses just one turn even with Faerie Charm
+
+  Scenario: A spell without power stays out of the hand
+    Spec: test/celerity.test.ts
+    In: Celerity
+    Test: never offers a reaction without a slot or under a casting ban
+
+  Scenario: A blow cannot follow the wizard to another plane
+    Spec: test/celerity.test.ts
+    In: Celerity
+    Test: loses the original blow when the caster leaves the material plane
+
+  Scenario: A borrowed spell can break the blow
+    Spec: test/celerity.test.ts
+    In: Celerity
+    Test: spends a second spell separately and cancels a broken blow
+
+  Scenario: A spell with several ways to cast it is one row, which asks which way
+    Spec: test/small/spell-forms.test.ts
+    In: a spell with several ways to cast it
+    Test: is one row, which asks who answers a summons: every one that may, each cast by its own command
+
+  Scenario: The first foe a blow is lit at answers the danger the page has just named, or says why another is struck first
+    Spec: test/lit-foe-answers.test.ts
+    In: the foe a blow is lit at
+    Test: is never one the page has not warned of, unsaid, in any turn; and the runner lists them the same

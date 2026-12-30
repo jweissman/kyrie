@@ -14,13 +14,298 @@
     "celestial": "defensive"
   },
   "species": {
+    "kobold_zombie": {
+      "variantOf": "zombie",
+      "name": "Kobold zombie",
+      "type": "undead",
+      "kind": "monster",
+      "description": "A dead kobold with a short spear clutched in both hands.",
+      "looks": "A dead kobold with a short spear clutched in both hands.",
+      "portrait": "monsters/zombie",
+      "statistics": {
+        "attributes": {
+          "strength": 8,
+          "dexterity": 11,
+          "constitution": 10,
+          "intelligence": 1,
+          "wisdom": 10,
+          "charisma": 1
+        },
+        "weapon": "fist",
+        "primary": "strength",
+        "hide": 1,
+        "hitDice": "2d12+3",
+        "listedHp": 16,
+        "saves": {
+          "fortitude": 0,
+          "reflex": 0,
+          "will": 3
+        },
+        "actions": 1
+      },
+      "outfit": {
+        "ancestry": "kobold",
+        "weapon": "spear",
+        "attackBonus": 0,
+        "damageBonus": -1,
+        "damage": "1d6"
+      },
+      "traits": [
+        "undead",
+        "bloodless",
+        "darkvision"
+      ],
+      "abilities": [],
+      "defenses": [
+        {
+          "kind": "reduction",
+          "amount": 5,
+          "unless": [
+            "slashing"
+          ]
+        }
+      ],
+      "habitats": [
+        "barrow"
+      ],
+      "temperament": "savage",
+      "source": {
+        "kyr": true,
+        "fidelity": "adapted",
+        "srd35": "monster:kobold-zombie",
+        "conversion": "srd35-westernesse-v1",
+        "notes": "Printed melee routine and defences. Constitution 10 and Intelligence 1 stand in for absent scores."
+      }
+    },
+    "ogre_zombie": {
+      "variantOf": "zombie",
+      "name": "Ogre zombie",
+      "type": "undead",
+      "kind": "monster",
+      "description": "A dead ogre, a knotted club dragging behind it along the stones.",
+      "looks": "A dead ogre, a knotted club dragging behind it along the stones.",
+      "portrait": "monsters/zombie",
+      "statistics": {
+        "attributes": {
+          "strength": 23,
+          "dexterity": 6,
+          "constitution": 10,
+          "intelligence": 1,
+          "wisdom": 10,
+          "charisma": 1
+        },
+        "weapon": "fist",
+        "primary": "strength",
+        "hide": 7,
+        "hitDice": "8d12+3",
+        "listedHp": 55,
+        "saves": {
+          "fortitude": 2,
+          "reflex": 0,
+          "will": 6
+        },
+        "actions": 1
+      },
+      "outfit": {
+        "ancestry": "ogre",
+        "weapon": "greatclub",
+        "attackBonus": 9,
+        "damageBonus": 9,
+        "damage": "2d8"
+      },
+      "traits": [
+        "undead",
+        "bloodless",
+        "darkvision"
+      ],
+      "abilities": [],
+      "defenses": [
+        {
+          "kind": "reduction",
+          "amount": 5,
+          "unless": [
+            "slashing"
+          ]
+        }
+      ],
+      "habitats": [
+        "barrow"
+      ],
+      "temperament": "savage",
+      "source": {
+        "kyr": true,
+        "fidelity": "adapted",
+        "srd35": "monster:ogre-zombie",
+        "conversion": "srd35-westernesse-v1",
+        "notes": "Printed melee routine and defences. Constitution 10 and Intelligence 1 stand in for absent scores."
+      }
+    },
+    "gnoll_guard": {
+      "name": "Gnoll guard",
+      "type": "humanoid",
+      "kind": "monster",
+      "tongues": [
+        "common"
+      ],
+      "description": "A gnoll in a shirt of iron rings, a chipped axe across one shoulder.",
+      "looks": "A gnoll in a shirt of iron rings, a chipped axe across one shoulder.",
+      "portrait": "pcs/warrior-gnoll-neither-gnoll-i",
+      "statistics": {
+        "attributes": {
+          "strength": 15,
+          "dexterity": 10,
+          "constitution": 13,
+          "intelligence": 8,
+          "wisdom": 11,
+          "charisma": 8
+        },
+        "hitDice": "2d8+2",
+        "listedHp": 11,
+        "primary": "strength",
+        "weapon": "fist",
+        "hide": 1,
+        "saves": {
+          "fortitude": 4,
+          "reflex": 0,
+          "will": 0
+        }
+      },
+      "outfit": {
+        "ancestry": "gnoll",
+        "weapon": "battleaxe",
+        "armor": "ring",
+        "attackBonus": 3,
+        "damageBonus": 2
+      },
+      "abilities": [],
+      "traits": [
+        "darkvision",
+        "humanoid"
+      ],
+      "temperament": "territorial",
+      "habitats": [
+        "cave"
+      ],
+      "source": {
+        "kyr": true,
+        "srd35": "monster:gnoll",
+        "conversion": "srd35-westernesse-v1",
+        "notes": "Fixed melee statistics with local armour and arms. The guard speaks Common."
+      }
+    },
+    "kobold_guard": {
+      "name": "Kobold guard",
+      "type": "humanoid",
+      "kind": "monster",
+      "tongues": [
+        "common"
+      ],
+      "description": "A small red-scaled sentry, its spear level with your knees.",
+      "looks": "A small red-scaled sentry, its spear level with your knees.",
+      "portrait": "pcs/warrior-kobold-neither-kobolds-i",
+      "statistics": {
+        "attributes": {
+          "strength": 9,
+          "dexterity": 13,
+          "constitution": 10,
+          "intelligence": 10,
+          "wisdom": 9,
+          "charisma": 8
+        },
+        "hitDice": "1d8",
+        "listedHp": 4,
+        "primary": "strength",
+        "weapon": "fist",
+        "hide": 1,
+        "saves": {
+          "fortitude": 2,
+          "reflex": 1,
+          "will": -1
+        }
+      },
+      "outfit": {
+        "ancestry": "kobold",
+        "weapon": "spear",
+        "armor": "hide_armor",
+        "attackBonus": 1,
+        "damageBonus": -1
+      },
+      "abilities": [],
+      "traits": [
+        "darkvision",
+        "humanoid"
+      ],
+      "temperament": "territorial",
+      "habitats": [
+        "cave"
+      ],
+      "source": {
+        "kyr": true,
+        "srd35": "monster:kobold-1st-level-warrior",
+        "conversion": "srd35-westernesse-v1",
+        "notes": "Fixed melee statistics with local armour and arms. Light sensitivity remains open."
+      }
+    },
+    "ogre_guard": {
+      "name": "Ogre guard",
+      "type": "giant",
+      "kind": "monster",
+      "tongues": [
+        "common"
+      ],
+      "description": "An ogre in a leather coat, an oak club gripped in both hands.",
+      "looks": "An ogre in a leather coat, an oak club gripped in both hands.",
+      "portrait": "pcs/warrior-ogre-neither-ogres-i",
+      "statistics": {
+        "attributes": {
+          "strength": 21,
+          "dexterity": 8,
+          "constitution": 15,
+          "intelligence": 6,
+          "wisdom": 10,
+          "charisma": 7
+        },
+        "hitDice": "4d8+11",
+        "listedHp": 29,
+        "primary": "strength",
+        "weapon": "fist",
+        "hide": 5,
+        "saves": {
+          "fortitude": 6,
+          "reflex": 0,
+          "will": 1
+        }
+      },
+      "outfit": {
+        "ancestry": "ogre",
+        "weapon": "greatclub",
+        "armor": "leather",
+        "attackBonus": 8,
+        "damageBonus": 7,
+        "damage": "2d8"
+      },
+      "abilities": [],
+      "traits": [
+        "darkvision"
+      ],
+      "temperament": "territorial",
+      "habitats": [
+        "cave"
+      ],
+      "source": {
+        "kyr": true,
+        "srd35": "monster:ogre",
+        "conversion": "srd35-westernesse-v1",
+        "notes": "Fixed melee statistics with local armour and arms. Low-light vision remains open."
+      }
+    },
     "brass_bailiff": {
       "variantOf": "golem",
       "name": "Brass bailiff",
       "type": "construct",
       "kind": "monster",
       "description": "A moneyer builds a bailiff from the coins too light to pass. A single green lens focuses a ray that turns flesh to dust.",
-      "looks": "Stacks of punched brass pennies turn on a spine of wire. The face has one green eye.",
+      "looks": "A spine of wire on which stacks of punched brass pennies turn, with one green eye for a face.",
       "statistics": {
         "attributes": {
           "strength": 17,
@@ -352,6 +637,7 @@
         "mass_curse"
       ],
       "traits": [
+        "darkvision",
         "fiendish"
       ],
       "alone": true,
@@ -368,6 +654,7 @@
         "notes": "Composed by OrsinoMonsters (demon class, Balor type, wildtype aspect, any terrain, level 1); attributes rise by round(level / 8) and hit points by three a level, as the template."
       },
       "defenses": [
+        {"kind": "reduction", "amount": 15, "unless": ["cold_iron", "good"], "all": true},
         {
           "kind": "spellResistance",
           "amount": 28
@@ -523,6 +810,7 @@
         "lightning_bolt"
       ],
       "traits": [
+        "darkvision",
         "wild"
       ],
       "habitats": [
@@ -682,6 +970,7 @@
         "inspire"
       ],
       "traits": [
+        "darkvision",
         "celestial",
         "formidable"
       ],
@@ -699,6 +988,7 @@
         "notes": "Composed by OrsinoMonsters (celestial class, Deva type, wildtype aspect, any terrain, level 1); attributes rise by round(level / 8) and hit points by three a level, as the template."
       },
       "defenses": [
+        {"kind": "reduction", "amount": 10, "unless": ["evil"]},
         {
           "kind": "spellResistance",
           "amount": 30
@@ -711,7 +1001,7 @@
       "type": "aberration",
       "kind": "monster",
       "description": "An aberration of Orsino's bestiary. It fights with tentacles, armoured in hide armor, and knows Terror, Curse, Sleep, Charm Person, Mind Melt, Confuse, Flesh to Stone, Paralyzing Touch and Scream.",
-      "looks": "A floating mass of flesh crowded with eyes of every size, each looking somewhere else.",
+      "looks": "A great pale globe adrift in the air, crowded with eyes of every size, each looking somewhere else.",
       "portrait": "monsters/discerner",
       "statistics": {
         "attributes": {
@@ -951,6 +1241,7 @@
         "defend"
       ],
       "traits": [
+        "darkvision",
         "elemental"
       ],
       "worth": {
@@ -1052,6 +1343,7 @@
         "paralyzing_touch"
       ],
       "traits": [
+        "darkvision",
         "undead",
         "regeneration"
       ],
@@ -1102,6 +1394,7 @@
         }
       },
       "traits": [
+        "darkvision",
         "construct"
       ],
       "resistances": {
@@ -1177,7 +1470,7 @@
       "type": "undead",
       "kind": "monster",
       "description": "An undead of Orsino's bestiary. It fights with claws, armoured in clothing, and knows Curse, Scream, Life Drain, Animate Dead and Death.",
-      "looks": "A dead sorcerer in rotting robes of state, skin dried to the skull, a crown on its brow and light in its eye-pits.",
+      "looks": "A dead sorcerer in the last threads of robes of state, a crown on its brow, and light where its eyes were.",
       "portrait": "monsters/lich",
       "statistics": {
         "attributes": {
@@ -1265,6 +1558,7 @@
         "rapid_strike"
       ],
       "traits": [
+        "darkvision",
         "fiendish"
       ],
       "alone": true,
@@ -1281,6 +1575,7 @@
         "notes": "Composed by OrsinoMonsters (demon class, Marilith type, wildtype aspect, any terrain, level 1); attributes rise by round(level / 8) and hit points by three a level, as the template."
       },
       "defenses": [
+        {"kind": "reduction", "amount": 10, "unless": ["cold_iron", "good"], "all": true},
         {
           "kind": "spellResistance",
           "amount": 25
@@ -1319,6 +1614,7 @@
         "defend"
       ],
       "traits": [
+        "darkvision",
         "elemental"
       ],
       "worth": {
@@ -1398,7 +1694,7 @@
       "type": "aberration",
       "kind": "monster",
       "description": "An aberration of Orsino's bestiary. It fights with tentacles, armoured in hide armor, and knows Terror, Curse, Sleep, Charm Person, Mind Melt and Acid Spray.",
-      "looks": "A heap of flesh covered in mouths and eyes, gibbering, flowing over the floor.",
+      "looks": "A pale thing without a shape, all eyes and mouths, that flows over the floor and whispers in a hundred voices.",
       "portrait": "monsters/mouther",
       "statistics": {
         "attributes": {
@@ -1429,6 +1725,7 @@
         "acid_spray"
       ],
       "traits": [
+        "darkvision",
         "outsider",
         "regeneration"
       ],
@@ -1486,6 +1783,7 @@
         "reckless_attack"
       ],
       "traits": [
+        "darkvision",
         "undead",
         "regeneration"
       ],
@@ -1548,6 +1846,7 @@
         "fear"
       ],
       "traits": [
+        "darkvision",
         "wild"
       ],
       "alone": true,
@@ -1623,7 +1922,7 @@
       "type": "aberration",
       "kind": "monster",
       "description": "An aberration of Orsino's bestiary. It fights with tentacles, armoured in hide armor, and knows Terror, Curse, Sleep, Charm Person, Mind Melt and Engulf.",
-      "looks": "A glistening mass of grey-green slime, shapeless, carrying half-dissolved bones in it.",
+      "looks": "A grey-green pool that has got up and walks, clear enough to show the old sword hanging in it.",
       "portrait": "monsters/ooze",
       "statistics": {
         "attributes": {
@@ -1654,6 +1953,7 @@
         "engulf"
       ],
       "traits": [
+        "blindsight",
         "outsider"
       ],
       "habitats": [
@@ -1916,6 +2216,7 @@
         "rally"
       ],
       "traits": [
+        "darkvision",
         "celestial",
         "formidable"
       ],
@@ -2087,6 +2388,7 @@
         "earthquake"
       ],
       "traits": [
+        "darkvision",
         "huge",
         "formidable"
       ],
@@ -2104,6 +2406,7 @@
         "notes": "Composed by OrsinoMonsters (giant class, Titan type, wildtype aspect, any terrain, level 1); attributes rise by round(level / 8) and hit points by three a level, as the template."
       },
       "defenses": [
+        {"kind": "reduction", "amount": 15, "unless": ["lawful"]},
         {
           "kind": "spellResistance",
           "amount": 32
@@ -2175,7 +2478,7 @@
       "type": "beast",
       "kind": "monster",
       "description": "A beast of Orsino's bestiary. It fights with claws, armoured in hide armor, and knows Maul, Charge, Rage, Poison Bite and Life Drain.",
-      "looks": "A gaunt, antlered thing of the winter woods, emaciated and grey, its lips eaten away.",
+      "looks": "A gaunt, antlered thing of the winter woods, starved and grey, with frost on its breath.",
       "portrait": "monsters/wendigo",
       "statistics": {
         "attributes": {
@@ -2256,6 +2559,7 @@
         "energy_drain"
       ],
       "traits": [
+        "darkvision",
         "undead",
         "incorporeal"
       ],
@@ -2359,6 +2663,7 @@
         "maul"
       ],
       "traits": [
+        "darkvision",
         "formidable",
         "flying"
       ],
@@ -2406,8 +2711,8 @@
       "name": "Zombie",
       "type": "undead",
       "kind": "monster",
-      "description": "A reanimated corpse, mindless and driven by hunger for the living.",
-      "looks": "A decaying body with vacant eyes and stiff movements, often covered in dirt and blood.",
+      "description": "One of the dead that has been called up out of the ground, and has forgotten why.",
+      "looks": "A grey, stiff figure in its grave-clothes, earth on its shoulders, its eyes open on nothing.",
       "portrait": "monsters/zombie",
       "statistics": {
         "attributes": "rolled",
@@ -2417,6 +2722,7 @@
         "armor": "cloth"
       },
       "traits": [
+        "darkvision",
         "undead"
       ],
       "abilities": [
@@ -2489,7 +2795,7 @@
       "abilities": [
         "maul"
       ],
-      "traits": [],
+      "traits": ["darkvision"],
       "worth": {
         "base": 200,
         "perLevel": 75
@@ -2517,7 +2823,7 @@
       "abilities": [
         "charm"
       ],
-      "traits": [],
+      "traits": ["darkvision"],
       "worth": {
         "base": 150,
         "perLevel": 50
@@ -2573,7 +2879,7 @@
       "abilities": [
         "charge"
       ],
-      "traits": [],
+      "traits": ["darkvision"],
       "worth": {
         "base": 100,
         "perLevel": 50
@@ -2614,7 +2920,7 @@
         "charge",
         "heal"
       ],
-      "traits": [],
+      "traits": ["darkvision"],
       "defenses": [
         {
           "kind": "immunity",
@@ -2669,7 +2975,7 @@
         "armor": "chitin"
       },
       "abilities": [ "falling_blow"],
-      "traits": [],
+      "traits": ["darkvision"],
       "worth": {
         "base": 120,
         "perLevel": 40
@@ -2700,7 +3006,7 @@
         "armor": "scale"
       },
       "abilities": [],
-      "traits": ["sound_sighted"],
+      "traits": ["sound_sighted", "blindsight"],
       "worth": {
         "base": 150,
         "perLevel": 50

@@ -10,6 +10,10 @@ import { Played } from './support/played';
 // yard__calling_warrior), and a member had been given only the last installed, so a voice keyed on the calling spoke in
 // one module and was silent in every other, and in every drawn world. A member is of their calling under each.
 describe('a calling in a campaign of several modules', () => {
+  // The shared rules' own lines to notice (what is heard from the next room) are the world's, not each module's: a
+  // drawn world of thirty modules had 273 of them, all asked every turn, and an hour's waiting took twice as long
+  // (OR-13586).
+  let played: PlaySession | undefined;
   it('is the member\'s under every module\'s own name for it', async () => {
     const voice = (who: string) => `  Relation heard_${who}(group).
   Rule ${who}_voice when memberOf(?m, party) and hasCalling(?m, calling_warrior) and not heard_${who}(party) {
@@ -35,7 +39,13 @@ ${voice('yard')}
       party: [{ name: 'Ama', raceId: 'human', classId: 'warrior' }] }) });
     const s = await PlaySession.start(src.resolve('copies.campaign.json'), 'copies', src);
     await Played.leg(s, 'wait');
+    played = s;
     const w = s.campaign.world;
     expect(['hall', 'yard'].map(m => w.test(ModuleWriter.call(`${m}__heard_${m}`, 'party')))).toEqual([true, true]);
   }, 60000);
+  it('hears what the shared rules give to hear by one line of each, however many modules read them', () => {
+    const lines = played!.campaign.module.observations!.map(o => o.id.split('__').pop()!);
+    expect(lines.filter(id => id === 'heard_breathing')).toHaveLength(1);
+    expect(lines.length).toBe(new Set(lines).size);
+  });
 });

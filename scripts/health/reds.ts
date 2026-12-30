@@ -37,6 +37,10 @@ export class Reds {
         out.push({ what: name!, ...file ? { file } : {}, said: this.why(lines.slice(from, i)) });
       }
       if (how) { from = i; }
+      // A file that fails as it loads has no spec to name (succession-witnesses, two nights "the job itself").
+      if (file && l === '# Unhandled error between tests') {
+        out.push({ what: `${file.replace(/^.*\/|\.test\.tsx?$/g, '')} does not load`, file, said: this.unloaded(lines.slice(i)) });
+      }
       if (/^\| (Measure|Reading) \| /.test(l)) { columns = this.cells(l); }
       if (l.includes('| **no** |')) { out.push(this.row(this.cells(l), columns)); }
       const less = /^- (.+): (\S+), kept (\S+)$/.exec(l);
@@ -62,6 +66,10 @@ export class Reds {
       || /^(Expected|Received)\b.*: /.test(l)).map(l => l.replace(/\s+/g, ' ').replace(/,? *$/, ''));
     return this.short(/^expect\(/.test(said) && differs.length ? differs.slice(0, 4).join(' ') : said);
   }
+  private static unloaded(lines: string[]): string {
+    const until = lines.findIndex(l => /^\s+at |^##\[/.test(l));
+    return this.why(until < 0 ? lines : lines.slice(0, until));
+  }
   // A job with nothing failed in it: its runner's word where it was stopped, or the last thing it said.
   private static stopped(lines: string[]): string {
     const told = lines.filter(l => l.startsWith('##[error]')).map(l => l.slice(9).trim()).filter(Boolean);
@@ -72,7 +80,8 @@ export class Reds {
   }
   // The same reason, whatever its numbers: a reading moves from night to night.
   static same(a: Red, b: Red): boolean {
-    return this.plain(a) === this.plain(b) && !/^it (ran out of time|said nothing)$/.test(a.said);
+    return this.plain(a) === this.plain(b)
+      && !/^(it (ran out of time|said nothing)|Expected: [<>]?=? ?n Received: n)$/.test(this.plain(a));
   }
   private static plain(r: Red): string { return r.said.replace(/\d+(\.\d+)?/g, 'n'); }
   // The cheapest spec of the night that fails for the same reason, itself among them, where it is cheap at all.
