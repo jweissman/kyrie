@@ -4913,3 +4913,24 @@ Trade-off: the first four presses (OR-13897) wait one place longer, being taken 
 
 [The review](architecture/mission-22/beta/asks/2026-12-30-defects-by-cause.md). Adds to: DR-002, DR-466, DR-637. Rows: OR-13924
 to OR-13930.
+
+### DR-660 · An achievement is written first as what it asks of the game; a number reached is not one · 2026-12-30 · active
+
+The owner, 30 December: "Just an idea for some more experience/feature pins", with a catalogue of achievements proposed and six
+examples: "Prefer distinctive deeds that express the fantasy of a particular life over arbitrary numerical milestones." The
+lead's calls, which can be taken back:
+
+- **An achievement is a specification of three parts** before it is anything the player sees: what the game must be able to do;
+  what in play offers it; and what the world keeps that shows it was done. A part that is missing is a row.
+- **Four things are told apart.** An achievement is something done. A title is given by somebody, and can be refused or taken
+  away. A legend is a power held for a deed (OR-6080). A legacy is a thing in the world that outlasts whoever made it. One act
+  may bring all four, each by its own rule.
+- **Hidden ones are few,** for extraordinary discoveries of the world's shape and nature. The page never hints that there is one.
+- **Two or three are Gamma's long tests** (OR-13961): the installation and the dragon first, being nearest, then the conspiracy.
+  Nothing is written into a world only to let an achievement be had.
+
+Trade-off: the catalogue is filed and not begun. The order of r6 stands (DR-639), and the seven deeds by number stay until there
+are better ones to put in their place.
+
+[The ask, and what the game has toward each](architecture/mission-22/beta/asks/2026-12-30-achievements.md). Adds to: DR-638.
+Rows: OR-13960, OR-13961.

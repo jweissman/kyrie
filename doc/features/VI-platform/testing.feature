@@ -1335,3 +1335,16 @@ Feature: Testing instruments
       again on main; fifteen to begin with, OR-11361 the first
     Status: open (30 Dec)
     When: M22-beta, Instruments
+
+  @OR-13961 @P2 @direction
+  Scenario: A few achievements are played for from a life's beginning, as Gamma's long tests
+    Wanted: Those that need several systems at once show what no single spec does. The first two are the nearest: an
+      ancient installation restored, and a red dragon beaten alone. The third is a conspiracy exposed. An academy, the
+      southern continent and the sandworm wait for what they stand on (OR-7725, OR-1112 and OR-13922, OR-13914) | the
+      owner, 30 December (asks/2026-12-30-achievements.md, DR-660)
+    How: played as OR-13921's lives are, by a player who is told the aim and not the way, with no world built for it.
+      Acceptance: for each, a life that comes to it by what the world offered, the fact kept that shows it, and who
+      treats the character otherwise afterwards; a life that cannot says which of the three parts was missing. Not in
+      the push's lane
+    Status: open (30 Dec)
+    When: M22-gamma, Instruments

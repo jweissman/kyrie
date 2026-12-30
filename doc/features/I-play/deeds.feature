@@ -29,3 +29,17 @@ Feature: Undertakings done that become Deeds, with their skills, perks, recognit
     Test: are earned by thresholds of what is done, each said once, none for a fresh company
     Status: closed (28 Dec, goldstops-1229): "You have won three fights."
     When: M22-beta, Game
+
+  @OR-13960 @P2 @direction
+  Scenario: A catalogue of achievements, each the fantasy of one life and written down first as what it asks of the game
+    Wanted: Achievements by territory, calling, standing, Atlas affinity, what was done in history, and extraordinary
+      discovery. All seven deeds told today are numbers reached (src/presentation/deeds.ts: five fights won, eight
+      places, a hundred coin). Each entry says three things: what the game must be able to do, what in play offers it,
+      and what the world keeps that shows it was done | the owner, 30 December (asks/2026-12-30-achievements.md,
+      DR-660)
+    How: a page of the catalogue, two or three to each heading, every part marked as there (with the spec that proves
+      it) or missing (with its row). OR-6080 comes first in code, since a deed no rule can read is evidence of
+      nothing. Acceptance: one distinctive deed is held as a fact and told among the deeds, and somebody in the world
+      answers to it; the hidden ones are named nowhere the player can look before they are done
+    Status: open (30 Dec)
+    When: M22-gamma, Game
