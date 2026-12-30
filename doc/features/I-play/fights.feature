@@ -1948,3 +1948,8 @@ Feature: Fights that cost
     Spec: test/small/spell-forms.test.ts
     In: a spell with several ways to cast it
     Test: is one row, which asks who answers a summons: every one that may, each cast by its own command
+
+  Scenario: The first foe a blow is lit at answers the danger the page has just named, or says why another is struck first
+    Spec: test/small/lit-foe-answers.test.ts
+    In: the foe a blow is lit at
+    Test: is never one the page has not warned of, unsaid, in any turn; and the runner lists them the same

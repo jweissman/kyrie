@@ -94,7 +94,9 @@ describe('what a blow will do, said before it is chosen', () => {
     const screen = Bout.read(b), strike = screen.abilities.find(a => a.id === 'melee')!;
     const rows = ChoiceList.all(ChoiceList.combat(screen)).find((c: Choice) => c.id === 'ability:melee')!.children!;
     expect(rows.map(r => r.harm)).toEqual(strike.targets.map(t => FightStakes.harm(t.harm!)));
-    expect(rows[0]!.note).toBe(`${rows[0]!.odds} · for ${rows[0]!.harm}`);
+    // First of all; what else it would do is said after (the first is now the foe most to be feared, whose gathered
+    // blow it breaks: OR-13690).
+    expect(rows.filter(r => !r.note!.startsWith(`${r.odds} · for ${r.harm}`))).toEqual([]);
     const said = (target: Pick<Choice, 'odds' | 'harm'>) => renderToStaticMarkup(createElement(FightCard.Chance, { target }))
       .replaceAll(/<[^>]+>/g, '');
     expect(said(rows[0]!)).toBe(`Hits ${rows[0]!.odds}, for ${rows[0]!.harm}`);

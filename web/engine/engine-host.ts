@@ -396,8 +396,9 @@ export class EngineHost {
   // The companion's choice, as one of the commands the fight allows them now; none, and they fight on their own.
   // Whatever was armed in the turn is let go by it.
   private fight(choice?: string | Command) {
-    const turn = this.turn; if (!turn) { return; }
-    const chosen = typeof choice === 'object' ? choice : FightFlow.choice(turn.battle, choice);
+    const turn = this.turn; if (!turn) { return; } const chosen = typeof choice === 'object' ? choice : FightFlow.choice(turn.battle, choice);
+    // An offer the fight has moved on from is answered with the turn as it stands, and nobody is struck.
+    if (!chosen) { this.post({ kind: 'frame', frame: this.frame() }); return; }
     this.turn = undefined; this.danger.stop(); this.rehearsal.arming?.arm(undefined); turn.resolve(chosen);
   }
   // An act and its frame, one (ActWhole): where the frame cannot be built, the act is taken back whole. A journey's

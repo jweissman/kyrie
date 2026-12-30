@@ -60,7 +60,7 @@ export class CombatModel {
       ? quick && battle.activeTime ? DangerSense.known(battle).reckoning : DangerSense.of(battle) : undefined;
     const state = this.called(battle.state, called), actor = state.combatants.find(f => f.id === state.actor);
     const ours = !!actor && battle.playerControls(actor.id);
-    const choices = ours && !state.outcome ? CombatChoices.actions(battle.legalCommands(), battle.repertoire) : [];
+    const choices = ours && !state.outcome ? CombatChoices.offered(battle) : [];
     const told = this.told(battle, state), yielded = this.yielded(battle), great = GreatFoe.among(battle);
     const rows = state.combatants.map(f => [f.team, this.row(battle.catalog, f, state, { told, great: great.has(f.id),
       face: this.face(battle, f, faces), yielded: yielded.has(f.id), double: battle.doubles?.has(f.id) })] as const);
@@ -84,7 +84,7 @@ export class CombatModel {
           ready: actor ? Spellcasting.casts(actor, c.ability) : 0 } } : {}),
         targets: c.requiresTarget ? c.commands.map(cmd => ({
           ...this.target(c.ability, known!, cmd.target!, { state, told }),
-          ...FightAnswers.broken(answers.get(c.ability.id)!, cmd.target!) })) : [],
+          ...FightAnswers.broken(answers.get(c.ability.id)!, cmd.target!, c.why) })) : [],
         ...c.ability.effects.some(e => e.kind === 'flee') ? { odds: battle.flight() } : {},
         ...c.ability.id === 'demand' && actor ? { odds: battle.parley() } : {},
         ...actor?.stock?.[c.ability.id] ? { carried: actor.stock[c.ability.id]!.length } : {} })),

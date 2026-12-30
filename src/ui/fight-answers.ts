@@ -38,8 +38,10 @@ export class FightAnswers {
   static said(a: Answers): { turns?: string } {
     return a.turns ? { turns: `turns its ${a.turns} aside` } : {};
   }
-  static broken(a: Answers, target: string): Pick<CombatScreen['abilities'][number]['targets'][number], 'breaks'> {
-    const breaks = a.breaks?.[target];
-    return breaks ? { breaks } : {};
+  // why: that one is put before another there is more to fear from (ActionChoice.why).
+  static broken(a: Answers, target: string, why?: ReadonlyMap<string, number>):
+    Pick<CombatScreen['abilities'][number]['targets'][number], 'breaks' | 'stops'> {
+    const breaks = a.breaks?.[target], stops = why?.get(target);
+    return { ...breaks ? { breaks } : {}, ...stops === undefined ? {} : { stops } };
   }
 }

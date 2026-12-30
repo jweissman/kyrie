@@ -142,11 +142,20 @@ export class HeavyBlow {
   }
   // The chance an act of the actor's breaks the blow a foe has gathered.
   static breaks(ability: ArenaAbility, known: Reckoned, foe: Fighter): number {
+    return HeavyBlow.undone(ability, known, foe, HeavyBlow.need(foe));
+  }
+  // And the chance it stops whatever blow a foe means: a gathered one broken, any other by felling its striker, or by
+  // costing them their turn.
+  static stops(ability: ArenaAbility, known: Reckoned, foe: Fighter): number {
+    return foe.windup ? HeavyBlow.breaks(ability, known, foe) : HeavyBlow.undone(ability, known, foe, foe.hp);
+  }
+  // need: the harm that undoes it. One goaded loses only what it has gathered: another blow goes for whoever goads it.
+  private static undone(ability: ArenaAbility, known: Reckoned, foe: Fighter, need: number): number {
     const spread = HeavyBlow.harms(ability, known, foe);
-    const held = ability.effects.reduce((p, e) => e.kind === 'apply' && e.target !== 'self'
-      && (Effects.skips(e.status) || (Effects.status(e.status).forceTarget && foe.windup?.target !== known.actor.id))
+    const held = ability.effects.reduce((p, e) => e.kind === 'apply' && e.target !== 'self' && (Effects.skips(e.status)
+      || (!!foe.windup && Effects.status(e.status).forceTarget && foe.windup.target !== known.actor.id))
       ? Math.max(p, Holding.takes(ability, e, known, foe)) : p, 0);
-    return 1 - (1 - Spreads.atLeast(spread, HeavyBlow.need(foe))) * (1 - held);
+    return 1 - (1 - Spreads.atLeast(spread, need)) * (1 - held);
   }
   private static blow(known: Reckoned, foe: Fighter): Spread {
     const { actor } = known, dice = { kind: 'deem' as const, expression: Effects.combatant(actor).weapon.damage };

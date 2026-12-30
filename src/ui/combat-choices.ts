@@ -1,12 +1,22 @@
 import { ReadyClock } from '../ready-clock';
 import { CompanyOrders } from '../company-orders';
 import type { ArenaAbility } from 'kyr-lang';
+import type { Battle } from '../battle';
+import { Defence } from '../defence';
 import type { Command } from '../model';
 import { Targeting } from '../rules/targeting';
 import { Positions } from '../rules/positions';
 
-export interface ActionChoice { ability: ArenaAbility; commands: Command[]; requiresTarget: boolean; scope: string }
+// why: of each target put before another there is more to fear from, how likely the act stops its blow (Defence.why).
+export interface ActionChoice { ability: ArenaAbility; commands: Command[]; requiresTarget: boolean; scope: string;
+  why?: ReadonlyMap<string, number> }
 export class CombatChoices {
+  // What whoever acts now could do, each act's foes in the order they are best struck (Defence).
+  static offered(battle: Battle): ActionChoice[] {
+    const defence = new Defence(battle);
+    return this.actions(defence.commands(), battle.repertoire)
+      .map(c => ({ ...c, why: defence.why(c.ability.id, c.commands) }));
+  }
   static actions(legal: Command[], abilities: ArenaAbility[]): ActionChoice[] {
     const choices: ActionChoice[] = [];
     // The moves by what they do, once: each of the catalog's thousand abilities had looked through them all.

@@ -472,7 +472,7 @@ export class ChoiceList {
     const note = [...FightStakes.noted(ahead), FightStakes.breaks(t), hurt, ...under, t.against].filter(Boolean).join(' · ');
     return { id: `ability:${a.id}/${t.id}`, label: [this.aimed(c, t), tells].filter(Boolean).join(', '),
       tone: a.spell ? 'spell' : 'ability', command: `${a.id}>${t.id}`, targets: [t.id], ...note ? { note } : {}, ...ahead,
-      ...t.breaks ? { stake: FightStakes.breaks(t) } : {} };
+      ...t.breaks || t.stops ? { stake: FightStakes.breaks(t) } : {} };
   }
   private static aimed(c: CombatScreen, t: { id: string; name: string }): string {
     const you = RowPerson.aimed(c, t.id);

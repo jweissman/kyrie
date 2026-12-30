@@ -22,11 +22,11 @@ export class FightFlow {
     }
     return this.running;
   }
-  static choice(b: Battle, word?: string): Command {
+  // The act a row was offered with, as whoever acts now could still do it: at the foe it was offered at, wherever that
+  // foe has turned since, and none where it has fallen or fled, never another in its place (OR-13690).
+  static choice(b: Battle, word?: string): Command | undefined {
     const legal = b.legalCommands(), [id, target] = (word ?? '').split('>');
-    const chosen = word ? legal.find(c => c.actor === b.acting && c.ability === id && (!target || c.target === target))
+    return word ? legal.find(c => c.actor === b.acting && c.ability === id && (!target || c.target === target))
       : Tactics.choose(b.view, b.plain(legal));
-    if (!chosen) { throw new Error('That is no longer possible.'); }
-    return chosen;
   }
 }

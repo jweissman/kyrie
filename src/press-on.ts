@@ -69,11 +69,13 @@ export class PressOn {
     const grind = this.said.has('grind') ? undefined : FightTurn.grind(battle.events, battle.view.combatants);
     return grind ? [['grind', grind]] : [];
   }
-  // How a killing blow is said: by its striker where one blow could do it, else by the blows coming, which would take
+  // How a killing blow is said: by its striker where one blow could do it, the likeliest where more than one could (the
+  // heaviest had been named, and the rows light the likeliest: OR-13690), else by the blows coming, which would take
   // them together.
   private static peril(battle: Battle, f: Readonly<Fighter>,
     at: { threat: { heaviest: number; by: string }; name: (f: { id: string; name: string }) => string }): string {
-    const by = battle.view.combatants.find(x => x.id === at.threat.by)!, who = f.id === battle.view.you ? 'You' : at.name(f);
+    const by = Peril.likeliest(battle, f) ?? battle.view.combatants.find(x => x.id === at.threat.by)!;
+    const who = f.id === battle.view.you ? 'You' : at.name(f);
     return at.threat.heaviest >= f.hp ? `${who} could fall to ${at.name(by)}'s next blow.`
       : `${who} could fall to the blows coming.`;
   }

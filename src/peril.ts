@@ -76,6 +76,12 @@ export class Peril {
         'random enemy'].includes(e.target)));
     });
   }
+  // Of those, the one whose own blow is likeliest to bring it down, whom a warning names: none where none of them could
+  // alone.
+  static likeliest(battle: Battle, target: Readonly<Fighter>): Readonly<Fighter> | undefined {
+    return Peril.aimed(battle, target).map(foe => ({ foe, chance: Peril.chance(battle, target, [foe]) }))
+      .filter(x => x.chance > 0).sort((a, b) => b.chance - a.chance)[0]?.foe;
+  }
   // What a foe means to do before the company's turn comes round: a blow wound up, or one declared and still to come.
   private static meant(battle: Battle, foe: Readonly<Fighter>) {
     const state = battle.view;

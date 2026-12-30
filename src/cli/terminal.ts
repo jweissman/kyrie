@@ -10,7 +10,7 @@ import { TerminalSlots } from './terminal-slots';
 import { TravelQuestion, type Asked } from '../presentation/travel-question';
 import { TerminalMenus, type Journeyed } from './terminal-menus';
 import { TerminalScene } from './terminal-scene';
-import { TerminalColour } from './terminal-colour';
+import { TerminalColour } from './terminal-colour'; import { Defence } from '../defence';
 import { TerminalEnding } from './terminal-ending';
 import { TerminalSigns, type Signed } from './terminal-signs';
 import { Stopwatch } from '../stopwatch';
@@ -107,7 +107,7 @@ export class Terminal {
     while (!battle.state.outcome) {
       const state = battle.state;
       const actor = state.combatants.find(f => f.id === state.actor)!;
-      const legal = battle.legalCommands();
+      const legal = new Defence(battle).commands();
       const command = actor.team === 'fighters' ? await Terminal.command(state, legal, input) :
         Tactics.choose(state, legal);
       if (!command) { return null; }
@@ -445,7 +445,7 @@ export class Terminal {
         if (press.halted) { console.log(`${FightStopped.why(pressed, battle)} Choose again.`); pressing = false; }
         const called = Fought.called(session.campaign);
         TerminalFight.told(battle, { told, rounds, called });
-        const command = await Terminal.command(battle.state, battle.legalCommands(), input, () => {
+        const command = await Terminal.command(battle.state, new Defence(battle).commands(), input, () => {
           pressing = true;
         });
         if (!command) { throw new Error(quitPlay); }

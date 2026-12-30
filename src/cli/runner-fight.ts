@@ -9,7 +9,7 @@ import { Foregone } from '../ui/foregone';
 import { FoeIntents } from '../foe-intents';
 import { ItemCatalog } from '../item-catalog';
 import { ItemNames, type ArenaAbility } from 'kyr-lang';
-import { CombatChoices } from '../ui/combat-choices';
+import { CombatChoices, type ActionChoice } from '../ui/combat-choices';
 import { CombatTelling, type Telling } from '../ui/combat-telling';
 import { FightAnswers, type Answers } from '../ui/fight-answers';
 import { FightStakes } from '../presentation/fight-stakes';
@@ -123,11 +123,11 @@ export class RunnerFight {
     const state = b.state;
     // The fight's own repertoire, as the page's (CombatModel): what the company carries to use up among it (cold play
     // 3, CL-14: a warrior died with two healing draughts in her pack, never offered in the fight).
-    const hand = CombatChoices.actions(b.legalCommands(), b.repertoire)
+    const hand = CombatChoices.offered(b)
       .sort((x, y) => Number(!['melee', 'ranged'].includes(x.ability.id)) - Number(!['melee', 'ranged'].includes(y.ability.id)))
       .flatMap(c => c.commands.map(m => ({ id: `fight:${m.ability}:${m.target}`, type: 'fight' as const, marks: [],
         aspects: ['flee', 'demand'].includes(c.ability.id) ? [] : ['danger'],
-        label: RunnerFight.called(b, c.ability, m.target, c.requiresTarget) + RunnerFight.stake(b, c.ability, m.target),
+        label: RunnerFight.called(b, c.ability, m.target, c.requiresTarget) + RunnerFight.stake(b, c, m.target),
         ...RunnerFight.answers(b, c.ability).turns ? { guards: true as const } : {} })));
     if (b.company && !b.company.direct) { return hand; }
     const turn = FightPace.turn(RunnerFight.name(b, state.actor), state.actor === state.you);
@@ -160,8 +160,8 @@ export class RunnerFight {
     return aimed ? `${ability.name} at ${whom}` : ability.name;
   }
   // What a move does to a heavy blow gathered against the company, as the page's row says it (FightStakes).
-  private static stake(b: Battle, ability: ArenaAbility, target: string): string {
-    const a = RunnerFight.answers(b, ability), broken = FightAnswers.broken(a, target);
+  private static stake(b: Battle, { ability, why }: ActionChoice, target: string): string {
+    const a = RunnerFight.answers(b, ability), broken = FightAnswers.broken(a, target, why);
     const said = FightAnswers.said(a).turns ?? FightStakes.breaks({ id: target, name: target, ...broken });
     return said ? ` (${said})` : '';
   }
