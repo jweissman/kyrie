@@ -2128,7 +2128,7 @@ Feature: Incremental computation
     Test: hears what the shared rules give to hear by one line of each, however many modules read them
     When: M22-beta, Instruments
 
-  @OR-13587 @P2 @requirement
+  @OR-13587 @P3 @requirement
   Scenario: The gold's next step costs a still turn little
     Wanted: Of a wait in which nothing changes, 66 ms on this machine where the same took 42 at the revision's start, some 20 are the gold's: the aim's chain, the way held and what goes before (Glance.led, HeldLead.first, HeldWay.folded, AimLead.step). They were built in this revision and are worked out again each turn | two profiles of one act in one place, sixty times, 29 December
     How: what they read kept as the page's other readings are (WorldMemo), so that a turn that writes nothing they read asks nothing again
@@ -2153,7 +2153,10 @@ Feature: Incremental computation
       near the company asked for only as an aim is put by them (Troubles.near), and what each act asks of a skill carried as a
       place joins (SkillAsks). Those two are a bare process's, which reads what the site has baked, and are no player's wait:
       by the browser lane's own timings the first page and the first press are no slower than on 20 December, and the one that
-      was, setting out on a life drawn ahead, is OR-13681's
+      was, setting out on a life drawn ahead, is OR-13681's. Then the second page's answer was kept, by every question it
+      asks (speed-1230, 30 December): some 5 ms of 45 on a still turn, for a thousand lines and 2 to 3 ms more on others. It
+      was sound, and was left out (the lead): nobody would feel it. No more is spent here unless a wait is felt; what is felt
+      is the first press of a new life (OR-7850)
     When: M22-gamma, Instruments
 
   @OR-13589 @P2 @requirement
