@@ -104,7 +104,7 @@ describe('allying with, racing, being robbed by and fighting the expedition', ()
     expect(Rivals.is(j, 'cowed', 'crew')).toBe(true);
   }, 600000);
 
-  it('sells the governor to a company that can pay, and gives it to one that tells him about the man in the cage', async () => {
+  it('sells the governor to a company that can pay', async () => {
     const j = await Rivals.bend();
     await Rivals.stage(j, 5);
     await j.play('=+2');
@@ -115,6 +115,23 @@ describe('allying with, racing, being robbed by and fighting the expedition', ()
     await j.play('Buy .* governor');
     expect(Rivals.carries(j, 'a brass governor')).toBe(true);
     expect(Rivals.is(j, 'crewHasGov', 'house')).toBe(false);
+  }, 600000);
+
+  // Nothing had ever taught what the telling waits on (OR-13670, found by the story graph): the man in the cage does.
+  it('can be told of the man in the cage by a company that has asked him what stopped the lift', async () => {
+    const j = await Rivals.bend();
+    await Rivals.stage(j, 5);
+    await j.play('=+2');
+    const told = () => j.choices().some(c => /nine days in the lift-cage/.test(c.full));
+    Placed.at(j, 'arcology__drawers');
+    await j.play('Wait a while');
+    expect(told()).toBe(false);
+    Placed.at(j, 'arcology__cage');
+    await j.play('Wait a while', 'Ask .* what stopped the lift');
+    expect(Rivals.is(j, 'knows', 'party', 'lift_cage_known')).toBe(true);
+    Placed.at(j, 'arcology__drawers');
+    await j.play('Wait a while');
+    expect(told()).toBe(true);
   }, 600000);
 
   it('is robbed by the hands of a governor the company holds, unless it pays the toll or hands it over', async () => {

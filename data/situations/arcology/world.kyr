@@ -59,6 +59,7 @@ Module arcology "The Numbered House" {
   }
   Topic sal_lift with salvager "Ask {salvager} what stopped the lift" when state(salvager, trapped) once {
     Says "'The governor,' he says. 'Somebody took it out, an age ago, and put it in a drawer in the gallery where they keep the Roll. There's a ring on the drawer. I got three numbers wrong, and the monks got three wrong before me, and I could not make myself try the next.'".
+    On discuss { Assert knows(actor, lift_cage_known). }
   }
   Topic sal_chain with salvager "Ask {salvager} about the brass in his pack" when state(salvager, trapped) once {
     Says "He is silent for a moment. 'I took a lamp-chain off a shrine,' he says. 'Bronze. The shrine of the town, by the green, when the priest was at a burying. It is in my pack. I do not want it. Take it back. Say I'm sorry. Say I'm in a cage.'".

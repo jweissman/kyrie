@@ -1036,6 +1036,15 @@ Feature: Start-up and loading
     Sources: OR-13225
     When: M22-beta, Instruments
 
+  @OR-13681 @P2 @requirement
+  Scenario: A start made ready has its first page told before it is asked for
+    Wanted: Set out on once the country had been drawn while the title was read, a life came to its first page in 0.35 s on the night's runner until 28 December and in 0.7 s after it: a village now has places to set out for on that page, and the ways to them were searched from nothing at the press | the browser lane's own timings read over the revision (PLAY … warm), 30 December
+    Spec: test/set-out-ready.test.ts
+    In: a life made by the engine, set out on
+    Test: is the very game a cold set-out with the same choices makes, though made ready while it was chosen
+    Status: closed (30 Dec, nights-1230): the first page of a start made ready is told once before it is asked for, while the title or creation is read (EngineStarts.look), its ways and places to set out for with it, and none of its parts is worked out at the press; the game and the page are a cold start's to the letter. On this machine the engine's answer to Set out now took 310 ms before, 160 on 28 December and 44 now, by three rounds in turn
+    When: M22-beta, Instruments
+
   @OR-13480 @P1 @requirement
   Scenario: The first press on a kept frame waits for no fight fought again
     Spec: test/small/start-snapshots.test.ts

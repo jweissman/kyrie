@@ -32,6 +32,18 @@ export class SiteScale {
     }
     return doors.get(id);
   }
+  // The place outside a site's door that bears the site's name (the ground a site stands on, which the map marks:
+  // LandModel.ground), set out for in the site's place: one place on the map, one row, one way. On nuvabefu the map had
+  // ringed Stonegate, the ground in Darkwood, and "Set out for Stonegate" had gone on past it into the adit, the site
+  // of that name (OR-9212: "can match two POIs with the same name, and highlight one while navigating you to the
+  // other").
+  static door(byId: Map<string, Entity>,
+    at: { id: string; ways: readonly Call[]; entities: readonly Entity[] }): string | undefined {
+    const site = byId.get(at.id);
+    if (site?.space?.kind !== 'site') { return undefined; }
+    return at.ways.map(w => w.args[1]!).find(d => byId.get(d)?.name === site.name
+      && this.behind(at.entities, d, at.ways) === at.id);
+  }
   // Every site's rooms and levels, counted once for each module: each place counts to every site it lies within.
   private static sizes(entities: readonly Entity[]): Map<string, Size> {
     const kept = this.read.get(entities);
