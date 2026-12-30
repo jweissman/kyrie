@@ -37,7 +37,7 @@ beforeAll(async () => {
 }, 20000);
 const aim = () => screen.aims!.find(a => a.followed)!;
 const app = (state: object = {}, set: unknown[] = []) => ({
-  state: { phase: 'play', frame, aside: 'play', options: {}, open: [], ...state }, menu: { choices: [] },
+  state: { phase: 'play', frame, aside: 'play', options: { render: 'painted' }, open: [], ...state }, menu: { choices: [] },
   props: { query: new URLSearchParams() }, setState: (s: unknown) => set.push(s), choose: () => undefined,
   show: () => undefined, opening: { kept: () => undefined, where: () => ({}) } }) as unknown as ReaderApp;
 const at = (more: Partial<Screen>) => ({ ...frame, screen: { ...screen, ...more } }) as Frame;

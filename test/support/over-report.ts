@@ -1,11 +1,12 @@
 /// <reference lib="dom" />
 import type { Page } from 'playwright-core';
 import { FightSave } from './fight-save';
+import { HowStands } from './how-stands';
 import { MonoBrowser } from './mono-browser';
 import type { MonoDriver } from './mono-driver';
 import { Rail } from './rail';
 
-// A fight fought to its report, and the party's aside pressed over it (OR-11070), in either client.
+// A fight fought to its report, and the party's aside pressed over it (OR-11070).
 export class OverReport {
   // Four against the bone hall's keeper, fallen on and fought to its end, whichever way it goes, each turn left to
   // whose it is.
@@ -40,5 +41,22 @@ export class OverReport {
       .kyrieMono.inspect().mode === 'combat');
     if (!await OverReport.told(d)) { throw new Error('the report went on when a page over it was closed'); }
     return mode;
+  }
+  // The same in the Spectrum, which has the page of how the company stands (DR-630): one of them opened from it and put
+  // away, then Options, and the report there after each.
+  static async stood(page: Page, d: MonoDriver): Promise<{ members: number; aims: number; told: boolean }> {
+    await HowStands.open(page);
+    const aims = await page.locator(HowStands.row('aims')).count();
+    await page.click(HowStands.row('company'));
+    const member = page.locator('.zx [data-row^="member:"]'), members = await member.count();
+    await member.first().click();
+    await page.waitForSelector('.zx[data-template="book"]');
+    await page.keyboard.press('Escape');
+    await page.waitForSelector('.zx[data-template="fight"]');
+    await HowStands.open(page);
+    await page.click(HowStands.row('options'));
+    await page.waitForSelector(HowStands.row('options:settings'));
+    await page.click(HowStands.cross); await HowStands.up(page, true); await HowStands.away(page);
+    return { members, aims, told: await OverReport.told(d) };
   }
 }

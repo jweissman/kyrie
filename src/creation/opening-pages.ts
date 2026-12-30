@@ -47,6 +47,9 @@ export type PageAct = { kind: 'continue' } | { kind: 'new'; letGo?: true } | { k
   | { kind: 'options'; at?: OptionsAt } | { kind: 'quit' } | { kind: 'title' } | { kind: 'play' }
   | { kind: 'set'; key: keyof Settings; value: string } | { kind: 'file' } | { kind: 'read'; href: string }
   | { kind: 'book'; at: string } | { kind: 'wait' } | { kind: 'aside' }
+  // The page of how the company stands (StandingPage, DR-630): opened, turned, or put away; and what a row of it opens,
+  // by the command that opens it anywhere.
+  | { kind: 'standing'; at: 'first' | 'company' | 'away' } | { kind: 'opens'; command: string }
   // The crystal ball (OpeningPages.ball): its page, its report copied, the game's record saved.
   | { kind: 'ball' } | { kind: 'copy' } | { kind: 'record' }
   // The game in play as a file to keep (among what Options keeps: OpeningPages.held).
@@ -68,10 +71,12 @@ export interface PageRow {
 }
 // A part of Options turned to from its first page (OpeningPages.options), and what Options is opened with: a game
 // paused; a page before play it stands over, other than the title (over: a life being made); the encyclopedia earned in
-// the game (read); the page served by the author's own server (local).
+// the game (read); the page served by the author's own server (local). alive: from a client with no aside, over a game,
+// whether its life goes on: a new life is then a row here, and the way back is no row (EnginePage.away; DR-630).
 export type OptionsAt = 'settings' | 'page' | 'dice' | 'saves' | 'more';
-export interface OptionsSeen { at?: OptionsAt; paused?: boolean; over?: boolean; read?: boolean; local?: boolean }
-export type PageId = 'title' | 'begin' | 'options' | 'closed' | 'waiting' | 'book' | 'ball' | 'serial';
+export interface OptionsSeen { at?: OptionsAt; paused?: boolean; over?: boolean; read?: boolean; local?: boolean;
+  alive?: boolean }
+export type PageId = 'title' | 'begin' | 'options' | 'closed' | 'waiting' | 'book' | 'ball' | 'serial' | 'standing';
 export interface EnginePage {
   id: PageId; ask: string; chosen: string; rows: PageRow[]; hints: PageHints;
   // A line said under the rows, plainly, never a row (a kept game this build could not open).
@@ -86,6 +91,8 @@ export interface EnginePage {
   rail?: readonly PageRow[];
   // A page of the encyclopedia, a page deep (a calling's: BookLeaf); and the row its way back is (Escape's).
   leaf?: BookLeaf; back?: string;
+  // The way back where it is no row of the page: a mark a client draws as its own way out (DR-540).
+  away?: PageRow;
   // The crystal ball's report (CrystalBall.report), a line each, said as it is under the page's question.
   report?: string[];
 }
@@ -184,10 +191,13 @@ export class OpeningPages {
     const options: PageRow = { id: 'options', label: 'Options', act: { kind: 'options' },
       say: `Settings, save files${playing ? ', the crystal ball, and Save and quit' : ' and the crystal ball'}.` };
     if (!playing) { return [options, { id: 'title', label: 'Back to the title', act: { kind: 'title' } }]; }
-    return [options, { id: 'anew', label: 'A new life', act: alive ? { kind: 'new', letGo: true } : { kind: 'new' },
+    return [options, OpeningPages.anew(alive)];
+  }
+  private static anew(alive: boolean): PageRow {
+    return { id: 'anew', label: 'A new life', act: alive ? { kind: 'new', letGo: true } : { kind: 'new' },
       say: alive ? 'Let this life go, and begin another in a country never seen. Hold it to let go.'
         : 'Begin another life, in a country never seen.',
-      ...alive ? { press: Presses.hold('Let this life go, and begin another') } : {} }];
+      ...alive ? { press: Presses.hold('Let this life go, and begin another') } : {} };
   }
   // Save and quit, on Options over a game: kept as it stands (it is kept as each act is done), and put away.
   private static readonly quit: PageRow = { id: 'quit', label: 'Save and quit', glyph: 'life_roads',
@@ -212,7 +222,8 @@ export class OpeningPages {
   static readonly away: PageAct = { kind: 'options' };
   // The way to the party's aside, always in view in play (OR-4480, DR-382: no word "Game", "just … a hamburger"): the
   // engine's row, drawn as three short lines in a corner of the frame, its words said to a reader alone, and never one
-  // of the four. Pressed, the aside unfolds beside play, or is put away; play is neither paused nor left.
+  // of the four. Pressed, the aside unfolds beside play, or is put away; play is neither paused nor left. A
+  // dress with no aside has the page of how the company stands in its place (StandingPage, DR-630).
   static readonly mark: PageRow = { id: 'aside', label: 'The party', said: 'The party and your aim, and the game\'s options',
     act: { kind: 'aside' } };
   // Before play there is no party and no aim, and it unfolds the options alone (returner-v3-1, P17; OR-12348).
@@ -285,17 +296,23 @@ export class OpeningPages {
   // (OR-1073).
   static options(now: Settings, seen: OptionsSeen = {}): EnginePage {
     const at = seen.at, back = at && OpeningPages.parts[at].from;
-    const rows = [...!at ? OpeningPages.first(seen) : at === 'settings' ? OpeningPages.parted(now, seen)
-      : OpeningPages.held(now, seen, at),
-    { id: 'back', label: !at && seen.paused ? 'Back to the game' : 'Back', glyph: 'back',
+    const own = !at ? OpeningPages.first(seen) : at === 'settings' ? OpeningPages.parted(now, seen)
+      : OpeningPages.held(now, seen, at);
+    const away: PageRow = { id: 'back', label: !at && seen.paused ? 'Back to the game' : 'Back', glyph: 'back',
       act: at ? { kind: 'options', ...back ? { at: back } : {} } as const
-        : { kind: seen.paused || seen.over ? 'play' : 'title' } as const }];
+        : { kind: seen.paused || seen.over ? 'play' : 'title' } as const };
+    if (seen.alive !== undefined) {
+      return { id: 'options', ask: at ? OpeningPages.parts[at].label : 'Options', chosen: own[0]!.id, rows: own,
+        away: at ? away : { ...away, label: 'Back' }, hints: { backdrop: 'dark', theme: OpeningPages.theme(now) ?? 'folio' } };
+    }
+    const rows = [...own, away];
     return { id: 'options', ask: at ? OpeningPages.parts[at].label : 'Options', chosen: rows[0]!.id, rows,
       hints: { backdrop: 'dark', theme: OpeningPages.theme(now) ?? 'folio' }, ...at ? { back: 'back' } : {} };
   }
   private static first(seen: OptionsSeen): PageRow[] {
     return [{ id: 'options:settings', label: 'Settings', glyph: 'the_tools', act: { kind: 'options', at: 'settings' },
-      say: 'The page, the dice and sound, and save files.' }, OpeningPages.crystal, ...seen.paused ? [OpeningPages.quit] : []];
+      say: 'The page, the dice and sound, and save files.' }, OpeningPages.crystal, ...seen.paused ? [OpeningPages.quit] : [],
+    ...seen.alive === undefined ? [] : [OpeningPages.anew(seen.alive)]];
   }
   // The parts of Options, the settings each holds and the part its Back is to (none: Options' first page); more: what
   // is kept, past the three rows a page has beside Back.

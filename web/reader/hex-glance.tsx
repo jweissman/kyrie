@@ -6,7 +6,6 @@ import { BoardField } from './board-field';
 import { BoardModel } from './board/board-model';
 import { Guidance } from './guidance';
 import type { ReaderApp } from './reader-app';
-import { ZxHex } from './spectrum/zx-hex';
 import { Act } from './stage/act';
 
 // The hex the company is in, at a glance in the party's aside (OR-11253, OR-9204; the owner, 16 December: "the hex view
@@ -14,25 +13,24 @@ import { Act } from './stage/act';
 // framed on the one hex, with the places and ways the engine has in it (HexView), the company's portrait over where it
 // is and the pennant where the aim lies. An instrument and no lens (DR-409): it is looked at, a touch on a place says
 // its name, nothing on it goes anywhere, and the page's rows are as they were. Its name under it opens the map of the
-// land, once that is had. The Spectrum draws it its own way (ZxHex); a browser that cannot draw the board has the
+// land, once that is had. The Spectrum says it in a line (StandingPage); a browser that cannot draw the board has the
 // engine's line in its place.
 export class HexGlance {
-  // words: how the page's dress draws words; told: whether the dress is the Spectrum, whose own the drawing is.
+  // words: how the page's dress draws words.
   // region: the land it is framed on.
-  static View({ app, hex, region, words, told }: { app: ReaderApp; hex: AsideHex; region?: RegionChart;
-    words: (s: string) => string; told: boolean }) {
+  static View({ app, hex, region, words }: { app: ReaderApp; hex: AsideHex; region?: RegionChart;
+    words: (s: string) => string }) {
     const face = app.state.frame!.screen.party[0]?.face?.medium;
-    if (told || !region?.land) {
+    if (!region?.land) {
       return <figure className="aside-hex told" data-hex={hex.drawn.id}><HexGlance.Name app={app} hex={hex} words={words} />
-        {told ? <ZxHex.View key={hex.drawn.id} hex={hex} words={words} />
-          : <p className="aside-hex-said">{words(hex.said)}</p>}</figure>;
+        <p className="aside-hex-said">{words(hex.said)}</p></figure>;
     }
     return <HexGlance.Land key={hex.drawn.id} app={app} hex={hex} region={region} face={face} />;
   }
   // Its room kept as the aside opens, until the engine has laid it (HexHeld), so that nothing under it moves.
   // mapped: with the line under its name that opens the map, where the company has it (OR-12274).
-  static Awaited({ told, mapped }: { told: boolean; mapped: boolean }) {
-    return <figure className={`aside-hex awaited${told ? ' told' : ''}${mapped ? ' mapped' : ''}`} aria-hidden="true" />;
+  static Awaited({ mapped }: { mapped: boolean }) {
+    return <figure className={`aside-hex awaited${mapped ? ' mapped' : ''}`} aria-hidden="true" />;
   }
   private static Name({ app, hex, words }: { app: ReaderApp; hex: AsideHex; words: (s: string) => string }) {
     const name = <span className="aside-hex-name">{words(hex.name)}</span>;

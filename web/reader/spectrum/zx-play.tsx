@@ -17,6 +17,7 @@ import type { ZxLine, ZxParts } from './zx-screen';
 import { ZxRows, type Depths, type ZxRow } from './zx-rows';
 import { PlaceQuestion } from '../../../src/frame/place-question';
 import type { Question } from '../../../src/frame/talk-question';
+import { StandingRow } from '../../../src/frame/standing-row';
 import { WayOut } from '../../../src/frame/way-out';
 import { RailMarks } from '../../../src/frame/rail-marks';
 import { MarkAsked } from '../../../src/frame/mark-asked';
@@ -93,12 +94,17 @@ export class ZxPlay {
     const plate = frame.screen.dark ? undefined : Scenery.seen(frame.screen);
     return plate ? { picture: { src: Shell.url(plate) } } : {};
   }
+  // The rows of a place as this dress lists them: its acts, then its controls (see more, Back) at the list's foot, where
+  // they always stand (PlaceQuestion.drawn), and past the last of them the quiet row to how the company stands
+  // (StandingRow); the person lens a mark of the console line, as it is one of the painted page's rail.
+  static listed({ place, focus }: Pick<Question, 'place' | 'focus'>): Choice[] {
+    return place ? [...PlaceQuestion.drawn(place).filter(c => c !== place.self),
+      ...StandingRow.of(place, focus.kind === 'place' ? focus.asking : '')] : [];
+  }
   static scene(app: ReaderApp): ZxParts {
     const s = app.state, frame = s.frame!, asked = frame.question?.place;
     const depths = (asked as { depths?: Depths } | undefined)?.depths;
-    // Its acts, then its controls (see more, Back) at the list's foot, where they always stand (PlaceQuestion.drawn);
-    // the person lens a mark of the console line, as it is one of the painted page's rail.
-    const listed = asked ? PlaceQuestion.drawn(asked).filter(c => c !== asked.self) : app.menu.choices;
+    const listed = asked ? ZxPlay.listed(frame.question!) : app.menu.choices;
     // What calls for the player before what waits for nobody: the Book's note after all that is told (OR-12269).
     const { came, noted } = Toasts.parted(frame.leaf);
     const rows = listed.map(c => ZxPlay.row(app, c, { ...asked ? { marks: asked.marks } : {}, depths }));

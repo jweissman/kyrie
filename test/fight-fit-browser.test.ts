@@ -7,6 +7,7 @@ import { SiteBuild } from '../src/cli/site-build';
 import { MonoBrowser } from './support/mono-browser';
 import { FightSave } from './support/fight-save';
 import { FightFit } from './support/fight-fit';
+import { HowStands } from './support/how-stands';
 import { OverReport } from './support/over-report';
 import { Rail } from './support/rail';
 import { WholeLines } from './support/whole-lines';
@@ -148,23 +149,23 @@ describe('a fight that fits its window', () => {
     expect([faults, errors]).toEqual([[], []]);
     await page.close();
   }, 240000);
-  const answers = async (render: 'painted' | 'spectrum', stands: 'beside' | 'over') => {
+  const answers = async (stands: 'beside' | 'over') => {
     if (!asked) { return; }
     const size = stands === 'beside' ? { width: 1440, height: 900 } : { width: 390, height: 844 };
-    const { page, driver: d, errors } = await MonoBrowser.page(browser, size, { site, query: `?render=${render}` });
+    const { page, driver: d, errors } = await MonoBrowser.page(browser, size, { site, query: '?render=painted' });
     page.setDefaultTimeout(20000);
     await OverReport.fought(page, d);
     expect(await OverReport.told(d)).toBe(true);
     await Rail.aside(page, true);
     expect(await page.evaluate(() => document.documentElement.dataset.aside)).toBe(stands);
     expect(await page.locator(Rail.face).count()).toBe(4);
-    expect(await OverReport.opened(page, d, Rail.face)).toBe(render === 'painted' ? 'hero' : 'party');
+    expect(await OverReport.opened(page, d, Rail.face)).toBe('hero');
     // They hold no aim and have no journal: there is no page of either to open (OR-11561).
     expect(await page.locator(Rail.book).count()).toBe(0);
     // The game's own rows: Options opened from the foot, and left.
     await Rail.aside(page, true);
     await page.locator('.aside-foot [data-action="options"]').click();
-    await page.waitForSelector('[data-action="options:settings"], .zx [data-row="options:settings"]');
+    await page.waitForSelector('[data-action="options:settings"]');
     await page.keyboard.press('Escape');
     await Rail.aside(page, false);
     // The report still says how it ended, and its one row goes on.
@@ -174,10 +175,23 @@ describe('a fight that fits its window', () => {
     expect(errors).toEqual([]);
     await page.close();
   };
-  it('its report leaves the aside its use, beside the scene', () => answers('painted', 'beside'), 240000);
-  it('its report leaves the aside its use, over it', () => answers('painted', 'over'), 240000);
-  it('its report leaves the aside its use, beside the scene, in the Spectrum', () => answers('spectrum', 'beside'), 240000);
-  it('its report leaves the aside its use, over it, in the Spectrum', () => answers('spectrum', 'over'), 240000);
+  it('its report leaves the aside its use, beside the scene', () => answers('beside'), 240000);
+  it('its report leaves the aside its use, over it', () => answers('over'), 240000);
+  // The Spectrum has no aside (DR-630): the page of how the company stands, by the bar, over the same report.
+  it('its report is read past to how the company stands, in the Spectrum', async () => {
+    if (!asked) { return; }
+    const { page, driver: d, errors } = await MonoBrowser.page(browser, { width: 390, height: 844 },
+      { site, query: '?render=spectrum' });
+    page.setDefaultTimeout(20000);
+    await OverReport.fought(page, d);
+    // Four of them; and no aim held and no journal had, there is no page of either to open (OR-11561).
+    expect(await OverReport.stood(page, d)).toEqual({ members: 4, aims: 0, told: true });
+    await page.locator(HowStands.row('onward')).click();
+    await page.waitForFunction(() => (window as unknown as { kyrieMono: { inspect(): { mode: string } } })
+      .kyrieMono.inspect().mode !== 'combat');
+    expect(errors).toEqual([]);
+    await page.close();
+  }, 240000);
   // What is told of it, and what the foes mean to do, line by line (Scrolled), in both dresses.
   it.each([[1280, 800, 'painted', 4], [390, 844, 'painted', 4], [1280, 800, 'spectrum', 4], [390, 844, 'spectrum', 4],
     [1280, 800, 'spectrum', 3], [390, 844, 'spectrum', 3]] as const)(

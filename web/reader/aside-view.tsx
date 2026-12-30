@@ -22,7 +22,8 @@ import { Together } from './together';
 
 // The party's aside, unfolded by the frame's mark (GameMark) and put away by it (DR-382; the owner, 28 December: "a
 // hamburger that activates a thin aside (phone-width; on desktop you can leave it up as a separate viewport)"): the
-// engine's page (PartyAside) drawn in both of the page's dresses. On a wide window it stands beside the scene, which
+// engine's page (PartyAside) as the painted page draws it; the Spectrum has none, but a page of rows (ZxStanding,
+// DR-630). On a wide window it stands beside the scene, which
 // keeps to what is left of the width, and it may be left open as play goes on; on any other it takes the whole window
 // (AsideStands). It decides nothing and keeps nothing but which of the foot's rows is considered.
 export class AsideView {
@@ -31,13 +32,7 @@ export class AsideView {
     const frame = app.state.phase === 'play' ? app.state.frame : undefined;
     return PartyAside.of(frame && hex ? { ...frame, screen: { ...frame.screen, hex } } : frame);
   }
-  private static zx(): boolean {
-    return typeof document !== 'undefined' && document.documentElement.dataset.render === 'spectrum';
-  }
-  // Words as the page's dress draws them: the Spectrum's face has no curled quote.
-  static words(this: void, s: string): string {
-    return AsideView.zx() ? Typography.plain(s).replace(/[\u2018\u2019]/g, '\'') : Typography.curl(s);
-  }
+  static words(this: void, s: string): string { return Typography.curl(s); }
   // The aside's own element. It stands beside the shell, which catches the links of the page (EncyclopediaOverlay), and
   // so catches those of its own.
   static framed(app: ReaderApp, { name, over }: { name: string; over: boolean }, inside: ReactNode) {
@@ -55,7 +50,7 @@ export class AsideView {
     const open = AsideStands.open(app), play = open && app.state.aside === 'play', laid = HexHeld.use(app, play);
     if (!open) { return null; }
     const shown = AsideView.of(app, laid?.hex), draw = Act.draw(app), [lead, ...others] = shown.members;
-    const taken = AsideView.taken.bind(AsideView, app, over), together = others.length > 0 && !AsideView.zx();
+    const taken = AsideView.taken.bind(AsideView, app, over), together = others.length > 0;
     return AsideView.framed(app, { name: shown.name, over }, <>
       <GameMark.View app={app} within />
       <header className="aside-head">
@@ -71,9 +66,9 @@ export class AsideView {
         {shown.floor && <FloorView.View floor={shown.floor} words={AsideView.words} />}
         {shown.aim && <div onClick={taken}><AsideView.Aim app={app} aim={shown.aim} draw={draw} /></div>}
         {shown.hex ? <div onClick={taken}><HexGlance.View app={app} hex={shown.hex} region={laid?.region}
-          words={AsideView.words} told={AsideView.zx()} /></div>
+          words={AsideView.words} /></div>
           : play && !laid && app.state.frame!.screen.region?.land
-            && <HexGlance.Awaited told={AsideView.zx()} mapped={PartyAside.awaits(app.state.frame!)} />}
+            && <HexGlance.Awaited mapped={PartyAside.awaits(app.state.frame!)} />}
         <AsideView.Foot app={app} rows={shown.foot} over={over} />
       </AsideView.In>
     </>);
@@ -101,7 +96,7 @@ export class AsideView {
   }
   // Two of them or more, together in the round's place (OR-12534, DR-610; the owner, 29 December: "the grouped portraits
   // as a party ... is what should go in the main circle there"): the one picture a fight and the fire have; each pressed for their own page; how much is left of whoever is hurt under their name; and under them all, a
-  // line each, whoever is down or ails. The Spectrum's aside is as it was: a round and rows.
+  // line each, whoever is down or ails.
   static Party({ members, draw }: { members: readonly AsideMember[]; draw: Draw }) {
     const of = (id: string) => members.find(m => m.id === id)!;
     return <section className="aside-party">

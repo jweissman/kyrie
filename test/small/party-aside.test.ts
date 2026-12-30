@@ -23,9 +23,9 @@ import { AsideStands } from '../../web/reader/aside-stands';
 // The party's aside (DR-382, OR-8668; the owner, 28 December: "The 'Game [hamburger]' at the top of every page is
 // immersion breaking … It needs to just be a hamburger that activates a thin aside … it should reflect HUD-style
 // information about your party, it could bear the book link … it doesn't change or pause the game"): one page of the
-// engine's (PartyAside) that the painted page, the Spectrum and the terminal draw alike, made afresh of every frame.
-// No act of play is a row of it (DR-389; the owner, 28 December: "there really shouldn't be _any_ in the aside"): its
-// faces open the character and its aim the page the aims are kept on.
+// engine's (PartyAside) that the painted page and the terminal draw alike, the Spectrum as a page of rows (DR-630),
+// made afresh of every frame. No act of play is a row of it (DR-389; the owner, 28 December: "there really shouldn't be
+// _any_ in the aside"): its faces open the character and its aim the page the aims are kept on.
 const yard = `
   Place yard "the yard" is room outdoors.
   Place lane "the lane" is room outdoors.
@@ -41,7 +41,7 @@ const changed = (screen: Partial<Screen>, more: Partial<Asided> = {}): Asided =>
   ({ ...frame, screen: { ...frame.screen, ...screen }, ...more }) as Asided;
 const members = (of: (m: MemberRow, i: number) => Partial<MemberRow>) =>
   ({ party: frame.screen.party.map((m, i) => ({ ...m, ...of(m, i) })) });
-const app = (state: object) => ({ state: { phase: 'play', frame, aside: 'play', options: {}, open: [], ...state },
+const app = (state: object) => ({ state: { phase: 'play', frame, aside: 'play', options: { render: 'painted' }, open: [], ...state },
   menu: { choices: [] },
   props: { query: new URLSearchParams() }, setState: () => undefined, choose: () => undefined, show: () => undefined,
   opening: { kept: () => undefined, where: () => ({}) } }) as unknown as ReaderApp;

@@ -18,6 +18,7 @@ import { ZxJuice } from './zx-juice';
 import { ZxEmbers } from './zx-embers';
 import { ZxTold } from './zx-told';
 import { ZxSaid } from './zx-said';
+import { StandingRow } from '../../../src/frame/standing-row';
 import type { Backdrop } from '../../../src/creation/opening-pages';
 
 // The Spectrum's one frame (OR-2222; the owner, 28 November: "basically 3-5 view templates, just rendering the content,
@@ -159,7 +160,7 @@ export class ZxScreen {
       {(!!parts.head?.length || !!parts.status || !!parts.emblem) && <header className="zx-head" {...PageFrame.slot('header')}>
         {parts.emblem && ZxScreen.udg[parts.emblem] && <svg className="zx-emblem" viewBox="0 0 8 8" aria-hidden="true"
           focusable="false" shapeRendering="crispEdges"><path d={ZxScreen.cells(ZxScreen.udg[parts.emblem]!)} /></svg>}
-        <span className="zx-where">{ZxScreen.where(parts, grid)}</span>
+        <ZxScreen.Where said={ZxScreen.where(parts, grid)} />
         {parts.status && <span className="zx-status" data-region="status">{parts.status}</span>}
       </header>}
       {parts.company && <ZxField.Gathered grid={grid} ours={parts.company} />}
@@ -170,8 +171,7 @@ export class ZxScreen {
           <ZxScreen.Unkept />{menu}</ZxScreen.Box>}
       <p className="zx-console" data-region="console"><span className="zx-console-line">{useContext(ZxConsole.Line)}</span>
         {parts.rail?.map(m => <ZxScreen.Mark key={m.id} mark={m} />)}
-        <ZxScreen.Save />
-        <ZxScreen.Aside /></p>
+        <ZxScreen.Save /></p>
       <ZxScreen.Diamond parts={parts} say={say} />
     </div>;
   }
@@ -181,16 +181,11 @@ export class ZxScreen {
     const all = head.join(' · '), place = head.at(-1) ?? '';
     return kind === 'fight' && all.length + (emblem ? 4 : 2) > grid.cols * 2 ? place.charAt(0).toUpperCase() + place.slice(1) : all;
   }
-  // The way to the party's aside (DR-382), in the console line's right: three lines in a cell of the machine's own
-  // graphics, no word.
-  private static Aside() {
-    const mark = useContext(ZxConsole.Aside);
-    if (!mark) { return null; }
-    return <Pressable.Own className="zx-mark zx-game" data-control="game-mark"
-      data-action="aside" aria-label={mark.said} aria-expanded={false}
-      onClick={e => { PressGuard.unfocused(e); mark.go(); }}>
-      <svg viewBox="0 0 8 8" aria-hidden="true" focusable="false" shapeRendering="crispEdges">
-        <path d={ZxScreen.cells(ZxScreen.udg.the_aside!)} /></svg></Pressable.Own>;
+  // Where one is: in play, pressed for how the company stands (DR-630), the whole bar with it.
+  private static Where({ said }: { said: string }) {
+    const go = useContext(ZxConsole.Named);
+    return go ? <Pressable.Own className="zx-where" data-control="where" aria-label={`${said}. ${StandingRow.row.label}`}
+      onClick={e => { PressGuard.unfocused(e); go(); }}>{said}</Pressable.Own> : <span className="zx-where">{said}</span>;
   }
   // That the game can no longer be kept, over the rows as what an act came to is; and the save to take instead, a mark in
   // the console line on every page, the fight's among them (Notices.Unkept, OR-11910).
@@ -218,7 +213,6 @@ export class ZxScreen {
   static readonly udg: Readonly<Record<string, readonly string[]>> = {
     the_book: ['........', '.##..##.', '###..###', '###..###', '###..###', '###..###', '.######.', '........'],
     yourself: ['...##...', '..####..', '..####..', '...##...', '.######.', '.######.', '.######.', '........'],
-    the_aside: ['........', '.######.', '........', '.######.', '........', '.######.', '........', '........'],
     away: ['........', '.#...#..', '..#.#...', '...#....', '..#.#...', '.#...#..', '........', '........'],
     // The fight's sword (RoundsTold.head's emblem), point up and to the right: blade, guard, grip and pommel.
     fight: ['......##', '.....###', '....###.', '#..###..', '.####...', '..##....', '.#.##...', '#...#...'],
