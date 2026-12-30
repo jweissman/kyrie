@@ -278,7 +278,7 @@ export class SiteRest {
         : Stranded.on(campaign, all) ? drops : legs.some(id => Guarded.dreading(campaign, id)) ? risky
           : !this.door({ campaign }, here, room) ? undefined
             : this.further({ campaign }, room, site) ? doors : out;
-      last?.push(legs);
+      last?.push(last === risky ? this.straight({ campaign }, here, legs) : legs);
     }
     // One gone to: how many were passed over for it, and why.
     if (on) {
@@ -303,6 +303,13 @@ export class SiteRest {
     return { way, shunned: shunned.length + kept.length, past: [...shunned, ...kept], drops: drops.length,
       risk: risky.length > 0, ...this.feared({ campaign }, risky), ...stuck ? { stuck } : {},
       ...!stuck && left[0] ? { closed: left[0].to } : {} };
+  }
+  // The way to a room past a fight, straight in where it is beside this one, however long that way is: in the long
+  // gallery, the ossuary next door, a commoner had been led back to the hall she came from, to go in by there, and in
+  // the hall told of the risk that the gallery's own row had said (test/gold-rounds-c).
+  private static straight({ campaign }: Read, here: string, way: string[]): string[] {
+    const room = way.at(-1)!;
+    return KnownWays.stand(campaign, here).ways.some(w => w.to === room && !w.barred && !w.risk) ? [room] : way;
   }
   // Whether that way comes to a room of the level it goes from.
   private static level({ campaign }: Read, here: string, way: string[]): boolean {

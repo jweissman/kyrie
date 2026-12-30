@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'bun:test';
+import { Engaged } from '../../src/presentation/engaged';
+import type { Act, Screen } from '../../src/presentation/screen-types';
 import { Tiny } from '../support/tiny';
 
 // What is needed knows what the company can do: in the dark with a torch in the pack, "No light" beside "light the
@@ -20,5 +22,15 @@ describe('the dark, as what is needed', () => {
     await t.perform('light_item(t__party_1__torch)');
     expect(t.glance.need ?? []).toEqual([]);
     expect([t.costs.region, t.costs.world]).toEqual([undefined, undefined]);
+  });
+});
+// Warned off in a dark hall, a company whose mage had Light ready was told that it had no light (OR-13664).
+describe('a threat stood before in the dark', () => {
+  it('is answered by a spell of light, as by a torch, and by no other spell', () => {
+    const cast = (technique: string, light?: true): Act => ({ key: technique, label: technique, does: 'field_spell',
+      command: `field_spell(mage,${technique},you)`, ...light ? { light } : {} });
+    const screen = { warned: { id: 'boar' }, camp: [], people: [], things: [], items: [], exits: [], unplaced: [],
+      party: [{ id: 'mage', acts: [cast('conjure_light', true), cast('mage_armour')] }] } as unknown as Screen;
+    expect(Engaged.screen(screen).party[0]!.acts.map(a => a.label)).toEqual(['conjure_light']);
   });
 });

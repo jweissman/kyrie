@@ -66,4 +66,21 @@ describe('in the dark with nothing to light', () => {
     await t.perform('go(t__steps,t__drain)');
     expect(t.gold.map(a => a.label)).toEqual(['Out to the green']);
   });
+  // In the haulage hall of the old workings, no way up known and more of them unseen beside it, a life was told only
+  // that they were still to be explored, and nothing led on (OR-13664).
+  it('says why an aim to see more of the place waits', async () => {
+    const t = await Tiny.start(`
+  Place mine "the old workings" is site.
+  Place hall "the haulage hall" is room within mine underground.
+  Place stope "the stope" is room within mine underground.
+  Place store "the powder store" is room within mine underground.
+  Passage fall "the fall" is passage between hall and stope.
+  Passage cut "the cut" is passage between hall and store.
+  Initially Assert unlit(hall). Initially Assert unlit(stope). Initially Assert unlit(store).
+  Company party "You" of 1 at hall.
+  Objective ore when not been(party, stope) toward mine "See the end of {mine}.".
+  Goal false.`, { party, horizon: ['belongings', 'exploring'] });
+    t.follow('ore');
+    expect(t.glance.continuance?.said).toContain('nothing to see by');
+  });
 });

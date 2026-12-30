@@ -20,7 +20,7 @@ const shop = `
   Passage stair "the stair" is passage between shop and cellar.
   Initially Assert unlit(cellar).
   Person mabel "Mabel" at shop { Role "a chandler". Ancestry human. Peaceable. Pronouns she.
-    Sells lantern for 7 coin from 2. Sells lamp_oil for 1 coin from 6. }
+    Sells lantern for 7 coin from 2. Sells lamp_oil for 1 coin from 6. Sells dagger for 2 coin from 2. }
   Company party "You" of 1 at shop.
   Goal false.`;
 class Lantern {
@@ -48,7 +48,12 @@ describe('a lantern bought', () => {
     expect(await Lantern.beside(t)).toBe('a light; it burns lamp oil · you have no oil');
     await t.play('Buy › A lantern');
     expect(t.journey.latest).toContain('It burns oil, and none of you carries any.');
+    expect(t.journey.latest).not.toContain('goes into the pack');
     expect(Lantern.note(t)).toBe('for light · burns lamp oil, none to spare');
+    // What can be worn or held is not put on by being bought, and the sale says so: two hundred coin had gone on a pair
+    // of boots, found in the pack ten presses later (impatient-presser-v3-13, P52 to P64; OR-13639).
+    await t.play('Buy › A dagger');
+    expect(t.journey.latest).toContain('It goes into the pack, not yet worn or in hand.');
     await t.perform('go(t__stair,t__cellar)');
     expect(t.screen.expedition.light).toContain('a lamp, and no oil for it');
     expect(t.journey.choices().some(c => /^Fill a lantern/.test(c.label))).toBe(false);

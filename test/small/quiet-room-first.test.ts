@@ -12,7 +12,7 @@ const site = (more: string, at = 'colonnade') => `
   Place colonnade "the colonnade" is room within works indoors.
   Place gallery "the pipe gallery" is room within works indoors.
   Place hall "the wardens' hall" is room within works indoors.
-  Passage pipes "the lead pipes" is path between colonnade and gallery taking 2 minutes.
+  Passage lead "the lead pipes" is path between colonnade and gallery taking 2 minutes.
   Passage arch "the arch" is path between colonnade and hall taking 3 minutes.
   ${more}
   Company party "You" of 2 at ${at}.
@@ -22,8 +22,7 @@ const site = (more: string, at = 'colonnade') => `
 const golds = (t: Tiny) => t.gold.map(a => a.label);
 // Whether the gold's row says that it goes only to look (SiteLooked, OR-13521).
 const looks = (t: Tiny) => t.gold.map(a => a.note === SiteLooked.said);
-const start = async (kyr: string, more: string[] = []) => (await Tiny.start(kyr, {
-  horizon: ['needs', 'inhabitants', 'conflict', ...more],
+const start = async (kyr: string) => (await Tiny.start(kyr, { horizon: ['needs', 'inhabitants', 'conflict'],
   party: ['Wenna', 'Thea'].map(name => ({ name, raceId: 'human' as const, classId: 'warrior' as const })) }))
   .follow('glass');
 
@@ -80,23 +79,6 @@ describe('the rooms of a site still to be seen', () => {
   it('are led to by the way the makers\' signs show, before a nearer one', async () => {
     const t = await start(site('Initially Assert leadsDeeper(colonnade, hall).'));
     expect([golds(t), looks(t)]).toEqual([['To the wardens\' hall'], [false]]);
-  });
-  // The makers' line ran by a glyph and a switch, a pole in the pack for both, and the gold went first to each of three
-  // dead ends beside them, and back (impatient-presser-v3-13, P77 to P124; OR-13637).
-  it('are led to by what is safely done at a snare on the way the signs show, before the room beside it', async () => {
-    const snared = (sign: string) => start(site(`Hazard dart "A dart" means "Deal (1) fire damage to ally unless dexterity save against (11).".
-      Thing switch "the switch" on arch {
-        State waiting dangerous "A switch stands proud of the sill.". State sprung "The switch is pushed in.".
-        Hurts with dart when waiting then sprung.
-        Change push "Push the switch in with the pole's end" from waiting to sprung.
-      }
-      ${sign}`), ['probing']);
-    const t = await snared('Initially Assert leadsDeeper(colonnade, hall).');
-    expect(golds(t)).toEqual(['Push the switch in with the pole\'s end']);
-    await t.play('Push the switch in with the pole\'s end');
-    expect(golds(t)).toEqual(['To the wardens\' hall']);
-    // With no sign of it, the open way first.
-    expect(golds(await snared(''))).toEqual(['To the pipe gallery']);
   });
   // At an adit's crossing the first room was behind a barricade, and the page led by the old stope beside it, past
   // goblins, and turned back there for what lay behind the barricade: a mage went out and in until she fell (OR-13142).

@@ -46,6 +46,8 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 - **The gold sees to a snare on the way the signs show before it looks into the rooms beside it** (OR-13637): the last
   blind player was led to three dead ends and back with the pole for the snare in the pack.
 - **What is bought to be worn is said to be in the pack, not yet put on** (OR-13639).
+- **Out of light in the dark, the page says so and leads home for one** (OR-13664): it had said only that the workings were
+  still to be explored. Warned off in the dark, a company may answer with a spell of light, as with a torch.
 - **High, purged of the gross** (DR-589): the church's buried cat is no first foe any more, and a kite nests in the crypt
   in stolen altar-cloths; some thirty lines of rot, slime and spilled insides are written again as dread.
 - **Smoor and Kettlewarm each send a witness** to the Empty Seat, as every other province does (OR-13611).
