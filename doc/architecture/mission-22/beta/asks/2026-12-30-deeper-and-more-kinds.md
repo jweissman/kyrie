@@ -21,3 +21,12 @@
 What stood on the day: under the village a crypt of three rooms, then a deep of four kinds, each with two levels of some
 eight rooms that are guaranteed a leader and a cache. In last night's reading by led lives, most came to the second within
 a hundred moves. 71 situations are in the library. How many shapes they are has not been counted.
+
+## Later the same day: graphs made of graphs
+
+> I guess topological generation (as an additional strat to Deem's linear/array generator) might be interesting? Especially
+> if Deem could compose multiple graphs from children "naturally" we could write templates for large architectural/place
+> structures
+
+Taken as OR-13782, raised to P1, since the deeper dungeon wants it. Tried at once, with what it showed:
+[graphs from children](../../../../design/2026-12-30-graphs-from-children.md).

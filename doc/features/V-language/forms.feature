@@ -1580,12 +1580,12 @@ Feature: Authoring forms and their lint
       module's loading does. No other aim in data/ leads elsewhere by it: all 494 were read before and after
     When: the language lane
 
-  @OR-13782 @P2 @direction
+  @OR-13782 @P1 @direction
   Scenario: The shape of a place is a value the theme templates compute
     Wanted: A topology drawn, merged, inherited and
       composed as any value of the JSON theme templates is: a path, a branch, a cycle, an enclosure, a threshold, a
       complex within a complex. What stands in a place kept apart from what happens there | the owner, 30 December (asks/2026-12-30-beta-to-gamma.md, DR-627)
     How: acceptance: one dungeon and one town quarter organised by it, where a way barred, a way round and a way back are
       real to whoever walks them; no second map and no new language; the author's side is OR-7960
-    Status: open (30 Dec)
+    Status: open (30 Dec): tried apart from the game, with no change to Deem (doc/design/2026-12-30-graphs-from-children.md)
     When: M22-gamma, Instruments
