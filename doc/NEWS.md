@@ -142,6 +142,14 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 - **A floor of the dungeon is said as a floor** (OR-13788, DR-618): the page's head has its number and name, and the aside
   who leads there (not met yet, standing, or beaten), whether its cache is found, and where the way down is. The Book lists
   every floor come to. It no longer names who holds the way down before they are met.
+- **A check between two edits costs half the memory** (OR-13820, OR-13821): the type check reads what changed, 1.6 GB and 2.5
+  seconds where it was 3.4 GB and 11 to 19; the lint of a file is 0.9 GB for 2. With nothing kept from before it is dearer,
+  4 GB. What a push is checked by is as it was.
+- **The dearest specs are being read one by one** (OR-13824): of the first ten, two walked the same provinces and are one now,
+  one passed whatever was broken and is gone, and one asks once what it asked four times. A quarter of an hour of the
+  night's sixteen, so far. Two holes were found on the way: the census of the gold excuses every act it reads (OR-13829), and
+  the scan that no act throws does not try the provinces' own (OR-13830).
+- **The Spectrum is to lose its aside and its top bar** (DR-630, OR-13795, OR-13796): asked for by the owner, being built.
 
 ## Next to land
 
