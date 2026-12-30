@@ -6,7 +6,8 @@
       "livelihood": ["false-tokens", "toll-dish"],
       "legitimacy": ["false-tokens", "open-lock"],
       "possession": ["pound-heifer"],
-      "safety": [{ "brick": "name-asked", "on": ["grave"] }]
+      "safety": [{ "brick": "name-asked", "on": ["grave"] }],
+      "belonging": [{ "brick": "came-after", "on": ["grave"] }]
     }
   },
   "complication": {

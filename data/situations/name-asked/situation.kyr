@@ -10,6 +10,7 @@ Module name_asked "The name asked for" {
   Entity first: fact "Orrec".
   Entity buried: fact "Godith, who kept bees".
   Person voice "the voice behind the wall" at home { Role "nobody you can see". Peaceable. Pronouns it. }
+  Initially Assert noWords(voice).
 
   Relation named(group) private. Relation gave(group) private. Relation refused(group) private. Relation away(group) private.
   Relation called(group) private. Relation freed(group) private. Relation heard(group) private. Relation remembered(group) private.

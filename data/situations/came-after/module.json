@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "about": "Somebody came after you (OR-13789, DR-628): a rescue that is too late. The company went down and came home; somebody of the village (who lives with neighbour) went down after the silver by the way it had opened, and is dying in the vault (home). He is past mending, and it is said at the first sight of him. He may be stayed with, carried to the foot of the steps (floor), left a light, or gone by. Then whoever kept his supper is told the truth, or a kindness, or nothing; and what they were told, or that they had to find him themselves, is cut in the crypt's floor, where the company goes by it.",
+  "source": "situation.kyr",
+  "rules": ["core", "bonds"],
+  "globals": ["party"],
+  "imports": ["party", "home", "floor", "neighbour"],
+  "at": "home",
+  "order": "situation",
+  "stakes": ["belonging"],
+  "roles": {
+    "party": { "type": "group" },
+    "home": { "type": "place" },
+    "floor": { "type": "place" },
+    "neighbour": { "type": "group", "conditions": ["able(neighbour)"] }
+  },
+  "generation": { "type": "came_after", "tables": "tables.json", "templates": "templates.json" }
+}

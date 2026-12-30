@@ -1,0 +1,15 @@
+{
+  "came_after": {
+    "__no_id": true,
+    "name": "Somebody came after you",
+    "creatures": [],
+    "actors": { "order": [] },
+    "initial": [],
+    "outcomes": [],
+    "casting": "=gen(came_after_casting)",
+    "labels": "=gen(came_after_labels)"
+  },
+  "came_after_casting": { "__no_id": true, "boy": "=gen(came_after_boy)" },
+  "came_after_boy": { "__no_id": true, ">name": "=lookup(cameAfterWho, 'all')", ">raceId": "human" },
+  "came_after_labels": { "__no_id": true, "unfinished": "=lookup(cameAfterUnfinished, 'all')" }
+}
