@@ -34,9 +34,10 @@ describe('kyrie inspect', () => {
   }, 60000);
   // The line its author edits, of an act a scene declares (OR-12942): test/installed-places holds which module's.
   it('says where an act of a scene is written', async () => {
-    const out = await Tool.run(InspectTool, 'data/campaigns/borrowedbell.campaign.json', 'Ask Mara Venn what was borrowed');
-    const file = 'data/adventures/borrowedbell/story.scene', lines = readFileSync(file, 'utf8').split('\n');
-    const line = lines.findIndex(l => l.includes('[id ask_loan]'));
+    const at = 'test/fixtures/probes/asked-in-a-scene', file = `${at}/talk.scene`;
+    const out = await Tool.run(InspectTool, `${at}/probe.campaign.json`, 'Ask how the water stands');
+    const lines = readFileSync(file, 'utf8').split('\n');
+    const line = lines.findIndex(l => l.includes('[id ask_water]'));
     expect(out.at(-1)).toBe(`written: ${file}:${line + 1}: ${lines[line]!}`);
   }, 60000);
   // In a generated world, what is left in the turf hut is not to be taken until it has been seen there.

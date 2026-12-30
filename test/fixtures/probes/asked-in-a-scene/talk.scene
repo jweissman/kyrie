@@ -1,0 +1,14 @@
+---
+id: p
+title: The lock
+cast: mara (Mara Venn)
+---
+
+PERSON mara: Mara Venn, at lock
+Role "a lock-keeper". Ancestry human. Peaceable. Pronouns she. Manner stoic.
+
+---
+
+SCENE p-talk with mara
+> [id ask_water] [once] Ask how the water stands
+MARA. High, and rising.

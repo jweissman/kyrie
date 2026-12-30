@@ -1,0 +1,4 @@
+Module p "Probe: a question a scene asks" {
+  Place lock "the lock" is wilderness.
+  Company party "You" of 1 at lock.
+}

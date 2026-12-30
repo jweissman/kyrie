@@ -3,6 +3,7 @@
 One line for each version of the package's public surface (exports.json, held by test/public-exports), newest first. A
 minor version took something away or changed it; a patch only added.
 
+- 0.29.0: a declaration made from a template can say the file and line its author edits (`Authored`, in a `Provenance` and in a `SiteSpan`), and `ModuleSource.filled` may be given a provenance for each line; `SymbolAuthored` is `Authored` by its older name.
 - 0.28.0: an effect can require armour, divide duration or limit a group by Hit Dice. A successful save can still deal a separate damage roll.
 - 0.27.0: a spell group may add its chosen subject to a level allowance or take companions across ranks.
 - 0.26.7: `strongAt(giver, element, place)` is a measure worked out as it is read (`Spreading`): how strong what somebody gives off (`gives`), or what is loose in a place (`exposedTo`), is at another place, weaker by each way and twice so by a shut one; and a line may stand `beside ?w`, a way its condition finds, as it may `at ?p` or `near ?x`.
