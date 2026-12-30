@@ -53,9 +53,31 @@ describe('a heavy run where the memory is gone', () => {
     expect(ran()).toEqual(['held']);
   }, 10000);
 });
+describe('a typecheck\'s own slot', () => {
+  it('is there while three suites hold theirs, for one typecheck at a time, and only with its memory there', async () => {
+    rmSync(join(dir, 'ran'), { force: true });
+    available(9);
+    const holds = (lock: string) => Bun.spawn(['bash', '-c', `exec 8>${join(dir, lock)}; flock 8; exec sleep 30`]);
+    const suites = ['heavy.lock', 'heavy.1.lock', 'heavy.2.lock'].map(holds), types = { KYRIE_HEAVY_SLOT: 'types' };
+    await Bun.sleep(300);
+    const suite = run('suite');
+    expect(await run('typecheck', types).child.exited).toBe(0);
+    expect(ran()).toEqual(['typecheck']);
+    available(1);
+    const short = run('short', types), other = holds('heavy.types.lock');
+    await Bun.sleep(1000);
+    available(9);
+    await Bun.sleep(1000);
+    expect(ran()).toEqual(['typecheck']);
+    for (const p of [other, ...suites]) { p.kill(); }
+    expect(await Promise.all([short.child.exited, suite.child.exited])).toEqual([0, 0]);
+    expect(ran().sort()).toEqual(['short', 'suite', 'typecheck']);
+  }, 30000);
+});
 describe('the whole tree\'s typecheck and lint', () => {
-  it('take a slot by themselves', () => {
+  it('take a slot by themselves, the typecheck its own', () => {
     const { scripts } = JSON.parse(readFileSync('package.json', 'utf8')) as { scripts: Record<string, string> };
-    expect(['typecheck', 'lint', 'lint:fix'].filter(s => !/^(KYRIE_HEAVY_MAX=3G )?scripts\/machine\/heavy\.sh /.test(scripts[s]!))).toEqual([]);
+    expect(['lint', 'lint:fix', 'typecheck:tsc'].filter(s => !scripts[s]!.startsWith('scripts/machine/heavy.sh '))).toEqual([]);
+    expect(scripts.typecheck).toStartWith('KYRIE_HEAVY_SLOT=types KYRIE_HEAVY_MAX=3G scripts/machine/heavy.sh ');
   });
 });

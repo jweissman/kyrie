@@ -62,6 +62,7 @@ committed; `test/small/doc-links` fails if one is tracked. `bun install` skips t
 each under a memory ceiling (5 GB, or `KYRIE_HEAVY_MAX`), so that a runaway run is killed with exit 137 rather than
 hanging WSL. A run waits until a slot frees; a landing's gate goes before every run that waits. Where there is no lock
 directory or no systemd (CI, a cloud builder), it simply runs the command, and a call nested in a slot runs in place.
+`bun run typecheck` has a slot of its own, one at a time, so that it never stands behind a suite.
 
 - `bun run check:fast` wraps itself in heavy.sh. **`bun run test:small` does not**: call it as
   `scripts/machine/heavy.sh bun run test:small`, as gate.sh and finish.sh do.
@@ -88,7 +89,7 @@ own, in `~/.config/kyrie/play-server.json`, never in the repository:
 | Command | What it runs | About |
 |---|---|---|
 | `bun run check:fast` | under heavy.sh, the typecheck and then at once the rest: `bun scripts/haystack.ts verify` (section 6), `lint:fast` (eslint over the files changed against origin/main), and the ultrafast specs | 7 to 15 s, 2.2 GB; a declaration many files read changed, or a tree with nothing kept, 20 to 30 s more |
-| `bun run typecheck` | the whole tree by its parts, by tsgo, in a slot ([typecheck.ts](../../scripts/typecheck.ts), OR-13822): each package, the sources with the page, the tools, the specs, each reading those beneath it by their declarations and checked again only where a change reaches it. `bun scripts/typecheck.ts packages/kyr-lang` checks a package alone. The night's is `typecheck:tsc` | a second or two after an edit, 0.8 GB; with nothing kept 22 to 27 s, 2.5 GB |
+| `bun run typecheck` | the whole tree by its parts, by tsgo, in a slot of its own ([typecheck.ts](../../scripts/typecheck.ts), OR-13822): each package, the sources with the page, the tools, the specs, each reading those beneath it by their declarations and checked again only where a change reaches it. `bun scripts/typecheck.ts packages/kyr-lang` checks a package alone. The night's is `typecheck:tsc` | a second or two after an edit, 0.8 GB; with nothing kept 22 to 27 s, 2.5 GB |
 | `scripts/machine/heavy.sh bun run test:small` | a budget's worth of `test/small/` and `packages/*/test/`: the cheapest by their warm times ([small-warm.json](../../test/small-warm.json)) until 50 s of a CI runner's time are spent, with every one changed since main or not yet timed, in three `--no-isolate` processes ([small-lane.ts](../../scripts/small-lane.ts), DR-412); its last line counts what it left to CI | a minute, beside two other heavy runs |
 | `scripts/machine/heavy.sh bun run test:small:all` | every one, minus the quarantine, as CI runs them in two parts; here only to chase a red | 9 min |
 | `bun test test/small/gold-contract.test.ts` | one spec | seconds |

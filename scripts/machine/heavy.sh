@@ -4,6 +4,9 @@
 # is killed (exit 137) instead of hanging WSL (25 November: twice). A waiting run takes whichever slot frees first,
 # but a landing's gate (KYRIE_HEAVY_FIRST=1, set by gate.sh) goes before them all: while one waits, no other run takes a
 # slot (28 December: a gate had waited a quarter of an hour behind six builders' runs, each slot lost to a later one).
+# A typecheck has a slot of its own (KYRIE_HEAVY_SLOT=types, set by `bun run typecheck`; the lead, 30 December): one at a
+# time, 3 GB and half a minute, it had stood ten minutes behind three suites. It waits for its memory, and for a gate that
+# waits, as any run does.
 # Where there is no lock directory or no systemd-run (a cloud builder, CI), the command simply runs: one builder alone
 # on its machine needs no lock.
 # A run begins only where as much memory is available as its ceiling lets it take (30 December, OR-13823: four runs met
@@ -43,7 +46,7 @@ crowded() {
 while :; do
   if [ -z "${KYRIE_HEAVY_FIRST:-}" ] && ! flock -n "$first" true; then sleep 5; continue; fi
   if crowded; then sleep "${KYRIE_HEAVY_NAP:-5}"; continue; fi
-  for slot in 0 1 2; do
+  for slot in ${KYRIE_HEAVY_SLOT:-0 1 2}; do
     exec 8>"$locks/heavy$([ $slot = 0 ] && echo "" || echo ".$slot").lock"
     flock -n 8 && break 2
     exec 8>&-
