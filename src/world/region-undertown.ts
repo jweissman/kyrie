@@ -287,7 +287,7 @@ export class RegionUndertown {
     const dreams = { t, innkeeperat: values.keeperat, glassat: depths.first! };
     return [...wooded ? RegionWoods.lines(s, { w, site: site.name, old: makers.epithet,
       approach: FirstDeep.approach(region),
-      archetype: ReferenceSettlement.archetype(region),
+      archetype: ReferenceSettlement.archetype(region), smith: `${s.id}_smith`,
       ...beside.vent && purpose.woods ? { vent: beside.vent, words: purpose.woods } : {},
       ...region.calendar ? { sky: RegionWeather.kinds(region, region.calendar) } : {} })
       : this.vaulted(s, { w, site: site.name }),

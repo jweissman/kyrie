@@ -125,8 +125,7 @@
   Stage {t}_grows "the room in the barley" of growing-room at {t}_wood_edge {
     wood bound to {t}_wood.
     deep bound to {w}.
-    buyer bound to {dealer}.
-    farm bound to {t}_smith.
+    buyer bound to {dealer}.{!farm}
   }
   Place {t}_wood_stones "the fallen stones under the beeches" is room within {t}_wood outdoors.
 // What the shrine-keeper asks of whoever knows where the stones are, in every archetype's town but the woods', which has
@@ -535,8 +534,7 @@
     Given terrain "frost".
     wood bound to {t}_wood.
     deep bound to {w}.
-    buyer bound to {dealer}.
-    farm bound to {t}_smith.
+    buyer bound to {dealer}.{!farm}
   }
   Place {t}_wood_stones "the fallen stones on the headland" is room within {t}_wood outdoors.
 --- coastfolk
@@ -759,8 +757,7 @@
     Given terrain "marsh".
     wood bound to {t}_wood.
     deep bound to {w}.
-    buyer bound to {dealer}.
-    farm bound to {t}_smith.
+    buyer bound to {dealer}.{!farm}
   }
   Place {t}_wood_stones "the fallen stones on the island" is room within {t}_wood outdoors.
 --- marshfolk
@@ -985,8 +982,7 @@
     Given terrain "mountain".
     wood bound to {t}_wood.
     deep bound to {w}.
-    buyer bound to {dealer}.
-    farm bound to {t}_smith.
+    buyer bound to {dealer}.{!farm}
   }
   Place {t}_wood_stones "the fallen stones on the shoulder of the fell" is room within {t}_wood outdoors.
 --- mountainfolk

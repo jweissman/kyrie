@@ -3190,6 +3190,7 @@
     "test/installed-places.test.ts": 2330,
     "test/play-server.test.ts": 6700,
     "test/aim-put-by.test.ts": 1900,
-    "test/one-cast.test.ts": 8700
+    "test/one-cast.test.ts": 8700,
+    "test/one-cast-led.test.ts": 3500
   }
 }

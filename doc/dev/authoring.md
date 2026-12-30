@@ -623,6 +623,8 @@ wrong at its line.
   `witnessed` by whoever saw it, and `owedFor` until it is made good or `letsOff(to, by)` ends it. A story that has
   either of them reads `owesWord(who, to)` or `standsOwing(who)`, and never the story the promise was of (DR-616;
   `data/situations/unkept-word`, test/one-cast).
+- A line that says where somebody is teaches it as well: `Assert toldWhere(party, giver, home)` (services.kyr). An aim
+  toward somebody the company has not seen, nor been told a place of, leads nowhere, whatever the words said (OR-13721).
 - In a scene, that is the mark of how it ended, and needs no other: the glossary says `the fine is paid: noised(fine_paid,
   home, inn_talk)`, the act `(the fine is paid)` makes it so, and every page reads it. Who has been told is `[if you have
   yet to tell near of heifer out]`, never a flag (data/situations/pound-heifer).
