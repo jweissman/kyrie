@@ -4582,6 +4582,27 @@ Trade-off: the circuit and the scenes take builders from the row count, which wi
 [The ask](architecture/mission-22/beta/asks/2026-12-30-beta-to-gamma.md). Adds to: DR-347, DR-593, DR-626. Rows: OR-13780 to
 OR-13785, OR-9689, OR-7960, OR-10550.
 
+### DR-640 · The checker is given what changed before it is given a boundary, and a spec is let go only on evidence · 2026-12-30 · active
+
+The owner, 30 December, of the inner loop: "working out how we can make typechecking take less mem (the "obvious" track to
+me is finishing package-splitting since tsc/tsgo can use the package boundary!)", and of sixteen hours of tests: "I'm
+tempted to say that might be _too_ much testing". Measured first; the builder's calls, which can be taken back:
+
+- **What was found is kept, and what changed is checked.** The whole program is 3.4 GB each time; with tsgo's own record
+  of it, declarations written out so that it knows which edits reach further, a body edited anywhere is 1.6 GB and two
+  seconds. No package moves for it, and CI has nothing kept, so it checks the whole on every push.
+- **The language's boundary saves no memory:** it is a fiftieth of the program (3.40 GB without it, 3.44 with). One that
+  would is all the sources read as declarations by specs and scripts (test/small 2.5 GB to 1.4, the scripts 2.2 to 0.8),
+  by TypeScript's references and with nothing extracted: OR-13822. DR-247's gate stands as it is.
+- **Results kept by their input** pay where the input stands still. The language's specs would be kept 97 times in 100,
+  and are seven seconds; the dear ones read most of the runtime, and a change to it undoes them. The hubs come first
+  (OR-13827). Only a pass would be kept, and the night runs everything.
+- **A spec is retired** where the one that still fails is named, by breaking the behaviour and seeing which goes red. Slow,
+  old and unnamed are where to look, and never a reason. A life many specs walk is walked once.
+
+Source: [the ask](architecture/mission-22/beta/asks/2026-12-30-inner-loop.md). Adds to: DR-012, DR-247, DR-412, DR-521.
+Capability: VI-platform/testing.feature. Rows: OR-13820 to OR-13828, OR-13306.
+
 ## Done
 
 Met and closed; kept as one line each for the record.
