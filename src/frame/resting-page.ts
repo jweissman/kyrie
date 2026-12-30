@@ -142,12 +142,18 @@ export class RestingPage {
   // the map where it is a journey beyond the hex (Doable's chart: from the middle of a road, OR-10553).
   static chosen(frame: Seen, all: Choice[], o: Offered): Choice {
     const held = all.find(c => c.id === o.choice) ?? all.find(c => !!o.command && c.command === o.command);
-    if (held) { return held; }
+    if (held) { return held.id !== o.choice && o.choice.startsWith('mend:') ? this.tended(held, o) : held; }
     const row = frame.leaf.glance && Doable.one(frame.leaf.glance, frame.screen, o.choice, o.command);
     // Led with beyond the hex and not the aim's own: the map's one row, as the engine has it (DoableJourneys.charting).
     const map = !row?.chart && all.find(c => c.id === 'view:map');
     if (map && DoableJourneys.beyond(frame.screen, { command: o.command, exit: o.choice })) { return map; }
     return { id: o.choice, label: o.label, tone: 'way', command: row?.chart ? row.does! : o.command ?? o.choice };
+  }
+  // Somebody hurt, led with by the best of what several things would do for them: by whose hurt it is, and what is
+  // done said under it. "Giles Hale: cast Cure Minor Wounds" had said nothing of Joyce, near death, and had not the
+  // gold that was hers (OR-13638).
+  private static tended(best: Choice, o: Offered): Choice {
+    return { ...best, id: o.choice, drawnAs: best.id, label: o.label, tone: 'company', note: best.label };
   }
   once<T>(key: string, read: () => T): T {
     if (!this.kept.has(key)) { this.kept.set(key, read()); }

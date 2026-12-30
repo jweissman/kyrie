@@ -157,9 +157,13 @@ export class Attest {
     const these = [...new Set([c.command, ...c.children?.map(k => k.command) ?? []])]
       .flatMap(x => x !== undefined && order?.has(x) ? [x] : []).sort((x, y) => order!.get(x)! - order!.get(y)!);
     const inside = [...new Set(these.flatMap(x => index.get(x) ?? []))];
-    const next = acts.filter(a => a.continues && Emphasis.is(c, a.for))
+    // Or that does what it leads with for somebody hurt, one of the several things that would (OR-13638).
+    const next = acts.filter(a => a.continues && a.choice !== c.id && Emphasis.is(c, this.does(a)))
       .map(a => this.make(a.choice, ['undertaking'], 'now', { grounds: index.get(a.choice)?.grounds }));
     return [...own.map(w => acts.some(a => a.choice === c.id && a.continues) ? w : this.less(w, 'undertaking')!), ...inside, ...next];
+  }
+  private static does(a: Pick<Promoted, 'choice' | 'command' | 'for'>): string | undefined {
+    return a.for ?? (a.choice.startsWith('mend:') ? a.command : undefined);
   }
   // The acts inside every opener of a glance, each once, in the order the openers give them: the led, the lenses', then
   // the offer's, the four's among them (a row that filled the four had none of what its act bears: OR-13095). Gathered

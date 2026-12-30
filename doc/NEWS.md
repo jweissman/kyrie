@@ -52,6 +52,9 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
   stand from that day (OR-13589).
 - **A talk ends under the face of whoever gave the last answer** (DR-611): their words stay on their own page, with the
   way on under them, where the place and somebody else's row had come with the answer.
+- **Somebody hurt is tended by their name** (OR-13638): "Tend Joyce Bywater", with who would do it and how said under it,
+  and the aim's gold where the aim waits on it. The row had said "Giles Hale: cast Cure Minor Wounds", and had no gold.
+  A talk opens at its first words again where its last row is the one lit.
 - **A favour lapses with its night** (OR-13626): a lamp wanted for a man on the hill had still been asked for the next
   morning, and nothing more was heard of him. Now word comes. A spell that reads old letters no longer promises an hour
   (OR-13627), and a bounty's errand is the way on out of the talk that gave it.

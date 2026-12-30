@@ -562,7 +562,7 @@ Feature: Testing instruments
   Scenario: A conversation's leave kept in view at a desktop's and a phone's size, as the turn asks its question
     Spec: test/set-out-origin.test.ts
     In: a life set out from Play
-    Test: asks your brother what he means to do as the talk opens, and turns back to the place
+    Test: asks your brother what he means to do as the talk opens, and has the road to your father for its way on
     Sources: OR-8425 (frame-browser's 1440 by 900 and 390 by 844 red on main, at d8b1b99ff as well; CI's push runs only
       820 by 1180, the night's browser lane all three, red there unread)
     Status: closed (10 Dec, library-1210): not a topic lost: since OR-2324 (cec62b641) turning to your brother from the

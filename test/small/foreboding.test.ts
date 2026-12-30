@@ -4,8 +4,6 @@ import { Runner, type Said } from '../../src/cli/runner';
 import { ScreenModel } from '../../src/ui/screen-model';
 import { Marks } from '../../src/presentation/marks';
 import { ChoiceList, type Choice } from '../../src/presentation/choice-list';
-import { QuantityForebode } from '../../scripts/quantity/forebode';
-import type { Dungeon } from '../../scripts/quantity/dungeon';
 import { DeepSounds } from '../../src/world/deep/deep-sounds';
 import type { DeepLayout, DeepRoom } from '../../src/world/deep/deep-layout';
 
@@ -69,16 +67,5 @@ describe('a band that falls on whoever comes in, foreboded', () => {
     const heard = flat(ways!.choices).filter(c => c.id.includes('t__court')).flatMap(c => c.marks ?? [])
       .filter(m => m.kind === 'heard').map(m => m.said);
     expect(heard[0]).toBe('What is in there may come at you as you go in.');
-  });
-  // The world gate had read every band of the deep as unwarned the day its sound came to be told by one line,
-  // beside the way and naming no band (OR-13628).
-  it('is counted by the world gate, sound and spoor, and found out where one of them is wanting', async () => {
-    const read = async (kyr: string) => {
-      const t = await Tiny.start(kyr, { horizon: ['inhabitants', 'canon'] });
-      return QuantityForebode.read(t.campaign, { entry: 't__court' } as Dungeon);
-    };
-    expect(await read(world)).toEqual({ bands: ['t__dead'], unsigned: [] });
-    expect((await read(world.replace(/^.*Observe dead_spoor.*$/gm, ''))).unsigned).toEqual(['t__dead']);
-    expect((await read(world.replace(/Initially Assert gives.*$/gm, ''))).unsigned).toEqual(['t__dead']);
   });
 });

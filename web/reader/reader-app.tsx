@@ -225,6 +225,7 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
   protected boot(): Promise<void> { return this.opening.boot(); }
   protected taken(row: Choice): boolean { return !row; }
   leave(): void { this.aside(); }
+  private lit?: number | undefined;
   // A new place opens at the top; what came of something done at the same place is in view where it is told; the
   // choice the keys are on is brought into view with them.
   override componentDidUpdate(_props: unknown, prev: AppState) {
@@ -236,7 +237,7 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
       // The keys rest on what the page marks first, not on whatever is drawn first (the owner, 4 November: the first
       // option lit while another was the aim's).
       const top = this.state.keyed ? GlanceStage.top(this) : -1;
-      if (top > 0 && this.state.cursor === 0) { this.setState({ cursor: top }); }
+      if (top > 0 && this.state.cursor === 0) { this.lit = top; this.setState({ cursor: top }); }
       if (!prev.frame || frame.combat || prev.frame.combat || prev.frame.screen.place.id !== frame.screen.place.id) {
         ReaderApp.top();
       }
@@ -250,7 +251,10 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
       const at = `[data-action="choice"][data-index="${this.state.cursor}"]`;
       const chosen = document.querySelector<HTMLElement>(`[aria-modal="true"] ${at}`) ?? document.querySelector<HTMLElement>(at);
       chosen?.focus({ preventScroll: true });
-      chosen?.scrollIntoView({ block: 'nearest' });
+      // Lit by the page as it came, it moves nothing: a talk whose last row was the aim's had opened with its first words
+      // off the top (OR-11372).
+      if (this.lit !== this.state.cursor) { chosen?.scrollIntoView({ block: 'nearest' }); }
+      this.lit = undefined;
     }
   }
   // What is drawn anew when a frame comes, and stands while its map's chart is laid on it (ChartHeld).
