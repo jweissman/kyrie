@@ -45,7 +45,8 @@ export interface Going { kind: string; minutes: number; oneWay?: true }
 //   past(role, a)                nobody goes on from it but by that role's place, or by a way hidden or gone one way
 //   kept(role, a, but)           there is a place of that role in it, come to without going further down, nor by but's
 //   rooms(least, most, a, but)   how many places it has, those of the role but left out
-// A place's id is where it stands in the whole (floor2.court.left): each thing in a form by its author's name for it
+// A place's id is where it stands in the whole (floor2.court.left; in the graph floor2_court_left, a name as Kyr has
+// them): each thing in a form by its author's name for it
 // (at), by its role, or by which side, arm or floor it is; never by what was drawn beside it, so that a row put in a
 // table calls nothing else by another name (DR-013). One that is nihil is left out. A key is the role of the place
 // where it is had, the nearest there is; or outside, for one had elsewhere than in what is drawn.
@@ -149,9 +150,11 @@ export class PlaceForms {
     return form as PlaceForm;
   }
 
+  // A place's id as the graph and its author have it.
+  static id(id: string, entry: string): string { return id ? id.replaceAll('.', '_') : entry; }
   private static word(form: string, name: unknown): void {
-    if (typeof name !== 'string' || !/^\w+$/.test(name)) {
-      throw new Error(`${form}() wants one word, not ${String(name)}`);
+    if (typeof name !== 'string' || !/^[a-z][a-z0-9_]*$/.test(name)) {
+      throw new Error(`${form}() wants one word in small letters, not ${String(name)}`);
     }
   }
   private static going(ways: FormWay[], going: string): FormWay[] {
@@ -191,18 +194,18 @@ export class PlaceForms {
   private static laid(parts: PlaceForm[]): Laid[] { return parts.map((p, n) => this.under(p, !n)); }
   private static under(p: PlaceForm, first: boolean): Laid {
     const { name } = p, bare = first && !p.given;
-    return { ...p, in: this.id(name, first, bare, ''), out: this.id(name, first, bare, p.out),
-      places: p.places.map(x => ({ ...x, id: this.id(name, first, bare, x.id) })),
+    return { ...p, in: this.within(name, first, bare, ''), out: this.within(name, first, bare, p.out),
+      places: p.places.map(x => ({ ...x, id: this.within(name, first, bare, x.id) })),
       run: this.moved(p.run, name, first, bare), off: this.moved(p.off, name, first, bare),
-      vows: p.vows.map(v => ({ ...v, out: this.id(name, first, bare, v.out),
-        places: v.places.map(x => this.id(name, first, bare, x)) })) };
+      vows: p.vows.map(v => ({ ...v, out: this.within(name, first, bare, v.out),
+        places: v.places.map(x => this.within(name, first, bare, x)) })) };
   }
-  private static id(name: string, first: boolean, bare: boolean, id: string): string {
+  private static within(name: string, first: boolean, bare: boolean, id: string): string {
     if (!id) { return first ? '' : name; }
     return bare ? id : `${name}.${id}`;
   }
   private static moved(ways: FormWay[], name: string, first: boolean, bare: boolean): FormWay[] {
-    return ways.map(w => ({ ...w, a: this.id(name, first, bare, w.a), b: this.id(name, first, bare, w.b) }));
+    return ways.map(w => ({ ...w, a: this.within(name, first, bare, w.a), b: this.within(name, first, bare, w.b) }));
   }
   // The way on from one to the next, by the first's gate where it has one.
   private static on(a: Laid, b: Laid, goes = 'walk'): FormWay { return { a: a.out, b: b.in, goes, ...a.gate }; }
@@ -222,15 +225,14 @@ export class PlaceForms {
   }
   // One of a form's places, by where it stands in it or by its role.
   private static standing(a: PlaceForm, name: string): string {
-    if (name === a.name) { return ''; }
-    const found = a.places.filter(p => p.id === name);
+        const found = a.places.filter(p => this.id(p.id, a.name) === name);
     const of = found.length ? found : a.places.filter(p => p.role === name), said = this.told(a, of);
     if (of.length === 1) { return of[0]!.id; }
     throw new Error(of.length ? `way() has ${of.length} places it may mean by ${name}: ${said}`
       : `way() finds no ${name} in ${this.told(a, a.places)}`);
   }
   private static told(a: PlaceForm, places: PlaceForm['places']): string {
-    return places.map(p => p.id || a.name).join(', ');
+    return places.map(p => this.id(p.id, a.name)).join(', ');
   }
   private static along(parts: Laid[], way: (a: Laid, b: Laid) => FormWay): FormWay[] {
     return parts.flatMap((p, i) => [...i ? [way(parts[i - 1]!, p)] : [], ...p.run]);
@@ -243,7 +245,7 @@ export class PlaceForms {
   private static whole(form: string, parts: Laid[], ways: Pick<PlaceForm, 'run' | 'off'>, end = parts.at(-1)!):
   PlaceForm {
     const { name } = parts[0]!, places = parts.flatMap(p => p.places), seen = new Set<string>();
-    for (const id of places.map(p => p.id || name)) {
+    for (const id of places.map(p => this.id(p.id, name))) {
       if (seen.size === seen.add(id).size) {
         throw new Error(`${form}() has two places called ${id}: name one by where it stands, at('…', it)`);
       }

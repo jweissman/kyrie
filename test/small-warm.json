@@ -1060,12 +1060,12 @@
     "test/small/pin-ranger-mount.test.ts": 36,
     "test/small/pin-remembered-favour.test.ts": 946,
     "test/small/place-facets.test.ts": 5,
-    "test/small/place-forms.test.ts": 15,
+    "test/small/place-forms.test.ts": 25,
     "test/small/place-marks.test.ts": 1,
     "test/small/place-one-page-after.test.ts": 652,
     "test/small/place-rows-gathered.test.ts": 2817,
     "test/small/place-shapes.test.ts": 1930,
-    "test/small/place-templates.test.ts": 94,
+    "test/small/place-templates.test.ts": 57,
     "test/small/place-told.test.ts": 270,
     "test/small/placed-lists.test.ts": 26,
     "test/small/places-apart.test.ts": 26,
@@ -1579,6 +1579,7 @@
     "test/small/yard.test.ts": 719,
     "test/small/zx-depth-said.test.ts": 9,
     "test/small/zx-light.test.ts": 105,
-    "test/small/carried-used.test.ts": 30
+    "test/small/carried-used.test.ts": 30,
+    "test/small/place-ids.test.ts": 77
   }
 }

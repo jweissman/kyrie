@@ -1588,6 +1588,6 @@ Feature: Authoring forms and their lint
     How: acceptance: one dungeon and one town quarter organised by it, where a way barred, a way round and a way back are
       real to whoever walks them; no second map and no new language; the author's side is OR-7960
     Status: open (30 Dec, graphs-1230): the forms are functions of a Deem expression, and what must hold of a draw is
-      checked (doc/design/2026-12-30-graphs-from-children.md; test/small/place-forms, test/small/place-templates). Left:
+      checked (doc/design/2026-12-30-graphs-from-children.md; test/small/place-forms, place-templates, place-ids). Left:
       an author's reading of one, the two shapes there are written in it, and a floor of the game drawn by it
     When: M22-gamma, Instruments

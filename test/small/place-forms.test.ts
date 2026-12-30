@@ -36,17 +36,17 @@ describe('a form of a place', () => {
   it('stands where one place could, and calls each of its places by where it stands in the whole', () => {
     const { entry, places } = graph(F.down('stairs', Said.floor(), Said.floor()), 1);
     expect(entry).toBe('floor1');
-    expect(places.map(p => p.id).slice(8)).toEqual(['floor2', 'floor2.wing', 'floor2.wing.left', 'floor2.wing.right',
-      'floor2.wing.right.vestry', 'floor2.wing.hall', 'floor2.leader', 'floor2.leader.cache']);
+    expect(places.map(p => p.id).slice(8)).toEqual(['floor2', 'floor2_wing', 'floor2_wing_left', 'floor2_wing_right',
+      'floor2_wing_right_vestry', 'floor2_wing_hall', 'floor2_leader', 'floor2_leader_cache']);
     expect(places.map(p => p.depth)).toEqual([...Array(8).fill(1), ...Array(8).fill(2)]);
-    expect(places.find(p => p.id === 'floor2.wing.left')!.role).toBe('cell');
+    expect(places.find(p => p.id === 'floor2_wing_left')!.role).toBe('cell');
   });
   it('has its doors: hidden, barred, or locked, the key had at the nearest place of the role said', () => {
     expect(ways(F.behind('hidden', place('cell'), place('chapel')))).toEqual(['cell__chapel 2 found']);
     expect(ways(F.behind('barred', place('cell'), place('chapel')))).toEqual(['cell__chapel 2 made']);
     expect(ways(F.down('stairs', Said.floor(), Said.floor())).filter(w => / by /.test(w))).toEqual([
-      'floor1.leader__floor1.leader.cache 2 unlocked by floor1.wing.right.vestry',
-      'floor2.leader__floor2.leader.cache 2 unlocked by floor2.wing.right.vestry']);
+      'floor1_leader__floor1_leader_cache 2 unlocked by floor1_wing_right_vestry',
+      'floor2_leader__floor2_leader_cache 2 unlocked by floor2_wing_right_vestry']);
     expect(() => F.behind('locked', place('a'), place('b'))).toThrow('wants the role of the place its key is at');
   });
   it('goes back from its end to its beginning, one way or by what is opened from its end alone', () => {
@@ -58,16 +58,16 @@ describe('a form of a place', () => {
   it('is gone on from by a gate of its own, which shuts nothing aside from it', () => {
     const hall = F.gate('shaft', F.hub(place('hall'), place('cell')), 'barred');
     expect(ways(F.down('stairs', hall, place('foot'), place('deep')))).toEqual(
-      ['floor1__floor2 5 made', 'floor2__floor3 5', 'floor1__floor1.arm1 2']);
+      ['floor1__floor2 5 made', 'floor2__floor3 5', 'floor1__floor1_arm1 2']);
     expect(ways(F.path(F.gate('walk', place('stair'), 'locked', 'outside'), place('hall'))))
       .toEqual(['stair__hall 2 unlocked']);
   });
   it('has one more way between two of its places, by what they are or where they stand', () => {
     const two = F.down('stairs', F.path(place('stair'), place('stope'), place('hall')), place('foot'));
-    expect(ways(F.way('drop', 'stope', 'floor2', two)).at(-1)).toBe('floor1.stope__floor2 1 down');
-    expect(ways(F.way('long', 'floor1', 'hall', two, 'hidden')).at(-1)).toBe('floor1__floor1.hall 6 found');
+    expect(ways(F.way('drop', 'stope', 'floor2', two)).at(-1)).toBe('floor1_stope__floor2 1 down');
+    expect(ways(F.way('long', 'floor1', 'hall', two, 'hidden')).at(-1)).toBe('floor1__floor1_hall 6 found');
     expect(() => F.way('drop', 'well', 'floor2', two))
-      .toThrow('way() finds no well in floor1, floor1.stope, floor1.hall, floor2');
+      .toThrow('way() finds no well in floor1, floor1_stope, floor1_hall, floor2');
     expect(() => F.way('drop', 'cell', 'hall', F.hub(place('hall'), place('cell'), place('cell'))))
       .toThrow('way() has 2 places it may mean by cell: arm1, arm2');
   });
@@ -75,7 +75,7 @@ describe('a form of a place', () => {
     const floor = (wing: PlaceForm) => graph(F.path(place('stair'), F.at('west', wing), F.at('east', place('cell')),
       place('den'))).places.map(p => p.id);
     expect(floor(place('cell'))).toEqual(['stair', 'west', 'east', 'den']);
-    expect(floor(F.hub(place('cloister'), place('cell')))).toEqual(['stair', 'west', 'west.arm1', 'east', 'den']);
+    expect(floor(F.hub(place('cloister'), place('cell')))).toEqual(['stair', 'west', 'west_arm1', 'east', 'den']);
   });
   it('is refused where two of its places have one name', () => {
     expect(() => F.path(place('stair'), place('cell'), place('cell'))).toThrow('path() has two places called cell');
@@ -86,8 +86,8 @@ describe('what must hold of a place', () => {
     expect(wrong(Said.floor())).toEqual([]);
     const fall = () => F.down('drop', F.path(place('stair'), place('edge')), F.path(place('foot'), place('den')));
     expect(wrong(fall())).toEqual([
-      'Nobody can come back from floor2 to floor1: it is fallen to from floor1.edge, and no back leads up from there',
-      'Nobody can come back from floor2.den to floor1']);
+      'Nobody can come back from floor2 to floor1: it is fallen to from floor1_edge, and no back leads up from there',
+      'Nobody can come back from floor2_den to floor1']);
     // A way back of the lower floor's own climbs no higher than that floor; one of the two together does.
     expect(wrong(F.down('drop', place('stair'), F.back('rope', F.path(place('foot'), place('den')))))).toHaveLength(2);
     expect(wrong(F.back('rope', fall()))).toEqual([]);
@@ -97,7 +97,7 @@ describe('what must hold of a place', () => {
   });
   it('is that no key is behind its own door, by itself or by way of another', () => {
     expect(wrong(F.behind('locked', place('hall'), F.path(place('crypt'), place('altar')), 'altar')))
-      .toEqual(['The locked way from hall to crypt has its key at crypt.altar, which is behind it']);
+      .toEqual(['The locked way from hall to crypt has its key at crypt_altar, which is behind it']);
     const crossed = F.hub(place('hall'), F.behind('locked', place('a'), place('x'), 'y'),
       F.behind('locked', place('b'), place('y'), 'x'));
     expect(wrong(crossed)).toHaveLength(2);
@@ -116,7 +116,7 @@ describe('what must hold of a place', () => {
     const run = () => F.down('stairs', F.past('leader', held()), place('foot'));
     expect(wrong(run())).toEqual([]);
     expect(wrong(F.way('ladder', 'stope', 'floor2', run())))
-      .toEqual(['floor1.leader can be walked round: floor2 is come to by another way']);
+      .toEqual(['floor1_leader can be walked round: floor2 is come to by another way']);
     expect(wrong(F.way('ladder', 'stope', 'floor2', run(), 'barred'))).toHaveLength(1);
     expect(wrong(F.way('ladder', 'stope', 'floor2', run(), 'hidden'))).toEqual([]);
     expect(wrong(F.way('drop', 'stope', 'floor2', run()))).toEqual([]);
@@ -128,10 +128,10 @@ describe('what must hold of a place', () => {
   it('is that what is kept there is come to without going further down, nor past whoever it is not behind', () => {
     expect(wrong(F.kept('cache', Said.floor()))).toEqual([]);
     expect(wrong(F.kept('cache', place('stair')))).toEqual(['There is no cache in stair']);
-    expect(wrong(F.kept('cache', Said.floor(), 'leader'))).toEqual(['leader.cache is come to only past leader']);
+    expect(wrong(F.kept('cache', Said.floor(), 'leader'))).toEqual(['leader_cache is come to only past leader']);
     const shut = F.path(F.behind('locked', place('stair'), place('cache'), 'wheel'), place('hall'));
     expect(wrong(F.down('stairs', F.kept('cache', shut), place('wheel'))))
-      .toEqual(['floor1.cache is come to only from further down']);
+      .toEqual(['floor1_cache is come to only from further down']);
   });
   it('is that it has as many places as are asked for', () => {
     expect(wrong(F.rooms(3, 5, F.path(place('stair'), place('den')))))

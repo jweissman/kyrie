@@ -30,7 +30,7 @@ import { FateChainLint } from './fate-chain-lint';
 import { WorldAssembler } from '../world/world-assembler';
 import { RegionElements } from '../world/region-elements';
 import { SpeechLint } from './speech-lint';
-import { PlaceInheriting, type Tables, type Templates } from '../topology/place-inheriting';
+import { PlaceLint } from './place-lint';
 import { CoverageLint } from './coverage-lint';
 import { AdventureSpecLint } from './adventure-spec-lint';
 import { LintTarget } from './lint-target';
@@ -188,15 +188,11 @@ export class KyrLint {
   }
   // A template linted by its file (OR-8707): the land's chains, whose holes are typed, read as a world reads them, the
   // first thing wrong said at the author's own line; any other by its grammar, whatever its holes stand for. One of
-  // Deem's, by what it would keep of the template it is drawn in (OR-13782).
+  // Deem's, by what it would keep of the template it is drawn in, and by many draws of its places (PlaceLint).
   static template(path: string): Finding[] {
     try {
       const text = readFileSync(resolve(this.root, path), 'utf8');
-      if (path.endsWith('.json')) {
-        const { tables = {}, templates = {} } = JSON.parse(text) as { tables?: Tables; templates?: Templates };
-        return PlaceInheriting.wrong(tables, templates)
-          .map(message => ({ level: 'error', check: 'template', where: path, message: `${path}: ${message}` }));
-      }
+      if (path.endsWith('.json')) { return PlaceLint.findings(path, text); }
       if (!/^>>\s*(stands|spawns|storied)\b/m.test(text)) { return TemplateLint.findings(path, text); }
       RegionElements.read(text, path);
       return [];

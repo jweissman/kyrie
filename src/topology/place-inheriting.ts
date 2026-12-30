@@ -20,6 +20,11 @@ export class PlaceInheriting {
         + ` made of it, and is worked out anew only as ">${key}"`];
     }));
   }
+  // The templates no other draws.
+  static alone(tables: Tables, templates: Templates): string[] {
+    const calls = this.calls(tables, templates);
+    return Object.keys(templates).filter(t => !calls.some(c => c.to === t && c.from !== t));
+  }
   private static worked(value: unknown): value is string { return typeof value === 'string' && value.startsWith('='); }
   private static bare(key: string): string { return key.replace(/^>/, ''); }
   // Which templates each key of each draws.

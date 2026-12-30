@@ -69,11 +69,16 @@ it is come in by and where it goes on from.
   caller may give others.
 - **Doors:** `hidden` till it is found, `barred` till it is worked open, `locked` till its key is had. A key is the role of
   the place where it is had (a key, a word, a lever), the nearest there is; or `'outside'`. A gate or way needs no door.
-- **Names.** A place's id is where it stands: `floor2.wing.left`. In a `path`, and at either end of a `split`, a part goes by
+- **Names.** A place's id is where it stands: `floor2_wing_left`, a name Kyr and a row's command have as they have any
+  other (a dot is not). A role or an `at` is one word in small letters. In a `path`, and at either end of a `split`, a part goes by
   its role; one drawn by another template must be named there with `at`, and is refused if not. Arms, sides and floors are
   named by which they are.
-- **What a template draws is its key `shape`;** `PlaceTemplates.draw(key, template, {depth})` gives the `PlaceGraph`, the
-  template's other keys as `told`, and why any draw before it was refused.
+- **What a template draws is its key `shape`;** beside it, a template drawn by itself has a `plain`: one shape made of the
+  words alone, with no chance in it and no other template, as sound as any draw must be. It is proved as the file is read.
+- **`PlaceTemplates.draw(key, template, {depth, up})`** is for a life, and never throws for a floor. It gives the
+  `PlaceGraph`; `cells`, where each place stands on its floor; the template's other keys as `told`; why each draw before it
+  was refused; and `plain: true` where all were, and the plain shape was given. **`strict`** is for an author, and throws
+  instead, with every reason.
 
 ```json
 "wing":  { ">_kind": "=lookup(wings, #left > 0 ? 'deep' : 'last')", ">_one": "=gen(#_kind, {left: #left - 1})",
@@ -81,13 +86,15 @@ it is come in by and where it goes on from.
 "court": { ">_sides": "=mapGenList(wing, [#left, #left], 'left')",
            ">shape": "=split(place('court'), [#_sides[0].shape, #_sides[1].shape], place('hall'))" },
 "floor": { "_wing": "=gen(wing, {left: 2})",
-           "shape": "=gate('stairs', rooms(3, 9, kept('cache', past('leader', path(place('stair'), at('wing', #_wing.shape), behind('hidden', place('leader'), place('cache'))))), 'cache'), 'barred')" }
+           "shape": "=gate('stairs', rooms(3, 9, kept('cache', past('leader', path(place('stair'), at('wing', #_wing.shape), behind('hidden', place('leader'), place('cache'))))), 'cache'), 'barred')",
+           "plain": "=gate('stairs', path(place('stair'), place('hall'), behind('hidden', place('leader'), place('cache'))), 'barred')" }
 ```
 
 ## What holds of every draw
 
-A draw that breaks one of these is refused and drawn again, up to 24 times; a template no draw of which will do is refused
-with every reason given (`src/topology/place-checks.ts`).
+A draw that breaks one of these is refused and drawn again, up to 24 times; then a life has the plain shape, and an author
+every reason (`src/topology/place-checks.ts`). `bin/kyrie lint` draws each template with a `plain` 200 times: it warns where
+one falls to it, and refuses one that falls oftener than twice.
 
 - Every place can be come to, and from every place there is a way home, whatever keys were had on the way. So a fall onto a
   floor wants a way that climbs again to where it was fallen from: `back('rope', down('drop', a, b))`. A `back` of the lower
@@ -97,11 +104,25 @@ with every reason given (`src/topology/place-checks.ts`).
   or by a way that is hidden or goes one way.
 - `kept(role, a, but)`: a place of that role is in `a`, come to without going further down; and without passing the place of
   the role `but`, where that is said.
-- `rooms(least, most, a, but)`: how many places `a` has, those of the role `but` left out.
+- `rooms(least, most, a, but)`: how many places `a` has, those of the role `but` left out. Give bounds most draws meet.
+- Each floor can be laid: its places on a grid four rows high, those a way joins beside each other, two cells of stretch
+  at the most (`GraphSolver`). Every floor of the first dungeon's plan is, within the sizes the plan gives; past 13 rooms
+  some are not.
 
 Refused before anything is drawn, by `bin/kyrie lint` too: a key without its `>` in a template that may stand inside itself,
 or a `_key` or `shape` that the template it is drawn in has worked out already. One that goes into itself without end is
 refused with its name.
+
+## What the first dungeon's plan has otherwise
+
+Two things in [the plan](2026-12-30-first-dungeon-by-floors.md) are to be written another way, or no draw of them will do:
+
+- **The rope goes round the fall, not inside the floor below.** A floor's own `back` climbs to that floor's beginning, and
+  whoever fell there is no nearer home. Write `back('rope', down('drop', a, b))`.
+- **An arm is not gone on from.** A `hub` is gone on from by its middle. Where the way down leaves from an arm, that room
+  is no arm but what comes after. The king's grave, whose crack is under the guard's benches, is
+  `path(hub(antechamber, path(king's hall, wing)), guard-room)`; the breach is
+  `path(hub(vault, last gallery, hollow), heart, rift)`.
 
 ## What it does not do
 
@@ -111,4 +132,4 @@ refused with its name.
 - A door opened from outside is not checked to be told of before it is come to.
 - Deem draws in one stream, so a new row in a table may change what is drawn after it in the same place; it calls nothing
   by another name.
-- Whether a form can be given positions (`GraphSolver.lay`) is asked when it is laid, not here.
+- Places that are never to be laid (a town's quarter) say so: `new PlaceTemplates(tables, templates, { laid: false })`.
