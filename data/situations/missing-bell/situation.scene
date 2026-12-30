@@ -12,6 +12,7 @@ bound:
   teller: somebody
   trader: the trader
   bell: the bell, an item
+  friend: whoever had promised to go with the last keeper, or nobody
 flags: seen, thanked
 claims:
   tinker: A tinker took the shrine's bell.; held by teller, firmly
@@ -44,6 +45,8 @@ the bell is sold: keeps(trader, bell)
 {teller} has a pot for you: hasSleptOn(teller) and heardOf(teller, apron_pocket) and not thanked(you)
 {keeper} has a bed for you: onTheHouse(keeper, you)
 {keeper} has none for you: refusesService(keeper, you)
+{friend} owes {teller} their word: owesWord(friend, teller)
+{teller} lets {friend} off: letsOff(teller, friend)
 ---
 ## Aims
 tinker_go: Ask {trader} about the tinker.; when you mean to see about the tinker and the tinker is blamed; until you know of the pans; toward {trader}
@@ -92,6 +95,10 @@ SCENE IN THE ROOM at room when {teller} is there
 * when you have the bell and not you have heard of the tinker and the tinker is blamed: [id known; teaches tinker told]
     TELLER (says {teller}, seeing the bell). That was my mother's. A tinker went off with it. Take it to {keeper}.
     ({teller} sleeps on it) ({teller} has seen the bell)
+// Whoever had promised to go with her was never woken either (friend; data/situations/unkept-word, DR-616).
+* when {teller} knows of the pocket and {friend} owes {teller} their word and not addressed(teller, you): [id knocked]
+    TELLER (says {teller}). {friend} had promised to go with her. She never knocked there either. I have not spoken to {friend} for three years.
+    ({teller} lets {friend} off)
 * when {teller} has slept on it and the tinker is blamed: [id shunned]
     TELLER (says {teller}). The tinker was by. I shut the door on him.
 * when the bell hangs and not {teller} has a pot for you: [id heard]

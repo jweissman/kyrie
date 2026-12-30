@@ -4438,6 +4438,23 @@ taken back:
 Source: asks/2026-12-29-conservation-of-detail.md. Adds to: DR-282, DR-580. Capability: II-world/adventures.feature.
 Rows: OR-13621, OR-13622, OR-13623.
 
+### DR-616 · A word given is a kept act that is owed for, and any story may ask who stands owing · 2026-12-30 · active
+
+The World builder's call, which can be taken back, from three stories of the first village laid over one cast by hand.
+
+- **A promise or a loan is a kept act** (DR-585), and is owed for (`owedFor`) until it is made good, or until whoever it was
+  given to lets the other off (`letsOff`). Both are the world's, in data/rules/bonds.kyr.
+- **Another story asks who stands owing, and to whom** (`standsOwing`, `owesWord`), and never which story it was of. So one
+  history tells on somebody's coming, trust or prices in stories that were not written for each other.
+- **Only those it lies between and whoever saw it speak of it.** Somebody who could not know has no line about it, and no
+  question to be asked.
+- **A story whose person is dead or gone says so, and goes on by another way.** It keeps its own written person for that.
+- **The trade-off:** a person in four stories needs a line in each for when they cannot come. Fewer strangers are met, and
+  the words told and the flags rise a little.
+
+Source: asks/2026-12-29-conservation-of-detail.md; doc/design/2026-12-30-three-stories-one-cast.md. Adds to: DR-585, DR-593.
+Capability: II-world/adventures.feature. Rows: OR-13623, OR-13720.
+
 ### DR-610 · The title's company is drawn by a kind, hue among them, and a company is composed by its figures wherever it stands · 2026-12-29 · active
 
 The owner: "why not have a character spread organized by atlas colors, or just in hue order?", "the transparency looks a
