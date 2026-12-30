@@ -9,7 +9,7 @@ import type { Lack } from './page-lacks';
 import { Shortfall } from './shortfall';
 
 // What led lives meet, read every night (OR-11102, DR-395): scripts/census/met.ts over sixteen lives (four countries,
-// four callings), a country to a process, and what they came upon held by ratchets (ratchets.json: met.<reading>). A
+// four callings), a life to a process, and what they came upon held by ratchets (ratchets.json: met.<reading>). A
 // reading may stand a tenth short of the one kept: a life's road turns on the least change, and a country's worth of
 // lives is few. What the catalogue places and none of them met is named, for whoever adds the next of it.
 //   bun scripts/census/met-night.ts [--moves=100] [--from=met.jsonl] [--update]
@@ -115,20 +115,34 @@ export class MetNight {
       `Placed and met by none: ${things.length} things (${things.join(', ')}).`, '',
       `Known to none: ${spells.length} spells.`, ''].join('\n');
   }
-  static async walked(moves: string): Promise<string> {
-    const runs = this.seeds.map(seed => Bun.spawn(['bun', 'scripts/census/met.ts', `--moves=${moves}`, seed],
-      { stdout: 'pipe', stderr: 'inherit' }));
-    const said = await Promise.all(runs.map(r => new Response(r.stdout).text()));
-    const failed = await Promise.all(runs.map(r => r.exited));
-    if (failed.some(code => code)) { throw new Error(`A country's lives were not read: exits ${failed.join(', ')}`); }
-    return said.join('');
+  // Every life of the sixteen by a census (script), its lines in the lives' order: a process to a life, four at a time.
+  // A country's four in one process held what each had drawn till the last was done, some 4 GB by the second of them,
+  // and four such at once came to more than a runner has: twice on 30 December the lane of what is undertaken was shut
+  // down with nothing said of any life (OR-13695).
+  static readonly together = 4;
+  static async walked(script: string, moves: string): Promise<string> {
+    const lives = this.seeds.flatMap(seed => Met.callings.map(calling => `${seed} ${calling}`));
+    const left = [...lives], said = new Map<string, string>();
+    await Promise.all(Array.from({ length: this.together }, () => this.each(script, moves, { left, said })));
+    return lives.map(life => said.get(life)!).join('');
+  }
+  // The next life left, till none is.
+  private static async each(script: string, moves: string, at: { left: string[]; said: Map<string, string> }) {
+    for (let life = at.left.shift(); life; life = at.left.shift()) {
+      const [seed, calling] = life.split(' ') as [string, string];
+      const run = Bun.spawn(['bun', script, `--moves=${moves}`, `--callings=${calling}`, seed],
+        { stdout: 'pipe', stderr: 'inherit' });
+      const said = await new Response(run.stdout).text(), code = await run.exited;
+      if (code || !said.trim()) { throw new Error(`${life}'s life was not read: exit ${code}`); }
+      at.said.set(life, said);
+    }
   }
   static lives(text: string): Life[] {
     return text.split('\n').filter(l => l.startsWith('{')).map(l => JSON.parse(l) as Life);
   }
   static async main(args: string[]): Promise<number> {
     const from = Met.asked(args, 'from');
-    const text = from ? readFileSync(from, 'utf8') : await this.walked(Met.asked(args, 'moves') ?? '100');
+    const text = from ? readFileSync(from, 'utf8') : await this.walked('scripts/census/met.ts', Met.asked(args, 'moves') ?? '100');
     if (!from) { writeFileSync('met.jsonl', text); }
     const lives = this.lives(text), now = this.read(lives), kept = Ratchets.group('met'), short = this.short(now, kept);
     const said = this.table(lives, now, kept);
