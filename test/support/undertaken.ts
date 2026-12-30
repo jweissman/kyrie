@@ -182,7 +182,7 @@ export class Undertaken {
     /^Your aim waits: (?!nothing)/, /^Your aim's fight is beyond/, / bars? the way/, /^The way on is held by/,
     /^The way on, to .+ (is held by|goes into) /, / lies past a fight you may not /, /as (it|you) stands?: /,
     /(beyond (it|them|you)|there), and (beyond|you could)/, / here (are|is) (beyond (the company|you)|no fight)/,
-    /^The way toward .+ is shut now\. ./, /^The way out is by .+, where ./,
+    /^The way toward .+ is shut now\. ./, /^The way (out|to a light) is by .+, where ./,
     /what keeps it is more than (the company|you) can/, /your aim's way\b.*, at a risk\.$/i,
     /that try did not come off/, / warns? you off/, / is down[,:]? /];
   private static readonly empty = [AimAside.unfound, AimAside.idled, AimWaits.now, /nothing here goes on along it now/,

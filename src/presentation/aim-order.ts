@@ -2,6 +2,7 @@ import type { Answer } from './aim-answer';
 import { AimBarred } from './aim-barred';
 import type { AimCase } from './aim-case';
 import { AimChain } from './aim-chain';
+import { AimCold } from './aim-cold';
 import { AimGold } from './aim-gold';
 import { AimLed } from './aim-led';
 import { AimNeeds } from './aim-needs';
@@ -35,8 +36,8 @@ export class AimOrder {
     ...this.of(AimGold, 'here', 'mapless', 'step', 'misplaced'),
   ];
   // With none of them the step, what the lead makes of the rows; the last always answers.
-  static readonly led: readonly AimRule[] = this.of(AimLed, 'deeper', 'unseeing', 'safe', 'grave', 'within', 'ended',
-    'retry', 'owed', 'held', 'stands');
+  static readonly led: readonly AimRule[] = [...this.of(AimLed, 'deeper', 'unseeing', 'safe', 'grave', 'within', 'ended',
+    'retry', 'owed'), ...this.of(AimCold, 'cold'), ...this.of(AimLed, 'held', 'stands')];
   // Whatever they answer, hurt, what mends the company comes before a way on, or where there is none (Outing): s0's
   // warrior, at six of fourteen at the foot of the stair, her aim's way beyond her, was led on into the hall of the
   // bones, and all three fell. Not before these, which are of its care themselves, or which will not wait.

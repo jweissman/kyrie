@@ -48,6 +48,8 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 - **What is bought to be worn is said to be in the pack, not yet put on** (OR-13639).
 - **Out of light in the dark, the page says so and leads home for one** (OR-13664): it had said only that the workings were
   still to be explored. Warned off in the dark, a company may answer with a spell of light, as with a torch.
+- **A trader who will not deal with you is brought round first** (OR-13665): sent to one with something to sell, the page says
+  why they refuse, and the gold is on what would mend it.
 - **High, purged of the gross** (DR-589): the church's buried cat is no first foe any more, and a kite nests in the crypt
   in stolen altar-cloths; some thirty lines of rot, slime and spilled insides are written again as dread.
 - **Smoor and Kettlewarm each send a witness** to the Empty Seat, as every other province does (OR-13611).

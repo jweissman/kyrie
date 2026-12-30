@@ -30,4 +30,18 @@ describe('a refusal', () => {
     expect(wanting(t, /loaf/)).toBe('Myriil will not deal with you until the loss of Morrow\'s ride is made good.');
     expect(wanting(t, /nails/)).toBe('Hob will not serve you.');
   });
+  // Sent with the founder's things to Myriil, a mage had read at her counter that what her aim waited on was still to
+  // be found, and been led off to a mill (OR-13665).
+  it('is the aim\'s next step to lift, its reason beside it, where the one refusing is whom the aim goes to', async () => {
+    const t = await Tiny.start(store.replace('  Goal false.', `
+      Action make_good "Make good the loss of the ride" at shop with keeper {
+        Requires refusesService(keeper, actor). Time 1. On success { Retract refusesService(keeper, actor). } }
+      Objective sell when not cleared(party) toward keeper "Sell the ring to {keeper}.".
+      Relation cleared(group).
+      Goal false.`), { horizon: [] });
+    await t.play('Wait a while');
+    t.follow('sell');
+    expect(t.gold.map(a => a.label)).toEqual([expect.stringMatching(/^Make good the loss of the ride/)]);
+    expect(t.glance.continuance?.said).toBe('Myriil will not deal with you until the loss of Morrow\'s ride is made good.');
+  });
 });
