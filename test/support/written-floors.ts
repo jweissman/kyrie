@@ -1,7 +1,7 @@
 import { Glob } from 'bun';
 import { readFileSync } from 'node:fs';
 import { dirname } from 'node:path';
-import { EntityIndex, ModuleParser, Spatial, type Module } from 'kyr-lang';
+import { EntityIndex, ModuleParser, Spatial, type Entity, type Module } from 'kyr-lang';
 import { ModuleGraph } from '../../src/topology/module-graph';
 import type { PlaceGraph } from '../../src/topology/place-graph';
 import type { Cell } from '../../src/topology/plan-layout';
@@ -16,13 +16,19 @@ export class WrittenFloors {
   private static readonly place = /^\s*Place (\w+) ("(?:[^"\\]|\\.)*") is (\w+)(?: within (\w+))?([^.{"]*)/gm;
   private static readonly way = new RegExp('^\\s*Passage (\\w+) ("(?:[^"\\\\]|\\\\.)*") is (\\w+) between (\\w+) and (\\w+)'
     + '(?: taking \\d+ \\w+)?((?: running [\\w-]+)?)([^.{"]*)', 'gm');
-  static all(root = 'data'): WrittenFloor[] {
+  static all(root = 'data'): WrittenFloor[] { return this.modules(root).flatMap(([name, module]) => this.floors(name, module)); }
+  // The places and the ways of each folder's files, as a module of their own.
+  static modules(root = 'data'): [name: string, module: Module][] {
     const by = new Map<string, string>();
     for (const file of [...new Glob('**/*.kyr').scanSync(root)].sort()) {
       const text = readFileSync(`${root}/${file}`, 'utf8');
       if (/^\s*Place \w+ "/m.test(text)) { by.set(dirname(file), `${by.get(dirname(file)) ?? ''}\n${text}`); }
     }
-    return [...by].flatMap(([name, text]) => this.floors(name, this.module(text)));
+    return [...by].map(([name, text]) => [name, this.module(text)]);
+  }
+  // What a place is a room of: the first about it that is no room itself.
+  static of(module: Module, id: string): Entity | undefined {
+    return Spatial.ancestry(EntityIndex.of(module.entities).byId, id).slice(1).find(up => up.space!.kind !== 'room');
   }
   private static module(text: string): Module {
     const places = new Map([...text.matchAll(this.place)].map(m => [m[1]!, m]));
@@ -37,10 +43,10 @@ export class WrittenFloors {
       `Place ${id} "${id}" is region.`).join(' ')} ${[...lines, ...joined].join('\n')} Goal false. }`);
   }
   private static floors(name: string, module: Module): WrittenFloor[] {
-    const { byId } = EntityIndex.of(module.entities), by = new Map<string, string[]>();
+    const by = new Map<string, string[]>();
     for (const e of module.entities) {
       if (e.space?.kind !== 'room') { continue; }
-      const of = Spatial.ancestry(byId, e.id).slice(1).find(up => up.space!.kind !== 'room');
+      const of = this.of(module, e.id);
       if (of && ['level', 'site', 'building'].includes(of.space!.kind)) { by.set(of.id, [...by.get(of.id) ?? [], e.id]); }
     }
     return [...by].map(([id, floor]) => ({ name: `${name}/${id}`, graph: ModuleGraph.of(module, floor[0]!), floor,

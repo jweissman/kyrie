@@ -3,6 +3,7 @@ import type { PlaySession } from '../../src/session/play-session';
 import type { Commanded } from '../../src/session/command-coordinator';
 import type { Hosted } from './engine-between';
 import { EngineChart } from './engine-chart';
+import { EngineFloor } from './engine-floor';
 import { EngineHex } from './engine-hex';
 import { EngineNear } from './engine-near';
 import type { EngineTakeUp } from './engine-take-up';
@@ -26,9 +27,11 @@ export class EngineAside {
   // What the page is sent beside its frames, laid once each has gone: the hex, while the party's aside is open, and the
   // map's chart, where the map is had; and before the chart, the way on that the page leads with, read.
   private readonly hex: EngineHex; private readonly chart: EngineChart; private readonly near: EngineNear;
+  private readonly floor: EngineFloor;
   constructor(host: () => Omit<Hosted, 'frame'>, post: ConstructorParameters<typeof EngineHex>[1],
     up: Pick<EngineTakeUp, 'heard' | 'near'>) {
     const heard = up.heard.bind(up);
+    this.floor = new EngineFloor(host);
     this.hex = new EngineHex(host, post, heard);
     this.chart = new EngineChart(() => ({ ...host(), ...this.shown ? { frame: this.shown } : {} }), post, heard);
     this.near = new EngineNear(host, { post, heard, near: up.near.bind(up), then: this.charted.bind(this) });
@@ -36,6 +39,7 @@ export class EngineAside {
   // What is asked of those, answered whatever else is under way; undefined where it is anything else.
   hears(request: Request): Promise<unknown> | null | undefined {
     if (request.kind === 'hex') { return this.hex.opened(request.open); }
+    if (request.kind === 'floor') { return this.floor.now(this.shown); }
     if (request.kind !== 'chart') { return undefined; }
     this.asking = this.shown;
     return this.chart.now();

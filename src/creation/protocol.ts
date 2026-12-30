@@ -292,6 +292,8 @@ export type Request =
   // The map opened before its chart has come (the chart message): what the frame last told wants of it, laid now. A
   // ChartSent, or null where there is none.
   | { kind: 'chart' }
+  // The map opened under the ground: the floor the company is on, as it knows it, laid out flat (FloorSheet); or null.
+  | { kind: 'floor' }
   // A companion's choice in a fight ("ability>target"); none lets them fight this turn on their own.
   | { kind: 'fight'; choice?: string; through?: boolean }
   // Travel along known ways to a place the company knows (see Travel): leg after leg, until it arrives or something
