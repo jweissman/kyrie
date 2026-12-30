@@ -17,27 +17,39 @@ const { quiet } = EngineLull;
 afterEach(() => { EngineLull.quiet = quiet; BattleRoll.built = false; });
 
 describe('what waits until the engine is asked nothing', () => {
+  // A lull whose waits are ended by hand, one at each call, and not by the clock: on a busy machine a wait of 12 ms had
+  // outlasted a lull of 20 (OR-13306).
+  const held = async (body: (lull: EngineLull, waited: () => Promise<boolean>) => Promise<void>) => {
+    const waits: (() => void)[] = [], timer = spyOn(globalThis, 'setTimeout')
+      .mockImplementation(((done: () => void) => { waits.push(done); return 0; }) as unknown as typeof setTimeout);
+    try {
+      const lull = new EngineLull();
+      await body(lull, async () => {
+        waits.shift()?.();
+        for (let i = 0; i < 5; i++) { await Promise.resolve(); }
+        return !waits.length;
+      });
+    } finally { timer.mockRestore(); }
+  };
   it('comes once nothing has been asked for a while', async () => {
-    EngineLull.quiet = 20;
-    const lull = new EngineLull();
-    let come = false;
-    void lull.come().then(() => { come = true; });
-    for (let i = 0; i < 3; i++) { await Bun.sleep(12); lull.heard(); }
-    expect(come).toBe(false);
-    await Bun.sleep(80);
-    expect(come).toBe(true);
+    await held(async (lull, waited) => {
+      let come = false;
+      const coming = lull.come().then(() => { come = true; });
+      for (let i = 0; i < 3; i++) { lull.heard(); expect(await waited()).toBe(false); }
+      expect(come).toBe(false);
+      expect(await waited()).toBe(true);
+      await coming;
+    });
   });
   it('does not come while one thing asked is still being answered, but after it', async () => {
-    EngineLull.quiet = 20;
-    const lull = new EngineLull();
-    lull.under();
-    let come = false;
-    void lull.come().then(() => { come = true; });
-    await Bun.sleep(55);
-    expect(come).toBe(false);
-    lull.answered();
-    await Bun.sleep(60);
-    expect(come).toBe(true);
+    await held(async (lull, waited) => {
+      lull.under();
+      const coming = lull.come();
+      expect([await waited(), await waited()]).toEqual([false, false]);
+      lull.answered();
+      expect([await waited(), await waited()]).toEqual([false, true]);
+      await coming;
+    });
   });
   it('comes all the same where the engine is asked without a pause', async () => {
     EngineLull.quiet = 1;
