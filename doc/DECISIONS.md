@@ -184,7 +184,7 @@ Source: asks/2026-12-06-contested-opening.md (archived: docs-decisions-2026-12-2
 ### DR-092 · No debt openings: every life begins constrained, orchestrated and pulp · 2026-12-06 · active
 
 "These debt openings have got to go. It needs to be all the constrained situation. The constraints need to genuinely feel like puzzles." The opening is orchestrated: a dramatic first light, then a talk, a recruitment and a fight, then the puzzle, then open exploration with very obvious points. (OR-7910 to OR-7912 met)
-Source: asks/2026-12-06-opening-orchestrated.md (archived: docs-decisions-2026-12-28). Superseded in part by: DR-376. Capability: IV-experience/openings.feature. Rows: OR-7910, OR-7911, OR-7912, OR-7915, OR-7916.
+Source: asks/2026-12-06-opening-orchestrated.md (archived: docs-decisions-2026-12-28). Superseded in part by: DR-376, DR-638. Capability: IV-experience/openings.feature. Rows: OR-7910, OR-7911, OR-7912, OR-7915, OR-7916.
 
 ### DR-093 · An exhausted conversation is renewed by the world's changes · 2026-12-06 · active
 
@@ -4866,3 +4866,28 @@ taken back:
 [The two reviews](architecture/mission-22/beta/asks/2026-12-30-two-reviews.md). Adds to: DR-626, DR-627, DR-628, DR-636.
 Capability: VI-platform/startup.feature, II-world/expedition-economy.feature. Rows: OR-13894 to OR-13900, OR-13781, OR-13780,
 OR-13850, OR-7850.
+
+### DR-638 · Gamma is two places where a character can have an interesting life; a place outlasts its stories · 2026-12-30 · active
+
+The owner, 30 December: "Just some broader design thoughts, nothing to interrupt sequencing over I think but maybe some
+interesting ideas for the register". The lead's distilling, which can be taken back:
+
+- **The order stands** (DR-637), and beta is not added to. These are Gamma's, but for the circuit and the openings, which are
+  under way.
+- **Two exemplary places:** a countryside with one town, places of every size and a deep worth many trips (OR-13913); and
+  a quarter of Dún Ríerdan, its people busy with one another (OR-13916). The first is proved before the second is begun.
+- **A territory is not a scenario.** A story's end does not use up the place it was in.
+- **Judged by going back:** the same life, the same world, and "last time we were here, we couldn't do this" (OR-13921).
+  A change between two visits has a cause that can be told; no foe comes back by the clock alone.
+- **A beginning need not be a cage.** An ordinary life begins freely and in the middle of something; a constrained one is
+  the exception, and brings an advantage. This narrows DR-092, where every life began constrained; the constrained
+  beginnings there are stay, as some among several.
+- **A beat is a change the engine holds,** and more talk is none (OR-13918). A play edited from a life leaves things out,
+  and never adds what the world did not have.
+- **Voice is the measure,** beside the pages there are: a sentence begins a life (OR-13920).
+- **Plans, maps, rehearsals and small games stay downstream** of the one world and its one set of rules (DR-632, DR-636).
+
+Trade-off: two places made deep leave the other countries as they are through Gamma.
+
+[The two pieces, with a table of where each part is](architecture/mission-22/beta/asks/2026-12-30-territory-and-drama.md).
+Adds to: DR-627, DR-628, DR-637. Narrows: DR-092. Rows: OR-13913 to OR-13923, OR-13780, OR-8136.

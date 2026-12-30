@@ -449,3 +449,15 @@ Feature: Creatures with lore
     Spec: test/srd-slices.test.ts
     In: the SRD golems and elementals
     Test: checks the size of a fire elemental for each slam that can set a foe alight
+
+  @OR-13914 @P2 @direction
+  Scenario: A badger met in the wild may be watched, scared off, hunted, fed, befriended, taken along and taught
+    Wanted: "Encounters must not be synonymous with combat." The badger is the test of it, and no pet quest is written
+      for one: each of those is a general act upon any beast, by the dispositions, ties and spells there are. One that
+      comes along is of the company, and what was done with it is seen in later meetings | the owner, 30 December
+      (asks/2026-12-30-territory-and-drama.md, DR-638)
+    How: first a reading: which of the seven acts a badger answers to today, by what machinery, and what is missing;
+      then the general pieces, one at a time. Acceptance: the same acts work upon a second beast with nothing written
+      for it; a spell for beasts changes one of them. Beside OR-6100, OR-8054, OR-1126
+    Status: open (30 Dec)
+    When: M22-gamma, World

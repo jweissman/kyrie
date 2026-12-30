@@ -1310,3 +1310,16 @@ Feature: Testing instruments
       inner-loop-1230, 30 December (DR-640)
     Status: open (30 Dec)
     When: M22-beta, Instruments
+
+  @OR-13921 @P2 @direction
+  Scenario: One life and its company are followed through many expeditions, and what fails is told by its kind
+    Wanted: "Last time we were here, we couldn't do this." One character in one compact region over at least five
+      expeditions, and in the end ten hours: what they learnt, own, promised, made and changed is kept in view, and
+      the world is never begun again between. A failure is one of five kinds: play stopped; a thing meant that the
+      engine lacks; authorship; the shape of the world and its economy; and a build or a fight that feels like any
+      other | the owner, 30 December (asks/2026-12-30-territory-and-drama.md, DR-638)
+    How: after OR-13780's three expeditions, by the same reading. Acceptance: two lives of different callings, a page
+      for each expedition saying what it could do that the last could not and why they set out again, and each failure
+      filed under its kind
+    Status: open (30 Dec)
+    When: M22-gamma, Instruments

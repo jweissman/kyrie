@@ -450,3 +450,14 @@ Feature: Spells and rites with targets, needs, costs, durations and consequences
     Spec: test/resist-energy.test.ts
     In: Resist Energy against fire, by the SRD's resolution
     Test: spends the matching reserve before resistance on every energy in both books
+
+  @OR-13923 @P2 @direction
+  Scenario: Each spell and skill is counted by how far it is real: written, run, joined to the world, and of use where it was met
+    Wanted: "An implemented spell should not be regarded as fully realized merely because it can change a statistic
+      during combat" | the owner, 30 December (asks/2026-12-30-territory-and-drama.md, DR-638)
+    How: one table over the catalogue with four columns: it is listed; its effect runs; it acts beyond a fight upon
+      places, people, beasts, trade or what is known; and some placed circumstance gives a reason to use it, seen in a
+      life's record. Shown to fail on a spell with one of them taken away. It says where the next work is, and is no
+      target to fill evenly. Beside OR-9692 and DR-627's rule for a capability
+    Status: open (30 Dec)
+    When: M22-gamma, Instruments

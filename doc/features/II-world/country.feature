@@ -608,3 +608,29 @@ Feature: Countries and regions
     How: RegionGates.leads is written for the reference game's town alone; write the ways in for any first town, the people who tell of them drawn from whoever it has
     Status: open (29 Dec)
     When: gamma, Game
+
+  @OR-13913 @P2 @direction
+  Scenario: The country about one town holds places of every size, and most of them are nobody's quest
+    Wanted: Caches, curiosities and lone wonders; lairs, empty cottages and small ruins; towers, mines, temples and
+      forts; and one or two great deeps. Some are drawn and some written. "Do not make every discovery the entrance to
+      a predetermined quest." A place outlasts whatever story was in it: its architecture, those who live there, the
+      incidents met there and the situations that grow among them are kept apart | the owner, 30 December
+      (asks/2026-12-30-territory-and-drama.md, DR-638)
+    How: acceptance: one town's hex walked by four builds; each finds at least four places of three sizes with no aim
+      leading to them, leaves one unfinished, and comes back to it for a reason of its own. The shapes are OR-13782's;
+      the story tables there are fill some and not all
+    Status: open (30 Dec)
+    When: M22-gamma, World
+
+  @OR-13922 @P3 @direction
+  Scenario: Whoever leaves the first village may walk north, and try the Lich King by the ordinary laws of the world
+    Wanted: "Do not gate the physical existence of these places on campaign acts." North, the tundra, the Last Bastion
+      and the horde; south, the hot countries and the beasts of the far continent; west, Aleen, the islands and ships;
+      east, vast and little known, told of in rumours, some of them true. What stops a traveller is the danger there,
+      and no rule of levels; and the Lich King beaten is history changed, with the world going on | the owner, 30
+      December (asks/2026-12-30-territory-and-drama.md, DR-638)
+    How: a horizon to build toward, and no order to fill the world. When it is taken up: the road north walked by a
+      first-level company until something real stops it, with no refusal that names the map or an act. The first hex
+      is the reference game's own ground until then (DR-590; OR-13616)
+    Status: open (30 Dec)
+    When: later, World

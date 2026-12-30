@@ -1462,3 +1462,16 @@ Feature: Narration
       told again in the census's 452 turns: 109, then 105 (23 in a hundred), the dark rooms now told among them;
       test/repetition-census holds the count
     When: M22-beta, Game
+
+  @OR-13919 @P2 @direction
+  Scenario: Five plays worth hearing for themselves are written first, and the world is made able to have them
+    Wanted: One of adventure, one of plain human sorrow, one of the court, one of comedy and rivalry, one of dread and
+      wonder. Of each it is asked which people, ties, past events and acts it needs, and those are built, never its
+      ending. "Let us encounter the suffering child, the frightened parents and their immediate predicament" | the
+      owner, 30 December (asks/2026-12-30-territory-and-drama.md, DR-638)
+    How: the sick child first, being the smallest: written as a play, its needs listed against the engine's, the
+      circumstance staged, and three characters sent through it. Acceptance: the three plays that come of it differ in
+      what is done and are each worth hearing; a play edited from the record adds no tie, turn or consequence that the
+      world did not have. Beside OR-13785, OR-7950, OR-13492
+    Status: open (30 Dec)
+    When: M22-gamma, World

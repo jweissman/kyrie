@@ -221,3 +221,16 @@ Feature: A standing chosen at the start: commoner, hero, aristocrat, prince
     Spec: test/small/process-contract.test.ts
     In: an aim that waits on a companion
     Test: is furthered by asking one along who is not yet willing, and then by taking them on
+
+  @OR-13917 @P2 @direction
+  Scenario: An aristocrat and a prince begin among affairs already under way, and never as a commoner with more coin
+    Wanted: The commoner establishes a life; the adventurer becomes someone extraordinary; the aristocrat inherits a
+      house, its standing and what it owes; the prince inherits an old wrong of the realm, and great means to meddle
+      in it. Each begins in its own arena, with its own authority, company and duties: patronage, succession, a
+      rivalry, an affection, a quarrel of faiths | the owner, 30 December (asks/2026-12-30-territory-and-drama.md,
+      DR-638)
+    How: in the quarter of OR-13916. Acceptance: one opening of each, whose first three choices a commoner could not
+      be offered, and whose first day changes what somebody of the household intends. OR-7490's captive prince is one
+      such beginning, and no longer the only one; beside OR-7725, OR-3946, OR-7516
+    Status: open (30 Dec)
+    When: M22-gamma, World

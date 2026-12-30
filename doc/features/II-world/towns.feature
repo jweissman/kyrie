@@ -262,3 +262,16 @@ Feature: Towns and their frames
     Status: closed (28 Dec, cold15-1229): every text is given the house a town keeps and who keeps it (Foundings.house),
       where it had been given the word "inn"
     When: M22-beta, World
+
+  @OR-13916 @P2 @direction
+  Scenario: A quarter of Dún Ríerdan is peopled by a household, a court and an office whose affairs go on without the player
+    Wanted: The second of two exemplary places, beside the countryside: a bounded part of the City of Seven Towers
+      with a company of people met again and again, who have histories, loyalties, rivalries and debts to one another,
+      tell one event differently, and pursue undertakings between one meeting and the next. "The objective is not
+      merely architectural completeness" | the owner, 30 December (asks/2026-12-30-territory-and-drama.md, DR-638)
+    How: first the people and what each wants of the others, eight at the most, on paper; then the rooms they need.
+      Acceptance: ten days are let pass with no player among them, and three of their undertakings have moved, each by
+      a cause that can be told; two people asked of one event answer from what each knows. After the countryside's
+      first proof; the capital stays outside the first hex (DR-590)
+    Status: open (30 Dec)
+    When: M22-gamma, World
