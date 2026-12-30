@@ -71,6 +71,16 @@ describe('an aim beyond the company as it stands', () => {
     await t.play('To the barrow\'s mouth');
     expect(gold(t)).toEqual(['Resolve to ask at the smithy']);
   }, 30000);
+  // Talirawe's mage and thief, home with their finds, were led from the shop and the church straight back under the
+  // beeches for a room unseen, twice and once, till their hundred moves were done: they saw the village, its deep and nothing else.
+  it('leads to other work before the rooms unseen once the company is home, and to those where there is none', async () => {
+    const home = async (more: string) => (await met(more)).play('To the yard');
+    const t = await home(`${side} ${ask}`);
+    expect(gold(t)).toEqual(['Resolve to ask at the smithy']);
+    expect(t.glance.continuance?.said).toEndWith(`${AimGrown.more} There is other work in hand meanwhile.`);
+    const none = await home(side);
+    expect(none.glance.continuance?.said).toEndWith('There is more of the barrow to be seen first.');
+  }, 30000);
   // Where the nearest way there goes past what is beyond it and another does not, that is all that is said: "Nothing
   // more of the barrow is open" had stood before it, each the other's denial (OR-11785, at the workings' spring).
   it('says of a room come to round what is beyond the company only that it is to be seen', async () => {

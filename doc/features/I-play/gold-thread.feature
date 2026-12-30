@@ -1572,6 +1572,18 @@ Feature: Aims and the gold thread
       rows of a page
     When: M22-beta, Game
 
+  @OR-13693 @P2 @defect
+  Scenario: Home in a town, other work in hand is led to before the unseen rooms of a place beyond the company
+    Wanted: Talirawe's mage and thief, home with their finds, were led from the shop and the church straight back under
+      the beeches for a room unseen, three times between them, and in a hundred moves saw the village, its deep and
+      nothing else | the met reading of sixteen led lives, 30 December (towns and sites, 2.5 of 3)
+    Spec: test/gold-meanwhile.test.ts
+    In: an aim beyond the company as it stands
+    Test: leads to other work before the rooms unseen once the company is home, and to those where there is none
+    Status: closed (30 Dec, r6-1230): once the company is home, other work in hand comes before the rooms unseen
+      wherever the stop is told, there or on the way to it (AimMeanwhile.homework)
+    When: M22-beta, Game
+
   @OR-13482 @P1 @defect
   Scenario: The journey set out on is gold where it is the step that the aim asks
     Wanted: On her way down to ask Orabel along, stopped in the dark of the crypt and her candle lit, Wenna had a page
