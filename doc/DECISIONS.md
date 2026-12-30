@@ -4701,3 +4701,26 @@ _do without_ the hamburger or aside menu entirely". The lead's calls, which can 
 Trade-off: Options is a press further off in the Spectrum than it was. [The
 ask](architecture/mission-22/beta/asks/2026-12-30-spectrum-without-aside.md). Supersedes, in the Spectrum: DR-273, DR-382.
 Adds to: DR-006, DR-007, DR-105. Capability: IV-experience/spectrum.feature. Rows: OR-13795, OR-13796.
+
+### DR-631 · A page has a strict budget of things to look at, in every dress, and the Spectrum is the measure · 2026-12-30 · active
+
+The owner, 30 December: "playing Westernesse in the spectrum is so much faster and more engaging … I'm tempted to say an
+_extremely strict_ UI budget has to be part of this … put all other UI on a diet". The painted page stays painted and is to
+be beautiful. The lead's calls, which can be taken back:
+
+- **What is budgeted is places to look, not words.** In the same place the Spectrum tells five paragraphs where the painted
+  page tells three, and is the lighter.
+- **At rest a page has three:** where one is, what is told, what one can do; in one column, in the same place on every page.
+  Whatever else is had by a row or the one way in.
+- **Three sizes of letter on a page,** and no more.
+- **A fact is said once, and only while it bears on the next choice.** Coin is said at a counter and light when it is
+  short; the date, the food and the coin do not stand under the name of every room.
+- **Nothing comes in unless something goes.** The count is held by a ratchet that only falls.
+- **A press is as soon read in one dress as in the other.** What fades or settles never keeps the words waiting.
+- **A dress keeps its own ways.** One projection (DR-005) is the same marks from the same rows, not the same composition:
+  the Spectrum's foes are small silhouettes again, and what is asked of one dress is not done to the other unasked.
+- **It takes nobody from content.** The dungeon, the stories and the graphs go first.
+
+[The ask, with the two pages side by side](architecture/mission-22/beta/asks/2026-12-30-learn-from-the-spectrum.md). Adds
+to: DR-005, DR-018, DR-233, DR-267. Supersedes, in the Spectrum: DR-482's first point. Capability:
+IV-experience/rows.feature, IV-experience/spectrum.feature. Rows: OR-13797 to OR-13799.

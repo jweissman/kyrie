@@ -2217,3 +2217,21 @@ Feature: Rows, lenses and the frame
       with no mark
     Status: open (29 Dec)
     When: M22-beta, Game
+
+  @OR-13797 @P1 @requirement
+  Scenario: What there is to look at on a page is counted in every dress, and only falls
+    Wanted: For a place at rest, a talk, a counter, a fight and the character, at 1280 by 800 and 390 by 844, painted and
+      Spectrum: the boxes apart, the columns, the sizes of letter, the facts said twice, the facts said with no bearing on a
+      row, and how long after a press the new words can be read; read from the page itself, set side by side, and held by
+      ratchets | the owner, 30 December (asks/2026-12-30-learn-from-the-spectrum.md; DR-631)
+    Status: open (30 Dec)
+    When: M22-beta, Instruments
+
+  @OR-13798 @P1 @requirement
+  Scenario: The painted place at rest has three places to look, in one column
+    Wanted: Where one is, what is told and what one can do, one under another, in three sizes of letter; the date, the food
+      and the coin said only where they bear on a row; the painting seen the better for it; and a press as soon read as in
+      the Spectrum | the owner, 30 December (asks/2026-12-30-learn-from-the-spectrum.md; DR-631)
+    How: after OR-13797; three compositions drawn and looked at before one is built
+    Status: open (30 Dec)
+    When: M22-beta, Game

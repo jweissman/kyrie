@@ -1034,3 +1034,12 @@ Feature: The Spectrum: the player descaled, a rendering option
     How: after OR-13795
     Status: open (30 Dec)
     When: M22-beta, Game
+
+  @OR-13799 @P2 @requirement
+  Scenario: The Spectrum's foes are small silhouettes
+    Wanted: Each foe a small figure in one ink, told by its outline, with its name and how hurt it is, and the room given
+      back to the telling and the rows; as it was before 27 December (a530daab8b), or smaller | the owner, 30 December
+      (asks/2026-12-30-learn-from-the-spectrum.md; DR-631)
+    How: the pin that holds them at over six times the size (test/features/interface/spectrum-foe-card.pin) is turned about
+    Status: open (30 Dec)
+    When: M22-beta, Game
