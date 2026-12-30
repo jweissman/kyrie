@@ -25,10 +25,13 @@ write them down (DR-359). Only the lead lands.
 | `spreads-smoke-1229` | thunder, smoke and a church's trapdoor (OR-13590 to OR-13593) | staying in smoke must cost something; the lit row must not lead straight back in |
 | `words-1229` | the priest asks after the crypt's stolen things (OR-13533 in part) | kept times, a news line |
 
-**After the close, the same evening:** the buried cat gone and the tone ruled (DR-589), what a hex is and what the first one
-holds (DR-590), a talk's rows kept to whoever the talk is with (DR-591), [the paintings
-wanted](../../../design/paintings-needed.md) counted again. The owner finds talk "jumbled now": look first at how one ends
-(OR-13620).
+**After the close, the same night** (batches 91 to 106): the buried cat gone and the tone ruled (DR-589); what a hex is and
+what the first one holds (DR-590); a talk kept to whoever it is with, and ended under the face of whoever gave the last
+answer (DR-591, DR-611); the title's company drawn as one (DR-610); [the paintings
+wanted](../../../design/paintings-needed.md) counted again; and the owner's SRD branch joined whole (DR-552 to DR-609),
+which makes a mage's page in a fight slower (OR-13660). The thirteenth impatient play failed
+([its findings](cold/results/2026-12-29-impatient-presser-v3-13/findings.md)): what is open of it is whether the gold goes
+first to a dead end with something living in it, or by the way the makers' line shows (OR-13637).
 
 ## In what order
 
