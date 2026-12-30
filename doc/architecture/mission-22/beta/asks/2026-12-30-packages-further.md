@@ -24,3 +24,12 @@ Counted on 30 December: each part of `src`, and all it reaches by its imports, h
   half the runtime. The other 22 are in the floor.
 - **The bulk is not in `src`.** The specs are 279,000 lines and the scripts 58,000, to `src`'s 163,000. A package helps them
   only where they read it as declarations (OR-13822).
+
+## What a package is (the owner, the same evening, asking what the rules' package was to be)
+
+> So the rules package -- do you envision this being `kyr-runtime` or `kyr-intepreter` I suppose? Remember each package
+> should be an independently useful piece of software on its own and ideally extend `kyr-lang` more or less directly
+
+It is neither. The interpreter is in `kyr-lang` already. What the count above had found is the d20 rules, with odd parts
+beside them that only happen to stand low: `kyr-rules`, and those parts not in it. The runtime is `src/campaign`, and cannot
+be taken out while a third of its files name those rules.

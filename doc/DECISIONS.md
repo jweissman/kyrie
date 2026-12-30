@@ -4796,9 +4796,19 @@ thinking `tsc` should take tens of seconds, not minutes)". The lead's calls, whi
 
 - **The gate (DR-247) stands for the runtime and the player,** whose contracts are still being settled. A part that reaches
   neither, however far its imports are followed, waits for nothing.
-- **In this order:** `kyr-cartographer`, new and with no import of Kyrie's; then `kyrie-rules`, the floor the game stands on
-  already (the rules and what they reach, 138 files, with the record, the topology and the clock); then whatever the next
-  count shows to stand apart. Each is a landing of its own.
+- **A package is a piece of software of its own.** The owner, the same day: "each package should be an independently useful
+  piece of software on its own and ideally extend `kyr-lang` more or less directly". So it is named for what somebody could
+  do with it and nothing else of ours, and proved by a small program that does it; what stands apart by its imports is only
+  where to cut. The lead's first name for the second one, a floor of rules, clock and topology, was a heap and not a package.
+- **The roster, each on `kyr-lang`:**
+  - `kyr-cartographer`: a Kyr file's places and ways, drawn as a plan. Its core is plain values and imports nothing; what
+    reads a Kyr module is a second door.
+  - `kyr-runtime`: any Kyr world lived in: acts offered and taken, time passed, receipts, a save and its replay. It knows of
+    no hit point. `kyr-interpreter` is not another package: it is in `kyr-lang` already (DR-359).
+  - `kyr-rules`: the d20 rules, a fight fought by itself, given to a runtime as a domain is. `test:combat` is its beginning.
+  - `kyr-player` after them.
+- **The runtime is cut from the rules before either moves.** Of the campaign's 178 files, 68 name the rules and 43 use them;
+  most of it is one knot, what a creature is. That count is held, and only falls.
 - **A package is read by its declarations,** by the game, the specs and the scripts alike (OR-13822, first, since without it a
   package saves nothing), and is checked by itself.
 - **What it is for is measured, before and after:** the whole check with nothing kept in 30 seconds and 2.5 GB, a package by
@@ -4807,4 +4817,4 @@ thinking `tsc` should take tens of seconds, not minutes)". The lead's calls, whi
 
 Changes: DR-012, DR-247, DR-640's second point. [The ask, and the
 count](architecture/mission-22/beta/asks/2026-12-30-packages-further.md). Capability: VI-platform/layers.feature. Rows:
-OR-13822, OR-13890 to OR-13892.
+OR-13822, OR-13890 to OR-13893.

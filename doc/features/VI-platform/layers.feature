@@ -2043,12 +2043,23 @@ Feature: Architecture and layers
     When: M22-gamma, Instruments
 
   @OR-13891 @P1 @requirement
-  Scenario: The rules, and what they stand on, are a package the rest reads by its declarations
-    Wanted: The rules and all they reach are 138 files and 12,000 lines, and look back at no campaign and no world; with the record, the
-      topology and the clock they are the floor of the game, and nothing holds them to it | the owner, 30 December
+  Scenario: The d20 rules are a package that fights a fight with nothing else of the game
+    Wanted: kyr-rules: src/rules and what it reaches, 138 files and 12,000 lines, looking back at no campaign and no world. A
+      fight given its fighters is fought, and its account given | the owner, 30 December
       (asks/2026-12-30-packages-further.md; DR-636)
-    How: the lint first, so that no import back can be added; then the move, in one landing; the whole check's time and memory
-      before and after
+    How: the lint first, so that no import back can be added; the clock, the record and the topology are not its own;
+      acceptance: test:combat's fights run from the package alone
+    Status: open (30 Dec)
+    When: M22-gamma, Instruments
+
+  @OR-13893 @P1 @requirement
+  Scenario: A Kyr world with no fantasy rules in it is lived in, saved and played again by the runtime alone
+    Wanted: kyr-runtime: a small world written in Kyr, with no hit point, class or spell in it, is begun, its acts offered
+      and taken, its time passed, saved, and replayed the same, with no rules domain given | the owner, 30 December
+      (asks/2026-12-30-packages-further.md; DR-636)
+    How: 68 of the campaign's 178 files name the rules and 43 use them by value, most by what a creature is (model,
+      creature-store, creature, content); the count is a ratchet that only falls, and that knot is first. OR-8471 and
+      OR-10785 as before (DR-247)
     Status: open (30 Dec)
     When: M22-gamma, Instruments
 
