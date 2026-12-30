@@ -89,9 +89,8 @@ export class HitDicePool {
       kinds &&= within || !!(effect.targetTrait ?? effect.targetWithoutTrait ?? effect.targetWithoutRace);
     }
     if (grouped) {
-      const area = Positions.area(ability), effect = grouped;
-      return targets.filter(t => SpellTargets.pick(effect, actor, t.id, {
-        fighters: [...fighters], area, level: actor.innateSpells?.[ability.id]?.castingLevel }).length > 0);
+      return SpellTargets.aims(grouped, actor, targets, { fighters: [...fighters], area: Positions.area(ability),
+        level: actor.innateSpells?.[ability.id]?.castingLevel });
     }
     // An area whose every effect wants a kind is let loose only where one of that kind stands.
     ranged ||= kinds && !!Positions.area(ability);

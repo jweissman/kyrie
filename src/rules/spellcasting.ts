@@ -131,8 +131,9 @@ export class Spellcasting {
     if (!DailyUses.ready(caster, ability)) { return false; }
     if (ability.spell && caster.innate?.includes(ability.id ?? '')) { return true; }
     if (ability.spell) {
-      return !this.needsSlot(ability) || !!SpellMemory.reserve(caster, ability.id, Metamagic.slot(ability))
-        || this.slotFor(caster, ability) !== undefined;
+      const slot = Metamagic.slot(ability);
+      return slot <= 0 || !!SpellMemory.reserve(caster, ability.id, slot)
+        || !!caster.ready?.some((r, i) => i >= slot - 1 && r.length);
     }
     return (ability.cost ?? 0) <= caster.mana;
   }

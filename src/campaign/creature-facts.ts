@@ -1,5 +1,4 @@
-import { FieldSpells } from '../rules/field-spells';
-import { SpellModes } from '../rules/spell-modes';
+import { FieldSpells } from '../rules/field-spells'; import { SpellModes } from '../rules/spell-modes';
 import { OutsideFight } from '../rules/outside-fight';
 import { Counted } from '../counted';
 import { ModuleLine } from 'kyr-lang';
@@ -67,9 +66,9 @@ export class CreatureFacts {
   // So too what everyone outside the company could wield, which is no longer said (Mission 21).
   // So too the surfaces a company has earned (Earned), which a save from before them never said.
   // So too who each of the company is (PersonaFacts), which a save from before the persona never said, and the perks
-  // they hold.
+  // they hold. And what a stranger could be treated with, wards no longer among it.
   static readonly revised: ReadonlySet<string> = new Set(['needsCare', 'sorelyHurt', 'proficient', 'earned', 'keenness', 'persona',
-    'holdsPerk']);
+    'holdsPerk', 'treatable']);
   // A saved world's creature facts as the creatures project them: the same, or stale; anything else is refused.
   static saved(world: World, actors: CampaignActor[], store: CreatureStore): 'same' | 'stale' {
     const different = this.changes(world, actors, store);
@@ -296,7 +295,8 @@ export class CreatureFacts {
     const worn = ConditionSense.breed(c.state.conditions) ? [] : Object.keys(scope.catalog.abilities(c));
     const known = new Set([...learned, ...worn]);
     for (const id of SpellModes.fieldChoices(learned)) { known.add(id); }
-    const useful = scope.field.filter(a => CreatureFacts.helps(a, c, scope.catalog) && !Tended.blocks(a, c));
+    const useful = scope.field.filter(a => OutsideFight.wants(a, company, known)
+      && CreatureFacts.helps(a, c, scope.catalog) && !Tended.blocks(a, c));
     if (has.has('relieves')) {
       changes.push(...this.set(scope, 'relieves', reference, this.relievers(scope)
         .filter(r => !r.remedy || this.helps(r.remedy, c, scope.catalog)).map(r => r.id)));

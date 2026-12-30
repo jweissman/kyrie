@@ -47,6 +47,14 @@ const variants: Readonly<Record<string, string[]>> = {
 };
 const forms = Object.fromEntries(Object.entries(variants).flatMap(([id, options]) => options.map(option =>
   [id + '__' + option, { id, option }] as const)));
+// Asked of everything one could do at every look at it, and true of a few alone.
+const changing: Readonly<Record<string, string>> = Object.fromEntries(summit.flatMap(id =>
+  changes.map(option => [id + '__' + option, id] as const)));
+const prices: Readonly<Record<string, number>> = Object.fromEntries([...Object.keys(variants).map(id => [id, id, ''] as const),
+  ...Object.entries(forms).map(([key, { id, option }]) => [key, id, option] as const)].flatMap(([key, id, option]) => {
+  const price = id === 'wish' || id === 'greater_wish' ? 5000 : id === 'limited_wish' ? 300 : calls[option] ? 1000 : 0;
+  return price ? [[key, price] as const] : [];
+}));
 
 export class SpellModes {
   private static readonly fieldModes = ['polymorph', ...summit, 'align_weapon', ...energySpells];
@@ -59,10 +67,7 @@ export class SpellModes {
     return list;
   }
   static summit(id: string) { return summit.includes(id); }
-  static change(id?: string) {
-    const mode = id?.includes('__become_') && forms[id];
-    return mode && summit.includes(mode.id) ? mode.id : undefined;
-  }
+  static change(id = '') { return changing[id] as string | undefined; }
   private static status(body: string) {
     return body === 'dragon' ? 'shapechanged' : body === 'bear' ? 'polymorphed' : body + '_form';
   }
@@ -119,13 +124,7 @@ export class SpellModes {
       && !bodies[form.option] && !calls[form.option] ? form.option : undefined;
   }
   static base(id: string) { return forms[id]?.id ?? SummonChoices.base(id); }
-  static price(id = '') {
-    if (!id || !(this.has(id) || Object.hasOwn(forms, id))) { return 0; }
-    const base = this.base(id) ?? id;
-    if (base === 'wish' || base === 'greater_wish') { return 5000; }
-    if (base === 'limited_wish') { return 300; }
-    return calls[forms[id]?.option ?? ''] ? 1000 : 0;
-  }
+  static price(id = '') { return prices[id] ?? 0; }
   static available(actor: { experience?: number; level?: number }, id = '') {
     const price = this.price(id);
     if (!price) { return Infinity; }

@@ -1,6 +1,5 @@
 import { FormAttacks } from './form-attacks'; import { SpellModes } from './rules/spell-modes';
-import { AttackRoutine } from './attack-routine';
-import { SaveOutcome } from './rules/save-outcome';
+import { AttackRoutine } from './attack-routine'; import { SaveOutcome } from './rules/save-outcome';
 import { Metamagic } from './rules/metamagic';
 import { StrikeMagic } from './rules/strike-magic';
 import { SpellTargets } from './rules/spell-targets';

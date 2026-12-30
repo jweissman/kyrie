@@ -9,6 +9,7 @@ import { Lasting } from './lasting';
 import { Positions } from './positions';
 import { Targeting } from './targeting';
 
+interface Among { fighters: Fighter[]; area?: Area | undefined; level?: number | undefined }
 // One choice of a primary target. A thirty-foot group shares a battle zone. A spread uses the
 // usual area, including friends. Filter before counting so a deaf witness costs no place in a wail.
 export class SpellTargets {
@@ -38,8 +39,22 @@ export class SpellTargets {
     const each = Math.floor(total / targets.length), left = total % targets.length;
     return { ...effect, duration: each + Number(targets.indexOf(target) < left) };
   }
-  static pick(effect: Effect, actor: Fighter, aim: string,
-    { fighters, area, level }: { fighters: Fighter[]; area?: Area | undefined; level?: number | undefined }) {
+  // Whom a grouped spell can be aimed at, of these. One chosen in no area is a place of its own in the group, so who
+  // is fit for it is asked once and not again for each it might be aimed at.
+  static aims(effect: Effect, actor: Fighter, targets: readonly Fighter[], at: Among): readonly Fighter[] {
+    const g = effect.group!;
+    if (at.area || effect.target === 'enemies' || 'hitPoints' in g || 'hitDicePerLevel' in g
+      || ('levelsPerCreature' in g && g.plusCaster)) {
+      return targets.filter(t => this.pick(effect, actor, t.id, at).length > 0);
+    }
+    const fit = this.fit(effect, actor, Targeting.candidates(effect.target, actor, at.fighters), at);
+    return targets.filter(t => fit.includes(t));
+  }
+  private static fit(effect: Effect, actor: Fighter, available: Fighter[], { fighters, level }: Among): Fighter[] {
+    return available.filter(f => Targeting.eligible(effect, f, actor, level)
+      && (effect.kind !== 'shift' || Positions.canShift(effect, actor, f, fighters)));
+  }
+  static pick(effect: Effect, actor: Fighter, aim: string, { fighters, area, level }: Among) {
     const g = effect.group!;
     // An allied burst starts with its caster and fills from that rank, including the caster in the limit.
     const ward = area === 'burst' && effect.target === 'ally';
@@ -48,8 +63,7 @@ export class SpellTargets {
     const available = area && !ward && !anchored ? Positions.caught(actor, aim, area, fighters)
       .filter(f => !Effecting.given.modifiers(f).untargetable)
       : Targeting.candidates(effect.target, actor, fighters);
-    const eligible = available.filter(f => Targeting.eligible(effect, f, actor, level)
-      && (effect.kind !== 'shift' || Positions.canShift(effect, actor, f, fighters)));
+    const eligible = this.fit(effect, actor, available, { fighters, level });
     // Within a rank the chosen trigger is closest. Skip bodies too large for the remaining pool.
     if ('hitPoints' in g) {
       let left = g.hitPoints;

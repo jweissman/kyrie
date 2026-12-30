@@ -15,6 +15,14 @@ import { Repertoire } from './repertoire';
 // What an ability is outside a fight, read from its effects: one of two kinds a field takes (FieldUse, which casts
 // them), and what a caster's first spells are weighed by (FirstHand).
 export class OutsideFight {
+  // Whether a spell is worth asking about for one at all. A spell of its caster's own body is laid on nobody else, so
+  // it is said of those who know it; and whoever is outside the company is treated for what ails them, no act of the
+  // world laying a ward on a stranger. Said of everyone, every ward and shape the rules took in was a fact of each of
+  // seven hundred people: eighty thousand facts of a new life's world, where all the rest of it is some forty thousand.
+  static wants(a: ArenaAbility, company: boolean, known: ReadonlySet<string>): boolean {
+    return a.effects[0]?.target === 'self' ? known.has(a.id)
+      : company || a.effects.some(e => e.kind === 'heal' || e.kind === 'remove' || e.kind === 'revive');
+  }
   // Whether an ability would do anything for someone: heal a hurt, lift something they have, or lay on something
   // they have not, or renew it once half of it is spent (a lantern topped up before going down).
   // What would do them good: for the dead, only a raising (a healing does not mend the dead); for the living, a

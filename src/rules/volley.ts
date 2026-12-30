@@ -4,7 +4,7 @@ import { Amounts } from './amounts';
 import { Effecting } from './effecting';
 import { Targeting } from './targeting';
 import { Positions } from './positions';
-import type { Area, Effect } from 'kyr-lang';
+import { Caches, type Area, type Effect } from 'kyr-lang';
 import type { Fighter } from '../model';
 
 // A harm with a count aimed at one chosen foe is a volley (Magic Missile: rules/magic-missile.md): so many separate
@@ -16,8 +16,20 @@ export class Volley {
     return effect.kind === 'damage' && (effect.target === 'enemy' || effect.target === 'self') && !!effect.count;
   }
   static canSplit(e: Effect, actor: Fighter, fighters: Fighter[]) {
-    return e.count && Amounts.mean(e.count, Effecting.given.context(actor)) >= 2
-      && this.visible(e, actor, fighters).length >= 2;
+    return this.visible(e, actor, fighters).length >= 2 && this.several(e, Effecting.given.context(actor));
+  }
+  // Whether it throws two blows or more, as a rule. Asked at every look at what its caster could do, and a count read
+  // by the grammar each time: kept by the level it is cast at, which is all that a count reads.
+  private static weigh(key: string): number { return Caches.text(key) + 8; }
+  private static readonly counts = Caches.make<string, boolean>({ name: 'volleys of two blows or more',
+    layer: 'runtime', scope: 'process', weigh: Volley.weigh, most: 1024 });
+  private static several(e: Effect, values: Record<string, number>): boolean {
+    const text = Amounts.text(e.count!), level = values.castingLevel;
+    if (level === undefined || /#(?!castingLevel\b)/.test(text)) { return Amounts.mean(text, values) >= 2; }
+    const key = `${level} ${text}`;
+    let had = this.counts.get(key);
+    if (had === undefined) { this.counts.set(key, had = Amounts.mean(text, values) >= 2); }
+    return had;
   }
   private static visible(e: Effect, actor: Fighter, fighters: Fighter[]) {
     return Targeting.candidates('enemy', actor, fighters).filter(f =>

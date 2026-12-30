@@ -13,6 +13,12 @@ export class AbilityIndex {
   readonly castings = new Map<string, ArenaAbility | undefined>();
   // The abilities of those known, by who knows what (BattleAbilities.listed).
   readonly lists = new Map<string, readonly ArenaAbility[]>();
+  // These with the forms some fighters can cast, by which forms (Metamagic.repertoire): one list for all who can cast
+  // alike, whichever fight asks, so that one known spell with a choice in it (Magic Missile, Dispel Magic) has not the
+  // whole catalog indexed and looked over again for each fight and each trial of a reckoning.
+  readonly repertoires = new Map<string, ArenaAbility[]>();
+  // Whether this list is itself one of those.
+  shared = false;
   private constructor(all: readonly ArenaAbility[]) {
     const byId = new Map<string, { a: ArenaAbility; at: number }>();
     this.ids = all.map(a => a.id);

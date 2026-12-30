@@ -9,6 +9,7 @@ import type { Fighter } from './model';
 import { Spellcasting } from './rules/spellcasting';
 import { BattleAbilities } from './battle-abilities';
 import { Parley } from './parley';
+import { AbilityIndex } from './rules/ability-index';
 
 type ArenaAbility = Battle['repertoire'][number];
 
@@ -68,7 +69,7 @@ export class BattleRoll {
     // are a dozen fights: OR-114); a fight's own (what the company carries to use up) are looked at every time.
     if (BattleRoll.sound.get(abilities) === abilities.length) { return; }
     BattleRoll.sounded(abilities, abilityIds, BattleRoll.built ? BattleRoll.ours() : undefined);
-    if (abilities === BattleAbilities.standard(Content.abilities)) {
+    if (abilities === BattleAbilities.standard(Content.abilities) || AbilityIndex.of(abilities).shared) {
       BattleRoll.sound.set(abilities, abilities.length);
     }
   }

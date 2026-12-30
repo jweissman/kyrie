@@ -1,4 +1,4 @@
-import type { ArenaAbility, Effect } from 'kyr-lang';
+import { Caches, type ArenaAbility, type Effect } from 'kyr-lang';
 import { Abilities } from '../ports/abilities';
 import { Bestiary } from '../ports/bestiary';
 import { AbilityIndex } from './ability-index';
@@ -12,7 +12,7 @@ const tiers = ['', '', '_ii', '_iii', '_iv', '_v', '_vi', '_vii', '_viii', '_ix'
 export class SummonChoices {
   private static readonly family = /^summon_monster(?:_i{2,3}|_iv|_vi{0,3}|_ix)?(?:_divine)?$/;
   private static readonly undead = /^summon_undead_(?:i{1,3}|iv|v)$/;
-  static has(id: string) { return this.family.test(id) || this.undead.test(id); }
+  static has(id: string) { return id.startsWith('summon_') && (this.family.test(id) || this.undead.test(id)); }
   static base(id: string) {
     const at = id.indexOf('__call_');
     if (at > 0 && this.has(id.slice(0, at))) { return id.slice(0, at); }
@@ -31,8 +31,23 @@ export class SummonChoices {
     }
     return false;
   }
-  static choices(id: string) {
-    const level = Abilities.of(id)?.spell?.level ?? 0, out: string[] = [];
+  // Kept with the spell they are of: asked for at every look at what its caster could do.
+  private static weigh(_: string, { choices }: { choices: readonly string[] }): number {
+    return 64 * choices.length + 64;
+  }
+  private static readonly kept = Caches.make<string, { of: object; choices: readonly string[] }>({ layer: 'runtime',
+    name: 'allies a summons may call', scope: 'process', weigh: SummonChoices.weigh });
+  static choices(id: string): readonly string[] {
+    const spell = Abilities.of(id);
+    if (!spell) { return []; }
+    const had = this.kept.get(id);
+    if (had?.of === spell) { return had.choices; }
+    const choices = this.listed(id, spell.spell?.level ?? 0);
+    this.kept.set(id, { of: spell, choices });
+    return choices;
+  }
+  private static listed(id: string, level: number): string[] {
+    const out: string[] = [];
     for (let tier = level; tier > 0; tier--) {
       const call = Abilities.of(this.list(id, tier))?.effects?.[0];
       if (call?.kind !== 'summon') { continue; }

@@ -1,8 +1,7 @@
 import { Metamagic } from '../rules/metamagic'; import { Expressions } from '../rules/expressions';
 import { RuleConstants } from '../ports/rule-constants';
 import { Traits } from '../ports/traits'; import { Abilities } from '../ports/abilities';
-import { Bodies } from '../ports/bodies';
-import { Lasting, type Duration } from '../rules/lasting';
+import { Bodies } from '../ports/bodies'; import { Lasting, type Duration } from '../rules/lasting';
 import { Conditions } from '../ports/conditions';
 import { Spellcasting } from '../rules/spellcasting';
 import { Content } from '../content';
