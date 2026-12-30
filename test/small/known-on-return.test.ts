@@ -59,20 +59,26 @@ describe('what a company knows, come back to', () => {
       Place lane "the lane" is room outdoors.
       Place yard "the yard" is room outdoors.
       Passage gate "the gate" is path between lane and yard.
+      Place loft "the loft" is room outdoors.
+      Passage steps "the steps" is path between lane and loft.
       Company party "You" of 1 at lane.
       Entity stir: fact "something is moving".
       Observe lane_scene at lane when true "A lane between hedges.".
       Observe yard_scene at yard when true "A muddy yard.".
       Observe lane_stir at lane as sound when established(stir) "${sound}".
       Observe yard_stir at yard as sound when established(stir) "${sound}".
+      Observe loft_stir at loft as sound when established(stir) "${sound}".
       Goal false.`, { horizon: ['inhabitants'], party: [{ name: 'Tam', raceId: 'human', classId: 'thief' }] });
     await t.perform('go(t__gate,t__yard)'); await t.perform('go(t__gate,t__lane)');
     t.campaign.commitWorld(t.world.apply([{ kind: 'assert', call: ModuleWriter.call('established', 't__stir') }]));
-    const told = async (to: string) => {
-      await t.perform(`go(t__gate,t__${to})`);
+    const told = async (to: string, by = 'gate') => {
+      await t.perform(`go(t__${by},t__${to})`);
       return [t.glance.life?.text, ...t.glance.changed].filter(x => x === sound).length;
     };
     expect([await told('yard'), await told('lane'), await told('yard')]).toEqual([1, 0, 0]);
+    // Nor in one never come to before (OR-13669).
+    await told('lane');
+    expect(await told('loft', 'steps')).toBe(0);
   });
   // The keeper's news, his word of who is not up from below and the card on the ladder had been nineteen clauses on one
   // return to Finnan's house: the card can wait, the news not.

@@ -326,8 +326,10 @@ export class GlanceLines {
     // look, the north recess marked heard and nothing heard in the prose (cold play 4, CL-48).
     // Every one heard, not the first alone: from s7's long gallery the ossuary's band moving about had been told, and
     // the embalmers' mummy beside it ("a sound you do not like at all") never was, and was drawn out unseen (OR-1951).
-    // Those alike told in one (HeardAlike).
-    const sounds = this.sounds(at.kept, at.defs, first ? undefined : at.recall);
+    // Those alike told in one (HeardAlike). None told already that day from another room, as on a return (OR-11250):
+    // what moves in Redkeep's bailey had been told in the same words from each of four places beside it (OR-13669).
+    const sounds = this.sounds(at.kept, at.defs, first ? undefined : at.recall)
+      .filter(l => !at.recall.toldToday(l.text, screen.elapsed));
     if (sounds.length) { return { id: sounds[0]!.id, sounds: true,
       text: HeardAlike.joined(sounds, at.defs).map(l => this.curl(l.text)).join(' ') }; }
     const stake = people.find(p => p.stake && p.says?.some(fresh));

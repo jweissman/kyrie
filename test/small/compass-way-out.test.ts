@@ -2,6 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { Compass } from '../../src/presentation/compass';
 import type { Offer, Offered } from '../../src/presentation/offer';
 import type { Promoted, Route } from '../../src/presentation/glance-types';
+import { Guarded } from '../../src/presentation/guarded';
 import { HeldActs } from '../../src/presentation/held-acts';
 
 // The way out of an enclosed place is a row of the engine's own offer (OR-188; CN-02, CN-03), drawn as every row is:
@@ -39,6 +40,12 @@ describe('the way out, in the engine offer', () => {
     expect(HeldActs.risk({ acts, continuance: { kind: 'led', witness: 'a3', said: 'Your aim\'s way on is that, at a risk.' } })
       ?.choice).toBe('a3');
     expect(HeldActs.risk({ acts, continuance: { kind: 'step', witness: 'a3' } })).toBeUndefined();
+  });
+  // Where what somebody asks is said after it (AimAsked), the way is known by what was said before (OR-13680).
+  it('nor from the way named with an asking said after it', () => {
+    const acts = offer(4).primary as unknown as Promoted[], was = Guarded.risky(acts[3]!.label, true);
+    expect(HeldActs.risk({ acts, continuance: { kind: 'frontier', was, said: `${was} What Bess asks will not wait.` } })
+      ?.choice).toBe('a3');
   });
   it('in a house of a town, takes no place from four that are full (CL-25)', () => {
     const full = offer(4, [act('r0')]);

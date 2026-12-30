@@ -117,7 +117,7 @@ export class HeldActs {
   // (OR-12370).
   static named(a: Promoted, continuance?: Continuance): boolean {
     return !!continuance && ('witness' in continuance ? a.choice === continuance.witness
-      : Guarded.risky(a.label, true) === continuance.said);
+      : Guarded.risky(a.label, true) === (continuance.was ?? continuance.said));
   }
   // Whether every act led is a way the aim to take up leads by.
   private static leading(acts: readonly Promoted[], pull: Promoted, screen?: Pick<Screen, 'aims'>): boolean {

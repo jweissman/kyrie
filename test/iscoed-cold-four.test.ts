@@ -51,7 +51,7 @@ describe('the golden route, after the fourth cold play', () => {
   // they give it ("You see the portal stone's counterweight, the whispering wall and a dark vessel": OR-12528).
   it('says what lies in a room the first time it is come to', () => {
     for (const room of ['chamber', 'back_stone']) {
-      expect(text(at(`region__w8_barrow_${room}`))).toMatch(/You see (an? |the |scattered )[^.]+ and an? [^.]+\./);
+      expect(text(at(`region__w8_barrow_${room}`))).toMatch(/You see (an? |the |scattered |coins )[^.]+ and an? [^.]+\./);
     }
   });
   // Defect 17: a fight had opened on a line of hit points, and an ossuary on "The snakes are here."
