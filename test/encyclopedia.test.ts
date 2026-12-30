@@ -32,6 +32,11 @@ describe('the Encyclopedia of Imbar', () => {
         .filter(to => !page.includes(`href="../${HandbookHtml.esc(to)}"`))).toEqual([]);
     }
     expect(html.chapter(book.chapters.find(c => c.id === 'creatures')!)).not.toContain('?trial=');
+    const callings = site.chapter(book.chapters.find(c => c.id === 'callings')!), dancer = 'trait:sword_dancer';
+    expect(callings).toContain('A sword-dancer of level 5 faces the bear: <a href="../'
+      + `${HandbookHtml.esc(TrialBook.address(dancer, 5, true))}">fight it yourself</a>.`);
+    expect(callings).not.toContain(HandbookHtml.esc(TrialBook.address(dancer, 5)) + '"');
+    expect(callings).toContain('the dance as a fight begins, until it ends.');
     expect(BookBattle.supports('item:dagger')).toBeFalse();
     const trial = BookBattle.run('species:owlbear');
     expect(trial.reference).toContain('CR 4');

@@ -29,6 +29,6 @@ export class TrialBill implements Bill {
         ? PresentationResources.companyPortraits().stranger({ id, raceId, classId }, taken) : undefined;
       if (face) { faces.set(id, face); taken.add(face.id); }
     }
-    return { faces, said: new Map(BookOpposition.heroes().map((h, i) => [party[i]!.id, h.pronouns])) };
+    return { faces, said: new Map(BookOpposition.heroes(this.foe.id).map((h, i) => [party[i]!.id, h.pronouns])) };
   }
 }

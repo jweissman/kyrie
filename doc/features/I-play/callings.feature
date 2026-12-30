@@ -215,13 +215,13 @@ Feature: Each calling with something of its own
       Friday's slice, in the fight as it stands | the owner, 28 December (asks/2026-12-28-dancing-and-prestige.md)
     How: acceptance: over the same fights a dancer who follows the figure does better than one who repeats the best single
       step, and no more than level with a warrior of the same level; the fight's page shows the figure so far
-    Status: open (28 Dec): the slice is made and read in the laboratory (30 Dec, dancer-1230), and no play can meet it. The
-      page, the runner and the terminal say the figure so far and what each act would do to it (src/figures.ts,
-      test/dancer.test.ts). Alone, the dancer wins 59 in 100 at level 5 where the best single step wins 35, a warrior 74
-      and a bard with no dance 58; at level 1, 61 where Inspire and then blows wins 59, and a warrior 89, too few steps to
-      a fight for the figure to tell. In a company of three its figures win nothing (OR-13703). Not yet: the class itself
-      (OR-13401), its steps learnt from people, a figure hidden in company, and a way in (OR-13702)
-    How: scripts/balance/dancer-read.ts reads it, scripts/balance/dancer-page.ts prints a fight's page step by step
+    Status: open (28 Dec): the slice is made (30 Dec, dancer-1230) and is fought from the encyclopedia (OR-13702). The page,
+      the runner and the terminal say the figure so far and what each act would do to it (src/figures.ts,
+      test/dancer.test.ts). On the clock, as play is fought, the dancer alone wins 69 in 100 at level 5, where the best
+      single step wins 37, a bard with no dance 45 and a warrior 72; at level 1, 69, where Inspire and then blows wins 65
+      and a warrior 89 (give or take 2). In a company of three its figures win nothing (OR-13703). Not yet: the class
+      taken by a life (OR-13401), its steps learnt from people, and a figure hidden in company
+    How: scripts/balance/dancer-read.ts --clock reads it, scripts/balance/dancer-page.ts prints a fight's page step by step
     When: M23, Game
 
   @OR-13702 @P3 @direction
@@ -229,16 +229,21 @@ Feature: Each calling with something of its own
     Wanted: A way for a player to try the dance (OR-13402) before any life can learn it, with no hidden switch (DR-234). The
       encyclopedia has the door already: an entry's trial, "Four heroes of level N face X: watch it fought, or fight it
       yourself" (src/handbook/encyclopedia-trials.ts, web/engine/trial-bill.ts). An entry for the sword-dancer would say
-      what a figure is, and its trial would put one among the four | dancer-1230, 30 December
+      what a figure is, and its trial would be fought as one | dancer-1230, 30 December
     How: acceptance: from the encyclopedia's own list, with nothing typed, the entry is opened, its trial is fought by hand
       as the dancer, and the page says the figure so far; no life in the game has the dance
-    Status: open (30 Dec)
+    Spec: test/dancer.test.ts
+    In: the encyclopedia's trial of the dance (OR-13702)
+    Test: is a sword-dancer alone against the bear, in the reader's own hands, the figure said from the first turn
+    Status: closed (30 Dec, dancer-1230): the Sword-dancer's entry, under Callings, ends with its trial: one alone, since
+      among four its figures are hardly seen, against a bear that beats one who only strikes: over 200 fights blows won
+      33 in 100, the same steps with nothing in them 49, and the figures 70. It is fought and not watched (OR-13704)
     When: M23, Game
 
   @OR-13703 @P3 @direction
   Scenario: A figure is worth finishing in company
-    Wanted: Beside a warrior, a cleric and a mage's like, the dancer wins as often with figures that give nothing (58 and 58
-      in 100 at level 5, give or take 3; 66 and 64 at level 1, give or take 1): what wins there is Inspire, danced early.
+    Wanted: Beside a warrior, a cleric and a mage's like, the dancer wins as often with figures that give nothing (55 and 53
+      in 100 at level 5, give or take 3; 66 and 64 at level 1, in rounds, give or take 1): what wins there is Inspire, danced early.
       A figure that falls on the whole side, or on whom a companion strikes next, is the thing to try | dancer-1230, 30
       December
     How: acceptance: over the same fights of three against three, the figures win at least five more in a hundred than the

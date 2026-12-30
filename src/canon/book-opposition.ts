@@ -3,7 +3,8 @@ import type { CreatureGenerationContext as Body } from '../content';
 import type { DreamOpponent } from '../model';
 
 // Whom the books' four heroes face for an entry, and of what level the heroes are.
-export interface BookFoe extends DreamOpponent { level: number; cast: NonNullable<DreamOpponent['cast']> }
+// alone: what the one hero is who faces them by themself (a sword-dancer), where the four do not.
+export interface BookFoe extends DreamOpponent { level: number; cast: NonNullable<DreamOpponent['cast']>; alone?: string }
 // The book draws legal companies and stat blocks from the installed fantasy setting.
 export class BookOpposition {
   static readonly party = ['warrior', 'cleric', 'mage', 'thief'];
@@ -11,7 +12,15 @@ export class BookOpposition {
     ['Ninja', 'shortsword', 'smoke_screen'], ['Pirate', 'scimitar', 'backstab'],
     ['Assassin', 'dagger', 'poison_weapon'], ['Rogue', 'shortbow', 'hide'],
   ] as const;
+  // What is tried by one alone who has it, since beside others it is hardly seen: who, and what they face (the
+  // sword-dancer's figures, OR-13702: a bear in its strength, that
+  // one who only strikes loses to more often than not, and one who dances does not). of: its own level.
+  private static readonly alone: Readonly<Record<string, { hero: Body & { name: string; pronouns: string };
+    against: string; of: number; level: number }>> = { 'trait:sword_dancer': { against: 'bear', of: 7, level: 5,
+      hero: { raceId: 'human', classId: 'bard', name: 'Sibyl', pronouns: 'she', traits: ['sword_dancer'] } } };
+  static single(entry: string): boolean { return !!this.alone[entry]; }
   static supports(entry: string) {
+    if (this.single(entry)) { return true; }
     const [kind, id] = entry.split(':');
     if (!id) { return false; }
     if (kind === 'species') { return Canon.catalogued.includes(id) && !!Canon.creature(id).statistics; }
@@ -19,7 +28,11 @@ export class BookOpposition {
     return kind === 'class' && !!Canon.classes[id]?.playable;
   }
   static band(kind: string, id: string): { level: number; opponents: Body[]; reference: string } {
-    const level = 5;
+    const level = 5, own = this.alone[`${kind}:${id}`];
+    if (own) {
+      return { level: own.level, reference: 'One alone, by the figures of the dance.',
+        opponents: [{ raceId: own.against, level: own.of, name: Canon.creature(own.against).name }] };
+    }
     if (kind === 'ancestry') {
       const legal = Canon.ancestries[id]!.classes.filter(k => Canon.classes[k]?.playable);
       const roles = [...new Set([...this.party.filter(k => legal.includes(k)), ...legal])].slice(0, 3);
@@ -40,6 +53,11 @@ export class BookOpposition {
     const [kind, id] = entry.split(':') as [string, string];
     if (!this.supports(entry)) { throw new Error('The book tries no such entry in a fight.'); }
     if (kind === 'species') { return this.beast(entry, id, level); }
+    const own = this.alone[entry];
+    if (own) {
+      return { ...this.beast(entry, own.against), level: own.level, alone: Canon.traits[id]!.name.toLowerCase(),
+        cast: this.beast(entry, own.against).cast.map(c => ({ ...c, level: own.of })) };
+    }
     const band = this.band(kind, id), people = kind === 'ancestry' ? Canon.ancestries[id]!.name : '';
     const cast = band.opponents.map(o => ({ ...o, raceId: o.raceId!, level: band.level,
       name: `the ${[people, o.name ?? Canon.classes[o.classId!]!.name].filter(Boolean).join(' ').toLowerCase()}` }));
@@ -63,8 +81,9 @@ export class BookOpposition {
   // Two men and two women, by names only men or only women are given (CompanyPortraits.presentation), so that each has
   // a sitter's face of their own.
   private static readonly names = [['Aldred', 'he'], ['Sibyl', 'she'], ['Ambrose', 'he'], ['Nan', 'she']] as const;
-  static heroes() {
-    return this.party.map((classId, i) => ({ raceId: 'human', classId, name: this.names[i]![0],
+  static heroes(entry = ''): (Body & { name: string; pronouns: string })[] {
+    const own = this.alone[entry];
+    return own ? [own.hero] : this.party.map((classId, i) => ({ raceId: 'human', classId, name: this.names[i]![0],
       pronouns: this.names[i]![1] }));
   }
 }

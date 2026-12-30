@@ -12,7 +12,9 @@ import { Targeting } from './rules/targeting';
 
 // What an act would do to the figure of the one acting: begin one, go on with it, finish it, or break it; which figures
 // it can then come to, by name (the one it finishes, alone); and in words for its row, whole and in few.
-export interface Step { does: 'begins' | 'goes' | 'finishes' | 'breaks'; toward: string[]; said: string; brief: string }
+export interface Step { does: 'begins' | 'goes' | 'finishes' | 'breaks'; toward: string[]; said: string; brief: string;
+  // Which kind of step it is (a blow, a guard), by its id; none for one that is no step, and lets the figure go.
+  kind?: string }
 interface Danced { held: ConditionInstance; dance: Dance }
 type Falls = Pick<Command, 'target'>;
 type Seen = Pick<BattleState, 'combatants'>;
@@ -20,7 +22,7 @@ type Seen = Pick<BattleState, 'combatants'>;
 interface Ahead { steps: readonly string[]; then: readonly ReadonlySet<string>[] }
 // Fighting by figures (DR-538, OR-13402): a condition that dances (Condition.dance) makes each act of its holder's a
 // step, and its steps so far are held with it (ConditionInstance.steps). This is the general form, which knows no
-// figure by name; no content of the game has one (the laboratory's dancer: scripts/balance/dancer.json).
+// figure by name; the sword-dancer's are data (data/catalog/conditions.json, sword_dance).
 export class Figures {
   static of(f: Readonly<Fighter>): Danced | undefined {
     for (const held of f.statuses) {
@@ -78,7 +80,7 @@ export class Figures {
     const then = Array.from({ length: kind ? dance.length - now.length : 0 }, (_, i) =>
       Figures.ready(state, actor, { dance, done: ability, turns: i + 1 }));
     const toward = kind ? Figures.ends(dance, { steps: now, then }) : [];
-    return { toward, ...Figures.said({ breaks, now: now.length, dance, toward }) };
+    return { toward, ...kind ? { kind } : {}, ...Figures.said({ breaks, now: now.length, dance, toward }) };
   }
   // The same for an act's row, by the first of those it could be aimed at.
   static row(state: Seen, actor: Readonly<Fighter>, { ability, commands }: { ability: ArenaAbility;

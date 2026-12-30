@@ -1,6 +1,6 @@
 import { Amounts } from '../rules/amounts';
 import { Canon } from './canon';
-import type { Condition } from '../rules/catalog-schema';
+import type { Condition, Dance } from '../rules/catalog-schema';
 
 // What is wrong with a condition as its author wrote it (CanonValidation): a lifetime, a kind of harm, an armour or an
 // ability it names that there is none of.
@@ -10,6 +10,13 @@ export class ConditionValidation {
     if (typeof stop === 'number') { return Number.isInteger(stop) && stop >= 0 && stop <= 9; }
     const ids = Array.isArray(stop) ? stop : [stop];
     return ids.length > 0 && ids.every(id => typeof id === 'string' && !!Canon.abilities[id]?.spell);
+  }
+  // A dance's figures are each made of steps it has, no more of them than finish one, and give what there is to give.
+  private static danced({ length, steps, figures }: Dance): boolean {
+    const known = new Set(steps.map(s => s.id));
+    return Number.isInteger(length) && length > 1 && known.size === steps.length && figures.length > 0
+      && figures.every(f => f.of.length > 0 && f.of.length <= length && f.of.every(id => known.has(id))
+        && f.gives.every(e => e.kind !== 'apply' || !!Canon.conditions[e.status]));
   }
   static of(c: Condition): string[] {
     const armours = Object.values(Canon.items).map(i => i.armor?.type);
@@ -48,6 +55,7 @@ export class ConditionValidation {
       !c.turnedBy || (c.trigger && armours.includes(c.turnedBy)) ? ''
         : `turned by ${c.turnedBy}: no trigger to turn, or no armour of the kind`,
       !c.counters || Canon.conditions[c.counters] ? '' : `counters unknown condition ${c.counters}`,
+      !c.dance || this.danced(c.dance) ? '' : 'invalid dance',
       !c.compel || Canon.abilities[c.compel] ? '' : `compels unknown ability ${c.compel}`].filter(Boolean);
   }
 }

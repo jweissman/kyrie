@@ -45,6 +45,10 @@ describe('a navigational read of the books', () => {
       expect(row?.act).toEqual({ kind: 'read', href: TrialBook.address(entry, level) });
       expect(page(at).rows.some(r => r.id === 'trial')).toBeFalse();
     }
+    // One tried alone is fought by the reader, and never watched (OR-13702).
+    const dancer = BookPages.page('entry:trait-sword-dancer', site, now, true).rows.find(r => r.id === 'trial');
+    expect([dancer?.label, dancer?.act]).toEqual(['Fight a trial',
+      { kind: 'read', href: TrialBook.address('trait:sword_dancer', 5, true) }]);
   });
   it('reaches every member of the book from the question, each on a page of its own', () => {
     const entries = from.book!.chapters.flatMap(c => all(c.sections)).map(e => `entry:${e.id}`);

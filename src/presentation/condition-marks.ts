@@ -24,12 +24,13 @@ export class ConditionMarks {
   // Past this a count is a stand-in for as long as it holds (the high ground's hundred), and is no count to a player.
   private static readonly most = 99;
   // One laid twice under one name (a wound's bleeding and a blade's) is shown once, by the longer of the two; a place's
-  // law is everyone's and is told once for the fight, not worn by each.
+  // law is everyone's and is told once for the fight, not worn by each; and a dance is told by its figure
+  // (Figures.lines).
   static of(worn: readonly Worn[], actor?: Record<string, number>): ConditionMark[] {
     const kept = new Map<string, Worn>();
     for (const c of worn) {
       const name = Conditions.name(c.id), was = kept.get(name);
-      if (Conditions.law(c.id) || was && this.left(was) >= this.left(c)) { continue; }
+      if (Conditions.law(c.id) || Conditions.of(c.id)?.dance || was && this.left(was) >= this.left(c)) { continue; }
       kept.set(name, c);
     }
     // Those that hurt first: where there is room for few, they are the ones read.
