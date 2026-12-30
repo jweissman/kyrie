@@ -31,7 +31,7 @@
 .together .fighter .face:not(.figure) { container-type: inline-size; }
 .together .fighter .face:not(.figure) img { --own: min(var(--stand), 128cqw); top: calc((var(--stand) - var(--own)) * .3);
   width: var(--own); height: var(--own); margin-left: calc(var(--own) * -.5); object-position: 50% 20%;
-  mask-image: radial-gradient(ellipse 46% 60% at 50% 42%, #000 58%, transparent); }
+  --let-go: radial-gradient(ellipse 46% 60% at 50% 42%, #000 58%, transparent); mask-image: var(--let-go); }
 .together .fighter .face.plate { background: none; padding-bottom: calc(var(--stand) * .3); }
 /* Whose turn it is, or whose page, stands a little larger where they are, over nobody's face, and has the page's ink along
    their foot. */
@@ -90,9 +90,10 @@
 .title-company .together { --least: 0px; --fig: min(calc(var(--head) * 1.56), calc(100vw / (var(--span) + .22)));
   --breast: calc(var(--fig) * .72); --row: calc(var(--breast) + var(--title-name) * 1.1 + var(--title-gap) * .8);
   position: absolute; left: 0; right: 0; top: calc(var(--head) - var(--breast)); overflow: visible; background: none;
-  mask-image: linear-gradient(180deg, transparent, #000 5%, #000 calc(var(--fig) * .58), rgb(0 0 0 / .68) var(--breast),
+  --let-go: linear-gradient(180deg, transparent, #000 5%, #000 calc(var(--fig) * .58), rgb(0 0 0 / .68) var(--breast),
     rgb(0 0 0 / .26) min(calc(var(--breast) + var(--title-name) * .6), calc(var(--fig) * .92)),
-    transparent min(100%, calc(var(--fig) * 1.07))); }
+    transparent min(100%, calc(var(--fig) * 1.07)));
+  mask-image: var(--let-go); }
 .title-company .together::after { display: none; }
 /* Each picture whole from its top, where the tallest hat is. */
 .title-company .together .fighter .face img { top: 0; }
