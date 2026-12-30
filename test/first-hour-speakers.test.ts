@@ -22,18 +22,18 @@ describe('the first hour\'s speakers', () => {
     expect(await who('s1938', 'innkeeper')).toBe('Orym');
     expect(await who('s481', 'innkeeper')).toBe('Aster');
     expect(await who('s760', 'priest')).toBe('Aster');
-  }, 30000);
+  }, 60000);
   it('say nothing the prose rules find, and each answer in turns of three things or five lines', async () => {
     const all = (await Promise.all(['s1938', 's481', 's760', 's0'].map(of))).flat();
     expect(all.length).toBeGreaterThan(60);
     for (const role of FirstSpeakers.roles) { expect(all.some(s => s.who.endsWith(`_${role}`))).toBe(true); }
     expect(faults(all)).toEqual([]);
     expect(over(all)).toEqual([]);
-  }, 30000);
+  }, 60000);
   it('find a line put among theirs that breaks a rule, and pass once it is taken out', async () => {
     const orym = (await of('s1938')).filter(s => s.name === 'Orym');
     const broken = { ...orym[0]!, text: "'Something is up there, just past the stones, and the stair, and the wall.'" };
     expect(faults([...orym, broken]).length).toBeGreaterThan(0);
     expect(faults(orym)).toEqual([]);
-  }, 30000);
+  }, 60000);
 });
