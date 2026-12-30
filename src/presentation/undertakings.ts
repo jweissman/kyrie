@@ -85,6 +85,11 @@ export class Undertakings {
   static errand(campaign: CampaignView, o: Objective): boolean {
     return Stakes.own(o) || !this.originated(campaign);
   }
+  // All of those there are, whether held or not: asked once whether it has an origin, and not of each aim there is.
+  static errands(campaign: CampaignView): readonly Objective[] {
+    const all = campaign.module.objectives ?? [];
+    return this.originated(campaign) ? all.filter(o => Stakes.own(o)) : all;
+  }
   // The errand the life itself sets, in the background of whatever it takes on: its origin's or its kin's (Stakes.own),
   // or its standing's (Earn your living: data/standing).
   static background(o: Objective): boolean { return Stakes.own(o) || InstalledBy.of(o) === InstalledBy.standing; }

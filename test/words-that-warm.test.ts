@@ -161,17 +161,17 @@ describe('a word by the way, among the rest of a talk', () => {
   it('stands on the first page, after what is asked, where it is likely to land', async () => {
     const t = await Yard.start(' Topic nan_geese with nan "Ask Nan about the geese" when true once { Says "\'Mine.\'". }');
     await t.play('Talk to Nan');
-    expect(Yard.rows(t)).toEqual(['Ask about the geese', 'Share a jest with Nan · likely', 'Talk to Wat']);
+    expect(Yard.rows(t)).toEqual(['Ask about the geese', 'Share a jest with Nan · likely']);
     await t.play('Ask Nan about the geese');
     expect(Yard.rows(t)).toEqual([]);
   });
   it('stands by itself, and makes no fold, where there is nothing to ask and nothing asked', async () => {
     const t = await Yard.start();
     await t.play('Talk to Wat', 'Take your leave', 'Talk to Odo');
-    // (The way on from the talk stands after it, where the page has a row to spare: OR-13285, DR-332.)
+    // (And nothing of anybody else's: Wat is talked to on the place's page, a press away. DR-591.)
     expect(Yard.rows(t).filter(r => /^(Praise|Share a jest|Hearten) /.test(r))).toHaveLength(1);
     expect(Yard.rows(t)[0]).toMatch(/^(Praise|Share a jest|Hearten) /);
-    expect(Yard.rows(t).at(-1)).toBe('Talk to Wat');
+    expect(Yard.rows(t).filter(r => r.startsWith('Talk to '))).toEqual([]);
     expect(Yard.rows(t).some(r => /Something else/.test(r))).toBe(false);
   });
   it('is one alone: it gives way to a full page of questions, and is in a fold already there only where it is likely', () => {

@@ -93,7 +93,8 @@ describe('asking after a healer', () => {
     const t = await Village.start(ruth);
     expect(Village.asked(t)).toEqual(['Ask Hob Ware after a healer', 'Ask Ansa Pell after a healer']);
     await t.play('Talk to Hob Ware');
-    expect(Village.talk(t)).toEqual(['Ask after a healer', 'Talk to Ansa Pell — ask after a healer']);
+    // (Ansa Pell is asked on the place's page, and not among what is said to Hob: DR-591.)
+    expect(Village.talk(t)).toEqual(['Ask after a healer']);
   });
   it('is answered with their own town\'s healer by name and place, which the world keeps, and asked no more', async () => {
     const t = await Village.start(ruth);

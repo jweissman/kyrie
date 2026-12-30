@@ -45,12 +45,17 @@ export class KeptReading {
   static holds<T>(world: World, kept: Kept<T>): boolean {
     if (!world.agrees(kept.reads, kept.stamped)) {
       if (!kept.picks || !kept.was || !world.agrees([], kept.stamped)) { return false; }
-      const moved = kept.reads.filter((name, i) => world.stamp(name) !== kept.stamped[i + 1]);
-      const picks = kept.picks, was = kept.was;
-      if (moved.some(name => !picks.has(name) || this.touched(was.get(name)!, world, name, picks.get(name)!))) {
-        return false;
+      const { picks, was, reads, stamped } = kept, moved: number[] = [];
+      for (let i = 0; i < reads.length; i++) {
+        const name = reads[i]!;
+        if (world.stamp(name) === stamped[i + 1]) { continue; }
+        const picked = picks.get(name);
+        if (!picked || this.touched(was.get(name)!, world, name, picked)) { return false; }
+        moved.push(i);
       }
-      kept.stamped = world.stamped(kept.reads); kept.was = this.held(world, kept.picks);
+      // Only what was written is brought up to this world: a name whose stamp stands is held as it was. All of them had
+      // been, for each reading kept, each time the clock moved (OR-13587).
+      for (const i of moved) { stamped[i + 1] = world.stamp(reads[i]!); was.set(reads[i]!, world.held(reads[i]!)); }
     }
     WorldReads.note(kept.reads, kept.picks);
     return true;

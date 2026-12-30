@@ -46,11 +46,11 @@ export interface CampaignState {
   pending?: Record<string, PendingAction>;
   // The placements its world holds back until the company nears them, in the world's order, and each taken up since,
   // with the watch it was taken up at (see PendingPlacements): kept with the game, as its world is.
-  held?: import('./pending-placements').PendingPlacement[]; neared?: { id: string; at: number }[];
+  held?: readonly import('./pending-placements').PendingPlacement[]; neared?: { id: string; at: number }[];
   // The placements that may wait, whether held back or not, by id and their modules (PendingPlacements.mayWait).
   waits?: { id: string; modules: string[] }[];
   // The stories staged and not begun, each until what brings it into the world is so (AwaitedStagings).
-  awaited?: import('./module-bundle').BundleRequest[];
+  awaited?: readonly import('./module-bundle').BundleRequest[];
   // Who found no way to a goal after a long look, and the watch they try again at (see Agency.plan).
   waiting?: Record<string, number>;
   // The aim the player follows, by its id, and whether they chose it; and the aims they set aside for it, the latest

@@ -28,4 +28,18 @@ describe('a command\'s checkpoint of who is in each group (OR-9142)', () => {
     expect(t.campaign.readout.partyIds).toHaveLength(1);
     for (const [g, l] of Object.entries(lists)) { expect(held.current.inhabitants[g]).toBe(l); }
   });
+  // So with what the country holds back and what waits to be staged (OR-13587): each list is replaced, never changed.
+  it('shares what is held back and what waits to be staged, each taken back with the mark', async () => {
+    const t = await Tiny.start(world, { horizon: [], party: [{ name: 'Ama', raceId: 'human', classId: 'warrior' }] });
+    const { current } = t.campaign.tickState;
+    const held = Object.freeze([Object.freeze({ id: 'far', requests: [], places: [] })]) as unknown as typeof current.held;
+    const awaited = Object.freeze([]) as unknown as typeof current.awaited;
+    current.held = held; current.awaited = awaited;
+    const mark = t.campaign.mark();
+    expect([mark.current.held, mark.current.awaited]).toEqual([held, awaited]);
+    expect(mark.current.held).toBe(held!); expect(mark.current.awaited).toBe(awaited!);
+    current.held = []; delete current.awaited;
+    t.campaign.undo(mark);
+    expect(t.campaign.tickState.current.held).toBe(held!); expect(t.campaign.tickState.current.awaited).toBe(awaited!);
+  });
 });

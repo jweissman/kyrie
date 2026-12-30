@@ -249,13 +249,16 @@ export class LedAgain {
   }
   // Where the aim followed was stopped by what is beyond the company, or bars its way, then or now.
   get halts(): Set<string> {
-    return new Set([...this.r.stops].flatMap(([at, stop]) => {
-      const i = at.lastIndexOf('|');
-      return at.slice(0, i) === this.aim && (stop.held || stop.bar) ? [at.slice(i + 1)] : [];
-    }));
+    return this.stoppedAt(stop => !!(stop.held || stop.bar));
   }
   // Whether it was stopped anywhere by what is beyond the company, then or now.
-  get holds(): boolean { return [...this.r.stops].some(([at, s]) => s.held && at.startsWith(`${this.aim}|`)); }
+  get holds(): boolean { return this.stoppedAt(stop => !!stop.held).size > 0; }
+  private stoppedAt(so: (stop: Stop) => boolean): Set<string> {
+    return new Set([...this.r.stops].flatMap(([at, stop]) => {
+      const i = at.lastIndexOf('|');
+      return at.slice(0, i) === this.aim && so(stop) ? [at.slice(i + 1)] : [];
+    }));
+  }
   // The aim's journey back to a place the company was led away from for nothing of the aim's, nothing having happened
   // since: the aim had nothing to do there then, and would have nothing now (the town's encounters of 6 December: a
   // commoner led from the store out toward the flattened barley, and the aim's way straight back, over and over).

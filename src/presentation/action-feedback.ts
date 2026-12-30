@@ -137,7 +137,7 @@ export class ActionFeedbackView {
   // well-post's notice told of), every aim that arose of it: that was asked for (HP-01: seen, a story is a lead with
   // who to ask; asked, it begins). Gek, asked what the old workings are worth, answered no lead (OR-248).
   static errands(campaign: CampaignView, before?: PlayerSnapshot, after?: PlayerSnapshot): Set<string> {
-    const own = (campaign.module.objectives ?? []).filter(o => Undertakings.errand(campaign, o)).map(o => o.id);
+    const own = Undertakings.errands(campaign).map(o => o.id);
     return new Set([...own, ...before && after && this.answered(campaign, before, after)
       ? (after.objectives ?? []).map(o => o.id) : []]);
   }
