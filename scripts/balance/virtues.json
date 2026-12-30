@@ -1,0 +1,90 @@
+{
+  "slots": 2,
+  "roles": { "fighter": "sword", "protector": "tree", "healer": "sun", "skirmisher": "eye" },
+  "virtues": {
+    "sword": "Decisive offence: force spent early, and on whoever is nearest falling.",
+    "tree": "Endurance, and a place in front of whoever is pressed.",
+    "sun": "Mending, begun before it is too late.",
+    "eye": "Watchfulness: a foe once struck is read, and mends the worse for it.",
+    "moon": "A veil that is some rounds in rising, and a foe put out of its stride."
+  },
+  "gifts": [
+    { "of": ["sword"], "holds": "virtue_sword" },
+    { "of": ["sword", "sword"], "holds": "virtue_sword_twice" },
+    { "of": ["tree"], "holds": "virtue_tree", "abilities": ["guard"] },
+    { "of": ["tree", "tree"], "holds": "virtue_tree_twice", "abilities": ["virtue_bulwark"] },
+    { "of": ["sun"], "holds": "virtue_sun", "abilities": ["virtue_mend"] },
+    { "of": ["sun", "sun"], "holds": "virtue_sun_twice", "abilities": ["virtue_rekindle"] },
+    { "of": ["eye"], "holds": "virtue_eye" },
+    { "of": ["eye", "eye"], "holds": "virtue_eye_twice" },
+    { "of": ["moon"], "holds": "virtue_moon", "abilities": ["virtue_unbalance"] },
+    { "of": ["moon", "moon"], "holds": "virtue_moon_twice" },
+    { "of": ["tree", "sun"], "holds": "virtue_tree_sun", "abilities": ["virtue_shelter"] },
+    { "of": ["sword", "eye"], "holds": "virtue_sword_eye", "abilities": ["virtue_find_the_gap"] },
+    { "of": ["tree", "moon"], "holds": "virtue_tree_moon" }
+  ],
+  "conditions": {
+    "virtue_sword": {
+      "name": "Sword", "leans": [{ "to": "harm", "when": "#theirLife <= 50", "by": 8 }],
+      "hooks": { "onCombatStart": [{ "kind": "apply", "status": "sword_drawn", "duration": 4, "target": "self" }] }
+    },
+    "sword_drawn": { "name": "Drawn", "modifiers": { "toHit": 3, "bonusDamage": "ceil(#maxHp / 7)" } },
+    "virtue_sword_twice": {
+      "name": "Sword and Sword", "leans": [{ "to": "harm", "by": 6 }],
+      "hooks": { "onCombatStart": [{ "kind": "apply", "status": "sword_burning", "duration": 2, "target": "self" }] }
+    },
+    "sword_burning": { "name": "Burning", "modifiers": { "extraAttacksPerTurn": 1 } },
+    "virtue_tree": {
+      "name": "Tree", "leans": [{ "to": "shield", "when": "#theyArePressed > 0 && #theirLife < #life", "by": 24 }],
+      "hooks": { "onCombatStart": [{ "kind": "apply", "status": "tree_rooted", "duration": 99, "target": "self" }] }
+    },
+    "tree_rooted": { "name": "Rooted", "modifiers": { "tempHp": "2 + ceil(#maxHp * 2 / 5)" } },
+    "virtue_tree_twice": {
+      "name": "Tree and Tree", "leans": [{ "to": "shield", "when": "#theyArePressed > 0", "by": 16 }],
+      "hooks": { "onCombatStart": [{ "kind": "apply", "status": "tree_barked", "duration": 99, "target": "self" }] }
+    },
+    "tree_barked": { "name": "Barked", "modifiers": { "reduces": { "amount": 2, "least": 1 } } },
+    "virtue_sun": { "name": "Sun", "leans": [{ "to": "mend", "when": "#theirLife <= 60", "by": 10 }] },
+    "virtue_sun_twice": { "name": "Sun and Sun", "modifiers": { "bonusHealing": "ceil(#level / 2)" },
+      "leans": [{ "to": "mend", "when": "#theirLife <= 80", "by": 6 }] },
+    "virtue_eye": {
+      "name": "Eye", "leans": [{ "to": "harm", "when": "#theyMend > 0", "by": 9 }, { "to": "harm", "under": "eye_read", "by": 5 }],
+      "hooks": { "onAttackHit": [{ "kind": "apply", "status": "eye_read", "duration": 3, "target": "enemy" }],
+        "onHarm": [{ "kind": "apply", "status": "eye_read", "duration": 3, "target": "enemy" }] }
+    },
+    "eye_read": { "name": "Read", "modifiers": { "resistances": { "all": -0.3 }, "bonusHealing": "0 - (3 + #level)" } },
+    "virtue_eye_twice": { "name": "Eye and Eye", "modifiers": { "toHit": 2, "criticalRangeIncrease": 2, "ignoreConcealment": true } },
+    "virtue_moon": {
+      "name": "Moon", "leans": [{ "to": "hinder", "when": "#theirShareOfHarm >= 40 || #theyMend > 0", "by": 10 }],
+      "hooks": { "onCombatStart": [{ "kind": "apply", "status": "moon_rising", "duration": 4, "target": "self" }] }
+    },
+    "moon_rising": { "name": "Rising",
+      "hooks": { "onExpire": [{ "kind": "apply", "status": "moon_risen", "duration": 99, "target": "self" }] } },
+    "moon_risen": { "name": "Risen", "modifiers": { "concealment": 20, "resistances": { "all": 0.15 } } },
+    "moon_unbalanced": { "name": "Unbalanced", "saveKind": "reflex", "modifiers": { "toHit": -4 } },
+    "virtue_moon_twice": { "name": "Moon and Moon", "modifiers": { "evasion": 3 } },
+    "virtue_tree_sun": { "name": "Tree and Sun", "leans": [{ "to": "shield", "when": "#theirLife <= 60", "by": 12 }] },
+    "virtue_sword_eye": { "name": "Sword and Eye", "leans": [{ "to": "harm", "when": "#theirLife <= 50", "under": "eye_read", "by": 8 }] },
+    "virtue_tree_moon": { "name": "Tree and Moon",
+      "hooks": { "onMissReceived": [{ "kind": "attack", "target": "enemy" }] } }
+  },
+  "abilities": [
+    { "id": "virtue_bulwark", "name": "Bulwark",
+      "effects": [{ "kind": "apply", "status": "guarded", "duration": 2, "target": "ally" },
+        { "kind": "apply", "status": "defending", "duration": 1, "target": "self" }] },
+    { "id": "virtue_mend", "name": "Mend", "cooldown": 1,
+      "effects": [{ "kind": "heal", "amount": { "kind": "deem", "expression": "1d4 + ceil(#maxHp / 5)" }, "target": "ally" }] },
+    { "id": "virtue_rekindle", "name": "Rekindle", "cooldown": 99,
+      "effects": [{ "kind": "revive", "amount": { "kind": "literal", "value": 1 }, "percent": 40, "target": "dead ally" }] },
+    { "id": "virtue_unbalance", "name": "Unbalance", "cooldown": 2,
+      "effects": [{ "kind": "attack", "target": "enemy" }, { "kind": "apply", "status": "moon_unbalanced", "duration": 2, "target": "enemy",
+        "save": { "kind": "reflex", "difficulty": { "kind": "deem", "expression": "14 + #level" } } }] },
+    { "id": "virtue_shelter", "name": "Shelter", "cooldown": 1,
+      "effects": [{ "kind": "heal", "amount": { "kind": "deem", "expression": "1d4 + ceil(#maxHp / 5)" }, "target": "ally" },
+        { "kind": "apply", "status": "guarded", "duration": 2, "target": "ally" }] },
+    { "id": "virtue_find_the_gap", "name": "Find the Gap", "cooldown": 1, "requires": { "status": "hidden", "orEnemy": ["eye_read"] },
+      "effects": [{ "kind": "attack", "target": "enemy", "toHit": 2, "unguarded": true },
+        { "kind": "damage", "amount": { "kind": "deem", "expression": "1d6 + ceil(#level / 2)" }, "damageType": "piercing",
+          "target": "enemy", "triggers": false }] }
+  ]
+}

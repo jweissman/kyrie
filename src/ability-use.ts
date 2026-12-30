@@ -215,7 +215,7 @@ export class AbilityUse {
   }
   // A blow aimed at one enemy who is guarded strikes the guard instead, while the guard stands and can act: who, if
   // anyone, stands in its way. What cannot touch the guard goes by them (a ray that harms the dead alone, past a living
-  // guard, to the corpse behind).
+  // guard, to the corpse behind), as does a blow whose striker cannot see them (OR-13633).
   static guard(ability: ArenaAbility, actor: Fighter, targetId: string, fighters: readonly Fighter[]):
     Fighter | undefined {
     if (Volley.burst(ability.effects, ability.area)) { return; }
@@ -225,7 +225,7 @@ export class AbilityUse {
     return target.statuses.filter(s => s.by && Conditions.of(s.id)?.guard)
       .map(s => fighters.find(f => f.id === s.by))
       .find(g => g && g.id !== target.id && g.hp > 0 && g.team === target.team
-        && !g.statuses.some(s => Effects.skips(s.id))
+        && !g.statuses.some(s => Effects.skips(s.id)) && Targeting.candidates('enemy', actor, [g]).length > 0
         && ability.effects.some(e => e.target === 'enemy' && Targeting.eligible(e, g)));
   }
   // One effect on one target (Ability.handleSingleEffect): whether it took hold fully, partly (halved by a save or a
@@ -281,6 +281,7 @@ export class AbilityUse {
     ShakingOff.mark(effect, target, actor, { expressions, castingLevel: context.castingLevel });
     // Orsino's onHeal: the healer's own statuses answer its healing (a healer marked for judgment burns).
     if (effect.kind === 'heal' && actor) { AbilityUse.hooks(actor, 'onHeal', target, context); }
+    if (harms && actor) { AbilityUse.hooks(actor, 'onHarm', target, context); }
     if (took === 'partial' && harms) {
       const hit = context.events.slice(start).find(e => e.type === 'damage');
       if (hit?.type === 'damage' && hit.modifiers) { hit.modifiers.halfSave = true; hit.rolled = rolled; }

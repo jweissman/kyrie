@@ -2963,6 +2963,7 @@
     "test/small/company-begun.test.ts": 1231,
     "test/virtue-ring.test.ts": 1753,
     "test/virtue-borne.test.ts": 1221,
+    "test/virtue-company.test.ts": 4600,
     "data/adventures/drumble/specs": 7917,
     "data/adventures/crowle/specs": 10138,
     "test/town-opened-twice.test.ts": 8738,

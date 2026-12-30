@@ -11,6 +11,7 @@ import type { BattleState, CombatEvent, Command, Fighter } from './model';
 import { FightTurn } from './fight-turn';
 import { HeavyBlow } from './heavy-blow';
 import { Holding } from './holding';
+import { Leanings } from './leanings';
 import { Quarry } from './quarry';
 import { Reckoned } from './reckoned';
 import { Summoning } from './summoning';
@@ -198,10 +199,11 @@ export class Tactics {
     const legal = powers.length ? powers : fought.length ? fought : all;
     // A creature's own powers (a ghoul's paralysing touch, a vampire's charm) are what makes it what it is: used when
     // they are ready, before a plain blow; their rest keeps them from every turn (see AbilityUse).
-    const known = new Reckoned(actor);
+    const known = new Reckoned(actor), leans = Leanings.of(actor);
     let best: Command | undefined, most = 0;
     for (const command of legal) {
-      const score = Tactics.score(state, command, known) + Tactics.own(known, command);
+      const score = Tactics.score(state, command, known) + Tactics.own(known, command)
+        + (leans.length ? Leanings.weigh(leans, state, command, known) : 0);
       if (!best || (score - most || Tactics.first(actor, best, command)) > 0) { best = command; most = score; }
     }
     if (!best) { throw new Error('No legal tactical command'); }

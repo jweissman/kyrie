@@ -22,12 +22,19 @@ export interface Hooks {
   onAttacked?: Effect[]; onMissReceived?: Effect[];
   // The holder's own moments: the fight beginning, this condition lapsing, its casting of an offensive spell.
   onCombatStart?: Effect[]; onExpire?: Effect[]; onOffensiveCasting?: Effect[]; onHeal?: Effect[];
+  // Its holder's harm done with no blow (a spell's, a technique's), to whoever took it, as onAttackHit is a blow's.
+  onHarm?: Effect[];
   // Answers to what a creature on the other side does, by Orsino's key (onEnemyMelee, onEnemyAttack, onEnemyCasting).
   reactions?: Record<string, Effect[]>;
 }
 export type HookKey = Exclude<keyof Hooks, 'reactions'>;
+// How a condition inclines its holder in choosing for itself (Leanings): toward an act of a kind, by so many of the
+// tactics' points (a plain blow is about ten), where the one it is aimed at is under a condition, or a Deem condition
+// holds of the two of them ("#theirLife <= 50").
+export interface Leaning { to: 'harm' | 'mend' | 'shield' | 'brace' | 'hinder'; by: number; under?: string; when?: string }
 export interface Condition {
   name: string; description: string; lifetime: 'persistent' | 'encounter'; modifiers: Modifiers; hooks?: Hooks;
+  leans?: readonly Leaning[];
   // Orsino's trigger: non-lethal damage of this kind makes the target save (DC 15) or gain the condition.
   trigger?: string;
   // The armour that turns it from its wearer, by what it is made of (metal turns a point, padding a bludgeon's shock):
