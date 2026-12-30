@@ -44,7 +44,7 @@ describe('a template linted by its file', () => {
   });
   it('is clean for the corpus\'s own, by their files', async () => {
     const files = ['wild/astray', 'deep/argument', 'deep/sites', 'scenes/sights', 'scenes/travellers']
-      .map(f => `data/generation/${f}.kyrt`);
+      .map(f => `data/generation/${f}.kyrt`).concat('data/generation/deep/shapes.json');
     expect(await KyrLint.run(files)).toEqual(Object.fromEntries(files.map(f => [f, []])));
   });
 });

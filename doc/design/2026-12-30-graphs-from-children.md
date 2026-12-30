@@ -1,7 +1,8 @@
 # Graphs from children (30 December 2026)
 
-For whoever builds OR-13782 or a place with it. A throwaway trial, to learn whether a Deem template can make a large place
-out of smaller ones: **it can, with no change to Deem.** Nothing of it is in the game yet.
+For whoever writes a place with it. A throwaway trial, to learn whether a Deem template can make a large place out of
+smaller ones: **it can, with no change to Deem.** What was then built (OR-13782) is [the words](#the-words-as-built) below;
+no floor in the game is drawn by it yet.
 
 ## What there was
 
@@ -44,12 +45,70 @@ the slowest. The solver there is (`GraphSolver.lay`) gave every one of the fifte
   and a table for the last step holds only what ends.
 - **Floors came out uneven,** 4 rooms to 14. A floor wants a least and a most, by drawing again or by what is left to spend.
 
-## What it has to have to be built
+## The words, as built
 
-- Ids from where a place stands in the whole (`floor2.court.left`), not a running number, so that a new option moves no
-  other draw (DR-013).
-- Ways with their minutes and kinds, one-way drops and barred doors, as `PlaceGraph` has them: one representation, and no
-  second map (DR-627).
-- Something to read a drawn one by: a tool that prints a floor's shape, and refuses one whose leader can be walked round
-  or whose cache cannot be come to.
-- What stands in a place is told by its role; what happens there is drawn apart from it (OR-13789).
+They are functions of a Deem expression (`src/topology/place-forms.ts`), given by `PlaceTemplates` when it is made. Each gives a form: its places, its ways, where
+it is come in by and where it goes on from.
+
+| Word | Makes |
+|---|---|
+| `place(role)` | one place |
+| `path(a, b, …)` | one after another |
+| `split(a, [x, y, …], b)` | parted and met again; `nihil` among them is the straight way |
+| `hub(middle, x, y, …)` | arms gone out to and come back from; it is gone on from by its middle |
+| `behind(door, a, b, key)` | `b` shut off from `a`; it is gone on from by `a` |
+| `down(going, a, b, …)` | floor over floor, `floor1`, `floor2` |
+| `back(going, a)` | a way from its end to its beginning: one way (`chute`), or opened from its end alone (`rope`, `ladder`) |
+| `gate(going, a, door, key)` | how it is gone on from, whatever comes next: the way down a floor has |
+| `way(going, x, y, a, door, key)` | one more way between two of its places, each said by its role or by where it stands |
+| `by(going, a)` | come to and gone along otherwise than at a walk |
+| `at(name, a)` | called by its author's name for where it stands |
+| `past(role, a)`, `kept(role, a, but)`, `rooms(least, most, a, but)` | what must hold of every draw |
+
+- **Goings:** `walk` (2 minutes), `long` (6), `chute` and `drop` (1, one way), `stairs`, `ladder`, `shaft` and `rope` (5). A
+  caller may give others.
+- **Doors:** `hidden` till it is found, `barred` till it is worked open, `locked` till its key is had. A key is the role of
+  the place where it is had (a key, a word, a lever), the nearest there is; or `'outside'`. A gate or way needs no door.
+- **Names.** A place's id is where it stands: `floor2.wing.left`. In a `path`, and at either end of a `split`, a part goes by
+  its role; one drawn by another template must be named there with `at`, and is refused if not. Arms, sides and floors are
+  named by which they are.
+- **What a template draws is its key `shape`;** `PlaceTemplates.draw(key, template, {depth})` gives the `PlaceGraph`, the
+  template's other keys as `told`, and why any draw before it was refused.
+
+```json
+"wing":  { ">_kind": "=lookup(wings, #left > 0 ? 'deep' : 'last')", ">_one": "=gen(#_kind, {left: #left - 1})",
+           ">shape": "=#_one.shape" },
+"court": { ">_sides": "=mapGenList(wing, [#left, #left], 'left')",
+           ">shape": "=split(place('court'), [#_sides[0].shape, #_sides[1].shape], place('hall'))" },
+"floor": { "_wing": "=gen(wing, {left: 2})",
+           "shape": "=gate('stairs', rooms(3, 9, kept('cache', past('leader', path(place('stair'), at('wing', #_wing.shape), behind('hidden', place('leader'), place('cache'))))), 'cache'), 'barred')" }
+```
+
+## What holds of every draw
+
+A draw that breaks one of these is refused and drawn again, up to 24 times; a template no draw of which will do is refused
+with every reason given (`src/topology/place-checks.ts`).
+
+- Every place can be come to, and from every place there is a way home, whatever keys were had on the way. So a fall onto a
+  floor wants a way that climbs again to where it was fallen from: `back('rope', down('drop', a, b))`. A `back` of the lower
+  floor's own climbs only to that floor's beginning, and is not enough.
+- No locked door has its key behind it, by itself or by way of another.
+- `past(role, a)`: neither the end of `a`, nor what comes after it, nor any floor below is come to but by that role's place,
+  or by a way that is hidden or goes one way.
+- `kept(role, a, but)`: a place of that role is in `a`, come to without going further down; and without passing the place of
+  the role `but`, where that is said.
+- `rooms(least, most, a, but)`: how many places `a` has, those of the role `but` left out.
+
+Refused before anything is drawn, by `bin/kyrie lint` too: a key without its `>` in a template that may stand inside itself,
+or a `_key` or `shape` that the template it is drawn in has worked out already. One that goes into itself without end is
+refused with its name.
+
+## What it does not do
+
+- A floor is come into at its beginning. Another people's floor broken into in its middle is written from its middle out,
+  `hub(middle, …)`, or given a second way in there with `way`.
+- Two places have one way between them, and a second is refused.
+- A door opened from outside is not checked to be told of before it is come to.
+- Deem draws in one stream, so a new row in a table may change what is drawn after it in the same place; it calls nothing
+  by another name.
+- Whether a form can be given positions (`GraphSolver.lay`) is asked when it is laid, not here.

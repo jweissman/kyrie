@@ -30,6 +30,7 @@ import { FateChainLint } from './fate-chain-lint';
 import { WorldAssembler } from '../world/world-assembler';
 import { RegionElements } from '../world/region-elements';
 import { SpeechLint } from './speech-lint';
+import { PlaceInheriting, type Tables, type Templates } from '../topology/place-inheriting';
 import { CoverageLint } from './coverage-lint';
 import { AdventureSpecLint } from './adventure-spec-lint';
 import { LintTarget } from './lint-target';
@@ -177,7 +178,7 @@ export class KyrLint {
   static async run(paths: string[]) {
     const results: Record<string, Finding[]> = paths.length ? {} : this.repository();
     for (const path of paths.length ? paths : this.campaigns()) {
-      if (path.endsWith('.kyrt')) { results[path] = this.template(path); continue; }
+      if (/\.kyrt$|^data\/generation\/.*\.json$/.test(path)) { results[path] = this.template(path); continue; }
       try { results[path] = await this.campaign(path); }
       catch (e) {
         results[path] = [{ level: 'error', check: 'load', where: path, message: (e instanceof Error ? e.message : String(e)).slice(0, 800) }];
@@ -186,10 +187,16 @@ export class KyrLint {
     return results;
   }
   // A template linted by its file (OR-8707): the land's chains, whose holes are typed, read as a world reads them, the
-  // first thing wrong said at the author's own line; any other by its grammar, whatever its holes stand for.
+  // first thing wrong said at the author's own line; any other by its grammar, whatever its holes stand for. One of
+  // Deem's, by what it would keep of the template it is drawn in (OR-13782).
   static template(path: string): Finding[] {
     try {
       const text = readFileSync(resolve(this.root, path), 'utf8');
+      if (path.endsWith('.json')) {
+        const { tables = {}, templates = {} } = JSON.parse(text) as { tables?: Tables; templates?: Templates };
+        return PlaceInheriting.wrong(tables, templates)
+          .map(message => ({ level: 'error', check: 'template', where: path, message: `${path}: ${message}` }));
+      }
       if (!/^>>\s*(stands|spawns|storied)\b/m.test(text)) { return TemplateLint.findings(path, text); }
       RegionElements.read(text, path);
       return [];
@@ -203,8 +210,10 @@ export class KyrLint {
   private static repository(): Record<string, Finding[]> {
     const parsed = this.parsed();
     return { vocabulary: this.vocabulary(parsed), names: this.names(),
-    // Every template of Kyr, by its grammar, at its own lines (OR-8707).
-    templates: this.walk(join(this.root, 'data'), f => f.endsWith('.kyrt')).flatMap(f => this.template(relative(this.root, f))),
+    // Every template of Kyr, by its grammar, at its own lines (OR-8707); and every one of Deem's.
+    templates: [...this.walk(join(this.root, 'data'), f => f.endsWith('.kyrt')),
+      ...this.walk(join(this.root, 'data/generation'), f => f.endsWith('.json'))]
+      .flatMap(f => this.template(relative(this.root, f))),
     sites: SiteKindLint.findings(SiteKindLint.read(this.root)),
     // Compound kinds named where generation draws a creature (OR-158), against the baseline that only shrinks.
     creatures: CompoundKindLint.run(this.root),
@@ -237,7 +246,7 @@ export class KyrLint {
     }
     return results;
   }
-  static readonly usage = ['kyrie lint [<file>...] [--errors] [--verbose]   the files named (campaigns; an adventure, or a file of it; templates, .kyrt), or everything',
+  static readonly usage = ['kyrie lint [<file>...] [--errors] [--verbose]   the files named (campaigns; an adventure, or a file of it; templates, .kyrt, or .json of data/generation), or everything',
     'kyrie lint --world <seed>...                     generated worlds drawn from their seeds',
     'kyrie lint --inventory | --exports               what the corpus declares; every module\'s exports and roles'].join('\n');
   static async main(args: string[]): Promise<number> {
