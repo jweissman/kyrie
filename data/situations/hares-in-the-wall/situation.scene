@@ -19,7 +19,7 @@ you are gone on: not at(you, home) and not threatened(you)
 you have looked: looked(asker)
 you have gone by: refused(asker)
 it is thought over: looked(asker) and not over(asker) and travelsWith(asker, you) and favourDue(asker)
-it is not let be: not looked(asker) and not over(asker) and travelsWith(asker, you) and favourDue(asker)
+it is not let be: not looked(asker) and not refused(asker) and not over(asker) and travelsWith(asker, you) and favourDue(asker)
 it is over: over(asker)
 it is settled: looked(asker) or refused(asker) or over(asker)
 ---
