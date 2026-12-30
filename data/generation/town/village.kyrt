@@ -370,7 +370,7 @@
   }
   Rule {id}_minded when been(party, {t}_crypt) and together({id}, party) once { Assert willing({id}, party). }
   Initially Set hire({id}) to 8.
-  Entity {id}_told: fact "'For a fighter, {she}, at the wood's edge.'".
+  Entity {id}_told: fact "'For a fighter, {she}, at the wood's edge, once you have been down there.'".
 --- warrior bellows 1 if smithy
 >> called the smith's striker
   Person {id} "{he}" at {from} { Role "a big man working the smith's bellows". Ancestry human. Calling warrior. Level 1. Peaceable. Manner proud. Pronouns he.
@@ -401,7 +401,7 @@
   }
   Rule {id}_minded when been(party, {t}_crypt) and together({id}, party) once { Assert willing({id}, party). }
   Initially Set hire({id}) to 0.
-  Entity {id}_told: fact "'For a healer, {she}, at the gate.'".
+  Entity {id}_told: fact "'For a healer, {she}, at the gate, once you have been down there.'".
 --- thief eggs 1 if shop
 >> called a juggler
   Person {id} "{she}" at {from} { Role "a young woman juggling three of {merchant}'s eggs". Ancestry human. Calling thief. Level 1. Peaceable. Manner cheerful. Pronouns she.
@@ -448,7 +448,7 @@
   }
   Rule {id}_minded when been(party, {t}_crypt) and together({id}, party) once { Assert willing({id}, party). }
   Initially Set hire({id}) to 0.
-  Entity {id}_told: fact "'For spells, {she}, in the church.'".
+  Entity {id}_told: fact "'For spells, {she}, in the church, once you have been down there.'".
 // Their hours (OR-13291): each has a place, and the hours from which and until which they stand there; the rest of the day
 // they are elsewhere. Somebody spoken to, following or told to wait stays, and one hired is in no place and so keeps
 // no hours. The night's go on past midnight, to the 29th hour. And whoever keeps a place says who is about: the four

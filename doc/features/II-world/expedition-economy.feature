@@ -727,6 +727,17 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
       taken on by the 10th press is OR-13289's
     When: M22-beta, World
 
+  @OR-13625 @P2 @defect
+  Scenario: Whoever says who would come along says of whom it is only once the company has been down
+    Wanted: Clovis named a healer at the gate, twenty minutes there and back, and the healer said to go down under the
+      church first and then ask; "she might have said they come only after" | careful-reader-v3-17, 29 December
+    Spec: test/village-folk.test.ts
+    In: the people of the village a life begins in
+    Test: who keep a place are asked who would come along, for news and to trade, and say where one of each calling is
+    Status: closed (29 Dec, told-true-1229): a healer, a fighter and a scholar who come only once the company has been
+      down are named so by whoever says who would come along
+    When: M22-beta, World
+
   @OR-13292 @P2 @requirement
   Scenario: The trader at the gate buys whatever was found
     Wanted: One buyer at the village gate takes every kind of find, all of it in one press with the count and the coin on the
