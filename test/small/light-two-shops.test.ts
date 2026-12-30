@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'bun:test';
+import { Pursuit } from '../../src/session/pursuit';
+import { Played } from '../support/played';
 import { Tiny } from '../support/tiny';
 
 // An aim whose way goes into the dark, nothing to see by, and two shops in the town that sell a light (OR-12551).
@@ -37,8 +39,9 @@ class Shops {
     const t = await Tiny.start(town(coin, more), { horizon: ['services', 'exploring', ...packages],
       party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior', outfit: 'own' }] });
     for (const way of ['track,t__mouth', 'timber,t__adit', 'timber,t__mouth', 'track,t__green']) {
-      await t.perform(`go(t__${way})`);
-      t.follow();
+      // The page is asked for once, at home: drawn at each step and again with the aim let go, it was most of the time.
+      await Played.leg(t.session, `go(t__${way})`);
+      Pursuit.follow(t.campaign);
     }
     t.follow('lift');
     return t;

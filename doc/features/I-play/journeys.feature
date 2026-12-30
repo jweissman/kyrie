@@ -190,3 +190,8 @@ Feature: Journeys over known ways
     Status: closed (29 Dec, played-pages-1229): the journey held is that way, its words, its command and what it risks,
       wherever the place offers it (Offers.nextDoor); it had been so only where the way was led with (OR-12917)
     When: M22-beta, Game
+
+  Scenario: A light gone out on a journey is followed by the next the company carries, and the journey goes on
+    Spec: test/small/light-on-the-way.test.ts
+    In: a light gone out on a journey
+    Test: is followed by the next the company carries, lit on the way and told, and the journey goes on
