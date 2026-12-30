@@ -3188,6 +3188,7 @@
     "test/melded-gear.test.ts": 5520,
     "test/foreboding-counted.test.ts": 1200,
     "test/installed-places.test.ts": 2330,
-    "test/one-cast.test.ts": 8700
+    "test/one-cast.test.ts": 8700,
+    "test/one-cast-led.test.ts": 3500
   }
 }

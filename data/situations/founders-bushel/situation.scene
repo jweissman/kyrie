@@ -47,6 +47,7 @@ the ninth farm is kept: able(ninth) and (at(ninth, forge) or at(ninth, home))
 {ninth} is dead: dead(ninth)
 {ninth} is gone: not dead(ninth) and at(ninth, ?p) and not at(ninth, forge) and not at(ninth, home)
 {ninth} is in the church: at(ninth, home)
+you are told where {ninth} works: toldWhere(you, ninth, forge)
 it is the hour for paying: hour(clock) >= 8 and hour(clock) < 11
 {keeper} has a bed for you: onTheHouse(keeper, you)
 // Nobody leaves a barrow half seen to talk of a corn-measure: the two aims are the village's, and wait for it.
@@ -60,7 +61,9 @@ THE FARMER: the woman with the sack, a farm woman (nowhere)
 ## Aims
 tell_keeper: Tell {keeper} how much the founder's bushel holds.; when you know it is short and you have heard of the seed and the founder is praised and nothing here means you harm; until {keeper} knows it is short; toward keeper by home
 ask_farmer: Ask the woman with the sack what the founder gave her farm.; when {keeper} knows it is short and the farms have begun to pay and the founder is praised and the woman is there and nothing here means you harm; until the woman knows it is short; toward farmer by home
-ask_ninth: Ask {ninth} what the founder gave the ninth farm.; when {keeper} knows it is short and the farms have begun to pay and the founder is praised and the ninth farm is kept and nothing here means you harm; until {ninth} knows it is short; toward ninth
+// Whose the ninth farm is, and where they work, is the keeper's to say.
+ask_who: Hear from {keeper} which farm is still to pay in.; when {keeper} knows it is short and the farms have begun to pay and the founder is praised and the ninth farm is kept and not you are told where {ninth} works and not {ninth} knows it is short and nothing here means you harm; until you are told where {ninth} works; toward keeper by home
+ask_ninth: Ask {ninth} what the founder gave the ninth farm.; when {keeper} knows it is short and the farms have begun to pay and the founder is praised and the ninth farm is kept and you are told where {ninth} works and nothing here means you harm; until {ninth} knows it is short; toward ninth
 ---
 SCENE THE NINTH SACK at home
 [as sign] [when {ninth} is in the church and the founder is praised] *{ninth} has come in with the ninth farm's sack.*
@@ -72,6 +75,10 @@ SCENE IN THE CHURCH at home when {keeper} is there
     KEEPER (says {keeper}). They tell me {trader} filled the founder's bushel. I should have liked to see that.
 * when {keeper} knows it is short and the farms have begun to pay and the founder is praised and {ninth} is at the forge and {ninth} stands owing: [id kept_away]
     KEEPER (says {keeper}). {ninth} has the ninth farm, and has not come in here since the last keeper went. Ask at the forge.
+    (you are told where {ninth} works)
+* when {keeper} knows it is short and the farms have begun to pay and the founder is praised and the ninth farm is kept and not {ninth} stands owing and not you are told where {ninth} works: [id brings_it]
+    KEEPER (says {keeper}). {ninth} has the ninth farm, and brings its sack in of a morning. After that, ask at the forge.
+    (you are told where {ninth} works)
 * when {keeper} knows it is short and the farms have begun to pay and the founder is praised and {ninth} is dead: [id nobody_left]
     KEEPER (says {keeper}). {ninth} is dead, and nobody pays for the ninth farm. Another will be in by daylight. Ask her.
 * when {keeper} knows it is short and the farms have begun to pay and the founder is praised and {ninth} is gone: [id sent_another]

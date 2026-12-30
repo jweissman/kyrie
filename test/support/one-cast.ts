@@ -1,6 +1,7 @@
 import { ModuleWriter } from 'kyr-lang';
 import { KyrTemplates } from '../../src/world/kyr-template';
 import { Village } from '../../src/world/village';
+import { Pursuit } from '../../src/session/pursuit';
 import { Tiny } from './tiny';
 
 // The village's three stories over one set of people (OR-13623; doc/design/2026-12-30-three-stories-one-cast.md), in a
@@ -72,6 +73,7 @@ export class OneCast {
     await t.play(...steps);
     return t.journey.taken.slice(from).map(x => x.told ?? '').join(' ');
   }
+  static follow(t: Tiny, aim: string): void { Pursuit.follow(t.campaign, aim); t.look(); }
   static offers(t: Tiny): string[] { return t.journey.choices().map(c => c.label); }
   static holds(t: Tiny, name: string, ...args: string[]): boolean {
     return t.world.test(ModuleWriter.call(name, ...args));

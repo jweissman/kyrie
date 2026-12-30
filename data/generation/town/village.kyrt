@@ -79,7 +79,7 @@
   Entity {t}_word: fact "{{t}_smith} promised {{t}_innkeeper} to go to the fallen stones with the last keeper.".
   Initially Assert doneBy({t}_word, {t}_smith). Initially Assert doneTo({t}_word, {t}_innkeeper). Initially Set doneAgo({t}_word) to 1100.
   Initially Assert witnessed({t}_priest, {t}_word). Initially Assert owedFor({t}_word).
-  Relation {t}_out_below(group). Measure {t}_homes(group).
+  Relation {t}_out_below(group) private. Measure {t}_homes(group) private.
   Rule {t}_gone_below when not {t}_out_below(party) and (at(party, {t}_crypt_bones) or at(party, {w})) { Assert {t}_out_below(party). }
   Rule {t}_come_home when {t}_out_below(party) and at(party, {t}_green) { Retract {t}_out_below(party). Increase {t}_homes(party) by 1. }
   Stage {t}_unkept "the word not kept" of unkept-word at {t}_smithy when {t}_homes(party) >= 2 {
@@ -361,8 +361,7 @@
 // What the village has always said of it, and what it holds (data/situations/founders-bushel): no part of the world until
 // somebody carries it up.
   Stage {t}_bushel "the founder's bushel" of founders-bushel at {t}_shrine when carries(party, {t}_crypt_a) {
-    shop bound to {t}_shop. keeper bound to {t}_priest. trader bound to {t}_merchant. bushel bound to {t}_crypt_a.
-    ninth bound to {t}_smith. forge bound to {t}_smithy.
+    shop bound to {t}_shop. keeper bound to {t}_priest. trader bound to {t}_merchant. bushel bound to {t}_crypt_a.{!ninth}
   }
 // ---- Those who would come along (OR-13291): each of the four basic callings three times over, each of the three at a
 // place and in a part of the day of their own (src/world/village-folk.ts chooses which), and otherwise elsewhere, at work or asleep.
