@@ -15,8 +15,8 @@ interface Said { error?: string; offer?: unknown }
 // (SteadyReckoning), so that a night's runner is set aside, and what else it was doing: a median moved by a tenth or
 // two from one run to the next of one tree. The milliseconds are in the note. began: what the same acts read at the
 // revision's first commit (e60e5d0bfa, 20 December), by this file in that tree: the middle of fifteen runs on three of
-// CI's runners, in turn with the tree of 29 December, which read 1.81, 1.74 and 2.22. A baseline is taken again whenever
-// a night is taken in, and so can creep; this never is, and the note says how far from it the acts now stand.
+// CI's runners, in turn with the tree of 29 December, which read 1.81, 1.74 and 2.22. A baseline is taken again as a
+// night is taken in, and so can creep; this never is, and the note says how far from it the acts now stand.
 export class SameActs {
   static readonly labels: Record<Same, string> = { sameWait: 'waits, no aim', sameAimed: 'waits, an aim followed',
     sameWalk: 'steps' };
