@@ -71,7 +71,8 @@ export class Kept {
     return kept.live();
   }
   // What is played since the last point kept or resumed before it is worth keeping, in milliseconds: a checkpoint is
-  // some 100 ms to take and 150 to resume (quittance's 212 specs: 346 s afresh, 319 kept at 1.5 s, 312 at 0.3 s).
+  // some 100 ms to take and 150 to resume (quittance's 212 specs: 346 s afresh, 319 kept at 1.5 s, 312 at 0.3 s; two of
+  // Ombra's files, 168 s kept at every play, 103 at 0.25 s, 85 at this).
   static worth = 1000;
   private forced?: 'pass' | 'fail';
   private since = 0;
@@ -114,26 +115,25 @@ export class Kept {
     this.key = this.at(steps, steps.length); this.left = this.journey.campaign.world;
     return this.journey;
   }
-  // The steps played, from where the longest of their beginnings was played before, if it was; kept again after any
-  // step that took a while (a wait of days, a long walk) and at the end.
+  // The steps played, from where the longest of their beginnings was played before, if it was; kept again once what was
+  // played since the last point kept is worth it (OR-13824: it had been kept at the end of every play, and a walk of
+  // two hundred steps, a play each, paid for two hundred checkpoints that nothing resumed: a minute of its 70 s).
   async play(...steps: string[]): Promise<Journey> {
     if (this.journey.campaign.world !== this.left) { this.key = `${this.key}|${Math.random()}`; }
     let from = 0;
     for (let n = steps.length; n > 0 && !from; n--) {
       const again = Kept.resumed(this.at(steps, n));
-      if (again) { again.pagesAre(this.journey.pagesKept); this.journey = again; from = n; }
+      if (again) { again.pagesAre(this.journey.pagesKept); this.journey = again; from = n; this.since = 0; }
     }
     for (let i = from; i < steps.length; i++) {
       const began = performance.now();
       await this.journey.play(steps[i]!);
-      const last = i === steps.length - 1;
-      if (last || performance.now() - began > Kept.slow) { Kept.keep(this.at(steps, i + 1), this.journey); }
+      this.since += performance.now() - began;
+      if (this.since >= Kept.worth) { Kept.keep(this.at(steps, i + 1), this.journey); this.since = 0; }
     }
     this.key = this.at(steps, steps.length); this.left = this.journey.campaign.world;
     return this.journey;
   }
-  // A step slower than this is worth keeping where it leaves the game, in milliseconds.
-  static slow = 250;
   // A journey that reads its pages only as they are told keeps and resumes its own: its steps' pages were never built,
   // and one that keeps its pages could not read them (StepPage).
   private at(steps: string[], n: number): string {
