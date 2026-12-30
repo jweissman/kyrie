@@ -300,7 +300,9 @@ export class HeldLead {
     const story = Stories.at(campaign, screen.place.id), of = pull?.aim && Undertakings.story(pull.aim);
     // So too at an open story of the country's own (Processes.troubles): come out to somebody about their trouble, a
     // life had been led off from their door to the town's next errand, and nobody spoken to (OR-11113).
-    const { places: open } = Processes.troubles(campaign, screen.place.id, story);
+    // Asked only where it could put one row before another: they are worked out of every rule there is.
+    const open = pull || HeldActs.led(at.acts).length ? Processes.troubles(campaign, screen.place.id, story).places
+      : new Set<string>();
     const acts = story ? HeldActs.within(at.acts, to => Stories.at(campaign, to) === story)
       : open.size ? HeldActs.within(at.acts, to => open.has(to)) : at.acts;
     const elsewhere = story ? !!of && of !== story
