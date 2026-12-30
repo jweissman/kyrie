@@ -4399,6 +4399,14 @@ or in the fight.
 
 Source: asks/2026-12-29-srd-roundout.md. Adds to DR-603 and DR-604. Capability: I-play/fights.feature.
 
+### DR-607 · A borrowed body keeps its gear · 2026-12-29 · active
+
+The seven animal bodies keep their packs and training. Until they have hands again,
+another companion must work the lock, handle tools or dress a wound. They can receive
+care and keep their natural gifts. Dragon form retains the use of gear.
+
+Source: asks/2026-12-29-srd-hands.md. Adds to DR-604. Capability: III-simulation/spell-anatomy.feature. Rows: OR-9878.
+
 ## Done
 
 Met and closed; kept as one line each for the record.

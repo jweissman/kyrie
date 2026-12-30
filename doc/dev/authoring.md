@@ -369,7 +369,7 @@ one part's forms; `data/openings/oubliette/opening.scene` is the fullest example
    you)`, `(+30 gold)`, `(pay Widow Arkle 6 gold)`. A choice is named by its label, so other words make it another act:
    one that something reads (`done(<act>)`) says its own name, `[id slip_out; once; …]`, and is refused until it does.
    A check asks one of these: astronomy, brawn, climbing, concentration, deception, digging, insight, intimidation,
-   lockwork, lore, mathematics, mending, perception, performance, persuasion, rites, stealth, trapwork, tumbling,
+   jumping, lockwork, lore, mathematics, mending, perception, performance, persuasion, rites, stealth, trapwork, tumbling,
    wayfinding, woodcraft (or a capability of your module's own).
    A difficulty has one number in all the module's pages: `against his pride 14` in one choice and `against his pride 15`
    in another is refused, and the second wants words of its own (`against his temper 15`).

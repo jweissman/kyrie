@@ -17,6 +17,11 @@ export interface Bearing {
 // Who in a company can bring a skill to bear: a living, acting member whose background, class or equipped item
 // grants it. Each grant is declared on the granting entry in the catalog.
 export class PartyCapabilities {
+  // Work that requires fine manipulation even for a trained companion.
+  private static readonly manual = ['lockwork', 'trapwork', 'mending', 'cooking'];
+  static canAttempt(c: Creature, id: string): boolean {
+    return !this.manual.includes(id) || !Conditions.breed(c.state.conditions);
+  }
   // A member with an eye for searching (Orsino's check taken at 10) finds what would otherwise need a skill.
   static readonly keen = 'perception';
   // How keenly the company watches (Searching.watch).
@@ -33,6 +38,7 @@ export class PartyCapabilities {
   // ordinary thing in their hands (the owner, 7 November: tools enable tasks; they don't grant expertise).
   static skilled(catalog: ItemCatalog, id: string, c: Creature, at: PerkContext = {}): boolean {
     if (!this.up(c)) { return this.unheld(id, c); }
+    if (!this.canAttempt(c, id)) { return false; }
     return this.knows(id, c)
       || this.available(c).some(i => this.lends(catalog, i, id))
       || c.state.conditions.some(s => Conditions.of(s.id)?.grants?.includes(id))
@@ -45,7 +51,7 @@ export class PartyCapabilities {
   // The thing a companion carries that helps them at a skill's checks: an ordinary thing whose use it is, for anyone
   // (pitons, for a climb); a professional's tool, only for one skilled in it (thieves' tools, for a lock).
   static tool(catalog: ItemCatalog, id: string, c: Creature, at: PerkContext = {}): string | undefined {
-    if (!this.up(c)) { return undefined; }
+    if (!this.up(c) || Conditions.breed(c.state.conditions)) { return undefined; }
     const tooled = this.carried(catalog, c).find(i => catalog.get(i.definition).tool?.includes(id));
     return this.aid(catalog, id, c) ?? (tooled && this.skilled(catalog, id, c, at) ? tooled.definition : undefined);
   }
@@ -54,7 +60,7 @@ export class PartyCapabilities {
       const searcher = Searching.searcher(creatures, at);
       return searcher && this.brings(catalog, id, searcher, at) ? [searcher] : [];
     }
-    const alive = creatures.filter(c => c.state.hp > 0 && !c.state.conditions.some(s => Conditions.skips(s.id)));
+    const alive = creatures.filter(c => this.up(c) && this.canAttempt(c, id));
     const trained = alive.find(c => this.trained(id, c));
     if (trained) { return [trained]; }
     const specialist = alive.find(c => this.available(c).some(i => this.lends(catalog, i, id))
@@ -80,7 +86,11 @@ export class PartyCapabilities {
       for (const id of condition?.grants ?? []) { skills.add(id); if (this.burns(condition, c)) { unheld.add(id); } }
     }
     if (!up) { return { up, skills: new Set(), aids, unheld }; }
-    this.training(catalog, c, skills, aids);
+    const melded = Conditions.breed(c.state.conditions);
+    this.training(catalog, c, skills, melded ? undefined : aids);
+    if (melded) {
+      for (const skill of this.manual) { skills.delete(skill); }
+    }
     return { up, skills, aids, unheld };
   }
   // The skills carried into combat. Conditions can change during a turn and are read at the check itself.
@@ -120,6 +130,7 @@ export class PartyCapabilities {
   }
   // An ordinary thing a companion carries whose direct use is the skill's (a ladder, for a climb).
   private static aid(catalog: ItemCatalog, id: string, c: Creature): string | undefined {
+    if (Conditions.breed(c.state.conditions)) { return; }
     return this.carried(catalog, c).find(i => catalog.get(i.definition).aids?.includes(id))?.definition;
   }
   // What is to hand: worn, or carried if it is not a thing to wear.

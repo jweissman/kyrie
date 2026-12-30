@@ -97,7 +97,8 @@ export class Checks {
   static maker(catalog: ItemCatalog, creatures: readonly Creature[], skill: string,
     at?: Attribute | { rests?: Attribute; difficulty?: number })
     : Creature | undefined {
-    const able = creatures.filter(c => c.state.hp > 0 && !c.state.conditions.some(s => Conditions.skips(s.id)));
+    const able = creatures.filter(c => c.state.hp > 0 && PartyCapabilities.canAttempt(c, skill)
+      && !c.state.conditions.some(s => Conditions.skips(s.id)));
     const proof = able.find(c => this.automatic(c, skill));
     if (proof) { return proof; }
     const basis = typeof at === 'string' ? { rests: at, difficulty: 30 } : { difficulty: 30, ...at };

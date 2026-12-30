@@ -67,7 +67,7 @@ const silent = ['canTrain', 'relieves', 'untilTurn', 'dice', 'watch', 'untilDark
   'price', 'goodsPrice', 'itemKind', 'thanksPriced', 'thanksPricedItem', 'withheld', 'objected', 'searched', 'stage',
   'stageDue', 'tolerates', 'peaceable', 'receipt', 'addressed', 'acquainted', 'greeted', 'been', 'tookWay', 'stoodAt',
   'arrivedAt', 'toldMatter', 'toldBy', 'learnedFrom', 'readIn', 'writtenIn', 'warned', 'dark', 'unlit', 'persona',
-  'keeps', 'able', 'awake',
+  'keeps', 'able', 'awake', 'gearMelded',
   // Who else stood by as the company struck a band (Witnesses, OR-11928): what they make of it is told as they act.
   'witnessedAttack',
   // An element let loose where it was (elements.kyr, Exposure): the blow or the spell that did it is told, and whatever

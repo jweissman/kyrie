@@ -47,7 +47,7 @@ export class CreatureFacts {
   static readonly written = ['capable', 'memberOf', 'companion', 'awake', 'needsCare', 'ownedItem', 'wearing', 'proficient', 'canTrain',
     'treatable', 'relieves', 'canCast', 'able', 'dead', 'quantity', 'swappable', 'company', 'improvable', 'learnable',
     'brings', 'featOpen', 'perkOpen', 'holdsPerk', 'skillOpen', 'temperament', 'fallen', 'slain', 'sorelyHurt', 'craft', 'spellUses', 'spellMinutes', 'levelOf', 'hasCalling', 'learned', 'levelDrained',
-    'hasAncestry', 'earned', 'keenness', 'persona'];
+    'hasAncestry', 'earned', 'keenness', 'persona', 'gearMelded'];
   static readonly crafts = ['wild', 'roads', 'mechanisms', 'shadows', 'healing', 'faith', 'learning', 'earth', 'arms',
     'water', 'stage', 'trade', 'court', 'margins'];
   // Every relation or measure a projection writes or reads besides the creatures (see Projection).
@@ -247,7 +247,7 @@ export class CreatureFacts {
       // company with nothing wrong but a lit torch: M21's playability list, PL-09).
       ['needsCare', hp < max || conditions.some(k => !ConditionSense.helps(k.id))],
       // And sorely hurt: what is worth an hour of somebody's care wherever they stand (roles.kyr).
-      ['sorelyHurt', hp > 0 && ConditionSense.sorely(hp, max)], ['fallen', hp === 0],
+      ['sorelyHurt', hp > 0 && ConditionSense.sorely(hp, max)], ['fallen', hp === 0], ['gearMelded', !!ConditionSense.breed(conditions)],
       // Wounds bound, or a try at binding them, hold only while they lie there (care.kyr's bind_wounds).
       ...hp > 0 ? [['woundsBound', false], ['bindingTried', false]] as [string, boolean][] : [],
       ['levelDrained', !!LevelDrain.levels(conditions)], ['slain', hp === 0 && conditions.some(s => s.id === 'slain')]];

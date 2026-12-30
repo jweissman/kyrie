@@ -63,6 +63,9 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
   per unwilling creature. Mass Endurance counts a resisting creature against its limit. The four alignment auras
   protect the caster’s rank (DR-552).
 
+- **A mouse keeps its pack** (DR-607). Another companion can pick the lock or tend a
+  wound during an animal transformation. The sheet shows usable skills and adjustments
+  to combat rolls.
 - **Celerity and Shapechange** (DR-606). Faerie Charm no longer costs a second turn
   after Celerity. A melded staff loses its spell on the sheet until it returns to hand.
   Whelming Blast names its dice and their limit in the spell preview.

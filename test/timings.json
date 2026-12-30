@@ -887,6 +887,7 @@
     "test/matrix-walk.test.ts": 135121,
     "test/mechanical-meaning.test.ts": 2411,
     "test/mechanics-text.test.ts": 1456,
+    "test/melded-gear.test.ts": 5520,
     "test/menagerie.test.ts": 1126,
     "test/menu-siblings.test.ts": 787,
     "test/menu-tree.test.ts": 124431,

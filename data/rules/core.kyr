@@ -9,6 +9,9 @@ Module world_core "Bodies, places, time and the shared catalog" {
   // What kind of thing an item is while in a state of its own, where its author says (State keen "…" is longsword/fine):
   // its kind follows its state (OR-10601), and all that reads the kind with it.
   Relation stateKind(item, condition, itemkind).
+  // A borrowed animal body keeps its possessions until it can handle them again.
+  Relation gearMelded(member).
+  Query canHandle(m: member) means awake(m) and not gearMelded(m).
   Relation ownedItem(item, member). Relation knows(group, fact). Relation hostile(group, group).
   // A part of a town (the green, the market, the waterside): the places in it, and the one it is walked to (see
   // data/generation/town/quarters.json). A place keeps its containment; a quarter is only where it lies.
