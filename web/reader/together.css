@@ -81,7 +81,8 @@
    and their feet let go into the page's own dark, no ground laid under them. --head: where the name begins, as frame.css
    sets it over two ways in. They stand on it, at the breast, as large as the room over it has for the highest head with
    dark above it, and as the page is wide for all of them (--span); their feet are gone before New Game begins, and
-   where the name is they are dim enough to be read over. Nobody is let go at a side: who stands at an end is whole there
+   where the name is they are dim enough to be read over; gone by the foot of the picture itself, which on a phone ends
+   before the name does. Nobody is let go at a side: who stands at an end is whole there
    (Spread), and where a picture is cut a neighbour stands before it (Stances). ---- */
 .title-company { --half: calc((var(--title-name) * 1.1 + var(--title-gap) + var(--title-way) * 2) / 2);
   --head: calc(50vh - var(--half)); position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
@@ -90,7 +91,8 @@
   --breast: calc(var(--fig) * .72); --row: calc(var(--breast) + var(--title-name) * 1.1 + var(--title-gap) * .8);
   position: absolute; left: 0; right: 0; top: calc(var(--head) - var(--breast)); overflow: visible; background: none;
   mask-image: linear-gradient(180deg, transparent, #000 5%, #000 calc(var(--fig) * .58), rgb(0 0 0 / .68) var(--breast),
-    rgb(0 0 0 / .26) calc(var(--breast) + var(--title-name) * .6), transparent); }
+    rgb(0 0 0 / .26) min(calc(var(--breast) + var(--title-name) * .6), calc(var(--fig) * .92)),
+    transparent min(100%, calc(var(--fig) * 1.07))); }
 .title-company .together::after { display: none; }
 /* Each picture whole from its top, where the tallest hat is. */
 .title-company .together .fighter .face img { top: 0; }
