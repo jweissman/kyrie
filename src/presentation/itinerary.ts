@@ -41,9 +41,8 @@ export interface Itinerary { id: string; to: string; name: string; legs: Leg[]; 
 
 type Destination = NonNullable<Screen['destinations']>[number];
 // Which places a list of journeys keeps (only), and how each is laid (lay: a plan, where none is said).
-// aimed: the places of the aims, which lead the list, where whoever asks has them (Itineraries.aims).
 export interface Laying { only?: (id: string, ways?: readonly Call[]) => boolean;
-  lay?: (id: string) => Itinerary | undefined; aimed?: ReturnType<typeof Undertakings.aimed> }
+  lay?: (id: string) => Itinerary | undefined }
 // What journeys are kept from one world to the next by (Itineraries.kept).
 interface Keeping { names?: Map<string, Entity>; region?: RegionChart | undefined; key: string; also?: string }
 
@@ -185,7 +184,8 @@ export class Itineraries {
   // settlements and sites it has been to or been told of, and the edges of the country where a road goes on. These
   // are the leads a place offers to set out for; the towns the known roads go to besides are `roads`.
   // Only those `on.only` keeps, each laid by `on.lay` (a plan, unless said otherwise: see aimed).
-  static destinations(campaign: CampaignView, on: Laying = {}): Itinerary[] {
+  // aimed: the places of the aims, which lead the list.
+  static destinations(campaign: CampaignView, on: Laying = {}, aimed = Undertakings.aimed(campaign)): Itinerary[] {
     const actor = campaign.playerActor!, world = campaign.world, entities = campaign.module.entities;
     const told = [...this.country(campaign).told];
     const visited = VisitedPlaces.of(campaign, actor), byId = this.byId(campaign);
@@ -202,7 +202,7 @@ export class Itineraries {
       && !this.inside(byId, { here, id, ways, entities }) && (told.includes(id) || this.worth(byId.get(id))));
     const plans = [...new Set(kept.map(id => SiteScale.door(byId, { id, ways, entities }) ?? id))]
       .flatMap(id => { const p = lay(id); return p && (p.legs.length > 1 || p.toward || p.beyond) ? [p] : []; });
-    const toward = { ...on.aimed ?? Undertakings.aimed(campaign), told, visited };
+    const toward = { ...aimed, told, visited };
     plans.sort((a, b) => this.rank(byId, toward, a.id) - this.rank(byId, toward, b.id) || this.nearer(a, b));
     // A door someone told of and the ruin gone into behind it are one place, not two: the ruin, whose way goes by its
     // door, is left out ("Riwustagn" was offered twice, back in town: play 7; a lone tower's foot and the keep gone
@@ -296,7 +296,7 @@ export class Itineraries {
     const laid = whole ?? FrameLeads.laying(KnownWays.reached(campaign, at), {
       roams: this.roams.bind(this, campaign), plan: this.plan.bind(this, campaign) });
     const drawn = this.drawn(screen.region), aimed = this.aims(campaign);
-    const leads = drawn ? this.destinations(campaign, { ...laid, aimed }) : [];
+    const leads = drawn ? this.destinations(campaign, laid, aimed) : [];
     const roads = drawn && (whole || Surfaces.has(screen, 'the_map')) ? this.roads(campaign, leads, laid) : [];
     const all = drawn ? this.lists(campaign, { at, names, leads, roads, region: screen.region })
       : { destinations: screen.destinations ?? [], roads: screen.roads ?? [] };
@@ -356,7 +356,7 @@ export class Itineraries {
     const { at, inside } = this.standing(campaign), around = this.around(campaign);
     const leaving = { module: campaign.module, from: at };
     const aim = this.drawn(region) && !inside ? this.aimed(campaign, at) : undefined;
-    const leads = inside ? [] : this.destinations(campaign, { ...aim, aimed: this.aims(campaign) });
+    const leads = inside ? [] : this.destinations(campaign, aim, this.aims(campaign));
     const lists = inside ? { destinations: [], roads: [] }
       : this.lists(campaign, { at, names, leads, region, ...aim ? { roads: this.roads(campaign, leads, aim) } : {} });
     // And the ways down the company has made sure, from above ground in the town (Descents).

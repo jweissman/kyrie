@@ -61,9 +61,11 @@ export interface CampaignState {
   resume?: SetAside;
 }
 // Aims set aside, the latest last; and of each that waited then on more than the company was, where that was reckoned
-// from, how many the company were, and whether whoever would go along asked more than they had; or the act of its own
-// that had failed there until it was worth no other try, by its id and its row's words (AimAgain).
-export interface Waited { from: string; hands: number; dear?: true; tried?: { act: string; label: string } }
+// from, how many the company were, whether whoever would go along asked more than they had, and the room whose keeper
+// held it, where one did; or the act of its own that had failed there until it was worth no other try, by its id and
+// its row's words (AimAgain).
+export interface Waited { from: string; hands: number; dear?: true; room?: string;
+  tried?: { act: string; label: string } }
 export interface SetAside { aside?: string[]; waited?: Record<string, Waited> }
 export interface CampaignSave {
   actionFormat?: 'schemas';

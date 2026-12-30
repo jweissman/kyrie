@@ -109,6 +109,24 @@ describe('an aim set aside because it waited', () => {
     expect(gold(t)).toEqual([again]);
     expect(t.glance.continuance?.said).toBe('The hall of bones is open to you as you are: the barrow can be tried again.');
   }, 30000);
+  // The gate-hall's eels felled, what stood past them at the foot of the stair had kept the search for a sister set
+  // aside all the way to her, and an errand never taken on was led in its place (OR-13684).
+  it('is gone back to once what held it is gone, though something further in would hold it yet', async () => {
+    const t = (await start(undefined, country.replace(/ *Objective work .*\n/, '').replace('  Passage smithy_door', `
+      Place vault "the vault" is room within barrow indoors.
+      Place foot "the foot of the deep stair" is room within barrow indoors.
+      Passage deep "the deep stair" is path between hall and foot. Passage arch "the arch" is path between foot and vault.
+      Person king "the barrow king" at foot { Role "a king, and awake". Species wolf. Numbers 6. Level 5. Lair foot. }
+      Initially Assert been(party, hall). Initially Assert been(party, foot).
+      Passage smithy_door`).replace('toward hall "Go', 'toward vault "Go'))).follow('delve').follow('ask');
+    expect(t.campaign.following?.waited?.t__delve?.room).toBe('t__hall');
+    await t.play('To the smithy');
+    await t.play('Ring the smith\'s bell over them', 'To the smithy\'s loft', 'Ask in the loft');
+    await t.play('To the smithy');
+    expect(t.campaign.following?.id).toBe('t__delve');
+    expect([t.glance.continuance?.said, gold(t)]).toEqual(['Before you go in alone, ask Nell, at the smithy, to go with you.',
+      ['Talk to Nell']]);
+  }, 30000);
   // OR-12489: shut in the Lull's dark, s0's warrior was led to take up a barrow a country off, and told, once he had,
   // that there was no way there from here.
   it('is not offered while no way leads there from here, and is once one does', async () => {

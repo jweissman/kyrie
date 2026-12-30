@@ -42,5 +42,7 @@
   "2026-12-29-returner-v3-4": { "depth": "level 2", "families": [1,1], "followed": 8, "found": 6,
     "continuation": 8 },
   "2026-12-29-impatient-presser-v3-13": { "depth": "level 2", "families": [1,1,3,3], "followed": 7, "found": 6,
+    "continuation": 7 },
+  "2026-12-30-impatient-presser-v3-14": { "depth": "level 1", "families": [1,1,1], "followed": 6, "found": 5,
     "continuation": 7 }
 }

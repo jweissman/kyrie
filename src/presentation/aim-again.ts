@@ -9,6 +9,7 @@ import { AimLeads } from './aim-leads';
 import { CompanyRecall } from './company-recall';
 import { CompanySaid } from './company-said';
 import { CompanySenses } from './company-senses';
+import { Guarded } from './guarded';
 import { HandsSought } from './hands-sought';
 import { HeldLead } from './held-lead';
 import { Itineraries } from './itinerary';
@@ -39,8 +40,10 @@ export class AimAgain {
   static waited(campaign: AimCase['campaign']): Waited | undefined {
     const here = Knowing.here(campaign), kept = here && AimAside.kept(campaign, here);
     const from = kept ? here : here && WaysOfAim.halt(campaign, here), hands = campaign.readout.partyIds.length;
-    if (from && (kept || AimAside.kept(campaign, from))) {
-      return { from, hands, ...HandsSought.waits({ campaign }, from) ? { dear: true } : {} };
+    const by = kept || (from && AimAside.kept(campaign, from));
+    if (from && by) {
+      const room = by.room && Guarded.beyond(campaign, by.room) ? { room: by.room } : {};
+      return { from, hands, ...HandsSought.waits({ campaign }, from) ? { dear: true } : {}, ...room };
     }
     const tried = here && this.spent(campaign, here), on = tried ? { from: here, tried } : LedAgain.of(campaign).spent;
     return on && { ...on, hands };
@@ -53,8 +56,12 @@ export class AimAgain {
     const row = rows.find(r => aims.has(r.choice.id) && TriedAgain.spent(frame, here, r.action.id, r.action));
     return row && { act: row.action.id, label: row.choice.name.split(' · ')[0]! };
   }
+  // Nor on a keeper beaten since, or beyond the company no more, whatever is met further in: the eels of the gate-hall
+  // felled, a sister was walked to for sixty pages as an aim set aside, for what stood at the foot of the stair past
+  // them, and the way down to her was no row of the page (the fourteenth impatient play: OR-13684).
   static waits(campaign: AimCase['campaign'], id: string, was: Waited | undefined): boolean {
     if (was?.tried) { return TriedAgain.spent(PlayerFrame.of(campaign), was.from, was.tried.act); }
+    if (was?.room && !Guarded.beyond(campaign, was.room)) { return false; }
     return !!was && !!AimAside.kept(Undertakings.as(campaign, id), was.from) && !this.hired(campaign, id, was);
   }
   // Whoever would go along for it now, having asked more than they had when it was set aside: the coin earned since.

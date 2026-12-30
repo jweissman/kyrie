@@ -36,7 +36,9 @@ Batches 107 to 109: a press in a fight no longer waits on the reckoning of it (O
 threads mended (OR-13637, OR-13664, OR-13665). Batches 110 to 112: the night of the 30th's reds mended, setting out made
 quick again (OR-13681), and a world's structure read as one graph (`bun scripts/story-graph.ts <world>`, OR-13668), whose
 next steps are OR-13672 (deep wonders told of before their rooms), OR-13674 (violet on the way to a wonder told of) and
-OR-13683 (its word held to a played life).
+OR-13683 (its word held to a played life). Batches 113 and 114: the fourteenth impatient play failed by three faults
+([its findings](cold/results/2026-12-30-impatient-presser-v3-14/findings.md)), all three mended; what it leaves open is
+OR-13687, healing below ground, first of all, then OR-13688 to OR-13690.
 
 ## In what order
 
@@ -52,7 +54,7 @@ OR-13683 (its word held to a played life).
 4. **Speed: measure what a player waits for first,** which the browser lane prints each night (`PLAY AHEAD`, `PLAY … warm`,
    `PLAY … cold`), and never a bare bun script, which parses what the site has baked. By those, Play to the first page is
    60 to 80 ms (2,185 on 20 December); the first press answered 1.2 to 1.6 seconds, no worse for the revision; setting out on
-   a life drawn ahead had slipped from 183 ms to 742 and is mended (OR-13681); a world drawn from nothing is still 7 to 10
+   a life drawn ahead had slipped from 183 ms to 742 and is back at 330 to 400 (OR-13681); a world drawn from nothing is still 7 to 10
    seconds, the longest wait there is (OR-7850). A turn with no aim followed is some 10 ms slower than then (OR-13587), a
    mage's fight page an eighth (OR-13660).
 5. **Blind plays**, one after each batch, the worst cause mended first, until three in a row pass (OR-9867). How to run one

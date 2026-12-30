@@ -90,6 +90,12 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 - **The page's way at a risk keeps its row** when somebody's asking is said after it (OR-13680), and a sound is told once a
   day, not again from the next room (OR-13669).
 
+- **An aim put by is followed again as soon as what it was put by for is beaten** (OR-13684), whoever waits further in; whoever
+  holds a stair says nothing of a way it does not bar (OR-13691); and a band that ran is said to have stopped before it
+  gives up (OR-13686). All three are the fourteenth impatient play's, which failed
+  ([its findings](architecture/mission-22/beta/cold/results/2026-12-30-impatient-presser-v3-14/findings.md)) by three
+  faults, where the thirteenth had five.
+
 ## Next to land
 
 - **A season lived by the village before you come,** by the same rules it goes on by (OR-13581).

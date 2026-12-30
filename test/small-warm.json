@@ -871,7 +871,7 @@
     "test/small/light-lit-from-the-last.test.ts": 483,
     "test/small/light-two-shops.test.ts": 1466,
     "test/small/likeness-pip.test.ts": 1,
-    "test/small/likenesses.test.ts": 40,
+    "test/small/likenesses.test.ts": 2,
     "test/small/line-kinds-apart.test.ts": 129,
     "test/small/lint-changed.test.ts": 3,
     "test/small/lint-target.test.ts": 1,
@@ -1371,6 +1371,7 @@
     "test/small/stopwatch.test.ts": 10,
     "test/small/store-unchanged.test.ts": 58,
     "test/small/story-ends-after.test.ts": 139,
+    "test/small/story-graph.test.ts": 18,
     "test/small/story-search.test.ts": 1,
     "test/small/story-shapes-chain.test.ts": 117,
     "test/small/story-shapes-table.test.ts": 178,
@@ -1570,7 +1571,6 @@
     "test/small/writers.test.ts": 101,
     "test/small/yard.test.ts": 719,
     "test/small/zx-depth-said.test.ts": 9,
-    "test/small/zx-light.test.ts": 105,
-    "test/small/story-graph.test.ts": 18
+    "test/small/zx-light.test.ts": 105
   }
 }

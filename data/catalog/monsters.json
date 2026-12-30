@@ -19,8 +19,8 @@
       "name": "Kobold zombie",
       "type": "undead",
       "kind": "monster",
-      "description": "A dead kobold clutches a short spear in both hands.",
-      "looks": "A dead kobold clutches a short spear in both hands.",
+      "description": "A dead kobold with a short spear clutched in both hands.",
+      "looks": "A dead kobold with a short spear clutched in both hands.",
       "portrait": "monsters/zombie",
       "statistics": {
         "attributes": {
@@ -82,8 +82,8 @@
       "name": "Ogre zombie",
       "type": "undead",
       "kind": "monster",
-      "description": "A dead ogre drags a knotted club along the stones.",
-      "looks": "A dead ogre drags a knotted club along the stones.",
+      "description": "A dead ogre, a knotted club dragging behind it along the stones.",
+      "looks": "A dead ogre, a knotted club dragging behind it along the stones.",
       "portrait": "monsters/zombie",
       "statistics": {
         "attributes": {
@@ -147,8 +147,8 @@
       "tongues": [
         "common"
       ],
-      "description": "A gnoll in a shirt of iron rings rests a chipped axe across one shoulder.",
-      "looks": "A gnoll in a shirt of iron rings rests a chipped axe across one shoulder.",
+      "description": "A gnoll in a shirt of iron rings, a chipped axe across one shoulder.",
+      "looks": "A gnoll in a shirt of iron rings, a chipped axe across one shoulder.",
       "portrait": "pcs/warrior-gnoll-neither-gnoll-i",
       "statistics": {
         "attributes": {
@@ -200,8 +200,8 @@
       "tongues": [
         "common"
       ],
-      "description": "A small red-scaled sentry holds a spear level with your knees.",
-      "looks": "A small red-scaled sentry holds a spear level with your knees.",
+      "description": "A small red-scaled sentry, its spear level with your knees.",
+      "looks": "A small red-scaled sentry, its spear level with your knees.",
       "portrait": "pcs/warrior-kobold-neither-kobolds-i",
       "statistics": {
         "attributes": {
@@ -253,8 +253,8 @@
       "tongues": [
         "common"
       ],
-      "description": "An ogre in a leather coat grips an oak club with both hands.",
-      "looks": "An ogre in a leather coat grips an oak club with both hands.",
+      "description": "An ogre in a leather coat, an oak club gripped in both hands.",
+      "looks": "An ogre in a leather coat, an oak club gripped in both hands.",
       "portrait": "pcs/warrior-ogre-neither-ogres-i",
       "statistics": {
         "attributes": {
@@ -305,7 +305,7 @@
       "type": "construct",
       "kind": "monster",
       "description": "A moneyer builds a bailiff from the coins too light to pass. A single green lens focuses a ray that turns flesh to dust.",
-      "looks": "Stacks of punched brass pennies turn on a spine of wire. The face has one green eye.",
+      "looks": "A spine of wire on which stacks of punched brass pennies turn, with one green eye for a face.",
       "statistics": {
         "attributes": {
           "strength": 17,

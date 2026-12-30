@@ -196,10 +196,11 @@
   Person {id} {!label} at {room} { Role {!role}. {!who} Numbers {count}. Level {level}. Temperament {temperament}.{!aspect}{!varied} Lair {room}. }
 --- holder
   // Whoever holds a level's way down (DeepGates): nobody goes by them on it ({!guards}) while they stand. One whose
-  // state is written has no words but its own (CreatureFacts.temperament): its temper's, here.
+  // state is written has no words but its own (CreatureFacts.temperament): its temper's, here. True wherever they stand:
+  // drawn a room off by the noise of a fight, they had barred the way there, and barred nothing (OR-13691).
   Person {id} {!label} at {room} { Role {!role}. {!who} Numbers {count}. Level {level}. Temperament {temperament}.{!varied} Lair {room}.{!guards}
-    State {id}_holding blocking "{they} stand{s} across the way.".
-    Warns "{they} bar{s} the way.".
+    State {id}_holding blocking "{they} will not have you go down.".
+    Warns "{they} warn{s} you off.".
     Comes "{they} come{s} at you.".
   }
   // Against whoever would go down: a company come up from below is let into the room, as into any band's.
