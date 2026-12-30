@@ -41,6 +41,9 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
   and no heading stands over the rows.
 - **A turn in which nothing happens is a tenth quicker** (OR-13587, in part), and still a third slower than when r5 began.
 - **The kite is a fair first fight** to a hero alone (OR-13619).
+- **Five virtues, tried in the laboratory** (DR-592): two to a character change whom they strike, whom they shield and when
+  they mend; [what it showed](design/2026-12-29-virtues-in-combat.md). Nothing of it is in the game. A guard nobody can see
+  no longer breaks off a fight (OR-13633).
 - **The paintings wanted** are counted again, the most wanted first ([the list](design/paintings-needed.md)).
 
 ## Next to land

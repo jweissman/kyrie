@@ -2120,7 +2120,9 @@ Feature: Incremental computation
       takes the rows and the sight of the campaign's own (test/small/as-if-followed.test.ts); the parts of a rule are asked whom
       they name before whether they are so; and no way is laid to look for a stop where none was ever shown. A wait in s0
       is a tenth quicker by it, 52 ms to 47, against 35 at the revision's start. The larger half left is the second page
-      worked out for the aim offered (HeldWay.way, some 15 ms) and the lead's own chain
+      worked out for the aim offered (HeldWay.way, some 15 ms) and the lead's own chain. Then four small wastes were taken
+      out (quicker-2-1229), a tenth of the profile's samples between them, and the clock did not move: 48 ms beside 47 by the
+      middle of six rounds of each. To trim more is not worth it; the second page is
     When: M22-gamma, Instruments
 
   @OR-13589 @P2 @requirement

@@ -4219,6 +4219,7 @@ OR-13618, OR-13620.
 - **An advantage is of time and technique.** Force spent early, a veil some rounds in rising, a foe who once struck mends badly: no colour, no bonus against a named virtue, no table of winners (DR-438 stands).
 - **No virtue has a colour yet,** and the five names are for trying.
 - **It stays in the laboratory** (DR-234, DR-438). No content of the game leans anyone.
+
 Source: asks/2026-12-29-virtues-experiment.md. Adds to: DR-438. Capability: I-play/fights.feature. Rows: OR-13630 to OR-13636.
 
 ### DR-593 · A story asks for somebody who is there before it brings its own · 2026-12-29 · active
