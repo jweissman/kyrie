@@ -42,6 +42,17 @@ Feature: The oracle: what is seen, for a developer
     In: Interface › The crystal ball
     Test: in the browser, the ball's Back is to Options, and Options' to the page it was opened over
 
+  @OR-13668 @P2 @requirement
+  Scenario: A world's structure is checked on its graph, with no game begun
+    Wanted: The places, ways, acts, facts, aims and wonders of a composed world as one graph, read from its declarations
+      alone, and checked: everything reached from where a life begins; every wonder, piece of knowledge and aim spoken of
+      by some place or act before it, so that the Atlas has grounds to point to it in its colour; no aim that cannot be
+      finished, and nothing taught that nothing asks for | the owner, 30 December (asks/2026-12-30-story-graph.md)
+    How: src/topology's graph of places and ways joined to each act's needs and changes; reached by a fixpoint that takes
+      back no fact and grants what only play decides, so that what it calls unreached is so. Beside OR-8154
+    Status: open (30 Dec)
+    When: M22-beta, Instruments
+
   @OR-8154 @P2 @requirement
   Scenario: A bounded model checker over a fragment's reachable worlds
     Wanted: The trust contracts as temporal properties checked over a fragment's reachable worlds (bounded): every offered act

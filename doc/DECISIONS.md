@@ -4492,6 +4492,22 @@ was gone as the words came, and the next row was a talk with somebody else.
 
 OR-13620.
 
+### DR-612 · The structure of a world is checked on its graph, not by walking it · 2026-12-30 · active
+
+The owner, 30 December: "construct the big graph … make sure all wonders have violet pointing to them from the nodes
+preceding them, same for knowledge/aims/etc … It seems like we shouldn't even have to spin up a proper play environment
+just to validate structure."
+
+- A composed world's places, ways, acts, facts, aims and wonders are one graph, read from what its modules declare: an act
+  needs facts and gives them. No campaign is begun to build it.
+- What it finds is structure: something nothing leads to, a wonder no place before it speaks of, an aim that cannot be
+  finished, knowledge nothing asks for. What cannot be decided without playing (a roll, an hour, a purse) is taken as
+  possible, so that "nothing reaches this" can be trusted, and "this is reached" is said only as "not shown otherwise".
+- The censuses that walk stay, for what only a page can show: which marks are drawn, in what order, and whether an act
+  keeps what its mark promised.
+
+[The ask](architecture/mission-22/beta/asks/2026-12-30-story-graph.md). OR-13668.
+
 ## Done
 
 Met and closed; kept as one line each for the record.

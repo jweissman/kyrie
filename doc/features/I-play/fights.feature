@@ -932,15 +932,16 @@ Feature: Fights that cost
   @OR-13662 @P2 @requirement
   Scenario: A fight of its own level costs a first-level company a fair share of its day, in any country drawn
     Wanted: A reference band costs a first-level company a median 12% of its hit points where the world gate asks for 15
-      to 60 (warrior 8%, thief 16%, mage 19%). It read 16% before the SRD's joining: the longer bestiary drew two of
-      the 28 bands anew (centipedes and wraiths became wraiths and fire beetles), and over two countries together it was
-      15% before and is 14% now, so that the fights stood at the floor already and one draw tips them under it. Fought
-      by plain blows the same bands cost a warrior 38% and a thief 59%: what is cheap is a company that turns every blow
-      gathered against it | the world gate and the fight budget, 29 December
-    How: beside OR-10324 and OR-10326: how much of a gathered blow a guard turns at the first level, tried in the fight
-      budget over three countries and the opening's fights; the gate's reading taken over more than one country, its band
-      kept as it is
-    Status: open (29 Dec)
+      to 60: the longer bestiary drew two bands of the one country read anew, and one draw tips the reading under its
+      floor | the world gate and the fight budget, 29 December
+    Spec: test/small/fight-cost.test.ts
+    In: what a fight costs a first-level company
+    Test: counts what the company mended in the fight, and nothing a foe did
+    Status: closed (30 Dec, nights-1230): the reading was short by what a company mends in a fight with a second wind, had
+      once until a rest: s0's captain dealt 27 hit points, 14 of them mended, and had read as costing nothing. With that
+      counted, the Company's own hands left out (they stand in the deep to be hired, and were read as its bands) and the
+      world gate reading five countries for one (s0 and the four the page begins in), a reference band costs a first-level
+      company a median 25%, by country 12 to 52. No fight was changed. That a warrior's costs the least is OR-10326's
     When: M22-beta, Game
 
   @OR-10377 @P2 @requirement
