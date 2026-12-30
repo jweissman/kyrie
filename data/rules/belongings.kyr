@@ -176,6 +176,9 @@ Module belongings "What the company carries" {
     // A lamp sold with nothing to burn in it says so (CL-62: a lantern bought before the gate-well was never offered
     // as a light, and neither the sale nor the pack said it wanted oil).
     Result "{merchant} is paid, and {recipient} takes {find}. It burns oil, and none of you carries any." when burns(form, ?oil) and not holding(actor, ?oil).
+    // Nor is what can be worn put on by being bought (OR-13639: two hundred coin for a pair of boots, found in the pack
+    // ten presses later).
+    Result "{merchant} is paid, and {recipient} takes {find}. It goes into the pack, not yet worn or in hand." when wearable(form).
     Result "{merchant} is paid, and {recipient} takes {find}.".
   }
   Action equip_item(actor: group, tool: item, form: itemkind, wearer: member) "Equip {tool} on {wearer}" {
