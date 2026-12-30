@@ -117,6 +117,13 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 - **A room known well is known well from then on** (OR-13698), not only for that day: lines told again fell from 17 in a
   hundred turns to 14.
 - **The graph of the world agrees with lives played** (OR-13683): of five kept lives' places, acts and facts it lacks none.
+- **Three stories of the first village share the smith,** and a promise she did not keep (OR-13720, DR-616). They were held
+  back while led lives stayed at home for them. Now her lantern, lit at the stones, is answered at the way in to the first
+  adventure the town leads to (OR-13724, DR-617), and the company is led out to it.
+- **One aim put by for another is kept at an adventure's door** (OR-13722), and taken up again on the way out; the page says
+  an aim is there to be taken up only beside the row that takes it up (OR-13723).
+- **The owner's ask of a much deeper first dungeon, and more kinds of story,** is ruled on (DR-628). The 70 situations were read:
+  they are [17 shapes](design/2026-12-30-shapes-of-story.md), and a led life acts in one.
 - **`bin/kyrie play-server restart`** brings the hosted play server up to date (OR-13786), its rooms kept, and goes back to
   the version before if the new one does not come up.
 - **A finding of the graph, or a row on the page, names the file and line its author edits** (OR-13740), for 95 acts in a
@@ -124,9 +131,6 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 
 ## Next to land
 
-- **Three stories of the first village over one cast,** the smith's (OR-13623), ready to land. They had been held back,
-  since led lives stayed at home for them. Now the smith's lantern, lit at the stones, is answered at the way in to the
-  first adventure the town leads to (OR-13724), and both readings that were red pass with them in.
 - **The dancer, alone,** the Friday slice of 1 January (OR-13402).
 - **The first press after a new life opens, sooner** (OR-7850): it waits 1.3 to 2.5 seconds on what is taken up behind the
   page. A way to make a wait with no aim some 5 ms quicker was built and left out (OR-13587): it asked a thousand lines
