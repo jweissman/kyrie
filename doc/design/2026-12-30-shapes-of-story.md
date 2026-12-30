@@ -28,6 +28,31 @@ nine of the 70 were acted in, seven of them favours. Nobody acted in den, brood-
 or fellowship. These are the least it can be: the census keeps only the row each page led with, so it does not see
 pleasures, and it ran before the smith's lantern landed.
 
+## What keeps a led life out of them (30 December, evening)
+
+The count above could not see a story taken up by any row but the one the page led with. The census now reads what was done
+(`scripts/census/situations-met.ts`), and how far a life came with each. Four lives of a hundred moves were then read a page
+at a time, before anything was changed: s4's mage, s0's warrior, talirawe's thief and kite's cleric. They had 57 stories
+between them, favours and pleasures apart. Near is there and back in a day: four hexes, at an hour a hex.
+
+| How far the life came | Of 57 | Which |
+|---|---|---|
+| Never near | 16 | den in all four; the lake's and the mill's small ones; brood-hollow, unquiet-tower |
+| Near, and not said | 25 | arcology, bound-howe, silent-lord, fellowship and walk, in each of the three villages; what waits for a lakeside or a mill |
+| Said, and no row for it | 5 | the smith's word (2), the boy in the vault (1), silent-lord, walk |
+| A row, and never led to | 6 | the growing room (2), arcology, bound-howe, fellowship, unquiet-tower |
+| Led to, and not gone through with | 2 | the boy in the vault: gone by, and then nobody had said where his neighbour lives |
+| Acted in | 3 | the smith's word, the toll-dish, the name asked for |
+
+- **Near and not said is mostly meant.** A village says little of the country round (DR-037, DR-510), and those five are held
+  back until the company comes within a hex. In kite, which begins in a town, all five were told of or met there.
+- **What reached the page was passed by for the gold.** With an aim followed, its next step was the first row and the story
+  the second or third, in the vault as on the market (OR-13851).
+- **Two of the five said and given no row were said on a journey.** Talirawe's thief was led from the shop to the mine
+  mouth, by way of the green where the smith hailed him and the vault where the boy lay, and stopped at neither (OR-13852).
+- **A town gives its held work few rows:** of 83 town pages with an aim followed and another held, 13 had a row for another.
+  That is OR-13903's.
+
 ## The shapes
 
 A shape is what is at stake, who opposes, what the company can do, and how it can end.
