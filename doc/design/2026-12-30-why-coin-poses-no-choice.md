@@ -187,3 +187,45 @@ discerner, both destroyers of minds). What is bought is felt at the other five, 
 
 So a leader near the company's own strength is where a purchase is a question, and one far beyond it asks nothing.
 These are 60 draws each, so a difference under ten in a hundred is not to be leaned on.
+
+## Three ways from one homecoming, as things stand (30 December, evening)
+
+Read for OR-13781 before anything of it is changed. Pufopude's warrior with Giles Hale beside him, home from the crypt,
+his finds sold: 147 coin. The same save is gone on from three ways, on the same draws: Joyce Bywater hired (4 coin),
+plate bought and worn (100), the coin kept.
+
+**A correction first.** The trips above that found a hand worth three rooms and more were not reading the hand. Giles
+asks a favour in the crypt, and leaves at its hour if it is not done; a company of two is then one, and turns home. The
+page offers the favour, but the led life takes the first row and passed it by. With Joyce there were still two. (Told that
+it will keep, he leaves all the same: OR-13902.) So the trips are read here with the favour done.
+
+| The next trip, by draw | Rooms | Coin found | Experience, each of the first two |
+|---|---|---|---|
+| Kept | 14, 12, 8, 12 | 331, 227, 56, 238 | 2394, 1542, 1220, 1542 |
+| Joyce | 14, 14, 14, 14 | 331, 331, 342, 342 | 1331, 1332, 1332, 1332 |
+| Plate | 12, 12, 8, 14 | 227, 227, 56, 342 | 1542, 1542, 1220, 1663 |
+
+In the draw of 8 rooms Giles went down, with plate and without it, and not with Joyce. **Plate went
+no farther than the coin kept:** two rooms fewer in one draw, two more in another. (That last was stopped at 80 steps,
+still below.) A hand made the trip surer, and each learned less by it, for a fight's experience is shared among those who
+fought. No page says so.
+
+**The fights below**, won of 100 and, after the comma, how often he falls (60 draws, so a difference under fifteen is
+not to be leaned on):
+
+| | Kept | Joyce | Plate | Both |
+|---|---|---|---|---|
+| All 47 bands | 67, 35 | 73, 30 | 70, 31 | 75, 28 |
+| Three revenants, floor 3 | 27, 73 | 62, 40 | 38, 62 | 73, 27 |
+| Three cave hounds, the road | 40, 62 | 80, 25 | 60, 40 | 87, 15 |
+| Three beetles, the cavern | 67, 43 | 77, 40 | 90, 15 | 88, 22 |
+| The keeper | 15, 87 | 33, 77 | 22, 80 | 43, 68 |
+
+The two are of like worth and unlike in kind: Joyce wins fights that would have been lost, and plate keeps him on his
+feet. **Were there coin for one and not both, it would be a choice.** There is coin for both, and 43 over.
+
+**At the second homecoming** he has 432 coin after the sale, and the perk Good Company makes Joyce free. She is then the
+better of the two almost everywhere (65 won of 100 over 41 bands, plate 61, neither 56), and the page's gold leads to her.
+
+**What price would make it one.** At 147 coin a second hand would have to ask 48 for plate to be out of reach beside her, or
+88 for banded mail (60) to be. No price under 147 does it at 432 coin.
