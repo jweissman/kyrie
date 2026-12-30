@@ -24,6 +24,10 @@ export class SmallLane {
   // owner's machine with three heavy runs at once, where the same specs take some three times as long (25 December).
   static readonly budget = 50_000;
   static readonly processes = 3;
+  // Those that read every file of a kind, so that any edit may break them and no list of what changed names them: run
+  // each time, a second of the ledger between them. A read of words unclassed had passed the push and stood on main for
+  // the night (place-rest, 30 December).
+  static readonly watchers = ['engine-word-reads', 'no-flash', 'doc-links'].map(name => `test/small/${name}.test.ts`);
   static specs(): string[] {
     const quarantine = JSON.parse(readFileSync('test/quarantine.json', 'utf8')) as { files: object };
     const held = new Set(Object.keys(quarantine.files));
@@ -135,7 +139,7 @@ export class SmallLane {
     const specs = this.specs(), warm = TestFor.warm(), list = args.includes('--list');
     const [k, of] = (part ?? '1/1').split('/').map(Number) as [number, number];
     const lane = args.includes('--all') ? { run: specs, left: [] }
-      : this.choose(specs, warm, new Set(TestFor.changed('origin/main')), this.budget);
+      : this.choose(specs, warm, new Set([...this.watchers, ...TestFor.changed('origin/main')]), this.budget);
     const shards = this.dealt(this.dealt(lane.run, warm, of)[k - 1]!, warm, this.processes);
     if (list) { shards.forEach((x, i) => x.forEach(s => console.log(`${i + 1}\t${warm[s] ?? '?'}\t${s}`))); }
     if (junit) { mkdirSync(junit, { recursive: true }); }
