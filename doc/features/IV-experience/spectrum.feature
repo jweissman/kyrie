@@ -1043,3 +1043,8 @@ Feature: The Spectrum: the player descaled, a rendering option
     How: the pin that holds them at over six times the size (test/features/interface/spectrum-foe-card.pin) is turned about
     Status: open (30 Dec)
     When: M22-beta, Game
+
+  Scenario: stands under the dancer's own name, in view at any size, and is no line of the log (OR-13702)
+    Spec: test/features/interface/spectrum-fight.pin.test.ts
+    In: Interface › The fight in the Spectrum: a figure danced
+    Test: stands under the dancer's own name, in view at any size, and is no line of the log (OR-13702)
