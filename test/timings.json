@@ -3196,6 +3196,7 @@
     "test/typecheck-fast.test.ts": 1000,
     "test/name-asked.test.ts": 7600,
     "test/table-draws.test.ts": 6000,
-    "test/village-under.test.ts": 1600
+    "test/village-under.test.ts": 1600,
+    "test/small/carried-used.test.ts": 1200
   }
 }

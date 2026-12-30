@@ -13,7 +13,7 @@ import { Tactics } from './tactics'; import { Parley } from './parley'; import {
 import { Quarry } from './quarry'; import { ReadyClock } from './ready-clock'; import { CompanyTactics } from './company-tactics';
 import type { CompanyFight } from './company-fight'; import type { ItemCatalog } from './item-catalog'; import type { ArenaAbility } from 'kyr-lang';
 import { BattleAbilities } from './battle-abilities'; import { BattleDraws } from './battle-draws';
-import { HeavyBlow } from './heavy-blow'; import { Intents } from './intents'; import { Telegraph } from './telegraph'; import { FighterBody } from './rules/fighter-body';
+import { HeavyBlow } from './heavy-blow'; import { CarriedUses } from './carried-uses'; import { Intents } from './intents'; import { Telegraph } from './telegraph'; import { FighterBody } from './rules/fighter-body';
 import type { BattleState, CombatEvent, Command, CompanyOrder, EncounterParticipant, Fighter, Moment, Outcome, Scenario, Team } from './model';
 
 // Orsino's combat loop (Combat.round and Combat.turn): each round everyone rolls initiative (d20 + DEX modifier +
@@ -191,11 +191,12 @@ export class Battle {
   private ungathered(legal: readonly Command[]): readonly Command[] {
     return HeavyBlow.without(legal, this.fighters.find(f => f.id === legal[0]?.actor), this.kit);
   }
-  // The commands that use up nothing carried. What is chosen for anyone rather than by the company itself (a turn
-  // left to the game's tactics, "auto", the laboratory's players) leaves what it carries to the company's own call.
+  // The commands that use up nothing carried, but a potion for one badly hurt (CarriedUses). What is chosen for anyone
+  // rather than by the company itself (a turn left to the game's tactics, "auto", the laboratory's players) leaves
+  // the rest of what it carries to the company's own call.
   plain(legal: readonly Command[]): readonly Command[] {
     const actor = this.fighters.find(f => f.id === legal[0]?.actor);
-    const own = legal.filter(c => !actor?.stock?.[c.ability]);
+    const own = legal.filter(c => !actor?.stock?.[c.ability] || CarriedUses.needed(actor, c, this.fighters));
     return own.length ? own : legal;
   }
   // Each creature on the other side decides what it means to do as the round begins, on what it can see then; the

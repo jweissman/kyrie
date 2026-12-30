@@ -146,3 +146,44 @@ once there is coin for one, which is a mending and no decision.
 - The reckoning plays few trials of a fight, and plate "hardening" four of them is a measure of its noise. I did not
   establish whether it ever drinks a potion or lifts a wand, so their nothing may be partly the instrument's.
 - No trial tested a 90-coin hand, nor what the led lives would do without a cheap third.
+
+## What each dear thing is worth, by hand (30 December, later)
+
+Pufopude's warrior, level 1 with a hired cleric, at his first return. Each fight of the first deep that is neither won
+nor lost already (18 of them), fought 100 times on the same draws with the thing and without; the potion drunk at half
+strength, the wand lifted on the first turn. *Told*: whether the page's reckoning of a fight moved.
+
+| With | Price | Won, of 100 | He falls | Told, before | Whose fault |
+|---|---|---|---|---|---|
+| Nothing | | 60 | 44 | | |
+| Plate for his chainmail | 100 | 68 | 35 | yes, 6 of 18 easier | nobody's: it counts |
+| Potion of healing | 40 | 65 | 38 | never | the fight's own play: all of it |
+| Wand of bless | 150 | 65 | 40 | never | the fight's own play: all of it |
+| A third companion, a warrior | 3 to 6 | 72 | 36 | yes | |
+| Without the cleric he has | | 21 | 79 | yes | |
+
+- **The first companion is worth everything, and the second about what plate is.** The hired hand that eased 33 fights
+  above was a first or a frail company's one. For a mage with one friend, a warrior's hand is 41 to 91.
+- **Plate gives what the SRD gives.** It turns two more than his chainmail; the SRD's own, with its limits on
+  Dexterity, comes to the same two for him. The rules are left alone.
+- **A potion was never drunk by any fight that was fought for him**, and so by none that the reckoning plays. Mended
+  (OR-13803): the same fights left to the company are won 64 in 100 with it, and 59 without (60 draws).
+- **The wand stood last of a fight's moves**, scored at nothing. Mended (OR-13804). A turn fought for him still leaves
+  it in the pack, at thirty coin a charge, and the reckoning still says nothing of it.
+- **What is bought hardly alters a led outing**, for the page leads past the fights it would turn. Of the 18 it leads
+  into 5, with plate into 8, with plate and a potion into 10. In one draw of four the potion kept the cleric up, and
+  the outing saw 14 rooms and not 8.
+
+**A floor deeper.** The same warrior at his fourth return, level 2 with three friends, against all 28 bands from the
+still water down: 16 are won always or nearly, and 7 never, by whatever he buys (three oozes, the mouther, the
+discerner, both destroyers of minds). What is bought is felt at the other five, and most at a leader:
+
+| | The keeper: won, he falls | The clay golem: won, he falls |
+|---|---|---|
+| Nothing | 65, 58 | 32, 85 |
+| Plate | 73, 43 | 35, 83 |
+| Wand of bless, lifted | 82, 25 | 50, 65 |
+| A fifth companion | 65, 50 | 48, 73 |
+
+So a leader near the company's own strength is where a purchase is a question, and one far beyond it asks nothing.
+These are 60 draws each, so a difference under ten in a hundred is not to be leaned on.

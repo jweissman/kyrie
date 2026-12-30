@@ -5,7 +5,7 @@ import { RuleConstants } from './ports/rule-constants';
 import { AbilityUse } from './ability-use';
 import { Bodies } from './ports/bodies';
 import { Effects } from './effects';
-import { ItemCatalog } from './item-catalog';
+import { CarriedUses } from './carried-uses';
 import { KindDefenses } from './kind-defenses';
 import type { BattleState, CombatEvent, Command, Fighter } from './model';
 import { FightTurn } from './fight-turn';
@@ -71,9 +71,9 @@ export class Tactics {
     const actor = known?.actor ?? state.combatants.find(f => f.id === command.actor)!;
     known ??= new Reckoned(actor);
     const aimed = state.combatants.find(f => f.id === command.target)!;
-    // A thing carried to use up is scored as what using it does, as it was carried in (see ItemCatalog.fought).
+    // A thing carried to use up is scored as what using it does, as it was carried in (see CarriedUses.use).
     // Words (Parley) are no blow, and score nothing.
-    const ability = known.ability(command.ability) ?? ItemCatalog.fought(actor, command.ability);
+    const ability = known.ability(command.ability) ?? CarriedUses.use(actor, command.ability);
     if (!ability) { return 0; }
     if (ability.spell?.willingAllies && aimed.team !== actor.team) { return -1000; }
     const { group, caught } = Tactics.caught(ability, actor, command.target, state.combatants);

@@ -4603,6 +4603,21 @@ tempted to say that might be _too_ much testing". Measured first; the builder's 
 Source: [the ask](architecture/mission-22/beta/asks/2026-12-30-inner-loop.md). Adds to: DR-012, DR-247, DR-412, DR-521.
 Capability: VI-platform/testing.feature. Rows: OR-13820 to OR-13828, OR-13306.
 
+### DR-645 · A fight left to the company drinks the potion it carries, once one of them is badly hurt · 2026-12-30 · active
+
+A turn fought for the company used up nothing that it carried, and neither did the fights its reckoning plays. So a
+potion bought was worth nothing to whoever pressed on, and was told as nothing before the fight.
+
+- **What:** a potion that heals, for one of them at a third of their strength or less. A fight pressed on is handed back
+  there first, with the potion on its page; whoever presses on again has seen it.
+- **Everything else is the player's:** a wand, a scroll, a flask of fire; and herbs and linen, which somebody may have
+  asked for.
+
+Trade-off: a potion saved for later may be drunk by a fight pressed on. It can be taken back in one place
+(`CarriedUses.needed`).
+
+Rows: OR-13803, OR-13804.
+
 ## Done
 
 Met and closed; kept as one line each for the record.
