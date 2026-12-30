@@ -4,7 +4,9 @@ import type { PlanRoom, Side } from './plan-types';
 import { WayHeap } from './way-heap';
 
 export interface Found { squares: number[]; over: number[] }
-interface Search { from: number; to: number; merging: boolean; cost: Float32Array; came: Int32Array; heap: WayHeap }
+interface Search {
+  from: number; to: number; merging: boolean; cost: Float32Array; came: Int32Array; done: Uint8Array; heap: WayHeap;
+}
 
 // The corridors, each led through the rock from one room's wall to another's: short, with few turns, clear of every
 // other room, and of the other corridors where it can be. Where it cannot, it goes straight over one, as a way does
@@ -19,12 +21,17 @@ export class WayFinder {
   private readonly runs: Uint8Array;
   private readonly crowd: Uint8Array;
   private readonly doors = new Set<number>();
+  // The next square on each side of each; and what each costs of itself.
+  private readonly next: Int32Array;
+  private readonly alone: Float32Array;
   private count = 0;
   // stray: how far a corridor wanders of itself.
   constructor(private readonly ground: Ground, private readonly rooms: readonly PlanRoom[],
-    private readonly chance: Chance, private readonly stray: number) {
+    chance: Chance, stray: number) {
     const size = ground.width * ground.height;
     this.used = new Int16Array(size); this.runs = new Uint8Array(size); this.crowd = new Uint8Array(size);
+    this.next = new Int32Array(size * 4).map((_, state) => ground.next(state >> 2, state % 4 as Side));
+    this.alone = new Float32Array(size).map((_, s) => stray ? 1 + stray * chance.at(ground.x(s), ground.y(s), 40) : 1);
   }
   isUsed(square: number): boolean { return this.used[square] !== 0 || this.crowd[square] !== 0; }
   isDoor(square: number): boolean { return this.doors.has(square); }
@@ -48,7 +55,7 @@ export class WayFinder {
   }
   private search(from: number, to: number, merging: boolean): number[] | undefined {
     const size = this.used.length * 4, s: Search = { from, to, merging, cost: new Float32Array(size).fill(Infinity),
-      came: new Int32Array(size).fill(-1), heap: new WayHeap() };
+      came: new Int32Array(size).fill(-1), done: new Uint8Array(size), heap: new WayHeap() };
     for (const square of this.rooms[from - 1]!.squares) {
       for (const side of Ground.sides) {
         const next = this.ground.next(square, side);
@@ -57,6 +64,9 @@ export class WayFinder {
     }
     while (s.heap.size) {
       const state = s.heap.pop();
+      // Come to again, and dearer.
+      if (s.done[state]) { continue; }
+      s.done[state] = 1;
       // Come to by its last step: a state past the end is the room itself.
       if (this.ground.room[state >> 2] === to) { return this.told(s, state); }
       this.on(s, state);
@@ -72,10 +82,11 @@ export class WayFinder {
     return out.reverse();
   }
   private on(s: Search, state: number): void {
-    const square = state >> 2, side = state % 4 as Side, cost = s.cost[state]!, straight = this.used[square] && !s.merging;
+    const square = state >> 2, side = state % 4 as Side, cost = s.cost[state]!;
+    const straight = this.used[square] && !s.merging;
     for (const to of Ground.sides) {
       if (to === Ground.back(side) || (straight && to !== side)) { continue; }
-      const next = this.ground.next(square, to), room = this.ground.room[next];
+      const next = this.next[square * 4 + to]!, room = this.ground.room[next];
       if (next < 0 || (room && room !== s.to)) { continue; }
       const turn = to === side ? 0 : WayFinder.price.turn;
       if (room) { this.arrive(s, { state, square: next, side: to }, cost + turn); continue; }
@@ -94,8 +105,8 @@ export class WayFinder {
     s.heap.push(key, cost + step + this.far(at.square, s.to));
   }
   private step(s: Search, square: number, side: Side): number {
-    const { price } = WayFinder, beside = this.ground.beside[square]!, x = this.ground.x(square), y = this.ground.y(square);
-    let cost = 1 + (this.stray ? this.stray * this.chance.at(x, y, 40) : 0);
+    const { price } = WayFinder, beside = this.ground.beside[square]!;
+    let cost = this.alone[square]!;
     if (beside) { cost += beside === s.from || beside === s.to ? price.own : price.other; }
     if (this.used[square]) {
       const across = this.runs[square] === 2 - side % 2;
@@ -113,6 +124,7 @@ export class WayFinder {
     const { price } = WayFinder, { at: [x, y, w, h], head, shape } = this.rooms[number - 1]!;
     const off = side % 2 ? this.ground.x(square) + 0.5 - x - w / 2 : this.ground.y(square) + 0.5 - y - h / 2;
     const near = this.ground.round(square).some(s => this.doors.has(s));
-    return Math.abs(off) * price.aside + (near ? price.door : 0) + (shape === 'apse' && side === head ? price.head * 3 : 0);
+    return Math.abs(off) * price.aside + (near ? price.door : 0)
+      + (shape === 'apse' && side === head ? price.head * 3 : 0);
   }
 }

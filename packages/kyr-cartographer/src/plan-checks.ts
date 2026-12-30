@@ -48,8 +48,8 @@ export class PlanChecks {
         const other = this.room.has(s) ? undefined : by.get(s);
         if (!this.room.has(s)) { by.set(s, w); }
         if (!other) { this.say(!w.over.includes(s), `${w.id} goes over nothing`); continue; }
-        const j = other.squares.indexOf(s), gone = [w.squares[i - 1]!, w.squares[i + 1]!], own = [other.squares[j - 1]!, other.squares[j + 1]!];
-        const straight = Math.abs(gone[0]! - gone[1]!) + Math.abs(own[0]! - own[1]!) === 2 + 2 * this.plan.width;
+        const j = other.squares.indexOf(s), gone = Math.abs(w.squares[i - 1]! - w.squares[i + 1]!);
+        const straight = gone + Math.abs(other.squares[j - 1]! - other.squares[j + 1]!) === 2 + 2 * this.plan.width;
         this.say(w.over.includes(s) && straight, `${w.id} runs along with ${other.id}`);
       }
     }
@@ -58,8 +58,8 @@ export class PlanChecks {
     const ways = new Map(this.plan.ways.map(w => [w.id, w]));
     for (const d of this.plan.doors) {
       const way = ways.get(d.way), to = this.room.get(this.ground.next(d.square, d.side));
-      this.say(!!way && way.squares.includes(d.square) && to !== undefined && [way.a, way.b].includes(this.plan.rooms[to]!.id),
-        `The door of ${d.way} hangs in no wall`);
+      const hangs = !!way && way.squares.includes(d.square) && to !== undefined;
+      this.say(hangs && [way.a, way.b].includes(this.plan.rooms[to]!.id), `The door of ${d.way} hangs in no wall`);
     }
     this.say(new Set(this.plan.doors.map(d => d.way)).size === this.plan.doors.length, 'A way has two doors');
   }
@@ -75,7 +75,8 @@ export class PlanChecks {
   }
   private furniture(): void {
     for (const room of this.plan.rooms) {
-      const own = new Set(room.squares), here = this.plan.fixtures.filter(f => f.room === room.id), full = new Set<number>();
+      const own = new Set(room.squares), full = new Set<number>();
+      const here = this.plan.fixtures.filter(f => f.room === room.id);
       for (const f of here) {
         const at = this.squares(f.at);
         this.say(at.every(s => own.has(s) && !full.has(s)), `A ${f.kind} in ${room.id} stands in something`);
@@ -85,7 +86,10 @@ export class PlanChecks {
       const doors = Furnisher.doors(room, { ground: this.ground, ways: this.plan.ways, leaving: this.plan.leaving });
       const reached = new Set(doors.slice(0, 1));
       for (const s of reached) {
-        for (const d of Ground.sides) { const n = this.ground.next(s, d); if (own.has(n) && !full.has(n)) { reached.add(n); } }
+        for (const d of Ground.sides) {
+          const n = this.ground.next(s, d);
+          if (own.has(n) && !full.has(n)) { reached.add(n); }
+        }
       }
       this.say(doors.every(d => reached.has(d)), `${room.id} cannot be crossed for its furniture`);
     }

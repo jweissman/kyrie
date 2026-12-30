@@ -6,7 +6,8 @@ import type { Box, Point, RoomShape, Side } from './plan-types';
 // its floor are those whose middles lie within the line.
 export class RoomShapes {
   // About what a shape can be made of: a smaller room is square.
-  static readonly least: Record<RoomShape, number> = { square: 1, cut: 4, round: 4, cross: 5, apse: 4, ell: 5, cave: 3 };
+  static readonly least: Record<RoomShape, number> = { square: 1, cut: 4, round: 4, cross: 5, apse: 4, ell: 5,
+    cave: 3 };
   static fits(shape: RoomShape, w: number, h: number): boolean { return Math.min(w, h) >= this.least[shape]; }
   static line(shape: RoomShape, at: Box, { chance, head }: { chance: Chance; head: Side }): Point[] {
     const [x, y, w, h] = at;
@@ -38,7 +39,8 @@ export class RoomShapes {
   }
   // Rounded at its head, and square at its foot.
   private static apse(w: number, h: number, head: Side): Point[] {
-    const upright = head % 2 === 1, across = upright ? w : h, long = upright ? h : w, deep = Math.min(across / 2, long - 2);
+    const upright = head % 2 === 1, across = upright ? w : h, long = upright ? h : w;
+    const deep = Math.min(across / 2, long - 2);
     const bow = Array.from({ length: 15 }, (_, i): Point => {
       const turn = Math.PI * (1 + i / 14);
       return [across / 2 + across / 2 * Math.cos(turn), deep + deep * Math.sin(turn)];

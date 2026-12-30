@@ -25,7 +25,8 @@ export class Chance {
   pick<T>(question: string, from: readonly T[]): T { return from[Math.floor(this.of(question) * from.length)]!; }
   // By the square, for what is asked of every one.
   at(x: number, y: number, which = 0): number {
-    return Chance.mixed(Math.imul(this.base ^ Math.imul(x, 374761393) ^ Math.imul(y, 668265263), 1274126177) + which * 97);
+    const square = this.base ^ Math.imul(x, 374761393) ^ Math.imul(y, 668265263);
+    return Chance.mixed(Math.imul(square, 1274126177) + which * 97);
   }
   // The same, running smoothly from place to place: so many squares from one height of it to the next.
   field(x: number, y: number, { across, which = 0 }: { across: number; which?: number }): number {

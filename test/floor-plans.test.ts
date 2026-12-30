@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'bun:test';
 import { PlanChecks, type FloorPlan } from 'kyr-cartographer';
-import { FloorPlans } from '../../src/topology/floor-plans';
-import type { PlaceGraph } from '../../src/topology/place-graph';
-import { PlaceTemplates } from '../../src/topology/place-templates';
-import type { Cell } from '../../src/topology/plan-layout';
-import { WrittenFloors } from '../support/written-floors';
+import { FloorPlans } from '../src/topology/floor-plans';
+import type { PlaceGraph } from '../src/topology/place-graph';
+import { PlaceTemplates } from '../src/topology/place-templates';
+import type { Cell } from '../src/topology/plan-layout';
+import { WrittenFloors } from './support/written-floors';
 
-// A floor laid out flat (OR-13870, DR-632): of every floor a template draws and every one written by hand, each way is a
-// corridor that can be walked from room to room, no two rooms touch, and none is gone through on the way to another
+// A floor laid out flat (OR-13870, DR-632): of every floor a template draws and every one written by hand, each way is
+// a corridor that can be walked from room to room, no two rooms touch, and none is gone through on the way to another
 // (PlanChecks says which does not hold, and where).
 const T = { __no_id: true };
 const tables = { wings: { groups: { deep: ['cell', 'chapel', 'court', 'cloister'], last: ['cell', 'chapel'] } } };
@@ -52,9 +52,10 @@ describe('a floor of a dungeon laid out flat', () => {
   it('begins where it is come in, has each door by its kind, and keeps apart the parts found later', () => {
     const graph: PlaceGraph = { entry: 'foot', places: [{ id: 'hall', depth: 1, role: 'hall' },
       { id: 'vault', depth: 1, role: 'cache' }, { id: 'foot', depth: 1, role: 'stair' }, { id: 'over', depth: 0 },
-      { id: 'under', depth: 2 }], ways: [{ id: 'up', a: 'over', b: 'foot', kind: 'stair' },
-      { id: 'in', a: 'foot', b: 'hall', kind: 'door' }, { id: 'secret', a: 'hall', b: 'vault', kind: 'door', opens: 'found' },
-      { id: 'on', a: 'hall', b: 'under', kind: 'ladder' }] };
+      { id: 'under', depth: 2 }], ways: [{ id: 'up', a: 'over', b: 'foot', kind: 'stair', minutes: 1 },
+      { id: 'in', a: 'foot', b: 'hall', kind: 'door', minutes: 1 },
+      { id: 'secret', a: 'hall', b: 'vault', kind: 'door', minutes: 1, opens: 'found' },
+      { id: 'on', a: 'hall', b: 'under', kind: 'ladder', minutes: 1 }] };
     const asked = { seed: 'deep:1', floor: ['foot', 'hall', 'vault'] }, plan = FloorPlans.of(graph, asked);
     expect(PlanChecks.wrong(plan)).toEqual([]);
     expect(Object.fromEntries(plan.rooms.map(r => [r.id, r.use]))).toEqual({ foot: 'stair', hall: 'hall', vault: 'cache' });

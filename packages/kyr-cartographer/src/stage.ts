@@ -17,8 +17,8 @@ export class Stage {
   private readonly wide: number;
   private readonly long: number;
   readonly fixtures: PlanFixture[] = [];
-  constructor(private readonly ground: Ground, private readonly room: PlanRoom, private readonly doors: readonly number[],
-    private readonly chance: Chance) {
+  constructor(private readonly ground: Ground, private readonly room: PlanRoom,
+    private readonly doors: readonly number[], private readonly chance: Chance) {
     const [, , w, h] = room.at;
     this.own = new Set(room.squares);
     [this.wide, this.long] = room.head % 2 ? [w, h] : [h, w];
@@ -58,7 +58,8 @@ export class Stage {
       return [[{ across: mid, down: (long - deep) / 2, wide: even, deep, facing: 1 }]];
     }
     if (how === 'corners') {
-      return [0, long - 1].map(down => [0, wide - 1].map(a => ({ across: a, down, wide: 1, deep: 1, facing: 1 as const })));
+      return [0, long - 1].map(down => [0, wide - 1].map((a): Spot =>
+        ({ across: a, down, wide: 1, deep: 1, facing: 1 })));
     }
     // Two rows: against the walls, turned to the middle; or a square off them, turned to the head.
     const rows = how === 'rows', [w, d] = rows ? [across, along] : [along, across], first = rows ? 1 : 0;
@@ -67,7 +68,8 @@ export class Stage {
     const step = d + 1, n = Math.floor((long - 2 + 1) / step), start = Math.floor((long - (n * step - 1)) / 2);
     for (let i = 0; i < n; i++) {
       const at = { down: start + i * step, wide: w, deep: d };
-      out.push([{ ...at, across: first, facing: rows ? 3 : 0 }, { ...at, across: wide - w - first, facing: rows ? 3 : 2 }]);
+      out.push([{ ...at, across: first, facing: rows ? 3 : 0 },
+        { ...at, across: wide - w - first, facing: rows ? 3 : 2 }]);
     }
     return out;
   }
@@ -90,10 +92,10 @@ export class Stage {
       return { facing, at: [facing === 2 ? x - w + 1 : x, facing === 3 ? y - h + 1 : y, w, h] as const };
     });
   }
-  private wall(square: number): Side | undefined { return Ground.sides.find(d => !this.own.has(this.ground.next(square, d))); }
-  private squares([x, y, w, h]: Box): number[] {
-    return Array.from({ length: w * h }, (_, i) => this.ground.square(x + i % w, y + Math.floor(i / w)));
+  private wall(square: number): Side | undefined {
+    return Ground.sides.find(d => !this.own.has(this.ground.next(square, d)));
   }
+  private squares(at: Box): number[] { return this.ground.squares(at); }
   private fits(at: Box): boolean { return this.squares(at).every(s => this.own.has(s) && !this.held.has(s)); }
   // Whether every door can still be come to from every other, and most of the floor is still floor.
   private passes(more: readonly number[]): boolean {

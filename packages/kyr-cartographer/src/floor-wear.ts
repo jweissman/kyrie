@@ -39,14 +39,16 @@ export class FloorWear {
   }
   private static age(asked: PlanAsked, place?: AskedPlace): number { return place?.age ?? asked.age; }
   private static lying({ ground, chance }: Laid, square: number, age: number, trodden: boolean): Lying {
-    const x = ground.x(square), y = ground.y(square), low = chance.field(x, y, { across: 3.5, which: 1 }), own = chance.at(x, y, 2);
+    const x = ground.x(square), y = ground.y(square), own = chance.at(x, y, 2);
+    const low = chance.field(x, y, { across: 3.5, which: 1 });
     if (low < age * 0.11 && own < 0.7) { return 'missing'; }
     if (low < 0.12 + age * 0.14 && own > 0.55) { return 'cracked'; }
     return trodden && own < 0.35 + age * 0.2 ? 'worn' : 'whole';
   }
   // The straight ways across a room from each of its doors to its middle.
   private static trodden(room: PlanRoom, laid: Laid): Set<number> {
-    const { ground } = laid, [x, y, w, h] = room.at, out = new Set<number>(), [mx, my] = [x + (w - 1) / 2, y + (h - 1) / 2];
+    const { ground } = laid, [x, y, w, h] = room.at, out = new Set<number>();
+    const mx = x + (w - 1) / 2, my = y + (h - 1) / 2;
     for (const door of Furnisher.doors(room, laid)) {
       const i = ground.x(door), j = ground.y(door), n = Math.ceil(Math.max(Math.abs(mx - i), Math.abs(my - j), 1));
       for (let k = 0; k <= n; k++) {

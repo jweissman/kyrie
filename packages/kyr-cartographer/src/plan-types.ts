@@ -32,7 +32,9 @@ export interface AskedPlace {
 export type Degree = 0 | 1 | 2 | 3;
 export interface AskedWay { id: string; a: string; b: string; kind: WayKind; shut?: Shut; later?: boolean }
 // A way off the plan: up or down, or out by a passage.
-export interface AskedLeaving { id: string; from: string; goes: 'up' | 'down' | 'out'; by: 'stair' | 'ladder' | 'passage' }
+export interface AskedLeaving {
+  id: string; from: string; goes: 'up' | 'down' | 'out'; by: 'stair' | 'ladder' | 'passage';
+}
 export interface PlanAsked {
   // Whatever stays the same of it for ever: the same seed draws the same plan.
   seed: string;
@@ -51,8 +53,9 @@ export interface PlanWay { id: string; a: string; b: string; kind: WayKind; squa
 // A door stands on the edge of a square, on the side it is said to be.
 export interface PlanDoor { way: string; kind: 'arch' | 'door' | 'gate'; shut?: Shut; square: number; side: Side }
 // A stair, or the mouth of a passage, off a room on a side; or, inside, a hole in its floor.
-export interface PlanLeaving { id: string; room: string; goes: AskedLeaving['goes']; by: AskedLeaving['by']; at: Box; side: Side;
-  inside?: true }
+export interface PlanLeaving {
+  id: string; room: string; goes: AskedLeaving['goes']; by: AskedLeaving['by']; at: Box; side: Side; inside?: true;
+}
 // facing: the side it is turned to, away from what it stands against. of: what of the world's it is; nothing else is.
 export interface PlanFixture { kind: FixtureKind; room: string; at: Box; facing: Side; of?: string }
 export interface FloorPlan {

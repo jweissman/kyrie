@@ -38,7 +38,8 @@ export class RoomSetter {
       ...asked.leaving.filter(l => l.from === place.id)].length;
     // Room enough on its sides for the doors it is seen to have.
     const least = ways > 6 ? 6 : ways > 4 ? 5 : ways > 2 ? 4 : 3;
-    const long = Math.max(least, own.whole('long', ...use.long)), short = Math.max(least, own.whole('short', ...use.short));
+    const long = Math.max(least, own.whole('long', use.long[0], use.long[1]));
+    const short = Math.max(least, own.whole('short', use.short[0], use.short[1]));
     const shape = place.shape ?? own.pick('shape', use.shapes[asked.made]);
     // The line of a cave runs in from its bounds, here and there.
     const more = shape === 'cave' ? 1 : 0, turned = own.of('turned') < 0.5;

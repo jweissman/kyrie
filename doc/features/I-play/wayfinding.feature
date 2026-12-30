@@ -525,7 +525,7 @@ Feature: Wayfinding and bearings
 
   @OR-13870 @P1
   Scenario: A floor of a dungeon is laid out as rooms, walls, corridors and doors on one grid
-    Spec: test/small/floor-plans.test.ts
+    Spec: test/floor-plans.test.ts
     In: a floor of a dungeon laid out flat
     Test: is rooms and corridors that can be walked, for each of two hundred drawn
     Sources: OR-13870 (the owner, 30 December, asks/2026-12-30-structures-drawn.md; DR-632)
@@ -533,7 +533,7 @@ Feature: Wayfinding and bearings
       and is given back one plan on squares, the same always for the same floor
 
   Scenario: A floor written by hand is laid out so too, its ways to rooms that are not neighbours led round the others (OR-13870)
-    Spec: test/small/floor-plans.test.ts
+    Spec: test/floor-plans.test.ts
     In: a floor of a dungeon laid out flat
     Test: is so of every floor written by hand, its ways between rooms that are not neighbours led round the others
 

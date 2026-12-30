@@ -71,8 +71,9 @@ export class WayEnds {
         squares.push(s);
       }
     }
-    const xs = squares.map(s => ground.x(s)), ys = squares.map(s => ground.y(s)), x = Math.min(...xs), y = Math.min(...ys);
-    return { at: [x, y, Math.max(...xs) - x + 1, Math.max(...ys) - y + 1], side, squares, door: square };
+    const xs = squares.map(s => ground.x(s)).sort((a, b) => a - b);
+    const ys = squares.map(s => ground.y(s)).sort((a, b) => a - b);
+    return { at: [xs[0]!, ys[0]!, xs.at(-1)! - xs[0]! + 1, ys.at(-1)! - ys[0]! + 1], side, squares, door: square };
   }
   private clear({ squares, door }: Mouth, number: number, taken: ReadonlySet<number>): boolean {
     const { ground, finder } = this.laid;

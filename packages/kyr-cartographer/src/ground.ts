@@ -1,4 +1,4 @@
-import type { Side } from './plan-types';
+import type { Box, Side } from './plan-types';
 
 // The squares a plan is laid on, and what stands on each: rock (nothing), or a room by its number from 1.
 export class Ground {
@@ -28,6 +28,10 @@ export class Ground {
         this.beside[n] = this.beside[n] === 0 || this.beside[n] === number ? number : -1;
       }
     }
+  }
+  // Those of a box, row by row.
+  squares([x, y, w, h]: Box): number[] {
+    return Array.from({ length: w * h }, (_, i) => this.square(x + i % w, y + Math.floor(i / w)));
   }
   // A square and the eight about it.
   round(square: number): number[] {

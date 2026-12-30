@@ -12,7 +12,9 @@ export interface FloorHints {
 // seed: the floor's own name in its world. floor: its places, of all the graph has. cells: where they stand, as the
 // plan of the whole sets them (PlanPlaces) or as they were laid when they were drawn (PlaceTemplates); worked out from
 // the ways alone where they are not given.
-export interface FloorAsked extends FloorHints { seed: string; floor: readonly string[]; cells?: ReadonlyMap<string, Cell> }
+export interface FloorAsked extends FloorHints {
+  seed: string; floor: readonly string[]; cells?: ReadonlyMap<string, Cell>;
+}
 
 // A floor of a dungeon laid out flat (DR-632, OR-13870): the one place that knows both the world's places and ways and
 // the cartographer, which knows nothing of the world (packages/kyr-cartographer). What it gives back is a drawing, and
