@@ -124,7 +124,8 @@ export class GlanceReading {
     const sale = Laden.of({ campaign, screen }, named), debt = Debts.of({ campaign, screen }), up = !!past && !past.led;
     return { hungry: e.hungry, rations: screen.purse.rations, weary, hurt,
       abed: (night || weary || needed) && !up, ...past ? { past } : {}, ...up ? { rests } : {},
-      ...emptied ? { emptied } : {}, ...sale ? { sale } : {}, ...debt ? { debt } : {}, night, settled: screen.path.some(p => ['settlement', 'site'].includes(p.kind)),
+      ...emptied ? { emptied } : {}, ...sale ? { sale } : {}, ...Laden.shut({ campaign, screen }, sale), ...debt ? { debt } : {}, night,
+      settled: screen.path.some(p => ['settlement', 'site'].includes(p.kind)),
       open: screen.exits.some(x => !!x.bearing), alone: party.length === 1,
       ...CompanyLodging.needs(campaign, screen, { schema, args, needed, up }), ...CompanyLodging.cold(campaign),
       ...TownFirst.stores({ campaign, screen }) };

@@ -102,7 +102,9 @@ export class TownFirst {
   // presses at each of two homecomings (OR-13805).
   private static rows(page: GlancePage, gold: Promoted | undefined, bed: boolean): Promoted[] {
     const { needs } = page.reading, open = page.rows.led.filter(c => !c.barred && !c.held && !c.spent);
-    const sale = needs.sale && Laden.row(open, needs.sale, page.here);
+    // Or, of a buyer who will not deal with them yet, what brings him round.
+    const sale = needs.sale ? Laden.row(open, needs.sale, page.here)
+      : needs.shut ? open.find(c => !!c.sale) : undefined;
     const owed = open.find(c => this.due(page, c.leaves?.owed))
       ?? open.find(c => ['way', 'travel'].includes(c.kind) && c.whys.includes('owed'));
     const tired = !bed && (needs.weary || needs.hurt.size > 0 || page.screen.party.some(CompanyLodging.grown)

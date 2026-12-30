@@ -257,7 +257,9 @@ export class Knowing {
   // What the company carries, its own, on nobody and in nobody's hand, that someone awake to deal would buy with the
   // coin they have, by the rules' own terms (belongings.kyr's sell and sell_valuable: Deals.schemas): for the price
   // they have named for such a thing (named), else, of a treasure, a dealer in valuables' half of its worth.
-  static sales(campaign: CampaignView): { item: string; kind: string; buyer: string; coin: number; named: boolean }[] {
+  // cold: of those who will not deal with the company for what it is, and can be brought round (roles.kyr's soured).
+  static sales(campaign: CampaignView, cold = false):
+    { item: string; kind: string; buyer: string; coin: number; named: boolean }[] {
     const w = campaign.world, company = campaign.playerActor ?? 'party';
     if (!w.relates('ownedItem') || !w.relates('buysValuables') || !w.measures('pays')) { return []; }
     const packed = w.relatedTo('memberOf', company).filter(m => this.so(w, 'awake', m.args[0]!))
@@ -268,7 +270,7 @@ export class Knowing {
     const dealers = new Set(w.related('buysValuables').map(r => r.args[0]!)), kinds = new Set(packed.map(p => p.kind));
     const named = w.measured('pays').filter(m => m.value >= 1 && kinds.has(m.call.args[1]!)).map(m => m.call.args[0]!);
     const buyers = [...new Set([...dealers, ...named])].filter(who => this.so(w, 'able', who)
-      && !this.so(w, 'refusesService', who, company));
+      && this.so(w, 'refusesService', who, company) === cold && (!cold || this.so(w, 'soured', who, company)));
     return packed.flatMap(({ item, kind }) => buyers.flatMap(buyer => {
       const price = this.much(w, 'pays', buyer, kind), coin = price >= 1 ? price
         : dealers.has(buyer) && this.so(w, 'valuable', kind) ? this.much(w, 'dealerPays', kind) : 0;

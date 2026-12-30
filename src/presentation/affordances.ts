@@ -4,7 +4,7 @@ import type { Choice } from './choice-list'; import type { ExitRow, Screen } fro
 import { Anew, type News } from './anew'; import { AimRoute } from './aim-route'; import { AimPlaces } from './aim-places';
 import { Leaves } from './leaves'; import { Keeper } from './keeper'; import { Home, type HomeReading } from './home';
 import type { Candidate, Kind } from './promotion'; import { Marks } from './marks'; import { LedFight } from './led-fight'; import { DailyNeeds } from './daily-needs'; import { Obligations } from './obligations'; import type { Sale } from './laden'; import type { Debt } from './debts'; import type { Slept } from './night-ahead';
-import type { Asking } from '../process'; import { ChoicePrice } from './choice-price'; import { Deals } from './deals'; import { CompanyLodging } from './company-lodging';
+import type { Asking } from '../process'; import { ChoicePrice } from './choice-price'; import { CompanyLodging } from './company-lodging';
 import { WalkRows } from './walk-rows'; import { TalkFocus } from './talk-focus';
 
 // What the glance reads the page's choices with, besides the screen: each command's action as the rules declare it
@@ -75,9 +75,10 @@ export interface Reading {
     open: boolean; abed?: boolean; emptied?: 'bed' | 'dusk'; debt?: Debt; past?: Slept; rests?: ReadonlySet<string>;
     // Where in the settlement a bed is to be had, a step from here, when there is none here (home: the company's own);
     // and for a hungry company, where it is fed, when nothing here feeds it (DailyNeeds).
-    // bare, lots: its pack wants food (TownFirst). cold: who lets a bed here, but not to them. sale: who buys (Laden).
+    // bare, lots: its pack wants food (TownFirst). cold: who lets a bed here, but not to them. sale: who buys (Laden);
+    // shut: who would, here, but not from them.
     // debt: who pays what the company is owed (Debts).
-    bed?: string; home?: true; food?: string; bare?: true; lots?: true; cold?: string; sale?: Sale;
+    bed?: string; home?: true; food?: string; bare?: true; lots?: true; cold?: string; shut?: string; sale?: Sale;
     // When the company carries nothing to make light by: the kinds of thing that light, any of them worth buying.
     unlit?: ReadonlySet<string>;
     // With nothing to see by, the ways from here into somewhere unlit, and who sells a light (see CompanyLight).
@@ -387,13 +388,11 @@ export class Affordances {
     const cure = r.needs.hurt.size > 0 && this.offered(leaves, r, ['take_healing']);
     // Something to make light by, from one who sells it, for a company that has none (a cleric whose job lay under
     // the ground had walked from the quarry to the chandler's and back without ever being told a torch was a coin).
-    // As many as last a day below, before one that burns an hour (OR-13726).
-    const lights = r.needs.unlit ? leaves.filter(c => r.args.get(c.command!)?.some(a => r.needs.unlit!.has(a))) : [];
-    const light = ['buy_lights', 'buy_item'].map(a => lights.find(c => r.schema.get(c.command!) === a)).find(c => !!c);
+    const light = Leaves.light(leaves, r);
     // Someone who would join a company of one (a cleric alone had turned back from every fight of the first town's
     // jobs, and never been told the traveller at the inn would come for a few coin).
     const hand = r.needs.alone && this.offered(leaves, r, ['recruit']);
-    const kit = r.kit && leaves.find(c => r.kit!.has(c.command!)), sale = Deals.best(leaves, r.deals);
+    const kit = r.kit && leaves.find(c => r.kit!.has(c.command!));
     const lesson = this.offered(leaves, r, ['train_member', 'learn_spell']);
     return [...bed ? [{ why: 'night' as const, note: `${CompanyLodging.abed(r.needs)}: ${ChoicePrice.priced(bed)}`, choice: bed }] : [],
       ...meal ? [{ why: 'hungry' as const, note: ChoicePrice.priced(meal), choice: meal }] : [],
@@ -401,7 +400,7 @@ export class Affordances {
       ...light ? [{ why: 'dark' as const, note: `a light: ${ChoicePrice.priced(light)}`, choice: light }] : [],
       ...hand ? [{ why: 'companion' as const, note: `would join you${ChoicePrice.fee(hand)}`, choice: hand }] : [],
       ...cure ? [{ why: 'hurt' as const, note: ChoicePrice.priced(cure), choice: cure }] : Leaves.asked(leaves, r),
-      ...Home.offered(leaves, r), ...sale ? [{ why: 'spoils' as const, note: ChoicePrice.priced(sale), choice: sale }] : [],
+      ...Home.offered(leaves, r), ...Leaves.sale(leaves, r),
       ...lesson ? [{ why: 'means' as const, choice: lesson, note: `a lesson in ${lesson.lesson ?? ''}` }] : [],
       ...kit ? [{ why: 'means' as const, choice: kit, note: `the way in: ${ChoicePrice.priced(kit)}` }] : []];
   }
