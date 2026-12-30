@@ -88,13 +88,13 @@ const Walk = {
     if ('place' in at) {
       const q = at.place.question!;
       return ZxPlay.listed(q).map(c => {
-        const page = /^focus:page:(\d+)$/.exec(c.command ?? ''), asked = /^focus:ask:(.+)$/.exec(c.command ?? '');
+        const page = /^focus:page:(\d+)$/.exec(c.command ?? '');
         const ask = (focus: object): Frame => ({ ...at.place,
           question: MenuTree.question(at.place, { kind: 'place', ...focus }) }) as Frame;
         return { does: c.command ?? c.id,
           ...c.command === StandingRow.row.command ? { to: { page: StandingPage.of(at.place) } }
           : page ? { to: { place: ask({ page: Number(page[1]) }) } }
-            : asked?.[1] === StandingRow.id ? { to: { place: ask({ asking: asked[1] }) } } : {} };
+            : {} };
       });
     }
     return at.page.rows.map(r => ({ does: Walk.act(r.act), ...Walk.to(r.act) }));
@@ -143,7 +143,9 @@ describe('how you stand, in the Spectrum', () => {
       const f = having(more), { seen, presses } = Walk.from({ place: f }, f), aside = PartyAside.of(f);
       const said = seen.said.map(plain).join(' | ');
       expect(held(aside).length).toBeGreaterThan(8);
-      expect(held(aside).filter(w => !said.includes(plain(w.split('|')[1]!)))).toEqual([]);
+      // What is known hereabouts is the map's to say, where the map is a row (StandingPage).
+      const mapped = !!PartyAside.land(f);
+      expect(held(aside).filter(w => !(mapped && w.startsWith('hex.')) && !said.includes(plain(w.split('|')[1]!)))).toEqual([]);
       expect([...opened(aside), ...aside.foot.map(r => Walk.act(r.act))].filter(c => !presses.has(c))).toEqual([]);
     }
   });
@@ -180,7 +182,7 @@ describe('how you stand, in the Spectrum', () => {
 
 describe('the quiet row to it', () => {
   const page = (n: number) => MenuTree.question(frame, { kind: 'place', page: n })!;
-  it('stands on the last of the place\'s own pages alone, and no page gives up an act for it or has a fifth', () => {
+  it('stands on the last of the place\'s own pages alone, and no page gives up an act for it', () => {
     const of = page(0).place!.page, last = (of.own ?? of.of) - 1;
     for (let n = 0; n < of.of; n++) {
       const q = page(n), place = q.place!, listed = ZxPlay.listed(q);
@@ -188,7 +190,7 @@ describe('the quiet row to it', () => {
       // What every other client draws is as it was.
       expect(PlaceQuestion.drawn(place).some(c => c.id === StandingRow.id)).toBe(false);
       expect(listed.slice(0, place.rows.length)).toEqual(place.rows);
-      expect(extra).toEqual(n !== last ? [] : place.rows.length < 4 ? [StandingRow.row] : [expect.objectContaining({ id: 'place:more' })]);
+      expect(extra).toEqual(n !== last ? [] : [StandingRow.row]);
     }
   });
   it('comes after the last of them in the pitch dark, whose own row turns the page, and is never a second turn', async () => {
@@ -198,12 +200,10 @@ describe('the quiet row to it', () => {
     expect(ZxPlay.listed(dark.question!)).toEqual(place.rows);
     expect(Walk.from({ place: dark }, dark).presses.get(StandingRow.row.command!)).toBeLessThan(4);
   }, 20000);
-  it('has a page of its own after a last page that has its four, left for the four', () => {
-    const full = { ...page(0).place!, rows: page(0).place!.rows.slice(0, 4), controls: [], lens: undefined } as never;
-    const [turn, ...none] = StandingRow.of(full);
-    expect([turn!.command, none]).toEqual([`focus:ask:${StandingRow.id}`, []]);
-    const q = MenuTree.question(frame, { kind: 'place', asking: StandingRow.id })!;
-    expect([ZxPlay.listed(q).map(c => c.command), q.place!.back?.command]).toEqual([[StandingRow.row.command], 'focus:place']);
+  it('stands in the line a turn to it alone would have had, under a last page that has its four', () => {
+    const place = page(0).place!, rows = place.rows.slice(0, 4);
+    const full = { ...place, rows, controls: [], lens: undefined } as never;
+    expect(StandingRow.of(full)).toEqual([StandingRow.row]);
   });
 });
 

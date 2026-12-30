@@ -241,6 +241,9 @@ button.zx-where:focus-visible { outline: none; text-decoration: underline; }
 /* A fight's rows bear no mark (their acts are no opportunities of the Atlas's): at a desk their words begin where the
    turn's do, the bar's cell in the region's inset (ZxGrids.outset) and the lit row a band across its paper. */
 .zx:not(.phone) .zx-actions-region .zx-row { column-gap: 0; padding-right: 1ch; }
+/* Any other row at a desk: its band through the box's inset, its words where the page's are. */
+.zx:not(.phone, .named) .zx-box .zx-row { padding-inline: calc(1ch + 0.5px); }
+.zx:not(.phone, .named) .zx-box .zx-row:has(.zx-price.stake) { padding-left: calc(3ch + 0.5px); }
 .zx-row.shut { cursor: default; color: var(--zx-dim); }
 /* Done here with nothing new to give (Spent, OR-6700): the dim ink, still taken. */
 .zx-row.spent:not(.lit) { color: var(--zx-dim); }

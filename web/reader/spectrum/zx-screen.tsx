@@ -250,11 +250,11 @@ export class ZxScreen {
   private static Menu({ parts, grid, shown, at }: { parts: ZxParts; grid: ZxGrid; shown: { rows: ZxRow[]; pages: number };
     at: { lit: number; armed?: string; said: string; asked?: string; light: (n: number) => void; read: (row: ZxRow, n: number) => void;
       taken?: { id: string; n: number }; pressed?: string } }) {
-    const out = ZxGrids.outset(grid, !!parts.field);
+    const out = ZxGrids.outset(grid);
     return <>
       <ol className="zx-rows" {...PageFrame.slot('menu')} aria-label="What you can do"
         // Fractional cells round down at 4/3 scale. Leave half a CSS pixel each side for the last glyph.
-        style={{ marginInline: out ? `calc(-${out}ch - 0.5px)` : 0 }}>
+        style={{ marginInline: `calc(-${out}ch - 0.5px)` }}>
         {shown.rows.map((row, i) => <li key={row.id}><ZxRows.Row row={row} n={i + 1} lit={at.lit === i}
           armed={at.armed === row.id} taken={at.taken?.id === row.id ? at.taken.n : 0} pressed={at.pressed === row.id}
           onLight={() => { if (!at.pressed && !parts.busy) { at.light(i); } }} onRead={() => at.read(row, i)} /></li>)}

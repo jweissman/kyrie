@@ -18,7 +18,6 @@ import { RestingPage, type Seen } from './resting-page';
 import { RowLit } from './row-lit';
 import { SceneTold } from './scene-told';
 import { WayBack } from './way-back';
-import { StandingRow } from './standing-row';
 import { SpeechOwed } from '../presentation/speech-owed';
 import { ThingAsked } from './thing-asked';
 import { TimeRow } from './time-row';
@@ -103,7 +102,6 @@ export class PlaceQuestion {
   // What asks by this id: which of the rows gathered behind it (GatheredRow), for how long (TimeRow), or what to do to
   // a thing (ThingAsked).
   private static opener(frame: Asked, menu: MenuNode, id: string): Choice | undefined {
-    if (id === StandingRow.id) { return StandingRow.opener; }
     if (GatheredRow.is(id)) { return GatheredRow.opener(id, FourSeats.of(new RestingPage(frame, menu)).asks[id]); }
     return id === TimeRow.id ? TimeRow.opener(menu, new Set(frame.leaf.glance?.spent ?? []))
       : BoxRow.opener(frame, menu, id) ?? ThingAsked.opener(menu, id);

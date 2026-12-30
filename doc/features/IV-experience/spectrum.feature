@@ -1027,14 +1027,14 @@ Feature: The Spectrum: the player descaled, a rendering option
     Test: says every word the aside holds and opens every page it opens, by rows alone from the place
     Status: closed (30 Dec, spectrum-rows-1230): the engine's page, "How you stand" (StandingPage), from the same words as
       the aside's (PartyAside.of), so what is added there and not here fails the spec; the row to it at the end of the
-      place's own (StandingRow), never a fifth; Escape at rest and a press anywhere on the bar open it, the cross puts it
+      place's own (StandingRow), in no act's place; Escape at rest and a press anywhere on the bar open it, the cross puts it
       away; and a new life is under Options. The aside, its mark and the drawn hex are gone from the Spectrum
     When: M22-beta, Game
 
   Scenario: The way to how the company stands is a row at the end of the place's own, and no page gives up an act for it
     Spec: test/small/how-you-stand.test.ts
     In: the quiet row to it
-    Test: stands on the last of the place's own pages alone, and no page gives up an act for it or has a fifth
+    Test: stands on the last of the place's own pages alone, and no page gives up an act for it
 
   Scenario: In the pitch dark the way to how the company stands comes after the last of the place's pages, never a second turn on one
     Spec: test/small/how-you-stand.test.ts

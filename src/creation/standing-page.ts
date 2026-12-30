@@ -24,8 +24,10 @@ export class StandingPage {
       ...a.aim?.opens ? [this.opens(a.aim.opens.command!, 'aims', 'Your aims')] : [],
       ...map ? [this.opens(map.command!, 'map', map.label)] : [],
       ...a.foot.filter(r => r.act.kind === 'options')];
-    // Where the company has a page of its own, its members are said there.
-    return this.page(this.named, rows, PartyAside.lines(many ? { ...a, members: [], followers: [] } : a), this.away);
+    // Where the company has a page of its own, its members are said there; and where the map is a row, what is known
+    // hereabouts is.
+    return this.page(this.named, rows, PartyAside.lines({ ...a, ...many ? { members: [], followers: [] } : {},
+      ...map ? { hex: undefined } : {} }), this.away);
   }
   // Each of the company a row, with how they are beside the name; whoever follows them said over the rows.
   private static company(a: AsideShown): EnginePage {
