@@ -1,9 +1,10 @@
 #!/usr/bin/env bun
 // The suite's kept time (test/timings.json), whole and by the aspect of the game it is spent on (the owner, 30
 // December: "our test load could be much more economically distributed across features/regressions/things we actually
-// care about"; OR-13828). The whole is a ratchet (ratchets.json: suite.minutes) that only falls: a dear spec added is
-// paid for by another made cheaper. By aspect it is said and not held: a spec's time falls to the aspects whose
-// scenarios name it (doc/features), shared alike among them, and to nobody where none does.
+// care about"; OR-13828). The whole is a ratchet (ratchets.json: suite.minutes) that only falls, by the half hour, so
+// that a cheap spec lands without another cut for it, and an hour of dear ones does not. By aspect it is said and not
+// held: a spec's time falls to the aspects whose scenarios name it (doc/features), shared alike among them, and to
+// nobody where none does.
 //   bun scripts/kept-time.ts
 import { readFileSync } from 'node:fs';
 import { FeatureFiles, type FeatureFile } from './features/file';
@@ -17,6 +18,9 @@ export class KeptTime {
   static minutes(times = this.times()): number {
     return Math.ceil(Object.values(times).reduce((n, ms) => n + ms, 0) / 60_000);
   }
+  // What the ratchet holds: the half hour the whole comes within.
+  static held(times = this.times()): number { return Math.ceil(this.minutes(times) / this.step) * this.step; }
+  static readonly step = 30;
   // The aspects each spec's scenarios stand under.
   static named(files: readonly FeatureFile[]): Map<string, Set<string>> {
     const out = new Map<string, Set<string>>();

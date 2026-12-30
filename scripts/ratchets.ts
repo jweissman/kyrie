@@ -97,7 +97,7 @@ if (import.meta.main) {
       'perk-map.tradedOff': { direction: 'max' as const, value: perks.tradedOff },
       'kyr-writers.templates': { direction: 'min' as const, value: writers.templates },
       'untimed-specs': { direction: 'min' as const, value: Ratchets.untimed() },
-      'suite.minutes': { direction: 'min' as const, value: KeptTime.minutes() },
+      'suite.minutes': { direction: 'min' as const, value: KeptTime.held() },
       'small.whole': { direction: 'min' as const, value: SmallLane.whole() },
       ...Ratchets.falling('sound', await SoundHeld.count()),
       'world-starters': { direction: 'min' as const, value: WorldStarters.list().length },

@@ -604,7 +604,7 @@
   "srd-conditions.absent": {"direction":"min","value":14},
   "srd-conditions.divergent": {"direction":"min","value":12},
   "subtitle-census.repeats": {"direction":"min","value":0},
-  "suite.minutes": {"direction":"min","value":918},
+  "suite.minutes": {"direction":"min","value":930},
   "told-of.behind": {"direction":"min","value":4},
   "untimed-specs": {"direction":"min","value":1},
   "wanderers.same": {"direction":"min","value":1},

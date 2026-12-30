@@ -8,7 +8,8 @@ import kept from '../../ratchets.json';
 describe('the suite\'s kept time', () => {
   it('is no more than it was: a dear spec added is paid for by another made cheaper', () => {
     expect(KeptTime.minutes()).toBeGreaterThan(0);
-    expect(KeptTime.minutes()).toBeLessThanOrEqual(kept['suite.minutes'].value);
+    expect(KeptTime.held()).toBeLessThanOrEqual(kept['suite.minutes'].value);
+    expect([KeptTime.held({ a: 30 * 60_000 }), KeptTime.held({ a: 30 * 60_000, b: 1 })]).toEqual([30, 60]);
   });
   it('falls to the aspects whose scenarios name a spec, shared alike, and to nobody where none does', () => {
     const file = (aspect: string, spec: string) => FeatureFiles.parse(

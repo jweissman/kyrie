@@ -1263,8 +1263,9 @@ Feature: Testing instruments
     Spec: test/small/kept-time.test.ts
     In: the suite's kept time
     Test: is no more than it was: a dear spec added is paid for by another made cheaper
-    Status: closed (30 Dec, inner-loop-1230): ratchets.json's suite.minutes, 918, and `bun scripts/kept-time.ts` says it
-      by aspect: 578 of them are of specs no scenario names
+    Status: closed (30 Dec, inner-loop-1230): ratchets.json's suite.minutes, 918 held as 930, by the
+      half hour (the lead: held to the minute, every new spec would be red), and `bun scripts/kept-time.ts` says it by
+      aspect: 578 of them are of specs no scenario names
     When: M22-beta, Instruments
 
   @OR-13829 @P2 @requirement

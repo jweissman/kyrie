@@ -171,6 +171,13 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 - **A drawn floor can be built with** (OR-13782): each template has one plain shape beside its chances, proved sound as it is
   read, so that a life whose every draw is refused has a floor all the same; each is laid out as it is drawn; and the lint
   draws every template two hundred times. The first dungeon's floors are to be made so next.
+- **A census of the gold judges again** (OR-13829): it had excused every act on the walks to the provinces, and gold taken off
+  a step turns it red now where it stayed green. Seven other walks and censuses that could have passed by reading nothing
+  are held above nothing too.
+- **A heavy run waits for its memory** (OR-13823), and says what holds it; `bun run typecheck` and `lint` take a slot by
+  themselves. The machine went down on 30 December for want of this.
+- **The suite's hours only fall** (OR-13828): 15.3 are kept, held by the half hour. Of them, 63 in a hundred are of specs that
+  no feature names.
 
 ## Next to land
 
