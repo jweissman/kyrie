@@ -5,6 +5,7 @@ import type { ReaderApp } from '../../../web/reader/reader-app';
 import type { CombatScreen, CombatantRow } from '../../../src/presentation/screen-types';
 import type { ConditionMark } from '../../../src/presentation/condition-marks';
 import { ChoiceList } from '../../../src/presentation/choice-list';
+import { ZxCompany } from '../../../web/reader/spectrum/zx-company';
 import { ZxField } from '../../../web/reader/spectrum/zx-field';
 import { ZxSides } from '../../../web/reader/spectrum/zx-sides';
 import { ZxGrids } from '../../../web/reader/spectrum/zx-grid';
@@ -292,5 +293,17 @@ describe('Interface › What a fight asks in the Spectrum', () => {
     expect(said).toEqual(['turns come by speed; time waits for your order',
       expect.stringContaining('you too, this turn: each strikes'),
       expect.stringContaining('you too, this turn: no one strikes; each covers')]);
+  });
+});
+describe('Interface › The fight in the Spectrum: a figure danced', () => {
+  it('stands under the dancer\'s own name, in view at any size, and is no line of the log (OR-13702)', () => {
+    const steps = ['a flourish', 'a guard'], combat = Fight.screen(), under = [{ ...Fight.under('The dance'), steps }];
+    combat.allies = [Fight.fighter('sibyl', 'Sibyl', 7, { statuses: under })];
+    expect(ZxSides.field(Fight.app(combat).state.frame!).log.filter(l => l.kind === 'worn')).toEqual([]);
+    expect(Fight.html(combat, [390, 844, 3]))
+      .toMatch(/data-ours="sibyl".*?name">Sibyl<.*?a flourish, a guard<\/span><\/li>/);
+    // In a place of few letters without its articles, or its last step alone.
+    expect(ZxCompany.figure(steps, 16)).toBe('flourish, guard');
+    expect(ZxCompany.beside({ id: 'sibyl', name: 'Sibyl', value: '+5', bar: .5, steps }, 14)).toBe('+5 · guard');
   });
 });

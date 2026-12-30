@@ -100,7 +100,8 @@ export class ZxSides {
   }
   // One of the company: the sitter who is them, else the portrait they have; and what is left of them.
   private static ours(a: CombatantRow): ZxOurs {
-    return { ...a.down ? ZxSides.stands(a, 'down') : ZxSides.stands(a, ZxSides.before(a), a), ...a.down ? { down: true } : {},
+    const steps = a.statuses.find(s => s.steps)?.steps;
+    return { ...a.down ? ZxSides.stands(a, 'down') : ZxSides.stands(a, ZxSides.before(a), a), ...steps ? { steps } : {}, ...a.down ? { down: true } : {},
       ...a.acting ? { acting: true } : {} };
   }
   private static stands({ id, name, face }: Pick<MemberRow, 'id' | 'name' | 'face'>, value: string, of?: Bodied): ZxOurs {
@@ -138,9 +139,9 @@ export class ZxSides {
   }
   // The company's own, in a line after how the fight stands, where they are in view however many the foes are: their
   // hurt is the status line's, which has no room for more. But never whose the candle is ("Isot candlelit." had closed
-  // a fight won without a wound: OR-13462).
+  // a fight won without a wound: OR-13462), nor a dance, whose figure stands under the dancer's name (ZxOurs.steps).
   private static under(company: readonly CombatantRow[]): string[] {
-    const under = company.map(a => ({ ...a, statuses: a.statuses.filter(s => !(s.id in CarriedFlame.kinds)) }))
+    const under = company.map(a => ({ ...a, statuses: a.statuses.filter(s => !(s.id in CarriedFlame.kinds) && !s.steps) }))
       .filter(a => a.statuses.length).map(a => `${Words.short(a.name)} ${ZxField.marks(ZxSides.worn(a))}`);
     return under.length ? [`${under.join('; ')}.`] : [];
   }

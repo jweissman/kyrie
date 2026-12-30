@@ -13,6 +13,9 @@ import { Targeting } from './rules/targeting';
 // What an act would do to the figure of the one acting: begin one, go on with it, finish it, or break it; which figures
 // it can then come to, by name (the one it finishes, alone); and in words for its row, whole and in few.
 export interface Step { does: 'begins' | 'goes' | 'finishes' | 'breaks'; toward: string[]; said: string; brief: string;
+  // What the line under its row says first, where a phone's holds some thirty letters: where it leads, or, of one that
+  // finishes a figure its row names already, what that gives.
+  leads: string;
   // Which kind of step it is (a blow, a guard), by its id; none for one that is no step, and lets the figure go.
   kind?: string }
 interface Danced { held: ConditionInstance; dance: Dance }
@@ -90,14 +93,23 @@ export class Figures {
   }
   private static said({ breaks, now, dance, toward }: { breaks: boolean; now: number; dance: Dance; toward: string[] }):
     Omit<Step, 'toward'> {
-    const ends = toward.join(' or ') || 'no figure';
-    if (breaks) { return { does: 'breaks', said: 'breaks the figure', brief: 'breaks the figure' }; }
+    if (breaks) {
+      return { does: 'breaks', said: 'breaks the figure', brief: 'breaks the figure', leads: 'breaks the figure' };
+    }
+    const ends = Figures.named(toward), one = toward.length < 2;
     if (now >= dance.length) {
       const gives = dance.figures.find(f => f.name === toward[0])?.brief;
-      return { does: 'finishes', said: `finishes ${ends}${gives ? `: ${gives}` : ''}`, brief: `finishes ${ends}` };
+      return { does: 'finishes', said: `finishes ${ends}${gives ? `: ${gives}` : ''}`, brief: `makes ${ends}`,
+        leads: gives ?? `finishes ${ends}` };
     }
-    return now > 1 ? { does: 'goes', said: `goes on toward ${ends}`, brief: 'goes on' }
-      : { does: 'begins', said: `begins ${ends}`, brief: 'begins a figure' };
+    const leads = toward.length === dance.figures.length ? 'to any of the figures' : `to ${ends}`;
+    return now > 1 ? { does: 'goes', said: `toward ${ends}`, brief: one ? `toward ${ends}` : 'goes on', leads }
+      : { does: 'begins', said: `begins ${ends}`, brief: one ? `begins ${ends}` : 'begins a figure', leads };
+  }
+  // "the Reaping, Lament or Homecoming": the article once, or the last of them would not be read on a phone.
+  private static named(toward: readonly string[]): string {
+    const names = toward.map((name, i) => i ? name.replace(/^the /, '') : name), last = names.pop();
+    return !last ? 'no figure' : names.length ? `${names.join(', ')} or ${last}` : last;
   }
   // An act done: the step it was, and, where it finished a figure, what that gives, falling on whoever the act was
   // aimed at, or where that one is down or a friend, on the foe nearest falling; with none left standing it gives
@@ -113,15 +125,5 @@ export class Figures {
     const foes = context.fighters.filter(f => f.team !== actor.team && f.hp > 0).sort((a, b) => a.hp - b.hp);
     const on = foes.find(f => f.id === at.target) ?? foes[0];
     if (made && on) { AbilityUse.follow(actor, made.gives, on, context); }
-  }
-  // The figure of the one acting so far, in words, for what a fight says before its rows; none for one who dances none.
-  static lines(state: Readonly<BattleState>): string[] {
-    const actor = state.combatants.find(f => f.id === state.actor), danced = actor && Figures.of(actor);
-    if (!danced || actor.team !== 'fighters') { return []; }
-    const { held: { steps = [] }, dance } = danced, whose = actor.id === state.you ? 'Your' : `${actor.name}'s`;
-    const named = steps.map(id => dance.steps.find(s => s.id === id)!.name);
-    if (!named.length) { return [`${whose} figure is not begun.`]; }
-    return [`${whose} figure so far: ${named.join(', then ')}.`
-      + (named.length === dance.length - 1 ? ' One step more, unlike the last, finishes it.' : '')];
   }
 }

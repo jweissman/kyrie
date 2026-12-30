@@ -86,13 +86,14 @@ describe('the page of a fight danced', () => {
     danced(['inspire', blow], b => {
       while (!b.state.outcome && b.acting !== 'who') { b.step(b.chosen()); }
       if (b.state.outcome) { return; }
-      expect(DancerPage.said(b).join(' ')).toContain('Your figure so far: a flourish, then a blow. One step more, '
-        + 'unlike the last, finishes it.');
+      expect(DancerPage.figure(b)).toBe('The dance: a flourish, a blow');
       expect(row(b, blow)?.stake).toStartWith('breaks the figure');
       expect(row(b, 'defend')?.stake).toContain('finishes the Homecoming: wounds close');
+      // The line under a row says first what its step comes to, before how likely the blow lands (OR-13702).
+      expect(row(b, 'defend')?.note).toStartWith('wounds close');
       const runner = new RunnerFight(); void runner.controller(b);
       const told = [...runner.lines(), ...runner.choices().map(c => c.label)].join('\n');
-      expect(told).toContain('Your figure so far: a flourish, then a blow.');
+      expect(told).toMatch(/\d, a flourish, a blow( ·| \|)/);
       expect(told).toContain('finishes the Homecoming: wounds close');
     });
   });
@@ -142,20 +143,21 @@ describe('the encyclopedia\'s trial of the dance (OR-13702)', async () => {
     while (w.frames.length <= seen) { await Bun.sleep(5); }
     return w.frames.at(-1)!;
   };
-  it('is a sword-dancer alone against the bear, in the reader\'s own hands, the figure said from the first turn', async () => {
+  it('is a sword-dancer alone against the bear, in the reader\'s own hands, her dance on her own card from the first turn', async () => {
     expect(BookOpposition.heroes(entry).map(h => h.classId)).toEqual(['bard']);
     const seen = w.frames.length; void w.move(`foe:${entry}`);
     const opens = await next(seen), { allies, foes } = opens.combat!;
     expect([opens.opening, allies.map(f => f.name), foes.map(f => f.name)])
       .toEqual([['A sword-dancer of level 5 faces the bear.'], ['Sibyl'], ['the bear']]);
-    expect(JSON.stringify(opens)).toContain('Your figure is not begun.');
     const rows = Object.values(opens.question!.hand!.levels).flat().flatMap(p => p.rows);
-    expect(rows.find(r => r.id === 'ability:inspire')?.stake).toContain('begins the Lament or the Homecoming');
+    expect(rows.find(r => r.id === 'ability:inspire')?.stake).toContain('begins the Lament or Homecoming');
+    expect(rows.find(r => r.id === 'ability:inspire')?.note).toStartWith('to the Lament or Homecoming · ');
     // Its first rows are the blow and the two steps that would do most for the figure, a kind each, before the rest.
     const top = opens.question!.hand!.levels[FightHand.top]![0]!.rows;
     expect(top.map(r => r.id.replace(/:.*/, '')).slice(0, 3)).toEqual(['ability', 'ability', 'ability']);
     expect(top.slice(0, 3).filter(r => !r.stakeBrief)).toEqual([]);
-    expect(allies.flatMap(f => f.statuses.map(s => s.id))).not.toContain('sword_dance');
+    expect(allies.flatMap(f => f.statuses.map(s => s.id))).toContain('sword_dance');
+    expect(allies[0]!.statuses.find(s => s.steps)?.steps).toEqual([]);
     expect(opens.question!.hand!.opens).toBe(FightHand.threshold);
   });
 });

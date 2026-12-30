@@ -15,16 +15,23 @@ import { HeroLooked } from '../hero-looked';
 export class FightWorn {
   static readonly looked = new HeroLooked();
   static View({ of, worn }: { of: string; worn: readonly ConditionMark[] }) {
-    const [list, fits] = FightWorn.useRoom(worn.length), over = worn.length > fits;
-    const shown = over ? worn.slice(0, Math.max(0, fits - 1)) : worn, rest = worn.slice(shown.length);
+    // A dance stands last and always, the steps of its figure so far written in its pip, where they have the room.
+    const dance = worn.find(w => w.steps), all = worn.filter(w => w !== dance);
+    const [list, room] = FightWorn.useRoom(worn.length), fits = dance ? room - 1 : room, over = all.length > fits;
+    const shown = over ? all.slice(0, Math.max(0, fits - 1)) : all, rest = all.slice(shown.length);
     if (!worn.length) { return null; }
     return <ul className="worn" ref={list} aria-label="Under">
-      {shown.map(w => <li key={w.id} data-condition={w.id} className={w.helps ? 'helps' : undefined}
-        {...FightWorn.points(`${of}/${w.id}`, w.said)}>
-        <Glyphs.View id={w.glyph} className="worn-glyph" />
-        {w.turns !== undefined && <b aria-hidden="true" className="pip">{w.turns}</b>}</li>)}
+      {shown.map(w => FightWorn.one(of, w))}
       {over && <li className="more" {...FightWorn.points(`${of}/${shown.length}`, FightWorn.listed(rest))}>+{rest.length}</li>}
+      {dance && FightWorn.one(of, dance)}
     </ul>;
+  }
+  private static one(of: string, w: ConditionMark) {
+    const pip = w.steps?.join(', ') || w.turns;
+    return <li key={w.id} data-condition={w.id} className={w.helps || w.steps ? 'helps' : undefined}
+      {...FightWorn.points(`${of}/${w.id}`, w.said)}>
+      <Glyphs.View id={w.glyph} className="worn-glyph" />
+      {pip !== undefined && <b aria-hidden="true" className={w.steps ? 'pip figure' : 'pip'}>{pip}</b>}</li>;
   }
   // What is said of the one looked at, by its key: whose it is and which, or those past the room, by the first of them.
   static Said({ fighters }: { fighters: readonly CombatantRow[] }) {
