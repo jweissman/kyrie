@@ -533,6 +533,28 @@ Feature: Start-up and loading
       come at 2.3 s. So no fresh start comes under a second by that alone; a world made ahead does (nightly 51989231327:
       `ahead` 651 ms, `aheadFirst` 907, against start 3722 and first 3866), and what is left to win is to
       have one made ahead for more of those who begin
+    Note: a fresh start by what a player waits for (30 Dec, coldstart-1230; findings only). A life of a warrior alone, begun as the
+      page begins one (what is near held through the first frame), a process each, six runs of two seeds in turn on a machine
+      other builders shared; the middle, and the least and the most, in ms.
+        asking where it begins        s0  254 (235 to 268)     kite  188 (171 to 216)
+        the country drawn             s0 1241 (1088 to 1294)   kite 1066 (969 to 1195)
+        the world composed            s0 2126 (1946 to 2596)   kite 1782 (1631 to 2210)
+        the first frame told          s0  728 (674 to 840)     kite  695 (655 to 903)
+        to the first frame            s0 4388 (3948 to 4934)   kite 3703 (3449 to 4472)
+        what was held, taken up       s0 1294 (1159 to 1603)   kite 2538 (2337 to 3101)
+        the first press itself        s0  175 (152 to 215)     kite  353 (327 to 420)
+        first entry to a place held   s0  488 (433 to 554)     kite  798 (657 to 848)
+      Composing is the largest part of the wait for a frame, near half of it, and drawing a little over a quarter. The press
+      is not what costs: what is taken up behind the first frame is, seven times the press on both seeds, and a press made at
+      once waits for it (one that stays on the road in goes before it: OR-9363). kite's is twice s0's, so it is by what stands near the
+      company that this wait is set, and not by how large the country is. An entry into a place whose module was held (s0's
+      inn, the first step; kite's barracks, the fourth) is a half to three quarters of a second where a step between places
+      already in is 150 to 230 on kite, and the module's own installing is the least of it, 69 of 488 and 122 of 798: some
+      120 and 240 are the whole take-up, and more than half is the frame after it, whose readings are of another module and
+      are all worked out again. So two things are worth trying, in this order: to take up what is held a part at a time, so
+      that a press waits for one part and not for all; and to carry the page's kept readings over a module that joins and
+      touches none of what they read, which would serve the entry and the take-up alike. One seed more, a1, walked 150 steps
+      with nothing left held, all of it taken up behind its first frame (3.3 to 4.0 s, two runs)
     Note: a company one way off a green has no story made for its first page (26 Dec, framed-1226;
       test/placements-a1). Of 14 seeds, a1, kite, a3 and orrery made six to nine there, for a way offered to the
       green; left out, nothing the page or the terminal says changed but the town's plan, which was laid out again round
