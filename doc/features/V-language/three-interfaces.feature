@@ -386,5 +386,61 @@ Feature: Player, author and procedural agent meeting one authoritative fiction
       A scene can be read through as its talk alone | the owner, 30 December (asks/2026-12-30-beta-to-gamma.md, DR-627)
     How: acceptance: one command from a line on a page to its file and line, and one that plays the kept moment again after
       an edit and shows the two tellings side by side; no editing from the page back to the source
+    Note: what stood, 30 December, arrow by arrow. The line's source: `inspect` gives an act's file and line
+      (OR-13740), `review` the declaration that made each sentence, as the engine recorded it, and no line; nothing
+      joined them. The edit: the author's own editor. The same circumstances: `read replay` and `review replay` play
+      a kept journey again, but the second refuses it whole where one step differs, and neither says why a choice is
+      gone. What changed: `read` sets two tellings side by side in a page, and says nothing of outcomes or choices.
+      The diagnostics: a script's fault is said at its own line; a template's is said in a drawn world's Kyr, on no
+      disk, and a name it has wrong at no line at all. `scene play --watch` is the loop for one script, from its
+      head
+    Spec: test/revise.test.ts
+    In: a line of a scene, revised
+    Test: is named, edited on disk, and told anew; what else changed on the way is told after it
+    Status: closed (30 Dec, source-loop-1230): `bin/kyrie revise keep <name> <what play is asked> "<step>" …` keeps a
+      moment, every step of the way to it; `revise where <name> ["words"]` names the file and line of each row of a
+      line told, a template's or a scene's; after an edit, `revise again <name>` asks the same commands of the world as
+      it is written now, and tells the last step as it was and as it is, then whatever else is otherwise on the way:
+      words, choices, outcomes, changes, the place and the hour. Where a step is refused, or one before the last leaves
+      the world otherwise, it says PARTED, at which step and why, and plays no more (that ends the way is told by the
+      step and why, the same spec). What does not compile is said at its line, and its column where a name is wrong, in
+      the template or the scene (that no longer compiles is said at its place in the template). A template's edit in s0
+      is seen in six to eight seconds, a scene's in one adventure in two: OR-13746. The talk alone: OR-13743;
+      the diagnostics there are for prose: OR-13744; a moment met on the page: OR-13745
+    When: M22-beta, Instruments
+
+  @OR-13743 @P2 @requirement
+  Scenario: A scene is read through as its talk alone
+    Wanted: The dialogue of a scene, or of a kept moment, rehearsed by itself: who says what in turn, down each way its
+      choices lead, with none of the page about it | OR-13784's remainder, 30 December (DR-627)
+    How: `revise` keeps the steps, and ReviewProvenance the declaration of each line; a mode of `scene play` first
+    Status: open (30 Dec)
+    When: M22-beta, Instruments
+
+  @OR-13744 @P3 @requirement
+  Scenario: What an edit does to the prose is said at its span, an error told apart from a matter of taste
+    Wanted: `revise again` says what does not compile, and nothing of what the lints would say of the words just
+      changed (their length, a name told twice, a voice), which are asked file by file, by other commands
+      | OR-13784's remainder, 30 December (DR-627)
+    How: the lints asked of the rows changed alone (EditFaults knows the files), errors first, taste after and said to be
+    Status: open (30 Dec)
+    When: M22-beta, Instruments
+
+  @OR-13745 @P2 @requirement
+  Scenario: A moment met on the page is kept as it stands, and revised
+    Wanted: `revise keep` is asked a play as `kyrie play` is, by its steps. A life played in the browser or through the
+      play service, one with a fight fought by hand among them, cannot be kept by it, though its transcript replays
+      | OR-13784's remainder, 30 December
+    How: `keep` given a transcript, its commands played by KeptMoment as `perform` plays them
+    Status: open (30 Dec)
+    When: M22-beta, Instruments
+
+  @OR-13746 @P2 @requirement
+  Scenario: An edit to a drawn world's line is seen in under five seconds
+    Wanted: `revise again` of one question in s0 takes 6.3 to 8 seconds from the edit, on the lead's machine with five
+      others at work on it. Of 6.4 within the process: the process and its code 0.6, the country drawn 1.2, its module
+      made 0.5, the installs 1.5, the company 1.2, the first rows 0.5, the step and its page 0.6 | OR-13784, 30 December
+    How: the heads made again after every edit, two seconds and a half, are gone (HeadsFile: a template is no part of
+      them). Next the company and the installs that an edited line does not touch, kept from the moment before it
     Status: open (30 Dec)
     When: M22-beta, Instruments

@@ -796,6 +796,12 @@ what its neighbours declare for unknown (OR-12944).
 - `bin/kyrie forecast <campaign> [--callings warrior,mage]` says how each band would go against novices of each calling.
 - `bin/kyrie inspect --why …` explains (§5).
 
+**Revise a line where it was met.** `bin/kyrie revise keep <name> --world <seed> "<label>" …` (or a campaign, or a kept
+play) plays to a moment and names the file and line of all it told; `revise where <name> "words"` names those of any
+line on the way. Edit it there, then `bin/kyrie revise again <name>` plays the same choices and sets what is said now
+beside what was said, with whatever else changed on the way. Where the edit changes the way itself it says PARTED, at
+which step and why, and plays no further. What does not compile is said at its line in your own file.
+
 **A probe campaign.** A situation or site has no campaign of its own. Install it in a small country of its own under
 `test/fixtures/<id>/`, as `bin/kyrie new site <id>` writes for a site. Then a spec walks it with
 `Journey.start('test/fixtures/<id>/probe.campaign.json', '<id>')`, `j.play(...labels)`, `j.page` and

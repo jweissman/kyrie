@@ -49,6 +49,7 @@ import { CheckpointStore } from '../session/checkpoint-store';
 import { Serve } from './serve';
 import { JourneyRead } from './journey-read';
 import { ReviewTool } from './review-tool';
+import { ReviseTool } from './revise-tool';
 import { DeemWorkbench } from './deem-workbench';
 import { StatsTool } from './stats-tool';
 import { existsSync, readFileSync } from 'node:fs';
@@ -76,6 +77,8 @@ export class KyrieCli {
     '           bin/kyrie inspect <campaign.json | module.kyr> | --world <seed> "<choice>" [--seed s] [--steps steps.json] [step ...]',
     '           bin/kyrie inspect --why fact|placement <campaign.json> | --world <seed> "at(x, ?)" | <id> [step ...]',
     '           bin/kyrie inspect --dependents <campaign.json> | --world <seed> <symbol> (what reads, writes or names it)',
+    '           bin/kyrie revise keep <name> <play …> | where <name> ["words"] | again <name>  (a line met in play, the',
+    '                file and line it is written at, and after an edit the same moment again, old words beside new)',
     '           bin/kyrie play scene|character <id> --in <adventure> [--context name] [step ...] [--keep name]',
     '           bin/kyrie keep <transcript.json> <name> (a game saved from the browser, kept as a test)',
     '           bin/kyrie countries [--diff [before.json]] [seed ...] (where each authored country lies; what a change moves)',
@@ -143,6 +146,7 @@ export class KyrieCli {
       case 'run': return Runner.main(rest);
       case 'read': return JourneyRead.main(rest);
       case 'review': return ReviewTool.main(rest);
+      case 'revise': return ReviseTool.main(rest);
       case 'deem': return DeemWorkbench.main(rest);
       case 'stats': return StatsTool.main(rest);
       case 'campaign': await Terminal.playCampaign(await Campaign.load(path, TerminalMode.rest(rest)[1] ?? 'campaign',

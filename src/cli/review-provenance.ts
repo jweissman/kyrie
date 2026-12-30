@@ -43,7 +43,7 @@ export class ReviewProvenance {
   }
   // What the engine said it produced in a step: its events' perceptions, voiced lines and results, and the scene's
   // observations and those here, each with what made it.
-  units(events: readonly CampaignEvent[], screen: Screen): Unit[] {
+  units(events: readonly CampaignEvent[], screen: Pick<Screen, 'observed' | 'people' | 'things'>): Unit[] {
     const out: Unit[] = [];
     for (const e of events) {
       for (const p of [...e.perceptions ?? [], ...e.prelude?.perceptions ?? []]) {

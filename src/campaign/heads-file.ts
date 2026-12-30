@@ -14,7 +14,10 @@ export class HeadsFile implements HeadsBuilt {
   // ("plongman is no head": OR-10932).
   private tree?: string;
   constructor(private readonly root = process.cwd()) {}
-  private get hash(): string { return this.tree ??= TreeContent.hash(this.root); }
+  // A country's templates are no part of it: a head is the same in every world (HeadDrafts), however its country is
+  // drawn, and is written in none of them. A word changed in one had cost the next start two seconds and a half, all
+  // the heads made again (OR-13784).
+  private get hash(): string { return this.tree ??= TreeContent.hash(this.root, '.kyrt'); }
   private get path(): string { return join(this.root, HeadsFile.dir, 'heads.json'); }
   read(): string | undefined {
     if (!existsSync(this.path)) { return undefined; }
