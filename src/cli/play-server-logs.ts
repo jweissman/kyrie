@@ -1,4 +1,6 @@
+import { spawn } from 'node:child_process';
 import { existsSync } from 'node:fs';
+import { createInterface } from 'node:readline';
 
 type Say = (line: string) => void;
 
@@ -15,16 +17,9 @@ export class PlayServerLogs {
     if (!existsSync(file)) { say(`Nothing is logged yet: ${file} is not there.`); return 1; }
     // Followed by its name, through a log begun anew, and for no longer than this process stands.
     const follow = args.includes('--tail') ? ['-F', `--pid=${process.pid}`] : [];
-    const tail = Bun.spawn(['tail', '-n', lines, ...follow, file], { stdout: 'pipe', stderr: 'ignore' });
-    const text = new TextDecoder();
-    let rest = '';
-    for await (const some of tail.stdout) {
-      const whole = (rest + text.decode(some, { stream: true })).split('\n');
-      rest = whole.pop()!;
-      for (const line of whole) { say(this.said(line)); }
-    }
-    if (rest) { say(this.said(rest)); }
-    return tail.exited;
+    const tail = spawn('tail', ['-n', lines, ...follow, file], { stdio: ['ignore', 'pipe', 'ignore'] });
+    for await (const line of createInterface({ input: tail.stdout })) { say(this.said(line)); }
+    return 0;
   }
   static said(line: string): string {
     const kept = this.read(line);
