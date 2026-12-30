@@ -182,6 +182,10 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
   world was begun last. Found by a review the owner passed on, and mended the same evening.
 - **The order of what comes next** is DR-637, from two reviews: a homecoming that is a choice, the first four presses, and
   the stories already written met by those who play.
+- **Every floor is laid out as rooms, walls, corridors and doors** (OR-13870), by a package of its own, `kyr-cartographer`,
+  which knows nothing of the game: 200 drawn floors and all 206 written by hand that have two rooms or more, each walkable
+  from room to room. Three looks were drawn, and the floor cut away, with its walls and pillars standing, is chosen. The
+  page still draws dots and curves.
 
 ## Next to land
 

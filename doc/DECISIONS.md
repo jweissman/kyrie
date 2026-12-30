@@ -4757,7 +4757,10 @@ on a big grid and present it to the player". The lead's calls, which can be take
   that can be pressed; and nothing is dressed as a find, a way or a foe (a chest is drawn where there is a cache) (DR-010).
 - **What is not known is not there:** a room not yet seen is not on the plan, and a hidden door is wall until it is found.
 - **The floor itself is cut into squares,** and the plan is made to be looked at: "it should sculpt the floor into a grid,
-  and maybe work a little harder to be aesthetically interesting". Several looks are drawn before one is chosen.
+  and maybe work a little harder to be aesthetically interesting". Of three looks, engraved, lamplit and cut away, the lead
+  chose the last: the floor seen a little from above, its walls, pillars and tables with a height, on dark glass. It is
+  dearer to draw than the engraved and cooler than the lamplit. Gold is kept for the way the page leads, and neither a
+  chest nor the company is drawn in it.
 - **It keeps still.** What is drawn already never moves when more comes to be known.
 - **It is a page of its own,** come to by the map, and adds nothing to the page at rest (DR-631). Its rooms are pressed as
   the rows are, and it offers nothing the rows do not.
