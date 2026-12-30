@@ -282,7 +282,7 @@ Feature: Aims and the gold thread
     Test: says the care, never that nothing bears on the aim, where no bed is known
 
   Scenario: goes on at every act taken in gold
-    Spec: test/gold-path-census.test.ts
+    Spec: test/features/world/the-town-leads-on.pin.test.ts
     In: the gold followed from the first town into every province
     Test: goes on at every act taken in gold
 

@@ -11,8 +11,10 @@ import { Typography } from '../../../src/presentation/typography';
 // (the-town-leads-out). The reference life on s0 down under the stones and back to the board, kept once; for each
 // province, the sign seen on the green, asked of the one it is asked of, and the aim followed by its gold alone to the
 // province's way in, where the province is installed (TownLeadWalk: the ways in the town gives before its own are
-// marked been). A whole drawn life and a trip down, then a walk across the country for each: CI's suite and the
-// night's, never the push lane's ten seconds.
+// marked been). Then, of every province the town gives a lead to, the gold read at every act taken in it (GoldPath,
+// OR-5903): each walked once in the file, for its own case or for the last two (until 30 December the census walked
+// twenty-five of them again, in a file of its own: OR-13824). A whole drawn life and a trip down, then some sixty walks
+// across the country: CI's suite and the night's, never the push lane's ten seconds.
 const reached: Record<string, [RegExp, RegExp, string]> = {
   dryfleet: [/bucket of grey mud/, /[‘']Landfall mud,[’'] says/,
     'Take the east track from the edge of the old woods toward the Seaward Flat.'],
@@ -65,13 +67,22 @@ const reached: Record<string, [RegExp, RegExp, string]> = {
   kettlewarm: [/FOR THE BRAZIER/, /[‘']She was a dragon, over the fell at Kettlewarm,[’'] says/,
     'Take the north track from the edge of the old woods toward the Kettlewarm dale.'],
 };
+let home: TwoExpeditions;
+// How the walk to each province went, for the last two cases: where it came, and the gold that went nowhere. The life
+// itself is its own case's, and let go with it.
+const gone = new Map<string, { at?: string; breaches: string[] }>();
+const walk = async (country: string) => {
+  gone.set(country, { breaches: [] });
+  const r = await TownLeadWalk.walk(home, country);
+  gone.set(country, { at: r.at, breaches: [...r.w.path.breaches] });
+  return r;
+};
+beforeAll(async () => { home = await TownLeadWalk.home(); }, 600000);
 describe('World › The town leads on', () => {
-  let home: TwoExpeditions;
-  beforeAll(async () => { home = await TownLeadWalk.home(); }, 600000);
   // A literal table, so that the feature file's names are read without running the spec (haystack).
   const leads = async (country: keyof typeof reached) => {
     const [seen, told, aim] = reached[country]!;
-    const r = await TownLeadWalk.walk(home, country);
+    const r = await walk(country);
     expect(r.seen).toMatch(seen);
     expect(r.told).toMatch(told);
     expect(r.aim).toBe(aim);
@@ -99,4 +110,26 @@ describe('World › The town leads on', () => {
     ["crowle"], ["bounds"], ["strawking"], ["soulby"], ["bearsrind"], ["lastnote"], ["lotforty"], ["smoor"],
     ["kettlewarm"]] as const)(
     'leads a life from the first town into %s by its sign on the green', country => leads(country), 600000);
+});
+
+// The gold followed, census (OR-5903; GoldPath). At every act taken in gold, the gold goes on: never to a turn with
+// nothing in gold and nothing said of what stands (a map opened that marks nothing: the deserters' bar on the road to
+// Thackrow), never round the same act a third time, never into a fight the company is wiped in. Held at zero: none
+// known since gold2-1202 mended OR-6020, and OR-6001 with it.
+describe('the gold followed from the first town into every province', () => {
+  let order: string[] = [];
+  beforeAll(async () => {
+    order = await TownLeadWalk.order();
+    // One that nothing leads on from is left with nowhere come to, and is said below.
+    for (const country of order.filter(c => !gone.has(c))) { await walk(country).catch(() => undefined); }
+  }, 900000);
+  it('goes on at every act taken in gold', () => {
+    const at = (who: string, breaches: string[]) => breaches.map(b => `${who}: ${b}`);
+    expect([...at('home', home.path.breaches), ...order.flatMap(c => at(c, gone.get(c)!.breaches))]).toEqual([]);
+  });
+  it('leaves no life short of its way in', () => {
+    expect(order.length).toBeGreaterThan(40);
+    expect(order.filter(c => gone.get(c)!.at !== `region__way_${c}`)
+      .map(c => `${c}: come to ${gone.get(c)!.at ?? 'nothing led on'}`)).toEqual([]);
+  });
 });

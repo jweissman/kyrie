@@ -35,6 +35,21 @@ Feature: Journeys over known ways
     In: a way to another hex
     Test: is on the map alone, its aim leading there in gold, and the map sets out on it
 
+  Scenario: From every place out of doors, nothing the page offers goes to a place on another hex, and the map can take each way out
+    Spec: test/hex-ways.test.ts
+    In: a way to another hex is the map’s alone
+    Test: in kahitude
+
+  Scenario: Nor in a second country, kite, does the page offer a place on another hex
+    Spec: test/hex-ways.test.ts
+    In: a way to another hex is the map’s alone
+    Test: in kite
+
+  Scenario: The campaign refuses a way into another hex sent alone, and takes it as a journey
+    Spec: test/hex-ways.test.ts
+    In: the campaign crosses into another hex only on a journey
+    Test: refuses the way sent alone, takes it as a journey, and keeps ways within the hex
+
   Scenario: tells the frontier from the retreat underground, and sees an aim through
     Spec: test/small/frontier.test.ts
     In: the laboratory walked straight at its aim

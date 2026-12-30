@@ -1218,7 +1218,11 @@ Feature: Testing instruments
       10.2. By family first: a life many walk is walked once. Acceptance: those 215 at 2.2 hours or the reason each is
       dearer, every one let go with its mutation, and a ceiling on the whole that only falls | the owner, 30 December
       (asks/2026-12-30-inner-loop.md, DR-640; OR-13306)
-    Status: open (30 Dec)
+    Status: open (30 Dec). The first ten read: the-town-leads-on and gold-path-census made one, each province walked
+      once; standing-modules-gates let go to all-in-one-world; observations-court asks what is near once at a place, not
+      four times; Kept.play keeps a game where it is worth a resume; no-throw-s0 and -s4, hex-ways, the two mills and
+      standing-modules-found kept as they are. A province's acts are not what makes the hard scan dear, as OR-13306
+      had it: they are not in it (OR-13830)
     When: M22-beta, Instruments
 
   @OR-13825 @P2 @requirement
@@ -1251,5 +1255,25 @@ Feature: Testing instruments
     Wanted: Nothing holds the whole suite's time, and it grew. Proposed: the sum of test/timings.json as a ratchet, and by
       it a budget to each aspect, said and not held. Acceptance: a spec of a minute added is red until one is paid
       for | the owner, 30 December (asks/2026-12-30-inner-loop.md)
+    Status: open (30 Dec)
+    When: M22-beta, Instruments
+
+  @OR-13829 @P2 @requirement
+  Scenario: The gold's census can say where the gold ends
+    Wanted: Read of the walks into Dryfleet and Pentrice, no act taken in gold could be found dead: each came where the
+      company is amid its aim's site, or met its aim, and both are excused (GoldPath.after). With the gold taken from
+      every turn the census said it went on; that a walk was left short said it instead. Since the ways in came within
+      the town's own hex (OR-8125). A gold going round is still said. Acceptance: the gold taken from one turn of a walk
+      is red, or the case says what it reads | inner-loop-1230, 30 December (DR-640)
+    Status: open (30 Dec)
+    When: M22-beta, Instruments
+
+  @OR-13830 @P2 @requirement
+  Scenario: The hard scan performs the acts of the provinces
+    Wanted: "No world contains an action that would throw", and the scan stands in a world whose provinces are only their
+      ways in: of 3,965 acts it holds, 25 are a province's, and of 765 it performs on s0, 561 are the land's. The seventy-two
+      provinces' own are performed by no scan, but for what a curious player comes to (adventure-census). Acceptance:
+      each province's acts presented and performed once, on one seed, and the scan no dearer than now |
+      inner-loop-1230, 30 December (DR-640)
     Status: open (30 Dec)
     When: M22-beta, Instruments
