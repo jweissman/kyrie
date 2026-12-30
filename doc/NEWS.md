@@ -108,11 +108,11 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
   sensors last a minute per level after casting. Hold a Wall of Fire with concentration.
   Attackers remember a figment they have seen through. The handbook gives the targets,
   saving throws and lifetimes of these spells.
-- **Twenty more wizard spells** (DR-593). Seal a door, raise a wall across a route,
+- **Twenty more wizard spells** (DR-609). Seal a door, raise a wall across a route,
   carve a way through stone or open a private crossing. Guide a Flaming Sphere back to the
   same foe. Wizards can learn 305 of 377 source titles. Clerics gain Wall of Stone and
   Stone Shape, and Travel teaches Phase Door.
-- **A prayer at its own level** (DR-592). Air teaches Wind Wall at level two. Every
+- **A prayer at its own level** (DR-608). Air teaches Wind Wall at level two. Every
   cleric can learn it at three. The handbook names the domains for a borrowed prayer.
   Wizards can study Arcane Mark. A fire ward absorbs only the fire in Flame Strike.
 - **Twenty-four more cleric titles** (DR-570). Ask for an omen at a crossroads, free a

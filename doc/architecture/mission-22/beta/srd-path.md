@@ -241,7 +241,7 @@ first injury only. Break Enchantment clears selected conditions without a caster
 Augury reads immediate dangers along adjacent routes. Its uncertainty and the longer
 consequences of the proposed act remain open.
 
-### Twenty more wizard titles (DR-593)
+### Twenty more wizard titles (DR-609)
 
 The wizard list reaches 305/377 (80.9%). Flaming Sphere clears the ten measured fields.
 Its repeat costs a combat action.
@@ -432,7 +432,7 @@ special attacks. Kyr also gives each animal a field use (DR-602).
    after expiry (test/field-magic.test.ts and test/metamorphosis.test.ts). Death and revival
    still need proof.
 
-The Kyr corpus digest now records the doorway facts for doors and gates introduced by DR-593.
+The Kyr corpus digest now records the doorway facts for doors and gates introduced by DR-609.
 
 ### From a catalog to play
 

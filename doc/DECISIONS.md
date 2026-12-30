@@ -4324,20 +4324,20 @@ Source: asks/2026-12-29-wizard-closeout.md.
 Check the wizard and cleric books at class level and the corresponding domains at their own levels.
 Source: asks/2026-12-29-spellbooks.md.
 
-### DR-592 · Check the spellbooks through play · 2026-12-29 · active
+### DR-608 · Check the spellbooks through play · 2026-12-29 · active
 
 Check spell availability through creation and advancement, and compare spell previews to the rules in battle.
 Source: asks/2026-12-29-srd-review.md. Adds to DR-570.
 
-### DR-593 · Bring the wizard book to eighty percent · 2026-12-29 · active
+### DR-609 · Bring the wizard book to eighty percent · 2026-12-29 · active
 
 Add fifteen to twenty wizard titles. Count availability at source level and stricter mechanical
-matches separately. Adds to DR-592. Source: asks/2026-12-29-wizard-eighty.md.
+matches separately. Adds to DR-608. Source: asks/2026-12-29-wizard-eighty.md.
 
 ### DR-594 · Represent targets, saves and duration across spells · 2026-12-29 · active
 
 Use shared rules to close gaps in targeting, saving throws and duration. Read the field action
-and delayed checks alongside combat effects. Adds to DR-593. Source: asks/2026-12-29-spell-fields.md.
+and delayed checks alongside combat effects. Adds to DR-609. Source: asks/2026-12-29-spell-fields.md.
 
 ### DR-595 · Check the supplied wizard list against the spellbook · 2026-12-29 · active
 
