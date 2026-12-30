@@ -71,10 +71,9 @@ Then the dancer alone, the owner's Friday slice of 1 January (OR-13402), and a l
   browser"`, beside the landing.
 - **For anything that changes the gold,** ask for `suite held met` as well: on 30 December the suite alone caught a lead
   in and straight back, and "what is undertaken" is read best one lost life at a time (OR-13664, OR-13665).
-- **The one red that is known, on 30 December:** towns and sites met, 2.5 of 3, in the lane of what led lives meet. Read
-  life by life, nothing in them is broken: village, dungeon, home to sell and to sleep, and deeper in, some of them for the
-  whole of their hundred moves, as a small first country gives (DR-037, DR-510). Raise it by a reason to go out to the wood
-  after the second time home (item 2 of the order above), or rule that the floor is wrong; it was not lowered to pass.
+- **The red that was known on 30 December is mended** (OR-13693): towns and sites met, 2.5 of 3, in the lane of what led
+  lives meet, is 3 now, the floor itself, with nothing to spare. At home with the work waiting elsewhere, the gold goes
+  out to other work before it looks into rooms not yet seen.
 - **Never edit a tree while a suite, a census or the lint runs in it.** Half the false reds of the last week were that.
 - **Never search every branch.** Give a search its range. (Of some 2,280 local ones, 1,912 from before 29 December were
   taken away on the 30th; `/var/tmp/kyrie/branches-removed-2026-12-30.tsv` lists each with its commit.)

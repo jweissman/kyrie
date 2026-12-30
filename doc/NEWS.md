@@ -98,11 +98,23 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 - **What mends you is the first row under Yourself** while you are hurt (OR-13687): the same player went fourteen presses for
   a poultice in the pack.
 
+- **r6 has begun, ordered by one question:** is the next outing worth choosing, and can the page's account of it be trusted
+  (DR-626)? The owner's [thoughts on the critical path](architecture/mission-22/beta/asks/2026-12-30-critical-path.md) are
+  kept whole.
+- **At home, with the work waiting elsewhere, the gold goes out to other work** before it looks into rooms not yet seen
+  (OR-13693). Of sixteen led lives, the middle one now meets three towns and sites in a hundred moves, where it had met two
+  and a half; the sixteen fight a little less, 114 fights where there had been 120.
+- **The world gate walks a journey in the longest steps the page offers,** as a player does (OR-13694): errands and walking
+  read as some 64 moves in a hundred, where they had read as 73. The reading is mended, not the game.
+- **What is undertaken is read every night again** (OR-13695): each life in a process of its own, where four at once had
+  come to more memory than the runner has. An aim the page says is waiting is no longer counted as lost (OR-13696).
+
 ## Next to land
 
-- **A season lived by the village before you come,** by the same rules it goes on by (OR-13581).
-- **Smoke, thunder and a trapdoor shut on them** (OR-13590 to OR-13592).
-- **Companions who say only what is so** (OR-13601).
+- **The foe the page warns of is the foe the lit row strikes** (OR-13690).
+- **Three stories of the village that share its people,** and one event between them (OR-13623).
+- **What the graph of the world says, held against what play does** (OR-13683).
+- **A wait with no aim chosen, quicker** (OR-13587).
 
 ## After that
 
