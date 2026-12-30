@@ -46,7 +46,7 @@ export class PlayServer {
     const up = await this.up(), pid = this.holder();
     const [at, behind] = [this.git('log', '-1', '--format=%h %s'), this.git('rev-list', '--count', 'HEAD..origin/main')];
     this.say(`${up ? 'Up' : pid ? 'Begun, and not answering' : 'Down'}${pid ? ` (process ${pid})` : ''}, on port ${this.c.port}.`);
-    if (this.c.tunnel) { this.say(`Its tunnel is ${await this.answers(this.c.tunnel.port, 'health') ? 'up' : 'down'}.`); }
+    if (this.c.tunnel) { this.say(`Its tunnel is ${await this.ready() ? 'up, and ready' : 'not ready'}.`); }
     this.say(`${this.c.tree} is at ${at.slice(0, 90)}, ${behind === '0' ? 'the newest main' : `${behind} commits behind main`}.`);
     return up ? 0 : 1;
   }
@@ -58,7 +58,7 @@ export class PlayServer {
     run.unref();
     const till = Date.now() + PlayServer.patience;
     for (; Date.now() < till && run.exitCode === null; await Bun.sleep(250)) {
-      if (await this.up()) { return this.status(); }
+      if (await this.up()) { await this.reached(); return this.status(); }
     }
     this.say(`It ${run.exitCode === null ? `has not answered in ${PlayServer.patience / 1000} seconds` : 'ended as it began'}: ${
       ''}see ${this.log('server')}.`);
@@ -85,6 +85,7 @@ export class PlayServer {
     if (await this.stop()) { return 1; }
     this.copied();
     if (asIs) { return this.start(file); }
+    this.say('Bringing it to the newest main, and beginning it again: a minute or so, with nobody able to play.');
     if (this.at('origin/main') && !await this.start(file)) { return 0; }
     this.say(`The newest main did not come up. Back to ${was.slice(0, 10)}:`);
     await this.stop();
@@ -127,6 +128,12 @@ export class PlayServer {
   private log(name: string): string {
     mkdirSync(dirname(this.c.sessions), { recursive: true });
     return join(dirname(this.c.sessions), `${name}.log`);
+  }
+  private async ready(): Promise<boolean> { return !this.c.tunnel || this.answers(this.c.tunnel.port, 'readyz'); }
+  // The tunnel given a while to be ready, so that what is said last is so. That it is not is the network's doing, and
+  // no fault of the version begun: nothing is gone back from for it.
+  private async reached(): Promise<void> {
+    for (const till = Date.now() + 20_000; Date.now() < till && !await this.ready();) { await Bun.sleep(500); }
   }
   private up(): Promise<boolean> { return this.answers(this.c.port, 'healthz'); }
   private async answers(port: number, path: string): Promise<boolean> {
