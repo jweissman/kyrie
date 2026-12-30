@@ -275,3 +275,14 @@ Feature: Towns and their frames
       first proof; the capital stays outside the first hex (DR-590)
     Status: open (30 Dec)
     When: M22-gamma, World
+
+  @OR-13929 @P2 @requirement
+  Scenario: A first name is spoken for once in a country, whoever is made first
+    Wanted: The people an origin names, those drawn for a town, those an adventure brings, hirelings, and those of a
+      place not yet come to: one keeping of names, held by the plan of the country (StoryPeople,
+      StoryCasts.drawApart), so that somebody under the hill has a name before the hill is made | the owner, 30
+      December (asks/2026-12-30-defects-by-cause.md, DR-639)
+    How: acceptance: one world made in two orders has the same people by the same names, and no two in a country share
+      a first name unless it is meant. Then OR-11231, OR-12020 and OR-12919 by their own
+    Status: open (30 Dec)
+    When: M22-beta, World

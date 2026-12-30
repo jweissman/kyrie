@@ -4891,3 +4891,25 @@ Trade-off: two places made deep leave the other countries as they are through Ga
 
 [The two pieces, with a table of where each part is](architecture/mission-22/beta/asks/2026-12-30-territory-and-drama.md).
 Adds to: DR-627, DR-628, DR-637. Narrows: DR-092. Rows: OR-13913 to OR-13923, OR-13780, OR-8136.
+
+### DR-639 · A third of the hands go to the defects that were there, by cause and not by turn; the bed is first · 2026-12-30 · active
+
+The owner, 30 December: "Here's some strategy ideas for defect reduction if it's useful too", with a review of the
+register. Its count was read again and holds: of the rows live on the 28th all but two still are. The lead's calls, which can
+be taken back:
+
+- **Two of the six places** are for inherited defects until their number falls week by week. Urgent failures come before
+  them, as ever, and nobody is asked to find fewer.
+- **By cause.** A cause is a row, and its defects wait on it (OR-13924 to OR-13929). A defect is closed by its own acceptance and
+  never by its cause's: five causes on the 26th were judged to close 27 rows, and closed 18.
+- **The order:** old rows played again against what was mended since (OR-13930); the bed (OR-13924); the dark (OR-13925);
+  a condition by its name (OR-13927); then the fight's words cut short (OR-11146, OR-11147, OR-11330, OR-11633, OR-11634),
+  hands sought, names and journeys. The first aim is fifteen to twenty-five inherited rows closed.
+- **What an act will come to is read from the rule that does it,** and the page keeps no reckoning of its own. It is grown
+  from the bed and the hands sought, and no planner is built before the two of them say what it needs.
+- **Whoever mends a thing that comes back** looks first for its kin in the register, and tries them against the mend.
+
+Trade-off: the first four presses (OR-13897) wait one place longer, being taken up second and not next.
+
+[The review](architecture/mission-22/beta/asks/2026-12-30-defects-by-cause.md). Adds to: DR-002, DR-466, DR-637. Rows: OR-13924
+to OR-13930.

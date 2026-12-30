@@ -1592,3 +1592,16 @@ Feature: Authoring forms and their lint
       prints one (`bin/kyrie deem place`; test/small/place-print); and the ring and the gauntlet are written so, 3000
       floors the same byte for byte. Left: the dungeon and the town quarter organised by it, a wing within a wing first
     When: M22-gamma, Instruments
+
+  @OR-13927 @P2 @requirement
+  Scenario: A condition means the same written out and given a name, to the compiler, the page and the lints
+    Wanted: The walk that finds a Query asking itself stops at a comparison (query-cycles.ts), so that one inside a
+      count compiles and overflows; an unknown nothing binds is refused in a rule and let through in a Query; and the
+      page and the lints read a price or a refusal by its shape and lose it under a name | the owner, 30 December
+      (asks/2026-12-30-defects-by-cause.md, DR-639)
+    How: first one walk over every kind of Kyr expression, with its scope, for cycles and binding; a kind it does not
+      know is an error of the walk's own, never an empty answer. Then one way to look into a condition, named or not,
+      that keeps parameters, alternatives and negation as they are. Acceptance: OR-11553 and OR-11554 by the first;
+      OR-11556 and OR-11557 by the second; no text of the corpus newly refused without its fault being shown
+    Status: open (30 Dec)
+    When: M22-beta, Instruments

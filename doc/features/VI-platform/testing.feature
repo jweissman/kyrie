@@ -1323,3 +1323,15 @@ Feature: Testing instruments
       filed under its kind
     Status: open (30 Dec)
     When: M22-gamma, Instruments
+
+  @OR-13930 @P1 @requirement
+  Scenario: The defects there were are counted apart from the defects just found
+    Wanted: Between 28 and 30 December, of 89 newly filed 83 were mended, and of 367 that were there before, two. One
+      total hides it. Each week says: open at its start; of those, closed; newly found; of those, mended; opened
+      again; and left | the owner, 30 December (asks/2026-12-30-defects-by-cause.md, DR-639)
+    How: read from the register at the week's first commit, by scripts/planning-instruments.ts, shown to fail on a
+      register where a row is closed with no spec named. With it, a cause is a row and its defects wait on it
+      (register-kinds.json, blockedBy). First use: every row older than a week whose files were mended since is played
+      again on main; fifteen to begin with, OR-11361 the first
+    Status: open (30 Dec)
+    When: M22-beta, Instruments
