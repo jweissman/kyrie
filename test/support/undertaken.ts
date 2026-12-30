@@ -4,6 +4,7 @@ import { AimAdvances } from '../../src/presentation/aim-advances';
 import { AimAgain } from '../../src/presentation/aim-again';
 import { AimAside } from '../../src/presentation/aim-aside';
 import { AimContinuity } from '../../src/presentation/aim-continuity';
+import { AimKindle } from '../../src/presentation/aim-kindle';
 import { AimLed } from '../../src/presentation/aim-led';
 import { AimWaits } from '../../src/presentation/aim-waits';
 import { Undertakings } from '../../src/presentation/undertakings';
@@ -154,7 +155,9 @@ export class Undertaken {
     const said = glance.continuance?.said;
     const told = this.own(followed) && said ? Undertaken.told(said) : undefined;
     if (told && told.kept !== 'nothing') { return told; }
-    if (lead && HonestPlayer.urgent.has(lead.why)) { return { kept: 'bar', by: `first: ${lead.label}` }; }
+    const first = lead && (HonestPlayer.urgent.has(lead.why)
+      || (!!said && lead.continues && Undertaken.first.some(w => typeof w === 'string' ? w === said : w.test(said))));
+    if (first) { return { kept: 'bar', by: `first: ${lead.label}` }; }
     return told ?? this.aside() ?? this.unfollowed(g) ?? { kept: 'nothing', by: this.why(g, followed) };
   }
   // Set aside for other work, and waiting still on what the page said it waited on (AimAgain, which leads back to it
@@ -187,6 +190,9 @@ export class Undertaken {
   private static readonly waits = [AimWaits.slept, AimWaits.light, /^Your aim waits (for|until) /,
     /^Your aim wants \d+ coin/, /^You are (weary|hurt)/, /^You are ready for level/,
     /^What .+ of you will not wait/, /can be tried again\.$/];
+  // What comes before any undertaking, followed or not, by the page's own words over the row it leads with: a light
+  // where an aim's way goes on into the dark, and whoever is down tended (OR-13697).
+  private static readonly first = [AimKindle.said, / (is|are) down[,:] /];
   private static readonly bars = [AimLed.dark, AimAside.unmapped, AimAside.forked,
     / stands? in your aim's way/,
     /^Your aim waits: (?!nothing)/, /^Your aim's fight is beyond/, / bars? the way/, /^The way on is held by/,
@@ -194,7 +200,7 @@ export class Undertaken {
     /(beyond (it|them|you)|there), and (beyond|you could)/, / here (are|is) (beyond (the company|you)|no fight)/,
     /^The way toward .+ is shut now\. ./, /^The way (out|to a light) is by .+, where ./,
     /what keeps it is more than (the company|you) can/, /your aim's way\b.*, at a risk\.$/i,
-    /that try did not come off/, / warns? you off/, / is down[,:]? /];
+    /that try did not come off/, / warns? you off/, / (is|are) down[,:]? /];
   private static readonly empty = [AimAside.unfound, AimAside.idled, AimWaits.now, /nothing here goes on along it now/,
     /(is|are) still to be explored/, /^You have been everywhere in /, /^You do not know the way to/,
     /bears on your aim now/, AimContinuity.unfollowed];

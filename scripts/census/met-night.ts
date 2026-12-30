@@ -123,7 +123,10 @@ export class MetNight {
   static async walked(script: string, moves: string): Promise<string> {
     const lives = this.seeds.flatMap(seed => Met.callings.map(calling => `${seed} ${calling}`));
     const left = [...lives], said = new Map<string, string>();
-    await Promise.all(Array.from({ length: this.together }, () => this.each(script, moves, { left, said })));
+    // Those begun beside one that fails are waited out, and none is left running behind it.
+    const four = Array.from({ length: this.together }, () => this.each(script, moves, { left, said }));
+    const read = await Promise.allSettled(four);
+    for (const r of read) { if (r.status === 'rejected') { throw r.reason; } }
     return lives.map(life => said.get(life)!).join('');
   }
   // The next life left, till none is.
