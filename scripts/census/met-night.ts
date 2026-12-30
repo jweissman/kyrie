@@ -7,6 +7,7 @@ import { ItemPipeline } from './item-pipeline';
 import { Met, type Life } from './met';
 import type { Lack } from './page-lacks';
 import { Shortfall } from './shortfall';
+import { SituationsMet, stages } from './situations-met';
 
 // What led lives meet, read every night (OR-11102, DR-395): scripts/census/met.ts over sixteen lives (four countries,
 // four callings), a life to a process, and what they came upon held by ratchets (ratchets.json: met.<reading>). A
@@ -17,7 +18,7 @@ export class MetNight {
   static readonly seeds = ['s0', 's4', 'talirawe', 'kite'];
   static readonly slack = 0.1;
   static readonly rising = ['foes', 'foes all', 'things', 'things all', 'towns and sites', 'spells known', 'spells cast',
-    'spells cast all'];
+    'spells cast all', 'situations', 'stories', 'stories all'];
   static readonly falling = ['walked', 'ground lost', 'unled', 'aimless', 'ran out', 'fell'];
   // How the company came back to a place, in words.
   static readonly kinds: Record<Crossed, string> = { got: 'with something got or an aim taken up', changed: 'the place changed',
@@ -40,6 +41,8 @@ export class MetNight {
   // the lives that came to a page leading nowhere, or fell, before their moves were done (OR-11106, OR-11107);
   // and of all their pages, those that lack a way never taken, or work for a company whose aim is beyond it
   // (PageLacks), said and holding nothing.
+  // situations: of the library's (data/situations), those the middle life did an act of, by whichever row it took;
+  // stories, those that are no favour and no pastime (SituationsMet, OR-13850).
   // towns and sites: by the map (Met.site), of the middle life, its floor 3 from the first night it was read so. The
   // lives of 25 to 29 December had 4, 4, 4, 3 and 3 of them. The fall is the country's: the wood lay on the way down of
   // twelve lives, and of six since the way is by the village's own church; and the owner asked for a first country
@@ -51,6 +54,9 @@ export class MetNight {
       'towns and sites': this.middling(lives, l => l.sites.length), 'spells known': this.middling(lives, l => l.known.length),
       'spells cast': this.middling(lives, l => this.casts(l).length),
       'spells cast all': this.all(lives, l => this.casts(l)).length,
+      situations: this.middling(lives, l => SituationsMet.done(l.situations).length),
+      stories: this.middling(lives, l => SituationsMet.stories(l.situations).length),
+      'stories all': this.all(lives, l => SituationsMet.stories(l.situations)).length,
       walked: this.middling(lives, l => this.share(l.walked ?? 0, l)),
       'crossed again': this.middling(lives, l => this.share(l.back, l)),
       'ground lost': this.middling(lives, l => this.share(l.came?.empty ?? 0, l)),
@@ -99,6 +105,14 @@ export class MetNight {
     return [`In ${measured.length} measured ${measured.length === 1 ? 'life' : 'lives'}, `
       + `companies carried ${packed.length} kinds of gear, equipped ${worn.length} and used ${used.length} in combat (${used.join(', ') || 'none'}).`, ''];
   }
+  // Each story that is no favour, by how far any life came with it, and how many came so far.
+  static stories(lives: readonly Life[]): string[] {
+    const by = this.all(lives, l => Object.keys(l.situations ?? {})).filter(id => !SituationsMet.favours.has(id));
+    return by.map(id => `${id}: ${stages.flatMap(stage => {
+      const n = lives.filter(l => l.situations?.[id]?.[stage] !== undefined).length;
+      return n ? [`${stage} ${n}`] : [];
+    }).join(', ')}`);
+  }
   static table(lives: readonly Life[], now: Record<string, number>, kept: Record<string, number>): string {
     const { things, spells } = this.unmet(lives);
     return [`### What ${lives.length} led lives met`, '', '| Reading | Now | Kept |', '|---|---|---|',
@@ -111,6 +125,8 @@ export class MetNight {
         ? `, stopped (${l.stopped.slice(0, 60)})` : ''}${l.fell ? ', fell' : ''}`), '',
       `Asked for in vain: ${this.asked(lives).map(([k, n]) => `${k} ${n}`).join(', ') || 'nothing'}.`, '',
       `Foes met: ${this.all(lives, l => l.foes).join(', ')}.`, '',
+      `Stories, by how many lives each was in the world of, near to, said to, shown to, led to and acted in by: ${
+        this.stories(lives).join('; ') || 'none'}.`, '',
       ...this.gear(lives),
       `Placed and met by none: ${things.length} things (${things.join(', ')}).`, '',
       `Known to none: ${spells.length} spells.`, ''].join('\n');

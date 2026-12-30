@@ -27,9 +27,7 @@ export class FindsFirst {
   static led(acts: Promoted[], cands: readonly Candidate[], { campaign, here, s, screen }: Stood,
     continuance?: Continuance): Promoted[] {
     if (screen.warned && Guarded.hostile(campaign, here)) { return acts.filter(a => a.why !== 'spoils'); }
-    const [first] = acts;
-    if (!first || !this.leaves(first) || s.down || s.dark || acts.some(a => this.presses.has(a.why))
-      || Laden.full(campaign)) { return acts; }
+    if (!this.goesOn(acts, s) || Laden.full(campaign)) { return acts; }
     const lying = cands.filter(c => this.lies(c) && !LedUnchosen.left(campaign, here, c)
       && !LedUnchosen.stood(campaign, here, c));
     const find = lying.find(c => acts.some(a => a.choice === c.choice)) ?? lying[0];
@@ -39,7 +37,11 @@ export class FindsFirst {
     const last = rest.length < Promotion.all ? undefined : rest.findLast(a => !HeldActs.named(a, continuance));
     return [led, ...rest.filter(a => a !== last)].slice(0, Promotion.all);
   }
-  private static leaves(a: Promoted): boolean { return !!(a.exit ?? a.command?.startsWith('travel:')); }
+  // Whether the page leads first by a way out of the place, and nothing presses.
+  static goesOn(acts: readonly Promoted[], s: Stood['s']): boolean {
+    return !!acts[0] && this.leaves(acts[0]) && !s.down && !s.dark && !acts.some(a => this.presses.has(a.why));
+  }
+  static leaves(a: Promoted): boolean { return !!(a.exit ?? a.command?.startsWith('travel:')); }
   // Had by one act at no risk: never a buyer's offer, nor the way to one, nor what would rouse whoever is here.
   static lies(c: Candidate): boolean {
     return !c.barred && !c.held && !c.spent && !c.passed && !c.sale && !['way', 'travel'].includes(c.kind)

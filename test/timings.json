@@ -3202,6 +3202,8 @@
     "test/floor-plans.test.ts": 3600,
     "test/came-after.test.ts": 4500,
     "test/year-uncut.test.ts": 6000,
-    "test/typecheck.test.ts": 6000
+    "test/typecheck.test.ts": 6000,
+    "test/situations-met.test.ts": 7400,
+    "test/heard-first.test.ts": 1500
   }
 }

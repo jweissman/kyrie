@@ -27,7 +27,7 @@ class Lives {
 describe('what led lives meet, read every night', () => {
   it('counts the kinds a middling life meets, the kinds any did, and what of its acts was walking', () => {
     expect(MetNight.read(Lives.three)).toEqual({ foes: 2, 'foes all': 3, things: 2, 'things all': 3, 'towns and sites': 1,
-      'spells known': 0, 'spells cast': 0, 'spells cast all': 2, walked: 50, 'crossed again': 20, 'ground lost': 7, unled: 9,
+      'spells known': 0, 'spells cast': 0, 'spells cast all': 2, situations: 0, stories: 0, 'stories all': 0, walked: 50, 'crossed again': 20, 'ground lost': 7, unled: 9,
       aimless: 5, 'ran out': 0, fell: 1, 'ways unshown': 2, 'no work shown': 1 });
     expect(MetNight.asked(Lives.three)).toEqual([['lore', 3], ['stealth', 1]]);
   });

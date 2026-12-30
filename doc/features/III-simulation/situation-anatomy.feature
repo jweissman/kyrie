@@ -298,11 +298,37 @@ Feature: Situations of participants, circumstances, interests, tensions and ways
       favours, and one to a life at the median; nobody acted in den, brood-hollow, unquiet-tower, silent-lord, walk or
       fellowship | the reading of 30 December (doc/design/2026-12-30-shapes-of-story.md; Nightly 52708380356, met)
     How: acceptance: the met census counts the situations each life acted in and how many of them were not favours; the
-      median of the second, none on that night, is one or more, and rises. What is known of why: the assembler sets the large ones by
-      terrain and people, out in the country, where lives that go home and down again do not come; the four of the towns
-      are the neighbour's alone; the land's chains begin where the company has been, and their row is one of many that
-      nothing leads to; seven are in no world left to itself. And the census keeps the row the page led with alone, so
-      that a story taken up by another row is not counted: that is to be mended first
+      median of the second, none on that night, is one or more, and rises. The census counts by the act done since the
+      evening of 30 December. Four lives read a page at a time that evening: of 57 stories in their worlds 16 were never
+      near, 25 near and not said, 5 said with no row, 6 with a row and never led to, 2 led to and not gone through with,
+      and 3 acted in; with DR-651, 5 acted in, 1.5 at the median where it was 0.5. Left: the night's sixteen
+    Status: open (30 Dec)
+    When: M22-beta, World
+
+  Scenario: What a life has to do with a story is counted by what it did, not by the row the page led with (OR-13850)
+    Spec: test/situations-met.test.ts
+    In: what a life has to do with the library's situations
+    Test: counts one acted in by a row the page did not lead with, and not one gone by
+
+  @OR-13851 @P1 @defect
+  Scenario: Whoever is here with a story the company holds is turned to before the page leads it on
+    Wanted: s0's warrior and s4's mage were led by the gold of another aim past a boy dying in the vault, whom the same page
+      told of, to the stair behind him; his row was the second | led lives read by page, 30 December (OR-13850)
+    Spec: test/heard-first.test.ts
+    In: whoever is here with a story the company holds
+    Test: is turned to before the way on, which is gold all the same and next
+    Test: is led once: gone on from, stands second to the way on from then
+    Status: closed (30 Dec): HeardFirst puts a held or a favour's row done here before a way out, as FindsFirst puts a
+      find (DR-651)
+    When: M22-beta, World
+
+  @OR-13852 @P2 @defect
+  Scenario: A journey stops where a story begins to the company's face
+    Wanted: talirawe's thief, led from the shop to the mine mouth, was hailed on the green by the smith about her word, and
+      in the vault found somebody dying, and the journey went on by both; he was dead of being left before a page was shown
+      | a led life read by page, 30 December (OR-13850)
+    How: acceptance: a leg on which somebody of a story speaks to the company, or a story begins where it stands, is the
+      journey's last, and the page there has the row for it
     Status: open (30 Dec)
     When: M22-beta, World
 
