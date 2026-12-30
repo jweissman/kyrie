@@ -11,6 +11,7 @@
 //   bin/kyrie inspect --why command <campaign.json> | --world <seed> [step ...]   (each command's lineage)
 import { PlayTool } from './play-tool';
 import type { Journey } from '../session/journey';
+import { TemplatePlaces } from './template-places';
 import { WhyFact } from './why-fact';
 import { WhyPlacement } from './why-placement';
 import { WhySources } from './why-sources';
@@ -32,7 +33,7 @@ export class WhyTool {
     const people = kind === 'people', world = o.campaign || o.world || o.part;
     if (people && world) { return this.people(o, print); }
     if (!world || !what || (!placed && !asked)) { print(this.usage); return 1; }
-    const started = await PlayTool.start(o), j = started.journey;
+    const started = await TemplatePlaces.during(() => PlayTool.start(o)), j = started.journey;
     const sources = started.source ? new WhySources(j.session.scenario, started.source, j.session.seed) : undefined;
     if (kind === 'dependents') {
       for (const line of await WhyDependents.report(j.campaign.module, sources, what)) { print(line); }

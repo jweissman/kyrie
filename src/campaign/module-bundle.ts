@@ -224,7 +224,7 @@ export class ModuleBundle {
   // Each is read again only if a file after it declared kinds (a file knows its own wherever in it they are written);
   // one that could not be read for a kind not yet declared is read again too, once every file has declared its own
   // (Half the Hive's 8: kinds had to come in a file before the one that used them).
-  private static own(context: VocabularyContext, files: SourceFile[],
+  static own(context: VocabularyContext, files: SourceFile[],
     sources: (FileValues | undefined)[] = []): Module[] {
     const local = context.fork();
     const read = files.map((f, i) => {
@@ -474,7 +474,7 @@ export class ModuleBundle {
     return ModuleDrafts.finish(draft, { request, manifest, staged });
   }
   // A module's files read: its own, then the shared rules it is read with; and the texts of all, in that order.
-  private static async files(manifest: BundleManifest, path: string, source: BundleSource, canonless?: boolean) {
+  static async files(manifest: BundleManifest, path: string, source: BundleSource, canonless?: boolean) {
     const { situations, rules } = await StandardRules.paths(manifest, path, source, canonless);
     const texts = await ModuleFiles.read({ manifest, path, source, situations, rules });
     const files = [...situations, ...rules].map((p, i) => ({ path: p, text: texts[i]! }));

@@ -12,7 +12,7 @@ export { ChecksKept, type Stored } from './checks-kept';
 export { ComputedRelations } from './computed-relations';
 export { Consequence, type Inert, type Inertia, type Scope } from './consequence';
 export { DeclarationParses, type Chunk, type Parts } from './declaration-parses';
-export { DeclarationSites, type DeclaredSite, type SiteSpan, type Sites, type SymbolNamespace
+export { DeclarationSites, type Authored, type DeclaredSite, type SiteSpan, type Sites, type SymbolNamespace
 } from './declaration-sites';
 export { DeclaredReads } from './declared-reads';
 export { Diagnostics, type SourceFile } from './diagnostics';

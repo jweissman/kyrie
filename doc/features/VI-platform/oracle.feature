@@ -63,7 +63,7 @@ Feature: The oracle: what is seen, for a developer
     How: the traces of data already replayed by the suite, each step looked up in StoryGraph.reached
     Spec: test/traces.test.ts
     In: kept traces
-    Test: come to nothing the graph of their world says none can: warmwall-door
+    Test: come to nothing the graph of their world says none can: ${name}
     Status: closed (30 Dec, instruments-1230): each kept trace, as it is played again, is held to its world's graph, made
       of the world begun and not played: every place stood in, every act, of the things it was taken of (its Requires so
       bound), every fact learnt; none is missed of the five. An adventure played to its end is held at once

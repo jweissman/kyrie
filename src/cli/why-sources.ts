@@ -2,7 +2,8 @@ import { relative } from 'node:path';
 import type { BundleSource } from '../campaign/bundle-source';
 import { ModuleBundle, type CampaignManifest } from '../campaign/module-bundle';
 import { BundleManifests } from '../campaign/bundle-manifests';
-import { Diagnostics, ModuleSource } from 'kyr-lang';
+import { Diagnostics, ModuleSource, type SymbolNamespace } from 'kyr-lang';
+import { InstalledPlaces } from './installed-places';
 import { NodeBundleSource } from '../campaign/node-bundle-source';
 import { CanonVocabulary } from '../canon/canon-vocabulary';
 
@@ -16,14 +17,24 @@ export interface SourceLine { file: string; line: number; text: string }
 export class WhySources {
   private files?: Map<string, SourceLine[][]>;
   private manifested?: Promise<CampaignManifest>;
-  private readonly vocabulary = CanonVocabulary.context();
+  readonly vocabulary = CanonVocabulary.context();
+  readonly places = new InstalledPlaces(this);
   constructor(readonly scenario: string, readonly source: BundleSource, readonly seed: string) {}
   manifest(): Promise<CampaignManifest> {
     return this.manifested ??= ModuleBundle.campaign(this.scenario, this.source, this.vocabulary, this.seed);
   }
-  // Where a module's own id is declared (Person s1_merchant …, Rule lowes_comes …), by the keywords given, else any.
+  // What each keyword's declaration is, in the language's own namespaces.
+  private static readonly namespaces: Record<string, readonly SymbolNamespace[]> = { Action: ['act'], Topic: ['act'],
+    Rule: ['rule'], Event: ['rule'], Observe: ['observation'], Objective: ['objective'], Pursuit: ['pursuit'],
+    Route: ['pursuit'], Person: ['person', 'entity'] };
+  // Where a module's own id is declared (Person s1_merchant …, Rule lowes_comes …), by the keywords given, else any:
+  // where its author wrote it (InstalledPlaces), else the line of the module's own Kyr, generated or not, that
+  // declares it.
   async declared(id: string, keywords = Diagnostics.declares): Promise<SourceLine | undefined> {
     const { module, local } = WhySources.split(id);
+    const authored = module && await this.places.of(module, local,
+      keywords === Diagnostics.declares ? [] : keywords.split('|').flatMap(k => WhySources.namespaces[k] ?? []));
+    if (authored) { return authored; }
     const re = new RegExp(`\\b(${keywords})\\s+${local}\\b`);
     return (await this.lines(module)).find(l => re.test(l.text));
   }

@@ -3,6 +3,8 @@ import { Glob } from 'bun';
 import type { Module } from 'kyr-lang';
 import { Campaign } from '../../src/campaign/campaign';
 import { NodeBundleSource } from '../../src/campaign/node-bundle-source';
+import { TemplatePlaces } from '../../src/cli/template-places';
+import { WhySources } from '../../src/cli/why-sources';
 import { DrawnWorld } from '../../src/composition/drawn-world';
 import { WorldAssembler } from '../../src/world/world-assembler';
 import type { Doer } from './clauses';
@@ -10,8 +12,9 @@ import type { Doer } from './clauses';
 // A world as its modules declare it, joined: what the graph is made of. aside: the installations that are only heads
 // here (an adventure whose body joins as it is neared), whose own insides are read from the adventure itself. shared:
 // what its modules export to others, or, played alone, would have of the country they are written to be placed in.
+// written: where its declarations were written, for whoever tells an author of one (SourceFinder).
 export interface ComposedWorld { name: string; module: Module; player: string; doers: Doer[]; aside: string[];
-  shared: string[]; ms: number }
+  shared: string[]; ms: number; written?: WhySources }
 
 // The smallest seam there is to a composed module: a Campaign loaded and no session begun of it, no frame, no turn.
 // Nothing makes the joined module apart from a campaign: each part is named, joined and lowered as it is installed
@@ -24,12 +27,13 @@ export class ComposedWorlds {
   static async of(name: string, source = NodeBundleSource.shared): Promise<ComposedWorld> {
     const authored = `data/campaigns/${name}.campaign.json`, began = performance.now();
     if (await Bun.file(authored).exists()) {
-      return this.taken(name, await Campaign.load(authored, 'story', source), began);
+      return { ...this.taken(name, await Campaign.load(authored, 'story', source), began),
+        written: new WhySources(authored, source, 'story') };
     }
     const options = DrawnWorld.options({ party: this.party, origin: 'debt' });
-    const world = await WorldAssembler.assemble(name, source, options);
+    const world = await TemplatePlaces.during(() => WorldAssembler.assemble(name, source, options));
     const campaign = await Campaign.load(world.path, name, world.source, { party: this.party });
-    return this.taken(name, campaign, began);
+    return { ...this.taken(name, campaign, began), written: new WhySources(world.path, world.source, name) };
   }
   static taken(name: string, campaign: Campaign, began: number): ComposedWorld {
     const { module, playerActor: player = 'party' } = campaign;

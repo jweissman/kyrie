@@ -3,13 +3,13 @@ import type { Declared, DeclaredField } from './module-source';
 import { FileValues } from './file-values';
 import { ModuleDeclarations } from './module-declarations';
 import type { VocabularyContext } from './vocabulary';
-import { DeclarationSites } from './declaration-sites';
+import { DeclarationSites, type Authored } from './declaration-sites';
 import { PlainCopy } from './plain-copy';
 
 type Into = Parameters<typeof ModuleDeclarations.declare>[3];
 // A value as the module's sites tell it (DeclarationSites): what it is, its name, where its line was and who made it.
 export interface Placed { kind: 'passage' | 'observation' | 'action' | 'initial' | DeclaredField['field'];
-  name: string | undefined; at: number; generator: string }
+  name: string | undefined; at: number; generator: string; authored?: Authored }
 // What a generator declared for a text as values, declared as the parser comes to where each line was (ModuleSource;
 // AX-04, generated-ir.md): before the first of the text's declarations that begins after it, the rest after the last.
 // So a file's observations and actions are in the order its lines were written, with nothing of the values in the
@@ -53,14 +53,19 @@ export class DeclaredValues {
     starts.forEach((start, i) => {
       for (; next < sorted.length && (sorted[next]!.at ?? 0) <= start; next++) {
         const d = sorted[next]!;
-        placed(this.told(d), () => this.place(at.context, at.module, d, at.into));
+        placed(this.known(d), () => this.place(at.context, at.module, d, at.into));
       }
       declare(i);
     });
     for (; next < sorted.length; next++) {
       const d = sorted[next]!;
-      placed(this.told(d), () => this.place(at.context, at.module, d, at.into));
+      placed(this.known(d), () => this.place(at.context, at.module, d, at.into));
     }
+  }
+  // A value as told, with where its author wrote it where that was kept (Provenance.authored).
+  private static known(d: Declared): Placed {
+    const { authored } = d.provenance;
+    return authored ? { ...this.told(d), authored } : this.told(d);
   }
   private static told(d: Declared): Placed {
     const generator = `${d.provenance.generator}/${d.provenance.construct}`, at = d.at ?? 0;
