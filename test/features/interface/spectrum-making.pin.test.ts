@@ -46,7 +46,7 @@ describe('Interface › One More… on a step of the Spectrum\'s making', () => 
       expect(rows).toEqual(['Sign 1', 'Sign 2', 'Sign 3', 'More… (1 of 4)']);
       expect(Making.mores(rows)).toBe(1);
     }
-    expect(Making.shown(Making.step(12, {}, 3), Making.desk)).toEqual(['Sign 10', 'Sign 11', 'Sign 12', 'More… (4 of 4)']);
+    expect(Making.shown(Making.step(12, {}, 3), Making.desk)).toEqual(['Sign 10', 'Sign 11', 'Sign 12', 'Back to the first (4 of 4)']);
     expect(Making.marks(Making.step(12))).toEqual(['Set out now', 'Back']);
   });
   it('keeps one More… where the step deals again too, and none where its cards are four or fewer', () => {

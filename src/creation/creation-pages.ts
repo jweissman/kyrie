@@ -6,7 +6,8 @@ import type { CreationCard } from './creation-flow';
 // (EdgeMark), the Spectrum folding them again and adding Set out now itself (ZxCreation), as the place's
 // question does not need (PlaceQuestion pages its own rows).
 // page: the cards shown now by id, which page of how many (the one that holds the card chosen comes first, and More…
-// turns to the next, round again), and More… where there is more than a page.
+// turns to the next, and on the last says that it goes round to the first: "More… (6 of 6)" was offered on a last page,
+// impatient-presser-v3-13, P43), and More… where there is more than a page.
 export interface StepPage { shown: string[]; at: number; of: number; more?: { label: string; aside: string } }
 // A way out of the making: back a step, another country (at the first), or setting out at once with the rest as it
 // stands; each its act, which a client sends, never mapped from its id.
@@ -19,7 +20,7 @@ export class CreationPages {
     const of = folds ? Math.ceil(cards.length / per) : 1, chosen = cards.findIndex(c => c.id === step.chosen);
     const from = folds && chosen >= per ? Math.floor(chosen / per) : 0, at = (turned + from) % of;
     return { shown: (folds ? cards.slice(at * per, at * per + per) : cards).map(c => c.id), at, of,
-      ...folds ? { more: { label: 'More…', aside: `${at + 1} of ${of}` } } : {} };
+      ...folds ? { more: { label: at + 1 < of ? 'More…' : 'Back to the first', aside: `${at + 1} of ${of}` } } : {} };
   }
   // The ways out where the making stands: Back where there is a step before, else Another country; and on a step,
   // setting out at once.
