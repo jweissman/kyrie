@@ -83,6 +83,8 @@ export interface GroupingContext {
   worn?: Set<string>;
   // Who of the company holds a thing, by its id: a weapon for sale is weighed as they would wield it (PurchaseCompare).
   holder?: (item: string) => Creature | undefined;
+  // And one of the company by their id in the world: what their calling may wear.
+  member?: (id: string) => Creature | undefined;
   // Whether an act would teach the company something it could foresee (Knowing.teaches: the knowledge boundary's
   // door, OR-527): what it would know after it that it does not now.
   // And whether a telling would move whoever hears it to act (Knowing.sways: CL-31).
