@@ -187,7 +187,7 @@ export class PlaySession {
     const copy = new PlaySession(this.campaign.copy(), this.transcript, this.attending.kept, this.record.kept);
     // What its world held back is taken up from where this one's is; what has happened brings in no story (extend).
     const { taker } = this.held;
-    return taker ? copy.extend({ expand: () => Promise.resolve(), takeUp: taker }) : copy;
+    return taker ? copy.extend({ expand() { return Promise.resolve(); }, takeUp: taker }) : copy;
   }
   // What the company attends to (Focus), and the conversation under way: the session's own (OR-1451).
   get focus(): Focus { return this.attending.focus; }

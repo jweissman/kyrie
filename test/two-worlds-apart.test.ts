@@ -22,7 +22,8 @@ class Bells {
     const source = this.source(ringer);
     return PlaySession.start(source.resolve(at.world), 'lazy', source, { lazy: 'frame' });
   }
-  // Who rings it, two hours on: what a life does in its first hour may go before what is held (PendingPlacements.first).
+  // Who rings it, two hours on: what a life does in its first hour may go before what is held (see
+  // PendingPlacements.first).
   static async rung(session: PlaySession): Promise<string | undefined> {
     expect(PendingPlacements.soon(session.campaign)).toContain('bell');
     for (let hour = 0; hour < 2; hour++) { await Played.perform(session, 'wait_hour(party)'); }
