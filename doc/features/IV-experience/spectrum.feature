@@ -1078,3 +1078,8 @@ Feature: The Spectrum: the player descaled, a rendering option
     Spec: test/features/interface/spectrum-fight.pin.test.ts
     In: Interface › The fight in the Spectrum: a figure danced
     Test: stands under the dancer's own name, in view at any size, and is no line of the log (OR-13702)
+
+  Scenario: has no bar across the top of any template: the painting from the top edge, and its heading among the words
+    Spec: test/features/interface/spectrum-frame.pin.test.ts
+    In: Interface › The Spectrum's frame
+    Test: has no bar across the top of any template: the painting from the top edge, and its heading among the words
