@@ -2132,7 +2132,10 @@ Feature: Incremental computation
       Merefast 40 beside 38), and s0's walks are (Merefast's are not, 59 beside 53); a wait before any aim is chosen is not (40 beside 33, 42 beside
       29). What is left there is the second page, 8 ms of it: to hand it more of the first page's rows would save 1.5, and
       its answer cannot be kept from turn to turn while it reads the campaign's whole readout, in some dozens of places
-      (CampaignReading.reading, Campaign.readout: OR-7850)
+      (CampaignReading.reading, Campaign.readout: OR-7850). And a life taken up from the site's making (start-troubles-1229): its first
+      frame had come 27% later than at the revision's start and its first act 25%, and come 20% and 14% later now, the troubles
+      near the company asked for only as an aim is put by them (Troubles.near), and what each act asks of a skill carried as a
+      place joins (SkillAsks)
     When: M22-gamma, Instruments
 
   @OR-13589 @P2 @requirement

@@ -40,7 +40,8 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 - **What is said in a talk is said to whoever the talk is with** (DR-591): no row of it opens a talk with somebody else,
   and no heading stands over the rows.
 - **A turn in which nothing happens is quicker by a tenth or so** (OR-13587, in part): level with where r5 began once an
-  aim is followed, and still a quarter to a half slower before one is chosen. The nightly now times the same few acts in the same place, and says how far they stand from that day
+  aim is followed, and still a quarter to a half slower before one is chosen. A new life's first page and first act come
+  about a tenth sooner than yesterday's. The nightly now times the same few acts in the same place, and says how far they stand from that day
   (OR-13589).
 - **The kite is a fair first fight** to a hero alone (OR-13619).
 - **Five virtues, tried in the laboratory** (DR-592): two to a character change whom they strike, whom they shield and when
