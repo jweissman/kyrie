@@ -703,6 +703,20 @@ Feature: Dungeons and sites
       to 327, median 51
     When: M22-beta, World
 
+  @OR-13666 @P3 @requirement
+  Scenario: The singing halls' first level pays whoever fights through it
+    Wanted: On nuvabefu four of the six bands of the halls' first level stand over nothing, the little dragons of the
+      hall of doors and the great door-spider among them, and three of the five on the next level; in the cisterns of
+      pufopude all four of the first level's stand over something. A monk's second expedition there fought five times,
+      over twenty-one hours, and came home with seven coin less than it had set out with. Five of the eleven lives whose
+      second return can buy nothing new are of this seed (66% of lives can, where the world gate asks for 75) | the purse over the first
+      expeditions, 30 December
+    How: the level holds its cache already (DeepGuarded.worth), most of it at the mouth, so the count of worth cannot
+      see it: read how many of a level's bands stand over anything, and move what is there, adding none, so that the
+      one who holds the gate has some of it
+    Status: open (30 Dec)
+    When: M22-beta, World
+
   @OR-8901 @P3 @requirement
   Scenario: The first dungeon's second level led by more than its kind's two
     Spec: test/deep-country.test.ts

@@ -32,6 +32,8 @@ wanted](../../../design/paintings-needed.md) counted again; and the owner's SRD 
 which makes a mage's page in a fight slower (OR-13660). The thirteenth impatient play failed
 ([its findings](cold/results/2026-12-29-impatient-presser-v3-13/findings.md)): its five
 failures are mended but the last, a first press that did nothing (OR-13626, OR-13627, OR-13637, OR-13638).
+Batches 107 to 109: a press in a fight no longer waits on the reckoning of it (OR-13663), and the gold's three lost
+threads mended (OR-13637, OR-13664, OR-13665).
 
 ## In what order
 
@@ -60,6 +62,10 @@ Then the dancer alone, the owner's Friday slice of 1 January (OR-13402), and a l
 
 - **The push's check is not the suite.** For a joined batch: `gh workflow run on-demand.yml --ref <branch> -f run="suite
   browser"`, beside the landing.
+- **For anything that changes the gold,** ask for `suite held met` as well: on 30 December the suite alone caught a lead
+  in and straight back, and "what is undertaken" is read best one lost life at a time (OR-13664, OR-13665).
+- **Reds that are known, on 30 December:** the reads census (598 beside 586, a longer golden walk; the owner's to allow),
+  a reference band's cost (OR-13662), and towns and sites met, 2 of 3 (one village and one dungeon, as the owner asked).
 - **Never edit a tree while a suite, a census or the lint runs in it.** Half the false reds of the last week were that.
 - **Never search every branch.** There are more than two thousand local ones; give a search its range.
 - **A helper gets a range of row numbers and of ruling numbers,** or two of them take the same.
