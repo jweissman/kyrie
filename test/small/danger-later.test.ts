@@ -1,5 +1,6 @@
 import { describe, expect, it, spyOn } from 'bun:test';
 import { DangerSense } from '../../src/presentation/danger-sense';
+import { FightBudget } from '../../src/presentation/fight-budget';
 import { Battle } from '../../src/battle';
 import { Content } from '../../src/content';
 import { CreatureStore } from '../../src/creature-store';
@@ -22,6 +23,22 @@ describe('a fight reckoned later', () => {
     DangerSense.later(battle, () => { moved++; }, () => true);
     await new Promise(resolve => setTimeout(resolve, 5));
     expect(moved).toBe(1);
+    known.mockRestore(); of.mockRestore();
+  });
+  // Whole, it was 1.2 s and up to 3.3 of a mage's fight at the eleventh level, and a press made meanwhile waited for it
+  // (OR-13663): what is asked between two steps is answered between them, and the standing is still told once.
+  it('is reckoned a step at a time, and gives way to a press between them', async () => {
+    const known = spyOn(DangerSense, 'known').mockReturnValue({ fresh: false });
+    let left = 8, moved = 0;
+    const of = spyOn(DangerSense, 'of').mockImplementation(() => {
+      for (; left; left--) { FightBudget.play(); }
+      return { text: 'new' } as ReturnType<typeof DangerSense.of>;
+    });
+    DangerSense.later({} as Battle, () => { moved++; }, () => true);
+    const pressed = await new Promise<number>(resolve => setTimeout(() => { resolve(left); }, 0));
+    expect(pressed).toBe(5);
+    for (let i = 0; i < 20 && !moved; i++) { await new Promise(resolve => setTimeout(resolve, 1)); }
+    expect([left, moved, of.mock.calls.length]).toEqual([0, 1, 3]);
     known.mockRestore(); of.mockRestore();
   });
 });

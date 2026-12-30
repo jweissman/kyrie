@@ -1494,6 +1494,19 @@ Feature: Spellcasting
     Status: open (29 Dec)
     When: M22-beta, Game
 
+  @OR-13663 @P2 @defect
+  Scenario: A press made while a fight's standing is reckoned waits for a step of it, not the whole
+    Wanted: The danger of a fight under way is played out again after each turn, and a press made meanwhile waited for
+      the whole reckoning: 1.2 seconds at the median and 3.3 at the worst for a mage of the eleventh level against three
+      wolves | the SRD's joining, measured 29 December
+    Spec: test/small/danger-later.test.ts
+    In: a fight reckoned later
+    Test: is reckoned a step at a time, and gives way to a press between them
+    Status: closed (29 Dec, steps-1229): the danger is reckoned three fights a step, as what is reckoned ahead is, and a
+      press made meanwhile waits for one step: 28 milliseconds at the median, 47 at the worst, for the same mage of the
+      eleventh level; the whole reckoning takes as long as it did
+    When: M22-beta, Game
+
   @OR-13661 @P3 @requirement
   Scenario: What a spell does is read of the catalog, and no code asks after one by its name
     Wanted: The engine compares ids with particular names in 76 places, for 59 before the SRD's joining: Celerity, Quick

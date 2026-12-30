@@ -364,7 +364,7 @@
     "test/small/curious-bounds.test.ts": 5,
     "test/small/cycles.test.ts": 126,
     "test/small/danger-ahead.test.ts": 1892,
-    "test/small/danger-later.test.ts": 187,
+    "test/small/danger-later.test.ts": 36,
     "test/small/danger-reached.test.ts": 2193,
     "test/small/dark-ahead.test.ts": 1202,
     "test/small/dark-first.test.ts": 365,
@@ -1327,6 +1327,7 @@
     "test/small/speech-turns.test.ts": 269,
     "test/small/speech-verbatim.test.ts": 98,
     "test/small/spell-asked-for.test.ts": 1455,
+    "test/small/spell-forms.test.ts": 8,
     "test/small/spell-levels.test.ts": 21,
     "test/small/spell-pipeline.test.ts": 1352,
     "test/small/spell-school-glyphs.test.ts": 266,
@@ -1568,7 +1569,6 @@
     "test/small/writers.test.ts": 101,
     "test/small/yard.test.ts": 719,
     "test/small/zx-depth-said.test.ts": 9,
-    "test/small/zx-light.test.ts": 105,
-    "test/small/spell-forms.test.ts": 8
+    "test/small/zx-light.test.ts": 105
   }
 }

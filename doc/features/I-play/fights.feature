@@ -929,6 +929,20 @@ Feature: Fights that cost
     How: a direction; the call made and written down, then the budget read again by calling
     When: M22-beta, Game
 
+  @OR-13662 @P2 @requirement
+  Scenario: A fight of its own level costs a first-level company a fair share of its day, in any country drawn
+    Wanted: A reference band costs a first-level company a median 12% of its hit points where the world gate asks for 15
+      to 60 (warrior 8%, thief 16%, mage 19%). It read 16% before the SRD's joining: the longer bestiary drew two of
+      the 28 bands anew (centipedes and wraiths became wraiths and fire beetles), and over two countries together it was
+      15% before and is 14% now, so that the fights stood at the floor already and one draw tips them under it. Fought
+      by plain blows the same bands cost a warrior 38% and a thief 59%: what is cheap is a company that turns every blow
+      gathered against it | the world gate and the fight budget, 29 December
+    How: beside OR-10324 and OR-10326: how much of a gathered blow a guard turns at the first level, tried in the fight
+      budget over three countries and the opening's fights; the gate's reading taken over more than one country, its band
+      kept as it is
+    Status: open (29 Dec)
+    When: M22-beta, Game
+
   @OR-10377 @P2 @requirement
   Scenario: A fight met after another opens on what the company reckons of it, with the way back beside it
     Wanted: Bands come at the company one after another in the command that began a fight (Engagement.next, up to four):

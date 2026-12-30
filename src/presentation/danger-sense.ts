@@ -304,10 +304,17 @@ export class DangerSense {
   // Reckoned after the moment (a host's frame already sent): moved is called where the reckoning is not the one known.
   // still: whether the fight is still the one the host waits on; one gone on from (its turn answered, the fight over, a
   // new game begun) is not reckoned again, its fighters let go of (a reckoning after it had thrown between commands).
+  // A step at a time, as what is reckoned ahead is: whole, it was 0.8 s and up to 2 that a press made meanwhile waited
+  // for, in a mage's fight at the eleventh level (OR-13660).
   static later(battle: Battle, moved: () => void, still?: () => boolean): void {
     const { reckoning, fresh } = DangerSense.known(battle);
     if (fresh) { return; }
-    setTimeout(() => { if ((!still || still()) && DangerSense.of(battle).text !== reckoning?.text) { moved(); } }, 0);
+    setTimeout(() => { this.stepped(battle, now => { if (now.text !== reckoning?.text) { moved(); } }, still); }, 0);
+  }
+  private static stepped(battle: Battle, told: (now: Reckoning) => void, still?: () => boolean): void {
+    if (still && !still()) { return; }
+    const now = FightBudget.within(FightBudget.step(), () => DangerSense.of(battle));
+    if (now) { told(now); } else { setTimeout(() => { this.stepped(battle, told, still); }, 0); }
   }
   // A fight's standing as its reckoning is keyed: who stands, as hurt and as spent as they are. Nor by what light, as
   // setup has it: a torch passed from hand to hand had made another fight of the one a band falls on the company with,
