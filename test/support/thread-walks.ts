@@ -23,8 +23,9 @@ export type Player = 'gold' | 'wanderer' | 'adversary';
 export interface Found extends ThreadBreach { walk: string; turn: number; at: string }
 export class ThreadWalks {
   static readonly turns = 40;
-  // The turns read, over every walk.
+  // The turns read, over every walk; and those at rest whose marks Threads.of had to judge.
   static read$ = 0;
+  static judged = 0;
   // Another census's reading at each turn read, where one walks these walks too (scripts/subtitle-census.ts).
   static visit: ((r: Runner, walk: string, turn: number) => void) | undefined;
   // A new life on a seed, by origin or none, a warrior alone, every surface earned (the frame whole): begun once, and
@@ -40,6 +41,7 @@ export class ThreadWalks {
     ThreadWalks.read$++;
     ThreadWalks.visit?.(r, walk, turn);
     const g = Glanced.of(r.session), f = g.frame();
+    ThreadWalks.judged += f.question?.place && f.question.marks ? 1 : 0;
     return Threads.of(f).map(b => ({ ...b, walk, turn, at: f.screen.place.name }));
   }
   static async played(r: Runner, walk: string, player: Player, turns = this.turns): Promise<Found[]> {

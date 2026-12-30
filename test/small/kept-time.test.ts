@@ -1,0 +1,21 @@
+import { describe, expect, it } from 'bun:test';
+import { KeptTime } from '../../scripts/kept-time';
+import { FeatureFiles } from '../../scripts/features/file';
+import kept from '../../ratchets.json';
+
+// The suite's kept time, whole, a ratchet that only falls, and by aspect, said and not held (scripts/kept-time.ts; the
+// lead, 30 December, OR-13828).
+describe('the suite\'s kept time', () => {
+  it('is no more than it was: a dear spec added is paid for by another made cheaper', () => {
+    expect(KeptTime.minutes()).toBeGreaterThan(0);
+    expect(KeptTime.minutes()).toBeLessThanOrEqual(kept['suite.minutes'].value);
+  });
+  it('falls to the aspects whose scenarios name a spec, shared alike, and to nobody where none does', () => {
+    const file = (aspect: string, spec: string) => FeatureFiles.parse(
+      `Feature: F\n\n  Scenario: S\n    Spec: ${spec}\n    Test: t\n`, `${aspect}/a.feature`);
+    const named = KeptTime.named([file('I-play', 'one'), file('II-world', 'one'), file('II-world', 'two')]);
+    expect(KeptTime.byAspect({ one: 120_000, two: 60_000, three: 240_000 }, named)).toEqual([
+      { aspect: KeptTime.nobody, minutes: 4, specs: 1 }, { aspect: 'II-world', minutes: 2, specs: 2 },
+      { aspect: 'I-play', minutes: 1, specs: 1 }]);
+  });
+});

@@ -2674,7 +2674,7 @@
     "test/features/world/the-ravine-opening.pin.test.ts": 11930,
     "test/features/world/the-second-expedition.pin.test.ts": 143475,
     "test/features/world/the-tally-board.pin.test.ts": 22204,
-    "test/features/world/the-town-leads-on.pin.test.ts": 258874,
+    "test/features/world/the-town-leads-on.pin.test.ts": 447188,
     "test/first-town-grounds.test.ts": 144293,
     "test/focus-parity.test.ts": 16121,
     "data/adventures/gosses-company/specs": 8213,
@@ -3197,6 +3197,7 @@
     "test/name-asked.test.ts": 7600,
     "test/table-draws.test.ts": 6000,
     "test/village-under.test.ts": 1600,
-    "test/small/carried-used.test.ts": 1200
+    "test/small/carried-used.test.ts": 1200,
+    "test/heavy-memory.test.ts": 9000
   }
 }

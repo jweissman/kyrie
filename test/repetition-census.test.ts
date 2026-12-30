@@ -31,6 +31,8 @@ describe('the repetition census', () => {
         }
       }
     }
+    // Every walk of it went on some while: nothing is told again on a walk that never left (OR-13829).
+    expect(walked.filter(w => w.turns.length < 5).map(w => w.walk)).toEqual([]);
     expect(over).toEqual([]);
   }, 480_000);
   it('holds the wanderer\'s mean life within what its draws alone move it', async () => {

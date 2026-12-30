@@ -69,6 +69,7 @@ describe('World › The town leads out', () => {
       }
       expect(w.breaches).toEqual([]);
       expect(w.path.breaches).toEqual([]);
+      expect(w.path.judged).toBeGreaterThan(0);
     }, 600000);
   // Found without its lead too (OR-9520): a waymark at the open place its track leaves, noticed by the company's watch
   // once it is back from the deep, one at a time a place, whichever the town leads to meanwhile. The first trip by the
@@ -120,6 +121,7 @@ describe('World › The town leads out', () => {
       expect(w.holds('earned', 'party', 'the_map')).toBe(false);
       expect(w.breaches).toEqual([]);
       expect(w.path.breaches).toEqual([]);
+      expect(w.path.judged).toBeGreaterThan(0);
     }, 600000);
   // The slice keeps its hex (the owner's playtest of 24 December, OR-9746: "I kept getting taken to the world map and
   // paths beyond the hex; finally I was actually granted the world map for some reason (a little obscure)"). A life on

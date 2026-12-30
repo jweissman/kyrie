@@ -1580,6 +1580,7 @@
     "test/small/zx-depth-said.test.ts": 9,
     "test/small/zx-light.test.ts": 105,
     "test/small/carried-used.test.ts": 30,
-    "test/small/place-ids.test.ts": 77
+    "test/small/place-ids.test.ts": 77,
+    "test/small/kept-time.test.ts": 27
   }
 }

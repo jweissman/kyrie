@@ -70,11 +70,11 @@ const reached: Record<string, [RegExp, RegExp, string]> = {
 let home: TwoExpeditions;
 // How the walk to each province went, for the last two cases: where it came, and the gold that went nowhere. The life
 // itself is its own case's, and let go with it.
-const gone = new Map<string, { at?: string; breaches: string[] }>();
+const gone = new Map<string, { at?: string; breaches: string[]; judged: number }>();
 const walk = async (country: string) => {
-  gone.set(country, { breaches: [] });
+  gone.set(country, { breaches: [], judged: 0 });
   const r = await TownLeadWalk.walk(home, country);
-  gone.set(country, { at: r.at, breaches: [...r.w.path.breaches] });
+  gone.set(country, { at: r.at, breaches: [...r.w.path.breaches], judged: r.w.path.judged });
   return r;
 };
 beforeAll(async () => { home = await TownLeadWalk.home(); }, 600000);
@@ -126,6 +126,10 @@ describe('the gold followed from the first town into every province', () => {
   it('goes on at every act taken in gold', () => {
     const at = (who: string, breaches: string[]) => breaches.map(b => `${who}: ${b}`);
     expect([...at('home', home.path.breaches), ...order.flatMap(c => at(c, gone.get(c)!.breaches))]).toEqual([]);
+  });
+  it('judged the gold on every walk, and on the way home', () => {
+    expect(home.path.judged).toBeGreaterThan(0);
+    expect(order.filter(c => !gone.get(c)!.judged)).toEqual([]);
   });
   it('leaves no life short of its way in', () => {
     expect(order.length).toBeGreaterThan(40);

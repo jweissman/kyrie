@@ -20,6 +20,8 @@ import { Played } from './support/played';
 // The cold pans' staithe is the owner's case: poling Ianto's boat down the cut had put the company in the town's
 // boiling-house, hexes off, with no journey.
 class Walk {
+  // The acts done and undone, over the file: what crossed has judged (OR-13829).
+  static done = 0;
   static drawn(seed: string, origin: string) {
     return DrawnWorld.start(seed, { origin, party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }] },
       NodeBundleSource.shared).then(s => Journey.of(s));
@@ -37,7 +39,7 @@ class Walk {
         catch (e) { if (!(e instanceof CrossingRefused)) { throw e; } }
         continue;
       }
-      try { c.execute(r.action.id); } catch { continue; }
+      try { c.execute(r.action.id); this.done++; } catch { continue; }
       const now = c.world.one('at', 'party')!, there = HexBoundary.hex(c.module, now);
       if (hex && there && there !== hex) { out.push(`${r.action.id}: ${here} (${hex}) to ${now} (${there})`); }
       c.undo();
@@ -72,5 +74,6 @@ describe('another hex is gone into only by the engine\'s travel', () => {
     const j = await Walk.drawn('a1', 'kin');
     expect(Walk.crossed(j.session.campaign)).toEqual([]);
     expect(await Walk.onward(j)).toEqual([]);
+    expect(Walk.done).toBeGreaterThan(20);
   }, 60000);
 });

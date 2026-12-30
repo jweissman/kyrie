@@ -12,8 +12,12 @@ import { Undertakings } from '../../src/presentation/undertakings';
 //   loop:  the same gold act at the same place a third time for one aim: the gold going round;
 //   grave: a fight in the aim's gold that the page reckons could be lost (its aside says so);
 //   lost:  following the gold, the company was wiped.
+// judged: the turns that would have been dead had they no gold. Until 30 December every turn amid the aim's site was
+// excused, and every one whose aim gave way to another: on the walks to the provinces that was every act, and with the
+// gold taken off the page the census said it went on (OR-13829). A census of this asks that it judged something.
 export class GoldPath {
   readonly breaches: string[] = [];
+  judged = 0;
   private readonly taken = new Map<string, number>();
   private before?: { aim: string; act: string; label: string; at?: string };
   constructor(private readonly campaign: Campaign) {}
@@ -34,11 +38,12 @@ export class GoldPath {
     const key = `${was.aim} ${was.at} ${was.act}`, n = (this.taken.get(key) ?? 0) + 1;
     this.taken.set(key, n);
     if (n === 3) { this.breaches.push(`loop: ${turn}: taken in gold a third time for one aim`); }
-    // The aim met or let go since (another taken up, or none followed): its gold is done.
-    // Nor where the company is set upon (the fight first, as the page draws it), nor amid the aim's site, whose rooms
-    // not yet seen serve it (RunnerAmid, PL-23).
-    if (Undertakings.followed(this.campaign)?.id !== was.aim || s.end || s.moment === 'fight' || s.amid
-      || this.setUpon()) { return; }
+    // The aim met or let go, and none followed since: its gold is done. Another followed has its own.
+    // Nor where the company is set upon (the fight first, as the page draws it), nor amid the aim's site with
+    // something there to explore, or a grave choice to make, which serve it (RunnerAmid, PL-23; RunnerWalk.stranded).
+    const serves = s.amid && rows.some(x => x.aspects.includes('exploration') || x.marks.includes('grave'));
+    if (!Undertakings.followed(this.campaign) || s.end || s.moment === 'fight' || serves || this.setUpon()) { return; }
+    this.judged++;
     const gold = rows.some(x => x.aspects.includes('undertaking') || x.opens?.some(k => k.aspects.includes('undertaking')));
     if (!gold && s.going?.kind !== 'frontier') {
       this.breaches.push(`dead: ${turn}: nothing in gold after it${s.moment === 'inspect' ? ' (the map, or a lens)' : ''}`);

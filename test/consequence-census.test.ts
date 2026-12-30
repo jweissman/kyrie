@@ -59,6 +59,8 @@ describe('the consequence census over the reference country', () => {
       rows: Object.fromEntries(ConsequenceCensus.classes.map(c => [c, listed(rows, c)])) }, null, 1)}\n`);
     }
     const kept = JSON.parse(readFileSync(path, 'utf8')) as Kept;
+    // It read acts (178 on 30 December), or every class would hold with nothing in it (OR-13829).
+    expect(rows.length).toBeGreaterThan(100);
     expect(rows.filter(r => r.class === 'absent' && !kept.absent.includes(r.id)).map(r => r.id)).toEqual([]);
     expect(worse.filter(c => counts[c] > kept.counts[c]).map(c => `${c} ${counts[c]} > ${kept.counts[c]}`)).toEqual([]);
     expect(Object.entries(byKind).filter(([k, n]) => !k.endsWith(' shared') && n > (kept.byKind[k] ?? 0))

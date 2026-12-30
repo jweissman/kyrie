@@ -1209,7 +1209,12 @@ Feature: Testing instruments
       three censuses in theirs. Inside a slot tsc fell over at node's own heap. Proposed, for the lead to rule on: both
       go through heavy.sh, and heavy.sh waits, saying so, while less is available than its ceiling. Acceptance: the
       day's four runs begun together, and none refused memory | the lead, 30 December (asks/2026-12-30-inner-loop.md)
-    Status: open (30 Dec)
+    Spec: test/heavy-memory.test.ts
+    In: a heavy run where the memory is gone
+    Test: waits, says what for and what holds it, and begins when there is enough
+    Status: closed (30 Dec, inner-loop-1230): both take a slot by themselves, and heavy.sh waits for its ceiling's worth,
+      a landing's gate first. Node is told four fifths of the ceiling for its heap, or tsc and the whole lint fall over
+      in a slot. Two that look in one moment may both begin: the acceptance's four at once was not tried
     When: M22-beta, Instruments
 
   @OR-13824 @P1 @requirement
@@ -1255,7 +1260,11 @@ Feature: Testing instruments
     Wanted: Nothing holds the whole suite's time, and it grew. Proposed: the sum of test/timings.json as a ratchet, and by
       it a budget to each aspect, said and not held. Acceptance: a spec of a minute added is red until one is paid
       for | the owner, 30 December (asks/2026-12-30-inner-loop.md)
-    Status: open (30 Dec)
+    Spec: test/small/kept-time.test.ts
+    In: the suite's kept time
+    Test: is no more than it was: a dear spec added is paid for by another made cheaper
+    Status: closed (30 Dec, inner-loop-1230): ratchets.json's suite.minutes, 918, and `bun scripts/kept-time.ts` says it
+      by aspect: 578 of them are of specs no scenario names
     When: M22-beta, Instruments
 
   @OR-13829 @P2 @requirement
@@ -1265,7 +1274,14 @@ Feature: Testing instruments
       every turn the census said it went on; that a walk was left short said it instead. Since the ways in came within
       the town's own hex (OR-8125). A gold going round is still said. Acceptance: the gold taken from one turn of a walk
       is red, or the case says what it reads | inner-loop-1230, 30 December (DR-640)
-    Status: open (30 Dec)
+    Spec: test/features/world/the-town-leads-on.pin.test.ts
+    In: the gold followed from the first town into every province
+    Test: judged the gold on every walk, and on the way home
+    Status: closed (30 Dec, inner-loop-1230): GoldPath excuses a company amid its aim's site only where something there is
+      left to explore, and an aim gone only where none is followed since, and counts what it judged. The gold taken off
+      one turn of the walk to Pentrice is red. Held above nothing besides: the gold rounds' lives, the threads, the
+      claimed consequences, the walk by the gold, the repetitions and the acts that cross a hex. activation-census had
+      passed with eleven of its twelve abilities unnamed, and asks for none
     When: M22-beta, Instruments
 
   @OR-13830 @P2 @requirement

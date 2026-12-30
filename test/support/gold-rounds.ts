@@ -41,7 +41,9 @@ export interface Rounds {
   life: string; day: number; places: string[]; rounds: string[]; stopped?: string; installed: string[];
   breaches: string[];
   lost: string[]; turned: string[]; peeks: Peek[]; ended: boolean;
-  told: { move: number; kind: ToldKind; said: string }[] }
+  told: { move: number; kind: ToldKind; said: string }[];
+  // The moves an aim was followed at, whose gold was read: a life of none is no witness for the gold (OR-13829).
+  judged: number }
 // opening: the stock opening asked for, where a life the owner played began in one its seed no longer draws (owner10's
 // oubliette, since the hole is drawn beside it: OR-7913).
 // origin: the origin it was given at its first page, where the owner's life had one (OR-8551: tazegoze's map), begun
@@ -76,7 +78,8 @@ export class GoldRounds {
     const found: string[] = [];
     for (const life of this.sample.slice(from, from + 4)) {
       const r = await this.walk(life, 80);
-      found.push(...[...r.rounds, ...r.stopped ? [r.stopped] : [], ...r.breaches, ...GoldPeeks.twice(r.peeks)]
+      found.push(...[...r.rounds, ...r.stopped ? [r.stopped] : [], ...r.breaches, ...GoldPeeks.twice(r.peeks),
+        ...r.judged ? [] : [`its gold was judged at none of its ${r.places.length} moves`]]
         .map(x => `${r.life}: ${x}`));
     }
     return found;
@@ -118,7 +121,7 @@ export class GoldRounds {
       if (told.at(-1)?.said !== said) { told.push({ move: places.length - 1, kind: 'untold', said }); }
     });
     const lost = new Set<string>(), turned: string[] = [], peeks = new GoldPeeks();
-    let past = given.past ?? 0;
+    let past = given.past ?? 0, judged = 0;
     for (let n = 0; n < moves && c.running; n++) {
       places.push(c.world.one('at', 'party') ?? ''); marks.push(LedAgain.of(c).mark);
       const from = c.history.length, snapshot = PlayerView.observe(c);
@@ -129,6 +132,7 @@ export class GoldRounds {
         && ['hard', 'grave', 'deadly'].includes(m.danger ?? ''));
       frontiers.push(k?.kind === 'frontier' ? k.said ?? '' : undefined);
       const broke = this.breach(c, h.glanced.glance, h.glanced.screen);
+      judged += Undertakings.followed(c) ? 1 : 0;
       const denied = was && GoldBreach.denied(c, was, h.glanced.glance);
       breaches.push(...[broke, denied].flatMap(b => b ? [`move ${n} at ${places.at(-1)}: ${b}`] : []));
       for (const way of WaysShown.lost(h.glanced)) { lost.add(`${places.at(-1)}: ${way}`); }
@@ -153,7 +157,7 @@ export class GoldRounds {
     return { life, places, day: FictionalTime.day(c.elapsed), rounds: this.rounds(places, marks),
       ...stopped ? { stopped } : {},
       installed: c.installed, breaches: [...breaches, ...this.stalls(frontiers, marks)], lost: [...lost], turned,
-      peeks: peeks.found, ended: !c.running && !risked, told };
+      peeks: peeks.found, ended: !c.running && !risked, told, judged };
   }
   // One life followed until it stands somewhere the walk is for (in an adventure: OR-8125), or its moves are done, or
   // the page leads with nothing: where it came, after how many moves; and how far toward an adventure it had come at

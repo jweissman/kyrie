@@ -3,11 +3,8 @@ import { ActivationCensus } from '../scripts/activation-census';
 
 describe('content-activation census', () => {
   it('counts executable spells offered by installed calling plans as reachable', () => {
-    const unnamed = ActivationCensus.unnamedAbilities();
-    expect(unnamed).not.toEqual(expect.arrayContaining([
-      'divine_favor', 'calm_emotions', 'remove_fear', 'resist_fire', 'protection_from_evil',
-      'hold_animal', 'hold_person', 'acid_splash', 'disrupt_undead', 'shocking_grasp',
-      'hornet_swarm', 'rejuvenate',
-    ]));
+    // None at all: until 30 December it asked that twelve named were not all unnamed together, which eleven of them
+    // unnamed would have passed (OR-13829).
+    expect(ActivationCensus.unnamedAbilities()).toEqual([]);
   });
 });
