@@ -41,11 +41,17 @@ class Talk {
   static open(t: Tiny): boolean { return t.journey.holds('addressed', 'mabel', 'party'); }
 }
 describe('a talk is over', () => {
-  it('with the last thing said in it, the place\'s own rows under her words', async () => {
+  // Her last answer is read under her face, with the way on from it and nothing of anybody else's (OR-13620): the place
+  // had come with the answer, and the next row on its page was another's.
+  it('with the last thing said in it, her page still up with her words and the way back', async () => {
     const t = await Talk.with();
     expect(Talk.open(t)).toBe(true);
     await t.perform('t__well');
-    expect([Talk.open(t), t.session.focus]).toEqual([false, { kind: 'place' }]);
+    expect([Talk.open(t), t.session.focus.kind]).toEqual([false, 'talk']);
+    const { rows, dismiss } = Talk.question(t).talk!;
+    expect([rows.map(r => r.label), dismiss.command]).toEqual([['Knock on the crate', 'Ask again…'], 'focus:place']);
+    await t.session.command({ key: 'focus:place' });
+    expect(t.session.focus.kind).toBe('place');
     expect(t.leaf.exchange?.lines.map(l => l.text).join(' ')).toContain('Dry');
   });
   it('with anything done that is not hers, and not with what is refused', async () => {

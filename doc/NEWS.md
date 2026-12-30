@@ -41,8 +41,12 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
   and no heading stands over the rows.
 - **A turn in which nothing happens is quicker by a tenth or so** (OR-13587, in part): level with where r5 began once an
   aim is followed, and still a quarter to a half slower before one is chosen. A new life's first page and first act come
-  about a tenth sooner than yesterday's. The nightly now times the same few acts in the same place, and says how far they stand from that day
-  (OR-13589).
+  about a tenth sooner than yesterday's. The nightly now times the same few acts in the same place, and says how far they
+  stand from that day (OR-13589).
+- **A talk ends under the face of whoever gave the last answer** (DR-611): their words stay on their own page, with the
+  way on under them, where the place and somebody else's row had come with the answer.
+- **The title's company is one company** (DR-610): drawn by a kind, a hue or a story they share, and standing close; so
+  are the companies met in play.
 - **The kite is a fair first fight** to a hero alone (OR-13619).
 - **Five virtues, tried in the laboratory** (DR-592): two to a character change whom they strike, whom they shield and when
   they mend; [what it showed](design/2026-12-29-virtues-in-combat.md). Nothing of it is in the game. A guard nobody can see

@@ -585,10 +585,12 @@ Feature: Conversation held to its focus
 
   @OR-13620 @P2 @requirement
   Scenario: The page shows plainly that a talk has ended
-    Wanted: a talk ends with the last thing said in it, and the place's own rows then stand under that last answer, so that
-      the next thing pressed is somebody else's or nobody's | the owner, 29 December: "it feels like conversation is
-      jumbled now"
-    How: keep the last answer and one row that goes back to the place, or turn the page to the place's own scene at once;
-      looked at in pictures at 1280 and 390 before it is chosen
-    Status: open (29 Dec)
+    Wanted: a talk ends with the last answer read under the face of whoever gave it, and the next thing pressed is the
+      way on or the turn back to the place, never somebody else's | the owner, 29 December: "it feels like conversation
+      is jumbled now"
+    Spec: test/small/talk-over.test.ts
+    In: a talk is over
+    Test: with the last thing said in it, her page still up with her words and the way back
+    Status: closed (29 Dec, talk-ends-1229): the last answer is read under the face of whoever gave it, their page left
+      up with the way on from the talk and the turn back to the place, and nothing of somebody else's
     When: M22-beta, Game

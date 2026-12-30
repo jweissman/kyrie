@@ -55,8 +55,11 @@ describe('a talk is never only its leave', () => {
     await Page.press(t, /^Talk to Wat/);
     expect(Page.talk(t)).toEqual(['Ask about the mill', 'Rake through the ash-pit']);
     await Page.press(t, /^Ask Wat about the mill/);
-    // The last thing asked, the talk is over (OR-13285), and the place has no row for him.
-    expect(Page.talk(t)).toEqual([]);
+    // The last thing asked, the talk is over (OR-13285): his answer is read on his page still, with the way on from it
+    // (DR-611), and the place it turns back to has no row for him.
+    expect(Page.talk(t)).toEqual(['Rake through the ash-pit', 'Ask again…']);
+    await t.session.command({ key: 'focus:place' });
+    t.look();
     expect(Page.rows(t).filter(r => /Wat/.test(r))).toEqual([]);
     expect(QuietPeople.of(t.screen).has('t__wat')).toBe(true);
   }, 30000);

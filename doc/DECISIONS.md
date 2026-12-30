@@ -4281,6 +4281,20 @@ Source: asks/2026-12-29-the-title-spread.md. Adds to: DR-487, DR-537, DR-484. Ca
 IV-experience/paintings.feature. Rows: OR-13640 to OR-13647,
 OR-12534.
 
+### DR-611 · A talk ends under the face of whoever gave the last answer · 2026-12-29 · active
+
+The owner, 29 December: "it feels like conversation is jumbled now -- it feels like I can select an option and suddenly
+I'm talking to someone else". The last thing there was to say had brought the place's own page with its answer: the face
+was gone as the words came, and the next row was a talk with somebody else.
+
+- The last answer is read on the page of whoever gave it, their face still there. Under it stand the way on from the
+  talk, where the place has one that is nobody else's, and what can be asked again; the × turns back to the place.
+- The world holds the talk to be over all the same, with the last thing said (OR-13285): nothing need be done to leave.
+- Whoever joins the company with nothing more to say is met on the place's page at once: they are of the company now.
+- Where nothing else is left on it, the page has the one row back to the place.
+
+OR-13620.
+
 ## Done
 
 Met and closed; kept as one line each for the record.
