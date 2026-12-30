@@ -1,5 +1,5 @@
 import type { ItemCatalog } from '../item-catalog';
-import { ModuleWriter, type World } from 'kyr-lang';
+import { EntityIndex, ModuleWriter, type World } from 'kyr-lang';
 import { Burden } from '../rules/burden';
 import { ItemUses } from './item-uses';
 import type { Filling, Row } from './grouping-types';
@@ -23,6 +23,11 @@ export class Carriers {
   // Who of the company holds a thing, by its id (a weapon in hand, weighed against one for sale: PurchaseCompare).
   static holder(campaign: CampaignView, item: string): Creature | undefined {
     return this.company(campaign).find(c => (c.state.inventory ?? []).some(i => i.id === item));
+  }
+  // One of the company by their id in the world, which is not the sheet's.
+  static member(campaign: CampaignView, id: string): Creature | undefined {
+    const bodies = EntityIndex.of(campaign.module.entities);
+    return this.company(campaign).find(c => bodies.bodied(c.id)?.id === id);
   }
   private static company(campaign: CampaignView): Creature[] {
     const party = new Set(campaign.readout.partyIds);
