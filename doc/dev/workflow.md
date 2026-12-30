@@ -72,7 +72,8 @@ directory or no systemd (CI, a cloud builder), it simply runs the command, and a
 `bin/kyrie play-server status | start | restart | stop` keeps up the game others reach from outside (`kyrie serve
 --http` and the tunnel to it), run from a tree of its own. `restart` copies its rooms aside, brings that tree to
 `origin/main` and begins it again, going back to the version before if the new one does not come up; `restart --as-is`
-keeps the version. Whoever is playing is interrupted, so ask first unless it is yours. Where it runs is this machine's
+keeps the version. `logs` prints what it has logged, a request to a line, `--tail` goes on as more comes, and `--tunnel`
+is the tunnel's own. Whoever is playing is interrupted, so ask first unless it is yours. Where it runs is this machine's
 own, in `~/.config/kyrie/play-server.json`, never in the repository:
 
 ```json

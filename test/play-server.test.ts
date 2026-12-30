@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from 'bun:test';
-import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { appendFileSync, chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { PlayServer, type PlayServerConfig } from '../src/cli/play-server';
@@ -76,5 +76,22 @@ describe('a small server in a tree of its own', () => {
     await expect(server().stop()).rejects.toThrow('held by another program');
     expect(await version()).toBe('other');
     await other.stop(true);
+  }, 30_000);
+
+  it('its log is told a request to a line, and followed as more comes', async () => {
+    const log = join(dir, 'work/server.log'), asked = (tool: string) => `${JSON.stringify({ at: '2026-12-30T22:14:47.958Z',
+      event: 'request', requestId: 'r', method: 'POST', operation: 'mcp', status: 200, ms: 8, rssMb: 272, tool, bytes: 9 })}\n`;
+    writeFileSync(log, `not data\n${asked('catalog')}`);
+    said.length = 0;
+    expect(await server().logs(['logs'])).toBe(0);
+    expect(said).toEqual(['not data', expect.stringMatching(/^2026-12-3\d \d\d:\d\d:47 {2}catalog {2}200 {2}8 ms {2}272 MB {2}bytes=9$/)]);
+    expect(await server().logs(['logs', '-n', 'few'])).toBe(1);
+    const follows = Bun.spawn([process.execPath, 'bin/kyrie', 'play-server', 'logs', '--tail', '-n', '1', '--config', file],
+      { stdout: 'pipe' }), reader = follows.stdout.getReader();
+    expect(new TextDecoder().decode((await reader.read()).value)).toContain('catalog');
+    appendFileSync(log, asked('command'));
+    expect(new TextDecoder().decode((await reader.read()).value)).toContain('command');
+    follows.kill();
+    await follows.exited;
   }, 30_000);
 });

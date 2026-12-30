@@ -4,6 +4,7 @@ import { homedir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { parseEnv } from 'node:util';
 import { randomBytes } from 'node:crypto';
+import { PlayServerLogs } from './play-server-logs';
 
 // This machine's own (~/.config/kyrie/play-server.json), never the repository's, which is public: the tree it is served
 // from, where its rooms are kept, the port; and the tunnel it is reached by, if any: its client, its id, and the .env
@@ -21,6 +22,7 @@ type Say = (line: string) => void;
 //                                           again; if that does not come up, the version before it
 //   bin/kyrie play-server restart --as-is   the same, at the version it has
 //   bin/kyrie play-server stop
+//   bin/kyrie play-server logs [--tail]     what it has logged, and what it goes on to (PlayServerLogs)
 export class PlayServer {
   static readonly config = join(homedir(), '.config/kyrie/play-server.json');
   // How long it may take to answer: a cold tree reads its rules first.
@@ -39,7 +41,8 @@ export class PlayServer {
       case 'stop': return server.stop();
       case 'restart': return server.restart(file, args.includes('--as-is'));
       case 'run': return server.run();
-      default: console.error('bin/kyrie play-server status | start | restart [--as-is] | stop'); return 1;
+      case 'logs': return server.logs(args);
+      default: console.error('bin/kyrie play-server status | start | restart [--as-is] | stop | logs [--tail]'); return 1;
     }
   }
   async status(): Promise<number> {
@@ -49,6 +52,9 @@ export class PlayServer {
     if (this.c.tunnel) { this.say(`Its tunnel is ${await this.ready() ? 'up, and ready' : 'not ready'}.`); }
     this.say(`${this.c.tree} is at ${at.slice(0, 90)}, ${behind === '0' ? 'the newest main' : `${behind} commits behind main`}.`);
     return up ? 0 : 1;
+  }
+  logs(args: readonly string[]): Promise<number> {
+    return PlayServerLogs.show(this.log(args.includes('--tunnel') ? 'tunnel' : 'server'), args, this.say);
   }
   async start(file: string): Promise<number> {
     if (this.holder()) { this.say('It is running already: restart begins it again.'); return this.status(); }

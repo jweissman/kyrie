@@ -1169,6 +1169,16 @@ Feature: Testing instruments
     Test: is begun, brought to the newest main with its rooms copied, and ended
     When: M22-beta, Instruments
 
+  @OR-13912 @P2 @requirement
+  Scenario: What the hosted play server logs is read by one command
+    Wanted: "There should be a `kyrie play-server logs` and maybe even `--tail`" | the owner, 30 December
+    Status: closed (30 Dec): `bin/kyrie play-server logs`, a request to a line; `--tail` goes on as more comes, `--tunnel`
+      is the tunnel's own, `-n` how many
+    Spec: test/play-server.test.ts
+    In: a small server in a tree of its own
+    Test: its log is told a request to a line, and followed as more comes
+    When: M22-beta, Instruments
+
   @OR-13820 @P1 @requirement
   Scenario: The typecheck of the inner loop checks what changed, and keeps what it found
     Wanted: The whole program was checked afresh whatever had been touched, 3.4 GB and 11 to 19 s for the root, and
