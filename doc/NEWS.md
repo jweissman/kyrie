@@ -41,6 +41,8 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
   a sealed door, a wall, a way through stone. A spell cast in more than two ways is one row that opens. The innkeeper
   sells scrolls of protection, and a character's sheet can be printed. A mage's page in a fight is slower for it, a level-1
   mage's by about an eighth (OR-13660).
+- **A press in a fight no longer waits on the reckoning of it** (OR-13663): the danger is played out again a step at a
+  time, so that a press waits a thirtieth of a second at most, where a mage of the eleventh level had waited one to three.
 - **High, purged of the gross** (DR-589): the church's buried cat is no first foe any more, and a kite nests in the crypt
   in stolen altar-cloths; some thirty lines of rot, slime and spilled insides are written again as dread.
 - **Smoor and Kettlewarm each send a witness** to the Empty Seat, as every other province does (OR-13611).
