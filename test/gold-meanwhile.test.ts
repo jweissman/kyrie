@@ -38,6 +38,18 @@ const told = `Place inn "the inn" is room within town indoors.
   Initially Assert established(work). Initially Assert knows(party, work). Initially Assert tellsWhere(work, nell, inn).`;
 const ask = 'Objective ask when not heard(party) toward smithy "Ask at {smithy}.".';
 const gold = (t: Tiny) => t.gold.map(a => a.label);
+// Its own site first (OR-11621): in three led lives of twenty, its hands hired and still too few, an undertaking had
+// been set aside for work elsewhere with rooms of its site known of, open and never seen.
+const side = `Place robing "the robing-room" is room within barrow indoors.
+  Place nook "the bone-nook" is room within barrow indoors.
+  Passage arch "the low arch" is door between mouth and robing. Passage slot "the slot" is door between mouth and nook.`;
+// The dead met in their hall and left there: the aim waits.
+const met = async (more: string) => {
+  const t = await at(more);
+  await t.play('To the hall of bones');
+  await t.play('To the barrow\'s mouth');
+  return t;
+};
 describe('an aim beyond the company as it stands', () => {
   it('leads home to the town, where hands and work are to be looked for, and nowhere from the town', async () => {
     const t = await at();
@@ -50,18 +62,6 @@ describe('an aim beyond the company as it stands', () => {
     expect(t.glance.continuance).toMatchObject({ kind: 'frontier', need: true });
     expect([t.glance.following ?? [], t.glance.grounds?.['exit:t__mouth'] ?? []].flat()).toEqual([]);
   }, 30000);
-  // Its own site first (OR-11621): in three led lives of twenty, its hands hired and still too few, an undertaking had
-  // been set aside for work elsewhere with rooms of its site known of, open and never seen.
-  const side = `Place robing "the robing-room" is room within barrow indoors.
-    Place nook "the bone-nook" is room within barrow indoors.
-    Passage arch "the low arch" is door between mouth and robing. Passage slot "the slot" is door between mouth and nook.`;
-  // The dead met in their hall and left there: the aim waits.
-  const met = async (more: string) => {
-    const t = await at(more);
-    await t.play('To the hall of bones');
-    await t.play('To the barrow\'s mouth');
-    return t;
-  };
   it('leads to each room of its site known of and not yet seen, before other work, and to none again', async () => {
     const t = await met(`${side} ${ask}`), led: string[] = [];
     expect(t.glance.continuance?.said).toEndWith(`${AimGrown.more} There is more of the barrow to be seen first.`);
@@ -72,7 +72,7 @@ describe('an aim beyond the company as it stands', () => {
     expect(gold(t)).toEqual(['Resolve to ask at the smithy']);
   }, 30000);
   // Talirawe's mage and thief, home with their finds, were led from the shop and the church straight back under the
-  // beeches for a room unseen, twice and once, till their hundred moves were done: they saw the village, its deep and nothing else.
+  // beeches for a room unseen, till their hundred moves were done: they saw the village, its deep and nothing else.
   it('leads to other work before the rooms unseen once the company is home, and to those where there is none', async () => {
     const home = async (more: string) => (await met(more)).play('To the yard');
     const t = await home(`${side} ${ask}`);

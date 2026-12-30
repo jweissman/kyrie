@@ -4508,6 +4508,21 @@ just to validate structure."
 
 [The ask](architecture/mission-22/beta/asks/2026-12-30-story-graph.md). OR-13668.
 
+### DR-626 · r6 is ordered by whether the next outing is worth choosing, and whether the page's account of it can be trusted · 2026-12-30 · active
+
+The owner, 30 December, sending a review of main: "Some thoughts on critical path if it helps sequencing or giving tasks
+to World/Game/Instruments subagents". Its test for the whole: "can a writer change a fact once, can the engine propagate
+it cheaply and correctly, and does a player care enough about the consequence to come back?"
+
+- First, side by side: main green at night; one fight's warning and its lit order made to agree; three village stories
+  that share their people and one loan or promise; the story graph held to played lives; the wait with no aim followed.
+- Then where a declaration came from, told by a map and not guessed; then the season before you come, a loan at a time.
+- A global casting system, a package for the world and identity for every row each wait until one of these shows the need.
+- What a graph finds possible, what is told of before it is come to and what is met in play are three counts, kept apart.
+
+[The ask](architecture/mission-22/beta/asks/2026-12-30-critical-path.md). Adds to: DR-580, DR-593, DR-612. Rows:
+OR-13683, OR-13690, OR-13623, OR-13581, OR-13587.
+
 ## Done
 
 Met and closed; kept as one line each for the record.

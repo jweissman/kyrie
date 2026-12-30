@@ -2180,6 +2180,18 @@ Feature: Incremental computation
       whose lives go with it; the snapshot of the heap is taken with the walks alone standing, and a census that fails says so
     When: M22-beta, Instruments
 
+  @OR-13694 @P2 @defect
+  Scenario: The world gate's outings walk known ground as the page has it walked
+    Wanted: Since OR-13449 known ground is one walk of the page's, and the five outings still went over it a press to a
+      room, the crypt down and up on every trip: of s4's later moves 73 in a hundred were errands and walking, and 64 by
+      the page's walks, its fights and its coin the same | two lives' outings taken apart by kind of move, 30 December
+    Spec: test/small/outings-walk.test.ts
+    In: the outings' way over ground they know
+    Test: is the page's own walks, and a step only where it has none
+    Status: closed (30 Dec, r6-1230): the outings go by the furthest walk the page has along their way (QuantityWay.known).
+      It mends the reading and not the game: a player meets no less walking than before
+    When: M22-beta, Instruments
+
   @OR-13588 @P3 @requirement
   Scenario: The world gate's five outings go where a life of the village goes
     Wanted: Five outings, the veteran's staging and the fights off the dungeon are read at the town's old way down (region__s1_ud), where the village's lives go first to the crypt under its church (region__s1_crypt), so that several of the gate's numbers are of a dungeon met second | the close of the revision, 29 December

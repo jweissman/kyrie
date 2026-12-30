@@ -10,15 +10,28 @@ export class QuantityWay {
   // Whether the company fights on, not run again: running back to where it is kept in costs nothing and comes to
   // nothing.
   static cornered = false;
-  // Way by way; but from a place below the company made sure, the way out in one act, and on from where it comes.
+  // By the furthest walk the page has along the way, as its player goes (known ground is one press, OR-13449), and way
+  // by way where it has none; from a place below the company made sure, the way out in one act, and on from where it
+  // comes.
   static async walk(s: PlaySession, to: string, d: Delver, held = new Set<string>()): Promise<void> {
     for (const [passage, room] of this.round(s, to, held)) {
       if (!s.campaign.running || !d.standing(s)) { return; }
       const out = QuantityDescents.out(s);
       if (out && await QuantityDescents.journey(s, out, d)) { return this.walk(s, to, d, held); }
+      const from = d.here(s), known = this.known(s, to, held);
+      if (known && await QuantityDescents.journey(s, known, d) && d.here(s) !== from) {
+        return this.walk(s, to, d, held);
+      }
       if (!await d.act(s, `go(${passage},${room})`)) { return; }
       if (d.here(s) !== room) { return this.kept(s, to, d, { held, passage }); }
     }
+  }
+  // The walk to the furthest place along the way that the page has one to, further than a step (Screen.around).
+  private static known(s: PlaySession, to: string, held: Set<string>): string | undefined {
+    if (this.cornered) { return undefined; }
+    const walks = new Set((Journey.of(s).screen().around ?? []).map(x => x.id));
+    const furthest = this.round(s, to, held).slice(1).findLast(([, room]) => walks.has(room));
+    return furthest && `travel:${furthest[1]}`;
   }
   private static async kept(s: PlaySession, to: string, d: Delver, at: { held: Set<string>; passage: string }) {
     if (this.cornered || at.held.size > 3) { return; }
