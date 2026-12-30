@@ -41,7 +41,7 @@ export class BookHost extends EngineGuard {
   // The four, where they stand.
   private async gathered(): Promise<Frame> {
     const { dir } = BookHost, { level } = this.foe;
-    const party = BookOpposition.heroes().map(h => ({ ...h, level, prepared: true }));
+    const party = BookOpposition.heroes(this.foe.id).map(h => ({ ...h, level, prepared: true }));
     const source = new OverlayBundleSource(Scenarios.source(), {
       [`${dir}/site.kyr`]: `Module trial "A trial" { Place ground "the ground" is room outdoors.
         Company party "You" of ${party.length} at ground. Goal false. }`,

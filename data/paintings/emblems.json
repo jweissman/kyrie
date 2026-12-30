@@ -556,7 +556,7 @@
           "overreached"
         ],
         "worn_lowered": [
-          "sick_from_cloud",
+          "the_lament", "sick_from_cloud",
           "diminished", "despairing",
           "weakened",
           "major_weakened",
@@ -653,7 +653,7 @@
           "shapechanged"
         ],
         "worn_quick": [
-          "haste",
+          "sword_dance", "haste",
           "srd_hastened",
           "flight",
           "timewalk",
@@ -745,7 +745,7 @@
           "fleeing"
         ],
         "heal": [
-          "tended",
+          "the_homecoming", "tended",
           "meditating"
         ],
         "light": [
@@ -782,7 +782,7 @@
           "ion_shield"
         ],
         "fight": [
-          "battlecry",
+          "the_reaping", "battlecry",
           "bloodfrenzy",
           "rage",
           "keen",

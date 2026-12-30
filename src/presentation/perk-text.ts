@@ -1,5 +1,5 @@
 import { Abilities } from '../ports/abilities';
-import type { Perk, Trait } from '../rules/catalog-schema';
+import type { Perk, Trait, Triggers } from '../rules/catalog-schema';
 import { TraitPerks } from '../rules/trait-perks';
 import { MechanicsText } from './mechanics-text';
 
@@ -99,7 +99,14 @@ export class PerkText {
     for (const c of t.onOffensiveCasting ?? []) {
       out.push(`each spell cast against enemies also does ${c.amount} ${c.damageType} damage to all of them`);
     }
-    for (const line of MechanicsText.hooks({ onCombatStart: t.onCombatStart ?? [] }, 'them')) { out.push(line); }
-    return out;
+    return [...out, ...(t.onCombatStart ?? []).flatMap(e => this.begins(e))];
+  }
+  // What a fight begins with: a condition on its holder by its name ("hidden as a fight begins, for 2 turns"; "as a
+  // fight begins, them is hidden" had stood on First blood's page), and anything else as any hook says it.
+  private static begins(e: NonNullable<Triggers['onCombatStart']>[number]): string[] {
+    if (e.kind !== 'apply' || e.target !== 'self') { return MechanicsText.hooks({ onCombatStart: [e] }, 'them'); }
+    const n = typeof e.duration === 'number' ? e.duration : 1;
+    return [`${MechanicsText.conditionName(e.status)} as a fight begins, ${n >= 99 ? 'until it ends'
+      : `for ${n} turn${n === 1 ? '' : 's'}`}`];
   }
 }

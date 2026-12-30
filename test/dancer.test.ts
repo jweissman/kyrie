@@ -1,14 +1,15 @@
-import { describe, expect, it } from 'bun:test';
+import { afterAll, describe, expect, it } from 'bun:test';
 import { Dancers } from '../scripts/balance/dancer';
 import { DancerPage } from '../scripts/balance/dancer-page';
 import { DancerRead } from '../scripts/balance/dancer-read';
 import type { Battle } from '../src/battle';
+import { BookOpposition } from '../src/canon/book-opposition';
 import { Canon } from '../src/canon/canon';
 import { RunnerFight } from '../src/cli/runner-fight';
-import { Content } from '../src/content';
 import { Figures } from '../src/figures';
 import type { CombatEvent } from '../src/model';
-import written from '../scripts/balance/dancer.json';
+import { FightHand } from '../src/frame/fight-hand';
+import { TrialWatched } from './support/trial-watched';
 
 // Fighting by figures (DR-538, OR-13402; asks/2026-12-28-dancing-and-prestige.md), as the laboratory's dancer tries it:
 // each act a step, one unlike the last goes on with the figure, the same twice breaks it, and three finish it. What is
@@ -120,14 +121,41 @@ describe('the page of a fight danced', () => {
   });
 });
 describe('the dance', () => {
-  it('is in no catalog and in no fight but the laboratory\'s', () => {
-    expect(Object.keys(written.conditions).filter(id => Canon.conditions[id] ?? Content.statuses[id])).toEqual([]);
-    expect(Object.values(Canon.conditions).filter(c => c.dance)).toEqual([]);
+  it('is the sword-dancer\'s alone, whom no calling, people or way of a calling brings', () => {
+    const { sword_dancer, ...others } = Canon.traits;
+    expect(Object.entries(Canon.conditions).filter(([, c]) => c.dance).map(([id]) => id)).toEqual(['sword_dance']);
+    expect(JSON.stringify(sword_dancer)).toContain('"status":"sword_dance"');
+    expect(JSON.stringify([others, Canon.classes, Canon.ancestries, Canon.backgrounds, Canon.abilities]))
+      .not.toMatch(/sword_danc/);
   });
   it('wins more, danced, than the one blow over and over, and no more than a warrior does', () => {
     const won = (hand: string, level: number) => ['wolf', 'thief', 'panther', 'kobold_guard'].flatMap(against =>
       DancerRead.read(hand, level, against, { fights: 30 }).wins).reduce((n, w) => n + w, 0);
     expect(won('follows', 5)).toBeGreaterThan(won('melee', 5));
     expect(won('follows', 1)).toBeLessThan(won('warrior', 1));
+  });
+});
+describe('the encyclopedia\'s trial of the dance (OR-13702)', async () => {
+  const entry = 'trait:sword_dancer', w = await TrialWatched.of(entry, 5);
+  afterAll(() => w.close());
+  const next = async (seen: number) => {
+    while (w.frames.length <= seen) { await Bun.sleep(5); }
+    return w.frames.at(-1)!;
+  };
+  it('is a sword-dancer alone against the bear, in the reader\'s own hands, the figure said from the first turn', async () => {
+    expect(BookOpposition.heroes(entry).map(h => h.classId)).toEqual(['bard']);
+    const seen = w.frames.length; void w.move(`foe:${entry}`);
+    const opens = await next(seen), { allies, foes } = opens.combat!;
+    expect([opens.opening, allies.map(f => f.name), foes.map(f => f.name)])
+      .toEqual([['A sword-dancer of level 5 faces the bear.'], ['Sibyl'], ['the bear']]);
+    expect(JSON.stringify(opens)).toContain('Your figure is not begun.');
+    const rows = Object.values(opens.question!.hand!.levels).flat().flatMap(p => p.rows);
+    expect(rows.find(r => r.id === 'ability:inspire')?.stake).toContain('begins the Lament or the Homecoming');
+    // Its first rows are the blow and the two steps that would do most for the figure, a kind each, before the rest.
+    const top = opens.question!.hand!.levels[FightHand.top]![0]!.rows;
+    expect(top.map(r => r.id.replace(/:.*/, '')).slice(0, 3)).toEqual(['ability', 'ability', 'ability']);
+    expect(top.slice(0, 3).filter(r => !r.stakeBrief)).toEqual([]);
+    expect(allies.flatMap(f => f.statuses.map(s => s.id))).not.toContain('sword_dance');
+    expect(opens.question!.hand!.opens).toBe(FightHand.threshold);
   });
 });

@@ -47,13 +47,19 @@ export class FightStakes {
     return [stake, odds, harm && `for ${harm}`];
   }
   // The guard, where it is aimed at the one acting; else the one the tactics would soonest take of those that may break
-  // it. Never the plain blow, which stands first already. Where nothing is gathered, the step that would do most for
-  // the figure of one who fights by them: what finishes it, then what goes on with it.
-  static risen(moves: readonly Move[]): string | undefined {
+  // it. Never the plain blow, which stands first already. Beside it, or where nothing is gathered, the steps that would
+  // do most for the figure of one who fights by them, one of each kind, the two in all: what finishes it, then what
+  // goes on with it, then what begins one.
+  static risen(moves: readonly Move[]): string[] {
     const own = moves.filter(a => !['melee', 'ranged'].includes(a.id));
-    return (own.filter(a => this.of(a)).sort((a, b) => Number(!!b.turns) - Number(!!a.turns) || this.most(a, b))[0]
-      ?? own.filter(a => a.step && ['goes', 'finishes'].includes(a.step.does)).sort((a, b) =>
-        Number(b.step!.does === 'finishes') - Number(a.step!.does === 'finishes') || this.most(a, b))[0])?.id;
+    const answer = own.filter(a => this.of(a))
+      .sort((a, b) => Number(!!b.turns) - Number(!!a.turns) || this.most(a, b))[0];
+    const steps = own.filter(a => a !== answer && a.step && this.worth.includes(a.step.does)).sort((a, b) =>
+      this.worth.indexOf(a.step!.does) - this.worth.indexOf(b.step!.does) || this.most(a, b));
+    const kinds = steps.filter((a, i) => a.step!.kind !== answer?.step?.kind
+      && steps.findIndex(b => b.step!.kind === a.step!.kind) === i);
+    return [...answer ? [answer] : [], ...kinds].slice(0, steps.length ? 2 : 1).map(a => a.id);
   }
+  private static readonly worth = ['finishes', 'goes', 'begins'];
   private static most(a: Move, b: Move): number { return (b.rank ?? 0) - (a.rank ?? 0); }
 }

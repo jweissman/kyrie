@@ -1,19 +1,16 @@
 import { Battle } from '../../src/battle';
+import { Canon } from '../../src/canon/canon';
 import { CombatProjection } from '../../src/combat-projection';
 import { Content } from '../../src/content';
 import { Figures, type Step } from '../../src/figures';
 import { ItemCatalog } from '../../src/item-catalog';
 import type { Command, Fighter } from '../../src/model';
 import { Installed, type InstalledDomain } from '../../src/ports/installed';
-import type { Condition } from '../../src/rules/catalog-schema';
 import { Tactics } from '../../src/tactics';
 import { Laboratory } from './laboratory';
-import written from './dancer.json';
 
-type Told = Partial<Condition> & { name: string };
-// The laboratory's dancer (DR-538, OR-13402; asks/2026-12-28-dancing-and-prestige.md): a bard who holds the dance
-// written in dancer.json, fought by hand of three kinds. It is installed for the laboratory's own fights alone, and no
-// play can meet it (DR-234, DR-438).
+// The laboratory's dancer (DR-538, OR-13402; asks/2026-12-28-dancing-and-prestige.md): a bard who holds the
+// sword-dancer's dance (data/catalog/conditions.json) from any level, fought by hands of these kinds:
 // - figures: the step that finishes a figure, else one that goes on with it, else one that begins one: of several, the
 //   one the game's own tactics would soonest take;
 // - the Reaping and the like: the same, toward that one figure wherever it can be come to;
@@ -22,18 +19,15 @@ type Told = Partial<Condition> & { name: string };
 export type Hand = 'figures' | 'tactics' | (string & {});
 export interface Dancer { classId: string; level: number; dances: boolean; hand: Hand }
 export class Dancers {
-  private static conditions(hollow: boolean): Record<string, Condition> {
-    const { conditions } = written as unknown as { conditions: Record<string, Told> };
-    return Object.fromEntries(Object.entries(conditions).map(([id, c]) => [id, { description: c.name,
-      lifetime: 'encounter', modifiers: {}, source: { kyr: true }, ...c, ...c.dance && hollow
-        ? { dance: { ...c.dance, figures: c.dance.figures.map(f => ({ ...f, gives: [] })) } } : {} }]));
+  // The same dance, whose figures give nothing, for how much of what it wins is its steps alone.
+  private static hollow(): InstalledDomain {
+    const told = Canon.conditions.sword_dance!, dance = told.dance!;
+    return Laboratory.with('dancer:hollow', { sword_dance: { ...told,
+      dance: { ...dance, figures: dance.figures.map(f => ({ ...f, gives: [] })) } } });
   }
-  private static readonly installed = new Map<boolean, InstalledDomain>();
-  // hollow: the same dance, whose figures give nothing, for how much of what it wins is its steps alone.
+  private static emptied?: InstalledDomain;
   static within<T>(run: () => T, hollow = false): T {
-    let domain = this.installed.get(hollow);
-    if (!domain) { this.installed.set(hollow, domain = Laboratory.with(`dancer:${hollow}`, this.conditions(hollow))); }
-    return Installed.within(domain, run);
+    return hollow ? Installed.within(this.emptied ??= this.hollow(), run) : run();
   }
   static made({ classId, level, dances }: Dancer, seed: string, at: { id: string; team: Fighter['team'] }): Fighter {
     const who = CombatProjection.fighter(ItemCatalog.canon, new Content(`dancer:${seed}`).createCreature(

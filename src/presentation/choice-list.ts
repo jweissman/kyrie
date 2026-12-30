@@ -411,7 +411,7 @@ export class ChoiceList {
     // presses down at 2 of 15, in a fight reckoned an easy one). Neither above a move of the fighter's own (FightHand,
     // OR-11154).
     return Object.entries(titles).map(([id, title]): Section => {
-      const list = c.abilities.filter(a => (a.id === risen ? 'answer' : a.id === 'flee' ? flee
+      const list = c.abilities.filter(a => (risen.includes(a.id) ? 'answer' : a.id === 'flee' ? flee
         : this.kind(a)) === id)
         .sort((a, b) => (a.spell?.level ?? 0) - (b.spell?.level ?? 0)
           || this.last.indexOf(a.id) - this.last.indexOf(b.id));

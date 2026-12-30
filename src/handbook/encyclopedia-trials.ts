@@ -9,12 +9,17 @@ import { HandbookHtml } from './render-html';
 // and the two ways into the fight, each a link to the game's own page at that fight (TrialReader). A creature's forms
 // follow it, each by the level its heroes are, its link the same fight watched.
 export class EncyclopediaTrials {
-  static href(entry: string, own = false): string {
+  // One tried alone is fought and never watched (TrialBook.onward).
+  static href(entry: string, own = BookOpposition.single(entry)): string {
     return TrialBook.address(entry, BookBattle.match(entry).level, own);
   }
   static html(entry: string): string {
     const { level } = BookBattle.match(entry);
-    const { said } = BookOpposition.foe(entry, (n, noun) => Counted.many(n, noun), level);
+    const foe = BookOpposition.foe(entry, (n, noun) => Counted.many(n, noun), level), { said } = foe;
+    if (foe.alone) {
+      return `<p class="trial"><b>A trial.</b> ${HandbookHtml.esc(TrialBook.opening(foe).replace(/\.$/, ''))}: ${
+        this.link(entry, 'fight it yourself', true)}.</p>`;
+    }
     const forms = BookBattle.variants(entry).map(v => `${this.link(v.id, `the ${v.title.toLowerCase()}`)} at level ${
       BookBattle.match(v.id).level}`);
     return `<p class="trial"><b>A trial.</b> Four heroes of level ${level} face ${HandbookHtml.esc(said)}: ${

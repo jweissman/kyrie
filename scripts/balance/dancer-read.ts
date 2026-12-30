@@ -11,7 +11,8 @@ import { VirtueCompany } from './virtue-company';
 // One alone against one foe, or against the like of a calling, each on either side as often as the other where both are
 // people; every figure told is read from the fights' own events.
 //   bun scripts/balance/dancer-read.ts [--levels=1,5] [--fights=400] [--from=0] [--against=warrior,wolf]
-//     [--of=follows,melee,warrior]
+//     [--of=follows,melee,warrior] [--clock]
+// clock: fought on the clock, as play is unless a reader chooses rounds, and not in rounds.
 export interface Trials { fights: number; from?: number }
 export interface Fared {
   wins: number[]; rounds: number; given: number; taken: number; mended: number; acts: Record<string, number>;
@@ -19,6 +20,7 @@ export interface Fared {
 }
 export class DancerRead {
   static readonly turns = 160;
+  static clock = false;
   static readonly foes: Readonly<Record<number, readonly string[]>> = {
     1: ['wolf', 'snake', 'kobold_guard', 'gnoll_guard', 'zombie', 'boar', 'thief', 'mage'],
     5: ['wolf', 'bear', 'ghoul', 'zombie', 'panther', 'mummy', 'thief', 'cleric', 'warrior'] };
@@ -57,7 +59,7 @@ export class DancerRead {
       ...foes.slice(1).map((f, i) => this.other(f, who.level, key, { id: `friend${i}`, team: sides[0] })),
       ...foes.map((f, i) => this.other(f, who.level, key, { id: `foe${i}`, team: sides[1] }))];
     return { battle: new Battle({ id: 'dancer', combatants: swapped ? all.reverse() : all, abilities: Content.abilities,
-      rehearsed: true }, `dancer:${key}`, this.turns * foes.length), team: sides[0] };
+      rehearsed: true, activeTime: this.clock }, `dancer:${key}`, this.turns * foes.length), team: sides[0] };
   }
   static fought(who: Dancer, against: string, seed: number): { battle: Battle; team: Fighter['team'] } {
     const { battle, team } = this.begun(who, against, seed);
@@ -121,6 +123,7 @@ export class DancerRead {
 
 if (import.meta.main) {
   const said = Object.fromEntries(process.argv.slice(2).map(a => a.replace(/^--/, '').split('=')));
+  DancerRead.clock = 'clock' in said;
   const trials = { fights: Number(said.fights ?? 400), from: Number(said.from ?? 0) };
   const of = (said.of ?? Object.keys(DancerRead.hands).join() + ',melee,inspire').split(',');
   for (const level of (said.levels ?? '1,5').split(',').map(Number)) {

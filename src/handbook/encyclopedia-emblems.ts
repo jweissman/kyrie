@@ -53,7 +53,7 @@ export class EncyclopediaEmblems {
   // The drawn emblem of what a thing of no category of its own is a kind of, by its section.
   private static readonly kinds: [RegExp, string][] = [[/^devices$/, 'orders:construct'],
     [/^tongues-all$/, 'mundane:scroll'], [/^(?:makers|successors|traditions)$/, 'ontology:god'],
-    [/^(?:specializations|techniques)$/, 'ontology:calling'],
+    [/^(?:specializations|prestige|techniques)$/, 'ontology:calling'],
     [/^traits-(?:sign|lineage|character|calling)$/, 'ontology:perk'], [/^creature-traits$/, 'ontology:animal']];
   // A line glyph by an entry's id, where the language has one.
   static glyph(id: string): string | undefined {
