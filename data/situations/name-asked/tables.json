@@ -1,0 +1,13 @@
+{
+  "nameAskedFirst": {
+    "about": "What whoever keeps the way down was called at first.",
+    "discriminator": "of",
+    "groups": { "all": ["Orrec", "Hathe", "Selwin", "Merrin", "Tavith", "Ismay", "Corvane", "Aldith"] }
+  },
+  "nameAskedDead": {
+    "about": "Somebody the floor of the crypt has the name of, as it is cut there.",
+    "discriminator": "of",
+    "groups": { "all": ["Godith, who kept bees", "Wulfric the younger", "Hild, wife of Edmer", "Leofa, aged nine",
+      "Osgyth of the mill", "Eadwin, bell-ringer", "Cuthwin, a stranger here", "Tilda, mother of six"] }
+  }
+}

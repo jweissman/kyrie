@@ -15,6 +15,10 @@ import { RoleRequirements } from './role-requirements';
 // has (travelsWith(?who, party)), and then only one of the people of the module that stages it: a favour they ask
 // (OR-11135), never put in the mouth of an adventure's own companion.
 export class FoundRoles {
+  // Whether what it waits for is so at all, of whomever.
+  static holds({ world }: Campaign, { awaits }: BundleRequest): boolean {
+    return world.test(ModuleWriter.call(awaits!, ...(QueryIndex.of(world.module, awaits!)?.parameters ?? []).map(p => `?${p.name}`)));
+  }
   // The request with each found role filled, once what it waits for is so; or nothing, while it is not, or no one fits.
   static begun(campaign: Campaign, request: BundleRequest): BundleRequest | undefined {
     const { found, meets = [], ...rest } = request, { world } = campaign;
@@ -25,10 +29,9 @@ export class FoundRoles {
     // nobody does.
     const answers = [...world.solve(asked, {})];
     if (!answers.length) { return undefined; }
-    const fits = new Map<string, string[]>(), { current, definition: { installations = [] } } = campaign.tickState;
+    const fits = new Map<string, string[]>(), { current } = campaign.tickState;
     const who = { taken: this.taken(campaign, request), along: this.along(campaign, request, roles),
-      others: new Set(Object.keys(current.enlisted ?? {})
-        .filter(id => RandomStreams.owner(installations, id)?.id !== request.stagedBy)),
+      others: new Set(Object.keys(current.enlisted ?? {}).filter(id => this.another(campaign, request, id))),
       joined: new Set(Object.keys(current.enlisted ?? {})) };
     for (const b of answers) {
       const ids = roles.map(role => b[`?${role}`]!);
@@ -47,11 +50,17 @@ export class FoundRoles {
     Record<'taken' | 'joined' | 'others' | 'along', Set<string>>): boolean {
     return taken.has(id) || others.has(id) || (joined.has(id) && !along.has(role));
   }
+  // One who has joined the company and is no one of the people of the module that stages it: its own companion, never
+  // put into a story of another's (TableDraws).
+  static another({ tickState: { current, definition: { installations = [] } } }: Campaign, request: BundleRequest,
+    id: string): boolean {
+    return !!current.enlisted?.[id] && RandomStreams.owner(installations, id)?.id !== request.stagedBy;
+  }
   private static typed(campaign: Campaign, id: string, type: string): boolean {
     const entity = ModuleInstallations.entity(campaign.world.module, id);
     return !!entity && (type === 'entity' || entity.type === type);
   }
-  private static drawn(campaign: Campaign, request: BundleRequest, ids: string[]): number {
+  static drawn(campaign: Campaign, request: BundleRequest, ids: string[]): number {
     const { current: { seed }, definition: { installations = [] } } = campaign.tickState;
     return new Expressions(RandomStreams.key(seed, 'found', request.randomIdentity ?? request.id,
       ...ids.map(id => RandomStreams.identity(installations, id)))).number('1d1000000000');

@@ -247,15 +247,20 @@ Feature: Situations of participants, circumstances, interests, tensions and ways
     In: a picayune kept to by the page alone
     Test: is brought to its end, there and back
 
-  @OR-13789 @P1 @direction
+  @OR-13789 @P1
   Scenario: A scenario drawn from a table comes with what it would put in the world
-    Wanted: "it would be interesting for story-fragments/kits/scenario-shapes to be able to "come along" with actual
-      generated objects that "would" be injected into the world if chosen" | the owner, 30 December (asks/2026-12-30-deeper-and-more-kinds.md, DR-628)
-    How: acceptance: a Deem draw gives a scenario as a value: its people, things, places and facts, what it needs and what
-      it carries on, read by a tool with nothing yet in the world; chosen, all of it is there, and passed by, none of it;
-      the same seed gives the same value, and a new entry in the table moves no other draw
-    Status: open (30 Dec)
-    When: M22-gamma, World
+    Spec: test/table-draws.test.ts
+    In: a situation drawn from a table
+    Test: is all there once it is drawn, and nothing of the others; undone with its command, it waits again
+    Sources: OR-13789 (the owner, 30 December: "it would be interesting for story-fragments/kits/scenario-shapes to be
+      able to "come along" with actual generated objects that "would" be injected into the world if chosen", DR-628,
+      asks/2026-12-30-deeper-and-more-kinds.md)
+    Status: closed (30 Dec): `bin/kyrie inspect --why draw` reads each as a value, with nothing of it in the world
+
+  Scenario: What waits under the village's church is drawn once the company has been below and come home (OR-13789)
+    Spec: test/village-under.test.ts
+    In: what waits under the church
+    Test: is nothing on the first going-down, and one story of the table's after a homecoming
 
   @OR-13790 @P1 @direction
   Scenario: A scenario is drawn among those that fit the place, or carry on a thread the world holds
@@ -272,5 +277,19 @@ Feature: Situations of participants, circumstances, interests, tensions and ways
     How: acceptance: the library's situations are each read for their shape (what is at stake, who opposes, what can be
       done, how it ends); the shapes a led life meets in its first three outings are counted each night, and rise from what
       the first reading gives
+    Status: open (30 Dec)
+    When: M22-beta, World
+
+  @OR-13850 @P1 @requirement
+  Scenario: A led life takes part in more of the library than its companions' favours
+    Wanted: Of the 70 situations of data/situations, sixteen led lives of a hundred moves acted in nine, seven of them
+      favours, and one to a life at the median; nobody acted in den, brood-hollow, unquiet-tower, silent-lord, walk or
+      fellowship | the reading of 30 December (doc/design/2026-12-30-shapes-of-story.md; Nightly 52708380356, met)
+    How: acceptance: the met census counts the situations each life acted in and how many of them were not favours; the
+      median of the second, none on that night, is one or more, and rises. What is known of why: the assembler sets the large ones by
+      terrain and people, out in the country, where lives that go home and down again do not come; the four of the towns
+      are the neighbour's alone; the land's chains begin where the company has been, and their row is one of many that
+      nothing leads to; seven are in no world left to itself. And the census keeps the row the page led with alone, so
+      that a story taken up by another row is not counted: that is to be mended first
     Status: open (30 Dec)
     When: M22-beta, World

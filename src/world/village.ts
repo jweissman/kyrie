@@ -11,6 +11,8 @@ import { StoryPeople } from './story-people';
 import type { FirstLead } from './region-gates';
 import type { Region, Settlement } from './region-writer';
 import { DeepWrong } from './deep/deep-wrong';
+import type { DeepBand } from './deep/deep-plan';
+import { Draw } from './land/draw';
 
 // The farming village a life begins in (DR-510, the owner, 28 December: "the first place you land is much simpler -- a
 // tiny farming village"): the reference game's settlement (ReferenceSettlement), with a smith beside its three keepers
@@ -68,6 +70,16 @@ export class Village {
   static promise(s: Settlement, w: string, first?: FirstLead): string[] {
     return first ? KyrTemplates.group(this.template, 'promise', { t: s.id, w, ...first }, 'village promise') : [];
   }
+  // How often a company has come home from below; and what the table has for it in the crypt after ({w}: the deep's
+  // first room; bands: who lives in the deep, whose first level's keeper holds the way down).
+  static under(region: Region, s: Settlement, w: string, bands: readonly DeepBand[]): string[] {
+    const homes = KyrTemplates.group(this.template, 'homes', { t: s.id, w }, 'village homes');
+    const leader = bands.find(b => b.keeps && b.level === 0)?.id;
+    const called = `${s.id}_${new Draw(`${region.world ?? RegionKey.of(region)}:under`).pick([...this.named])}`;
+    return leader ? [...homes, ...KyrTemplates.group(this.template, 'under', { t: s.id, leader, called }, 'village under')] : homes;
+  }
+  // Those of the village that a story under it may be about.
+  private static readonly named = ['merchant', 'smith', 'innkeeper'] as const;
   // Who waits on the ledge past its broken wall (data/generation/town/below.kyrt).
   static ledge(s: Settlement): string { return `${s.id}_ud_waiting`; }
   // What of it a life's reason leads to (ReferenceOrigins.under), and the church's own door; and whoever that life may

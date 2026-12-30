@@ -1,11 +1,15 @@
 import type { BundleRequest, BundleManifest } from './module-bundle';
 import type { BundleSource } from './bundle-source';
-import { Bricks } from './bricks';
+import { Bricks, type Candidate } from './bricks';
 import { BundleManifests } from './bundle-manifests';
+import type { TableRow } from './table-draws';
 import { StagingRoles, Stagings, type Module, type SituationRoles, type SourceFile, type StagingSpec } from 'kyr-lang';
 
 // A staging read with the manifest of the situation it stages, and where that manifest is.
-export interface Staged { spec: StagingSpec; path: string; manifest: BundleManifest }
+// among: of one that asks a table for any situation once something happens, each it may be (TableDraws), itself none.
+export interface Staged { spec: StagingSpec; path: string; manifest: BundleManifest; among?: Candidate[] }
+// One as the language checks it, with the roles that may be found as it comes in.
+interface Checked extends Pick<Staged, 'spec' | 'manifest'> { sought?: string[] }
 
 // The situations a module stages (Stagings), installed as a scenario installs its modules (OR-2152): each a request
 // for the situation's bundle, its imports bound to what the staging binds, its tables given what the staging gives,
@@ -45,12 +49,27 @@ export class StagedSituations {
   // A staging and the situation it is of, drawn where it asks for any (Bricks); or what is wrong with it.
   private static async one(asked: StagingSpec, module: Module, source: BundleSource, own: { manifest: BundleManifest;
     seed: string; id: string }): Promise<Staged | string> {
+    if (this.late(asked)) {
+      const spec = { ...asked, any: { ...asked.any!, ...this.ground(asked, module) } };
+      const among = await Bricks.among(spec, { module, source });
+      return typeof among === 'string' ? among : { spec, path: source.resolve(Bricks.table), among,
+        manifest: { version: 1, source: [], rules: [] } };
+    }
     const spec = asked.any ? await Bricks.fill(asked, { module, source, seed: own.seed,
       identity: this.identity(own.id, asked) }) : asked;
     if (typeof spec === 'string') { return spec; }
     const situation = await this.manifest(spec.of, source);
     if (!situation) { return `stages ${spec.of}, which is no situation of the library (${this.path(spec.of)})`; }
     return Bricks.above(spec, own.manifest, situation.manifest) ?? { spec, ...situation };
+  }
+  // Whether which it is is drawn as it comes in, by the world as it stands then, and not as the module that asks is
+  // installed: any situation that waits for something (TableDraws). A complication (a favour) is chosen at the start.
+  static late(asked: StagingSpec): boolean { return asked.any?.order === 'situation' && !!asked.when; }
+  // The ground it asks for, where it says none: what its place is (ground(vault, ground_grave)), as its module says it.
+  private static ground({ at, any }: StagingSpec, module: Module): { on?: string } {
+    const said = module.initial.find(c => c.kind === 'assert' && c.call.name === 'ground' && c.call.args[0] === at);
+    const on = any!.on ?? (said?.kind === 'assert' ? said.call.args[1]!.replace(/^.*ground_/, '') : undefined);
+    return on ? { on } : {};
   }
   // What a staging's draws are keyed by: the installation that stages it, and the staging's id.
   private static identity(host: string, spec: StagingSpec): string { return `${host}/${spec.id}`; }
@@ -62,8 +81,9 @@ export class StagedSituations {
   }
   // Each checked as the language checks a staging (StagingRoles), its situation's roles its horizon.
   static check(staged: Staged[], module: Module, files: SourceFile[]) {
-    for (const { spec, manifest } of staged) {
-      const wrong = StagingRoles.wrong(module, spec, this.roles(manifest));
+    for (const { spec, manifest, sought = [] } of staged.flatMap((s): Checked[] => s.among ?? [s])) {
+      const roles = this.roles(manifest);
+      const wrong = StagingRoles.wrong(module, spec, { ...roles, optional: [...roles.optional ?? [], ...sought] });
       if (wrong) { throw new Error(this.at(files, `Stage\\s+${spec.id}`, wrong)); }
     }
   }
@@ -81,7 +101,8 @@ export class StagedSituations {
   // What the module exports for its stagings: each entity bound, under the staging's and the role's name.
   // Beside its own (exports: its manifest's, by local name).
   static exports(exports: Record<string, string>, staged: Staged[]): Record<string, string> {
-    return { ...exports, ...Object.fromEntries(staged.flatMap(({ spec, manifest }) =>
+    const each = staged.flatMap((s): Checked[] => s.among ?? [s]);
+    return { ...exports, ...Object.fromEntries(each.flatMap(({ spec, manifest }) =>
       Object.entries(this.bindings(spec, manifest)).map(([role, entity]) => [this.export(spec, role), entity]))) };
   }
   // The roles it leaves to be found as it comes in, each of its role's type, and what is asked of whoever fills one
@@ -96,16 +117,29 @@ export class StagedSituations {
   private static export(spec: StagingSpec, role: string): string { return `${spec.id}__${role}`; }
   // The requests that install them, after the module that stages them (request: its own).
   static requests(staged: Staged[], request: BundleRequest): BundleRequest[] {
-    return staged.map(({ spec, path, manifest }) => ({ id: this.install(request.id, spec.id), bundle: path,
-      imports: Object.fromEntries(Object.keys(this.bindings(spec, manifest))
-        .map(role => [role, `${request.id}.${this.export(spec, role)}`])), ...this.found(spec, manifest),
-      ...Object.keys(spec.given).length ? { context: { ...spec.given } } : {},
+    return staged.map(({ spec, path, manifest, among }) => ({ id: this.install(request.id, spec.id),
+      ...among ? { bundle: path, asks: spec.any!, among: among.map(c => this.row(c, request)) }
+        : { bundle: path, ...this.own({ spec, manifest }, request) },
       randomIdentity: this.identity(request.randomIdentity ?? request.id, spec),
       stagedBy: request.stagedBy ?? request.id,
       ...request.chapter ? { chapter: true } : {},
       // One that waits for something to happen begins then: its time counts from when it comes.
       ...spec.when ? { awaits: `${request.id}__${Stagings.begins(spec)}` }
         : request.begun !== undefined ? { begun: request.begun } : {} }));
+  }
+  // What a staging gives the situation it is of: what its roles are bound to, those it leaves to be found, and what its
+  // tables are given.
+  private static own({ spec, manifest }: Pick<Staged, 'spec' | 'manifest'>, request: BundleRequest) {
+    return { imports: Object.fromEntries(Object.keys(this.bindings(spec, manifest))
+      .map(role => [role, `${request.id}.${this.export(spec, role)}`])), ...this.found(spec, manifest),
+    ...Object.keys(spec.given).length ? { context: { ...spec.given } } : {} };
+  }
+  // A row it may be: with what is asked of every role, those its own conditions find among them.
+  private static row({ spec, path, manifest, weight, sought }: Candidate, request: BundleRequest): TableRow {
+    const asks = Object.values(manifest.roles ?? {}).flatMap(r => r.conditions ?? []);
+    return { of: spec.of, bundle: path, weight, ...this.own({ spec, manifest }, request),
+      ...sought.length ? { sought: Object.fromEntries(sought.map(r => [r, manifest.roles![r]!.type])) } : {},
+      ...asks.length ? { asks } : {}, ...manifest.carries ? { carries: manifest.carries } : {} };
   }
   // Its installation's id, as a scenario's modules are named (letters and figures only): the module's and the
   // staging's, run together (eelbell's bell_night, eelbellbellnight).

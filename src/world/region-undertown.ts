@@ -294,6 +294,7 @@ export class RegionUndertown {
       : this.vaulted(s, { w, site: site.name }),
       // And the first way down to it, under the church of the village beside them (OR-13290).
       ...wooded ? [...Village.crypt(region, s, { w, site: site.name }),
+        ...Village.under(region, s, w, plan.bands),
         ...Village.promise(s, w, this.onward(region, s, plan)),
         ...DeepWrong.lines(s, { w, site: site.name,
         wild: DeepWrong.wild(region), purpose, layout: plan.layout, last: depths.last! })] : [],

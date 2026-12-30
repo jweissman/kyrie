@@ -78,18 +78,32 @@
 // answered at {way}, the way in to the first adventure the town leads to (RegionGates.first): read by that light, the
 // company is led there with nobody asked, and whoever would have told of it is not to be asked any more ({id}_led).
 // Written for a town that leads somewhere, and no other.
+--- homes
+  // How often the company has come home from below, by the crypt or by the stones.
+  Relation {t}_out_below(group) private. Measure {t}_homes(group) private.
+  Rule {t}_gone_below when not {t}_out_below(party) and (at(party, {t}_crypt_bones) or at(party, {w})) { Assert {t}_out_below(party). }
+  Rule {t}_come_home when {t}_out_below(party) and at(party, {t}_green) { Retract {t}_out_below(party). Increase {t}_homes(party) by 1. }
 --- promise
   Entity {t}_word: fact "{{t}_smith} promised {{t}_innkeeper} to go to the fallen stones with the last keeper.".
   Initially Assert doneBy({t}_word, {t}_smith). Initially Assert doneTo({t}_word, {t}_innkeeper). Initially Set doneAgo({t}_word) to 1100.
   Initially Assert witnessed({t}_priest, {t}_word). Initially Assert owedFor({t}_word).
-  Relation {t}_out_below(group) private. Measure {t}_homes(group) private.
-  Rule {t}_gone_below when not {t}_out_below(party) and (at(party, {t}_crypt_bones) or at(party, {w})) { Assert {t}_out_below(party). }
-  Rule {t}_come_home when {t}_out_below(party) and at(party, {t}_green) { Retract {t}_out_below(party). Increase {t}_homes(party) by 1. }
   Entity {t}_answered: fact "A light at the fallen stones is answered at {{way}}.".
   Rule {t}_answer_led when knows(party, {t}_answered) and not {id}_led(party) { Assert {id}_led(party). }
   Rule {t}_answer_way when knows(party, {t}_answered) and not knows(party, {way}_known) says {!track} teaches {way}_known { }
   Stage {t}_unkept "the word not kept" of unkept-word at {t}_smithy when {t}_homes(party) >= 2 {
     green bound to {t}_green. far bound to {t}_wood_stones. out bound to {way}. giver bound to {t}_smith. owed bound to {t}_innkeeper. hearer bound to {t}_priest. word bound to {t}_word. answered bound to {t}_answered.
+  }
+// What waits under the church for a company that has been below and come home (OR-13789, DR-628): the crypt, emptied on
+// the first going-down, is come through again on the way to the deep, and has a story of the table's then
+// (data/situations/bricks.json, by the vault's ground), drawn as the company stands on its steps, by the world as it
+// stands; and one more after a second homecoming. {leader} is whoever keeps the way down from the deep's first level,
+// {called} one of the village.
+--- under
+  Stage {t}_under "what waits under the church" of any situation at {t}_crypt_vault when {t}_homes(party) >= 1 and at(party, {t}_crypt) {
+    floor bound to {t}_crypt. leader bound to {leader}. neighbour bound to {called}.
+  }
+  Stage {t}_under_again "what waits there after" of any situation at {t}_crypt_vault when {t}_homes(party) >= 2 and at(party, {t}_crypt) {
+    floor bound to {t}_crypt. leader bound to {leader}. neighbour bound to {called}.
   }
 // ---- Under the church: a few rooms, a fight near the stair, a prize past it, silver too heavy to carry all of, and a
 // broken wall into the deep under the woods ({w}). Each country draws one foe, one prize and one lot of silver from the
@@ -111,7 +125,7 @@
   Initially Assert barsFrom({t}_crypt_foe, {t}_crypt_bones). Initially Assert fills({t}_crypt_foe, {t}_crypt_slab).
   // A beast, whether or not it still breathes: it can be fed, or met by whatever way a calling has with such a thing.
   Initially Assert bandSort({t}_crypt_foe, sort_beast).
-  Initially Assert unlit({t}_crypt). Initially Assert unlit({t}_crypt_bones). Initially Assert unlit({t}_crypt_vault).
+  Initially Assert unlit({t}_crypt). Initially Assert unlit({t}_crypt_bones). Initially Assert unlit({t}_crypt_vault). Initially Assert ground({t}_crypt_vault, ground_grave).
   Observe {t}_crypt_trap at {t}_shrine as fixture when true "A trapdoor stands open in the floor, and steps go down." teaches {t}_crypt_way.
   Observe {t}_crypt_scene at {t}_crypt as fixture when true "Low vaults on thick pillars. The names of {town}'s dead are cut in the floor.".
   // The beast is heard from the crypt before it is met (data/rules/inhabitants.kyr's comesBeside).

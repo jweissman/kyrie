@@ -75,7 +75,7 @@ export class KyrieCli {
     '                (the steps file first, then the steps written after it)',
     '           bin/kyrie play --world <seed> [--origin debt] [--as elf/ranger/Aud] [step ...]',
     '           bin/kyrie inspect <campaign.json | module.kyr> | --world <seed> "<choice>" [--seed s] [--steps steps.json] [step ...]',
-    '           bin/kyrie inspect --why fact|placement <campaign.json> | --world <seed> "at(x, ?)" | <id> [step ...]',
+    '           bin/kyrie inspect --why fact|placement|draw <campaign.json> | --world <seed> "at(x, ?)" | <id> [step ...]',
     '           bin/kyrie inspect --dependents <campaign.json> | --world <seed> <symbol> (what reads, writes or names it)',
     '           bin/kyrie revise keep <name> <play …> | where <name> ["words"] | again <name>  (a line met in play, the',
     '                file and line it is written at, and after an edit the same moment again, old words beside new)',

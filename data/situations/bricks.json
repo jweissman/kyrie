@@ -1,11 +1,12 @@
 {
   "situation": {
-    "about": "The situations that may be staged where one is asked for (Stage … of any situation about livelihood), by what is at stake. A row is a situation's id, and stands anywhere; { \"brick\": id, \"on\": [\"lake\"] } stands on those grounds alone, and \"__weight\": 3 is drawn three times as often.",
+    "about": "The situations that may be staged where one is asked for (Stage … of any situation about livelihood), by what is at stake. A row is a situation's id, and stands anywhere; { \"brick\": id, \"on\": [\"lake\"] } stands on those grounds alone, and \"__weight\": 3 is drawn three times as often. One asked for when something happens (… when homes(party) >= 1) is drawn then, on the ground it says or its place is (ground(vault, ground_grave)), among those whose every role is answered, one that carries on a thread the company has met before the rest (src/campaign/table-draws.ts). Grave: a crypt, a barrow, any room of the dead that nobody holds.",
     "discriminator": "stakes",
     "groups": {
       "livelihood": ["false-tokens", "toll-dish"],
       "legitimacy": ["false-tokens", "open-lock"],
-      "possession": ["pound-heifer"]
+      "possession": ["pound-heifer"],
+      "safety": [{ "brick": "name-asked", "on": ["grave"] }]
     }
   },
   "complication": {

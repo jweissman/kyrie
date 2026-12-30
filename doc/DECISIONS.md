@@ -4748,3 +4748,20 @@ its country scales stay held, and would read this same value.
 
 [The ask, and the trial of it](architecture/mission-22/beta/asks/2026-12-30-structures-drawn.md). Changes: DR-434. Adds to:
 DR-005, DR-008, DR-315, DR-631. Capability: I-play/wayfinding.feature. Rows: OR-13870 to OR-13874, OR-13725, OR-11672.
+
+### DR-650 · A thread counts once the company has met it · 2026-12-30 · active
+
+The lead, 30 December, for DR-628's draw of a story from a table.
+
+- **A story that carries on a thread goes before one that starts another,** where the company has met the thread: it knows
+  the fact the thread is (`knows(party, word)`).
+- **One that carries on a thread the company has not met is left out,** and is not raced with the rest. The world holds
+  threads from its beginning (every village has the smith's promise): with any of them preferred, every life would be
+  drawn the same story first, which could settle the promise before anybody had spoken of it.
+- **The draw is as the story comes in,** by the world as it stands then, for a staging of `any situation` that waits for
+  something. A favour (`any complication`) is chosen as its country is made, as before, and its kept traces stand.
+
+Trade-off: the story of the smith's promise can come no sooner than the third going-down, since she speaks only after two
+homecomings; six of twelve led lives came to that within a hundred moves (Nightly 52708380356, `met`).
+
+[The reading](design/2026-12-30-shapes-of-story.md). Adds to: DR-013, DR-396, DR-628. Rows: OR-13789, OR-13790.

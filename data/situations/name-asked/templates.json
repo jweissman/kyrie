@@ -1,0 +1,16 @@
+{
+  "name_asked": {
+    "__no_id": true,
+    "name": "The name asked for",
+    "creatures": [],
+    "actors": { "order": [] },
+    "initial": [],
+    "outcomes": [],
+    "labels": "=gen(name_asked_labels)"
+  },
+  "name_asked_labels": {
+    "__no_id": true,
+    "first": "=lookup(nameAskedFirst, 'all')",
+    "buried": "=lookup(nameAskedDead, 'all')"
+  }
+}
