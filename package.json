@@ -57,7 +57,7 @@
     "quality": "bun scripts/quality/quality.ts",
     "performance": "bun scripts/performance/map.ts --write",
     "quantity": "bun scripts/quantity/quantity.ts",
-    "typecheck": "KYRIE_HEAVY_MAX=3G scripts/machine/heavy.sh bun run typecheck:run",
+    "typecheck": "KYRIE_HEAVY_SLOT=types KYRIE_HEAVY_MAX=3G scripts/machine/heavy.sh bun run typecheck:run",
     "typecheck:run": "bun scripts/typecheck.ts",
     "typecheck:tsc": "scripts/machine/heavy.sh bun run typecheck:tsc:run",
     "typecheck:tsc:run": "tsc --noEmit && tsc --noEmit -p web",
