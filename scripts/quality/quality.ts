@@ -202,6 +202,35 @@ export class Quality {
       const journeyed = await JourneyTimings.played();
       for (const m of this.journeyed.filter(j => this.want(only, j))) { read[m] = journeyed[m]; }
     }
+    Object.assign(read, this.apart(only));
+    if (read.start) { read.startSteady = this.ratio(read.start, SteadyReckoning.read()); }
+    if (read.ahead) { read.aheadSteady = this.ratio(read.ahead, SteadyReckoning.read()); }
+    if (this.want(only, 'ci')) { read.ci = this.ci(); }
+    if (this.want(only, 'text')) { read.text = await GeneratedText.read(); }
+    if (this.want(only, 'staged')) { read.staged = await StagedInstalls.read(); }
+    // Last of all: no time is read after the snapshot these take (CompiledCode).
+    if (this.want(only, 'heap')) { Object.assign(read, WalkTimings.sized()); }
+    return read;
+  }
+  // What is counted and not timed, of many first hours and long walks: read in a process of its own (counted, below).
+  static readonly censused: Measure[] = [...this.worded, ...this.screened, ...this.held, 'breaches', 'wordsOnly',
+    'tabled', 'told'];
+  // Those asked for, as that process read them; what it says of them said here. In this one, their lives had stood
+  // with the walk's to the last, some eight GB of them, and two runs in three the snapshot of the heap brought the
+  // engine under us down before a reading was printed: a night with no readings is a night nobody is told of (28 and
+  // 29 December, runs 52390427492 and 52653106393; OR-13624).
+  private static apart(only: string[] | undefined): Partial<Record<Measure, Reading>> {
+    const asked = this.censused.filter(m => this.want(only, m));
+    if (!asked.length) { return {}; }
+    const r = Bun.spawnSync(['bun', import.meta.path, `--counted=${asked.join(',')}`], { stderr: 'inherit' });
+    if (r.exitCode) { throw new Error(`the censuses failed (${r.exitCode}): ${asked.join(', ')}`); }
+    const lines = r.stdout.toString().trimEnd().split('\n'), read = lines.pop()!;
+    if (lines.length) { console.log(lines.join('\n')); }
+    return JSON.parse(read) as Partial<Record<Measure, Reading>>;
+  }
+  static async counted(only: string[]): Promise<Partial<Record<Measure, Reading>>> {
+    await HeadsMade.sure();
+    const read: Partial<Record<Measure, Reading>> = {};
     if (this.worded.some(m => this.want(only, m))) {
       const worded = await WordsRead.played();
       for (const m of this.worded.filter(w => this.want(only, w))) { read[m] = worded[m]; }
@@ -219,13 +248,6 @@ export class Quality {
       read.tabled = this.tabled();
       read.told = await this.told();
     }
-    if (read.start) { read.startSteady = this.ratio(read.start, SteadyReckoning.read()); }
-    if (read.ahead) { read.aheadSteady = this.ratio(read.ahead, SteadyReckoning.read()); }
-    if (this.want(only, 'ci')) { read.ci = this.ci(); }
-    if (this.want(only, 'text')) { read.text = await GeneratedText.read(); }
-    if (this.want(only, 'staged')) { read.staged = await StagedInstalls.read(); }
-    // Last of all: no time is read after the snapshot these take (CompiledCode).
-    if (this.want(only, 'heap')) { Object.assign(read, WalkTimings.sized()); }
     return read;
   }
   // The start against a reckoning no change to the game touches, read in the same job (OR-8672): a runner slower one
@@ -303,4 +325,8 @@ export class Quality {
   }
 }
 
-if (import.meta.main) { process.exit(await Quality.run(process.argv.slice(2))); }
+if (import.meta.main) {
+  const counted = process.argv.find(a => a.startsWith('--counted='))?.slice(10).split(',');
+  if (counted) { console.log(JSON.stringify(await Quality.counted(counted))); process.exit(0); }
+  process.exit(await Quality.run(process.argv.slice(2)));
+}

@@ -2143,6 +2143,16 @@ Feature: Incremental computation
       milliseconds may grow by half before the gate stops. A start from a world made ahead is held the same way
     When: M22-beta, Instruments
 
+  @OR-13624 @P2 @defect
+  Scenario: A night's readings are printed whatever the censuses weigh
+    Wanted: The experience gate kept the lives of its walks and of its censuses in one process, some eight GB, and the snapshot of the heap taken last brought the engine down before a reading was printed, so that a night timed nothing anybody could read | runs 52390427492 and 52653106393, 28 and 29 December
+    Spec: test/small/gate-apart.test.ts
+    In: the gate's censuses, read apart
+    Test: asks one process for those wanted, and takes what it read
+    Status: closed (29 Dec, gate-apart-1229): the gate reads its censuses, which count and time nothing, in a process of their own,
+      whose lives go with it; the snapshot of the heap is taken with the walks alone standing, and a census that fails says so
+    When: M22-beta, Instruments
+
   @OR-13588 @P3 @requirement
   Scenario: The world gate's five outings go where a life of the village goes
     Wanted: Five outings, the veteran's staging and the fights off the dungeon are read at the town's old way down (region__s1_ud), where the village's lives go first to the crypt under its church (region__s1_crypt), so that several of the gate's numbers are of a dungeon met second | the close of the revision, 29 December

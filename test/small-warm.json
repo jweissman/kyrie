@@ -595,6 +595,7 @@
     "test/small/gamma-sky-laws.test.ts": 558,
     "test/small/gamma-unusual-scenarios.test.ts": 661,
     "test/small/gardens-by-climate.test.ts": 29,
+    "test/small/gate-apart.test.ts": 213,
     "test/small/gather-unnamed.test.ts": 116,
     "test/small/gear-below.test.ts": 911,
     "test/small/gear-camp.test.ts": 123,
