@@ -1,0 +1,25 @@
+Module gobetween "The Go-Between" {
+  Description "A parley on a bridge that meets itself a yard out of true, and the woman who carried both banks' words across it for forty-one years. She died at noon. Nobody has said so.".
+  Place country "the Sarn valley" is region within imbar.
+  Place twain "Twainholm" is settlement within country.
+  Place road "the ferry road" is room within twain outdoors.
+  Place east_camp "the Sarnmouth camp" is room within twain outdoors.
+  Place house "Wennet's house" is building within twain.
+  Place parlour "the parlour of the eyot house" is room within house.
+  Place step "the Step" is room within twain outdoors.
+  Place west_camp "the Sarnhead camp" is room within twain outdoors.
+  Passage east_lane "the lane down to the Sarnmouth camp" is path between road and east_camp taking 10 minutes.
+  Passage east_span "the Sarnmouth span" is path between east_camp and step taking 20 minutes.
+  Passage house_door "the eyot-house door" is door between step and parlour.
+  Passage west_span "the Sarnhead span" is path between step and west_camp taking 20 minutes.
+
+  Observe road_scene at road when true "The ferry road ends at a landing of black planks. The Sarn runs wide and brown past it, and in the middle of the river lies an island with one house on it. A bridge goes out to the island from each bank, and the two do not meet at the same height. There are fires on both banks and a lamp in the house.".
+  Observe road_boat at road when true "A flat ferry-boat is drawn up on the planks with its oars shipped.".
+  Observe east_scene at east_camp when true "A long table stands under an awning, laid for ten with a cloth and nothing to eat. The Sarnmouth folk sit at it very straight, in grey. They look pleased, and nobody could tell it from their faces.".
+  Observe east_kettle at east_camp as sign when true "A copper kettle hangs on a tripod over the fire. It is dented all down one side and scoured bright. A woman beside it turns it a quarter turn every time it ticks, and looks at it, and not at the bridge.".
+  Observe step_scene at step when true "The Sarnmouth span lands on the eyot level with the grass. The Sarnhead span comes in a full yard higher, on a stone shoulder, and a single black step joins the two. This is the Step. Nobody crosses it without stopping to see where the foot goes. On the high side there is room for a stool and on the low side a chair, and between them stands a post with a cow-horn hung on it.".
+  Observe step_river at step as ambience when true "The river is loud under both spans, and louder under the Sarnhead one.".
+  Observe parlour_scene at parlour when true "A low room with a stove, a table and one chair, turned to face the window. A lamp is lit. The window looks up the river to the Sarnhead span and down it to the Sarnmouth one.".
+  Observe west_scene at west_camp when true "A fire, a trestle, nine people in red wool talking at once, and a stool set at the head of the fire with a stick across it, as though it might otherwise leave. Nothing here is quiet.".
+  Observe west_count at west_camp as sign when true "A boy of fifteen sits by the headwoman's stool. Whenever she stands, he stands, and his lips move.".
+}

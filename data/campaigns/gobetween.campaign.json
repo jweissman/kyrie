@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "name": "The Go-Between",
+  "pitch": {
+    "heading": "The Go-Between",
+    "text": "A parley between two banks that speak the same words in opposite senses, and the go-between who carried them died at noon. A ferryman asks you to wear her hood on the Step at dawn, and not to say so."
+  },
+  "modules": [
+    {
+      "id": "gobetween",
+      "bundle": "../adventures/gobetween/module.json"
+    }
+  ],
+  "party": [
+    {
+      "name": "Tester",
+      "raceId": "elf",
+      "classId": "ranger",
+      "backgroundId": "hunter"
+    }
+  ]
+}

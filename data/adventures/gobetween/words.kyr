@@ -1,0 +1,74 @@
+Module gobetween "The Go-Between" {
+  // What the parley turns on: what is known, what has been said across the Step, and how well it has gone.
+  Relation hooded(group). Relation declined(group). Relation hoodLifted(group). Relation parleyBegun(group).
+  Relation eddaKnows(group). Relation eddaLeave(group). Relation hildeLeave(group).
+  Relation sightTold(group). Relation kettleTold(group).
+  Relation eddaBetrayed(group). Relation hildeBetrayed(group).
+  Relation planFlush(group). Relation planSoft(group). Relation planDown(group). Relation planStep(group). Relation planSilence(group).
+  Measure warmth(group). Measure chill(group). Measure parleyRound(group). Measure softCount(group).
+
+  Kind gb_hood "Wennet's grey hood" is gear worth 0 weighing 1 described "A hood of grey wool, worn thin at the brow and cut deep enough to hide a face from the chin up. It smells of pipe-smoke and river.".
+  Kind gb_horn "the cow-horn" is gear worth 0 weighing 1 described "A cow-horn with a brass mouthpiece, polished by forty-one years of one mouth. Wennet used it to cross a voice from one bank to the other.".
+
+  Discovery jory_asked "Wennet Marrow, who carried the words between Sarnhead and Sarnmouth for forty-one years, died at noon in her chair. Her brother Jory has told neither bank, and asks you to stand on the Step in her hood.".
+  Discovery kit_known "Kit Penhallow, the Sarnmouth reeve's son, drowned in March when a plank of the Sarnhead span gave under him. He was on the span beyond the Step, where no Sarnmouth man has gone in forty years, and nobody knows why.".
+  Discovery upper_idiom "In Sarnhead speech, abuse means affection and threats mean want. A Sarnhead woman says she will burn a thing when she wants it kept.".
+  Discovery lower_idiom "In Sarnmouth speech, every feeling is said as less than it is. 'Not a bad bridge' means a dear one, and 'I should not much mind' means the whole of a wish.".
+  Discovery sight_known "Edda Stannard's eyes are failing. She has told nobody, and her grandson counts the paces for her.".
+  Discovery kettle_known "Hilde Penhallow sent her grandson Kit up the Sarnhead span in March, with her sister's copper kettle in a sack. Her son does not know it, and she has never said so.".
+  Discovery step_known "Wennet built the Step herself and said the eyot had a hump. She wanted whoever crossed to stop, and she meant to be quiet on the day one of them spoke first.".
+  Discovery edda_knew "Edda Stannard knew the go-between was dead before you did. She wants the parley to go on.".
+  Discovery ranulf_nights "Ranulf Penhallow has been standing on the Step at night since March.".
+
+  Thing gb_wennet "Wennet Marrow" at parlour {
+    Tries looking.
+    State still "An old woman sits in the one chair with a pipe gone cold in her hand and her face to the window. Someone has closed her eyes and put a rug over her knees, and she is quite dead.".
+  }
+  Thing gb_book "the Second Column" at parlour {
+    Tries looking.
+    State lying "A ledger-sized book lies on the table, its cover soft as cloth. On the spine, in ink: THE SECOND COLUMN.".
+  }
+  Observe book_seen at parlour as sign when true "On the table there is a book with a worn spine.".
+
+  Action read_upper "Read the first leaf of the Second Column: Sarnhead" once at parlour before gb_book {
+    Time 1 hour.
+    On success { Assert knows(actor, upper_idiom). }
+    Result "It is in two columns. On the left, in a quick black hand, what Sarnhead says. On the right, in a small blue one, what it means. I'd see you drowned: good morning. Thieving, shame-faced, pig-eyed: I am glad it is you. I'll not eat your cheese: I shall eat all of it. A threat to burn a thing means a wish to keep it. A stool carried to a table means: I mean to stay until it is done. Under it, Wennet has written: To be called nothing at all is the insult. Sarnheaders are polite only to strangers and the dead. When she is gentle, run.".
+  }
+  Action read_lower "Read the second leaf of the Second Column: Sarnmouth" once at parlour before gb_book {
+    Time 1 hour.
+    On success { Assert knows(actor, lower_idiom). }
+    Result "The same two columns. Not a bad bridge: I would give my arm for it. I should not much mind: it is the whole of my wish. Entirely unpleasant: a mercy. They never ask. They set a place and wait. A chair set for you is the highest honour they have; it will have been set before you came, and it will not be mentioned. Wennet's note: I have carried a cheerful shout up a hill and a murmur down it for forty-one years, and in all that time not one word has been lost. Only its weight.".
+  }
+  Action read_hood "Read the leaf headed UNDER THE HOOD" once at parlour before gb_book {
+    Requires knows(actor, upper_idiom) and knows(actor, lower_idiom).
+    Time 1 hour.
+    On success { Assert knows(actor, sight_known). Assert knows(actor, kettle_known). }
+    Result "What is said to me under the hood is not mine to carry across, unless I am asked to. E.S.: her eyes. She sees the fire a hand to the left of where it is. Her grandson counts the paces for her. She wants the bridge whole while she can find it by the rail. H.P.: the kettle. It was Hilde who sent the boy, with the copper kettle in a sack, from her to her sister, in March, in flood. She told her son he went to see a girl. She said: Wennet, when I am ready you will know. I have waited six months to know. I am a coward with a good voice.".
+  }
+  Action read_step "Unfold the leaf folded into the back of the book" once at parlour before gb_book {
+    Requires knows(actor, kettle_known).
+    Time 1 hour.
+    On success { Assert knows(actor, step_known). }
+    Result "THE STEP. They built the spans from either bank without speaking and neither would give the other an inch. When the two met on the eyot they were a yard out, and they asked me whose fault it was. I said the eyot had a hump. It has none. I made the Step myself, with a mason's lad and a crowbar, so that whoever crossed would have to stop. I carried nothing across it that they could not have carried themselves. I stood there so that neither of them should be the first to speak. One day one of them will be. I mean to be there, with my mouth shut.".
+  }
+  Action take_book "Take the Second Column" once at parlour before gb_book {
+    Requires knows(actor, step_known).
+    On success { Give gb_book_kind to actor. }
+    Result "Jory will not mind. It is the only thing she ever wrote that was not for somebody else.".
+  }
+  Kind gb_book_kind "Wennet's Second Column" is gear worth 0 weighing 1 described "Two columns, in two hands, forty-one years of what each bank said and what it meant. The last leaf is folded in the back.".
+
+  Objective o_jory when not knows(party, jory_asked) toward jory "A ferryman at the landing is waiting for a stranger.".
+  Objective o_answer when knows(party, jory_asked) and not hooded(party) and not declined(party) toward jory "Jory Marrow has asked you to stand in for his dead sister. Answer him.".
+  Objective o_book when hooded(party) and not knows(party, step_known) and not parleyBegun(party) toward parlour "Wennet kept a book of what each bank means. It is on the table in the house on the eyot.".
+  Objective o_edda when hooded(party) and not eddaKnows(party) and not parleyBegun(party) toward edda "Sarnhead is camped across the Sarnhead span, with something to say that it will not say.".
+  Objective o_hilde when hooded(party) and knows(party, kettle_known) and not hildeLeave(party) and not parleyBegun(party) toward hilde "Hilde Penhallow sits by a dented kettle in the Sarnmouth camp. You know whose errand it was on.".
+  Objective o_parley when hooded(party) and not parleyBegun(party) toward step "When you are ready, take up the horn on the Step.".
+  Objective o_round when parleyBegun(party) and not kettleTold(party) and not hildeLeave(party) toward step "Whatever you do not carry across the Step stays where it is.".
+
+  Milestone m_hood "took Wennet's place on the Step" worth 40 when parleyBegun(party).
+  Milestone m_edda "was found out by Edda Stannard, and kept" worth 30 when eddaKnows(party).
+  Milestone m_kettle "heard whose errand the kettle was on" worth 60 when hildeLeave(party) or kettleTold(party).
+  Milestone m_step "learned what the Step is for" worth 60 when knows(party, step_known).
+}

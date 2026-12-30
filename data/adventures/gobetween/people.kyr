@@ -1,0 +1,95 @@
+Module gobetween "The Go-Between" {
+  // ── Jory Marrow, the ferryman, who has lost his sister and cannot say so ───────────────────────────────────────
+  Person jory "Jory Marrow" at road {
+    Role "the ferryman". Ancestry human. Pronouns he. Manner stoic. Peaceable.
+    Greets "A man in ferryman's leather sits on the gunwale with his cap in both hands. 'You're not from either bank,' he says. 'Good. Sit a minute.'".
+    Greets again "Jory looks up from his cap.".
+  }
+  Topic jory_ask with jory "Ask Jory what he wants" when true once {
+    Says "'My sister Wennet died at noon,' says Jory, 'in her chair, in the middle of a sentence that was not hers. It was Mistress Stannard's. She stopped at kindling.' He turns the cap. 'Forty-one years she has stood on the Step with a cow-horn and told the two banks what each other meant. They think she is in bed with a throat. I told them so at one, and they were kind about it, which is the worst of them. The talk begins again the moment somebody takes up the horn. If they learn she is dead they will stop and bury her and go home to be sorry on opposite banks, and the water comes in March.' He looks at you. 'I have yes and no in both tongues and nothing between. I want somebody who is from neither side to stand in her hood and not say so. Ten crowns, and the ferry free for life, which is worth less than it sounds.'".
+    On discuss { Assert knows(actor, jory_asked). }
+  }
+  Topic jory_yes with jory "Say you will stand in for Wennet" when knows(actor, jory_asked) and not hooded(actor) once {
+    Says "'Her hood,' says Jory, 'and her horn.' He gives them over as though they were hot. 'I have told them it is her pupil, up from the south, for the throat. Say the south. Nobody on either bank has been to it. Her book is on the table in the house, if you will read it, and I would. And. If you find you cannot do it, do not do it badly. Do it not at all.'".
+    On discuss { Give gb_hood to actor. Give gb_horn to actor. Increase quantity(actor, gold) by 10. Assert hooded(actor). }
+  }
+  Topic jory_no with jory "Say it is not your quarrel" when knows(actor, jory_asked) and not hooded(actor) once {
+    Says "'No,' says Jory, 'it isn't.' He puts on the cap. 'I will row you over. There is no charge.'".
+    On discuss { Assert declined(actor). }
+  }
+  Topic jory_tongues with jory "Ask how the two banks speak" when knows(actor, jory_asked) once {
+    Says "'The same words, near enough, and opposite sense,' says Jory. 'Up the hill they shout to say they love you. Down here they murmur to say it. A Sarnhead woman who says she would see you drowned is asking you to supper. A Sarnmouth man who says it is not a bad bridge would die for it. They have been calling each other liars for forty years and neither bank has told a lie.' He nods at the island. 'She wrote it all down. The Second Column. It is on the table.'".
+  }
+  Topic jory_step with jory "Ask about the Step" when knows(actor, jory_asked) once {
+    Says "'The spans do not meet. Sarnhead's is a yard high.' Jory shrugs. 'Wennet said it was a courtesy. I said it was a good way to break a leg. She said that was the same thing.'".
+  }
+  Topic jory_kit with jory "Ask what happened to the reeve's boy" when knows(actor, jory_asked) once {
+    Says "'Kit Penhallow. Nineteen. In March the Sarn came up in a night, and he went out along the Sarnhead span in the dusk, beyond the Step, where no Sarnmouth foot has been in forty years. The third plank gave. We found him at Ferrowby weir.' He rubs his eyes. 'Nobody knows why he was out there. His father says nothing. His grandmother says nothing louder.'".
+    On discuss { Assert knows(actor, kit_known). }
+  }
+  Topic jory_who with jory "Ask who else knows she is dead" when knows(actor, jory_asked) and hooded(actor) once {
+    Says "'Me. You.' He thinks. 'I would not swear for the rest. Mistress Stannard has been quiet since noon, and she is not a quiet woman.'".
+  }
+  Topic jory_after with jory "Ask Jory about Wennet" when hooded(actor) once {
+    Says "'She was sixty-eight. She never married and she never had an opinion in public. She had a great many in the kitchen.' He nearly smiles. 'She could do both banks in one breath. The Sarnheaders think she is one of them and the Sarnmouth people think she is one of theirs. I am the only one who knows she was from Ferrowby.'".
+  }
+
+  // ── The Sarnmouth camp: Ranulf Penhallow, reeve, and Hilde, his mother ────────────────────────────────────────────
+  Person ranulf "Ranulf Penhallow" at east_camp {
+    Role "the reeve of Sarnmouth". Ancestry human. Pronouns he. Manner proud. Peaceable.
+    Greets "A tall man in grey, forty-eight, stands behind the head of the table with his hands behind him. 'You have had a long journey,' he says. 'I trust it was not entirely unpleasant.'".
+    Greets again "Ranulf inclines his head.".
+  }
+  Topic ranulf_wish with ranulf "Ask what Sarnmouth wants of the bridge" when hooded(actor) once {
+    Says "'We have no particular wish,' says Ranulf. 'It might do very well to be without it.' He regards the span. 'It has been a quite ordinary bridge.'".
+  }
+  Topic ranulf_throat with ranulf "Ask whether Wennet's throat is bad" when hooded(actor) once {
+    Says "'Jory says her throat.' Ranulf considers it. 'I have known Wennet Marrow forty years, and she has never had a throat.' He lets it lie. 'You will do very well, I am sure.'".
+  }
+  Topic ranulf_nights with ranulf "Ask whether he walks out to the Step at night" when knows(actor, kit_known) and knows(actor, lower_idiom) once {
+    Says "'Once or twice,' says Ranulf. 'It is a convenient place to stand.' After a while he adds: 'One can see both spans.' His hands, behind him, do not move.".
+    On discuss { Assert knows(actor, ranulf_nights). }
+  }
+  Person hilde "Hilde Penhallow" at east_camp {
+    Role "the reeve's mother". Ancestry human. Pronouns she. Manner stoic. Peaceable.
+    Greets "A small old woman with a stick across her knees sits nearest the fire, with her eyes on the kettle. 'Sit down,' she says, 'you are in the light.'".
+    Greets again "Hilde turns the kettle a quarter turn.".
+  }
+  Topic hilde_kettle_ask with hilde "Ask about the kettle" when hooded(actor) once {
+    Says "'It was my mother's,' says Hilde. 'It was my sister's, I should say, and I took it. That is a long while ago. Something about a wedding, and which of us would write first. She remembers it one way and I remember it another, and the kettle is in both.' She turns it. 'It was dented in March.'".
+  }
+  Topic hilde_secret with hilde "Say you know whose errand the kettle was on" when knows(actor, kettle_known) and not hildeLeave(actor) once {
+    Says "Hilde does not move for a while. The kettle ticks. 'Wennet kept it,' she says. 'She kept it six months and I thought she had forgotten.' She takes the stick off her knees. 'I sent him. A boy of nineteen, in the dusk, with water coming. I said: take it up to your great-aunt and say I kept it warm. That was all I said. It is not much to send a boy for.' She looks, at last, at you. 'My son thinks he went to a girl. I let him.' Then: 'Do not carry it. If it is carried it is a thing that was done to him. I will say it myself, at the Step, in front of him, when it is time. You will know. Only keep the rest of them from talking over me.'".
+    On discuss { Assert hildeLeave(actor). }
+  }
+
+  // ── The Sarnhead camp: Edda Stannard, headwoman, and Wat, who counts ───────────────────────────────────────────
+  Person edda "Edda Stannard" at west_camp {
+    Role "the headwoman of Sarnhead". Ancestry human. Pronouns she. Manner jovial. Peaceable.
+    Greets "A broad old woman on a three-legged stool turns her face to a spot just to your left. 'Who is this long drink of pond-water? Come here, girl, you will fall over.'".
+    Greets again "Edda tilts her head toward your voice.".
+  }
+  Topic edda_wish with edda "Ask what Sarnhead wants of the bridge" when hooded(actor) once {
+    Says "'WANT?' says Edda, so that the fire leans. 'I want it mended flush with a rail on it, and a lamp, and those drowned-faced Lowers made to walk over it in their Sunday boots. And if I do not have it I will have it for kindling, and their barn for the stove.' She sits back, delighted.".
+  }
+  Topic edda_you with edda "Say that you are Wennet's pupil, up from the south" when hooded(actor) and not eddaKnows(actor) once {
+    Says "'South,' says Edda. 'Of course. Come closer.' A hand, as broad as a spade, finds your sleeve, and your hood, and then your face. 'That is Wennet's wool,' she says, 'and not Wennet's shoulders.' She lets go. 'She is dead, is she not. Do not tell me. I heard it in Jory's oars at noon: he rowed like a man carrying something he did not want to spill.' The fire pops. 'Do not tell Penhallow. He would stop the talk to bury her, and he would be right, and I would lose my chance. I have a year of sight left, perhaps less, and I have not crossed that river in forty-one years.' She stops, hearing herself, and says loudly: 'Chance to shout at him!'".
+    On discuss { Assert eddaKnows(actor). Assert knows(actor, edda_knew). }
+  }
+  Topic edda_sister with edda "Ask about her sister" when hooded(actor) once {
+    Says "'I have no sister,' says Edda. 'I have a Penhallow in the Lower camp who took a kettle.' She jerks her chin toward a river she is looking a hand's breadth away from. 'Nobody asked her to come back, and she did not ask. It is a very efficient quarrel.'".
+  }
+  Topic edda_eyes with edda "Say you know about her eyes" when knows(actor, sight_known) and eddaKnows(actor) and not eddaLeave(actor) once {
+    Says "'Hm,' says Edda. 'Wennet.' For a moment she is only an old woman on a stool. 'He will find it out. A step in front of the wrong foot, and he will see.' She puts her stick across her knees. 'Tell him, then, if it will mend the bridge. But tell him the Sarnmouth way. Quietly. If it is bawled I shall hit you.'".
+    On discuss { Assert eddaLeave(actor). }
+  }
+  Person wat "Wat Stannard" at west_camp {
+    Role "the headwoman's grandson". Ancestry human. Pronouns he. Manner compassionate. Peaceable.
+    Greets "The boy by the stool looks up, and then, quickly, at her.".
+    Greets again "Wat shifts his feet.".
+  }
+  Topic wat_count with wat "Ask what he is counting" when hooded(actor) once {
+    Says "'Paces,' says Wat. 'Forty-one to the Step from here. Forty-three coming back, because she is tired.' He glances at the stool. 'She says it is for the exercise. She does not look at the fire any more. She looks next to it.' Very low: 'Do not say I said.'".
+    On discuss { Assert knows(actor, sight_known). }
+  }
+}

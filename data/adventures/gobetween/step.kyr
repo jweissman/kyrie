@@ -1,0 +1,164 @@
+Module gobetween "The Go-Between" {
+  // ── The parley on the Step: three rounds, then what is put to the banks ────────────────────────────────────────
+  // warmth - chill is how the Step stands. Each round is a rendering of what two old people have just said.
+  Action begin_parley "Hang the hood about your face and take up the horn" once at step {
+    Requires hooded(actor) and holding(actor, gb_horn).
+    Time 30 minutes.
+    On success {
+      Assert parleyBegun(actor). Set parleyRound(actor) to 1. Set warmth(actor) to 2.
+      Assert at(edda, step). Assert at(ranulf, step). Assert at(hilde, step). Assert at(wat, step).
+    }
+    Result "They come to the Step from both sides, the Sarnheaders over the high span, loud, with their stool; the Sarnmouth folk over the low one, quietly, with their chair, and the kettle. Wennet's horn is on its post. Nobody says good morning, because it is not the custom: it is said by you.".
+  }
+
+  Observe round_one at step as sign when parleyRound(party) == 1 "Edda stands the stool on the high side and does not sit on it. 'Well!' she says, to the sky. 'Here they sit, the whole pack, like frogs on a plank. I have brought my own stool. I will not eat your cheese, I will not sit in your chairs, and I will thank the Lowers to keep their drowned faces out of my light!' Ranulf bows to the table. 'Mistress Stannard is very good to come,' he says. 'The road cannot have been entirely unpleasant. There is, I believe, a chair.'".
+  Observe round_two at step as sign when parleyRound(party) == 2 "Edda strikes the post with her stick, and the horn swings. 'Mend it!' she says. 'Flush! A rail, and a lamp! Or I will have it for kindling, and your barn for the stove, and your reeve's hat for the pot!' Ranulf looks at the Sarnhead span. 'We should not,' he says, 'be very sorry to see it go. It has been a rather ordinary bridge.'".
+  Observe edda_names_you at step as sign when parleyRound(party) >= 1 and eddaKnows(party) "Every time Edda speaks to the horn she calls it Wennet, at the top of her voice, as a woman gives a cow its name. She keeps her face a hand to the left of you. It is an order to stay.".
+  Observe round_three at step as sign when parleyRound(party) == 3 "Both banks have said what they want. Both are looking at the horn.".
+
+  // Round one: the greeting.
+  Action r1_literal "Give each their words as they were said" at step {
+    Requires parleyRound(actor) == 1.
+    Time 30 minutes.
+    On success { Increase chill(actor) by 1. Set parleyRound(actor) to 2. }
+    Result "You lift the horn and give each side the other's words exactly. 'Drowned faces,' you tell the low side. 'Frogs on a plank. She will not eat your cheese.' You turn to the high. 'The road was not entirely unpleasant. He believes there is a chair.' 'BELIEVES?' says Edda, half up. Ranulf's colour has gone out of his face. Behind him Hilde puts a hand flat on the kettle's lid. Nothing you said was false.".
+  }
+  Action r1_meant "Give each the sense of the other's words" at step {
+    Requires parleyRound(actor) == 1 and knows(actor, upper_idiom) and knows(actor, lower_idiom).
+    Time 30 minutes.
+    On success { Increase warmth(actor) by 2. Set parleyRound(actor) to 2. }
+    Result "'She is glad to see you,' you tell the low side. 'She has brought her own stool because she means to stay until it is done.' To the high: 'He is glad you came. He had the chair set before you were seen.' Edda stands, finds the chair by its back with her stick, and sits down in it, and puts her stool under her boots. 'A wretched, three-penny, splinter-seated chair,' she says, with great satisfaction. Down the table somebody laughs, a little, behind a hand. It is the first time in three days that anyone has spoken to the Step in the same voice.".
+  }
+  Action r1_soft "Give each a courtesy" at step {
+    Requires parleyRound(actor) == 1.
+    Time 30 minutes.
+    On success { Increase warmth(actor) by 1. Increase softCount(actor) by 1. Set parleyRound(actor) to 2. }
+    Result "'The headwoman is pleased to be here,' you tell the low side. 'The reeve thanks her for coming,' you tell the high. They nod, each to a stranger. Edda lowers her stick. 'I said a good deal more than that,' she says to the horn, as to a bad dog. She lets it stand. Ranulf nods politely to a woman who has said nothing he can use.".
+  }
+  Action r1_guess "Trust your ear, and give each the sense you think they meant" at step {
+    Requires parleyRound(actor) == 1 and not (knows(actor, upper_idiom) and knows(actor, lower_idiom)).
+    Resolve check(actor, insight, dc_hard).
+    Time 30 minutes.
+    On success { Increase warmth(actor) by 1. Set parleyRound(actor) to 2. }
+    On failure { Increase chill(actor) by 1. Set parleyRound(actor) to 2. }
+    Result "You give it as you think it was meant, and by luck or ear it lands: Edda sits, with a grunt, in the chair, and Ranulf finds somewhere else to look.".
+    Otherwise "You give it as you think it was meant, and it lands as an insult on one bank and a snub on the other. 'BELIEVES?' says Edda. Ranulf's colour goes.".
+  }
+
+  // Round two: the quarrel about the bridge.
+  Action r2_literal "Give each their words as they were said" at step {
+    Requires parleyRound(actor) == 2.
+    Time 30 minutes.
+    On success { Increase chill(actor) by 2. Set parleyRound(actor) to 3. }
+    Result "'She will burn your barn,' you tell the low side, 'and your hat.' 'He would not be very sorry to see the bridge go,' you tell the high. 'It was a rather ordinary one.' The word ordinary does it. Edda is up, and the stool goes over. The Sarnmouth table rises like a hedge. Behind Ranulf, Hilde lets the kettle's lid fall with a clang, and everybody looks at it, and then at nothing.".
+  }
+  Action r2_meant "Give each the sense of the other's words" at step {
+    Requires parleyRound(actor) == 2 and knows(actor, upper_idiom) and knows(actor, lower_idiom).
+    Time 30 minutes.
+    On success { Increase warmth(actor) by 1. Set parleyRound(actor) to 3. }
+    Result "'She needs it mended,' you tell the low side. 'She will do the work herself. She is asking.' You turn up the hill. 'He cannot bear to see it. He wants it gone, and it is the whole of his wish.' The Step goes quiet. Edda's mouth is shut around a word. Ranulf's hands, which were behind him, have come round to the front and do not know what to do there.".
+  }
+  Action r2_soft "Give each a courtesy" at step {
+    Requires parleyRound(actor) == 2.
+    Time 30 minutes.
+    On success { Increase softCount(actor) by 1. Set parleyRound(actor) to 3. }
+    Result "'Both banks,' you say, twice, once to each, 'have views on the bridge.' Both nod, with every appearance of relief. It is the sort of sentence that has never started a fire or put one out.".
+  }
+  Action r2_guess "Trust your ear, and give each the sense you think they meant" at step {
+    Requires parleyRound(actor) == 2 and not (knows(actor, upper_idiom) and knows(actor, lower_idiom)).
+    Resolve check(actor, insight, dc_hard).
+    Time 30 minutes.
+    On success { Increase warmth(actor) by 1. Set parleyRound(actor) to 3. }
+    On failure { Increase chill(actor) by 2. Set parleyRound(actor) to 3. }
+    Result "You say she is begging and he is grieving, and you do not know how you know. Both go quiet.".
+    Otherwise "You say she will burn him out and he does not care a straw, and it is not what either meant, and the Step knows it.".
+  }
+
+  // Words that are not the quarrel's: what is carried across the Step, with leave or without.
+  Action carry_sight_leave "Tell Ranulf, in the Sarnmouth way, that Edda cannot see the Step" once at step {
+    Requires parleyRound(actor) >= 2 and knows(actor, sight_known) and eddaLeave(actor).
+    Time 30 minutes.
+    On success { Assert sightTold(actor). Increase warmth(actor) by 2. }
+    Result "You lower the horn and say it low, the way it is done down the hill. 'She sees the fire a hand to the left of where it is. Her grandson counts her paces.' Edda's chin comes up. 'WELL,' she says, to the weather, 'THERE IT IS.' Ranulf looks at the stone shoulder of the Sarnhead span, at the yard of black stone, at the boy standing at her elbow. 'I had wondered about the lamp,' he says, and a moment later, for the far bank: 'I should not mind a rail.'".
+  }
+  Action carry_sight_theft "Tell Ranulf that Edda cannot see the Step" once at step {
+    Requires parleyRound(actor) >= 2 and knows(actor, sight_known) and not eddaLeave(actor).
+    Time 30 minutes.
+    On success { Assert sightTold(actor). Assert eddaBetrayed(actor). Increase warmth(actor) by 1. }
+    Result "You say it, and Ranulf turns his whole face to the high side as if it had been struck. Edda has not moved. 'Wennet,' she says, quite softly, which in Sarnhead is a slap. Then she sits, and puts her hands on her stick, and says nothing, and lets him look.".
+  }
+  Action carry_hilde_speaks "Turn to Hilde, and ask her to say what she said under the hood" once at step {
+    Requires parleyRound(actor) >= 2 and hildeLeave(actor).
+    Time 30 minutes.
+    On success { Assert kettleTold(actor). Increase warmth(actor) by 3. }
+    Result "'I sent him,' says Hilde, to the Step, so low that the horn has to be put to your mouth, and you say it to the high bank in the same voice. 'I said: take it up to your great-aunt and say I kept it warm. A copper kettle. It is not much to send a boy for.' Nobody breathes. 'He did not go to a girl, Ranulf. He went to her.' Ranulf says, at last, 'I see.' And then: 'I had thought it was a girl.' And after a while: 'It is a very good kettle.' He has not said a thing was good in six months. Edda makes no sound at all, which in Sarnhead is the loudest sound there is.".
+  }
+  Action carry_kettle_theft "Tell the Step what the kettle was for" once at step {
+    Requires parleyRound(actor) >= 2 and knows(actor, kettle_known) and not hildeLeave(actor).
+    Time 30 minutes.
+    On success { Assert kettleTold(actor). Assert hildeBetrayed(actor). Increase warmth(actor) by 1. }
+    Result "You say it for her, in her own manner, low. Hilde does not look up. 'That was mine to say,' she tells the kettle. Ranulf has gone the colour of the cloth. 'I see,' he says, in the voice of a man handed his own coat by a stranger. Edda opens her mouth and closes it.".
+  }
+  Action carry_nights "Tell Edda that the reeve comes out to the Step at night" once at step {
+    Requires parleyRound(actor) >= 2 and knows(actor, ranulf_nights).
+    Time 30 minutes.
+    On success { Increase warmth(actor) by 1. }
+    Result "'He stands here,' you tell the high side, 'at night, since March.' 'Does he,' says Edda. She faces the wrong way, a hand to the left of him. 'Tell him I do too. I cannot see it, but I know where it is.' You do not tell him. He heard.".
+  }
+  Action lift_hood "Lift the hood, and say who you are" at step {
+    Requires parleyRound(actor) >= 1.
+    Time 30 minutes.
+    On success { Assert hoodLifted(actor). }
+    Result "You put back the hood.".
+  }
+
+  // Round three: what is to be done with the bridge.
+  Action flush_ok "Put it to them: mend the bridge, flush, with a rail" at step {
+    Requires parleyRound(actor) == 3 and warmth(actor) - chill(actor) >= 3 and (sightTold(actor) or kettleTold(actor)).
+    Time 30 minutes.
+    On success { Assert planFlush(actor). }
+    Result "'Flush,' you say, in both manners. Ranulf looks for a long time at the Sarnhead span. 'I should not mind it,' he says, which means he will do it with his own hands, and Edda, who has understood him perfectly for forty years without a word of help, says that it is a wretched plan and she will have it by Easter.".
+  }
+  Action flush_soft "Put it to them: mend the bridge, flush, with a rail" at step {
+    Requires parleyRound(actor) == 3 and warmth(actor) - chill(actor) >= 3 and softCount(actor) >= 2 and not sightTold(actor) and not kettleTold(actor).
+    Time 30 minutes.
+    On success { Assert planSoft(actor). }
+    Result "You put it as smoothly as it has been put all morning, and both banks, who have been told only pleasant things since dawn, agree to the pleasant thing. Hands are shaken in the air above the Step, for neither side will go down it.".
+  }
+  Action flush_no "Put it to them: mend the bridge, flush, with a rail" at step {
+    Requires parleyRound(actor) == 3 and not (warmth(actor) - chill(actor) >= 3 and (sightTold(actor) or kettleTold(actor) or softCount(actor) >= 2)).
+    Time 30 minutes.
+    On success { Increase chill(actor) by 1. }
+    Result "Edda is for it, and for the rail, and the lamp. 'I think not,' says Ranulf, very low, which in Sarnmouth is a wall. Edda says something about his father. Nothing is mended and nothing is agreed.".
+  }
+  Action down_ok "Put it to them: take both spans down, and let Jory's ferry carry them" at step {
+    Requires parleyRound(actor) == 3 and warmth(actor) - chill(actor) >= 3 and kettleTold(actor).
+    Time 30 minutes.
+    On success { Assert planDown(actor). }
+    Result "Edda hears it with her face turned to the grey water. 'Down,' she says, at last, in a voice that has no shout in it. 'Take it down, then. A ferry is a chair on a river.' Ranulf, who had a speech ready, does not make it.".
+  }
+  Action down_no "Put it to them: take both spans down, and let Jory's ferry carry them" at step {
+    Requires parleyRound(actor) == 3 and not (warmth(actor) - chill(actor) >= 3 and kettleTold(actor)).
+    Time 30 minutes.
+    On success { Increase chill(actor) by 1. }
+    Result "'Down!' says Edda, before the horn has done. 'Over my body, and I'll have it dug up to say so!' Ranulf says it would be perhaps a convenience. They do not hear one another say it.".
+  }
+  Action step_ok "Put it to them: mend both spans, and leave the Step" at step {
+    Requires parleyRound(actor) == 3 and knows(actor, step_known) and sightTold(actor) and kettleTold(actor) and warmth(actor) - chill(actor) >= 3.
+    Time 30 minutes.
+    On success { Assert planStep(actor). }
+    Result "'Each bank mends its own span,' you say. 'Neither asks the other for an inch. And the Step stays.' Nobody speaks. Edda turns her face to the black stone she cannot see. 'A step,' she says, 'is a good thing for a woman who cannot see. It tells her she has arrived.' 'It is not a bad step,' says Ranulf.".
+  }
+  Action step_no "Put it to them: mend both spans, and leave the Step" at step {
+    Requires parleyRound(actor) == 3 and knows(actor, step_known) and not (sightTold(actor) and kettleTold(actor) and warmth(actor) - chill(actor) >= 3).
+    Time 30 minutes.
+    On success { Increase chill(actor) by 1. }
+    Result "'Leave the Step?' says Edda. 'To what end?' 'It is very hard,' says Ranulf, 'to see what it could be for.' Neither of them yet knows what it is for. Wennet did, and you have her leaf, and it is not yet enough.".
+  }
+  Action lay_down_horn "Lay the horn on the post, and say nothing" at step {
+    Requires parleyRound(actor) == 3 and holding(actor, gb_horn) and knows(actor, step_known) and kettleTold(actor) and warmth(actor) - chill(actor) >= 3.
+    Time 30 minutes.
+    On success { Assert planSilence(actor). }
+    Result "You hang the horn on its post. It swings once and is still. Nobody speaks. The Sarn is very loud under both spans. You have never been so conscious of how much of the day is noise, and you do not add to it.".
+  }
+}

@@ -1,0 +1,61 @@
+// The Go-Between: its journeys, by the labels a player sees. Each ending, and the turns that decide it.
+Module gobetween_journeys "The Go-Between, journeys" {
+  Spec declines "Jory is refused, and the story ends at the landing" seed gobetween {
+    Play "Talk to Jory Marrow", "Ask Jory what he wants", "Say it is not your quarrel".
+    Expect reached(walked).
+  }
+  Spec silence "all prepared: the horn is laid on the post" seed gobetween {
+    Play "Talk to Jory Marrow", "Ask Jory what he wants", "Say you will stand in for Wennet", "To the Sarnmouth camp", "To the Step", "Into Wennet's house", "Read the first leaf", "Read the second leaf", "Read the leaf headed", "Unfold the leaf", "Out to the Step", "To the Sarnmouth camp", "Talk to Hilde Penhallow", "Say you know whose errand", "To the Step", "To the Sarnhead camp", "Talk to Edda Stannard", "Say that you are Wennet's pupil", "Say you know about her eyes", "To the Step", "Hang the hood", "Give each the sense", "Give each the sense", "Turn to Hilde", "Tell Ranulf, in the Sarnmouth way", "Lay the horn".
+    Expect reached(horn_post).
+    Expect not reached(broken).
+  }
+  Spec the_step "the Step is kept by proposal" seed gobetween {
+    Play "Talk to Jory Marrow", "Ask Jory what he wants", "Say you will stand in for Wennet", "To the Sarnmouth camp", "To the Step", "Into Wennet's house", "Read the first leaf", "Read the second leaf", "Read the leaf headed", "Unfold the leaf", "Out to the Step", "To the Sarnmouth camp", "Talk to Hilde Penhallow", "Say you know whose errand", "To the Step", "To the Sarnhead camp", "Talk to Edda Stannard", "Say that you are Wennet's pupil", "Say you know about her eyes", "To the Step", "Hang the hood", "Give each the sense", "Give each the sense", "Turn to Hilde", "Tell Ranulf, in the Sarnmouth way", "Put it to them: mend both spans".
+    Expect reached(the_step).
+  }
+  Spec ferry "the spans come down when the kettle is told and the eyes are not" seed gobetween {
+    Play "Talk to Jory Marrow", "Ask Jory what he wants", "Say you will stand in for Wennet", "To the Sarnmouth camp", "To the Step", "Into Wennet's house", "Read the first leaf", "Read the second leaf", "Read the leaf headed", "Unfold the leaf", "Out to the Step", "To the Sarnmouth camp", "Talk to Hilde Penhallow", "Say you know whose errand", "To the Step", "Hang the hood", "Give each the sense", "Give each the sense", "Turn to Hilde", "Put it to them: take both spans down".
+    Expect reached(ferry).
+  }
+  Spec rail "a rail for Edda when her eyes are told" seed gobetween {
+    Play "Talk to Jory Marrow", "Ask Jory what he wants", "Say you will stand in for Wennet", "To the Sarnmouth camp", "To the Step", "Into Wennet's house", "Read the first leaf", "Read the second leaf", "Read the leaf headed", "Unfold the leaf", "Out to the Step", "To the Sarnhead camp", "Talk to Edda Stannard", "Say that you are Wennet's pupil", "Say you know about her eyes", "To the Step", "Hang the hood", "Give each the sense", "Give each the sense", "Tell Ranulf, in the Sarnmouth way", "Put it to them: mend the bridge, flush".
+    Expect reached(rail).
+  }
+  Spec smooth "courtesies all the way agree to a bridge nobody meant" seed gobetween {
+    Play "Talk to Jory Marrow", "Ask Jory what he wants", "Say you will stand in for Wennet", "To the Sarnmouth camp", "To the Step", "Hang the hood", "Give each a courtesy", "Give each a courtesy", "Put it to them: mend the bridge, flush".
+    Expect reached(smooth).
+  }
+  Spec broken "word for word breaks the parley" seed gobetween {
+    Play "Talk to Jory Marrow", "Ask Jory what he wants", "Say you will stand in for Wennet", "To the Sarnmouth camp", "To the Step", "Hang the hood", "Give each their words", "Give each their words".
+    Expect reached(broken).
+  }
+  Spec hood "lifting the hood ends it kindly" seed gobetween {
+    Play "Talk to Jory Marrow", "Ask Jory what he wants", "Say you will stand in for Wennet", "To the Sarnmouth camp", "To the Step", "Hang the hood", "Lift the hood".
+    Expect reached(hood_lifted).
+  }
+  Spec stolen_words "carrying without leave is possible and is remembered" seed gobetween {
+    Play "Talk to Jory Marrow", "Ask Jory what he wants", "Say you will stand in for Wennet", "To the Sarnmouth camp", "To the Step", "Into Wennet's house", "Read the first leaf", "Read the second leaf", "Read the leaf headed", "Unfold the leaf", "Out to the Step", "Hang the hood", "Give each the sense", "Give each the sense", "Tell the Step what the kettle was for", "Tell Ranulf that Edda cannot see the Step", "Put it to them: mend both spans".
+    Expect reached(the_step).
+    Expect eddaBetrayed(party).
+    Expect hildeBetrayed(party).
+  }
+  Spec guessing "without the book a guess can fail" seed gobetween {
+    Play "Talk to Jory Marrow", "Ask Jory what he wants", "Say you will stand in for Wennet", "To the Sarnmouth camp", "To the Step", "Hang the hood".
+    Roll fail.
+    Play "Trust your ear".
+    Expect chill(party) >= 1.
+  }
+  Spec refusals "unprepared proposals are refused, and each refusal costs the Step something" seed gobetween {
+    Play "Talk to Jory Marrow", "Ask Jory what he wants", "Say you will stand in for Wennet", "Ask how the two banks speak", "Ask what happened to the reeve's boy", "To the Sarnmouth camp", "To the Step", "Into Wennet's house", "Read the first leaf", "Read the second leaf", "Out to the Step", "Hang the hood", "Give each the sense", "Give each the sense", "Put it to them: take both spans down", "Put it to them: mend the bridge, flush".
+    Expect chill(party) == 2.
+    Expect parleyRound(party) == 3.
+  }
+  Spec nights "Ranulf's nights on the Step are known and carried" seed gobetween {
+    Play "Talk to Jory Marrow", "Ask Jory what he wants", "Say you will stand in for Wennet", "Ask what happened to the reeve's boy", "To the Sarnmouth camp", "To the Step", "Into Wennet's house", "Read the first leaf", "Read the second leaf", "Out to the Step", "To the Sarnmouth camp", "Talk to Ranulf Penhallow", "Ask whether he walks out", "Take your leave", "^To the Step", "Hang the hood", "Give each the sense", "Give each the sense", "Tell Edda that the reeve comes out".
+    Expect knows(party, ranulf_nights).
+  }
+  Spec edda_finds_you "Edda knows by the wool, and keeps it" seed gobetween {
+    Play "Talk to Jory Marrow", "Ask Jory what he wants", "Say you will stand in for Wennet", "To the Sarnmouth camp", "To the Step", "To the Sarnhead camp", "Talk to Edda Stannard", "Say that you are Wennet's pupil".
+    Expect eddaKnows(party).
+  }
+}
