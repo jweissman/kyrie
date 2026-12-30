@@ -66,6 +66,15 @@ export class FeatureCoverage {
         }
       } catch { /* A dynamic table is not a quasi-static declaration; the ordinary parser leaves it unproved. */ }
     }
+    // A table kept in a const above, each row beginning with a literal word, under a name that takes that word alone.
+    for (const m of text.matchAll(/it\.each\((\w+)\)\(\s*(['"`])((?:\\.|(?!\2).)*)\2/g)) {
+      const table = new RegExp(`const ${m[1]}\\b[^\\n]*= \\[\\n([\\s\\S]*?)\\n\\s*\\];`).exec(text)?.[1];
+      if (!table || m[3]!.split(/%[idsfp]/).length !== 2) { continue; }
+      for (const row of table.matchAll(/^\s*\[(['"])((?:\\.|(?!\1).)*)\1,/gm)) {
+        const words = m[3]!.replace(/\\(.)/g, '$1').replace('%s', () => row[2]!);
+        out.push({ call: 'it', how: 'it', words });
+      }
+    }
     // CI turns on these two lanes explicitly. Recognize their suite names without treating an
     // arbitrary skipIf condition as a proof or changing a test's own skip status.
     const lane = String.raw`\.skipIf\(\s*!process\.env\.KYRIE_(?:BROWSER|IMAGES)\s*\)`;
@@ -90,9 +99,14 @@ export class FeatureCoverage {
     return new Map(Object.entries(kept.results).map(([k, v]) => [k, v.result]));
   }
   static key(s: Scenario): string { return `${s.spec}\u0000${FeatureFiles.named(s)}`; }
-  // Why a met scenario's proof does not hold, or undefined where it holds.
+  // Why a met scenario's proof does not hold, the first of them that does not, or undefined where each holds.
   static broken(root: string, s: Scenario, ctx: { quarantine: Set<string>; runs: Map<string, string> }):
   string | undefined {
+    return FeatureFiles.proofs(s).map(p => this.unproved(root, p, ctx)).find(why => why);
+  }
+  private static unproved(root: string, s: Scenario, ctx: { quarantine: Set<string>; runs: Map<string, string> }):
+  string | undefined {
+    if (!s.test) { return `no Test named in ${s.spec}`; }
     const d = this.declared(root, s.spec!);
     if (!d) { return `no spec ${s.spec}`; }
     if (ctx.quarantine.has(s.spec!)) { return `${s.spec} is quarantined`; }

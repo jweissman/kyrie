@@ -9,7 +9,8 @@ import { FeatureFiles, type FeatureFile, type Scenario } from './file';
 // (failed, or matched no test: renamed or retired), and each wanted scenario pending, never run. Each run is kept in
 // node_modules/.cache/kyrie-features/runs.json, for the instruments to say what failed when it was last run here.
 export type Result = 'pass' | 'fail' | 'pending';
-export interface Ran { file: string; capability: string; scenario: Scenario; result: Result; why?: string }
+export interface Ran { file: string; capability: string; scenario: Scenario; result: Result; why?: string;
+  proofs?: { scenario: Scenario; result: Result; why?: string }[] }
 interface Case { name: string; failed: boolean; skipped: boolean }
 
 export class FeatureRunner {
@@ -29,20 +30,33 @@ export class FeatureRunner {
     return this.times;
   }
   static run(root: string, files: FeatureFile[], record = true): Ran[] {
-    const out: Ran[] = [], bySpec = new Map<string, { file: FeatureFile; s: Scenario }[]>();
+    const out: Ran[] = [], bySpec = new Map<string, { file: FeatureFile; s: Scenario; proof: Scenario }[]>();
+    const judged = new Map<Scenario, Ran>();
     for (const file of files) {
       for (const s of file.scenarios) {
         if (!FeatureFiles.met(s)) { out.push({ file: file.path, capability: file.capability, scenario: s, result: 'pending' }); continue; }
-        bySpec.set(s.spec!, [...bySpec.get(s.spec!) ?? [], { file, s }]);
+        for (const proof of FeatureFiles.proofs(s)) {
+          bySpec.set(proof.spec!, [...bySpec.get(proof.spec!) ?? [], { file, s, proof }]);
+        }
       }
     }
     for (const [spec, of] of bySpec) {
-      const { cases, why } = this.spec(root, spec, of.map(x => x.s));
-      for (const { file, s } of of) {
-        const mine = cases.filter(c => !c.skipped && this.is(c.name, s));
+      const { cases, why } = this.spec(root, spec, of.map(x => x.proof).filter(p => p.test));
+      for (const { file, s, proof } of of) {
+        const mine = cases.filter(c => !c.skipped && !!proof.test && this.is(c.name, proof));
         const result: Result = mine.length && !mine.some(c => c.failed) ? 'pass' : 'fail';
         const said = result === 'pass' ? undefined : mine.length ? 'failed' : why ?? 'matched no test';
-        out.push({ file: file.path, capability: file.capability, scenario: s, result, ...said ? { why: said } : {} });
+        let ran = judged.get(s);
+        if (!ran) {
+          judged.set(s, ran = { file: file.path, capability: file.capability, scenario: s, result: 'pass', proofs: [] });
+          out.push(ran);
+        }
+        ran.proofs!.push({ scenario: proof, result, ...said ? { why: said } : {} });
+        // A scenario passes where each of its proofs does; of several, the ones that fail are named.
+        if (said) {
+          const one = s.earlier ? `${said}: ${proof.test ?? spec}` : said;
+          Object.assign(ran, { result, why: ran.why ? `${ran.why}; ${one}` : one });
+        }
       }
     }
     if (record) { this.record(root, out); }
@@ -97,7 +111,7 @@ export class FeatureRunner {
     const kept = existsSync(path) ? JSON.parse(readFileSync(path, 'utf8')) as { results: Record<string, unknown> }
       : { results: {} };
     const at = new Date().toISOString();
-    for (const r of ran.filter(x => x.result !== 'pending')) {
+    for (const r of ran.flatMap(x => x.proofs ?? [])) {
       kept.results[FeatureCoverage.key(r.scenario)] = { result: r.result, at, ...r.why ? { why: r.why } : {} };
     }
     writeFileSync(path, `${JSON.stringify(kept, null, 1)}\n`);

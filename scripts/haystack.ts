@@ -99,7 +99,7 @@ export class Haystack {
     const proof = this.proofs(row);
     if (format === 'json') { console.log(JSON.stringify({ ...row, kind: this.kind(row), proof }, null, 2)); return 0; }
     console.log([this.issueLine(row), `status: ${row.status}`, `source: ${row.wanted ?? RegisterTickets.bugs}`,
-      ...proof.map(p => `proof: ${p.spec} :: ${FeatureFiles.named(p)}`)].join('\n'));
+      ...proof.flatMap(FeatureFiles.proofs).map(p => `proof: ${p.spec} :: ${FeatureFiles.named(p)}`)].join('\n'));
     return 0;
   }
   static proofs(row: Row): Scenario[] {

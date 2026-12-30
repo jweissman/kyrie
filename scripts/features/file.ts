@@ -7,10 +7,13 @@ import { join } from 'node:path';
 // @deferred); the file's name is its capability's id. A line indented further than its key's continues it. Read
 // only; nothing here imports the instruments, so the register's reader can read the files too.
 export type Kind = 'defect' | 'requirement' | 'direction';
+export interface Proof { spec: string; within: string[]; test: string }
 export interface Scenario {
   title: string; tags: string[]; line: number;
   id?: string; pri?: string; kind?: Kind; deferred: boolean;
   spec?: string; within: string[]; test?: string;
+  // The proofs named before the last one, where a scenario names several; read them all with FeatureFiles.proofs.
+  earlier?: Proof[];
   fields: Record<string, string>;
 }
 export interface FeatureFile {
@@ -71,9 +74,14 @@ export class FeatureFiles {
     const keyed = /^([A-Z][a-z]+):\s*(.*)$/.exec(line);
     if (keyed && this.keys.includes(keyed[1]!) && !(field && indent > field.indent)) {
       const [key, value] = [keyed[1]!, keyed[2]!];
+      // A Spec, In or Test after a whole proof begins another. A Test alone shares the Spec and the chain before it.
+      if (['Spec', 'In', 'Test'].includes(key) && s.spec && s.test) {
+        (s.earlier ??= []).push({ spec: s.spec, within: s.within, test: s.test });
+        s.within = key === 'Test' ? [...s.within] : [];
+        delete s.test;
+      }
       if (key === 'In') { s.within.push(value); } else { s.fields[key] = value; }
-      // A second proof has a chain of its own: joined to the first's, it named a test that is not there.
-      if (key === 'Spec') { s.spec = value; s.within = []; }
+      if (key === 'Spec') { s.spec = value; }
       if (key === 'Test') { s.test = value; }
       return { key, indent };
     }
@@ -92,7 +100,13 @@ export class FeatureFiles {
     return { title, tags: [...tags], line, ...id ? { id } : {}, ...pri ? { pri } : {}, ...kind ? { kind } : {},
       deferred: tags.includes('@deferred'), within: [], fields: {} };
   }
-  static met(s: Scenario): boolean { return !!s.spec && !!s.test; }
+  static met(s: Scenario): boolean { return !!s.earlier || (!!s.spec && !!s.test); }
+  // Each proof of a met scenario, as a scenario of that proof alone, in the order written. One begun and left with no
+  // Test is among them, so that it fails and is not passed over.
+  static proofs(s: Scenario): Scenario[] {
+    const { earlier = [], ...last } = s;
+    return [...earlier.map(p => ({ ...last, ...p })), last];
+  }
   // The pattern bun test is given for a met scenario: its describes and its name, at the end of the full name.
   static pattern(s: Scenario): string {
     return `(^| )${[...s.within, s.test!].map(t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join(' ')}$`;
