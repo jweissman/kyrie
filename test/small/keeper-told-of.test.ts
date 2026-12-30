@@ -63,7 +63,9 @@ ${DeepSounds.beside({ id: 'singers', room: 'last', temperament: 'territorial', h
   };
   const gold = (t: Tiny) => t.gold.map(a => a.label);
   it('is told at the way in to its hall, which is no gold for a company the fight is beyond', async () => {
-    const { t, row } = await at(8), said = t.glance.continuance!.said!;
+    // Of the tenth level: such four beat it one time in twenty, and one of the eighth one time in four, which is only
+    // "could be lost".
+    const { t, row } = await at(10), said = t.glance.continuance!.said!;
     expect(row?.marks?.[0]).toMatchObject({ kind: 'fight', danger: 'deadly', ask: true, kept: 'never',
       said: expect.stringMatching(/^beyond you: By the sound of it, what is in there is more than you can take\.$/) });
     // Told by its sound, and not by its name, which nobody there has met with.

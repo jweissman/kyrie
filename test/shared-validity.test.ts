@@ -46,6 +46,6 @@ describe('a shared declaration checked beside a module', () => {
       queries: rules.flatMap(r => r.queries), initial: rules.flatMap(r => r.initial), actions: [],
       rules: [], observations: [], objectives: [], pursuits: [] };
     expect(() => new ModuleCompiler(RuntimeCapabilities.signatures).validate(joined))
-      .toThrow(/Invalid argument (pole|minor_healing_potion|dimensional_lock) in (needs|roomKeeps|distinct)\(/);
+      .toThrow(/Invalid argument (pole|minor_healing_potion|\w+_lock|dispel_magic) in (needs|roomKeeps|distinct)\(/);
   });
 });

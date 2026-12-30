@@ -182,7 +182,7 @@ export class EncyclopediaLinks {
     // of the spell that lays it (Slow): the technique's, the spell's.
     const techniques = of.filter(id => id.startsWith('ability:'));
     const gifts = of.filter(id => id.startsWith('trait:') || id.startsWith('condition:'));
-    // A gift helps with a skill (Confessor: "+2 on Insight and Persuasion checks"), sooner than with what shares its name.
+    // A gift helps with a skill (Confessor: "+2 on Insight and Persuasion checks") sooner than with its namesakes.
     const skills = unit.self?.startsWith('trait:') ? of.filter(id => id.startsWith('skill:')) : [];
     if (skills.length === 1 && of.length > 1) { return skills[0]!; }
     const one = techniques.length && techniques.length + gifts.length === of.length ? techniques : of;

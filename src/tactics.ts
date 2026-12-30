@@ -166,8 +166,8 @@ export class Tactics {
     if (!harm.length || ability.effects.some(e => e.kind === 'attack')) { return 0; }
     const power = Math.min(1, harm.reduce((n, e) => n + Tactics.fells(ability, e, known, target.hp)
       * AbilityUse.touchChance(e, actor, target), 0));
-    // A cure burns the undead at a touch (the SRD's), and is laid on them only where it does more than the blow: a cleric
-    // under the first town had touched two ghouls for one point apiece, turn after turn, with her mace in her hand.
+    // A cure burns the undead at a touch (the SRD's), and is laid on them only where it does more than the blow: a
+    // cleric under the first town had touched two ghouls for one point apiece, turn after turn, her mace in her hand.
     if (power <= known.blow(target) && harm.every(e => e.targetTrait === 'undead')
       && ability.effects.some(e => e.kind === 'heal')) { return -20; }
     return Math.max(0, Math.floor(10 * (power - known.blow(target))));

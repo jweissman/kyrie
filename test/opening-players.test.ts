@@ -333,9 +333,9 @@ describe("the oubliette's knot", () => {
     resolved(j);
     expect(broken).toEqual([]);
   }, 60000);
-  // Lives by their own dice: he comes off worse to one of these three (the first of them today; on the SRD's blows,
-  // OR-11018, no longer to a dwarf warrior), and the better of a human, whom he drops back under his grate, with the
-  // drain left to try.
+  // Lives by their own dice: of these he comes off worse to one, and the better of another, whom he drops back under
+  // his grate, with the drain left to try (since DR-608 no more the human warrior, once
+  // named here as the loser).
   it('meets Kell\'s knife where the ruse misses: tied with his grate open, or the company back under it', async () => {
     const missed = async (j: Journey, broken: string[]) => {
       await played(j, [...lit, 'Bank the fire'], broken);
@@ -343,12 +343,14 @@ describe("the oubliette's knot", () => {
       await played(j, [['Take Kell as he steps off the ladder', 'fail']], broken);
       return j.holds('captured', 'party', 'oubliette__kell');
     };
-    const broken: string[] = [], lost = await begin();
-    let won = await begin('dwarf/cleric/Aud'), tied = await missed(won, broken);
-    for (const as of ['lizardfolk/warrior/Aud', 'dwarf/warrior/Aud']) {
-      if (!tied) { won = await begin(as); tied = await missed(won, broken); }
+    const broken: string[] = [];
+    let won: Journey | undefined, lost: Journey | undefined;
+    for (const as of ['human/warrior/Aud', 'human/mage/Aud', 'dwarf/cleric/Aud', 'human/thief/Aud', 'dwarf/warrior/Aud']) {
+      if (won && lost) { break; }
+      const j = await begin(as);
+      if (await missed(j, broken)) { won ??= j; } else { lost ??= j; }
     }
-    expect([tied, await missed(lost, broken)]).toEqual([true, false]);
+    if (!won || !lost) { throw new Error(`Kell ${won ? 'beaten' : 'the better'} every time`); }
     await played(won, ['To the wheel cellar'], broken);
     expect(at(won, 'party')).toBe('region__s1_oubliette_cellar');
     expect([lost.takes('To the wheel cellar'), lost.offers('Bank the fire'), lost.offers('Swim the drain')])

@@ -25,8 +25,10 @@ describe('the book apart\'s links', () => {
     expect([...new Set([...read.values()].flatMap(r => [...r]))].filter(id => !alone.has(`${id}.html`))).toEqual([]);
   });
   // What a press loads (OR-12419): one spell had been read out of its chapter, 1.1 MB and 18,732 elements to show 86.
+  // A calling's own table of twenty levels names what each brings since DR-608, and has some four thousand more.
   it('gives a pressed link the entry alone, never its chapter', () => {
-    const over = [...alone].filter(([, p]) => p.length > 24000 || p.match(/<article /g)?.length !== 1 || p.includes('id="book"'));
+    const over = [...alone].filter(([f, p]) => p.length > (f.startsWith('class-') ? 28000 : 24000)
+      || p.match(/<article /g)?.length !== 1 || p.includes('id="book"'));
     expect(over.map(([f, p]) => [f, p.length])).toEqual([]);
     const all = [...alone.values()].map(p => p.length).sort((a, b) => a - b);
     expect(all[all.length >> 1]).toBeLessThan(6000);

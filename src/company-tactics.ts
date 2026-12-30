@@ -25,8 +25,8 @@ export class CompanyTactics {
   // What harms a foe, laid on one of its own side, is no attack: a cure's touch burns the undead (the SRD's), and a
   // cleric told to strike had spent her slot on a friend.
   private attacks(command: Command, state: BattleState): boolean {
-    const team = (id: string) => state.combatants.find(f => f.id === id)?.team;
-    const ours = command.target !== undefined && team(command.target) === team(command.actor);
+    const [actor, target] = [command.actor, command.target].map(id => state.combatants.find(f => f.id === id));
+    const ours = !!target && target.team === actor?.team;
     return !!this.kit.get(command.ability)?.effects.some(e => ['attack', 'damage', 'drain'].includes(e.kind)
       && !(ours && e.target === 'enemy'));
   }
