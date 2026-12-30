@@ -146,8 +146,9 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 ## Next to land
 
 - **A trader who turns a company away is won round and sold to** (OR-13800), and a lantern bought before torches. Held: with
-  them in, led lives meet 2.5 towns and sites in their hundred moves, and 3 is the floor. One life of sixteen now sells what
-  it found and comes to the wood a move too late.
+  them in, led lives meet 2.5 towns and sites in their hundred moves, and 3 is the floor. The one life that tips it can sell
+  what it finds now, and stays with the dungeon, going deeper, where it had left for the mill and the wood. How deep lives
+  come is to be read beside how many places they meet.
 - **The first press after a new life opens, sooner** (OR-7850): it waits 1.3 to 2.5 seconds on what is taken up behind the
   page. A way to make a wait with no aim some 5 ms quicker was built and left out (OR-13587): it asked a thousand lines
   for what nobody would feel.
