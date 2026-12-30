@@ -92,9 +92,11 @@ export class AimSuccession {
   // the aim to bring that up lay unfollowed among the town's, and the gold stopped for ten presses). Not in the town
   // whose word to an adventure is held: which of the two is the player's to choose, and the page offers the word first
   // (Undertakings.rank). Her errand done at the shrine, a mage of four hit points had been sent on so for the bane the
-  // writing told of, back down the barrow, and died there (OR-8125).
+  // writing told of, back down the barrow, and died there (OR-8125). Where what it taught is itself the way to an
+  // adventure, it is the word's own aim, and is gone on with, in the town's own wood as anywhere (OR-13724).
   private static opened(this: void, campaign: CampaignView, { aim, arisen, held }: AimGone): Objective | undefined {
-    return AimSuccession.told(campaign, held) ? undefined : Undertakings.opened(campaign, aim, arisen);
+    const next = Undertakings.opened(campaign, aim, arisen);
+    return next && (RegionIds.leadTo(next.id) || !AimSuccession.told(campaign, held)) ? next : undefined;
   }
   // A story's next part past the edge of the hex, told of and not held before the map is had (Processes.past,
   // OR-11254): the one other aim of it still held, meanwhile, where none set aside waits. The sea-gate wound shut and

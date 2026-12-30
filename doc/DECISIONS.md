@@ -4455,6 +4455,20 @@ The World builder's call, which can be taken back, from three stories of the fir
 Source: asks/2026-12-29-conservation-of-detail.md; doc/design/2026-12-30-three-stories-one-cast.md. Adds to: DR-585, DR-593.
 Capability: II-world/adventures.feature. Rows: OR-13623, OR-13720.
 
+### DR-617 · A story of the first village leads out of it, by what was done in it · 2026-12-30 · active
+
+The World builder's call, which can be taken back, after three stories at home kept led lives at home.
+
+- **What a village's story ends in shows a way further out,** to somewhere the town leads already. Nobody asks the company
+  to go: something it did is what tells it of the place, and what it is told is so when it gets there.
+- **Its aims follow one after another** (`Objective … after`), so that a company that takes it up is led to that end.
+- **It is judged by the two readings that saw it:** the towns and sites that led lives meet, and whether any comes into an
+  adventure. Neither floor is lowered for a story.
+- **The trade-off:** the first adventure of a country can now be come to without the person who knew of it being asked.
+
+Source: asks/2026-12-30-beta-to-gamma.md; doc/design/2026-12-30-three-stories-one-cast.md. Adds to: DR-616, DR-627.
+Capability: II-world/adventures.feature. Rows: OR-13720, OR-13724.
+
 ### DR-610 · The title's company is drawn by a kind, hue among them, and a company is composed by its figures wherever it stands · 2026-12-29 · active
 
 The owner: "why not have a character spread organized by atlas colors, or just in hue order?", "the transparency looks a

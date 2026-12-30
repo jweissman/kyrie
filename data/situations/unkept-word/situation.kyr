@@ -4,6 +4,9 @@ Module unkept_word "The word not kept" {
   Place home "the forge" is room.
   Place green "the green" is room outdoors.
   Place far "the stones" is room outdoors.
+  // And where a light set there is answered, further out than the village goes; that it is, is the country's fact.
+  Place out "the wayside" is room outdoors.
+  Entity answered: fact "a light answered".
   Entity giver: group "whoever gave their word".
   Entity owed: group "whoever it was given to".
   Entity hearer: group "whoever heard it given".
@@ -22,6 +25,8 @@ Module unkept_word "The word not kept" {
   // Called to from there, a company that has never been in the forge is told where they are (services.kyr's toldWhere).
   Rule hails_over when at(party, green) and would_ask() says "{giver} calls to you from the forge. 'Twice you have gone down there, and twice you have come home. I have something to ask you.'" said by giver teaches hailed { Assert toldWhere(party, giver, home). }
   Objective hear when knows(party, hailed) and stillOwed(word) and able(giver) until knows(party, word) toward giver "Hear what {giver} has to ask.".
+  // The question put, the answer is what is next, and then the going.
+  Objective answer after hear when knows(party, word) and stillOwed(word) and able(giver) and keeps(giver, lantern) until willGo(giver) toward giver "Tell {giver} whether you will take the lantern.".
   Topic asks with giver "{giver} asks something of you" when addressed(giver, actor) and knows(actor, hailed) and stillOwed(word) and keeps(giver, lantern) once {
     Says "'When {owed}'s mother went out to the stones, I had promised to go with her,' says {giver}. 'She went alone. I had made this lantern for the walk. Will you set it down there for me?'".
     On discuss { Assert knows(actor, word). }
@@ -36,7 +41,7 @@ Module unkept_word "The word not kept" {
   }
 
   // ── Made good ──────────────────────────────────────────────────────────────────────────────────────────────────
-  Objective carry when carries(party, lantern) and stillOwed(word) until lightAt(far) toward far "Light {giver}'s lantern at the stones.".
+  Objective carry after answer when carries(party, lantern) and stillOwed(word) until lightAt(far) toward far "Light {giver}'s lantern at the stones.".
   Action set_light "Light {giver}'s lantern and leave it here" at far {
     Requires carries(actor, lantern) and not lightAt(far).
     Time 5 minutes.
@@ -44,6 +49,9 @@ Module unkept_word "The word not kept" {
     Result "You set the lantern on the lowest stone and light it. There is a wind, and the flame does not move.".
   }
   Observe burning at far as fixture when lightAt(far) "A lantern burns on the lowest stone.".
+  // By its light there are words to be read, and what they say is so: the company's reason to go on from there.
+  Rule reads when at(party, far) and lightAt(far) and not knows(party, answered) says "By the lantern's light there are words to be read, cut low in the stone: a light here is answered at {out}." teaches answered { }
+  Observe answer_lit at out as fixture when lightAt(far) "A lamp burns on a stone by the wayside. Somebody lit it after the lantern was lit.".
   // Told that it was theirs to do, they go themselves as it gets dark, and are there two nights unless the company
   // brings them home. Any other story that wants them finds them gone.
   Rule sets_out heard near giver when willGo(giver) and dark() and at(giver, home) and able(giver) and stillOwed(word) and not addressed(giver, party) says "{giver} takes the lantern down, lights it, and goes out alone into the dark." {
@@ -93,7 +101,7 @@ Module unkept_word "The word not kept" {
   // And whoever gave it, unasked, when the company next comes by.
   Rule thanks heard near giver when by_lantern() and not stillOwed(word) and together(giver, party) and to_be_had(giver) and able(owed) once says "'{owed} saw the light, and came and knocked,' says {giver}. 'We had not spoken for three years.'" said by giver { Assert grateful(giver, party). Increase standingWith(giver, party) by 2. }
   Rule thanks_late heard near giver when by_lantern() and not stillOwed(word) and together(giver, party) and to_be_had(giver) and not able(owed) once says "'{owed} is not here to see it,' says {giver}. 'It was still worth lighting.'" said by giver { Assert grateful(giver, party). Increase standingWith(giver, party) by 1. }
-  Rule went heard near giver when wentAlone(giver) and at(giver, home) and together(giver, party) and to_be_had(giver) once says "'I went,' says {giver}. 'It is not so far. It was never so far.'" said by giver { }
+  Rule went heard near giver when wentAlone(giver) and at(giver, home) and together(giver, party) and to_be_had(giver) once says "'I went,' says {giver}. 'It is not so far. And a light there is answered, at {out}. I saw it.'" said by giver teaches answered { }
   Rule freed heard near giver when let_go() and knows(party, hailed) and together(giver, party) and to_be_had(giver) once says "'She never knocked for me,' says {giver}. 'Three years I have thought that I slept through it.'" said by giver { Assert grateful(giver, party). Increase standingWith(giver, party) by 1. }
   Milestone made_good "saw a promise made good" worth 50 when by_lantern() and not stillOwed(word).
   Goal false.

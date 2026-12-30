@@ -454,6 +454,8 @@
 // the lead's way in reached. Found without the lead too (OR-9520): a waymark at {host}, noticed by the company's watch,
 // once it has been back at the board's house ({t}_due) and until the track is known. One at a time a place: each once
 // the way in before it off that same place has been reached ({hostafter}), whichever the town leads to meanwhile.
+// {shown}: the first one's, that a light at the stones is answered there, which leads to it as well (village.kyrt's
+// promise).
 --- returnlead
   Relation {id}_led(group).
   Entity {id}_seen: fact {!seen}.
@@ -463,7 +465,7 @@
     Says {!says}.
     On discuss { Assert knows(actor, {beyond}). Assert knows(actor, {way}_known). Assert {id}_led(actor). }
   }
-  Objective {id}_aim when {id}_led(party) and not {reached} toward {way} {!aim}.
+  Objective {id}_aim when ({id}_led(party){shown}) and not {reached} toward {way} {!aim}.
   Place {way} {!wayname} is room within {t}_wood outdoors.
   Passage {way}_track {!track} is path between {host} and {way} taking 30 minutes hidden until {way}_known.
   Entity {way}_known: fact {!wayfact}.

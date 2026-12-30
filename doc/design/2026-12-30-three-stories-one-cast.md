@@ -35,10 +35,31 @@ out to the wood again, inside the first hex. What each story does with the promi
 - **The glass room:** the healer pays two coin for a drawing. Once the two are speaking they buy it together, for four.
 - **The bell:** when the healer understands why the bell was in her mother's pocket, she sees that nobody was woken, and lets
   the smith off. The promise can so be ended without the lantern.
-- **Her own** (`unkept-word`): the lantern lit at the stones, seen from the village after dark. The healer knocks at the
-  forge, and all three speak of it otherwise. The smith is grateful, and her prices fall.
+- **Her own** (`unkept-word`): the lantern lit at the stones, and answered from further off (below). It is seen
+  from the village after dark. The healer knocks at the forge, and all three speak of it otherwise. The smith is grateful,
+  and her prices fall.
 
 None of the four asks which story the promise is of. They ask `owesWord(who, to whom)` or `standsOwing(who)`.
+
+## Out of the village
+
+With the stories in and nothing leading on from them, On demand read led lives as meeting two towns or sites where three
+is kept, and none of four on s0 came into an adventure (run 52808037211). In three lives the smith's question took the
+place of the row that had sent them to the wood. Five of sixteen went to hear her. Once she had asked, that aim was over and
+nothing followed it, and two of the five lit her lantern. A fourth life missed the wood by the fall of its fights.
+
+- **Her question is one thread to its end.** To hear her, to answer her and to light the lantern follow one after another
+  (`Objective … after`), so that a company that takes the lantern is led to the wood with it.
+- **The light is answered.** By it there are words to be read, cut low in the stone: a light here is answered at the way in
+  to the first adventure the town leads to. The track there is known from then, and is the company's aim. A lamp burns at
+  the wayside when it gets there. If the smith went herself, she saw it answered, and says so.
+- **It adds no errand.** The town led there already, once somebody had been asked about it, and that aim to ask is over.
+
+It cost one place and one fact bound to her story, three rules, one thing seen, one aim, and six sentences; and one
+change to what is followed next. A way to an adventure that an aim's own end tells of is followed in the town too,
+where no other aim that it opens is (OR-8125). The bell's story and the bushel's lead no further than they did. If the
+healer lets her off over the bell, no light is lit and nothing leads out. A company that has been to that way in
+already is led nowhere new.
 
 ## When somebody is taken away
 

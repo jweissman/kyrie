@@ -126,7 +126,8 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 
 - **Three stories of the first village over one cast,** the smith's (OR-13623), built and held back: with them in, nine of
   sixteen led lives never left the village and what lies under it, and none on one country came to any adventure further
-  off. They land once they lead the company out.
+  off. They now lead the company out: the smith's lantern, lit at the stones, is answered at the way in to the first
+  adventure the town leads to (OR-13724). They land once the two readings that were red pass with them in.
 - **The dancer, alone,** the Friday slice of 1 January (OR-13402).
 - **The first press after a new life opens, sooner** (OR-7850): it waits 1.3 to 2.5 seconds on what is taken up behind the
   page. A way to make a wait with no aim some 5 ms quicker was built and left out (OR-13587): it asked a thousand lines

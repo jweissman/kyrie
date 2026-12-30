@@ -8,6 +8,7 @@ import { SettlementWriter } from './settlement-writer';
 import { Foundings } from './founding';
 import { FamilyNames } from '../canon/family-names';
 import { StoryPeople } from './story-people';
+import type { FirstLead } from './region-gates';
 import type { Region, Settlement } from './region-writer';
 import { DeepWrong } from './deep/deep-wrong';
 
@@ -61,9 +62,11 @@ export class Village {
   }
   // Its smith, as the founder's bushel has the ninth farm: none in a village written without one (TinyCrypt).
   private static ninth(t: string): string { return ` ninth bound to ${t}_smith. forge bound to ${t}_smithy.`; }
-  // What its smith once promised its healer, read by its other stories ({w}: the deep's first room, under the stones).
-  static promise(s: Settlement, w: string): string[] {
-    return KyrTemplates.group(this.template, 'promise', { t: s.id, w }, 'village promise');
+  // What its smith once promised its healer, read by its other stories ({w}: the deep's first room, under the stones);
+  // and the first adventure the town leads to, where a light at the stones is answered (RegionGates.first): with none,
+  // no promise was made.
+  static promise(s: Settlement, w: string, first?: FirstLead): string[] {
+    return first ? KyrTemplates.group(this.template, 'promise', { t: s.id, w, ...first }, 'village promise') : [];
   }
   // Who waits on the ledge past its broken wall (data/generation/town/below.kyrt).
   static ledge(s: Settlement): string { return `${s.id}_ud_waiting`; }

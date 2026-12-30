@@ -11,6 +11,9 @@ import { RegionBorders } from './region-borders';
 import { SettlementWriter } from './settlement-writer';
 import { ModuleSource, type Entity } from './kyr-values';
 
+// The first adventure a town leads to: its lead's id, its way in, and the track there as it is told (as Kyr).
+export interface FirstLead { id: string; way: string; track: string }
+
 // The ways into a country's provinces (see Provinces), written as a march is (RegionBorders) but inside the country:
 // a stretch of its land at the way in, the place the road comes to, the road to it from the nearest town, what is
 // seen there, and what the folk of every town say of the province when asked, which puts the way in on the map.
@@ -77,13 +80,25 @@ export class RegionGates {
         seen: q(lead.seen.replaceAll('{heart}', heart).replaceAll('{house}', house).replaceAll('{who}', `{${who}}`)), title: q(`Ask {${who}} about ${lead.about}`),
         standing: SettlementWriter.standing(region, s, lead.ask), about: lead.about,
         says: q(lead.says.replaceAll('{who}', `{${who}}`)), aim: q(this.aim(country, host, p.name)),
-        way, host, reached: this.reached(p, 'party'), reachedby: this.reached(p, 'actor'), wayname: q(`the way to ${p.name}`),
+        way, host, shown: i ? '' : ` or knows(party, ${t}_answered)`, reached: this.reached(p, 'party'), reachedby: this.reached(p, 'actor'), wayname: q(`the way to ${p.name}`),
         track: q(`the ${country.side} track toward ${p.name}`),
-        wayfact: q(`A track goes ${country.side} from {${host}}, toward ${p.name}.`),
+        wayfact: q(this.track(t, p)),
         waymark: q(`A waymark lies fallen where a track goes off ${country.side}. Its arm reads: ${p.name}.`),
         wayscene: q(`The track goes on ${country.side} into ${p.name}.`) },
       'town leads');
     });
+  }
+  // The first of them, for what leads there of itself: its lead, what is heard of its country, and its way in
+  // (Village.promise); none, where the town leads nowhere.
+  static first(region: Region, s: Settlement): FirstLead | undefined {
+    const [p] = this.led(region, s);
+    return p && { id: `${Provinces.room(p.country)}_lead`, way: Provinces.way(p.country),
+      track: JSON.stringify(this.track(s.id, p)) };
+  }
+  // What is told of the track to a province's way in: which way it goes, and off what open place.
+  private static track(t: string, p: Province): string {
+    const country = Provinces.country(p.country);
+    return `A track goes ${country.side} from {${t}_wood_${this.host(country)}}, toward ${p.name}.`;
   }
   // The aim a lead gives (OR-9540): its track from the open place it leaves, in the world's own words, never a road
   // across the map.
