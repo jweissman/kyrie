@@ -50,8 +50,8 @@ export class DeepRooms {
         name: this.q(this.called(kind, at.purpose)), kind })),
       ...(c.treasure?.stones ?? []).flatMap((g, n) => this.section('stone', { room: r.id, n: String(n), kind: g.kind,
         name: this.q(g.name), type: g.type, worth: String(g.worth), text: this.q(g.text) })),
-      ...c.treasure?.coin && DeepPlacement.coined.has(c.guide) 
-        ? this.coins(r.id, c.treasure.coin, { key, ...hoard ? { pairs: [hoard] } : {} }) : [],
+      ...DeepPlacement.coin(c)
+        ? this.coins(r.id, DeepPlacement.coin(c), { key, ...hoard ? { pairs: [hoard] } : {} }) : [],
       ...c.special ? this.camp(r.id, { level: r.level, purpose: at.purpose, first: at.first === r.id }) : [],
       ...c.special ? this.left(r, key) : []];
   }
@@ -102,7 +102,7 @@ export class DeepRooms {
     const hoards = new Set(this.hoards), devices = new Set(at.purpose.devices ?? []), dealt: DealtRooms = new Map();
     for (const c of content) {
       const key = `${at.key}:${c.room.id}`, d = new Draw(`${key}:device`), kinds = at.purpose.devices ?? [];
-      const coin = !!c.treasure?.coin && DeepPlacement.coined.has(c.guide);
+      const coin = DeepPlacement.coin(c) > 0;
       const hoard = coin ? this.untold(this.hoards, hoards, new Draw(`${key}:coins`)) : undefined;
       const device = c.dwellers && kinds.length && d.chance(0.2) ? this.untold(kinds, devices, d) : undefined;
       if (!hoards.size) { this.hoards.forEach(h => hoards.add(h)); }

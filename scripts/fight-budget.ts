@@ -17,9 +17,10 @@ import type { Band } from './novice-country';
 // the day. The company is the one who plays and the companion waiting on the ledge above the barrow (Lambert, the
 // first dungeon's hire), raised together to the level read, whole; each band is fought to its end by the game's own
 // tactics (NoviceFights' stand), over seeded trials. Per band: the reckoning said before it (DangerSense), the median
-// rounds, the median hits the company took, the median share of its hit points lost, in how many trials anyone fell,
-// and in how many it won; and the share lost by a company that only presses Attack (NoviceFights' plain), since the
-// game's tactics turn every blow that is gathered, and a captain who fells whoever does not had read as costing nothing
+// rounds, the median hits the company took, the median share of its hit points it cost (lost, and mended in the fight
+// by what is had once until a rest), in how many trials anyone fell, and in how many it won; and the share lost by a
+// company that only presses Attack (NoviceFights' plain), since the game's tactics turn every blow that is gathered,
+// and a captain who fells whoever does not had read as costing nothing
 // (OR-12301). The bands: the oubliette's race rats and Morrow (the opening's), the woods' wolves and boar,
 // and the barrow's first two levels (the passage-grave, the halls).
 // The country is s0's, whose first dungeon is a barrow, unless others are asked for: theirs may be the old workings,
@@ -35,6 +36,8 @@ export class FightBudget {
   static readonly callings: Record<string, string> = { warrior: 'human/warrior/Wenna', thief: 'human/thief/Haze',
     mage: 'elf/mage/Ilse/scholar', cleric: 'human/cleric/Aude', monk: 'human/monk/Osk' };
   static readonly hire = 'region__s1_ud_waiting';
+  // The Company's own two who stand in the deep to be taken on, and are no band of its dwellers (OR-13662).
+  static readonly hands: ReadonlySet<string> = new Set([this.hire, 'region__s1_cohand', 'region__s1_veteran']);
   // The bands read outside the barrow, by id, with the depth said of them.
   static readonly outside: readonly (readonly [string, string])[] = [['oubliette__rats', 'oubliette'],
     ['oubliette__captain', 'oubliette'], ['region__s3_th_wolves', 'woods'], ['region__s1_wood_boar', 'woods']];
@@ -71,7 +74,7 @@ export class FightBudget {
     const second = new Set(world.relates('beside') ? world.related('beside').map(r => r.args[0]!) : []);
     for (const r of world.related('at')) {
       const level = levels.find(([p]) => r.args[1]!.startsWith(p)), id = r.args[0]!;
-      if (!level || !members.has(id) || second.has(id) || id === begun.playerActor || id === this.hire) { continue; }
+      if (!level || !members.has(id) || second.has(id) || id === begun.playerActor || this.hands.has(id)) { continue; }
       out.push(this.band(begun, members, { id: r.args[0]!, where: r.args[1]!, depth: level[1] }));
     }
     return out;
@@ -120,13 +123,19 @@ export class FightBudget {
       rounds.push(told.filter(x => x.type === 'initiative').length);
       hits.push(told.filter(x => x.type === 'damage' && ours.has(x.target) && x.amount > 0).length);
       const left = battle.state.combatants.filter(f => ours.has(f.id)).reduce((n, f) => n + Math.max(0, f.hp), 0);
-      shares.push(1 - left / whole);
+      shares.push(1 - (left - this.mended(told, ours)) / whole);
       if (battle.state.combatants.some(f => ours.has(f.id) && f.hp <= 0)) { fell++; }
       const end = told.find(x => x.type === 'end');
       if (battle.state.outcome === 'fighters' || (battle.state.outcome === 'escaped' && end?.type === 'end'
         && end.fled?.team === 'goblins')) { won++; }
     }
     return { rounds, hits, shares, fell, won };
+  }
+  // The hit points the company was given back in a fight, by what is had once until a rest (a second wind, a prayer, a
+  // draught): the day is that much the poorer, whatever it stands at when the fight is done. The robbers' captain of
+  // s0 had read as costing nothing, 27 dealt and 14 of them mended by two second winds spent (OR-13662).
+  static mended(told: readonly CombatEvent[], ours: ReadonlySet<string>): number {
+    return told.reduce((n, x) => n + (x.type === 'heal' && ours.has(x.target) ? x.amount : 0), 0);
   }
   // The countries with no origins to begin by, and no oubliette: a life there begins on the first town's green.
   static readonly plain = new Set(['iscoed']);

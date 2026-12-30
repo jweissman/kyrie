@@ -13,6 +13,10 @@ import { WorldGrid } from '../src/world/world-grid';
 // new Kyr among the stages, said. 21 November: A 5.4-5.8 s and B 0.4 s here once a new world has been parsed before
 // in the process (5.8-6.3 s before declarations were kept, DeclarationParses), parse 1.0 s of it; the budget is
 // what a CI runner takes, with room, until AX-04's three seconds are reached.
+// The worlds are the same two each time: nothing is kept from one process to the next, so that a seed this one has not
+// drawn is new to it. Drawn by the clock until 30 December, the count of new texts fell anywhere from 69 to 80 by the
+// world alone, and the night was red at 80 with nothing changed. How much is parsed is held beside how many: some
+// seventy small texts of 32 to 50 KB in all, where the fifty-odd of November were 1.5 MB.
 class Warm {
   static readonly budget = process.env.CI ? { a: 16000, b: 2500 } : { a: 10000, b: 1500 };
   static readonly party = [{ name: 'Mira', raceId: 'human', classId: 'warrior' }];
@@ -29,7 +33,7 @@ class Warm {
 
 describe('a new world, warm', () => {
   it('starts within its budget, its new Kyr parsed among the stages', async () => {
-    const tag = `warm${Date.now() % 1000000}`;
+    const tag = 'warm';
     await Warm.start('a1');
     // The second new world of the first's country's terrain, so that what is new in it is its own drawing, not the
     // first town of an archetype (the woods', the coast's, the marsh's) the process has not yet written once.
@@ -59,9 +63,11 @@ describe('a new world, warm', () => {
     kept.mockRestore();
     keying.mockRestore();
     looked.mockRestore();
-    console.log(`  a new world, warm: A ${run.a} ms, B ${run.b} ms, parse ${run.parse} ms of ${run.texts} new texts`);
+    const size = Math.round(texts.reduce((n, { text }) => n + text.length, 0) / 1024);
+    console.log(`  a new world, warm: A ${run.a} ms, B ${run.b} ms, parse ${run.parse} ms of ${run.texts} new texts, ${size} KB`);
     expect(run.texts).toBeGreaterThan(10);
     expect(run.texts).toBeLessThan(80);
+    expect(size).toBeLessThan(64);
     expect(run.a).toBeLessThan(Warm.budget.a);
     expect(run.b).toBeLessThan(Warm.budget.b);
     // Its new texts, each parsed a declaration at a time where it splits so, are what their whole parse makes.

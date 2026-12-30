@@ -9,7 +9,7 @@ import { DeepPurposes } from '../../src/world/deep/deep-purposes';
 // incoherent"): of 177 such rooms of 160 deeps, 38 had drawn a treasure room's guide and 70 held any thing, and the
 // king's treasury under s0 was a trap and bare shelves. Generator functions; no world assembled.
 const worth = (c: DeepContent): number => 100 * ((c.treasure?.items.length ?? 0) + (c.treasure?.stones?.length ?? 0))
-  + (DeepPlacement.coined.has(c.guide) ? c.treasure?.coin ?? 0 : 0);
+  + DeepPlacement.coin(c);
 describe('a room its makers kept things of worth in', () => {
   it('holds what its level has most of, and no room of the level but a camp holds more', () => {
     let rooms = 0;

@@ -39,6 +39,8 @@ export class DeepPlacement {
         .reduce<DeepContent | undefined>((best, x) => this.held(x) > this.held(best) ? x : best, undefined);
       if (!full || this.held(full) <= this.held(c)) { continue; }
       [c.guide, full.guide, c.treasure, full.treasure] = [full.guide, c.guide, full.treasure, c.treasure];
+      // What came with its coin from a room somebody lives in has it still where nobody does.
+      if (!this.coin(c)) { c.guide = 'treasure'; }
     }
     return contents;
   }
@@ -46,7 +48,13 @@ export class DeepPlacement {
   private static held(c: DeepContent | undefined): number {
     if (!c?.treasure) { return 0; }
     return 100 * (c.treasure.items.length + (c.treasure.stones?.length ?? 0))
-      + (this.coined.has(c.guide) ? c.treasure.coin : 0);
+      + this.coin(c);
+  }
+  // The coin that lies in a room: where its guide lays any, and where anyone lives, whatever the guide: a fight won
+  // pays what was drawn for its room. Four of the six bands of a first level had stood over nothing, theirs being
+  // rooms drawn for a trap, a riddle or no one (OR-13666).
+  static coin(c: DeepContent): number {
+    return this.coined.has(c.guide) || c.dwellers ? c.treasure?.coin ?? 0 : 0;
   }
   // The guides whose rooms have coin lying in them.
   static readonly coined: ReadonlySet<string> = new Set(['treasure', 'elite', 'special', 'mob']);
