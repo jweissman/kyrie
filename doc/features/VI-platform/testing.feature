@@ -1168,3 +1168,88 @@ Feature: Testing instruments
     In: a small server in a tree of its own
     Test: is begun, brought to the newest main with its rooms copied, and ended
     When: M22-beta, Instruments
+
+  @OR-13820 @P1 @requirement
+  Scenario: The typecheck of the inner loop checks what changed, and keeps what it found
+    Wanted: The whole program was checked afresh whatever had been touched, 3.4 GB and 11 to 19 s for the root, and
+      check:fast came to 4.94 GB of its slot's 5 | the owner, 30 December (asks/2026-12-30-inner-loop.md, DR-640)
+    Spec: test/typecheck-fast.test.ts
+    In: the typecheck of what changed
+    Test: says an error where a change to another file makes one, and again until it is mended
+    Status: closed (30 Dec, inner-loop-1230): tsgo's record and declarations kept in node_modules/.cache/tsc
+      (scripts/typecheck-fast.ts), and in a slot the root goes first, alone. After an edit to a body, Campaign's or a
+      spec's, 1.6 GB and 2.5 s; check:fast 2.2 GB. A declaration many read changed is 3.4 GB, a tree with nothing
+      kept 4.0
+    When: M22-beta, Instruments
+
+  @OR-13821 @P2 @requirement
+  Scenario: The lint of what changed loads the changed files' program and not the tree's
+    Wanted: One typed rule had the whole tree's program loaded to lint a file, 2.1 GB and 12 s | the owner, 30 December
+      (asks/2026-12-30-inner-loop.md, DR-640)
+    Spec: test/small/lint-changed.test.ts
+    In: the inner loop lints what changed (OR-9508)
+    Test: its types are read of the changed files and what they import, with what the tree declares of texts
+    Status: closed (30 Dec, inner-loop-1230): every rule and limit as it was (scripts/lint-changed.config.mts); one file
+      0.9 GB and 5 s, nine 1.2 GB and 8 s. Over 710 files with 17 breached on purpose the two lints said the same 34
+    When: M22-beta, Instruments
+
+  @OR-13822 @P2 @requirement
+  Scenario: Specs and scripts read the sources as declarations
+    Wanted: A declaration many files read is dear to change still (3.4 GB), and a fresh tree dearer (4.0). Tried by
+      references over the tree as it stands: the sources and the page 2.1 GB, test/small on their declarations 1.4 for
+      2.5, the scripts 0.8 for 2.2, the whole of test/ 2.3 for 3.3; the language alone made no difference. Not clean yet:
+      those runs left errors where a text's shape was not listed. Acceptance: no part over 2.5 GB with nothing kept, the
+      errors of a whole check and of the parts the same with breaches written in | the owner, 30 December (DR-640)
+    Status: open (30 Dec)
+    When: M22-beta, Instruments
+
+  @OR-13823 @P1 @requirement
+  Scenario: No heavy command of ours runs outside a slot, or begins where the memory is gone
+    Wanted: `bun run typecheck` and `bun run lint` typed by hand take no slot, and tsc over the root, 3.1 GB, went beside
+      three censuses in theirs. Inside a slot tsc fell over at node's own heap. Proposed, for the lead to rule on: both
+      go through heavy.sh, and heavy.sh waits, saying so, while less is available than its ceiling. Acceptance: the
+      day's four runs begun together, and none refused memory | the lead, 30 December (asks/2026-12-30-inner-loop.md)
+    Status: open (30 Dec)
+    When: M22-beta, Instruments
+
+  @OR-13824 @P1 @requirement
+  Scenario: Half the hours of tests, and the same catch
+    Wanted: The night of 30 December was 17.4 hours of files, 16.0 by the kept times; 215 files of over a minute hold
+      10.2. By family first: a life many walk is walked once. Acceptance: those 215 at 2.2 hours or the reason each is
+      dearer, every one let go with its mutation, and a ceiling on the whole that only falls | the owner, 30 December
+      (asks/2026-12-30-inner-loop.md, DR-640; OR-13306)
+    Status: open (30 Dec)
+    When: M22-beta, Instruments
+
+  @OR-13825 @P2 @requirement
+  Scenario: Every dear spec answers to a scenario or to a defect
+    Wanted: Fifty-seven files of over a minute are named by no feature file, defect, ruling or friction. Acceptance: each
+      is some scenario's Spec, or a defect's, or gone on evidence | the owner, 30 December (asks/2026-12-30-inner-loop.md)
+    Status: open (30 Dec)
+    When: M22-beta, Instruments
+
+  @OR-13826 @P3 @requirement
+  Scenario: A spec whose whole input stands still is not run again by day
+    Wanted: The closure, the data and fixtures read, the lockfile, the runner's version and the environment read, hashed;
+      a pass kept and a failure never; the night runs everything. Over the last sixty commits the language's 53 specs
+      would have been kept 97 times in 100, and are 7.5 s. Acceptance: worth more than a minute a push, after OR-13827 | the
+      owner, 30 December (asks/2026-12-30-inner-loop.md, DR-640)
+    Status: open (30 Dec)
+    When: M22-gamma, Instruments
+
+  @OR-13827 @P2 @requirement
+  Scenario: The few hubs that draw the whole runtime into a spec are cut
+    Wanted: A spec reaches 1,026 source files in the middle. What would fall away with one import, summed over 3,133
+      specs: narrator to glance 3.4 in a hundred (1,708 specs), play-session to campaign 2.1; and of hubs, the language's
+      entry 18.6, test/support/tiny 14.6, play-session 7.7. Acceptance: the middle spec reaches a third fewer | the owner,
+      30 December (asks/2026-12-30-inner-loop.md, DR-640)
+    Status: open (30 Dec)
+    When: M22-beta, Instruments
+
+  @OR-13828 @P2 @requirement
+  Scenario: The suite's kept hours are a ceiling that only falls
+    Wanted: Nothing holds the whole suite's time, and it grew. Proposed: the sum of test/timings.json as a ratchet, and by
+      it a budget to each aspect, said and not held. Acceptance: a spec of a minute added is red until one is paid
+      for | the owner, 30 December (asks/2026-12-30-inner-loop.md)
+    Status: open (30 Dec)
+    When: M22-beta, Instruments

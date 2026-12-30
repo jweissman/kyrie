@@ -25,7 +25,8 @@ export interface Row {
   capability?: string; kind?: 'defect' | 'requirement' | 'direction'; wanted?: string; when?: string;
 }
 export interface Feature { id: string; name: string; paths: string[]; specs: string[] }
-interface Map { features: Feature[]; byPrefix: Record<string, string>; textFirst: string[]; byText: [string, string][];
+export interface Map { features: Feature[]; byPrefix: Record<string, string>; textFirst: string[];
+  byText: [string, string][];
   rows: Record<string, string> }
 
 export class RegisterTickets {

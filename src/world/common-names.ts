@@ -104,7 +104,7 @@ export class CommonNames {
   // (Gladeedge), no letter doubled where the words meet (Poolland, Mossstead), none our own world has made its own
   // (Hollywood: CO-11), and none that is a word for open country (Grassland). The name is said by the languages
   // library's Common, as every tongue's names are (the owner, 31 October: OWN-51).
-  static readonly tongue = tongues.getDictionary('common');
+  static readonly tongue: Pick<ReturnType<typeof tongues.getDictionary>, 'translate'> = tongues.getDictionary('common');
   private static joined(q: string, w: string): Common[] {
     if (q.startsWith(w) || w.startsWith(q) || (q.endsWith('e') && /^[aeiou]/.test(w)) || q.at(-1) === w[0]) {
       return [];

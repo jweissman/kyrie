@@ -28,7 +28,7 @@ interface Feature { id: string; name: string; paths: string[] }
 interface Capability { id: string; title: string; feature: string; pins?: string[]; words?: string[]; default?: boolean;
   about?: string; rows?: string[] }
 interface Section { name: string; about?: string; capabilities: Capability[] }
-interface Aspect { n: string; name: string; about: string; sections: Section[] }
+export interface Aspect { n: string; name: string; about: string; sections: Section[] }
 interface Family { n: number; name: string; about: string; specs: Record<string, string> }
 interface Atlas { features: Feature[]; experience: Family[]; pins: { files: Record<string, string>;
   describes: Record<string, string> } }

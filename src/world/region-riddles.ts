@@ -7,7 +7,7 @@ import type { Region, Site } from './region-writer';
 import { RegionKey } from './region-key';
 import type { VocabularyContext } from 'kyr-lang';
 
-interface Riddle { question: string; answer: string; kind: string; level: string; source: string }
+export interface Riddle { question: string; answer: string; kind: string; level: string; source: string }
 
 // A sealed door in a makers' work that opens to the right answer (Orsino's riddles). The riddle is cut in the door in
 // the old script, with what it says written under it in a later hand; beside it a row of words, each with a hollow

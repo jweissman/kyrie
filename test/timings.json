@@ -3194,6 +3194,7 @@
     "test/one-cast-led.test.ts": 5000,
     "test/dancer.test.ts": 4800,
     "test/revise.test.ts": 3750,
-    "test/floors-told.test.ts": 1500
+    "test/floors-told.test.ts": 1500,
+    "test/typecheck-fast.test.ts": 1000
   }
 }

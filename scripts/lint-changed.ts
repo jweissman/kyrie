@@ -5,8 +5,10 @@
 // each file after it about 10 ms. The whole tree is still linted where the rules or the types' setting change (the
 // config, a tsconfig, the packages), where there is no origin/main to compare with, or by KYRIE_LINT_ALL=1; and
 // always in CI (`bun run lint`, the check job), so what a gate lints does not shrink.
+// Since 30 December the program is of the changed files and what they import, and not of the tree (OR-13821): nine
+// files took 2.1 GB and 12.5 s, and take 1.2 GB and 7.6 s; one took 2 GB, and takes 0.9.
 //   bun scripts/lint-changed.ts          (run by `bun run lint:fast`, a part of check:fast)
-import { existsSync } from 'node:fs';
+import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 
 export class LintChanged {
   static readonly lintable = /\.(?:[cm]?[jt]s|tsx)$/;
@@ -17,6 +19,15 @@ export class LintChanged {
   static readonly heap = '--max-old-space-size=4096';
   static readonly eslint = ['bunx', 'eslint', '--max-warnings=0', '--no-warn-ignored', '--cache', '--cache-strategy',
     'content', '--cache-location', 'node_modules/.cache/eslint/cache.json'];
+
+  // The changed files' own program: they, what they import, and the shapes of what is imported as text.
+  static readonly program = 'node_modules/.cache/eslint/changed.json';
+  static readonly config = ['--config', 'scripts/lint-changed.config.mts'];
+  static readonly ambient = ['src/types-eslint-plugin-no-comments.d.ts', 'packages/kyr-lang/src/ohm.d.ts'];
+  static programOf(files: string[]): object {
+    return { extends: '../../../tsconfig.json', compilerOptions: { lib: ['ESNext', 'DOM', 'DOM.Iterable'] },
+      files: [...new Set([...files, ...LintChanged.ambient])].map(f => `../../../${f}`), include: [], exclude: [] };
+  }
 
   // What to lint, given the paths changed against the base (null: there is no base): the lintable ones, or the tree.
   static choose(changed: string[] | null): string[] | 'all' {
@@ -33,7 +44,11 @@ export class LintChanged {
     const existing = files === 'all' ? ['.'] : files.filter(f => existsSync(f));
     console.log(files === 'all' ? 'lint: the whole tree' : `lint: ${existing.length} files changed against origin/main`);
     const env = { ...process.env, NODE_OPTIONS: `${process.env['NODE_OPTIONS'] ?? ''} ${LintChanged.heap}`.trim() };
-    const child = Bun.spawn([...LintChanged.eslint, ...existing], { stdout: 'inherit', stderr: 'inherit', env });
+    if (files !== 'all') {
+      mkdirSync('node_modules/.cache/eslint', { recursive: true });
+      writeFileSync(LintChanged.program, JSON.stringify(LintChanged.programOf(existing)));
+    }
+    const child = Bun.spawn([...LintChanged.eslint, ...files === 'all' ? [] : LintChanged.config, ...existing], { stdout: 'inherit', stderr: 'inherit', env });
     return await child.exited;
   }
 

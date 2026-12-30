@@ -57,7 +57,7 @@
     "performance": "bun scripts/performance/map.ts --write",
     "quantity": "bun scripts/quantity/quantity.ts",
     "typecheck": "tsc --noEmit && tsc --noEmit -p web",
-    "typecheck:fast": "tsgo --noEmit -p . && tsgo --noEmit -p web",
+    "typecheck:fast": "bun scripts/typecheck-fast.ts",
     "play": "bin/kyrie campaign data/campaigns/the-long-man.campaign.json",
     "preview": "bin/kyrie preview",
     "kyrie": "bin/kyrie",
