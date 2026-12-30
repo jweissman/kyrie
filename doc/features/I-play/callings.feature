@@ -215,7 +215,45 @@ Feature: Each calling with something of its own
       Friday's slice, in the fight as it stands | the owner, 28 December (asks/2026-12-28-dancing-and-prestige.md)
     How: acceptance: over the same fights a dancer who follows the figure does better than one who repeats the best single
       step, and no more than level with a warrior of the same level; the fight's page shows the figure so far
-    Status: open (28 Dec)
+    Status: open (28 Dec): the slice is made and read in the laboratory (30 Dec, dancer-1230), and no play can meet it. The
+      page, the runner and the terminal say the figure so far and what each act would do to it (src/figures.ts,
+      test/dancer.test.ts). Alone, the dancer wins 59 in 100 at level 5 where the best single step wins 35, a warrior 74
+      and a bard with no dance 58; at level 1, 61 where Inspire and then blows wins 59, and a warrior 89, too few steps to
+      a fight for the figure to tell. In a company of three its figures win nothing (OR-13703). Not yet: the class itself
+      (OR-13401), its steps learnt from people, a figure hidden in company, and a way in (OR-13702)
+    How: scripts/balance/dancer-read.ts reads it, scripts/balance/dancer-page.ts prints a fight's page step by step
+    When: M23, Game
+
+  @OR-13702 @P3 @direction
+  Scenario: A sword-dancer's fight can be fought from the encyclopedia
+    Wanted: A way for a player to try the dance (OR-13402) before any life can learn it, with no hidden switch (DR-234). The
+      encyclopedia has the door already: an entry's trial, "Four heroes of level N face X: watch it fought, or fight it
+      yourself" (src/handbook/encyclopedia-trials.ts, web/engine/trial-bill.ts). An entry for the sword-dancer would say
+      what a figure is, and its trial would put one among the four | dancer-1230, 30 December
+    How: acceptance: from the encyclopedia's own list, with nothing typed, the entry is opened, its trial is fought by hand
+      as the dancer, and the page says the figure so far; no life in the game has the dance
+    Status: open (30 Dec)
+    When: M23, Game
+
+  @OR-13703 @P3 @direction
+  Scenario: A figure is worth finishing in company
+    Wanted: Beside a warrior, a cleric and a mage's like, the dancer wins as often with figures that give nothing (58 and 58
+      in 100 at level 5, give or take 3; 66 and 64 at level 1, give or take 1): what wins there is Inspire, danced early.
+      A figure that falls on the whole side, or on whom a companion strikes next, is the thing to try | dancer-1230, 30
+      December
+    How: acceptance: over the same fights of three against three, the figures win at least five more in a hundred than the
+      same steps hollow (scripts/balance/dancer-read.ts, follows against hollow)
+    Status: open (30 Dec)
+    When: M23, Game
+
+  @OR-13704 @P3 @requirement
+  Scenario: Whoever fights by figures fights by them unasked too
+    Wanted: Fighting on, a companion's own turns and the reckoning of how a fight would go (DangerSense) choose by the
+      game's tactics, which know nothing of figures: a dancer left to them finishes a figure only by chance, and the danger
+      told is that of a bard with no dance. Wanted before any life has the dance (OR-13402) | dancer-1230, 30 December
+    How: acceptance: a dancer whose turns are pressed on finishes as many figures, within a tenth, as the laboratory's hand
+      does over the same fights (Dancers.next)
+    Status: open (30 Dec)
     When: M23, Game
 
   @OR-13403 @P3 @direction

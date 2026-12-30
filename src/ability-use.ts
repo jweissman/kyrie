@@ -1,10 +1,8 @@
 import { FormAttacks } from './form-attacks'; import { SpellModes } from './rules/spell-modes';
 import { AttackRoutine } from './attack-routine'; import { SaveOutcome } from './rules/save-outcome';
-import { Metamagic } from './rules/metamagic';
-import { StrikeMagic } from './rules/strike-magic';
+import { Metamagic } from './rules/metamagic'; import { StrikeMagic } from './rules/strike-magic';
 import { SpellTargets } from './rules/spell-targets';
-import { ApparentTime } from './apparent-time';
-import { SpellSaves } from './spell-saves';
+import { ApparentTime } from './apparent-time'; import { SpellSaves } from './spell-saves';
 import { SpellTurning } from './spell-wards';
 import { Reactions } from './reactions';
 import { Conditions } from './ports/conditions';
@@ -413,7 +411,10 @@ export class AbilityUse {
   // attacker who missed, or the holder itself for onAttack). Hooks do not trigger further hooks.
   static hooks(holder: Fighter, key: HookKey, subject: Fighter, context: EffectContext & { exceptGroup?: string }) {
     const effects = context.hooking ? [] : Effects.hooks(holder, key, context.exceptGroup);
-    if (!effects.length) { return; }
+    if (effects.length) { AbilityUse.follow(holder, effects, subject, context); }
+  }
+  // Effects that follow on what their holder has done or had done to it, on itself or on the other it was done with.
+  static follow(holder: Fighter, effects: readonly Effect[], subject: Fighter, context: EffectContext) {
     const inner: EffectContext = { ...context, actor: holder, hooking: true };
     for (const effect of effects) {
       const target = effect.target === 'self' ? holder : subject;

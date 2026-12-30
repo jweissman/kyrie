@@ -548,6 +548,8 @@ export interface CombatScreen {
     // What a guard does to the heavy blow gathered against the one acting, in words (FightAnswers): its row rises to
     // the hand's first four for that turn.
     turns?: string;
+    // What it would do to the figure of one who fights by figures (Figures.would), in words, whole and in few.
+    step?: { does: 'begins' | 'goes' | 'finishes' | 'breaks'; toward: string[]; said: string; brief: string };
     spell?: { level: number; ready: number };
     // How much good it would do now, as the game's own tactics weigh it: the best of its uses.
     rank?: number;

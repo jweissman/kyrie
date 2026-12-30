@@ -32,9 +32,17 @@ export type HookKey = Exclude<keyof Hooks, 'reactions'>;
 // tactics' points (a plain blow is about ten), where the one it is aimed at is under a condition, or a Deem condition
 // holds of the two of them ("#theirLife <= 50").
 export interface Leaning { to: 'harm' | 'mend' | 'shield' | 'brace' | 'hinder'; by: number; under?: string; when?: string }
+// A way of fighting by figures (DR-538; Figures): each act its holder does is a step, of the first kind here that has
+// what it does, or of the one that says nothing (any other act that does something). A step unlike the last goes on
+// with the figure, the same one twice breaks it, and so many together finish it, to the first of the figures all of
+// whose kinds are among them, as many times as it names each: what it gives, on its holder or on the foe.
+export interface Dance {
+  length: number; steps: readonly { id: string; name: string; does?: Leaning['to'] }[];
+  figures: readonly { name: string; brief: string; of: readonly string[]; gives: Effect[] }[];
+}
 export interface Condition {
   name: string; description: string; lifetime: 'persistent' | 'encounter'; modifiers: Modifiers; hooks?: Hooks;
-  leans?: readonly Leaning[];
+  leans?: readonly Leaning[]; dance?: Dance;
   // Orsino's trigger: non-lethal damage of this kind makes the target save (DC 15) or gain the condition.
   trigger?: string;
   // The armour that turns it from its wearer, by what it is made of (metal turns a point, padding a bludgeon's shock):

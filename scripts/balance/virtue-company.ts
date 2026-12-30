@@ -105,18 +105,18 @@ export class VirtueCompany {
         did: this.shares(t.did), at: this.shares(t.at) };
     }, deaf);
   }
-  private static mean(xs: readonly number[]): number { return xs.reduce((n, x) => n + x, 0) / xs.length; }
+  static mean(xs: readonly number[]): number { return xs.reduce((n, x) => n + x, 0) / xs.length; }
   // How far a mean may be out, nineteen times in twenty.
   static spread(xs: readonly number[]): number {
     const mean = this.mean(xs), square = this.mean(xs.map(x => (x - mean) ** 2));
     return 1.96 * Math.sqrt(square / xs.length);
   }
   // How much oftener one reading won than another of the same seeds, fight for fight, and how far that may be out.
-  static over(a: Told, b: Told): { more: number; spread: number } {
+  static over(a: Pick<Told, 'wins'>, b: Pick<Told, 'wins'>): { more: number; spread: number } {
     const each = a.wins.map((w, i) => w - b.wins[i]!);
     return { more: this.mean(each), spread: this.spread(each) };
   }
-  private static pct(n: number): string { return (100 * n).toFixed(0); }
+  static pct(n: number): string { return (100 * n).toFixed(0); }
   private static list(shares: Counts, most = 9): string {
     return Object.entries(shares).slice(0, most).map(([k, n]) => `${k} ${this.pct(n)}`).join(', ');
   }
