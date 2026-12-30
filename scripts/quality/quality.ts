@@ -191,7 +191,7 @@ export class Quality {
       for (const m of this.cased.filter(c => this.want(only, c))) { read[m] = cased[m]; }
     }
     if (this.same.some(m => this.want(only, m))) {
-      const same = await SameActs.played();
+      const same = SameActs.spawned();
       for (const m of this.same.filter(c => this.want(only, c))) { read[m] = same[m]; }
     }
     if (this.fought.some(m => this.want(only, m))) {

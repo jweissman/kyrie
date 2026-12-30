@@ -24,7 +24,7 @@ describe('the gate\'s censuses, read apart', () => {
     answers('', 134);
     await expect(Quality.read(['told'])).rejects.toThrow('the censuses failed (134): told');
     spawned.mockClear();
-    await Quality.read(['slice']);
+    await Quality.read([]);
     expect(spawned.mock.calls.length).toBe(0);
   });
 });

@@ -25,6 +25,13 @@ export class SameActs {
   private readonly ms: Record<Same, { ms: number; by: number }[]> = { sameWait: [], sameAimed: [], sameWalk: [] };
   private said: Said;
   private constructor(private readonly runner: Runner) { this.said = this.runner.said('look') as Said; }
+  // In a process of its own, as the readings it stands beside were (began): after the gate's walk the engine is warm,
+  // and the same acts read a tenth to a quarter less.
+  static spawned(): Record<Same, Reading> {
+    const r = Bun.spawnSync(['bun', import.meta.path], { stderr: 'inherit' });
+    if (r.exitCode) { throw new Error(`SameActs failed (${r.exitCode})`); }
+    return JSON.parse(r.stdout.toString().trim().split('\n').at(-1)!) as Record<Same, Reading>;
+  }
   static async played(): Promise<Record<Same, Reading>> {
     const { journey } = await PlayTool.start(PlayTool.parse(['--world', 's0', '--as', 'human/warrior/Wenna']));
     for (let i = 0; i < SteadyReckoning.runs; i++) { SteadyReckoning.worked(); }
