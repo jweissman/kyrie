@@ -81,9 +81,10 @@ export class SmallLane {
     return Object.fromEntries(specs.filter(s => now.has(s)).map(s => [s, now.get(s)!]));
   }
   // The whole of them, in the ledger's seconds: a ratchet (ratchets.json: small.whole), so that a dear spec is paid for
-  // by another made cheaper, CI running every one.
+  // by another made cheaper, CI running every one. Held by the ten seconds, as the suite is by the half hour
+  // (KeptTime.held): held by the second, whoever came next with a spec of 30 ms could stand over it by a rounding.
   static whole(warm = TestFor.warm()): number {
-    return Math.round(Object.values(warm).reduce((n, ms) => n + ms, 0) / 1000);
+    return Math.ceil(Object.values(warm).reduce((n, ms) => n + ms, 0) / 10_000) * 10;
   }
   private static said(lane: Lane, warm: Readonly<Record<string, number>>): string {
     const [run, left] = [lane.run, lane.left].map(specs => Math.round(this.sum(specs, warm) / 1000));
