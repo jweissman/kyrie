@@ -76,7 +76,8 @@ Then the dancer alone, the owner's Friday slice of 1 January (OR-13402), and a l
   whole of their hundred moves, as a small first country gives (DR-037, DR-510). Raise it by a reason to go out to the wood
   after the second time home (item 2 of the order above), or rule that the floor is wrong; it was not lowered to pass.
 - **Never edit a tree while a suite, a census or the lint runs in it.** Half the false reds of the last week were that.
-- **Never search every branch.** There are more than two thousand local ones; give a search its range.
+- **Never search every branch.** Give a search its range. (Of some 2,280 local ones, 1,912 from before 29 December were
+  taken away on the 30th; `/var/tmp/kyrie/branches-removed-2026-12-30.tsv` lists each with its commit.)
 - **A helper gets a range of row numbers and of ruling numbers,** or two of them take the same.
 - **After data or rules change:** `bun scripts/build-bundles.ts`, `bash scripts/bootstrap-artifacts.sh`,
   `bun scripts/kyr-corpus-digest.ts --write`. A stale one fails as "Unknown function or arity".

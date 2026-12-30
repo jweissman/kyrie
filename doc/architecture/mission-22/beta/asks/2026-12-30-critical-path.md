@@ -43,7 +43,9 @@ For this review I reran the layer check, the claim census, and four focused spec
 ```
 
 And earlier the same day, of the hand-over: "Maybe worth doing some housekeeping (is the handover correct there are 2k
-local branches??)". There were 2,284. The 514 whose every commit main already held were taken away that day.
+local branches??)". There were 2,284. Asked whether the old ones should be put
+away in an archive, the owner said: "I suppose so, but you could also just delete most of them I think?" 1,912 were taken
+away that day, and 376 are left.
 
 ## The lead's reading
 
