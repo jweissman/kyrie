@@ -27,7 +27,7 @@ export class Metamagic {
   private static readonly read = Caches.make<string, { form?: Form; original: string }>({ name: 'forms of spells read',
     layer: 'runtime', scope: 'process', weigh: Metamagic.weigh, most: 4096 });
   private static of(id: string): { form?: Form; original: string } {
-    let had = this.read.get(id);
+    let had = this.read.peek(id);
     if (!had) {
       const at = id.indexOf('__'), feat = id.slice(0, at);
       const form = at > 0 && this.feat(feat) ? { feat, original: id.slice(at + 2) } : undefined;
@@ -45,7 +45,7 @@ export class Metamagic {
     const form = a.spell && this.form(a.id);
     return (a.spell?.level ?? 0) + (form ? feats[form.feat].extra : 0);
   }
-  static original(id: string): string { return id.indexOf('__') > 0 ? this.of(id).original : id; }
+  static original(id: string): string { return this.of(id).original; }
   // Only one's own spells. Books and creatures never learn a second copy, even after a fight.
   static choices(f: Bearer): string[] {
     const ids = SpellModes.choices(f.abilities).filter(id => {

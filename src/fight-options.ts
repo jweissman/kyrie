@@ -1,5 +1,6 @@
 import { Volley } from './rules/volley';
 import { Metamagic } from './rules/metamagic';
+import { AbilityShape } from './rules/ability-shape';
 import { ApparentTime } from './apparent-time';
 import type { ArenaAbility } from 'kyr-lang';
 import type { ItemCatalog } from './item-catalog';
@@ -56,7 +57,15 @@ export class FightOptions {
     const known = [...actor.abilities, ...forms, FightOptions.armed(actor),
       ...actor.team === 'fighters' ? ['wait', 'flee', ...Parley.heard(at.catalog, at.fighters, at.departed, at.bout)
         ? [Parley.id] : []] : []];
-    const usable = this.kit.listed(actor.id, known).filter(a => this.ready(actor, a, at.fighters));
+    // A summons that cannot be cast now can call none of its sixty kinds: asked once of the spell, which stands before
+    // them.
+    const listed = this.kit.listed(actor.id, known), shut = forms.length ? new Set<string>() : undefined;
+    const usable: ArenaAbility[] = [];
+    for (const a of listed) {
+      const { of } = AbilityShape.of(a);
+      if (of && shut?.has(of)) { continue; }
+      if (this.ready(actor, a, at.fighters)) { usable.push(a); } else { shut?.add(a.id); }
+    }
     for (const s of actor.statuses) {
       const { compel } = Effects.status(s.id), only = compel ? usable.filter(a => a.id === compel) : [];
       if (only.length) { return only; }
@@ -76,10 +85,10 @@ export class FightOptions {
     if (a.id === Spellcasting.maintain && !Spellcasting.holding(actor, fighters)
       && !(actor.channel?.holding && this.areas?.contains(actor.channel.holding))) { return false; }
     return !a.world && !(actor.cooldowns[id] ?? 0) && Spellcasting.affordable(actor, a)
-      && !(actor.summoner && a.effects.some(e => e.kind === 'summon' || e.kind === 'travel'))
+      && !(actor.summoner && AbilityShape.of(a).brings)
       // One of a band gathers a heavy blow at a time (HeavyBlow), so that there is one thing coming to answer.
       && !(a.windup && !actor.windup && fighters.some(f => f.windup && f.hp > 0 && f.team === actor.team))
-      && (!Summoning.calls(a) || Summoning.mayCall(actor, fighters))
+      && (!AbilityShape.of(a).calls || Summoning.mayCall(actor, fighters))
       && Spellcasting.withinLevel(actor, a)
       && !(a.spell && Effects.modifiers(actor).noSpellcasting)
       && (FightOptions.placed(actor, a)
@@ -112,17 +121,14 @@ export class FightOptions {
   }
   // The effects that say whom an ability can be aimed at. In a burst the first harm may reach more creatures than what
   // rides on it: it is aimed at a place, and who stands there is asked below (HitDicePool.aims).
-  private static aiming(ability: ArenaAbility): ArenaAbility['effects'] {
-    if (ability.spell?.centered) { return []; }
-    return Positions.area(ability) && ability.effects.every(e => Positions.spread(e)) ? [] : ability.effects;
-  }
+  private static aiming(ability: ArenaAbility): ArenaAbility['effects'] { return AbilityShape.of(ability).aiming; }
   // Where an ability can be aimed, of those its effects reach (Targeting.aimed). An area is aimed at a place a foe
   // stands in, by the first foe there (see Positions).
   private static held(ability: ArenaAbility, actor: Fighter, fighters: Fighter[],
     aimed: readonly Fighter[] = Positions.aims(actor, fighters, ability)): readonly Fighter[] {
     const shot = ability.effects[0];
     if (shot?.splitVolley && !Volley.canSplit(shot, actor, fighters)) { return []; }
-    if (ability.effects.some(e => e.kind === 'apply' && e.target === 'ally' && Effects.status(e.status).confined)
+    if (AbilityShape.of(ability).lays.some(id => Effects.status(id).confined)
       && !fighters.some(f => f !== actor && f.team === actor.team && f.hp > 0 && !Targeting.confined(f))) { return []; }
     if (ApparentTime.held(actor)) { return aimed.filter(t => ApparentTime.allows(ability, actor, t)); }
     const { channel } = actor;

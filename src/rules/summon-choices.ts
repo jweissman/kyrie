@@ -40,7 +40,7 @@ export class SummonChoices {
   static choices(id: string): readonly string[] {
     const spell = Abilities.of(id);
     if (!spell) { return []; }
-    const had = this.kept.get(id);
+    const had = this.kept.peek(id);
     if (had?.of === spell) { return had.choices; }
     const choices = this.listed(id, spell.spell?.level ?? 0);
     this.kept.set(id, { of: spell, choices });

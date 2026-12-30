@@ -9,10 +9,16 @@ export interface ActionChoice { ability: ArenaAbility; commands: Command[]; requ
 export class CombatChoices {
   static actions(legal: Command[], abilities: ArenaAbility[]): ActionChoice[] {
     const choices: ActionChoice[] = [];
-    const orders = [...CompanyOrders.powers, ReadyClock.engage].filter(a => legal.some(c => c.ability === a.id));
+    // The moves by what they do, once: each of the catalog's thousand abilities had looked through them all.
+    const by = new Map<string, Command[]>();
+    for (const c of legal) {
+      const same = by.get(c.ability);
+      if (same) { same.push(c); } else { by.set(c.ability, [c]); }
+    }
+    const orders = [...CompanyOrders.powers, ReadyClock.engage].filter(a => by.has(a.id));
     for (const ability of orders.length ? [...abilities, ...orders] : abilities) {
-      const commands = legal.filter(command => command.ability === ability.id);
-      if (!commands.length) { continue; }
+      const commands = by.get(ability.id);
+      if (!commands) { continue; }
       // An area is aimed too: at where one of the foes stands (see Positions).
       const requiresTarget = ability.effects.some(effect => Targeting.selected(effect.target))
         || !!Positions.area(ability);

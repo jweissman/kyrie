@@ -1928,3 +1928,8 @@ Feature: Fights that cost
     Spec: test/celerity.test.ts
     In: Celerity
     Test: spends a second spell separately and cancels a broken blow
+
+  Scenario: A spell with several ways to cast it is one row, which asks which way
+    Spec: test/small/spell-forms.test.ts
+    In: a spell with several ways to cast it
+    Test: is one row, which asks who answers a summons: every one that may, each cast by its own command

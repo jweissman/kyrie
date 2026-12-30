@@ -1,6 +1,5 @@
 import { Conditions } from '../ports/conditions';
-import { AbilityIndex } from './ability-index';
-import { Repertoire } from './repertoire';
+import { AbilityShape } from './ability-shape';
 import { Formations } from './formations';
 import { Targeting } from './targeting';
 import type { Area, ArenaAbility, Effect } from 'kyr-lang';
@@ -52,18 +51,14 @@ export class Positions {
   // Its shape, if it is an area: its own (see CanonRuntime.ability), or that of the area it casts (a scroll of
   // fireball).
   static area(ability: Pick<ArenaAbility, 'id' | 'effects' | 'area'>): Area | undefined {
-    if (ability.area) { return ability.area; }
-    const cast = ability.effects.find(e => e.kind === 'cast');
-    const inner = cast?.kind === 'cast' && cast.ability !== ability.id
-      ? AbilityIndex.find(Repertoire.given.abilities(), cast.ability) : undefined;
-    return inner ? this.area(inner) : undefined;
+    return AbilityShape.of(ability).area;
   }
   // A place in words, as one who stands on a side sees it.
   static where(zone: Zone, viewer: Fighter): string {
     return zone === 'press' ? 'the press' : zone === viewer.team ? 'your own rear' : 'their rear';
   }
   // Whether an effect falls on whoever the area catches, rather than on whom it names (the one it aims at, itself).
-  static spread(effect: Effect): boolean { return ['enemies', 'random enemies', 'all'].includes(effect.target); }
+  static spread(effect: Effect): boolean { return AbilityShape.spread(effect); }
   // The places an area aimed from one place at another covers.
   static covered(area: Area, from: Zone, aim: Zone): Zone[] {
     if (area === 'burst' || from === aim) { return [aim]; }

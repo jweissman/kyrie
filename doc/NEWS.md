@@ -58,6 +58,9 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 
 ## Next to land
 
+- **One summons, one row.** A spell with many ways to cast it, a summons above all, stands on one row of a fight's hand
+  and asks which: a mage of the eleventh level had ninety more spells behind Other, sixty of them the one summons.
+
 - **Claw, claw, bite.** Polymorph borrows the beast's natural attacks. The weapon it displaces keeps its
   enchantment for the unspent duration. The character record shows the new blow and the stowed weapon.
 

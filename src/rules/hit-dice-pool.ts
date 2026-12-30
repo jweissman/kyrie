@@ -4,6 +4,7 @@ import { SpellTargets } from './spell-targets';
 import { Effecting } from './effecting';
 import { ActorValues } from './actor-values';
 import { Positions } from './positions';
+import { AbilityShape } from './ability-shape';
 import { Targeting } from './targeting';
 import type { ArenaAbility, Effect } from 'kyr-lang';
 import type { Fighter } from '../model';
@@ -80,22 +81,14 @@ export class HitDicePool {
   // Where an ability with a pool may be aimed: only where it would hold someone, never at those all of more.
   static aims(ability: ArenaAbility, actor: Fighter, targets: readonly Fighter[], fighters: readonly Fighter[]):
     readonly Fighter[] {
-    let pool: Effect | undefined, grouped: Effect | undefined, ranged = ability.effects.length > 0, kinds = ranged;
-    for (const effect of ability.effects) {
-      if (effect.hitDice !== undefined) { pool ??= effect; }
-      if (effect.group) { grouped ??= effect; }
-      const within = !!(effect.targetHitDice ?? effect.targetHp ?? effect.targetWithoutStatus);
-      ranged &&= within;
-      kinds &&= within || !!(effect.targetTrait ?? effect.targetWithoutTrait ?? effect.targetWithoutRace);
-    }
+    const { pool, grouped, area, ranged: within, kinds } = AbilityShape.of(ability);
     if (grouped) {
-      return SpellTargets.aims(grouped, actor, targets, { fighters: [...fighters], area: Positions.area(ability),
+      return SpellTargets.aims(grouped, actor, targets, { fighters: [...fighters], area,
         level: actor.innateSpells?.[ability.id]?.castingLevel });
     }
     // An area whose every effect wants a kind is let loose only where one of that kind stands.
-    ranged ||= kinds && !!Positions.area(ability);
+    const ranged = within || (kinds && !!area);
     if (!pool && !ranged) { return targets; }
-    const area = Positions.area(ability);
     return targets.filter(target => {
       const caught = area ? Positions.caught(actor, target.id, area, fighters) : [target];
       if (this.bands(ability.effects)) { return this.preview(ability.effects, caught, actor).length > 0; }

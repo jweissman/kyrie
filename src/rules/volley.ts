@@ -27,7 +27,7 @@ export class Volley {
     const text = Amounts.text(e.count!), level = values.castingLevel;
     if (level === undefined || /#(?!castingLevel\b)/.test(text)) { return Amounts.mean(text, values) >= 2; }
     const key = `${level} ${text}`;
-    let had = this.counts.get(key);
+    let had = this.counts.peek(key);
     if (had === undefined) { this.counts.set(key, had = Amounts.mean(text, values) >= 2); }
     return had;
   }

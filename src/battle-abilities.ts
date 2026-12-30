@@ -12,14 +12,11 @@ interface Could { key?: string; commands: readonly Command[]; known: readonly st
 // its choice, again to check the choice, and every intent's again after every act (yard-1201).
 export class BattleAbilities {
   // These actions belong to a fight. No class learns them and each has its own eligibility rule.
-  private static readonly expanded = new WeakMap<ArenaAbility[], ArenaAbility[]>();
   static standard(base: ArenaAbility[]): ArenaAbility[] {
-    const known = this.expanded.get(base);
-    if (known) { return known; }
+    const index = AbilityIndex.of(base);
+    if (index.standard) { return index.standard; }
     const extra = [Parley.ability, Spellcasting.maintenance].filter(a => !base.some(b => b.id === a.id));
-    const all = extra.length ? [...base, ...extra] : base;
-    this.expanded.set(base, all);
-    return all;
+    return index.standard = extra.length ? [...base, ...extra] : base;
   }
   private readonly byId: ReadonlyMap<string, { a: ArenaAbility; at: number }>;
   readonly ids: string[];
