@@ -2887,5 +2887,21 @@ Feature: Adventures and their endings
       three as they are: words spent on introductions, people met, and whether a player remembers them | the owner, 29
       December: "superposition and overlaying certain characters"
     How: by hand first, with one blind play of each, before OR-13622 is built for all
-    Status: open (29 Dec)
+    Status: open (29 Dec; 30 Dec, world-1230): the one cast is built (OR-13720), and the words and people are counted in
+      doc/design/2026-12-30-three-stories-one-cast.md. Wanted still is one blind play of each cast, and whom the player
+      remembers
     When: M22-beta, Game
+
+  @OR-13720 @P2 @requirement
+  Scenario: One villager is in three stories, and a promise she did not keep tells on each
+    Wanted: the bell's, the bushel's and the glass room's stories have the smith in common, and what she promised the
+      healer three years ago is an act the world holds: it changes where she is met and what is paid, the player can
+      settle it, those it lies between and whoever heard it then speak otherwise, and nobody else speaks of it. Dead or
+      gone, she is said to be, and each story goes on by another way | the lead, 30 December, for OR-13623 (DR-616)
+    How: bonds.kyr's owedFor, over doneBy and doneTo; data/situations/unkept-word, staged at the second coming home; an
+      optional part for her in each of the three
+    Spec: test/one-cast.test.ts
+    In: one cast for three stories
+    Test: is said otherwise by all three once the light is seen, and never by the trader, who was not by
+    Status: closed (30 Dec, world-1230): no stranger is met for the three stories, where one was; said-held stays at 118
+    When: M22-beta, World

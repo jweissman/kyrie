@@ -14,9 +14,10 @@ interface Said { voices: Record<string, Voice>; asks: Record<string, Voice>; tel
   unheard: string; sold: string; trader: Voice }
 type Three = Record<(typeof TownStanding.people)[number], Nature>;
 // What a town's path is written for: its id and name, its shrine's faith, the keeper's pronoun, and the three as
-// drawn; and whether it has a traveller at its fire.
+// drawn; whether it has a traveller at its fire; and who had promised to go with the last keeper, where somebody had
+// (the village's smith: village.kyrt's promise).
 export interface StandingTown { t: string; town: string; faith: string; pronoun?: string; natures: Three;
-  traveller?: boolean }
+  traveller?: boolean; friend?: string }
 // A path to companionship with the people of the reference game's first town (OR-2520; the owner, 29 November: "I
 // wish I could invest in her temple, or build up a social relationship"), as data/generation/town/bond.kyrt's town
 // groups say, proved on its shrine's keeper; Trader 1's lighter bond beside it. Each of the town's three is drawn a
@@ -34,7 +35,7 @@ export class TownStanding {
   static lines(region: Region, s: Settlement, f: Founding, cult: Cult): string[] {
     const pronoun = SettlementWriter.pronoun(s, 'priest', f)[0]?.[1] as string | undefined;
     return this.write({ t: s.id, town: s.name, faith: `faith_${cult.domain}`, natures: this.natures(region, s),
-      ...pronoun ? { pronoun } : {}, traveller: !!s.traveller });
+      ...pronoun ? { pronoun } : {}, traveller: !!s.traveller, friend: `${s.id}_smith` });
   }
   static write(at: StandingTown): string[] {
     const { t, natures } = at, keeper = natures.priest;
@@ -49,7 +50,7 @@ export class TownStanding {
       ...this.spoken(this.said.asks[keeper.nature]!, names),
       ...this.said.tells.includes(keeper.nature) ? this.spoken(this.said.told, names) : {},
       unheard: this.say(this.said.unheard, names),
-      sold: this.say(this.said.sold, names),
+      sold: this.say(this.said.sold, names), friend: at.friend ? ` friend bound to ${at.friend}.` : '',
       ...this.spoken(this.said.trader, names) };
     return [...this.people.flatMap(p => TownNatures.lines(`${t}_${p}`, natures[p])),
       ModuleSource.sharing([{ initial: ModuleSource.set('quantity', [`${t}_priest`, 'gold'], 3),

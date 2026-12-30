@@ -14,6 +14,9 @@ export class TinyCrypt {
   Initially Assert willing(hob, party).`;
   static sections(group: string): KyrSection[] { return Village.template.sections.filter(x => x.group === group); }
   static options(group: string): string[] { return this.sections(group).map(x => x.option); }
+  // This village has no smith, and its ninth farm nobody of its own (founders-bushel): the farms send a woman with a
+  // sack, as they do wherever nobody of the place has it. With one, it is the village of test/support/one-cast.
+  private static unsmithed(kyr: string): string { return kyr.replace(/^\s*ninth bound to .*$/m, ''); }
   static start(drawn: { foe: string; prize?: string; silver?: string }, callings = ['warrior'], more = '',
     { base, unwronged = '', beyond = [] }: { base?: BundleSource; unwronged?: string; beyond?: string[] } = {}):
     Promise<Tiny> {
@@ -33,7 +36,7 @@ export class TinyCrypt {
   Passage lane "the lane" is path between v_green and road taking 5 minutes.
   Person v_priest "Aiden" at v_shrine { Role "a priest". Peaceable. Pronouns he. }
   Initially Assert holdsTongue(v_priest).
-  ${KyrTemplates.fill(sections.flatMap(x => x.lines), values).join('\n  ')}
+  ${this.unsmithed(KyrTemplates.fill(sections.flatMap(x => x.lines), values).join('\n  '))}
   ${more}
   Company party "You" of ${callings.length} at road.`, { horizon: ['bonds', 'inhabitants', 'belongings', 'conflict', 'probing', ...beyond], seed: 'crypt', ...base ? { base } : {},
       party: callings.map((classId, i) => ({ name: ['Wren', 'Ash', 'Bryn', 'Cole'][i]!, raceId: 'human', classId })) });

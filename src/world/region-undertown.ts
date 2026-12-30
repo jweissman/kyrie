@@ -292,7 +292,8 @@ export class RegionUndertown {
       ...region.calendar ? { sky: RegionWeather.kinds(region, region.calendar) } : {} })
       : this.vaulted(s, { w, site: site.name }),
       // And the first way down to it, under the church of the village beside them (OR-13290).
-      ...wooded ? [...Village.crypt(region, s, { w, site: site.name }), ...DeepWrong.lines(s, { w, site: site.name,
+      ...wooded ? [...Village.crypt(region, s, { w, site: site.name }), ...Village.promise(s, w),
+        ...DeepWrong.lines(s, { w, site: site.name,
         wild: DeepWrong.wild(region), purpose, layout: plan.layout, last: depths.last! })] : [],
       // The measures every deep site declares are the country's already when it has one of its own.
       ...deep, ...(wooded ? this.unwritten(region) : [])

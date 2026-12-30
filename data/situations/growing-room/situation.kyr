@@ -7,6 +7,8 @@ Module growing_room "A room that grows" {
   Place wood "the wood" is site.
   Place deep "the way down" is room.
   Entity buyer: group "the buyer".
+  // And whoever's field it fell on, where somebody of the town has it.
+  Entity farm: group "whoever has the field".
 
   // ── The room, and the rooms it grows (the tables name them, and what each holds, by the country) ───────────────
   Place field "the flattened barley" is room within wood outdoors.
@@ -90,6 +92,17 @@ Module growing_room "A room that grows" {
     Says "'Came down in the night,' says {buyer}. 'It grows when nobody's looking. Draw me the inside as it stands and I'll give you two coin for it.'".
     On discuss { Assert knows(actor, drawing_wanted). }
   }
+  // It lies in somebody's field. While they stand owing the buyer their word (bonds.kyr's owesWord) the two do not speak,
+  // and the buyer buys what could be seen by asking; the word made good, one drawing is bought by both.
+  Topic about_field with farm "Ask {farm} about the glass room in the field" when knows(actor, glass_seen) and owesWord(farm, buyer) once {
+    Says "'It is my field it lies in,' says {farm}. '{buyer} will pay you to draw it, sooner than ask me the way across.'".
+    On discuss { Assert knows(actor, drawing_wanted). }
+  }
+  Topic about_field_now with farm "Ask {farm} what is to be done about the glass room" when knows(actor, glass_seen) and not owesWord(farm, buyer) once {
+    Says "'{buyer} and I go down of an evening to look at it,' says {farm}. 'Draw it for us both, and there is four coin in it.'".
+    On discuss { Assert knows(actor, drawing_wanted). }
+  }
+  Query bothBuy() means able(farm) and at(farm, ?p) and not owesWord(farm, buyer).
   Action draw_glass(actor: group, site: place) "Draw the glass room as it stands" {
     Requires able(actor) and at(actor, site) and newest(site) and knows(actor, drawing_wanted) and not drawnTrue()
       and not benighted(actor).
@@ -99,7 +112,7 @@ Module growing_room "A room that grows" {
   }
   Action sell_drawing(actor: group, site: place) "Give {buyer} your drawing of the glass room" {
     Requires able(actor) and at(actor, site) and at(buyer, site) and drawnTrue() and sold(glass_room) < drawn(glass_room).
-    On success { Set sold(glass_room) to drawn(glass_room). Increase quantity(actor, gold) by 2. }
+    On success { Set sold(glass_room) to drawn(glass_room). Increase quantity(actor, gold) by 2. If bothBuy(), Increase quantity(actor, gold) by 2. }
     Result "{buyer} looks it over and pays. 'Till it grows again,' says {buyer}.".
   }
   Topic outgrown with buyer "Ask {buyer} if the old drawing will do" when sold(glass_room) > 0 and grown(glass_room) + 1 > sold(glass_room) and not drawnTrue() {

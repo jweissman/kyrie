@@ -199,6 +199,13 @@ Module world_bonds "Standing with people, and what each of them values" {
   // (discovery.kyr). It is said from here, by those it lies between and whoever saw it, and by nobody else.
   Relation doneBy(fact, group). Relation doneTo(fact, group). Measure doneAgo(fact).
   Query remembers(g: group, f: fact) means doneBy(f, g) or doneTo(f, g) or witnessed(g, f).
+  // A word given, or a thing lent, is such an act, and is owed for until it is made good, or until whoever it was given
+  // to lets them off (letsOff, as another story may have them do). Any story may ask whether somebody stands owing, and
+  // to whom, and none asks which story it was of (DR-616).
+  Relation owedFor(fact). Relation letsOff(group, group).
+  Query owesWord(g: group, to: group) means owedFor(?f) and doneBy(?f, g) and doneTo(?f, to).
+  Query standsOwing(g: group) means owedFor(?f) and doneBy(?f, g).
+  Rule let_off when letsOff(?to, ?g) and owedFor(?f) and doneBy(?f, ?g) and doneTo(?f, ?to) { Retract owedFor(?f). }
   // Home from somewhere that might have kept the company (OR-12377). A site where something lives that means it harm is
   // written so (peril), and is its outing from the time it goes in, until another is. Whoever keeps the inn it next
   // comes to reads it off the company, once for each such place, and asks: unasked, nobody at home had said a word of a
