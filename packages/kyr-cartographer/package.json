@@ -1,0 +1,20 @@
+{
+  "name": "kyr-cartographer",
+  "version": "0.1.0",
+  "description": "Floors laid out flat: rooms, walls, corridors, doors and what stands in them, on squares, from plain values",
+  "type": "module",
+  "private": true,
+  "exports": {
+    ".": "./src/index.ts",
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "test": "bun test",
+    "typecheck": "tsgo --noEmit -p .",
+    "check": "bun run typecheck && bun run test",
+    "timings": "bun test --timings=test/timings.json --update-timings"
+  },
+  "devDependencies": {
+    "typescript": "^5"
+  }
+}

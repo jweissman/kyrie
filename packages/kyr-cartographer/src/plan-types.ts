@@ -1,0 +1,64 @@
+// What a plan is asked for by, and what comes back. Plain values, both ways: whoever asks says what rooms there are,
+// what each is for and what joins them; the plan says where every wall, corridor, door and stair of them lies, by the
+// square. A square is one number, y * width + x.
+export type Point = readonly [x: number, y: number];
+// The left, the top, how many squares across and how many down.
+export type Box = readonly [x: number, y: number, w: number, h: number];
+// A side: 0 east, 1 south, 2 west, 3 north.
+export type Side = 0 | 1 | 2 | 3;
+
+// What the whole of it is made in: laid by masons, cut in the rock, or never made at all.
+export type Made = 'built' | 'cut' | 'cave';
+export type RoomUse = 'plain' | 'stair' | 'hall' | 'gallery' | 'chapel' | 'tomb' | 'cell' | 'store' | 'cache' | 'leader'
+  | 'guard' | 'camp' | 'work' | 'books' | 'pool' | 'den';
+export type RoomShape = 'square' | 'cut' | 'round' | 'cross' | 'apse' | 'ell' | 'cave';
+export type WayKind = 'passage' | 'arch' | 'door' | 'gate' | 'crawl' | 'steps';
+export type Shut = 'hidden' | 'locked' | 'barred';
+export type FixtureKind = 'pillar' | 'tomb' | 'bier' | 'altar' | 'statue' | 'brazier' | 'bench' | 'table' | 'stool'
+  | 'bed' | 'shelf' | 'crate' | 'barrel' | 'urn' | 'fire' | 'throne' | 'rack' | 'anvil' | 'hearth' | 'rubble' | 'web'
+  | 'roots' | 'spike' | 'mushroom' | 'bones' | 'chest';
+
+export interface AskedPlace {
+  id: string;
+  // Its cell among the others, a column and a row: where it stands of them, and not how far off.
+  at: Point;
+  // The hints it is shaped and furnished by, each of which may be left out.
+  use?: RoomUse; shape?: RoomShape; age?: Degree; wet?: Degree;
+  // What the world has standing in it, drawn before anything else is.
+  has?: readonly { id: string; kind: FixtureKind }[];
+  // Found only later: set in what room the others leave it, so that nothing about them tells of it.
+  later?: boolean;
+}
+export type Degree = 0 | 1 | 2 | 3;
+export interface AskedWay { id: string; a: string; b: string; kind: WayKind; shut?: Shut; later?: boolean }
+// A way off the plan: up or down, or out by a passage.
+export interface AskedLeaving { id: string; from: string; goes: 'up' | 'down' | 'out'; by: 'stair' | 'ladder' | 'passage' }
+export interface PlanAsked {
+  // Whatever stays the same of it for ever: the same seed draws the same plan.
+  seed: string;
+  made: Made; age: Degree; wet: Degree;
+  // The first is where it is come in by.
+  places: readonly AskedPlace[]; ways: readonly AskedWay[]; leaving: readonly AskedLeaving[];
+}
+
+export interface PlanRoom {
+  id: string; use: RoomUse; shape: RoomShape; at: Box; squares: number[];
+  // The line of its wall, in squares; and the side its best thing is set against, away from its doors.
+  outline: Point[]; head: Side;
+}
+// The squares a way goes over, the first in one room and the last in the other; and those where it goes over another.
+export interface PlanWay { id: string; a: string; b: string; kind: WayKind; squares: number[]; over: number[] }
+// A door stands on the edge of a square, on the side it is said to be.
+export interface PlanDoor { way: string; kind: 'arch' | 'door' | 'gate'; shut?: Shut; square: number; side: Side }
+// A stair, or the mouth of a passage, off a room on a side; or, inside, a hole in its floor.
+export interface PlanLeaving { id: string; room: string; goes: AskedLeaving['goes']; by: AskedLeaving['by']; at: Box; side: Side;
+  inside?: true }
+// facing: the side it is turned to, away from what it stands against. of: what of the world's it is; nothing else is.
+export interface PlanFixture { kind: FixtureKind; room: string; at: Box; facing: Side; of?: string }
+export interface FloorPlan {
+  width: number; height: number; made: Made;
+  rooms: PlanRoom[]; ways: PlanWay[]; doors: PlanDoor[]; leaving: PlanLeaving[]; fixtures: PlanFixture[];
+  // How the floor lies on each square (Lying), nothing where it is rock.
+  floor: Lying[];
+}
+export type Lying = '' | 'whole' | 'worn' | 'cracked' | 'missing' | 'water';
