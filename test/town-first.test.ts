@@ -192,3 +192,21 @@ describe('a town come home to', () => {
     expect(t.glance.acts[0]!.continues).toBe(true);
   });
 });
+describe('a buyer in the town turned cold on the company', () => {
+  // Sent to the gate to sell what she had found, talirawe's mage was told "Not you", and led straight back down past
+  // three ways to mend it: goods worth 144 coin went unsold through four homecomings (OR-13800).
+  it('has first what brings round the only buyer, turned cold on it, and then the sale', async () => {
+    const cold = ['Initially Assert refusesService(osk, party).', 'Initially Assert soured(osk, party).'];
+    const t = await HomeTown.come(1, ...cold);
+    await t.play('^To the gate');
+    expect(four(t)).toEqual([expect.stringMatching(/^Pay Osk three coin/), '*To the green']);
+    await t.perform(t.glance.acts[0]!.command!);
+    expect(four(t)[0]).toBe('Sell Osk the 2 things you found · 155 coin');
+    // Nor where he would have none of it whatever was done, nor with nothing to sell him.
+    for (const more of [cold.slice(0, 1), [...cold, 'Initially Assert wontBuy(osk, gem).', 'Initially Assert wontBuy(osk, ring).']]) {
+      const shut = await HomeTown.come(1, ...more);
+      await shut.play('^To the gate');
+      expect(four(shut)[0]).toBe('*To the green');
+    }
+  });
+});

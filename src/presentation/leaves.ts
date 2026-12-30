@@ -1,4 +1,7 @@
 import { TalkFocus } from './talk-focus';
+import { ChoicePrice } from './choice-price';
+import { CompanyLodging } from './company-lodging';
+import { Deals } from './deals';
 import type { Why } from './glance-types';
 import { Aspects } from './aspects';
 import { Attending } from './attending';
@@ -40,6 +43,18 @@ export class Leaves {
   // who had hailed the company was led to in gold for "Praise Captain Morrow's work"), a healer asked after (asked).
   static aside(schema = ''): boolean {
     return /^(buy|sell)_/.test(schema) || TalkFocus.asides.has(schema) || schema === 'ask_after';
+  }
+  // A light to buy: the first there is.
+  static light(leaves: readonly Choice[], { needs: { unlit }, schema, args }: Reading): Choice | undefined {
+    const wares = unlit ? leaves.filter(c => schema.get(c.command!) === 'buy_item')
+      .map(choice => ({ choice, kind: args.get(choice.command!)?.[1] ?? '' })) : [];
+    return wares.find(w => unlit!.has(w.kind))?.choice;
+  }
+  // The sale worth most, or what brings round whoever would buy and will not deal with them yet (Laden.shut).
+  static sale(leaves: readonly Choice[], r: Reading): { why: Why; note: string; choice: Choice }[] {
+    const sale = Deals.best(leaves, r.deals), round = !sale && CompanyLodging.round(leaves, r, r.needs.shut);
+    return sale ? [{ why: 'spoils', note: ChoicePrice.priced(sale), choice: sale }]
+      : round ? [{ why: 'spoils', note: 'they would buy what you found', choice: round }] : [];
   }
   // Somebody to ask after a healer, for a company with someone hurt that knows of none (services.kyr's ask_after;
   // DR-528): the reason their talk is led for, and the act within it.
