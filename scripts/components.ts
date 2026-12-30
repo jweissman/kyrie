@@ -11,6 +11,7 @@ export class Components {
     'parley', 'peril', 'press-on', 'pressing', 'quarry', 'reactions', 'summoning', 'tactics', 'telegraph'];
   static readonly paths: Record<string, RegExp> = {
     language: /^packages\/kyr-lang\/src\//,
+    cartographer: /^packages\/kyr-cartographer\/src\//,
     rules: /^src\/rules\//,
     combat: new RegExp(`^src/(blows/|(${this.fights.join('|')})\\.ts$)`),
     campaign: /^src\/campaign\//,
@@ -26,7 +27,7 @@ export class Components {
     return Object.keys(this.paths).find(name => this.paths[name]!.test(path));
   }
   static files(name: string): string[] {
-    return ['src', 'packages/kyr-lang/src', 'web', 'scripts'].flatMap(dir => [...new Glob(`${dir}/**/*.{ts,tsx}`)
-      .scanSync('.')]).filter(path => !path.includes('node_modules/') && this.of(path) === name).sort();
+    return ['src', 'packages/kyr-lang/src', 'packages/kyr-cartographer/src', 'web', 'scripts'].flatMap(dir =>
+      [...new Glob(`${dir}/**/*.{ts,tsx}`).scanSync('.')]).filter(path => !path.includes('node_modules/') && this.of(path) === name).sort();
   }
 }

@@ -1581,6 +1581,8 @@
     "test/small/zx-light.test.ts": 105,
     "test/small/carried-used.test.ts": 30,
     "test/small/place-ids.test.ts": 77,
-    "test/small/kept-time.test.ts": 27
+    "test/small/kept-time.test.ts": 27,
+    "packages/kyr-cartographer/test/plan-holds.test.ts": 896,
+    "test/small/floor-plans.test.ts": 886
   }
 }

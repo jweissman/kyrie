@@ -103,6 +103,8 @@ jobs:
       - if: ${{ !cancelled() }}
         run: bun run test:lang
       - if: ${{ !cancelled() }}
+        run: bun run test:cartographer
+      - if: ${{ !cancelled() }}
         run: bun run test:lang:corpus
   # The player's contracts (an aim's target, the map's journeys, the choices on the page; the opening played as a player
   # who knows only the page), and every one of the small worlds, where a push runs its budget's worth (DR-412, DR-521).

@@ -523,15 +523,19 @@ Feature: Wayfinding and bearings
     Status: open (28 Dec)
     When: gamma, Game
 
-  @OR-13870 @P1 @requirement
+  @OR-13870 @P1
   Scenario: A floor of a dungeon is laid out as rooms, walls, corridors and doors on one grid
-    Wanted: From the places and the ways the world has, one plan on squares: each room's floor by its size and shape, the walls about
-      it, corridors that cross no other room, each door by its kind, the stairs; the same for the same floor always | the owner, 30 December
-      (asks/2026-12-30-structures-drawn.md; DR-632)
-    How: acceptance: over two hundred drawn floors and every floor written by hand, every way is a corridor that can be walked
-      from room to room, and no two rooms touch; a way between rooms that are not neighbours is led round the others
-    Status: open (30 Dec)
-    When: gamma, Instruments
+    Spec: test/small/floor-plans.test.ts
+    In: a floor of a dungeon laid out flat
+    Test: is rooms and corridors that can be walked, for each of two hundred drawn
+    Sources: OR-13870 (the owner, 30 December, asks/2026-12-30-structures-drawn.md; DR-632)
+    Status: closed (30 Dec): src/topology/floor-plans gives packages/kyr-cartographer a floor's places, ways and cells,
+      and is given back one plan on squares, the same always for the same floor
+
+  Scenario: A floor written by hand is laid out so too, its ways to rooms that are not neighbours led round the others (OR-13870)
+    Spec: test/small/floor-plans.test.ts
+    In: a floor of a dungeon laid out flat
+    Test: is so of every floor written by hand, its ways between rooms that are not neighbours led round the others
 
   @OR-13871 @P1 @requirement
   Scenario: The plan of a floor is drawn in ink on the painted page, and its rooms are pressed as its rows are

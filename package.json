@@ -44,6 +44,7 @@
     "test:small": "bun --config=/dev/null scripts/small-lane.ts",
     "test:small:all": "bun --config=/dev/null scripts/small-lane.ts --all",
     "test:lang": "bun run --cwd packages/kyr-lang check",
+    "test:cartographer": "bun run --cwd packages/kyr-cartographer check",
     "test:lang:corpus": "bun scripts/kyr-corpus-digest.ts && bin/kyrie lint",
     "test:contracts": "bun test --parallel test/choice-contract.test.ts test/creature-pipeline.test.ts test/creature-variation.test.ts test/devices.test.ts test/natural-history.test.ts test/geology.test.ts test/authorability.test.ts test/deem-cli.test.ts test/module-shadow.test.ts",
     "test:intent": "bun test test/objective-target.test.ts test/hex-ways.test.ts test/choice-contract.test.ts test/stakes.test.ts test/danger-talk.test.ts test/aim-inside-site.test.ts",

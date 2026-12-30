@@ -28,7 +28,7 @@ export class TestFor {
   }
   static specs(): string[] {
     const held = Object.keys((JSON.parse(readFileSync('test/quarantine.json', 'utf8')) as { files: object }).files);
-    return ['test', 'packages/kyr-lang/test'].flatMap(dir => [...new Glob(`${dir}/**/*.test.ts`).scanSync('.')])
+    return ['test', 'packages/kyr-lang/test', 'packages/kyr-cartographer/test'].flatMap(dir => [...new Glob(`${dir}/**/*.test.ts`).scanSync('.')])
       .filter(spec => !/-(browser|images)\.test\.ts$/.test(spec) && spec !== 'test/adventures.test.ts')
       .filter(spec => !held.includes(spec)).sort();
   }

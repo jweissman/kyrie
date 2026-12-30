@@ -4,6 +4,7 @@
 !bunfig.toml
 !data/
 !package.json
+!packages/kyr-cartographer/
 !packages/kyr-lang/
 !ratchets.json
 !scripts/
