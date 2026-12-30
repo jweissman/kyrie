@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { GraveTable } from './support/grave-table';
+import { Knowing } from '../src/presentation/knowing';
 import type { Tiny } from './support/tiny';
 
 // Somebody came after you (data/situations/came-after; OR-13789, DR-628): a rescue that is too late. He dies whatever
@@ -35,6 +36,13 @@ describe('somebody who came after the company', () => {
       expect(his()).toEqual(['take_leave', 'tu__asks_again', 'tu__carries_him', 'tu__goes_on', 'tu__stays']);
       expect(t.campaign.offered().map(o => o.id).some(id => id.startsWith('go(') && id.includes('t__deep'))).toBe(true);
     }
+  });
+  // Three of four led lives that held the errand never did it: "Nobody has told you where Pernel Marsh is."
+  it('is said to live with somebody the company then knows where to find, though it has never been there', async () => {
+    const t = await GraveTable.start(stage), at = () => Knowing.toldAt(t.campaign, 't__v_smith');
+    expect(at()).toBeUndefined();
+    await t.play(...GraveTable.down);
+    expect(at()).toBe('t__v_smithy');
   });
   it('dies with the company by him, an hour on, and the truth of it is kept in the floor', async () => {
     const t = await down(), before = t.campaign.tickState.current.elapsed;

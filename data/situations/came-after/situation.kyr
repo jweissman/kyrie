@@ -18,6 +18,8 @@ Module came_after "Somebody came after you" {
   // How it stands with him is said at the first sight of him, so that nobody is led to hope: he dies in every case.
   Entity found: fact "{boy}, who lives with {neighbour}, is dying in {home}.".
   Rule finds_him when at(party, home) and at(boy, home) and not knows(party, found) says "'Is somebody there?' says a voice beside the stone bed. It is {boy}, who came down after you. A stone has fallen out of the broken wall, and he is under the edge of it. No hand could mend it now, and no prayer. He knows that." teaches found { }
+  // Where they are to be found is told with it: led lives had held the errand to {neighbour} and known no way there.
+  Rule tells_where when knows(party, found) and at(neighbour, ?where) once { Assert tellsWhere(found, neighbour, ?where). }
   Objective sit when knows(party, found) and at(boy, home) until knows(party, wish) toward boy "Sit down by {boy}.".
   Entity wish: fact "{boy} thought that the way was safe, since you came home by it.".
   Topic asks with boy "Sit down by {boy}" when knows(actor, found) once {
