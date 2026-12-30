@@ -86,7 +86,7 @@ export class ScreenModel {
     const ground = TopicGrounds.said.bind(TopicGrounds, view, names, view.actor), bearer = knowing.whole.bind(knowing);
     const grouped = ChoiceGrouping.group(Withheld.rows(campaign, finds.rows), { present, names, prices, passageOf,
       ...finds.words(ScreenModel.tell), news: knowing.news(frame.rows), bearer,
-      offTrail: knowing.offTrail.bind(knowing), ...Exposure.of(world),
+      offTrail: knowing.offTrail.bind(knowing), ...Exposure.of(world), member: Carriers.member.bind(Carriers, campaign),
       ...view.party.length === 1 ? { solo: true } : {}, ...CompanySenses.player(campaign),
       world, reckon: DangerSense.reckon.bind(DangerSense, campaign), asks: DangerSense.asks.bind(DangerSense, campaign),
       worn: Carriers.worn(campaign), holder: Carriers.holder.bind(Carriers, campaign),

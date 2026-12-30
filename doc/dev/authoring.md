@@ -619,6 +619,12 @@ wrong at its line.
   grew), and whose talk it is (`inn_talk`, `shop_talk`, `shrine_talk`). A day later that person in each of the two towns
   nearest has heard of it (`heardOf(who, rim_off)`, which any rule, topic or greeting may read) and can be asked what is
   said of the place. One with words of their own for it has a Topic of yours: add `Assert ownWords(near, rim_off).`
+- A promise or a loan between two of the town is an act the world keeps: a fact with `doneBy`, `doneTo` and `doneAgo`,
+  `witnessed` by whoever saw it, and `owedFor` until it is made good or `letsOff(to, by)` ends it. A story that has
+  either of them reads `owesWord(who, to)` or `standsOwing(who)`, and never the story the promise was of (DR-616;
+  `data/situations/unkept-word`, test/one-cast).
+- A line that says where somebody is teaches it as well: `Assert toldWhere(party, giver, home)` (services.kyr). An aim
+  toward somebody the company has not seen, nor been told a place of, leads nowhere, whatever the words said (OR-13721).
 - In a scene, that is the mark of how it ended, and needs no other: the glossary says `the fine is paid: noised(fine_paid,
   home, inn_talk)`, the act `(the fine is paid)` makes it so, and every page reads it. Who has been told is `[if you have
   yet to tell near of heifer out]`, never a flag (data/situations/pound-heifer).
@@ -789,6 +795,12 @@ what its neighbours declare for unknown (OR-12944).
 - `bin/kyrie reach <campaign>` plays a curious player and lists what it never reached.
 - `bin/kyrie forecast <campaign> [--callings warrior,mage]` says how each band would go against novices of each calling.
 - `bin/kyrie inspect --why …` explains (§5).
+
+**Revise a line where it was met.** `bin/kyrie revise keep <name> --world <seed> "<label>" …` (or a campaign, or a kept
+play) plays to a moment and names the file and line of all it told; `revise where <name> "words"` names those of any
+line on the way. Edit it there, then `bin/kyrie revise again <name>` plays the same choices and sets what is said now
+beside what was said, with whatever else changed on the way. Where the edit changes the way itself it says PARTED, at
+which step and why, and plays no further. What does not compile is said at its line in your own file.
 
 **A probe campaign.** A situation or site has no campaign of its own. Install it in a small country of its own under
 `test/fixtures/<id>/`, as `bin/kyrie new site <id>` writes for a site. Then a spec walks it with

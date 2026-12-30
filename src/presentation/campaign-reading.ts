@@ -1,5 +1,5 @@
 import type { CampaignView } from '../campaign-view'; import type { CampaignEvent } from '../record';
-import { type Operator, WorldReads, EntityIndex, ModuleWriter } from 'kyr-lang';
+import { type Operator, WorldReads, EntityIndex, ModuleWriter, ObservationText } from 'kyr-lang';
 import { ReadoutReads } from '../campaign/readout-reads';
 import { Membership } from '../campaign/membership';
 import type { Creature } from '../creature';
@@ -7,6 +7,10 @@ import { Roles } from '../ports/roles';
 import { FictionalTime } from '../time';
 import type { Screen } from './screen-types';
 
+// One who leads on a floor of a dungeon, or by whom its cache is told of: where they are, and whether they are beaten.
+export interface FloorHolder { id: string; floor: string; name: string; at?: string; beaten: boolean }
+// known: the fact that tells of the cache is known; laden: whoever keeps it still has some of it.
+export interface FloorsRead { leaders: FloorHolder[]; caches: (FloorHolder & { known: boolean; laden: boolean })[] }
 export interface Moment { world: CampaignView['world']; parts: readonly unknown[] }
 // The campaign as a player's reading of it turns on (OR-740; platform-separation.md, the fifth review's step 1), one
 // immutable value for as long as none of it changes, from which the rows, what is perceived and what is withheld are
@@ -111,6 +115,26 @@ export class CampaignReading {
     const began = !joined && !!first
       && EntityIndex.of(campaign.module.entities).byId.get(member)?.creatureId === first;
     return own ?? (began ? Membership.pronouns(world, company!) : undefined);
+  }
+  // How whoever leads on each floor of a dungeon stands, and whatever tells of its cache, as they are declared
+  // (passages.kyr's leadsFloor and floorCache): what the floors' rows are made of (Floors), which say none of it before
+  // the company has met them or found it.
+  static floors(campaign: CampaignView): FloorsRead {
+    const actor = campaign.playerActor ?? 'party';
+    return { leaders: this.holders(campaign.world, 'leadsFloor'), caches: this.holders(campaign.world, 'floorCache')
+      .map(c => ({ ...c, known: campaign.world.test(ModuleWriter.call('knows', actor, c.id)),
+        laden: this.first(campaign.world, 'deepCarried', c.id) })) };
+  }
+  private static holders(world: CampaignView['world'], relation: string): FloorHolder[] {
+    return world.related(relation).map(({ args: [who, floor] }) => {
+      const id = who!, at = world.one('at', id);
+      return { id, floor: floor!, name: ObservationText.label(world, id), ...at ? { at } : {},
+        beaten: ['dead', 'routed'].some(state => world.test(ModuleWriter.call(state, id)))
+          || this.first(world, 'yielded', id) };
+    });
+  }
+  private static first(world: CampaignView['world'], relation: string, id: string): boolean {
+    return world.related(relation).some(r => r.args[0] === id);
   }
   // Those of the company before one of them, or all of it, for one not of it: each read by its stamp (ReadoutReads), so
   // that a sheet told apart from theirs is kept while none of them changes (OR-12761).

@@ -1,5 +1,6 @@
 import type { Named, Screen } from '../presentation/screen-types';
 import { AimSaid } from '../presentation/aim-said';
+import { Floors } from '../presentation/floors';
 import { HeldActs } from '../presentation/held-acts';
 import { Surfaces } from '../presentation/surfaces';
 import { Words } from '../presentation/words';
@@ -12,7 +13,7 @@ import { Words } from '../presentation/words';
 // see to, each person and each place its knowledge names, and each word heard of nothing in particular; held up as the
 // encyclopedia's cards are (PageHints.present: the folio's cards), a page a card deep. Every row says what it acts on:
 // "Follow your aim to find the goat", never "Follow this"; each page's way back is its own row.
-export type NoteKind = 'matter' | 'asked' | 'person' | 'place' | 'word' | 'done';
+export type NoteKind = 'matter' | 'asked' | 'floor' | 'person' | 'place' | 'word' | 'done';
 // What a row of a note's page does: follow the matter (its command, as the act is taken), see its place on the map,
 // or go back to the notes' cards.
 export type NoteAct = { kind: 'follow'; command: string } | { kind: 'chart'; place: string } | { kind: 'back' };
@@ -33,7 +34,7 @@ export class Notebook {
   static readonly ask = 'Notes';
   static readonly back: NoteRow = { id: 'notes:back', label: 'Back to your notes', act: { kind: 'back' } };
   static readonly titles: Record<NoteKind, string> = { matter: 'What you mean to do',
-    asked: 'What you asked after', person: 'People',
+    asked: 'What you asked after', floor: 'Floors you have come to', person: 'People',
     place: 'Places', word: 'What you have heard and seen', done: 'Seen through' };
   static of(screen: Screen): Notes {
     const named = new Map<string, Note>(), words: Note[] = [];
@@ -44,6 +45,7 @@ export class Notebook {
       for (const n of about) { (named.get(n.id) ?? this.named(named, n)).facts.push(fact); }
     }
     const kinds: [NoteKind, Note[]][] = [['matter', this.matters(screen)], ['asked', this.asked(screen)],
+      ['floor', this.floors(screen)],
       ['person', [...named.values()].filter(n => n.kind === 'person')],
       ['place', [...named.values()].filter(n => n.kind === 'place').map(n => this.charted(screen, n))],
       ['word', words], ['done', this.done(screen)]];
@@ -70,6 +72,13 @@ export class Notebook {
       facts: [{ text: a.told }], rows: [...a.follow ? [{ id: `notes:follow:${a.id}`,
         label: `Make it ${HeldActs.aimNamed(screen, a)}`, act: { kind: 'follow' as const, command: a.follow } }] : [],
       this.back] }));
+  }
+  // The floors of the dungeons come to, the lowest first: which it is and its name, and what is known of it.
+  private static floors(screen: Screen): Note[] {
+    return (screen.floors ?? []).toReversed().map(f => ({ id: `floor:${f.id}`, kind: 'floor', title: f.title,
+      kicker: f.here ? 'You are here' : 'A floor you have been on',
+      say: Floors.told(f), facts: f.facts.map(([k, v]) => ({ text: `${k}: ${v}` })),
+      rows: [this.back] }));
   }
   // Each aim held, the followed first: its title its heading, its whole words its first fact, its parts, the story it
   // is part of its kicker; followed or to follow by name, and where it names a place the map shows, that place on it.

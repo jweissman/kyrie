@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "about": "The word not kept (OR-13623; DR-593, DR-616): somebody promised to go with a person who then went alone, and did not come back; who was promised has not spoken to them since. The promise is an act the world has kept from before (word: bonds.kyr's doneBy, doneTo, witnessed) and is owed for (owedFor), so that any other story of theirs can read it. The company is asked to carry a lantern where they should have gone. Made good by its light, seen from home after dark; or by whoever gave it going there alone, told that it was theirs to do; or let go in another story (letsOff). Then who gave it, who was given it and who heard it given say otherwise than before. Whoever gave it dead, the lantern hangs on its hook and whoever heard the promise says so. The light, wherever it came from, is answered (out: the way in to the adventure the town leads to first), which is read by it at the stones, or told by whoever sat there: the company's way out of the village.",
+  "source": "situation.kyr",
+  "rules": ["core", "bonds", "dominion", "belongings", "services"],
+  "globals": ["party"],
+  "imports": ["party", "home", "green", "far", "out", "giver", "owed", "hearer", "word", "answered"],
+  "at": "home",
+  "roles": {
+    "party": { "type": "group" },
+    "home": { "type": "place" },
+    "green": { "type": "place" },
+    "far": { "type": "place" },
+    "out": { "type": "place" },
+    "giver": { "type": "group" },
+    "owed": { "type": "group" },
+    "hearer": { "type": "group" },
+    "word": { "type": "fact" },
+    "answered": { "type": "fact" }
+  }
+}

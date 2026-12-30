@@ -4330,8 +4330,8 @@
    "made": "1139q5tolyggm"
   },
   "data/rules/bonds.kyr": {
-   "text": "2qhjfq1limddi",
-   "made": "1fus97wcsyval"
+   "text": "18ss8vfx920pi",
+   "made": "ohquvj28g4wn"
   },
   "data/rules/canon.kyr": {
    "text": "2t9m254vuznfj",
@@ -4410,8 +4410,8 @@
    "made": "3a1sbf7d53vua"
   },
   "data/rules/passages.kyr": {
-   "text": "2szdoj7smlex9",
-   "made": "3841d3ldjn8jt"
+   "text": "fmn7u4w47av3",
+   "made": "1xpzt1x15ow0u"
   },
   "data/rules/people.kyr": {
    "text": "16dmoetbtfyql",
@@ -4538,8 +4538,8 @@
    "made": "1kjx2avras7ay"
   },
   "data/situations/growing-room/situation.kyr": {
-   "text": "3qu52g5coxrkq",
-   "made": "2hi6vzjqefafa"
+   "text": "2bx0evd3c3rqm",
+   "made": "3i4f98o33j42o"
   },
   "data/situations/hole/situation.kyr": {
    "text": "1ijh5bpt5vv4v",
@@ -4616,6 +4616,10 @@
   "data/situations/undercroft/situation.kyr": {
    "text": "3eqbb7zyh4aq6",
    "made": "3cq87aatnfi4t"
+  },
+  "data/situations/unkept-word/situation.kyr": {
+   "text": "3pjup066tp27f",
+   "made": "14cmrb27vvink"
   },
   "data/situations/unquiet-tower/situation.kyr": {
    "text": "3kh9wajxzsf8g",

@@ -56,7 +56,9 @@ describe('the town\'s leads', () => {
       const reached = `(been(party, ${room}) or been(party, ${way}))`;
       expect(text).toContain(`On discuss { Assert knows(actor, ${room}_beyond). Assert knows(actor, ${way}_known). `
         + `Assert ${id}_led(actor). }`);
-      expect(text).toContain(`Objective ${id}_aim when ${id}_led(party) and not ${reached} toward ${way} `);
+      // The first alone is also led to by the smith's lantern, answered there (OR-13724).
+      expect(text).toContain(`Objective ${id}_aim when (${id}_led(party)${i ? '' : ` or knows(party, ${t}_answered)`}) `
+        + `and not ${reached} toward ${way} `);
       // Its way within the town's own hex (OR-8125): a place of the town's wild, off one of its open places by a track
       // hidden until the lead tells of it.
       expect(text).toContain(`Place ${way} "the way to ${p.name}" is room within ${t}_wood outdoors.`);

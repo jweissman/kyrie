@@ -20,4 +20,17 @@ describe('the heads kept for a tree', () => {
       expect(new HeadsFile(root).read()).toBeUndefined();
     } finally { rmSync(root, { recursive: true, force: true }); }
   });
+  // A head is written in no template of a country, and is the same in every world (OR-13784).
+  it('are the same after an edit to a country\'s template, and none after one to anything else', () => {
+    const root = mkdtempSync(join(tmpdir(), 'kyrie-heads-')), at = (f: string) => join(root, 'data', f);
+    try {
+      mkdirSync(join(root, 'data'));
+      for (const f of ['town.kyrt', 'story.scene']) { writeFileSync(at(f), 'one'); }
+      new HeadsFile(root).write('the heads');
+      writeFileSync(at('town.kyrt'), 'one, and another');
+      expect(new HeadsFile(root).read()).toBe('the heads');
+      writeFileSync(at('story.scene'), 'one, and another');
+      expect(new HeadsFile(root).read()).toBeUndefined();
+    } finally { rmSync(root, { recursive: true, force: true }); }
+  });
 });

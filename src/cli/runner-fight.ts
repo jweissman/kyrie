@@ -6,6 +6,7 @@ import type { Command } from '../model';
 import { Tactics } from '../tactics';
 import { Pressing } from '../pressing';
 import { Foregone } from '../ui/foregone';
+import { Figures } from '../figures';
 import { FoeIntents } from '../foe-intents';
 import { ItemCatalog } from '../item-catalog';
 import { ItemNames, type ArenaAbility } from 'kyr-lang';
@@ -14,6 +15,7 @@ import { CombatTelling, type Telling } from '../ui/combat-telling';
 import { FightAnswers, type Answers } from '../ui/fight-answers';
 import { FightStakes } from '../presentation/fight-stakes';
 import { FightPace } from '../presentation/fight-pace';
+import { ConditionMarks } from '../presentation/condition-marks';
 import { RowPerson } from '../presentation/row-person';
 import { FightStopped } from '../ui/fight-stopped';
 import type { ActType } from '../presentation/offer';
@@ -163,15 +165,17 @@ export class RunnerFight {
   private static stake(b: Battle, { ability, why }: ActionChoice, target: string): string {
     const a = RunnerFight.answers(b, ability), broken = FightAnswers.broken(a, target, why);
     const said = FightAnswers.said(a).turns ?? FightStakes.breaks({ id: target, name: target, ...broken });
-    return said ? ` (${said})` : '';
+    const step = Figures.would(b.view, b.view.combatants.find(f => f.id === b.view.actor)!, ability, { target });
+    const all = [step?.said, said].filter(Boolean).join('; ');
+    return all ? ` (${all})` : '';
   }
   private static answers(b: Battle, ability: ArenaAbility): Answers {
     const state = b.view;
     return FightAnswers.of(state, state.combatants.find(f => f.id === state.actor)!, ability);
   }
   private static side(b: Battle, ours: boolean): string {
-    return b.state.combatants.filter(f => (f.team === 'fighters') === ours).map(f => `${f.name} ${f.hp}/${f.maxHp}`)
-      .join(' · ');
+    return b.state.combatants.filter(f => (f.team === 'fighters') === ours).map(f => [`${f.name} ${f.hp}/${f.maxHp}`,
+      ...f.statuses.flatMap(s => ConditionMarks.steps(s) ?? [])].join(', ')).join(' · ');
   }
   private static name(b: Battle, id: string): string { return b.state.combatants.find(f => f.id === id)?.name ?? id; }
   // Why a fight act asked for is not offered: it is another's turn (cold play 3, CL-21: Prepare Charge refused, it

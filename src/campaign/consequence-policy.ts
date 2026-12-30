@@ -64,6 +64,8 @@ const silent = ['canTrain', 'relieves', 'untilTurn', 'dice', 'watch', 'untilDark
   // company's watch (keenness, the SRD's passive Perception), as capable: the projection's, read by what notices them,
   // never news.
   'hasCalling', 'hasAncestry', 'craft', 'temperament', 'keenness',
+  // A word given, no longer owed for (bonds.kyr, DR-616): those it lies between say so, in whichever story ended it.
+  'owedFor',
   'price', 'goodsPrice', 'itemKind', 'thanksPriced', 'thanksPricedItem', 'withheld', 'objected', 'searched', 'stage',
   'stageDue', 'tolerates', 'peaceable', 'receipt', 'addressed', 'acquainted', 'greeted', 'been', 'tookWay', 'stoodAt',
   'arrivedAt', 'toldMatter', 'toldBy', 'learnedFrom', 'readIn', 'writtenIn', 'warned', 'dark', 'unlit', 'persona',

@@ -126,7 +126,7 @@
 // What was said of the bell before it was found, and what is met a night after it is hung, sold or kept
 // (data/situations/missing-bell): no part of the world until the empty frame has been seen, or the bell found.
   Stage {t}_missing "the missing bell" of missing-bell at {t}_shrine when knows(party, {t}_shrine_lacks) or knows(party, {t}_bell_found) {
-    room bound to {t}_taproom. keeper bound to {t}_priest. teller bound to {dealer}. trader bound to {t}_merchant. bell bound to {t}_shrine_bell.
+    room bound to {t}_taproom. keeper bound to {t}_priest. teller bound to {dealer}. trader bound to {t}_merchant. bell bound to {t}_shrine_bell.{!friend}
   }
 // The steps of the keeper's standing, said as they come, and the end of the path: asked along at six.
 --- steps

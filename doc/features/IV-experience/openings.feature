@@ -431,6 +431,11 @@ Feature: Openings
     In: the mill walked whole
     Test: leaves a way out, and something to do, from every state, knowing nothing
 
+  Scenario: The mill leaves a way out from every state to one who knows all that each way with Morrow asks (OR-11019)
+    Spec: test/mill-dead-ends-b.test.ts
+    In: the mill walked whole, by one who knows it
+    Test: leaves a way out, and something to do, from every state, knowing all that each way with Morrow asks
+
   Scenario: Morrow told of the silver goes below the last step for it, and the bolt is shot (OR-11019)
     Spec: test/mill-endings.test.ts
     In: the ways the mill ends

@@ -93,7 +93,7 @@ export class GoldFollower {
   static leave(f: Frame): Choice | undefined { return f.question?.talk?.dismiss; }
   private static lit(f: Frame): Choice | undefined {
     const at = f.leaf.glance?.continuance, place = f.question?.place;
-    const waits = at && 'said' in at && at.said === AimContinuity.unfollowed;
+    const waits = at && 'said' in at && [AimContinuity.unfollowed, AimContinuity.noted].includes(at.said ?? '');
     return waits && place ? this.flat(place.rows).find(r => r.id === place.lit && r.command) : undefined;
   }
   // No fight is gold (AimAnswer.grave). Where the page says that the one here stands in the aim's way or warns the

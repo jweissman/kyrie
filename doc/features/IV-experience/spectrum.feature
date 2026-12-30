@@ -1013,3 +1013,24 @@ Feature: The Spectrum: the player descaled, a rendering option
     Spec: test/features/interface/spectrum-trade.pin.test.ts
     In: Interface › Trade in the Spectrum
     Test: says on a lamp's row, lit or not, that the company has no oil for it
+
+  @OR-13795 @P2 @requirement
+  Scenario: The Spectrum has no aside, and everything the aside held is come to by the page's own rows
+    Wanted: No hamburger and no aside in the Spectrum, on any page at any width; one page of the engine's has the company,
+      the aims, the map where it is had and Options, with the hour, light, food, coin, the floor and the aim said over them;
+      come to by Escape from a place at rest, by a press on
+      the place's name, and by a row at the end of the place's own; and each row and fact of the painted page's aside is come to
+      by rows alone, on a phone, with no key pressed | the owner, 30 December
+      (asks/2026-12-30-spectrum-without-aside.md; DR-630)
+    Status: open (30 Dec)
+    When: M22-beta, Game
+
+  @OR-13796 @P2 @requirement
+  Scenario: The Spectrum's painting has the whole screen, with no bar across its top
+    Wanted: No status line at the top on any page: the painting reaches the top edge, where one is stands whole at the head
+      of the words (a phone's bar cut it short: "The foot of the stair · Dun…"), and what a template kept there, the purse
+      in a trade and the round in a fight, is said among its words | the owner, 30 December
+      (asks/2026-12-30-spectrum-without-aside.md; DR-630)
+    How: after OR-13795
+    Status: open (30 Dec)
+    When: M22-beta, Game

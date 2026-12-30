@@ -70,10 +70,15 @@ Feature: Dungeons and sites
     In: the gate of a makers' level
     Test: is held by any of them, from world to world, and never by one kind at two gates of a deep
 
-  Scenario: The Book says who holds the way down of a makers' level, and another way down where it has one (OR-11176)
+  Scenario: Whoever holds a makers' level's way down is its declared leader, and the Book does not name them on arrival (OR-11176, OR-13788)
     Spec: test/deep-gates.test.ts
     In: the gate of a makers' level
-    Test: is named in the Book with who holds it, and with another way down where the level has one
+    Test: is declared to be led by whoever holds it, whom the Book does not name on arrival
+
+  Scenario: Every floor of every deep has a leader and a cache for the page to tell of (OR-13788)
+    Spec: test/floors-told.test.ts
+    In: a floor of a dungeon
+    Test: has a leader and a cache on every level of every deep that is drawn
 
   Scenario: No level of a deep holds one kind of creature twice, whatever it is called (OR-11178)
     Spec: test/small/deep-variety.test.ts
@@ -846,4 +851,33 @@ Feature: Dungeons and sites
     In: who goes about a level
     Test: comes to a company in an empty room, and into none whose own dwellers stand in it
     Status: closed (28 Dec, meets-1229): one watch in twenty as before, into any other room of the level
+    When: M22-beta, World
+
+  @OR-13787 @P1 @requirement
+  Scenario: The first dungeon goes down five floors and more, each its own
+    Wanted: "the starting dungeon needs to be much deeper". Two levels are guaranteed under the crypt, and led lives come
+      to the second within a hundred moves | the owner, 30 December (asks/2026-12-30-deeper-and-more-kinds.md, DR-628)
+    How: acceptance: in twenty drawn countries the first deep has at least five floors below the crypt, no two alike in
+      what they were for, who holds them and the shape of their ways; each has a leader, a cache and a way down; a led
+      life over three outings comes deeper on each, and still meets as many towns and adventures as now
+    Status: open (30 Dec): planned floor by floor in doc/design/2026-12-30-first-dungeon-by-floors.md; six or seven floors stand
+      already, too much alike, and are not come to
+    When: M22-beta, World
+
+  @OR-13788 @P1 @requirement
+  Scenario: The page says which floor this is, who holds it, and what of it is found
+    Wanted: "much clearer indication of floors, end bosses, treasure caches, ways down etc" | the owner, 30 December (asks/2026-12-30-deeper-and-more-kinds.md, DR-628)
+    How: acceptance: on every floor the page names it as a floor and by its name; the Book lists the floors come to, with
+      the leader (standing, beaten, or not met), the cache (found or not) and the way down (known or not); nothing unmet is
+      given away; both clients draw it of one row, looked at in 390 and 1280
+    Spec: test/floors-told.test.ts
+    In: a floor of a dungeon
+    Test: is said by its number and name, with who leads there, its cache and its way down as each comes to be known
+    Status: closed (30 Dec, first-deep-1230): on every floor the page's head names it as a floor ("Dungeon, floor 2") and by
+      its name, and so does the news of going down to it. The floors come to are listed, the lowest first, with the leader
+      (standing, beaten, or not met yet), the cache (found, or not found yet) and the way down (where it is, or not found
+      yet): in the Book's notes, and on the character's page where no journal is kept yet; the aside says the one the
+      company stands on. Nothing unmet is given away: the Book's own note had named who holds the way down as the company
+      first came to the floor, and no longer does. Both clients draw it of one row (Screen.floors), looked at in 390 and
+      1280, painted and Spectrum (DR-618)
     When: M22-beta, World

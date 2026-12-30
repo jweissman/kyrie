@@ -246,3 +246,31 @@ Feature: Situations of participants, circumstances, interests, tensions and ways
     Spec: test/picayunes.test.ts
     In: a picayune kept to by the page alone
     Test: is brought to its end, there and back
+
+  @OR-13789 @P1 @direction
+  Scenario: A scenario drawn from a table comes with what it would put in the world
+    Wanted: "it would be interesting for story-fragments/kits/scenario-shapes to be able to "come along" with actual
+      generated objects that "would" be injected into the world if chosen" | the owner, 30 December (asks/2026-12-30-deeper-and-more-kinds.md, DR-628)
+    How: acceptance: a Deem draw gives a scenario as a value: its people, things, places and facts, what it needs and what
+      it carries on, read by a tool with nothing yet in the world; chosen, all of it is there, and passed by, none of it;
+      the same seed gives the same value, and a new entry in the table moves no other draw
+    Status: open (30 Dec)
+    When: M22-gamma, World
+
+  @OR-13790 @P1 @direction
+  Scenario: A scenario is drawn among those that fit the place, or carry on a thread the world holds
+    Wanted: "this way the assembler can maybe even narrow down the table to thematically relevant things or things that
+      advance an existing plotline" | the owner, 30 December (asks/2026-12-30-deeper-and-more-kinds.md, DR-628)
+    How: acceptance: with a thread open that a scenario can carry on, one that does is drawn before one that starts another;
+      a scenario out of keeping with its place is never drawn; why each was kept or left out can be read
+    Status: open (30 Dec)
+    When: M22-gamma, World
+
+  @OR-13791 @P1 @requirement
+  Scenario: Lives meet many shapes of story, and not many names of one
+    Wanted: "there needs to be much more variety at the level of situation/scenario/story-shapes" | the owner, 30 December (asks/2026-12-30-deeper-and-more-kinds.md, DR-628)
+    How: acceptance: the library's situations are each read for their shape (what is at stake, who opposes, what can be
+      done, how it ends); the shapes a led life meets in its first three outings are counted each night, and rise from what
+      the first reading gives
+    Status: open (30 Dec)
+    When: M22-beta, World

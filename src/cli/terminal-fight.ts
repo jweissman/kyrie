@@ -8,6 +8,7 @@ import type { BattleState, Command } from '../model';
 import type { Battle } from '../battle';
 import { CombatTelling } from '../ui/combat-telling';
 import { RoundsTold } from '../ui/rounds-told';
+import { Figures } from '../figures';
 import { FoeIntents } from '../foe-intents';
 import { FightAnswers, type Answers } from '../ui/fight-answers';
 import { FightStakes } from '../presentation/fight-stakes';
@@ -91,7 +92,9 @@ export class TerminalFight {
   }
   private static said(state: BattleState, c: ActionChoice): string {
     const a = this.stake(state, c), best = Object.entries(a.breaks ?? {}).sort((x, y) => y[1].odds - x[1].odds)[0];
-    return FightAnswers.said(a).turns ?? (best ? FightStakes.breaks({ id: best[0], name: '', breaks: best[1] }) : '');
+    const step = Figures.would(state, state.combatants.find(f => f.id === state.actor)!, c.ability, c.commands[0]!);
+    return [step?.said, FightAnswers.said(a).turns
+      ?? (best ? FightStakes.breaks({ id: best[0], name: '', breaks: best[1] }) : '')].filter(Boolean).join(' · ');
   }
   // A strike is the weapon's own blow, melee or ranged, by its id: by its name, "Melee Attack" had come fifth.
   private static blow(c: ActionChoice): number { return Number(!['melee', 'ranged'].includes(c.ability.id)); }

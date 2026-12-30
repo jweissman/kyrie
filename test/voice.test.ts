@@ -173,6 +173,13 @@ describe('the turning points of a fight', () => {
     expect(said.length).toBeLessThan(40);
     expect(new Set(said).size).toBe(said.length);
   });
+  // "You take it, and grunts, and keeps coming" (OR-13700): the verb next to a name is made to agree with it wherever a
+  // fight is told, and a second one only where the line is written for it.
+  it('make every verb of theirs agree, and not the first alone', async () => {
+    const { default: { lines } } = await import('../data/voice/combat.json');
+    expect(lines.length).toBeGreaterThan(20);
+    expect(lines.map(l => l.text).filter(t => /^\{Actor\} [a-z]+s\b[^:‘']*\band [a-z]+s\b/.test(t))).toEqual([]);
+  });
   // "Gunnvor swears under their breath and sets their feet again", of a dwarf woman (round 9, P).
   it('speak of one of the company in the words the world says of her', async () => {
     const { Barks } = await import('../src/narrative/barks');

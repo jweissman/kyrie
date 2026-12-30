@@ -19,7 +19,7 @@ export class DungeonCrossed {
     return text ? [{ id: 'ground', kind: 'ground', text, of: [] }] : [];
   }
   static said(from: number | undefined, to: number | undefined): string | undefined {
-    return from === to ? undefined : !to ? 'Out of the dungeon' : !from ? `Into the dungeon, level ${to}`
-      : `${to > from ? 'Down' : 'Up'} to level ${to}`;
+    return from === to ? undefined : !to ? 'Out of the dungeon' : !from ? `Into the dungeon, floor ${to}`
+      : `${to > from ? 'Down' : 'Up'} to floor ${to}`;
   }
 }

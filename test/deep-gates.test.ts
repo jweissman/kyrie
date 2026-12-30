@@ -3,6 +3,7 @@ import { DeclaredLines } from 'kyr-lang';
 import { Canon } from '../src/canon/canon';
 import { CreatureVariants } from '../src/creature-variants';
 import { DeepBelow } from '../src/world/deep/deep-below';
+import { DeepFloors } from '../src/world/deep/deep-floors';
 import { DeepGates } from '../src/world/deep/deep-gates';
 import { DeepKnown } from '../src/world/deep/deep-known';
 import { DeepLayouts } from '../src/world/deep/deep-layout';
@@ -116,19 +117,21 @@ describe('the gate of a makers\' level', () => {
       }
     }
   });
-  it('is named in the Book with who holds it, and with another way down where the level has one', () => {
-    let round = 0;
+  // Until OR-13788 the Book named the holder and every way down as the company first came to the level: the unmet is
+  // no longer given away (DR-628). Who holds it is declared, and the page says so once they are met (Floors).
+  it('is declared to be led by whoever holds it, whom the Book does not name on arrival', () => {
     for (const written of makers) {
       for (const { layout, plan } of drawn(written)) {
-        const lines = DeepTold.lines(plan).map(l => DeclaredLines.text(l));
+        const told = DeepTold.lines(plan).map(l => DeclaredLines.text(l)).join('\n');
         for (const [depth, spec] of written.levels.entries()) {
-          const id = layout.levels[depth]!.id, card = lines.find(l => l.includes(`Discovery ${id}_known `))!;
-          const [, who] = new RegExp(`The way down: ${spec.gate}, and (.+?) holds? it\\.`).exec(card)!;
-          expect(spec.holders).toContain(who!);
-          round += card.includes('Another way down: ') ? 1 : 0;
+          const level = layout.levels[depth]!;
+          const held = plan.content.find(c => c.dwellers?.holds && c.room.level === depth)!.dwellers!;
+          expect(DeepFloors.leaders(plan, level)).toContain(held.id);
+          expect(told).toContain(`Discovery ${level.id}_known "Floor ${depth + 1}, `);
+          for (const said of [spec.gate, held.group.label!]) { expect(told).not.toContain(`The way down: ${said}`); }
         }
       }
     }
-    expect(round).toBeGreaterThan(0);
+    expect(makers.length).toBeGreaterThan(0);
   });
 });

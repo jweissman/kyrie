@@ -20,7 +20,8 @@ describe('the page made in passes', () => {
     expect(new Set(names).size).toBe(names.length);
     const order = ['drawn', 'again', 'unchosen', 'spent', 'aimed', 'asked', 'past', 'folded', 'pulled', 'readied'];
     expect(names.filter(n => order.includes(n))).toEqual(order);
-    expect(names.at(-1)).toBe('readied');
+    // After it, what is said of the rows alone (OR-13722).
+    expect(names.slice(-2)).toEqual(['readied', 'offered']);
   });
   it('gives each pass what the one before it left', async () => {
     const t = await Tiny.start(green, { horizon: [] }), page = new GlancePage(t.campaign,

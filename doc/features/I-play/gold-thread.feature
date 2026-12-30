@@ -282,7 +282,7 @@ Feature: Aims and the gold thread
     Test: says the care, never that nothing bears on the aim, where no bed is known
 
   Scenario: goes on at every act taken in gold
-    Spec: test/gold-path-census.test.ts
+    Spec: test/features/world/the-town-leads-on.pin.test.ts
     In: the gold followed from the first town into every province
     Test: goes on at every act taken in gold
 
@@ -1631,3 +1631,8 @@ Feature: Aims and the gold thread
       judges the way to an aim barred judges the way home barred too; and a band that lets a company pass is a way through,
       at a risk, once there is no other
     When: M22-beta, Game
+
+  Scenario: leaves no life short of its way in
+    Spec: test/features/world/the-town-leads-on.pin.test.ts
+    In: the gold followed from the first town into every province
+    Test: leaves no life short of its way in

@@ -20,7 +20,7 @@ export class Depth {
   static said(depth: number): string { return `${depth} ${depth === 1 ? 'level' : 'levels'} down`; }
   // The dungeon proper, and which of its levels: under the ground in a site laid out in levels, never a cellar under a
   // house (OR-11134; the owner, 28 December: "it's not obvious where you really are, if you've found the dungeon
-  // proper"). Under any other ground, how deep. Nothing above it.
+  // proper"), and called a floor, as they do (30 December, DR-618). Under any other ground, how deep. Nothing above it.
   // The number is the level's own place in its site, from the top, whatever way leads in to it (OR-11155).
   static level(module: Module, id: string): number | undefined {
     const { byId } = EntityIndex.of(module.entities);
@@ -29,7 +29,7 @@ export class Depth {
     return level && this.numbered(module).get(level.id);
   }
   static where(place: { depth?: number; dungeon?: number }): string | undefined {
-    return place.dungeon ? `Dungeon, level ${place.dungeon}` : place.depth ? this.said(place.depth) : undefined;
+    return place.dungeon ? `Dungeon, floor ${place.dungeon}` : place.depth ? this.said(place.depth) : undefined;
   }
   private static within(entities: Map<string, Entity>, id: string): Entity | undefined {
     return Spatial.ancestry(entities, id).find(e => e.space?.kind === 'level');

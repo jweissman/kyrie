@@ -16,7 +16,7 @@ import type { Module } from 'kyr-lang';
 // words. The oracle: the readings by words these replaced, kept here alone, give the same verdicts over thousands of
 // generated lines and fights' exchanges.
 const updates = [/\b(gains?|each gain) \d+ experience\b/, /\breaches level \d+\b/, /^[A-Z][\w’' -]* gains \d+ [^.]+\.$/,
-  /[−-]\d+ coin\b/, /\+\d+ coin\b/, /\bcoin \(\d+ now\)/, /^You know this level now\b/];
+  /[−-]\d+ coin\b/, /\+\d+ coin\b/, /\bcoin \(\d+ now\)/, /^You know this floor now\b/];
 const worded = (l: { text: string; kind: string }): boolean => updates.some(r => r.test(l.text))
   || l.kind === 'fight' && /\btakes? \d+ [a-z]+ damage\b/.test(l.text);
 // The deleted parting: a line's sentences read again, each by its words.
@@ -108,11 +108,11 @@ describe('an engine update, known by what its line was made as', () => {
     expect(ScreenEconomy.parted({ text: 'Wenna gains 300 experience, she says.', kind: 'speech' })[0]!.update)
       .toBeUndefined();
   });
-  // A level's way through known (DeepKnown: "You know this level now…"): the words of a rule that are the note it
+  // A level's way through known (DeepKnown: "You know this floor now…"): the words of a rule that are the note it
   // teaches, and that does nothing else, are a note taken, by its declaration; another rule's words that teach are
   // said.
   it('knows a note said as it is noted by its rule\'s declaration', () => {
-    const known = 'You know this level now. Until it changes, you can cross it without stopping.';
+    const known = 'You know this floor now. Until it changes, you can cross it without stopping.';
     const module = { entities: [{ id: 'k', name: known }, { id: 'j', name: 'The deep is old.' }],
       rules: [{ id: 'l1_learned', say: known, teaches: 'k', effects: [], when: {} },
         { id: 'told', say: 'Old letters run along the lintel.', teaches: 'j', effects: [], when: {} }] } as unknown as Module;

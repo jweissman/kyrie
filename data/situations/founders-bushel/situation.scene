@@ -4,13 +4,14 @@ title: The founder's bushel
 order: complication
 stakes: truth, livelihood
 rules: core, bonds, belief, services
-unclocked: nine farms have paid by it since the first harvest, and pay by it until somebody says how much it holds
 bound:
   home: the church, a place
   shop: the trader's pitch, a place
   keeper: the keeper
   trader: the trader
   bushel: the founder's bushel, an item
+  ninth: whoever has the ninth farm, or nobody
+  forge: where they work, a place, or nobody
 cast: farmer (the woman with the sack)
 claims:
   full measure: The founder gave every farm a full bushel of seed.; held by keeper, firmly
@@ -37,6 +38,17 @@ you have the bushel: carries(you, bushel)
 the farms have begun to pay: hasSleptOn(trader)
 {keeper} has been round the farms: hasSleptOn(keeper)
 the woman is there: at(farmer, home)
+// The ninth farm may be somebody's of the village. While they stand owing anybody their word they do not come into the
+// church, and are asked where they work; dead, or gone from there, the farms send another, who is nobody's neighbour.
+the ninth farm is kept: able(ninth) and (at(ninth, forge) or at(ninth, home))
+{ninth} stands owing: standsOwing(ninth)
+{ninth} knows it is short: heardOf(ninth, short)
+{ninth} is at the forge: at(ninth, forge) and able(ninth)
+{ninth} is dead: dead(ninth)
+{ninth} is gone: not dead(ninth) and at(ninth, ?p) and not at(ninth, forge) and not at(ninth, home)
+{ninth} is in the church: at(ninth, home)
+you are told where {ninth} works: toldWhere(you, ninth, forge)
+it is the hour for paying: hour(clock) >= 8 and hour(clock) < 11
 {keeper} has a bed for you: onTheHouse(keeper, you)
 // Nobody leaves a barrow half seen to talk of a corn-measure: the two aims are the village's, and wait for it.
 nothing here means you harm: not inPeril(you)
@@ -48,13 +60,29 @@ THE FARMER: the woman with the sack, a farm woman (nowhere)
 ---
 ## Aims
 tell_keeper: Tell {keeper} how much the founder's bushel holds.; when you know it is short and you have heard of the seed and the founder is praised and nothing here means you harm; until {keeper} knows it is short; toward keeper by home
-ask_farmer: Ask the woman with the sack what the founder gave her farm.; when {keeper} knows it is short and the farms have begun to pay and the founder is praised and nothing here means you harm; until the woman knows it is short; toward farmer by home
+ask_farmer: Ask the woman with the sack what the founder gave her farm.; when {keeper} knows it is short and the farms have begun to pay and the founder is praised and the woman is there and nothing here means you harm; until the woman knows it is short; toward farmer by home
+// Whose the ninth farm is, and where they work, is the keeper's to say.
+ask_who: Hear from {keeper} which farm is still to pay in.; when {keeper} knows it is short and the farms have begun to pay and the founder is praised and the ninth farm is kept and not you are told where {ninth} works and not {ninth} knows it is short and nothing here means you harm; until you are told where {ninth} works; toward keeper by home
+ask_ninth: Ask {ninth} what the founder gave the ninth farm.; when {keeper} knows it is short and the farms have begun to pay and the founder is praised and the ninth farm is kept and you are told where {ninth} works and nothing here means you harm; until {ninth} knows it is short; toward ninth
+---
+SCENE THE NINTH SACK at home
+[as sign] [when {ninth} is in the church and the founder is praised] *{ninth} has come in with the ninth farm's sack.*
 ---
 SCENE IN THE CHURCH at home when {keeper} is there
 * when you have the bushel and not you have heard of the seed: [id spotted; teaches seed told]
     KEEPER (says {keeper}). The founder's bushel! He lent every farm that full of seed until harvest.
 * when you know it is short and you have heard of the seed and not {keeper} knows it is short and the founder is praised: [id wondered]
     KEEPER (says {keeper}). They tell me {trader} filled the founder's bushel. I should have liked to see that.
+* when {keeper} knows it is short and the farms have begun to pay and the founder is praised and {ninth} is at the forge and {ninth} stands owing: [id kept_away]
+    KEEPER (says {keeper}). {ninth} has the ninth farm, and has not come in here since the last keeper went. Ask at the forge.
+    (you are told where {ninth} works)
+* when {keeper} knows it is short and the farms have begun to pay and the founder is praised and the ninth farm is kept and not {ninth} stands owing and not you are told where {ninth} works: [id brings_it]
+    KEEPER (says {keeper}). {ninth} has the ninth farm, and brings its sack in of a morning. After that, ask at the forge.
+    (you are told where {ninth} works)
+* when {keeper} knows it is short and the farms have begun to pay and the founder is praised and {ninth} is dead: [id nobody_left]
+    KEEPER (says {keeper}). {ninth} is dead, and nobody pays for the ninth farm. Another will be in by daylight. Ask her.
+* when {keeper} knows it is short and the farms have begun to pay and the founder is praised and {ninth} is gone: [id sent_another]
+    KEEPER (says {keeper}). {ninth} is gone from the forge, and I cannot say when that sack will come. Another farm will be in by daylight. Ask her.
 * when the founder is found out: [id owned]
     *{keeper} does the sum on {their keeper} fingers, and runs out of fingers.*
     KEEPER. Nine farms. Every harvest.
@@ -84,6 +112,17 @@ KEEPER. The founder's own bushel. One full of seed for every farm, the year he c
 > [once] [when you know it is short and you have heard of the seed and the founder is praised] Tell {keeper} the founder's bushel is a hand short
 KEEPER. Then {trader}'s is a hand long. Ask the farms. They pay in this week, one a day.
 (you tell keeper of short)
+// Whoever has the ninth farm may not come in to say so.
+> [once] [when you know of the chest and the founder is praised] Tell {keeper} what is written in the lid of the seed-chest
+KEEPER. A hand less. They wrote it down, and never said so.
+(you tell keeper of seed chest)
+---
+SCENE AT THE FORGE with ninth
+> [once] [when you have heard of the seed and the founder is praised] Ask {ninth} about the ninth farm
+NINTH (says {ninth}). I pay its bushel in. We have nine farms and one mule, so it takes us nine days.
+> [once] [when you know it is short and the founder is praised] Tell {ninth} how much the founder's bushel holds
+NINTH (says {ninth}). 'One bushel, less a hand.' It is written in the lid of our seed-chest. We thought Great-gran could not count.
+(you know of the chest) (you tell ninth of short) (ninth hears seed chest) (ninth carries word to {keeper})
 ---
 SCENE BY THE DOOR with farmer
 > [once] Ask the woman what is in the sack
@@ -93,11 +132,17 @@ FARMER (says the woman). 'One bushel, less a hand.' It is written in the lid of 
 (you know of the chest) (you tell the farmer of short) (the farmer hears seed chest) (the farmer carries word to {keeper})
 ---
 // One farm's bushel a day, by daylight, for as long as the full measure is believed in.
-EVENT comes when the farms have begun to pay and the founder is praised and not the woman is there
+EVENT comes when the farms have begun to pay and the founder is praised and not the ninth farm is kept and not the woman is there and not dark()
 (the farmer to home)
 ---
 EVENT goes when the woman is there and dark()
 (the farmer is taken from the church)
+---
+EVENT pays_in when the farms have begun to pay and the founder is praised and {ninth} is at the forge and not {ninth} stands owing and it is the hour for paying and not addressed(ninth, you)
+(ninth to home)
+---
+EVENT back_to_work when {ninth} is in the church and not it is the hour for paying and not addressed(ninth, you)
+(ninth to forge)
 ---
 EVENT done once when {keeper} has been round the farms and the woman is there
 (the farmer is taken from the church)

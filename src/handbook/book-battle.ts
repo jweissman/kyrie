@@ -54,7 +54,7 @@ export class BookBattle {
   static open(entry: string, trial = 1, match = this.match(entry)) {
     const content = new Content('book:' + entry), catalog = ItemCatalog.canon;
     const party = new Content('book:company:' + match.level);
-    const heroes = BookOpposition.heroes().map(body => party.createCreature(catalog, 'hero_' + body.classId,
+    const heroes = BookOpposition.heroes(entry).map(body => party.createCreature(catalog, 'hero_' + body.classId,
       { level: match.level, prepared: true, ...body }));
     const foes = match.opponents.map((f, i) => content.createCreature(catalog, 'foe_' + i,
       { level: match.level, prepared: true, ...f }));

@@ -8,6 +8,7 @@ import { AsideStands } from './aside-stands';
 import { BeginMenu } from './begin-menu';
 import { CharacterPage } from './character-page';
 import { EncyclopediaOverlay } from './encyclopedia-overlay';
+import { FloorView } from './floor-view';
 import { GameMark } from './game-mark';
 import { PressGuard } from './press-guard';
 import { HexGlance } from './hex-glance';
@@ -59,7 +60,7 @@ export class AsideView {
       <GameMark.View app={app} within />
       <header className="aside-head">
         {shown.when && <p className="aside-when"><b>{shown.when.hour}</b>{AsideView.words(shown.when.day)}</p>}</header>
-      <AsideView.In at={AsideView.at(app)} parts={`${shown.members.length}:${shown.facts.length}:${!!shown.hex}:${!!shown.aim}`}>
+      <AsideView.In at={AsideView.at(app)} parts={`${shown.members.length}:${shown.facts.length}:${shown.floor?.id}:${!!shown.hex}:${!!shown.aim}`}>
         {lead && <div onClick={taken}>
           {together ? <AsideView.Party members={shown.members} draw={draw} /> : <AsideView.Lead m={lead} draw={draw} />}
           {(together ? 0 : others.length) + shown.followers.length > 0 && <ul className="aside-company">
@@ -67,6 +68,7 @@ export class AsideView {
           {shown.followers.map(f => <li key={f.id}><AsideView.Follower f={f} /></li>)}</ul>}
         </div>}
         {shown.facts.length > 0 && <dl className="aside-facts">{shown.facts.map(f => <AsideView.Fact key={f.id} f={f} />)}</dl>}
+        {shown.floor && <FloorView.View floor={shown.floor} words={AsideView.words} />}
         {shown.aim && <div onClick={taken}><AsideView.Aim app={app} aim={shown.aim} draw={draw} /></div>}
         {shown.hex ? <div onClick={taken}><HexGlance.View app={app} hex={shown.hex} region={laid?.region}
           words={AsideView.words} told={AsideView.zx()} /></div>

@@ -10,6 +10,13 @@ describe('the inner loop lints what changed (OR-9508)', () => {
       'scripts/d.mjs', 'out/e.js'])).toEqual(['scripts/d.mjs', 'src/b.ts', 'web/reader/c.tsx']);
   });
 
+  // What the one typed rule is told of a file's types comes of that file's imports, whatever else the tree holds
+  // (OR-13821). Over 710 files, every ninth, seventeen with breaches of it written in, the two lints said the same.
+  test('its types are read of the changed files and what they import, with what the tree declares of texts', () => {
+    expect(LintChanged.programOf(['src/b.ts'])).toMatchObject({ include: [], files: ['../../../src/b.ts',
+      '../../../src/types-eslint-plugin-no-comments.d.ts', '../../../packages/kyr-lang/src/ohm.d.ts'] });
+  });
+
   test('nothing changed lints nothing', () => {
     expect(LintChanged.choose([])).toEqual([]);
   });

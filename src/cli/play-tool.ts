@@ -42,7 +42,9 @@ import { PlaySpecialization } from './play-specialization';
 import { Earned } from 'kyr-lang';
 import { Traces, type Came } from './traces';
 
-type Asked = ReturnType<typeof PlayTool.parse> & { countries?: CountryCache };
+// source: what a campaign's files are read from: one of its own for whoever starts it again after an edit (ReviseTool),
+// as what is loaded is kept by its source (LoadCache).
+type Asked = ReturnType<typeof PlayTool.parse> & { countries?: CountryCache; source?: BundleSource };
 export class PlayTool {
   static readonly usage = 'usage: kyrie play <campaign.json> [--as race/calling/Name[/background]]'
     + ' | --world <seed> [--origin o] [--as race/calling/Name[/background]] [--country terrain=t,people=p,faith=f]'
@@ -121,6 +123,7 @@ export class PlayTool {
       (o.as ?? '').split('/').map(x => x.trim() || undefined);
     // A campaign played as someone of the player's choosing (race/calling/Name[/background]), not its own company.
     if (!o.world) {
+      const source = o.source ?? NodeBundleSource.shared;
       const party: { party?: CreatureGenerationContext[] } = o.as ? { party: [{ name, raceId, classId,
         ...backgroundId ? { backgroundId } : {},
         ...o.specialization ? { traits: [o.specialization] } : {} }] } : {};
@@ -131,11 +134,10 @@ export class PlayTool {
         return { journey, lead: [], source: one.source };
       }
       if (party.party) {
-        const source = NodeBundleSource.shared;
         const manifest = JSON.parse(await source.read(source.resolve(o.campaign!))) as Pick<CampaignManifest, 'party'>;
         party.party = party.party.concat(manifest.party?.slice(1) ?? []);
       }
-      return { journey: await Journey.start(o.campaign!, o.seed, party), lead: [], source: NodeBundleSource.shared };
+      return { journey: await Journey.start(o.campaign!, o.seed, { ...party, source }), lead: [], source };
     }
     // Who --as names is made as creation makes them: the world's rolls placed where the calling wants them (CL-08).
     // --standing: the lot it begins in (Standings: commoner, hero, aristocrat, prince).

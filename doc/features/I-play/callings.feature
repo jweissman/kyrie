@@ -141,6 +141,34 @@ Feature: Each calling with something of its own
       the second level, proved by a player who takes it and meets its first gift | the owner, 10 December (asks/2026-12-10-wizard-paths.md (archived: docs-decisions-2026-12-28))
     Status: open (10 Dec)
 
+  @OR-13792 @P2 @direction
+  Scenario: Three monks of three traditions fight in ways that can be told apart
+    Wanted: Tiger, Serpent and Crane, each opened by the virtue its monk bears, each with an opening, a move that wants what
+      the opening left and one that is a risk; told apart by when their harm falls and by whom they mend; none winning more
+      than 60 or fewer than 40 in 100 against the other two or a warrior, at levels 1, 5 and 9 | the owner, 30 December
+      (asks/2026-12-30-monk-traditions.md; DR-629)
+    How: in the laboratory of virtues (scripts/balance), as data; doc/design/2026-12-30-monk-traditions.md
+    Status: open (30 Dec)
+    When: M22-gamma, Game
+
+  @OR-13793 @P3 @direction
+  Scenario: Two virtues borne together give a monk a move neither gives alone
+    Wanted: The Singing-Bell Spinning-Strike first, of Sword and Moon: every foe it touches rings, takes a little from each
+      blow whoever strikes, and a heavy blow stops the note and takes what is left at once | the owner, 30 December
+      (asks/2026-12-30-monk-traditions.md; DR-629)
+    How: after OR-13792
+    Status: open (30 Dec)
+    When: M22-gamma, Game
+
+  @OR-13794 @P3 @direction
+  Scenario: A tradition is learned from somebody who keeps it
+    Wanted: A life meets a teacher of a tradition, sees what it is before choosing it, and leaves with its moves; one beast
+      first, once it has held in the laboratory and by hand | the owner, 30 December
+      (asks/2026-12-30-monk-traditions.md; DR-629)
+    How: after OR-13792; a teacher as the dancer's is (OR-13402)
+    Status: open (30 Dec)
+    When: M22-gamma, World
+
   @OR-8169 @P3 @direction
   Scenario: The Master, the Teacher's epic form, after every path's build feats and the monk's paragon quest
     Wanted: An epic monk's form (the owner, 10 December): open to a monk who has gathered all the monk's paths' build
@@ -215,7 +243,63 @@ Feature: Each calling with something of its own
       Friday's slice, in the fight as it stands | the owner, 28 December (asks/2026-12-28-dancing-and-prestige.md)
     How: acceptance: over the same fights a dancer who follows the figure does better than one who repeats the best single
       step, and no more than level with a warrior of the same level; the fight's page shows the figure so far
-    Status: open (28 Dec)
+    Status: open (28 Dec): the slice is made (30 Dec, dancer-1230) and is fought from the encyclopedia (OR-13702). The page,
+      the runner and the terminal say the figure so far and what each act would do to it (src/figures.ts,
+      test/dancer.test.ts). On the clock, as play is fought, the dancer alone wins 69 in 100 at level 5, where the best
+      single step wins 37, a bard with no dance 45 and a warrior 72; at level 1, 69, where Inspire and then blows wins 65
+      and a warrior 89 (give or take 2). In a company of three its figures win nothing (OR-13703). Not yet: the class
+      taken by a life (OR-13401), its steps learnt from people, and a figure hidden in company
+    How: scripts/balance/dancer-read.ts --clock reads it, scripts/balance/dancer-page.ts prints a fight's page step by step
+    When: M23, Game
+
+  @OR-13702 @P3 @direction
+  Scenario: A sword-dancer's fight can be fought from the encyclopedia
+    Wanted: A way for a player to try the dance (OR-13402) before any life can learn it, with no hidden switch (DR-234). The
+      encyclopedia has the door already: an entry's trial, "Four heroes of level N face X: watch it fought, or fight it
+      yourself" (src/handbook/encyclopedia-trials.ts, web/engine/trial-bill.ts). An entry for the sword-dancer would say
+      what a figure is, and its trial would be fought as one | dancer-1230, 30 December
+    How: acceptance: from the encyclopedia's own list, with nothing typed, the entry is opened, its trial is fought by hand
+      as the dancer, and the page says the figure so far; no life in the game has the dance
+    Spec: test/dancer.test.ts
+    In: the encyclopedia's trial of the dance (OR-13702)
+    Test: is a sword-dancer alone against the bear, in the reader's own hands, her dance on her own card from the first turn
+    Status: closed (30 Dec, dancer-1230): the Sword-dancer's entry, under Callings, ends with its trial: one alone, since
+      among four its figures are hardly seen, against a bear that beats one who only strikes: over 200 fights blows won
+      33 in 100, the same steps with nothing in them 49, and the figures 70. It is fought and not watched (OR-13704).
+      The figure so far stands with the dancer, under her name or on her mark, and the line under a row says first where
+      its step leads
+    When: M23, Game
+
+  @OR-13705 @P3 @requirement
+  Scenario: The first row of a painted phone's fight says what its blow would do to the figure
+    Wanted: At 390 in the painted dress "Strike with the shortsword: the bear" fills its row, and what the step would do
+      ("breaks the figure", "makes the Reaping") has no room and is not drawn; every other row says its own, and the
+      Spectrum says it on all of them (FightMoves.stake). The figure so far stands on the dancer's mark, by which a player
+      can tell it | dancer-1230, 30 December
+    How: acceptance: at 390, painted, the first row of the dancer's trial says what its step would do, no row grown taller
+      nor its words cut; its spec a case of the fight's rows at that size
+    Status: open (30 Dec): found as the trial was played at 390 (OR-13702)
+    When: M23, Game
+
+  @OR-13703 @P3 @direction
+  Scenario: A figure is worth finishing in company
+    Wanted: Beside a warrior, a cleric and a mage's like, the dancer wins as often with figures that give nothing (55 and 53
+      in 100 at level 5, give or take 3; 66 and 64 at level 1, in rounds, give or take 1): what wins there is Inspire, danced early.
+      A figure that falls on the whole side, or on whom a companion strikes next, is the thing to try | dancer-1230, 30
+      December
+    How: acceptance: over the same fights of three against three, the figures win at least five more in a hundred than the
+      same steps hollow (scripts/balance/dancer-read.ts, follows against hollow)
+    Status: open (30 Dec)
+    When: M23, Game
+
+  @OR-13704 @P3 @requirement
+  Scenario: Whoever fights by figures fights by them unasked too
+    Wanted: Fighting on, a companion's own turns and the reckoning of how a fight would go (DangerSense) choose by the
+      game's tactics, which know nothing of figures: a dancer left to them finishes a figure only by chance, and the danger
+      told is that of a bard with no dance. Wanted before any life has the dance (OR-13402) | dancer-1230, 30 December
+    How: acceptance: a dancer whose turns are pressed on finishes as many figures, within a tenth, as the laboratory's hand
+      does over the same fights (Dancers.next)
+    Status: open (30 Dec)
     When: M23, Game
 
   @OR-13403 @P3 @direction

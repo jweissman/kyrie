@@ -45,7 +45,7 @@ export class DeepPlacement {
     return contents;
   }
   // How much lies in a room: its things, then its coin where its guide lays any.
-  private static held(c: DeepContent | undefined): number {
+  static held(c: DeepContent | undefined): number {
     if (!c?.treasure) { return 0; }
     return 100 * (c.treasure.items.length + (c.treasure.stones?.length ?? 0))
       + this.coin(c);

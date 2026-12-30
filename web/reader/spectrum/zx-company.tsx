@@ -11,7 +11,8 @@ import { ZxSprite } from './zx-sprite';
 // numbers alone.
 export interface ZxOurs {
   // bar: how much of them is left, of one, drawn of the hurt alone; hurt: the word for it, to a reader.
-  id: string; name: string; value: string; bar?: number; hurt?: string; down?: boolean; acting?: boolean;
+  // steps: the figure one who dances has so far (ConditionMark.steps), said beside the bar.
+  id: string; name: string; value: string; steps?: string[]; bar?: number; hurt?: string; down?: boolean; acting?: boolean;
   // The sitter's figure alone (Face.figure), else a portrait held at its face, on whole half cells as the filter asks.
   figure?: string; portrait?: { src: string; at: [number, number] };
   struck?: ZxStruck;
@@ -34,6 +35,18 @@ export class ZxCompany {
     while (words.length > 1 && words.join(' ').length > letters) { words.pop(); }
     return words.join(' ').replace(/(?: (?:of|with|and|in|on|from|the|an?))+$/, '').slice(0, letters);
   }
+  // A figure's steps in the letters there are: all of them, or without their articles, or the last alone, which is the one
+  // the next must be unlike.
+  static figure(steps: readonly string[], letters: number): string {
+    const bare = steps.map(s => s.replace(/^(?:the|an?) /i, ''));
+    return [steps.join(', '), bare.join(', ')].find(s => s.length <= letters) ?? bare.at(-1) ?? '';
+  }
+  // What stands beside someone's name: what they spend before their health, and a figure's steps in what room that and
+  // the bar, where they are hurt, leave them.
+  static beside({ value, steps = [], bar }: ZxOurs, letters: number): string {
+    const room = letters - (value ? value.length + 3 : 0) - (bar === undefined ? 0 : 4);
+    return [value, ZxCompany.figure(steps, room)].filter(Boolean).join(' · ');
+  }
   static View({ ours, at, aimed }: { ours: readonly ZxOurs[]; at: ZxRect; aimed?: string }) {
     // The whole of the region, a name in the letters its place has.
     const each = at.width / ours.length, tall = Math.floor((at.height - 1 - ZxCompany.words) * 2) / 2;
@@ -44,6 +57,7 @@ export class ZxCompany {
   }
   private static One({ one: o, size: [wide, tall], letters, aimed }: { one: ZxOurs; size: [number, number]; letters: number;
     aimed: boolean }) {
+    const said = ZxCompany.beside(o, letters);
     const hit = ZxJuice.use(o.struck?.key, ZxJuice.ms.struck), fine = ZxSprite.fine, down = o.down ? { down: true } : {};
     return <li className={`zx-ours${o.acting ? ' acting' : ''}${o.down ? ' down' : ''}${aimed ? ' lit' : ''}`} data-ours={o.id}>
       {tall >= ZxCompany.least && <span className="zx-ours-sprite" aria-hidden="true">
@@ -51,8 +65,8 @@ export class ZxCompany {
           : o.portrait && <ZxSprite.View src={o.portrait.src} by="portrait" at={o.portrait.at} inverse={hit}
             size={[Math.round(tall * 1.5) / 2 * fine, tall * fine]} {...down} />}
         <ZxCost.View struck={o.struck} /></span>}
-      <span className="zx-gauge-name">{ZxCompany.called(o.name, letters)}</span><span className="zx-gauge-value">
+      <span className="zx-gauge-name">{ZxCompany.called(o.name, letters)}</span><span className={`zx-gauge-value${o.steps?.length ? ' steps' : ''}`}>
         {o.bar !== undefined && <ZxBar.View part={o.bar} said={o.hurt} />}
-        {o.value || (o.bar === undefined && '\u00a0')}</span></li>;
+        {said || (o.bar === undefined && '\u00a0')}</span></li>;
   }
 }

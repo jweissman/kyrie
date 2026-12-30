@@ -4438,6 +4438,37 @@ taken back:
 Source: asks/2026-12-29-conservation-of-detail.md. Adds to: DR-282, DR-580. Capability: II-world/adventures.feature.
 Rows: OR-13621, OR-13622, OR-13623.
 
+### DR-616 · A word given is a kept act that is owed for, and any story may ask who stands owing · 2026-12-30 · active
+
+The World builder's call, which can be taken back, from three stories of the first village laid over one cast by hand.
+
+- **A promise or a loan is a kept act** (DR-585), and is owed for (`owedFor`) until it is made good, or until whoever it was
+  given to lets the other off (`letsOff`). Both are the world's, in data/rules/bonds.kyr.
+- **Another story asks who stands owing, and to whom** (`standsOwing`, `owesWord`), and never which story it was of. So one
+  history tells on somebody's coming, trust or prices in stories that were not written for each other.
+- **Only those it lies between and whoever saw it speak of it.** Somebody who could not know has no line about it, and no
+  question to be asked.
+- **A story whose person is dead or gone says so, and goes on by another way.** It keeps its own written person for that.
+- **The trade-off:** a person in four stories needs a line in each for when they cannot come. Fewer strangers are met, and
+  the words told and the flags rise a little.
+
+Source: asks/2026-12-29-conservation-of-detail.md; doc/design/2026-12-30-three-stories-one-cast.md. Adds to: DR-585, DR-593.
+Capability: II-world/adventures.feature. Rows: OR-13623, OR-13720.
+
+### DR-617 · A story of the first village leads out of it, by what was done in it · 2026-12-30 · active
+
+The World builder's call, which can be taken back, after three stories at home kept led lives at home.
+
+- **What a village's story ends in shows a way further out,** to somewhere the town leads already. Nobody asks the company
+  to go: something it did is what tells it of the place, and what it is told is so when it gets there.
+- **Its aims follow one after another** (`Objective … after`), so that a company that takes it up is led to that end.
+- **It is judged by the two readings that saw it:** the towns and sites that led lives meet, and whether any comes into an
+  adventure. Neither floor is lowered for a story.
+- **The trade-off:** the first adventure of a country can now be come to without the person who knew of it being asked.
+
+Source: asks/2026-12-30-beta-to-gamma.md; doc/design/2026-12-30-three-stories-one-cast.md. Adds to: DR-616, DR-627.
+Capability: II-world/adventures.feature. Rows: OR-13720, OR-13724.
+
 ### DR-610 · The title's company is drawn by a kind, hue among them, and a company is composed by its figures wherever it stands · 2026-12-29 · active
 
 The owner: "why not have a character spread organized by atlas colors, or just in hue order?", "the transparency looks a
@@ -4551,6 +4582,27 @@ Trade-off: the circuit and the scenes take builders from the row count, which wi
 [The ask](architecture/mission-22/beta/asks/2026-12-30-beta-to-gamma.md). Adds to: DR-347, DR-593, DR-626. Rows: OR-13780 to
 OR-13785, OR-9689, OR-7960, OR-10550.
 
+### DR-640 · The checker is given what changed before it is given a boundary, and a spec is let go only on evidence · 2026-12-30 · active
+
+The owner, 30 December, of the inner loop: "working out how we can make typechecking take less mem (the "obvious" track to
+me is finishing package-splitting since tsc/tsgo can use the package boundary!)", and of sixteen hours of tests: "I'm
+tempted to say that might be _too_ much testing". Measured first; the builder's calls, which can be taken back:
+
+- **What was found is kept, and what changed is checked.** The whole program is 3.4 GB each time; with tsgo's own record
+  of it, declarations written out so that it knows which edits reach further, a body edited anywhere is 1.6 GB and two
+  seconds. No package moves for it, and CI has nothing kept, so it checks the whole on every push.
+- **The language's boundary saves no memory:** it is a fiftieth of the program (3.40 GB without it, 3.44 with). One that
+  would is all the sources read as declarations by specs and scripts (test/small 2.5 GB to 1.4, the scripts 2.2 to 0.8),
+  by TypeScript's references and with nothing extracted: OR-13822. DR-247's gate stands as it is.
+- **Results kept by their input** pay where the input stands still. The language's specs would be kept 97 times in 100,
+  and are seven seconds; the dear ones read most of the runtime, and a change to it undoes them. The hubs come first
+  (OR-13827). Only a pass would be kept, and the night runs everything.
+- **A spec is retired** where the one that still fails is named, by breaking the behaviour and seeing which goes red. Slow,
+  old and unnamed are where to look, and never a reason. A life many specs walk is walked once.
+
+Source: [the ask](architecture/mission-22/beta/asks/2026-12-30-inner-loop.md). Adds to: DR-012, DR-247, DR-412, DR-521.
+Capability: VI-platform/testing.feature. Rows: OR-13820 to OR-13828, OR-13306.
+
 ## Done
 
 Met and closed; kept as one line each for the record.
@@ -4566,3 +4618,86 @@ Met and closed; kept as one line each for the record.
 - DR-115 · Committed-action receipts replace private latches · 2026-12-07: A receipt keyed by the bound Action identity becomes part of the committed event. `once` and `done(action)` read it; save, replay and tracing carry it; the `done_<id>` relation lowering is deleted. Source: asks/2026-12-07-maturity-path.md (archived: docs-decisions-2026-12-28); asks/2026-12-09-morning-play-and-review.md (archived: docs-decisions-2026-12-28).
 - DR-256 · Every encyclopedia entry has its own page beside the combined listing · 2026-12-15: "we should still have the combined listing, but you should be able to go to an individual page"; on 21 December: "make sure there's an individual entity/article at-once view". Source: asks/2026-12-15-pages-creatures-compactification.md (archived: docs-decisions-2026-12-28); asks/2026-12-16-imbarion.md.
 - DR-342 · Close r4 against beta's goals, not the cold-play loop · 2026-12-26: "let's not get too obsessed with the cold play loop I think!" Source: asks/2026-12-18-close-r4.md.
+
+### DR-618 · A floor is called a floor, and what is known of it is one row · 2026-12-30 · active
+
+How DR-628's "a floor is said as a floor" is kept (OR-13788).
+
+- **The word is floor,** in the page's head, the news of going down, the Book and the plan. Level is a character's.
+  How far down a cellar is stays "1 level down": it is no dungeon.
+- **One row for each floor come to** (`Screen.floors`): its number and name; its leader, cache and way down, each by what the
+  company knows. Every client draws that row, in the aside, the Book and the character's page, and the
+  Spectrum on its plan of the floor.
+- **What is not known is said by the same words on every floor.** "Not met yet" says neither who it is nor how many. A way
+  down is "not found yet" on the last floor too, so that nobody is told it is the last.
+- **A leader is met** when seen, stood beside, or beaten in the dark. **A cache is found** by the fact of finding it, by
+  coming to the room it lies in, or by taking it from whoever kept it.
+- **Who leads and what tells of the cache are declared** (`leadsFloor`, `floorCache`, in passages.kyr), by the generator for a
+  drawn deep and by the author for any other place laid out in floors.
+
+Trade-off: the Book's note had told on arrival who holds the way down and where another is. That helped a company choose, and
+gave away the unmet; what is heard from the next room still warns of who is there. Can be taken back by one line of
+known.kyrt. Carries out: DR-628. Rows: OR-13788.
+
+### DR-628 · The first dungeon is deep, says its floors, and stories are drawn with what they bring · 2026-12-30 · active
+
+The owner, 30 December: "the starting dungeon needs to be much deeper, with much clearer indication of floors, end bosses,
+treasure caches, ways down etc; and there needs to be much more variety at the level of situation/scenario/story-shapes".
+
+- **Depth first.** The first dungeon grows downward by floors, each unlike the one above in what it was for, what lives
+  there and how it is gone through; not by more rooms of a floor. Each has its leader, its cache and its way down.
+- **A floor is said as a floor:** which one this is, who holds the way on, whether the cache is found, and where the way
+  down is once it is known. What is not yet known is said to be unknown, never given away.
+- **Deeper is for later outings.** No new life goes down it at one go: floors ask for what is got at home or elsewhere, so
+  that depth and the country beyond feed each other. The floors on towns met and adventures entered stand (DR-617).
+- **A scenario is a value before it is an event.** Drawn from a Deem table, it says what it would bring (people, things,
+  places, facts), what it needs, and what it would carry on. The assembler reads that, and nothing is in the world until
+  one is chosen; what is chosen is there wholly.
+- **The draw is among what fits:** the place and its theme, and the threads the world already holds, one of which is
+  preferred to a new one. Why one was drawn, and others were not, can be read.
+- **Variety is counted by shape:** what is at stake, who opposes, what can be done and how it can end. Another name on the
+  same shape counts for nothing.
+
+Trade-off: the first press after a new life opens (OR-7850) waits, its helper's place given to this.
+
+[The ask](architecture/mission-22/beta/asks/2026-12-30-deeper-and-more-kinds.md). Adds to: DR-510, DR-626, DR-627. Rows:
+OR-13787 to OR-13791, OR-9689.
+
+### DR-629 · For a monk a virtue is a beast's way of fighting, told apart first by how its harm comes · 2026-12-30 · active
+
+The owner, 30 December: "the monk needs lots of abilities like _singing-bell spinning-strike_ and so on, maybe even
+connected somehow to the virtues". The lead's calls, which can be taken back:
+
+- **The virtue is general and the beast is the monk's.** A virtue leans whoever bears it (DR-592); for a monk it also opens
+  a tradition's moves. Sword is the Tiger, Moon the Serpent, Sun the Crane, Tree the Ox, Eye the Mantis.
+- **Harm at once or harm that gathers** is the first difference between two traditions; how each stays alive is the second.
+- **Moves work on one another.** One leaves something, another wants it, and when to spend it is the choice. A move that is
+  only more blows is not added.
+- **Two virtues together have a move neither has alone,** written where it is a new choice and not to fill a table.
+- **Three in the laboratory first** (Tiger, Serpent, Crane), then played by hand, then one in the game with somebody to
+  teach it. Nothing reaches a player before that (DR-234, DR-438).
+
+[The ask](architecture/mission-22/beta/asks/2026-12-30-monk-traditions.md);
+[the design](design/2026-12-30-monk-traditions.md). Adds to: DR-438, DR-538, DR-592. Capability: I-play/callings.feature.
+Rows: OR-13792 to OR-13794, OR-10670.
+
+### DR-630 · The Spectrum has no aside and no hamburger: what they held is a page of the engine's rows · 2026-12-30 · active
+
+The owner, 30 December: "the aside _really_ doesn't work with Tethys -- it destroys the illusion of the spectrum … we just
+_do without_ the hamburger or aside menu entirely". The lead's calls, which can be taken back:
+
+- **Neither is drawn in the Spectrum,** before play or in it, on a phone or at a desk. The screen has its whole width again.
+- **One page of the engine's has what they held,** in the machine's own rows: how the company stands (the hour, light, food,
+  coin, the floor, the aim) as its words, and its four rows the company, the aims, the map where it is had, and Options.
+  It is come to by Escape from a place at rest, by a press on the place's name, and by a row at the end of the place's own,
+  for whoever has no keys and has not thought to press a name. A new life is Options' there.
+- **The bar across the top goes too:** "ideally I'd like to get rid of that zone entirely and just take up the whole screen
+  real estate". The painting has the screen to its top edge, and where one is stands at the head of the words. Whatever a
+  template kept in the bar (the purse, a fight's round) goes to its words, or is shown to be said there already.
+- **Nothing is lost by it.** A spec goes through every row and fact of the aside (PartyAside) and comes to each by rows
+  alone, so that what is added to the aside later is found missing here.
+- **The painted page keeps its aside** (DR-382). It is a shortcut there, and this is the proof of it.
+
+Trade-off: Options is a press further off in the Spectrum than it was. [The
+ask](architecture/mission-22/beta/asks/2026-12-30-spectrum-without-aside.md). Supersedes, in the Spectrum: DR-273, DR-382.
+Adds to: DR-006, DR-007, DR-105. Capability: IV-experience/spectrum.feature. Rows: OR-13795, OR-13796.

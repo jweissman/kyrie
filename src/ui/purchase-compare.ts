@@ -1,5 +1,6 @@
 import type { ItemCatalog, ItemDefinition } from '../item-catalog';
 import type { World } from 'kyr-lang';
+import { Creation } from '../rules/creation';
 import type { Names } from '../presentation/known-names';
 import type { GroupingContext } from '../presentation/grouping-types';
 import { Words } from '../presentation/words';
@@ -14,12 +15,20 @@ export class PurchaseCompare {
   static said(versus: string): string { return versus ? ` · ${versus}` : ''; }
   // The comparison itself ("better than your scale mail"), carried on the row as its own field (Act.versus), never
   // read back from the label it is said in (OR-9547).
+  // Of what its buyer's calling may not wear or wield, that, and no comparison (OR-13801): a thief had been sold splint
+  // mail as better than her leather, for seventy coin of her seventy-two, and could never put it on.
   // holder: who has a thing in hand, by its id: a weapon is weighed as they would strike with it (WeaponMeasure), the
   // sheet's own reckoning, never by its die alone.
   static of(catalog: ItemCatalog, world: World, kind: string,
-    at: { recipient: string; names: Names; holder?: (item: string) => Creature | undefined }): string {
+    at: { recipient: string; names: Names; holder?: (item: string) => Creature | undefined;
+      member?: (id: string) => Creature | undefined }): string {
     const { recipient, names } = at, it = catalog.find(kind), slot = it?.slot;
     if (!it || !slot || !world.relates('wearing')) { return ''; }
+    const buyer = at.member?.(recipient);
+    if (buyer && !Creation.canEquip(catalog, buyer, kind)) {
+      const calling = Words.article((Creation.classOf(buyer.classId)?.name ?? '').toLowerCase());
+      return `${calling} cannot ${slot === 'body' ? 'wear' : 'use'} it`;
+    }
     const worn = world.related('wearing').filter(r => r.args[1] === recipient).map(r => r.args[0]!)
       .find(id => catalog.find(world.one('itemKind', id) ?? '')?.slot === slot);
     const had = worn && catalog.find(world.one('itemKind', worn) ?? '');

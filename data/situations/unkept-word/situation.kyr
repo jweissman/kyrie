@@ -1,0 +1,108 @@
+Module unkept_word "The word not kept" {
+  Entity party: group "You".
+  // Where whoever gave their word lives and works, the open ground before it, and the place they were to go to.
+  Place home "the forge" is room.
+  Place green "the green" is room outdoors.
+  Place far "the stones" is room outdoors.
+  // And where a light set there is answered, further out than the village goes; that it is, is the country's fact.
+  Place out "the wayside" is room outdoors.
+  Entity answered: fact "a light answered".
+  Entity giver: group "whoever gave their word".
+  Entity owed: group "whoever it was given to".
+  Entity hearer: group "whoever heard it given".
+  // The act itself, the world's and not this story's: who did it, to whom, how long ago, and who was by.
+  Entity word: fact "a promise".
+
+  // ── Asked ──────────────────────────────────────────────────────────────────────────────────────────────────────
+  Entity hailed: fact "{giver} has something to ask of somebody who goes out and comes home.".
+  Kind lantern_kind "{giver}'s lantern" is gear worth 0 weighing 2 described "An iron lantern with four small panes. The wick is white: it has never been lit.".
+  Item lantern "{giver}'s lantern" is lantern_kind nowhere.
+  Initially Assert keeps(giver, lantern).
+  Relation lightAt(place) private. Relation willGo(group) private. Relation wentAlone(group) private. Measure backBy(group) private.
+  Query to_be_had(g: group) means able(g) and not asleep(g) and not hostile(g, party).
+  Query would_ask() means stillOwed(word) and at(giver, home) and to_be_had(giver) and not knows(party, word) and not knows(party, hailed).
+  Rule hails when at(party, home) and would_ask() says "{giver} puts the hammer down. 'Twice you have gone down there, and twice you have come home. I have something to ask you.'" said by giver teaches hailed { }
+  // Called to from there, a company that has never been in the forge is told where they are (services.kyr's toldWhere).
+  Rule hails_over when at(party, green) and would_ask() says "{giver} calls to you from the forge. 'Twice you have gone down there, and twice you have come home. I have something to ask you.'" said by giver teaches hailed { Assert toldWhere(party, giver, home). }
+  Objective hear when knows(party, hailed) and stillOwed(word) and able(giver) until knows(party, word) toward giver "Hear what {giver} has to ask.".
+  // The question put, the answer is what is next, and then the going.
+  Objective answer after hear when knows(party, word) and stillOwed(word) and able(giver) and keeps(giver, lantern) until willGo(giver) toward giver "Tell {giver} whether you will take the lantern.".
+  Topic asks with giver "{giver} asks something of you" when addressed(giver, actor) and knows(actor, hailed) and stillOwed(word) and keeps(giver, lantern) once {
+    Says "'When {owed}'s mother went out to the stones, I had promised to go with her,' says {giver}. 'She went alone. I had made this lantern for the walk. Will you set it down there for me?'".
+    On discuss { Assert knows(actor, word). }
+  }
+  Topic takes with giver "Take the lantern" answering asks when true {
+    Says "'I said that she should have a light,' says {giver}.".
+    On discuss { Retract keeps(giver, lantern). Give lantern to actor. }
+  }
+  Topic leaves with giver "Say that the promise was not yours" answering asks when true {
+    Says "'No,' says {giver}, and looks at the lantern for a while. 'It was mine.'".
+    On discuss { Assert willGo(giver). }
+  }
+
+  // ── Made good ──────────────────────────────────────────────────────────────────────────────────────────────────
+  Objective carry after answer when carries(party, lantern) and stillOwed(word) until lightAt(far) toward far "Light {giver}'s lantern at the stones.".
+  Action set_light "Light {giver}'s lantern and leave it here" at far {
+    Requires carries(actor, lantern) and not lightAt(far).
+    Time 5 minutes.
+    On success { Spend lantern from actor. Assert lightAt(far). }
+    Result "You set the lantern on the lowest stone and light it. There is a wind, and the flame does not move.".
+  }
+  Observe burning at far as fixture when lightAt(far) "A lantern burns on the lowest stone.".
+  // By its light there are words to be read, and what they say is so: the company's reason to go on from there.
+  Rule reads when at(party, far) and lightAt(far) and not knows(party, answered) says "By the lantern's light there are words to be read, cut low in the stone: a light here is answered at {out}." teaches answered { }
+  Observe answer_lit at out as fixture when lightAt(far) "A lamp burns on a stone by the wayside. Somebody lit it after the lantern was lit.".
+  // Told that it was theirs to do, they go themselves as it gets dark, and are there two nights unless the company
+  // brings them home. Any other story that wants them finds them gone.
+  Rule sets_out heard near giver when willGo(giver) and dark() and at(giver, home) and able(giver) and stillOwed(word) and not addressed(giver, party) says "{giver} takes the lantern down, lights it, and goes out alone into the dark." {
+    Retract willGo(giver). Assert wentAlone(giver). Set backBy(giver) to day(clock) + 2. Assert at(giver, far). Retract keeps(giver, lantern). Assert lightAt(far).
+  }
+  Entity away: fact "{giver} has gone out to the stones with a lantern.".
+  Observe cold at home as fixture when at(giver, far) "The forge is cold, and the hook by the door is empty." teaches away.
+  Observe sitting at far as fixture when at(giver, far) "{giver} sits beside the lantern, and does not look round.".
+  Topic come_home with giver "Tell {giver} that it is time to go home" when at(giver, far) once {
+    Says "'I thought she might come up the steps,' says {giver}. 'I had something to say to her.' {giver} gets up.".
+    On discuss { Assert at(giver, home). Increase standingWith(giver, actor) by 1. }
+  }
+  Rule comes_home when at(giver, far) and wentAlone(giver) and day(clock) >= backBy(giver) and not dark() and not at(party, far) { Assert at(giver, home). }
+  // Its light is seen from home once it is dark, by whoever is alive to see it.
+  Entity light_seen: fact "A light burns at night among the fallen stones.".
+  Rule seen when lightAt(far) and dark() and stillOwed(word) {
+    Retract owedFor(word). Assert heardOf(owed, light_seen). Assert heardOf(hearer, light_seen).
+  }
+
+  // ── Whoever gave it dead ───────────────────────────────────────────────────────────────────────────────────────
+  Rule left_hanging when dead(giver) and keeps(giver, lantern) and stillOwed(word) { Retract keeps(giver, lantern). Assert at(lantern, home). }
+  Observe hanging at home as fixture when dead(giver) and at(lantern, home) "The forge is cold. A lantern hangs on the hook by the door.".
+  Rule told_instead heard near hearer when dead(giver) and stillOwed(word) and together(hearer, party) and to_be_had(hearer) and not knows(party, word) says "'{giver} promised to go out to the stones with {owed}'s mother, and never went,' says {hearer}. 'Now nobody can. The lantern for it is still on its hook.'" teaches word { }
+  Objective fetch when dead(giver) and knows(party, word) and stillOwed(word) and at(lantern, home) until carries(party, lantern) toward home "Take {giver}'s lantern from its hook.".
+
+  // ── What each of them says of it: owed for, and after ──────────────────────────────────────────────────────────
+  Query by_lantern() means lightAt(far) and not wentAlone(giver).
+  Query let_go() means not stillOwed(word) and not lightAt(far).
+  Topic owed_before with owed "Ask {owed} about {giver}'s promise" when knows(actor, word) and stillOwed(word) once {
+    Says "'I was the one who asked,' says {owed}. 'My mother would have said she needed nobody. I have not been in that forge for three years.'".
+  }
+  Topic owed_after with owed "Ask {owed} about {giver}" when knows(actor, word) and not stillOwed(word) and lightAt(far) once {
+    Says "'We stood on the green and looked at it, {giver} and I,' says {owed}. 'It is a very small light. I had thought I would be angry.'".
+  }
+  Topic owed_let_go with owed "Ask {owed} about {giver}" when knows(actor, word) and let_go() once {
+    Says "'She went by us both on her toes,' says {owed}. 'I took {giver} a loaf this morning, and said so.'".
+  }
+  Topic witness_before with hearer "Ask {hearer} about {giver}'s promise" when knows(actor, word) and stillOwed(word) once {
+    Says "'I was there when it was given,' says {hearer}. 'That night I stood past the last house with a lamp until morning. {giver} came out too late, and stood there with me.'".
+  }
+  Topic witness_after with hearer "Ask {hearer} about the light at the stones" when knows(actor, word) and not stillOwed(word) and lightAt(far) once {
+    Says "'I saw it from the church door,' says {hearer}. 'I have prayed for her in the dark for three years. It is easier with something to look at.'".
+  }
+  Topic witness_let_go with hearer "Ask {hearer} about {giver}'s promise" when knows(actor, word) and let_go() once {
+    Says "'It seems that nobody broke it,' says {hearer}. 'I have been praying about the wrong thing.'".
+  }
+  // And whoever gave it, unasked, when the company next comes by.
+  Rule thanks heard near giver when by_lantern() and not stillOwed(word) and together(giver, party) and to_be_had(giver) and able(owed) once says "'{owed} saw the light, and came and knocked,' says {giver}. 'We had not spoken for three years.'" said by giver { Assert grateful(giver, party). Increase standingWith(giver, party) by 2. }
+  Rule thanks_late heard near giver when by_lantern() and not stillOwed(word) and together(giver, party) and to_be_had(giver) and not able(owed) once says "'{owed} is not here to see it,' says {giver}. 'It was still worth lighting.'" said by giver { Assert grateful(giver, party). Increase standingWith(giver, party) by 1. }
+  Rule went heard near giver when wentAlone(giver) and at(giver, home) and together(giver, party) and to_be_had(giver) once says "'I went,' says {giver}. 'It is not so far. And a light there is answered, at {out}. I saw it.'" said by giver teaches answered { }
+  Rule freed heard near giver when let_go() and knows(party, hailed) and together(giver, party) and to_be_had(giver) once says "'She never knocked for me,' says {giver}. 'Three years I have thought that I slept through it.'" said by giver { Assert grateful(giver, party). Increase standingWith(giver, party) by 1. }
+  Milestone made_good "saw a promise made good" worth 50 when by_lantern() and not stillOwed(word).
+  Goal false.
+}

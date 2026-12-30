@@ -248,7 +248,8 @@
    "Interface › Routine in one act": "company",
    "Prose › Codex of world lore": "discovery",
    "World › Navigation aid": "travel",
-   "World › Non-linear traversal": "travel"
+   "World › Non-linear traversal": "travel",
+   "the gold followed from the first town into every province": "undertakings"
   }
  },
  "experience": [
@@ -3048,8 +3049,17 @@
   "OR-137": "startup",
   "OR-1370": "authoring",
   "OR-1371": "authoring",
+  "OR-13720": "adventures",
+  "OR-13721": "adventures",
   "OR-13722": "adventures",
+  "OR-13723": "undertakings",
+  "OR-13724": "adventures",
+  "OR-13725": "travel",
+  "OR-13787": "world",
+  "OR-13788": "world",
   "OR-138": "page-ui",
+  "OR-13800": "undertakings",
+  "OR-13801": "trade",
   "OR-139": "page-ui",
   "OR-1390": "undertakings",
   "OR-1391": "fight",

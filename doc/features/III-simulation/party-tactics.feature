@@ -21,3 +21,14 @@ Feature: A party that plans manoeuvres and preparations together
     How: Tactics scores every legal act for whoever acts, by one set of weights and with no policy given to it (src/tactics.ts): the policy is what it is handed. DR-113's build as role (OR-7948), the healer's kept spell (OR-9244), a companion's standing order (OR-9243) and the company leaned by one order (OR-10930) are the same contract, and are built on it or not at all
     Status: open (25 Dec)
     When: M22-gamma, Game
+
+  @OR-13701 @P2 @requirement
+  Scenario: A bard left to fight unasked inspires the company
+    Wanted: The game's tactics all but never choose Inspire (under one fight in twenty): what is laid on a whole side is
+      weighed as if it fell on one (Tactics.score, apply: 6), below any blow. Over 1,000 fights of three against three at
+      level 1, a warrior, a cleric and a mage on the other side, the bard who inspires whenever it is ready, and else
+      strikes, wins 65 in 100, and the same bard by the tactics 42 (give or take 3) | the laboratory's dancer, 30 December
+    How: scripts/balance/dancer-read.ts --levels=1 --against=warrior+cleric+mage --of=inspire,plain; acceptance: by the
+      tactics the bard wins within five of the one who inspires, and no other calling's bouts are the worse for it
+    Status: open (30 Dec)
+    When: M22-beta, Game

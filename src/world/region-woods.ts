@@ -10,7 +10,8 @@ import { SettlementArchetypes, type SettlementArchetype } from './settlement-arc
 // otherwise have had under its vault (see RegionUndertown.catacombs), in plain sight between them (OR-1501). What the
 // woods are is the author's, in data/generation/town/woods.kyrt; this fills in the town, the deep place and its makers,
 // the way up to the stones the world drew (FirstDeep.approach: the old ride, the burners' clearing, the hollow way;
-// OR-7353), and the deep's second door, its vent's head in the woods ({vent}, its words the deep's own).
+// OR-7353), the deep's second door, its vent's head in the woods ({vent}, its words the deep's own), and whose the last
+// field is, where the town has a smith (smith: growing-room's farm; none in a fragment of the woods alone).
 export class RegionWoods {
   static readonly template = SettlementArchetypes.woods.template;
   // The approach written where none is drawn (a fragment of the woods in a spec): the old ride, as it always was.
@@ -20,7 +21,7 @@ export class RegionWoods {
     return SettlementArchetypes.woods.approaches;
   }
   static lines(s: Settlement, at: { w: string; site: string; old: string; sky?: string[]; approach?: string;
-    vent?: string; words?: DeepWoods; archetype?: SettlementArchetype }): string[] {
+    vent?: string; words?: DeepWoods; archetype?: SettlementArchetype; smith?: string }): string[] {
     const kind = at.archetype ?? SettlementArchetypes.woods;
     const q = JSON.stringify, t = s.id, w = at.w, approach = at.approach ?? kind.approaches[0]!;
     const way = this.said(approach, kind);
@@ -31,7 +32,7 @@ export class RegionWoods {
       topsign: at.words.topsign, topknown: at.words.topknown, slip: at.words.slip } : undefined;
     // The deep place's name, its way down and its sight of awe, said here of the town (the woods' `stair`).
     const values = { t, town: s.name, w, site: at.site, old: at.old, dealer: `${t}_innkeeper`, mound, ...way,
-      ...door,
+      ...door, farm: at.smith ? ` farm bound to ${at.smith}.` : '',
       wet: this.weather(at.sky, ['rainy', 'stormy']), windy: this.weather(at.sky, ['windy', 'stormy', 'rainy']),
       named: q(this.fill(kind.words.named, s.name, at.site)), found: q(this.fill(kind.words.found, s.name, at.site)),
       awe: q(this.fill(kind.words.awe, s.name, at.site)) };

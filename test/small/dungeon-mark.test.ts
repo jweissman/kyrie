@@ -39,10 +39,10 @@ describe('the ground the company stands on', () => {
     expect(await at('steps', 'vault')).toEqual(['1 level down', '']);
     expect(await at('steps', 'hall')).toEqual([undefined, '']);
     await at('door', 'green');
-    expect(await at('stair', 'landing')).toEqual(['Dungeon, level 1', 'Into the dungeon, level 1']);
-    expect(await at('drift', 'gallery')).toEqual(['Dungeon, level 1', '']);
-    expect(await at('winze', 'sump')).toEqual(['Dungeon, level 2', 'Down to level 2']);
-    expect(await at('winze', 'gallery')).toEqual(['Dungeon, level 1', 'Up to level 1']);
+    expect(await at('stair', 'landing')).toEqual(['Dungeon, floor 1', 'Into the dungeon, floor 1']);
+    expect(await at('drift', 'gallery')).toEqual(['Dungeon, floor 1', '']);
+    expect(await at('winze', 'sump')).toEqual(['Dungeon, floor 2', 'Down to floor 2']);
+    expect(await at('winze', 'gallery')).toEqual(['Dungeon, floor 1', 'Up to floor 1']);
     await at('drift', 'landing');
     expect(await at('stair', 'green')).toEqual([undefined, 'Out of the dungeon']);
     expect(Emblems.has('place_dungeon')).toBe(true);
@@ -73,9 +73,9 @@ describe('the ground the company stands on', () => {
       await t.perform(`go(t__${way},t__${place})`);
       return [Depth.where(t.screen.place), Toasts.line(t.leaf)];
     };
-    expect(await at('climb', 'vent')).toEqual(['Dungeon, level 1', 'Into the dungeon, level 1']);
-    expect(await at('steps', 'hall')).toEqual(['Dungeon, level 2', 'Down to level 2']);
-    expect(await at('drop', 'dark')).toEqual(['Dungeon, level 3', 'Down to level 3']);
+    expect(await at('climb', 'vent')).toEqual(['Dungeon, floor 1', 'Into the dungeon, floor 1']);
+    expect(await at('steps', 'hall')).toEqual(['Dungeon, floor 2', 'Down to floor 2']);
+    expect(await at('drop', 'dark')).toEqual(['Dungeon, floor 3', 'Down to floor 3']);
     expect(t.screen.place.depth).toBe(3);
     await at('drop', 'hall');
     await at('steps', 'vent');

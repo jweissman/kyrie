@@ -80,6 +80,8 @@ export class AimContinuity {
     return HeldLead.pull(campaign, screen) ? AimAnswer.stands(acts, this.unfollowed, {}) : { acts };
   }
   static readonly unfollowed = 'No aim is followed. One you hold is yours to take up.';
+  // Where the page has no row that takes one up (GlanceLeads.offered): where there is one.
+  static readonly noted = 'No aim is followed. Those you hold are in your Notes, to be followed from there.';
   static readonly unmapped = AimAside.unmapped;
   // Whether the aim's place is closed to the company from here, for now (a keeper beyond it, a way shut, what it
   // waits on there not to be read): what the first quarter's walker reads as the need says.

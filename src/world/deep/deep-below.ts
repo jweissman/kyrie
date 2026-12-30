@@ -102,7 +102,7 @@ export class DeepBelow {
     return layout.levels.find(l => l.id === `${layout.site}_${spec.id}`);
   }
   private static warden(kept: Kept, at: { purpose: DeepPurpose; layout: DeepLayout; key: string }): string[] {
-    const { layout, key } = at, { level, den, warden: w, id, salt } = kept;
+    const { layout, key } = at, { level, den, warden: w, id } = kept;
     const hoard = `${level.id}_hoard`, varied = (w.variations ?? []).map(v => ` Variant ${v}.`).join('');
     return [...KyrTemplates.group(this.template, 'warden', { id, label: w.label, den: den.id, role: w.role,
       species: String(w.species), varied, count: String(w.count),
@@ -110,8 +110,12 @@ export class DeepBelow {
       temperament: w.temperament, hoard, within: level.id, seen: this.file.hoard.seen }, 'deep below'),
     ...this.precaution(kept, at.purpose),
     ...DeepSounds.lines(layout, { id, room: den.id, temperament: w.temperament, elite: true, kind: w.kind }),
-    ...DeepCarried.lines({ id, beyond: hoard, purpose: at.purpose,
-      key: `${key}:${salt}:hoard`, kind: 'hoard', depth: level.index, said: this.file.hoard.said })];
+    ...DeepCarried.lines(this.hoard(kept, at.purpose, key))];
+  }
+  // What a warden lies on, as it is rolled.
+  static hoard({ id, salt, level }: Kept, purpose: DeepPurpose, key: string): Parameters<typeof DeepCarried.lines>[0] {
+    return { id, beyond: `${level.id}_hoard`, purpose, key: `${key}:${salt}:hoard`, kind: 'hoard', depth: level.index,
+      said: this.file.hoard.said };
   }
   // The sign and the find follow the same draw as the warden. Taking the find retires the directions to it.
   private static precaution({ warden, level, spec, id }: Kept, purpose: DeepPurpose): string[] {

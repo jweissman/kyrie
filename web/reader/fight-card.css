@@ -60,6 +60,8 @@
 .fight .fighter .pip { position: absolute; top: -5px; left: calc(100% - 6px); box-sizing: border-box; min-width: 13px; height: 13px;
   padding: 1px 3px 0; border-radius: var(--radius-control); display: grid; place-items: center; background: var(--ivory); color: var(--ground);
   box-shadow: 0 0 0 1.5px var(--ground); font: 700 10px/1 var(--do); font-variant-numeric: tabular-nums; }
+/* The figure a dancer has so far, in words, in the pip's place. */
+.fight .fighter .pip.figure { top: 1px; left: calc(100% + 3px); width: max-content; height: 16px; padding: 0 5px; font: 600 11.5px/1 var(--do); white-space: nowrap; }
 .fight .fighter .worn li:focus-visible { outline: var(--focus); outline-offset: var(--focus-gap); }
 /* What the one looked at is and does, in the room of whose turn it is, which holds its height (fight.css): the turn's own
    words are out of view meanwhile, not under it, and nothing on the page moves. At the threshold nobody has a turn: under

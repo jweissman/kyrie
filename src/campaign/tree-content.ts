@@ -1,5 +1,5 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
-import { join, resolve } from 'node:path';
+import { extname, join, resolve } from 'node:path';
 
 // What the engine and its data are under a tree, as one hash of every file's bytes (src, the page's engine, the data,
 // and the packages it is built on, by their lock): what is made by them is kept under it, so that nothing made by
@@ -12,12 +12,14 @@ export class TreeContent {
     'bun.lock'];
   // Where the hash worked out last is kept, beside the starts kept under it.
   static readonly dir = 'node_modules/.cache/kyrie-snapshots';
-  // The content hash of the engine under a tree.
-  static hash(root: string): string {
-    const files = this.engine.flatMap(p => this.files(resolve(root, p))).sort();
+  // The content hash of the engine under a tree; without: that of all but the files of one ending (.kyrt), for what is
+  // made of none of them (HeadsFile).
+  static hash(root: string, without = ''): string {
+    const files = this.engine.flatMap(p => this.files(resolve(root, p))).filter(f => !without || extname(f) !== without)
+      .sort();
     const stats = new Bun.CryptoHasher('sha1');
     for (const f of files) { const s = statSync(f); stats.update(`${f}\0${s.size}\0${s.mtimeMs}\n`); }
-    const fingerprint = stats.digest('hex'), memo = join(root, this.dir, 'content.json');
+    const fingerprint = stats.digest('hex'), memo = join(root, this.dir, `content${without}.json`);
     try {
       const kept = JSON.parse(readFileSync(memo, 'utf8')) as { fingerprint: string; content: string };
       if (kept.fingerprint === fingerprint) { return kept.content; }

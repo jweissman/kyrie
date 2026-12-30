@@ -41,7 +41,7 @@ export class RuleWords {
   // The rules whose words teach something (an event that teaches: a wonder met), by id.
   static teaching(campaign: CampaignView): Set<string> { return this.taught(campaign.module).teaching; }
   // Of them, those whose words are the very note they teach and which write nothing (a level's way through known:
-  // DeepKnown, "You know this level now…"), by id: said, they are a note taken, the log's and the Book's and never the
+  // DeepKnown, "You know this floor now…"), by id: said, they are a note taken, the log's and the Book's and never the
   // flow's (ScreenEconomy). Known by the rule's declaration (its words are the fact's own, and it writes nothing),
   // never by its words read (OR-5203).
   static noting(module: Module): Set<string> { return this.taught(module).noting; }

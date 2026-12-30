@@ -31,6 +31,8 @@ export class RegionIds {
   static door(place: string): string | undefined {
     return this.wayIn(place) ? this.install(place.slice(`${this.region}__${this.way('')}`.length)) : undefined;
   }
+  // The installation a place of the world is in, the adventure's where it is its way in.
+  static inside(place: string): string { return this.door(place) ?? place.replace(/__.*$/, ''); }
   static into(from: string, to: string): string | undefined {
     const id = this.door(from);
     return id && to.startsWith(`${id}__`) ? id : undefined;

@@ -27,6 +27,7 @@ import { Communities } from './community/community';
 import { ReferenceSettlement } from './reference-settlement';
 import { Village } from './village';
 import { RegionGates } from './region-gates';
+import { TownReturn } from './town-return';
 import { RegionWoods } from './region-woods';
 import { WoodsCounsel } from './deep/woods-counsel';
 import { RegionWeather } from './region-weather';
@@ -287,12 +288,14 @@ export class RegionUndertown {
     const dreams = { t, innkeeperat: values.keeperat, glassat: depths.first! };
     return [...wooded ? RegionWoods.lines(s, { w, site: site.name, old: makers.epithet,
       approach: FirstDeep.approach(region),
-      archetype: ReferenceSettlement.archetype(region),
+      archetype: ReferenceSettlement.archetype(region), smith: `${s.id}_smith`,
       ...beside.vent && purpose.woods ? { vent: beside.vent, words: purpose.woods } : {},
       ...region.calendar ? { sky: RegionWeather.kinds(region, region.calendar) } : {} })
       : this.vaulted(s, { w, site: site.name }),
       // And the first way down to it, under the church of the village beside them (OR-13290).
-      ...wooded ? [...Village.crypt(region, s, { w, site: site.name }), ...DeepWrong.lines(s, { w, site: site.name,
+      ...wooded ? [...Village.crypt(region, s, { w, site: site.name }),
+        ...Village.promise(s, w, this.onward(region, s, plan)),
+        ...DeepWrong.lines(s, { w, site: site.name,
         wild: DeepWrong.wild(region), purpose, layout: plan.layout, last: depths.last! })] : [],
       // The measures every deep site declares are the country's already when it has one of its own.
       ...deep, ...(wooded ? this.unwritten(region) : [])
@@ -307,6 +310,10 @@ export class RegionUndertown {
         ...depths, ...wooded && purpose.wrong ? { wronged: 'yes' } : {},
         house: wooded ? `${t}_taproom` : SettlementWriter.standing(region, s, 'innkeeper') } }),
       ...this.tally(region, s, { site, plan, wooded })];
+  }
+  // The first adventure the town leads to, where its return has the leads (TownReturn.lines: a deep of two levels).
+  private static onward(region: Region, s: Settlement, { layout }: DeepPlan) {
+    return ReferenceSettlement.is(region, s) && TownReturn.stair({ layout }) ? RegionGates.first(region, s) : undefined;
   }
   // The Mint, off the road by the country's town, which is found from that town's inn, and whose work goes to the
   // village (DR-510: it had been found from the first town's own fire).

@@ -28,7 +28,7 @@ export class ZxTree {
       const said = c.id === FightHand.engage && c.about ? { ...c, note: [c.note, c.about].filter(Boolean).join(': ') } : c;
       if (!to) { return ZxTree.row(app, said); }
       return { id: c.id, label: c.id === page!.back?.id || label.endsWith('…') ? label : `${label}…`, go: () => go(to),
-        ...c.note ? { say: ZxPages.plain(c.note) } : {} };
+        ...ZxTree.stakes(c), ...c.note ? { say: ZxPages.plain(c.note) } : {} };
     });
   }
   // The way out of the page the hand stands at: the console line's cross, and Escape.
@@ -40,6 +40,11 @@ export class ZxTree {
   static cross(away: Choice, go: () => void): ZxMark {
     return { id: away.id, label: ZxPages.plain(away.label), glyph: 'away', go };
   }
+  // What a move stakes (a heavy blow turned, a figure finished), in few words at its row's right whether it is lit or not,
+  // as every dress has it: only the lit row's had been read, and on a phone no other's (OR-13702).
+  private static stakes(c: Choice): Pick<ZxRow, 'price'> {
+    return c.stakeBrief ? { price: ZxPages.plain(c.stakeBrief) } : {};
+  }
   private static row(app: ReaderApp, c: Choice): ZxRow {
     const done = HandWalk.act(c);
     // A grave one is said first and done when chosen again, in the engine's words for it, which is chosen once the
@@ -50,7 +55,7 @@ export class ZxTree {
     // The act just done, offered again: held to be done again, as the engine asks (Frame.repeat, OR-2226).
     const repeat = Presses.again(app.state.frame?.repeat, c.command);
     return { id: c.id, label: ZxPages.plain(c.label), go: () => app.choose(done, !!repeat),
-      ...repeat ? { press: repeat.press } : {}, ...aims ? { aims } : {}, ...c.disabled ? { shut: ZxPages.plain(c.disabled) } : {},
+      ...repeat ? { press: repeat.press } : {}, ...ZxTree.stakes(c), ...aims ? { aims } : {}, ...c.disabled ? { shut: ZxPages.plain(c.disabled) } : {},
       ...asks ? { say: ZxPages.plain(asks) } : c.note ? { say: ZxPages.plain(c.note) } : {} };
   }
 }

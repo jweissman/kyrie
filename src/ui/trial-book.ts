@@ -23,18 +23,19 @@ export class TrialBook {
   private static readonly faster: Record<number, string> = { 1: 'At its own pace', 2: 'Twice as fast',
     4: 'Four times as fast' };
   static after(pace: number): number { return this.paces[(this.paces.indexOf(pace) + 1) % this.paces.length]!; }
-  static opening(foe: DreamOpponent & { level: number }): string {
-    return `Four heroes of level ${foe.level} face ${foe.said}.`;
+  static opening({ level, alone, said }: DreamOpponent & { level: number; alone?: string }): string {
+    return `${alone ? `A ${alone}` : 'Four heroes'} of level ${level} ${alone ? 'faces' : 'face'} ${said}.`;
   }
   static watched(playing: boolean, pace: number): Choice[] {
     return playing ? [R.row('hold', 'Pause'), R.row('pace', this.faster[this.after(pace)]!), R.row('end', 'To the end'),
       this.book]
       : [R.row('go', 'Go on'), R.row('next', 'The next blow'), R.row('again', 'From the start'), this.book];
   }
-  // The same dice again, or others; and the same foe with the heroes in the player's own hands.
-  static onward(foe: DreamOpponent, fought = false): Choice[] {
+  // The same dice again, or others; and the same foe with the heroes in the player's own hands. One who fights alone is
+  // not offered to be watched: the game's tactics know nothing of what is tried (OR-13704).
+  static onward(foe: DreamOpponent & { alone?: string }, fought = false): Choice[] {
     const own = this.fight(foe, fought ? 'Fight it again' : 'Fight it yourself');
-    return fought ? [own, R.row('dice', 'Watch it played'), this.book]
+    return fought ? [own, ...foe.alone ? [] : [R.row('dice', 'Watch it played')], this.book]
       : [R.row('again', 'Watch it again', 'the same dice'), R.row('dice', 'With new dice'), own, this.book];
   }
   static fight(foe: DreamOpponent, label: string): Choice { return R.row(`foe:${foe.id}`, label); }

@@ -16,10 +16,13 @@ export interface ConditionMark {
   // It helps whoever is under it; one that hurts or binds them says nothing here.
   helps?: true;
   turns?: number;
+  // Of a dance, the steps of its figure so far, in order ("a flourish", "a guard"): shown with its mark, or under its
+  // holder's name, as another's count is.
+  steps?: string[];
   // Its name, its turns left and what it does: "Bleeding, 3 turns left: takes 1d2 (1–2) bleed damage each turn."
   said: string;
 }
-type Worn = Pick<ConditionInstance, 'id' | 'remaining' | 'clock'>;
+type Worn = Pick<ConditionInstance, 'id' | 'remaining' | 'clock' | 'steps'>;
 export class ConditionMarks {
   // Past this a count is a stand-in for as long as it holds (the high ground's hundred), and is no count to a player.
   private static readonly most = 99;
@@ -32,17 +35,24 @@ export class ConditionMarks {
       if (Conditions.law(c.id) || was && this.left(was) >= this.left(c)) { continue; }
       kept.set(name, c);
     }
-    // Those that hurt first: where there is room for few, they are the ones read.
-    const laid = [...kept], helping = laid.filter(([, c]) => Conditions.helps(c.id));
-    return [...laid.filter(l => !helping.includes(l)), ...helping].map(([name, c]) => {
+    // Those that hurt first: where there is room for few, they are the ones read. A dance last, with room of its own.
+    return [...kept].sort(([, a], [, b]) => this.place(a) - this.place(b)).map(([name, c]) => {
       const id = Conditions.resolve(c.id), left = this.left(c), turns = Number.isFinite(left) ? left : undefined;
+      const steps = this.steps(c);
       return { id, name, glyph: this.glyph(id), ...Conditions.helps(id) ? { helps: true as const } : {},
-        ...turns === undefined ? {} : { turns }, said: this.said(id, { name, turns, actor }) };
+        ...turns === undefined ? {} : { turns }, ...steps ? { steps } : {},
+        said: this.said(id, { name, turns, steps, actor }) };
     });
   }
-  // In a few letters, where a client writes it out: "Bleeding 3".
-  static brief({ name, turns }: Pick<ConditionMark, 'name' | 'turns'>): string {
-    return turns === undefined ? name : `${name} ${turns}`;
+  private static place(c: Worn): number { return this.steps(c) ? 2 : Number(Conditions.helps(c.id)); }
+  // The steps of the figure so far, by name, of a condition that is a dance (Figures); of any other, nothing.
+  static steps({ id, steps = [] }: Pick<Worn, 'id' | 'steps'>): string[] | undefined {
+    const dance = Conditions.of(id)?.dance;
+    return dance && steps.map(s => dance.steps.find(d => d.id === s)!.name);
+  }
+  // In a few letters, where a client writes it out: "Bleeding 3"; "The dance: a flourish, a guard".
+  static brief({ name, turns, steps }: Pick<ConditionMark, 'name' | 'turns' | 'steps'>): string {
+    return steps?.length ? `${name}: ${steps.join(', ')}` : turns === undefined ? name : `${name} ${turns}`;
   }
   // The same under its sign, for a client drawn in text: "♦ Bleeding 3".
   static signed(mark: ConditionMark): string {
@@ -53,9 +63,9 @@ export class ConditionMarks {
   private static left({ clock, remaining }: Worn): number {
     return clock === 'world-time' || clock === 'until-removed' || remaining > this.most ? Infinity : remaining;
   }
-  private static said(id: string, { name, turns, actor }: { name: string; turns: number | undefined;
-    actor: Record<string, number> | undefined }): string {
-    const left = turns === undefined ? '' : `, ${turns} ${turns === 1 ? 'turn' : 'turns'} left`;
+  private static said(id: string, { name, turns, steps, actor }: { name: string; turns: number | undefined;
+    steps: string[] | undefined; actor: Record<string, number> | undefined }): string {
+    const left = steps?.length ? `, so far ${steps.join(', then ')}` : turns === undefined ? '' : `, ${turns} ${turns === 1 ? 'turn' : 'turns'} left`;
     const told = MechanicsText.condition(id, actor)?.slice(Conditions.name(id).length);
     return `${name}${left}${told ?? '.'}`;
   }

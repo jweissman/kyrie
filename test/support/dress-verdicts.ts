@@ -116,7 +116,7 @@ export class DressVerdicts {
   });
   static readonly screen = new ToldFields<Screen>().all({
     both: ['clock', 'place', 'path', 'date', 'weather', 'party', 'purse', 'bonds', 'aims', 'askedAfter', 'ended', 'expedition', 'engaged', 'warned',
-      'dark', 'destinations', 'roads', 'mapped', 'chart', 'region', 'hex', 'trade'],
+      'dark', 'destinations', 'roads', 'mapped', 'chart', 'region', 'hex', 'trade', 'floors'],
     'engine: what the rows, the notes and the telling are made of': ['title', 'elapsed', 'running', 'prose', 'observed',
       'exits', 'people', 'things', 'items', 'camp', 'knowledge', 'done', 'surfaces', 'deadlines', 'capabilities', 'fresh',
       'map', 'objectives', 'leads', 'paying', 'weighty', 'sought', 'leading', 'aimed', 'unplaced', 'overland', 'around', 'quarters'],

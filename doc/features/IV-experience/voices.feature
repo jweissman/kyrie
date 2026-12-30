@@ -210,3 +210,12 @@ Feature: Voices and dialogue
     Status: open (28 Dec)
     When: M22-gamma, World
 
+  @OR-13700 @P3 @defect
+  Scenario: A line of a fight said of you agrees with you in every verb
+    Wanted: "You take it, and grunts, and keeps coming": the first verb was made to agree and the others were not; five lines
+      of data/voice/combat.json had two or more | the laboratory's dancer's page, 30 December
+    Spec: test/voice.test.ts
+    In: the turning points of a fight
+    Test: make every verb of theirs agree, and not the first alone
+    Status: closed (30 Dec, dancer-1230): each of the five is written for one and for many, and no other has a second verb
+    When: M22-beta, Game

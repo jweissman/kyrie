@@ -449,6 +449,17 @@ Feature: Wayfinding and bearings
     Status: open · progress (19 Nov, re-triaged from deferred): inside a site the plan draws the level's known rooms and the ways off it as arrows up or down (web/reader/plan-view.tsx, PlanView), a vertical convention. Remains: the plan marks no room's kind. Was: Deferred, unverified since 8 Nov
     When: later
 
+  @OR-13725 @P2 @defect
+  Scenario: The plan of a floor under the ground can be opened in the painted page
+    Wanted: The painted page has a plan of the floor the company is on, its known rooms and its ways up and down
+      (web/reader/plan-view.tsx). In a country with land the map's key raises the
+      board of the land wherever the company is (ReaderApp.show), so nobody in the main world comes to it; the Spectrum
+      tells it on its map | first-deep-1230, 30 December, looking at OR-13788's pages in 1280
+    How: acceptance: under the ground the map opens on the plan of the floor, the country a touch from it, as BookStage
+      says it does; looked at in 390 and 1280
+    Status: open (30 Dec)
+    When: M22-beta, World
+
   @OR-12766 @P3 @defect
   Scenario: The hex the company is in never says its aim is in the town when the aim is down the stair it stands on
     Wanted: The aside said "Brookland (your aim)" to a company on the stair its aim goes down: a stair outside the town is

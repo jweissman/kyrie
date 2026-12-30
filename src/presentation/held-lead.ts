@@ -51,11 +51,25 @@ export class HeldLead {
       left => HeldActs.follow({ ...screen, aims: left })?.aim);
     return aim && HeldActs.follow({ ...screen, aims: [aim] });
   }
-  // The first aim picked that stands open to the company here, or is its own errand; of those picked alike, one that
-  // leads out of where it is after the rest. One that halts, if no other known to lead somewhere does not.
+  // The first to be offered (foremost); but one of elsewhere, in an adventure come to with others set aside for it,
+  // after the last of those with a way on from here (Pursuit.resume, within): a job at home, turned from for the way
+  // into the Strewnfield, had been offered on no page there once that was come to (OR-13722).
   private static first<A extends { id: string; own?: true; unasked?: true }>(campaign: CampaignView, here: string,
     all: A[], pick: (left: A[]) => string | undefined): A | undefined {
-    const aims = this.still(campaign, here, all);
+    const aims = this.still(campaign, here, all), aim = this.foremost(campaign, here, aims, pick);
+    if (!aim || !campaign.setAside.length || this.story(aim.id) === RegionIds.inside(here)) { return aim; }
+    const aside = campaign.setAside.toReversed().flatMap(id => aims.find(a => a.id === id) ?? []);
+    return aside.find(a => !this.stands(campaign, here, a.id) && !this.nowhere(campaign, here, a.id)
+      && !this.halts(campaign, here, a.id) && !this.lost(campaign, here, a)) ?? aim;
+  }
+  // The adventure or the country an aim is of: that it leads into, where it does.
+  private static story(id: string): string {
+    return RegionIds.leadTo(id) ?? RegionIds.onward(id) ?? Undertakings.story(id);
+  }
+  // The first aim picked that stands open to the company here, or is its own errand; of those picked alike, one that
+  // leads out of where it is after the rest. One that halts, if no other known to lead somewhere does not.
+  private static foremost<A extends { id: string; own?: true }>(campaign: CampaignView, here: string,
+    aims: A[], pick: (left: A[]) => string | undefined): A | undefined {
     // None to be offered now (one followed, the company engaged or in the dark): none is led, to be sorted for nothing.
     if (pick(aims) === undefined) { return undefined; }
     for (let left = this.near(campaign, here, aims), waits: A | undefined; ;) {

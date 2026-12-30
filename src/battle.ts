@@ -2,7 +2,7 @@ import { Interrupt } from './interrupt';
 import { Nonlethal } from './rules/nonlethal'; import { Targeting } from './rules/targeting';
 import { Guarding } from './guarding'; import { SpellAreas } from './spell-areas';
 import { ApparentTime } from './apparent-time'; import { Summoning } from './summoning';
-import { FightEnd } from './fight-end'; import { FightLease } from './fight-lease'; import { Flight } from './rules/flight';
+import { FightEnd } from './fight-end'; import { Figures } from './figures'; import { FightLease } from './fight-lease'; import { Flight } from './rules/flight';
 import { FightOptions, type Standing } from './fight-options'; import { AttackRoutine } from './attack-routine'; import { AbilityUse } from './ability-use';
 import type { CreatureStore, CreatureLease } from './creature-store'; import type { Creature } from './creature';
 import { CombatProjection } from './combat-projection'; import { KindDefenses } from './kind-defenses';
@@ -287,7 +287,7 @@ export class Battle {
     if (actor.abilitySources?.[ability.id]) { context.source = actor.abilitySources[ability.id]; }
     AttackRoutine.strike(actor, ability.id, context, () => { AbilityUse.perform(ability, command.target,
       this.expressions, context); return (this.fighters.find(f => f.id === command.target)?.hp ?? 0) <= 0; });
-    CombatProjection.spend(actor, ability.id);
+    CombatProjection.spend(actor, ability.id); Figures.danced(actor, ability, command, context);
     for (const { foe, by } of HeavyBlow.goaded(this.fighters)) { HeavyBlow.lose(foe, this.kit, this.context(), by); }
     if (landing) { HeavyBlow.overreached(actor, start, this.context(actor)); }
     if (actor.team === 'fighters' && ability.effects.some(e => e.kind === 'flee') && !context.retreat) { this.held++; }

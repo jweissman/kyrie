@@ -117,17 +117,46 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 - **A room known well is known well from then on** (OR-13698), not only for that day: lines told again fell from 17 in a
   hundred turns to 14.
 - **The graph of the world agrees with lives played** (OR-13683): of five kept lives' places, acts and facts it lacks none.
+- **Three stories of the first village share the smith,** and a promise she did not keep (OR-13720, DR-616). They were held
+  back while led lives stayed at home for them. Now her lantern, lit at the stones, is answered at the way in to the first
+  adventure the town leads to (OR-13724, DR-617), and the company is led out to it.
+- **One aim put by for another is kept at an adventure's door** (OR-13722), and taken up again on the way out; the page says
+  an aim is there to be taken up only beside the row that takes it up (OR-13723).
+- **The owner's ask of a much deeper first dungeon, and more kinds of story,** is ruled on (DR-628). The 70 situations were read:
+  they are [17 shapes](design/2026-12-30-shapes-of-story.md), and a led life acts in one.
 - **`bin/kyrie play-server restart`** brings the hosted play server up to date (OR-13786), its rooms kept, and goes back to
   the version before if the new one does not come up.
 - **A finding of the graph, or a row on the page, names the file and line its author edits** (OR-13740), for 95 acts in a
   hundred of the reference country.
+- **A sword-dancer's trial can be fought from the encyclopedia** (OR-13402, OR-13702): each act is a step, a step unlike the
+  last goes on with the figure, the same twice breaks it, and three finish it. Each row says where its step leads. No life
+  can become one yet.
+- **A line met in play can be edited where it is written and met again** (OR-13784): `bin/kyrie revise` keeps a moment, names
+  its file and line, and plays it again after an edit, saying what else changed on the way. It takes two seconds for a
+  scene, and six to eight for a village's template, where the aim is five (OR-13746).
+- **Armour somebody's calling cannot wear is said to be so** at the counter, and never to be better than their own (OR-13801).
+  It comes from a reading of [why coin poses no choice](design/2026-12-30-why-coin-poses-no-choice.md): people and light cost
+  almost nothing, and the dear things do little.
+- **The owner's ask of martial traditions for the monk** is ruled on (DR-629) and [proposed](design/2026-12-30-monk-traditions.md):
+  a virtue as a beast's way of fighting, three to be tried in the laboratory first. None is built.
+- **A floor of the dungeon is said as a floor** (OR-13788, DR-618): the page's head has its number and name, and the aside
+  who leads there (not met yet, standing, or beaten), whether its cache is found, and where the way down is. The Book lists
+  every floor come to. It no longer names who holds the way down before they are met.
+- **A check between two edits costs half the memory** (OR-13820, OR-13821): the type check reads what changed, 1.6 GB and 2.5
+  seconds where it was 3.4 GB and 11 to 19; the lint of a file is 0.9 GB for 2. With nothing kept from before it is dearer,
+  4 GB. What a push is checked by is as it was.
+- **The dearest specs are being read one by one** (OR-13824): of the first ten, two walked the same provinces and are one now,
+  one passed whatever was broken and is gone, and one asks once what it asked four times. A quarter of an hour of the
+  night's sixteen, so far. Two holes were found on the way: the census of the gold excuses every act it reads (OR-13829), and
+  the scan that no act throws does not try the provinces' own (OR-13830).
+- **The Spectrum is to lose its aside and its top bar** (DR-630, OR-13795, OR-13796): asked for by the owner, being built.
 
 ## Next to land
 
-- **Three stories of the first village over one cast,** the smith's (OR-13623), built and held back: with them in, nine of
-  sixteen led lives never left the village and what lies under it, and none on one country came to any adventure further
-  off. They land once they lead the company out.
-- **The dancer, alone,** the Friday slice of 1 January (OR-13402).
+- **A trader who turns a company away is won round and sold to** (OR-13800), and a lantern bought before torches. Held: with
+  them in, led lives meet 2.5 towns and sites in their hundred moves, and 3 is the floor. The one life that tips it can sell
+  what it finds now, and stays with the dungeon, going deeper, where it had left for the mill and the wood. How deep lives
+  come is to be read beside how many places they meet.
 - **The first press after a new life opens, sooner** (OR-7850): it waits 1.3 to 2.5 seconds on what is taken up behind the
   page. A way to make a wait with no aim some 5 ms quicker was built and left out (OR-13587): it asked a thousand lines
   for what nobody would feel.

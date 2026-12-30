@@ -20,7 +20,7 @@ export class ScreenEconomy {
   // A line of what happened that is an update, as it was made (Typed's update: a level, a count gained, a note said as
   // it is noted), or harm done in a fight told after it (harm: the fight's own page and log tell each blow; the flow
   // tells who struck and who fell). Never known by its words (OR-5203): the regexes over a line's text that had said
-  // so ("gains N experience", "reaches level N", "takes N slashing damage", "You know this level now") are deleted,
+  // so ("gains N experience", "reaches level N", "takes N slashing damage", "You know this floor now") are deleted,
   // kept only in test/small/update-typed as its oracle.
   static updated(line: { kind: string; update?: true; harm?: true }): boolean {
     return !!line.update || line.kind === 'fight' && !!line.harm;

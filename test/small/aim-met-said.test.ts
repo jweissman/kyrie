@@ -119,20 +119,22 @@ describe('an aim met', () => {
   });
   // The town's word to an adventure held, and the company in the town: which of the two comes next is the player's, and
   // the page offers the word. A mage of four hit points, home with her errand done, had been sent on for the aim it
-  // taught her of, back down the barrow, and died there (OR-8125). Out of the town the aim it opened is followed still.
+  // taught her of, back down the barrow, and died there (OR-8125). Out of the town the aim it opened is followed still;
+  // and in it too, where that aim is the way to an adventure itself (OR-13724: the light answered at the way in).
   it('is followed on into no other in the town, where its word to an adventure is held', async () => {
-    const led = (within: string) => `Module region "the country" {
+    const led = (within: string, opened: string) => `Module region "the country" {
       Place streamhold "Streamhold" is settlement.
-      ${shaft.replace('the shaft" is room', `the shaft" is room${within}`)}
+      ${shaft.replace('the shaft" is room', `the shaft" is room${within}`).replace('Objective bring', `Objective ${opened}`)}
       Objective gate_lull_lead_asking when true toward lane "Ask on {lane} about the Lull.".
     }`;
-    const after = async (within: string) => {
-      const t = await Tiny.start(led(within), { horizon: ['belongings'] });
+    const after = async (within: string, opened = 'bring') => {
+      const t = await Tiny.start(led(within, opened), { horizon: ['belongings'] });
       Pursuit.follow(t.campaign, 'region__gone');
       await t.perform('take_item(region__pin,region__member_party_1)');
       return Undertakings.followed(t.campaign)?.id;
     };
     expect([await after(' within streamhold'), await after('')]).toEqual([undefined, 'region__bring']);
+    expect(await after(' within streamhold', 'gate_fen_lead_aim')).toBe('region__gate_fen_lead_aim');
   });
   // Said by which aim the act met, and why, on the act's own record (OR-11280, a review the owner passed on, 24
   // December): any aim gone in the same act as any milestone's experience had been said met.

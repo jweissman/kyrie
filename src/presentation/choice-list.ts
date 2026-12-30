@@ -411,7 +411,7 @@ export class ChoiceList {
     // presses down at 2 of 15, in a fight reckoned an easy one). Neither above a move of the fighter's own (FightHand,
     // OR-11154).
     return Object.entries(titles).map(([id, title]): Section => {
-      const list = c.abilities.filter(a => (a.id === risen ? 'answer' : a.id === 'flee' ? flee
+      const list = c.abilities.filter(a => (risen.includes(a.id) ? 'answer' : a.id === 'flee' ? flee
         : this.kind(a)) === id)
         .sort((a, b) => (a.spell?.level ?? 0) - (b.spell?.level ?? 0)
           || this.last.indexOf(a.id) - this.last.indexOf(b.id));
@@ -452,15 +452,15 @@ export class ChoiceList {
       : ({ party: 'the whole company', allies: 'every ally', enemies: 'every foe', all: 'everyone' } as Record<string, string>)[a.scope] ?? '';
     const note = [a.id === `company_${c.company?.order}` ? 'Current order' : '', FightPace.plain(a.id, c.company), a.turns, cost, a.gist, scope].filter(Boolean).join(' · ');
     const base = { id: `ability:${a.id}`, ...FightStakes.row(a), ...a.rank === undefined ? {} : { rank: a.rank }, label: a.name, tone, about: a.id === 'flee' && c.grind ? `${c.grind} ${a.text}` : a.text,
-      ...(note ? { note } : {}), ...SpellSchools.field([Metamagic.original(a.id)]) };
+      ...(note || a.step ? { note: [a.step?.leads, note].filter(Boolean).join(' · ') } : {}), ...SpellSchools.field([Metamagic.original(a.id)]) };
     if (!a.targets.length) { return { ...base, command: `${a.id}>` }; }
     const apart = BlowAsked.of(c, a.targets);
     // With only one possible target, or several all the same (ToldApart), there is nothing to choose: the choice names
     // it and acts at once, in words (an arrow had stood between the two: OR-8547).
     if (apart.length === 1) {
       const t = apart[0]!.t, ahead = FightStakes.ahead(t);
-      const joined = [...FightStakes.noted(ahead), base.note, t.against, FightStakes.breaks(t)].filter(Boolean).join(' · ');
-      return { ...base, ...ahead, label: `${a.name}: ${RowPerson.aimed(c, t.id) ?? t.name}`, command: `${a.id}>${t.id}`, targets: [t.id], ...joined ? { note: joined } : {} };
+      const joined = [a.step?.leads, ...FightStakes.noted(ahead), note, t.against, FightStakes.breaks(t)].filter(Boolean).join(' · ');
+      return { ...base, ...ahead, ...FightStakes.aimed(a, ahead), label: `${a.name}: ${RowPerson.aimed(c, t.id) ?? t.name}`, command: `${a.id}>${t.id}`, targets: [t.id], ...joined ? { note: joined } : {} };
     }
     return { ...base, children: apart.map(({ t, tells, alike }) => ({ ...this.target(c, a, t, tells),
       ...alike.length ? { alike: alike.map(o => this.target(c, a, o)) } : {} })) };

@@ -86,7 +86,7 @@ own, in `~/.config/kyrie/play-server.json`, never in the repository:
 
 | Command | What it runs | About |
 |---|---|---|
-| `bun run check:fast` | all at once, under heavy.sh: `bun scripts/haystack.ts verify` (section 6), `tsgo` over `.` and over `web`, `lint:fast` (eslint over the files changed against origin/main), and the ultrafast specs | 16 s warm |
+| `bun run check:fast` | under heavy.sh, the root's typecheck and then at once the rest: `bun scripts/haystack.ts verify` (section 6), the page's typecheck, `lint:fast` (eslint over the files changed against origin/main), and the ultrafast specs. The typechecks are of what changed since the last ([typecheck-fast.ts](../../scripts/typecheck-fast.ts)) | 7 to 15 s, 2.2 GB; a declaration many files read changed, or a tree with nothing kept, 20 to 30 s and 3.4 to 4 GB |
 | `scripts/machine/heavy.sh bun run test:small` | a budget's worth of `test/small/` and `packages/*/test/`: the cheapest by their warm times ([small-warm.json](../../test/small-warm.json)) until 50 s of a CI runner's time are spent, with every one changed since main or not yet timed, in three `--no-isolate` processes ([small-lane.ts](../../scripts/small-lane.ts), DR-412); its last line counts what it left to CI | a minute, beside two other heavy runs |
 | `scripts/machine/heavy.sh bun run test:small:all` | every one, minus the quarantine, as CI runs them in two parts; here only to chase a red | 9 min |
 | `bun test test/small/gold-contract.test.ts` | one spec | seconds |

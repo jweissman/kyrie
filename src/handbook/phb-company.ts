@@ -69,20 +69,26 @@ export class CompanyChapters {
           ...(c.features ?? []).flatMap(f => [...(f.abilities ?? []).map(a => `ability:${a}`),
             ...(f.traits ?? []).map(t => `trait:${t}`)])] };
     });
-    const specializations = Object.entries(Canon.traits).filter(([, t]) => t.category === 'specialization')
-      .map(([id, t]) => this.trait(id, t.name, 'specialization'));
     return { id: 'callings', title: 'Callings', intro: ['A calling is what a companion does in a fight and on the road: '
       + 'their hit die, the qualities it shapes, the arms they may bear and what they know from the start.'],
     entries, sections: [{ id: 'specializations', title: 'Specializations', intro: ['Some callings take one '
       + 'specialization at creation: a mage\'s school, a cleric\'s domain, a warrior\'s bent. Chosen, or drawn at random.'],
-    entries: specializations }] };
+    entries: this.sort('specialization', 'specialization') }, { id: 'prestige', title: 'Prestige classes', intro: ['What some callings are carried on '
+      + 'into, once they are far enough along. Some who are met on the road have one; nobody yet teaches one to a life '
+      + 'that sets out.'], entries: this.sort('prestige', 'prestige class') }] };
+  }
+  // Every trait of a category, each said to be of a kind.
+  private static sort(category: string, kind: string): Entry[] {
+    return Object.entries(Canon.traits).filter(([, t]) => t.category === category)
+      .map(([id, t]) => this.trait(id, t.name, kind));
   }
   static trait(id: string, title: string, kind: string): Entry {
     const t = Canon.traits[id]!;
-    const requires = t.requires ?? {};
+    const requires = t.requires ?? {}, callings = requires.class ? [requires.class] : requires.classes ?? [];
     const lessons = Subschools.lessons(t.spellAccess);
     const facts: [string, string][] = [
-      ...requires.class ? [['Calling', Canon.classes[requires.class]?.name ?? requires.class] as [string, string]] : [],
+      ...callings.length ? [[callings.length > 1 ? 'Callings' : 'Calling',
+        callings.map(c => Canon.classes[c]?.name ?? c).join(', ')] as [string, string]] : [],
       ...requires.ancestry ? [['Ancestry', Canon.ancestries[requires.ancestry]?.name ?? requires.ancestry] as [string, string]] : [],
       ...requires.level ? [['From level', String(requires.level)] as [string, string]] : [],
       ...t.excludes?.length ? [['Rules out', t.excludes.map(x => Canon.traits[x]?.name ?? x).join(', ')] as [string, string]] : [],
