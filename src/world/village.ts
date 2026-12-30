@@ -59,6 +59,10 @@ export class Village {
     return [...drawn.flatMap(x => KyrTemplates.declared(x.lines, values, 'village crypt')),
       ...KyrTemplates.group(this.template, 'look', values, 'village look')];
   }
+  // What its smith once promised its healer, read by its other stories ({w}: the deep's first room, under the stones).
+  static promise(s: Settlement, w: string): string[] {
+    return KyrTemplates.group(this.template, 'promise', { t: s.id, w }, 'village promise');
+  }
   // Who waits on the ledge past its broken wall (data/generation/town/below.kyrt).
   static ledge(s: Settlement): string { return `${s.id}_ud_waiting`; }
   // What of it a life's reason leads to (ReferenceOrigins.under), and the church's own door; and whoever that life may

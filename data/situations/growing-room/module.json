@@ -1,17 +1,19 @@
 {
   "version": 1,
-  "about": "The Room That Grows (OR-5950): a room of dream-glass fallen into a field, which grows a room while nobody looks at it, so that a company coming back finds it bigger than it left it, and something new in what it grew; its last growth breaks through to a way down nearby. Someone in the town pays for a true drawing of the inside, which goes stale when it grows. Decomposed from The House That Grows (data/adventures/house-that-grows: the law of attention, Dace's map), which stays whole as its province. Staged at the field's edge (Stage … of growing-room at <place> { wood bound to <site>. deep bound to <place>. buyer bound to <person>. }); its tables draw the grown rooms' names and what each holds by the country's terrain.",
+  "about": "The Room That Grows (OR-5950): a room of dream-glass fallen into a field, which grows a room while nobody looks at it, so that a company coming back finds it bigger than it left it, and something new in what it grew; its last growth breaks through to a way down nearby. Someone in the town pays for a true drawing of the inside, which goes stale when it grows. Decomposed from The House That Grows (data/adventures/house-that-grows: the law of attention, Dace's map), which stays whole as its province. Staged at the field's edge (Stage … of growing-room at <place> { wood bound to <site>. deep bound to <place>. buyer bound to <person>. farm bound to <person>. }), farm whoever's field it fell on, where somebody there has it, who may be on bad terms with the buyer (bonds.kyr's owesWord); its tables draw the grown rooms' names and what each holds by the country's terrain.",
   "source": "situation.kyr",
-  "rules": ["core", "probing"],
+  "rules": ["core", "probing", "bonds"],
   "globals": ["party"],
-  "imports": ["party", "edge", "wood", "deep", "buyer"],
+  "imports": ["party", "edge", "wood", "deep", "buyer", "farm"],
+  "optional": ["farm"],
   "at": "edge",
   "roles": {
     "party": { "type": "group" },
     "edge": { "type": "place" },
     "wood": { "type": "place" },
     "deep": { "type": "place" },
-    "buyer": { "type": "group" }
+    "buyer": { "type": "group" },
+    "farm": { "type": "group" }
   },
   "generation": {
     "type": "growing_room",

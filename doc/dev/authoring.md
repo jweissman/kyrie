@@ -619,6 +619,10 @@ wrong at its line.
   grew), and whose talk it is (`inn_talk`, `shop_talk`, `shrine_talk`). A day later that person in each of the two towns
   nearest has heard of it (`heardOf(who, rim_off)`, which any rule, topic or greeting may read) and can be asked what is
   said of the place. One with words of their own for it has a Topic of yours: add `Assert ownWords(near, rim_off).`
+- A promise or a loan between two of the town is an act the world keeps: a fact with `doneBy`, `doneTo` and `doneAgo`,
+  `witnessed` by whoever saw it, and `owedFor` until it is made good or `letsOff(to, by)` ends it. A story that has
+  either of them reads `owesWord(who, to)` or `standsOwing(who)`, and never the story the promise was of (DR-616;
+  `data/situations/unkept-word`, test/one-cast).
 - In a scene, that is the mark of how it ended, and needs no other: the glossary says `the fine is paid: noised(fine_paid,
   home, inn_talk)`, the act `(the fine is paid)` makes it so, and every page reads it. Who has been told is `[if you have
   yet to tell near of heifer out]`, never a flag (data/situations/pound-heifer).

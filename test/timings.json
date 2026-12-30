@@ -3185,6 +3185,7 @@
     "test/metamorphosis.test.ts": 7410,
     "test/celerity.test.ts": 875,
     "test/melded-gear.test.ts": 5520,
-    "test/foreboding-counted.test.ts": 1200
+    "test/foreboding-counted.test.ts": 1200,
+    "test/one-cast.test.ts": 8700
   }
 }

@@ -4330,8 +4330,8 @@
    "made": "1139q5tolyggm"
   },
   "data/rules/bonds.kyr": {
-   "text": "2qhjfq1limddi",
-   "made": "1fus97wcsyval"
+   "text": "1ojnidpq5ylxt",
+   "made": "jgk41w16mkaq"
   },
   "data/rules/canon.kyr": {
    "text": "2t9m254vuznfj",
@@ -4538,8 +4538,8 @@
    "made": "1kjx2avras7ay"
   },
   "data/situations/growing-room/situation.kyr": {
-   "text": "3qu52g5coxrkq",
-   "made": "2hi6vzjqefafa"
+   "text": "2bx0evd3c3rqm",
+   "made": "3i4f98o33j42o"
   },
   "data/situations/hole/situation.kyr": {
    "text": "1ijh5bpt5vv4v",
@@ -4616,6 +4616,10 @@
   "data/situations/undercroft/situation.kyr": {
    "text": "3eqbb7zyh4aq6",
    "made": "3cq87aatnfi4t"
+  },
+  "data/situations/unkept-word/situation.kyr": {
+   "text": "33dgo23iaxpb0",
+   "made": "27oaioe02xepo"
   },
   "data/situations/unquiet-tower/situation.kyr": {
    "text": "3kh9wajxzsf8g",
