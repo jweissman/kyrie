@@ -4,6 +4,7 @@ import { createElement, type ReactElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import type { CombatantRow } from '../../src/presentation/screen-types';
 import { CompanySitters } from '../../src/paintings/company-sitters';
+import { Stances } from '../../src/paintings/stances';
 import { FightCard } from '../../web/reader/stage/fight-card';
 import { Together } from '../../web/reader/together';
 import { ZxCompany } from '../../web/reader/spectrum/zx-company';
@@ -36,19 +37,25 @@ describe('a company standing together', () => {
       expect(pictures(zx)).toEqual(figures(n));
     }
   });
+  // One composition everywhere (DR-610; the owner, 29 December: "they should be more tightly composed and read as a
+  // unit ie in aside, combat etc"): each place as wide as that figure takes, by what is painted and never by its
+  // frame. It had been one number for all of them (OR-13515), written again by each page.
   it('stands shoulder to shoulder, no face behind another, and each wide enough to press (OR-13515)', () => {
-    const css = (file: string) => readFileSync(`web/reader/${file}.css`, 'utf8'), together = css('together');
-    const cols =
-      /--side-cols: repeat\(var\(--many\), minmax\(0, max\(calc\(var\(--stand\) \* ([\d.]+)\), (\d+)px\)\)\)/;
-    const [, place, least] = cols.exec(together)!.map(Number);
-    const wide = Number(/\.face img \{[^}]*?width: calc\(var\(--stand\) \* ([\d.]+)\)/.exec(together)![1]);
-    // Of a figure's picture the head is a third across, and the shoulders at the middling three fifths (measured of the
-    // sitters' 212 figures): a place no wider than the shoulders and a good deal wider than the head.
-    expect(place! / wide).toBeLessThan(.6);
-    expect(place! / wide).toBeGreaterThan(.45);
-    expect(least!).toBeGreaterThanOrEqual(44);
-    // The threshold's ground is as wide as they are so, and no wider.
-    expect(css('fight')).toContain(`calc((var(--many) * ${String(place).replace(/^0/, '')} + `);
+    const css = (file: string) => readFileSync(`web/reader/${file}.css`, 'utf8');
+    const { ground, places } = Together.composed(sitters.map(id => ({ face: face(id) })));
+    const stand = Stances.together(sitters);
+    const said = ground as Record<string, string>;
+    expect(said['--side-cols']!.split(' minmax').length).toBe(sitters.length);
+    for (const s of stand) {
+      expect(said['--side-cols']).toContain(`max(calc(var(--fig) * ${s.wide}), var(--least))`);
+    }
+    expect(Number(said['--span'])).toBeCloseTo(stand.reduce((sum, s) => sum + s.wide, 0), 2);
+    expect(places.map(p => (p as Record<string, string>)['--depth'])).toEqual(stand.map(s => String(s.depth)));
+    expect(Number(/--least: (\d+)px/.exec(css('together'))![1])).toBeGreaterThanOrEqual(44);
+    // No page has a number of its own for them.
+    for (const file of ['fight', 'folio', 'hero', 'sheet-menu', 'reader']) {
+      expect(css(file)).not.toMatch(/\.(together|ours)\b[^{}]*\{[^}]*--side-cols/);
+    }
   });
   it('are named in the letters there is room for, by whole words (OR-12809)', () => {
     const at = { left: 0, top: 0, width: 18, height: 11 };

@@ -4241,6 +4241,46 @@ taken back:
 Source: asks/2026-12-29-conservation-of-detail.md. Adds to: DR-282, DR-580. Capability: II-world/adventures.feature.
 Rows: OR-13621, OR-13622, OR-13623.
 
+### DR-610 · The title's company is drawn by a kind, hue among them, and a company is composed by its figures wherever it stands · 2026-12-29 · active
+
+The owner: "why not have a character spread organized by atlas colors, or just in hue order?", "the transparency looks a
+_bit_ messy sometimes", and "if we can't get the whole party _even more closely_ together, not just in the title but in
+any places they show up". The calls, each of which can be taken back:
+
+- **A spread has a kind,** drawn by the visit's own key: by the glances alone, as it was; by hue, a figure to a colour
+  round the wheel from red to violet; or by a theme (the divinities, people of story, the archetypes). The glances still go
+  round whoever looks, in every kind, and both men and women stand there. Hue has two chances to each other's one.
+- **The Atlas's colours are the hue spread.** Without its russet it is the Atlas's five, round the wheel; the russet stands
+  in for the gold or the green the rest of the time, so that more people come. The Atlas's own order (gold, red, green,
+  blue, violet) was tried and laid aside: nobody who plainly wears gold looks left, so it had one face to begin with.
+- **A kind is drawn only when three sitters could begin it.** The virtues begin with Temperance alone, and showed her
+  first every time. They stay in the lookbook, and come into the title by themselves once two more are painted looking
+  left.
+- **A colour is measured from the picture,** at the breast, the painter's warm light taken off, and written into the
+  registry's data by a script; a page works out nothing. Whoever wears no plain colour is in no spread by colour.
+- **Themes are few and broad,** and every sitting has one at the least: divinity, virtue, fiction, archetype.
+- **Nobody is seen through.** Figures overlap as people do who stand together. One whose picture is cut on a side stands
+  with a neighbour before the cut, and never at that end; one cut on both sides, or whose shaft runs out of the top, is
+  not in the line. The only fade left is downward, behind the name.
+- **One composition everywhere.** A place is as wide as that figure is painted, never as its frame is, and no page has a
+  number of its own: the title, a fight and its threshold, a rehearsal, the company's page and the character's. Whoever
+  acts is marked by the line at their foot and stands a little larger, and no longer steps before a neighbour's face.
+- **The aside shows two or more together** where its large round was (OR-12534, asked for three times): each pressed for
+  their page, the names in a line under them, how much is left of whoever is hurt, and what ails anybody under all of it.
+  One who goes alone keeps the round and its ring. The Spectrum's aside is as it was.
+- **The faces seen across the title are likelier for the life made after it:** about twice as likely as another who fits
+  as well, and never before one who fits better. The life keeps the face, so it is the same on replay. Nobody else is
+  weighted. The people of a world are painted when it is made, and the worlds the site ships are made before any title is
+  seen: weighting them would have made one world two. A life drawn whole ("Set out now") is not weighted either, since
+  its start is made ahead by its face.
+
+Trade-off: the composition is measured from today's pictures, so a new sitter must be measured before it can stand well
+(`sitters-figures.py` does it as it makes the figure, and `--check` refuses a stale one).
+
+Source: asks/2026-12-29-the-title-spread.md. Adds to: DR-487, DR-537, DR-484. Capability: IV-experience/title.feature,
+IV-experience/paintings.feature. Rows: OR-13640 to OR-13647,
+OR-12534.
+
 ## Done
 
 Met and closed; kept as one line each for the record.

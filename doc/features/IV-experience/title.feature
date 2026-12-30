@@ -664,3 +664,50 @@ Feature: The title and Play
       their page is the name and the ways in, with no pictures. Wanted of the owner's next plates, looking left: a mage,
       a monk, a man who is a thief, a woman who is a commoner, a man of the nobility
     When: M22-beta, Game
+
+  @OR-13640 @P3 @requirement
+  Scenario: The title's company is drawn by a kind: by hue in order, by a theme, or by their glances alone
+    Spec: test/small/title-spread.test.ts
+    In: a spread of sitters
+    Test: goes round the wheel from red to violet where hue drew it, a colour to each
+    Wanted: "Why not have a character spread organized by atlas colors, or just in hue order?" Acceptance: the
+      colour of what each sitter wears is measured from the picture by a script and kept with the registry; every kind
+      keeps the glances of DR-537; nine draws of each looked at, at 1280 and 390, and only the good ones kept |
+      the owner, 29 December (asks/2026-12-29-the-title-spread.md, DR-610)
+    Status: closed (29 Dec, title-spread-1229): the title draws by glances, hue, divinities, people of story or
+      archetypes (Spread.kinds), hue twice as often as each other. Without its
+      russet the hue spread is the Atlas's five; the Atlas's own order and the virtues were tried and are not drawn, one
+      sitter alone having been able to begin each (OR-13646). The lookbook has three draws of every kind
+    When: M22-beta, Game
+
+  @OR-13642 @P3 @requirement
+  Scenario: Nobody in the title's company is seen cut off, or seen through
+    Spec: test/small/title-spread.test.ts
+    In: a spread of sitters
+    Test: shows nobody's picture cut off: not at either end, nor two cut ones together, nor one cut on both sides
+    Wanted: "The transparency looks a _bit_ messy sometimes ... we could exclude those from the lineup". Acceptance:
+      how much of each side the painting's edge cuts is measured of every figure; nobody cut on both sides stands in the
+      line, and whoever is cut on one side has a neighbour before it; no fade is laid between two of them |
+      the owner, 29 December (asks/2026-12-29-the-title-spread.md, DR-610)
+    Status: closed (29 Dec, title-spread-1229): twenty of the 221 are kept out (Spread.whole), and an end is whole on
+      its outer side. The fade at the sides is gone, and the one left goes down behind the name
+    When: M22-beta, Game
+
+  @OR-13644 @P3 @requirement
+  Scenario: The oracle says who stood across the title
+    Spec: test/small/title-ways.test.ts
+    In: the company across the title
+    Test: is told by the oracle, by what drew it and what each picture is called, once they have come
+    Wanted: "It would be nice to show the spread you got (just the titles) in the oracle somehow" |
+      the owner, 29 December (asks/2026-12-29-the-title-spread.md, DR-610)
+    Status: closed (29 Dec, title-spread-1229): a line of the oracle's and the crystal ball's report, "title by
+      hue: Bradamante, Beatrice, Green Knight, ...", the page's own fact, said once they have come
+    When: M22-beta, Game
+
+  @OR-13646 @P3 @requirement
+  Scenario: The title is drawn by the virtues too, once more of them look left
+    Wanted: Temperance alone of the virtues looks left and is whole on that side, so that a spread of virtues had her first
+      every time. Acceptance: two more are painted so, and Spread.kinds has the virtues with nothing else changed |
+      the owner, 29 December (asks/2026-12-29-the-title-spread.md, DR-610)
+    Status: open (29 Dec): waits on the owner's next plates
+    When: M22-beta, Game

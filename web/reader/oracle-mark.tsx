@@ -3,6 +3,7 @@ import { useState } from 'react';
 import type { ReaderApp } from './reader-app';
 import { Build } from './build';
 import { Timings } from './timings';
+import { TitleCompany } from './title-company';
 import { FlightRecorder } from './flight-recorder';
 import { Oracle, type OraclePage, type OracleReport } from '../../src/presentation/oracle';
 
@@ -27,8 +28,8 @@ export class OracleMark {
       automated: typeof navigator !== 'undefined' && !!navigator.webdriver };
   }
   static page(): OraclePage {
-    const last = Timings.list.at(-1);
-    return { viewport: `${innerWidth}×${innerHeight} @${devicePixelRatio}x`, agent: navigator.userAgent,
+    const last = Timings.list.at(-1), stood = TitleCompany.stood();
+    return { ...stood ? { title: { by: stood.by, called: stood.called } } : {}, viewport: `${innerWidth}×${innerHeight} @${devicePixelRatio}x`, agent: navigator.userAgent,
       ...last ? { draw: last.render, total: last.total, ...last.crossing ? { crossing: last.crossing } : {} } : {} };
   }
   static View({ app }: { app: ReaderApp }) {

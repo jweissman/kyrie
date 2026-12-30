@@ -1791,7 +1791,7 @@ Feature: Rows, lenses and the frame
       (asks/2026-12-25-friday-playtest.md; DR-422)
     Spec: test/small/party-aside.test.ts
     In: the party's aside
-    Test: says of each of the company their level, their people and their calling, the lead and every row alike
+    Test: says of each of the company their level, their people and their calling, every one alike
     Status: closed (25 Dec): "Level 3 dwarf warrior" under the lead's name and under every other's (PartyAside.member),
       on both of the page's dresses and in the terminal's `party`; the lead's alone had been said, with no level
     When: M22-beta, Game
@@ -1899,7 +1899,7 @@ Feature: Rows, lenses and the frame
       P155, 28 December
     Spec: test/small/party-aside.test.ts
     In: the party's aside
-    Test: draws hit points on the hurt alone, by the ring, its word for a reader; in words what ails them, and one down
+    Test: draws hit points on the hurt alone, its word for a reader; in words what ails them, and one down
     Status: closed (28 Dec, forecast-1229): a passage under the row, six lines in the Spectrum and three on the painted page
     When: M22-beta, Game
 

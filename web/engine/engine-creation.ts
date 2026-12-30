@@ -99,8 +99,13 @@ export class EngineCreation {
       weapon: member.weapon ?? CreationRules.best(weapons, member, catalog)?.id,
       qualities: member.rolled ? { ...member.rolled } : undefined };
   }
+  // Who stood across the title before this life (DR-610; the page says so once they have come): of its likenesses that
+  // fit it as well, theirs come first a little oftener. From its first choice on, and never of a life drawn whole: Set
+  // out now begins the start made ahead for it, which a likeness of another would have made again.
+  seen?: readonly string[];
   choose(step: CreationChoice, value: string): CreationState {
     const flow = this.made(), at = flow.current();
+    if (this.seen) { flow.seen = this.seen; }
     if (step === 'page') { this.turned = { at, n: this.turned.at === at ? this.turned.n + 1 : 1 }; return this.state(); }
     if (step === 'likeness') { CreationPortrait.next(flow); return this.state(); }
     const shown = CreationPortrait.face(flow)?.id;
@@ -169,7 +174,7 @@ export class EngineCreation {
     return { ...starting, ...memorial ? { memorial } : {} };
   }
   // The life drawn whole from the flow's own defaults, to set out with at once (see CreationFlow.rolled).
-  rolled(): Starting { this.made().rolled(); return this.starting(); }
+  rolled(): Starting { const flow = this.made(); flow.rolled(); delete flow.seen; return this.starting(); }
   private made(): CreationFlow {
     if (!this.flow) { throw new Error('No country has been drawn to make a life for: ask for a world first.'); }
     return this.flow;

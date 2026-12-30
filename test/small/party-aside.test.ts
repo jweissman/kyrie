@@ -62,13 +62,10 @@ describe('the party\'s aside', () => {
   });
   // The owner, 25 December: "Party member rows should show their level/ancestry/class combination" (OR-11376). The
   // lead's alone had been said, and with no level.
-  it('says of each of the company their level, their people and their calling, the lead and every row alike', () => {
+  it('says of each of the company their level, their people and their calling, every one alike', () => {
     const a = PartyAside.of(frame), html = drawn();
     expect(a.members.map(m => m.line)).toEqual(['Level 1 human mage', 'Level 1 human warrior']);
-    for (const m of a.members) {
-      const his = new RegExp(`data-member="${m.id}".*?</(?:section|div)>`).exec(html)![0];
-      expect(words(his)).toContain(m.line);
-    }
+    for (const m of a.members) { expect(words(html)).toContain(`${m.name} ${m.line}`); }
     expect(PartyAside.of(changed(members((_, i) => ({ level: 3 + i })))).members.map(m => m.line.slice(0, 7)))
       .toEqual(['Level 3', 'Level 4']);
     expect(PartyAside.lines(a).some(l => l.startsWith('Odo, level 1 human warrior: '))).toBe(true);
@@ -160,10 +157,12 @@ describe('the party\'s aside', () => {
     fighting.show('hero', odo.id);
     expect(set).toHaveLength(had);
   });
-  it('draws hit points on the hurt alone, by the ring, its word for a reader; in words what ails them, and one down', () => {
+  // Two or more stand together (OR-12534), and how much is left of one who is hurt is the meter under their name, as a
+  // fight and the fire have it; the ring is of one who goes alone.
+  it('draws hit points on the hurt alone, its word for a reader; in words what ails them, and one down', () => {
     const whole = drawn();
     // No ring about one who is whole (OR-11374), and what they are still said to a reader.
-    expect(whole).not.toContain('aside-ring');
+    expect(whole).not.toMatch(/aside-ring|class="hp"/);
     expect(words(whole)).not.toMatch(/\d+ of \d+|unhurt/);
     expect(whole).not.toContain('aside-how');
     expect(whole).toMatch(/aria-label="Ilse, \d+ hit points, unhurt: their page"/);
@@ -171,8 +170,11 @@ describe('the party\'s aside', () => {
     const html = drawn({ frame: changed({ party: [{ ...ilse, hp: 2, conditions: ['Poisoned'] },
       { ...odo, hp: 0, fallen: 'Dying: 2 rounds left.' }] }) as Frame });
     expect(words(html)).not.toMatch(/\d+ of \d+/);
-    expect(html).toContain('role="img" aria-label="hurt"');
-    expect(html.match(/class="aside-ring"/g)).toHaveLength(2);
+    expect(html).toContain('aria-label="Ilse, hurt: their page"');
+    expect(html.match(/class="hp"/g)).toHaveLength(2);
+    const alone = drawn({ frame: changed({ party: [{ ...ilse, hp: 2 }] }) as Frame });
+    expect(alone).toContain('role="img" aria-label="hurt"');
+    expect(alone.match(/class="aside-ring"/g)).toHaveLength(1);
     for (const said of ['poisoned', 'Down', 'Dying: 2 rounds left.']) { expect(words(html)).toContain(said); }
     // Of one down it is a passage under their row, and not a column beside it (OR-13045).
     expect(html.match(/class="aside-how[^"]*"/g)).toEqual(['class="aside-how"', 'class="aside-how whole"']);
@@ -191,11 +193,16 @@ describe('the party\'s aside', () => {
     expect([a.members, a.facts, a.when, a.aim]).toEqual([[], [], undefined, undefined]);
     expect(a.foot.map(r => r.id)).toEqual(['options', 'title']);
   });
-  it('is drawn beside play, the first of them large, with the mark that puts it away and no word "game" on that mark', () => {
+  it('is drawn beside play, the company together or one alone large, with the mark that puts it away and no word "game" on that mark', () => {
     const html = drawn();
     expect(html).toMatch(/^<aside class="aside" data-region="aside" aria-label="The party">/);
-    expect(html.match(/class="aside-lead"/g)).toHaveLength(1);
-    expect(html.match(/class="aside-other"/g)).toHaveLength(1);
+    // The company as the one picture a fight has of it, each pressed for their page; one who goes alone in the round.
+    expect(html.match(/<ul class="together"/g)).toHaveLength(1);
+    expect(html.match(/class="fighter"/g)).toHaveLength(2);
+    expect(html.match(/<button[^>]*aria-label="[^"]*: their page"/g)).toHaveLength(2);
+    expect(html).not.toMatch(/class="aside-(lead|other)"/);
+    const alone = drawn({ frame: changed({ party: frame.screen.party.slice(0, 1) }) as Frame });
+    expect([alone.includes('class="aside-lead"'), alone.includes('class="together"')]).toEqual([true, false]);
     for (const said of ['Ilse', 'Odo', 'Food', 'Your aim', 'Options', 'A new life']) {
       expect(words(html)).toContain(said);
     }

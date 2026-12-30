@@ -97,4 +97,22 @@ describe('another face for a life', () => {
     expect(CompanyPortraits.member({ id: 'region__party_1', name, raceId: 'human', classId: 'cleric' },
       { pronoun: 'pron_she', likeness })).toEqual(CreationPortrait.face(flow)!);
   });
+  // (The owner, 29 December, DR-610: "maybe we could even have those portraits be ranked slightly higher so you're more
+  // likely to see them".)
+  it('is a little oftener one seen across the title, never before one who fits better, and as ever where none was', () => {
+    const seen = [...CompanySitters.heroes].filter((_, i) => i % 6 === 0), lives = Array.from({ length: 300 }, (_, i) => `Life ${i}`);
+    const face = (name: string, birth: string, across?: string[]) => CompanySitters.fitting({ classId: 'warrior', sex: 'man',
+      key: name, born: birth, ...across ? { seen: across } : {} })[0]!;
+    const of = (across?: string[]) => lives.map(name => face(name, 'aristocrat', across));
+    const often = (ids: string[]) => ids.filter(id => seen.includes(id)).length;
+    expect(of([])).toEqual(of());
+    expect(often(of(seen))).toBeGreaterThan(often(of()) * 1.3);
+    expect(often(of(seen))).toBeLessThan(lives.length * .75);
+    // Those as good are the same people, whoever was seen.
+    expect(new Set(of(seen))).toEqual(new Set(of()));
+    const flow = made('ranger', 'she'), all = CreationPortrait.faces(flow);
+    flow.seen = all.slice(3);
+    expect(CreationPortrait.faces(flow).toSorted()).toEqual(all.toSorted());
+    expect(CreationPortrait.faces(flow)[0]).toBe(shown(flow));
+  });
 });

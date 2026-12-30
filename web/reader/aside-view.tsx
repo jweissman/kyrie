@@ -17,6 +17,7 @@ import { SaidLine } from './said-line';
 import { Act, type Draw } from './stage/act';
 import { Scrolled } from './stage/scrolled';
 import { Told } from './stage/told';
+import { Together } from './together';
 
 // The party's aside, unfolded by the frame's mark (GameMark) and put away by it (DR-382; the owner, 28 December: "a
 // hamburger that activates a thin aside (phone-width; on desktop you can leave it up as a separate viewport)"): the
@@ -53,16 +54,16 @@ export class AsideView {
     const open = AsideStands.open(app), play = open && app.state.aside === 'play', laid = HexHeld.use(app, play);
     if (!open) { return null; }
     const shown = AsideView.of(app, laid?.hex), draw = Act.draw(app), [lead, ...others] = shown.members;
-    const taken = AsideView.taken.bind(AsideView, app, over);
+    const taken = AsideView.taken.bind(AsideView, app, over), together = others.length > 0 && !AsideView.zx();
     return AsideView.framed(app, { name: shown.name, over }, <>
       <GameMark.View app={app} within />
       <header className="aside-head">
         {shown.when && <p className="aside-when"><b>{shown.when.hour}</b>{AsideView.words(shown.when.day)}</p>}</header>
       <AsideView.In at={AsideView.at(app)} parts={`${shown.members.length}:${shown.facts.length}:${!!shown.hex}:${!!shown.aim}`}>
         {lead && <div onClick={taken}>
-          <AsideView.Lead m={lead} draw={draw} />
-          {others.length + shown.followers.length > 0 && <ul className="aside-company">{others.map(m => <li key={m.id}>
-            <AsideView.Other m={m} draw={draw} /></li>)}
+          {together ? <AsideView.Party members={shown.members} draw={draw} /> : <AsideView.Lead m={lead} draw={draw} />}
+          {(together ? 0 : others.length) + shown.followers.length > 0 && <ul className="aside-company">
+            {!together && others.map(m => <li key={m.id}><AsideView.Other m={m} draw={draw} /></li>)}
           {shown.followers.map(f => <li key={f.id}><AsideView.Follower f={f} /></li>)}</ul>}
         </div>}
         {shown.facts.length > 0 && <dl className="aside-facts">{shown.facts.map(f => <AsideView.Fact key={f.id} f={f} />)}</dl>}
@@ -96,7 +97,21 @@ export class AsideView {
     return m.opens ? <Act.View choice={m.opens} draw={draw} variant="glyph" className={at}
       said={`${Typography.plain(m.name)}, ${m.said}: their page`}>{children}</Act.View> : <div className={at}>{children}</div>;
   }
-  // The first of them, large and round, and hurt, what is left of their health the ring about them: what the
+  // Two of them or more, together in the round's place (OR-12534, DR-610; the owner, 29 December: "the grouped portraits
+  // as a party ... is what should go in the main circle there"): the one picture a fight and the fire have; each pressed for their own page; how much is left of whoever is hurt under their name; and under them all, a
+  // line each, whoever is down or ails. The Spectrum's aside is as it was: a round and rows.
+  static Party({ members, draw }: { members: readonly AsideMember[]; draw: Draw }) {
+    const of = (id: string) => members.find(m => m.id === id)!;
+    return <section className="aside-party">
+      <Together.View company={members.map(m => ({ id: m.id, name: AsideView.words(m.name), line: AsideView.words(m.line),
+        face: m.face, src: m.likeness?.src, hp: m.hp, maxHp: m.maxHp, down: !!m.down }))}
+      pick={id => <AsideView.Opens m={of(id)} draw={draw} className="aside-who">
+        {!of(id).opens && <span className="sr-only">{of(id).said}</span>}</AsideView.Opens>} />
+      {members.filter(m => m.down || m.ails.length).map(m => <div key={m.id} className="aside-ill" data-member={m.id}>
+        <b>{AsideView.words(m.name)}</b><AsideView.How m={m} /></div>)}
+    </section>;
+  }
+  // One who goes alone, large and round, and hurt, what is left of their health the ring about them: what the
   // composition stands on.
   static Lead({ m, draw }: { m: AsideMember; draw: Draw }) {
     return <section className="aside-lead" data-member={m.id}>

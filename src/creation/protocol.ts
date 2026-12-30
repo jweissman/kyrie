@@ -319,6 +319,9 @@ export type Request =
   | { kind: 'kept'; key: string; ok: boolean }
   // What a developer needs to reproduce what is seen (the oracle, OR-1151): an OracleReport.
   | { kind: 'about' }
+  // Who stood across the title, once they have come there (TitleCompany, DR-610): by their pictures' ids. A life made
+  // after it is a little likelier to have the face of one of them (EngineCreation.seen); nothing else asks.
+  | { kind: 'seen'; sitters: readonly string[] }
   // What is true of this build as it runs (/health: health.html): its stamp and commit, and what the engine caught,
   // pruned and told apart since it began (PlayCensus): an EngineHealth.
   | { kind: 'health' }

@@ -39,7 +39,9 @@ export interface OracleReport {
 // crossing: the act's request to the worker (sent, cloned, queued behind whatever the worker was doing), its time
 // there whole (the engine's share and anything it waited on), and the answer back (EngineClient's reply times).
 export interface OraclePage { viewport: string; agent: string; draw?: number; total?: number;
-  crossing?: { to: number; worker: number; back: number } }
+  crossing?: { to: number; worker: number; back: number };
+  // Who stood across the title this visit, by their pictures' names, and what they were drawn by (TitleCompany).
+  title?: { by: string; called: readonly string[] } }
 export class Oracle {
   // The checkpoint's version (SessionCheckpoint) and the browser's kept game's (KeptGame's version 2).
   static readonly versions = { checkpoint: 1, kept: 2 } as const;
@@ -140,6 +142,7 @@ export class Oracle {
     }
     if (report.surfaces) { lines.push(`earned ${report.surfaces.join(', ') || '(nothing yet)'} · ?earned earns every one`); }
     lines.push(`save checkpoint v${save.checkpoint} · kept v${save.kept}`);
+    if (page?.title) { lines.push(`title by ${page.title.by}: ${page.title.called.join(', ')}`); }
     if (page) { lines.push(`viewport ${page.viewport}`, `agent ${page.agent}`); }
     return lines.join('\n');
   }

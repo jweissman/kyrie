@@ -1,4 +1,5 @@
 import type { Choice } from '../presentation/choice-list';
+import type { Face } from '../ports/presentation-resources';
 import type { CombatScreen, HexDrawn, MemberRow, Screen } from '../presentation/screen-types';
 import { LikenessFrames, type LikenessFrame } from '../presentation/likeness-frame';
 import { AimSaid } from '../presentation/aim-said';
@@ -13,16 +14,18 @@ import { OpeningPages, type PageRow } from './opening-pages';
 
 // The party's aside (DR-382; the owner, 28 December: "it should reflect HUD-style information about your party, it
 // could bear the book link … it doesn't change or pause the game"): one page of the engine's that every client draws
-// beside play and none leaves play for. Who is in the company and how each of them is, the first of them large; whoever
-// follows it; the light, the food and the coin; the hour; the aim followed; the hex they are in, as they know it
-// (HexView: an instrument to look at, no lens: nothing on it changes a row of the page, DR-409); and at its foot the
-// game's own few rows (OpeningPages.foot). No act of play is a row of it (DR-389; the owner, 28 December: "there really
-// shouldn't be _any_ in the aside"): each face opens the page of whom it shows, and the aim the page the aims are kept
-// on. Made afresh of each frame, so that it follows play; in a fight, from the fight's own standing of each, and only
-// read. A fight that is over is not a fight here, its report still up (OR-11070). Before play, its foot alone.
+// beside play and none leaves play for. Who is in the company and how each of them is, together or one alone large;
+// whoever follows it; the light, the food and the coin; the hour; the aim followed; the hex they are in, as they know
+// it (HexView: an instrument to look at, no lens: nothing on it changes a row of the page, DR-409); and at its foot
+// the game's own few rows (OpeningPages.foot). No act of play is a row of it (DR-389; the owner, 28 December: "there
+// really shouldn't be _any_ in the aside"): each face opens the page of whom it shows, and the aim the page the aims
+// are kept on. Made afresh of each frame, so that it follows play; in a fight, from the fight's own standing of each,
+// and only read. A fight that is over is not a fight here, its report still up (OR-11070). Before play, its foot
+// alone.
 export interface AsideMember {
   // line: what they are, in one line: their level, their people and their calling ("Level 3 dwarf warrior"; OR-11376).
-  id: string; name: string; line: string; likeness?: LikenessFrame;
+  // face: who they are painted as, by which the company is drawn standing together (DR-487).
+  id: string; name: string; line: string; likeness?: LikenessFrame; face?: Face;
   hp: number; maxHp: number;
   // Whether they are hurt: their hit points are drawn on the hurt alone (DR-422), and one who is whole is known by the
   // want of a mark.
@@ -118,7 +121,7 @@ export class PartyAside {
     const under = now ? now.statuses.filter(s => !s.helps).map(s => s.name) : m.conditions;
     const ails = [...new Set(under.map(c => c.toLowerCase()))];
     return { id: m.id, name: m.name, line: `Level ${m.level} ${m.line}`, ...m.likeness ? { likeness: m.likeness } : {},
-      hp, maxHp, ...hp < maxHp ? { hurt: true } : {}, said: down ? 'Down' : Hurt.word({ hp, maxHp })
+      ...m.face ? { face: m.face } : {}, hp, maxHp, ...hp < maxHp ? { hurt: true } : {}, said: down ? 'Down' : Hurt.word({ hp, maxHp })
         ?? `${hp} hit points, unhurt`,
       ...down ? { down: m.fallen ?? 'Down, and out of the fight.' } : {}, ails,
       ...shut || !m.sheet ? {} : { opens: { id: `aside:member:${m.id}`, label: m.name, tone: 'company',

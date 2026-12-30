@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { PresentationResources, type Face } from '../../src/ports/presentation-resources';
+import { PresentationResources, type Face, type TitleSpread } from '../../src/ports/presentation-resources';
+import type { ReaderApp } from './reader-app';
 import { Together } from './together';
 
 // The company across the title (DR-537, OR-13383; the owner, 28 December: "try the party/character spread ... on the
@@ -12,25 +13,29 @@ import { Together } from './together';
 type Stage = 'away' | 'coming' | 'here';
 export class TitleCompany {
   // This visit's (the lookbook sets its own here, to show a draw it names).
-  static visit: readonly Face[] | undefined;
+  static visit: TitleSpread | undefined;
   private static come = false;
-  static drawn(): readonly Face[] {
+  static drawn(): TitleSpread {
     return TitleCompany.visit ??= PresentationResources.companyPortraits()
-      .circuit(crypto.getRandomValues(new Uint32Array(2)).join('-'));
+      .spread(crypto.getRandomValues(new Uint32Array(2)).join('-'));
   }
-  static View() {
+  // Who stood there, for the oracle to say: nobody until they have come.
+  static stood(): TitleSpread | undefined { return TitleCompany.come ? TitleCompany.visit : undefined; }
+  static View({ app }: { app: ReaderApp }) {
     const [stage, go] = useState<Stage>(TitleCompany.come ? 'here' : 'away');
     useEffect(() => {
       if (TitleCompany.come) { return; }
       let here = true, later: ReturnType<typeof setTimeout> | undefined;
-      const fetch = () => void TitleCompany.fetched(TitleCompany.drawn()).then(come => {
-        if (come && here) { TitleCompany.come = true; go('coming'); }
+      const fetch = () => void TitleCompany.fetched(TitleCompany.drawn().company).then(come => {
+        if (!come || !here) { return; }
+        TitleCompany.come = true; go('coming');
+        app.engine.request({ kind: 'seen', sitters: TitleCompany.drawn().company.map(face => face.id) }).catch(() => undefined);
       });
       // Once the frame with the name and New Game on it has been painted.
       const frame = requestAnimationFrame(() => { later = setTimeout(fetch); });
       return () => { here = false; cancelAnimationFrame(frame); clearTimeout(later); };
-    }, []);
-    return stage === 'away' ? null : <TitleCompany.Standing company={TitleCompany.drawn()} coming={stage === 'coming'} />;
+    }, [app]);
+    return stage === 'away' ? null : <TitleCompany.Standing company={TitleCompany.drawn().company} coming={stage === 'coming'} />;
   }
   static Standing({ company, coming }: { company: readonly Face[]; coming?: boolean }) {
     return <div className={`title-company${coming ? ' coming' : ''}`} aria-hidden="true">

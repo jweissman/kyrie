@@ -12574,6 +12574,105 @@
    "face": 28,
    "gaze": "viewer",
    "callings": "matriarch mother dowager matron noblewoman regent magistrate stateswoman petitioner counsellor grandmother negotiator patroness senator"
+  },
+  "sitting-badb": {
+   "form": "portrait",
+   "shows": "old grey-haired woman, her loose hair under a dark blue hood, in a plum gown and a dark blue cloak, seated, a crow at her wrist, looking straight out",
+   "era": "early",
+   "sex": "woman",
+   "age": "old",
+   "station": "religious",
+   "face": 37,
+   "gaze": "viewer",
+   "callings": "seer soothsayer wise-woman crone witch oracle sibyl diviner layer-out grave-keeper mourner birdkeeper hedge-witch herb-wife storyteller grandmother widow beggar"
+  },
+  "sitting-brigid": {
+   "form": "portrait",
+   "shows": "red-haired woman in a white gown, a green girdle and a red mantle, seated, a small brass lamp in her hand, looking out with a faint smile",
+   "era": "early",
+   "sex": "woman",
+   "age": "adult",
+   "station": "religious",
+   "face": 33,
+   "gaze": "viewer",
+   "callings": "priestess healer midwife poet bard smith brewer lamp-lighter lamplighter abbess nurse teacher hostess innkeeper alewife baker potter herbalist keeper"
+  },
+  "sitting-danu": {
+   "form": "portrait",
+   "shows": "old brown-skinned woman with grey curls under an olive mantle, in a white gown, seated, her hands laid one over the other, looking straight out",
+   "era": "early",
+   "sex": "woman",
+   "age": "old",
+   "station": "high",
+   "face": 34,
+   "gaze": "viewer",
+   "callings": "queen matriarch elder grandmother mother priestess abbess midwife councillor alderwoman judge landlady goodwife farmer founder lady healer wise-woman"
+  },
+  "sitting-eris": {
+   "form": "portrait",
+   "shows": "red-haired young woman in a dark red gown, bare at the shoulders, and a brown shawl, seated, a golden apple held out, looking out over her shoulder with a slight smile",
+   "era": "early",
+   "sex": "woman",
+   "age": "young",
+   "station": "player",
+   "face": 35,
+   "gaze": "viewer",
+   "callings": "actress player gambler thief spy courtesan fruit-seller adventuress enchantress trickster swindler smuggler fortune-teller charm-seller orchardist mistress"
+  },
+  "sitting-fand": {
+   "form": "portrait",
+   "shows": "pale dark-haired young woman in a grey-blue gown and a grey violet shawl, standing, one hand held out, looking up to the right",
+   "era": "early",
+   "sex": "woman",
+   "age": "young",
+   "station": "high",
+   "face": 31,
+   "gaze": "right",
+   "callings": "lady noblewoman enchantress boatwoman fisher wanderer singer mystic seer dreamer pilgrim novice priestess lover widow maid diviner ferrywoman"
+  },
+  "sitting-hecate": {
+   "form": "portrait",
+   "shows": "brown-skinned woman going grey, her braided hair under a dark blue veil, in a plum gown and a blue mantle, seated, a key in her hand, looking down to the right",
+   "era": "early",
+   "sex": "woman",
+   "age": "old",
+   "station": "religious",
+   "face": 37,
+   "gaze": "right",
+   "callings": "witch sorceress enchantress oracle gatekeeper gate-keeper key-keeper keykeeper keeper doorkeeper porter warden housekeeper jailer priestess seer diviner midwife apothecary herbalist crossroads-keeper"
+  },
+  "sitting-huntress": {
+   "form": "portrait",
+   "shows": "young woman with dark hair gathered up, in a green tunic, a leather belt and a cream mantle, standing, a bow in her hand, looking off to the right",
+   "era": "early",
+   "sex": "woman",
+   "age": "young",
+   "station": "labouring",
+   "face": 32,
+   "gaze": "right",
+   "callings": "huntress hunter archer bowwoman ranger scout trapper tracker forester gamekeeper guide pathfinder bowyer fletcher falconer runner woodcutter"
+  },
+  "sitting-macha": {
+   "form": "portrait",
+   "shows": "red-haired woman, her hair in a long braid, in a green gown and an ochre mantle pinned with a brooch, standing, a rein in her hand, looking off to the right",
+   "era": "early",
+   "sex": "woman",
+   "age": "adult",
+   "station": "martial",
+   "face": 29,
+   "gaze": "right",
+   "callings": "horse-keeper horsewoman groom rider horse-trader horse-breeder ostler captain warrior chieftain war-leader fighter soldier drover farmer reeve charioteer carter mother"
+  },
+  "sitting-nemain": {
+   "form": "portrait",
+   "shows": "pale young woman with loose black hair, in a dark red gown and a brown mantle, seated, a hand lifted, looking back to the left",
+   "era": "early",
+   "sex": "woman",
+   "age": "young",
+   "station": "religious",
+   "face": 38,
+   "gaze": "left",
+   "callings": "seer prophetess mystic diviner oracle witch outcast exile refugee fugitive mourner widow wanderer singer medium dreamer"
   }
  }
 }

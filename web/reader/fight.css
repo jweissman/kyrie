@@ -582,7 +582,8 @@
     box-sizing: border-box; }
   /* The company stands as large as the place's half has room for. */
   :root .fight.layout-field.threshold > .slot > .side.ours { grid-column: 1; grid-row: 2; align-self: end; --stand: clamp(190px, 36vh, 360px);
-    width: min(calc(100% - var(--safe-l) - 48px), calc((var(--many) * .62 + .34) * var(--stand))); }
+    --room: calc(var(--vw) - var(--menu-rows) - var(--menu-edge) - var(--safe-l) - 48px);
+    width: fit-content; max-width: calc(100% - var(--safe-l) - 48px); padding-inline: calc(var(--fig) * .1); }
   :root .fight.threshold > .slot > .worn-room { grid-column: 1; grid-row: 3; width: min(24rem, calc(100% - var(--safe-l) - 48px));
     margin: 0 0 0 var(--safe-l); }
   :root .fight.threshold > .slot > .before { grid-column: 2; grid-row: 1 / 3; align-self: end; justify-self: end;

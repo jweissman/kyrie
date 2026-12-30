@@ -3,7 +3,8 @@ import { readFileSync } from 'node:fs';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import '../../web/page-boot';
-import { Circuit } from '../../src/paintings/circuit';
+import { Spread } from '../../src/paintings/spread';
+import { Oracle } from '../../src/presentation/oracle';
 import { OptionsPage } from '../../web/reader/options-page';
 import { TitleCompany } from '../../web/reader/title-company';
 import { TitlePage } from '../../web/reader/title-page';
@@ -51,7 +52,7 @@ describe('the company across the title', () => {
     expect(html).not.toMatch(/<img|title-company/);
   });
   it('stands there only when every one of them has come: one that fails leaves the title as it was', async () => {
-    const company = TitleCompany.drawn(), first = company[0]!.figure!, asked: string[] = [];
+    const { company } = TitleCompany.drawn(), first = company[0]!.figure!, asked: string[] = [];
     const had = (fails?: string) => (src: string) => {
       asked.push(src);
       return src === fails ? Promise.reject(new Error(src)) : Promise.resolve();
@@ -63,20 +64,28 @@ describe('the company across the title', () => {
   });
   it('takes no press and says nothing', () => {
     // (Drawn to a string, an image is asked for in a link before it, which no page has.)
-    const html = renderToStaticMarkup(createElement(TitleCompany.Standing, { company: TitleCompany.drawn() }))
+    const html = renderToStaticMarkup(createElement(TitleCompany.Standing, { company: TitleCompany.drawn().company }))
       .replace(/<link [^>]*>/g, '');
     expect(html).toMatch(/^<div class="title-company" aria-hidden="true">/);
     expect([...html.matchAll(/<img [^>]*>/g)].filter(m => !m[0].includes('alt=""'))).toEqual([]);
-    expect(html.match(/<img /g)).toHaveLength(TitleCompany.drawn().length);
+    expect(html.match(/<img /g)).toHaveLength(TitleCompany.drawn().company.length);
     expect(html).not.toMatch(/<(button|a|input)\b|tabindex|data-(nav|action|tone|aspect)|--(prism|tone)/);
     expect(html.replace(/<[^>]*>/g, '')).toBe('');
     const rules = [...ColourCensus.rules(readFileSync('web/reader/together.css', 'utf8'))];
     expect(rules.find(r => r.selector === '.title-company')?.body).toContain('pointer-events: none');
   });
   it('is drawn once a visit, and begins at the left with somebody who looks left', () => {
-    const company = TitleCompany.drawn();
-    expect(TitleCompany.drawn()).toBe(company);
-    expect(Circuit.gaze(company[0]!.id)).toBe('left');
-    expect(Circuit.gaze(company.at(-1)!.id)).toBe('right');
+    const drawn = TitleCompany.drawn(), { company } = drawn;
+    expect(TitleCompany.drawn()).toBe(drawn);
+    expect(Spread.gaze(company[0]!.id)).toBe('left');
+    expect(Spread.gaze(company.at(-1)!.id)).toBe('right');
+  });
+  // (The owner, 29 December, DR-610: "it would be nice to show the spread you got (just the titles) in the oracle".)
+  it('is told by the oracle, by what drew it and what each picture is called, once they have come', () => {
+    const report = Oracle.of({ commit: 'c', stamp: 's' }), page = { viewport: '1×1', agent: 'a' };
+    const title = { by: 'hue', called: ['sitting-bradamante', 'sitting-green-knight', 'sitting-lady-of-the-lake'].map(id => Spread.called(id)) };
+    expect(Oracle.text(report, { ...page, title })).toContain('title by hue: Bradamante, Green Knight, Lady of the Lake\n');
+    expect(TitleCompany.stood()).toBeUndefined();
+    expect(Oracle.text(report, page)).not.toContain('title');
   });
 });

@@ -129,6 +129,8 @@ export interface CreationStep {
 export class CreationFlow {
   readonly member: Member;
   origin?: string;
+  // Who stood across the title before this life was made, where any did (EngineCreation.seen).
+  seen?: readonly string[];
   named = false;
   // A name written that someone of the country has already (Setting.held), refused, and said at the name (OR-4544).
   private refused?: string;
