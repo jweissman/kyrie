@@ -591,7 +591,7 @@
   "sheet-census.unread": {"direction":"min","value":13},
   "small.whole": {"direction":"min","value":523},
   "sound.jingles": {"direction":"min","value":101},
-  "sound.leaden": {"direction":"min","value":1166},
+  "sound.leaden": {"direction":"min","value":1164},
   "sound.reserved": {"direction":"min","value":444},
   "spec-horizons.horizon": {"direction":"max","value":835},
   "spec-horizons.rules": {"direction":"min","value":24},
