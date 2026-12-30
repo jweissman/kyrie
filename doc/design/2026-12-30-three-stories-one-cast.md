@@ -61,6 +61,11 @@ where no other aim that it opens is (OR-8125). The bell's story and the bushel's
 healer lets her off over the bell, no light is lit and nothing leads out. A company that has been to that way in
 already is led nowhere new.
 
+Read again on 30 December, with the stories in: towns and sites is 3, where 3 is kept, by nine lives of sixteen (seven
+with nothing leading on, eleven with no stories). Nine is the least that makes it, so nothing is to spare. Two lives
+are back in the wood because they carried the lantern there. A third was at the forge, asked, when its hundred moves
+were over. On s0 three of four lives came into the Lull (runs 52822914624 and 52822919695).
+
 ## When somebody is taken away
 
 - **She goes herself.** Told that the promise was hers, the smith takes the lantern out at dark and is two nights at the
