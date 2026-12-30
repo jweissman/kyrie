@@ -66,8 +66,10 @@ export class Reckoned {
       return a?.requires && !this.actor.cooldowns?.[id] ? [a] : [];
     });
   }
-  // Whether what an effect waits on holds of the actor (Effect's when).
-  holds(condition: string): boolean { return Reckoned.average.condition(condition, this.context); }
+  // Whether what an effect waits on holds of the actor (Effect's when); or, with facts beside its values, a leaning.
+  holds(condition: string, facts?: Record<string, number>): boolean {
+    return Reckoned.average.condition(condition, facts ? { ...this.context, ...facts } : this.context);
+  }
   // How much of what one has left the actor's own blow takes on the average, by the chance that it lands.
   blow(target: Fighter): number {
     const { lands, harm } = this.odds(target);

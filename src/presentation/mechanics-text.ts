@@ -242,12 +242,13 @@ export class MechanicsText {
     onAttackResolved: 'after an attack',
     onAttacked: 'when attacked', onMissReceived: 'when a blow misses them', onExpire: 'when it ends',
     onOffensiveCasting: 'on casting against an enemy', onHeal: 'when healed', onCombatStart: 'as a fight begins',
+    onHarm: 'on doing harm with no blow',
     onEnemyMelee: 'against an enemy who strikes in reach', onEnemyAttack: 'against an enemy who attacks',
     onEnemyCharge: 'against an enemy who charges', onEnemyCasting: 'against an enemy who casts',
     onEnemyOffensiveCasting: 'against an enemy who casts against them' };
   // Who "the enemy" of a moment is: the one struck, the attacker, the enemy that charged.
   static readonly others: Record<string, string> = { onAttackHit: 'the one struck', onAttack: 'the one attacked',
-    onAttacked: 'the attacker', onMissReceived: 'the attacker', onOffensiveCasting: 'the enemy' };
+    onHarm: 'the one harmed', onAttacked: 'the attacker', onMissReceived: 'the attacker', onOffensiveCasting: 'the enemy' };
   // The holder is whoever has the condition, or whoever bears the thing (an item's hooks, as the Staff of Power's); as
   // a fight begins there is no other yet, and whatever a thing does falls on its holder (Battle's setting out).
   static hooks(hooks: Hooks = {}, holder = 'whoever has it', actor?: Record<string, number>, told?: Told): string[] {
