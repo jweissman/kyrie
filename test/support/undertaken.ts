@@ -9,6 +9,8 @@ import { AimWaits } from '../../src/presentation/aim-waits';
 import { Undertakings } from '../../src/presentation/undertakings';
 import type { Promoted } from '../../src/presentation/glance-types';
 import { PlayerFrame } from '../../src/presentation/player-frame';
+import { SceneTold } from '../../src/frame/scene-told';
+import { SetAsideWaits } from '../../src/presentation/set-aside-waits';
 import { PlayerView } from '../../src/presentation/player-view';
 import { ProcessAsks } from '../../src/process/process-asks';
 import { ToldConsequences } from '../../src/presentation/told-consequences';
@@ -153,7 +155,7 @@ export class Undertaken {
     const told = this.own(followed) && said ? Undertaken.told(said) : undefined;
     if (told && told.kept !== 'nothing') { return told; }
     if (lead && HonestPlayer.urgent.has(lead.why)) { return { kept: 'bar', by: `first: ${lead.label}` }; }
-    return told ?? this.aside() ?? { kept: 'nothing', by: this.why(g, followed) };
+    return told ?? this.aside() ?? this.unfollowed(g) ?? { kept: 'nothing', by: this.why(g, followed) };
   }
   // Set aside for other work, and waiting still on what the page said it waited on (AimAgain, which leads back to it
   // once it does not).
@@ -161,6 +163,14 @@ export class Undertaken {
     const c = this.session.campaign, { aside = [], waited = {} } = c.following ?? {};
     const id = aside.find(x => this.own(x) && AimAgain.waits(c, x, waited[x]));
     return id ? { kept: 'bar', by: 'set aside, and still waiting on what it waited on' } : undefined;
+  }
+  // Or what it was set aside for is over, nothing is followed, and the page says that it waits (SetAsideWaits): counted
+  // only by the page's own line, drawn on this page. Three threads of sixteen lives had been written lost under it
+  // (OR-13696).
+  private unfollowed({ campaign, screen, glance }: Glanced): Given | undefined {
+    const waits = this.own(SetAsideWaits.of(campaign, screen)) ? SetAsideWaits.said(campaign, screen) : undefined;
+    const drawn = waits && SceneTold.wanted(glance).find(line => waits.startsWith(line) || line.startsWith(waits));
+    return drawn ? { kept: 'bar', by: drawn } : undefined;
   }
   private why(g: Glanced, followed: string | undefined): string {
     if (this.kind === 'favour') { return 'no aim, and no word of what is to come of it'; }

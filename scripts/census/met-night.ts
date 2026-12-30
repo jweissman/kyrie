@@ -133,7 +133,10 @@ export class MetNight {
       const run = Bun.spawn(['bun', script, `--moves=${moves}`, `--callings=${calling}`, seed],
         { stdout: 'pipe', stderr: 'inherit' });
       const said = await new Response(run.stdout).text(), code = await run.exited;
-      if (code || !said.trim()) { throw new Error(`${life}'s life was not read: exit ${code}`); }
+      if (code || !said.trim()) {
+        at.left.length = 0; // No more are begun: the reading is over with the first that fails.
+        throw new Error(`${life}'s life was not read: exit ${code}`);
+      }
       at.said.set(life, said);
     }
   }

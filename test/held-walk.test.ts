@@ -56,6 +56,30 @@ describe('an undertaking held to from the page', () => {
       by: 'held, in the Notes alone; the page follows t__vigil' });
     expect(walk.lost!.rows).toContain('*To the shrine');
   }, 20_000);
+  // Sent on an errand while what they chose is beyond them, and the errand done: nothing is followed, and the page
+  // names the one that waits (OR-13501). Written lost, for the census read no more than the aim followed (OR-13696).
+  it('is barred, and not lost, where nothing is followed and the page says that it waits', async () => {
+    const t = (await Tiny.start(`Place yard "the yard" is room outdoors. Place barrow "the barrow" is site.
+      Place mouth "the barrow's mouth" is room within barrow outdoors. Place den "the den" is room within barrow indoors.
+      Passage track "the track" is path between yard and mouth. Passage crack "the crack" is path between mouth and den.
+      Person dead "the restless dead" at den { Role "bones, and awake". Species wolf. Numbers 6. Level 5. Lair den. }
+      Relation delved(group). Relation told(group).
+      Rule telling when at(party, yard) and been(party, mouth) and not told(party) { Assert told(party). }
+      Objective delve when not delved(party) toward barrow "Bring the ring up out of {barrow}.".
+      Objective tell when not told(party) toward yard "Take word of the dead home to {yard}.".
+      Company party "You" of 1 at yard.`, { horizon: ['needs', 'inhabitants', 'conflict'] })).follow('delve');
+    const glanced = () => new HonestPlayer(t.session).glanced, delve = Undertaken.now(glanced())!;
+    await t.perform('go(t__track,t__mouth)');
+    t.follow('tell');
+    await t.perform('go(t__track,t__yard)');
+    expect(t.campaign.following).toBeUndefined();
+    expect(delve.given(glanced())).toMatchObject({ kept: 'bar',
+      by: expect.stringMatching(/^An aim you set aside waits: Bring the ring up out of the barrow\./) });
+    // Another nobody set aside, held and named by no line, is lost still.
+    Pursuit.follow(t.campaign, 't__delve');
+    Pursuit.follow(t.campaign);
+    expect(delve.given(glanced()).kept).toBe('nothing');
+  }, 20_000);
   // The first level's far side reached, and the bottom still to find: the one aim is met, as the page says, and the
   // page goes on to the other, which is held to in its turn. It had been written left short of its end, and so had the
   // bottom after it (s0's warrior and four more of sixteen lives; OR-12931).
