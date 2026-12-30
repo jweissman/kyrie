@@ -847,3 +847,22 @@ Feature: Dungeons and sites
     Test: comes to a company in an empty room, and into none whose own dwellers stand in it
     Status: closed (28 Dec, meets-1229): one watch in twenty as before, into any other room of the level
     When: M22-beta, World
+
+  @OR-13787 @P1 @requirement
+  Scenario: The first dungeon goes down five floors and more, each its own
+    Wanted: "the starting dungeon needs to be much deeper". Two levels are guaranteed under the crypt, and led lives come
+      to the second within a hundred moves | the owner, 30 December (asks/2026-12-30-deeper-and-more-kinds.md, DR-628)
+    How: acceptance: in twenty drawn countries the first deep has at least five floors below the crypt, no two alike in
+      what they were for, who holds them and the shape of their ways; each has a leader, a cache and a way down; a led
+      life over three outings comes deeper on each, and still meets as many towns and adventures as now
+    Status: open (30 Dec)
+    When: M22-beta, World
+
+  @OR-13788 @P1 @requirement
+  Scenario: The page says which floor this is, who holds it, and what of it is found
+    Wanted: "much clearer indication of floors, end bosses, treasure caches, ways down etc" | the owner, 30 December (asks/2026-12-30-deeper-and-more-kinds.md, DR-628)
+    How: acceptance: on every floor the page names it as a floor and by its name; the Book lists the floors come to, with
+      the leader (standing, beaten, or not met), the cache (found or not) and the way down (known or not); nothing unmet is
+      given away; both clients draw it of one row, looked at in 390 and 1280
+    Status: open (30 Dec)
+    When: M22-beta, World

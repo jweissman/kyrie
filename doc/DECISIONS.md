@@ -4597,3 +4597,28 @@ Met and closed; kept as one line each for the record.
 - DR-115 · Committed-action receipts replace private latches · 2026-12-07: A receipt keyed by the bound Action identity becomes part of the committed event. `once` and `done(action)` read it; save, replay and tracing carry it; the `done_<id>` relation lowering is deleted. Source: asks/2026-12-07-maturity-path.md (archived: docs-decisions-2026-12-28); asks/2026-12-09-morning-play-and-review.md (archived: docs-decisions-2026-12-28).
 - DR-256 · Every encyclopedia entry has its own page beside the combined listing · 2026-12-15: "we should still have the combined listing, but you should be able to go to an individual page"; on 21 December: "make sure there's an individual entity/article at-once view". Source: asks/2026-12-15-pages-creatures-compactification.md (archived: docs-decisions-2026-12-28); asks/2026-12-16-imbarion.md.
 - DR-342 · Close r4 against beta's goals, not the cold-play loop · 2026-12-26: "let's not get too obsessed with the cold play loop I think!" Source: asks/2026-12-18-close-r4.md.
+
+### DR-628 · The first dungeon is deep, says its floors, and stories are drawn with what they bring · 2026-12-30 · active
+
+The owner, 30 December: "the starting dungeon needs to be much deeper, with much clearer indication of floors, end bosses,
+treasure caches, ways down etc; and there needs to be much more variety at the level of situation/scenario/story-shapes".
+
+- **Depth first.** The first dungeon grows downward by floors, each unlike the one above in what it was for, what lives
+  there and how it is gone through; not by more rooms of a floor. Each has its leader, its cache and its way down.
+- **A floor is said as a floor:** which one this is, who holds the way on, whether the cache is found, and where the way
+  down is once it is known. What is not yet known is said to be unknown, never given away.
+- **Deeper is for later outings.** No new life goes down it at one go: floors ask for what is got at home or elsewhere, so
+  that depth and the country beyond feed each other. The floors on towns met and adventures entered stand (DR-617).
+- **A scenario is a value before it is an event.** Drawn from a Deem table, it says what it would bring (people, things,
+  places, facts), what it needs, and what it would carry on. The assembler reads that, and nothing is in the world until
+  one is chosen; what is chosen is there wholly.
+- **The draw is among what fits:** the place and its theme, and the threads the world already holds, one of which is
+  preferred to a new one. Why one was drawn, and others were not, can be read.
+- **Variety is counted by shape:** what is at stake, who opposes, what can be done and how it can end. Another name on the
+  same shape counts for nothing.
+
+Trade-off: the first press after a new life opens (OR-7850) waits, its helper's place given to this.
+
+[The ask](architecture/mission-22/beta/asks/2026-12-30-deeper-and-more-kinds.md). Adds to: DR-510, DR-626, DR-627. Rows:
+OR-13787 to OR-13791, OR-9689.
+
