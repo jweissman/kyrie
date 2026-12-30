@@ -545,8 +545,8 @@ Feature: Wayfinding and bearings
 
   @OR-13872 @P1 @requirement
   Scenario: A plan shows what is known and no more, and does not move as more is found
-    Wanted: A room not seen is not on the plan, a hidden door is wall until it is found, a thing is drawn only where the world has
-      it; and the rooms already drawn stand where they stood | the owner, 30 December
+    Wanted: A room not seen is not on the plan, a hidden door is wall until it is found, and nothing is dressed as a find, a way or
+      a foe that is not there; and the rooms already drawn stand where they stood | the owner, 30 December
       (asks/2026-12-30-structures-drawn.md; DR-632)
     How: acceptance: a floor walked room by room, its plan drawn at each step: every step's plan is the one before with something
       added
@@ -567,5 +567,15 @@ Feature: Wayfinding and bearings
     Wanted: All that is known of a dungeon seen at once, floor by floor, so that its depth and what is left of it are seen | the owner, 30 December
       (asks/2026-12-30-structures-drawn.md; DR-632)
     How: after OR-13870 to OR-13872; towns and keeps after it, by the same value
+    Status: open (30 Dec)
+    When: gamma, Instruments
+
+  @OR-13875 @P1 @requirement
+  Scenario: A plan is furnished by hints of what each room is, on a floor cut into squares, and is good to look at
+    Wanted: "a plain map would be boring": each room dressed from what it is for, whose it is, how old and how wet it is; the
+      floor itself cut into squares, flagged or worn or broken; walls with a thickness | the owner, 30 December
+      (asks/2026-12-30-structures-drawn.md; DR-632)
+    How: three looks of the same four floors, side by side at 390 and 1280, before one is chosen; then a room's hints
+      given by the tables that draw it
     Status: open (30 Dec)
     When: gamma, Instruments

@@ -4751,8 +4751,13 @@ on a big grid and present it to the player". The lead's calls, which can be take
   characters in a terminal.
 - **It is a drawing.** No rule, no length of a way and no fact of the world is read from it, and no author writes a
   coordinate (DR-315).
-- **It draws only what there is and what is known.** A room not yet seen is not there, a hidden door is wall until it is
-  found, and what stands in a room is drawn only where the world has it there. Nothing is furnished for looks.
+- **It is furnished, by hints.** The owner, the same day: "I think it's okay for [the other project] to suggest furniture and other
+  things. Ideally we'd give it hints etc but -- a plain map would be boring." So a room is dressed from what it is for, whose
+  it is, how old and how wet; the same room always the same. What the world has there is drawn first and is the only thing
+  that can be pressed; and nothing is dressed as a find, a way or a foe (a chest is drawn where there is a cache) (DR-010).
+- **What is not known is not there:** a room not yet seen is not on the plan, and a hidden door is wall until it is found.
+- **The floor itself is cut into squares,** and the plan is made to be looked at: "it should sculpt the floor into a grid,
+  and maybe work a little harder to be aesthetically interesting". Several looks are drawn before one is chosen.
 - **It keeps still.** What is drawn already never moves when more comes to be known.
 - **It is a page of its own,** come to by the map, and adds nothing to the page at rest (DR-631). Its rooms are pressed as
   the rows are, and it offers nothing the rows do not.
@@ -4762,7 +4767,7 @@ This takes the layout and the drawing out of DR-434's plugin, which waited for t
 its country scales stay held, and would read this same value.
 
 [The ask, and the trial of it](architecture/mission-22/beta/asks/2026-12-30-structures-drawn.md). Changes: DR-434. Adds to:
-DR-005, DR-008, DR-315, DR-631. Capability: I-play/wayfinding.feature. Rows: OR-13870 to OR-13874, OR-13725, OR-11672.
+DR-005, DR-008, DR-315, DR-631. Capability: I-play/wayfinding.feature. Rows: OR-13870 to OR-13875, OR-13725, OR-11672.
 
 ### DR-650 · A thread counts once the company has met it · 2026-12-30 · active
 

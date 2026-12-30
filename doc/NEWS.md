@@ -156,8 +156,8 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 - **A large place can be written as smaller ones joined** (OR-13782): a path, a split, a hub, a hidden room, a way down, a way
   back; and a floor drawn against its own rules (a room with no way up, a key behind its own door) is refused and drawn
   again. No floor of the game is drawn so yet.
-- **A floor is to be drawn as a plan, with walls, corridors and doors** (DR-632, OR-13870 to OR-13874), where the page has
-  dots and curves. Tried outside the tree on 196 drawn floors, and every one could be laid out. None is in the game yet.
+- **A floor is to be drawn as a plan, with walls, corridors and doors** (DR-632, OR-13870 to OR-13875), where the page has
+  dots and curves; its rooms furnished by hints of what each is for. Tried outside the tree on 196 drawn floors, and every one could be laid out. None is in the game yet.
 - **A story can wait undrawn until it is wanted** (OR-13789, DR-650), and is then drawn by the world as it stands: under a
   village's church one waits after the first homecoming and one more after the second. The first of the new ones is *The name
   asked for*: a voice behind a broken wall wants the name of somebody living, and whoever is named is met again.

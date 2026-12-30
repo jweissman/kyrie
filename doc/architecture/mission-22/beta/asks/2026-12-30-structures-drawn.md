@@ -34,5 +34,13 @@ then carved and inked by the other.
 They read as places at once. What the trial does not show: the floors authors wrote by hand, whose ways may not all run
 between neighbours; and a floor known only in part.
 
-**What must not come over:** the other project chooses its own graph, and furnishes its rooms with altars and chests of its
-own making. Here the world says what there is, and a plan that shows a chest nobody can open is a lie (DR-045).
+**What must not come over:** the graph the other project chooses for itself. Here the world says what rooms there are.
+
+## The furniture and the look (the owner, the same day, on seeing the first plans)
+
+> I mean, I think it's okay for [the other project] to suggest furniture and other things. Ideally we'd give it hints etc but -- a
+> plain map would be boring. That said I think it should sculpt the floor into a grid, and maybe work a little harder to be
+> aesthetically interesting
+
+This answers the lead, who had held that nothing should be drawn that the world does not have. The rooms are dressed, by
+hints; what the world has is drawn first, and only that is pressed.
