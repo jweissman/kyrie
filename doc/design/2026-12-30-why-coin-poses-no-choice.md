@@ -1,0 +1,148 @@
+# Why coin poses no choice (30 December 2026)
+
+A diagnosis for OR-13781, under DR-627. Nothing was built. In short: **the strongest help is nearly free, and the dear
+things do little.** A person to go with you cost 0 to 6 coin in these lives, and eased between a fifth and a half of
+the deep's fights. The best armour cost 70 to 100 and eased about a seventh. So no two uses of one purse compete, and
+the page does not say that they might.
+
+## How it was read
+
+Five new lives in the reference country followed the page's own lead: a warrior and a mage on talirawe, the same two
+on pufopude, and a thief on fowigono. Three of them came home three times. The thief came home twice, and then her
+company fell. Pufopude's mage came home once, and was then led nowhere at the deep's gate. I read their homecomings
+page by page, and opened every keeper's talk and Trade at three of them.
+
+From kept homecomings I then bought one thing at a time and read two results: **the next outing**, by the page's lead
+for 45 or 60 steps, over one to four draws of the fights; and **the company's own reckoning** (`DangerSense`) of the
+50 to 59 bands of the deep, before and after.
+
+The wider numbers are last night's (run 52708380356): 32 careful lives (earnings) and 16 led lives of 100 moves (met).
+
+## The homecomings
+
+| Life | Return | Coin after the sale | The page says is needed | Bought |
+|---|---|---:|---|---|
+| Talirawe, warrior | 1 | 78 | nothing | nothing |
+| | 2 | 203 | a bed, food, a light | bed 1, ration 2, torch 1 |
+| | 3 | 220 | food, a light | ration 2, torch 1 |
+| Talirawe, mage | 1 | 3, and goods worth 144 unsold | nothing | nothing: the trader refuses her |
+| | 2 | 8 | a bed; one more beside her | bed 1; a mage joins for nothing |
+| | 3 | 13 | healing, a bed | dressing 2, bed 1 |
+| Pufopude, warrior | 1 | 147 | nothing | nothing |
+| | 2 | 433 | a bed, food; others beside him | bed 1, ration 2; three join, free by a perk |
+| | 3 | 478 | nothing | nothing |
+| Pufopude, mage | 1 | 75 | nothing | nothing |
+| Fowigono, thief | 1 | 72 | nothing | nothing |
+| | 2 | 72 | healing, a bed; one more beside her | dressing 2, bed 1, a cleric 3 |
+
+The most spent at any of these twelve homecomings was 6 coin. The careful lives hold a median of 140, 275 and 317 coin
+at their first three returns. The 16 led lives never entered the smithy, and between them bought six goods that were
+not food.
+
+**As a person would feel it.** The first return is a pleasure for one press: the finds go over the counter and the
+purse jumps from 5 to 147. Then the page says "To the founder's vault", and the coin has no more to do with anything.
+The trader has seen you look at the wand, the boots, the ring and the belt, "and not for looking at": no price, and no
+word of their use. Plate stands in the smithy, which no row mentions. The second return is housekeeping, done well and
+quickly. By the third the purse is a score.
+
+## The causes, by how much each takes from the decision
+
+**1. The things that change an outing cost almost nothing.** They are people and light.
+
+| From this homecoming | Bought | Coin | Fights of the deep made easier (harder) | The next outing |
+|---|---|---:|---|---|
+| Talirawe, warrior, 1st (78) | nothing | | | 8 rooms, +42 coin, twice |
+| | a hand | 0 | 33 (0) of 59 | 13 rooms, +185; 7 rooms, +42 |
+| | lantern and oil | 8 | | 11 rooms, +87, and he fell; 10 rooms, +87 |
+| | splint mail | 70 | 8 (0) | 7 rooms, +42, twice |
+| Pufopude, warrior, 1st (147) | nothing | | | 8 rooms, +95, four times |
+| | a hand | 4 | 13 (6) of 50 | 11 rooms, +216, four times |
+| | lantern and oil | 8 | | 14 rooms, +277, once |
+| | plate mail | 100 | 8 (4) | 8 rooms, +95, twice |
+| Fowigono, thief, 1st (72) | a hand | 6 | 21 (0) of 54 | she lived in the draw that had killed her |
+| | leather | 12 | 0 | the same in three draws of four |
+| Talirawe, warrior, 2nd (203) | nothing | | | 3 rooms, +2, twice |
+| | a hand | 4 | 11 (1) of 53 | 7 rooms, +75, twice |
+| | lantern and oil | 8 | | 8 rooms, +108; 7 rooms, +75 |
+| | plate mail | 100 | 7 (0) | 3 rooms, +2, twice |
+
+The prices of the twelve in the village are in `data/generation/town/village.kyrt` and are held to a new life's purse
+by `src/world/village-folk.ts`. That is right for the first of them, and nobody's price ever rises. The hand at the
+healer's fire asks 20, "more than a first return pays" (a comment in `notice.kyrt`). A first return now pays seven
+times that.
+
+**2. The dear things do little, and some do nothing.** A potion of healing (40) and the wand of bless (150) eased no
+fight in any reckoning. In every led fight read, here and last night, nobody drank a potion except in one trial.
+Armour is one ladder, so the smith's shelf asks only for the most one can pay. The prices and shelves are in
+`src/world/reference-settlement.ts` (`dearer`, `dear`).
+
+**3. The page never sets a purchase against a need.** At the second return it does say a real need, in three lives of
+five: "Your aim's fight is beyond the company as it is: ask Avelina Pike, at the church of Lugh, to go with you"
+(`Outmatched.need`, `src/presentation/outmatched.ts`). A person is the only answer it knows. `town-first.ts` knows a
+sale, food and a bed, and no gear. The armour's row says "better than your chain mail" of banded, splint and plate
+alike (`src/ui/purchase-compare.ts`), and those rows stand in a house that no page leads to.
+
+**4. The light is bought by the hour.** With 200 coin in hand the page leads to one torch for 1 coin
+(`light-sought.ts`), and the third and fourth trips turned home after an hour. A lantern with oil lasts six hours, for
+8 coin.
+
+**5. The crypt's prize is worn or sold, and nobody says so.** It sells for 50 or 75, and worn it eases about one fight
+in twenty. Last night twelve lives carried one, and none wore it (`finds-first.ts` leads to the taking alone).
+
+**6. One life in this reading had no economy.** Talirawe's trader turns a mage away, and says why. The page then leads
+her below, and never to the ways of mending it (OR-13800).
+
+## Where the claim is partly wrong
+
+- Coin is not useless by its prices. A first return buys plate, and the careful lives' second reaches the wand. The
+  gate is right that fewer now find a new ware within reach at the second return: 66 in a hundred, where 75 is the
+  least.
+- The page is not silent. It states the need for people, and lives that heed it live longer.
+- For a frail company a purchase does decide things. It is the purchase of a person, at 3 to 6 coin.
+
+So more wares, or more coin, would not mend it. The prices stand the wrong way round to their worth.
+
+## One proof slice, proposed and not built
+
+**The first hand comes for the asking; the second is dear, and the trader says beside what.**
+
+1. *Price.* Once the company has been below the church and somebody travels with it, whoever in the village still
+   would come asks **90 coin**. This is one rule in `village.kyrt`'s `for_hire` section, with one greeting that says
+   the new price. The first hire, and so the opening, is as it was. A company that has lost everybody pays the old
+   price. The two who ask nothing after a first descent ask it too, and the pilgrim's sentence about that is changed.
+2. *Said.* The trader's line about the wand and the boots is said now, once, as the first sale is counted out. In its
+   place he names both uses with their prices: "'Ninety coin would take Joyce Bywater down with you,' says Cedric. 'Or
+   there is plate at the smithy, at a hundred. That purse is not both.'" He names the best armour that somebody here
+   can wear and pay for. For a purse of 72 or 78 he says that the crypt's prize would make up the difference.
+
+Ninety is chosen against the purses read. Neither 147 nor the careful lives' 140 buys both the hand and any armour
+from banded mail (60) up. A purse of 78 buys splint (70), or the hand if the cloak is sold.
+
+**Its acceptance**, from pufopude's warrior at his first homecoming, kept:
+
+- After the sale one page says both uses, each with its price, and the purse holds either and not both.
+- Each, bought, eases at least a tenth of the deep's fights in the company's own reckoning, and by more than it
+  hardens.
+- With the hand, the led outing goes at least two rooms farther than with nothing, over four draws.
+- With plate, something of that outing differs that the player is told of. **Today this fails**, so it is the first
+  thing to try: if plate cannot be made to matter there, the slice has raised a price and made no choice, and should
+  not land.
+- The first hire of a new life costs as before, for each calling.
+
+The first and last are small specs; the middle three belong to the night.
+
+**It could break:** `test/village-folk` (each says their own price), `test/small/village-trade` (the trader's line),
+`test/small/village-hours`; the led lives' survival, since a third companion now costs a trip's coin; `Outmatched`,
+which says a price beyond the purse only to somebody alone, so that a company of two would be told nothing; the perk
+Good Company, which makes hires free and would be worth far more; and the earnings gate, whose careful lives hire.
+
+**Left out on purpose:** the light. Raising its price would be a tax on seeing. It wants the page to lead to a lantern
+once there is coin for one, which is a mending and no decision.
+
+## Not known
+
+- Led play is the page's lead, and no person's judgement. Nobody blind has played these homecomings.
+- Each outing is one to four draws, stopped at 45 or 60 steps, so several of the longest were still below.
+- The reckoning plays few trials of a fight, and plate "hardening" four of them is a measure of its noise. I did not
+  establish whether it ever drinks a potion or lifts a wand, so their nothing may be partly the instrument's.
+- No trial tested a 90-coin hand, nor what the led lives would do without a cheap third.
