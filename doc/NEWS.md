@@ -168,6 +168,9 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 - **Packages go further** (DR-636, OR-13890 to OR-13893), asked for by the owner: what looks back at neither the campaign nor
   the world may be a package now, if somebody could use it with nothing else of ours. `kyr-cartographer` is first; then the
   runtime and the d20 rules are cut apart, to be `kyr-runtime` and `kyr-rules`. None is made yet.
+- **A drawn floor can be built with** (OR-13782): each template has one plain shape beside its chances, proved sound as it is
+  read, so that a life whose every draw is refused has a floor all the same; each is laid out as it is drawn; and the lint
+  draws every template two hundred times. The first dungeon's floors are to be made so next.
 
 ## Next to land
 
