@@ -933,6 +933,8 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
       company could buy at each return, what it did buy, and what that changed on the next trip; then equipment, training,
       hire, healing and undertakings within reach of what is earned | the owner, 30 December (asks/2026-12-30-beta-to-gamma.md, DR-627)
     How: acceptance: at each of the first three returns, two things worth having and not coin for both, in most of the lives
-      read; and each, bought, changes something done on the next trip
+      read; and each, bought, changes something done on the next trip. Read on 30 December
+      (doc/design/2026-12-30-why-coin-poses-no-choice.md): a person cost 0 to 6 coin and eased a fifth to a half of
+      the deep's fights, and armour at 70 to 100 a seventh; one slice is proposed there
     Status: open (30 Dec)
     When: M22-beta, Game
