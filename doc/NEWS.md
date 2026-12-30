@@ -128,10 +128,23 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
   the version before if the new one does not come up.
 - **A finding of the graph, or a row on the page, names the file and line its author edits** (OR-13740), for 95 acts in a
   hundred of the reference country.
+- **A sword-dancer's trial can be fought from the encyclopedia** (OR-13402, OR-13702): each act is a step, a step unlike the
+  last goes on with the figure, the same twice breaks it, and three finish it. Each row says where its step leads. No life
+  can become one yet.
+- **A line met in play can be edited where it is written and met again** (OR-13784): `bin/kyrie revise` keeps a moment, names
+  its file and line, and plays it again after an edit, saying what else changed on the way. It takes two seconds for a
+  scene, and six to eight for a village's template, where the aim is five (OR-13746).
+- **Armour somebody's calling cannot wear is said to be so** at the counter, and never to be better than their own (OR-13801).
+  It comes from a reading of [why coin poses no choice](design/2026-12-30-why-coin-poses-no-choice.md): people and light cost
+  almost nothing, and the dear things do little.
+- **The owner's ask of martial traditions for the monk** is ruled on (DR-629) and [proposed](design/2026-12-30-monk-traditions.md):
+  a virtue as a beast's way of fighting, three to be tried in the laboratory first. None is built.
 
 ## Next to land
 
-- **The dancer, alone,** the Friday slice of 1 January (OR-13402).
+- **A trader who turns a company away is won round and sold to** (OR-13800), and a lantern bought before torches. Held: with
+  them in, led lives meet 2.5 towns and sites in their hundred moves, and 3 is the floor. One life of sixteen now sells what
+  it found and comes to the wood a move too late.
 - **The first press after a new life opens, sooner** (OR-7850): it waits 1.3 to 2.5 seconds on what is taken up behind the
   page. A way to make a wait with no aim some 5 ms quicker was built and left out (OR-13587): it asked a thousand lines
   for what nobody would feel.
