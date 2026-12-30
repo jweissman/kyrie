@@ -96,7 +96,7 @@
     "test/small/aim-continuity.test.ts": 1502,
     "test/small/aim-ended.test.ts": 1376,
     "test/small/aim-holding.test.ts": 289,
-    "test/small/aim-kept.test.ts": 1236,
+    "test/small/aim-kept.test.ts": 636,
     "test/small/aim-lead.test.ts": 331,
     "test/small/aim-met-said.test.ts": 1129,
     "test/small/aim-named.test.ts": 68,
@@ -870,7 +870,7 @@
     "test/small/light-left.test.ts": 132,
     "test/small/light-lint.test.ts": 28,
     "test/small/light-lit-from-the-last.test.ts": 483,
-    "test/small/light-two-shops.test.ts": 1466,
+    "test/small/light-two-shops.test.ts": 1044,
     "test/small/likeness-pip.test.ts": 1,
     "test/small/likenesses.test.ts": 46,
     "test/small/line-kinds-apart.test.ts": 129,
@@ -966,7 +966,7 @@
     "test/small/one-fled-one-fell.test.ts": 24,
     "test/small/one-lens-on.test.ts": 169,
     "test/small/one-lifecycle.test.ts": 21,
-    "test/small/one-light.test.ts": 685,
+    "test/small/one-light.test.ts": 376,
     "test/small/one-map-row.test.ts": 182,
     "test/small/one-menu.test.ts": 175,
     "test/small/one-of-a-band.test.ts": 128,
@@ -1483,7 +1483,7 @@
     "test/small/trend.test.ts": 10,
     "test/small/tribute-named.test.ts": 139,
     "test/small/tried-again-grown.test.ts": 199,
-    "test/small/trouble-brought-up.test.ts": 765,
+    "test/small/trouble-brought-up.test.ts": 851,
     "test/small/turn-attribution.test.ts": 2,
     "test/small/turns-beside.test.ts": 3,
     "test/small/tv-heard.test.ts": 49,
@@ -1575,7 +1575,7 @@
     "test/small/yard.test.ts": 719,
     "test/small/zx-depth-said.test.ts": 9,
     "test/small/zx-light.test.ts": 105,
-    "test/small/lit-foe-answers.test.ts": 1235,
-    "test/small/light-on-the-way.test.ts": 1848
+    "test/small/lit-foe-answers.test.ts": 738,
+    "test/small/light-on-the-way.test.ts": 687
   }
 }

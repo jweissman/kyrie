@@ -1,4 +1,7 @@
 import { describe, expect, it } from 'bun:test';
+import { AimSaid } from '../../src/presentation/aim-said';
+import { PlayerView } from '../../src/presentation/player-view';
+import { Succession } from '../../src/presentation/succession';
 import { ToldLines } from '../../src/presentation/told-lines';
 import { Tiny } from '../support/tiny';
 
@@ -31,6 +34,9 @@ class Troubled {
   static knows(t: Tiny): string[] {
     return ['mill', 'hut'].filter(x => t.campaign.world.related('knows', 'party').some(r => r.args[1] === `t__${x}_told`));
   }
+  static lit(t: Tiny): Promise<Tiny> {
+    return t.perform(PlayerView.choices(t.campaign).find(c => c.choice.name === 'Light the post')!.choice.id);
+  }
   static rows(t: Tiny): string[] { return t.glance.acts.map(a => a.label); }
 }
 
@@ -62,7 +68,8 @@ describe('a trouble somebody knows of', () => {
     expect(told.filter(x => !unsaid.has(x) && x.includes('Ned')))
       .toEqual(['Ned calls you over from the door.', '‘Nobody grinds at the mill,’ says Ned.']);
   });
-  // It is what the page offers to take up while the company is in the town that told it, and its own errand after.
+  // It is what the page offers to take up in the town that told it, till the company has gone on from that page; and
+  // its own errand after.
   it('is offered before the company\'s own errand in the town that told it, and after it once gone from there', async () => {
     const t = await Troubled.start(`Person gil "Gil" at hut { Role "a carter". Peaceable. }
       Initially Assert expects(gil, party).
@@ -74,6 +81,31 @@ describe('a trouble somebody knows of', () => {
     // The road is the way to the mill, and going by it takes that up (HeldWay): let go of, it is the errand's turn.
     await t.play('To the road');
     expect(t.follow().glance.acts.map(a => a.label)).toContain('Set out to carry the bread to Gil');
+  });
+  // Called to from a door about a green lamp, with a sister to find and a hurt man to bring home, a company was told
+  // "An aim you hold: Go out to Randal about the green lamp" as he was brought in, and had the row to take it up in
+  // every room after, down to the stair the sister was lost beyond (impatient-presser-v3-14, P88 to P158; OR-13688).
+  it('is no aim held till it is taken up: not said as one, nor offered again once gone by', async () => {
+    const t = await Troubled.start(`Person gil "Gil" at hut { Role "a carter". Peaceable. }
+      Initially Assert expects(gil, party). Relation lit(place).
+      Objective bread when expects(gil, party) toward hut "Carry the bread to Gil.".
+      Objective post when not lit(green) until lit(green) toward green "Light the post on the green.".
+      Action light "Light the post" at green { Requires not lit(green). Time 1. On success { Assert lit(green). } Result "It burns.". }`);
+    await t.follow('post').play('To the green');
+    expect([Troubled.knows(t), Troubled.rows(t).some(r => r.includes('the grinding'))]).toEqual([['mill'], false]);
+    await Troubled.lit(t);
+    expect([t.glance.next?.aim, t.glance.next && AimSaid.pulls(t.glance.next)])
+      .toEqual(['t__bread', 'An aim you hold: Carry the bread to Gil.']);
+    // And with no other aim held, it is a thing known, and where it leads.
+    const alone = { ...t.screen, aims: t.screen.aims!.filter(a => a.unasked) };
+    expect(Succession.of(t.campaign, alone, { feedback: { closed: 't__post' }, event: { action: '' } } as never))
+      .toEqual({ kind: 'lead', text: 'Nobody grinds at the mill.', command: 'travel:t__mill', label: 'To the mill' });
+    // Offered as the aim followed is met, in the town that told it; gone by there, it is not offered again.
+    expect(Troubled.rows(t)).toContain('Set out to the mill about the grinding');
+    const after: string[][] = [];
+    for (const step of ['To the shrine', 'To the green', 'To the road']) { after.push(Troubled.rows(await t.play(step))); }
+    expect(after[0]).toContain('Set out to carry the bread to Gil');
+    expect(after.flat().filter(r => r.includes('the grinding'))).toEqual([]);
   });
   it('is said where they are too, and once', async () => {
     const t = await Troubled.start('', 'shrine');

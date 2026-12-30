@@ -14,7 +14,7 @@ export class AimSaid {
   static of(screen: Screen, glanced?: string): Said | undefined {
     const followed = screen.elapsed ? screen.aims?.find(a => a.followed)?.text : undefined;
     const held = screen.aims?.some(a => a.followed);
-    const offered = held ? undefined : screen.aims?.find(a => a.own) ?? screen.aims?.[0];
+    const offered = held ? undefined : screen.aims?.find(a => a.own) ?? screen.aims?.find(a => !a.unasked);
     if (followed) { return { text: followed, followed: true }; }
     if (offered) { return { text: this.title(offered.text), followed: false, offered: offered.id }; }
     return glanced ? { text: glanced, followed: false } : undefined;

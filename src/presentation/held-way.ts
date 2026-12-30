@@ -54,6 +54,7 @@ export class HeldWay {
   // takes an aim up, never the same way gone by with no page between (a leg of a journey, a line of a script).
   static led(page: GlancePage, pull: Promoted | undefined): void {
     const shown = LedUnchosen.remembered(page.campaign), { aim, command } = pull ?? {};
+    if (shown && aim && shown.shown.has(LedUnchosen.key(pull!))) { shown.offers = aim; }
     if (shown && aim && command && this.going(pull!)) { shown.way = { command, aim }; }
   }
 }

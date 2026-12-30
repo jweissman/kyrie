@@ -74,7 +74,8 @@ export class GroundRules {
   // through a site, the room not yet seen (SiteRest.unseen, OR-13521).
   private static aim(at: GroundsAt, c: Claim): Made | undefined {
     const aims = at.screen.aims ?? [], own = aims.find(a => a.followed) ?? aims.find(a => a.own);
-    const aim = own ?? aims.find(a => Undertakings.about(at.campaign, a, at.screen.place.id)) ?? aims[0];
+    const aim = own ?? aims.find(a => Undertakings.about(at.campaign, a, at.screen.place.id))
+      ?? aims.find(a => !a.unasked) ?? aims[0];
     const to = c.continues && c.exit ? at.screen.exits.find(e => e.id === c.exit)?.destination.id : undefined;
     const unseen = to && AimLeading.at(at.campaign, at.screen)?.source === 'deeper'
       ? SiteRest.unseen(at, at.screen.place.id, to) : undefined;
@@ -123,8 +124,12 @@ export class GroundRules {
     // The one that names the way's own place before any other held: the arch to a hall to be swept had been said to be
     // for a wolf (OR-13016).
     const aims = at.screen.aims ?? [], aim = (c.subject ? this.aimFor(at, c.subject) : undefined)
-      ?? aims.find(a => to && a.places?.some(p => to.includes(p))) ?? aims.find(a => !a.followed);
-    return aim && { source: 'memory', signal: 'latent', said: `an aim you hold: ${aim.text}` };
+      ?? aims.find(a => to && a.places?.some(p => to.includes(p))) ?? aims.find(a => !a.followed && !a.unasked);
+    return aim && { source: 'memory', signal: 'latent', said: this.holding(aim) };
+  }
+  // An aim held is said as one; what the company was only told of unasked, and has not taken up, as that (OR-13688).
+  private static holding({ text, unasked }: { text: string; unasked?: true }): string {
+    return `${unasked ? 'you were told of it' : 'an aim you hold'}: ${text}`;
   }
   private static learnt(at: GroundsAt, c: Claim, whys: readonly Why[]): Made | undefined {
     const op = this.op(at, c.command ?? c.choice);
@@ -206,7 +211,7 @@ export class GroundRules {
     // An answer to what the one spoken with has just asked the company: its own words, put because it was asked.
     if (who && this.knowing(at).asks(who)) { return { source: 'testimony', signal: 'immediate', said: `${name} asked you`, from: name }; }
     const aim = who ? this.aimFor(at, who) : undefined;
-    if (aim) { return { source: 'inference', signal: 'inferred', said: `an aim you hold: ${aim.text}` }; }
+    if (aim) { return { source: 'inference', signal: 'inferred', said: this.holding(aim) }; }
     // A question anyone may put to whoever is before them, though what it would tell is the engine's to know (a hook,
     // offered for the company's not knowing it, among them): no more than may. Whether its words name more than the
     // company has met is GroundWords's, in the census and strict modes.
@@ -262,7 +267,7 @@ export class GroundRules {
     return { source: (s && by[s]) ?? 'background' };
   }
   // An aim the company holds that names someone (by id: ProcessView.about, its toward or its words).
-  static aimFor(at: GroundsAt, who: string): { text: string } | undefined {
+  static aimFor(at: GroundsAt, who: string): { text: string; unasked?: true } | undefined {
     const o = Undertakings.held(at.campaign).find(x => Processes.of(at.campaign, x).about.has(who));
     return o && (at.screen.aims?.find(a => a.id === o.id) ?? { text: o.text });
   }

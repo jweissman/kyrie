@@ -7,7 +7,7 @@ import { PlayerView } from './player-view'; import { PlayerFrame } from './playe
 import { Sentences } from './sentences';
 import type { Told } from './narrator';
 import { Undertakings } from './undertakings';
-import { SeenThrough } from './seen-through';
+import { SeenThrough } from './seen-through'; import { SetAsideWaits } from './set-aside-waits';
 import { CompanyRecall } from './company-recall';
 
 // What pulls once an aim followed is seen through (M21's playability list, PL-06; the lead's ruling, 13 November:
@@ -94,11 +94,15 @@ export class Succession {
   // through, a site something known leads to comes before another of the town's jobs, so that the first hour bends
   // toward one larger place (round 12's T24-18: after each job it moved on to the next notice, and then nothing).
   private static lead(campaign: CampaignView, screen: Screen): Successor | undefined {
-    const aim = screen.aims?.find(a => !a.followed);
+    // Never what it was only told of unasked, which it holds no aim of (DR-541, OR-13688): that is a thing known, and
+    // where it leads is said as any such is (known).
+    const aim = screen.aims?.find(a => !a.followed && !a.unasked);
     const larger = SeenThrough.of(campaign).length >= 2 ? this.known(campaign, screen, true) : undefined;
     if (larger) { return larger; }
     const lesson = this.lesson(campaign, screen);
     if (lesson) { return lesson; }
+    // Nor over again the one set aside, which the page says waits, and for what (SetAsideWaits).
+    if (aim && aim.id === SetAsideWaits.of(campaign, screen)) { return undefined; }
     if (aim) { return { kind: 'lead', text: Sentences.first(aim.text), aim: aim.id }; }
     return this.known(campaign, screen, false) ?? this.telling(campaign, screen) ?? this.site(campaign, screen);
   }

@@ -163,7 +163,7 @@ export class RowDepth {
     // An aim's words are said once, by the first colour that says them: the brothers' errand had been said whole three
     // times over one row ("Your aim: …", "To gain: an errand for Clovis: …", "To learn: an aim you hold: …"; OR-12978).
     return why.map((w, i) => {
-      const aim = /^(?:an errand for [^:]+|an aim you hold): (.+)$/.exec(w.said)?.[1];
+      const aim = /^(?:an errand for [^:]+|an aim you hold|you were told of it): (.+)$/.exec(w.said)?.[1];
       return aim && why.slice(0, i).some(o => o.said.includes(aim))
         ? { ...w, said: w.said.slice(0, -aim.length - 2) } : w;
     });
