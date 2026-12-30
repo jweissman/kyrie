@@ -1213,9 +1213,10 @@ Feature: Testing instruments
     In: the typecheck by parts
     Test: says every error a change makes in the parts above, and again until it is mended
     Status: closed (30 Dec, inner-loop-1230): six parts, each package's sources one by itself (scripts/typecheck.ts), the
-      page with the sources and no longer checked apart. With nothing kept 22 to 27 s and 2.4 to 2.5 GB, where the root
-      and the page were 21 s and 3.5 GB by tsgo, 199 s and 3.6 GB by tsc. With nine breaches written in, both said the
-      same 2,768 errors in 906 files. Not mended: a public member added to Campaign is the whole again, 26 s and 2.6 GB
+      page with the sources and no longer checked apart. With nothing kept 22 to 27 s and 2.3 to 2.8 GB from run to run,
+      so over the 2.5 asked in some, where the root and the page were 21 s and 3.5 GB by tsgo, 199 s and 3.6 GB by
+      tsc. With nine breaches written in, both said the same 2,768 errors in 906 files. Not mended: a public member
+      added to Campaign is the whole again, 26 s and 2.6 GB
     When: M22-beta, Instruments
 
   @OR-13823 @P1 @requirement

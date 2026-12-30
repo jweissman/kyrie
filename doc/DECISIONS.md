@@ -4609,7 +4609,7 @@ The owner, 30 December: "I just keep thinking `tsc` should take tens of seconds,
 can be taken back:
 
 - **Each part reads those beneath it by their declarations:** the packages, the sources with the page, the tools, and the
-  specs in two. The whole with nothing kept is 22 to 27 s and 2.5 GB, where tsc took 199 s and 3.6 GB.
+  specs in two. The whole with nothing kept is 22 to 27 s and 2.3 to 2.8 GB, where tsc took 199 s and 3.6 GB.
 - **One script writes the parts,** from the files as they are. A package is found by its folder: no folder of types in it,
   no export of them, no project of its own to keep.
 - **`bun run typecheck` is that, by tsgo.** The night checks the whole at once by tsc (`typecheck:tsc`), which is also
