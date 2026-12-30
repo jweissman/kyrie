@@ -24,7 +24,7 @@ export class PlaceLint {
     } catch (e) { return [...none, this.said(path, (e as Error).message)]; }
   }
   private static counted(path: string, template: string, places: PlaceTemplates): Finding[] {
-    const { keys, fell, why } = PlaceCensus.of(places, template, PlaceCensus.most);
+    const { keys, fell, why } = PlaceCensus.of(places, template, {}, PlaceCensus.most);
     if (!fell.length) { return []; }
     const over = fell.length > PlaceCensus.most;
     return [this.said(path, `${template} falls to its plain shape ${fell.length} times in ${keys} (${fell.join(', ')}):`

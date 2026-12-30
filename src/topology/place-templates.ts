@@ -70,7 +70,13 @@ export class PlaceTemplates {
     if (drawn) { return drawn; }
     throw new Error(`${template}, drawn by ${key} ${refused.length} times over: ${[...new Set(refused)].join(' | ')}`);
   }
-  private tried(key: string, template: string, drawing: Drawing) {
+  // As a life has it, where it has a plain shape; else as its author does.
+  shown(key: string, template: string, drawing: Drawing = {}): PlaceDrawn {
+    return this.plains.has(template) ? this.draw(key, template, drawing) : this.strict(key, template, drawing);
+  }
+  // A place drawn, if any draw of it will do, and why each before it would not.
+  tried(key: string, template: string, drawing: Drawing):
+    { drawn?: PlaceDrawn; refused: string[]; told: Record<string, DeemValue> } {
     const refused: string[] = [];
     let told: Record<string, DeemValue> = {};
     while (refused.length < PlaceTemplates.tries) {

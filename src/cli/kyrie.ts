@@ -91,6 +91,7 @@ export class KyrieCli {
     '           bin/kyrie transcripts <campaign.json> --out <dir> [--seed s] <steps.json>... (journeys as the page told them)',
     '           bin/kyrie prose <campaign.json>          (a campaign\'s own words, each under its id)',
     '           bin/kyrie deem browse | sample <generator> <study> | show | compare | inspect | select | reject | replay',
+    '           bin/kyrie deem place <file.json> [<template>] [--keys a,b,c]  (a floor\'s shape, and what 200 keys draw)',
     '                (the Deem workbench: generated things drawn by seed, judged, the data revised, drawn again)',
     '           bin/kyrie voice show|moments|coverage|review|orsino | voice repeats <module dir> | handbook [--html <dir>] | lookbook [--html <dir>] [--watch [--port 8090]]',
     '           bin/kyrie stats [<adventure folder or id>]  (the corpus\'s counts and derived figures, or one adventure\'s',

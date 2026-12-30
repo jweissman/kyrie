@@ -14,7 +14,8 @@ describe('the ids of a drawn place', () => {
     const { graph } = places.strict('k', 'deep');
     const t = await Tiny.start([...graph.places.map(p => `Place ${p.id} "the ${p.id.replaceAll('_', ' ')}" is room.`),
       ...graph.ways.map(w => `Passage ${w.id} "a way" is path between ${w.a} and ${w.b}.`),
-      `Company party "You" of 1 at ${graph.entry}.`, 'Goal false.'].map(l => `  ${l}`).join('\n'), { horizon: ['probing'] });
+      `Company party "You" of 1 at ${graph.entry}.`, 'Goal false.']
+      .map(l => `  ${l}`).join('\n'), { horizon: ['probing'] });
     let here = graph.entry;
     for (const next of ['floor1_wing', 'floor1_wing_dead_end', 'floor2', 'floor2_wing', 'floor2_wing_left']) {
       await t.perform(`go(t__${here}__${next},t__${next})`);

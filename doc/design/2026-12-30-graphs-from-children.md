@@ -90,6 +90,28 @@ it is come in by and where it goes on from.
            "plain": "=gate('stairs', path(place('stair'), place('hall'), behind('hidden', place('leader'), place('cache'))), 'barred')" }
 ```
 
+## To see one
+
+`bin/kyrie deem place <file.json> [<template>] [--keys a,b,c] [--given name=value]` prints what each key draws, side by
+side, and what 200 keys come to. `*` is where it is come into.
+
+```
+b: rooms 7, ways round 0, dead ends 3
+
+[*antechamber]-----[ guard_room ]-----[   crack    ]
+      |
+[    king    ]-----[   chapel   ]--?--[ reliquary  ]
+      ?
+[   cache    ]
+
+200 keys: 200 drawn at the first asking, 0 after more, 0 never
+```
+
+This is [the king's grave](../authoring/examples/kings-grave.json), written so that no draw of it is ever refused for its
+size. **Bounds are met by what is drawn, not by drawing again:** its four rooms are always there, and beside them one
+wing, which has two rooms or four. A wing two deep has from one room to twelve, and most
+draws of a floor of 6 to 9 rooms are then refused.
+
 ## What holds of every draw
 
 A draw that breaks one of these is refused and drawn again, up to 24 times; then a life has the plain shape, and an author

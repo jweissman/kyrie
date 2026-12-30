@@ -595,7 +595,8 @@ That makes a new template group the cheapest way to add variation to every world
 or template, `bin/kyrie lint <file>.kyrt` (it tells a line that is not Kyr where it stands), `bin/kyrie world <seed>`
 (it compiles every template; a mistake fails here), then `bin/kyrie play --world <seed> --as human/thief/Wat "<label>"
 zzqqxx` to see it offered (an unmatched label lists every choice). `bin/kyrie deem browse|sample|compare` is the Deem
-workbench.
+workbench. **The shape of a place** is a template too, in the words of
+[Graphs from children](../design/2026-12-30-graphs-from-children.md); `bin/kyrie deem place <file.json>` prints one.
 
 **Who can be hired in a first town** (DR-487). `data/generation/scenes/travellers.kyrt` holds somebody of each calling,
 written only where the town has nobody of it. A person of the town who would come along says so in their own section

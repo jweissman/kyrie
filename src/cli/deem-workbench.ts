@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { KyrTemplates } from '../world/kyr-template';
+import { PlaceTool } from './place-tool';
 import { WorkbenchSources } from './workbench-sources';
 import { WorkbenchStudy } from './workbench-study';
 
@@ -14,11 +15,13 @@ import { WorkbenchStudy } from './workbench-study';
 //   bin/kyrie deem inspect <study> <n> [field]
 //   bin/kyrie deem select|reject <study> <n> "why"
 //   bin/kyrie deem replay <study> [--write]
+//   bin/kyrie deem place <file.json> [<template>] [--keys a,b,c]   a place its shape is drawn for (PlaceTool)
 export class DeemWorkbench {
   static readonly usage = ['bin/kyrie deem browse                          (every generator, and whether it runs alone)',
     'bin/kyrie deem sample <generator> <study> [--n 50] [--seed bench] [--given name=value ...]',
     'bin/kyrie deem show <study> [n] | compare <study> [other] | inspect <study> <n> [field]',
-    'bin/kyrie deem select|reject <study> <n> "why" | replay <study> [--write]'].join('\n');
+    'bin/kyrie deem select|reject <study> <n> "why" | replay <study> [--write]',
+    PlaceTool.usage].join('\n');
   static main(args: string[], say: (line: string) => void = console.log): number {
     const [verb, ...rest] = args, valued = ['--n', '--seed', '--given'];
     const words = rest.filter((a, i) => !a.startsWith('--') && !valued.includes(rest[i - 1] ?? ''));
@@ -31,11 +34,13 @@ export class DeemWorkbench {
         case 'inspect': return this.inspect(words[0]!, words[1]!, words[2]);
         case 'select': case 'reject': return this.judge(words[0]!, words[1]!, verb, words.slice(2).join(' '));
         case 'replay': return this.replay(words[0]!, rest.includes('--write'));
+        case 'place': return PlaceTool.lines(rest, process.stdout.columns || 120);
         default: return [this.usage];
       }
     })();
     for (const line of lines) { say(line); }
-    return verb && ['browse', 'sample', 'show', 'compare', 'inspect', 'select', 'reject', 'replay'].includes(verb) ? 0 : 1;
+    return verb && ['browse', 'sample', 'show', 'compare', 'inspect', 'select', 'reject', 'replay', 'place']
+      .includes(verb) ? 0 : 1;
   }
   static flag(rest: string[], name: string): string | undefined {
     const i = rest.indexOf(`--${name}`);

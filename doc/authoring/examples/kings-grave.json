@@ -1,0 +1,18 @@
+{
+  "about": "The king's grave of the first dungeon's plan, as an example of a floor of 6 to 9 rooms that every key draws (doc/design/2026-12-30-graphs-from-children.md; bin/kyrie deem place). Its size is held by what is drawn, and not by drawing again: one wing is drawn, of two rooms or four, and all else is always there. The way down is the crack behind the guard-room, and nobody comes to it but past the guard; what the king was given lies hidden behind him.",
+  "tables": {
+    "laidBeside": { "groups": { "king": ["chapel", "court", "cloister"] } }
+  },
+  "templates": {
+    "chapel": { "__no_id": true, "shape": "=behind('hidden', place('chapel'), place('reliquary'))" },
+    "court": { "__no_id": true, "shape": "=split(place('court'), [place('recess'), place('recess')], place('ossuary'))" },
+    "cloister": { "__no_id": true, "_chapel": "=gen(chapel)", "shape": "=hub(place('cloister'), place('recess'), #_chapel.shape)" },
+    "kings_grave": {
+      "__no_id": true,
+      "_kind": "=lookup(laidBeside, 'king')",
+      "_wing": "=gen(#_kind)",
+      "shape": "=gate('shaft', rooms(6, 9, kept('cache', past('guard_room', path(hub(place('antechamber'), path(behind('hidden', place('king'), place('cache')), at('wing', #_wing.shape))), place('guard_room'), place('crack')))), 'cache'))",
+      "plain": "=gate('shaft', path(hub(place('antechamber'), behind('hidden', place('king'), place('cache'))), place('guard_room'), place('crack')))"
+    }
+  }
+}

@@ -38,8 +38,14 @@ export class PlaceInheriting {
   // The words an expression may name a template by: its own, those of its template's keys that it asks for, and those
   // held by the tables any of them reads. A group's name is no template's, though one be called the same.
   private static said(text: string, props: Record<string, unknown>, tables: Tables): Set<string> {
-    const asked = Object.entries(props).filter(([k, v]) => this.worked(v) && text.includes(`#${this.bare(k)}`));
-    const said = this.words([text.replace(/#\w+/g, ' '), ...asked.map(([, v]) => v)].join(' '));
+    const asked = new Set([text]), own = new Map(Object.entries(props).map(([k, v]) => [this.bare(k), v]));
+    for (const one of asked) {
+      for (const [, key] of one.matchAll(/#(\w+)/g)) {
+        const value = own.get(key!);
+        if (this.worked(value)) { asked.add(value); }
+      }
+    }
+    const said = this.words([...asked].join(' ').replace(/#\w+/g, ' '));
     const read = [...said].filter(t => Object.hasOwn(tables, t)).map(t => tables[t]!.groups);
     for (const group of read.flatMap(Object.keys)) { said.delete(group); }
     return new Set([...said, ...read.flatMap(g => [...this.words(JSON.stringify(Object.values(g)))])]);

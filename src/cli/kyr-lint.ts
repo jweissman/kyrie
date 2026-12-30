@@ -178,7 +178,10 @@ export class KyrLint {
   static async run(paths: string[]) {
     const results: Record<string, Finding[]> = paths.length ? {} : this.repository();
     for (const path of paths.length ? paths : this.campaigns()) {
-      if (/\.kyrt$|^data\/generation\/.*\.json$/.test(path)) { results[path] = this.template(path); continue; }
+      if (/\.kyrt$|^(data\/generation|doc\/authoring\/examples)\/.*\.json$/.test(path)) {
+        results[path] = this.template(path);
+        continue;
+      }
       try { results[path] = await this.campaign(path); }
       catch (e) {
         results[path] = [{ level: 'error', check: 'load', where: path, message: (e instanceof Error ? e.message : String(e)).slice(0, 800) }];
