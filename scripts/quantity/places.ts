@@ -22,6 +22,9 @@ export class QuantityPlaces {
       below: { minutes: 0, fights: 0 } };
   }
   static below(c: Campaign, at: string): boolean { return !!this.place(c, at)?.endsWith(':below'); }
+  // Which side of the ground a move is made on, as the outings count their routine: the crypt under a village's church
+  // is below, as its deep is (OR-13588).
+  static side(c: Campaign, at: string): 'below' | 'above' { return this.below(c, at) ? 'below' : 'above'; }
   // The combat place a place is in (its site, or the ground under its town), if any.
   static place(c: Campaign, at: string): string | undefined {
     const up = Spatial.ancestry(EntityIndex.of(c.module.entities).byId, at);

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import type { PlaySession } from '../../src/session/play-session';
 import type { Delver } from '../../scripts/quantity/descending';
+import { QuantityPlaces } from '../../scripts/quantity/places';
 import { QuantityWay } from '../../scripts/quantity/way';
 import { Tiny } from '../support/tiny';
 
@@ -10,9 +11,9 @@ const country = `
   Place town "Lakeland" is settlement.
   Place green "the green" is room within town outdoors.
   Place church "the church" is room within town indoors.
-  Place crypt "the crypt" is room within town underground.
-  Place vault "the vault" is room within town underground.
-  Place stair "the stair" is room within town underground.
+  Place crypt "the crypt" is room within town underground 1 down.
+  Place vault "the vault" is room within town underground 1 down.
+  Place stair "the stair" is room within town underground 1 down.
   Relation secured(place).
   Passage lych "the church door" is doorway between green and church.
   Passage steps "the steps" is stair between church and crypt.
@@ -37,4 +38,9 @@ describe('the outings\' way over ground they know', () => {
     const down = await walk('t__stair');
     expect([down.at(-1), down.length < 4, t.where()]).toEqual(['travel:t__stair', true, 't__stair']);
   }, 30000);
+  it('counts the crypt under the church as below, and the church above', async () => {
+    const t = await Tiny.start(country, { horizon: [] }), side = (at: string) => QuantityPlaces.side(t.campaign, at);
+    expect([side('t__green'), side('t__church')]).toEqual(['above', 'above']);
+    expect([side('t__crypt'), side('t__stair')]).toEqual(['below', 'below']);
+  });
 });

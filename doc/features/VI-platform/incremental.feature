@@ -2196,6 +2196,9 @@ Feature: Incremental computation
   @OR-13588 @P3 @requirement
   Scenario: The world gate's five outings go where a life of the village goes
     Wanted: Five outings, the veteran's staging and the fights off the dungeon are read at the town's old way down (region__s1_ud), where the village's lives go first to the crypt under its church (region__s1_crypt), so that several of the gate's numbers are of a dungeon met second | the close of the revision, 29 December
-    How: expeditions.ts and staging.ts read the mouths as leads.ts now does (QuantityLeads.mouths)
-    Status: open (29 Dec)
+    Spec: test/small/outings-walk.test.ts
+    In: the outings' way over ground they know
+    Test: counts the crypt under the church as below, and the church above
+    Status: closed (30 Dec, r6-1230): the outings clear the crypt first (OR-12263), and what is done there is counted as
+      done below (QuantityPlaces.side)
     When: M22-gamma, Instruments

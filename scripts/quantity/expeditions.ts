@@ -416,11 +416,11 @@ export class QuantityExpeditions {
   private static async act(s: PlaySession, id?: string): Promise<CampaignEvent | undefined> {
     if (!id) { return undefined; }
     try {
-      const below = this.here(s).startsWith('region__s1_ud'), from = s.campaign.history.length;
+      const on = QuantityPlaces.side(s.campaign, this.here(s)), from = s.campaign.history.length;
       const f = QuantityTrace.forecast(s, id), event = await Played.leg(s, id, b => Promise.resolve(this.fight(b)));
       QuantityTrace.said(s, id, f); this.pressed[this.kind(id)]++;
       for (const e of s.campaign.history.slice(from)) {
-        if (['traversal', 'administration'].includes(this.kind(e.action))) { this.tally[below ? 'below' : 'above']++; }
+        if (['traversal', 'administration'].includes(this.kind(e.action))) { this.tally[on]++; }
       }
       // Whoever goes along and asks a favour is answered (OR-11135): left, the first hand taken on died of his bite.
       await FavourAsked.put(s.campaign.history.slice(from), () => this.ids(s), x => this.act(s, x));
