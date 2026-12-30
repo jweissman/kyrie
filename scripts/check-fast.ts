@@ -1,17 +1,14 @@
 // The fast check's parts at once (the inner loop, the owner, 13 December: "keep moving forward on perf and inner-loop
-// work"): the haystack, both typechecks, the lint and the ultrafast specs share nothing, and run one after another
-// they took 14 s (the typechecks 7.2 of it); at once, as long as the longest. Each part's output is kept and printed
-// whole, in the parts' order, for a part that failed; the exit status is the first failed part's, as before.
-// In a slot of this machine's (heavy.sh, 5 GB) the root's typecheck goes first and alone: all at once they had come to
-// 4.94 GB of it (30 December), and a tree with nothing kept is 4 GB by itself. It is 2.5 s after an edit (OR-13820).
+// work"): the haystack, the typecheck, the lint and the ultrafast specs share nothing, and run one after another they
+// took 14 s (the typecheck 7.2 of it); at once, as long as the longest. Each part's output is kept and printed whole,
+// in the parts' order, for a part that failed; the exit status is the first failed part's, as before.
+// In a slot of this machine's (heavy.sh, 5 GB) the typecheck goes first and alone: with nothing kept it is 2.6 GB by
+// itself, and after an edit most often a second or two (typecheck.ts).
 //   bun scripts/check-fast.ts      (run by `bun run check:fast:run`, under scripts/machine/heavy.sh)
-import { TypecheckFast } from './typecheck-fast';
-
 export class CheckFast {
   static readonly parts: [string, string[]][] = [
-    ['typecheck', TypecheckFast.command('root')],
+    ['typecheck', ['bun', 'scripts/typecheck.ts']],
     ['haystack', ['bun', 'run', 'haystack']],
-    ['typecheck web', TypecheckFast.command('web')],
     ['lint', ['bun', 'run', 'lint:fast']],
     ['ultrafast', ['bun', 'run', 'test:ultrafast']],
   ];

@@ -160,7 +160,7 @@ export class ReaderKeys {
     if (key === 'Escape' || key === 'Backspace') { this.app.back(); return true; }
     return key.toLowerCase() !== 't' && key.length === 1 && this.letter(key.toLowerCase());
   }
-  private letter(key: string): boolean {
+  letter(key: string): boolean {
     const app = this.app;
     if (key === 't' && app.state.frame?.combat) { app.auto(); return true; }
     // In the Spectrum a letter is what its page of keys says it is, and any other does nothing (OR-11918): M is its

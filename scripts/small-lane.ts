@@ -27,7 +27,8 @@ export class SmallLane {
   // Those that read every file of a kind, so that any edit may break them and no list of what changed names them: run
   // each time, a second of the ledger between them. A read of words unclassed had passed the push and stood on main for
   // the night (place-rest, 30 December).
-  static readonly watchers = ['engine-word-reads', 'no-flash', 'doc-links'].map(name => `test/small/${name}.test.ts`);
+  static readonly watchers = ['engine-word-reads', 'no-flash', 'doc-links', 'rules-apart']
+    .map(name => `test/small/${name}.test.ts`);
   static specs(): string[] {
     const quarantine = JSON.parse(readFileSync('test/quarantine.json', 'utf8')) as { files: object };
     const held = new Set(Object.keys(quarantine.files));

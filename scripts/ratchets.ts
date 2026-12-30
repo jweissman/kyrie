@@ -13,6 +13,7 @@ import { PresenterReads } from './presenter-reads';
 import { PlayerContract } from './player-contract';
 import { EngineWordReads } from './engine-word-reads';
 import { Layers } from './layers';
+import { RulesApart } from './rules-apart';
 import { Cycles } from './cycles';
 import { RatchetEdges } from './ratchet-edges';
 import { QualityBaseline } from './quality/baseline';
@@ -79,6 +80,8 @@ if (import.meta.main) {
       ...Ratchets.falling('kyr-writers.files', writers.files),
       ...KyrModern.improvements(KyrModern.counted(KyrCensus.run())),
       ...Ratchets.falling('layers', RatchetEdges.measure(Ratchets.group('layers'), Layers.edges())),
+      ...Ratchets.falling('rules-apart', RatchetEdges.measure(Ratchets.group('rules-apart'), RulesApart.beside())),
+      ...Ratchets.falling('rules-named', RulesApart.count()),
       ...Ratchets.falling('cycles', RatchetEdges.measure(Ratchets.group('cycles'), Cycles.edges())),
       ...Ratchets.falling('generated-kyr', GeneratedKyr.readBack()),
       ...Ratchets.falling('script-kyr', ScriptKyr.census()),

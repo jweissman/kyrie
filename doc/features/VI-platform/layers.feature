@@ -2050,6 +2050,8 @@ Feature: Architecture and layers
       (asks/2026-12-30-packages-further.md; DR-636)
     How: the lint first, so that no import back can be added; the clock, the record and the topology are not its own;
       acceptance: test:combat's fights run from the package alone
+    Note: The lint is in (30 Dec, scripts/rules-apart.ts, test/small/rules-apart): 138 files, 55 of them beside src/rules,
+      kept by name and only falling, none of the campaign, the world or the player
     Status: open (30 Dec)
     When: M22-gamma, Instruments
 
@@ -2061,6 +2063,9 @@ Feature: Architecture and layers
     How: 68 of the campaign's 178 files name the rules and 43 use them by value, most by what a creature is (model,
       creature-store, creature, content); the count is a ratchet that only falls, and that knot is first. OR-8471 and
       OR-10785 as before (DR-247)
+    Note: The ratchet is in (30 Dec, ratchets.json: rules-named). The knot is read in
+      doc/design/2026-12-30-a-world-with-no-rules.md: such a world is lived in and replayed by the runtime as it is, with
+      three functions replaced from outside
     Status: open (30 Dec)
     When: M22-gamma, Instruments
 

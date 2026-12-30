@@ -15,7 +15,7 @@ export class CommandRecord {
   readonly history: CampaignEvent[];
   // host: how an act is keyed for its draws (Campaign.actKey: undefined, where it is no act of the world as it stands).
   // crossing: whether the command under way is a later leg of a journey (JourneyLeg), its last entry so marked.
-  constructor(private readonly host: { actKey(action: string): string | undefined;
+  constructor(readonly host: { actKey(action: string): string | undefined;
     readonly crossing?: { readonly onward: boolean } }, readonly entries: CampaignEvent[] = []) {
     this.history = [...entries];
   }

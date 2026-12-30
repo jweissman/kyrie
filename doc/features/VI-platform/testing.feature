@@ -1183,13 +1183,12 @@ Feature: Testing instruments
   Scenario: The typecheck of the inner loop checks what changed, and keeps what it found
     Wanted: The whole program was checked afresh whatever had been touched, 3.4 GB and 11 to 19 s for the root, and
       check:fast came to 4.94 GB of its slot's 5 | the owner, 30 December (asks/2026-12-30-inner-loop.md, DR-640)
-    Spec: test/typecheck-fast.test.ts
-    In: the typecheck of what changed
-    Test: says an error where a change to another file makes one, and again until it is mended
-    Status: closed (30 Dec, inner-loop-1230): tsgo's record and declarations kept in node_modules/.cache/tsc
-      (scripts/typecheck-fast.ts), and in a slot the root goes first, alone. After an edit to a body, Campaign's or a
-      spec's, 1.6 GB and 2.5 s; check:fast 2.2 GB. A declaration many read changed is 3.4 GB, a tree with nothing
-      kept 4.0
+    Spec: test/typecheck.test.ts
+    In: the typecheck by parts
+    Test: checks nothing again where nothing changed, and a change of a body where it was made alone
+    Status: closed (30 Dec, inner-loop-1230): tsgo's record and declarations kept in node_modules/.cache/tsc, part by
+      part since OR-13822 (scripts/typecheck.ts). Nothing changed is under a second; a body edited, Campaign's or a
+      spec's, one to two seconds and 0.8 GB
     When: M22-beta, Instruments
 
   @OR-13821 @P2 @requirement
@@ -1210,7 +1209,13 @@ Feature: Testing instruments
       2.5, the scripts 0.8 for 2.2, the whole of test/ 2.3 for 3.3; the language alone made no difference. Not clean yet:
       those runs left errors where a text's shape was not listed. Acceptance: no part over 2.5 GB with nothing kept, the
       errors of a whole check and of the parts the same with breaches written in | the owner, 30 December (DR-640)
-    Status: open (30 Dec)
+    Spec: test/typecheck.test.ts
+    In: the typecheck by parts
+    Test: says every error a change makes in the parts above, and again until it is mended
+    Status: closed (30 Dec, inner-loop-1230): six parts, each package's sources one by itself (scripts/typecheck.ts), the
+      page with the sources and no longer checked apart. With nothing kept 22 to 27 s and 2.4 to 2.5 GB, where the root
+      and the page were 21 s and 3.5 GB by tsgo, 199 s and 3.6 GB by tsc. With nine breaches written in, both said the
+      same 2,768 errors in 906 files. Not mended: a public member added to Campaign is the whole again, 26 s and 2.6 GB
     When: M22-beta, Instruments
 
   @OR-13823 @P1 @requirement

@@ -153,7 +153,7 @@ export class PlaySession {
   static start(...a: Parameters<typeof PlaySession.starting>): Promise<PlaySession> {
     return Costs.timed('session', () => PlaySession.starting(...a), { id: a[0] });
   }
-  private static async starting(scenario: string, seed: string, source: BundleSource,
+  static async starting(scenario: string, seed: string, source: BundleSource,
     party?: CreatureGenerationContext[] | Assembly): Promise<PlaySession> {
     const at: Assembly = Array.isArray(party) ? { party } : party ?? {};
     return DangerSense.begun(new PlaySession(await Campaign.load(scenario, seed, source, at),

@@ -4603,6 +4603,25 @@ tempted to say that might be _too_ much testing". Measured first; the builder's 
 Source: [the ask](architecture/mission-22/beta/asks/2026-12-30-inner-loop.md). Adds to: DR-012, DR-247, DR-412, DR-521.
 Capability: VI-platform/testing.feature. Rows: OR-13820 to OR-13828, OR-13306.
 
+### DR-641 · The tree is typechecked by its parts, and a package brings nothing for it · 2026-12-30 · active
+
+The owner, 30 December: "I just keep thinking `tsc` should take tens of seconds, not minutes". The builder's calls, which
+can be taken back:
+
+- **Each part reads those beneath it by their declarations:** the packages, the sources with the page, the tools, and the
+  specs in two. The whole with nothing kept is 22 to 27 s and 2.5 GB, where tsc took 199 s and 3.6 GB.
+- **One script writes the parts,** from the files as they are. A package is found by its folder: no folder of types in it,
+  no export of them, no project of its own to keep.
+- **`bun run typecheck` is that, by tsgo.** The night checks the whole at once by tsc (`typecheck:tsc`), which is also
+  what would find an error the parts let by.
+- **No type is said through a private member,** nor one reached by its name in quotes from another file: a declaration
+  leaves it out, and the check would let an error there by. The check says so itself, and the member is opened.
+- **A public member added to a class everything reads is still the whole again.** The parts do not mend that; what would
+  is fewer files reading `Campaign`.
+
+Source: [the ask](architecture/mission-22/beta/asks/2026-12-30-packages-further.md). Adds to: DR-521, DR-636, DR-640.
+Capability: VI-platform/testing.feature. Rows: OR-13822, OR-13820, OR-13891, OR-13893.
+
 ### DR-645 · A fight left to the company drinks the potion it carries, once one of them is badly hurt · 2026-12-30 · active
 
 A turn fought for the company used up nothing that it carried, and neither did the fights its reckoning plays. So a

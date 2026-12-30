@@ -3194,7 +3194,6 @@
     "test/dancer.test.ts": 4800,
     "test/revise.test.ts": 3750,
     "test/floors-told.test.ts": 1500,
-    "test/typecheck-fast.test.ts": 1000,
     "test/name-asked.test.ts": 7600,
     "test/table-draws.test.ts": 6000,
     "test/village-under.test.ts": 1600,
@@ -3202,6 +3201,7 @@
     "test/heavy-memory.test.ts": 9000,
     "test/floor-plans.test.ts": 3600,
     "test/came-after.test.ts": 4500,
-    "test/year-uncut.test.ts": 6000
+    "test/year-uncut.test.ts": 6000,
+    "test/typecheck.test.ts": 6000
   }
 }

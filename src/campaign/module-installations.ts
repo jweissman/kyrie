@@ -58,7 +58,7 @@ export class ModuleInstallations {
   static prepare(...a: Parameters<typeof ModuleInstallations.prepared>) {
     return Costs.time('prepare', () => this.prepared(...a));
   }
-  private static populated(next: InstalledInstance, creatures: CreatureStore,
+  static populated(next: InstalledInstance, creatures: CreatureStore,
     current: Parameters<typeof Membership.live>[1], { part = false, prior, draft }: { part?: boolean;
       prior?: CampaignDefinition; draft?: ModuleDraft } = {}) {
     const had = new Set(Object.keys(current.inhabitants)), held = new Set(creatures.live.map(c => c.id));
@@ -257,7 +257,7 @@ export class ModuleInstallations {
     return [...prior.map(x => by.get(x.id) ?? x), ...added.filter(x => !had.has(x.id))];
   }
   // base.live: the world the installation joins, as it is (given, it is not built again from every fact).
-  private static prepared(base: (CampaignInstance & { live?: World }) | undefined, draft: ModuleDraft, elapsed: number,
+  static prepared(base: (CampaignInstance & { live?: World }) | undefined, draft: ModuleDraft, elapsed: number,
     checked = true): InstalledInstance {
     // A draft is made for the one installation, and is the installation's own to change; a part's, its header taken
     // out again (ModuleExtension).

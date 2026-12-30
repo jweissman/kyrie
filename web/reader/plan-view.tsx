@@ -34,7 +34,7 @@ export class PlanView {
     );
   }
   static readonly Drawn = memo(PlanView.drawn);
-  private static drawn({ chart }: { chart: Chart }) {
+  static drawn({ chart }: { chart: Chart }) {
     const inside = chart.places.filter(p => !p.external), xs = inside.map(p => p.x), ys = inside.map(p => p.y);
     const [minX, minY, maxX, maxY] = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
     // A cell of the plan is as wide as the page allows, so the names are set at a size that can be read.
