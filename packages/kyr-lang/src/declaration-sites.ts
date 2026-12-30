@@ -10,10 +10,13 @@ export type SymbolNamespace = 'entity' | 'person' | 'relation' | 'measure' | 'qu
   | 'observation' | 'objective' | 'pursuit' | 'verb' | 'staging';
 // One declaration of the text: its field (person, passage, relation…), where it begins by the character, and its
 // line and column; or a value a generator declared (ModuleSource), which has no line of the text, but the generator
-// and construct that made it, and where its line would have been.
+// and construct that made it, and where its line would have been; and where its author wrote it, where a tool had
+// that kept (Provenance.authored).
 export interface SiteSpan {
-  field: string; at: number; end?: number; line?: number; column?: number; generator?: string;
+  field: string; at: number; end?: number; line?: number; column?: number; generator?: string; authored?: Authored;
 }
+// The file and line an author edits.
+export interface Authored { file: string; line: number }
 // A name declared, the declaration it came of (an index into spans), and whether it is that declaration's own name or
 // one its lowering made (a Person's acts, a once Rule's latch).
 export interface DeclaredSite { namespace: SymbolNamespace; name: string; span: number; lowered: boolean }

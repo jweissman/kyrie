@@ -699,6 +699,7 @@
     "test/inn-work.test.ts": 1844,
     "test/inscriptions-spelled-once.test.ts": 3482,
     "test/inspect-tool.test.ts": 28873,
+    "test/installed-places.test.ts": 2330,
     "test/interior-walk-browser.test.ts": 556,
     "test/interior-walk.test.ts": 15971,
     "test/interrupted-search.test.ts": 1855,

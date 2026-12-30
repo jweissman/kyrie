@@ -57,7 +57,7 @@ export class ModuleMade {
       // A scene's value stands where its script's line was (DeclaredLines, OR-8394): placed as a parsed line is, by
       // its line and column; a generator's, by its generator.
       (d, place) => sites.during({ field: d.kind, at: d.at, ...d.generator.startsWith('scene/') ? {}
-        : { generator: d.generator } }, d.name, undefined, place));
+        : { generator: d.generator }, ...d.authored ? { authored: d.authored } : {} }, d.name, undefined, place));
     return ModulePhases.bound({ parsed: at, module, information, sites });
   }
   private static conform(context: VocabularyContext, bound: BoundUnit): ConformedModule {

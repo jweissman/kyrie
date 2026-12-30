@@ -15,6 +15,7 @@ import { StoryTally } from './story-graph/story-tally';
 class StoryGraphReport {
   private readonly tally = new StoryTally();
   private readonly worlds: object[] = [];
+  private readonly written: ComposedWorld['written'][] = [];
   static async main(args: readonly string[]): Promise<void> {
     const names = args.filter(a => !a.startsWith('--')), report = new this();
     if (args.includes('--lived')) { process.exitCode = await LivedReport.main(names); return; }
@@ -23,27 +24,27 @@ class StoryGraphReport {
       process.exitCode = 2; return;
     }
     for (const name of names) { report.read(await ComposedWorlds.of(name)); }
-    if (args.includes('--json')) { report.json(); } else { report.say(); }
+    if (args.includes('--json')) { report.json(); } else { await report.say(); }
   }
   private read(world: ComposedWorld): void {
     const began = performance.now(), graph = new StoryGraph(world), made = performance.now();
     const found = new StoryChecks(graph).all(), kinds: Record<string, { reached: number; not: number }> = {};
     for (const n of graph.nodes.values()) { (kinds[n.kind] ??= { reached: 0, not: 0 })[n.reached ? 'reached' : 'not']++; }
-    this.tally.add(world.module, found);
+    this.tally.add(world.module, found); this.written.push(world.written);
     this.worlds.push({ world: world.name, nodes: graph.nodes.size, edges: graph.edges.length, kinds,
       // Searches left unfinished, past which something reached may have been missed: none, where a finding is to stand.
       cut: graph.reaching.solver.cut, composedMs: Math.round(world.ms), graphMs: Math.round(made - began),
       checksMs: Math.round(performance.now() - made) });
   }
   private json(): void { console.log(JSON.stringify({ worlds: this.worlds, findings: this.tally.all() }, null, 1)); }
-  private say(): void {
+  private async say(): Promise<void> {
     const all = this.tally.all(), told = this.tally.standing(), sources = new SourceFinder();
     for (const w of this.worlds) { console.log(JSON.stringify(w)); }
     for (const [check, means] of Object.entries(StoryChecks.kinds)) {
       const of = told.filter(f => f.check === check);
       console.log(`\n${check}: ${means}: ${of.length}`);
       for (const f of of) {
-        console.log(`  ${f.id} (${f.so} of ${f.of}): ${f.why}\n    ${sources.of(f.id) ?? 'no source found by its name'}`);
+        console.log(`  ${f.id} (${f.so} of ${f.of}): ${f.why}\n    ${await sources.of(f, this.written)}`);
       }
     }
     console.log(`\n${all.length - told.length} more wait only on how these worlds were made, or on a module not in them (--json).`);
