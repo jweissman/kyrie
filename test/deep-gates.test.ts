@@ -95,7 +95,7 @@ describe('the gate of a makers\' level', () => {
         // Beside a winch the climb over it, and beside a climb the holds cut in it, are held with it.
         expect([c.room.id, guarded.filter(g => !/_(chain|holds)$/.test(g))])
           .toEqual([c.room.id, downs.filter(l => l.a === c.room.id).map(l => l.id)]);
-        expect(kyr).toMatch(/State \w+_holding blocking ".+ stands? across the way\."/);
+        expect(kyr).toMatch(/State \w+_holding blocking ".+ will not have you go down\."/);
         expect(kyr).toMatch(/Warns ".+"\.\s+Comes ".+"\./);
         round += downs.some(l => l.a !== c.room.id) ? 1 : 0;
       }
