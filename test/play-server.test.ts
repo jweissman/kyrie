@@ -1,0 +1,78 @@
+import { afterAll, beforeAll, expect, test } from 'bun:test';
+import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { PlayServer, type PlayServerConfig } from '../src/cli/play-server';
+
+// The hosted play server's own command (OR-13786), on a tree of three small commits and a port of its own: never the
+// machine's.
+const dir = mkdtempSync(join(tmpdir(), 'kyrie-play-server-')), [origin, tree] = [join(dir, 'origin'), join(dir, 'tree')];
+const file = join(dir, 'config.json'), said: string[] = [];
+const config: PlayServerConfig = { tree, sessions: join(dir, 'work/sessions'), port: 0 };
+const server = () => new PlayServer(config, line => said.push(line));
+const sh = (cwd: string, ...cmd: string[]) => {
+  const { exitCode, stdout, stderr } = Bun.spawnSync(cmd, { cwd });
+  if (exitCode) { throw new Error(`${cmd.join(' ')}: ${stderr.toString()}`); }
+  return stdout.toString().trim();
+};
+const serves = (version: string) => `const port = Number(process.argv[process.argv.indexOf('--port') + 1]);
+Bun.serve({ port, hostname: '127.0.0.1', fetch: () => new Response('${version}') });`;
+const landed = (kyrie: string) => {
+  writeFileSync(join(origin, 'bin/kyrie'), kyrie);
+  sh(origin, 'git', 'add', '-A');
+  sh(origin, 'git', '-c', 'user.name=a', '-c', 'user.email=a@example.com', 'commit', '-qm', 'one');
+  return sh(origin, 'git', 'rev-parse', 'HEAD');
+};
+const version = () => fetch(`http://127.0.0.1:${config.port}/healthz`).then(r => r.text(), () => 'down');
+const at = () => sh(tree, 'git', 'rev-parse', 'HEAD');
+
+beforeAll(() => {
+  const free = Bun.serve({ port: 0, fetch: () => new Response() });
+  config.port = free.port!;
+  free.stop(true);
+  writeFileSync(file, JSON.stringify(config));
+  for (const d of ['bin', 'scripts']) { mkdirSync(join(origin, d), { recursive: true }); }
+  writeFileSync(join(origin, 'package.json'), '{"name":"small"}');
+  writeFileSync(join(origin, 'scripts/bootstrap-artifacts.sh'), 'touch generated');
+  chmodSync(join(origin, 'scripts/bootstrap-artifacts.sh'), 0o755);
+  sh(origin, 'git', 'init', '-qb', 'main');
+  landed(serves('first'));
+  sh(dir, 'git', 'clone', '-q', origin, tree);
+});
+afterAll(async () => {
+  await server().stop();
+  rmSync(dir, { recursive: true, force: true });
+});
+
+test('it is begun, brought to the newest main with its rooms copied, and ended', async () => {
+  expect(await server().status()).toBe(1);
+  expect(await server().start(file)).toBe(0);
+  expect(await version()).toBe('first');
+  writeFileSync(join(config.sessions, 'room.json'), 'a life');
+  const second = landed(serves('second'));
+  expect(await server().restart(file)).toBe(0);
+  expect([await version(), at()]).toEqual(['second', second]);
+  expect(readFileSync(`${config.sessions}.before/room.json`, 'utf8')).toBe('a life');
+  expect(existsSync(join(config.sessions, 'room.json'))).toBe(true);
+  expect(await server().stop()).toBe(0);
+  expect(await version()).toBe('down');
+}, 30_000);
+
+test('a main that does not come up is left for the version before it', async () => {
+  const good = at();
+  expect(await server().start(file)).toBe(0);
+  landed('process.exit(1);');
+  expect(await server().restart(file)).toBe(1);
+  expect([await version(), at()]).toEqual(['second', good]);
+}, 30_000);
+
+test('a tree with changes of its own, and a port another program holds, are left alone', async () => {
+  writeFileSync(join(tree, 'package.json'), '{"name":"mine"}');
+  expect(await server().restart(file)).toBe(1);
+  expect(await version()).toBe('second');
+  expect(await server().stop()).toBe(0);
+  const other = Bun.serve({ port: config.port, hostname: '127.0.0.1', fetch: () => new Response('other') });
+  await expect(server().stop()).rejects.toThrow('held by another program');
+  expect(await version()).toBe('other');
+  await other.stop(true);
+}, 30_000);

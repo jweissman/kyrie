@@ -63,6 +63,7 @@ export class KyrieCli {
     '           bin/kyrie read record|render|note|replay|scene <dir> … (a journey read as the player met it, for review)',
     '           bin/kyrie review record|replay|step|render <dir> … (a played journey step by step: frames, delta, makers)',
     '           bin/kyrie serve [--http] | remote [--mcp] <operation|tools> [JSON] | info <symbol> [sessionId]',
+    '           bin/kyrie play-server status | start | restart [--as-is] | stop (the hosted one, on this machine)',
     '           bin/kyrie campaign <campaign.json> [seed] | replay <transcript.json>',
     'Author:    bin/kyrie new <id> ["Title"] | new scene|item|chapter|character <id> --in <adventure> | new site <id>',
     '           bin/kyrie lint [campaign.json] [--world seed] [--errors] [--inventory] [--exports] | compile <module.kyr> | names <surname ...> [--in <adventure>]',
@@ -117,6 +118,7 @@ export class KyrieCli {
       case 'playtext': await Playtext.main(rest); return 0;
       case 'play': return PlayTool.main(rest);
       case 'serve': return Serve.main(rest);
+      case 'play-server': return (await import('./play-server')).PlayServer.main(rest);
       case 'remote': return (await import('./remote-play')).RemotePlay.main(rest);
       case 'info': {
         if (argument) {

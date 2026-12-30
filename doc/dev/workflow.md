@@ -67,6 +67,21 @@ directory or no systemd (CI, a cloud builder), it simply runs the command, and a
   `scripts/machine/heavy.sh bun run test:small`, as gate.sh and finish.sh do.
 - On this machine, run no long suites, browsers, tours or world walks. They are CI's load.
 
+### The hosted play server
+
+`bin/kyrie play-server status | start | restart | stop` keeps up the game others reach from outside (`kyrie serve
+--http` and the tunnel to it), run from a tree of its own. `restart` copies its rooms aside, brings that tree to
+`origin/main` and begins it again, going back to the version before if the new one does not come up; `restart --as-is`
+keeps the version. Whoever is playing is interrupted, so ask first unless it is yours. Where it runs is this machine's
+own, in `~/.config/kyrie/play-server.json`, never in the repository:
+
+```json
+{ "tree": "<worktree>", "sessions": "<work>/sessions", "port": 19086,
+  "tunnel": { "client": "<tunnel-client>", "id": "<tunnel id>", "port": 19087, "env": "<.env file>", "key": "<name in it>" } }
+```
+
+`tunnel` may be left out. The logs are beside `sessions`.
+
 ## 2. The inner loop
 
 | Command | What it runs | About |
