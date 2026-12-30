@@ -555,6 +555,23 @@ Feature: Start-up and loading
       that a press waits for one part and not for all; and to carry the page's kept readings over a module that joins and
       touches none of what they read, which would serve the entry and the take-up alike. One seed more, a1, walked 150 steps
       with nothing left held, all of it taken up behind its first frame (3.3 to 4.0 s, two runs)
+    Note: the first of those two tried, and not landed (30 Dec; the branch coldstart-1230-parts, 78cf775e68). A press waits
+      only for the placements that bind the place it goes to, and the rest come after it, instead of a part at a time: one
+      by one the parts cost about twice the whole (read on a busy machine). Through the page's own host, both commits in turn in one job on
+      CI's runner (On demand 52821426259), six runs, the middle and the least and most, in ms.
+        first step, pressed at once       s0 1025 (987 to 1162) -> 344 (321 to 357)     kite 2212 (2166 to 2300) -> 1903 (1876 to 1951)
+        first step, a second after        s0  196 (174 to 227)  -> 207 (175 to 230)     kite 1210 (1153 to 1233) ->  883 (837 to 935)
+        then into kite's barracks         at once 664 -> 149, with a second between 736 -> 238
+        then into s0's inn                at once 419 -> 133, with a second between 437 -> 420
+        kite's inn, the fourth at once    225 -> 930, its stories no longer made behind the first press
+      Read before the rule was put right: on s0 the inn grumbles of whoever tolls the road out of town, and the band that
+      does was not yet in, so the step to it now waits for all, and 133 is not to be had. The first steps need the same
+      placements as when they were read. It is not landed since the golden walk's record is not byte for byte the one
+      with all of it in (test/lazy-placements-s0): a creature's remedies are listed by the kinds of thing the world has
+      declared, and fewer are declared yet; its faces and all the company could know were the same at every step. Left:
+      that; test/journey-receipt, test/prepared-toward and test/placements-a1 to be run again on the branch; and the
+      paintings of the raiders' camp and the college's rider, made after everyone else's there so that no story's
+      face turns on them, which gives those few other faces in a new world
     Note: a company one way off a green has no story made for its first page (26 Dec, framed-1226;
       test/placements-a1). Of 14 seeds, a1, kite, a3 and orrery made six to nine there, for a way offered to the
       green; left out, nothing the page or the terminal says changed but the town's plan, which was laid out again round
