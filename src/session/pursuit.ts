@@ -80,10 +80,14 @@ export class Pursuit {
       // for it, if it is held still (OR-179: the pans' cold boat fetched, the drove's sale Bran waited on, chosen
       // before it, had been left followed by nobody); nothing else is followed for them.
       // Gone back to once the command has ended, where it has a step then (see resume).
-      // (Never at an adventure's door: come to where the town's word led, what was set aside is not gone back to.)
+      // Never at an adventure's door, nor while the company is in it: come to where the town's word led, what was set
+      // aside is not gone back to there, but for one of that adventure's own, and is kept until they are out of it
+      // (within). Let go of at the door, a job at home was named on no page of thirty-nine, and followed by nobody
+      // again (OR-13722).
       if (!on) {
+        const within = AimSuccession.door(followed);
         delete current.following;
-        if (aside.aside && !AimSuccession.door(followed)) { current.resume = aside; }
+        if (aside.aside) { current.resume = { ...aside, ...within ? { within } : {} }; }
         return;
       }
       // One that asking gave them to do is chosen over what was set aside, as one pressed in the notes is (waiting).
@@ -103,10 +107,12 @@ export class Pursuit {
     const current = campaign.tickState.current;
     if (!current.resume || current.following) { return; }
     const held = new Set(Undertakings.held(campaign).map(o => o.id));
-    const kept = this.aside(current.resume, a => held.has(a));
-    const on = kept.aside?.findLast(a => this.open(campaign, a, kept.waited?.[a]));
+    const { within } = current.resume, kept = this.aside(current.resume, a => held.has(a));
+    const there = within !== undefined && RegionIds.inside(Knowing.here(campaign) ?? '') === within;
+    const on = kept.aside?.findLast(a => (!there || Undertakings.story(a) === within)
+      && this.open(campaign, a, kept.waited?.[a]));
     if (on) { current.following = { id: on, chosen: true, ...this.aside(kept, a => a !== on) }; }
-    if (on || !kept.aside) { delete current.resume; } else { current.resume = kept; }
+    if (on || !kept.aside) { delete current.resume; } else { current.resume = { ...kept, ...there ? { within } : {} }; }
   }
   // Whether an aim, were it followed now, stands open to the company where it stands (Undertakings.as), and waits no
   // more on what it waited on when it was set aside.

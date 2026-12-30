@@ -55,7 +55,9 @@ export class GlanceLeads {
     // Before it goes on from a place, what lies there for the taking; two things of it or more, by the one act.
     'finds', 'piled',
     // How they are said, and which of them on this page, in this order.
-    'worded', 'mapped', 'spared', 'readied');
+    'worded', 'mapped', 'spared', 'readied',
+    // And that an aim held is there to be taken up, said by what of them came to be on the page.
+    'offered');
   static of(page: GlancePage): Leads {
     return page.through(this.passes, { acts: Promotion.pick(page.rows.leadable, page.s) });
   }
@@ -156,7 +158,21 @@ export class GlanceLeads {
   static readied(leads: Leads, { rows }: GlancePage): Leads {
     return { ...leads, acts: Readied.led(leads.acts, rows.led) };
   }
-  private static these(...names: Exclude<keyof typeof GlanceLeads, 'prototype' | 'passes' | 'of'>[]): LeadPass[] {
+  // That one held is the company's to take up is said of a page with the row that takes it up, and of no other: the row
+  // gives its place after six decisions unchosen, and waits for a danger here (folded), and the page had said it was
+  // there for all that, or said nothing (OR-13722). Without it, where they are to be followed; and nothing, where the
+  // company was only told of what there is, which is no page of its Notes (Undertakings.unasked).
+  static offered(leads: Leads, { screen }: GlancePage): Leads {
+    const { continuance, ...rest } = leads;
+    if (continuance?.said !== AimContinuity.unfollowed || this.taking(leads)) { return leads; }
+    return screen.aims?.some(a => !a.unasked)
+      ? { ...rest, continuance: { ...continuance, said: AimContinuity.noted } } : rest;
+  }
+  // The row of the page that takes an aim up, where there is one.
+  static taking({ acts, pull }: Pick<Leads, 'acts' | 'pull'>): Promoted | undefined {
+    return pull && acts.find(a => a.choice === pull.choice);
+  }
+  private static these(...names: Exclude<keyof typeof GlanceLeads, 'prototype' | 'passes' | 'of' | 'taking'>[]): LeadPass[] {
     return names.map(name => ({ name, of: this[name].bind(this) }));
   }
 }
