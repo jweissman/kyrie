@@ -1,0 +1,62 @@
+Module sarrow_first "The Thursday Stone, the ways through" {
+  Spec slow "carrying Ullyot's note, and the wool, ends in the slow game" seed "stone-slow" {
+    Play "Ask the girl what she is waiting for", ">kitchen", "Talk to Odo Drewitt", "Ask Odo for the satchel", "Ask Odo whether there is anything to tell Maud Ashcott".
+    Expect mittens(party).
+    Play ">long_room", "Talk to Hobart Ullyot", "Take Ullyot's note for the Stone".
+    Expect noteShuffle(party).
+    Play ">stone", "Talk to Maud Ashcott", "Give Maud the mittens".
+    Expect jarFromMaud(party).
+    Play "Wait an hour", "Wait an hour", "Wait an hour".
+    Play "Say the Words and make the exchange".
+    Expect exchanged(party).
+    Play "Wait until dark".
+    Expect told "Odo Drewitt is up by Christmas".
+  }
+  Spec forfeit "nobody on the Stone by dusk: the Hall forfeits" seed "stone-forfeit" {
+    Play "Wait until dark".
+    Expect told "The Articles are plain".
+  }
+
+  Spec oath "both holders swear a draw on the Stone" seed "stone-oath" {
+    Play "Ask the girl what she is waiting for", ">kitchen", "Talk to Odo Drewitt", "Ask Odo for the satchel", "Ask Odo whether the score-book may be read".
+    Play ">long_room", "Talk to Hobart Ullyot", "Ask Ullyot why the rook never leaves its square".
+    Play ">mill_floor", "Talk to Wynn Heron", "Ask Wynn about the mill".
+    Play ">morning_room", "Talk to Ysolde Pernell", "Ask Pernell about the candle".
+    Play ">mill_floor", "Talk to Wynn Heron", "Tell Wynn what Pernell sees on the board".
+    Play ">long_room", "Talk to Corin Skeffling", "Ask Corin about the orchard".
+    Play ">mill_floor", "Talk to Wynn Heron", "Tell Wynn about the orchard at the Hall".
+    Expect wynnYields(party).
+    Play ">long_room", "Talk to Corin Skeffling", "Tell Corin what the mate costs the mill".
+    Expect corinYields(party).
+    Play ">stone", "Ask Corin Skeffling and Wynn Heron to the Stone".
+    Expect swornDraw(party) and state(weir, common).
+    Expect told "Level".
+  }
+  Spec stalemate "the quick mate carried, and the flaw sent to Pernell: a draw by play" seed "stone-corner" {
+    Play "Ask the girl what she is waiting for", ">kitchen", "Talk to Odo Drewitt", "Ask Odo for the satchel", "Ask Odo whether the score-book may be read".
+    Play ">long_room", "Talk to Corin Skeffling", "Ask Corin what is in his note", "Take Corin's note for the Stone".
+    Expect noteMate(party).
+    Play ">kitchen", "Talk to Nan Pettigrew", "Ask Nan what she makes of the score-book", "Tell Nan what Corin Skeffling's mate is".
+    Play ">morning_room", "Talk to Ysolde Pernell", "Tell Pernell what Nan Pettigrew has found".
+    Expect flawSent(party).
+    Play ">stone", "Wait an hour", "Wait an hour", "Wait an hour", "Wait an hour", "Say the Words and make the exchange", "Wait until dark".
+    Expect told "Black has no move".
+  }
+  Spec mate "the quick mate carried, and nobody warned: the mill stops" seed "stone-mate" {
+    Play "Ask the girl what she is waiting for", ">kitchen", "Talk to Odo Drewitt", "Ask Odo for the satchel", "Ask Odo whether the score-book may be read".
+    Play ">long_room", "Talk to Corin Skeffling", "Take Corin's note for the Stone".
+    Play ">stone", "Wait an hour", "Wait an hour", "Wait an hour", "Wait an hour", "Say the Words and make the exchange", "Wait until dark".
+    Expect state(weir, taken).
+  }
+  Spec truth "Odo's bed told true, the quince carried home, the reply given" seed "stone-truth" {
+    Play "Ask the girl what she is waiting for", ">kitchen", "Talk to Odo Drewitt", "Ask Odo for the satchel", "Ask Odo whether the score-book may be read", "Ask Odo whether there is anything to tell Maud Ashcott".
+    Play ">long_room", "Talk to Hobart Ullyot", "Ask Ullyot why the rook never leaves its square", "Ask Ullyot whether Pernell knows he sees it", "Take Ullyot's note for the Stone".
+    Play ">stone", "Talk to Maud Ashcott", "Tell Maud that Odo is abed", "Give Maud the mittens", "Ask Maud why she has never crossed to the north bank".
+    Play "Wait an hour", "Wait an hour", "Wait an hour", "Wait an hour", "Say the Words and make the exchange".
+    Expect odoTold(party) and exchanged(party).
+    Play ">kitchen", "Talk to Odo Drewitt", "Give Odo the jar of quince".
+    Expect jarGiven(party).
+    Play ">long_room", "Talk to Hobart Ullyot", "Give Ullyot the Grange's note", "Wait until dark".
+    Expect told "Ullyot, thanked by nobody".
+  }
+}

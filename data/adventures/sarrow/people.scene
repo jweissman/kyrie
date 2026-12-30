@@ -1,0 +1,273 @@
+---
+id: sarrow
+title: The Thursday Stone
+---
+PERSON nan: Nan Pettigrew, at road
+Role "the courier's granddaughter". Ancestry human. Peaceable. Manner acerbic. Pronouns she.
+*A girl of eleven sits on the gatepost with one boot swinging against the milestone. She looks at you from boots to hat and back, and appears to reach a conclusion.*
+NAN. You're early for the ford and late for the Stone.
+AGAIN:
+*Nan is already up and running ahead of you down the lane, her boots slapping.*
+---
+SCENE nan-road with nan
+> [id n_who] [once] Ask the girl what she is waiting for
+NAN. A courier. Granddad's on the kitchen floor with his back gone, and the Hall's note has to be on the Stone at noon.
+NAN. If it isn't there by sunset the Hall forfeits.
+*You say that you do not know what the Hall forfeits.*
+NAN. The game. (beat) Sir Geoffrey Skeffling at the Hall, the Lady Constance Heron at the Grange, and the weir between them. Chess, a move a week, since before I was born. Whoever's mated gets the other's terms. Eleven men died of the water before that, so.
+*She hops down.*
+NAN. They're both dead, you know. Sir Geoffrey two winters back and the Lady last spring. Nobody stopped. Come on, he's through the cottage door and he'll want to be rude to you.
+(Retract at(nan, road).) (nan to kitchen) (10 minutes)
+---
+PERSON odo: Odo Drewitt, at kitchen
+Role "the Hall's courier". Ancestry human. Peaceable. Manner stoic. Pronouns he.
+*An old man lies on a pallet by the fire with a hot brick under his spine and a leather satchel on his chest, both hands flat on it as if it might get up.*
+ODO. You'll be what Nan has brought. (beat) Sit. Not there, that's Sir Geoffrey's stool, nobody sits there.
+AGAIN:
+*Odo shifts the brick a quarter-inch and thinks better of it.*
+---
+SCENE odo-talk with odo
+> [id o_take] [once] Ask Odo for the satchel
+*He does not hand it over at once.*
+ODO. A hundred and forty years old. My grandfather carried it for Sir Geoffrey's father, who had a wager about a hound. Four things.
+ODO. You carry what you are given. You open nothing. At noon on the Stone you say, Thursday, and all well, and she says it back, and you swap. And nobody stands on the Stone but a courier. (beat) That last is not in the Articles. It's just that nobody ever has.
+*He lets go of it.*
+ODO. It's heavier than it looks.
+(haveSatchel) (10 minutes)
+> [id o_articles] [once] Ask Odo what the game was for
+ODO. Water. The weir. Raise it and the mill has a head and Netherby eats; lower it and the Hall's orchard drinks. Eleven dead in the ditch below it before the two of them thought of a board.
+ODO. The Articles are two pages. One game, a move a week by the Stone, the Thursday noon. Mate wins the weir. A draw, by stalemate or sworn by the holders both, puts it in common keeping. A Thursday missed is a Thursday lost.
+*He looks at the ceiling.*
+ODO. They thought a slow quarrel would be a quiet one. (beat) They were right about that.
+(learn articles_known)
+> [id o_book] [once] [if haveSatchel] Ask Odo whether the score-book may be read
+ODO. It's the courier's own. Both houses sign it of a Thursday, one hand under the other. There is nothing against reading it.
+*He considers this.*
+ODO. Nobody has asked.
+*You turn back through it. The moves stand in two columns, a Hall hand and a Grange hand, and for the first long stretch they are the moves of a real fight: a knight, a pawn, a siege of the centre. Then for a long time they are not. Page after page, Ra8, Ra7, Ra8, Ra7. A hundred and four Thursdays. Below the last, both houses have signed, and the Grange hand has made a small mark after the name that might be a cross and might be a candle.*
+(learn shuffle_known) (20 minutes)
+> [id o_wool] [once] [if haveSatchel] Ask Odo whether there is anything to tell Maud Ashcott
+ODO. Say the Words.
+ODO. And not that I'm abed. (beat) If she asks, I am well. That is what the Words say, and they have never been a lie yet.
+*He feels about under the blanket and brings out a pair of grey mittens, knitted close, a thumb darned in blue.*
+ODO. These are not a move. They are wool, and you will not enter them in the book.
+*Nan, from the window, studies the beams like a person who has known this for years.*
+(mittens)
+> [id o_jar] [once] [if jarFromMaud] Give Odo the jar of quince
+*He takes off the lid and smells it. He puts the lid on again and holds the jar against his chest with both hands, as he had held the satchel.*
+ODO. Quince.
+*He is quiet for some time.*
+ODO. She said it was not a move?
+*You say she did.*
+ODO. No. (beat) It would not have been.
+(jarGiven)
+---
+SCENE nan-kitchen with nan
+> [id n_book] [once] [if you know shuffle_known] Ask Nan what she makes of the score-book
+NAN. They're both doing it.
+*She picks at the quilt.*
+NAN. Not both like they've agreed. Both like two people leaning on a door because each thinks the other is pushing. Mr Ullyot could mate in six. I worked it out in March. Mistress Pernell could be mated in four without trying. They don't.
+NAN. It's boring and it's the kindest thing I ever saw.
+> [id n_flaw] [once] [if you know mate_in_four] Tell Nan what Corin Skeffling's mate is
+*Nan holds out her hand for it, rook, bishop, queen, and works it over the quilt with a forefinger.*
+NAN. No, that's good. That's a good mate. He's quick, isn't he? (beat) Only if she gives up her queen on the corner, he has to take it, because he's greedy, and then her king has nowhere to go and he isn't even in check.
+NAN. That's stalemate. It's a draw. It's in the Articles. (beat) But she'd have to see it.
+*She looks at you, level and unfair.*
+NAN. Nobody's asked me.
+(learn flaw_known) (10 minutes)
+---
+PERSON maud: Maud Ashcott, at stone
+Role "the Grange's courier". Ancestry human. Peaceable. Manner stoic. Pronouns she.
+*A woman of sixty-eight stands on the Stone in her second-best black, a satchel across her chest and her feet together. The water goes by on both sides. She does not look round.*
+MAUD. It is not noon. (beat) I am early. It is my only vanity.
+AGAIN:
+*Maud watches the north bank, which is where you are.*
+---
+SCENE maud-talk with maud
+> [id m_words] [once] Ask Maud what the Words are for
+MAUD. Thursday, and all well. (beat) It was meant for a taunt, the first year. Each of them wished the other's house well, with a face on it.
+MAUD. Then it wore smooth. It means the house is standing. The Thursday after Sir Geoffrey was buried Odo said it, and I said it back, and we went home.
+> [id m_read] [once] [if you know shuffle_known] Ask Maud whether she opens the notes
+MAUD. I am a courier, not a fool.
+*She says it without heat.*
+MAUD. I have read every note since Sir Geoffrey's funeral, and so has Odo. We have never said so. (beat) That is how it has been kept.
+(learn couriers_read)
+> [id m_odo] [once] [if haveSatchel] [unless exchanged] Tell Maud that Odo is abed
+*Her face does nothing for the length of a breath.*
+MAUD. Since when.
+*You say, since Tuesday, the cellar step.*
+MAUD. Tuesday. (beat) Nan came across on Wednesday and said it was nothing. I wished to hear it from the Hall.
+MAUD. It is the first true thing I have been told on this stone in thirty-one years. Thank you for it.
+(odoTold)
+> [id m_wool] [once] [if mittens] Give Maud the mittens
+*She takes them like something hot. She turns them over, finds the darned thumb, and runs her own thumb across the blue.*
+MAUD. He has been at these since Michaelmas.
+*She opens her satchel and takes out a jar, stoppered, sealed with a twist of cloth.*
+MAUD. Quince. I make it every September. I bring a jar on a Thursday, and I take it home again. (beat) I have a shelf.
+MAUD. It is not a move. You will see that he has it.
+(mittensGiven) (jarFromMaud) (10 minutes)
+> [id m_why] [once] [if mittensGiven] Ask Maud why she has never crossed to the north bank
+MAUD. There is no Article. I looked the first year.
+MAUD. I looked every year. (beat) In my thirties I thought it a rule. In my forties I thought it a mercy. If he were over the water there would be nothing left for Thursday to be.
+*She looks, for once, at the north landing, and at the cottage behind it.*
+MAUD. A thing never tried can't have gone wrong. (beat) That is a very comfortable thing to have believed.
+(learn maud_why)
+---
+SITUATION the-exchange at stone
+[id maud_weighs] [when exchanged(party) and noteMate(party)] *Maud keeps one hand flat on her satchel, as if the stag-sealed paper in it were warm.*
+> [id exchange] [when hour(clock) >= 12 and haveSatchel(party) and not odoTold(party) and (noteShuffle(party) or noteMate(party)) and at(maud, site)] Say the Words and make the exchange
+*Noon comes from a bell nobody on either bank rings, up the valley, thin as a wet finger on glass. Maud lifts her head.*
+MAUD. Thursday. (beat) And all well.
+*You say it back. She hands you a note sealed with a heron, and you give her the Hall's, sealed with a stag lying down. Neither of you looks at the wax.*
+(exchanged) (10 minutes)
+> [id exchange_told] [when hour(clock) >= 12 and haveSatchel(party) and odoTold(party) and (noteShuffle(party) or noteMate(party)) and at(maud, site)] Say the Words and make the exchange
+*Noon comes from a bell nobody on either bank rings, up the valley, thin as a wet finger on glass. Maud lifts her head.*
+MAUD. Thursday. (beat) And well enough.
+*You say it back, and she nods at the change in it, once. She hands you a note sealed with a heron, and you give her the Hall's, sealed with a stag lying down. Neither of you looks at the wax.*
+(exchanged) (10 minutes)
+---
+SITUATION the-oath at stone
+> [id oath] [when corinYields(party) and wynnYields(party) and hour(clock) < 18 and at(maud, site)] Ask Corin Skeffling and Wynn Heron to the Stone
+*It takes an hour. Corin comes down the north bank on foot with his coat over his arm, and Wynn up from the mill with flour on her sleeves, and each stops at the edge of the ford and looks at the Stone as if it might not hold.*
+*Nobody stands on it but a courier. You take the Hall's satchel off your shoulder and hold it out to Corin. Maud unbuckles hers with some ceremony, and gives it to Wynn. They shoulder them, ridiculously, over their working clothes, and wade out.*
+*For a moment nobody has anything to say.*
+WYNN. Thursday.
+CORIN. And, (beat) is there something I say?
+MAUD. All well.
+CORIN. And all well.
+*Wynn laughs, once, and then looks horrified. Corin begins to.*
+*You read the clause aloud, from the book, because someone has to. They swear it together, each with a hand on the stone and the other on a satchel that is not theirs. The weir to be kept in common. The sluice by turn. The game drawn, and the boards put up.*
+CORIN. Level.
+WYNN. Level.
+*You sign the score-book under both their hands. Out on the water a heron lifts off the weir and settles again.*
+(swornDraw) (30 minutes)
+---
+PERSON ullyot: Hobart Ullyot, at long_room
+Role "the steward of Skeffling Hall". Ancestry human. Calling commoner. Peaceable. Manner proud. Pronouns he.
+*A tall grey man in a brown coat stands at the board with one finger resting on a rook, in the manner of a person who has never put it down.*
+ULLYOT. The courier, I presume. Your predecessor is by repute a better walker. (beat) The Hall appreciates your coming.
+AGAIN:
+*Ullyot takes his finger off the rook, looks at it, and puts it back.*
+---
+PERSON corin: Corin Skeffling, at long_room
+Role "the holder of the Hall". Ancestry human. Calling warrior. Level 3. Peaceable. Manner grim. Pronouns he.
+*A young man in a soldier's coat, a month home from the Marches, walks the length of the room and back. His boots have left a track in the dust of the floor, which has been there some time.*
+CORIN. You're the courier. Good. (beat) Don't let him talk to you first.
+AGAIN:
+*Corin stops, looks at the board, and walks again.*
+---
+SCENE hall-notes with ullyot
+> [id u_note] [unless noteShuffle] [unless noteMate] Take Ullyot's note for the Stone
+*He takes a folded paper from his sleeve, already sealed with a stag lying down, and lays it in your palm.*
+ULLYOT. It is the usual.
+*He says it as another man might say, God keep you.*
+(noteShuffle) (5 minutes)
+> [id u_note_swap] [when noteMate(party)] Put down Corin's note, and take Ullyot's
+*You lay the captain's note on the table. Ullyot, courteously, does not look at it. He takes a folded paper from his sleeve, sealed with a stag lying down, and lays it in your palm.*
+ULLYOT. It is the usual.
+(Retract noteMate(party).) (noteShuffle) (5 minutes)
+> [id u_mercy] [once] [if you know shuffle_known] Ask Ullyot why the rook never leaves its square
+*Ullyot takes his hand from the board. He does it carefully, like a man taking his hand out of a pond.*
+ULLYOT. The lady is dead. Her granddaughter is nineteen. The mill grinds for forty-one households, and if the weir is taken, it does not. (beat) I have seen mate in six since the second week of Sir Geoffrey's illness.
+ULLYOT. I do not play it. I tell myself I am waiting for Mistress Pernell to err. She is too careful. (beat) If you repeat this I shall deny it in the Hall's best manner.
+(learn ullyot_mercy) (10 minutes)
+> [id u_pernell] [once] [if you know ullyot_mercy] Ask Ullyot whether Pernell knows he sees it
+ULLYOT. She does not. (beat) The poor woman is loyal to a dead lady's board. She sits down to it every week and sees something that is no longer there. I would not take that from her.
+*It does not seem to cross his mind that a person might do the same for him.*
+(ullyotTold) (5 minutes)
+> [id u_reply] [once] [when exchanged(party) and noteShuffle(party)] Give Ullyot the Grange's note
+*He opens it with the point of a knife, reads it, and puts the knife down.*
+ULLYOT. Ra7.
+*He moves the rook. He does it in the same breath as his own sentence, and with a particular gentleness, and for a moment he stands as if listening.*
+ULLYOT. Thank you. I believe I shall sit down.
+---
+SCENE hall-reply with corin
+> [id c_note] [unless noteMate] [unless corinYields] Take Corin's note for the Stone
+*Corin takes it off the table. It is sealed, not with a stag, but with his thumb, pressed hard in the wax.*
+CORIN. Four moves. Rook, bishop, queen, bishop. He has had it two years and moves a rook. (beat) You carry what you are given.
+(Retract noteShuffle(party).) (noteMate) (5 minutes)
+> [id c_mate] [once] Ask Corin what is in his note
+CORIN. Mate in four.
+*He says it as another man might say it is raining.*
+CORIN. Anyone can see it. Ullyot has seen it for two years, he has seen it and he plays a rook like a man rattling a toy at a baby. (beat) My uncle wanted that water, he died wanting it, and I have a hundred and sixty acres of dead pear.
+(learn mate_in_four) (5 minutes)
+> [id c_orchard] [once] Ask Corin about the orchard
+CORIN. Come and see it. No, don't, you'll want to leave.
+CORIN. Three hundred trees. Two dry summers. The apples are the size of walnuts and the tenants' children eat them anyway. The weir's a yard and a half too high for us, and we've the first right to it by every sense but Netherby's. (beat) I've buried men in the Marches. I will not bury an orchard.
+(learn orchard_known) (10 minutes)
+> [id c_ullyot] [once] [if you know ullyot_mercy] Tell Corin why Ullyot will not play the mate
+*Corin stops walking.*
+CORIN. He said that.
+*You say he did, and that he made you promise not to.*
+CORIN. (beat) Forty-one households.
+*He sits down on his uncle's stool, which nobody sits on, and puts his hands between his knees.*
+CORIN. I've been in two valleys that were taken for their water. In one of them I carried the buckets.
+(corinTold) (10 minutes)
+> [id c_yield] [once] [if you know mill_known] [if you know ullyot_mercy] Tell Corin what the mate costs the mill
+*You give it him: the wheel, the sacks on a Saturday, the dogs by name. Corin listens like a man hearing the report of a patrol.*
+CORIN. My uncle played this to stop eleven men dying in a ditch. He'd not have played it to start forty.
+CORIN. (beat) I won't let the orchard go for a rook. I won't drown a mill for a bishop either, and I can say that here, to a courier, once.
+CORIN. A draw. Not by the post, Ullyot would have the paper a week and she'd call it a sulk. Sworn, both holders, on the Stone. Level. (beat) Fetch her.
+(corinYields) (Retract noteMate(party).) (20 minutes)
+---
+PERSON pernell: Ysolde Pernell, at morning_room
+Role "the Lady's companion". Ancestry human. Calling commoner. Peaceable. Manner cheerful. Pronouns she.
+*A small woman in lavender sits at a table by the window with a silver thimble in her hand, and her whole attention on a board. She looks up at the door as at a draught.*
+PERNELL. You're not Maud. (beat) Do come in, I am not doing anything of any importance.
+AGAIN:
+*Ysolde Pernell turns the thimble, and does not look at the board with a great deal of care.*
+---
+SCENE pernell-talk with pernell
+> [id p_board] [once] Ask Pernell about the board
+PERNELL. It is a very quiet position.
+*She says it with the air of a hostess offering a cup of something she has made for years and never tasted.*
+PERNELL. The Lady was losing it when she died, and I have gone on losing it in her name, rather like a pew. Do you play?
+> [id p_candle] [once] [if you know shuffle_known] Ask Pernell about the candle
+*A stub of candle stands in a saucer at the end of the table that faces the Hall.*
+PERNELL. You have noticed. Nobody has noticed in two years.
+*She puts the thimble down.*
+PERNELL. I am lost, you see. Quite lost. Mate in four for him, whenever he likes, and Hobart Ullyot, who I have never met, who has the dullest hand in the north, looks at it on Thursdays and has not seen. (beat) I have counted the moves forty times.
+PERNELL. I light a candle that his eyes are bad. It is the most wicked thing I do.
+(learn pernell_prayer) (10 minutes)
+> [id p_wynn] [once] Ask Pernell what Wynn Heron knows
+PERNELL. That the Grange is winning, slowly. I told her. She had the funeral and the mill and the Lady's debts, and I thought, let her be seventeen a little longer.
+*She turns the thimble.*
+PERNELL. She is nineteen. It has been two years. (beat) One lies to keep a child out of a sum, you see, and then the sum is the child.
+> [id p_flaw] [once] [if you know flaw_known] [unless flawSent] Tell Pernell what Nan Pettigrew has found
+*She listens to all of it with her thimble held up like a pointer. At the end she does not say anything for some while.*
+PERNELL. A courier is to carry what he is given, and open nothing. (beat) And to teach nothing, I should have thought, though it is not in the Articles.
+PERNELL. A child. Of course a child. (beat) Who has been sitting on the Hall's side of the stool with her eyes open, no doubt.
+*She does not say what she will do with it.*
+PERNELL. I should like to be asked next Thursday, not this one, whether I am a person who takes help. Please don't tell Mr Ullyot.
+(flawSent) (10 minutes)
+---
+PERSON wynn: Wynn Heron, at mill_floor
+Role "the miller, and the Lady's heir". Ancestry human. Peaceable. Manner acerbic. Pronouns she.
+*A girl of nineteen with flour to the elbows is levering a sack onto the hoist. She does not stop for you.*
+WYNN. If it's the game, that's Aunt Ysolde's. I do not deal with the game on Thursdays. (beat) Or at all. Is it flour?
+AGAIN:
+*Wynn throws her shoulder at a sack, and it goes up.*
+---
+SCENE wynn-talk with wynn
+> [id w_mill] [once] Ask Wynn about the mill
+WYNN. Forty-one households. I count them on Saturdays when they come with sacks. I can name the dogs.
+*She wipes her hands down her front, which makes no difference.*
+WYNN. If the weir came up, this stops. (beat) There's a Hall oven that'll take the grain after, they've said so, very civilly. Nobody on this bank will be here to carry it.
+(learn mill_known) (10 minutes)
+> [id w_game] [once] Ask Wynn how she thinks the game stands
+WYNN. Well. Slowly well. Aunt Ysolde says my grandmother had the Hall's steward on the run.
+*She says it with pleasure, a thing she has been told and takes to be so.*
+> [id w_truth] [once] [if you know pernell_prayer] Tell Wynn what Pernell sees on the board
+*Wynn lets a handful of meal run through her fingers, and watches it go.*
+WYNN. How long.
+*You say, two years.*
+WYNN. And she lights a candle.
+*She waits so long that the wheel goes round twice.*
+WYNN. I'm not angry at her. I'm angry that I was nineteen.
+(wynnKnowsLost) (10 minutes)
+> [id w_orchard] [once] [if you know orchard_known] [when wynnKnowsLost(party)] Tell Wynn about the orchard at the Hall
+WYNN. I thought they were hoarding. (beat) The weir's been up since before my grandmother and I've never once walked the Hall's side to see what it looks like from under it.
+*She looks at the flour on her hands.*
+WYNN. Then it isn't theft. It's arithmetic. And I am bad at arithmetic when it's me at the wrong end of it.
+WYNN. A draw I'll have. Not a gift. Sworn on the Stone, both of us, the one hour, the water in two hands. If he comes with a face like a funeral I turn round and walk home.
+(wynnYields) (20 minutes)

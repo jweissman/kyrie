@@ -1,0 +1,53 @@
+Module sarrow "The Thursday Stone" {
+  Relation haveSatchel(group). Relation mittens(group). Relation mittensGiven(group). Relation jarFromMaud(group). Relation jarGiven(group).
+  Relation noteShuffle(group). Relation noteMate(group). Relation exchanged(group).
+  Relation odoTold(group). Relation flawSent(group). Relation swornDraw(group).
+  Relation corinYields(group). Relation wynnYields(group). Relation wynnKnowsLost(group).
+  Relation corinTold(group). Relation ullyotTold(group).
+
+  Discovery articles_known "Article by article: one game, one move a week, carried by a courier of each house to the Thursday Stone at noon. Only a courier stands on the Stone, and a courier sets foot on neither bank but his own. A missed Thursday forfeits the game. Mate gives the winner his terms; a draw, by stalemate or sworn by both holders, puts the weir in common keeping.".
+  Discovery shuffle_known "In the score-book the same rook has gone a8 to a7 and back for a hundred and four Thursdays, Hall and Grange alike. Neither house has made a move since the lords died.".
+  Discovery mate_in_four "Corin Skeffling sees a mate in four, and the Hall's king can make it by the quick road: a rook, a bishop, then the queen at the corner.".
+  Discovery orchard_known "The Skeffling orchard has had two dry summers. Corin has three hundred trees whose apples are the size of walnuts, and a tenant row living off them.".
+  Discovery ullyot_mercy "Hobart Ullyot has seen mate in six for two years and will not play it. The mill feeds forty-one households.".
+  Discovery pernell_prayer "Ysolde Pernell has known for two years that the Grange is lost, and has lit a candle each Thursday that Ullyot's eyes may fail.".
+  Discovery mill_known "Heron's Mill grinds for forty-one households on the south bank. If the weir is taken, the wheel stops, and the bread goes to the Hall's ovens.".
+  Discovery flaw_known "Nan Pettigrew has found the flaw in the quick mate. If Black gives up the queen on the corner, White must take, and Black's king is left with no legal move. That is stalemate, and by the Articles a draw. Ullyot's slow mate has no such hole.".
+  Discovery maud_why "Maud Ashcott has never set foot on the north bank. She was afraid a thing never tried could not go wrong.".
+  Discovery couriers_read "Odo and Maud have read every note since Sir Geoffrey's funeral, and said nothing. That is how the game has been kept.".
+
+  Objective find_odo when not haveSatchel(party) and not swornDraw(party) toward nan by road "It is Thursday. The Hall's courier must be on the Thursday Stone at noon, and Odo Drewitt has put his back out.".
+  Objective carry_note when haveSatchel(party) and not exchanged(party) and not swornDraw(party) toward ullyot by long_room "The Hall's note must be handed over on the Stone before sunset, or the Hall forfeits.".
+  Objective see_out when exchanged(party) and not swornDraw(party) toward maud by stone "The note is on its way across. The light goes at six, and the game is no more settled than it was.".
+
+  Initially Assert state(weir, held).
+  Rule weir_common when swornDraw(party) { Assert state(weir, common). }
+  Rule weir_taken when exchanged(party) and noteMate(party) and not flawSent(party) and hour(clock) >= 18 { Assert state(weir, taken). }
+
+  Ending e_sworn "Level on the Stone" when swornDraw(party)
+    "The weir is put in common keeping before the light is gone, sworn by both holders on the Stone with a courier's strap each, and signed in the score-book under your own hand. Corin has the sluice on Mondays and Wednesdays and Wynn the rest; they quarrel about Fridays for a year and settle it over cider. Ullyot burns the old notes in the Hall grate one by one and reads each aloud first. Ysolde Pernell stops lighting candles. The two boards are put away, and the game, which was meant to end a war, ends one."
+    also when jarGiven(party) "Maud Ashcott walks off the Stone on the north side that evening, onto Hall ground, for the first time in thirty-one years. She has a jar of quince in her satchel and a spare pair of mittens. Nobody remarks it, and Odo Drewitt, propped at the window, sees her come."
+    also when not jarGiven(party) and mittensGiven(party) "Maud takes the wool home and does not wear it, and the following Thursday she is early to a Stone with nothing on it, and so is Odo, on two sticks."
+    also when ullyotTold(party) "Ullyot hands Corin the rook, small in his palm, and says it was only ever on loan.".
+  Ending e_stalemate "The Corner" when hour(clock) >= 18 and exchanged(party) and noteMate(party) and flawSent(party)
+    "Corin's mate takes four Thursdays and the Hall plays every one of them with the courier's help and no mercy. On the fourth, Ysolde Pernell gives up the queen on the corner, and Corin, who has been waiting thirty days for it, takes. Then he sits looking at the board. Black has no move. He laughs until he has to put his head on the table, and then he stops. The Articles say a draw, and he reads that clause four times. By harvest the weir is in common keeping and Corin is on the Stone with a courier's strap on his shoulder, explaining to Wynn Heron how he did not see it. She says nobody ever does. The Hall lodges a complaint that a courier carried an opinion. The Articles are silent, and the girl who made it is given the Hall's second-best chessboard."
+    also when mittensGiven(party) "Maud is on the Stone for every one of the four Thursdays, in new mittens.".
+  Ending e_mate "Mate in Four" when hour(clock) >= 18 and exchanged(party) and noteMate(party) and not flawSent(party)
+    "Ysolde Pernell reads the note in the morning room and sits a long time with it. The Grange plays three more Thursdays and does not delay. On the fourth, Corin Skeffling mates Black in the corner with a bishop he has been keeping for it. The weir comes up a yard and a half in a week. The orchard drinks and the wheel at Heron's Mill stops, and forty-one households start asking about the road. Wynn Heron is the last to lock the mill. She hands the key to Hobart Ullyot with her own hands and does not say anything. Ullyot, who is steward of a house that won, has the look of a man who has been shown a long time what it was he was avoiding. Corin does not sleep well at all."
+    also when mittensGiven(party) "Maud brings the Grange's reply on the last Thursday with her hands bare. The mittens are in her satchel. She does not say the Words.".
+  Ending e_slow "The Slow Game" when hour(clock) >= 18 and exchanged(party) and noteShuffle(party)
+    "The rook goes back to a7. By dark Corin has finished two cups of Ullyot's brandy and is arguing about the orchard with his steward, who is agreeing with him warmly and playing the rook on Thursday regardless. Nothing is decided. The Stone is wet at the edges when you carry the satchel home, and the Thursday after you are asked, courteously, whether you are free. The satchel is lighter than it looks."
+    also when mittensGiven(party) "Odo Drewitt is up by Christmas. He and Maud are on the Stone together in the new year, one on each side, saying the Words as if they were a joke they had been told."
+    also when ullyotTold(party) "Ullyot, thanked by nobody, takes the new courier's arm at the Hall door and says the rook has never been so well carried."
+    also when flawSent(party) "Ysolde Pernell lights no candle on the following Thursday. She has the stalemate by her like a loaded gun, and has resolved not to use it unless he wakes.".
+  Ending e_forfeit "The Missed Thursday" when hour(clock) >= 18 and not exchanged(party) and not swornDraw(party)
+    "The light goes off the Stone at six and nobody has come. Maud Ashcott waits until she cannot see the far bank, then walks home across her half of the ford, steadily, as if it were any other Thursday. The Articles are plain: the Hall forfeits. Corin Skeffling rides down to the Grange at midnight to tell Wynn Heron that he will take the water by force, and finds her up, with a lamp, and the mill door open. She says she will not hold it against him if he can lift a weir by himself. By morning the whole ford has heard that thirty-one years ended on a missed Thursday and a bad back. Odo Drewitt weeps in his bed, and nobody can say for which loss."
+    also when mittens(party) and not mittensGiven(party) "The mittens are still in your pocket.".
+
+  Milestone m_satchel "took up the Hall's satchel" worth 20 when haveSatchel(party).
+  Milestone m_shuffle "read the score-book" worth 30 when knows(party, shuffle_known).
+  Milestone m_mercy "learned what Ullyot has been declining" worth 40 when knows(party, ullyot_mercy).
+  Milestone m_flaw "had the flaw in the quick mate from Nan" worth 50 when knows(party, flaw_known).
+  Milestone m_mittens "carried the wool across" worth 40 when mittensGiven(party).
+  Milestone m_oath "had two holders swear on the Stone" worth 200 when swornDraw(party).
+}

@@ -1,0 +1,35 @@
+---
+id: sarrow
+title: The Thursday Stone
+description: Two houses play one game of chess across a river, a move a week, and have for thirty-one years. Both lords are dead and the couriers still meet at noon on a flat stone in the ford. Today the Hall's courier has put his back out.
+---
+SITUATION road-scene at road
+*The road comes down off the dry hills toward a river running low and brown. Beyond a gate there is a milestone, and on the milestone someone has chalked THURSDAY in letters a hand high, and under it, smaller, NOON.*
+---
+SITUATION landing-scene at north_bank
+[id landing_before] [unless exchanged] *The north landing is a shelf of gravel. A cottage stands behind it and a drive goes up to the Hall between dead-looking pear trees. Out in the ford a flat stone shows above the water, and on it, very small and upright, a woman is standing.*
+[id landing_after] [if exchanged] *The ford has gone gold and the stone out in it has a woman on it still, standing as if she were part of it.*
+---
+SITUATION stone-scene at stone
+*The Stone is flat as a table and about as wide, grey with a green tide-line, with the river going by on both sides of it. Nobody has carved it. Thirty-one years of Thursdays have worn two shallow places in it, one at each end, the size of a pair of feet.*
+---
+SITUATION south-scene at south_bank
+*The south landing is the north's twin, a shelf of gravel and a ring in a post. The mill lane runs down to the wheel, and a drive goes up to the Grange between hedges somebody has kept very carefully. A heron stands on the weir and does not trouble to move.*
+---
+SITUATION mill-scene at mill_floor
+[id mill_held] [if weir is held] *The wheel turns steadily. Flour hangs in the light, and the whole floor is dusted white, down to the hoist-rope, which someone has been mending. Through the window you can see the weir, the height of a man's waist above the stones.*
+[id mill_common] [if weir is common] *The wheel turns, a little slowly, as it will with the sluice shared. Somebody has chalked MON WED on a post by the weir, in a Hall hand, and under it, in another, THU FRI SAT.*
+[id mill_taken] [if weir is taken] *The wheel hangs still. Flour is going to dust in the bins.*
+---
+THING weir: the weir, at mill_floor
+HELD. The weir stands at its old height. On the far bank the pear trees are brown, and on this one the willows are green.
+COMMON. The weir has a second sluice cut in it, with two keys.
+TAKEN. The weir is a yard and a half higher than it was, and the mill-race below it is a stripe of cracked mud.
+---
+THING hall_board: the board, at long_room
+Tries looking.
+STANDING. The board is of boxwood and bog-oak and has been played on for thirty-one years, and the pieces have worn pale on their tops where they were lifted. White's king is safe and has been for two years. Black's rook stands on a7. Everything else is just as it was in the spring of the year Sir Geoffrey died. The Hall's side of the table has a groove in it where somebody has rested his wrist.
+---
+THING grange_board: the board, at morning_room
+Tries looking.
+STANDING. The Grange's board is the same position seen from the other side, with a little silver thimble standing by the rook. Black is down a piece, and then another. She is not in check and has not been for a long time. A candle-stub in a saucer stands at the Hall's end of the table, where no one could be said to be sitting.

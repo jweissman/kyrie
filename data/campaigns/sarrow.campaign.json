@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "name": "The Thursday Stone",
+  "pitch": {
+    "heading": "The Thursday Stone",
+    "text": "Two houses have played one game of chess across a river for thirty-one years, a move a week, carried to a flat stone in the ford. Both lords are dead, and nobody has stopped. The Hall's courier has put his back out, and it is Thursday."
+  },
+  "modules": [
+    {
+      "id": "sarrow",
+      "bundle": "../adventures/sarrow/module.json"
+    }
+  ],
+  "party": [
+    {
+      "name": "Tester",
+      "raceId": "elf",
+      "classId": "ranger",
+      "backgroundId": "hunter"
+    }
+  ]
+}

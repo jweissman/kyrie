@@ -1,0 +1,24 @@
+Module sarrow "The Thursday Stone" {
+  Description "Two houses play one game of chess across a river, a move a week, and have for thirty-one years. Both lords are dead. The couriers still meet at noon on a flat stone in the ford, and it is Thursday.".
+  Place country "the Sarrow country" is region within imbar.
+  Place sarrowford "Sarrow Ford" is settlement within country.
+  Place road "the road to Sarrow Ford" is room within sarrowford outdoors.
+  Place north_bank "the north landing" is room within sarrowford outdoors.
+  Place drewitts "the Drewitts' cottage" is building within sarrowford.
+  Place kitchen "the Drewitts' kitchen" is room within drewitts.
+  Place hall "Skeffling Hall" is building within sarrowford.
+  Place long_room "the long room at Skeffling Hall" is room within hall.
+  Place stone "the Thursday Stone" is room within sarrowford outdoors.
+  Place south_bank "the south landing" is room within sarrowford outdoors.
+  Place grange "Netherby Grange" is building within sarrowford.
+  Place morning_room "the morning room at Netherby Grange" is room within grange.
+  Place mill "Heron's Mill" is building within sarrowford.
+  Place mill_floor "the mill floor" is room within mill.
+  Passage lane "the lane" is road between road and north_bank taking 10 minutes.
+  Passage cottage_door "the Drewitts' door" is door between north_bank and kitchen.
+  Passage hall_drive "the drive up to the Hall" is path between north_bank and long_room taking 20 minutes.
+  Passage ford_north "the ford, northern half" is path between north_bank and stone taking 15 minutes.
+  Passage ford_south "the ford, southern half" is path between stone and south_bank taking 15 minutes.
+  Passage grange_drive "the drive to the Grange" is path between south_bank and morning_room taking 20 minutes.
+  Passage mill_lane "the mill lane" is path between south_bank and mill_floor taking 10 minutes.
+}
