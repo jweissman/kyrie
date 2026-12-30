@@ -1,28 +1,34 @@
 import shapes from '../../../data/generation/deep/shapes.json';
-import { Content } from '../../content';
 import { GraphSolver } from '../../topology/graph-solver';
 import type { PlaceGraph } from '../../topology/place-graph';
+import type { Tables } from '../../topology/place-inheriting';
+import { PlaceTemplates } from '../../topology/place-templates';
 import { Draw } from '../land/draw';
 import type { DeepLink } from './deep-layout';
 import type { DeepLevelSpec } from './deep-purposes';
 
 export type Beat = 'arrival' | 'first' | 'second' | 'worst' | 'aside' | 'side';
-type Going = 'walk' | 'long' | 'drop';
-// A shape as the table has it (data/generation/deep/shapes.json): how much graver a beat's band is, the ways between
-// the beats, and how the arrival is shown the level's end.
-export interface DeepShape { name: string; threat: Partial<Record<Beat, number>>; ways: [Beat, Beat, Going][];
-  met: 'heard' | 'seen' }
+// A shape as it is drawn (data/generation/deep/shapes.json): how much graver a beat's band is, the ways between the
+// beats, and how the arrival is shown the level's end.
+export interface DeepShape { name: string; threat: Partial<Record<Beat, number>>; met: 'heard' | 'seen';
+  ways: ({ a: Beat; b: Beat } & Pick<DeepLink, 'kind' | 'minutes' | 'oneWay'>)[] }
 
-// A level drawn as a shape first and given positions second (OR-10896, DR-380): Deem draws the shape, never the one the
-// level above has; the level says which of its rooms stands at each beat; and the solver works out where each lies.
+// A level drawn as a shape first and given positions second (OR-10896, DR-380): Deem draws the shape, in the words a
+// place is made of (PlaceForms, OR-13782), never the one the level above has; the level says which of its rooms stands
+// at each beat; and the solver works out where each lies.
 export class DeepShapes {
-  static readonly setting = Content.settingWith(shapes.tables as never, shapes.templates as never);
-  static readonly goes: Record<Going, Pick<DeepLink, 'kind' | 'minutes' | 'oneWay'>> = {
-    walk: { kind: 'tunnel', minutes: 2 }, long: { kind: 'crawl', minutes: 6 },
-    drop: { kind: 'crawl', minutes: 1, oneWay: true } };
+  private static made?: PlaceTemplates;
   static readonly dropped = 'the worn chute';
+  static get places(): PlaceTemplates {
+    // Not laid here: a level's rooms are laid by its own key (cells).
+    return this.made ??= new PlaceTemplates(shapes.tables as unknown as Tables, shapes.templates, { laid: false });
+  }
   static drawn(key: string, above = 'none'): DeepShape {
-    return new Content(key, this.setting).generate('drawnShape', { above }) as unknown as DeepShape;
+    const { graph, told } = this.places.draw(key, 'drawnShape', { given: { above } });
+    const beat = new Map(graph.places.map(p => [p.id, p.role as Beat]));
+    const { name, threat, met } = told as unknown as DeepShape;
+    return { name, threat, met, ways: graph.ways.map(({ a, b, kind, minutes, oneWay }) =>
+      ({ a: beat.get(a)!, b: beat.get(b)!, kind, minutes, ...oneWay ? { oneWay } : {} })) };
   }
   // Which role stands at each beat of a level.
   static roles(spec: DeepLevelSpec, key: string): Map<Beat, string> {
@@ -34,10 +40,11 @@ export class DeepShapes {
   // The shape's ways between the rooms at its beats, each called as the level calls its ways.
   static links(shape: DeepShape, spec: DeepLevelSpec, rooms: ReadonlyMap<Beat, string>, key: string): DeepLink[] {
     const draw = new Draw(`${key}:ways`), named = new Set<string>();
-    return shape.ways.map(([from, to, going]) => {
-      const a = rooms.get(from)!, b = rooms.get(to)!, long = going === 'long' && !named.has('long');
+    return shape.ways.map(({ a: from, b: to, ...going }) => {
+      const a = rooms.get(from)!, b = rooms.get(to)!;
+      const long = going.kind === 'crawl' && !going.oneWay && !named.has('long');
       if (long) { named.add('long'); }
-      return { id: `${a}__${b}`, a, b, ...this.goes[going], name: going === 'drop' ? this.dropped
+      return { id: `${a}__${b}`, a, b, ...going, name: going.oneWay ? this.dropped
         : draw.pick(long ? spec.shaped!.long : spec.shaped!.walks) };
     });
   }

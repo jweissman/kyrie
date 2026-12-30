@@ -2,7 +2,8 @@
 
 For whoever writes a place with it. A throwaway trial, to learn whether a Deem template can make a large place out of
 smaller ones: **it can, with no change to Deem.** What was then built (OR-13782) is [the words](#the-words-as-built) below;
-no floor in the game is drawn by it yet.
+the ring and the gauntlet, which every floor below the makers' works is, are written in
+them (`data/generation/deep/shapes.json`), and each floor is as it was.
 
 ## What there was
 

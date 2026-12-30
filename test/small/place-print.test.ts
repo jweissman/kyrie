@@ -1,16 +1,18 @@
 import { describe, expect, it } from 'bun:test';
+import shapes from '../../data/generation/deep/shapes.json';
 import { PlacePrint } from '../../src/cli/place-print';
 import { PlaceTool } from '../../src/cli/place-tool';
+import type { Tables, Templates } from '../../src/topology/place-inheriting';
 import { PlaceTemplates } from '../../src/topology/place-templates';
+import { DeepShapes } from '../../src/world/deep/deep-shapes';
 
 // A drawn place printed for its author (OR-13782; bin/kyrie deem place): its rooms in their cells, its ways by how they
 // go, what no line is drawn for written under it, and what 200 keys come to.
 const T = { __no_id: true };
 describe('a place printed', () => {
   it('has its rooms by role where they stand, and each way as it goes', () => {
-    const run = '=back(\'chute\', path(place(\'arrival\'), split(place(\'first\'), [nihil, path(place(\'aside\'), '
-      + 'by(\'long\', place(\'side\')))], place(\'second\')), place(\'worst\')))';
-    expect(PlacePrint.drawn('a', new PlaceTemplates({}, { run: { ...T, shape: run } }).strict('a', 'run'))).toEqual(['a: rooms 6, ways round 2, dead ends 0', '',
+    const { tables, templates } = shapes as unknown as { tables: Tables; templates: Templates };
+    expect(PlacePrint.drawn('a', new PlaceTemplates(tables, templates).strict('a', 'gauntlet'))).toEqual(['a: rooms 6, ways round 2, dead ends 0', '',
       '               [ aside  ]~~~~~[  side  ]', '                   |              ~',
       '[*arrival]-----[ first  ]-----[ second ]-----[ worst  ]', 'worst to arrival: crawl, 1 min, one way']);
   });
@@ -38,5 +40,16 @@ describe('the king\'s grave, an example of a floor', () => {
     expect(said[2]).toMatch(/^a: rooms 9, ways round 1, dead ends 2 +b: rooms 7, ways round 0, dead ends 3$/);
     expect(said.slice(-4, -2)).toEqual(['200 keys: 200 drawn at the first asking, 0 after more, 0 never',
       '  rooms: 7 in 70, 9 in 130']);
+  });
+});
+describe('the shapes of a floor below the makers\' works', () => {
+  it('have the ways they had before they were said in words, in their order', () => {
+    const by = new Map(Array.from({ length: 12 }, (_, n) => DeepShapes.drawn(`k${n}`)).map(s => [s.name, s]));
+    const said = (name: string) => by.get(name)!.ways.map(w => `${w.a} ${w.b} ${w.minutes}${w.oneWay ? ' down' : ''}`);
+    expect(said('ring')).toEqual(['arrival first 2', 'first second 2', 'second worst 2', 'arrival aside 6',
+      'aside side 6', 'side worst 6']);
+    expect(said('gauntlet')).toEqual(['arrival first 2', 'first second 2', 'second worst 2', 'first aside 2',
+      'aside side 6', 'side second 6', 'worst arrival 1 down']);
+    expect(DeepShapes.drawn('k', 'ring').name).toBe('gauntlet');
   });
 });
