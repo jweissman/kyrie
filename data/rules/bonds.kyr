@@ -205,6 +205,8 @@ Module world_bonds "Standing with people, and what each of them values" {
   // to lets them off (letsOff, as another story may have them do). Any story may ask whether somebody stands owing, and
   // to whom, and none asks which story it was of (DR-616).
   Relation owedFor(fact). Relation letsOff(group, group).
+  // A light somebody has left burning at a place, for one who went there and is not come home: two stories may ask for it.
+  Relation burnsFor(place).
   Query letOff(f: fact) means doneBy(f, ?g) and doneTo(f, ?to) and letsOff(?to, ?g).
   Query stillOwed(f: fact) means owedFor(f) and not letOff(f).
   Query owesWord(g: group, to: group) means owedFor(?f) and doneBy(?f, g) and doneTo(?f, to) and not letsOff(to, g).

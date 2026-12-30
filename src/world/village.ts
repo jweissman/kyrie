@@ -71,15 +71,22 @@ export class Village {
     return first ? KyrTemplates.group(this.template, 'promise', { t: s.id, w, ...first }, 'village promise') : [];
   }
   // How often a company has come home from below; and what the table has for it in the crypt after ({w}: the deep's
-  // first room; bands: who lives in the deep, whose first two floors' keepers hold the way down).
-  static under(region: Region, s: Settlement, w: string, bands: readonly DeepBand[]): string[] {
+  // first room; at.bands: who lives in the deep, whose first two floors' keepers hold the way down; at.first: as
+  // promise's).
+  static under(region: Region, s: Settlement, w: string,
+    at: { bands: readonly DeepBand[]; first?: FirstLead }): string[] {
     const homes = KyrTemplates.group(this.template, 'homes', { t: s.id, w }, 'village homes');
-    const [leader, below] = [0, 1].map(level => bands.find(b => b.keeps && b.level === level)?.id);
+    const [leader, below] = [0, 1].map(level => at.bands.find(b => b.keeps && b.level === level)?.id);
     if (!leader) { return homes; }
     const draw = new Draw(`${region.world ?? RegionKey.of(region)}:under`), called = draw.pick([...this.named]);
     const other = draw.pick(this.named.filter(n => n !== called));
     return [...homes, ...KyrTemplates.group(this.template, 'under', { t: s.id, leader, below: below ?? leader,
-      called: `${s.id}_${called}`, other: `${s.id}_${other}` }, 'village under')];
+      thread: at.first ? this.thread(s) : '', called: `${s.id}_${called}`, other: `${s.id}_${other}` }, 'village under')];
+  }
+  // What a story that carries on the smith's promise is bound to.
+  private static thread({ id }: Settlement): string {
+    return ` word bound to ${id}_word. giver bound to ${id}_smith. owed bound to ${id}_innkeeper.`
+      + ` far bound to ${id}_wood_stones.`;
   }
   // Those of the village that a story under it may be about.
   private static readonly named = ['merchant', 'smith', 'innkeeper'] as const;

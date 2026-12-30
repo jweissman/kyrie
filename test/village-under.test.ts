@@ -11,7 +11,7 @@ import { GraveTable } from './support/grave-table';
 describe('what waits under the church', () => {
   it('is nothing on the first going-down, and one story of the table\'s after a homecoming', async () => {
     const t = await GraveTable.start(KyrTemplates.group(Village.template, 'under',
-      { t: 'v', leader: 'v_keeper', below: 'v_keeper', called: 'v_smith', other: 'v_innkeeper' }, 'under').join('\n  '));
+      { t: 'v', leader: 'v_keeper', below: 'v_keeper', called: 'v_smith', other: 'v_innkeeper', thread: '' }, 'under').join('\n  '));
     const waits = () => AwaitedStagings.waiting(t.campaign).map(r => [r.id, r.asks!.on]);
     await t.play(...GraveTable.down);
     expect([TableDraws.drawn(t.campaign), waits()]).toEqual([[], [['tvunder', 'grave'], ['tvunderagain', 'grave']]]);

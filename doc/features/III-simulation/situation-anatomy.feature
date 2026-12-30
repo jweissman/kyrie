@@ -267,14 +267,21 @@ Feature: Situations of participants, circumstances, interests, tensions and ways
     In: somebody who came after the company
     Test: is past mending, and said to be so at the first sight of him; nothing the page offers is a rescue
 
-  @OR-13790 @P1 @direction
+  @OR-13790 @P1
   Scenario: A scenario is drawn among those that fit the place, or carry on a thread the world holds
-    Wanted: "this way the assembler can maybe even narrow down the table to thematically relevant things or things that
-      advance an existing plotline" | the owner, 30 December (asks/2026-12-30-deeper-and-more-kinds.md, DR-628)
-    How: acceptance: with a thread open that a scenario can carry on, one that does is drawn before one that starts another;
-      a scenario out of keeping with its place is never drawn; why each was kept or left out can be read
-    Status: open (30 Dec)
-    When: M22-gamma, World
+    Spec: test/year-uncut.test.ts
+    In: a story that carries on a thread
+    Test: is drawn where the company knows of it and it is still owed, and left out, with why, where not
+    Sources: OR-13790 (the owner, 30 December: "this way the assembler can maybe even narrow down the table to
+      thematically relevant things or things that advance an existing plotline", DR-628, DR-650,
+      asks/2026-12-30-deeper-and-more-kinds.md)
+    Status: closed (30 Dec): the smith's promise, known to the company and still owed, draws the year not cut before any
+      other; one of another ground is never drawn; `bin/kyrie inspect --why draw` says why each was kept or left out
+
+  Scenario: A word the company takes on itself is kept, or is said to its face (OR-13790)
+    Spec: test/year-uncut.test.ts
+    In: the year not cut
+    Test: taken on and not kept, is said to the company's face, and three stubs of candle stand by the name
 
   @OR-13791 @P1 @requirement
   Scenario: Lives meet many shapes of story, and not many names of one

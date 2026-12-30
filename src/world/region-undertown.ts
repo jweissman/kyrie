@@ -286,6 +286,7 @@ export class RegionUndertown {
     // Under the woods, the way up to the stones drawn for the world, and the deep's second door off it (its vent).
     const beside = DeepSites.beside(plan.purpose, plan.layout), depths = this.depths(plan.layout);
     const dreams = { t, innkeeperat: values.keeperat, glassat: depths.first! };
+    const first = this.onward(region, s, plan);
     return [...wooded ? RegionWoods.lines(s, { w, site: site.name, old: makers.epithet,
       approach: FirstDeep.approach(region),
       archetype: ReferenceSettlement.archetype(region), smith: `${s.id}_smith`,
@@ -294,8 +295,7 @@ export class RegionUndertown {
       : this.vaulted(s, { w, site: site.name }),
       // And the first way down to it, under the church of the village beside them (OR-13290).
       ...wooded ? [...Village.crypt(region, s, { w, site: site.name }),
-        ...Village.under(region, s, w, plan.bands),
-        ...Village.promise(s, w, this.onward(region, s, plan)),
+        ...Village.under(region, s, w, { bands: plan.bands, first }), ...Village.promise(s, w, first),
         ...DeepWrong.lines(s, { w, site: site.name,
         wild: DeepWrong.wild(region), purpose, layout: plan.layout, last: depths.last! })] : [],
       // The measures every deep site declares are the country's already when it has one of its own.

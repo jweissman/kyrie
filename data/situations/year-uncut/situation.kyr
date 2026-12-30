@@ -1,0 +1,74 @@
+Module year_uncut "The year not cut" {
+  Entity party: group "You".
+  // The room with the broken wall, and the place out in the wood where the one who is not come home had gone.
+  Place home "the vault" is room.
+  Place far "the stones" is room outdoors.
+  Entity giver: group "whoever gave their word".
+  Entity owed: group "whoever it was given to".
+  // The word itself, the world's and not this story's (bonds.kyr's doneBy, doneTo, owedFor): that somebody would go
+  // there with the mother of whoever it was given to. She went alone.
+  Entity word: fact "a promise".
+
+  Relation came(group) private. Relation from(group, place) private. Relation answered(group) private. Relation cut(fact) private. Relation open(fact) private. Relation cutByTwo(fact) private.
+  Relation ourWord(group) private. Relation kept(group) private. Relation broke(group) private. Relation spoke(group) private. Measure homeBy(group) private. Measure lastNight(group) private.
+  Query to_be_had(g: group) means able(g) and not asleep(g) and not hostile(g, party).
+
+  // ── By her name ────────────────────────────────────────────────────────────────────────────────────────────────
+  Observe names at home as fixture when not cut(word) and not cutByTwo(word) "The keepers of the church are cut in the wall here, one under another, each with two years. The last has one year, and a space.".
+  Rule comes when not came(owed) and at(owed, ?from) and able(owed) { Assert came(owed). Assert from(owed, ?from). Assert at(owed, home). Set homeBy(owed) to watch(clock) + 36. }
+  Rule goes_home when came(owed) and from(owed, ?from) and at(owed, home) and not at(party, home) and (answered(party) or watch(clock) >= homeBy(owed)) { Assert at(owed, ?from). }
+  Entity stands: fact "{owed} stands in {home} with a chisel, before a name that wants a year.".
+  Rule finds_her when at(party, home) and at(owed, home) and not knows(party, stands) says "{owed} has a hand flat on the wall and a chisel in the other. 'My mother,' says {owed}. 'It wants a year. I have come down three times to cut it.'" said by owed teaches stands { }
+  Objective hear when knows(party, stands) and at(owed, home) and stillOwed(word) until answered(party) toward owed "Answer {owed}.".
+  Entity unwoken: fact "{owed}'s mother went by {giver}'s door on her toes, and did not knock.".
+  Topic asks with owed "Hear {owed} out" when knows(actor, stands) and stillOwed(word) once {
+    Says "'She did not wake {giver}. I heard her go by, and I have never said so,' says {owed}. 'If I cut it she is dead, and {giver} owes her nothing. If I do not, there is somebody to wait for, and {giver} still has a light to carry.'".
+    On discuss { Assert knows(actor, unwoken). }
+  }
+  Topic says_cut with owed "Say to cut the year" answering asks when stillOwed(word) {
+    Says "It takes four figures, and {owed} does not hurry them. 'There,' says {owed}, and blows the dust out. 'I had better go and tell {giver}.'".
+    On discuss { Assert answered(actor). Assert cut(word). Assert letsOff(owed, giver). }
+  }
+  Topic says_open with owed "Say to leave it open" answering asks when stillOwed(word) {
+    Says "'Then it stays,' says {owed}, and puts the chisel away. 'I think I came down here to be told so.'".
+    On discuss { Assert answered(actor). Assert open(word). }
+  }
+  Topic takes_it with owed "Take {giver}'s word on yourself, to go there with a light" answering asks when stillOwed(word) {
+    Says "'You?' says {owed}, and looks at you for some time. 'She went after dark. Go when she went. I will watch for three nights, and cut it when I have seen it.'".
+    On discuss { Assert answered(actor). Assert ourWord(actor). Set lastNight(actor) to day(clock) + 3. Assert letsOff(owed, giver).
+      Assert doneBy(ours, actor). Assert doneTo(ours, owed). Assert owedFor(ours). }
+  }
+
+  // ── The company's word ─────────────────────────────────────────────────────────────────────────────────────────
+  Entity ours: fact "You promised {owed} to go to {far} after dark with a light, within three nights.".
+  Objective keep_it when ourWord(party) and stillOwed(ours) until kept(party) toward far "Set a light at {far} after dark, for {owed}'s mother.".
+  Action makes_light "Make a light on the lowest stone, for {owed}'s mother" at far {
+    Requires ourWord(actor) and stillOwed(ours) and dark() and not burnsFor(far).
+    Time 10 minutes.
+    On success { Assert burnsFor(far). }
+    Result "You make a small fire on the lowest stone, out of what the wood has let fall. It is very little light for so much dark. You stay until it has taken.".
+  }
+  Rule keeps when ourWord(party) and stillOwed(ours) and burnsFor(far) and dark() { Retract owedFor(ours). Assert kept(party). Assert cut(word). }
+  Observe ashes at far as fixture when kept(party) "There are ashes on the lowest stone, and somebody has put flowers by them.".
+  Rule lapses when ourWord(party) and stillOwed(ours) and day(clock) > lastNight(party) and not dark() { Retract owedFor(ours). Assert broke(party). }
+
+  // ── Met again ──────────────────────────────────────────────────────────────────────────────────────────────────
+  // The wall says how it was left, wherever it was settled since: cut that day, or by two of them, or left with a stub
+  // of candle for each night that nobody came.
+  Rule since when open(word) and not stillOwed(word) and not at(party, home) { Assert cutByTwo(word). }
+  Observe wall_cut at home as fixture when cut(word) and not kept(party) "The last keeper has her second year. The cuts are still white.".
+  Observe wall_kept at home as fixture when cut(word) and kept(party) "The last keeper has her second year, and under it a small flame, cut by the same hand.".
+  Observe wall_open at home as fixture when open(word) and stillOwed(word) "A candle has been set on the floor under the last name. It is lit whenever you come.".
+  Observe wall_since at home as fixture when cutByTwo(word) "The last keeper has her second year. It is cut in two hands, and one of them is not used to stone.".
+  Observe wall_broken at home as fixture when broke(party) "There are three stubs of candle on the floor under the last name, and still no year.".
+  Rule one_plate heard near owed when cut(word) and not ourWord(party) and not at(owed, home) and together(owed, party) and to_be_had(owed) once says "'I laid one plate last night,' says {owed}. 'I had not known that I was laying two.'" said by owed { }
+  Rule thanks heard near owed when kept(party) and together(owed, party) and to_be_had(owed) once says "'I saw it,' says {owed}. 'I stood at the last house until it went out. Then I went down and cut the year.'" said by owed { Assert grateful(owed, party). Increase standingWith(owed, party) by 2. }
+  Rule blames heard near owed when broke(party) and together(owed, party) and to_be_had(owed) once says "'I watched for three nights,' says {owed}. 'You had only to say no. {giver} at least did not know that she had gone.'" said by owed { If standingWith(owed, party) > 0, Decrease standingWith(owed, party) by 1. }
+  // Left open, it is the company's to keep to itself, or not: whoever gave their word still thinks they slept through it.
+  Topic tells with giver "Tell {giver} that she did not knock" when knows(actor, unwoken) and open(word) and stillOwed(word) once {
+    Says "{giver} is quiet for a long time. 'Three years,' says {giver}. 'And {owed} knew.'".
+    On discuss { Assert letsOff(owed, giver). Assert spoke(actor). }
+  }
+  Rule told_on heard near owed when spoke(party) and together(owed, party) and to_be_had(owed) once says "'That was mine to tell,' says {owed}." said by owed { If standingWith(owed, party) > 0, Decrease standingWith(owed, party) by 1. }
+  Goal false.
+}
