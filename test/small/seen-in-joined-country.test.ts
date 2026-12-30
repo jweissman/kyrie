@@ -29,6 +29,7 @@ class Hold {
       Passage gate "the gate" is passage between road and hall. Passage arch "the arch" is passage between hall and hearth.
       Passage steps "the steps" is stair between hall and cellar.
       Person old "the old giantess" at hearth { Role "a giantess by the fire". Ancestry human. Peaceable. }
+      Person carter "the carter" at road { Role "a carter". Ancestry human. Peaceable. }
       Entity why: fact "Why they keep the salt.".
       Relation given(group). Topic tells with old "Ask her why they keep it" when ${asks} {
         Says "She tells you.". On discuss { Assert knows(actor, why). } }
@@ -38,7 +39,7 @@ class Hold {
       imports: ['party', 'road'], roles: { party: { type: 'group' }, road: { type: 'place' } } }),
   });
   // The company on the road, and the hold come into the world after its first pages are drawn.
-  static async come(asks = 'true'): Promise<PlaySession> {
+  static async come(asks: string): Promise<PlaySession> {
     const source = new OverlayBundleSource(NodeBundleSource.shared, this.files(asks));
     const s = await PlaySession.start(source.resolve('jc/road.campaign.json'), 'joined', source);
     await Played.perform(s, 'wait'); await Played.perform(s, 'wait');
@@ -63,17 +64,34 @@ class Hold {
     return { cellar, hall: led() };
   }
 }
+// What the page leads with and says of the aim, in the game played on and in the same game saved there and opened again.
+class Led {
+  readonly here; readonly opened;
+  constructor(s: PlaySession) {
+    this.here = Led.of(s); this.opened = Led.of(PlaySession.resume(JSON.parse(JSON.stringify(s.checkpoint()))));
+  }
+  private static of(s: PlaySession) {
+    const { glance: g } = new HonestPlayer(s).glanced, where = (id: string) => CompanyRecall.where(s.campaign, id);
+    return { acts: g.acts.map(a => a.label), gold: g.acts.filter(a => a.continues).map(a => a.label),
+      said: g.continuance?.said, last: [where('h__carter'), where('h__old')] };
+  }
+}
 describe('someone seen in a country taken up after the life began', () => {
-  it('is remembered where the company left them, as they are when the game is opened again', async () => {
-    const s = await Hold.come(), where = (of: PlaySession) => CompanyRecall.where(of.campaign, 'h__old');
+  // OR-11361: an aim toward somebody the company had stood beside said that nobody had told it where they were, until
+  // they were spoken to or the game was saved and opened again.
+  it('is remembered and led toward with no word said to them, alike when the game is opened again', async () => {
+    const s = await Hold.come('true'), read: Led[] = [];
+    const at = async (...ways: [by: string, to: string][]) => { await Hold.go(s, ...ways); read.push(new Led(s)); };
+    expect(CompanyRecall.where(s.campaign, 'h__carter')).toBe('r__road');
     await Hold.go(s, ['gate', 'hall']);
-    expect(where(s)).toBeUndefined();
-    await Hold.go(s, ['arch', 'hearth'], ['arch', 'hall']);
-    const again = PlaySession.resume(JSON.parse(JSON.stringify(s.checkpoint())));
-    expect([where(s), where(again)]).toEqual(['h__hearth', 'h__hearth']);
-  });
-  it('is led toward from the next room as from further off', async () => {
-    expect(await Hold.back('true')).toEqual({ cellar: 'To the hall', hall: 'To the hearth' });
+    expect(CompanyRecall.where(s.campaign, 'h__old')).toBeUndefined();
+    await Hold.go(s, ['arch', 'hearth']);
+    Pursuit.follow(s.campaign, 'h__learn');
+    await at(); await at(['arch', 'hall']); await at(['steps', 'cellar']);
+    expect(read.map(r => r.here)).toEqual(read.map(r => r.opened));
+    expect(read.map(r => r.here.last)).toEqual([1, 2, 3].map(() => ['r__road', 'h__hearth']));
+    expect(read.map(r => [...r.here.gold, r.here.said])).toEqual([['Talk to the old giantess', undefined],
+      ['To the hearth', undefined], ['To the hall', undefined]]);
   });
   it('is led toward from neither, while they have nothing for the aim', async () => {
     expect(await Hold.back('given(actor)')).toEqual({ cellar: undefined, hall: undefined });
