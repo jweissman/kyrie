@@ -76,7 +76,6 @@ export class PendingPlacements {
   static async hold(campaign: Campaign, units: readonly LazyUnit[], modules: readonly BundleRequest[],
     at: { source: BundleSource; path: string; start?: string; frame?: boolean }): Promise<PendingPlacement[]> {
     const held = this.fit(campaign, units, modules, { start: at.start, ...at.frame ? { apart: 0 } : {} });
-    if (held.some(h => this.isSoon(h))) { this.assembled = at.source; }
     const settled = held.flatMap(h => h.unit.settles ?? []);
     if (settled.length) { campaign.commitWorld(campaign.world.apply(settled.map(call => ({ kind: 'assert', call })))); }
     return Promise.all(held.map(async ({ unit, requests, places, far }) => ({ id: unit.id, places,
@@ -236,9 +235,6 @@ export class PendingPlacements {
     const soon = this.held(campaign).filter(p => p.soon), w = campaign.world;
     return this.among(campaign, soon, [w.one('at', campaign.playerActor ?? 'party') ?? '']).length ? soon : [];
   }
-  // Where what is held through the first frame is read from where its session is given no other (a game resumed from a
-  // checkpoint in the process that drew it, with no frontier of its own: the source the world was drawn from).
-  static assembled?: BundleSource;
   // Those the first frame reads taken up before it is told (OR-7850): where the company begins among some, they and any
   // that lie where a way offered there goes, in the world's order and as the world installed whole had them at its
   // start; the rest wait for the frames after. Where it begins among none, none, whatever lies a way off: a way's row

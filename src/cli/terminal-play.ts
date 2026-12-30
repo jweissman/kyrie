@@ -4,6 +4,7 @@ import { CheckpointStore } from '../session/checkpoint-store';
 import { PlaySession, type SessionCheckpoint } from '../session/play-session';
 import { Campaign, type CampaignSave } from '../campaign/campaign';
 import { Frontier } from '../world/frontier';
+import { AwaitedStagings } from '../campaign/awaited-stagings';
 import { FreshSeeds } from '../world/fresh-seeds';
 import { FirstChoice } from '../creation/first-choice';
 import { DrawnWorld } from '../composition/drawn-world';
@@ -102,7 +103,7 @@ export class TerminalPlay {
     const drawn = session.transcript.drawn;
     if (drawn && Frontier.generated(session.scenario)) {
       session.extend(new Frontier(session.seed, NodeBundleSource.shared, DrawnWorld.options(drawn)));
-    }
+    } else { session.extend(new AwaitedStagings(NodeBundleSource.shared)); }
     return session;
   }
 }

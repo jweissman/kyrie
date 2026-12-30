@@ -17,6 +17,10 @@ export class AwaitedStagings {
   // brings in, read from where the world is. A world that goes on has more (Frontier).
   constructor(private readonly source: BundleSource) {}
   expand(campaign: Campaign): Promise<void> { return AwaitedStagings.begin(campaign, this.source); }
+  // What such a world held through its first frame, from where this one is and from no other's (OR-13894).
+  takeUp(campaign: Campaign, ids: readonly string[], stop?: () => boolean | Promise<boolean>) {
+    return ModuleBundle.pending.takeUp(campaign, ids, this.source, stop);
+  }
   // Of what a module stages, what is installed at once; the rest wait.
   static now(campaign: Campaign, { staged = [] }: { staged?: BundleRequest[] }, source: BundleSource): BundleRequest[] {
     const waiting = staged.filter(r => r.awaits);
