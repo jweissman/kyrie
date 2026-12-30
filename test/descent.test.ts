@@ -60,6 +60,9 @@ class Descent {
     // Wren's record was walked before the denser deep (OR-1230 to OR-1234), and plays as it was walked, as level-chart
     // and long-expedition play it: the bands that put on the adit level since taken out of it (WrenRecord, OR-8565).
     if (seed === 'wren') { WrenRecord.clear(s); }
+    // And d4's before the SRD's bodies (30 December): three spiders keep the unfinished hall now, whose bite ends a
+    // bard, a pilgrim and a mason of the second level as they come in, and the page says so of the way.
+    if (seed === 'd4') { WrenRecord.unkept(s, 'region__w8_still_unfinished'); }
     // A purse for the road: the routes were written when a treasure sold for its whole worth, and buy their light,
     // food and glossaries from what they sell; a dealer pays half now (the cold review of 1 November).
     const store = (s.campaign as unknown as { creatures: CreatureStore }).creatures;
@@ -100,6 +103,7 @@ describe.skipIf(!process.env.KYRIE_LONG)('deep sites played to their hearts', ()
   // goes home to gain one: the reading-glass is past this record.
   // (27 December: the town over the woods is Fenstead now; and what keeps the drowned hall falls on the company as it
   // gathers up the coins there, not as it comes in, so that Wenna has no level yet to raise her strength at.)
+  // (30 December: what keeps the pipe gallery is named in no record, being drawn from the SRD's creatures.)
   it('goes down through the drained cisterns to the Wardens\' archive, by a second company in a second world', async () => {
     const s = await Descent.play('thorn', 'ranger');
     expect(s.campaign.world.one('at', 'party')).toBe('region__w8_cistern_archive');
@@ -113,6 +117,7 @@ describe.skipIf(!process.env.KYRIE_LONG)('deep sites played to their hearts', ()
   // company goes back to the cantors' rooms to rest before it takes the bell.)
   // (27 December, on the dice as the SRD reads them, DR-491, nobody is hurt at the unsung stone, and there
   // is nothing to see to.)
+  // (30 December, on the SRD's bodies: nothing keeps the long hall behind the humming thing.)
   it('brings the Stone-Singers\' tuning-stone up out of their hall, by a bard who reads the old script', async () => {
     const s = await Descent.play('d4', 'bard');
     expect(s.campaign.world.test(ModuleWriter.call('region__w8_raised'))).toBe(true);

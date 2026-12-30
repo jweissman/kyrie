@@ -44,4 +44,24 @@ describe('the bands about a company, once the time of an act has left it otherwi
     DangerSense.forget();
     expect(asked()).toBeGreaterThan(0);
   }, 20_000);
+  // The conger that is in the gate-well from nine at night: its fight had been played out, 102 times over, in the turn
+  // that searched the room above it (the night of 30 December; OR-13667).
+  it('are weighed before the hour that brings one of them a step from the company, where the page offers to wait it', async () => {
+    const t = await Tiny.start(`Place loft "the loft" is room outdoors. Place yard "the yard" is room outdoors.
+      Passage ladder "the ladder" is path between loft and yard.
+      Person pack "the pack" nowhere { Role "a pack". Species wolf. Numbers 1. Temperament savage. }
+      Rule prowls when not at(pack, yard) and watch(clock) >= 2 { Assert at(pack, yard). }
+      Company party "You" of 2 at loft. Goal false.`,
+    { party: ['Wynn', 'Thea'].map(name => ({ name, raceId: 'human', classId: 'warrior' })), seed: 'b',
+      horizon: ['inhabitants'] });
+    const { campaign } = t;
+    expect(DangerSense.near(campaign)).toEqual([]);
+    DangerSense.forget();
+    Array.from(ReckonedAhead.steps(campaign, (at, of) => StandingAhead.of(at, of)));
+    await t.perform('wait_hour');
+    expect(DangerSense.near(campaign)).toEqual(['t__pack']);
+    const read = DangerSense.played;
+    expect(DangerSense.reckon(campaign, 't__pack')).toBeDefined();
+    expect(DangerSense.played - read).toBe(0);
+  }, 20_000);
 });

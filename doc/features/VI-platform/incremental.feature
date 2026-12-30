@@ -1649,6 +1649,22 @@ Feature: Incremental computation
     Status: open (28 Dec)
     When: M22-beta, Game
 
+  @OR-13667 @P2 @defect
+  Scenario: A band that the hour brings a step from the company is weighed before that hour
+    Wanted: The turn that searched the gatehouse of the Iscoed gate took 271 ms, 190 of them 102 fights with the conger,
+      which the world's own rule puts in the well below from nine at night: the host foresaw how the hour would leave the
+      company, and not whom it would bring. With the SRD's bodies that fight sits near a line, where thirty fights had
+      settled it, and the slowest turn in twenty stood at 12.8 times the fixed reckoning for a limit of 9.77 | the
+      nightly of 30 December
+    Status: closed (30 Dec, nightly-1230): the company foreseen after an hour has whoever the world's rules bring or
+      take by that hour, the conger among them, and ReckonedAhead.about weighs a band newly a step from it; the search
+      takes under 150 ms, and the slowest turn in twenty is 171 ms for 271, 8.15 times the fixed reckoning for 13.12
+      by the same machine. Whom a night's dice bring is OR-13224's still
+    Spec: test/small/standing-led.test.ts
+    In: the bands about a company, once the time of an act has left it otherwise
+    Test: are weighed before the hour that brings one of them a step from the company, where the page offers to wait it
+    When: M22-beta, Instruments
+
   Scenario: The bands about a company that a friend joins are weighed before he does
     Spec: test/small/standing-ahead.test.ts
     In: the bands about a company, once an act has left it otherwise

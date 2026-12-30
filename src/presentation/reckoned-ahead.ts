@@ -64,10 +64,12 @@ export class ReckonedAhead {
     for (const at of DangerSense.askedLately(campaign)) { yield* this.weighed(after, at); }
   }
   // And of the bands a step on from another place it would come to, whether the page there may lead in among them: it
-  // asks that first of all, of bands no page before it need have asked of (OR-13454).
+  // asks that first of all, of bands no page before it need have asked of (OR-13454). Of the same place, whoever will
+  // have come a step from it by then: their whole reckoning, which its screen tells as they are heard there.
   private static *about(campaign: CampaignView, after: CampaignView): Generator<void> {
-    if (Knowing.here(after) === Knowing.here(campaign)) { return; }
+    const stays = Knowing.here(after) === Knowing.here(campaign), were = new Set(DangerSense.near(campaign));
     for (const group of DangerSense.near(after)) {
+      if (stays) { if (!were.has(group)) { yield* this.weighed(after, group); } continue; }
       yield* this.weighed(after, { of: 'doubted', group }); yield* this.weighed(after, { of: 'asks', group });
     }
   }

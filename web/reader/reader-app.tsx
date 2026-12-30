@@ -640,9 +640,11 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
     await this.told(this.engine.request<Frame | null>({ kind: 'earn' }), { cursor: 0, open: [], hovered: undefined });
   };
   // What the glance says stands where nothing is led (the aim's frontier), for the inspection a gold walk reads.
-  static frontier(glance: { continuance?: { kind: string; said?: string } }): { frontier?: string } {
+  // risked: the row the page says is the aim's way at a risk, which is never drawn gold (GoldSaid.stops).
+  static frontier(glance: { continuance?: { kind: string; said?: string; witness?: string; risk?: true } }):
+    { frontier?: string; risked?: string } {
     const k = glance.continuance;
-    return k?.kind === 'frontier' && k.said ? { frontier: k.said } : {};
+    return k?.kind === 'frontier' && k.said ? { frontier: k.said } : k?.risk && k.witness ? { risked: k.witness } : {};
   }
   static earned(view: View, screen?: Screen): View | undefined {
     if (view === 'map') { return Surfaces.has(screen, 'the_map') ? view : undefined; }

@@ -74,6 +74,7 @@ export class EngineWordFamilies {
     ['src/presentation/aim-needs.ts', /travel:/, 'requests'],
     // An aim's names linked in its words: whom it is about is given by reference, and its words say only where the name
     // stands in them; the link's own form.
+    ['src/presentation/aim-cold.ts', /why\.startsWith\(shut\)/, 'shaping'],
     ['src/presentation/aim-named.ts', /href\.startsWith/, 'requests'],
     ['src/presentation/aim-named.ts', /test\(label\)|word\.test\(p\)/, 'shaping'],
     ['src/presentation/aim-named.ts', /e\.name\.includes/, 'kyr-syntax'],

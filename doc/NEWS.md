@@ -5,7 +5,7 @@ sprint, and the large initiatives, each in a few lines. `scripts/support status`
 from the tree. What is true of the product is [STATUS.md](STATUS.md); what is ruled is
 [DECISIONS.md](DECISIONS.md).*
 
-**As of 29 December 2026.**
+**As of 30 December 2026.**
 
 ## The mission: M22 beta, its fifth revision closed
 
@@ -73,6 +73,8 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 - **Five virtues, tried in the laboratory** (DR-592): two to a character change whom they strike, whom they shield and when
   they mend; [what it showed](design/2026-12-29-virtues-in-combat.md). Nothing of it is in the game. A guard nobody can see
   no longer breaks off a fight (OR-13633).
+- **Whoever the hour brings near is reckoned before it comes** (OR-13667): the slowest turn in twenty on the reference walk
+  is 171 ms, where the night of 30 December read 271.
 - **The paintings wanted** are counted again, the most wanted first ([the list](design/paintings-needed.md)).
 
 ## Next to land

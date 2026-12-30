@@ -6,6 +6,7 @@ import type { Creature } from '../creature';
 import type { Battle } from '../battle';
 import { CreatureStore } from '../creature-store';
 import { FightLease } from '../fight-lease';
+import { Beside } from './beside';
 import { CampaignTick } from './campaign-tick';
 import { Environment } from './environment';
 import { FieldResolver } from './field-resolver';
@@ -77,13 +78,15 @@ export class StandingAhead {
   private static readonly spirited = 0.6;
   // What a fight is weighed by of the company there: who they are and how they stand, and where: the ground, its laws,
   // weary or not, and in the dark or not (ForecastKey). Not what light they go by, nor how long what they are under has
-  // to run. And where they stand: another place has other bands about it (ReckonedAhead.about).
+  // to run. And where they stand, and who is a step on: another place has other bands about it, and so has another hour
+  // (ReckonedAhead.about).
   private static mark(at: CampaignView): string {
     const { world, playerActor: you, readout: { partyIds } } = at;
     return JSON.stringify([you && world.one('at', you), this.those(at, partyIds).map(({ id, base, state: s }) => [id,
       base, s.hp, s.mana, s.daily, s.ready, s.learnedAbilities,
       s.conditions.map(c => c.id).filter(c => !Flames.idle(c)),
-      s.inventory?.filter(i => i.equipped)]), Environment.encounter(world, you, [...partyIds])]);
+      s.inventory?.filter(i => i.equipped)]), Environment.encounter(world, you, [...partyIds]),
+      Beside.near(world, you, at.readout)]);
   }
   private static those({ readout }: CampaignView, ids: readonly string[]): Creature[] {
     return ids.flatMap(id => readout.creatures.filter(c => c.id === id));
@@ -119,7 +122,8 @@ export class StandingAhead {
   }
   // So many minutes on, as the hours alone would leave them (by: what they are done with, by its resolver): what runs
   // on the world's clock has run out, their light with it, and they are weary, or hungry, as the world's own rules have
-  // it by then (needs.kyr).
+  // it by then (needs.kyr); and whoever comes or goes by the hour has (the conger that is in the gate-well from nine:
+  // its fight had been played out, 102 times over, in the turn that searched the room above it).
   private static later(at: CampaignView, minutes: number, by = ''): CampaignView {
     const { readout: was, playerActor: you, world } = at, asleep = this.sleeps.has(by);
     const watches = Math.floor(((at.minutes ?? 0) + minutes) / 10);
@@ -130,16 +134,20 @@ export class StandingAhead {
     const passed = world.apply([...CampaignTick.clock(world, { ...was, elapsed: was.elapsed + watches }),
       ...this.lit(company) && !this.lit(left) ? [{ kind: 'retract' as const, call: this.light(you) }] : [],
       ...asleep ? [{ kind: 'retract' as const, call: ModuleWriter.call('weary', you) }] : []]);
-    return this.standing(at, left, was.partyIds, asleep ? passed : this.wearied(passed));
+    return this.standing(at, left, was.partyIds, this.passed(passed, you, asleep));
   }
   private static lit(company: readonly Creature[]): boolean {
     return company.some(c => c.state.conditions.some(s => Flames.light(s.id)));
   }
   private static readonly wants = new Set(['weary', 'hungry']);
-  private static wanting(c: Change): boolean { return c.kind === 'assert' && this.wants.has(c.call.name); }
-  private static wearied(world: World): World {
-    return world.apply((world.module.rules ?? []).filter(r => r.effects.some(c => this.wanting(c)))
-      .flatMap(r => CampaignTick.solved(r, world)).flatMap(([changes]) => changes.filter(c => this.wanting(c))));
+  // What of a rule's is foreseen: what they come to want, unless they sleep, and where anybody but them is.
+  private static foreseen({ kind, call }: Change, you: string, asleep: boolean): boolean {
+    return call.name === 'at' ? call.args[0] !== you : !asleep && kind === 'assert' && this.wants.has(call.name);
+  }
+  private static passed(world: World, you: string, asleep: boolean): World {
+    return world.apply((world.module.rules ?? []).filter(r => r.effects.some(c => this.foreseen(c, you, asleep)))
+      .flatMap(r => CampaignTick.solved(r, world))
+      .flatMap(([changes]) => changes.filter(c => this.foreseen(c, you, asleep))));
   }
   // The campaign as it stands, with these creatures so, the company of these, and the world this.
   private static standing(campaign: CampaignView, left: readonly Creature[],

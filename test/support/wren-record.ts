@@ -18,4 +18,11 @@ export class WrenRecord {
     c.commit(c.world.apply([{ kind: 'assert', call: ModuleWriter.call('turnedAway', 'party') },
       ...here.map(r => ({ kind: 'retract', call: ModuleWriter.call('at', ...r.args) }))]));
   }
+  // A room a record was walked through with nobody to fight in it, as it was then.
+  static unkept(s: PlaySession, place: string): void {
+    const c = s.campaign as unknown as { world: { apply(c: unknown[]): unknown }; commit(w: unknown): void };
+    const there = s.campaign.world.related('at').filter(r => r.args[1] === place
+      && s.campaign.module.entities.some(e => e.id === r.args[0] && e.type === 'group'));
+    c.commit(c.world.apply(there.map(r => ({ kind: 'retract', call: ModuleWriter.call('at', ...r.args) }))));
+  }
 }
