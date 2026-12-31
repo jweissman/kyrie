@@ -3,6 +3,8 @@ import { Tiny } from '../support/tiny';
 import { HeroPage } from '../../src/frame/hero-page';
 import { PartyAside } from '../../src/creation/party-aside';
 import { Companions } from '../../src/process/companions';
+import type { Bargain } from '../../src/presentation/campaign-reading';
+import { CompanyTerms } from '../../src/presentation/company-terms';
 import type { CreatureStore } from '../../src/creature-store';
 
 // A companion asked to stay, or to come on, answers in their own name, whoever they are (OR-7001: on s0 "Ask Thea to
@@ -59,6 +61,16 @@ class Hire {
   }
 }
 describe('somebody hired for a week', () => {
+  it('has terms that say when the last day has come, and what comes of parting where they were hired', () => {
+    const inn = { id: 'inn', label: 'the inn' };
+    const hire: Bargain = { who: 'giles', pronoun: 'he', hire: 6, weekly: true, andShare: false, onShare: false,
+      owed: false, asks: false, until: 1008, now: 900, coin: 0, bad: false, here: 'inn', home: inn };
+    const last = CompanyTerms.of(hire, 'Giles Marsh'), first = CompanyTerms.of({ ...hire, now: 0, here: 'road' }, 'Giles Marsh');
+    expect([last.said, last.parts]).toEqual(['With you until day 8, for 6 coin. This is the last day of it.',
+      'If you part, he keeps the coin for the day left, stays here, and leaves you what he carries of yours.']);
+    expect([first.said, first.parts]).toEqual(['With you until day 8, for 6 coin.',
+      'If you part, he keeps the coin for the seven days left, goes back to the inn, and leaves you what he carries of yours.']);
+  });
   it('is paid six coin, asks for a share once from the fourth day, and goes when the week is out', async () => {
     const t = await hired();
     await t.play('Talk to Giles', Hire.join);
@@ -68,7 +80,7 @@ describe('somebody hired for a week', () => {
     expect(asked).toBeGreaterThanOrEqual(72);
     expect(asked).toBeLessThan(96);
     await t.play('Say that it was for the week');
-    const left = await Hire.until(t, /That is the week/);
+    const left = await Hire.until(t, /That is the week.* leaves the company/);
     expect(asked + left).toBeGreaterThanOrEqual(168);
     expect(t.journey.taken.filter(s => /equal share/.test((s as unknown as { page: string }).page))).toHaveLength(1);
     // And can be hired again where he is, for another.

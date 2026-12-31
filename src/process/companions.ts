@@ -45,8 +45,8 @@ export class Companions {
     const { willing = [], dear = [] } = Object.groupBy(world.related('willing').filter(r => r.args[1] === actor)
       .map(r => r.args[0]!), w => this.affordable(world, actor, w) ? 'willing' : 'dear');
     const asked = this.asked(world).filter(a => this.askable(world, a, actor)).map(a => a.who);
-    // Nor one the company has itself let go: they would come again, and it is for the player to think of it. Parted with
-    // at a churchyard, one had been the gold's next step there (OR-13997).
+    // Nor one the company has itself let go: they would come again, and it is for the player to think of it. Parted
+    // with at a churchyard, one had been the gold's next step there (OR-13997).
     const gone = new Set(world.relates('dismissed') ? world.relatedTo('dismissed', actor).map(r => r.args[0]!) : []);
     const [possible, more] = [[...willing, ...asked], dear]
       .map(all => all.filter(w => !ours.has(w) && !gone.has(w) && world.test(ModuleWriter.call('able', w))));

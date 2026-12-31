@@ -33,9 +33,9 @@ export class CompanyTerms {
       + (b.bad ? ` ${Words.upper(he)} would be alone here.` : '');
   }
   private static parts(b: Bargain, left?: string): string {
-    const { he, many } = this.called(b), [keeps, goes, leaves, carries, is] = many
-      ? ['keep', 'go', 'leave', 'carry', 'are'] : ['keeps', 'goes', 'leaves', 'carries', 'is'];
-    return `If you part, ${he} ${left ? `${keeps} the coin for the ${left} left, ` : ''}${goes} ${this.back(b)}, and `
+    const { he, many } = this.called(b), [keeps, leaves, carries, is] = many
+      ? ['keep', 'leave', 'carry', 'are'] : ['keeps', 'leaves', 'carries', 'is'];
+    return `If you part, ${he} ${left ? `${keeps} the coin for the ${left} left, ` : ''}${this.off(b, many)}, and `
       + `${leaves} you what ${he} ${carries} of yours.${b.owed ? ` On a share, ${he} ${is} owed a week’s wage.` : ''}`;
   }
   // What a hire buys, beside its coin on the row that pays it.
@@ -47,8 +47,9 @@ export class CompanyTerms {
     if (b.onShare) { return 'On a share: an equal part of all the coin you come by.'; }
     const paid = b.hire ? `for ${b.hire} coin` : 'for nothing but the company';
     if (b.until > 0) {
-      return b.until <= b.now ? 'The week is out, and the next town is where you part.' : `With you until ${this.day(b)}, `
-        + `${paid}.${b.asks ? ' Has asked you for a share, and waits to be answered.' : ''}`;
+      if (b.until <= b.now) { return 'The week is out, and the next town is where you part.'; }
+      return [`With you until ${this.day(b)}, ${paid}.`, ...b.until - b.now <= 144 ? ['This is the last day of it.'] : [],
+        ...b.asks ? ['Has asked you for a share, and waits to be answered.'] : []].join(' ');
     }
     return b.hire ? `With you ${paid}, for as long as you go on.`
       : `Here for ${this.called(b).his} own reason, and owed nothing.`;
@@ -58,14 +59,16 @@ export class CompanyTerms {
   private static until(b: Bargain): string {
     return !b.onShare && b.until > b.now ? ` until ${this.day(b)}` : '';
   }
-  // How much of their week is left, in days: "three days".
+  // How much of their week is left, in days, after "the": "three days", and "day" of the last.
   private static left(b: Bargain): string | undefined {
     if (b.onShare || b.until <= b.now) { return undefined; }
     const days = Math.ceil((b.until - b.now) / 144);
-    return days === 1 ? 'one day' : `${Counted.words[days] ?? days} days`;
+    return days === 1 ? 'day' : `${Counted.words[days] ?? days} days`;
   }
-  private static back({ home, here }: Bargain): string {
-    return !home ? 'no further with you' : home.id === here ? 'no further than here' : `back to ${home.label}`;
+  private static off({ home, here }: Bargain, many: boolean): string {
+    const goes = many ? 'go' : 'goes';
+    return !home ? `${goes} no further with you` : home.id === here ? `${many ? 'stay' : 'stays'} here`
+      : `${goes} back to ${home.label}`;
   }
   private static day(b: Bargain): string {
     return b.start ? Calendar.short(b.start, b.until) : `day ${FictionalTime.day(b.until)}`;
