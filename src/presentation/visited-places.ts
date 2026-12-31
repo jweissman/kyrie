@@ -14,7 +14,7 @@ export class VisitedPlaces {
   private static readonly travels = new WeakMap<readonly CampaignEvent[],
     { actor: string; read: number; last?: CampaignEvent; at: Map<string, string>; visited: Set<string>;
       came: number; told: Map<string, string | undefined>; entered: { of: number; areas: Set<string> };
-      version: number }>();
+      version: number; trail: string[] }>();
   // Each state of any company's travels, by a number no other has had.
   private static versions = 0;
   static of(campaign: CampaignView, actor: string): Set<string> {
@@ -56,12 +56,15 @@ export class VisitedPlaces {
     const { version } = this.logged(campaign, campaign.playerActor!), { supposed } = campaign;
     return `${version}${supposed ? `+${supposed}` : ''}`;
   }
-  private static logged(campaign: CampaignView, actor: string): Account & { version: number } {
+  // The places it has stood in, in their order, each time it came to one (Homecoming).
+  static trail(campaign: CampaignView): readonly string[] { return this.logged(campaign, campaign.playerActor!).trail; }
+  private static logged(campaign: CampaignView, actor: string):
+    Account & { version: number; trail: readonly string[] } {
     const log = campaign.history;
     let t = PlayerRevision.keeping ? this.travels.get(log) : undefined;
     if (!t || t.actor !== actor || log.length < t.read || (t.read > 0 && log[t.read - 1] !== t.last)) {
       t = { actor, read: 0, at: new Map(), visited: new Set(), came: 0, told: new Map(),
-        entered: { of: 0, areas: new Set() }, version: ++this.versions };
+        entered: { of: 0, areas: new Set() }, version: ++this.versions, trail: [] };
       if (PlayerRevision.keeping) { this.travels.set(log, t); }
     }
     const known = t.visited.size + t.told.size;
@@ -77,7 +80,10 @@ export class VisitedPlaces {
         }
       }
       this.moves(delta, t.at);
-      if (t.at.has(actor)) { t.visited.add(t.at.get(actor)!); }
+      if (t.at.has(actor)) {
+        t.visited.add(t.at.get(actor)!);
+        if (t.trail.at(-1) !== t.at.get(actor)) { t.trail.push(t.at.get(actor)!); }
+      }
       const vessel = decks.length && t.at.has(actor) ? this.aboard(campaign, decks, t.at.get(actor)!) : undefined;
       if (vessel && t.at.has(vessel)) { t.visited.add(t.at.get(vessel)!); }
     }

@@ -30,7 +30,7 @@ type Town = Pick<GlancePage, 'campaign' | 'screen'>;
 export class TownFirst {
   // Whether the company stands in a town, out of the ruins and the woods that are its ground.
   private static stands({ screen }: Town): boolean { return this.streets(screen.path.map(space => ({ space }))); }
-  private static streets(path: readonly { space?: { kind: string } | undefined }[]): boolean {
+  static streets(path: readonly { space?: { kind: string } | undefined }[]): boolean {
     return path.some(p => p.space?.kind === 'settlement') && !path.some(p => p.space?.kind === 'site');
   }
   // Whether its next step goes out of the town or down under it, or it has none.

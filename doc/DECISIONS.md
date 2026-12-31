@@ -4941,6 +4941,30 @@ Trade-off: the first four presses (OR-13897) wait one place longer, being taken 
 [The review](architecture/mission-22/beta/asks/2026-12-30-defects-by-cause.md). Adds to: DR-002, DR-466, DR-637. Rows: OR-13924
 to OR-13930.
 
+### DR-652 · A company home in a town is offered the work that leads elsewhere before what leads back to where it has just been · 2026-12-30 · active
+
+The lead, 30 December, for OR-13903: "in a town, an aim held and not followed that has a step here or leads out from here has a
+row of the four, second to the aim followed and never gold in its place", and "where an aim is done and the company is home,
+which one leads next". The rest is a builder's call that can be taken back.
+
+- **With an aim followed,** whose way on is out of the page the company stands on, one other aim it holds has a row next to the
+  gold, plain. It is the first with a step to take now that does not go where the gold goes. It is one of the four and never a
+  fifth. Six decisions unchosen here, and it gives its place to the next. There is none while the company is hurt or wants
+  something first, nor under the town.
+- **With none followed,** or the one followed waiting, one that leads elsewhere is offered before one that leads back to a site
+  or a town the company was in since it was last here: in this country, or no more than four hours off. The life's own errand
+  gives way as any does, until the company has been out and home again. Where there is nothing else, what leads back is offered.
+- **The gold is not moved.** An aim whose next part goes back down is followed on into it as before (the owner, 9 November, on
+  the errand's next part lost among the town's).
+
+Why: of sixteen lives four lost a town or a site, and three of them by which aim was offered next at home. Kite's mage was sent
+three times to one toll-hall by one man, with the way into Battlegate held; talirawe's cleric, up out of the deep, was offered
+the deep. Trade-off: a sister lost past what the company can take waits a day while it goes to a mill, and a town page has a
+row more to read.
+
+[The reading](design/2026-12-30-shapes-of-story.md). Adds to: DR-267, DR-510, DR-541. Capability:
+undertakings. Rows: OR-13903.
+
 ### DR-660 · An achievement is written first as what it asks of the game; a number reached is not one · 2026-12-30 · active
 
 The owner, 30 December: "Just an idea for some more experience/feature pins", with a catalogue of achievements proposed and six

@@ -9,8 +9,10 @@ import type { Promoted } from './glance-types';
 import type { Screen } from './screen-types';
 import type { Candidate } from './promotion';
 import { HeldActs, type Held } from './held-acts';
+import { Homecoming } from './homecoming';
 import { KnownWays } from './known-ways';
 import { LedAgain } from './led-again'; import { LedUnchosen } from './led-unchosen';
+import { PlaceShelter } from '../place-shelter';
 import { Processes } from '../process';
 import { SiteOutsides } from './site-outsides';
 import { SiteRest } from './site-rest';
@@ -21,6 +23,8 @@ import { RegionIds } from '../region-ids'; import { Undertakings } from './under
 
 // How the aim followed goes on from here, and whether one of the company is down.
 type Waiting = { s: { down?: boolean }; continuance?: Continuance | undefined };
+// An aim held, as far as which is offered first is read of it.
+interface AnAim { id: string; own?: true; unasked?: true; places?: string[] }
 type Aims = NonNullable<Screen['aims']>;
 type Stepping = Pick<Candidate, 'command' | 'for' | 'subject' | 'does'> & { inside?: { command: string }[] };
 // The aim to follow (HeldActs.follow), held and nothing followed, whose next step is an act offered here: that act
@@ -54,13 +58,30 @@ export class HeldLead {
   // The first to be offered (foremost); but one of elsewhere, in an adventure come to with others set aside for it,
   // after the last of those with a way on from here (Pursuit.resume, within): a job at home, turned from for the way
   // into the Strewnfield, had been offered on no page there once that was come to (OR-13722).
-  private static first<A extends { id: string; own?: true; unasked?: true }>(campaign: CampaignView, here: string,
+  private static first<A extends AnAim>(campaign: CampaignView, here: string,
     all: A[], pick: (left: A[]) => string | undefined): A | undefined {
     const aims = this.still(campaign, here, all), aim = this.foremost(campaign, here, aims, pick);
-    if (!aim || !campaign.setAside.length || this.story(aim.id) === RegionIds.inside(here)) { return aim; }
+    if (!aim) { return undefined; }
+    if (!campaign.setAside.length || this.story(aim.id) === RegionIds.inside(here)) {
+      return this.afresh(campaign, here, aims, aim);
+    }
     const aside = campaign.setAside.toReversed().flatMap(id => aims.find(a => a.id === id) ?? []);
-    return aside.find(a => !this.stands(campaign, here, a.id) && !this.nowhere(campaign, here, a.id)
-      && !this.halts(campaign, here, a.id) && !this.lost(campaign, here, a)) ?? aim;
+    return this.afresh(campaign, here, aims, aside.find(a => this.ready(campaign, here, a)) ?? aim);
+  }
+  // Home in a town, one that leads elsewhere before the one that leads back to where the company has just been
+  // (Homecoming): in this country, or no more than a day there and home. The life's own errand gives way to it too, as
+  // it does where it halts (pull), until the company has been out and home again.
+  private static afresh<A extends AnAim>(campaign: CampaignView, here: string, aims: A[], aim: A): A {
+    const from = Homecoming.from(campaign, here);
+    if (!Homecoming.back(campaign, from, aim)) { return aim; }
+    const left = this.near(campaign, here, aims).filter(a => a !== aim && !Homecoming.back(campaign, from, a)
+      && this.ready(campaign, here, a) && !this.atRisk(campaign, here, a.id, true));
+    return left.find(a => !this.away(campaign, here, a.id) || Homecoming.within(campaign, here, a.id)) ?? aim;
+  }
+  // Whether one can be gone on with from here, as far as the company knows.
+  private static ready(campaign: CampaignView, here: string, a: { id: string; own?: true }): boolean {
+    return !this.stands(campaign, here, a.id) && !this.nowhere(campaign, here, a.id)
+      && !this.halts(campaign, here, a.id) && !this.lost(campaign, here, a);
   }
   // The adventure or the country an aim is of: that it leads into, where it does.
   private static story(id: string): string {
@@ -68,7 +89,7 @@ export class HeldLead {
   }
   // The first aim picked that stands open to the company here, or is its own errand; of those picked alike, one that
   // leads out of where it is after the rest. One that halts, if no other known to lead somewhere does not.
-  private static foremost<A extends { id: string; own?: true }>(campaign: CampaignView, here: string,
+  private static foremost<A extends AnAim>(campaign: CampaignView, here: string,
     aims: A[], pick: (left: A[]) => string | undefined): A | undefined {
     // None to be offered now (one followed, the company engaged or in the dark): none is led, to be sorted for nothing.
     if (pick(aims) === undefined) { return undefined; }
@@ -128,6 +149,26 @@ export class HeldLead {
     const none = !at.acts.length;
     return !followed || !waits || (!none && this.open(campaign, screen, followed.id)) ? undefined
       : this.instead(campaign, screen, none);
+  }
+  // The company's other work, in a town, beside the way on that the aim it follows is led by, and never in its place:
+  // of the others with a step here or a way out from here, the first that does not go where that one goes, and has not
+  // stood here unchosen as long as a row may. S0's cleric held six at two homecomings, with a row for none, and went
+  // down again each time (OR-13903). Not while the company is hurt or wants anything first (need), which is the page's.
+  private static besides(campaign: CampaignView, screen: Screen, at: Waiting & { acts: Promoted[] }):
+    Promoted | undefined {
+    const followed = screen.aims?.find(a => a.followed), here = screen.place.id;
+    const on = at.acts.some(a => a.continues && !!HeldActs.to(a)) && !at.s.down && !at.continuance?.need;
+    if (!followed || !on || at.continuance?.kind === 'frontier'
+      || !Homecoming.streets(campaign, here)
+      || PlaceShelter.of(campaign, here) === 'underground') { return undefined; }
+    const to = new Set(Homecoming.goes(campaign, followed)), town = Homecoming.area(campaign, here);
+    if (town) { to.delete(town); }
+    for (const a of this.near(campaign, here, this.others(campaign, screen))) {
+      const row = this.atRisk(campaign, here, a.id, true) || Homecoming.back(campaign, to, a) ? undefined
+        : this.taking(campaign, screen, a.id);
+      if (row && !LedUnchosen.stood(campaign, here, row)) { return row; }
+    }
+    return undefined;
   }
   // Where the one followed goes nowhere at all that the company knows of: any of the others with a step to take now,
   // one set aside for it too; else one that goes somewhere, whatever it wants first, which leads to the hands or the
@@ -208,13 +249,16 @@ export class HeldLead {
   // done, had been led straight back down it for its bottom, the hound and the robbers' captain in the way, and stood
   // there for fifty of sixty pages, a word to another country held all the while (OR-11676). And after them
   // all, one to somewhere no way is known to (lost).
-  private static near<A extends { id: string; own?: true }>(campaign: CampaignView, here: string, aims: A[]): A[] {
+  private static near<A extends AnAim>(campaign: CampaignView, here: string, aims: A[]): A[] {
     if (aims.length < 2) { return aims; }
     const lost = aims.filter(a => this.lost(campaign, here, a));
     const known = aims.filter(a => !lost.includes(a));
     const last = new Set(known.length > 1 ? known.filter(a => this.atRisk(campaign, here, a.id)) : []);
     const away = new Set(known.length > 1 ? known.filter(a => !last.has(a) && this.away(campaign, here, a.id)) : []);
-    return [...known.filter(a => !away.has(a) && !last.has(a)), ...away, ...last, ...lost];
+    // Home from somewhere, one that leads back there after the others of this country (Homecoming).
+    const from = Homecoming.from(campaign, here), left = known.filter(a => !away.has(a) && !last.has(a));
+    const back = new Set(left.length > 1 ? left.filter(a => Homecoming.back(campaign, from, a)) : []);
+    return [...left.filter(a => !back.has(a)), ...back, ...away, ...last, ...lost];
   }
   // Whether an aim held goes to a place no way the company knows comes to, nor any it was told of leads toward: the
   // page can say no more of it than that. The host at Porthalen heard out, his tale of a strongroom drowned under the
@@ -320,7 +364,8 @@ export class HeldLead {
   static fold(campaign: CampaignView, at: Waiting & { acts: Promoted[]; cands: Candidate[] }, screen: Screen): Held {
     const raised = this.raised(campaign, screen), led = at.acts.some(a => a.choice === raised?.choice);
     const first = this.pull(campaign, screen);
-    const pull = (led ? undefined : raised) ?? first ?? this.other(campaign, screen, at);
+    const other = (led ? undefined : raised) ?? first ?? this.other(campaign, screen, at);
+    const next = other ? undefined : this.besides(campaign, screen, at), pull = other ?? next;
     const story = Stories.at(campaign, screen.place.id), of = pull?.aim && Undertakings.story(pull.aim);
     // So too at an open story of the country's own (Processes.troubles): come out to somebody about their trouble, a
     // life had been led off from their door to the town's next errand, and nobody spoken to (OR-11113).
@@ -336,7 +381,8 @@ export class HeldLead {
     // Porthalen the host's second answer named Redkeep, two days off, and taking that up had led every page after it,
     // the town's own troubles, his next three answers, never asked for (OR-11922).
     const heard = !!first?.aim && this.away(campaign, screen.place.id, first.aim);
-    return { ...this.folded(campaign, { ...at, acts }, screen, pull), ...before ? { before } : {},
+    return { ...this.folded(campaign, { ...at, acts }, screen, pull),
+      ...next ? { next: true } : before ? { before } : {},
       ...heard ? { heard } : {} };
   }
   private static folded(campaign: CampaignView, at: { acts: Promoted[]; cands: Candidate[] }, screen: Screen,

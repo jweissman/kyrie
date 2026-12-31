@@ -111,7 +111,9 @@ describe('a company home with a find worth coin', () => {
     expect(purse(t)).toBe(135);
   });
   it('is led there beside a step the aim has in the town, and with none followed', async () => {
-    expect(four(await home('word'))).toEqual(['*To the Bell', 'Down to the mine', "To Mabel's shop, to sell the aquamarine"]);
+    // With another aim held, its row next to the gold (HeldLead.besides).
+    expect(four(await home('word'))).toEqual(['*To the Bell', 'Resolve to go to the old mill', 'Down to the mine',
+      "To Mabel's shop, to sell the aquamarine"]);
     const t = await home(undefined);
     expect(sale(t)?.aspects[0]).toBe('payoff');
     expect(t.gold).toEqual([]);
