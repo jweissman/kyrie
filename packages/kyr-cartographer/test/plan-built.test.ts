@@ -1,16 +1,17 @@
 import { describe, expect, it } from 'bun:test';
 import { FloorPlanner, PlanBuilt, type FloorPlan } from '../src/index';
+import { BathHouse } from './use-book';
 
 // What PlanBuilt says of a small house, as it was laid out and as somebody spoiled it. Two hundred floors made by
 // chance are looked at in test/floors-built.test.ts.
 class Marred {
   static readonly plan = FloorPlanner.plan({ seed: 'house', made: 'built', age: 0, wet: 0, leaving: [],
-    places: [{ id: 'hall', at: [0, 0], use: 'chapel', shape: 'square' }, { id: 'cell', at: [1, 0], use: 'cell' }],
-    ways: [{ id: 'door', a: 'hall', b: 'cell', kind: 'door' }] });
+    places: [{ id: 'hall', at: [0, 0], use: 'spring', shape: 'square' }, { id: 'cell', at: [1, 0], use: 'changing' }],
+    ways: [{ id: 'door', a: 'hall', b: 'cell', kind: 'door' }] }, BathHouse.book);
   static wrong(change: (p: FloorPlan) => void): string {
     const p = structuredClone(this.plan);
     change(p);
-    return PlanBuilt.wrong(p).join('; ');
+    return PlanBuilt.wrong(p, BathHouse.book).join('; ');
   }
   static thing(p: FloorPlan, kind: string): FloorPlan['fixtures'][number] { return p.fixtures.find(f => f.kind === kind)!; }
 }

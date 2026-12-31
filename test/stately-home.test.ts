@@ -6,6 +6,7 @@ import { FloorSheets, type FloorSheet } from '../src/presentation/floor-sheet';
 import { PlanTold } from '../src/frame/plan-told';
 import { ScreenViews } from '../src/presentation/screen-views';
 import { ModuleGraph } from '../src/topology/module-graph';
+import { RoomUses } from '../src/topology/room-uses';
 import { Structures } from '../src/topology/structures';
 import { RailMarks } from '../src/frame/rail-marks';
 import type { Frame } from '../src/creation/protocol';
@@ -47,7 +48,7 @@ describe('a building kept as a record', () => {
     for (const record of Structures.all()) {
       const plan = StructurePlan.of(record);
       // A chest is somebody's, by the name the record has for it.
-      expect([record.id, PlanChecks.wrong(plan), PlanBuilt.wrong(plan)]).toEqual([record.id, [], []]);
+      expect([record.id, PlanChecks.wrong(plan), PlanBuilt.wrong(plan, RoomUses.book)]).toEqual([record.id, [], []]);
       const out = record.ways.filter(w => w.b === undefined).map(w => w.a), reached = new Set(out);
       for (const room of reached) {
         for (const w of record.ways) { if (w.b && (w.a === room || w.b === room)) { reached.add(w.a).add(w.b); } }

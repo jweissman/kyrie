@@ -3,7 +3,7 @@ import { Ground } from './ground';
 import { PlanSolids, type Solid } from './plan-solids';
 import type { FloorPlan, PlanFixture, PlanRoom, Point } from './plan-types';
 import { PlanWalls } from './plan-walls';
-import { RoomUses } from './room-uses';
+import type { UseBook } from './use-book';
 
 // What must hold of a plan as a place somebody built and lived in, said in words where it does not: one wall about it
 // all, nothing standing in that wall or in a doorway, no two doors touching, and each thing where it would be of use.
@@ -14,9 +14,9 @@ export class PlanBuilt {
   private static readonly step = 0.18;
   private readonly ground: Ground;
   private readonly wrong: string[] = [];
-  private constructor(private readonly plan: FloorPlan) { this.ground = new Ground(plan.width, plan.height); }
-  static wrong(plan: FloorPlan): string[] {
-    const built = new PlanBuilt(plan), solids = PlanSolids.of(plan);
+  private constructor(private readonly plan: FloorPlan, private readonly book: UseBook) { this.ground = new Ground(plan.width, plan.height); }
+  static wrong(plan: FloorPlan, book: UseBook): string[] {
+    const built = new PlanBuilt(plan, book), solids = PlanSolids.of(plan);
     built.walls(PlanWalls.of(plan));
     for (const room of plan.rooms) {
       built.standing(room, solids.filter(s => s.room === room.id && s.kind !== 'web'));
@@ -98,9 +98,10 @@ export class PlanBuilt {
       const back = ground.squares(bed.at).map(s => ground.next(s, Ground.back(bed.facing)));
       this.say(back.some(s => !own.has(s)), `A bed in ${room.id} stands against no wall`);
     }
-    for (const { at } of things.filter(f => f.kind === 'table' && RoomUses.all[room.use].pieces.some(p => p.kind === 'table' && p.clear))) {
-      const about = [at[0] - 1, at[1] - 1, at[2] + 2, at[3] + 2] as const;
-      const by = things.find(f => (f.kind === 'pillar' || f.kind === 'rack') && PlanBuilt.meet(f.at, about));
+    const about = this.book.uses[room.use]?.pieces.some(p => p.kind === 'table' && p.clear);
+    for (const { at } of things.filter(f => f.kind === 'table' && about)) {
+      const round = [at[0] - 1, at[1] - 1, at[2] + 2, at[3] + 2] as const;
+      const by = things.find(f => (f.kind === 'pillar' || f.kind === 'rack') && PlanBuilt.meet(f.at, round));
       this.say(!by, `A table in ${room.id} has a ${by?.kind} in the way of whoever sits at it`);
     }
   }

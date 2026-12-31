@@ -1,5 +1,5 @@
 import type { Box, Point, Side } from '../plan-types';
-import type { Piece } from '../room-uses';
+import type { Piece } from '../use-book';
 import type { StructureFinish, StructureLand, StructureTheme, StructureUse, StructureWay } from '../structure-types';
 import type { StandRoom, StandWay } from './stand-types';
 

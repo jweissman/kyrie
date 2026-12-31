@@ -1,14 +1,15 @@
 import { describe, expect, it } from 'bun:test';
 import { FloorPlanner, PlanBuilt, PlanChecks, PlanTurn, type FloorPlan, type PlanAsked } from '../src/index';
 import { Floors } from './floors';
+import { BathHouse } from './use-book';
 
 // What holds of every plan, whatever is asked for: each way can be walked from room to room, no two rooms touch, no way
 // goes through another room, and nothing stands before a door or is drawn as a thing to be found that is not there.
 describe('a floor laid out', () => {
-  const asked = Array.from({ length: 12 }, (_, n) => Floors.asked(n + 5)), plans = asked.map(a => FloorPlanner.plan(a));
+  const asked = Array.from({ length: 12 }, (_, n) => Floors.asked(n + 5)), plans = asked.map(a => FloorPlanner.plan(a, BathHouse.book));
   it('can be walked as it was asked for, however far apart its rooms are', () => {
     expect(plans.flatMap((p, n) => PlanChecks.wrong(p).map(w => `${n}: ${w}`))).toEqual([]);
-    expect(plans.flatMap(p => PlanBuilt.wrong(p))).toEqual([]);
+    expect(plans.flatMap(p => PlanBuilt.wrong(p, BathHouse.book))).toEqual([]);
     expect(plans.every((p, n) => p.rooms.length === asked[n]!.places.length && p.ways.length === asked[n]!.ways.length
       && p.leaving.length === 3)).toBeTrue();
     const far = asked.flatMap(a => {
@@ -23,8 +24,8 @@ describe('a floor laid out', () => {
     expect(plans.filter(p => p.ways.some(w => w.over.length)).length).toBeGreaterThan(0);
   });
   it('is the same whenever it is asked for, and another for another seed', () => {
-    expect(FloorPlanner.plan(Floors.asked(12))).toEqual(plans[7]!);
-    expect(FloorPlanner.plan({ ...Floors.asked(12), seed: 'another' })).not.toEqual(plans[7]!);
+    expect(FloorPlanner.plan(Floors.asked(12), BathHouse.book)).toEqual(plans[7]!);
+    expect(FloorPlanner.plan({ ...Floors.asked(12), seed: 'another' }, BathHouse.book)).not.toEqual(plans[7]!);
   });
   it('is the same plan turned a quarter round, and itself again after four', () => {
     const turned = PlanTurn.of(plans[11]!);
@@ -37,18 +38,20 @@ describe('a floor laid out', () => {
     const ways = ids.flatMap((a, i) => ids.slice(i + 1).map(b => ({ id: a + b, a, b, kind: 'passage' as const })));
     const row: PlanAsked = { seed: 'row', made: 'cut', age: 0, wet: 0, ways, leaving: [],
       places: ids.map((id, i) => ({ id, at: [i, 0] })) };
-    expect(PlanChecks.wrong(FloorPlanner.plan(row))).toEqual([]);
+    expect(PlanChecks.wrong(FloorPlanner.plan(row, BathHouse.book))).toEqual([]);
   });
   it('refuses what is no floor', () => {
     const one = Floors.asked(3), nowhere = [{ id: 'w', a: 'r0', b: 'nowhere', kind: 'door' as const }];
-    expect(() => FloorPlanner.plan({ ...one, ways: nowhere })).toThrow('goes to nowhere');
-    expect(() => FloorPlanner.plan({ ...one, places: one.places.map(p => ({ ...p, at: [0, 0] })) }))
+    expect(() => FloorPlanner.plan({ ...one, ways: nowhere }, BathHouse.book)).toThrow('goes to nowhere');
+    expect(() => FloorPlanner.plan({ ...one, places: one.places.map(p => ({ ...p, at: [0, 0] })) }, BathHouse.book))
       .toThrow('have one cell');
-    expect(FloorPlanner.plan({ ...one, places: [], ways: [], leaving: [] }).rooms).toEqual([]);
+    expect(() => FloorPlanner.plan({ ...one, places: one.places.map(p => ({ ...p, use: 'chapel' })) }, BathHouse.book))
+      .toThrow('Nothing says what a room is that is for chapel');
+    expect(FloorPlanner.plan({ ...one, places: [], ways: [], leaving: [] }, BathHouse.book).rooms).toEqual([]);
   });
 });
 class Marred {
-  static readonly plan = FloorPlanner.plan(Floors.asked(5));
+  static readonly plan = FloorPlanner.plan(Floors.asked(5), BathHouse.book);
   static wrong(change: (p: FloorPlan) => void): string {
     const p = structuredClone(this.plan);
     change(p);

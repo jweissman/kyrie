@@ -1,11 +1,12 @@
 import { describe, expect, it } from 'bun:test';
 import { FloorPlanner, PlanKnown, PlanWalked, type FloorPlan } from 'kyr-cartographer';
 import { Floors } from '../packages/kyr-cartographer/test/floors';
+import { RoomUses } from '../src/topology/room-uses';
 
 // The same two hundred floors as floors-built's, walked point by point as they are painted (DR-668): nothing is asked
 // of the squares they were laid by, only of what is open in the picture.
 describe('two hundred floors as they are walked', () => {
-  const plans = Array.from({ length: 200 }, (_, n) => FloorPlanner.plan(Floors.asked(n)));
+  const plans = Array.from({ length: 200 }, (_, n) => FloorPlanner.plan(Floors.asked(n, RoomUses.book), RoomUses.book));
   const wrong = (plan: FloorPlan, n: number): string[] => PlanWalked.wrong(plan).map(w => `${n}: ${w}`);
   it('go from room to room by their ways, and by nothing else', () => {
     expect(plans.flatMap(wrong)).toEqual([]);

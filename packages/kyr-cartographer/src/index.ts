@@ -12,7 +12,7 @@ export { PlanWalked } from './plan-walked';
 export { PlanWalls, type Mouth } from './plan-walls';
 export { PlanInk, type InkAsked, type InkMarks } from './ink/plan-ink';
 export type { InkAlike, InkName } from './ink/ink-names';
-export type { Piece } from './room-uses';
+export type { Piece, Use, UseBook } from './use-book';
 export { PlanRelief, type Picture } from './relief/plan-relief';
 export { StructurePlan, type StructureAsked } from './structure-plan';
 export { StructureStood } from './stand/structure-stood';

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { FloorPlanner, PlanChecks, PlanKept, PlanKnown, PlanWalked, type FloorPlan, type Known, type PlanAsked } from '../src/index';
 import { Floors } from './floors';
+import { BathHouse } from './use-book';
 
 // A floor walked room by room by its ways: what is known at each step, as whoever goes there comes to know it.
 class Walked {
@@ -19,7 +20,7 @@ class Walked {
 }
 // Nothing on it, in any part of it, that names or stands where something not known does.
 describe('a floor known in part', () => {
-  const floors = [5, 7, 8, 13].map(n => Floors.asked(n)), plans = floors.map(a => FloorPlanner.plan(a));
+  const floors = [5, 7, 8, 13].map(n => Floors.asked(n)), plans = floors.map(a => FloorPlanner.plan(a, BathHouse.book));
   const steps = floors.map((a, n) => Walked.steps(a).map(known => ({ known, plan: PlanKnown.of(plans[n]!, known) })));
   it('is at every step the one before it with something added', () => {
     for (const walk of steps) {
@@ -61,7 +62,7 @@ describe('a floor known in part', () => {
   });
   it('leaves out a thing of the world\'s until it is found', () => {
     const asked: PlanAsked = { seed: 'k', made: 'cut', age: 0, wet: 0, ways: [], leaving: [],
-      places: [{ id: 'vault', at: [0, 0], has: [{ id: 'hoard', kind: 'chest' }] }] }, plan = FloorPlanner.plan(asked);
+      places: [{ id: 'vault', at: [0, 0], has: [{ id: 'hoard', kind: 'chest' }] }] }, plan = FloorPlanner.plan(asked, BathHouse.book);
     const chests = [[], ['hoard']].map(things => PlanKnown.of(plan, { rooms: new Set(['vault']), ways: new Set(),
       leaving: new Set(), things: new Set(things) }).fixtures.filter(f => f.kind === 'chest').length);
     expect(chests).toEqual([0, 1]);
