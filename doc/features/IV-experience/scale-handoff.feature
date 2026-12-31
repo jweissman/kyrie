@@ -9,7 +9,7 @@ Feature: Handing off between scene, journey, fight and aftermath, and back, with
   Scenario: Handoff between modes: a journey told leg by leg comes to the same frames, story and game through a fight on the way
     Spec: test/journey-receipt.test.ts
     In: a journey told leg by leg from its receipts
-    Test: comes to the same frames, story and game through a fight on the way, with a companion beside
+    Test: comes to the same frames, story and game through a fight on the way
     Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md (archived: docs-prune-2026-12-28)),
       Platform › Role & Perspective
       Shifts on the Same World: "Smooth handoff between modes or scales"

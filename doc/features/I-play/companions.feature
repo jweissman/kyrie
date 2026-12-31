@@ -587,6 +587,11 @@ Feature: Companions and hirelings
     How: a perk beside the loadout, a warrior, a thief, a mage or a cleric; one of the painted sitters, with a reason
       for being there. Acceptance: they are named on the first page and in the first fight; the opening keeps to its
       presses (10, 20, 30, 50, 70) for each of the four; and they ask no wage
+      Settled 31 December: the companion joins as the life begins, as a hire does, and is no second in the party, so that
+      the standing, the old ties and the first foes stay as they are for one. What is left to do: the first page names
+      them; the gold's help, which is for one alone (Recourses.alone), counts them; and the inn's word of a hire is
+      not said to somebody who has one. A second member given at creation beside an origin is refused in words, where
+      it had been dropped (WorldAssembler; test/world-assembly)
     Status: open (30 Dec)
     When: M22-beta, Game
 

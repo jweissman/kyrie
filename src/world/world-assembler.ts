@@ -115,6 +115,11 @@ export class WorldAssembler {
     region.calendar = RegionWeather.year(new Expressions(RandomStreams.key(seed, 'world', 'calendar')));
     // One protagonist, with an origin in this world; or a company, each with an old acquaintance somewhere in it.
     const origin = options.origin ? (await Origins.load(base)).find(o => o.manifest.id === options.origin) : undefined;
+    // More than one of them could not be: a second had been dropped, and nobody told (OR-13998).
+    if (origin && (options.party?.length ?? 0) > 1) {
+      throw new Error(`A life begun as ${origin.manifest.id} is one person's: ${options.party!.slice(1)
+        .map(m => m.name ?? 'the second').join(' and ')} cannot be begun with it`);
+    }
     // Outfitted by the standing the life begins in (a commoner's own dagger: Standings).
     const party = origin ? [WorldStart.kit(Origins.protagonist(origin.manifest, (options.party ?? this.fixture)[0]!,
       { chosen: !!options.party, region, placements }))] : options.party ?? this.fixture;
