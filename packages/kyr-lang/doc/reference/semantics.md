@@ -79,8 +79,8 @@ After an act, all rules run once in source order; further passes run only rules 
 of a module declaring `Rules settle.`. Each
 fires once for each binding of its `?variables` for which its `when` holds, in the world the firings before it left.
 A firing that changes nothing is no firing, and says nothing. The rules are at rest after a pass in which none
-fires. A module whose rules never come to rest (one rule undoes what another does) is refused, naming the rules still
-firing.
+fires. Rules marked to settle that never come to rest (one rule undoes what another does) are refused, naming the rules
+still firing.
 
 In lamps.kyr, `glow` fires twice after the act, once for `?l` the brass lamp and once for the tin, and each says its
 own words. A rule written `once` keeps its own latch (`outside_once()` in door.kyr), and the trace shows it.
