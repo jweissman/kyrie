@@ -62,7 +62,7 @@ export class SheetMenu {
   static character(screen: Screen, sections: Section[], at: SheetAt, notes?: Notes): SheetPage | undefined {
     const m = screen.party.find(x => x.id === at.member) ?? screen.party[0];
     if (!m) { return undefined; }
-    if (at.page?.split('>')[0] === HeroPage.hub) { return this.companion(screen, at); }
+    if (HeroPage.hubs(at.page)) { return this.companion(screen, at); }
     const rail = screen.party.length > 1 ? sections.find(s => s.id === 'members')?.choices ?? [] : [];
     // A development just spent, and what it made of them, in the place of the row it was spent from (OR-11593).
     const doors = this.doors(screen, m, sections, notes);

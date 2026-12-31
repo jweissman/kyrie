@@ -112,4 +112,5 @@ export class HeroPage {
       || !!screen.waiting?.some(w => w.id === member));
     return theirs ? page ? `${this.hub}>${page}` : this.hub : page;
   }
+  static hubs(page: string | undefined): boolean { return page?.split('>')[0] === this.hub; }
 }

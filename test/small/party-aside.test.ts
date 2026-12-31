@@ -5,6 +5,7 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { Tiny } from '../support/tiny';
 import { PartyAside, type Asided, type AsideMember } from '../../src/creation/party-aside';
+import { HeroPage } from '../../src/frame/hero-page';
 import { MenuModel } from '../../src/frame/menu-model';
 import { MenuTree } from '../../src/frame/menu-tree';
 import { QuestionMenu } from '../../src/frame/question-menu';
@@ -164,6 +165,12 @@ describe('the party\'s aside', () => {
     (page as unknown as { setState: (s: Partial<AppState>) => void }).setState = s => { set.push(s); };
     page.show('hero');
     expect(set.at(-1)).toMatchObject({ view: 'hero', member: ilse.id });
+  });
+  it('is back at the place, where one told to wait or parted with answers, and stays open for what is done from a sheet', () => {
+    const after = (sheet?: string) => ReaderApp.pageAfter({ view: 'company', sheet }, frame, false);
+    expect(after(HeroPage.hubbed(frame.screen, 'company', undefined, 'carries'))).toEqual({ view: 'company', sheet: 'carries' });
+    expect([after(`${HeroPage.hub}>${HeroPage.part}`), after(HeroPage.hub)])
+      .toEqual([{ view: 'here', sheet: undefined }, { view: 'here', sheet: undefined }]);
   });
   // Two or more stand together (OR-12534), and how much is left of one who is hurt is the meter under their name, as a
   // fight and the fire have it; the ring is of one who goes alone.

@@ -462,6 +462,14 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
   protected readonly failed = (error: unknown) => {
     if (!Failure.past(error)) { this.setState({ pending: undefined, error: Failure.said(error) }); }
   };
+  // The page an act leaves open. Told to wait or parted with on a page of their own, somebody answers at the place, and
+  // it is there the company is (OR-13997: the Spectrum had stayed on a sheet, the parting told behind it).
+  static pageAfter({ view, sheet }: Pick<AppState, 'view' | 'sheet'>, next: Pick<Frame, 'rehearsal' | 'combat'>,
+    going: boolean): Pick<AppState, 'view' | 'sheet'> {
+    if (next.rehearsal) { return { view: 'company', sheet: SheetApart.gathered(sheet) }; }
+    if (HeroPage.hubs(sheet)) { return { view: 'here', sheet: undefined }; }
+    return { view: !going && !next.combat && ['map', 'company'].includes(view) ? view : 'here', sheet };
+  }
   // hand: chosen by the player's hand, which the engine refuses as the act just done, again back to back, unless again.
   private async perform(choice: Choice, said: string, hand?: { again: boolean }) {
     performance.mark('page:perform');
@@ -506,8 +514,7 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
         open: keeps ? this.state.open : this.kept(next), hovered: keeps ? this.state.hovered : undefined,
         // Set out from the map, the journey is told where it arrives; anything else done from the map or the company
         // leaves it open.
-        view: next.rehearsal ? 'company' : !going && !next.combat && ['map', 'company'].includes(this.state.view)
-          ? this.state.view : 'here', sheet: next.rehearsal ? SheetApart.gathered(this.state.sheet) : this.state.sheet, stage: '',
+        ...ReaderApp.pageAfter(this.state, next, going), stage: '',
         outdoors, walking: undefined,
         // One lens at a time (OR-9216): the person lens turned to puts away whichever was open over the scene.
         exploring: keeps && !ReaderApp.selfTurned(frame, next) ? this.state.exploring : undefined, kept: keeps,
