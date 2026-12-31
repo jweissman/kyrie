@@ -71,7 +71,8 @@ describe('what a placement held back has settled', () => {
     expect(unsaid).toMatchObject({ tolled: false, dear: false, open: true });
   }, 30000);
   // Every kit that may wait, until it is neared or through the first frame, and whose people toll a road, says so: an
-  // act done before it is in takes who tolls a road for settled (PendingPlacements.told).
+  // act done before it is in takes who tolls a road for settled (PendingPlacements.told). What else it must say is
+  // held by test/held-answers.
   it('is said by every kit that may wait and tolls a road', () => {
     const kits = readdirSync('data/kits').filter(k => existsSync(`data/kits/${k}/kit.json`)), tolling: string[] = [];
     const said: Record<string, KitManifest['settles']> = {
@@ -83,7 +84,8 @@ describe('what a placement held back has settled', () => {
         .map(f => readFileSync(`data/kits/${k}/${f}`, 'utf8'));
       if (!m.lazy || !texts.some(t => /Initially Assert tolls\(/.test(t))) { continue; }
       tolling.push(k);
-      expect([k, m.settles]).toEqual([k, said[k]!]);
+      const tolls = m.settles?.filter(f => (typeof f === 'string' ? f : f.fact).startsWith('tolls('));
+      expect([k, tolls]).toEqual([k, said[k]!]);
     }
     expect(tolling.sort()).toEqual(Object.keys(said));
   });

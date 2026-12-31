@@ -13,10 +13,12 @@ import { Played } from './support/played';
 
 // s0 begun eagerly and lazily (PendingPlacements, lazy-provinces.md's proof on a world): the lazy life installs none
 // of the first country's placements its scenarios let wait (the factors, the players, the brood, the tower, the
-// arcology, the howe, the keep, the fellowship, the walk and the road to the abbey, their words anchored by OR-1821,
-// all two hexes or more from the first inn; the circus, the den and the drover, marked too, are near enough or
-// imported, and installed), each of them fit to wait (PendingPlacements.unfit: no one of theirs acting on goals that
-// ask after the company, no pressure, nothing said wherever the company is); two hundred hours in the first town are
+// arcology, the howe, the keep, the fellowship and the road to the abbey, their words anchored by OR-1821, all two
+// hexes or more from the first inn; the walk, which eats at the inns of four towns wherever the company is, waits only
+// to its day, where the first frame is waited for, and is installed here: OR-13906; the circus, the den and the drover,
+// marked too, are near enough or imported, and installed), each of them fit to wait (PendingPlacements.unfit: no one of
+// theirs acting on goals that ask after the company, no pressure, nothing said wherever the company is); two hundred
+// hours in the first town are
 // the same to the company in both lives, step by step; and at 0, 30, 100 and 200 hours each held back, taken up then
 // in a copy of the lazy life, holds what the world installed whole holds, caught up through the watches it waited, its
 // people by their planner (CampaignTick.caughtUp, OR-1822: the brood's Garth has burnt the hollow out by the hundredth
@@ -47,7 +49,7 @@ describe('s0, its far placements held back', () => {
     // Those who tell of the raiders in the inns further on wait too, however many inns the world drew them in.
     const teller = /^raidersWord\d+Teller\d+$/, tellers = held.filter(id => teller.test(id));
     expect(held.filter(id => !teller.test(id))).toEqual(['factors', 'players', 'broodhollow', 'unquiettower',
-      'arcology', 'boundhowe', 'silentlord', 'fellowship', 'walking', 'greatabbey']);
+      'arcology', 'boundhowe', 'silentlord', 'fellowship', 'greatabbey']);
     expect(tellers).toEqual(eager.campaign.installed.filter(id => teller.test(id)));
     expect(tellers.length).toBeGreaterThan(0);
     expect(lazy.campaign.installed.filter(id => LazyProof.pending(lazy.campaign).includes(id))).toEqual([]);
@@ -71,8 +73,8 @@ describe('s0, its far placements held back', () => {
 // brought before every unplaced one met earlier). A placement that may wait is painted after everyone else, from what
 // they leave (PendingPlacements.mayWait, the state's `waits`). Two walks of the golden walk, Iscoed's (kept in this
 // file, beside s0's, so that no new file starts a whole world): CI's, not the push lane's.
-// And the far kits that may wait (KitManifest.lazy, OR-7850: the tolled road and the tinkers of the other towns, 6 to
-// 21 hexes off) are held back from the golden walk's life, each fit to wait in the world installed whole; the walk is
+// And the far kits that may wait (KitManifest.lazy, OR-7850: the tinkers of the other towns, 6 to 21 hexes off)
+// are held back from the golden walk's life, each fit to wait in the world installed whole; the walk is
 // the same to the company step by step, its rows, its words and its faces; and each taken up on the way (at s5 and
 // s4) holds, at the walk's end, what the world installed whole holds of it, caught up through the watches it waited.
 // So do the two who tell of the raiders' hold in the inns of s5 and s4 (14 and 19 hexes off), each held apart from the
@@ -84,7 +86,7 @@ describe('the golden walk held back and whole', () => {
   const heldBack = () => held ??= WalkedFaces.of(false);
   it('is the same to the company, every face one, each placement taken up what it would have been', async () => {
     const lazy = await heldBack(), whole = await WalkedFaces.of(true);
-    const kits = ['toll', 'tinker5', 'tinker1', 'tinker2', 'tinker3'], tellers = ['raidersWord1Teller1', 'raidersWord1Teller2'];
+    const kits = ['tinker5', 'tinker1', 'tinker2', 'tinker3'], tellers = ['raidersWord1Teller1', 'raidersWord1Teller2'];
     expect(lazy.waits).toEqual(whole.waits);
     expect(lazy.waits).toEqual(expect.arrayContaining(['unquiettower', 'den2', ...kits]));
     expect(lazy.held).toEqual(expect.arrayContaining([...kits, ...tellers]));
@@ -100,7 +102,7 @@ describe('the golden walk held back and whole', () => {
     lazy.steps.forEach((step, i) => expect([i, step]).toEqual([i, whole.steps[i]]));
     const still = new Set(PendingPlacements.held(lazy.session.campaign).map(p => p.id));
     const taken = lazy.held.filter(id => !still.has(id));
-    expect(taken).toEqual(expect.arrayContaining(['toll', 'tinker2', 'tinker3', ...tellers]));
+    expect(taken).toEqual(expect.arrayContaining(['tinker2', 'tinker3', ...tellers]));
     for (const id of taken) {
       expect([id, LazyProof.owned(lazy.session.campaign, modules(id))])
         .toEqual([id, LazyProof.owned(whole.session.campaign, modules(id))]);
@@ -113,7 +115,8 @@ describe('the golden walk held back and whole', () => {
   // could know at every step and its record byte for byte. Its people are painted after everyone else, as a far
   // placement's (PendingPlacements.mayWait), so the faces are its own, and no one's changes on the way. With them the
   // first town's goings-on (the pans, the sea-gate, the evening, the shore) and the raiders' hold, which wait only
-  // through the first frame (LazyUnit.frame), their tellers apart. The howe and the arcology wait on past the first act
+  // through the first frame (LazyUnit.frame), their tellers apart. The howe, the arcology and the tolled road (whose
+  // keepers buy an inn's bread wherever the company is, from the first night: OR-13906) wait on past the first act
   // to the day their first hook may fire (ScenarioManifest.due, OR-9360), or until a place each binds is where the
   // company stands or an act offered goes; and the price on the raiders, whose rules fire only where the company is,
   // until that alone (KitManifest.due 'neared', OR-9513).
@@ -121,7 +124,7 @@ describe('the golden walk held back and whole', () => {
     const lazy = await heldBack(), framed = await WalkedFaces.of('frame');
     const near = ['factors', 'iscoedpans', 'iscoedgate', 'iscoedevening', 'iscoedshore', 'den', 'collegerider', 'raiders',
       'tinker4'],
-      due = ['arcology', 'boundhowe', 'price'], first = 'take-up:';
+      due = ['arcology', 'boundhowe', 'price', 'toll'], first = 'take-up:';
     expect(framed.held).toEqual(expect.arrayContaining([...near, ...due, ...lazy.held]));
     const steps = framed.session.transcript.steps.map(s => s.command);
     const taking = steps.findIndex(c => c.startsWith(first));

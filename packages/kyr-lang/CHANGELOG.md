@@ -3,6 +3,7 @@
 One line for each version of the package's public surface (exports.json, held by test/public-exports), newest first. A
 minor version took something away or changed it; a patch only added.
 
+- 0.30.1: `ExpressionWalk` is every fact and measure a condition asks (`AskedOf`), with where each is asked: inside which nots and counts, on which side of which `or` (`Side`), and whether how many is asked; `ExpressionWalk.ways` is what must hold together in each way a condition can.
 - 0.30.0: a condition can be read with its names said out (`SaidOut`: an author's own `Query` names, or every one), so that a reader of its shape finds the same of it named or written out; `EndingOrder.asks` takes the module, to say them out; and a `Query` is held to what a rule's condition is: one that reads itself inside a count or a sum is refused as recursive, and one that compares an unknown nothing binds is refused in the rule's words.
 - 0.29.3: a `Module` may hold the records of the buildings that were laid as its parts came into the world (`laid`), by the installation of each; and `BuildingRecord` is the type of what is read of a building's record.
 - 0.29.2: a module joined to another may say what it brought of its own and which names in it were the world's already (`Brought`, given to `ModuleLine.joined` and read as `LineMark.brought`), for the last joins alone (`ModuleLine.lately`).

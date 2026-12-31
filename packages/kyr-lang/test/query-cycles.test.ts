@@ -1,6 +1,5 @@
 import { expect, it } from 'bun:test';
-import { ModuleCompiler, ModuleParser, type Predicate } from '../src/index';
-import { ExpressionWalk } from '../src/expression-walk';
+import { ExpressionWalk, ModuleCompiler, ModuleParser, type Predicate } from '../src/index';
 
 // A query defined in terms of itself is refused, by its whole way round, however many others read it; and one that many
 // read is gone through once (QueryCycles). And one that compares what nothing in it binds is refused as a rule is.
@@ -10,6 +9,7 @@ class Cycles {
       `Module cycles "Cycles" { Kind lamp. Relation lit(lamp). Measure oil(lamp). Entity wick: lamp "a wick". ${queries} }`), 'cycles');
   }
   static rule(when: string) { return this.instantiate(`Rule r when ${when} { Assert lit(wick). }`); }
+  static asks(when: string) { return ExpressionWalk.asks(ModuleParser.predicate(when)); }
   static query(when: string) { return this.instantiate(`Query q() means ${when}.`); }
 }
 
@@ -51,4 +51,16 @@ it('refuses an unknown nothing binds in a Query as in a rule, in the same words'
 
 it('says so where it meets a kind of expression it does not know', () => {
   expect(() => ExpressionWalk.asks({ kind: 'xor' } as unknown as Predicate)).toThrow('does not know the kind "xor"');
+});
+
+// A reader that asks what must hold with a fact, or what turns on how many there are (OR-13906).
+it('says on which side of an or a thing is asked, whether it is counted, and each way the whole may hold', () => {
+  const either = Cycles.asks('lit(?a) and (lit(?b) or (lit(?c) and (lit(?d) or not lit(?e))))');
+  expect(either.map(a => a.either.map(s => s.right))).toEqual([[], [false], [true], [true, false], [true, true]]);
+  expect(ExpressionWalk.ways(either).map(w => w.map(a => a.call.args[0]).join(' ')).sort()).toEqual(['?a ?b', '?a ?c ?d', '?a ?c ?e']);
+  expect(ExpressionWalk.ways(either, 2)).toEqual([]);
+  expect(ExpressionWalk.ways([])).toEqual([[]]);
+  const [one, some, number] = Cycles.asks('not lit(?a) and count(lit(?l)) > 2 and oil(?a) > 1');
+  expect([one, some, number].map(a => [a!.as, a!.within.length, a!.counted])).toEqual([['fact', 1, undefined],
+    ['fact', 1, true], ['number', 0, undefined]]);
 });

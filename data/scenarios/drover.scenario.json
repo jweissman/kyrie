@@ -59,5 +59,6 @@
       "opens": false
     }
   ],
-  "lazy": true
+  "lazy": true,
+  "settles": ["staged(@road, drover.missing)"]
 }

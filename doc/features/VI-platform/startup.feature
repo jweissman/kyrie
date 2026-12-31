@@ -1728,10 +1728,37 @@ Feature: Start-up and loading
     Wanted: A rule or a row that asks whether there is none of something, or counts it, reads fewer while a placement waits. The kinds
       and the tolls are settled as the life begins; nothing yet refuses a scenario whose rules make another such question |
       split from OR-13896, 31 December
-    How: a small spec over the library: for each placement that may wait, the questions of none, how many and all that other
-      modules ask of what it writes, against what it settles
-    Status: open (31 Dec)
+    How: a spec over the library: for each placement that may wait, the questions of none, how many and all that other
+      modules ask of what it writes, against what it settles; one that cannot be shown the same is not held until neared
+    Spec: test/held-answers.test.ts
+    In: what may wait
+    Test: changes no answer by its coming, whichever scenario or kit it is of
+    Status: closed (31 Dec, plans-held-1231): bun scripts/held-answers.ts reads every such question in the library, the shared rules and
+      a country (kyr-lang's ExpressionWalk) against what each of the 29 scenarios and kits that may wait writes with the
+      company elsewhere. Four would have changed an answer. The walk of the milestones and the tolled road, which eat the
+      bread of inns far off, no longer wait to be neared: they come in on the first evening, wherever they lie (`due`
+      with `lazy` 'frame'), some 0.4 s between frames, once. The drover's road says beforehand that a story is set on it,
+      and the hobs what their gaffer wants. It takes half a minute, so the night runs it and a push does not. It cannot
+      see a question the engine asks for itself (OR-14051)
     When: M22-beta, Instruments
+
+  @OR-14050 @P3 @requirement
+  Scenario: A thing of a story's own is never taken for the kind of thing that has its name
+    Wanted: The circus calls its king-pole `pole`, and as it comes in, what the shared rules say of the kind of thing named pole is
+      said of it: needs(prodding, circus__pole) stands in the worlds of s0 and kite | found by the Plans helper with
+      scripts/held-answers.ts, 31 December
+    How: a module's own name that is a word of the shared rules' own is refused as it is compiled, or left to the module alone
+    Status: open (31 Dec)
+    When: M22-gamma, Instruments
+
+  @OR-14051 @P2 @requirement
+  Scenario: What the engine itself asks for none of, or counts, is answered the same with some of the world held back
+    Wanted: scripts/held-answers.ts reads what Kyr asks. What the engine's own code asks of a fact by its absence or its number
+      (who else wants a thing: SpareFinds, ProcessSupplies) is held only by the lives played both ways | split
+      from OR-13906, 31 December
+    How: the facts the engine reads so, named where it reads them, are asked with the library's
+    Status: open (31 Dec)
+    When: M22-gamma, Instruments
 
   @OR-13907 @P2 @requirement
   Scenario: The frame after a story comes in costs what a frame after an hour waited does

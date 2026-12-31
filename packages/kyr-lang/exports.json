@@ -1,5 +1,5 @@
 {
- "version": "0.30.0",
+ "version": "0.30.1",
  "world": {
   "ActFinds": "class { static bound, static found, static of, static said, static unclear, static written }",
   "AimWords": "class { static doing, static meant, static title, static verbs }",
@@ -75,6 +75,7 @@
   "Anchor": "type 'at' | 'near' | 'beside' | 'within'",
   "Area": "type 'burst' | 'cone' | 'line'",
   "ArenaAbility": "interface { area?, cooldown?, cost?, description?, effects, id, level?, name, requires?, resist?, spell?, uses?, windup?, world? }",
+  "AskedOf": "interface { as, call, counted?, either, within }",
   "Aspect": "type 'fixture' | 'feature' | 'sign' | 'weather' | 'ambience' | 'event' | 'revelation' | 'reading' | 'hearsay' | 'sound' | 'felt'",
   "At": "interface { capabilities, joined, pass? }",
   "Authored": "interface { file, line }",
@@ -131,6 +132,7 @@
   "EventSpec": "interface { anchor?, by?, effects, id, lines?, teaches?, text, when }",
   "ExitDefinition": "interface { destination, door?, knowledge?, mode, origin, passage? }",
   "ExpansionSource": "interface { definition, entities, names, objectives, rules, use }",
+  "ExpressionWalk": "class { static asks, static ways }",
   "FileSource": "interface { declared, file }",
   "FileValues": "class { declared, file, key, size, taken }",
   "Goers": "class { static abroad, static chance, static part, static watch }",
@@ -284,6 +286,7 @@
   "Sense": "type 'sight' | 'sound' | 'smell' | 'touch' | 'taste' | 'beyond'",
   "Senses": "class { static all, static had, static of, static reach, static told }",
   "Shelter": "type 'outdoors' | 'indoors' | 'underground' | 'elsewhere'",
+  "Side": "interface { of, right }",
   "SiteSpan": "interface { at, authored?, column?, end?, field, generator?, line? }",
   "Sites": "interface { declared, facts, references?, signatureTypes?, spans }",
   "SituationRoles": "interface { at?, drawn, imports, optional?, types }",

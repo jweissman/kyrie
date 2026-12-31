@@ -194,6 +194,11 @@
   },
   "lazy": "frame",
   "settles": [
-    { "when": { "folk": "outlaws" }, "fact": "tolls($folk.band, ?road)" }
+    { "when": { "folk": "outlaws" }, "fact": "tolls($folk.band, ?road)" },
+    { "when": { "folk": "hobs" }, "fact": "wants($folk.gaffer, grave_rings)" },
+    { "when": { "folk": "hobs" }, "fact": "wants($folk.gaffer, chapel_plate)" },
+    { "when": { "folk": "hobs" }, "fact": "wants($folk.gaffer, jade_idol)" },
+    { "when": { "folk": "hobs" }, "fact": "wants($folk.gaffer, toll_silver)" },
+    { "when": { "folk": "hobs" }, "fact": "wants($folk.gaffer, bronze_bearing)" }
   ]
 }

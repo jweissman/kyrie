@@ -30,10 +30,10 @@ import { Atlases } from './land/atlas';
 import { Histories } from './history/histories';
 import { WorldGrid } from './world-grid'; import { Village } from './village';
 import { ReferenceSettlement } from './reference-settlement';
-import { StrategicAtlas } from './strategic-atlas'; import { ScenarioWord } from './scenario-word';
+import { StrategicAtlas } from './strategic-atlas'; import { ScenarioSettles } from './scenario-settles';
+import { ScenarioWord } from './scenario-word';
 import { Livelihoods } from './livelihoods'; import type { LazyUnit } from '../campaign/pending-placements';
-import { RegionWorks } from './region-works'; import { AdventureHeads } from './adventure-heads';
-import { WorldDrawings } from './world-drawings';
+import { RegionWorks } from './region-works'; import { AdventureHeads } from './adventure-heads'; import { WorldDrawings } from './world-drawings';
 
 // A scenario a generated region may include: where it belongs, the places it needs, its modules and bindings, the
 // way in that stays hidden until someone hears of it (or looks where it starts), and what people say about it.
@@ -64,11 +64,16 @@ export interface ScenarioManifest {
   // The day its first hook in a first town may fire (the howe's hiring-man on the green on day 2): where the life
   // holds what is near through the first frame, it waits past the first act until that day nears or the company comes
   // to a place it binds (PendingPlacement.due, OR-9360), never longer. Said only where it is so: the oracle holds the
-  // record.
+  // record. With 'frame', wherever it lies: one whose rules, once they begin, change what is asked far from it (the
+  // walk, which eats four towns' bread: OR-13906), and which may not wait to be neared.
   due?: { day: number };
   // The remedies its modules declare: whom each would relieve is written of everyone in the world, whether it is made
   // yet or not (LazyUnit.kinds; test/small/held-kinds holds every scenario and kit that may wait to its list).
   kinds?: string[];
+  // What it has settled that others ask after before it is made (KitManifest.settles), its people and places as its
+  // modules' imports name them: that a story is set on a road (`staged(@road, drover.missing)`), where a carter has
+  // trouble of his own only if none is.
+  settles?: string[];
 }
 export interface Placement {
   scenario: string; instance: string; bindings: Record<string, string>; generated: string[];
@@ -259,8 +264,8 @@ export class WorldAssembler {
       if (entry.manifest.lazy && placement.rid === RegionWriter.id && (word || frame)) {
         at.lazy?.push({ id: placement.instance, modules: [...placement.modules, ...word ? [`word${i + 1}`] : []],
           ...word ? { files: own } : {}, ...frame ? { frame: true as const } : {},
-          ...entry.manifest.due && !frame ? { due: entry.manifest.due.day } : {},
-          ...entry.manifest.kinds ? { kinds: entry.manifest.kinds } : {} });
+          ...entry.manifest.due ? { due: entry.manifest.due.day } : {},
+          ...ScenarioSettles.of(entry.manifest, name => this.ref(name, placement, region)) });
       }
     });
   }

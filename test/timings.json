@@ -3216,6 +3216,7 @@
     "test/census-walks.test.ts": 236600,
     "test/weir-life.test.ts": 50780,
     "test/kept-life.test.ts": 78000,
-    "test/castles-stood.test.ts": 54000
+    "test/castles-stood.test.ts": 54000,
+    "test/held-answers.test.ts": 29000
   }
 }

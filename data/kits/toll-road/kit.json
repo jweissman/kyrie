@@ -86,8 +86,8 @@
       }
     }
   ],
-  "lazy": true,
-  "due": "neared",
+  "lazy": "frame",
+  "due": { "day": 2 },
   "settles": [
     "tolls($keepers.keepers, ?post)"
   ]

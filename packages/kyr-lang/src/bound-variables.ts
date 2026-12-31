@@ -1,5 +1,5 @@
 import { ComputedRelations } from './computed-relations';
-import { type Asked, ExpressionWalk } from './expression-walk';
+import { type AskedOf, ExpressionWalk } from './expression-walk';
 import type { Change, Predicate } from './world-definition';
 import type { Operator } from './module';
 
@@ -9,7 +9,7 @@ export class BoundVariables {
   // A condition that compares ?variables nothing in it binds is never true: the comparison reads nothing. Alone,
   // "purse(?m) > quantity(?m, gold)" is false for every dealer; "buysValuables(?m) and purse(?m) > …" binds them.
   // One is bound by a fact asked beside the comparison or around it: what a not or a count finds is its own
-  // (Asked.within). In a rule's condition, an observation's and a Query's alike (OR-11554).
+  // (AskedOf.within). In a rule's condition, an observation's and a Query's alike (OR-11554).
   static bound(id: string, when: Predicate) {
     const asks = ExpressionWalk.asks(when), found = asks.filter(a => this.finds(a));
     const loose = new Set(asks.filter(a => !this.finds(a)).flatMap(a => a.call.args.filter(v => v.startsWith('?')
@@ -22,7 +22,7 @@ export class BoundVariables {
   }
   // `distinct` and `within` test what is bound, and bind nothing (one asked of nothing bound threw mid-pass: the
   // review's A9).
-  private static finds(a: Asked): boolean { return a.as === 'fact' && !ComputedRelations.has(a.call.name); }
+  private static finds(a: AskedOf): boolean { return a.as === 'fact' && !ComputedRelations.has(a.call.name); }
   // What a rule writes is what its condition binds: a variable it did not bind was written as itself, and kept (the
   // architecture review's A9: `Assert marked(?t)` under `at(ann, hall)`, or under `not lit(?t)`, kept marked(?t)).
   static writes(id: string, when: Predicate, effects: Change[]) {

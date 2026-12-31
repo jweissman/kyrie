@@ -24,6 +24,7 @@ export { EndingOrder } from './ending-order';
 export { Endings, type EndingSpec } from './endings';
 export { EngineOwned } from './engine-owned';
 export { EntityIndex } from './entity-index';
+export { type AskedOf, ExpressionWalk, type Side } from './expression-walk';
 export { LineIndex } from './line-index';
 export { FileValues } from './file-values';
 export { Goers } from './goers';

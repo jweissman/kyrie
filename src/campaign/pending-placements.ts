@@ -27,7 +27,7 @@ import { RegionIds } from '../region-ids';
 export interface LazyUnit { id: string; modules: string[]; files?: string[]; word?: true; frame?: true; due?: Due;
   settles?: readonly Call[]; kinds?: readonly string[] }
 // How long a placement nearer than `apart` is held past the first act: to the day its first hook may fire, or, where
-// none of its rules is timed (the toll-road's, the price on the raiders': each fires only where the company is),
+// none of its rules is timed (the price on the raiders': each fires only where the company is),
 // 'neared': no day, until a place it binds is where the company stands or where an act offered goes (OR-9513). A
 // placement whose places the company has not come to holds no hook that can fire. A word, not Infinity, so that a game
 // kept holds it as it is.
@@ -107,7 +107,8 @@ export class PendingPlacements {
         ...h.unit.frame && h.unit.due === undefined ? { last: true as const } : {} }));
     if (waits.length) { campaign.tickState.current.waits = waits; }
   }
-  // Held only through the first frame: one nearer than `apart`, or one that waits no longer wherever it lies (frame).
+  // Held only through the first frame, or to its day where it has one: one nearer than `apart`, or one that waits no
+  // longer wherever it lies (frame).
   private static isSoon(h: { unit: LazyUnit; far: number }): boolean { return h.far < this.apart || !!h.unit.frame; }
   static waits(campaign: Campaign): readonly { id: string; modules: string[]; last?: true }[] {
     return campaign.tickState.current.waits ?? [];

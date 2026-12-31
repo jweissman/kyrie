@@ -213,7 +213,7 @@ describe('a placement held back until it is neared', () => {
   }, 30000);
 });
 describe('a placement held near with no day', () => {
-  // Held near past the first act, no day given ('neared', OR-9513: the toll-road's and the price on the raiders', whose
+  // Held near past the first act, no day given ('neared', OR-9513: the price on the raiders', whose
   // rules fire only where the company is): the world begun as if on Farholm green (its manifest's start), so the fever,
   // the bell and the fold lie near. The first frame takes none of them up: the fever binds the road a way from
   // Lowmouth green goes to, which the frame tells by the road alone (re-pinned on purpose, OR-7850: it had been made
