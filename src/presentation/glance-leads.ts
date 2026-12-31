@@ -125,8 +125,8 @@ export class GlanceLeads {
     return { ...leads, ...held, aside: aside.filter(a => a.choice !== held.pull?.choice) };
   }
   // That aim among the acts, where its weight puts it (HeldActs.with).
-  static pulled(leads: Leads, { screen }: GlancePage): Leads {
-    return { ...leads, acts: HeldActs.with(leads, screen) };
+  static pulled(leads: Leads, { screen, rows }: GlancePage): Leads {
+    return { ...leads, acts: HeldActs.marked(HeldActs.with(leads, screen), leads, rows.led) };
   }
   static laden(leads: Leads, page: GlancePage): Leads {
     return { ...leads, acts: Laden.led(leads.acts, page.rows.led, page.reading.needs.sale, page) };

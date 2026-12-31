@@ -24,11 +24,11 @@ describe('Choice & Consequence › Nothing offered that cannot be paid for', () 
     expect(labels(first).at(-2)).toBe('Trade');
     expect(trade?.aspects).toEqual([]);
     // Without a light (the torch and the candle set down), the cheapest light stands before Trade, one row, the
-    // purchase itself; and the place leads Levan's row with it. (It stood in Trade's place until 29 December, when the
-    // leave of a talk gave up its row: DR-332.)
+    // purchase itself, as many as last a day below where the purse has them (OR-13726); and the place leads Levan's
+    // row with it. (It stood in Trade's place until 29 December, when the leave of a talk gave up its row: DR-332.)
     for (const step of ['a torch: Set down here', 'a candle: Set down here']) { await j.step(step); }
     const lit = labels(said(await talk()));
-    const lights = lit.filter(l => /^Buy (a torch|a candle)/.test(l));
+    const lights = lit.filter(l => /^Buy \S+ (torch|candle)/.test(l));
     expect(lights).toHaveLength(1);
     expect(lit.indexOf(lights[0]!)).toBeLessThan(lit.indexOf('Trade'));
     // An empty purse at the town's inn: a penny a hand at Morwen's table is read as short, and not drawn; only a

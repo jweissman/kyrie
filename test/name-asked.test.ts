@@ -39,7 +39,10 @@ describe('the name asked for', () => {
   }, 20000);
   it('gives a neighbour\'s name for the keeper\'s own, who stands aside for it for good', async () => {
     const t = await asked();
-    await t.play('Give it Nan Pell', 'ledge');
+    await t.play('Give it Nan Pell');
+    // And where the keeper is, which the page had said nobody had told the company (OR-14019).
+    expect(t.journey.holds('knowsWhereabouts', 'party', GraveTable.leader)).toBe(true);
+    await t.play('ledge');
     expect(lets(t)).toBe(false);
     await t.play('Call the burned man by the name of');
     expect([lets(t), has(t, 'able', GraveTable.leader)]).toEqual([true, true]);

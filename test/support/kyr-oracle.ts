@@ -2,7 +2,7 @@ import { appendFileSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { CampaignAssembly } from '../../src/campaign/campaign-assembly';
 import { KyrInterpreter, type KyrAct, type KyrDice, ModuleCompiler, ModuleParser, VocabularyContext, type Module,
-  type World, type WorldState } from 'kyr-lang';
+  type World, type WorldRule, type WorldState } from 'kyr-lang';
 
 // Kyr's reference interpreter beside Kyrie's runtime over the fragment corpus (OR-2561): with KYR_ORACLE set to a
 // file, every tiny world a spec starts (Tiny) is begun on the reference too, among the kernel's declarations (its
@@ -44,10 +44,10 @@ export class KyrOracle {
     const why = this.outside(this.withMembers(parsed, world));
     if (why) { verdict(why, parsed.id); return; }
     // A way of the fragment's is walked by the kernel's own act (data/rules/passages.kyr's go), which is Kyr, and a
-    // company has been where it stands (core's been_there).
+    // company has been where it stands, which the engine writes (CommittedWorld.been) and the reference has a rule for.
     const walked = !parsed.entities.some(e => e.type === 'passage') ? parsed : { ...parsed,
-      actions: [...parsed.actions, this.kernelPart('go').act],
-      rules: [...parsed.rules ?? [], this.kernelPart('been_there').rule] };
+      actions: [...parsed.actions, this.walking()],
+      rules: [...parsed.rules ?? [], this.been()] };
     // Checked as the compiler checks a module, before the host's members are joined to it (the compiler binds a
     // member to a creature, which the reference has none of).
     let declared: Module;
@@ -329,11 +329,15 @@ export class KyrOracle {
       queries: pick(m.queries, k => k.queries),
       entities: [...m.entities, ...kernel.flatMap(k => k.entities).filter(e => !m.entities.some(x => x.id === e.id))] };
   }
-  // A kernel act or rule by its id (passages.kyr's go: its words the reference's, its time the host's).
-  private static kernelPart(id: string) {
-    const k = this.kernelModules();
-    return { act: k.flatMap(m => m.actions).find(a => a.id === id)!,
-      rule: k.flatMap(m => m.rules ?? []).find(r => r.id === id)! };
+  // The kernel's walking (passages.kyr's go: its words the reference's, its time the host's).
+  private static walking(): Module['actions'][number] {
+    return this.kernelModules().flatMap(m => m.actions).find(a => a.id === 'go')!;
+  }
+  private static been(): WorldRule {
+    return ModuleParser.parse(`Module standing "Where a company stands" {
+      Relation company(group). Relation been(group, place).
+      Rule been_there when company(?c) and at(?c, ?p) and not been(?c, ?p) { Assert been(?c, ?p). }
+    }`).rules![0]!;
   }
   private static kernelModules(): Module[] {
     const root = join(import.meta.dir, '../../data/rules');

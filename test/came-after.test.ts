@@ -27,7 +27,7 @@ describe('somebody who came after the company', () => {
   it('is past mending, and said to be so at the first sight of him; nothing the page offers is a rescue', async () => {
     for (const calling of ['warrior', 'cleric']) {
       const t = await down(calling), told = t.journey.latest;
-      expect(told).toContain('No hand could mend it now, and no prayer. He knows that.');
+      expect(told).toContain('No hand could mend it now, and no prayer.');
       const his = () => t.campaign.offered().map(o => o.id).filter(id => id.includes('tu__')).map(id => id.split('(')[0]).sort();
       expect(his()).toEqual(['talk_to', 'tu__asks']);
       expect(GraveTable.rows(t)).toEqual(expect.arrayContaining(['To the ledge', 'Out to the church']));

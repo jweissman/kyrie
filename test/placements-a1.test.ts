@@ -43,7 +43,7 @@ describe('the first fights of a1, as placed', () => {
 });
 // What a world holds back is made before a life's first page only where the company stands among it: a way offered to
 // a place, its row and its mark, is told of the place alone (PendingPlacements.framed, OR-7850). In a1 the company
-// begins on the road into its first town, one way off the green, where eight of the seventeen stories held back begin:
+// begins on the road into its first town, one way off the green, where eight of the stories held back begin:
 // all eight, and the raiders one of them names, had been made before the first page, for the town's plan to be set out
 // round them. The one batch made after the page is all that waited on it, projected once (OR-9362, OR-9363).
 describe('the first page of a life in a1', () => {
@@ -63,8 +63,10 @@ describe('the first page of a life in a1', () => {
   const begun = async () => (await (life ??= opened())).copy();
   it('has none of the stories one way off made for it, and says what it says once they are', async () => {
     const s = await opened();
+    // However many the corpus has grown to: more than the eight that begin on the green.
     const first = told(s), held = PendingPlacements.held(s.campaign).length;
-    expect([held, PendingPlacements.neared(s.campaign)]).toEqual([18, []]);
+    expect(held).toBeGreaterThan(8);
+    expect(PendingPlacements.neared(s.campaign)).toEqual([]);
     await s.soon();
     expect(PendingPlacements.neared(s.campaign).length).toBeGreaterThan(8);
     expect(told(s)).toBe(first);

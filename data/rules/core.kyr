@@ -162,9 +162,10 @@ Module world_core "Bodies, places, time and the shared catalog" {
   Relation contested(place).
   // A life's own gear an opening took from it (OpeningHeld): taken back, it goes back into its own slot.
   Relation restores(item).
-  // Where a company has been: once it has stood somewhere, it knows the place and can find it again.
+  // Where a company has been: once it has stood somewhere, it knows the place and can find it again. Written as it comes
+  // there (stood_first, came_here), and by the engine of wherever it stands at a commit (CommittedWorld.been): a rule of
+  // its own was woken by every move, and had found nothing left to write.
   Relation been(group, place).
-  Rule been_there when company(?c) and at(?c, ?p) and not been(?c, ?p) { Assert been(?c, ?p). }
   // How long the company has stood where it is, in watches since it came (lingered(party) >= 2: twenty minutes and
   // more): a creature that strikes if it lingers, a crowd that notices it under the rail, a door that opens to whoever
   // waits. The Third Night could say none of them without keeping when it came by hand (its friction 15, TTN-15).
@@ -174,10 +175,10 @@ Module world_core "Bodies, places, time and the shared catalog" {
   Relation enteredFrom(group, place) exclusive private. Relation wentBack(group, place) exclusive private.
   // Where it stood as the world began, it has stood since the first watch; anywhere else, since it came.
   // Asked once: it had been woken by every move after, and never held again.
-  Rule stood_first when company(?c) and not stoodAt(?c, ?q) and at(?c, ?p) once { Assert stoodAt(?c, ?p). }
+  Rule stood_first when company(?c) and not stoodAt(?c, ?q) and at(?c, ?p) once { Assert stoodAt(?c, ?p). Assert been(?c, ?p). }
   Rule came_here when company(?c) and at(?c, ?p) and stoodAt(?c, ?q) and distinct(?p, ?q) {
     If enteredFrom(?c, ?p), Assert wentBack(?c, ?q). If not enteredFrom(?c, ?p), Retract wentBack(?c, ?q).
-    Assert enteredFrom(?c, ?q). Assert stoodAt(?c, ?p). Set arrivedAt(?c) to watch(clock).
+    Assert enteredFrom(?c, ?q). Assert stoodAt(?c, ?p). Assert been(?c, ?p). Set arrivedAt(?c) to watch(clock).
   }
   Rule lingers when company(?c) and stoodAt(?c, ?p) and lingered(?c) != watch(clock) - arrivedAt(?c) {
     Set lingered(?c) to watch(clock) - arrivedAt(?c).

@@ -13,8 +13,8 @@ import { TalkStage } from '../../web/reader/stage/talk-stage';
 // place's own rows, or their leave where they wait on an answer, by the corner's cross or a row: DR-332), nothing is
 // drawn that is not an act of theirs the engine offers (the place's other acts recede) but the one way on from it
 // (TalkOnward), and every topic the engine offers with them is drawn on one page or another (their topics together,
-// none out of reach). What is sold
-// is drawn under Trade, not among the topics. Each breach is said, by whom and what.
+// none out of reach) but where they wait on an answer, and the rest on it (waits). What is sold is drawn under Trade,
+// not among the topics. Each breach is said, by whom and what.
 export class TalkTruth {
   static of(frame: Frame): string[] {
     const out: string[] = [];
@@ -31,9 +31,16 @@ export class TalkTruth {
         }
       }
       const topics = theirs.filter(c => c.command && /\/0:Talk\/0:/.test(c.id));
+      if (this.waits(frame, sub.id, drawn)) { continue; }
       for (const t of topics.filter(c => !drawn.has(c.id))) { out.push(`${sub.name}: a topic out of reach: ${t.label}`); }
     }
     return out;
+  }
+  // Whether what else there is to say waits on the answer they are owed: the answers drawn, on a page with no other
+  // after it, and the rest come once one is given (OR-13337: Holgar's news behind what is to be done of the boars).
+  private static waits(frame: Frame, id: string, drawn: ReadonlySet<string>): boolean {
+    const t = MenuTree.question(frame, { kind: 'talk', with: id, page: 0, trading: false }).talk;
+    return !!t && t.page.of === 1 && t.answers.some(a => drawn.has(a.id));
   }
   // The way on from the talk with them that a page of it may draw, by the id of its row.
   static onward(frame: Frame, id: string, page: number): string | undefined {

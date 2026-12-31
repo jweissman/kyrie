@@ -4,7 +4,7 @@ import type { Frame } from '../../src/creation/protocol';
 import type { Aspect } from '../../src/presentation/glance-types';
 import type { Choice } from '../../src/presentation/choice-list';
 import type { Leaf } from '../../src/presentation/fold';
-import type { PlaceAsked } from '../../src/frame/place-question';
+import { PlaceQuestion, type PlaceAsked } from '../../src/frame/place-question';
 import { Emphasis } from '../../src/presentation/emphasis';
 import { Act } from '../reader/stage/act';
 import { GlanceStage } from '../reader/stage/glance';
@@ -73,6 +73,12 @@ export class Elements {
       p => ({ rows: p.rows.filter(r => !things[r.id]), promoted: p.rows.filter(r => !things[r.id]).length,
         marks: { ...p.marks, [p.self!.id]: own ? [Elements.bearing(some, [own])] : [] } }));
   }
+  // The row that turns to the rest alone, as the engine marks it by what is on the pages after (PlaceQuestion's held).
+  static ahead(frame: Frame, aspects: Aspect[]): Frame {
+    const some = Object.values(frame.question!.marks!.lensed.things ?? {})[0]![0]!, id = PlaceQuestion.more;
+    return Elements.asked(frame, p => ({ rows: [], promoted: 0, controls: [{ id, label: 'Something else…', tone: 'way' }],
+      groups: [], marks: { ...p.marks, [id]: aspects.length ? [Elements.bearing(some, aspects)] : [] } }));
+  }
   // A row for each of the Atlas's tones, in its order: the place's own rows on a page after its four, each bearing one of
   // them. As many as there are tones, to be seen together: a page of play has four at most.
   static toned(frame: Frame): Frame {
@@ -103,8 +109,10 @@ export class Elements {
       variants: [{ id: 'empty', title: 'Empty' }, { id: 'one', title: 'One tone' }, { id: 'several', title: 'Several' },
         { id: 'companion', title: 'With a companion' }],
       about: 'The folded lenses behind one faceted diamond: filled, still, with the colours of the opportunities they '
-        + 'hold (one tone, or a restrained OKLab gradient), dim with none; a companion its icon, never a colour.',
-      draw: { mono: (r, { variant }) => Elements.diamond(r, variant ?? 'empty') } },
+        + 'hold (one tone, or a restrained OKLab gradient), dim with none; a companion its icon, never a colour. The '
+        + 'Spectrum has no diamond: what they hold is the colour of the row that says there is something else.',
+      draw: { mono: (r, { variant }) => Elements.diamond(r, variant ?? 'empty'),
+        spec: (r, { variant }) => Elements.zxRows(Elements.ahead(r.frames.scene, Elements.diamonds[variant ?? 'empty']!)) } },
     { id: 'place-mark', kind: 'element', tier: 'atom', title: 'A place-mark', height: 90,
       variants: [{ id: 'scene', title: 'At rest' }, { id: 'followed', title: 'Its aim followed' }],
       about: 'For a physical place alone: the action row\'s indicator turned on its side, before the place\'s name, with '

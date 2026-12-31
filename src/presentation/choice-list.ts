@@ -24,6 +24,8 @@ export interface Choice {
   rank?: number;
   // A look promoted as its sole act keeps the look's marks, but the drawn act has its own id.
   drawnAs?: string;
+  // Of a row whose label is its title however the act within it is called (RestingPage.tended).
+  titled?: true;
   id: string; label: string; tone: Tone;
   // act: the grounded act its row carries (row.action.id), which a client sends with the command (OR-8750).
   command?: string; act?: string; children?: Choice[];

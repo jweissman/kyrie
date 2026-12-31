@@ -102,6 +102,8 @@ export class TwoExpeditions {
       this.s = await this.r.ask(JSON.stringify({ act: RunnerFight.through })) as Said;
       told.push(...this.s.scene.lines); fought = true;
     }
+    // One over before its first choice was a fight too: the one foe left standing put down by a companion's first blow.
+    fought ||= told.some(l => /\bThe fight is (won|lost)\b/.test(l));
     const wrote = this.world.changesSince(before)
       .filter(c => !/"name":"(at|been|watch|seen|visited)"/.test(JSON.stringify(c))).length;
     await this.followed();

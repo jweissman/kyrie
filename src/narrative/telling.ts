@@ -46,7 +46,8 @@ export class Telling {
       .filter(h => this.priority[h.kind] !== undefined)
       // Nor does one who spoke within the hour take being asked something as being spoken to again: they answer it (a
       // talk is over with its last answer: OR-13285. "'Again,' says Finnan, as a thing noted" had followed one).
-      .filter(h => h.kind !== 'address' || !action?.topic || !Telling.lately(campaign, event, h.actor))
+      .filter(h => h.kind !== 'address' || !action?.topic
+        || !(Telling.lately(campaign, event, h.actor) || this.wordless(campaign, h.actor ?? '')))
       .filter(h => !(h.kind === 'part' && home.has(h.actor)))
       // Their question left unanswered is remarked on (take_leave). A talk over any other way is told by what they say
       // of their own as it is, and by nothing where they come along, or in a fight (OR-13285).
@@ -178,6 +179,9 @@ export class Telling {
     const ids = campaign.readout.inhabitants?.[actor] ?? [];
     return ids.length > 0 && ids.every(id => (campaign.readout.creatures.find(c => c.id === id)?.state.hp ?? 1) <= 0);
   }
+  private static wordless(campaign: CampaignView, actor: string): boolean {
+    return this.words(campaign, 'noWords', actor).length > 0;
+  }
   // Someone's own words with whoever they name in them as the company would call them ("'Evening,' says {tibb}." had
   // been said with the id in it: the Book of Faces' BOF-35); the voice's own words ({Name}, {they}) are left to it.
   private static filled(campaign: CampaignView, words: string): string {
@@ -202,7 +206,11 @@ export class Telling {
     const own = this.holding(campaign, mine);
     // But whoever is spoken to, none of whose words holds, turns to the company, as one with no more to say does: a
     // press of "Talk to Ann" had told nothing at all (Tethys's papercut 6, OR-12297).
-    const turned = h.kind === 'address' && mine.length > 0;
+    // And one of whom the world says that they have none of the tables' words (noWords), dying or no living person:
+    // Hal, under a stone in the vault, had said "Now then! A new face!" to whoever found him. Nor do they greet.
+    const wordless = !own && !question && this.wordless(campaign, actor);
+    if (wordless && h.kind === 'greet') { return undefined; }
+    const turned = h.kind === 'address' && (mine.length > 0 || wordless);
     if (mine.length && !own && !turned) { return undefined; }
     // One who greets the company with a question of their own (RuleWords.askers) is not given the tables' greeting
     // before it: "'Now then! A new face. What can I do for you?'" had followed "'What brings you up to the woods?'".

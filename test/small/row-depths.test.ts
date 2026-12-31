@@ -169,6 +169,8 @@ describe('a row\'s intent', () => {
       ['Collect an old miner\'s pinch-bar for Wenna', 'For Wenna'],
       ['Talk to Dai Probert — tell Dai you will get him out', undefined],
       ['Ask Dai Probert to join the company', undefined],
+      // What is had by the measure has no article, and stands at a row's end (the golden walk, 31 December).
+      ['Resolve to get charcoal from Ianto\'s fuel boat', 'From Ianto\'s fuel boat'],
       // Never from the middle of a phrase: "Of Arawn after the work …" had stood under both (OR-13439).
       ['Ask at the church of Arawn after the work in Grovewatch that others will not do',
         'After the work in Grovewatch that others will not do'],

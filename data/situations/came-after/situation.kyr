@@ -17,7 +17,7 @@ Module came_after "Somebody came after you" {
   // ── Found ──────────────────────────────────────────────────────────────────────────────────────────────────────
   // How it stands with him is said at the first sight of him, so that nobody is led to hope: he dies in every case.
   Entity found: fact "{boy}, who lives with {neighbour}, is dying in {home}.".
-  Rule finds_him when at(party, home) and at(boy, home) and not knows(party, found) says "'Is somebody there?' says a voice beside the stone bed. It is {boy}, who came down after you. A stone has fallen out of the broken wall, and he is under the edge of it. No hand could mend it now, and no prayer. He knows that." teaches found { }
+  Rule finds_him when at(party, home) and at(boy, home) and not knows(party, found) says "'Is somebody there?' says a voice beside the stone bed. It is {boy}, who came down after you. A stone of the broken wall is on him. No hand could mend it now, and no prayer." teaches found { }
   // Where they are to be found is told with it: led lives had held the errand to {neighbour} and known no way there.
   Rule tells_where when knows(party, found) and at(neighbour, ?where) once { Assert tellsWhere(found, neighbour, ?where). }
   Objective sit when knows(party, found) and at(boy, home) until knows(party, wish) toward boy "Sit down by {boy}.".
@@ -76,8 +76,8 @@ Module came_after "Somebody came after you" {
   // Who was with him is asked, and is answered by what the company did.
   Rule heard_stayed heard near neighbour when told(neighbour) and stayed(party) and together(neighbour, party) once says "'Was anybody with him?' says {neighbour}. You say that you were, and that he talked about {unfinished}. 'He would,' says {neighbour}." { Increase standingWith(neighbour, party) by 2. }
   Rule heard_carried heard near neighbour when told(neighbour) and borne(party) and together(neighbour, party) once says "'Was anybody with him?' says {neighbour}. You say that you carried him as far as the air. 'He never liked a shut door,' says {neighbour}." { Increase standingWith(neighbour, party) by 2. }
-  Rule heard_lit heard near neighbour when told(neighbour) and lit(party) and together(neighbour, party) once says "'Was anybody with him?' says {neighbour}. You say that he had a light. You are not asked anything else." { }
-  Rule heard_alone heard near neighbour when told(neighbour) and alone(party) and together(neighbour, party) once says "'Was anybody with him?' says {neighbour}. You have no good answer, and are not asked again." { }
+  Rule heard_lit heard near neighbour when told(neighbour) and lit(party) and together(neighbour, party) once says "'Was anybody with him?' says {neighbour}. You say that he had a light." { }
+  Rule heard_alone heard near neighbour when told(neighbour) and alone(party) and together(neighbour, party) once says "'Was he alone?' says {neighbour}. You have no good answer." { }
 
   // ── What is cut in the floor ───────────────────────────────────────────────────────────────────────────────────
   // Brought up the night after it is told, or found by whoever kept his supper, two days on, where it never was.

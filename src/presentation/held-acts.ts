@@ -7,7 +7,7 @@ import { Engaged } from './engaged';
 import type { Glance, Promoted } from './glance-types';
 import { Guarded } from './guarded';
 import { PerkAsked } from './perk-asked';
-import { Promotion } from './promotion';
+import { Promotion, type Candidate } from './promotion';
 
 // A row that may be a way: its command, its exit, its choice, and the aim it is drawn for.
 type Way = { choice: string; command?: string; exit?: string; aim?: string };
@@ -64,6 +64,19 @@ export class HeldActs {
     const n = before || heard ? Math.min(said, Promotion.all - 1) : i;
     return this.risked([...kept.slice(0, n), pull, ...kept.slice(n)], continuance);
   }
+  // The row for other work stood beside the gold with a plain act after it, a marked one that had no room comes in the
+  // plain one's place, no way among them (DR-054, as MarkedFirst has it): the cousin talked with already had stood on,
+  // and the surveyor's son, who had something to teach, was gone from the page.
+  static marked(acts: Promoted[], { pull, next }: Partial<Held>, cands: readonly Candidate[]): Promoted[] {
+    const four = acts.slice(0, Promotion.all), led = new Set(acts.map(a => a.choice));
+    const plain = !pull || !next || four.length < Promotion.all ? undefined : four.findLast(a => !a.aspects.length
+      && !a.weighs && !a.continues && !this.owed.has(a.why));
+    const come = plain && cands.filter(c => c.whys.length && !c.exit && !c.barred && !c.passed && !c.held
+      && !led.has(c.choice)).map(c => Promotion.ledFor(c, c.whys[0]!, c.whys)).find(a => a.aspects.length);
+    return come ? acts.map(a => a === plain ? come : a) : acts;
+  }
+  // What somebody waits for, and a bed at night: led for that, though no mark is drawn on it.
+  private static readonly owed: ReadonlySet<string> = new Set(['answer', 'favour', 'night']);
   // The row of the way that the page says is the aim's, at a risk (AimLed.inward), where it says so; none while the
   // four ask a perk, which the way out would else have put off the page to keep it (OR-12531). So any row it says the
   // aim is led by: at the back-stone the counterweight, "at a risk", was put off the page by the way out (OR-13095).

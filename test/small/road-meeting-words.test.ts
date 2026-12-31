@@ -56,7 +56,9 @@ describe('the meetings on the road in, before the choice', () => {
   // Installed as one module with the origin it opens: a sister's word asked of the host and a stranger asked along were
   // both word_come, and no life that had lost her could begin where he asked for help (OR-14015).
   it('declare nothing by a name an origin has for its own', () => {
-    const said = /^\s*(?:Action|Entity|Item|Kind|Milestone|Objective|Person|Place|Relation|Rule|Topic) ([a-z]\w*)/gm;
+    const said = new RegExp(`^\\s*(?:${['Action', 'Discovery', 'Entity', 'Item', 'Kind', 'Measure', 'Milestone',
+      'Objective', 'Observe', 'Passage', 'Person', 'Place', 'Query', 'Relation', 'Rule', 'Thing', 'Topic'].join('|')}) `
+      + '([a-z]\\w*)', 'gm');
     const named = (s: string) => new Set([...s.matchAll(said)].map(m => m[1]!));
     const origins = [...new Bun.Glob('**/*.{kyr,kyrt}').scanSync(folder)].filter(f => f !== 'prologue.kyrt');
     const theirs = named(origins.map(f => readFileSync(join(folder, f), 'utf8')).join('\n'));

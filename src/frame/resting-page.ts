@@ -12,6 +12,7 @@ import type { Tier } from '../presentation/glance-types';
 import { DoableJourneys } from '../presentation/doable-journeys';
 import type { MenuNode } from './menu-tree';
 import { PlaceMarks } from './place-marks';
+import { RowDepth } from './row-depth';
 import { ThingAsked } from './thing-asked';
 import type { ToldPart } from './scene-told';
 import { WayBack } from './way-back';
@@ -155,9 +156,10 @@ export class RestingPage {
   }
   // Somebody hurt, led with by the best of what several things would do for them: by whose hurt it is, and what is
   // done said under it. "Giles Hale: cast Cure Minor Wounds" had said nothing of Joyce, near death, and had not the
-  // gold that was hers (OR-13638).
+  // gold that was hers (OR-13638). Not said again where the row is called by it.
   private static tended(best: Choice, o: Offered): Choice {
-    return { ...best, id: o.choice, drawnAs: best.id, label: o.label, tone: 'company', note: best.label };
+    return { ...best, id: o.choice, drawnAs: best.id, label: o.label, titled: true, tone: 'company',
+      note: RowDepth.repeats(o.label, best.label) ? '' : best.label };
   }
   once<T>(key: string, read: () => T): T {
     if (!this.kept.has(key)) { this.kept.set(key, read()); }
