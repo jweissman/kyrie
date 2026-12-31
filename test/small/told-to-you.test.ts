@@ -47,6 +47,17 @@ describe('the one who plays, told in company', () => {
     expect((await done(t, `transfer_item(party,t__party_1__torch,${sibyl},${bran})`))[0]).toBe('You hand a torch to Bran.');
     expect((await done(t, `transfer_item(party,t__party_2__candle,${bran},${sibyl})`))[0]).toBe('Bran hands a candle to you.');
   });
+  // A weapon handed to empty hands is taken up (OR-13999: it had gone into the pack, and the next fight was with fists).
+  it('puts a weapon in the hands of whoever has none there, and in the pack of one who has', async () => {
+    const t = await company(), carried = (n: number) => t.campaign.readout.creatures[n]!.state.inventory!;
+    const weapon = (n: number) => carried(n).find(i => i.equipped && t.campaign.catalog.get(i.definition).slot === 'weapon')!;
+    const [hers, his] = [weapon(0), weapon(1)];
+    const give = (id: string, from: string, to: string) => done(t, `transfer_item(party,${id},${from},${to})`);
+    expect((await give(his.id, bran, sibyl))[0]).toEndWith(' to you.');
+    expect(carried(0).find(i => i.id === his.id)!.equipped).toBe(false);
+    expect((await give(hers.id, sibyl, bran))[0]).toEndWith(' to Bran, who takes it in hand.');
+    expect(weapon(1).id).toBe(hers.id);
+  });
   it('leaves a thing called by her name as it is called: no name is looked for in the words', async () => {
     expect(await done(await company(), `take_item(party,t__cup,pin_kind,${sibyl},t__yard)`))
       .toEqual(["You take Sibyl’s Comfort."]);
