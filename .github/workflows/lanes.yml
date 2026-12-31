@@ -53,10 +53,10 @@ jobs:
         run: |
           # Quarantined specs (test/quarantine.json) are in neither lane; quarantine.yml runs them, optionally.
           # Asked for on a branch, without the few that measure the corpus rather than a change (test/lanes.json's night).
-          files=$(bun scripts/test-lane.ts ${{ inputs.only && 'branch' || 'all' }} | tr '\n' ' ')
+          files=$(bun scripts/test-lane.ts ${{ inputs.only && 'branch' || 'all' }} --shard=${{ matrix.shard }}/16 | tr '\n' ' ')
           test -n "$files" || { echo "the whole lane is empty"; exit 1; }
           status=0
-          bun test --parallel --timeout=30000 --shard=${{ matrix.shard }}/16 --timings=test/timings.json --reporter=junit --reporter-outfile=junit.xml $files || status=$?
+          bun test --parallel --timeout=30000 --timings=test/timings.json --reporter=junit --reporter-outfile=junit.xml $files || status=$?
           # Each adventure's own specs, sharded by adventure (test/adventures.test.ts is in no lane: scripts/test-adventures.sh).
           scripts/test-adventures.sh all ${{ matrix.shard }}/16 || status=$?
           exit $status
@@ -780,10 +780,14 @@ jobs:
           restore-keys: kyrie-parse-${{ hashFiles('kyrie/packages/kyr-lang/src/**', 'kyrie/src/canon/**', 'kyrie/src/rules/catalog-schema.ts', 'kyrie/src/rules/background-catalog.ts', 'kyrie/data/catalog/**') }}-
       - run: bun scripts/heads-build.ts
       - run: bunx playwright-core install --with-deps chromium
-      - run: bun test --shard=${{ matrix.shard }}/6 $(bun scripts/test-lane.ts browser) --reporter=junit --reporter-outfile=junit.xml
+      - run: bun test $(bun scripts/test-lane.ts browser --shard=${{ matrix.shard }}/6) --reporter=junit --reporter-outfile=junit.xml
         env: { KYRIE_BROWSER: "1" }
       - if: always()
         run: bun scripts/test-summary.ts junit.xml --title "Browser specs, shard ${{ matrix.shard }} of 6" --none-skipped
+      # Kept as the suite's are, by a name scripts/timings-from-ci.ts reads, so that a new browser spec gets its time.
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: "junit-shard-browser-${{ matrix.shard }}", path: "kyrie/junit.xml", retention-days: 14, if-no-files-found: ignore }
   # The first hour in Playwright's WebKit (OR-9664): set out, a life begun and its first press answered as the site is
   # served (OR-13485: opened from its file, no world made ahead is taken), the gold walked on the page. A
   # rehearsal of Safari's engine for the owner's iPad hang (OR-9660), never the iPad itself: WebKit's APIs and its

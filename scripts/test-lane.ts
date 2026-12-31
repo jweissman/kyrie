@@ -9,8 +9,12 @@
 // `quarantine`, the specs held out of all of them (test/quarantine.json), run only by the optional quarantine workflow.
 // The adventures' own specs (test/adventures.test.ts) are in none of them: scripts/test-adventures.sh shards them.
 //   bun scripts/test-lane.ts push|rest|all|branch|browser|images|quarantine [--sum]
+//   … --shard=k/n   the k-th of n shares, dealt by the kept times, the dearest first (SmallLane.dealt): bun's own
+//                   --shard with --timings gives each share neighbours by name, so that dear neighbours stay together
 import { Glob } from 'bun';
 import { readFileSync } from 'node:fs';
+import { SmallLane } from './small-lane';
+import { TimingsFromCi } from './timings-from-ci';
 
 interface Held { files: Record<string, { since: string; why: string; lower: string }> }
 interface Lanes {
@@ -22,7 +26,8 @@ class TestLane {
   static run(args: string[]): number {
     const lane = args.find(a => !a.startsWith('--')) ?? 'push';
     const lanes = JSON.parse(readFileSync('test/lanes.json', 'utf8')) as Lanes;
-    const kept = (JSON.parse(readFileSync('test/timings.json', 'utf8')) as { files: Record<string, number> }).files;
+    const timings = JSON.parse(readFileSync(TimingsFromCi.path, 'utf8')) as { files: Record<string, number> };
+    const kept = timings.files;
     // Browser specs are their own job's (KYRIE_BROWSER), and skip without it.
     const held = Object.keys((JSON.parse(readFileSync('test/quarantine.json', 'utf8')) as Held).files);
     // The adventures' own specs' runner is sharded by adventure, not by file, and is in no lane: each of CI's shards
@@ -36,7 +41,8 @@ class TestLane {
     if (lane === 'quarantine') { return this.print(held, lane, kept, args); }
     if (lane === 'browser' || lane === 'images') {
       const own = lane === 'browser' ? this.browser : this.images;
-      return this.print(every.filter(s => own(s) && !held.includes(s)), lane, kept, args);
+      const times = lane === 'browser' ? (JSON.parse(readFileSync(TimingsFromCi.browser, 'utf8')) as typeof timings).files : kept;
+      return this.print(every.filter(s => own(s) && !held.includes(s)), lane, times, args);
     }
     const specs = every.filter(s => !this.browser(s) && !this.images(s) && !held.includes(s));
     const missing = Object.keys(lanes.push.sentinels).filter(s => !specs.includes(s));
@@ -50,7 +56,11 @@ class TestLane {
   private static browser(spec: string): boolean { return /-browser\.test\.ts$/.test(spec); }
   // The paintings' and sheets' own bytes (KYRIE_IMAGES), on the one job that checks assets/ out.
   private static images(spec: string): boolean { return /-images\.test\.ts$/.test(spec); }
-  private static print(chosen: string[], lane: string, kept: Record<string, number>, args: string[]): number {
+  private static print(lot: string[], lane: string, kept: Record<string, number>, args: string[]): number {
+    const shard = args.find(a => a.startsWith('--shard='));
+    const [k, n] = (/^--shard=(\d+)\/(\d+)$/.exec(shard ?? '--shard=1/1') ?? []).slice(1).map(Number);
+    if (!k || !n || k > n) { console.error(`${shard}: a share is k/n, k from 1 to n`); return 2; }
+    const chosen = shard ? SmallLane.dealt(lot, kept, n)[k - 1]! : lot;
     if (args.includes('--sum')) {
       const minutes = chosen.reduce((n, s) => n + (kept[s] ?? 0), 0) / 60000;
       console.log(`${lane}: ${chosen.length} files, ${minutes.toFixed(0)} kept CI-minutes`);
