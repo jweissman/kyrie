@@ -5116,6 +5116,27 @@ back in one place (`GlanceReading.late`).
 
 Rows: OR-13924, OR-11755, OR-12095, OR-11713, OR-11545, OR-11329, OR-11841, OR-11843.
 
+### DR-656 · Whoever is hired may want something the aim would cost them, and what is answered decides whether they stay · 2026-12-31 · active
+
+A review the owner passed on, 31 December, puts it after the hiring, the arming and the first danger got through: "encounter
+a conflict of interest, and decide whether to continue together" (OR-13999). A hire had wanted a wage, a share, and an hour
+at some wall of their own; nothing of theirs had ever stood against what the company came for.
+
+- **It is asked where the aim is, of the best thing there.** In the founder's vault, which the company was told to empty,
+  whoever is hired by the week will not have the dead man's own thing taken off him (data/situations/borrowed-coat).
+- **Three answers, and none is the right one.** Left on him, they go on for no wage, for good, and the priest has a bed for
+  whoever left it. Promised that it will be worn and never sold, it is the company's, and they stay on their terms. Gathered
+  up with the rest, it may be sold; and at the top of the steps they give the week's wage back, and go.
+- **No die is thrown.** Talking them round had been a check at first, and the best talker made it: the one hired argued
+  with themselves. A promise is the player's to make and to break, and the world sees which.
+- **What was done is kept.** Whoever went over it does not deal with the company again, until the thing is given back to
+  them; then they come for nothing. A promise broken loses them as the coin is paid.
+
+Trade-off: a hand for nothing and for good is worth more than most of the eight prizes. It is paid for with the only one a
+new company will see for some while, and it can be taken back in one phrase (`{asker} is with you for nothing`).
+
+Adds to: DR-397, DR-673. Rows: OR-14041, OR-13999.
+
 ### DR-660 · An achievement is written first as what it asks of the game; a number reached is not one · 2026-12-30 · active
 
 The owner, 30 December: "Just an idea for some more experience/feature pins", with a catalogue of achievements proposed and six
