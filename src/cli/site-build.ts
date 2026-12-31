@@ -173,14 +173,15 @@ export class SiteBuild {
     if (!result.success) { throw new AggregateError(result.logs, 'Health build failed'); }
     await cp(join(this.root, 'web/reader/health.html'), join(out, 'health.html'));
   }
-  // The arenas behind the title's sword (web/arenas, OR-14119): a page and a script of their own, with their pictures as
-  // scripts/arenas/tiles.ts painted them, none of it loaded with the title.
+  // The arenas behind the title's sword (web/arenas, OR-14119): a page and a script of their own, none of it loaded with
+  // the title. The arenas are put beside them as the whole site is built (scripts/arenas/kept.ts); without them the page
+  // says that there are none.
   static async arenas(out: string) {
     const from = join(this.root, 'web/arenas'), to = join(out, 'arenas');
     const result = await Bun.build({ entrypoints: [join(from, 'arenas-main.ts')], target: 'browser', format: 'iife',
       outdir: to, naming: 'arenas.js', minify: true });
     if (!result.success) { throw new AggregateError(result.logs, 'Arenas build failed'); }
-    for (const file of ['index.html', 'arenas.css', 'made']) { await cp(join(from, file), join(to, file), { recursive: true }); }
+    for (const file of ['index.html', 'arenas.css']) { await cp(join(from, file), join(to, file)); }
   }
   // An author's preview: the reader unminified, with the campaign's directories, and a page that reloads itself when
   // the preview server says it has built again.

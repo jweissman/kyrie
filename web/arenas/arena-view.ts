@@ -74,8 +74,8 @@ export class ArenaView {
   }
   // Whoever walks there, and the picture laid again over them wherever something tall stands between them and the eye.
   private figure(walk: ArenaWalk, tiles: ArenaTiles): void {
-    const { at, gone } = walk.drawn, { on, points, lens } = this, [x, y] = lens.view(at), { tall, wide } = ArenaFigure;
-    ArenaFigure.draw(on, [x * points, y * points], lens.scale * points, { facing: walk.facing, ...walk.walking && { gone } });
+    const { at, gone, pace } = walk.drawn, { on, points, lens } = this, [x, y] = lens.view(at), { tall, wide } = ArenaFigure;
+    ArenaFigure.draw(on, [x * points, y * points], lens.scale * points, { facing: walk.facing, gone, pace });
     const box = [at[0] - wide, at[1] - tall, at[0] + wide, at[1] + 0.2] as const;
     for (const p of this.tall) {
       if (p.at[1] + p.at[3] / 2 <= at[1] || !ArenaView.meets(p.outline, box)) { continue; }

@@ -6,7 +6,7 @@ import type { ArenaGround } from './arena-ground';
 export class ArenaWalk {
   // Ticks to a second; squares walked in one; and how much of the way to its new pace a body gets in a tick.
   static readonly ticks = 30;
-  static pace = 7;
+  static pace = 5;
   private static readonly gather = 0.45;
   at: [number, number];
   facing = Math.PI / 2;
@@ -14,6 +14,7 @@ export class ArenaWalk {
   gone = 0;
   private was: [number, number];
   private before = 0;
+  private paced = 0;
   private going: [number, number] = [0, 0];
   private heading: Point = [0, 0];
   private way: Point[] = [];
@@ -30,10 +31,9 @@ export class ArenaWalk {
     return this.way.length > 0 || this.heading[0] !== 0 || this.heading[1] !== 0 || Math.hypot(...this.going) > 0.01
       || this.was[0] !== this.at[0] || this.was[1] !== this.at[1];
   }
-  get walking(): boolean { return Math.hypot(...this.going) > 0.4; }
   tick(): void {
     const [x, y] = this.wanted(), { gather } = ArenaWalk, each = ArenaWalk.pace / ArenaWalk.ticks;
-    [this.was, this.before] = [this.at, this.gone];
+    [this.was, this.before, this.paced] = [this.at, this.gone, Math.hypot(...this.going)];
     this.going = [this.going[0] + (x - this.going[0]) * gather, this.going[1] + (y - this.going[1]) * gather];
     if (!x && !y && Math.hypot(...this.going) < 0.05) { this.going = [0, 0]; return; }
     this.at = this.moved([this.going[0] * each, this.going[1] * each]);
@@ -70,9 +70,10 @@ export class ArenaWalk {
     this.spare += ms;
     for (const each = 1000 / ArenaWalk.ticks; this.spare >= each; this.spare -= each) { this.tick(); }
   }
-  // Where they are drawn, between two ticks.
-  get drawn(): { at: [number, number]; gone: number } {
+  // Where they are drawn, between two ticks; how far they have gone; and how much of their pace they are at.
+  get drawn(): { at: [number, number]; gone: number; pace: number } {
     const part = this.spare * ArenaWalk.ticks / 1000, [[x, y], [bx, by]] = [this.at, this.was];
-    return { at: [bx + (x - bx) * part, by + (y - by) * part], gone: this.before + (this.gone - this.before) * part };
+    return { at: [bx + (x - bx) * part, by + (y - by) * part], gone: this.before + (this.gone - this.before) * part,
+      pace: Math.min(1, this.paced + (Math.hypot(...this.going) - this.paced) * part) };
   }
 }

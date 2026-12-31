@@ -153,8 +153,8 @@ export class OpeningPages {
   }
   // The title's rail (the owner, 30 November, night: "'Encyclopedia' shouldn't be a fake menu action item but just a
   // book icon by itself, down near the Rail where the book normally is for a player … options could become a
-  // tool/hammer and live in the rail next to the book"): two quiet marks, each the engine's row with its own act and
-  // its emblem, drawn where play's rail stands (the book at the corner, the tools beside it) and never among the rows.
+  // tool/hammer and live in the rail next to the book"): quiet marks, each the engine's row with its own act and
+  // its emblem, drawn where play's rail stands (the book at the corner, the tools beside it, then the sword) and never among the rows.
   // In play the encyclopedia stays unearned until a library is stood in (OR-2514); Options there is the aside's.
   static readonly book: PageRow = { id: 'encyclopedia', label: 'The encyclopedia', glyph: 'the_book',
     said: 'The encyclopedia: which book', act: { kind: 'read', href: 'encyclopedia/index.html' } };

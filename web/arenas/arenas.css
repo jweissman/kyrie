@@ -17,13 +17,16 @@ html, body { margin: 0; height: 100%; background: var(--ground); color: var(--iv
 .arena-card { left: max(24px, env(safe-area-inset-left)); bottom: max(24px, env(safe-area-inset-bottom)); width: 320px;
   box-sizing: border-box; padding: 14px 16px; pointer-events: none; }
 .arena-card h1 { margin: 0; font: 500 18px/1.3 var(--told); }
+/* Nothing pointed at: a quiet line for whoever walks there. */
+.arena-card[data-quiet] { width: auto; padding: 8px 14px; background: none; }
+.arena-card[data-quiet] h1 { font-size: 15px; color: var(--dim); }
 .arena-card p { margin: 4px 0 0; color: var(--dim); }
 @media (max-width: 599px) {
   .arena-choice { left: 12px; right: 76px; top: max(12px, env(safe-area-inset-top)); flex-direction: row; overflow-x: auto; }
   .arena-choice button { white-space: nowrap; }
   .arena-away.arena-away { right: 12px; top: max(12px, env(safe-area-inset-top)); }
   .arena-card { left: 12px; right: 12px; width: auto; bottom: max(12px, env(safe-area-inset-bottom)); }
-  .arena-card[data-folded] { right: auto; padding: 8px 14px; }
+  .arena-card:is([data-folded], [data-quiet]) { right: auto; padding: 8px 14px; }
   .arena-card[data-folded] h1 { font-size: 16px; }
   .arena-card[data-folded] p { display: none; }
 }

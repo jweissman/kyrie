@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 import { Runs } from 'kyr-cartographer';
+import { ArenaFigure } from '../../web/arenas/arena-figure';
 import { ArenaGround } from '../../web/arenas/arena-ground';
 import { ArenaWalk } from '../../web/arenas/arena-walk';
 
@@ -25,17 +26,30 @@ describe('somebody walking about an arena', () => {
     const walk = new ArenaWalk(Floor.of(), [3, 2]);
     walk.head([1, -1]);
     for (let i = 0; i < 30; i++) { walk.tick(); expect(Floor.clear(walk)).toBe(true); }
-    expect(walk.at[0]).toBeGreaterThan(6.5);
+    expect(walk.at[0]).toBeGreaterThan(6);
     const round = new ArenaWalk(Floor.of(), [5, 5.6]);
     round.head([1, 0]);
-    for (let i = 0; i < 75; i++) { round.tick(); expect(Floor.clear(round)).toBe(true); }
+    for (let i = 0; i < 105; i++) { round.tick(); expect(Floor.clear(round)).toBe(true); }
     expect(round.at[0]).toBeGreaterThan(13);
   });
   test('walks to a place pressed on, round what stands between, and stops there', () => {
     const walk = new ArenaWalk(Floor.of(), [5, 6]), goal = walk.to([15, 6])!;
-    for (let i = 0; i < 90 && walk.moving; i++) { walk.tick(); expect(Floor.clear(walk)).toBe(true); }
+    for (let i = 0; i < 120 && walk.moving; i++) { walk.tick(); expect(Floor.clear(walk)).toBe(true); }
     expect([walk.moving, Math.hypot(walk.at[0] - goal[0], walk.at[1] - goal[1]) < 0.2]).toEqual([false, true]);
     expect(walk.to([15, 40])).toBeUndefined();
+  });
+  test('sets each foot down on one spot and leaves it there until it lifts, one foot and then the other', () => {
+    for (const front of [0, 0.7, 1]) {
+      const spots = new Set<string>();
+      for (let gone = 0; gone < ArenaFigure.step * 4; gone += 0.01) {
+        for (const left of [true, false]) {
+          const { ahead, up } = ArenaFigure.foot(gone, front, left);
+          if (!up) { spots.add(`${left} ${(gone + ahead).toFixed(4)}`); }
+        }
+      }
+      // Four steps, four spots.
+      expect(spots.size).toBe(4);
+    }
   });
   test('the same presses walk the same walk, however the frames fall', () => {
     const [a, b] = [new ArenaWalk(Floor.of(), [5, 6]), new ArenaWalk(Floor.of(), [5, 6])];
