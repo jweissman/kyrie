@@ -2,6 +2,7 @@ import { Checks, type Odds } from '../../rules/checks';
 import type { Creature } from '../../creature';
 import type { ItemCatalog } from '../../item-catalog';
 import type { Entity } from 'kyr-lang';
+import { RulingNames } from './play-ruling-names';
 
 // Who a ruling's check is made by and against, and how it stands before it is tried (DR-479): the company's best, or
 // one of them by name; with another's help (the SRD's advantage) or against a hindrance (its disadvantage), the two
@@ -19,6 +20,7 @@ export interface CheckAsk {
 export interface CheckTable {
   entities: readonly Entity[]; partyIds: readonly string[]; creatures: readonly Creature[]; catalog: ItemCatalog;
   actors: readonly { id: string; members: readonly string[] }[]; host: string;
+  present?: ReadonlySet<string> | undefined;
 }
 
 export class RulingCheck {
@@ -69,17 +71,15 @@ export class RulingCheck {
     const id = table.entities.find(e => e.id === member)?.creatureId;
     return table.creatures.find(c => c.id === id)!;
   }
-  // Someone here who resists: a person of the place's own module, their best able one's bonus at what they resist
+  // Someone here who resists (RulingNames), their best able one's bonus at what they resist
   // with; somebody the world has no body for resists as no one does.
   private static opponent(said: string, resists: string, table: CheckTable) {
-    const prefix = `${table.host}__`, lower = said.trim().toLowerCase().replace(/^the\s+/, '');
-    const own = table.entities.filter(e => e.id.startsWith(prefix) && e.type === 'group');
-    const found = own.find(e => e.id === said || e.id === prefix + said)
-      ?? own.find(e => this.called(e.name, lower));
+    const entities = table.entities.filter(e => e.type === 'group');
+    const id = RulingNames.id({ said }, { ...table, entities }), found = entities.find(e => e.id === id);
     const members = found && table.actors.find(a => a.id === found.id)?.members;
     const able = table.creatures.filter(c => members?.includes(c.id) && c.state.hp > 0);
     if (!found || !able.length) { throw new Error(`No one here called "${said}" can resist it`); }
     const bonus = able.reduce((best, c) => Math.max(best, Checks.total(table.catalog, c, resists)), -Infinity);
-    return { named: { id: found.id.slice(prefix.length), name: found.name }, bonus };
+    return { named: { id: RulingNames.local(found.id, table.host), name: found.name }, bonus };
   }
 }

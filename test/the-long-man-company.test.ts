@@ -8,6 +8,7 @@ import { PlayHttpServer } from '../src/cli/service/play-http-server';
 import { PlayService } from '../src/cli/service/play-service';
 import { MemorySessionRepository } from '../src/cli/service/memory-session-repository';
 import { ShelvedRooms } from './support/shelved-rooms';
+import { AuthoredRoom } from './support/authored-room';
 import { Table } from './support/table';
 import { Journey } from '../src/session/journey';
 
@@ -146,7 +147,7 @@ describe('The Long Man, its keeper and the sluice', () => {
 describe('remote play transport', () => {
   it('shares one campaign with an invited advisor across transports and a restart', async () => {
     const repo = new MemorySessionRepository(), token = crypto.randomUUID(), host = crypto.randomUUID();
-    const server = new PlayHttpServer(new PlayService(repo), { port: 0, hostname: '127.0.0.1',
+    const service = new PlayService(repo), server = new PlayHttpServer(service, { port: 0, hostname: '127.0.0.1',
       data: '.cache/play-service-test', dmToken: host, maxSessions: 2, timeoutMs: 120000, maxRssMb: 2048,
       allowedHosts: [], shareBaseUrl: 'https://table.example',
       seats: [{ token, principal: 'guest', role: 'advisor', ...Table.room }] });
@@ -156,15 +157,11 @@ describe('remote play transport', () => {
       const book = await Table.call(guest, 'info', input);
       expect(JSON.parse(JSON.stringify(local))).toEqual({ result: book });
       expect(await (await Table.request(base, token, 'info', input)).json()).toEqual({ ok: true, result: book });
-      const start = { ...Table.room, campaign: home,
-        character: { name: 'Fen', calling: 'ranger' } };
-      const begun = await Table.request(base, host, 'start_session', start);
-      const startResult = await begun.json() as { result: { manifest: { company: { id: string }[] } } };
-      expect(startResult).toMatchObject({ ok: true, result: { manifest: {
-        company: [{ name: 'Fen' }, { name: 'Bran' }, { name: 'Dori' }] } } });
-      const memberId = startResult.result.manifest.company[0]!.id;
+      const { manifest } = await AuthoredRoom.open(service, Table.room.sessionId, { campaign: home });
+      expect(manifest).toMatchObject({ company: [{ name: 'Elen' }, { name: 'Bran' }, { name: 'Dori' }] });
+      const memberId = manifest.company![0]!.id;
       const sheet = await Table.call(guest, 'character_sheet', { ...Table.room, memberId });
-      expect(sheet).toMatchObject({ character: { id: memberId, name: 'Fen' }, ruleset: 'Kyrie' });
+      expect(sheet).toMatchObject({ character: { id: memberId, name: 'Elen' }, ruleset: 'Kyrie' });
       expect(await (await Table.request(base, token, 'character_sheet', { ...Table.room, memberId })).json())
         .toEqual({ ok: true, result: sheet });
       expect((await guest.callTool({ name: 'share_sheet', arguments: { ...Table.room, memberId } })).isError).toBe(true);
@@ -173,7 +170,7 @@ describe('remote play transport', () => {
       const path = new URL(shared.result.url).pathname, page = await fetch(base + path);
       expect(page.status).toBe(200);
       expect(page.headers.get('cache-control')).toBe('no-store');
-      expect(await page.text()).toContain('<h1>Fen</h1>');
+      expect(await page.text()).toContain('<h1>Elen</h1>');
       const observed = await Table.call(guest, 'observe', { ...Table.room, includeActions: true });
       const offered = await Table.call(guest, 'available_actions', Table.room);
       expect(observed).toMatchObject({ revision: offered.revision, actions: offered.actions });
@@ -209,69 +206,9 @@ describe('remote play transport', () => {
 });
 
 describe('authenticated DM tools', () => {
-  it('draws two different situations, binds terms before a roll, and leaves the original deals playable', async () => {
-    const repo = new MemorySessionRepository(), host = crypto.randomUUID(), playerToken = crypto.randomUUID();
-    const server = new PlayHttpServer(new PlayService(repo), { port: 0, hostname: '127.0.0.1',
-      data: '.cache/play-service-test', dmToken: host, playerToken, maxSessions: 3,
-      timeoutMs: 120000, maxRssMb: 2048, allowedHosts: [] });
-    const base = 'http://127.0.0.1:' + (await server.start()).port, dm = await Table.join(base, host);
-    try {
-      const setup = { seed: 'rain', situation: { id: 'merrow_relief', pressure: 'lean' } };
-      const preview = await Table.call(dm, 'draw_situation', setup);
-      expect(preview).toMatchObject({ category: 'authorial', need: 'bread', deadline: 'ten' });
-      expect((await Table.request(base, playerToken, 'draw_situation', setup)).status).toBe(403);
-      for (const need of ['bread', 'wages']) {
-        const sessionId = 'relief-' + need;
-        const start = { sessionId, ...setup, campaign: preview.campaign,
-          ...need === 'wages' ? { situation: { ...setup.situation, need, deadline: 'noon' } } : {} };
-        if (need === 'bread') { await Table.call(dm, 'start_session', start); }
-        else { expect((await Table.request(base, host, 'start_session', start)).status).toBe(200); }
-        const act = (actionId: string, expectedRevision: number) => Table.call(dm, 'command',
-          { sessionId, actionId, expectedRevision, requestId: 'turn-' + expectedRevision });
-        const plan = { sessionId, form: 'stand_surety', actor: 'party', target: 'longman__folk',
-          expectedRevision: 2, intent: 'Work on credit', reason: 'Keep cash for provisions' };
-        await act('go(longman__south_road,longman__green)', 0);
-        const terms = await act('longman__hear_terms', 1);
-        expect(JSON.stringify(terms.receipt)).toContain(need === 'bread' ? 'food' : 'crown');
-        const before = await Table.call(dm, 'available_actions', { sessionId });
-        const ids = (before.actions as { id: string }[]).map(a => a.id);
-        const job = ids.find(id => id.startsWith('longman__equip_crew'));
-        if (!job) { throw new Error('No crew offer among ' + ids.join(', ')); }
-        expect(JSON.stringify(before)).not.toContain('stand_surety');
-        if (need === 'wages') {
-          expect(await act(job, 2)).toMatchObject({ receipt: { consequences: expect.arrayContaining([
-            expect.objectContaining({ kind: 'spent', of: 'gold', quantity: 1 }),
-          ]) } });
-          const status = await Table.call(dm, 'inspect', { sessionId, view: 'topology', id: 'longman__folk' });
-          expect(status.rows).toContainEqual({ name: 'at', args: ['longman__folk', 'longman__springs'] });
-          continue;
-        }
-        await expect(Table.call(dm, 'propose_adjudication', { ...plan, intent: job })).rejects.toThrow('ordinary');
-        const { proposalId } = await Table.call(dm, 'propose_adjudication', plan);
-        const resolve = { ...plan, proposalId, requestId: 'oath' };
-        expect((await Table.request(base, playerToken, 'adjudicate', resolve)).status).toBe(403);
-        expect((await Table.request(base, host, 'adjudicate', { ...resolve, roll: 20 })).status).toBe(400);
-        expect(await Table.call(dm, 'available_actions', { sessionId })).toEqual(before);
-        const rolled = await Table.call(dm, 'adjudicate', resolve);
-        expect(rolled).toMatchObject({ revision: 3, receipt: { category: 'adjudicated', outcome: 'failure',
-          adjudication: { effects: expect.arrayContaining([{ name: 'scorns', args: ['longman__folk', 'party'] }]) },
-          checks: [expect.objectContaining({ skill: 'persuasion', success: false })] } });
-        expect(await Table.call(dm, 'adjudicate', resolve)).toEqual(rolled);
-        const saved = new PlayService(repo);
-        expect(await saved.call({ operation: 'resume_session', input: { sessionId } }, { role: 'player' }))
-          .toMatchObject({ session: { revision: 3 } });
-        await expect(Table.call(dm, 'propose_adjudication', { ...plan, expectedRevision: 3 })).rejects.toThrow('unused');
-        expect(await act(job, 3)).toMatchObject({ receipt: { consequences: expect.arrayContaining([
-          expect.objectContaining({ kind: 'spent', of: 'rations', quantity: 1 }),
-        ]) } });
-      }
-    } finally { await dm.close(); server.stop(); }
-  }, 300000);
-
   it('names the actual deal even when the same talk row changes from a question to a purchase', async () => {
     const service = new PlayService(new MemorySessionRepository()), sessionId = 'market', role = 'dm';
-    await service.call({ operation: 'start_session', input: { sessionId,
-      campaign: home } }, { role });
+    await AuthoredRoom.open(service, sessionId, { campaign: home });
     const act = (actionId: string, expectedRevision: number) => service.call({ operation: 'command',
       input: { sessionId, expectedRevision, requestId: 'turn' + expectedRevision, actionId } }, { role });
     await act('look_closely(longman__ridge)', 0);
@@ -302,7 +239,7 @@ describe('authenticated DM tools', () => {
   }, 240000);
   it('pursues a plan past mere moving to the first conversation; a lab walker stops at the same moments', async () => {
     const service = new PlayService(new MemorySessionRepository()), sessionId = 'pursued', role = 'dm' as const;
-    await service.call({ operation: 'start_session', input: { sessionId, campaign: home, seed: 'merrow' } }, { role });
+    await AuthoredRoom.open(service, sessionId, { campaign: home, seed: 'merrow' });
     const pursue = (requestId: string, expectedRevision: number, plan: string[]) => service.call({
       operation: 'pursue', input: { sessionId, requestId, expectedRevision, plan } }, { role }) as Promise<Pursued>;
     const green = 'go(longman__south_road,longman__green)';
@@ -323,13 +260,12 @@ describe('an evening at the table', () => {
     const host = crypto.randomUUID(), path = await mkdtemp(join(tmpdir(), 'kyrie-table-'));
     const room = { sessionId: 'the-four-spades' }, seats = ['fen', 'bran'].map(principal =>
       ({ ...room, principal, token: crypto.randomUUID(), role: 'player' as const }));
-    const server = new PlayHttpServer(PlayService.files(path), { port: 0, hostname: '127.0.0.1', data: path,
+    const service = PlayService.files(path), server = new PlayHttpServer(service, { port: 0, hostname: '127.0.0.1', data: path,
       dmToken: host, maxSessions: 1, timeoutMs: 120000, maxRssMb: 2048, allowedHosts: [], seats });
     const base = 'http://127.0.0.1:' + (await server.start()).port;
     const [dm, fen, bran] = await Promise.all([host, seats[0]!.token, seats[1]!.token].map(t => Table.join(base, t)));
     try {
-      await Table.call(dm!, 'start_session', { ...room, seed: 'rain', campaign: home,
-        situation: { id: 'merrow_relief', pressure: 'lean' } });
+      await AuthoredRoom.open(service, room.sessionId, { campaign: home, seed: 'rain' });
       for (const client of [fen!, bran!]) {
         expect(await Table.call(client, 'list_sessions', {})).toMatchObject({ sessions: [{ id: room.sessionId }] });
         expect(await Table.call(client, 'resume_session', room)).toMatchObject({ session: { revision: 0 } });
@@ -345,19 +281,19 @@ describe('an evening at the table', () => {
         return response;
       };
       await command(fen!, 'go(longman__south_road,longman__green)');
-      await command(bran!, 'longman__hear_terms');
-      const terms = { ...room, expectedRevision: revision, form: 'stand_surety', actor: 'party',
-        target: 'longman__folk', intent: 'Promise them their wages', reason: 'Save the food for tonight' };
-      const { proposalId } = await Table.call(dm!, 'propose_adjudication', terms);
+      await command(bran!, 'longman__folk_long_man');
+      const terms = { ...room, expectedRevision: revision, actor: 'party', label: 'Promise the crew its wages',
+        intent: 'Promise them their wages', reason: 'Save the food for tonight', minutes: 10, skill: 'persuasion',
+        difficulty: 'dc_fair', success: ['+1 gold'], result: 'One of them spots you a crown.', otherwise: 'They scorn it.' };
+      const { proposalId } = await Table.call(dm!, 'propose_ruling', terms);
       const pledge = { ...terms, proposalId, requestId: 'promise' };
-      const outcome = await Table.call(dm!, 'adjudicate', pledge);
+      expect((await Table.request(base, seats[0]!.token, 'rule', pledge)).status).toBe(403);
+      expect((await Table.request(base, host, 'rule', { ...pledge, roll: 20 })).status).toBe(400);
+      const outcome = await Table.call(dm!, 'rule', pledge);
       expect(outcome.revision).toBe(++revision);
+      expect(await Table.call(dm!, 'rule', pledge)).toEqual(outcome);
       await command(fen!, 'go(longman__hall_lane,longman__yard)');
       await command(bran!, 'go(longman__crest_steps,longman__crest)');
-      const interrupted = await command(fen!, 'wait_for_dark');
-      expect(JSON.stringify(interrupted.receipt)).toContain('handcart');
-      const villagers = await Table.call(dm!, 'inspect', { ...room, view: 'topology', id: 'longman__folk' });
-      expect(villagers.rows).toContainEqual({ name: 'at', args: ['longman__folk', 'longman__green'] });
       await command(fen!, 'wait_for_dark');
       let response = await command(bran!, 'attack(longman__mower)');
       expect(response.pending).toBe(true);
@@ -391,7 +327,7 @@ describe('a ruling at the table', () => {
     const call = <T,>(service: PlayService, operation: string, input: object) =>
       service.call({ operation, input: { sessionId, ...input } }, { role }) as Promise<T>;
     const service = new PlayService(repo);
-    await call(service, 'start_session', { campaign: home, seed: 'merrow' });
+    await AuthoredRoom.open(service, sessionId, { campaign: home, seed: 'merrow' });
     const ask = { sessionId, expectedRevision: 0, actor: 'party', reason: 'a busker', minutes: 30,
       difficulty: 'dc_fair', label: 'Ask for a few coppers', intent: 'I ask around for a few coppers', skill: 'persuasion', success: ['+2 gold'], result: 'Two coppers.', otherwise: 'Nobody spares a thing.' };
     const proposed = await call<{ proposalId: string; terms: { effects: object } }>(service, 'propose_ruling', ask);
@@ -408,7 +344,7 @@ describe('a ruling at the table', () => {
     const service = new PlayService(new MemorySessionRepository()), sessionId = 'due';
     const call = <T,>(operation: string, input: object) =>
       service.call({ operation, input: { sessionId, ...input } }, { role: 'dm' }) as Promise<T>;
-    await call('start_session', { campaign: home, seed: 'merrow' });
+    await AuthoredRoom.open(service, sessionId, { campaign: home, seed: 'merrow' });
     const ask = { expectedRevision: 0, actor: 'party', reason: 'a busker', minutes: 30, difficulty: 'dc_fair',
       label: 'Ask for a few coppers', intent: 'I ask around for a few coppers', skill: 'persuasion',
       success: ['+2 gold'], result: 'Two coppers.', otherwise: 'Nobody spares a thing.',
@@ -430,7 +366,7 @@ describe('a ruling at the table', () => {
     const service = new PlayService(new MemorySessionRepository()), sessionId = 'by';
     const call = <T,>(operation: string, input: object) =>
       service.call({ operation, input: { sessionId, ...input } }, { role: 'dm' }) as Promise<T>;
-    await call('start_session', { campaign: home, seed: 'merrow' });
+    await AuthoredRoom.open(service, sessionId, { campaign: home, seed: 'merrow' });
     const ask = { expectedRevision: 0, actor: 'party', reason: 'a busker', minutes: 30, difficulty: 'dc_fair',
       label: 'Ask for a few coppers', intent: 'I ask around for a few coppers', skill: 'persuasion',
       success: ['+2 gold'], result: 'Two coppers.', otherwise: 'Nobody spares a thing.', by: 'Bran', help: 'Elen',
@@ -454,7 +390,7 @@ describe('a ruling at the table', () => {
   // disk it is kept as anything installed in a room is (RoomInstalls, OR-12121).
   it('is written once in its room, and by no command after, beside a country left as it was', async () => {
     const rooms = new ShelvedRooms(), { shelf } = rooms, label = 'Ask for a few coppers';
-    await rooms.call('start_session', { sessionId: 'a', campaign: home, seed: 'merrow' });
+    await AuthoredRoom.open(rooms.service, 'a', { campaign: home, seed: 'merrow' });
     const [country] = shelf.countries as [string], was = shelf.written(country);
     const ruling = { sessionId: 'a', expectedRevision: 0, actor: 'party', label, intent: 'I ask for coppers',
       reason: 'they are paid today', minutes: 10, standing: true, skill: 'persuasion', difficulty: 'dc_fair',
@@ -480,7 +416,7 @@ describe('a save another build made', () => {
     const call = <T = object,>(service: PlayService, operation: string, input: Record<string, unknown>) =>
       service.call({ operation, input }, dm) as Promise<T>;
     const longMan = { campaign: home, seed: 'merrow' };
-    await call(new PlayService(repo, 1), 'start_session', { sessionId: 'old', ...longMan });
+    await AuthoredRoom.open(new PlayService(repo, 1), 'old', longMan);
     const saved = (await repo.read('old'))!;
     await repo.write({ ...saved, manifest: { ...saved.manifest, build: 'an-earlier-build' } });
     const after = new PlayService(repo, 1);
@@ -488,7 +424,8 @@ describe('a save another build made', () => {
     await expect(call(after, 'resume_session', { sessionId: 'old' })).rejects.toThrow('Incompatible build');
     await expect(after.call({ operation: 'resume_session', input: { sessionId: 'old', acrossBuilds: true } },
       { role: 'player' })).rejects.toThrow();
-    expect(await call(after, 'start_session', { sessionId: 'new', ...longMan })).toMatchObject({ session: { id: 'new' } });
+    const life = { world: 's0', character: { name: 'Wren', calling: 'warrior' } };
+    expect(await call(after, 'start_session', { sessionId: 'new', ...life })).toMatchObject({ session: { id: 'new' } });
     const across = new PlayService(repo, 4);
     expect(await call(across, 'resume_session', { sessionId: 'old', acrossBuilds: true }))
       .toMatchObject({ session: { id: 'old' } });

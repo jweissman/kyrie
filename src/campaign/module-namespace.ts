@@ -36,6 +36,8 @@ export interface ModuleBindings {
   id: string; seed: string; imports: Record<string, string>; globals: string[]; exports: Record<string, string>;
   // The kinds of the campaign it is installed into (see ModuleNamespace.renamed).
   kinds?: Module['catalog'];
+  // The world's own names its header was lent, kept as the world has them (LentNames).
+  lent?: ReadonlySet<string> | undefined;
 }
 export class ModuleNamespace {
   // Catalog-backed entity types: the same id means the same thing in every installation. The callings and peoples
@@ -67,6 +69,7 @@ export class ModuleNamespace {
     this.acts = new Set(rules.actions.map(a => a.id));
     this.entities = Object.fromEntries(instance.module.entities.map(e => [e.id,
       bindings.imports[e.id] ?? ((this.ruleEntities.has(e.id) || bindings.globals.includes(e.id)
+        || bindings.lent?.has(e.id)
         || ModuleNamespace.canonical.includes(e.type)) ? e.id : scope + e.id)]));
     // The language's receipt relation is one for every installation (WorldReceipts), its keys each installation's.
     const shared = new Set([...rules.relations, ...rules.measures, ...rules.queries].map(f => f.name));
@@ -75,9 +78,10 @@ export class ModuleNamespace {
     // their names; the rest are the installation's own.
     this.functions = Object.fromEntries([...instance.module.relations, ...instance.module.measures,
       ...instance.module.queries].map(f => [f.name, this.bound(f.name)
-        ?? (shared.has(f.name) ? f.name : scope + f.name)]));
+        ?? (shared.has(f.name) || bindings.lent?.has(f.name) ? f.name : scope + f.name)]));
     this.own = new Set(Object.keys(this.functions).filter(n => !shared.has(n) && !this.bound(n)));
-    this.kinds = Object.fromEntries(instance.module.kinds.map(k => [k, rules.kinds.includes(k) ? k : scope + k]));
+    this.kinds = Object.fromEntries(instance.module.kinds.map(k => [k,
+      rules.kinds.includes(k) || bindings.lent?.has(k) ? k : scope + k]));
     for (const id of this.renamed()) { this.entities[id] = scope + id; }
     this.names = { entities: this.entities, functions: this.functions, kinds: this.kinds };
   }

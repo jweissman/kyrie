@@ -59,19 +59,6 @@ export class PlayRecord {
     while (end && stored.receipts[end - 1]?.outcome === 'pending') { end--; }
     return stored.receipts.slice(0, end);
   }
-  private static adjudication(take: Taken, runner: Runner) {
-    if (!take.adjudication) { return; }
-    // A ruling's effects are its receipt's own consequences, told from its delta as any act's.
-    if (take.adjudication.terms.form === 'ruling') { return take.adjudication; }
-    // Only the public facts of this bargain. Never expose the raw delta to prove an outcome.
-    const effects = runner.session.campaign.world.view.relations.filter(({ name, args }) =>
-      ['longman__suretyTried', 'longman__owesSpades', 'longman__hiredCrew'].includes(name) && args[0] === 'party'
-      || name === 'scorns' && args[0] === 'longman__folk' && args[1] === 'party'
-      || name === 'inDebtTo' && args[0] === 'party' && args[1] === 'longman__folk'
-      || name === 'at' && args[0] === 'longman__folk' && args[1] === 'longman__springs')
-      .map(({ name, args }) => ({ name, args }));
-    return { ...take.adjudication, effects };
-  }
   static receipt(stored: StoredSession, runner: Runner, take: Taken, observation: Said): ServiceReceipt {
     const { session } = runner, { campaign } = session, end = campaign.history.length;
     const pending = observation.moment === 'fight', continued = take.command === 'focus:on' && take.speaker;
@@ -90,8 +77,9 @@ export class PlayRecord {
     const sequence = event ? campaign.history.slice(take.history) : [];
     const engine = !pending ? session.receipts.at(-1) : undefined;
     const steps = session.transcript.steps;
+    // A ruling's effects are its receipt's own consequences, told from its delta as any act's.
     return { id: take.requestId, category: take.adjudication ? 'adjudicated' : 'canonical',
-      adjudication: this.adjudication(take, runner), sessionId: stored.id, revisionBefore: take.before,
+      adjudication: take.adjudication, sessionId: stored.id, revisionBefore: take.before,
       revisionAfter: take.before + 1, command: take.command, by: take.by, suggestionId: take.suggestionId, kind,
       turn: observation.turn, location: observation.at ?? take.location,
       actor: event?.resolution?.actor ?? campaign.playerActor, outcome: pending ? 'pending' : event?.result ?? 'success',

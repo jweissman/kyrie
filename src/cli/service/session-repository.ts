@@ -30,8 +30,7 @@ export interface ServiceManifest {
 export interface ServiceReceipt {
   id: string;
   category: 'canonical' | 'adjudicated';
-  adjudication?: { proposalId: string; terms: import('./play-adjudication').Proposal;
-    effects?: { name: string; args: readonly string[] }[] };
+  adjudication?: { proposalId: string; terms: import('./play-ruling').RulingTerms };
   sessionId: string;
   revisionBefore: number;
   revisionAfter: number;
@@ -77,7 +76,6 @@ export interface StoredSession {
   createdAt: string;
   updatedAt: string;
   manifest: ServiceManifest;
-  setup?: import('./play-situation').Situation;
   startKey?: string;
   suggestions?: Suggestion[];
   // The narrator's own notes, private to the room's DM (PlayDesk): never read by play.

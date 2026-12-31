@@ -7,7 +7,7 @@ export class PlayCatalog {
   }
   static read(input: Record<string, unknown> = {}) {
     const c = Creation.catalog();
-    const catalog = { campaigns: c.campaigns, ancestries: c.ancestries, callings: c.callings,
+    const catalog = { ancestries: c.ancestries, callings: c.callings,
       backgrounds: c.backgrounds, perks: c.perks, standings: c.standings ?? [], signs: c.signs };
     const category = this.text(input.category);
     if (input.calling !== undefined && category !== 'specializations') {

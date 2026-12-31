@@ -1,6 +1,7 @@
 import { PlaySession } from '../../src/session/play-session';
 import type { PlayService } from '../../src/cli/service/play-service';
 import { FileSessionRepository, type ServiceReceipt } from '../../src/cli/service/session-repository';
+import { AuthoredRoom } from './authored-room';
 import { TownLife } from './town-life';
 
 type Row = { id: string; label: string };
@@ -12,8 +13,8 @@ export class TownRoom {
   private call(operation: string, input: Record<string, unknown> = {}): Promise<unknown> {
     return this.service.call({ operation, input: { sessionId: this.id, ...input } }, { role: 'dm' });
   }
-  async open(campaign: string): Promise<{ manifest: { moduleDigest: string } }> {
-    return await this.call('start_session', { campaign }) as { manifest: { moduleDigest: string } };
+  open(campaign: string): ReturnType<typeof AuthoredRoom.open> {
+    return AuthoredRoom.open(this.service, this.id, { campaign });
   }
   private async offered(): Promise<{ actions: Row[]; revision: number }> {
     return await this.call('available_actions') as { actions: Row[]; revision: number };

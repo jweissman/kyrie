@@ -16,10 +16,10 @@ client checkout for these examples. No cloud account or model key is needed for 
    Saves and independent host and guest keys are outside the checkout in
    `$XDG_STATE_HOME/kyrie/merrow` (default `~/.local/state/kyrie/merrow`). Use a dedicated `KYRIE_TABLE_DIR`
    in every host terminal to select a different save directory. Restrict access to this account.
-2. In a second terminal run `bash scripts/machine/play-evening.sh start`. This is a reproducible Long Man room,
-   with the original company and a private Deem draw. For custom characters use the **dm** command below with
-   `start_session` and your own choices **instead of** the preset, keeping sessionId merrow. To prevent spoilers
-   read the DM material in a different conversation from the player's.
+2. In a second terminal run `bash scripts/machine/play-evening.sh start`. This begins one life in a country drawn from
+   a fixed seed. For your own country and character use the **dm** command below with `plan_story` and then
+   `start_session` **instead of** the preset, keeping sessionId merrow. To prevent spoilers read the DM material in a
+   different conversation from the player's.
 3. On the host check `tailscale status` and `tailscale serve status`. Use a dedicated device or a free HTTPS port
    if there is already a proxy. Enable MagicDNS and HTTPS certificates if required. Restrict the tailnet grant to
    the collaborator and the selected device and port. Run `tailscale serve --bg http://127.0.0.1:3000` on the
@@ -28,7 +28,7 @@ client checkout for these examples. No cloud account or model key is needed for 
 4. Send only **player.key** through a secure file channel to the guest. Keep **host.key**, private files and
    snapshots on the host. The guest must have access to that tailnet service. Check `curl -fsS "$KYRIE_URL/readyz"`
    from the guest. An unauthenticated POST to `$KYRIE_URL/mcp` must give 401. The key permits playing and reading
-   the merrow company, with no DM or create authority. Both humans can take turns directly.
+   the merrow room, with no DM or create authority. Both humans can take turns directly.
 
 ```sh
 # Guest terminal. Substitute the URL from tailscale serve and the private file location.
@@ -37,10 +37,10 @@ export KYRIE_PLAYER_FILE="$HOME/.local/state/kyrie/player.key"
 chmod 600 "$KYRIE_PLAYER_FILE"
 bash scripts/machine/play-evening.sh player --mcp resume_session '{"sessionId":"merrow"}'
 bash scripts/machine/play-evening.sh player available_actions '{"sessionId":"merrow"}'
-bash scripts/machine/play-evening.sh player suggest '{"sessionId":"merrow","expectedRevision":0,"requestId":"guest-1","intent":"Find out who wants those spades."}'
+bash scripts/machine/play-evening.sh player suggest '{"sessionId":"merrow","expectedRevision":0,"requestId":"guest-1","intent":"Ask who has work for us."}'
 # Host terminal
 bash scripts/machine/play-evening.sh dm suggestions '{"sessionId":"merrow"}'
-bash scripts/machine/play-evening.sh dm --mcp command '{"sessionId":"merrow","expectedRevision":0,"requestId":"host-1","suggestionId":"guest-1","actionId":"go(longman__south_road,longman__green)"}'
+bash scripts/machine/play-evening.sh dm --mcp command '{"sessionId":"merrow","expectedRevision":0,"requestId":"host-1","suggestionId":"guest-1","actionId":"<offered-action-id>"}'
 bash scripts/machine/play-evening.sh dm inspect '{"sessionId":"merrow","view":"clocks"}'
 ```
 
@@ -75,15 +75,13 @@ the default port. Check `tailscale serve status` again. Never reset other servic
 
 ### First five minutes for the DM
 
-Ask each person who they are, what they owe and which stranger they would disappoint to keep a promise.
-Choose a company and a pressure. Draw privately before starting, or take the preset blind. Ask what the party
-can see. Present the ordinary routes first. Have someone else read the clock and the last receipt after a risky
-move. At the well, listen to the crew before discussing terms. If the players propose credit, show the terms
-before asking them to commit. After every interrupted wait, observe and decide again. Let the people decide
-whether the field or the wall needs them more. The field can stay dry for a time while the danger remains.
+Read the books first (below), and plan. Ask each person who they are, what they owe and which stranger they would
+disappoint to keep a promise. Ask what the party can see. Present the ordinary routes first. Have someone else read the
+clock and the last receipt after a risky move. If a player tries what is not offered, show the terms before asking them
+to commit. After every interrupted wait, observe and decide again.
 
 A model connected as DM reads the same guidance as the server's MCP instructions, and in `capabilities` under
-`narration` (src/cli/service/play-narration.ts). It chooses or shapes a campaign, stays in one scene with one
+`narration` (src/cli/service/play-narration.ts). It gets ready (`ready`, six steps), plans a story and shapes a country to hold it, stays in one scene with one
 company, commits only offered actions, adjudicates what the player asks for, plays the opposition only through the
 engine, and tells the player "you" in plain paragraphs with action and reported speech in italics.
 Before the guide come a short welcome and four ground rules: never break; always be closing; narrate honestly,
@@ -100,7 +98,38 @@ Keep the recording in two columns during the debrief. Quote canonical lines with
 On the right put the DM's interpretations, any declined intention and the missing action that would have made
 it playable. Ask who changed their mind when the world answered and what they would do at the next watch.
 
-## Configure an advisor and a custom party
+### The narrator's books, and a plan
+
+A narrator is given five short books, listed by `capabilities.books` and read one at a time, whole, with `study`:
+**narrating** (this guide), **table** (what any referee's guide would say), **world** (what Imbar is: its makers, faiths,
+peoples, road and money), **mercy** (what may be ruled, in what words, within what limits, with one ruling whole) and
+**kingdom** (the country the room is in, or one a plan came to: whose it is, its faith, its towns and who keeps them, the
+wild places, the road, what its adventures are about and the old story under it). They are made when they are asked for,
+from what the game itself reads (src/cli/service/books): only the table's is written, and there alone. The kingdom is
+the narrator's to know and holds secrets; a player cannot read it.
+
+`plan_story` with nothing asked says everything that can be shaped: the country's land, people, faith and adventures,
+each told as its author describes it, the openings, and a life's callings, peoples, standings and backgrounds. Asked for a story, in any words, it draws the
+nearest country and says what came of it. Nothing is begun. It answers with:
+
+- `country`: its name, land, people, god, towns and adventures; and the `origins` a life may have in it;
+- `wants`: for each thing the story wants, the places, people, tales and origins nearest it, with the line that says it.
+  They are found by the words they share with an author's description, no more, so read them; where nothing is near, it
+  says so. The narrator knows better what means the same: read the descriptions, and ask for an adventure by its id;
+- `refused`: what could not be, why, and the nearest that was taken in its place;
+- `start`: what to give `start_session` with a character. The same country is drawn again, and the story is kept as the
+  room's first private note.
+
+```sh
+bin/kyrie remote plan_story '{}'
+bin/kyrie remote plan_story '{"story":"A sick child, and a brother who will not say what he put in the well.","country":{"terrain":"a swamp","people":"dwarves"},"wants":["a child with a fever","a ferry"]}'
+bin/kyrie remote study '{"book":"kingdom","seed":"<start.world>","country":{"terrain":"marsh","people":"dwarf"}}'
+```
+
+A room is one life in a drawn country. The authored campaigns are not among what may be begun; a room already begun on
+one can still be resumed (DR-675).
+
+## Configure an advisor and a character
 
 Use Bun 1.4.3 in a bootstrapped checkout. Generate independent credentials on the server with shell tracing off.
 Store them in a password manager and distribute only the invited seat's token to the collaborator over a secure
@@ -118,7 +147,7 @@ that client's credential by its secret manager. In a second terminal with the ho
 
 ```sh
 bin/kyrie remote tools
-bin/kyrie remote --mcp start_session '{"sessionId":"merrow","name":"Reed Lanterns","campaign":"data/campaigns/the-long-man.campaign.json","seed":"merrow","character":{"name":"Fen Rill","ancestry":"human","calling":"ranger","background":"navigator"}}'
+bin/kyrie remote --mcp start_session '{"sessionId":"merrow","name":"Reed Lanterns","world":"merrow","character":{"name":"Fen Rill","ancestry":"human","calling":"ranger","background":"navigator"}}'
 bin/kyrie remote focus '{"sessionId":"merrow"}'
 bin/kyrie remote available_actions '{"sessionId":"merrow"}'
 ```
@@ -135,8 +164,7 @@ bin/kyrie remote observe '{"sessionId":"fen","includeActions":true}'
 
 The specialization may be its id, name or title, or an unambiguous prefix of at least four characters. A specialization
 alone can identify its calling; ambiguous, forbidden and incompatible choices are refused. Omit it for the engine's
-usual seeded choice. The manifest's company names each actual specialization, including seeded choices. Authored
-companies accept the same character fields in `character` or in each `party` member. The local scripted player also
+usual seeded choice. The manifest's company names each actual specialization, including seeded choices. The local scripted player also
 accepts a canonical trait id with `--as human/cleric/Fen --specialization shadowmancer`.
 `includeActions` returns the offered actions with the observation at the same revision; it does not enact them.
 
@@ -152,8 +180,8 @@ and, if desired, the DM's `origin`, `opening` or `chain`. Country terrain and ad
 `creation_flow` and carried into its `start` object. The returned `details` lists the calling's weapons, the selected
 or default weapon, and the rolled qualities. Choose an offered weapon with `{"step":"weapon","value":"<weapon-id>"}`; swap two
 existing rolls with `{"step":"place","value":"strength:wisdom"}`. Choices not offered by the engine are refused.
-Random quality rerolls are not supported: replaying a random draw would change the character. The older `character`
-and `party` shortcuts remain available; they are not the guided creation flow and cannot be combined with it.
+Random quality rerolls are not supported: replaying a random draw would change the character. `character` is the
+shorter way, a name and a calling at the least; the two cannot be combined.
 
 ### Share a character sheet
 
@@ -229,22 +257,19 @@ With the invited credential, read the same campaign and propose the first move.
 
 ```sh
 bin/kyrie remote --mcp resume_session '{"sessionId":"merrow"}'
-bin/kyrie remote suggest '{"sessionId":"merrow","expectedRevision":0,"requestId":"river-1","intent":"Examine the ridge","actionId":"look_closely(longman__ridge)"}'
+bin/kyrie remote suggest '{"sessionId":"merrow","expectedRevision":0,"requestId":"river-1","intent":"Look at the cart in the ditch","actionId":"<offered-action-id>"}'
 ```
 
 The host can read the proposal and agree to it. On later turns use the current revision and IDs.
 
 ```sh
 bin/kyrie remote suggestions '{"sessionId":"merrow"}'
-bin/kyrie remote command '{"sessionId":"merrow","expectedRevision":0,"requestId":"host-1","suggestionId":"river-1","actionId":"look_closely(longman__ridge)"}'
+bin/kyrie remote command '{"sessionId":"merrow","expectedRevision":0,"requestId":"host-1","suggestionId":"river-1","actionId":"<offered-action-id>"}'
 bin/kyrie remote history '{"sessionId":"merrow","from":0,"limit":1}'
 bin/kyrie remote teleplay '{"sessionId":"merrow","format":"canonical"}'
 bin/kyrie info item:pole
-bin/kyrie info longman__ridge merrow
+bin/kyrie info <id-from-focus> merrow
 ```
-
-Read the worker's price, the miller's story and the storm warning closely. An intervention can succeed locally while
-the dale is still in danger. A company that lacks a ranger has another way to investigate the water.
 
 For two people both taking turns directly use a room seat with role `player`. An `advisor` can only read and
 suggest. An `observer` can only read player material, including current suggestions. A room `dm` can also inspect
@@ -268,7 +293,8 @@ Use one dialect for a session.
 | Existing CLI or engine capability | HTTP, MCP and service JSONL operation | Inputs and boundaries |
 |---|---|---|
 | Discovery and creation | `capabilities`, `catalog`, `create_character`, `creation_flow` | Optional catalog category including abilities and specializations; filter specializations by calling. Draft with seed and optional character, or replay the engine's guided creation choices. |
-| Campaign start | `start_session` | Unique sessionId, optional name. Choose an exact catalog campaign and optional seed, or world as a generated seed. |
+| Getting ready | `study`, `plan_story` | DM only. Study takes book, and for the kingdom a sessionId or a seed and country. plan_story takes story (kept as the first note), up to eight wants, seed, country in any words, origin and opening; `{}` says all that can be asked. Read only. |
+| A room begun | `start_session` | Unique sessionId, optional name, and who is played: `character`, or `creation` from creation_flow. Optional `world` (a seed; none for a country nobody has seen), `country`, `origin`, `opening`, `chain`, and `plan`. |
 | Saved lives | `list_sessions`, `resume_session`, `checkpoint` | List takes no arguments. Others take sessionId. Checkpoint re-saves the current commit. |
 | Current play | `observe`, `available_actions`, `focus` | sessionId, optional includeActions on observe, optional subject id for focus. Inspecting the menu costs no time. Only command can enact a look. |
 | Character sheets | `character_sheet`, `share_sheet` | Read an actual party member's sheet; DM-only share creates a temporary public printable snapshot when configured. |
@@ -279,9 +305,7 @@ Use one dialect for a session.
 | Author card | `inspect` | DM only. sessionId and id, or a view with optional id filter and paging. Views include topology, beliefs, allegiances, undertakings and clocks. |
 | Event history | `history` | sessionId and optional from, limit up to 100, scope player or dm. Default omits raw bindings, hidden writes and timings. |
 | Journey reading | `teleplay` | sessionId, optional from, limit up to 200 and format complete, canonical or dialogue. Zero-based receipt slices. |
-| World design | `draw_country`, `start_session` | Generated worlds only. `country` names `terrain`, `people` and `faith` from `capabilities.design.country`; `draw_country` previews the country and its origins, read only; `origin` chooses where a life begins; `opening` is none unless named (DR-473); `adventures` names up to four scenarios from `capabilities.design.adventures`, placed first where the country can hold them (DR-477). CLI: `--country terrain=marsh,people=dwarf,faith=death`. |
-| Situation setup | `draw_situation`, `start_session`, `inspect` | DM only. Seed and situation with id merrow_relief, pressure lean or indebted, optional need bread or wages and deadline ten or noon. Read back with view situation. |
-| Off-menu request | `propose_adjudication`, `adjudicate` | DM only. sessionId, expectedRevision, actor party, target longman__folk, form stand_surety, intent and reason. Add returned proposalId and requestId to commit. |
+| World design | `plan_story`, `start_session` | `country` names `terrain`, `people`, `faith` and up to four `adventures`, placed first where the country can hold them (DR-477); `origin` chooses where a life begins; `opening` is none unless named (DR-473). start_session takes exact ids and refuses others; plan_story takes any words and answers with the ids. CLI: `--country terrain=marsh,people=dwarf,faith=death`. |
 | Ruling an attempt | `propose_ruling`, `rule` | DM only. sessionId, expectedRevision, actor party, label, intent, reason, minutes, optional skill and difficulty (together), optional `with` someone present and `standing`, optional `by` and `help` (company members), `hindrance` (why, in words), `against` a group present with `resists` (in place of difficulty), `strong` and `badly` (says, effects: beating it by five, missing by five or more, DR-479), optional `later` (hours 1–72, on success, failure or either, says, effects 1–4: kept once by the world when due, DR-477), success effects (1–6) and failure effects (0–4) as Mercy phrases or single Kyr changes, result and otherwise. Read terms.effects, then add proposalId and requestId to commit. See "Ruling an attempt". |
 | The narrator's desk | `note`, `close_session` | DM only. Note takes sessionId and optional text (to 600; without it, a read): the narrator's private notes, the last 40 returned with each, never read by play. Close takes sessionId and confirm true: the room is put aside, no longer listed, resumed or counted (DR-477). |
 | Pursuit | `pursue` | sessionId, expectedRevision, requestId and a plan of one to eight offered action ids. Commits them in order. Stops before one no longer offered and after a discovery, expense, risk, conversation, harm, condition, setback, growth, fight or ending, and says why. |
@@ -295,9 +319,10 @@ A player's explicit attempt that no offered action covers is ruled in two calls 
 [the design](../design/adjudication-by-mercy.md)). `propose_ruling` writes one Kyr action extending the place's own
 module, compiles it on a private copy and vets what it compiled to; its terms carry `effects`, the vetted changes as
 they will be written. `rule`, with the same terms, the proposalId and a requestId, commits it: a keyed check, an
-`adjudicated` receipt, its consequences the world's delta. `capabilities.adjudication` lists the phrases, the refused
-ones with why, the shared relations open to a ruling and the caps. `with` names someone by id or name who must be
-present for the act to be offered.
+`adjudicated` receipt, its consequences the world's delta. The book of Mercy (`study` with book `mercy`) lists every
+phrase a ruling may use, what is refused and why, the shared relations open to one and the caps. `with` names someone
+who must be present for the act to be offered. Anyone may be named by id, by their whole name, by the part before its
+comma, or by the first of it where no one else there has that.
 
 A check can be made more particular (DR-479). `by` names who of the company tries: their own skill, not the company's
 best; `help` names another of the company, present and awake, for two dice with the higher kept; `hindrance` says what
@@ -327,12 +352,10 @@ DR-013).
  "result":"Two coppers, and a look.","otherwise":"Nobody spares a thing."}
 ```
 
-Character keys are name, ancestry, calling, background and generated-only standing. Defaults are Wren, human and
-warrior. The seed rolls attributes. For an authored game omit character to retain the original company, give a lead
-to replace just that character, or give a full party array of one to six characters subject to campaign requirements.
-Generated options include origin, opening and chain (salvage, carry or recover). The manifest records the installed
-module digest, build, seed and realized company. Arbitrary settings, rules, region, new scenario facts and prose
-prompts are outside this contract. An authored opening and a party variation do not constitute general staging.
+Character keys are name, ancestry, calling, specialization, background, standing, people, craft and bearing. A calling or a
+specialization must be named. The seed rolls attributes. The other choices are origin, opening and chain (salvage, carry
+or recover). The manifest records the installed module digest, build, seed and realized company. Arbitrary settings,
+rules and new facts are outside this contract; a story's own words are kept as a private note and never read by play.
 
 Service revision orders decisions, even a focus change with no world step. The runner turn, transcript world step and
 fictional clock are independent. Never act by a label. Use the refreshed id of the grounded action. Retry a command
@@ -348,53 +371,6 @@ gloss archive yet. Dialogue consists of typed speech actually presented, includi
 Quoted text embedded in an ordinary result can appear only in narration. Full history is available independently of
 the DM. A state digest is for comparison against the same build and is not a signed attestation.
 
-
-## Set a situation before the first watch
-
-The owner can play this part as a game. Decide whether the crew is hungry or in debt, then let Deem surprise you
-about how much time you have and what the crew will accept. Pressure weights the table. Supply either need or
-deadline to fix it, or both to stage an exact combination. Keep the draw private until the company asks at the well.
-
-```sh
-bin/kyrie remote --mcp draw_situation '{"seed":"rain","situation":{"id":"merrow_relief","pressure":"lean"}}'
-bin/kyrie remote start_session '{"sessionId":"levy","seed":"rain","campaign":"data/campaigns/the-long-man.campaign.json","situation":{"id":"merrow_relief","pressure":"lean"}}'
-bin/kyrie remote inspect '{"sessionId":"levy","view":"situation"}'
-bin/kyrie remote command '{"sessionId":"levy","expectedRevision":0,"requestId":"walk","actionId":"go(longman__south_road,longman__green)"}'
-bin/kyrie remote command '{"sessionId":"levy","expectedRevision":1,"requestId":"ask","actionId":"longman__hear_terms"}'
-bin/kyrie remote inspect '{"sessionId":"levy","view":"clocks"}'
-bin/kyrie remote available_actions '{"sessionId":"levy"}'
-```
-
-Try a second sessionId with `{"id":"merrow_relief","pressure":"indebted","need":"wages","deadline":"noon"}`.
-The typed fields select installed Kyr fragments. Deem runs with the same key at preview and installation. The server
-records the draw and any overrides in DM setup. A late crew leaves with the Hall's carter. Timely provisioning costs
-a ration or a crown and sends actual workers to the springs. The miller is a separate way forward. These actions
-change a field's prospects and buy time. They cannot alone defeat the storm. No setup operation edits a running world.
-
-## Agree the stakes before rolling
-
-Try offered ids first, including a sequence if the company agrees. The server catches an exact id or label match.
-It cannot infer equivalence of two sentences. If the company wants to hire on credit at the well, use this one
-extension after hearing the crew. Intent and reason will be public. Never put a secret or a hidden plot in them.
-
-```sh
-plan='{"sessionId":"levy","expectedRevision":2,"actor":"party","target":"longman__folk","form":"stand_surety","intent":"Work on credit","reason":"Keep cash for provisions"}'
-proposal="$(bin/kyrie remote --mcp propose_adjudication "$plan")"
-printf '%s\n' "$proposal" | jq .terms
-# After the party agrees, submit the original terms with that digest.
-resolution="$(jq -c --arg p "$(printf '%s' "$proposal" | jq -r .proposalId)" '.+{proposalId:$p,requestId:"pledge"}' <<<"$plan")"
-bin/kyrie remote --mcp adjudicate "$resolution"
-bin/kyrie remote history '{"sessionId":"levy","from":2}'
-```
-
-A proposal installs a reviewed action on a private copy and checks whether the crew can hear it and will listen.
-Existing debt, hostility, a prior refusal, a missed deadline or absent workers can disqualify it. The offer binds
-the session, build, module, revision, actor, reason and terms. Resolution reconstructs and checks the offer, then
-runs the engine check once. No caller supplies a result, source program, effect list, skill bonus or DC. Success
-moves the crew and creates a four-crown obligation payable when they return. Failure earns scorn. Both consume the
-attempt and three minutes. Read the adjudicated receipt for the actual individual who rolled, arithmetic, effects
-and unedited narration. This uses Kyr's existing guarded action and command lifecycle. The
-[Mercy experiment](../../packages/kyr-lang/doc/reviews/bounded-adjudication-spike.md) stays offline.
 
 ## Connect clients
 
@@ -479,8 +455,7 @@ A later Docker run under concurrent test load showed 173 MiB before play, 408 Mi
 438 MiB after adjudications in two active rooms. The first start took 35 seconds, the second 4.1 seconds.
 The two ordinary commands in the warm room took 1.49 and 1.84 seconds. A container restart recovered the
 first room in 13 seconds and a repeated pledge returned the same digest without another roll. A separate
-generated-world start, command and restore test took 149 seconds in total. Use authored rooms for the first
-evening. Allow startup time, particularly when planning a live demonstration. These are local observations. Measure again on the selected Machine. Defaults cap stored rooms at four and block
+generated-world start, command and restore test took 149 seconds in total. Allow startup time, particularly when planning a live demonstration. These are local observations. Measure again on the selected Machine. Defaults cap stored rooms at four and block
 new loads above 1536 MiB. Request bodies stop at 256 KiB. A 120 s HTTP deadline can end the response while
 work finishes. Synchronous engine work cannot be preempted by a timer. Fly's memory limit is the hard bound.
 Use this with invited participants. Monitor free space, save growth and latency. Rotate finished rooms to protected
@@ -519,8 +494,8 @@ offline archives between restarts, each with the files it names.
 
 Use **Private play rehearsal** in Actions on main after the reviewed change lands. It is manually dispatched and
 has read-only repository permission. It never reads Fly credentials. It builds from the exact selected commit,
-uses an ephemeral local credential and Docker volume, checks anonymous rejection, then starts The Long Man
-(merrow) and The Ship That Answered (halcyon). Each must commit a turn, save, restart, resume at revision one,
+uses an ephemeral local credential and Docker volume, checks anonymous rejection, then starts two lives in two drawn
+countries (merrow and halcyon). Each must commit a turn, save, restart, resume at revision one,
 return an identical receipt and serve a teleplay. The same rehearsal runs locally after the Docker build above
 with `scripts/machine/heavy.sh bash scripts/machine/private-play-smoke.sh`. It requires Docker, curl, jq and OpenSSL.
 The script cleans up only the container and disposable volume that it created.

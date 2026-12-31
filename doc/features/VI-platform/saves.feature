@@ -60,11 +60,6 @@ Feature: Saving and loading
     In: remote play transport
     Test: shares one campaign with an invited advisor across transports and a restart
 
-  Scenario: A DM can draw a relief situation and resolve a promise to the workers
-    Spec: test/the-long-man-company.test.ts
-    In: authenticated DM tools
-    Test: draws two different situations, binds terms before a roll, and leaves the original deals playable
-
   Scenario: Two invited players and a DM see one record of a ruling and a fight
     Spec: test/the-long-man-company.test.ts
     In: an evening at the table

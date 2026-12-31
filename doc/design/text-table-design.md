@@ -11,14 +11,14 @@ people, the towns, the stories placed) as for a country that came out so. The de
 
 ## Built
 
-- **The country** (`start_session.country`, `draw_country`): its land (forest, marsh, mountain, frost), the people
+- **The country** (`start_session.country`, `plan_story`): its land (forest, marsh, mountain, frost), the people
   who keep it (human, elf, lizardfolk, dwarf) and their faith (life, light, nature, war, knowledge, death, storms,
-  order). The choices are read from the region tables (`capabilities.design.country`), so they widen as the tables do.
-  `draw_country` previews the country: name, god, towns, sites, wonder, the adventures placed and the origins offered.
+  order). The choices are read from the region tables (`plan_story {}`), so they widen as the tables do.
+  `plan_story` previews the country: name, god, towns, sites, wonder, the adventures placed and the origins offered.
   Measured: a designed start takes ~5 s warm, as an undesigned one does.
-- **Where and why a life begins** is its origin. `draw_country` lists the origins a country offers, each in its own
+- **Where and why a life begins** is its origin. `plan_story` lists the origins a country offers, each in its own
   words, filled in for that country; `start_session.origin` takes one.
-- **Openings:** the service begins in none unless one is named (`opening`, from `capabilities.design.openings`, or
+- **Openings:** the service begins in none unless one is named (`opening`, from `plan_story {}`, or
   `none`). Creation in the browser still begins a life in its country's or perk's opening.
 
 ## Not yet, by cost

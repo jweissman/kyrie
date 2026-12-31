@@ -1,8 +1,8 @@
 import { PlayInquiry } from './play-inquiry';
-import { PlaySituation } from './play-situation';
-import { PlayAdjudication } from './play-adjudication';
 import { PlayRuling } from './play-ruling';
 import { PlaySetup } from './play-setup';
+import { PlayBooks } from './play-books';
+import { PlayPlan } from './play-plan';
 import { PlayPursuit } from './play-pursuit';
 import { PlayDesk } from './play-desk';
 import { z } from 'zod';
@@ -23,29 +23,26 @@ export interface PlayOperation {
 // Authorization for a particular room or subject is checked by the same service after parsing.
 export class PlayRegistry {
   static readonly commands: readonly PlayOperation[] = [
-    { permission: 'dm', name: 'draw_situation', description: 'Preview a private Deem draw for the Merrow crew. Start the returned campaign with the same seed and specified situation. No campaign changes.',
-      inputSchema: PlaySituation.preview },
-    { permission: 'dm', name: 'propose_adjudication', description: 'Try ordinary actions first. In Merrow relief, after hearing the crew, propose standing surety for unpaid wages. No dice are drawn. Intent and reason are public on commit.',
-      inputSchema: PlayAdjudication.proposal },
-    { permission: 'dm', name: 'adjudicate', description: 'After agreeing the terms, repeat the original proposal arguments with proposalId and a fresh requestId. Rolls once and commits through the campaign.',
-      inputSchema: PlayAdjudication.resolution, mutates: true },
-    { permission: 'dm', name: 'propose_ruling', description: 'Only on the player\'s own attempt that no offered action covers. Write its effects in Mercy phrases (capabilities.adjudication). A gain needs a check. Never a death, a fall, travel or the world\'s secrets. No dice are drawn.',
+    { permission: 'dm', name: 'propose_ruling', description: 'Only on the player\'s own attempt that no offered action covers. Write its effects in Mercy phrases (study mercy). A gain needs a check. Never a death, a fall, travel or the world\'s secrets. No dice are drawn.',
       inputSchema: PlayRuling.proposal },
     { permission: 'dm', name: 'rule', description: 'After telling the player the terms, repeat the proposal arguments with proposalId and a fresh requestId. Rolls once; the world keeps the outcome.',
       inputSchema: PlayRuling.resolution, mutates: true },
-    { name: 'capabilities', description: 'Read first: the play service capabilities, explicit limitations and how to narrate.',
+    { name: 'capabilities', description: 'Read first: what this table can do and cannot, how to get ready, and how to narrate.',
       inputSchema: z.strictObject({ schemas: z.boolean().optional() }) },
-    { name: 'catalog', description: 'List supported campaigns and rules-valid character choices.',
-      inputSchema: z.strictObject({ category: z.enum(['campaigns', 'ancestries', 'callings', 'specializations', 'backgrounds', 'perks',
+    { permission: 'dm', name: 'study', description: 'Read one of the narrator\'s five books, whole, before play: world, narrating, table, mercy, and kingdom, which is of one country: a room\'s (sessionId), or a plan\'s (seed and country, as plan_story\'s start gives them as world and country).',
+      inputSchema: z.strictObject({ book: PlayBooks.asked, sessionId: session.sessionId.optional(),
+        ...PlaySetup.country.partial().shape }) },
+    { permission: 'dm', name: 'plan_story', description: 'Before play. Asked nothing, says all that can be asked of a country, a life and an opening. Given the story you hope for and what it wants, draws the country nearest to it and says what of it is there, what is not and the nearest. Nothing is begun: its start object goes to start_session.',
+      inputSchema: PlayPlan.asked },
+    { name: 'catalog', description: 'The rules-valid choices a character is made of.',
+      inputSchema: z.strictObject({ category: z.enum(['ancestries', 'callings', 'specializations', 'backgrounds', 'perks',
         'standings', 'signs', 'abilities']).optional(), calling: z.string().min(1).optional()
         .describe('Filter specializations by calling id') }) },
-    { name: 'draw_country', description: 'Preview a generated country: a world seed and a design (capabilities.design.country: its land, people and faith); it lists the origins, where and why a life may begin. Read only. Start it with start_session world and the same country.',
-      inputSchema: PlaySetup.country },
     { name: 'create_character', description: 'Draft a generated character using a world seed. Use the returned world and character at start.',
       inputSchema: PlaySetup.draft },
     { name: 'creation_flow', description: 'Replay choices through the same generated-character creation flow as the game. Use its start object to begin.',
       inputSchema: PlaySetup.creation },
-    { permission: 'host', name: 'start_session', description: 'Start a room. Use an exact catalog campaign or generated world seed. Omit character for the original company. Retry with the same sessionId and choices.',
+    { permission: 'host', name: 'start_session', description: 'Start a room: one life in a drawn country. Say who is played (character, or creation from creation_flow), with the start plan_story gave. Omit world for a country nobody has seen. Retry with the same sessionId and choices.',
       inputSchema: PlaySetup.schema.extend(session), mutates: true },
     { name: 'focus', description: 'List visible people and things, or focus on one id for currently available actions. No time passes.',
       inputSchema: z.strictObject({ ...session, id: z.string().optional() }) },
@@ -87,7 +84,7 @@ export class PlayRegistry {
       inputSchema: z.strictObject({ sessionId: session.sessionId.optional(), id: z.string().min(1), scope: z.enum(['player', 'dm']).optional() }) },
     { permission: 'dm', name: 'inspect', description: 'DM only. Supply an id for an entity card, or a view of actual relations with an optional subject id.',
       inputSchema: z.strictObject({ ...session, id: z.string().min(1).optional(),
-        view: z.enum([...PlayInquiry.views, 'situation']).optional(),
+        view: z.enum(PlayInquiry.views).optional(),
         ...page }) },
     { permission: 'dm', name: 'autoplay', description: 'DM only. Let one of the lab\'s walkers choose among the offered actions for up to 24 commands. Each step commits independently. Stops for fights, or with stopAt moment wherever pursue would. Check history after a timeout.',
       inputSchema: z.strictObject({ ...session, expectedRevision: z.number().int().nonnegative(),
@@ -125,7 +122,7 @@ export class PlayRegistry {
     if (!this.permitted(command, access)) {
       throw new Error((command.permission === 'dm' ? 'DM' : command.permission) + ' authority required');
     }
-    if ((input.scope === 'dm' || input.situation) && access.role !== 'dm') {
+    if (input.scope === 'dm' && access.role !== 'dm') {
       throw new Error('DM authority required');
     }
     return command.inputSchema.parse(input);

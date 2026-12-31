@@ -1,7 +1,6 @@
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { Scenarios } from '../../web/scenarios';
 import { KeptFile } from '../../src/cli/service/kept-file';
 import { PlayService } from '../../src/cli/service/play-service';
 import type { PlaySession } from '../../src/session/play-session';
@@ -19,12 +18,10 @@ export class ShelvedRooms {
     ShelvedRooms.shelves.push(shelf);
     this.service = PlayService.files(shelf.directory);
   }
-  // The town written out and listed for a service to open, and all of it taken away again once the specs are done.
+  // The town written out for a room to be opened in, and all of it taken away again once the specs are done.
   static town(asked: TownAsked): { manifest: string; clear(): void } {
     const directory = mkdtempSync(join(tmpdir(), 'kyrie-room-town-')), manifest = TwoRoads.written(directory, asked);
-    Scenarios.list.push({ manifest, title: 'Oakhythe', seed: 'oak', note: '', detail: '' });
     return { manifest, clear: () => {
-      Scenarios.list.splice(Scenarios.list.findIndex(s => s.manifest === manifest), 1);
       for (const shelf of this.shelves.splice(0)) { shelf.clear(); }
       rmSync(directory, { recursive: true, force: true });
     } };

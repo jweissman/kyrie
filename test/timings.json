@@ -3219,6 +3219,7 @@
     "test/large-floors-many.test.ts": 42000,
     "test/stately-home.test.ts": 4500,
     "test/country-handed-over.test.ts": 20500,
-    "test/ways-shut.test.ts": 4000
+    "test/ways-shut.test.ts": 4000,
+    "test/narrator-books.test.ts": 26691
   }
 }

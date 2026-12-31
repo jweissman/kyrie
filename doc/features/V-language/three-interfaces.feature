@@ -507,7 +507,14 @@ Feature: Player, author and procedural agent meeting one authoritative fiction
       country, the narrator's guide and the rulings' own vocabulary. Acceptance: each is read whole in one call; a
       phrase the Mercy book gives is one propose_ruling takes; and a narrator new to it names, unasked, the country's
       people and faith
-    Status: open (30 Dec)
+    Spec: test/narrator-books.test.ts
+    In: the narrator's five books
+    Test: are listed for the narrator alone, and each is read whole in one call
+    Spec: test/narrator-books.test.ts
+    In: the narrator's five books
+    Test: give no phrase of Mercy that a ruling will not take, and one whole ruling that is rolled as it stands
+    Status: closed (31 Dec, narrator-1231): `study` reads one at a time. The World, The Kingdom, How to Narrate and Mercy
+      are made when asked for, from what the game reads; The Table alone is written, and only there
     When: M22-beta, Instruments
 
   @OR-14001 @P1 @requirement
@@ -518,7 +525,17 @@ Feature: Player, author and procedural agent meeting one authoritative fiction
       given, what is not, and the nearest to it; the plan is kept as a private note. Acceptance: ten story plans by a
       cold narrator, each begun in a country that holds at least its place, its people and its first turn, and what was
       refused is counted for the next choices to be opened
-    Status: open (30 Dec)
+    Spec: test/narrator-books.test.ts
+    In: a story planned before play
+    Test: is drawn the country nearest to it, told what is not there and the nearest, and kept as the room's first note
+    Status: open (31 Dec, narrator-1231): plan_story is built, and its acceptance is not met. A cold narrator wrote ten
+      stories before seeing what could be asked, and began each. Of its place, its people and its first turn the
+      country held 3, 0 and 0, and something near 2, 4 and 4. Eight wanted a second plan. Refused: 11 adventures
+      described in their own words, 6 lands (the sea coast, islands, desert, canals, a river plain, high snow), 5
+      faiths (the sea, the sun, trickery, forge), 3 peoples (nomads, the fey, pirates), an origin and an opening. Mended
+      since: every adventure and opening is told by its author's description, wants are looked for there and no more in
+      what people say, none is taken without being asked for, and the World says what a first country can be. What is
+      left is OR-13847, OR-13848 and more lands, the coast and the desert first
     When: M22-beta, Instruments
 
   @OR-14002 @P1 @requirement
@@ -529,8 +546,50 @@ Feature: Player, author and procedural agent meeting one authoritative fiction
     How: campaigns out of catalog and start_session, a character asked for always, draw_situation and the Merrow
       surety gone, for a narrator; the specs that open rooms on a campaign open them on a small drawn country.
       Acceptance: no operation offered names a campaign, and a room already begun on one can still be resumed
-    Status: open (30 Dec)
+    Spec: test/play-service.test.ts
+    In: the common play service
+    Test: begins one life in a drawn country, asks who is played, and knows no campaign, company or old tool
+    Status: closed (31 Dec, narrator-1231): the authored campaigns, a company given whole, the Merrow situation and its
+      surety are out of every operation; rooms begun on one are still resumed, and the specs that play what is authored
+      open such rooms themselves (test/support/authored-room). The Long Man's own files of the relief are left where
+      they are, reached by no one now, and the scenario of the relief drawn and pledged for is taken from saves.feature
     When: M22-beta, Instruments
+
+  @OR-13846 @P1 @requirement
+  Scenario: A narrator's ruling is taken wherever the company stands in a drawn country
+    Wanted: no ruling could be made in a drawn country's own places, on its road or in most of its adventures: "The ruling
+      does not compile: Unknown spatial parent imbar for region". It was compiled against everything its host declares,
+      which leans on Imbar, on the country and on shelves of rules it was not given | found on narrator-1231 trying the
+      book of Mercy where a room now begins
+    How: a part may be lean: compiled against only what it names, and what that names in turn, whosever it is
+      (src/campaign/lent-names.ts). Whoever is present may be named, of whatever module, by the short of their name; one to
+      be hired is found as the person, not as the company's member they would be; and a ruling is made before somebody,
+      as an act with them is put away under the talk with them, where it was not found (a cold narrator's two refusals,
+      31 December). A phrase that cannot be read says why its first reading failed, where it said the last's
+    Spec: test/narrator-books.test.ts
+    In: the narrator's five books
+    Test: give no phrase of Mercy that a ruling will not take, and one whole ruling that is rolled as it stands
+    Status: closed (31 Dec, narrator-1231)
+    When: M22-beta, Instruments
+
+  @OR-13847 @P2 @requirement
+  Scenario: A narrator sets the first turn of a life, one person who wants one thing as it opens
+    Wanted: of ten stories a cold narrator planned, none had its first turn as written; eight rooms opened without the
+      story's trouble in them, on one of three scenes of the road | measured 31 December, narrator-1231, after OR-14001
+    How: a few first turns written once and bound to whoever and wherever the plan names: someone found dead, a child
+      gone, a stranger hiring, a town shut, a wreck. Those five would have begun six of the ten. Acceptance: the ten
+      stories again, six at the least begun on their own first turn
+    Status: open (31 Dec)
+    When: M22-beta, Instruments
+
+  @OR-13848 @P2 @requirement
+  Scenario: A place up the road that a story is about is laid beside the town the life begins at
+    Wanted: the best of what the ten stories were near to (a lighthouse, a wreck, a dragon's wake) lay five to twenty
+      hours from the first town, and could not be asked for | measured 31 December, narrator-1231, after OR-14001
+    How: country names one of the authored places as it names adventures, and it is laid within the first town's reach,
+      and told of in the Kingdom first. Acceptance: a plan that names the lighthouse begins within an hour of it
+    Status: open (31 Dec)
+    When: M22-beta, World
 
   @OR-14007 @P1 @requirement
   Scenario: The country's map, as the company knows it, is handed over with the narrator's own marks

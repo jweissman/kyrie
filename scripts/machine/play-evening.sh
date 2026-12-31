@@ -35,7 +35,7 @@ case "$mode" in
     ;;
   start)
     kyrie_evening_client "$state/host.key" --mcp start_session \
-      '{"sessionId":"merrow","name":"Reed Lanterns","campaign":"data/campaigns/the-long-man.campaign.json","seed":"rain","situation":{"id":"merrow_relief","pressure":"lean"}}'
+      '{"sessionId":"merrow","name":"Reed Lanterns","world":"rain","character":{"name":"Wren","calling":"warrior"}}'
     ;;
   dm) kyrie_evening_client "$state/host.key" "$@" ;;
   player) kyrie_evening_client "${KYRIE_PLAYER_FILE:-$state/player.key}" "$@" ;;
