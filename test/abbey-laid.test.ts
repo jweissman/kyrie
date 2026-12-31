@@ -7,6 +7,7 @@ import { ModuleGraph } from '../src/topology/module-graph';
 import type { Laying } from '../src/topology/laid-records';
 import { Structures } from '../src/topology/structures';
 import { AbbeyTold } from './support/abbey-told';
+import { AcademyTold } from './support/academy-told';
 import { CastleLaid } from './support/castle-laid';
 import { Glanced } from './support/glanced';
 import { HonestPlayer } from './support/honest-player';
@@ -140,7 +141,7 @@ describe('a castle that a country lays', () => {
 });
 
 // What each of the page's rows leads to at the choice, and whether any is gold; and what is said of it.
-const choice = (t: AbbeyTold) => {
+const choice = (t: { s: PlaySession }) => {
   const { acts, following, continuance } = Glanced.of(t.s).glance;
   return { ends: acts.filter(a => a.why === 'ends').length, following, said: continuance?.said,
     gold: acts.filter(a => a.continues || a.aspects.includes('undertaking')).length };
@@ -202,5 +203,71 @@ describe('the lock of the abbey', () => {
     expect(t.j.latest).toContain('I can wait, as she did.');
     await t.to('frater');
     expect(t.j.seen()).toContain('Nine bowls stand upside down');
+  }, 120_000);
+});
+
+// The story of the great academy (data/situations/academy-road and great-academy/letters.kyr; OR-13864): fourteen
+// letters that somebody of the town below cannot read, who is not the only one of the two with something to hide.
+describe('the fourteen letters of the academy', () => {
+  it('are taught from the first of them, and a page of leaning letters is pinned up by the gate', async () => {
+    const t = await AcademyTold.start('holly');
+    await t.asked();
+    await t.learned();
+    expect(new Set(t.gone)).toEqual(new Set(['kitchen', 'library', 'hall', 'chancellor']));
+    expect(t.j.latest).toContain('The page is dimmer than it was');
+    t.below();
+    // Two answers of one person's that would each meet the aim: the talk is led to, and neither is gold (OR-13863).
+    t.follow('home_with');
+    expect(choice(t)).toEqual({ ends: 1, gold: 0, following: undefined,
+      said: 'This is where your aim is. How it ends is yours to choose.' });
+    await t.talk('near', '^Teach');
+    await t.nights(1);
+    t.below();
+    await t.talk('near', 'how far the letters go');
+    expect(t.j.latest).toContain('I am at C');
+    await t.up();
+    expect(t.j.latest).toContain('every one of them leans');
+    await t.to('hall');
+    expect(t.j.seen()).toContain('A twelfth slate');
+    await t.talk('teacher', 'about the forty As');
+    expect(t.j.latest).toContain('read it with the lamp out');
+  }, 120_000);
+  it('are read out, all of them, and hang on the wall in their order for whoever comes in', async () => {
+    const t = await AcademyTold.start('holly');
+    await t.asked();
+    await t.learned();
+    t.below();
+    await t.talk('near', '^Read \\S+ the letters');
+    await t.nights(2);
+    t.below();
+    await t.talk('near', 'about the mountain');
+    expect(t.j.latest).toContain('He let me get to the end');
+    await t.up();
+    expect(t.j.latest).toContain('Fourteen letters hang along the wall');
+    await t.to('hall');
+    expect(t.j.seen()).toContain('two chairs by the window');
+    await t.to('chancellor');
+    await t.talk('head', 'the two chairs');
+    expect(t.j.latest).toContain('I would do it again');
+  }, 120_000);
+  it('are led by, from the gate through the rooms that he learned them in, until both have been heard', async () => {
+    const t = await AcademyTold.start('holly');
+    await t.asked();
+    const h = new HonestPlayer(t.s), rooms = new Set([t.here]);
+    for (let n = 0; !t.knows('last_page') && n < 40; n++) { await h.step(); rooms.add(t.here); }
+    expect([t.knows('would_teach'), t.knows('would_read'), t.knows('last_page')]).toEqual([true, true, true]);
+    expect([...rooms]).toEqual(expect.arrayContaining(['gate', 'kitchen', 'library', 'hall', 'chancellor']));
+  }, 120_000);
+  it('are asked after by the brother, of a company that has come up to the academy first', async () => {
+    const t = await AcademyTold.start('holly');
+    await t.up();
+    await t.to('hall');
+    await t.talk('teacher', 'the letter on the sill');
+    t.below();
+    await t.talk('near', 'about the academy', 'the first of the letters');
+    await t.up();
+    await t.to('hall');
+    await t.talk('teacher', 'what he meant by forty As');
+    expect(t.j.latest).toContain('But there was never an answer');
   }, 120_000);
 });

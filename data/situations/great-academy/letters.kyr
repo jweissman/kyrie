@@ -1,0 +1,115 @@
+Module great_academy "The academy on the mountain" {
+  // ── Fourteen letters, in the rooms where they were learned (OR-13864) ──────────────────────────────────────────
+  // Somebody in the town below cannot read, and has kept every letter that came down from here (academy-road/road.kyr,
+  // where the letters are, and where they are given back). The kitchen, the library and the hall each keep a part
+  // of how he came to write them. He would have them taught, one after another; the chancellor would have them all read
+  // out tonight. Each is partly right, and the academy is seen after to be as the company left it.
+  Entity kept_all: fact "{near} has a brother at the academy, who writes home every winter.".
+  Entity forty: fact "The first letter that {near} had from the academy is the letter A, forty times over.".
+  Entity in_order: fact "The fourteen letters begin with an A and end with a whole page.".
+  Entity would_teach: fact "{near}'s brother would have the letters taught, one after another.".
+  Entity would_read: fact "The chancellor would have the letters read out tonight, all of them.".
+  Entity last_page: fact "The last of the fourteen letters is a whole page.".
+  Query dealt_with() means false.
+  Query read_since() means false.
+  Query taught_since() means false.
+
+  Person teacher "Someone" at hall {
+    Role "who teaches the beginners, with chalk on both his knees". Peaceable. Pronouns he. Manner compassionate.
+    Greets "'There is room on the bench,' says {teacher}. 'Everybody here is at the beginning. It is a good place to sit.'".
+    Greets again "{teacher} holds a slate up to the window to see whose it is, and gives it back to the wrong child.".
+  }
+  // For a company that has come up here first.
+  Entity writes_home: fact "{teacher} writes every winter to {near}, and has never had an answer.".
+  Topic on_the_sill with teacher "Ask {teacher} about the letter on the sill" when not knows(actor, forty) and not dealt_with() once {
+    Says "'That is to {near}, who keeps the inn below,' says {teacher}. 'I send one every winter. Nobody has ever answered.' He moves it nearer to the light. 'If you go down that way, you might ask whether they come.'".
+    On discuss { Assert knows(actor, writes_home). }
+  }
+  Objective ask_below when knows(party, writes_home) and not knows(party, kept_all) and not dealt_with() and able(near) until knows(party, kept_all) toward near "Ask {near} about the academy, and whether the letters come.".
+
+  Objective enter when been(party, outside) and knows(party, forty) and not dealt_with() until been(party, gate) toward gate "Go in at the gate of the academy.".
+  Objective ask_porter when been(party, gate) and knows(party, forty) and able(porter) and not knows(party, behind_door) and not knows(party, in_order) and not dealt_with() until knows(party, behind_door) toward porter "Ask the porter about {near}'s brother.".
+  Topic brother_talk with porter "Ask {porter} about {near}'s brother" when knows(actor, forty) and not knows(actor, behind_door) and not dealt_with() once {
+    Says "'{teacher} came up in the snow to learn to read, and was ashamed to say so,' says {porter}. 'He swept my step for two winters before anybody found it out. Look behind the kitchen door, low down. We have never painted over it.'".
+    On discuss { Assert knows(actor, behind_door). }
+  }
+  Entity behind_door: fact "{near}'s brother is {teacher}. He swept the step of the academy for two winters, and something of his is behind the kitchen door, low down.".
+  Initially Assert tellsWhere(behind_door, teacher, hall).
+  // The ways differ in every academy, so whoever is asked tells all that can be seen, and the company goes straight there.
+  Rule ways_told when knows(party, behind_door) and connects(?w, ?a, ?b) and within(?a, house) and within(?b, house)
+    and visibleTo(?w, party) and not leadsVia(behind_door, ?w) { Assert leadsVia(behind_door, ?w). }
+
+  // ── The kitchen ────────────────────────────────────────────────────────────────────────────────────────────────
+  Observe kitchen_scene at kitchen when true "Bread is coming out, and nobody stops for you. The door stands open against the wall, as it does all day.".
+  Entity scratched: fact "{teacher} cut his first letters in the plaster behind the kitchen door, with a nail. The last thing that he cut there is the word for the library.".
+  Objective look_door when knows(party, behind_door) and not knows(party, scratched) and not knows(party, in_order) and not dealt_with() until knows(party, scratched) toward kitchen "Look behind the kitchen door.".
+  Action look_behind "Look behind the kitchen door" once at kitchen {
+    Requires knows(actor, behind_door).
+    Time 5 minutes.
+    Result "The plaster is cut with a nail, as high as the eyes of a man sitting down. There is an A, and an A, and an A, and farther along there is a B. The last thing cut there is a word, and it must have taken all of a winter: LIBARY.".
+    On success { Assert knows(actor, scratched). }
+  }
+
+  // ── The library ────────────────────────────────────────────────────────────────────────────────────────────────
+  Observe library_scene at library when true "The shelves go up out of the light, and there is a ladder to every one. Somewhere a page is turned.".
+  Entity loans: fact "{teacher} signed for his books with a cross for eight winters, and in the ninth with his name. He teaches the beginners now, in the hall.".
+  Objective look_loans when knows(party, scratched) and not knows(party, loans) and not knows(party, in_order) and not dealt_with() until knows(party, loans) toward library "Look for {teacher} in the library's book of loans.".
+  Action look_loaned "Look through the book of loans" once at library {
+    Requires knows(actor, scratched).
+    Time 10 minutes.
+    Result "Whoever takes a book away signs for it. One of them signs with a cross, winter after winter, and always for the same book. In the ninth winter there is a name in place of the cross, {teacher}, and it runs off the edge of the page. The last line of all is his: twelve slates, for the beginners, in the hall.".
+    On success { Assert knows(actor, loans). }
+  }
+
+  // ── The hall ───────────────────────────────────────────────────────────────────────────────────────────────────
+  Observe hall_scene at hall when true "The long tables are cleared until supper. Eleven people of all sizes sit along one bench, with slates on their knees. The smallest is showing the oldest how to hold the chalk.".
+  Objective ask_meant when knows(party, loans) and able(teacher) and not knows(party, in_order) and not dealt_with() until knows(party, in_order) toward teacher "Ask {teacher} what he meant by forty As.".
+  Topic meant with teacher "Ask {teacher} what he meant by forty As" when knows(actor, forty) and not knows(actor, in_order) and not dealt_with() once {
+    Says "He unties them, and lays them along the bench in their order. 'That is A,' says {teacher}. 'I had only just got it. I sent it down with the carter the same night.' There is a B after it, and by the ninth there is a name, and the last is a whole page. 'I thought that we should learn it together,' he says. 'But there was never an answer.'".
+    On discuss { Assert knows(actor, in_order). }
+  }
+  Objective tell_him when knows(party, in_order) and able(teacher) and not knows(party, would_teach) and not dealt_with() until knows(party, would_teach) toward teacher "Tell {teacher} that {near} cannot read.".
+  Topic cannot_read with teacher "Tell {teacher} that {near} cannot read" when knows(actor, in_order) and not knows(actor, would_teach) and not dealt_with() once {
+    Says "'No,' says {teacher}, after a time. 'Of course not. You would need somebody there to tell you which way up it goes.' He finds a new piece of chalk, and puts it into your hand. 'Do not read them out. Begin with the A. There is plenty of time, and I should like to have a letter back.'".
+    On discuss { Assert knows(actor, would_teach). }
+  }
+
+  // ── The chancellor's room ──────────────────────────────────────────────────────────────────────────────────────
+  Objective ask_head when knows(party, would_teach) and able(head) and not knows(party, would_read) and not dealt_with() until knows(party, would_read) toward head "Tell the chancellor about the letters.".
+  Topic lines_ruled with head "Tell {head} about the letters" when knows(actor, would_teach) and not knows(actor, would_read) and not dealt_with() once {
+    Says "'He tells me that there is plenty of time, and he holds the page against the window to say it,' says {head}. 'I rule his lines for him now.' She looks at the letters for a little. 'It took him nine winters to write his name. {near} asked for a letter, and is to be sent a lesson. Go down tonight, and read them out, every one.'".
+    On discuss { Assert knows(actor, would_read). }
+  }
+  Objective read_last when knows(party, would_read) and not knows(party, last_page) and not dealt_with() until knows(party, last_page) toward chancellor "Read the last of the letters.".
+  Action read_page "Read the last of the letters" once at chancellor {
+    Requires knows(actor, would_read) and not dealt_with().
+    Time 5 minutes.
+    Result "The lines are as far apart as the rungs of a ladder. The snow was early, he writes. He has eleven this winter, and one is a goatherd, who holds the chalk like a knife, as he did himself. The page is dimmer than it was. He would like to see {near}.".
+    On success { Assert knows(actor, last_page). }
+  }
+
+  // ── What is there after ────────────────────────────────────────────────────────────────────────────────────────
+  Observe wall_letters at gate as fixture when read_since() "Fourteen letters hang along the wall inside the gate, in their order, from an A to a whole page. Somebody has put a lamp over the last of them.".
+  Observe gate_page at gate as fixture when taught_since() "A page is pinned up inside the gate, where the carter leaves whatever he has brought. It is the letter A, forty times over, and every one of them leans.".
+  Observe two_chairs at hall as fixture when read_since() "There are two chairs by the window now, and a shawl has been left on one of them.".
+  Observe line_of_slates at hall as fixture when taught_since() "A twelfth slate hangs at the end of the bench. Nobody sits there, and it has been wiped clean.".
+
+  Topic porter_wall with porter "Ask {porter} about the letters on the wall" when read_since() once {
+    Says "'A goatherd's girl stood there for an hour yesterday, in the snow,' says {porter}. 'I told her to come in to the fire. She said that she would, when she had got to the end.'".
+  }
+  Topic porter_page with porter "Ask {porter} about the page by the gate" when taught_since() once {
+    Says "'He has been down to look at it six times,' says {porter}. 'I offered to carry it up to him. He tells me that he likes the walk.'".
+  }
+  Topic teacher_read with teacher "Ask {teacher} about {near}" when read_since() once {
+    Says "'{near} came up with the carter, and read to me,' says {teacher}. 'It was not what I had written. It was a good deal better.' He feels along the wall for his hat. 'I had cleared a nail for the letter that I was to have. It does very well for this.'".
+  }
+  Topic teacher_taught with teacher "Ask {teacher} about the forty As" when taught_since() once {
+    Says "'They lean,' says {teacher}. 'Mine leaned.' He shuts his eyes, and goes along the first line of them with his thumb. 'Feel that. It is pressed so hard that I could read it with the lamp out.'".
+  }
+  Topic head_read with head "Ask {head} about the two chairs" when read_since() and been(actor, hall) once {
+    Says "'They talked for two nights, and I could hear them laughing from here,' says {head}. 'He was waiting for one thing in the world, and I have seen to it that he will not have it. I would do it again. I do not like it any better for that.'".
+  }
+  Topic head_taught with head "Ask {head} how the lessons go" when taught_since() once {
+    Says "'He is counting the letters, and I am counting the winters,' says {head}. She blots the line. 'He has not looked so well since I came here. I do not say that I was wrong.'".
+  }
+}

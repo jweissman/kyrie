@@ -13,7 +13,8 @@
   "great_academy_casting": {
     "__no_id": true,
     "porter": "=gen(great_academy_porter)",
-    "head": "=gen(great_academy_head)"
+    "head": "=gen(great_academy_head)",
+    "teacher": "=gen(great_academy_teacher)"
   },
   "great_academy_porter": {
     "__no_id": true,
@@ -25,6 +26,12 @@
     "__no_id": true,
     "_drawn": "=lookup(townsfolkName, #ancestry)",
     ">name": "=another(#_drawn, defined('taken') ? #taken : nihil, #ancestry, 'she:great_academy_head')",
+    ">raceId": "=#ancestry"
+  },
+  "great_academy_teacher": {
+    "__no_id": true,
+    "_drawn": "=lookup(townsfolkName, #ancestry)",
+    ">name": "=another(#_drawn, defined('taken') ? #taken : nihil, #ancestry, 'he:great_academy_teacher')",
     ">raceId": "=#ancestry"
   }
 }

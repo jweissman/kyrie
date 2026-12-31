@@ -4330,8 +4330,8 @@
    "made": "1139q5tolyggm"
   },
   "data/rules/bonds.kyr": {
-   "text": "3o6k1hz4qnvb3",
-   "made": "34bnwboybschv"
+   "text": "38m8utx54dwuf",
+   "made": "2wxyqil1ge14o"
   },
   "data/rules/canon.kyr": {
    "text": "2t9m254vuznfj",
@@ -4414,16 +4414,16 @@
    "made": "1xpzt1x15ow0u"
   },
   "data/rules/people.kyr": {
-   "text": "16dmoetbtfyql",
-   "made": "1unh82z61qb6u"
+   "text": "1uhunn9r9v56g",
+   "made": "3h6at8z5mfkce"
   },
   "data/rules/probing.kyr": {
    "text": "21m5u8z6vwtlu",
    "made": "1ioow1c799qt5"
   },
   "data/rules/roles.kyr": {
-   "text": "hi8eafm896hq",
-   "made": "1mo9nfk8wpre0"
+   "text": "3f3x1b9a90r0",
+   "made": "1wt29o654g3je"
   },
   "data/rules/services.kyr": {
    "text": "15janfhrws3b7",
@@ -4446,8 +4446,8 @@
    "made": "10g220i3f0bks"
   },
   "data/situations/academy-road/road.kyr": {
-   "text": "aiynhklcq502",
-   "made": "11glli44rbkuu"
+   "text": "2jp4btunzb5hp",
+   "made": "3dov332q170fg"
   },
   "data/situations/arcology/deeps.kyr": {
    "text": "10mc22ew0dwa6",
@@ -4518,8 +4518,8 @@
    "made": "uus5ax0hwc7s"
   },
   "data/situations/came-after/situation.kyr": {
-   "text": "nls7cy45mq60",
-   "made": "8l6lzsi29vgq"
+   "text": "1c23cuswbdk7k",
+   "made": "1yozbrgzx8wbu"
   },
   "data/situations/castle-road/road.kyr": {
    "text": "252nz1pb922xb",
@@ -4562,8 +4562,12 @@
    "made": "1tgbu4a207wvd"
   },
   "data/situations/great-academy/academy.kyr": {
-   "text": "3q2kf9b27drkk",
-   "made": "3ur5ivs1xvpzf"
+   "text": "38urrgdcx7poj",
+   "made": "1uaqzrwvqftrz"
+  },
+  "data/situations/great-academy/letters.kyr": {
+   "text": "1x0t0i218yl6m",
+   "made": "1rxbuzsp6yoz9"
   },
   "data/situations/great-castle/castle.kyr": {
    "text": "kqm63w1cz5nn",

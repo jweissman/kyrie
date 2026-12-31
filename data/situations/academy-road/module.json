@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "about": "The road to an academy (OR-13885): what a country has of one before anybody has gone there, which is the word of it. The academy itself (data/situations/great-academy) comes into the world when the company first stands before its gate, laid by the country's own key.",
+  "about": "The road to an academy (OR-13885): what a country has of one before anybody has gone there, which is the word of it, and the fourteen letters that somebody of the nearest town (near) has had from a brother there, and cannot read (OR-13864). The academy itself (data/situations/great-academy) comes into the world when the company first stands before its gate, laid by the country's own key; what the company learns there of the letters is this module's to know, and so is what is done with them: read out to near, all of them, or taught, from the first.",
   "source": "road.kyr",
   "rules": ["world", "bonds"],
   "globals": ["party"],
