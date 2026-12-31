@@ -196,6 +196,18 @@ describe('a press made at once after a life\'s first page', () => {
       expect(early).toBeGreaterThan(9);
     }, 300000);
   }
+  // Whether a press that needs none takes some up along with it turns on how long the page has been read, by the clock
+  // of the machine (TakingUp.reading): neither the world, the faces nor the words do, at any press or once all is in.
+  // The two did take up otherwise, or nothing would be said by it.
+  for (const world of ['s0', 'a1']) {
+    it(`comes to the same world, faces and words whichever way the clock has it, on ${world}`, async () => {
+      const pair = AtOnce.clocked(await AtOnce.life(world), 7), early = await pair.walk(9);
+      const [read, hurried] = pair.taken();
+      expect([early > 4, hurried!.length > read!.length]).toEqual([true, true]);
+      expect(await AtOnce.settled(pair.once)).toBe(await AtOnce.settled(pair.after));
+      expect(AtOnce.page(pair.once, undefined)).toBe(AtOnce.page(pair.after, undefined));
+    }, 300000);
+  }
   // On the page: s0's way to the green is gone by before anything is taken up, none of it being there, and kite's after
   // the six placements that stand there and before the rest; and the next press there, which needs none, takes up the
   // two that wait at the inn, where the third would have waited for them (PendingPlacements.alongside, OR-13897). They

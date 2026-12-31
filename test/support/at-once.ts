@@ -9,6 +9,7 @@ import { Itineraries } from '../../src/presentation/itinerary';
 import { PlayerView } from '../../src/presentation/player-view';
 import type { Commanded } from '../../src/session/command-coordinator';
 import type { PlaySession } from '../../src/session/play-session';
+import { TakingUp } from '../../src/session/taking-up';
 import { ActionTime } from '../../src/time/action-time';
 import { ScreenModel } from '../../src/ui/screen-model';
 
@@ -17,11 +18,18 @@ import { ScreenModel } from '../../src/ui/screen-model';
 // words, rows, marks, ways, plan and faces, at every act of a walk through the life's first hour.
 export class AtOnce {
   readonly told: string[] = [];
-  private constructor(readonly once: PlaySession, readonly after: PlaySession, private seed: number) {}
+  private constructor(readonly once: PlaySession, readonly after: PlaySession, private seed: number,
+    private readonly read?: Record<'once' | 'after', number>) {}
   static async of(life: PlaySession, seed: number): Promise<AtOnce> {
     const pair = new AtOnce(life.copy(), life.copy(), seed);
     await pair.after.soon();
     return pair;
+  }
+  // Two lives of one world pressed at once, the clock of the machine saying of the one that its page had been read long
+  // enough, and of the other that it had not, at every press (TakingUp.reading): the other takes up along with a press
+  // that needs none the fewest another needs (PendingPlacements.alongside), however many they are here.
+  static clocked(life: PlaySession, seed: number): AtOnce {
+    return new AtOnce(life.copy(), life.copy(), seed, { once: -Infinity, after: Infinity });
   }
   static async life(world: string): Promise<PlaySession> {
     const o = PlayTool.parse(['--world', world, '--as', 'human/warrior/Wenna', '--frame']);
@@ -61,13 +69,24 @@ export class AtOnce {
     await s.command({ key: 'wait' });
     return s.campaign.world.key();
   }
+  private async pressed(which: 'once' | 'after', key: string): Promise<Commanded> {
+    const { reading } = TakingUp, { along } = PendingPlacements;
+    if (this.read) { TakingUp.reading = this.read[which]; PendingPlacements.along = Infinity; }
+    try { return await this[which].command({ key }); } finally {
+      TakingUp.reading = reading; PendingPlacements.along = along;
+    }
+  }
+  // What each took up, in its steps.
+  taken(): string[][] {
+    return [this.once, this.after].map(s => s.transcript.steps.map(x => x.command).filter(c => c.startsWith('take-up:')));
+  }
   // Each act done by both, their pages compared; how many of them were done with something still held.
   async walk(steps: number): Promise<number> {
     let early = 0;
     for (let i = 0; i < steps; i++) {
       const key = this.next()?.id;
       if (!key) { break; }
-      const [now, then] = [await this.once.command({ key }), await this.after.command({ key })];
+      const now = await this.pressed('once', key), then = await this.pressed('after', key);
       early += Number(AtOnce.held(this.once) > 0);
       this.told.push(key);
       expect([...this.told, AtOnce.page(this.once, now)])

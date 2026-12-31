@@ -237,7 +237,7 @@ export class PendingPlacements {
   // another act offered with it needs, where they are no more than two. Kite's green asks for six placements and its
   // inn for two, and the press between them, which asks for none, had left the inn's to be waited for at its door,
   // three times what that press had cost in a world made whole at the first (OR-13897).
-  static readonly along = 2;
+  static along = 2;
   static alongside(needs: Iterable<readonly string[]>): readonly string[] {
     const few = [...needs].filter(ids => ids.length > 0 && ids.length <= this.along);
     return few.sort((a, b) => a.length - b.length)[0] ?? [];
